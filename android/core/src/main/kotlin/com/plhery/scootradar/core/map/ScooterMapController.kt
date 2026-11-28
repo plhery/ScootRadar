@@ -561,6 +561,9 @@ class ScooterMapController(
     /** The refreshes that asked again for the zones of the area asked for last, which could not be had. */
     internal var failedZoneAsksMade = 0
 
+    /** Whether zones_error was sent for the area asked for last: once for it, whatever its asks again. */
+    internal var zoneFailureTracked = false
+
     /**
      * Where the cities' zones drawn were picked, the map and half of it again on each side: where hundreds are near,
      * as in Bergen, nearly any pan brings one in or takes one out, and the overlay, the operators' zones with them,

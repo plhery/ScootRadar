@@ -53,7 +53,7 @@ agent that doesn't name the app.
 | Map/details | `vehicle_select`, `vehicle_dismiss`, `cluster_select`, `parking_select`, `map_zoom` (web), `compass_reset` (web) | provider; zoom direction |
 | Conversion intent | `directions_open`, `rental_open` | provider, vehicle/parking target; for directions on the web, `result`: `route` (drawn on the map) or `maps` (Google Maps); iOS sends it for Directions and for Open in Maps alike, without `result`; for a rental, `result` `app` when the button opens the operator's app rather than the scooter (Lime, Bird and PubliBike, whose feeds link no scooter, and Voi, Dott and Bolt from their rider maps), never whether the app is installed or opened |
 | Walking routes | `route_result`, `route_arrived` | web: `success`/`no_route`/`busy`/`failed`/`too_far`; iOS: `success`/`error`/`too_far`, with provider and vehicle/parking target |
-| Reliability | `refresh`, `refresh_result` (web), `data_error`, `data_expired` (web), `zones_error` (web) | generic outcome only (`success`/`error`; `timeout`/`request_failed`; for `zones_error`, `status_` and the HTTP status, or `request_failed`) |
+| Reliability | `refresh`, `refresh_result` (web), `data_error`, `data_expired` (web), `zones_error` (web, Android) | generic outcome only (`success`/`error`; `timeout`/`request_failed`; for `zones_error`, `status_` and the HTTP status, or `request_failed`) |
 | Price tools (iOS) | `ride_duration`, `ride_pass_change` | duration, provider; never pass expiry or financial details |
 | Android test (web) | `invite_view`, `invite_open`, `invite_group`, `invite_optin`, `invite_install`, `invite_dismiss`, `invite_never` | `place`: where the invitation to test the Android app on Google Play was: `map` (the chip under the map's search bar), `guide` (the card under a guide's headline), `landing` (the landing page's Android app button) or `settings` (the map's Settings › About › Android app, which sends `invite_open` only) |
 | Rating (iOS, Android) | `review_ask` | `result`: the moment the app asked for a rating with Apple's prompt, or on Android Google Play's card: `calm_map` (a fresh feed on a map left untouched 5 seconds with nothing over it, from the third day of use), or `rental_return` (back from the operator's app 5 minutes to 2 hours after **Open in**) from iOS up to 1.4.0 and Android up to 1.3.0, which asked at no other moment. None was sent up to 9 November 2026. It counts asks, not prompts shown: iOS decides whether the prompt appears, at most three times a year, and Google Play whether its card does, only so often and only in a copy of the app it installed |
@@ -90,8 +90,10 @@ What the events mean on the web:
   the minute's limit the zones share with the scooters; `status_503`, the cache
   failing) or `request_failed` where none came. The area is then asked again a
   minute apart, up to three times, and counted once (the first failure's
-  outcome). A request given up as the view moves on sends nothing. The iOS and
-  Android apps don't send it.
+  outcome). A request given up as the view moves on sends nothing. The Android
+  app sends it the same way from the release after 1.5.2 (17), once for each area
+  it asks for, its asks again with the scooters included; a 5xx the Worker sends
+  for a server that is down is `status_` and its status too. The iOS app doesn't.
 - `provider_filter` comes with `source: quick` from the chips and the desktop
   legend, and with `source: filters` and `enabled` from the Filters sheet.
   `filters_reset` is Reset in that sheet or "Show all" on the card that says

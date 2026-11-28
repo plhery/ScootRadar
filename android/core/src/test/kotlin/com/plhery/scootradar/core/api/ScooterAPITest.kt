@@ -584,6 +584,7 @@ class ScooterAPITest {
         )) {
             val error = failure { makeAPI(responseStatus = status, headers = headers).scooters(bounds = bounds, zoom = 16) }
             assertEquals("$status $headers", expected, (error as? ScooterAPIError)?.maintenance)
+            assertEquals("its status kept, for zones_error", status, (error as? ScooterAPIError.ServerDown)?.statusCode)
             assertEquals(ScooterLoadFailure.Maintenance, error?.let { ScooterLoadFailure(it) })
         }
 

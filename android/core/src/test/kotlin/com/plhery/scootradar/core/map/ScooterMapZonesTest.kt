@@ -2,6 +2,7 @@ package com.plhery.scootradar.core.map
 
 import com.plhery.scootradar.core.api.ScooterAPIClient
 import com.plhery.scootradar.core.api.ScooterAPIError
+import com.plhery.scootradar.core.api.ScooterMaintenance
 import com.plhery.scootradar.core.generated.ScooterProvider
 import com.plhery.scootradar.core.model.CityRuleZone
 import com.plhery.scootradar.core.model.CityZoneIndex
@@ -158,6 +159,59 @@ class ScooterMapZonesTest {
         model.setShowsZones(false)
         assertTrue(model.mapZones.value.isEmpty())
     }
+
+    /**
+     * The web's zones_error (useZoneData.ts, a3b675cb): once each time an area is asked for, by the answer's status alone
+     * or request_failed, never the area; its asks again with the scooters are not counted again.
+     */
+    @Test
+    fun aFailureSendsZonesErrorOnceForTheAreaByItsStatusAlone() = runTest {
+        val analytics = RecordingAnalytics()
+        val api = ZoneStubAPI()
+        api.setFailure(ScooterAPIError.HttpStatus(429))
+        val model = makeController(api, analytics = analytics)
+        model.setShowsZones(true)
+        model.updateViewport(zurich, zoom = 16)
+        assertTrue(waitUntil { api.zoneAreas.size == 1 && model.zoneState.value == ScooterZoneState.Failed })
+        // Asked for again with the scooters, and failing on something else: still the one event.
+        api.setFailure(ScooterAPIError.Offline())
+        repeat(3) {
+            model.refresh()
+            advanceTimeBy(400)
+            runCurrent()
+        }
+        assertEquals(4, api.zoneAreas.size)
+        assertEquals(listOf(TrackedEvent("zones_error", result = "status_429")), analytics.zoneEvents())
+
+        // Another area asked for: its failure is an event of its own.
+        model.updateViewport(bern, zoom = 16)
+        assertTrue(waitUntil { api.zoneAreas.size == 5 && model.zoneState.value == ScooterZoneState.Failed })
+        assertEquals(
+            listOf(TrackedEvent("zones_error", result = "status_429"), TrackedEvent("zones_error", result = "request_failed")),
+            analytics.zoneEvents(),
+        )
+
+        // A request given up as the view moves on sends nothing; the area it moved to answers.
+        api.hold()
+        model.updateViewport(porto, zoom = 16)
+        assertTrue(waitUntil { api.zoneAreas.size == 6 })
+        api.setFailure(null)
+        model.updateViewport(zurich, zoom = 16)
+        api.release()
+        assertTrue(waitUntil { api.zoneAreas.size == 7 && model.zoneState.value == ScooterZoneState.Shown })
+        assertEquals(2, analytics.zoneEvents().size)
+    }
+
+    @Test
+    fun zonesErrorSaysTheStatusOrThatNoneCame() {
+        assertEquals("status_503", zonesErrorResult(ScooterAPIError.HttpStatus(503)))
+        assertEquals("status_502", zonesErrorResult(ScooterAPIError.ServerDown(ScooterMaintenance(), 502)))
+        assertEquals("request_failed", zonesErrorResult(ScooterAPIError.TimedOut()))
+        assertEquals("request_failed", zonesErrorResult(ScooterAPIError.InvalidData(IllegalStateException())))
+        assertEquals("request_failed", zonesErrorResult(IllegalStateException()))
+    }
+
+    private fun RecordingAnalytics.zoneEvents() = events.filter { it.name == "zones_error" }
 
     @Test
     fun aFailedAnswerIsAskedForAgainWithTheScootersSoTheZonesComeBackWithThem() = runTest {

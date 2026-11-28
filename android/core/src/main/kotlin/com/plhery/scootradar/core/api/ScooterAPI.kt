@@ -250,7 +250,7 @@ class ScooterAPI(
     /** The answer, if its status says it is one; else what the server said told apart as the dock reports it. */
     private fun checked(response: ScooterHTTPResponse): ScooterHTTPResponse {
         if (response.code !in 200..299) {
-            if (response.code in 500..599) ScooterMaintenance.of(response.headers)?.let { throw ScooterAPIError.ServerDown(it) }
+            if (response.code in 500..599) ScooterMaintenance.of(response.headers)?.let { throw ScooterAPIError.ServerDown(it, response.code) }
             throw ScooterAPIError.HttpStatus(response.code)
         }
         return response
@@ -417,8 +417,8 @@ sealed class ScooterAPIError(message: String, cause: Throwable? = null) : Except
 
     class HttpStatus(val statusCode: Int) : ScooterAPIError("httpStatus($statusCode)")
 
-    /** A 5xx the Worker marked: the server behind it is down. */
-    class ServerDown(override val maintenance: ScooterMaintenance) : ScooterAPIError("serverDown")
+    /** A 5xx the Worker marked, [statusCode]: the server behind it is down. */
+    class ServerDown(override val maintenance: ScooterMaintenance, val statusCode: Int = 503) : ScooterAPIError("serverDown")
 
     class InvalidData(cause: Throwable) : ScooterAPIError("invalidData", cause)
 

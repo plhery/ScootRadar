@@ -1,5 +1,6 @@
 package com.plhery.scootradar.core.map
 
+import com.plhery.scootradar.core.api.ScooterAPIError
 import com.plhery.scootradar.core.generated.ScooterProvider
 import com.plhery.scootradar.core.model.CityRuleZone
 import com.plhery.scootradar.core.model.CityZoneDownloads
@@ -106,6 +107,7 @@ internal fun ScooterMapController.updateZones() {
         return
     }
     failedZoneAsksMade = 0
+    zoneFailureTracked = false
     requestZones(area, after = ScooterMapController.zoneDebounce, retries = ScooterMapController.zonePendingRetries)
 }
 
@@ -128,8 +130,14 @@ private fun ScooterMapController.requestZones(area: ScooterZoneArea, after: Dura
             )
         } catch (_: CancellationException) {
             return@launch
-        } catch (_: Exception) {
+        } catch (error: Exception) {
             if (!isActive || zoneTaskArea != area) return@launch
+            // Once each time an area is asked for, its asks again with the scooters included, by the kind of failure
+            // alone, neither the area nor anything of the rider, as the web's zones_error (useZoneData.ts).
+            if (!zoneFailureTracked) {
+                zoneFailureTracked = true
+                analytics?.track("zones_error", result = zonesErrorResult(error))
+            }
             // The area's zones stay drawn if they were; another area's go.
             val kept = if (zoneAnswer?.area == area) zoneAnswer?.zones ?: emptyList() else emptyList()
             ScooterZoneAnswer(area = area, zones = kept, failed = true, pending = false, receivedAt = clock())
@@ -151,6 +159,17 @@ private fun ScooterMapController.requestZones(area: ScooterZoneArea, after: Dura
         // waited for it, asks for its own now (the iPhone's 35d7a34c).
         if (answer.truncated && zoneTaskArea == null) updateZones()
     }
+}
+
+/**
+ * What zones_error says of a failure to get the zones: the answer's status, which tells the minute's limit the zones
+ * share with the scooters (`status_429`) from the server failing (`status_503`), or `request_failed` where none came,
+ * as offline, or none that could be read.
+ */
+internal fun zonesErrorResult(error: Throwable): String = when (error) {
+    is ScooterAPIError.HttpStatus -> "status_${error.statusCode}"
+    is ScooterAPIError.ServerDown -> "status_${error.statusCode}"
+    else -> "request_failed"
 }
 
 /**
