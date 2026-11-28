@@ -433,7 +433,7 @@ it('tells Sentry of NRW.Mobidrom\'s stalls only once they outlast any seen, and 
   const nrw = 'www.mobilitaetsdaten.nrw';
   const koeln = feed({ id: 'germany:voi_de_koeln', source: 'germany', failed: true });
   const delay = (failure: FeedFailure | undefined, changes: Partial<FeedSnapshot> = {}, host: string | null = nrw) =>
-    expiredReportDelay({ ...koeln, ...changes }, 0, stalledAt({ ...koeln, ...changes }, host ?? undefined, failure)) / 60_000;
+    expiredReportDelay({ ...koeln, ...changes }, 0, stalledAt({ ...koeln, ...changes }, host ?? undefined, failure), failure) / 60_000;
   const timestamp = 'Status timestamp is missing or out of date';
   // NRW still answers: documents too old, ahead or without a time, data aged since a collection that succeeded, a
   // missing document or a server error.
@@ -442,31 +442,71 @@ it('tells Sentry of NRW.Mobidrom\'s stalls only once they outlast any seen, and 
     delay({ message: timestamp, statusAgeSeconds: null }), delay(undefined, { failed: false }),
     delay({ message: 'GBFS request failed with HTTP 404', httpStatus: 404 }), delay({ message: 'GBFS request failed with HTTP 503', httpStatus: 503 }),
   ]).toEqual(Array(6).fill(180));
-  // A refused token, asking too often, no answer or an error of ours: as usual.
+  // A refused token, no answer or an error of ours: as usual.
   expect([
     delay({ message: 'GBFS request failed with HTTP 401', httpStatus: 401 }), delay({ message: 'GBFS request failed with HTTP 403', httpStatus: 403 }),
-    delay({ message: 'GBFS request failed with HTTP 429', httpStatus: 429 }), delay({ message: 'fetch failed' }),
-    delay({ message: 'Token request to www.mobilitaetsdaten.nrw failed with HTTP 503' }), delay(undefined),
-  ]).toEqual(Array(6).fill(5));
+    delay({ message: 'fetch failed' }), delay({ message: 'Token request to www.mobilitaetsdaten.nrw failed with HTTP 503' }), delay(undefined),
+  ]).toEqual(Array(5).fill(5));
+  // Asking too often: half an hour, as anywhere.
+  expect(delay({ message: 'GBFS request failed with HTTP 429', httpStatus: 429 })).toBe(30);
   // Another host's stall, and a feed out of the catalog, as before.
   expect(delay({ message: timestamp, statusAgeSeconds: 1699 }, {}, 'api.mobidata-bw.de')).toBe(5);
   expect(delay({ message: timestamp, statusAgeSeconds: 1699 }, {}, null)).toBe(5);
   expect(delay({ message: timestamp, statusAgeSeconds: 1699 }, { id: 'national:voiscooters.com' }, 'api.sharedmobility.ch')).toBe(15);
 });
 
+it('tells Sentry of a feed refused for asking too often (429) only after half an hour, as Yoio\'s Erfurt on 28 November 2026', () => {
+  const minutes = (count: number) => count * 60_000;
+  const erfurt = 'germany:yoio_de_erfurt';
+  const refused: FeedFailure = { message: 'GBFS request failed with HTTP 429', httpStatus: 429 };
+  const lastErrors = new Map<string, FeedFailure>();
+  const reported: [string, number][] = [];
+  const lines: string[] = [];
+  // As scooter-cache.ts wires it, the hold reading the feed's last error on each tick.
+  const logStates = createFeedStateLog(line => lines.push(line), undefined, ALWAYS_FAST, {
+    afterMs: current => expiredReportDelay(current, 0, stalledAt(current, 'yoio.rideatom.com', lastErrors.get(current.id)),
+      lastErrors.get(current.id)),
+    report: (change, current) => reported.push([change.feed, current.attemptedAt]) }, {}, id => lastErrors.get(id));
+  const now = 1_000_000_000;
+  const yoio = (attemptedAt: number, failed = true) =>
+    [feed({ id: erfurt, provider: 'yoio', source: 'germany', observedAt: failed ? now : attemptedAt, attemptedAt, failed, stale: failed })];
+  logStates(yoio(now, false), now);
+  // Refused from minute 1; expired from minute 16 for 19 minutes, back at 35: the log tells it, Sentry does not.
+  lastErrors.set(erfurt, refused);
+  for (let minute = 1; minute < 35; minute++) logStates(yoio(now + minutes(minute)), now + minutes(minute));
+  lastErrors.delete(erfurt);
+  logStates(yoio(now + minutes(35), false), now + minutes(35));
+  expect(lines.map(line => JSON.parse(line).state)).toEqual(['failing', 'expired', 'ok']);
+  expect(reported).toEqual([]);
+  // Refused again and not back: told half an hour after it expires.
+  const again = now + minutes(35);
+  lastErrors.set(erfurt, refused);
+  for (let minute = 1; minute <= 60; minute++) logStates([{ ...yoio(again + minutes(minute))[0], observedAt: again }], again + minutes(minute));
+  expect(reported).toEqual([[erfurt, again + minutes(46)]]);
+  // A refusal that turns into no answer at all, 9 minutes into its expiry, is told then, as usual.
+  const third = again + minutes(61);
+  reported.length = 0;
+  logStates(yoio(third, false), third);
+  for (let minute = 1; minute <= 30; minute++) {
+    lastErrors.set(erfurt, minute < 25 ? refused : { message: 'fetch failed' });
+    logStates([{ ...yoio(third + minutes(minute))[0], observedAt: third }], third + minutes(minute));
+  }
+  expect(reported).toEqual([[erfurt, third + minutes(25)]]);
+});
+
 it('tells Sentry of a stall of a national feed Lime\'s groups stand by for only once it outlasts any seen', () => {
   const host = 'api.sharedmobility.ch';
   const delay = (id: string, failure: FeedFailure | undefined, changes: Partial<FeedSnapshot> = {}) => {
     const current = feed({ id, source: 'national', provider: 'lime', failed: true, ...changes });
-    return expiredReportDelay(current, 0, stalledAt(current, host, failure)) / 60_000;
+    return expiredReportDelay(current, 0, stalledAt(current, host, failure), failure) / 60_000;
   };
   // The status of 11 November 2026: 948 seconds old at the first failure, 2,434 at the last.
   const stalled = { message: 'Status timestamp is missing or out of date', statusAgeSeconds: 948 };
   expect(['national:lime_zurich', 'national:lime_basel', 'national:lime_uster'].map(id => delay(id, stalled)))
     .toEqual([60, 60, 60]);
   expect(delay('national:lime_zurich', undefined, { failed: false })).toBe(60);
-  // No answer, asking too often, or another operator's stall there: as usual.
+  // No answer, or another operator's stall there: as usual; asking too often: half an hour.
   expect(delay('national:lime_zurich', { message: 'fetch failed' })).toBe(5);
-  expect(delay('national:lime_zurich', { message: 'GBFS request failed with HTTP 429', httpStatus: 429 })).toBe(5);
+  expect(delay('national:lime_zurich', { message: 'GBFS request failed with HTTP 429', httpStatus: 429 })).toBe(30);
   expect(delay('national:bolt_zurich', stalled)).toBe(5);
 });

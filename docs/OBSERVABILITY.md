@@ -997,7 +997,11 @@ Tracing is off, and no trace headers go to the operators' feeds.
   feeds while sharedmobility.ch still answers them: they stopped together at about 01:15 UTC on
   10 and 11 November 2026, no other operator's with them, and stayed expired up to 27 minutes
   (Basel and Uster again for 13 minutes from 03:21 on the 11th; none on the 12th) while Lime's
-  groups standing by for them read the towns; a refused token (401, 403), a 429 or no
+  groups standing by for them read the towns; 30 for a feed whose last collection its host
+  refused for asking too often (429), a throttle that lifts by itself: Atom's host for Yoio
+  refused Erfurt from 17:03 UTC on 28 November 2026, collected 3 times an hour, and it was back
+  after 19 minutes expired, Göttingen's after 5 that morning (SCOOTRADAR-CACHE-6N), while a
+  shorter gap is only in the logs and Prometheus; a refused token (401, 403) or no
   answer is told after 5 minutes, as it may be ours), outside its seasonal pause. Under a night ban at all its
   service areas, it waits for the ban to end and tells only if the feed is still expired
   30 minutes after: Dott takes Trondheim's feed down on Friday and Saturday nights, which

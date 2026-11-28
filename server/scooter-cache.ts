@@ -578,11 +578,12 @@ setDefinitions(withAppCollectors([...listedNationalFeeds(restoredNational), ...i
 scheduler.start();
 void discover();
 // Sentry hears of a feed still expired after 5 minutes, 15 for Voi's Swiss feed, 30 for one swept
-// slowly on purpose, as the app maps, 3 hours for NRW.Mobidrom's while it still answers, or an hour
-// for a national feed Lime's groups stand by for while sharedmobility.ch still answers
-// (expiredReportDelay). A restart goes on from the states saved before it (restoredFeedStates).
+// slowly on purpose, as the app maps, or for one its host refuses for asking too often (429), 3 hours
+// for NRW.Mobidrom's while it still answers, or an hour for a national feed Lime's groups stand by for
+// while sharedmobility.ch still answers (expiredReportDelay). A restart goes on from the states saved
+// before it (restoredFeedStates).
 const logFeedStates = createFeedStateLog(console.log, undefined, cadence, { afterMs: feed => expiredReportDelay(feed,
-  ownIdleExpiry(feed.id), stalledAt(feed, hostOf.get(feed.id), lastErrors.get(feed.id))),
+  ownIdleExpiry(feed.id), stalledAt(feed, hostOf.get(feed.id), lastErrors.get(feed.id)), lastErrors.get(feed.id)),
   // Under a night ban, an operator may take its feed down until morning, as Dott did in Trondheim
   // on 16 October 2026: Sentry hears of it only if it is not back 30 minutes after the ban.
   wait: waitOutCurfew(feedCurfewed),

@@ -157,10 +157,20 @@ const STALL_REPORT_DELAYS_MS: Readonly<Record<string, number>> = { 'www.mobilita
 const STANDBY_STALL_REPORT_DELAY_MS = 60 * 60_000;
 
 /**
+ * Longer for a feed whose host refuses it for asking too often (HTTP 429), as its last collection failed on: Sentry is
+ * for what an agent can act on, and an operator's throttle that lifts by itself is not. Yoio's GBFS host, Atom's, refused
+ * Erfurt from 17:03 UTC on 28 November 2026 without a Retry-After, collected 3 times an hour, and the feed was back after
+ * 19 minutes expired, Göttingen's after 5 that morning: two events of SCOOTRADAR-CACHE-6N. A shorter gap is in the log's
+ * `snapshot_feed_state` lines and in Prometheus; one past half an hour is told, as it may be a block of ours.
+ */
+export const RATE_LIMITED_REPORT_DELAY_MS = 30 * 60_000;
+
+/**
  * Whether a feed's last collection says its host answered while its data had stopped: it succeeded, and its data
  * then aged past the limit; it refused the status document for its time; or the platform answered 404 or a server
- * error, as NRW.Mobidrom's documents and manifests did on 26 October 2026. A refused token (401, 403), a refusal for
- * asking too often (429) or no answer at all may be ours, and is reported as usual.
+ * error, as NRW.Mobidrom's documents and manifests did on 26 October 2026. A refused token (401, 403) or no answer at
+ * all may be ours, and is reported as usual; a refusal for asking too often (429) after half an hour
+ * (RATE_LIMITED_REPORT_DELAY_MS).
  */
 export function stalledAt(feed: FeedSnapshot, host: string | undefined, failure: FeedFailure | undefined): string | undefined {
   const status = failure?.httpStatus;
@@ -169,14 +179,15 @@ export function stalledAt(feed: FeedSnapshot, host: string | undefined, failure:
 }
 
 /**
- * How long this feed stays expired before Sentry hears of it, given its own idle expiry if it has one, and its
- * host when that still answers (stalledAt).
+ * How long this feed stays expired before Sentry hears of it, given its own idle expiry if it has one, its
+ * host when that still answers (stalledAt), and its last collection's error, if it failed on one.
  */
-export function expiredReportDelay(feed: FeedSnapshot, ownIdleExpiryMs = 0, stalledHost?: string): number {
-  return (stalledHost === undefined ? undefined
+export function expiredReportDelay(feed: FeedSnapshot, ownIdleExpiryMs = 0, stalledHost?: string, failure?: FeedFailure): number {
+  const delay = (stalledHost === undefined ? undefined
     : STALL_REPORT_DELAYS_MS[stalledHost] ?? (hasStandby(feed.id) ? STANDBY_STALL_REPORT_DELAY_MS : undefined)) ??
     EXPIRED_REPORT_DELAYS_MS[feed.id] ??
     (ownIdleExpiryMs >= SLOW_SWEEP_EXPIRY_MS ? SLOW_SWEEP_REPORT_DELAY_MS : EXPIRED_REPORT_DELAY_MS);
+  return feed.failed && failure?.httpStatus === 429 ? Math.max(delay, RATE_LIMITED_REPORT_DELAY_MS) : delay;
 }
 
 /**
