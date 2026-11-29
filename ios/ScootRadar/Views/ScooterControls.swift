@@ -342,7 +342,7 @@ struct ScooterControlDock: View {
                         ProgressView()
                             .controlSize(.small)
                             .accessibilityHidden(true)
-                        Text(String(localized: "Finding scooters…"))
+                        Text(model.vehicleChoice.findingText)
                             .font(.subheadline.weight(.semibold))
                     }
                     // Only faded scooters in view: whose they are, and when they were seen.
@@ -361,7 +361,7 @@ struct ScooterControlDock: View {
                 }
             }
         case .waiting:
-            Text(String(localized: "Waiting for scooter data"))
+            Text(model.vehicleChoice.waitingText)
                 .font(.subheadline.weight(.semibold))
                 .frame(maxWidth: .infinity, minHeight: Self.headerHeight, alignment: .leading)
         case let .outsideCoverage(cities):
@@ -440,8 +440,8 @@ struct ScooterControlDock: View {
 
             if let hint = summary.hint {
                 DockNoteRow(
-                    systemImage: hint == .tapCity ? "mappin.and.ellipse" : "scooter",
-                    text: hint.text
+                    systemImage: hint == .tapCity ? "mappin.and.ellipse" : model.vehicleChoice.symbol,
+                    text: hint.text(kinds: model.vehicleChoice)
                 )
             }
         }
@@ -491,6 +491,7 @@ struct ScooterControlDock: View {
                     count: model.allProviderCount,
                     color: nil,
                     isSelected: model.allProvidersSelected,
+                    kinds: model.vehicleChoice,
                     accessibilityIsShown: model.allProvidersSelected,
                     action: model.showAllProviders
                 )
@@ -521,6 +522,7 @@ struct ScooterControlDock: View {
             isSelected: entry.isSelected,
             isDown: entry.isDown,
             faded: entry.faded,
+            kinds: model.vehicleChoice,
             accessibilityIsShown: entry.isEnabled
         ) {
             model.toggleQuickProvider(entry.provider)
@@ -541,6 +543,7 @@ struct ScooterControlDock: View {
                 count: model.allProviderCount,
                 color: nil,
                 isShown: model.allProvidersSelected,
+                kinds: model.vehicleChoice,
                 action: model.showAllProviders
             )
 
@@ -552,7 +555,8 @@ struct ScooterControlDock: View {
                     color: providerAccent(entry.provider, colorScheme: colorScheme),
                     isShown: entry.isEnabled,
                     isDown: entry.isDown,
-                    faded: entry.faded
+                    faded: entry.faded,
+                    kinds: model.vehicleChoice
                 ) {
                     model.toggleQuickProvider(entry.provider)
                 }
@@ -614,7 +618,7 @@ struct ScooterControlDock: View {
             DockCardHeader(
                 systemImage: "map",
                 tint: ScooterPalette.actionText,
-                title: String(localized: "No scooter data here yet"),
+                title: model.vehicleChoice.noDataText,
                 message: ScooterCoverageSummary.text()
             )
 
@@ -1135,6 +1139,8 @@ struct QuickProviderFilterChip: View {
     var isDown = false
     /// Its scooters drawn faded in view: their number, greyed, when none of its own is counted.
     var faded: ScooterProviderEntry.Faded? = nil
+    /// The vehicles shown, whose words VoiceOver says: "Lime, 12 bikes".
+    var kinds: ScooterVehicleChoice = .scooters
     let accessibilityIsShown: Bool
     let action: () -> Void
 
@@ -1206,7 +1212,7 @@ struct QuickProviderFilterChip: View {
     }
 
     private var accessibilityLabel: String {
-        Self.accessibilityLabel(title: accessibilityTitle, count: count, isDown: isDown, faded: faded)
+        Self.accessibilityLabel(title: accessibilityTitle, count: count, isDown: isDown, faded: faded, kinds: kinds)
     }
 
     /// "Lime, 12 scooters", or what is said of a provider that isn't sharing
@@ -1217,12 +1223,11 @@ struct QuickProviderFilterChip: View {
         title: String,
         count: Int,
         isDown: Bool,
-        faded: ScooterProviderEntry.Faded? = nil
+        faded: ScooterProviderEntry.Faded? = nil,
+        kinds: ScooterVehicleChoice = .scooters
     ) -> String {
         if isDown { return title }
-        let label = count == 1
-            ? String(format: String(localized: "%@, one scooter"), title)
-            : String(format: String(localized: "%@, %lld scooters"), title, Int64(count))
+        let label = kinds.providerCount(title, count: count)
         guard let faded else { return label }
         return [label, faded.accessibilityText].joined(separator: ", ")
     }
@@ -1282,6 +1287,7 @@ private struct ProviderListRow: View {
     /// Its scooters drawn faded in view: a line under the name says whether they are being updated or
     /// since when they stand, and their number, greyed, stands for the count while none is counted.
     var faded: ScooterProviderEntry.Faded? = nil
+    var kinds: ScooterVehicleChoice = .scooters
     let action: () -> Void
     @ScaledMetric(relativeTo: .subheadline) private var checkSize: CGFloat = 20
 
@@ -1336,7 +1342,7 @@ private struct ProviderListRow: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(
             QuickProviderFilterChip.accessibilityLabel(
-                title: accessibilityTitle, count: count, isDown: isDown, faded: faded
+                title: accessibilityTitle, count: count, isDown: isDown, faded: faded, kinds: kinds
             )
         )
         .accessibilityValue(isShown ? String(localized: "Shown") : String(localized: "Hidden"))
@@ -1554,7 +1560,7 @@ private struct DockLeadButton: View {
                         .contentTransition(.numericText())
 
                     VStack(alignment: .leading, spacing: 3) {
-                        Text(String(localized: "to the nearest scooter"))
+                        Text(lead.nearestText)
                             .designFont(14.5, .bold, relativeTo: .subheadline)
                         HStack(alignment: .firstTextBaseline, spacing: 6) {
                             Circle()
@@ -1582,11 +1588,11 @@ private struct DockLeadButton: View {
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(lead.accessibilityLabel)
-        .accessibilityHint(String(localized: "Shows scooter details"))
+        .accessibilityHint(lead.scooter.kind.detailsHint)
         // Voice Control answers to what it shows: "62 m to the nearest scooter".
         .voiceControlNames([
-            "\(lead.distance) \(String(localized: "to the nearest scooter"))",
-            String(localized: "to the nearest scooter"),
+            "\(lead.distance) \(lead.nearestText)",
+            lead.nearestText,
             lead.accessibilityLabel
         ])
     }
@@ -1667,7 +1673,7 @@ private struct ScooterCard: View {
                     } label: {
                         Label(
                             String(format: String(localized: "Open in %@"), providerName),
-                            systemImage: "scooter"
+                            systemImage: scooter.kind.symbol
                         )
                     }
                     .dockActionStyle(prominent: true)
@@ -1703,7 +1709,7 @@ private struct ScooterCard: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityHint(String(localized: "Centers this scooter on the map"))
+                .accessibilityHint(scooter.kind.centerHint)
             } else {
                 Button {
                     model.focusOnScooter(scooter)
@@ -1712,7 +1718,7 @@ private struct ScooterCard: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(providerName)
-                .accessibilityHint(String(localized: "Centers this scooter on the map"))
+                .accessibilityHint(scooter.kind.centerHint)
 
                 if model.isLocating {
                     titleBlock {
@@ -1740,7 +1746,7 @@ private struct ScooterCard: View {
 
             Spacer(minLength: 4)
 
-            DockCloseButton(accessibilityLabel: String(localized: "Close scooter details")) {
+            DockCloseButton(accessibilityLabel: scooter.kind.closeLabel) {
                 model.selectScooter(nil)
             }
         }
@@ -1765,9 +1771,15 @@ private struct ScooterCard: View {
 
     private func titleBlock(@ViewBuilder subtitle: () -> some View) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(providerName)
-                .designFont(19, .heavy, relativeTo: .headline)
-                .tracking(-0.38)
+            // A bike's says what it is beside the app's name: "E-bike" or "Bike".
+            HStack(alignment: .firstTextBaseline, spacing: 7) {
+                Text(providerName)
+                    .designFont(19, .heavy, relativeTo: .headline)
+                    .tracking(-0.38)
+                if let tag = scooter.kind.tag {
+                    QuietTag(text: tag, foreground: ScooterPalette.dockQuiet, border: ScooterPalette.dockHairline)
+                }
+            }
             subtitle()
                 .designFont(12.5, relativeTo: .footnote)
         }
@@ -1929,10 +1941,17 @@ private struct CardFigureCell: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 5) {
             HStack(alignment: .firstTextBaseline, spacing: 2) {
-                Text(figure.value)
-                    .designFont(25, .black, relativeTo: .title2)
-                    .tracking(-1)
-                    .monospacedDigit()
+                if figure.kind == .pedal {
+                    // A bike with no motor has no battery to give: a bicycle stands where its figure would.
+                    Image(systemName: "bicycle")
+                        .designFont(22, .bold, relativeTo: .title2)
+                        .accessibilityHidden(true)
+                } else {
+                    Text(figure.value)
+                        .designFont(25, .black, relativeTo: .title2)
+                        .tracking(-1)
+                        .monospacedDigit()
+                }
                 if let unit = figure.unit {
                     Text(unit)
                         .designFont(12, .bold, relativeTo: .caption)
@@ -2138,7 +2157,25 @@ enum RidePriceFormatter {
     private static let wholeUnitCurrencies: Set<String> = ["HUF", "KZT", "UZS"]
 }
 
-/// Filters: a minimum range and the providers to show. Choices apply at
+/// The small, quiet tag beside a heading or a name: "Beta" beside Vehicles in the filters, "E-bike" or "Bike"
+/// beside a bike's app on its card.
+struct QuietTag: View {
+    let text: String
+    let foreground: Color
+    let border: Color
+
+    var body: some View {
+        Text(verbatim: text)
+            .font(.caption2.weight(.semibold))
+            .foregroundStyle(foreground)
+            .lineLimit(1)
+            .padding(.horizontal, 6)
+            .padding(.vertical, 1)
+            .overlay(Capsule().strokeBorder(border, lineWidth: 1))
+    }
+}
+
+/// Filters: the vehicles, a minimum range and the providers to show. Choices apply at
 /// once, so the button at the bottom can say what the map will show.
 struct ScooterFilterSheet: View {
     @Bindable var model: ScooterMapModel
@@ -2156,7 +2193,11 @@ struct ScooterFilterSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
-                    rangeFilter
+                    vehicleFilter
+                    // With bikes alone the range judges nothing: no minimum is sent, and the slider goes.
+                    if model.vehicleChoice.includesScooters {
+                        rangeFilter
+                    }
                     providerFilters
                 }
                 .padding(.horizontal, 20)
@@ -2185,6 +2226,40 @@ struct ScooterFilterSheet: View {
         }
         // No least height: in a short window the popover gets less, and the list scrolls.
         .frame(minWidth: inPopover ? 360 : nil, idealWidth: inPopover ? 400 : nil, idealHeight: inPopover ? wholeHeight : nil)
+    }
+
+    /// "Vehicles" with a quiet Beta tag beside it, over Scooters | Bikes | Both (docs/bikes-beta.md), as the Units
+    /// of Settings are chosen; while bikes are shown, one quiet line says that not every app's are on the map yet.
+    private var vehicleFilter: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .firstTextBaseline, spacing: 7) {
+                sectionHeader("Vehicles")
+                QuietTag(
+                    text: String(localized: "Beta"),
+                    foreground: ScooterPalette.secondaryText,
+                    border: ScooterPalette.secondaryText.opacity(0.35)
+                )
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(.isHeader)
+
+            Picker(String(localized: "Vehicles"), selection: $model.vehicleChoice) {
+                ForEach(ScooterVehicleChoice.allCases) { choice in
+                    Text(verbatim: choice.title)
+                        .tag(choice)
+                }
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+
+            if model.vehicleChoice.includesBikes {
+                Text("Bikes are new: not every app’s bikes are on the map yet.")
+                    .font(.footnote)
+                    .foregroundStyle(ScooterPalette.secondaryText)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, 4)
+            }
+        }
     }
 
     /// "Range" with the minimum beside it, "Any" or "5 km+", over a slider in whole kilometres up to 30, or
@@ -2234,6 +2309,15 @@ struct ScooterFilterSheet: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.horizontal, 4)
             }
+
+            // Every bike passes, whatever the minimum.
+            if model.vehicleChoice == .both {
+                Text("The range applies to scooters only.")
+                    .font(.footnote)
+                    .foregroundStyle(ScooterPalette.secondaryText)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, 4)
+            }
         }
     }
 
@@ -2245,7 +2329,7 @@ struct ScooterFilterSheet: View {
                 let entries = model.filterProviders
                 if entries.isEmpty {
                     // No provider operates in this part of the map.
-                    Text(String(localized: "No scooter data here yet"))
+                    Text(model.vehicleChoice.noDataText)
                         .font(.subheadline)
                         .foregroundStyle(ScooterPalette.secondaryText)
                         .padding(.horizontal, 14)
@@ -2398,7 +2482,7 @@ struct ScooterFilterSheet: View {
     /// a new minimum is still on its way there is no count to promise.
     private var showResultsTitle: String {
         if case .finding = model.dock {
-            return String(localized: "Finding scooters…")
+            return model.vehicleChoice.findingText
         }
         return model.showResultsTitle
     }
@@ -2413,14 +2497,7 @@ struct ScooterFilterSheet: View {
 
     private func providerAccessibilityLabel(_ entry: ScooterProviderEntry) -> String {
         if entry.isDown { return entry.downLabel }
-        if entry.count == 1 {
-            return String(format: String(localized: "%@, one scooter"), entry.provider.name)
-        }
-        return String(
-            format: String(localized: "%@, %lld scooters"),
-            entry.provider.name,
-            Int64(entry.count)
-        )
+        return model.vehicleChoice.providerCount(entry.provider.name, count: entry.count)
     }
 }
 

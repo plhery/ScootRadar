@@ -10,6 +10,8 @@ struct ScooterSearchIsland: View {
     let state: ScooterSearchBarState
     @Binding var isSearching: Bool
     let hasActiveFilters: Bool
+    /// The vehicles shown, whose words the bar's line says: "Bikes near this place".
+    var kinds = ScooterVehicleChoice.scooters
     /// The last place chosen in the search, offered again while nothing is typed.
     var recentPlace: MapDestination?
     /// The covered cities nearest to the map centre.
@@ -109,10 +111,10 @@ struct ScooterSearchIsland: View {
                 .padding(.vertical, -Self.collapsedPadding)
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(state.accessibilityLabel)
+            .accessibilityLabel(state.accessibilityLabel(kinds: kinds))
             .accessibilityHint(state.accessibilityHint ?? "")
             // Voice Control answers to what the bar shows, the place's name.
-            .voiceControlNames([state.title, state.accessibilityLabel])
+            .voiceControlNames([state.title, state.accessibilityLabel(kinds: kinds)])
 
             if case .place = state {
                 Button {
@@ -209,7 +211,7 @@ struct ScooterSearchIsland: View {
                 // A long place name is cut short. The bar's own sentences shrink
                 // further instead: "Recherche de votre position…" on a narrow phone.
                 .minimumScaleFactor(showsPlace ? 0.9 : 0.8)
-            if let subtitle = state.subtitle, !usesAccessibilityLayout {
+            if let subtitle = state.subtitle(kinds: kinds), !usesAccessibilityLayout {
                 // Beside the clear button the line is too long for narrow
                 // phones and for Italian, so it may take a second line.
                 Text(subtitle)

@@ -457,6 +457,7 @@ struct ScooterMapScreen: View {
             state: model.searchBarState,
             isSearching: $searchIsExpanded,
             hasActiveFilters: model.hasActiveFilters,
+            kinds: model.vehicleChoice,
             recentPlace: model.recentPlace,
             nearbyCities: searchIsExpanded ? model.nearbyCities.map(\.city) : [],
             near: searchIsExpanded ? model.searchNear : nil,
