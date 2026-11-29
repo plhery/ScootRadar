@@ -229,9 +229,10 @@ function invalidBeamField(v: Record<string, unknown>) {
   return `${field} ${String(JSON.stringify(v[field])).slice(0, 20)}`;
 }
 /**
- * The standing scooters of a reply in the system's city and bounds. A scooter whose id, city or
+ * The standing scooters of a reply in the system's city and bounds, and since bikes came in beta its e-bikes
+ * (`EBIKE`, vehicle_type "ebike"), with their charge (docs/bikes-beta.md). A scooter whose id, city or
  * position fails the checks is left out, its first wrong field added to `malformed`: one such
- * scooter used to fail its whole region's collection.
+ * scooter used to fail its whole region's collection. Such a bike is left out alone, and counts for nothing.
  */
 export function parseBeamVehicles(payload: unknown, system: RegionalScooterSystem, malformed: string[] = []): BeamScooter[] {
   if (!Array.isArray(payload) || payload.length > 30_000) throw new Error('Invalid Beam vehicle list');
@@ -239,21 +240,23 @@ export function parseBeamVehicles(payload: unknown, system: RegionalScooterSyste
   for (const entry of payload) {
     const v = object(entry);
     if (!v || !['ESCOOTER', 'EBIKE', 'EMOPED', 'ESCOOTER_SEATED', ''].includes(String(v.formFactor))) throw new Error('Invalid Beam vehicle type');
-    if (v.formFactor !== 'ESCOOTER') continue;
+    if (v.formFactor !== 'ESCOOTER' && v.formFactor !== 'EBIKE') continue;
+    const bike = v.formFactor === 'EBIKE';
     if (!Number.isSafeInteger(v.id) || (v.id as number) <= 0 || !Number.isSafeInteger(v.cityId) ||
       typeof v.latitude !== 'number' || typeof v.longitude !== 'number' || !Number.isFinite(v.latitude) ||
       !Number.isFinite(v.longitude) || Math.abs(v.latitude) > 85 || Math.abs(v.longitude) > 180) {
-      malformed.push(invalidBeamField(v));
+      if (!bike) malformed.push(invalidBeamField(v));
       continue;
     }
     if (v.cityId !== system.beamAppCity || !boundsContainPoint(system.bounds, v.latitude, v.longitude)) continue;
+    // One id for every form factor, Beam's vehicle's: a bike's is never a scooter's.
     const id = `beam:${v.id}`;
     // A charge Beam does not know is unknown, as for the other app maps: on 26 October 2026 one
     // scooter's 255 in Cheongju failed the region's every collection.
     const battery = Number.isInteger(v.batteryLevel) && (v.batteryLevel as number) >= 0 && (v.batteryLevel as number) <= 100
       ? v.batteryLevel as number : null;
     vehicles.set(id, { provider: 'beam', vehicle_id: id, lat: v.latitude, lng: v.longitude,
-      battery, range_m: null, deep_link: null, distance_m: null });
+      battery, range_m: null, deep_link: null, distance_m: null, ...bike && { vehicle_type: 'ebike' } });
   }
   return [...vehicles.values()];
 }
@@ -269,8 +272,9 @@ export async function collectBeamRegion(system: RegionalScooterSystem,
     const batch = await api.vehicles(cells.slice(index, index + BATCH_SIZE), system.center, observedAt + 90_000);
     for (const vehicle of parseBeamVehicles(batch, system, malformed)) vehicles.set(vehicle.vehicle_id, vehicle);
   }
-  // Every scooter malformed is Beam's format changing, not one scooter's record: the map is kept.
-  if (malformed.length && !vehicles.size) throw new Error(`Invalid Beam scooter ${malformed[0]}`);
+  // Every scooter malformed is Beam's format changing, not one scooter's record: the map is kept. Its bikes
+  // keep no map whose scooters all fail, as before they were kept.
+  if (malformed.length && ![...vehicles.values()].some(vehicle => !vehicle.vehicle_type)) throw new Error(`Invalid Beam scooter ${malformed[0]}`);
   if (malformed.length) {
     console.warn(JSON.stringify({ event: 'beam_scooters_malformed', system: system.id, count: malformed.length, first: malformed[0] }));
   }

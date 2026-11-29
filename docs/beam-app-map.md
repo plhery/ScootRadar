@@ -34,17 +34,20 @@ The location headers are required: a valid rider token without them returns
 `Invalid location`. No device fingerprint, app signing key, attestation or
 Google token is needed by the collector.
 
-Only `ESCOOTER` becomes a vehicle; e-bikes, mopeds, seated scooters and the
-observed unclassified empty form factor are excluded. Markers use stable
-`beam:<numeric id>` identities, coordinates and percentage charge. Range,
+`ESCOOTER` becomes a scooter and, since bikes came in beta
+([bikes-beta.md](bikes-beta.md)), `EBIKE` a bike of `vehicle_type` `"ebike"`,
+with its charge; mopeds, seated scooters and the observed unclassified empty
+form factor are excluded. Markers use stable `beam:<numeric id>` identities,
+one id space for every form factor, coordinates and percentage charge. Range,
 price and per-vehicle rental links remain unknown. Each response is filtered
 by the reviewed `cityId` and bounds, because overlapping H3 cells also contain
 neighboring regions' scooters. An unknown nonempty form factor fails the
 collection instead of silently replacing its map. A standing scooter whose id,
 city or position is malformed is left out and logged as
 `beam_scooters_malformed`, with its first wrong field; the collection fails
-only when every scooter is, as a change of Beam's format would make them. A
-charge outside 0 to 100 is unknown.
+only when every scooter is, as a change of Beam's format would make them,
+whatever bikes stand. A malformed bike is left out alone, neither logged nor
+counted. A charge outside 0 to 100 is unknown.
 
 Each city's reviewed envelope is covered by overlapping resolution-8 H3 cells,
 including cells crossing its boundary. Batches contain at most 500 cells. Eight

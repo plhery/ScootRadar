@@ -63,7 +63,7 @@ describe('Beam H3 collection', () => {
   });
 
   it('keeps only standing scooters in the reviewed city and envelope, deduplicating stable ids', () => {
-    const vehicles = parseBeamVehicles([scooter(), scooter({ batteryLevel: 80 }), scooter({ id: 2, formFactor: 'EBIKE' }),
+    const vehicles = parseBeamVehicles([scooter(), scooter({ batteryLevel: 80 }), scooter({ id: 2, formFactor: 'EMOPED' }),
       scooter({ id: 3, formFactor: 'ESCOOTER_SEATED' }), scooter({ id: 4, cityId: 12 }),
       scooter({ id: 5, latitude: -20 }), scooter({ id: 6, formFactor: '' })], region);
     expect(vehicles).toEqual([{ provider: 'beam', vehicle_id: 'beam:91', lat: -12.46, lng: 130.85, battery: 80,
@@ -72,6 +72,35 @@ describe('Beam H3 collection', () => {
       expect(() => parseBeamVehicles(payload, region)).toThrow('Invalid Beam');
     }
     expect(parseBeamVehicles([], region)).toEqual([]);
+  });
+
+  it('keeps the e-bikes beside the scooters, with their charge and no price, and still no moped or seated scooter', () => {
+    const vehicles = parseBeamVehicles([scooter(), scooter({ id: 2, formFactor: 'EBIKE', batteryLevel: 63 }),
+      scooter({ id: 3, formFactor: 'EBIKE', batteryLevel: 255 }), scooter({ id: 4, formFactor: 'EMOPED' }),
+      scooter({ id: 5, formFactor: 'ESCOOTER_SEATED' }), scooter({ id: 6, formFactor: 'EBIKE', cityId: 12 })], region);
+    expect(vehicles).toEqual([
+      { provider: 'beam', vehicle_id: 'beam:91', lat: -12.46, lng: 130.85, battery: 74, range_m: null, deep_link: null, distance_m: null },
+      { provider: 'beam', vehicle_id: 'beam:2', lat: -12.46, lng: 130.85, battery: 63, range_m: null, deep_link: null, distance_m: null,
+        vehicle_type: 'ebike' },
+      { provider: 'beam', vehicle_id: 'beam:3', lat: -12.46, lng: 130.85, battery: null, range_m: null, deep_link: null, distance_m: null,
+        vehicle_type: 'ebike' },
+    ]);
+    expect(vehicles[0]).not.toHaveProperty('vehicle_type');
+  });
+
+  it('leaves out a malformed bike alone, and fails the collection when every scooter is malformed, bikes or not', async () => {
+    const malformed: string[] = [];
+    expect(parseBeamVehicles([scooter({ id: 2, formFactor: 'EBIKE', latitude: 91 }), scooter()], region, malformed)
+      .map(vehicle => vehicle.vehicle_id)).toEqual(['beam:91']);
+    expect(malformed).toEqual([]);
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    await expect(collectBeamRegion(region, { vehicles: async () => [scooter({ latitude: 91 }), scooter({ id: 2, formFactor: 'EBIKE' })] }))
+      .rejects.toThrow('Invalid Beam scooter latitude 91');
+    const bikes = await collectBeamRegion(region, { vehicles: async () => [scooter({ id: 2, formFactor: 'EBIKE', latitude: 91 }),
+      scooter({ id: 3, formFactor: 'EBIKE' })] });
+    expect(bikes.vehicles.map(vehicle => [vehicle.vehicle_id, vehicle.vehicle_type])).toEqual([['beam:3', 'ebike']]);
+    expect(warn).not.toHaveBeenCalled();
+    warn.mockRestore();
   });
 
   it('leaves out a malformed scooter, and fails the collection only when every one is', async () => {
