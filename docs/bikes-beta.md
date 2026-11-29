@@ -1,0 +1,83 @@
+# Bikes beside scooters (beta)
+
+From 29 November 2026 the map can show shared bikes and e-bikes beside its scooters. It is a beta: the cache
+shows the free-floating bikes of the feeds and app maps it already reads, not every operator's, and every app
+starts on scooters, as before, until its reader picks Bikes or Both in the filters. The feasibility study and
+the designs this follows: https://claude.ai/artifact/4U9UgPaiGZHrNLb2PFU8Nj (private).
+
+## The API
+
+**Request.** `vehicles` is a comma-separated list of the kinds asked for: `scooter`, `bike`, or both.
+`vehicles=bike` asks for bikes alone, `vehicles=scooter,bike` for both. A request that names none is given
+scooters alone, exactly as before: every app built before bikes asks that way, and the apps send nothing for
+Scooters, so that their requests, and the answers the Worker and Cloudflare keep, stay the same. An unknown kind
+is refused (400, "Unknown vehicle type").
+
+**Answer** (`data/scooter-api.schema.json`):
+
+- `Vehicle.vehicle_type`: `"ebike"` (a bike with a motor) or `"bike"` (pedalled); absent for a scooter. A plain
+  string, not an enum: an app shows a value it does not know as a bike.
+- `ScooterCluster.bikes`: of `count`, the bikes; absent for none. The city totals' groups have it too.
+- `bikeProviders`: of `providers`, each app's bikes; absent where the answer has none. An app's scooters are
+  `providers[app] - (bikeProviders[app] ?? 0)`.
+- `meta.totalVehicles` counts both kinds, as `providers` does.
+
+**Rules.**
+
+- The range minimum (`minRange`) and the older apps' `minBattery` judge scooters alone: a bike rides with a flat
+  battery, and a pedal bike has none. Every bike asked for is given, whatever the minimum.
+- `batteryRanges` are the scooters' only: a bike's range is never estimated from its app's scooter battery
+  figure. A bike has a `range_m` only where its feed reports one, and a battery only where it reports one.
+- A bike is priced only where its own feed prices it (a GBFS plan of its own type, an app map's price for it):
+  never with the operator's listed scooter price (`data/listed-prices.json`), nor a plan the cache takes to be
+  the scooters'.
+- Night bans and seasonal pauses (`data/rental-curfews.json`, `seasonalPauses.ts`) are scooter rules: the apps
+  say nothing of them to a reader asking for bikes alone. Zones and parking stay as they are, the operator's.
+- Docked bikes, at a station, are not shown (phase 3: a station object, with its count).
+
+**Where the bikes come from.** GBFS feeds that list bikes beside their scooters (Lime's, Dott's, Voi's, Bolt's,
+Bird's, Veo's, Lyft's and others' public feeds), and the app maps whose answers already hold them: Bolt, Dott,
+Voi, Bird, Beam, JET (free-floating), Whoosh, Swing, GCOO, Alpaca, Kickgoing and Atom. Not yet: Lime's,
+RideMovi's, BinBin's and Skyss's app maps, which would each need more requests, Ryde's bridge, docked bike
+shares, and towns with bikes and no scooters, which the coverage catalogs (compiled into the apps) leave out.
+
+## The apps
+
+The same on the web, the iPhone and Android:
+
+1. **A setting, Scooters (the default), Bikes or Both,** kept like the others. Sent as `vehicles=bike` or
+   `vehicles=scooter,bike`; nothing for Scooters. On the web it is also in the page's address, `vehicles=bike`
+   or `vehicles=scooter,bike`, as `minRange` is.
+2. **In the Filters sheet, at the top:** the heading "Vehicles" with a small "Beta" tag beside it, and a
+   segmented control Scooters | Bikes | Both. With Bikes or Both chosen, one quiet line under it: "Bikes are
+   new: not every app's bikes are on the map yet." With Bikes alone, the range slider is hidden (it applies to
+   nothing) and no `minRange` is sent; with Both, a line under the slider says "The range applies to scooters
+   only." Reset puts it back to Scooters. A choice other than Scooters counts as an active filter.
+3. **Markers:** a scooter's stays as it is, round. A bike's is a rounded square, in the same provider colour
+   with the same initial, at every size the app draws, the far-zoom dots included. Groups (clusters) stay as
+   they are.
+4. **The card:** beside the app's name, "E-bike" or "Bike". A bike without a battery shows "Pedal bike" where
+   the battery would be. Its range only where the vehicle reports one, never estimated from `batteryRanges`.
+   Its price only where it has one.
+5. **Words:** in Bikes, "bike"/"bikes"; in Both, "vehicle"/"vehicles": the map's total ("12 bikes on this
+   map"), the nearest line ("to the nearest bike"), the Filters button ("Show 12 vehicles"), the empty and
+   filtered states, and the accessibility labels. Scooters keeps every word it has today.
+6. **Notices:** the night-ban and off-season notices are not shown with Bikes alone.
+7. **The range filter on the device** (where an app filters too) passes every bike, as the cache does.
+
+### The strings both native apps share
+
+The iPhone's `ios/ScootRadar/*.lproj/Localizable.strings` (en, de, es, fr, is, it, nb, nl, pt), which the
+Android app reads too (`android/core/build.gradle.kts`), have these keys, the English text as its key:
+
+| Where | Keys |
+|---|---|
+| Filters | `Vehicles`, `Scooters`, `Bikes`, `Both`, `Beta`, `Bikes are new: not every app’s bikes are on the map yet.`, `The range applies to scooters only.` |
+| Filters button | `Show 0 bikes`, `Show 1 bike`, `Show %lld bikes`, `Show 0 vehicles`, `Show 1 vehicle`, `Show %lld vehicles` |
+| Map total | `bike nearby`, `bikes nearby`, `vehicle nearby`, `vehicles nearby`, `bike on this map`, `bikes on this map`, `vehicle on this map`, `vehicles on this map` |
+| Nearest | `to the nearest bike`, `to the nearest vehicle`, `Nearest bike: %1$@, %2$@ away, %3$lld min on foot. Show details.`, `Nearest bike: %1$@, %2$@ away, %3$lld min on foot`, `Nearest vehicle: %1$@, %2$@ away, %3$lld min on foot. Show details.`, `Nearest vehicle: %1$@, %2$@ away, %3$lld min on foot` |
+| Empty and filtered | `No bikes here right now. Zoom out or move the map.`, `No vehicles here right now. Zoom out or move the map.`, `No bike data here yet`, `No vehicle data here yet`, `No bikes match your filters here`, `No vehicles match your filters here`, `1 bike hidden by your filters`, `%lld bikes hidden by your filters`, `1 vehicle hidden by your filters`, `%lld vehicles hidden by your filters`, `Finding bikes…`, `Finding vehicles…` |
+| Card and markers | `E-bike`, `Bike`, `Pedal bike`, `%@ e-bike`, `%@ bike`, `Shows bike details`, `Close bike details`, `Centers this bike on the map` |
+| Groups | `%@, %lld vehicles`, `%@, one vehicle`, `Zooms in to show individual vehicles` |
+
+Android's own wording, where it has any, goes in `android/strings/*.strings`.
