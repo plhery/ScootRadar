@@ -37,7 +37,7 @@ export const alpacaMapRequests = { status: 0 };
 const object = (value: unknown): Record<string, unknown> | undefined =>
   value !== null && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : undefined;
 
-interface AlpacaScooter { id: string; lat: number; lng: number; battery: number | null }
+interface AlpacaScooter { id: string; lat: number; lng: number; battery: number | null; vehicle_type?: 'ebike' }
 interface AlpacaPoint { lat: number; lng: number }
 type Timed<T> = { at: number } & T;
 export interface AlpacaCell { lat: number; lng: number; bounds: MapBounds }
@@ -81,8 +81,9 @@ function list(payload: unknown, field: string): unknown[] {
 }
 
 /**
- * The ridable kickboards of a read around a point; its e-bikes (E_BIKE) are left out. A vehicle
- * beyond the map's known reach fails the read, as the cells would no longer fit the circle it reads.
+ * The ridable kickboards of a read around a point, and since bikes came in beta its e-bikes (E_BIKE, vehicle_type
+ * "ebike"), with their charge; any other type is left out. A vehicle beyond the map's known reach fails the read, as
+ * the cells would no longer fit the circle it reads.
  */
 export function parseAlpacaScooters(payload: unknown, lat: number, lng: number): AlpacaScooter[] {
   const scooters: AlpacaScooter[] = [];
@@ -96,10 +97,11 @@ export function parseAlpacaScooters(payload: unknown, lat: number, lng: number):
       throw new Error('Invalid Alpaca vehicle');
     }
     if (Math.hypot(position.lat - lat, position.lng - lng) > REACH + REACH_TOLERANCE) throw new Error('Alpaca map read beyond its known reach');
-    if (type !== 'KICKBOARD') continue;
+    if (type !== 'KICKBOARD' && type !== 'E_BIKE') continue;
     const level = status!.batteryPercentage;
     const battery = typeof level === 'number' && Number.isInteger(level) && level >= 0 && level <= 100 ? level : null;
-    scooters.push({ id: vehicle.id, ...position, battery });
+    // One list of ridable vehicles, one id space: an e-bike's id is never a kickboard's.
+    scooters.push({ id: vehicle.id, ...position, battery, ...type === 'E_BIKE' && { vehicle_type: 'ebike' as const } });
   }
   return scooters;
 }
@@ -230,6 +232,7 @@ export async function collectAlpacaRegion(system: RegionalScooterSystem, api: Pi
       // By the operator's own id, so a scooter where two towns' bounds overlap is shown once.
       provider: system.provider, vehicle_id: `alpaca:${scooter.id}`, lat: scooter.lat, lng: scooter.lng,
       battery: scooter.battery, range_m: null, deep_link: null, distance_m: null,
+      ...scooter.vehicle_type && { vehicle_type: scooter.vehicle_type },
     }));
   const found = new Map<string, AlpacaScooter>();
   const progress = new SweepProgress(() => published(found.values()));

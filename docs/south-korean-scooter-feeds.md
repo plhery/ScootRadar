@@ -211,9 +211,12 @@ clusters, and a point read in the last 50 seconds, are shared between towns.
 
 The collector keeps the kickboards (`KICKBOARD`, 7,920 that night, all the
 NAMKYUNG_V2 model but five V1s), with their battery in percent, 31 to 100.
-E-bikes (`E_BIKE`, 1,878) are left out: most of the fleet in the
-Gunpo–Uiwang area, and a third or more in Pyeongtaek, Ansan, Anseong,
-Pocheon, Dongducheon, Guri and Yangju. A scooter's id is Alpaca's, a number.
+E-bikes (`E_BIKE`, 1,878) were left out until bikes came in beta
+([bikes-beta.md](bikes-beta.md)): most of the fleet in the Gunpo–Uiwang
+area, and a third or more in Pyeongtaek, Ansan, Anseong, Pocheon,
+Dongducheon, Guri and Yangju. They are kept now, as `vehicle_type`
+`"ebike"`, with their charge, from the same reads; any other type stays out.
+A vehicle's id is Alpaca's, a number, of one list for both types.
 The app's service areas, 58 groups of polygons about 793 km² in all, one of
 them a test area in Seoul and Sejong, are not read: the clusters are where
 the vehicles are. Hapcheon's and Goryeong's areas had no vehicle that night,
@@ -478,7 +481,9 @@ scooters by town; DART's one read is its whole fleet.
   then fail.
 - **DART's smaller towns:** its 34 scooters in Anseong (25), Pyeongtaek (8)
   and Hwaseong (1) on 26 October, under 30 a town, are not shown.
-- **Alpaca's e-bikes, and its empty areas:** see [Alpaca](#alpaca).
+- **Alpaca's empty areas:** see [Alpaca](#alpaca). Its e-bikes are kept
+  since bikes came in beta, but its towns are those of its kickboards: an
+  area of e-bikes alone, as Gunpo–Uiwang nearly is, has no system.
 - **Zones:** GCOO's polygons and Swing's geofence file hold service areas
   and no-parking zones, but they are not published on the map yet.
 - **Swing in Japan** (`qr.jp.swingmobility.dev`) and **Kickgoing on

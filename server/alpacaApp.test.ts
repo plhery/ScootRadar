@@ -21,13 +21,17 @@ const region = (changes: Partial<RegionalScooterSystem> = {}): RegionalScooterSy
   alpacaAppMap: true, ...changes });
 
 describe('Alpaca map', () => {
-  it('keeps the ridable kickboards around the point, with their battery, and leaves its e-bikes out', () => {
-    expect(parseAlpacaScooters(vehicles([vehicle('14912'),
+  it('keeps the ridable kickboards around the point, with their battery, and its e-bikes, tagged, and no other type', () => {
+    const parsed = parseAlpacaScooters(vehicles([vehicle('14912'),
       vehicle('2', 35.55, 129.32, { vehicleCurrentStatus: { batteryPercentage: 101, coordinate: { type: 'Point', coordinates: [129.32, 35.55] } } }),
-      vehicle('3', 35.54, 129.31, { vehicleModel: { id: '9', vehicleType: { name: 'E_BIKE' } } })]), 35.5384, 129.3114)).toEqual([
+      vehicle('3', 35.54, 129.31, { vehicleModel: { id: '9', vehicleType: { name: 'E_BIKE' } } }),
+      vehicle('4', 35.54, 129.31, { vehicleModel: { id: '11', vehicleType: { name: 'MOPED' } } })]), 35.5384, 129.3114);
+    expect(parsed).toEqual([
       { id: '14912', lat: 35.5384, lng: 129.3114, battery: 64 },
       { id: '2', lat: 35.55, lng: 129.32, battery: null },
+      { id: '3', lat: 35.54, lng: 129.31, battery: 64, vehicle_type: 'ebike' },
     ]);
+    expect(parsed[0]).not.toHaveProperty('vehicle_type');
     expect(parseAlpacaScooters(vehicles([]), 35.5, 129.3)).toEqual([]);
   });
 
@@ -79,13 +83,15 @@ describe('Alpaca map', () => {
       scooters: vi.fn(async () => ({ at: now, scooters: [
         { id: '1', lat: 35.5384, lng: 129.3114, battery: 64 },
         { id: '2', lat: 35.7, lng: 129.3114, battery: 30 },
+        { id: '3', lat: 35.5385, lng: 129.3114, battery: 77, vehicle_type: 'ebike' as const },
       ] })),
     };
     const read = await collectAlpacaRegion(region(), api);
     expect(api.clusters).toHaveBeenCalledTimes(1);
     expect(api.scooters).toHaveBeenCalledTimes(alpacaCells(bounds, [{ lat: 35.5384, lng: 129.3114 }]).length);
     expect(read).toEqual({ observedAt: now - 5_000, stale: false, vehicles: [{ provider: 'alpaca', vehicle_id: 'alpaca:1',
-      lat: 35.5384, lng: 129.3114, battery: 64, range_m: null, deep_link: null, distance_m: null }] });
+      lat: 35.5384, lng: 129.3114, battery: 64, range_m: null, deep_link: null, distance_m: null }, { provider: 'alpaca',
+      vehicle_id: 'alpaca:3', lat: 35.5385, lng: 129.3114, battery: 77, range_m: null, deep_link: null, distance_m: null, vehicle_type: 'ebike' }] });
     await expect(collectAlpacaRegion(region({ alpacaAppMap: undefined }), api)).rejects.toThrow('Not an Alpaca');
     const everywhere = Array.from({ length: 2_000 }, (_, i) => ({ lat: 35 + (i % 50) * 0.02, lng: 128.5 + Math.floor(i / 50) * 0.03 }));
     api.clusters.mockResolvedValueOnce({ at: now, clusters: everywhere });
