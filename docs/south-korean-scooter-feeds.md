@@ -133,8 +133,15 @@ past 300 cells. Seoul is 90 cells. Kickgoing's and Xingxing's systems of a
 town read the same cells, shared for 50 seconds.
 
 Each keeps its own operator's standing kickboards, with their battery in
-percent: Kickgoing's ids are numbers, Xingxing's hexadecimal. Bikes, and
-TMAP's vehicles, are left out.
+percent: Kickgoing's ids are numbers, Xingxing's hexadecimal. TMAP's
+vehicles are left out. Since bikes came in beta
+([bikes-beta.md](bikes-beta.md)) the parser keeps the operator's bikes
+(`mobility_type` `bike`) too, as `vehicle_type` `"ebike"` where one reports a
+charge and `"bike"` otherwise, the map saying nothing of a motor; but the
+read it makes asks `mobility=kickboard`, so none shows. Asking for bikes too,
+by dropping `mobility`, would make the same requests, but whether the map
+then still answers with `map_radius` 1500, which the cells are drawn for, is
+untested (the investigation's zoom-16 reads without it said 1000). Not done.
 
 ## Swing and Deer
 

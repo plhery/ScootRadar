@@ -18,10 +18,22 @@ const region = (provider: RegionalScooterSystem['provider']): RegionalScooterSys
 describe('Kickgoing map', () => {
   it("keeps Kickgoing's and Xingxing's standing kickboards, with their battery", () => {
     expect(parseKickgoingScooters(payload([vehicle(1), vehicle('a3f9', { provider: 'xingxing', battery_rate: 101 }),
-      vehicle(2, { mobility_type: 'bike' }), vehicle(3, { provider: 'tmap' })]))).toEqual([
+      vehicle(2, { mobility_type: 'moped' }), vehicle(3, { provider: 'tmap' })]))).toEqual([
       { id: '1', provider: 'kickgoing', lat: 37.4979, lng: 127.0276, battery: 64 },
       { id: 'a3f9', provider: 'xingxing', lat: 37.4979, lng: 127.0276, battery: null },
     ]);
+  });
+
+  it("keeps Kickgoing's and Xingxing's bikes too, an e-bike where it reports a charge, and never TMAP's", () => {
+    const parsed = parseKickgoingScooters(payload([vehicle(1), vehicle(2, { mobility_type: 'bike', battery_rate: 77 }),
+      vehicle('b7', { mobility_type: 'bike', provider: 'xingxing', battery_rate: null }),
+      vehicle(4, { mobility_type: 'bike', provider: 'tmap' })]));
+    expect(parsed).toEqual([
+      { id: '1', provider: 'kickgoing', lat: 37.4979, lng: 127.0276, battery: 64 },
+      { id: '2', provider: 'kickgoing', lat: 37.4979, lng: 127.0276, battery: 77, vehicle_type: 'ebike' },
+      { id: 'b7', provider: 'xingxing', lat: 37.4979, lng: 127.0276, battery: null, vehicle_type: 'bike' },
+    ]);
+    expect(parsed[0]).not.toHaveProperty('vehicle_type');
   });
 
   it('rejects clusters, another radius or a broken vehicle instead of reading part of a cell', () => {
@@ -48,11 +60,13 @@ describe('Kickgoing map', () => {
       { id: '1', provider: 'kickgoing' as const, lat: 37.5, lng: 127.03, battery: 64 },
       { id: 'a3f9', provider: 'xingxing' as const, lat: 37.5, lng: 127.03, battery: 12 },
       { id: '2', provider: 'kickgoing' as const, lat: 37.6, lng: 127.03, battery: 30 },
+      { id: '5', provider: 'kickgoing' as const, lat: 37.5, lng: 127.03, battery: 81, vehicle_type: 'ebike' as const },
     ] })) };
     const kickgoing = await collectKickgoingRegion(region('kickgoing'), api);
     expect(api.scooters).toHaveBeenCalledTimes(2);
     expect(kickgoing).toEqual({ observedAt: now, stale: false, vehicles: [{ provider: 'kickgoing', vehicle_id: 'kickgoing:1',
-      lat: 37.5, lng: 127.03, battery: 64, range_m: null, deep_link: null, distance_m: null }] });
+      lat: 37.5, lng: 127.03, battery: 64, range_m: null, deep_link: null, distance_m: null }, { provider: 'kickgoing',
+      vehicle_id: 'kickgoing:5', lat: 37.5, lng: 127.03, battery: 81, range_m: null, deep_link: null, distance_m: null, vehicle_type: 'ebike' }] });
     expect((await collectKickgoingRegion(region('xingxing'), api)).vehicles.map(v => v.vehicle_id)).toEqual(['xingxing:a3f9']);
     await expect(collectKickgoingRegion(region('lime'), api)).rejects.toThrow('Not a Kickgoing');
     await expect(collectKickgoingRegion({ ...region('kickgoing'), bounds: { south: 37, north: 38, west: 126.5, east: 127.5 } }, api))

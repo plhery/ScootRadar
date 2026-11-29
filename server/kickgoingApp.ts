@@ -3,6 +3,7 @@ import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
 import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterFeeds';
 import { systemServesPoint } from '../src/lib/townOutlines';
 import type { MapBounds, Vehicle } from '../src/lib/types';
+import type { BikeType } from '../src/lib/vehicleKinds';
 import { Pacer } from './sweeps';
 
 const ORIGIN = 'https://api.kickgoing.io/v4/kickscooters';
@@ -23,7 +24,7 @@ const object = (value: unknown): Record<string, unknown> | undefined =>
 
 /** The operators whose scooters Kickgoing's map shows: its own and its ally Xingxing's. */
 export type KickgoingProvider = 'kickgoing' | 'xingxing';
-interface KickgoingScooter { id: string; provider: KickgoingProvider; lat: number; lng: number; battery: number | null }
+interface KickgoingScooter { id: string; provider: KickgoingProvider; lat: number; lng: number; battery: number | null; vehicle_type?: BikeType }
 interface Cell { lat: number; lng: number; bounds: MapBounds }
 type TimedScooters = { scooters: KickgoingScooter[]; at: number };
 interface ClientOptions { fetch?: typeof fetch; now?: () => number; intervalMs?: number; timeoutMs?: number }
@@ -49,7 +50,12 @@ async function jsonBody(response: Response, maxBytes: number): Promise<unknown> 
   catch { throw new Error('Kickgoing returned invalid JSON'); }
 }
 
-/** The standing scooters of a zoom-15 read; its bikes, and TMAP's, are left out. */
+/**
+ * The standing scooters of a zoom-15 read, Kickgoing's and Xingxing's, and since bikes came in beta their bikes
+ * (docs/bikes-beta.md): TMAP's are left out. The map says nothing of a bike's motor, so one is an e-bike when it
+ * reports a charge, and pedalled otherwise. The read the client makes (mobility=kickboard) lists kickboards alone, so
+ * in practice none is.
+ */
 export function parseKickgoingScooters(payload: unknown): KickgoingScooter[] {
   const data = object(payload);
   // Another radius, or clusters, would leave parts of a cell unread.
@@ -64,10 +70,13 @@ export function parseKickgoingScooters(payload: unknown): KickgoingScooter[] {
     if (!vehicle || typeof id !== 'string' || !/^[A-Za-z0-9_-]{1,64}$/.test(id) || typeof lat !== 'number' || typeof lng !== 'number' ||
       !Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180 ||
       typeof vehicle.mobility_type !== 'string' || typeof vehicle.provider !== 'string') throw new Error('Invalid Kickgoing vehicle');
-    if (vehicle.mobility_type !== 'kickboard' || (vehicle.provider !== 'kickgoing' && vehicle.provider !== 'xingxing')) continue;
+    if ((vehicle.mobility_type !== 'kickboard' && vehicle.mobility_type !== 'bike') ||
+      (vehicle.provider !== 'kickgoing' && vehicle.provider !== 'xingxing')) continue;
     const battery = typeof vehicle.battery_rate === 'number' && Number.isInteger(vehicle.battery_rate) &&
       vehicle.battery_rate >= 0 && vehicle.battery_rate <= 100 ? vehicle.battery_rate : null;
-    scooters.push({ id, provider: vehicle.provider, lat, lng, battery });
+    // One list of the operator's vehicles, one id space: a bike's id is never a kickboard's.
+    scooters.push({ id, provider: vehicle.provider, lat, lng, battery,
+      ...vehicle.mobility_type === 'bike' && { vehicle_type: battery === null ? 'bike' as const : 'ebike' as const } });
   }
   return scooters;
 }
@@ -159,6 +168,7 @@ export async function collectKickgoingRegion(system: RegionalScooterSystem,
     // By the operator's own id, so a scooter where two towns' bounds overlap is shown once.
     provider: system.provider, vehicle_id: `${system.provider}:${scooter.id}`, lat: scooter.lat, lng: scooter.lng,
     battery: scooter.battery, range_m: null, deep_link: null, distance_m: null,
+    ...scooter.vehicle_type && { vehicle_type: scooter.vehicle_type },
   }));
   return { observedAt, stale: false, vehicles };
 }
