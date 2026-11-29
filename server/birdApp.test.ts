@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { BIRD_BRANDS, BIRD_BURST_EVERY_MS, BIRD_CHECKPOINT_MAX_AGE_MS, BIRD_IDLE_GRACE_MS, BIRD_IDLE_INTERVAL_MS, BIRD_PAGE, BIRD_QUERY_INTERVAL_MS, BIRD_UNTRUSTED_HOLD_MS,
-  BIRD_WATCH_MS, BirdClient, BirdSweepCheckpoints, BirdUntrustedMapError, birdVehicle, collectBirdArea, parseBirdReply, sweepBirdArea, sweepScope,
+  BIRD_WATCH_MS, BirdClient, BirdSweepCheckpoints, BirdUntrustedMapError, birdVehicle, collectBirdArea, parseBirdReply, savedScooter, sweepBirdArea, sweepScope,
   withBirdAppCollectors, type BirdScooter } from './birdApp';
 import type { NearestProgress } from './nearestSweep';
 import { currentCollection, withinCollection } from './sweeps';
@@ -34,7 +34,7 @@ const north = (count: number, extra: Record<string, unknown> = {}) =>
 describe('Bird map replies', () => {
   it('keeps the rentable scooters of both brands its map shows, and vouches for its radius unless the page is full', () => {
     const birds = [...north(2), bird(at.lat + 0.0003, at.lng, { brand_id: SPIN, battery_level: null, estimated_range: -1 }),
-      bird(at.lat + 0.0004, at.lng, { captive: true }), bird(at.lat + 0.0005, at.lng, { vehicle_class: 'bicycle' })];
+      bird(at.lat + 0.0004, at.lng, { captive: true }), bird(at.lat + 0.0005, at.lng, { vehicle_class: 'moped' })];
     const reply = parseBirdReply({ birds, cell_ids: [CELL] }, at.lat, at.lng, 5_000);
     expect(reply.scooters.map(scooter => scooter.brand)).toEqual(['bird', 'bird', 'spin']);
     expect(reply.scooters[0]).toMatchObject({ lat: birds[0].location.latitude, lng: at.lng, battery: 70, range: 12_000 });
@@ -46,9 +46,32 @@ describe('Bird map replies', () => {
     const last = full.at(-1)!.location;
     expect(parseBirdReply({ birds: full, cell_ids: [CELL] }, at.lat, at.lng, 5_000).completeM)
       .toBeCloseTo(haversineM(at.lat, at.lng, last.latitude, last.longitude) * 0.997 - 1);
-    // Captive vehicles and bicycles fill the page too.
+    // Captive vehicles fill the page too.
     expect(parseBirdReply({ birds: north(BIRD_PAGE, { captive: true }), cell_ids: [CELL] }, at.lat, at.lng, 5_000).completeM).toBeLessThan(2_600);
     expect(parseBirdReply({ birds: north(3), cell_ids: [CELL], reached_response_limit: true }, at.lat, at.lng, 5_000).completeM).toBeLessThan(30);
+  });
+
+  it('keeps the rentable bicycles beside the scooters, as e-bikes with their own battery and range, and no moped', () => {
+    const birds = [...north(1), bird(at.lat + 0.0002, at.lng, { vehicle_class: 'bicycle', battery_level: 41, estimated_range: 30_000 }),
+      bird(at.lat + 0.0003, at.lng, { vehicle_class: 'bicycle', brand_id: SPIN, battery_level: null, estimated_range: null }),
+      bird(at.lat + 0.0004, at.lng, { vehicle_class: 'bicycle', captive: true }), bird(at.lat + 0.0005, at.lng, { vehicle_class: 'moped' }),
+      bird(at.lat + 0.0006, at.lng, { vehicle_class: 'cargo' })];
+    const reply = parseBirdReply({ birds, cell_ids: [CELL] }, at.lat, at.lng, 5_000);
+    expect(reply.scooters.map(({ id, brand, battery, range, vehicle_type }) => ({ id, brand, battery, range, vehicle_type }))).toEqual([
+      { id: birds[0].id, brand: 'bird', battery: 70, range: 12_000, vehicle_type: undefined },
+      { id: birds[1].id, brand: 'bird', battery: 41, range: 30_000, vehicle_type: 'ebike' },
+      { id: birds[2].id, brand: 'spin', battery: null, range: null, vehicle_type: 'ebike' },
+    ]);
+    expect(reply.scooters[0]).not.toHaveProperty('vehicle_type');
+    // Bird gives no price: a bike's card has none, nor a scooter's.
+    expect(birdVehicle('bird', reply.scooters[1])).toEqual({ provider: 'bird', vehicle_id: `bird:${birds[1].id}`,
+      lat: birds[1].location.latitude, lng: at.lng, battery: 41, range_m: 30_000, deep_link: null, distance_m: null, vehicle_type: 'ebike' });
+    expect(birdVehicle('bird', reply.scooters[0])).not.toHaveProperty('vehicle_type');
+    // Every vehicle, the moped and the cargo one too, still counts toward the page.
+    expect(reply.completeM).toBeCloseTo(5_000 * 0.997 - 1);
+    // A sweep saved across a restart keeps its bikes as bikes, and takes no other type.
+    expect(reply.scooters.every(savedScooter)).toBe(true);
+    expect(savedScooter({ ...reply.scooters[1], vehicle_type: 'moped' })).toBe(false);
   });
 
   it('publishes a battery as a whole percent, as the answer\'s schema says, which the iPhone app decodes no other way', () => {
@@ -274,14 +297,14 @@ describe('Bird map client', () => {
   });
 });
 
-interface Placed { id: string; brand_id: string; lat: number; lng: number; captive?: boolean }
+interface Placed { id: string; brand_id: string; lat: number; lng: number; captive?: boolean; vehicle_class?: string }
 /** Bird's map over these vehicles: the 250 nearest within the radius, nearest first, with their cells. */
 function simulated(vehicles: () => readonly Placed[]) {
   const api = { nearest: vi.fn(async (lat: number, lng: number, radiusM = 5_000) => {
     const birds = vehicles().map(vehicle => ({ vehicle, distance: haversineM(lat, lng, vehicle.lat, vehicle.lng) }))
       .filter(entry => entry.distance <= radiusM).sort((a, b) => a.distance - b.distance).slice(0, BIRD_PAGE)
       .map(({ vehicle }) => ({ id: vehicle.id, brand_id: vehicle.brand_id, area_key: '0123456789ABCDEF0123456789ABCDEF',
-        vehicle_class: 'scooter', captive: vehicle.captive ?? false, location: { latitude: vehicle.lat, longitude: vehicle.lng },
+        vehicle_class: vehicle.vehicle_class ?? 'scooter', captive: vehicle.captive ?? false, location: { latitude: vehicle.lat, longitude: vehicle.lng },
         battery_level: 55, estimated_range: 9_000 }));
     return parseBirdReply({ birds, cell_ids: [CELL] }, lat, lng, radiusM);
   }) };
@@ -413,6 +436,32 @@ describe('Bird areas in the cache', () => {
     const north = { city: system.city, center: [lat + 0.002, lng] as [number, number], bounds: { ...system.bounds, south: lat + 0.001 } };
     const result = await collectBirdArea({ ...system, areas: [north] }, [], simulated(() => vehicles).api);
     expect(result.vehicles.map(vehicle => vehicle.vehicle_id)).toEqual([`${system.provider}:${vehicles[1].id}`]);
+  });
+
+  it('publishes the area\'s bicycles as e-bikes, and plans its sweep from where its scooters alone stood, as before', async () => {
+    const [lat, lng] = system.center;
+    const brand = system.provider === 'bird' ? BIRD : SPIN;
+    const next = random(7);
+    const place = (vehicle_class: string) => ({ id: id(), brand_id: brand, lat: lat + (next() - 0.5) * 0.004, lng: lng + (next() - 0.5) * 0.004,
+      vehicle_class });
+    const scooters = Array.from({ length: 300 }, () => place('scooter')), bikes = Array.from({ length: 300 }, () => place('bicycle'));
+    const vehicles = [...scooters, ...bikes];
+    const asked = async (previous: Vehicle[]) => {
+      const { api } = simulated(() => vehicles);
+      const result = await collectBirdArea(system, previous, api);
+      return { result, points: api.nearest.mock.calls.map(([pointLat, pointLng]) => `${pointLat},${pointLng}`) };
+    };
+    const first = await asked([]);
+    expect(first.result.vehicles.filter(vehicle => vehicle.vehicle_type === 'ebike')).toHaveLength(300);
+    expect(first.result.vehicles.filter(vehicle => vehicle.vehicle_type === undefined)).toHaveLength(300);
+    expect(first.result.vehicles.find(vehicle => vehicle.vehicle_id === `${system.provider}:${bikes[0].id}`)).toEqual({
+      provider: system.provider, vehicle_id: `${system.provider}:${bikes[0].id}`, lat: bikes[0].lat, lng: bikes[0].lng, battery: 55,
+      range_m: 9_000, deep_link: null, distance_m: null, vehicle_type: 'ebike' });
+    // From the last sweep's scooters and bikes, the same points as from its scooters alone.
+    const published = first.result.vehicles;
+    const withBikes = await asked(published), scootersOnly = await asked(published.filter(vehicle => !vehicle.vehicle_type));
+    expect(withBikes.points).toEqual(scootersOnly.points);
+    expect(withBikes.result.vehicles).toHaveLength(600);
   });
 
   it('refuses a system that is not a Bird area', async () => {

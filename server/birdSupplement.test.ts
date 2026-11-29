@@ -64,6 +64,18 @@ describe('Bird map scooters a public feed leaves out', () => {
     ]);
   });
 
+  it('adds no bicycle of the map, and pairs its scooters with the feed\'s scooters alone, not a bike standing on one', async () => {
+    const own = scooter(41.903, 12.448), left = scooter(41.905, 12.450);
+    const bike: BirdScooter = { ...scooter(41.906, 12.451), vehicle_type: 'ebike' };
+    const { supplement } = setUp([own, left, bike]);
+    const feedBike: Vehicle = { ...listed(left.lat, left.lng), vehicle_type: 'ebike' };
+    const listing = [listed(own.lat, own.lng), feedBike];
+    await supplement.collect(feed(listing));
+    await supplement.settled();
+    expect(ids(await supplement.collect(feed(listing)))).toEqual([...listing.map(vehicle => vehicle.vehicle_id), `bird:${left.id}`]);
+    expect(supplement.saved()?.scooters.map(entry => entry.id).sort()).toEqual([own.id, left.id].sort());
+  });
+
   it('leaves out a scooter the feed listed once ridden away, and one the feed lists on its spot for as long as it does', async () => {
     const own = scooter(41.903, 12.448), left = scooter(41.905, 12.450);
     const { supplement } = setUp([own, left]);

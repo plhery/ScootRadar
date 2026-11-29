@@ -3,6 +3,7 @@ import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
 import { localClock } from '../src/lib/rentalCurfews';
 import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterFeeds';
 import type { Vehicle } from '../src/lib/types';
+import { isBike } from '../src/lib/vehicleKinds';
 import { BIRD_QUERY_INTERVAL_MS, birdAreaRings, birdMapClient, birdVehicle, savedScooter, sweepBirdArea, type BirdClient,
   type BirdScooter } from './birdApp';
 import { reportError } from './errorReporting';
@@ -99,7 +100,9 @@ export class BirdSupplement {
 
   private additions(listed: readonly Vehicle[], now: number, fresh: boolean): BirdScooter[] {
     if (this.sweptAt === undefined || now - this.sweptAt > SUPPLEMENT_MAX_AGE_MS) return [];
-    const standing = pairWithin(this.scooters, listed.filter(vehicle => vehicle.provider === this.system.provider), SUPPLEMENT_MATCH_M);
+    // Paired with the feed's scooters alone: a bike of the feed standing on a scooter of the map is not that scooter.
+    const standing = pairWithin(this.scooters, listed.filter(vehicle => vehicle.provider === this.system.provider && !isBike(vehicle)),
+      SUPPLEMENT_MATCH_M);
     // Those the feed listed then are its own wherever they go: one ridden away is not left standing on the map's old spot.
     if (!this.added) {
       if (!fresh) return [];
@@ -118,7 +121,8 @@ export class BirdSupplement {
         return { ...reply, scooters: reply.scooters.map(scooter => ({ ...scooter, readAt })) };
       } };
       const sweep = await sweepBirdArea(reading, this.rings, this.scooters, SUPPLEMENT_LIMITS);
-      this.scooters = sweep.scooters.filter(scooter => scooter.brand === this.system.provider &&
+      // Scooters alone, as before bikes were kept: the feed leaves out scooters, and its bikes, if any, are its own.
+      this.scooters = sweep.scooters.filter(scooter => !scooter.vehicle_type && scooter.brand === this.system.provider &&
         boundsContainPoint(this.system.bounds, scooter.lat, scooter.lng) && this.rings.some(ring => polygonContainsPoint(ring, scooter.lat, scooter.lng)));
       this.sweptAt = now;
       this.added = undefined;

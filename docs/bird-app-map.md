@@ -37,7 +37,15 @@ system's own brand is kept, inside the outline and the system's service
 areas (its `areas`, or its bounds): Bird's app shows Spin's fleet
 too, which a Spin system (`spin_us_app_*`) keeps where Spin has no public
 feed, and Spin's public feeds supply elsewhere. Each scooter keeps its battery
-charge and range. The map gives no position time, so a scooter's is that of
+charge and range. Since bikes came in beta ([bikes-beta.md](bikes-beta.md)),
+the map's rentable bicycles are kept beside its scooters as `vehicle_type`
+`"ebike"`, Bird and Spin renting bicycles with a motor only, each with the
+battery and range the reply gives it; mopeds and captive vehicles stay out,
+and Bird gives no price for either. A sweep is still planned from where the
+last one's scooters stood, not its bikes, so that it asks the points it
+asked before; every vehicle, kept or not, still counts toward a reply's
+page. Rome's additions are scooters only, paired with the feed's scooters
+alone. The map gives no position time, so a scooter's is that of
 the last reply that listed it, and the sweep's the start of it. A sweep may
 take longer than the 15 minutes a position is shown, as Austin's of 22
 minutes below: when it ends, the scooters of its last 15 minutes show live,

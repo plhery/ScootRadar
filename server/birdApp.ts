@@ -101,7 +101,14 @@ export const BIRD_BRANDS: Readonly<Record<string, 'bird' | 'spin'>> = {
 };
 const BIRD_MAP: NearestMap = { name: 'Bird', page: BIRD_PAGE, reachM: BIRD_REACH_M, cellM: 7_000 };
 
-export interface BirdScooter { readAt?: number; id: string; brand: 'bird' | 'spin'; lat: number; lng: number; battery: number | null; range: number | null }
+/**
+ * A vehicle of Bird's map the cache keeps: a standing scooter, or, since bikes came in beta, one of its bicycles, which
+ * Bird and Spin rent with a motor only (vehicle_type "ebike").
+ */
+export interface BirdScooter {
+  readAt?: number; id: string; brand: 'bird' | 'spin'; lat: number; lng: number; battery: number | null; range: number | null;
+  vehicle_type?: 'ebike';
+}
 export interface BirdReply { scooters: BirdScooter[]; completeM: number }
 interface Session { version: 1; deviceId: string; accessToken: string; refreshToken: string }
 interface ClientOptions {
@@ -140,7 +147,8 @@ function cellId(value: unknown): boolean {
  * The reply to a nearby request at lat, lng within radiusM, checked as the research reader does
  * (docs/bird-app-map.md): the cells it answers for, even when empty, and for every vehicle an
  * identity, a known brand, an area and a position within the radius, nearest first. Made-up
- * replies had none of these. Every vehicle counts toward the page, scooter or not.
+ * replies had none of these. Every vehicle counts toward the page, scooter or not. Its rentable scooters and
+ * bicycles are kept, each with the battery and range the reply gives it; mopeds and captive vehicles are not.
  */
 export function parseBirdReply(payload: unknown, lat: number, lng: number, radiusM: number): BirdReply {
   const reply = object(payload);
@@ -164,10 +172,12 @@ export function parseBirdReply(payload: unknown, lat: number, lng: number, radiu
     if (distance > radiusM + 30) throw new BirdUntrustedMapError('beyond radius');
     if (distance + 1 + distance * 0.001 < farthest) throw new BirdUntrustedMapError('not nearest first');
     farthest = Math.max(farthest, distance);
-    if (bird.vehicle_class !== 'scooter' || bird.captive) continue;
+    if ((bird.vehicle_class !== 'scooter' && bird.vehicle_class !== 'bicycle') || bird.captive) continue;
+    // Bird's ids are UUIDs of one map, whatever the vehicle's class: a bicycle's is never a scooter's.
     scooters.push({ id: bird.id, brand, lat: location.latitude, lng: location.longitude,
       battery: finite(bird.battery_level) && bird.battery_level >= 0 && bird.battery_level <= 100 ? bird.battery_level : null,
-      range: finite(bird.estimated_range) && bird.estimated_range >= 0 && bird.estimated_range <= 200_000 ? Math.round(bird.estimated_range) : null });
+      range: finite(bird.estimated_range) && bird.estimated_range >= 0 && bird.estimated_range <= 200_000 ? Math.round(bird.estimated_range) : null,
+      ...bird.vehicle_class === 'bicycle' && { vehicle_type: 'ebike' as const } });
   }
   // A vehicle as far as the last may be the one left out. Less 0.3%, as BinBin's (parseBinbinReply).
   const reach = birds.length < BIRD_PAGE && reply?.reached_response_limit !== true ? radiusM : farthest;
@@ -415,7 +425,8 @@ export type BirdSweepCheckpoint = SweepCheckpoint<BirdScooter>;
 export const savedScooter = (value: unknown): value is BirdScooter => {
   const entry = object(value);
   return typeof entry?.id === 'string' && (entry.readAt === undefined || finite(entry.readAt)) && (entry.brand === 'bird' || entry.brand === 'spin') && finite(entry.lat) && finite(entry.lng) &&
-    (entry.battery === null || finite(entry.battery)) && (entry.range === null || finite(entry.range));
+    (entry.battery === null || finite(entry.battery)) && (entry.range === null || finite(entry.range)) &&
+    (entry.vehicle_type === undefined || entry.vehicle_type === 'ebike');
 };
 
 /**
@@ -439,8 +450,9 @@ export const birdAreaRings = (id: string): readonly Ring[] | undefined => AREAS.
 export const birdVehicle = (provider: 'bird' | 'spin', scooter: BirdScooter): Vehicle => ({
   provider, vehicle_id: `${provider}:${scooter.id}`, lat: scooter.lat, lng: scooter.lng,
   battery: scooter.battery === null ? null : Math.round(scooter.battery), range_m: scooter.range, deep_link: null, distance_m: null,
+  ...scooter.vehicle_type && { vehicle_type: scooter.vehicle_type },
 });
-type Published = { lat: number; lng: number; vehicle_id: string | null };
+type Published = { lat: number; lng: number; vehicle_id: string | null; vehicle_type?: string };
 export type PreviousPositions = (feedId: string) => readonly Published[] | undefined;
 
 /**
@@ -478,6 +490,9 @@ export async function collectBirdArea(system: RegionalScooterSystem, previous: r
   api: Pick<BirdClient, 'nearest'>, limits = BIRD_LIMITS, checkpoints?: BirdSweepCheckpoints): Promise<SourceVehicles> {
   const rings = system.birdAppArea ? AREAS.get(system.birdAppArea) : undefined;
   if (!rings || (system.provider !== 'bird' && system.provider !== 'spin')) throw new Error('Not a Bird app map area');
+  // Planned from where its scooters stood, as before bikes were kept: a plan from the bikes too would ask other
+  // points, and the sweep's requests are counted (BIRD_PACE). Its replies' pages count every vehicle, as they did.
+  const planFrom = previous.filter(vehicle => vehicle.vehicle_type === undefined);
   const areas = serviceAreas(system);
   const inside = (scooter: BirdScooter) => scooter.brand === system.provider &&
     areas.some(area => boundsContainPoint(area.bounds, scooter.lat, scooter.lng)) &&
@@ -528,12 +543,13 @@ export async function collectBirdArea(system: RegionalScooterSystem, previous: r
   const checkpoint = checkpoints?.track(system.id);
   let sweep: BirdSweep;
   try {
-    sweep = await sweepBirdArea(reading, rings, previous, limits, found, (part, state) => {
+    sweep = await sweepBirdArea(reading, rings, planFrom, limits, found, (part, state) => {
       progress.done(part);
       checkpoint?.save(state, [...found.values()]);
     }, resume);
   } finally { await checkpoint?.end(); }
-  console.log(JSON.stringify({ event: 'bird_sweep', system: system.id, scooters: sweep.scooters.length, requests: sweep.requests,
+  const bikes = sweep.scooters.filter(scooter => scooter.vehicle_type).length;
+  console.log(JSON.stringify({ event: 'bird_sweep', system: system.id, scooters: sweep.scooters.length - bikes, bikes, requests: sweep.requests,
     planned: sweep.planned, piles: sweep.piles, ...resume ? { resumed: true, resumedRequests: resume.requests } : {},
     seconds: Math.round((Date.now() - sweep.startedAt) / 1000) }));
   return { observedAt: sweep.startedAt, stale: false, vehicles: publishScooters(sweep.scooters) };
