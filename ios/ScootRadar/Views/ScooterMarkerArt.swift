@@ -12,6 +12,8 @@ enum ScooterDotArt {
         let showsInitials: Bool
         /// Dark appearance, and the satellite picture in either appearance.
         let isDark: Bool
+        /// A bike's is a rounded square, a scooter's round (docs/bikes-beta.md).
+        var isBike = false
     }
 
     struct ClusterKey: Hashable {
@@ -25,6 +27,28 @@ enum ScooterDotArt {
     struct LastSeenKey: Hashable {
         let provider: ScooterProvider?
         let isDark: Bool
+        var isBike = false
+    }
+
+    /// A bike's square is a little narrower than a scooter's disc is wide, so that the two weigh the same on the
+    /// map, and its corners are rounded by this share of its side; a ring around it is rounded by as much more as
+    /// it reaches out, so that the two run side by side.
+    nonisolated static let bikeSide: CGFloat = 0.9
+    nonisolated static let bikeCorner: CGFloat = 0.3
+
+    /// A dot's shape, `reach` out from a dot `diameter` across: round for a scooter, a rounded square for a bike.
+    nonisolated static func dotPath(centre: CGPoint, diameter: CGFloat, reach: CGFloat, isBike: Bool) -> CGPath {
+        guard isBike else {
+            let radius = diameter / 2 + reach
+            return CGPath(
+                ellipseIn: CGRect(x: centre.x - radius, y: centre.y - radius, width: 2 * radius, height: 2 * radius),
+                transform: nil
+            )
+        }
+        let side = diameter * bikeSide
+        let half = side / 2 + reach
+        let rect = CGRect(x: centre.x - half, y: centre.y - half, width: 2 * half, height: 2 * half)
+        return UIBezierPath(roundedRect: rect, cornerRadius: max(0, side * bikeCorner + reach)).cgPath
     }
 
     /// Smaller than the others' dots, which stand out over it, as on the web.
@@ -112,9 +136,13 @@ enum ScooterDotArt {
                 draw(glow, of: color, at: centre, in: context)
             }
 
+            // A scooter's round, a bike's a rounded square, its rings following its shape.
             func disc(_ radius: CGFloat, _ color: UIColor) {
                 context.setFillColor(color.cgColor)
-                context.fillEllipse(in: CGRect(x: centre.x - radius, y: centre.y - radius, width: 2 * radius, height: 2 * radius))
+                context.addPath(Self.dotPath(
+                    centre: centre, diameter: key.diameter, reach: radius - key.diameter / 2, isBike: key.isBike
+                ))
+                context.fillPath()
             }
             // In light appearance a short shadow in the dot's own colour falls
             // under its white ring.
@@ -184,12 +212,15 @@ enum ScooterDotArt {
         let ring: CGFloat = 1.5
         let side = lastSeenDiameter + 2 * ring
         let ground = key.isDark ? ScooterMapLook.darkGround : UIColor.white
+        let centre = CGPoint(x: side / 2, y: side / 2)
         return UIGraphicsImageRenderer(size: CGSize(width: side, height: side)).image { renderer in
             let context = renderer.cgContext
             context.setFillColor(ground.cgColor)
-            context.fillEllipse(in: CGRect(x: 0, y: 0, width: side, height: side))
+            context.addPath(dotPath(centre: centre, diameter: lastSeenDiameter, reach: ring, isBike: key.isBike))
+            context.fillPath()
             context.setFillColor(ScooterMapLook.dotColor(key.provider, isDark: key.isDark).cgColor)
-            context.fillEllipse(in: CGRect(x: ring, y: ring, width: lastSeenDiameter, height: lastSeenDiameter))
+            context.addPath(dotPath(centre: centre, diameter: lastSeenDiameter, reach: 0, isBike: key.isBike))
+            context.fillPath()
         }
     }
 
@@ -278,6 +309,8 @@ final class ScooterNamePillView: UIView {
         let isDark: Bool
         /// Larger text draws a larger pill: `ScooterMapLook.textScale(for:)`.
         var textScale: CGFloat = 1
+        /// A bike's dot is a small rounded square, as its marker is.
+        var isBike = false
 
         @MainActor
         var width: CGFloat {
@@ -355,6 +388,7 @@ final class ScooterNamePillView: UIView {
             ? UIColor(red: 0.639, green: 0.659, blue: 0.702, alpha: 1)
             : UIColor(red: 0.4, green: 0.439, blue: 0.502, alpha: 1)
 
+        dot.layer.cornerRadius = content.isBike ? Self.dotSize * 0.3 : Self.dotSize / 2
         nameLabel.font = content.nameFont
         timeLabel.font = content.timeFont
         nameLabel.text = content.name

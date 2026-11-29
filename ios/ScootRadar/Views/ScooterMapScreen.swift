@@ -88,6 +88,7 @@ struct ScooterMapScreen: View {
                     origin: model.mapOrigin,
                     language: model.language,
                     units: model.units,
+                    vehicles: model.vehicleChoice,
                     walkTrail: model.walkTrail,
                     isWalking: model.isWalking,
                     walkRemainingMetres: model.walkRemainingMetres,

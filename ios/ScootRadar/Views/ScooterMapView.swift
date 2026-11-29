@@ -273,6 +273,8 @@ struct ScooterMapView: UIViewRepresentable {
     var language = ScooterLanguage.current
     /// The units the distances on the map are written in, and whether it shows a scale.
     var units = ScooterUnits.current
+    /// The vehicles shown, Scooters, Bikes or Both, whose words VoiceOver reads of a group: "40 bikes".
+    var vehicles = ScooterVehicleChoice.scooters
     /// The walking route to the selected scooter or bay, while one is shown.
     var walkTrail: WalkTrail? = nil
     /// A walk is under way: the selected scooter or bay stays selected and
@@ -486,6 +488,7 @@ struct ScooterMapView: UIViewRepresentable {
             let headingStep: Int
             let language: ScooterLanguage
             let units: ScooterUnits
+            let vehicles: ScooterVehicleChoice
             /// The names grow with the reader's text size.
             let textScale: CGFloat
         }
@@ -702,7 +705,10 @@ struct ScooterMapView: UIViewRepresentable {
             incoming.reserveCapacity(scooters.count + clusters.count)
             for scooter in scooters {
                 let provider = scooter.providerInfo
-                incoming["v:\(scooter.id)"] = (scooter.coordinate, .scooter(provider, status: provider.flatMap { statuses[$0] }))
+                incoming["v:\(scooter.id)"] = (
+                    scooter.coordinate,
+                    .scooter(provider, status: provider.flatMap { statuses[$0] }, isBike: scooter.isBike)
+                )
             }
             for cluster in clusters {
                 incoming["c:\(cluster.id)"] = (cluster.coordinate, .group(of: cluster, statuses: statuses))
@@ -751,7 +757,7 @@ struct ScooterMapView: UIViewRepresentable {
         /// A faded scooter tapped: whose it is, when it was seen, and that it may have moved since, in a
         /// small tip above it. It has nothing to rent: the scooter's own dot, once it is found again, has.
         func showFadedTip(for annotation: ScooterLastSeenAnnotation, on mapView: MKMapView) {
-            guard case let .scooter(provider?, status?) = annotation.mark else {
+            guard case let .scooter(provider?, status?, _) = annotation.mark else {
                 hideFadedTip()
                 return
             }
@@ -1389,6 +1395,7 @@ struct ScooterMapView: UIViewRepresentable {
                 headingStep: Int((Self.heading(of: mapView) / 3).rounded()),
                 language: parent.language,
                 units: parent.units,
+                vehicles: parent.vehicles,
                 textScale: ScooterMapLook.textScale(for: mapView.traitCollection.preferredContentSizeCategory)
             )
             guard inputs != appliedLook else { return }
@@ -1407,6 +1414,11 @@ struct ScooterMapView: UIViewRepresentable {
                 }
                 for annotation in lastSeenAnnotationsByID.values {
                     (mapView.view(for: annotation) as? ScooterLastSeenView)?.usesDarkArt = inputs.isDark
+                }
+            }
+            if previous?.vehicles != inputs.vehicles {
+                for case let view as ScooterClusterAnnotationView in mapView.annotations.compactMap(mapView.view(for:)) {
+                    view.kinds = inputs.vehicles
                 }
             }
             if let previous, previous.language != inputs.language || previous.units != inputs.units {
@@ -1506,7 +1518,8 @@ struct ScooterMapView: UIViewRepresentable {
                     },
                     isFilled: id == inputs.selectedID,
                     isDark: inputs.isDark,
-                    textScale: inputs.textScale
+                    textScale: inputs.textScale,
+                    isBike: annotation.scooter.isBike
                 ) : nil
                 guard annotation.look != look || annotation.usesDarkArt != inputs.isDark || annotation.pill != pill else {
                     continue
@@ -1757,6 +1770,7 @@ struct ScooterMapView: UIViewRepresentable {
                     for: cluster
                 ) as! ScooterClusterAnnotationView
                 view.usesDarkArt = appliedLook?.isDark ?? false
+                view.kinds = parent.vehicles
                 view.refreshAppearance()
                 return view
             }
@@ -1767,6 +1781,7 @@ struct ScooterMapView: UIViewRepresentable {
                     for: cluster
                 ) as! ScooterClusterAnnotationView
                 view.usesDarkArt = appliedLook?.isDark ?? false
+                view.kinds = parent.vehicles
                 view.refreshAppearance()
                 return view
             }
@@ -2457,7 +2472,8 @@ final class ScooterLastSeenAnnotation: NSObject, MKAnnotation {
 
     enum Mark: Equatable {
         /// With what is known of its app's faded scooters: what its tip says, and whether it breathes.
-        case scooter(ScooterProvider?, status: ScooterLastSeenStatus? = nil)
+        /// A bike's is a rounded square, as its own marker is.
+        case scooter(ScooterProvider?, status: ScooterLastSeenStatus? = nil, isBike: Bool = false)
         /// The number in the ring, and the provider with the most of them, whose colour the ring takes;
         /// it breathes while new positions of any app among them are on their way.
         case group(count: Int, provider: ScooterProvider?, updating: Bool = false)
@@ -2478,7 +2494,7 @@ final class ScooterLastSeenAnnotation: NSObject, MKAnnotation {
         /// New positions of its app, or of an app among the group, are on their way.
         var isUpdating: Bool {
             switch self {
-            case let .scooter(_, status): status?.updating == true
+            case let .scooter(_, status, _): status?.updating == true
             case let .group(_, _, updating): updating
             }
         }
@@ -2591,7 +2607,7 @@ final class ScooterAnnotationView: MKAnnotationView {
         let scooter = scooterAnnotation.scooter
         let provider = scooter.providerInfo
         accessibilityLabel = String(
-            format: String(localized: "%@ scooter"),
+            format: scooter.kind.named,
             provider?.name ?? scooter.provider.capitalized
         )
         var accessibilityDetails: [String] = []
@@ -2608,6 +2624,8 @@ final class ScooterAnnotationView: MKAnnotationView {
                 Int64(battery)
             )
             accessibilityDetails.append("\(String(localized: "Battery")): \(batteryValue)")
+        } else if scooter.kind == .bike {
+            accessibilityDetails.append(String(localized: "Pedal bike"))
         }
         if let range = scooter.formattedRange {
             accessibilityDetails.append("\(String(localized: "Estimated range")): \(range)")
@@ -2615,7 +2633,7 @@ final class ScooterAnnotationView: MKAnnotationView {
         accessibilityValue = accessibilityDetails.isEmpty
             ? nil
             : accessibilityDetails.joined(separator: ", ")
-        accessibilityHint = String(localized: "Shows scooter details")
+        accessibilityHint = scooter.kind.detailsHint
     }
 
     /// Draws the dot, its place among the others and its name as the
@@ -2628,7 +2646,8 @@ final class ScooterAnnotationView: MKAnnotationView {
             diameter: look.diameter,
             state: look.state,
             showsInitials: look.showsInitials,
-            isDark: scooterAnnotation.usesDarkArt
+            isDark: scooterAnnotation.usesDarkArt,
+            isBike: scooterAnnotation.scooter.isBike
         )
 
         CATransaction.begin()
@@ -2747,6 +2766,12 @@ final class ScooterClusterAnnotationView: MKAnnotationView {
             if usesDarkArt != oldValue { refreshArt() }
         }
     }
+    /// The vehicles shown, whose words VoiceOver reads: "40 bikes", "Zürich, 1’288 vehicles".
+    var kinds = ScooterVehicleChoice.scooters {
+        didSet {
+            if kinds != oldValue { refreshAccessibility() }
+        }
+    }
 
     override var annotation: MKAnnotation? {
         didSet { refreshAppearance() }
@@ -2786,14 +2811,22 @@ final class ScooterClusterAnnotationView: MKAnnotationView {
 
         isAccessibilityElement = true
         accessibilityTraits = .button
-        accessibilityHint = String(localized: "Zooms in to show individual scooters")
+        accessibilityHint = Self.accessibilityHint(kinds: kinds)
     }
 
     /// Writes what VoiceOver reads of the total again, in the language the
     /// app is now shown in.
     func refreshAccessibility() {
-        accessibilityLabel = Self.accessibilityLabel(count: renderedCount, city: renderedCity)
-        accessibilityHint = String(localized: "Zooms in to show individual scooters")
+        accessibilityLabel = Self.accessibilityLabel(count: renderedCount, city: renderedCity, kinds: kinds)
+        accessibilityHint = Self.accessibilityHint(kinds: kinds)
+    }
+
+    static func accessibilityHint(kinds: ScooterVehicleChoice) -> String {
+        kinds.words(
+            scooters: String(localized: "Zooms in to show individual scooters"),
+            bikes: String(localized: "Zooms in to show individual bikes"),
+            vehicles: String(localized: "Zooms in to show individual vehicles")
+        )
     }
 
     override func layoutSubviews() {
@@ -2843,7 +2876,7 @@ final class ScooterClusterAnnotationView: MKAnnotationView {
         // Where totals touch, as neighbouring countries do zoomed out, the larger is drawn over the smaller.
         zPriority = MKAnnotationViewZPriority(rawValue: Float(500 + log10(Double(count) + 1) * 60))
         countLabel.text = "\(count)"
-        accessibilityLabel = Self.accessibilityLabel(count: count, city: city)
+        accessibilityLabel = Self.accessibilityLabel(count: count, city: city, kinds: kinds)
         refreshArt()
     }
 
@@ -2893,18 +2926,33 @@ final class ScooterClusterAnnotationView: MKAnnotationView {
 
     /// "Zürich, 1’288 scooters" for a city total, so a rider who cannot see the
     /// map can pick a city; "40 scooters" for any other cluster.
-    static func accessibilityLabel(count: Int, city: String?) -> String {
+    static func accessibilityLabel(count: Int, city: String?, kinds: ScooterVehicleChoice = .scooters) -> String {
         guard let city, !city.isEmpty else {
             return String(
-                format: String(localized: "%@ scooters"),
+                format: kinds.words(
+                    scooters: String(localized: "%@ scooters"),
+                    bikes: String(localized: "%@ bikes"),
+                    vehicles: String(localized: "%@ vehicles")
+                ),
                 count.formatted(.number.locale(ScooterLanguage.current.locale))
             )
         }
         if count == 1 {
-            return String(format: String(localized: "%@, one scooter"), city)
+            return String(
+                format: kinds.words(
+                    scooters: String(localized: "%@, one scooter"),
+                    bikes: String(localized: "%@, one bike"),
+                    vehicles: String(localized: "%@, one vehicle")
+                ),
+                city
+            )
         }
         return String(
-            format: String(localized: "%@, %lld scooters"),
+            format: kinds.words(
+                scooters: String(localized: "%@, %lld scooters"),
+                bikes: String(localized: "%@, %lld bikes"),
+                vehicles: String(localized: "%@, %lld vehicles")
+            ),
             locale: ScooterLanguage.current.locale,
             city,
             Int64(count)
@@ -3024,8 +3072,8 @@ final class ScooterLastSeenView: MKAnnotationView {
         guard let annotation = annotation as? ScooterLastSeenAnnotation else { return }
         let image: UIImage
         switch annotation.mark {
-        case let .scooter(provider, status):
-            image = ScooterDotArt.lastSeenImage(for: .init(provider: provider, isDark: usesDarkArt))
+        case let .scooter(provider, status, isBike):
+            image = ScooterDotArt.lastSeenImage(for: .init(provider: provider, isDark: usesDarkArt, isBike: isBike))
             countLabel.isHidden = true
             // As its tip says it: "Ryde · last seen 02:46", "May have moved since".
             let tip = provider.flatMap { provider in status.map { ScooterLastSeenTip(provider: provider, status: $0) } }
