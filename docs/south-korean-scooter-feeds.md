@@ -159,8 +159,11 @@ and says which box it read in `meta.calcBounds`. The collector asks for the
 quarter of a system's bounds around their centre, so one request reads the
 whole town; where the server read less, it reads the quarters again, down to
 sixteenths, and fails if a box is still not read whole. `VEHICLE=SCOOTER`
-with `selectedOnly=true` returns scooters only, and the collector still keeps
-only `type` `SCOOTER`. At most 60 requests start in any 60 seconds, and
+with `selectedOnly=true` returns scooters only. The collector keeps `type`
+`SCOOTER` and, since bikes came in beta ([bikes-beta.md](bikes-beta.md)),
+`BIKE` as `vehicle_type` `"ebike"` and `NORMAL_BIKE` as `"bike"`, which that
+read does not list: no Swing bike shows until the read asks for them
+([korean-app-maps.md](korean-app-maps.md#since-the-investigation)). At most 60 requests start in any 60 seconds, and
 none until as long after the last as the server's `meta.throttleMs` asks, up to a minute.
 
 A vehicle's id is its device's IMEI. The collector neither stores nor shows
@@ -361,8 +364,9 @@ provincial government's new town, across Yecheon and Andong. Gwangyang,
 Yeoju and Yecheon are Beam's alone; they have their outlines too.
 
 Only standing scooters belonging to the reviewed city and envelope are
-published, with stable ids, coordinates and percentage charge. E-bikes,
-seated scooters and unclassified vehicles are excluded. Every H3 batch must
+published, with stable ids, coordinates and percentage charge, and since
+bikes came in beta its e-bikes (`EBIKE`, `vehicle_type` `"ebike"`).
+Mopeds, seated scooters and unclassified vehicles are excluded. Every H3 batch must
 succeed before a new snapshot replaces the previous one. No price, range,
 vehicle rental link, parking guidance or zone is inferred.
 
