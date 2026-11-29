@@ -31,7 +31,7 @@ describe('Swing map', () => {
       vehicle('860000000000003', { type: 'MOPED' })], bounds, { throttleMs: 1500 }), key);
     expect(parsed.read).toEqual(bounds);
     expect(parsed.throttleMs).toBe(1500);
-    expect(parsed.scooters).toHaveLength(1);
+    expect(parsed.scooters).toHaveLength(2);
     expect(parsed.scooters[0].vendor).toBe('NINEBOT');
     expect(parseSwingScooters(payload([vehicle('860000000000001', { vendor: undefined })]), key).scooters[0].vendor).toBeNull();
     const [{ id }] = parsed.scooters;
@@ -39,6 +39,16 @@ describe('Swing map', () => {
     expect(id).not.toContain('860000000000001');
     expect(parseSwingScooters(payload([vehicle('860000000000001')]), key).scooters[0].id).toBe(id);
     expect(parseSwingScooters(payload([vehicle('860000000000001')]), Buffer.from('another key')).scooters[0].id).not.toBe(id);
+  });
+
+  it('keeps a bike the read lists, an e-bike or a pedal bike, tagged, under the same kind of id, and no moped', () => {
+    const parsed = parseSwingScooters(payload([vehicle('860000000000001'), vehicle('860000000000002', { type: 'BIKE' }),
+      vehicle('860000000000003', { type: 'NORMAL_BIKE', vendor: 'DEER' }), vehicle('860000000000004', { type: 'MOPED' }),
+      vehicle('860000000000005', { type: 'KICKBOARD' })]), key);
+    expect(parsed.scooters.map(({ vendor, vehicle_type }) => ({ vendor, vehicle_type }))).toEqual([
+      { vendor: 'NINEBOT', vehicle_type: undefined }, { vendor: 'NINEBOT', vehicle_type: 'ebike' }, { vendor: 'DEER', vehicle_type: 'bike' }]);
+    expect(parsed.scooters[0]).not.toHaveProperty('vehicle_type');
+    expect(new Set(parsed.scooters.map(scooter => scooter.id)).size).toBe(3);
   });
 
   it('rejects an error, a missing read box or a broken vehicle instead of reading an empty map', () => {
@@ -73,11 +83,17 @@ describe('Swing map', () => {
       bounds: { south: 35.7775, west: 128.4541, north: 35.9735, east: 128.7588 } };
     const api = { scooters: async (box: MapBounds) => ({ at: now, read: box, scooters: [
       { id: 'own', vendor: null, lat: 35.8714, lng: 128.6014 }, { id: 'ninebot', vendor: 'NINEBOT', lat: 35.8714, lng: 128.6014 },
-      { id: 'deer', vendor: 'DEER', lat: 35.8714, lng: 128.6014 }] }) };
+      { id: 'deer', vendor: 'DEER', lat: 35.8714, lng: 128.6014 },
+      { id: 'bike', vendor: null, lat: 35.8714, lng: 128.6014, vehicle_type: 'ebike' as const },
+      { id: 'deerbike', vendor: 'DEER', lat: 35.8714, lng: 128.6014, vehicle_type: 'bike' as const }] }) };
     const swing = await collectSwingRegion(daegu, api);
-    expect(swing.vehicles.map(v => [v.provider, v.vehicle_id])).toEqual([['swing', 'swing:own'], ['swing', 'swing:ninebot']]);
+    expect(swing.vehicles.map(v => [v.provider, v.vehicle_id, v.vehicle_type])).toEqual([['swing', 'swing:own', undefined],
+      ['swing', 'swing:ninebot', undefined], ['swing', 'swing:bike', 'ebike']]);
+    expect(swing.vehicles[0]).not.toHaveProperty('vehicle_type');
+    expect(swing.vehicles.every(v => v.battery === null && v.range_m === null && !v.pricing)).toBe(true);
     const deer = await collectSwingRegion({ ...daegu, id: 'deer_kr_test', provider: 'deer' }, api);
-    expect(deer.vehicles.map(v => [v.provider, v.vehicle_id])).toEqual([['deer', 'deer:deer']]);
+    expect(deer.vehicles.map(v => [v.provider, v.vehicle_id, v.vehicle_type])).toEqual([['deer', 'deer:deer', undefined],
+      ['deer', 'deer:deerbike', 'bike']]);
   });
 
   it('wires every Swing catalog system without GBFS discovery', () => {

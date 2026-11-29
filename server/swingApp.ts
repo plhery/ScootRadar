@@ -4,6 +4,7 @@ import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
 import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterFeeds';
 import { systemServesPoint } from '../src/lib/townOutlines';
 import type { MapBounds, Vehicle } from '../src/lib/types';
+import type { BikeType } from '../src/lib/vehicleKinds';
 import { Pacer } from './sweeps';
 
 const ORIGIN = 'https://sfr.swingmobility.dev/map/marker/vehicles';
@@ -18,7 +19,9 @@ export const swingMapRequests = { status: 0 };
 const object = (value: unknown): Record<string, unknown> | undefined =>
   value !== null && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : undefined;
 
-interface SwingScooter { id: string; vendor: string | null; lat: number; lng: number }
+interface SwingScooter { id: string; vendor: string | null; lat: number; lng: number; vehicle_type?: BikeType }
+// Its e-bikes are BIKE, its bicycles NORMAL_BIKE, and its seated scooters MOPED, which stay out (docs/korean-app-maps.md).
+const BIKE_TYPES: Readonly<Record<string, BikeType>> = { BIKE: 'ebike', NORMAL_BIKE: 'bike' };
 type TimedScooters = { scooters: SwingScooter[]; at: number };
 interface ClientOptions { secret?: string; fetch?: typeof fetch; now?: () => number; intervalMs?: number; timeoutMs?: number; bodyTimeoutMs?: number }
 
@@ -74,6 +77,8 @@ export function swingOneTimeCode(key: Buffer, now: number): string {
  * The scooters of a read, by an id derived from the device's IMEI with the private
  * key, so the IMEI is neither stored nor shown. The server says which box it read.
  * Swing's own scooters carry no vendor; Deer's, which Swing's map shows too, carry DEER.
+ * Since bikes came in beta a bike the read lists is kept, tagged: the read the client makes
+ * (VEHICLE=SCOOTER, selectedOnly) lists scooters alone, so in practice none is.
  */
 export function parseSwingScooters(payload: unknown, key: Buffer): { scooters: SwingScooter[]; read: MapBounds; throttleMs: number } {
   const data = object(payload);
@@ -90,10 +95,11 @@ export function parseSwingScooters(payload: unknown, key: Buffer): { scooters: S
     if (!vehicle || typeof vehicle.imei !== 'string' || !/^[A-Za-z0-9_-]{1,64}$/.test(vehicle.imei) ||
       typeof lat !== 'number' || typeof lng !== 'number' || !Number.isFinite(lat) || !Number.isFinite(lng) ||
       Math.abs(lat) > 90 || Math.abs(lng) > 180 || typeof vehicle.type !== 'string') throw new Error('Invalid Swing vehicle');
-    // Its e-bikes are BIKE, its bicycles NORMAL_BIKE, and its seated scooters MOPED.
-    if (vehicle.type !== 'SCOOTER') continue;
+    const bike = Object.hasOwn(BIKE_TYPES, vehicle.type) ? BIKE_TYPES[vehicle.type] : undefined;
+    if (vehicle.type !== 'SCOOTER' && !bike) continue;
+    // One IMEI per device, whatever its type: a bike's id is never a scooter's.
     scooters.push({ id: createHmac('sha256', key).update(vehicle.imei).digest('base64url').slice(0, 16),
-      vendor: typeof vehicle.vendor === 'string' ? vehicle.vendor : null, lat, lng });
+      vendor: typeof vehicle.vendor === 'string' ? vehicle.vendor : null, lat, lng, ...bike && { vehicle_type: bike } });
   }
   return { scooters, read: read as unknown as MapBounds, throttleMs: Number.isFinite(throttle) ? Math.max(0, throttle) : 0 };
 }
@@ -220,7 +226,7 @@ export async function collectSwingRegion(system: RegionalScooterSystem, api: Pic
     // By the operator's own id, so a scooter where two towns' bounds overlap is shown once. Swing gives a
     // battery band (FULL, HIGH, MIDDLE, LOW), not a level, and no range.
     provider: system.provider, vehicle_id: `${system.provider}:${scooter.id}`, lat: scooter.lat, lng: scooter.lng,
-    battery: null, range_m: null, deep_link: null, distance_m: null,
+    battery: null, range_m: null, deep_link: null, distance_m: null, ...scooter.vehicle_type && { vehicle_type: scooter.vehicle_type },
   }));
   return { observedAt, stale: false, vehicles };
 }

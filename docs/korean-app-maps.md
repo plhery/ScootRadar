@@ -206,7 +206,13 @@ code included, and South Korea was added as a country. Building them showed:
   `selectedOnly=true` together. Its server reads a box four times as tall and
   as wide as asked, so one request reads a whole town, and asks for a pause
   between requests in `meta.throttleMs`. It does not compress its answer, even
-  when asked for gzip.
+  when asked for gzip. Since bikes came in beta ([bikes-beta.md](bikes-beta.md))
+  the parser keeps a `BIKE` as `vehicle_type` `"ebike"` and a `NORMAL_BIKE` as
+  `"bike"`, with no battery (a band, not a level) and no price, and still no
+  `MOPED`; but the read it makes lists scooters alone, so none shows. Showing
+  them would take `VEHICLE=ALL`, or `selectedOnly` dropped: the same requests,
+  with answers many times larger where the fleets are mostly bikes, as Seoul's,
+  on the slow route below. Not done.
 - **Slow route:** on 5 November 2026 at 06:40 UTC, netcup's route to Swing's
   servers in Seoul carried about 15 KB a second while the Mac's carried 250, so
   a town's 500 to 640 KB took 35 to 55 seconds from the cache and 2.5 from the
