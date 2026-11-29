@@ -309,3 +309,79 @@
 "Miles" = "Mijl";
 /* What VoiceOver reads for the tile in Settings › Appearance and the segment in Settings › Units that show "Auto" (the key "Automatic"): the whole word, as "Auto" alone also means a car in German, Dutch, Norwegian and Italian. One word for both, the choice's. */
 "Automatic (read aloud)" = "Automatisch";
+
+/* Bikes beside scooters, in beta (docs/bikes-beta.md). Filters: the heading of the choice Scooters | Bikes | Both, its small tag, the line under it while bikes are shown, and the line under the range slider with Both. */
+"Vehicles" = "Voertuigen";
+"Scooters" = "Deelsteps";
+"Bikes" = "Deelfietsen";
+"Both" = "Beide";
+"Beta" = "Bèta";
+"Bikes are new: not every app’s bikes are on the map yet." = "Deelfietsen zijn nieuw: die van sommige apps staan nog niet op de kaart.";
+"The range applies to scooters only." = "Het bereik geldt alleen voor deelsteps.";
+/* Bikes beta: the Filters sheet's button with Bikes or Both chosen. French counts 0 in the singular, as "Afficher 0 trottinette". */
+"Show 0 bikes" = "0 deelfietsen tonen";
+"Show 1 bike" = "1 deelfiets tonen";
+"Show %lld bikes" = "%lld deelfietsen tonen";
+"Show 0 vehicles" = "0 voertuigen tonen";
+"Show 1 vehicle" = "1 voertuig tonen";
+"Show %lld vehicles" = "%lld voertuigen tonen";
+/* Bikes beta: the map's total under the number, with Bikes (bike) or Both (vehicle). */
+"bike nearby" = "deelfiets in de buurt";
+"bikes nearby" = "deelfietsen in de buurt";
+"vehicle nearby" = "voertuig in de buurt";
+"vehicles nearby" = "voertuigen in de buurt";
+"bike on this map" = "deelfiets op deze kaart";
+"bikes on this map" = "deelfietsen op deze kaart";
+"vehicle on this map" = "voertuig op deze kaart";
+"vehicles on this map" = "voertuigen op deze kaart";
+/* Bikes beta: the nearest one in the dock, under its distance, and what VoiceOver reads of it. */
+"to the nearest bike" = "tot de dichtstbijzijnde deelfiets";
+"to the nearest vehicle" = "tot het dichtstbijzijnde voertuig";
+"Nearest bike: %1$@, %2$@ away, %3$lld min on foot. Show details." = "Dichtstbijzijnde deelfiets: %1$@, op %2$@, %3$lld min te voet. Details tonen.";
+"Nearest bike: %1$@, %2$@ away, %3$lld min on foot" = "Dichtstbijzijnde deelfiets: %1$@, op %2$@, %3$lld min te voet";
+"Nearest vehicle: %1$@, %2$@ away, %3$lld min on foot. Show details." = "Dichtstbijzijnde voertuig: %1$@, op %2$@, %3$lld min te voet. Details tonen.";
+"Nearest vehicle: %1$@, %2$@ away, %3$lld min on foot" = "Dichtstbijzijnde voertuig: %1$@, op %2$@, %3$lld min te voet";
+/* Bikes beta: the dock and the filters with nothing to show. */
+"No bikes here right now. Zoom out or move the map." = "Hier staan nu geen deelfietsen. Zoom uit of verschuif de kaart.";
+"No vehicles here right now. Zoom out or move the map." = "Hier staan nu geen voertuigen. Zoom uit of verschuif de kaart.";
+"No bike data here yet" = "Hier is nog geen data over deelfietsen";
+"No vehicle data here yet" = "Hier is nog geen data over voertuigen";
+"No bikes match your filters here" = "Hier passen geen deelfietsen bij je filters";
+"No vehicles match your filters here" = "Hier passen geen voertuigen bij je filters";
+"1 bike hidden by your filters" = "1 deelfiets verborgen door je filters";
+"%lld bikes hidden by your filters" = "%lld deelfietsen verborgen door je filters";
+"1 vehicle hidden by your filters" = "1 voertuig verborgen door je filters";
+"%lld vehicles hidden by your filters" = "%lld voertuigen verborgen door je filters";
+"Finding bikes…" = "Deelfietsen zoeken…";
+"Finding vehicles…" = "Voertuigen zoeken…";
+/* Bikes beta: a bike's card and marker. "E-bike" (a bike with a motor) or "Bike" stands beside the app's name; "Pedal bike" where a scooter's battery would be, for a bike without a motor. %@ is the app's name. */
+"E-bike" = "E-bike";
+"Bike" = "Fiets";
+"Pedal bike" = "Zonder motor";
+"%@ e-bike" = "E-bike van %@";
+"%@ bike" = "Deelfiets van %@";
+"Shows bike details" = "Toont de details van de deelfiets";
+"Close bike details" = "Details van de deelfiets sluiten";
+"Centers this bike on the map" = "Zet deze deelfiets in het midden van de kaart";
+/* Bikes beta: what VoiceOver reads of a group with Both, a city's total or a provider's count. */
+"%@, %lld vehicles" = "%@, %lld voertuigen";
+"%@, one vehicle" = "%@, één voertuig";
+"Zooms in to show individual vehicles" = "Zoomt in om afzonderlijke voertuigen te tonen";
+/* Bikes beta, the iPhone's beyond the shared list: the folded panel's count ("12 bikes"), a group's count without a city (%@ is the number), groups and providers with Bikes, the hint over city totals, the search bar's second line and what VoiceOver reads of it, and the dock while nothing has loaded. */
+"bike" = "deelfiets";
+"bikes" = "deelfietsen";
+"vehicle" = "voertuig";
+"vehicles" = "voertuigen";
+"%@ bikes" = "%@ deelfietsen";
+"%@ vehicles" = "%@ voertuigen";
+"%@, %lld bikes" = "%@, %lld deelfietsen";
+"%@, one bike" = "%@, één deelfiets";
+"Zooms in to show individual bikes" = "Zoomt in om afzonderlijke deelfietsen te tonen";
+"Tap a city to see its bikes." = "Tik op een stad om de deelfietsen daar te zien.";
+"Tap a city to see its vehicles." = "Tik op een stad om de voertuigen daar te zien.";
+"Bikes near this place" = "Deelfietsen rond deze plaats";
+"Vehicles near this place" = "Voertuigen rond deze plaats";
+"Showing bikes near %@" = "Je ziet deelfietsen rond %@";
+"Showing vehicles near %@" = "Je ziet voertuigen rond %@";
+"Waiting for bike data" = "Wachten op data van de deelfietsen";
+"Waiting for vehicle data" = "Wachten op data van de voertuigen";

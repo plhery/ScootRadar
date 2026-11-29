@@ -309,3 +309,79 @@
 "Miles" = "Milhas";
 /* What VoiceOver reads for the tile in Settings › Appearance and the segment in Settings › Units that show "Auto" (the key "Automatic"): the whole word, as "Auto" alone also means a car in German, Dutch, Norwegian and Italian. One word for both, the choice's. */
 "Automatic (read aloud)" = "Automático";
+
+/* Bikes beside scooters, in beta (docs/bikes-beta.md). Filters: the heading of the choice Scooters | Bikes | Both, its small tag, the line under it while bikes are shown, and the line under the range slider with Both. */
+"Vehicles" = "Veículos";
+"Scooters" = "Trotinetes";
+"Bikes" = "Bicicletas";
+"Both" = "Ambos";
+"Beta" = "Beta";
+"Bikes are new: not every app’s bikes are on the map yet." = "As bicicletas são novidade: as de algumas apps ainda não estão no mapa.";
+"The range applies to scooters only." = "A autonomia aplica-se só às trotinetes.";
+/* Bikes beta: the Filters sheet's button with Bikes or Both chosen. French counts 0 in the singular, as "Afficher 0 trottinette". */
+"Show 0 bikes" = "Mostrar 0 bicicletas";
+"Show 1 bike" = "Mostrar 1 bicicleta";
+"Show %lld bikes" = "Mostrar %lld bicicletas";
+"Show 0 vehicles" = "Mostrar 0 veículos";
+"Show 1 vehicle" = "Mostrar 1 veículo";
+"Show %lld vehicles" = "Mostrar %lld veículos";
+/* Bikes beta: the map's total under the number, with Bikes (bike) or Both (vehicle). */
+"bike nearby" = "bicicleta por perto";
+"bikes nearby" = "bicicletas por perto";
+"vehicle nearby" = "veículo por perto";
+"vehicles nearby" = "veículos por perto";
+"bike on this map" = "bicicleta nesta zona";
+"bikes on this map" = "bicicletas nesta zona";
+"vehicle on this map" = "veículo nesta zona";
+"vehicles on this map" = "veículos nesta zona";
+/* Bikes beta: the nearest one in the dock, under its distance, and what VoiceOver reads of it. */
+"to the nearest bike" = "até à bicicleta mais próxima";
+"to the nearest vehicle" = "até ao veículo mais próximo";
+"Nearest bike: %1$@, %2$@ away, %3$lld min on foot. Show details." = "Bicicleta mais próxima: %1$@, a %2$@, %3$lld min a pé. Mostrar detalhes.";
+"Nearest bike: %1$@, %2$@ away, %3$lld min on foot" = "Bicicleta mais próxima: %1$@, a %2$@, %3$lld min a pé";
+"Nearest vehicle: %1$@, %2$@ away, %3$lld min on foot. Show details." = "Veículo mais próximo: %1$@, a %2$@, %3$lld min a pé. Mostrar detalhes.";
+"Nearest vehicle: %1$@, %2$@ away, %3$lld min on foot" = "Veículo mais próximo: %1$@, a %2$@, %3$lld min a pé";
+/* Bikes beta: the dock and the filters with nothing to show. */
+"No bikes here right now. Zoom out or move the map." = "Não há bicicletas aqui de momento. Reduza o zoom ou mova o mapa.";
+"No vehicles here right now. Zoom out or move the map." = "Não há veículos aqui de momento. Reduza o zoom ou mova o mapa.";
+"No bike data here yet" = "Ainda não há dados de bicicletas aqui";
+"No vehicle data here yet" = "Ainda não há dados de veículos aqui";
+"No bikes match your filters here" = "Nenhuma bicicleta nesta zona corresponde aos seus filtros";
+"No vehicles match your filters here" = "Nenhum veículo nesta zona corresponde aos seus filtros";
+"1 bike hidden by your filters" = "1 bicicleta oculta pelos seus filtros";
+"%lld bikes hidden by your filters" = "%lld bicicletas ocultas pelos seus filtros";
+"1 vehicle hidden by your filters" = "1 veículo oculto pelos seus filtros";
+"%lld vehicles hidden by your filters" = "%lld veículos ocultos pelos seus filtros";
+"Finding bikes…" = "A procurar bicicletas…";
+"Finding vehicles…" = "A procurar veículos…";
+/* Bikes beta: a bike's card and marker. "E-bike" (a bike with a motor) or "Bike" stands beside the app's name; "Pedal bike" where a scooter's battery would be, for a bike without a motor. %@ is the app's name. */
+"E-bike" = "Bicicleta elétrica";
+"Bike" = "Bicicleta";
+"Pedal bike" = "Sem motor";
+"%@ e-bike" = "Bicicleta elétrica %@";
+"%@ bike" = "Bicicleta %@";
+"Shows bike details" = "Mostra os detalhes da bicicleta";
+"Close bike details" = "Fechar detalhes da bicicleta";
+"Centers this bike on the map" = "Centra o mapa nesta bicicleta";
+/* Bikes beta: what VoiceOver reads of a group with Both, a city's total or a provider's count. */
+"%@, %lld vehicles" = "%@, %lld veículos";
+"%@, one vehicle" = "%@, um veículo";
+"Zooms in to show individual vehicles" = "Amplia para mostrar cada veículo";
+/* Bikes beta, the iPhone's beyond the shared list: the folded panel's count ("12 bikes"), a group's count without a city (%@ is the number), groups and providers with Bikes, the hint over city totals, the search bar's second line and what VoiceOver reads of it, and the dock while nothing has loaded. */
+"bike" = "bicicleta";
+"bikes" = "bicicletas";
+"vehicle" = "veículo";
+"vehicles" = "veículos";
+"%@ bikes" = "%@ bicicletas";
+"%@ vehicles" = "%@ veículos";
+"%@, %lld bikes" = "%@, %lld bicicletas";
+"%@, one bike" = "%@, uma bicicleta";
+"Zooms in to show individual bikes" = "Amplia para mostrar cada bicicleta";
+"Tap a city to see its bikes." = "Toque numa cidade para ver as bicicletas que lá estão.";
+"Tap a city to see its vehicles." = "Toque numa cidade para ver os veículos que lá estão.";
+"Bikes near this place" = "Bicicletas perto deste local";
+"Vehicles near this place" = "Veículos perto deste local";
+"Showing bikes near %@" = "A mostrar bicicletas perto de %@";
+"Showing vehicles near %@" = "A mostrar veículos perto de %@";
+"Waiting for bike data" = "À espera dos dados das bicicletas";
+"Waiting for vehicle data" = "À espera dos dados dos veículos";

@@ -309,3 +309,79 @@
 "Miles" = "Miles";
 /* What VoiceOver reads for the tile in Settings › Appearance and the segment in Settings › Units that show "Auto" (the key "Automatic"): the whole word, as "Auto" alone also means a car in German, Dutch, Norwegian and Italian. One word for both, the choice's. */
 "Automatic (read aloud)" = "Automatisk";
+
+/* Bikes beside scooters, in beta (docs/bikes-beta.md). Filters: the heading of the choice Scooters | Bikes | Both, its small tag, the line under it while bikes are shown, and the line under the range slider with Both. */
+"Vehicles" = "Kjøretøy";
+"Scooters" = "Elsparkesykler";
+"Bikes" = "Sykler";
+"Both" = "Begge";
+"Beta" = "Beta";
+"Bikes are new: not every app’s bikes are on the map yet." = "Sykler er nytt: syklene til noen apper mangler fortsatt på kartet.";
+"The range applies to scooters only." = "Rekkevidden gjelder bare elsparkesykler.";
+/* Bikes beta: the Filters sheet's button with Bikes or Both chosen. French counts 0 in the singular, as "Afficher 0 trottinette". */
+"Show 0 bikes" = "Vis 0 sykler";
+"Show 1 bike" = "Vis 1 sykkel";
+"Show %lld bikes" = "Vis %lld sykler";
+"Show 0 vehicles" = "Vis 0 kjøretøy";
+"Show 1 vehicle" = "Vis 1 kjøretøy";
+"Show %lld vehicles" = "Vis %lld kjøretøy";
+/* Bikes beta: the map's total under the number, with Bikes (bike) or Both (vehicle). */
+"bike nearby" = "sykkel i nærheten";
+"bikes nearby" = "sykler i nærheten";
+"vehicle nearby" = "kjøretøy i nærheten";
+"vehicles nearby" = "kjøretøy i nærheten";
+"bike on this map" = "sykkel på kartet";
+"bikes on this map" = "sykler på kartet";
+"vehicle on this map" = "kjøretøy på kartet";
+"vehicles on this map" = "kjøretøy på kartet";
+/* Bikes beta: the nearest one in the dock, under its distance, and what VoiceOver reads of it. */
+"to the nearest bike" = "til nærmeste sykkel";
+"to the nearest vehicle" = "til nærmeste kjøretøy";
+"Nearest bike: %1$@, %2$@ away, %3$lld min on foot. Show details." = "Nærmeste sykkel: %1$@, %2$@ unna, %3$lld min til fots. Vis detaljer.";
+"Nearest bike: %1$@, %2$@ away, %3$lld min on foot" = "Nærmeste sykkel: %1$@, %2$@ unna, %3$lld min til fots";
+"Nearest vehicle: %1$@, %2$@ away, %3$lld min on foot. Show details." = "Nærmeste kjøretøy: %1$@, %2$@ unna, %3$lld min til fots. Vis detaljer.";
+"Nearest vehicle: %1$@, %2$@ away, %3$lld min on foot" = "Nærmeste kjøretøy: %1$@, %2$@ unna, %3$lld min til fots";
+/* Bikes beta: the dock and the filters with nothing to show. */
+"No bikes here right now. Zoom out or move the map." = "Ingen sykler her akkurat nå. Zoom ut eller flytt kartet.";
+"No vehicles here right now. Zoom out or move the map." = "Ingen kjøretøy her akkurat nå. Zoom ut eller flytt kartet.";
+"No bike data here yet" = "Ingen data om sykler her ennå";
+"No vehicle data here yet" = "Ingen data om kjøretøy her ennå";
+"No bikes match your filters here" = "Ingen sykler her passer til filtrene dine";
+"No vehicles match your filters here" = "Ingen kjøretøy her passer til filtrene dine";
+"1 bike hidden by your filters" = "1 sykkel skjult av filtrene dine";
+"%lld bikes hidden by your filters" = "%lld sykler skjult av filtrene dine";
+"1 vehicle hidden by your filters" = "1 kjøretøy skjult av filtrene dine";
+"%lld vehicles hidden by your filters" = "%lld kjøretøy skjult av filtrene dine";
+"Finding bikes…" = "Finner sykler…";
+"Finding vehicles…" = "Finner kjøretøy…";
+/* Bikes beta: a bike's card and marker. "E-bike" (a bike with a motor) or "Bike" stands beside the app's name; "Pedal bike" where a scooter's battery would be, for a bike without a motor. %@ is the app's name. */
+"E-bike" = "Elsykkel";
+"Bike" = "Sykkel";
+"Pedal bike" = "Uten motor";
+"%@ e-bike" = "Elsykkel fra %@";
+"%@ bike" = "Sykkel fra %@";
+"Shows bike details" = "Viser detaljer om sykkelen";
+"Close bike details" = "Lukk detaljer om sykkelen";
+"Centers this bike on the map" = "Sentrerer kartet på denne sykkelen";
+/* Bikes beta: what VoiceOver reads of a group with Both, a city's total or a provider's count. */
+"%@, %lld vehicles" = "%@, %lld kjøretøy";
+"%@, one vehicle" = "%@, ett kjøretøy";
+"Zooms in to show individual vehicles" = "Zoomer inn for å vise hvert enkelt kjøretøy";
+/* Bikes beta, the iPhone's beyond the shared list: the folded panel's count ("12 bikes"), a group's count without a city (%@ is the number), groups and providers with Bikes, the hint over city totals, the search bar's second line and what VoiceOver reads of it, and the dock while nothing has loaded. */
+"bike" = "sykkel";
+"bikes" = "sykler";
+"vehicle" = "kjøretøy";
+"vehicles" = "kjøretøy";
+"%@ bikes" = "%@ sykler";
+"%@ vehicles" = "%@ kjøretøy";
+"%@, %lld bikes" = "%@, %lld sykler";
+"%@, one bike" = "%@, én sykkel";
+"Zooms in to show individual bikes" = "Zoomer inn for å vise hver enkelt sykkel";
+"Tap a city to see its bikes." = "Trykk på en by for å se syklene der.";
+"Tap a city to see its vehicles." = "Trykk på en by for å se kjøretøyene der.";
+"Bikes near this place" = "Sykler nær dette stedet";
+"Vehicles near this place" = "Kjøretøy nær dette stedet";
+"Showing bikes near %@" = "Viser sykler nær %@";
+"Showing vehicles near %@" = "Viser kjøretøy nær %@";
+"Waiting for bike data" = "Venter på data om sykler";
+"Waiting for vehicle data" = "Venter på data om kjøretøy";

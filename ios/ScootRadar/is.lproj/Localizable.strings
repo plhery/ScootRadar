@@ -309,3 +309,79 @@
 "Miles" = "Mílur";
 /* What VoiceOver reads for the tile in Settings › Appearance and the segment in Settings › Units that show "Auto" (the key "Automatic"): the whole word, as "Auto" alone also means a car in German, Dutch, Norwegian and Italian. One word for both, the choice's. */
 "Automatic (read aloud)" = "Sjálfvirkt";
+
+/* Bikes beside scooters, in beta (docs/bikes-beta.md). Filters: the heading of the choice Scooters | Bikes | Both, its small tag, the line under it while bikes are shown, and the line under the range slider with Both. */
+"Vehicles" = "Farartæki";
+"Scooters" = "Rafskútur";
+"Bikes" = "Hjól";
+"Both" = "Bæði";
+"Beta" = "Beta";
+"Bikes are new: not every app’s bikes are on the map yet." = "Hjólin eru ný: hjól sumra appa eru ekki enn komin á kortið.";
+"The range applies to scooters only." = "Drægnin á aðeins við um rafskútur.";
+/* Bikes beta: the Filters sheet's button with Bikes or Both chosen. French counts 0 in the singular, as "Afficher 0 trottinette". */
+"Show 0 bikes" = "Sýna hjól (0)";
+"Show 1 bike" = "Sýna hjól (1)";
+"Show %lld bikes" = "Sýna hjól (%lld)";
+"Show 0 vehicles" = "Sýna farartæki (0)";
+"Show 1 vehicle" = "Sýna farartæki (1)";
+"Show %lld vehicles" = "Sýna farartæki (%lld)";
+/* Bikes beta: the map's total under the number, with Bikes (bike) or Both (vehicle). */
+"bike nearby" = "hjól í nágrenninu";
+"bikes nearby" = "hjól í nágrenninu";
+"vehicle nearby" = "farartæki í nágrenninu";
+"vehicles nearby" = "farartæki í nágrenninu";
+"bike on this map" = "hjól á kortinu";
+"bikes on this map" = "hjól á kortinu";
+"vehicle on this map" = "farartæki á kortinu";
+"vehicles on this map" = "farartæki á kortinu";
+/* Bikes beta: the nearest one in the dock, under its distance, and what VoiceOver reads of it. */
+"to the nearest bike" = "að næsta hjóli";
+"to the nearest vehicle" = "að næsta farartæki";
+"Nearest bike: %1$@, %2$@ away, %3$lld min on foot. Show details." = "Næsta hjól: %1$@, %2$@ í burtu, %3$lld mín. gangandi. Sjá nánar.";
+"Nearest bike: %1$@, %2$@ away, %3$lld min on foot" = "Næsta hjól: %1$@, %2$@ í burtu, %3$lld mín. gangandi";
+"Nearest vehicle: %1$@, %2$@ away, %3$lld min on foot. Show details." = "Næsta farartæki: %1$@, %2$@ í burtu, %3$lld mín. gangandi. Sjá nánar.";
+"Nearest vehicle: %1$@, %2$@ away, %3$lld min on foot" = "Næsta farartæki: %1$@, %2$@ í burtu, %3$lld mín. gangandi";
+/* Bikes beta: the dock and the filters with nothing to show. */
+"No bikes here right now. Zoom out or move the map." = "Engin hjól hér eins og er. Þysjaðu út eða færðu kortið.";
+"No vehicles here right now. Zoom out or move the map." = "Engin farartæki hér eins og er. Þysjaðu út eða færðu kortið.";
+"No bike data here yet" = "Engin gögn um hjól hér enn";
+"No vehicle data here yet" = "Engin gögn um farartæki hér enn";
+"No bikes match your filters here" = "Engin hjól hér passa við síurnar þínar";
+"No vehicles match your filters here" = "Engin farartæki hér passa við síurnar þínar";
+"1 bike hidden by your filters" = "Síurnar þínar fela eina hjólið hér";
+"%lld bikes hidden by your filters" = "Síurnar þínar fela öll hjól hér (%lld)";
+"1 vehicle hidden by your filters" = "Síurnar þínar fela eina farartækið hér";
+"%lld vehicles hidden by your filters" = "Síurnar þínar fela öll farartæki hér (%lld)";
+"Finding bikes…" = "Leitar að hjólum…";
+"Finding vehicles…" = "Leitar að farartækjum…";
+/* Bikes beta: a bike's card and marker. "E-bike" (a bike with a motor) or "Bike" stands beside the app's name; "Pedal bike" where a scooter's battery would be, for a bike without a motor. %@ is the app's name. */
+"E-bike" = "Rafhjól";
+"Bike" = "Hjól";
+"Pedal bike" = "Án rafmagns";
+"%@ e-bike" = "%@-rafhjól";
+"%@ bike" = "%@-hjól";
+"Shows bike details" = "Sýnir upplýsingar um hjólið";
+"Close bike details" = "Loka upplýsingum um hjól";
+"Centers this bike on the map" = "Færir hjólið á mitt kortið";
+/* Bikes beta: what VoiceOver reads of a group with Both, a city's total or a provider's count. */
+"%@, %lld vehicles" = "%@, farartæki: %lld";
+"%@, one vehicle" = "%@, eitt farartæki";
+"Zooms in to show individual vehicles" = "Þysjar inn til að sýna hvert farartæki fyrir sig";
+/* Bikes beta, the iPhone's beyond the shared list: the folded panel's count ("12 bikes"), a group's count without a city (%@ is the number), groups and providers with Bikes, the hint over city totals, the search bar's second line and what VoiceOver reads of it, and the dock while nothing has loaded. */
+"bike" = "hjól";
+"bikes" = "hjól";
+"vehicle" = "farartæki";
+"vehicles" = "farartæki";
+"%@ bikes" = "Hjól: %@";
+"%@ vehicles" = "Farartæki: %@";
+"%@, %lld bikes" = "%@, hjól: %lld";
+"%@, one bike" = "%@, eitt hjól";
+"Zooms in to show individual bikes" = "Þysjar inn til að sýna hvert hjól fyrir sig";
+"Tap a city to see its bikes." = "Ýttu á stað til að sjá hjólin þar.";
+"Tap a city to see its vehicles." = "Ýttu á stað til að sjá farartækin þar.";
+"Bikes near this place" = "Hjól nálægt þessum stað";
+"Vehicles near this place" = "Farartæki nálægt þessum stað";
+"Showing bikes near %@" = "Valinn staður: %@. Sýnir hjól í nágrenninu";
+"Showing vehicles near %@" = "Valinn staður: %@. Sýnir farartæki í nágrenninu";
+"Waiting for bike data" = "Bíður eftir gögnum um hjól";
+"Waiting for vehicle data" = "Bíður eftir gögnum um farartæki";
