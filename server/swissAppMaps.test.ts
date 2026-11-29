@@ -40,6 +40,25 @@ describe('mergeAppMap', () => {
     expect(merged[3]).toEqual(scooter('far', 47.5, 8.7, { pricing: chf(48) }));
   });
 
+  it('gives a bike only a national bike\'s attributes of its own type, never a scooter\'s price, range or battery', () => {
+    const bike = (id: string, lat: number, lng: number, extra: Partial<Vehicle> = {}) => scooter(id, lat, lng, { vehicle_type: 'ebike', ...extra });
+    const nationalBike = { ...official('nb', 47.40001, 8.6, 30), vehicle_type: 'ebike' };
+    const app = [scooter('a', 47.37, 8.54), bike('standing-on-a-scooter', 47.37001, 8.54), bike('on-its-own', 47.40, 8.6),
+      bike('moved', 47.41, 8.6), bike('pedal', 47.40002, 8.6, { vehicle_type: 'bike' })];
+    const merged = mergeAppMap(app, [official('n1', 47.37, 8.54), nationalBike]);
+    expect(merged[0]).toEqual({ ...official('n1', 47.37, 8.54), vehicle_id: 'bolt_zurich:a' });
+    // Within a metre of a national scooter, and none of its attributes: priced as the nearest bike, 3 km away.
+    expect(merged[1]).toEqual({ ...app[1], pricing: chf(30) });
+    expect(merged[2]).toEqual({ ...nationalBike, vehicle_id: 'bolt_zurich:on-its-own', lat: 47.40, lng: 8.6 });
+    // Priced as the nearest bike that stands still, not the scooter.
+    expect(merged[3]).toEqual(bike('moved', 47.41, 8.6, { pricing: chf(30) }));
+    // A pedal bike takes nothing of an e-bike's.
+    expect(merged[4]).toEqual(app[4]);
+    // Scooters alone, beside a national feed that lists bikes, merge as before.
+    expect(mergeAppMap([scooter('a', 47.37, 8.54), scooter('b', 47.40001, 8.6)], [official('n1', 47.37, 8.54), nationalBike]))
+      .toEqual([{ ...official('n1', 47.37, 8.54), vehicle_id: 'bolt_zurich:a' }, scooter('b', 47.40001, 8.6, { pricing: chf(42) })]);
+  });
+
   it('keeps the rider map\'s scooters as they are without a national feed', () => {
     const app = [scooter('a', 47.37, 8.54, { battery: 12 })];
     expect(mergeAppMap(app, [])).toEqual(app);

@@ -14,7 +14,8 @@ import { collectVoiRegion } from './voiApp';
 
 /**
  * Bolt's, Voi's and Dott's Swiss scooters stand where their rider maps put them now, priced and
- * linked from sharedmobility.ch's national feeds. The national platform publishes Bolt and Dott about
+ * linked from sharedmobility.ch's national feeds. Bolt's and Voi's bikes, which their rider maps list too, take
+ * a national bike's attributes alone (mergeAppMap), and none where the national feed lists none. The national platform publishes Bolt and Dott about
  * every six minutes and Voi every eight, so a map of Zürich could be seven minutes old; the rider
  * maps answer with each scooter's last report. Their positions are the national feeds' where a scooter
  * stands still: on 28 October 2026, 933 of Bolt's 955 Zürich scooters were within 5 m of one there,
@@ -88,8 +89,25 @@ const NATIONAL_GRACE_MS = 2_000;
 /** How long a rider map fails before Sentry hears of it: the national feed stands meanwhile. */
 const FAILURE_REPORT_MS = 10 * 60_000;
 
-/** The rider map's scooters, given the attributes of the national ones standing on them. */
+/**
+ * The rider map's scooters and bikes, given the attributes of the national ones of their kind standing on them:
+ * a scooter a scooter's, a bike only a bike's of its own vehicle_type, so that no bike takes a scooter's price,
+ * range or battery, nor a pedal bike an e-bike's.
+ */
 export function mergeAppMap(app: readonly Vehicle[], national: readonly Vehicle[]): Vehicle[] {
+  const kind = (vehicle: Vehicle) => vehicle.vehicle_type ?? '';
+  const kinds = new Set(app.map(kind));
+  if (kinds.size <= 1 && national.every(vehicle => kinds.has(kind(vehicle)))) return mergeKind(app, national);
+  const merged: Vehicle[] = [...app];
+  for (const type of kinds) {
+    const indexes = app.flatMap((vehicle, index) => kind(vehicle) === type ? [index] : []);
+    mergeKind(indexes.map(index => app[index]), national.filter(vehicle => kind(vehicle) === type))
+      .forEach((vehicle, position) => { merged[indexes[position]] = vehicle; });
+  }
+  return merged;
+}
+
+function mergeKind(app: readonly Vehicle[], national: readonly Vehicle[]): Vehicle[] {
   const matchOf = new Map([...pairWithin(app, national, MATCH_METRES)].map(([index, other]) => [index, national[other]]));
   const priced = app.flatMap((vehicle, index) => {
     const pricing = matchOf.get(index)?.pricing;
