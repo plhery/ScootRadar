@@ -8,6 +8,7 @@ import com.plhery.scootradar.core.model.RentalCurfew
 import com.plhery.scootradar.core.model.Scooter
 import com.plhery.scootradar.core.model.ScooterCountContext
 import com.plhery.scootradar.core.model.ScooterDockContent
+import com.plhery.scootradar.core.model.ScooterDockLine
 import com.plhery.scootradar.core.model.ScooterDockNotice
 import com.plhery.scootradar.core.model.ScooterLanguage
 import com.plhery.scootradar.core.model.ScooterResponse
@@ -182,7 +183,10 @@ class ScooterVehicleKindsControllerTest {
         assertTrue(waitUntil { !model.isLoading.value && api.lastKinds == Scooters })
     }
 
-    /** "12 bikes on this map", "Finding vehicles…": the dock's words in each mode, Scooters keeping its own. */
+    /**
+     * "12 bikes on this map", "Finding vehicles…": the dock's words in each mode, Scooters keeping its own, and the count's
+     * symbol, a bicycle for bikes alone as on iOS.
+     */
     @Test
     fun theDocksWordsFollowTheKinds() = runTest {
         val api = StubScooterAPI(
@@ -197,6 +201,7 @@ class ScooterVehicleKindsControllerTest {
         assertEquals(ScooterCountContext.OnThisMap, summary().countContext)
         assertEquals("scooters on this map", summary().countLabel)
         assertEquals("2 scooters", model.dockLine(at = now).title)
+        assertEquals(ScooterDockLine.Mark.Symbol("scooter"), model.dockLine(at = now).mark)
         assertEquals("Finding scooters…", model.findingTitle)
         assertEquals("No scooter data here yet", model.noDataTitle)
         assertEquals("Waiting for scooter data", model.waitingTitle)
@@ -205,6 +210,7 @@ class ScooterVehicleKindsControllerTest {
         assertEquals(Bikes, summary().kinds)
         assertEquals("bike on this map", summary().countLabel)
         assertEquals("1 bike", model.dockLine(at = now).title)
+        assertEquals(ScooterDockLine.Mark.Symbol("bicycle"), model.dockLine(at = now).mark)
         assertEquals("Finding bikes…", model.findingTitle)
         assertEquals("No bike data here yet", model.noDataTitle)
         assertEquals("Waiting for bike data", model.waitingTitle)
@@ -212,6 +218,7 @@ class ScooterVehicleKindsControllerTest {
         model.setVehicleKinds(Both)
         assertEquals("vehicles on this map", summary().countLabel)
         assertEquals("3 vehicles", model.dockLine(at = now).title)
+        assertEquals(ScooterDockLine.Mark.Symbol("scooter"), model.dockLine(at = now).mark)
         assertEquals("Finding vehicles…", model.findingTitle)
         assertEquals("No vehicle data here yet", model.noDataTitle)
         assertEquals("Waiting for vehicle data", model.waitingTitle)

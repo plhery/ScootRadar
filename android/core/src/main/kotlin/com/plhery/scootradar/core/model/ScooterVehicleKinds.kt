@@ -26,6 +26,9 @@ enum class ScooterVehicleKinds(val rawValue: String) {
      */
     fun includes(vehicle: Scooter): Boolean = if (vehicle.isBike) includesBikes else includesScooters
 
+    /** The SF Symbol's name beside a count, as iOS has it: "scooter", "bicycle" for bikes alone. */
+    val symbol: String get() = if (this == Bikes) "bicycle" else "scooter"
+
     /** The kinds' word in the Filters sheet's segmented control. */
     val title: String
         get() = when (this) {

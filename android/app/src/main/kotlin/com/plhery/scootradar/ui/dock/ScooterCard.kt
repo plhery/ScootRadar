@@ -534,7 +534,10 @@ private fun OpenInButton(scooter: Scooter) {
             }
         },
     ) {
-        DockActionLabel(stringFormat(localized("Open in %@"), scooter.providerName), Symbols.scooterBold)
+        DockActionLabel(
+            stringFormat(localized("Open in %@"), scooter.providerName),
+            if (scooter.isBike) Symbols.bicycleBold else Symbols.scooterBold,
+        )
     }
 }
 

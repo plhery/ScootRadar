@@ -558,7 +558,7 @@ fun ScooterMapController.dockLine(at: Instant): ScooterDockLine = when (val dock
                 ScooterVehicleKinds.Bikes -> if (one) localized("bike") else localized("bikes")
                 ScooterVehicleKinds.Both -> if (one) localized("vehicle") else localized("vehicles")
             }
-            ScooterDockLine(mark = ScooterDockLine.Mark.Symbol("scooter"), title = "$count $noun", status = status)
+            ScooterDockLine(mark = ScooterDockLine.Mark.Symbol(summary.kinds.symbol), title = "$count $noun", status = status)
         }
     }
 }

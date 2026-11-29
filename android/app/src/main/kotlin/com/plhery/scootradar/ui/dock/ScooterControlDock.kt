@@ -398,7 +398,8 @@ private fun SummaryContent(controller: ScooterMapController, summary: ScooterDoc
         ProviderFilters(controller, summary.chips, layout)
 
         summary.hint?.let { hint ->
-            DockNoteRow(if (hint == ScooterDockHint.TapCity) Symbols.mapPin else Symbols.scooter, hint.text(summary.kinds))
+            val symbol = if (hint == ScooterDockHint.TapCity) Symbols.mapPin else Symbols.named(summary.kinds.symbol) ?: Symbols.scooter
+            DockNoteRow(symbol, hint.text(summary.kinds))
         }
     }
 }
