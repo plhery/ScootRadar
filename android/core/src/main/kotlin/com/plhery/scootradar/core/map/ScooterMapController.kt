@@ -48,6 +48,7 @@ import com.plhery.scootradar.core.model.ScooterResponseMetadata
 import com.plhery.scootradar.core.model.ScooterReviewPrompt
 import com.plhery.scootradar.core.model.ScooterStartPlace
 import com.plhery.scootradar.core.model.ScooterUnits
+import com.plhery.scootradar.core.model.ScooterVehicleKinds
 import com.plhery.scootradar.core.model.ScooterWalk
 import com.plhery.scootradar.core.model.ScooterWalkAnnouncement
 import com.plhery.scootradar.core.model.ScooterWalkFailure
@@ -392,6 +393,15 @@ class ScooterMapController(
     )
     val minimumRange: StateFlow<Int> = _minimumRange.asStateFlow()
 
+    /**
+     * The kinds of vehicle the map shows and asks for, in beta (docs/bikes-beta.md): scooters, as before, until Bikes or
+     * Both is chosen in the filters, and kept like the other settings.
+     */
+    private val _vehicleKinds = MutableStateFlow(
+        ScooterVehicleKinds.fromRawValue(defaults.string(forKey = VEHICLE_KINDS_KEY)) ?: ScooterVehicleKinds.Scooters,
+    )
+    val vehicleKinds: StateFlow<ScooterVehicleKinds> = _vehicleKinds.asStateFlow()
+
     // The quiet ground is what the dots are made for; a style chosen in Settings is kept.
     private val _mapStyle = MutableStateFlow(
         AppleMapStyle.fromRawValue(defaults.string(forKey = MAP_STYLE_KEY) ?: "") ?: AppleMapStyle.Quiet,
@@ -500,9 +510,11 @@ class ScooterMapController(
     private var queryZoom: Int? = null
     internal var queryMinimumRange: Int? = null
         private set
+    private var queryKinds: ScooterVehicleKinds? = null
     private var pendingQueryBounds: GeoBounds? = null
     private var pendingQueryZoom: Int? = null
     private var pendingQueryMinimumRange: Int? = null
+    private var pendingQueryKinds: ScooterVehicleKinds? = null
     private var fetchTask: Job? = null
     /** `range_filter`, sent a second after the slider's last step. */
     private var rangeTrackingTask: Job? = null
@@ -850,7 +862,24 @@ class ScooterMapController(
         if (!readMinimumRange()) filtersDidChange()
     }
 
-    /** The minimum range changed, or the unit it is read in. */
+    /**
+     * Scooters, Bikes or Both. The vehicles of the kinds no longer chosen leave the map at once, and those now chosen
+     * are asked for at any zoom; the groups the server counted stay until the new ones come, as for a new minimum.
+     */
+    fun setVehicleKinds(value: ScooterVehicleKinds) {
+        if (value == vehicleKinds.value) return
+        _vehicleKinds.value = value
+        // Scooters, every app's start, is no choice to keep: the key stays as no build before bikes wrote it.
+        if (value == ScooterVehicleKinds.Scooters) {
+            defaults.removeObject(forKey = VEHICLE_KINDS_KEY)
+        } else {
+            defaults.set(value.rawValue, forKey = VEHICLE_KINDS_KEY)
+        }
+        filtersDidChange()
+        fetchIfNeeded(viewport.value, debounce = true)
+    }
+
+    /** The minimum range changed, or the unit it is read in, or the kinds of vehicle shown. */
     private fun filtersDidChange() {
         rebuildMapScooters()
         rebuildMapLastSeen()
@@ -1173,7 +1202,11 @@ class ScooterMapController(
         val minimumChanged = minimumRange.value != 0
         assignMinimumRange(0)
         setEnabledProviders(ScooterProvider.entries.toSet())
-        if (minimumChanged) refetchFilteredClusters()
+        if (vehicleKinds.value != ScooterVehicleKinds.Scooters) {
+            setVehicleKinds(ScooterVehicleKinds.Scooters)
+        } else if (minimumChanged) {
+            refetchFilteredClusters()
+        }
     }
 
     /**
@@ -1387,7 +1420,8 @@ class ScooterMapController(
     }
 
     private fun passesMinimums(scooter: Scooter): Boolean =
-        ScooterFiltering.passesRange(scooter, minimumRange = minimumRange.value, batteryRanges = batteryRanges.value)
+        vehicleKinds.value.includes(scooter) &&
+            ScooterFiltering.passesRange(scooter, minimumRange = minimumRange.value, batteryRanges = batteryRanges.value)
 
     internal fun rebuildMapScooters() {
         val next = ScooterFiltering.mapScooters(
@@ -1395,6 +1429,7 @@ class ScooterMapController(
             minimumRange = minimumRange.value,
             batteryRanges = batteryRanges.value,
             enabledProviders = enabledProviders.value,
+            kinds = vehicleKinds.value,
         ).toMutableList()
         // The scooter walked to stays on the map whatever the map shows around it.
         val held = walk.value?.heldScooter
@@ -1425,6 +1460,7 @@ class ScooterMapController(
             minimumRange = minimumRange.value,
             batteryRanges = batteryRanges.value,
             enabledProviders = enabledProviders.value,
+            kinds = vehicleKinds.value,
         )
         val groups = if (responseMetadata.value?.mode == "clusters") {
             lastSeenClusters.value.mapNotNull { it.filtered(enabledProviders.value) }
@@ -1449,6 +1485,7 @@ class ScooterMapController(
             minimumRange = minimumRange.value,
             batteryRanges = batteryRanges.value,
             enabledProviders = enabledProviders.value,
+            kinds = vehicleKinds.value,
         )
         var count = summary.count
         val providers = summary.providerCounts.toMutableMap()
@@ -1477,6 +1514,7 @@ class ScooterMapController(
             minimumRange = minimumRange.value,
             batteryRanges = batteryRanges.value,
             enabledProviders = enabledProviders.value,
+            kinds = vehicleKinds.value,
         )
         var lastSeenCount = lastSeen.count
         val lastSeenProviders = lastSeen.providerCounts.toMutableMap()
@@ -1523,13 +1561,13 @@ class ScooterMapController(
         fetchRequests += 1
         val requestID = fetchRequests
         val fetchOrigin = userLocation.value ?: startCenter
-        // Grouped by the server, the scooters are filtered there; one by one, here.
-        val clustered = ScooterClusteringPolicy.shouldCluster(zoom)
-        val requestMinimumRange = if (clustered) minimumRange.value else 0
+        val requestMinimumRange = requestedMinimumRange(zoom)
+        val requestKinds = vehicleKinds.value
         activeRequestID = requestID
         pendingQueryBounds = bounds
         pendingQueryZoom = zoom
         pendingQueryMinimumRange = requestMinimumRange
+        pendingQueryKinds = requestKinds
         fetchTask = scope.launch {
             try {
                 if (debounce) delay(180.milliseconds)
@@ -1541,6 +1579,7 @@ class ScooterMapController(
                         bounds = bounds,
                         zoom = zoom,
                         minimumRange = requestMinimumRange,
+                        kinds = requestKinds,
                     )
                 } catch (_: CancellationException) {
                     return@launch
@@ -1581,6 +1620,7 @@ class ScooterMapController(
                 queryBounds = bounds
                 queryZoom = zoom
                 queryMinimumRange = requestMinimumRange
+                queryKinds = requestKinds
                 rebuildVehicleIndex()
                 followWalkTarget(response.meta, loadedFor = bounds, previousIDs = previousIDs)
                 if (cardScooter != null) followCardScooter(cardScooter, previousIDs = previousIDs)
@@ -1606,6 +1646,7 @@ class ScooterMapController(
                     bounds = bounds,
                     zoom = zoom,
                     minimumRange = requestMinimumRange,
+                    kinds = requestKinds,
                 )
                 val refreshing = response.meta?.refreshing == true
                 val filling = response.lastSeenVehicles.isNotEmpty() || response.lastSeenClusters.isNotEmpty()
@@ -1672,6 +1713,7 @@ class ScooterMapController(
         pendingQueryBounds = null
         pendingQueryZoom = null
         pendingQueryMinimumRange = null
+        pendingQueryKinds = null
         fetchTask = null
         scheduleAutomaticRefresh()
     }
@@ -1726,15 +1768,22 @@ class ScooterMapController(
         val bounds = if (pending) pendingQueryBounds else queryBounds
         val storedZoom = if (pending) pendingQueryZoom else queryZoom
         val storedMinimumRange = if (pending) pendingQueryMinimumRange else queryMinimumRange
+        val storedKinds = if (pending) pendingQueryKinds else queryKinds
         if (bounds?.contains(targetViewport) != true || storedZoom == null ||
             !ScooterClusteringPolicy.representationsMatch(storedZoom, zoom)
         ) {
             return false
         }
 
-        val clustered = ScooterClusteringPolicy.shouldCluster(zoom)
-        return storedMinimumRange == (if (clustered) minimumRange.value else 0)
+        return storedKinds == vehicleKinds.value && storedMinimumRange == requestedMinimumRange(zoom)
     }
+
+    /**
+     * The minimum range a request at the zoom asks the server for: grouped, the scooters are filtered there; one by one,
+     * here. Bikes alone have no range to be judged by, and none is sent (docs/bikes-beta.md).
+     */
+    private fun requestedMinimumRange(zoom: Int): Int =
+        if (ScooterClusteringPolicy.shouldCluster(zoom) && vehicleKinds.value.includesScooters) minimumRange.value else 0
 
     private val isLocationAuthorized: Boolean get() = locationManager.authorizationStatus.isAuthorized
 
@@ -1994,6 +2043,7 @@ class ScooterMapController(
         /** Where the builds with a battery filter kept its minimum. */
         private const val LEGACY_MINIMUM_BATTERY_KEY = "minimum-battery"
         private const val MINIMUM_RANGE_KEY = "minimum-range"
+        internal const val VEHICLE_KINDS_KEY = "vehicles"
         private const val UNITS_KEY = "units"
         private const val MAP_STYLE_KEY = "apple-map-style"
         private const val SHOWS_ZONES_KEY = "map-zones"

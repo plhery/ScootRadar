@@ -37,9 +37,22 @@ enum class ScooterCountContext {
     OnThisMap,
     ;
 
-    fun label(count: Int, language: String = ScooterPlural.language): String =
-        when (this) {
-            Nearby -> if (ScooterPlural.isSingular(count, language)) localized("scooter nearby") else localized("scooters nearby")
-            OnThisMap -> if (ScooterPlural.isSingular(count, language)) localized("scooter on this map") else localized("scooters on this map")
+    /** "12 scooters nearby", "1 bike on this map", "12 vehicles nearby" with both kinds: the words after the count. */
+    fun label(count: Int, language: String = ScooterPlural.language, kinds: ScooterVehicleKinds = ScooterVehicleKinds.Scooters): String {
+        val one = ScooterPlural.isSingular(count, language)
+        return when (kinds) {
+            ScooterVehicleKinds.Scooters -> when (this) {
+                Nearby -> if (one) localized("scooter nearby") else localized("scooters nearby")
+                OnThisMap -> if (one) localized("scooter on this map") else localized("scooters on this map")
+            }
+            ScooterVehicleKinds.Bikes -> when (this) {
+                Nearby -> if (one) localized("bike nearby") else localized("bikes nearby")
+                OnThisMap -> if (one) localized("bike on this map") else localized("bikes on this map")
+            }
+            ScooterVehicleKinds.Both -> when (this) {
+                Nearby -> if (one) localized("vehicle nearby") else localized("vehicles nearby")
+                OnThisMap -> if (one) localized("vehicle on this map") else localized("vehicles on this map")
+            }
         }
+    }
 }

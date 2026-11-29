@@ -19,7 +19,26 @@ data class Scooter(
     val rentalURIs: ScooterRentalURIs? = null,
     val distanceMeters: Double? = null,
     val pricing: ScooterRidePricing? = null,
+    /**
+     * What the vehicle is where it is not a standing e-scooter: "ebike" for a bike with a motor, "bike" for one
+     * pedalled; null for a scooter. Any other value is a kind of bike this build does not know yet, shown as a bike.
+     */
+    val vehicleType: String? = null,
 ) {
+    /** A bike, with a motor or not: drawn square, and judged by no range minimum (docs/bikes-beta.md). */
+    val isBike: Boolean get() = vehicleType != null
+
+    /** A bike pedalled, without a motor or a battery: "Pedal bike" takes the battery's place on its card. */
+    val isPedalBike: Boolean get() = vehicleType == "bike"
+
+    /** The card's word for it beside its app's name: "E-bike" or "Bike"; null for a scooter. */
+    val kindTitle: String?
+        get() = when {
+            vehicleType == null -> null
+            vehicleType == "ebike" -> localized("E-bike")
+            else -> localized("Bike")
+        }
+
     val id: String
         get() = if (vehicleID != null) "$provider:$vehicleID" else "$provider:${latitude.swiftDescription}:${longitude.swiftDescription}"
 

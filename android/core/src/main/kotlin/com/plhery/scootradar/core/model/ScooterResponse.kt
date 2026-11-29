@@ -173,6 +173,7 @@ val ScooterVehiclePayload.model: Scooter
                 )
             }
         },
+        vehicleType = vehicleType,
     )
 
 val ScooterClusterPayload.model: ScooterCluster

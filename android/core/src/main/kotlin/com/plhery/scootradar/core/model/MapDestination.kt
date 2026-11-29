@@ -74,10 +74,14 @@ sealed interface ScooterSearchBarState {
     data object Empty : ScooterSearchBarState
 
     /**
-     * A searched place: its title / "Scooters near this place", with a clear button. A place no operator
-     * serves gets the neutral second line instead.
+     * A searched place: its title / "Scooters near this place" ("Bikes near this place", "Vehicles near this
+     * place" with the kinds the filters show), with a clear button. A place no operator serves gets the neutral
+     * second line instead.
      */
-    data class Place(val destination: MapDestination) : ScooterSearchBarState
+    data class Place(
+        val destination: MapDestination,
+        val kinds: ScooterVehicleKinds = ScooterVehicleKinds.Scooters,
+    ) : ScooterSearchBarState
 
     /** A spinner and "Finding your location…". */
     data object Locating : ScooterSearchBarState
@@ -94,7 +98,11 @@ sealed interface ScooterSearchBarState {
         get() = when (this) {
             // "Scooters near this place" would be untrue where there is no scooter data.
             is Place -> if (destination.isCovered) {
-                localized("Scooters near this place")
+                when (kinds) {
+                    ScooterVehicleKinds.Scooters -> localized("Scooters near this place")
+                    ScooterVehicleKinds.Bikes -> localized("Bikes near this place")
+                    ScooterVehicleKinds.Both -> localized("Vehicles near this place")
+                }
             } else {
                 localized("Tap to search a city or address")
             }
@@ -104,7 +112,12 @@ sealed interface ScooterSearchBarState {
     val accessibilityLabel: String
         get() = when (this) {
             is Place -> if (destination.isCovered) {
-                stringFormat(localized("Showing scooters near %@"), destination.title.isolated)
+                val format = when (kinds) {
+                    ScooterVehicleKinds.Scooters -> localized("Showing scooters near %@")
+                    ScooterVehicleKinds.Bikes -> localized("Showing bikes near %@")
+                    ScooterVehicleKinds.Both -> localized("Showing vehicles near %@")
+                }
+                stringFormat(format, destination.title.isolated)
             } else {
                 // Where no operator shares data, the place alone: no scooters to announce.
                 title

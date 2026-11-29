@@ -3,6 +3,7 @@ package com.plhery.scootradar.core.api
 import com.plhery.scootradar.core.generated.ScooterAPIResponsePayload
 import com.plhery.scootradar.core.model.GeoBounds
 import com.plhery.scootradar.core.model.ScooterResponse
+import com.plhery.scootradar.core.model.ScooterVehicleKinds
 import com.plhery.scootradar.core.model.ScooterZoneArea
 import com.plhery.scootradar.core.model.ScooterZoneResponse
 import com.plhery.scootradar.core.model.localized
@@ -51,6 +52,13 @@ interface ScooterAPIClient {
      * judged by how far a full battery takes its app's (the answer's batteryRanges).
      */
     suspend fun scooters(bounds: GeoBounds, zoom: Int, minimumRange: Int = 0): ScooterResponse
+
+    /**
+     * The vehicles of the kinds chosen in the bounds, the range minimum judging the scooters alone: every bike asked
+     * for is given (docs/bikes-beta.md). A client that knows only scooters gives its scooters.
+     */
+    suspend fun scooters(bounds: GeoBounds, zoom: Int, minimumRange: Int, kinds: ScooterVehicleKinds): ScooterResponse =
+        scooters(bounds, zoom, minimumRange)
 
     /** The operators' zones that reach into the area. A client that knows no zones has none to give. */
     suspend fun zonesIn(area: ScooterZoneArea): ScooterZoneResponse =
@@ -129,7 +137,10 @@ class ScooterAPI(
         http.connectionPool.evictAll()
     }
 
-    override suspend fun scooters(bounds: GeoBounds, zoom: Int, minimumRange: Int): ScooterResponse {
+    override suspend fun scooters(bounds: GeoBounds, zoom: Int, minimumRange: Int): ScooterResponse =
+        scooters(bounds, zoom, minimumRange, ScooterVehicleKinds.Scooters)
+
+    override suspend fun scooters(bounds: GeoBounds, zoom: Int, minimumRange: Int, kinds: ScooterVehicleKinds): ScooterResponse {
         val query = mutableListOf(
             "south" to fiveDecimals(bounds.south),
             "west" to fiveDecimals(bounds.west),
@@ -140,6 +151,9 @@ class ScooterAPI(
         // Only with a minimum, in whole metres: a server from before the range filter answers as it did, and the app
         // filters the scooters itself. The battery minimum of the builds before is no longer sent.
         if (minimumRange > 0) query += "minRange" to minimumRange.toString()
+        // Nothing for scooters, which a request naming no kind is given: their requests, and the answers the Worker
+        // and Cloudflare keep for them, stay those of the builds before bikes.
+        kinds.query?.let { query += "vehicles" to it }
         val response = get("api/scooters", query, view = "$viewID.${viewSequence.incrementAndGet()}", withPass = true)
         // The server's times are compared with this device's clock, which may be wrong.
         val clockOffset = clockOffset(dateHeader = response.headers["Date"], receivedAt = Instant.now())

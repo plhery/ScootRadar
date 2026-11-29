@@ -1,0 +1,291 @@
+package com.plhery.scootradar.core.map
+
+import com.plhery.scootradar.core.model.GeoPoint
+import com.plhery.scootradar.core.model.InMemoryScooterDefaults
+import com.plhery.scootradar.core.model.MapDestination
+import com.plhery.scootradar.core.model.MapRegion
+import com.plhery.scootradar.core.model.RentalCurfew
+import com.plhery.scootradar.core.model.Scooter
+import com.plhery.scootradar.core.model.ScooterCountContext
+import com.plhery.scootradar.core.model.ScooterDockContent
+import com.plhery.scootradar.core.model.ScooterDockNotice
+import com.plhery.scootradar.core.model.ScooterLanguage
+import com.plhery.scootradar.core.model.ScooterResponse
+import com.plhery.scootradar.core.model.ScooterResponseMetadata
+import com.plhery.scootradar.core.model.ScooterSearchBarState
+import com.plhery.scootradar.core.model.ScooterSeasonalPause
+import com.plhery.scootradar.core.model.ScooterVehicleKinds
+import com.plhery.scootradar.core.model.ScooterVehicleKinds.Bikes
+import com.plhery.scootradar.core.model.ScooterVehicleKinds.Both
+import com.plhery.scootradar.core.model.ScooterVehicleKinds.Scooters
+import com.plhery.scootradar.core.model.addingTimeInterval
+import java.time.Instant
+import java.time.OffsetDateTime
+import java.time.format.DateTimeFormatter
+import java.time.temporal.ChronoUnit
+import java.util.Locale
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.runTest
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+
+// Bikes beside scooters, in beta (docs/bikes-beta.md): the choice of Scooters, Bikes or Both, what it asks the server
+// for, what it shows, and the words and notices that follow it.
+@OptIn(ExperimentalCoroutinesApi::class)
+class ScooterVehicleKindsControllerTest {
+    private val launchLocale = ScooterLanguage.launchLocale
+    private val zurich = MapRegion(GeoPoint(47.3769, 8.5417), latitudeDelta = 0.01, longitudeDelta = 0.01)
+
+    @Before
+    fun showEnglish() {
+        ScooterLanguage.launchLocale = { Locale.US }
+        ScooterLanguage.current = ScooterLanguage.En
+    }
+
+    @After
+    fun showTheLaunchLanguage() {
+        ScooterLanguage.current = ScooterLanguage.atLaunch
+        ScooterLanguage.launchLocale = launchLocale
+    }
+
+    @Test
+    fun theChoiceIsKeptAndAskedForOnlyWhenItIsNotScooters() = runTest {
+        val defaults = InMemoryScooterDefaults()
+        val api = StubScooterAPI(ScooterResponse(vehicles = listOf(scooter(id = "s", provider = "lime"))))
+        val model = makeController(api, defaults = defaults)
+        assertEquals(Scooters, model.vehicleKinds.value)
+        model.updateViewport(zurich, zoom = 16)
+        assertTrue(waitUntil { api.calls == 1 && !model.isLoading.value })
+        // Scooters is asked for as every build before bikes asks: with no vehicles at all.
+        assertEquals(Scooters, api.lastKinds)
+        assertNull(Scooters.query)
+
+        model.setVehicleKinds(Bikes)
+        assertEquals("bike", defaults.string(forKey = "vehicles"))
+        assertTrue(waitUntil { api.calls == 2 && !model.isLoading.value })
+        assertEquals(Bikes, api.lastKinds)
+
+        // The same choice again asks for nothing.
+        model.setVehicleKinds(Bikes)
+        settle()
+        assertEquals(2, api.calls)
+
+        model.setVehicleKinds(Both)
+        assertEquals("scooter,bike", defaults.string(forKey = "vehicles"))
+        assertTrue(waitUntil { api.calls == 3 && !model.isLoading.value })
+        assertEquals(Both, api.lastKinds)
+
+        // The next start reads it back.
+        assertEquals(Both, makeController(StubScooterAPI(ScooterResponse(vehicles = emptyList())), defaults = defaults).vehicleKinds.value)
+
+        // Scooters is no choice to keep: the key goes, as no build before bikes wrote it.
+        model.setVehicleKinds(Scooters)
+        assertNull(defaults.string(forKey = "vehicles"))
+        assertTrue(waitUntil { api.calls == 4 && !model.isLoading.value })
+        assertEquals(Scooters, api.lastKinds)
+
+        // A kind a later build may keep reads as Scooters here.
+        defaults.set("tram", forKey = "vehicles")
+        assertEquals(Scooters, makeController(StubScooterAPI(ScooterResponse(vehicles = emptyList())), defaults = defaults).vehicleKinds.value)
+    }
+
+    /** The range judges scooters alone: with Bikes alone it is not sent, and it is kept for when they come back. */
+    @Test
+    fun bikesAloneAskForNoMinimumRange() = runTest {
+        val api = StubScooterAPI(ScooterResponse(vehicles = emptyList()))
+        val model = makeController(api)
+        model.updateViewport(zurich, zoom = 12)
+        assertTrue(waitUntil { api.calls == 1 && !model.isLoading.value })
+
+        // 3 mi, as the US writes lengths.
+        model.setMinimumRange(4_828)
+        assertTrue(waitUntil { api.calls == 2 && !model.isLoading.value })
+        assertEquals(4_828, api.lastMinimumRange)
+
+        model.setVehicleKinds(Bikes)
+        assertTrue(waitUntil { api.calls == 3 && !model.isLoading.value })
+        assertEquals(Bikes, api.lastKinds)
+        assertEquals(0, api.lastMinimumRange)
+        assertEquals(4_828, model.minimumRange.value)
+
+        model.setVehicleKinds(Both)
+        assertTrue(waitUntil { api.calls == 4 && !model.isLoading.value })
+        assertEquals(Both, api.lastKinds)
+        assertEquals(4_828, api.lastMinimumRange)
+    }
+
+    /** The map shows the kinds chosen, whatever the answer holds; every bike passes the range, flat or pedalled. */
+    @Test
+    fun theKindsFilterTheMapAndEveryBikePassesTheRange() = runTest {
+        val short = scooter(id = "short", provider = "lime", battery = null, rangeMeters = 2_000)
+        val long = scooter(id = "long", provider = "lime", battery = null, rangeMeters = 20_000)
+        val flat = bike(id = "flat", battery = 3)
+        val pedal = bike(id = "pedal", type = "bike", battery = null)
+        val api = StubScooterAPI(ScooterResponse(vehicles = listOf(short, long, flat, pedal)))
+        val model = makeController(api)
+        model.updateViewport(zurich, zoom = 16)
+        assertTrue(waitUntil { api.calls == 1 && !model.isLoading.value })
+
+        assertEquals(setOf("short", "long"), shown(model))
+        assertEquals("Show 2 scooters", model.showResultsTitle)
+
+        // At once, before the answer for bikes comes.
+        model.setVehicleKinds(Bikes)
+        assertEquals(setOf("flat", "pedal"), shown(model))
+        assertEquals("Show 2 bikes", model.showResultsTitle)
+
+        // Changed again before its request leaves, as a move does: one request, for both.
+        model.setVehicleKinds(Both)
+        assertTrue(waitUntil { api.calls == 2 && !model.isLoading.value })
+        assertEquals(Both, api.lastKinds)
+        assertEquals(setOf("short", "long", "flat", "pedal"), shown(model))
+        assertEquals("Show 4 vehicles", model.showResultsTitle)
+
+        model.setMinimumRange(4_828)
+        assertEquals(setOf("long", "flat", "pedal"), shown(model))
+        assertEquals("Show 3 vehicles", model.showResultsTitle)
+
+        model.setVehicleKinds(Bikes)
+        assertEquals(setOf("flat", "pedal"), shown(model))
+        assertEquals("Show 2 bikes", model.showResultsTitle)
+    }
+
+    @Test
+    fun aChoiceOtherThanScootersIsAnActiveFilterThatResetPutsBack() = runTest {
+        val defaults = InMemoryScooterDefaults()
+        val api = StubScooterAPI(ScooterResponse(vehicles = listOf(scooter(id = "s", provider = "lime"), bike(id = "b"))))
+        val model = makeController(api, defaults = defaults)
+        model.updateViewport(zurich, zoom = 16)
+        assertTrue(waitUntil { api.calls == 1 && !model.isLoading.value })
+        assertFalse(model.hasActiveFilters)
+
+        model.setVehicleKinds(Bikes)
+        assertTrue(model.hasActiveFilters)
+        model.resetFilters()
+        assertEquals(Scooters, model.vehicleKinds.value)
+        assertNull(defaults.string(forKey = "vehicles"))
+        assertFalse(model.hasActiveFilters)
+        assertEquals(setOf("s"), shown(model))
+
+        model.setVehicleKinds(Both)
+        model.setMinimumRange(4_828)
+        assertTrue(model.hasActiveFilters)
+        model.resetFilters()
+        assertEquals(Scooters, model.vehicleKinds.value)
+        assertEquals(0, model.minimumRange.value)
+        assertFalse(model.hasActiveFilters)
+        assertTrue(waitUntil { !model.isLoading.value && api.lastKinds == Scooters })
+    }
+
+    /** "12 bikes on this map", "Finding vehicles…": the dock's words in each mode, Scooters keeping its own. */
+    @Test
+    fun theDocksWordsFollowTheKinds() = runTest {
+        val api = StubScooterAPI(
+            ScooterResponse(vehicles = listOf(scooter(id = "s1", provider = "lime"), scooter(id = "s2", provider = "lime"), bike(id = "b"))),
+        )
+        val model = makeController(api)
+        model.updateViewport(zurich, zoom = 16)
+        assertTrue(waitUntil { api.calls == 1 && !model.isLoading.value })
+        val now = Instant.now()
+
+        fun summary() = (model.dock as ScooterDockContent.Summary).summary
+        assertEquals(ScooterCountContext.OnThisMap, summary().countContext)
+        assertEquals("scooters on this map", summary().countLabel)
+        assertEquals("2 scooters", model.dockLine(at = now).title)
+        assertEquals("Finding scooters…", model.findingTitle)
+        assertEquals("No scooter data here yet", model.noDataTitle)
+        assertEquals("Waiting for scooter data", model.waitingTitle)
+
+        model.setVehicleKinds(Bikes)
+        assertEquals(Bikes, summary().kinds)
+        assertEquals("bike on this map", summary().countLabel)
+        assertEquals("1 bike", model.dockLine(at = now).title)
+        assertEquals("Finding bikes…", model.findingTitle)
+        assertEquals("No bike data here yet", model.noDataTitle)
+        assertEquals("Waiting for bike data", model.waitingTitle)
+
+        model.setVehicleKinds(Both)
+        assertEquals("vehicles on this map", summary().countLabel)
+        assertEquals("3 vehicles", model.dockLine(at = now).title)
+        assertEquals("Finding vehicles…", model.findingTitle)
+        assertEquals("No vehicle data here yet", model.noDataTitle)
+        assertEquals("Waiting for vehicle data", model.waitingTitle)
+    }
+
+    @Test
+    fun theSearchBarSaysWhatIsShownNearThePlace() = runTest {
+        val model = makeController(StubScooterAPI(ScooterResponse(vehicles = emptyList())))
+        val place = MapDestination(title = "Bahnhofstrasse", point = zurich.center, isCovered = true)
+        fun bar(kinds: ScooterVehicleKinds) = ScooterSearchBarState.Place(place, kinds = kinds)
+
+        assertEquals("Scooters near this place", bar(Scooters).subtitle)
+        assertEquals("Showing scooters near Bahnhofstrasse", bar(Scooters).accessibilityLabel)
+        assertEquals("Bikes near this place", bar(Bikes).subtitle)
+        assertEquals("Showing bikes near Bahnhofstrasse", bar(Bikes).accessibilityLabel)
+        assertEquals("Vehicles near this place", bar(Both).subtitle)
+        assertEquals("Showing vehicles near Bahnhofstrasse", bar(Both).accessibilityLabel)
+
+        model.setVehicleKinds(Both)
+        model.setSearchedDestination(place)
+        assertEquals(bar(Both), model.searchBarState)
+    }
+
+    /** Night bans and seasonal pauses are scooter rules: nothing of them with Bikes alone, all of them with Both. */
+    @Test
+    fun bikesAloneHearNothingOfNightBansOrSeasons() = runTest {
+        val clock = TestClock()
+        // 23:30 in Oslo, during its night ban.
+        clock.now = date("2026-10-12T21:30:00Z")
+        val oslo = GeoPoint(59.9139, 10.7522)
+        val api = StubScooterAPI(answer(listOf(scooter(id = "voi", provider = "voi", latitude = oslo.latitude, longitude = oslo.longitude)), clock.now))
+        val model = makeController(api, clock = clock)
+        model.updateViewport(MapRegion(oslo, latitudeDelta = 0.01, longitudeDelta = 0.01), zoom = 16)
+        assertTrue(waitUntil { api.calls == 1 && model.lastUpdated.value != null && !model.isLoading.value })
+        val curfew = ScooterDockNotice.Curfew(
+            requireNotNull(RentalCurfew.active(at = model.viewport.value.center, on = clock.now, among = TestCatalog.catalog.curfews)),
+        )
+        assertTrue(curfew in model.dockNotices)
+
+        model.setVehicleKinds(Bikes)
+        assertFalse(model.dockNotices.any { it is ScooterDockNotice.Curfew })
+        model.setVehicleKinds(Both)
+        assertTrue(curfew in model.dockNotices)
+
+        // Skien in March, still in its winter pause, with nothing in view.
+        val winter = TestClock()
+        winter.now = date("2027-03-20T12:00:00Z")
+        val skienAPI = StubScooterAPI(answer(emptyList(), winter.now))
+        val skien = makeController(skienAPI, clock = winter)
+        skien.updateViewport(MapRegion(GeoPoint(59.2075, 9.6107), latitudeDelta = 0.01, longitudeDelta = 0.01), zoom = 16)
+        assertTrue(waitUntil { skienAPI.calls == 1 && skien.lastUpdated.value != null && !skien.isLoading.value })
+        val season = ScooterSeasonalPause.Active(city = "Skien", back = ScooterSeasonalPause.Return.Clear(from = "12-15"))
+        assertEquals(listOf(ScooterDockNotice.Season(season)), skien.dockNotices)
+
+        skien.setVehicleKinds(Bikes)
+        assertEquals(emptyList<ScooterDockNotice>(), skien.dockNotices)
+        skien.setVehicleKinds(Both)
+        assertEquals(listOf(ScooterDockNotice.Season(season)), skien.dockNotices)
+    }
+
+    private fun shown(model: ScooterMapController): Set<String> = model.mapScooters.value.mapNotNull { it.vehicleID }.toSet()
+
+    private fun bike(id: String, provider: String = "lime", type: String = "ebike", battery: Int? = 60): Scooter =
+        scooter(id = id, provider = provider, battery = battery).copy(vehicleType = type)
+
+    private fun answer(vehicles: List<Scooter>, at: Instant) = ScooterResponse(
+        vehicles = vehicles,
+        meta = ScooterResponseMetadata(
+            partial = false, failedSources = emptyList(), generatedAt = iso(at),
+            refreshAfterSeconds = 60, expiresAt = iso(at.addingTimeInterval(300.0)),
+        ),
+    )
+
+    private fun iso(date: Instant): String = DateTimeFormatter.ISO_INSTANT.format(date.truncatedTo(ChronoUnit.SECONDS))
+
+    private fun date(text: String): Instant = OffsetDateTime.parse(text).toInstant()
+}

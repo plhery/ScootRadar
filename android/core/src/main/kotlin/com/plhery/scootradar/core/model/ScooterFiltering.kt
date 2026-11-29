@@ -23,23 +23,31 @@ object ScooterFiltering {
      * gives only its battery when that battery times how far a full battery takes its app's scooters at the least
      * ([batteryRanges], by provider id, else 10 km) reaches it, in whole numbers as the server judges it: battery ×
      * full ≥ minimum × 100, so 6 km needs 53% of a Lime whose full battery is 11.5 km; and hides one that gives neither.
+     * A bike passes whatever the minimum, as the server gives every bike asked for: one rides with a flat battery, and a
+     * pedal bike has none (docs/bikes-beta.md).
      */
     fun passesRange(scooter: Scooter, minimumRange: Int, batteryRanges: Map<String, Int> = emptyMap()): Boolean {
-        if (minimumRange <= 0) return true
+        if (minimumRange <= 0 || scooter.isBike) return true
         scooter.rangeMeters?.let { return it >= minimumRange }
         val battery = scooter.battery ?: return false
         return battery.toLong() * ScooterRangeFilter.fullBattery(scooter.provider, batteryRanges) >= minimumRange.toLong() * 100
     }
 
+    /**
+     * The vehicles drawn: those of the kinds chosen ([kinds], every kind by default) that pass the range minimum and
+     * the provider filter. A vehicle of another kind is one of the answer before the kinds changed, until the next.
+     */
     fun mapScooters(
         from: List<Scooter>,
         minimumRange: Int = 0,
         batteryRanges: Map<String, Int> = emptyMap(),
         enabledProviders: Set<ScooterProvider>,
+        kinds: ScooterVehicleKinds = ScooterVehicleKinds.Both,
     ): List<Scooter> {
         val allProvidersEnabled = enabledProviders == ScooterProvider.entries.toSet()
         return from.filter { scooter ->
-            passesRange(scooter, minimumRange, batteryRanges) &&
+            kinds.includes(scooter) &&
+                passesRange(scooter, minimumRange, batteryRanges) &&
                 (allProvidersEnabled || scooter.providerInfo?.let { it in enabledProviders } == true)
         }
     }
@@ -50,6 +58,7 @@ object ScooterFiltering {
         minimumRange: Int = 0,
         batteryRanges: Map<String, Int> = emptyMap(),
         enabledProviders: Set<ScooterProvider>,
+        kinds: ScooterVehicleKinds = ScooterVehicleKinds.Both,
     ): VisibleScooterSummary {
         var visibleCount = 0
         var unfilteredCount = 0
@@ -58,7 +67,8 @@ object ScooterFiltering {
 
         val allProvidersEnabled = enabledProviders == ScooterProvider.entries.toSet()
         for (scooter in vehicles) {
-            if (!viewport.contains(scooter.latitude, scooter.longitude)) continue
+            // A vehicle of a kind not chosen is not filtered out but gone, its answer outdated.
+            if (!kinds.includes(scooter) || !viewport.contains(scooter.latitude, scooter.longitude)) continue
             unfilteredCount += 1
             scooter.providerInfo?.let { unfilteredProviders += it }
             if (!passesRange(scooter, minimumRange, batteryRanges)) continue
@@ -78,13 +88,28 @@ object ScooterFiltering {
     }
 
     /**
-     * The filter sheet's primary button: "Show 1 scooter", "Show 2'000 scooters". Nothing to show has its own
-     * sentence, because French counts it in the singular: "Afficher 0 trottinette".
+     * The filter sheet's primary button: "Show 1 scooter", "Show 2'000 scooters"; bikes with Bikes, vehicles with Both.
+     * Nothing to show has its own sentence, because French counts it in the singular: "Afficher 0 trottinette".
      */
-    fun showResultsTitle(count: Int): String {
-        if (count == 1) return localized("Show 1 scooter")
-        if (count == 0) return localized("Show 0 scooters")
-        return stringFormat(localized("Show %lld scooters"), count.toLong(), locale = ScooterLanguage.launchLocale())
+    fun showResultsTitle(count: Int, kinds: ScooterVehicleKinds = ScooterVehicleKinds.Scooters): String {
+        val locale = ScooterLanguage.launchLocale()
+        return when (kinds) {
+            ScooterVehicleKinds.Scooters -> when (count) {
+                1 -> localized("Show 1 scooter")
+                0 -> localized("Show 0 scooters")
+                else -> stringFormat(localized("Show %lld scooters"), count.toLong(), locale = locale)
+            }
+            ScooterVehicleKinds.Bikes -> when (count) {
+                1 -> localized("Show 1 bike")
+                0 -> localized("Show 0 bikes")
+                else -> stringFormat(localized("Show %lld bikes"), count.toLong(), locale = locale)
+            }
+            ScooterVehicleKinds.Both -> when (count) {
+                1 -> localized("Show 1 vehicle")
+                0 -> localized("Show 0 vehicles")
+                else -> stringFormat(localized("Show %lld vehicles"), count.toLong(), locale = locale)
+            }
+        }
     }
 }
 
@@ -283,16 +308,30 @@ data class ScooterFilterSummary(
     val providers: List<ScooterProvider>,
     /** The minimum range in metres, a whole step of the unit shown; null for Any. */
     val minimumRange: Int? = null,
+    /** The kinds shown, which name what is hidden: scooters, bikes, or vehicles for both. */
+    val kinds: ScooterVehicleKinds = ScooterVehicleKinds.Scooters,
 ) {
     val title: String
         get() {
-            if (hiddenCount == null || hiddenCount <= 0) return localized("No scooters match your filters here")
-            if (hiddenCount == 1) return localized("1 scooter hidden by your filters")
-            return stringFormat(
-                localized("%lld scooters hidden by your filters"),
-                hiddenCount.toLong(),
-                locale = ScooterLanguage.current.locale,
-            )
+            val locale = ScooterLanguage.current.locale
+            val count = hiddenCount?.takeIf { it > 0 }
+            return when (kinds) {
+                ScooterVehicleKinds.Scooters -> when (count) {
+                    null -> localized("No scooters match your filters here")
+                    1 -> localized("1 scooter hidden by your filters")
+                    else -> stringFormat(localized("%lld scooters hidden by your filters"), count.toLong(), locale = locale)
+                }
+                ScooterVehicleKinds.Bikes -> when (count) {
+                    null -> localized("No bikes match your filters here")
+                    1 -> localized("1 bike hidden by your filters")
+                    else -> stringFormat(localized("%lld bikes hidden by your filters"), count.toLong(), locale = locale)
+                }
+                ScooterVehicleKinds.Both -> when (count) {
+                    null -> localized("No vehicles match your filters here")
+                    1 -> localized("1 vehicle hidden by your filters")
+                    else -> stringFormat(localized("%lld vehicles hidden by your filters"), count.toLong(), locale = locale)
+                }
+            }
         }
 
     /** "Lime only" and "range 5 km or more", whichever apply. */

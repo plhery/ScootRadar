@@ -526,8 +526,11 @@ object ScooterMapLook {
 /** The name where there is little room, on a pill beside a dot or in the dock's lead: "PubliBike", not "PubliBike / Velospot". */
 val ScooterProvider.briefName: String get() = displayName.split(" / ").first()
 
-/** The head of the dock while the rider or the searched place is on the map: the nearest scooter the map shows. */
-data class ScooterDockLead(val scooter: Scooter, val metres: Double) {
+/**
+ * The head of the dock while the rider or the searched place is on the map: the nearest scooter the map shows, or
+ * bike, or vehicle of either kind, as [kinds] names them.
+ */
+data class ScooterDockLead(val scooter: Scooter, val metres: Double, val kinds: ScooterVehicleKinds = ScooterVehicleKinds.Scooters) {
     val minutes: Int get() = ScooterMapLook.walkingMinutes(metres)
     val distance: String get() = distance(ScooterLanguage.current.locale)
     val providerName: String get() = scooter.providerInfo?.displayName ?: scooter.provider.capitalized
@@ -542,8 +545,20 @@ data class ScooterDockLead(val scooter: Scooter, val metres: Double) {
     /** "62 m" where the region measures in metres, "200 ft" where it measures in miles. */
     fun distance(locale: Locale): String = Scooter.formattedLength(metres, locale)
 
+    /** The words under the distance: "to the nearest scooter", bike or vehicle. */
+    val words: String
+        get() = when (kinds) {
+            ScooterVehicleKinds.Scooters -> localized("to the nearest scooter")
+            ScooterVehicleKinds.Bikes -> localized("to the nearest bike")
+            ScooterVehicleKinds.Both -> localized("to the nearest vehicle")
+        }
+
     fun accessibilityLabel(locale: Locale): String = stringFormat(
-        localized("Nearest scooter: %1\$@, %2\$@ away, %3\$lld min on foot"),
+        when (kinds) {
+            ScooterVehicleKinds.Scooters -> localized("Nearest scooter: %1\$@, %2\$@ away, %3\$lld min on foot")
+            ScooterVehicleKinds.Bikes -> localized("Nearest bike: %1\$@, %2\$@ away, %3\$lld min on foot")
+            ScooterVehicleKinds.Both -> localized("Nearest vehicle: %1\$@, %2\$@ away, %3\$lld min on foot")
+        },
         providerName,
         distance(locale),
         minutes.toLong(),
@@ -555,7 +570,13 @@ data class ScooterDockLead(val scooter: Scooter, val metres: Double) {
          * may be nearer, but the dock speaks of what it shows. None while the place walked from is off the map,
          * nor while scooters are counted in groups; the dock then counts them.
          */
-        fun nearest(of: List<Scooter>, from: GeoPoint?, viewport: GeoBounds, grouped: Boolean): ScooterDockLead? {
+        fun nearest(
+            of: List<Scooter>,
+            from: GeoPoint?,
+            viewport: GeoBounds,
+            grouped: Boolean,
+            kinds: ScooterVehicleKinds = ScooterVehicleKinds.Scooters,
+        ): ScooterDockLead? {
             if (from == null || grouped || !viewport.contains(from)) return null
             var nearest: ScooterDockLead? = null
             for (scooter in of) {
@@ -568,7 +589,7 @@ data class ScooterDockLead(val scooter: Scooter, val metres: Double) {
                 ) {
                     continue
                 }
-                nearest = ScooterDockLead(scooter, metres)
+                nearest = ScooterDockLead(scooter, metres, kinds)
             }
             return nearest
         }
@@ -608,6 +629,9 @@ data class ScooterCardContent private constructor(
          * With an origin the figures are the walk, the distance and the price of a ride; without a price the
          * battery takes its cell, or else the range. Without an origin they are what is known of battery, range
          * and price. Lengths are written as the locale's region measures them.
+         *
+         * A bike's range and price are only those its own feed gives (docs/bikes-beta.md): a pedal bike says so where
+         * the battery would be, "Pedal bike", and a night ban, a scooter rule, is never on a bike's card.
          */
         operator fun invoke(
             scooter: Scooter,
@@ -617,7 +641,7 @@ data class ScooterCardContent private constructor(
             curfew: RentalCurfew.Active? = null,
             locale: Locale = ScooterLanguage.current.locale,
         ): ScooterCardContent {
-            val curfewLine = curfew?.let {
+            val curfewLine = curfew?.takeUnless { scooter.isBike }?.let {
                 stringFormat(
                     localized("Night ban in %1\$@: you can rent it from %2\$@"),
                     it.city,
@@ -664,7 +688,11 @@ data class ScooterCardContent private constructor(
             } else {
                 scooter.rangeMeters?.let { Scooter.formattedLength(it.toDouble(), locale) }
             }
+            val pedal = if (scooter.isPedalBike && scooter.battery == null) localized("Pedal bike") else null
             val facts = when {
+                pedal != null && leftRange != null ->
+                    stringFormat(localized("%1\$@ · %2\$@"), pedal, stringFormat(localized("%@ range"), leftRange))
+                pedal != null -> pedal
                 leftBattery != null && leftRange != null ->
                     stringFormat(localized("%1\$lld%% battery, %2\$@ range"), leftBattery.toLong(), leftRange)
                 leftBattery != null -> stringFormat(localized("%lld%% battery"), leftBattery.toLong())

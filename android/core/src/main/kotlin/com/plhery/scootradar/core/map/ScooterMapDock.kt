@@ -32,6 +32,7 @@ import com.plhery.scootradar.core.model.ScooterProviderEntry
 import com.plhery.scootradar.core.model.ScooterProviderHealth
 import com.plhery.scootradar.core.model.ScooterSearchBarState
 import com.plhery.scootradar.core.model.ScooterSeasonalPause
+import com.plhery.scootradar.core.model.ScooterVehicleKinds
 import com.plhery.scootradar.core.model.ScooterWalkTarget
 import com.plhery.scootradar.core.model.briefName
 import com.plhery.scootradar.core.model.capitalized
@@ -68,7 +69,7 @@ val ScooterMapController.selectedParking: ScooterParking?
 
 val ScooterMapController.searchBarState: ScooterSearchBarState
     get() {
-        searchedDestination.value?.let { return ScooterSearchBarState.Place(it) }
+        searchedDestination.value?.let { return ScooterSearchBarState.Place(it, kinds = vehicleKinds.value) }
         if (isLocating.value) return ScooterSearchBarState.Locating
         // Once located the bar stays a search field: the dot on the map says where you are.
         return ScooterSearchBarState.Empty
@@ -123,6 +124,7 @@ val ScooterMapController.dockLead: ScooterDockLead?
         from = activeOrigin?.point,
         viewport = viewport.value,
         grouped = responseMetadata.value?.mode == "clusters" || ScooterClusteringPolicy.shouldCluster(viewportZoom.value),
+        kinds = vehicleKinds.value,
     )
 
 /** What the card of a scooter says under its name. */
@@ -148,8 +150,9 @@ val ScooterMapController.availableProviders: List<ScooterProvider>
         return ScooterProvider.entries.filter { it in providers }
     }
 
+/** A range minimum, an app switched off, or kinds of vehicle other than scooters alone. */
 val ScooterMapController.hasActiveFilters: Boolean
-    get() = minimumRange.value > 0 || !allProvidersSelected
+    get() = minimumRange.value > 0 || !allProvidersSelected || vehicleKinds.value != ScooterVehicleKinds.Scooters
 
 /**
  * The providers that are not sharing data here: a feed of theirs failed, they operate in the viewport and
@@ -172,18 +175,26 @@ val ScooterMapController.providerHealth: ScooterProviderHealth
         )
     }
 
-/** The calm lines under the dock status: a night ban, the season, providers down, truncation, parking. */
+/**
+ * The calm lines under the dock status: a night ban, the season, providers down, truncation, parking. Night bans and
+ * seasonal pauses are scooter rules, of which nothing is said with bikes alone (docs/bikes-beta.md).
+ */
 val ScooterMapController.dockNotices: List<ScooterDockNotice>
     get() {
         val responseMetadata = responseMetadata.value ?: return emptyList()
+        val scooterRules = vehicleKinds.value.includesScooters
         return ScooterDockNotice.notices(
-            curfew = RentalCurfew.active(at = viewport.value.center, on = clock(), among = catalog.curfews),
-            season = ScooterSeasonalPause.active(
-                at = viewport.value.center,
-                on = clock(),
-                among = catalog.cities,
-                seasonOver = responseMetadata.seasonOver,
-            ),
+            curfew = if (scooterRules) RentalCurfew.active(at = viewport.value.center, on = clock(), among = catalog.curfews) else null,
+            season = if (scooterRules) {
+                ScooterSeasonalPause.active(
+                    at = viewport.value.center,
+                    on = clock(),
+                    among = catalog.cities,
+                    seasonOver = responseMetadata.seasonOver,
+                )
+            } else {
+                null
+            },
             scootersInView = unfilteredVisibleCount > 0,
             health = providerHealth,
             metadata = responseMetadata,
@@ -267,8 +278,39 @@ val ScooterMapController.dockChips: List<ScooterProviderEntry>
         return entries.filter { it.isDown } + sharing
     }
 
-/** What the filter sheet's "Show n scooters" button promises: filters apply as they are chosen, so this is the count on the map. */
-val ScooterMapController.showResultsTitle: String get() = ScooterFiltering.showResultsTitle(count = visibleCount)
+/**
+ * What the filter sheet's "Show n scooters" button promises, bikes or vehicles: filters apply as they are chosen, so
+ * this is the count on the map.
+ */
+val ScooterMapController.showResultsTitle: String
+    get() = ScooterFiltering.showResultsTitle(count = visibleCount, kinds = vehicleKinds.value)
+
+/** "Finding scooters…", bikes or vehicles: the button's and the dock's words while the answer for the view is on its way. */
+val ScooterMapController.findingTitle: String
+    get() = when (vehicleKinds.value) {
+        ScooterVehicleKinds.Scooters -> localized("Finding scooters…")
+        ScooterVehicleKinds.Bikes -> localized("Finding bikes…")
+        ScooterVehicleKinds.Both -> localized("Finding vehicles…")
+    }
+
+/** "Waiting for scooter data", bike or vehicle: nothing has loaded and the load failed. */
+val ScooterMapController.waitingTitle: String
+    get() = when (vehicleKinds.value) {
+        ScooterVehicleKinds.Scooters -> localized("Waiting for scooter data")
+        ScooterVehicleKinds.Bikes -> localized("Waiting for bike data")
+        ScooterVehicleKinds.Both -> localized("Waiting for vehicle data")
+    }
+
+/** "No scooter data here yet", bike or vehicle: where no app of the catalogue operates. */
+val ScooterMapController.noDataTitle: String
+    get() = noDataTitle(vehicleKinds.value)
+
+/** "No scooter data here yet" for the kinds shown. */
+fun noDataTitle(kinds: ScooterVehicleKinds): String = when (kinds) {
+    ScooterVehicleKinds.Scooters -> localized("No scooter data here yet")
+    ScooterVehicleKinds.Bikes -> localized("No bike data here yet")
+    ScooterVehicleKinds.Both -> localized("No vehicle data here yet")
+}
 
 /** The providers listed under Passes: those operating in the viewport or with a pass, and every provider when that leaves none. */
 val ScooterMapController.passProviders: List<ScooterProvider>
@@ -338,6 +380,7 @@ val ScooterMapController.dock: ScooterDockContent
                 everyProviderDown = everyProviderDown,
                 fadedApps = fadedApps,
                 staleApps = staleApps,
+                kinds = vehicleKinds.value,
             ),
         )
     }
@@ -425,7 +468,7 @@ val ScooterMapController.dockAnnouncement: String?
     get() = when (val dock = dock) {
         is ScooterDockContent.Scooter -> {
             val scooter = dock.scooter
-            val name = stringFormat(localized("%@ scooter"), scooter.providerInfo?.displayName ?: scooter.provider.capitalized)
+            val name = vehicleName(scooter)
             listOfNotNull(name, walkingSummary(scooter)).joinToString(", ")
         }
         is ScooterDockContent.Parking -> {
@@ -478,16 +521,16 @@ fun ScooterMapController.dockLine(at: Instant): ScooterDockLine = when (val dock
     )
     is ScooterDockContent.Finding -> ScooterDockLine(
         mark = ScooterDockLine.Mark.Progress,
-        title = localized("Finding scooters…"),
+        title = findingTitle,
         status = dock.status,
     )
     ScooterDockContent.Waiting -> ScooterDockLine(
         mark = ScooterDockLine.Mark.Symbol("hourglass"),
-        title = localized("Waiting for scooter data"),
+        title = waitingTitle,
     )
     is ScooterDockContent.OutsideCoverage -> ScooterDockLine(
         mark = ScooterDockLine.Mark.Symbol("map"),
-        title = localized("No scooter data here yet"),
+        title = noDataTitle,
     )
     is ScooterDockContent.FiltersHideEverything -> ScooterDockLine(
         mark = ScooterDockLine.Mark.Symbol("line.3.horizontal.decrease"),
@@ -509,7 +552,12 @@ fun ScooterMapController.dockLine(at: Instant): ScooterDockLine = when (val dock
             )
         } else {
             val count = summary.count.formatted(ScooterLanguage.current.locale)
-            val noun = if (ScooterPlural.isSingular(summary.count)) localized("scooter") else localized("scooters")
+            val one = ScooterPlural.isSingular(summary.count)
+            val noun = when (summary.kinds) {
+                ScooterVehicleKinds.Scooters -> if (one) localized("scooter") else localized("scooters")
+                ScooterVehicleKinds.Bikes -> if (one) localized("bike") else localized("bikes")
+                ScooterVehicleKinds.Both -> if (one) localized("vehicle") else localized("vehicles")
+            }
             ScooterDockLine(mark = ScooterDockLine.Mark.Symbol("scooter"), title = "$count $noun", status = status)
         }
     }
@@ -544,9 +592,23 @@ private val ScooterMapController.hiddenByFilters: ScooterFilterSummary?
         return ScooterFilterSummary(
             hiddenCount = hiddenCount,
             providers = providers,
-            minimumRange = if (minimumRange.value > 0) minimumRange.value else null,
+            // Bikes alone are judged by no range.
+            minimumRange = if (minimumRange.value > 0 && vehicleKinds.value.includesScooters) minimumRange.value else null,
+            kinds = vehicleKinds.value,
         )
     }
+
+/**
+ * "Lime scooter", or "Lime e-bike" or "Lime bike": what TalkBack names a vehicle by, on the map and as its card opens.
+ */
+fun vehicleName(scooter: Scooter): String {
+    val provider = scooter.providerInfo?.displayName ?: scooter.provider.capitalized
+    return when {
+        !scooter.isBike -> stringFormat(localized("%@ scooter"), provider)
+        scooter.vehicleType == "ebike" -> stringFormat(localized("%@ e-bike"), provider)
+        else -> stringFormat(localized("%@ bike"), provider)
+    }
+}
 
 fun ScooterMapController.formattedDistance(scooter: Scooter): String? {
     routeDistance(ScooterWalkTarget.Scooter(scooter))?.let { return Scooter.formattedLength(it) }

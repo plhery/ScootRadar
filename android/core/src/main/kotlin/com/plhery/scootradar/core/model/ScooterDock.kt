@@ -87,9 +87,11 @@ data class ScooterDockSummary(
      * not as a whole.
      */
     val staleApps: Map<ScooterProvider, Instant>? = null,
+    /** The kinds shown, which the count and the hint name: scooters, bikes, or vehicles for both. */
+    val kinds: ScooterVehicleKinds = ScooterVehicleKinds.Scooters,
 ) {
-    /** "scooters nearby" or "scooters on this map"; the view renders the number. */
-    val countLabel: String get() = countContext.label(count)
+    /** "scooters nearby" or "scooters on this map", bikes or vehicles; the view renders the number. */
+    val countLabel: String get() = countContext.label(count, kinds = kinds)
 
     /** The Try again pill at the right of the dock header. */
     val showsTryAgain: Boolean get() = refreshFailure != null && !underMaintenance
@@ -452,16 +454,29 @@ sealed interface ScooterDockNotice {
 }
 
 enum class ScooterDockHint {
-    /** City totals are on screen: "Tap a city to see its scooters." */
+    /** City totals are on screen: "Tap a city to see its scooters." (its bikes, its vehicles). */
     TapCity,
 
-    /** A covered area with no scooters: "No scooters here right now. Zoom out or move the map." */
+    /**
+     * A covered area with no scooters: "No scooters here right now. Zoom out or move the map.", or no bikes, or no
+     * vehicles with both kinds.
+     */
     EmptyArea,
     ;
 
-    val text: String
-        get() = when (this) {
-            TapCity -> localized("Tap a city to see its scooters.")
-            EmptyArea -> localized("No scooters here right now. Zoom out or move the map.")
+    val text: String get() = text(ScooterVehicleKinds.Scooters)
+
+    /** The line for the kinds shown. */
+    fun text(kinds: ScooterVehicleKinds): String = when (this) {
+        TapCity -> when (kinds) {
+            ScooterVehicleKinds.Scooters -> localized("Tap a city to see its scooters.")
+            ScooterVehicleKinds.Bikes -> localized("Tap a city to see its bikes.")
+            ScooterVehicleKinds.Both -> localized("Tap a city to see its vehicles.")
         }
+        EmptyArea -> when (kinds) {
+            ScooterVehicleKinds.Scooters -> localized("No scooters here right now. Zoom out or move the map.")
+            ScooterVehicleKinds.Bikes -> localized("No bikes here right now. Zoom out or move the map.")
+            ScooterVehicleKinds.Both -> localized("No vehicles here right now. Zoom out or move the map.")
+        }
+    }
 }

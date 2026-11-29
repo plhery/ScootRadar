@@ -18,6 +18,7 @@ import com.plhery.scootradar.core.model.ScooterRefreshPolicy
 import com.plhery.scootradar.core.model.ScooterRentalURIs
 import com.plhery.scootradar.core.model.ScooterResponse
 import com.plhery.scootradar.core.model.ScooterResponseMetadata
+import com.plhery.scootradar.core.model.ScooterVehicleKinds
 import com.plhery.scootradar.core.model.ScooterWalkTarget
 import com.plhery.scootradar.core.model.addingTimeInterval
 import java.time.Instant
@@ -68,8 +69,21 @@ internal class StubScooterAPI(
         private set
     var lastMinimumRange: Int? = null
         private set
+    /** The kinds of vehicle the last request asked for. */
+    var lastKinds: ScooterVehicleKinds? = null
+        private set
     /** The area of each request, in order. */
     val askedBounds = mutableListOf<GeoBounds>()
+
+    override suspend fun scooters(
+        bounds: GeoBounds,
+        zoom: Int,
+        minimumRange: Int,
+        kinds: ScooterVehicleKinds,
+    ): ScooterResponse {
+        lastKinds = kinds
+        return scooters(bounds, zoom, minimumRange)
+    }
 
     override suspend fun scooters(bounds: GeoBounds, zoom: Int, minimumRange: Int): ScooterResponse {
         calls += 1

@@ -9,6 +9,7 @@ import com.plhery.scootradar.core.model.MapRegion
 import com.plhery.scootradar.core.model.ScooterDateFormat
 import com.plhery.scootradar.core.model.ScooterLanguage
 import com.plhery.scootradar.core.model.ScooterStartPlace
+import com.plhery.scootradar.core.model.ScooterVehicleKinds
 import com.plhery.scootradar.core.model.ScooterZoneArea
 import java.io.IOException
 import java.net.InetAddress
@@ -186,6 +187,42 @@ class ScooterAPITest {
         val unranged = server.takeRequest().url
         assertNull(unranged.queryParameter("minRange"))
         assertNull(unranged.queryParameter("minBattery"))
+    }
+
+    /**
+     * Bikes beside scooters, in beta (docs/bikes-beta.md): Bikes and Both are asked for by name, after the range;
+     * Scooters as every build before bikes asks, with nothing, so that its requests and the answers kept for them stay
+     * the same.
+     */
+    @Test
+    fun requestNamesTheVehiclesOnlyWhenTheyAreNotScooters() = runBlocking<Unit> {
+        val api = makeAPI(responseStatus = 200, data = emptyResponseData)
+        val bounds = GeoBounds(south = 47.36789, west = 8.5, north = 47.4, east = 8.61234)
+
+        api.scooters(bounds = bounds, zoom = 12, minimumRange = 0, kinds = ScooterVehicleKinds.Scooters)
+        val scooters = server.takeRequest().url
+        assertNull(scooters.queryParameter("vehicles"))
+        assertEquals("zoom", scooters.queryParameterName(scooters.querySize - 1))
+
+        server.enqueue(answer(200, emptyResponseData, emptyMap()))
+        api.scooters(bounds = bounds, zoom = 12, minimumRange = 0, kinds = ScooterVehicleKinds.Bikes)
+        val bikes = server.takeRequest().url
+        assertEquals("bike", bikes.queryParameter("vehicles"))
+        assertNull(bikes.queryParameter("minRange"))
+        assertEquals("vehicles", bikes.queryParameterName(bikes.querySize - 1))
+
+        server.enqueue(answer(200, emptyResponseData, emptyMap()))
+        api.scooters(bounds = bounds, zoom = 12, minimumRange = 4_828, kinds = ScooterVehicleKinds.Both)
+        val both = server.takeRequest().url
+        assertEquals(
+            listOf("minRange" to "4828", "vehicles" to "scooter,bike"),
+            (both.querySize - 2 until both.querySize).map { both.queryParameterName(it) to both.queryParameterValue(it) },
+        )
+
+        // Asked without kinds, as the controller's fakes and the builds before bikes ask: scooters.
+        server.enqueue(answer(200, emptyResponseData, emptyMap()))
+        api.scooters(bounds = bounds, zoom = 12, minimumRange = 0)
+        assertNull(server.takeRequest().url.queryParameter("vehicles"))
     }
 
     @Test
