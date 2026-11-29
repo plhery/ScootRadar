@@ -182,6 +182,15 @@
   border-radius: 50%;
 }
 
+/* A bike (docs/bikes-beta.md): the same light in the same colour, a rounded square at every size. */
+.scooter-marker.scooter-marker-bike {
+  border-radius: calc(var(--d, 10px) * 0.28);
+}
+
+.scooter-marker.scooter-marker-bike::before {
+  border-radius: calc(var(--d, 10px) * 0.28 + 3px);
+}
+
 [data-ground='night'] .scooter-marker {
   box-shadow:
     0 0 0 1.5px var(--light-ring),
@@ -301,6 +310,10 @@
   box-shadow: 0 0 6px color-mix(in srgb, var(--marker-color) 70%, transparent);
 }
 
+.scooter-name-bike i {
+  border-radius: 2px;
+}
+
 .scooter-name b {
   font-weight: 700;
 }
@@ -413,6 +426,10 @@
   background: var(--marker-color);
   box-shadow: 0 0 0 1.5px var(--light-ring);
   opacity: 0.42;
+}
+
+.last-seen-light.last-seen-bike {
+  border-radius: 3px;
 }
 
 .last-seen-cluster {

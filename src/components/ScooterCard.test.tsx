@@ -431,6 +431,77 @@ describe('ScooterCard', () => {
     expect(props.onClose).toHaveBeenCalledOnce();
   });
 
+  describe('of a bike (bikes in beta)', () => {
+    const kindTag = () => document.querySelector('.card-title h2 .card-kind');
+
+    it('says E-bike next to the app\'s name, and its battery and range as a scooter\'s', () => {
+      renderCard({ walk: null }, { vehicle_type: 'ebike' });
+
+      expect(screen.getByRole('heading', { name: 'Lime E-bike' })).toBeVisible();
+      expect(kindTag()).toHaveTextContent(/^E-bike$/);
+      expect(figures()).toEqual([
+        { value: '82%', label: 'battery', spoken: 'Battery 82%' },
+        { value: '24km', label: 'range', spoken: 'Range 24 km' },
+        { value: '4.50', label: 'CHF, 10 min', spoken: '≈ CHF 4.50 for 10 min' },
+      ]);
+    });
+
+    it('says Pedal bike where the battery would be, for a bike with none', () => {
+      renderCard({ walk: null }, { vehicle_type: 'bike', battery: null, range_m: null });
+
+      expect(screen.getByRole('heading', { name: 'Lime Bike' })).toBeVisible();
+      const [pedal] = figures();
+      expect(pedal).toEqual({ value: '', label: 'pedal bike', spoken: 'Pedal bike' });
+      expect(document.querySelector('.card-figure strong .card-figure-icon')).not.toBeNull();
+      expect(screen.queryByText(/%/)).not.toBeInTheDocument();
+      expect(figures().map(figure => figure.label)).toEqual(['pedal bike', 'CHF, 10 min']);
+    });
+
+    it('says it in the line under the name when the walk and the price take the figures', () => {
+      renderCard({}, { vehicle_type: 'bike', battery: null, range_m: null });
+
+      expect(figures().map(figure => figure.label)).toEqual(['on foot', 'away', 'CHF, 10 min']);
+      expect(facts()).toHaveTextContent(/^Pedal bike$/);
+    });
+
+    it('shows no range its app does not report, whatever a full battery takes its scooters', () => {
+      renderCard({ walk: null }, { vehicle_type: 'ebike', battery: 60, range_m: null, pricing: undefined });
+
+      expect(figures().map(figure => figure.label)).toEqual(['battery']);
+      expect(screen.queryByText(/km/)).not.toBeInTheDocument();
+      // A price its app does not give is not made up.
+      expect(screen.getByText('Price shown in the Lime app')).toHaveClass('card-note');
+      expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
+    });
+
+    it('closes as a bike\'s card, and says nothing of one for a scooter', () => {
+      const props = renderCard({}, { vehicle_type: 'ebike' });
+
+      fireEvent.click(screen.getByRole('button', { name: 'Close bike details' }));
+      expect(props.onClose).toHaveBeenCalledOnce();
+      props.unmount();
+
+      renderCard();
+      expect(kindTag()).toBeNull();
+      expect(screen.queryByText('Pedal bike')).not.toBeInTheDocument();
+    });
+
+    it.each([
+      ['de', 'E-Bike', 'Bike', 'Bike ohne Motor'],
+      ['fr', 'Vélo électrique', 'Vélo', 'Vélo mécanique'],
+      ['it', 'Bici elettrica', 'Bici', 'Bici classica'],
+    ])('names them in %s', async (locale, ebike, bike, pedal) => {
+      localStorage.setItem('scooters-locale', locale);
+      const first = renderCard({ walk: null }, { vehicle_type: 'ebike' });
+      await vi.waitFor(() => expect(kindTag()).toHaveTextContent(ebike));
+      first.unmount();
+
+      renderCard({ walk: null }, { vehicle_type: 'bike', battery: null, range_m: null });
+      await vi.waitFor(() => expect(figures()[0].spoken).toBe(pedal));
+      expect(kindTag()).toHaveTextContent(new RegExp(`^${bike}$`));
+    });
+  });
+
   it('estimates the ride for the chosen duration and remembers the choice on this device', () => {
     renderCard();
 

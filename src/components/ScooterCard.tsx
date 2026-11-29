@@ -12,6 +12,8 @@ import { RIDE_DURATIONS, currencyFractionDigits, formatListedDay, formatRidePric
 import { PROVIDERS, type Vehicle } from '@/lib/types';
 import { formatUiText } from '@/lib/uiText';
 import { useRideDuration } from '@/lib/useRideDuration';
+import { isBike } from '@/lib/vehicleKinds';
+import { bikeKind, isPedalBike } from '@/lib/vehicleMode';
 import { distanceParts, formatDistance, walkingMinutes, type WalkEstimate } from '@/lib/walking';
 import Icon from './Icon';
 import { WalkButton, WalkStatus, type CardWalk } from './WalkAction';
@@ -37,16 +39,18 @@ interface ScooterCardProps {
   walk: CardWalk;
 }
 
-type FigureKind = 'walk' | 'distance' | 'price' | 'battery' | 'range';
+type FigureKind = 'walk' | 'distance' | 'price' | 'battery' | 'pedal' | 'range';
 
 /**
  * The figures of a card, at most three. With a place to walk from: the walk,
  * the distance, and the price (or else the battery, or else the range).
- * Without one: what is known of the scooter itself.
+ * Without one: what is known of the scooter itself. A bike pedalled, without
+ * a battery, says so where the battery would be.
  */
-export function cardFigures({ walk, battery, range, price }: Record<'walk' | 'battery' | 'range' | 'price', boolean>): FigureKind[] {
-  if (walk) return ['walk', 'distance', ...(price ? ['price' as const] : battery ? ['battery' as const] : range ? ['range' as const] : [])];
-  return [...(battery ? ['battery' as const] : []), ...(range ? ['range' as const] : []), ...(price ? ['price' as const] : [])];
+export function cardFigures({ walk, battery, range, price, pedal = false }: Record<'walk' | 'battery' | 'range' | 'price', boolean> & { pedal?: boolean }): FigureKind[] {
+  const power = battery ? ['battery' as const] : pedal ? ['pedal' as const] : [];
+  if (walk) return ['walk', 'distance', ...(price ? ['price' as const] : power.length > 0 ? power : range ? ['range' as const] : [])];
+  return [...power, ...(range ? ['range' as const] : []), ...(price ? ['price' as const] : [])];
 }
 
 /**
@@ -55,7 +59,7 @@ export function cardFigures({ walk, battery, range, price }: Record<'walk' | 'ba
  * said by the one before.
  */
 function Figure({ value, unit, label, spoken, tone, children }: {
-  value: string;
+  value: ReactNode;
   unit?: string;
   label: string;
   spoken?: string;
@@ -95,17 +99,23 @@ export default function ScooterCard({ selection, onClose, onLocate, locating = f
   const appLink = scooterLink ? null : operatorAppLink(vehicle.provider, platform);
   const rentalLink = scooterLink ?? appLink;
   const quote = vehicle.pricing ? ridePriceQuote(vehicle.pricing, duration) : null;
+  // A bike's range is the one it reports, never estimated from its battery: range_m alone, as a scooter's.
   const { battery, range_m: range } = vehicle;
-  const figures = cardFigures({ walk: walk !== null, battery: battery !== null, range: range !== null, price: quote !== null });
+  const bike = isBike(vehicle);
+  const bikeType = bikeKind(vehicle);
+  const pedal = isPedalBike(vehicle);
+  const figures = cardFigures({ walk: walk !== null, battery: battery !== null, range: range !== null, price: quote !== null, pedal });
 
   // What is not among the figures is said in a line under the name.
   const batteryFact = battery !== null && !figures.includes('battery') ? formatNumber(battery) : null;
   const rangeFact = range !== null && !figures.includes('range') ? formatDistance(range, i18n) : null;
-  const facts = batteryFact !== null && rangeFact !== null
+  const pedalFact = pedal && !figures.includes('pedal') ? t('card.pedal') : null;
+  const measured = batteryFact !== null && rangeFact !== null
     ? t('card.facts.both', { battery: batteryFact, range: rangeFact })
     : batteryFact !== null
       ? t('card.facts.battery', { battery: batteryFact })
       : rangeFact !== null ? t('card.facts.range', { range: rangeFact }) : null;
+  const facts = pedalFact !== null ? [pedalFact, measured].filter(Boolean).join(' · ') : measured;
   const level = battery === null ? 'good' : batteryLevel(battery);
   const tone = level === 'good' ? undefined : level;
 
@@ -155,6 +165,16 @@ export default function ScooterCard({ selection, onClose, onLocate, locating = f
           label={t('card.figure.battery')}
           spoken={`${t('card.battery')} ${formatNumber(battery)}%`}
           tone={tone}
+        />
+      );
+    }
+    if (kind === 'pedal' && pedal) {
+      return (
+        <Figure
+          key={kind}
+          value={<Icon name="bike" size={26} strokeWidth={2.1} className="card-figure-icon" />}
+          label={t('card.figure.pedal')}
+          spoken={t('card.pedal')}
         />
       );
     }
@@ -216,7 +236,11 @@ export default function ScooterCard({ selection, onClose, onLocate, locating = f
       <div className="card-head">
         <span className="card-symbol" aria-hidden="true">{provider?.initial ?? '?'}</span>
         <div className="card-title">
-          <h2>{name}</h2>
+          <h2>
+            {name}
+            {/* "E-bike" or "Bike" beside the app's name; a scooter's card says nothing more, as before bikes. */}
+            {bikeType && <>{' '}<span className="card-kind">{t(bikeType === 'ebike' ? 'card.kind.ebike' : 'card.kind.bike')}</span></>}
+          </h2>
           {walk ? (
             facts && <p className={tone && batteryFact !== null ? `card-facts-${tone}` : undefined}>{facts}</p>
           ) : locating ? (
@@ -246,7 +270,7 @@ export default function ScooterCard({ selection, onClose, onLocate, locating = f
             selectionFeedback();
             onClose();
           }}
-          aria-label={t('card.close')}
+          aria-label={t(bike ? 'card.close.bike' : 'card.close')}
         >
           <Icon name="close" size={17} />
         </button>
@@ -271,7 +295,7 @@ export default function ScooterCard({ selection, onClose, onLocate, locating = f
               rel="noreferrer"
               onClick={() => { track('rental_open', { provider: vehicle.provider, ...(appLink && { result: 'app' }) }); selectionFeedback(); }}
             >
-              <Icon name="scooter" size={18} />
+              <Icon name={bike ? 'bike' : 'scooter'} size={18} />
               {t('card.openIn', { name })}
             </a>
           )}

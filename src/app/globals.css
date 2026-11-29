@@ -915,6 +915,19 @@ svg {
   font: 800 19px/1.2 var(--font-display), var(--font-text), sans-serif;
   letter-spacing: -0.02em;
 }
+/* What a bike is, beside its app's name: "E-bike", "Bike". A scooter's card has none. */
+.card-kind {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 2px 7px;
+  border-radius: 7px;
+  background: var(--fill-tertiary);
+  color: var(--ink-2);
+  font: 650 12px/1.3 var(--font-text), sans-serif;
+  letter-spacing: 0;
+  vertical-align: 3px;
+  white-space: nowrap;
+}
 .card-title p {
   margin: 2px 0 0;
   color: var(--ink-2);
@@ -1001,6 +1014,10 @@ svg {
   letter-spacing: -0.035em;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+/* A bike pedalled: its outline where the battery's number would be. */
+.card-figure strong .card-figure-icon {
+  display: block;
 }
 .card-figure strong small {
   margin-left: 2px;

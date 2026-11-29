@@ -65,6 +65,14 @@ const paths = {
       <path d="M5 18h9l5-9-2-6h-4M19 9v9" />
     </>
   ),
+  // A bike, for the bikes beside the scooters: its two wheels, its frame, the saddle and the bars.
+  bike: (
+    <>
+      <circle cx="5.5" cy="17" r="3.5" />
+      <circle cx="18.5" cy="17" r="3.5" />
+      <path d="M5.5 17 9 10h6l3.5 7M9 10l3 7H5.5M12 17l3-7M9 10V7M7.5 7h3M15 10l-1.5-3.5H16" />
+    </>
+  ),
   check: <path d="m5 12 4 4L19 6" />,
   globe: (
     <>

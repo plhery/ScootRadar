@@ -13,6 +13,7 @@ import type { MapPopover, MarkerLookup } from './MapComponent';
 import type { MapZone } from '@/lib/zones';
 import type { LastSeenStatus } from '@/lib/scooterDataState';
 import type { RuleZoneShape } from '@/lib/ruleZones';
+import type { VehicleMode } from '@/lib/vehicleMode';
 
 const MapComponent = dynamic(() => import('./MapComponent'), { ssr: false });
 // The map's code, Leaflet's with it, is asked for as soon as the page's own has run, not once the page has
@@ -52,6 +53,7 @@ interface MapWrapperProps {
   markerLookupRef?: RefObject<MarkerLookup | null>;
   theme?: ThemeName;
   mapStyle?: MapStyleName;
+  vehicleMode?: VehicleMode;
 }
 
 export default function MapWrapper(props: MapWrapperProps) {

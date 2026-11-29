@@ -35,6 +35,9 @@ import {
   type Offset,
 } from '@/lib/mapLights';
 import { revealShift } from '@/lib/markerReveal';
+import { isBike } from '@/lib/vehicleKinds';
+import type { VehicleMode } from '@/lib/vehicleMode';
+import { vehicleNameKey, vehicleWord } from '@/lib/vehicleWords';
 import { stopMapRotation, syncRotationMotion } from '@/lib/mapRotation';
 import { providerInkColor, providerSurfaceColor } from '@/lib/providerColor';
 import {
@@ -85,10 +88,11 @@ function createScooterIcon(): L.DivIcon {
   });
 }
 
-/** A scooter as it is drawn: a light in the colour of its app. */
+/** A scooter as it is drawn: a light in the colour of its app; a bike, a square one (docs/bikes-beta.md). */
 interface Light {
   key: string;
   provider: string;
+  bike: boolean;
   distanceM: number | null;
   kind: LightKind;
   diameter: number;
@@ -111,6 +115,7 @@ function drawLight(marker: L.Marker, light: Light) {
   const color = providerSurfaceColor(light.provider, cfg.color);
   dot.className = [
     'scooter-marker',
+    light.bike && 'scooter-marker-bike',
     light.kind === 'head' && 'scooter-marker-head',
     light.kind === 'selected' && 'scooter-marker-selected',
     light.lettered && 'scooter-marker-lettered',
@@ -137,7 +142,7 @@ function drawLight(marker: L.Marker, light: Light) {
     for (const part of ['i', 'b', 'span']) name.appendChild(document.createElement(part));
     element.appendChild(name);
   }
-  name.className = `scooter-name${light.kind === 'selected' ? ' scooter-name-selected' : ''}${light.gone ? ' scooter-name-gone' : ''}`;
+  name.className = `scooter-name${light.bike ? ' scooter-name-bike' : ''}${light.kind === 'selected' ? ' scooter-name-selected' : ''}${light.gone ? ' scooter-name-gone' : ''}`;
   name.style.setProperty('--marker-color', color);
   name.style.setProperty('--marker-ink', providerInkColor(light.provider));
   const [, app, walk] = name.children;
@@ -226,12 +231,12 @@ const clusterSize = (count: number) => count < 10 ? 34 : count < 100 ? 40 : coun
 
 /**
  * A scooter where it was last seen: a faded light in the colour of its app, breathing while new
- * positions of its app are on their way, still when nothing is collecting them.
+ * positions of its app are on their way, still when nothing is collecting them. A bike's is square.
  */
-function createLastSeenIcon(provider: string, updating: boolean, label: string | undefined, activate: () => void): L.DivIcon {
+function createLastSeenIcon(provider: string, bike: boolean, updating: boolean, label: string | undefined, activate: () => void): L.DivIcon {
   const color = providerSurfaceColor(provider, PROVIDERS[provider]?.color ?? '#999');
   const light = document.createElement(label ? 'button' : 'div');
-  light.className = 'last-seen-light' + (updating ? ' last-seen-updating' : '');
+  light.className = 'last-seen-light' + (bike ? ' last-seen-bike' : '') + (updating ? ' last-seen-updating' : '');
   light.style.setProperty('--marker-color', color);
   if (label) {
     light.setAttribute('aria-label', label);
@@ -251,9 +256,10 @@ function createLastSeenIcon(provider: string, updating: boolean, label: string |
  * light the keyboard is on keeps the focus: a new icon is a new button, and the focus would go to the
  * page. False when it must be drawn anew, having gained or lost its name and with it its button.
  */
-function restyleLastSeenIcon(marker: L.Marker, updating: boolean, label: string | undefined): boolean {
+function restyleLastSeenIcon(marker: L.Marker, bike: boolean, updating: boolean, label: string | undefined): boolean {
   const light = marker.getElement()?.querySelector('.last-seen-light');
   if (!light || (light instanceof HTMLButtonElement) !== (label !== undefined)) return false;
+  light.classList.toggle('last-seen-bike', bike);
   light.classList.toggle('last-seen-updating', updating);
   if (label) light.setAttribute('aria-label', label);
   return true;
@@ -276,11 +282,12 @@ function clusterZIndex(cluster: ScooterCluster): number {
   return 500 + Math.round(Math.log10(cluster.count + 1) * 1000);
 }
 
-function clusterTitle(cluster: ScooterCluster, t: Translate, formatNumber: FormatNumber): string {
+/** In the words of what the map shows: a group counts bikes beside scooters when both are asked for. */
+function clusterTitle(cluster: ScooterCluster, t: Translate, formatNumber: FormatNumber, mode: VehicleMode): string {
   const providers = Object.entries(cluster.providers)
     .map(([provider, count]) => `${PROVIDERS[provider]?.name ?? provider} ${formatNumber(count)}`)
     .join(', ');
-  return t('marker.cluster', { count: formatNumber(cluster.count), providers });
+  return t(vehicleWord('marker.cluster', mode), { count: formatNumber(cluster.count), providers });
 }
 
 /** The name of a marker, and the browser's own tooltip unless the map shows one itself. */
@@ -427,6 +434,8 @@ interface MapComponentProps {
   theme?: ThemeName;
   /** Calm names streets and quarters; detailed adds places and house numbers. */
   mapStyle?: MapStyleName;
+  /** What the map shows (docs/bikes-beta.md): it words the groups' names. A bike is drawn as one whatever it is. */
+  vehicleMode?: VehicleMode;
 }
 
 function subscribeToScheme(onChange: () => void) {
@@ -490,6 +499,7 @@ export default function MapComponent({
   markerLookupRef,
   theme = 'auto',
   mapStyle = 'calm',
+  vehicleMode = 'scooter',
 }: MapComponentProps) {
   const i18n = useI18n();
   const { t, formatNumber, locale, region, unitsRegion, units, nameLanguage } = i18n;
@@ -831,9 +841,9 @@ export default function MapComponent({
       const label = status && formatUiText({ key: 'lastSeen.tip', values: { name: PROVIDERS[vehicle.provider]?.name ?? vehicle.provider },
         time: status.seenAt }, i18n);
       wanted.set(key, {
-        at: [vehicle.lat, lngNear(vehicle.lng, frameLng)], signature: JSON.stringify([vehicle.provider, breathing, label]),
-        icon: () => createLastSeenIcon(vehicle.provider, breathing, label, () => showFadedTipRef.current(key)),
-        restyle: marker => restyleLastSeenIcon(marker, breathing, label), vehicle,
+        at: [vehicle.lat, lngNear(vehicle.lng, frameLng)], signature: JSON.stringify([vehicle.provider, isBike(vehicle), breathing, label]),
+        icon: () => createLastSeenIcon(vehicle.provider, isBike(vehicle), breathing, label, () => showFadedTipRef.current(key)),
+        restyle: marker => restyleLastSeenIcon(marker, isBike(vehicle), breathing, label), vehicle,
       });
     }
     for (const cluster of clustered ? lastSeenClusters : []) {
@@ -1097,8 +1107,8 @@ export default function MapComponent({
       const cfg = PROVIDERS[vehicle.provider];
       const name = cfg?.name ?? vehicle.provider;
       return distanceM === null
-        ? t('marker.scooter', { name })
-        : t('marker.scooterAway', {
+        ? t(vehicleNameKey(vehicle), { name })
+        : t(vehicleNameKey(vehicle, true), {
             name,
             distance: formatDistance(distanceM, { formatNumber, locale, region, unitsRegion, units }),
           });
@@ -1122,6 +1132,7 @@ export default function MapComponent({
       const light: Light = {
         key,
         provider: vehicle.provider,
+        bike: isBike(vehicle),
         distanceM,
         kind,
         diameter: lightDiameter(distanceM, kind, closeUp),
@@ -1199,7 +1210,7 @@ export default function MapComponent({
     }
     for (const cluster of visibleClusters) {
       const center: [number, number] = [cluster.lat, lngNear(cluster.lng, frameLng)];
-      const label = `${cluster.city ? `${isolated(cluster.city)}: ` : ''}${clusterTitle(cluster, t, formatNumber)}`;
+      const label = `${cluster.city ? `${isolated(cluster.city)}: ` : ''}${clusterTitle(cluster, t, formatNumber, vehicleMode)}`;
       clusterDataRef.current.set(cluster.id, cluster);
       const signature = JSON.stringify([cluster, center, label]);
       if (markerSignaturesRef.current.get(`c:${cluster.id}`) === signature) continue;
@@ -1332,6 +1343,7 @@ export default function MapComponent({
     unitsRegion,
     walkedGone,
     t,
+    vehicleMode,
     vehicles,
     zoom,
   ]);

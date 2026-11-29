@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
 import { render, waitFor } from '@testing-library/react';
-import { beforeEach, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import MapComponent from '@/components/MapComponent';
 import { I18nProvider } from '@/lib/i18n';
 import type { LastSeenStatus } from '@/lib/scooterDataState';
@@ -59,4 +59,64 @@ it('keeps the keyboard on a faded scooter whose app starts or stops collecting, 
   expect(document.querySelector('button.last-seen-light')).toBe(light);
   expect(light).toHaveClass('last-seen-updating');
   expect(light.getAttribute('aria-label')).not.toBe(label);
+});
+
+describe('bikes (in beta)', () => {
+  const scooter: Vehicle = { provider: 'voi', vehicle_id: 'voi-1', lat: 47.3770, lng: 8.5418, battery: 70, range_m: null,
+    distance_m: null, deep_link: null };
+  const ebike: Vehicle = { provider: 'lime', vehicle_id: 'lime-e', lat: 47.3772, lng: 8.5422, battery: 60, range_m: null,
+    distance_m: null, deep_link: null, vehicle_type: 'ebike' };
+  const bike: Vehicle = { provider: 'dott', vehicle_id: 'dott-b', lat: 47.3766, lng: 8.5412, battery: null, range_m: null,
+    distance_m: null, deep_link: null, vehicle_type: 'bike' };
+
+  function bikesMap(props: Partial<React.ComponentProps<typeof MapComponent>> = {}) {
+    return (
+      <I18nProvider>
+        <MapComponent vehicles={[scooter, ebike, bike]} clusters={[]} clustered={false}
+          origin={[47.3769, 8.5417]} initialZoom={16} distanceOrigin={null} userLocation={null} headingEnabled={false}
+          focusLocation={null} focusZoom={null} focusVersion={0} destination={null} onViewportChange={() => {}}
+          selectedVehicleKey={null} onVehicleSelect={() => {}} selectedParkingId={null} onParkingSelect={() => {}} {...props} />
+      </I18nProvider>
+    );
+  }
+
+  const markerOf = (label: string) => document.querySelector<HTMLElement>(`.scooter-marker-wrap[aria-label="${label}"]`);
+
+  it('draws a bike as a square light in its app\'s colour, with its initial, and a scooter as before', async () => {
+    render(bikesMap({ vehicleMode: 'both' }));
+    const lime = await waitFor(() => {
+      const found = markerOf('Lime e-bike');
+      expect(found).not.toBeNull();
+      return found!;
+    });
+    const light = lime.querySelector<HTMLElement>('.scooter-marker')!;
+    expect(light).toHaveClass('scooter-marker-bike');
+    expect(light.style.getPropertyValue('--marker-color')).toContain('lime');
+    expect(light.firstElementChild).toHaveTextContent('L');
+    expect(markerOf('Dott bike')!.querySelector('.scooter-marker')).toHaveClass('scooter-marker-bike');
+    const voi = markerOf('Voi scooter')!.querySelector('.scooter-marker')!;
+    expect(voi).not.toHaveClass('scooter-marker-bike');
+    expect(voi.className).toBe('scooter-marker');
+  });
+
+  it('squares a bike\'s faded light where it was last seen', async () => {
+    render(bikesMap({ vehicles: [], lastSeenVehicles: [ebike, { ...scooter, provider: 'lime', vehicle_id: 'lime-s' }],
+      lastSeenProviders: { lime: { seenAt: Date.now() - 10 * 60_000, updating: false } } }));
+    const lights = await waitFor(() => {
+      const found = [...document.querySelectorAll<HTMLElement>('.last-seen-light')];
+      expect(found).toHaveLength(2);
+      return found;
+    });
+    expect(lights.filter(light => light.classList.contains('last-seen-bike'))).toHaveLength(1);
+  });
+
+  it('names a group in the words of what the map shows', async () => {
+    const group = { id: 'zurich', lat: 47.3769, lng: 8.5417, count: 12, providers: { lime: 8, voi: 4 }, bikes: 8 };
+    const view = render(bikesMap({ vehicles: [], clusters: [group], clustered: true, vehicleMode: 'both' }));
+    await waitFor(() => expect(document.querySelector('.cluster-marker-wrap')).toHaveAttribute('aria-label', '12 vehicles: Lime 8, Voi 4. Zoom in to separate.'));
+    view.rerender(bikesMap({ vehicles: [], clusters: [{ ...group, providers: { lime: 12 }, bikes: 12 }], clustered: true, vehicleMode: 'bike' }));
+    await waitFor(() => expect(document.querySelector('.cluster-marker-wrap')).toHaveAttribute('aria-label', '12 bikes: Lime 12. Zoom in to separate.'));
+    view.rerender(bikesMap({ vehicles: [], clusters: [{ ...group, providers: { lime: 12 } }], clustered: true }));
+    await waitFor(() => expect(document.querySelector('.cluster-marker-wrap')).toHaveAttribute('aria-label', '12 scooters: Lime 12. Zoom in to separate.'));
+  });
 });
