@@ -55,10 +55,11 @@ android {
         }
     }
 
-    // Which store the build is for. play, the default: Google Play's, which the beta's own F-Droid repository and the
-    // GitHub releases also carry as Play signed it, with Google Play's card to rate the app (X-AD27) and Play Integrity's
-    // token for the server's pass. fdroid: F-Droid's catalog, which builds the app from source and signs it with its own
-    // key, and takes no library that isn't free software, so it has neither (app/StoreReview, app/StorePass).
+    // Which store the build is for. play, the default: Google Play's, with Google Play's card to rate the app (X-AD27)
+    // and Play Integrity's token for the server's pass. fdroid: the build ScootRadar's own F-Droid repository and
+    // GitHub Releases carry, signed with the upload key (scripts/publish-fdroid.sh), and the one F-Droid's catalog
+    // builds from source, shipping that same APK when its build matches it (a reproducible build). It takes no library
+    // that isn't free software, so it has neither (app/StoreReview, app/StorePass).
     flavorDimensions += "store"
     productFlavors {
         create("play") {
