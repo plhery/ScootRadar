@@ -59,8 +59,9 @@ The same on the web, the iPhone and Android:
 3. **Markers:** a scooter's stays as it is, round. A bike's is a rounded square, in the same provider colour
    with the same initial, at every size the app draws, the far-zoom dots included. Groups (clusters) stay as
    they are.
-4. **The card:** beside the app's name, "E-bike" or "Bike". A bike without a battery shows "Pedal bike" where
-   the battery would be. Its range only where the vehicle reports one, never estimated from `batteryRanges`.
+4. **The card:** beside the app's name, "E-bike" or "Bike". A pedal bike (`vehicle_type` "bike") shows "Pedal
+   bike" where the battery would be. An e-bike without a battery figure (Swing's, some of Bird's and GCOO's) shows
+   none, never "Pedal bike": the label follows `vehicle_type`, not the missing battery. Its range only where the vehicle reports one, never estimated from `batteryRanges`.
    Its price only where it has one.
 5. **Words:** in Bikes, "bike"/"bikes"; in Both, "vehicle"/"vehicles": the map's total ("12 bikes on this
    map"), the nearest line ("to the nearest bike"), the Filters button ("Show 12 vehicles"), the empty and
