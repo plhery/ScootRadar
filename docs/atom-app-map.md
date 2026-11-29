@@ -148,8 +148,14 @@ The collector covers each reviewed rectangle with a grid of 2.5 km cells:
 each cell's corners remain inside its centre's 2 km map circle. Overlapping
 responses are deduplicated by numeric scooter id. Hidden and active ids
 from any view are excluded from the entire collection, and positions
-outside the reviewed city bounds are dropped. Bikes and mopeds are
-excluded. Charge is preserved; range and price remain unknown. Qick's
+outside the reviewed city bounds are dropped. Mopeds and other types are
+excluded. Since bikes came in beta ([bikes-beta.md](bikes-beta.md)) a
+`BIKE` is kept beside the scooters: as `vehicle_type` `"ebike"` when its
+`fuel_type` is `ELECTRIC`, or when it has none and reports a charge; as
+`"bike"`, with no battery, when it has neither; and not at all with another
+fuel. Its id is of the same numeric space as a scooter's, which the active and
+hidden lists share, and a bike that fails the checks is left out, where a
+scooter's fails the view. Charge is preserved; range and price remain unknown. Qick's
 app link is its publisher-claimed universal link.
 
 A failed or malformed view rejects the complete collection, leaving the

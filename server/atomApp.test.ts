@@ -49,11 +49,27 @@ describe('ATOM map coverage and availability', () => {
   });
 
   it('keeps electric standing scooters, including the offered reservation time, and preserves unknown charge', () => {
-    const result = parseAtomVehicles(map([scooter(1), scooter(2, { battery_level: null }), scooter(3, { type: 'BIKE' }),
+    const result = parseAtomVehicles(map([scooter(1), scooter(2, { battery_level: null }), scooter(3, { type: 'CAR' }),
       scooter(4, { type: 'E_MOPED' }), scooter(5, { fuel_type: 'PETROL' }), scooter(6, { is_active_ride: true })]));
     expect(result.vehicles.map(v => [v.id, v.battery])).toEqual([[1, 73], [2, null]]);
     expect(result.unavailable).toEqual([6]);
     expect(parseAtomVehicles(map()).vehicles).toEqual([]);
+  });
+
+  it('keeps the bikes beside the scooters, an e-bike when electric or charged, a pedal bike otherwise, and no moped', () => {
+    const result = parseAtomVehicles(map([scooter(1), scooter(2, { type: 'BIKE' }), scooter(3, { type: 'BIKE', fuel_type: undefined }),
+      scooter(4, { type: 'BIKE', fuel_type: null, battery_level: null }), scooter(5, { type: 'BIKE', fuel_type: 'PETROL' }),
+      scooter(6, { type: 'BIKE', is_active_ride: true }), scooter(7, { type: 'BIKE', coordinates: null }),
+      scooter(8, { type: 'E_MOPED', fuel_type: 'ELECTRIC' })]));
+    expect(result.vehicles).toEqual([
+      { id: 1, lat: 59.27, lng: 15.21, battery: 73 },
+      { id: 2, lat: 59.27, lng: 15.21, battery: 73, vehicle_type: 'ebike' },
+      { id: 3, lat: 59.27, lng: 15.21, battery: 73, vehicle_type: 'ebike' },
+      { id: 4, lat: 59.27, lng: 15.21, battery: null, vehicle_type: 'bike' },
+    ]);
+    expect(result.vehicles[0]).not.toHaveProperty('vehicle_type');
+    // A ridden bike is no more shown than a ridden scooter, from another view either.
+    expect(result.unavailable).toEqual([6]);
   });
 
   it('rounds a fractional charge to a whole percent, which the iPhone app needs to read the answer', () => {
@@ -75,6 +91,18 @@ describe('ATOM map coverage and availability', () => {
     expect(api.vehicles).toHaveBeenCalledTimes(atomMapCenters(region.bounds).length);
     expect(result.vehicles.map(v => v.vehicle_id)).toEqual([`${region.id}:1`]);
     expect(result.vehicles[0]).toMatchObject({ provider: 'qick', battery: 73, range_m: null });
+  });
+
+  it('publishes a bike under the same kind of id, tagged, with no price, and leaves one out that another view lists ridden', async () => {
+    let count = 0;
+    const api = { vehicles: vi.fn(async () => count++ === 0 ? map([scooter(1), scooter(2, { type: 'BIKE' }), scooter(3, { type: 'BIKE' })])
+      : map([], { active_vehicle_ids: [3] })) };
+    const result = await collectAtomRegion(region, api);
+    expect(result.vehicles).toEqual([
+      { provider: 'qick', vehicle_id: `${region.id}:1`, lat: 59.27, lng: 15.21, battery: 73, range_m: null, deep_link: null, distance_m: null },
+      { provider: 'qick', vehicle_id: `${region.id}:2`, lat: 59.27, lng: 15.21, battery: 73, range_m: null, deep_link: null, distance_m: null,
+        vehicle_type: 'ebike' },
+    ]);
   });
 
   it('fails the collection if any view fails and skips a region only if all its views report closed', async () => {

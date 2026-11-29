@@ -5,6 +5,7 @@ import { boundsContainPoint } from '../src/lib/geo';
 import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
 import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterFeeds';
 import type { MapBounds, Vehicle } from '../src/lib/types';
+import type { BikeType } from '../src/lib/vehicleKinds';
 import { Pacer, SweepProgress, nearestFirst } from './sweeps';
 
 const ORIGIN = 'https://app.rideatom.com/api/v1/';
@@ -250,8 +251,26 @@ export function atomMapViews(bounds: MapBounds): { center: [number, number]; cel
   });
 }
 
-interface AtomScooter { id: number; lat: number; lng: number; battery: number | null }
+interface AtomScooter { id: number; lat: number; lng: number; battery: number | null; vehicle_type?: BikeType }
 interface AtomView { vehicles: AtomScooter[]; unavailable: number[]; closed: boolean }
+
+/**
+ * What a vehicle of the map is kept as: an electric SCOOTER, as before, and since bikes came in beta a BIKE
+ * (docs/bikes-beta.md), an e-bike when ELECTRIC or, with no fuel type, when it reports a charge, pedalled otherwise.
+ * Mopeds (E_MOPED), other types and other fuels stay out.
+ */
+function atomKind(vehicle: Record<string, unknown>): 'scooter' | BikeType | undefined {
+  if (vehicle.type === 'SCOOTER') return vehicle.fuel_type === 'ELECTRIC' ? 'scooter' : undefined;
+  if (vehicle.type !== 'BIKE') return undefined;
+  if (vehicle.fuel_type === 'ELECTRIC') return 'ebike';
+  if (vehicle.fuel_type != null) return undefined;
+  return typeof vehicle.battery_level === 'number' && Number.isFinite(vehicle.battery_level) ? 'ebike' : 'bike';
+}
+
+/**
+ * The standing vehicles of a view, and the ids of those that are not, ridden, active or hidden, which every type
+ * shares: one id space. A scooter that fails the checks fails the view; such a bike is left out.
+ */
 export function parseAtomVehicles(payload: unknown): AtomView {
   const data = object(payload);
   if (!data || !Array.isArray(data.vehicles) || typeof data.currently_not_operating !== 'boolean' ||
@@ -261,18 +280,22 @@ export function parseAtomVehicles(payload: unknown): AtomView {
   const vehicles: AtomScooter[] = [];
   for (const entry of data.vehicles) {
     const vehicle = object(entry);
-    if (!vehicle || vehicle.type !== 'SCOOTER' || vehicle.fuel_type !== 'ELECTRIC') continue;
+    const kind = vehicle && atomKind(vehicle);
+    if (!vehicle || !kind) continue;
     const location = object(vehicle.coordinates);
     if (!Number.isSafeInteger(vehicle.id) || (vehicle.id as number) <= 0 ||
       typeof location?.latitude !== 'number' || typeof location.longitude !== 'number' ||
       !Number.isFinite(location.latitude) || !Number.isFinite(location.longitude) ||
       Math.abs(location.latitude) > 90 || Math.abs(location.longitude) > 180 || typeof vehicle.is_active_ride !== 'boolean') {
+      if (kind !== 'scooter') continue;
       throw new Error('Invalid ATOM scooter');
     }
-    if (vehicle.is_active_ride) { unavailable.push(vehicle.id); continue; }
-    const battery = typeof vehicle.battery_level === 'number' && Number.isFinite(vehicle.battery_level) &&
+    if (vehicle.is_active_ride) { unavailable.push(vehicle.id as number); continue; }
+    // A pedal bike has no battery.
+    const battery = kind !== 'bike' && typeof vehicle.battery_level === 'number' && Number.isFinite(vehicle.battery_level) &&
       vehicle.battery_level >= 0 && vehicle.battery_level <= 100 ? Math.round(vehicle.battery_level) : null;
-    vehicles.push({ id: vehicle.id as number, lat: location.latitude, lng: location.longitude, battery });
+    vehicles.push({ id: vehicle.id as number, lat: location.latitude, lng: location.longitude, battery,
+      ...kind !== 'scooter' && { vehicle_type: kind } });
   }
   return { vehicles, unavailable: unavailable as number[], closed: data.currently_not_operating };
 }
@@ -293,6 +316,7 @@ export async function collectAtomRegion(system: RegionalScooterSystem, api: Pick
     bounds.some(area => boundsContainPoint(area, vehicle.lat, vehicle.lng))).map(vehicle => ({
     provider: system.provider, vehicle_id: `${system.id}:${vehicle.id}`, lat: vehicle.lat, lng: vehicle.lng,
     battery: vehicle.battery, range_m: null, deep_link: null, distance_m: null,
+    ...vehicle.vehicle_type && { vehicle_type: vehicle.vehicle_type },
   }));
   const progress = new SweepProgress(published);
   for (const { center, cell } of views) {
