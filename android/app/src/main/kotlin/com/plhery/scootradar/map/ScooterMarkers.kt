@@ -455,6 +455,7 @@ class ScooterMarkers(
                 controller.userLocation,
                 controller.searchedDestination,
                 controller.language,
+                controller.vehicleKinds,
             ).collect { update() }
         }
     }
@@ -551,6 +552,7 @@ class ScooterMarkers(
             usesServerClusters = controller.responseMetadata.value?.mode == "clusters",
             isOverview = controller.responseMetadata.value?.overview == true,
             language = controller.language.value,
+            kinds = controller.vehicleKinds.value,
             userLocation = controller.userLocation.value,
             interactionExclusionFrame = chrome.top,
             bottomChromeTop = chrome.bottomTop,

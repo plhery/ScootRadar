@@ -54,6 +54,9 @@ import com.plhery.scootradar.core.api.ScooterLoadFailure
 import com.plhery.scootradar.core.map.ScooterMapController
 import com.plhery.scootradar.core.map.dock
 import com.plhery.scootradar.core.map.dockAnnouncement
+import com.plhery.scootradar.core.map.findingTitle
+import com.plhery.scootradar.core.map.noDataTitle
+import com.plhery.scootradar.core.map.waitingTitle
 import com.plhery.scootradar.core.model.Scooter
 import com.plhery.scootradar.core.model.ScooterChromeLayout
 import com.plhery.scootradar.core.model.ScooterCityCatalog
@@ -314,7 +317,7 @@ private fun DockContent(controller: ScooterMapController, content: ScooterDockCo
             val finding = @Composable { modifier: Modifier ->
                 Row(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Spinner(SpinnerSize.Small)
-                    Text(localized("Finding scooters…"), style = ScootType.subheadline.weight(FontWeight.SemiBold), color = scootColors.dockText)
+                    Text(controller.findingTitle, style = ScootType.subheadline.weight(FontWeight.SemiBold), color = scootColors.dockText)
                 }
             }
             val status = content.status
@@ -334,7 +337,7 @@ private fun DockContent(controller: ScooterMapController, content: ScooterDockCo
             if (content.chips.isNotEmpty()) ProviderFilters(controller, content.chips, layout)
         }
         ScooterDockContent.Waiting -> Box(Modifier.fillMaxWidth().heightIn(min = headerHeight), contentAlignment = Alignment.CenterStart) {
-            Text(localized("Waiting for scooter data"), style = ScootType.subheadline.weight(FontWeight.SemiBold), color = scootColors.dockText)
+            Text(controller.waitingTitle, style = ScootType.subheadline.weight(FontWeight.SemiBold), color = scootColors.dockText)
         }
         is ScooterDockContent.OutsideCoverage -> OutsideCoverageCard(controller, content.cities)
         is ScooterDockContent.FiltersHideEverything -> HiddenByFiltersCard(controller, content.summary, onEditFilters)
@@ -395,7 +398,7 @@ private fun SummaryContent(controller: ScooterMapController, summary: ScooterDoc
         ProviderFilters(controller, summary.chips, layout)
 
         summary.hint?.let { hint ->
-            DockNoteRow(if (hint == ScooterDockHint.TapCity) Symbols.mapPin else Symbols.scooter, hint.text)
+            DockNoteRow(if (hint == ScooterDockHint.TapCity) Symbols.mapPin else Symbols.scooter, hint.text(summary.kinds))
         }
     }
 }
@@ -467,9 +470,9 @@ private fun DockLeadButton(lead: ScooterDockLead, tint: Color, onClick: () -> Un
             .heightIn(min = 44.dp)
             .plainButton(
                 label = label,
-                hint = localized("show scooter details"),
+                hint = if (lead.scooter.isBike) localized("show bike details") else localized("show scooter details"),
                 // Voice Access answers to what it shows: "62 m to the nearest scooter".
-                shows = "${lead.distance} ${localized("to the nearest scooter")}",
+                shows = "${lead.distance} ${lead.words}",
                 onClick = onClick,
             ),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -486,7 +489,7 @@ private fun DockLeadButton(lead: ScooterDockLead, tint: Color, onClick: () -> Un
         }
         val words = @Composable { modifier: Modifier ->
             Column(modifier, verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                Text(localized("to the nearest scooter"), style = designFont(14.5f, FontWeight.Bold), color = colors.dockText)
+                Text(lead.words, style = designFont(14.5f, FontWeight.Bold), color = colors.dockText)
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     // The dot's foot one point above the line's baseline.
                     Box(
@@ -572,7 +575,7 @@ private fun OutsideCoverageCard(controller: ScooterMapController, cities: List<S
         DockCardHeader(
             Symbols.map,
             colors.actionText,
-            localized("No scooter data here yet"),
+            controller.noDataTitle,
             ScooterCoverageSummary.text(cityCount, countryCount),
         )
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

@@ -114,9 +114,13 @@ class ScooterMarkerArt(
         val showsInitials: Boolean,
         /** Dark appearance, and the satellite picture in either appearance. */
         val isDark: Boolean,
+        /** A bike's, a rounded square with its rings, where a scooter's is round (docs/bikes-beta.md). */
+        val isBike: Boolean = false,
     ) {
+        /** A scooter's picture keeps the name it had before bikes. */
         val id: String
-            get() = "dot/${provider.part}/${(diameter * 2).roundToInt()}/${state.name}/${showsInitials.part}/${isDark.part}"
+            get() = "dot/${provider.part}/${(diameter * 2).roundToInt()}/${state.name}/${showsInitials.part}/${isDark.part}" +
+                if (isBike) "/bike" else ""
     }
 
     data class ClusterKey(
@@ -304,11 +308,18 @@ class ScooterMarkerArt(
         return picture(side, side) { x, y ->
             if (glow != null) draw(glow, color, x, y)
 
-            // In light appearance a short shadow in the dot's own colour falls under its white ring.
+            // In light appearance a short shadow in the dot's own colour falls under its white ring. A bike's is a
+            // rounded square, its rings squares around it whose corners keep the rings' width all the way round.
             fun disc(radius: Double, color: Long, offset: Double = 0.0, blur: Double = 0.0) {
                 val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = color.toInt() }
                 if (blur > 0 && !key.isDark) paint.setShadowLayer(shadowRadius(blur), 0f, offset.toFloat(), shadow)
-                drawCircle(x, y, radius.toFloat(), paint)
+                if (key.isBike) {
+                    val half = radius.toFloat()
+                    val corner = (key.diameter / 2 * BIKE_CORNER + (radius - key.diameter / 2)).toFloat()
+                    drawRoundRect(x - half, y - half, x + half, y + half, corner, corner, paint)
+                } else {
+                    drawCircle(x, y, radius.toFloat(), paint)
+                }
             }
             when (key.state) {
                 ScooterDotState.Plain -> disc(radius + (if (key.isDark) 1.5 else 2.0), ground, offset = 2.0, blur = 7.0)
@@ -738,6 +749,12 @@ class ScooterMarkerArt(
             fun part(shift: Int, index: Int) = ((color shr shift and 0xFF) / 255.0 * own + SHADE[index] * dark) / total
             return Color.argb(total.toFloat(), part(16, 0).toFloat(), part(8, 1).toFloat(), part(0, 2).toFloat())
         }
+
+        /**
+         * A bike's corner, in parts of its half side: square enough to tell from a scooter's disc at the far zooms' few
+         * points, round enough to stay of a piece with them.
+         */
+        private const val BIKE_CORNER = 0.42
 
         private val ScooterProvider?.part: String get() = this?.rawValue ?: "none"
         private val Boolean.part: String get() = if (this) "1" else "0"

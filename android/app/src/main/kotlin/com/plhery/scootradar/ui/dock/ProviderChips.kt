@@ -58,8 +58,8 @@ import com.plhery.scootradar.core.model.ScooterFadedCount
 import com.plhery.scootradar.core.model.ScooterLanguage
 import com.plhery.scootradar.core.model.ScooterNumberFormat
 import com.plhery.scootradar.core.model.ScooterProviderEntry
+import com.plhery.scootradar.core.model.ScooterVehicleKinds
 import com.plhery.scootradar.core.model.localized
-import com.plhery.scootradar.core.model.stringFormat
 import com.plhery.scootradar.ui.theme.ChangingContent
 import com.plhery.scootradar.ui.theme.FocusRing
 import com.plhery.scootradar.ui.theme.LocalReduceMotion
@@ -85,6 +85,7 @@ internal fun ProviderChips(controller: ScooterMapController, chips: List<Scooter
     // "All" and the hints read these through the controller.
     controller.enabledProviders.collectAsState().value
     controller.visibleProviderCounts.collectAsState().value
+    val kinds = controller.vehicleKinds.collectAsState().value
     // The counts roll only in the animation of a new order, as `.numericText()` inside `.animation(value: order)`.
     val order = chips.map { it.provider }
     val lastOrder = remember { arrayOf(order) }
@@ -111,6 +112,7 @@ internal fun ProviderChips(controller: ScooterMapController, chips: List<Scooter
                 accessibilityIsShown = controller.allProvidersSelected,
                 onClick = controller::showAllProviders,
                 countRolls = rolls,
+                kinds = kinds,
             )
         }
         items(chips, key = { it.provider.id }) { entry ->
@@ -126,6 +128,7 @@ internal fun ProviderChips(controller: ScooterMapController, chips: List<Scooter
                 hint = quickProviderHint(controller, entry.provider),
                 onClick = { controller.toggleQuickProvider(entry.provider) },
                 countRolls = rolls,
+                kinds = kinds,
                 modifier = if (motion == null) {
                     Modifier.animateItem(fadeInSpec = null, placementSpec = null, fadeOutSpec = null)
                 } else {
@@ -170,6 +173,8 @@ internal fun QuickProviderFilterChip(
     hint: String? = null,
     /** A new count rolls to its place rather than taking the old one's. */
     countRolls: Boolean = false,
+    /** The kinds of vehicle counted, which TalkBack names: scooters, bikes, or vehicles for both. */
+    kinds: ScooterVehicleKinds = ScooterVehicleKinds.Scooters,
 ) {
     val colors = scootColors
     val shape = SquircleShape(14.dp)
@@ -186,7 +191,7 @@ internal fun QuickProviderFilterChip(
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val hovered by interaction.collectIsHoveredAsState()
-    val label = chipAccessibilityLabel(accessibilityTitle, count, isDown, faded)
+    val label = chipAccessibilityLabel(accessibilityTitle, count, isDown, faded, kinds)
     val shown = if (accessibilityIsShown) localized("Shown") else localized("Hidden")
     Row(
         modifier
@@ -265,15 +270,18 @@ internal fun FadedCount(count: Int, faded: ScooterFadedCount?, color: Color, num
 internal const val FADED_COUNT_ALPHA = 0.6f
 
 /**
- * "Lime, 12 scooters", or what is said of a provider that isn't sharing data; then of its faded ones, how many,
- * since when, and whether they are being updated: "Lime, 0 scooters, 44 faded, last seen at 14:02, updating."
+ * "Lime, 12 scooters", bikes or vehicles as [kinds] names them, or what is said of a provider that isn't sharing data;
+ * then of its faded ones, how many, since when, and whether they are being updated: "Lime, 0 scooters, 44 faded, last
+ * seen at 14:02, updating."
  */
-internal fun chipAccessibilityLabel(title: String, count: Int, isDown: Boolean, faded: ScooterFadedCount? = null): String {
-    val label = when {
-        isDown -> title
-        count == 1 -> stringFormat(localized("%@, one scooter"), title)
-        else -> stringFormat(localized("%@, %lld scooters"), title, count.toLong())
-    }
+internal fun chipAccessibilityLabel(
+    title: String,
+    count: Int,
+    isDown: Boolean,
+    faded: ScooterFadedCount? = null,
+    kinds: ScooterVehicleKinds = ScooterVehicleKinds.Scooters,
+): String {
+    val label = if (isDown) title else kinds.namedCount(title, count)
     if (faded == null || isDown) return label
     return "$label, ${faded.accessibilityLabel()}"
 }

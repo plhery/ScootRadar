@@ -55,13 +55,16 @@ import androidx.compose.ui.zIndex
 import com.plhery.scootradar.core.map.ScooterMapController
 import com.plhery.scootradar.core.map.dock
 import com.plhery.scootradar.core.map.filterProviders
+import com.plhery.scootradar.core.map.findingTitle
 import com.plhery.scootradar.core.map.hasActiveFilters
+import com.plhery.scootradar.core.map.noDataTitle
 import com.plhery.scootradar.core.map.showResultsTitle
 import com.plhery.scootradar.core.model.ScooterDockContent
 import com.plhery.scootradar.core.model.ScooterLanguage
 import com.plhery.scootradar.core.model.ScooterNumberFormat
 import com.plhery.scootradar.core.model.ScooterProviderEntry
 import com.plhery.scootradar.core.model.ScooterRangeFilter
+import com.plhery.scootradar.core.model.ScooterVehicleKinds
 import com.plhery.scootradar.core.model.localized
 import com.plhery.scootradar.ui.dock.SYMBOL_FRAME
 import com.plhery.scootradar.ui.dock.SymbolIcon
@@ -70,6 +73,7 @@ import com.plhery.scootradar.ui.dock.chipAccessibilityLabel
 import com.plhery.scootradar.ui.dock.glassButton
 import com.plhery.scootradar.ui.dock.plainButton
 import com.plhery.scootradar.ui.rememberControllerChanges
+import com.plhery.scootradar.ui.settings.FormSegmentedRow
 import com.plhery.scootradar.ui.sheet.SheetBarButton
 import com.plhery.scootradar.ui.sheet.SheetTitleBar
 import com.plhery.scootradar.ui.theme.CapsuleShape
@@ -91,8 +95,8 @@ import kotlin.math.roundToInt
 // (ui.md UI-060, UI-062, UI-064 to UI-066, UI-175).
 
 /**
- * Filters: the minimum range, the filters' only minimum, and the providers shown, which change the map at once, with
- * Reset in the bar and the button that closes the sheet on what the map now shows.
+ * Filters: the kinds of vehicle shown, in beta, the minimum range, the filters' only minimum, and the providers shown,
+ * which change the map at once, with Reset in the bar and the button that closes the sheet on what the map now shows.
  */
 @Composable
 fun ScooterFilterSheet(
@@ -104,6 +108,7 @@ fun ScooterFilterSheet(
 ) {
     val changes = rememberControllerChanges(controller)
     val minimumRange by controller.minimumRange.collectAsState()
+    val kinds by controller.vehicleKinds.collectAsState()
     // The range's steps are in the units lengths are written in, on Automatic the phone's region's, which may
     // change while the filters are open.
     val language by controller.language.collectAsState()
@@ -118,8 +123,8 @@ fun ScooterFilterSheet(
     val hasActiveFilters = remember(controller, changes) { controller.hasActiveFilters }
     val entries = remember(controller, changes) { controller.filterProviders }
     val showResults = remember(controller, changes) {
-        // While the answer for a new minimum is on its way there is no count to promise.
-        if (controller.dock is ScooterDockContent.Finding) localized("Finding scooters…") else controller.showResultsTitle
+        // While the answer for a new minimum, or new kinds, is on its way there is no count to promise.
+        if (controller.dock is ScooterDockContent.Finding) controller.findingTitle else controller.showResultsTitle
     }
     // The dock ticks for the providers shown, which it shows under the sheet; the sheet for the range (UI-217), a tick
     // a step as the slider moves.
@@ -137,6 +142,8 @@ fun ScooterFilterSheet(
         onReset = controller::resetFilters,
         onDone = onDone,
         inPopover = inPopover,
+        kinds = kinds,
+        onChooseKinds = controller::setVehicleKinds,
     )
 }
 
@@ -164,6 +171,12 @@ internal fun FilterSheetContent(
     rangeHelp: String? = ScooterRangeFilter.help(minimumRange, batteryRanges = emptyMap(), enabledProviders = emptySet()),
     /** A minimum range in metres chosen on the slider. */
     onChooseRange: (Int) -> Unit = {},
+    /**
+     * The kinds of vehicle shown, Scooters, Bikes or Both, chosen at the top in beta; null for a sheet without the
+     * choice, as the filters' pictures from before bikes are.
+     */
+    kinds: ScooterVehicleKinds? = null,
+    onChooseKinds: (ScooterVehicleKinds) -> Unit = {},
 ) {
     val colors = scootColors
     Column(if (inPopover) Modifier.fillMaxWidth() else Modifier.fillMaxSize()) {
@@ -178,8 +191,18 @@ internal fun FilterSheetContent(
                 Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(22.dp),
             ) {
-                RangeFilter(minimumRange, rangeUnit, rangeHelp, onChoose = onChooseRange)
-                ProviderFilters(entries, onToggle = onToggle)
+                if (kinds != null) VehicleKindsFilter(kinds, onChoose = onChooseKinds)
+                // Bikes alone are judged by no range: the slider would filter nothing.
+                if (kinds != ScooterVehicleKinds.Bikes) {
+                    // With both kinds, it says whom it judges, before what it asks of them.
+                    val help = if (kinds == ScooterVehicleKinds.Both) {
+                        listOfNotNull(localized("The range applies to scooters only."), rangeHelp).joinToString(" ")
+                    } else {
+                        rangeHelp
+                    }
+                    RangeFilter(minimumRange, rangeUnit, help, onChoose = onChooseRange)
+                }
+                ProviderFilters(entries, kinds ?: ScooterVehicleKinds.Scooters, onToggle = onToggle)
             }
         }
         // The list ends above the button instead of showing through and under it, and fades out just above it.
@@ -199,6 +222,52 @@ internal fun FilterSheetContent(
 
 /** The room the list fades out in above Show results. */
 private val FADE = 14.dp
+
+/**
+ * "Vehicles" with a small "Beta" beside it, over Scooters | Bikes | Both, the segmented row of Settings' Units; and
+ * with bikes among them, one quiet line under it that not every app's bikes are on the map yet.
+ */
+@Composable
+private fun VehicleKindsFilter(kinds: ScooterVehicleKinds, onChoose: (ScooterVehicleKinds) -> Unit) {
+    val colors = scootColors
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        // One heading for TalkBack: "Vehicles, Beta".
+        Row(
+            Modifier.padding(horizontal = 4.dp).semantics(mergeDescendants = true) { heading() },
+            horizontalArrangement = Arrangement.spacedBy(7.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(localized("Vehicles"), style = ScootType.subheadline.weight(IosWeight.semibold), color = colors.secondaryText)
+            Text(
+                localized("Beta"),
+                style = ScootType.caption2.weight(IosWeight.semibold),
+                color = colors.secondaryText,
+                maxLines = 1,
+                softWrap = false,
+                modifier = Modifier
+                    .background(colors.tertiarySystemFill, CapsuleShape)
+                    .padding(horizontal = 6.dp, vertical = 1.dp),
+            )
+        }
+        Box(Modifier.fillMaxWidth().background(colors.secondarySystemGroupedBackground, SquircleShape(16.dp))) {
+            FormSegmentedRow(
+                choices = ScooterVehicleKinds.entries,
+                selected = kinds,
+                label = { it.title },
+                spokenLabel = { it.title },
+                onSelect = onChoose,
+            )
+        }
+        if (kinds.includesBikes) {
+            Text(
+                localized("Bikes are new: not every app’s bikes are on the map yet."),
+                style = ScootType.footnote,
+                color = colors.secondaryText,
+                modifier = Modifier.padding(horizontal = 4.dp),
+            )
+        }
+    }
+}
 
 /**
  * "Range" with the minimum beside it, "Any" or "5 km+", over a slider in whole kilometres up to 30, or whole miles up
@@ -331,7 +400,7 @@ private val RANGE_TRACK_LIGHT = Color(0x33787880)
 private val RANGE_TRACK_DARK = Color(0x5C787880)
 
 @Composable
-private fun ProviderFilters(entries: List<ScooterProviderEntry>, onToggle: (ScooterProviderEntry) -> Unit) {
+private fun ProviderFilters(entries: List<ScooterProviderEntry>, kinds: ScooterVehicleKinds, onToggle: (ScooterProviderEntry) -> Unit) {
     val colors = scootColors
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         SectionHeader(localized("Providers"))
@@ -339,11 +408,11 @@ private fun ProviderFilters(entries: List<ScooterProviderEntry>, onToggle: (Scoo
             if (entries.isEmpty()) {
                 // No provider operates in this part of the map.
                 Box(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 14.dp), contentAlignment = Alignment.CenterStart) {
-                    Text(localized("No scooter data here yet"), style = ScootType.subheadline, color = colors.secondaryText)
+                    Text(noDataTitle(kinds), style = ScootType.subheadline, color = colors.secondaryText)
                 }
             }
             entries.forEachIndexed { index, entry ->
-                ProviderRow(entry, onClick = { onToggle(entry) })
+                ProviderRow(entry, kinds, onClick = { onToggle(entry) })
                 if (index < entries.lastIndex) {
                     Box(Modifier.padding(start = 62.dp).fillMaxWidth().height(0.5.dp).background(colors.separator))
                 }
@@ -353,10 +422,10 @@ private fun ProviderFilters(entries: List<ScooterProviderEntry>, onToggle: (Scoo
 }
 
 @Composable
-private fun ProviderRow(entry: ScooterProviderEntry, onClick: () -> Unit) {
+private fun ProviderRow(entry: ScooterProviderEntry, kinds: ScooterVehicleKinds, onClick: () -> Unit) {
     val colors = scootColors
     val title = entry.provider.displayName
-    val label = chipAccessibilityLabel(if (entry.isDown) entry.downLabel else title, entry.count, entry.isDown)
+    val label = chipAccessibilityLabel(if (entry.isDown) entry.downLabel else title, entry.count, entry.isDown, kinds = kinds)
     val state = if (entry.isEnabled) localized("Shown") else localized("Hidden")
     Row(
         Modifier

@@ -12,6 +12,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.Accessibilit
 import androidx.customview.widget.ExploreByTouchHelper
 import com.plhery.scootradar.core.model.MapDestination
 import com.plhery.scootradar.core.model.ScooterParking
+import com.plhery.scootradar.core.model.ScooterVehicleKinds
 import com.plhery.scootradar.core.model.ScreenPoint
 import com.plhery.scootradar.core.model.ScreenRect
 import com.plhery.scootradar.core.model.WalkRoute
@@ -59,10 +60,14 @@ sealed interface MarkerElement {
         override val description: MarkerDescription get() = MarkerDescription(localized("My Location"), value = null, hint = null)
     }
 
-    /** A cluster or a city total, in its view of 48 pt. */
-    class Cluster(val cluster: ClusterMark, override val frame: ScreenRect) : MarkerElement {
+    /** A cluster or a city total, in its view of 48 pt, of the [kinds] of vehicle the map shows. */
+    class Cluster(
+        val cluster: ClusterMark,
+        override val frame: ScreenRect,
+        val kinds: ScooterVehicleKinds = ScooterVehicleKinds.Scooters,
+    ) : MarkerElement {
         override val key: String get() = cluster.featureID
-        override val description: MarkerDescription get() = MarkerDescriptions.of(cluster.cluster)
+        override val description: MarkerDescription get() = MarkerDescriptions.of(cluster.cluster, kinds)
     }
 
     /**
@@ -104,7 +109,11 @@ object MarkerElements {
         }
         for (cluster in scene.clusters()) {
             if (cluster.isHidden) continue
-            elements += MarkerElement.Cluster(cluster, square(projection.point(cluster.cluster.coordinate), ScooterMarkerScene.CLUSTER_SIZE))
+            elements += MarkerElement.Cluster(
+                cluster,
+                square(projection.point(cluster.cluster.coordinate), ScooterMarkerScene.CLUSTER_SIZE),
+                scene.parent.kinds,
+            )
         }
         val destination = scene.destination
         val pin = scene.destinationFrame(projection)

@@ -28,6 +28,7 @@ import com.plhery.scootradar.core.model.ScooterParking
 import com.plhery.scootradar.core.model.ScooterPillRequest
 import com.plhery.scootradar.core.model.ScooterPillSide
 import com.plhery.scootradar.core.model.ScooterSpreadDot
+import com.plhery.scootradar.core.model.ScooterVehicleKinds
 import com.plhery.scootradar.core.model.ScreenPoint
 import com.plhery.scootradar.core.model.ScreenRect
 import com.plhery.scootradar.core.model.briefName
@@ -110,7 +111,7 @@ class ScooterMark(scooter: Scooter) {
 
     /** The picture of the dot as it is drawn now. */
     val art: ScooterMarkerArt.Key
-        get() = ScooterMarkerArt.Key(scooter.providerInfo, look.diameter, look.state, look.showsInitials, usesDarkArt)
+        get() = ScooterMarkerArt.Key(scooter.providerInfo, look.diameter, look.state, look.showsInitials, usesDarkArt, scooter.isBike)
 
     /** The name as it is shown now: none while covered. */
     val shownPill: ScooterMarkerArt.PillContent? get() = if (pillIsCovered) null else pill
@@ -294,6 +295,8 @@ data class MarkerParent(
     /** The map shows the cities' totals (the response's overview): they are drawn over the rider. */
     val isOverview: Boolean = false,
     val language: ScooterLanguage = ScooterLanguage.En,
+    /** The kinds of vehicle the map shows, which the groups are read as counting. */
+    val kinds: ScooterVehicleKinds = ScooterVehicleKinds.Scooters,
     /** The rider's place, while the rider is shown: names keep off it. */
     val userLocation: GeoPoint? = null,
     /** The search bar of the dock's layout, whose touches are not the map's. */

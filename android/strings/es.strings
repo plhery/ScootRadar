@@ -24,6 +24,12 @@
 "center this scooter on the map" = "centrar el mapa en este patinete";
 "change the ride duration" = "cambiar la duración del trayecto";
 "search for another place" = "buscar otro lugar";
+/* Bikes beside scooters, in beta (docs/bikes-beta.md): the same hints for a bike, and for a group with Bikes
+   or Both chosen in the filters. */
+"show bike details" = "mostrar los detalles de la bici";
+"zoom in to show individual bikes" = "acercar el mapa y mostrar cada bici";
+"zoom in to show individual vehicles" = "acercar el mapa y mostrar cada vehículo";
+"center this bike on the map" = "centrar el mapa en esta bici";
 /* The compass MapKit adds to the map, which VoiceOver reads by MapKit's own word (map.md MAP-225). */
 "Compass" = "Brújula";
 /* The rider's dot on the map, read by TalkBack by MapKit's own words for VoiceOver's element (map.md MAP-224). */

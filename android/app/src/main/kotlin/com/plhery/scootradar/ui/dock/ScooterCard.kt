@@ -85,6 +85,7 @@ import com.plhery.scootradar.ui.LocalAnalytics
 import com.plhery.scootradar.ui.rememberControllerChanges
 import com.plhery.scootradar.ui.sheet.IosMenu
 import com.plhery.scootradar.ui.theme.AppearingContent
+import com.plhery.scootradar.ui.theme.CapsuleShape
 import com.plhery.scootradar.ui.theme.ChangingContent
 import com.plhery.scootradar.ui.theme.LocalReduceMotion
 import com.plhery.scootradar.ui.theme.ScootType
@@ -170,7 +171,7 @@ internal fun ScooterCard(controller: ScooterMapController, scooter: Scooter) {
 private fun CardHeader(controller: ScooterMapController, scooter: Scooter, content: ScooterCardContent) {
     val colors = scootColors
     val isLocating = controller.isLocating.collectAsState().value
-    val hint = localized("center this scooter on the map")
+    val hint = if (scooter.isBike) localized("center this bike on the map") else localized("center this scooter on the map")
     val focus = { controller.focusOnScooter(scooter) }
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(11.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -181,14 +182,18 @@ private fun CardHeader(controller: ScooterMapController, scooter: Scooter, conte
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     ProviderTile(scooter, Modifier.clearAndSetSemantics {})
-                    TitleBlock(scooter.providerName, Modifier.weight(1f, fill = false)) {
+                    TitleBlock(scooter.providerName, Modifier.weight(1f, fill = false), kind = scooter.kindTitle) {
                         content.facts?.let { FactsLine(it) }
                     }
                 }
             } else {
                 ProviderTile(scooter, Modifier.plainButton(label = scooter.providerName, hint = hint, onClick = focus))
                 if (isLocating) {
-                    TitleBlock(scooter.providerName, Modifier.weight(1f, fill = false).semantics(mergeDescendants = true) {}) {
+                    TitleBlock(
+                        scooter.providerName,
+                        Modifier.weight(1f, fill = false).semantics(mergeDescendants = true) {},
+                        kind = scooter.kindTitle,
+                    ) {
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                             Spinner(SpinnerSize.Mini)
                             Text(localized("Finding your location…"), style = designFont(12.5f), color = colors.dockQuiet)
@@ -196,7 +201,11 @@ private fun CardHeader(controller: ScooterMapController, scooter: Scooter, conte
                     }
                 } else {
                     // Locates without moving the map, so this card stays open.
-                    TitleBlock(scooter.providerName, Modifier.weight(1f, fill = false).plainButton(onClick = controller::locateForWalkingTime)) {
+                    TitleBlock(
+                        scooter.providerName,
+                        Modifier.weight(1f, fill = false).plainButton(onClick = controller::locateForWalkingTime),
+                        kind = scooter.kindTitle,
+                    ) {
                         Text(localized("Turn on location to see walking time"), style = designFont(12.5f), color = colors.actionText)
                     }
                 }
@@ -204,7 +213,10 @@ private fun CardHeader(controller: ScooterMapController, scooter: Scooter, conte
         }
         // Spacer(minLength: 4), with the stack's 11 on each side of it.
         Spacer(Modifier.width(26.dp))
-        DockCloseButton(localized("Close scooter details"), onClick = { controller.selectScooter(null) })
+        DockCloseButton(
+            if (scooter.isBike) localized("Close bike details") else localized("Close scooter details"),
+            onClick = { controller.selectScooter(null) },
+        )
     }
 }
 
@@ -275,14 +287,46 @@ private fun ProviderTile(scooter: Scooter, modifier: Modifier = Modifier) {
 
 /** The provider's name, large, with a line under it, at least as tall as the tile. */
 @Composable
-private fun TitleBlock(name: String, modifier: Modifier = Modifier, subtitle: @Composable () -> Unit) {
+private fun TitleBlock(
+    name: String,
+    modifier: Modifier = Modifier,
+    /** A bike's kind beside the name, "E-bike" or "Bike"; null for a scooter, whose name stands alone. */
+    kind: String? = null,
+    subtitle: @Composable () -> Unit,
+) {
     Column(
         modifier.heightIn(min = 40.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
     ) {
-        Text(name, style = designFont(19f, FontWeight.ExtraBold, tracking = -0.38f), color = scootColors.dockText)
+        val title = @Composable { titleModifier: Modifier ->
+            Text(name, style = designFont(19f, FontWeight.ExtraBold, tracking = -0.38f), color = scootColors.dockText, modifier = titleModifier)
+        }
+        if (kind == null) {
+            title(Modifier)
+        } else {
+            Row(horizontalArrangement = Arrangement.spacedBy(7.dp), verticalAlignment = Alignment.CenterVertically) {
+                title(Modifier.weight(1f, fill = false))
+                KindTag(kind)
+            }
+        }
         subtitle()
     }
+}
+
+/** "E-bike" or "Bike" beside a bike's name: small and quiet, in a capsule of the chips' fill. */
+@Composable
+private fun KindTag(kind: String) {
+    val colors = scootColors
+    Text(
+        kind,
+        style = designFont(11.5f, FontWeight.Bold),
+        color = colors.dockSecondary,
+        maxLines = 1,
+        softWrap = false,
+        modifier = Modifier
+            .background(colors.dockRaised, CapsuleShape)
+            .padding(horizontal = 7.dp, vertical = 2.dp),
+    )
 }
 
 /** Up to three figures in equal cells; with very large text, one a row. The price's cell changes the ride's length. */

@@ -54,6 +54,7 @@ import com.plhery.scootradar.core.map.allProviderCount
 import com.plhery.scootradar.core.map.allProvidersSelected
 import com.plhery.scootradar.core.model.ScooterFadedCount
 import com.plhery.scootradar.core.model.ScooterProviderEntry
+import com.plhery.scootradar.core.model.ScooterVehicleKinds
 import com.plhery.scootradar.core.model.localized
 import com.plhery.scootradar.ui.theme.FocusRing
 import com.plhery.scootradar.ui.theme.LocalReduceMotion
@@ -80,6 +81,7 @@ internal fun ProviderList(controller: ScooterMapController, chips: List<ScooterP
     // "All providers" and the hints read these through the controller.
     controller.enabledProviders.collectAsState().value
     controller.visibleProviderCounts.collectAsState().value
+    val kinds = controller.vehicleKinds.collectAsState().value
     // The counts roll only in the animation of a new order, as `.numericText()` inside `.animation(value: order)`.
     val order = chips.map { it.provider }
     val lastOrder = remember { arrayOf(order) }
@@ -101,6 +103,7 @@ internal fun ProviderList(controller: ScooterMapController, chips: List<ScooterP
             isShown = controller.allProvidersSelected,
             onClick = controller::showAllProviders,
             countRolls = rolls,
+            kinds = kinds,
         )
         chips.forEach { entry ->
             key(entry.provider.id) {
@@ -115,6 +118,7 @@ internal fun ProviderList(controller: ScooterMapController, chips: List<ScooterP
                     hint = quickProviderHint(controller, entry.provider),
                     onClick = { controller.toggleQuickProvider(entry.provider) },
                     countRolls = rolls,
+                    kinds = kinds,
                     modifier = Modifier.slidesToItsPlace(motion?.animation()),
                 )
             }
@@ -144,12 +148,14 @@ internal fun ProviderListRow(
     faded: ScooterFadedCount? = null,
     hint: String? = null,
     countRolls: Boolean = false,
+    /** The kinds of vehicle counted, which TalkBack names: scooters, bikes, or vehicles for both. */
+    kinds: ScooterVehicleKinds = ScooterVehicleKinds.Scooters,
 ) {
     val colors = scootColors
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val hovered by interaction.collectIsHoveredAsState()
-    val label = chipAccessibilityLabel(accessibilityTitle, count, isDown, faded)
+    val label = chipAccessibilityLabel(accessibilityTitle, count, isDown, faded, kinds)
     val shown = if (isShown) localized("Shown") else localized("Hidden")
     // @ScaledMetric(relativeTo: .subheadline), whose text is 15 points.
     val checkSize = scaledMetric(20f, 15f)
