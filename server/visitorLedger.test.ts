@@ -96,7 +96,7 @@ describe('visitor ledger', () => {
     expect(ledger.record('192.0.2.1', view(), 16, at(past + 1), 'verified', 'browser')).toBe(true);
     expect(ledger.record('192.0.2.2', view(), 16, at(past + 1), 'map', 'browser')).toBe(true);
     const counts = ledger.counts(at(past + 1));
-    expect(Object.fromEntries(counts.held)).toEqual({ allowance: 2, busy: 0, unbroken: 0, daily: 0, hourly: 0 });
+    expect(Object.fromEntries(counts.held)).toEqual({ allowance: 2, busy: 0, unbroken: 0, daily: 0, hourly: 0, referrer: 0 });
     expect(counts.pastAllowance).toBe(5);
     expect(ledger.record('192.0.2.1', view(), 16, day + VISITOR_DAY_MS, 'map', 'browser')).toBe(true);
   });
@@ -125,7 +125,7 @@ describe('visitor ledger', () => {
     // The city totals' requests count in the run too, though they collect nothing either way.
     for (let i = 0; i < UNBROKEN_QUARTER_HOURS; i++) quarter('192.0.2.3', i, UNBROKEN_QUARTER_REQUESTS, 8);
     expect(quarter('192.0.2.3', UNBROKEN_QUARTER_HOURS).at(-1)).toBe(false);
-    expect(Object.fromEntries(ledger.counts(at(2 * UNBROKEN_QUARTER_HOURS + 1, 14 * 60)).held)).toEqual({ allowance: 0, busy: 2, unbroken: 2, daily: 0, hourly: 0 });
+    expect(Object.fromEntries(ledger.counts(at(2 * UNBROKEN_QUARTER_HOURS + 1, 14 * 60)).held)).toEqual({ allowance: 0, busy: 2, unbroken: 2, daily: 0, hourly: 0, referrer: 0 });
     expect(ledger.record('192.0.2.1', view(), 16, day + VISITOR_DAY_MS, 'verified', 'browser')).toBe(true);
     // Without holdSustained, the same run is only counted.
     const counted = createVisitorLedger();
@@ -167,7 +167,7 @@ describe('visitor ledger', () => {
         expect(ledger.record('192.0.2.4', view(), 16, day + i * VISITOR_WINDOW_MS + r * 1000, 'map', 'app')).toBe(true);
       }
     }
-    expect(Object.fromEntries(ledger.counts(day + VISITOR_DAY_MS - 1).held)).toEqual({ allowance: 0, busy: 0, unbroken: 0, daily: 0, hourly: 0 });
+    expect(Object.fromEntries(ledger.counts(day + VISITOR_DAY_MS - 1).held)).toEqual({ allowance: 0, busy: 0, unbroken: 0, daily: 0, hourly: 0, referrer: 0 });
   });
 
   it('holds none of the guests of a hotel each looking at the map a few minutes, in nine quarter hours in a row, nor one after a long gap', () => {
@@ -185,7 +185,7 @@ describe('visitor ledger', () => {
       }
       // And a guest nine hours later.
       expect(ledger.record('192.0.2.5', view(), 16, day + (UNBROKEN_QUARTER_HOURS + 36) * VISITOR_WINDOW_MS, 'verified', 'browser')).toBe(true);
-      expect(Object.fromEntries(ledger.counts(day + VISITOR_DAY_MS - 1).held)).toEqual({ allowance: 0, busy: 0, unbroken: 0, daily: 0, hourly: 0 });
+      expect(Object.fromEntries(ledger.counts(day + VISITOR_DAY_MS - 1).held)).toEqual({ allowance: 0, busy: 0, unbroken: 0, daily: 0, hourly: 0, referrer: 0 });
     }
   });
 
@@ -207,7 +207,7 @@ describe('visitor ledger', () => {
     // Another network is not held; the city totals, which collect nothing, are answered as before.
     expect(ledger.record('192.0.2.2', view(), 16, later, 'map', 'browser')).toBe(true);
     expect(ledger.record('192.0.2.1', view(), 8, later, 'map', 'browser')).toBe(true);
-    expect(Object.fromEntries(ledger.counts(later).held)).toEqual({ allowance: 0, busy: 0, unbroken: 0, daily: 3, hourly: 0 });
+    expect(Object.fromEntries(ledger.counts(later).held)).toEqual({ allowance: 0, busy: 0, unbroken: 0, daily: 3, hourly: 0, referrer: 0 });
     // The next UTC day starts afresh.
     expect(ledger.record('192.0.2.1', view(), 16, day + VISITOR_DAY_MS, 'map', 'browser')).toBe(true);
     // Without the secret, nothing is counted nor held.
@@ -284,7 +284,7 @@ describe('visitor ledger', () => {
     expect(counting.counts(day + 40).passRequired).toBe(0);
   });
 
-  it('counts the requests by agent and kind of referrer, holding no one by it', () => {
+  it('counts the requests by agent and kind of referrer, holding no one by it without holdWithoutReferrer', () => {
     const ledger = createVisitorLedger({ enforceAllowance: ['browser'] });
     expect(ledger.record('192.0.2.1', view(), 16, start, 'map', 'browser', 'own')).toBe(true);
     expect(ledger.record('192.0.2.2', view(), 16, start, 'map', 'browser', 'none')).toBe(true);
@@ -295,6 +295,27 @@ describe('visitor ledger', () => {
     ledger.record('192.0.2.4', view(), 16, start, 'map', 'browser', null);
     const counts = Object.fromEntries(ledger.counts(start).byReferrer.map(([agent, referrer, count]) => [`${agent} ${referrer}`, count]));
     expect(counts).toEqual({ 'browser own': 1, 'browser other': 1, 'browser none': 1, 'app own': 0, 'app other': 0, 'app none': 1 });
+  });
+
+  it('with holdWithoutReferrer, holds a browser without a pass and without our referrer, not one with it, a pass or an app', () => {
+    const ledger = createVisitorLedger({ holdWithoutReferrer: true });
+    // A script's request with no referrer, or another site's, collects nothing.
+    expect(ledger.record('192.0.2.1', view(), 16, start, 'map', 'browser', 'none')).toBe(false);
+    expect(ledger.record('192.0.2.2', view(), 16, start, 'map', 'browser', 'other')).toBe(false);
+    // The web map's, from its own page; a rider's whose referrer something strips, once Turnstile gave it a pass.
+    expect(ledger.record('192.0.2.3', view(), 16, start, 'map', 'browser', 'own')).toBe(true);
+    expect(ledger.record('192.0.2.4', view(), 16, start, 'verified', 'browser', 'none')).toBe(true);
+    // The apps send none.
+    expect(ledger.record('192.0.2.5', view(), 16, start, 'map', 'app', 'none')).toBe(true);
+    // A Worker that names neither the agent nor the referrer holds no one by them.
+    expect(ledger.record('192.0.2.6', view(), 16, start, 'map', null, null)).toBe(true);
+    expect(ledger.record('192.0.2.7', view(), 16, start, 'map', 'browser', null)).toBe(true);
+    // The city totals collect nothing either way, and are answered as before.
+    expect(ledger.record('192.0.2.1', view(), 10, start, 'map', 'browser', 'none')).toBe(true);
+    const counts = ledger.counts(start);
+    expect(Object.fromEntries(counts.held)).toMatchObject({ referrer: 2, allowance: 0 });
+    // Every request is still counted by its referrer.
+    expect(counts.byReferrer.find(([agent, referrer]) => agent === 'browser' && referrer === 'none')?.[2]).toBe(3);
   });
 
   it('puts a box across the 180° line in the area of its middle', () => {

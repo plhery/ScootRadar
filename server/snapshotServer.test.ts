@@ -592,6 +592,35 @@ describe('collection on demand', () => {
     }
   });
 
+  it('holds a browser without a pass whose request carries no referrer of ours, as the Worker names it, and not the map, a pass or an app', async () => {
+    const now = Date.now();
+    vi.useFakeTimers({ now, toFake: ['Date'] });
+    try {
+      const feeds = [feed('france:dott_fr_lyon', lyon, now - minutes(5))];
+      const demanded: string[] = [];
+      const visitors = createVisitorLedger({ holdWithoutReferrer: true });
+      const metrics = createSnapshotMetrics('local', { visitors: at => visitors.counts(at) });
+      const refresher = { demand: (ids: string[]) => { demanded.push(...ids); return []; }, refreshing: () => false, wait: async () => true };
+      const { port } = await start({ version: 1, updatedAt: now, feeds, overview: buildCityOverview(feeds, now) }, { metrics, visitors, refresher });
+      const ask = async (client: string, agent: string, referrer: string) => (await fetch(lyonUrl(port), { headers: { ...headers,
+        'X-Scooter-Client': client, 'X-Scooter-Agent': agent, 'X-Scooter-Referrer': referrer } })).status;
+      // Answered from what the cache holds, collecting nothing.
+      expect(await ask('map', 'browser', 'none')).toBe(200);
+      expect(await ask('map', 'browser', 'other')).toBe(200);
+      expect(demanded).toEqual([]);
+      for (const [client, agent, referrer] of [['map', 'browser', 'own'], ['verified', 'browser', 'none'], ['map', 'app', 'none']]) {
+        demanded.length = 0;
+        expect(await ask(client, agent, referrer)).toBe(200);
+        expect(demanded).toEqual(['france:dott_fr_lyon']);
+      }
+      const rendered = metrics.render(undefined, now);
+      expect(rendered).toContain('scootradar_held_requests_total{reason="referrer"} 2');
+      expect(rendered).toContain('scootradar_scooter_requests_by_referrer_total{agent="browser",referrer="none"} 2');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('asks a browser the Worker says Turnstile could check for its pass past its first requests of the day, and no one else', async () => {
     const day = 24 * 60 * 60_000;
     const now = Math.floor(Date.now() / day) * day + 9 * 15 * 60_000;

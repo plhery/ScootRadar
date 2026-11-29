@@ -55,9 +55,9 @@ export const parseScooterAgent = (value: string | string[] | null | undefined): 
  * What kind of referrer a request for scooters carries, which the Worker tells the cache in SCOOTER_REFERRER_HEADER,
  * never the referrer itself: own for a page of ours (https://scootradar.com/…, whose map's requests carry it under
  * its Referrer-Policy, strict-origin-when-cross-origin), other for any other, none for none, as the apps send. The
- * cache counts them by agent, for a week of figures before deciding whether a browser without our referrer is
- * answered from what the cache holds (docs/OBSERVABILITY.md, "Scraping"). It holds no one by it: any client can send
- * our referrer.
+ * cache counts them by agent and, since 29 November 2026, answers a browser without a pass whose request carries
+ * other than own from what it holds (server/visitorLedger.ts, `holdWithoutReferrer`; docs/OBSERVABILITY.md,
+ * "Scraping"). That catches only a lazy script: any client can send our referrer.
  */
 export type ScooterReferrer = 'own' | 'other' | 'none';
 

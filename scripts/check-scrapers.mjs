@@ -72,6 +72,11 @@ const PASS_FAILURE_SHARE = 0.1;
 // on the cache (server/visitorLedger.ts). From 12 to 18 November 2026 no rider or app came near either; a network
 // held is a script, or many riders behind one address (a carrier's NAT, a school, a hotel) getting old scooters.
 const NETWORK_HOLDS = 1;
+// Requests of browsers without our referrer (other or none), which the cache answers from what it holds when they have
+// no map pass, since 29 November 2026 (holdWithoutReferrer in server/visitorLedger.ts). From 21 to 27 November there
+// were 1 to 3 a day, but for a script's 68 and 80 on the 24th and 25th: more is a script, or riders whose referrer a
+// privacy extension, a proxy or a new browser strips, who get old scooters if Turnstile has not given them a pass.
+const UNREFERRED_BROWSER_REQUESTS = 50;
 // The account is on the Workers Free plan (DEPLOY.md): 100,000 requests a UTC day for all its Workers together, past
 // which each answers error 1027 until midnight UTC, and 10 ms of CPU a request, past which Cloudflare may stop one
 // (exceededResources: the visitor gets error 1102). It lets the site's longer page renders run, but stopped 210 in
@@ -96,7 +101,7 @@ const instant = (query, at = dayEnd) => prometheus(`/api/v1/query?${new URLSearc
 const value = (query, at) => Math.round(Number(instant(query, at)[0]?.value[1] ?? 0));
 // In the buckets' order (server/visitorLedger.ts), which Prometheus does not keep.
 const ORDER = ['1-15', '16-60', '61-300', '301+', '1', '2-3', '4-7', '4-8', '8-15', '9-15', '16-31', '32-63', '32+', '64+',
-  'verified', 'map', 'app', 'other', 'allowance', 'busy', 'unbroken', 'daily', 'hourly'];
+  'verified', 'map', 'app', 'other', 'allowance', 'busy', 'unbroken', 'daily', 'hourly', 'referrer'];
 const byLabel = (query, label, at) => Object.fromEntries(instant(query, at)
   .map(series => [series.metric[label], Math.round(Number(series.value[1]))])
   .sort(([a], [b]) => ORDER.indexOf(a) - ORDER.indexOf(b)));
@@ -135,7 +140,7 @@ function cache() {
     pastAllowance: value(`sum(increase(scootradar_past_allowance_requests_total{${CACHE}}[${DAY}]))`),
     held: byLabel(`sum by (reason) (increase(scootradar_held_requests_total{${CACHE}}[${DAY}]))`, 'reason'),
     passRequired: value(`sum(increase(scootradar_pass_required_total{${CACHE}}[${DAY}]))`),
-    // Counted since 19 November 2026, for a week before deciding whether a browser without our referrer is held.
+    // Counted since 19 November 2026; a browser's without our referrer and without a pass held since 29 November.
     byReferrer: byLabels(`sum by (agent, referrer) (increase(scootradar_scooter_requests_by_referrer_total{${CACHE}}[${DAY}]))`,
       'agent', 'referrer', ['browser', 'app', 'own', 'other', 'none']),
   };
@@ -345,6 +350,10 @@ if (passesFailed >= PASS_FAILURES && passesFailed >= passesAsked * PASS_FAILURE_
 const networkHolds = (metrics?.held.daily ?? 0) + (metrics?.held.hourly ?? 0);
 if (networkHolds >= NETWORK_HOLDS) {
   suspicions.push(`${networkHolds} requests were held past their network's 1,500 a day (${metrics.held.daily ?? 0}) or 300 an hour (${metrics.held.hourly ?? 0}): a script, or riders behind one address; find the network in Cloudflare's busiest`);
+}
+const unreferred = (metrics?.byReferrer.browser?.other ?? 0) + (metrics?.byReferrer.browser?.none ?? 0);
+if (unreferred >= UNREFERRED_BROWSER_REQUESTS) {
+  suspicions.push(`${unreferred} requests of browsers carried another referrer than ours (${metrics.byReferrer.browser.other ?? 0}) or none (${metrics.byReferrer.browser.none ?? 0}), ${metrics.held.referrer ?? 0} of them held without a map pass: a script, or riders whose referrer something strips (holdWithoutReferrer: false in server/scooter-cache.ts turns the hold off)`);
 }
 const allDay = metrics?.unverifiedDays['32+'] ?? 0;
 if (allDay) suspicions.push(`${allDay} visitor(s) without a map pass kept feeds collected in 32 quarter hours or more of the day`);

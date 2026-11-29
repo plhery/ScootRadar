@@ -216,19 +216,22 @@ those not from sharedmobility.ch (see [Empty feeds](#empty-feeds)):
   the requests without a pass past their visitor's 8 quarter hours of the day, browsers'
   and apps', and `scootradar_visitor_max_quarter_hours` (gauge): the most quarter hours
   one visitor without a pass has kept feeds collected today. Since 18 November 2026.
-- `scootradar_held_requests_total{reason="allowance|busy|unbroken|daily|hourly"}`: the
+- `scootradar_held_requests_total{reason="allowance|busy|unbroken|daily|hourly|referrer"}`: the
   requests answered from what the cache holds until the day ends: a browser without a
   pass past its 8 quarter hours, a visitor that asks all day, or a network past its
-  1,500 requests of the day (`daily`); and until the hour ends, a network past its 300
-  of the hour (`hourly`). `daily` and `hourly` stay 0 while `VISITOR_COUNT_SECRET` is
-  unset (see [Scraping](#scraping)). Since 19 November 2026.
+  1,500 requests of the day (`daily`); until the hour ends, a network past its 300
+  of the hour (`hourly`); and any request of a browser without a pass that carries
+  another referrer than our own, or none (`referrer`, since 29 November 2026). `daily`
+  and `hourly` stay 0 while `VISITOR_COUNT_SECRET` is unset (see [Scraping](#scraping)).
+  Since 19 November 2026.
 - `scootradar_pass_required_total`: the requests of browsers without a map pass, where
   Turnstile could give them one, past their network's 20 answers of the UTC day,
   answered 428 with no scooters (see [Scraping](#scraping)). Since 20 November 2026.
 - `scootradar_scooter_requests_by_referrer_total{agent="browser|app", referrer="own|other|none"}`:
   the requests for scooters by the agent the Worker named and the kind of referrer they
   carried: `own` a page of `https://scootradar.com`, `other` any other, `none` none.
-  Counted, not enforced (see [Scraping](#scraping)). Since 19 November 2026.
+  Every request is counted, held or not; since 29 November 2026 a browser's without a
+  pass and without `own` is held (see [Scraping](#scraping)). Since 19 November 2026.
 - `scootradar_pricing_plan_refreshes_total{outcome="listed|unlisted"}`: a feed's
   pricing plans fetched again because a scooter named a plan they did not list, as
   Lime's do when its rate changes; `unlisted` if one is still missing afterwards or the
@@ -779,17 +782,24 @@ page of `https://scootradar.com` (the map's same-origin requests carry the page 
 under the site's `Referrer-Policy: strict-origin-when-cross-origin`), `other` for any
 other, `none` for none, as the apps send (`scooterReferrer` in
 `src/lib/scooterClient.ts`). The cache believes it only with its token and counts
-`scootradar_scooter_requests_by_referrer_total` by agent. Nothing is enforced: after a
-week, the share of real browsers with `none` (privacy extensions, a proxy that strips
-it) says whether a browser without an `own` referrer could be answered from what the
-cache holds, a rule that only catches lazy scripts, as a referrer is as easy to fake
-as a user agent. The user decides.
+`scootradar_scooter_requests_by_referrer_total` by agent. From 21 to 27 November 2026
+browsers' requests carried `own` 1,421 to 2,162 times a day and `none` 1 to 3 times,
+but for a script's 68 and 80 on the 24th and 25th; `other` never came; the apps sent
+`none` only. So since 29 November 2026 (the user's go, Desk [431]) a browser's request
+without a map pass that carries `other` or `none` is answered from what the cache
+holds, counted as a `referrer` held request (`holdWithoutReferrer` in
+`server/visitorLedger.ts`). The apps are not held by it, nor is a browser with a pass:
+a rider whose referrer a privacy extension or a proxy strips holds one once Turnstile
+has passed. A preview's map, on another host, carries `other` and is held. The rule
+only catches lazy scripts, as a referrer is as easy to fake as a user agent. The daily
+check below flags a day with 50 or more browser requests without `own`.
 
 If riders fail Turnstile, the daily check below reports it: browsers' asks for a pass
 refused (403, `map_pass_refused`) or not checked (503, `map_pass_unverified`), and the
 428s past the 20. Such a rider now gets no scooters past them. `requirePass: false` in
 `server/scooter-cache.ts` turns that off, `enforceAllowance: []` the hold past 8 quarter
-hours, and `holdSustained: false` the other.
+hours, `holdSustained: false` the hold of a visitor that asks all day, and
+`holdWithoutReferrer: false` the hold of a browser without our referrer.
 
 The apps get the same pass by proving they are ours (`src/lib/appPass.ts`), when an
 answer says they have none, at most once every 10 minutes, out of sight: they ask
@@ -880,9 +890,12 @@ on a suspicion, 2 when a source could not be read:
   networks;
 - from the cache, any request from an `other` client (the Worker refuses them since 20
   November 2026: one there means `MAP_PASS_SECRET` is unset), a visitor without a map
-  pass that kept feeds collected 32 quarter hours or more (8 hours), or any request
+  pass that kept feeds collected 32 quarter hours or more (8 hours), any request
   held past its network's 1,500 a day or 300 an hour (`daily`, `hourly`): a script, or
-  riders behind one address, to be found among Cloudflare's busiest. The report also
+  riders behind one address, to be found among Cloudflare's busiest, or 50 or more
+  requests of browsers without our referrer (`other` or `none`; 1 to 3 a day in the
+  week before they were held): a script, or riders whose referrer something strips,
+  held if they have no pass. The report also
   gives the requests by client, the visitors of the day by quarter hours, with a pass
   and without, the requests past the allowance, those held by reason, and the requests
   by agent and kind of referrer;

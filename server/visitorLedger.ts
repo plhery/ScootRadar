@@ -81,10 +81,11 @@ export const VISITOR_HOUR_MS = 60 * 60_000;
 const MAX_NETWORKS = 50_000;
 /**
  * Why a request was answered from what the cache holds: its visitor's allowance, its busy quarter hours, its unbroken
- * run, its network's requests of the day or of the hour.
+ * run, its network's requests of the day or of the hour, or a browser's without a pass that does not carry our own
+ * referrer (`holdWithoutReferrer`).
  */
-export type HeldReason = 'allowance' | 'busy' | 'unbroken' | 'daily' | 'hourly';
-export const HELD_REASONS: readonly HeldReason[] = ['allowance', 'busy', 'unbroken', 'daily', 'hourly'];
+export type HeldReason = 'allowance' | 'busy' | 'unbroken' | 'daily' | 'hourly' | 'referrer';
+export const HELD_REASONS: readonly HeldReason[] = ['allowance', 'busy', 'unbroken', 'daily', 'hourly', 'referrer'];
 const MAX_DAY_VISITORS = 50_000;
 
 // The visitors of a quarter hour by their requests for scooters: a map left open asks every minute (15),
@@ -183,9 +184,16 @@ interface VisitorDay {
  * NETWORK_REQUESTS_PER_DAY or NETWORK_REQUESTS_PER_HOUR collect nothing more until it ends; without it, neither.
  * `requirePass`: a browser without a pass past PASS_GRACE_REQUESTS of the day is answered only once it holds one
  * (passRequired).
+ * `holdWithoutReferrer`: a browser's request without a pass that the Worker says carries another referrer than a
+ * page of ours, or none, collects nothing. The web map's requests are same-origin and carry its page; the apps send
+ * none, and are not held by it. From 21 to 27 November 2026 browsers' requests carried our referrer 1,421 to 2,162
+ * times a day, none 1 to 3 times, except a script's 68 and 80 on the 24th and 25th, and another never. It catches only
+ * a lazy script, as any client can send our referrer; a rider whose referrer a privacy extension or a proxy strips
+ * holds a pass once Turnstile has passed, and is not held. A preview's map, on another host, is.
  */
-export function createVisitorLedger({ enforceAllowance = [], holdSustained = false, countSecret, requirePass = false }:
-  { enforceAllowance?: readonly ScooterAgent[]; holdSustained?: boolean; countSecret?: string; requirePass?: boolean } = {}) {
+export function createVisitorLedger({ enforceAllowance = [], holdSustained = false, countSecret, requirePass = false,
+  holdWithoutReferrer = false }: { enforceAllowance?: readonly ScooterAgent[]; holdSustained?: boolean; countSecret?: string;
+  requirePass?: boolean; holdWithoutReferrer?: boolean } = {}) {
   const salt = randomBytes(16);
   const idOf = (client: string) => createHash('sha256').update(salt).update(client).digest('base64url');
   let passRequired = 0;
@@ -311,7 +319,8 @@ export function createVisitorLedger({ enforceAllowance = [], holdSustained = fal
      * hours today, and with `countSecret` once its network has made NETWORK_REQUESTS_PER_DAY requests today or
      * NETWORK_REQUESTS_PER_HOUR this hour, which every request counts towards. The city totals collect nothing and
      * count no area nor quarter hour. Past MAX_VISITORS in a quarter hour, a new visitor is neither counted nor held
-     * back. `referrer`, the kind the Worker named, is counted by agent, and holds no one.
+     * back. `referrer`, the kind the Worker named, is counted by agent and, with `holdWithoutReferrer`, holds a browser
+     * without a pass whose request carries other than `own`; none named, from a Worker that predates it, holds no one.
      */
     record(client: string, bounds: MapBounds, zoom: number | null, now = Date.now(), asker: ScooterClient = 'map',
       agent: ScooterAgent | null = null, referrer: ScooterReferrer | null = null): boolean {
@@ -336,6 +345,9 @@ export function createVisitorLedger({ enforceAllowance = [], holdSustained = fal
       if (asker === 'other') return false;
       if (script) return hold(script);
       if (pastLimit) return hold(pastLimit);
+      if (holdWithoutReferrer && agent === 'browser' && asker !== 'verified' && referrer && referrer !== 'own') {
+        return hold('referrer');
+      }
       if (!visitor.watched.has(area)) {
         if (visitor.watched.size >= AREAS_WATCHED_PER_WINDOW) { unwatched++; return false; }
         visitor.watched.add(area);

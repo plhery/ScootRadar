@@ -121,7 +121,7 @@ const result = query.includes('by (client)') ? series('client', { verified: 900,
   : query.includes('client="unverified"') ? series('quarter_hours', { '32+': 1, 1: 80, '4-8': 12 })
   : query.includes('past_allowance') ? [{ metric: {}, value: [at, '640'] }]
   : query.includes('pass_required') ? [{ metric: {}, value: [at, '260'] }]
-  : query.includes('by (reason)') ? series('reason', { allowance: 120, unbroken: 30, daily: 400, hourly: 0 })
+  : query.includes('by (reason)') ? series('reason', { allowance: 120, unbroken: 30, daily: 400, hourly: 0, referrer: 15 })
   : query.includes('by (agent, referrer)') ? [['app', 'none', 300], ['browser', 'none', 20], ['browser', 'own', 4900], ['browser', 'other', 450]]
     .map(([agent, referrer, value]) => ({ metric: { agent, referrer }, value: [at, String(value)] })) : [];
 process.stdout.write(JSON.stringify({ status: 'success', data: { resultType: 'vector', result } }));
@@ -188,7 +188,7 @@ globalThis.fetch = async (url, init) => {
     expect(report.traffic.sustained.map(({ network, quarterHours, busyQuarterHours }) => [network, quarterHours, busyQuarterHours]))
       .toEqual([['198.51.100.7', 34, 34], ['2001:db8:1:2::', 26, 0], ['198.51.100.8', 3, 3]]);
     expect(report.metrics).toMatchObject({ byClient: { verified: 900, map: 4000, app: 300, other: 450 },
-      unverifiedDays: { 1: 80, '4-8': 12, '32+': 1 }, pastAllowance: 640, held: { allowance: 120, unbroken: 30, daily: 400, hourly: 0 },
+      unverifiedDays: { 1: 80, '4-8': 12, '32+': 1 }, pastAllowance: 640, held: { allowance: 120, unbroken: 30, daily: 400, hourly: 0, referrer: 15 },
       byReferrer: { browser: { own: 4900, other: 450, none: 20 }, app: { none: 300 } } });
     expect(Object.keys(report.metrics.byReferrer)).toEqual(['browser', 'app']);
     expect(Object.keys(report.metrics.byReferrer.browser)).toEqual(['own', 'other', 'none']);
@@ -208,6 +208,7 @@ globalThis.fetch = async (url, init) => {
       "260 requests of browsers without a map pass were answered 428 past their network's 20 of the day: a script naming a view, or riders Turnstile cannot check (networks at 428: 198.51.100.32 260)",
       "7 of 47 browsers' asks for a map pass failed (403 refused: 6, 503 not checked: 1): riders may be failing Turnstile, and get no scooters past their network's 20 requests of the day (requirePass: false in server/scooter-cache.ts turns that off)",
       "400 requests were held past their network's 1,500 a day (400) or 300 an hour (0): a script, or riders behind one address; find the network in Cloudflare's busiest",
+      '470 requests of browsers carried another referrer than ours (450) or none (20), 15 of them held without a map pass: a script, or riders whose referrer something strips (holdWithoutReferrer: false in server/scooter-cache.ts turns the hold off)',
       '1 visitor(s) without a map pass kept feeds collected in 32 quarter hours or more of the day',
     ]);
   });
