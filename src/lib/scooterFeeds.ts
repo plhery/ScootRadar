@@ -22,8 +22,8 @@ import { addBatteryRanges, batteryFullRange } from '@/lib/batteryFullRanges';
 import { skippedSources, type FeedSourceStatus, type ScooterSource } from '@/lib/scooterSources';
 import { SERVICE_CLIENT, SERVICE_CONTACT, SERVICE_USER_AGENT } from '@/lib/serviceIdentity';
 import { feedPaused } from '@/lib/seasonalPauses';
-import { isElectricScooter, type GbfsVehicleType } from '@/lib/scooterTypes';
-import type { VehicleKind } from '@/lib/vehicleKinds';
+import { gbfsVehicleKind, isElectricScooter, type GbfsVehicleType } from '@/lib/scooterTypes';
+import { wantsKind, type VehicleKind } from '@/lib/vehicleKinds';
 import { systemServesPoint } from '@/lib/townOutlines';
 import type { MapBounds, Vehicle } from '@/lib/types';
 import { legacyRentalLink, normalizeRentalUris } from '@/lib/rentalLinks';
@@ -66,6 +66,8 @@ interface RawVehicle {
   vehicle_type_id?: string;
   pricing_plan_id?: string;
   id?: string;
+  /** GBFS 2.1 and later: the station a vehicle is docked at, where its feed lists those too. */
+  station_id?: string;
   is_reserved?: AvailabilityFlag;
   is_disabled?: AvailabilityFlag;
   rental_uris?: { ios?: string; android?: string; web?: string };
@@ -528,7 +530,8 @@ function toVehicle(
   plans: PlanPrices,
   type?: VehicleType,
   scooterPlanId?: string,
-  unlisted?: Set<string>
+  unlisted?: Set<string>,
+  kind: 'scooter' | 'ebike' | 'bike' = 'scooter'
 ): Vehicle | null {
   const lat = raw.lat;
   const lng = raw.lon ?? raw.lng;
@@ -547,11 +550,16 @@ function toVehicle(
   const distance = query.origin
     ? Math.round(haversineM(query.origin[0], query.origin[1], lat, lng) * 10) / 10
     : null;
-  const planId = raw.pricing_plan_id ?? type?.default_pricing_plan_id ?? scooterPlanId;
+  const bike = kind !== 'scooter';
+  // A bike only by a plan of its own, never by the one the cache takes to be the scooters'.
+  const planId = raw.pricing_plan_id ?? type?.default_pricing_plan_id ?? (bike ? undefined : scooterPlanId);
+  const feedPricing = planId ? plans.pricing.get(planId) : undefined;
   // Where the feed prices none, as Lime's, Bird's and Spin's, the operator's listed price; and on
-  // the days the operator charges what its feed doesn't say, as Beryl in Brighton at weekends.
-  const pricing = listedPricing(systemId, lat, lng, Date.now(), planId ? plans.pricing.get(planId) : undefined);
-  if (planId && !plans.listed.has(planId)) unlisted?.add(planId);
+  // the days the operator charges what its feed doesn't say, as Beryl in Brighton at weekends. Listed
+  // prices are the scooters': a bike has its feed's or none (docs/bikes-beta.md).
+  const pricing = bike ? feedPricing : listedPricing(systemId, lat, lng, Date.now(), feedPricing);
+  // A bike's plan missing from the list does not have the list read again: the scooters' alone do, as before bikes.
+  if (planId && !bike && !plans.listed.has(planId)) unlisted?.add(planId);
 
   return {
     provider,
@@ -564,6 +572,7 @@ function toVehicle(
     rental_uris: rentalUris,
     distance_m: distance,
     ...(pricing ? { pricing } : {}),
+    ...(bike ? { vehicle_type: kind } : {}),
   };
 }
 
@@ -582,7 +591,11 @@ function filterVehicles(
   const filtered: Vehicle[] = [];
   for (const raw of vehicles) {
     if (isSet(raw.is_disabled) || isSet(raw.is_reserved)) continue;
-    if (!raw.vehicle_type_id || !isElectricScooter(types.get(raw.vehicle_type_id), provider)) continue;
+    // Scooters, and the bikes beside them (docs/bikes-beta.md), which the answers give only to a request asking for them.
+    const kind = raw.vehicle_type_id ? gbfsVehicleKind(types.get(raw.vehicle_type_id), provider) : null;
+    if (!kind) continue;
+    // A bike docked at a station is not shown yet: a station is a place of its own, with its count (phase 3).
+    if (kind !== 'scooter' && raw.station_id) continue;
 
     const lat = raw.lat;
     const lng = raw.lon ?? raw.lng;
@@ -592,7 +605,7 @@ function filterVehicles(
       !boundsContainPoint(query.bounds, lat, lng)
     ) continue;
 
-    const vehicle = toVehicle(systemId, provider, raw, query, plans, types.get(raw.vehicle_type_id), scooterPlanId, unlisted);
+    const vehicle = toVehicle(systemId, provider, raw, query, plans, types.get(raw.vehicle_type_id!), scooterPlanId, unlisted, kind);
     if (!vehicle) continue;
     filtered.push(vehicle);
   }
@@ -976,6 +989,11 @@ function hasElectricScooter(types: Map<string, VehicleType>, provider: string | 
   return [...types.values()].some(type => isElectricScooter(type, provider));
 }
 
+/** A type the map shows: a scooter, or a bike beside them (docs/bikes-beta.md), which a feed of bikes alone has. */
+function hasShownType(types: Map<string, VehicleType>, provider: string | null): boolean {
+  return [...types.values()].some(type => gbfsVehicleKind(type, provider) !== null);
+}
+
 // Entur lists only the types of the vehicles a feed holds now: under Oslo's night ban Voi's list names no
 // scooter, and that copy, kept for an hour, hid Oslo's scooters until 05:30 or later after the ban ended.
 // A list without a scooter is fetched again once it is SCOOTERLESS_TYPES_MAX_AGE_SECONDS old.
@@ -985,14 +1003,14 @@ async function fetchScooterTypes(
   url: string,
   provider: string | null,
   authenticated?: boolean
-): Promise<{ byId: Map<string, VehicleType>; hasScooter: boolean; stale: boolean }> {
+): Promise<{ byId: Map<string, VehicleType>; shows: boolean; stale: boolean }> {
   const options = { validate: validateTypes, authenticated, revalidate: METADATA_REVALIDATE_SECONDS };
   let types = await fetchJson<VehicleTypesFeed>(url, options);
   if (!hasElectricScooter(typeMap(types.data), provider)) {
     types = await fetchJson<VehicleTypesFeed>(url, { ...options, maxAgeSeconds: SCOOTERLESS_TYPES_MAX_AGE_SECONDS });
   }
   const byId = typeMap(types.data);
-  return { byId, hasScooter: hasElectricScooter(byId, provider), stale: types.stale };
+  return { byId, shows: hasShownType(byId, provider), stale: types.stale };
 }
 
 function spatialFeatures(response: SpatialResponse): SpatialFeature[] {
@@ -1098,7 +1116,7 @@ async function fetchSystemVehicles(
 
   const types = await fetchScooterTypes(typesUrl, providerKeyForSystemId(system.id), authenticated);
   const typesById = types.byId;
-  if (!types.hasScooter) {
+  if (!types.shows) {
     return { vehicles: [], stale: discovery.stale || types.stale, skipped: true };
   }
 
@@ -1254,7 +1272,7 @@ async function fetchHoppTownVehicles(
     fetchPricingPlans(pricingUrl, { source: town.id, country: 'CH' }),
   ]);
   const typesById = types.byId;
-  if (!types.hasScooter) {
+  if (!types.shows) {
     return { vehicles: [], stale: discovery.stale || types.stale, skipped: true };
   }
 
@@ -1430,7 +1448,7 @@ async function fetchRegionalSystemFeeds(
 
   const types = await fetchScooterTypes(typesUrl, system.provider);
   const typesById = types.byId;
-  if (!types.hasScooter) {
+  if (!types.shows) {
     return { vehicles: [], stale: discovery.stale || types.stale, skipped: true };
   }
 
@@ -1668,7 +1686,7 @@ export async function fetchScooters(query: FeedQuery): Promise<ScooterFetchResul
   }
 
   const filtered = [...unique.values()]
-    .filter(vehicle => passesMinimums(vehicle, query, batteryFullRange))
+    .filter(vehicle => wantsKind(query.vehicleKinds, vehicle) && passesMinimums(vehicle, query, batteryFullRange))
     .sort(compareVehicles);
   // Of the scooters collected, whatever the minimum: unlike the cache, this route collects only the
   // providers asked for.

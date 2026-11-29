@@ -109,6 +109,11 @@ describe('withListedPricing', () => {
     expect(withListedPricing(group, [scooter(52.48, -1.9)], now)[0].pricing?.minute_fee_minor_units).toBe(20);
   });
 
+  it("never gives a bike its app's listed scooter price (docs/bikes-beta.md)", () => {
+    const bikes = [{ ...scooter(51.51, -0.59), vehicle_type: 'ebike' }, scooter(51.51, -0.59)];
+    expect(withListedPricing(system('voi_gb_app_348'), bikes, now).map(vehicle => vehicle.pricing?.minute_fee_minor_units)).toEqual([undefined, 22]);
+  });
+
   it('leaves a price the scooter has, and a system with none listed', () => {
     const own = { currency: 'GBP', unlock_fee_minor_units: 0, minute_fee_minor_units: 25 };
     expect(withListedPricing(system('voi_gb_app_348'), [scooter(51.51, -0.59, own)], now)[0].pricing).toBe(own);

@@ -51,8 +51,10 @@ export function scooterResponse(
   const clusters = representation.clusters.slice(0, MAX_SCOOTER_RESULTS);
   const vehicles = representation.vehicles.slice(0, Math.max(MAX_SCOOTER_RESULTS - clusters.length, 0));
   const providers: Record<string, number> = {};
+  const bikeProviders: Record<string, number> = {};
   for (const vehicle of result.vehicles) {
     providers[vehicle.provider] = (providers[vehicle.provider] ?? 0) + 1;
+    if (vehicle.vehicle_type !== undefined) bikeProviders[vehicle.provider] = (bikeProviders[vehicle.provider] ?? 0) + 1;
   }
   let room = MAX_SCOOTER_RESULTS - clusters.length - vehicles.length;
   const seen = lastSeen.length ? represent(lastSeen) : null;
@@ -64,6 +66,7 @@ export function scooterResponse(
   const seenProviders = Object.fromEntries(Object.entries(lastSeenProviders).filter(([provider]) => held.has(provider)));
   return {
     vehicles, clusters, providers,
+    ...(Object.keys(bikeProviders).length ? { bikeProviders } : {}),
     ...(result.batteryRanges && Object.keys(result.batteryRanges).length ? { batteryRanges: result.batteryRanges } : {}),
     ...(seen ? { lastSeen: { vehicles: seenVehicles, clusters: seenClusters,
       ...(Object.keys(seenProviders).length ? { providers: seenProviders } : {}) } } : {}),

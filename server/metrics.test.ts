@@ -284,6 +284,19 @@ it('counts the scooters with a price, and the plans fetched again for plans scoo
   expect(sample(text, 'scootradar_pricing_plan_refreshes_total{outcome="unlisted"}')).toBe('1');
 });
 
+it('counts the bikes beside the scooters apart, out of the scooters the feed-empty alert counts', () => {
+  const vehicle: FeedSnapshot['vehicles'][number] = { provider: 'lime', lat: 47.37, lng: 8.54, battery: null, range_m: null,
+    vehicle_id: null, deep_link: null, distance_m: null };
+  const pricing = { currency: 'CHF', unlock_fee_minor_units: 100, minute_fee_minor_units: 49 };
+  const bike = { ...vehicle, vehicle_type: 'ebike', pricing };
+  const text = createSnapshotMetrics('abc123').render(snapshot([feed({ id: 'national:lime_zurich', provider: 'lime',
+    vehicles: [vehicle, bike, { ...bike, vehicle_type: 'bike' }] })]), now);
+  const lime = 'feed="national:lime_zurich",source="national",provider="lime"';
+  expect(sample(text, `scootradar_feed_vehicles{${lime}}`)).toBe('1');
+  expect(sample(text, `scootradar_feed_priced_vehicles{${lime}}`)).toBe('0');
+  expect(sample(text, `scootradar_feed_bikes{${lime}}`)).toBe('2');
+});
+
 it('escapes label values', () => {
   const text = createSnapshotMetrics('a"b\\c\nd').render(undefined, now);
   expect(text).toContain('scootradar_build_info{version="a\\"b\\\\c\\nd"} 1');

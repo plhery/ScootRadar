@@ -1002,3 +1002,77 @@ it('names a provider after its first completed empty read', () => {
   const read = querySnapshot(snapshot([voi, empty]), query, 16, now);
   expect(read.meta.shownSince?.dott).toBe(new Date(now).toISOString());
 });
+
+describe('bikes beside scooters (docs/bikes-beta.md)', () => {
+  const ebike = (id: string, battery: number | null = 40): Vehicle => ({ ...vehicle(id, battery), vehicle_type: 'ebike' });
+  const bike = (id: string): Vehicle => ({ ...vehicle(id, null), vehicle_type: 'bike' });
+  const mixed = feed({ vehicles: [vehicle('one'), vehicle('two', null), ebike('three'), ebike('four', null), bike('five')] });
+  const scooters = new Set(['scooter'] as const), bikes = new Set(['bike'] as const), both = new Set(['scooter', 'bike'] as const);
+  const kinds = (vehicles: Vehicle[]) => vehicles.map(item => item.vehicle_type ?? 'scooter').sort();
+
+  it('gives a request that names no kind its scooters alone, as before bikes, at the street and in groups', () => {
+    const cached = snapshot([mixed]);
+    for (const asked of [query, { ...query, vehicleKinds: scooters }]) {
+      const answer = querySnapshot(cached, asked, 17, now);
+      expect(kinds(answer.vehicles)).toEqual(['scooter', 'scooter']);
+      expect(answer.providers).toEqual({ dott: 2 });
+      expect(answer.bikeProviders).toBeUndefined();
+      expect(answer.meta.totalVehicles).toBe(2);
+      const grouped = querySnapshot(cached, asked, 13, now);
+      expect(grouped.clusters.reduce((sum, group) => sum + group.count, 0)).toBe(2);
+      expect(grouped.clusters.every(group => group.bikes === undefined)).toBe(true);
+    }
+  });
+
+  it('gives bikes to a request asking for them, counted apart in bikeProviders and in each group', () => {
+    const cached = snapshot([mixed]);
+    const answer = querySnapshot(cached, { ...query, vehicleKinds: bikes }, 17, now);
+    expect(kinds(answer.vehicles)).toEqual(['bike', 'ebike', 'ebike']);
+    expect(answer.providers).toEqual({ dott: 3 });
+    expect(answer.bikeProviders).toEqual({ dott: 3 });
+    const all = querySnapshot(cached, { ...query, vehicleKinds: both }, 17, now);
+    expect(kinds(all.vehicles)).toEqual(['bike', 'ebike', 'ebike', 'scooter', 'scooter']);
+    expect(all.providers).toEqual({ dott: 5 });
+    expect(all.bikeProviders).toEqual({ dott: 3 });
+    const grouped = querySnapshot(cached, { ...query, vehicleKinds: both }, 13, now);
+    expect(grouped.clusters.map(group => [group.count, group.bikes])).toEqual([[5, 3]]);
+  });
+
+  it('judges scooters alone by the range and battery minimums, and gives no bike a battery range', () => {
+    const cached = snapshot([mixed]);
+    // Dott's scooters reporting only a battery are judged by Dott's full battery range; every bike passes.
+    const ranged = querySnapshot(cached, { ...query, minRange: 100_000, vehicleKinds: both }, 17, now);
+    expect(kinds(ranged.vehicles)).toEqual(['bike', 'ebike', 'ebike']);
+    const charged = querySnapshot(cached, { ...query, minBattery: 90, vehicleKinds: both }, 17, now);
+    expect(kinds(charged.vehicles)).toEqual(['bike', 'ebike', 'ebike']);
+    const onlyBikes = feed({ vehicles: [ebike('three'), bike('five')] });
+    expect(querySnapshot(snapshot([onlyBikes]), { ...query, vehicleKinds: both }, 17, now).batteryRanges).toBeUndefined();
+  });
+
+  it('counts bikes in the city totals apart from the scooters, which the minimums still judge', () => {
+    const cached = snapshot([mixed]);
+    const lyonTotals = cached.overview.cities.find(city => city.id === 'fr:Lyon')!;
+    expect(lyonTotals.bikes).toEqual({ dott: 3 });
+    expect(lyonTotals.batteries.dott.reduce((a, b) => a + b, 0)).toBe(2);
+    const wide = (asked: Parameters<typeof querySnapshot>[1]) => querySnapshot(cached, asked, 8, now);
+    expect(wide(query).providers).toEqual({ dott: 2 });
+    expect(wide(query).bikeProviders).toBeUndefined();
+    expect(wide({ ...query, vehicleKinds: bikes }).providers).toEqual({ dott: 3 });
+    const all = wide({ ...query, vehicleKinds: both, minBattery: 50 });
+    expect(all.providers).toEqual({ dott: 4 });
+    expect(all.bikeProviders).toEqual({ dott: 3 });
+    expect(all.clusters.find(group => group.city === 'Lyon')).toMatchObject({ count: 4, bikes: 3, providers: { dott: 4 } });
+    expect(all.meta.totalVehicles).toBe(4);
+  });
+
+  it('builds again the city totals saved before bikes were kept, and joins those built apart', () => {
+    const cached = snapshot([mixed]);
+    const before = { ...cached, overview: { ...cached.overview, cities: cached.overview.cities.map(city => ({ ...city, bikes: undefined })) } };
+    expect(overviewNeedsRefresh(before, [mixed], now)).toBe(true);
+    expect(() => querySnapshot(before, { ...query, vehicleKinds: bikes }, 8, now)).toThrow(ScooterFeedsUnavailableError);
+    expect(querySnapshot(before, query, 8, now).providers).toEqual({ dott: 2 });
+    const more = feed({ id: 'more', vehicles: [ebike('six')] });
+    const joined = joinCityOverviews(buildCityOverview([mixed], now), buildCityOverview([more], now));
+    expect(joined.cities.find(city => city.id === 'fr:Lyon')!.bikes).toEqual({ dott: 4 });
+  });
+});

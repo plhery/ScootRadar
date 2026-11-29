@@ -113,7 +113,7 @@ describe('German and Italian scooter coverage', () => {
         { vehicle_type_id: 'bike', form_factor: 'bicycle', propulsion_type: 'electric_assist' },
       ] } });
       if (url === `${base}${statusName}.json`) return response({ last_updated: v3 ? new Date().toISOString() : Date.now() / 1000,
-        data: { [v3 ? 'vehicles' : 'bikes']: [vehicle, { ...vehicle, vehicle_type_id: 'bike' },
+        data: { [v3 ? 'vehicles' : 'bikes']: [vehicle, { ...vehicle, [v3 ? 'vehicle_id' : 'bike_id']: 'test-bike', vehicle_type_id: 'bike' },
           { ...vehicle, is_reserved: true }, { ...vehicle, lat: 0 }] } });
       throw new Error(`Unexpected upstream ${url}`);
     });
@@ -123,6 +123,10 @@ describe('German and Italian scooter coverage', () => {
     expect(result.vehicles[0]).toMatchObject({ provider: system.provider, battery: 72 });
     expect(result.meta.sources).toEqual({ ...skippedSources(), [country]: 'fresh' });
     expect(fetchMock).toHaveBeenCalledTimes(3);
+    // The e-bike beside it is given only to a request asking for bikes, whatever the battery minimum.
+    const both = await fetchScooters({ bounds, minBattery: 50, providers: new Set([system.provider]),
+      vehicleKinds: new Set(['scooter', 'bike']) });
+    expect(both.vehicles.map(vehicle => vehicle.vehicle_type ?? 'scooter').sort()).toEqual(['ebike', 'scooter']);
   });
   it('shows Voi\'s Oslo scooters minutes after the night ban, though the types it listed during the ban had no scooter', async () => {
     vi.useFakeTimers({ toFake: ['Date'] });

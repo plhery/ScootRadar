@@ -20,7 +20,8 @@ export function batteryFullRange(provider: string): number {
  */
 export function addBatteryRanges(into: Record<string, number>, vehicles: Iterable<Vehicle>, bounds?: MapBounds): Record<string, number> {
   for (const vehicle of vehicles) {
-    if (Object.hasOwn(into, vehicle.provider) || !reportsBatteryOnly(vehicle)) continue;
+    // A bike is never judged by its app's scooter figure.
+    if (Object.hasOwn(into, vehicle.provider) || vehicle.vehicle_type !== undefined || !reportsBatteryOnly(vehicle)) continue;
     if (bounds && !boundsContainPoint(bounds, vehicle.lat, vehicle.lng)) continue;
     into[vehicle.provider] = batteryFullRange(vehicle.provider);
   }

@@ -530,6 +530,27 @@ describe('the server down', () => {
       expect(body.meta).not.toHaveProperty('lastSeenAt');
     });
 
+    it("recounts a neighbour's bikes in the box, as the cache would, and none where it holds none", async () => {
+      const both = (search: string) => `${search}&vehicles=scooter,bike`;
+      const kept = memory();
+      const ebike = { ...scooter('voi', 47.3751, 8.5401), vehicle_type: 'ebike' };
+      const outside = { ...scooter('lime', 47.3641, 8.5181), vehicle_type: 'bike' };
+      vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(Response.json({
+        vehicles: [scooter('voi', 47.3755, 8.5412), ebike, outside], clusters: [], providers: { voi: 2, lime: 1 },
+        bikeProviders: { voi: 1, lime: 1 }, meta: { totalVehicles: 3, truncated: false, generatedAt: '2026-11-18T22:00:00Z' },
+      }, { headers: { 'X-Scooter-Public-Cache-Control': 'public, max-age=30' } }));
+      await proxyScooterSnapshot(scooters(both(wide)), env, kept.store);
+      await kept.settled();
+      vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('error code: 1033', { status: 530 }));
+      expect(await (await proxyScooterSnapshot(scooters(both(inside)), env, kept.store)).json())
+        .toMatchObject({ providers: { voi: 2 }, bikeProviders: { voi: 1 }, meta: { totalVehicles: 2 } });
+      const none = await (await proxyScooterSnapshot(scooters(both('south=47.378&west=8.545&north=47.382&east=8.55&zoom=15')), env, kept.store)).json();
+      expect(none).toMatchObject({ vehicles: [], providers: {} });
+      expect(none).not.toHaveProperty('bikeProviders');
+      // A request for scooters alone is not given an answer kept for one asking for bikes too.
+      expect((await proxyScooterSnapshot(scooters(inside), env, kept.store)).status).toBe(503);
+    });
+
     it('gives its own view the answer kept for it whole', async () => {
       const { store } = await keep(wide);
       const own = await proxyScooterSnapshot(scooters(wide), env, store);

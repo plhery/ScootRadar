@@ -33,7 +33,10 @@ is refused (400, "Unknown vehicle type").
   the scooters'.
 - Night bans and seasonal pauses (`data/rental-curfews.json`, `seasonalPauses.ts`) are scooter rules: the apps
   say nothing of them to a reader asking for bikes alone. Zones and parking stay as they are, the operator's.
-- Docked bikes, at a station, are not shown (phase 3: a station object, with its count).
+- Docked bikes, at a station, are not shown (phase 3: a station object, with its count): a GBFS vehicle with a
+  `station_id` is left out when it is a bike.
+- The cache counts each feed's bikes in `scootradar_feed_bikes`; `scootradar_feed_vehicles`, which the
+  feed-empty alert reads, stays its scooters (docs/OBSERVABILITY.md).
 
 **Where the bikes come from.** GBFS feeds that list bikes beside their scooters (Lime's, Dott's, Voi's, Bolt's,
 Bird's, Veo's, Lyft's and others' public feeds), and the app maps whose answers already hold them: Bolt, Dott,

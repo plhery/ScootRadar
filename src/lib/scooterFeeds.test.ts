@@ -1333,6 +1333,40 @@ describe('a plan the scooters name before the cache has it', () => {
     expect(planFetches).toBe(7);
   });
 
+  it("prices a bike only by the plan it names, never the scooters', and never fetches the plans again for a bike's", async () => {
+    vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.endsWith('/system_pricing_plans')) {
+        planFetches++;
+        return jsonResponse(plansDocument());
+      }
+      if (url.endsWith('/vehicle_types')) return jsonResponse({ data: { vehicle_types: [
+        { vehicle_type_id: 'lime-scooter', form_factor: 'scooter_standing', propulsion_type: 'electric', default_pricing_plan_id: 'lime-day' },
+        { vehicle_type_id: 'lime-bike', form_factor: 'bicycle', propulsion_type: 'electric_assist' }] } });
+      const response = nationalResponse(url)!;
+      if (!url.endsWith('/free_bike_status')) return response;
+      const body = await response.json() as { data: { bikes: Record<string, unknown>[] } };
+      const [scooter] = body.data.bikes;
+      const bike: Record<string, unknown> = { ...scooter, vehicle_type_id: 'lime-bike' };
+      delete bike.pricing_plan_id;
+      body.data.bikes = [{ ...scooter, pricing_plan_id: named },
+        { ...bike, bike_id: 'bike-day', pricing_plan_id: 'lime-day' },
+        { ...bike, bike_id: 'bike-own', pricing_plan_id: 'lime-bike-unlisted' },
+        { ...bike, bike_id: 'bike-none' },
+        { ...bike, bike_id: 'bike-docked', station_id: 'hb' }];
+      return Response.json({ ...body, last_updated: now / 1000 });
+    }));
+    const feed = await limeZurich();
+    const vehicles = (await feed.collect()).vehicles;
+    expect(Object.fromEntries(vehicles.map(vehicle => [vehicle.vehicle_id, [vehicle.vehicle_type ?? 'scooter', vehicle.pricing?.minute_fee_minor_units]])))
+      .toEqual({ 'lime_zurich:lime-1': ['scooter', 42], 'lime_zurich:bike-day': ['ebike', 42],
+        'lime_zurich:bike-own': ['ebike', undefined], 'lime_zurich:bike-none': ['ebike', undefined] });
+    now += 10 * 60_000;
+    await feed.collect();
+    expect(planFetches).toBe(1);
+    expect(planRefreshCounts).toEqual({ listed: 0, unlisted: 0 });
+  });
+
   it('waits for the plans\' own ttl where it is longer than two minutes', async () => {
     ttl = 600;
     const feed = await limeZurich();

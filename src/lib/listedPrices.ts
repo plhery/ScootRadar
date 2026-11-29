@@ -107,7 +107,8 @@ export function withListedPricing(system: { id: string; limeMapTiles?: unknown }
   const id = listedPriceSystem(system);
   if (!LISTED_SYSTEMS.has(id)) return vehicles;
   return vehicles.map(vehicle => {
-    if (vehicle.pricing) return vehicle;
+    // A listed price is the scooters': a bike is priced only by its own feed (docs/bikes-beta.md).
+    if (vehicle.pricing || vehicle.vehicle_type !== undefined) return vehicle;
     const pricing = listedPricing(id, vehicle.lat, vehicle.lng, now);
     return pricing ? { ...vehicle, pricing } : vehicle;
   });

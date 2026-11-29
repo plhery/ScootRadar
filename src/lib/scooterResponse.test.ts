@@ -46,3 +46,17 @@ describe('X-Mobility-Data-Source', () => {
     expect(mobilitySource(answer([]))).toBe(`All sources and licences: ${DATA_CREDITS_URL}`);
   });
 });
+
+describe('scooterResponse', () => {
+  const at = (provider: string, lat: number, vehicle_type?: string) => ({ provider, lat, lng: 8.54, battery: null, range_m: null,
+    vehicle_id: `${provider}-${lat}`, deep_link: null, distance_m: null, ...(vehicle_type ? { vehicle_type } : {}) });
+  const result = (vehicles: ReturnType<typeof at>[]) => ({ vehicles, meta: { partial: false, stale: false, failedSources: [], sources: skippedSources() } });
+
+  it('counts each app\'s bikes apart from all its vehicles, and gives no bikeProviders to an answer without bikes', () => {
+    const mixed = scooterResponse(result([at('lime', 47.37), at('lime', 47.371, 'ebike'), at('voi', 47.372, 'bike'), at('voi', 47.373)]), 17);
+    expect(mixed.providers).toEqual({ lime: 2, voi: 2 });
+    expect(mixed.bikeProviders).toEqual({ lime: 1, voi: 1 });
+    expect(mixed.meta.totalVehicles).toBe(4);
+    expect(scooterResponse(result([at('lime', 47.37)]), 17)).not.toHaveProperty('bikeProviders');
+  });
+});

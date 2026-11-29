@@ -6,6 +6,8 @@ import { COUNTRY_SOURCES, collectsParking } from '../src/lib/regionalScooterSyst
 import type { MobilitySnapshot } from '../src/lib/scooterSnapshots';
 import { feedCurfewed } from '../src/lib/feedCurfews';
 import { feedPaused } from '../src/lib/seasonalPauses';
+import type { Vehicle } from '../src/lib/types';
+import { isBike } from '../src/lib/vehicleKinds';
 import { ALWAYS_FAST, feedState, parkingUp, type FeedCadence, type FeedState } from './feedStateLog';
 import type { CollectionReason, FeedCadenceMode } from './feedScheduler';
 import type { VisitorCounts } from './visitorLedger';
@@ -263,11 +265,15 @@ export function createSnapshotMetrics(version = 'local', sources: MetricsSources
         metric('scootradar_feed_curfewed', 'gauge',
           'Whether a night ban holds at every service area of the feed, as in Trondheim on Friday and Saturday nights: its operator may take the feed down until morning, and the feed-stopped alert waits for the ban to end.',
           counted.map(feed => [labelsOf(feed), curfewed(feed.id, now) ? 1 : 0]));
-        metric('scootradar_feed_vehicles', 'gauge', 'Available standing scooters held for the feed, 0 once it has expired or while its operator lists none.',
-          counted.map(feed => [labelsOf(feed), feedState(feed, now, cadence) === 'expired' ? 0 : feed.vehicles.length]));
+        // The scooters and the bikes beside them (docs/bikes-beta.md) apart: the feed-empty alert and the panels count scooters.
+        const held = (feed: typeof counted[number], counts: (vehicle: Vehicle) => boolean) =>
+          feedState(feed, now, cadence) === 'expired' ? 0 : feed.vehicles.reduce((count, vehicle) => counts(vehicle) ? count + 1 : count, 0);
+        metric('scootradar_feed_vehicles', 'gauge', 'Available standing scooters held for the feed, 0 once it has expired or while its operator lists none. Not its bikes, scootradar_feed_bikes.',
+          counted.map(feed => [labelsOf(feed), held(feed, vehicle => !isBike(vehicle))]));
         metric('scootradar_feed_priced_vehicles', 'gauge', 'Of those, the scooters with a price: the rest name no plan, a plan the feed does not list, or one the app cannot show.',
-          counted.map(feed => [labelsOf(feed), feedState(feed, now, cadence) === 'expired' ? 0
-            : feed.vehicles.reduce((count, vehicle) => vehicle.pricing ? count + 1 : count, 0)]));
+          counted.map(feed => [labelsOf(feed), held(feed, vehicle => !isBike(vehicle) && Boolean(vehicle.pricing))]));
+        metric('scootradar_feed_bikes', 'gauge', 'Available bikes and e-bikes held for the feed beside its scooters (in beta, docs/bikes-beta.md), which the map shows to a reader asking for them; 0 once it has expired.',
+          counted.map(feed => [labelsOf(feed), held(feed, isBike)]));
         metric('scootradar_feed_info', 'gauge', 'The country of the feed, in English, for the alerts to name.',
           counted.map(feed => [{ ...labelsOf(feed), country: countryOf(feed.source) }, 1]));
         metric('scootradar_feed_observation_timestamp_seconds', 'gauge', 'The source timestamp of the positions held for the feed.',

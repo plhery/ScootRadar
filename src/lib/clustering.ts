@@ -60,16 +60,19 @@ export function clusterVehicles(vehicles: Vehicle[], zoom: number): ClusteredVeh
     const providers: Record<string, number> = {};
     let latitude = 0;
     let longitude = 0;
+    let bikes = 0;
     for (const vehicle of cell) {
       latitude += vehicle.lat;
       longitude += vehicle.lng;
       providers[vehicle.provider] = (providers[vehicle.provider] ?? 0) + 1;
+      if (vehicle.vehicle_type !== undefined) bikes++;
     }
     clusters.push({
       id,
       lat: latitude / cell.length,
       lng: longitude / cell.length,
       count: cell.length,
+      ...(bikes ? { bikes } : {}),
       providers,
     });
   }

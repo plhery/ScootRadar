@@ -165,13 +165,13 @@ interface Kept {
 }
 
 /** A kept answer as read: of scooters, as the cache gives them (ScooterResponse), or of zones. */
-type StoredBody = { meta?: Record<string, unknown> } & Partial<Pick<ScooterResponse, 'vehicles' | 'clusters' | 'lastSeen' | 'parking' | 'providers'>>;
+type StoredBody = { meta?: Record<string, unknown> } & Partial<Pick<ScooterResponse, 'vehicles' | 'clusters' | 'lastSeen' | 'parking' | 'providers' | 'bikeProviders'>>;
 type Stored = { age: number; body: StoredBody; source: string | null };
 
 /**
  * A neighbour's answer cut down to the box asked for, `bounds`, as the cache would have answered it: the scooters,
  * the faded ones (lastSeen) and the parking inside it, the count of each app's scooters and of all (providers,
- * totalVehicles) from those, the apps whose faded ones are left and the oldest time of theirs (lastSeenAt), and the
+ * totalVehicles) from those, and of each app's bikes (bikeProviders), the apps whose faded ones are left and the oldest time of theirs (lastSeenAt), and the
  * apps that run in the box (availableProviders). Until 24 November 2026 it was given whole: during an outage a phone's view of Zürich was
  * given the scooters of a desktop's wider one, and its counts (Codex's review of 14 to 20 November 2026; week review
  * of 24 November 2026, W4). The feeds' statuses and times (sources, shownSince, generatedAt, seasonOver…) stay
@@ -191,8 +191,15 @@ function cropToBox(body: StoredBody, bounds: MapBounds): StoredBody | null {
   const inside = (point: { lat: number; lng: number }) => boundsContainPoint(bounds, point.lat, point.lng);
   const kept = vehicles.filter(inside);
   const providers: Record<string, number> = {};
-  for (const { provider } of kept) providers[provider] = (providers[provider] ?? 0) + 1;
+  const bikeProviders: Record<string, number> = {};
+  for (const { provider, vehicle_type } of kept) {
+    providers[provider] = (providers[provider] ?? 0) + 1;
+    if (vehicle_type !== undefined) bikeProviders[provider] = (bikeProviders[provider] ?? 0) + 1;
+  }
   Object.assign(body, { vehicles: kept, providers });
+  // As the cache gives them: each app's bikes where there are any (docs/bikes-beta.md), and none at all where there are none.
+  if (Object.keys(bikeProviders).length) body.bikeProviders = bikeProviders;
+  else delete body.bikeProviders;
   meta.totalVehicles = kept.length;
   if (lastSeen) {
     const seen = lastSeen.vehicles.filter(inside);

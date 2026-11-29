@@ -12,6 +12,7 @@ import { snapshotPaused } from '@/lib/seasonalPauses';
 import { effectiveRange, passesMinimums, reportsBatteryOnly } from '@/lib/range';
 import { addBatteryRanges, batteryFullRange } from '@/lib/batteryFullRanges';
 import { skippedSources } from '@/lib/scooterSources';
+import { isBike, wantsBikes, wantsKind } from '@/lib/vehicleKinds';
 import { outlinedTown } from '@/lib/townOutlines';
 import { ScooterFeedsUnavailableError, type FeedQuery, type FeedSourceStatus, type ScooterFetchMetadata } from '@/lib/scooterFeeds';
 import type { MapBounds, ScooterCluster, ScooterResponse, ScooterResponseMeta, Vehicle } from '@/lib/types';
@@ -107,6 +108,9 @@ interface CityTotals {
   // The apps with a scooter here that says its battery and not its range, for the answer's batteryRanges,
   // in alphabetical order, so that totals built apart and joined are those built together.
   batteryOnly?: string[];
+  // Each app's bikes here (vehicleKinds.ts), which the bins above leave out: no minimum judges a bike, so a
+  // count is all they need. Totals saved before bikes were kept have none, and are built again.
+  bikes?: Record<string, number>;
   sources: ScooterFetchMetadata['sources'];
   failedSources: string[];
 }
@@ -286,7 +290,7 @@ export function overviewNeedsRefresh(snapshot: Pick<MobilitySnapshot, 'overview'
     now - snapshot.overview.generatedAt >= OVERVIEW_REFRESH_MS) return true;
   // Totals saved before the reaches were counted could not answer a range minimum, those by whole
   // kilometres alone not one in miles.
-  if (snapshot.overview.cities.some(city => !city.reaches || !city.batteryOnly || !city.joint)) return true;
+  if (snapshot.overview.cities.some(city => !city.reaches || !city.batteryOnly || !city.joint || !city.bikes)) return true;
   // A feed discovered or retired since the totals were built would be missing from them or linger.
   // Totals saved before feedIds existed list none, so they refresh once.
   const built = new Set(snapshot.overview.feedIds);
@@ -421,7 +425,7 @@ export function* cityOverviewSteps(feeds: FeedSnapshot[], now: number, countsUnp
     const relevant = feeds.filter(feed => (countrySource ? feed.source === countrySource : isSwissSource(feed.source)) && coverageIntersects(feed.coverage, city.bounds));
     const health = healthFor(relevant, now, counts);
     totals.set(city.id, { id: city.id, city: city.city, lat: city.center[0], lng: city.center[1],
-      batteries: {}, reaches: {}, joint: {}, batteryOnly: [], sources: health.sources, failedSources: health.failedSources });
+      batteries: {}, reaches: {}, joint: {}, batteryOnly: [], bikes: {}, sources: health.sources, failedSources: health.failedSources });
     yield;
   }
   const seen = new Set<string>();
@@ -439,6 +443,10 @@ export function* cityOverviewSteps(feeds: FeedSnapshot[], now: number, countsUnp
       seen.add(key);
       // Assign each scooter once, including where neighbouring service areas overlap.
       const total = totals.get(townOf(vehicle, cities, own).id)!;
+      if (isBike(vehicle)) {
+        total.bikes![vehicle.provider] = (total.bikes![vehicle.provider] ?? 0) + 1;
+        continue;
+      }
       const bins = total.batteries[vehicle.provider] ??= Array<number>(102).fill(0);
       bins[vehicle.battery ?? 101]++;
       const reaches = total.reaches![vehicle.provider] ??= Array<number>(REACH_STEPS.length + 1).fill(0);
@@ -510,11 +518,16 @@ export function joinCityOverviews(a: MobilitySnapshot['overview'], b: MobilitySn
         joint[provider] = merged;
       }
       const batteryOnly = counted ? [...new Set([...city.batteryOnly!, ...other.batteryOnly!])].sort() : undefined;
+      let bikes: Record<string, number> | undefined;
+      if (city.bikes && other.bikes) {
+        bikes = { ...city.bikes };
+        for (const [provider, count] of Object.entries(other.bikes)) bikes[provider] = (bikes[provider] ?? 0) + count;
+      }
       const sources = { ...city.sources };
       for (const source of Object.keys(sources) as Array<keyof typeof sources>) {
         sources[source] = joinStatus(sources[source], other.sources[source] ?? 'skipped');
       }
-      return { ...city, batteries, reaches, joint, batteryOnly, sources, failedSources: [...city.failedSources, ...other.failedSources] };
+      return { ...city, batteries, reaches, joint, batteryOnly, bikes, sources, failedSources: [...city.failedSources, ...other.failedSources] };
     }),
     ...(keepUntil < Infinity ? { keepUntil } : {}) };
 }
@@ -525,7 +538,9 @@ function overviewResponse(snapshot: MobilitySnapshot, query: FeedQuery, zoom: nu
   }
   const clusters: ScooterCluster[] = [];
   const providers: Record<string, number> = {};
+  const bikeProviders: Record<string, number> = {};
   const batteryRanges: Record<string, number> = {};
+  const scooters = wantsKind(query.vehicleKinds, {}), bikes = wantsBikes(query.vehicleKinds);
   const meta = emptyHealth();
   const minRange = query.minRange ?? 0;
   // From the minimum's own step, exact in kilometres and in miles, as at street zoom. One between two steps,
@@ -537,11 +552,23 @@ function overviewResponse(snapshot: MobilitySnapshot, query: FeedQuery, zoom: nu
     if (!boundsContainPoint(query.bounds, city.lat, city.lng)) continue;
     // Totals saved before the reaches were counted are built again within seconds: a range
     // minimum is not answered with none meanwhile, as when the totals are too old.
-    if (minRange > 0 && !city.reaches) throw new ScooterFeedsUnavailableError(['city-overview']);
+    if (scooters && minRange > 0 && !city.reaches) throw new ScooterFeedsUnavailableError(['city-overview']);
+    // Totals saved before bikes were kept have none, which would answer a request for them with none: they are
+    // built again within seconds.
+    if (bikes && !city.bikes) throw new ScooterFeedsUnavailableError(['city-overview']);
     // Of every app, whichever the provider filter keeps.
-    for (const provider of city.batteryOnly ?? []) batteryRanges[provider] = batteryFullRange(provider);
+    if (scooters) for (const provider of city.batteryOnly ?? []) batteryRanges[provider] = batteryFullRange(provider);
     const counts: Record<string, number> = {};
-    for (const [provider, bins] of Object.entries(city.batteries)) {
+    let cityBikes = 0;
+    if (bikes) for (const [provider, count] of Object.entries(city.bikes!)) {
+      if ((query.providers && !query.providers.has(provider)) || count <= 0) continue;
+      // No minimum judges a bike.
+      counts[provider] = count;
+      providers[provider] = (providers[provider] ?? 0) + count;
+      bikeProviders[provider] = (bikeProviders[provider] ?? 0) + count;
+      cityBikes += count;
+    }
+    if (scooters) for (const [provider, bins] of Object.entries(city.batteries)) {
       if (query.providers && !query.providers.has(provider)) continue;
       const charged = sum(bins, query.minBattery, query.minBattery > 0 ? 101 : 102);
       let count = minRange > 0 ? sum(city.reaches?.[provider] ?? [], fromStep, REACH_STEPS.length) : charged;
@@ -554,12 +581,13 @@ function overviewResponse(snapshot: MobilitySnapshot, query: FeedQuery, zoom: nu
         }
       }
       if (count > 0) {
-        counts[provider] = count;
+        counts[provider] = (counts[provider] ?? 0) + count;
         providers[provider] = (providers[provider] ?? 0) + count;
       }
     }
     const count = Object.values(counts).reduce((a, b) => a + b, 0);
-    if (count) clusters.push({ id: `city:${city.id}`, city: city.city, lat: city.lat, lng: city.lng, count, providers: counts });
+    if (count) clusters.push({ id: `city:${city.id}`, city: city.city, lat: city.lat, lng: city.lng, count,
+      ...(cityBikes ? { bikes: cityBikes } : {}), providers: counts });
     for (const source of Object.keys(meta.sources) as Array<keyof typeof meta.sources>) {
       meta.sources[source] = joinStatus(meta.sources[source], city.sources[source] ?? 'skipped');
     }
@@ -576,6 +604,7 @@ function overviewResponse(snapshot: MobilitySnapshot, query: FeedQuery, zoom: nu
   }
   return {
     vehicles: [], clusters, providers,
+    ...(Object.keys(bikeProviders).length ? { bikeProviders } : {}),
     ...(Object.keys(batteryRanges).length ? { batteryRanges } : {}),
     meta: { ...meta, generatedAt: new Date(snapshot.overview.generatedAt).toISOString(),
       expiresAt: new Date(snapshot.overview.generatedAt + OVERVIEW_MAX_AGE_MS).toISOString(),
@@ -730,7 +759,8 @@ export function querySnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom
   if (asked.length > 0 && !refreshing && asked.every(feed => !showsPositions(feed, now) && !failedAtOperator(feed))) {
     throw new ScooterFeedsUnavailableError(meta.failedSources);
   }
-  const requested = (vehicle: Vehicle) => (!query.providers || query.providers.has(vehicle.provider)) && passesMinimums(vehicle, query, batteryFullRange);
+  const requested = (vehicle: Vehicle) => (!query.providers || query.providers.has(vehicle.provider)) &&
+    wantsKind(query.vehicleKinds, vehicle) && passesMinimums(vehicle, query, batteryFullRange);
   const pick = (into: Map<string, Vehicle>, vehicles: Vehicle[], skip?: (vehicle: Vehicle, key: string) => boolean) => {
     for (const vehicle of vehicles) {
       if (!boundsContainPoint(query.bounds, vehicle.lat, vehicle.lng)) continue;

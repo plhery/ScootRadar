@@ -46,6 +46,19 @@ describe('web clustering', () => {
     expect(result.clusters[0].lng).toBeCloseTo(8.54171);
   });
 
+  it('counts the bikes of each group apart, and says nothing of them in a group without any', () => {
+    const result = clusterVehicles([
+      { ...vehicle('lime-bike', 'lime', 47.37690, 8.54170), vehicle_type: 'ebike' },
+      vehicle('lime-1', 'lime', 47.37691, 8.54171),
+      { ...vehicle('voi-bike', 'voi', 47.37692, 8.54172), vehicle_type: 'bike' },
+      vehicle('bird-1', 'bird', 47.39, 8.57),
+      vehicle('bird-2', 'bird', 47.39001, 8.57001),
+    ], 15);
+    const [bikes, scooters] = [...result.clusters].sort((a, b) => b.count - a.count);
+    expect(bikes).toMatchObject({ count: 3, bikes: 2, providers: { lime: 2, voi: 1 } });
+    expect(scooters).not.toHaveProperty('bikes');
+  });
+
   it('returns raw vehicles above the clustering threshold', () => {
     const vehicles = [
       vehicle('lime-1', 'lime', 47.3769, 8.5417),
