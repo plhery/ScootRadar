@@ -4259,11 +4259,20 @@ extension ScooterMapModelTests {
                 longitudinalMeters: 500
             )
             ScooterMapCameraPolicy.setRegionPreservingPerspective(street, on: mapView, animated: false)
-            try await Task.sleep(for: .seconds(1))
+            func nameFrames() -> [CGRect] {
+                mapView.annotations
+                    .compactMap { mapView.view(for: $0) as? ScooterAnnotationView }
+                    .compactMap { view in view.pillFrame.map { view.convert($0, to: nil) } }
+            }
+            // The map adds the scooter and its name over the next turns of the main loop, later on a busy
+            // simulator: a fixed second was sometimes too short.
+            let named = await waitUntil(attempts: 400) {
+                let frames = nameFrames()
+                return frames.count == 1 && abs(frames[0].height - height) < 0.01
+            }
+            XCTAssertTrue(named, "\(size): \(nameFrames())")
             let coordinator = try XCTUnwrap(mapView.delegate as? ScooterMapView.Coordinator)
-            let names = mapView.annotations
-                .compactMap { mapView.view(for: $0) as? ScooterAnnotationView }
-                .compactMap { view in view.pillFrame.map { view.convert($0, to: nil) } }
+            let names = nameFrames()
             // Converted to the window, a frame's height may be off in its last digits.
             XCTAssertEqual(names.count, 1, "\(size), \(mapView.region.span)")
             XCTAssertEqual(names.first?.height ?? 0, height, accuracy: 0.01, "\(size)")
