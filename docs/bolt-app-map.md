@@ -29,9 +29,13 @@ session id).
 
 The answer is `{code: 0, data: {categories: [{id, markers_on_map:
 [{vehicle: {id, vehicle_type, charge, location, hide_battery_charge?}}]}]}}`.
-Types are `scooter_<n>`, `ebike_<n>` and `mechanical_bike_<n>`; only
-scooters are kept. Charge is a percentage, hidden when
-`hide_battery_charge` is set. There is no range, price or position
+Types are `scooter_<n>`, `ebike_<n>`, `cargo_ebike_<n>` and
+`mechanical_bike_<n>`. Since 29 November 2026 the bikes are kept beside the
+scooters, in beta ([bikes-beta.md](bikes-beta.md)): `ebike_` and
+`cargo_ebike_` as `vehicle_type` `ebike`, `mechanical_bike_` as `bike`, with
+no battery; any other type is left out, and a bike whose record fails the
+checks is left out rather than failing the market. Charge is a percentage,
+hidden when `hide_battery_charge` is set. There is no range, price or position
 timestamp, and no rental link is made. Since 29 October 2026 the card's
 **Open in Bolt** opens Bolt's app on the store link Bolt's feeds publish,
 `https://bolt.sng.link/Epy3j/o9sr`, which the app claims; without the app, a

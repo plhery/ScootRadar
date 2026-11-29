@@ -168,8 +168,31 @@ describe('Bolt map data', () => {
       25: [vehicle(1), vehicle(1, { charge: 71 }), vehicle(2, { hide_battery_charge: true }), vehicle(3, { charge: 130 }),
         vehicle(4, { location: { lat: 56.5, lng: 24.11 } })],
       468: [vehicle('a-5', { vehicle_type: 'scooter_468' })],
-      1220: [vehicle(6, { vehicle_type: 'mechanical_bike_1220' }), vehicle(7, { vehicle_type: 'ebike_540' })],
     }), system)).toEqual([scooter('1', { battery: 71 }), scooter('2', { battery: null }), scooter('3', { battery: null }), scooter('a-5')]);
+  });
+
+  it('keeps the market\'s bikes beside its scooters, each tagged, and no moped or other type', () => {
+    const bikes = parseBoltVehicles(map({
+      25: [vehicle(1)],
+      540: [vehicle(7, { vehicle_type: 'ebike_540', charge: 64 }), vehicle(8, { vehicle_type: 'ebike_540', hide_battery_charge: true })],
+      1220: [vehicle(6, { vehicle_type: 'mechanical_bike_1220', charge: 0 }), vehicle(9, { vehicle_type: 'cargo_ebike_1301', charge: 88 })],
+      77: [vehicle(10, { vehicle_type: 'moped_77' }), vehicle(11, { vehicle_type: 'car_77' }), vehicle(12, { vehicle_type: 'ebike' })],
+    }), system);
+    expect(bikes).toEqual([scooter('1'), scooter('7', { battery: 64 }), scooter('8', { battery: null }),
+      scooter('6', { battery: null }), scooter('9', { battery: 88 })].map((vehicle, index) =>
+      index ? { ...vehicle, vehicle_type: index === 3 ? 'bike' : 'ebike' } : vehicle));
+    // Bolt prices and ranges neither: a bike has none, nor a scooter's.
+    for (const bike of bikes) expect(bike).not.toHaveProperty('pricing');
+    expect(bikes.every(bike => bike.range_m === null)).toBe(true);
+    expect(bikes[0]).not.toHaveProperty('vehicle_type');
+  });
+
+  it('leaves out a bike its checks refuse, where a scooter so would fail the market', () => {
+    expect(parseBoltVehicles(map({ 25: [vehicle(1), vehicle('../7', { vehicle_type: 'ebike_540' }),
+      vehicle(8, { vehicle_type: 'ebike_540', location: { lat: NaN, lng: 24 } }),
+      vehicle(9, { vehicle_type: 'mechanical_bike_1220', location: { lat: 56.5, lng: 24.11 } })] }), system)).toEqual([scooter('1')]);
+    // Bikes alone, of no category of the system's, are another market's.
+    expect(() => parseBoltVehicles(map({ 540: [vehicle(7, { vehicle_type: 'ebike_540' })] }), system)).toThrow('another market');
   });
 
   it('rounds a fractional charge to a whole percent, which the iPhone app needs to read the answer', () => {

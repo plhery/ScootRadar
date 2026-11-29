@@ -5,6 +5,7 @@ import { boundsContainPoint } from '../src/lib/geo';
 import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
 import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterFeeds';
 import type { Vehicle } from '../src/lib/types';
+import type { BikeType } from '../src/lib/vehicleKinds';
 import { Pacer } from './sweeps';
 
 const MAP_URL = 'https://user.live.boltsvc.net/micromobility/search/getVehicles/v2';
@@ -212,6 +213,15 @@ export class BoltClient {
 }
 
 type BoltScooter = Vehicle & { vehicle_id: string };
+/**
+ * What a Bolt vehicle type is: scooter_<category> a standing scooter, ebike_<category> and cargo_ebike_<category>
+ * a bike with a motor, mechanical_bike_<category> a pedal one (docs/bolt-app-map.md). Any other is left out.
+ */
+export function boltVehicleKind(type: string): 'scooter' | BikeType | undefined {
+  if (/^scooter_\d+$/.test(type)) return 'scooter';
+  if (/^(?:cargo_)?ebike_\d+$/.test(type)) return 'ebike';
+  return /^mechanical_bike_\d+$/.test(type) ? 'bike' : undefined;
+}
 /** Bolt's own code and message, short and plain, so a refused map says what Bolt answered. */
 function boltAnswer(body: Record<string, unknown> | undefined, categories: unknown): string {
   if (!body) return 'not an object';
@@ -223,8 +233,9 @@ function boltAnswer(body: Record<string, unknown> | undefined, categories: unkno
   return [code, text && `"${text}"`, shape].filter(Boolean).join(', ');
 }
 /**
- * The market's standing scooters inside the system's bounds. Each market has its own vehicle
- * categories, so one of the system's must answer, or the view landed in another market.
+ * The market's standing scooters and its bikes inside the system's bounds. Each market has its own vehicle
+ * categories, so one of the system's must answer, or the view landed in another market. Bolt gives no price
+ * or range for either; a bike's battery is its charge, as a scooter's, and a pedal bike has none.
  */
 export function parseBoltVehicles(payload: unknown, system: RegionalScooterSystem): BoltScooter[] {
   const body = object(payload);
@@ -243,19 +254,25 @@ export function parseBoltVehicles(payload: unknown, system: RegionalScooterSyste
     for (const item of markers) {
       const vehicle = object(object(item)?.vehicle);
       if (!vehicle || typeof vehicle.vehicle_type !== 'string') throw new Error('Invalid Bolt vehicle');
-      // scooter_<category>, beside ebike_, cargo_ebike_ and mechanical_bike_ ones.
-      if (!/^scooter_\d+$/.test(vehicle.vehicle_type)) continue;
+      const kind = boltVehicleKind(vehicle.vehicle_type);
+      if (!kind) continue;
       const location = object(vehicle.location);
       const id = typeof vehicle.id === 'number' && Number.isSafeInteger(vehicle.id) ? String(vehicle.id) : vehicle.id;
       if (typeof id !== 'string' || !/^[A-Za-z0-9_-]{1,64}$/.test(id) || typeof location?.lat !== 'number' ||
         typeof location.lng !== 'number' || !Number.isFinite(location.lat) || !Number.isFinite(location.lng) ||
-        Math.abs(location.lat) > 90 || Math.abs(location.lng) > 180) throw new Error('Invalid Bolt scooter');
+        Math.abs(location.lat) > 90 || Math.abs(location.lng) > 180) {
+        // A bike that fails the checks is left out, as every bike was until bikes came in beta: never the market's scooters with it.
+        if (kind !== 'scooter') continue;
+        throw new Error('Invalid Bolt scooter');
+      }
       if (!boundsContainPoint(system.bounds, location.lat, location.lng)) continue;
-      const battery = vehicle.hide_battery_charge !== true && typeof vehicle.charge === 'number' &&
+      // A pedal bike has no battery to show.
+      const battery = kind !== 'bike' && vehicle.hide_battery_charge !== true && typeof vehicle.charge === 'number' &&
         Number.isFinite(vehicle.charge) && vehicle.charge >= 0 && vehicle.charge <= 100 ? Math.round(vehicle.charge) : null;
+      // Bolt's id is the vehicle's, whatever its type, which is a field of the same record: a bike's never is a scooter's.
       const vehicleId = `${system.id}:${id}`;
       vehicles.set(vehicleId, { provider: 'bolt', vehicle_id: vehicleId, lat: location.lat, lng: location.lng,
-        battery, range_m: null, deep_link: null, distance_m: null });
+        battery, range_m: null, deep_link: null, distance_m: null, ...kind !== 'scooter' && { vehicle_type: kind } });
     }
   }
   if (!market) throw new Error('Bolt map returned another market');
