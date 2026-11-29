@@ -15,6 +15,8 @@ struct Scooter: Identifiable, Hashable, Sendable {
     let rentalURIs: ScooterRentalURIs?
     let distanceMeters: Double?
     let pricing: ScooterRidePricing?
+    /// A scooter, as every vehicle was before bikes, or a bike: an e-bike or one pedalled (docs/bikes-beta.md).
+    let kind: ScooterVehicleKind
 
     init(
         provider: String,
@@ -26,7 +28,8 @@ struct Scooter: Identifiable, Hashable, Sendable {
         deepLink: String?,
         rentalURIs: ScooterRentalURIs?,
         distanceMeters: Double?,
-        pricing: ScooterRidePricing? = nil
+        pricing: ScooterRidePricing? = nil,
+        kind: ScooterVehicleKind = .scooter
     ) {
         self.provider = provider
         self.latitude = latitude
@@ -38,7 +41,11 @@ struct Scooter: Identifiable, Hashable, Sendable {
         self.rentalURIs = rentalURIs
         self.distanceMeters = distanceMeters
         self.pricing = pricing
+        self.kind = kind
     }
+
+    /// An e-bike or a bike pedalled, which the map draws square and the range minimum lets through.
+    var isBike: Bool { kind.isBike }
 
     var id: String {
         if let vehicleID {
@@ -656,6 +663,159 @@ struct ScooterParking: Identifiable, Equatable, Sendable {
     }
 }
 
+/// What a vehicle is, from the answer's `vehicle_type` (docs/bikes-beta.md): none for a scooter, as every vehicle
+/// was before bikes, "ebike" for a bike with a motor, "bike" for one pedalled. A kind this app does not know yet is
+/// a bike, as the web reads it (src/lib/vehicleKinds.ts).
+enum ScooterVehicleKind: Hashable, Sendable {
+    case scooter
+    case ebike
+    case bike
+
+    init(vehicleType: String?) {
+        switch vehicleType {
+        case nil: self = .scooter
+        case "ebike": self = .ebike
+        default: self = .bike
+        }
+    }
+
+    var isBike: Bool { self != .scooter }
+
+    /// "E-bike" or "Bike", beside the app's name on the card; nil for a scooter, whose card says nothing new.
+    var tag: String? {
+        switch self {
+        case .scooter: nil
+        case .ebike: String(localized: "E-bike")
+        case .bike: String(localized: "Bike")
+        }
+    }
+
+    /// An app's vehicle of this kind, its name the argument: "%@ scooter", "%@ e-bike", "%@ bike".
+    var named: String {
+        switch self {
+        case .scooter: String(localized: "%@ scooter")
+        case .ebike: String(localized: "%@ e-bike")
+        case .bike: String(localized: "%@ bike")
+        }
+    }
+
+    /// What VoiceOver says a marker's tap does.
+    var detailsHint: String {
+        isBike ? String(localized: "Shows bike details") : String(localized: "Shows scooter details")
+    }
+
+    /// The card's close button.
+    var closeLabel: String {
+        isBike ? String(localized: "Close bike details") : String(localized: "Close scooter details")
+    }
+
+    /// What VoiceOver says a tap on the card's tile does.
+    var centerHint: String {
+        isBike ? String(localized: "Centers this bike on the map") : String(localized: "Centers this scooter on the map")
+    }
+
+    /// The SF Symbol for it: "scooter", or "bicycle".
+    var symbol: String { isBike ? "bicycle" : "scooter" }
+}
+
+/// The vehicles the map shows, chosen at the top of the filters: scooters, as before bikes and by default, bikes
+/// alone, or both (docs/bikes-beta.md). The words follow it: "bikes" with Bikes, "vehicles" with Both, and with
+/// Scooters every word the app had before.
+enum ScooterVehicleChoice: String, CaseIterable, Identifiable, Sendable {
+    case scooters
+    case bikes
+    case both
+
+    var id: String { rawValue }
+
+    /// The request's `vehicles`: none for scooters, so that a request, and the answers the Worker and Cloudflare
+    /// keep, stay those of every app built before bikes.
+    var queryValue: String? {
+        switch self {
+        case .scooters: nil
+        case .bikes: "bike"
+        case .both: "scooter,bike"
+        }
+    }
+
+    var includesScooters: Bool { self != .bikes }
+    var includesBikes: Bool { self != .scooters }
+
+    /// Whether a vehicle of an earlier answer is one this choice shows: until the answer for a new choice comes,
+    /// the vehicles it leaves out go at once.
+    func shows(_ vehicle: Scooter) -> Bool {
+        vehicle.isBike ? includesBikes : includesScooters
+    }
+
+    /// The segmented control's name for it.
+    var title: String {
+        switch self {
+        case .scooters: String(localized: "Scooters")
+        case .bikes: String(localized: "Bikes")
+        case .both: String(localized: "Both")
+        }
+    }
+
+    /// The dock while the answer is on its way: "Finding scooters…".
+    var findingText: String {
+        words(
+            scooters: String(localized: "Finding scooters…"),
+            bikes: String(localized: "Finding bikes…"),
+            vehicles: String(localized: "Finding vehicles…")
+        )
+    }
+
+    /// The dock when nothing has loaded and the load failed.
+    var waitingText: String {
+        words(
+            scooters: String(localized: "Waiting for scooter data"),
+            bikes: String(localized: "Waiting for bike data"),
+            vehicles: String(localized: "Waiting for vehicle data")
+        )
+    }
+
+    /// Where no app shares data, and the filters' list with no app in view.
+    var noDataText: String {
+        words(
+            scooters: String(localized: "No scooter data here yet"),
+            bikes: String(localized: "No bike data here yet"),
+            vehicles: String(localized: "No vehicle data here yet")
+        )
+    }
+
+    /// The SF Symbol beside a count: "scooter", "bicycle" for bikes alone.
+    var symbol: String { self == .bikes ? "bicycle" : "scooter" }
+
+    /// A provider's count, the filters' row and the dock's chip: "Lime, one scooter", "Lime, 12 bikes".
+    func providerCount(_ name: String, count: Int) -> String {
+        count == 1
+            ? String(format: words(
+                scooters: String(localized: "%@, one scooter"),
+                bikes: String(localized: "%@, one bike"),
+                vehicles: String(localized: "%@, one vehicle")
+            ), name)
+            : String(format: words(
+                scooters: String(localized: "%@, %lld scooters"),
+                bikes: String(localized: "%@, %lld bikes"),
+                vehicles: String(localized: "%@, %lld vehicles")
+            ), name, Int64(count))
+    }
+
+    /// The words for the vehicles shown: today's with Scooters, a bike's with Bikes, a vehicle's with Both.
+    /// Only the one that applies is read.
+    func words<Words>(
+        scooters: @autoclosure () -> Words,
+        bikes: @autoclosure () -> Words,
+        vehicles: @autoclosure () -> Words
+    ) -> Words {
+        switch self {
+        case .scooters: scooters()
+        case .bikes: bikes()
+        case .both: vehicles()
+        }
+    }
+}
+
 struct ScooterResponse: Sendable {
     let vehicles: [Scooter]
     let clusters: [ScooterCluster]
@@ -937,7 +1097,8 @@ extension ScooterVehiclePayload {
                     plusTax: payload.plusTax == true,
                     listedOn: payload.listedOn.flatMap { $0.wholeMatch(of: /\d{4}-\d{2}-\d{2}/) == nil ? nil : $0 }
                 )
-            }
+            },
+            kind: ScooterVehicleKind(vehicleType: vehicleType)
         )
     }
 }
@@ -1646,6 +1807,7 @@ struct ScooterFollowUpQuery: Equatable, Sendable {
     let bounds: GeoBounds
     let zoom: Int
     let minimumRange: Int
+    var vehicles: ScooterVehicleChoice = .scooters
 }
 
 /// When scooter data is refreshed automatically. Web and iOS follow the same rules.
@@ -1840,9 +2002,11 @@ struct ScooterDockSummary: Equatable, Sendable {
     /// again or could not be renewed, with when the oldest of them were seen (ScooterDockStatus.delayed).
     /// Nil when the answer does not name them.
     var staleApps: [ScooterProvider: Date]? = nil
+    /// The vehicles shown, Scooters, Bikes or Both, whose words the dock says: "bikes nearby".
+    var kinds: ScooterVehicleChoice = .scooters
 
     /// "scooters nearby" or "scooters on this map"; the view renders the number.
-    var countLabel: String { countContext.label(for: count) }
+    var countLabel: String { countContext.label(for: count, kinds: kinds) }
 
     /// The Try again pill at the right of the dock header.
     var showsTryAgain: Bool { refreshFailure != nil && !underMaintenance }
@@ -1913,12 +2077,30 @@ enum ScooterCountContext: Equatable, Sendable {
     case nearby
     case onThisMap
 
-    func label(for count: Int, language: String = ScooterPlural.language) -> String {
+    func label(
+        for count: Int, kinds: ScooterVehicleChoice = .scooters, language: String = ScooterPlural.language
+    ) -> String {
         switch (self, ScooterPlural.isSingular(count, language: language)) {
-        case (.nearby, true): String(localized: "scooter nearby")
-        case (.nearby, false): String(localized: "scooters nearby")
-        case (.onThisMap, true): String(localized: "scooter on this map")
-        case (.onThisMap, false): String(localized: "scooters on this map")
+        case (.nearby, true): kinds.words(
+            scooters: String(localized: "scooter nearby"),
+            bikes: String(localized: "bike nearby"),
+            vehicles: String(localized: "vehicle nearby")
+        )
+        case (.nearby, false): kinds.words(
+            scooters: String(localized: "scooters nearby"),
+            bikes: String(localized: "bikes nearby"),
+            vehicles: String(localized: "vehicles nearby")
+        )
+        case (.onThisMap, true): kinds.words(
+            scooters: String(localized: "scooter on this map"),
+            bikes: String(localized: "bike on this map"),
+            vehicles: String(localized: "vehicle on this map")
+        )
+        case (.onThisMap, false): kinds.words(
+            scooters: String(localized: "scooters on this map"),
+            bikes: String(localized: "bikes on this map"),
+            vehicles: String(localized: "vehicles on this map")
+        )
         }
     }
 }
@@ -2225,10 +2407,21 @@ enum ScooterDockHint: Equatable, Sendable {
     /// A covered area with no scooters: "No scooters here right now. Zoom out or move the map."
     case emptyArea
 
-    var text: String {
+    var text: String { text(kinds: .scooters) }
+
+    /// In the words of the vehicles shown: "Tap a city to see its bikes."
+    func text(kinds: ScooterVehicleChoice) -> String {
         switch self {
-        case .tapCity: String(localized: "Tap a city to see its scooters.")
-        case .emptyArea: String(localized: "No scooters here right now. Zoom out or move the map.")
+        case .tapCity: kinds.words(
+            scooters: String(localized: "Tap a city to see its scooters."),
+            bikes: String(localized: "Tap a city to see its bikes."),
+            vehicles: String(localized: "Tap a city to see its vehicles.")
+        )
+        case .emptyArea: kinds.words(
+            scooters: String(localized: "No scooters here right now. Zoom out or move the map."),
+            bikes: String(localized: "No bikes here right now. Zoom out or move the map."),
+            vehicles: String(localized: "No vehicles here right now. Zoom out or move the map.")
+        )
         }
     }
 }
@@ -2279,22 +2472,38 @@ enum ScooterSearchBarState: Equatable, Sendable {
     }
 
     /// The second line; nil when there is only one.
-    var subtitle: String? {
+    var subtitle: String? { subtitle(kinds: .scooters) }
+
+    var accessibilityLabel: String { accessibilityLabel(kinds: .scooters) }
+
+    /// The second line in the words of the vehicles shown, "Bikes near this place"; nil when there is only one.
+    func subtitle(kinds: ScooterVehicleChoice) -> String? {
         switch self {
         case let .place(destination):
             // "Scooters near this place" would be untrue where there is no scooter data.
             destination.isCovered
-                ? String(localized: "Scooters near this place")
+                ? kinds.words(
+                    scooters: String(localized: "Scooters near this place"),
+                    bikes: String(localized: "Bikes near this place"),
+                    vehicles: String(localized: "Vehicles near this place")
+                )
                 : String(localized: "Tap to search a city or address")
         case .empty, .locating:
             nil
         }
     }
 
-    var accessibilityLabel: String {
+    func accessibilityLabel(kinds: ScooterVehicleChoice) -> String {
         switch self {
         case let .place(destination) where destination.isCovered:
-            String(format: String(localized: "Showing scooters near %@"), destination.title.isolated)
+            String(
+                format: kinds.words(
+                    scooters: String(localized: "Showing scooters near %@"),
+                    bikes: String(localized: "Showing bikes near %@"),
+                    vehicles: String(localized: "Showing vehicles near %@")
+                ),
+                destination.title.isolated
+            )
         case .place, .empty, .locating:
             // Where no operator shares data, the place alone: no scooters to announce.
             title

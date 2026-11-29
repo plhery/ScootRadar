@@ -1,8 +1,9 @@
 import Foundation
 
 protocol ScooterAPIClient: Sendable {
-    /// The scooters in the bounds that reach the minimum range in metres, 0 for Any (ScooterFiltering.passesRange).
-    func scooters(bounds: GeoBounds, zoom: Int, minimumRange: Int) async throws -> ScooterResponse
+    /// The vehicles chosen in the bounds, the scooters among them that reach the minimum range in metres, 0 for Any
+    /// (ScooterFiltering.passesRange): every bike asked for is given, whatever the minimum.
+    func scooters(bounds: GeoBounds, zoom: Int, minimumRange: Int, vehicles: ScooterVehicleChoice) async throws -> ScooterResponse
     /// The operators' zones that reach into the area.
     func zones(in area: ScooterZoneArea) async throws -> ScooterZoneResponse
     /// A file of the cities' zones the app downloads, under /zones/v1/: the index, or a city's
@@ -65,7 +66,9 @@ actor ScooterAPI: ScooterAPIClient {
         self.pass = pass
     }
 
-    func scooters(bounds: GeoBounds, zoom: Int, minimumRange: Int = 0) async throws -> ScooterResponse {
+    func scooters(
+        bounds: GeoBounds, zoom: Int, minimumRange: Int = 0, vehicles: ScooterVehicleChoice = .scooters
+    ) async throws -> ScooterResponse {
         viewSequence += 1
         let view = "\(viewID).\(viewSequence)"
         var query = [
@@ -77,8 +80,13 @@ actor ScooterAPI: ScooterAPIClient {
         ]
         // Only with a minimum, in whole metres: a server from before the range filter answers as it did, and
         // the app filters the scooters itself. The filters have no battery minimum (minBattery) any more.
-        if minimumRange > 0 {
+        // A minimum judges scooters alone: with bikes alone it has nothing to judge, and is not sent.
+        if minimumRange > 0, vehicles.includesScooters {
             query.append(URLQueryItem(name: "minRange", value: String(minimumRange)))
+        }
+        // Nothing for scooters, as every app built before bikes asks (docs/bikes-beta.md).
+        if let kinds = vehicles.queryValue {
+            query.append(URLQueryItem(name: "vehicles", value: kinds))
         }
         let (data, httpResponse) = try await get("api/scooters", query: query, view: view, withPass: true)
         // The server's times are compared with this device's clock, which may be wrong.

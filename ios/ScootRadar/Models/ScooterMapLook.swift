@@ -539,6 +539,8 @@ extension ScooterProvider {
 struct ScooterDockLead: Equatable, Sendable {
     let scooter: Scooter
     let metres: CLLocationDistance
+    /// The vehicles shown, whose words the lead says: "to the nearest bike", "Nearest vehicle: …".
+    var kinds: ScooterVehicleChoice = .scooters
 
     /// The nearest of the scooters in view, the ones the count and the chips
     /// are of: one just off the map may be nearer, but the dock speaks of
@@ -548,7 +550,8 @@ struct ScooterDockLead: Equatable, Sendable {
         of scooters: [Scooter],
         from origin: GeoPoint?,
         in viewport: GeoBounds,
-        grouped: Bool
+        grouped: Bool,
+        kinds: ScooterVehicleChoice = .scooters
     ) -> ScooterDockLead? {
         guard let origin, !grouped, viewport.contains(origin) else { return nil }
         var nearest: ScooterDockLead?
@@ -559,7 +562,7 @@ struct ScooterDockLead: Equatable, Sendable {
                current.metres < metres || (current.metres == metres && current.scooter.id < scooter.id) {
                 continue
             }
-            nearest = ScooterDockLead(scooter: scooter, metres: metres)
+            nearest = ScooterDockLead(scooter: scooter, metres: metres, kinds: kinds)
         }
         return nearest
     }
@@ -576,12 +579,25 @@ struct ScooterDockLead: Equatable, Sendable {
 
     var accessibilityLabel: String { accessibilityLabel(locale: ScooterLanguage.current.locale) }
 
+    /// Under the distance: "to the nearest scooter", "to the nearest bike", "to the nearest vehicle".
+    var nearestText: String {
+        kinds.words(
+            scooters: String(localized: "to the nearest scooter"),
+            bikes: String(localized: "to the nearest bike"),
+            vehicles: String(localized: "to the nearest vehicle")
+        )
+    }
+
     /// "62 m" where the region measures in metres, "200 ft" where it measures in miles.
     func distance(locale: Locale) -> String { Scooter.formattedLength(meters: metres, locale: locale) }
 
     func accessibilityLabel(locale: Locale) -> String {
         String(
-            format: String(localized: "Nearest scooter: %1$@, %2$@ away, %3$lld min on foot"),
+            format: kinds.words(
+                scooters: String(localized: "Nearest scooter: %1$@, %2$@ away, %3$lld min on foot"),
+                bikes: String(localized: "Nearest bike: %1$@, %2$@ away, %3$lld min on foot"),
+                vehicles: String(localized: "Nearest vehicle: %1$@, %2$@ away, %3$lld min on foot")
+            ),
             providerName,
             distance(locale: locale),
             Int64(minutes)
@@ -597,6 +613,8 @@ struct ScooterCardFigure: Equatable, Identifiable, Sendable {
         case price
         case battery
         case range
+        /// A bike with no motor, where a battery would be: a bicycle over "Pedal bike".
+        case pedal
     }
 
     let kind: Kind
@@ -610,6 +628,8 @@ struct ScooterCardFigure: Equatable, Identifiable, Sendable {
 /// What the scooter card says under its name: up to three figures, the facts
 /// the figures leave out, and how the price is made up.
 struct ScooterCardContent: Equatable, Sendable {
+    /// "E-bike" or "Bike" beside the app's name; nil for a scooter.
+    let kindTag: String?
     let figures: [ScooterCardFigure]
     /// "80% battery, 50 km range": what is known and not among the figures.
     let facts: String?
@@ -621,7 +641,12 @@ struct ScooterCardContent: Equatable, Sendable {
     /// With an origin the figures are the walk, the distance and the price of
     /// a ride; without a price the battery takes its cell, or else the range.
     /// Without an origin they are what is known of battery, range and price.
-    /// Lengths are written as the locale's region measures them.
+    /// Lengths are written as the locale's region measures them. A bike's are
+    /// those its feed reports: its range is never reckoned from its battery,
+    /// nor its price from the scooters' (docs/bikes-beta.md). One pedalled
+    /// that reports no battery says "Pedal bike" where the battery would be;
+    /// an e-bike that reports none says nothing there. Night bans are rules
+    /// for scooters: a bike's card says none.
     init(
         scooter: Scooter,
         metres: CLLocationDistance?,
@@ -630,7 +655,8 @@ struct ScooterCardContent: Equatable, Sendable {
         curfew: RentalCurfew.Active? = nil,
         locale: Locale = ScooterLanguage.current.locale
     ) {
-        self.curfew = curfew.map { curfew in
+        kindTag = scooter.kind.tag
+        self.curfew = (scooter.isBike ? nil : curfew).map { curfew in
             String(
                 format: String(localized: "Night ban in %1$@: you can rent it from %2$@"),
                 curfew.city,
@@ -652,7 +678,9 @@ struct ScooterCardContent: Equatable, Sendable {
         }
         let battery = scooter.battery.map { battery in
             ScooterCardFigure(kind: .battery, value: "\(battery)", unit: "%", label: String(localized: "battery"))
-        }
+        } ?? (scooter.kind == .bike
+            ? ScooterCardFigure(kind: .pedal, value: "", unit: nil, label: String(localized: "Pedal bike"))
+            : nil)
         let range = scooter.rangeMeters.map { range in
             let parts = Scooter.lengthParts(meters: Double(range), locale: locale)
             return ScooterCardFigure(kind: .range, value: parts.value, unit: parts.unit, label: String(localized: "range"))
@@ -684,7 +712,7 @@ struct ScooterCardContent: Equatable, Sendable {
         let leftRange = shown.contains(.range)
             ? nil
             : scooter.rangeMeters.map { Scooter.formattedLength(meters: Double($0), locale: locale) }
-        facts = switch (leftBattery, leftRange) {
+        let known: String? = switch (leftBattery, leftRange) {
         case let (battery?, range?):
             String(format: String(localized: "%1$lld%% battery, %2$@ range"), Int64(battery), range)
         case let (battery?, nil):
@@ -694,6 +722,10 @@ struct ScooterCardContent: Equatable, Sendable {
         case (nil, nil):
             nil
         }
+        // A bike pedalled whose cell the price took says so under its name.
+        let pedal = battery?.kind == .pedal && !shown.contains(.pedal) ? battery?.label : nil
+        let facts = [pedal, known].compactMap { $0 }
+        self.facts = facts.isEmpty ? nil : facts.joined(separator: ", ")
 
         guard let pricing = scooter.pricing else {
             note = String(format: String(localized: "Price shown in the %@ app"), providerName)

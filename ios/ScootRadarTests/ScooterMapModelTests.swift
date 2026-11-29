@@ -1065,14 +1065,16 @@ private actor StubScooterAPI: ScooterAPIClient {
     private var lastZoom: Int?
     private var lastMinimumRange: Int?
     private var asked: [GeoBounds] = []
+    private var askedVehicles: [ScooterVehicleChoice] = []
 
     init(response: ScooterResponse, delaysFirstRequest: Bool = false) {
         self.response = response
         self.delaysFirstRequest = delaysFirstRequest
     }
 
-    func scooters(bounds: GeoBounds, zoom: Int, minimumRange: Int) async throws -> ScooterResponse {
+    func scooters(bounds: GeoBounds, zoom: Int, minimumRange: Int, vehicles: ScooterVehicleChoice) async throws -> ScooterResponse {
         asked.append(bounds)
+        askedVehicles.append(vehicles)
         calls += 1
         lastZoom = zoom
         lastMinimumRange = minimumRange
@@ -1099,6 +1101,11 @@ private actor StubScooterAPI: ScooterAPIClient {
     /// The boxes asked for, in order.
     func askedBounds() -> [GeoBounds] {
         asked
+    }
+
+    /// The vehicles each request asked for, in order.
+    func vehiclesAsked() -> [ScooterVehicleChoice] {
+        askedVehicles
     }
 
     func snapshot() -> (
@@ -1148,7 +1155,7 @@ extension ScooterMapModelTests {
 private actor DelayedSecondAPI: ScooterAPIClient {
     private var calls = 0
     func callCount() -> Int { calls }
-    func scooters(bounds: GeoBounds, zoom: Int, minimumRange: Int) async throws -> ScooterResponse {
+    func scooters(bounds: GeoBounds, zoom: Int, minimumRange: Int, vehicles: ScooterVehicleChoice) async throws -> ScooterResponse {
         calls += 1
         let second = calls == 2
         if second { try await Task.sleep(for: .milliseconds(500)) }
@@ -1159,7 +1166,7 @@ private actor DelayedSecondAPI: ScooterAPIClient {
 private actor CancelledAPI: ScooterAPIClient {
     private var calls = 0
     func callCount() -> Int { calls }
-    func scooters(bounds: GeoBounds, zoom: Int, minimumRange: Int) async throws -> ScooterResponse {
+    func scooters(bounds: GeoBounds, zoom: Int, minimumRange: Int, vehicles: ScooterVehicleChoice) async throws -> ScooterResponse {
         calls += 1
         throw CancellationError()
     }
@@ -1196,7 +1203,7 @@ private actor HeldScooterAPI: ScooterAPIClient {
         held = nil
     }
 
-    func scooters(bounds: GeoBounds, zoom: Int, minimumRange: Int) async throws -> ScooterResponse {
+    func scooters(bounds: GeoBounds, zoom: Int, minimumRange: Int, vehicles: ScooterVehicleChoice) async throws -> ScooterResponse {
         calls += 1
         if holdsNextRequest {
             holdsNextRequest = false

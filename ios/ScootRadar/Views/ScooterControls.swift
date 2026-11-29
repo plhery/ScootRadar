@@ -657,7 +657,8 @@ struct ScooterControlDock: View {
             )
 
             DockActionRow {
-                Button(action: model.resetFilters) {
+                // What the filters hide of the vehicles chosen: Bikes stays Bikes.
+                Button { model.resetFilters(keepsVehicles: true) } label: {
                     // "Show all 1" reads badly; one hidden scooter gets the plain label.
                     Text(summary.hiddenCount == 1 ? String(localized: "Show all") : summary.showAllTitle)
                         .frame(maxWidth: .infinity)
@@ -2167,7 +2168,7 @@ struct ScooterFilterSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Reset", action: model.resetFilters)
+                    Button("Reset") { model.resetFilters() }
                         .disabled(!model.hasActiveFilters)
                 }
             }

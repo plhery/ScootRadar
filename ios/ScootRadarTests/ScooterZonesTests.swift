@@ -942,7 +942,7 @@ private actor ZoneStubAPI: ScooterAPIClient {
         self.cityIndex = cityIndex
     }
 
-    func scooters(bounds: GeoBounds, zoom: Int, minimumRange: Int) async throws -> ScooterResponse {
+    func scooters(bounds: GeoBounds, zoom: Int, minimumRange: Int, vehicles: ScooterVehicleChoice) async throws -> ScooterResponse {
         scooterRequests += 1
         return ScooterResponse(vehicles: [])
     }

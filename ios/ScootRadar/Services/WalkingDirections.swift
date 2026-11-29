@@ -97,7 +97,7 @@ extension ScooterWalkTarget {
         switch self {
         case let .scooter(scooter):
             destination.name = String(
-                format: String(localized: "%@ scooter"),
+                format: scooter.kind.named,
                 scooter.providerInfo?.name ?? scooter.provider.capitalized
             )
         case let .parking(parking):

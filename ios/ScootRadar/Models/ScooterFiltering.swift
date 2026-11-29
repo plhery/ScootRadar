@@ -14,9 +14,10 @@ enum ScooterFiltering {
     /// minimum in metres, a scooter whose feed gives a range needs that far; one that reports only its battery
     /// is judged pessimistically, by its battery times how far a full battery takes its app's scooters at the
     /// least (ScooterRangeFilter.fullRange), in whole numbers, so 6 km needs 53% of a Lime; one with neither
-    /// is hidden.
+    /// is hidden. A minimum judges scooters alone, as on the server (docs/bikes-beta.md): a bike rides with a
+    /// flat battery, a pedal bike has none, and every bike passes.
     static func passesRange(_ scooter: Scooter, minimumRange: Int, batteryRanges: [String: Int] = [:]) -> Bool {
-        guard minimumRange > 0 else { return true }
+        guard minimumRange > 0, !scooter.isBike else { return true }
         if let range = scooter.rangeMeters { return range >= minimumRange }
         guard let battery = scooter.battery else { return false }
         let (reach, overflow) = battery.multipliedReportingOverflow(
@@ -25,14 +26,18 @@ enum ScooterFiltering {
         return overflow ? battery > 0 : reach >= minimumRange * 100
     }
 
+    /// The vehicles drawn: those of the kinds chosen, passing the range minimum and the provider filter. An answer
+    /// gives only the kinds asked for; until the one for a new choice comes, those it leaves out go at once.
     static func mapScooters(
         from vehicles: [Scooter],
         minimumRange: Int = 0,
         batteryRanges: [String: Int] = [:],
-        enabledProviders: Set<ScooterProvider>
+        enabledProviders: Set<ScooterProvider>,
+        kinds: ScooterVehicleChoice = .scooters
     ) -> [Scooter] {
         let allProvidersEnabled = enabledProviders == Set(ScooterProvider.allCases)
         return vehicles.filter { scooter in
+            kinds.shows(scooter) &&
             passesRange(scooter, minimumRange: minimumRange, batteryRanges: batteryRanges) &&
                 (allProvidersEnabled || scooter.providerInfo.map(enabledProviders.contains) == true)
         }
@@ -43,7 +48,8 @@ enum ScooterFiltering {
         viewport: GeoBounds,
         minimumRange: Int = 0,
         batteryRanges: [String: Int] = [:],
-        enabledProviders: Set<ScooterProvider>
+        enabledProviders: Set<ScooterProvider>,
+        kinds: ScooterVehicleChoice = .scooters
     ) -> VisibleScooterSummary {
         var visibleCount = 0
         var unfilteredCount = 0
@@ -52,7 +58,8 @@ enum ScooterFiltering {
         providerCounts.reserveCapacity(ScooterProvider.allCases.count)
 
         let allProvidersEnabled = enabledProviders == Set(ScooterProvider.allCases)
-        for scooter in vehicles {
+        // A vehicle of a kind not chosen is not hidden by the filters: it is not asked for.
+        for scooter in vehicles where kinds.shows(scooter) {
             guard viewport.contains(latitude: scooter.latitude, longitude: scooter.longitude) else { continue }
             unfilteredCount += 1
             if let provider = scooter.providerInfo { unfilteredProviders.insert(provider) }
@@ -74,13 +81,30 @@ enum ScooterFiltering {
         )
     }
 
-    /// The filter sheet's primary button: "Show 1 scooter", "Show 2'000 scooters".
-    /// Nothing to show has its own sentence, because French counts it in the
-    /// singular: "Afficher 0 trottinette".
-    static func showResultsTitle(count: Int) -> String {
-        if count == 1 { return String(localized: "Show 1 scooter") }
-        if count == 0 { return String(localized: "Show 0 scooters") }
-        return String(format: String(localized: "Show %lld scooters"), locale: .current, Int64(count))
+    /// The filter sheet's primary button: "Show 1 scooter", "Show 2'000 scooters", or with bikes "Show 12 bikes",
+    /// "Show 12 vehicles". Nothing to show has its own sentence, because French counts it in the singular:
+    /// "Afficher 0 trottinette".
+    static func showResultsTitle(count: Int, kinds: ScooterVehicleChoice = .scooters) -> String {
+        if count == 1 {
+            return kinds.words(
+                scooters: String(localized: "Show 1 scooter"),
+                bikes: String(localized: "Show 1 bike"),
+                vehicles: String(localized: "Show 1 vehicle")
+            )
+        }
+        if count == 0 {
+            return kinds.words(
+                scooters: String(localized: "Show 0 scooters"),
+                bikes: String(localized: "Show 0 bikes"),
+                vehicles: String(localized: "Show 0 vehicles")
+            )
+        }
+        let format = kinds.words(
+            scooters: String(localized: "Show %lld scooters"),
+            bikes: String(localized: "Show %lld bikes"),
+            vehicles: String(localized: "Show %lld vehicles")
+        )
+        return String(format: format, locale: .current, Int64(count))
     }
 }
 
@@ -278,14 +302,30 @@ struct ScooterFilterSummary: Equatable, Sendable {
     let providers: [ScooterProvider]
     /// The minimum range in metres, a whole step of the unit shown; nil for Any.
     var minimumRange: Int? = nil
+    /// The vehicles shown, whose words the card says: "1 bike hidden by your filters".
+    var kinds: ScooterVehicleChoice = .scooters
 
     var title: String {
         guard let hiddenCount, hiddenCount > 0 else {
-            return String(localized: "No scooters match your filters here")
+            return kinds.words(
+                scooters: String(localized: "No scooters match your filters here"),
+                bikes: String(localized: "No bikes match your filters here"),
+                vehicles: String(localized: "No vehicles match your filters here")
+            )
         }
-        if hiddenCount == 1 { return String(localized: "1 scooter hidden by your filters") }
+        if hiddenCount == 1 {
+            return kinds.words(
+                scooters: String(localized: "1 scooter hidden by your filters"),
+                bikes: String(localized: "1 bike hidden by your filters"),
+                vehicles: String(localized: "1 vehicle hidden by your filters")
+            )
+        }
         return String(
-            format: String(localized: "%lld scooters hidden by your filters"),
+            format: kinds.words(
+                scooters: String(localized: "%lld scooters hidden by your filters"),
+                bikes: String(localized: "%lld bikes hidden by your filters"),
+                vehicles: String(localized: "%lld vehicles hidden by your filters")
+            ),
             locale: ScooterLanguage.current.locale,
             Int64(hiddenCount)
         )

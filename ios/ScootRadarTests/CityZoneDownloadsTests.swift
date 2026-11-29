@@ -360,7 +360,7 @@ private actor DownloadStubAPI: ScooterAPIClient {
         self.files = files
     }
 
-    func scooters(bounds: GeoBounds, zoom: Int, minimumRange: Int) async throws -> ScooterResponse {
+    func scooters(bounds: GeoBounds, zoom: Int, minimumRange: Int, vehicles: ScooterVehicleChoice) async throws -> ScooterResponse {
         ScooterResponse(vehicles: [])
     }
 

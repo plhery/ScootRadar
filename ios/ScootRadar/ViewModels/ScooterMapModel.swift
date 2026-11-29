@@ -260,6 +260,19 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         }
     }
 
+    /// Scooters, Bikes or Both, at the top of the filters (docs/bikes-beta.md), kept as the other settings are:
+    /// Scooters, as before bikes, until the rider picks another. A change asks for the vehicles chosen at once, at
+    /// every zoom; meanwhile those of the earlier answer it leaves out go, its groups with them.
+    var vehicleChoice: ScooterVehicleChoice {
+        didSet {
+            guard oldValue != vehicleChoice else { return }
+            defaults.set(vehicleChoice.rawValue, forKey: Self.vehicleChoiceKey)
+            filtersDidChange()
+            rebuildMapClusters()
+            scheduleFetch(for: viewport.expanded(by: 0.25), zoom: viewportZoom, debounce: true)
+        }
+    }
+
     /// The minimum range in metres a scootradar.com link set (`minRange`), ahead of the rider's own and not kept: a
     /// friend's link with 10 km shows 10 km while the app runs, and the rider's own minimum the next launch, as on
     /// the website since 11 November 2026 (1a271490; Desk [373] S-3). Until then each link's took the rider's place
@@ -267,9 +280,11 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     private var linkMinimumRange: Int?
 
     /// The minimum range in metres the map filters by and asks for: the link's or the one set, in the nearest
-    /// whole step of the slider's unit, no further than its last; 0 for Any.
+    /// whole step of the slider's unit, no further than its last; 0 for Any, and with bikes alone, which no
+    /// minimum judges: the one set is kept for the scooters' return.
     var minimumRange: Int {
-        ScooterRangeFilter.snapped(linkMinimumRange ?? chosenMinimumRange, unit: rangeUnit)
+        guard vehicleChoice.includesScooters else { return 0 }
+        return ScooterRangeFilter.snapped(linkMinimumRange ?? chosenMinimumRange, unit: rangeUnit)
     }
 
     /// The range slider's unit: kilometres, or miles where lengths are written in miles.
@@ -309,10 +324,10 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
             defaults.set(units.rawValue, forKey: Self.unitsKey)
             // A minimum range is read in whole steps of the new unit: 5 km becomes 3 mi. Units that keep
             // the slider's unit (km in Switzerland, mi in Britain) leave the map as it is.
-            let before = ScooterRangeFilter.snapped(
+            let before = vehicleChoice.includesScooters ? ScooterRangeFilter.snapped(
                 linkMinimumRange ?? chosenMinimumRange,
                 unit: ScooterRangeFilter.Unit(locale: ScooterWriting(language: language, units: oldValue).locale)
-            )
+            ) : 0
             guard minimumRange != before else { return }
             filtersDidChange()
             refetchFilteredClusters()
@@ -456,9 +471,13 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     private var queryBounds: GeoBounds?
     private var queryZoom: Int?
     private var queryMinimumRange: Int?
+    /// The vehicles the data on the map was asked for: until the answer for another choice comes, the earlier
+    /// answer's groups are not shown (answerIsForVehicleChoice).
+    private var queryVehicleChoice: ScooterVehicleChoice?
     @ObservationIgnored private var pendingQueryBounds: GeoBounds?
     @ObservationIgnored private var pendingQueryZoom: Int?
     @ObservationIgnored private var pendingQueryMinimumRange: Int?
+    @ObservationIgnored private var pendingQueryVehicleChoice: ScooterVehicleChoice?
     /// Counts the minimum range once the slider rests (setMinimumRange).
     @ObservationIgnored private var rangeTracking: Task<Void, Never>?
     /// The minimum the slider rested on before the drag under way, if one is: a drag back to it is no choice.
@@ -532,6 +551,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     private static let legacyMinimumBatteryKey = "minimum-battery"
     private static let minimumRangeKey = "minimum-range"
     private static let unitsKey = "units"
+    private static let vehicleChoiceKey = "vehicles"
     private static let mapStyleKey = "apple-map-style"
     private static let showsZonesKey = "map-zones"
     private static let appearanceKey = "appearance"
@@ -667,6 +687,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         }
         chosenMinimumRange = max(0, defaults.object(forKey: Self.minimumRangeKey) as? Int ?? 0)
         defaults.removeObject(forKey: Self.legacyMinimumBatteryKey)
+        vehicleChoice = ScooterVehicleChoice(rawValue: defaults.string(forKey: Self.vehicleChoiceKey) ?? "") ?? .scooters
 
         let savedStyle = defaults.string(forKey: Self.mapStyleKey)
         // The quiet ground is what the dots are made for; a style chosen in
@@ -799,7 +820,8 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
             of: mapScooters,
             from: activeOrigin?.point,
             in: viewport,
-            grouped: responseMetadata?.mode == "clusters" || ScooterClusteringPolicy.shouldCluster(at: viewportZoom)
+            grouped: responseMetadata?.mode == "clusters" || ScooterClusteringPolicy.shouldCluster(at: viewportZoom),
+            kinds: vehicleChoice
         )
     }
 
@@ -826,7 +848,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     }
 
     var hasActiveFilters: Bool {
-        minimumRange > 0 || !allProvidersSelected
+        minimumRange > 0 || !allProvidersSelected || vehicleChoice != .scooters
     }
 
     /// The providers that are not sharing data here: a feed of theirs failed, they
@@ -848,9 +870,13 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     /// The calm lines under the dock status: a night ban, the season, providers down, truncation, parking.
     var dockNotices: [ScooterDockNotice] {
         guard let responseMetadata else { return [] }
+        // Night bans and seasons are rules for scooters: with bikes alone they are not said.
+        let scooters = vehicleChoice.includesScooters
         return ScooterDockNotice.notices(
-            curfew: RentalCurfew.active(at: viewport.center, on: clock()),
-            season: ScooterSeasonalPause.active(at: viewport.center, on: clock(), seasonOver: responseMetadata.seasonOver),
+            curfew: scooters ? RentalCurfew.active(at: viewport.center, on: clock()) : nil,
+            season: scooters
+                ? ScooterSeasonalPause.active(at: viewport.center, on: clock(), seasonOver: responseMetadata.seasonOver)
+                : nil,
             scootersInView: unfilteredVisibleCount > 0,
             health: providerHealth,
             metadata: responseMetadata,
@@ -919,7 +945,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     /// What the filter sheet's "Show n scooters" button promises: filters apply
     /// as they are chosen, so this is the count on the map.
     var showResultsTitle: String {
-        ScooterFiltering.showResultsTitle(count: visibleCount)
+        ScooterFiltering.showResultsTitle(count: visibleCount, kinds: vehicleChoice)
     }
 
     /// The providers listed under Passes: those operating in the viewport or
@@ -985,7 +1011,8 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
             lead: isOverview ? nil : dockLead,
             everyProviderDown: everyProviderDown,
             fadedApps: fadedApps,
-            staleApps: staleApps
+            staleApps: staleApps,
+            kinds: vehicleChoice
         ))
     }
 
@@ -1056,7 +1083,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         switch dock {
         case let .scooter(scooter):
             let name = String(
-                format: String(localized: "%@ scooter"),
+                format: scooter.kind.named,
                 scooter.providerInfo?.name ?? scooter.provider.capitalized
             )
             return [name, walkingSummary(for: scooter)].compactMap { $0 }.joined(separator: ", ")
@@ -1104,11 +1131,11 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
                 isWarning: true
             )
         case let .finding(_, _, status):
-            return ScooterDockLine(mark: .progress, title: String(localized: "Finding scooters…"), status: status)
+            return ScooterDockLine(mark: .progress, title: vehicleChoice.findingText, status: status)
         case .waiting:
-            return ScooterDockLine(mark: .symbol("hourglass"), title: String(localized: "Waiting for scooter data"))
+            return ScooterDockLine(mark: .symbol("hourglass"), title: vehicleChoice.waitingText)
         case .outsideCoverage:
-            return ScooterDockLine(mark: .symbol("map"), title: String(localized: "No scooter data here yet"))
+            return ScooterDockLine(mark: .symbol("map"), title: vehicleChoice.noDataText)
         case let .filtersHideEverything(summary):
             return ScooterDockLine(
                 mark: .symbol("line.3.horizontal.decrease"),
@@ -1129,9 +1156,17 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
             }
             let count = summary.count.formatted(.number.locale(ScooterLanguage.current.locale))
             let noun = ScooterPlural.isSingular(summary.count)
-                ? String(localized: "scooter")
-                : String(localized: "scooters")
-            return ScooterDockLine(mark: .symbol("scooter"), title: "\(count) \(noun)", status: status)
+                ? vehicleChoice.words(
+                    scooters: String(localized: "scooter"),
+                    bikes: String(localized: "bike"),
+                    vehicles: String(localized: "vehicle")
+                )
+                : vehicleChoice.words(
+                    scooters: String(localized: "scooters"),
+                    bikes: String(localized: "bikes"),
+                    vehicles: String(localized: "vehicles")
+                )
+            return ScooterDockLine(mark: .symbol(vehicleChoice.symbol), title: "\(count) \(noun)", status: status)
         }
     }
 
@@ -1143,7 +1178,8 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
 
     /// The filters and what they hide, when they are the reason the loaded area is empty.
     private var hiddenByFilters: ScooterFilterSummary? {
-        guard hasActiveFilters else { return nil }
+        // The vehicles chosen are those asked for, not hidden: Bikes alone, with no other filter, hides nothing.
+        guard minimumRange > 0 || !allProvidersSelected else { return nil }
         // The response cannot tell how many scooters there are once the server
         // filtered clustered data by range or cut the list short.
         let isCountKnown = (queryMinimumRange ?? 0) == 0 && responseMetadata?.truncated != true
@@ -1161,7 +1197,8 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         return ScooterFilterSummary(
             hiddenCount: hiddenCount,
             providers: providers,
-            minimumRange: minimumRange > 0 ? minimumRange : nil
+            minimumRange: minimumRange > 0 ? minimumRange : nil,
+            kinds: vehicleChoice
         )
     }
 
@@ -1541,7 +1578,9 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         }
     }
 
-    func resetFilters() {
+    /// The sheet's Reset, back to Scooters too; the dock's "Show all", which shows what the filters hide of the
+    /// vehicles chosen, `keepsVehicles`.
+    func resetFilters(keepsVehicles: Bool = false) {
         ScooterAnalytics.shared.track("filters_reset")
         // A range the slider had not rested on was never chosen.
         rangeTracking?.cancel()
@@ -1550,7 +1589,12 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         linkMinimumRange = nil
         chosenMinimumRange = 0
         enabledProviders = Set(ScooterProvider.allCases)
-        if minimumChanged { refetchFilteredClusters() }
+        // A new choice asks again at every zoom, which the new minimum's groups don't need on top.
+        if !keepsVehicles, vehicleChoice != .scooters {
+            vehicleChoice = .scooters
+        } else if minimumChanged {
+            refetchFilteredClusters()
+        }
     }
 
     /// Sets the minimum range in metres to the nearest whole step of the slider's unit (4 900 m → 5 km,
@@ -1765,8 +1809,19 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     }
 
     private func passesMinimums(_ scooter: Scooter) -> Bool {
-        ScooterFiltering.passesRange(scooter, minimumRange: minimumRange, batteryRanges: batteryRanges)
+        vehicleChoice.shows(scooter)
+            && ScooterFiltering.passesRange(scooter, minimumRange: minimumRange, batteryRanges: batteryRanges)
     }
+
+    /// Whether the data on the map was asked for the vehicles chosen: until the answer for a new choice comes,
+    /// the earlier answer's groups, which count the vehicles it gave, are not shown.
+    private var answerIsForVehicleChoice: Bool {
+        (queryVehicleChoice ?? vehicleChoice) == vehicleChoice
+    }
+
+    /// The answer's groups, while they are of the vehicles chosen.
+    private var shownClusters: [ScooterCluster] { answerIsForVehicleChoice ? clusters : [] }
+    private var shownLastSeenClusters: [ScooterCluster] { answerIsForVehicleChoice ? lastSeenClusters : [] }
 
     /// The minimum range changed, the unit it is read in, or how far a full battery takes each app's scooters.
     private func filtersDidChange() {
@@ -1781,7 +1836,8 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
             from: vehicles,
             minimumRange: minimumRange,
             batteryRanges: batteryRanges,
-            enabledProviders: enabledProviders
+            enabledProviders: enabledProviders,
+            kinds: vehicleChoice
         )
         // The scooter walked to stays on the map whatever the map shows around it.
         if let held = walk?.heldScooter, !next.contains(where: { $0.id == held.id }) {
@@ -1793,7 +1849,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     }
 
     private func rebuildMapClusters() {
-        var next = clusters.compactMap { $0.filtered(to: enabledProviders) }
+        var next = shownClusters.compactMap { $0.filtered(to: enabledProviders) }
         if responseMetadata?.overview == true {
             let locale = language.locale
             next = ScooterCityGrouping.group(next, zoomLevel: viewportZoomLevel, language: language) { code in
@@ -1812,10 +1868,11 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
             from: lastSeenVehicles,
             minimumRange: minimumRange,
             batteryRanges: batteryRanges,
-            enabledProviders: enabledProviders
+            enabledProviders: enabledProviders,
+            kinds: vehicleChoice
         )
         let groups = responseMetadata?.mode == "clusters"
-            ? lastSeenClusters.compactMap { $0.filtered(to: enabledProviders) }
+            ? shownLastSeenClusters.compactMap { $0.filtered(to: enabledProviders) }
             : []
         guard scooters != mapLastSeenScooters || groups != mapLastSeenClusters else { return }
         mapLastSeenScooters = scooters
@@ -1833,14 +1890,14 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     private func rebuildVisibleCounts() {
         let summary = ScooterFiltering.visibleSummary(
             for: vehicles, viewport: viewport, minimumRange: minimumRange, batteryRanges: batteryRanges,
-            enabledProviders: enabledProviders
+            enabledProviders: enabledProviders, kinds: vehicleChoice
         )
         var count = summary.count
         var providers = summary.providerCounts
         var unfilteredCount = summary.unfilteredCount
         var unfilteredProviders = summary.unfilteredProviders
         if responseMetadata?.mode == "clusters" {
-            for cluster in clusters where viewport.contains(latitude: cluster.latitude, longitude: cluster.longitude) {
+            for cluster in shownClusters where viewport.contains(latitude: cluster.latitude, longitude: cluster.longitude) {
                 for (providerID, providerCount) in cluster.providers {
                     unfilteredCount += providerCount
                     guard let provider = ScooterProvider(rawValue: providerID) else { continue }
@@ -1857,12 +1914,12 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
 
         let lastSeen = ScooterFiltering.visibleSummary(
             for: lastSeenVehicles, viewport: viewport, minimumRange: minimumRange, batteryRanges: batteryRanges,
-            enabledProviders: enabledProviders
+            enabledProviders: enabledProviders, kinds: vehicleChoice
         )
         var lastSeenCount = lastSeen.count
         var lastSeenProviders = lastSeen.providerCounts
         if responseMetadata?.mode == "clusters" {
-            for cluster in lastSeenClusters where viewport.contains(latitude: cluster.latitude, longitude: cluster.longitude) {
+            for cluster in shownLastSeenClusters where viewport.contains(latitude: cluster.latitude, longitude: cluster.longitude) {
                 lastSeenCount += cluster.filtered(to: enabledProviders)?.count ?? 0
                 for (providerID, providerCount) in cluster.providers where providerCount > 0 {
                     guard let provider = ScooterProvider(rawValue: providerID) else { continue }
@@ -1907,10 +1964,12 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         // Grouped by the server, the scooters are filtered there; one by one, here.
         let clustered = ScooterClusteringPolicy.shouldCluster(at: zoom)
         let requestMinimumRange = clustered ? minimumRange : 0
+        let requestVehicles = vehicleChoice
         activeRequestID = requestID
         pendingQueryBounds = bounds
         pendingQueryZoom = zoom
         pendingQueryMinimumRange = requestMinimumRange
+        pendingQueryVehicleChoice = requestVehicles
         fetchTask = Task { [weak self] in
             guard let self else { return }
 
@@ -1932,7 +1991,8 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
                 let response = try await api.scooters(
                     bounds: bounds,
                     zoom: zoom,
-                    minimumRange: requestMinimumRange
+                    minimumRange: requestMinimumRange,
+                    vehicles: requestVehicles
                 )
                 guard !Task.isCancelled, activeRequestID == requestID else { return }
                 // The backend preserves recent successful feeds independently.
@@ -1958,6 +2018,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
                 queryBounds = bounds
                 queryZoom = zoom
                 queryMinimumRange = requestMinimumRange
+                queryVehicleChoice = requestVehicles
                 rebuildVehicleIndex()
                 followWalkTarget(in: response.meta, loadedFor: bounds, previousIDs: previousIDs)
                 if let cardScooter { followCardScooter(cardScooter, previousIDs: previousIDs) }
@@ -1976,7 +2037,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
                 // once while a quick feed is on its way. A server that does not say is asked once more soon, but
                 // only once in a row, unless scooters stand where they were last seen, which its sweeps replace.
                 let query = ScooterFollowUpQuery(
-                    bounds: bounds, zoom: zoom, minimumRange: requestMinimumRange
+                    bounds: bounds, zoom: zoom, minimumRange: requestMinimumRange, vehicles: requestVehicles
                 )
                 let refreshing = response.meta?.refreshing == true
                 let filling = !response.lastSeenVehicles.isEmpty || !response.lastSeenClusters.isEmpty
@@ -2045,6 +2106,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         pendingQueryBounds = nil
         pendingQueryZoom = nil
         pendingQueryMinimumRange = nil
+        pendingQueryVehicleChoice = nil
         fetchTask = nil
         scheduleAutomaticRefresh()
     }
@@ -2112,9 +2174,11 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         let bounds = pending ? pendingQueryBounds : queryBounds
         let storedZoom = pending ? pendingQueryZoom : self.queryZoom
         let storedMinimumRange = pending ? pendingQueryMinimumRange : self.queryMinimumRange
+        let storedVehicleChoice = pending ? pendingQueryVehicleChoice : self.queryVehicleChoice
         guard bounds?.contains(targetViewport) == true,
               let storedZoom,
-              ScooterClusteringPolicy.representationsMatch(storedZoom, zoom) else { return false }
+              ScooterClusteringPolicy.representationsMatch(storedZoom, zoom),
+              storedVehicleChoice == vehicleChoice else { return false }
 
         let clustered = ScooterClusteringPolicy.shouldCluster(at: zoom)
         return storedMinimumRange == (clustered ? minimumRange : 0)
