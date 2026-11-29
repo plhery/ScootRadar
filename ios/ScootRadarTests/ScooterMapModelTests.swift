@@ -7,6 +7,14 @@ import XCTest
 
 @MainActor
 final class ScooterMapModelTests: XCTestCase {
+    /// An iPhone gives an app's main thread a 1 MB stack, the simulator 8 MB, so a SwiftUI screen whose type nests too
+    /// deep can open in the simulator and close the app on a phone. On the simulator the app is linked with an iPhone's
+    /// stack, so the tests that draw the map screen and its sheets draw them as a phone does.
+    func testTheAppRunsOnAnIPhonesMainThreadStackOnTheSimulator() {
+        XCTAssertTrue(Thread.isMainThread)
+        XCTAssertLessThanOrEqual(pthread_get_stacksize_np(pthread_self()), 1 << 20)
+    }
+
     func testParkingFollowsZoomAndProviderFiltersWithoutChangingScooterCounts() async {
         let location = ScooterParking(id: "dott:bay", provider: "dott", name: "Place test",
             latitude: 45.75, longitude: 4.85, mandatory: true)

@@ -381,7 +381,29 @@ function writeZoneDownloads() {
 
 const swiftBounds = b => `GeoBounds(south: ${b.south}, west: ${b.west}, north: ${b.north}, east: ${b.east})`;
 
+// Unoptimised (Debug) Swift gives every statement's temporaries a stack slot of their own, so one function of a
+// thousand appends needs more than the 1 MB an iPhone gives its main thread, and a Debug build closed at launch.
+// The appends are spread over functions of at most this many, called one after the other.
+const SWIFT_APPENDS_PER_FUNCTION = 100;
+
+/** The calls and the functions that append `statements` to `variable`, a `type`, a hundred at most each. */
+function swiftAppendFunctions(name, variable, type, statements) {
+  const chunks = [];
+  for (let start = 0; start < statements.length; start += SWIFT_APPENDS_PER_FUNCTION) {
+    chunks.push(statements.slice(start, start + SWIFT_APPENDS_PER_FUNCTION));
+  }
+  return {
+    calls: chunks.map((_, index) => `        ${name}${index}(&${variable})`).join('\n'),
+    functions: chunks.map((chunk, index) => `
+    private static func ${name}${index}(_ ${variable}: inout ${type}) {
+${chunk.join('\n')}
+    }`).join('\n'),
+  };
+}
+
 function swiftCoverage() {
+  const systems = swiftAppendFunctions('appendRegionalSystems', 'systems', '[(ScooterProvider, GeoBounds)]',
+    coverageAreas(regionalSystems).map(area => `        systems.append((.${area.provider}, ${swiftBounds(area.bounds)}))`));
   return `
 enum ScooterProviderCoverage {
     private static let swissAreas: [GeoBounds] = [
@@ -392,9 +414,10 @@ ${swissAreas.map(area => `        ${swiftBounds(area.bounds)},`).join('\n')}
     // A statement an area, as ScooterCityCatalog's cities: one literal of them all is costly to type-check.
     private static func makeRegionalSystems() -> [(ScooterProvider, GeoBounds)] {
         var systems: [(ScooterProvider, GeoBounds)] = []
-${coverageAreas(regionalSystems).map(area => `        systems.append((.${area.provider}, ${swiftBounds(area.bounds)}))`).join('\n')}
+${systems.calls}
         return systems
     }
+${systems.functions}
 
     /// The providers the Swiss open data names; the others run scooters only abroad.
     static let swissProviders: [ScooterProvider] = [${providers.filter(provider => provider.switzerland).map(provider => `.${provider.key}`).join(', ')}]
@@ -426,7 +449,8 @@ function swiftCities() {
     }
     return `        cities.append(ScooterCity(id: ${JSON.stringify(city.id)}, name: ${JSON.stringify(city.name)}, countryCode: ${JSON.stringify(city.country)}, ` +
       `center: GeoPoint(latitude: ${city.center[0]}, longitude: ${city.center[1]}), bounds: ${swiftBounds(city.bounds)}${swiftCityPauses(city)}${swiftCityFeeds(city)}))`;
-  }).join('\n');
+  });
+  const appends = swiftAppendFunctions('appendCities', 'cities', '[ScooterCity]', cities);
 
   return `
 struct ScooterCity: Identifiable, Equatable, Sendable {
@@ -467,9 +491,10 @@ enum ScooterCityCatalog {
     private static func makeCities() -> [ScooterCity] {
         var cities: [ScooterCity] = []
         cities.reserveCapacity(${covered.length})
-${cities}
+${appends.calls}
         return cities
     }
+${appends.functions}
 
     /// How many cities the app covers, and in how many countries, for the card outside coverage:
     /// the entries above and their countries, as COVERED_CITY_TOTAL and COVERED_COUNTRY_TOTAL count them on the web.
