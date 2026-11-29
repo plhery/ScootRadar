@@ -10,8 +10,11 @@ const RETRY_MS = 60_000;
 // A round of every town, about 3,550 requests, took over half an hour on the host's two slots
 // on 24 October 2026: a town nobody looks at is collected once a day, as every app map (withDailySweeps).
 // The app's table of scooter models (SCT): ES4, MAX, MAXPro, K, MAXPlus, K2, MAXPlusX and K3.
-// Its bicycles, and ids it doesn't list, as 10006 on some B4 bicycles, are left out.
 const SCOOTER_MODELS = new Set([9, 10, 11, 12, 13, 16, 19, 23]);
+// And of its bicycles (BYC), kept since bikes came in beta (docs/bikes-beta.md): BICYCLE_GCOO, BICYCLE_SEGWAY, B4 and
+// BICYCLE_A200P, Gbike's electric B-series, whose markers carry a charge, so e-bikes. Ids the table doesn't list, as
+// 10006 on some B4 bicycles, are left out.
+const BICYCLE_MODELS = new Set([17, 18, 22, 24]);
 // A box about 6.4 km across comes back as single vehicles and clusters; a quarter of one,
 // 1.6 km or less, came back whole even in central Daejeon. The grid is fixed, so neighbouring
 // towns, and a town's next collection, ask for the same boxes.
@@ -26,7 +29,7 @@ export const gcooMapRequests = { status: 0 };
 const object = (value: unknown): Record<string, unknown> | undefined =>
   value !== null && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : undefined;
 
-interface GcooScooter { id: number; lat: number; lng: number; battery: number | null; range_m: number | null }
+interface GcooScooter { id: number; lat: number; lng: number; battery: number | null; range_m: number | null; vehicle_type?: 'ebike' }
 export interface GcooMarkers { vehicles: GcooScooter[]; clusters: { lat: number; lng: number }[] }
 type TimedMarkers = GcooMarkers & { at: number };
 interface ClientOptions { fetch?: typeof fetch; now?: () => number; intervalMs?: number; timeoutMs?: number }
@@ -73,13 +76,15 @@ export function parseGcooMarkers(payload: unknown): GcooMarkers {
       continue;
     }
     if (!Number.isSafeInteger(marker.id) || !Number.isSafeInteger(model.id)) throw new Error('Invalid GCOO marker');
-    if (!SCOOTER_MODELS.has(model.id as number) || marker.gcooter_status !== 'IDLE' || marker.is_activated !== true) continue;
+    const bike = BICYCLE_MODELS.has(model.id as number);
+    if (!SCOOTER_MODELS.has(model.id as number) && !bike || marker.gcooter_status !== 'IDLE' || marker.is_activated !== true) continue;
     const battery = typeof marker.battery === 'number' && Number.isInteger(marker.battery) &&
       marker.battery >= 0 && marker.battery <= 100 ? marker.battery : null;
     const distance = object(marker.movable_distance_info);
     const range = distance?.unit === 'km' && typeof distance.value === 'number' && Number.isFinite(distance.value) &&
       distance.value >= 0 && distance.value <= 200 ? Math.round(distance.value * 1000) : null;
-    markers.vehicles.push({ id: marker.id as number, lat, lng, battery, range_m: range });
+    // One list of markers, one id space: a bicycle's id is never a scooter's.
+    markers.vehicles.push({ id: marker.id as number, lat, lng, battery, range_m: range, ...bike && { vehicle_type: 'ebike' as const } });
   }
   return markers;
 }
@@ -210,6 +215,7 @@ export async function collectGcooRegion(system: RegionalScooterSystem, api: Pick
       // By the operator's own id, so a scooter where two towns' bounds overlap is shown once.
       provider: system.provider, vehicle_id: `gcoo:${scooter.id}`, lat: scooter.lat, lng: scooter.lng,
       battery: scooter.battery, range_m: scooter.range_m, deep_link: null, distance_m: null,
+      ...scooter.vehicle_type && { vehicle_type: scooter.vehicle_type },
     }));
   const found = new Map<number, GcooScooter>();
   const progress = new SweepProgress(() => published(found.values()));

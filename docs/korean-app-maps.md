@@ -83,7 +83,8 @@ The replies used names as well: `Max Plus` (13), `Max Plus X` (19) and
 `GCOO-K2` (16) for scooters, and `GCOO-B2` (18), `GCOO-B3` (17) and
 `GCOO-B4` (22) for bicycles. At Gangnam, 42 of the 152 `GCOO-B4` came with
 id 10006, which the app's table lacks, so a collector should keep only the
-known scooter ids.
+known scooter ids. Since bikes came in beta the collector keeps the table's
+bicycle ids too, as e-bikes, and still not 10006.
 
 Service areas are public: `https://region.gbike.io/kr/all_polygons.json.gz`
 (791 service areas with bounds, plus no-parking, geofence, discount and

@@ -33,6 +33,21 @@ describe('GCOO markers', () => {
     expect(parsed.clusters).toEqual([{ lat: 36.36, lng: 127.39 }]);
   });
 
+  it('keeps the idle bicycles of the app\'s table as e-bikes, with their charge and range, and no model it does not list', () => {
+    const parsed = parseGcooMarkers(payload([scooter(1), ...[17, 18, 22, 24].map((id, i) => scooter(10 + i, { model_info: { id, name: 'GCOO-B4' },
+      battery: 60 + i, movable_distance_info: i ? undefined : { value: 40, unit: 'km' } })),
+      scooter(20, { model_info: { id: 10006, name: 'GCOO-B4' } }), scooter(21, { model_info: { id: 22 }, gcooter_status: 'RIDING' }),
+      scooter(22, { model_info: { id: 1001 } })]));
+    expect(parsed.vehicles).toEqual([
+      { id: 1, lat: 36.35, lng: 127.38, battery: 81, range_m: 24_500 },
+      { id: 10, lat: 36.35, lng: 127.38, battery: 60, range_m: 40_000, vehicle_type: 'ebike' },
+      { id: 11, lat: 36.35, lng: 127.38, battery: 61, range_m: null, vehicle_type: 'ebike' },
+      { id: 12, lat: 36.35, lng: 127.38, battery: 62, range_m: null, vehicle_type: 'ebike' },
+      { id: 13, lat: 36.35, lng: 127.38, battery: 63, range_m: null, vehicle_type: 'ebike' },
+    ]);
+    expect(parsed.vehicles[0]).not.toHaveProperty('vehicle_type');
+  });
+
   it('rejects an error, a broken marker or a cluster without a count instead of reading an empty map', () => {
     for (const bad of [{ result_code: 401, response: { list: [] } }, { result_code: 0 }, payload([null]),
       payload([scooter(1, { lat: NaN })]), payload([scooter(1.5)]), payload([{ ...cluster(36, 127), count: 0 }])]) {
@@ -69,10 +84,12 @@ describe('GCOO collection', () => {
 
   it('gives scooters operator ids, within the region, and wires every GCOO catalog system without GBFS discovery', async () => {
     const api = { markers: vi.fn(async () => markers([{ id: 7, lat: 35.16, lng: 126.85, battery: 50, range_m: 9000 },
-      { id: 8, lat: 36.35, lng: 126.85, battery: 50, range_m: null }])) };
+      { id: 8, lat: 36.35, lng: 126.85, battery: 50, range_m: null },
+      { id: 9, lat: 35.16, lng: 126.85, battery: 70, range_m: null, vehicle_type: 'ebike' }])) };
     const snapshot = await collectGcooRegion(region, api);
     expect(snapshot).toEqual({ observedAt: now, stale: false, vehicles: [{ provider: 'gcoo', vehicle_id: 'gcoo:7', lat: 35.16,
-      lng: 126.85, battery: 50, range_m: 9000, deep_link: null, distance_m: null }] });
+      lng: 126.85, battery: 50, range_m: 9000, deep_link: null, distance_m: null }, { provider: 'gcoo', vehicle_id: 'gcoo:9', lat: 35.16,
+      lng: 126.85, battery: 70, range_m: null, deep_link: null, distance_m: null, vehicle_type: 'ebike' }] });
     await expect(collectGcooRegion({ ...region, gcooAppMap: undefined }, api)).rejects.toThrow('Not a GCOO');
 
     const systems = REGIONAL_SCOOTER_SYSTEMS.filter(system => system.gcooAppMap);

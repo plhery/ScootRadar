@@ -112,8 +112,13 @@ for the same boxes, and a box read in the last 50 seconds is shared.
 
 The collector keeps idle, activated markers of the app's scooter models
 (ES4, MAX, MAXPro, K, MAXPlus, K2, MAXPlusX, K3), with their battery in
-percent and their range in kilometres. Bicycles, unknown model ids, parking
-spots and charging stations are left out.
+percent and their range in kilometres. Since bikes came in beta
+([bikes-beta.md](bikes-beta.md)) it keeps the app's bicycle models too
+(BICYCLE_GCOO 17, BICYCLE_SEGWAY 18, B4 22, BICYCLE_A200P 24), Gbike's
+electric B-series, as `vehicle_type` `"ebike"`, with the charge and range
+their markers give. Unknown model ids, as the 10006 some B4 bicycles carry,
+parking spots and charging stations are left out. The boxes are split on the
+clusters, which count every vehicle, as before: the same requests.
 
 ## Kickgoing and Xingxing
 
