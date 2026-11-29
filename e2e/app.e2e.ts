@@ -1709,9 +1709,11 @@ test('the filters offer a range minimum and providers with their counts, and say
   await expect(show).toHaveText('Show 3 scooters');
   await expect(filters.getByRole('button', { name: 'Done' })).toHaveCount(0);
 
-  // The range first, on its slider, and no battery minimum.
+  // What the map shows first, scooters until bikes leave their beta (docs/bikes-beta.md), then the range, on its
+  // slider, and no battery minimum.
   const sections = await filters.getByRole('heading', { level: 3 }).allTextContents();
-  expect(sections).toEqual(['Range', 'Providers']);
+  expect(sections).toEqual(['Vehicles Beta', 'Range', 'Providers']);
+  await expect(filters.getByRole('group', { name: 'Vehicles' }).getByRole('button', { name: 'Scooters' })).toHaveAttribute('aria-pressed', 'true');
   await expect(filters.getByRole('group', { name: 'Battery' })).toHaveCount(0);
   await expect(filters.getByRole('button', { name: /^\d+%\+$/ })).toHaveCount(0);
   const range = filters.getByRole('slider', { name: 'Range' });
