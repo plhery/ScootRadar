@@ -1549,6 +1549,14 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         refresh()
     }
 
+    /// The rider's choice in the Filters sheet's Vehicles, counted as `vehicles_filter` as on the website; Reset's
+    /// return to Scooters sends `filters_reset` alone.
+    func chooseVehicles(_ choice: ScooterVehicleChoice) {
+        guard choice != vehicleChoice else { return }
+        ScooterAnalytics.shared.track("vehicles_filter", result: choice.analyticsResult)
+        vehicleChoice = choice
+    }
+
     func showAllProviders() {
         ScooterAnalytics.shared.track("providers_all")
         enabledProviders = Set(ScooterProvider.allCases)

@@ -741,6 +741,15 @@ enum ScooterVehicleChoice: String, CaseIterable, Identifiable, Sendable {
     var includesScooters: Bool { self != .bikes }
     var includesBikes: Bool { self != .scooters }
 
+    /// `vehicles_filter`'s result, as the website sends it (docs/analytics.md): scooter, bike or both.
+    var analyticsResult: String {
+        switch self {
+        case .scooters: "scooter"
+        case .bikes: "bike"
+        case .both: "both"
+        }
+    }
+
     /// Whether a vehicle of an earlier answer is one this choice shows: until the answer for a new choice comes,
     /// the vehicles it leaves out go at once.
     func shows(_ vehicle: Scooter) -> Bool {

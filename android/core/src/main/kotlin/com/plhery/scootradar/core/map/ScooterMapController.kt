@@ -863,6 +863,16 @@ class ScooterMapController(
     }
 
     /**
+     * The rider's choice in the Filters sheet's Vehicles, counted as `vehicles_filter` as on the website; Reset's
+     * return to Scooters sends `filters_reset` alone.
+     */
+    fun chooseVehicleKinds(value: ScooterVehicleKinds) {
+        if (value == vehicleKinds.value) return
+        analytics?.track("vehicles_filter", result = value.analyticsResult)
+        setVehicleKinds(value)
+    }
+
+    /**
      * Scooters, Bikes or Both. The vehicles of the kinds no longer chosen leave the map at once, and those now chosen
      * are asked for at any zoom; the groups the server counted stay until the new ones come, as for a new minimum.
      */

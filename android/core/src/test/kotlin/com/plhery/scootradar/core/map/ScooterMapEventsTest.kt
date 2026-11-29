@@ -16,6 +16,7 @@ import com.plhery.scootradar.core.model.ScooterMapLink
 import com.plhery.scootradar.core.model.ScooterRangeFilter
 import com.plhery.scootradar.core.model.ScooterResponse
 import com.plhery.scootradar.core.model.ScooterUnits
+import com.plhery.scootradar.core.model.ScooterVehicleKinds
 import java.time.Instant
 import java.util.Locale
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -82,6 +83,36 @@ class ScooterMapEventsTest {
             ),
             analytics.events,
         )
+    }
+
+    /**
+     * What the Vehicles control was set to, as the website sends it: scooter, bike or both. A choice already made sends
+     * nothing, nor does Reset's return to Scooters, which is `filters_reset`.
+     */
+    @Test
+    fun theVehiclesFilterTellsTheKindsChosen() = runTest {
+        val analytics = RecordingAnalytics()
+        val model = makeController(empty(), analytics = analytics)
+
+        model.chooseVehicleKinds(ScooterVehicleKinds.Bikes)
+        model.chooseVehicleKinds(ScooterVehicleKinds.Bikes)
+        model.chooseVehicleKinds(ScooterVehicleKinds.Both)
+        model.resetFilters()
+        model.chooseVehicleKinds(ScooterVehicleKinds.Scooters)
+        model.chooseVehicleKinds(ScooterVehicleKinds.Both)
+        model.chooseVehicleKinds(ScooterVehicleKinds.Scooters)
+
+        assertEquals(
+            listOf(
+                TrackedEvent("vehicles_filter", result = "bike"),
+                TrackedEvent("vehicles_filter", result = "both"),
+                TrackedEvent("filters_reset"),
+                TrackedEvent("vehicles_filter", result = "both"),
+                TrackedEvent("vehicles_filter", result = "scooter"),
+            ),
+            analytics.events,
+        )
+        assertEquals(ScooterVehicleKinds.Scooters, model.vehicleKinds.value)
     }
 
     /**

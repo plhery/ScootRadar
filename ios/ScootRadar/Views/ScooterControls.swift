@@ -2243,7 +2243,10 @@ struct ScooterFilterSheet: View {
             .accessibilityElement(children: .combine)
             .accessibilityAddTraits(.isHeader)
 
-            Picker(String(localized: "Vehicles"), selection: $model.vehicleChoice) {
+            Picker(String(localized: "Vehicles"), selection: Binding(
+                get: { model.vehicleChoice },
+                set: { model.chooseVehicles($0) }
+            )) {
                 ForEach(ScooterVehicleChoice.allCases) { choice in
                     Text(verbatim: choice.title)
                         .tag(choice)

@@ -2977,6 +2977,33 @@ extension ScooterMapModelTests {
     /// A drag of the range slider away and back to where it rested is no choice, and sends no `range_filter`; a drag
     /// that rests elsewhere sends one, once, and Reset forgets the drag under way (the website, and Android's
     /// ScooterMapEventsTest.aDragAwayAndBackToWhereTheSliderRestedSendsNothing, 29147765). Without it the drags back to
+    /// What the Vehicles control was set to, as the website sends it: scooter, bike or both. A choice already made
+    /// sends nothing, nor does Reset's return to Scooters, which is `filters_reset`.
+    func testTheVehiclesFilterTellsTheChoiceMade() {
+        let model = ScooterMapModel(
+            api: StubScooterAPI(response: ScooterResponse(vehicles: [])),
+            locationManager: CLLocationManager(),
+            defaults: isolatedDefaults(),
+            builtInZones: []
+        )
+        var events: [String] = []
+        ScooterAnalytics.shared.observer = { name, _ in
+            if let name { events.append(name) }
+        }
+        defer { ScooterAnalytics.shared.observer = nil }
+
+        model.chooseVehicles(.bikes)
+        model.chooseVehicles(.bikes)
+        model.chooseVehicles(.both)
+        model.resetFilters()
+        model.chooseVehicles(.scooters)
+        model.chooseVehicles(.both)
+
+        XCTAssertEqual(events, ["vehicles_filter", "vehicles_filter", "filters_reset", "vehicles_filter"])
+        XCTAssertEqual(model.vehicleChoice, .both)
+        XCTAssertEqual(ScooterVehicleChoice.allCases.map(\.analyticsResult), ["scooter", "bike", "both"])
+    }
+
     /// Any and to 5 are sent too.
     func testADragAwayAndBackToWhereTheSliderRestedSendsNothing() async throws {
         let model = ScooterMapModel(

@@ -143,7 +143,7 @@ fun ScooterFilterSheet(
         onDone = onDone,
         inPopover = inPopover,
         kinds = kinds,
-        onChooseKinds = controller::setVehicleKinds,
+        onChooseKinds = controller::chooseVehicleKinds,
     )
 }
 
