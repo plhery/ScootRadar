@@ -1492,3 +1492,120 @@ extension ScooterFilteringTests {
         text.replacingOccurrences(of: "\u{00A0}", with: " ").replacingOccurrences(of: "\u{202F}", with: " ")
     }
 }
+
+// Bikes beside scooters, in beta (docs/bikes-beta.md).
+extension ScooterFilteringTests {
+    /// A minimum range judges scooters alone, as on the server: an e-bike rides on a flat battery and a bike
+    /// pedalled has none, so every bike passes, whatever its feed says.
+    func testEveryBikePassesTheMinimumRange() {
+        let ranges = ["lime": 11_500]
+        let low = vehicle("low", battery: 5, kind: .ebike)
+        let short = vehicle("short", battery: 90, rangeMeters: 1_000, kind: .ebike)
+        let pedalled = vehicle("pedalled", battery: nil, kind: .bike)
+        for bike in [low, short, pedalled] {
+            XCTAssertTrue(ScooterFiltering.passesRange(bike, minimumRange: 30_000, batteryRanges: ranges), bike.id)
+        }
+        // The same figures on a scooter fail it, and one with neither is hidden, as before.
+        XCTAssertFalse(ScooterFiltering.passesRange(vehicle("scooter-low", battery: 5), minimumRange: 6_000, batteryRanges: ranges))
+        XCTAssertFalse(ScooterFiltering.passesRange(vehicle("scooter-short", battery: 90, rangeMeters: 1_000), minimumRange: 6_000))
+        XCTAssertFalse(ScooterFiltering.passesRange(vehicle("scooter-bare", battery: nil), minimumRange: 6_000))
+    }
+
+    /// The map draws and counts the kinds chosen. One of a kind not chosen, from an answer asked for another
+    /// choice, is not counted as hidden by the filters: it was not asked for.
+    func testTheMapDrawsAndCountsTheKindsChosen() {
+        let vehicles = [
+            vehicle("scooter", battery: 80),
+            vehicle("ebike", battery: 60, kind: .ebike),
+            vehicle("bike", battery: nil, kind: .bike),
+            vehicle("low-scooter", battery: 5)
+        ]
+        let all = Set(ScooterProvider.allCases)
+        func drawn(_ kinds: ScooterVehicleChoice, minimumRange: Int = 0) -> [String] {
+            ScooterFiltering.mapScooters(
+                from: vehicles, minimumRange: minimumRange, batteryRanges: ["lime": 11_500],
+                enabledProviders: all, kinds: kinds
+            ).map(\.id)
+        }
+        XCTAssertEqual(drawn(.scooters), ["lime:scooter", "lime:low-scooter"])
+        XCTAssertEqual(drawn(.bikes), ["lime:ebike", "lime:bike"])
+        XCTAssertEqual(drawn(.both), ["lime:scooter", "lime:ebike", "lime:bike", "lime:low-scooter"])
+        // The default draws what the app drew before bikes.
+        XCTAssertEqual(
+            ScooterFiltering.mapScooters(from: vehicles, enabledProviders: all).map(\.id),
+            ["lime:scooter", "lime:low-scooter"]
+        )
+        // A range leaves the bikes and takes the low scooter.
+        XCTAssertEqual(drawn(.both, minimumRange: 6_000), ["lime:scooter", "lime:ebike", "lime:bike"])
+
+        let bikes = ScooterFiltering.visibleSummary(
+            for: vehicles, viewport: viewport, minimumRange: 6_000, batteryRanges: ["lime": 11_500],
+            enabledProviders: all, kinds: .bikes
+        )
+        XCTAssertEqual(bikes.count, 2)
+        XCTAssertEqual(bikes.unfilteredCount, 2)
+        let both = ScooterFiltering.visibleSummary(
+            for: vehicles, viewport: viewport, minimumRange: 6_000, batteryRanges: ["lime": 11_500],
+            enabledProviders: all, kinds: .both
+        )
+        XCTAssertEqual(both.count, 3)
+        XCTAssertEqual(both.unfilteredCount, 4)
+    }
+
+    /// "Show N …" and the card of what the filters hide say bikes with Bikes, vehicles with Both, and what they
+    /// said before with Scooters.
+    func testTheFilterWordsFollowTheVehiclesChosen() {
+        XCTAssertEqual(ScooterFiltering.showResultsTitle(count: 1), "Show 1 scooter")
+        XCTAssertEqual(ScooterFiltering.showResultsTitle(count: 0, kinds: .scooters), "Show 0 scooters")
+        XCTAssertEqual(ScooterFiltering.showResultsTitle(count: 1, kinds: .bikes), "Show 1 bike")
+        XCTAssertEqual(ScooterFiltering.showResultsTitle(count: 0, kinds: .bikes), "Show 0 bikes")
+        XCTAssertEqual(ScooterFiltering.showResultsTitle(count: 12, kinds: .bikes), "Show 12 bikes")
+        XCTAssertEqual(ScooterFiltering.showResultsTitle(count: 1, kinds: .both), "Show 1 vehicle")
+        XCTAssertEqual(ScooterFiltering.showResultsTitle(count: 0, kinds: .both), "Show 0 vehicles")
+        XCTAssertEqual(ScooterFiltering.showResultsTitle(count: 12, kinds: .both), "Show 12 vehicles")
+
+        let hidden = { (count: Int?, kinds: ScooterVehicleChoice) in
+            ScooterFilterSummary(hiddenCount: count, providers: [.lime], kinds: kinds).title
+        }
+        XCTAssertEqual(hidden(1, .scooters), "1 scooter hidden by your filters")
+        XCTAssertEqual(hidden(3, .scooters), "3 scooters hidden by your filters")
+        XCTAssertEqual(hidden(nil, .scooters), "No scooters match your filters here")
+        XCTAssertEqual(hidden(1, .bikes), "1 bike hidden by your filters")
+        XCTAssertEqual(hidden(3, .bikes), "3 bikes hidden by your filters")
+        XCTAssertEqual(hidden(nil, .bikes), "No bikes match your filters here")
+        XCTAssertEqual(hidden(1, .both), "1 vehicle hidden by your filters")
+        XCTAssertEqual(hidden(3, .both), "3 vehicles hidden by your filters")
+        XCTAssertEqual(hidden(0, .both), "No vehicles match your filters here")
+    }
+
+    /// What VoiceOver reads of a group, in the words of the vehicles shown, and what a tap on it does.
+    @MainActor
+    func testGroupsAreReadInTheWordsOfTheVehiclesShown() {
+        XCTAssertEqual(ScooterClusterAnnotationView.accessibilityLabel(count: 40, city: nil, kinds: .bikes), "40 bikes")
+        XCTAssertEqual(ScooterClusterAnnotationView.accessibilityLabel(count: 40, city: nil, kinds: .both), "40 vehicles")
+        XCTAssertEqual(ScooterClusterAnnotationView.accessibilityLabel(count: 40, city: nil), "40 scooters")
+        XCTAssertEqual(ScooterClusterAnnotationView.accessibilityLabel(count: 1, city: "Uster", kinds: .bikes), "Uster, one bike")
+        XCTAssertEqual(ScooterClusterAnnotationView.accessibilityLabel(count: 12, city: "Uster", kinds: .both), "Uster, 12 vehicles")
+        XCTAssertEqual(ScooterClusterAnnotationView.accessibilityHint(kinds: .bikes), "Zooms in to show individual bikes")
+        XCTAssertEqual(ScooterClusterAnnotationView.accessibilityHint(kinds: .scooters), "Zooms in to show individual scooters")
+
+        // A view on the map takes the words when the choice changes.
+        let view = ScooterClusterAnnotationView(annotation: nil, reuseIdentifier: nil)
+        view.annotation = ScooterServerClusterAnnotation(cluster: ScooterCluster(
+            id: "city:ch:uster", latitude: 47.35, longitude: 8.72, count: 12, providers: ["lime": 12], city: "Uster"
+        ))
+        XCTAssertEqual(view.accessibilityLabel, "Uster, 12 scooters")
+        view.kinds = .both
+        XCTAssertEqual(view.accessibilityLabel, "Uster, 12 vehicles")
+    }
+
+    /// Lime's, in Zürich.
+    private func vehicle(
+        _ id: String, battery: Int?, rangeMeters: Int? = nil, kind: ScooterVehicleKind = .scooter
+    ) -> Scooter {
+        Scooter(
+            provider: "lime", latitude: 47.3769, longitude: 8.5417, battery: battery, rangeMeters: rangeMeters,
+            vehicleID: id, deepLink: nil, rentalURIs: nil, distanceMeters: 0, kind: kind
+        )
+    }
+}

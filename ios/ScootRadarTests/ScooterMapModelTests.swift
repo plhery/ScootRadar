@@ -1017,7 +1017,8 @@ final class ScooterMapModelTests: XCTestCase {
         longitude: Double = 8.5417,
         battery: Int? = 80,
         rangeMeters: Int? = nil,
-        rentalURIs: ScooterRentalURIs? = nil
+        rentalURIs: ScooterRentalURIs? = nil,
+        kind: ScooterVehicleKind = .scooter
     ) -> Scooter {
         Scooter(
             provider: provider,
@@ -1028,7 +1029,8 @@ final class ScooterMapModelTests: XCTestCase {
             vehicleID: id,
             deepLink: nil,
             rentalURIs: rentalURIs,
-            distanceMeters: 0
+            distanceMeters: 0,
+            kind: kind
         )
     }
 
@@ -6919,5 +6921,113 @@ private struct IdealWidthReader: Layout {
 
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
         subviews.first?.place(at: bounds.origin, proposal: .unspecified)
+    }
+}
+
+// Bikes beside scooters, in beta (docs/bikes-beta.md).
+extension ScooterMapModelTests {
+    /// Scooters, Bikes or Both is kept as the other settings are, Scooters until another is picked. Each choice
+    /// asks for its vehicles at once; any but Scooters is a filter, which Reset takes back to Scooters. A range set
+    /// is kept for the scooters and neither asked for nor judged with bikes alone.
+    func testTheVehicleChoiceIsKeptAskedForAndCountsAsAFilterUntilReset() async throws {
+        let defaults = isolatedDefaults()
+        let api = StubScooterAPI(response: ScooterResponse(vehicles: []))
+        func launch() -> ScooterMapModel {
+            ScooterMapModel(api: api, locationManager: CLLocationManager(), defaults: defaults, builtInZones: [])
+        }
+        let model = launch()
+        XCTAssertEqual(model.vehicleChoice, .scooters)
+        XCTAssertFalse(model.hasActiveFilters)
+        model.updateViewport(zurichRegion, zoom: 16)
+        var asked = await waitUntil { await api.snapshot().calls == 1 && !model.isLoading }
+        XCTAssertTrue(asked)
+        var vehicles = await api.vehiclesAsked()
+        XCTAssertEqual(vehicles, [.scooters])
+
+        model.setMinimumRange(5_000)
+        let range = ScooterRangeFilter.snapped(5_000, unit: model.rangeUnit)
+        XCTAssertEqual(model.minimumRange, range)
+
+        model.vehicleChoice = .bikes
+        XCTAssertEqual(defaults.string(forKey: "vehicles"), "bikes")
+        XCTAssertTrue(model.hasActiveFilters)
+        XCTAssertEqual(model.minimumRange, 0)
+        asked = await waitUntil { await api.vehiclesAsked().last == .bikes && !model.isLoading }
+        XCTAssertTrue(asked)
+        // The next launch shows bikes.
+        XCTAssertEqual(launch().vehicleChoice, .bikes)
+
+        model.vehicleChoice = .both
+        XCTAssertEqual(model.minimumRange, range)
+        asked = await waitUntil { await api.vehiclesAsked().last == .both && !model.isLoading }
+        XCTAssertTrue(asked)
+
+        // The dock's "Show all" keeps the vehicles chosen; the sheet's Reset goes back to Scooters.
+        model.resetFilters(keepsVehicles: true)
+        XCTAssertEqual(model.vehicleChoice, .both)
+        XCTAssertEqual(model.minimumRange, 0)
+        XCTAssertTrue(model.hasActiveFilters)
+        model.resetFilters()
+        XCTAssertEqual(model.vehicleChoice, .scooters)
+        XCTAssertFalse(model.hasActiveFilters)
+        XCTAssertEqual(defaults.string(forKey: "vehicles"), "scooters")
+        asked = await waitUntil { await api.vehiclesAsked().last == .scooters && !model.isLoading }
+        XCTAssertTrue(asked)
+        vehicles = await api.vehiclesAsked()
+        XCTAssertEqual(vehicles.first, .scooters)
+        XCTAssertEqual(launch().vehicleChoice, .scooters)
+
+        // A value this build does not know is Scooters.
+        defaults.set("trams", forKey: "vehicles")
+        XCTAssertEqual(launch().vehicleChoice, .scooters)
+    }
+
+    /// In Oslo's night ban, with a scooter and an e-bike in view: Scooters counts the scooter and says the ban;
+    /// Bikes counts the e-bike and says no ban, nor does its card; Both counts the two as vehicles, ban said.
+    func testWithBikesAloneTheMapCountsBikesAndSaysNoNightBan() async throws {
+        let clock = TestClock()
+        // 23:30 in Oslo, during its night ban.
+        clock.now = try XCTUnwrap(ISO8601DateFormatter().date(from: "2026-10-12T21:30:00Z"))
+        let formatter = ISO8601DateFormatter()
+        let oslo = GeoPoint(latitude: 59.9139, longitude: 10.7522)
+        let voi = scooter(id: "voi", provider: "voi", latitude: oslo.latitude, longitude: oslo.longitude)
+        let ebike = scooter(id: "ebike", provider: "lime", latitude: oslo.latitude, longitude: oslo.longitude + 0.0005, kind: .ebike)
+        let api = StubScooterAPI(response: ScooterResponse(vehicles: [voi, ebike], meta: ScooterResponseMetadata(
+            partial: false, failedSources: [], generatedAt: formatter.string(from: clock.now),
+            refreshAfterSeconds: 60, expiresAt: formatter.string(from: clock.now.addingTimeInterval(300))
+        )))
+        let model = makeModel(api: api, clock: clock)
+        model.updateViewport(MKCoordinateRegion(
+            center: oslo.coordinate, span: MKCoordinateSpan(latitudeDelta: 0.01, longitudeDelta: 0.01)
+        ), zoom: 16)
+        var loaded = await waitUntil { await api.snapshot().calls == 1 && model.lastUpdated != nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+        let curfew = try XCTUnwrap(RentalCurfew.active(at: model.viewport.center, on: clock.now))
+
+        // The stub answers both kinds whatever is asked: the map shows those chosen.
+        XCTAssertEqual(model.mapScooters.map(\.id), [voi.id])
+        XCTAssertEqual(model.dockNotices.first, .curfew(curfew))
+        XCTAssertEqual(model.dockLine(at: clock.now).title, "1 scooter")
+        XCTAssertEqual(model.showResultsTitle, "Show 1 scooter")
+
+        model.vehicleChoice = .bikes
+        loaded = await waitUntil { await api.snapshot().calls == 2 && !model.isLoading }
+        XCTAssertTrue(loaded)
+        XCTAssertEqual(model.mapScooters.map(\.id), [ebike.id])
+        XCTAssertFalse(model.dockNotices.contains(.curfew(curfew)))
+        XCTAssertEqual(model.dockLine(at: clock.now).title, "1 bike")
+        XCTAssertEqual(model.showResultsTitle, "Show 1 bike")
+        guard case let .summary(summary) = model.dock else { return XCTFail("Expected the count, got \(model.dock)") }
+        XCTAssertEqual(summary.countLabel, "bike on this map")
+        XCTAssertNil(model.cardContent(for: ebike).curfew)
+        XCTAssertNotNil(model.cardContent(for: voi).curfew)
+
+        model.vehicleChoice = .both
+        loaded = await waitUntil { await api.snapshot().calls == 3 && !model.isLoading }
+        XCTAssertTrue(loaded)
+        XCTAssertEqual(Set(model.mapScooters.map(\.id)), [voi.id, ebike.id])
+        XCTAssertEqual(model.dockNotices.first, .curfew(curfew))
+        XCTAssertEqual(model.dockLine(at: clock.now).title, "2 vehicles")
+        XCTAssertEqual(model.showResultsTitle, "Show 2 vehicles")
     }
 }

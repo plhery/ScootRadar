@@ -963,3 +963,132 @@ final class ScooterMapLookTests: XCTestCase {
         )
     }
 }
+
+// Bikes beside scooters, in beta (docs/bikes-beta.md).
+extension ScooterMapLookTests {
+    /// A bike's card says which it is beside the app's name, and only what its feed reports: no range reckoned
+    /// from its battery, no price unless it has one. One pedalled says "Pedal bike" where the battery would be,
+    /// or under its name when the price takes that cell; an e-bike with no battery says nothing there.
+    func testABikesCardTagsItsKindAndShowsOnlyWhatItsFeedReports() {
+        let pedalled = ScooterCardContent(scooter: bike(.bike), metres: 400, quote: nil, locale: Self.swiss)
+        XCTAssertEqual(pedalled.kindTag, "Bike")
+        XCTAssertEqual(pedalled.figures.map(\.kind), [.walk, .distance, .pedal])
+        XCTAssertEqual(pedalled.figures[2].label, "Pedal bike")
+        XCTAssertEqual(pedalled.figures[2].value, "")
+        XCTAssertNil(pedalled.figures[2].unit)
+        XCTAssertNil(pedalled.facts)
+        XCTAssertEqual(pedalled.note, "Price shown in the PubliBike / Velospot app")
+
+        let priced = bike(.bike, pricing: pricing)
+        let quote = RidePriceEstimator.quote(pricing: pricing, durationMinutes: 10)
+        let paid = ScooterCardContent(scooter: priced, metres: 400, quote: quote, locale: Self.swiss)
+        XCTAssertEqual(paid.figures.map(\.kind), [.walk, .distance, .price])
+        XCTAssertEqual(paid.facts, "Pedal bike")
+        XCTAssertEqual(ScooterCardContent(scooter: priced, metres: nil, quote: quote).figures.map(\.kind), [.pedal, .price])
+
+        let ebike = ScooterCardContent(scooter: bike(.ebike, battery: 60), metres: 400, quote: nil, locale: Self.swiss)
+        XCTAssertEqual(ebike.kindTag, "E-bike")
+        XCTAssertEqual(ebike.figures.map(\.kind), [.walk, .distance, .battery])
+        // No range of its own: none is shown, nor reckoned from the battery.
+        XCTAssertNil(ebike.facts)
+        let ranged = ScooterCardContent(scooter: bike(.ebike, battery: 60, rangeMeters: 20_000), metres: nil, quote: nil, locale: Self.swiss)
+        XCTAssertEqual(ranged.figures.map(\.kind), [.battery, .range])
+        XCTAssertEqual(ranged.figures[1].value, "20")
+
+        let bare = ScooterCardContent(scooter: bike(.ebike), metres: 400, quote: nil)
+        XCTAssertEqual(bare.figures.map(\.kind), [.walk, .distance])
+        XCTAssertNil(bare.facts)
+
+        // A scooter's card is as it was.
+        XCTAssertNil(ScooterCardContent(scooter: scooter(battery: 80), metres: 400, quote: nil).kindTag)
+    }
+
+    /// Night bans are rules for scooters: a bike's card says none, a scooter's beside it does.
+    func testABikesCardSaysNoNightBan() throws {
+        let night = try XCTUnwrap(ISO8601DateFormatter().date(from: "2026-10-12T21:30:00Z"))
+        let curfew = try XCTUnwrap(RentalCurfew.active(at: GeoPoint(latitude: 59.9139, longitude: 10.7522), on: night))
+        XCTAssertNil(ScooterCardContent(scooter: bike(.ebike, battery: 60), metres: 400, quote: nil, curfew: curfew).curfew)
+        XCTAssertNil(ScooterCardContent(scooter: bike(.bike), metres: 400, quote: nil, curfew: curfew).curfew)
+        XCTAssertNotNil(ScooterCardContent(scooter: scooter(battery: 60), metres: 400, quote: nil, curfew: curfew).curfew)
+    }
+
+    func testTheLeadSaysBikesWithBikesAndVehiclesWithBoth() {
+        let lead = ScooterDockLead(scooter: bike(.ebike, battery: 60), metres: 62, kinds: .bikes)
+        XCTAssertEqual(lead.nearestText, "to the nearest bike")
+        XCTAssertEqual(
+            lead.accessibilityLabel(locale: Self.swiss),
+            "Nearest bike: PubliBike / Velospot, 62\u{00A0}m away, 1 min on foot"
+        )
+        let both = ScooterDockLead(scooter: bike(.ebike, battery: 60), metres: 62, kinds: .both)
+        XCTAssertEqual(both.nearestText, "to the nearest vehicle")
+        XCTAssertTrue(both.accessibilityLabel(locale: Self.swiss).hasPrefix("Nearest vehicle: "))
+        XCTAssertEqual(ScooterDockLead(scooter: scooter(), metres: 62).nearestText, "to the nearest scooter")
+
+        // The nearest is of the vehicles shown, and carries their words.
+        let view = GeoBounds(south: 47.3760, west: 8.5390, north: 47.3790, east: 8.5440)
+        let rider = GeoPoint(latitude: 47.3763, longitude: 8.5395)
+        let nearest = ScooterDockLead.nearest(
+            of: [bike(.bike, latitude: 47.3770, longitude: 8.5400)], from: rider, in: view, grouped: false, kinds: .both
+        )
+        XCTAssertEqual(nearest?.kinds, .both)
+    }
+
+    /// A bike's dot is a rounded square, at every size the map draws, the far-zoom dots included; a scooter's
+    /// stays round. On its axis the square stops short of where the disc reaches; on its diagonal it goes further.
+    @MainActor
+    func testABikesDotIsARoundedSquareAndAScootersStaysRound() throws {
+        for diameter: CGFloat in [6, 8, 12, 14, 18, 24] {
+            let radius = diameter / 2
+            let disc = ScooterDotArt.dotPath(centre: .zero, diameter: diameter, reach: 0, isBike: false)
+            let square = ScooterDotArt.dotPath(centre: .zero, diameter: diameter, reach: 0, isBike: true)
+            let onAxis = CGPoint(x: radius * 0.95, y: 0)
+            XCTAssertTrue(disc.contains(onAxis), "\(diameter)")
+            XCTAssertFalse(square.contains(onAxis), "\(diameter)")
+            let onDiagonal = CGPoint(x: radius * 0.73, y: radius * 0.73)
+            XCTAssertFalse(disc.contains(onDiagonal), "\(diameter)")
+            XCTAssertTrue(square.contains(onDiagonal), "\(diameter)")
+        }
+
+        // Drawn: just inside the disc's edge on its axis is Voi's red on a scooter, the white ring on a bike.
+        let voi = try XCTUnwrap(ScooterProvider.voi.uiColor.cgColor.components)
+        func picture(isBike: Bool) -> UIImage {
+            ScooterDotArt.image(for: ScooterDotArt.Key(
+                provider: .voi, diameter: 24, state: .plain, showsInitials: false, isDark: false, isBike: isBike
+            ))
+        }
+        let scooter = picture(isBike: false)
+        let bike = picture(isBike: true)
+        XCTAssertFalse(scooter === bike)
+        let edge = CGPoint(x: scooter.size.width / 2 + 11.4, y: scooter.size.height / 2)
+        let red = try pixel(of: scooter, at: edge)
+        XCTAssertEqual(red.red, voi[0], accuracy: 0.05)
+        XCTAssertEqual(red.green, voi[1], accuracy: 0.05)
+        let white = try pixel(of: bike, at: edge)
+        XCTAssertEqual(white.green, 1, accuracy: 0.05)
+        XCTAssertEqual(white.blue, 1, accuracy: 0.05)
+        // Its middle is the provider's colour, as a scooter's.
+        let middle = try pixel(of: bike, at: CGPoint(x: bike.size.width / 2 + 7, y: bike.size.height / 2 + 7))
+        XCTAssertEqual(middle.red, voi[0], accuracy: 0.05)
+        XCTAssertEqual(middle.green, voi[1], accuracy: 0.05)
+
+        // Where a bike was last seen, faded, it is a square too.
+        let lastSeen = ScooterDotArt.lastSeenImage(for: .init(provider: .voi, isDark: false, isBike: true))
+        XCTAssertFalse(lastSeen === ScooterDotArt.lastSeenImage(for: .init(provider: .voi, isDark: false)))
+    }
+
+    /// PubliBike's, in Zürich: pedalled, or an e-bike.
+    private func bike(
+        _ kind: ScooterVehicleKind,
+        latitude: Double = 47.3769,
+        longitude: Double = 8.5417,
+        battery: Int? = nil,
+        rangeMeters: Int? = nil,
+        pricing: ScooterRidePricing? = nil
+    ) -> Scooter {
+        Scooter(
+            provider: "publibike", latitude: latitude, longitude: longitude, battery: battery,
+            rangeMeters: rangeMeters, vehicleID: "bike", deepLink: nil, rentalURIs: nil, distanceMeters: 0,
+            pricing: pricing, kind: kind
+        )
+    }
+}

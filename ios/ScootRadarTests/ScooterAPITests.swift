@@ -81,6 +81,49 @@ final class ScooterAPITests: XCTestCase {
         XCTAssertNil(components?.queryItems?.first { $0.name == "minBattery" })
     }
 
+    /// Bikes are asked for by name (docs/bikes-beta.md): nothing for scooters alone, so that the request is that
+    /// of every app built before them; "bike" alone with no minimum range, which judges scooters only; and
+    /// "scooter,bike" with it.
+    func testRequestNamesTheBikesAndSendsAMinimumRangeOnlyWithScooters() async throws {
+        let session = StubNetworkSession(mode: .response(statusCode: 200, data: emptyResponseData))
+        let api = ScooterAPI(baseURL: ScooterAPI.productionBaseURL, session: session)
+        func sent(_ vehicles: ScooterVehicleChoice) async throws -> [String: String] {
+            _ = try await api.scooters(bounds: bounds, zoom: 16, minimumRange: 5_000, vehicles: vehicles)
+            let request = await session.lastRequest
+            let url = try XCTUnwrap(request?.url)
+            let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+            return Dictionary(uniqueKeysWithValues: items.compactMap { item in item.value.map { (item.name, $0) } })
+        }
+
+        let scooters = try await sent(.scooters)
+        XCTAssertNil(scooters["vehicles"])
+        XCTAssertEqual(scooters["minRange"], "5000")
+
+        let bikes = try await sent(.bikes)
+        XCTAssertEqual(bikes["vehicles"], "bike")
+        XCTAssertNil(bikes["minRange"])
+
+        let both = try await sent(.both)
+        XCTAssertEqual(both["vehicles"], "scooter,bike")
+        XCTAssertEqual(both["minRange"], "5000")
+
+        // The default is today's request.
+        _ = try await api.scooters(bounds: bounds, zoom: 16)
+        let request = await session.lastRequest
+        let plain = URLComponents(url: try XCTUnwrap(request?.url), resolvingAgainstBaseURL: false)
+        XCTAssertNil(plain?.queryItems?.first { $0.name == "vehicles" })
+    }
+
+    /// A bike says so in `vehicle_type`, an e-bike "ebike"; a scooter says nothing, as every vehicle did before
+    /// bikes. A kind this build does not know is a bike, as on the web, and does not fail the answer.
+    func testTheVehicleTypeMakesABikeAndAKindNotKnownYetIsOneToo() async throws {
+        let data = Data(#"{"vehicles":[{"provider":"lime","lat":52.52,"lng":13.405,"battery":53,"vehicle_id":"scooter"},{"provider":"lime","lat":52.52,"lng":13.405,"battery":80,"vehicle_id":"ebike","vehicle_type":"ebike"},{"provider":"publibike","lat":46.95,"lng":7.44,"vehicle_id":"bike","vehicle_type":"bike"},{"provider":"lime","lat":52.52,"lng":13.405,"vehicle_id":"cargo","vehicle_type":"cargo_bike"}],"clusters":[{"id":"13:1:1","lat":52.52,"lng":13.405,"count":5,"providers":{"lime":5},"bikes":2}],"providers":{"lime":3,"publibike":1},"bikeProviders":{"lime":2,"publibike":1},"meta":{"partial":false,"stale":false,"failedSources":[],"sources":{},"generatedAt":"2026-11-29T12:00:00Z","truncated":false,"totalVehicles":4,"mode":"vehicles","zoom":16}}"#.utf8)
+        let response = try await makeAPI(responseStatus: 200, data: data).scooters(bounds: bounds, zoom: 16)
+        XCTAssertEqual(response.vehicles.map(\.kind), [.scooter, .ebike, .bike, .bike])
+        XCTAssertEqual(response.vehicles.map(\.isBike), [false, true, true, true])
+        XCTAssertEqual(response.clusters.first?.count, 5)
+    }
+
     /// How far a full battery takes each app's scooters at the least, for those that report only a battery
     /// (issue #12), is kept as the server names the apps, one this build does not know too; a figure that is
     /// not a length is left out, and an answer from before it has none.

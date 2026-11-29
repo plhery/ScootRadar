@@ -2606,3 +2606,88 @@ extension ScooterModelsTests {
     }
 }
 
+
+// Bikes beside scooters, in beta (docs/bikes-beta.md).
+extension ScooterModelsTests {
+    func testTheVehicleChoiceNamesTheBikesInTheRequestAndShowsItsKinds() {
+        XCTAssertEqual(ScooterVehicleChoice.allCases, [.scooters, .bikes, .both])
+        XCTAssertEqual(ScooterVehicleChoice.allCases.map(\.queryValue), [nil, "bike", "scooter,bike"])
+        XCTAssertEqual(ScooterVehicleChoice.allCases.map(\.title), ["Scooters", "Bikes", "Both"])
+        XCTAssertEqual(ScooterVehicleChoice.allCases.map(\.includesScooters), [true, false, true])
+        XCTAssertEqual(ScooterVehicleChoice.allCases.map(\.includesBikes), [false, true, true])
+
+        func vehicle(_ kind: ScooterVehicleKind) -> Scooter {
+            Scooter(
+                provider: "lime", latitude: 47.3769, longitude: 8.5417, battery: 80, rangeMeters: nil,
+                vehicleID: "\(kind)", deepLink: nil, rentalURIs: nil, distanceMeters: 0, kind: kind
+            )
+        }
+        let kinds: [ScooterVehicleKind] = [.scooter, .ebike, .bike]
+        XCTAssertEqual(kinds.map { ScooterVehicleChoice.scooters.shows(vehicle($0)) }, [true, false, false])
+        XCTAssertEqual(kinds.map { ScooterVehicleChoice.bikes.shows(vehicle($0)) }, [false, true, true])
+        XCTAssertEqual(kinds.map { ScooterVehicleChoice.both.shows(vehicle($0)) }, [true, true, true])
+
+        // The answer's vehicle_type: none for a scooter, and a kind not known yet is a bike.
+        XCTAssertEqual(ScooterVehicleKind(vehicleType: nil), .scooter)
+        XCTAssertEqual(ScooterVehicleKind(vehicleType: "ebike"), .ebike)
+        XCTAssertEqual(ScooterVehicleKind(vehicleType: "bike"), .bike)
+        XCTAssertEqual(ScooterVehicleKind(vehicleType: "cargo_bike"), .bike)
+        XCTAssertEqual(kinds.map(\.tag), [nil, "E-bike", "Bike"])
+        XCTAssertEqual(kinds.map { String(format: $0.named, "Lime") }, ["Lime scooter", "Lime e-bike", "Lime bike"])
+        XCTAssertEqual(kinds.map(\.detailsHint), ["Shows scooter details", "Shows bike details", "Shows bike details"])
+        XCTAssertEqual(kinds.map(\.symbol), ["scooter", "bicycle", "bicycle"])
+        XCTAssertEqual(ScooterVehicleChoice.allCases.map(\.symbol), ["scooter", "bicycle", "scooter"])
+    }
+
+    /// Bikes alone say bike and bikes, both say vehicle and vehicles, and scooters every word they said before.
+    func testTheDockAndTheSearchBarSayBikesWithBikesAndVehiclesWithBoth() {
+        XCTAssertEqual(ScooterCountContext.nearby.label(for: 1, kinds: .bikes), "bike nearby")
+        XCTAssertEqual(ScooterCountContext.nearby.label(for: 3, kinds: .bikes), "bikes nearby")
+        XCTAssertEqual(ScooterCountContext.onThisMap.label(for: 1, kinds: .bikes), "bike on this map")
+        XCTAssertEqual(ScooterCountContext.onThisMap.label(for: 3, kinds: .bikes), "bikes on this map")
+        XCTAssertEqual(ScooterCountContext.nearby.label(for: 1, kinds: .both), "vehicle nearby")
+        XCTAssertEqual(ScooterCountContext.nearby.label(for: 3, kinds: .both), "vehicles nearby")
+        XCTAssertEqual(ScooterCountContext.onThisMap.label(for: 1, kinds: .both), "vehicle on this map")
+        XCTAssertEqual(ScooterCountContext.onThisMap.label(for: 0, kinds: .both), "vehicles on this map")
+        XCTAssertEqual(ScooterCountContext.nearby.label(for: 1), "scooter nearby")
+        // French counts nothing in the singular, bikes too.
+        XCTAssertEqual(ScooterCountContext.nearby.label(for: 0, kinds: .bikes, language: "fr"), "bike nearby")
+
+        XCTAssertEqual(ScooterDockHint.tapCity.text(kinds: .bikes), "Tap a city to see its bikes.")
+        XCTAssertEqual(ScooterDockHint.tapCity.text(kinds: .both), "Tap a city to see its vehicles.")
+        XCTAssertEqual(ScooterDockHint.tapCity.text, "Tap a city to see its scooters.")
+        XCTAssertEqual(ScooterDockHint.emptyArea.text(kinds: .bikes), "No bikes here right now. Zoom out or move the map.")
+        XCTAssertEqual(ScooterDockHint.emptyArea.text(kinds: .both), "No vehicles here right now. Zoom out or move the map.")
+
+        XCTAssertEqual(ScooterVehicleChoice.allCases.map(\.findingText), ["Finding scooters…", "Finding bikes…", "Finding vehicles…"])
+        XCTAssertEqual(
+            ScooterVehicleChoice.allCases.map(\.waitingText),
+            ["Waiting for scooter data", "Waiting for bike data", "Waiting for vehicle data"]
+        )
+        XCTAssertEqual(
+            ScooterVehicleChoice.allCases.map(\.noDataText),
+            ["No scooter data here yet", "No bike data here yet", "No vehicle data here yet"]
+        )
+        XCTAssertEqual(ScooterVehicleChoice.scooters.providerCount("Lime", count: 3), "Lime, 3 scooters")
+        XCTAssertEqual(ScooterVehicleChoice.bikes.providerCount("Lime", count: 1), "Lime, one bike")
+        XCTAssertEqual(ScooterVehicleChoice.bikes.providerCount("Lime", count: 12), "Lime, 12 bikes")
+        XCTAssertEqual(ScooterVehicleChoice.both.providerCount("Lime", count: 1), "Lime, one vehicle")
+        XCTAssertEqual(ScooterVehicleChoice.both.providerCount("Lime", count: 12), "Lime, 12 vehicles")
+
+        let served = ScooterSearchBarState.place(
+            MapDestination(title: "Zürich HB", point: GeoPoint(latitude: 47.3782, longitude: 8.5402))
+        )
+        XCTAssertEqual(served.subtitle(kinds: .bikes), "Bikes near this place")
+        XCTAssertEqual(served.subtitle(kinds: .both), "Vehicles near this place")
+        XCTAssertEqual(served.subtitle, "Scooters near this place")
+        XCTAssertEqual(served.accessibilityLabel(kinds: .bikes), "Showing bikes near \("Zürich HB".isolated)")
+        XCTAssertEqual(served.accessibilityLabel(kinds: .both), "Showing vehicles near \("Zürich HB".isolated)")
+        XCTAssertEqual(served.accessibilityLabel, "Showing scooters near \("Zürich HB".isolated)")
+        // Where no operator shares data, the place alone, in every mode.
+        let unserved = ScooterSearchBarState.place(
+            MapDestination(title: "Paradeplatz", point: GeoPoint(latitude: 46.7741, longitude: 8.1558))
+        )
+        XCTAssertEqual(unserved.accessibilityLabel(kinds: .bikes), "Paradeplatz")
+        XCTAssertEqual(unserved.subtitle(kinds: .both), String(localized: "Tap to search a city or address"))
+    }
+}
