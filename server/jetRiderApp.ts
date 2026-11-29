@@ -5,6 +5,7 @@ import { boundsContainPoint, haversineM } from '../src/lib/geo';
 import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
 import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterFeeds';
 import type { MapBounds, RidePricing, Vehicle } from '../src/lib/types';
+import type { BikeType } from '../src/lib/vehicleKinds';
 import { APP_MAP_WIDE_INTERVAL_MS } from './appMapCadence';
 import { Pacer } from './sweeps';
 
@@ -28,7 +29,10 @@ const COLLECTION_MS = 150_000;
 // than at 500 (under 150 ms at the median). A sweep makes as many requests either way, so the account's load each
 // cycle is the same, sooner.
 const REQUEST_SPACING_MS = 250;
-const SCOOTER_TYPES = new Set(['Scooter', 'EScooter']);
+// Urent's transport types, of which the map and polygons, asked withEBikes, list bikes beside the scooters. Since bikes
+// came in beta (docs/bikes-beta.md) a loose one is kept: `EBike` has a motor, `Bike` is pedalled, with no battery.
+const TRANSPORT_KINDS: Readonly<Record<string, 'scooter' | BikeType>> = { Scooter: 'scooter', EScooter: 'scooter', EBike: 'ebike', Bike: 'bike' };
+const kindOf = (type: string): 'scooter' | BikeType | undefined => Object.hasOwn(TRANSPORT_KINDS, type) ? TRANSPORT_KINDS[type] : undefined;
 const HIREABLE_STATES = new Set(['Available', 'AvailableWithoutGps']);
 const PARKING_ID = /^[A-Za-z0-9_-]{1,64}$/;
 const MODEL_NAME = /^[\p{L}\p{N} ._+()-]{1,64}$/u;
@@ -312,7 +316,11 @@ function reply(payload: unknown) {
   return data;
 }
 
-/** The map's reply: its loose scooters, and its parkings, complete unless the list stops at its cap on one holding scooters. */
+/**
+ * The map's reply: its loose scooters and bikes, and its parkings, complete unless the list stops at its cap on one
+ * holding scooters or bikes. `count` is every transport it lists, as before bikes were kept: the views it splits at.
+ * A bike whose record fails the checks is left out, where a scooter's fails the reply.
+ */
 export function parseJetRiderVehicles(payload: unknown): { count: number; vehicles: JetScooter[]; parkings: JetRiderParking[]; parkingsComplete: boolean } {
   const entries = object(reply(payload).entries);
   if (!entries || !Array.isArray(entries.transports) || !Array.isArray(entries.parkings)) throw new Error('Invalid JET rider map');
@@ -320,14 +328,20 @@ export function parseJetRiderVehicles(payload: unknown): { count: number; vehicl
   for (const item of entries.transports) {
     const transport = object(item);
     if (!transport || typeof transport.type !== 'string') throw new Error('Invalid JET rider transport');
-    if (!SCOOTER_TYPES.has(transport.type)) continue;
+    const kind = kindOf(transport.type);
+    if (!kind) continue;
     const point = position(transport.location);
     if (!transportId(transport.identifier) || !point || transport.batteryPercent != null &&
       (typeof transport.batteryPercent !== 'number' || !Number.isFinite(transport.batteryPercent) ||
-        transport.batteryPercent < 0 || transport.batteryPercent > 100)) throw new Error('Invalid JET rider scooter');
+        transport.batteryPercent < 0 || transport.batteryPercent > 100)) {
+      if (kind !== 'scooter') continue;
+      throw new Error('Invalid JET rider scooter');
+    }
+    // Every transport is named by the number it carries, a bike's as a scooter's: one id space.
     vehicles.push({ provider: 'jet', vehicle_id: `jet-rider:${transport.identifier}`, ...point,
-      battery: typeof transport.batteryPercent === 'number' ? Math.round(transport.batteryPercent) : null,
-      range_m: null, deep_link: null, rental_uris: rentalUris(transport.identifier), distance_m: null });
+      battery: kind !== 'bike' && typeof transport.batteryPercent === 'number' ? Math.round(transport.batteryPercent) : null,
+      range_m: null, deep_link: null, rental_uris: rentalUris(transport.identifier), distance_m: null,
+      ...kind !== 'scooter' && { vehicle_type: kind } });
   }
   const parkings: JetRiderParking[] = [];
   let lastEmpty = true;
@@ -343,8 +357,10 @@ export function parseJetRiderVehicles(payload: unknown): { count: number; vehicl
 }
 
 /**
- * Scooters of a polygon's or a parking's reply that can be hired, with their range; bikes and other states are left out,
- * and the ids of scooters in another state, as booked, go to `unhireable` (collectJetRiderRegion).
+ * Scooters and loose bikes of a polygon's or a parking's reply that can be hired, with their range; other states are
+ * left out, and the ids of those in another state, as booked, go to `unhireable` (collectJetRiderRegion). A bike in a
+ * parking is a docked one, not shown (docs/bikes-beta.md, phase 3): it goes to `unhireable` too, so that the map does
+ * not show it loose, and is no parking's scooter. A bike has no model, so it takes no price, and its card is not read.
  */
 function transports(items: unknown[], parkingId?: string, unhireable?: Set<string>): JetRiderTransport[] {
   if (items.length > 1000) throw new Error('Invalid JET rider map');
@@ -352,17 +368,31 @@ function transports(items: unknown[], parkingId?: string, unhireable?: Set<strin
   for (const item of items) {
     const transport = object(item);
     if (!transport || typeof transport.type !== 'string' || typeof transport.state !== 'string') throw new Error('Invalid JET rider transport');
-    if (!SCOOTER_TYPES.has(transport.type)) continue;
-    if (!HIREABLE_STATES.has(transport.state)) {
+    const kind = kindOf(transport.type);
+    if (!kind) continue;
+    const parking = parkingId ?? transport.parkingId;
+    if (!HIREABLE_STATES.has(transport.state) || kind !== 'scooter' && parking != null) {
       if (transportId(transport.identifier)) unhireable?.add(`jet-rider:${transport.identifier}`);
       continue;
     }
     const point = position(transport.location), charge = object(transport.charge);
-    const battery = charge?.batteryPercent, km = charge?.remainKm, parking = parkingId ?? transport.parkingId;
+    const battery = charge?.batteryPercent, km = charge?.remainKm;
     if (!transportId(transport.identifier) || !point || transport.charge != null && !charge ||
       battery != null && (typeof battery !== 'number' || !Number.isFinite(battery) || battery < 0 || battery > 1) ||
       km != null && (typeof km !== 'number' || !Number.isFinite(km) || km < 0 || km > 200) ||
-      parking != null && (typeof parking !== 'string' || !PARKING_ID.test(parking))) throw new Error('Invalid JET rider scooter');
+      parking != null && (typeof parking !== 'string' || !PARKING_ID.test(parking))) {
+      if (kind !== 'scooter') continue;
+      throw new Error('Invalid JET rider scooter');
+    }
+    if (kind !== 'scooter') {
+      // A pedal bike has no battery, and so no range of one; an e-bike has those the reply gives it.
+      const motor = kind === 'ebike';
+      result.push({ vehicle: { provider: 'jet', vehicle_id: `jet-rider:${transport.identifier}`, ...point,
+        battery: motor && typeof battery === 'number' ? Math.round(battery * 100) : null,
+        range_m: motor && typeof km === 'number' ? Math.round(km * 1000) : null,
+        deep_link: null, rental_uris: rentalUris(transport.identifier), distance_m: null, vehicle_type: kind } });
+      continue;
+    }
     const model = object(transport.model)?.name;
     result.push({ vehicle: { provider: 'jet', vehicle_id: `jet-rider:${transport.identifier}`, ...point,
       battery: typeof battery === 'number' ? Math.round(battery * 100) : null, range_m: typeof km === 'number' ? Math.round(km * 1000) : null,
@@ -441,7 +471,7 @@ export async function collectJetRiderRegion(system: RegionalScooterSystem,
   let requests = 0;
   const spend = () => { if (++requests > MAX_REQUESTS || Date.now() >= deadline) throw new Error('JET rider map exceeds the collection budget'); };
 
-  // The map lists each loose scooter, and only counts those standing in a parking.
+  // The map lists each loose scooter and bike, and only counts those standing in a parking.
   const loose = new Map<string, JetScooter>(), parkings = new Map<string, JetRiderParking>();
   async function mapTile(bounds: MapBounds, depth = 0): Promise<void> {
     let batch: ReturnType<typeof parseJetRiderVehicles> | undefined;
@@ -472,8 +502,10 @@ export async function collectJetRiderRegion(system: RegionalScooterSystem,
     if (parkingId) parked.set(parkingId, (parked.get(parkingId) ?? new Set()).add(vehicle.vehicle_id));
     if (model) models.set(vehicle.vehicle_id, model);
   };
+  // Sized and checked by the map's scooters alone, as before bikes were kept: the same boxes, the same requests. A
+  // loose bike no polygon lists is kept from the map, as a scooter is.
   async function polygonTile(bounds: MapBounds): Promise<void> {
-    const expectedLoose = [...loose.values()].filter(vehicle => boundsContainPoint(bounds, vehicle.lat, vehicle.lng));
+    const expectedLoose = [...loose.values()].filter(vehicle => !vehicle.vehicle_type && boundsContainPoint(bounds, vehicle.lat, vehicle.lng));
     const expectedParkings = [...parkings.values()].filter(parking => boundsContainPoint(bounds, parking.lat, parking.lng));
     const expected = expectedLoose.length + expectedParkings.reduce((sum, parking) => sum + parking.count, 0);
     if (!expected) return;

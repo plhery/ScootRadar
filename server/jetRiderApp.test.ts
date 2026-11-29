@@ -199,8 +199,8 @@ describe('JET rider session', () => {
 });
 
 describe('JET rider collection', () => {
-  it('lists loose scooters one by one, leaves bikes out, and keeps each parking with only its count', () => {
-    const payload = map([scooter(), { type: 'Bike' }, { type: 'EBike' }, { ...scooter('S.2'), batteryPercent: null }],
+  it('lists loose scooters one by one, leaves other types out, and keeps each parking with only its count', () => {
+    const payload = map([scooter(), { type: 'Moped' }, { type: 'Car' }, { ...scooter('S.2'), batteryPercent: null }],
       [parkingAt('p1', 3), { ...parkingAt('p2', 0), countBikes: 4 }]);
     const parsed = parseJetRiderVehicles(payload);
     expect(parsed.count).toBe(4); expect(parsed.vehicles).toHaveLength(2);
@@ -209,6 +209,23 @@ describe('JET rider collection', () => {
     expect(parsed.vehicles[1].battery).toBeNull();
     expect(parsed.parkings).toEqual([{ id: 'p1', lat: 41.71, lng: 44.77, count: 3 }, { id: 'p2', lat: 41.71, lng: 44.77, count: 0 }]);
     expect(parsed.parkingsComplete).toBe(true);
+  });
+
+  it('lists the loose bikes beside the scooters, an e-bike with its charge, a pedal bike with none, and skips a malformed one', () => {
+    const payload = map([scooter(), { ...scooter('E.1'), type: 'EBike', batteryPercent: 81 }, { ...scooter('B.1'), type: 'Bike', batteryPercent: 30 },
+      { type: 'Bike' }, { ...scooter('E.2'), type: 'EBike', batteryPercent: 140 }, { ...scooter('E.3'), type: 'EBike', location: null }]);
+    const parsed = parseJetRiderVehicles(payload);
+    // Every transport counts toward the view's split, as before bikes were kept.
+    expect(parsed.count).toBe(6);
+    expect(parsed.vehicles).toEqual([
+      { provider: 'jet', vehicle_id: 'jet-rider:S.123456', lat: 41.71, lng: 44.77, battery: 47, range_m: null, deep_link: null,
+        rental_uris: { ios: 'https://ure.su/j/S.123456', android: 'https://ure.su/j/S.123456', web: null }, distance_m: null },
+      { provider: 'jet', vehicle_id: 'jet-rider:E.1', lat: 41.71, lng: 44.77, battery: 81, range_m: null, deep_link: null,
+        rental_uris: { ios: 'https://ure.su/j/E.1', android: 'https://ure.su/j/E.1', web: null }, distance_m: null, vehicle_type: 'ebike' },
+      { provider: 'jet', vehicle_id: 'jet-rider:B.1', lat: 41.71, lng: 44.77, battery: null, range_m: null, deep_link: null,
+        rental_uris: { ios: 'https://ure.su/j/B.1', android: 'https://ure.su/j/B.1', web: null }, distance_m: null, vehicle_type: 'bike' },
+    ]);
+    expect(parsed.vehicles[0]).not.toHaveProperty('vehicle_type');
   });
 
   it('takes a full parking list as complete only when it ends on an empty parking', () => {
@@ -228,14 +245,32 @@ describe('JET rider collection', () => {
     const unhireable = new Set<string>();
     const parsed = parseJetRiderPolygon(polygonReply([hired('A.1', 41.71, 44.77, { parkingId: 'p1' }),
       hired('A.2', 41.71, 44.77, { charge: null, model: { name: 'Ninebot <b>' } }),
-      hired('A.3', 41.71, 44.77, { state: 'Booked' }), hired('B.1', 41.71, 44.77, { type: 'EBike' })]), unhireable);
-    // A scooter in a state that can't be hired is told apart, for the map's loose scooters (collectJetRiderRegion); a bike is not.
+      hired('A.3', 41.71, 44.77, { state: 'Booked' }), hired('M.1', 41.71, 44.77, { type: 'Moped' })]), unhireable);
+    // A scooter in a state that can't be hired is told apart, for the map's loose scooters (collectJetRiderRegion); another type is not.
     expect([...unhireable]).toEqual(['jet-rider:A.3']);
     expect(parsed).toEqual([{ vehicle: { provider: 'jet', vehicle_id: 'jet-rider:A.1', lat: 41.71, lng: 44.77, battery: 50, range_m: 15750,
       deep_link: null, rental_uris: { ios: 'https://ure.su/j/A.1', android: 'https://ure.su/j/A.1', web: null }, distance_m: null },
     parkingId: 'p1', model: 'Ninebot Max Plus' }, { vehicle: expect.objectContaining({ vehicle_id: 'jet-rider:A.2', battery: null, range_m: null }) }]);
     // A model name the map could not show is no model.
     expect(parsed[1]).not.toHaveProperty('parkingId'); expect(parsed[1]).not.toHaveProperty('model');
+  });
+
+  it('reads a polygon\'s loose bikes, an e-bike\'s charge and range as given, but no parked bike, no model and no malformed one', () => {
+    const unhireable = new Set<string>();
+    const parsed = parseJetRiderPolygon(polygonReply([hired('E.1', 41.71, 44.77, { type: 'EBike', model: { name: 'Urent E-bike' } }),
+      hired('B.1', 41.71, 44.77, { type: 'Bike', charge: { batteryPercent: 0.4, remainKm: 12 } }),
+      hired('E.2', 41.71, 44.77, { type: 'EBike', parkingId: 'p1' }), hired('B.2', 41.71, 44.77, { type: 'Bike', state: 'Booked' }),
+      hired('E.3', 41.71, 44.77, { type: 'EBike', charge: { batteryPercent: 47 } })]), unhireable);
+    expect(parsed).toEqual([
+      { vehicle: { provider: 'jet', vehicle_id: 'jet-rider:E.1', lat: 41.71, lng: 44.77, battery: 50, range_m: 15750, deep_link: null,
+        rental_uris: { ios: 'https://ure.su/j/E.1', android: 'https://ure.su/j/E.1', web: null }, distance_m: null, vehicle_type: 'ebike' } },
+      { vehicle: expect.objectContaining({ vehicle_id: 'jet-rider:B.1', battery: null, range_m: null, vehicle_type: 'bike' }) },
+    ]);
+    // A bike docked in a parking, or booked, is not shown loose from the map either.
+    expect([...unhireable].sort()).toEqual(['jet-rider:B.2', 'jet-rider:E.2']);
+    expect(parseJetRiderParking(parkingReply('p1', [hired('A.1'), hired('E.4', 41.71, 44.77, { type: 'EBike' })]), 'p1', unhireable))
+      .toEqual([expect.objectContaining({ parkingId: 'p1', vehicle: expect.objectContaining({ vehicle_id: 'jet-rider:A.1' }) })]);
+    expect(unhireable.has('jet-rider:E.4')).toBe(true);
   });
 
   it('reads a scooter card’s price by the minute and its start fee, in the country’s currency', () => {
@@ -343,6 +378,28 @@ describe('JET rider collection', () => {
     expect(await sweep('Booked')).toEqual({ polygons: 1, ranges: { 'jet-rider:A.1': 15750 } });
     expect(await sweep('Booked', 3)).toEqual({ polygons: 1, ranges: { 'jet-rider:A.1': 15750 } });
     expect(await sweep('Reserved', 3)).toEqual({ polygons: 1, ranges: { 'jet-rider:A.1': 15750 } });
+  });
+
+  it('keeps the loose bikes, and reads the same boxes, parkings and cards as from the scooters alone, pricing no bike', async () => {
+    // 200 loose bikes beside one scooter in a box: counted, they would split it (POLYGON_TARGET); the polygon lists none
+    // of them, which would count them missing. A parking holds two scooters and a docked bike, which counts for nothing.
+    const bikes = Array.from({ length: 200 }, (_, i) => ({ ...scooter(`E.${i}`, 41.703 + i * 0.00005, 44.763), type: 'EBike' }));
+    const vehicles = vi.fn().mockResolvedValue(map([scooter('A.1'), ...bikes, { ...scooter('B.1', 41.716, 44.776), type: 'Bike' }],
+      [parkingAt('p1', 2, 41.705, 44.765)]));
+    const polygon = vi.fn().mockResolvedValue(polygonReply([hired('A.1'), hired('P.1', 41.7051, 44.7651, { parkingId: 'p1' }),
+      hired('P.2', 41.7049, 44.7649, { parkingId: 'p1' }), hired('D.1', 41.705, 44.765, { type: 'EBike', parkingId: 'p1' }),
+      hired('B.1', 41.716, 44.776, { type: 'Bike' })]));
+    const transport = vi.fn().mockResolvedValue(card());
+    const client = api(vehicles, polygon, undefined, transport);
+    const result = await collectJetRiderRegion(system, client, new Map());
+    expect(polygon).toHaveBeenCalledTimes(1); expect(client.parking).not.toHaveBeenCalled();
+    expect(transport.mock.calls.map(call => call[0])).toEqual(['A.1']);
+    const byId = Object.fromEntries(result.vehicles.map(vehicle => [vehicle.vehicle_id, vehicle]));
+    expect(result.vehicles).toHaveLength(204); expect(byId['jet-rider:D.1']).toBeUndefined();
+    expect(byId['jet-rider:E.0']).toMatchObject({ vehicle_type: 'ebike', battery: 47, range_m: null });
+    expect(byId['jet-rider:B.1']).toMatchObject({ vehicle_type: 'bike', battery: null, range_m: null });
+    expect(byId['jet-rider:A.1'].pricing).toEqual({ currency: 'GEL', unlock_fee_minor_units: 100, minute_fee_minor_units: 32 });
+    expect(result.vehicles.filter(vehicle => vehicle.vehicle_type).every(vehicle => !vehicle.pricing)).toBe(true);
   });
 
   /** A polygon that lists the scooters in its view, but only 80 of them when it holds more than 50. */

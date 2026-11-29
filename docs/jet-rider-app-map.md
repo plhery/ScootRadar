@@ -57,7 +57,15 @@ Two further reads list every scooter, parked ones included:
   scooters of one parking, the same number as its `countScooters`.
 
 Only `Scooter` and `EScooter` entries in state `Available` or
-`AvailableWithoutGps` are kept. The map's list gives no state, so a loose
+`AvailableWithoutGps` are kept as scooters. Since bikes came in beta
+([bikes-beta.md](bikes-beta.md)), the loose bikes the map and polygons list
+beside them (`withEBikes=true`) are kept too, in the same states: `EBike` as
+`vehicle_type` `"ebike"`, with the charge and range the reply gives it, and
+`Bike`, pedalled, as `"bike"`, with neither. Any other type stays out. A
+bike standing in a parking, which the map counts as `countBikes`, is docked
+and not shown (phase 3), even where the map listed it loose before; a bike
+whose record fails the checks is left out, where a scooter's fails the
+sweep. A bike has no model, so no card is read for it and it has no price. The map's list gives no state, so a loose
 scooter it lists that a polygon or parking reply lists in another state, as
 `Booked`, is left out too; until 24 November 2026 it was published from the
 map, with no range or price. The collector publishes battery and range,
@@ -74,11 +82,13 @@ the polygons:
 1. The map covers each reviewed area with circles of at most five kilometres
    radius. A wide view stops at 500 loose transports, and lists 149 parkings
    at most, those holding something first. A reply with 400 or more
-   transports, before bike filtering or deduplication, or with 149 parkings
+   transports, bikes and other types included, before deduplication, or with 149 parkings
    of which the last still holds a scooter or bike, is replaced by four
    smaller views, to a depth of eight.
 2. Each area is then cut into boxes holding at most 150 scooters by the
-   map's count, loose ones plus each parking's `countScooters`. A box is read
+   map's count, loose ones plus each parking's `countScooters`; its bikes
+   count for nothing, so that the boxes and their requests are those of the
+   scooters alone, and a loose bike no polygon lists is kept from the map. A box is read
    as a polygon 60 metres wider, for scooters at the edge of a parking on
    its border. A reply missing more than 3% of the box's count, or more than
    two scooters, is read again as four quarters, down to boxes of 100 metres
@@ -221,7 +231,10 @@ deep-link mapper opens the scooter's card from the link's last segment, the
 read below. Without the app, the page sends an iPhone to the App Store, an
 Android phone to Google Play and anything else to jetshr.com. So every
 scooter of the rider map links there on iPhones and Android, and the website
-gives a computer no link, as it has no app to open. `ure.su` is the only host
+gives a computer no link, as it has no app to open. Since bikes came in beta,
+a bike links there too, by the identifier it carries in the same transport
+list; no bike's link has been opened, and the mapper reads a transport's
+identifier, not a scooter's. `ure.su` is the only host
 `data/providers.json` allows JET. Go Jet's signed-out map links no scooter.
 
 A scooter's card is `GET /api/v3/transports/{identifier}`, with `modelName`
