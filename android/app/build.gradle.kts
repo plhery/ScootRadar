@@ -70,6 +70,13 @@ android {
         }
     }
 
+    // No dependency report in an APK. AGP otherwise puts one, encrypted for Google, in the signing block of each APK it
+    // signs; F-Droid's check refuses it ("extra signing block 'Dependency metadata'", on 1.5.2 (17)'s APK, 29 November
+    // 2026), and its reproducible build ships our APK's signing block. Google Play reads the bundle's.
+    dependenciesInfo {
+        includeInApk = false
+    }
+
     buildFeatures {
         compose = true
         // The version the feedback mail and the review prompt name, and whether this is a debug build.
