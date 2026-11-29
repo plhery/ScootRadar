@@ -134,14 +134,29 @@ const scooter = (id = 'scooter-a', overrides: Record<string, unknown> = {}) => (
 const map = (...vehicles: unknown[]) => ({ data: { vehicle_groups: [{ group_type: 'scooter', vehicles }] } });
 
 describe('Voi map data', () => {
-  it('keeps only scooters, validates the region, and deduplicates repeated markers', () => {
-    const result = parseVoiVehicles(map(scooter(), scooter('bike', { category: 'ebike' }),
-      scooter('scooter-a', { battery: 71 }), scooter('unknown-charge', { battery: 130 })), '1');
+  it('keeps scooters, validates the region, and deduplicates repeated markers', () => {
+    const result = parseVoiVehicles(map(scooter(), scooter('scooter-a', { battery: 71 }),
+      scooter('unknown-charge', { battery: 130 })), '1');
     expect(result).toEqual([
       { id: 'scooter-a', lat: 59.33, lng: 18.07, battery: 71 },
       { id: 'unknown-charge', lat: 59.33, lng: 18.07, battery: null },
     ]);
     expect(() => parseVoiVehicles(map(scooter('wrong-region', { zone_id: '2' })), '1')).toThrow('requested region');
+  });
+
+  it('keeps the e-bikes listed beside the scooters, tagged, and no other category', () => {
+    const result = parseVoiVehicles({ data: { vehicle_groups: [{ group_type: 'scooter', vehicles: [scooter()] },
+      { group_type: 'bike', vehicles: [scooter('bike-a', { category: 'ebike', battery: 64 }), scooter('bike-b', { category: 'bike', battery: null }),
+        scooter('cargo', { category: 'cargo_bike' }), scooter('moped', { category: 'moped' })] }] } }, '1');
+    expect(result).toEqual([
+      { id: 'scooter-a', lat: 59.33, lng: 18.07, battery: 72 },
+      { id: 'bike-a', lat: 59.33, lng: 18.07, battery: 64, vehicle_type: 'ebike' },
+      { id: 'bike-b', lat: 59.33, lng: 18.07, battery: null, vehicle_type: 'ebike' },
+    ]);
+    // A bike of another zone, or one its checks refuse, is left out; neither fails the zone.
+    expect(parseVoiVehicles(map(scooter(), scooter('bike-c', { category: 'ebike', zone_id: '2' }),
+      scooter('', { category: 'ebike' }), scooter('bike-d', { category: 'ebike', location: { lat: NaN, lng: 18 } })), '1'))
+      .toEqual([{ id: 'scooter-a', lat: 59.33, lng: 18.07, battery: 72 }]);
   });
 
   it('rounds a fractional charge to a whole percent, which the iPhone app needs to read the answer', () => {
@@ -150,7 +165,7 @@ describe('Voi map data', () => {
 
   it('distinguishes empty scooter maps from changed schemas and invalid positions', () => {
     expect(parseVoiVehicles({ data: { vehicle_groups: [] } }, '1')).toEqual([]);
-    expect(parseVoiVehicles(map(scooter('bike', { category: 'ebike' })), '1')).toEqual([]);
+    expect(parseVoiVehicles(map(scooter('moped', { category: 'moped' })), '1')).toEqual([]);
     expect(() => parseVoiVehicles({ data: {} }, '1')).toThrow('Invalid Voi map');
     expect(() => parseVoiVehicles({ data: { vehicle_groups: [{}] } }, '1')).toThrow('Invalid Voi vehicle group');
     expect(() => parseVoiVehicles(map(scooter('bad', { location: { lat: NaN, lng: 18 } })), '1')).toThrow('Invalid Voi scooter');
@@ -160,11 +175,17 @@ describe('Voi map data', () => {
     const system: RegionalScooterSystem = { id: 'voi_se_1', country: 'SE', provider: 'voi', city: 'Stockholm',
       center: [59.33, 18.07], bounds: { south: 59.2, north: 59.5, west: 17.8, east: 18.4 },
       discoveryUrl: 'https://api.voiapp.io/v2/rides/vehicles', voiAppZone: '1' };
-    const api = { vehicles: vi.fn(async () => map(scooter(), scooter('outside', { location: { lat: 60, lng: 18 } }))) };
+    const api = { vehicles: vi.fn(async () => map(scooter(), scooter('outside', { location: { lat: 60, lng: 18 } }),
+      scooter('bike-a', { category: 'ebike', battery: 40, location: { lat: 59.34, lng: 18.06 } }))) };
     const result = await collectVoiRegion(system, api);
+    expect(api.vehicles).toHaveBeenCalledTimes(1);
     expect(api.vehicles).toHaveBeenCalledWith('1');
     expect(result.stale).toBe(false);
     expect(result.vehicles).toEqual([{ provider: 'voi', vehicle_id: 'voi_se_1:scooter-a',
-      lat: 59.33, lng: 18.07, battery: 72, range_m: null, deep_link: null, distance_m: null }]);
+      lat: 59.33, lng: 18.07, battery: 72, range_m: null, deep_link: null, distance_m: null },
+    { provider: 'voi', vehicle_id: 'voi_se_1:bike-a', lat: 59.34, lng: 18.06, battery: 40, range_m: null, deep_link: null,
+      distance_m: null, vehicle_type: 'ebike' }]);
+    expect(result.vehicles[0]).not.toHaveProperty('vehicle_type');
+    expect(result.vehicles[1]).not.toHaveProperty('pricing');
   });
 });

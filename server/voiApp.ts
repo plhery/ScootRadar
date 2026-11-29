@@ -172,7 +172,15 @@ export class VoiClient {
   }
 }
 
-interface VoiScooter { id: string; lat: number; lng: number; battery: number | null }
+interface VoiScooter { id: string; lat: number; lng: number; battery: number | null; vehicle_type?: 'ebike' }
+/**
+ * A Voi category that names a bike. The map lists Voi's e-bikes beside its scooters, whatever the query asks
+ * (docs/voi-app-map.md), and Voi rents no pedal bike, so each is an e-bike. The repository does not record the
+ * category's exact spelling (the tests' "ebike" is the fixture's): "bike" and "ebike", with or without a
+ * separator, are taken, and any other category, a cargo bike's or a moped's, stays out.
+ */
+const VOI_BIKE = /^e?[-_]?bike$/i;
+/** The scooters and e-bikes of a zone's map, once each. A bike its checks refuse, or of another zone, is left out, never failing the zone. */
 export function parseVoiVehicles(payload: unknown, zoneId: string): VoiScooter[] {
   const groups = object(object(payload)?.data)?.vehicle_groups;
   if (!Array.isArray(groups)) throw new Error('Invalid Voi map response');
@@ -183,15 +191,23 @@ export function parseVoiVehicles(payload: unknown, zoneId: string): VoiScooter[]
     for (const entry of entries) {
       const vehicle = object(entry);
       if (!vehicle || typeof vehicle.category !== 'string') throw new Error('Invalid Voi vehicle');
-      if (vehicle.category !== 'scooter') continue;
-      if (String(vehicle.zone_id) !== zoneId) throw new Error('Voi map does not match its requested region');
+      const bike = vehicle.category !== 'scooter';
+      if (bike && !VOI_BIKE.test(vehicle.category)) continue;
       const location = object(vehicle.location);
-      if (typeof vehicle.id !== 'string' || !vehicle.id || typeof location?.lat !== 'number' ||
-        typeof location.lng !== 'number' || !Number.isFinite(location.lat) || !Number.isFinite(location.lng) ||
-        Math.abs(location.lat) > 90 || Math.abs(location.lng) > 180) throw new Error('Invalid Voi scooter');
+      const valid = typeof vehicle.id === 'string' && vehicle.id !== '' && typeof location?.lat === 'number' &&
+        typeof location.lng === 'number' && Number.isFinite(location.lat) && Number.isFinite(location.lng) &&
+        Math.abs(location.lat) <= 90 && Math.abs(location.lng) <= 180;
+      if (bike) {
+        if (!valid || String(vehicle.zone_id) !== zoneId) continue;
+      } else {
+        if (String(vehicle.zone_id) !== zoneId) throw new Error('Voi map does not match its requested region');
+        if (!valid) throw new Error('Invalid Voi scooter');
+      }
       const battery = typeof vehicle.battery === 'number' && Number.isFinite(vehicle.battery) &&
         vehicle.battery >= 0 && vehicle.battery <= 100 ? Math.round(vehicle.battery) : null;
-      vehicles.set(vehicle.id, { id: vehicle.id, lat: location.lat, lng: location.lng, battery });
+      // One id for each of Voi's vehicles, its category a field of the same record: a bike's is never a scooter's.
+      const id = vehicle.id as string, { lat, lng } = location as { lat: number; lng: number };
+      vehicles.set(id, { id, lat, lng, battery, ...bike && { vehicle_type: 'ebike' as const } });
     }
   }
   return [...vehicles.values()];
@@ -205,6 +221,7 @@ export async function collectVoiRegion(system: RegionalScooterSystem, api: Pick<
     vehicles: vehicles.filter(vehicle => boundsContainPoint(system.bounds, vehicle.lat, vehicle.lng)).map(vehicle => ({
       provider: 'voi', vehicle_id: `${system.id}:${vehicle.id}`, lat: vehicle.lat, lng: vehicle.lng,
       battery: vehicle.battery, range_m: null, deep_link: null, distance_m: null,
+      ...vehicle.vehicle_type && { vehicle_type: vehicle.vehicle_type },
     })) };
 }
 

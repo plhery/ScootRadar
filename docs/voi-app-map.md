@@ -63,8 +63,13 @@ requests across all Voi regions for the provider's Retry-After interval.
 `GET /v2/rides/vehicles?zone_id=<id>&include_suggestion=false` carries
 `X-Access-Token`. The response's `data.vehicle_groups[].vehicles` contains
 both bikes and scooters, even with the app's scooter category query filter.
-The parser therefore keeps only `category === "scooter"`, requires the exact
-zone id and valid coordinates, and deduplicates by vehicle id. `locked: true`
+The parser keeps `category === "scooter"`, requires the exact zone id and
+valid coordinates, and deduplicates by vehicle id. Since 29 November 2026 it
+keeps the bikes too, in beta ([bikes-beta.md](bikes-beta.md)), as
+`vehicle_type` `ebike`, as Voi rents no pedal bike: a category of `bike` or
+`ebike`, with or without a separator (the exact spelling is not recorded
+here). A bike of another zone, or one that fails the checks, is left out
+rather than failing the zone; any other category stays out. `locked: true`
 is normal for a parked scooter and does not mean it is unavailable.
 
 Battery is a percentage. Range, fares, vehicle-specific rental links, parking
