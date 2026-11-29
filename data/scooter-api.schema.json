@@ -27,6 +27,12 @@
       "type": "object",
       "additionalProperties": { "type": "integer", "minimum": 0 }
     },
+    "bikeProviders": {
+      "description": "Of providers, the bikes: each app's count of them, by provider, for the filters to count scooters and bikes apart. Absent where the answer holds none.",
+      "x-swift-name": "bikeProviders",
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 1 }
+    },
     "batteryRanges": {
       "description": "How far a full battery takes, pessimistically, each app's scooters in view that report a battery and no range, in metres, by provider (data/battery-full-ranges.json): the range filter, minRange, judges such a scooter by its battery times its app's figure, so it keeps one when battery × figure ≥ minRange × 100 in whole numbers. Only the apps with such scooters in view, whatever the provider filter and the minimum, for the filters to say what battery each needs. A battery-only scooter of an app missing from it takes 10000.",
       "type": "object",
@@ -209,6 +215,12 @@
             { "type": "number", "minimum": 0 },
             { "type": "null" }
           ]
+        },
+        "vehicle_type": {
+          "description": "What the vehicle is where it is not a standing e-scooter: \"ebike\", a bike with a motor, or \"bike\", one without. Absent for a scooter. Only an answer to a request whose vehicles parameter asks for bikes holds any, so the apps that never send it are given scooters alone, as before. A plain string, not an enum, so that a kind a client does not know yet does not fail its whole answer: a client shows such a vehicle as a bike.",
+          "x-swift-name": "vehicleType",
+          "type": "string",
+          "minLength": 1
         }
       }
     },
@@ -266,6 +278,11 @@
           "maximum": 180
         },
         "count": { "type": "integer", "minimum": 1 },
+        "bikes": {
+          "description": "Of count, the bikes (vehicles with a vehicle_type): absent where there are none.",
+          "type": "integer",
+          "minimum": 1
+        },
         "city": { "type": "string", "minLength": 1 },
         "providers": {
           "type": "object",

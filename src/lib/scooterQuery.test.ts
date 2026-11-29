@@ -104,6 +104,20 @@ describe('parseScooterQuery', () => {
     expect(both.ok && [both.query.minBattery, both.query.minRange]).toEqual([60, 5000]);
   });
 
+  it('asks for scooters alone unless vehicles= asks for bikes, and refuses a kind it does not know', () => {
+    const asked = (vehicles?: string) => {
+      const parsed = parseScooterQuery(new URLSearchParams(vehicles === undefined ? {} : { vehicles }));
+      return parsed.ok ? [...parsed.query.vehicleKinds ?? []].sort() : parsed.error;
+    };
+    // Scooters alone are asked as every app built before bikes asks: with no kinds at all.
+    expect(asked()).toEqual([]);
+    expect(asked('scooter')).toEqual([]);
+    expect(asked('bike')).toEqual(['bike']);
+    expect(asked('scooter,bike')).toEqual(['bike', 'scooter']);
+    expect(asked('')).toBe('Unknown vehicle type');
+    expect(asked('moped')).toBe('Unknown vehicle type');
+  });
+
   it('rejects unknown providers and non-integer battery and range values', () => {
     expect(parseScooterQuery(new URLSearchParams({ provider: 'unknown' }))).toEqual({
       ok: false,

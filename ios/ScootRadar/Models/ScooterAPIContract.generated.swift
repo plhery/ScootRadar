@@ -60,6 +60,7 @@ struct ScooterVehiclePayload: Decodable, Sendable {
     let rentalURIs: ScooterRentalURIsPayload?
     let pricing: ScooterRidePricingPayload?
     let distanceMeters: Double?
+    let vehicleType: String?
 
     private enum CodingKeys: String, CodingKey {
         case provider
@@ -72,6 +73,7 @@ struct ScooterVehiclePayload: Decodable, Sendable {
         case rentalURIs = "rental_uris"
         case pricing
         case distanceMeters = "distance_m"
+        case vehicleType = "vehicle_type"
     }
 }
 
@@ -91,6 +93,7 @@ struct ScooterClusterPayload: Decodable, Sendable {
     let latitude: Double
     let longitude: Double
     let count: Int
+    let bikes: Int?
     let city: String?
     let providers: [String: Int]
 
@@ -99,6 +102,7 @@ struct ScooterClusterPayload: Decodable, Sendable {
         case latitude = "lat"
         case longitude = "lng"
         case count
+        case bikes
         case city
         case providers
     }
@@ -135,6 +139,7 @@ struct ScooterAPIResponsePayload: Decodable, Sendable {
     let clusters: [ScooterClusterPayload]
     let lastSeen: ScooterLastSeenPayload?
     let providers: [String: Int]
+    let bikeProviders: [String: Int]?
     let batteryRanges: [String: Int]?
     let meta: ScooterResponseMetadataPayload
 }

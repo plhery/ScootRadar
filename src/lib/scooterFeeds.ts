@@ -23,6 +23,7 @@ import { skippedSources, type FeedSourceStatus, type ScooterSource } from '@/lib
 import { SERVICE_CLIENT, SERVICE_CONTACT, SERVICE_USER_AGENT } from '@/lib/serviceIdentity';
 import { feedPaused } from '@/lib/seasonalPauses';
 import { isElectricScooter, type GbfsVehicleType } from '@/lib/scooterTypes';
+import type { VehicleKind } from '@/lib/vehicleKinds';
 import { systemServesPoint } from '@/lib/townOutlines';
 import type { MapBounds, Vehicle } from '@/lib/types';
 import { legacyRentalLink, normalizeRentalUris } from '@/lib/rentalLinks';
@@ -234,6 +235,11 @@ export interface FeedQuery {
    */
   minRange?: number;
   providers?: Set<string>;
+  /**
+   * The kinds of vehicle asked for (vehicleKinds.ts): scooters alone where absent, as every request before bikes.
+   * The range and battery minimums judge scooters alone: a bike rides without a charge.
+   */
+  vehicleKinds?: ReadonlySet<VehicleKind>;
   outsideCoverage?: boolean;
 }
 

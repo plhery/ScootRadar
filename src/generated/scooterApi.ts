@@ -40,6 +40,7 @@ export interface Vehicle {
   rental_uris?: RentalUris;
   pricing?: RidePricing;
   distance_m: number | null;
+  vehicle_type?: string;
 }
 
 export interface LastSeen {
@@ -58,6 +59,7 @@ export interface ScooterCluster {
   lat: number;
   lng: number;
   count: number;
+  bikes?: number;
   city?: string;
   providers: Record<string, number>;
 }
@@ -93,6 +95,7 @@ export interface ScooterResponse {
   clusters: ScooterCluster[];
   lastSeen?: LastSeen;
   providers: Record<string, number>;
+  bikeProviders?: Record<string, number>;
   batteryRanges?: Record<string, number>;
   meta: ScooterResponseMeta;
 }

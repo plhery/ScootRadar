@@ -2,6 +2,7 @@ import type { FeedQuery } from '@/lib/scooterFeeds';
 import { coverageIntersects, MOBILITY_COVERAGE, SUPPORTED_MOBILITY_BOUNDS } from '@/lib/feedCoverage';
 import { boundsIntersection, lngSpan } from '@/lib/geo';
 import { PROVIDERS } from '@/lib/types';
+import { parseVehicleKinds } from '@/lib/vehicleKinds';
 
 export const MAX_SCOOTER_RESULTS = 25_000;
 
@@ -75,6 +76,10 @@ export function parseScooterQuery(params: URLSearchParams): ScooterQueryResult {
     providers = new Set(requestedProviders);
   }
 
+  // Scooters alone unless the request asks for bikes: the apps built before them never do.
+  const vehicleKinds = parseVehicleKinds(params.get('vehicles'));
+  if (!vehicleKinds) return { ok: false, error: 'Unknown vehicle type' };
+
   const requestedBounds = { south, west, north, east };
   const supportedBounds = boundsIntersection(requestedBounds, SUPPORTED_MOBILITY_BOUNDS);
 
@@ -86,6 +91,7 @@ export function parseScooterQuery(params: URLSearchParams): ScooterQueryResult {
       minBattery,
       minRange,
       providers,
+      ...(vehicleKinds.has('bike') ? { vehicleKinds } : {}),
       outsideCoverage: !coverageIntersects(MOBILITY_COVERAGE, requestedBounds),
     },
     zoom,
