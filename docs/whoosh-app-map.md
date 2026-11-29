@@ -143,7 +143,15 @@ from -71.5704 to -71.57184.
 
 Positions are `state.position.point.{lat,lng}`. Battery is `battery.power`;
 `battery.distanceToCharge.amount` defaults to kilometres in the app's
-amount-unit mapper. The collector excludes known bike models and retains
+amount-unit mapper. The search, though asked for `type: ["scooter"]`, lists
+bikes too, by model. Since bikes came in beta ([bikes-beta.md](bikes-beta.md))
+they are kept beside the scooters: `NB_A200` and `NB_B100`, Ninebot's, which
+builds vehicles with a motor only, as `vehicle_type` `"ebike"`, and `BIKE` as
+`"ebike"` when it reports a charge, `"bike"` with neither battery nor range
+otherwise, as the map says nothing of its motor. A bike whose position fails
+the checks, or lies outside its view, is left out, where a scooter's fails the
+sweep; a view still splits on every device it lists, so a sweep asks the views
+it asked before. Whoosh's map gives no price. The collector retains
 unknown battery/range values as null. No rider profile or phone number enters
 the vehicle snapshot, and no booking or ride endpoint is called.
 

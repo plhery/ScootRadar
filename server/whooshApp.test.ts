@@ -59,14 +59,29 @@ async function fixture(options: { closed?: boolean; map?: (body: Record<string, 
 }
 
 describe('Whoosh map contract', () => {
-  it('reads the nested point, defaults range to kilometres, and excludes bikes', () => {
-    expect(parseWhooshVehicles({ devices: [device(), { ...device(2), model: 'NB_A200' }] })).toEqual([
+  it('reads the nested point and defaults range to kilometres', () => {
+    expect(parseWhooshVehicles({ devices: [device()] })).toEqual([
       { id: id(1), lat: 1.01, lng: 2.01, battery: 80, range: 19000 },
     ]);
     expect(() => parseWhooshVehicles({ error: { message: 'not a fleet' } })).toThrow();
     expect(() => parseWhooshVehicles({ devices: [{ ...device(), state: { position: { point: { lat: 91, lng: 2 } } } }] })).toThrow();
     expect(parseWhooshVehicles({ devices: [{ ...device(), battery: { power: 101, distanceToCharge: { amount: -1 } } }] })[0])
       .toMatchObject({ battery: null, range: null });
+  });
+
+  it('keeps the bikes it lists beside the scooters, Ninebot\'s as e-bikes, a BIKE as one when it reports a charge', () => {
+    const vehicles = parseWhooshVehicles({ devices: [device(), { ...device(2), model: 'NB_A200' },
+      { ...device(3), model: 'NB_B100', battery: { power: null } }, { ...device(4), model: 'BIKE', battery: { power: 55 } },
+      { ...device(5), model: 'BIKE', battery: { distanceToCharge: { amount: 7 } } }, { ...device(6), model: 'NB_A200', state: { status: 'IN_USE' } },
+      { ...device(7), model: 'BIKE', state: { position: { point: { lat: 91, lng: 2 } } } }] });
+    expect(vehicles).toEqual([
+      { id: id(1), lat: 1.01, lng: 2.01, battery: 80, range: 19000 },
+      { id: id(2), lat: 1.01, lng: 2.01, battery: 80, range: 19000, vehicle_type: 'ebike' },
+      { id: id(3), lat: 1.01, lng: 2.01, battery: null, range: null, vehicle_type: 'ebike' },
+      { id: id(4), lat: 1.01, lng: 2.01, battery: 55, range: null, vehicle_type: 'ebike' },
+      // No charge, no motor that the map tells of: pedalled, with no range either.
+      { id: id(5), lat: 1.01, lng: 2.01, battery: null, range: null, vehicle_type: 'bike' },
+    ]);
   });
 
   it('rounds a fractional charge to a whole percent, which the iPhone app needs to read the answer', () => {
@@ -153,6 +168,17 @@ describe('Whoosh map contract', () => {
     const results = await Promise.all([client.vehicles(REGION, coverage), client.vehicles(REGION, coverage)]);
     expect(results.map(r => r.length)).toEqual([1, 1]);
     expect(counts()).toEqual({ maps: 2, renewals: 1 });
+  });
+
+  it('publishes the bikes of its views, splits on every device as before, and leaves out a bike outside its view', async () => {
+    const bike = (n: number, lat?: number, lng?: number) => ({ ...device(n, lat, lng), model: 'NB_A200' });
+    const { client, counts } = await fixture({ map: (_body, count) => json({ devices: count === 1
+      ? [...Array.from({ length: 299 }, (_, i) => bike(i + 10)), device(1)] : [device(count), bike(count + 500), bike(count + 900, 1.5, 2.5)] }) });
+    const found = await client.vehicles(REGION, coverage);
+    // The first view's 300 devices split it in four, 299 of them bikes.
+    expect(counts().maps).toBe(5);
+    expect(found.filter(vehicle => vehicle.vehicle_type === 'ebike').map(vehicle => vehicle.id).sort()).toEqual([502, 503, 504, 505].map(id).sort());
+    expect(found.filter(vehicle => !vehicle.vehicle_type)).toHaveLength(4);
   });
 
   it('subdivides a capped response and deduplicates scooters on shared boundaries', async () => {

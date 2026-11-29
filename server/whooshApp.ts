@@ -5,6 +5,7 @@ import { boundsContainPoint } from '../src/lib/geo';
 import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
 import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterFeeds';
 import type { MapBounds, Vehicle } from '../src/lib/types';
+import type { BikeType } from '../src/lib/vehicleKinds';
 import { Pacer, SweepProgress, nearestFirst } from './sweeps';
 
 const ORIGIN = 'https://api.whoosh.bike';
@@ -31,7 +32,7 @@ interface Credentials { version: 1; clientId: string; apiKey: string; refreshTok
 interface Lease { idToken: string; accessToken: string; expiresAt: number; credentials: Credentials }
 interface Options { sessionPath?: string; fetch?: typeof fetch; now?: () => number; intervalMs?: number; timeoutMs?: number }
 interface Metadata { closed: boolean; areas: MapBounds[]; expiresAt: number }
-interface WhooshScooter { id: string; lat: number; lng: number; battery: number | null; range: number | null }
+interface WhooshScooter { id: string; lat: number; lng: number; battery: number | null; range: number | null; vehicle_type?: BikeType }
 /** A sweep's scooters as it finds them, and a call for each view it finishes. */
 interface WhooshSweep { found: Map<string, WhooshScooter>; done(view: MapBounds): void }
 
@@ -120,6 +121,17 @@ export function whooshMapViews(areas: readonly MapBounds[], coverage: MapBounds)
   return targets;
 }
 
+/**
+ * The bike models the map lists beside its scooters, though asked for scooters. NB_A200 and NB_B100 are Ninebot's,
+ * which builds vehicles with a motor only; BIKE says nothing of one, so it is an e-bike when it reports a charge
+ * (docs/bikes-beta.md), and pedalled otherwise.
+ */
+const BIKE_MODELS: Readonly<Record<string, BikeType | 'charged'>> = { NB_A200: 'ebike', NB_B100: 'ebike', BIKE: 'charged' };
+
+/**
+ * The rentable scooters of a reply, and since bikes came in beta its bikes, each tagged with its `vehicle_type`. A
+ * scooter whose position fails the checks fails the reply; such a bike is left out.
+ */
 export function parseWhooshVehicles(payload: unknown): WhooshScooter[] {
   const devices = object(payload)?.devices;
   if (!Array.isArray(devices)) throw new Error('Invalid Whoosh map response');
@@ -128,21 +140,29 @@ export function parseWhooshVehicles(payload: unknown): WhooshScooter[] {
     const device = object(entry);
     if (!device || typeof device.id !== 'string' || !regionId(device.id)) throw new Error('Invalid Whoosh vehicle identity');
     if (typeof device.model !== 'string' || !device.model) throw new Error('Invalid Whoosh vehicle model');
-    if (['BIKE', 'NB_A200', 'NB_B100'].includes(device.model)) continue;
+    const bike = Object.hasOwn(BIKE_MODELS, device.model) ? BIKE_MODELS[device.model] : undefined;
     const state = object(device.state);
     if (['UNAVAILABLE', 'RESERVED', 'IN_USE', 'DISABLED', 'OFFLINE'].includes(String(state?.status))) continue;
     const point = object(object(state?.position)?.point);
     if (typeof point?.lat !== 'number' || typeof point.lng !== 'number' || !Number.isFinite(point.lat) ||
-      !Number.isFinite(point.lng) || Math.abs(point.lat) > 85 || Math.abs(point.lng) > 180) throw new Error('Invalid Whoosh scooter position');
+      !Number.isFinite(point.lng) || Math.abs(point.lat) > 85 || Math.abs(point.lng) > 180) {
+      if (bike) continue;
+      throw new Error('Invalid Whoosh scooter position');
+    }
     const battery = object(device.battery), distance = object(battery?.distanceToCharge);
     const power = battery?.power;
     const range = distance?.amount;
     const unit = distance?.unit;
+    const charge = typeof power === 'number' && Number.isFinite(power) && power >= 0 && power <= 100 ? Math.round(power) : null;
+    const kind = bike === 'charged' ? charge === null ? 'bike' : 'ebike' : bike;
+    // A pedal bike has no battery, and so no range of one.
+    const motor = kind !== 'bike';
     vehicles.set(device.id, { id: device.id, lat: point.lat, lng: point.lng,
-      battery: typeof power === 'number' && Number.isFinite(power) && power >= 0 && power <= 100 ? Math.round(power) : null,
+      battery: motor ? charge : null,
       // The app's amount-unit mapper defaults a missing distance unit to kilometres.
-      range: typeof range === 'number' && Number.isFinite(range) && range >= 0 && range <= 200 &&
-        (unit === undefined || unit === 'km') ? Math.round(range * 1000) : null });
+      range: motor && typeof range === 'number' && Number.isFinite(range) && range >= 0 && range <= 200 &&
+        (unit === undefined || unit === 'km') ? Math.round(range * 1000) : null,
+      ...kind && { vehicle_type: kind } });
   }
   return [...vehicles.values()];
 }
@@ -335,6 +355,7 @@ export class WhooshClient {
       const devices = object(data)?.devices;
       const parsed = parseWhooshVehicles(data);
       if (!Array.isArray(devices)) throw new Error('Invalid Whoosh map response');
+      // Every device the view lists, bikes as before: the views a sweep asks are those it asked.
       if (devices.length >= VIEW_LIMIT) {
         if (Math.min(bounds.north - bounds.south, bounds.east - bounds.west) < MIN_VIEW_SPAN) {
           throw new Error('Whoosh view remains capped after subdivision');
@@ -349,6 +370,8 @@ export class WhooshClient {
         // Like the app, requests round to six decimals; allow that rounding at a shared edge.
         if (!boundsContainPoint({ south: bounds.south - 0.000001, north: bounds.north + 0.000001,
           west: bounds.west - 0.000001, east: bounds.east + 0.000001 }, vehicle.lat, vehicle.lng)) {
+          // A bike checked no more than this, before bikes were kept: one outside the view is left out.
+          if (vehicle.vehicle_type) continue;
           throw new Error('Whoosh scooter is outside its requested view');
         }
         if (boundsContainPoint(coverage, vehicle.lat, vehicle.lng)) vehicles.set(vehicle.id, vehicle);
@@ -369,7 +392,7 @@ export async function collectWhooshRegion(system: RegionalScooterSystem,
   if (await api.seasonOver(system.whooshAppRegion)) return { observedAt: Date.now(), stale: false, vehicles: [], seasonOver: true };
   const published = (vehicle: WhooshScooter): Vehicle => ({ provider: 'whoosh',
     vehicle_id: `${system.id}:${vehicle.id}`, lat: vehicle.lat, lng: vehicle.lng, battery: vehicle.battery,
-    range_m: vehicle.range, deep_link: null, distance_m: null });
+    range_m: vehicle.range, deep_link: null, distance_m: null, ...vehicle.vehicle_type && { vehicle_type: vehicle.vehicle_type } });
   const found = new Map<string, WhooshScooter>();
   const progress = new SweepProgress(() => [...found.values()].map(published));
   const vehicles = await api.vehicles(system.whooshAppRegion, system.bounds, { found, done: view => progress.done(view) });
