@@ -11,6 +11,7 @@ import {
   scooterLoading,
   scooterQueryKey,
   scooterQueryParams,
+  scooterQueryString,
   VIEWPORT_FETCH_PADDING,
   viewportFetchBounds,
   type ScooterDataEvent,
@@ -74,6 +75,31 @@ describe('scooter query', () => {
     expect(scooterQueryParams({ ...query, zoom: 14, minRange: 4828 }).toString())
       .toBe('south=47.36123&west=8.52000&north=47.39000&east=8.57000&zoom=14&minRange=4828');
     expect(scooterQueryParams({ ...query, minRange: 0 }).has('minRange')).toBe(false);
+  });
+
+  // docs/bikes-beta.md: a request that names no vehicles is given scooters alone, as every app built before them asks.
+  it('asks for scooters as before bikes, byte for byte, and names bikes only when they are shown', () => {
+    const before = 'south=47.36123&west=8.52000&north=47.39000&east=8.57000&zoom=16';
+    expect(scooterQueryString(query)).toBe(before);
+    expect(scooterQueryString({ ...query, vehicles: 'scooter' })).toBe(before);
+    expect(scooterQueryString({ ...query, vehicles: 'bike' })).toBe(`${before}&vehicles=bike`);
+    // A plain comma, as the apps write it: the edge caches the answer under the address as it is written.
+    expect(scooterQueryString({ ...query, vehicles: 'both' })).toBe(`${before}&vehicles=scooter,bike`);
+    expect(scooterQueryString({ ...query, zoom: 14, minRange: 4828, vehicles: 'both' }))
+      .toBe('south=47.36123&west=8.52000&north=47.39000&east=8.57000&zoom=14&minRange=4828&vehicles=scooter,bike');
+  });
+
+  it('gives each mode its own key, and Scooters the key it had', () => {
+    expect(scooterQueryKey({ ...query, vehicles: 'scooter' })).toBe(scooterQueryKey(query));
+    const keys = new Set((['scooter', 'bike', 'both'] as const).map(vehicles => scooterQueryKey({ ...query, vehicles })));
+    expect(keys.size).toBe(3);
+  });
+
+  it('is a request the cache takes for every mode', () => {
+    for (const vehicles of ['scooter', 'bike', 'both'] as const) {
+      const parsed = parseScooterQuery(new URLSearchParams(scooterQueryString({ ...query, vehicles })));
+      expect(parsed.ok).toBe(true);
+    }
   });
 });
 

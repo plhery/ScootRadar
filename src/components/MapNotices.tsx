@@ -6,6 +6,8 @@ import { useI18n } from '@/lib/i18n';
 import { failureReasonKey, type LoadFailure } from '@/lib/loadFailure';
 import type { LiveLocationError } from '@/lib/useLiveLocation';
 import { formatUiText, type UiText } from '@/lib/uiText';
+import type { VehicleMode } from '@/lib/vehicleMode';
+import { vehicleText, vehicleWord } from '@/lib/vehicleWords';
 import Icon from './Icon';
 
 interface MapNoticesProps {
@@ -28,6 +30,8 @@ interface MapNoticesProps {
   onDismissLocation: () => void;
   /** Under them, while nothing went wrong: the invitation to test the Android app. */
   children?: ReactNode;
+  /** What the map shows, which the notices name: scooters, bikes, or both. */
+  vehicles?: VehicleMode;
 }
 
 /** What went wrong, under the search bar: scooters that did not load, a location that is off or not found. */
@@ -44,6 +48,7 @@ export default function MapNotices({
   onSearchPlace,
   onDismissLocation,
   children,
+  vehicles = 'scooter',
 }: MapNoticesProps) {
   const i18n = useI18n();
   const { t } = i18n;
@@ -73,7 +78,7 @@ export default function MapNotices({
       {loadFailure && !paused && (
         <div className="load-banner glass" role="alert">
           <Icon name="warning" size={17} strokeWidth={2.2} />
-          <span>{t(failureReasonKey(loadFailure))}</span>
+          <span>{t(vehicleWord(failureReasonKey(loadFailure), vehicles))}</span>
           <button type="button" className="retry-button" aria-busy={loading} onClick={tap(onRetryLoad)}>
             <span>{t('dock.tryAgain')}</span>
           </button>
@@ -87,7 +92,7 @@ export default function MapNotices({
         {maintenance && !loadFailure && !paused && (
           <div className="load-banner paused-banner maintenance-banner glass">
             <Icon name="clock" size={17} strokeWidth={2.2} />
-            <span>{maintenance.map(line => formatUiText(line, i18n)).join(' ')}</span>
+            <span>{maintenance.map(line => formatUiText(vehicleText(line, vehicles), i18n)).join(' ')}</span>
           </div>
         )}
         {paused && (

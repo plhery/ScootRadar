@@ -11,6 +11,7 @@ import type {
   ScooterResponseMeta,
   Vehicle,
 } from '@/lib/types';
+import { vehiclesParam, type VehicleMode } from '@/lib/vehicleMode';
 
 /** Of an app with scooters drawn faded: when its were seen, on this device's clock, and whether new positions are on their way. */
 export interface LastSeenStatus {
@@ -53,9 +54,11 @@ export interface ScooterDataQuery {
    * itself. The battery minimum the server still takes is the older apps' alone.
    */
   minRange?: number;
+  /** What the map shows: scooters alone, the default, when absent (vehicleMode.ts). */
+  vehicles?: VehicleMode;
 }
 
-export function scooterQueryParams({ bounds, zoom, minRange = 0 }: ScooterDataQuery): URLSearchParams {
+export function scooterQueryParams({ bounds, zoom, minRange = 0, vehicles = 'scooter' }: ScooterDataQuery): URLSearchParams {
   const params = new URLSearchParams({
     south: bounds.south.toFixed(5),
     west: bounds.west.toFixed(5),
@@ -65,7 +68,18 @@ export function scooterQueryParams({ bounds, zoom, minRange = 0 }: ScooterDataQu
   });
   // Only when set, as the apps send it: a query without one is the same as before it existed.
   if (minRange > 0) params.set('minRange', String(minRange));
+  // Bikes, in beta, only when asked for: a scooters query is the one every app sent before them.
+  const kinds = vehiclesParam(vehicles);
+  if (kinds) params.set('vehicles', kinds);
   return params;
+}
+
+/**
+ * The query as the request writes it: "vehicles=scooter,bike" with its comma, as the apps send it, so that the
+ * edge's cache, which keys an answer by its address, gives the web and the apps the same one. No other value has one.
+ */
+export function scooterQueryString(query: ScooterDataQuery): string {
+  return scooterQueryParams(query).toString().replaceAll('%2C', ',');
 }
 
 /** How much the map asks for beyond its view, on each side, in parts of the view: a little panning needs no request. */
@@ -98,7 +112,7 @@ export function viewportFetchBounds(view: MapBounds, zoom: number): MapBounds {
 
 /** Two queries with the same key receive the same response. */
 export function scooterQueryKey(query: ScooterDataQuery): string {
-  return scooterQueryParams(query).toString();
+  return scooterQueryString(query);
 }
 
 export interface ScooterDataState {

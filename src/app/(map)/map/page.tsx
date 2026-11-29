@@ -20,7 +20,7 @@ import LocationHelpSheet from '@/components/LocationHelpSheet';
 import PlayTestChip from '@/components/PlayTestChip';
 import ZoneLegend from '@/components/ZoneLegend';
 import { selectionFeedback } from '@/lib/feedback';
-import { DEFAULT_BATTERY_RANGE_M, reachesRange } from '@/lib/range';
+import { DEFAULT_BATTERY_RANGE_M } from '@/lib/range';
 import { snapMinimumRange } from '@/lib/rangeSlider';
 import type { MapBounds, ParkingLocation, ScooterCluster, Vehicle } from '@/lib/types';
 import { PROVIDERS } from '@/lib/types';
@@ -28,6 +28,7 @@ import {
   LEGACY_PROVIDERS_STORAGE_KEY, PROVIDER_ONLY_STORAGE_KEY, PROVIDERS_OFF_CHECKED_STORAGE_KEY, PROVIDERS_OFF_STORAGE_KEY, providerOnlyToSave, providersOffToSave, savedProvidersOff,
 } from '@/lib/providerFilterStorage';
 import {
+  addressQuery,
   parseClientParams,
   parseStoredClientParams,
   serializeClientParams,
@@ -81,6 +82,9 @@ import { deviceTimeZone, startCity } from '@/lib/startPlace';
 import { PLAY_TEST_ON } from '@/lib/playTest';
 import { MAP_PATH } from '@/lib/mapAddress';
 import SmartAppBanner from '@/components/SmartAppBanner';
+import { isBike } from '@/lib/vehicleKinds';
+import { appliedMinimumRange, reachesMinimumRange, showsVehicle, type VehicleMode } from '@/lib/vehicleMode';
+import { vehicleNameKey } from '@/lib/vehicleWords';
 
 // Where the map opens for a time zone that has no covered city near: all of Switzerland.
 const SWITZERLAND_CENTER: [number, number] = [46.8182, 8.2275];
@@ -191,7 +195,7 @@ function loadParamsFromStorage(): ClientParams | null {
 /** What the link sets, and the settings saved on this device. */
 function readUrlParams(): { link: ClientParams; saved: ClientParams | null } {
   if (typeof window === 'undefined') {
-    return { link: { origin: null, minRange: undefined, theme: undefined, map: undefined, zones: undefined }, saved: null };
+    return { link: { origin: null, minRange: undefined, theme: undefined, map: undefined, zones: undefined, vehicles: undefined }, saved: null };
   }
   // A launch from the home screen has no link: the settings are those saved. The address then shows them once
   // they are set.
@@ -265,6 +269,10 @@ export default function Home() {
   const [mapStyle, setMapStyle] = useState<MapStyleName>('calm');
   // The operators' zones: on unless turned off in the settings or by a link.
   const [zonesOn, setZonesOn] = useState(true);
+  // What the map shows, chosen at the top of the filters: scooters alone, the default, bikes, or both, in beta
+  // (docs/bikes-beta.md). With bikes alone the range minimum, a scooter's, is kept but neither applied nor sent.
+  const [vehicleMode, setVehicleMode] = useState<VehicleMode>('scooter');
+  const appliedRange = appliedMinimumRange(rangeMinimum, vehicleMode);
   // The settings a link set, shown for its visit alone until the rider changes them, and those saved on this device,
   // which stay saved for the next visit without the link.
   const [linkSettings, setLinkSettings] = useState<{ only: ReadonlySet<LinkSetting>; saved: ClientParams | null }>(
@@ -352,16 +360,18 @@ export default function Home() {
     if (params.theme) setTheme(params.theme);
     if (params.map) setMapStyle(params.map);
     if (params.zones !== undefined) setZonesOn(params.zones);
+    if (params.vehicles) setVehicleMode(params.vehicles);
 
     // Preserve old shared links without persisting their coordinates again.
     // It opens there at once, as the covered city below does: not at the zoom of all of Switzerland, which
     // drew and fetched a region's tiles and scooters on the way in.
     // The map's first scooters are asked for now, while its code is on its way (useFirstScooters.ts): with no
-    // range minimum, or from zoom 16, where the server is asked for none, the query is the map's first.
+    // range minimum, or from zoom 16, where the server is asked for none, or with bikes alone, which send none, the
+    // query is the map's first.
     const shell = document.querySelector<HTMLElement>('.app-shell');
     const askFirst = (center: [number, number], zoom: number) => {
-      if (shell && (zoom > 15 || !params.minRange)) {
-        askFirstScooters(startQuery(center, zoom, { width: shell.clientWidth, height: shell.clientHeight }));
+      if (shell && (zoom > 15 || !params.minRange || params.vehicles === 'bike')) {
+        askFirstScooters(startQuery(center, zoom, { width: shell.clientWidth, height: shell.clientHeight }, params.vehicles));
       }
     };
     if (params.origin) {
@@ -403,17 +413,17 @@ export default function Home() {
   // Sync state to URL + localStorage
   useEffect(() => {
     if (!preferencesReady) return;
-    const p = serializeClientParams({ minRange: rangeMinimum, theme, map: mapStyle, zones: zonesOn }, linkSettings.only);
-    const qs = p.toString();
+    const p = serializeClientParams({ minRange: rangeMinimum, theme, map: mapStyle, zones: zonesOn, vehicles: vehicleMode }, linkSettings.only);
+    const qs = addressQuery(p);
     const newUrl = qs ? `?${qs}` : window.location.pathname;
     window.history.replaceState(null, '', newUrl);
 
     // Persist to localStorage for PWA home screen launches
     const stored: Record<string, string> = {};
-    settingsToSave({ minRange: rangeMinimum, theme, map: mapStyle, zones: zonesOn }, linkSettings.saved, linkSettings.only)
+    settingsToSave({ minRange: rangeMinimum, theme, map: mapStyle, zones: zonesOn, vehicles: vehicleMode }, linkSettings.saved, linkSettings.only)
       .forEach((v, k) => { stored[k] = v; });
     saveParamsToStorage(stored);
-  }, [rangeMinimum, theme, mapStyle, zonesOn, linkSettings, preferencesReady]);
+  }, [rangeMinimum, theme, mapStyle, zonesOn, vehicleMode, linkSettings, preferencesReady]);
 
   /* eslint-enable react-hooks/set-state-in-effect */
 
@@ -428,10 +438,11 @@ export default function Home() {
     };
   }, []);
 
-  // Clustered responses are filtered by the server; single scooters by the client.
+  // Clustered responses are filtered by the server; single scooters by the client. Bikes are asked for only when
+  // shown, and with bikes alone no range minimum is sent.
   const scooterQuery = useMemo<ScooterDataQuery | null>(
-    () => mapQuery && { ...mapQuery, minRange: mapQuery.zoom <= 15 ? rangeMinimum : 0 },
-    [mapQuery, rangeMinimum]
+    () => mapQuery && { ...mapQuery, minRange: mapQuery.zoom <= 15 ? appliedRange : 0, vehicles: vehicleMode },
+    [appliedRange, mapQuery, vehicleMode]
   );
   // A searched place wins over your location until it is cleared.
   const walkOrigin = useMemo<WalkOrigin | null>(() => {
@@ -582,13 +593,15 @@ export default function Home() {
     track('filters_reset');
     chooseSetting('minRange');
     setMinRange(0);
+    chooseSetting('vehicles');
+    setVehicleMode('scooter');
     setEnabledProviders(new Set(Object.keys(PROVIDERS)));
-  }, [chooseSetting]);
+  }, [chooseSetting, setVehicleMode]);
 
   // The range minimum, judged as the cache judges it: a scooter that says only its battery by its battery
-  // times how far a full one takes its app's, the latest answer's batteryRanges (range.ts).
+  // times how far a full one takes its app's, the latest answer's batteryRanges (range.ts). Every bike passes.
   const reachesMinimum = useCallback((vehicle: Vehicle) =>
-    reachesRange(vehicle, rangeMinimum, batteryRanges[vehicle.provider] ?? DEFAULT_BATTERY_RANGE_M), [batteryRanges, rangeMinimum]);
+    reachesMinimumRange(vehicle, appliedRange, batteryRanges[vehicle.provider] ?? DEFAULT_BATTERY_RANGE_M), [appliedRange, batteryRanges]);
 
   // The response covers a padded area; only markers inside the exact viewport,
   // what the screen shows even of a turned map, are rendered and counted. Provider counts intentionally ignore the active
@@ -601,6 +614,7 @@ export default function Home() {
     if (!viewportBounds) return { providerCounts, visibleVehicles, visibleClusters, totalCount: 0 };
 
     for (const vehicle of vehicles) {
+      if (!showsVehicle(vehicleMode, vehicle)) continue;
       if (!viewportContainsPoint(viewportBounds, vehicle.lat, vehicle.lng)) continue;
       if (!reachesMinimum(vehicle)) continue;
 
@@ -632,6 +646,7 @@ export default function Home() {
     enabledProviders,
     reachesMinimum,
     responseMeta?.mode,
+    vehicleMode,
     vehicles,
     viewportBounds,
   ]);
@@ -644,6 +659,7 @@ export default function Home() {
     const byProvider: Record<string, number> = {};
     if (!viewportBounds) return { visibleVehicles, visibleClusters, count: 0, byProvider };
     for (const vehicle of lastSeenVehicles) {
+      if (!showsVehicle(vehicleMode, vehicle)) continue;
       if (!viewportContainsPoint(viewportBounds, vehicle.lat, vehicle.lng)) continue;
       if (!reachesMinimum(vehicle)) continue;
       byProvider[vehicle.provider] = (byProvider[vehicle.provider] ?? 0) + 1;
@@ -662,7 +678,7 @@ export default function Home() {
     }
     const count = visibleVehicles.length + visibleClusters.reduce((total, cluster) => total + cluster.count, 0);
     return { visibleVehicles, visibleClusters, count, byProvider };
-  }, [enabledProviders, lastSeenClusters, lastSeenVehicles, reachesMinimum, responseMeta?.mode, viewportBounds]);
+  }, [enabledProviders, lastSeenClusters, lastSeenVehicles, reachesMinimum, responseMeta?.mode, vehicleMode, viewportBounds]);
 
   // Zoomed out, a country, a state or province, or neighbouring cities are drawn as one total.
   const mapClusters = useMemo(() => {
@@ -793,7 +809,8 @@ export default function Home() {
     return {
       vehicle,
       walk: alongRoute(walkEstimate(walkOrigin, vehicle.lat, vehicle.lng), routeRemainingM),
-      curfew: activeCurfew([vehicle.lat, vehicle.lng], now, rules.curfews),
+      // A night ban is the scooters': a bike's card says none.
+      curfew: isBike(vehicle) ? null : activeCurfew([vehicle.lat, vehicle.lng], now, rules.curfews),
       choice: chosenVehicleKey ?? selectedVehicleKey,
     };
   }, [chosenVehicleKey, enabledProviders, now, routeRemainingM, rules.curfews, selectedVehicleKey, viewportData.visibleVehicles, walkOnMap, walkOrigin,
@@ -901,7 +918,9 @@ export default function Home() {
     ? [...new Set([...coverage ? coverage.providersForViewport(viewportBounds) : responseMeta?.availableProviders ?? [],
       ...Object.keys(viewportData.providerCounts)])]
     : Object.keys(PROVIDERS);
-  const hasActiveFilters = rangeMinimum > 0 || availableProviders.some(provider => !enabledProviders.has(provider));
+  // Bikes, or both, count as a filter: Reset puts the map back to scooters.
+  const hasActiveFilters = vehicleMode !== 'scooter' || appliedRange > 0 ||
+    availableProviders.some(provider => !enabledProviders.has(provider));
 
   // On the right side of the 180° line when the view crosses it.
   const viewportCenter = useMemo<[number, number] | null>(() => viewportBounds && boundsCenter(viewportBounds), [viewportBounds]);
@@ -954,12 +973,14 @@ export default function Home() {
     representedCount: representedVehicleCount,
     viewportProviders: availableProviders,
     viewportCenter,
-    curfews: rules.curfews,
-    seasonalPause: coverage?.seasonalPause,
+    // Night bans and off seasons are the scooters': with bikes alone the dock says neither.
+    curfews: vehicleMode === 'bike' ? [] : rules.curfews,
+    seasonalPause: vehicleMode === 'bike' ? undefined : coverage?.seasonalPause,
     providerCounts: viewportData.providerCounts,
     providersInView: loadedProviders,
     enabledProviders,
-    minRange: rangeMinimum,
+    minRange: appliedRange,
+    vehicles: vehicleMode,
     unfilteredCount: unfilteredCountInView({
       meta: responseMeta,
       vehicles,
@@ -1046,7 +1067,7 @@ export default function Home() {
     ? null
     : selectedVehicle
       ? {
-          label: t('marker.scooter', {
+          label: t(vehicleNameKey(selectedVehicle.vehicle), {
             name: PROVIDERS[selectedVehicle.vehicle.provider]?.name ?? selectedVehicle.vehicle.provider,
           }),
           content: (
@@ -1159,6 +1180,7 @@ export default function Home() {
         locating={locating}
         expanded={searchExpanded}
         hasActiveFilters={hasActiveFilters}
+        vehicles={vehicleMode}
         recentPlace={recent}
         nearbyCities={nearbyCities}
         near={searchCentre}
@@ -1179,6 +1201,7 @@ export default function Home() {
         paused={paused}
         maintenance={maintenanceNotice({ maintenance, hasData, lastUpdated, now })}
         hidden={searchExpanded}
+        vehicles={vehicleMode}
         onRetryLoad={retryLoad}
         onRetryLocate={handleLocateMe}
         onSeeHow={() => setLocationHelpOpen(true)}
@@ -1209,6 +1232,7 @@ export default function Home() {
         onLocate={handleLocateFromCard}
         locating={locating}
         walk={cardWalk}
+        vehicles={vehicleMode}
       />
 
       <MapWrapper
@@ -1245,6 +1269,7 @@ export default function Home() {
         markerLookupRef={markerLookupRef}
         theme={theme}
         mapStyle={mapStyle}
+        vehicleMode={vehicleMode}
       />
 
       {/* One row in the corner of a desktop; on a phone each of the two places itself. */}
@@ -1268,6 +1293,7 @@ export default function Home() {
         panel={activePanel}
         onClose={() => { track('panel_close'); setPanelOpen(false); }}
         minRange={rangeMinimum}
+        vehicles={vehicleMode}
         batteryRanges={batteryRanges}
         enabledProviders={enabledProviders}
         availableProviders={availableProviders}
@@ -1284,6 +1310,7 @@ export default function Home() {
         mapStyle={mapStyle}
         zones={zonesOn}
         onMinRangeChange={next => { chooseSetting('minRange'); setMinRange(next); }}
+        onVehiclesChange={next => { track('vehicles_filter', { result: next }); chooseSetting('vehicles'); setVehicleMode(next); }}
         onProviderToggle={handleProviderToggle}
         onResetFilters={resetFilters}
         onThemeChange={next => { track('map_style', { style: next }); chooseSetting('theme'); setTheme(next); }}

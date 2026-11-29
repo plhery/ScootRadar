@@ -31,6 +31,7 @@ function sheetProps(overrides: Partial<Props> = {}): Props {
     onMinRangeChange: vi.fn(),
     onProviderToggle: vi.fn(),
     onResetFilters: vi.fn(),
+    onVehiclesChange: vi.fn(),
     onThemeChange: vi.fn(),
     onMapStyleChange: vi.fn(),
     onZonesChange: vi.fn(),
@@ -79,11 +80,11 @@ describe('ControlSheet filters', () => {
     expect(dialog.open).toBe(false);
   });
 
-  it('offers the range minimum first, on a slider of whole kilometres up to 30, and no battery minimum', () => {
+  it('offers the range minimum after the vehicles, on a slider of whole kilometres up to 30, and no battery minimum', () => {
     const { props, rerender } = renderSheet();
     const dialog = screen.getByRole('dialog', { name: 'Filters' });
     expect(within(dialog).getAllByRole('heading', { level: 3 }).map(heading => heading.textContent))
-      .toEqual(['Range', 'Providers']);
+      .toEqual(['Vehicles Beta', 'Range', 'Providers']);
     expect(screen.queryByRole('group', { name: 'Battery' })).toBeNull();
     expect(screen.queryByRole('button', { name: '60%+' })).toBeNull();
     expect(within(dialog).getAllByRole('slider')).toHaveLength(1);
@@ -318,6 +319,87 @@ describe('ControlSheet filters', () => {
     const { props } = renderSheet();
     fireEvent(screen.getByRole('dialog'), new Event('cancel', { cancelable: true }));
     expect(props.onClose).toHaveBeenCalledOnce();
+  });
+});
+
+describe('ControlSheet vehicles (bikes in beta)', () => {
+  const vehicleButtons = () =>
+    within(screen.getByRole('group', { name: 'Vehicles' })).getAllByRole('button');
+
+  it('offers Scooters, Bikes or Both at the top, marked Beta, with Scooters chosen until another is', () => {
+    const { props, rerender } = renderSheet();
+    const dialog = screen.getByRole('dialog', { name: 'Filters' });
+    const heading = within(dialog).getAllByRole('heading', { level: 3 })[0];
+    expect(heading).toHaveTextContent('Vehicles Beta');
+    expect(heading.querySelector('.beta-tag')).toHaveTextContent('Beta');
+    expect(vehicleButtons().map(button => [button.textContent, button.getAttribute('aria-pressed')]))
+      .toEqual([['Scooters', 'true'], ['Bikes', 'false'], ['Both', 'false']]);
+    expect(dialog).not.toHaveTextContent('Bikes are new');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Bikes' }));
+    expect(props.onVehiclesChange).toHaveBeenCalledWith('bike');
+    rerender({ vehicles: 'bike' });
+    expect(vehicleButtons().map(button => button.getAttribute('aria-pressed'))).toEqual(['false', 'true', 'false']);
+    // Choosing what is chosen changes nothing.
+    fireEvent.click(screen.getByRole('button', { name: 'Bikes' }));
+    expect(props.onVehiclesChange).toHaveBeenCalledOnce();
+    fireEvent.click(screen.getByRole('button', { name: 'Both' }));
+    expect(props.onVehiclesChange).toHaveBeenLastCalledWith('both');
+  });
+
+  it('says bikes are new while they are shown', () => {
+    const { rerender } = renderSheet({ vehicles: 'bike' });
+    const note = 'Bikes are new: not every app’s bikes are on the map yet.';
+    const group = screen.getByRole('group', { name: 'Vehicles' });
+    expect(screen.getByText(note).id).toBe(group.getAttribute('aria-describedby'));
+    rerender({ vehicles: 'both' });
+    expect(screen.getByText(note)).toBeInTheDocument();
+    rerender({ vehicles: 'scooter' });
+    expect(screen.queryByText(note)).toBeNull();
+    expect(group).not.toHaveAttribute('aria-describedby');
+  });
+
+  it('hides the range with bikes alone, and says with both that it is the scooters\'', () => {
+    const { rerender } = renderSheet({ vehicles: 'bike', minRange: 8000 });
+    expect(screen.queryByRole('slider', { name: 'Range' })).toBeNull();
+    expect(screen.getByRole('dialog', { name: 'Filters' })).not.toHaveTextContent('The range applies to scooters only.');
+
+    rerender({ vehicles: 'both' });
+    const range = screen.getByRole('slider', { name: 'Range' });
+    const line = screen.getByText('The range applies to scooters only.');
+    expect(range.getAttribute('aria-describedby')?.split(' ')).toContain(line.id);
+
+    rerender({ vehicles: 'scooter' });
+    expect(screen.queryByText('The range applies to scooters only.')).toBeNull();
+  });
+
+  it('says what the Show button will show in the words of the mode', () => {
+    const { rerender, container } = renderSheet({ vehicles: 'bike', showCount: 14 });
+    const show = container.querySelector('.sheet-primary')!;
+    expect(show).toHaveTextContent('Show 14 bikes');
+    rerender({ showCount: 1 });
+    expect(show).toHaveTextContent('Show 1 bike');
+    rerender({ showCount: null });
+    expect(show).toHaveTextContent('Finding bikes…');
+    rerender({ vehicles: 'both', showCount: 2 });
+    expect(show).toHaveTextContent('Show 2 vehicles');
+    rerender({ vehicles: 'both', showCount: 1 });
+    expect(show).toHaveTextContent('Show 1 vehicle');
+    rerender({ vehicles: 'scooter', showCount: 2 });
+    expect(show).toHaveTextContent('Show 2 scooters');
+  });
+
+  it('says no data in the words of the mode where no provider operates', () => {
+    renderSheet({ vehicles: 'bike', availableProviders: [], providerCounts: {}, showCount: 0 });
+    expect(screen.getByRole('group', { name: 'Providers' })).toHaveTextContent('No bike data here yet');
+  });
+
+  it('names the choices in the language on screen', async () => {
+    localStorage.setItem('scooters-locale', 'fr');
+    renderSheet({ vehicles: 'both' });
+    const group = await vi.waitFor(() => screen.getByRole('group', { name: 'Véhicules' }));
+    expect(within(group).getAllByRole('button').map(button => button.textContent)).toEqual(['Trottinettes', 'Vélos', 'Les deux']);
+    expect(screen.getAllByRole('heading', { level: 3 })[0]).toHaveTextContent('Véhicules Bêta');
   });
 });
 

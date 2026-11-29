@@ -16,7 +16,7 @@ import {
   scooterDataReducer,
   scooterLoading,
   scooterQueryKey,
-  scooterQueryParams,
+  scooterQueryString,
   type ScooterDataEvent,
   type ScooterDataQuery,
   type ScooterDataState,
@@ -191,7 +191,7 @@ function createScooterDataController() {
       }
       // Past the browser's cache: the response may be served stale while it is
       // revalidated, which would answer every refresh with the previous one.
-      const ask = (signal: AbortSignal) => fetch(`/api/scooters?${scooterQueryParams(requestQuery)}`, {
+      const ask = (signal: AbortSignal) => fetch(`/api/scooters?${scooterQueryString(requestQuery)}`, {
         headers: { 'X-Scooter-View': `${viewId ??= crypto.randomUUID()}.${++viewSequence}` },
         cache: 'no-store',
         signal,

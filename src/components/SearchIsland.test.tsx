@@ -89,6 +89,16 @@ describe('the collapsed bar', () => {
     expect(onClear).toHaveBeenCalledOnce();
   });
 
+  it('names what the map shows near the place: bikes, or vehicles for both', () => {
+    const view = render(island({ place: zurich, vehicles: 'bike' }));
+
+    expect(screen.getByText('Bikes near this place')).toBeVisible();
+    expect(bar()).toHaveAccessibleName('Showing bikes near Zürich HB. Search another place.');
+    view.rerender(island({ place: zurich, vehicles: 'both' }));
+    expect(screen.getByText('Vehicles near this place')).toBeVisible();
+    expect(bar()).toHaveAccessibleName('Showing vehicles near Zürich HB. Search another place.');
+  });
+
   it('does not promise scooters near a place that has no scooter data', () => {
     render(island({ place: lungern, placeHasData: false }));
 

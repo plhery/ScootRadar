@@ -9,6 +9,8 @@ import type { CoveredCity } from '@/lib/coveredCities';
 import { useI18n } from '@/lib/i18n';
 import { selectionFeedback } from '@/lib/feedback';
 import type { Place } from '@/lib/places';
+import type { VehicleMode } from '@/lib/vehicleMode';
+import { vehicleWord } from '@/lib/vehicleWords';
 
 interface SearchIslandProps {
   /** The searched place: the origin for walking times until it is cleared. */
@@ -34,6 +36,8 @@ interface SearchIslandProps {
   onLocate: () => void;
   onShowFilters: () => void;
   onShowSettings: () => void;
+  /** What the map shows, which the bar names: scooters, bikes, or both. */
+  vehicles?: VehicleMode;
 }
 
 // What stays free between the open search and the keyboard or the bottom of the window.
@@ -61,6 +65,7 @@ export default function SearchIsland({
   onLocate,
   onShowFilters,
   onShowSettings,
+  vehicles = 'scooter',
 }: SearchIslandProps) {
   const { t } = useI18n();
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -115,7 +120,7 @@ export default function SearchIsland({
   };
 
   // "Scooters near this place" would be untrue where there is no data.
-  const placeLine = t(placeHasData ? 'bar.place.sub' : 'bar.place.noData');
+  const placeLine = t(placeHasData ? vehicleWord('bar.place.sub', vehicles) : 'bar.place.noData');
 
   return (
     <div
@@ -158,7 +163,7 @@ export default function SearchIsland({
               onClick={() => setExpanded(true)}
               aria-label={
                 place
-                  ? placeHasData ? t('bar.aria.place', { name: place.title }) : `${isolated(place.title)}. ${placeLine}`
+                  ? placeHasData ? t(vehicleWord('bar.aria.place', vehicles), { name: place.title }) : `${isolated(place.title)}. ${placeLine}`
                   : undefined
               }
               aria-expanded={false}

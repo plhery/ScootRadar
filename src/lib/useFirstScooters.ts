@@ -1,7 +1,8 @@
 import { viewBounds } from '@/lib/geo';
 import { heldUntil, noteRequest, VIEW_PACE } from '@/lib/requestPace';
-import { scooterQueryKey, scooterQueryParams, viewportFetchBounds, type ScooterDataQuery } from '@/lib/scooterDataState';
+import { scooterQueryKey, scooterQueryString, viewportFetchBounds, type ScooterDataQuery } from '@/lib/scooterDataState';
 import type { MapBounds } from '@/lib/types';
+import type { VehicleMode } from '@/lib/vehicleMode';
 
 // The map's first scooters, asked for when the page hydrates rather than once Leaflet has loaded, made the map
 // and reported its view: on a slow phone the map's code takes a second or more to arrive, and the answer can be
@@ -48,9 +49,14 @@ export function startViewBounds(center: readonly [number, number], zoom: number,
   return viewBounds(south, west, north, east);
 }
 
-/** The first query the map makes at that start: its view, padded as handleViewportChange pads it. */
-export function startQuery(center: readonly [number, number], zoom: number, size: { width: number; height: number }): ScooterDataQuery {
-  return { bounds: viewportFetchBounds(startViewBounds(center, zoom, size), zoom), zoom };
+/** The first query the map makes at that start: its view, padded as handleViewportChange pads it, for what it shows. */
+export function startQuery(
+  center: readonly [number, number],
+  zoom: number,
+  size: { width: number; height: number },
+  vehicles: VehicleMode = 'scooter',
+): ScooterDataQuery {
+  return { bounds: viewportFetchBounds(startViewBounds(center, zoom, size), zoom), zoom, ...(vehicles === 'scooter' ? {} : { vehicles }) };
 }
 
 interface FirstScooters {
@@ -79,7 +85,7 @@ export function askFirstScooters(query: ScooterDataQuery): void {
   const viewId = crypto.randomUUID();
   const controller = new AbortController();
   const sent: FirstScooters = { key: scooterQueryKey(query), viewId, controller, answeredAt: null,
-    response: fetch(`/api/scooters?${scooterQueryParams(query)}`, {
+    response: fetch(`/api/scooters?${scooterQueryString(query)}`, {
       headers: { 'X-Scooter-View': `${viewId}.1` },
       cache: 'no-store',
       signal: controller.signal,

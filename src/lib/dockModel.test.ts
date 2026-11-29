@@ -791,3 +791,63 @@ describe('the server down for maintenance', () => {
     }
   });
 });
+
+describe('the dock in the words of what the map shows (bikes in beta)', () => {
+  const nearest = { provider: 'voi', distanceM: 126, place: null };
+
+  it('is the dock it was for scooters, word for word', () => {
+    const scenes: Partial<DockInput>[] = [
+      {}, { originInViewport: true, nearest }, { hasData: false, meta: null, lastUpdated: null, loading: 'load', count: 0 },
+      { count: 0, providerCounts: {}, unfilteredCount: 0 }, { count: 0, minRange: 6000, providerCounts: {}, unfilteredCount: 26 },
+      { count: 0, providerCounts: {}, viewportProviders: [], viewportCenter: LUNGERN, unfilteredCount: 0 },
+    ];
+    for (const scene of scenes) expect(dockModel(input({ ...scene, vehicles: 'scooter' }))).toEqual(dockModel(input(scene)));
+  });
+
+  it('counts bikes, or vehicles for both, near by and on the map, singular too', () => {
+    expect(summary({ vehicles: 'bike', originInViewport: true }).count.label)
+      .toEqual({ key: 'dock.nearby.other.bike', one: { key: 'dock.nearby.one.bike', count: 22 } });
+    expect(summary({ vehicles: 'both' }).count.label)
+      .toEqual({ key: 'dock.onMap.other.vehicle', one: { key: 'dock.onMap.one.vehicle', count: 22 } });
+    const english: UiTextFormatter = { locale: 'en', t: (key, values = {}) => translate('en', key, values), formatNumber: String };
+    expect(formatUiText(summary({ vehicles: 'bike', count: 1 }).count.label, english)).toBe(translate('en', 'dock.onMap.one.bike'));
+    expect(translate('en', 'dock.onMap.one.bike')).toMatch(/bike/);
+    expect(translate('en', 'dock.onMap.other.vehicle')).toMatch(/vehicles/);
+  });
+
+  it('finds them, and waits for them, in their words', () => {
+    expect(summary({ vehicles: 'bike', hasData: false, meta: null, lastUpdated: null, loading: 'load', count: 0, providerCounts: {} }).count.label)
+      .toEqual({ key: 'dock.finding.bike' });
+    const waiting = dockModel(input({ vehicles: 'both', outOfDate: true, hasData: false, failure: 'maintenance', maintenance: { backAround: null },
+      count: 0, lastUpdated: NOW - 960_000 }));
+    expect(waiting).toMatchObject({ kind: 'summary', count: { label: { key: 'dock.waiting.vehicle' } } });
+  });
+
+  it('says an area is empty of bikes, and invites a tap on a city of them', () => {
+    expect(summary({ vehicles: 'bike', count: 0, providerCounts: {}, unfilteredCount: 0 }).hint)
+      .toEqual({ kind: 'empty', text: { key: 'dock.empty.bike' } });
+    const overview = meta({ overview: true, mode: 'clusters', zoom: 8 });
+    expect(summary({ vehicles: 'both', meta: overview, count: 5727 }).hint).toEqual({ kind: 'cityHint', text: { key: 'dock.cityHint.vehicle' } });
+  });
+
+  it('says how many bikes the filters hide, and where there is no data on them', () => {
+    expect(dockModel(input({ vehicles: 'bike', count: 0, enabledProviders: new Set(['lime']), providerCounts: {}, unfilteredCount: 26 })))
+      .toMatchObject({
+        kind: 'filtersHideAll',
+        title: { key: 'hidden.title.other.bike', numbers: { count: 26 } },
+        showAll: { key: 'hidden.showAll.count', numbers: { count: 26 } },
+        edit: { key: 'hidden.edit' },
+      });
+    expect(dockModel(input({ vehicles: 'both', count: 0, minRange: 8000, unfilteredCount: 1 })))
+      .toMatchObject({ kind: 'filtersHideAll', title: { key: 'hidden.title.one.vehicle' } });
+    expect(dockModel(input({ vehicles: 'bike', count: 0, providerCounts: {}, viewportProviders: [], viewportCenter: LUNGERN, unfilteredCount: 0 })))
+      .toMatchObject({ kind: 'outsideCoverage', title: { key: 'coverage.title.bike' }, body: { key: 'coverage.body' } });
+  });
+
+  it('keeps a night ban a scooters\' rule, in its own words with both', () => {
+    const oslo: [number, number] = [59.9139, 10.7522];
+    const night = Date.parse('2026-10-12T22:30:00Z');
+    expect(summary({ vehicles: 'both', viewportCenter: oslo, curfews: RENTAL_CURFEWS, now: night, lastUpdated: night - 30_000 }).notices[0])
+      .toMatchObject({ kind: 'curfew', text: { key: 'dock.curfew' } });
+  });
+});

@@ -13,6 +13,8 @@ import type { ActiveSeasonalPause } from '@/lib/seasonalPauses';
 import type { LastSeenStatus, ScooterLoading } from '@/lib/scooterDataState';
 import type { ScooterResponseMeta } from '@/lib/types';
 import type { UiText, UiTextFormatter } from '@/lib/uiText';
+import type { VehicleMode } from '@/lib/vehicleMode';
+import { vehicleText } from '@/lib/vehicleWords';
 import { formatCityDistance, walkingMinutes } from '@/lib/walking';
 
 const LIVE_MAX_AGE_MS = 90_000;
@@ -243,6 +245,11 @@ export interface DockInput {
   minRange?: number;
   /** From unfilteredCountInView(). */
   unfilteredCount: number | null;
+  /**
+   * What the map shows (bikes in beta), whose words the dock speaks: "12 bikes on this map", "No vehicles here";
+   * scooters when absent. It filters nothing itself: an empty view of bikes is empty, not hidden by a filter.
+   */
+  vehicles?: VehicleMode;
 }
 
 type StatusInput = Pick<DockInput, 'failure' | 'maintenance' | 'meta' | 'lastUpdated' | 'now' | 'clockOffsetMs' | 'lastSeenCount' |
@@ -395,6 +402,32 @@ function dockNotices(input: DockInput, health: ProviderHealth): DockNotice[] {
  * caller renders it as it is; the texts go through formatUiText().
  */
 export function dockModel(input: DockInput): DockModel {
+  return inVehicleWords(scooterDockModel(input), input.vehicles ?? 'scooter');
+}
+
+/** The dock's sentences in the words of what the map shows (vehicleWords.ts); those without others stay as they are. */
+function inVehicleWords(model: DockModel, mode: VehicleMode): DockModel {
+  if (mode === 'scooter') return model;
+  const word = (text: UiText) => vehicleText(text, mode);
+  switch (model.kind) {
+    case 'outOfDate':
+      return { ...model, title: word(model.title), body: model.body.map(word), action: word(model.action) };
+    case 'outsideCoverage':
+      return { ...model, title: word(model.title), body: word(model.body), label: word(model.label) };
+    case 'filtersHideAll':
+      return { ...model, title: word(model.title), showAll: word(model.showAll), edit: word(model.edit) };
+    case 'summary':
+      return {
+        ...model,
+        count: { ...model.count, label: word(model.count.label) },
+        status: model.status && { ...model.status, text: word(model.status.text) },
+        notices: model.notices.map(notice => ({ ...notice, text: word(notice.text) })),
+        hint: model.hint && { ...model.hint, text: word(model.hint.text) },
+      };
+  }
+}
+
+function scooterDockModel(input: DockInput): DockModel {
   const busy = input.loading !== null;
 
   // Gone out of date while the server is down: no warning card, the notice under the search bar says it all.

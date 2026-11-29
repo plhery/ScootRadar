@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  addressQuery,
   parseClientParams,
   parseStoredClientParams,
   serializeClientParams,
@@ -143,7 +144,7 @@ describe('client params', () => {
 
   it('saves the settings shown but those a link set and the rider has not changed, which stay as saved', () => {
     const saved = parseStoredClientParams(JSON.stringify({ minRange: '8000', theme: 'dark', zones: '0' }));
-    const shown = { minRange: 5000, theme: 'light', map: 'detailed', zones: true } as const;
+    const shown = { minRange: 5000, theme: 'light', map: 'detailed', zones: true, vehicles: 'scooter' } as const;
     expect(settingsToSave(shown, saved, new Set()).toString()).toBe('minRange=5000&theme=light&map=detailed');
     expect(settingsToSave(shown, saved, new Set(['minRange', 'theme', 'map', 'zones'])).toString()).toBe('minRange=8000&theme=dark&zones=0');
     expect(settingsToSave(shown, saved, new Set(['map'])).toString()).toBe('minRange=5000&theme=light');
@@ -191,5 +192,49 @@ describe('client params', () => {
         map: parsed.map ?? 'calm',
       }).toEqual(settings);
     }
+  });
+
+  describe('the vehicles shown (bikes in beta)', () => {
+    it('reads Bikes and Both from the address, in either order, and nothing for none or a kind it does not know', () => {
+      expect(parse('vehicles=bike').vehicles).toBe('bike');
+      expect(parse('vehicles=scooter,bike').vehicles).toBe('both');
+      expect(parse('vehicles=bike,scooter').vehicles).toBe('both');
+      expect(parse('vehicles=scooter%2Cbike').vehicles).toBe('both');
+      expect(parse('vehicles=scooter').vehicles).toBe('scooter');
+      expect(parse('').vehicles).toBeUndefined();
+      expect(parse('vehicles=car').vehicles).toBeUndefined();
+      expect(parse('vehicles=').vehicles).toBeUndefined();
+    });
+
+    it('writes nothing for Scooters, and the request\'s own value for the others, with its comma', () => {
+      expect(serializeClientParams({ theme: 'auto', map: 'calm', vehicles: 'scooter' }).toString()).toBe('');
+      expect(serializeClientParams({ theme: 'auto', map: 'calm', vehicles: 'bike' }).toString()).toBe('vehicles=bike');
+      expect(addressQuery(serializeClientParams({ minRange: 5000, theme: 'auto', map: 'calm', vehicles: 'both' })))
+        .toBe('minRange=5000&vehicles=scooter,bike');
+      // A link that named scooters keeps naming them on its visit.
+      expect(serializeClientParams({ theme: 'auto', map: 'calm', vehicles: 'scooter' }, new Set(['vehicles'])).toString())
+        .toBe('vehicles=scooter');
+    });
+
+    it('is saved on the device, and restored, as the other settings are; a link\'s is its visit\'s alone', () => {
+      expect(parseStoredClientParams(JSON.stringify({ vehicles: 'bike' }))).toMatchObject({ vehicles: 'bike' });
+      expect(parseStoredClientParams(JSON.stringify({ vehicles: 'scooter,bike' }))).toMatchObject({ vehicles: 'both' });
+      expect(parseStoredClientParams(JSON.stringify({ vehicles: 'planes' }))).toBeNull();
+      const saved = parseStoredClientParams(JSON.stringify({ vehicles: 'bike' }));
+      expect(startingClientParams(parse(''), saved).vehicles).toBe('bike');
+      expect(startingClientParams(parse('vehicles=scooter,bike'), saved).vehicles).toBe('both');
+      expect([...settingsSetBy(parse('vehicles=bike'))]).toEqual(['vehicles']);
+      const shown = { minRange: 0, theme: 'auto', map: 'calm', zones: true, vehicles: 'both' } as const;
+      expect(addressQuery(settingsToSave(shown, saved, new Set()))).toBe('vehicles=scooter,bike');
+      expect(settingsToSave(shown, saved, new Set(['vehicles'])).toString()).toBe('vehicles=bike');
+      expect(settingsToSave(shown, null, new Set(['vehicles'])).toString()).toBe('');
+    });
+
+    it('reads back what it wrote', () => {
+      for (const vehicles of ['scooter', 'bike', 'both'] as const) {
+        const written = addressQuery(serializeClientParams({ theme: 'auto', map: 'calm', vehicles }));
+        expect(parse(written).vehicles ?? 'scooter').toBe(vehicles);
+      }
+    });
   });
 });

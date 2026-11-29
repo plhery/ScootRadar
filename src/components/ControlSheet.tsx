@@ -9,6 +9,8 @@ import { SUPPORTED_LOCALES, useI18n, type AppLocale, type LocaleChoice, type Tra
 import { formatMinimumRange, rangeFilterHelp, rangeScale, rangeSteps, rangeStepsMeters } from '@/lib/rangeSlider';
 import { SITE } from '@/lib/site';
 import { isSingular } from '@/lib/uiText';
+import { showsBikes, VEHICLE_MODES, type VehicleMode } from '@/lib/vehicleMode';
+import { vehicleWord } from '@/lib/vehicleWords';
 import { measurementSystem, type UnitsChoice } from '@/lib/walking';
 import { PROVIDERS, PROVIDER_KEYS } from '@/lib/types';
 import { providerSurfaceColor } from '@/lib/providerColor';
@@ -54,6 +56,9 @@ const UNITS: { name: UnitsChoice; label: TranslationKey; symbol?: string }[] = [
   { name: 'imperial', label: 'set.miles', symbol: 'mi' },
 ];
 
+// What the map shows, in beta: the default first.
+const VEHICLE_LABELS: Record<VehicleMode, TranslationKey> = { scooter: 'filter.scooters', bike: 'filter.bikes', both: 'filter.both' };
+
 const MAP_STYLES: { name: MapStyleName; label: TranslationKey }[] = [
   { name: 'calm', label: 'set.calm' },
   { name: 'detailed', label: 'set.detailed' },
@@ -67,6 +72,11 @@ interface ControlSheetProps {
   panel: 'filters' | 'settings';
   /** The range minimum in metres, 0 for none; the slider shows it on a step of the units in use. */
   minRange: number;
+  /**
+   * What the map shows, chosen at the top of the filters (bikes in beta): scooters, the default, bikes, or both.
+   * With bikes alone the range, a scooter's, is not offered; with both it says it is the scooters'.
+   */
+  vehicles?: VehicleMode;
   /**
    * How far a full battery takes each app's scooters in view that say only their battery, in metres
    * (response.batteryRanges): the line under the slider says what battery they need.
@@ -90,6 +100,7 @@ interface ControlSheetProps {
   onClose: () => void;
   /** In metres, a whole step of the units in use, as the slider moves. */
   onMinRangeChange: (meters: number) => void;
+  onVehiclesChange?: (vehicles: VehicleMode) => void;
   onProviderToggle: (provider: string) => void;
   onResetFilters: () => void;
   onThemeChange: (theme: ThemeName) => void;
@@ -101,6 +112,7 @@ export default function ControlSheet({
   open,
   panel,
   minRange,
+  vehicles = 'scooter',
   batteryRanges,
   enabledProviders,
   availableProviders,
@@ -113,6 +125,7 @@ export default function ControlSheet({
   zones,
   onClose,
   onMinRangeChange,
+  onVehiclesChange,
   onProviderToggle,
   onResetFilters,
   onThemeChange,
@@ -123,6 +136,8 @@ export default function ControlSheet({
   const { t, locale, localeChoice, unitsRegion, units, setUnits, formatNumber } = i18n;
   const rangeTitleId = useId();
   const rangeHelpId = useId();
+  const rangeScootersId = useId();
+  const vehiclesHelpId = useId();
   const zonesHelpId = useId();
   const titleRef = useRef<HTMLHeadingElement>(null);
   const languageRowRef = useRef<HTMLButtonElement>(null);
@@ -170,6 +185,9 @@ export default function ControlSheet({
   const rangeHelp = rangeStep > 0
     ? rangeFilterHelp(minRange, batteryRanges, provider => enabledProviders.has(provider), i18n)
     : null;
+  // With bikes alone the range filters nothing, and is not shown; with both, it says whose it is.
+  const rangeShown = vehicles !== 'bike';
+  const rangeDescribedBy = [rangeHelp ? rangeHelpId : null, vehicles === 'both' ? rangeScootersId : null].filter(Boolean).join(' ');
   // A drag of the slider, or the arrow keys pressed one after another, passes many steps and is one choice: the
   // minimum is counted where it rests a second, as the apps count it, even once the sheet is closed. One left where
   // the slider started, after a drag away and back, is no choice and is not counted.
@@ -203,8 +221,8 @@ export default function ControlSheet({
         // Filters apply as they are chosen, so this is the count on the map.
         <button type="button" className="sheet-primary" aria-live="polite" onClick={tap(onClose)}>
           {showCount === null
-            ? t('dock.finding')
-            : t(isSingular(showCount, locale) ? 'filter.show.one' : 'filter.show.other', { count: formatNumber(showCount) })}
+            ? t(vehicleWord('dock.finding', vehicles))
+            : t(vehicleWord(isSingular(showCount, locale) ? 'filter.show.one' : 'filter.show.other', vehicles), { count: formatNumber(showCount) })}
         </button>
       ) : undefined}
       onClose={onClose}
@@ -212,6 +230,41 @@ export default function ControlSheet({
       {filters ? (
         <>
           <section className="settings-section">
+            <h3>
+              {t('filter.vehicles')}{' '}
+              <span className="beta-tag">{t('filter.beta')}</span>
+            </h3>
+            <div
+              className="seg"
+              role="group"
+              aria-label={t('filter.vehicles')}
+              aria-describedby={showsBikes(vehicles) ? vehiclesHelpId : undefined}
+              style={
+                {
+                  '--segment-index': VEHICLE_MODES.indexOf(vehicles),
+                  '--segment-count': VEHICLE_MODES.length,
+                } as CSSProperties
+              }
+            >
+              <span className="seg-indicator" aria-hidden="true" />
+              {VEHICLE_MODES.map(mode => (
+                <button
+                  key={mode}
+                  type="button"
+                  aria-pressed={vehicles === mode}
+                  onClick={() => {
+                    if (vehicles === mode) return;
+                    selectionFeedback();
+                    onVehiclesChange?.(mode);
+                  }}
+                >
+                  {t(VEHICLE_LABELS[mode])}
+                </button>
+              ))}
+            </div>
+            {showsBikes(vehicles) && <p id={vehiclesHelpId} className="filter-help">{t('filter.bikesNew')}</p>}
+          </section>
+          {rangeShown && <section className="settings-section">
             {/* The slider says its value itself. */}
             <div className="filter-heading">
               <h3 id={rangeTitleId}>{t('filter.range')}</h3>
@@ -226,7 +279,7 @@ export default function ControlSheet({
               value={rangeStep}
               aria-labelledby={rangeTitleId}
               aria-valuetext={rangeLabel ? t('filter.rangeValue', { distance: rangeLabel }) : t('filter.any')}
-              aria-describedby={rangeHelp ? rangeHelpId : undefined}
+              aria-describedby={rangeDescribedBy || undefined}
               style={{ '--range-ratio': rangeStep / rangeMax } as CSSProperties}
               onChange={event => {
                 const step = Number(event.currentTarget.value);
@@ -243,12 +296,13 @@ export default function ControlSheet({
               }}
             />
             {rangeHelp && <p id={rangeHelpId} className="filter-help">{rangeHelp}</p>}
-          </section>
+            {vehicles === 'both' && <p id={rangeScootersId} className="filter-help">{t('filter.rangeScooters')}</p>}
+          </section>}
           <section className="settings-section">
             <h3>{t('filter.providers')}</h3>
             <div className="settings-group provider-options" role="group" aria-label={t('filter.providers')}>
               {/* No provider operates in this part of the map. */}
-              {providers.length === 0 && <p className="provider-none">{t('coverage.title')}</p>}
+              {providers.length === 0 && <p className="provider-none">{t(vehicleWord('coverage.title', vehicles))}</p>}
               {providers.map((provider) => (
                 <button
                   key={provider.key}

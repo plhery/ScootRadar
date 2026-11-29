@@ -47,4 +47,16 @@ describe('startViewBounds', () => {
     expect(scooterQueryKey(startQuery(center, 16, { width: 412, height: 839 })))
       .not.toBe(scooterQueryKey(startQuery(center, 16, { width: 412, height: 780 })));
   });
+
+  it('asks for what the map will ask for, bikes too, so the map takes its answer', () => {
+    const center: [number, number] = [47.3769, 8.5417];
+    const size = { width: 412, height: 839 };
+    const view = viewportFetchBounds(startViewBounds(center, 16, size), 16);
+    expect(startQuery(center, 16, size)).toEqual({ bounds: view, zoom: 16 });
+    expect(startQuery(center, 16, size, 'scooter')).toEqual({ bounds: view, zoom: 16 });
+    for (const vehicles of ['bike', 'both'] as const) {
+      expect(scooterQueryKey(startQuery(center, 16, size, vehicles)))
+        .toBe(scooterQueryKey({ bounds: view, zoom: 16, minRange: 0, vehicles }));
+    }
+  });
 });

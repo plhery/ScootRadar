@@ -469,6 +469,50 @@ describe('BottomSheet', () => {
     expect(screen.getByRole('button', { name: 'Show all' })).toBeVisible();
   });
 
+  describe('in the words of what the map shows (bikes in beta)', () => {
+    const nearby = { originInViewport: true, nearest: { provider: 'lime', distanceM: 91, place: null } };
+
+    it('counts bikes, filters them by provider and names its controls for them', () => {
+      renderSheet({ dock: dock({ vehicles: 'bike' }), vehicles: 'bike' });
+
+      expect(count()).toHaveTextContent(/^5\s*bikes on this map$/);
+      expect(screen.getByRole('region', { name: 'Bike search controls' })).toBeInTheDocument();
+      expect(screen.getByRole('group', { name: 'Filter bikes by provider' })).toBeVisible();
+    });
+
+    it('leads with the nearest vehicle when both are shown', () => {
+      renderSheet({ dock: dock({ ...nearby, vehicles: 'both' }), vehicles: 'both' });
+
+      const lead = screen.getByRole('button', { name: 'Nearest vehicle: Lime, 91 m away, 2 min on foot. Show details.' });
+      expect(lead).toHaveTextContent('to the nearest vehicle');
+      expect(count()).toHaveTextContent(/^5\s*vehicles nearby$/);
+    });
+
+    it('says the nearest bike from a searched place', () => {
+      renderSheet({
+        dock: dock({ ...nearby, vehicles: 'bike', nearest: { provider: 'bolt', distanceM: 1_420, place: 'Zürich HB' } }),
+        vehicles: 'bike',
+      });
+
+      expect(screen.getByRole('button', { name: 'Nearest bike to Zürich HB: Bolt, 1.4 km away, 18 min on foot. Show details.' }))
+        .toHaveTextContent('to the nearest bike');
+    });
+
+    it('says what is hidden in their words', () => {
+      renderSheet({ dock: dock({ vehicles: 'bike', count: 0, minRange: 0, enabledProviders: new Set(['bolt']), providerCounts: {}, unfilteredCount: 3 }), vehicles: 'bike' });
+
+      expect(screen.getByText('3 bikes hidden by your filters')).toBeVisible();
+    });
+
+    it('opens the card of an e-bike as one, whatever is shown', () => {
+      const props = renderSheet({ selectedVehicle: { vehicle: { ...lime, vehicle_type: 'ebike' }, walk: null }, vehicles: 'both' });
+
+      expect(screen.getByRole('heading', { name: 'Lime E-bike' })).toBeVisible();
+      fireEvent.click(screen.getByRole('button', { name: 'Close bike details' }));
+      expect(props.onClearSelection).toHaveBeenCalledOnce();
+    });
+  });
+
   it('shows only the card while a scooter is selected', () => {
     const props = renderSheet({ selectedVehicle: { vehicle: lime, walk: null } });
 

@@ -17,6 +17,8 @@ import { formatFilterSummary } from '@/lib/nothingToShow';
 import { providerSurfaceColor } from '@/lib/providerColor';
 import { PROVIDERS } from '@/lib/types';
 import { formatUiText } from '@/lib/uiText';
+import type { VehicleMode } from '@/lib/vehicleMode';
+import { vehicleNameKey, vehicleWord } from '@/lib/vehicleWords';
 import { distanceParts, formatDistance } from '@/lib/walking';
 import Icon from './Icon';
 import ParkingCard, { type SelectedParking } from './ParkingCard';
@@ -54,6 +56,8 @@ interface BottomSheetProps {
   locating?: boolean;
   /** Directions on the card of the selection, and the way it draws on the map. */
   walk: CardWalk;
+  /** What the map shows, whose words the dock's own labels speak (the model's speak them already); scooters when absent. */
+  vehicles?: VehicleMode;
 }
 
 function tap(action: () => void) {
@@ -80,7 +84,7 @@ function StatusText({ status }: { status: DockStatus }) {
  * The first line of the dock while the walk starts on screen: how far the
  * nearest scooter is, whose it is and how long on foot. Pressing it opens its card.
  */
-function LeadLine({ lead, onSelect }: { lead: DockLead; onSelect: () => void }) {
+function LeadLine({ lead, vehicles, onSelect }: { lead: DockLead; vehicles: VehicleMode; onSelect: () => void }) {
   const i18n = useI18n();
   const { t, formatNumber } = i18n;
   const distance = distanceParts(lead.distanceM, i18n);
@@ -95,14 +99,14 @@ function LeadLine({ lead, onSelect }: { lead: DockLead; onSelect: () => void }) 
       type="button"
       className="dock-lead"
       onClick={tap(onSelect)}
-      aria-label={t(lead.place ? 'dock.lead.ariaFrom' : 'dock.lead.aria', values)}
+      aria-label={t(vehicleWord(lead.place ? 'dock.lead.ariaFrom' : 'dock.lead.aria', vehicles), values)}
     >
       <span className="dock-lead-figure">
         {distance.value}
         <small>{distance.unit}</small>
       </span>
       <span className="dock-lead-copy">
-        <span className="dock-lead-label">{t('dock.lead.label')}</span>
+        <span className="dock-lead-label">{t(vehicleWord('dock.lead.label', vehicles))}</span>
         <span className="dock-lead-detail">
           <span
             className="chip-dot"
@@ -130,15 +134,16 @@ function RetryButton({ className, busy, onRetry, children }: {
   );
 }
 
-function ProviderChips({ chips, onShowAll, onToggle }: {
+function ProviderChips({ chips, vehicles, onShowAll, onToggle }: {
   chips: DockChips;
+  vehicles: VehicleMode;
   onShowAll: () => void;
   onToggle: (provider: string) => void;
 }) {
   const { t, formatNumber } = useI18n();
   const chipLabel = useChipLabel();
   return (
-    <div className="chips" role="group" aria-label={t('providers.filter')}>
+    <div className="chips" role="group" aria-label={t(vehicleWord('providers.filter', vehicles))}>
       <button
         type="button"
         className={`chip ${chips.allSelected ? 'chip-selected' : ''}`}
@@ -224,12 +229,12 @@ function useChipLabel() {
 }
 
 /** The providers of the desktop dock: all in view without scrolling sideways, with the behaviour of the chips. */
-function ProviderLegend({ chips, onToggle }: { chips: DockChips; onToggle: (provider: string) => void }) {
+function ProviderLegend({ chips, vehicles, onToggle }: { chips: DockChips; vehicles: VehicleMode; onToggle: (provider: string) => void }) {
   const i18n = useI18n();
   const { t } = i18n;
   const chipLabel = useChipLabel();
   return (
-    <div className="legend" role="group" aria-label={t('providers.filter')}>
+    <div className="legend" role="group" aria-label={t(vehicleWord('providers.filter', vehicles))}>
       {chips.providers.map((chip) => (
         <button
           type="button"
@@ -367,6 +372,7 @@ export default function BottomSheet({
   onLocate,
   locating = false,
   walk,
+  vehicles = 'scooter',
 }: BottomSheetProps) {
   const i18n = useI18n();
   const { t, formatNumber } = i18n;
@@ -401,7 +407,7 @@ export default function BottomSheet({
     const key = selectedVehicle.choice ?? `${vehicle.provider}:${vehicle.vehicle_id ?? `${vehicle.lat}:${vehicle.lng}`}`;
     content = (
       <DockSelection
-        label={t('marker.scooter', { name: PROVIDERS[vehicle.provider]?.name ?? vehicle.provider })}
+        label={t(vehicleNameKey(vehicle), { name: PROVIDERS[vehicle.provider]?.name ?? vehicle.provider })}
         selectionKey={key}
         anchor={selectionAnchor}
       >
@@ -498,7 +504,7 @@ export default function BottomSheet({
       <>
         <div className="sheet-title-row">
           <div className="dock-summary">
-            {dock.lead && <LeadLine lead={dock.lead} onSelect={onSelectNearest} />}
+            {dock.lead && <LeadLine lead={dock.lead} vehicles={vehicles} onSelect={onSelectNearest} />}
             {/* With the nearest scooter in front the count is on "All"; a screen reader still hears it change. */}
             <div className={`sheet-count${dock.lead ? ' sr-only' : ''}`} aria-live="polite" aria-atomic="true">
               {dock.count.value === null ? (
@@ -538,8 +544,8 @@ export default function BottomSheet({
         </div>
 
         {dock.chips && (desktop
-          ? <ProviderLegend chips={dock.chips} onToggle={onProviderToggle} />
-          : <ProviderChips chips={dock.chips} onShowAll={onShowAllProviders} onToggle={onProviderToggle} />
+          ? <ProviderLegend chips={dock.chips} vehicles={vehicles} onToggle={onProviderToggle} />
+          : <ProviderChips chips={dock.chips} vehicles={vehicles} onShowAll={onShowAllProviders} onToggle={onProviderToggle} />
         )}
 
         <div className="dock-hint-status" role="status">
@@ -556,7 +562,7 @@ export default function BottomSheet({
       ref={sheetRef}
       className="sheet glass"
       role="region"
-      aria-label={t('sheet.region')}
+      aria-label={t(vehicleWord('sheet.region', vehicles))}
       inert={hidden}
       aria-hidden={hidden}
     >

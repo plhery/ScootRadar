@@ -81,6 +81,17 @@ describe('MapNotices', () => {
     expect(props.onRetryLoad).toHaveBeenCalledOnce();
   });
 
+  it('says which vehicles could not be loaded, in the words of what the map shows', () => {
+    const { rerender, props } = renderNotices({ loadFailure: 'failed', vehicles: 'bike' });
+    const again = (changes: Partial<typeof props>) => rerender(<I18nProvider><MapNotices {...props} {...changes} /></I18nProvider>);
+    expect(screen.getByRole('alert')).toHaveTextContent('Couldn’t load bikes.');
+    again({ vehicles: 'both' });
+    expect(screen.getByRole('alert')).toHaveTextContent('Couldn’t load vehicles.');
+    // A reason that names no vehicle says it as before.
+    again({ loadFailure: 'offline' });
+    expect(screen.getByRole('alert')).toHaveTextContent('You’re offline. Check your connection.');
+  });
+
   it('marks the retry button busy while a request is running', () => {
     renderNotices({ loadFailure: 'offline', loading: true });
 
@@ -153,6 +164,13 @@ describe('MapNotices', () => {
     expect(screen.queryByRole('button')).toBeNull();
     expect(banner.querySelector('svg')).not.toBeNull();
     expect(container.querySelector('.paused-banner:not(.maintenance-banner)')).toBeNull();
+  });
+
+  it('says the maintenance in the words of what the map shows', () => {
+    const at = new Date(2026, 10, 18, 22, 2).getTime();
+    const { container } = renderNotices({ maintenance: [{ key: 'maint.paused', time: at }], vehicles: 'bike' });
+    expect(container.querySelector('.maintenance-banner'))
+      .toHaveTextContent('Bike data is paused for a few minutes of maintenance. Showing bikes from 22:02.');
   });
 
   it('shows how to resume an idle map during maintenance', () => {
