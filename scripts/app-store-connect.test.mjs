@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { generateKeyPairSync, verify } from 'node:crypto';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { crc32 } from 'node:zlib';
@@ -103,6 +103,16 @@ describe('the listing text', () => {
     assert.deepEqual(validateFields('fr-FR', { ...fields, keywords: 'é'.repeat(50) }), []);
     assert.deepEqual(validateFields('fr-FR', { ...fields, keywords: `${'é'.repeat(50)}x` }),
       ['fr-FR: keywords has 101 bytes (at most 100 bytes in UTF-8)']);
+  });
+
+  it('holds none of the characters App Store Connect refuses in a listing', () => {
+    // It answers 409 to "<" and ">", which it reads as markup, and to "ʻ" (U+02BB, the ʻokina).
+    const metadata = new URL('../docs/app-store/metadata/', import.meta.url);
+    const files = readdirSync(metadata, { recursive: true }).filter(file => file.endsWith('.txt'));
+    assert.ok(files.length >= 50, `${files.length} listing files`);
+    for (const file of files) {
+      assert.doesNotMatch(readFileSync(new URL(file, metadata), 'utf8'), /[<>ʻ]/u, file);
+    }
   });
 
   it('unwraps the review notes into paragraphs and list items', () => {
