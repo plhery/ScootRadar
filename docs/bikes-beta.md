@@ -39,10 +39,13 @@ is refused (400, "Unknown vehicle type").
   feed-empty alert reads, stays its scooters (docs/OBSERVABILITY.md).
 
 **Where the bikes come from.** GBFS feeds that list bikes beside their scooters (Lime's, Dott's, Voi's, Bolt's,
-Bird's, Veo's, Lyft's and others' public feeds), and the app maps whose answers already hold them: Bolt, Dott,
-Voi, Bird, Beam, JET (free-floating), Whoosh, Swing, GCOO, Alpaca, Kickgoing and Atom. Not yet: Lime's,
-RideMovi's, BinBin's and Skyss's app maps, which would each need more requests, Ryde's bridge, docked bike
-shares, and towns with bikes and no scooters, which the coverage catalogs (compiled into the apps) leave out.
+Bird's, Veo's, Lyft's and others' public feeds), and the app maps whose answers already hold them: Bolt, Voi,
+Bird, Beam, JET (free-floating), Whoosh, Swing, GCOO, Alpaca, Kickgoing and Atom. Not yet: Lime's and Dott's app
+maps, whose requests name scooters only (Lime's `vehicle_filter`, Dott's vehicle type: no bike comes back to leave
+out) and would need to name e-bikes too, by a value no capture has shown yet; RideMovi's, BinBin's and Skyss's,
+which name scooters too and would each need more requests; Ryde's bridge; docked bike shares; and towns with bikes
+and no scooters, which the coverage catalogs (compiled into the apps) leave out. Dott's bikes on the map today are
+its public feeds' (Brussels, Bristol, Bordeaux, Munich).
 
 ## The apps
 
