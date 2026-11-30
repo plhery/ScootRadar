@@ -153,6 +153,14 @@ export interface RegionalScooterSystem extends ScooterServiceArea {
    * Métropole's Naolib feed lists them on another host of Ecovelo's, its vehicle types at the root.
    */
   feedBaseUrl?: string;
+  /**
+   * The feed lists bikes alone, as Lyft's Bay Wheels in San Francisco, in towns the catalog has for
+   * their scooters (bikesOnlyProblem in scripts/country-catalog.mjs): the Node cache keeps its bikes and
+   * no scooter, which the map shows only to a rider asking for bikes (docs/bikes-beta.md). It is in
+   * none of the scooter lists: the towns, their coverage, providers and health, the apps' catalogs,
+   * parking and zones, curfews and pauses, and the alert on an empty feed.
+   */
+  bikesOnly?: true;
 }
 
 /** The directory every feed of a system's discovery must be under: its own, unless the catalog names another. */
@@ -160,7 +168,10 @@ export const feedBase = (system: Pick<RegionalScooterSystem, 'discoveryUrl' | 'f
   new URL(system.feedBaseUrl ?? '.', system.discoveryUrl).toString();
 
 // Reviewed service regions and endpoints, never an unvalidated runtime registry download.
-export const REGIONAL_SCOOTER_SYSTEMS = (CATALOG_SYSTEMS as RegionalScooterSystem[]).flatMap(limeGridGroups).flatMap(rydeGridGroups);
+const CATALOG_ENTRIES = (CATALOG_SYSTEMS as RegionalScooterSystem[]).flatMap(limeGridGroups).flatMap(rydeGridGroups);
+export const REGIONAL_SCOOTER_SYSTEMS = CATALOG_ENTRIES.filter(system => !system.bikesOnly);
+/** The systems whose feeds list bikes alone (bikesOnly), collected for their bikes by the Node cache. */
+export const REGIONAL_BIKE_SYSTEMS = CATALOG_ENTRIES.filter(system => system.bikesOnly);
 
 export function isAppMapSystem(system: RegionalScooterSystem) {
   return Boolean(system.dottAppRegion || system.voiAppZone || system.limeAppMap || system.atomAppAccount || system.luupAppCities ||
@@ -186,9 +197,15 @@ export const isRydeGroupFeed = (feed: { id: string }) =>
 const LIME_GROUP_FEEDS = new Set(REGIONAL_SCOOTER_SYSTEMS.filter(system => system.limeMapTiles).map(system => `${regionalSource(system)}:${system.id}`));
 /** Whether the feed is one of the refresh groups of a Lime market's grid (limeGridGroups). */
 export const isLimeGroupFeed = (feed: { id: string }) => LIME_GROUP_FEEDS.has(feed.id);
-/** Whether the feed collects parking: a regional one, but no app map's, as they have none (server/scooter-cache.ts). */
+const BIKE_FEEDS = new Set(REGIONAL_BIKE_SYSTEMS.map(system => `${regionalSource(system)}:${system.id}`));
+/** Whether the feed lists bikes alone (bikesOnly): it counts for none of the scooters' towns, health or alerts. */
+export const isBikesOnlyFeed = (feed: { id: string }) => BIKE_FEEDS.has(feed.id);
+/**
+ * Whether the feed collects parking: a regional one, but no app map's, as they have none (server/scooter-cache.ts),
+ * nor a bike feed's, whose stations are its bikes' and not where a scooter's ride ends.
+ */
 export function collectsParking(feed: { id: string; source: string }) {
-  return isRegionalSource(feed.source) && !isAppMapFeed(feed);
+  return isRegionalSource(feed.source) && !isAppMapFeed(feed) && !isBikesOnlyFeed(feed);
 }
 
 // Switzerland's towns are the areas of its open data; its catalog's app maps count in them.

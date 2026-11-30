@@ -297,6 +297,18 @@ it('counts the bikes beside the scooters apart, out of the scooters the feed-emp
   expect(sample(text, `scootradar_feed_bikes{${lime}}`)).toBe('2');
 });
 
+it('counts a feed of bikes alone for its bikes, and gives the feed-empty alert no scooters to find missing', () => {
+  const bike: FeedSnapshot['vehicles'][number] = { provider: 'lyft', lat: 37.77, lng: -122.42, battery: 80, range_m: null,
+    vehicle_id: null, deep_link: null, distance_m: null, vehicle_type: 'ebike' };
+  const text = createSnapshotMetrics('abc123').render(snapshot([feed({ id: 'us:lyft_us_san_francisco', source: 'us', provider: 'lyft',
+    vehicles: [bike, bike] })]), now);
+  const lyft = 'feed="us:lyft_us_san_francisco",source="us",provider="lyft"';
+  expect(sample(text, `scootradar_feed_bikes{${lyft}}`)).toBe('2');
+  expect(sample(text, `scootradar_feed_state{${lyft},state="ok"}`)).toBe('1');
+  expect(sample(text, `scootradar_feed_vehicles{${lyft}}`)).toBeUndefined();
+  expect(sample(text, `scootradar_feed_priced_vehicles{${lyft}}`)).toBeUndefined();
+});
+
 it('escapes label values', () => {
   const text = createSnapshotMetrics('a"b\\c\nd').render(undefined, now);
   expect(text).toContain('scootradar_build_info{version="a\\"b\\\\c\\nd"} 1');

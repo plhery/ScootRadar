@@ -76,7 +76,10 @@ those not from sharedmobility.ch (see [Empty feeds](#empty-feeds)):
   cannot show as an unlock fee and a minute price.
 - `scootradar_feed_bikes`: the bikes and e-bikes held beside the scooters, in beta since
   29 November 2026 (docs/bikes-beta.md), 0 once expired. Neither of the two above counts
-  them, so "feed empty" and the panels still count scooters.
+  them, so "feed empty" and the panels still count scooters. A feed of bikes alone
+  (`bikesOnly` in the catalogs, as Lyft's Bay Wheels since 30 November 2026) has this
+  one and no `scootradar_feed_vehicles` or `scootradar_feed_priced_vehicles`, so "feed
+  empty" never finds it without scooters; "feed stopped" and Sentry still hear of it.
 - `scootradar_feed_info{country}`: 1, with the feed's country in English
   (`Switzerland` for the national, Hopp and PubliBike sources), for alerts to name.
 - `scootradar_feed_observation_timestamp_seconds`: the source's own timestamp of the

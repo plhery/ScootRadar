@@ -113,6 +113,9 @@ const scooterTypes = (types, provider) => new Set(types.data.vehicle_types.filte
   ['scooter', 'scooter_standing'].includes(type.form_factor) &&
   (type.propulsion_type === 'electric' || (type.propulsion_type === 'electric_assist' && provider === 'zeus'))
 )).map(type => type.vehicle_type_id));
+// As gbfsVehicleKind in src/lib/scooterTypes.ts: the bikes of a feed of bikes alone (bikesOnly), counted in its place.
+const bikeTypes = types => new Set(types.data.vehicle_types.filter(type => ['bicycle', 'cargo_bicycle'].includes(type.form_factor) &&
+  ['electric_assist', 'electric', 'human'].includes(type.propulsion_type)).map(type => type.vehicle_type_id));
 
 // MobiData BW republishes some of Dott's German regions, as dott_<region>; the catalog reads those there.
 const dottRegion = url => {
@@ -201,7 +204,7 @@ async function inspect(system) {
       json(feedUrl(entries, ['vehicle_types'], system)),
       json(feedUrl(entries, ['vehicle_status', 'free_bike_status'], system)),
     ]);
-    const scooters = scooterTypes(types, system.provider);
+    const scooters = system.bikesOnly ? bikeTypes(types) : scooterTypes(types, system.provider);
     const vehicles = status.data?.vehicles ?? status.data?.bikes;
     if (!Array.isArray(vehicles)) throw new Error('Missing vehicle array');
     const updatedAt = typeof status.last_updated === 'number' ? status.last_updated * 1000 : Date.parse(status.last_updated);
@@ -209,12 +212,14 @@ async function inspect(system) {
     if (!Number.isFinite(updatedAt) || ageSeconds > 900 || ageSeconds < -300) throw new Error('Status timestamp missing or out of date');
     const available = vehicles.filter(vehicle => (
       scooters.has(vehicle.vehicle_type_id) && !vehicle.is_reserved && !vehicle.is_disabled &&
+      // A docked bike is not shown (filterVehicles in src/lib/scooterFeeds.ts).
+      !(system.bikesOnly && vehicle.station_id) &&
       Number.isFinite(vehicle.lat) && Number.isFinite(vehicle.lon) &&
       (system.areas ?? [system]).some(area => vehicle.lat >= area.bounds.south && vehicle.lat <= area.bounds.north &&
         vehicle.lon >= area.bounds.west && vehicle.lon <= area.bounds.east)
     ));
     return {
-      ...result, state: 'ok', version: discovery.version, availableScooters: available.length,
+      ...result, state: 'ok', version: discovery.version, ...system.bikesOnly ? { availableBikes: available.length } : { availableScooters: available.length },
       withBattery: available.filter(vehicle => Number.isFinite(vehicle.current_fuel_percent) || Number.isFinite(vehicle.hopp_battery_level)).length,
       withRange: available.filter(vehicle => Number.isFinite(vehicle.current_range_meters)).length,
       withRentalLink: available.filter(vehicle => vehicle.rental_uris?.ios || vehicle.rental_uris?.android || vehicle.rental_uris?.web).length,
@@ -315,8 +320,8 @@ const report = {
 if (process.argv.includes('--json')) {
   console.log(JSON.stringify(report, null, 2));
 } else {
-  console.table(results.map(({ system, city, state, version, availableScooters, withBattery, withRange, ageSeconds, error }) => (
-    { system, city, state, version, availableScooters, withBattery, withRange, ageSeconds, error }
+  console.table(results.map(({ system, city, state, version, availableScooters, availableBikes, withBattery, withRange, ageSeconds, error }) => (
+    { system, city, state, version, availableScooters, ...availableBikes !== undefined ? { availableBikes } : {}, withBattery, withRange, ageSeconds, error }
   )));
   console.log(`${report.totalAvailableScooters} available scooters; ${report.gone} gone, ${report.paused} paused and ` +
     `${count('failed')} failed feeds. Checked ${report.checkedAt}.`);

@@ -1,7 +1,7 @@
 import { mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import {
-  binbinAreasProblem, birdAreasProblem, catalogSystems, coverageAreas, curfewZoneProblem, kotlinCountries, scooterCities, swissCatalogProblem, swiftCityFeeds, swiftCityPauses, swiftCountries,
+  bikesOnlyProblem, binbinAreasProblem, birdAreasProblem, catalogSystems, coverageAreas, curfewZoneProblem, kotlinCountries, scooterCities, swissCatalogProblem, swiftCityFeeds, swiftCityPauses, swiftCountries,
   townOutlinesProblem,
   typescriptCatalogs, typescriptCountries, validateCountries,
 } from './country-catalog.mjs';
@@ -48,8 +48,10 @@ const countriesPath = resolve(root, 'src/generated/countries.ts');
 const catalogsPath = resolve(root, 'src/generated/countryCatalogs.ts');
 const coveredCitiesPath = resolve(root, 'src/generated/coveredCities.ts');
 const { landingFirst, countries } = readJson('data/countries.json');
-// Every catalog's systems, in the order of data/countries.json, each with its country.
-const regionalSystems = catalogSystems(countries, readCatalog);
+// Every catalog's systems, in the order of data/countries.json, each with its country, but those of
+// bikes alone (bikesOnly), which no list of the apps has: their bikes come in the website's answers.
+const catalogEntries = catalogSystems(countries, readCatalog);
+const regionalSystems = catalogEntries.filter(system => !system.bikesOnly);
 const curfews = readJson('data/rental-curfews.json').curfews;
 const ruleZones = readJson('data/rule-zones.json').zones;
 // The apps draw a city's zones, each one ring, but not yet the pavements a scooter may ride on,
@@ -923,6 +925,8 @@ const birdProblem = birdAreasProblem(regionalSystems, readJson('data/bird-app-ar
 if (birdProblem) throw new Error(birdProblem);
 const swissProblem = swissCatalogProblem(regionalSystems, swissAreas);
 if (swissProblem) throw new Error(swissProblem);
+const bikesProblem = bikesOnlyProblem(catalogEntries, scooterCities(swissAreas, regionalSystems, countries));
+if (bikesProblem) throw new Error(bikesProblem);
 validateCityZones();
 // Written in every case: writing it checks the curfews and rule zones.
 const swift = swiftCatalog() + swiftRentalLinks() + swiftCoverage() + swiftCities() + swiftCurfews() + swiftRuleZones() +

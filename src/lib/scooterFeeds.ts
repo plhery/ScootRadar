@@ -16,14 +16,14 @@ import {
 } from '@/lib/feedCoverage';
 import { boundsContainPoint, boundsIntersection, haversineM } from '@/lib/geo';
 import { listedPricing } from '@/lib/listedPrices';
-import { COUNTRY_SOURCES, REGIONAL_SCOOTER_SYSTEMS, feedBase, isAppMapSystem, regionalSource, serviceAreas, type RegionalScooterSystem, type ScooterCountry } from '@/lib/regionalScooterSystems';
+import { COUNTRY_SOURCES, REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_SYSTEMS, feedBase, isAppMapSystem, regionalSource, serviceAreas, type RegionalScooterSystem, type ScooterCountry } from '@/lib/regionalScooterSystems';
 import { passesMinimums } from '@/lib/range';
 import { addBatteryRanges, batteryFullRange } from '@/lib/batteryFullRanges';
 import { skippedSources, type FeedSourceStatus, type ScooterSource } from '@/lib/scooterSources';
 import { SERVICE_CLIENT, SERVICE_CONTACT, SERVICE_USER_AGENT } from '@/lib/serviceIdentity';
 import { feedPaused } from '@/lib/seasonalPauses';
 import { gbfsVehicleKind, isElectricScooter, type GbfsVehicleType } from '@/lib/scooterTypes';
-import { wantsKind, type VehicleKind } from '@/lib/vehicleKinds';
+import { isBike, wantsKind, type VehicleKind } from '@/lib/vehicleKinds';
 import { systemServesPoint } from '@/lib/townOutlines';
 import type { MapBounds, Vehicle } from '@/lib/types';
 import { legacyRentalLink, normalizeRentalUris } from '@/lib/rentalLinks';
@@ -392,6 +392,13 @@ export function independentCollectableFeeds(): CollectableScooterFeed[] {
       ...(!isAppMapSystem(system) ? {
         zoneSource: { discoveryUrl: system.discoveryUrl, baseUrl: feedBase(system) },
       } : system.gcooAppMap && system.country === 'US' ? { zoneSource: GCOO_US_ZONES } : {}),
+    })),
+    // A bike feed's zones are its bikes', and not a scooter rider's to follow.
+    ...REGIONAL_BIKE_SYSTEMS.map(system => ({
+      host: new URL(system.discoveryUrl).hostname,
+      id: `${regionalSource(system)}:${system.id}`, source: regionalSource(system), provider: system.provider,
+      coverage: serviceAreas(system).map(area => area.bounds),
+      collect: () => fetchRegionalSystemVehicles(system, { bounds: system.bounds, minBattery: 0 }),
     })),
   ];
 }
@@ -1480,7 +1487,8 @@ async function fetchRegionalSystemFeeds(
       ...query,
       bounds,
     }, prices, unlinkedScooterPlan(system.provider, typesById, prices), unlisted)))
-      .filter(vehicle => systemServesPoint(system, vehicle.lat, vehicle.lng)),
+      // A bike feed's few scooters, as the three Voi lists at one spot in Brussels, are not its own to show.
+      .filter(vehicle => systemServesPoint(system, vehicle.lat, vehicle.lng) && (!system.bikesOnly || isBike(vehicle))),
     stale: discovery.stale || types.stale || status.stale || Boolean(docked?.stale),
     ...(strayIds.length ? { strayIds } : {}),
   };

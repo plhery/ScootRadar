@@ -499,6 +499,34 @@ export function swissCatalogProblem(systems, swissAreas) {
 }
 
 /**
+ * Why a system of bikes alone (bikesOnly in src/lib/regionalScooterSystems.ts) is not where it may be,
+ * or null. It reads a public feed, outside Switzerland, whose open data gives its towns' bikes, and
+ * each of its service areas is a town the catalogs have for their scooters, `cities`, by its id and
+ * within its bounds: its bikes count in that town, and it adds no town, box or provider to the map's
+ * or the apps' lists, which leave it out.
+ */
+export function bikesOnlyProblem(systems, cities) {
+  const towns = new Map(cities.map(city => [city.id, city]));
+  for (const system of systems) {
+    if (system.bikesOnly === undefined) continue;
+    if (system.bikesOnly !== true) return `${system.id}: bikesOnly is true or left out`;
+    if (system.country === 'CH') return `${system.id}: Switzerland's bikes come from its open data`;
+    const appKey = Object.keys(system).find(key => /App|MapGrid|MapTiles/.test(key));
+    if (appKey) return `${system.id}: a feed of bikes alone is a public feed, and has no ${appKey}`;
+    for (const area of system.areas ?? [system]) {
+      const id = cityId(system.country, areaRegion(system, area), area.city);
+      const town = towns.get(id);
+      if (!town) return `${system.id}: ${id} is no town of the catalogs' scooters`;
+      const { south, west, north, east } = town.bounds;
+      if (area.bounds.south < south || area.bounds.west < west || area.bounds.north > north || area.bounds.east > east) {
+        return `${system.id}: its area in ${area.city} reaches past the town's bounds`;
+      }
+    }
+  }
+  return null;
+}
+
+/**
  * One line per continent for the GBFS feeds credited together, "DE/IT/…/UA: Dott, Bolt, …",
  * then each country's own links, in the order of data/countries.json. Links that countries
  * share are credited once, where the last gives it: "FR/…/IL: OpenStreetMap boundaries · ODbL".

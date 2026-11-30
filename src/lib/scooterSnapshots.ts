@@ -1,7 +1,7 @@
 import { SWISS_SCOOTER_AREAS, coverageIntersects } from '@/lib/feedCoverage';
 import {
-  REGIONAL_SCOOTER_CITIES, REGIONAL_SCOOTER_SYSTEMS, COUNTRY_SOURCES, collectsParking, isAppMapFeed, isLimeGroupFeed, isRydeGroupFeed, isRegionalSource,
-  regionalCityId, serviceAreas,
+  REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_CITIES, REGIONAL_SCOOTER_SYSTEMS, COUNTRY_SOURCES, collectsParking, isAppMapFeed, isBikesOnlyFeed,
+  isLimeGroupFeed, isRydeGroupFeed, isRegionalSource, regionalCityId, serviceAreas,
 } from '@/lib/regionalScooterSystems';
 import { boundsCenter, boundsContainPoint, crossesDateLine, haversineM } from '@/lib/geo';
 import { providersForViewport } from '@/lib/catalogCoverage';
@@ -312,7 +312,7 @@ const areaKey = (bounds: MapBounds) => `${bounds.south},${bounds.west},${bounds.
 // they are generous envelopes around towns, and a Swiss system is given one by
 // its name, though Bolt Zürich, for one, also runs Opfikon and Kloten.
 const TOWNS_OF_AREA = new Map<string, Set<string>>();
-for (const system of REGIONAL_SCOOTER_SYSTEMS) {
+for (const system of [...REGIONAL_SCOOTER_SYSTEMS, ...REGIONAL_BIKE_SYSTEMS]) {
   for (const area of serviceAreas(system)) {
     const key = areaKey(area.bounds);
     TOWNS_OF_AREA.set(key, (TOWNS_OF_AREA.get(key) ?? new Set()).add(regionalCityId(system, area)));
@@ -422,7 +422,9 @@ export function* cityOverviewSteps(feeds: FeedSnapshot[], now: number, countsUnp
   for (const city of [...regionalCities, ...SWISS_SCOOTER_AREAS]) {
     const country = regionalCities.find(candidate => candidate.id === city.id)?.country;
     const countrySource = country ? COUNTRY_SOURCES[country] : null;
-    const relevant = feeds.filter(feed => (countrySource ? feed.source === countrySource : isSwissSource(feed.source)) && coverageIntersects(feed.coverage, city.bounds));
+    // A bike feed's bikes count in the town, but its failures are not its scooters' (bikesOnly).
+    const relevant = feeds.filter(feed => (countrySource ? feed.source === countrySource : isSwissSource(feed.source)) &&
+      coverageIntersects(feed.coverage, city.bounds) && !isBikesOnlyFeed(feed));
     const health = healthFor(relevant, now, counts);
     totals.set(city.id, { id: city.id, city: city.city, lat: city.center[0], lng: city.center[1],
       batteries: {}, reaches: {}, joint: {}, batteryOnly: [], bikes: {}, sources: health.sources, failedSources: health.failedSources });
@@ -620,8 +622,11 @@ function overviewResponse(snapshot: MobilitySnapshot, query: FeedQuery, zoom: nu
  */
 export function feedsForQuery(snapshot: MobilitySnapshot, query: FeedQuery, zoom: number | null): FeedSnapshot[] {
   if (query.outsideCoverage || (zoom !== null && zoom <= CITY_OVERVIEW_MAX_ZOOM)) return [];
+  // A feed of bikes alone answers only a request for bikes: it is neither collected for nor named down to the others.
+  const bikes = wantsBikes(query.vehicleKinds);
   return snapshot.feeds.filter(feed => (
-    (!query.providers || query.providers.has(feed.provider)) && coverageIntersects(feed.coverage, query.bounds)
+    (!query.providers || query.providers.has(feed.provider)) && coverageIntersects(feed.coverage, query.bounds) &&
+    (bikes || !isBikesOnlyFeed(feed))
   ));
 }
 

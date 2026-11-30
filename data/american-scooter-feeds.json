@@ -1495,6 +1495,132 @@
       "discoveryUrl": "https://gbfs.lyft.com/gbfs/2.3/pdx/gbfs.json"
     },
     {
+      "id": "lyft_us_san_francisco",
+      "country": "US",
+      "provider": "lyft",
+      "city": "San Francisco",
+      "region": "CA",
+      "timeZone": "America/Los_Angeles",
+      "center": [
+        37.7749,
+        -122.4194
+      ],
+      "bounds": {
+        "south": 37.6991,
+        "north": 37.8216,
+        "west": -122.5259,
+        "east": -122.3469
+      },
+      "discoveryUrl": "https://gbfs.lyft.com/gbfs/2.3/bay/gbfs.json",
+      "bikesOnly": true
+    },
+    {
+      "id": "lyft_us_washington",
+      "country": "US",
+      "provider": "lyft",
+      "city": "Washington",
+      "region": "DC",
+      "timeZone": "America/New_York",
+      "center": [
+        38.9072,
+        -77.0369
+      ],
+      "bounds": {
+        "south": 38.7789,
+        "north": 39.19835,
+        "west": -77.3484,
+        "east": -76.8978
+      },
+      "discoveryUrl": "https://gbfs.lyft.com/gbfs/2.3/dca-cabi/gbfs.json",
+      "areas": [
+        {
+          "city": "Washington",
+          "region": "DC",
+          "center": [
+            38.9072,
+            -77.0369
+          ],
+          "bounds": {
+            "south": 38.7862,
+            "north": 39.0046,
+            "west": -77.1309,
+            "east": -76.8978
+          }
+        },
+        {
+          "city": "Arlington",
+          "region": "VA",
+          "center": [
+            38.8816,
+            -77.091
+          ],
+          "bounds": {
+            "south": 38.8194,
+            "north": 38.9436,
+            "west": -77.1832,
+            "east": -77.0157
+          }
+        },
+        {
+          "city": "Alexandria",
+          "region": "VA",
+          "center": [
+            38.8048,
+            -77.0469
+          ],
+          "bounds": {
+            "south": 38.7789,
+            "north": 38.8564,
+            "west": -77.1578,
+            "east": -77.0213
+          }
+        },
+        {
+          "city": "Fairfax",
+          "region": "VA",
+          "center": [
+            38.8462,
+            -77.3064
+          ],
+          "bounds": {
+            "south": 38.8151,
+            "north": 38.8792,
+            "west": -77.3484,
+            "east": -77.2572
+          }
+        },
+        {
+          "city": "Montgomery County",
+          "region": "MD",
+          "center": [
+            39.084,
+            -77.15276
+          ],
+          "bounds": {
+            "south": 38.97489,
+            "north": 39.19835,
+            "west": -77.253,
+            "east": -76.98804
+          }
+        },
+        {
+          "city": "College Park",
+          "region": "MD",
+          "center": [
+            38.9897,
+            -76.9378
+          ],
+          "bounds": {
+            "south": 38.9629,
+            "north": 39.0313,
+            "west": -76.9659,
+            "east": -76.8985
+          }
+        }
+      ],
+      "bikesOnly": true
+    },
+    {
       "id": "spin_us_akron",
       "country": "US",
       "provider": "spin",
