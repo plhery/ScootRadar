@@ -827,6 +827,35 @@ it('collects a feed for a wide view at once when its positions are too old to sh
   } finally { clearInterval(viewer); scheduler.stop(); }
 });
 
+it('collects at once a feed whose last collection left out a kind the request asks for, in a wide view too, but not a failed one', async () => {
+  let fail = false;
+  const { scheduler, times, calls } = schedule([{ id: 'mitte', ...group }], {}, async () => ({ failed: fail }));
+  const lacking = new Set(['mitte']);
+  try {
+    await vi.advanceTimersByTimeAsync(5 * MINUTE);
+    expect(scheduler.demand(['mitte'])).toEqual(['mitte']);
+    await vi.advanceTimersByTimeAsync(0.5 * MINUTE);
+    // Swept for scooters alone half a minute ago: a request for scooters waits for the minute.
+    expect(scheduler.demand(['mitte'])).toEqual([]);
+    expect(times('mitte')).toEqual([0, 5]);
+    // A request for bikes it left out has it swept again at once, as a wide view of them does.
+    expect(scheduler.demand(['mitte'], Date.now(), undefined, false, lacking)).toEqual(['mitte']);
+    expect(times('mitte')).toEqual([0, 5, 5.5]);
+    expect(calls.at(-1)?.reason).toBe('wake');
+    await vi.advanceTimersByTimeAsync(0.25 * MINUTE);
+    expect(scheduler.demand(['mitte'], Date.now(), undefined, true, lacking)).toEqual(['mitte']);
+    expect(scheduler.refreshing('mitte')).toBe(true);
+    // One that failed keeps to its retries.
+    fail = true;
+    await vi.advanceTimersByTimeAsync(0.25 * MINUTE);
+    scheduler.demand(['mitte'], Date.now(), undefined, false, lacking);
+    await vi.advanceTimersByTimeAsync(0);
+    const failedAt = times('mitte').length;
+    expect(scheduler.demand(['mitte'], Date.now(), undefined, false, lacking)).toEqual([]);
+    expect(times('mitte')).toHaveLength(failedAt);
+  } finally { scheduler.stop(); }
+});
+
 it('watches a feed for a wide view as for any other when it has no interval for wide views', async () => {
   const { scheduler, times } = schedule([{ id: 'lyon', host: 'fr' }]);
   try {

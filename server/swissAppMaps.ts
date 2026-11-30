@@ -239,8 +239,8 @@ export function eligibleForView(feed: FeedSnapshot, recordOf: (id: string) => Fe
 
 /** A standby group's record once its national feed serves again, emptied, as the two would count the same scooters. */
 export function standingDown(record: FeedSnapshot, recordOf: (id: string) => FeedSnapshot | undefined, now: number): FeedSnapshot {
-  if (!record.vehicles.length && !record.sweep) return record;
+  if (!record.vehicles.length && !record.sweep && !record.keptBikes) return record;
   const national = standbyNationalFeed(record.id);
   if (!national || !nationalServes(recordOf(national), now)) return record;
-  return { ...record, vehicles: [], sweep: undefined, skipped: true };
+  return { ...record, vehicles: [], sweep: undefined, keptBikes: undefined, skipped: true };
 }

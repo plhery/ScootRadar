@@ -157,6 +157,11 @@ those not from sharedmobility.ch (see [Empty feeds](#empty-feeds)):
   line names it, see [Logs](#logs)). Since 13 November 2026; 195 refusals in the two
   days before all accounts together were held to fifty calls in ten seconds (12 November).
   Per hour: `sum by (account) (increase(scootradar_lime_account_throttled_total[1h]))`.
+- `scootradar_lime_account_bike_requests_total{account}`: of an account's status requests,
+  those that asked for e-bikes beside scooters, for a group someone viewed with Bikes or
+  Both within three minutes (`LimeBikeViews` in `server/limeApp.ts`); the others asked for
+  scooters alone. Since the evening of 30 November 2026 (docs/bikes-beta.md, "Lime's bikes
+  on demand").
 - `scootradar_lime_address_held_total` and `scootradar_lime_address_held_seconds_total`:
   the Lime calls held for the fifty in any ten seconds all accounts share from the
   cache's one address (`PaceGate` in `server/sweeps.ts`), though their own account had

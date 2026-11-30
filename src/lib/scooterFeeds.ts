@@ -273,6 +273,11 @@ export interface SourceVehicles {
   failedSources?: string[];
   /** The ids of the vehicles the feed put far from its system, which the cache holds a while (strayHold.ts). */
   strayIds?: string[];
+  /**
+   * The kinds the collection asked its source for, when not every kind: a Lime group's sweep asks for e-bikes only
+   * while someone views the group with bikes (LimeBikeViews in server/limeApp.ts).
+   */
+  kinds?: VehicleKind[];
 }
 
 export interface CollectableScooterFeed {

@@ -12,7 +12,7 @@ import { snapshotPaused } from '@/lib/seasonalPauses';
 import { effectiveRange, passesMinimums, reportsBatteryOnly } from '@/lib/range';
 import { addBatteryRanges, batteryFullRange } from '@/lib/batteryFullRanges';
 import { skippedSources } from '@/lib/scooterSources';
-import { isBike, wantsBikes, wantsKind } from '@/lib/vehicleKinds';
+import { isBike, kindOf, SCOOTERS_ONLY, wantsBikes, wantsKind, type VehicleKind } from '@/lib/vehicleKinds';
 import { outlinedTown } from '@/lib/townOutlines';
 import { ScooterFeedsUnavailableError, type FeedQuery, type FeedSourceStatus, type ScooterFetchMetadata } from '@/lib/scooterFeeds';
 import type { MapBounds, ScooterCluster, ScooterResponse, ScooterResponseMeta, Vehicle } from '@/lib/types';
@@ -61,7 +61,27 @@ export interface FeedSnapshot {
    * which ends when it says the season is open again (seasonalPauses.ts).
    */
   seasonOver?: boolean;
+  /**
+   * The kinds its last successful collection asked for, when not every kind (SourceVehicles.kinds): a Lime group's
+   * sweep of scooters alone, while nobody views it with bikes. A request that asks for a kind left out has the feed
+   * collected again at once, and is told it is on its way (lacksKinds).
+   */
+  kinds?: VehicleKind[];
+  /**
+   * Of a feed whose last collection left bikes out (kinds), the bikes of its last collection that asked for them, and
+   * when it read them: they stand faded where they were seen for a request that asks for bikes (querySnapshot), until a
+   * collection asks for them again. Absent where it found none.
+   */
+  keptBikes?: { observedAt: number; vehicles: Vehicle[] };
 }
+
+/**
+ * Whether the feed's last collection left out a kind the request asks for (`kinds`, scooters alone when absent): a Lime
+ * group swept for scooters alone, asked for bikes. Its scooters show, but what it would list of the kind left out is
+ * not known: the request has it collected again (snapshotServer.ts), and the answer says it is on its way.
+ */
+export const lacksKinds = (feed: Pick<FeedSnapshot, 'kinds'>, kinds: ReadonlySet<VehicleKind> | undefined): boolean =>
+  feed.kinds !== undefined && [...(kinds ?? SCOOTERS_ONLY)].some(kind => !feed.kinds!.includes(kind));
 
 /** When the positions of a feed read over many minutes were read (FeedSnapshot.reads). */
 export interface PositionReads {
@@ -753,8 +773,11 @@ export function querySnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom
   // area's under way beside them (shownSweep). Watched, it is collected again every minute, so said to be on
   // its way, it kept a map left open on Zürich from 23:37 UTC on 31 October 2026 asking every 3 seconds for
   // 14 hours, about 1,250 requests an hour, by Lime's, Bolt's, Dott's and Bird's rider maps there.
+  // A slow feed whose last collection left out a kind asked for (lacksKinds), as a Lime group swept for scooters alone
+  // asked for bikes, is on its way all the same: what it would show of that kind comes with its sweep.
+  const lacking = (feed: FeedSnapshot) => lacksKinds(feed, query.vehicleKinds);
   const coming = relevant.filter(feed => !feed.skipped && options.refreshing?.has(feed.id) && !quietInPause(feed, now, showing) &&
-    !(collectsSlowly(feed) && showsPositions(feed, now) && !options.awaitingView?.has(feed.id)));
+    !(collectsSlowly(feed) && showsPositions(feed, now) && !options.awaitingView?.has(feed.id) && !lacking(feed)));
   const refreshing = coming.length > 0;
   // A city whose every feed is in its seasonal pause has nothing to show, which is no failure.
   const asked = counted.filter(feed => !feed.skipped && !quietInPause(feed, now, showing));
@@ -846,6 +869,13 @@ export function querySnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom
     if (sweep) pick(unique, sweep.vehicles, (vehicle, key) => again?.sweep(vehicle) === false ||
       now - sweepReadAt(sweep, vehicle) > VEHICLE_MAX_AGE_MS ||
       sweepReadAt(sweep, vehicle) < (newest.get(key) ?? -Infinity) || gone(feed, sweepReadAt(sweep, vehicle), vehicle));
+    // Of a feed whose positions show without a kind asked for, as a Lime group swept for scooters alone asked for
+    // bikes, its sweep under way shows what it has found of that kind, as a cold feed's shows all it has found.
+    const filling = last && !sweep && feed.sweep && lacking(feed) &&
+      now - (feed.sweep.reads?.lastAt ?? feed.sweep.startedAt) <= VEHICLE_MAX_AGE_MS ? feed.sweep : undefined;
+    if (filling) pick(unique, filling.vehicles, (vehicle, key) => feed.kinds!.includes(kindOf(vehicle)) ||
+      now - sweepReadAt(filling, vehicle) > VEHICLE_MAX_AGE_MS ||
+      sweepReadAt(filling, vehicle) < (newest.get(key) ?? -Infinity) || gone(feed, sweepReadAt(filling, vehicle), vehicle));
   }
   // Each scooter last seen where the sweep under way has yet to look, unless it has been seen since.
   const lastSeen = new Map<string, Vehicle>();
@@ -879,6 +909,28 @@ export function querySnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom
     lastSeenProviders.set(feed.provider, {
       seenAt: Math.min(known?.seenAt ?? Infinity, seenAt),
       updating: (known?.updating ?? false) || updating,
+    });
+  }
+  // A feed swept without bikes, asked for them (lacksKinds): the bikes its last sweep with them read stand faded where
+  // they were seen (keptBikes), as a slow feed's last positions do while it is collected again, and its app is said to be
+  // updating while that collection is on its way. Without them, the map and the apps said "No bikes here right now"
+  // over a Lime town until its sweep for bikes ended.
+  for (const feed of candidates) {
+    const kept = feed.keptBikes;
+    if (!kept || feed.skipped || !lacking(feed) || quietInPause(feed, now, showing) ||
+      now - kept.observedAt > (options.lastSeenMaxAgeMs?.(feed.id) ?? LAST_SEEN_MAX_AGE_MS)) continue;
+    let seen = false;
+    pick(lastSeen, kept.vehicles, (vehicle, key) => {
+      if (unique.has(key) || newest.has(key) || gone(feed, kept.observedAt, vehicle)) return true;
+      if (requested(vehicle)) seen = true;
+      return false;
+    });
+    if (!seen) continue;
+    lastSeenTimes.push(kept.observedAt);
+    const known = lastSeenProviders.get(feed.provider);
+    lastSeenProviders.set(feed.provider, {
+      seenAt: Math.min(known?.seenAt ?? Infinity, kept.observedAt),
+      updating: (known?.updating ?? false) || comingIds.has(feed.id),
     });
   }
   const batteryRanges = addBatteryRanges(addBatteryRanges({}, unique.values()), lastSeen.values());

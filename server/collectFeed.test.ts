@@ -103,3 +103,50 @@ it('names the Lime account whose call failed, and whether it lent it, in the fai
   ]);
   warning.mockRestore();
 });
+
+it('keeps the bikes of a Lime group\'s last sweep for them while its sweeps ask for scooters alone, and stands them faded for a view of bikes', async () => {
+  const now = Date.now();
+  const bounds = { south: 52.4, west: 13.3, north: 52.6, east: 13.5 };
+  const scooter = { provider: 'lime', vehicle_id: 'g:s1', lat: 52.5, lng: 13.4, battery: 80, range_m: null, distance_m: null, deep_link: null };
+  const bike = { ...scooter, vehicle_id: 'g:e1', lat: 52.51, vehicle_type: 'ebike' as const };
+  let next: () => Promise<{ vehicles: typeof scooter[]; observedAt: number; stale: boolean; kinds?: ('scooter' | 'bike')[] }>;
+  const definition = { id: 'germany:lime_de_app_berlin_001', provider: 'lime' as const, source: 'germany' as const,
+    host: 'test', coverage: [bounds], collect: () => next() };
+  let record: FeedSnapshot | undefined;
+  const sweep = async (result: typeof next) => { next = result; await collectSnapshotFeed(definition, record, published => { record = published; }); };
+  await sweep(async () => ({ vehicles: [scooter, bike], observedAt: now - 20 * 60_000, stale: false }));
+  expect(record).not.toHaveProperty('kinds');
+  expect(record).not.toHaveProperty('keptBikes');
+  await sweep(async () => ({ vehicles: [scooter], observedAt: now - 10 * 60_000, stale: false, kinds: ['scooter'] }));
+  expect(record).toMatchObject({ kinds: ['scooter'], keptBikes: { observedAt: now - 20 * 60_000, vehicles: [bike] } });
+  await sweep(async () => ({ vehicles: [scooter], observedAt: now - 60_000, stale: false, kinds: ['scooter'] }));
+  expect(record).toMatchObject({ kinds: ['scooter'], keptBikes: { observedAt: now - 20 * 60_000, vehicles: [bike] } });
+  // A failure keeps them, and what its scooters were swept for.
+  await sweep(async () => { throw new Error('Lime map HTTP 429'); });
+  expect(record).toMatchObject({ failed: true, kinds: ['scooter'], keptBikes: { vehicles: [bike] } });
+  const swept = { ...record!, failed: false, collectionMs: 60_000 };
+  const snapshot = (feeds: FeedSnapshot[]) => ({ version: 1 as const, updatedAt: now, feeds, overview: buildCityOverview(feeds, now) });
+  // A view of scooters is as before.
+  const scooters = querySnapshot(snapshot([swept]), { bounds, minBattery: 0 }, 16, now, { refreshing: new Set([swept.id]) });
+  expect(scooters.vehicles.map(v => v.vehicle_id)).toEqual(['g:s1']);
+  expect(scooters).not.toHaveProperty('lastSeen');
+  expect(scooters.meta.refreshing).toBeUndefined();
+  // A view of bikes: the bikes stand faded, said updating, and the answer asks again while the sweep for them is on its way.
+  const bikes = { bounds, minBattery: 0, vehicleKinds: new Set(['bike'] as const) };
+  const asked = querySnapshot(snapshot([swept]), bikes, 16, now, { refreshing: new Set([swept.id]) });
+  expect(asked.vehicles).toEqual([]);
+  expect(asked.lastSeen?.vehicles.map(v => v.vehicle_id)).toEqual(['g:e1']);
+  expect(asked.lastSeen?.providers).toEqual({ lime: { seenAt: new Date(now - 20 * 60_000).toISOString(), updating: true } });
+  expect(asked.meta.refreshing).toBe(true);
+  // The bikes its sweep under way has found show beside them, and the bike it found again only once.
+  const moved = { ...bike, lat: 52.52 }, found = { ...bike, vehicle_id: 'g:e2', lng: 13.41 };
+  const filling = querySnapshot(snapshot([{ ...swept, sweep: { startedAt: now - 5_000, vehicles: [scooter, moved, found], swept: [bounds] } }]),
+    bikes, 16, now, { refreshing: new Set([swept.id]) });
+  expect(filling.vehicles.map(v => [v.vehicle_id, v.lat])).toEqual([['g:e1', 52.52], ['g:e2', 52.51]]);
+  expect(filling).not.toHaveProperty('lastSeen');
+  // Its sweep for them done, the group lists them as any other.
+  await sweep(async () => ({ vehicles: [scooter, moved], observedAt: now, stale: false }));
+  expect(record).not.toHaveProperty('kinds');
+  expect(record).not.toHaveProperty('keptBikes');
+  expect(querySnapshot(snapshot([record!]), bikes, 16, now).vehicles.map(v => v.vehicle_id)).toEqual(['g:e1']);
+});

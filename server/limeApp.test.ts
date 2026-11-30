@@ -10,7 +10,7 @@ import { REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_SYSTEMS, regionalSource, type R
 import { independentCollectableFeeds } from '../src/lib/scooterFeeds';
 import type { MapBounds } from '../src/lib/types';
 import { idPhase } from './feedScheduler';
-import { LimeClient, LimeAccountError, LimeAccountPool, LimePlans, LIME_PLAN_MAX_AGE_MS, limeAccount, LIME_ADDRESS_CALLS, LIME_ADDRESS_OPENING_CALLS, LIME_ADDRESS_WINDOW_MS, LIME_MAX_ACCOUNTS, LIME_OPENING_CALLS, readLimeAccounts, withLimeAppCollectors, limeDaytime, LIME_IDLE_INTERVAL_MS, limeClientAssertion, LimeMapCollector, parseLimePins, limeCellCovered } from './limeApp';
+import { LimeClient, LimeAccountError, LimeAccountPool, LimePlans, LIME_PLAN_MAX_AGE_MS, limeAccount, LIME_ADDRESS_CALLS, LIME_ADDRESS_OPENING_CALLS, LIME_ADDRESS_WINDOW_MS, LIME_MAX_ACCOUNTS, LIME_OPENING_CALLS, readLimeAccounts, withLimeAppCollectors, limeDaytime, LIME_IDLE_INTERVAL_MS, limeClientAssertion, LimeMapCollector, LimeBikeViews, limePlanKey, parseLimePins, limeCellCovered } from './limeApp';
 import type { CollectableScooterFeed } from '../src/lib/scooterFeeds';
 import { LIME_QUERY_INTERVAL_MS, LIME_ROUTINE_EVERY } from './limeAreas';
 import { PACE_WINDOW_MS, withinCollection } from './sweeps';
@@ -59,13 +59,16 @@ describe('Lime portable rider session', () => {
       Buffer.from(signature, 'base64url'))).toBe(true);
     expect(limeClientAssertion(privateKey, initialTime)).not.toBe(proof);
   });
-  it('keeps the seeded access token until renewal is allowed and asks a bounded view for scooters and e-bikes', async () => {
+  it('keeps the seeded access token until renewal is allowed and asks a bounded view for its scooters, or with bikes its e-bikes too', async () => {
     const f = await fixture(); await f.client.pins(system.bounds);
-    expect(f.transport).toHaveBeenCalledTimes(1);
+    await f.client.pins(system.bounds, false, true);
+    expect(f.transport).toHaveBeenCalledTimes(2);
     const [path, headers, body] = f.transport.mock.calls[0];
     const url = new URL(path, 'https://example.com');
-    // One call for both kinds, as Lime accepted on 30 November 2026: a second call per view for bikes would pass the accounts' minute.
-    expect(JSON.parse(url.searchParams.get('vehicle_filter')!)).toEqual(['scooter', 'electric']);
+    // Scooters alone while nobody views the group with bikes, as before bikes (LimeBikeViews).
+    expect(JSON.parse(url.searchParams.get('vehicle_filter')!)).toEqual(['scooter']);
+    // With bikes, one call for both kinds, as Lime accepted on 30 November 2026: a second call per view for bikes would pass the accounts' minute.
+    expect(JSON.parse(new URL(f.transport.mock.calls[1][0], 'https://example.com').searchParams.get('vehicle_filter')!)).toEqual(['scooter', 'electric']);
     expect(url.searchParams.get('bounding_box_restriction')).toBe('limit_to_box');
     expect(headers.Authorization).toBe('Bearer access-private');
     expect(headers['X-Device-Token']).toBe('device-private');
@@ -292,6 +295,17 @@ describe('independent Lime production accounts', () => {
     }
   });
 
+  it('counts on its account each view that asked for e-bikes, for a group someone views with bikes', async () => {
+    const a = await fixture('-a');
+    const transport = vi.fn<(path: string) => Promise<ReturnType<typeof response>>>(async () => response(map(pin())));
+    const pool = new LimeAccountPool([{ id: 'a', sessionPath: a.sessionPath }], { transport, now: () => initialTime, intervalMs: 0 });
+    await pool.collect(system);
+    await pool.collect(system, true);
+    expect(pool.requests).toEqual([{ account: 'a', status: 2, metadata: 0, lent: 0, throttled: 0, bikes: 1 }]);
+    expect(transport.mock.calls.map(([path]) => JSON.parse(new URL(path, 'https://example.com').searchParams.get('vehicle_filter')!)))
+      .toEqual([['scooter'], ['scooter', 'electric']]);
+  });
+
   it('isolates a 429 and its Retry-After without moving the feed onto another account', async () => {
     const a = await fixture('-a'), b = await fixture('-b');
     let now = initialTime;
@@ -307,7 +321,7 @@ describe('independent Lime production accounts', () => {
     await expect(pool.collect(one)).rejects.toThrow('temporarily rate limited');
     expect(transport).toHaveBeenCalledTimes(2);
     // Lime's 429 counts on its account (scootradar_lime_account_throttled_total); the cool-down's refusal, no call, does not.
-    expect(pool.requests).toEqual([{ account: 'a', status: 1, metadata: 0, lent: 0, throttled: 1 }, { account: 'b', status: 1, metadata: 0, lent: 0, throttled: 0 }]);
+    expect(pool.requests).toEqual([{ account: 'a', status: 1, metadata: 0, lent: 0, throttled: 1, bikes: 0 }, { account: 'b', status: 1, metadata: 0, lent: 0, throttled: 0, bikes: 0 }]);
     now += 120_000;
     transport.mockImplementation(async () => response(map()));
     await expect(pool.collect(one)).resolves.toMatchObject({ stale: false });
@@ -426,8 +440,8 @@ describe('independent Lime production accounts', () => {
       await withinCollection(looking, () => pool.collect(opened));
       // a's eleven of the minute, the twelfth kept for an opening view, then five views through b, one of them sent twice.
       expect(pool.requests).toEqual([
-        { account: 'a', status: 11, metadata: 0, lent: 0, throttled: 0 },
-        { account: 'b', status: 6, metadata: 0, lent: 6, throttled: 0 },
+        { account: 'a', status: 11, metadata: 0, lent: 0, throttled: 0, bikes: 0 },
+        { account: 'b', status: 6, metadata: 0, lent: 6, throttled: 0, bikes: 0 },
       ]);
     } finally { vi.useRealTimers(); }
   });
@@ -559,7 +573,7 @@ describe('independent Lime production accounts', () => {
       { transport, now: () => initialTime, intervalMs: 0 });
     const candidates = Array.from({ length: 100 }, (_, i) => ({ ...system, id: `lime_test_${i}` }));
     await expect(pool.collect(candidates.find(s => pool.accountFor(s.id).id === 'a')!)).rejects.toThrow('Lime session HTTP 429');
-    expect(pool.requests).toEqual([{ account: 'a', status: 0, metadata: 1, lent: 0, throttled: 1 }, { account: 'b', status: 0, metadata: 0, lent: 0, throttled: 0 }]);
+    expect(pool.requests).toEqual([{ account: 'a', status: 0, metadata: 1, lent: 0, throttled: 1, bikes: 0 }, { account: 'b', status: 0, metadata: 0, lent: 0, throttled: 0, bikes: 0 }]);
   });
 
   it('renews only the due account once, persists its rotation, and leaves another session untouched', async () => {
@@ -583,7 +597,7 @@ describe('independent Lime production accounts', () => {
     expect(transport.mock.calls.filter(([path]) => path.endsWith('/token'))).toHaveLength(1);
     expect(JSON.parse(await readFile(a.sessionPath, 'utf8')).refreshToken).toBe('new-refresh');
     expect(await readFile(b.sessionPath, 'utf8')).toBe(beforeB);
-    expect(pool.requests).toEqual([{ account: 'a', status: 2, metadata: 1, lent: 0, throttled: 0 }, { account: 'b', status: 1, metadata: 0, lent: 0, throttled: 0 }]);
+    expect(pool.requests).toEqual([{ account: 'a', status: 2, metadata: 1, lent: 0, throttled: 0, bikes: 0 }, { account: 'b', status: 1, metadata: 0, lent: 0, throttled: 0, bikes: 0 }]);
   });
 });
 
@@ -629,6 +643,61 @@ describe('complete Lime scooter maps', () => {
     expect(addBatteryRanges({}, vehicles.filter(v => v.vehicle_type))).toEqual({});
     expect(addBatteryRanges({}, vehicles)).toEqual({ lime: batteryFullRange('lime') });
     expect(vehicles.filter(v => !passesMinimums(v, { minBattery: 50, minRange: 20_000 }, batteryFullRange)).map(v => v.vehicle_id)).toEqual(['lime_cz_test:scooter']);
+  });
+  it('asks for e-bikes only in a sweep for bikes, and says a sweep of scooters alone left them out', async () => {
+    const api = { pins: vi.fn(async (_b: typeof system.bounds, bikes: boolean) =>
+      map(pin('scooter'), ...bikes ? [pin('ebike', .005, .005, { type: 'electric' })] : [])) };
+    const collector = new LimeMapCollector(api);
+    const scooters = await collector.collect(system);
+    expect(api.pins.mock.calls.map(([, bikes]) => bikes)).toEqual([false]);
+    expect(scooters.kinds).toEqual(['scooter']);
+    expect(scooters.vehicles.map(v => v.vehicle_id)).toEqual(['lime_cz_test:scooter']);
+    const both = await collector.collect(system, true);
+    expect(api.pins.mock.lastCall?.[1]).toBe(true);
+    expect(both.kinds).toBeUndefined();
+    expect(both.vehicles.map(v => v.vehicle_id)).toEqual(['lime_cz_test:scooter', 'lime_cz_test:ebike']);
+  });
+  it('keeps a plan for each kind of sweep, so e-bikes that split a view do not split it for scooters alone', async () => {
+    // The town's view holds 200 pins with its e-bikes, the cap, and a few scooters alone.
+    const api = { pins: vi.fn(async (b: typeof system.bounds, bikes: boolean) => b.north - b.south === .01 && bikes
+      ? map(...Array.from({ length: 200 }, (_, i) => pin(String(i))))
+      : map(pin(`${b.south}:${b.west}`, (b.south + b.north) / 2, (b.west + b.east) / 2))) };
+    const plans = new LimePlans();
+    const collector = new LimeMapCollector(api, undefined, plans);
+    await collector.collect(system, true);
+    expect(api.pins).toHaveBeenCalledTimes(5);
+    api.pins.mockClear();
+    // Without its own plan, the sweep of scooters alone would read the four quarters and the town again.
+    await collector.collect(system);
+    expect(api.pins).toHaveBeenCalledTimes(1);
+    expect(Object.keys(plans.saved().plans).sort()).toEqual([limePlanKey(system.id, true), limePlanKey(system.id, false)].sort());
+    expect(limePlanKey(system.id, true)).toBe(system.id);
+    api.pins.mockClear();
+    await collector.collect(system, true);
+    expect(api.pins).toHaveBeenCalledTimes(5);
+  });
+  it('sweeps a group for its e-bikes while a view of bikes asked for it within three minutes', async () => {
+    const views = new LimeBikeViews();
+    const now = Date.now();
+    views.want(['test:lime_cz_test'], now);
+    expect(views.wanted('test:lime_cz_test', now + 179_000)).toBe(true);
+    expect(views.wanted('test:lime_cz_test', now + 180_000)).toBe(false);
+    expect(views.wanted('test:other', now)).toBe(false);
+    const pool = { accountFor: () => ({ id: 'a', sessionPath: '/private/a.json' }), collect: vi.fn(async () => ({ stale: false, vehicles: [] })) };
+    const [feed] = withLimeAppCollectors([{ id: 'test:lime_cz_test', host: 'web-production.lime.bike' } as CollectableScooterFeed],
+      [system], pool as unknown as LimeAccountPool, views);
+    await feed.collect();
+    expect(pool.collect).toHaveBeenLastCalledWith(system, true);
+    const [other] = withLimeAppCollectors([{ id: 'test:lime_cz_test', host: 'web-production.lime.bike' } as CollectableScooterFeed],
+      [system], pool as unknown as LimeAccountPool, new LimeBikeViews());
+    await other.collect();
+    expect(pool.collect).toHaveBeenLastCalledWith(system, false);
+    // A group of bikes alone is swept for them whoever asks, as only a view of bikes reads it.
+    const bikesOnly = { ...system, bikesOnly: true as const };
+    const [alone] = withLimeAppCollectors([{ id: 'test:lime_cz_test', host: 'web-production.lime.bike' } as CollectableScooterFeed],
+      [bikesOnly], pool as unknown as LimeAccountPool, new LimeBikeViews());
+    await alone.collect();
+    expect(pool.collect).toHaveBeenLastCalledWith(bikesOnly, true);
   });
   it('retains parent pins omitted by narrower views, deduplicates boundaries, and refreshes parents and empty leaves', async () => {
     const api = { pins: vi.fn(async (b: typeof system.bounds) => {
@@ -730,10 +799,11 @@ describe('complete Lime scooter maps', () => {
       const halved = { ...system, limeMapTiles: [{ south: 0, north: .01, west: 0, east: .005 }, { south: 0, north: .01, west: .005, east: .01 }] };
       expect((await sweepAfterRestart(moved, halved)).first).toEqual(halved.limeMapTiles[1]);
       const old = new LimePlans();
-      old.restore(file, file.plans[system.id].at + LIME_PLAN_MAX_AGE_MS + 1);
+      const key = limePlanKey(system.id, false);
+      old.restore(file, file.plans[key].at + LIME_PLAN_MAX_AGE_MS + 1);
       expect(old.saved()).toEqual({ plans: {} });
       const broken = new LimePlans();
-      broken.restore({ plans: { [system.id]: { ...file.plans[system.id], cells: [[0, 0, 0, .01, 0, 0]] } } }, Date.now());
+      broken.restore({ plans: { [key]: { ...file.plans[key], cells: [[0, 0, 0, .01, 0, 0]] } } }, Date.now());
       expect(broken.saved()).toEqual({ plans: {} });
       // A plan taken back and not used yet is saved again, with when it was last used.
       const kept = new LimePlans();

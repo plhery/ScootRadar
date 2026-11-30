@@ -484,6 +484,30 @@ describe('collection on demand', () => {
     expect(demanded).toEqual([['france:dott_fr_lyon'], [], []]);
   });
 
+  it('has a view of bikes sweep its feeds for them, and at once those last swept for scooters alone', async () => {
+    const now = Date.now();
+    const feeds = [feed('france:dott_fr_lyon', lyon, now, { kinds: ['scooter'], collectionMs: 500 }), feed('france:dott_fr_paris', paris, now)];
+    const demanded: { ids: string[]; lacking?: ReadonlySet<string> }[] = [];
+    const wanted: string[][] = [];
+    const { port } = await start({ version: 1, updatedAt: now, feeds, overview: buildCityOverview(feeds, now) }, {
+      bikeViews: { want: ids => { wanted.push([...ids]); } },
+      refresher: { demand: (ids, _now, _focus, _wide, lacking) => { demanded.push({ ids, lacking }); return []; }, refreshing: () => true,
+        wait: async () => true } });
+    const scooters = await (await fetch(lyonUrl(port), { headers })).json() as ScooterResponse;
+    expect(scooters.vehicles.map(v => v.vehicle_id)).toEqual(['france:dott_fr_lyon-old']);
+    const bikes = await (await fetch(lyonUrl(port, '&zoom=16&vehicles=bike'), { headers })).json() as ScooterResponse;
+    await (await fetch(lyonUrl(port, '&zoom=16&vehicles=scooter,bike'), { headers })).text();
+    expect(wanted).toEqual([['france:dott_fr_lyon'], ['france:dott_fr_lyon']]);
+    expect(demanded.map(({ ids, lacking }) => [ids, [...lacking ?? []]])).toEqual([
+      [['france:dott_fr_lyon'], []],
+      [['france:dott_fr_lyon'], ['france:dott_fr_lyon']],
+      [['france:dott_fr_lyon'], ['france:dott_fr_lyon']],
+    ]);
+    // Its scooters show, but not its bikes, which are on their way: the answer is asked again at once.
+    expect(bikes.vehicles).toEqual([]);
+    expect(bikes.meta).toMatchObject({ refreshing: true, followUpMs: 0 });
+  });
+
   it('answers a box no screen shows at its zoom as the view it could be, collecting only what that view would', async () => {
     const now = Date.now();
     const feeds = [feed('france:dott_fr_lyon', lyon, now), feed('france:dott_fr_paris', paris, now)];

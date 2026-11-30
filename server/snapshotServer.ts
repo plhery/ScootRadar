@@ -8,8 +8,9 @@ import { parseScooterAgent, parseScooterClient, parseScooterPassCheck, parseScoo
 import { scooterView } from '../src/lib/scooterView';
 import { parseScooterQuery, scooterAnswerZoom } from '../src/lib/scooterQuery';
 import { shouldClusterAtZoom } from '../src/lib/clustering';
-import { answerKeepUntil, collectsSlowly, demandedFeeds, feedsForQuery, querySnapshot, showsPositions, VEHICLE_MAX_AGE_MS,
+import { answerKeepUntil, collectsSlowly, demandedFeeds, feedsForQuery, lacksKinds, querySnapshot, showsPositions, VEHICLE_MAX_AGE_MS,
   type MobilitySnapshot } from '../src/lib/scooterSnapshots';
+import { wantsBikes } from '../src/lib/vehicleKinds';
 import { ScooterFeedsUnavailableError } from '../src/lib/scooterFeeds';
 import { scooterResponseHeaders, serverTiming } from '../src/lib/scooterResponse';
 import { collectsParking, isAppMapFeed } from '../src/lib/regionalScooterSystems';
@@ -31,9 +32,10 @@ export interface FeedRefresher {
    * Marks the feeds as watched, and collects at once those last collected over an active interval
    * ago; their sweeps start where `focus`, the area asked for, is. Returns the feeds it collects at once.
    * For a view too wide to show single scooters (`wide`), a feed that says how often such a view needs it
-   * is collected only that often while its positions still show (FeedScheduler.demand).
+   * is collected only that often while its positions still show (FeedScheduler.demand). A feed in `lacking`, whose
+   * last collection left out a kind the request asks for, is collected at once.
    */
-  demand(ids: string[], now: number, focus?: MapBounds, wide?: boolean): string[];
+  demand(ids: string[], now: number, focus?: MapBounds, wide?: boolean, lacking?: ReadonlySet<string>): string[];
   /** A collection a request asked for is queued or under way. */
   refreshing(id: string): boolean;
   /**
@@ -92,6 +94,11 @@ interface ServerOptions {
   zones?: (query: FeedQuery) => Promise<ZoneResponse>;
   /** How long a feed's data may be kept, for those with a cap (retentionCaps in cadence.ts). */
   retention?: (feedId: string) => number | undefined;
+  /**
+   * Told the feeds a request that asks for bikes demands, whose sweeps then ask for them while it looks: Lime's groups'
+   * (LimeBikeViews in limeApp.ts), which ask for scooters alone otherwise.
+   */
+  bikeViews?: { want(feedIds: Iterable<string>, now: number): void };
   /** Whether a deploy is stopping the container: /health and /ready answer 503 while the rest answers as
    * before, so Docker marks it unhealthy and Traefik moves its requests to the new one (DEPLOY.md). */
   draining?: () => boolean;
@@ -293,7 +300,11 @@ export function createSnapshotServer(options: ServerOptions) {
       const watched = watches ? demandedFeeds(inView.filter(feed => !options.rydeViews?.handles(feed)), parsed.query.bounds, now) : [];
       const demanded = new Set(watched.map(feed => feed.id));
       idleInView = new Set(inView.filter(feed => !demanded.has(feed.id)).map(feed => feed.id));
-      const started = new Set(refresher.demand([...demanded], now, parsed.query.bounds, zoom !== null && shouldClusterAtZoom(zoom)));
+      // A view of bikes has its Lime groups swept for them while it looks, and at once those last swept without them,
+      // whose scooters show but not their bikes: the answer waits for them as for a feed with nothing to show.
+      if (wantsBikes(parsed.query.vehicleKinds)) options.bikeViews?.want(demanded, now);
+      const lacking = new Set(watched.filter(feed => lacksKinds(feed, parsed.query.vehicleKinds)).map(feed => feed.id));
+      const started = new Set(refresher.demand([...demanded], now, parsed.query.bounds, zoom !== null && shouldClusterAtZoom(zoom), lacking));
       // How long the visitor waits for each refresh: the first request asking times it (metrics.ts).
       for (const feed of watched) {
         if (refresher.refreshing(feed.id)) options.metrics?.recordRefreshAsked(feed, isAppMapFeed(feed), !showsPositions(feed, now), now);
@@ -306,7 +317,7 @@ export function createSnapshotServer(options: ServerOptions) {
       // not waited for: its last positions stand faded, and its sweep's finds come in on the next requests.
       // Nor is a feed in its seasonal pause: the map shows the pause, and an operator back early comes in
       // on the next request.
-      const quick = watched.filter(feed => !feed.failed && !showsPositions(feed, now) && !collectsSlowly(feed) &&
+      const quick = watched.filter(feed => !feed.failed && (!showsPositions(feed, now) || lacking.has(feed.id)) && !collectsSlowly(feed) &&
         !snapshotPaused(feed, now) && refresher.refreshing(feed.id)).map(feed => feed.id);
       if (quick.length) {
         const coldWaitMs = options.coldWaitMs ?? COLD_WAIT_MS;

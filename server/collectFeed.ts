@@ -3,6 +3,25 @@ import type { FeedSnapshot } from '../src/lib/scooterSnapshots';
 import type { ParkingSnapshot } from '../src/lib/parking';
 import { statusAge } from '../src/lib/feedValidation';
 import { limeAccount } from './limeApp';
+import { isBike, VEHICLE_KINDS, type VehicleKind } from '../src/lib/vehicleKinds';
+
+/**
+ * Of a collection that asked for some kinds alone (SourceVehicles.kinds), those kinds; undefined for one that asked for
+ * every kind, as most do.
+ */
+const askedKinds = (kinds: readonly VehicleKind[] | undefined) =>
+  kinds && VEHICLE_KINDS.some(kind => !kinds.includes(kind)) ? [...kinds] : undefined;
+
+/**
+ * The bikes a collection that left them out keeps from the one before (FeedSnapshot.keptBikes): those of the last that
+ * asked for them, with when it read them.
+ */
+function keptBikes(old: FeedSnapshot | undefined): FeedSnapshot['keptBikes'] {
+  if (!old || old.skipped) return undefined;
+  if (old.kinds && !old.kinds.includes('bike')) return old.keptBikes;
+  const vehicles = old.vehicles.filter(isBike);
+  return vehicles.length && old.observedAt > 0 ? { observedAt: old.observedAt, vehicles } : undefined;
+}
 
 /**
  * How long a feed's collections take, smoothed over the last few so that one slow answer does not
@@ -22,16 +41,22 @@ export async function collectSnapshotFeed(
   const started = performance.now();
   try {
     const result = await definition.collect();
+    const kinds = askedKinds(result.kinds);
+    // A collection of scooters alone keeps the bikes the last one that asked for them read, to stand faded.
+    const kept = kinds && !kinds.includes('bike') && !result.skipped ? keptBikes(old) : undefined;
     record = { ...base, ...(result.reads ? { reads: result.reads } : {}), vehicles: result.vehicles, observedAt: result.observedAt ?? Date.now(),
       attemptedAt: Date.now(), collectedAt: Date.now(), stale: result.stale, failed: false, skipped: result.skipped ?? false,
       collectionMs: smoothedCollectionMs(old?.collectionMs, performance.now() - started),
-      ...(result.seasonOver ? { seasonOver: true } : {}), parking: result.skipped ? undefined : old?.parking };
+      ...(result.seasonOver ? { seasonOver: true } : {}), ...(kinds ? { kinds } : {}), ...(kept ? { keptBikes: kept } : {}),
+      parking: result.skipped ? undefined : old?.parking };
   } catch (error) {
     record = { ...base, vehicles: old?.vehicles ?? [], observedAt: old?.observedAt ?? 0,
       attemptedAt: Date.now(), collectedAt: old?.collectedAt, stale: true, failed: true, skipped: false,
       ...(old?.collectionMs !== undefined ? { collectionMs: old.collectionMs } : {}),
-      // A failure says nothing of the season: a region closed for it stays closed.
-      ...(old?.seasonOver ? { seasonOver: true } : {}), parking: old?.parking };
+      // A failure says nothing of the season: a region closed for it stays closed. Its scooters, kept, are still of
+      // the kinds the last success asked for.
+      ...(old?.seasonOver ? { seasonOver: true } : {}), ...(old?.kinds ? { kinds: old.kinds } : {}),
+      ...(old?.keptBikes ? { keptBikes: old.keptBikes } : {}), parking: old?.parking };
     console.warn(JSON.stringify({ event: 'snapshot_feed_failed', feed: definition.id,
       error: error instanceof Error ? error.message : String(error), ...statusAge(error), ...limeAccount(error) }));
   }

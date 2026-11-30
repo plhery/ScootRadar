@@ -54,12 +54,23 @@ export const LIME_ADDRESS_WINDOW_MS = 10_000;
 export const LIME_OPENING_CALLS = 1;
 export const LIME_ADDRESS_OPENING_CALLS = 5;
 /**
- * The kinds a map view asks for: scooters, and since bikes came in beta (docs/bikes-beta.md) e-bikes, in the same
- * call, so that a view costs no more than before where it held fewer than PIN_LIMIT pins of both. On 30 November
+ * The kinds a map view asks for with bikes (docs/bikes-beta.md): scooters and e-bikes, in the same call, so that a
+ * view costs no more than one of scooters alone where it holds fewer than PIN_LIMIT pins of both. On 30 November
  * 2026 one view of central London asked this way answered 189 e-bikes ("type": "electric") and 11 scooters, the
  * fields of each the same; the app's own filter names "scooter" and "bike" (vehicle_filter_banner/show).
  */
 export const LIME_VEHICLE_FILTER = '["scooter","electric"]';
+/**
+ * The kinds a view asks for while nobody views its group with bikes (LimeBikeViews): scooters alone, as every view
+ * did before bikes. Asked for with every view from 30 November 2026, e-bikes split the views where they are many
+ * into quarters, as London's, and a group's sweep took more of Lime's calls for every visitor, bikes shown or not.
+ */
+export const LIME_SCOOTER_FILTER = '["scooter"]';
+/**
+ * How long a request asking for bikes has its Lime groups' sweeps ask for them: as long as it keeps them watched
+ * (LIME_WATCH_MS). The map asks again every minute while it is open, so a view of bikes keeps them.
+ */
+export const LIME_BIKES_WATCH_MS = LIME_WATCH_MS;
 // One Lime region can hold several towns' markets, as Düsseldorf's holds Neuss and Hilden: each keeps its own polygons.
 const serviceOutlines = new Map(limeRegions.markets.map(market => [`${market.regionToken}|${market.city}`, market.serviceAreas.map(area => area.polygon)]));
 export const limeMapRequests = { status: 0, metadata: 0 };
@@ -75,8 +86,11 @@ interface LimeClientOptions {
   gate?: PaceGate;
   /** When each collection first asked for a call, shared with the accounts that lend it theirs (PaceOptions.firstAsked). */
   firstAsked?: WeakMap<CollectionScope, number>;
-  /** A call goes out: a map view's (status) or a renewal's (metadata), lent when made for another account's group. */
-  onRequest?: (kind: 'status' | 'metadata', lent: boolean) => void;
+  /**
+   * A call goes out: a map view's (status) or a renewal's (metadata), lent when made for another account's group, and
+   * asking for e-bikes too with `bikes`.
+   */
+  onRequest?: (kind: 'status' | 'metadata', lent: boolean, bikes: boolean) => void;
   /** Lime answered a call of this client's with HTTP 429, a map view's or a renewal's. */
   onThrottled?: () => void;
 }
@@ -181,13 +195,13 @@ export class LimeClient {
     return { Authorization: `Bearer ${s.accessToken}`, 'X-Device-Token': s.deviceToken, Platform: 'Android',
       'App-Version': '3.286.0', 'User-Agent': 'okhttp/4.12.0', Accept: 'application/json', 'Content-Type': 'application/json' };
   }
-  private async call(path: string, session: Session, body?: string, lent = false) {
+  private async call(path: string, session: Session, body?: string, lent = false, bikes = false) {
     if (this.now() < this.blockedUntil) throw new Error('Lime is temporarily rate limited');
     await this.pace.turn();
     if (this.now() < this.blockedUntil) throw new Error('Lime is temporarily rate limited');
     const kind = body === undefined ? 'status' : 'metadata';
     limeMapRequests[kind]++;
-    this.options.onRequest?.(kind, lent);
+    this.options.onRequest?.(kind, lent, bikes);
     let reply: Reply;
     const headers = this.headers(session);
     if (path === '/api/auth/v2/oauth/token') delete headers.Authorization;
@@ -263,22 +277,25 @@ export class LimeClient {
   }
   /** When a call for a town someone is looking at, asked for now, would start (Pacer.urgentStartAt). */
   urgentStartAt(): number { return this.pace.urgentStartAt(); }
-  /** A view's scooters; lent when this account reads it for another account's group (LimeAccountPool.pins). */
-  async pins(bounds: MapBounds, lent = false): Promise<unknown> {
+  /**
+   * A view's scooters, and its e-bikes with `bikes`; lent when this account reads it for another account's group
+   * (LimeAccountPool.pins).
+   */
+  async pins(bounds: MapBounds, lent = false, bikes = false): Promise<unknown> {
     const query = new URLSearchParams({ ne_lat: String(bounds.north), ne_lng: String(bounds.east),
       sw_lat: String(bounds.south), sw_lng: String(bounds.west), user_latitude: String((bounds.north + bounds.south) / 2),
-      user_longitude: String((bounds.east + bounds.west) / 2), zoom: '18', vehicle_filter: LIME_VEHICLE_FILTER,
-      bounding_box_restriction: 'limit_to_box' });
+      user_longitude: String((bounds.east + bounds.west) / 2), zoom: '18',
+      vehicle_filter: bikes ? LIME_VEHICLE_FILTER : LIME_SCOOTER_FILTER, bounding_box_restriction: 'limit_to_box' });
     const path = '/api/rider/v2/map/bike_pins?' + query;
     // With a fresh session the call asks for its turn before anything else runs, so that a group lent this account's
     // calls in the same instant as another counts the other's (LimeAccountPool.pins): awaiting the session first, two
     // such groups each saw the turn the other then took, and the second waited for the account's next minute.
     let s = this.fresh() ?? await this.current();
-    let r = await this.call(path, s, undefined, lent);
+    let r = await this.call(path, s, undefined, lent, bikes);
     if (r.status === 401) {
       // A concurrent region may already have replaced this token.
       s = this.session?.accessToken !== s.accessToken ? await this.current() : await this.current(s.accessToken);
-      r = await this.call(path, s, undefined, lent);
+      r = await this.call(path, s, undefined, lent, bikes);
       if (r.status === 401) {
         this.failure = new Error('Lime map authorization was rejected');
         this.retryAt = this.now() + RETRY_MS;
@@ -412,21 +429,56 @@ export class LimePlans {
 }
 /** The plans of the cache's Lime groups, whichever account sweeps them (LimeAccountPool). */
 export const limePlans = new LimePlans();
+/**
+ * The plan a group's sweep reads: with bikes, the group's own, as every sweep's was before bikes were asked for only
+ * where someone views them (LimeBikeViews); of scooters alone, one of its own. A plan of fewer pins than its sweep
+ * finds is split further as it goes, but one split for e-bikes would read a sweep of scooters in more views than it
+ * needs, and is never joined again: from 30 November 2026 every sweep asked for both.
+ */
+export const limePlanKey = (id: string, bikes: boolean) => bikes ? id : `${id}|scooters`;
+
+/** What a collector asks Lime for: the pins of a view, with its e-bikes when `bikes`. */
+export interface LimeViews { pins(bounds: MapBounds, bikes: boolean): Promise<unknown> }
+
+/**
+ * The feeds someone views with bikes: a request whose vehicles= asks for them demanded them (snapshotServer.ts), whose
+ * Lime groups' sweeps then ask for e-bikes too until LIME_BIKES_WATCH_MS after the last. The others' ask for scooters
+ * alone, as before bikes: from 30 November 2026 every sweep asked for both, and Lime's calls, shared by every visitor
+ * on one address and its accounts' paces, went to e-bikes nobody looked at (docs/lime-app-map.md, "E-bikes").
+ */
+export class LimeBikeViews {
+  private readonly until = new Map<string, number>();
+  constructor(private readonly watchMs = LIME_BIKES_WATCH_MS) {}
+  /** A request asking for bikes demanded the feeds at `now`. */
+  want(feedIds: Iterable<string>, now: number): void {
+    for (const [id, until] of this.until) if (until <= now) this.until.delete(id);
+    for (const id of feedIds) this.until.set(id, now + this.watchMs);
+  }
+  /** Whether a sweep of the feed starting at `now` asks for its e-bikes. */
+  wanted(feedId: string, now: number): boolean { return (this.until.get(feedId) ?? 0) > now; }
+}
+/** The production cache's (scooter-cache.ts). */
+export const limeBikeViews = new LimeBikeViews();
 
 /**
  * A capped viewport is never published as a complete fleet. Empty leaves remain in the plan. The
  * cell nearest where people look goes next, and each one found complete is reported (sweeps.ts).
  */
 export class LimeMapCollector {
-  constructor(private readonly api: Pick<LimeClient, 'pins'>, private readonly limits = { requests: 256, depth: 9, milliseconds: 900_000 },
+  constructor(private readonly api: LimeViews, private readonly limits = { requests: 256, depth: 9, milliseconds: 900_000 },
     private readonly plans = new LimePlans()) {}
-  async collect(system: RegionalScooterSystem): Promise<SourceVehicles> {
+  /**
+   * The group's scooters, and its e-bikes with `bikes` (LimeBikeViews). A sweep of scooters alone says so (`kinds`):
+   * a request that asks for bikes then has the group swept again for them (scooterSnapshots.ts, lacksKinds).
+   */
+  async collect(system: RegionalScooterSystem, bikes = false): Promise<SourceVehicles> {
     if (!system.limeAppMap || system.provider !== 'lime') throw new Error('Not a Lime app map region');
     const started = Date.now();
     const areas = (system.limeServiceAreas ?? serviceOutlines.get(`${system.limeAppRegion}|${system.city}`))?.map(decodeLimeArea);
     if (!areas?.length) throw new Error('Lime map requires verified service outlines');
     const tiles = system.limeMapTiles ?? limeAreaTiles(areas);
-    const cells: Cell[] = [...(this.plans.take(system.id, tiles, this.limits) ?? tiles.map(bounds => ({ bounds, depth: 0 })))];
+    const plan = limePlanKey(system.id, bikes);
+    const cells: Cell[] = [...(this.plans.take(plan, tiles, this.limits) ?? tiles.map(bounds => ({ bounds, depth: 0 })))];
     if (cells.length > this.limits.requests) throw new Error('Lime service area exceeds the collection budget');
     const leaves: Cell[] = [];
     const vehicles = new Map<string, LimeScooter>();
@@ -438,7 +490,7 @@ export class LimeMapCollector {
     let calls = 0;
     for (let cell = takeNearest(cells, c => c.bounds); cell; cell = takeNearest(cells, c => c.bounds)) {
       if (++calls > this.limits.requests || Date.now() - started > this.limits.milliseconds) throw new Error('Lime map completeness budget exceeded');
-      const result = parseLimePins(await this.api.pins(cell.bounds));
+      const result = parseLimePins(await this.api.pins(cell.bounds, bikes));
       // A narrower reply can omit a valid pin seen in its parent. Preserve all
       // observed pins, and keep querying parent views on subsequent refreshes.
       for (const v of result.vehicles) {
@@ -466,8 +518,8 @@ export class LimeMapCollector {
     // show and took a turn more for each level. Lime's turns go to the views someone looks at in the order they
     // ask, so each of those calls waited behind every other watched view's: until 14 November 2026 a town's
     // dense middle, capped twice, showed its first scooters three calls in.
-    this.plans.set(system.id, [...leaves.filter(cell => !cell.probe), ...leaves.filter(cell => cell.probe)], Date.now());
-    return { observedAt: started, stale: false, vehicles: [...vehicles.values()].map(published) };
+    this.plans.set(plan, [...leaves.filter(cell => !cell.probe), ...leaves.filter(cell => cell.probe)], Date.now());
+    return { observedAt: started, stale: false, vehicles: [...vehicles.values()].map(published), ...(bikes ? {} : { kinds: ['scooter'] }) };
   }
 }
 export interface LimeAccount { id: string; sessionPath: string }
@@ -475,7 +527,7 @@ export interface LimeAccount { id: string; sessionPath: string }
  * An account's calls by kind, the map reads it took on for another account's groups (lent), which its status calls
  * include, and those of its calls Lime answered with HTTP 429 (throttled), lent or not, renewals included.
  */
-export interface LimeAccountRequests { account: string; status: number; metadata: number; lent: number; throttled: number }
+export interface LimeAccountRequests { account: string; status: number; metadata: number; lent: number; throttled: number; bikes: number }
 /**
  * A sanity bound on the manifest, not a measure of what Lime allows: every account calls from the cache's one
  * address, which is allowed about twenty-five accounts' calls (LIME_ADDRESS_CALLS). Eight until 10 November
@@ -550,13 +602,14 @@ export class LimeAccountPool {
   constructor(accounts: readonly LimeAccount[],
     { plans = new LimePlans(), ...options }: Omit<LimeClientOptions, 'sessionPath' | 'onRequest' | 'onThrottled'> & { plans?: LimePlans } = {}) {
     this.accounts = validateAccounts(accounts).sort((a, b) => a.id.localeCompare(b.id));
-    this.requests = this.accounts.map(account => ({ account: account.id, status: 0, metadata: 0, lent: 0, throttled: 0 }));
+    this.requests = this.accounts.map(account => ({ account: account.id, status: 0, metadata: 0, lent: 0, throttled: 0, bikes: 0 }));
     const gate = this.gate = options.gate ?? new PaceGate(LIME_ADDRESS_CALLS, LIME_ADDRESS_WINDOW_MS, LIME_ADDRESS_OPENING_CALLS);
     // A group's first view is its opening call through whichever account makes it, and its others are not.
     const firstAsked = options.firstAsked ?? new WeakMap<CollectionScope, number>();
     this.clients = new Map(this.accounts.map((account, index) => [account.id, new LimeClient({
-      ...options, gate, firstAsked, sessionPath: account.sessionPath, onRequest: (kind, lent) => {
+      ...options, gate, firstAsked, sessionPath: account.sessionPath, onRequest: (kind, lent, bikes) => {
         this.requests[index][kind]++;
+        if (bikes) this.requests[index].bikes++;
         // The calls that go out, as Lime counts them: two for a view retried after a refused token, none for a
         // lent view refused before its turn, as the lender cooled down meanwhile. Until 14 November 2026 a lend
         // counted once as it was decided, whatever went out.
@@ -565,7 +618,7 @@ export class LimeAccountPool {
       onThrottled: () => { this.requests[index].throttled++; },
     })]));
     this.collectors = new Map(this.accounts.map(account => [account.id,
-      new LimeMapCollector({ pins: bounds => this.pins(account.id, bounds) }, undefined, plans)]));
+      new LimeMapCollector({ pins: (bounds, bikes) => this.pins(account.id, bounds, bikes) }, undefined, plans)]));
   }
   /**
    * A view of a group, through its own account, or for a group someone is looking at, through the account
@@ -577,20 +630,20 @@ export class LimeAccountPool {
    * 32 seconds later, though Lime answers a view in half a second. An idle sweep keeps to its account, as
    * does a group whose account cools down: its call fails there, as before.
    */
-  private pins(home: string, bounds: MapBounds): Promise<unknown> {
+  private pins(home: string, bounds: MapBounds, bikes: boolean): Promise<unknown> {
     const own = this.clients.get(home)!;
-    if (this.clients.size < 2 || !currentCollection()?.urgent() || !own.ready()) return this.call(home, bounds, false);
+    if (this.clients.size < 2 || !currentCollection()?.urgent() || !own.ready()) return this.call(home, bounds, false, bikes);
     let lender: string | undefined, soonest = own.urgentStartAt();
     for (const [id, client] of this.clients) {
       if (id === home || !client.ready()) continue;
       const at = client.urgentStartAt();
       if (at < soonest) { lender = id; soonest = at; }
     }
-    if (lender === undefined) return this.call(home, bounds, false);
-    return this.call(lender, bounds, true);
+    if (lender === undefined) return this.call(home, bounds, false, bikes);
+    return this.call(lender, bounds, true, bikes);
   }
-  private call(id: string, bounds: MapBounds, lent: boolean): Promise<unknown> {
-    return this.clients.get(id)!.pins(bounds, lent).catch(error => { throw new LimeAccountError(error, id, lent); });
+  private call(id: string, bounds: MapBounds, lent: boolean, bikes: boolean): Promise<unknown> {
+    return this.clients.get(id)!.pins(bounds, lent, bikes).catch(error => { throw new LimeAccountError(error, id, lent); });
   }
   accountFor(feedId: string): LimeAccount {
     // Rendezvous hashing keeps assignments stable when the manifest is reordered, and moves
@@ -602,8 +655,9 @@ export class LimeAccountPool {
     }
     return chosen;
   }
-  collect(system: RegionalScooterSystem): Promise<SourceVehicles> {
-    return this.collectors.get(this.accountFor(system.id).id)!.collect(system);
+  /** The group's scooters, and its e-bikes with `bikes` (LimeMapCollector.collect). */
+  collect(system: RegionalScooterSystem, bikes = false): Promise<SourceVehicles> {
+    return this.collectors.get(this.accountFor(system.id).id)!.collect(system, bikes);
   }
 }
 
@@ -621,7 +675,12 @@ export const collectLimeRegion = (system: RegionalScooterSystem) => pool().colle
  */
 export const limeDaytime = (feedId: string, timeZone: string, now = Date.now()) => daytimeSweeps(feedId, timeZone, LIME_IDLE_INTERVAL_MS, now);
 
-export function withLimeAppCollectors(feeds: CollectableScooterFeed[], systems: readonly RegionalScooterSystem[], accounts?: LimeAccountPool) {
+/**
+ * The Lime groups' feeds, each swept by its account, for its e-bikes too while someone views it with bikes (`bikeViews`,
+ * asked as its sweep starts), and always for a group of bikes alone (`bikesOnly`), which only a view of bikes reads.
+ */
+export function withLimeAppCollectors(feeds: CollectableScooterFeed[], systems: readonly RegionalScooterSystem[], accounts?: LimeAccountPool,
+  bikeViews: LimeBikeViews = limeBikeViews) {
   const regions = new Map(systems.filter(s => s.limeAppMap).map(s => [s.id, s]));
   return feeds.map(feed => {
     const s = regions.get(feed.id.slice(feed.id.indexOf(':') + 1));
@@ -629,6 +688,6 @@ export function withLimeAppCollectors(feeds: CollectableScooterFeed[], systems: 
     const selected = accounts ?? pool();
     return { ...feed, idleIntervalMs: LIME_IDLE_INTERVAL_MS, watchMs: LIME_WATCH_MS, paced: true, keepsIdleTurns: true,
       ...s.timeZone ? limeDaytime(feed.id, s.timeZone) : {},
-      concurrencyKey: `lime-account:${selected.accountFor(s.id).id}`, collect: () => selected.collect(s) };
+      concurrencyKey: `lime-account:${selected.accountFor(s.id).id}`, collect: () => selected.collect(s, s.bikesOnly === true || bikeViews.wanted(feed.id, Date.now())) };
   });
 }

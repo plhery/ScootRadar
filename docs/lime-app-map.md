@@ -105,10 +105,24 @@ documents give its e-bikes: Lime answered HTTP 200 with 200 pins, the cap,
 `"scooter"` and `"bike"` for its Scooters and Bikes; `"bike"` was not tried,
 since `"electric"` answered.
 
-So each view asks for both in the one call (`LIME_VEHICLE_FILTER` in
+So a view of bikes asks for both in the one call (`LIME_VEHICLE_FILTER` in
 `server/limeApp.ts`): a second call per view for bikes would have passed the
 accounts' 216 a minute at the peak (153 a minute, 33,490 Lime map calls in the
-24 hours to 30 November 2026). A pin `"electric"`, or `"bike"`, which the
+24 hours to 30 November 2026).
+
+From 00:14 UTC on 30 November 2026 every view asked so. Since that evening
+only the groups someone views with Bikes or Both do, for three minutes after each such
+request (`LimeBikeViews`, as long as `LIME_WATCH_MS`), and the others ask for
+`["scooter"]` (`LIME_SCOOTER_FILTER`), as before bikes: e-bikes take a view
+past the cap where they are many, and those calls went to bikes nobody looked
+at. A sweep of scooters alone keeps a plan of its own (`limePlanKey`, the
+group's id and `|scooters`), since a plan split for e-bikes is never joined
+again; a sweep with bikes keeps the group's own key, whose plans from 30
+November were split for both. A request for bikes has a group last swept
+without them swept at once, and the answer stands its last e-bikes faded
+until that sweep ends (docs/bikes-beta.md, "Lime's bikes on demand").
+`scootradar_lime_account_bike_requests_total` counts the calls that asked for
+e-bikes, by account. A pin `"electric"`, or `"bike"`, which the
 app's parsers read as the same, is an e-bike (`vehicle_type` `"ebike"`) with
 its battery; `"manual"` a pedal bike (`"bike"`), without one; mopeds,
 gliders, pods and kinds not known are left out. A bike has no range

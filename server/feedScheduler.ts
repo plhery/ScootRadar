@@ -287,29 +287,35 @@ export class FeedScheduler<T extends ScheduledFeed> {
    * closely and before the idle sweeps, with an idle sweep's slots, and is not said to be refreshing.
    * Once its positions are too old to show, it is collected as for any request, so the view is no
    * longer empty of it than a street's. A feed someone also watches closely is left to that watch.
+   *
+   * `lacking` are the feeds whose last collection left out a kind the request asks for, as a Lime group swept for
+   * scooters alone asked for bikes (lacksKinds in scooterSnapshots.ts): their positions show, but not those of that
+   * kind, so they are collected at once, whenever their last collection started, as for any request even in a wide
+   * view; but not one whose last collection failed, which keeps to its retries.
    */
-  demand(ids: Iterable<string>, now = Date.now(), focus?: MapBounds, wide = false): string[] {
+  demand(ids: Iterable<string>, now = Date.now(), focus?: MapBounds, wide = false, lacking: ReadonlySet<string> = new Set()): string[] {
     const started: string[] = [];
     let changed = false;
     for (const id of ids) {
       const feed = this.byId.get(id);
       if (!feed) continue;
       const glance = wide && feed.wideIntervalMs !== undefined;
+      const lacks = lacking.has(id) && !this.failures.has(id);
       if (glance) {
         if (!this.glanced(id, now)) this.glancedSince.set(id, now);
         this.glancedUntil.set(id, now + (feed.watchMs ?? this.options.watchMs));
-        if (this.watched(id, now)) continue;
+        if (this.watched(id, now) && !lacks) continue;
       } else {
         if (!this.watched(id, now)) this.watchedSince.set(id, now);
         this.watchedUntil.set(id, now + (feed.watchMs ?? this.options.watchMs));
       }
       if (focus) this.focusOf.set(id, focus);
       if (this.options.alwaysFast(feed) || this.woken.has(id)) continue;
-      const background = glance && this.shows(feed, now);
+      const background = glance && this.shows(feed, now) && !lacks;
       // A collection already under way answers the request.
       if (this.running.has(id)) { if (!background) this.woken.add(id); continue; }
       const interval = background ? Math.max(feed.wideIntervalMs!, this.activeInterval(feed)) : this.activeInterval(feed);
-      const target = (this.startedAt.get(id) ?? -Infinity) + interval;
+      const target = lacks ? now : (this.startedAt.get(id) ?? -Infinity) + interval;
       if (target <= now) {
         if (background) this.glancing.add(id);
         else { this.woken.add(id); started.push(id); }

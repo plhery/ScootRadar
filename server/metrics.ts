@@ -49,7 +49,7 @@ interface MetricsSources {
   /** Requests sent to operators since the start, by kind. */
   upstreamRequests?: () => Record<string, number>;
   /** Lime requests by a manifest's non-secret account id, including idle accounts at zero, and Lime's 429s to them. */
-  limeAccountRequests?: () => readonly { account: string; status: number; metadata: number; lent?: number; throttled?: number }[];
+  limeAccountRequests?: () => readonly { account: string; status: number; metadata: number; lent?: number; throttled?: number; bikes?: number }[];
   /** The Lime calls the address's budget held though their account had a turn, and how long in all (PaceGate). */
   limeAddressHeld?: () => { requests: number; ms: number };
   /** RideMovi vehicles of a type the cache does not know, left off the map, by type (ridemoviUnknownTypes). */
@@ -310,6 +310,9 @@ export function createSnapshotMetrics(version = 'local', sources: MetricsSources
         metric('scootradar_lime_account_lent_requests_total', 'counter',
           'Of a Lime account\'s status requests, those it made for another account\'s group someone was looking at, whose own account had no turn as soon.',
           sources.limeAccountRequests().map((row): [Labels, number] => [{ account: row.account }, row.lent ?? 0]));
+        metric('scootradar_lime_account_bike_requests_total', 'counter',
+          'Of a Lime account\'s status requests, those that asked for e-bikes beside scooters, for a group someone viewed with bikes within three minutes (LimeBikeViews in limeApp.ts); the others asked for scooters alone.',
+          sources.limeAccountRequests().map((row): [Labels, number] => [{ account: row.account }, row.bikes ?? 0]));
         metric('scootradar_lime_account_throttled_total', 'counter',
           'Of a Lime account\'s requests, those Lime answered with HTTP 429, lent or not: it counts the calls of the cache\'s one address, whichever accounts make them, and the account then cools down for its Retry-After, a minute at least.',
           sources.limeAccountRequests().map((row): [Labels, number] => [{ account: row.account }, row.throttled ?? 0]));
