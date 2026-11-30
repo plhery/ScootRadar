@@ -237,6 +237,29 @@
       }
     },
     {
+      "id": "lime_au_app_hobart",
+      "provider": "lime",
+      "city": "Hobart",
+      "center": [
+        -42.8821,
+        147.3272
+      ],
+      "timeZone": "Australia/Hobart",
+      "discoveryUrl": "https://web-production.lime.bike/api/rider/v2/map/bike_pins",
+      "limeAppMap": true,
+      "limeAppRegion": "N76GX3DH5BK2C",
+      "limeMapGrid": {
+        "south": -42.91984,
+        "west": 147.28763,
+        "north": -42.84916,
+        "east": 147.35971,
+        "latStep": 0.013474667624865252,
+        "lngStep": 0.01837922599756592,
+        "cells": "2-6,8-10,12-14,16-18,20-21"
+      },
+      "bikesOnly": true
+    },
+    {
       "id": "lime_au_app_port_phillip",
       "provider": "lime",
       "city": "Port Phillip",
@@ -288,6 +311,7 @@
   "limeVerifiedOn": "2026-10-24",
   "limeServiceAreaSources": [
     "https://assets.lime.bike/zones_attributes/Brisbane_2639_exclude_new_type.json",
+    "https://assets.lime.bike/zones_attributes/Hobart_287_exclude_new_type.json",
     "https://assets.lime.bike/zones_attributes/Melbourne_3245_exclude_new_type.json",
     "https://assets.lime.bike/zones_attributes/Canberra_249_exclude_new_type.json"
   ],

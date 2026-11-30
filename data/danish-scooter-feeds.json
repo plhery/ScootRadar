@@ -111,6 +111,29 @@
       "bikesOnly": true
     },
     {
+      "id": "lime_dk_app_aalborg",
+      "provider": "lime",
+      "city": "Aalborg",
+      "center": [
+        57.0488,
+        9.9217
+      ],
+      "timeZone": "Europe/Copenhagen",
+      "discoveryUrl": "https://web-production.lime.bike/api/rider/v2/map/bike_pins",
+      "limeAppMap": true,
+      "limeAppRegion": "5IYTMZHGVEK2T",
+      "limeMapGrid": {
+        "south": 56.99321,
+        "west": 9.85359,
+        "north": 57.08808,
+        "east": 10.02499,
+        "latStep": 0.013474667624865252,
+        "lngStep": 0.024736033156784507,
+        "cells": "0-3,5-32,35-39,42-46,49"
+      },
+      "bikesOnly": true
+    },
+    {
       "id": "lime_dk_app_k_benhavn",
       "provider": "lime",
       "city": "København",
@@ -160,6 +183,7 @@
   ],
   "limeVerifiedOn": "2026-10-24",
   "limeServiceAreaSources": [
+    "https://assets.lime.bike/zones_attributes/Aalborg_26_exclude_new_type.json",
     "https://assets.lime.bike/zones_attributes/Copenhagen_390_exclude_new_type.json",
     "https://assets.lime.bike/zones_attributes/Odense_126_exclude_new_type.json"
   ]

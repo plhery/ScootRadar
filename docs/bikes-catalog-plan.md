@@ -3,8 +3,9 @@
 Written 30 November 2026, beside the bikes beta (docs/bikes-beta.md). Built so far: public feeds of bikes alone in
 towns that already have scooters, marked `bikesOnly` in the catalogs (src/lib/regionalScooterSystems.ts), and, since
 the evening of that day, towns with bikes and no scooters on the website: Paris first (Dott's and Voi's e-bikes),
-then the other towns of the table below from providers the apps know ("Built: towns of bikes alone" below). Not built:
-Greater Manchester, Lime's towns of e-bikes alone, bike towns in the apps, and bike providers the apps don't know. This page is the design for them, with the counts a survey of public feeds gave that
+then the other towns of the table below from providers the apps know, and 13 of Lime's regions of e-bikes alone
+("Built: towns of bikes alone" below). Not built: Greater Manchester, Lime's e-bikes past its scooter towns' boxes,
+bike towns in the apps, and bike providers the apps don't know. This page is the design for them, with the counts a survey of public feeds gave that
 day (GBFS only, at most one request a second per host, no rider app).
 
 ## What a bikes-only feed does today
@@ -69,9 +70,13 @@ the rest of the table, with the free e-bikes each feed listed then:
 - **United States:** Veo's Urbana-Champaign (1,086), College Station (945), Tuscaloosa (367), Corvallis (311) and
   Bend (209).
 
+Then Lime's regions of e-bikes alone, from its rider map through the Lime session, as Dresden's (docs/lime-app-map.md,
+"E-bikes"): Aalborg, Barcelona, Burnaby, Sophia Antipolis, Castlebar, Estérel Côte d'Azur, Genova, Hobart, Kyoto,
+Napoli, Paris-Saclay, Santa Margherita Ligure and Vallée Sud Grand Paris, whose boxes are their service zones'.
+
 Not added: Beryl's Greater Manchester, 62 free bikes beside about 1,040 at its stations, whose middle is on the edge
-of Salford's box; and Lime's Paris and Nice, mostly docked, which come from its rider map (step D, docs/lime-app-map.md,
-"E-bikes"). Each town's box is its bikes' spread that evening, the farthest hundredth on each side left out where it
+of Salford's box; Lime's Paris and Nice, mostly docked; its Dutch regions and Lausanne; Getafe, Geelong and Oslo,
+empty; and Cassis, past Marseille's box (below). Each town's box is its bikes' spread that evening, the farthest hundredth on each side left out where it
 lay far off (College Station and Tuscaloosa had a bike in another state), plus about 500 m. How it works:
 
 - **Catalog.** `bikesOnlyProblem` accepts an area in a town of the scooters, within its bounds, as before, or in a
@@ -86,6 +91,25 @@ lay far off (College Station and Tuscaloosa had a bike in another state), plus a
 - **Website.** The address search sends `bikes: true`: the bike towns are found as the cities with scooter data are
   and covered, whatever is chosen. With Scooters chosen in one, the dock says "No scooters here, but bikes" with a
   Show bikes button (`bikesHere`). The apps don't send it, and are answered as before.
+
+### Bike areas past a scooter town's box
+
+Lime's e-bike zones beyond its scooter zones, 360 cells of 1,500 m (Birmingham and Coventry 113, London 100, St.
+Petersburg 97, Melbourne 42, Giovinazzo near Bari 7, Canberra 1), and its Cassis region, whose middle is in Marseille's
+box, are bike areas of scooter towns that reach past those towns' boxes, which `bikesOnlyProblem` refuses: a bike area
+in a scooter town must fit its box, else the town's totals, search and `outsideCoverage` would miss its bikes. Reading
+them needs a scooter town whose bikes may cover more than its scooters:
+
+- **Catalog.** A bike extent per scooter town, the union of its box and its bike areas, kept beside the scooter
+  bounds (`REGIONAL_BIKE_CITIES` or a `bikeBounds` on the scooter town), on the website only; `bikesOnlyProblem` would
+  check the bike area against that town's width limit instead of its box. The generated scooter towns, and the apps'
+  compiled boxes, stay as they are.
+- **Answers.** `BIKE_COVERAGE` would cover the extent, so a request for bikes there is not `outsideCoverage`, and
+  `townOf` and the city totals would place a bike in the extent in that town (a scooter still only in its box).
+- **Lime.** The markets' polygons would take the e-bike service zones as `bikesOnly` groups of the scooter town's
+  market (as Dresden's, read only for bikes), each region's plan counted at twice its views: about 720 more of the idle
+  budget's 25,920.
+- **Apps.** None until a release: they would see the bikes only inside the scooter boxes they hold.
 
 ### Catalog shape
 
@@ -115,6 +139,15 @@ The website needs none: everything above is in src/lib and ships on deploy. The 
 1.5.4) carry the scooter towns, boxes and provider lists compiled in: they don't list a bike town, call it not
 covered, and may not ask the API there at all. Bike towns in the apps need a release whose generated catalogs carry
 the kind; until then they are the website's.
+
+For release 1.5.5:
+
+- **Finding, not "No bikes here".** The apps say "Finding bikes…" only while their request is out: an answer that
+  holds no bike yet but says it is refreshing (a Lime group swept for bikes for the first time, docs/bikes-beta.md,
+  "Lime's bikes on demand") gets "No bikes here right now". They should keep "Finding bikes…" while the view is still
+  loading, until an answer that is not refreshing holds none.
+- **Search.** The apps' search lists the towns of bikes alone (Paris, the 16 public-feed towns and Lime's 13) only from
+  the release whose generated catalogs carry them; until then a rider finds them on the website only.
 
 ## Providers the apps don't know
 

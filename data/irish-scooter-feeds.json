@@ -23,6 +23,36 @@
         "866",
         "1070"
       ]
+    },
+    {
+      "id": "lime_ie_app_castlebar",
+      "provider": "lime",
+      "city": "Castlebar",
+      "center": [
+        53.855,
+        -9.298
+      ],
+      "aliases": [
+        "Westport"
+      ],
+      "timeZone": "Europe/Dublin",
+      "discoveryUrl": "https://web-production.lime.bike/api/rider/v2/map/bike_pins",
+      "limeAppMap": true,
+      "limeAppRegion": "TDCJNRPMBQC2P",
+      "limeMapGrid": {
+        "south": 53.78122,
+        "west": -9.57266,
+        "north": 53.88786,
+        "east": -9.1975,
+        "latStep": 0.013474667624865252,
+        "lngStep": 0.022804787065696695,
+        "cells": "0-3,17-23,35-43,58-64,76-81,93-98,113-117,132-135"
+      },
+      "bikesOnly": true
     }
+  ],
+  "limeVerifiedOn": "2026-10-24",
+  "limeServiceAreaSources": [
+    "https://assets.lime.bike/zones_attributes/Castlebar_83_exclude_new_type.json"
   ]
 }

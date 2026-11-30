@@ -146,7 +146,9 @@ e-bike-only service zones in six of the registered regions, 360 cells of
 7, Canberra 1), and 26 regions with e-bikes and no scooter zone, 1,794 cells
 (Utrecht, Lausanne, Genoa, Estérel, Nice, Paris-Saclay, Rotterdam, The Hague,
 Kyoto, Oslo, Paris, Sophia Antipolis, Dresden, Barcelona and others). Reading
-them would take towns the apps' coverage catalogs do not have.
+them would take towns the apps' coverage catalogs do not have: since 30
+November 2026, 14 of the 26 are read, Dresden and 13 towns of bikes alone, on
+the website only (below).
 
 Dresden's is read since 30 November 2026, after a rider there missed Lime: the
 town is in the catalogs for Bolt's and RideMovi's scooters, so its e-bikes add
@@ -173,8 +175,31 @@ It has had no full-area audit, which counts scooters and would have taken a
 hundred calls or more: `npm run check:providers` takes a market of e-bikes
 alone without one and counts its plan at twice its views, 110 of the idle
 budget's 25,920 (16,925 with Dresden), about 37 calls a day while nobody looks.
-The other 25 such regions wait for the bike towns of docs/bikes-catalog-plan.md
-or a scooter town of their own.
+
+Thirteen more came the same evening, the same way (`bikesOnly: true`, the
+electric service zones of each region's current zone document as its
+polygons): Aalborg, Barcelona, Burnaby, Sophia Antipolis (Lime's "CASA"),
+Castlebar, Estérel Côte d'Azur, Genova, Hobart, Kyoto, Napoli, Paris-Saclay,
+Santa Margherita Ligure and Vallée Sud Grand Paris, 207 groups and 725 views.
+The research account asked `static_elements` once at each region's middle (17
+calls, with four of those left out below) and one view of its middle cell (16):
+Aalborg, Barcelona, Estérel, Genova, Hobart, Kyoto and Napoli held 200 pins,
+the cap, all e-bikes; Vallée Sud Grand Paris 156 and a scooter, Paris-Saclay
+153, Burnaby 109 and 56 scooters, Castlebar 64, Sophia Antipolis 38 and Santa
+Margherita Ligure 20. Unlike Dresden's, their towns have no scooters in any
+catalog, so they are towns of bikes alone (docs/bikes-catalog-plan.md, "Built:
+towns of bikes alone"): the website's search finds them, the apps' only after
+a release. The 14 regions of e-bikes alone take 1,560 of the idle budget's
+25,920 (18,375 in all), about 520 calls a day while nobody looks.
+
+Left out: Lausanne, in Switzerland, by the user's choice; Rotterdam, The
+Hague, Tilburg, Utrecht and Zwolle, for want of a Dutch catalog; Lime's Paris
+and Nice, whose e-bikes are mostly docked at its stations; Getafe, Geelong and
+Oslo, whose middle views were empty and which Lime's live list of regions of 8
+November 2026 no longer names; and Cassis, whose middle is in Marseille's
+scooter box while its zone reaches past it, as the 360 cells beyond the scooter
+zones do: those wait for a bike area that may reach past its town's box
+(docs/bikes-catalog-plan.md, "Bike areas past a scooter town's box").
 
 ## Every market the map lists, October 2026
 

@@ -1,5 +1,5 @@
 {
-  "verifiedOn": "2026-09-08",
+  "verifiedOn": "2026-10-24",
   "catalogSource": "https://github.com/MobilityData/gbfs/blob/master/systems.csv",
   "systems": [
     {
@@ -181,7 +181,7 @@
         "south": 45.36,
         "west": 6.81,
         "north": 45.56,
-        "east": 7.0
+        "east": 7
       },
       "discoveryUrl": "https://gbfs.api.ridedott.com/public/v2/tignes/gbfs.json",
       "seasonal": {
@@ -1145,6 +1145,124 @@
       },
       "discoveryUrl": "https://proxy.transport.data.gouv.fr/resource/pony-limoges-gbfs/gbfs.json",
       "bikesOnly": true
+    },
+    {
+      "id": "lime_fr_app_sophia_antipolis",
+      "provider": "lime",
+      "city": "Sophia Antipolis",
+      "center": [
+        43.6163,
+        7.0552
+      ],
+      "aliases": [
+        "CASA",
+        "Valbonne"
+      ],
+      "timeZone": "Europe/Paris",
+      "discoveryUrl": "https://web-production.lime.bike/api/rider/v2/map/bike_pins",
+      "limeAppMap": true,
+      "limeAppRegion": "6GQEMMLRWPQQM",
+      "limeMapGrid": {
+        "south": 43.53833,
+        "west": 6.97613,
+        "north": 43.67213,
+        "east": 7.149,
+        "latStep": 0.013474667624865252,
+        "lngStep": 0.018587960798759153,
+        "cells": "4,7-9,13-15,17-19,23-29,33-38,43-48,51-58,60-68,71-88,90-92,95-98"
+      },
+      "bikesOnly": true
+    },
+    {
+      "id": "lime_fr_app_esterel_cote_d_azur",
+      "provider": "lime",
+      "city": "Estérel Côte d'Azur",
+      "center": [
+        43.4253,
+        6.7684
+      ],
+      "aliases": [
+        "Saint-Raphaël",
+        "Fréjus"
+      ],
+      "timeZone": "Europe/Paris",
+      "discoveryUrl": "https://web-production.lime.bike/api/rider/v2/map/bike_pins",
+      "limeAppMap": true,
+      "limeAppRegion": "LXZSG6G63BR6W",
+      "limeMapGrid": {
+        "south": 43.37103,
+        "west": 6.64271,
+        "north": 43.543,
+        "east": 6.92745,
+        "latStep": 0.013474667624865252,
+        "lngStep": 0.01853660765670333,
+        "cells": "3-4,18-20,34-37,39-40,42-43,49-60,64-77,80-106,108-120,126-137,147-153,165-171,184-187,200-203"
+      },
+      "bikesOnly": true
+    },
+    {
+      "id": "lime_fr_app_paris_saclay",
+      "provider": "lime",
+      "city": "Paris-Saclay",
+      "center": [
+        48.7109,
+        2.171
+      ],
+      "aliases": [
+        "Orsay",
+        "Palaiseau",
+        "Gif-sur-Yvette"
+      ],
+      "timeZone": "Europe/Paris",
+      "discoveryUrl": "https://web-production.lime.bike/api/rider/v2/map/bike_pins",
+      "limeAppMap": true,
+      "limeAppRegion": "Y2IHPCPKFXDZN",
+      "limeMapGrid": {
+        "south": 48.62265,
+        "west": 2.09641,
+        "north": 48.76625,
+        "east": 2.35345,
+        "latStep": 0.013474667624865252,
+        "lngStep": 0.020384805000645306,
+        "cells": "4-7,16-20,29-32,36,39-44,49-50,52-59,61-63,65-76,78-103,105,109-116,122-128,136-138"
+      },
+      "bikesOnly": true
+    },
+    {
+      "id": "lime_fr_app_vallee_sud_grand_paris",
+      "provider": "lime",
+      "city": "Vallée Sud Grand Paris",
+      "center": [
+        48.7893,
+        2.2885
+      ],
+      "aliases": [
+        "VSGP",
+        "Clamart",
+        "Bagneux",
+        "Antony"
+      ],
+      "timeZone": "Europe/Paris",
+      "discoveryUrl": "https://web-production.lime.bike/api/rider/v2/map/bike_pins",
+      "limeAppMap": true,
+      "limeAppRegion": "BNZKSDRWDYZTT",
+      "limeMapGrid": {
+        "south": 48.72948,
+        "west": 2.27524,
+        "north": 48.82529,
+        "east": 2.33337,
+        "latStep": 0.013474667624865252,
+        "lngStep": 0.02042807827414851,
+        "cells": "0-20,22"
+      },
+      "bikesOnly": true
     }
+  ],
+  "limeVerifiedOn": "2026-10-24",
+  "limeServiceAreaSources": [
+    "https://assets.lime.bike/zones_attributes/CASA_29_exclude_new_type.json",
+    "https://assets.lime.bike/zones_attributes/Esterel_20_exclude_new_type.json",
+    "https://assets.lime.bike/zones_attributes/Paris_Saclay_54_exclude_new_type.json",
+    "https://assets.lime.bike/zones_attributes/Vallee_Sud_Grand_Paris_16_exclude_new_type.json"
   ]
 }

@@ -778,6 +778,30 @@
       ]
     },
     {
+      "id": "lime_ca_app_burnaby",
+      "provider": "lime",
+      "city": "Burnaby",
+      "region": "BC",
+      "center": [
+        49.2488,
+        -122.9805
+      ],
+      "timeZone": "America/Vancouver",
+      "discoveryUrl": "https://web-production.lime.bike/api/rider/v2/map/bike_pins",
+      "limeAppMap": true,
+      "limeAppRegion": "XIITYYU3ARXND",
+      "limeMapGrid": {
+        "south": 49.20353,
+        "west": -123.02364,
+        "north": 49.25329,
+        "east": -122.93162,
+        "latStep": 0.013474667624865252,
+        "lngStep": 0.020623208703353307,
+        "cells": "0-12,15-17"
+      },
+      "bikesOnly": true
+    },
+    {
       "id": "lime_ca_app_ajax",
       "provider": "lime",
       "city": "Ajax",
@@ -1115,6 +1139,7 @@
   ],
   "limeVerifiedOn": "2026-10-24",
   "limeServiceAreaSources": [
+    "https://assets.lime.bike/zones_attributes/Burnaby,_BC_61_exclude_new_type.json",
     "https://assets.lime.bike/zones_attributes/Ajax,_ON_13_exclude_new_type.json",
     "https://assets.lime.bike/zones_attributes/Tri-Cities,_BC_183_exclude_new_type.json",
     "https://assets.lime.bike/zones_attributes/Laval,_QC_156_exclude_new_type.json",

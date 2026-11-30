@@ -468,6 +468,29 @@
       }
     },
     {
+      "id": "lime_jp_app_kyoto",
+      "provider": "lime",
+      "city": "Kyoto",
+      "center": [
+        35.0116,
+        135.7681
+      ],
+      "timeZone": "Asia/Tokyo",
+      "discoveryUrl": "https://web-production.lime.bike/api/rider/v2/map/bike_pins",
+      "limeAppMap": true,
+      "limeAppRegion": "KCTF35M7PRLIY",
+      "limeMapGrid": {
+        "south": 34.94144,
+        "west": 135.66048,
+        "north": 35.07225,
+        "east": 135.82252,
+        "latStep": 0.013474667624865252,
+        "lngStep": 0.016437776598224974,
+        "cells": "3-7,12-19,21-29,31-39,41-48,50-58,60-68,72-78,83-88,94-98"
+      },
+      "bikesOnly": true
+    },
+    {
       "id": "lime_jp_app_tokyo",
       "provider": "lime",
       "city": "Tokyo",
@@ -562,6 +585,7 @@
   "limeVerifiedOn": "2026-10-24",
   "limeServiceAreaSources": [
     "https://assets.lime.bike/zones_attributes/Naha_188_exclude_new_type.json",
+    "https://assets.lime.bike/zones_attributes/Kyoto_774_exclude_new_type.json",
     "https://assets.lime.bike/zones_attributes/Tokyo_1355_exclude_new_type.json",
     "https://assets.lime.bike/zones_attributes/South_Ishigaki_34_exclude_new_type.json",
     "https://assets.lime.bike/zones_attributes/North_Ishigaki_4_exclude_new_type.json"

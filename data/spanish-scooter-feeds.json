@@ -574,6 +574,33 @@
       "timeZone": "Atlantic/Canary",
       "discoveryUrl": "https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles",
       "dottAppRegion": "KLs0sgkg1hNYHuFhSTjA"
+    },
+    {
+      "id": "lime_es_app_barcelona",
+      "provider": "lime",
+      "city": "Barcelona",
+      "center": [
+        41.3874,
+        2.1686
+      ],
+      "timeZone": "Europe/Madrid",
+      "discoveryUrl": "https://web-production.lime.bike/api/rider/v2/map/bike_pins",
+      "limeAppMap": true,
+      "limeAppRegion": "I352OFN7OR5KF",
+      "limeMapGrid": {
+        "south": 41.35627,
+        "west": 2.10516,
+        "north": 41.43528,
+        "east": 2.2278,
+        "latStep": 0.013474667624865252,
+        "lngStep": 0.017951489257344272,
+        "cells": "1-2,4-5,7-12,14-27,29-34,38-40"
+      },
+      "bikesOnly": true
     }
+  ],
+  "limeVerifiedOn": "2026-10-24",
+  "limeServiceAreaSources": [
+    "https://assets.lime.bike/zones_attributes/Barcelona_140_exclude_new_type.json"
   ]
 }

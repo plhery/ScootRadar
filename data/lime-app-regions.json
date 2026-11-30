@@ -559,6 +559,293 @@
       ]
     },
     {
+      "country": "DK",
+      "city": "Aalborg",
+      "center": [
+        57.0488,
+        9.9217
+      ],
+      "timeZone": "Europe/Copenhagen",
+      "regionToken": "5IYTMZHGVEK2T",
+      "bikesOnly": true,
+      "serviceAreas": [
+        {
+          "name": "[Aalborg][Service Zone May 2026][service_zone_MIGRATED_FROM_V2]",
+          "polygon": "i_c{I{vd|@{EiG}D~F{Ixr@}Dfk@kBnFZd|@i@~y@{Frb@kj@b_AyCtAmCvCsCnFgDzK}CxJyGhRmDnMcPp]eZgQ_c@qGmGfQ_c@sDcGnTuCzi@nBzw@fD~eByDv_CfYnaAkjAbbBmLpQlBbIxMuRvoAmaBuDroBfI|Lj[abAdIkr@nOey@Uq\\xRyy@`LpMaF`d@wFzXi@xj@dExl@d@j\\jVleAla@tk@t_@{A`[pMtFzb@lYu@t@we@h]wEpiAkLvOcRtCsv@lKsMlGxjArXuNdA`a@niAvB~Eae@{Rey@ab@kaA}p@}~AnB}Hd`@ykAsLwbA}dB_Ag@cNzBgQtXqpArMql@rK]\\co@|Esf@t@qm@rCqg@jTcaApPaNqAa{@_w@uHi_@fBa]yNwkAa_B"
+        }
+      ],
+      "sourceDocuments": [
+        "https://assets.lime.bike/zones_attributes/Aalborg_26_exclude_new_type.json"
+      ]
+    },
+    {
+      "country": "ES",
+      "city": "Barcelona",
+      "center": [
+        41.3874,
+        2.1686
+      ],
+      "timeZone": "Europe/Madrid",
+      "regionToken": "I352OFN7OR5KF",
+      "bikesOnly": true,
+      "serviceAreas": [
+        {
+          "name": "BCN - SZ[service_zone_MIGRATED_FROM_V2]",
+          "polygon": "o}v{Fs_rL?EgJ~XyEvJyu@b|@oOhHeE|V_JeJmp@vgBjLnq@zI`dAdFCxt@}Ctd@tTnIiGtJ~XNfJi@jJsHdHgCr@c@tBmBdGmCCeEGuBpDgIlD}DvHgClQ|HnGzOxEpJxRxQpCmIb^{OtWnKrB~O_A|DrFbCpFhF`DfGbD`GxJfDbKx@xG{LtLsLzK|MpNjTjb@`HzIjFbDjMvChJqJjOzPoJ`NjJ~W~TcPdSfJxQs]hN}ElKtFzL`UvHaMd@ir@iLuUzLiAdb@wr@nb@iQ~CcDdGgJ?G_UaZAL?sEKiBkBuH}WcTn@qFuD_rAiG}_B|h@sm@ty@cGmlIciGkCbB"
+        }
+      ],
+      "sourceDocuments": [
+        "https://assets.lime.bike/zones_attributes/Barcelona_140_exclude_new_type.json"
+      ]
+    },
+    {
+      "country": "CA",
+      "city": "Burnaby",
+      "center": [
+        49.2488,
+        -122.9805
+      ],
+      "region": "BC",
+      "timeZone": "America/Vancouver",
+      "regionToken": "XIITYYU3ARXND",
+      "bikesOnly": true,
+      "serviceAreas": [
+        {
+          "name": "Burnaby SZ+MPZ[service_zone_MIGRATED_FROM_V2]",
+          "polygon": "aaikHd|mmVasAqyC_lAx_BA?ABA@?@w@t@`InRnFlNjIdR~EdHdJ~ST`b@Q`d@F~i@}Ita@_CzKu@hDs@rDeNByKI_MmAkFs@iFyAwNlA}JtAiEJU{PMyJf@wHDaTcB_MyG{FWoo@u`@aHy\\mAJ|Hn\\r@n\\~EsJpQsKxTnDMtHeBlJbJpH|Fj@tGDfOa@rGApHCnHDrZmAtE{B`GaAxFo@bPYfIg@K_DD_RAcOPuGe@}CcCqCoFiB_FyA{BuB}Bi@z~@ChAjGChGNpOClEwCfCi@pFAhJA@nx@Al`Aj@|@LAFgAnsAAA\\|F?T?RAx@@xNCxNDxn@Z???A????p@@M}nELwgADyXDem@De\\tCqFx@e@lPlj@fAjD~CfARdAj@rBxAjAnE`C`JhRdEiDuAy]nAmd@jBcPbEkT"
+        }
+      ],
+      "sourceDocuments": [
+        "https://assets.lime.bike/zones_attributes/Burnaby,_BC_61_exclude_new_type.json"
+      ]
+    },
+    {
+      "country": "FR",
+      "city": "Sophia Antipolis",
+      "center": [
+        43.6163,
+        7.0552
+      ],
+      "timeZone": "Europe/Paris",
+      "regionToken": "6GQEMMLRWPQQM",
+      "aliases": [
+        "CASA",
+        "Valbonne"
+      ],
+      "bikesOnly": true,
+      "serviceAreas": [
+        {
+          "name": "[CASA][SZ][service_zone_MIGRATED_FROM_V2]",
+          "polygon": "eyjiGasrj@eFfKmB`EyD`FwErGgHtKcJdNuB|CVjG@vAId@eBMaB_CqAnBiDtOuEpDwCZoDeDcE_G{DwDaE}DMqAq@q@qA`E]bKiF|IiB|C_DtDuKtMwCrDuF~EaZfMo@HYFQFHf[[nKq@fCO|AE`An@Hf@EvAWtG`@x`@sAtClBDnImBnFDnEn@zGEdUkAnk@bKr{@vk@xgAhPkXig@orB~Qep@aBggAraAgGrj@jIpq@~v@cPns@eZvfAgSnqBw[`x@sYxEbBba@lNhQ{RnVqR~U_OnA}e@jyDsJ`pBq`Azr@bWzcAzYwG`H}c@~\\y^rjAyy@x\\oQbnAxx@`Xwh@`iA{`CrEulBhHe[zs@mqApFOb\\pTzArS~CtS~k@hJ~LvR|{B}r@nhB_rAcw@i}@gQcLsG{VeEuSmE_FkCoIuCf@aIePgFs@cEwI`FelCjTgQbGbO`Ri`@ff@qNv]p\\d}@_k@_[c^uAqpAiy@{_Aid@vn@tH`Vmn@y`@qLvIgZ}ZaPdu@dEpd@s_@~EaoAsl@oUnk@ykB_NgmB_k@slAgd@"
+        }
+      ],
+      "sourceDocuments": [
+        "https://assets.lime.bike/zones_attributes/CASA_29_exclude_new_type.json"
+      ]
+    },
+    {
+      "country": "IE",
+      "city": "Castlebar",
+      "center": [
+        53.855,
+        -9.298
+      ],
+      "timeZone": "Europe/Dublin",
+      "regionToken": "TDCJNRPMBQC2P",
+      "aliases": [
+        "Westport"
+      ],
+      "bikesOnly": true,
+      "serviceAreas": [
+        {
+          "name": "[Castlebar][SZ][Service Zone Westport][service_zone_MIGRATED_FROM_V2]",
+          "polygon": "_ixgIphxw@fIdTdChLnD`IfFfUzDjKnD|IlFnMhExJvGdItDbDlFpK`Kp`@hGzVzHfXpF~MdHpVH`d@mDbkAhLf`@nu@urDd`AfiAxNfv@xn@|`H`d@|xGcErtAdC|sAfRj}BvAjdAvBfYq@zRaDtPf@ja@qQdp@zA|NjBbDnFlBlEdEfEhG`XvE~Iw[xHwIdIiBsBfm@c@`SxBlMbBnMvJdFfFjLpN`g@YlFlFdVzGbMfLUtItRbErDlGeKnF}NhE{PtKoH{CeRcJqYsEsNyNgWgMu^eI}Z]kZqGiZkDoc@sLeXp`@k|Ab@gNeE}H}_@sVaJ{K_Iof@yB{pCuKefCet@_eHga@mjC{G_fB}XaxAiy@g{BmVki@mPq]qSwn@eGiYaDyYp@qVvC{RtJ{ZhLyQjQkSpLaVnHuWvDyY{McWeIuHuo@}Tcb@{Kai@sH_^lEgn@x_@sEc@qGqGkDsVuDsm@uDka@{Hot@aQknAcHyh@mIor@{Mqk@iLiRqRd|@tDzSnMb^|Fl[pLrl@`J`bApM~y@zZjiCpF~y@Hre@Ija@]|[~DzZhHt[??"
+        }
+      ],
+      "sourceDocuments": [
+        "https://assets.lime.bike/zones_attributes/Castlebar_83_exclude_new_type.json"
+      ]
+    },
+    {
+      "country": "FR",
+      "city": "Estérel Côte d'Azur",
+      "center": [
+        43.4253,
+        6.7684
+      ],
+      "timeZone": "Europe/Paris",
+      "regionToken": "LXZSG6G63BR6W",
+      "aliases": [
+        "Saint-Raphaël",
+        "Fréjus"
+      ],
+      "bikesOnly": true,
+      "serviceAreas": [
+        {
+          "name": "[Esterel][[SZ] Esterel][service_zone_MIGRATED_FROM_V2]",
+          "polygon": "wakhGa{rg@vfAbnAlo@}s@jr@kqAvu@vFdbA~s@|pBm_DdtE_tEdx@kEsPeT_JwTatA{u@qrAkUqoAshA{b@gv@{Imf@tQs_@pK}f@bl@cNtTgfA{n@msEti@uhE{w@yr@o|@nI}Zp@gK_k@ht@}LnBuWeJcn@oE_{@iRea@}UoKeLpLgr@}jAiN_r@}Xo`AyVdGi\\bE_x@}UgPd}@zdA|x@`fAzfGcq@lwImeAznBooBgw@w|AooBy|@_cBiBstCsoAgFia@`Doe@be@PvpAge@tq@gEfbCnoBv|A~iA~iAvQvgDn}@f{Cn}@~mDfw@~tCnHd_D"
+        }
+      ],
+      "sourceDocuments": [
+        "https://assets.lime.bike/zones_attributes/Esterel_20_exclude_new_type.json"
+      ]
+    },
+    {
+      "country": "IT",
+      "city": "Genova",
+      "center": [
+        44.4056,
+        8.9463
+      ],
+      "timeZone": "Europe/Rome",
+      "regionToken": "53LA7UIYO4GX3",
+      "aliases": [
+        "Genoa",
+        "Gênes"
+      ],
+      "bikesOnly": true,
+      "serviceAreas": [
+        {
+          "name": "[Genova] - Service Zone[service_zone_MIGRATED_FROM_V2]",
+          "polygon": "{ednGovjt@nCvTdCK^RVZKHPh@@UVLF\\OCFl@TIZV@T`@n@\\XNn@NKFh@XXRl@VN`@CXN@VR?AWP_@`@TTfA`A\\d@vAVd@\\PRQ`@l@SLJnBF[Jj@IFR^^RT^ANVZE\\OM@Zh@r@Ql@BtARt@@t@P\\`@DArAE|B@d@X`AZI\\\\b@z@IN[?ONKn@@r@Pp@b@Pj@r@~BrDtBzB^d@zBxB`Av@bA`BRPd@?h@n@~@\\h@l@fA`CHr@d@T?t@YPKpA@~@TdHLd@D|@NlAVpALxA@r@GdBHx@?vALxANdAp@lB`@Ta@TWh@Ct@PpCBjCDTLpDAv@LxBVnAJ~BV~@Lz@t@hCh@pAPdAOj@R~CVr@l@b@^GK\\XJTj@PbBAZT\\Y@Hn@IBZtCT|AZzAnAtDdAbEkATeBAaBNs@LiAQkAg@gBGsAASM[q@gAQYMg@iAo@k@w@]gBN[?o@U}@GMO[eAGeB[_B}@}A_@c@aAu@kAc@eAN{@_@m@ZeBSk@Da@^y@dBk@j@oAdBo@Tk@ZQZ@n@Gh@o@v@Ol@ChAFx@b@jBZxCU`DU|@Ud@SvAJdGCrAKx@g@xBa@xAUdAMVcD|BkAf@_EtCoDiA}@XoAV{AQcAQ{BCkAq@e@AaCD_Dc@iASSZyAdAy@t@PcBKAg@Tw@@g@JQEQq@[|@]\\y@Lm@`@k@H}DpA[\\m@X}@Rk@E[De@SQr@s@vAo@z@[l@sBbDw@lB]~BA`Db@r@HlCe@tM^|@?xCTpEjBvBn@Zd@xAj@tChAnJPjFkEbGiAlA{FdDkCdCo@`@_@rAqCvEsBtDy@pBgBtDcB|DcCPmBj@wB^eB|BaDxBeFEaA@{AxAJrAiArD_ArAaEvGcCtEm@Pq@wAk@o@Yi@e@q@_BcC]a@w@WcASkBIiD[u@KgAc@cA?k@MQ_@}@_@_BcB[Ui@Ik@q@uBXq@Mq@^c@dAIh@_@t@eAvAAXS@_@~@}@x@g@r@UL}ASkDDyAk@}@z@U|@u@fA_@x@yAlAg@\\Kh@g@xAcAf@[UmABu@\\y@Hk@Y[?k@Tk@J]Pg@Ew@sD}CeHgA{AOaAs@g@e@i@UCo@Fc@I}@F{@V{@Cu@D}@^s@Fg@Ku@q@wBGq@cA_@Mq@g@m@AsAN}@j@[Lc@b@qBt@qA`@_@b@[e@wBsAu@g@qBuB_BsAgB[YDKVy@HmDmAo@K][iAi@i@c@_@k@]]_@y@i@wCiA}Au@a@[a@{E}Ja@e@c@Us@oATGNkAK{AVy@GKH}@Nk@S}CDo@AsBLuCEk@f@qC@yANoBVcB@[QSWyAOk@]g@Gm@M?]]EYk@k@Qe@w@k@aBaCi@cAa@yAU_B}@iB[y@S_ARgAXu@\\i@Ng@^aFTyF@}@XyBRkGNaAn@yAv@c@`A_Av@}@RHx@{@NoAf@uALaA^s@n@cBP{ALUDw@_@uCCcADkA_@aA@}AXeADo@DoCRsB?mASq@Ek@Jg@\\y@\\a@Nu@x@yARc@`BqBBG?sBJaBPiAc@_BLGD_Ah@oAVYBk@Pg@NLt@?NOn@@f@w@TMx@}@b@}Ap@}@TMzCa@nAB|AIh@Sr@mBJm@j@iA\\iAv@c@\\Ff@OTWVcBE}@Ng@r@iAFm@^a@b@WNqAGgAdDcPuCkHv@cAh@c@\\Kd@CtBJdAK`A`@ZWn@OTB~Ad@lABjAVbDVvBb@rALf@Rj@_A|AiBnAkCDi@Rk@|@k@t@kAjGj@@i@GeBn@e@`Bg@RPd@t@RJRt@dA|@Ve@tADp@b@Ap@Nd@^UxB?Nc@Gc@PkBCwAKg@Le@?eAR]XcAJgBKe@N]?c@Ya@HkACQ_AsBWs@WQGc@L}Bj@_A`@WPkA`@yAHy@j@g@Go@TKT[b@IDi@\\YIUFe@c@a@D]Yw@_@[Mg@?q@NmAT_@Cg@Z_@J]@s@w@UQq@E}@Hw@`@s@~@e@rAmAd@OtAKj@hALBn@UxANHMI}@Hs@d@q@^YbA]d@mAf@k@t@At@Vt@lBf@v@PCZaAVUVuAj@o@z@e@~@mAt@a@dARB]j@q@nAWVO\\BJe@Ga@d@k@?m@NcCHG|BL\\\\DcAH[p@Ux@iB\\Al@Vl@JRNX[TkAzAKp@a@R_BPQh@F`ASlCPj@Mx@@t@[f@HLf@JA`@i@j@a@Pc@x@Kn@Uf@J^[p@Cr@Bx@C|@r@Pj@ZEXXLIAm@Je@a@iCWqCOYIw@?m@TGj@u@To@Aa@Me@j@WH{@\\qBb@^n@TlAFNPFc@@oAJoAXa@e@iA[{BFkCIwAYcAw@mDMu@]qDUw@_@w@]e@e@{@w@Y}DpAs@`@}@Hs@E}AJi@Ry@~@q@lAu@hAgAz@]NeAv@OZGj@Wl@m@V{@c@SYk@yAy@}A}@q@eA_@}@Nm@?q@S_@^c@IcAqBMkAFgAB}AWaBSa@eA}Aa@i@e@oA[kAGcALwAPo@b@w@j@YFaBW}AcBaESqA_@yAUi@e@q@q@a@a@iASiADe@Vs@ZWpAc@ZEj@sAFw@Ce@c@sAM}@DmACY[s@q@o@m@qAYw@q@eA_AYyA_BeACo@m@Uu@_@mBeAsBUgAUy@Wg@s@oCo@c@cCgAaAWiA@o@d@gBCc@KUUm@Gg@YyB?}@RgAO{@Yg@iAgA{@OFgAC{@XkAbAg@RSG[a@i@sBo@aB_AcBuAwA[Io@m@u@_@OY_@]k@AWQe@Da@Qq@o@i@U{AWkAq@K[m@KQHq@[o@y@S@o@[WFa@c@g@SYYm@Y]e@m@[k@Ik@]YAMq@k@kBAeAg@k@[Ee@Yq@_Aq@_@Mc@MeAe@eAqAaBk@g@]m@_@uCe@o@GaAS_ANYAi@g@cCSWi@Wa@o@o@m@Uk@Ku@k@w@WAsAo@]a@wAa@YSW@g@]AY_@{@a@GUm@e@D[NI\\@b@s@nCe@XYtAg@n@aA`@ObA[h@c@vAQhAQf@SFa@pAEz@i@hBe@L]l@YbBS~A}AdJ[xG[|B]bAx@VpAS\\RVf@NbAPj@XNc@R[~@IjBo@FaAKm@bAw@CUVgADk@d@a@jAORu@^aAlBKfAUd@a@Dg@Gk@@a@b@g@Aq@WYBmAg@gAMgBZOK]J]Ya@k@Wu@y@e@y@u@oAeAk@Au@d@_@W[HkAMKJOp@cA^UZo@FUX[Bi@Q?}DNiCKcBFgD{@s@Fu@rAsEt@}A`@qDRmCDwASWO_APy@@kBFcB?oAIeEKqANiCZ_BPe@^WPs@DcCC{AJkAIy@JaDEcBDwATaA?cAB}BF_BAm@U@cAb@wBj@uBbBSt@a@ZoAZmAt@UDSj@YZ}@Zs@EoAk@qBd@}@EeAXSTk@TAJgADONc@?wD_By@AISe@d@aAm@k@Fi@VgAGiAZ?i@^s@h@SjBg@d@WV_@U_AsA}@Is@NmCDsBKw@a@[IeASk@_@[o@QSY@q@WaAEs@FcAj@mAOqAKQs@Ys@@QIrEwEb@kAn@a@tBeDf@e@B]f@Sr@_BDo@EgAs@sBe@Wx@cAPc@|@sAh@yAp@s@^Wb@o@RkABeCHmAKiC_@Ur@wAlA}@~@oBViAvAOp@k@Xo@dA_A\\}Ab@gAt@_A^gArA]x@a@dBU{@cBGoNZaBGc@EwDkC`@g@IoAZwDa@}BPyAeAmBo@}@uDiCaHoDiDeBq@_B_D]Qy@yBo@w@UaAEk@e@gBoDuAWsA@{@Sk@JgBKeA@oAVsAW]Ng@h@e@Jo@Iu@]e@^{@RE\\k@v@_AAQZu@|@sAf@M^e@H_@O{AKc@Ey@QMKo@Bc@e@i@d@UnCk@PJHQ~@Wp@Cl@Db@Qn@Kt@e@`AcBx@y@b@GhBo@f@cB`@o@To@h@_APMLw@TYj@iAt@sBNo@b@g@d@MZ?\\m@d@Ob@y@`@c@Lg@LcCl@{CBkAf@y@H[BcAUiAIkAEaBDoACc@Po@zAkAFg@I}@KKGwANq@d@Kb@i@Vu@RgA\\RhAzAXRd@Qt@uFNKn@HGm@u@oA?g@Ke@OGi@^QQ]aABkBI[e@BIMEoAH]WsBJi@a@y@Ei@Do@_@s@Gy@@k@Ki@@_@L}@c@uA[m@[YIg@a@u@cAm@Ke@iAyBAy@Me@a@q@?q@c@e@]kA@]Om@QMGkAR}@LIHeA^k@CaAJeAX{@VUC{@\\yCKwAHeAb@mBJo@GaADWb@ZV[PLlBAv@g@t@OxAHTI`Au@hAUv@C^Hd@Cr@Yf@Cl@Jv@Z`@ZnCNfAWt@PjCk@NKhBd@ZA~@WP?lAk@`@g@lAe@n@M`Ak@d@c@L_@Cw@^qADiAj@P`@bAx@z@~@Z`@DHh@fA?NFBvCNlA?b@\\~BOt@MtBAv@DnAA`DF`GLfBj@d@v@|Ct@z@Tz@xAdB`AYjBAVk@\\oBRy@bAUbB{@~@Bb@HnD~@XeAp@eBHw@TiFKuCEg@F}@l@iAVgAP]ZkAB_Bp@uDZyBj@yBYIGm@c@Ak@Oi@[i@?c@Ny@?uAg@k@LOEy@aBYsAm@_Aq@wBS{@QW[?YSi@mA?m@F{@CsBGq@Wy@i@q@Y}@TuBIg@_@k@SMs@DW_@CaBZoAFwA\\i@Xs@d@a@j@gAH[BoAMq@Uo@Ea@HyAFUv@kAb@iA`@sBK_AYOPgAFqA?u@NsAB}@t@oCXy@Cg@HiA?m@g@}BAi@Rw@T{BLg@^e@FWEi@DiAHU~A{BH{@FmBPq@h@w@XaAGs@u@mAEo@J}@WsA@k@ZIvANRk@Eg@a@sBGg@?aAf@eA\\oABYC{@DSlAA^URw@A{BPm@x@o@l@@PQH{@\\{@Ba@G}BMkAA}CJkDW}AWc@a@]u@sBWy@uAcCe@Wo@?gAk@s@{@M]Qp@Bd@Rp@?r@Tj@j@bA^xAA~@Ip@_@l@sALc@Hs@Gk@@u@Ne@ReB`By@?s@KcBE_Ab@K`@q@HWWy@{AwAQm@h@m@d@g@Ci@{B_BcE][g@GQXOj@BdAMb@o@r@[Bk@I{@RcA~@m@r@q@XQIMi@CoAMe@i@_@y@WeAKs@Hg@Xw@p@}Ab@iBDgAHsAe@uAU_Ak@]IuATs@`@eACo@Lq@BoAbAUj@i@r@kAf@Kh@Jr@Q^g@MYc@WOUFgBrAcCj@e@z@WX]Hu@IOHUn@Cd@S`@k@F_AGUNq@ISt@_Af@eAsBiAu@Ym@g@_@g@_AwA}@s@WgAq@_Bu@IIGyBEuDQg@Kq@i@cB`@iAHi@GaBWmAQT?jBW?e@aAo@aDa@k@_@_AQz@e@VWiA_CsEgAR]@AMm@s@MTiAlAUJKg@u@~@IG]RY@Gc@O_@UZo@h@OSDuAE{@BiBReB?Wa@oA@Wk@k@BaCF}@QcAg@o@g@Yg@xASP}Br@}ABYTi@rBi@|Du@F[GkAmAUo@WoAJwAO]YHk@r@MhA[|Aa@lAYJOS[gBCiADyBEk@a@?Sr@W~AYb@_@?kAcBs@QWV@j@N|@CVULeAFkAJaARu@b@i@j@c@n@_ATcAAc@Ek@We@GoB^_@@yAy@u@[mCq@_ACg@Jm@`@eAW[Ps@vC]`@s@FYaAUKm@^aB`Bk@^g@lAw@j@oAi@o@kAI{A[qBEeAMoA@u@Rw@@i@k@}AEg@YiA_@[IWDe@Ae@[[AUJkAGgBMq@IoAo@s@mAb@kAy@Yu@k@cC~@Oj@i@ZMn@RpAMhCKPGrCeBRSv@g@Va@dAs@x@wBPW|@u@PcAdAeBLa@p@sEOQSy@Lk@ZYMeDJk@`@cA^iBZq@d@i@`@WZN?iFVcBFcBSUrAyAlALp@_Az@e@PoAi@iAJu@EW\\{AO[RuAZmATNb@p@fAx@dAb@j@Nz@b@tAz@tAj@p@@z@y@v@eAp@WjA\\nAdAd@d@Zz@`AvBZlA?vAn@NDRdAd@f@Jz@_@Bb@p@hAt@z@AVt@v@h@TE~@Qv@xDrCL[RPGZv@j@nAM|@[\\]LZlAJl@p@bAvBLJ?{BCyAFmAESzAaAFq@XcAd@HBf@ZNv@nAn@Jj@\\JUTL|@rAZz@U^i@rCDZx@lCv@h@Nb@lAt@p@@c@pBEZxALn@eA`@WFsCN@DYVe@n@HNCRc@|@GB]gAo@_@q@m@e@w@EYWl@]DWg@e@EgA]g@TKHWn@JXOHb@\\RfBKzALv@Sf@Y[aAz@WNOhA[d@@j@h@Gj@r@h@Hf@Zd@l@JY^\\QZBCx@Lp@z@bA^HVf@l@XtAdAjD`D^dA_@rAjA\\Rg@h@k@`@y@b@W\\wD`@RhA[`B[l@~@V|@VVD`@LJnA^jB?LC^oAnAdA`@TF_@b@YSWaAc@QQHi@REJYb@`@l@\\\\]r@j@l@?`AMbB^fAb@|@Oa@{@y@q@MSKs@c@s@I]VqEAaAd@wADa@?cAiA}A_@{@RWh@uBz@aAZm@V}AHOp@g@b@kABWMo@IkAC_BF}AEq@Uw@iAkBWu@\\y@\\SHYBiBAgBu@}DGoAd@_AHoBd@kBD_AR}CDkBrCDfACx@GZH`AbAVLxCdA^BdBfA^H`DvCtAd@XVVt@VVl@hA|AhAdAXv@\\xBlBl@Tf@FLPFn@l@l@|@p@PBr@iADQ[oBIqAi@aD_CiJSoC@eBPmBj@_EHcAPyEXH?`@v@A|AbAZE^WDmCXLh@Fl@IJL\\o@j@c@hAyB?YNoAhAg@\\i@r@k@p@OzBDVgAXyCG}@q@I]\\wAzBi@Co@]Xa@JuAs@_Bd@m@JYZQtAEfAa@j@u@\\KXYFk@Te@hAm@^N^Or@cCVi@x@iAVUd@OEu@UYYCs@k@j@e@l@qALKL}ACkCC_AxACjAOTMv@PzA?Xv@Op@?h@`@Jv@?PJPz@`@jAh@`DjBoATa@h@wBNkAXXH\\FvANZGpBLfBElB_@PMVP^f@lBdAMb@h@J@Pl@^@j@lAf@d@d@xBpAt@HTTEp@P~@l@NcAA_ANqAZuA@[QsCj@}@dAg@JJ~Ap@jAIx@}@T_@tAy@j@q@`@q@X}@bAwDNiA@uA`@mAd@kBI}BAuASgD\\B`AIR[d@LxAhAj@LbBpAd@Fj@d@tB^j@YhAaAfBgC`@KbBeAl@Sv@_@`@_@p@{@pA{@f@gCJqA`@wCk@a@TuBc@Sq@s@BeBLoBuAa@DaAOqAWe@}@kFWiBJoBAw@JmBz@cG@mCOo@Gu@UaAI}AKeAHgBrAoBt@yAI_BH_@`@a@dAq@vAiA`@}@t@yB|@qBp@yB\\s@vAgFbAcGFUiAuCmEiC{@}@_@KDv@Gh@YtAI`AUtACz@GXi@d@c@ROZHfBs@tCMRgAl@s@}Bc@y@k@q@VkAq@sAeAoAgEsFw@q@i@`@i@RgBNyCx@KCy@V}@QMI{@EsAu@q@y@aBt@Q^e@^aAtA_@tAQHwAAsAr@m@t@iAj@Kt@YMY]i@SuA_Ba@W[D[Zu@\\sATKJaBNo@O_@Uy@IeAm@oA_AUiAm@JqAWUi@aAY_@i@mAa@a@s@s@k@eBs@uAw@S[Ea@_@{A]s@_ByA[MkBkBkAuB[c@SIo@cAgAcCB{@CaAOuAAsBWy@[e@IiAZoA@uBS{AIoA]mAg@sFHe@?_AKuBQiB[wABmAo@yE?}@[s@MwAAs@k@{DMe@s@mA]{@C}EKi@iAqEoAoC_@}BCo@WoBAy@F[CkBDcBO{BY[i@WQ]]My@i@q@uA[}@c@]w@_AAWw@s@e@cAm@w@Qy@g@yAWa@Au@HsAEg@JkAw@w@e@QUW?Si@cBm@sAKa@m@w@_@}@U}BSaAg@yAw@aB_@qBm@Ss@u@y@i@GY_@g@E[u@oAYyAQOCo@UwAG_BBAIcC_@eBM{Ai@wCKaAg@gBu@kBU{@Q}@i@eAOa@[oB[oAg@sCm@yAlAFv@O`@a@t@Ob@Hz@WxAMz@]b@a@b@ExACl@Uh@HrBEX@bAv@`@FzAQ`ABj@IhAB\\JXI~@LHJ~ALvAs@h@a@V_@z@q@Z}@z@C`@_@x@e@p@Ir@a@bAwA`@_@^Cd@Hv@Il@BRQbBUA{@iAC?yAtAY?Zn@Dr@_@nBwASg@b@{@RGV}@AaA[}GSkB_@a@w@?i@OKSA_AOiB[gAaAsEUeB_A}@w@AYa@i@a@k@kAcBk@w@KUsA[aAc@aAw@wAuAkBe@kAc@g@DUZa@TsBVcDIuACiAHu@B}Bx@_C}@gAmAaB[AQuB[sBEBMiCCoFu@Y_@u@y@_Ac@w@iAo@g@k@Eq@Sk@q@g@_Bs@uA{Cy@?s@YeARgBgAKMg@_Ci@oA{@uCa@e@We@{AsA_Aq@TsBh@}Cn@mAb@aBe@S]y@U{@OcBh@oB^aCrBkKh@_BX}A`@Rl@Aj@a@d@k@d@[hBqBb@SvBwAAKc@EMOa@oAQaA[iC_AkECq@YeAa@wEBWUuBu@}BCs@BqAKcADeA?sAo@qCw@eBMqC?q@e@sBy@yCq@cBI_ANMZeAXa@`A_FZ_Af@mBp@}@RI`AwArAtBdArBd@JXj@p@z@z@n@^`@Xn@bAnBPxBXv@b@h@TLlBJ`ATfAn@z@CNTX~Aj@r@~@n@RGF[RA\\RXv@n@VrA|@l@@z@IvAWf@D`@d@b@G`AHd@S~@sAHe@VEx@`@\\Ih@q@|Ac@bAt@Ph@TjAp@|Al@h@xAFj@JnAx@x@`CJhAPr@NRdA`@b@^^v@T~@JbANRj@\\p@Tb@h@Rp@LbAR`@h@n@fApBP|ALf@V?l@w@\\O`@RPbADpAL^l@TpAkAj@@RPPjAZb@~@Ml@[V?`@^FdAYjBLbAl@t@f@Jh@AbA_@~@?b@TRn@Vb@ThB\\jArApDXj@RP`@BdBu@p@g@p@AXXh@|@`@|ATNV?v@g@^sALsAP_@^Qf@VhApAh@R^Mh@u@VUr@Cd@Z\\x@L|@Mp@_AjAATPp@DfAZdAR^XNjAD\\FlAd@`@\\N\\Jp@pCzAjA~Bf@ThA?z@s@\\Cx@R|@f@\\ZpAzAFn@g@`BA\\b@~AJx@bBFr@ULS^Qr@g@f@{@Ri@ZgBR_DNo@[}BWe@]SW_@Ik@D{@NYv@a@fCa@p@YZWx@W|@PpBNl@AjA_@hCgBn@q@d@[h@_CBi@NWbC{BRUh@U^]Tw@?iBVw@LMl@MjAT~@Zv@A`@K~@wANg@b@sB^sAj@uA^sA^uCNeGLuBVgANa@l@_ABOr@Gt@?p@MrAo@Lc@?a@W}@k@q@QeANaAZSxBILE~BsAfA[r@CbBm@r@_AZyA^qAn@_Aj@_@l@Sp@Gz@?VLvAVdCc@fA_@d@m@nAc@TSVy@@gBLk@TWz@a@xAJl@Kb@Sp@o@`@cANeACo@FoBJe@RWx@e@rFeAhAQlAgAvAeBr@s@nA]v@Av@Jn@j@`@T\\O^e@\\Oz@ApBw@t@k@n@_A\\eATyATcA`AwBZk@`@_Av@w@h@]dA]zAURO`AQ`@Hd@Xl@Bd@Oh@]f@g@Rm@DcAGoBLw@Ts@r@Ox@Fb@o@ZcCf@yBr@gA|@sCb@eA|@eDNw@NwAh@yArAoAVy@Fq@^cAp@e@X[pAoAxBuD`@kAh@_Af@}AXkBXqCLk@Va@^eBFo@A{ANm@@q@O}@@wC`@iARcAFkAAoAQw@Ew@BaAH}@Ry@L}BNo@`@kAGs@X}DX[h@_A\\_BBeANc@XgB@{@X}Ar@mALm@Gs@Dw@X{B^eAr@iAl@sC@i@W_BWsEBkBAq@HY|@{AJ_@Gg@[c@jAeDj@q@lEgApCaAbBg@pAMp@H~An@hA\\X~D?^_APURg@J}@M}@`@M?qAd@wAA?`@sAn@KLb@j@L@f@j@Q@W~@En@fB[@h@LL[p@UPe@fAE^q@h@{@lAj@Ct@Dm@t@kArBGrAYt@AnAN~@n@n@A\\nBD~AXhAAU|D`Dc@fASlA]XvCzAL~@ATJ`@jBTh@DlAt@hC~@~@`@RtAm@rAs@xA]FfAIzBFpA`@NbClA^z@LpATv@ZXn@ZtAN\\VzA`CVv@YrAmA~Ce@\\Dt@e@xAPl@RVp@j@\\r@v@DdBZx@d@NXVnAf@NZRdB_@nBO~Ae@f@T|Bs@b@V`AjAz@V\\^Zn@j@j@F^JtB]vAQRA\\FjB?l@WzB\\zA^n@Ld@H`Av@l@^`@h@zAV~AdBp@p@p@Vn@LMh@rAV\\f@jA\\l@t@Tj@EfAP~@?v@TVq@j@DZc@b@Zb@h@VNFhA@pAGDIhB?|@Nb@GdAt@s@pAq@x@m@d@ET[NAbA_@\\Jt@UxAT|AB`AY|@a@^ANRIXa@d@b@LSbBOxBErB?|AG|@^AnBu@f@GlAVn@Ab@]l@O`@c@fAe@hA_ApAY|@\\JTj@\\vAvCJLfASHPTWVxAb@pBBZZv@OjB[jCFj@PFF`@?z@i@j@^nA\\jBKj@^J|@hALhAuGh_Bj@pDtIrB\\BJVAh@I~@O`BIz@IdAYlCcA|MqBvIwDhKeBvFS`BJjAh@r@VPHMPPXp@Rt@Hx@h@zGt@bFC|Aq@fHoDn[oBnJeC`So@fDm@dG[vA?pDd@`EP|A?PGnAOpCWlC]fBWtBUvBIfA?V@TDPHPHPDPBNBVD\\DV@T?VC\\CXEVGXGZEXAZ?X@XBPHHFN@V?VCRGLIBo@b@a@X_@PI?K@KDIFEHEPEXAZ@XDVDRNVV^RTNNFPATg@nAqAhCi@~A?t@Lt@\\r@Vj@r@fCNp@Dj@AH?PMNo@NyATu@TQVE`@Bn@Px@b@fAJp@GZKRUTe@`Aw@pB]lACh@Kd@Sb@]LUJwANSFA?A@k@Py@v@Sd@Kx@ClALp@Bp@G\\C^Id@CX@VALCNCBKBGBIA[p@IXe@r@o@^e@f@Yp@q@zCgAdG}@hEq@jCk@zCWpBFDUdA@JGfCRbDLTLn@ZRbAhBNtBFzDVjCT`Bd@v@n@RTx@E~AV|@r@Xf@|@f@~AJj@Gj@?lAObBc@vBAx@VCHVDRMLDVh@pBH`Fc@dI}@nGsAvEm@lCa@vHSbBYz@_A~@_BbA}@|@Yr@K`@@P?d@Ax@?z@D`AhE~Z~@fI?zAGpAOvAa@jA{@rBi@|BSjCShBD\\hB\\[~@I?cAl@kATqBjCy@dAkC|CiCfKaBrOq@jFr@XNROx@a@jCe@~AiAn@Qj@Yj@YlAo@jDU`Ag@Be@|@u@`Fi@|Ho@tFkA~D_A|By@tAcJfI}G|EsEpEkGzGcDfEc@pAeDrI_A~Ar@h^sB|DkAd@yASg@g@cCaP}AgKOwA\\{@lAaCVJ~@YDa@@[D_A?[?o@As@KkAS[?AA?U]kAo@w@Y@EGBc@OwBm@cBImAV_Bx@uFfEy@h@mBbDqCxFBd@vAhAD?@CbAn@{CfJgDkCe@rBE~@CdBBj@Hh@L~AN`CLhAN\\BNDL?BBZMT]LKZ`BdUhAzEhC~HbBvEz@nBxAtBzBzB@iEz@k@zBdBj@n@bD|B]|B\\TI`@G^?ZlAzEJlIj@nDhAN|@rAp@zCvAhCzBtB^v@f@^JBg@lIIrBU~AQbBk@|BsB~JcJhl@wCrZkCbYaEbOwT_DeAzLXnC~BnAbFh@tBIC`B`F`Bv[~FHtJq@fIu@tIsRoE{OgBoEpc@}BjJy@nCuApBqBtAy@fGWFEpAFb@BTLz@`@lA^n@b@d@SPn@jB`AtCRx@Ld@aBfAaDaM?m@k@sEGkAHoCI{@k@YkBPaCnAiBdCqF~UyJvh@wExTsGs@gDrFeCtNkAlLQbJdApH~C`G`AtGYfHHlGj@nFv@fD~@zA`@~B@bDPxC`@hC@lA[JGdFL|LC|GW|BInBD~ALrBT`C?|CUxDRxD~BtJnBtIb@|B@JDPLh@DJBLPhBKj@]f@SJKKSPa@n@QzACfCqAfPcCfX_AzSNzM?jBs@`J[bBiAlNQvB_C`@gAzNnBRk@zHSfL]pJk@~MqBfWu@dSu@vb@UdI_@dJIdEJf@?z@OnA?x@R`@JZBT@PAJA~CTp@j@@XF@PGhO@x@@fBAtCKpCCn@a@dGOpBIjC?|C@~AD`@HjAHxBXx@n@AZ`@HhAIn@_@XB~@|@fDNT"
+        }
+      ],
+      "sourceDocuments": [
+        "https://assets.lime.bike/zones_attributes/Genoa_376_exclude_new_type.json"
+      ]
+    },
+    {
+      "country": "AU",
+      "city": "Hobart",
+      "center": [
+        -42.8821,
+        147.3272
+      ],
+      "timeZone": "Australia/Hobart",
+      "regionToken": "N76GX3DH5BK2C",
+      "bikesOnly": true,
+      "serviceAreas": [
+        {
+          "name": "[HOBART SZ] AUGUST 2026[service_zone_MIGRATED_FROM_V2]",
+          "polygon": "pfqdGaldb[U~@cCjAmH}@aBT{@hAe@lByArHc@jAuE|@i@tJ_GpDfGbG|@nB_@~@tDrDuFpMVlA@rB~@hF~GjHgCnNu@fBdAbCiD`FbBzDP~@fA~C|@bAdGhE`CpAjD`FnAfBd@vAbAvBnPzQfClDfB`@dFLlNjBhLGjKdDDoJi@aFvF_q@dEzEvC`AjJ`@rJwFy@cRw@iEvBqIjLz@p{@co@bB{@|@hAfCUfA`IrSkNrAlN`EjLv@jCfCt@~@hCc@|DVzLgDbO{@XeCtAtDxe@rAiAhAqHrB}DdDKYtMr@~Er@zC~BB~@qGr@eFpUeBlDaPsKa]bC{ZpA{Kd@mPcFyDoGwCaVqN_BoED{CnJ|B|VvNzNuCrCcMkFei@~Eo@rBhBhCdAdMyPv@iGfCyDnEeD|EyMjFiEpDsFrFwCtAgH]eIzD}HbGcLhCyF`AmEjIsEd@wMlAgD|CgGv@mJpBeJc@aHoDgEmEyMeAkFuKTgDq@kB`AEjDF~@OvAo@jAw@h@uB~@iCdAEh@_AxGjAh@a@lDkOeD_AhPnHtBcGjR{F`UqFxJiDfIaAbFuGfNuAnAoBvAmBiDiAl@]dBPjBiBjDeAdGh@fA}@|AqD~FqERmOoB}MoHeF_KgGkEuAmHgBiBqDRgC`EeCc@yFcBkDdAk@pJ{@hIu@hKg@^KvAoAXOtAKJ}@c@Hm@Ak@Qk@iDeCgAi@i@b@qBlCeG}H_CcDeDcAeDl@}@]f@sEa@wMmBwAyB{@wBhCeBxFoCfHqGjBgMbBeHNsBmAsEiE}WoDeBjBwA|Bi@hEXzOOfAy@bC}@p@cSlN}BhEqN|TeAnD_E`R"
+        }
+      ],
+      "sourceDocuments": [
+        "https://assets.lime.bike/zones_attributes/Hobart_287_exclude_new_type.json"
+      ]
+    },
+    {
+      "country": "JP",
+      "city": "Kyoto",
+      "center": [
+        35.0116,
+        135.7681
+      ],
+      "timeZone": "Asia/Tokyo",
+      "regionToken": "KCTF35M7PRLIY",
+      "bikesOnly": true,
+      "serviceAreas": [
+        {
+          "name": "[Kyoto][SZ_Kyoto][service_zone_MIGRATED_FROM_V2]",
+          "polygon": "}fytEar`{XhiB`l@xk@{rBpjAod@pyA_k@~qEctC`d@iyBrAqaGsgBoaA_k@}pCagA}gA}dBzKqBbhBc|Af{AagA}x@kq@uM{zBqVs|BzKyUha@oB~`Dfh@v_Cz\\rlC`nA`iAtpAjnAvPr{E"
+        }
+      ],
+      "sourceDocuments": [
+        "https://assets.lime.bike/zones_attributes/Kyoto_774_exclude_new_type.json"
+      ]
+    },
+    {
+      "country": "IT",
+      "city": "Napoli",
+      "center": [
+        40.8518,
+        14.2681
+      ],
+      "timeZone": "Europe/Rome",
+      "regionToken": "MPSUKX5NR7F4G",
+      "bikesOnly": true,
+      "serviceAreas": [
+        {
+          "name": "[Naples][SZ][[Naples][SZ][[Naples][SZ][Service Area - Naples v4]]][service_zone_MIGRATED_FROM_V2]",
+          "polygon": "{ynxFw_yuAdBSzAAlDtGdAjCbBzDxGx@HBd@Xj@`@XPvA`AnGpBM{HAmB[gBG]QoApA|@dE]nF}Cra@rMdCaAlC_AzBkEhA~BjAr@`H[^}Ah@_AjFaAbApBjDhE~IKxDbCpDp@qBdJhDbBj@rC~AnEtBRxDbJ~Qz\\sExH_@`HsOjO}A`QPrSvE`VxAhW|LbKjRpg@`EnFRtH`Jr@`J`@hNaBrLbP`LdQ`Xd`@gu@lj@nI~Pzv@cc@bC~GpBbGd@nARh@Px@Td@hAvDvPK~MpH|Ax@vF~CtGiSvAmDVe@DWb@sA|@_C^qAbAqCdDoDzCeDvBcCjFyF`MaNtNiTlRsFhW`B~Pe_@rDgN{DuQ`ZwOoG}LiE{WeHmT}DeScHsSiGuScFmGmZpE}IxFgK_ElAcEuAk@sBWaFk@yD{CmJgGuFgH{BMuE}DuIqHcHuGoCf@cDgJ_DqIByDeCsFkAfBm@_AiGgFkBfAoBrAiCVoEwBgFcJiFmKuEcPkC_SBkZtAw_@EyEb@kHz@_EnF}DVULqNJOp@HfA\\@i@tAZPfA~B}ANs@dB_BfCsDU_BiEdEgEi@EfEQp@O?GSyA[OMQWD_GLEO{@CcBOa@eXyJuDtDqDfD{GgSgHoHaFeCkTwT{HkJ}BaNMiOK{FGkFKiDCaCBoT?}CPuEVcI^gJeK_QkFsJ_Gwk@ub@bCqLDeb@jDB`oA_B|Bg^eo@cg@ie@}LY_CBgDpEVCxGvLvDnJLlB^v@b@Fv@[jBvEjEnJuIrIgQzT{N~IwDxAcC?wq@yvBwPcDeIvInBxs@rYl`@qCvJfAfEEtC{AeAGrGUzJSfG@`@}@E}He@cI~G_IrGwDaHmBcByChFyQ~ZoLfs@Odg@dh@{j@rJrDwF`F{Ldj@nChSza@n_@fOeGxTbIhK~KhMzJrBxSdBtPbGhYrJfCnDU"
+        }
+      ],
+      "sourceDocuments": [
+        "https://assets.lime.bike/zones_attributes/Naples_258_exclude_new_type.json"
+      ]
+    },
+    {
+      "country": "FR",
+      "city": "Paris-Saclay",
+      "center": [
+        48.7109,
+        2.171
+      ],
+      "timeZone": "Europe/Paris",
+      "regionToken": "Y2IHPCPKFXDZN",
+      "aliases": [
+        "Orsay",
+        "Palaiseau",
+        "Gif-sur-Yvette"
+      ],
+      "bikesOnly": true,
+      "serviceAreas": [
+        {
+          "name": "SZ - Paris Saclay[service_zone_MIGRATED_FROM_V2]",
+          "polygon": "oxchHsktLsC{FlBiCwA_CwDoBs@mD`AoK~@uBsBcI~@wA{K{PaJeAiPeUiCoP{J^{HiVzE_U_ZmY{YjIsBxJm@vP{DfJGjHkhA_n@}BbGBUfByFbDqKnEyQx@mMN_MIItB_JhBqQ|Eg]~EuQpBiPv@sKhDdBzAyNpSzG~NtAlDfDnMlDb@qBlPrFcBvJdDtBeDrZxTdI|@mKjGaI~IsAjWtDnM@zJ}ObQ{e@zNm[zEix@tFlNzV{Uj\\~c@xKoFxI`CbHyPzDyCdK~JvLsMgDwGwHiScZaJmCkAoDyR_OsJwDmYzK_x@iGm^aLbLqH`EmLrByJsJwWjb@gB`BmI|EyYdSyCeImHhNkH~MsJxl@kMm\\_UwNaGnRkZcYiNsNGIa\\tKpAgo@|Eo[oYaSql@en@mJ}CkHmFqBfOoMzDo]~C{OzKQgQxBwSgZuUcO~a@v@nJnAhG`ApO_Kt^eEuCiB~BiM~SyB|DsIzMcHhHwCrE{CzJ_FdM`PjB~Hz@}@fEaArEjHrF`AgFvJvKrIfXvMuO|OdXvFaHmEgU`E_CbHvGzIfDdBzEjQxDxEfh@WfYkj@bNuYaE|Nn]zOdq@hJlq@nD|GyMlPgTlJiFKeFkDqEkBoV}k@cCD_GkFaMxPoRhP{HhUyCjEiGyD{ElZJfLqPoFe@~JkGe@w@zHxNl_@oHjj@hEfWcBrZiJxIgFb\\eOpJzAta@|h@pt@`W~Al_@aPtGrX|BnD`ErFvFfJzF`Vh@~DnC|LzAbGjD_IdFjDbUz^zAfFv@^DwHMoFk@uEKoE_BgGcAsIoAeEy@gE~Aw@nAeJn@Uj@x@tEoDTl@fBg@\\tDhCpA\\vChBrAnCo@xDShB^dF~It@TxBq@xCpCj@n@XZ?\\R~@Dz@hD~KhFpJpCxEt@jAbLfIzKzHZDrOpz@xEbhAzD|u@vBvFcBfUbChJgBvb@mKhc@ra@bYcX|s@cX`QkVkGeItQiCdd@f@dOiJhCoAfFuDjVsBtWbC~PpLjPfKmPjF}ZjBu@bFpEvLYpN~MfMnQbFv[d{@|q@|M~GfAzDu@pPxLbDtByMzMbHrPmB@wGgAeUzTeTfLwJpm@rc@h@iI`JzBzC}BtStK?}S|Hqi@uFeD_TwUpDsQaRkC~CePpBeOf^WpAgJpN__@mK}XhCqMfMcRWod@mF}EgEwMkB{GsAuFoBwJo@qCo@oI_@{UZ}IyFyI}BgIcBuCvBsXrNfAHeD\\qOrB}YrE}LvEeEpEgK~BqCzBeQx@uIbBuF|Ho@x]rYdR`d@hJnEtQrl@bEwIlPlb@lNa@ha@kOnRgdBj}@wuAgKuXdFg|AjFy_@~d@hKw{@a{AfDuXqTaEqMd@j@}McMwh@_K~HoJbNmMrCmE`}@s@~VgBoDaGQwKbm@yBbG}KjD}EtN{LpKsYeDuR`k@kNfs@cBtQ_Bz]uMdE_AfFgNmKiDuk@qb@ie@aFpK|@tCcCzR_AlHuDZw@bIoRH~BuJvC}L}@uXgGqR@sSC}RpFcV_LiS}^wc@~G_L^{EtCwDnFuCbJ}@lE_E"
+        }
+      ],
+      "sourceDocuments": [
+        "https://assets.lime.bike/zones_attributes/Paris_Saclay_54_exclude_new_type.json"
+      ]
+    },
+    {
+      "country": "IT",
+      "city": "Santa Margherita Ligure",
+      "center": [
+        44.335,
+        9.211
+      ],
+      "timeZone": "Europe/Rome",
+      "regionToken": "XXB24SLTRSYGM",
+      "bikesOnly": true,
+      "serviceAreas": [
+        {
+          "name": "SZ[service_zone_MIGRATED_FROM_V2]",
+          "polygon": "cnomGk}fw@sABoAsByCu@}C|AaDkByBv@kBRy@y@_@bCu@VcCSBm@sB`AoASu@vA_Dy@_B~BZvABn@c@pBgA`BaEfBoAs@eEmGEEM@GLaCl@eBHSHAVM`@eBk@kGwEq@gDDyA?o@B]?a@D_@C[YQ?[a@eAc@qAUYvAqADeAo@wDA_@F{@d@e@b@c@RUFaA{@uCc@[g@v@y@`CeCtAq@tCcAr@@xB}Bd@w@rBgB\\gAz@IfAuAdCy@`DgBtAqA`CaAbFmAfDG~@sD`KwC~KCfHwAnAq@|FvAbB\\pBjAt@GnBoCDq@|@sAGyFnDXxA|DtCFvA{A`Af@`KvAdGdApFxExR_Aj@[jEdCjPiB`DuCx@c@|@LfApC~Ck@tAqDbBw@hCVhCv@zBZbEmBfFCdCrEbDtBrC~G`B~CfCjC{@rLnCzGxFjGxKzCtKfAx@fC@dDzBzIbCxLS~DhCvE`FxGgUnDaH`ByFX}BSsHh@gD`Lo]YsCIuEnC_JFq@kBiGt@ShCwCtDoBpAyChD}CnCzBpDuBvAAhBmBhCw@`BeBz@uFRgE|AsDVcCKuApAiEjB{AbAyAxAeFjA_LS{D|@eD`AqGOgEw@mDz@_DxC{GaCwCJmAlAoBUy@f@}AEqCNQOi@mAk@eC]cAuCmAKw@iAcB\\}B`BsCdDI`B{EzAyDKq@U_G@w@y@cALaD{B}@GiAmCR[iD_GDyD"
+        }
+      ],
+      "sourceDocuments": [
+        "https://assets.lime.bike/zones_attributes/Santa_Margherita_Ligure_177_exclude_new_type.json"
+      ]
+    },
+    {
+      "country": "FR",
+      "city": "Vallée Sud Grand Paris",
+      "center": [
+        48.7893,
+        2.2885
+      ],
+      "timeZone": "Europe/Paris",
+      "regionToken": "BNZKSDRWDYZTT",
+      "aliases": [
+        "VSGP",
+        "Clamart",
+        "Bagneux",
+        "Antony"
+      ],
+      "bikesOnly": true,
+      "serviceAreas": [
+        {
+          "name": "SZ - VSGP[service_zone_MIGRATED_FROM_V2]",
+          "polygon": "k|}hHy`eMSt@rEr@lJ]lLChPyChCwDbD~@~@eAlStDvGzCxl@fThRlDtUbFrNpEhDxEdFrInLhFiErLm@`I}DuFq@t@}Em@uBjGZl@dAxZsAzC_@pAp@Vf@a@pA@bEtAvAf@IjBfAfBlF~w@nAzJbAKpD`U}DK{FkDuDwFgIeEwAgBgHMoAgAmEPiAo@wAmCoD@aFeCcGkGqBoHeCaAcIWo@NShDODsLcAeCd@qG`F{Bv@wDe@w@uA_@KWPi@kAc@wAm@u@y@SiGaKkGkKuF{BaD`BkAeBiGnBoHfJoCbC_D~CcHtDmBzBeKzAu@{CgEcBmMsIeB{B?{Ac@}@QoBeBqDuAoCsC}AqAnKh^d^tDjFbC^lHgA|GqEhZ}XtDJzAw@jBB`F`CpBvCR~Ar@Th@nA~EnGlEvFz@LhAWhAfA|Er@rC}@dCaCjC}AvARV[~M~A|@gDdKbKl@WtIbHv@IfHjB~A~AxEv@xOnH\\SdNhKtIjG|AXdA_@DpHk@`ES|EsA`FjBn@Fd@gCpExCzE|A}A~JcBvE`AjOjJzAgAzDaBxEgEkB{Fu@eG`Ad@XcCFoGYgB`@i@PqEvAsBfAzA~Aj@xHKli@_b@`U|E_@nO~BNk@nHElHH~DzAbSZfMlEnDn@V~LrFlGvEhCiElHmUxRgPbNcRbGfGhCKbWfl@|KrH~EDxScJrLiOyCwFwJ{q@}Oyp@}Oo`@n\\pDlh@aM\\sWqE}f@mQgE}AoEuI_DsGoGeCpAhE~TmH`JwO}WkNzPsJaYqHiJcAvEgIiGmCbE_BvImF|SkE|[eEeIiBpCwBuAqElPg^q]{GlAoB{GmZiGwXkYkFll@}\\cKVmCmJmDaDiBqc@eKuCmAcDyBeFeBayA{b@_k@uKeGeAe]uXuMiGgEvt@"
+        }
+      ],
+      "sourceDocuments": [
+        "https://assets.lime.bike/zones_attributes/Vallee_Sud_Grand_Paris_16_exclude_new_type.json"
+      ]
+    },
+    {
       "country": "DE",
       "city": "Duisburg",
       "center": [

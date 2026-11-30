@@ -48,13 +48,14 @@ Dott's and Voi's in Paris, then 16 more from Voi, Dott, Pony and Veo, from Nante
 Bird, Beam, JET (free-floating), Whoosh, Swing, GCOO, Alpaca, Kickgoing and Atom, and Lime's, whose views ask for
 its e-bikes beside its scooters in the same call since 30 November 2026, inside its scooter zones, since the evening of that
 day only for a group someone views with Bikes or Both, for three minutes after; and since the same day in Dresden, a region
-of its e-bikes alone, `bikesOnly` too, always swept for them, in a town of Bolt's and RideMovi's scooters
-(docs/lime-app-map.md, "E-bikes"), and since the same day Dott's, whose request names its e-bikes (type 2) beside
+of its e-bikes alone, `bikesOnly` too, always swept for them, in a town of Bolt's and RideMovi's scooters, and in 13
+towns of its e-bikes alone, from Aalborg to Kyoto, on the website only (docs/lime-app-map.md, "E-bikes"), and since the same day Dott's, whose request names its e-bikes (type 2) beside
 its scooters (docs/dott-app-map.md, "E-bikes"), and RideMovi's, whose request names its e-bikes and pedal bikes
 beside its scooters since then too (docs/ridemovi-app-map.md, "Bikes"). Not yet: BinBin's and Skyss's, which name
 scooters too and have no bikes to add: on 30 November 2026 BinBin's map, asked for its other types, listed none within
 15 km of İstanbul's centre, and Skyss's service list named no Ryde bike in Bergen (docs/binbin-app-map.md,
-docs/ryde-app-map.md); Ryde's bridge; docked bike shares; Beryl's in Greater Manchester; Lime's towns of e-bikes alone other than Dresden; and the towns of bikes alone in the apps, whose coverage catalogs (compiled into them) leave them out. Dott's bikes come from its public feeds
+docs/ryde-app-map.md); Ryde's bridge; docked bike shares; Beryl's in Greater Manchester; Lime's e-bikes beyond its scooter zones' towns (London's, Birmingham's and others'
+360 cells, and Cassis), and its Dutch, Swiss and docked regions; and the towns of bikes alone in the apps, whose coverage catalogs (compiled into them) leave them out. Dott's bikes come from its public feeds
 (Brussels, Bristol, Bordeaux, Munich, København) and from its app map in the towns that read it.
 
 **Lime's bikes on demand.** A Lime group nobody views with bikes is swept for its scooters alone, as before bikes, and
@@ -63,8 +64,8 @@ its record says so (`kinds` on the feed's snapshot). A request that asks for bik
 each such request), and any of them last swept without them at once, whenever its last sweep was. Until that sweep
 ends, the group's scooters show as usual, the e-bikes its sweep has found so far show beside them, the e-bikes of its
 last sweep with them (`keptBikes`, up to three days old) stand faded where they were seen with Lime said to be
-updating, and the answer says it is refreshing, so the map and the apps say "Finding bikes…" rather than "No bikes
-here right now". A group never swept for bikes since the cache started has none to stand faded: its first view of
+updating, and the answer says it is refreshing, so the map says "Finding bikes…" rather than "No bikes here right
+now" (the apps from release 1.5.5, docs/bikes-catalog-plan.md). A group never swept for bikes since the cache started has none to stand faded: its first view of
 bikes shows them as its sweep finds them. The city totals count Lime's e-bikes only where its last sweep asked for
 them. `scootradar_lime_account_bike_requests_total` counts the calls that asked for e-bikes.
 

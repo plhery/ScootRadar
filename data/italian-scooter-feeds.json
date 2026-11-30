@@ -651,6 +651,79 @@
       "ridemoviAppArea": "1414"
     },
     {
+      "id": "lime_it_app_genova",
+      "provider": "lime",
+      "city": "Genova",
+      "center": [
+        44.4056,
+        8.9463
+      ],
+      "aliases": [
+        "Genoa",
+        "Gênes"
+      ],
+      "timeZone": "Europe/Rome",
+      "discoveryUrl": "https://web-production.lime.bike/api/rider/v2/map/bike_pins",
+      "limeAppMap": true,
+      "limeAppRegion": "53LA7UIYO4GX3",
+      "limeMapGrid": {
+        "south": 44.38096,
+        "west": 8.66572,
+        "north": 44.51984,
+        "east": 9.09558,
+        "latStep": 0.013474667624865252,
+        "lngStep": 0.018853463843537425,
+        "cells": "15-21,33,35-45,48-49,55-68,70-90,92-112,115-134,138-141,143-158,161-163,166-174,177-181,189-196,219-220,242"
+      },
+      "bikesOnly": true
+    },
+    {
+      "id": "lime_it_app_napoli",
+      "provider": "lime",
+      "city": "Napoli",
+      "center": [
+        40.8518,
+        14.2681
+      ],
+      "timeZone": "Europe/Rome",
+      "discoveryUrl": "https://web-production.lime.bike/api/rider/v2/map/bike_pins",
+      "limeAppMap": true,
+      "limeAppRegion": "MPSUKX5NR7F4G",
+      "limeMapGrid": {
+        "south": 40.7927,
+        "west": 14.15647,
+        "north": 40.90403,
+        "east": 14.29374,
+        "latStep": 0.013474667624865252,
+        "lngStep": 0.017798248349707876,
+        "cells": "0-2,8-11,16-21,24-31,33-39,43-47,51-55,60-63,69-70"
+      },
+      "bikesOnly": true
+    },
+    {
+      "id": "lime_it_app_santa_margherita_ligure",
+      "provider": "lime",
+      "city": "Santa Margherita Ligure",
+      "center": [
+        44.335,
+        9.211
+      ],
+      "timeZone": "Europe/Rome",
+      "discoveryUrl": "https://web-production.lime.bike/api/rider/v2/map/bike_pins",
+      "limeAppMap": true,
+      "limeAppRegion": "XXB24SLTRSYGM",
+      "limeMapGrid": {
+        "south": 44.31062,
+        "west": 9.16881,
+        "north": 44.346,
+        "east": 9.22217,
+        "latStep": 0.013474667624865252,
+        "lngStep": 0.018830854292521793,
+        "cells": "0-8"
+      },
+      "bikesOnly": true
+    },
+    {
       "id": "lime_it_app_bari",
       "provider": "lime",
       "city": "Bari",
@@ -917,6 +990,9 @@
   ],
   "limeVerifiedOn": "2026-10-24",
   "limeServiceAreaSources": [
+    "https://assets.lime.bike/zones_attributes/Genoa_376_exclude_new_type.json",
+    "https://assets.lime.bike/zones_attributes/Naples_258_exclude_new_type.json",
+    "https://assets.lime.bike/zones_attributes/Santa_Margherita_Ligure_177_exclude_new_type.json",
     "https://assets.lime.bike/zones_attributes/Bari_462_exclude_new_type.json",
     "https://assets.lime.bike/zones_attributes/Catania_255_exclude_new_type.json",
     "https://assets.lime.bike/zones_attributes/Rome_4351_exclude_new_type.json",
