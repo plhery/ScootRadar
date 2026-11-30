@@ -12,6 +12,7 @@ import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
 import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterFeeds';
 import { systemServesPoint } from '../src/lib/townOutlines';
 import type { MapBounds, Vehicle } from '../src/lib/types';
+import type { BikeType } from '../src/lib/vehicleKinds';
 import { type CollectionScope, currentCollection, PaceGate, Pacer, SweepProgress, takeNearest } from './sweeps';
 
 const ORIGIN = 'https://web-production.lime.bike';
@@ -52,6 +53,13 @@ export const LIME_ADDRESS_WINDOW_MS = 10_000;
  */
 export const LIME_OPENING_CALLS = 1;
 export const LIME_ADDRESS_OPENING_CALLS = 5;
+/**
+ * The kinds a map view asks for: scooters, and since bikes came in beta (docs/bikes-beta.md) e-bikes, in the same
+ * call, so that a view costs no more than before where it held fewer than PIN_LIMIT pins of both. On 30 November
+ * 2026 one view of central London asked this way answered 189 e-bikes ("type": "electric") and 11 scooters, the
+ * fields of each the same; the app's own filter names "scooter" and "bike" (vehicle_filter_banner/show).
+ */
+export const LIME_VEHICLE_FILTER = '["scooter","electric"]';
 // One Lime region can hold several towns' markets, as Düsseldorf's holds Neuss and Hilden: each keeps its own polygons.
 const serviceOutlines = new Map(limeRegions.markets.map(market => [`${market.regionToken}|${market.city}`, market.serviceAreas.map(area => area.polygon)]));
 export const limeMapRequests = { status: 0, metadata: 0 };
@@ -259,7 +267,7 @@ export class LimeClient {
   async pins(bounds: MapBounds, lent = false): Promise<unknown> {
     const query = new URLSearchParams({ ne_lat: String(bounds.north), ne_lng: String(bounds.east),
       sw_lat: String(bounds.south), sw_lng: String(bounds.west), user_latitude: String((bounds.north + bounds.south) / 2),
-      user_longitude: String((bounds.east + bounds.west) / 2), zoom: '18', vehicle_filter: '["scooter"]',
+      user_longitude: String((bounds.east + bounds.west) / 2), zoom: '18', vehicle_filter: LIME_VEHICLE_FILTER,
       bounding_box_restriction: 'limit_to_box' });
     const path = '/api/rider/v2/map/bike_pins?' + query;
     // With a fresh session the call asks for its turn before anything else runs, so that a group lent this account's
@@ -289,7 +297,12 @@ export class LimeMapError extends Error {
   }
 }
 
-export interface LimeScooter { id: string; lat: number; lng: number; battery: number | null }
+export interface LimeScooter { id: string; lat: number; lng: number; battery: number | null; vehicle_type?: BikeType }
+/**
+ * A pin's kind by its type, as the app reads it: a scooter (no vehicle_type), an e-bike ("electric", which the
+ * app's parsers also call "bike"), or a pedal bike ("manual"). Lime's mopeds, gliders and pods are none of them.
+ */
+const LIME_KINDS: Record<string, 'scooter' | BikeType> = { scooter: 'scooter', electric: 'ebike', bike: 'ebike', manual: 'bike' };
 export function parseLimePins(payload: unknown): { count: number; vehicles: LimeScooter[] } {
   const attributes = object(object(object(payload)?.data)?.attributes);
   if (attributes?.current_level !== 'block') throw new Error('Lime returned a clustered map');
@@ -299,20 +312,26 @@ export function parseLimePins(payload: unknown): { count: number; vehicles: Lime
   for (const pin of pins) {
     const p = object(pin);
     if (!p || typeof p.type !== 'string') throw new Error('Invalid Lime map pin');
-    if (p.type !== 'scooter' || (p.provider !== undefined && p.provider !== 'Lime')) continue;
+    const kind = Object.hasOwn(LIME_KINDS, p.type) ? LIME_KINDS[p.type] : undefined;
+    if (!kind || (p.provider !== undefined && p.provider !== 'Lime')) continue;
     const l = object(p.location);
     if (!text(p.id) || typeof l?.latitude !== 'number' || typeof l.longitude !== 'number' ||
       !Number.isFinite(l.latitude) || !Number.isFinite(l.longitude) || Math.abs(l.latitude) > 90 || Math.abs(l.longitude) > 180) {
       throw new Error('Invalid Lime scooter');
     }
+    // A pedal bike has no motor: whatever charge Lime gives one is not a ride's, so it is not kept.
     vehicles.push({ id: text(p.secondary_id) ? p.secondary_id : p.id, lat: l.latitude, lng: l.longitude,
-      battery: typeof p.battery_percentage === 'number' && Number.isFinite(p.battery_percentage) &&
-        p.battery_percentage >= 0 && p.battery_percentage <= 100 ? Math.round(p.battery_percentage) : null });
+      battery: kind !== 'bike' && typeof p.battery_percentage === 'number' && Number.isFinite(p.battery_percentage) &&
+        p.battery_percentage >= 0 && p.battery_percentage <= 100 ? Math.round(p.battery_percentage) : null,
+      ...kind !== 'scooter' && { vehicle_type: kind } });
   }
   return { count: pins.length, vehicles };
 }
 
-/** The app returns the nearest 200 pins; a radius beyond every cell corner covers that cell. */
+/**
+ * The app returns the nearest 200 pins, scooters and e-bikes alike; a radius beyond every cell corner covers that
+ * cell. A view whose pins were not all kept, as one with a moped or another app's vehicle, is not taken as covered.
+ */
 export function limeCellCovered(result: ReturnType<typeof parseLimePins>, bounds: MapBounds): boolean {
   if (result.count < PIN_LIMIT) return true;
   if (result.count !== result.vehicles.length || new Set(result.vehicles.map(v => v.id)).size !== result.count) return false;
@@ -413,7 +432,7 @@ export class LimeMapCollector {
     const vehicles = new Map<string, LimeScooter>();
     const published = (v: LimeScooter): Vehicle => ({
       provider: 'lime', vehicle_id: `${system.limeAppRegion ?? system.id}:${v.id}`, lat: v.lat, lng: v.lng, battery: v.battery,
-      range_m: null, deep_link: null, distance_m: null,
+      range_m: null, deep_link: null, distance_m: null, ...v.vehicle_type && { vehicle_type: v.vehicle_type },
     });
     const progress = new SweepProgress(() => [...vehicles.values()].map(published));
     let calls = 0;

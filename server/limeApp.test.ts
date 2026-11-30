@@ -4,6 +4,8 @@ import { mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promise
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { addBatteryRanges, batteryFullRange } from '../src/lib/batteryFullRanges';
+import { passesMinimums } from '../src/lib/range';
 import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
 import type { MapBounds } from '../src/lib/types';
 import { idPhase } from './feedScheduler';
@@ -56,12 +58,13 @@ describe('Lime portable rider session', () => {
       Buffer.from(signature, 'base64url'))).toBe(true);
     expect(limeClientAssertion(privateKey, initialTime)).not.toBe(proof);
   });
-  it('keeps the seeded access token until renewal is allowed and sends a bounded scooter filter', async () => {
+  it('keeps the seeded access token until renewal is allowed and asks a bounded view for scooters and e-bikes', async () => {
     const f = await fixture(); await f.client.pins(system.bounds);
     expect(f.transport).toHaveBeenCalledTimes(1);
     const [path, headers, body] = f.transport.mock.calls[0];
     const url = new URL(path, 'https://example.com');
-    expect(url.searchParams.get('vehicle_filter')).toBe('["scooter"]');
+    // One call for both kinds, as Lime accepted on 30 November 2026: a second call per view for bikes would pass the accounts' minute.
+    expect(JSON.parse(url.searchParams.get('vehicle_filter')!)).toEqual(['scooter', 'electric']);
     expect(url.searchParams.get('bounding_box_restriction')).toBe('limit_to_box');
     expect(headers.Authorization).toBe('Bearer access-private');
     expect(headers['X-Device-Token']).toBe('device-private');
@@ -568,15 +571,47 @@ describe('independent Lime production accounts', () => {
 });
 
 describe('complete Lime scooter maps', () => {
-  it('filters bikes and unknown charge, and distinguishes empty maps from malformed data', () => {
+  it('keeps scooters and bikes, drops other kinds and unknown charge, and distinguishes empty maps from malformed data', () => {
     expect(parseLimePins(map(pin(), pin('bike', 0, 0, { type: 'electric' }), pin('no-charge', 0, 0, { battery_percentage: 101 })))).toEqual({ count: 3,
-      vehicles: [{ id: 'scooter', lat: .0025, lng: .0025, battery: 65 }, { id: 'no-charge', lat: 0, lng: 0, battery: null }] });
+      vehicles: [{ id: 'scooter', lat: .0025, lng: .0025, battery: 65 }, { id: 'bike', lat: 0, lng: 0, battery: 65, vehicle_type: 'ebike' },
+        { id: 'no-charge', lat: 0, lng: 0, battery: null }] });
     expect(parseLimePins(map())).toEqual({ count: 0, vehicles: [] });
     expect(() => parseLimePins({ data: {} })).toThrow('Lime returned a clustered map');
     expect(() => parseLimePins(map(pin('bad', NaN)))).toThrow('Invalid Lime scooter');
   });
   it('rounds a fractional charge to a whole percent, which the iPhone app needs to read the answer', () => {
     expect(parseLimePins(map(pin('scooter', 0, 0, { battery_percentage: 57.5 }))).vehicles[0].battery).toBe(58);
+  });
+  it('reads an e-bike as the app does, a pedal bike without a charge, and leaves out mopeds, gliders, pods and kinds it does not know', () => {
+    // Shaped as the pins of a central London view on 30 November 2026 (ids and positions made up): e-bikes and scooters alike.
+    const icon = (selected: number) => ({ selected_icon_id: selected, unselected_icon_id: selected + 2, selected_overlay_icon_id: null, unselected_overlay_icon_id: null });
+    const londonPin = (id: string, type: string, battery: number, lat: number, lng: number) => ({ id: `ET-${id}`, type, sub_type_name: type,
+      pin: icon(type === 'scooter' ? 345 : 503), location: { latitude: lat, longitude: lng }, secondary_id: `${id}x`, provider: 'Lime', battery_percentage: battery });
+    const { count, vehicles } = parseLimePins(map(londonPin('E1', 'electric', 81, .001, .002), londonPin('S1', 'scooter', 46, .003, .004),
+      londonPin('E2', 'bike', 12, .005, .006), londonPin('M1', 'manual', 90, .007, .008),
+      ...['moped', 'glider', 'pod', 'hovercraft'].map((type, i) => londonPin(`X${i}`, type, 50, .009, .009))));
+    expect(count).toBe(8);
+    expect(vehicles).toEqual([
+      { id: 'E1x', lat: .001, lng: .002, battery: 81, vehicle_type: 'ebike' },
+      { id: 'S1x', lat: .003, lng: .004, battery: 46 },
+      { id: 'E2x', lat: .005, lng: .006, battery: 12, vehicle_type: 'ebike' },
+      { id: 'M1x', lat: .007, lng: .008, battery: null, vehicle_type: 'bike' },
+    ]);
+    expect(() => parseLimePins(map(londonPin('E3', 'electric', 50, NaN, 0)))).toThrow('Invalid Lime scooter');
+  });
+  it('publishes an e-bike with its charge, as a bike, with no range, price or link estimated from the scooters', async () => {
+    const api = { pins: vi.fn(async () => map(pin('scooter'), pin('ebike', .005, .005, { type: 'electric', battery_percentage: 9 }),
+      pin('pedal', .006, .006, { type: 'manual' }), pin('moped', .007, .007, { type: 'moped' }))) };
+    const { vehicles } = await new LimeMapCollector(api).collect(system);
+    expect(vehicles).toEqual([
+      { provider: 'lime', vehicle_id: 'lime_cz_test:scooter', lat: .0025, lng: .0025, battery: 65, range_m: null, deep_link: null, distance_m: null },
+      { provider: 'lime', vehicle_id: 'lime_cz_test:ebike', lat: .005, lng: .005, battery: 9, range_m: null, deep_link: null, distance_m: null, vehicle_type: 'ebike' },
+      { provider: 'lime', vehicle_id: 'lime_cz_test:pedal', lat: .006, lng: .006, battery: null, range_m: null, deep_link: null, distance_m: null, vehicle_type: 'bike' },
+    ]);
+    // The scooters' battery figure (data/battery-full-ranges.json) is the answer's for Lime's scooters alone.
+    expect(addBatteryRanges({}, vehicles.filter(v => v.vehicle_type))).toEqual({});
+    expect(addBatteryRanges({}, vehicles)).toEqual({ lime: batteryFullRange('lime') });
+    expect(vehicles.filter(v => !passesMinimums(v, { minBattery: 50, minRange: 20_000 }, batteryFullRange)).map(v => v.vehicle_id)).toEqual(['lime_cz_test:scooter']);
   });
   it('retains parent pins omitted by narrower views, deduplicates boundaries, and refreshes parents and empty leaves', async () => {
     const api = { pins: vi.fn(async (b: typeof system.bounds) => {
@@ -715,6 +750,36 @@ describe('complete Lime scooter maps', () => {
     expect(limeCellCovered(distant, system.bounds)).toBe(true);
     expect(limeCellCovered({ count: 200, vehicles: distant.vehicles.slice(1) }, system.bounds)).toBe(false);
     expect(limeCellCovered(parseLimePins(map()), system.bounds)).toBe(true);
+  });
+  it('counts e-bikes toward the cap as Lime does, and takes no capped view with a kind it leaves out as covered', () => {
+    // As central London's view of 30 November 2026: 189 e-bikes and 11 scooters, the nearest 200.
+    const mixed = (lat: number, lng: number, last = 'scooter') => map(...Array.from({ length: 200 }, (_, i) =>
+      pin(String(i), lat, lng, { type: i < 189 ? 'electric' : i < 199 ? 'scooter' : last })));
+    expect(limeCellCovered(parseLimePins(mixed(.02, .02)), system.bounds)).toBe(true);
+    expect(limeCellCovered(parseLimePins(mixed(.005, .005)), system.bounds)).toBe(false);
+    // A moped among them is not kept, so the 200 pins' radius says nothing of what was left out.
+    expect(limeCellCovered(parseLimePins(mixed(.02, .02, 'moped')), system.bounds)).toBe(false);
+    // Under the cap, every pin of the view is in it, whatever its kind.
+    expect(limeCellCovered(parseLimePins(map(pin('m', .005, .005, { type: 'moped' }), pin('e', .005, .005, { type: 'electric' }))), system.bounds)).toBe(true);
+  });
+  it('splits a view that e-bikes take past the cap, publishes both kinds of its quarters, and reads the same plan again', async () => {
+    const api = { pins: vi.fn(async (b: typeof system.bounds) => {
+      const lat = (b.south + b.north) / 2, lng = (b.west + b.east) / 2;
+      // The town's view answers 200 near its middle, 189 of them e-bikes; each quarter fewer, one e-bike and one scooter.
+      if (b.north - b.south === .01) return map(...Array.from({ length: 200 }, (_, i) => pin(`t${i}`, lat, lng, i < 189 ? { type: 'electric' } : {})));
+      return map(pin(`e:${b.south}:${b.west}`, lat, lng, { type: 'electric', battery_percentage: 40 }), pin(`s:${b.south}:${b.west}`, lat, lng));
+    }) };
+    const collector = new LimeMapCollector(api);
+    const first = await collector.collect(system);
+    expect(api.pins).toHaveBeenCalledTimes(5);
+    expect(first.vehicles).toHaveLength(208);
+    expect(first.vehicles.filter(v => v.vehicle_type === 'ebike')).toHaveLength(193);
+    expect(first.vehicles.filter(v => !v.vehicle_type)).toHaveLength(15);
+    expect(first.vehicles).toContainEqual({ provider: 'lime', vehicle_id: 'lime_cz_test:e:0:0', lat: .0025, lng: .0025, battery: 40,
+      range_m: null, deep_link: null, distance_m: null, vehicle_type: 'ebike' });
+    const second = await collector.collect(system);
+    expect(api.pins).toHaveBeenCalledTimes(10);
+    expect(second.vehicles).toHaveLength(208);
   });
   it('fails a capped result at the request/depth limit and does not replace the previous plan after failure', async () => {
     const api = { pins: vi.fn(async () => map(...Array.from({ length: 200 }, (_, i) => pin(String(i))))) };

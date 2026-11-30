@@ -90,6 +90,50 @@ the collector covers every recorded polygon. The shared Santiago destination
 keeps the city centre already registered by the other operators. City coordinates elsewhere include
 [GeoNames data, CC BY 4.0](https://www.geonames.org/about.html).
 
+## E-bikes, since 30 November 2026
+
+Until bikes came in beta (docs/bikes-beta.md) each view asked for scooters
+alone (`vehicle_filter` `["scooter"]`), so no bike came back to leave out. On
+30 November 2026 the research account asked one view of central London, a
+cell of London's own grid, for `["scooter","electric"]`, the name Lime's zone
+documents give its e-bikes: Lime answered HTTP 200 with 200 pins, the cap,
+189 of them e-bikes (`type` and `sub_type_name` `"electric"`, battery 9 to
+100%) and 11 scooters, every pin with the same fields (`id`, `type`,
+`sub_type_name`, `pin`, `location`, `secondary_id`, `provider` `"Lime"`,
+`battery_percentage`), no range and no price. The app's own filter
+(`/api/rider/v1/views/vehicle_filter_banner/show`, read once after) names
+`"scooter"` and `"bike"` for its Scooters and Bikes; `"bike"` was not tried,
+since `"electric"` answered.
+
+So each view asks for both in the one call (`LIME_VEHICLE_FILTER` in
+`server/limeApp.ts`): a second call per view for bikes would have passed the
+accounts' 216 a minute at the peak (153 a minute, 33,490 Lime map calls in the
+24 hours to 30 November 2026). A pin `"electric"`, or `"bike"`, which the
+app's parsers read as the same, is an e-bike (`vehicle_type` `"ebike"`) with
+its battery; `"manual"` a pedal bike (`"bike"`), without one; mopeds,
+gliders, pods and kinds not known are left out. A bike has no range
+(`range_m` null, never estimated from Lime's scooter battery figure) and no
+price, as docs/bikes-beta.md says.
+
+The cap counts both kinds: a view of 200 pins of both is split as one of 200
+scooters is, and a capped view with a pin left out (a moped, another app's
+vehicle) is not taken as covered. Bikes cost calls only where they take a view
+past the cap: central London's view, read once a sweep with its 11 scooters,
+is now read with its four quarters, five calls. Zürich, the market read most
+(about 6,400 calls a day), costs none more: MobiData BW's copy of Lime's
+Zürich feed listed 727 scooters and 715 e-bikes on 30 November 2026 at 00:15
+UTC, at most 99 vehicles in any of its 63 views.
+
+Bikes are read only inside the scooter zones, whose cells and towns the
+catalog holds. Lime's zone documents of 27 and 28 October 2026 have
+e-bike-only service zones in six of the registered regions, 360 cells of
+1,500 m beyond their scooter zones (Birmingham and Coventry 113, London's
+"SZ E-bike London" 100, St. Petersburg 97, Melbourne 42, Giovinazzo near Bari
+7, Canberra 1), and 26 regions with e-bikes and no scooter zone, 1,794 cells
+(Utrecht, Lausanne, Genoa, Estérel, Nice, Paris-Saclay, Rotterdam, The Hague,
+Kyoto, Oslo, Paris, Sophia Antipolis, Dresden, Barcelona and others). Reading
+them would take towns the apps' coverage catalogs do not have.
+
 ## Every market the map lists, October 2026
 
 On 25 October 2026 the rider map's static elements were read once for each
