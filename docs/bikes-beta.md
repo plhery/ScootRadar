@@ -44,7 +44,8 @@ scooters, `bikesOnly` in the catalogs (Voi's in Brussels, Dott's in København, 
 Bikeshare, Veo's in Orlando, Pony's in Marseille), which count in no town's scooters, provider list, health or alert
 (src/lib/regionalScooterSystems.ts); and the app maps whose answers already hold them: Bolt, Voi,
 Bird, Beam, JET (free-floating), Whoosh, Swing, GCOO, Alpaca, Kickgoing and Atom, and Lime's, whose views ask for
-its e-bikes beside its scooters in the same call since 30 November 2026, inside its scooter zones only
+its e-bikes beside its scooters in the same call since 30 November 2026, inside its scooter zones, and since the same day in
+Dresden, a region of its e-bikes alone, `bikesOnly` too, in a town of Bolt's and RideMovi's scooters
 (docs/lime-app-map.md, "E-bikes"), and since the same day Dott's, whose request names its e-bikes (type 2) beside
 its scooters (docs/dott-app-map.md, "E-bikes"), and RideMovi's, whose request names its e-bikes and pedal bikes
 beside its scooters since then too (docs/ridemovi-app-map.md, "Bikes"). Not yet: BinBin's and Skyss's, which name

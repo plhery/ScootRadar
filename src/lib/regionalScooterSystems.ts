@@ -154,8 +154,9 @@ export interface RegionalScooterSystem extends ScooterServiceArea {
    */
   feedBaseUrl?: string;
   /**
-   * The feed lists bikes alone, as Lyft's Bay Wheels in San Francisco, in towns the catalog has for
-   * their scooters (bikesOnlyProblem in scripts/country-catalog.mjs): the Node cache keeps its bikes and
+   * The feed lists bikes alone, as Lyft's Bay Wheels in San Francisco, or Lime's rider map in a region of
+   * its e-bikes alone, Dresden's, in towns the catalog has for their scooters (bikesOnlyProblem in
+   * scripts/country-catalog.mjs): the Node cache keeps its bikes and
    * no scooter, which the map shows only to a rider asking for bikes (docs/bikes-beta.md). It is in
    * none of the scooter lists: the towns, their coverage, providers and health, the apps' catalogs,
    * parking and zones, curfews and pauses, and the alert on an empty feed.
@@ -187,14 +188,15 @@ export function isRegionalSource(source: string): source is RegionalSource {
   return Object.values(COUNTRY_SOURCES).some(value => value === source);
 }
 
-const APP_MAP_FEEDS = new Set(REGIONAL_SCOOTER_SYSTEMS.filter(isAppMapSystem).map(system => `${regionalSource(system)}:${system.id}`));
+// Lime's e-bikes in Dresden are an app map's too, of bikes alone (bikesOnly).
+const APP_MAP_FEEDS = new Set(CATALOG_ENTRIES.filter(isAppMapSystem).map(system => `${regionalSource(system)}:${system.id}`));
 /** Whether the feed is an operator's app map, read in views as its app does (DATA_SOURCES.md). */
 export const isAppMapFeed = (feed: { id: string }) => APP_MAP_FEEDS.has(feed.id) ||
   isRydeGroupFeed(feed);
 /** A native Ryde refresh group, sharing one account-wide Mac worker. */
 export const isRydeGroupFeed = (feed: { id: string }) =>
   /^(norway|sweden|finland|germany):ryde_app_[a-z0-9_-]+$/.test(feed.id);
-const LIME_GROUP_FEEDS = new Set(REGIONAL_SCOOTER_SYSTEMS.filter(system => system.limeMapTiles).map(system => `${regionalSource(system)}:${system.id}`));
+const LIME_GROUP_FEEDS = new Set(CATALOG_ENTRIES.filter(system => system.limeMapTiles).map(system => `${regionalSource(system)}:${system.id}`));
 /** Whether the feed is one of the refresh groups of a Lime market's grid (limeGridGroups). */
 export const isLimeGroupFeed = (feed: { id: string }) => LIME_GROUP_FEEDS.has(feed.id);
 const BIKE_FEEDS = new Set(REGIONAL_BIKE_SYSTEMS.map(system => `${regionalSource(system)}:${system.id}`));

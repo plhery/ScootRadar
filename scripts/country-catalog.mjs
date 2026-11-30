@@ -500,19 +500,23 @@ export function swissCatalogProblem(systems, swissAreas) {
 
 /**
  * Why a system of bikes alone (bikesOnly in src/lib/regionalScooterSystems.ts) is not where it may be,
- * or null. It reads a public feed, outside Switzerland, whose open data gives its towns' bikes, and
+ * or null. It reads a public feed, or Lime's rider map (a market of data/lime-app-regions.json whose zones
+ * are its e-bikes', as Dresden's), outside Switzerland, whose open data gives its towns' bikes, and
  * each of its service areas is a town the catalogs have for their scooters, `cities`, by its id and
  * within its bounds: its bikes count in that town, and it adds no town, box or provider to the map's
  * or the apps' lists, which leave it out.
  */
 export function bikesOnlyProblem(systems, cities) {
   const towns = new Map(cities.map(city => [city.id, city]));
+  // The keys of a Lime market's refresh group (limeGridGroups in src/lib/limeGrid.ts), its grid before it is split.
+  const limeKeys = new Set(['limeAppMap', 'limeAppRegion', 'limeMapGrid', 'limeMapTiles']);
   for (const system of systems) {
     if (system.bikesOnly === undefined) continue;
     if (system.bikesOnly !== true) return `${system.id}: bikesOnly is true or left out`;
     if (system.country === 'CH') return `${system.id}: Switzerland's bikes come from its open data`;
-    const appKey = Object.keys(system).find(key => /App|MapGrid|MapTiles/.test(key));
-    if (appKey) return `${system.id}: a feed of bikes alone is a public feed, and has no ${appKey}`;
+    const lime = system.provider === 'lime' && system.limeAppMap === true;
+    const appKey = Object.keys(system).find(key => /App|MapGrid|MapTiles/.test(key) && !(lime && limeKeys.has(key)));
+    if (appKey) return `${system.id}: a feed of bikes alone is a public feed or Lime's rider map, and has no ${appKey}`;
     for (const area of system.areas ?? [system]) {
       const id = cityId(system.country, areaRegion(system, area), area.city);
       const town = towns.get(id);

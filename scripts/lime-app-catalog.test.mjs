@@ -66,6 +66,16 @@ it('keeps a market\'s seasonal pause, for every one of its groups', () => {
   expect('seasonal' in result.systems[1]).toBe(false);
 });
 
+it('marks a market of e-bikes alone, as Dresden\'s, for every one of its groups', () => {
+  const market = { country: 'DE', city: 'Dresden', center: [.015, .015], timeZone: 'Europe/Berlin', regionToken: 'dresden', bikesOnly: true,
+    serviceAreas: [{ polygon: '???ozDozD??nzDnzD?' }], sourceDocuments: ['https://assets.lime.bike/zones_attributes/example.json'] };
+  const result = limeAppCatalogs({ verifiedOn: '2026-11-30', markets: [market, { ...market, city: 'Leipzig', bikesOnly: undefined }] },
+    [{ code: 'DE', catalog: 'de.json' }], () => ({ systems: [] }), { decodeLimeArea, limeAreaGrid }).get('de.json');
+  expect(result.systems[0].bikesOnly).toBe(true);
+  expect(limeGridGroups(result.systems[0]).every(group => group.bikesOnly === true && group.limeAppMap === true)).toBe(true);
+  expect('bikesOnly' in result.systems[1]).toBe(false);
+});
+
 it('keeps geometry audit evidence valid across label changes and invalidates it when a tile changes', () => {
   const market = { country: 'RO', city: 'Deva', regionToken: 'region', serviceAreas: [{ polygon: 'outline' }] };
   const systems = [{ limeMapTiles: [{ south: 0, north: 1, west: 0, east: 1 }] }];

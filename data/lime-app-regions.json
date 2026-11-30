@@ -540,6 +540,26 @@
     },
     {
       "country": "DE",
+      "city": "Dresden",
+      "center": [
+        51.05089,
+        13.73832
+      ],
+      "timeZone": "Europe/Berlin",
+      "regionToken": "N42A5JSIW6CJR",
+      "bikesOnly": true,
+      "serviceAreas": [
+        {
+          "name": "[Dresden][SZ][Service Zone][service_zone_MIGRATED_FROM_V2]",
+          "polygon": "ustvH}xnrAjHdIsDtMsCnEj@`BhHfLnEvUlOkFmDw_@xIyLjEkFhBc_@f[~I\\rZ~KjFbMrvBdPj^xa@l^tFof@eCqh@jBqVdMsS|UeLnEoU_Dw}@nd@kMhP_NyMupA`I_WvI_@zG_BzSru@vIyd@pIqvA`Qih@mm@wkC]}G}@yFgCeDzJwq@cEw}@lEeIlUeRvF{IrDuUxGqTvU{]fL{LjHaPtNsQjUkf@yE}FgSgUqJyMmIsI}FsHoEcC}AaBty@u|A`BxEjJiRnu@oiBmZgj@mz@bz@yKjFea@lx@_AlDcQnm@gIwJ_IgKgBqGaB_HuFaG_@_C`H_SFoD_KgJlBoQeAmFkLlGqBxBiEnCsMpK}D~@{SnVuIlMnDdF~CmGr^zu@jBcBlD|A`F`ZbD`UbC`NcLfCoFrMkCqDiIaF_FxIa@JcCvD_@q@c@oJw@mHc@uBs@yApFaN`DqR{RgSv@yCmIaIi@dAgFeMeCXmYddBuXsYcCoEeFpCyDRwD~EIlAy@p@_AGaD`CaJxKmHrCwDrEoDhFgI_ZrBi@rA_CmCkELmApHiJbJoIcEgPyObP_EjEoD|OjR|j@CjAInAk@tAmCd_@oAv[m@fu@q^KkAbFrBpt@}q@rAzAcUo@cMLmQwI{DmCsCgAg@Y|B[fVi@jKy@tHyImFiIyO_\\`XkY`aA_D`JsD{D}Dy@sFHqIhr@nFzF|BkFx^|YoQlXdHvWuZvWn@bCh`@k[fEzFuMvJ_LnKxB`IvB{A`Cw@~A[xC@d@cJhDJnHyHr_@x`@_u@F_a@~J?fAxA`@mCzIsAfHmO|PoMzKcIbLgFh]{AjSg@lTn@dGDtAfC~K`N`A`E\\[~I_KjAHlNnDhMtKiIxCvB\\~DiQrIpBzG}NzCzMhQzP}YxHzH|@rQ{EhSdAp@|H{TjDp`@rLwBj@`GrLmE`EcAfFbAxJnMlKv@Pd\\|Xa@dCqBdHxS|@}@uGiTcCsMPoCdRdAxUby@"
+        }
+      ],
+      "sourceDocuments": [
+        "https://assets.lime.bike/zones_attributes/Dresden_351_exclude_new_type.json"
+      ]
+    },
+    {
+      "country": "DE",
       "city": "Duisburg",
       "center": [
         51.4154,

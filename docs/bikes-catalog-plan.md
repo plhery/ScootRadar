@@ -27,7 +27,7 @@ Free-floating bikes in public feeds, in towns no catalog has (Lime's from its ri
 | Paris | Lime | 357 | plus 7,095 docked at its stations |
 | Nantes | Voi (zone 421) | 1,683 | our Nantes is only the Chantrerie and Saint-Herblain boxes |
 | Region Hovedstaden | Dott | 1,334 | around København |
-| Dresden | Lime | 1,230 | an e-bike-only region of Lime's rider map; Dresden is a scooter town of other operators |
+| Dresden | Lime | 1,230 | an e-bike-only region of Lime's rider map in a scooter town of other operators: on the map since 30 November 2026, `bikesOnly` (docs/lime-app-map.md, "E-bikes") |
 | Urbana–Champaign | Veo (iuc) | 1,093 | |
 | College Station | Veo (tam) | 892 | |
 | Ghent | Dott | 652 | |

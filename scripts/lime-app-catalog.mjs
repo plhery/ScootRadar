@@ -13,7 +13,9 @@ const sameGrid = (kept, grid) => kept && kept.cells === grid.cells &&
  * Reviewed service polygons own app groups; public GBFS entries remain untouched. Each market is
  * one entry, its grid of local views, which src/lib/limeGrid.ts splits into the refresh groups,
  * its town's seasonal pause where a standing rule sets one, as Laval's by-law, and the other
- * towns its service area takes in that count on their own, as Garden City in Boise's.
+ * towns its service area takes in that count on their own, as Garden City in Boise's. A market whose
+ * zones are its e-bikes', with no scooter zone (bikesOnly, Dresden's since 30 November 2026), is read for
+ * its e-bikes alone, in a town the catalogs have for other operators' scooters (bikesOnlyProblem).
  *
  * A market's entry is written from data/lime-app-regions.json alone, its grid aside: a key set on
  * it in the country's catalog, as a pause written into data/canadian-scooter-feeds.json, would be
@@ -46,7 +48,8 @@ export function limeAppCatalogs(source, countries, readCatalog, geometry, warn =
       ...(market.towns?.length ? { towns: market.towns } : {}),
       timeZone: market.timeZone, discoveryUrl: 'https://web-production.lime.bike/api/rider/v2/map/bike_pins',
       ...(market.seasonal ? { seasonal: market.seasonal } : {}),
-      limeAppMap: true, limeAppRegion: market.regionToken, limeMapGrid: grid };
+      limeAppMap: true, limeAppRegion: market.regionToken, limeMapGrid: grid,
+      ...(market.bikesOnly ? { bikesOnly: true } : {}) };
     if (before) compareWithCatalog(country.catalog, before, system, warn);
     catalog.systems.push(system);
     catalog.limeServiceAreaSources = [...new Set(catalog.limeServiceAreaSources)];

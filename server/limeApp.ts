@@ -442,6 +442,8 @@ export class LimeMapCollector {
       // A narrower reply can omit a valid pin seen in its parent. Preserve all
       // observed pins, and keep querying parent views on subsequent refreshes.
       for (const v of result.vehicles) {
+        // A region of e-bikes alone (bikesOnly, Dresden's) keeps its bikes: a scooter there is not its to show.
+        if (system.bikesOnly && !v.vehicle_type) continue;
         if (boundsContainPoint(cell.bounds, v.lat, v.lng) && areas.some(area => polygonContainsPoint(area, v.lat, v.lng))
           && systemServesPoint(system, v.lat, v.lng)) vehicles.set(v.id, v);
       }

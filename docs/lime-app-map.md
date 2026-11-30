@@ -134,6 +134,34 @@ e-bike-only service zones in six of the registered regions, 360 cells of
 Kyoto, Oslo, Paris, Sophia Antipolis, Dresden, Barcelona and others). Reading
 them would take towns the apps' coverage catalogs do not have.
 
+Dresden's is read since 30 November 2026, after a rider there missed Lime: the
+town is in the catalogs for Bolt's and RideMovi's scooters, so its e-bikes add
+no town. That day the research account asked `static_elements` at its centre
+(region `N42A5JSIW6CJR`, zone document 351, whose one service zone,
+`vehicle_types` `["electric"]`, is the same as in version 338 of 25 October),
+and one view of its middle cell as the collector asks: 200 pins, the cap, all
+e-bikes, battery 13 to 100%, the farthest 974 m from the middle, so the view
+is split. The market is in `data/lime-app-regions.json` with `bikesOnly: true`,
+which the generator writes on its catalog entry and so on each of its 14
+groups (55 views, `lime_de_app_dresden_000` to `_013`): they are
+`REGIONAL_BIKE_SYSTEMS`, out of every scooter list, total and alert, as the
+public feeds of bikes alone are (docs/bikes-beta.md), and `bikesOnlyProblem`
+lets a bike system have Lime's rider-map keys. The cache reads them through
+Lime's accounts as its scooter towns' groups (`withLimeAppCollectors` is given
+the bike systems too, in `server/scooter-cache.ts`), with the same vehicle
+filter, and keeps their bikes alone (`LimeMapCollector`): a scooter there
+still counts towards a view's cap. A view wakes them only for a rider asking
+for bikes (`feedsForQuery`), the six nearest as elsewhere; nobody looking,
+they are swept every three days, by day in Dresden. Their bikes count in
+`scootradar_feed_bikes`, and none in `scootradar_feed_vehicles`.
+
+It has had no full-area audit, which counts scooters and would have taken a
+hundred calls or more: `npm run check:providers` takes a market of e-bikes
+alone without one and counts its plan at twice its views, 110 of the idle
+budget's 25,920 (16,925 with Dresden), about 37 calls a day while nobody looks.
+The other 25 such regions wait for the bike towns of docs/bikes-catalog-plan.md
+or a scooter town of their own.
+
 ## Every market the map lists, October 2026
 
 On 25 October 2026 the rider map's static elements were read once for each

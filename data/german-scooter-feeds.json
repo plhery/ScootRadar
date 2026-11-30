@@ -5154,6 +5154,29 @@
       }
     },
     {
+      "id": "lime_de_app_dresden",
+      "provider": "lime",
+      "city": "Dresden",
+      "center": [
+        51.05089,
+        13.73832
+      ],
+      "timeZone": "Europe/Berlin",
+      "discoveryUrl": "https://web-production.lime.bike/api/rider/v2/map/bike_pins",
+      "limeAppMap": true,
+      "limeAppRegion": "N42A5JSIW6CJR",
+      "limeMapGrid": {
+        "south": 50.98836,
+        "west": 13.6468,
+        "north": 51.09717,
+        "east": 13.85219,
+        "latStep": 0.013474667624865252,
+        "lngStep": 0.02140608894265048,
+        "cells": "6-9,13-19,21-38,40-48,51-56,61-66,72-75,83"
+      },
+      "bikesOnly": true
+    },
+    {
       "id": "lime_de_app_duisburg",
       "provider": "lime",
       "city": "Duisburg",
@@ -5825,6 +5848,7 @@
     "https://assets.lime.bike/zones_attributes/Munich_9229_exclude_new_type.json",
     "https://assets.lime.bike/zones_attributes/Darmstadt_367_exclude_new_type.json",
     "https://assets.lime.bike/zones_attributes/Dortmund_9341_exclude_new_type.json",
+    "https://assets.lime.bike/zones_attributes/Dresden_351_exclude_new_type.json",
     "https://assets.lime.bike/zones_attributes/Duisburg_14579_exclude_new_type.json",
     "https://assets.lime.bike/zones_attributes/Dusseldorf_16052_exclude_new_type.json",
     "https://assets.lime.bike/zones_attributes/Hamburg_2121_exclude_new_type.json",

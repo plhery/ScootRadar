@@ -1,11 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { isPointCovered, providersForViewport } from './catalogCoverage';
 import {
-  REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_CITIES, REGIONAL_SCOOTER_SYSTEMS, collectsParking, isBikesOnlyFeed, regionalCityId,
-  regionalSource, serviceAreas,
+  REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_CITIES, REGIONAL_SCOOTER_SYSTEMS, collectsParking, isAppMapFeed, isBikesOnlyFeed, isLimeGroupFeed,
+  regionalCityId, regionalSource, serviceAreas,
 } from './regionalScooterSystems';
 import { independentCollectableFeeds } from './scooterFeeds';
-import { buildCityOverview, feedsForQuery, querySnapshot, type FeedSnapshot, type MobilitySnapshot } from './scooterSnapshots';
+import { buildCityOverview, demandedFeeds, feedsForQuery, LIME_GROUPS_PER_REQUEST, querySnapshot, type FeedSnapshot,
+  type MobilitySnapshot } from './scooterSnapshots';
 import type { Vehicle } from './types';
 import { upstreamJsonCache } from './upstreamJsonCache';
 
@@ -90,5 +91,45 @@ describe('a feed of bikes alone', () => {
     expect(querySnapshot(cached, asked, 16, now).meta.failedSources).toEqual([bikeFeedId]);
     const answer = querySnapshot(snapshot([feed({}), bikes()]), asked, 16, now);
     expect(answer.vehicles.map(vehicle => vehicle.provider).sort()).toEqual(['lime', 'lyft', 'lyft']);
+  });
+});
+
+describe('Lime\'s e-bikes in Dresden, a region of its rider map with no scooter zone', () => {
+  const groups = REGIONAL_BIKE_SYSTEMS.filter(system => system.id.startsWith('lime_de_app_dresden_'));
+  const dresden = REGIONAL_SCOOTER_CITIES.find(city => city.id === 'de:Dresden')!;
+  const ids = groups.map(system => `${regionalSource(system)}:${system.id}`);
+  const group = (id: string, values: Partial<FeedSnapshot> = {}): FeedSnapshot => ({
+    id, source: 'germany', provider: 'lime', coverage: serviceAreas(groups[ids.indexOf(id)]).map(area => area.bounds),
+    observedAt: now, attemptedAt: now, stale: false, failed: false, skipped: false,
+    vehicles: [{ ...at('lime', id, 'ebike'), lat: 51.05, lng: 13.74 }], ...values,
+  });
+
+  it('is in the town of RideMovi\'s and Bolt\'s scooters, in groups of Lime\'s grid read as its scooter towns\' are', () => {
+    expect(groups).toHaveLength(14);
+    expect(REGIONAL_SCOOTER_SYSTEMS.some(system => system.id.startsWith('lime_de_app_dresden'))).toBe(false);
+    for (const [index, system] of groups.entries()) {
+      expect(system).toMatchObject({ provider: 'lime', limeAppMap: true, limeAppRegion: 'N42A5JSIW6CJR', bikesOnly: true, timeZone: 'Europe/Berlin' });
+      expect(serviceAreas(system).every(area => regionalCityId(system, area) === 'de:Dresden')).toBe(true);
+      expect(isBikesOnlyFeed({ id: ids[index] }) && isLimeGroupFeed({ id: ids[index] }) && isAppMapFeed({ id: ids[index] })).toBe(true);
+      expect(collectsParking({ id: ids[index], source: 'germany' })).toBe(false);
+    }
+    expect(providersForViewport(dresden.bounds)).not.toContain('lime');
+    const definitions = independentCollectableFeeds().filter(definition => ids.includes(definition.id));
+    expect(definitions).toHaveLength(14);
+    expect(definitions.every(definition => definition.host === 'web-production.lime.bike' && !definition.zoneSource)).toBe(true);
+  });
+
+  it('answers a rider asking for bikes, and wakes only the nearest groups, never a rider asking for scooters', () => {
+    const cached = snapshot(ids.map(id => group(id)));
+    const town = { bounds: dresden.bounds, minBattery: 0 };
+    expect(feedsForQuery(cached, town, 16)).toEqual([]);
+    expect(querySnapshot(cached, town, 16, now).vehicles).toEqual([]);
+    const asked = { ...town, vehicleKinds: new Set(['bike'] as const) };
+    expect(feedsForQuery(cached, asked, 16).map(feed => feed.id).sort()).toEqual([...ids].sort());
+    expect(demandedFeeds(feedsForQuery(cached, asked, 16), dresden.bounds, now)).toHaveLength(LIME_GROUPS_PER_REQUEST);
+    expect(querySnapshot(cached, asked, 16, now).vehicles.every(vehicle => vehicle.provider === 'lime' && vehicle.vehicle_type === 'ebike')).toBe(true);
+    // Its bikes count in the town, and a failing group in none of its scooters' health.
+    const failing = snapshot([group(ids[0], { failed: true, stale: true, vehicles: [], observedAt: 0 }), group(ids[1])]);
+    expect(failing.overview.cities.find(city => city.id === dresden.id)).toMatchObject({ bikes: { lime: 1 }, failedSources: [] });
   });
 });

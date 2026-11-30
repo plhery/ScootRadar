@@ -6,7 +6,8 @@ import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { addBatteryRanges, batteryFullRange } from '../src/lib/batteryFullRanges';
 import { passesMinimums } from '../src/lib/range';
-import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
+import { REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_SYSTEMS, regionalSource, type RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
+import { independentCollectableFeeds } from '../src/lib/scooterFeeds';
 import type { MapBounds } from '../src/lib/types';
 import { idPhase } from './feedScheduler';
 import { LimeClient, LimeAccountError, LimeAccountPool, LimePlans, LIME_PLAN_MAX_AGE_MS, limeAccount, LIME_ADDRESS_CALLS, LIME_ADDRESS_OPENING_CALLS, LIME_ADDRESS_WINDOW_MS, LIME_MAX_ACCOUNTS, LIME_OPENING_CALLS, readLimeAccounts, withLimeAppCollectors, limeDaytime, LIME_IDLE_INTERVAL_MS, limeClientAssertion, LimeMapCollector, parseLimePins, limeCellCovered } from './limeApp';
@@ -273,6 +274,22 @@ describe('independent Lime production accounts', () => {
       [{ ...system, timeZone: 'Europe/Prague' }], new LimeAccountPool([{ id: 'a', sessionPath: '/private/a.json' }]));
     expect(feeds[0].idlePhase).toBeGreaterThanOrEqual(0);
     expect(feeds[0].nightEnds?.(Date.UTC(2026, 9, 27, 1))).toBe(Date.UTC(2026, 9, 27, 7));
+  });
+
+  it('reads Lime\'s regions of e-bikes alone, Dresden\'s groups, through its accounts as its scooter towns, given the bike systems', () => {
+    const pool = new LimeAccountPool([{ id: 'a', sessionPath: '/private/a.json' }]);
+    const dresden = REGIONAL_BIKE_SYSTEMS.filter(s => s.id.startsWith('lime_de_app_dresden_'));
+    const ids = new Set(dresden.map(s => `${regionalSource(s)}:${s.id}`));
+    const definitions = independentCollectableFeeds().filter(feed => ids.has(feed.id));
+    expect(definitions).toHaveLength(dresden.length);
+    // As the cache wraps them (scooter-cache.ts): with the scooter systems alone, they would be read as a public feed.
+    expect(withLimeAppCollectors(definitions, REGIONAL_SCOOTER_SYSTEMS, pool).every(feed => feed.paced === undefined)).toBe(true);
+    const feeds = withLimeAppCollectors(definitions, [...REGIONAL_SCOOTER_SYSTEMS, ...REGIONAL_BIKE_SYSTEMS], pool);
+    for (const feed of feeds) {
+      expect(feed).toMatchObject({ host: 'web-production.lime.bike', paced: true, keepsIdleTurns: true, idleIntervalMs: LIME_IDLE_INTERVAL_MS,
+        concurrencyKey: 'lime-account:a' });
+      expect(feed.nightEnds?.(Date.UTC(2026, 10, 30, 23))).toBe(Date.UTC(2026, 11, 1, 7));
+    }
   });
 
   it('isolates a 429 and its Retry-After without moving the feed onto another account', async () => {
@@ -780,6 +797,21 @@ describe('complete Lime scooter maps', () => {
     const second = await collector.collect(system);
     expect(api.pins).toHaveBeenCalledTimes(10);
     expect(second.vehicles).toHaveLength(208);
+  });
+  it('keeps the e-bikes alone of a region of e-bikes alone, as Dresden\'s, and splits its views by the pins of both kinds', async () => {
+    const bikesOnly = { ...system, id: 'lime_de_app_dresden_000', bikesOnly: true as const };
+    const api = { pins: vi.fn(async (b: typeof system.bounds) => {
+      const lat = (b.south + b.north) / 2, lng = (b.west + b.east) / 2;
+      // The view is capped by its 199 e-bikes and one scooter, which Lime would not show there: the quarters are read.
+      if (b.north - b.south === .01) return map(...Array.from({ length: 200 }, (_, i) => pin(`t${i}`, lat, lng, i < 199 ? { type: 'electric' } : {})));
+      return map(pin(`e:${b.south}:${b.west}`, lat, lng, { type: 'electric' }), pin(`p:${b.south}:${b.west}`, lat, lng, { type: 'manual' }),
+        pin(`s:${b.south}:${b.west}`, lat, lng));
+    }) };
+    const { vehicles } = await new LimeMapCollector(api).collect(bikesOnly);
+    expect(api.pins).toHaveBeenCalledTimes(5);
+    expect(vehicles).toHaveLength(199 + 4 + 4);
+    expect(vehicles.every(v => v.vehicle_type === 'ebike' || v.vehicle_type === 'bike')).toBe(true);
+    expect(vehicles.filter(v => v.vehicle_type === 'bike')).toHaveLength(4);
   });
   it('fails a capped result at the request/depth limit and does not replace the previous plan after failure', async () => {
     const api = { pins: vi.fn(async () => map(...Array.from({ length: 200 }, (_, i) => pin(String(i))))) };

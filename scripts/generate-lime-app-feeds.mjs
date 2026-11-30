@@ -27,6 +27,14 @@ if (process.argv.includes('--check')) {
     const systems = read(country.catalog).systems.filter(s => s.limeAppRegion === market.regionToken && s.city === market.city)
       .flatMap(geometry.limeGridGroups);
     const cells = systems.reduce((count, system) => count + system.limeMapTiles.length, 0);
+    // A market of e-bikes alone (bikesOnly) has had no full-area audit, which counts scooters: its views are
+    // read as the audited markets' are, and the cap counts both kinds (docs/lime-app-map.md, "E-bikes"). Its
+    // plan is taken at twice its views, room for the capped ones split in four: Dresden's middle view held
+    // 200 e-bikes, the cap, on 30 November 2026.
+    if (market.bikesOnly) {
+      warmViews += 2 * cells;
+      continue;
+    }
     const fingerprint = limeAuditFingerprint(geometry.LIME_MAP_PROTOCOL, market, systems);
     const verified = audit.markets.find(row => row.fingerprint === fingerprint && row.country === market.country);
     if (!verified ||

@@ -8,7 +8,7 @@ import { discoverCollectableFeeds, independentCollectableFeeds, listedNationalFe
   type CollectableScooterFeed } from '../src/lib/scooterFeeds';
 import { buildCityOverview, cityOverviewSteps, joinCityOverviews, LAST_SEEN_MAX_AGE_MS, overviewDue, refreshedOverview, showsPositions, VEHICLE_MAX_AGE_MS, type FeedSnapshot,
   type MobilitySnapshot } from '../src/lib/scooterSnapshots';
-import { REGIONAL_SCOOTER_SYSTEMS, isAppMapFeed, isAppMapSystem, regionalSource } from '../src/lib/regionalScooterSystems';
+import { REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_SYSTEMS, isAppMapFeed, isAppMapSystem, regionalSource } from '../src/lib/regionalScooterSystems';
 import { APP_MAP_WIDE_INTERVAL_MS, withDailySweeps } from './appMapCadence';
 import type { Vehicle } from '../src/lib/types';
 import { feedCurfewEnds, feedCurfewed } from '../src/lib/feedCurfews';
@@ -69,7 +69,11 @@ function workerSilences(now: number): Record<string, number> | undefined {
 }
 const withAppCollectors = (feeds: CollectableScooterFeed[]) => [
   withDottAppCollectors, withVoiAppCollectors, withAtomAppCollectors, withLuupAppCollectors,
-  withJetAppCollectors, withJetRiderAppCollectors, withWhooshAppCollectors, withLimeAppCollectors, withBeamAppCollectors,
+  withJetAppCollectors, withJetRiderAppCollectors, withWhooshAppCollectors,
+  // Lime's regions of e-bikes alone too, as Dresden's (bikesOnly): their groups are read as its scooter towns' are.
+  (current: CollectableScooterFeed[], systems: typeof REGIONAL_SCOOTER_SYSTEMS) =>
+    withLimeAppCollectors(current, [...systems, ...REGIONAL_BIKE_SYSTEMS]),
+  withBeamAppCollectors,
   // BinBin's and Bird's sweeps start from where their scooters stood at the last one.
   (current: CollectableScooterFeed[], systems: typeof REGIONAL_SCOOTER_SYSTEMS) =>
     withBinbinAppCollectors(current, systems, id => records.get(id)?.vehicles),
