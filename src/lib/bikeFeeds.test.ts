@@ -3,6 +3,7 @@ import { searchCoveredCities } from '@/app/api/geocode/cities';
 import { BIKE_CATALOG_CITIES, CATALOG_CITIES, isPointCovered, providersForViewport } from './catalogCoverage';
 import { COVERED_CITIES } from './coveredCities';
 import { nothingToShow } from './nothingToShow';
+import { toPlace } from './places';
 import {
   REGIONAL_BIKE_CITIES, REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_CITIES, REGIONAL_SCOOTER_SYSTEMS, collectsParking, isAppMapFeed, isBikesOnlyFeed,
   isLimeGroupFeed, regionalCityId, regionalSource, serviceAreas,
@@ -211,7 +212,11 @@ describe('a town of bikes alone: Paris, with Dott\'s and Voi\'s e-bikes and no s
       enabledProviders: new Set<string>(), unfilteredCount: 0 };
     expect(nothingToShow({ ...empty, bikesHere: true })).toEqual({ kind: 'bikesHere' });
     expect(nothingToShow(empty)?.kind).toBe('outsideCoverage');
-    expect(searchCoveredCities('Paris', 'fr', true)[0]).toMatchObject({ title: 'Paris', subtitle: 'France', covered: true });
+    const paris = searchCoveredCities('Paris', 'fr', true)[0];
+    expect(paris).toMatchObject({ title: 'Paris', subtitle: 'France', covered: true, city: true });
+    // Chosen, it is a city, which the map opens at city zoom, as Lyon, though the map page has no list of bike towns.
+    expect(toPlace(paris).city).toBe(true);
+    expect(searchCoveredCities('Lyon', 'fr', true)[0]).not.toHaveProperty('city');
     // The apps' builds know no town of bikes alone.
     expect(searchCoveredCities('Paris', 'fr').some(city => city.title === 'Paris')).toBe(false);
   });

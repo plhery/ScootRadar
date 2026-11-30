@@ -47,7 +47,7 @@ const named = (city: typeof CATALOG_CITIES[number]) => ({
 });
 const CITIES = CATALOG_CITIES.map(named);
 // With the towns of bikes alone, as Paris, for the website, which shows them (docs/bikes-catalog-plan.md).
-const CITIES_WITH_BIKE_TOWNS = [...CITIES, ...BIKE_CATALOG_CITIES.map(named)];
+const CITIES_WITH_BIKE_TOWNS = [...CITIES, ...BIKE_CATALOG_CITIES.map(city => ({ ...named(city), bikeTown: true }))];
 
 /** A country, or a state or province of one, typed beside a city: "Lindau Deutschland", "Portland, OR". */
 export interface Qualifier {
@@ -194,6 +194,11 @@ export interface CityMatch {
   title: string;
   subtitle: string;
   covered: boolean;
+  /**
+   * A town of bikes alone, chosen as a whole: the map page knows the scooter towns' centres (COVERED_CITIES) but not
+   * these, so the row says so, and the map opens at the town as for a scooter city (places.ts, toPlace).
+   */
+  city?: true;
 }
 
 /** A city with scooter data a query names, and whether it names it in full rather than by its start. */
@@ -250,6 +255,7 @@ export function namedCities(query: string, language: GeocodeLanguage = 'en', bik
         title: city.city,
         subtitle: COUNTRY_NAMES[city.country][language],
         covered: isPointCovered(city.center[0], city.center[1], bikes ? ALL_VEHICLE_KINDS : undefined),
+        ...('bikeTown' in city ? { city: true as const } : {}),
       },
       exact,
       country: city.country,

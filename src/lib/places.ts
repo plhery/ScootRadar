@@ -10,6 +10,8 @@ export interface PlaceResult {
   title?: string;
   subtitle?: string;
   covered?: boolean;
+  /** A town of bikes alone, as the search names it to the website: a city chosen as a whole (cities.ts, CityMatch). */
+  city?: boolean;
 }
 
 /** A place the user can choose as the origin for walking times. */
@@ -38,7 +40,8 @@ const SAME_POINT_DEGREES = 1e-6;
 /**
  * The address search answers a typed city with scooter data from the catalogue,
  * at the catalogue's centre of that city. Such a row stands for the city as a
- * whole, like a "Cities with scooters" chip; the response itself does not say so.
+ * whole, like a "Cities with scooters" chip; the response itself says so only of a
+ * town of bikes alone (`city`), whose centre is not among these.
  */
 function isCityCentre(lat: number, lng: number): boolean {
   return COVERED_CITIES.some(city =>
@@ -58,7 +61,7 @@ export function toPlace(result: PlaceResult): Place {
     display_name: result.display_name,
     ...lines,
     covered,
-    ...(covered && isCityCentre(result.lat, result.lng) ? { city: true as const } : {}),
+    ...(covered && (result.city === true || isCityCentre(result.lat, result.lng)) ? { city: true as const } : {}),
   };
 }
 

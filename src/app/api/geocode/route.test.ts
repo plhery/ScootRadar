@@ -147,7 +147,9 @@ describe('GET /api/geocode', () => {
       body: JSON.stringify({ q: 'Paris', lang: 'fr', bikes: true }) });
     // First, before the towns of the scooters an alias of theirs names after it.
     const found = await (await POST(website)).json() as { title: string }[];
-    expect(found[0]).toEqual({ lat: 48.8566, lng: 2.3522, display_name: 'Paris, France', title: 'Paris', subtitle: 'France', covered: true });
+    // A city, which the map page cannot tell from its centre, having no list of the bike towns.
+    expect(found[0]).toEqual({ lat: 48.8566, lng: 2.3522, display_name: 'Paris, France', title: 'Paris', subtitle: 'France', covered: true,
+      city: true });
     const apps = await (await POST(postRequest('Paris', 'fr'))).json() as { title: string }[];
     expect(apps.some(place => place.title === 'Paris')).toBe(false);
   });
