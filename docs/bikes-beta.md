@@ -39,7 +39,10 @@ is refused (400, "Unknown vehicle type").
   feed-empty alert reads, stays its scooters (docs/OBSERVABILITY.md).
 
 **Where the bikes come from.** GBFS feeds that list bikes beside their scooters (Lime's, Dott's, Voi's, Bolt's,
-Bird's, Veo's, Lyft's and others' public feeds), and the app maps whose answers already hold them: Bolt, Voi,
+Bird's, Veo's, Lyft's and others' public feeds), and since 30 November 2026 public feeds of bikes alone in towns of
+scooters, `bikesOnly` in the catalogs (Voi's in Brussels, Dott's in København, Lyft's Bay Wheels and Capital
+Bikeshare, Veo's in Orlando, Pony's in Marseille), which count in no town's scooters, provider list, health or alert
+(src/lib/regionalScooterSystems.ts); and the app maps whose answers already hold them: Bolt, Voi,
 Bird, Beam, JET (free-floating), Whoosh, Swing, GCOO, Alpaca, Kickgoing and Atom, and Lime's, whose views ask for
 its e-bikes beside its scooters in the same call since 30 November 2026, inside its scooter zones only
 (docs/lime-app-map.md, "E-bikes"), and since the same day Dott's, whose request names its e-bikes (type 2) beside
@@ -48,7 +51,7 @@ beside its scooters since then too (docs/ridemovi-app-map.md, "Bikes"). Not yet:
 scooters too and have no bikes to add: on 30 November 2026 BinBin's map, asked for its other types, listed none within
 15 km of İstanbul's centre, and Skyss's service list named no Ryde bike in Bergen (docs/binbin-app-map.md,
 docs/ryde-app-map.md); Ryde's bridge; docked bike shares; and towns with bikes and no scooters, which the coverage catalogs (compiled into the apps) leave out. Dott's bikes come from its public feeds
-(Brussels, Bristol, Bordeaux, Munich) and from its app map in the towns that read it.
+(Brussels, Bristol, Bordeaux, Munich, København) and from its app map in the towns that read it.
 
 ## The apps
 
