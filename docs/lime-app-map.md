@@ -228,10 +228,17 @@ Left out: Lausanne, in Switzerland, by the user's choice; Rotterdam, The
 Hague, Tilburg, Utrecht and Zwolle, for want of a Dutch catalog; Lime's Paris
 and Nice, whose e-bikes are mostly docked at its stations; Getafe, Geelong and
 Oslo, whose middle views were empty and which Lime's live list of regions of 8
-November 2026 no longer names; and Cassis, a region of its own whose middle is
-in Marseille's scooter box while its zone reaches past it: it could now be a
-bike area of Marseille's (docs/bikes-catalog-plan.md, "Bike areas past a
-scooter town's box"), and is not yet.
+November 2026 no longer names.
+
+Cassis, a region of its own whose middle is in Marseille's scooter box while
+its zone reaches past it, is a bike area of Marseille's since the same night,
+the same way: Lime's scooters in Marseille come from its public feed
+(`lime_fr_marseille`, 1,387 scooters and no bike that night, none east of
+5.49° or south of 43.21°), so its market, named Marseille, keeps the town's id
+(`lime_fr_app_marseille`, no `_bikes`). The research account read its zone
+document once (version 124, one service zone of e-bikes) and one view of the
+town (105 e-bikes). 5 groups and 17 views: 34 more of the idle budget, 19,539
+of 25,920 in all.
 
 ## Every market the map lists, October 2026
 

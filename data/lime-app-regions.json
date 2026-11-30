@@ -5373,6 +5373,26 @@
       "sourceDocuments": [
         "https://assets.lime.bike/zones_attributes/Bari_477_exclude_new_type.json"
       ]
+    },
+    {
+      "country": "FR",
+      "city": "Marseille",
+      "center": [
+        43.2965,
+        5.3698
+      ],
+      "timeZone": "Europe/Paris",
+      "regionToken": "KJ6KZNSG4USCR",
+      "bikesOnly": true,
+      "serviceAreas": [
+        {
+          "name": "[Cassis][SZ][Service Zone][service_zone_MIGRATED_FROM_V2]",
+          "polygon": "c|{fGsd{`@oEfC}QuDofA}~@aFrYoRxoAxJdqDfZblAzq@gNlV_G~ZsKzPmZ`Ty|@t[aDdHgRtFiKzAoKjH~KhKbFj@fGnD~@vE{DbBcHdB}FfC~@`A^n@\\j@t@NbIbGrXGdFwB?ZnFdVr]~Gd@pIrD`FtH|DsBlAyD_L}PQmCZiCeEwJmBq@d@uA_CgHsCk@a@eDwAWe@o@l@mD]q@mCs@{BkE\\u@cEcGe@w@WgAFiBw@{@iB^i@yEs@o@aAXu@r@oAuCf@_BOw@_CkAa@oAAkD}@mEuAaBWsD]eB`CsDtAhC]d@_Ba@GjAzAVdBhJKzBf@tCfAACiCKcA`@yC]uFx@kEv@cBz@`@p@{A`ACtBuApFiApCz@_E}Ki@eF\\iBoBeJd@sDhBs@hFnDdB?h@gANuCwDcHBeBdDsIrCwA_Fm[oGcMma@SmA~Y{LzKqLm]iBaFiFqHsYw]_N@_N@wC~FaE~YkJzUkEvJiFhEsBk@eEN"
+        }
+      ],
+      "sourceDocuments": [
+        "https://assets.lime.bike/zones_attributes/Cassis_124_exclude_new_type.json"
+      ]
     }
   ]
 }

@@ -1256,6 +1256,29 @@
         "cells": "0-20,22"
       },
       "bikesOnly": true
+    },
+    {
+      "id": "lime_fr_app_marseille",
+      "provider": "lime",
+      "city": "Marseille",
+      "center": [
+        43.2965,
+        5.3698
+      ],
+      "timeZone": "Europe/Paris",
+      "discoveryUrl": "https://web-production.lime.bike/api/rider/v2/map/bike_pins",
+      "limeAppMap": true,
+      "limeAppRegion": "KJ6KZNSG4USCR",
+      "limeMapGrid": {
+        "south": 43.20278,
+        "west": 5.5034,
+        "north": 43.2577,
+        "east": 5.56301,
+        "latStep": 0.013474667624865252,
+        "lngStep": 0.018485406798373575,
+        "cells": "0-2,4-15,17-18"
+      },
+      "bikesOnly": true
     }
   ],
   "limeVerifiedOn": "2026-10-24",
@@ -1263,6 +1286,7 @@
     "https://assets.lime.bike/zones_attributes/CASA_29_exclude_new_type.json",
     "https://assets.lime.bike/zones_attributes/Esterel_20_exclude_new_type.json",
     "https://assets.lime.bike/zones_attributes/Paris_Saclay_54_exclude_new_type.json",
-    "https://assets.lime.bike/zones_attributes/Vallee_Sud_Grand_Paris_16_exclude_new_type.json"
+    "https://assets.lime.bike/zones_attributes/Vallee_Sud_Grand_Paris_16_exclude_new_type.json",
+    "https://assets.lime.bike/zones_attributes/Cassis_124_exclude_new_type.json"
   ]
 }
