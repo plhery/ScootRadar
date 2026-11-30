@@ -19,6 +19,11 @@ const lat = 51.0504, lng = 13.7373;
 const bike = (id = 1, offset = 0.01) => ({ id, lat: lat + offset, lon: lng, cityId: 86, bikeType: 'SN1',
   distance: haversineM(lat, lng, lat + offset, lng), bikePowerBatteryStatus: { soc: 73, lockId: 'private-lock-id' },
   estimatedTravelDistanceInKM: 18.256, bikeNo: 'private-qr-id' });
+/** RideMovi's E1 e-bike and its pedal bike, type 25, as its map listed them at Parma on 30 November 2026: the pedal bike's charge is its lock's. */
+const ebike = (id = 1, offset = 0.01) => ({ ...bike(id, offset), bikeType: 'E1', bikePowerBatteryStatus: { soc: 92, lockId: 'private-lock-id' },
+  estimatedTravelDistanceInKM: 46.377 });
+const pedal = (id = 1, offset = 0.01) => ({ ...bike(id, offset), bikeType: '25', bikePowerBatteryStatus: { soc: 81, lockId: 'private-lock-id' },
+  estimatedTravelDistanceInKM: 0 });
 const reply = (bikes: unknown[] = [bike()]) => ({ code: 1000, data: { showNearbyBikes: true, nearbyBikes: bikes } });
 const system = REGIONAL_SCOOTER_SYSTEMS.find(s => s.id === 'ridemovi_de_dresden')!;
 const rings = areas.areas.find(area => area.id === system.ridemoviAppArea)!.rings as [number, number][][];
@@ -78,9 +83,9 @@ describe('RideMovi response coverage', () => {
   });
 
   it.each([
-    { cityId: 0 }, { cityId: '86' }, { bikeType: 'E1' }, { bikeType: 'new-unreviewed-type' }, { id: -1 },
+    { cityId: 0 }, { cityId: '86' }, { bikeType: 'E2' }, { bikeType: 26 }, { bikeType: 'new-unreviewed-type' }, { id: -1 },
     { lat: NaN }, { lon: 181 }, { distance: 3 },
-  ])('rejects a missing city, non-scooter or inconsistent position: %j', change => {
+  ])('rejects a missing city, unknown type or inconsistent position: %j', change => {
     expect(() => parseRidemoviReply(reply([{ ...bike(), ...change }]), lat, lng)).toThrow();
   });
 
@@ -98,6 +103,24 @@ describe('RideMovi response coverage', () => {
     // A pile vouches for nothing: the sweep asks closer in and keeps the scooters it saw there.
     expect(parseRidemoviReply(reply(Array.from({ length: RIDEMOVI_PAGE }, (_, i) => bike(i + 1, 0))), lat, lng).completeM).toBe(0);
     expect(parseRidemoviReply(reply(Array.from({ length: RIDEMOVI_SHORT + 1 }, (_, i) => bike(i + 1, 0.00001))), lat, lng).completeM).toBe(0);
+  });
+
+  it('keeps e-bikes with their battery and range, and pedal bikes with neither, as bikes', () => {
+    // At Parma's centre on 30 November 2026 one reply of 28 listed 13 scooters, 9 e-bikes and 6 pedal bikes.
+    const result = parseRidemoviReply(reply([bike(1, 0.001), ebike(2, 0.002), pedal(3, 0.003), { ...pedal(4, 0.004), bikeType: 25 }]), lat, lng);
+    expect(result.scooters).toEqual([
+      { id: '1', lat: lat + 0.001, lng, battery: 73, range_m: 18256 },
+      { id: '2', lat: lat + 0.002, lng, battery: 92, range_m: 46377, vehicle_type: 'ebike' },
+      { id: '3', lat: lat + 0.003, lng, battery: null, range_m: null, vehicle_type: 'bike' },
+      { id: '4', lat: lat + 0.004, lng, battery: null, range_m: null, vehicle_type: 'bike' },
+    ]);
+    expect(JSON.stringify(result)).not.toContain('private');
+  });
+
+  it('counts the bikes of a page towards what it vouches for, as its scooters', () => {
+    // Thirty vehicles, every other one a bike: the reply vouches only up to its last, whatever its kind.
+    const page = Array.from({ length: RIDEMOVI_PAGE }, (_, i) => (i % 2 ? ebike : bike)(i + 1, (i + 1) * 0.0002));
+    expect(parseRidemoviReply(reply(page), lat, lng).completeM).toBeCloseTo(haversineM(lat, lng, lat + 0.006, lng) * 0.99 - 5);
   });
 
   it('leaves missing or implausible battery and range unknown', () => {
@@ -144,7 +167,8 @@ describe('RideMovi private session and transport', () => {
     const { client, fetcher, token } = await harness();
     await client.nearest(lat, lng);
     const [url, init] = fetcher.mock.calls[0];
-    expect(url).toBe('https://api.ridemoviapp.com/bike/nearby?ridingStatus=0&vehicleType=escooter&areaLimit=1');
+    // Scooters, e-bikes and pedal bikes in one list (since 30 November 2026), comma-encoded as the map was asked that day.
+    expect(url).toBe('https://api.ridemoviapp.com/bike/nearby?ridingStatus=0&vehicleType=escooter%2Cebike%2Cbike&areaLimit=1');
     expect(init).toMatchObject({ redirect: 'error', headers: { Authorization: `Bearer ${token}`, AppVersion: '5.2.0',
       'X-Vivi-Latitude': String(lat), 'X-Vivi-Longitude': String(lng) } });
     expect(init?.body).toBeUndefined();
@@ -297,6 +321,25 @@ describe('RideMovi collector registration', () => {
     await expect(collectRidemoviArea(system, [], { nearest })).rejects.toThrow('expired login');
   });
 
+  it('publishes bikes as bikes, with no scooter range or price, and logs them apart from the scooters', async () => {
+    const logged: Record<string, unknown>[] = [];
+    vi.spyOn(console, 'log').mockImplementation(line => { logged.push(JSON.parse(String(line))); });
+    const nearest = vi.fn().mockResolvedValue({ completeM: 100_000, scooters: [
+      { id: '1', lat, lng, battery: 73, range_m: 18000 },
+      { id: '2', lat: lat + 0.001, lng, battery: 92, range_m: 46377, vehicle_type: 'ebike' },
+      { id: '3', lat: lat + 0.002, lng, battery: null, range_m: null, vehicle_type: 'bike' },
+    ] });
+    const result = await collectRidemoviArea(system, [], { nearest });
+    expect(result.vehicles).toEqual([
+      { provider: 'ridemovi', vehicle_id: 'ridemovi:1', lat, lng, battery: 73, range_m: 18000, deep_link: null, distance_m: null },
+      { provider: 'ridemovi', vehicle_id: 'ridemovi:2', lat: lat + 0.001, lng, battery: 92, range_m: 46377, deep_link: null, distance_m: null,
+        vehicle_type: 'ebike' },
+      { provider: 'ridemovi', vehicle_id: 'ridemovi:3', lat: lat + 0.002, lng, battery: null, range_m: null, deep_link: null, distance_m: null,
+        vehicle_type: 'bike' },
+    ]);
+    expect(logged.at(-1)).toMatchObject({ event: 'ridemovi_sweep', system: system.id, scooters: 1, bikes: 2 });
+  });
+
   it('keeps the scooters of a pile with nothing else near it instead of failing the sweep', async () => {
     // Six scooters on one spot, the only ones within 2 km: no reply vouches for the spot itself.
     const spot = { lat: 51.05, lng: 13.74 };
@@ -382,7 +425,8 @@ describe('RideMovi sweeps resumed after a deploy', () => {
 
     for (const left of [JSON.stringify({ ...checkpoint, savedAt: Date.now() - CHECKPOINT_MAX_AGE_MS - 1 }),
       JSON.stringify({ ...checkpoint, startedAt: Date.now() - 2 * 60 * 60_000 }), JSON.stringify({ ...checkpoint, system: 'ridemovi_de_bonn' }),
-      JSON.stringify({ ...checkpoint, scooters: [{ id: 1, lat: 51, lng: 13 }] }), '{"system":']) {
+      JSON.stringify({ ...checkpoint, scooters: [{ id: 1, lat: 51, lng: 13 }] }),
+      JSON.stringify({ ...checkpoint, scooters: [{ id: '1', lat: 51, lng: 13, battery: null, range_m: null, vehicle_type: 'moped' }] }), '{"system":']) {
       await writeFile(path, left);
       const from = nearest.mock.calls.length;
       const fresh = await collectRidemoviArea(system, [], { nearest }, undefined, new RidemoviSweepCheckpoints({ directory }));
@@ -411,16 +455,19 @@ describe('RideMovi sweeps resumed after a deploy', () => {
   it('shows each scooter of the stopped sweep as old as its read, and one saved before read times were as old as that sweep', async () => {
     const startedAt = Date.now() - 30 * 60_000, readAt = Date.now() - 3 * 60_000;
     await writeFile(path, JSON.stringify({ system: system.id, startedAt, requests: 3, discs: [{ lat, lng, r: 300 }], savedAt: Date.now() - 60_000,
-      scooters: [{ id: 'read-lately', lat, lng, battery: 50, range_m: 9_000, readAt }, { id: 'saved-before', lat, lng, battery: 40, range_m: null }] }));
+      scooters: [{ id: 'read-lately', lat, lng, battery: 50, range_m: 9_000, readAt }, { id: 'saved-before', lat, lng, battery: 40, range_m: null },
+        { id: 'pedal-bike', lat, lng, battery: null, range_m: null, readAt, vehicle_type: 'bike' }] }));
     const reports: { found: Vehicle[]; since: number; reads?: PositionReads }[] = [];
     const collection = sweepScope({ urgent: () => false, focus: () => undefined }, Date.now(),
       (found, _swept, since, reads) => { reports.push({ found, since, reads }); });
     const hanging = { nearest: () => new Promise<never>(() => undefined) };
     void withinCollection(collection, () => collectRidemoviArea(system, [], hanging, undefined, new RidemoviSweepCheckpoints({ directory })));
     await vi.waitFor(() => expect(reports).toHaveLength(1), WAIT);
-    expect(reports[0].found.map(vehicle => vehicle.vehicle_id).sort()).toEqual(['ridemovi:read-lately', 'ridemovi:saved-before']);
+    expect(reports[0].found.map(vehicle => vehicle.vehicle_id).sort()).toEqual(['ridemovi:pedal-bike', 'ridemovi:read-lately', 'ridemovi:saved-before']);
+    // A bike the stopped sweep saw is still a bike once resumed.
+    expect(reports[0].found.find(vehicle => vehicle.vehicle_id === 'ridemovi:pedal-bike')).toMatchObject({ vehicle_type: 'bike' });
     // The one without a read time takes the sweep's start (FeedSnapshot.sweep.startedAt).
-    expect(reports[0]).toMatchObject({ since: startedAt, reads: { lastAt: readAt, at: { 'ridemovi:read-lately': readAt } } });
+    expect(reports[0]).toMatchObject({ since: startedAt, reads: { lastAt: readAt, at: { 'ridemovi:read-lately': readAt, 'ridemovi:pedal-bike': readAt } } });
     expect(reports[0].reads!.at).not.toHaveProperty('ridemovi:saved-before');
   });
 

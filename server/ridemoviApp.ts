@@ -5,6 +5,7 @@ import { boundsContainPoint, haversineM, polygonContainsPoint } from '../src/lib
 import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
 import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterFeeds';
 import type { Vehicle } from '../src/lib/types';
+import type { BikeType } from '../src/lib/vehicleKinds';
 import type { BirdSweepScope } from './birdApp';
 import { reportLoginNeeded, type LoginCause } from './errorReporting';
 import { heldSquare, sweepNearestArea, type NearestMap, type NearestSweep, type Ring, type SweepLimits } from './nearestSweep';
@@ -12,7 +13,15 @@ import { SweepCheckpoints } from './sweepCheckpoints';
 import { currentCollection, Pacer, SweepProgress } from './sweeps';
 
 const ORIGIN = 'https://api.ridemoviapp.com';
-const PATH = '/bike/nearby?ridingStatus=0&vehicleType=escooter&areaLimit=1';
+// Scooters, e-bikes and pedal bikes, in one list: on 30 November 2026 the map took the three together, and at Parma's centre
+// listed 13 scooters, 9 e-bikes and 6 pedal bikes in one reply of 28. Until then it asked for scooters alone (`escooter`).
+const PATH = '/bike/nearby?ridingStatus=0&vehicleType=escooter%2Cebike%2Cbike&areaLimit=1';
+/**
+ * RideMovi's `bikeType`s, each a scooter (none) or a bike (docs/bikes-beta.md): Ninebot's SN1 and Okai's SO1 scooters,
+ * the E1 e-bike and the pedal bike `25`, whose battery figure is its lock's and whose range is 0. A type not listed
+ * fails the sweep, as an unknown scooter did before bikes.
+ */
+const VEHICLE_TYPES = new Map<string, BikeType | undefined>([['SN1', undefined], ['SO1', undefined], ['E1', 'ebike'], ['25', 'bike']]);
 export const RIDEMOVI_PAGE = 30;
 export const RIDEMOVI_RADIUS_M = 2_000;
 const RETRY_MS = 60_000;
@@ -25,10 +34,12 @@ export const ridemoviMapRequests = { status: 0 };
 interface ClientOptions { sessionPath?: string; fetch?: typeof fetch; now?: () => number; intervalMs?: number; timeoutMs?: number; startHoldMs?: number;
   /** Told once when the session needs an operator: by default, Sentry (reportLoginNeeded). */
   onLoginNeeded?: (cause: LoginCause) => void }
+/** A vehicle of RideMovi's map: a standing scooter, or, since 30 November 2026, an e-bike or a pedal bike (vehicle_type). */
 export interface RidemoviScooter {
   id: string; lat: number; lng: number; battery: number | null; range_m: number | null;
   /** When a sweep read it (collectRidemoviArea): none in a reply, nor in a checkpoint saved before 24 November 2026. */
   readAt?: number;
+  vehicle_type?: BikeType;
 }
 const object = (value: unknown): Record<string, unknown> | undefined =>
   value !== null && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : undefined;
@@ -46,8 +57,8 @@ const finite = (value: unknown): value is number => typeof value === 'number' &&
 export const RIDEMOVI_SHORT = 5;
 
 /**
- * The nearest scooters, at most 30 and none farther than 2 km (RideMovi's distance). A reply vouches
- * for every scooter nearer than its last one, and one of RIDEMOVI_SHORT or fewer, or none, for the
+ * The nearest vehicles, scooters and bikes, at most 30 and none farther than 2 km (RideMovi's distance). A reply vouches
+ * for every vehicle nearer than its last one, and one of RIDEMOVI_SHORT or fewer, or none, for the
  * whole 2 km. On 5 November 2026 a scooter 1,990 m from the point asked was listed and at 2,010 m it
  * was not, and a point with no scooter within 2 km got `showNearbyBikes: false` and an empty list, as
  * one far outside the city did. That empty reply had failed every sweep since about 09:30 UTC:
@@ -73,9 +84,9 @@ export function parseRidemoviReply(payload: unknown, lat: number, lng: number) {
     const bike = object(entry);
     if (!bike || !Number.isSafeInteger(bike.id) || (bike.id as number) <= 0 ||
       !finite(bike.lat) || !finite(bike.lon) || Math.abs(bike.lat) > 85 || Math.abs(bike.lon) > 180 ||
-      !finite(bike.distance) || bike.distance < 0 || !['SN1', 'SO1'].includes(String(bike.bikeType)) ||
+      !finite(bike.distance) || bike.distance < 0 || !VEHICLE_TYPES.has(String(bike.bikeType)) ||
       !Number.isSafeInteger(bike.cityId) || (bike.cityId as number) <= 0) {
-      throw new Error('Invalid RideMovi scooter');
+      throw new Error('Invalid RideMovi vehicle');
     }
     if (ids.has(bike.id as number)) throw new Error('RideMovi map repeats a scooter');
     ids.add(bike.id as number);
@@ -83,10 +94,12 @@ export function parseRidemoviReply(payload: unknown, lat: number, lng: number) {
     if (Math.abs(measured - bike.distance) > 2 + bike.distance * 0.006) throw new Error('RideMovi distances disagree with its positions');
     if (bike.distance + 0.5 < farthest) throw new Error('RideMovi map is not nearest first');
     farthest = Math.max(farthest, bike.distance);
+    // A pedal bike's charge is its lock's, and its range 0: it has neither. An e-bike's are its own, as a scooter's.
+    const type = VEHICLE_TYPES.get(String(bike.bikeType)), pedal = type === 'bike';
     const battery = object(bike.bikePowerBatteryStatus)?.soc, range = bike.estimatedTravelDistanceInKM;
     scooters.push({ id: String(bike.id), lat: bike.lat, lng: bike.lon,
-      battery: finite(battery) && battery >= 0 && battery <= 100 ? Math.round(battery) : null,
-      range_m: finite(range) && range >= 0 && range <= 200 ? Math.round(range * 1000) : null });
+      battery: !pedal && finite(battery) && battery >= 0 && battery <= 100 ? Math.round(battery) : null,
+      range_m: !pedal && finite(range) && range >= 0 && range <= 200 ? Math.round(range * 1000) : null, ...type && { vehicle_type: type } });
   }
   // Distances differ from haversine by about 0.3%: keep a margin. A pile within 5 m vouches for nothing:
   // the sweep asks closer in, and keeps what it saw there (sweepNearestArea's piles).
@@ -223,7 +236,8 @@ const RIDEMOVI_START_HOLD_MS = 120_000;
 const savedScooter = (value: unknown): value is RidemoviScooter => {
   const entry = object(value);
   return typeof entry?.id === 'string' && (entry.readAt === undefined || finite(entry.readAt)) && finite(entry.lat) && finite(entry.lng) &&
-    (entry.battery === null || finite(entry.battery)) && (entry.range_m === null || finite(entry.range_m));
+    (entry.battery === null || finite(entry.battery)) && (entry.range_m === null || finite(entry.range_m)) &&
+    (entry.vehicle_type === undefined || entry.vehicle_type === 'ebike' || entry.vehicle_type === 'bike');
 };
 /**
  * Each town's sweep under way, saved after each reply as `tmp/ridemovi-sweep.<town>.tmp`, from which the
@@ -236,7 +250,8 @@ export class RidemoviSweepCheckpoints extends SweepCheckpoints<RidemoviScooter> 
 }
 
 /**
- * A complete sweep of the town's outline (sweepNearestArea), planned from where its scooters last stood.
+ * A complete sweep of the town's outline (sweepNearestArea), planned from where its scooters and bikes last stood:
+ * since 30 November 2026 a reply's 30 count both, so a plan from the scooters alone would ask too far apart.
  * Given checkpoints, the cache's, a sweep a deploy stopped goes on where it stood, from its start.
  *
  * Each scooter is as old as the reply that last listed it, not as the sweep's start (sweepRead, as Bird's):
@@ -265,7 +280,8 @@ export async function collectRidemoviArea(system: RegionalScooterSystem, previou
       if (!boundsContainPoint(system.bounds, scooter.lat, scooter.lng) || !rings.some(ring => polygonContainsPoint(ring, scooter.lat, scooter.lng))) continue;
       const vehicle_id = `ridemovi:${scooter.id}`;
       vehicles.push({ provider: 'ridemovi', vehicle_id, lat: scooter.lat, lng: scooter.lng,
-        battery: scooter.battery, range_m: scooter.range_m, deep_link: null, distance_m: null });
+        battery: scooter.battery, range_m: scooter.range_m, deep_link: null, distance_m: null,
+        ...scooter.vehicle_type && { vehicle_type: scooter.vehicle_type } });
       if (scooter.readAt !== undefined) at[vehicle_id] = scooter.readAt;
     }
     if (lastReadAt !== undefined) scope?.sweepRead?.({ lastAt: lastReadAt, at });
@@ -297,7 +313,8 @@ export async function collectRidemoviArea(system: RegionalScooterSystem, previou
   if (!found.size) throw new Error('RideMovi sweep found no scooter anywhere');
   // A pile, scooters within metres of each other with nothing else listed, keeps the scooters seen there,
   // as Bird's and BinBin's do: more would take 30 scooters, rentable or not, within those metres.
-  console.log(JSON.stringify({ event: 'ridemovi_sweep', system: system.id, scooters: sweep.scooters.length,
+  const bikes = sweep.scooters.filter(scooter => scooter.vehicle_type).length;
+  console.log(JSON.stringify({ event: 'ridemovi_sweep', system: system.id, scooters: sweep.scooters.length - bikes, bikes,
     requests: sweep.requests, planned: sweep.planned, piles: sweep.piles,
     ...resume ? { resumed: true, resumedRequests: resume.requests } : {}, seconds: Math.round((Date.now() - sweep.startedAt) / 1000) }));
   return { observedAt: sweep.startedAt, stale: false, vehicles: published(sweep.scooters) };

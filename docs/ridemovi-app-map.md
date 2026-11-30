@@ -54,9 +54,11 @@ and Worker configuration. Replacing the file recovers without a restart.
 
 ## Map and coverage
 
-`GET /bike/nearby?ridingStatus=0&vehicleType=escooter&areaLimit=1` takes
-`Authorization: Bearer <token>`, `AppVersion: 5.2.0`, `X-Vivi-Latitude` and
-`X-Vivi-Longitude`. Successful envelopes use code `1000` and
+`GET /bike/nearby?ridingStatus=0&vehicleType=escooter%2Cebike%2Cbike&areaLimit=1`
+takes `Authorization: Bearer <token>`, `AppVersion: 5.2.0`, `X-Vivi-Latitude` and
+`X-Vivi-Longitude`. `vehicleType` is a comma-separated list: `escooter`, `ebike`
+and `bike` ask for scooters, e-bikes and pedal bikes (see [Bikes](#bikes)).
+Until 30 November 2026 the cache asked for `escooter` alone. Successful envelopes use code `1000` and
 `data.showNearbyBikes: true`. The array is `data.nearbyBikes`. Without
 `ridingStatus` the map answers HTTP 403 with code `10001`, and with
 `ridingStatus=1` it lists no scooter.
@@ -129,13 +131,45 @@ completed a separate cold sweep from the Netcup container: 683 scooters, all
 with battery and range, in 68 requests and 81 seconds. These counts describe
 the audits, not future fleet availability.
 
-Only the verified scooter types `SN1` (Ninebot) and `SO1` (Okai) are accepted;
-the app identifies e-bikes as `E1`. On 22 November 2026 every town's replies
-held only these two. Every vehicle must have a city, a unique positive id and
+Only the verified types are accepted: the scooters `SN1` (Ninebot) and `SO1`
+(Okai), the e-bike `E1` and the pedal bike `25` ([Bikes](#bikes)). On 22
+November 2026, asked for scooters alone, every town's replies held only the
+first two. Any other type fails the sweep. Every vehicle must have a city, a unique positive id and
 valid coordinates, and an ascending distance consistent with its position. Battery is `bikePowerBatteryStatus.soc` in
 percent; range is `estimatedTravelDistanceInKM`, converted to metres.
 Unavailable or implausible battery/range stays unknown. QR numbers, lock ids,
 battery hardware identifiers and account data are not published.
+
+## Bikes
+
+Since 30 November 2026 the map is asked for RideMovi's e-bikes and pedal bikes
+in the same request as its scooters, for the [bikes beta](bikes-beta.md). That
+night, from the Mac with the cache's session, at Parma's centre:
+
+| `vehicleType` | Reply |
+| --- | --- |
+| `escooter,ebike` | 28: 17 `SO1` scooters, 11 `E1` e-bikes, the last 480 m away |
+| `escooter,ebike,bike` | 28: 13 `SO1`, 9 `E1`, 6 of type `25`, the last 365 m away |
+
+So the parameter takes a list, and `bike` adds the pedal bikes, type `25`. No
+row had a station: RideMovi's bikes are free-floating. An `E1` e-bike gives its
+own battery (`bikePowerBatteryStatus.soc`) and an
+`estimatedTravelDistanceInKM`, 46 km at 92%; the cache keeps both, as a
+scooter's, so the e-bike shows its own range, never one estimated from a
+scooter's. A pedal bike's `bikePowerBatteryStatus` is its lock's and its range
+0, so it shows neither (`vehicle_type` `"bike"`, "Pedal bike" in the apps). No
+row gave a price, scooters' included. The cache keeps the bikes inside the
+town's scooter outline, as its scooters; a bike outside it, in a bike area of
+RideMovi's own, is not shown.
+
+The 30 places of a reply are shared: a reply vouches only up to its last
+vehicle, scooter or bike, so in a town with bikes a sweep takes more requests,
+in proportion: at Parma's centre the reply of 28 ended 480 m away with the
+e-bikes, and 365 m with the pedal bikes too. A town without bikes is asked as many
+times as before. Sweeps are planned from where the scooters and bikes stood,
+and each `ridemovi_sweep` line counts its `scooters` and `bikes` apart. The
+cache counts each town's bikes in `scootradar_feed_bikes`;
+`scootradar_feed_vehicles` stays its scooters.
 
 ## Towns
 
