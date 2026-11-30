@@ -589,6 +589,12 @@ describe('dock cards', () => {
     expect(model).toMatchObject({ kind: 'outOfDate', busy: true, body: [{ key: 'fail.outOfDate.body' }, { key: 'fail.unavailable' }] });
   });
 
+  it('offers bikes, with scooters chosen, in a town of bikes alone, as Paris, rather than the closest cities', () => {
+    const model = dockModel(input({ count: 0, providerCounts: {}, viewportProviders: [], viewportCenter: [48.8566, 2.3522], unfilteredCount: 0,
+      bikesHere: true }));
+    expect(model).toEqual({ kind: 'bikesHere', title: { key: 'bikesHere.title' }, body: { key: 'bikesHere.body' }, action: { key: 'bikesHere.action' } });
+  });
+
   it('shows the closest cities outside coverage, with whole kilometres', () => {
     const model = dockModel(input({ count: 0, providerCounts: {}, viewportProviders: [], viewportCenter: LUNGERN, unfilteredCount: 0 }));
     expect(model).toMatchObject({

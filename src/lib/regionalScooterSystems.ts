@@ -273,6 +273,16 @@ export function mergeCities(systems: readonly RegionalScooterSystem[], regions: 
 }
 // Switzerland's towns are its areas, SWISS_SCOOTER_AREAS in feedCoverage.ts, and not the catalog's.
 export const REGIONAL_SCOOTER_CITIES = mergeCities(REGIONAL_SCOOTER_SYSTEMS.filter(system => system.country !== 'CH'));
+const SCOOTER_CITY_IDS = new Set(REGIONAL_SCOOTER_CITIES.map(city => city.id));
+/**
+ * The towns of bikes alone: those the areas of the bike systems (bikesOnly) name and no scooter system does, as
+ * Paris, where Dott and Voi have e-bikes and no scooter (bikesOnlyProblem in scripts/country-catalog.mjs). They
+ * answer and count a rider asking for bikes, and are found by the website's search whatever is chosen, but are in
+ * none of the scooter lists: COVERED_CITIES, the start city, the landing pages, and the apps' compiled catalogs,
+ * which a release would have to carry them in (docs/bikes-catalog-plan.md). A town that gets scooters is theirs.
+ */
+export const REGIONAL_BIKE_CITIES: RegionalScooterCity[] = mergeCities(REGIONAL_BIKE_SYSTEMS.filter(system => system.country !== 'CH'))
+  .filter(city => !SCOOTER_CITY_IDS.has(city.id));
 
 /** The country whose search words a query ends with, the longest such words, and the words before them: "Lindau Deutschland", "Portland United States". */
 function countryAtEnd(words: readonly string[]): { country?: ScooterCountry; cityWords: readonly string[] } {

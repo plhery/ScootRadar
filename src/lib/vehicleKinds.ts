@@ -12,6 +12,9 @@ export const VEHICLE_KINDS: readonly VehicleKind[] = ['scooter', 'bike'];
 /** What every request asks for that names none. */
 export const SCOOTERS_ONLY: ReadonlySet<VehicleKind> = new Set(['scooter']);
 
+/** Scooters and bikes: where the website's search finds data, whatever its map shows (catalogCoverage.ts). */
+export const ALL_VEHICLE_KINDS: ReadonlySet<VehicleKind> = new Set(VEHICLE_KINDS);
+
 /** The values of Vehicle.vehicle_type the cache sets. A client shows one it does not know as a bike. */
 export const BIKE_TYPES = ['ebike', 'bike'] as const;
 export type BikeType = typeof BIKE_TYPES[number];

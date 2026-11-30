@@ -141,6 +141,17 @@ describe('GET /api/geocode', () => {
     ]);
   });
 
+  it('finds a town of bikes alone, as Paris, for the website, which asks with bikes, and not for the apps', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('', { status: 503 })));
+    const website = new NextRequest('https://example.com/api/geocode', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ q: 'Paris', lang: 'fr', bikes: true }) });
+    // First, before the towns of the scooters an alias of theirs names after it.
+    const found = await (await POST(website)).json() as { title: string }[];
+    expect(found[0]).toEqual({ lat: 48.8566, lng: 2.3522, display_name: 'Paris, France', title: 'Paris', subtitle: 'France', covered: true });
+    const apps = await (await POST(postRequest('Paris', 'fr'))).json() as { title: string }[];
+    expect(apps.some(place => place.title === 'Paris')).toBe(false);
+  });
+
   it('can still navigate to French cities when address search fails', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response('', { status: 503 })));
     const result = await GET(request('Lyon'));

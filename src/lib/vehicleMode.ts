@@ -1,6 +1,6 @@
 import { reachesRange } from '@/lib/range';
 import type { Vehicle } from '@/lib/types';
-import { isBike, parseVehicleKinds } from '@/lib/vehicleKinds';
+import { isBike, parseVehicleKinds, type VehicleKind } from '@/lib/vehicleKinds';
 
 // Bikes beside scooters, in beta (docs/bikes-beta.md): what the web map shows, chosen at the top of its filters.
 // Scooters, the default, asks for what every request asked for before bikes, and sends nothing; Bikes and Both send
@@ -30,6 +30,12 @@ export function parseVehicleMode(value: string | null): VehicleMode | undefined 
 }
 
 export const showsBikes = (mode: VehicleMode): boolean => mode !== 'scooter';
+
+const MODE_KINDS: Record<VehicleMode, ReadonlySet<VehicleKind>> = {
+  scooter: new Set(['scooter']), bike: new Set(['bike']), both: new Set(['scooter', 'bike']),
+};
+/** The kinds a mode asks for, as the catalogs' coverage takes them (catalogCoverage.ts). */
+export const modeKinds = (mode: VehicleMode): ReadonlySet<VehicleKind> => MODE_KINDS[mode];
 
 /**
  * Whether the mode shows the vehicle: the answer for another mode stays on the map until the new one is in, as

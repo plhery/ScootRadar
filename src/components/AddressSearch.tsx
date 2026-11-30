@@ -161,7 +161,8 @@ export default function AddressSearch({
       const response = await fetch('/api/geocode', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ q: value, lang: locale, ...(near ? { near } : {}), ...(country ? { country } : {}) }),
+        // bikes: the towns of bikes alone, as Paris, are found and covered, whatever the map shows (docs/bikes-catalog-plan.md).
+        body: JSON.stringify({ q: value, lang: locale, ...(near ? { near } : {}), ...(country ? { country } : {}), bikes: true }),
         cache: 'no-store',
         signal: deadline.signal,
       });

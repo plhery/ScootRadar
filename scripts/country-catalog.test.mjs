@@ -429,17 +429,23 @@ describe('the countries of data/countries.json', () => {
       .toBe('data/bird-app-areas.json: no system sweeps y');
   });
 
-  it('puts a feed of bikes alone only in towns the catalogs have for their scooters, and no town of its own', () => {
+  it('puts a feed of bikes alone in towns the catalogs have for their scooters, or in a town of bikes alone that is none of theirs', () => {
     const town = { south: 37.6991, north: 37.8216, west: -122.5259, east: -122.3469 };
     const cities = [{ id: 'us:ca:San Francisco', name: 'San Francisco, CA', country: 'US', center: [37.7749, -122.4194], bounds: town }];
     const system = { id: 'lyft_us_san_francisco', provider: 'lyft', country: 'US', city: 'San Francisco', region: 'CA',
       center: [37.7749, -122.4194], bounds: town, discoveryUrl: 'https://gbfs.lyft.com/gbfs/2.3/bay/gbfs.json', bikesOnly: true };
     expect(bikesOnlyProblem([system], cities)).toBeNull();
     expect(bikesOnlyProblem([{ ...system, bikesOnly: false }], cities)).toBe('lyft_us_san_francisco: bikesOnly is true or left out');
-    expect(bikesOnlyProblem([{ ...system, city: 'Oakland' }], cities))
-      .toBe('lyft_us_san_francisco: us:ca:Oakland is no town of the catalogs\' scooters');
+    // A town no scooter system names is one of bikes alone, as Paris: unless its middle is in a scooter town,
+    // which it most likely is under another name, or it is wider than a town may be.
+    const oakland = { ...system, city: 'Oakland', center: [37.8044, -122.2712], bounds: { south: 37.7, west: -122.35, north: 37.88, east: -122.11 } };
+    expect(bikesOnlyProblem([oakland], cities)).toBeNull();
+    expect(bikesOnlyProblem([{ ...system, city: 'Frisco' }], cities))
+      .toBe('us:ca:Frisco, a town of bikes alone, has its middle in us:ca:San Francisco: name that town');
     expect(bikesOnlyProblem([{ ...system, region: 'OR' }], cities))
-      .toBe('lyft_us_san_francisco: us:or:San Francisco is no town of the catalogs\' scooters');
+      .toBe('us:or:San Francisco, a town of bikes alone, has its middle in us:ca:San Francisco: name that town');
+    expect(bikesOnlyProblem([oakland, { ...oakland, id: 'other', bounds: { ...oakland.bounds, east: -120 } }], cities))
+      .toBe('us:ca:Oakland, a town of bikes alone, is 207 km wide');
     expect(bikesOnlyProblem([{ ...system, bounds: { ...town, north: 37.9 } }], cities))
       .toBe('lyft_us_san_francisco: its area in San Francisco reaches past the town\'s bounds');
     expect(bikesOnlyProblem([{ ...system, limeAppMap: true }], cities))

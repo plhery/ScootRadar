@@ -14,6 +14,7 @@ import { maintenanceStatus, readAnnouncement, type Announcement, type Maintenanc
 import { parseScooterQuery, scooterAnswerZoom } from '@/lib/scooterQuery';
 import { serverTiming } from '@/lib/scooterResponse';
 import type { MapBounds, ScooterResponse } from '@/lib/types';
+import { parseVehicleKinds, type VehicleKind } from '@/lib/vehicleKinds';
 
 interface SnapshotProxyEnvironment extends MaintenanceEnvironment {
   SCOOTER_SNAPSHOT_API_URL: string;
@@ -183,7 +184,7 @@ type Stored = { age: number; body: StoredBody; source: string | null };
  * Null for an answer it cannot cut so, one with groups (clusters), which ad577403 already keeps to its own view, or
  * not of the cache's shape: the box is then given only its own.
  */
-function cropToBox(body: StoredBody, bounds: MapBounds): StoredBody | null {
+function cropToBox(body: StoredBody, bounds: MapBounds, kinds?: ReadonlySet<VehicleKind>): StoredBody | null {
   const { meta, vehicles, clusters, lastSeen, parking } = body;
   if (!meta || !Array.isArray(vehicles) || (clusters !== undefined && (!Array.isArray(clusters) || clusters.length > 0))
     || (lastSeen !== undefined && (!Array.isArray(lastSeen?.vehicles) || (lastSeen.clusters?.length ?? 0) > 0))
@@ -217,7 +218,7 @@ function cropToBox(body: StoredBody, bounds: MapBounds): StoredBody | null {
     }
   }
   if (parking) body.parking = parking.filter(inside);
-  meta.availableProviders = providersForViewport(bounds);
+  meta.availableProviders = providersForViewport(bounds, kinds);
   return body;
 }
 
@@ -240,7 +241,9 @@ async function storedAnswer(store: LastGoodStore, key: string, seconds: number, 
   const body = await stored.json() as StoredBody;
   if (!area) return { age, body, source };
   if (!body.meta || body.meta.truncated !== false || body.meta.mode === 'clusters') return null;
-  const cut = cropToBox(body, bounds ?? area.bounds);
+  // The kinds the neighbour's answer was asked for, which its key holds as this request's.
+  const kinds = parseVehicleKinds(new URLSearchParams(area.rest).get('vehicles')) ?? undefined;
+  const cut = cropToBox(body, bounds ?? area.bounds, kinds);
   return cut && { age, body: cut, source };
 }
 

@@ -83,7 +83,7 @@ import { PLAY_TEST_ON } from '@/lib/playTest';
 import { MAP_PATH } from '@/lib/mapAddress';
 import SmartAppBanner from '@/components/SmartAppBanner';
 import { isBike } from '@/lib/vehicleKinds';
-import { appliedMinimumRange, reachesMinimumRange, showsVehicle, type VehicleMode } from '@/lib/vehicleMode';
+import { appliedMinimumRange, modeKinds, reachesMinimumRange, showsVehicle, type VehicleMode } from '@/lib/vehicleMode';
 import { vehicleNameKey } from '@/lib/vehicleWords';
 
 // Where the map opens for a time zone that has no covered city near: all of Switzerland.
@@ -492,7 +492,8 @@ export default function Home() {
   // in view, the towns' seasons, and whether the map has data at the place remembered (useCatalogCoverage.ts).
   const coverage = useCatalogCoverage(mapQuery && (lastUpdated ?? failure));
   const recent = useMemo(
-    () => storedRecent && coverage ? withCoverage(storedRecent, coverage.isPointCovered) : storedRecent,
+    // Covered for bikes too: a town of bikes alone, as Paris, has data, whatever is chosen.
+    () => storedRecent && coverage ? withCoverage(storedRecent, (lat, lng) => coverage.isPointCovered(lat, lng, modeKinds('both'))) : storedRecent,
     [coverage, storedRecent]
   );
   const zoneData = useZoneData(mapQuery, zonesOn);
@@ -915,9 +916,13 @@ export default function Home() {
 
   // The apps that run in the view, by the catalogs once they are in, and until then by the answer for the view.
   const availableProviders = viewportBounds
-    ? [...new Set([...coverage ? coverage.providersForViewport(viewportBounds) : responseMeta?.availableProviders ?? [],
+    ? [...new Set([...coverage ? coverage.providersForViewport(viewportBounds, modeKinds(vehicleMode)) : responseMeta?.availableProviders ?? [],
       ...Object.keys(viewportData.providerCounts)])]
     : Object.keys(PROVIDERS);
+  // Scooters chosen in a town of bikes alone, as Paris: the dock offers its bikes rather than saying there is no data.
+  const bikesHere = vehicleMode === 'scooter' && coverage !== null && viewportBounds !== null &&
+    coverage.providersForViewport(viewportBounds, modeKinds('bike')).length > 0;
+  const showBikes = () => { track('vehicles_filter', { result: 'bike' }); chooseSetting('vehicles'); setVehicleMode('bike'); };
   // Bikes, or both, count as a filter: Reset puts the map back to scooters.
   const hasActiveFilters = vehicleMode !== 'scooter' || appliedRange > 0 ||
     availableProviders.some(provider => !enabledProviders.has(provider));
@@ -973,6 +978,7 @@ export default function Home() {
     representedCount: representedVehicleCount,
     viewportProviders: availableProviders,
     viewportCenter,
+    bikesHere,
     // Night bans and off seasons are the scooters': with bikes alone the dock says neither.
     curfews: vehicleMode === 'bike' ? [] : rules.curfews,
     seasonalPause: vehicleMode === 'bike' ? undefined : coverage?.seasonalPause,
@@ -1228,6 +1234,7 @@ export default function Home() {
         onEditFilters={() => openPanel('filters')}
         onRetry={retryLoad}
         onCitySelect={city => { handleCitySelect(city); focusSearchBar(); }}
+        onShowBikes={showBikes}
         onSelectNearest={() => { if (nearestVehicle) selectVehicle(nearestVehicle.vehicle); }}
         onLocate={handleLocateFromCard}
         locating={locating}

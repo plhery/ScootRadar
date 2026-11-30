@@ -1,6 +1,6 @@
 import { boundsIntersect } from '@/lib/geo';
 import type { MapBounds } from '@/lib/types';
-import { REGIONAL_SCOOTER_SYSTEMS, serviceAreas } from '@/lib/regionalScooterSystems';
+import { REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_SYSTEMS, serviceAreas } from '@/lib/regionalScooterSystems';
 import swissAreas from '../../data/swiss-scooter-areas.json';
 
 // The Swiss registry is queried only within this padded national envelope.
@@ -15,13 +15,18 @@ export const MOBILITY_COVERAGE = [
   SWISS_MOBILITY_BOUNDS,
   ...REGIONAL_SCOOTER_SYSTEMS.flatMap(system => serviceAreas(system).map(area => area.bounds)),
 ];
+/**
+ * Where the feeds of bikes alone run (bikesOnly), which a request for bikes is answered in beside MOBILITY_COVERAGE:
+ * the towns of bikes alone, as Paris, are in no scooter system's area (REGIONAL_BIKE_CITIES).
+ */
+export const BIKE_COVERAGE = REGIONAL_BIKE_SYSTEMS.flatMap(system => serviceAreas(system).map(area => area.bounds));
 
 // Bound world-level queries while retaining all reviewed countries.
 export const SUPPORTED_MOBILITY_BOUNDS: MapBounds = {
-  south: Math.min(...MOBILITY_COVERAGE.map(bounds => bounds.south)),
-  west: Math.min(...MOBILITY_COVERAGE.map(bounds => bounds.west)),
-  north: Math.max(...MOBILITY_COVERAGE.map(bounds => bounds.north)),
-  east: Math.max(...MOBILITY_COVERAGE.map(bounds => bounds.east)),
+  south: Math.min(...[...MOBILITY_COVERAGE, ...BIKE_COVERAGE].map(bounds => bounds.south)),
+  west: Math.min(...[...MOBILITY_COVERAGE, ...BIKE_COVERAGE].map(bounds => bounds.west)),
+  north: Math.max(...[...MOBILITY_COVERAGE, ...BIKE_COVERAGE].map(bounds => bounds.north)),
+  east: Math.max(...[...MOBILITY_COVERAGE, ...BIKE_COVERAGE].map(bounds => bounds.east)),
 };
 
 /**

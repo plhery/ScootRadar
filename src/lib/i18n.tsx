@@ -334,6 +334,10 @@ const en = {
   'card.pedal': 'Pedal bike',
   'card.figure.pedal': 'pedal bike',
   'card.close.bike': 'Close bike details',
+  // A town of bikes alone, as Paris, with scooters chosen: the dock offers its bikes (docs/bikes-catalog-plan.md).
+  'bikesHere.title': 'No scooters here, but bikes',
+  'bikesHere.body': 'This town has shared bikes and no scooters.',
+  'bikesHere.action': 'Show bikes',
 } as const;
 
 export type TranslationKey = keyof typeof en;
@@ -663,6 +667,9 @@ const dictionaries: Record<AppLocale, Dictionary> = {
     'card.pedal': 'Bike ohne Motor',
     'card.figure.pedal': 'ohne Motor',
     'card.close.bike': 'Bike-Details schliessen',
+    'bikesHere.title': 'Hier keine Scooter, aber Bikes',
+    'bikesHere.body': 'Diese Stadt hat Leih-Bikes, aber keine Scooter.',
+    'bikesHere.action': 'Bikes anzeigen',
   },
   fr: {
     "common.done": "Terminé",
@@ -976,6 +983,9 @@ const dictionaries: Record<AppLocale, Dictionary> = {
     'card.pedal': 'Vélo mécanique',
     'card.figure.pedal': 'mécanique',
     'card.close.bike': 'Fermer les détails',
+    'bikesHere.title': 'Pas de trottinettes ici, mais des vélos',
+    'bikesHere.body': 'Cette ville a des vélos en libre-service, mais pas de trottinettes.',
+    'bikesHere.action': 'Afficher les vélos',
   },
   it: {
     "common.done": "Fine",
@@ -1289,6 +1299,9 @@ const dictionaries: Record<AppLocale, Dictionary> = {
     'card.pedal': 'Bici classica',
     'card.figure.pedal': 'senza motore',
     'card.close.bike': 'Chiudi i dettagli',
+    'bikesHere.title': 'Niente monopattini qui, ma bici sì',
+    'bikesHere.body': 'In questa città ci sono bici in sharing, ma non monopattini.',
+    'bikesHere.action': 'Mostra le bici',
   },
   nb: {
     'common.done': 'Ferdig',
@@ -1602,6 +1615,9 @@ const dictionaries: Record<AppLocale, Dictionary> = {
     'card.pedal': 'Vanlig sykkel',
     'card.figure.pedal': 'uten motor',
     'card.close.bike': 'Lukk detaljer om sykkelen',
+    'bikesHere.title': 'Ingen elsparkesykler her, men sykler',
+    'bikesHere.body': 'Denne byen har delesykler, men ingen elsparkesykler.',
+    'bikesHere.action': 'Vis sykler',
   },
   nl: {
     'common.done': 'Klaar',
@@ -1915,6 +1931,9 @@ const dictionaries: Record<AppLocale, Dictionary> = {
     'card.pedal': 'Gewone fiets',
     'card.figure.pedal': 'zonder motor',
     'card.close.bike': 'Details van de deelfiets sluiten',
+    'bikesHere.title': 'Hier geen deelsteps, wel deelfietsen',
+    'bikesHere.body': 'Deze stad heeft deelfietsen, maar geen deelsteps.',
+    'bikesHere.action': 'Deelfietsen tonen',
   },
   pt: {
     'common.done': 'OK',
@@ -2228,6 +2247,9 @@ const dictionaries: Record<AppLocale, Dictionary> = {
     'card.pedal': 'Bicicleta clássica',
     'card.figure.pedal': 'sem motor',
     'card.close.bike': 'Fechar detalhes da bicicleta',
+    'bikesHere.title': 'Não há trotinetes aqui, mas há bicicletas',
+    'bikesHere.body': 'Esta cidade tem bicicletas partilhadas, mas não trotinetes.',
+    'bikesHere.action': 'Mostrar bicicletas',
   },
   es: {
     "common.done": "OK",
@@ -2541,6 +2563,9 @@ const dictionaries: Record<AppLocale, Dictionary> = {
     'card.pedal': 'Bici mecánica',
     'card.figure.pedal': 'sin motor',
     'card.close.bike': 'Cerrar detalles de la bici',
+    'bikesHere.title': 'No hay patinetes aquí, pero sí bicis',
+    'bikesHere.body': 'Esta ciudad tiene bicis compartidas, pero no patinetes.',
+    'bikesHere.action': 'Mostrar bicis',
   },
   is: {
     'common.done': 'Lokið',
@@ -2854,6 +2879,9 @@ const dictionaries: Record<AppLocale, Dictionary> = {
     'card.pedal': 'Venjulegt hjól',
     'card.figure.pedal': 'án mótors',
     'card.close.bike': 'Loka upplýsingum um hjól',
+    'bikesHere.title': 'Engar rafskútur hér, en hjól',
+    'bikesHere.body': 'Í þessum bæ eru deilihjól en engar rafskútur.',
+    'bikesHere.action': 'Sýna hjól',
   },
 };
 

@@ -1,7 +1,8 @@
 import { COUNTRY_NAMES, COUNTRY_REGIONS, COUNTRY_SEARCH_WORDS, type CountryCode } from '@/generated/countries';
-import { CATALOG_CITIES, isPointCovered } from '@/lib/catalogCoverage';
+import { BIKE_CATALOG_CITIES, CATALOG_CITIES, isPointCovered } from '@/lib/catalogCoverage';
 import type { CoveredCountry } from '@/lib/coveredCities';
-import { REGIONAL_SCOOTER_CITIES } from '@/lib/regionalScooterSystems';
+import { REGIONAL_BIKE_CITIES, REGIONAL_SCOOTER_CITIES } from '@/lib/regionalScooterSystems';
+import { ALL_VEHICLE_KINDS } from '@/lib/vehicleKinds';
 import { searchText, searchWords, TYPED_WORD } from '@/lib/searchText';
 import { outlinedTown } from '@/lib/townOutlines';
 import { haversineM } from '@/lib/geo';
@@ -30,20 +31,23 @@ const SWISS_ALIASES: Record<string, string[]> = {
   'ch:zurich': ['Zuerich', 'Zurigo'],
 };
 
-const REGIONAL_ALIASES = new Map(REGIONAL_SCOOTER_CITIES.map(city => [city.id, city.aliases ?? []]));
+const REGIONAL_ALIASES = new Map([...REGIONAL_SCOOTER_CITIES, ...REGIONAL_BIKE_CITIES].map(city => [city.id, city.aliases ?? []]));
 // The state or province of a city in a country that lists them: "OR" for Portland, Oregon.
-const REGIONS = new Map(REGIONAL_SCOOTER_CITIES.flatMap(city => city.region ? [[city.id, city.region] as const] : []));
+const REGIONS = new Map([...REGIONAL_SCOOTER_CITIES, ...REGIONAL_BIKE_CITIES].flatMap(city => city.region ? [[city.id, city.region] as const] : []));
 
 // Every city with scooter data, Swiss ones included, with all the names it
 // answers to: "Zürich" is also found as "Zurich", "Zuerich" and "Zurigo". A
 // catalog's aliases are its city's other names: "NYC" and "Brooklyn" for New
 // York, where its catalog gives them; "Portland, OR" answers to "Portland" too.
-const CITIES = CATALOG_CITIES.map(city => ({
+const named = (city: typeof CATALOG_CITIES[number]) => ({
   ...city,
   region: REGIONS.get(city.id),
   names: [city.city, ...(SWISS_ALIASES[city.id] ?? []), ...(REGIONAL_ALIASES.get(city.id) ?? [])]
     .map(name => searchWords(name)),
-}));
+});
+const CITIES = CATALOG_CITIES.map(named);
+// With the towns of bikes alone, as Paris, for the website, which shows them (docs/bikes-catalog-plan.md).
+const CITIES_WITH_BIKE_TOWNS = [...CITIES, ...BIKE_CATALOG_CITIES.map(named)];
 
 /** A country, or a state or province of one, typed beside a city: "Lindau Deutschland", "Portland, OR". */
 export interface Qualifier {
@@ -204,15 +208,19 @@ export interface NamedCity {
  * request: a city typed in full first, then those that only start like it, by name.
  * The second line is the country in the language asked for.
  */
-export function searchCoveredCities(query: string, language: GeocodeLanguage = 'en'): CityMatch[] {
-  return namedCities(query, language).map(({ city }) => city);
+export function searchCoveredCities(query: string, language: GeocodeLanguage = 'en', bikes = false): CityMatch[] {
+  return namedCities(query, language, bikes).map(({ city }) => city);
 }
 
-/** searchCoveredCities, saying of each city whether it was typed in full. */
-export function namedCities(query: string, language: GeocodeLanguage = 'en'): NamedCity[] {
+/**
+ * searchCoveredCities, saying of each city whether it was typed in full. With `bikes`, as the website asks, the
+ * towns of bikes alone too, each covered.
+ */
+export function namedCities(query: string, language: GeocodeLanguage = 'en', bikes = false): NamedCity[] {
+  const cities = bikes ? CITIES_WITH_BIKE_TOWNS : CITIES;
   const words = queryWords(plainQuery(query));
   const { count, qualifiers } = qualifiersAtEnd(words);
-  const find = (cityWords: string[], within: Qualifier[][]) => cityWords.join('').length < 2 ? [] : CITIES
+  const find = (cityWords: string[], within: Qualifier[][]) => cityWords.join('').length < 2 ? [] : cities
     .filter(city => inQualified(within, city) && city.names.some(parts =>
       cityWords.every(word => parts.some(part => part.startsWith(word)))));
   const qualified = words.slice(0, count).map(({ word }) => word);
@@ -241,7 +249,7 @@ export function namedCities(query: string, language: GeocodeLanguage = 'en'): Na
         display_name: `${city.city}, ${COUNTRY_NAMES[city.country].en}`,
         title: city.city,
         subtitle: COUNTRY_NAMES[city.country][language],
-        covered: isPointCovered(city.center[0], city.center[1]),
+        covered: isPointCovered(city.center[0], city.center[1], bikes ? ALL_VEHICLE_KINDS : undefined),
       },
       exact,
       country: city.country,

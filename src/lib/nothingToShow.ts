@@ -94,11 +94,18 @@ export interface NothingToShowInput extends FilterState {
   viewportCenter: [number, number] | null;
   /** From unfilteredCountInView(). */
   unfilteredCount: number | null;
+  /**
+   * Scooters chosen in a town of bikes alone, as Paris: no scooter provider runs in the view, but a feed of bikes
+   * alone does (providersForViewport with bikes).
+   */
+  bikesHere?: boolean;
 }
 
 export type NothingToShow =
   /** No provider operates here. */
   | { kind: 'outsideCoverage'; cities: NearbyCoveredCity[] }
+  /** No scooter provider operates here, but bikes are shared: a town of bikes alone, with scooters chosen. */
+  | { kind: 'bikesHere' }
   /** hiddenCount is null when it is not known. */
   | { kind: 'filtersHideAll'; hiddenCount: number | null; summary: FilterSummaryPart[] }
   /** A covered area that has no scooters at the moment. */
@@ -112,6 +119,7 @@ export type NothingToShow =
 export function nothingToShow(input: NothingToShowInput): NothingToShow | null {
   if (input.count > 0 || (input.lastSeenCount ?? 0) > 0 || input.loading === 'load' || input.failure || !input.hasData) return null;
   if (input.viewportProviders.length === 0) {
+    if (input.bikesHere) return { kind: 'bikesHere' };
     return {
       kind: 'outsideCoverage',
       cities: input.viewportCenter ? nearestCoveredCities(input.viewportCenter, COVERAGE_CITY_COUNT) : [],

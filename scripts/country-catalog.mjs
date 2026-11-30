@@ -501,15 +501,18 @@ export function swissCatalogProblem(systems, swissAreas) {
 /**
  * Why a system of bikes alone (bikesOnly in src/lib/regionalScooterSystems.ts) is not where it may be,
  * or null. It reads a public feed, or Lime's rider map (a market of data/lime-app-regions.json whose zones
- * are its e-bikes', as Dresden's), outside Switzerland, whose open data gives its towns' bikes, and
- * each of its service areas is a town the catalogs have for their scooters, `cities`, by its id and
- * within its bounds: its bikes count in that town, and it adds no town, box or provider to the map's
- * or the apps' lists, which leave it out.
+ * are its e-bikes', as Dresden's), outside Switzerland, whose open data gives its towns' bikes. Each of its
+ * service areas is either a town the catalogs have for their scooters, `cities`, by its id and within its
+ * bounds, where its bikes count, or a town of bikes alone, as Paris, which no scooter system names: a bike
+ * town (REGIONAL_BIKE_CITIES), no wider than a town may be, whose middle is in no scooter town of its
+ * country, or it would most likely be one of them under another name. Neither adds a town, box or provider
+ * to the apps' lists, which leave both out.
  */
 export function bikesOnlyProblem(systems, cities) {
   const towns = new Map(cities.map(city => [city.id, city]));
   // The keys of a Lime market's refresh group (limeGridGroups in src/lib/limeGrid.ts), its grid before it is split.
   const limeKeys = new Set(['limeAppMap', 'limeAppRegion', 'limeMapGrid', 'limeMapTiles']);
+  const bikeTowns = new Map();
   for (const system of systems) {
     if (system.bikesOnly === undefined) continue;
     if (system.bikesOnly !== true) return `${system.id}: bikesOnly is true or left out`;
@@ -520,12 +523,26 @@ export function bikesOnlyProblem(systems, cities) {
     for (const area of system.areas ?? [system]) {
       const id = cityId(system.country, areaRegion(system, area), area.city);
       const town = towns.get(id);
-      if (!town) return `${system.id}: ${id} is no town of the catalogs' scooters`;
+      if (!town) {
+        const previous = bikeTowns.get(id);
+        bikeTowns.set(id, { id, country: system.country, center: previous?.center ?? area.center, bounds: previous ? {
+          south: Math.min(previous.bounds.south, area.bounds.south), west: Math.min(previous.bounds.west, area.bounds.west),
+          north: Math.max(previous.bounds.north, area.bounds.north), east: Math.max(previous.bounds.east, area.bounds.east),
+        } : area.bounds });
+        continue;
+      }
       const { south, west, north, east } = town.bounds;
       if (area.bounds.south < south || area.bounds.west < west || area.bounds.north > north || area.bounds.east > east) {
         return `${system.id}: its area in ${area.city} reaches past the town's bounds`;
       }
     }
+  }
+  for (const town of bikeTowns.values()) {
+    if (cityKm(town.bounds) > MAX_CITY_KM) return `${town.id}, a town of bikes alone, is ${Math.round(cityKm(town.bounds))} km wide`;
+    const [lat, lng] = town.center;
+    const holding = cities.find(city => city.country === town.country && lat >= city.bounds.south && lat <= city.bounds.north &&
+      lng >= city.bounds.west && lng <= city.bounds.east);
+    if (holding) return `${town.id}, a town of bikes alone, has its middle in ${holding.id}: name that town`;
   }
   return null;
 }

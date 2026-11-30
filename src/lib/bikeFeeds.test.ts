@@ -1,12 +1,17 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { isPointCovered, providersForViewport } from './catalogCoverage';
+import { searchCoveredCities } from '@/app/api/geocode/cities';
+import { BIKE_CATALOG_CITIES, CATALOG_CITIES, isPointCovered, providersForViewport } from './catalogCoverage';
+import { COVERED_CITIES } from './coveredCities';
+import { nothingToShow } from './nothingToShow';
 import {
-  REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_CITIES, REGIONAL_SCOOTER_SYSTEMS, collectsParking, isAppMapFeed, isBikesOnlyFeed, isLimeGroupFeed,
-  regionalCityId, regionalSource, serviceAreas,
+  REGIONAL_BIKE_CITIES, REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_CITIES, REGIONAL_SCOOTER_SYSTEMS, collectsParking, isAppMapFeed, isBikesOnlyFeed,
+  isLimeGroupFeed, regionalCityId, regionalSource, serviceAreas,
 } from './regionalScooterSystems';
 import { independentCollectableFeeds } from './scooterFeeds';
+import { parseScooterQuery } from './scooterQuery';
 import { buildCityOverview, demandedFeeds, feedsForQuery, LIME_GROUPS_PER_REQUEST, querySnapshot, type FeedSnapshot,
   type MobilitySnapshot } from './scooterSnapshots';
+import { ALL_VEHICLE_KINDS } from './vehicleKinds';
 import type { Vehicle } from './types';
 import { upstreamJsonCache } from './upstreamJsonCache';
 
@@ -32,15 +37,18 @@ const bikes = (values: Partial<FeedSnapshot> = {}) => feed({ id: bikeFeedId, pro
 const snapshot = (feeds: FeedSnapshot[]): MobilitySnapshot => ({ version: 1, updatedAt: now, feeds, overview: buildCityOverview(feeds, now) });
 
 describe('a feed of bikes alone', () => {
-  it('is in towns of the scooters, and adds no town, provider, parking or zones to them', () => {
+  it('is in towns of the scooters or of bikes alone, and adds no town, provider, parking or zones to the scooters\'', () => {
     expect(REGIONAL_SCOOTER_SYSTEMS.filter(system => system.bikesOnly)).toEqual([]);
     for (const system of REGIONAL_BIKE_SYSTEMS) {
       for (const area of serviceAreas(system)) {
-        expect(REGIONAL_SCOOTER_CITIES.some(city => city.id === regionalCityId(system, area))).toBe(true);
+        expect([...REGIONAL_SCOOTER_CITIES, ...REGIONAL_BIKE_CITIES].some(city => city.id === regionalCityId(system, area))).toBe(true);
       }
     }
-    // The provider switches and the down notices name Lyft in San Francisco only once it has scooters there.
+    expect(REGIONAL_BIKE_CITIES.filter(city => REGIONAL_SCOOTER_CITIES.some(other => other.id === city.id))).toEqual([]);
+    // The provider switches and the down notices name Lyft in San Francisco only once it has scooters there, or to a
+    // rider asking for bikes.
     expect(providersForViewport(sanFrancisco.bounds)).not.toContain('lyft');
+    expect(providersForViewport(sanFrancisco.bounds, new Set(['bike']))).toContain('lyft');
     expect(isPointCovered(37.7793, -122.4193)).toBe(true);
     expect(isBikesOnlyFeed({ id: bikeFeedId })).toBe(true);
     expect(isBikesOnlyFeed({ id: 'us:lime_us_san_francisco' })).toBe(false);
@@ -131,5 +139,80 @@ describe('Lime\'s e-bikes in Dresden, a region of its rider map with no scooter 
     // Its bikes count in the town, and a failing group in none of its scooters' health.
     const failing = snapshot([group(ids[0], { failed: true, stale: true, vehicles: [], observedAt: 0 }), group(ids[1])]);
     expect(failing.overview.cities.find(city => city.id === dresden.id)).toMatchObject({ bikes: { lime: 1 }, failedSources: [] });
+  });
+});
+
+describe('a town of bikes alone: Paris, with Dott\'s and Voi\'s e-bikes and no scooter', () => {
+  const paris = REGIONAL_BIKE_CITIES.find(city => city.id === 'fr:Paris')!;
+  const dott = REGIONAL_BIKE_SYSTEMS.find(system => system.id === 'dott_fr_paris')!;
+  const voi = REGIONAL_BIKE_SYSTEMS.find(system => system.id === 'voi_fr_352')!;
+  const houilles = REGIONAL_SCOOTER_CITIES.find(city => city.id === 'fr:Houilles')!;
+  const bikeAt = (provider: string, id: string, lat = 48.8566, lng = 2.3522): Vehicle => ({ ...at(provider, id, 'ebike'), lat, lng });
+  const parisFeed = (system: typeof dott, values: Partial<FeedSnapshot> = {}): FeedSnapshot => ({
+    id: `${regionalSource(system)}:${system.id}`, source: 'france', provider: system.provider,
+    coverage: serviceAreas(system).map(area => area.bounds), observedAt: now, attemptedAt: now, stale: false, failed: false, skipped: false,
+    vehicles: [bikeAt(system.provider, 'one'), bikeAt(system.provider, 'two')], ...values,
+  });
+  // Lime's scooters in Houilles, whose box Voi's Paris reaches, at the edge nearest Paris.
+  const limeHouilles = (): FeedSnapshot => ({ id: 'france:lime_fr_paris_west', source: 'france', provider: 'lime',
+    coverage: [houilles.bounds], observedAt: now, attemptedAt: now, stale: false, failed: false, skipped: false,
+    vehicles: [{ ...at('lime', 'scooter'), lat: 48.925, lng: 2.205 }, { ...at('lime', 'bike', 'ebike'), lat: 48.925, lng: 2.205 }] });
+
+  it('is a town of its own, for bikes alone, in none of the scooter lists', () => {
+    expect(paris).toMatchObject({ city: 'Paris', country: 'FR' });
+    expect([dott, voi].every(system => system.bikesOnly && serviceAreas(system).every(area => regionalCityId(system, area) === 'fr:Paris'))).toBe(true);
+    expect(REGIONAL_SCOOTER_CITIES.some(city => city.id === 'fr:Paris')).toBe(false);
+    expect(COVERED_CITIES.some(city => city.id === 'fr:Paris')).toBe(false);
+    expect(CATALOG_CITIES.some(city => city.id === 'fr:Paris')).toBe(false);
+    expect(BIKE_CATALOG_CITIES.some(city => city.id === 'fr:Paris')).toBe(true);
+  });
+
+  it('is covered, and names Dott and Voi, for a rider asking for bikes alone', () => {
+    const box = { south: '48.85', west: '2.33', north: '48.87', east: '2.37', zoom: '15' };
+    const scooters = parseScooterQuery(new URLSearchParams(box));
+    const bikes = parseScooterQuery(new URLSearchParams({ ...box, vehicles: 'bike' }));
+    expect(scooters.ok && scooters.query.outsideCoverage).toBe(true);
+    expect(bikes.ok && bikes.query.outsideCoverage).toBe(false);
+    const view = { south: 48.85, west: 2.33, north: 48.87, east: 2.37 };
+    expect(providersForViewport(view)).toEqual([]);
+    expect(providersForViewport(view, new Set(['bike']))).toEqual(expect.arrayContaining(['dott', 'voi']));
+    expect(isPointCovered(48.8566, 2.3522)).toBe(false);
+    expect(isPointCovered(48.8566, 2.3522, ALL_VEHICLE_KINDS)).toBe(true);
+    const cached = snapshot([parisFeed(dott), parisFeed(voi)]);
+    const street = { bounds: view, minBattery: 0, vehicleKinds: new Set(['bike'] as const) };
+    // Four bikes at one spot, in one cluster.
+    expect(querySnapshot(cached, street, 15, now).providers).toEqual({ dott: 2, voi: 2 });
+    expect(querySnapshot(cached, street, 15, now).meta.availableProviders).toEqual(expect.arrayContaining(['dott', 'voi']));
+  });
+
+  it('counts its bikes, and never a scooter, which counts in its own town', () => {
+    const cached = snapshot([parisFeed(dott), parisFeed(voi), limeHouilles()]);
+    const counted = cached.overview.cities.find(city => city.id === 'fr:Paris')!;
+    expect(counted).toMatchObject({ bikes: { dott: 2, voi: 2 }, batteries: {} });
+    expect(cached.overview.cities.find(city => city.id === houilles.id)).toMatchObject({ bikes: { lime: 1 } });
+    expect(Object.keys(cached.overview.cities.find(city => city.id === houilles.id)!.batteries)).toEqual(['lime']);
+    const france = { bounds: { south: 48.5, west: 1.9, north: 49.1, east: 2.8 }, minBattery: 0 };
+    const zoomedOut = (kinds?: ReadonlySet<'scooter' | 'bike'>) =>
+      querySnapshot(cached, { ...france, ...(kinds ? { vehicleKinds: kinds } : {}) }, 9, now).clusters.map(cluster => cluster.id);
+    expect(zoomedOut()).not.toContain('city:fr:Paris');
+    expect(zoomedOut(new Set(['bike']))).toContain('city:fr:Paris');
+  });
+
+  it('names a failing feed of its bikes only to a rider asking for them, zoomed out too', () => {
+    const cached = snapshot([parisFeed(dott, { failed: true, stale: true, vehicles: [], observedAt: 0 }), parisFeed(voi)]);
+    expect(cached.overview.cities.find(city => city.id === 'fr:Paris')).toMatchObject({ failedSources: [], bikeFailedSources: ['france:dott_fr_paris'] });
+    const france = { bounds: { south: 48.5, west: 1.9, north: 49.1, east: 2.8 }, minBattery: 0 };
+    expect(querySnapshot(cached, france, 9, now).meta.failedSources).toEqual([]);
+    expect(querySnapshot(cached, { ...france, vehicleKinds: new Set(['bike'] as const) }, 9, now).meta.failedSources).toEqual(['france:dott_fr_paris']);
+  });
+
+  it('offers its bikes to a rider who chose scooters, and is found by the website\'s search', () => {
+    const empty = { count: 0, loading: null, failure: null, hasData: true, viewportProviders: [], viewportCenter: [48.8566, 2.3522] as [number, number],
+      enabledProviders: new Set<string>(), unfilteredCount: 0 };
+    expect(nothingToShow({ ...empty, bikesHere: true })).toEqual({ kind: 'bikesHere' });
+    expect(nothingToShow(empty)?.kind).toBe('outsideCoverage');
+    expect(searchCoveredCities('Paris', 'fr', true)[0]).toMatchObject({ title: 'Paris', subtitle: 'France', covered: true });
+    // The apps' builds know no town of bikes alone.
+    expect(searchCoveredCities('Paris', 'fr').some(city => city.title === 'Paris')).toBe(false);
   });
 });

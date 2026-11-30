@@ -1,9 +1,11 @@
 # Bikes beyond the scooter towns: a plan
 
 Written 30 November 2026, beside the bikes beta (docs/bikes-beta.md). Built so far: public feeds of bikes alone in
-towns that already have scooters, marked `bikesOnly` in the catalogs (src/lib/regionalScooterSystems.ts). Not built:
-towns with bikes and no scooters, and bike providers the apps don't know. This page is the design for both, with
-the counts a survey of public feeds gave that day (GBFS only, at most one request a second per host, no rider app).
+towns that already have scooters, marked `bikesOnly` in the catalogs (src/lib/regionalScooterSystems.ts), and, since
+the evening of that day, towns with bikes and no scooters on the website, Paris first (Dott's and Voi's e-bikes,
+"Built: towns of bikes alone" below). Not built: the other towns of the table below, bike towns in the apps, and bike
+providers the apps don't know. This page is the design for them, with the counts a survey of public feeds gave that
+day (GBFS only, at most one request a second per host, no rider app).
 
 ## What a bikes-only feed does today
 
@@ -49,6 +51,24 @@ others, 360 cells) and its 26 regions with e-bikes and no scooter zone (Utrecht,
 Oslo, Paris and others, 1,794 cells) are in docs/lime-app-map.md, "E-bikes": they come from its rider map, so they
 would be towns of the catalogs read by the Lime session, not `bikesOnly` public feeds. Dott Bourgoin-Jallieu (177
 scooters, 42 e-bikes) is a scooter gap, not a bike town.
+
+### Built: towns of bikes alone
+
+Paris, from the evening of 30 November 2026: `dott_fr_paris` (4,632 e-bikes that evening) and `voi_fr_352` (4,418),
+`bikesOnly` in data/french-scooter-feeds.json, whose areas name a town no scooter system has. How it works:
+
+- **Catalog.** `bikesOnlyProblem` accepts an area in a town of the scooters, within its bounds, as before, or in a
+  town no scooter system names: a bike town, no wider than a town may be, whose middle is in no scooter town of its
+  country (else it is most likely one of them under another name). `REGIONAL_BIKE_CITIES` merges them. They are in
+  none of the generated lists: `COVERED_CITIES`, the start city, the landing pages and the apps' catalogs.
+- **Answers.** `BIKE_COVERAGE` (src/lib/feedCoverage.ts): a request asking for bikes there is not `outsideCoverage`.
+  `providersForViewport` and `isPointCovered` take the kinds asked for, scooters alone by default, as the apps ask.
+- **Totals.** The city totals count a bike town's bikes, and never a scooter: a scooter counts only among the scooter
+  towns, so none near Houilles, whose box Voi's Paris reaches, counts in Paris. A failing feed of bikes alone is
+  named apart (`bikeFailedSources`), at overview zoom too, only to a request for bikes.
+- **Website.** The address search sends `bikes: true`: the bike towns are found as the cities with scooter data are
+  and covered, whatever is chosen. With Scooters chosen in one, the dock says "No scooters here, but bikes" with a
+  Show bikes button (`bikesHere`). The apps don't send it, and are answered as before.
 
 ### Catalog shape
 

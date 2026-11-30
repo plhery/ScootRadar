@@ -1004,6 +1004,40 @@
       "bikesOnly": true
     },
     {
+      "id": "dott_fr_paris",
+      "provider": "dott",
+      "city": "Paris",
+      "center": [
+        48.8566,
+        2.3522
+      ],
+      "bounds": {
+        "south": 48.78,
+        "west": 2.22,
+        "north": 48.935,
+        "east": 2.49
+      },
+      "discoveryUrl": "https://gbfs.api.ridedott.com/public/v2/paris/gbfs.json",
+      "bikesOnly": true
+    },
+    {
+      "id": "voi_fr_352",
+      "provider": "voi",
+      "city": "Paris",
+      "center": [
+        48.8566,
+        2.3522
+      ],
+      "bounds": {
+        "south": 48.81,
+        "west": 2.18,
+        "north": 48.945,
+        "east": 2.47
+      },
+      "discoveryUrl": "https://api.voiapp.io/gbfs/fr/6bb6b5dc-1cda-4da7-9216-d3023a0bc54a/v2/352/gbfs.json",
+      "bikesOnly": true
+    },
+    {
       "id": "voi_fr_355",
       "provider": "voi",
       "city": "Saint-Quentin-en-Yvelines",

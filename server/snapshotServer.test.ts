@@ -77,11 +77,13 @@ describe('snapshot origin boundary', () => {
     const now = Date.now();
     const feed = { source: 'france' as const, provider: 'dott' as const, coverage: [], vehicles: [],
       observedAt: now, attemptedAt: now, stale: false, failed: false };
-    const feeds = [{ ...feed, id: 'france:dott_fr_tignes', skipped: true }, { ...feed, id: 'france:dott_fr_paris', skipped: false },
+    // Nor a feed of bikes alone, as Dott's in Paris, whose stations are its bikes'.
+    const feeds = [{ ...feed, id: 'france:dott_fr_tignes', skipped: true }, { ...feed, id: 'france:dott_fr_lyon', skipped: false },
+      { ...feed, id: 'france:dott_fr_paris', skipped: false },
       { ...feed, id: 'sweden:qick_se_orebro', source: 'sweden' as const, provider: 'qick' as const, skipped: false }];
     const { port } = await start({ version: 1, updatedAt: now, feeds, overview: buildCityOverview([], now) });
     const health = await (await fetch(`http://127.0.0.1:${port}/health`)).json() as { failedParkingFeeds: string[] };
-    expect(health.failedParkingFeeds).toEqual(['france:dott_fr_paris']);
+    expect(health.failedParkingFeeds).toEqual(['france:dott_fr_lyon']);
   });
 
   it('lists a feed not collected yet, as one a deploy adds, as warming up rather than failed', async () => {

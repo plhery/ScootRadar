@@ -1,6 +1,6 @@
 import { SWISS_SCOOTER_AREAS, coverageIntersects } from '@/lib/feedCoverage';
 import {
-  REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_CITIES, REGIONAL_SCOOTER_SYSTEMS, COUNTRY_SOURCES, collectsParking, isAppMapFeed, isBikesOnlyFeed,
+  REGIONAL_BIKE_CITIES, REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_CITIES, REGIONAL_SCOOTER_SYSTEMS, COUNTRY_SOURCES, collectsParking, isAppMapFeed, isBikesOnlyFeed,
   isLimeGroupFeed, isRydeGroupFeed, isRegionalSource, regionalCityId, serviceAreas,
 } from '@/lib/regionalScooterSystems';
 import { boundsCenter, boundsContainPoint, crossesDateLine, haversineM } from '@/lib/geo';
@@ -133,6 +133,9 @@ interface CityTotals {
   bikes?: Record<string, number>;
   sources: ScooterFetchMetadata['sources'];
   failedSources: string[];
+  // The feeds of bikes alone here that failed (bikesOnly), named only to a request for bikes: they are not the
+  // scooters', whose health the two above are.
+  bikeFailedSources?: string[];
 }
 
 export interface MobilitySnapshot {
@@ -297,7 +300,9 @@ function healthFor(feeds: FeedSnapshot[], now: number, usable: (feed: FeedSnapsh
   return meta;
 }
 
-const regionalCities = REGIONAL_SCOOTER_CITIES;
+// The towns of bikes alone too, as Paris (REGIONAL_BIKE_CITIES), which count bikes and never a scooter.
+const regionalCities = [...REGIONAL_SCOOTER_CITIES, ...REGIONAL_BIKE_CITIES];
+const BIKE_TOWN_IDS = new Set(REGIONAL_BIKE_CITIES.map(city => city.id));
 
 /**
  * `counts` decides which feeds the city totals count. By default those whose
@@ -317,7 +322,7 @@ export function overviewNeedsRefresh(snapshot: Pick<MobilitySnapshot, 'overview'
   if (built.size !== feeds.length || feeds.some(feed => !built.has(feed.id))) return true;
   if (now - snapshot.overview.generatedAt < OVERVIEW_RECOVERY_MS) return false;
   const recovered = new Set(feeds.filter(feed => !feed.failed && counts(feed)).map(feed => feed.id));
-  return snapshot.overview.cities.some(city => city.failedSources.some(id => recovered.has(id)));
+  return snapshot.overview.cities.some(city => [...city.failedSources, ...city.bikeFailedSources ?? []].some(id => recovered.has(id)));
 }
 
 interface OverviewTown {
@@ -390,10 +395,11 @@ function townsHolding<T extends OverviewTown>(towns: readonly T[], lat: number, 
 // Switzerland's open data and its catalog's app maps, which count in the same towns, its areas.
 const isSwissSource = (source: string) => !isRegionalSource(source) || source === COUNTRY_SOURCES.CH;
 
-// Each catalog source's towns, the same list each time, so its grid is built once.
+// Each catalog source's towns, the same list each time, so its grid is built once: for its bikes, with the towns
+// of bikes alone; for its scooters, without, so that none counts in Paris for being nearer its middle.
 const TOWNS_OF_SOURCE = new Map<string, typeof regionalCities>();
-const townsOfSource = (source: string) => TOWNS_OF_SOURCE.get(source) ?? TOWNS_OF_SOURCE.set(source,
-  regionalCities.filter(city => COUNTRY_SOURCES[city.country] === source)).get(source)!;
+const townsOfSource = (source: string, bikes: boolean) => TOWNS_OF_SOURCE.get(`${source}|${bikes}`) ?? TOWNS_OF_SOURCE.set(`${source}|${bikes}`,
+  regionalCities.filter(city => COUNTRY_SOURCES[city.country] === source && (bikes || !BIKE_TOWN_IDS.has(city.id)))).get(`${source}|${bikes}`)!;
 
 /**
  * The town a scooter counts under: the town whose outline holds it, where the
@@ -442,19 +448,25 @@ export function* cityOverviewSteps(feeds: FeedSnapshot[], now: number, countsUnp
   for (const city of [...regionalCities, ...SWISS_SCOOTER_AREAS]) {
     const country = regionalCities.find(candidate => candidate.id === city.id)?.country;
     const countrySource = country ? COUNTRY_SOURCES[country] : null;
-    // A bike feed's bikes count in the town, but its failures are not its scooters' (bikesOnly).
-    const relevant = feeds.filter(feed => (countrySource ? feed.source === countrySource : isSwissSource(feed.source)) &&
-      coverageIntersects(feed.coverage, city.bounds) && !isBikesOnlyFeed(feed));
-    const health = healthFor(relevant, now, counts);
+    // A bike feed's bikes count in the town, but its failures are not its scooters' (bikesOnly): they are named
+    // apart, to a request for bikes.
+    const near = feeds.filter(feed => (countrySource ? feed.source === countrySource : isSwissSource(feed.source)) &&
+      coverageIntersects(feed.coverage, city.bounds));
+    const health = healthFor(near.filter(feed => !isBikesOnlyFeed(feed)), now, counts);
+    const bikeFeeds = near.filter(isBikesOnlyFeed);
+    const bikeFailedSources = bikeFeeds.length ? healthFor(bikeFeeds, now, counts).failedSources : [];
     totals.set(city.id, { id: city.id, city: city.city, lat: city.center[0], lng: city.center[1],
-      batteries: {}, reaches: {}, joint: {}, batteryOnly: [], bikes: {}, sources: health.sources, failedSources: health.failedSources });
+      batteries: {}, reaches: {}, joint: {}, batteryOnly: [], bikes: {}, sources: health.sources, failedSources: health.failedSources,
+      ...(bikeFailedSources.length ? { bikeFailedSources } : {}) });
     yield;
   }
   const seen = new Set<string>();
   let keepUntil = Infinity;
   for (const feed of feeds) {
     if (feed.skipped || !counts(feed)) continue;
-    const cities = isSwissSource(feed.source) ? SWISS_SCOOTER_AREAS : townsOfSource(feed.source);
+    const swiss = isSwissSource(feed.source);
+    const cities = swiss ? SWISS_SCOOTER_AREAS : townsOfSource(feed.source, true);
+    const scooterCities = swiss ? SWISS_SCOOTER_AREAS : townsOfSource(feed.source, false);
     if (!cities.length) continue;
     const cap = feed.vehicles.length ? retention?.(feed.id) : undefined;
     if (cap !== undefined) keepUntil = Math.min(keepUntil, feed.observedAt + cap);
@@ -464,8 +476,10 @@ export function* cityOverviewSteps(feeds: FeedSnapshot[], now: number, countsUnp
       if (seen.has(key)) continue;
       seen.add(key);
       // Assign each scooter once, including where neighbouring service areas overlap.
-      const total = totals.get(townOf(vehicle, cities, own).id)!;
-      if (isBike(vehicle)) {
+      const bike = isBike(vehicle);
+      if (!bike && !scooterCities.length) continue;
+      const total = totals.get(townOf(vehicle, bike ? cities : scooterCities, own).id)!;
+      if (bike) {
         total.bikes![vehicle.provider] = (total.bikes![vehicle.provider] ?? 0) + 1;
         continue;
       }
@@ -549,7 +563,9 @@ export function joinCityOverviews(a: MobilitySnapshot['overview'], b: MobilitySn
       for (const source of Object.keys(sources) as Array<keyof typeof sources>) {
         sources[source] = joinStatus(sources[source], other.sources[source] ?? 'skipped');
       }
-      return { ...city, batteries, reaches, joint, batteryOnly, bikes, sources, failedSources: [...city.failedSources, ...other.failedSources] };
+      const bikeFailedSources = [...city.bikeFailedSources ?? [], ...other.bikeFailedSources ?? []];
+      return { ...city, batteries, reaches, joint, batteryOnly, bikes, sources, failedSources: [...city.failedSources, ...other.failedSources],
+        ...(bikeFailedSources.length ? { bikeFailedSources } : {}) };
     }),
     ...(keepUntil < Infinity ? { keepUntil } : {}) };
 }
@@ -613,7 +629,7 @@ function overviewResponse(snapshot: MobilitySnapshot, query: FeedQuery, zoom: nu
     for (const source of Object.keys(meta.sources) as Array<keyof typeof meta.sources>) {
       meta.sources[source] = joinStatus(meta.sources[source], city.sources[source] ?? 'skipped');
     }
-    meta.failedSources.push(...city.failedSources);
+    meta.failedSources.push(...city.failedSources, ...bikes ? city.bikeFailedSources ?? [] : []);
   }
   meta.failedSources = [...new Set(meta.failedSources)];
   meta.partial = meta.failedSources.length > 0;
@@ -632,7 +648,7 @@ function overviewResponse(snapshot: MobilitySnapshot, query: FeedQuery, zoom: nu
       expiresAt: new Date(snapshot.overview.generatedAt + OVERVIEW_MAX_AGE_MS).toISOString(),
       truncated: false, totalVehicles: Object.values(providers).reduce((a, b) => a + b, 0),
       mode: 'clusters', zoom, overview: true, refreshAfterSeconds: 3600,
-      availableProviders: providersForViewport(query.bounds), ...seasonOverIn(snapshot, query.bounds) },
+      availableProviders: providersForViewport(query.bounds, query.vehicleKinds), ...seasonOverIn(snapshot, query.bounds) },
   };
 }
 
@@ -986,7 +1002,7 @@ export function querySnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom
     ...(refreshing ? { refreshing: true, followUpMs: coming.some(feed => options.comingSoon?.has(feed.id))
       ? 0 : REFRESHING_RETRY_SECONDS * 1000 } : {}),
     ...(lastSeenTimes.length ? { lastSeenAt: new Date(Math.min(...lastSeenTimes)).toISOString() } : {}),
-    availableProviders: providersForViewport(query.bounds),
+    availableProviders: providersForViewport(query.bounds, query.vehicleKinds),
     ...seasonOverIn(snapshot, query.bounds),
   }, previous, Object.fromEntries([...lastSeenProviders].map(([provider, { seenAt, updating }]) =>
     [provider, { seenAt: new Date(seenAt).toISOString(), updating }])));

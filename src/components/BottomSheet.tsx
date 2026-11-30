@@ -49,6 +49,8 @@ interface BottomSheetProps {
   /** Fetches at once; "Try again" exists only where a failure is shown. */
   onRetry: () => void;
   onCitySelect: (city: NearbyCoveredCity) => void;
+  /** Shows bikes, from the card of a town of bikes alone with scooters chosen (dock.kind 'bikesHere'). */
+  onShowBikes?: () => void;
   /** Opens the card of the nearest scooter, from the first line of the dock. */
   onSelectNearest: () => void;
   onLocate: () => void;
@@ -334,7 +336,7 @@ function HintLine({ children }: { children: ReactNode }) {
 
 /** The head of a card that replaces the count and the chips: a tinted symbol, a title, a sentence. */
 function StateHead({ icon, tone, title, body, alert = false }: {
-  icon: 'clock' | 'map' | 'filters';
+  icon: 'clock' | 'map' | 'filters' | 'bike';
   tone: 'warning' | 'info';
   title: string;
   body: string;
@@ -368,6 +370,7 @@ export default function BottomSheet({
   onEditFilters,
   onRetry,
   onCitySelect,
+  onShowBikes,
   onSelectNearest,
   onLocate,
   locating = false,
@@ -473,6 +476,20 @@ export default function BottomSheet({
               ))}
             </div>
           </>
+        )}
+      </div>
+    );
+  } else if (dock.kind === 'bikesHere') {
+    content = (
+      <div className="dock-card">
+        <StateHead icon="bike" tone="info" title={text(dock.title)} body={text(dock.body)} />
+        {onShowBikes && (
+          <div className="card-actions">
+            <button type="button" className="card-action-primary" onClick={tap(onShowBikes)}>
+              <Icon name="bike" size={18} />
+              {text(dock.action)}
+            </button>
+          </div>
         )}
       </div>
     );

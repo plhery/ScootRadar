@@ -3,6 +3,7 @@ import { BodyTooLargeError, readJsonBody } from '@/lib/readJsonBody';
 import { NextRequest, NextResponse } from 'next/server';
 import { rateLimitAllows } from '@/lib/rateLimit';
 import { isPointCovered } from '@/lib/catalogCoverage';
+import { ALL_VEHICLE_KINDS } from '@/lib/vehicleKinds';
 import { haversineM } from '@/lib/geo';
 import { COUNTRY_ANCHORS, COUNTRY_CONTINENTS, COUNTRY_REGIONS, type Continent, type CountryCode } from '@/generated/countries';
 import { serverTiming } from '@/lib/scooterResponse';
@@ -156,12 +157,14 @@ interface Search {
   address: string | null;
   /** The requests sent to Geoapify for it, which the cache counts (countGeoapifyRequests). */
   geoapifyRequests: number;
+  /** Asked by the website, which shows the towns of bikes alone: a place in one has data (GeocodeInput). */
+  bikes: boolean;
 }
 
 /** What places are ranked from: where they come first, and the country that does without a centre. */
 type From = Pick<Search, 'near' | 'home'>;
 /** What places are ranked by: what was typed, and where they come first. */
-type Ranking = Pick<Search, 'typed' | 'qualified'> & From;
+type Ranking = Pick<Search, 'typed' | 'qualified'> & From & Partial<Pick<Search, 'bikes'>>;
 
 interface GeocodeInput {
   query: string;
@@ -170,6 +173,12 @@ interface GeocodeInput {
   near: [number, number] | null;
   /** The country of the device's time zone, sent without a centre: its places come first. */
   country: string | null;
+  /**
+   * Sent by the website alone, which has bikes in beta: the towns of bikes alone, as Paris, are found as the
+   * cities with scooter data are, and a place in one is covered. The apps' builds know none of them, and are
+   * answered as before (docs/bikes-catalog-plan.md).
+   */
+  bikes?: boolean;
 }
 
 interface GeocodePlace {
@@ -507,7 +516,7 @@ function photonCandidates(features: PhotonFeature[], ranking: Ranking): Candidat
       display_name: subtitle ? `${title}, ${subtitle}` : title,
       title,
       subtitle,
-      covered: isPointCovered(lat, lng),
+      covered: isPointCovered(lat, lng, ranking.bikes ? ALL_VEHICLE_KINDS : undefined),
     };
     const nearMiss = properties.nearMiss === true;
     // Not a town Geoapify found for a near miss of its name: "Rheinwald" for "Rheinfall".
@@ -848,7 +857,7 @@ async function geocode(input: GeocodeInput) {
   const language = GEOCODE_LANGUAGES.find(code => code === requestedLanguage) ?? 'en';
   const deadline = Date.now() + GEOCODE_TIMEOUT_MS;
   // The cities with scooter data the text names, found without a service.
-  const listed = namedCities(typedText, language);
+  const listed = namedCities(typedText, language, input.bikes === true);
   // An address typed with its city is looked for in the city, wherever the map is.
   const inCity = listed.length ? null : cityOfAddress(typedText);
   const search: Search = {
@@ -860,6 +869,7 @@ async function geocode(input: GeocodeInput) {
     home: input.country ?? DEFAULT_HOME,
     address: inCity?.address ?? null,
     geoapifyRequests: 0,
+    bikes: input.bikes === true,
   };
 
   const settings = await workerSettings();
@@ -968,11 +978,12 @@ export async function POST(request: NextRequest) {
     return errorResponse('Address search request must be a JSON object.', 400);
   }
 
-  const { q, lang, near, country } = body as { q?: unknown; lang?: unknown; near?: unknown; country?: unknown };
+  const { q, lang, near, country, bikes } = body as { q?: unknown; lang?: unknown; near?: unknown; country?: unknown; bikes?: unknown };
   return geocode({
     query: typeof q === 'string' ? q : '',
     requestedLanguage: typeof lang === 'string' ? lang : 'en',
     near: nearPoint(near),
     country: countryCode(country),
+    bikes: bikes === true,
   });
 }

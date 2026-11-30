@@ -3,6 +3,7 @@
 import { useEffect, useSyncExternalStore } from 'react';
 import type { ActiveSeasonalPause } from '@/lib/seasonalPauses';
 import type { MapBounds } from '@/lib/types';
+import type { VehicleKind } from '@/lib/vehicleKinds';
 
 // Where the operators run and when a town's season is closed, read from the catalogs of every country
 // (catalogCoverage.ts, seasonalPauses.ts): 535 KB of the map page's code, 115 KB compressed. The first scooters
@@ -13,8 +14,9 @@ import type { MapBounds } from '@/lib/types';
 // remembered place has no "No data" tag. They are loaded once, and asked for again at the next answer if they failed.
 
 export interface CatalogCoverage {
-  providersForViewport: (bounds: MapBounds) => string[];
-  isPointCovered: (lat: number, lng: number) => boolean;
+  /** With bikes in `kinds`, the providers of the feeds of bikes alone too (catalogCoverage.ts). */
+  providersForViewport: (bounds: MapBounds, kinds?: ReadonlySet<VehicleKind>) => string[];
+  isPointCovered: (lat: number, lng: number, kinds?: ReadonlySet<VehicleKind>) => boolean;
   seasonalPause: (point: [number, number] | null, now: number, seasonOver: ReadonlySet<string>) => ActiveSeasonalPause | null;
 }
 

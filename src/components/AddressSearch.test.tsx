@@ -150,7 +150,7 @@ describe('typing', () => {
     await act(async () => vi.advanceTimersByTimeAsync(350));
     expect(fetcher).toHaveBeenCalledExactlyOnceWith('/api/geocode', expect.objectContaining({
       method: 'POST',
-      body: JSON.stringify({ q: 'Pa', lang: 'en' }),
+      body: JSON.stringify({ q: 'Pa', lang: 'en', bikes: true }),
       cache: 'no-store',
     }));
   });
@@ -163,7 +163,7 @@ describe('typing', () => {
     await type(input, 'Rue de Rivoli 10');
 
     expect(fetcher).toHaveBeenCalledExactlyOnceWith('/api/geocode', expect.objectContaining({
-      body: JSON.stringify({ q: 'Rue de Rivoli 10', lang: 'en', near: [48.86, 2.35] }),
+      body: JSON.stringify({ q: 'Rue de Rivoli 10', lang: 'en', near: [48.86, 2.35], bikes: true }),
     }));
   });
 
@@ -176,7 +176,7 @@ describe('typing', () => {
     await type(input, 'Congress Ave');
 
     expect(fetcher).toHaveBeenLastCalledWith('/api/geocode', expect.objectContaining({
-      body: JSON.stringify({ q: 'Congress Ave', lang: 'en', country: 'US' }),
+      body: JSON.stringify({ q: 'Congress Ave', lang: 'en', country: 'US', bikes: true }),
     }));
   });
 
@@ -189,7 +189,7 @@ describe('typing', () => {
     await type(input, 'Congress Ave');
 
     expect(fetcher).toHaveBeenLastCalledWith('/api/geocode', expect.objectContaining({
-      body: JSON.stringify({ q: 'Congress Ave', lang: 'en', near: [30.27, -97.74] }),
+      body: JSON.stringify({ q: 'Congress Ave', lang: 'en', near: [30.27, -97.74], bikes: true }),
     }));
   });
 
@@ -205,7 +205,7 @@ describe('typing', () => {
 
     await type(input, 'Genf');
     expect(fetcher).toHaveBeenCalledExactlyOnceWith('/api/geocode', expect.objectContaining({
-      body: JSON.stringify({ q: 'Genf', lang: 'de' }),
+      body: JSON.stringify({ q: 'Genf', lang: 'de', bikes: true }),
     }));
 
     await type(input, '');
@@ -345,7 +345,7 @@ describe('when there is nothing to list', () => {
     // No pause before the second attempt, and the keyboard stays with the field.
     expect(fetcher).toHaveBeenCalledTimes(2);
     expect(fetcher).toHaveBeenLastCalledWith('/api/geocode', expect.objectContaining({
-      body: JSON.stringify({ q: 'Paradeplatz', lang: 'en' }),
+      body: JSON.stringify({ q: 'Paradeplatz', lang: 'en', bikes: true }),
     }));
     expect(input).toHaveFocus();
     expect(screen.getAllByRole('option')).toHaveLength(3);
@@ -379,7 +379,7 @@ describe('when there is nothing to list', () => {
     await act(async () => vi.advanceTimersByTimeAsync(1));
     expect(fetcher).toHaveBeenCalledTimes(3);
     expect(fetcher).toHaveBeenLastCalledWith('/api/geocode', expect.objectContaining({
-      body: JSON.stringify({ q: 'Paradeplatz 2', lang: 'en' }),
+      body: JSON.stringify({ q: 'Paradeplatz 2', lang: 'en', bikes: true }),
     }));
     expect(screen.getAllByRole('option').map(option => option.getAttribute('aria-label'))).toEqual(['Paradeplatz 2, 8001 Zürich']);
     expect(screen.getByRole('status')).toBeEmptyDOMElement();
@@ -429,7 +429,7 @@ describe('when there is nothing to list', () => {
     await type(input, 'Parade 서울');
     expect(fetcher).toHaveBeenCalledTimes(2);
     expect(fetcher).toHaveBeenLastCalledWith('/api/geocode', expect.objectContaining({
-      body: JSON.stringify({ q: 'Parade 서울', lang: 'en' }),
+      body: JSON.stringify({ q: 'Parade 서울', lang: 'en', bikes: true }),
     }));
     // The Enter that commits it chooses no place, nor Safari's, which comes after the end with key code 229.
     expect(fireEvent.keyDown(input, { key: 'Enter', isComposing: true })).toBe(true);

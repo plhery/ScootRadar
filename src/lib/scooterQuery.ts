@@ -1,5 +1,5 @@
 import type { FeedQuery } from '@/lib/scooterFeeds';
-import { coverageIntersects, MOBILITY_COVERAGE, SUPPORTED_MOBILITY_BOUNDS } from '@/lib/feedCoverage';
+import { BIKE_COVERAGE, coverageIntersects, MOBILITY_COVERAGE, SUPPORTED_MOBILITY_BOUNDS } from '@/lib/feedCoverage';
 import { boundsIntersection, lngSpan } from '@/lib/geo';
 import { PROVIDERS } from '@/lib/types';
 import { parseVehicleKinds } from '@/lib/vehicleKinds';
@@ -92,7 +92,9 @@ export function parseScooterQuery(params: URLSearchParams): ScooterQueryResult {
       minRange,
       providers,
       ...(vehicleKinds.has('bike') ? { vehicleKinds } : {}),
-      outsideCoverage: !coverageIntersects(MOBILITY_COVERAGE, requestedBounds),
+      // A town of bikes alone (BIKE_COVERAGE) is covered for a request that asks for them.
+      outsideCoverage: !coverageIntersects(MOBILITY_COVERAGE, requestedBounds) &&
+        !(vehicleKinds.has('bike') && coverageIntersects(BIKE_COVERAGE, requestedBounds)),
     },
     zoom,
   };

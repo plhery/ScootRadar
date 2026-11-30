@@ -156,6 +156,8 @@ export type DockModel =
   | { kind: 'outOfDate'; title: UiText; body: UiText[]; action: UiText; busy: boolean }
   /** No provider operates in the viewport. A card with the closest cities, no count and no chips. */
   | { kind: 'outsideCoverage'; title: UiText; body: UiText; label: UiText; cities: DockCoverageCity[] }
+  /** Scooters chosen in a town of bikes alone, as Paris. A card with one button, which shows the bikes. */
+  | { kind: 'bikesHere'; title: UiText; body: UiText; action: UiText }
   /** A card with "Show all" (resets the filters) and "Edit filters". */
   | {
       kind: 'filtersHideAll';
@@ -245,6 +247,8 @@ export interface DockInput {
   minRange?: number;
   /** From unfilteredCountInView(). */
   unfilteredCount: number | null;
+  /** Scooters chosen in a town of bikes alone, as Paris (nothingToShow.ts): the card offers its bikes. */
+  bikesHere?: boolean;
   /**
    * What the map shows (bikes in beta), whose words the dock speaks: "12 bikes on this map", "No vehicles here";
    * scooters when absent. It filters nothing itself: an empty view of bikes is empty, not hidden by a filter.
@@ -414,6 +418,8 @@ function inVehicleWords(model: DockModel, mode: VehicleMode): DockModel {
       return { ...model, title: word(model.title), body: model.body.map(word), action: word(model.action) };
     case 'outsideCoverage':
       return { ...model, title: word(model.title), body: word(model.body), label: word(model.label) };
+    case 'bikesHere':
+      return model;
     case 'filtersHideAll':
       return { ...model, title: word(model.title), showAll: word(model.showAll), edit: word(model.edit) };
     case 'summary':
@@ -468,6 +474,9 @@ function scooterDockModel(input: DockInput): DockModel {
       label: { key: 'coverage.closest' },
       cities: nothing.cities.map(city => ({ city })),
     };
+  }
+  if (nothing?.kind === 'bikesHere') {
+    return { kind: 'bikesHere', title: { key: 'bikesHere.title' }, body: { key: 'bikesHere.body' }, action: { key: 'bikesHere.action' } };
   }
   if (nothing?.kind === 'filtersHideAll') {
     const { hiddenCount } = nothing;

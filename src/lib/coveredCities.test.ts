@@ -135,6 +135,8 @@ describe('the count of covered cities and countries', () => {
       .map(({ code, catalog }) => [catalog, code]));
     for (const file of readdirSync('data').filter(name => name.endsWith('-scooter-feeds.json'))) {
       for (const system of JSON.parse(readFileSync(`data/${file}`, 'utf8')).systems) {
+        // A feed of bikes alone adds no town of the scooters: its towns are theirs, or of bikes alone, as Paris.
+        if (system.bikesOnly) continue;
         const country: string = listed.get(`data/${file}`) ?? `unlisted ${file}`;
         countries.add(country);
         // A Lime market's other towns count too, as Garden City in Boise's.
