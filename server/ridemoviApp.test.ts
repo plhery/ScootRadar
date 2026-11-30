@@ -10,7 +10,7 @@ import { showsPositions, type FeedSnapshot, type PositionReads } from '../src/li
 import type { Vehicle } from '../src/lib/types';
 import { sweepScope } from './birdApp';
 import { feedState } from './feedStateLog';
-import { collectRidemoviArea, parseRidemoviReply, RIDEMOVI_FORBIDDEN_RETRY_MS, RIDEMOVI_PAGE, RIDEMOVI_RADIUS_M, RIDEMOVI_SHORT, RidemoviClient,
+import { collectRidemoviArea, parseRidemoviReply, RIDEMOVI_FORBIDDEN_RETRY_MS, RIDEMOVI_PAGE, RIDEMOVI_RADIUS_M, RIDEMOVI_SHORT, RidemoviClient, ridemoviUnknownTypes,
   RidemoviSweepCheckpoints, withRidemoviAppCollectors, type RidemoviScooter } from './ridemoviApp';
 import { CHECKPOINT_MAX_AGE_MS } from './sweepCheckpoints';
 import { withinCollection } from './sweeps';
@@ -83,10 +83,29 @@ describe('RideMovi response coverage', () => {
   });
 
   it.each([
-    { cityId: 0 }, { cityId: '86' }, { bikeType: 'E2' }, { bikeType: 26 }, { bikeType: 'new-unreviewed-type' }, { id: -1 },
+    { cityId: 0 }, { cityId: '86' }, { bikeType: undefined }, { bikeType: '' }, { bikeType: null }, { bikeType: 2.5 }, { id: -1 },
     { lat: NaN }, { lon: 181 }, { distance: 3 },
-  ])('rejects a missing city, unknown type or inconsistent position: %j', change => {
+  ])('rejects a missing city, missing type or inconsistent position: %j', change => {
     expect(() => parseRidemoviReply(reply([{ ...bike(), ...change }]), lat, lng)).toThrow();
+  });
+
+  it('leaves out and counts a vehicle of a type it does not know, which still counts towards what its reply vouches for', () => {
+    ridemoviUnknownTypes.clear();
+    const page: Record<string, unknown>[] = Array.from({ length: RIDEMOVI_PAGE }, (_, i) => bike(i + 1, (i + 1) / 10_000));
+    page[RIDEMOVI_PAGE - 1] = { ...page[RIDEMOVI_PAGE - 1], bikeType: 'E2' };
+    page[3] = { ...page[3], bikeType: 26 };
+    const result = parseRidemoviReply(reply(page), lat, lng);
+    expect(result.scooters.map(scooter => scooter.id)).not.toContain(String(RIDEMOVI_PAGE));
+    expect(result.scooters).toHaveLength(RIDEMOVI_PAGE - 2);
+    // The last listed is the unknown one: the reply still vouches up to it.
+    expect(result.completeM).toBeCloseTo(haversineM(lat, lng, lat + RIDEMOVI_PAGE / 10_000, lng) * 0.99 - 5);
+    expect(Object.fromEntries(ridemoviUnknownTypes)).toEqual({ E2: 1, 26: 1 });
+    // A type no metric label should carry is counted as other, and so is each past the first 20.
+    parseRidemoviReply(reply([{ ...bike(), bikeType: 'new type, "quoted"' }]), lat, lng);
+    for (let i = 0; i < 25; i++) parseRidemoviReply(reply([{ ...bike(), bikeType: `T${i}` }]), lat, lng);
+    expect(ridemoviUnknownTypes.size).toBe(20);
+    expect(ridemoviUnknownTypes.get('other')).toBe(1 + 8);
+    ridemoviUnknownTypes.clear();
   });
 
   it('keeps the scooters of a neighbouring town, which count towards coverage like the others', () => {

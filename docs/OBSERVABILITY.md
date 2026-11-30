@@ -238,6 +238,12 @@ those not from sharedmobility.ch (see [Empty feeds](#empty-feeds)):
   carried: `own` a page of `https://scootradar.com`, `other` any other, `none` none.
   Every request is counted, held or not; since 29 November 2026 a browser's without a
   pass and without `own` is held (see [Scraping](#scraping)). Since 19 November 2026.
+- `scootradar_ridemovi_unknown_vehicles_total{type}`: RideMovi vehicles of a type the
+  cache does not know, left off the map, by type (a type of more than 16 letters or
+  digits, or past the first 20, counts as `other`). Sentry gets "RideMovi lists a
+  vehicle of an unknown type" at most once an hour for each; look the type up and add
+  it ([RideMovi](ridemovi-app-map.md)). Until 30 November 2026 such a vehicle failed
+  its town's whole sweep. Since 30 November 2026.
 - `scootradar_pricing_plan_refreshes_total{outcome="listed|unlisted"}`: a feed's
   pricing plans fetched again because a scooter named a plan they did not list, as
   Lime's do when its rate changes; `unlisted` if one is still missing afterwards or the

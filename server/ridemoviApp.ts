@@ -7,7 +7,7 @@ import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterF
 import type { Vehicle } from '../src/lib/types';
 import type { BikeType } from '../src/lib/vehicleKinds';
 import type { BirdSweepScope } from './birdApp';
-import { reportLoginNeeded, type LoginCause } from './errorReporting';
+import { reportError, reportLoginNeeded, type LoginCause } from './errorReporting';
 import { heldSquare, sweepNearestArea, type NearestMap, type NearestSweep, type Ring, type SweepLimits } from './nearestSweep';
 import { SweepCheckpoints } from './sweepCheckpoints';
 import { currentCollection, Pacer, SweepProgress } from './sweeps';
@@ -19,9 +19,23 @@ const PATH = '/bike/nearby?ridingStatus=0&vehicleType=escooter%2Cebike%2Cbike&ar
 /**
  * RideMovi's `bikeType`s, each a scooter (none) or a bike (docs/bikes-beta.md): Ninebot's SN1 and Okai's SO1 scooters,
  * the E1 e-bike and the pedal bike `25`, whose battery figure is its lock's and whose range is 0. A type not listed
- * fails the sweep, as an unknown scooter did before bikes.
+ * is left off the map and counted (ridemoviUnknownTypes); until 30 November 2026 it failed the town's whole sweep.
  */
 const VEHICLE_TYPES = new Map<string, BikeType | undefined>([['SN1', undefined], ['SO1', undefined], ['E1', 'ebike'], ['25', 'bike']]);
+/**
+ * The vehicles of a type not in VEHICLE_TYPES that replies listed, by type, since the cache started
+ * (scootradar_ridemovi_unknown_vehicles_total). Each still counts towards what its reply vouches for:
+ * RideMovi listed it among the nearest. A type of more than 16 letters, digits, `_` or `-`, or past the
+ * first 20, is counted as `other`, so a changed reply cannot grow the metric without end.
+ */
+export const ridemoviUnknownTypes = new Map<string, number>();
+const MAX_UNKNOWN_TYPES = 20;
+function countUnknownType(type: string) {
+  const label = /^[\w-]{1,16}$/.test(type) && (ridemoviUnknownTypes.has(type) || ridemoviUnknownTypes.size < MAX_UNKNOWN_TYPES) ? type : 'other';
+  ridemoviUnknownTypes.set(label, (ridemoviUnknownTypes.get(label) ?? 0) + 1);
+  // One event an hour for each type: what it is should be looked at, and added once known (docs/ridemovi-app-map.md).
+  reportError(`ridemovi_unknown_type:${label}`, new Error(`RideMovi lists a vehicle of an unknown type, left off the map: ${label}`));
+}
 export const RIDEMOVI_PAGE = 30;
 export const RIDEMOVI_RADIUS_M = 2_000;
 const RETRY_MS = 60_000;
@@ -84,7 +98,8 @@ export function parseRidemoviReply(payload: unknown, lat: number, lng: number) {
     const bike = object(entry);
     if (!bike || !Number.isSafeInteger(bike.id) || (bike.id as number) <= 0 ||
       !finite(bike.lat) || !finite(bike.lon) || Math.abs(bike.lat) > 85 || Math.abs(bike.lon) > 180 ||
-      !finite(bike.distance) || bike.distance < 0 || !VEHICLE_TYPES.has(String(bike.bikeType)) ||
+      !finite(bike.distance) || bike.distance < 0 ||
+      !(typeof bike.bikeType === 'string' && bike.bikeType || Number.isSafeInteger(bike.bikeType)) ||
       !Number.isSafeInteger(bike.cityId) || (bike.cityId as number) <= 0) {
       throw new Error('Invalid RideMovi vehicle');
     }
@@ -94,6 +109,7 @@ export function parseRidemoviReply(payload: unknown, lat: number, lng: number) {
     if (Math.abs(measured - bike.distance) > 2 + bike.distance * 0.006) throw new Error('RideMovi distances disagree with its positions');
     if (bike.distance + 0.5 < farthest) throw new Error('RideMovi map is not nearest first');
     farthest = Math.max(farthest, bike.distance);
+    if (!VEHICLE_TYPES.has(String(bike.bikeType))) { countUnknownType(String(bike.bikeType)); continue; }
     // A pedal bike's charge is its lock's, and its range 0: it has neither. An e-bike's are its own, as a scooter's.
     const type = VEHICLE_TYPES.get(String(bike.bikeType)), pedal = type === 'bike';
     const battery = object(bike.bikePowerBatteryStatus)?.soc, range = bike.estimatedTravelDistanceInKM;

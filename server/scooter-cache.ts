@@ -54,7 +54,7 @@ import { boltMapRequests, withBoltAppCollectors } from './boltApp';
 import { alpacaMapRequests, withAlpacaAppCollectors } from './alpacaApp';
 import { dartMapRequests, withDartAppCollectors } from './dartApp';
 import { skyssMapRequests, withSkyssAppCollectors } from './skyssApp';
-import { ridemoviMapRequests, withRidemoviAppCollectors } from './ridemoviApp';
+import { ridemoviMapRequests, ridemoviUnknownTypes, withRidemoviAppCollectors } from './ridemoviApp';
 import { readsSwissAppMap, standingDown, withLimeStandby, withSwissAppMaps } from './swissAppMaps';
 
 const rydeConfig=loadRydeRuntimeConfig();
@@ -223,7 +223,7 @@ const metrics = createSnapshotMetrics(process.env.SOURCE_COMMIT, { cadence, visi
       boltMapRequests.metadata + birdMapRequests.metadata + jetRiderMapRequests.metadata,
   }),
   planRefreshes: () => planRefreshCounts,
-  limeAccountRequests, limeAddressHeld,
+  limeAccountRequests, limeAddressHeld, ridemoviUnknownTypes: () => ridemoviUnknownTypes,
   upstreamCache: () => ({ entries: upstreamJsonCache.size, capacity: upstreamJsonCache.capacity,
     evictions: upstreamJsonCache.evictions }) });
 const server = createSnapshotServer({ rydeBridge, rydeViews, snapshot: () => snapshot,

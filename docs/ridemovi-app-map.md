@@ -134,7 +134,12 @@ the audits, not future fleet availability.
 Only the verified types are accepted: the scooters `SN1` (Ninebot) and `SO1`
 (Okai), the e-bike `E1` and the pedal bike `25` ([Bikes](#bikes)). On 22
 November 2026, asked for scooters alone, every town's replies held only the
-first two. Any other type fails the sweep. Every vehicle must have a city, a unique positive id and
+first two. Since 30 November 2026 a vehicle of any other type is left off the
+map, counted by type in `scootradar_ridemovi_unknown_vehicles_total` and sent to
+Sentry at most once an hour for each type ("RideMovi lists a vehicle of an
+unknown type"); until then it failed the town's whole sweep. It still counts
+towards what its reply vouches for, since RideMovi listed it among the nearest.
+Look its type up and add it once known. Every vehicle must have a type, a city, a unique positive id and
 valid coordinates, and an ascending distance consistent with its position. Battery is `bikePowerBatteryStatus.soc` in
 percent; range is `estimatedTravelDistanceInKM`, converted to metres.
 Unavailable or implausible battery/range stays unknown. QR numbers, lock ids,

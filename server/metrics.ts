@@ -52,6 +52,8 @@ interface MetricsSources {
   limeAccountRequests?: () => readonly { account: string; status: number; metadata: number; lent?: number; throttled?: number }[];
   /** The Lime calls the address's budget held though their account had a turn, and how long in all (PaceGate). */
   limeAddressHeld?: () => { requests: number; ms: number };
+  /** RideMovi vehicles of a type the cache does not know, left off the map, by type (ridemoviUnknownTypes). */
+  ridemoviUnknownTypes?: () => ReadonlyMap<string, number>;
   /** Pricing plans fetched again for scooters naming plans they did not list, by outcome. */
   planRefreshes?: () => Record<string, number>;
   /** How full the cache of operators' documents is, and how many it dropped to make room. */
@@ -320,6 +322,11 @@ export function createSnapshotMetrics(version = 'local', sources: MetricsSources
         metric('scootradar_lime_address_held_seconds_total', 'counter',
           'How long those requests waited for it, in all, from when their own account would have let them start.',
           [[{}, round(held.ms / 1000)]]);
+      }
+      if (sources.ridemoviUnknownTypes) {
+        metric('scootradar_ridemovi_unknown_vehicles_total', 'counter',
+          'RideMovi vehicles of a type the cache does not know, by type, left off the map: each still counts towards what its reply vouches for, and its type should be looked at (docs/ridemovi-app-map.md).',
+          [...sources.ridemoviUnknownTypes()].map(([type, count]): [Labels, number] => [{ type }, count]));
       }
       if (sources.planRefreshes) {
         metric('scootradar_pricing_plan_refreshes_total', 'counter',
