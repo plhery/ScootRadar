@@ -448,8 +448,12 @@ describe('the countries of data/countries.json', () => {
       .toBe('us:or:San Francisco, a town of bikes alone, has its middle in us:ca:San Francisco: name that town');
     expect(bikesOnlyProblem([oakland, { ...oakland, id: 'other', bounds: { ...oakland.bounds, east: -120 } }], cities))
       .toBe('us:ca:Oakland, a town of bikes alone, is 207 km wide');
-    expect(bikesOnlyProblem([{ ...system, bounds: { ...town, north: 37.9 } }], cities))
-      .toBe('lyft_us_san_francisco: its area in San Francisco reaches past the town\'s bounds');
+    // A scooter town's bikes may reach past its bounds, as Lime's e-bike zones around London's scooter zone: the
+    // town with them is no wider than a town may be.
+    expect(bikesOnlyProblem([{ ...system, bounds: { ...town, north: 37.9 } }], cities)).toBeNull();
+    expect(bikesOnlyProblem([{ ...system, bounds: { ...town, north: 38.2 } }, { ...system, id: 'b', bounds: { ...town, south: 37 } }], cities)).toBeNull();
+    expect(bikesOnlyProblem([{ ...system, bounds: { ...town, north: 38.4 } }, { ...system, id: 'b', bounds: { ...town, south: 37 } }], cities))
+      .toBe('us:ca:San Francisco\'s bikes reach 156 km across with the town');
     expect(bikesOnlyProblem([{ ...system, limeAppMap: true }], cities))
       .toBe('lyft_us_san_francisco: a feed of bikes alone is a public feed or Lime\'s rider map, and has no limeAppMap');
     // Lime's rider map, in a region of its e-bikes alone, as Dresden's: a refresh group of its grid, and no other app's key.
@@ -458,8 +462,7 @@ describe('the countries of data/countries.json', () => {
     expect(bikesOnlyProblem([limeGroup], cities)).toBeNull();
     expect(bikesOnlyProblem([{ ...limeGroup, voiAppZone: '1' }], cities))
       .toBe('lime_us_app_san_francisco_000: a feed of bikes alone is a public feed or Lime\'s rider map, and has no voiAppZone');
-    expect(bikesOnlyProblem([{ ...limeGroup, bounds: { ...town, north: 37.9 } }], cities))
-      .toBe('lime_us_app_san_francisco_000: its area in San Francisco reaches past the town\'s bounds');
+    expect(bikesOnlyProblem([{ ...limeGroup, bounds: { ...town, north: 37.9 } }], cities)).toBeNull();
     expect(bikesOnlyProblem([{ ...system, country: 'CH' }], cities))
       .toBe('lyft_us_san_francisco: Switzerland\'s bikes come from its open data');
     expect(bikesOnlyProblem([{ ...system, bikesOnly: undefined, city: 'Oakland' }], cities)).toBeNull();

@@ -1,6 +1,6 @@
 import { SWISS_SCOOTER_AREAS, coverageIntersects } from '@/lib/feedCoverage';
 import {
-  REGIONAL_BIKE_CITIES, REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_CITIES, REGIONAL_SCOOTER_SYSTEMS, COUNTRY_SOURCES, collectsParking, isAppMapFeed, isBikesOnlyFeed,
+  REGIONAL_BIKE_CITIES, REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_CITIES, REGIONAL_SCOOTER_SYSTEMS, COUNTRY_SOURCES, SCOOTER_TOWN_BIKE_BOUNDS, collectsParking, isAppMapFeed, isBikesOnlyFeed,
   isLimeGroupFeed, isRydeGroupFeed, isRegionalSource, regionalCityId, serviceAreas,
 } from '@/lib/regionalScooterSystems';
 import { boundsCenter, boundsContainPoint, crossesDateLine, haversineM } from '@/lib/geo';
@@ -399,11 +399,19 @@ function townsHolding<T extends OverviewTown>(towns: readonly T[], lat: number, 
 // Switzerland's open data and its catalog's app maps, which count in the same towns, its areas.
 const isSwissSource = (source: string) => !isRegionalSource(source) || source === COUNTRY_SOURCES.CH;
 
+/** A town as its bikes reach: London past its scooter zone, as far as Lime's e-bike zones (SCOOTER_TOWN_BIKE_BOUNDS). */
+function bikeReach<T extends OverviewTown & { id: string }>(town: T): T {
+  const bounds = SCOOTER_TOWN_BIKE_BOUNDS.get(town.id);
+  return bounds ? { ...town, bounds } : town;
+}
+
 // Each catalog source's towns, the same list each time, so its grid is built once: for its bikes, with the towns
-// of bikes alone; for its scooters, without, so that none counts in Paris for being nearer its middle.
+// of bikes alone, and each town as far as its bikes reach; for its scooters, without, so that none counts in Paris
+// for being nearer its middle.
 const TOWNS_OF_SOURCE = new Map<string, typeof regionalCities>();
 const townsOfSource = (source: string, bikes: boolean) => TOWNS_OF_SOURCE.get(`${source}|${bikes}`) ?? TOWNS_OF_SOURCE.set(`${source}|${bikes}`,
-  regionalCities.filter(city => COUNTRY_SOURCES[city.country] === source && (bikes || !BIKE_TOWN_IDS.has(city.id)))).get(`${source}|${bikes}`)!;
+  regionalCities.filter(city => COUNTRY_SOURCES[city.country] === source && (bikes || !BIKE_TOWN_IDS.has(city.id)))
+    .map(city => bikes ? bikeReach(city) : city)).get(`${source}|${bikes}`)!;
 
 /**
  * The town a scooter counts under: the town whose outline holds it, where the
@@ -458,10 +466,10 @@ export function* cityOverviewSteps(feeds: FeedSnapshot[], now: number, countsUnp
     const countrySource = country ? COUNTRY_SOURCES[country] : null;
     // A bike feed's bikes count in the town, but its failures are not its scooters' (bikesOnly): they are named
     // apart, to a request for bikes.
-    const near = feeds.filter(feed => (countrySource ? feed.source === countrySource : isSwissSource(feed.source)) &&
-      coverageIntersects(feed.coverage, city.bounds));
-    const health = healthFor(near.filter(feed => !isBikesOnlyFeed(feed)), now, counts, waiting);
-    const bikeFeeds = near.filter(isBikesOnlyFeed);
+    const near = (bounds: MapBounds) => feeds.filter(feed => (countrySource ? feed.source === countrySource : isSwissSource(feed.source)) &&
+      coverageIntersects(feed.coverage, bounds));
+    const health = healthFor(near(city.bounds).filter(feed => !isBikesOnlyFeed(feed)), now, counts, waiting);
+    const bikeFeeds = near(SCOOTER_TOWN_BIKE_BOUNDS.get(city.id) ?? city.bounds).filter(isBikesOnlyFeed);
     const bikeFailedSources = bikeFeeds.length ? healthFor(bikeFeeds, now, counts, waiting).failedSources : [];
     totals.set(city.id, { id: city.id, city: city.city, lat: city.center[0], lng: city.center[1],
       batteries: {}, reaches: {}, joint: {}, batteryOnly: [], bikes: {}, sources: health.sources, failedSources: health.failedSources,

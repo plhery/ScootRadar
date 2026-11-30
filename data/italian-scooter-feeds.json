@@ -986,6 +986,29 @@
         "lngStep": 0.016850875178113282,
         "cells": "0-3,5-12"
       }
+    },
+    {
+      "id": "lime_it_app_giovinazzo",
+      "provider": "lime",
+      "city": "Giovinazzo",
+      "center": [
+        41.18655,
+        16.66828
+      ],
+      "timeZone": "Europe/Rome",
+      "discoveryUrl": "https://web-production.lime.bike/api/rider/v2/map/bike_pins",
+      "limeAppMap": true,
+      "limeAppRegion": "RGOCBECKYC5WN",
+      "limeMapGrid": {
+        "south": 41.16677,
+        "west": 16.63795,
+        "north": 41.19266,
+        "east": 16.73143,
+        "latStep": 0.013474667624865252,
+        "lngStep": 0.017899475059653787,
+        "cells": "2-8"
+      },
+      "bikesOnly": true
     }
   ],
   "limeVerifiedOn": "2026-10-24",
@@ -1001,6 +1024,7 @@
     "https://assets.lime.bike/zones_attributes/Rimini_2288_exclude_new_type.json",
     "https://assets.lime.bike/zones_attributes/Turin_2625_exclude_new_type.json",
     "https://assets.lime.bike/zones_attributes/Verona_820_exclude_new_type.json",
-    "https://assets.lime.bike/zones_attributes/Ragusa_61_exclude_new_type.json"
+    "https://assets.lime.bike/zones_attributes/Ragusa_61_exclude_new_type.json",
+    "https://assets.lime.bike/zones_attributes/Bari_477_exclude_new_type.json"
   ]
 }

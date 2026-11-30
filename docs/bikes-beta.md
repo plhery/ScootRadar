@@ -49,13 +49,12 @@ Bird, Beam, JET (free-floating), Whoosh, Swing, GCOO, Alpaca, Kickgoing and Atom
 its e-bikes beside its scooters in the same call since 30 November 2026, inside its scooter zones, since the evening of that
 day only for a group someone views with Bikes or Both, for three minutes after; and since the same day in Dresden, a region
 of its e-bikes alone, `bikesOnly` too, always swept for them, in a town of Bolt's and RideMovi's scooters, and in 13
-towns of its e-bikes alone, from Aalborg to Kyoto, on the website only (docs/lime-app-map.md, "E-bikes"), and since the same day Dott's, whose request names its e-bikes (type 2) beside
+towns of its e-bikes alone, from Aalborg to Kyoto, and its e-bike zones beyond the scooter zones of London, the West Midlands, St. Petersburg, Melbourne, Canberra and Bari, on the website only (docs/lime-app-map.md, "E-bikes"), and since the same day Dott's, whose request names its e-bikes (type 2) beside
 its scooters (docs/dott-app-map.md, "E-bikes"), and RideMovi's, whose request names its e-bikes and pedal bikes
 beside its scooters since then too (docs/ridemovi-app-map.md, "Bikes"). Not yet: BinBin's and Skyss's, which name
 scooters too and have no bikes to add: on 30 November 2026 BinBin's map, asked for its other types, listed none within
 15 km of İstanbul's centre, and Skyss's service list named no Ryde bike in Bergen (docs/binbin-app-map.md,
-docs/ryde-app-map.md); Ryde's bridge; docked bike shares; Beryl's in Greater Manchester; Lime's e-bikes beyond its scooter zones' towns (London's, Birmingham's and others'
-360 cells, and Cassis), and its Dutch, Swiss and docked regions; and the towns of bikes alone in the apps, whose coverage catalogs (compiled into them) leave them out. Dott's bikes come from its public feeds
+docs/ryde-app-map.md); Ryde's bridge; docked bike shares; Beryl's in Greater Manchester; Lime's Cassis, past Marseille's box, and its Dutch, Swiss and docked regions; and the towns of bikes alone in the apps, whose coverage catalogs (compiled into them) leave them out. Dott's bikes come from its public feeds
 (Brussels, Bristol, Bordeaux, Munich, København) and from its app map in the towns that read it.
 
 **Lime's bikes on demand.** A Lime group nobody views with bikes is swept for its scooters alone, as before bikes, and

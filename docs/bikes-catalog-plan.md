@@ -48,7 +48,7 @@ Free-floating bikes in public feeds, in towns no catalog has (Lime's from its ri
 | Limoges | Pony | 23 | |
 
 Lime's e-bike-only zones beyond its scooter zones (Birmingham and Coventry, London, St. Petersburg, Melbourne and
-others, 360 cells) and its 26 regions with e-bikes and no scooter zone (Utrecht, Lausanne, Genoa, Rotterdam, Kyoto,
+others, 360 cells in October, read since the night of 30 November 2026, below) and its 26 regions with e-bikes and no scooter zone (Utrecht, Lausanne, Genoa, Rotterdam, Kyoto,
 Oslo, Paris and others, 1,794 cells) are in docs/lime-app-map.md, "E-bikes": they come from its rider map, so they
 would be towns of the catalogs read by the Lime session, not `bikesOnly` public feeds. Dott Bourgoin-Jallieu (177
 scooters, 42 e-bikes) is a scooter gap, not a bike town.
@@ -76,7 +76,7 @@ Napoli, Paris-Saclay, Santa Margherita Ligure and Vallée Sud Grand Paris, whose
 
 Not added: Beryl's Greater Manchester, 62 free bikes beside about 1,040 at its stations, whose middle is on the edge
 of Salford's box; Lime's Paris and Nice, mostly docked; its Dutch regions and Lausanne; Getafe, Geelong and Oslo,
-empty; and Cassis, past Marseille's box (below). Each town's box is its bikes' spread that evening, the farthest hundredth on each side left out where it
+empty; and Cassis, a region of its own past Marseille's box, which could now be a bike area of Marseille's (below). Each town's box is its bikes' spread that evening, the farthest hundredth on each side left out where it
 lay far off (College Station and Tuscaloosa had a bike in another state), plus about 500 m. How it works:
 
 - **Catalog.** `bikesOnlyProblem` accepts an area in a town of the scooters, within its bounds, as before, or in a
@@ -94,22 +94,31 @@ lay far off (College Station and Tuscaloosa had a bike in another state), plus a
 
 ### Bike areas past a scooter town's box
 
-Lime's e-bike zones beyond its scooter zones, 360 cells of 1,500 m (Birmingham and Coventry 113, London 100, St.
-Petersburg 97, Melbourne 42, Giovinazzo near Bari 7, Canberra 1), and its Cassis region, whose middle is in Marseille's
-box, are bike areas of scooter towns that reach past those towns' boxes, which `bikesOnlyProblem` refuses: a bike area
-in a scooter town must fit its box, else the town's totals, search and `outsideCoverage` would miss its bikes. Reading
-them needs a scooter town whose bikes may cover more than its scooters:
+Built the night of 30 November 2026, on the website only. Lime's e-bike zones beyond its scooter zones (464 cells of
+1,500 m beyond the scooters' views that night, 360 in October) are bike areas of scooter towns that reach past those
+towns' boxes, which `bikesOnlyProblem` used to refuse, since the town's totals, search and `outsideCoverage` would
+have missed their bikes. A scooter town's bikes may now cover more than its scooters:
 
-- **Catalog.** A bike extent per scooter town, the union of its box and its bike areas, kept beside the scooter
-  bounds (`REGIONAL_BIKE_CITIES` or a `bikeBounds` on the scooter town), on the website only; `bikesOnlyProblem` would
-  check the bike area against that town's width limit instead of its box. The generated scooter towns, and the apps'
-  compiled boxes, stay as they are.
-- **Answers.** `BIKE_COVERAGE` would cover the extent, so a request for bikes there is not `outsideCoverage`, and
-  `townOf` and the city totals would place a bike in the extent in that town (a scooter still only in its box).
-- **Lime.** The markets' polygons would take the e-bike service zones as `bikesOnly` groups of the scooter town's
-  market (as Dresden's, read only for bikes), each region's plan counted at twice its views: about 720 more of the idle
-  budget's 25,920.
-- **Apps.** None until a release: they would see the bikes only inside the scooter boxes they hold.
+- **Catalog.** `bikesOnlyProblem` takes a bike area in a scooter town past the town's box, and checks the town's box
+  and its bike areas together against the width limit (150 km) instead. `SCOOTER_TOWN_BIKE_BOUNDS`
+  (src/lib/regionalScooterSystems.ts) holds that union for each scooter town whose bikes reach past its box: London,
+  Birmingham, Coventry, Port Phillip and St. Petersburg. The generated scooter towns, and the apps' compiled boxes,
+  stay as they are.
+- **Answers.** `BIKE_COVERAGE` and `isPointCovered` take the bike systems' own areas, so a request for bikes there is
+  not `outsideCoverage`; `townsOfSource` gives a bike feed its towns at their bike bounds, so `townOf` places a bike
+  in the extent in that town, and a scooter still only in its box.
+- **Totals.** A town's health counts the scooter feeds near its box, and its bikes come from the bike feeds near its
+  bike bounds: St. Petersburg's bikes beyond its scooter zone count in St. Petersburg, and a failure there is named in
+  `bikeFailedSources` (src/lib/bikeFeeds.test.ts).
+- **Lime.** Each zone is a `bikesOnly` market of the scooter town's region and name, `_bikes` after its id, whose views
+  leave out those the scooter zones hold whole; a zone whose middle is in no scooter town is a town of bikes alone
+  (Potters Bar, Solihull, Wolverhampton, Walsall, Sandwell and Giovinazzo). 145 groups and 565 views, 1,130 of the idle
+  budget's 25,920 (19,505 in all), about 375 calls a day while nobody looks (docs/lime-app-map.md, "E-bikes").
+- **Apps.** None until a release: they see the bikes only inside the scooter boxes they hold, and none of the six new
+  towns of bikes alone.
+
+Not done: Cassis, a Lime region of its own whose middle is in Marseille's box. It could be a bike area of Marseille's
+the same way, as a market named Marseille in Cassis's region.
 
 ### Catalog shape
 
@@ -146,8 +155,11 @@ For release 1.5.5:
   holds no bike yet but says it is refreshing (a Lime group swept for bikes for the first time, docs/bikes-beta.md,
   "Lime's bikes on demand") gets "No bikes here right now". They should keep "Finding bikes…" while the view is still
   loading, until an answer that is not refreshing holds none.
-- **Search.** The apps' search lists the towns of bikes alone (Paris, the 16 public-feed towns and Lime's 13) only from
+- **Search.** The apps' search lists the towns of bikes alone (Paris, the 16 public-feed towns and Lime's 19) only from
   the release whose generated catalogs carry them; until then a rider finds them on the website only.
+- **Bike bounds.** A scooter town whose bikes reach past its box (London, Birmingham, Coventry, Port Phillip and St.
+  Petersburg, `SCOOTER_TOWN_BIKE_BOUNDS`) needs those bounds in the apps' generated catalogs, beside the scooter box,
+  for the apps to call the bikes beyond it covered and to ask the API there.
 
 ## Providers the apps don't know
 

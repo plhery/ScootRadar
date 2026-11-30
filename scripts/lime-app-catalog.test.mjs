@@ -76,6 +76,43 @@ it('marks a market of e-bikes alone, as Dresden\'s, for every one of its groups'
   expect('bikesOnly' in result.systems[1]).toBe(false);
 });
 
+it('reads a scooter town\'s e-bikes past its scooter zone, as London\'s, in a market of their own, leaving out the views inside that zone', () => {
+  // Google's polyline encoding, as Lime's zone documents write their polygons.
+  const encode = points => {
+    let lat = 0, lng = 0;
+    return points.map(([a, b]) => {
+      const [y, x] = [Math.round(a * 1e5), Math.round(b * 1e5)];
+      const text = [y - lat, x - lng].map(value => {
+        let n = value < 0 ? ~(value << 1) : value << 1, out = '';
+        while (n >= 0x20) { out += String.fromCharCode((0x20 | (n & 0x1f)) + 63); n >>= 5; }
+        return out + String.fromCharCode(n + 63);
+      }).join('');
+      [lat, lng] = [y, x];
+      return text;
+    }).join('');
+  };
+  const square = (south, west, side) => encode([[south, west], [south, west + side], [south + side, west + side], [south + side, west]]);
+  const scooters = { country: 'GB', city: 'London', center: [.06, .06], timeZone: 'Europe/London', regionToken: 'london',
+    serviceAreas: [{ polygon: square(.03, .03, .06) }], sourceDocuments: ['https://assets.lime.bike/zones_attributes/London.json'] };
+  const bikes = { ...scooters, bikesOnly: true, serviceAreas: [{ polygon: square(0, 0, .12) }] };
+  const systems = limeAppCatalogs({ verifiedOn: '2026-11-30', markets: [scooters, bikes] }, [{ code: 'GB', catalog: 'gb.json' }],
+    () => ({ systems: [] }), { decodeLimeArea, limeAreaGrid }).get('gb.json').systems;
+  expect(systems.map(system => system.id)).toEqual(['lime_gb_app_london', 'lime_gb_app_london_bikes']);
+  const tiles = limeGridGroups(systems[1]).flatMap(group => group.limeMapTiles);
+  const inside = tile => tile.south >= .03 && tile.west >= .03 && tile.north <= .09 && tile.east <= .09;
+  expect(tiles.length).toBeLessThan(limeAreaTiles([decodeLimeArea(bikes.serviceAreas[0].polygon)]).length);
+  expect(tiles.some(inside)).toBe(false);
+  // Every place of the bike zone outside the scooters' is in a view of the bike market.
+  for (let lat = .001; lat < .12; lat += .004) for (let lng = .001; lng < .12; lng += .004) {
+    if (lat > .03 && lat < .09 && lng > .03 && lng < .09) continue;
+    expect(tiles.some(tile => boundsContainPoint(tile, lat, lng))).toBe(true);
+  }
+  // A town of e-bikes alone keeps its own name, as Dresden's.
+  const alone = limeAppCatalogs({ verifiedOn: '2026-11-30', markets: [{ ...bikes, city: 'Potters Bar' }] }, [{ code: 'GB', catalog: 'gb.json' }],
+    () => ({ systems: [] }), { decodeLimeArea, limeAreaGrid }).get('gb.json').systems;
+  expect(alone.map(system => system.id)).toEqual(['lime_gb_app_potters_bar']);
+});
+
 it('keeps geometry audit evidence valid across label changes and invalidates it when a tile changes', () => {
   const market = { country: 'RO', city: 'Deva', regionToken: 'region', serviceAreas: [{ polygon: 'outline' }] };
   const systems = [{ limeMapTiles: [{ south: 0, north: 1, west: 0, east: 1 }] }];

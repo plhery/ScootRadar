@@ -24,8 +24,9 @@ if (process.argv.includes('--check')) {
   for (const market of source.markets) {
     const country = read('data/countries.json').countries.find(c => c.code === market.country);
     // A Lime region can hold several towns' markets: each is audited on its own, by its polygons and grid.
-    const systems = read(country.catalog).systems.filter(s => s.limeAppRegion === market.regionToken && s.city === market.city)
-      .flatMap(geometry.limeGridGroups);
+    // London's e-bikes are a market of their own beside its scooters' (`_bikes`): each is audited or counted alone.
+    const systems = read(country.catalog).systems.filter(s => s.limeAppRegion === market.regionToken && s.city === market.city &&
+      !s.bikesOnly === !market.bikesOnly).flatMap(geometry.limeGridGroups);
     const cells = systems.reduce((count, system) => count + system.limeMapTiles.length, 0);
     // A market of e-bikes alone (bikesOnly) has had no full-area audit, which counts scooters: its views are
     // read as the audited markets' are, and the cap counts both kinds (docs/lime-app-map.md, "E-bikes"). Its

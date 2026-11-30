@@ -281,8 +281,22 @@ const SCOOTER_CITY_IDS = new Set(REGIONAL_SCOOTER_CITIES.map(city => city.id));
  * none of the scooter lists: COVERED_CITIES, the start city, the landing pages, and the apps' compiled catalogs,
  * which a release would have to carry them in (docs/bikes-catalog-plan.md). A town that gets scooters is theirs.
  */
-export const REGIONAL_BIKE_CITIES: RegionalScooterCity[] = mergeCities(REGIONAL_BIKE_SYSTEMS.filter(system => system.country !== 'CH'))
-  .filter(city => !SCOOTER_CITY_IDS.has(city.id));
+const BIKE_AREA_TOWNS = mergeCities(REGIONAL_BIKE_SYSTEMS.filter(system => system.country !== 'CH'));
+export const REGIONAL_BIKE_CITIES: RegionalScooterCity[] = BIKE_AREA_TOWNS.filter(city => !SCOOTER_CITY_IDS.has(city.id));
+/**
+ * The bounds of a scooter town for its bikes, where its bike areas reach past its scooters' bounds, as Lime's e-bike
+ * zones around London's scooter zone (bikesOnlyProblem in scripts/country-catalog.mjs): a bike there counts in the town
+ * (cityOverviewSteps), and a request for bikes there is answered (BIKE_COVERAGE, from the areas themselves). On the
+ * website only: the apps' boxes, and the scooters', stay the town's bounds (docs/bikes-catalog-plan.md).
+ */
+export const SCOOTER_TOWN_BIKE_BOUNDS: ReadonlyMap<string, MapBounds> = new Map(BIKE_AREA_TOWNS.flatMap(bikes => {
+  const town = REGIONAL_SCOOTER_CITIES.find(city => city.id === bikes.id);
+  if (!town) return [];
+  const bounds = { south: Math.min(town.bounds.south, bikes.bounds.south), west: Math.min(town.bounds.west, bikes.bounds.west),
+    north: Math.max(town.bounds.north, bikes.bounds.north), east: Math.max(town.bounds.east, bikes.bounds.east) };
+  const past = bounds.south < town.bounds.south || bounds.west < town.bounds.west || bounds.north > town.bounds.north || bounds.east > town.bounds.east;
+  return past ? [[town.id, bounds] as const] : [];
+}));
 
 /** The country whose search words a query ends with, the longest such words, and the words before them: "Lindau Deutschland", "Portland United States". */
 function countryAtEnd(words: readonly string[]): { country?: ScooterCountry; cityWords: readonly string[] } {

@@ -502,17 +502,19 @@ export function swissCatalogProblem(systems, swissAreas) {
  * Why a system of bikes alone (bikesOnly in src/lib/regionalScooterSystems.ts) is not where it may be,
  * or null. It reads a public feed, or Lime's rider map (a market of data/lime-app-regions.json whose zones
  * are its e-bikes', as Dresden's), outside Switzerland, whose open data gives its towns' bikes. Each of its
- * service areas is either a town the catalogs have for their scooters, `cities`, by its id and within its
- * bounds, where its bikes count, or a town of bikes alone, as Paris, which no scooter system names: a bike
- * town (REGIONAL_BIKE_CITIES), no wider than a town may be, whose middle is in no scooter town of its
- * country, or it would most likely be one of them under another name. Neither adds a town, box or provider
- * to the apps' lists, which leave both out.
+ * service areas is either a town the catalogs have for their scooters, `cities`, by its id, where its bikes
+ * count, or a town of bikes alone, as Paris, which no scooter system names: a bike town (REGIONAL_BIKE_CITIES),
+ * no wider than a town may be, whose middle is in no scooter town of its country, or it would most likely be
+ * one of them under another name. A scooter town's bikes may reach past its bounds, as Lime's e-bike zones
+ * around London's scooter zone do: the town with them, its bike bounds (SCOOTER_TOWN_BIKE_BOUNDS in
+ * src/lib/regionalScooterSystems.ts), is no wider than a town may be either. Neither adds a town, box or
+ * provider to the apps' lists, which leave both out.
  */
 export function bikesOnlyProblem(systems, cities) {
   const towns = new Map(cities.map(city => [city.id, city]));
   // The keys of a Lime market's refresh group (limeGridGroups in src/lib/limeGrid.ts), its grid before it is split.
   const limeKeys = new Set(['limeAppMap', 'limeAppRegion', 'limeMapGrid', 'limeMapTiles']);
-  const bikeTowns = new Map();
+  const bikeTowns = new Map(), bikeExtents = new Map();
   for (const system of systems) {
     if (system.bikesOnly === undefined) continue;
     if (system.bikesOnly !== true) return `${system.id}: bikesOnly is true or left out`;
@@ -531,11 +533,13 @@ export function bikesOnlyProblem(systems, cities) {
         } : area.bounds });
         continue;
       }
-      const { south, west, north, east } = town.bounds;
-      if (area.bounds.south < south || area.bounds.west < west || area.bounds.north > north || area.bounds.east > east) {
-        return `${system.id}: its area in ${area.city} reaches past the town's bounds`;
-      }
+      const extent = bikeExtents.get(id) ?? town.bounds;
+      bikeExtents.set(id, { south: Math.min(extent.south, area.bounds.south), west: Math.min(extent.west, area.bounds.west),
+        north: Math.max(extent.north, area.bounds.north), east: Math.max(extent.east, area.bounds.east) });
     }
+  }
+  for (const [id, extent] of bikeExtents) {
+    if (cityKm(extent) > MAX_CITY_KM) return `${id}'s bikes reach ${Math.round(cityKm(extent))} km across with the town`;
   }
   for (const town of bikeTowns.values()) {
     if (cityKm(town.bounds) > MAX_CITY_KM) return `${town.id}, a town of bikes alone, is ${Math.round(cityKm(town.bounds))} km wide`;

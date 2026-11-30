@@ -5128,6 +5128,251 @@
       "sourceDocuments": [
         "https://assets.lime.bike/zones_attributes/Zurich_61755_exclude_new_type.json"
       ]
+    },
+    {
+      "country": "GB",
+      "city": "London",
+      "center": [
+        51.48426,
+        -0.1286
+      ],
+      "timeZone": "Europe/London",
+      "regionToken": "GBCBZA76TXEJS",
+      "bikesOnly": true,
+      "serviceAreas": [
+        {
+          "name": "SZ E-bike London[service_zone_MIGRATED_FROM_V2]",
+          "polygon": "_exxHfcXOGo@W@mA]Q{CaA_@KSM\\aGiGoT{`@g[c[kl@|AevBrTcl@gBmo@{e@yRAsKHuCTcCdA{EVaAFSu@]IGKEN}CTPhCgJH_@q@i@NuBd@eCo@YFaEPkDhAgFTR^MvF_TT?f@yF?mEQIVsB{CyA^kQpEIKeF_@aES}EAeGF?@sFb@B?l@n@@eBaOs@XIo@g@yBb@UuA_Gc@ViAoBMa@Gm@?}@RcDp@eFkEcEEcOSiCbA@J_CH@FeAMSCkGeDb@a@yHDq@nEcNZHnDeJYk@p@q@`AwEpCwEnD{Ck@cAhDeG`BnC`BqD\\^rAx@xBDnA\\bA`Ar@pAh@tAv@kDdU{m@LqWaWquAab@q[nBwJcVyXaC{j@kL_Zbh@ibAmRuP_p@lGfIxWyWzr@{N`CoBeXkQoBkEdp@ye@}A}Fxi@gBw\\{YrM}Hpd@ih@tGqq@ug@qR{x@mYfO{Akr@cOe[qs@~`@uRjD{HxbBaNzF_k@xv@`K`_@yH~c@oSkFgFinAf\\geAxJsv@kQ}Fc@tz@wRtFd@yg@aJn]h@x]}w@ns@av@}@{o@uUw_@|ZyKoOw_@dC|Kff@u[tPn@vf@_I|IjE`l@_X|Qyh@~y@_AfuAmG`ZyH}PaWnc@kVvt@qAJyAsCaC`Faf@vJ}q@m}@kQvFs_@oNaIqRyp@uf@{R|nApArdEHfoE{PtcBxM`r@bb@}FjRlMvO~i@u_@bKuOhR|n@h`@hl@yJfAfOeh@hb@ymAlf@pSjxAnh@l}@neApUjKbL`Wb~DpJrVxIhnAsPhQcQge@acB~tBbWny@tF~v@vI|]jMoa@ve@wMsL`qBd@hXlUlbAh\\~cAby@wXzQlk@nAn]hk@bWvJYe@jPArAMpDQ`Co@lEi@zBi@~Ai@fBmD~HcAbAtEbi@|@hKxBbQtAbSxBq@PHLhAZVx@]j@dEr@rE?PR|EZ~Cb@QXpADxD~@vGXxDr@xB~@vFOt@Bh@r@jAeA~Ar@jAQXfDtK{AtBHLoF~EpFbQpB`Fn@bAbDrIpChIrB`KFn@|AvFB\\WV|AtGjCtMdAxGUrC~@XvCg@?tBQvGWrEMvADbA~@e@AQjAW@RpHgB{@mGhGmCjBW@SrHaAh@bL?zDOtE@rBWhGGhJNzJfBjQXOxDn^RbD`@vDrApHXxG?hCY|@El@g@tARd@x@JbCgDb@yAT?l@hBRxBPj@XBbAu@NgBZsAVeDV[nDt@x@gANmAQoD?kBPu@dAi@n@qAVqC|@k@hCW^a@Jy@DeCNs@^e@n@Yk@}CVYH{C`@qEbAyHTuCv@aHd@kHTsEhC}\\h@gFLmBJcDvAmPzAwLd@kFj@AHk@|DaK{BsAg@IDwCbAyFbBsPhAyO\\{I^{Eh@OfJEzFu@zCbAnBhC`GjE`b@lc@`@d`@oEr[rUbUdj@bPv@iCRs`@hWby@jT`^`@yB\\w@^cEdEeW|EgXLkB~Hkd@vAeI~A}KD{Bd@mHCqGKmAYkE_AqF_@iB_CoJi@kBsAwFJIDe@RJbBLxATDMTcBFm@@EGwAM{ChBSrE{CvAy@pH}DHe@l@u@LYzAkBJ[DUAu@EO@Ch@i@b@VVBAM]sAm@gCwDiPeBrA}A{FUYe@y@a@]OOaA{BbAuA_@_@nJb@rRkJpQs[xOwYvuAge@xx@{A~Dz@fK|J@|B?hBSlE@v@}BJgB|AYNABGJGxAUzDGxB?xHBfAD~@@|@P|HVpEVvCP|@HV?LHPDVHXD|@J`FFfCWNShBjApPnB`CiAtWn@p@}AbArFbMFEzh@bt@mApCzAxSLEAID_@dB_Bx@kAz@gAPONGLBTJNA`@L^?~@BNQFEj@AVGhBkFdByEpBiEl@kFd@wFLi@Vq@p@}AJPDJHFFDLAJGLSPYLSNQLCJDDDLZDBHJZCLGl@eADKRaAV{@Rg@FSJ_A?{AA[CWGWEIQY_@WWWOYKq@Go@COCcADYRoBB{AK_BAOMo@IKQEe@DMEKKOg@Ei@@YDc@DQZy@Ja@\\mCFiAZuAhAgBh@wARm@Hq@L_A`CgL|AjE|CfJ|FjQtDbLhDbKlArDZt@DBF@H?DAX?BAh@LBCL]H_@LY@@vAoEEENc@DDFWTh@jBdInAjDLTNPvFlNdDpI|FbJbGnJPP~B`D~@t@ZwBz@m@`A|De@ZL`@rDiD|AcAvA}@hAkAnHeE`HyFXa@\\?h@VtDvBHDX\\TRnAp@HFHJSHg@nAaE|MoFjPIECf@u@rHLHPRZyAb@mAXk@`@m@^_@`@WpLq\\pa@gAh@`XxU_ClLkf@Kw~@qT{lAxn@kcBpEkT~cAkmA`DoXkJof@qh@{t@{JiDVizA_w@aNoJ{a@rl@ye@pQyi@|[cnB}C}s@b@TTP`A`AfBmBf@o@v@{@ZUl@[X]JKd@a@z@y@z@iAVWDEvAu@HSRy@R}@VyA?W@SB[DwADm@BQ\\kAVk@BGbBiAdAo@JGn@UPIREX@t@RJi@BIHOFGHEJEnCqAXC`@BVAp@QPCRCdAGtAOLG\\WJKAECOQkA[}@Ka@KWCSKy@a@aC_@gDESMo@gA_JzA_@`@ERC`BKv@Q|@Oj@QXQ^OlAw@Vp@Xo@dE_ItBeElA}B`E{HfCcFfGwR|EcOxAiE\\sANq@HWJg@BYDa@BcAFk@j@kA\\u@LYFm@[YSWo@m@g@e@s@cAaAkAa@e@o@s@kAkAmA{AwBmCiD}DMTEHiA{AHSeAqAO`@Uh@i@m@DSMUW_@UYg@i@a@a@_@a@][a@a@g@m@o@q@o@q@g@a@aAcAOWCKEMWUAACAACMKAAMLKWOUYUh@{@HSDMPu@Ba@@KDUhAiDLYR]b@u@|@eCp@}BvAeEaFmHnEgGbGqIpAyAoAeDyDqL_CuGaFqKo@{AI?LYjDqF[g@p@mBPa@P]`@q@Te@BCZZNcA?mAJORWPD@UHqAhAwBmCuFuB_FuAiDmAkC_@kAYgCSuAjBcEiJaSoVq]I?r@aCXwAL_BB_BNgBM[b@_AHDtBiE`@IJ@FAJG|@cCPcADWj@sATe@VSz@w@^_@Vm@Po@Fk@Fi@D]FS?APQNIVKt@St@St@i@j@c@l@_@VSHUAc@QoCDQ@WCQCECKBW@W?G@W@Y?W?Y?YAWAG?IQM?oDFYLk@To@`@}@gAiBo@kA[w@]mA[oAIo@Gc@LOAm@[CE?UKUMGWE_@A_@PSi@eKg@aIUyEMUCe@Ck@JMIuCHC{@aR_@oGg@kBo@kMp@_FvCsE\\U`@_@ESm@_De@eCE{BA[C[Iq@_A{EEOAM?KAm@DsBEk@Ei@S_Aa@cB[}AI_@YgAQi@Rs@IKEE]i@O[M[Ws@Ok@e@iA?A{@gCuByGkAyDeBaEIGBh@WpAQl@g@aAyBmEgCeEg@s@uEiG{CgEa@o@a@w@IOk@hAUa@GLW\\KZKb@Mt@O|AgAg@UMWK}@v@}@t@y@v@k@d@a@f@y@|@w@v@oAnAy@n@}@~@{@hAOX_@n@k@jAS`@qBpECDEBc@PKBKFg@l@e@r@GHKJIFG@sCh@I@G[e@FGDCBQ`@yH`CgH^Ck@E{@cAHUFE?QD]@IaDw@C@m@GgBAAEkEw@?AWi@e@u@a@y@k@"
+        },
+        {
+          "name": "[BWD][SZ] Borehamwood SZ[service_zone_MIGRATED_FROM_V2]",
+          "polygon": "cojzHfby@hf@sl@|Yi_@~F{BGhI~DpLpUsBdG`M`FyCLcAtBmAoAgGdH_Jb]qHmEmTuC{LkLsC{EwWtDkHbCUpBcIFuImCcKqCaO|GyI~GoDnB_KbC}WmA_E_MqI}K}EiDoAmYyD{BRw@nKyHIp@mEg@EiAqAq@oBeAH}CpBwCvBiJdE}A}@}BdBuB|DmQ`K}DR_FkGkDOoM~Jt@rC`CvGr@pElC`L`C|DzB`BnEjO{TnPaCrA}GxEuFfFaGbBkIrH{ApC|DlNxErG`EnH`@lC`CrOBnENnJfGlZz@xJ~AvInF`X"
+        }
+      ],
+      "sourceDocuments": [
+        "https://assets.lime.bike/zones_attributes/London_15863_exclude_new_type.json"
+      ]
+    },
+    {
+      "country": "GB",
+      "city": "Birmingham",
+      "center": [
+        52.48142,
+        -1.89983
+      ],
+      "timeZone": "Europe/London",
+      "regionToken": "WHBJLYY7IQQGQ",
+      "bikesOnly": true,
+      "serviceAreas": [
+        {
+          "name": "[Birmingham][Birmingham Bike Service Zone][service_zone_MIGRATED_FROM_V2]",
+          "polygon": "ufk_IzsyJUd]xHrDw@pKzO`FQ`BI`B`ChA[~F~HfE~@mFdKxFxA~CkBvDpEvUoBfRZdOtEzO~NxMvFlJVy@|DzBdHyU|ExIhDoG|HzUfh@gS`NzGfRoBzSqGvGjDhO{A|SbEvIqw@nFaKFy`A|FqFvMhGzTjt@fCtr@tC^~_@ke@xOg\\tGgb@dRkPvcAePgAc]~BaUiAyY}r@e`BqJyKiG_TeCuUcEsJsBcd@jAgT|EiYyEkG_Len@qZwy@mAaCg@}@w@Q_Fs@{Bj@wDlAsIhIyGbCsXoDg]_UeFuU_KdH}@n@]TOJOJqA~@mAz@y@l@gBpAgAx@{@r@_@XsA|@w@f@QJWPWPm@^RcHzAmFpGoa@nAuKtJmZoA}c@|@or@zFuf@dc@g~@Y_^hQge@ei@we@aZSwXub@v_@}v@pP_kAkDaqB{_@_d@in@ns@eMhAwEiJAuQaIjC_TmTeSjQ_p@UiKtNoFkCiCnPoF_PgJzG_UoHqc@s^}MhbBfCr`AiHl~AsL~JwIq^}MgDNzbAlW~vDTpt@S~`@iUjgAiVsq@so@_h@yc@qo@cDqB{f@ms@_QiHj@}\\tGog@uH_~@yR}c@eStAgo@iLgbAf_@ml@`ComB|TwGvdATxdApC|lAu]`lB|Q~o@lN|[fpBtr@`n@ht@np@bj@zd@d@nNcBxvC|oAtf@xn@rh@zQrhAbBjr@bOwR~tAgKpS"
+        }
+      ],
+      "sourceDocuments": [
+        "https://assets.lime.bike/zones_attributes/West_Midlands_308_exclude_new_type.json"
+      ]
+    },
+    {
+      "country": "GB",
+      "city": "Coventry",
+      "center": [
+        52.38238,
+        -1.56202
+      ],
+      "timeZone": "Europe/London",
+      "regionToken": "WHBJLYY7IQQGQ",
+      "bikesOnly": true,
+      "serviceAreas": [
+        {
+          "name": "[Birmingham][Coventry Bike Service Zone][service_zone_MIGRATED_FROM_V2]",
+          "polygon": "g_x~HrzsHvPlNb\\hOvIw~@bMiHrSq@tQ_\\u@oy@bKo\\dIiR`NiRqz@ox@tOa]qVcf@|TePqEwQtd@}Z~PsWuY}e@aJaOkIoUkE_A[aDwJwFkL}H_KkL{NqNpF}b@kOaA`OqdAeFkHgXf\\mJce@vB{SaIiMpFsh@aNmN{AjBsD|AsGJuY|EqLwF_PyJwMtAmKeAqDtWS`NHjScBj^bA~TeQvBc[vF{CjDiFrM}HdAqDnM@vWrAj@`UlIzFvIUrOoEzHgDtDYnFX~MsAlLuFFkEkDkGpMsBjH~@`GfLhGvBnFIn\\Ep]}Sx[uPdPuM`HsTlLsPcAyJ`O_r@`iAfd@hZhSzKxIOdLtClK{BnCqEf@k\\|HdBnD{NxIiFfIfe@bVzIdGgD|I_L~a@nSpS~KfTzBzCmTpTe_@rLj^vItkApDdwBpVpC"
+        }
+      ],
+      "sourceDocuments": [
+        "https://assets.lime.bike/zones_attributes/West_Midlands_308_exclude_new_type.json"
+      ]
+    },
+    {
+      "country": "AU",
+      "city": "Port Phillip",
+      "center": [
+        -37.8676,
+        144.9808
+      ],
+      "timeZone": "Australia/Melbourne",
+      "regionToken": "DSWYPCAYY423J",
+      "bikesOnly": true,
+      "serviceAreas": [
+        {
+          "name": "Melbourne Ebike Service Zone August 2026[service_zone_MIGRATED_FROM_V2]",
+          "polygon": "~p}eFcoosZbNwcBxRo\\zg@q`Bj[mt@hWe^jRgI~G|Lk@_Ol\\uYxVpF`w@iHnY_`@d\\yWzCqc@}s@}HvB}\\ykBuQbFax@am@mGxB{[rn@elBph@cn@vDm]tl@ku@tHaqBbMye@jDgMhAqBv[_l@icCoWxGblAhPx]uGd\\ej@n\\oPnWm`@aEy\\bQ}v@vvBmi@zGwFbaAoStWMpBSvBc@|AeA`AwGjC}@pC_B|JFlBrB|HBx@]~@_GpMaA|Fp@rDlC`Fp@r@rFl@lCrCq@|BaEpBsB~CeC~Ol@nDv@h@|Do@fGi@jBpBAjBiClEu@dF~@|CbBrT}Ep^kUbSi@dA{@GuC[mAO_AOqHu@oHq@uTsBkTuBwAKmVqCmV{BaAa@U~EgD~t@eDnt@iHk@uJ{@{VcCmn@iGsCxl@yh@}EwBbd@wNqA_BlDcB~@gBVgEK_Cb@sA~@yBvDcPzlC`@X`B\\r@d@hA^zA`B|Bs@MjDbC{@|J}EdEuAnDo@hK}@jCk@vE}ApC]d@L^t@rBsAFDdB|E`DjE_Ctd@@NbBRs@bNuAPwCzj@JdFmq@fo@rRn`@jExCfEfBfEz@pJz@o@pGtCt@`DxApBlCnAtDzAGzAg@dC{AnA{Ax@uBzDsNjCwGv@wCpByLpBoH~EuK|BuD|BoBhCo@tBVbA`@pD`Dj@|@PnAGlBuBzDM|@@lA\\pCt@~BhCrCxExC`HzCbb@~MdGh@nCp@nHhAzBTxFNtEUpf@wHpNrRnQdThK~I`JrEfFjA`J|@dJTdHGrJ_@hEg@zFwAzFcCxEgDrR}QwBkGxTeUQGu@n@kHhHUBUQ{AmCc@GeLzF{Af@wClB}K|ES?kAiAg@oAoAyDa@cDtAs@GW`CmAVBEt@tANB{@v@UIe@vFqCJ[Ko@fGoAzAy@Sy@vXoRK_@fBmAEc@gDeJUIUc@wDgL[G}PlLW@gHfEuB|@YUgNwa@"
+        }
+      ],
+      "sourceDocuments": [
+        "https://assets.lime.bike/zones_attributes/Melbourne_3330_exclude_new_type.json"
+      ]
+    },
+    {
+      "country": "US",
+      "city": "St. Petersburg",
+      "region": "FL",
+      "center": [
+        27.77086,
+        -82.67927
+      ],
+      "timeZone": "America/New_York",
+      "regionToken": "IS6V6HOUMWVQ2",
+      "bikesOnly": true,
+      "serviceAreas": [
+        {
+          "name": "[St. Petersburg, FL][SZ][Bike SZ][service_zone_MIGRATED_FROM_V2]",
+          "polygon": "chvhDl|cxNpiAvZ|[ip@tjBon@pt@[vWtRxSvEfe@yV}q@u{@cF~FgTkTfOwwDkIcDJac@bJ}`@fkB{D|FkcAdtBhiBfc@wj@z`Asy@z_AwaF{b@clBqhEiqAglH}^ymCa~CaC`@kA\\ctAwg@q}Q|tDlRzf@vbAbfBi_@bg@{A~Lj^fM}d@|o@kLd|@Oxc@`e@AL_r@vPWAaUpXAnKqF~\\nF`AdkAxRlDpGyCfN}RzQfOfuE\\yCiIAuTpGgMlBAAuDhw@]BrX~aAK^oz@vUE@nG`J?JnWqTPAlP~UcK~HkC@dKhnAOTl{AaDFoEtEF~HvHJfAjiFmJf@BpKhJN?hiDkJAyAfWbDH`H_OBbrA??"
+        }
+      ],
+      "sourceDocuments": [
+        "https://assets.lime.bike/zones_attributes/St._Petersburg,_FL_512_exclude_new_type.json"
+      ]
+    },
+    {
+      "country": "AU",
+      "city": "Canberra",
+      "center": [
+        -35.28346,
+        149.12807
+      ],
+      "timeZone": "Australia/Sydney",
+      "regionToken": "6UR2XJRNHWDYF",
+      "bikesOnly": true,
+      "serviceAreas": [
+        {
+          "name": "Bridge 5 [service_zone_MIGRATED_FROM_V2]",
+          "polygon": "hqevEgyzl[pI[t@}B~bAcJ|MiApEb@pEk@nBgPvH}RTeThD_AfBsAb@sBjQgHhIz@QmD{G{AoUrJaAnDmDXeD~CnApFm@zNuFlMgCbRqEm@}GV_pAdMq@zAeYAOrBrR\\"
+        }
+      ],
+      "sourceDocuments": [
+        "https://assets.lime.bike/zones_attributes/Canberra_285_exclude_new_type.json"
+      ]
+    },
+    {
+      "country": "GB",
+      "city": "Potters Bar",
+      "center": [
+        51.69421,
+        -0.17728
+      ],
+      "timeZone": "Europe/London",
+      "regionToken": "GBCBZA76TXEJS",
+      "bikesOnly": true,
+      "serviceAreas": [
+        {
+          "name": "[PB][SZ] Potters Bar SZ[service_zone_MIGRATED_FROM_V2]",
+          "polygon": "q~pzHnf`@dHdHo@|HjE~EoJnCcEyFeGoCoHyEkDrXkBlBqB`BuBrLwEtP|[fWkAfJkDzGcBdI`EtTxXu^vCnCoE~UaLbYgBfCwH`IaFtE{DlAHtEn@~ERdEBhEBpGzBb@r@}GP}If@c@`BoG~GlEMhExAn@\\uEzIdDK`BbA^StFoATWhGfCIqBlG}@zf@zPdEvAoZvGrBpCgL~J_@tIVU}JrCqJP}IfJyVbBmLfCuK`A`@lAoGoEsFdEoRmAyBrEgV|BqL_CoA@cCkCsMjCiSfCXnInJnD}I{AiEiBoAiFcEgDx@TgHvCmBoAcJqDaEoSuf@YcL_HCyDG{EKoEIcWSkBrGyAlKaAdGg@jH}@jD"
+        }
+      ],
+      "sourceDocuments": [
+        "https://assets.lime.bike/zones_attributes/London_15863_exclude_new_type.json"
+      ]
+    },
+    {
+      "country": "GB",
+      "city": "Solihull",
+      "center": [
+        52.38196,
+        -1.806
+      ],
+      "timeZone": "Europe/London",
+      "regionToken": "WHBJLYY7IQQGQ",
+      "bikesOnly": true,
+      "serviceAreas": [
+        {
+          "name": "[Birmingham][Solihull Bike Service Zone][service_zone_MIGRATED_FROM_V2]",
+          "polygon": "up__I|`_J~QhYjXjFtb@kHzs@cRhr@~|@~[~f@n\\wg@n]g}@~m@khA|K~q@lKrLdItZ`PtMhSnBhMyMnDyQcLcc@tC}SzC}OtDsd@hIi\\wOoh@}_Ait@mEwLgF}]gBua@KcSaBcx@gWet@oSoOwX_DySfVgXfNiWzk@uSre@iRj_@ac@`d@a`@vHeRcXw`@tlAqG~SoLfWwA`MkChPaElI{AvLbGnd@pHhbA"
+        }
+      ],
+      "sourceDocuments": [
+        "https://assets.lime.bike/zones_attributes/West_Midlands_308_exclude_new_type.json"
+      ]
+    },
+    {
+      "country": "GB",
+      "city": "Wolverhampton",
+      "center": [
+        52.58547,
+        -2.12296
+      ],
+      "timeZone": "Europe/London",
+      "regionToken": "WHBJLYY7IQQGQ",
+      "bikesOnly": true,
+      "serviceAreas": [
+        {
+          "name": "wolves Bike Service Zone[service_zone_MIGRATED_FROM_V2]",
+          "polygon": "sf_`IfceL|Soe@vUqP`u@cQpR{VzLm`@~Lc_AI{_@sHem@yZ{}@aMsTm@sF~Rqm@oKqPeQvi@yFr\\kSaFejA_{@gJpHXjmAe]xy@_^zrD`B`r@jQ|n@ng@fHx^gH"
+        }
+      ],
+      "sourceDocuments": [
+        "https://assets.lime.bike/zones_attributes/West_Midlands_308_exclude_new_type.json"
+      ]
+    },
+    {
+      "country": "GB",
+      "city": "Walsall",
+      "center": [
+        52.58528,
+        -1.98396
+      ],
+      "timeZone": "Europe/London",
+      "regionToken": "WHBJLYY7IQQGQ",
+      "bikesOnly": true,
+      "serviceAreas": [
+        {
+          "name": "Walsall Bike Service Zone[service_zone_MIGRATED_FROM_V2]",
+          "polygon": "cp~_IlizJiMyYkXiRaKpNkKlc@iRpp@eTbb@eD`VvAp]tMl^tLhZvH|^pGvp@~Enu@bA`SdEdE?tPnF~dAnKFpNs@vf@wEpbAyB~^kPte@syBn[gdAzRmVcT_EkBkm@iRu@cC}OvHiY`@kq@_^sTysAc[qWmCkf@qE"
+        }
+      ],
+      "sourceDocuments": [
+        "https://assets.lime.bike/zones_attributes/West_Midlands_308_exclude_new_type.json"
+      ]
+    },
+    {
+      "country": "GB",
+      "city": "Sandwell",
+      "center": [
+        52.51786,
+        -2.03122
+      ],
+      "timeZone": "Europe/London",
+      "regionToken": "WHBJLYY7IQQGQ",
+      "bikesOnly": true,
+      "serviceAreas": [
+        {
+          "name": "Sandwell Bike Service zone[service_zone_MIGRATED_FROM_V2]",
+          "polygon": "ekr_IlnhKbI`VrDhLzCnFtBhEvDvCnHhFf@RfLqC`KsFrm@`l@hG?zu@csAWoa@oRe_@oUez@w@o^pBoc@o@cZgCuLgF}Fei@mZyg@yOk|@QqOrAe@fdAyBzh@nNxT|A|UnBtTv@vD`@lQtBtUnNvo@"
+        }
+      ],
+      "sourceDocuments": [
+        "https://assets.lime.bike/zones_attributes/West_Midlands_308_exclude_new_type.json"
+      ]
+    },
+    {
+      "country": "IT",
+      "city": "Giovinazzo",
+      "center": [
+        41.18655,
+        16.66828
+      ],
+      "timeZone": "Europe/Rome",
+      "regionToken": "RGOCBECKYC5WN",
+      "bikesOnly": true,
+      "serviceAreas": [
+        {
+          "name": "Giovinazzo Service Zone[service_zone_MIGRATED_FROM_V2]",
+          "polygon": "k}gzFmzbeBo@bLq@lEc@pFj@rGyA|CObF]lIeBxIyBrKEpHk@dFoBvMeAxDcAfGe@hD_AhGDjC}CrJkEdUdI`EuI|YyVtz@_DsC{A|D}FpPgBpJvDhIqFbEJQMH_BmCaEdAsC~EoMjWcE`CiAv@}DeB_IlO]nC`@AfC}FzAKh@tAbA|@nBp@hAr@JbAm@@yEt@aA{@YgA]?FzAdC~DOhHFrHkBtFiBnD~@fDb@tFcDtBoFtEZdHlCjDk@jK}BRI|BhAt@dBlD~@x@ZwFeAm@b@gJzDInC`T}@`Mi@zGcDCkA`LAzCtA_B~Ah@]pGuAtUaClAqDrBPnCjDH|AoD}AjUg@fIn@RdFwu@~Bab@tBKxUNkBzV`HT`Dg]BaEN_Jz@kJeDHq@oJpHkCvAaIp@y@vBqQD}BbAkG`BgR~@sN}AoDP_G_DeHx@uF_EwDfIwKn@cE|@{Op@gI~FmGvI}ObDySlLkg@lK__@|ByMvLws@xCgT`AkVlGij@}G}A}Fk@LeEs@Q"
+        }
+      ],
+      "sourceDocuments": [
+        "https://assets.lime.bike/zones_attributes/Bari_477_exclude_new_type.json"
+      ]
     }
   ]
 }

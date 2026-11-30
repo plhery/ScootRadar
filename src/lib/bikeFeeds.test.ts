@@ -5,9 +5,10 @@ import { COVERED_CITIES } from './coveredCities';
 import { nothingToShow } from './nothingToShow';
 import { toPlace } from './places';
 import {
-  REGIONAL_BIKE_CITIES, REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_CITIES, REGIONAL_SCOOTER_SYSTEMS, collectsParking, isAppMapFeed, isBikesOnlyFeed,
-  isLimeGroupFeed, regionalCityId, regionalSource, serviceAreas,
+  REGIONAL_BIKE_CITIES, REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_CITIES, REGIONAL_SCOOTER_SYSTEMS, SCOOTER_TOWN_BIKE_BOUNDS, collectsParking,
+  isAppMapFeed, isBikesOnlyFeed, isLimeGroupFeed, regionalCityId, regionalSource, serviceAreas,
 } from './regionalScooterSystems';
+import { boundsContainPoint } from './geo';
 import { independentCollectableFeeds } from './scooterFeeds';
 import { parseScooterQuery } from './scooterQuery';
 import { buildCityOverview, demandedFeeds, feedsForQuery, LIME_GROUPS_PER_REQUEST, querySnapshot, type FeedSnapshot,
@@ -100,6 +101,40 @@ describe('a feed of bikes alone', () => {
     expect(querySnapshot(cached, asked, 16, now).meta.failedSources).toEqual([bikeFeedId]);
     const answer = querySnapshot(snapshot([feed({}), bikes()]), asked, 16, now);
     expect(answer.vehicles.map(vehicle => vehicle.provider).sort()).toEqual(['lime', 'lyft', 'lyft']);
+  });
+});
+
+describe('Lime\'s e-bikes past a scooter town\'s bounds: St. Petersburg\'s, beyond its scooter zone', () => {
+  const groups = REGIONAL_BIKE_SYSTEMS.filter(system => system.id.startsWith('lime_us_app_st_petersburg_bikes_'));
+  const town = REGIONAL_SCOOTER_CITIES.find(city => city.id === 'us:fl:St. Petersburg')!;
+  // Lime's label for its bike zone, in the north of the town, past the scooters' bounds.
+  const [lat, lng] = [27.900821, -82.670114];
+  const group = groups.find(system => serviceAreas(system).some(area => boundsContainPoint(area.bounds, lat, lng)))!;
+  const id = `${regionalSource(group)}:${group.id}`;
+  const bikeGroup = (values: Partial<FeedSnapshot> = {}): FeedSnapshot => ({
+    id, source: 'us', provider: 'lime', coverage: serviceAreas(group).map(area => area.bounds),
+    observedAt: now, attemptedAt: now, stale: false, failed: false, skipped: false,
+    vehicles: [{ ...at('lime', 'north', 'ebike'), lat, lng }], ...values,
+  });
+
+  it('is a market of its own beside the town\'s scooters, read for its bikes, its bounds the town\'s for bikes alone', () => {
+    expect(groups.length).toBeGreaterThan(20);
+    expect(groups.every(system => system.bikesOnly && system.limeAppRegion === 'IS6V6HOUMWVQ2' &&
+      serviceAreas(system).every(area => regionalCityId(system, area) === town.id))).toBe(true);
+    expect(REGIONAL_SCOOTER_SYSTEMS.some(system => system.id.includes('_bikes'))).toBe(false);
+    expect(REGIONAL_BIKE_CITIES.some(city => city.id === town.id)).toBe(false);
+    expect(boundsContainPoint(town.bounds, lat, lng)).toBe(false);
+    expect(boundsContainPoint(SCOOTER_TOWN_BIKE_BOUNDS.get(town.id)!, lat, lng)).toBe(true);
+    // Covered for bikes, not for scooters, which the apps' boxes keep to.
+    expect(isPointCovered(lat, lng, ALL_VEHICLE_KINDS)).toBe(true);
+    expect(isPointCovered(lat, lng)).toBe(false);
+  });
+
+  it('counts its bikes in the town, and names its failure there to a rider asking for bikes', () => {
+    const counted = buildCityOverview([bikeGroup()], now).cities.find(city => city.id === town.id)!;
+    expect(counted.bikes).toEqual({ lime: 1 });
+    const failed = buildCityOverview([bikeGroup({ failed: true, stale: true, vehicles: [], observedAt: 0, attemptedAt: now })], now);
+    expect(failed.cities.find(city => city.id === town.id)).toMatchObject({ failedSources: [], bikeFailedSources: [id] });
   });
 });
 

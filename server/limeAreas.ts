@@ -77,8 +77,20 @@ export function limeAreaMeetsBox(area: LimeArea, box: MapBounds) {
     area.some((p, i) => segmentMeetsBox(p, area[(i + 1) % area.length], box));
 }
 
-/** Wide, uncapped map requests still omit vehicles. Every service polygon needs local views. */
-export function limeAreaGrid(areas: LimeArea[], sideM = 1500): LimeMapGrid {
+/** Whether the box lies wholly inside the polygon: its corners in it, and none of its edges through the box. */
+export function limeAreaHoldsBox(area: LimeArea, box: MapBounds) {
+  return [[box.south, box.west], [box.south, box.east], [box.north, box.west], [box.north, box.east]]
+    .every(([lat, lng]) => polygonContainsPoint(area, lat, lng)) &&
+    !area.some((p, i) => boundsContainPoint(box, ...p) || segmentMeetsBox(p, area[(i + 1) % area.length], box));
+}
+
+/**
+ * Wide, uncapped map requests still omit vehicles. Every service polygon needs local views. A view
+ * wholly inside one of `readElsewhere` is left out: the e-bike zones of a scooter town (bikesOnly)
+ * leave out the views of its scooter zones, whose groups read the e-bikes there for a view of bikes
+ * and keep those inside their zones, as every bike in such a view is (docs/lime-app-map.md, "E-bikes").
+ */
+export function limeAreaGrid(areas: LimeArea[], sideM = 1500, readElsewhere: LimeArea[] = []): LimeMapGrid {
   const bounds = limeAreaBounds(areas);
   const latStep = sideM / 111_320;
   const lngStep = latStep / Math.max(Math.cos(bounds.south * Math.PI / 180), Math.cos(bounds.north * Math.PI / 180));
@@ -88,7 +100,10 @@ export function limeAreaGrid(areas: LimeArea[], sideM = 1500): LimeMapGrid {
   const grid = { south: bounds.south, west: bounds.west, north: bounds.north, east: bounds.east, latStep, lngStep, cells: '' };
   const cells: number[] = [];
   for (let row = 0; row < rows; row++) for (let column = 0; column < columns; column++) {
-    if (areas.some(area => limeAreaMeetsBox(area, limeGridCell(grid, row, column)))) cells.push(row * columns + column);
+    const cell = limeGridCell(grid, row, column);
+    if (areas.some(area => limeAreaMeetsBox(area, cell)) && !readElsewhere.some(area => limeAreaHoldsBox(area, cell))) {
+      cells.push(row * columns + column);
+    }
   }
   return { ...grid, cells: limeGridRuns(cells) };
 }

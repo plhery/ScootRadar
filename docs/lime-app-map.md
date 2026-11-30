@@ -138,8 +138,8 @@ is now read with its four quarters, five calls. Zürich, the market read most
 Zürich feed listed 727 scooters and 715 e-bikes on 30 November 2026 at 00:15
 UTC, at most 99 vehicles in any of its 63 views.
 
-Bikes are read only inside the scooter zones, whose cells and towns the
-catalog holds. Lime's zone documents of 27 and 28 October 2026 have
+Until the evening of 30 November 2026 bikes were read only inside the scooter
+zones, whose cells and towns the catalog holds. Lime's zone documents of 27 and 28 October 2026 have
 e-bike-only service zones in six of the registered regions, 360 cells of
 1,500 m beyond their scooter zones (Birmingham and Coventry 113, London's
 "SZ E-bike London" 100, St. Petersburg 97, Melbourne 42, Giovinazzo near Bari
@@ -147,8 +147,8 @@ e-bike-only service zones in six of the registered regions, 360 cells of
 (Utrecht, Lausanne, Genoa, Estérel, Nice, Paris-Saclay, Rotterdam, The Hague,
 Kyoto, Oslo, Paris, Sophia Antipolis, Dresden, Barcelona and others). Reading
 them would take towns the apps' coverage catalogs do not have: since 30
-November 2026, 14 of the 26 are read, Dresden and 13 towns of bikes alone, on
-the website only (below).
+November 2026, 14 of the 26 are read, Dresden and 13 towns of bikes alone,
+and the six regions' zones beyond their scooters, on the website only (below).
 
 Dresden's is read since 30 November 2026, after a rider there missed Lime: the
 town is in the catalogs for Bolt's and RideMovi's scooters, so its e-bikes add
@@ -180,7 +180,7 @@ Thirteen more came the same evening, the same way (`bikesOnly: true`, the
 electric service zones of each region's current zone document as its
 polygons): Aalborg, Barcelona, Burnaby, Sophia Antipolis (Lime's "CASA"),
 Castlebar, Estérel Côte d'Azur, Genova, Hobart, Kyoto, Napoli, Paris-Saclay,
-Santa Margherita Ligure and Vallée Sud Grand Paris, 207 groups and 725 views.
+Santa Margherita Ligure and Vallée Sud Grand Paris, 186 groups and 725 views.
 The research account asked `static_elements` once at each region's middle (17
 calls, with four of those left out below) and one view of its middle cell (16):
 Aalborg, Barcelona, Estérel, Genova, Hobart, Kyoto and Napoli held 200 pins,
@@ -192,14 +192,46 @@ towns of bikes alone"): the website's search finds them, the apps' only after
 a release. The 14 regions of e-bikes alone take 1,560 of the idle budget's
 25,920 (18,375 in all), about 520 calls a day while nobody looks.
 
+The zones beyond the scooter zones came later that night. The research
+account read each of the six regions' current zone document once (London
+15863, West Midlands 308, St. Petersburg 512, Melbourne 3330, Bari 477,
+Canberra 285, six calls): their e-bike-only zones now reach 464 cells beyond
+the scooters' views, where October's reached 360. Each zone is a `bikesOnly`
+market in `data/lime-app-regions.json`. One whose middle is in a scooter town
+has that town's name, region, middle and time zone, beside the town's own
+market, and its catalog entry takes `_bikes` after the town's id
+(`lime_gb_app_london_bikes_000` on): London's ("SZ E-bike London" and
+Borehamwood), Birmingham's, Coventry's, Port Phillip's (Lime's Melbourne
+e-bike zone), St. Petersburg's and Canberra's (Bridge 5). One whose middle is
+in no scooter town is a town of bikes alone: Potters Bar, beside London;
+Solihull, Wolverhampton, Walsall and Sandwell, in the West Midlands; and
+Giovinazzo, near Bari.
+
+A market of e-bikes in a region with scooter zones leaves out every view that
+lies wholly inside one of them (`limeAreaGrid`'s `readElsewhere`,
+`limeAreaHoldsBox`): the scooter groups read the bikes there for a view of
+bikes, and keep those inside their zones. A view on a scooter zone's edge is
+read by both markets, its bikes counted once (`vehicleKey`). The collector
+tells a town's two markets apart by their kind (`serviceOutlines`, keyed by
+region, town and `bikes`), so a bike group keeps the bikes inside the e-bike
+zones and a scooter group those inside its scooter zones. The twelve markets
+are 145 groups and 565 views (London 221, St. Petersburg 114, Birmingham 64,
+Port Phillip 62, Coventry 28, Solihull 23, Walsall 16, Wolverhampton 12,
+Sandwell 9, Giovinazzo 7, Potters Bar 6, Canberra 3): 1,130 more of the idle
+budget (19,505 of 25,920 in all), about 375 calls a day while nobody looks.
+October's 360 cells suggested about 720: the zones have grown since, and the
+views on the scooter zones' edges are read for both. How the towns count
+these bikes, on the website only, is in docs/bikes-catalog-plan.md, "Bike
+areas past a scooter town's box".
+
 Left out: Lausanne, in Switzerland, by the user's choice; Rotterdam, The
 Hague, Tilburg, Utrecht and Zwolle, for want of a Dutch catalog; Lime's Paris
 and Nice, whose e-bikes are mostly docked at its stations; Getafe, Geelong and
 Oslo, whose middle views were empty and which Lime's live list of regions of 8
-November 2026 no longer names; and Cassis, whose middle is in Marseille's
-scooter box while its zone reaches past it, as the 360 cells beyond the scooter
-zones do: those wait for a bike area that may reach past its town's box
-(docs/bikes-catalog-plan.md, "Bike areas past a scooter town's box").
+November 2026 no longer names; and Cassis, a region of its own whose middle is
+in Marseille's scooter box while its zone reaches past it: it could now be a
+bike area of Marseille's (docs/bikes-catalog-plan.md, "Bike areas past a
+scooter town's box"), and is not yet.
 
 ## Every market the map lists, October 2026
 

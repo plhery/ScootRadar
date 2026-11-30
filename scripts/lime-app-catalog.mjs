@@ -15,7 +15,9 @@ const sameGrid = (kept, grid) => kept && kept.cells === grid.cells &&
  * its town's seasonal pause where a standing rule sets one, as Laval's by-law, and the other
  * towns its service area takes in that count on their own, as Garden City in Boise's. A market whose
  * zones are its e-bikes', with no scooter zone (bikesOnly, Dresden's since 30 November 2026), is read for
- * its e-bikes alone, in a town the catalogs have for other operators' scooters (bikesOnlyProblem).
+ * its e-bikes alone, in a town the catalogs have for other operators' scooters (bikesOnlyProblem). A
+ * scooter town's e-bike zones beyond its scooters' (London's) are such a market beside the town's own,
+ * whose id takes `_bikes` and whose views leave out those its scooter zones hold whole.
  *
  * A market's entry is written from data/lime-app-regions.json alone, its grid aside: a key set on
  * it in the country's catalog, as a pause written into data/canadian-scooter-feeds.json, would be
@@ -27,9 +29,16 @@ export function limeAppCatalogs(source, countries, readCatalog, geometry, warn =
   for (const market of source.markets) {
     const country = countries.find(c => c.code === market.country);
     if (!country?.catalog) throw new Error(`No country catalog for Lime ${market.country}`);
-    const computed = geometry.limeAreaGrid(market.serviceAreas.map(area => geometry.decodeLimeArea(area.polygon)));
+    // A market of e-bikes in a region with scooter zones leaves out the views those zones hold whole: the
+    // scooter groups read the bikes there for a view of bikes (limeAreaGrid). Its id is its town's, `_bikes`
+    // after it where a scooter market has that town: both are its town's, its bikes counted there (bikesOnlyProblem).
+    const scooterZones = market.bikesOnly ? source.markets.filter(other => !other.bikesOnly && other.regionToken === market.regionToken)
+      .flatMap(other => other.serviceAreas.map(area => geometry.decodeLimeArea(area.polygon))) : [];
+    const computed = geometry.limeAreaGrid(market.serviceAreas.map(area => geometry.decodeLimeArea(area.polygon)), undefined, scooterZones);
     if (!computed.cells) throw new Error(`Lime ${market.city} has no local view`);
-    const id = `lime_${market.country.toLowerCase()}_app_${slug(market.city)}`;
+    const townId = `lime_${market.country.toLowerCase()}_app_${slug(market.city)}`;
+    const id = market.bikesOnly && source.markets.some(other => !other.bikesOnly && other.country === market.country && slug(other.city) === slug(market.city))
+      ? `${townId}_bikes` : townId;
     let catalog = catalogs.get(country.catalog);
     if (!catalog) {
       const previous = readCatalog(country.catalog);
