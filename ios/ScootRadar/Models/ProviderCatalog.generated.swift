@@ -11101,7 +11101,7 @@ enum ScooterCountryCatalog {
 
     /// The countries' own credits, after Switzerland's and France's: their GBFS feeds, then their licences.
     static let credits: [(title: String, url: String)] = [
-        ("DE/IT/BE/UK/PT/ES/IS/SE/LV/PL/HU/GR/CY/FI/HR/UA: Dott, Bolt, Hopp, Lime, Voi, Zeus, Yoio, Bird, Elerent, Hoppy, Ride Mobility, 3electra", "https://github.com/MobilityData/gbfs"),
+        ("DE/IT/BE/UK/PT/ES/IS/DK/SE/LV/PL/HU/GR/CY/FI/HR/UA: Dott, Bolt, Hopp, Lime, Voi, Zeus, Yoio, Bird, Elerent, Hoppy, Ride Mobility, 3electra", "https://github.com/MobilityData/gbfs"),
         ("US/CA/CR/BQ/DO: Bird, Bolt, Lime, Veo, Spin, Lyft, Hopp", "https://github.com/MobilityData/gbfs"),
         ("AE/SA/IL/BH: Dott, SAHAM, Bird, Lime, Hopp", "https://github.com/MobilityData/gbfs"),
         ("NZ: Flamingo, JOLT", "https://github.com/MobilityData/gbfs"),

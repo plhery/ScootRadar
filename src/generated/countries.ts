@@ -577,7 +577,7 @@ export const COUNTRY_ATTRIBUTIONS: Record<CountryCode, string> = {
   PT: "Portugal: Bird, Lime GBFS; Bolt authenticated rider map; city centres from GeoNames; Lime authenticated rider map; Bird authenticated rider map",
   ES: "Spain: Bird, Hopp, Hoppy GBFS; Dott anonymous app map; Bird authenticated rider map; RideMovi authenticated rider map",
   IS: "Iceland: Hopp GBFS; Bolt authenticated rider map",
-  DK: "Denmark: Voi authenticated rider map; Lime authenticated rider map; GeoNames city coordinates, CC BY 4.0",
+  DK: "Denmark: Dott GBFS; Voi authenticated rider map; Lime authenticated rider map; GeoNames city coordinates, CC BY 4.0",
   SE: "Sweden: Lime, Hopp GBFS; Voi authenticated rider map; Qick authenticated ATOM rider map; Bolt authenticated rider map; Lime authenticated rider map; Linkoping's and Gavle's slow streets traced on OpenStreetMap, ODbL; Ryde rider map",
   LV: "Latvia: Ride Mobility GBFS; Bolt authenticated rider map; city centres from GeoNames",
   PL: "Poland: Dott, Hopp GBFS; Dott anonymous app map; Bolt authenticated rider map; city centres from GeoNames; Lime authenticated rider map; Warsaw's no-ride areas and slow streets traced on OpenStreetMap, ODbL",
@@ -629,7 +629,7 @@ export const COUNTRY_ATTRIBUTIONS: Record<CountryCode, string> = {
 
 /** The countries' own credits, after Switzerland's and France's: their GBFS feeds, then their licences. */
 export const COUNTRY_CREDIT_LINKS: readonly { label: string; href: string }[] = [
-  { label: "DE/IT/BE/UK/PT/ES/IS/SE/LV/PL/HU/GR/CY/FI/HR/UA: Dott, Bolt, Hopp, Lime, Voi, Zeus, Yoio, Bird, Elerent, Hoppy, Ride Mobility, 3electra", href: "https://github.com/MobilityData/gbfs" },
+  { label: "DE/IT/BE/UK/PT/ES/IS/DK/SE/LV/PL/HU/GR/CY/FI/HR/UA: Dott, Bolt, Hopp, Lime, Voi, Zeus, Yoio, Bird, Elerent, Hoppy, Ride Mobility, 3electra", href: "https://github.com/MobilityData/gbfs" },
   { label: "US/CA/CR/BQ/DO: Bird, Bolt, Lime, Veo, Spin, Lyft, Hopp", href: "https://github.com/MobilityData/gbfs" },
   { label: "AE/SA/IL/BH: Dott, SAHAM, Bird, Lime, Hopp", href: "https://github.com/MobilityData/gbfs" },
   { label: "NZ: Flamingo, JOLT", href: "https://github.com/MobilityData/gbfs" },

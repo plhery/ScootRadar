@@ -680,7 +680,7 @@ describe('ControlSheet settings', () => {
       'Mobility data CH',
       'France: Dott, Bird, Lime, Voi, Pony, Naolib Micromob’',
       // Each country's own, from data/countries.json: the GBFS feeds credited together, then the licences.
-      'DE/IT/BE/UK/PT/ES/IS/SE/LV/PL/HU/GR/CY/FI/HR/UA: Dott, Bolt, Hopp, Lime, Voi, Zeus, Yoio, Bird, Elerent, Hoppy, Ride Mobility, 3electra',
+      'DE/IT/BE/UK/PT/ES/IS/DK/SE/LV/PL/HU/GR/CY/FI/HR/UA: Dott, Bolt, Hopp, Lime, Voi, Zeus, Yoio, Bird, Elerent, Hoppy, Ride Mobility, 3electra',
       'US/CA/CR/BQ/DO: Bird, Bolt, Lime, Veo, Spin, Lyft, Hopp',
       'AE/SA/IL/BH: Dott, SAHAM, Bird, Lime, Hopp',
       'NZ: Flamingo, JOLT',

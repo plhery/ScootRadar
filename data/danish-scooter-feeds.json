@@ -57,6 +57,24 @@
       "voiAppZone": "187"
     },
     {
+      "id": "dott_dk_kobenhavn",
+      "country": "DK",
+      "provider": "dott",
+      "city": "København",
+      "center": [
+        55.67594,
+        12.56553
+      ],
+      "bounds": {
+        "south": 55.61511,
+        "north": 55.75021,
+        "west": 12.44933,
+        "east": 12.64979
+      },
+      "discoveryUrl": "https://gbfs.api.ridedott.com/public/v2/copenhagen/gbfs.json",
+      "bikesOnly": true
+    },
+    {
       "id": "lime_dk_app_k_benhavn",
       "provider": "lime",
       "city": "København",

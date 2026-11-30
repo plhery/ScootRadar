@@ -296,7 +296,8 @@
         "dk:Aalborg"
       ],
       "credits": {
-        "attribution": "Denmark: Voi authenticated rider map; Lime authenticated rider map; GeoNames city coordinates, CC BY 4.0",
+        "attribution": "Denmark: Dott GBFS; Voi authenticated rider map; Lime authenticated rider map; GeoNames city coordinates, CC BY 4.0",
+        "gbfs": ["Dott"],
         "links": [
           {
             "label": "DK: Voi map",
