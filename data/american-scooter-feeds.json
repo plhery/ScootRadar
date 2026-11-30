@@ -3308,6 +3308,26 @@
       ]
     },
     {
+      "id": "veo_us_orlando",
+      "country": "US",
+      "provider": "veo",
+      "city": "Orlando",
+      "region": "FL",
+      "timeZone": "America/New_York",
+      "center": [
+        28.53834,
+        -81.37924
+      ],
+      "bounds": {
+        "south": 28.42036,
+        "north": 28.61185,
+        "west": -81.48619,
+        "east": -81.22663
+      },
+      "discoveryUrl": "https://cluster-prod.veoride.com/api/shares/name/orl/gbfs",
+      "bikesOnly": true
+    },
+    {
       "id": "gcoo_us_los_angeles",
       "country": "US",
       "provider": "gcoo",
