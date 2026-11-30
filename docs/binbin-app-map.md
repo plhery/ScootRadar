@@ -33,6 +33,15 @@ scooter's `vehicleId`, coordinates and `battery`. The app draws every vehicle
 of the list whatever its `status`, so the cache does the same. The list has no
 range, price or rental link, and `statusTs` is not the time of the position.
 
+**Bikes.** For the [bikes beta](bikes-beta.md), on 30 November 2026 at 01:10
+CET, the map was asked once, from the Mac, for types `2,3` alone, without
+scooters, within 15 km of Beşiktaş: HTTP 200, `SUCCESS`, and no vehicle. BinBin's
+home page names scooters alone. So the cache still asks for type `1`: there
+was no bike to add, though that reply cannot show whether the list form
+`2,3` is read, nor which type is a bike and which a moped. Adding bikes would
+also share a reply's ten places, so a sweep would take more requests where
+they stood.
+
 ## Proving an area complete
 
 Ten at a time can still be complete, because a reply says how far it is

@@ -44,9 +44,10 @@ Bird, Beam, JET (free-floating), Whoosh, Swing, GCOO, Alpaca, Kickgoing and Atom
 its e-bikes beside its scooters in the same call since 30 November 2026, inside its scooter zones only
 (docs/lime-app-map.md, "E-bikes"), and since the same day Dott's, whose request names its e-bikes (type 2) beside
 its scooters (docs/dott-app-map.md, "E-bikes"), and RideMovi's, whose request names its e-bikes and pedal bikes
-beside its scooters since then too (docs/ridemovi-app-map.md, "Bikes"). Not yet: BinBin's and Skyss's,
-which name scooters too and would each need more requests; Ryde's bridge; docked bike shares; and towns with bikes
-and no scooters, which the coverage catalogs (compiled into the apps) leave out. Dott's bikes come from its public feeds
+beside its scooters since then too (docs/ridemovi-app-map.md, "Bikes"). Not yet: BinBin's and Skyss's, which name
+scooters too and have no bikes to add: on 30 November 2026 BinBin's map, asked for its other types, listed none within
+15 km of İstanbul's centre, and Skyss's service list named no Ryde bike in Bergen (docs/binbin-app-map.md,
+docs/ryde-app-map.md); Ryde's bridge; docked bike shares; and towns with bikes and no scooters, which the coverage catalogs (compiled into the apps) leave out. Dott's bikes come from its public feeds
 (Brussels, Bristol, Bordeaux, Munich) and from its app map in the towns that read it.
 
 ## The apps

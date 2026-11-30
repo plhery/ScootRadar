@@ -349,6 +349,15 @@ link without the IMEI, as its Entur feeds' are once their query is dropped
 ([rentalLinks.ts](../src/lib/rentalLinks.ts)); both pages answer and open
 Ryde's app or its store. It replaces the research reader of 27 October.
 
+Skyss's `RentalProductType` (no.skyss.planner 7.102.0) is `ESCOOTER`,
+`EBICYCLE`, `CITYBIKE` or `ECITYBIKE`. For the [bikes beta](bikes-beta.md), on
+30 November 2026 at 01:09 CET, one map request over central Bergen,
+`60.388,5.315,60.400,5.340`, named `ESCOOTER` and `EBICYCLE` for Ryde: the
+router took the list and gave 405 rows, every one a scooter. The service list
+asked straight after named Voi's and Ryde's scooter services in Bergen and no
+other; Bergen Bysykkel's docked `CITYBIKE`, listed on 27 October, was not
+listed. So the reader still asks for `ESCOOTER`: Ryde has no bike there to add.
+
 Skyss's [terms of use](https://www.skyss.no/en/help-and-contact/terms-and-privacy/terms-of-use-for-services/),
 updated 2 December 2024, say that tickets or data Skyss makes available must
 not be copied, transferred, traded or distributed in any way, and forbid
