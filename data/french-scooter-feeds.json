@@ -987,6 +987,23 @@
       "discoveryUrl": "https://api.voiapp.io/gbfs/fr/6bb6b5dc-1cda-4da7-9216-d3023a0bc54a/v2/66/gbfs.json"
     },
     {
+      "id": "pony_fr_marseille",
+      "provider": "pony",
+      "city": "Marseille",
+      "center": [
+        43.2965,
+        5.3698
+      ],
+      "bounds": {
+        "south": 43.1605,
+        "west": 5.2163,
+        "north": 43.4002,
+        "east": 5.545
+      },
+      "discoveryUrl": "https://proxy.transport.data.gouv.fr/resource/pony-marseille-gbfs/gbfs.json",
+      "bikesOnly": true
+    },
+    {
       "id": "voi_fr_355",
       "provider": "voi",
       "city": "Saint-Quentin-en-Yvelines",
