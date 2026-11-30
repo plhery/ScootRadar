@@ -70,18 +70,20 @@ not enough to explain these results: TLS compatibility affects retrieval.
 `https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles`.
 No authorization header, rider account, API key or attestation token is used.
 The request carries the Android client metadata, a random device id, map
-view `1`, the region's bounds and electric kick-scooter type `1`.
+view `1`, the region's bounds and vehicle types `1` (electric kick scooter)
+and `2` (e-bike) since 30 November 2026 ([E-bikes](#e-bikes)); before, type
+`1` alone.
 
 The protobuf fields verified in the APK are:
 
 | Message | Fields |
 | --- | --- |
-| Request | view `1`, bounding box `2`, packed vehicle types `3` |
+| Request | view `1`, bounding box `2`, packed vehicle types `3`: scooter `1`, e-bike `2` |
 | Bounding box | northeast `1`, southwest `2`; points have latitude `1`, longitude `2` as doubles |
 | Response oneof | changed vehicle `1`, removed vehicle `2`, synchronization status `3` |
 | Changed vehicle | vehicle `1` |
 | Removed vehicle | id `1` |
-| Vehicle | id `1`, point `2`, type `3`, region id `5` |
+| Vehicle | id `1`, point `2`, type `3`, region id `5` (in the stream, `6` and `7` repeat the type) |
 | Synchronization | status `1`: synchronized `1`, synchronizing `2` |
 
 Changes replace by vehicle id and removals delete by id. A new synchronizing
@@ -91,8 +93,10 @@ Streams close after synchronization and have a 20-second deadline, a 1 MiB
 frame limit and a 16 MiB response limit. Collections start at most twice a
 second, with at most two streams to the host under the cache scheduler.
 
-Only type `1`, the exact catalog region and positions inside the reviewed
-bounds are published. Bikes and vehicles in adjacent regions are excluded.
+Only types `1` and `2`, the exact catalog region and positions inside the
+reviewed bounds are published: the e-bikes, `vehicle_type` `"ebike"`, are
+shown in beta to a reader asking for bikes (docs/bikes-beta.md). Vehicles in
+adjacent regions are excluded.
 The source reports no charge, range, pricing, vehicle-specific rental links,
 parking, zones or position timestamp. Charge and range remain unknown; the
 completed sync is the observation time, so upstream position age cannot be
@@ -114,6 +118,35 @@ and credited under ODbL. Helsinki, Espoo and Vantaa also close on Vappu night, s
 Sources: [Helsinki](https://www.hel.fi/en/urban-environment-and-traffic/cycling/electric-scooters),
 [Espoo](https://www.espoo.fi/en/transport-and-streets/sustainable-forms-transport),
 [Vantaa's 2026 permit terms, §6.1](https://www.vantaa.fi/sites/default/files/document/Vantaa-mikroliikennelupa-ehdot-2026.pdf).
+
+### E-bikes
+
+On 30 November 2026 three streams were read over a box of about 2 × 2 km
+around Munich's Marienplatz, whose public feed (`dott_de_munich`) lists
+Dott's scooters and e-bikes:
+
+- **No types named:** 135 vehicles, all type `1`, each on one of the public
+  feed's scooters by position (median 0 m; the two share no ids). None of its
+  51 free-floating e-bikes in the box came back: the server gives scooters
+  alone.
+- **Types `1` to `6`:** refused whole, gRPC status 3,
+  `"types[3]" must be one of [0, 1, 2, 3]` (the same for `[4]` and `[5]`).
+- **Types `1`, `2` and `3`:** 135 of type `1` and 52 of type `2`, none of
+  type `3`, all in region `roA7iFDkyVy83lEiTvTN`. The public feed held 135
+  `dott_scooter` and 52 `dott_bicycle` (`electric_assist`, none at a
+  station) in the box: each type `1` stood on a scooter and each type `2` on
+  an e-bike, median 0 m, all within 15 m. Fields `6` and `7` of a vehicle
+  give its type again; `4` and `8` held the same values on all 187.
+
+So type `2` is the e-bike, and the collector asks for `1` and `2`. Type `3`
+held nothing there and stays unasked: it may be a moped (Dott took over
+TIER, which ran them), which the map would show as a bike, and a type past
+`3` has the whole stream refused. The map gives an e-bike no charge, range or price, so
+it has none: never a scooter's battery range nor the listed scooter price
+(docs/bikes-beta.md). In the Swiss towns its e-bikes take only a national
+bike's attributes (`mergeAppMap`), and none where the national feed lists
+none. The region filter keeps a box's e-bikes from being shown twice where
+it meets a town read from a public feed, as for scooters.
 
 ### Towns inside a region
 

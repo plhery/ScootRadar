@@ -14,7 +14,7 @@ import { collectVoiRegion } from './voiApp';
 
 /**
  * Bolt's, Voi's and Dott's Swiss scooters stand where their rider maps put them now, priced and
- * linked from sharedmobility.ch's national feeds. Bolt's and Voi's bikes, which their rider maps list too, take
+ * linked from sharedmobility.ch's national feeds. Bolt's, Voi's and Dott's bikes, which their rider maps list too, take
  * a national bike's attributes alone (mergeAppMap), and none where the national feed lists none. The national platform publishes Bolt and Dott about
  * every six minutes and Voi every eight, so a map of Zürich could be seven minutes old; the rider
  * maps answer with each scooter's last report. Their positions are the national feeds' where a scooter

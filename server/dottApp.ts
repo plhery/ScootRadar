@@ -4,7 +4,7 @@ import { boundsContainPoint } from '../src/lib/geo';
 import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
 import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterFeeds';
 import type { MapBounds } from '../src/lib/types';
-import { DottVehicleStream, watchRequest, type DottMapVehicle } from './dottProtocol';
+import { DOTT_EBIKE, DOTT_SCOOTER, DottVehicleStream, watchRequest, type DottMapVehicle } from './dottProtocol';
 import { Pacer } from './sweeps';
 
 export const DOTT_MAP_URL = 'https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles';
@@ -55,15 +55,20 @@ export function readDottVehicles(bounds: MapBounds, timeoutMs = 20_000): Promise
   });
 }
 
+/**
+ * The region's scooters and, since bikes came in beta, its e-bikes (vehicle_type "ebike", docs/bikes-beta.md). The map
+ * gives neither a charge nor a range: an e-bike has none, nor a price, and never a scooter's (listedPrices.ts).
+ */
 export async function collectDottRegion(system: RegionalScooterSystem): Promise<SourceVehicles> {
   await pace.turn();
   dottMapRequests.status++;
   const vehicles = await readDottVehicles(system.bounds);
   return { observedAt: Date.now(), stale: false,
-    vehicles: vehicles.filter(vehicle => vehicle.type === 1 && vehicle.region === system.dottAppRegion &&
-      boundsContainPoint(system.bounds, vehicle.lat, vehicle.lng)).map(vehicle => ({
+    vehicles: vehicles.filter(vehicle => (vehicle.type === DOTT_SCOOTER || vehicle.type === DOTT_EBIKE) &&
+      vehicle.region === system.dottAppRegion && boundsContainPoint(system.bounds, vehicle.lat, vehicle.lng)).map(vehicle => ({
       provider: 'dott', vehicle_id: `${system.id}:${vehicle.id}`, lat: vehicle.lat, lng: vehicle.lng,
       battery: null, range_m: null, deep_link: null, distance_m: null,
+      ...vehicle.type === DOTT_EBIKE && { vehicle_type: 'ebike' as const },
     })) };
 }
 

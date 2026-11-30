@@ -42,11 +42,11 @@ is refused (400, "Unknown vehicle type").
 Bird's, Veo's, Lyft's and others' public feeds), and the app maps whose answers already hold them: Bolt, Voi,
 Bird, Beam, JET (free-floating), Whoosh, Swing, GCOO, Alpaca, Kickgoing and Atom, and Lime's, whose views ask for
 its e-bikes beside its scooters in the same call since 30 November 2026, inside its scooter zones only
-(docs/lime-app-map.md, "E-bikes"). Not yet: Dott's app map, whose requests name scooters only (its vehicle type: no
-bike comes back to leave out) and would need to name e-bikes too, by a value no capture has shown yet; RideMovi's, BinBin's and Skyss's,
+(docs/lime-app-map.md, "E-bikes"), and since the same day Dott's, whose request names its e-bikes (type 2) beside
+its scooters (docs/dott-app-map.md, "E-bikes"). Not yet: RideMovi's, BinBin's and Skyss's,
 which name scooters too and would each need more requests; Ryde's bridge; docked bike shares; and towns with bikes
-and no scooters, which the coverage catalogs (compiled into the apps) leave out. Dott's bikes on the map today are
-its public feeds' (Brussels, Bristol, Bordeaux, Munich).
+and no scooters, which the coverage catalogs (compiled into the apps) leave out. Dott's bikes come from its public feeds
+(Brussels, Bristol, Bordeaux, Munich) and from its app map in the towns that read it.
 
 ## The apps
 

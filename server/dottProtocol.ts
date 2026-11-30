@@ -51,6 +51,12 @@ export function frame(message: Buffer) {
   header.writeUInt32BE(message.length, 1);
   return Buffer.concat([header, message]);
 }
+/**
+ * The vehicle types a request names. A request that names none is answered with scooters alone, and one naming a type
+ * past 3 is refused whole (gRPC 3), so only these two are asked for: in Munich on 30 November 2026 the 135 vehicles of
+ * type 1 stood on the public feed's scooters and the 52 of type 2 on its e-bikes (median 0 m, all within 15 m). Type 3 held none.
+ */
+export const DOTT_SCOOTER = 1, DOTT_EBIKE = 2;
 export function watchRequest(bounds: MapBounds) {
   return frame(Buffer.concat([
     Buffer.from([8, 1]), // MAP view; no selected-vehicle or rider data.
@@ -58,7 +64,7 @@ export function watchRequest(bounds: MapBounds) {
       messageField(1, point(bounds.north, bounds.east)),
       messageField(2, point(bounds.south, bounds.west)),
     ])),
-    messageField(3, Buffer.from([1])), // ELECTRIC_KICK_SCOOTER only.
+    messageField(3, Buffer.from([DOTT_SCOOTER, DOTT_EBIKE])), // Packed: electric kick scooters and e-bikes.
   ]));
 }
 
