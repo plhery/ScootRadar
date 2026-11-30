@@ -152,10 +152,10 @@ the kind; until then they are the website's.
 
 For release 1.5.5:
 
-- **Finding, not "No bikes here".** The apps say "Finding bikes…" only while their request is out: an answer that
-  holds no bike yet but says it is refreshing (a Lime group swept for bikes for the first time, docs/bikes-beta.md,
-  "Lime's bikes on demand") gets "No bikes here right now". They should keep "Finding bikes…" while the view is still
-  loading, until an answer that is not refreshing holds none.
+- **Finding, not "No bikes here".** Done on main for 1.5.5 (both apps, 30 November 2026): with Bikes or Both chosen,
+  an answer that holds none of them yet but says it is refreshing (a Lime group swept for bikes for the first time,
+  docs/bikes-beta.md, "Lime's bikes on demand") keeps "Finding bikes…" (or "Finding vehicles…"), until an answer that
+  is not refreshing holds none. Scooters keep their words. 1.5.4 says "No bikes here right now" there.
 - **Search.** The apps' search lists the towns of bikes alone (Paris, the 16 public-feed towns and Lime's 19) only from
   the release whose generated catalogs carry them; until then a rider finds them on the website only.
 - **Bike bounds.** A scooter town whose bikes reach past its box (London, Birmingham, Coventry, Port Phillip, St.

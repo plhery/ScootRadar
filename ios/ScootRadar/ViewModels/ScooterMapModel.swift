@@ -987,6 +987,11 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
             if let status = ScooterDockStatus.updating(fadedApps) {
                 return .finding(chips: dockChips, notices: dockNotices, status: status)
             }
+            // Bikes whose answer is still refreshing, as a Lime group's first sweep for its e-bikes: none found yet is
+            // not "No bikes here" until an answer that is not refreshing holds none (docs/bikes-beta.md).
+            if vehicleChoice.includesBikes, responseMetadata?.refreshing == true {
+                return .finding(chips: dockChips, notices: dockNotices)
+            }
         }
 
         let isOverview = responseMetadata?.overview == true

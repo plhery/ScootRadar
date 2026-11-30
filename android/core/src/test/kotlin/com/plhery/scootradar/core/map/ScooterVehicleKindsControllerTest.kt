@@ -8,6 +8,7 @@ import com.plhery.scootradar.core.model.RentalCurfew
 import com.plhery.scootradar.core.model.Scooter
 import com.plhery.scootradar.core.model.ScooterCountContext
 import com.plhery.scootradar.core.model.ScooterDockContent
+import com.plhery.scootradar.core.model.ScooterDockHint
 import com.plhery.scootradar.core.model.ScooterDockLine
 import com.plhery.scootradar.core.model.ScooterDockNotice
 import com.plhery.scootradar.core.model.ScooterLanguage
@@ -222,6 +223,31 @@ class ScooterVehicleKindsControllerTest {
         assertEquals("Finding vehicles…", model.findingTitle)
         assertEquals("No vehicle data here yet", model.noDataTitle)
         assertEquals("Waiting for vehicle data", model.waitingTitle)
+    }
+
+    /**
+     * Bikes whose answer is still refreshing, as a Lime group's first sweep for its e-bikes, are still being found: "No bikes
+     * here" waits for an answer that is not refreshing. Scooters keep their words.
+     */
+    @Test
+    fun anEmptyViewOfBikesIsStillFindingWhileItsAnswerIsRefreshing() = runTest {
+        val refreshing = ScooterResponseMetadata(partial = false, stale = true, failedSources = emptyList(), refreshing = true, followUpMs = 60_000)
+        val api = StubScooterAPI(ScooterResponse(vehicles = emptyList(), meta = refreshing))
+        val model = makeController(api)
+        model.updateViewport(zurich, zoom = 16)
+        assertTrue(waitUntil { api.calls >= 1 && !model.isLoading.value })
+        assertEquals(ScooterDockHint.EmptyArea, (model.dock as ScooterDockContent.Summary).summary.hint)
+
+        model.setVehicleKinds(Bikes)
+        assertTrue(waitUntil { api.lastKinds == Bikes && !model.isLoading.value })
+        assertTrue("Expected Finding bikes…, not ${model.dock}", model.dock is ScooterDockContent.Finding)
+        assertEquals("Finding bikes…", model.findingTitle)
+
+        // Its sweep over, none: no bikes here.
+        api.setResponse(ScooterResponse(vehicles = emptyList(), meta = ScooterResponseMetadata(partial = false, stale = false, failedSources = emptyList())))
+        model.setVehicleKinds(Both)
+        assertTrue(waitUntil { api.lastKinds == Both && !model.isLoading.value })
+        assertEquals(ScooterDockHint.EmptyArea, (model.dock as ScooterDockContent.Summary).summary.hint)
     }
 
     @Test

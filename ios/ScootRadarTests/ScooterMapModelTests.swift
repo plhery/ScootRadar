@@ -2394,6 +2394,33 @@ extension ScooterMapModelTests {
         XCTAssertEqual(summary.showAllTitle, String(localized: "Show all"))
     }
 
+    /// Bikes whose answer is still refreshing, as a Lime group's first sweep for its e-bikes, are still being found:
+    /// "No bikes here" waits for an answer that is not refreshing. Scooters keep their words.
+    func testAnEmptyViewOfBikesIsStillFindingWhileItsAnswerIsRefreshing() async {
+        let refreshing = ScooterResponseMetadata(partial: false, stale: true, failedSources: [], refreshing: true, followUpMs: 60_000)
+        let api = StubScooterAPI(response: ScooterResponse(vehicles: [], meta: refreshing))
+        let model = makeModel(api: api)
+        model.updateViewport(zurichRegion, zoom: 16)
+        var loaded = await waitUntil { await api.snapshot().calls >= 1 && model.lastUpdated != nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+        guard case let .summary(scooters) = model.dock else { return XCTFail("Expected the dock summary") }
+        XCTAssertEqual(scooters.hint, .emptyArea)
+
+        model.vehicleChoice = .bikes
+        loaded = await waitUntil { await api.vehiclesAsked().last == .bikes && !model.isLoading }
+        XCTAssertTrue(loaded)
+        guard case .finding = model.dock else { return XCTFail("Expected Finding bikes…, not \(model.dock)") }
+        XCTAssertEqual(model.vehicleChoice.findingText, String(localized: "Finding bikes…"))
+
+        // Its sweep over, none: no bikes here.
+        await api.setResponse(ScooterResponse(vehicles: [], meta: ScooterResponseMetadata(partial: false, failedSources: [])))
+        model.vehicleChoice = .both
+        loaded = await waitUntil { await api.vehiclesAsked().last == .both && !model.isLoading }
+        XCTAssertTrue(loaded)
+        guard case let .summary(none) = model.dock else { return XCTFail("Expected the dock summary") }
+        XCTAssertEqual(none.hint, .emptyArea)
+    }
+
     func testEmptyCoveredAreaSaysSoOnlyOnceItsDataHasLoaded() async {
         let api = StubScooterAPI(response: ScooterResponse(vehicles: []))
         let model = makeModel(api: api)

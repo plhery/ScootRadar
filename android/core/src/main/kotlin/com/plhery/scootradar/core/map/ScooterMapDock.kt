@@ -350,6 +350,11 @@ val ScooterMapController.dock: ScooterDockContent
             if (isFilling) {
                 return ScooterDockContent.Finding(chips = dockChips, notices = dockNotices, status = ScooterDockStatus.Updating.of(fadedApps))
             }
+            // Bikes whose answer is still refreshing, as a Lime group's first sweep for its e-bikes: none found yet is
+            // not "No bikes here" until an answer that is not refreshing holds none (docs/bikes-beta.md).
+            if (vehicleKinds.value.includesBikes && responseMetadata.value?.refreshing == true) {
+                return ScooterDockContent.Finding(chips = dockChips, notices = dockNotices)
+            }
         }
 
         val isOverview = responseMetadata.value?.overview == true
