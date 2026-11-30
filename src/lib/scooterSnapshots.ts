@@ -142,9 +142,10 @@ export interface MobilitySnapshot {
   version: 1;
   updatedAt: number;
   feeds: FeedSnapshot[];
-  // feedIds lists the feeds the city totals were built from. keepUntil: when the oldest data they
-  // count of a feed whose data may be kept only so long passes its cap (buildCityOverview).
-  overview: { generatedAt: number; feedIds: string[]; cities: CityTotals[]; keepUntil?: number };
+  // feedIds lists the feeds the city totals were built from, waitingFeedIds those of them not yet
+  // collected once (cityOverviewSteps). keepUntil: when the oldest data they count of a feed whose
+  // data may be kept only so long passes its cap (buildCityOverview).
+  overview: { generatedAt: number; feedIds: string[]; waitingFeedIds?: string[]; cities: CityTotals[]; keepUntil?: number };
 }
 
 function emptyHealth(): ScooterFetchMetadata {
@@ -321,6 +322,9 @@ export function overviewNeedsRefresh(snapshot: Pick<MobilitySnapshot, 'overview'
   const built = new Set(snapshot.overview.feedIds);
   if (built.size !== feeds.length || feeds.some(feed => !built.has(feed.id))) return true;
   if (now - snapshot.overview.generatedAt < OVERVIEW_RECOVERY_MS) return false;
+  // A feed the totals were built before its first collection, which has had one since.
+  const waiting = new Set(snapshot.overview.waitingFeedIds);
+  if (waiting.size && feeds.some(feed => waiting.has(feed.id) && feed.attemptedAt > 0)) return true;
   const recovered = new Set(feeds.filter(feed => !feed.failed && counts(feed)).map(feed => feed.id));
   return snapshot.overview.cities.some(city => [...city.failedSources, ...city.bikeFailedSources ?? []].some(id => recovered.has(id)));
 }
@@ -444,6 +448,10 @@ export function buildCityOverview(feeds: FeedSnapshot[], now: number,
 export function* cityOverviewSteps(feeds: FeedSnapshot[], now: number, countsUnpaused: (feed: FeedSnapshot) => boolean,
   retention?: (feedId: string) => number | undefined): Generator<void, MobilitySnapshot['overview']> {
   const counts = (feed: FeedSnapshot) => countsUnpaused(feed) && (showsPositions(feed, now) || !snapshotPaused(feed, now));
+  // A feed not yet collected since the cache registered it, as one the catalog added before a restart, is on its
+  // way, not failed: its source is stale in its towns' health, until a build after its first collection
+  // (overviewNeedsRefresh). Named failed, it showed as down in the town totals for the first minutes.
+  const waiting = new Set(feeds.filter(feed => !feed.skipped && !feed.attemptedAt).map(feed => feed.id));
   const totals = new Map<string, CityTotals>();
   for (const city of [...regionalCities, ...SWISS_SCOOTER_AREAS]) {
     const country = regionalCities.find(candidate => candidate.id === city.id)?.country;
@@ -452,9 +460,9 @@ export function* cityOverviewSteps(feeds: FeedSnapshot[], now: number, countsUnp
     // apart, to a request for bikes.
     const near = feeds.filter(feed => (countrySource ? feed.source === countrySource : isSwissSource(feed.source)) &&
       coverageIntersects(feed.coverage, city.bounds));
-    const health = healthFor(near.filter(feed => !isBikesOnlyFeed(feed)), now, counts);
+    const health = healthFor(near.filter(feed => !isBikesOnlyFeed(feed)), now, counts, waiting);
     const bikeFeeds = near.filter(isBikesOnlyFeed);
-    const bikeFailedSources = bikeFeeds.length ? healthFor(bikeFeeds, now, counts).failedSources : [];
+    const bikeFailedSources = bikeFeeds.length ? healthFor(bikeFeeds, now, counts, waiting).failedSources : [];
     totals.set(city.id, { id: city.id, city: city.city, lat: city.center[0], lng: city.center[1],
       batteries: {}, reaches: {}, joint: {}, batteryOnly: [], bikes: {}, sources: health.sources, failedSources: health.failedSources,
       ...(bikeFailedSources.length ? { bikeFailedSources } : {}) });
@@ -498,8 +506,8 @@ export function* cityOverviewSteps(feeds: FeedSnapshot[], now: number, countsUnp
     yield;
   }
   for (const total of totals.values()) total.batteryOnly!.sort();
-  return { generatedAt: now, feedIds: feeds.map(feed => feed.id), cities: [...totals.values()].sort((a, b) => a.id.localeCompare(b.id)),
-    ...(keepUntil < Infinity ? { keepUntil } : {}) };
+  return { generatedAt: now, feedIds: feeds.map(feed => feed.id), ...(waiting.size ? { waitingFeedIds: [...waiting] } : {}),
+    cities: [...totals.values()].sort((a, b) => a.id.localeCompare(b.id)), ...(keepUntil < Infinity ? { keepUntil } : {}) };
 }
 
 /**
@@ -532,7 +540,9 @@ function joinStatus(previous: FeedSourceStatus, status: FeedSourceStatus): FeedS
 export function joinCityOverviews(a: MobilitySnapshot['overview'], b: MobilitySnapshot['overview']): MobilitySnapshot['overview'] {
   const others = new Map(b.cities.map(city => [city.id, city]));
   const keepUntil = Math.min(a.keepUntil ?? Infinity, b.keepUntil ?? Infinity);
+  const waitingFeedIds = [...a.waitingFeedIds ?? [], ...b.waitingFeedIds ?? []];
   return { generatedAt: Math.min(a.generatedAt, b.generatedAt), feedIds: [...a.feedIds, ...b.feedIds],
+    ...(waitingFeedIds.length ? { waitingFeedIds } : {}),
     cities: a.cities.map(city => {
       const other = others.get(city.id);
       if (!other) return city;
@@ -637,6 +647,14 @@ function overviewResponse(snapshot: MobilitySnapshot, query: FeedQuery, zoom: nu
   const attempted = Object.values(meta.sources).filter(source => source !== 'skipped');
   // As at street zoom: an operator whose feed fails is named, so the map says it is not sharing data.
   const failing = new Set(snapshot.feeds.filter(failedAtOperator).map(feed => feed.id));
+  // Every feed in view not yet collected when the totals were built, as when the cache starts without saved
+  // feeds: unavailable, as before cityOverviewSteps took them as on their way, rather than an empty map.
+  const waiting = new Set(snapshot.overview.waitingFeedIds);
+  const inView = waiting.size ? snapshot.feeds.filter(feed => !feed.skipped && (bikes || !isBikesOnlyFeed(feed)) &&
+    coverageIntersects(feed.coverage, query.bounds)) : [];
+  if (inView.length > 0 && inView.every(feed => waiting.has(feed.id) && !failing.has(feed.id))) {
+    throw new ScooterFeedsUnavailableError(inView.map(feed => feed.id));
+  }
   if (attempted.length > 0 && attempted.every(source => source === 'failed') && !meta.failedSources.some(id => failing.has(id))) {
     throw new ScooterFeedsUnavailableError(meta.failedSources);
   }

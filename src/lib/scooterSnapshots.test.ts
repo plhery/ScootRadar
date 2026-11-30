@@ -59,6 +59,25 @@ describe('persistent map snapshots', () => {
     expect(overviewNeedsRefresh(cached, [feed(), voi], counted + OVERVIEW_RECOVERY_MS)).toBe(false);
   });
 
+  it('says a feed added before a restart is on its way in the city totals, not failed, and counts it once collected', () => {
+    // As the cache starts with a feed the catalog added: registered, never collected (feedDefinitions.ts).
+    const placeholder = { ...voi, vehicles: [], observedAt: 0, attemptedAt: 0, failed: true, stale: true };
+    const started = buildCityOverview([feed(), placeholder], now);
+    const lyonTotals = started.cities.find(city => city.id === 'fr:Lyon')!;
+    expect(lyonTotals.failedSources).toEqual([]);
+    expect(lyonTotals.sources.france).toBe('stale');
+    expect(started.waitingFeedIds).toEqual(['france:voi_lyon']);
+    const cached = { version: 1 as const, updatedAt: now, feeds: [feed(), placeholder], overview: started };
+    expect(overviewNeedsRefresh(cached, [feed(), placeholder], now + OVERVIEW_RECOVERY_MS)).toBe(false);
+    expect(overviewNeedsRefresh(cached, [feed(), voi], now + OVERVIEW_RECOVERY_MS - 1)).toBe(false);
+    expect(overviewNeedsRefresh(cached, [feed(), voi], now + OVERVIEW_RECOVERY_MS)).toBe(true);
+    // Its first collection failed: named failed from the next build.
+    const down = { ...placeholder, attemptedAt: now + 1, failed: true };
+    expect(overviewNeedsRefresh(cached, [feed(), down], now + OVERVIEW_RECOVERY_MS)).toBe(true);
+    expect(buildCityOverview([feed(), down], now + OVERVIEW_RECOVERY_MS).cities.find(city => city.id === 'fr:Lyon')!.failedSources)
+      .toEqual(['france:voi_lyon']);
+  });
+
   it('drops the counts of a retired feed from the city totals', () => {
     const cached = persistCycle(snapshot([feed(), voi]), [feed()], now + 60_000);
     expect(querySnapshot(cached, query, 8, now + 60_000).providers).toEqual({ dott: 2 });
