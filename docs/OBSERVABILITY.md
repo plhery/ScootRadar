@@ -592,7 +592,12 @@ stand in for their national feeds: on standby they list nothing by design.
   Whoosh says is closed for the season (Almaty, Astana and Zapopan from 24 October
   2026) is paused the same way until Whoosh says it is open again.
 - **Feeds that list nothing at all.** Bird's town with no scooter and no time (read
-  as an empty town since its Canadian feeds), a Dott region it has paused (403
+  as an empty town since its Canadian feeds), Bird's town left with a few scooters
+  still listed, none of which could be rented in the last day (`isLeftoverStatus`:
+  Bird's time is its newest scooter's report, so St. Louis, Palermo and Santa Monica,
+  whose last scooters were reserved, disabled, flat or days silent, expired as feeds
+  that stopped until 30 November 2026, Santa Monica again each time a flat one called
+  in; SCOOTRADAR-CACHE-6J), a Dott region it has paused (403
   `ERR_REGION_OFFLINE`) and a feed without a scooter type are skipped: they have no
   state, but count as empty, so a town Bird leaves for good is reported. Swiss systems
   sharedmobility.ch keeps listing after their operator stopped (Bird in Biel) are

@@ -4,7 +4,7 @@ import { upstreamJsonCache } from './upstreamJsonCache';
 import { REGIONAL_SCOOTER_CITIES, REGIONAL_SCOOTER_SYSTEMS, searchRegionalScooterCities, serviceAreas } from './regionalScooterSystems';
 import { buildCityOverview, type FeedSnapshot } from './scooterSnapshots';
 import { activeSeasonalPause, feedPaused } from './seasonalPauses';
-import { isEmptyUndatedStatus } from './feedValidation';
+import { isEmptyUndatedStatus, isLeftoverStatus } from './feedValidation';
 import { filterReturningParking, normalizeParkingLocations } from './parking';
 import { namedCities } from '@/app/api/geocode/cities';
 
@@ -147,6 +147,39 @@ describe('Canada', () => {
     expect(isEmptyUndatedStatus({ last_updated: 0, data: { vehicles: [] } })).toBe(true);
     expect(isEmptyUndatedStatus({ last_updated: '0', data: { bikes: [] } })).toBe(false);
     expect(isEmptyUndatedStatus(null)).toBe(false);
+  });
+
+  it('shows a town Bird has left with a few scooters still listed as empty, and still fails one whose scooters stopped calling in today', async () => {
+    // Bird's time is its newest scooter's report. Santa Monica on 30 November 2026: a flat scooter called in that
+    // evening, the one with charge last on 25 November.
+    const now = Math.floor(Date.now() / 1000);
+    const scooter = (id: string, ageS: number, rest: object = {}) => ({ bike_id: id, lat: 53.54, lon: -113.49, is_disabled: false,
+      is_reserved: false, vehicle_type_id: BIRD_SCOOTER, last_reported: now - ageS, current_fuel_percent: 0.5, ...rest });
+    const left = { version: '2.3', ttl: 60, last_updated: now - 9000, data: { bikes: [
+      scooter('flat', 9000, { current_fuel_percent: 0 }), scooter('charged', 5 * 86400), scooter('reserved', 3600 * 30, { is_reserved: true }),
+      scooter('disabled', 3600 * 2 + 9000, { is_disabled: true })] } };
+    left.last_updated = Math.max(...left.data.bikes.map(bike => bike.last_reported));
+    expect(isLeftoverStatus(left)).toBe(true);
+    upstreamJsonCache.clear();
+    vi.stubGlobal('fetch', serveBird('bird_ca_calgary', () => left));
+    const result = await fetchScooters({ bounds: system('bird_ca_calgary').bounds, minBattery: 0, providers: new Set(['bird']) });
+    expect(result.vehicles).toEqual([]);
+    expect(result.meta).toMatchObject({ partial: false, failedSources: [], sources: { canada: 'skipped' } });
+    await expect(collector('bird_ca_calgary').collect()).resolves.toEqual({ vehicles: [], stale: false, skipped: true });
+
+    // A scooter that could be rented called in within the day, as in an outage, or a time that is not the newest
+    // report: out of date, as before.
+    const stopped = { ...left, last_updated: now - 7200, data: { bikes: [scooter('a', 7200), scooter('b', 9000)] } };
+    const undated = { ...left, last_updated: now - 6 * 86400 };
+    for (const status of [stopped, undated]) {
+      expect(isLeftoverStatus(status), JSON.stringify(status)).toBe(false);
+      upstreamJsonCache.clear();
+      vi.stubGlobal('fetch', serveBird('bird_ca_edmonton', () => status));
+      await expect(fetchScooters({ bounds: system('bird_ca_edmonton').bounds, minBattery: 0, providers: new Set(['bird']) }))
+        .rejects.toMatchObject({ failedSources: expect.arrayContaining(['canada:bird_ca_edmonton']) });
+    }
+    expect(isLeftoverStatus({ last_updated: now, data: { bikes: [] } })).toBe(false);
+    expect(isLeftoverStatus({ last_updated: now - 86400 * 2, data: { vehicles: [{ last_reported: String(now - 86400 * 2) }] } })).toBe(false);
   });
 
   it('counts the scooters of Lime\'s Calgary and Edmonton feeds under Airdrie, St. Albert and Beaumont where they stand', () => {

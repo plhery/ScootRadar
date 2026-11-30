@@ -104,6 +104,32 @@ export function isEmptyUndatedStatus(value: unknown): boolean {
   return Array.isArray(list) && list.length === 0;
 }
 
+const LEFTOVER_REPORT_AGE_MS = 24 * 3600_000;
+
+/**
+ * A status document whose time is its newest vehicle's report, as Bird's, in which no vehicle that could be rented
+ * (neither disabled nor reserved, nor out of charge) reported in the last day: a town its operator has left with a few
+ * scooters still listed, empty rather than a feed that stopped. On 30 November 2026 Bird's St. Louis listed one reserved
+ * scooter last heard on 5 November, Palermo one disabled since 13 November, and Santa Monica three, the one with charge
+ * last heard on 25 November: its time came back each time a flat one called in, and the feed expired again half an hour
+ * later, four times that day (SCOOTRADAR-CACHE-6J). Bird's busy towns list no vehicle a day old (Lisbon's 526 that
+ * night). A feed whose time stops while its scooters were reporting, as in an outage, is still out of date for a day.
+ */
+export function isLeftoverStatus(value: unknown, now = Date.now()): boolean {
+  if (!value || typeof value !== 'object') return false;
+  const { last_updated: time, data } = value as { last_updated?: unknown; data?: unknown };
+  const lists = data && typeof data === 'object' ? (data as { bikes?: unknown; vehicles?: unknown }) : {};
+  const list = lists.bikes ?? lists.vehicles;
+  if (typeof time !== 'number' || !Array.isArray(list) || !list.length) return false;
+  const vehicles = list.map(vehicle => (vehicle && typeof vehicle === 'object' ? vehicle : {}) as {
+    last_reported?: unknown; is_disabled?: unknown; is_reserved?: unknown; current_fuel_percent?: unknown;
+  });
+  const reports = vehicles.map(vehicle => vehicle.last_reported);
+  if (!reports.every((report): report is number => typeof report === 'number') || Math.max(...reports) !== time) return false;
+  return vehicles.every((vehicle, i) => vehicle.is_disabled === true || vehicle.is_reserved === true ||
+    vehicle.current_fuel_percent === 0 || now - (reports[i] as number) * 1000 > LEFTOVER_REPORT_AGE_MS);
+}
+
 export function validateVehicleStatus(value: unknown): void {
   statusObservedAt(value);
   const data = object(object(value).data);

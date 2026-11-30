@@ -1,5 +1,5 @@
 import {
-  fetchedStatusObservedAt, isAbandonedStatus, isEmptyUndatedStatus, statusObservedAt, validateDiscovery, validateRegistry, validateStations, validateTypes, validateVehicleStatus,
+  fetchedStatusObservedAt, isAbandonedStatus, isEmptyUndatedStatus, isLeftoverStatus, statusObservedAt, validateDiscovery, validateRegistry, validateStations, validateTypes, validateVehicleStatus,
 } from './feedValidation';
 import { VEHICLE_MAX_AGE_MS } from './dataFreshness';
 import { PRICES_BEFORE_TAX } from '@/generated/countries';
@@ -1466,7 +1466,7 @@ async function fetchRegionalSystemFeeds(
 
   const [status, plans, docked] = await Promise.all([
     fetchJson<StatusFeed>(statusUrl, {
-      validate: value => { if (!isEmptyUndatedStatus(value)) validateVehicleStatus(value); },
+      validate: value => { if (!isEmptyUndatedStatus(value) && !isLeftoverStatus(value)) validateVehicleStatus(value); },
       revalidate: STATUS_REVALIDATE_SECONDS,
     }),
     // Another operator's feed prices the ride at its own fares, not the ones the provider's riders pay.
@@ -1479,8 +1479,9 @@ async function fetchRegionalSystemFeeds(
   if (!Array.isArray(status.data.data?.bikes) && !Array.isArray(status.data.data?.vehicles)) {
     throw new Error(`${system.id} status contains no vehicle array`);
   }
-  // No scooter out and no time: Bird's town out of season or under snow is empty, not failing.
-  if (isEmptyUndatedStatus(status.data)) {
+  // No scooter out and no time: Bird's town out of season or under snow is empty, not failing. So is a town Bird has
+  // left with a few scooters still listed, none of which could be rented in the last day.
+  if (isEmptyUndatedStatus(status.data) || isLeftoverStatus(status.data)) {
     return { vehicles: [], stale: discovery.stale || types.stale || status.stale, skipped: true };
   }
 
