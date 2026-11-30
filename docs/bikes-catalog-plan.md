@@ -170,6 +170,20 @@ Cooltra's and Check's Dutch towns would come with a new country. Each provider n
 data/providers.json (name, colour, rental links, store ids) and, for the apps, a release: the live apps drop
 providers their build doesn't know from totals, counts and filters. The website shows them on deploy.
 
+MEVO (Inurba's bike share in Gdańsk, Gdynia and Sopot), Donkey Republic and Swabi are in data/providers.json since
+30 November 2026, as providers of bikes alone (`bikesOnly`, which keeps them out of the e-scooter copy), so that release
+1.5.5 knows them. Their feeds come after that release is live on both apps, as Deer's scooters came after the build that
+knew Deer (62416ef3). Feeds and links, read on 30 November 2026:
+
+- **MEVO:** `https://gbfs.urbansharing.com/rowermevo.pl/gbfs.json`, 648 bikes, all free; each links to
+  `rowermevo://vehicles/<id>`, and without the app the button opens its store page. Inurba's MOL Bubi in Budapest
+  (`gbfs.urbansharing.com/molbubi.hu`, 29 free bikes) waits: it is another brand, and would be a provider of its own.
+- **Donkey Republic:** `https://stables.donkey.bike/api/public/gbfs/3.0/<system>/gbfs.json` (GBFS 3.0,
+  `vehicle_status`); Copenhagen listed 4,303 bikes, 65 of them free. Links on `dnky.bike`, which its Android app claims
+  and which sends a phone without it to the app's Branch link.
+- **Swabi:** `https://gbfs.partners.fifteen.eu/gbfs/2.2/swabi/en/gbfs.json`, 899 bikes, 206 free. Links on
+  `this-product.com/swabi`, Fifteen's redirect to Swabi's page for the bike.
+
 ## Docked bike shares, for scale
 
 590 public systems answered with stations: about 177,000 stations and 465,000 docked bikes. Japan 79,000 (4

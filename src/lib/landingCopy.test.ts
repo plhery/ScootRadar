@@ -256,10 +256,11 @@ describe('what the landing page says of the snapshot', () => {
   });
 
   it('names every provider of the catalogue where it lists them', () => {
-    // The description, and the first question with its answer: what a search brings up.
+    // The description, and the first question with its answer: what a search brings up. Of scooters: the bike
+    // shares with no scooters, as MEVO, are not named there.
     for (const locale of LANDING_LOCALES) {
       const { meta, faq: { items: [first] } } = LANDING_COPY[locale];
-      for (const { name } of Object.values(PROVIDERS)) {
+      for (const { name } of Object.values(PROVIDERS).filter(provider => !provider.bikesOnly)) {
         const short = name.split(' / ')[0];
         expect(meta.description(0, 0, 0), locale).toContain(short);
         expect(`${first.question} ${first.answer}`, locale).toContain(short);

@@ -44,6 +44,9 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
     case alpaca
     case dart
     case ridemovi
+    case mevo
+    case donkey
+    case swabi
 
     var id: String { rawValue }
 
@@ -89,6 +92,9 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         case .alpaca: "Alpaca"
         case .dart: "DART"
         case .ridemovi: "RideMovi"
+        case .mevo: "MEVO"
+        case .donkey: "Donkey Republic"
+        case .swabi: "Swabi"
         }
     }
 
@@ -134,6 +140,9 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         case .alpaca: "A"
         case .dart: "Da"
         case .ridemovi: "RM"
+        case .mevo: "Me"
+        case .donkey: "Do"
+        case .swabi: "Sb"
         }
     }
 
@@ -163,6 +172,7 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         case .deer: OperatorApp(link: URL(string: "https://deer.tswm.link/")!, appStore: URL(string: "https://apps.apple.com/app/id1455718957")!)
         case .alpaca: OperatorApp(link: URL(string: "https://alpaca.kr/")!, appStore: URL(string: "https://apps.apple.com/app/id1328860619")!)
         case .ridemovi: OperatorApp(link: URL(string: "https://ridemovi.app.link/ZduGyMtOD6")!, appStore: URL(string: "https://apps.apple.com/app/id1503536800")!)
+        case .mevo: OperatorApp(link: URL(string: "https://rowermevo.pl/")!, appStore: URL(string: "https://apps.apple.com/app/id6452801246")!)
         default: nil
         }
     }
@@ -211,6 +221,9 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         case .alpaca: UIColor(red: 1.000000, green: 0.431373, blue: 0.207843, alpha: 1)
         case .dart: UIColor(red: 0.039216, green: 0.517647, blue: 1.000000, alpha: 1)
         case .ridemovi: UIColor(red: 0.952941, green: 0.419608, blue: 0.129412, alpha: 1)
+        case .mevo: UIColor(red: 0.231373, green: 0.356863, blue: 0.858824, alpha: 1)
+        case .donkey: UIColor(red: 0.760784, green: 0.254902, blue: 0.047059, alpha: 1)
+        case .swabi: UIColor(red: 0.356863, green: 0.419608, blue: 0.501961, alpha: 1)
         }
     }
 
@@ -226,10 +239,12 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         (.elerent, [], ["elerent"]),
         (.whoosh, [], ["whoosh_"]),
         (.alpaca, [], ["alpaca_"]),
+        (.donkey, [], ["donkey_"]),
         (.naolib, [], ["naolib"]),
         (.zippy, [], ["zippy_"]),
         (.binbin, [], ["binbin"]),
         (.swing, [], ["swing_"]),
+        (.swabi, [], ["swabi_"]),
         (.beryl, [], ["beryl"]),
         (.hoppy, [], ["hoppy"]),
         (.saham, [], ["saham"]),
@@ -238,6 +253,7 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         (.gcoo, [], ["gcoo_"]),
         (.deer, [], ["deer_"]),
         (.dart, [], ["dart_"]),
+        (.mevo, [], ["mevo_"]),
         (.bolt, [], ["bolt"]),
         (.bird, [], ["bird"]),
         (.dott, [], ["dott"]),
@@ -325,6 +341,17 @@ extension ScooterRentalLinkPolicy {
         "alpaca": ProviderPolicy(schemes: [], httpsHosts: []),
         // DART's map links no scooter, and its app claims no link at all, neither a scheme nor an https host.
         "dart": ProviderPolicy(schemes: [], httpsHosts: []),
+        // MEVO is Inurba's bike share in Gdańsk, Gdynia and Sopot. Its feed links each bike to its app by the scheme
+        // the app claims, rowermevo://vehicles/ and the bike's id; without the app, nothing opens it, and the store
+        // page of the app does (rowermevo.pl claims no app link).
+        "mevo": ProviderPolicy(schemes: ["rowermevo"], httpsHosts: []),
+        // Donkey Republic's feeds link each bike on dnky.bike, which its Android app claims and which sends a phone
+        // without it on to the app's Branch link.
+        "donkey": ProviderPolicy(schemes: [], httpsHosts: ["dnky.bike"]),
+        // Swabi, Stadtwerke Augsburg's bike share, runs on Fifteen's system: its feed links each bike on
+        // this-product.com/swabi, the redirect Fifteen keeps for the apps it runs, which leads to Swabi's page for the
+        // bike.
+        "swabi": ProviderPolicy(schemes: [], httpsHosts: ["this-product.com"]),
     ]
 }
 

@@ -6,6 +6,8 @@ export interface ProviderConfig {
   initial: string;
   /** The operator's app, for scooters whose feed gives no link: a universal link the app claims, whose page sends a phone without the app to its store. Spin's site is the one link no app claims. */
   app?: { link: string; appStoreId: number };
+  /** A bike share with no scooters, which the website's words for scooters (the landing page's) do not name. */
+  bikesOnly?: true;
 }
 
 const PROVIDER_DEFINITIONS = {
@@ -49,6 +51,9 @@ const PROVIDER_DEFINITIONS = {
   alpaca: { name: "Alpaca", color: "#ff6e35", initial: "A", app: { link: "https://alpaca.kr/", appStoreId: 1328860619 } },
   dart: { name: "DART", color: "#0a84ff", initial: "Da" },
   ridemovi: { name: "RideMovi", color: "#f36b21", initial: "RM", app: { link: "https://ridemovi.app.link/ZduGyMtOD6", appStoreId: 1503536800 } },
+  mevo: { name: "MEVO", color: "#3b5bdb", initial: "Me", app: { link: "https://rowermevo.pl/", appStoreId: 6452801246 }, bikesOnly: true },
+  donkey: { name: "Donkey Republic", color: "#c2410c", initial: "Do", bikesOnly: true },
+  swabi: { name: "Swabi", color: "#5b6b80", initial: "Sb", bikesOnly: true },
 } as const;
 
 export type ProviderKey = keyof typeof PROVIDER_DEFINITIONS;
@@ -72,10 +77,12 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   elerent: {"prefixes":["elerent"]},
   whoosh: {"prefixes":["whoosh_"]},
   alpaca: {"prefixes":["alpaca_"]},
+  donkey: {"prefixes":["donkey_"]},
   naolib: {"prefixes":["naolib"]},
   zippy: {"prefixes":["zippy_"]},
   binbin: {"prefixes":["binbin"]},
   swing: {"prefixes":["swing_"]},
+  swabi: {"prefixes":["swabi_"]},
   beryl: {"prefixes":["beryl"]},
   hoppy: {"prefixes":["hoppy"]},
   saham: {"prefixes":["saham"]},
@@ -84,6 +91,7 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   gcoo: {"prefixes":["gcoo_"]},
   deer: {"prefixes":["deer_"]},
   dart: {"prefixes":["dart_"]},
+  mevo: {"prefixes":["mevo_"]},
   bolt: {"prefixes":["bolt"]},
   bird: {"prefixes":["bird"]},
   dott: {"prefixes":["dott"]},
@@ -179,4 +187,14 @@ export const RENTAL_LINK_POLICIES: Record<string, RentalLinkPolicy> = {
   alpaca: { schemes: [], httpsHosts: [] },
   // DART's map links no scooter, and its app claims no link at all, neither a scheme nor an https host.
   dart: { schemes: [], httpsHosts: [] },
+  // MEVO is Inurba's bike share in Gdańsk, Gdynia and Sopot. Its feed links each bike to its app by the scheme the app
+  // claims, rowermevo://vehicles/ and the bike's id; without the app, nothing opens it, and the store page of the app
+  // does (rowermevo.pl claims no app link).
+  mevo: { schemes: ["rowermevo"], httpsHosts: [] },
+  // Donkey Republic's feeds link each bike on dnky.bike, which its Android app claims and which sends a phone without
+  // it on to the app's Branch link.
+  donkey: { schemes: [], httpsHosts: ["dnky.bike"] },
+  // Swabi, Stadtwerke Augsburg's bike share, runs on Fifteen's system: its feed links each bike on
+  // this-product.com/swabi, the redirect Fifteen keeps for the apps it runs, which leads to Swabi's page for the bike.
+  swabi: { schemes: [], httpsHosts: ["this-product.com"] },
 };

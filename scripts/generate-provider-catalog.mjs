@@ -88,6 +88,11 @@ function validateCatalog() {
     if (provider.switzerland !== undefined && provider.switzerland !== true) {
       throw new Error(`Provider ${provider.key}: switzerland is true or left out`);
     }
+    // A bike share with no scooters (docs/bikes-catalog-plan.md, "Providers the apps don't know"): known to the apps,
+    // so that its bikes count and filter in them, but named in none of the website's words for scooters.
+    if (provider.bikesOnly !== undefined && provider.bikesOnly !== true) {
+      throw new Error(`Provider ${provider.key}: bikesOnly is true or left out`);
+    }
     const matchers = provider.systemIds ?? {};
     if (!(matchers.exact?.length || matchers.prefixes?.length)) {
       throw new Error(`Provider ${provider.key} needs a system ID matcher`);
@@ -147,7 +152,8 @@ const matcherOrder = [...providers].sort((a, b) => longestPrefix(b) - longestPre
 function typescriptCatalog() {
   const entries = providers.map(provider => (
     `  ${provider.key}: { name: ${JSON.stringify(provider.name)}, color: ${JSON.stringify(provider.color)}, initial: ${JSON.stringify(provider.initial)}`
-    + `${provider.app ? `, app: { link: ${JSON.stringify(provider.app.link)}, appStoreId: ${provider.app.appStoreId} }` : ''} },`
+    + `${provider.app ? `, app: { link: ${JSON.stringify(provider.app.link)}, appStoreId: ${provider.app.appStoreId} }` : ''}`
+    + `${provider.bikesOnly ? ', bikesOnly: true' : ''} },`
   )).join('\n');
   const matchers = matcherOrder.map(provider => (
     `  ${provider.key}: ${JSON.stringify(provider.systemIds ?? {})},`
@@ -167,6 +173,8 @@ export interface ProviderConfig {
   initial: string;
   /** The operator's app, for scooters whose feed gives no link: a universal link the app claims, whose page sends a phone without the app to its store. Spin's site is the one link no app claims. */
   app?: { link: string; appStoreId: number };
+  /** A bike share with no scooters, which the website's words for scooters (the landing page's) do not name. */
+  bikesOnly?: true;
 }
 
 const PROVIDER_DEFINITIONS = {
