@@ -1052,6 +1052,99 @@
         "east": 2.1199
       },
       "discoveryUrl": "https://api.voiapp.io/gbfs/fr/6bb6b5dc-1cda-4da7-9216-d3023a0bc54a/v2/355/gbfs.json"
+    },
+    {
+      "id": "voi_fr_421",
+      "provider": "voi",
+      "city": "Nantes Métropole",
+      "center": [
+        47.2184,
+        -1.5536
+      ],
+      "bounds": {
+        "south": 47.1165,
+        "north": 47.3145,
+        "west": -1.7268,
+        "east": -1.4251
+      },
+      "discoveryUrl": "https://api.voiapp.io/gbfs/fr/6bb6b5dc-1cda-4da7-9216-d3023a0bc54a/v2/421/gbfs.json",
+      "bikesOnly": true
+    },
+    {
+      "id": "voi_fr_406",
+      "provider": "voi",
+      "city": "Saint-Genis-Laval",
+      "center": [
+        45.6953,
+        4.7929
+      ],
+      "bounds": {
+        "south": 45.6407,
+        "north": 45.7144,
+        "west": 4.7741,
+        "east": 4.8368
+      },
+      "discoveryUrl": "https://api.voiapp.io/gbfs/fr/6bb6b5dc-1cda-4da7-9216-d3023a0bc54a/v2/406/gbfs.json",
+      "aliases": [
+        "V'Lônes"
+      ],
+      "bikesOnly": true
+    },
+    {
+      "id": "pony_fr_nice",
+      "provider": "pony",
+      "city": "Nice",
+      "center": [
+        43.7034,
+        7.2663
+      ],
+      "bounds": {
+        "south": 43.5579,
+        "north": 43.8021,
+        "west": 7.0514,
+        "east": 7.5172
+      },
+      "discoveryUrl": "https://proxy.transport.data.gouv.fr/resource/pony-nice-gbfs/gbfs.json",
+      "bikesOnly": true
+    },
+    {
+      "id": "pony_fr_pays_basque",
+      "provider": "pony",
+      "city": "Pays Basque",
+      "center": [
+        43.4929,
+        -1.4748
+      ],
+      "bounds": {
+        "south": 43.3575,
+        "north": 43.5322,
+        "west": -1.7793,
+        "east": -1.4587
+      },
+      "discoveryUrl": "https://proxy.transport.data.gouv.fr/resource/pony-pays-basque-gbfs/gbfs.json",
+      "aliases": [
+        "Bayonne",
+        "Biarritz",
+        "Anglet"
+      ],
+      "bikesOnly": true
+    },
+    {
+      "id": "pony_fr_limoges",
+      "provider": "pony",
+      "city": "Limoges",
+      "center": [
+        45.8336,
+        1.2611
+      ],
+      "bounds": {
+        "south": 45.815,
+        "north": 45.8751,
+        "west": 1.2274,
+        "east": 1.316
+      },
+      "discoveryUrl": "https://proxy.transport.data.gouv.fr/resource/pony-limoges-gbfs/gbfs.json",
+      "bikesOnly": true
     }
   ]
 }

@@ -322,6 +322,46 @@
       "bikesOnly": true
     },
     {
+      "id": "dott_be_gent",
+      "country": "BE",
+      "provider": "dott",
+      "city": "Gent",
+      "center": [
+        51.0543,
+        3.7174
+      ],
+      "bounds": {
+        "south": 50.9925,
+        "north": 51.1193,
+        "west": 3.6485,
+        "east": 3.8078
+      },
+      "discoveryUrl": "https://gbfs.api.ridedott.com/public/v2/ghent/gbfs.json",
+      "aliases": [
+        "Ghent",
+        "Gand"
+      ],
+      "bikesOnly": true
+    },
+    {
+      "id": "dott_be_mons",
+      "country": "BE",
+      "provider": "dott",
+      "city": "Mons",
+      "center": [
+        50.4542,
+        3.9567
+      ],
+      "bounds": {
+        "south": 50.4306,
+        "north": 50.4825,
+        "west": 3.9184,
+        "east": 4.007
+      },
+      "discoveryUrl": "https://gbfs.api.ridedott.com/public/v2/mons/gbfs.json",
+      "bikesOnly": true
+    },
+    {
       "id": "bolt_be_app_290",
       "country": "BE",
       "provider": "bolt",

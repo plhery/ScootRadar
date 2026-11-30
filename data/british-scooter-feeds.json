@@ -369,6 +369,45 @@
       "discoveryUrl": "https://gbfs.api.ridedott.com/public/v2/nottingham/gbfs.json"
     },
     {
+      "id": "dott_gb_colchester",
+      "country": "GB",
+      "provider": "dott",
+      "city": "Colchester",
+      "center": [
+        51.8959,
+        0.8919
+      ],
+      "bounds": {
+        "south": 51.8478,
+        "north": 51.9351,
+        "west": 0.8251,
+        "east": 0.9725
+      },
+      "discoveryUrl": "https://gbfs.api.ridedott.com/public/v2/colchester/gbfs.json",
+      "bikesOnly": true
+    },
+    {
+      "id": "dott_gb_brunel_university",
+      "country": "GB",
+      "provider": "dott",
+      "city": "Uxbridge",
+      "center": [
+        51.5463,
+        -0.4786
+      ],
+      "bounds": {
+        "south": 51.5035,
+        "north": 51.5522,
+        "west": -0.4856,
+        "east": -0.4303
+      },
+      "discoveryUrl": "https://gbfs.api.ridedott.com/public/v2/brunel-university/gbfs.json",
+      "aliases": [
+        "Brunel University"
+      ],
+      "bikesOnly": true
+    },
+    {
       "id": "voi_gb_app_219",
       "provider": "voi",
       "city": "Kettering",

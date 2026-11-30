@@ -3328,6 +3328,110 @@
       "bikesOnly": true
     },
     {
+      "id": "veo_us_urbana_champaign",
+      "country": "US",
+      "provider": "veo",
+      "city": "Urbana-Champaign",
+      "region": "IL",
+      "timeZone": "America/Chicago",
+      "center": [
+        40.1106,
+        -88.2272
+      ],
+      "bounds": {
+        "south": 40.0808,
+        "north": 40.1577,
+        "west": -88.3294,
+        "east": -88.1551
+      },
+      "discoveryUrl": "https://cluster-prod.veoride.com/api/shares/name/iuc/gbfs",
+      "aliases": [
+        "Champaign",
+        "Urbana"
+      ],
+      "bikesOnly": true
+    },
+    {
+      "id": "veo_us_college_station",
+      "country": "US",
+      "provider": "veo",
+      "city": "College Station",
+      "region": "TX",
+      "timeZone": "America/Chicago",
+      "center": [
+        30.628,
+        -96.3344
+      ],
+      "bounds": {
+        "south": 30.5898,
+        "north": 30.6312,
+        "west": -96.4164,
+        "east": -96.3242
+      },
+      "discoveryUrl": "https://cluster-prod.veoride.com/api/shares/name/tam/gbfs",
+      "bikesOnly": true
+    },
+    {
+      "id": "veo_us_tuscaloosa",
+      "country": "US",
+      "provider": "veo",
+      "city": "Tuscaloosa",
+      "region": "AL",
+      "timeZone": "America/Chicago",
+      "center": [
+        33.2098,
+        -87.5692
+      ],
+      "bounds": {
+        "south": 33.1919,
+        "north": 33.2251,
+        "west": -87.5709,
+        "east": -87.5214
+      },
+      "discoveryUrl": "https://cluster-prod.veoride.com/api/shares/name/ala/gbfs",
+      "bikesOnly": true
+    },
+    {
+      "id": "veo_us_corvallis",
+      "country": "US",
+      "provider": "veo",
+      "city": "Corvallis",
+      "region": "OR",
+      "timeZone": "America/Los_Angeles",
+      "center": [
+        44.5646,
+        -123.262
+      ],
+      "bounds": {
+        "south": 44.5429,
+        "north": 44.5921,
+        "west": -123.306,
+        "east": -123.2526
+      },
+      "discoveryUrl": "https://cluster-prod.veoride.com/api/shares/name/osu/gbfs",
+      "bikesOnly": true
+    },
+    {
+      "id": "veo_us_bend",
+      "country": "US",
+      "provider": "veo",
+      "city": "Bend",
+      "region": "OR",
+      "timeZone": "America/Los_Angeles",
+      "center": [
+        44.0582,
+        -121.3153
+      ],
+      "bounds": {
+        "south": 44.0064,
+        "north": 44.094,
+        "west": -121.3625,
+        "east": -121.2572
+      },
+      "discoveryUrl": "https://cluster-prod.veoride.com/api/shares/name/bnd/gbfs",
+      "bikesOnly": true
+    },
+    {
       "id": "gcoo_us_los_angeles",
       "country": "US",
       "provider": "gcoo",

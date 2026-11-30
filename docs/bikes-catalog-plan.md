@@ -2,9 +2,9 @@
 
 Written 30 November 2026, beside the bikes beta (docs/bikes-beta.md). Built so far: public feeds of bikes alone in
 towns that already have scooters, marked `bikesOnly` in the catalogs (src/lib/regionalScooterSystems.ts), and, since
-the evening of that day, towns with bikes and no scooters on the website, Paris first (Dott's and Voi's e-bikes,
-"Built: towns of bikes alone" below). Not built: the other towns of the table below, bike towns in the apps, and bike
-providers the apps don't know. This page is the design for them, with the counts a survey of public feeds gave that
+the evening of that day, towns with bikes and no scooters on the website: Paris first (Dott's and Voi's e-bikes),
+then the other towns of the table below from providers the apps know ("Built: towns of bikes alone" below). Not built:
+Greater Manchester, Lime's towns of e-bikes alone, bike towns in the apps, and bike providers the apps don't know. This page is the design for them, with the counts a survey of public feeds gave that
 day (GBFS only, at most one request a second per host, no rider app).
 
 ## What a bikes-only feed does today
@@ -55,7 +55,24 @@ scooters, 42 e-bikes) is a scooter gap, not a bike town.
 ### Built: towns of bikes alone
 
 Paris, from the evening of 30 November 2026: `dott_fr_paris` (4,632 e-bikes that evening) and `voi_fr_352` (4,418),
-`bikesOnly` in data/french-scooter-feeds.json, whose areas name a town no scooter system has. How it works:
+`bikesOnly` in data/french-scooter-feeds.json, whose areas name a town no scooter system has. Then, the same evening,
+the rest of the table, with the free e-bikes each feed listed then:
+
+- **France:** Voi's Nantes as Nantes Métropole (1,647; `voi_fr_421`), since our Nantes is a scooter town of two
+  small boxes, Chantrerie's and Saint-Herblain's, and a bike area must fit its town's box; Voi's V'Lônes as
+  Saint-Genis-Laval (97; `voi_fr_406`), whose middle is south of Lyon's box; Pony's Nice (152), Pays Basque (34, around
+  Bayonne and Biarritz) and Limoges (27), whose other bikes are at its stations.
+- **Denmark:** Dott's Region Hovedstaden (1,269; `dott_dk_region_h`), around København and north of its box, and
+  Roskilde (85).
+- **Belgium:** Dott's Gent (651) and Mons (126).
+- **Britain:** Dott's Colchester (553), and Brunel University as Uxbridge (54), whose middle is west of London's box.
+- **United States:** Veo's Urbana-Champaign (1,086), College Station (945), Tuscaloosa (367), Corvallis (311) and
+  Bend (209).
+
+Not added: Beryl's Greater Manchester, 62 free bikes beside about 1,040 at its stations, whose middle is on the edge
+of Salford's box; and Lime's Paris and Nice, mostly docked, which come from its rider map (step D, docs/lime-app-map.md,
+"E-bikes"). Each town's box is its bikes' spread that evening, the farthest hundredth on each side left out where it
+lay far off (College Station and Tuscaloosa had a bike in another state), plus about 500 m. How it works:
 
 - **Catalog.** `bikesOnlyProblem` accepts an area in a town of the scooters, within its bounds, as before, or in a
   town no scooter system names: a bike town, no wider than a town may be, whose middle is in no scooter town of its

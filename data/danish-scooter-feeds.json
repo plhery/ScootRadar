@@ -75,6 +75,42 @@
       "bikesOnly": true
     },
     {
+      "id": "dott_dk_region_h",
+      "country": "DK",
+      "provider": "dott",
+      "city": "Region Hovedstaden",
+      "center": [
+        55.7815,
+        12.4746
+      ],
+      "bounds": {
+        "south": 55.6019,
+        "north": 55.9191,
+        "west": 12.3262,
+        "east": 12.6059
+      },
+      "discoveryUrl": "https://gbfs.api.ridedott.com/public/v2/region-h/gbfs.json",
+      "bikesOnly": true
+    },
+    {
+      "id": "dott_dk_roskilde",
+      "country": "DK",
+      "provider": "dott",
+      "city": "Roskilde",
+      "center": [
+        55.6415,
+        12.0803
+      ],
+      "bounds": {
+        "south": 55.6209,
+        "north": 55.6788,
+        "west": 12.0236,
+        "east": 12.1528
+      },
+      "discoveryUrl": "https://gbfs.api.ridedott.com/public/v2/roskilde/gbfs.json",
+      "bikesOnly": true
+    },
+    {
       "id": "lime_dk_app_k_benhavn",
       "provider": "lime",
       "city": "København",
