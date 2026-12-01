@@ -141,6 +141,15 @@ failed on it from 19:36 UTC on 23 November, and the feed expired at 22:06 UTC
 (SCOOTRADAR-CACHE-65 again). Its west bound, and its Viña del Mar area's, went
 from -71.5704 to -71.57184.
 
+Between 18:16 UTC on 30 November 2026 and 17:46 UTC the next day, Whoosh redrew
+its Monterrey region's (`whoosh_mx_spr`) single ride area: its north edge moved
+2 km north, to 25.70503, 1.9 km past the reviewed coverage, its west edge 7.2 km
+east, to -100.35231, east of San Pedro Garza García's centre, and its south edge
+300 m north; its east edge had not moved. The sweep failed on it, and the feed
+expired at 20:16 UTC on 1 December (SCOOTRADAR-CACHE-65 again). Its north bound
+went from 25.68824 to 25.70604; the west bound stays, so a ride area that comes
+back west is still reviewed.
+
 Positions are `state.position.point.{lat,lng}`. Battery is `battery.power`;
 `battery.distanceToCharge.amount` defaults to kilometres in the app's
 amount-unit mapper. The search, though asked for `type: ["scooter"]`, lists
