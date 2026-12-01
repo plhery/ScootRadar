@@ -104,6 +104,20 @@ enum ScooterMapLook {
     /// Dots whose centres are closer than this share of their width cover each other.
     private static let overlapShare: CGFloat = 0.7
 
+    /// Metres across one point of a map at this zoom level, as ScooterMapView reckons its level from the width it
+    /// shows (log2 of 256-point tiles across the world), around this latitude.
+    static func metresPerPoint(zoomLevel: Double, latitude: Double) -> Double {
+        // The equator's length, which MapKit's map points divide.
+        let equator = 40_075_016.686
+        return equator * cos(latitude * .pi / 180) / (256 * pow(2, zoomLevel))
+    }
+
+    /// Close up, where a light has its app's initials, and bike stations are drawn as signs: about zoom 17.7 in
+    /// Zürich or Paris, where the website draws them from 18 (src/lib/mapLights.ts, CLOSE_UP_ZOOM).
+    static func isCloseUp(zoomLevel: Double, latitude: Double) -> Bool {
+        metresPerPoint(zoomLevel: zoomLevel, latitude: latitude) <= closeUpMetresPerPoint
+    }
+
     /// The app's walking estimate: 80 m a minute in a straight line, at least a minute.
     static func walkingMinutes(metres: CLLocationDistance) -> Int {
         max(1, Int(ceil(metres / walkingMetresPerMinute)))
@@ -615,6 +629,12 @@ struct ScooterCardFigure: Equatable, Identifiable, Sendable {
         case range
         /// A bike with no motor, where a battery would be: a bicycle over "Pedal bike".
         case pedal
+        /// A bike station's card (ScooterBikeStation.figures): its bikes to rent, how many of them are electric,
+        /// its places to return one, or that a virtual one has no dock.
+        case bikes
+        case electric
+        case docks
+        case noDock
     }
 
     let kind: Kind

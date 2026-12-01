@@ -6,6 +6,8 @@ import com.plhery.scootradar.core.model.GeoPoint
 import com.plhery.scootradar.core.model.MapDestination
 import com.plhery.scootradar.core.model.MapRegion
 import com.plhery.scootradar.core.model.Scooter
+import com.plhery.scootradar.core.generated.ScooterProvider
+import com.plhery.scootradar.core.model.ScooterBikeStation
 import com.plhery.scootradar.core.model.ScooterCluster
 import com.plhery.scootradar.core.model.ScooterDirectionsControl
 import com.plhery.scootradar.core.model.ScooterDockContent
@@ -14,6 +16,7 @@ import com.plhery.scootradar.core.model.ScooterMapLook
 import com.plhery.scootradar.core.model.ScooterParking
 import com.plhery.scootradar.core.model.ScooterResponse
 import com.plhery.scootradar.core.model.ScooterResponseMetadata
+import com.plhery.scootradar.core.model.ScooterVehicleKinds
 import com.plhery.scootradar.core.model.ScooterWalkFailure
 import com.plhery.scootradar.core.model.ScooterWalkNote
 import com.plhery.scootradar.core.model.ScooterWalkPhase
@@ -709,6 +712,53 @@ class ScooterWalkTest {
             ),
             h.analytics.events,
         )
+    }
+
+    @Test
+    fun theStationWalkedToStaysOnTheMapAndInItsCardWhenZoomedOut() = runTest {
+        val at = point(east = 200, north = 100)
+        val station = ScooterBikeStation(
+            id = "lime_zurich:st1", provider = "lime", name = "Hauptbahnhof", latitude = at.latitude, longitude = at.longitude,
+            isVirtual = false, isRenting = true, bikes = 3, ebikes = 3, docks = 2,
+        )
+        val h = harness(vehicles = emptyList(), rider = rider, stations = listOf(station))
+        h.model.setVehicleKinds(ScooterVehicleKinds.Both)
+        h.model.updateViewport(region, zoom = 18, zoomLevel = 18.0)
+        assertTrue(waitUntil { !h.model.isLoading.value })
+        h.directions.result = null
+        h.model.selectStation(station.id)
+        assertEquals(station, h.model.selectedStation)
+        // The map counts the sign's tap itself (station_select); choosing it here sends nothing.
+        assertTrue(h.analytics.events.none { it.name == "station_select" || it.name == "vehicle_select" })
+
+        val target = ScooterWalkTarget.Station(station)
+        h.model.showWalkingRoute(target)
+        val shown = waitUntil { h.model.walk.value?.phase == ScooterWalkPhase.Shown }
+        assertTrue(shown)
+        val minutes = ScooterMapLook.walkingMinutes(metres = unwrap(h.model.walkRemainingMetres))
+        assertEquals(minutes, h.model.approximateWalkingMinutes(station))
+
+        // Further out than its sign, and with its app off, it stays, as its card does.
+        h.model.updateViewport(region, zoom = 14)
+        assertEquals(listOf(station), h.model.mapStations)
+        h.model.toggle(ScooterProvider.Lime)
+        assertEquals(listOf(station), h.model.mapStations)
+        assertEquals(station, h.model.selectedStation)
+        assertEquals(ScooterDockContent.Station(station), h.model.dock)
+        assertEquals(ScooterDirectionsControl.HideRoute, h.model.directionsControl(target))
+        assertEquals(
+            listOf(
+                TrackedEvent("directions_open", provider = "lime", target = "station"),
+                TrackedEvent("route_result", provider = "lime", result = "success", target = "station"),
+            ),
+            h.analytics.events.filter { it.name == "directions_open" || it.name == "route_result" },
+        )
+
+        // Once the walk is over, it goes with its card.
+        h.model.hideWalkingRoute()
+        h.model.updateViewport(region, zoom = 14)
+        assertTrue(h.model.mapStations.isEmpty())
+        assertNull(h.model.selectedStationID.value)
     }
 
     // Taken scooters
@@ -1532,10 +1582,11 @@ class ScooterWalkTest {
         parking: List<ScooterParking> = emptyList(),
         rider: GeoPoint?,
         status: ScooterAuthorizationStatus = ScooterAuthorizationStatus.AuthorizedWhenInUse,
+        stations: List<ScooterBikeStation> = emptyList(),
     ): Harness {
         val clock = TestClock()
         val providers = vehicles.map { it.provider }.toSet()
-        val api = StubScooterAPI(ScooterResponse(vehicles = vehicles, parking = parking), readTimes = {
+        val api = StubScooterAPI(ScooterResponse(vehicles = vehicles, parking = parking, stations = stations), readTimes = {
             providers.associateWith { clock.now.toString() }
         })
         val directions = FakeWalkingDirections(result = Result.success(detour))

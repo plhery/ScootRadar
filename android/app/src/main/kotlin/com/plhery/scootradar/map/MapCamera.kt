@@ -529,14 +529,15 @@ class MapCamera(
     }
 
     /**
-     * A scooter or bay doesn't move the map when it is chosen. Beside a panel, though, its card opens in the
-     * panel, which may then grow over it: the map brings it out once, in the second after it was chosen. A choice
-     * ends a move to a place under way, as the map now shows what was chosen.
+     * A scooter, bay or bike station doesn't move the map when it is chosen. Beside a panel, though, its card opens
+     * in the panel, which may then grow over it: the map brings it out once, in the second after it was chosen. A
+     * choice ends a move to a place under way, as the map now shows what was chosen.
      */
     fun keepSelectionClearOfPanel() {
         val scooterID = controller.selectedScooterID.value
         val parkingID = controller.selectedParkingID.value
-        val key = scooterID?.let { "scooter:$it" } ?: parkingID?.let { "parking:$it" }
+        val stationID = controller.selectedStationID.value
+        val key = scooterID?.let { "scooter:$it" } ?: parkingID?.let { "parking:$it" } ?: stationID?.let { "station:$it" }
         val now = SystemClock.uptimeMillis()
         if (key != watchedSelection?.first) {
             watchedSelection = key?.let { it to now + 1_000 }
@@ -548,6 +549,7 @@ class MapCamera(
         if (view.width == 0 || view.height == 0) return
         val coordinate = scooterID?.let { id -> controller.mapScooters.value.firstOrNull { it.id == id }?.coordinate }
             ?: parkingID?.let { id -> controller.mapParking.firstOrNull { it.id == id }?.coordinate }
+            ?: stationID?.let { id -> controller.mapStations.firstOrNull { it.id == id }?.coordinate }
             ?: return
         if (!panel.contains(projection.point(coordinate))) return
         watchedSelection = watched.first to 0L

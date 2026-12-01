@@ -1018,7 +1018,8 @@ final class ScooterMapModelTests: XCTestCase {
         battery: Int? = 80,
         rangeMeters: Int? = nil,
         rentalURIs: ScooterRentalURIs? = nil,
-        kind: ScooterVehicleKind = .scooter
+        kind: ScooterVehicleKind = .scooter,
+        stationID: String? = nil
     ) -> Scooter {
         Scooter(
             provider: provider,
@@ -1030,7 +1031,8 @@ final class ScooterMapModelTests: XCTestCase {
             deepLink: nil,
             rentalURIs: rentalURIs,
             distanceMeters: 0,
-            kind: kind
+            kind: kind,
+            stationID: stationID
         )
     }
 
@@ -2517,6 +2519,144 @@ extension ScooterMapModelTests {
         model.toggle(provider: .lime)
         XCTAssertNil(model.selectedParkingID)
         XCTAssertNil(model.selectedParking)
+    }
+
+    // MARK: Bike stations (docs/bikes-beta.md, "Stations")
+
+    /// Close up is where a light has its app's initials (ScooterMapLook.closeUpMetresPerPoint): about zoom 17.7 in
+    /// Zürich, where the website draws stations from 18.
+    func testTheCloseUpZoomOfStationsIsWhereLightsGetTheirInitials() {
+        XCTAssertTrue(ScooterMapLook.isCloseUp(zoomLevel: 18, latitude: 47.3769))
+        XCTAssertTrue(ScooterMapLook.isCloseUp(zoomLevel: 17.8, latitude: 47.3769))
+        XCTAssertFalse(ScooterMapLook.isCloseUp(zoomLevel: 17.5, latitude: 47.3769))
+        XCTAssertFalse(ScooterMapLook.isCloseUp(zoomLevel: 17, latitude: 47.3769))
+        // MapKit's metres a point at zoom 18, as the map reckons its own level.
+        let mapKit = MKMetersPerMapPointAtLatitude(47.3769) * MKMapSize.world.width / (256 * pow(2, 18))
+        XCTAssertEqual(ScooterMapLook.metresPerPoint(zoomLevel: 18, latitude: 47.3769), mapKit, accuracy: 0.001)
+    }
+
+    /// Signs are drawn close up, with bikes chosen, for the apps shown and in view; a bike docked at one is counted
+    /// on it and not drawn itself, but for the one whose card is open. Further out it is a dot again.
+    func testBikeStationsAreDrawnCloseUpAndCountTheBikesDockedThere() async {
+        let station = ScooterBikeStation(id: "lime_zurich:1", provider: "lime", name: "Central", latitude: 47.3769,
+            longitude: 8.5417, bikes: 1, ebikes: 1, docks: 4)
+        let docked = scooter(id: "docked", provider: "lime", kind: .ebike, stationID: station.id)
+        let free = scooter(id: "free", provider: "lime", latitude: 47.3772, kind: .ebike)
+        let api = StubScooterAPI(response: ScooterResponse(vehicles: [docked, free], stations: [station]))
+        let model = makeModel(api: api)
+        model.vehicleChoice = .bikes
+        model.updateViewport(zurichRegion, zoom: 18, zoomLevel: 18)
+        let loaded = await waitUntil { await api.snapshot().calls >= 1 && model.lastUpdated != nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+
+        XCTAssertTrue(model.isCloseUp)
+        XCTAssertEqual(model.stations, [station])
+        XCTAssertEqual(model.mapStations, [station])
+        XCTAssertEqual(model.mapScooters.map(\.id), [free.id])
+        // Its bikes are counted as before: the sign hides a dot, not a bike.
+        XCTAssertEqual(model.visibleCount, 2)
+
+        // The docked bike whose card is open is drawn, until its card closes.
+        model.selectScooter(docked.id)
+        XCTAssertEqual(Set(model.mapScooters.map(\.id)), [docked.id, free.id])
+        model.selectScooter(nil)
+        XCTAssertEqual(model.mapScooters.map(\.id), [free.id])
+
+        // Below the close-up zoom: no sign, and the docked bike is a dot again.
+        model.updateViewport(zurichRegion, zoom: 17, zoomLevel: 17)
+        XCTAssertFalse(model.isCloseUp)
+        XCTAssertTrue(model.mapStations.isEmpty)
+        XCTAssertEqual(Set(model.mapScooters.map(\.id)), [docked.id, free.id])
+
+        // Its app switched off.
+        model.updateViewport(zurichRegion, zoom: 18, zoomLevel: 18)
+        XCTAssertEqual(model.mapStations, [station])
+        model.toggle(provider: .lime)
+        XCTAssertTrue(model.mapStations.isEmpty)
+        model.toggle(provider: .lime)
+        XCTAssertEqual(model.mapStations, [station])
+
+        // Out of view.
+        model.updateViewport(MKCoordinateRegion(
+            center: CLLocationCoordinate2D(latitude: 47.39, longitude: 8.51),
+            span: MKCoordinateSpan(latitudeDelta: 0.002, longitudeDelta: 0.002)
+        ), zoom: 18, zoomLevel: 18)
+        XCTAssertTrue(model.mapStations.isEmpty)
+
+        // Never with Scooters chosen.
+        model.updateViewport(zurichRegion, zoom: 18, zoomLevel: 18)
+        XCTAssertEqual(model.mapStations, [station])
+        model.vehicleChoice = .scooters
+        XCTAssertTrue(model.mapStations.isEmpty)
+        model.vehicleChoice = .both
+        XCTAssertEqual(model.mapStations, [station])
+    }
+
+    /// A scooter, a bay or a station: one at a time. The station's card closes as a bay's does: below its zoom, its
+    /// app switched off, Scooters chosen.
+    func testSelectingAStationABayAndAScooterAreMutuallyExclusive() async throws {
+        let station = ScooterBikeStation(id: "lime_zurich:1", provider: "lime", name: "Central", latitude: 47.3769,
+            longitude: 8.5417, bikes: 3, ebikes: 1, docks: 4)
+        let bay = ScooterParking(id: "lime:bay", provider: "lime", name: "Bay",
+            latitude: 47.3769, longitude: 8.5417, mandatory: false)
+        let bike = scooter(id: "one", provider: "lime", kind: .ebike)
+        let api = StubScooterAPI(response: ScooterResponse(vehicles: [bike], parking: [bay], stations: [station]))
+        let model = makeModel(api: api)
+        model.vehicleChoice = .both
+        model.updateViewport(zurichRegion, zoom: 18, zoomLevel: 18)
+        let loaded = await waitUntil { await api.snapshot().calls >= 1 && model.lastUpdated != nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+
+        model.selectScooter(bike.id)
+        XCTAssertEqual(model.dock, .scooter(bike))
+
+        model.selectStation(station.id)
+        XCTAssertNil(model.selectedScooterID)
+        XCTAssertEqual(model.selectedStation, station)
+        XCTAssertEqual(model.dock, .station(station))
+
+        model.selectParking(bay.id)
+        XCTAssertNil(model.selectedStationID)
+        XCTAssertEqual(model.dock, .parking(bay))
+
+        model.selectStation(station.id)
+        XCTAssertNil(model.selectedParkingID)
+        XCTAssertEqual(model.dock, .station(station))
+
+        model.selectScooter(bike.id)
+        XCTAssertNil(model.selectedStationID)
+        XCTAssertEqual(model.dock, .scooter(bike))
+
+        model.selectStation(station.id)
+        model.clearSelection()
+        XCTAssertNil(model.selectedStationID)
+        XCTAssertNil(model.selectedScooterID)
+        guard case .summary = model.dock else { return XCTFail("Expected the dock summary") }
+
+        // The card's line: its name, and the walk once there is an origin.
+        XCTAssertEqual(model.stationSubtitle(for: station), "Central")
+        model.userLocation = GeoPoint(latitude: 47.3779, longitude: 8.5417)
+        XCTAssertEqual(model.approximateWalkingMinutes(to: station), 2)
+        XCTAssertEqual(model.stationSubtitle(for: station), "Central · ≈2 min walk")
+
+        // Further out than its sign, the card closes.
+        model.selectStation(station.id)
+        model.updateViewport(zurichRegion, zoom: 17, zoomLevel: 17)
+        XCTAssertNil(model.selectedStationID)
+
+        // So it does when its app is switched off.
+        model.updateViewport(zurichRegion, zoom: 18, zoomLevel: 18)
+        model.selectStation(station.id)
+        model.toggle(provider: .lime)
+        XCTAssertNil(model.selectedStationID)
+        XCTAssertNil(model.selectedStation)
+
+        // And when Scooters are chosen.
+        model.toggle(provider: .lime)
+        model.selectStation(station.id)
+        XCTAssertEqual(model.selectedStation, station)
+        model.vehicleChoice = .scooters
+        XCTAssertNil(model.selectedStationID)
     }
 
     func testWalkingTimesNameTheSearchedPlaceTheyStartFrom() async throws {

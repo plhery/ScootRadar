@@ -31,6 +31,37 @@ final class ScooterAPITests: XCTestCase {
         XCTAssertTrue(legacy.parking.isEmpty)
     }
 
+    /// Bike stations come beside the vehicles (docs/bikes-beta.md, "Stations"), and a bike docked at one says which.
+    func testBikeStationsAndTheBikesDockedThereAreDecoded() async throws {
+        let data = Data(#"{"vehicles":[{"provider":"beryl","lat":50.8225,"lng":-0.1372,"battery":90,"vehicle_id":"b1","vehicle_type":"ebike","station_id":"beryl_brighton:42"},{"provider":"beryl","lat":50.823,"lng":-0.138,"vehicle_id":"b2","vehicle_type":"bike"}],"clusters":[],"providers":{"beryl":2},"stations":[{"id":"beryl_brighton:42","provider":"beryl","name":"Old Steine","lat":50.8225,"lng":-0.1372,"virtual":false,"renting":true,"bikes":3,"ebikes":1,"docks":7,"rental_uris":{"ios":"https://beryl.cc/station/42","web":"https://beryl.cc/s/42"},"distance_m":120},{"id":"lime_paris:x9","provider":"lime","name":"","lat":48.86,"lng":2.35,"virtual":true,"renting":false,"bikes":0,"ebikes":0}],"meta":{"partial":false,"stale":false,"failedSources":[],"sources":{},"generatedAt":"2026-12-01T12:00:00Z","truncated":false,"totalVehicles":2,"mode":"vehicles","zoom":18}}"#.utf8)
+        let response = try await makeAPI(responseStatus: 200, data: data).scooters(bounds: bounds, zoom: 18)
+
+        XCTAssertEqual(response.vehicles.map(\.stationID), ["beryl_brighton:42", nil])
+        XCTAssertEqual(response.stations.count, 2)
+        let docked = response.stations[0]
+        XCTAssertEqual(docked.id, "beryl_brighton:42")
+        XCTAssertEqual(docked.providerInfo, .beryl)
+        XCTAssertEqual(docked.place, "Old Steine")
+        XCTAssertEqual(docked.coordinate.latitude, 50.8225)
+        XCTAssertEqual(docked.bikes, 3)
+        XCTAssertEqual(docked.ebikes, 1)
+        XCTAssertEqual(docked.docks, 7)
+        XCTAssertFalse(docked.isVirtual)
+        XCTAssertTrue(docked.isRenting)
+        XCTAssertEqual(docked.distanceMeters, 120)
+        XCTAssertEqual(docked.rentalURIs?.ios, "https://beryl.cc/station/42")
+        let spot = response.stations[1]
+        XCTAssertTrue(spot.isVirtual)
+        XCTAssertTrue(spot.isClosed)
+        XCTAssertNil(spot.place)
+        XCTAssertNil(spot.docks)
+        XCTAssertNil(spot.rentalURIs)
+
+        // An answer from before stations has none.
+        let legacy = try await makeAPI(responseStatus: 200, data: emptyResponseData).scooters(bounds: bounds, zoom: 18)
+        XCTAssertTrue(legacy.stations.isEmpty)
+    }
+
     func testSuccessfulResponseIsDecoded() async throws {
         let api = makeAPI(responseStatus: 200, data: emptyResponseData)
 

@@ -295,10 +295,11 @@ fun ScooterMap(
     }
     LaunchedEffect(camera, focus) { camera?.applyFocus(focus) }
     LaunchedEffect(camera, zoom) { camera?.applyZoom(zoom) }
-    // A scooter or bay chosen beside a panel is brought out from under it.
+    // A scooter, bay or bike station chosen beside a panel is brought out from under it.
     val selectedScooter by controller.selectedScooterID.collectAsStateWithLifecycle()
     val selectedParking by controller.selectedParkingID.collectAsStateWithLifecycle()
-    LaunchedEffect(camera, selectedScooter, selectedParking) { camera?.keepSelectionClearOfPanel() }
+    val selectedStation by controller.selectedStationID.collectAsStateWithLifecycle()
+    LaunchedEffect(camera, selectedScooter, selectedParking, selectedStation) { camera?.keepSelectionClearOfPanel() }
     // Beside a panel or a fold the credits sit past it, in the map's margins, as Apple's logo does: read only as the
     // panel's sides and the fold move, not as its card grows.
     val panelSides by remember(chrome) {

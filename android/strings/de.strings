@@ -45,3 +45,24 @@
    (the key "Automatic"): the whole word, as "Auto" alone also means a car in German, Dutch, Norwegian and Italian. One
    word for both, the choice's, where the Language row's Automatic agrees with the language (review choice 16). */
 "Automatic (spoken)" = "Automatisch";
+/* Bike stations (docs/bikes-beta.md, "Stations"; the website's station.* strings, as the iPhone's): the card's title
+   ("Beryl station", or "Lime parking spot" for a virtual one, %@ the app's name), what TalkBack reads at a sign (%1$@
+   the title with the station's name, %2$lld its bikes to rent; singular and plural chosen in code), the card's figures,
+   its notice while closed, its close button, and what a double tap on a sign does. Keys of Android's own. */
+"%@ station (bike station)" = "%@-Station";
+"%@ parking spot (bike station)" = "%@-Abstellplatz";
+"%1$@: %2$lld bike to rent (bike station)" = "%1$@: %2$lld Bike zu mieten";
+"%1$@: %2$lld bikes to rent (bike station)" = "%1$@: %2$lld Bikes zu mieten";
+"%@: closed (bike station)" = "%@: geschlossen";
+"bike to rent (bike station)" = "Bike zu mieten";
+"bikes to rent (bike station)" = "Bikes zu mieten";
+"e-bike to rent (bike station)" = "E-Bike zu mieten";
+"e-bikes to rent (bike station)" = "E-Bikes zu mieten";
+"of them electric (bike station)" = "davon elektrisch";
+"place to return (bike station)" = "Platz zum Zurückgeben";
+"places to return (bike station)" = "Plätze zum Zurückgeben";
+"No dock (bike station)" = "Kein Dock";
+"leave it at the spot (bike station)" = "hier abstellen";
+"Bike station closed notice" = "Geschlossen: Hier kann gerade kein Bike gemietet oder zurückgegeben werden.";
+"Close station details (bike station)" = "Stations-Details schliessen";
+"show station details (bike station)" = "Anzeigen der Stations-Details";

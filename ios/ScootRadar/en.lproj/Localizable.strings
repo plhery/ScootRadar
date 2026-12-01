@@ -388,3 +388,21 @@
 "No scooters here, but bikes" = "No scooters here, but bikes";
 "This town has shared bikes and no scooters." = "This town has shared bikes and no scooters.";
 "Show bikes" = "Show bikes";
+/* Bike stations (docs/bikes-beta.md, "Stations"; the website's station.* strings): the card's title ("Beryl station", or "Lime parking spot" for a virtual one, %@ the app's name), what VoiceOver reads at a sign (%1$@ the title with the station's name, %2$lld its bikes to rent; singular and plural chosen in code), the card's figures, its notice while closed, its close button and the sign's hint. */
+"%@ station" = "%@ station";
+"%@ parking spot" = "%@ parking spot";
+"%1$@: %2$lld bike to rent" = "%1$@: %2$lld bike to rent";
+"%1$@: %2$lld bikes to rent" = "%1$@: %2$lld bikes to rent";
+"%@: closed" = "%@: closed";
+"bike to rent" = "bike to rent";
+"bikes to rent" = "bikes to rent";
+"e-bike to rent" = "e-bike to rent";
+"e-bikes to rent" = "e-bikes to rent";
+"of them electric" = "of them electric";
+"place to return" = "place to return";
+"places to return" = "places to return";
+"No dock" = "No dock";
+"leave it at the spot" = "leave it at the spot";
+"Closed: no bike can be taken or returned here now." = "Closed: no bike can be taken or returned here now.";
+"Close station details" = "Close station details";
+"Shows station details" = "Shows station details";

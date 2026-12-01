@@ -34,11 +34,11 @@ fun rememberControllerChanges(controller: ScooterMapController): Int {
  * which only the map follows, and which change many times a second.
  */
 private fun ScooterMapController.chromeStates(): List<StateFlow<*>> = listOf(
-    vehicles, clusters, lastSeenVehicles, lastSeenClusters, lastSeenProviders, parking,
+    vehicles, clusters, lastSeenVehicles, lastSeenClusters, lastSeenProviders, parking, stations,
     viewport, viewportZoom, viewportZoomLevel,
     isLoading, isLocating, loadIssue, lastUpdated, responseMetadata, isPausedForIdle,
     userLocation, hasLocatedOnce, locationIssue,
-    enabledProviders, selectedScooterID, scooterChoices, selectedParkingID, isPanelCollapsed,
+    enabledProviders, selectedScooterID, scooterChoices, selectedParkingID, selectedStationID, isPanelCollapsed,
     searchedDestination, recentPlace,
     walk, walkAnnouncement, reviewMoments,
     minimumRange, vehicleKinds, batteryRanges, mapStyle, showsZones, zoneState, mapZones, mapZonesRevision, mapRuleZones, mapZoneNotices,

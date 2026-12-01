@@ -4,6 +4,7 @@ package com.plhery.scootradar.map
 
 import com.plhery.scootradar.core.map.vehicleName
 import com.plhery.scootradar.core.model.Scooter
+import com.plhery.scootradar.core.model.ScooterBikeStation
 import com.plhery.scootradar.core.model.ScooterCluster
 import com.plhery.scootradar.core.model.ScooterLanguage
 import com.plhery.scootradar.core.model.ScooterMapLook
@@ -81,5 +82,12 @@ object MarkerDescriptions {
         // Whether parking here is mandatory is heard at the marker already.
         value = parking.notice,
         hint = localized("show parking details"),
+    )
+
+    /** A bike station's sign: its app, its name and the bikes to rent there, or that it is closed. */
+    fun of(station: ScooterBikeStation) = MarkerDescription(
+        label = station.markerLabel,
+        value = null,
+        hint = localized("show station details (bike station)"),
     )
 }

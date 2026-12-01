@@ -1,3 +1,4 @@
+import MapKit
 import UIKit
 
 /// The pictures of the dots. A glow drawn live under several hundred markers
@@ -548,5 +549,307 @@ final class ScooterLastSeenTipView: UIView {
             width: width,
             height: max(0, bounds.height - padding.bottom - titleLabel.frame.maxY - Self.lineGap)
         )
+    }
+}
+
+/// A bike station's sign (docs/bikes-beta.md, "Stations"; the website's createStationIcon and map.css ".station-*"):
+/// the bikes to rent on a rounded plate in its app's colour, a small square for a bike before the count, on a short
+/// stem whose round foot stands on the station. Hollow while it has none to rent, grey while closed, its edge dashed
+/// for a virtual station (an app's parking spot), and ringed in blue with its name beside it while its card is open.
+final class ScooterStationSignView: MKAnnotationView {
+    static let reuseIdentifier = "bike-station"
+    /// What can be pressed, at the least, as a scooter's marker.
+    static let minimumSide: CGFloat = 44
+    /// The foot's centre, from the bottom of the marker: the web's anchor, 41 of its 44 px.
+    static let footInset: CGFloat = 3
+    /// Over the scooters' dots (ScooterMapLook.zPriority, up to 900 for the selected one), under the selected
+    /// scooter; the station whose card is open over everything.
+    static let signZPriority = MKAnnotationViewZPriority(rawValue: 850)
+
+    /// How a sign is drawn: of the station, whether its card is open, by day or by night.
+    struct Look: Equatable {
+        let provider: ScooterProvider?
+        /// "4", "99+", "–" while closed.
+        let count: String
+        let state: ScooterBikeStation.SignState
+        let isVirtual: Bool
+        let isSelected: Bool
+        let isDark: Bool
+        /// The name beside the sign, with the walk, while its card is open.
+        var pill: ScooterNamePillView.Content?
+
+        init(station: ScooterBikeStation, isSelected: Bool, isDark: Bool, pill: ScooterNamePillView.Content? = nil) {
+            provider = station.providerInfo
+            count = station.signCount
+            state = station.signState
+            isVirtual = station.isVirtual
+            self.isSelected = isSelected
+            self.isDark = isDark
+            self.pill = isSelected ? pill : nil
+        }
+
+        var plateHeight: CGFloat { isSelected ? 30 : 26 }
+        var fontSize: CGFloat { isSelected ? 15 : 13 }
+        static let plateRadius: CGFloat = 8
+        static let minimumPlateWidth: CGFloat = 28
+        static let platePadding: CGFloat = 7
+        static let bikeSide: CGFloat = 9
+        static let bikeGap: CGFloat = 4
+        static let stem = CGSize(width: 2, height: 7)
+        static let footDiameter: CGFloat = 6
+
+        /// No dock of its own: a dashed edge, but for the one whose card is open, which the blue ring rings.
+        var showsDashedOutline: Bool { isVirtual && !isSelected }
+        /// A ring of the map's ground round the plate, as round a light, but for a virtual station's dashed edge.
+        var showsGroundRing: Bool { isSelected || !isVirtual }
+        /// The little bike is hollow while none is there to rent.
+        var isHollow: Bool { state == .empty }
+        /// Closed: the plate, its stem and its foot at 70%.
+        var opacity: Float { state == .closed ? 0.7 : 1 }
+
+        /// What lies under the plate: a drop shadow by day, a glow of the app's colour by night, around a plate in
+        /// it; none round a hollow or grey one. Open, a plate in its colour casts its shadow by night as well.
+        enum Shadow: Equatable {
+            case none
+            case drop
+            case glow
+        }
+
+        var shadow: Shadow {
+            guard state == .renting else { return .none }
+            if isSelected { return .drop }
+            if isDark { return .glow }
+            return isVirtual ? .none : .drop
+        }
+
+        /// The plate's fill, text and inner ring: the app's colour and its ink with bikes to rent; the ground,
+        /// the quiet ink and a ring of the app's colour without; the ground and the quiet ink, grey, closed.
+        var appColor: UIColor { ScooterMapLook.dotColor(provider, isDark: isDark) }
+        var ground: UIColor { isDark ? ScooterMapLook.darkGround : .white }
+        var quietInk: UIColor {
+            isDark
+                ? UIColor(red: 0.639, green: 0.659, blue: 0.702, alpha: 1)
+                : UIColor(red: 0.4, green: 0.439, blue: 0.502, alpha: 1)
+        }
+        var plateFill: UIColor { state == .renting ? appColor : ground }
+        var textColor: UIColor { state == .renting ? ScooterMapLook.ink(on: provider, isDark: isDark) : quietInk }
+        var innerRing: UIColor? {
+            switch state {
+            case .renting: nil
+            case .empty: appColor
+            case .closed: quietInk
+            }
+        }
+        var stemColor: UIColor { state == .closed ? quietInk : appColor }
+
+        @MainActor
+        var font: UIFont { .monospacedDigitSystemFont(ofSize: fontSize, weight: .heavy) }
+
+        @MainActor
+        var plateWidth: CGFloat {
+            let text = ceil((count as NSString).size(withAttributes: [.font: font]).width)
+            return max(Self.minimumPlateWidth, Self.platePadding * 2 + Self.bikeSide + Self.bikeGap + text)
+        }
+
+        /// The marker's size: the plate with its rings, at least 44 pt each way.
+        @MainActor
+        var size: CGSize {
+            CGSize(width: max(ScooterStationSignView.minimumSide, plateWidth + 12), height: ScooterStationSignView.minimumSide)
+        }
+    }
+
+    private(set) var look: Look?
+    private let shadowLayer = CALayer()
+    private let selectionLayer = CALayer()
+    private let groundRingLayer = CALayer()
+    private let dashLayer = CAShapeLayer()
+    private let plateLayer = CALayer()
+    private let bikeLayer = CALayer()
+    private let stemLayer = CALayer()
+    private let footRingLayer = CALayer()
+    private let footLayer = CALayer()
+    private let countLabel = UILabel()
+    private var pillView: ScooterNamePillView?
+
+    override init(annotation: MKAnnotation?, reuseIdentifier: String?) {
+        super.init(annotation: annotation, reuseIdentifier: reuseIdentifier)
+        configureView()
+    }
+
+    required init?(coder: NSCoder) {
+        super.init(coder: coder)
+        configureView()
+    }
+
+    private func configureView() {
+        backgroundColor = .clear
+        canShowCallout = false
+        // A station is never gathered with the scooters nor hidden by them.
+        clusteringIdentifier = nil
+        collisionMode = .rectangle
+        displayPriority = .required
+        zPriority = Self.signZPriority
+        selectedZPriority = .max
+        // The rings, the shadow and the name reach beyond the marker.
+        layer.masksToBounds = false
+        for sublayer in [shadowLayer, selectionLayer, groundRingLayer, dashLayer, plateLayer, footRingLayer, stemLayer, footLayer] {
+            layer.addSublayer(sublayer)
+        }
+        plateLayer.addSublayer(bikeLayer)
+        plateLayer.cornerCurve = .continuous
+        selectionLayer.cornerCurve = .continuous
+        groundRingLayer.cornerCurve = .continuous
+        dashLayer.fillColor = UIColor.clear.cgColor
+        dashLayer.lineWidth = 2
+        dashLayer.lineDashPattern = [5, 3]
+        countLabel.textAlignment = .left
+        countLabel.isAccessibilityElement = false
+        addSubview(countLabel)
+        isAccessibilityElement = true
+        accessibilityTraits = .button
+    }
+
+    override func prepareForReuse() {
+        super.prepareForReuse()
+        look = nil
+        pillView?.removeFromSuperview()
+        pillView = nil
+        accessibilityLabel = nil
+    }
+
+    /// Draws the sign as `look` has it.
+    func show(_ look: Look) {
+        guard look != self.look else { return }
+        self.look = look
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        defer { CATransaction.commit() }
+
+        let size = look.size
+        bounds = CGRect(origin: .zero, size: size)
+        let foot = CGPoint(x: size.width / 2, y: size.height - Self.footInset)
+        // The foot's centre stands on the station.
+        centerOffset = CGPoint(x: 0, y: size.height / 2 - foot.y)
+
+        let stem = CGRect(
+            x: foot.x - Look.stem.width / 2,
+            y: foot.y - Look.footDiameter / 2 - Look.stem.height,
+            width: Look.stem.width,
+            height: Look.stem.height
+        )
+        let plateWidth = look.plateWidth
+        let plate = CGRect(x: (size.width - plateWidth) / 2, y: stem.minY - look.plateHeight, width: plateWidth, height: look.plateHeight)
+
+        plateLayer.frame = plate
+        plateLayer.cornerRadius = Look.plateRadius
+        plateLayer.backgroundColor = look.plateFill.cgColor
+        plateLayer.borderWidth = look.innerRing == nil ? 0 : 2
+        plateLayer.borderColor = look.innerRing?.cgColor
+        plateLayer.opacity = look.opacity
+
+        let bike = CGRect(
+            x: Look.platePadding,
+            y: (plate.height - Look.bikeSide) / 2,
+            width: Look.bikeSide,
+            height: Look.bikeSide
+        )
+        bikeLayer.frame = bike
+        bikeLayer.cornerRadius = 2.5
+        bikeLayer.backgroundColor = look.isHollow ? UIColor.clear.cgColor : look.textColor.withAlphaComponent(0.9).cgColor
+        bikeLayer.borderWidth = look.isHollow ? 1.5 : 0
+        bikeLayer.borderColor = look.textColor.cgColor
+
+        countLabel.font = look.font
+        countLabel.textColor = look.textColor
+        countLabel.text = look.count
+        countLabel.alpha = CGFloat(look.opacity)
+        countLabel.frame = CGRect(
+            x: plate.minX + bike.maxX + Look.bikeGap,
+            y: plate.minY,
+            width: max(0, plate.width - bike.maxX - Look.bikeGap - Look.platePadding + 2),
+            height: plate.height
+        )
+
+        groundRingLayer.isHidden = !look.showsGroundRing
+        let ringReach: CGFloat = look.isSelected ? 3 : 2
+        groundRingLayer.frame = plate.insetBy(dx: -ringReach, dy: -ringReach)
+        groundRingLayer.cornerRadius = Look.plateRadius + ringReach
+        groundRingLayer.backgroundColor = look.ground.cgColor
+        groundRingLayer.opacity = look.opacity
+
+        selectionLayer.isHidden = !look.isSelected
+        selectionLayer.frame = plate.insetBy(dx: -6, dy: -6)
+        selectionLayer.cornerRadius = Look.plateRadius + 6
+        selectionLayer.backgroundColor = ScooterMapLook.selectionRing.cgColor
+
+        dashLayer.isHidden = !look.showsDashedOutline
+        dashLayer.frame = bounds
+        dashLayer.path = UIBezierPath(roundedRect: plate.insetBy(dx: -3, dy: -3), cornerRadius: Look.plateRadius + 3).cgPath
+        dashLayer.strokeColor = look.appColor.cgColor
+
+        let outer = look.isSelected ? selectionLayer.frame : look.showsGroundRing ? groundRingLayer.frame : plate
+        shadowLayer.frame = bounds
+        shadowLayer.shadowPath = UIBezierPath(roundedRect: outer, cornerRadius: Look.plateRadius + (outer.width - plate.width) / 2).cgPath
+        switch look.shadow {
+        case .none:
+            shadowLayer.shadowOpacity = 0
+        case .drop:
+            shadowLayer.shadowColor = Self.shade(look.appColor).cgColor
+            shadowLayer.shadowOffset = CGSize(width: 0, height: look.isSelected ? 4 : 3)
+            shadowLayer.shadowRadius = look.isSelected ? 7 : 4.5
+            shadowLayer.shadowOpacity = look.isSelected ? 0.4 : 0.45
+        case .glow:
+            shadowLayer.shadowColor = look.appColor.cgColor
+            shadowLayer.shadowOffset = .zero
+            shadowLayer.shadowRadius = 8
+            shadowLayer.shadowOpacity = 0.55
+        }
+
+        stemLayer.frame = stem
+        stemLayer.backgroundColor = look.stemColor.cgColor
+        stemLayer.opacity = look.opacity
+        let footFrame = CGRect(
+            x: foot.x - Look.footDiameter / 2,
+            y: foot.y - Look.footDiameter / 2,
+            width: Look.footDiameter,
+            height: Look.footDiameter
+        )
+        footLayer.frame = footFrame
+        footLayer.cornerRadius = Look.footDiameter / 2
+        footLayer.backgroundColor = look.stemColor.cgColor
+        footLayer.opacity = look.opacity
+        footRingLayer.frame = footFrame.insetBy(dx: -2, dy: -2)
+        footRingLayer.cornerRadius = footRingLayer.frame.width / 2
+        footRingLayer.backgroundColor = look.ground.cgColor
+        footRingLayer.opacity = look.opacity
+
+        zPriority = look.isSelected ? .max : Self.signZPriority
+        showPill(look.pill, beside: plate)
+    }
+
+    /// The name and the walk beside the plate, as the selected scooter's.
+    private func showPill(_ content: ScooterNamePillView.Content?, beside plate: CGRect) {
+        guard let content else {
+            pillView?.removeFromSuperview()
+            pillView = nil
+            return
+        }
+        let pill = pillView ?? ScooterNamePillView()
+        if pillView == nil {
+            addSubview(pill)
+            pillView = pill
+        }
+        pill.show(content)
+        pill.frame = CGRect(x: plate.maxX + 9, y: plate.midY - content.height / 2, width: content.width, height: content.height)
+    }
+
+    /// The name beside the sign, in the marker's own coordinates.
+    var pillFrame: CGRect? { pillView?.frame }
+
+    /// The app's colour half mixed into a dark shadow, as the web's shadow is.
+    private static func shade(_ color: UIColor) -> UIColor {
+        var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0, alpha: CGFloat = 0
+        guard color.getRed(&red, green: &green, blue: &blue, alpha: &alpha) else { return color }
+        return UIColor(red: (red + 0.063) / 2, green: (green + 0.075) / 2, blue: (blue + 0.102) / 2, alpha: 1)
     }
 }

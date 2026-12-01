@@ -85,6 +85,10 @@ struct ScooterMapScreen: View {
                     parking: model.mapParking,
                     selectedParkingID: model.selectedParkingID,
                     onParkingSelectionChange: model.selectParking,
+                    stations: model.mapStations,
+                    selectedStationID: model.selectedStationID,
+                    onStationSelectionChange: model.selectStation,
+                    stationWalkMinutes: model.selectedStation.flatMap { model.signWalkingMinutes(to: $0) },
                     origin: model.mapOrigin,
                     language: model.language,
                     units: model.units,
@@ -171,7 +175,8 @@ struct ScooterMapScreen: View {
             moments: model.reviewMoments,
             nothingOver: nothingOverTheMap,
             scooter: model.selectedScooterID,
-            bay: model.selectedParkingID
+            bay: model.selectedParkingID,
+            station: model.selectedStationID
         )) { [moment = model.reviewMoments] in
             // A calm map that is the moment to ask for a rating
             // (ScooterReviewPrompt): after it has rested a few seconds with
@@ -210,6 +215,7 @@ struct ScooterMapScreen: View {
         // A card that follows its scooter to a new id is no new choice.
         .sensoryFeedback(.selection, trigger: model.scooterChoices)
         .sensoryFeedback(.selection, trigger: model.selectedParkingID)
+        .sensoryFeedback(.selection, trigger: model.selectedStationID)
         .background {
             KeyCommandButtons(
                 commands: ScooterKeyCommand.available(in: keySituation),
@@ -521,6 +527,7 @@ struct ScooterMapScreen: View {
         var nothingOver: Bool
         var scooter: String?
         var bay: String?
+        var station: String?
     }
 
     private var hasTopNotices: Bool {
@@ -626,7 +633,7 @@ struct ScooterMapScreen: View {
             layout: chromeLayout,
             isSearching: searchIsExpanded,
             isPresenting: filtersPresented || settingsPresented,
-            hasCard: model.selectedScooterID != nil || model.selectedParkingID != nil,
+            hasCard: model.selectedScooterID != nil || model.selectedParkingID != nil || model.selectedStationID != nil,
             isFolded: model.isPanelCollapsed,
             isLocating: model.isLocating
         )

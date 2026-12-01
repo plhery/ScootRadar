@@ -1,0 +1,201 @@
+package com.plhery.scootradar.core.map
+
+import com.plhery.scootradar.core.generated.ScooterProvider.Lime
+import com.plhery.scootradar.core.model.GeoPoint
+import com.plhery.scootradar.core.model.MapRegion
+import com.plhery.scootradar.core.model.Scooter
+import com.plhery.scootradar.core.model.ScooterBikeStation
+import com.plhery.scootradar.core.model.ScooterDockContent
+import com.plhery.scootradar.core.model.ScooterLanguage
+import com.plhery.scootradar.core.model.ScooterMapLook
+import com.plhery.scootradar.core.model.ScooterParking
+import com.plhery.scootradar.core.model.ScooterResponse
+import com.plhery.scootradar.core.model.ScooterVehicleKinds
+import com.plhery.scootradar.core.model.ScooterVehicleKinds.Bikes
+import com.plhery.scootradar.core.model.ScooterVehicleKinds.Both
+import com.plhery.scootradar.core.model.ScooterVehicleKinds.Scooters
+import java.util.Locale
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.runTest
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+
+// The website's visibleStations, selectStation and mapVehicles (src/app/(map)/map/page.tsx): bike stations on the map
+// (docs/bikes-beta.md, "Stations").
+@OptIn(ExperimentalCoroutinesApi::class)
+class ScooterBikeStationsTest {
+    private val launchLocale = ScooterLanguage.launchLocale
+    private val centre = GeoPoint(47.3769, 8.5417)
+    private val region = MapRegion(centre, latitudeDelta = 0.002, longitudeDelta = 0.002)
+
+    /** A Lime station in the middle of the view, with the bike docked there. */
+    private val station = ScooterBikeStation(
+        id = "lime_zurich:st1", provider = "lime", name = "Hauptbahnhof", latitude = centre.latitude,
+        longitude = centre.longitude, isVirtual = false, isRenting = true, bikes = 1, ebikes = 1, docks = 4,
+    )
+    private val docked = bike(id = "docked").copy(stationID = station.id)
+    private val free = bike(id = "free")
+
+    @Before
+    fun showEnglish() {
+        ScooterLanguage.launchLocale = { Locale.US }
+        ScooterLanguage.current = ScooterLanguage.En
+    }
+
+    @After
+    fun showTheLaunchLanguage() {
+        ScooterLanguage.current = ScooterLanguage.atLaunch
+        ScooterLanguage.launchLocale = launchLocale
+    }
+
+    @Test
+    fun theCloseUpScaleIsWhereADotTakesItsInitials() {
+        // In Zürich, zoom 18 is close up and 17 is not, as on the website (CLOSE_UP_ZOOM 18).
+        assertTrue(ScooterMapLook.isCloseUp(zoomLevel = 18.0, latitude = centre.latitude))
+        assertFalse(ScooterMapLook.isCloseUp(zoomLevel = 17.0, latitude = centre.latitude))
+        // 0.4 m a point at zoom 18 there, 0.8 at 17: the dots take their initials at 0.5.
+        assertEquals(0.4044, ScooterMapLook.metresPerPoint(zoomLevel = 18.0, latitude = centre.latitude), 0.0005)
+        assertEquals(0.5, ScooterMapLook.closeUpMetresPerPoint, 0.0)
+    }
+
+    @Test
+    fun signsAreDrawnCloseUpWithBikesForTheAppsShownInView() = runTest {
+        val model = loaded(kinds = Both)
+        assertEquals(listOf(station), model.mapStations)
+
+        // Further out a docked bike is a dot of its own.
+        model.updateViewport(region, zoom = 17, zoomLevel = 17.0)
+        assertTrue(model.mapStations.isEmpty())
+        model.updateViewport(region, zoom = 18, zoomLevel = 18.0)
+        assertEquals(listOf(station), model.mapStations)
+
+        // Never with scooters alone.
+        model.setVehicleKinds(Scooters)
+        assertTrue(model.mapStations.isEmpty())
+        model.setVehicleKinds(Bikes)
+        assertEquals(listOf(station), model.mapStations)
+
+        // Only for the apps switched on.
+        model.toggle(Lime)
+        assertTrue(model.mapStations.isEmpty())
+        model.toggle(Lime)
+        assertEquals(listOf(station), model.mapStations)
+
+        // Only in view.
+        val away = MapRegion(GeoPoint(centre.latitude + 0.01, centre.longitude), latitudeDelta = 0.002, longitudeDelta = 0.002)
+        model.updateViewport(away, zoom = 18, zoomLevel = 18.0)
+        assertTrue(model.mapStations.isEmpty())
+    }
+
+    @Test
+    fun aDockedBikeIsCountedOnItsSignAndDrawnOnlyWhileItsCardIsOpen() = runTest {
+        val model = loaded(kinds = Both)
+        assertEquals(setOf("free"), shown(model))
+        // The dock's lead still finds it, as the website's list does.
+        assertEquals(setOf("docked", "free"), model.leadScooters.mapNotNull { it.vehicleID }.toSet())
+
+        model.selectScooter(docked.id)
+        assertEquals(setOf("docked", "free"), shown(model))
+        model.selectScooter(null)
+        assertEquals(setOf("free"), shown(model))
+
+        // Where the sign is not drawn, the bike is.
+        model.updateViewport(region, zoom = 17, zoomLevel = 17.0)
+        assertEquals(setOf("docked", "free"), shown(model))
+        model.updateViewport(region, zoom = 18, zoomLevel = 18.0)
+        assertEquals(setOf("free"), shown(model))
+        model.toggle(Lime)
+        model.toggle(Lime)
+        assertEquals(setOf("free"), shown(model))
+    }
+
+    @Test
+    fun aScooterABayAndAStationAreSelectedOneAtATime() = runTest {
+        val bay = ScooterParking(
+            id = "lime:bay", provider = "lime", name = "Bay", latitude = centre.latitude, longitude = centre.longitude, mandatory = false,
+        )
+        val model = loaded(kinds = Both, parking = listOf(bay))
+
+        model.selectStation(station.id)
+        assertEquals(station, model.selectedStation)
+        assertEquals(ScooterDockContent.Station(station), model.dock)
+
+        model.selectScooter(free.id)
+        assertNull(model.selectedStationID.value)
+        assertEquals(ScooterDockContent.Scooter(free), model.dock)
+
+        model.selectStation(station.id)
+        assertNull(model.selectedScooterID.value)
+        model.selectParking(bay.id)
+        assertNull(model.selectedStationID.value)
+        assertEquals(ScooterDockContent.Parking(bay), model.dock)
+
+        model.selectStation(station.id)
+        assertNull(model.selectedParkingID.value)
+        model.clearSelection()
+        assertNull(model.selectedStationID.value)
+        assertNull(model.selectedStation)
+    }
+
+    @Test
+    fun aStationsCardClosesAsABaysDoes() = runTest {
+        val model = loaded(kinds = Both)
+
+        model.selectStation(station.id)
+        model.updateViewport(region, zoom = 17, zoomLevel = 17.0)
+        assertNull(model.selectedStationID.value)
+
+        model.updateViewport(region, zoom = 18, zoomLevel = 18.0)
+        model.selectStation(station.id)
+        model.toggle(Lime)
+        assertNull(model.selectedStationID.value)
+        model.toggle(Lime)
+
+        model.selectStation(station.id)
+        model.setVehicleKinds(Scooters)
+        assertNull(model.selectedStationID.value)
+        model.setVehicleKinds(Both)
+
+        model.selectStation(station.id)
+        model.updateViewport(MapRegion(GeoPoint(centre.latitude + 0.01, centre.longitude), 0.002, 0.002), zoom = 18, zoomLevel = 18.0)
+        assertNull(model.selectedStationID.value)
+    }
+
+    @Test
+    fun theCardSaysWhereTheStationIsAndHowFarToWalk() = runTest {
+        val model = loaded(kinds = Both)
+        // Without an origin, the name alone.
+        assertEquals("Hauptbahnhof", model.stationSubtitle(station))
+        assertNull(model.approximateWalkingMinutes(station))
+        model.setUserLocation(GeoPoint(centre.latitude + 0.001, centre.longitude))
+        assertEquals(2, model.approximateWalkingMinutes(station))
+        assertTrue(model.stationSubtitle(station).startsWith("Hauptbahnhof · "))
+        // A parking spot has no name: the walk alone.
+        val spot = station.copy(id = "lime_zurich:spot", name = "", isVirtual = true, docks = null)
+        assertFalse(model.stationSubtitle(spot).startsWith(" · "))
+        assertTrue(model.stationSubtitle(spot).isNotEmpty())
+    }
+
+    private fun TestScope.loaded(
+        kinds: ScooterVehicleKinds,
+        parking: List<ScooterParking> = emptyList(),
+    ): ScooterMapController {
+        val api = StubScooterAPI(ScooterResponse(vehicles = listOf(docked, free), parking = parking, stations = listOf(station)))
+        val model = makeController(api)
+        model.setVehicleKinds(kinds)
+        model.updateViewport(region, zoom = 18, zoomLevel = 18.0)
+        assertTrue(waitUntil { model.lastUpdated.value != null && !model.isLoading.value })
+        return model
+    }
+
+    private fun shown(model: ScooterMapController): Set<String> = model.mapScooters.value.mapNotNull { it.vehicleID }.toSet()
+
+    private fun bike(id: String): Scooter =
+        scooter(id = id, provider = "lime", latitude = centre.latitude, longitude = centre.longitude, battery = 60).copy(vehicleType = "ebike")
+}

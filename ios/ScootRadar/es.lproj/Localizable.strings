@@ -388,3 +388,21 @@
 "No scooters here, but bikes" = "No hay patinetes aquí, pero sí bicis";
 "This town has shared bikes and no scooters." = "Esta ciudad tiene bicis compartidas, pero no patinetes.";
 "Show bikes" = "Mostrar bicis";
+/* Bike stations (docs/bikes-beta.md, "Stations"; the website's station.* strings): the card's title ("Beryl station", or "Lime parking spot" for a virtual one, %@ the app's name), what VoiceOver reads at a sign (%1$@ the title with the station's name, %2$lld its bikes to rent; singular and plural chosen in code), the card's figures, its notice while closed, its close button and the sign's hint. */
+"%@ station" = "Estación de %@";
+"%@ parking spot" = "Punto de %@";
+"%1$@: %2$lld bike to rent" = "%1$@: %2$lld bici para alquilar";
+"%1$@: %2$lld bikes to rent" = "%1$@: %2$lld bicis para alquilar";
+"%@: closed" = "%@: cerrada";
+"bike to rent" = "bici para alquilar";
+"bikes to rent" = "bicis para alquilar";
+"e-bike to rent" = "bici eléctrica para alquilar";
+"e-bikes to rent" = "bicis eléctricas para alquilar";
+"of them electric" = "de ellas eléctricas";
+"place to return" = "anclaje para devolver";
+"places to return" = "anclajes para devolver";
+"No dock" = "Sin anclaje";
+"leave it at the spot" = "déjala en el punto";
+"Closed: no bike can be taken or returned here now." = "Cerrada: ahora no se puede coger ni devolver ninguna bici aquí.";
+"Close station details" = "Cerrar detalles de la estación";
+"Shows station details" = "Muestra los detalles de la estación";

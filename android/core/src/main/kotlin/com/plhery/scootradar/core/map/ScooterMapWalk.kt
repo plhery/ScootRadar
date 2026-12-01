@@ -443,12 +443,13 @@ private fun listsEveryScooter(provider: String, at: GeoPoint, meta: ScooterRespo
     }
 }
 
-/** Closing the card or choosing another scooter or bay ends the walk. */
+/** Closing the card or choosing another scooter, bay or station ends the walk. */
 internal fun ScooterMapController.endWalkIfTargetLeftSelection() {
     val walk = walk.value ?: return
     val isSelected = when (val target = walk.target) {
         is ScooterWalkTarget.Scooter -> selectedScooterID.value == target.scooter.id
         is ScooterWalkTarget.Parking -> selectedParkingID.value == target.parking.id
+        is ScooterWalkTarget.Station -> selectedStationID.value == target.station.id
     }
     if (!isSelected) endWalk()
 }
@@ -464,7 +465,8 @@ private fun ScooterMapController.cancelRouteRequest() {
 }
 
 internal fun ScooterMapController.walkDidChange(old: ScooterWalk?) {
-    if (old?.heldScooter != walk.value?.heldScooter) rebuildMapScooters()
+    // A docked bike's station walked to stays drawn, and its bikes counted on it.
+    if (old?.heldScooter != walk.value?.heldScooter || old?.heldStation != walk.value?.heldStation) rebuildMapScooters()
     val filter = if (walk.value?.isUnderway == true && walk.value?.origin == ScooterWalkOrigin.Rider) {
         ScooterMapController.WALKING_DISTANCE_FILTER
     } else {

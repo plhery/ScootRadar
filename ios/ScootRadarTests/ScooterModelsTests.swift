@@ -1901,6 +1901,201 @@ extension ScooterModelsTests {
         XCTAssertEqual(optional.notice, String(localized: "Designated scooter parking."))
     }
 
+    // MARK: Bike stations (docs/bikes-beta.md, "Stations")
+
+    private func station(
+        provider: String = "beryl",
+        name: String = "Old Steine",
+        isVirtual: Bool = false,
+        isRenting: Bool = true,
+        bikes: Int,
+        ebikes: Int = 0,
+        docks: Int? = nil,
+        rentalURIs: ScooterRentalURIs? = nil
+    ) -> ScooterBikeStation {
+        ScooterBikeStation(
+            id: "\(provider)_feed:42", provider: provider, name: name, latitude: 50.8225, longitude: -0.1372,
+            isVirtual: isVirtual, isRenting: isRenting, bikes: bikes, ebikes: ebikes, docks: docks, rentalURIs: rentalURIs
+        )
+    }
+
+    /// The sign counts the bikes to rent, "99+" above 99 and "–" while closed, and VoiceOver reads whose it is, its
+    /// name and its bikes, as the website's station.marker strings do.
+    func testBikeStationSignsCountTheBikesToRentAndSayWhenTheyAreClosed() {
+        let docked = station(name: " Old Steine ", bikes: 4, ebikes: 1, docks: 7)
+        XCTAssertEqual(docked.title, "Beryl station")
+        XCTAssertEqual(docked.place, "Old Steine")
+        XCTAssertEqual(docked.signCount, "4")
+        XCTAssertEqual(docked.signState, .renting)
+        XCTAssertEqual(docked.accessibilityLabel(), "Beryl station · Old Steine: 4 bikes to rent")
+        XCTAssertEqual(station(bikes: 1).accessibilityLabel(), "Beryl station · Old Steine: 1 bike to rent")
+        // French takes the singular for none as well.
+        XCTAssertEqual(station(bikes: 0).accessibilityLabel(language: "fr"), "Beryl station · Old Steine: 0 bike to rent")
+
+        // A virtual station is an app's parking spot, and unnamed.
+        let spot = station(provider: "lime", name: "", isVirtual: true, bikes: 120, ebikes: 120)
+        XCTAssertEqual(spot.title, "Lime parking spot")
+        XCTAssertNil(spot.place)
+        XCTAssertEqual(spot.signCount, "99+")
+        XCTAssertEqual(spot.accessibilityLabel(), "Lime parking spot: 120 bikes to rent")
+        XCTAssertEqual(station(name: "  ", bikes: 2).accessibilityLabel(), "Beryl station: 2 bikes to rent")
+
+        let empty = station(bikes: 0)
+        XCTAssertEqual(empty.signState, .empty)
+        XCTAssertEqual(empty.signCount, "0")
+
+        let closed = station(isRenting: false, bikes: 3)
+        XCTAssertEqual(closed.signState, .closed)
+        XCTAssertEqual(closed.signCount, "–")
+        XCTAssertEqual(closed.accessibilityLabel(), "Beryl station · Old Steine: closed")
+    }
+
+    /// The sign's look in each of its states, by day and by night, as map.css draws the website's.
+    @MainActor
+    func testBikeStationSignsAreHollowEmptyGreyClosedDashedVirtualAndRingedSelected() {
+        typealias Look = ScooterStationSignView.Look
+        let renting = Look(station: station(bikes: 4), isSelected: false, isDark: false)
+        XCTAssertEqual(renting.plateHeight, 26)
+        XCTAssertEqual(renting.fontSize, 13)
+        XCTAssertEqual(renting.plateFill, ScooterMapLook.dotColor(.beryl, isDark: false))
+        XCTAssertEqual(renting.textColor, ScooterMapLook.ink(on: .beryl, isDark: false))
+        XCTAssertNil(renting.innerRing)
+        XCTAssertTrue(renting.showsGroundRing)
+        XCTAssertFalse(renting.showsDashedOutline)
+        XCTAssertFalse(renting.isHollow)
+        XCTAssertEqual(renting.opacity, 1)
+        XCTAssertEqual(renting.shadow, .drop)
+        XCTAssertNil(renting.pill)
+        // By night a glow of the app's colour, on the map's ground.
+        let night = Look(station: station(bikes: 4), isSelected: false, isDark: true)
+        XCTAssertEqual(night.shadow, .glow)
+        XCTAssertEqual(night.ground, ScooterMapLook.darkGround)
+        // What can be pressed is 44 pt at the least; the plate is 28 wide at the least and grows with its count.
+        XCTAssertEqual(renting.size.height, 44)
+        XCTAssertGreaterThanOrEqual(renting.size.width, 44)
+        XCTAssertGreaterThanOrEqual(renting.plateWidth, 28)
+        XCTAssertGreaterThan(Look(station: station(bikes: 150), isSelected: false, isDark: false).plateWidth, renting.plateWidth)
+
+        // None to rent: hollow, on the ground, ringed in the app's colour.
+        let empty = Look(station: station(bikes: 0), isSelected: false, isDark: false)
+        XCTAssertTrue(empty.isHollow)
+        XCTAssertEqual(empty.plateFill, .white)
+        XCTAssertEqual(empty.innerRing, ScooterMapLook.dotColor(.beryl, isDark: false))
+        XCTAssertEqual(empty.textColor, empty.quietInk)
+        XCTAssertEqual(empty.shadow, .none)
+        XCTAssertEqual(Look(station: station(bikes: 0), isSelected: false, isDark: true).plateFill, ScooterMapLook.darkGround)
+
+        // Closed: grey, at 70%.
+        let closed = Look(station: station(isRenting: false, bikes: 3), isSelected: false, isDark: false)
+        XCTAssertEqual(closed.count, "–")
+        XCTAssertEqual(closed.innerRing, closed.quietInk)
+        XCTAssertEqual(closed.stemColor, closed.quietInk)
+        XCTAssertEqual(closed.opacity, 0.7)
+        XCTAssertFalse(closed.isHollow)
+
+        // Virtual: a dashed edge instead of the ring, no shadow by day, a glow by night.
+        let virtual = Look(station: station(name: "", isVirtual: true, bikes: 5), isSelected: false, isDark: false)
+        XCTAssertTrue(virtual.showsDashedOutline)
+        XCTAssertFalse(virtual.showsGroundRing)
+        XCTAssertEqual(virtual.shadow, .none)
+        XCTAssertEqual(Look(station: station(name: "", isVirtual: true, bikes: 5), isSelected: false, isDark: true).shadow, .glow)
+
+        // Its card open: larger, ringed in blue and not dashed, with its name beside it.
+        let pill = ScooterNamePillView.Content(provider: .beryl, name: "Old Steine", time: "2 min", isFilled: true, isDark: false, isBike: true)
+        let selected = Look(station: station(name: "", isVirtual: true, bikes: 5), isSelected: true, isDark: false, pill: pill)
+        XCTAssertEqual(selected.plateHeight, 30)
+        XCTAssertEqual(selected.fontSize, 15)
+        XCTAssertFalse(selected.showsDashedOutline)
+        XCTAssertTrue(selected.showsGroundRing)
+        XCTAssertEqual(selected.shadow, .drop)
+        XCTAssertEqual(selected.pill, pill)
+        XCTAssertNil(Look(station: station(bikes: 5), isSelected: false, isDark: false, pill: pill).pill)
+    }
+
+    /// The card's figures, as the website's StationCard: the bikes to rent, "e-bikes" when all are electric, how many
+    /// are electric when only some are, the places to return one, and no dock at a virtual station; none closed.
+    func testBikeStationCardFiguresCountTheBikesTheElectricOnesAndThePlacesToReturn() {
+        func cells(_ station: ScooterBikeStation, language: String = "en") -> [String] {
+            station.figures(language: language).map { "\($0.value) \($0.label)" }
+        }
+        XCTAssertEqual(cells(station(bikes: 4, ebikes: 1, docks: 7)), ["4 bikes to rent", "1 of them electric", "7 places to return"])
+        XCTAssertEqual(station(bikes: 4, ebikes: 1, docks: 7).figures().map(\.kind), [.bikes, .electric, .docks])
+        XCTAssertEqual(cells(station(bikes: 1, ebikes: 1, docks: 1)), ["1 e-bike to rent", "1 place to return"])
+        XCTAssertEqual(cells(station(bikes: 3)), ["3 bikes to rent"])
+        XCTAssertEqual(cells(station(bikes: 0, docks: 0)), ["0 bikes to rent", "0 places to return"])
+        XCTAssertEqual(cells(station(bikes: 0, docks: 0), language: "fr"), ["0 bike to rent", "0 place to return"])
+        XCTAssertEqual(
+            cells(station(provider: "lime", name: "", isVirtual: true, bikes: 12, ebikes: 12)),
+            ["12 e-bikes to rent", "No dock leave it at the spot"]
+        )
+        XCTAssertTrue(station(isRenting: false, bikes: 3, docks: 2).figures().isEmpty)
+        XCTAssertEqual(ScooterBikeStation.closedNotice, "Closed: no bike can be taken or returned here now.")
+    }
+
+    /// "Open in" opens the station in its app, its iOS link first, or else its app as a scooter's card does; never
+    /// while it is closed.
+    @MainActor
+    func testBikeStationsOpenInTheirAppAsAScooterDoes() async {
+        let linked = station(bikes: 2, rentalURIs: ScooterRentalURIs(
+            ios: "beryl-basis://station/42", android: "beryl-basis://android/42", web: "https://beryl.cc/s/42"
+        ))
+        XCTAssertTrue(linked.opensInApp)
+        XCTAssertNil(linked.operatorApp)
+        var tried: [String] = []
+        let web = await linked.openRental { url, appOnly in
+            tried.append("\(url.absoluteString) \(appOnly)")
+            return url.scheme == "https"
+        }
+        XCTAssertEqual(tried, ["beryl-basis://station/42 false", "https://beryl.cc/s/42 false"])
+        XCTAssertEqual(web, .link(URL(string: "https://beryl.cc/s/42")!))
+
+        // A link off the app's hosts is not followed: the app opens instead.
+        let unlinked = station(provider: "lime", bikes: 2, rentalURIs: ScooterRentalURIs(ios: nil, android: nil, web: "https://example.com/x"))
+        XCTAssertTrue(unlinked.rentalURLs.isEmpty)
+        let app = unlinked.operatorApp
+        XCTAssertNotNil(app)
+        XCTAssertTrue(unlinked.opensInApp)
+        let opened = await unlinked.openRental { _, appOnly in appOnly }
+        XCTAssertEqual(opened, app.map { ScooterRentalOpening.app($0.link) })
+
+        XCTAssertFalse(station(isRenting: false, bikes: 2, rentalURIs: linked.rentalURIs).opensInApp)
+    }
+
+    func testBikeStationStringsAreTranslatedInEveryLanguage() throws {
+        let keys: [(String, [String])] = [
+            ("%@ station", ["%@"]),
+            ("%@ parking spot", ["%@"]),
+            ("%1$@: %2$lld bike to rent", ["%1$@", "%2$lld"]),
+            ("%1$@: %2$lld bikes to rent", ["%1$@", "%2$lld"]),
+            ("%@: closed", ["%@"]),
+            ("bike to rent", []),
+            ("bikes to rent", []),
+            ("e-bike to rent", []),
+            ("e-bikes to rent", []),
+            ("of them electric", []),
+            ("place to return", []),
+            ("places to return", []),
+            ("No dock", []),
+            ("leave it at the spot", []),
+            ("Closed: no bike can be taken or returned here now.", []),
+            ("Close station details", []),
+            ("Shows station details", [])
+        ]
+        for language in ["en", "de", "fr", "it", "nl", "nb", "pt", "es", "is"] {
+            let strings = try XCTUnwrap(
+                Bundle.main.path(forResource: language, ofType: "lproj").flatMap(Bundle.init(path:))
+            )
+            for (key, placeholders) in keys {
+                let text = strings.localizedString(forKey: key, value: "?", table: nil)
+                XCTAssertNotEqual(text, "?", "\(language): \(key)")
+                for placeholder in placeholders {
+                    XCTAssertEqual(text.components(separatedBy: placeholder).count, 2, "\(language): \(text)")
+                }
+                XCTAssertEqual(text.matches(of: /%(\d\$)?(@|lld)/).count, placeholders.count, "\(language): \(text)")
+            }
+        }
+    }
+
     func testLocationCardsOfferTheActionsThatCanHelp() {
         XCTAssertNotNil(ScooterLocationIssue.denied.title)
         XCTAssertTrue(ScooterLocationIssue.denied.canOpenSettings)

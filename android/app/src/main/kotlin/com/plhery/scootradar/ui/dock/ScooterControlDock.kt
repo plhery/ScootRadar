@@ -243,7 +243,12 @@ private fun DockCards(
         val content = state.content
         FitOrScroll(
             maximumContentHeight,
-            (if (content is ScooterDockContent.Scooter) Modifier.cardGlow(colors.providerAccent(content.scooter.providerInfo), shape) else Modifier)
+            when (content) {
+                is ScooterDockContent.Scooter -> Modifier.cardGlow(colors.providerAccent(content.scooter.providerInfo), shape)
+                // The website's station card is a scooter card too, in its app's light.
+                is ScooterDockContent.Station -> Modifier.cardGlow(colors.providerAccent(content.station.providerInfo), shape)
+                else -> Modifier
+            }
                 .fillMaxWidth()
                 .padding(padding),
         ) {
@@ -274,6 +279,7 @@ internal val ScooterDockContent.kind: String
     get() = when (this) {
         is ScooterDockContent.Scooter -> "scooter"
         is ScooterDockContent.Parking -> "parking:${parking.id}"
+        is ScooterDockContent.Station -> "station:${station.id}"
         is ScooterDockContent.OutOfDate -> "outOfDate"
         is ScooterDockContent.Finding -> "finding"
         ScooterDockContent.Waiting -> "waiting"
@@ -314,6 +320,7 @@ private fun DockContent(controller: ScooterMapController, content: ScooterDockCo
     when (content) {
         is ScooterDockContent.Scooter -> ScooterCard(controller, content.scooter)
         is ScooterDockContent.Parking -> ParkingBayCard(controller, content.parking)
+        is ScooterDockContent.Station -> StationCard(controller, content.station)
         is ScooterDockContent.OutOfDate -> OutOfDateCard(controller, content.failure, content.lastUpdate)
         is ScooterDockContent.Finding -> Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             val finding = @Composable { modifier: Modifier ->

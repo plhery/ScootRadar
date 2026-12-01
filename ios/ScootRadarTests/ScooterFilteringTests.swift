@@ -1046,6 +1046,105 @@ final class ScooterFilteringTests: XCTestCase {
     }
 
     @MainActor
+    func testMapBackgroundTapClosesTheSelectedStation() {
+        var stationChanges: [String?] = []
+        let station = ScooterBikeStation(id: "beryl_brighton:42", provider: "beryl", name: "Old Steine",
+            latitude: 50.8225, longitude: -0.1372, bikes: 3, ebikes: 1, docks: 5)
+        let parent = ScooterMapView(
+            scooters: [],
+            scooterRevision: 0,
+            clusters: [],
+            clusterRevision: 0,
+            usesServerClusters: false,
+            mapStyle: .standard,
+            showsUserLocation: false,
+            focusRequest: nil,
+            destination: nil,
+            selectedScooterID: nil,
+            onRegionChange: { _, _, _ in },
+            onSelectionChange: { _ in },
+            stations: [station],
+            onStationSelectionChange: { stationChanges.append($0) }
+        )
+        let coordinator = ScooterMapView.Coordinator(parent: parent)
+        let mapView = MKMapView()
+        coordinator.reconcileStations([station], on: mapView)
+
+        // Selecting from the model is not reported back to it.
+        coordinator.applyStationSelection(station.id, on: mapView)
+        XCTAssertTrue(stationChanges.isEmpty)
+        XCTAssertEqual(mapView.selectedAnnotations.count, 1)
+
+        // New counts redraw the same sign, which stays selected.
+        let fewer = ScooterBikeStation(id: station.id, provider: "beryl", name: "Old Steine",
+            latitude: 50.8225, longitude: -0.1372, bikes: 1, ebikes: 1, docks: 7)
+        coordinator.reconcileStations([fewer], on: mapView)
+        XCTAssertEqual(mapView.selectedAnnotations.count, 1)
+        XCTAssertEqual((mapView.selectedAnnotations.first as? ScooterStationAnnotation)?.station, fewer)
+
+        coordinator.clearSelection(on: mapView)
+        coordinator.clearSelection(on: mapView)
+
+        XCTAssertEqual(stationChanges.count, 1)
+        XCTAssertNil(stationChanges[0])
+        XCTAssertTrue(mapView.selectedAnnotations.isEmpty)
+    }
+
+    /// A station's sign opens its card in the dock, stands on the station by its foot, can be pressed over 44 pt
+    /// and says its bikes to VoiceOver; while its card is open, its name and the walk stand beside it.
+    @MainActor
+    func testStationSignsStandOnTheirStationAndSayTheirBikes() throws {
+        let station = ScooterBikeStation(id: "beryl_brighton:42", provider: "beryl", name: "Old Steine",
+            latitude: 50.8225, longitude: -0.1372, bikes: 3, ebikes: 1, docks: 5)
+        let annotation = ScooterStationAnnotation(station: station)
+        let parent = ScooterMapView(
+            scooters: [],
+            scooterRevision: 0,
+            clusters: [],
+            clusterRevision: 0,
+            usesServerClusters: false,
+            mapStyle: .standard,
+            showsUserLocation: false,
+            focusRequest: nil,
+            destination: nil,
+            selectedScooterID: nil,
+            onRegionChange: { _, _, _ in },
+            onSelectionChange: { _ in },
+            stations: [station],
+            selectedStationID: station.id,
+            stationWalkMinutes: 3
+        )
+        let coordinator = ScooterMapView.Coordinator(parent: parent)
+        let mapView = MKMapView()
+        mapView.register(ScooterStationSignView.self, forAnnotationViewWithReuseIdentifier: ScooterStationSignView.reuseIdentifier)
+
+        let view = try XCTUnwrap(coordinator.mapView(mapView, viewFor: annotation) as? ScooterStationSignView)
+
+        XCTAssertFalse(view.canShowCallout)
+        XCTAssertEqual(annotation.title, "Beryl station")
+        XCTAssertEqual(view.accessibilityLabel, "Beryl station · Old Steine: 3 bikes to rent")
+        XCTAssertEqual(view.accessibilityHint, String(localized: "Shows station details"))
+        XCTAssertTrue(view.accessibilityTraits.contains(.button))
+        XCTAssertGreaterThanOrEqual(view.bounds.width, 44)
+        XCTAssertGreaterThanOrEqual(view.bounds.height, 44)
+        // The foot's centre, 3 pt above the bottom of the marker, is on the station: MapKit moves a view down by a
+        // positive offset, so the coordinate stands at half the height less the offset.
+        XCTAssertEqual(view.bounds.height / 2 - view.centerOffset.y, view.bounds.height - ScooterStationSignView.footInset)
+        XCTAssertEqual(view.look?.count, "3")
+        XCTAssertFalse(view.look?.isSelected ?? true)
+        XCTAssertNil(view.pillFrame)
+
+        coordinator.reconcileStations([station], on: mapView)
+        coordinator.applyStationSelection(station.id, on: mapView)
+        let selectedAnnotation = try XCTUnwrap(mapView.annotations.first { $0 is ScooterStationAnnotation })
+        let selected = try XCTUnwrap(coordinator.mapView(mapView, viewFor: selectedAnnotation) as? ScooterStationSignView)
+        XCTAssertTrue(selected.look?.isSelected ?? false)
+        XCTAssertEqual(selected.look?.pill?.name, "Old Steine")
+        XCTAssertEqual(selected.look?.pill?.time, "3 min")
+        XCTAssertNotNil(selected.pillFrame)
+    }
+
+    @MainActor
     func testCreditsNameEverySourceOnceAndAboutLinksAreSecure() {
         let sources = ScooterCreditsList.sources
 

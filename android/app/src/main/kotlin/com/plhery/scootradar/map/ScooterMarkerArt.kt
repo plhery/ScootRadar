@@ -27,8 +27,10 @@ import androidx.core.graphics.createBitmap
 import androidx.core.graphics.withSave
 import com.plhery.scootradar.R
 import com.plhery.scootradar.core.generated.ScooterProvider
+import com.plhery.scootradar.core.model.ScooterBikeStation
 import com.plhery.scootradar.core.model.ScooterDotState
 import com.plhery.scootradar.core.model.ScooterMapLook
+import com.plhery.scootradar.core.model.ScreenPoint
 import com.plhery.scootradar.core.model.ScreenRect
 import com.plhery.scootradar.ui.theme.SEARCH_BOLD_PATH
 import com.plhery.scootradar.ui.theme.SEARCH_PATH
@@ -38,6 +40,7 @@ import kotlin.math.ceil
 import kotlin.math.exp
 import kotlin.math.floor
 import kotlin.math.max
+import kotlin.math.min
 import kotlin.math.pow
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
@@ -171,6 +174,50 @@ class ScooterMarkerArt(
         val id: String get() = "pill/${provider.part}/${isFilled.part}/${isDark.part}/$name/${time.orEmpty()}"
     }
 
+    /**
+     * A bike station's sign (the website's createStationIcon, docs/bikes-beta.md "Stations"): the bikes to rent on a
+     * plate in its app's colour, on a short stem down to a foot where it stands. Hollow when none are to rent, grey when
+     * it is closed, its edge dashed for a parking spot of its app's (a virtual station), larger and ringed in blue while
+     * its card is open.
+     */
+    data class StationKey(
+        val provider: ScooterProvider?,
+        /** "14", "99+" above 99, or "–" while it is closed. */
+        val count: String,
+        val state: State,
+        val isVirtual: Boolean,
+        val isSelected: Boolean,
+        val isDark: Boolean,
+    ) {
+        enum class State {
+            /** Bikes to rent: the plate in the app's colour. */
+            Bikes,
+
+            /** None to rent now: hollow, ringed in the app's colour. */
+            Empty,
+
+            /** Not renting: hollow and grey. */
+            Closed,
+        }
+
+        val id: String get() = "station/${provider.part}/$count/${state.name}/${isVirtual.part}/${isSelected.part}/${isDark.part}"
+
+        companion object {
+            fun of(station: ScooterBikeStation, isSelected: Boolean, isDark: Boolean) = StationKey(
+                provider = station.providerInfo,
+                count = station.signCount,
+                state = when {
+                    station.isClosed -> State.Closed
+                    station.isEmpty -> State.Empty
+                    else -> State.Bikes
+                },
+                isVirtual = station.isVirtual,
+                isSelected = isSelected,
+                isDark = isDark,
+            )
+        }
+    }
+
     private val dots = HashMap<Key, Bitmap>()
     private val dotIDs = HashMap<Key, String>()
     private val clusters = HashMap<ClusterKey, Bitmap>()
@@ -178,6 +225,8 @@ class ScooterMarkerArt(
     private val bays = HashMap<BayKey, Bitmap>()
     private val addresses = HashMap<BalloonLook, Bitmap>()
     private val pills = HashMap<PillContent, Bitmap>()
+    private val stations = HashMap<StationKey, Bitmap>()
+    private val plateWidths = HashMap<StationKey, Double>()
     private val pillWidths = HashMap<PillContent, Double>()
 
     fun image(key: Key): Bitmap = dots.kept(key) { draw(it) }
@@ -205,6 +254,55 @@ class ScooterMarkerArt(
         breathing(lastSeenClusterImage(key), scale, largest = LastSeenBreath.GROUP_LARGEST, into = into)
 
     fun bayImage(key: BayKey): Bitmap = bays.getOrPut(key) { draw(key) }
+
+    /** A bike station's sign, with room around it for its rings and its shadow or glow. */
+    fun stationImage(key: StationKey): Bitmap = stations.kept(key) { draw(it) }
+
+    /** The width of a station's plate in points: its bike, its count and their padding, at least [STATION_MIN_WIDTH]. */
+    fun stationPlateWidth(key: StationKey): Double = plateWidths.getOrPut(key) {
+        if (plateWidths.size >= MAXIMUM_DOTS) plateWidths.clear()
+        val text = ceil(textWidth(key.count, stationFont(key)))
+        max(STATION_MIN_WIDTH, 2 * STATION_PADDING + STATION_BIKE + STATION_GAP + text)
+    }
+
+    /** The plate of a station's sign, from the station, where its foot stands: what its name keeps beside. */
+    fun stationPlateFrame(key: StationKey): ScreenRect {
+        val width = stationPlateWidth(key)
+        val height = stationPlateHeight(key)
+        return ScreenRect(-width / 2, -(STATION_FOOT_CENTRE + height), width, height)
+    }
+
+    /**
+     * What a touch on a station's sign takes, from the station: the plate with its rings, the stem and the foot, in a
+     * frame of at least 44 points, as a scooter's (the website's 44-pixel icon, its foot 41 down).
+     */
+    fun stationFrame(key: StationKey): ScreenRect {
+        val plate = stationPlateFrame(key)
+        val reach = stationRing(key)
+        val half = max(STATION_TARGET / 2, plate.width / 2 + reach)
+        val top = min(-(STATION_TARGET - STATION_TARGET_BELOW), plate.minY - reach)
+        return ScreenRect(-half, top, 2 * half, STATION_TARGET_BELOW - top)
+    }
+
+    /** Where a station's picture's middle is from the station: the layer's offset, which stands its foot on it. */
+    fun stationOffset(key: StationKey): ScreenPoint {
+        val height = stationPictureHeight(key)
+        return ScreenPoint(0.0, height / 2 - (STATION_MARGIN + stationPlateHeight(key) + STATION_FOOT_CENTRE))
+    }
+
+    private fun stationPlateHeight(key: StationKey): Double = if (key.isSelected) STATION_SELECTED_HEIGHT else STATION_HEIGHT
+
+    private fun stationPictureHeight(key: StationKey): Double =
+        STATION_MARGIN + stationPlateHeight(key) + STATION_FOOT_CENTRE + STATION_FOOT / 2 + STATION_FOOT_RING + STATION_MARGIN
+
+    private fun stationFont(key: StationKey) = TextFace(fonts.heavy, if (key.isSelected) 15f else 13f, tabular = true)
+
+    /** How far a station's rings reach out from its plate: the selection's blue, the dashed edge or the ground's ring. */
+    private fun stationRing(key: StationKey): Double = when {
+        key.isSelected -> 6.0
+        key.isVirtual -> 4.0
+        else -> 2.0
+    }
 
     /** The pill and its shadow, with the pill's frame [PILL_MARGIN] points in from each side. */
     fun pillImage(content: PillContent): Bitmap = pills.kept(content) { draw(it) }
@@ -570,6 +668,109 @@ class ScooterMarkerArt(
         }
     }
 
+    /**
+     * A bike station's sign, as map.css draws the website's: the plate, 8 round, 26 tall (30 selected) and at least 28
+     * wide, with a 9-point bike and the count in the app's ink, 13 points (15 selected) and tabular; under it a 2 by 7
+     * stem and a 6-point foot in a 2-point ring of the ground, whose middle is the station. By day a shadow in the app's
+     * colour falls under it, by night it glows in it. Empty, the plate is the ground's, ringed inside in the app's colour,
+     * its bike hollow and its count in the quiet ink; closed, ringed in the quiet ink, as are its stem and foot, at 0.7.
+     * A virtual station's edge is dashed in the app's colour 2 points out. Selected, a 3-point gap of the ground and
+     * a 3-point blue ring go round it.
+     */
+    private fun draw(key: StationKey): Bitmap {
+        val plateWidth = stationPlateWidth(key)
+        val plateHeight = stationPlateHeight(key)
+        val width = plateWidth + 2 * STATION_MARGIN
+        val height = stationPictureHeight(key)
+        val color = ScooterMapLook.dotColor(key.provider, key.isDark)
+        val ink = ScooterMapLook.ink(key.provider, key.isDark)
+        val ground = if (key.isDark) ScooterMapLook.darkGround else ScooterMapLook.white
+        val quiet = if (key.isDark) PILL_QUIET_ON_DARK else PILL_QUIET_ON_LIGHT
+        val hollow = key.state != StationKey.State.Bikes
+        val closed = key.state == StationKey.State.Closed
+        val edge = if (closed) quiet else color
+        fun fill(argb: Long, alpha: Double = 1.0) = Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = argb.withAlpha(alpha) }
+        fun stroke(argb: Long, width: Float) = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = width
+            this.color = argb.toInt()
+        }
+        fun RectF.grown(by: Double) = RectF(left - by.toFloat(), top - by.toFloat(), right + by.toFloat(), bottom + by.toFloat())
+
+        return picture(width, height) { x, _ ->
+            // Closed, all of it is faded.
+            if (closed) saveLayerAlpha(0f, 0f, width.toFloat(), height.toFloat(), (255 * STATION_CLOSED_ALPHA).roundToInt())
+            val top = STATION_MARGIN.toFloat()
+            val plate = RectF(x - (plateWidth / 2).toFloat(), top, x + (plateWidth / 2).toFloat(), top + plateHeight.toFloat())
+            val corner = STATION_CORNER.toFloat()
+
+            // The stem, and the foot in its ring of the ground, whose middle is the station.
+            val footY = plate.bottom + STATION_FOOT_CENTRE.toFloat()
+            drawCircle(x, footY, (STATION_FOOT / 2 + STATION_FOOT_RING).toFloat(), fill(ground))
+            drawRect(x - (STATION_STEM_WIDTH / 2).toFloat(), plate.bottom, x + (STATION_STEM_WIDTH / 2).toFloat(), plate.bottom + STATION_STEM.toFloat(), fill(edge))
+            drawCircle(x, footY, (STATION_FOOT / 2).toFloat(), fill(edge))
+
+            // Its light, under a plate with bikes: by day a shadow in its colour, by night a glow around it; the
+            // selected one's falls under it by day and night. A parking spot's has none by day.
+            if (!hollow) {
+                val light = Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = Color.TRANSPARENT }
+                val spread = when {
+                    key.isSelected -> {
+                        light.setShadowLayer(shadowRadius(14.0), 0f, 4f, shadowColor(color, own = 0.45))
+                        4.0
+                    }
+                    key.isDark && key.isVirtual -> {
+                        light.setShadowLayer(shadowRadius(14.0), 0f, 0f, color.withAlpha(0.45))
+                        2.0
+                    }
+                    key.isDark -> {
+                        light.setShadowLayer(shadowRadius(16.0), 0f, 0f, color.withAlpha(0.55))
+                        3.0
+                    }
+                    !key.isVirtual -> {
+                        light.setShadowLayer(shadowRadius(9.0), 0f, 3f, shadowColor(color, own = 0.5))
+                        0.0
+                    }
+                    else -> null
+                }
+                if (spread != null) drawRoundRect(plate.grown(spread), corner + spread.toFloat(), corner + spread.toFloat(), light)
+            }
+            // Its rings: the selection's blue outside a gap of the ground, the dashed edge of a parking spot, or the
+            // ground's ring that parts it from the map.
+            when {
+                key.isSelected -> {
+                    drawRoundRect(plate.grown(6.0), corner + 6, corner + 6, fill(ScooterMapLook.selectionRing))
+                    drawRoundRect(plate.grown(3.0), corner + 3, corner + 3, fill(ground))
+                }
+                key.isVirtual -> {
+                    val dashes = stroke(color, 2f).apply { pathEffect = DashPathEffect(floatArrayOf(STATION_DASH, STATION_DASH_GAP), 0f) }
+                    drawRoundRect(plate.grown(3.0), corner + 3, corner + 3, dashes)
+                }
+                else -> {
+                    val ring = if (key.isDark && !hollow) 1.5 else 2.0
+                    drawRoundRect(plate.grown(ring), corner + ring.toFloat(), corner + ring.toFloat(), fill(ground))
+                }
+            }
+            // The plate, hollow with a ring inside it when it has no bike to rent.
+            drawRoundRect(plate, corner, corner, fill(if (hollow) ground else color))
+            if (hollow) drawRoundRect(plate.grown(-1.0), corner - 1, corner - 1, stroke(edge, 2f))
+
+            // A bike, drawn as a free one is, a small square, then the count.
+            val text = if (hollow) quiet else ink
+            val bikeLeft = plate.left + STATION_PADDING.toFloat()
+            val bikeTop = plate.centerY() - (STATION_BIKE / 2).toFloat()
+            val bike = RectF(bikeLeft, bikeTop, bikeLeft + STATION_BIKE.toFloat(), bikeTop + STATION_BIKE.toFloat())
+            if (key.state == StationKey.State.Empty) {
+                drawRoundRect(bike.grown(-0.75), STATION_BIKE_CORNER - 0.75f, STATION_BIKE_CORNER - 0.75f, stroke(text, 1.5f))
+            } else {
+                drawRoundRect(bike, STATION_BIKE_CORNER, STATION_BIKE_CORNER, fill(text, 0.9))
+            }
+            val count = textPaint(stationFont(key), text.toInt()).apply { letterSpacing = STATION_LETTER_SPACING }
+            text(key.count, count, (bike.right + STATION_GAP).toDouble(), plate.centerY() - lineHeight(count) / 2)
+            if (closed) restore()
+        }
+    }
+
     /** The light around a dot: strongest under it and gone at the edge of the picture. */
     private fun Canvas.draw(glow: Glow, color: Long, x: Float, y: Float) {
         val peak = glow.alpha * (1 - exp(-glow.radius * glow.radius / (2 * glow.blur * glow.blur)))
@@ -650,6 +851,34 @@ class ScooterMarkerArt(
         private const val PILL_DOT = 7.0
 
         private const val BAY_MARGIN = 6.0
+
+        /** A bike station's sign, as map.css's .station-* (the website's). */
+        private const val STATION_HEIGHT = 26.0
+        private const val STATION_SELECTED_HEIGHT = 30.0
+        private const val STATION_MIN_WIDTH = 28.0
+        private const val STATION_PADDING = 7.0
+        private const val STATION_BIKE = 9.0
+        private const val STATION_BIKE_CORNER = 2.5f
+        private const val STATION_GAP = 4.0
+        private const val STATION_CORNER = 8.0
+        private const val STATION_STEM = 7.0
+        private const val STATION_STEM_WIDTH = 2.0
+        private const val STATION_FOOT = 6.0
+        private const val STATION_FOOT_RING = 2.0
+
+        /** From the plate's bottom to the foot's middle, the station: the stem and half the foot. */
+        private const val STATION_FOOT_CENTRE = STATION_STEM + STATION_FOOT / 2
+        private const val STATION_DASH = 5f
+        private const val STATION_DASH_GAP = 3f
+        private const val STATION_LETTER_SPACING = -0.02f
+        private const val STATION_CLOSED_ALPHA = 0.7
+
+        /** Room around the plate for its rings and its glow. */
+        private const val STATION_MARGIN = 24.0
+
+        /** What a touch takes at least: 44 points, reaching 3 below the station, as the website's icon. */
+        private const val STATION_TARGET = 44.0
+        private const val STATION_TARGET_BELOW = 3.0
         private const val BAY_SHADOW_BLUR = 8.0
         private const val BAY_DOT_RADIUS = 3.0
 
@@ -742,9 +971,8 @@ class ScooterMarkerArt(
         fun layerShadowRadius(radius: Double): Float = shadowRadius(2 * radius)
 
         /** The dot's colour, a little over half, with a dark shade. */
-        private fun shadowColor(color: Long): Int {
-            val own = 0.55
-            val dark = 0.45 * 0.35
+        private fun shadowColor(color: Long, own: Double = 0.55): Int {
+            val dark = (1 - own) * 0.35
             val total = own + dark
             fun part(shift: Int, index: Int) = ((color shr shift and 0xFF) / 255.0 * own + SHADE[index] * dark) / total
             return Color.argb(total.toFloat(), part(16, 0).toFloat(), part(8, 1).toFloat(), part(0, 2).toFloat())

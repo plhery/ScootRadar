@@ -260,28 +260,34 @@ class WalkRoute(points: List<GeoPoint>) {
     }
 }
 
-/** What a walk leads to: the scooter or the bay whose card asked for it. */
+/** What a walk leads to: the scooter, the bay or the bike station whose card asked for it. */
 sealed interface ScooterWalkTarget {
     data class Scooter(val scooter: com.plhery.scootradar.core.model.Scooter) : ScooterWalkTarget
 
     data class Parking(val parking: ScooterParking) : ScooterWalkTarget
 
+    /** A bike station, walked to as a bay is (the website's walk key `station:<id>`). */
+    data class Station(val station: ScooterBikeStation) : ScooterWalkTarget
+
     val id: String
         get() = when (this) {
             is Scooter -> scooter.id
             is Parking -> parking.id
+            is Station -> station.id
         }
 
     val point: GeoPoint
         get() = when (this) {
             is Scooter -> GeoPoint(latitude = scooter.latitude, longitude = scooter.longitude)
             is Parking -> GeoPoint(latitude = parking.latitude, longitude = parking.longitude)
+            is Station -> station.coordinate
         }
 
     val provider: String
         get() = when (this) {
             is Scooter -> scooter.provider
             is Parking -> parking.provider
+            is Station -> station.provider
         }
 
     /** The target analytics name, as the web sends it. */
@@ -289,12 +295,14 @@ sealed interface ScooterWalkTarget {
         get() = when (this) {
             is Scooter -> "vehicle"
             is Parking -> "parking"
+            is Station -> "station"
         }
 
     /** The same scooter or bay, whatever has changed about it since. */
     fun isSameAs(other: ScooterWalkTarget): Boolean = when {
         this is Scooter && other is Scooter -> scooter.id == other.scooter.id
         this is Parking && other is Parking -> parking.id == other.parking.id
+        this is Station && other is Station -> station.id == other.station.id
         else -> false
     }
 }
@@ -449,6 +457,10 @@ data class ScooterWalk(
     /** The bay drawn on the map whatever the zoom and the data leave out. */
     val heldParking: ScooterParking?
         get() = if (isUnderway && target is ScooterWalkTarget.Parking) target.parking else null
+
+    /** The bike station drawn on the map whatever the zoom and the data leave out, as a bay is. */
+    val heldStation: ScooterBikeStation?
+        get() = if (isUnderway && target is ScooterWalkTarget.Station) target.station else null
 
     /** What is left to walk along the route, while it is on the map. */
     val remainingDistance: Double?

@@ -12,6 +12,7 @@ import com.plhery.scootradar.core.model.MapDestination
 import com.plhery.scootradar.core.model.MapPoint
 import com.plhery.scootradar.core.model.MapRegion
 import com.plhery.scootradar.core.model.Scooter
+import com.plhery.scootradar.core.model.ScooterBikeStation
 import com.plhery.scootradar.core.model.ScooterCluster
 import com.plhery.scootradar.core.model.ScooterClusteringPolicy
 import com.plhery.scootradar.core.model.ScooterDistance
@@ -362,6 +363,8 @@ class ScooterMarkerScene(
     private val onSelectionChange: (String?) -> Unit = {},
     /** The controller's selectParking, as onParkingSelectionChange. */
     private val onParkingSelectionChange: (String?) -> Unit = {},
+    /** The controller's selectStation: a bike station's card opens or closes. */
+    private val onStationSelectionChange: (String?) -> Unit = {},
     /** The app's analytics: an event's name, and its provider. */
     private val track: (name: String, provider: String?) -> Unit = { _, _ -> },
     /** The camera's move to what a cluster holds. */
@@ -390,6 +393,8 @@ class ScooterMarkerScene(
     private var reconciledClusterRevision: Int? = null
     private val parkingByID = LinkedHashMap<String, ScooterParking>()
     private var reconciledParking: List<ScooterParking> = emptyList()
+    private val stationsByID = LinkedHashMap<String, ScooterBikeStation>()
+    private var reconciledStations: List<ScooterBikeStation> = emptyList()
     private val lastSeenByID = HashMap<String, LastSeenMark>()
     private var reconciledLastSeenRevision: Int? = null
 
@@ -405,6 +410,14 @@ class ScooterMarkerScene(
     var appliedSelectionID: String? = null
         private set
     var appliedParkingID: String? = null
+        private set
+
+    /** The bike station whose card is open, which is drawn larger and ringed, its name and walk beside it. */
+    var appliedStationID: String? = null
+        private set
+
+    /** The selected station's walk beside its name, "4 min"; none without an origin. */
+    var stationWalk: String? = null
         private set
 
     /** Zoomed out, the scooters gather into clusters; null until the map has a size. */
@@ -556,6 +569,7 @@ class ScooterMarkerScene(
 
     val marks: Collection<ScooterMark> get() = marksByID.values
     val parking: Collection<ScooterParking> get() = parkingByID.values
+    val stations: Collection<ScooterBikeStation> get() = stationsByID.values
     val lastSeen: Collection<LastSeenMark> get() = lastSeenByID.values
 
     fun mark(id: String): ScooterMark? = marksByID[id]
@@ -678,6 +692,18 @@ class ScooterMarkerScene(
     }
 
     /**
+     * The bike stations drawn now (the controller's mapStations: from the close-up zoom, never with scooters alone,
+     * and the one walked to). One that changes is drawn again; the selected one stays selected while it is there.
+     */
+    fun reconcileStations(stations: List<ScooterBikeStation>) {
+        if (stations == reconciledStations) return
+        reconciledStations = stations
+        stationsByID.clear()
+        for (station in stations) stationsByID[station.id] = station
+        markersVersion += 1
+    }
+
+    /**
      * The faded markers, one for each scooter and group, moved or drawn again in place when they change, breathing
      * while [statuses] say new positions of theirs are on their way. The tip of one gone goes with it; that of one
      * still there says what is known now.
@@ -731,6 +757,19 @@ class ScooterMarkerScene(
         if (selectedID == appliedParkingID) return
         appliedParkingID = selectedID
         if (selectedID != null && selectedID in parkingByID) showsCallout = false
+        markersVersion += 1
+    }
+
+    /**
+     * The bike station the controller has selected, which takes the larger, ringed sign with its name beside it, and
+     * the walk to it there, [walk].
+     */
+    fun applyStationSelection(selectedID: String?, walk: String? = null) {
+        val shownWalk = if (selectedID == null) null else walk
+        if (selectedID == appliedStationID && shownWalk == stationWalk) return
+        if (selectedID != appliedStationID && selectedID != null && selectedID in stationsByID) showsCallout = false
+        appliedStationID = selectedID
+        stationWalk = shownWalk
         markersVersion += 1
     }
 
@@ -1126,13 +1165,15 @@ class ScooterMarkerScene(
             open(cluster, map)
             return
         }
-        // So is a bay, unless the touch is on a dot itself.
-        val bay = bay(at = point, beside = scooter, map = map)
+        // So is a bike station, drawn above the dots, and a bay, unless the touch is on a dot itself.
+        val station = station(at = point, beside = scooter, map = map)
+        val bay = if (station == null) bay(at = point, beside = scooter, map = map) else null
         val mark = scooter?.first
         // MapKit selects one marker at a time. The pin, under the clusters and the dots MapKit raises above it, is
         // selected where nothing else is meant; any other tap deselects it, and its callout closes.
-        showsCallout = bay == null && mark == null && destinationFrame(map.projection)?.contains(point) == true
+        showsCallout = station == null && bay == null && mark == null && destinationFrame(map.projection)?.contains(point) == true
         when {
+            station != null -> select(station)
             bay != null -> select(bay)
             mark != null -> select(mark, map)
             else -> {
@@ -1191,6 +1232,57 @@ class ScooterMarkerScene(
     }
 
     /**
+     * A bike station under the touch is meant: its plate always, drawn above the dots, the rest of its 44 points
+     * unless the touch is on the dot of the scooter it means.
+     */
+    fun station(at: ScreenPoint, beside: Pair<ScooterMark, Double>?, map: MarkerMap): ScooterBikeStation? {
+        val projection = map.projection
+        val onDot = isOnDot(beside)
+        return stationsByID.values
+            .filter { station ->
+                val point = projection.point(station.coordinate)
+                val key = stationKey(station)
+                art.stationPlateFrame(key).offsetBy(point.x, point.y).contains(at) ||
+                    (!onDot && art.stationFrame(key).offsetBy(point.x, point.y).contains(at))
+            }
+            .maxByOrNull { if (it.id == appliedStationID) 1 else 0 }
+    }
+
+    /** A bike station chosen, by a tap or by TalkBack: its card opens, and the pin's callout closes. */
+    fun select(station: ScooterBikeStation) {
+        showsCallout = false
+        fadedTipID = null
+        publishStationSelection(station)
+    }
+
+    /** The picture a station is drawn with now. */
+    fun stationKey(station: ScooterBikeStation): ScooterMarkerArt.StationKey =
+        ScooterMarkerArt.StationKey.of(station, isSelected = station.id == appliedStationID, isDark = isDark)
+
+    /** Where a station's sign is on the map: what a touch on it takes, and what TalkBack outlines. */
+    fun stationFrame(station: ScooterBikeStation, projection: ScooterMapProjection): ScreenRect {
+        val point = projection.point(station.coordinate)
+        return art.stationFrame(stationKey(station)).offsetBy(point.x, point.y)
+    }
+
+    /**
+     * The selected station's name beside its plate, with the walk to it, as a selected scooter's app is named: the
+     * station's own name, or its app's for a parking spot of its own. Null for any other station.
+     */
+    fun stationPill(station: ScooterBikeStation): ScooterMarkerArt.PillContent? {
+        if (station.id != appliedStationID) return null
+        val name = station.place.ifEmpty { station.providerName }
+        return ScooterMarkerArt.PillContent(station.providerInfo, name, stationWalk, isFilled = false, isDark = isDark)
+    }
+
+    /** Where the selected station's name is from the station: 9 points right of its plate, level with it. */
+    fun stationPillFrame(station: ScooterBikeStation, pill: ScooterMarkerArt.PillContent): ScreenRect {
+        val plate = art.stationPlateFrame(stationKey(station))
+        val height = art.pillHeight
+        return ScreenRect(plate.maxX + STATION_NAME_GAP, plate.midY - height / 2, art.pillWidth(pill), height)
+    }
+
+    /**
      * What covers the map for a cluster's number, in the map's points: the system's bars, the status bar (with a
      * tablet's window handle) above the safe area, and the 3-button navigation bar or a pinned taskbar, at the foot or
      * at a side, not the gesture handle's strip; the display's cutouts, each where it is, not down the side it is on; the search bar and the notices under it, the panel, the
@@ -1226,14 +1318,22 @@ class ScooterMarkerScene(
         if (!parent.isOverview) return emptyList()
         val projection = map.projection
         val bay = appliedParkingID?.let { parkingByID[it] }?.let { bayFrame(it, projection) }
+        val station = appliedStationID?.let { stationsByID[it] }
+        val sign = station?.let { stationFrame(it, projection) }
+        val signName = station?.let { held ->
+            stationPill(held)?.let { pill ->
+                val point = projection.point(held.coordinate)
+                stationPillFrame(held, pill).offsetBy(point.x, point.y)
+            }
+        }
         val id = appliedSelectionID
         val mark = id?.let { marksByID[it] }?.takeIf { id !in clusteredIDs && it.look.state == ScooterDotState.Selected }
-            ?: return listOfNotNull(bay)
+            ?: return listOfNotNull(bay, sign, signName)
         val centre = dotCentre(mark, projection)
         val side = mark.look.footprint
         val dot = ScreenRect(centre.x - side / 2, centre.y - side / 2, side, side)
         val name = mark.shownPill?.let { ScreenRect(centre.x + mark.pillOrigin.x, centre.y + mark.pillOrigin.y, art.pillWidth(it), art.pillHeight) }
-        return listOfNotNull(dot, name, bay)
+        return listOfNotNull(dot, name, bay, sign, signName)
     }
 
     /**
@@ -1298,6 +1398,10 @@ class ScooterMarkerScene(
         for (bay in parkingByID.values) {
             val isSelected = bay.id == appliedParkingID
             consider(bayFrame(bay, projection), if (isSelected) 1000f + RAISED else 500f, null)
+        }
+        for (station in stationsByID.values) {
+            val isSelected = station.id == appliedStationID
+            consider(stationFrame(station, projection), if (isSelected) STATION_SELECTED_SORT + RAISED else STATION_SORT, null)
         }
         // Drawn after the dots and the bays, a cluster is above those of the same rank.
         for (cluster in clusters()) {
@@ -1428,12 +1532,27 @@ class ScooterMarkerScene(
         onParkingSelectionChange(bay.id)
     }
 
-    /** Closes what is selected, the bay and the scooter, each told once. */
+    private fun publishStationSelection(station: ScooterBikeStation) {
+        if (appliedStationID == station.id) return
+        appliedStationID = station.id
+        stationWalk = null
+        markersVersion += 1
+        track("station_select", station.provider)
+        onStationSelectionChange(station.id)
+    }
+
+    /** Closes what is selected, the bay, the station and the scooter, each told once. */
     fun clearSelection(map: MarkerMap) {
         if (appliedParkingID != null) {
             appliedParkingID = null
             markersVersion += 1
             onParkingSelectionChange(null)
+        }
+        if (appliedStationID != null) {
+            appliedStationID = null
+            stationWalk = null
+            markersVersion += 1
+            onStationSelectionChange(null)
         }
         if (appliedSelectionID == null) return
         appliedSelectionID = null
@@ -1502,6 +1621,16 @@ class ScooterMarkerScene(
 
         /** What lifts the selected dot or bay above every other marker. */
         private const val RAISED = 10_000f
+
+        /**
+         * A bike station's sign is drawn above the dots and their names' heads (720–780), as the website's
+         * (zIndexOffset 1100), and the selected one above everything but the selected scooter's ring, at a bay's.
+         */
+        const val STATION_SORT = 800f
+        const val STATION_SELECTED_SORT = 1000f
+
+        /** From a station's plate to its name, as the website's left: calc(100% + 9px). */
+        const val STATION_NAME_GAP = 9.0
 
         /** A cluster's disc grows with the digits of its number. */
         fun clusterDiameter(count: Int): Double = if (count < 100) 36.0 else if (count < 1_000) 40.0 else 44.0

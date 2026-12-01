@@ -11,6 +11,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
 import androidx.customview.widget.ExploreByTouchHelper
 import com.plhery.scootradar.core.model.MapDestination
+import com.plhery.scootradar.core.model.ScooterBikeStation
 import com.plhery.scootradar.core.model.ScooterParking
 import com.plhery.scootradar.core.model.ScooterVehicleKinds
 import com.plhery.scootradar.core.model.ScreenPoint
@@ -22,7 +23,10 @@ import kotlin.math.hypot
 import kotlin.math.roundToInt
 import kotlin.math.roundToLong
 
-/** A marker TalkBack can reach: a scooter's dot, a bay, or a cluster or city total, where its view is on the map. */
+/**
+ * A marker TalkBack can reach: a scooter's dot, a bay, a bike station, or a cluster or city total, where its view is
+ * on the map.
+ */
 sealed interface MarkerElement {
     /** The marker's feature id, which names it for as long as it is on the map. */
     val key: String
@@ -43,6 +47,12 @@ sealed interface MarkerElement {
     class Bay(val bay: ScooterParking, override val frame: ScreenRect) : MarkerElement {
         override val key: String get() = "p:${bay.id}"
         override val description: MarkerDescription get() = MarkerDescriptions.of(bay)
+    }
+
+    /** A bike station, in its sign: "Beryl station · Old Street: 4 bikes to rent". */
+    class Station(val station: ScooterBikeStation, override val frame: ScreenRect) : MarkerElement {
+        override val key: String get() = "s:${station.id}"
+        override val description: MarkerDescription get() = MarkerDescriptions.of(station)
     }
 
     /** The searched place's pin, read by its title (MAP-222). */
@@ -103,6 +113,7 @@ object MarkerElements {
             elements += MarkerElement.Dot(mark, square(centre, ScooterMarkerScene.MARKER_SIZE))
         }
         for (bay in scene.parking) elements += MarkerElement.Bay(bay, scene.bayFrame(bay, projection))
+        for (station in scene.stations) elements += MarkerElement.Station(station, scene.stationFrame(station, projection))
         for (mark in scene.lastSeen) {
             if (!scene.hasFadedDetail(mark)) continue
             elements += MarkerElement.Faded(mark, square(projection.point(mark.coordinate), ScooterMarkerScene.MARKER_SIZE), scene)
@@ -125,9 +136,10 @@ object MarkerElements {
             .sortedWith(compareBy<MarkerElement>({ it.frame.minY.roundToLong() }, { it.frame.minX }, { it.key }))
     }
 
-    /** The trait VoiceOver reads of a scooter while it is selected (setSelected). */
+    /** The trait VoiceOver reads of a scooter, or of a bike station, while it is selected (setSelected). */
     fun isSelected(element: MarkerElement, scene: ScooterMarkerScene): Boolean =
-        element is MarkerElement.Dot && element.mark.id == scene.appliedSelectionID
+        element is MarkerElement.Dot && element.mark.id == scene.appliedSelectionID ||
+            element is MarkerElement.Station && element.station.id == scene.appliedStationID
 
     /**
      * The marker a finger exploring the map is on: the one a tap there would take, the cluster on top of the
@@ -138,10 +150,12 @@ object MarkerElements {
     fun at(point: ScreenPoint, among: List<MarkerElement>, scene: ScooterMarkerScene, map: MarkerMap): MarkerElement? {
         val scooter = scene.scooterMark(at = point, map = map)
         val cluster = scene.topCluster(at = point, map = map)
+        val station = scene.station(at = point, beside = scooter, map = map)
         val bay = scene.bay(at = point, beside = scooter, map = map)
         val key = when {
             cluster != null && ScooterMarkerScene.tapMeansCluster(isOnCluster = true, isOnDot = scene.isOnDot(scooter)) ->
                 cluster.featureID
+            station != null -> "s:${station.id}"
             bay != null -> "p:${bay.id}"
             scooter != null -> scooter.first.featureID
             else -> scene.fadedMark(at = point, map = map)?.let { "f:${it.id}" }
@@ -150,11 +164,15 @@ object MarkerElements {
             ?: among.filter { it.frame.contains(point) }.minByOrNull { hypot(it.frame.midX - point.x, it.frame.midY - point.y) }
     }
 
-    /** A double tap: what MapKit's selection of the marker does, the scooter's or the bay's card, or the cluster opened. */
+    /**
+     * A double tap: what MapKit's selection of the marker does, the scooter's, the bay's or the station's card, or the
+     * cluster opened.
+     */
     fun activate(element: MarkerElement, scene: ScooterMarkerScene, map: MarkerMap) {
         when (element) {
             is MarkerElement.Dot -> scene.select(element.mark, map)
             is MarkerElement.Bay -> scene.select(element.bay)
+            is MarkerElement.Station -> scene.select(element.station)
             is MarkerElement.Cluster -> scene.open(element.cluster, map)
             // Selected, its callout shows the title (MAP-270).
             is MarkerElement.Pin -> scene.selectPin(map)
