@@ -8,9 +8,10 @@ publisher certificate and signed-out refusals.
 
 ## Coverage and data
 
-The reviewed catalogs contain 54 collection regions: 11 in Australia, ten in
-Malaysia, 28 in South Korea and five in Türkiye. Some app regions combine towns
-or campuses, so these are collection regions rather than 54 municipal fleets.
+The reviewed catalogs contain 53 collection regions: 11 in Australia, nine in
+Malaysia (Penang, empty from 25 October 2026, was retired on 1 December), 28 in
+South Korea and five in Türkiye. Some app regions combine towns or campuses, so
+these are collection regions rather than 53 municipal fleets.
 South Korea's are named after the municipalities they stand in, as the other
 Korean operators' towns are, with Beam's names kept as aliases (see
 [the Korean guide](south-korean-scooter-feeds.md#beam)). The initial complete samples contained 44,585 standing scooters. Counts are

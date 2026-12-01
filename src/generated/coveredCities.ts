@@ -976,7 +976,6 @@ export const COVERED_CITY_ROWS: readonly CoveredCityRow[] = [
   ["my:Kuantan","Kuantan","MY",3.80706,103.326164],
   ["my:Malacca","Malacca","MY",2.195523,102.250572],
   ["my:Pahang","Pahang","MY",3.724961,103.124458],
-  ["my:Penang","Penang","MY",5.334965,100.30146],
   ["my:Perak","Perak","MY",4.566995,100.938261],
   ["my:Sarawak","Sarawak","MY",3.235641,113.075287],
   ["my:Selangor","Selangor","MY",3.076382,101.588654],

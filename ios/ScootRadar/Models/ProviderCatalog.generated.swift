@@ -8659,7 +8659,6 @@ enum ScooterProviderCoverage {
         systems.append((.beam, GeoBounds(south: 3.7930750000000004, west: 103.265944, north: 3.8779429999999997, east: 103.33143)))
         systems.append((.beam, GeoBounds(south: 2.184842, west: 102.243539, north: 2.2226559999999997, east: 102.273794)))
         systems.append((.beam, GeoBounds(south: 3.715441, west: 103.117328, north: 3.735854, east: 103.128935)))
-        systems.append((.beam, GeoBounds(south: 5.288024, west: 100.287211, north: 5.355436, east: 100.32185299999999)))
         systems.append((.beam, GeoBounds(south: 4.171338, west: 100.602553, north: 4.613759, east: 101.226873)))
         systems.append((.beam, GeoBounds(south: 3.1675310000000003, west: 113.028434, north: 4.406809, east: 113.999558)))
         systems.append((.beam, GeoBounds(south: 2.822144, west: 101.415692, north: 3.263295, east: 101.80005)))
@@ -8709,10 +8708,10 @@ enum ScooterProviderCoverage {
         systems.append((.swing, GeoBounds(south: 35.0689, west: 128.4751, north: 35.3542, east: 128.8465)))
         systems.append((.deer, GeoBounds(south: 35.0689, west: 128.4751, north: 35.3542, east: 128.8465)))
         systems.append((.kickgoing, GeoBounds(south: 37.4621, west: 126.7382, north: 37.5486, east: 126.837)))
+        systems.append((.swing, GeoBounds(south: 37.4557, west: 126.7382, north: 37.5533, east: 126.837)))
     }
 
     private static func appendRegionalSystems80(_ systems: inout [(ScooterProvider, GeoBounds)]) {
-        systems.append((.swing, GeoBounds(south: 37.4557, west: 126.7382, north: 37.5533, east: 126.837)))
         systems.append((.gcoo, GeoBounds(south: 36.0579, west: 128.2748, north: 36.1772, east: 128.4758)))
         systems.append((.swing, GeoBounds(south: 36.0579, west: 128.2678, north: 36.2001, east: 128.4971)))
         systems.append((.gcoo, GeoBounds(south: 37.6211, west: 127.1609, north: 37.7587, east: 127.3286)))
@@ -8812,10 +8811,10 @@ enum ScooterProviderCoverage {
         systems.append((.deer, GeoBounds(south: 35.8066, west: 129.1496, north: 35.9041, east: 129.2602)))
         systems.append((.xingxing, GeoBounds(south: 36.9499, west: 127.8514, north: 36.9885, east: 127.8965)))
         systems.append((.swing, GeoBounds(south: 36.9247, west: 127.8778, north: 37.0324, east: 127.9696)))
+        systems.append((.gcoo, GeoBounds(south: 34.7668, west: 126.3416, north: 34.8461, east: 126.4627)))
     }
 
     private static func appendRegionalSystems81(_ systems: inout [(ScooterProvider, GeoBounds)]) {
-        systems.append((.gcoo, GeoBounds(south: 34.7668, west: 126.3416, north: 34.8461, east: 126.4627)))
         systems.append((.gcoo, GeoBounds(south: 37.3024, west: 126.8993, north: 37.3814, east: 126.9655)))
         systems.append((.kickgoing, GeoBounds(south: 37.3269, west: 126.8994, north: 37.3814, east: 126.9655)))
         systems.append((.xingxing, GeoBounds(south: 37.3333, west: 126.9037, north: 37.3814, east: 126.9655)))
@@ -8915,10 +8914,10 @@ enum ScooterProviderCoverage {
         systems.append((.alpaca, GeoBounds(south: 35.4981, west: 127.6958, north: 35.543, east: 127.7514)))
         systems.append((.dart, GeoBounds(south: 34.7167, west: 127.6192, north: 34.7927, east: 127.7645)))
         systems.append((.dart, GeoBounds(south: 37.3713, west: 126.598, north: 37.6341, east: 126.7764)))
+        systems.append((.dart, GeoBounds(south: 37.3767, west: 126.7177, north: 37.4661, east: 126.8335)))
     }
 
     private static func appendRegionalSystems82(_ systems: inout [(ScooterProvider, GeoBounds)]) {
-        systems.append((.dart, GeoBounds(south: 37.3767, west: 126.7177, north: 37.4661, east: 126.8335)))
         systems.append((.dart, GeoBounds(south: 35.2845, west: 128.6948, north: 35.3288, east: 128.7608)))
         systems.append((.dart, GeoBounds(south: 37.1226, west: 127.0252, north: 37.1961, east: 127.1071)))
         systems.append((.dart, GeoBounds(south: 37.5797, west: 126.5874, north: 37.6441, east: 126.8039)))
@@ -9383,7 +9382,7 @@ enum ScooterCityCatalog {
     // checker over 30 GB, and CI's Macs, which have 7, killed the compiler (24 Oct 2026).
     private static func makeCities() -> [ScooterCity] {
         var cities: [ScooterCity] = []
-        cities.reserveCapacity(1130)
+        cities.reserveCapacity(1129)
         appendCities0(&cities)
         appendCities1(&cities)
         appendCities2(&cities)
@@ -10397,7 +10396,6 @@ enum ScooterCityCatalog {
         cities.append(ScooterCity(id: "my:Kuantan", name: "Kuantan", countryCode: "MY", center: GeoPoint(latitude: 3.80706, longitude: 103.326164), bounds: GeoBounds(south: 3.7930750000000004, west: 103.265944, north: 3.8779429999999997, east: 103.33143), feeds: [ScooterCityFeed(id: "malaysia:beam_my_kuantan")]))
         cities.append(ScooterCity(id: "my:Malacca", name: "Malacca", countryCode: "MY", center: GeoPoint(latitude: 2.195523, longitude: 102.250572), bounds: GeoBounds(south: 2.184842, west: 102.243539, north: 2.2226559999999997, east: 102.273794), feeds: [ScooterCityFeed(id: "malaysia:beam_my_malacca")]))
         cities.append(ScooterCity(id: "my:Pahang", name: "Pahang", countryCode: "MY", center: GeoPoint(latitude: 3.724961, longitude: 103.124458), bounds: GeoBounds(south: 3.715441, west: 103.117328, north: 3.735854, east: 103.128935), feeds: [ScooterCityFeed(id: "malaysia:beam_my_pahang")]))
-        cities.append(ScooterCity(id: "my:Penang", name: "Penang", countryCode: "MY", center: GeoPoint(latitude: 5.334965, longitude: 100.30146), bounds: GeoBounds(south: 5.288024, west: 100.287211, north: 5.355436, east: 100.32185299999999), feeds: [ScooterCityFeed(id: "malaysia:beam_my_penang")]))
         cities.append(ScooterCity(id: "my:Perak", name: "Perak", countryCode: "MY", center: GeoPoint(latitude: 4.566995, longitude: 100.938261), bounds: GeoBounds(south: 4.171338, west: 100.602553, north: 4.613759, east: 101.226873), feeds: [ScooterCityFeed(id: "malaysia:beam_my_perak")]))
         cities.append(ScooterCity(id: "my:Sarawak", name: "Sarawak", countryCode: "MY", center: GeoPoint(latitude: 3.235641, longitude: 113.075287), bounds: GeoBounds(south: 3.1675310000000003, west: 113.028434, north: 4.406809, east: 113.999558), feeds: [ScooterCityFeed(id: "malaysia:beam_my_sarawak")]))
         cities.append(ScooterCity(id: "my:Selangor", name: "Selangor", countryCode: "MY", center: GeoPoint(latitude: 3.076382, longitude: 101.588654), bounds: GeoBounds(south: 2.822144, west: 101.415692, north: 3.263295, east: 101.80005), feeds: [ScooterCityFeed(id: "malaysia:beam_my_selangor")]))
@@ -10427,10 +10425,10 @@ enum ScooterCityCatalog {
         cities.append(ScooterCity(id: "kr:Pyeongtaek", name: "Pyeongtaek", countryCode: "KR", center: GeoPoint(latitude: 37.0414, longitude: 127.0548), bounds: GeoBounds(south: 36.9471, west: 126.8843, north: 37.1473, east: 127.1594), feeds: [ScooterCityFeed(id: "korea:gcoo_kr_pyeongtaek"), ScooterCityFeed(id: "korea:deer_kr_pyeongtaek"), ScooterCityFeed(id: "korea:alpaca_kr_pyeongtaek"), ScooterCityFeed(id: "korea:beam_kr_pyeongtaek")]))
         cities.append(ScooterCity(id: "kr:Paju", name: "Paju", countryCode: "KR", center: GeoPoint(latitude: 37.7249, longitude: 126.7458), bounds: GeoBounds(south: 37.6866, west: 126.6784, north: 37.8881, east: 126.857924), feeds: [ScooterCityFeed(id: "korea:gcoo_kr_paju"), ScooterCityFeed(id: "korea:swing_kr_paju"), ScooterCityFeed(id: "korea:deer_kr_paju"), ScooterCityFeed(id: "korea:beam_kr_goyang_paju")]))
         cities.append(ScooterCity(id: "kr:Goyang", name: "Goyang", countryCode: "KR", center: GeoPoint(latitude: 37.6595, longitude: 126.8744), bounds: GeoBounds(south: 37.5691, west: 126.7016, north: 37.7384, east: 126.972), feeds: [ScooterCityFeed(id: "korea:gcoo_kr_goyang"), ScooterCityFeed(id: "korea:kickgoing_kr_goyang"), ScooterCityFeed(id: "korea:xingxing_kr_goyang"), ScooterCityFeed(id: "korea:swing_kr_goyang"), ScooterCityFeed(id: "korea:deer_kr_goyang"), ScooterCityFeed(id: "korea:beam_kr_goyang_paju")]))
+        cities.append(ScooterCity(id: "kr:Pohang", name: "Pohang", countryCode: "KR", center: GeoPoint(latitude: 36.0226, longitude: 129.3617), bounds: GeoBounds(south: 35.93, west: 129.2922, north: 36.1314, east: 129.4723), feeds: [ScooterCityFeed(id: "korea:gcoo_kr_pohang"), ScooterCityFeed(id: "korea:swing_kr_pohang")]))
     }
 
     private static func appendCities10(_ cities: inout [ScooterCity]) {
-        cities.append(ScooterCity(id: "kr:Pohang", name: "Pohang", countryCode: "KR", center: GeoPoint(latitude: 36.0226, longitude: 129.3617), bounds: GeoBounds(south: 35.93, west: 129.2922, north: 36.1314, east: 129.4723), feeds: [ScooterCityFeed(id: "korea:gcoo_kr_pohang"), ScooterCityFeed(id: "korea:swing_kr_pohang")]))
         cities.append(ScooterCity(id: "kr:Anyang", name: "Anyang", countryCode: "KR", center: GeoPoint(latitude: 37.396, longitude: 126.9571), bounds: GeoBounds(south: 37.3561, west: 126.8668, north: 37.4524, east: 126.9862), feeds: [ScooterCityFeed(id: "korea:gcoo_kr_anyang"), ScooterCityFeed(id: "korea:kickgoing_kr_anyang"), ScooterCityFeed(id: "korea:xingxing_kr_anyang"), ScooterCityFeed(id: "korea:swing_kr_anyang")]))
         cities.append(ScooterCity(id: "kr:Uijeongbu", name: "Uijeongbu", countryCode: "KR", center: GeoPoint(latitude: 37.7399, longitude: 127.0461), bounds: GeoBounds(south: 37.684, west: 126.9983, north: 37.7779, east: 127.1372), feeds: [ScooterCityFeed(id: "korea:gcoo_kr_uijeongbu"), ScooterCityFeed(id: "korea:swing_kr_uijeongbu")]))
         cities.append(ScooterCity(id: "kr:Siheung", name: "Siheung", countryCode: "KR", center: GeoPoint(latitude: 37.3667, longitude: 126.7358), bounds: GeoBounds(south: 37.3122, west: 126.6638, north: 37.4751, east: 126.8858), feeds: [ScooterCityFeed(id: "korea:gcoo_kr_siheung"), ScooterCityFeed(id: "korea:xingxing_kr_siheung"), ScooterCityFeed(id: "korea:swing_kr_siheung"), ScooterCityFeed(id: "korea:alpaca_kr_siheung"), ScooterCityFeed(id: "korea:dart_kr_nationwide"), ScooterCityFeed(id: "korea:beam_kr_ansan")]))
@@ -10530,10 +10528,10 @@ enum ScooterCityCatalog {
         cities.append(ScooterCity(id: "ee:Tartu", name: "Tartu", countryCode: "EE", center: GeoPoint(latitude: 58.38062, longitude: 26.72509), bounds: GeoBounds(south: 58.2879, west: 26.6131, north: 58.4395, east: 26.8201), feeds: [ScooterCityFeed(id: "estonia:bolt_ee_app_2")]))
         cities.append(ScooterCity(id: "ee:Pärnu", name: "Pärnu", countryCode: "EE", center: GeoPoint(latitude: 58.38588, longitude: 24.49711), bounds: GeoBounds(south: 58.3175, west: 24.4257, north: 58.4271, east: 24.6635), feeds: [ScooterCityFeed(id: "estonia:bolt_ee_app_6")]))
         cities.append(ScooterCity(id: "ee:Narva", name: "Narva", countryCode: "EE", center: GeoPoint(latitude: 59.37722, longitude: 28.19028), bounds: GeoBounds(south: 59.3473, west: 28.0773, north: 59.4349, east: 28.2172), feeds: [ScooterCityFeed(id: "estonia:bolt_ee_app_16")]))
+        cities.append(ScooterCity(id: "ee:Haapsalu", name: "Haapsalu", countryCode: "EE", center: GeoPoint(latitude: 58.93937, longitude: 23.54127), bounds: GeoBounds(south: 58.8984, west: 23.41, north: 58.9719, east: 23.6494), feeds: [ScooterCityFeed(id: "estonia:bolt_ee_app_27")]))
     }
 
     private static func appendCities11(_ cities: inout [ScooterCity]) {
-        cities.append(ScooterCity(id: "ee:Haapsalu", name: "Haapsalu", countryCode: "EE", center: GeoPoint(latitude: 58.93937, longitude: 23.54127), bounds: GeoBounds(south: 58.8984, west: 23.41, north: 58.9719, east: 23.6494), feeds: [ScooterCityFeed(id: "estonia:bolt_ee_app_27")]))
         cities.append(ScooterCity(id: "ee:Viljandi", name: "Viljandi", countryCode: "EE", center: GeoPoint(latitude: 58.36319, longitude: 25.59159), bounds: GeoBounds(south: 58.3204, west: 25.518, north: 58.4122, east: 25.6815), feeds: [ScooterCityFeed(id: "estonia:bolt_ee_app_28")]))
         cities.append(ScooterCity(id: "ee:Kuressaare", name: "Kuressaare", countryCode: "EE", center: GeoPoint(latitude: 58.25382, longitude: 22.49217), bounds: GeoBounds(south: 58.2055, west: 22.362, north: 58.2974, east: 22.5941), feeds: [ScooterCityFeed(id: "estonia:bolt_ee_app_164")]))
         cities.append(ScooterCity(id: "ee:Rakvere", name: "Rakvere", countryCode: "EE", center: GeoPoint(latitude: 59.34808, longitude: 26.35784), bounds: GeoBounds(south: 59.3148, west: 26.3209, north: 59.3747, east: 26.4446), feeds: [ScooterCityFeed(id: "estonia:bolt_ee_app_273")]))
@@ -10614,7 +10612,7 @@ enum ScooterCityCatalog {
 
     /// How many cities the app covers, and in how many countries, for the card outside coverage:
     /// the entries above and their countries, as COVERED_CITY_TOTAL and COVERED_COUNTRY_TOTAL count them on the web.
-    static let cityCount = 1130
+    static let cityCount = 1129
     static let countryCount = 59
 
     /// Cities by distance from the point to their centre, nearest first.

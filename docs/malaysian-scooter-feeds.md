@@ -35,3 +35,10 @@ Perak, Selangor, Johor and Sarawak use disjoint operating envelopes to avoid
 querying empty gaps between campuses. The other regions use complete
 rectangular envelopes. Sarawak uses Asia/Kuching; the others use
 Asia/Kuala_Lumpur. Address display follows the [UPU Malaysia guide](https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/mysEn.pdf).
+
+Update, 1 December 2026: Penang (Beam city 354) is retired, and the catalog
+reads nine regions. It listed 1 to 3 scooters from 24 October 2026, when it was
+added, none from about 17:00 UTC on 25 October, and none when read on 1
+December, while Kuala Lumpur held 479 and Selangor 155. Terengganu takes its
+place among Malaysia's featured towns. The table above keeps the initial
+samples.

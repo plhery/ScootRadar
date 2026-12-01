@@ -1556,9 +1556,9 @@
         "my:Kuala Lumpur",
         "my:Selangor",
         "my:Johor",
-        "my:Penang",
         "my:Sarawak",
-        "my:Perak"
+        "my:Perak",
+        "my:Terengganu"
       ],
       "credits": {
         "attribution": "Malaysia: Beam authenticated rider map",

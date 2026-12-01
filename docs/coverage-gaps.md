@@ -1595,7 +1595,7 @@ a licence. Neither is published by its operator:
 | South Africa | Zippy's [authorized rider map](south-african-scooter-feeds.md) now supplies Langebaan's Club Mykonos area. Its systems 2028, 2075 and 2318 still do not provide public GBFS. Cape Town has app polygons but no available scooters were observed |
 | Australia | Beam is integrated in [11 collection regions](beam-app-map.md). Lime is covered in Brisbane, since 26 October 2026 in Port Phillip and since 27 October in Canberra, from its rider map; its Gold Coast region, where it rents e-bikes, and its Sydney region, a single small zone in St Peters, held no scooter on 26 October, nor did its Perth region, where the city suspended e-scooter hire in June 2025, on 27 October. About 8,000 scooters in about 20 towns: Brisbane (Lime 1,700 and Beam), Canberra (Lime, about 1,200), Adelaide (Neuron and Beam, about 940), Darwin (Beam, up to 750), Port Phillip (Lime and Neuron, about 460), Townsville, Cairns, Perth's Stirling and Beam's regional towns. Neuron's and Beam's feeds (one company since September 2025) answer 401, Beam's signed-in collector is integrated (see [coverage and verification](beam-app-map.md)), and Lime answers 404 for about 80 town names; no state's or city's open-data portal has positions (Brisbane publishes monthly trip counts). New South Wales's trials (Forster-Tuncurry and Wollongong, to 22 January 2027) send their data to a closed government platform. Flamingo's `sydney` feed is still a static test on 18 October 2026: 2,331 scooters that never move, with new ids at every poll, at Transport for NSW's Crash Lab test site. Check again on 1 March 2027 |
 | Japan | LUUP is now covered through its authenticated rider map in 19 cities, using standing-scooter counts at ports (see [coverage and verification](luup-app-map.md)). Lime is covered in Naha, Tokyo and Yokohama from its rider map; its Tokyo region's Chiba and Kawasaki (Takatsu) zones held no scooter on the morning of 26 October 2026. Private campuses and resorts, and Saitama's sampled ports with no standing scooters, remain outside the reviewed catalog. JOJO and TOCKLE run on Joyride, whose three feed hosts no longer resolve. Beam still lists Osaka City on its page for partner cities, but its rider page no longer lists Japan (both read on 29 October 2026), and the catalog holds no Japanese Beam region. The national open-data hub (ODPT) has bike-share feeds only (docomo bike share, HELLO CYCLING) |
-| Malaysia | Zeus's Kuala Lumpur feed holds 47 scooters, all disabled, last reported two to five years ago. Beam's [authenticated collector](beam-app-map.md) supplies ten collection regions, including campus networks in Johor and Sarawak; Neuron publishes no feed |
+| Malaysia | Zeus's Kuala Lumpur feed holds 47 scooters, all disabled, last reported two to five years ago. Beam's [authenticated collector](beam-app-map.md) supplies nine collection regions (Penang, empty from 25 October 2026, retired on 1 December), including campus networks in Johor and Sarawak; Neuron publishes no feed |
 | Colombia | Lime `bogota` answers but lists no vehicle (16:11 to 17:04 Bogotá time, 15 October 2026, and again at 15:51 on Saturday 24 October). Whoosh's [authenticated Medellín map](whoosh-app-map.md) is integrated; its GBFS feeds remain private. Yango, in Valledupar (400+) and licensed in Medellín, publishes no feed; its Bogotá launch waits for the city's rules. datos.gov.co has nothing. Check again on 1 March 2027 |
 | Brazil, Chile | The [signed-out Go Jet adapter](gojet-app-map.md) now supplies 48 Brazilian collection regions (32,263 available scooters) and Santiago and Temuco in Chile (3,713 combined). Brazil has about 45,000 to 55,000 scooters in 50 or more towns, most of them JET's (it claims 40,000 to 50,000 vehicles in 53 cities), with Whoosh in São Paulo, Curitiba and Florianópolis. Chile has about 14,000 in about 20 towns: Whoosh 8,000+, Lime 3,500, JET 2,000+. Whoosh's [authenticated collector](whoosh-app-map.md) now lists nine Brazilian and seven Chilean regions; its GBFS feeds remain private; Go Jet's app signing is reproduced by the Node collector, without a rider account; Lime Chile answers 404 for about 75 slugs. Lime has left Brazil. São Paulo and Rio receive live data for the city's use only, and datos.gob.cl and dados.gov.br have no scooter data. Check again on 1 April 2027 |
 
@@ -1775,67 +1775,6 @@ Bonaire had feeds to add. Survey files are in
 - **Late November 2026:** Dott Sharjah, at University City: 93 to 96
   scooters and about 7 rides in 11 hours on 15 October 2026. Add it if it is
   ridden more as the weather cools.
-- **29 November 2026:** Beam Penang (`beam_my_penang`, Beam city 354). It
-  listed 1 to 3 scooters from 24 October 2026, when it was added, and none
-  since about 17:00 UTC on 25 October. The feed is still polled, and its
-  "feed empty" alert is silenced in Grafana until 29 November 2026, 10:15
-  UTC. If it still lists none then, take it out of
-  `data/malaysian-scooter-feeds.json`; if it lists scooters again, nothing
-  needs doing.
-- **30 November 2026:** Dott Jeddah (`dott_sa_jeddah`). Dott took its
-  scooters off on 27 October 2026, 89 at 15:49 to none at 00:49 Jeddah time,
-  and its own feed has listed none since; no notice was found. The feed is
-  still polled, and its "feed empty" alert is silenced in Grafana until 30
-  November, 08:00 UTC. Then read Dott's feed from Netcup and look for a
-  notice; whether it stays is decided then.
-- **1 December 2026:** Dott Tarnowskie Góry (`dott_pl_tarnowskie_gory`). It
-  fell from 138 scooters to 28 on 27 October 2026 and has listed none since
-  about 23:00 UTC that day; no dated notice or winter pause was found. The
-  feed is still polled, and its "feed empty" alert is silenced in Grafana
-  until 1 December, 08:00 UTC. Then read Dott's feed from Netcup and look for
-  a notice; whether it stays is decided then.
-- **1 December 2026:** Dott Lubliniec (`dott_pl_lubliniec`). It held about
-  128 scooters on 24 October 2026 and 102 on the morning of 28 October, when
-  they were taken in by day, from 11:00 to 12:00 and 17:45 to 19:45 UTC; the
-  last 8 went by 12:25 UTC on 29 October, and it has listed none since. The
-  feed stays ok, Dott's locations page still lists Lubliniec, and no notice
-  was found; Dott's public feed answers 404 for every Polish town, Lubliniec
-  included. Dott's other Polish towns thinned the same week (Katowice and
-  Chorzów from about 1,300 to 250, Brzeg, Leszno, Nowy Targ and Zawiercie by
-  about half). The feed is read from Dott's rider map, on Netcup, and is still
-  polled; its "feed empty" alert is silenced in Grafana until 1 December,
-  08:00 UTC. Then read it there and look for a notice; whether it stays is
-  decided then.
-- **1 December 2026:** Dott Katowice and Chorzów, Częstochowa, Nowy Targ,
-  Radzionków and Zawiercie (`dott_pl_katowice_chorzow`,
-  `dott_pl_czestochowa`, `dott_pl_nowy_targ`, `dott_pl_radzionkow`,
-  `dott_pl_zawiercie`), and Leszno and Brzeg (`dott_pl_leszno`,
-  `dott_pl_brzeg`). The first five thinned through late October (Katowice
-  and Chorzów from about 1,300 on 25 October to 173 on 2 November) and all
-  went to none in the same hour, about 12:00 UTC on 2 November; Leszno
-  listed none from 3 November, 07:00 UTC, and Brzeg from 5 November, 01:00
-  UTC. Their feeds stay ok, Dott's locations page still listed Katowice,
-  Chorzów, Częstochowa, Nowy Targ, Zawiercie, Leszno and Brzeg on 6
-  November, and no notice was found, while Kraków, Warsaw, Poznań, Wrocław,
-  the Tricity, Szczecin and Dott's smaller Polish towns run on. The feeds
-  are still polled; their "feed empty" alerts are silenced in Grafana until
-  1 December, 08:00 UTC. Then read them from Netcup and look for a notice,
-  with Lubliniec's and Tarnowskie Góry's.
-- **1 December 2026:** Dott Kraków, Oświęcim and Chrzanów
-  (`dott_pl_krakow`, `dott_pl_oswiecim`, `dott_pl_chrzanow`), Skawina,
-  Świdnica and Oleśnica (`dott_pl_skawina`, `dott_pl_swidnica`,
-  `dott_pl_olesnica`), Międzyzdroje and Rewal (`dott_pl_miedzyzdroje`,
-  `dott_pl_rewal`) and Zwickau (`dott_de_zwickau`).
-  Kraków went from 437 scooters to none at one read about 16:00 UTC on 23
-  November 2026, Oświęcim's public feed the same afternoon, Chrzanów on the
-  morning of the 24th; Dott's own map, read from Netcup on 25 November,
-  held no scooter of any region in Kraków's bounds and 717 in central Warsaw,
-  so it isn't our region filter. Skawina, Świdnica, Oleśnica and Zwickau
-  emptied on 10 and 11 November, and the two seaside towns on the 17th. No
-  notice or season was found. The feeds stay ok and are still polled; their
-  "feed empty" alerts (Kraków's, Oświęcim's and Chrzanów's before they were
-  due) are silenced in Grafana until 1 December, 08:00 UTC. Then read them
-  from Netcup with the other Polish towns.
 - **1 December 2026:** Dott Trondheim and Stjørdal (`dott_no_trondheim`,
   `dott_no_stjordal`), paused from 14 November to 15 March after Entur stopped
   serving both on 13 November 2026, with 840 and 61 scooters out; Dott's
@@ -1952,6 +1891,23 @@ Bonaire had feeds to add. Survey files are in
   and take the feed out if the program ends. UC San Diego's fleet, ridden
   after midnight on 21 October despite the city code's ban from midnight to
   02:30, needs no recheck.
+- **15 January 2027:** Dott Jeddah (`dott_sa_jeddah`). Dott took its
+  scooters off on 27 October 2026, 89 at 15:49 to none at 00:49 Jeddah time,
+  and its own feed has listed none since. Read again on 1 December: the
+  `jeddah` region still answers 200 with no scooter, and Dott's Saudi listing
+  (`countries/sa`) and locations page still name it; no notice was found. The
+  feed stays and is still polled; its "feed empty" alert is silenced in
+  Grafana until 15 January 2027, 08:00 UTC. Then read it again and look for a
+  notice: retire it if it is still empty and no notice says it comes back. A
+  return after a retirement would show in the weekly catalog check, which
+  names a listed region with scooters the catalog lacks.
+- **15 January 2027:** Dott Zwickau (`dott_de_zwickau`), read from Dott's
+  rider map. It has listed none since 10 or 11 November 2026, the days Dott's
+  Skawina, Świdnica and Oleśnica emptied, and none on 1 December, while
+  Dott's other German regions run on; Dott's locations page still names
+  Zwickau and no notice was found. Its "feed empty" alert is silenced in
+  Grafana until 15 January 2027, 08:00 UTC. Then read it again and look for
+  a notice, or for the town's permit.
 - **15 January 2027:** Bird Orlando and Bird University of Central Florida,
   live but unridden on 14 and 16 October 2026. Poll each on a weekday
   afternoon beside a Bird feed on the map, matching scooters by place, and
@@ -2002,6 +1958,31 @@ Bonaire had feeds to add. Survey files are in
   Australia if New South Wales approves operators and Flamingo's feed lists
   scooters that move; Australia then needs a list of its states, so
   addresses read "Sydney NSW 2000".
+- **15 March 2027:** Dott's Polish towns that emptied from late October:
+  Tarnowskie Góry and Lubliniec (27 to 29 October 2026), Katowice and
+  Chorzów, Częstochowa, Nowy Targ, Radzionków and Zawiercie (2 November),
+  Leszno and Brzeg (3 and 5 November), Skawina, Świdnica and Oleśnica (10 and
+  11 November), Międzyzdroje and Rewal (17 November), Kraków, Oświęcim and
+  Chrzanów (23 and 24 November), Płock (28 November) and Świnoujście (30
+  November) (`dott_pl_tarnowskie_gory`, `dott_pl_lubliniec`,
+  `dott_pl_katowice_chorzow`, `dott_pl_czestochowa`, `dott_pl_nowy_targ`,
+  `dott_pl_radzionkow`, `dott_pl_zawiercie`, `dott_pl_leszno`,
+  `dott_pl_brzeg`, `dott_pl_skawina`, `dott_pl_swidnica`,
+  `dott_pl_olesnica`, `dott_pl_miedzyzdroje`, `dott_pl_rewal`,
+  `dott_pl_krakow`, `dott_pl_oswiecim`, `dott_pl_chrzanow`, `dott_pl_plock`,
+  `dott_pl_swinoujscie`). All listed none when read on 1 December, and their
+  rider-map regions still answer. Dott's public regions for Kraków,
+  Katowice, Oświęcim, Chrzanów, Skawina and Nowy Targ answer 403
+  (`ERR_REGION_OFFLINE`), a region Dott has paused, where Sosnowiec and
+  Wołomin answered 404 within days of Dott leaving them (though Budapest,
+  which Dott has left, answers 403 too). Dott runs on in Warsaw (5,378),
+  the Tricity, Poznań, Wrocław, Szczecin and the smaller towns of the north
+  and around Warsaw, and Lime in Kraków (about 1,000 that day). No notice
+  or season was found, so they read as a winter pause with no set end, and
+  no `seasonal` window is set. The feeds stay and are still polled; their
+  "feed empty" alerts are silenced in Grafana until 15 March 2027, 08:00 UTC.
+  Then read them again: those still empty, with their public region gone or
+  no notice of a return, are retired.
 - **Late March 2027:** Bird Penticton, paused from 1 November until 1
   April by the city's notice that its first season ended on 31 October 2026.
   The scooters came out on 30 March in 2026: if they are back before 1 April,
@@ -2202,6 +2183,9 @@ Bonaire had feeds to add. Survey files are in
   `scripts/generate-ryde-app-feeds.mjs` passes no `seasonal` window, so
   their 298 group alerts are silenced in Grafana until 1 May 2027, 08:00
   UTC. If Ryde publishes its seasons, give the generator a window per area.
+  Hämeenlinna and Pori (none from 26 November) and Lahti (none from 28
+  November) followed; their 77 group alerts are silenced the same way from
+  1 December.
 - **1 May 2027:** Dott Hyvinkää, Kokkola, Vaasa, Nurmijärvi, Järvenpää,
   Rauma, Tampere, Kirkkonummi, Lappeenranta, Kouvola, Riihimäki and Lahti.
   Vaasa emptied on 11 November 2026, Hyvinkää and Kokkola (about 210 each)

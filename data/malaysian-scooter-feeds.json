@@ -215,25 +215,6 @@
       "beamAppCity": 2685
     },
     {
-      "id": "beam_my_penang",
-      "country": "MY",
-      "provider": "beam",
-      "city": "Penang",
-      "timeZone": "Asia/Kuala_Lumpur",
-      "center": [
-        5.334965,
-        100.30146
-      ],
-      "bounds": {
-        "south": 5.288024,
-        "north": 5.355436,
-        "west": 100.287211,
-        "east": 100.32185299999999
-      },
-      "discoveryUrl": "https://gateway.ridebeam.com/query",
-      "beamAppCity": 354
-    },
-    {
       "id": "beam_my_perak",
       "country": "MY",
       "provider": "beam",

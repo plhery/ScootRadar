@@ -542,7 +542,7 @@ export const FEATURED_CITIES: Record<CountryCode, readonly string[]> = {
   QA: ["qa:Doha"],
   AU: ["au:Brisbane"],
   TR: ["tr:İstanbul", "tr:Antalya", "tr:İzmir", "tr:Samsun"],
-  MY: ["my:Kuala Lumpur", "my:Selangor", "my:Johor", "my:Penang", "my:Sarawak", "my:Perak"],
+  MY: ["my:Kuala Lumpur", "my:Selangor", "my:Johor", "my:Sarawak", "my:Perak", "my:Terengganu"],
   KR: ["kr:Seoul", "kr:Busan", "kr:Incheon", "kr:Daegu", "kr:Daejeon", "kr:Ulsan"],
   EE: ["ee:Tallinn", "ee:Tartu", "ee:Pärnu", "ee:Narva"],
   LT: ["lt:Vilnius", "lt:Kaunas", "lt:Klaipėda", "lt:Šiauliai", "lt:Panevėžys"],
