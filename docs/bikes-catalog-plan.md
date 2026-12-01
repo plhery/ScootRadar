@@ -228,8 +228,9 @@ about 48,000 bikes. Vélib' (17,700 bikes in 1,500 stations, GBFS with numbered 
 bikes by kind, all read) is in data/providers.json for 1.5.5, as MEVO; its feed waits, as theirs: the live apps
 (1.5.4, iPhone and Android) draw a vehicle of a provider they don't know when every provider is on, so with Bikes in
 Paris a Vélib' bike would be a marker in no app's colour named "Velib", in no chip or group, with no app to open. Next, biggest first,
-where a catalog has the towns: HELLO CYCLING and docomo in Japan (new providers), Bluebikes in Boston (Lyft's, `bos`,
-4,900), Bike Share Toronto (PBSC, GBFS 3.0), nextbike's systems, Call a Bike, Bicing, BiciMAD, Villo, Vélo'v.
+where a catalog has the towns: Bluebikes in Boston (Lyft's, `bos`, 4,956 in thirteen towns, the same evening), then
+HELLO CYCLING and docomo in Japan (new providers), Bike Share Toronto (PBSC, GBFS 3.0), nextbike's systems, Call a Bike,
+Bicing, BiciMAD, Villo, Vélo'v.
 
 ## Decisions for the user
 

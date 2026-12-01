@@ -1301,6 +1301,12 @@ May 2026 request to make that permanent was undecided as far as found on
   Oakland, Berkeley, Emeryville and San Jose wait); Biketown 605 e-bikes in
   Portland. Citi Bike's 41 stations that say they are not installed, last heard
   from in 1970, are left out. CoGo in Columbus (`cmh`) had no bike out.
+  Bluebikes (`lyft_us_boston`, feed `bos`, bikes alone) came at 18:30 UTC:
+  4,956 bikes (1,318 e-bikes) at 579 stations renting, in thirteen towns, by
+  the municipality its stations name (`region_id`): Boston, Cambridge,
+  Somerville, Brookline, Newton, Everett, Watertown, Revere, Arlington and
+  Chelsea; its 41 stations that name none are Medford's, Malden's and Salem's,
+  by where they stand. Massachusetts has no town of scooters.
 - **Spin:** GBFS 2.3. Nothing in its feeds names Spin but the host:
   `system_information` calls each system "provider null" and its town, its
   operator "Bird Rides, Inc.", which has owned Spin since 2023, and gives

@@ -114,6 +114,17 @@ describe('a docked bike share', () => {
     }
   });
 
+  it('is Bluebikes in its thirteen towns, Boston\'s first, none of them a scooter town', () => {
+    const bluebikes = REGIONAL_BIKE_SYSTEMS.find(system => system.id === 'lyft_us_boston')!;
+    expect(bluebikes).toMatchObject({ provider: 'lyft', bikesOnly: true, dockedBikes: true,
+      discoveryUrl: 'https://gbfs.lyft.com/gbfs/2.3/bos/gbfs.json' });
+    const towns = serviceAreas(bluebikes).map(area => regionalCityId(bluebikes, area));
+    expect(towns).toEqual(['Boston', 'Cambridge', 'Somerville', 'Brookline', 'Medford', 'Salem', 'Newton', 'Everett',
+      'Watertown', 'Revere', 'Arlington', 'Chelsea', 'Malden'].map(town => `us:ma:${town}`));
+    expect(REGIONAL_BIKE_CITIES.map(city => city.id)).toEqual(expect.arrayContaining(towns));
+    expect(REGIONAL_SCOOTER_CITIES.filter(city => city.id.startsWith('us:ma:'))).toEqual([]);
+  });
+
   it('is collected as a bike at its station for each its station status counts, with its stations', async () => {
     stub('lyft');
     const collected = await collect();

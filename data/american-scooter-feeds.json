@@ -1458,6 +1458,211 @@
       "discoveryUrl": "https://data.lime.bike/api/partners/v2/gbfs/seattle/gbfs.json"
     },
     {
+      "id": "lyft_us_boston",
+      "country": "US",
+      "provider": "lyft",
+      "city": "Boston",
+      "region": "MA",
+      "timeZone": "America/New_York",
+      "center": [
+        42.3601,
+        -71.0589
+      ],
+      "bounds": {
+        "south": 42.2526,
+        "north": 42.5377,
+        "west": -71.2508,
+        "east": -70.8672
+      },
+      "discoveryUrl": "https://gbfs.lyft.com/gbfs/2.3/bos/gbfs.json",
+      "areas": [
+        {
+          "city": "Boston",
+          "region": "MA",
+          "center": [
+            42.3601,
+            -71.0589
+          ],
+          "bounds": {
+            "south": 42.2526,
+            "north": 42.3898,
+            "west": -71.1695,
+            "east": -71.0031
+          }
+        },
+        {
+          "city": "Cambridge",
+          "region": "MA",
+          "center": [
+            42.3736,
+            -71.1097
+          ],
+          "bounds": {
+            "south": 42.3526,
+            "north": 42.4009,
+            "west": -71.1571,
+            "east": -71.067
+          }
+        },
+        {
+          "city": "Somerville",
+          "region": "MA",
+          "center": [
+            42.3876,
+            -71.0995
+          ],
+          "bounds": {
+            "south": 42.3716,
+            "north": 42.4087,
+            "west": -71.1349,
+            "east": -71.0745
+          }
+        },
+        {
+          "city": "Brookline",
+          "region": "MA",
+          "center": [
+            42.3318,
+            -71.1212
+          ],
+          "bounds": {
+            "south": 42.3216,
+            "north": 42.3545,
+            "west": -71.1419,
+            "east": -71.1043
+          }
+        },
+        {
+          "city": "Medford",
+          "region": "MA",
+          "center": [
+            42.4184,
+            -71.1062
+          ],
+          "bounds": {
+            "south": 42.3987,
+            "north": 42.4374,
+            "west": -71.1365,
+            "east": -71.0727
+          }
+        },
+        {
+          "city": "Salem",
+          "region": "MA",
+          "center": [
+            42.5195,
+            -70.8967
+          ],
+          "bounds": {
+            "south": 42.4833,
+            "north": 42.5377,
+            "west": -70.9135,
+            "east": -70.8672
+          }
+        },
+        {
+          "city": "Newton",
+          "region": "MA",
+          "center": [
+            42.337,
+            -71.2092
+          ],
+          "bounds": {
+            "south": 42.3062,
+            "north": 42.3681,
+            "west": -71.2508,
+            "east": -71.1641
+          }
+        },
+        {
+          "city": "Everett",
+          "region": "MA",
+          "center": [
+            42.4084,
+            -71.0537
+          ],
+          "bounds": {
+            "south": 42.3903,
+            "north": 42.4183,
+            "west": -71.0754,
+            "east": -71.0399
+          }
+        },
+        {
+          "city": "Watertown",
+          "region": "MA",
+          "center": [
+            42.3709,
+            -71.1828
+          ],
+          "bounds": {
+            "south": 42.3598,
+            "north": 42.3755,
+            "west": -71.1943,
+            "east": -71.1488
+          }
+        },
+        {
+          "city": "Revere",
+          "region": "MA",
+          "center": [
+            42.4084,
+            -71.012
+          ],
+          "bounds": {
+            "south": 42.3946,
+            "north": 42.445,
+            "west": -71.0262,
+            "east": -70.9866
+          }
+        },
+        {
+          "city": "Arlington",
+          "region": "MA",
+          "center": [
+            42.4154,
+            -71.1565
+          ],
+          "bounds": {
+            "south": 42.3972,
+            "north": 42.4216,
+            "west": -71.1605,
+            "east": -71.1336
+          }
+        },
+        {
+          "city": "Chelsea",
+          "region": "MA",
+          "center": [
+            42.3918,
+            -71.0328
+          ],
+          "bounds": {
+            "south": 42.3872,
+            "north": 42.4014,
+            "west": -71.0429,
+            "east": -71.0209
+          }
+        },
+        {
+          "city": "Malden",
+          "region": "MA",
+          "center": [
+            42.4251,
+            -71.0662
+          ],
+          "bounds": {
+            "south": 42.4176,
+            "north": 42.4366,
+            "west": -71.0762,
+            "east": -71.0433
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
       "id": "lyft_us_chicago",
       "country": "US",
       "provider": "lyft",
