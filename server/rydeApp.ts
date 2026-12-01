@@ -129,6 +129,15 @@ export async function collectRydeArea(area: RydeArea, api: Pick<RydeBroker,'quer
  */
 export const RYDE_IDLE_INTERVAL_MS = 72 * 60 * 60_000;
 export const RYDE_LOOKED_INTERVAL_MS = 24 * 60 * 60_000;
+/**
+ * How long past its three days a group may go without a sweep before it expires: two hours, as a Bird area and the
+ * app maps (BIRD_IDLE_GRACE_MS), not ten minutes. Its sweep falls due three days after the last and the Mac's worker
+ * reads it behind those queued before: on 1 December 2026 from 13:01 to 13:38 UTC the Mac, loaded by builds and tests,
+ * completed 6 to 13 maps in ten minutes instead of some 30 to 100, Ryde answering every request it was sent, and nine
+ * groups due then in Finland and Sweden expired ten minutes on and came back from 13:39 (SCOOTRADAR-CACHE-66). It
+ * changes no sweep's turn, only when one late is told as stopped and its scooters leave the map.
+ */
+export const RYDE_IDLE_GRACE_MS = 2 * 60 * 60_000;
 /** How long after a visitor's read of a city its groups are swept every day. */
 export const RYDE_LOOKED_MS = 7 * 24 * 60 * 60_000;
 const RYDE_TIME_ZONES: Record<RydeArea['country'], string> = { NO: 'Europe/Oslo', SE: 'Europe/Stockholm', FI: 'Europe/Helsinki', DE: 'Europe/Berlin' };
@@ -164,7 +173,7 @@ export function withRydeAppCollectors(feeds: CollectableScooterFeed[], broker: R
     const timeZone=RYDE_TIME_ZONES[area.country];
     const daily={intervalMs:RYDE_LOOKED_INTERVAL_MS,phase:daytimeSweeps(feed.id,timeZone,RYDE_LOOKED_INTERVAL_MS).idlePhase};
     // By day, but a sweep by night is not made again at 08:00, as Lime's is: Ryde's map shows the same by night.
-    return {...feed,paced:true,keepsIdleTurns:true,idleIntervalMs:RYDE_IDLE_INTERVAL_MS,idlePhase:daytimeSweeps(feed.id,timeZone,RYDE_IDLE_INTERVAL_MS).idlePhase,
+    return {...feed,paced:true,keepsIdleTurns:true,idleIntervalMs:RYDE_IDLE_INTERVAL_MS,idleGraceMs:RYDE_IDLE_GRACE_MS,idlePhase:daytimeSweeps(feed.id,timeZone,RYDE_IDLE_INTERVAL_MS).idlePhase,
       idleSooner:()=>looked(area.id)?daily:undefined,watchMs:2*60_000,worker:broker,lastSeenMaxAgeMs:LAST_SEEN_MAX_AGE_MS,
       collect:()=>collectRydeArea({...area,tiles:system.rydeMapTiles,excludeBounds},broker,productionPilot)};
   });

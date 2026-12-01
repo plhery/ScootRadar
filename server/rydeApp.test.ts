@@ -1,6 +1,7 @@
 import { describe,expect,it } from 'vitest';
 import { checkRydeReference,scanRydeArea,withRydeAppCollectors,collectRydeArea,type RydeArea } from './rydeApp';
 import type { RydeQuery } from './rydeBridge';
+import { ownIdleExpiries } from './cadence';
 // Imported here, not in the test that reads every feed, so they compile as the file is collected and not on its clock.
 import { independentCollectableFeeds } from '../src/lib/scooterFeeds';
 import { REGIONAL_SCOOTER_SYSTEMS } from '../src/lib/regionalScooterSystems';
@@ -91,10 +92,14 @@ it('enables only catalogued groups through an explicit production pilot and leav
   const hour=(at:number,timeZone:string)=>Number(clocks.get(timeZone)!.format(at));
   const byId=new Map(wrapped.map(f=>[f.id.slice(f.id.lastIndexOf(':')+1),f]));
   expect(new Set(groups.map(s=>s.rydeAppArea)).size).toBe(64);
+  const expiries=ownIdleExpiries(wrapped);
   for(const system of groups){
     const feed=byId.get(system.id)!;
     expect(feed.paced).toBe(true);expect(feed.keepsIdleTurns).toBe(true);expect(feed.worker).toBeDefined();
     expect(feed.idleIntervalMs).toBe(3*DAY);
+    // Late by up to two hours behind a busy Mac, it is not told as stopped (RYDE_IDLE_GRACE_MS).
+    expect(feed.idleGraceMs).toBe(2*60*60_000);
+    expect(expiries(feed.id)).toBe(3*DAY+2*60*60_000);
     const daily=feed.idleSooner!();
     expect(daily?.intervalMs).toBe(system.rydeAppArea===opened?DAY:undefined);
     // Both turns fall between 08:00 and 21:00 in its town.

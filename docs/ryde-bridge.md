@@ -41,7 +41,8 @@ at their turn. A city nobody opens for a week has one more
 daily sweep and goes back to three days. When each city was last looked at is saved
 with the feed states (`rydeLooks` in `feed-states.json`), so a deploy keeps it, and
 `scootradar_ryde_looked_areas` counts the cities swept daily. Every group's scooters
-expire three days and 10 minutes after its last sweep, in either case. Before, every
+expire three days and two hours after its last sweep, in either case (`RYDE_IDLE_GRACE_MS`;
+ten minutes until 1 December 2026, below). Before, every
 group was swept about every 16 hours (936 minutes, sized for half the shared account
 turns), day and night: some 420 reads an hour, of which visitors' were about 3%.
 A sweep by night is as good as one by day, and is not made again at 08:00 as Lime's
@@ -722,7 +723,7 @@ says; `status.json` records each as `native-flow-forgotten` with `ended-without-
 refused until the renewal's reply or Ryde's next map shows which key the app kept.
 
 Nobody was told of those 20 hours. Sentry's one event came at the start, and Ryde's
-groups expire only 3 days and 10 minutes after their last sweep, so "feed stopped" in
+groups expired only 3 days and 10 minutes after their last sweep, so "feed stopped" in
 Grafana, which notifies no one, had the first of them about 12 hours in, and 127 by the
 end. Since 21 November 2026 Grafana's "ScootRadar Ryde bridge stopped" goes to Telegram
 when the worker has said it is held, for any reason, for 15 minutes, has asked for no job
@@ -792,6 +793,18 @@ the same stop seen from the cache, which had not heard from the worker since 17:
 was no second cause: the Mac did not sleep or restart, and the worker kept its process.
 After such a stop, resolve these issues once the bridge reads its usual 450 or so maps an
 hour again, not at its first map.
+
+On 1 December 2026 from 13:01 to 13:38 UTC the Mac, loaded by builds and tests (a load
+average of about 15), completed 6 to 13 maps in ten minutes where it reads some 30 to 100;
+Ryde answered every request it was sent (`egress-requests.jsonl`), and the worker never held
+itself off. The jobs it could not finish went back as "deadline exceeded" or "could not
+complete the map request", and nine groups whose three days fell due in that half hour
+(Seinäjoki, Kuopio and Tampere in Finland, Kristianstad, Luleå, Östersund's two, Sundsvall
+and Västerås in Sweden) expired ten minutes on, CACHE-66 again; all nine were read from 13:39
+to 13:54. These towns were not paused for the winter as Hämeenlinna, Pori and Lahti are:
+their maps came back on the next try. A group now expires two hours, not ten minutes, past
+its three days, as a Bird area and the app maps do: a slow half hour at its turn no longer
+takes its scooters off the map or reports it, and no sweep is made sooner for it.
 
 The worker keeps results for a day and the Map Control helper's replies for an hour,
 deleting older ones hourly, and `lifecycle.jsonl` rotates at 8 MiB with one previous
