@@ -137,8 +137,9 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     }
     private(set) var stations: [ScooterBikeStation] = []
     /// The bike stations drawn as signs (docs/bikes-beta.md, "Stations"): close up, where a light has its app's
-    /// initials (isCloseUp), never with Scooters chosen, of the apps shown and in view; and the station walked to
-    /// wherever the map is. A bike docked at one of them is counted on its sign rather than drawn itself.
+    /// initials (isCloseUp), and a docked share's from two levels further out (ScooterMapLook.drawsSign); never with
+    /// Scooters chosen, of the apps shown and in view; and the station walked to wherever the map is. A bike docked at
+    /// one of them is counted on its sign rather than drawn itself.
     private(set) var mapStations: [ScooterBikeStation] = []
     var viewport = GeoBounds(region: ScooterMapStart.switzerland.region) {
         didSet {
@@ -1987,10 +1988,12 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     /// The signs of the bike stations (mapStations). A change in which are drawn changes which bikes are.
     private func rebuildMapStations() {
         var next: [ScooterBikeStation] = []
-        if vehicleChoice.includesBikes, isCloseUp {
+        if vehicleChoice.includesBikes {
             let allProvidersEnabled = enabledProviders == Set(ScooterProvider.allCases)
+            let latitude = (viewport.south + viewport.north) / 2
             next = stations.filter { station in
-                (allProvidersEnabled || station.providerInfo.map(enabledProviders.contains) == true)
+                ScooterMapLook.drawsSign(of: station, zoomLevel: viewportZoomLevel, latitude: latitude)
+                    && (allProvidersEnabled || station.providerInfo.map(enabledProviders.contains) == true)
                     && viewport.contains(latitude: station.latitude, longitude: station.longitude)
             }
         }

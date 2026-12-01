@@ -71,7 +71,7 @@ import {
   viewportContainsPoint,
   type MapViewport,
 } from '@/lib/geo';
-import { CLOSE_UP_ZOOM, lightsOrigin } from '@/lib/mapLights';
+import { DOCKED_SHARE_ZOOM, drawsStationSign, lightsOrigin } from '@/lib/mapLights';
 import { useLiveLocation } from '@/lib/useLiveLocation';
 import { useWalkRoute } from '@/lib/useWalkRoute';
 import { appUpdateHold } from '@/lib/serviceWorkerUpdates';
@@ -711,11 +711,12 @@ export default function Home() {
       viewportContainsPoint(viewportBounds, location.lat, location.lng));
   }, [enabledProviders, parking, viewportBounds, viewportZoom]);
 
-  // A bike station's sign from the zoom where bikes get their initials, as bays: only of the providers switched on, in
-  // view, and never with scooters alone (docs/bikes-beta.md, "Stations"). Further out its bikes are dots, and groups.
+  // A bike station's sign from the zoom where bikes get their initials, as bays, and a docked share's from zoom 16: only
+  // of the providers switched on, in view, and never with scooters alone (docs/bikes-beta.md, "Stations"). Further out
+  // its bikes are dots, and groups.
   const visibleStations = useMemo<BikeStation[]>(() => {
-    if (!viewportBounds || viewportZoom < CLOSE_UP_ZOOM || vehicleMode === 'scooter') return [];
-    return stations.filter(station => enabledProviders.has(station.provider) &&
+    if (!viewportBounds || viewportZoom < DOCKED_SHARE_ZOOM || vehicleMode === 'scooter') return [];
+    return stations.filter(station => drawsStationSign(station, viewportZoom) && enabledProviders.has(station.provider) &&
       viewportContainsPoint(viewportBounds, station.lat, station.lng));
   }, [enabledProviders, stations, vehicleMode, viewportBounds, viewportZoom]);
 

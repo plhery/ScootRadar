@@ -115,6 +115,39 @@ class ScooterBikeStationsTest {
         assertEquals(setOf("free"), shown(model))
     }
 
+    /**
+     * A docked share's station, as Citi Bike's, has its sign from zoom 16 (the website's DOCKED_SHARE_ZOOM), its bikes
+     * counted on it, where dozens on one point would otherwise be fanned out as dots; a parking spot, as Lime's, keeps
+     * the close-up.
+     */
+    @Test
+    fun aDockedSharesSignIsDrawnFromZoom16AndAParkingSpotsCloseUp() = runTest {
+        val dock = station.copy(
+            id = "lyft_us_new_york:dock", provider = "lyft", name = "Broadway & W 48 St", docks = 16, isDockedShare = true,
+        )
+        val dockedThere = scooter(id = "station:dock:bike:1", provider = "lyft", latitude = centre.latitude, longitude = centre.longitude)
+            .copy(vehicleType = "bike", stationID = dock.id)
+        val api = StubScooterAPI(ScooterResponse(vehicles = listOf(dockedThere, docked), stations = listOf(dock, station)))
+        val model = makeController(api)
+        model.setVehicleKinds(Bikes)
+        model.updateViewport(region, zoom = 16, zoomLevel = 16.0)
+        assertTrue(waitUntil { model.lastUpdated.value != null && !model.isLoading.value })
+
+        assertTrue(ScooterMapLook.drawsSign(dock, zoomLevel = 16.0, latitude = centre.latitude))
+        assertFalse(ScooterMapLook.drawsSign(dock, zoomLevel = 15.5, latitude = centre.latitude))
+        assertFalse(ScooterMapLook.drawsSign(station, zoomLevel = 17.0, latitude = centre.latitude))
+        assertEquals(listOf(dock), model.mapStations)
+        assertEquals(setOf("docked"), shown(model))
+
+        model.updateViewport(region, zoom = 18, zoomLevel = 18.0)
+        assertEquals(setOf(dock.id, station.id), model.mapStations.map { it.id }.toSet())
+        assertTrue(shown(model).isEmpty())
+
+        model.updateViewport(region, zoom = 15, zoomLevel = 15.0)
+        assertTrue(model.mapStations.isEmpty())
+        assertEquals(setOf("station:dock:bike:1", "docked"), shown(model))
+    }
+
     @Test
     fun aScooterABayAndAStationAreSelectedOneAtATime() = runTest {
         val bay = ScooterParking(

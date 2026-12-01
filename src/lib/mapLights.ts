@@ -18,6 +18,17 @@ export function lightsOrigin(origin: [number, number] | null, viewport: MapBound
 /** From this zoom on a scooter is large enough to carry the initials of its app. */
 export const CLOSE_UP_ZOOM = 18;
 
+/**
+ * From this zoom a docked bike share's stations are drawn as signs, their bikes counted on them (BikeStation.docked_share):
+ * a Citi Bike station holds up to 85 bikes on one point, which further out would be fanned out as as many dots. Other
+ * stations, as Lime's parking spots, from the close-up (docs/bikes-beta.md, "Stations").
+ */
+export const DOCKED_SHARE_ZOOM = 16;
+
+/** Whether a station's sign is drawn at this zoom. */
+export const drawsStationSign = (station: { docked_share?: boolean }, zoom: number): boolean =>
+  zoom >= (station.docked_share ? DOCKED_SHARE_ZOOM : CLOSE_UP_ZOOM);
+
 /** A plain scooter, the nearest one of its app, or the one whose card is open. */
 export type LightKind = 'dot' | 'head' | 'selected';
 

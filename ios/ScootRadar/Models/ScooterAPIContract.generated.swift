@@ -25,6 +25,7 @@ struct ScooterBikeStationPayload: Decodable, Sendable {
     let docks: Int?
     let rentalURIs: ScooterRentalURIsPayload?
     let distanceMeters: Double?
+    let isDockedShare: Bool?
 
     private enum CodingKeys: String, CodingKey {
         case id
@@ -39,6 +40,7 @@ struct ScooterBikeStationPayload: Decodable, Sendable {
         case docks
         case rentalURIs = "rental_uris"
         case distanceMeters = "distance_m"
+        case isDockedShare = "docked_share"
     }
 }
 

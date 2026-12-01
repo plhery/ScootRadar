@@ -91,7 +91,13 @@ counts are by the feed's types (`vehicle_types_available`), or for a share with 
 Vélib', by its two kinds (`num_bikes_available_types`), else its e-bikes among its bikes. Vélib's station ids are
 numbers and its time is `lastUpdatedOther`: both are read. Its stations are such a share's data, so a feed whose
 stations fail, or whose station status is out of date, fails. A dock that says it is not installed is not drawn, in
-any feed: Citi Bike lists 41, last heard from in 1970. Not yet: the other docked systems, Vélib' first, a provider the
+any feed: Citi Bike lists 41, last heard from in 1970. Such a share's stations say so (`docked_share`), and their
+signs are drawn from zoom 16, two levels before the close-up, with their bikes counted on them: drawn at zoom 16 and
+17, Citi Bike's 811 bikes about Times Square were discs of dots fanned out from their docks (up to 82 at Broadway & W
+48 St). A parking spot, as Lime's, keeps zoom 18. The website from 1 December 2026, the apps from 1.5.5 (the
+iPhone's ScooterMapLook.dockedShareMetresPerPoint, four times the close-up's, about zoom 15.7 in Zürich, and
+Android's the same); the apps of before draw a docked share's bikes as dots from zoom 16 and its signs close up.
+Not yet: the other docked systems, Vélib' first, a provider the
 apps learn in 1.5.5 (docs/bikes-catalog-plan.md, "Docked bike shares").
 
 **Lime's bikes on demand.** A Lime group nobody views with bikes is swept for its scooters alone, as before bikes, and

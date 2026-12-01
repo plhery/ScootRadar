@@ -197,6 +197,7 @@ val ScooterBikeStationPayload.model: ScooterBikeStation
         docks = docks?.saturated?.coerceAtLeast(0),
         rentalURIs = rentalURIs?.let { ScooterRentalURIs(ios = it.ios, android = it.android, web = it.web) },
         distanceMeters = distanceMeters,
+        isDockedShare = isDockedShare == true,
     )
 
 val ScooterClusterPayload.model: ScooterCluster

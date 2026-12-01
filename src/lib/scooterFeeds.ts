@@ -1620,10 +1620,13 @@ async function fetchDockedBikes(
     const kind = gbfsVehicleKind(types.get(typeId), system.provider);
     return kind === 'scooter' && !system.stationScooters ? null : kind;
   };
+  const places = stationPlaces(system.id, system.provider, stationInformation as StationInformation, stationStatus as StationStatus,
+    (lat, lng) => systemServesPoint(system, lat, lng), system.country.toLowerCase());
+  // Its signs are drawn from zoom 16, where its dozens of bikes on one point would be fanned out as dots.
+  for (const place of places.values()) place.docked_share = true;
   return {
     vehicles: dockedVehicles(stationInformation, stationStatus, feedTypes, kindOf),
-    places: stationPlaces(system.id, system.provider, stationInformation as StationInformation, stationStatus as StationStatus,
-      (lat, lng) => systemServesPoint(system, lat, lng), system.country.toLowerCase()),
+    places,
     observedAt: fetchedStatusObservedAt({ data: dockedStatusTime(status.data), failure: status.failure }),
     stale: information.stale || status.stale,
   };

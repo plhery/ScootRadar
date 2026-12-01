@@ -2594,6 +2594,39 @@ extension ScooterMapModelTests {
         XCTAssertEqual(model.mapStations, [station])
     }
 
+    /// A docked share's station, as Citi Bike's, has its sign from zoom 16, its bikes counted on it, where dozens on
+    /// one point would otherwise be fanned out as dots; a parking spot, as Lime's, keeps the close-up, as on the
+    /// website and Android.
+    func testADockedSharesSignIsDrawnFromZoom16AndAParkingSpotsCloseUp() async {
+        let dock = ScooterBikeStation(id: "lyft_us_new_york:dock", provider: "lyft", name: "Broadway & W 48 St",
+            latitude: 47.3769, longitude: 8.5417, bikes: 1, ebikes: 0, docks: 16, isDockedShare: true)
+        let spot = ScooterBikeStation(id: "lime_zurich:1", provider: "lime", name: "Central", latitude: 47.3770,
+            longitude: 8.5418, bikes: 0, ebikes: 0, docks: 4)
+        let docked = scooter(id: "station:dock:bike:1", provider: "lyft", kind: .bike, stationID: dock.id)
+        let api = StubScooterAPI(response: ScooterResponse(vehicles: [docked], stations: [dock, spot]))
+        let model = makeModel(api: api)
+        model.vehicleChoice = .bikes
+        model.updateViewport(zurichRegion, zoom: 16, zoomLevel: 16)
+        let loaded = await waitUntil { await api.snapshot().calls >= 1 && model.lastUpdated != nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+
+        XCTAssertTrue(ScooterMapLook.drawsSign(of: dock, zoomLevel: 16, latitude: 47.3769))
+        XCTAssertFalse(ScooterMapLook.drawsSign(of: dock, zoomLevel: 15.5, latitude: 47.3769))
+        XCTAssertFalse(ScooterMapLook.drawsSign(of: spot, zoomLevel: 17, latitude: 47.3769))
+        XCTAssertFalse(model.isCloseUp)
+        XCTAssertEqual(model.mapStations, [dock])
+        XCTAssertTrue(model.mapScooters.isEmpty)
+        XCTAssertEqual(model.visibleCount, 1)
+
+        model.updateViewport(zurichRegion, zoom: 18, zoomLevel: 18)
+        XCTAssertEqual(Set(model.mapStations.map(\.id)), [dock.id, spot.id])
+        XCTAssertTrue(model.mapScooters.isEmpty)
+
+        model.updateViewport(zurichRegion, zoom: 15, zoomLevel: 15)
+        XCTAssertTrue(model.mapStations.isEmpty)
+        XCTAssertEqual(model.mapScooters.map(\.id), [docked.id])
+    }
+
     /// A scooter, a bay or a station: one at a time. The station's card closes as a bay's does: below its zoom, its
     /// app switched off, Scooters chosen.
     func testSelectingAStationABayAndAScooterAreMutuallyExclusive() async throws {

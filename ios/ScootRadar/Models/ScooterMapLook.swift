@@ -97,6 +97,10 @@ enum ScooterMapLook {
     /// At this scale and closer a dot is a disc with its provider's initials.
     /// Bolt and Lime are nearly the same green: close up they name themselves.
     static let closeUpMetresPerPoint = 0.5
+    /// At this scale and closer a docked bike share's stations are drawn as signs, their bikes counted on them: two
+    /// zoom levels further out than the close-up, as the website draws them from 16 rather than 18
+    /// (src/lib/mapLights.ts, DOCKED_SHARE_ZOOM). A Citi Bike station holds up to 85 bikes on one point.
+    static let dockedShareMetresPerPoint = closeUpMetresPerPoint * 4
     /// The scale at which dots have their plain sizes: a little wider than the
     /// view the map opens on around the rider.
     static let referenceMetresPerPoint = 1.07
@@ -116,6 +120,13 @@ enum ScooterMapLook {
     /// Zürich or Paris, where the website draws them from 18 (src/lib/mapLights.ts, CLOSE_UP_ZOOM).
     static func isCloseUp(zoomLevel: Double, latitude: Double) -> Bool {
         metresPerPoint(zoomLevel: zoomLevel, latitude: latitude) <= closeUpMetresPerPoint
+    }
+
+    /// Whether a station's sign is drawn at this zoom level: a docked share's from dockedShareMetresPerPoint, the
+    /// others' close up, as Lime's parking spots.
+    static func drawsSign(of station: ScooterBikeStation, zoomLevel: Double, latitude: Double) -> Bool {
+        metresPerPoint(zoomLevel: zoomLevel, latitude: latitude)
+            <= (station.isDockedShare ? dockedShareMetresPerPoint : closeUpMetresPerPoint)
     }
 
     /// The app's walking estimate: 80 m a minute in a straight line, at least a minute.

@@ -699,6 +699,9 @@ struct ScooterBikeStation: Identifiable, Equatable, Sendable {
     let docks: Int?
     let rentalURIs: ScooterRentalURIs?
     let distanceMeters: Double?
+    /// A docked bike share's station, as Citi Bike's: its sign is drawn further out than the close-up
+    /// (ScooterMapLook.dockedShareMetresPerPoint), where its dozens of bikes on one point would be as many dots.
+    let isDockedShare: Bool
 
     init(
         id: String,
@@ -712,7 +715,8 @@ struct ScooterBikeStation: Identifiable, Equatable, Sendable {
         ebikes: Int = 0,
         docks: Int? = nil,
         rentalURIs: ScooterRentalURIs? = nil,
-        distanceMeters: Double? = nil
+        distanceMeters: Double? = nil,
+        isDockedShare: Bool = false
     ) {
         self.id = id
         self.provider = provider
@@ -726,6 +730,7 @@ struct ScooterBikeStation: Identifiable, Equatable, Sendable {
         self.docks = docks
         self.rentalURIs = rentalURIs
         self.distanceMeters = distanceMeters
+        self.isDockedShare = isDockedShare
     }
 
     /// How its sign is drawn: filled while it has bikes to rent, hollow while it has none, grey while closed.
@@ -886,7 +891,8 @@ extension ScooterBikeStationPayload {
             ebikes: max(0, ebikes),
             docks: isVirtual ? nil : docks.map { max(0, $0) },
             rentalURIs: rentalURIs.map { ScooterRentalURIs(ios: $0.ios, android: $0.android, web: $0.web) },
-            distanceMeters: distanceMeters
+            distanceMeters: distanceMeters,
+            isDockedShare: isDockedShare == true
         )
     }
 }

@@ -120,6 +120,21 @@ object ScooterMapLook {
      */
     fun isCloseUp(zoomLevel: Double, latitude: Double): Boolean = metresPerPoint(zoomLevel, latitude) <= closeUpMetresPerPoint
 
+    /**
+     * A docked share's signs are drawn from four times [closeUpMetresPerPoint], two levels further out: from about zoom
+     * 15.7 in Zürich, the website's DOCKED_SHARE_ZOOM 16. Citi Bike counts up to 85 bikes at one dock, all on one point,
+     * which further in would be fanned out as dots.
+     */
+    const val dockedShareMetresPerPoint: Double = closeUpMetresPerPoint * 4
+
+    /**
+     * Whether [station]'s sign is drawn at [zoomLevel] where the map looks at [latitude]: a docked share's from
+     * [dockedShareMetresPerPoint], a parking spot's, as Lime's, close up ([isCloseUp]), as on the website
+     * (drawsStationSign in src/lib/mapLights.ts).
+     */
+    fun drawsSign(station: ScooterBikeStation, zoomLevel: Double, latitude: Double): Boolean =
+        metresPerPoint(zoomLevel, latitude) <= if (station.isDockedShare) dockedShareMetresPerPoint else closeUpMetresPerPoint
+
     /** The scale at which dots have their plain sizes: a little wider than the view the map opens on around the rider. */
     const val referenceMetresPerPoint: Double = 1.07
     private const val walkingMetresPerMinute = 80.0

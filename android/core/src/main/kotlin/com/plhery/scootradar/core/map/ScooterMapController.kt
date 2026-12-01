@@ -222,26 +222,24 @@ class ScooterMapController(
     val stations: StateFlow<List<ScooterBikeStation>> = _stations.asStateFlow()
 
     /**
-     * Whether the stations' signs are drawn: never with scooters alone, and only from the scale at which a dot takes
-     * its app's initials ([ScooterMapLook.closeUpMetresPerPoint], the website's CLOSE_UP_ZOOM 18). Further out a
-     * docked bike is a dot of its own, and zoomed out it joins its app's group.
-     */
-    internal val showsStations: Boolean
-        get() = vehicleKinds.value.includesBikes &&
-            ScooterMapLook.isCloseUp(zoomLevel = viewportZoomLevel.value, latitude = viewport.value.center.latitude)
-
-    /**
-     * The stations drawn on the map: close up ([showsStations]), for the providers that are shown, in view; and the
-     * station walked to wherever the map is, as the latest data has it, or as it was when Directions was pressed.
+     * The stations drawn on the map, never with scooters alone: a parking spot's sign, as Lime's, from the scale at
+     * which a dot takes its app's initials ([ScooterMapLook.closeUpMetresPerPoint], the website's CLOSE_UP_ZOOM 18), a
+     * docked share's, as Citi Bike's, from two levels further out ([ScooterMapLook.drawsSign], the website's
+     * DOCKED_SHARE_ZOOM 16); for the providers that are shown, in view. Further out a docked bike is a dot of its own,
+     * and zoomed out it joins its app's group. And the station walked to wherever the map is, as the latest data has
+     * it, or as it was when Directions was pressed.
      */
     val mapStations: List<ScooterBikeStation>
         get() {
-            val shown = if (!showsStations) {
+            val shown = if (!vehicleKinds.value.includesBikes) {
                 mutableListOf()
             } else {
+                val zoomLevel = viewportZoomLevel.value
+                val latitude = viewport.value.center.latitude
                 stations.value.filter { station ->
                     val provider = station.providerInfo ?: return@filter false
-                    provider in enabledProviders.value && viewport.value.contains(station.latitude, station.longitude)
+                    ScooterMapLook.drawsSign(station, zoomLevel = zoomLevel, latitude = latitude) &&
+                        provider in enabledProviders.value && viewport.value.contains(station.latitude, station.longitude)
                 }.toMutableList()
             }
             val held = walk.value?.heldStation

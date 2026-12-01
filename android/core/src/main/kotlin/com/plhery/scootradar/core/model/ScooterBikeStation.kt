@@ -29,6 +29,12 @@ data class ScooterBikeStation(
     val docks: Int? = null,
     val rentalURIs: ScooterRentalURIs? = null,
     val distanceMeters: Double? = null,
+    /**
+     * A station of a docked bike share, whose feed counts its bikes at its docks, as Citi Bike's: its sign is drawn
+     * from zoom 16 ([ScooterMapLook.drawsSign]), its bikes counted on it, where dozens on one point would otherwise be
+     * dots. False for a parking spot, as Lime's, drawn close up.
+     */
+    val isDockedShare: Boolean = false,
 ) {
     val coordinate: GeoPoint get() = GeoPoint(latitude, longitude)
 

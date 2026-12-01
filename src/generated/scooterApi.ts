@@ -23,6 +23,7 @@ export interface BikeStation {
   docks?: number;
   rental_uris?: RentalUris;
   distance_m?: number;
+  docked_share?: boolean;
 }
 
 export type FeedSourceStatus = "fresh" | "stale" | "partial" | "failed" | "skipped";

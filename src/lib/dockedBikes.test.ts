@@ -165,6 +165,8 @@ describe('a docked bike share', () => {
     const answer = querySnapshot(cached, { bounds, minBattery: 0, vehicleKinds: new Set(['bike'] as const) }, 17, Date.now());
     expect(answer.stations?.map(({ id, bikes, ebikes, renting }) => [id, bikes, ebikes, renting])).toEqual([
       ['lyft_us_new_york:times-sq', 5, 2, true], ['lyft_us_new_york:closed', 0, 0, false]]);
+    // A docked share's stations say so, their signs drawn from zoom 16.
+    expect(answer.stations?.every(station => station.docked_share === true)).toBe(true);
     // Asked for scooters alone, none.
     const scooters = querySnapshot(cached, { bounds, minBattery: 0 }, 17, Date.now());
     expect([scooters.vehicles.length, scooters.stations]).toEqual([0, undefined]);

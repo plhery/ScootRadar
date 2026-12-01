@@ -154,6 +154,11 @@
           "x-swift-name": "distanceMeters",
           "type": "number",
           "minimum": 0
+        },
+        "docked_share": {
+          "description": "True for a station of a docked bike share, whose feed counts its bikes at its docks, as Citi Bike's: its sign is drawn from zoom 16 rather than the close-up zoom 18, its bikes counted on it, where dozens of bikes on one point would otherwise be fanned out as dots. Absent for the others, as Lime's parking spots.",
+          "x-swift-name": "isDockedShare",
+          "type": "boolean"
         }
       }
     },

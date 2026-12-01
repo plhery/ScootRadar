@@ -592,6 +592,33 @@ it('draws a bike station\'s sign close in, with its docked bikes counted on it, 
   expect(screen.getByTestId('vehicles')).toHaveTextContent('3');
 });
 
+it('draws a docked share\'s sign from zoom 16, its bikes counted on it, and a parking spot\'s from the close-up', async () => {
+  localStorage.setItem('scooters-params', JSON.stringify({ vehicles: 'bike' }));
+  const bike = (id: string, provider: string, station: string): Vehicle => ({ provider, vehicle_id: id, vehicle_type: 'bike',
+    lat: 47.377, lng: 8.542, battery: null, range_m: null, distance_m: null, deep_link: null, station_id: station });
+  const answer: ScooterResponse = { ...response(), parking: [], providers: { lime: 1, lyft: 3 },
+    vehicles: [bike('lime-1', 'lime', 'lime_x:spot'), ...['1', '2', '3'].map(n => bike(`lyft-${n}`, 'lyft', 'lyft_x:dock'))],
+    stations: [
+      { id: 'lime_x:spot', provider: 'lime', name: '', lat: 47.3771, lng: 8.5421, virtual: true, renting: true, bikes: 1, ebikes: 0 },
+      { id: 'lyft_x:dock', provider: 'lyft', name: 'Broadway & W 48 St', lat: 47.3772, lng: 8.5422, virtual: false, renting: true,
+        bikes: 3, ebikes: 0, docks: 16, docked_share: true },
+    ] };
+  vi.stubGlobal('fetch', vi.fn(async () => Response.json(answer)));
+  mount();
+  await act(async () => vi.advanceTimersByTimeAsync(180));
+  // At zoom 16 the share's dock is a sign, counting its three bikes; the parking spot's bike is a dot.
+  expect(screen.getByRole('button', { name: 'Station lyft_x:dock' })).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'Station lime_x:spot' })).toBeNull();
+  expect(screen.getByTestId('vehicles')).toHaveTextContent('1');
+
+  fireEvent.click(screen.getByRole('button', { name: 'Zoom to 18' }));
+  expect(screen.getByRole('button', { name: 'Station lime_x:spot' })).toBeInTheDocument();
+  expect(screen.getByTestId('vehicles')).toHaveTextContent('0');
+
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Zoom to 15' })); });
+  expect(screen.queryByRole('button', { name: 'Station lyft_x:dock' })).toBeNull();
+});
+
 it('draws no station with scooters alone', async () => {
   const answer: ScooterResponse = { ...response(),
     stations: [{ id: 'lime_x:spot', provider: 'lime', name: 'Spot', lat: 47.3771, lng: 8.5421, virtual: false, renting: true, bikes: 0, ebikes: 0, docks: 4 }] };
