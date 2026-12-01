@@ -708,5 +708,25 @@
     "systemIds": { "prefixes": ["mobi_"] },
     "app": { "link": "https://www.mobibikes.ca/", "appStoreId": 1076524221, "googlePlayId": "com.choosit.smoove" },
     "rental": { "schemes": [], "hosts": [], "note": "Mobi by Rogers, Vancouver's docked bike share, runs on Fifteen's system (Smoove), whose app it is. Its feed (GBFS 2.2, gbfs.kappa.fifteen.eu) lists each bike, nearly all at their station, and gives bikes, stations and the app alike a placeholder link, todo://app: Open in opens the app's store page. Its red is its icon's own (4.9 to 1)." }
+  },
+  {
+    "key": "ovfiets",
+    "name": "OV-fiets",
+    "color": "#937000",
+    "initial": "OV",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["ns_ov_fiets"] },
+    "app": { "link": "https://www.ns.nl/ov-fiets", "appStoreId": 370362301, "googlePlayId": "nl.ns.android.activity" },
+    "rental": { "schemes": [], "hosts": [], "note": "OV-fiets is NS's (Nederlandse Spoorwegen) bike hire at nearly 300 stations and stops in the Netherlands, a day rental more than a share: a bike is rented with an NS Flex season ticket on an OV-chipkaart or OV-pas held to its lock, for up to seven days, and goes back where it was taken; the NS app shows the hire. Its feed (GBFS 1.0, gbfs.openov.nl/ovfiets, system ovfiets) counts the bikes at each location, its one rental method the card, lists no bike and links no location: Open in opens the NS app's store page. Its yellow, #ffc818 on NS's icon, is darkened to ochre to read under white initials (4.6 to 1)." }
+  },
+  {
+    "key": "bluebike",
+    "name": "Blue-bike",
+    "color": "#007dab",
+    "initial": "BB",
+    "bikesOnly": true,
+    "systemIds": { "exact": ["bluebike"], "prefixes": ["bluebike_"] },
+    "app": { "link": "https://blue-bike.be/", "appStoreId": 6448990220, "googlePlayId": "be.bluebike.rider" },
+    "rental": { "schemes": [], "hosts": [], "note": "Blue-bike is Blue-mobility's bike hire at about 330 stations in Belgium, at railway stations, bus stops and park and rides, a day rental more than a share: each bike's digital lock opens in Blue-bike's app, and the bike goes back where it was taken, except in Ghent's and Leuven's transport regions and at Brussels Airport. Its feed (GBFS 2.3, on De Lijn's API, api.delijn.be/gbfs) counts the bikes at each station, lists no bike and links no station: Open in opens the app's store page. Its id is bluebike alone or starts bluebike_, so that Boston's Bluebikes (bluebikes in MobilityData's catalog, Lyft's) is not taken for it. Its blue, #00b4f5 on its icon, is darkened to read under white initials (4.6 to 1)." }
   }
 ]

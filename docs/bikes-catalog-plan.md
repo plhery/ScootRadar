@@ -334,7 +334,30 @@ app.publibike.ch/station?id=, under publibike.ch, which `publibike` lets through
 `velospot` alone); `velospot_ch` matches none.
 
 Left out: MobiData BW's Mobility (`mobility_ch`, car sharing: 14 vehicle types, all cars) and MyBuxi (`mybuxi_ch`, its
-one type an electric car); NS OV-fiets and Blue-bike wait for the user (decision 5).
+one type an electric car).
+
+NS OV-fiets and Blue-bike, day rentals at stations more than shares, read at 22:33 UTC the same evening and in
+data/providers.json for 1.5.5 too, their feeds held as the others': whether the map shows them is the user's to say
+(decision 5, Desk [542]), and with 1.5.5 knowing them, a yes only switches their feeds on. Neither feed links a station
+or lists a bike:
+
+- **OV-fiets** (`ovfiets`, NS, the Netherlands): `http://gbfs.openov.nl/ovfiets/gbfs.json` (GBFS 1.0, no version
+  given; plain http, as MobilityData lists it), system `ovfiets`, 13,868 bikes at 291 locations, all renting, updated
+  at 22:31 UTC (4 locations, none with a bike, last reported more than a day ago, the oldest in October). Its one
+  rental method is `TRANSITCARD`: a bike is rented with an NS Flex season ticket on an OV-chipkaart or OV-pas held to
+  its lock, for up to seven days, and goes back where it was taken (ns.nl). The catalog's app is NS's (App Store
+  370362301, `nl.ns.android.activity`), which shows the hire. Its feeds would take MobilityData's id, `ns_ov_fiets`,
+  the catalog's prefix. Its yellow, #ffc818 on NS's icon, is darkened to ochre (#937000, 4.6 to 1), near BikeMi's, which shares no
+  map with it.
+- **Blue-bike** (`bluebike`, Belgium): `https://api.delijn.be/gbfs/gbfs.json` (GBFS 2.3, on De Lijn's API), system
+  `bluebike`, 3,510 bikes at 333 stations (323 with a bike), its one vehicle type a bicycle. 70 stations last reported
+  more than a day ago, some in 2023 and Antwerpen-Centraal in January 2025, and hold 1,890 of the bikes, so its counts
+  there may be old. Its app is Blue-mobility's (App Store 6448990220, `be.bluebike.rider`): each bike's digital lock
+  opens in it, and the bike goes back where it was taken, except in Ghent's and Leuven's transport regions and at
+  Brussels Airport (blue-bike.be). Its feeds would take MobilityData's id, `bluebike`, or one starting `bluebike_`,
+  which the catalog matches; not a `bluebike` prefix, which Boston's Bluebikes (`bluebikes` in MobilityData's
+  catalog, Lyft's) would match, as `mobi_` keeps Mobility out. Its blue, #00b4f5 on its icon, is darkened to #007dab
+  (4.6 to 1).
 
 ## Decisions for the user
 
@@ -351,4 +374,5 @@ one type an electric car); NS OV-fiets and Blue-bike wait for the user (decision
 5. **NS OV-fiets and Blue-bike:** day rentals at stations, not shares in the same sense. OV-fiets
    (`http://gbfs.openov.nl/ovfiets/gbfs.json`, GBFS 1.0) counted 13,716 bikes at 291 stations at 21:55 UTC on
    1 December 2026, Blue-bike (`https://api.delijn.be/gbfs/gbfs.json`, on De Lijn's API, GBFS 2.3) 3,509 at 333.
-   Show them as docked shares, or leave them out? Neither is in data/providers.json until answered.
+   Both are in data/providers.json for 1.5.5 (`ovfiets` and `bluebike`, above), their feeds held: whether the map shows
+   them as docked shares waits for the user (Desk [542]), and a yes needs only their feeds, not another release.

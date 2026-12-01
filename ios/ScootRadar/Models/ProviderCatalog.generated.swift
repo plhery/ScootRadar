@@ -72,6 +72,8 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
     case bixi
     case indego
     case mobi
+    case ovfiets
+    case bluebike
 
     var id: String { rawValue }
 
@@ -145,6 +147,8 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         case .bixi: "BIXI"
         case .indego: "Indego"
         case .mobi: "Mobi by Rogers"
+        case .ovfiets: "OV-fiets"
+        case .bluebike: "Blue-bike"
         }
     }
 
@@ -218,6 +222,8 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         case .bixi: "BX"
         case .indego: "In"
         case .mobi: "Mo"
+        case .ovfiets: "OV"
+        case .bluebike: "BB"
         }
     }
 
@@ -273,6 +279,8 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         case .bixi: OperatorApp(link: URL(string: "https://bixi.com/")!, appStore: URL(string: "https://apps.apple.com/app/id628543321")!)
         case .indego: OperatorApp(link: URL(string: "https://www.rideindego.com/")!, appStore: URL(string: "https://apps.apple.com/app/id1071466134")!)
         case .mobi: OperatorApp(link: URL(string: "https://www.mobibikes.ca/")!, appStore: URL(string: "https://apps.apple.com/app/id1076524221")!)
+        case .ovfiets: OperatorApp(link: URL(string: "https://www.ns.nl/ov-fiets")!, appStore: URL(string: "https://apps.apple.com/app/id370362301")!)
+        case .bluebike: OperatorApp(link: URL(string: "https://blue-bike.be/")!, appStore: URL(string: "https://apps.apple.com/app/id6448990220")!)
         default: nil
         }
     }
@@ -349,6 +357,8 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         case .bixi: UIColor(red: 0.913725, green: 0.066667, blue: 0.003922, alpha: 1)
         case .indego: UIColor(red: 0.121569, green: 0.478431, blue: 0.725490, alpha: 1)
         case .mobi: UIColor(red: 0.854902, green: 0.156863, blue: 0.109804, alpha: 1)
+        case .ovfiets: UIColor(red: 0.576471, green: 0.439216, blue: 0.000000, alpha: 1)
+        case .bluebike: UIColor(red: 0.000000, green: 0.490196, blue: 0.670588, alpha: 1)
         }
     }
 
@@ -358,6 +368,7 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         (.ride_mobility, [], ["ride_mobility"]),
         (.hellocycling, [], ["hellocycling"]),
         (.velotoulouse, [], ["velotoulouse"]),
+        (.ovfiets, [], ["ns_ov_fiets"]),
         (.kickgoing, [], ["kickgoing_"]),
         (.ecobici, [], ["ecobici_mx"]),
         (.ba_ecobici, [], ["ba_ecobici"]),
@@ -368,6 +379,7 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         (.callabike, [], ["callabike"]),
         (.bike_itau, [], ["bike_itau"]),
         (.valenbisi, [], ["valenbisi"]),
+        (.bluebike, ["bluebike"], ["bluebike_"]),
         (.zelectra, [], ["zelectra"]),
         (.flamingo, [], ["flamingo"]),
         (.ridemovi, [], ["ridemovi"]),
@@ -620,6 +632,21 @@ extension ScooterRentalLinkPolicy {
         // the app alike a placeholder link, todo://app: Open in opens the app's store page. Its red is its icon's own
         // (4.9 to 1).
         "mobi": ProviderPolicy(schemes: [], httpsHosts: []),
+        // OV-fiets is NS's (Nederlandse Spoorwegen) bike hire at nearly 300 stations and stops in the Netherlands, a
+        // day rental more than a share: a bike is rented with an NS Flex season ticket on an OV-chipkaart or OV-pas
+        // held to its lock, for up to seven days, and goes back where it was taken; the NS app shows the hire. Its feed
+        // (GBFS 1.0, gbfs.openov.nl/ovfiets, system ovfiets) counts the bikes at each location, its one rental method
+        // the card, lists no bike and links no location: Open in opens the NS app's store page. Its yellow, #ffc818 on
+        // NS's icon, is darkened to ochre to read under white initials (4.6 to 1).
+        "ovfiets": ProviderPolicy(schemes: [], httpsHosts: []),
+        // Blue-bike is Blue-mobility's bike hire at about 330 stations in Belgium, at railway stations, bus stops and
+        // park and rides, a day rental more than a share: each bike's digital lock opens in Blue-bike's app, and the
+        // bike goes back where it was taken, except in Ghent's and Leuven's transport regions and at Brussels Airport.
+        // Its feed (GBFS 2.3, on De Lijn's API, api.delijn.be/gbfs) counts the bikes at each station, lists no bike and
+        // links no station: Open in opens the app's store page. Its id is bluebike alone or starts bluebike_, so that
+        // Boston's Bluebikes (bluebikes in MobilityData's catalog, Lyft's) is not taken for it. Its blue, #00b4f5 on
+        // its icon, is darkened to read under white initials (4.6 to 1).
+        "bluebike": ProviderPolicy(schemes: [], httpsHosts: []),
     ]
 }
 

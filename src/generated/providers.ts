@@ -79,6 +79,8 @@ const PROVIDER_DEFINITIONS = {
   bixi: { name: "BIXI", color: "#e91101", initial: "BX", app: { link: "https://bixi.com/", appStoreId: 628543321 }, bikesOnly: true },
   indego: { name: "Indego", color: "#1f7ab9", initial: "In", app: { link: "https://www.rideindego.com/", appStoreId: 1071466134 }, bikesOnly: true },
   mobi: { name: "Mobi by Rogers", color: "#da281c", initial: "Mo", app: { link: "https://www.mobibikes.ca/", appStoreId: 1076524221 }, bikesOnly: true },
+  ovfiets: { name: "OV-fiets", color: "#937000", initial: "OV", app: { link: "https://www.ns.nl/ov-fiets", appStoreId: 370362301 }, bikesOnly: true },
+  bluebike: { name: "Blue-bike", color: "#007dab", initial: "BB", app: { link: "https://blue-bike.be/", appStoreId: 6448990220 }, bikesOnly: true },
 } as const;
 
 export type ProviderKey = keyof typeof PROVIDER_DEFINITIONS;
@@ -96,6 +98,7 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   ride_mobility: {"prefixes":["ride_mobility"]},
   hellocycling: {"prefixes":["hellocycling"]},
   velotoulouse: {"prefixes":["velotoulouse"]},
+  ovfiets: {"prefixes":["ns_ov_fiets"]},
   kickgoing: {"prefixes":["kickgoing_"]},
   ecobici: {"prefixes":["ecobici_mx"]},
   ba_ecobici: {"prefixes":["ba_ecobici"]},
@@ -106,6 +109,7 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   callabike: {"prefixes":["callabike"]},
   bike_itau: {"prefixes":["bike_itau"]},
   valenbisi: {"prefixes":["valenbisi"]},
+  bluebike: {"exact":["bluebike"],"prefixes":["bluebike_"]},
   zelectra: {"prefixes":["zelectra"]},
   flamingo: {"prefixes":["flamingo"]},
   ridemovi: {"prefixes":["ridemovi"]},
@@ -358,4 +362,19 @@ export const RENTAL_LINK_POLICIES: Record<string, RentalLinkPolicy> = {
   // 2.2, gbfs.kappa.fifteen.eu) lists each bike, nearly all at their station, and gives bikes, stations and the app
   // alike a placeholder link, todo://app: Open in opens the app's store page. Its red is its icon's own (4.9 to 1).
   mobi: { schemes: [], httpsHosts: [] },
+  // OV-fiets is NS's (Nederlandse Spoorwegen) bike hire at nearly 300 stations and stops in the Netherlands, a day
+  // rental more than a share: a bike is rented with an NS Flex season ticket on an OV-chipkaart or OV-pas held to its
+  // lock, for up to seven days, and goes back where it was taken; the NS app shows the hire. Its feed (GBFS 1.0,
+  // gbfs.openov.nl/ovfiets, system ovfiets) counts the bikes at each location, its one rental method the card, lists no
+  // bike and links no location: Open in opens the NS app's store page. Its yellow, #ffc818 on NS's icon, is darkened to
+  // ochre to read under white initials (4.6 to 1).
+  ovfiets: { schemes: [], httpsHosts: [] },
+  // Blue-bike is Blue-mobility's bike hire at about 330 stations in Belgium, at railway stations, bus stops and park
+  // and rides, a day rental more than a share: each bike's digital lock opens in Blue-bike's app, and the bike goes
+  // back where it was taken, except in Ghent's and Leuven's transport regions and at Brussels Airport. Its feed (GBFS
+  // 2.3, on De Lijn's API, api.delijn.be/gbfs) counts the bikes at each station, lists no bike and links no station:
+  // Open in opens the app's store page. Its id is bluebike alone or starts bluebike_, so that Boston's Bluebikes
+  // (bluebikes in MobilityData's catalog, Lyft's) is not taken for it. Its blue, #00b4f5 on its icon, is darkened to
+  // read under white initials (4.6 to 1).
+  bluebike: { schemes: [], httpsHosts: [] },
 };
