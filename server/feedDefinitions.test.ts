@@ -25,6 +25,16 @@ it('replaces restored coverage immediately without refreshing its scooter observ
   expect(records.get(definition.id)?.vehicles).toBe(previous.vehicles);
 });
 
+it('keeps a restored record whose coverage the catalog leaves as it was, so that the next save does not write it again', () => {
+  const previous: FeedSnapshot = { ...definition, coverage: definition.coverage.map(bounds => ({ ...bounds })), vehicles: [],
+    observedAt: 100, attemptedAt: 120, collectedAt: 130, stale: false, failed: false, skipped: false };
+  const records = new Map([[definition.id, previous]]);
+  registerFeedDefinitions(records, [definition]);
+  expect(records.get(definition.id)).toBe(previous);
+  registerFeedDefinitions(records, [{ ...definition, coverage: [definition.coverage[0]] }]);
+  expect(records.get(definition.id)).toMatchObject({ coverage: [definition.coverage[0]], observedAt: 100 });
+});
+
 it('keeps an unseen feed unavailable until its first successful collection', () => {
   const records = new Map<string, FeedSnapshot>();
   registerFeedDefinitions(records, [definition]);
