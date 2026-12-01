@@ -313,6 +313,26 @@ it('counts a feed of bikes alone for its bikes, and gives the feed-empty alert n
   }
 });
 
+it('counts a feed collected again from its new list, and labels it anew when its provider changes', () => {
+  const metrics = createSnapshotMetrics('abc123');
+  const vehicle: FeedSnapshot['vehicles'][number] = { provider: 'voi', lat: 47.37, lng: 8.54, battery: null, range_m: null,
+    vehicle_id: null, deep_link: null, distance_m: null };
+  const voi = 'feed="national:voiscooters.com",source="national",provider="voi"';
+  expect(sample(metrics.render(snapshot([feed({ vehicles: [vehicle] })]), now), `scootradar_feed_vehicles{${voi}}`)).toBe('1');
+  const again = [vehicle, { ...vehicle, pricing: { currency: 'CHF', unlock_fee_minor_units: 100, minute_fee_minor_units: 49 } },
+    { ...vehicle, vehicle_type: 'ebike' as const }];
+  const text = metrics.render(snapshot([feed({ vehicles: again })]), now);
+  expect(sample(text, `scootradar_feed_vehicles{${voi}}`)).toBe('2');
+  expect(sample(text, `scootradar_feed_priced_vehicles{${voi}}`)).toBe('1');
+  expect(sample(text, `scootradar_feed_bikes{${voi}}`)).toBe('1');
+  // The same list, once its positions have expired, counts none.
+  const expired = metrics.render(snapshot([feed({ vehicles: again, observedAt: now - VEHICLE_MAX_AGE_MS - 1_000 })]), now);
+  expect(sample(expired, `scootradar_feed_vehicles{${voi}}`)).toBe('0');
+  const renamed = metrics.render(snapshot([feed({ provider: 'tier', vehicles: again })]), now);
+  expect(sample(renamed, 'scootradar_feed_vehicles{feed="national:voiscooters.com",source="national",provider="tier"}')).toBe('2');
+  expect(renamed).not.toContain('provider="voi"');
+});
+
 it('escapes label values', () => {
   const text = createSnapshotMetrics('a"b\\c\nd').render(undefined, now);
   expect(text).toContain('scootradar_build_info{version="a\\"b\\\\c\\nd"} 1');

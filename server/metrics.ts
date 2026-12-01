@@ -92,7 +92,33 @@ export function createSnapshotMetrics(version = 'local', sources: MetricsSources
   const cadence = sources.cadence ?? ALWAYS_FAST;
   const paused = sources.paused ?? feedPaused;
   const curfewed = sources.curfewed ?? feedCurfewed;
-  const collections = new Map<string, { labels: Labels; ok: number; failed: number; seconds: number }>();
+  // Each feed's labels, written once, and the counts of each list of vehicles, which a feed collected again
+  // replaces with a new one and never changes in place. Rendered afresh, the gauges of 7,900 feeds and 1.24
+  // million vehicles, three passes over them since the bikes, held the event loop about half a second at
+  // each scrape by name, twice a minute, and a second or more 19 times on 30 November 2026.
+  const feedLabels = new Map<string, { source: string; provider: string; text: string }>();
+  const feedLabelText = (feed: FeedLabels) => {
+    let entry = feedLabels.get(feed.id);
+    if (entry?.source !== feed.source || entry.provider !== feed.provider) {
+      entry = { source: feed.source, provider: feed.provider, text: labelText({ feed: feed.id, source: feed.source, provider: feed.provider }) };
+      feedLabels.set(feed.id, entry);
+    }
+    return entry.text;
+  };
+  const vehicleCounts = new WeakMap<readonly Vehicle[], { scooters: number; priced: number; bikes: number }>();
+  const countsOf = (vehicles: readonly Vehicle[]) => {
+    let counts = vehicleCounts.get(vehicles);
+    if (!counts) {
+      counts = { scooters: 0, priced: 0, bikes: 0 };
+      for (const vehicle of vehicles) {
+        if (isBike(vehicle)) counts.bikes++;
+        else if (vehicle.pricing) { counts.scooters++; counts.priced++; } else counts.scooters++;
+      }
+      vehicleCounts.set(vehicles, counts);
+    }
+    return counts;
+  };
+  const collections = new Map<string, { text: string; ok: number; failed: number; seconds: number }>();
   const starts = new Map<CollectionReason, number>();
   const waits = { collected: 0, timeout: 0 };
   const requests = new Map<string, { labels: Labels; count: number }>();
@@ -146,7 +172,7 @@ export function createSnapshotMetrics(version = 'local', sources: MetricsSources
   return {
     recordCollection(feed: FeedLabels, failed: boolean, seconds: number) {
       const entry = collections.get(feed.id)
-        ?? { labels: { feed: feed.id, source: feed.source, provider: feed.provider }, ok: 0, failed: 0, seconds: 0 };
+        ?? { text: labelText({ feed: feed.id, source: feed.source, provider: feed.provider }), ok: 0, failed: 0, seconds: 0 };
       if (failed) entry.failed++; else entry.ok++;
       entry.seconds += seconds;
       collections.set(feed.id, entry);
@@ -233,18 +259,25 @@ export function createSnapshotMetrics(version = 'local', sources: MetricsSources
      */
     render(snapshot: MobilitySnapshot | undefined, now = Date.now(), countersOnly = false): string {
       const out: string[] = [];
+      const header = (name: string, type: string, help: string) => out.push(`# HELP ${name} ${help}`, `# TYPE ${name} ${type}`);
       const metric = (name: string, type: string, help: string, samples: [Labels, number][]) => {
-        out.push(`# HELP ${name} ${help}`, `# TYPE ${name} ${type}`);
+        header(name, type, help);
         for (const [labels, value] of samples) out.push(`${name}${formatLabels(labels)} ${value}`);
+      };
+      // One sample of each feed, its labels and then `more` of them (",name=\"value\"").
+      const feedMetric = <F extends FeedLabels>(name: string, type: string, help: string, of: readonly F[], value: (feed: F) => number,
+        more: (feed: F) => string = () => '') => {
+        header(name, type, help);
+        for (const feed of of) out.push(`${name}{${feedLabelText(feed)}${more(feed)}} ${value(feed)}`);
       };
       // As in the feed state log, a feed not attempted yet has no state to speak of.
       const feeds = (snapshot?.feeds ?? []).filter(feed => feed.attemptedAt > 0 && !feed.skipped);
       const counted = gaugedFeeds(snapshot?.feeds ?? []);
-      const labelsOf = (feed: FeedLabels): Labels => ({ feed: feed.id, source: feed.source, provider: feed.provider });
       // A feed retired from the catalog stops counting.
       if (snapshot) {
         const catalog = new Set(snapshot.feeds.map(feed => feed.id));
         for (const id of collections.keys()) if (!catalog.has(id)) collections.delete(id);
+        for (const id of feedLabels.keys()) if (!catalog.has(id)) feedLabels.delete(id);
       }
 
       if (!countersOnly) {
@@ -255,37 +288,44 @@ export function createSnapshotMetrics(version = 'local', sources: MetricsSources
           snapshot ? [[{}, seconds(snapshot.overview.generatedAt)]] : []);
         metric('scootradar_discovery_success_timestamp_seconds', 'gauge', 'When the feed catalog was last discovered.',
           discoveredAt ? [[{}, seconds(discoveredAt)]] : []);
-        metric('scootradar_feed_state', 'gauge',
-          'ok: served. failing: the last collection failed, the previous positions are still served. expired: nothing is served and the map says the provider is not sharing data.',
-          feeds.flatMap(feed => {
-            const state = feedState(feed, now, cadence);
-            return FEED_STATES.map((candidate): [Labels, number] => [{ ...labelsOf(feed), state: candidate }, candidate === state ? 1 : 0]);
-          }));
-        metric('scootradar_feed_paused', 'gauge',
+        // Each feed's state, judged once for all its gauges.
+        const states = new Map<string, FeedState>();
+        const stateOf = (feed: typeof counted[number]) => {
+          let state = states.get(feed.id);
+          if (state === undefined) states.set(feed.id, state = feedState(feed, now, cadence));
+          return state;
+        };
+        header('scootradar_feed_state', 'gauge',
+          'ok: served. failing: the last collection failed, the previous positions are still served. expired: nothing is served and the map says the provider is not sharing data.');
+        for (const feed of feeds) {
+          const state = stateOf(feed), labels = feedLabelText(feed);
+          for (const candidate of FEED_STATES) out.push(`scootradar_feed_state{${labels}${STATE_LABELS[candidate]}} ${candidate === state ? 1 : 0}`);
+        }
+        feedMetric('scootradar_feed_paused', 'gauge',
           'Whether every service area of the feed is in its seasonal pause, as Montréal each winter, or its operator says its season is over, as Whoosh in Almaty: it may serve nothing, the map says the town is paused for the season, and the feed-stopped and feed-empty alerts ignore it. In the cache, a feed collected through a worker that has stopped asking for jobs, as the Ryde bridge paused on its Mac, is paused too until the worker asks again, though the map does not say so.',
-          counted.map(feed => [labelsOf(feed), feed.seasonOver || paused(feed.id, now) ? 1 : 0]));
-        metric('scootradar_feed_curfewed', 'gauge',
+          counted, feed => feed.seasonOver || paused(feed.id, now) ? 1 : 0);
+        feedMetric('scootradar_feed_curfewed', 'gauge',
           'Whether a night ban holds at every service area of the feed, as in Trondheim on Friday and Saturday nights: its operator may take the feed down until morning, and the feed-stopped alert waits for the ban to end.',
-          counted.map(feed => [labelsOf(feed), curfewed(feed.id, now) ? 1 : 0]));
+          counted, feed => curfewed(feed.id, now) ? 1 : 0);
         // The scooters and the bikes beside them (docs/bikes-beta.md) apart: the feed-empty alert and the panels count scooters.
-        const held = (feed: typeof counted[number], counts: (vehicle: Vehicle) => boolean) =>
-          feedState(feed, now, cadence) === 'expired' ? 0 : feed.vehicles.reduce((count, vehicle) => counts(vehicle) ? count + 1 : count, 0);
+        const held = (feed: typeof counted[number], kind: 'scooters' | 'priced' | 'bikes') =>
+          stateOf(feed) === 'expired' ? 0 : countsOf(feed.vehicles)[kind];
         // A feed of bikes alone has no scooters to count, nor to miss: the feed-empty alert would call it empty.
         const scooterFeeds = counted.filter(feed => !isBikesOnlyFeed(feed));
-        metric('scootradar_feed_vehicles', 'gauge', 'Available standing scooters held for the feed, 0 once it has expired or while its operator lists none. Not its bikes, scootradar_feed_bikes, nor a feed of bikes alone.',
-          scooterFeeds.map(feed => [labelsOf(feed), held(feed, vehicle => !isBike(vehicle))]));
-        metric('scootradar_feed_priced_vehicles', 'gauge', 'Of those, the scooters with a price: the rest name no plan, a plan the feed does not list, or one the app cannot show.',
-          scooterFeeds.map(feed => [labelsOf(feed), held(feed, vehicle => !isBike(vehicle) && Boolean(vehicle.pricing))]));
-        metric('scootradar_feed_bikes', 'gauge', 'Available bikes and e-bikes held for the feed beside its scooters (in beta, docs/bikes-beta.md), which the map shows to a reader asking for them; 0 once it has expired.',
-          counted.map(feed => [labelsOf(feed), held(feed, isBike)]));
-        metric('scootradar_feed_info', 'gauge', 'The country of the feed, in English, for the alerts to name.',
-          counted.map(feed => [{ ...labelsOf(feed), country: countryOf(feed.source) }, 1]));
-        metric('scootradar_feed_observation_timestamp_seconds', 'gauge', 'The source timestamp of the positions held for the feed.',
-          feeds.filter(feed => feed.observedAt > 0).map(feed => [labelsOf(feed), seconds(feed.observedAt)]));
-        metric('scootradar_feed_attempt_timestamp_seconds', 'gauge', 'When the feed was last collected, successfully or not.',
-          feeds.map(feed => [labelsOf(feed), seconds(feed.attemptedAt)]));
-        metric('scootradar_feed_parking_up', 'gauge', 'Whether the feed\'s parking availability is as fresh as its cadence promises, for the regional feeds that collect parking (not the app maps).',
-          feeds.filter(collectsParking).map(feed => [labelsOf(feed), parkingUp(feed, now, cadence) ? 1 : 0]));
+        feedMetric('scootradar_feed_vehicles', 'gauge', 'Available standing scooters held for the feed, 0 once it has expired or while its operator lists none. Not its bikes, scootradar_feed_bikes, nor a feed of bikes alone.',
+          scooterFeeds, feed => held(feed, 'scooters'));
+        feedMetric('scootradar_feed_priced_vehicles', 'gauge', 'Of those, the scooters with a price: the rest name no plan, a plan the feed does not list, or one the app cannot show.',
+          scooterFeeds, feed => held(feed, 'priced'));
+        feedMetric('scootradar_feed_bikes', 'gauge', 'Available bikes and e-bikes held for the feed beside its scooters (in beta, docs/bikes-beta.md), which the map shows to a reader asking for them; 0 once it has expired.',
+          counted, feed => held(feed, 'bikes'));
+        feedMetric('scootradar_feed_info', 'gauge', 'The country of the feed, in English, for the alerts to name.',
+          counted, () => 1, feed => countryLabelOf(feed.source));
+        feedMetric('scootradar_feed_observation_timestamp_seconds', 'gauge', 'The source timestamp of the positions held for the feed.',
+          feeds.filter(feed => feed.observedAt > 0), feed => seconds(feed.observedAt));
+        feedMetric('scootradar_feed_attempt_timestamp_seconds', 'gauge', 'When the feed was last collected, successfully or not.',
+          feeds, feed => seconds(feed.attemptedAt));
+        feedMetric('scootradar_feed_parking_up', 'gauge', 'Whether the feed\'s parking availability is as fresh as its cadence promises, for the regional feeds that collect parking (not the app maps).',
+          feeds.filter(collectsParking), feed => parkingUp(feed, now, cadence) ? 1 : 0);
         if (sources.cadenceModes) {
           metric('scootradar_feeds_by_cadence', 'gauge',
             'Feeds by cadence: always (collected every minute), watched (someone looked recently, every minute), idle.',
@@ -413,14 +453,15 @@ export function createSnapshotMetrics(version = 'local', sources: MetricsSources
           `scootradar_refresh_seconds_sum${formatLabels(entry.labels)} ${round(entry.seconds)}`,
           `scootradar_refresh_seconds_count${formatLabels(entry.labels)} ${entry.count}`);
       }
-      metric('scootradar_feed_collections_total', 'counter', 'Feed collections by outcome.',
-        [...collections.values()].flatMap(entry => [
-          [{ ...entry.labels, outcome: 'ok' }, entry.ok] as [Labels, number],
-          [{ ...entry.labels, outcome: 'failed' }, entry.failed] as [Labels, number]]));
-      metric('scootradar_feed_collection_duration_seconds', 'summary', 'Time spent collecting the feed.', []);
+      header('scootradar_feed_collections_total', 'counter', 'Feed collections by outcome.');
       for (const entry of collections.values()) {
-        out.push(`scootradar_feed_collection_duration_seconds_sum${formatLabels(entry.labels)} ${round(entry.seconds)}`,
-          `scootradar_feed_collection_duration_seconds_count${formatLabels(entry.labels)} ${entry.ok + entry.failed}`);
+        out.push(`scootradar_feed_collections_total{${entry.text},outcome="ok"} ${entry.ok}`,
+          `scootradar_feed_collections_total{${entry.text},outcome="failed"} ${entry.failed}`);
+      }
+      header('scootradar_feed_collection_duration_seconds', 'summary', 'Time spent collecting the feed.');
+      for (const entry of collections.values()) {
+        out.push(`scootradar_feed_collection_duration_seconds_sum{${entry.text}} ${round(entry.seconds)}`,
+          `scootradar_feed_collection_duration_seconds_count{${entry.text}} ${entry.ok + entry.failed}`);
       }
       metric('scootradar_http_requests_total', 'counter', 'Requests answered, by route and status.',
         [...requests.values()].map(entry => [entry.labels, entry.count]));
@@ -455,7 +496,21 @@ const seconds = (milliseconds: number) => round(milliseconds / 1000);
 const round = (value: number) => Math.round(value * 1000) / 1000;
 
 function formatLabels(labels: Labels): string {
-  const entries = Object.entries(labels);
-  if (!entries.length) return '';
-  return `{${entries.map(([key, value]) => `${key}="${value.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n')}"`).join(',')}}`;
+  const text = labelText(labels);
+  return text ? `{${text}}` : '';
 }
+
+/** The labels as they stand between the braces: name="value", one after another, the values escaped. */
+function labelText(labels: Labels): string {
+  return Object.entries(labels)
+    .map(([key, value]) => `${key}="${value.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n')}"`).join(',');
+}
+
+const STATE_LABELS = Object.fromEntries(FEED_STATES.map(state => [state, `,${labelText({ state })}`])) as Record<FeedState, string>;
+const countryLabels = new Map<string, string>();
+/** The country label of a feed of the source, after its own (",country=\"…\""). */
+const countryLabelOf = (source: string) => {
+  let text = countryLabels.get(source);
+  if (text === undefined) countryLabels.set(source, text = `,${labelText({ country: countryOf(source) })}`);
+  return text;
+};

@@ -290,6 +290,13 @@ those not from sharedmobility.ch (see [Empty feeds](#empty-feeds)):
   a second or more, 21 of them of 2 seconds or more, the longest 2.4 seconds; from its
   start at 08:20 UTC on the 14th to 17:58, the container was throttled in 25,409 of its
   305,645 periods (8.3%).
+  The full scrape at :13.5 and :43.5 of each minute renders a sample of every feed. From
+  29 November 2026 it counted each feed's scooters, priced scooters and bikes in three
+  passes over 1.24 million vehicles, 191,000 of them bikes by 1 December, and the main
+  thread spent about half a second on each render and a third more collecting its garbage.
+  From 30 November 04:30 UTC to the same time on 1 December, 19 of the 22 holds outside a
+  start began with a scrape. Since then (`server/metrics.ts`), each list of vehicles is
+  counted once, and each feed's labels are written once.
 
 Counters start at zero with the process; the dashboard's "Deploys" annotation marks
 restarts.
