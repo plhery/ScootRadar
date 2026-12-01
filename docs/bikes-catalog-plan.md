@@ -272,6 +272,70 @@ the others':
   21,798 bikes at 6,200 stations, a docked share with no vehicle types and no links. Its `docomo-cycle-tokyo` feed is
   1,939 of the same stations (every id is in the national feed), so the national feed alone is read.
 
+The next fifteen, read at 21:55 UTC the same evening and in data/providers.json for 1.5.5 too, their feeds held as the
+others'. Each is a docked share whose feed links no station or bike, unless said:
+
+- **Ecobici** (`ecobici`, Mexico City): `https://gbfs.mex.lyftbikes.com/gbfs/gbfs.json` (GBFS 1.0, no version given),
+  3,664 bikes at 677 stations, no types. Lyft's host and Lyft's app (ECOBICI, App Store 1608397837,
+  `com.lyft.android.mexicocityapp`), but its operator is BKT: not the `lyft` provider, so its feeds take ids out of
+  `lyft`'s prefix (`ecobici_mx…`). Its green is darkened from #019845.
+- **BikeMi** (`bikemi`, Milan): `https://gbfs.urbansharing.com/bikemi.com/gbfs.json` (GBFS 2.3), IGPDecaux's on Urban
+  Sharing's system, 4,351 bikes (659 e-bikes, 102 of them with a child seat) at 319 stations, 3 of them virtual. Each
+  station links `bikemi://stations/<id>`, the scheme its `rental_apps` give; bikemi.com claims no app link. Its yellow
+  is darkened to ochre.
+- **Velo Antwerpen** (`velo_antwerpen`): `https://gbfs.smartbike.com/antwerp/1.0/gbfs.json` (GBFS 2.0), Clear Channel
+  Belgium's, 4,041 bikes at 323 stations, no types. Its red is its icon's own.
+- **Bike Itaú** (`bike_itau`), **Tembici** (`tembici`) and **BA Ecobici** (`ba_ecobici`), Tembici's, on PBSC's system
+  (`https://<town>.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json`, GBFS 3.0): three providers, as each opens one
+  app. Bike Itaú's one app (App Store 1270864475, `pbsc.cyclefinder.tembici`) serves Rio de Janeiro (`riodejaneiro`,
+  2,674 bikes at 402 stations, 251 e-bikes), São Paulo (`saopaulo`, 1,361 at 240, 140 e-bikes) and Santiago
+  (`santiago`, 1,753 at 200, and two more "Galpon" stations, at São Paulo's and Madrid's coordinates, of 198 each);
+  MobilityData lists Recife, Salvador and Porto Alegre under its name too, not read. Bogotá (`bogota`, 1,747 at 257,
+  and "Calle 13 - 316" at São Paulo's coordinates with 198) is rented in Tembici's unsponsored app, tembici. (App Store
+  1298652619, `pbsc.cyclefinder.tembicinosponsor`): Colombia's App Store has no Bike Itaú. Buenos Aires
+  (`buenosaires`, 1,775 at 390, none electric) is rented in BA Ecobici por Tembici (App Store 1452339584,
+  `com.tembici.ecobici`, last updated in November 2025), which www.baecobici.com.ar links; the city's page answers
+  403. Another app than Mexico City's Ecobici, so another provider. Bike Itaú's orange and Tembici's magenta are
+  darkened; BA Ecobici's blue is its icon's own.
+- **MiBici** (`mibici`, Guadalajara): `https://guadalajara.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json` (PBSC),
+  2,921 bikes (462 e-bikes) at 470 stations; its app, Mi Bici Pública, is Lyft's (App Store 6760352055,
+  `com.lyft.android.guadalajaraapp`). Its green is darkened from #1eaa6d.
+- **MOL Bubi** (`molbubi`, Budapest): `https://gbfs.urbansharing.com/molbubi.hu/gbfs.json` (GBFS 2.3), Inurba's on
+  Urban Sharing's system, 2,773 bikes (753 e-bikes) at 700 stations, all virtual by its feed, and 17 bikes away from
+  one. Its links name no app (`None://stations/<id>`, `://vehicles/<id>`). It is the MOL Bubi held back above for its
+  29 free bikes; its stations make it worth a provider of its own. Its green is darkened from #9bcc65.
+- **VélôToulouse** (`velotoulouse`), **Sevici** (`sevici`) and **Valenbisi** (`valenbisi`), JCDecaux's:
+  `https://api.cyclocity.fr/contracts/{toulouse,seville,valence}/gbfs/v3/gbfs.json` (GBFS 3.0), 3,334 bikes (1,533
+  e-bikes) at 466 stations, 2,402 at 242 and 2,176 at 277, each with an app of its own. Their colours are their
+  icons' own.
+- **V'lille** (`vlille`, Lille): not JCDecaux's (api.cyclocity.fr has no `lille` contract) but ilévia's,
+  `https://media.ilevia.fr/opendata/gbfs.json` (GBFS 2.3), 2,049 bikes at 268 stations, rented in the ilévia app (App
+  Store 429143032, `com.transpole.mobi`), which ilevia.fr/v-lille links. Its red is the one that page gives V'lille.
+- **BIXI** (`bixi`, Montréal): `https://gbfs.velobixi.com/gbfs/2-2/gbfs.json` (GBFS 2.2), 2,273 bikes at 263
+  stations; its app is Lyft's (App Store 628543321, `com.eightd.biximobile`). Its red is darkened from #fe2d1e.
+- **Indego** (`indego`, Philadelphia): `https://gbfs.bcycle.com/bcycle_indego/gbfs.json` (GBFS 1.1), BCycle's system,
+  2,020 bikes at 327 stations, no types. Its feed names the BCycle app and links each station on
+  www.bcycle.com/applink, which now redirects to revolutionbts.com, so none is let through; rideindego.com links the
+  Indego app (App Store 1071466134, `com.bicycletransit.indego`), the catalog's. Its blue is darkened a little.
+- **Mobi by Rogers** (`mobi`, Vancouver): `https://gbfs.kappa.fifteen.eu/gbfs/2.2/mobi/en/gbfs.json` (GBFS 2.2),
+  Fifteen's, 2,008 bikes (378 e-bikes) at 262 stations. Not a docked share: its `free_bike_status` lists 2,178 bikes,
+  2,169 of them at a station, as nextbike's does. Its links are placeholders (`todo://app?sid=…`). Its red is its
+  icon's own.
+
+White initials read at 4.6 to 1 or more on each (VélôToulouse's 4.58, Velo Antwerpen's 5.3, Sevici's 7.1, BA
+Ecobici's 7.4, Valenbisi's 10.6).
+
+Velospot (`https://api.mobidata-bw.de/sharing/gbfs/v3/velospot_ch/gbfs`, GBFS 3.0) needs no entry: it is PubliBike /
+Velospot (`publibike`), the same apps (App Store 6739938966, `ch.publibike2.app`), which 1.5.4 knows. Bikes mostly: its
+`vehicle_status` lists 8,612 vehicles, 8,219 at its 1,684 stations (all virtual), 5,526 e-bikes, 2,530 bikes, 11 cargo
+bikes and 545 e-scooters, the scooters the map reads from velospot.info already. Its stations link
+app.publibike.ch/station?id=, under publibike.ch, which `publibike` lets through. Its vehicles were last updated at
+20:16 UTC, read at 22:04. A feed of it would take an id the apps match to `publibike` (one starting `publibike`, or
+`velospot` alone); `velospot_ch` matches none.
+
+Left out: MobiData BW's Mobility (`mobility_ch`, car sharing: 14 vehicle types, all cars) and MyBuxi (`mybuxi_ch`, its
+one type an electric car); NS OV-fiets and Blue-bike wait for the user (decision 5).
+
 ## Decisions for the user
 
 1. **Bike towns with Scooters chosen:** found by search, with a dock that offers bikes. Answered: the user approved
@@ -284,3 +348,7 @@ the others':
    we cover, then Cooltra and Check with a Dutch catalog.
 4. **When to release:** bike towns and new providers both need the apps' generated catalogs, so one release can
    carry both.
+5. **NS OV-fiets and Blue-bike:** day rentals at stations, not shares in the same sense. OV-fiets
+   (`http://gbfs.openov.nl/ovfiets/gbfs.json`, GBFS 1.0) counted 13,716 bikes at 291 stations at 21:55 UTC on
+   1 December 2026, Blue-bike (`https://api.delijn.be/gbfs/gbfs.json`, on De Lijn's API, GBFS 2.3) 3,509 at 333.
+   Show them as docked shares, or leave them out? Neither is in data/providers.json until answered.

@@ -64,6 +64,21 @@ const PROVIDER_DEFINITIONS = {
   velov: { name: "Vélo’v", color: "#e00028", initial: "Vv", app: { link: "https://velov.grandlyon.com/", appStoreId: 1356108037 }, bikesOnly: true },
   hellocycling: { name: "HELLO CYCLING", color: "#9c6600", initial: "HC", app: { link: "https://www.hellocycling.jp/", appStoreId: 1216653677 }, bikesOnly: true },
   docomo: { name: "docomo bike share", color: "#cc0033", initial: "Dc", app: { link: "https://docomo-cycle.jp/", appStoreId: 1475196715 }, bikesOnly: true },
+  ecobici: { name: "Ecobici", color: "#01873d", initial: "Ec", app: { link: "https://ecobici.cdmx.gob.mx/", appStoreId: 1608397837 }, bikesOnly: true },
+  bikemi: { name: "BikeMi", color: "#8e7100", initial: "bM", app: { link: "https://bikemi.com/", appStoreId: 1534843228 }, bikesOnly: true },
+  velo_antwerpen: { name: "Velo Antwerpen", color: "#d31346", initial: "VA", app: { link: "https://www.velo-antwerpen.be/", appStoreId: 534476508 }, bikesOnly: true },
+  bike_itau: { name: "Bike Itaú", color: "#c84e01", initial: "BI", app: { link: "https://bikeitau.com.br/", appStoreId: 1270864475 }, bikesOnly: true },
+  tembici: { name: "Tembici", color: "#e40077", initial: "Tb", app: { link: "https://tembici.com.co/", appStoreId: 1298652619 }, bikesOnly: true },
+  ba_ecobici: { name: "BA Ecobici", color: "#203ae9", initial: "BA", app: { link: "https://www.baecobici.com.ar/", appStoreId: 1452339584 }, bikesOnly: true },
+  mibici: { name: "MiBici", color: "#178555", initial: "MB", app: { link: "https://www.mibici.net/", appStoreId: 6760352055 }, bikesOnly: true },
+  molbubi: { name: "MOL Bubi", color: "#57802a", initial: "Bu", app: { link: "https://molbubi.hu/", appStoreId: 916249357 }, bikesOnly: true },
+  velotoulouse: { name: "VélôToulouse", color: "#db334c", initial: "VT", app: { link: "https://velotoulouse.tisseo.fr/", appStoreId: 6478927758 }, bikesOnly: true },
+  sevici: { name: "Sevici", color: "#ac1542", initial: "Se", app: { link: "https://www.sevici.es/", appStoreId: 1539146596 }, bikesOnly: true },
+  valenbisi: { name: "Valenbisi", color: "#253e6d", initial: "Vb", app: { link: "https://www.valenbisi.es/", appStoreId: 1608332826 }, bikesOnly: true },
+  vlille: { name: "V’lille", color: "#da381b", initial: "VL", app: { link: "https://www.ilevia.fr/v-lille", appStoreId: 429143032 }, bikesOnly: true },
+  bixi: { name: "BIXI", color: "#e91101", initial: "BX", app: { link: "https://bixi.com/", appStoreId: 628543321 }, bikesOnly: true },
+  indego: { name: "Indego", color: "#1f7ab9", initial: "In", app: { link: "https://www.rideindego.com/", appStoreId: 1071466134 }, bikesOnly: true },
+  mobi: { name: "Mobi by Rogers", color: "#da281c", initial: "Mo", app: { link: "https://www.mobibikes.ca/", appStoreId: 1076524221 }, bikesOnly: true },
 } as const;
 
 export type ProviderKey = keyof typeof PROVIDER_DEFINITIONS;
@@ -77,14 +92,20 @@ export const SWISS_PROVIDER_KEYS: readonly ProviderKey[] = ["bolt","bird","dott"
 
 const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: string[] }> = {
   bike_share_toronto: {"prefixes":["bike_share_toronto"]},
+  velo_antwerpen: {"prefixes":["velo_antwerpen"]},
   ride_mobility: {"prefixes":["ride_mobility"]},
   hellocycling: {"prefixes":["hellocycling"]},
+  velotoulouse: {"prefixes":["velotoulouse"]},
   kickgoing: {"prefixes":["kickgoing_"]},
+  ecobici: {"prefixes":["ecobici_mx"]},
+  ba_ecobici: {"prefixes":["ba_ecobici"]},
   publibike: {"exact":["velospot"],"prefixes":["publibike"]},
   bolt_hopp: {"prefixes":["bolt_hopp"]},
   xingxing: {"prefixes":["xingxing_"]},
   nextbike: {"prefixes":["nextbike_"]},
   callabike: {"prefixes":["callabike"]},
+  bike_itau: {"prefixes":["bike_itau"]},
+  valenbisi: {"prefixes":["valenbisi"]},
   zelectra: {"prefixes":["zelectra"]},
   flamingo: {"prefixes":["flamingo"]},
   ridemovi: {"prefixes":["ridemovi"]},
@@ -93,6 +114,8 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   alpaca: {"prefixes":["alpaca_"]},
   donkey: {"prefixes":["donkey_"]},
   bicimad: {"prefixes":["bicimad"]},
+  tembici: {"prefixes":["tembici"]},
+  molbubi: {"prefixes":["molbubi"]},
   naolib: {"prefixes":["naolib"]},
   zippy: {"prefixes":["zippy_"]},
   binbin: {"prefixes":["binbin"]},
@@ -101,6 +124,11 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   velib: {"prefixes":["velib_"]},
   bicing: {"prefixes":["bicing"]},
   docomo: {"prefixes":["docomo"]},
+  bikemi: {"prefixes":["bikemi"]},
+  mibici: {"prefixes":["mibici"]},
+  sevici: {"prefixes":["sevici"]},
+  vlille: {"prefixes":["vlille"]},
+  indego: {"prefixes":["indego"]},
   beryl: {"prefixes":["beryl"]},
   hoppy: {"prefixes":["hoppy"]},
   saham: {"prefixes":["saham"]},
@@ -112,6 +140,7 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   mevo: {"prefixes":["mevo_"]},
   villo: {"prefixes":["villo"]},
   velov: {"prefixes":["velov"]},
+  mobi: {"prefixes":["mobi_"]},
   bolt: {"prefixes":["bolt"]},
   bird: {"prefixes":["bird"]},
   dott: {"prefixes":["dott"]},
@@ -127,6 +156,7 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   qick: {"prefixes":["qick"]},
   luup: {"prefixes":["luup"]},
   jet: {"prefixes":["jet_"]},
+  bixi: {"prefixes":["bixi"]},
   voi: {"prefixes":["voi"]},
   veo: {"prefixes":["veo"]},
 };
@@ -260,4 +290,72 @@ export const RENTAL_LINK_POLICIES: Record<string, RentalLinkPolicy> = {
   // stations in Tokyo alone) lists no bike, names no vehicle type and links no station: Open in opens the app's store
   // page. Its red is docomo's own.
   docomo: { schemes: [], httpsHosts: [] },
+  // Ecobici, Mexico City's docked bike share, is BKT's (its feed's operator) on Lyft's system, and has an app of its
+  // own (Lyft's, not the Lyft app): it is not the lyft provider, and Buenos Aires's Ecobici (ba_ecobici) is another
+  // share with another app. Its feed (GBFS 1.0, gbfs.mex.lyftbikes.com) lists no bike and links no station: Open in
+  // opens the app's store page. Its green, #019845 on its icon, is darkened to read under white initials (4.6 to 1).
+  ecobici: { schemes: [], httpsHosts: [] },
+  // BikeMi, Milan's docked bike share, is IGPDecaux's (its feed's operator), rented in Urban Sharing's app for it. Its
+  // feed (GBFS 2.3, gbfs.urbansharing.com/bikemi.com) lists no bike and links each station to the app by the scheme its
+  // rental_apps give, bikemi://stations/ and the station's id; without the app, nothing opens it, and the app's store
+  // page does (bikemi.com claims no app link). Its yellow, #ffcc00 on its icon, is darkened to ochre to read under
+  // white initials (4.7 to 1).
+  bikemi: { schemes: ["bikemi"], httpsHosts: [] },
+  // Velo Antwerpen, Antwerp's docked bike share, is Clear Channel Belgium's (its feed's operator); its app is published
+  // by Bauer Media Outdoor. Its feed (GBFS 2.0, gbfs.smartbike.com) lists no bike and links no station: Open in opens
+  // the app's store page. Its red is its icon's own (5.3 to 1); the icon's yellow would not read under white initials.
+  velo_antwerpen: { schemes: [], httpsHosts: [] },
+  // Bike Itaú is Tembici's docked bike share in Rio de Janeiro, São Paulo and Santiago, its orange bikes rented in one
+  // app for all its towns. Its feeds (GBFS 3.0, <town>.publicbikesystem.net, PBSC's system) list no bike and link no
+  // station: Open in opens the app's store page. Tembici's share in Bogotá is rented in its tembici. app (tembici), and
+  // Buenos Aires's in BA Ecobici's (ba_ecobici). Its orange, #fe6301 on its icon, is darkened to read under white
+  // initials (4.6 to 1).
+  bike_itau: { schemes: [], httpsHosts: [] },
+  // Tembici's docked bike share in Bogotá is rented in its own app, tembici., not Bike Itaú's, which Colombia's App
+  // Store does not offer. Its feed (GBFS 3.0, bogota.publicbikesystem.net, PBSC's system) lists no bike and links no
+  // station: Open in opens the app's store page. Its magenta, #f80082 on its icon, is darkened a little to read under
+  // white initials (4.6 to 1).
+  tembici: { schemes: [], httpsHosts: [] },
+  // BA Ecobici, Buenos Aires's docked bike share, is Tembici's and rented in its app, BA Ecobici por Tembici; Mexico
+  // City's Ecobici (ecobici) is another share, with Lyft's app. Its feed (GBFS 3.0, buenosaires.publicbikesystem.net,
+  // PBSC's system) lists no bike and links no station: Open in opens the app's store page. Its blue is its icon's own.
+  ba_ecobici: { schemes: [], httpsHosts: [] },
+  // MiBici, Guadalajara's docked bike share, runs on PBSC's system and has an app of its own, Mi Bici Pública (Lyft's,
+  // not the Lyft app). Its feed (GBFS 3.0, guadalajara.publicbikesystem.net) lists no bike and links no station: Open
+  // in opens the app's store page. Its green, #1eaa6d on its icon, is darkened to read under white initials (4.6 to 1).
+  mibici: { schemes: [], httpsHosts: [] },
+  // MOL Bubi, Budapest's bike share, is rented in BKK's app and run by Inurba (its feed's operator) on Urban Sharing's
+  // system, at stations its feed calls virtual. Its feed (GBFS 2.3, gbfs.urbansharing.com/molbubi.hu) lists only the
+  // few bikes left away from a station, and its links name no app (None://stations/ and ://vehicles/): Open in opens
+  // the app's store page. Its green, #9bcc65 on its icon, is darkened to read under white initials (4.6 to 1), well
+  // apart from Lime's.
+  molbubi: { schemes: [], httpsHosts: [] },
+  // VélôToulouse, Tisséo's docked bike share in Toulouse, is JCDecaux's (Cyclocity). Its feed (GBFS 3.0) lists no bike
+  // and links no station: Open in opens the app's store page. Its red is its icon's own (4.6 to 1).
+  velotoulouse: { schemes: [], httpsHosts: [] },
+  // Sevici, Seville's docked bike share, is JCDecaux's (Cyclocity). Its feed (GBFS 3.0) lists no bike and links no
+  // station: Open in opens the app's store page. Its crimson is its icon's own.
+  sevici: { schemes: [], httpsHosts: [] },
+  // Valenbisi, Valencia's docked bike share, is JCDecaux's (Cyclocity). Its feed (GBFS 3.0) lists no bike and links no
+  // station: Open in opens the app's store page. Its navy is its icon's own.
+  valenbisi: { schemes: [], httpsHosts: [] },
+  // V'lille, the Métropole Européenne de Lille's docked bike share, is ilévia's (Keolis Lille Métropole), not
+  // JCDecaux's, and is rented in the ilévia app, which unlocks a bike at its station. Its feed (GBFS 2.3,
+  // media.ilevia.fr/opendata) lists no bike and links no station: Open in opens the app's store page. Its red is the
+  // one ilevia.fr gives V'lille (4.6 to 1).
+  vlille: { schemes: [], httpsHosts: [] },
+  // BIXI, Montréal's docked bike share, has an app of its own (Lyft's, not the Lyft app). Its feed (GBFS 2.2,
+  // gbfs.velobixi.com) lists no bike and links no station: Open in opens the app's store page. Its red, #fe2d1e on its
+  // icon, is darkened to read under white initials (4.6 to 1).
+  bixi: { schemes: [], httpsHosts: [] },
+  // Indego, Philadelphia's docked bike share, runs on BCycle's system and has an app of its own, Bicycle Transit
+  // Systems', which rideindego.com links. Its feed (GBFS 1.1, gbfs.bcycle.com) names the BCycle app in rental_apps and
+  // links each station on www.bcycle.com/applink, which now redirects to a page on revolutionbts.com, and its
+  // association files answer with redirects too: Open in opens the Indego app's store page. Its blue, #2184c8 on its
+  // icon, is darkened a little to read under white initials (4.6 to 1).
+  indego: { schemes: [], httpsHosts: [] },
+  // Mobi by Rogers, Vancouver's docked bike share, runs on Fifteen's system (Smoove), whose app it is. Its feed (GBFS
+  // 2.2, gbfs.kappa.fifteen.eu) lists each bike, nearly all at their station, and gives bikes, stations and the app
+  // alike a placeholder link, todo://app: Open in opens the app's store page. Its red is its icon's own (4.9 to 1).
+  mobi: { schemes: [], httpsHosts: [] },
 };
