@@ -468,5 +468,75 @@
     "systemIds": { "prefixes": ["velib_"] },
     "app": { "link": "https://www.velib-metropole.fr/", "appStoreId": 577807727, "googlePlayId": "com.paris.velib" },
     "rental": { "schemes": [], "hosts": [], "note": "Vélib' Métropole, Paris's docked bike share (Smovengo for the Syndicat Autolib' et Vélib' Métropole). Its feed links no station or bike, and its site claims no app link (it answers 403 to the files that would): Open in opens the app's store page." }
+  },
+  {
+    "key": "bike_share_toronto",
+    "name": "Bike Share Toronto",
+    "color": "#00843d",
+    "initial": "BT",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["bike_share_toronto"] },
+    "app": { "link": "https://bikesharetoronto.com/", "appStoreId": 6499236069, "googlePlayId": "com.lyft.android.torontoapp" },
+    "rental": { "schemes": [], "hosts": [], "note": "Bike Share Toronto, the Toronto Parking Authority's docked bike share, runs on PBSC's system, Lyft's since 2022, and has an app of its own (Lyft's, not the Lyft app). Its feed links no station or bike: Open in opens the app's store page. Its green, #00a840 on its icon, is darkened to read under white initials (4.8 to 1)." }
+  },
+  {
+    "key": "nextbike",
+    "name": "nextbike",
+    "color": "#0040d0",
+    "initial": "Nb",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["nextbike_"] },
+    "app": { "link": "https://www.nextbike.net/", "appStoreId": 504288371, "googlePlayId": "de.nextbike" },
+    "rental": { "schemes": ["nextbike"], "hosts": ["nextbike.net", "nxtb.it"], "note": "nextbike runs some 200 bike shares in Europe, many under a city's name (METROROWER in Warsaw, WienMobil Rad, KVB Rad), each rented in the nextbike app. Its feeds (GBFS 2.3, one a system) list each bike, the docked ones with their station, and link bikes and stations on app.nextbike.net, which both its apps claim (its feeds' rental_apps), with nxtb.it for the web." }
+  },
+  {
+    "key": "callabike",
+    "name": "Call a Bike",
+    "color": "#c50014",
+    "initial": "CB",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["callabike"] },
+    "app": { "link": "https://www.callabike.de/", "appStoreId": 420360589, "googlePlayId": "de.bahn.callabike" },
+    "rental": { "schemes": ["callabike"], "hosts": ["callabike.de"], "note": "Call a Bike is Deutsche Bahn Connect's bike share. Its feed (GBFS 3.0, on MobiData BW) lists each bike, the docked ones with their station, and links each on www.callabike.de/bike?number=, its app's scheme callabike:// (rental_apps). Its red is DB's darker one, so as not to be taken for Zeus's (#f82519) where both ride." }
+  },
+  {
+    "key": "bicing",
+    "name": "Bicing",
+    "color": "#d8191b",
+    "initial": "Bc",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["bicing"] },
+    "app": { "link": "https://www.bicing.barcelona/", "appStoreId": 1439898721, "googlePlayId": "cat.bcn.smoubcn" },
+    "rental": { "schemes": [], "hosts": [], "note": "Bicing, Barcelona's docked bike share, runs on PBSC's system and is rented in SMOU, the city's mobility app (Barcelona de Serveis Municipals). Its feed (GBFS 3.0) lists no bike and links no station: Open in opens SMOU's store page. Its red, #e91b1d on its site, is darkened to read under white initials." }
+  },
+  {
+    "key": "bicimad",
+    "name": "BiciMAD",
+    "color": "#0070c8",
+    "initial": "BM",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["bicimad"] },
+    "app": { "link": "https://www.bicimad.com/", "appStoreId": 1263402487, "googlePlayId": "com.emtmadrid.bicimad.gestion2" },
+    "rental": { "schemes": [], "hosts": [], "note": "BiciMAD, EMT Madrid's docked bike share, runs on PBSC's system. Its feed (GBFS 3.0) lists no bike and links no station: Open in opens the app's store page." }
+  },
+  {
+    "key": "villo",
+    "name": "Villo!",
+    "color": "#1f2a7a",
+    "initial": "Vi",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["villo"] },
+    "app": { "link": "https://www.villo.be/", "appStoreId": 1461467617, "googlePlayId": "com.jcdecaux.vls.bruxelles" },
+    "rental": { "schemes": [], "hosts": [], "note": "Villo!, Brussels' docked bike share, is JCDecaux's (Cyclocity). Its feed (GBFS 3.0) lists no bike and links no station: Open in opens the app's store page. Its feed's rental_apps gives Luxembourg's vel'OH! for the iPhone (id1414204999): the App Store's Villo! officiel is id1461467617. Its navy, #101858 on its icon, is lightened a little so as not to read black." }
+  },
+  {
+    "key": "velov",
+    "name": "Vélo’v",
+    "color": "#e00028",
+    "initial": "Vv",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["velov"] },
+    "app": { "link": "https://velov.grandlyon.com/", "appStoreId": 1356108037, "googlePlayId": "com.jcdecaux.vls.lyon" },
+    "rental": { "schemes": [], "hosts": [], "note": "Vélo'v, the Métropole de Lyon's docked bike share, is JCDecaux's (Cyclocity). Its feed (GBFS 3.0) lists no bike and links no station: Open in opens the app's store page." }
   }
 ]

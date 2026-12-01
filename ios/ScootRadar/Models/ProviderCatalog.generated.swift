@@ -48,6 +48,13 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
     case donkey
     case swabi
     case velib
+    case bike_share_toronto
+    case nextbike
+    case callabike
+    case bicing
+    case bicimad
+    case villo
+    case velov
 
     var id: String { rawValue }
 
@@ -97,6 +104,13 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         case .donkey: "Donkey Republic"
         case .swabi: "Swabi"
         case .velib: "Vélib’"
+        case .bike_share_toronto: "Bike Share Toronto"
+        case .nextbike: "nextbike"
+        case .callabike: "Call a Bike"
+        case .bicing: "Bicing"
+        case .bicimad: "BiciMAD"
+        case .villo: "Villo!"
+        case .velov: "Vélo’v"
         }
     }
 
@@ -146,6 +160,13 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         case .donkey: "Do"
         case .swabi: "Sb"
         case .velib: "Vé"
+        case .bike_share_toronto: "BT"
+        case .nextbike: "Nb"
+        case .callabike: "CB"
+        case .bicing: "Bc"
+        case .bicimad: "BM"
+        case .villo: "Vi"
+        case .velov: "Vv"
         }
     }
 
@@ -177,6 +198,13 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         case .ridemovi: OperatorApp(link: URL(string: "https://ridemovi.app.link/ZduGyMtOD6")!, appStore: URL(string: "https://apps.apple.com/app/id1503536800")!)
         case .mevo: OperatorApp(link: URL(string: "https://rowermevo.pl/")!, appStore: URL(string: "https://apps.apple.com/app/id6452801246")!)
         case .velib: OperatorApp(link: URL(string: "https://www.velib-metropole.fr/")!, appStore: URL(string: "https://apps.apple.com/app/id577807727")!)
+        case .bike_share_toronto: OperatorApp(link: URL(string: "https://bikesharetoronto.com/")!, appStore: URL(string: "https://apps.apple.com/app/id6499236069")!)
+        case .nextbike: OperatorApp(link: URL(string: "https://www.nextbike.net/")!, appStore: URL(string: "https://apps.apple.com/app/id504288371")!)
+        case .callabike: OperatorApp(link: URL(string: "https://www.callabike.de/")!, appStore: URL(string: "https://apps.apple.com/app/id420360589")!)
+        case .bicing: OperatorApp(link: URL(string: "https://www.bicing.barcelona/")!, appStore: URL(string: "https://apps.apple.com/app/id1439898721")!)
+        case .bicimad: OperatorApp(link: URL(string: "https://www.bicimad.com/")!, appStore: URL(string: "https://apps.apple.com/app/id1263402487")!)
+        case .villo: OperatorApp(link: URL(string: "https://www.villo.be/")!, appStore: URL(string: "https://apps.apple.com/app/id1461467617")!)
+        case .velov: OperatorApp(link: URL(string: "https://velov.grandlyon.com/")!, appStore: URL(string: "https://apps.apple.com/app/id1356108037")!)
         default: nil
         }
     }
@@ -229,15 +257,25 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         case .donkey: UIColor(red: 0.760784, green: 0.254902, blue: 0.047059, alpha: 1)
         case .swabi: UIColor(red: 0.356863, green: 0.419608, blue: 0.501961, alpha: 1)
         case .velib: UIColor(red: 0.101961, green: 0.435294, blue: 0.721569, alpha: 1)
+        case .bike_share_toronto: UIColor(red: 0.000000, green: 0.517647, blue: 0.239216, alpha: 1)
+        case .nextbike: UIColor(red: 0.000000, green: 0.250980, blue: 0.815686, alpha: 1)
+        case .callabike: UIColor(red: 0.772549, green: 0.000000, blue: 0.078431, alpha: 1)
+        case .bicing: UIColor(red: 0.847059, green: 0.098039, blue: 0.105882, alpha: 1)
+        case .bicimad: UIColor(red: 0.000000, green: 0.439216, blue: 0.784314, alpha: 1)
+        case .villo: UIColor(red: 0.121569, green: 0.164706, blue: 0.478431, alpha: 1)
+        case .velov: UIColor(red: 0.878431, green: 0.000000, blue: 0.156863, alpha: 1)
         }
     }
 
     private static let systemIDMatchers: [(provider: ScooterProvider, exact: [String], prefixes: [String])] = [
+        (.bike_share_toronto, [], ["bike_share_toronto"]),
         (.ride_mobility, [], ["ride_mobility"]),
         (.kickgoing, [], ["kickgoing_"]),
         (.publibike, ["velospot"], ["publibike"]),
         (.bolt_hopp, [], ["bolt_hopp"]),
         (.xingxing, [], ["xingxing_"]),
+        (.nextbike, [], ["nextbike_"]),
+        (.callabike, [], ["callabike"]),
         (.zelectra, [], ["zelectra"]),
         (.flamingo, [], ["flamingo"]),
         (.ridemovi, [], ["ridemovi"]),
@@ -245,12 +283,14 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         (.whoosh, [], ["whoosh_"]),
         (.alpaca, [], ["alpaca_"]),
         (.donkey, [], ["donkey_"]),
+        (.bicimad, [], ["bicimad"]),
         (.naolib, [], ["naolib"]),
         (.zippy, [], ["zippy_"]),
         (.binbin, [], ["binbin"]),
         (.swing, [], ["swing_"]),
         (.swabi, [], ["swabi_"]),
         (.velib, [], ["velib_"]),
+        (.bicing, [], ["bicing"]),
         (.beryl, [], ["beryl"]),
         (.hoppy, [], ["hoppy"]),
         (.saham, [], ["saham"]),
@@ -260,6 +300,8 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         (.deer, [], ["deer_"]),
         (.dart, [], ["dart_"]),
         (.mevo, [], ["mevo_"]),
+        (.villo, [], ["villo"]),
+        (.velov, [], ["velov"]),
         (.bolt, [], ["bolt"]),
         (.bird, [], ["bird"]),
         (.dott, [], ["dott"]),
@@ -362,6 +404,35 @@ extension ScooterRentalLinkPolicy {
         // feed links no station or bike, and its site claims no app link (it answers 403 to the files that would): Open
         // in opens the app's store page.
         "velib": ProviderPolicy(schemes: [], httpsHosts: []),
+        // Bike Share Toronto, the Toronto Parking Authority's docked bike share, runs on PBSC's system, Lyft's since
+        // 2022, and has an app of its own (Lyft's, not the Lyft app). Its feed links no station or bike: Open in opens
+        // the app's store page. Its green, #00a840 on its icon, is darkened to read under white initials (4.8 to 1).
+        "bike_share_toronto": ProviderPolicy(schemes: [], httpsHosts: []),
+        // nextbike runs some 200 bike shares in Europe, many under a city's name (METROROWER in Warsaw, WienMobil Rad,
+        // KVB Rad), each rented in the nextbike app. Its feeds (GBFS 2.3, one a system) list each bike, the docked ones
+        // with their station, and link bikes and stations on app.nextbike.net, which both its apps claim (its feeds'
+        // rental_apps), with nxtb.it for the web.
+        "nextbike": ProviderPolicy(schemes: ["nextbike"], httpsHosts: ["nextbike.net","nxtb.it"]),
+        // Call a Bike is Deutsche Bahn Connect's bike share. Its feed (GBFS 3.0, on MobiData BW) lists each bike, the
+        // docked ones with their station, and links each on www.callabike.de/bike?number=, its app's scheme
+        // callabike:// (rental_apps). Its red is DB's darker one, so as not to be taken for Zeus's (#f82519) where both
+        // ride.
+        "callabike": ProviderPolicy(schemes: ["callabike"], httpsHosts: ["callabike.de"]),
+        // Bicing, Barcelona's docked bike share, runs on PBSC's system and is rented in SMOU, the city's mobility app
+        // (Barcelona de Serveis Municipals). Its feed (GBFS 3.0) lists no bike and links no station: Open in opens
+        // SMOU's store page. Its red, #e91b1d on its site, is darkened to read under white initials.
+        "bicing": ProviderPolicy(schemes: [], httpsHosts: []),
+        // BiciMAD, EMT Madrid's docked bike share, runs on PBSC's system. Its feed (GBFS 3.0) lists no bike and links
+        // no station: Open in opens the app's store page.
+        "bicimad": ProviderPolicy(schemes: [], httpsHosts: []),
+        // Villo!, Brussels' docked bike share, is JCDecaux's (Cyclocity). Its feed (GBFS 3.0) lists no bike and links
+        // no station: Open in opens the app's store page. Its feed's rental_apps gives Luxembourg's vel'OH! for the
+        // iPhone (id1414204999): the App Store's Villo! officiel is id1461467617. Its navy, #101858 on its icon, is
+        // lightened a little so as not to read black.
+        "villo": ProviderPolicy(schemes: [], httpsHosts: []),
+        // Vélo'v, the Métropole de Lyon's docked bike share, is JCDecaux's (Cyclocity). Its feed (GBFS 3.0) lists no
+        // bike and links no station: Open in opens the app's store page.
+        "velov": ProviderPolicy(schemes: [], httpsHosts: []),
     ]
 }
 

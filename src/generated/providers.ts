@@ -55,6 +55,13 @@ const PROVIDER_DEFINITIONS = {
   donkey: { name: "Donkey Republic", color: "#c2410c", initial: "Do", bikesOnly: true },
   swabi: { name: "Swabi", color: "#5b6b80", initial: "Sb", bikesOnly: true },
   velib: { name: "Vélib’", color: "#1a6fb8", initial: "Vé", app: { link: "https://www.velib-metropole.fr/", appStoreId: 577807727 }, bikesOnly: true },
+  bike_share_toronto: { name: "Bike Share Toronto", color: "#00843d", initial: "BT", app: { link: "https://bikesharetoronto.com/", appStoreId: 6499236069 }, bikesOnly: true },
+  nextbike: { name: "nextbike", color: "#0040d0", initial: "Nb", app: { link: "https://www.nextbike.net/", appStoreId: 504288371 }, bikesOnly: true },
+  callabike: { name: "Call a Bike", color: "#c50014", initial: "CB", app: { link: "https://www.callabike.de/", appStoreId: 420360589 }, bikesOnly: true },
+  bicing: { name: "Bicing", color: "#d8191b", initial: "Bc", app: { link: "https://www.bicing.barcelona/", appStoreId: 1439898721 }, bikesOnly: true },
+  bicimad: { name: "BiciMAD", color: "#0070c8", initial: "BM", app: { link: "https://www.bicimad.com/", appStoreId: 1263402487 }, bikesOnly: true },
+  villo: { name: "Villo!", color: "#1f2a7a", initial: "Vi", app: { link: "https://www.villo.be/", appStoreId: 1461467617 }, bikesOnly: true },
+  velov: { name: "Vélo’v", color: "#e00028", initial: "Vv", app: { link: "https://velov.grandlyon.com/", appStoreId: 1356108037 }, bikesOnly: true },
 } as const;
 
 export type ProviderKey = keyof typeof PROVIDER_DEFINITIONS;
@@ -67,11 +74,14 @@ export const PROVIDER_KEYS = Object.keys(PROVIDER_DEFINITIONS) as ProviderKey[];
 export const SWISS_PROVIDER_KEYS: readonly ProviderKey[] = ["bolt","bird","dott","hopp","lime","voi","publibike"];
 
 const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: string[] }> = {
+  bike_share_toronto: {"prefixes":["bike_share_toronto"]},
   ride_mobility: {"prefixes":["ride_mobility"]},
   kickgoing: {"prefixes":["kickgoing_"]},
   publibike: {"exact":["velospot"],"prefixes":["publibike"]},
   bolt_hopp: {"prefixes":["bolt_hopp"]},
   xingxing: {"prefixes":["xingxing_"]},
+  nextbike: {"prefixes":["nextbike_"]},
+  callabike: {"prefixes":["callabike"]},
   zelectra: {"prefixes":["zelectra"]},
   flamingo: {"prefixes":["flamingo"]},
   ridemovi: {"prefixes":["ridemovi"]},
@@ -79,12 +89,14 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   whoosh: {"prefixes":["whoosh_"]},
   alpaca: {"prefixes":["alpaca_"]},
   donkey: {"prefixes":["donkey_"]},
+  bicimad: {"prefixes":["bicimad"]},
   naolib: {"prefixes":["naolib"]},
   zippy: {"prefixes":["zippy_"]},
   binbin: {"prefixes":["binbin"]},
   swing: {"prefixes":["swing_"]},
   swabi: {"prefixes":["swabi_"]},
   velib: {"prefixes":["velib_"]},
+  bicing: {"prefixes":["bicing"]},
   beryl: {"prefixes":["beryl"]},
   hoppy: {"prefixes":["hoppy"]},
   saham: {"prefixes":["saham"]},
@@ -94,6 +106,8 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   deer: {"prefixes":["deer_"]},
   dart: {"prefixes":["dart_"]},
   mevo: {"prefixes":["mevo_"]},
+  villo: {"prefixes":["villo"]},
+  velov: {"prefixes":["velov"]},
   bolt: {"prefixes":["bolt"]},
   bird: {"prefixes":["bird"]},
   dott: {"prefixes":["dott"]},
@@ -203,4 +217,32 @@ export const RENTAL_LINK_POLICIES: Record<string, RentalLinkPolicy> = {
   // links no station or bike, and its site claims no app link (it answers 403 to the files that would): Open in opens
   // the app's store page.
   velib: { schemes: [], httpsHosts: [] },
+  // Bike Share Toronto, the Toronto Parking Authority's docked bike share, runs on PBSC's system, Lyft's since 2022,
+  // and has an app of its own (Lyft's, not the Lyft app). Its feed links no station or bike: Open in opens the app's
+  // store page. Its green, #00a840 on its icon, is darkened to read under white initials (4.8 to 1).
+  bike_share_toronto: { schemes: [], httpsHosts: [] },
+  // nextbike runs some 200 bike shares in Europe, many under a city's name (METROROWER in Warsaw, WienMobil Rad, KVB
+  // Rad), each rented in the nextbike app. Its feeds (GBFS 2.3, one a system) list each bike, the docked ones with
+  // their station, and link bikes and stations on app.nextbike.net, which both its apps claim (its feeds' rental_apps),
+  // with nxtb.it for the web.
+  nextbike: { schemes: ["nextbike"], httpsHosts: ["nextbike.net","nxtb.it"] },
+  // Call a Bike is Deutsche Bahn Connect's bike share. Its feed (GBFS 3.0, on MobiData BW) lists each bike, the docked
+  // ones with their station, and links each on www.callabike.de/bike?number=, its app's scheme callabike://
+  // (rental_apps). Its red is DB's darker one, so as not to be taken for Zeus's (#f82519) where both ride.
+  callabike: { schemes: ["callabike"], httpsHosts: ["callabike.de"] },
+  // Bicing, Barcelona's docked bike share, runs on PBSC's system and is rented in SMOU, the city's mobility app
+  // (Barcelona de Serveis Municipals). Its feed (GBFS 3.0) lists no bike and links no station: Open in opens SMOU's
+  // store page. Its red, #e91b1d on its site, is darkened to read under white initials.
+  bicing: { schemes: [], httpsHosts: [] },
+  // BiciMAD, EMT Madrid's docked bike share, runs on PBSC's system. Its feed (GBFS 3.0) lists no bike and links no
+  // station: Open in opens the app's store page.
+  bicimad: { schemes: [], httpsHosts: [] },
+  // Villo!, Brussels' docked bike share, is JCDecaux's (Cyclocity). Its feed (GBFS 3.0) lists no bike and links no
+  // station: Open in opens the app's store page. Its feed's rental_apps gives Luxembourg's vel'OH! for the iPhone
+  // (id1414204999): the App Store's Villo! officiel is id1461467617. Its navy, #101858 on its icon, is lightened a
+  // little so as not to read black.
+  villo: { schemes: [], httpsHosts: [] },
+  // Vélo'v, the Métropole de Lyon's docked bike share, is JCDecaux's (Cyclocity). Its feed (GBFS 3.0) lists no bike and
+  // links no station: Open in opens the app's store page.
+  velov: { schemes: [], httpsHosts: [] },
 };

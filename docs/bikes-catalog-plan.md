@@ -232,6 +232,35 @@ where a catalog has the towns: Bluebikes in Boston (Lyft's, `bos`, 4,956 in thir
 HELLO CYCLING and docomo in Japan (new providers), Bike Share Toronto (PBSC, GBFS 3.0), nextbike's systems, Call a Bike,
 Bicing, BiciMAD, Villo, Vélo'v.
 
+Checked on the evening of 1 December 2026 (about 19:20 UTC), and in data/providers.json for 1.5.5, as Vélib': each is a
+provider the live apps don't know, so its feed waits for that release.
+
+- **Bike Share Toronto** (`bike_share_toronto`): `https://toronto.publicbikesystem.net/customer/gbfs/v2/gbfs.json`
+  (GBFS 2.3; 3.0 at `…/v3.0/`), PBSC's system, its contact Lyft's. 7,146 bikes (1,184 e-bikes: EFIT, ASTRO, BOOST) at
+  1,077 stations, all installed and renting, in Toronto (43.59–43.81 N, 79.12–79.60 W); no vehicle feed, so a docked
+  share, and no regions. It links no station. 13 stations report no time (1970) while in service, 78 bikes among them.
+  Its app is its own (Lyft's, `com.lyft.android.torontoapp`, App Store 6499236069), not the Lyft app.
+- **Bicing** (`bicing`): `https://barcelona.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json`, PBSC, 4,234 bikes at
+  547 stations, a docked share; rented in SMOU, Barcelona's mobility app.
+- **BiciMAD** (`bicimad`): `https://madrid.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json`, PBSC, 4,372 bikes at 679
+  stations, a docked share.
+- **Villo!** (`villo`): `https://api.cyclocity.fr/contracts/bruxelles/gbfs/v3/gbfs.json`, JCDecaux, 3,803 bikes at 360
+  stations, a docked share. Its `rental_apps` names vel'OH!'s iPhone app (Luxembourg's) for Villo's.
+- **Vélo'v** (`velov`): `https://api.cyclocity.fr/contracts/lyon/gbfs/v3/gbfs.json`, JCDecaux, 3,029 bikes at 467
+  stations, a docked share. JCDecaux's other towns (VélÔToulouse 2,676, Sevici 2,281, Valenbisi 1,945, Dublinbikes
+  1,268, Vel'OH! 1,023) are each a brand and an app of their own.
+- **nextbike** (`nextbike`): one feed a system, `https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_<xx>/gbfs.json`
+  (GBFS 2.3), 209 systems, 61,000 bikes at 16,200 stations (METROROWER in Warsaw 6,351, MyRadl, WienMobil Rad, Berlin
+  2,882). Not a docked share: its `free_bike_status` lists each bike, a docked one with its station (6,351 of 6,359 in
+  Warsaw, 2,889 of 5,833 in Berlin), as the bike apps' own stations are, and links bikes and stations on
+  app.nextbike.net (both apps claim it) and nxtb.it. All are rented in the nextbike app, whatever the city calls them.
+- **Call a Bike** (`callabike`): `https://api.mobidata-bw.de/sharing/gbfs/v3/callabike/gbfs` (GBFS 3.0; DB's own API
+  asks for a key), 5,794 bikes, 5,528 of them at its 1,661 stations, each linked on www.callabike.de/bike?number=.
+  Not a docked share either. StadtRAD Hamburg and Lüneburg, DB's too, are behind DB's key.
+
+Their colours are their own, darkened or lightened where white initials would not read (4.8 to 12.6 to 1), and Call a
+Bike's is DB's darker red, so as not to be taken for Zeus's.
+
 ## Decisions for the user
 
 1. **Bike towns with Scooters chosen:** found by search, with a dock that offers bikes. Answered: the user approved
