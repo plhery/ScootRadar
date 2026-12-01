@@ -292,26 +292,35 @@ Coolify deploy from two branches that only CI moves, not from `main`:
 - `production`: the website and its Worker, through Workers Builds;
 - `production-cache`: the scooter cache, through Coolify.
 
-When the "Web and backend", the two "End-to-end" (one per browser) and the
-"iOS" jobs have passed on a commit pushed to `main`, CI's Deploy job
+When the "Web and backend" and the two "End-to-end" (one per browser) jobs have
+passed on a commit pushed to `main`, CI's Deploy job
 (`scripts/deploy-after-ci.mjs`) fast-forwards `production` to it. It moves
 `production-cache` too when a file the cache is built from, as listed in
 [`server/deploy-watch-paths.txt`](server/deploy-watch-paths.txt), changed
 between the commit `production-cache` is at and this one. A failed or cancelled
 job moves nothing, and the next commit that passes carries the change. A push
-goes live about 15 minutes later: CI takes as long as the iOS job, 10 to 13
-minutes, or about 7 when that skips its tests (below), then Workers Builds and
-Coolify about a minute and a half each. CI runs on one commit of `main` at a
-time, to the end. Of the commits pushed meanwhile only the newest waits for it,
-and it carries the others: GitHub cancels a waiting run when a later push queues
-another. So a commit pushed during a run goes live with the next one, up to a
-run later, and a branch never moves back to an earlier commit.
+goes live about 13 minutes later: CI takes as long as the slower end-to-end job,
+6 to 10 minutes, or about 4 when they skip their tests (below), then Workers
+Builds and Coolify about a minute and a half each. CI runs on one commit of
+`main` at a time, to the end. Of the commits pushed meanwhile only the newest
+waits for it, and it carries the others: GitHub cancels a waiting run when a
+later push queues another. So a commit pushed during a run goes live with the
+next one, up to a run later, and a branch never moves back to an earlier commit.
 
-The iOS job skips its tests when no file under `ios/` changed since the commit
-`production` is at, which CI last passed on, and the end-to-end jobs skip theirs
-when only `ios/`, `docs/` or the Markdown files at the top of the repository
-changed (`scripts/ci-changed.sh`). A skipped job passes, with a notice that says
-so. The web job's checks, lint and unit tests run on every commit.
+The end-to-end jobs skip their tests when only `ios/`, `android/`, `docs/` or
+the Markdown files at the top of the repository changed since the commit
+`production` is at, which CI last passed on (`scripts/ci-changed.sh`). A skipped
+job passes, with a notice that says so. The web job's checks, lint and unit
+tests run on every commit.
+
+The apps are built and tested apart, each by its own workflow on the pushes that
+change it: the iPhone app by "iOS" (`.github/workflows/ios.yml`, on `ios/`) and
+the Android app by "Android" (`android.yml`). Neither holds back or blocks a
+deploy, and a release of an app waits for its own workflow to pass. Until
+1 December 2026 the iOS job was part of CI and Deploy waited on it: from
+30 November GitHub's macOS arm64 runners ran short, and iOS jobs cancelled after
+waiting 15 minutes for one kept four commits off production, each run holding
+CI's next one behind it.
 
 The job leaves `production-cache` where it is when every commit since says
 `[skip cd]` (or `[skip ci]`): the change goes with the next commit that passes

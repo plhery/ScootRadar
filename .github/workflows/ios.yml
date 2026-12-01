@@ -1,0 +1,110 @@
+name: iOS
+
+# The iPhone app (ios/), built and tested apart from ci.yml, as android.yml builds Android's: CI's
+# Deploy job waits on none of this, so an iOS run can neither hold back nor block a deploy of the
+# website or the scooter cache. Until 1 Dec 2026 this job was part of CI, and Deploy waited on it:
+# from 30 Nov GitHub's macOS arm64 runners ran short, and iOS jobs that waited 15 minutes for one
+# and were cancelled kept 952ad65a, 87c18f35, 1f9d9b54 and 23b96e39 off production, each run
+# holding CI's next one behind it.
+#
+# It runs when a file of the app changes: the app is built and tested from ios/ alone (no file of
+# the Xcode project lies outside it, and the catalogs generated from data/ are committed there).
+# 77 of the 109 commits of 24 Oct 2026 left ios/ alone. A run GitHub cancels for want of a runner
+# is re-run (gh run rerun <id> --failed), or the next push to ios/ tests it with its own.
+on:
+  pull_request:
+    paths:
+      - 'ios/**'
+      - '.github/workflows/ios.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'ios/**'
+      - '.github/workflows/ios.yml'
+
+# As CI's: a newer push to a pull request cancels its run; on main a run that has started ends, and
+# of the pushes made meanwhile only the newest waits.
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions:
+  contents: read
+
+jobs:
+  ios:
+    name: iOS
+    runs-on: macos-26
+    # 10.5 to 13 minutes as a rule since the tests run without clones (24 Oct 2026). On clones they
+    # took up to 23 on a slow runner, and three runs ran out of 20 on 22 Oct 2026. From 30 Oct the
+    # city zones built into the catalog made it 17 to 25: ProviderCatalog.generated.swift, 7 MB on
+    # 1 Nov, took 10.5 of them to compile, against 4.5 at 3.2 MB. So 40, for the cities still to come;
+    # one of thousands of shapes is downloaded instead (docs/city-zone-downloads.md). On 2 Nov the
+    # zones' rings left the Swift for CityZones.generated.json, a file in the app: the catalog is 1.2 MB
+    # and the job took 11.8 minutes on 3444812c, so 30 again, which a slow runner's 23 stays under.
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Runner images don't always carry the simulator the tests used to name, and on 18 Oct 2026
+      # (6ffba80) one carried none, so take an iPhone on the newest iOS runtime, preferring the
+      # iPhone 17 Pro, create one if the runtime has none, and skip the tests with a warning if
+      # the runner has no iOS runtime at all.
+      - name: Pick a simulator
+        id: simulator
+        run: |
+          set -uo pipefail
+          runtimes=$(xcrun simctl list runtimes available --json || echo '{}')
+          devices=$(xcrun simctl list devices available --json || echo '{}')
+          # shellcheck disable=SC2016
+          newest_first='[($runtimes.runtimes // [])[] | select(.platform == "iOS")] | sort_by(.version | split(".") | map(tonumber)) | reverse'
+          udid=$(jq -rn --argjson runtimes "$runtimes" --argjson devices "$devices" "$newest_first"'
+            | map(. as $runtime | ($devices.devices[$runtime.identifier] // [])
+                | map(select(.name | contains("iPhone"))) | sort_by(.name != "iPhone 17 Pro"))
+            | flatten | first | .udid // empty')
+          if [ -z "$udid" ]; then
+            read -r runtime devicetype < <(jq -rn --argjson runtimes "$runtimes" "$newest_first"'
+              | first // empty
+              | [.identifier, ((.supportedDeviceTypes // []) | map(select(.productFamily == "iPhone")) | first | .identifier // empty)]
+              | select(length == 2) | join(" ")') || true
+            if [ -n "${devicetype:-}" ]; then
+              udid=$(xcrun simctl create "CI iPhone" "$devicetype" "$runtime") || udid=""
+            fi
+          fi
+          if [ -z "$udid" ]; then
+            echo "::warning title=iOS tests skipped::This runner has no iOS simulator and none could be created."
+            echo "iOS tests skipped: the runner had no iOS simulator." >> "$GITHUB_STEP_SUMMARY"
+          else
+            xcrun simctl list devices | grep "$udid" || true
+          fi
+          echo "udid=$udid" >> "$GITHUB_OUTPUT"
+
+      # The scheme runs the tests in parallel on clones of the simulator. On 24 Oct 2026 the first
+      # clone ran nearly all of them while the others booted on the runner's three cores, and one
+      # that could not launch the app kept the run waiting: testing took 13 to 16 minutes for 4 to
+      # 8 minutes of tests. So they run on the simulator itself.
+      - name: Run iOS tests
+        if: steps.simulator.outputs.udid != ''
+        run: >-
+          xcodebuild test
+          -project ios/ScootRadar.xcodeproj
+          -scheme ScootRadar
+          -destination 'platform=iOS Simulator,id=${{ steps.simulator.outputs.udid }}'
+          -derivedDataPath "$RUNNER_TEMP/ScootRadarDerivedData"
+          -resultBundlePath "$RUNNER_TEMP/ScootRadar.xcresult"
+          -parallel-testing-enabled NO
+          CODE_SIGNING_ALLOWED=NO
+
+      # The result bundle has the failures' messages, those of expected failures as well.
+      - name: Show the tests' failures
+        if: always() && steps.simulator.outputs.udid != ''
+        run: |
+          set -uo pipefail
+          bundle="$RUNNER_TEMP/ScootRadar.xcresult"
+          [ -d "$bundle" ] || exit 0
+          xcrun xcresulttool get test-results tests --path "$bundle" --compact \
+            | jq -r '.. | objects | select(.nodeType? == "Test Case" and (.result == "Failed" or .result == "Expected Failure"))
+                | "\(.result): \(.nodeIdentifier // .name)",
+                  ([.. | objects | select(.nodeType? == "Failure Message" or .nodeType? == "Expected Failure") | "  \(.name)"] | unique | .[])' \
+            || true
