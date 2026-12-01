@@ -154,8 +154,8 @@ export interface RegionalScooterSystem extends ScooterServiceArea {
    */
   feedBaseUrl?: string;
   /**
-   * The feed lists bikes alone, as Lyft's Bay Wheels in San Francisco, or Lime's rider map in a region of
-   * its e-bikes alone, Dresden's, in towns the catalog has for their scooters (bikesOnlyProblem in
+   * The feed lists bikes alone, as Lyft's Bay Wheels in San Francisco, or Lime's or Voi's rider map in a region of
+   * their e-bikes alone, Dresden's, in towns the catalog has for their scooters (bikesOnlyProblem in
    * scripts/country-catalog.mjs): the Node cache keeps its bikes and
    * no scooter, which the map shows only to a rider asking for bikes (docs/bikes-beta.md). It is in
    * none of the scooter lists: the towns, their coverage, providers and health, the apps' catalogs,
@@ -188,7 +188,7 @@ export function isRegionalSource(source: string): source is RegionalSource {
   return Object.values(COUNTRY_SOURCES).some(value => value === source);
 }
 
-// Lime's e-bikes in Dresden are an app map's too, of bikes alone (bikesOnly).
+// Lime's and Voi's e-bikes in Dresden are app maps' too, of bikes alone (bikesOnly).
 const APP_MAP_FEEDS = new Set(CATALOG_ENTRIES.filter(isAppMapSystem).map(system => `${regionalSource(system)}:${system.id}`));
 /** Whether the feed is an operator's app map, read in views as its app does (DATA_SOURCES.md). */
 export const isAppMapFeed = (feed: { id: string }) => APP_MAP_FEEDS.has(feed.id) ||

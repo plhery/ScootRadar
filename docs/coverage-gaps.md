@@ -629,13 +629,17 @@ banned shared scooters, and feeds that were empty when checked.
       ([authentication and coverage](ridemovi-app-map.md)), and since 22
       November 2026 RideMovi's other German towns from it too: Aachen,
       Bochum, Bonn, Dortmund, Essen, Köln, München and Wuppertal.
-    - Voi has no public Dresden feed either. Its rider map would carry
-      Dresden's scooters from zone 384 of the app's zone list (read on 30
-      October 2026, behind the session the cache keeps), but the zone held no
-      e-scooter when the map read it that night, while Voi's other 35 German
-      feeds held 219 to 14,371, so the map leaves it out until Voi's scooters
-      are out. Voi announced scooters and e-bikes from 1 April 2026; the city
-      still dates its scooters "from autumn 2026".
+    - Voi has no public Dresden feed either. Its rider map carries Dresden
+      as zone 384 of the app's zone list (read on 30 October 2026, behind the
+      session the cache keeps). The zone held no e-scooter when the map read
+      it that night, while Voi's other 35 German feeds held 219 to 14,371, and
+      left the map. Voi announced scooters and e-bikes from 1 April 2026; the
+      city still dates its scooters "from autumn 2026", and lists up to 833
+      Voi e-scooters and up to 1,000 e-bikes. Since 1 December 2026, after a
+      rider there missed Lime and Voi, the zone is read again for its
+      e-bikes alone (`bikesOnly`), beside Lime's e-bikes (30 November): a
+      scooter there is left out and logged
+      ([voi-app-map.md](voi-app-map.md#dresden-a-zone-of-e-bikes-alone)).
   - Cottbus shows Dott only. Go Mobility, from Neupetershain, has rented
     e-scooters and e-bikes there since 18 June 2024 (40 scooters and 30
     e-bikes at the start), but publishes no feed: it isn't in MobilityData's

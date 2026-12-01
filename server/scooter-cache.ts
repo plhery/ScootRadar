@@ -69,7 +69,11 @@ function workerSilences(now: number): Record<string, number> | undefined {
   return since !== undefined && reportedWorkerSilence(RYDE_WORKER) === since ? { [RYDE_WORKER]: since } : undefined;
 }
 const withAppCollectors = (feeds: CollectableScooterFeed[]) => [
-  withDottAppCollectors, withVoiAppCollectors, withAtomAppCollectors, withLuupAppCollectors,
+  withDottAppCollectors,
+  // Voi's zones of e-bikes alone too, as Dresden's (bikesOnly), read as its scooter towns' are.
+  (current: CollectableScooterFeed[], systems: typeof REGIONAL_SCOOTER_SYSTEMS) =>
+    withVoiAppCollectors(current, [...systems, ...REGIONAL_BIKE_SYSTEMS]),
+  withAtomAppCollectors, withLuupAppCollectors,
   withJetAppCollectors, withJetRiderAppCollectors, withWhooshAppCollectors,
   // Lime's regions of e-bikes alone too, as Dresden's (bikesOnly): their groups are read as its scooter towns' are.
   (current: CollectableScooterFeed[], systems: typeof REGIONAL_SCOOTER_SYSTEMS) =>
@@ -88,8 +92,8 @@ const withAppCollectors = (feeds: CollectableScooterFeed[]) => [
   withSkyssAppCollectors, withBoltAppCollectors, withSwissAppMaps,
   (current: CollectableScooterFeed[]) => withRydeAppCollectors(current,rydeBridge,rydeConfig?.areas,undefined,REGIONAL_SCOOTER_SYSTEMS,rydeConfig?.productionPilot,
     area => rydeViews?.looked(area) ?? false),
-  // Every app map whose collector set no interval of its own, once a day while nobody looks.
-  (current: CollectableScooterFeed[], systems: typeof REGIONAL_SCOOTER_SYSTEMS) => withDailySweeps(current, systems),
+  // Every app map whose collector set no interval of its own, once a day while nobody looks, of bikes alone too (Voi's in Dresden).
+  (current: CollectableScooterFeed[], systems: typeof REGIONAL_SCOOTER_SYSTEMS) => withDailySweeps(current, [...systems, ...REGIONAL_BIKE_SYSTEMS]),
   (current: CollectableScooterFeed[]) => withLimeStandby(current, id => records.get(id)),
 ].reduce((current, wrap) => wrap(current, REGIONAL_SCOOTER_SYSTEMS), feeds);
 

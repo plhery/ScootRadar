@@ -455,14 +455,22 @@ describe('the countries of data/countries.json', () => {
     expect(bikesOnlyProblem([{ ...system, bounds: { ...town, north: 38.4 } }, { ...system, id: 'b', bounds: { ...town, south: 37 } }], cities))
       .toBe('us:ca:San Francisco\'s bikes reach 156 km across with the town');
     expect(bikesOnlyProblem([{ ...system, limeAppMap: true }], cities))
-      .toBe('lyft_us_san_francisco: a feed of bikes alone is a public feed or Lime\'s rider map, and has no limeAppMap');
+      .toBe('lyft_us_san_francisco: a feed of bikes alone is a public feed or Lime\'s or Voi\'s rider map, and has no limeAppMap');
     // Lime's rider map, in a region of its e-bikes alone, as Dresden's: a refresh group of its grid, and no other app's key.
     const limeGroup = { ...system, id: 'lime_us_app_san_francisco_000', provider: 'lime', discoveryUrl: 'https://web-production.lime.bike/api/rider/v2/map/bike_pins',
       limeAppMap: true, limeAppRegion: 'REGION', limeMapTiles: [town] };
     expect(bikesOnlyProblem([limeGroup], cities)).toBeNull();
     expect(bikesOnlyProblem([{ ...limeGroup, voiAppZone: '1' }], cities))
-      .toBe('lime_us_app_san_francisco_000: a feed of bikes alone is a public feed or Lime\'s rider map, and has no voiAppZone');
+      .toBe('lime_us_app_san_francisco_000: a feed of bikes alone is a public feed or Lime\'s or Voi\'s rider map, and has no voiAppZone');
     expect(bikesOnlyProblem([{ ...limeGroup, bounds: { ...town, north: 37.9 } }], cities)).toBeNull();
+    // Voi's rider map, a zone read for its e-bikes alone, as Dresden's: its zone, and no other app's key.
+    const voiZone = { ...system, id: 'voi_us_app_384', provider: 'voi', discoveryUrl: 'https://api.voiapp.io/v2/rides/vehicles?zone_id=384&include_suggestion=false',
+      voiAppZone: '384' };
+    expect(bikesOnlyProblem([voiZone], cities)).toBeNull();
+    expect(bikesOnlyProblem([{ ...voiZone, limeAppRegion: 'REGION' }], cities))
+      .toBe('voi_us_app_384: a feed of bikes alone is a public feed or Lime\'s or Voi\'s rider map, and has no limeAppRegion');
+    expect(bikesOnlyProblem([{ ...voiZone, provider: 'dott' }], cities))
+      .toBe('voi_us_app_384: a feed of bikes alone is a public feed or Lime\'s or Voi\'s rider map, and has no voiAppZone');
     expect(bikesOnlyProblem([{ ...system, country: 'CH' }], cities))
       .toBe('lyft_us_san_francisco: Switzerland\'s bikes come from its open data');
     expect(bikesOnlyProblem([{ ...system, bikesOnly: undefined, city: 'Oakland' }], cities)).toBeNull();

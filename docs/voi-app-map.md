@@ -83,6 +83,24 @@ in any 60 seconds, with the scheduler's two concurrent slots per host; requests
 have a 20-second deadline and bounded response bodies. App endpoints are
 excluded from GBFS discovery, parking and zone retrieval.
 
+## Dresden, a zone of e-bikes alone
+
+Dresden's zone, 384 of the app's zone list (read on 30 October 2026), held no
+e-scooter the night it was added, when the parser kept scooters alone, and
+left the map (a88aef25). Since 1 December 2026 it is read again, as
+`voi_de_app_384`, after a rider there missed Voi, for its e-bikes alone
+(`bikesOnly`, [bikes-beta.md](bikes-beta.md)): in a town of Bolt's and
+RideMovi's scooters and Lime's e-bikes, it counts in no scooter list, total or
+alert, nor in `scootradar_feed_vehicles`, and is read as Voi's scooter towns
+are, once a day in Dresden's daytime while nobody looks and every minute while
+someone views it with Bikes or Both. A scooter on its map is left out, and the
+cache logs `voi_bikes_only_zone`, with the zone's bikes, the scooters it left
+out and the categories its map named, at the zone's first read after each
+start and whenever it leaves a scooter out: Voi's scooters there, once they
+are out, belong in a feed of scooters, as its other German towns' are (drop
+`bikesOnly`). The city lists Voi with up to 833 e-scooters and up to 1,000
+e-bikes ([Dresden's sharing page](https://www.dresden.de/de/stadtraum/verkehr/sharing.php)).
+
 ## Validation and official access
 
 The session, parser and collection tests exercise concurrent renewal,

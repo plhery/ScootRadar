@@ -213,10 +213,41 @@ export function parseVoiVehicles(payload: unknown, zoneId: string): VoiScooter[]
   return [...vehicles.values()];
 }
 
+/** How many of a zone's map entries each category names, as Voi spells it, for a log line: an unknown spelling is "other". */
+function voiCategories(payload: unknown): Record<string, number> {
+  const counts: Record<string, number> = {};
+  const groups = object(object(payload)?.data)?.vehicle_groups;
+  for (const group of Array.isArray(groups) ? groups : []) {
+    const entries = object(group)?.vehicles;
+    for (const entry of Array.isArray(entries) ? entries : []) {
+      const category = object(entry)?.category;
+      const key = typeof category === 'string' && /^[A-Za-z0-9_-]{1,32}$/.test(category) ? category : 'other';
+      counts[key] = (counts[key] ?? 0) + 1;
+    }
+  }
+  return counts;
+}
+
 const client = new VoiClient();
-export async function collectVoiRegion(system: RegionalScooterSystem, api: Pick<VoiClient, 'vehicles'> = client): Promise<SourceVehicles> {
+// The zones of e-bikes alone (bikesOnly) whose first collection since the cache started has been logged.
+const loggedBikeZones = new Set<string>();
+/**
+ * A zone's scooters and e-bikes, in its bounds. A zone read for its e-bikes alone (bikesOnly, Dresden's) keeps its
+ * bikes, a scooter there not its to show, and says in the log what its map held, at its first collection since the
+ * cache started and whenever it leaves a scooter out: Voi's scooters there, once they are out, belong on the map as
+ * its other towns' do (docs/voi-app-map.md).
+ */
+export async function collectVoiRegion(system: RegionalScooterSystem, api: Pick<VoiClient, 'vehicles'> = client,
+  log: (line: string) => void = console.log): Promise<SourceVehicles> {
   if (!system.voiAppZone || system.provider !== 'voi') throw new Error('Not a Voi app map region');
-  const vehicles = parseVoiVehicles(await api.vehicles(system.voiAppZone), system.voiAppZone);
+  const payload = await api.vehicles(system.voiAppZone);
+  const listed = parseVoiVehicles(payload, system.voiAppZone);
+  const vehicles = system.bikesOnly ? listed.filter(vehicle => vehicle.vehicle_type) : listed;
+  if (system.bikesOnly && (vehicles.length < listed.length || !loggedBikeZones.has(system.id))) {
+    loggedBikeZones.add(system.id);
+    log(JSON.stringify({ event: 'voi_bikes_only_zone', system: system.id, bikes: vehicles.length,
+      scooters: listed.length - vehicles.length, categories: voiCategories(payload) }));
+  }
   return { observedAt: Date.now(), stale: false,
     vehicles: vehicles.filter(vehicle => boundsContainPoint(system.bounds, vehicle.lat, vehicle.lng)).map(vehicle => ({
       provider: 'voi', vehicle_id: `${system.id}:${vehicle.id}`, lat: vehicle.lat, lng: vehicle.lng,

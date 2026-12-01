@@ -300,12 +300,13 @@ it('counts the bikes beside the scooters apart, out of the scooters the feed-emp
 it('counts a feed of bikes alone for its bikes, and gives the feed-empty alert no scooters to find missing', () => {
   const bike: FeedSnapshot['vehicles'][number] = { provider: 'lyft', lat: 37.77, lng: -122.42, battery: 80, range_m: null,
     vehicle_id: null, deep_link: null, distance_m: null, vehicle_type: 'ebike' };
-  // Lime's rider map in Dresden, a region of its e-bikes alone, is one too, group by group.
+  // Lime's rider map in Dresden, a region of its e-bikes alone, is one too, group by group, and Voi's zone there.
   const text = createSnapshotMetrics('abc123').render(snapshot([feed({ id: 'us:lyft_us_san_francisco', source: 'us', provider: 'lyft',
     vehicles: [bike, bike] }), feed({ id: 'germany:lime_de_app_dresden_000', source: 'germany', provider: 'lime',
-    vehicles: [{ ...bike, provider: 'lime' }, { ...bike, provider: 'lime' }] })]), now);
+    vehicles: [{ ...bike, provider: 'lime' }, { ...bike, provider: 'lime' }] }), feed({ id: 'germany:voi_de_app_384', source: 'germany',
+    provider: 'voi', vehicles: [{ ...bike, provider: 'voi' }, { ...bike, provider: 'voi' }] })]), now);
   for (const labels of ['feed="us:lyft_us_san_francisco",source="us",provider="lyft"',
-    'feed="germany:lime_de_app_dresden_000",source="germany",provider="lime"']) {
+    'feed="germany:lime_de_app_dresden_000",source="germany",provider="lime"', 'feed="germany:voi_de_app_384",source="germany",provider="voi"']) {
     expect(sample(text, `scootradar_feed_bikes{${labels}}`)).toBe('2');
     expect(sample(text, `scootradar_feed_state{${labels},state="ok"}`)).toBe('1');
     expect(sample(text, `scootradar_feed_vehicles{${labels}}`)).toBeUndefined();

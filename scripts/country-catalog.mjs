@@ -514,8 +514,9 @@ export function swissCatalogProblem(systems, swissAreas) {
 
 /**
  * Why a system of bikes alone (bikesOnly in src/lib/regionalScooterSystems.ts) is not where it may be,
- * or null. It reads a public feed, or Lime's rider map (a market of data/lime-app-regions.json whose zones
- * are its e-bikes', as Dresden's), outside Switzerland, whose open data gives its towns' bikes. Each of its
+ * or null. It reads a public feed, Lime's rider map (a market of data/lime-app-regions.json whose zones
+ * are its e-bikes', as Dresden's) or Voi's (a zone of its map, `voiAppZone`, read for its e-bikes alone, as
+ * Dresden's), outside Switzerland, whose open data gives its towns' bikes. Each of its
  * service areas is either a town the catalogs have for their scooters, `cities`, by its id, where its bikes
  * count, or a town of bikes alone, as Paris, which no scooter system names: a bike town (REGIONAL_BIKE_CITIES),
  * no wider than a town may be, whose middle is in no scooter town of its country, or it would most likely be
@@ -529,14 +530,17 @@ export function bikesOnlyProblem(systems, cities) {
   const towns = new Map(cities.map(city => [city.id, city]));
   // The keys of a Lime market's refresh group (limeGridGroups in src/lib/limeGrid.ts), its grid before it is split.
   const limeKeys = new Set(['limeAppMap', 'limeAppRegion', 'limeMapGrid', 'limeMapTiles']);
+  // Voi's rider map reads a zone by its id (server/voiApp.ts).
+  const voiKeys = new Set(['voiAppZone']);
   const bikeTowns = new Map(), bikeExtents = new Map();
   for (const system of systems) {
     if (system.bikesOnly === undefined) continue;
     if (system.bikesOnly !== true) return `${system.id}: bikesOnly is true or left out`;
     if (system.country === 'CH') return `${system.id}: Switzerland's bikes come from its open data`;
-    const lime = system.provider === 'lime' && system.limeAppMap === true;
-    const appKey = Object.keys(system).find(key => /App|MapGrid|MapTiles/.test(key) && !(lime && limeKeys.has(key)));
-    if (appKey) return `${system.id}: a feed of bikes alone is a public feed or Lime's rider map, and has no ${appKey}`;
+    const riderMapKeys = system.provider === 'lime' && system.limeAppMap === true ? limeKeys
+      : system.provider === 'voi' && typeof system.voiAppZone === 'string' ? voiKeys : new Set();
+    const appKey = Object.keys(system).find(key => /App|MapGrid|MapTiles/.test(key) && !riderMapKeys.has(key));
+    if (appKey) return `${system.id}: a feed of bikes alone is a public feed or Lime's or Voi's rider map, and has no ${appKey}`;
     for (const area of system.areas ?? [system]) {
       const id = cityId(system.country, areaRegion(system, area), area.city);
       const town = towns.get(id);

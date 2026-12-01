@@ -2,8 +2,10 @@ import { mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promise
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
-import { collectVoiRegion, parseVoiVehicles, VoiClient } from './voiApp';
+import { REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_SYSTEMS, regionalSource, type RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
+import { independentCollectableFeeds } from '../src/lib/scooterFeeds';
+import { APP_MAP_IDLE_INTERVAL_MS, withDailySweeps } from './appMapCadence';
+import { collectVoiRegion, parseVoiVehicles, VoiClient, withVoiAppCollectors } from './voiApp';
 
 const directories: string[] = [];
 afterEach(async () => { await Promise.all(directories.splice(0).map(path => rm(path, { recursive: true, force: true }))); });
@@ -187,5 +189,51 @@ describe('Voi map data', () => {
       distance_m: null, vehicle_type: 'ebike' }]);
     expect(result.vehicles[0]).not.toHaveProperty('vehicle_type');
     expect(result.vehicles[1]).not.toHaveProperty('pricing');
+  });
+
+  it('keeps a zone of e-bikes alone to its bikes, and logs what its map held at its first read and whenever it leaves a scooter out', async () => {
+    const system: RegionalScooterSystem = { id: 'voi_de_app_test_bikes', country: 'DE', provider: 'voi', city: 'Dresden',
+      center: [59.33, 18.07], bounds: { south: 59.2, north: 59.5, west: 17.8, east: 18.4 },
+      discoveryUrl: 'https://api.voiapp.io/v2/rides/vehicles', voiAppZone: '1', bikesOnly: true };
+    const log = vi.fn<(line: string) => void>();
+    const bikes = map(scooter('bike-a', { category: 'ebike', battery: 40 }), scooter('cargo', { category: 'cargo_bike' }));
+    const first = await collectVoiRegion(system, { vehicles: async () => bikes }, log);
+    expect(first.vehicles).toEqual([{ provider: 'voi', vehicle_id: 'voi_de_app_test_bikes:bike-a', lat: 59.33, lng: 18.07, battery: 40,
+      range_m: null, deep_link: null, distance_m: null, vehicle_type: 'ebike' }]);
+    expect(log.mock.calls.map(([line]) => JSON.parse(line))).toEqual([{ event: 'voi_bikes_only_zone', system: 'voi_de_app_test_bikes',
+      bikes: 1, scooters: 0, categories: { ebike: 1, cargo_bike: 1 } }]);
+    // Its bikes alone again: nothing more to say.
+    await collectVoiRegion(system, { vehicles: async () => bikes }, log);
+    expect(log).toHaveBeenCalledTimes(1);
+    // Voi's scooters out there: left out of the feed, which counts in no scooter list, and said in the log.
+    const mixed = map(scooter(), scooter('bike-a', { category: 'ebike', battery: 40 }));
+    expect((await collectVoiRegion(system, { vehicles: async () => mixed }, log)).vehicles.map(vehicle => vehicle.vehicle_id))
+      .toEqual(['voi_de_app_test_bikes:bike-a']);
+    expect(JSON.parse(log.mock.calls[1][0])).toEqual({ event: 'voi_bikes_only_zone', system: 'voi_de_app_test_bikes',
+      bikes: 1, scooters: 1, categories: { scooter: 1, ebike: 1 } });
+    // A zone of scooters keeps them, and logs nothing.
+    const scooters = await collectVoiRegion({ ...system, id: 'voi_de_app_test_scooters', bikesOnly: undefined }, { vehicles: async () => mixed }, log);
+    expect(scooters.vehicles).toHaveLength(2);
+    expect(log).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('Voi\'s zone in Dresden, of e-bikes alone', () => {
+  it('is read as its scooter towns\' zones are, by its rider map once a day while nobody looks, given the bike systems', () => {
+    const dresden = REGIONAL_BIKE_SYSTEMS.find(system => system.id === 'voi_de_app_384');
+    expect(dresden).toMatchObject({ provider: 'voi', city: 'Dresden', voiAppZone: '384', bikesOnly: true, timeZone: 'Europe/Berlin' });
+    expect(REGIONAL_SCOOTER_SYSTEMS.some(system => system.id === 'voi_de_app_384')).toBe(false);
+    const id = `${regionalSource(dresden!)}:voi_de_app_384`;
+    const definitions = independentCollectableFeeds().filter(feed => feed.id === id);
+    expect(definitions).toHaveLength(1);
+    expect(definitions[0]).toMatchObject({ host: 'api.voiapp.io', provider: 'voi' });
+    // As the cache wraps it (scooter-cache.ts): with the scooter systems alone, it would be read as a public feed, every 20 minutes.
+    const [bare] = withDailySweeps(withVoiAppCollectors(definitions, REGIONAL_SCOOTER_SYSTEMS), REGIONAL_SCOOTER_SYSTEMS);
+    expect(bare.collect).toBe(definitions[0].collect);
+    expect(bare.idleIntervalMs).toBeUndefined();
+    const systems = [...REGIONAL_SCOOTER_SYSTEMS, ...REGIONAL_BIKE_SYSTEMS];
+    const [feed] = withDailySweeps(withVoiAppCollectors(definitions, systems), systems);
+    expect(feed.collect).not.toBe(definitions[0].collect);
+    expect(feed.idleIntervalMs).toBe(APP_MAP_IDLE_INTERVAL_MS);
   });
 });
