@@ -1811,18 +1811,14 @@ Bonaire had feeds to add. Survey files are in
   scooter; and Lincoln, in
   `selwyn`, with about 9 scooters none rode. Poll each on a weekday morning
   and a weekend afternoon, New Zealand time.
-- **1 December 2026:** Spin in Roanoke, Virginia (`spin_us_roanoke`, its
-  public feed) and Auburn, Alabama (`spin_us_app_auburn`, Bird's rider map).
-  Roanoke's feed held 74 to 85 scooters until early November 2026, about 25
-  on 6 November and none from that afternoon; Auburn held 110 to 122 until
-  the sweep of Saturday 7 November, a college football day, and none on 7 or
-  8 November. Neither city publishes a season, and on 9 November no notice
-  was found from Spin, the cities or their papers, so neither has a seasonal
-  window: their "feed empty" alerts are silenced until 1 December and the
-  feeds stay polled. Knoxville, emptied the same Saturday, came back with
-  Bird the next day, and Baton Rouge's Spin (166 to 45) on 9 November. If
-  either is still empty on 1 December, look again for a notice, and pause it
-  until spring if Spin has stored its scooters.
+- **15 December 2026:** Spin Auburn, Alabama (`spin_us_app_auburn`, Bird's
+  rider map). It held 110 to 122 scooters until the sweep of Saturday 7
+  November 2026, a college football day, and none on 7 or 8 November, then
+  came back (up to 121) and emptied again about 15:00 UTC on 27 November,
+  Thanksgiving week. Its "feed empty" alert is silenced in Grafana until 15
+  December, 08:00 UTC, and the feed stays polled. If it is still empty then,
+  look for a notice and for the university's winter break, and pause it until
+  the spring term if Spin stores its scooters over the break.
 - **17 December 2026:** Leoben (`dott_at_leoben`). Its council banned
   e-scooters from the town centre on 24 September 2026, then suspended the
   ban once the ministry held, under the 36th StVO-Novelle, that a pedestrian
@@ -1958,6 +1954,15 @@ Bonaire had feeds to add. Survey files are in
   Australia if New South Wales approves operators and Flamingo's feed lists
   scooters that move; Australia then needs a list of its states, so
   addresses read "Sydney NSW 2000".
+- **1 March 2027:** Spin Roanoke, Virginia (`spin_us_roanoke`, its public
+  feed). It held 74 to 85 scooters until early November 2026, about 25 on 6
+  November and none from that afternoon. Read again on 1 December, Spin's
+  `roanoke_va` feed answers and lists no vehicle; neither the city nor Spin
+  publishes a season, and no notice was found from Spin, the city or its
+  papers on 9 November or 1 December. Read as Spin storing its scooters for
+  the winter, with no set end; the feed stays polled and its "feed empty"
+  alert is silenced in Grafana until 1 March 2027, 08:00 UTC. If it is
+  still empty then, retire it.
 - **15 March 2027:** Dott's Polish towns that emptied from late October:
   Tarnowskie Góry and Lubliniec (27 to 29 October 2026), Katowice and
   Chorzów, Częstochowa, Nowy Targ, Radzionków and Zawiercie (2 November),
