@@ -58,7 +58,7 @@ export function cardFigures({ walk, battery, range, price, pedal = false }: Reco
  * reader gets `spoken` in place of the three parts; a figure without it is
  * said by the one before.
  */
-function Figure({ value, unit, label, spoken, tone, children }: {
+export function Figure({ value, unit, label, spoken, tone, children }: {
   value: ReactNode;
   unit?: string;
   label: string;

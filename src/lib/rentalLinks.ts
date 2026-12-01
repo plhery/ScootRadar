@@ -92,7 +92,7 @@ export function rentalPlatform(
 }
 
 export function rentalLinkForPlatform(
-  vehicle: Vehicle,
+  vehicle: Pick<Vehicle, 'provider' | 'rental_uris'> & { deep_link?: Vehicle['deep_link'] },
   platform: RentalPlatform
 ): string | null {
   const rentalUris = vehicle.rental_uris;

@@ -9,6 +9,7 @@ import type { MapPopover, MarkerLookup } from '@/components/MapComponent';
 import BottomSheet from '@/components/BottomSheet';
 import KeyHints from '@/components/KeyHints';
 import ParkingCard, { type SelectedParking } from '@/components/ParkingCard';
+import StationCard, { stationLabelKey, type SelectedStation } from '@/components/StationCard';
 import ScooterCard, { type SelectedVehicle } from '@/components/ScooterCard';
 import type { CardWalk } from '@/components/WalkAction';
 import MapControls from '@/components/MapControls';
@@ -22,7 +23,7 @@ import ZoneLegend from '@/components/ZoneLegend';
 import { selectionFeedback } from '@/lib/feedback';
 import { DEFAULT_BATTERY_RANGE_M } from '@/lib/range';
 import { snapMinimumRange } from '@/lib/rangeSlider';
-import type { MapBounds, ParkingLocation, ScooterCluster, Vehicle } from '@/lib/types';
+import type { BikeStation, MapBounds, ParkingLocation, ScooterCluster, Vehicle } from '@/lib/types';
 import { PROVIDERS } from '@/lib/types';
 import {
   LEGACY_PROVIDERS_STORAGE_KEY, PROVIDER_ONLY_STORAGE_KEY, PROVIDERS_OFF_CHECKED_STORAGE_KEY, PROVIDERS_OFF_STORAGE_KEY, providerOnlyToSave, providersOffToSave, savedProvidersOff,
@@ -70,7 +71,7 @@ import {
   viewportContainsPoint,
   type MapViewport,
 } from '@/lib/geo';
-import { lightsOrigin } from '@/lib/mapLights';
+import { CLOSE_UP_ZOOM, lightsOrigin } from '@/lib/mapLights';
 import { useLiveLocation } from '@/lib/useLiveLocation';
 import { useWalkRoute } from '@/lib/useWalkRoute';
 import { appUpdateHold } from '@/lib/serviceWorkerUpdates';
@@ -119,8 +120,8 @@ interface ScooterMapQuery {
   zoom: number;
 }
 
-/** The scooter or bay walked to, as it was when Directions was pressed. */
-type WalkPin = { vehicle: Vehicle } | { parking: ParkingLocation };
+/** The scooter, bay or bike station walked to, as it was when Directions was pressed. */
+type WalkPin = { vehicle: Vehicle } | { parking: ParkingLocation } | { station: BikeStation };
 
 function vehicleKey(vehicle: Vehicle): string {
   return vehicle.vehicle_id ? `${vehicle.provider}:${vehicle.vehicle_id}` : `${vehicle.provider}:${vehicle.lat}:${vehicle.lng}`;
@@ -313,6 +314,7 @@ export default function Home() {
   // app gives it.
   const [chosenVehicleKey, setChosenVehicleKey] = useState<string | null>(null);
   const [selectedParkingId, setSelectedParkingId] = useState<string | null>(null);
+  const [selectedStationId, setSelectedStationId] = useState<string | null>(null);
   const [now, setNow] = useState(() => Date.now());
   const initializedRef = useRef(false);
   const [preferencesReady, setPreferencesReady] = useState(false);
@@ -458,7 +460,7 @@ export default function Home() {
   const walk = useWalkRoute(walkFrom);
   const { end: endWalk } = walk;
   // A new release waits while a walk, a card or the search is open: reloading for it would lose them.
-  const updateHeld = Boolean(walk.state || selectedVehicleKey || selectedParkingId || searchExpanded);
+  const updateHeld = Boolean(walk.state || selectedVehicleKey || selectedParkingId || selectedStationId || searchExpanded);
   useEffect(() => (updateHeld ? appUpdateHold.hold() : undefined), [updateHeld]);
   // The scooter or bay walked to, as it was when Directions was pressed: it stays
   // on the map and in the dock while it is out of view or counted in a group.
@@ -467,6 +469,7 @@ export default function Home() {
     endWalk();
     setSelectedVehicleKey(null);
     setSelectedParkingId(null);
+    setSelectedStationId(null);
   }, [endWalk]);
   const {
     vehicles,
@@ -476,6 +479,7 @@ export default function Home() {
     lastSeenProviders,
     batteryRanges,
     parking,
+    stations,
     meta: responseMeta,
     lastUpdated,
     clockOffsetMs,
@@ -707,6 +711,14 @@ export default function Home() {
       viewportContainsPoint(viewportBounds, location.lat, location.lng));
   }, [enabledProviders, parking, viewportBounds, viewportZoom]);
 
+  // A bike station's sign from the zoom where bikes get their initials, as bays: only of the providers switched on, in
+  // view, and never with scooters alone (docs/bikes-beta.md, "Stations"). Further out its bikes are dots, and groups.
+  const visibleStations = useMemo<BikeStation[]>(() => {
+    if (!viewportBounds || viewportZoom < CLOSE_UP_ZOOM || vehicleMode === 'scooter') return [];
+    return stations.filter(station => enabledProviders.has(station.provider) &&
+      viewportContainsPoint(viewportBounds, station.lat, station.lng));
+  }, [enabledProviders, stations, vehicleMode, viewportBounds, viewportZoom]);
+
   // The scooter walked to, as the latest data has it. Some feeds give a scooter a
   // new id on each read, others now and then (below): one of the same app
   // a few metres from where it was, listed under a key the answer before didn't have, is it.
@@ -719,6 +731,7 @@ export default function Home() {
   const walkOnMap = walk.state?.phase === 'locating' || walk.state?.phase === 'finding' || walk.state?.phase === 'shown';
   const pinnedVehicle = walkHolds && walkPin && 'vehicle' in walkPin ? walkPin.vehicle : null;
   const pinnedParking = walkHolds && walkPin && 'parking' in walkPin ? walkPin.parking : null;
+  const pinnedStation = walkHolds && walkPin && 'station' in walkPin ? walkPin.station : null;
   const pinnedProvider = pinnedVehicle?.provider ?? null;
   const pinnedBattery = pinnedVehicle?.battery ?? null;
   const [walkLat, walkLng] = walk.state?.target.point ?? [null, null];
@@ -750,6 +763,10 @@ export default function Home() {
   const liveWalkedParking = useMemo(
     () => pinnedParking && (parking.find(location => location.id === pinnedParking.id) ?? null),
     [parking, pinnedParking]
+  );
+  const liveWalkedStation = useMemo(
+    () => pinnedStation && (stations.find(station => station.id === pinnedStation.id) ?? null),
+    [pinnedStation, stations]
   );
   // The pin is kept as fresh as the data, for when the data has nothing to say of it.
   if (liveWalkedVehicle && pinnedVehicle && pinnedVehicle !== liveWalkedVehicle) setWalkPin({ vehicle: liveWalkedVehicle });
@@ -788,10 +805,11 @@ export default function Home() {
   }
   const walkedVehicle = liveWalkedVehicle ?? pinnedVehicle;
   const walkedParking = liveWalkedParking ?? pinnedParking;
+  const walkedStation = liveWalkedStation ?? pinnedStation;
   const routeRemainingM = walk.view?.phase === 'shown' ? walk.view.remainingM : null;
 
-  // While it is walked to, a scooter or a bay keeps its card out of view, among
-  // groups and below the zoom of bays. While the walk is under way its provider
+  // While it is walked to, a scooter, a bay or a station keeps its card out of view, among
+  // groups and below the zoom of bays and stations. While the walk is under way its provider
   // switched off leaves it too, as in the iOS and Android apps: the walk is what the
   // rider is doing, the filters are for browsing. Without a walk under way, a provider
   // switched off closes it.
@@ -801,6 +819,13 @@ export default function Home() {
     if (!bay || (!enabledProviders.has(bay.provider) && !(walkOnMap && bay === walkedParking))) return null;
     return { parking: bay, walk: alongRoute(walkEstimate(walkOrigin, bay.lat, bay.lng), routeRemainingM) };
   }, [enabledProviders, routeRemainingM, selectedParkingId, visibleParking, walkOnMap, walkOrigin, walkedParking]);
+
+  const selectedStation = useMemo<SelectedStation | null>(() => {
+    if (selectedStationId === null) return null;
+    const station = walkedStation ?? visibleStations.find(candidate => candidate.id === selectedStationId);
+    if (!station || (!enabledProviders.has(station.provider) && !(walkOnMap && station === walkedStation))) return null;
+    return { station, walk: alongRoute(walkEstimate(walkOrigin, station.lat, station.lng), routeRemainingM) };
+  }, [enabledProviders, routeRemainingM, selectedStationId, visibleStations, walkOnMap, walkOrigin, walkedStation]);
 
   const selectedVehicle = useMemo<SelectedVehicle | null>(() => {
     if (!selectedVehicleKey) return null;
@@ -838,6 +863,7 @@ export default function Home() {
       setChosenVehicleKey(key);
     }
     setSelectedParkingId(null);
+    setSelectedStationId(null);
     setSelectedVehicleKey(key);
   };
 
@@ -846,7 +872,17 @@ export default function Home() {
     selectionFeedback();
     if (location.id !== selectedParkingId) endWalk();
     setSelectedVehicleKey(null);
+    setSelectedStationId(null);
     setSelectedParkingId(location.id);
+  };
+
+  const selectStation = (station: BikeStation) => {
+    track('station_select', { provider: station.provider });
+    selectionFeedback();
+    if (station.id !== selectedStationId) endWalk();
+    setSelectedVehicleKey(null);
+    setSelectedParkingId(null);
+    setSelectedStationId(station.id);
   };
 
   // What closes a card clears the selection, as in the iOS app: a scooter or a
@@ -854,10 +890,11 @@ export default function Home() {
   // open again by itself once it is back.
   if (selectedVehicleKey !== null && !selectedVehicle && !followedCard) setSelectedVehicleKey(null);
   if (selectedParkingId !== null && !selectedParking) setSelectedParkingId(null);
+  if (selectedStationId !== null && !selectedStation) setSelectedStationId(null);
 
   // A walk belongs to its card: it ends with it, whatever closed it.
   const walking = walk.state !== null;
-  const selectionShown = selectedVehicle !== null || selectedParking !== null;
+  const selectionShown = selectedVehicle !== null || selectedParking !== null || selectedStation !== null;
   const { setTarget: setWalkTarget, locationFailed: walkLocationFailed, gone: walkGone } = walk;
   useEffect(() => {
     if (walking && !selectionShown) endWalk();
@@ -1022,7 +1059,7 @@ export default function Home() {
 
   // Directions on the open card: the way is drawn from where walking times start,
   // or from your location once it has come.
-  const walkTarget = selectedVehicle?.vehicle ?? selectedParking?.parking ?? null;
+  const walkTarget = selectedVehicle?.vehicle ?? selectedParking?.parking ?? selectedStation?.station ?? null;
   const cardWalk: CardWalk = {
     view: walk.view,
     tooFar: walkOrigin !== null && walkTarget !== null &&
@@ -1030,13 +1067,15 @@ export default function Home() {
     onStart: () => {
       const pin: WalkPin | null = selectedVehicle
         ? { vehicle: selectedVehicle.vehicle }
-        : selectedParking ? { parking: selectedParking.parking } : null;
+        : selectedParking ? { parking: selectedParking.parking }
+          : selectedStation ? { station: selectedStation.station } : null;
       if (!pin) return;
-      const target = 'vehicle' in pin ? pin.vehicle : pin.parking;
+      const target = 'vehicle' in pin ? pin.vehicle : 'parking' in pin ? pin.parking : pin.station;
       setWalkPin(pin);
       setWalkMissedThrough(null);
       walk.start({
-        key: 'vehicle' in pin ? `vehicle:${vehicleKey(pin.vehicle)}` : `parking:${pin.parking.id}`,
+        key: 'vehicle' in pin ? `vehicle:${vehicleKey(pin.vehicle)}`
+          : 'parking' in pin ? `parking:${pin.parking.id}` : `station:${pin.station.id}`,
         point: [target.lat, target.lng],
       });
       if (!walkOrigin && !locating) {
@@ -1049,13 +1088,22 @@ export default function Home() {
 
   // What is walked to stays on the map while the walk holds it, as its card does;
   // a scooter gone is drawn as where it was.
+  const mapStations = useMemo(() => {
+    const walked = walkHolds ? selectedStation?.station : undefined;
+    if (!walked || visibleStations.some(station => station.id === walked.id)) return visibleStations;
+    return [...visibleStations, walked];
+  }, [selectedStation, visibleStations, walkHolds]);
+  // A bike docked at a station whose sign is drawn is counted on the sign, not drawn itself, but for the one whose
+  // card is open.
   const mapVehicles = useMemo(() => {
     const walked = walkHolds ? selectedVehicle?.vehicle : undefined;
-    const visible = viewportData.visibleVehicles;
+    const drawnStations = new Set(mapStations.map(station => station.id));
+    const visible = drawnStations.size === 0 ? viewportData.visibleVehicles : viewportData.visibleVehicles.filter(vehicle =>
+      !vehicle.station_id || !drawnStations.has(vehicle.station_id) || vehicleKey(vehicle) === selectedVehicleKey);
     if (!walked) return visible;
     const key = vehicleKey(walked);
     return visible.some(vehicle => vehicleKey(vehicle) === key) ? visible : [...visible, walked];
-  }, [selectedVehicle, viewportData.visibleVehicles, walkHolds]);
+  }, [mapStations, selectedVehicle, selectedVehicleKey, viewportData.visibleVehicles, walkHolds]);
   const mapParking = useMemo(() => {
     const walked = walkHolds ? selectedParking?.parking : undefined;
     if (!walked || visibleParking.some(location => location.id === walked.id)) return visibleParking;
@@ -1064,8 +1112,8 @@ export default function Home() {
 
   // The marker of the selection: the card in the dock hands the focus back to it when it closes.
   const selectionAnchor = useCallback(
-    () => markerLookupRef.current?.(selectedVehicleKey, selectedParkingId) ?? null,
-    [selectedParkingId, selectedVehicleKey]
+    () => markerLookupRef.current?.(selectedVehicleKey, selectedParkingId, selectedStationId) ?? null,
+    [selectedParkingId, selectedStationId, selectedVehicleKey]
   );
 
   // On a desktop the card of the selection opens beside its marker; the dock keeps the count.
@@ -1094,7 +1142,14 @@ export default function Home() {
             }),
             content: <ParkingCard key={selectedParking.parking.id} selection={selectedParking} onClose={closeCard} walk={cardWalk} />,
           }
-        : null;
+        : selectedStation
+          ? {
+              label: t(stationLabelKey(selectedStation.station), {
+                name: PROVIDERS[selectedStation.station.provider]?.name ?? selectedStation.station.provider,
+              }),
+              content: <StationCard key={selectedStation.station.id} selection={selectedStation} onClose={closeCard} walk={cardWalk} />,
+            }
+          : null;
 
   // The keys listed in the corner of the desktop layout.
   const handleShortcut = useEffectEvent((event: KeyboardEvent) => {
@@ -1223,6 +1278,7 @@ export default function Home() {
         issue={dockIssue(dockInput)}
         selectedVehicle={selectedVehicle}
         selectedParking={selectedParking}
+        selectedStation={selectedStation}
         desktop={desktop}
         selectionAnchor={selectionAnchor}
         hidden={searchExpanded}
@@ -1266,6 +1322,9 @@ export default function Home() {
         onVehicleSelect={selectVehicle}
         selectedParkingId={selectedParkingId}
         onParkingSelect={selectParking}
+        stations={mapStations}
+        selectedStationId={selectedStationId}
+        onStationSelect={selectStation}
         // A stray tap on the map does not take the way away: the card closes it.
         onMapClick={walkOnMap ? undefined : closeCard}
         walk={walk.view}

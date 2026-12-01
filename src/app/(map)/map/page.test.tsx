@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import { renderToString } from 'react-dom/server';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import type { MapBounds, ParkingLocation, ScooterResponse, Vehicle } from '@/lib/types';
+import type { BikeStation, MapBounds, ParkingLocation, ScooterResponse, Vehicle } from '@/lib/types';
 import { PROVIDERS } from '@/lib/types';
 import Home from './page';
 import { track as sendEvent } from '@/lib/analytics';
@@ -24,11 +24,12 @@ vi.mock('@/lib/startPlace', async importOriginal => ({
 }));
 vi.mock('@/components/MapWrapper', () => ({ default: function MapStub({
   origin, initialZoom, onViewportChange, onVehicleSelect, onParkingSelect, selectedParkingId, vehicles, parking, focusLocation, focusZoom, destination,
-  hoverTips, popover, zoomStep, selectedVehicleKey, onMapClick, markerLookupRef, userLocation, walk,
+  hoverTips, popover, zoomStep, selectedVehicleKey, onMapClick, markerLookupRef, userLocation, walk, stations = [], selectedStationId, onStationSelect,
 }: {
   origin: [number, number]; initialZoom: number;
   userLocation: [number, number] | null;
-  markerLookupRef: { current: ((vehicleKey: string | null, parkingId: string | null) => HTMLElement | null) | null };
+  markerLookupRef: { current: ((vehicleKey: string | null, parkingId: string | null, stationId?: string | null) => HTMLElement | null) | null };
+  stations?: BikeStation[]; selectedStationId?: string | null; onStationSelect?: (station: BikeStation) => void;
   hoverTips: boolean; popover: { label: string; content: React.ReactNode } | null; zoomStep: { direction: number; version: number };
   onViewportChange: (bounds: MapBounds, zoom: number) => void; onVehicleSelect: (vehicle: Vehicle) => void;
   onParkingSelect: (location: ParkingLocation) => void; selectedParkingId: string | null;
@@ -39,7 +40,7 @@ vi.mock('@/components/MapWrapper', () => ({ default: function MapStub({
 }) {
   useEffect(() => onViewportChange(viewport.bounds, 16), [onViewportChange]);
   useEffect(() => {
-    markerLookupRef.current = (vehicleKey, parkingId) => document.querySelector(`[data-marker="${vehicleKey ?? parkingId}"]`);
+    markerLookupRef.current = (vehicleKey, parkingId, stationId) => document.querySelector(`[data-marker="${vehicleKey ?? parkingId ?? stationId}"]`);
   }, [markerLookupRef]);
   return <><span data-testid="vehicles">{vehicles.length}</span><span data-testid="parking">{parking.length}</span>
     <span data-testid="focus">{focusLocation ? `${focusLocation.join(',')} zoom ${focusZoom}` : 'none'}</span>
@@ -52,7 +53,8 @@ vi.mock('@/components/MapWrapper', () => ({ default: function MapStub({
     {popover && <div role="dialog" aria-label={popover.label}>{popover.content}</div>}
     {vehicles.map(vehicle => <button key={vehicle.vehicle_id} data-marker={`${vehicle.provider}:${vehicle.vehicle_id}`} onClick={() => onVehicleSelect(vehicle)}>Marker {vehicle.vehicle_id}</button>)}
     {parking.map(location => <button key={location.id} data-marker={location.id} aria-pressed={location.id === selectedParkingId} onClick={() => onParkingSelect(location)}>Parking {location.id}</button>)}
-    {[15, 16].map(zoom => <button key={zoom} onClick={() => onViewportChange(viewport.bounds, zoom)}>Zoom to {zoom}</button>)}</>;
+    {stations.map(station => <button key={station.id} data-marker={station.id} aria-pressed={station.id === selectedStationId} onClick={() => onStationSelect?.(station)}>Station {station.id}</button>)}
+    {[15, 16, 18].map(zoom => <button key={zoom} onClick={() => onViewportChange(viewport.bounds, zoom)}>Zoom to {zoom}</button>)}</>;
 } }));
 vi.mock('@/components/SearchIsland', () => ({ default: ({
   place, placeHasData, locating, recentPlace, nearbyCities, onExpandedChange, onSelect, onSelectRecent, onForgetRecent, onClear,
@@ -547,6 +549,57 @@ it('opens a parking bay in the dock, and only one of a bay and a scooter at a ti
   expect(dockCount()).toHaveTextContent(/^1\s*scooter on this map$/);
   // Closing the bay does not bring the scooter's card back.
   expect(screen.queryByRole('button', { name: 'Close scooter details' })).toBeNull();
+});
+
+it('draws a bike station\'s sign close in, with its docked bikes counted on it, and opens its card', async () => {
+  localStorage.setItem('scooters-params', JSON.stringify({ vehicles: 'bike' }));
+  const bike = (id: string, station?: string): Vehicle => ({ provider: 'lime', vehicle_id: id, vehicle_type: 'ebike', lat: 47.377, lng: 8.542,
+    battery: 80, range_m: null, distance_m: null, deep_link: null, ...(station ? { station_id: station } : {}) });
+  const answer: ScooterResponse = { ...response(), vehicles: [bike('free'), bike('docked-1', 'lime_x:spot'), bike('docked-2', 'lime_x:spot')],
+    parking: [], providers: { lime: 3 },
+    stations: [{ id: 'lime_x:spot', provider: 'lime', name: '', lat: 47.3771, lng: 8.5421, virtual: true, renting: true, bikes: 2, ebikes: 2 }] };
+  vi.stubGlobal('fetch', vi.fn(async () => Response.json(answer)));
+  mount();
+  await act(async () => vi.advanceTimersByTimeAsync(180));
+  // At street zoom the docked bikes are dots, as free ones.
+  expect(screen.getByTestId('vehicles')).toHaveTextContent('3');
+  expect(screen.queryByRole('button', { name: 'Station lime_x:spot' })).toBeNull();
+
+  // Close in, the sign counts them, and they are not drawn.
+  fireEvent.click(screen.getByRole('button', { name: 'Zoom to 18' }));
+  expect(screen.getByTestId('vehicles')).toHaveTextContent('1');
+  const station = screen.getByRole('button', { name: 'Station lime_x:spot' });
+  fireEvent.click(station);
+  expect(screen.getByRole('heading', { name: 'Lime parking spot' })).toBeVisible();
+  expect(station).toHaveAttribute('aria-pressed', 'true');
+  expect(screen.getByText('e-bikes to rent')).toBeVisible();
+  expect(screen.getByText('No dock')).toBeVisible();
+  expect(screen.queryByText('of them electric')).toBeNull();
+  expect(screen.getByRole('button', { name: 'Directions' })).toBeVisible();
+
+  // A bike takes the station's place.
+  fireEvent.click(screen.getByRole('button', { name: 'Marker free' }));
+  expect(screen.queryByRole('heading', { name: 'Lime parking spot' })).toBeNull();
+  expect(station).toHaveAttribute('aria-pressed', 'false');
+  fireEvent.click(station);
+  fireEvent.click(screen.getByRole('button', { name: 'Close station details' }));
+  expect(screen.queryByRole('heading', { name: 'Lime parking spot' })).toBeNull();
+
+  // Back out, the signs go and the card with them.
+  fireEvent.click(station);
+  fireEvent.click(screen.getByRole('button', { name: 'Zoom to 16' }));
+  expect(screen.queryByRole('heading', { name: 'Lime parking spot' })).toBeNull();
+  expect(screen.getByTestId('vehicles')).toHaveTextContent('3');
+});
+
+it('draws no station with scooters alone', async () => {
+  const answer: ScooterResponse = { ...response(),
+    stations: [{ id: 'lime_x:spot', provider: 'lime', name: 'Spot', lat: 47.3771, lng: 8.5421, virtual: false, renting: true, bikes: 0, ebikes: 0, docks: 4 }] };
+  vi.stubGlobal('fetch', vi.fn(async () => Response.json(answer)));
+  mount();
+  await act(async () => vi.advanceTimersByTimeAsync(180));
+  fireEvent.click(screen.getByRole('button', { name: 'Zoom to 18' }));
+  expect(screen.queryByRole('button', { name: 'Station lime_x:spot' })).toBeNull();
 });
 
 it('measures the walk to a parking bay from your location or from the searched place', async () => {

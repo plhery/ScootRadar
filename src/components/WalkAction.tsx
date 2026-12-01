@@ -10,7 +10,7 @@ import Icon from './Icon';
 
 /** The walk as a card shows it: Directions draws the way on the map. */
 export interface CardWalk {
-  /** The walk to this card's scooter or bay; null while there is none. */
+  /** The walk to this card's scooter, bay or station; null while there is none. */
   view: WalkView | null;
   /** Too far to walk: Directions opens a maps app instead. */
   tooFar: boolean;
@@ -23,7 +23,7 @@ interface WalkActionProps {
   lat: number;
   lng: number;
   provider: string;
-  target: 'vehicle' | 'parking';
+  target: 'vehicle' | 'parking' | 'station';
   primary?: boolean;
 }
 

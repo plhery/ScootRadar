@@ -24,6 +24,7 @@ import {
   type LastSeenStatus,
 } from '@/lib/scooterDataState';
 import type {
+  BikeStation,
   ParkingLocation,
   ScooterCluster,
   ScooterResponse,
@@ -51,6 +52,8 @@ export interface ScooterData {
   /** How far a full battery takes each app's scooters in view that say only their battery, in metres. */
   batteryRanges: Record<string, number>;
   parking: ParkingLocation[];
+  /** The bike stations in view, in vehicle mode when bikes are asked for. */
+  stations: BikeStation[];
   /** Of the last successful response; kept in the out-of-date state. */
   meta: ScooterResponseMeta | null;
   /** When the last successful response was observed, in epoch milliseconds. */
@@ -369,6 +372,7 @@ export function useScooterData(query: ScooterDataQuery | null, options: ScooterD
     lastSeenProviders: state.paused ? notUpdating(state.lastSeenProviders) : state.lastSeenProviders,
     batteryRanges: state.batteryRanges,
     parking: state.parking,
+    stations: state.stations,
     meta: state.meta,
     lastUpdated: state.lastUpdated,
     clockOffsetMs: state.clockOffsetMs,

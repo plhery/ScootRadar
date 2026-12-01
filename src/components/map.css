@@ -43,6 +43,148 @@
   animation: marker-select 260ms var(--spring);
 }
 
+/* A bike station's sign (docs/bikes-beta.md, "Stations"): its bikes to rent on a plate in its app's colour, on a short
+   stem down to where it stands. A free bike stays a small square and a group a ring, so the three read apart. */
+.station-marker-wrap {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.station-marker {
+  --station-ground: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+[data-ground='night'] .station-marker {
+  --station-ground: var(--map-bg);
+}
+
+.station-plate {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  box-sizing: border-box;
+  min-width: 28px;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: 8px;
+  background: var(--station-color);
+  color: var(--station-ink);
+  font: 800 13px/1 var(--font-display), var(--font-text), sans-serif;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  box-shadow: 0 0 0 2px var(--light-ring), 0 3px 9px color-mix(in srgb, var(--station-color) 50%, rgba(16, 19, 26, 0.35));
+}
+
+[data-ground='night'] .station-plate {
+  box-shadow: 0 0 0 1.5px var(--light-ring), 0 0 16px 3px color-mix(in srgb, var(--station-color) 55%, transparent);
+}
+
+/* A bike, drawn as a free one is: a small square. */
+.station-plate > i {
+  width: 9px;
+  height: 9px;
+  border-radius: 2.5px;
+  background: currentColor;
+  opacity: 0.9;
+}
+
+.station-stem {
+  width: 2px;
+  height: 7px;
+  background: var(--station-color);
+}
+
+.station-foot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--station-color);
+  box-shadow: 0 0 0 2px var(--light-ring);
+}
+
+/* None to rent now: the sign stays, hollow, so a rider sees where bikes come back. */
+.station-marker-empty .station-plate {
+  background: var(--station-ground);
+  color: var(--ink-2);
+  box-shadow: inset 0 0 0 2px var(--station-color), 0 0 0 2px var(--light-ring);
+}
+
+.station-marker-empty .station-plate > i {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+
+/* Closed (not renting): grey. */
+.station-marker-closed .station-plate {
+  background: var(--station-ground);
+  color: var(--ink-2);
+  box-shadow: inset 0 0 0 2px var(--ink-2), 0 0 0 2px var(--light-ring);
+  opacity: 0.7;
+}
+
+.station-marker-closed .station-stem,
+.station-marker-closed .station-foot {
+  background: var(--ink-2);
+  opacity: 0.7;
+}
+
+/* A parking spot of its app's (a virtual station), with no dock: the same sign, its edge dashed. */
+.station-marker-virtual .station-plate {
+  outline: 2px dashed var(--station-color);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.station-marker-virtual.station-marker-empty .station-plate {
+  box-shadow: inset 0 0 0 2px var(--station-color);
+}
+
+[data-ground='night'] .station-marker-virtual .station-plate {
+  box-shadow: 0 0 14px 2px color-mix(in srgb, var(--station-color) 45%, transparent);
+}
+
+[data-ground='night'] .station-marker-virtual.station-marker-empty .station-plate {
+  box-shadow: inset 0 0 0 2px var(--station-color);
+}
+
+/* The one whose card is open, ringed as a selected scooter is. */
+.station-marker-selected .station-plate,
+[data-ground='night'] .station-marker-selected .station-plate {
+  height: 30px;
+  font-size: 15px;
+  outline: none;
+  box-shadow: 0 0 0 3px var(--light-ring), 0 0 0 6px #0a84ff, 0 4px 14px 4px color-mix(in srgb, var(--station-color) 45%, rgba(16, 19, 26, 0.3));
+}
+
+.station-marker-selected.station-marker-empty .station-plate {
+  box-shadow: inset 0 0 0 2px var(--station-color), 0 0 0 3px var(--light-ring), 0 0 0 6px #0a84ff;
+}
+
+.station-marker-selected.station-marker-closed .station-plate {
+  box-shadow: inset 0 0 0 2px var(--ink-2), 0 0 0 3px var(--light-ring), 0 0 0 6px #0a84ff;
+}
+
+/* Its name beside it, with the walk, as a selected scooter's app is. */
+.scooter-name.station-name {
+  left: calc(100% + 9px);
+  top: 50%;
+  transform: translateY(-50%);
+  letter-spacing: 0;
+}
+
+.station-name i {
+  border-radius: 2px;
+  background: var(--station-color);
+  box-shadow: none;
+}
+
 .leaflet-top {
   top: calc(var(--sat) + 8px);
 }

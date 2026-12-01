@@ -11,7 +11,7 @@ export type AnalyticsEvent =
   | 'search_open' | 'search_close' | 'search_results' | 'search_error' | 'search_select' | 'search_clear' | 'search_forget'
   | 'filters_open' | 'settings_open' | 'panel_close' | 'provider_filter' | 'providers_all' | 'filters_reset'
   | 'range_filter' | 'vehicles_filter' | 'map_style' | 'zones_toggle' | 'language_change' | 'units_change' | 'locate' | 'location_result'
-  | 'vehicle_select' | 'vehicle_dismiss' | 'cluster_select' | 'parking_select' | 'directions_open' | 'rental_open'
+  | 'vehicle_select' | 'vehicle_dismiss' | 'cluster_select' | 'parking_select' | 'station_select' | 'directions_open' | 'rental_open'
   | 'route_result' | 'route_arrived'
   | 'map_zoom' | 'compass_reset' | 'refresh' | 'refresh_result' | 'data_error' | 'data_expired' | 'zones_error'
   | 'app_install' | 'app_open' | 'map_open'
@@ -23,7 +23,7 @@ export type AnalyticsEvent =
 export interface AnalyticsData {
   provider?: string; enabled?: boolean; source?: 'quick' | 'filters';
   value?: number; count?: number; result?: string; style?: string;
-  language?: string; target?: 'vehicle' | 'parking'; direction?: 'in' | 'out';
+  language?: string; target?: 'vehicle' | 'parking' | 'station'; direction?: 'in' | 'out';
   place?: 'map' | 'guide' | 'landing' | 'settings';
 }
 const keys = new Set(['provider', 'enabled', 'source', 'value', 'count', 'result', 'style', 'language', 'target', 'direction', 'place']);

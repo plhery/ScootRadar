@@ -5,6 +5,7 @@ import { retryGapMs, type LoadFailure, type MapMaintenance } from '@/lib/loadFai
 import { scooterAnswerZoom } from '@/lib/answerZoom';
 import type {
   MapBounds,
+  BikeStation,
   ParkingLocation,
   ScooterCluster,
   ScooterResponse,
@@ -129,6 +130,8 @@ export interface ScooterDataState {
    */
   batteryRanges: Record<string, number>;
   parking: ParkingLocation[];
+  /** The bike stations in view, with the bikes counted at each, which go out of date with the vehicles (docs/bikes-beta.md, "Stations"). */
+  stations: BikeStation[];
   /** Of the last successful response. Kept when the scooters go out of date. */
   meta: ScooterResponseMeta | null;
   /** When the last successful response was observed (meta.generatedAt), in epoch milliseconds on this device's clock. */
@@ -173,6 +176,7 @@ export const INITIAL_SCOOTER_DATA_STATE: ScooterDataState = {
   lastSeenProviders: {},
   batteryRanges: {},
   parking: [],
+  stations: [],
   meta: null,
   lastUpdated: null,
   clockOffsetMs: 0,
@@ -238,6 +242,7 @@ export function scooterDataReducer(state: ScooterDataState, event: ScooterDataEv
         lastSeenProviders: lastSeenStatuses(response, clockOffsetMs),
         batteryRanges: response.batteryRanges ?? {},
         parking: isExpired(expiry.parking, now) ? [] : response.parking ?? [],
+        stations: response.stations ?? [],
         meta: response.meta,
         lastUpdated: Number.isFinite(generated) ? Math.min(generated, now) : now,
         clockOffsetMs,
@@ -270,7 +275,7 @@ export function scooterDataReducer(state: ScooterDataState, event: ScooterDataEv
         attemptGapMs: retryGapMs(event.retryAfterMs), maintenance: event.maintenance ?? null };
       if (failedRequestOutcome(state, event.now) !== 'out-of-date') return next;
       return { ...next, vehicles: [], clusters: [], lastSeenVehicles: [], lastSeenClusters: [], lastSeenProviders: {}, batteryRanges: {},
-        hasData: false, dataKey: null, outOfDate: true };
+        stations: [], hasData: false, dataKey: null, outOfDate: true };
     }
 
     case 'aborted':

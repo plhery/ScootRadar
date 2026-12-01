@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 
-import { render, waitFor } from '@testing-library/react';
+import { fireEvent, render, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import MapComponent from '@/components/MapComponent';
 import { I18nProvider } from '@/lib/i18n';
 import type { LastSeenStatus } from '@/lib/scooterDataState';
-import type { Vehicle } from '@/lib/types';
+import type { BikeStation, Vehicle } from '@/lib/types';
 
 // The ground's tiles are never asked for: the map stays the plain colour of the land.
 vi.mock('@/lib/quietGround', async importOriginal => ({
@@ -118,5 +118,48 @@ describe('bikes (in beta)', () => {
     await waitFor(() => expect(document.querySelector('.cluster-marker-wrap')).toHaveAttribute('aria-label', '12 bikes: Lime 12. Zoom in to separate.'));
     view.rerender(bikesMap({ vehicles: [], clusters: [{ ...group, providers: { lime: 12 } }], clustered: true }));
     await waitFor(() => expect(document.querySelector('.cluster-marker-wrap')).toHaveAttribute('aria-label', '12 scooters: Lime 12. Zoom in to separate.'));
+  });
+
+  describe('stations', () => {
+    const station = (id: string, more: Partial<BikeStation>): BikeStation => ({ id, provider: 'lime', name: '', lat: 47.3772,
+      lng: 8.5422, virtual: true, renting: true, bikes: 3, ebikes: 3, ...more });
+    const stations = [
+      station('lime_x:a', { bikes: 3, ebikes: 3, distance_m: 160 }),
+      station('lime_x:b', { bikes: 0, ebikes: 0, lng: 8.5426 }),
+      station('beryl_x:c', { provider: 'beryl', name: 'Town Hall', virtual: false, renting: false, bikes: 0, ebikes: 0, docks: 0, lng: 8.543 }),
+      station('beryl_x:d', { provider: 'beryl', name: 'Park Square', virtual: false, bikes: 140, ebikes: 20, docks: 4, lng: 8.5434 }),
+    ];
+    const signOf = (label: string) => document.querySelector<HTMLElement>(`.station-marker-wrap[aria-label="${label}"]`);
+
+    it('draws each as a sign with its bikes to rent: hollow when none, grey when closed, dashed when virtual', async () => {
+      const onStationSelect = vi.fn();
+      const view = render(bikesMap({ vehicles: [], vehicleMode: 'bike', stations, selectedStationId: null, onStationSelect }));
+      const spot = await waitFor(() => {
+        const found = signOf('Lime parking spot: 3 bikes to rent');
+        expect(found).not.toBeNull();
+        return found!;
+      });
+      expect(spot.querySelector('.station-marker')).toHaveClass('station-marker-virtual');
+      expect(spot.querySelector('.station-marker')).not.toHaveClass('station-marker-empty');
+      expect(spot.querySelector('.station-plate')).toHaveTextContent(/^3$/);
+      expect(signOf('Lime parking spot: 0 bikes to rent')?.querySelector('.station-marker')).toHaveClass('station-marker-empty');
+      const closed = signOf('Beryl station · Town Hall: closed')!;
+      expect(closed.querySelector('.station-marker')).toHaveClass('station-marker-closed');
+      expect(closed.querySelector('.station-marker')).not.toHaveClass('station-marker-virtual');
+      expect(closed.querySelector('.station-plate')).toHaveTextContent(/^–$/);
+      expect(signOf('Beryl station · Park Square: 140 bikes to rent')?.querySelector('.station-plate')).toHaveTextContent(/^99\+$/);
+
+      fireEvent.click(spot);
+      expect(onStationSelect).toHaveBeenCalledWith(stations[0]);
+
+      // Its card open: ringed, and named with the walk beside it, the same element kept.
+      view.rerender(bikesMap({ vehicles: [], vehicleMode: 'bike', stations, selectedStationId: 'lime_x:a', onStationSelect }));
+      await waitFor(() => expect(spot.querySelector('.station-marker')).toHaveClass('station-marker-selected'));
+      expect(signOf('Lime parking spot: 3 bikes to rent')).toBe(spot);
+      expect(spot.querySelector('.station-name')).toHaveTextContent('Lime2 min');
+
+      view.rerender(bikesMap({ vehicles: [], vehicleMode: 'bike', stations: [], selectedStationId: null, onStationSelect }));
+      await waitFor(() => expect(document.querySelector('.station-marker-wrap')).toBeNull());
+    });
   });
 });

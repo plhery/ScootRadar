@@ -22,6 +22,7 @@ import { vehicleNameKey, vehicleWord } from '@/lib/vehicleWords';
 import { distanceParts, formatDistance } from '@/lib/walking';
 import Icon from './Icon';
 import ParkingCard, { type SelectedParking } from './ParkingCard';
+import StationCard, { stationLabelKey, type SelectedStation } from './StationCard';
 import ScooterCard, { type SelectedVehicle } from './ScooterCard';
 import type { CardWalk } from './WalkAction';
 
@@ -30,9 +31,10 @@ interface BottomSheetProps {
   dock: DockModel;
   /** Trouble with the data, for the line above a card, from dockIssue(). */
   issue: DockIssue | null;
-  /** A scooter or a parking bay, never both: selecting one clears the other. */
+  /** A scooter, a parking bay or a bike station, one at a time: selecting one clears the others. */
   selectedVehicle: SelectedVehicle | null;
   selectedParking: SelectedParking | null;
+  selectedStation?: SelectedStation | null;
   /**
    * The desktop layout: the providers are a legend, one under the other, and
    * the card of a selected scooter or bay opens beside its marker instead of here.
@@ -360,6 +362,7 @@ export default function BottomSheet({
   issue,
   selectedVehicle,
   selectedParking,
+  selectedStation = null,
   desktop = false,
   selectionAnchor,
   hidden,
@@ -435,6 +438,18 @@ export default function BottomSheet({
       >
         <CardIssue issue={issue} onRetry={onRetry} />
         <ParkingCard key={parking.id} selection={selectedParking} onClose={onClearSelection} walk={walk} />
+      </DockSelection>
+    );
+  } else if (selectedStation && !desktop) {
+    const { station } = selectedStation;
+    content = (
+      <DockSelection
+        label={t(stationLabelKey(station), { name: PROVIDERS[station.provider]?.name ?? station.provider })}
+        selectionKey={station.id}
+        anchor={selectionAnchor}
+      >
+        <CardIssue issue={issue} onRetry={onRetry} />
+        <StationCard key={station.id} selection={selectedStation} onClose={onClearSelection} walk={walk} />
       </DockSelection>
     );
   } else if (dock.kind === 'outOfDate') {

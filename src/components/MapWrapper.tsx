@@ -3,7 +3,7 @@
 import dynamic from 'next/dynamic';
 import { preload } from 'react-dom';
 import type { MapViewport } from '@/lib/geo';
-import type { ParkingLocation, ScooterCluster, Vehicle } from '@/lib/types';
+import type { BikeStation, ParkingLocation, ScooterCluster, Vehicle } from '@/lib/types';
 import type { CityGroup } from '@/lib/clustering';
 import type { AddressResult } from '@/components/AddressSearch';
 import type { MapStyleName, ThemeName } from '@/lib/clientParams';
@@ -44,6 +44,9 @@ interface MapWrapperProps {
   onVehicleSelect: (vehicle: Vehicle) => void;
   selectedParkingId: string | null;
   onParkingSelect: (location: ParkingLocation) => void;
+  stations?: BikeStation[];
+  selectedStationId?: string | null;
+  onStationSelect?: (station: BikeStation) => void;
   onMapClick?: () => void;
   revealAboveDock?: boolean;
   walk?: WalkView | null;

@@ -72,8 +72,16 @@ returning, none for a virtual one) and its rental links. A docked bike keeps its
 `station_id`, the station's id (`<feed>:<station>`), so the apps of before (1.5.4) draw it as a bike; the answer gains
 `stations`, in vehicle mode only (zoom 16 and closer) when bikes are asked for, each with the bikes the answer's own
 vehicles count there (`bikes`, `ebikes`), so a provider or battery filter counts them as it shows them. A feed whose
-stations fail is logged `bike_stations_failed` and shows its bikes as free ones. Not yet: the big docked systems
-(Vélib', Citi Bike, Lyft's, about 465,000 bikes in 590 systems: docs/bikes-catalog-plan.md, "Docked bike shares").
+stations fail is logged `bike_stations_failed` and shows its bikes as free ones. The map draws them close in (zoom 18,
+where a bike has its app's initial), with Bikes or Both and for the apps shown, as signs in the app's colour with the
+bikes to rent on a short stem: hollow when empty, grey when closed, a dashed edge for a virtual one, ringed in blue
+with its name and walk beside while its card is open (src/components/MapComponent.tsx, createStationIcon). A bike
+docked at a station drawn is counted on its sign, not drawn itself, but for the one whose card is open; further out,
+docked bikes are dots and join their app's groups as free ones do. The station's card (src/components/StationCard.tsx)
+gives the bikes to rent, how many of them are electric, the places to return one (or no dock, for a spot), its app
+and Directions, which walks to it as to a bay. The iPhone and Android apps draw them from 1.5.5. Not yet: the big
+docked systems (Vélib', Citi Bike, Lyft's, about 465,000 bikes in 590 systems: docs/bikes-catalog-plan.md, "Docked
+bike shares").
 
 **Lime's bikes on demand.** A Lime group nobody views with bikes is swept for its scooters alone, as before bikes, and
 its record says so (`kinds` on the feed's snapshot). A request that asks for bikes (`vehicles=bike` or

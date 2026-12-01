@@ -12,7 +12,7 @@ import 'leaflet/dist/leaflet.css';
 import MapCompass from './MapCompass';
 import MarkerPopover, { followMarker } from './MarkerPopover';
 import UserLocationMarker from './UserLocationMarker';
-import type { ParkingLocation, ScooterCluster, Vehicle } from '@/lib/types';
+import type { BikeStation, ParkingLocation, ScooterCluster, Vehicle } from '@/lib/types';
 import type { CityGroup } from '@/lib/clustering';
 import { PROVIDERS } from '@/lib/types';
 import { useI18n, type TranslationKey } from '@/lib/i18n';
@@ -50,7 +50,7 @@ import {
 } from '@/lib/quietGround';
 import { scooterTip } from '@/lib/scooterTip';
 import type { LastSeenStatus } from '@/lib/scooterDataState';
-import { formatUiText } from '@/lib/uiText';
+import { formatUiText, isSingular } from '@/lib/uiText';
 import { formatDistance as formatWalkingDistance, formatMetricLength, formatterSystem, walkingMinutes, type DistanceFormatter } from '@/lib/walking';
 import { createRouteLayer, type Frame, type RouteLayer } from '@/lib/walkRouteLayer';
 import type { WalkView } from '@/lib/walkState';
@@ -157,6 +157,37 @@ function createParkingIcon(provider: string, selected: boolean): L.DivIcon {
     // The sign is small; what can be pressed around it is 44 px, as for a scooter.
     iconSize: [44, 44],
     iconAnchor: [12, 32],
+  });
+}
+
+const escapeHtml = (text: string) => text.replace(/[&<>"']/g, char => `&#${char.charCodeAt(0)};`);
+
+/**
+ * A bike station's sign (docs/bikes-beta.md, "Stations"): the bikes to rent there on a plate in its app's colour, on
+ * a short stem down to where it stands; hollow when none are, grey when it is closed, its edge dashed for a parking
+ * spot of its app's (a virtual station), larger and ringed in blue while its card is open, with its name beside.
+ */
+export function createStationIcon(
+  station: BikeStation,
+  selected: boolean,
+  name: { app: string; walk: string | null } | null
+): L.DivIcon {
+  const closed = !station.renting;
+  const classes = ['station-marker',
+    closed ? 'station-marker-closed' : station.bikes === 0 && 'station-marker-empty',
+    station.virtual && 'station-marker-virtual',
+    selected && 'station-marker-selected'].filter(Boolean).join(' ');
+  const count = closed ? '–' : station.bikes > 99 ? '99+' : String(station.bikes);
+  const pill = name
+    ? `<span class="scooter-name station-name" aria-hidden="true"><i></i><b>${escapeHtml(name.app)}</b>${name.walk ? `<span>${escapeHtml(name.walk)}</span>` : ''}</span>`
+    : '';
+  return L.divIcon({
+    className: 'station-marker-wrap',
+    html: `<span class="${classes}" style="--station-color:${providerSurfaceColor(station.provider, '#8e8e93')};--station-ink:${providerInkColor(station.provider)}">`
+      + `<span class="station-plate"><i></i>${count}${pill}</span><span class="station-stem"></span><span class="station-foot"></span></span>`,
+    // What can be pressed is 44 px, as for a scooter; the foot stands on the station.
+    iconSize: [44, 44],
+    iconAnchor: [22, 41],
   });
 }
 
@@ -381,6 +412,7 @@ function MapZoomControls({ mapRef }: { mapRef: { current: L.Map | null } }) {
 // The same empty lists on every render, so that a map without faded scooters does not draw them again.
 const NO_VEHICLES: Vehicle[] = [];
 const NO_CLUSTERS: ScooterCluster[] = [];
+const NO_STATIONS: BikeStation[] = [];
 const NO_LAST_SEEN: Readonly<Record<string, LastSeenStatus>> = {};
 const NO_RULE_ZONES: RuleZoneShape[] = [];
 
@@ -416,6 +448,10 @@ interface MapComponentProps {
   onVehicleSelect: (vehicle: Vehicle) => void;
   selectedParkingId: string | null;
   onParkingSelect: (location: ParkingLocation) => void;
+  /** Bike stations, drawn as signs with their bikes to rent (docs/bikes-beta.md, "Stations"). */
+  stations?: BikeStation[];
+  selectedStationId?: string | null;
+  onStationSelect?: (station: BikeStation) => void;
   /** A click or a tap on the map itself, not on a marker and not at the end of a drag. */
   onMapClick?: () => void;
   /** Phone: what was picked stays in view when the dock grows over it with a card. */
@@ -458,7 +494,7 @@ function groundFont(container: HTMLElement): { family: string; ready: Promise<un
 }
 
 /** The marker of a scooter, by its key, or of a parking bay, by its id, as it is drawn on the map; null when it is not. */
-export type MarkerLookup = (vehicleKey: string | null, parkingId: string | null) => HTMLElement | null;
+export type MarkerLookup = (vehicleKey: string | null, parkingId: string | null, stationId?: string | null) => HTMLElement | null;
 
 export interface MapPopover {
   /** Names the card for screen readers: "Lime scooter", "Dott parking bay". */
@@ -490,6 +526,9 @@ export default function MapComponent({
   onVehicleSelect,
   selectedParkingId,
   onParkingSelect,
+  stations = NO_STATIONS,
+  selectedStationId = null,
+  onStationSelect,
   onMapClick,
   revealAboveDock = false,
   walk = null,
@@ -520,6 +559,8 @@ export default function MapComponent({
   // What each total stands for now: a group gains and loses cities as the map zooms.
   const clusterDataRef = useRef<Map<string, CityGroup>>(new Map());
   const parkingMarkersRef = useRef<Map<string, { marker: L.Marker; signature: string }>>(new Map());
+  const stationMarkersRef = useRef<Map<string, { marker: L.Marker; signature: string }>>(new Map());
+  const stationDataRef = useRef<Map<string, BikeStation>>(new Map());
   const lastSeenMarkersRef = useRef<Map<string, { marker: L.Marker; signature: string; vehicle?: Vehicle }>>(new Map());
   const fadedTipRef = useRef<HTMLDivElement>(null);
   /** The faded scooter whose tip is shown, by its key among lastSeenMarkersRef. */
@@ -541,6 +582,7 @@ export default function MapComponent({
   const onViewportChangeRef = useRef(onViewportChange);
   const onVehicleSelectRef = useRef(onVehicleSelect);
   const onParkingSelectRef = useRef(onParkingSelect);
+  const onStationSelectRef = useRef(onStationSelect);
   const onMapClickRef = useRef(onMapClick);
   const revealAboveDockRef = useRef(revealAboveDock);
   const routeLayerRef = useRef<RouteLayer | null>(null);
@@ -579,6 +621,10 @@ export default function MapComponent({
   useEffect(() => {
     onParkingSelectRef.current = onParkingSelect;
   }, [onParkingSelect]);
+
+  useEffect(() => {
+    onStationSelectRef.current = onStationSelect;
+  }, [onStationSelect]);
 
   useEffect(() => {
     onMapClickRef.current = onMapClick;
@@ -657,6 +703,8 @@ export default function MapComponent({
     const clusterMarkers = clusterMarkersRef.current;
     const clusterData = clusterDataRef.current;
     const parkingMarkers = parkingMarkersRef.current;
+    const stationMarkers = stationMarkersRef.current;
+    const stationData = stationDataRef.current;
     const lastSeenMarkers = lastSeenMarkersRef.current;
     const markerSignatures = markerSignaturesRef.current;
     const lights = lightsRef.current;
@@ -746,6 +794,8 @@ export default function MapComponent({
       clusterMarkers.clear();
       clusterData.clear();
       parkingMarkers.clear();
+      stationMarkers.clear();
+      stationData.clear();
       lastSeenMarkers.clear();
       markerSignatures.clear();
       vehicleDataRef.current.clear();
@@ -795,6 +845,56 @@ export default function MapComponent({
       markers.set(id, { marker, signature });
     }
   }, [frameLng, readyMap, parking, selectedParkingId, t]);
+
+  // Bike stations open in the dock too. Over the scooters, under the selected one; the one whose card is open over all.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!readyMap || !map) return;
+    const markers = stationMarkersRef.current;
+    stationDataRef.current = new Map(stations.map(station => [station.id, station]));
+    for (const [id, entry] of markers) {
+      if (!stationDataRef.current.has(id)) { entry.marker.remove(); markers.delete(id); }
+    }
+    for (const station of stations) {
+      const { id } = station;
+      const app = PROVIDERS[station.provider]?.name ?? station.provider;
+      const place = station.name.trim();
+      const kind = t(station.virtual ? 'station.label.virtual' : 'station.label.dock', { name: app });
+      const title = place ? `${kind} · ${place}` : kind;
+      const label = !station.renting
+        ? t('station.marker.closed', { label: title })
+        : t(isSingular(station.bikes, locale) ? 'station.marker.one' : 'station.marker.other', { label: title, count: formatNumber(station.bikes) });
+      const selected = id === selectedStationId;
+      const distanceM = selected && routeRemainingM !== null ? routeRemainingM : station.distance_m ?? null;
+      const name = selected
+        ? { app: place || app, walk: distanceM === null ? null : t('card.duration', { minutes: formatNumber(walkingMinutes(distanceM)) }) }
+        : null;
+      const at: [number, number] = [station.lat, lngNear(station.lng, frameLng)];
+      const signature = JSON.stringify([station, at, label, selected, name]);
+      const existing = markers.get(id);
+      if (existing?.signature === signature) continue;
+      const icon = createStationIcon(station, selected, name);
+      const zIndexOffset = selected ? 1600 : 1100;
+      if (existing) {
+        // Changed in place, so that a station selected from the keyboard keeps the focus.
+        if (!existing.marker.getLatLng().equals(at)) existing.marker.setLatLng(at);
+        existing.marker.setIcon(icon);
+        existing.marker.setZIndexOffset(zIndexOffset);
+        updateMarkerLabel(existing.marker, label);
+        existing.signature = signature;
+        continue;
+      }
+      const marker = onMarkerPress(
+        L.marker(at, { icon, title: label, zIndexOffset }),
+        () => {
+          const current = stationDataRef.current.get(id);
+          if (current) onStationSelectRef.current?.(current);
+        }
+      ).addTo(map);
+      labelMarker(marker, label);
+      markers.set(id, { marker, signature });
+    }
+  }, [formatNumber, frameLng, locale, readyMap, routeRemainingM, selectedStationId, stations, t]);
 
   // A faded scooter pressed: whose it is, when it was seen, and that it may have moved since. It has
   // nothing to rent: the light of the scooter, when it is found again, has.
@@ -1393,15 +1493,16 @@ export default function MapComponent({
     };
   }, [distanceOrigin, formatNumber, hoverTips, readyMap, selectedVehicleKey, t]);
 
-  const markerElement = useCallback<MarkerLookup>((vehicleKey, parkingId) => {
+  const markerElement = useCallback<MarkerLookup>((vehicleKey, parkingId, stationId = null) => {
     const marker = vehicleKey !== null
       ? vehicleMarkersRef.current.get(vehicleKey)
-      : parkingId !== null ? parkingMarkersRef.current.get(parkingId)?.marker : undefined;
+      : parkingId !== null ? parkingMarkersRef.current.get(parkingId)?.marker
+        : stationId !== null ? stationMarkersRef.current.get(stationId)?.marker : undefined;
     return marker?.getElement() ?? null;
   }, []);
   const popoverAnchor = useCallback(
-    () => markerElement(selectedVehicleKey, selectedParkingId),
-    [markerElement, selectedParkingId, selectedVehicleKey]
+    () => markerElement(selectedVehicleKey, selectedParkingId, selectedStationId),
+    [markerElement, selectedParkingId, selectedStationId, selectedVehicleKey]
   );
   // On a phone the card is in the dock, far from the map: it asks for its marker to hand the focus back.
   useEffect(() => {
@@ -1477,7 +1578,7 @@ export default function MapComponent({
     const card = popoverRef.current;
     if (!readyMap || !map || !card || !hasPopover) return;
     return followMarker(map, card, popoverAnchor);
-  }, [hasPopover, parking, popoverAnchor, readyMap, vehicles]);
+  }, [hasPopover, parking, popoverAnchor, readyMap, stations, vehicles]);
 
   return (
     <>
@@ -1512,7 +1613,7 @@ export default function MapComponent({
         <MarkerPopover
           cardRef={popoverRef}
           label={popover.label}
-          selectionKey={selectedVehicleKey ?? selectedParkingId ?? ''}
+          selectionKey={selectedVehicleKey ?? selectedParkingId ?? selectedStationId ?? ''}
           anchor={popoverAnchor}
         >
           {popover.content}
