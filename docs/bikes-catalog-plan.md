@@ -33,6 +33,7 @@ Free-floating bikes in public feeds, in towns no catalog has (Lime's from its ri
 | Dresden | Lime | 1,230 | an e-bike-only region of Lime's rider map in a scooter town of other operators: on the map since 30 November 2026, `bikesOnly` (docs/lime-app-map.md, "E-bikes") |
 | Urbana–Champaign | Veo (iuc) | 1,093 | |
 | College Station | Veo (tam) | 892 | |
+| Dresden | Voi (zone 384) | 689 | an e-bike-only zone of Voi's rider map in a scooter town of other operators: on the map since 1 December 2026, `bikesOnly` (docs/voi-app-map.md, "Dresden") |
 | Ghent | Dott | 652 | |
 | Colchester | Dott | 552 | |
 | Tuscaloosa | Veo (ala) | 388 | |

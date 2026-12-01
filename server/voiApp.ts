@@ -175,9 +175,9 @@ export class VoiClient {
 interface VoiScooter { id: string; lat: number; lng: number; battery: number | null; vehicle_type?: 'ebike' }
 /**
  * A Voi category that names a bike. The map lists Voi's e-bikes beside its scooters, whatever the query asks
- * (docs/voi-app-map.md), and Voi rents no pedal bike, so each is an e-bike. The repository does not record the
- * category's exact spelling (the tests' "ebike" is the fixture's): "bike" and "ebike", with or without a
- * separator, are taken, and any other category, a cargo bike's or a moped's, stays out.
+ * (docs/voi-app-map.md), and Voi rents no pedal bike, so each is an e-bike. Dresden's zone, of e-bikes alone, named
+ * its 689 "ebike" on 1 December 2026: "bike" and "ebike", with or without a separator, are taken, and any other
+ * category, a cargo bike's or a moped's, stays out.
  */
 const VOI_BIKE = /^e?[-_]?bike$/i;
 /** The scooters and e-bikes of a zone's map, once each. A bike its checks refuse, or of another zone, is left out, never failing the zone. */

@@ -67,8 +67,8 @@ The parser keeps `category === "scooter"`, requires the exact zone id and
 valid coordinates, and deduplicates by vehicle id. Since 29 November 2026 it
 keeps the bikes too, in beta ([bikes-beta.md](bikes-beta.md)), as
 `vehicle_type` `ebike`, as Voi rents no pedal bike: a category of `bike` or
-`ebike`, with or without a separator (the exact spelling is not recorded
-here). A bike of another zone, or one that fails the checks, is left out
+`ebike`, with or without a separator. Dresden's zone named its 689 e-bikes
+`ebike` on 1 December 2026. A bike of another zone, or one that fails the checks, is left out
 rather than failing the zone; any other category stays out. `locked: true`
 is normal for a parked scooter and does not mean it is unavailable.
 
@@ -100,6 +100,11 @@ start and whenever it leaves a scooter out: Voi's scooters there, once they
 are out, belong in a feed of scooters, as its other German towns' are (drop
 `bikesOnly`). The city lists Voi with up to 833 e-scooters and up to 1,000
 e-bikes ([Dresden's sharing page](https://www.dresden.de/de/stadtraum/verkehr/sharing.php)).
+
+Its first read, by the cache at 12:03 UTC on 1 December 2026, held 689
+e-bikes, all of category `ebike`, and no scooter: `scootradar_feed_bikes`
+689, no `scootradar_feed_vehicles`, its state ok. The website, asked for
+bikes in central Dresden, showed 73 of them beside Lime's 160.
 
 ## Validation and official access
 

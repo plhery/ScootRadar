@@ -637,8 +637,10 @@ banned shared scooters, and feeds that were empty when checked.
       city still dates its scooters "from autumn 2026", and lists up to 833
       Voi e-scooters and up to 1,000 e-bikes. Since 1 December 2026, after a
       rider there missed Lime and Voi, the zone is read again for its
-      e-bikes alone (`bikesOnly`), beside Lime's e-bikes (30 November): a
-      scooter there is left out and logged
+      e-bikes alone (`bikesOnly`), beside Lime's e-bikes (30 November): it
+      held 689 e-bikes and still no scooter that day. A scooter there is
+      left out and logged, to move the zone to a scooter feed once Voi's
+      scooters are out
       ([voi-app-map.md](voi-app-map.md#dresden-a-zone-of-e-bikes-alone)).
   - Cottbus shows Dott only. Go Mobility, from Neupetershain, has rented
     e-scooters and e-bikes there since 18 June 2024 (40 scooters and 30
