@@ -1297,9 +1297,17 @@ May 2026 request to make that permanent was undecided as far as found on
   the Bronx, Jersey City and Hoboken (`lyft_us_new_york`, feed `bkn`, a feed
   of bikes alone, Queens and the Bronx being towns of scooters); Divvy 5,392
   in Chicago; Capital Bikeshare 4,287 in its areas around Washington; Bay
-  Wheels 3,414 in San Francisco, whose area is the city's (its stations in
-  Oakland, Berkeley, Emeryville and San Jose wait); Biketown 605 e-bikes in
-  Portland. Citi Bike's 41 stations that say they are not installed, last heard
+  Wheels 3,414 in San Francisco, whose area was the city's; Biketown 605
+  e-bikes in Portland. From 18:40 UTC Bay Wheels has areas at its stations in
+  Oakland, San Jose, Berkeley and Emeryville too, towns of scooters (5,434
+  docked in all at 18:35). A feed of bikes alone now keeps a bike in a town
+  outlined in data/town-outlines.json where its operator has bikes and no
+  scooters: Oakland, Berkeley and Emeryville are outlined, and Lyft has no
+  scooters there, so their bikes would have been dropped as another
+  operator's; so were Capital Bikeshare's in Arlington, Alexandria and College
+  Park, its own areas, its free e-bikes as well (5,564 docked in its areas at
+  18:35, where 4,287 were counted). Its 583 bikes beyond its areas, in Reston
+  and Tysons, are not shown. Citi Bike's 41 stations that say they are not installed, last heard
   from in 1970, are left out. CoGo in Columbus (`cmh`) had no bike out.
   Bluebikes (`lyft_us_boston`, feed `bos`, bikes alone) came at 18:30 UTC:
   4,956 bikes (1,318 e-bikes) at 579 stations renting, in thirteen towns, by

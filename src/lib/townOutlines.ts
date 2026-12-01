@@ -1,6 +1,6 @@
 import catalog from '../../data/town-outlines.json';
 import { boundsContainPoint, boundsIntersect } from '@/lib/geo';
-import { REGIONAL_SCOOTER_SYSTEMS, regionalCityId, serviceAreas, type RegionalScooterSystem } from '@/lib/regionalScooterSystems';
+import { REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_SYSTEMS, regionalCityId, serviceAreas, type RegionalScooterSystem } from '@/lib/regionalScooterSystems';
 import type { MapBounds } from '@/lib/types';
 
 // The boundaries of towns that a rectangle cannot tell from their neighbours, from
@@ -105,14 +105,21 @@ export function outlinedTown<T extends { id: string }>(towns: readonly T[], lat:
   return outline && towns.find(town => town.id === outline.city);
 }
 
-// The towns of each operator, by country: "bird:US" holds every town a Bird feed of the United States serves.
-const OPERATOR_TOWNS = new Map<string, Set<string>>();
-for (const system of REGIONAL_SCOOTER_SYSTEMS) {
-  const key = `${system.provider}:${system.country}`;
-  const towns = OPERATOR_TOWNS.get(key) ?? new Set<string>();
-  for (const area of serviceAreas(system)) towns.add(regionalCityId(system, area));
-  OPERATOR_TOWNS.set(key, towns);
+// The towns of each operator, by country: "bird:US" holds every town a Bird feed of the United States serves. A feed of
+// bikes alone serves its operator's towns of bikes as well: Bay Wheels' stations in Oakland, Berkeley and Emeryville,
+// towns of other operators' scooters, are Lyft's (1 December 2026).
+function operatorTowns(systems: readonly RegionalScooterSystem[]): Map<string, Set<string>> {
+  const byOperator = new Map<string, Set<string>>();
+  for (const system of systems) {
+    const key = `${system.provider}:${system.country}`;
+    const towns = byOperator.get(key) ?? new Set<string>();
+    for (const area of serviceAreas(system)) towns.add(regionalCityId(system, area));
+    byOperator.set(key, towns);
+  }
+  return byOperator;
 }
+const OPERATOR_TOWNS = operatorTowns(REGIONAL_SCOOTER_SYSTEMS);
+const OPERATOR_BIKE_TOWNS = operatorTowns([...REGIONAL_SCOOTER_SYSTEMS, ...REGIONAL_BIKE_SYSTEMS]);
 
 const NEARBY = new Map<string, { outline: TownOutline; served: boolean }[]>();
 
@@ -121,7 +128,7 @@ function nearbyOutlines(system: RegionalScooterSystem): { outline: TownOutline; 
   let outlines = NEARBY.get(system.id);
   if (!outlines) {
     const areas = serviceAreas(system);
-    const served = OPERATOR_TOWNS.get(`${system.provider}:${system.country}`)!;
+    const served = (system.bikesOnly ? OPERATOR_BIKE_TOWNS : OPERATOR_TOWNS).get(`${system.provider}:${system.country}`) ?? new Set();
     outlines = (BY_COUNTRY.get(system.country.toLowerCase()) ?? [])
       .filter(outline => areas.some(area => boundsIntersect(area.bounds, outline.bounds)))
       .map(outline => ({ outline, served: served.has(outline.city) }));

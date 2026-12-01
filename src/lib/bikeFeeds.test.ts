@@ -77,14 +77,15 @@ describe('a feed of bikes alone', () => {
       if (url === `${base}free_bike_status.json`) return response({ version: '2.3', last_updated: Date.now() / 1000, data: { bikes: [
         bike, { ...bike, bike_id: 'docked', station_id: '42' }, { ...bike, bike_id: 'scooter', vehicle_type_id: '3' },
         { ...bike, bike_id: 'classic', vehicle_type_id: '1', current_range_meters: undefined },
-        { ...bike, bike_id: 'oakland', lat: 37.8044, lon: -122.2712 },
+        // Oakland is one of its areas, a town of Lime's scooters; Palo Alto, between them, is in none.
+        { ...bike, bike_id: 'oakland', lat: 37.8044, lon: -122.2712 }, { ...bike, bike_id: 'palo-alto', lat: 37.4419, lon: -122.143 },
       ] } });
       throw new Error(`Unexpected upstream ${url}`);
     }));
     const collected = await independentCollectableFeeds().find(definition => definition.id === bikeFeedId)!.collect();
     expect(collected.vehicles.map(vehicle => [vehicle.vehicle_id, vehicle.vehicle_type, vehicle.station_id]).sort()).toEqual([
       ['lyft_us_san_francisco:classic', 'bike', undefined], ['lyft_us_san_francisco:docked', 'ebike', undefined],
-      ['lyft_us_san_francisco:free', 'ebike', undefined]]);
+      ['lyft_us_san_francisco:free', 'ebike', undefined], ['lyft_us_san_francisco:oakland', 'ebike', undefined]]);
     expect(collected.stations).toEqual([]);
   });
 

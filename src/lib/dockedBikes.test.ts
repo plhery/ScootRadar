@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DOCKED_BIKE_TYPE, DOCKED_EBIKE_TYPE, dockedVehicles, stationCounts, validateDockedStations, withStringIds } from './dockedBikes';
-import { REGIONAL_BIKE_CITIES, REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_CITIES, regionalCityId, regionalSource, serviceAreas } from './regionalScooterSystems';
+import { REGIONAL_BIKE_CITIES, REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_CITIES, SCOOTER_TOWN_BIKE_BOUNDS, regionalCityId, regionalSource, serviceAreas } from './regionalScooterSystems';
 import { independentCollectableFeeds } from './scooterFeeds';
+import { outlinedTown, systemServesPoint } from './townOutlines';
 import { buildCityOverview, querySnapshot, type FeedSnapshot, type MobilitySnapshot } from './scooterSnapshots';
 import { upstreamJsonCache } from './upstreamJsonCache';
 
@@ -123,6 +124,22 @@ describe('a docked bike share', () => {
       'Watertown', 'Revere', 'Arlington', 'Chelsea', 'Malden'].map(town => `us:ma:${town}`));
     expect(REGIONAL_BIKE_CITIES.map(city => city.id)).toEqual(expect.arrayContaining(towns));
     expect(REGIONAL_SCOOTER_CITIES.filter(city => city.id.startsWith('us:ma:'))).toEqual([]);
+  });
+
+  it('is Bay Wheels in San Francisco and at its stations of the East Bay and San Jose, towns of scooters', () => {
+    const bayWheels = REGIONAL_BIKE_SYSTEMS.find(system => system.id === 'lyft_us_san_francisco')!;
+    const towns = serviceAreas(bayWheels).map(area => regionalCityId(bayWheels, area));
+    expect(towns).toEqual(['us:ca:San Francisco', 'us:ca:Oakland', 'us:ca:San Jose', 'us:ca:Berkeley', 'us:ca:Emeryville']);
+    expect(REGIONAL_SCOOTER_CITIES.filter(city => towns.includes(city.id))).toHaveLength(5);
+    expect(REGIONAL_BIKE_CITIES.filter(city => towns.includes(city.id))).toEqual([]);
+    // Its stations reach a little past Oakland's scooters, to the east.
+    expect(SCOOTER_TOWN_BIKE_BOUNDS.get('us:ca:Oakland')?.east).toBe(-122.1965);
+    // Oakland, Berkeley and Emeryville have outlines, and Lyft no scooters there: its bikes are kept, being Lyft's towns of bikes.
+    for (const [lat, lng, town] of [[37.82489, -122.26044, 'us:ca:Oakland'], [37.86282, -122.2903, 'us:ca:Berkeley'],
+      [37.83119, -122.28563, 'us:ca:Emeryville'], [37.3393, -121.88994, undefined]] as const) {
+      expect(outlinedTown(REGIONAL_SCOOTER_CITIES.filter(city => city.country === 'US'), lat, lng)?.id).toBe(town);
+      expect(systemServesPoint(bayWheels, lat, lng), `${lat}, ${lng}`).toBe(true);
+    }
   });
 
   it('is collected as a bike at its station for each its station status counts, with its stations', async () => {

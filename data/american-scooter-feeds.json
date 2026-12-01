@@ -1822,12 +1822,84 @@
         -122.4194
       ],
       "bounds": {
-        "south": 37.6991,
-        "north": 37.8216,
+        "south": 37.306,
+        "north": 37.8883,
         "west": -122.5259,
-        "east": -122.3469
+        "east": -121.8606
       },
       "discoveryUrl": "https://gbfs.lyft.com/gbfs/2.3/bay/gbfs.json",
+      "areas": [
+        {
+          "city": "San Francisco",
+          "region": "CA",
+          "center": [
+            37.7749,
+            -122.4194
+          ],
+          "bounds": {
+            "south": 37.6991,
+            "north": 37.8216,
+            "west": -122.5259,
+            "east": -122.3469
+          }
+        },
+        {
+          "city": "Oakland",
+          "region": "CA",
+          "center": [
+            37.8044,
+            -122.2712
+          ],
+          "bounds": {
+            "south": 37.7712,
+            "north": 37.8532,
+            "west": -122.2991,
+            "east": -122.1965
+          }
+        },
+        {
+          "city": "San Jose",
+          "region": "CA",
+          "center": [
+            37.3382,
+            -121.8863
+          ],
+          "bounds": {
+            "south": 37.306,
+            "north": 37.3742,
+            "west": -121.9225,
+            "east": -121.8606
+          }
+        },
+        {
+          "city": "Berkeley",
+          "region": "CA",
+          "center": [
+            37.8715,
+            -122.273
+          ],
+          "bounds": {
+            "south": 37.8467,
+            "north": 37.8883,
+            "west": -122.3153,
+            "east": -122.2473
+          }
+        },
+        {
+          "city": "Emeryville",
+          "region": "CA",
+          "center": [
+            37.8313,
+            -122.2852
+          ],
+          "bounds": {
+            "south": 37.8267,
+            "north": 37.8514,
+            "west": -122.3078,
+            "east": -122.2753
+          }
+        }
+      ],
       "bikesOnly": true,
       "dockedBikes": true
     },
