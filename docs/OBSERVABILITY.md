@@ -668,9 +668,11 @@ data. Since 6 November 2026:
   one once it has moved further, as after a ride. One of Bird's, Spin's or Bolt's own
   GBFS feeds, whose licences cap how long their data may be kept, gets a new one after
   5 minutes missing (`PUBLIC_ID_CAPPED_KEPT_MS`). The ids are saved beside the
-  snapshot in `public-ids.json`, every minute and on shutdown, and a restart takes
-  back those still in their time, so a deploy keeps them, but for a scooter first
-  named after the old cache's last save. Until 10 November 2026 (ece051cc) they lived
+  snapshot in `public-ids.json`, every five minutes and on shutdown, and a restart
+  takes back those still in their time, so a deploy keeps them, but for a scooter
+  first named after the old cache's last save and those of the capped feeds, which
+  are not saved. Until 1 December 2026 they were saved every minute, 7.9 MB each
+  time, when 93 of the 67,682 ids had been in an answer in the last five minutes. Until 10 November 2026 (ece051cc) they lived
   in memory only: a scooter missing for 5 minutes got a new id, and a restart renewed
   them all. The web, iPhone and Android apps follow a scooter to its new id (one of its
   operator within 15 m of where it stood), as they did for Bird's and Pony's own

@@ -63,7 +63,8 @@ export interface PublicVehicleIds {
  * up to PUBLIC_ID_KEPT_MS, and a new one once it has moved further. One that comes back where it stood after a
  * ride nobody saw keeps its id, which says no more than that it stands there again. The apps follow a scooter to
  * its new id: one of its operator's standing within a few metres of where it stood. The cache saves them beside
- * the snapshot, with it, and a restart takes them back (writePublicVehicleIds), so a deploy renames none.
+ * the snapshot every five minutes, and a restart takes them back (writePublicVehicleIds), so a deploy renames only
+ * the scooters that got an id since.
  *
  * `capped` tells a scooter of a feed with a licence's cap on keeping its data by its id (PUBLIC_ID_CAPPED_KEPT_MS).
  */

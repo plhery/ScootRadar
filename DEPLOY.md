@@ -458,14 +458,25 @@ Traefik sends the old container requests until Docker finds it unhealthy, so it
 answers them as before for 30 seconds (`DRAIN_MS` in
 `server/scooter-cache.ts`) while `/health` and `/ready` answer 503 with
 `"draining": true`. Ten failed checks two seconds apart make it unhealthy in
-about 21 seconds, and Traefik reloads within two more. Then it saves the
-snapshot and exits. Until 30 October 2026 it closed at once, and Traefik
+about 21 seconds, and Traefik reloads within two more. Then it exits, saving
+the snapshot only if the volume is still its own (below). Until 30 October 2026 it closed at once, and Traefik
 answered 46 requests with a 502 in four days. The first deploy that drained,
 e7df8f69's that day, had none: Traefik stopped sending the old container
 requests 19.5 seconds after SIGTERM, and Coolify had removed it after 36. A
 slower health check needs a longer drain, and the stop grace period must cover
 the drain and the save. The exit also waits for requests still running, up to
 their 10-second timeout.
+
+The new container claims the volume once it has restored, in `/data/owner.json`
+(`server/volumeClaim.ts`), and renews the claim at each save, logged as
+`volume_claimed` with the start of the cache it took it from. The old one then
+saves nothing, its save on stopping included, and logs `volume_handed_over`.
+Saved a feed to a file, the snapshot would otherwise get the old container's
+feeds after the new one had restored, as on 1 December 2026, with three saves
+from 09:01:35 to 09:02:53 UTC, and the new one would take them for its own
+until those feeds changed. A claim three minutes without renewal
+(`CLAIM_STALE_MS`), as a new container's that failed its health check and was
+removed, goes to the next cache to save.
 
 The cache keeps an idle connection for 100 seconds (`KEEP_ALIVE_MS` in
 `server/snapshotServer.ts`), longer than Traefik's 90. With Node's default 5

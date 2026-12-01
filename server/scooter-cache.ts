@@ -21,6 +21,7 @@ import { FeedScheduler, restoredFrom, type CollectionAttention } from './feedSch
 import { withinCollection } from './sweeps';
 import { COLD_WAIT_MS, createSnapshotServer } from './snapshotServer';
 import { createSnapshotStore, readFeedStates, saveAtomically, writeFeedStates } from './snapshotFile';
+import { claimVolume } from './volumeClaim';
 import { collectSnapshotFeed } from './collectFeed';
 import { createFeedStateLog, expiredBeside, expiredReportDelay, feedState, restoredFailures, stalledAt, waitOutCurfew, type FeedCadence,
   type FeedFailure, type FeedStateEntry } from './feedStateLog';
@@ -112,6 +113,11 @@ const snapshotPath = process.env.SCOOTER_SNAPSHOT_PATH ?? '/data/scooters.json';
 const temporaryDirectory = join(dirname(snapshotPath), 'tmp');
 // The snapshot, a feed to a file (createSnapshotStore).
 const snapshotStore = createSnapshotStore(join(dirname(snapshotPath), 'snapshot'), temporaryDirectory, snapshotPath);
+// Which cache saves into the volume: the newest to start, once it has restored (claimVolume). The old container of a
+// deploy saves nothing after that, its save on stopping included.
+const volumeClaim = claimVolume(join(dirname(snapshotPath), 'owner.json'), temporaryDirectory, Date.now());
+// Whether this cache last found the volume claimed by a newer one, for each handover to be logged once.
+let handedOver = false;
 // Each feed's state, and any expiry Sentry is still to hear of, saved beside the snapshot with it
 // and restored after a restart (createFeedStateLog).
 const feedStatesPath = join(dirname(snapshotPath), 'feed-states.json');
@@ -119,8 +125,8 @@ const feedStatesPath = join(dirname(snapshotPath), 'feed-states.json');
 // restored after a restart: its additions stand across a deploy, until too old, rather than none until a new
 // sweep has ended, by night until someone looks.
 const birdSupplementsPath = join(dirname(snapshotPath), 'bird-supplements.json');
-// The ids the answers give scooters (publicVehicleIds.ts), saved beside the snapshot with it and restored
-// after a restart: a deploy renames no scooter.
+// The ids the answers give scooters (publicVehicleIds.ts), saved beside the snapshot every IDS_SAVE_EVERY_MS and
+// restored after a restart: a deploy renames only the scooters that got an id since.
 const publicIdsPath = join(dirname(snapshotPath), 'public-ids.json');
 // The views each Lime group's sweeps read (LimePlans in limeApp.ts), saved beside the snapshot with it and restored
 // after a restart: a deploy does not send each group's next sweep through its capped views again.
@@ -134,6 +140,12 @@ const visitorCountsPath = join(dirname(snapshotPath), 'visitor-counts.json');
 // whole every five seconds, 150,000 vehicles took 0.6 s of every five, and 300,000 a gigabyte of memory
 // each time; saved whole every minute, 1.2 million took 2.5 s and wrote 320 MB, 460 GB a day.
 const SAVE_EVERY_MS = 60_000;
+// The public ids are saved every five minutes and on shutdown, rather than each minute with the snapshot: at 09:19
+// UTC on 1 December 2026 the file held 67,682 ids, 7.9 MB, of which 93 had been in an answer in the last five
+// minutes. A restart gives a new id to a scooter that got its first since the last save, and the apps follow it to
+// that (publicVehicleIds.ts). Those of the capped feeds, kept five minutes at most, are not saved.
+const IDS_SAVE_EVERY_MS = 5 * 60_000;
+let idsSavedAt = -Infinity;
 // The snapshot's checks run every five seconds; each drops the capped data that would pass its cap
 // before the next.
 const TICK_MS = 5_000;
@@ -335,6 +347,31 @@ try {
     reportError('restore:lime-plans', error);
   }
 }
+// Restored: the volume is this cache's from now on, and the old container of a deploy stops saving into it.
+await holdsVolume(Date.now());
+
+/**
+ * Whether this cache may save into the volume now (claimVolume). It may when the claim can't be read or written, as
+ * before there was one: the saves then fail or succeed as they would have.
+ */
+async function holdsVolume(now: number): Promise<boolean> {
+  try {
+    const { held, from } = await volumeClaim.hold(now);
+    if (!held && !handedOver) {
+      handedOver = true;
+      console.log(JSON.stringify({ event: 'volume_handed_over', to: new Date(from!.startedAt).toISOString() }));
+    } else if (held && from) {
+      handedOver = false;
+      console.log(JSON.stringify({ event: 'volume_claimed', from: new Date(from.startedAt).toISOString(),
+        renewedSecondsAgo: Math.round((now - from.renewedAt) / 1000) }));
+    }
+    return held;
+  } catch (error) {
+    console.error('Volume claim failed', error);
+    reportError('persist:claim', error);
+    return true;
+  }
+}
 
 function publish() {
   const now = Date.now();
@@ -511,8 +548,10 @@ async function persist(final = false) {
   const saved = { ...snapshot, overview: baseOverview ?? snapshot.overview };
   const kept = (feed: FeedSnapshot) => retained(feed, now + 2 * SAVE_EVERY_MS, retentionCap(feed.id));
   const states = logFeedStates.saved(), discovered = discoveredAt, silences = workerSilences(now), looks = rydeViews?.savedLooks(now), sweeps = savedBirdSupplements(),
-    ids = vehicleIds.saved(now, 2 * SAVE_EVERY_MS), plans = limePlans.saved(), networkCounts = visitors.savedCounts(now);
+    ids = final || now - idsSavedAt >= IDS_SAVE_EVERY_MS ? vehicleIds.saved(now, 2 * IDS_SAVE_EVERY_MS) : undefined,
+    plans = limePlans.saved(), networkCounts = visitors.savedCounts(now);
   persisting = (async () => {
+    if (!await holdsVolume(now)) return;
     try {
       const started = performance.now();
       const written = await snapshotStore.save(saved, kept);
@@ -535,11 +574,14 @@ async function persist(final = false) {
       console.error('Bird supplement persistence failed', error);
       reportError('persist:bird-supplements', error);
     }
-    try {
-      await saveAtomically(publicIdsPath, temporaryDirectory, 'public-ids', path => writePublicVehicleIds(path, ids, now));
-    } catch (error) {
-      console.error('Public id persistence failed', error);
-      reportError('persist:public-ids', error);
+    if (ids) {
+      try {
+        await saveAtomically(publicIdsPath, temporaryDirectory, 'public-ids', path => writePublicVehicleIds(path, ids, now));
+        idsSavedAt = now;
+      } catch (error) {
+        console.error('Public id persistence failed', error);
+        reportError('persist:public-ids', error);
+      }
     }
     if (networkCounts) {
       try {
