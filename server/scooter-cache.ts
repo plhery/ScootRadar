@@ -631,11 +631,19 @@ async function discover() {
 // before, should it fail now (listedNationalFeeds); discovery replaces them with its catalog.
 // The others come with the code, so one it no longer has goes now, whatever the registry answers:
 // Dott's feed renamed Estepona on 31 October 2026 counted twice beside the old one's saved scooters.
+// Each start held the event loop 1.0 to 1.7 seconds after the volume was claimed, before the server listened
+// (event_loop_held, December 2026): startup_steps says which of these steps it was.
+const startupFrom = performance.now();
 const restoredNational = [...records.values()].filter(feed => feed.source === 'national')
   .map(feed => feed.id.slice(feed.id.indexOf(':') + 1));
-setDefinitions(withAppCollectors([...listedNationalFeeds(restoredNational), ...independentCollectableFeeds()]), feed => feed.source !== 'national');
+const startupCollected = withAppCollectors([...listedNationalFeeds(restoredNational), ...independentCollectableFeeds()]);
+const startupListed = performance.now();
+setDefinitions(startupCollected, feed => feed.source !== 'national');
+const startupDefined = performance.now();
 scheduler.start();
+const startupScheduled = performance.now();
 void discover();
+const startupDiscovering = performance.now();
 // Sentry hears of a feed still expired after 5 minutes, 15 for Voi's Swiss feed, 30 for one swept
 // slowly on purpose, as the app maps, or for one its host refuses for asking too often (429), 3 hours
 // for NRW.Mobidrom's while it still answers, or an hour for a national feed Lime's groups stand by for
@@ -681,6 +689,12 @@ function reportRydeWorkerSilent(now: number) {
   const feeds = snapshot.feeds.filter(feed => workerOf.get(feed.id) === rydeBridge);
   reportWorkerSilent(RYDE_WORKER, silentSince, { total: feeds.length,
     expired: feeds.filter(feed => expiredBeside(feed, now, cadence)).length }, now, rydeBridge.silenceCause(now));
+}
+{
+  const ms = (from: number, to: number) => Math.round(to - from);
+  console.log(JSON.stringify({ event: 'startup_steps', listMs: ms(startupFrom, startupListed),
+    defineMs: ms(startupListed, startupDefined), scheduleMs: ms(startupDefined, startupScheduled),
+    discoverMs: ms(startupScheduled, startupDiscovering), restMs: ms(startupDiscovering, performance.now()) }));
 }
 server.listen(Number(process.env.PORT ?? 3001), '0.0.0.0', () => console.log('Scooter snapshot API listening'));
 function shutDown() {
