@@ -62,6 +62,8 @@ const PROVIDER_DEFINITIONS = {
   bicimad: { name: "BiciMAD", color: "#0070c8", initial: "BM", app: { link: "https://www.bicimad.com/", appStoreId: 1263402487 }, bikesOnly: true },
   villo: { name: "Villo!", color: "#1f2a7a", initial: "Vi", app: { link: "https://www.villo.be/", appStoreId: 1461467617 }, bikesOnly: true },
   velov: { name: "Vélo’v", color: "#e00028", initial: "Vv", app: { link: "https://velov.grandlyon.com/", appStoreId: 1356108037 }, bikesOnly: true },
+  hellocycling: { name: "HELLO CYCLING", color: "#9c6600", initial: "HC", app: { link: "https://www.hellocycling.jp/", appStoreId: 1216653677 }, bikesOnly: true },
+  docomo: { name: "docomo bike share", color: "#cc0033", initial: "Dc", app: { link: "https://docomo-cycle.jp/", appStoreId: 1475196715 }, bikesOnly: true },
 } as const;
 
 export type ProviderKey = keyof typeof PROVIDER_DEFINITIONS;
@@ -76,6 +78,7 @@ export const SWISS_PROVIDER_KEYS: readonly ProviderKey[] = ["bolt","bird","dott"
 const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: string[] }> = {
   bike_share_toronto: {"prefixes":["bike_share_toronto"]},
   ride_mobility: {"prefixes":["ride_mobility"]},
+  hellocycling: {"prefixes":["hellocycling"]},
   kickgoing: {"prefixes":["kickgoing_"]},
   publibike: {"exact":["velospot"],"prefixes":["publibike"]},
   bolt_hopp: {"prefixes":["bolt_hopp"]},
@@ -97,6 +100,7 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   swabi: {"prefixes":["swabi_"]},
   velib: {"prefixes":["velib_"]},
   bicing: {"prefixes":["bicing"]},
+  docomo: {"prefixes":["docomo"]},
   beryl: {"prefixes":["beryl"]},
   hoppy: {"prefixes":["hoppy"]},
   saham: {"prefixes":["saham"]},
@@ -245,4 +249,15 @@ export const RENTAL_LINK_POLICIES: Record<string, RentalLinkPolicy> = {
   // Vélo'v, the Métropole de Lyon's docked bike share, is JCDecaux's (Cyclocity). Its feed (GBFS 3.0) lists no bike and
   // links no station: Open in opens the app's store page.
   velov: { schemes: [], httpsHosts: [] },
+  // HELLO CYCLING is OpenStreet's docked bike share across Japan, all e-bikes at its ports (stations). Its feed (GBFS
+  // 2.3, on ODPT, api-public.odpt.org/api/v4/gbfs/hellocycling) lists no bike and links each port on
+  // www.hellocycling.jp/app/port/detail/, which its Android app claims (assetlinks.json) and which opens the port's
+  // page on an iPhone (the site publishes no apple-app-site-association); its app's scheme is hellocycling://. Its
+  // yellow, #f8b800 on its icon, is darkened to amber to read under white initials (4.9 to 1).
+  hellocycling: { schemes: ["hellocycling"], httpsHosts: ["hellocycling.jp"] },
+  // docomo bike share is Docomo Bikeshare's docked bike share in Tokyo and other towns of Japan, its app now named
+  // NOLL. Its feed (GBFS 2.3, on ODPT, api-public.odpt.org/api/v4/gbfs/docomo-cycle; docomo-cycle-tokyo is the same
+  // stations in Tokyo alone) lists no bike, names no vehicle type and links no station: Open in opens the app's store
+  // page. Its red is docomo's own.
+  docomo: { schemes: [], httpsHosts: [] },
 };

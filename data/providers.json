@@ -538,5 +538,25 @@
     "systemIds": { "prefixes": ["velov"] },
     "app": { "link": "https://velov.grandlyon.com/", "appStoreId": 1356108037, "googlePlayId": "com.jcdecaux.vls.lyon" },
     "rental": { "schemes": [], "hosts": [], "note": "Vélo'v, the Métropole de Lyon's docked bike share, is JCDecaux's (Cyclocity). Its feed (GBFS 3.0) lists no bike and links no station: Open in opens the app's store page." }
+  },
+  {
+    "key": "hellocycling",
+    "name": "HELLO CYCLING",
+    "color": "#9c6600",
+    "initial": "HC",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["hellocycling"] },
+    "app": { "link": "https://www.hellocycling.jp/", "appStoreId": 1216653677, "googlePlayId": "jp.hellocycling.hellocycling" },
+    "rental": { "schemes": ["hellocycling"], "hosts": ["hellocycling.jp"], "note": "HELLO CYCLING is OpenStreet's docked bike share across Japan, all e-bikes at its ports (stations). Its feed (GBFS 2.3, on ODPT, api-public.odpt.org/api/v4/gbfs/hellocycling) lists no bike and links each port on www.hellocycling.jp/app/port/detail/, which its Android app claims (assetlinks.json) and which opens the port's page on an iPhone (the site publishes no apple-app-site-association); its app's scheme is hellocycling://. Its yellow, #f8b800 on its icon, is darkened to amber to read under white initials (4.9 to 1)." }
+  },
+  {
+    "key": "docomo",
+    "name": "docomo bike share",
+    "color": "#cc0033",
+    "initial": "Dc",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["docomo"] },
+    "app": { "link": "https://docomo-cycle.jp/", "appStoreId": 1475196715, "googlePlayId": "jp.docomo_cycle.bikeshare" },
+    "rental": { "schemes": [], "hosts": [], "note": "docomo bike share is Docomo Bikeshare's docked bike share in Tokyo and other towns of Japan, its app now named NOLL. Its feed (GBFS 2.3, on ODPT, api-public.odpt.org/api/v4/gbfs/docomo-cycle; docomo-cycle-tokyo is the same stations in Tokyo alone) lists no bike, names no vehicle type and links no station: Open in opens the app's store page. Its red is docomo's own." }
   }
 ]

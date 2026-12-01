@@ -55,6 +55,8 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
     case bicimad
     case villo
     case velov
+    case hellocycling
+    case docomo
 
     var id: String { rawValue }
 
@@ -111,6 +113,8 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         case .bicimad: "BiciMAD"
         case .villo: "Villo!"
         case .velov: "Vélo’v"
+        case .hellocycling: "HELLO CYCLING"
+        case .docomo: "docomo bike share"
         }
     }
 
@@ -167,6 +171,8 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         case .bicimad: "BM"
         case .villo: "Vi"
         case .velov: "Vv"
+        case .hellocycling: "HC"
+        case .docomo: "Dc"
         }
     }
 
@@ -205,6 +211,8 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         case .bicimad: OperatorApp(link: URL(string: "https://www.bicimad.com/")!, appStore: URL(string: "https://apps.apple.com/app/id1263402487")!)
         case .villo: OperatorApp(link: URL(string: "https://www.villo.be/")!, appStore: URL(string: "https://apps.apple.com/app/id1461467617")!)
         case .velov: OperatorApp(link: URL(string: "https://velov.grandlyon.com/")!, appStore: URL(string: "https://apps.apple.com/app/id1356108037")!)
+        case .hellocycling: OperatorApp(link: URL(string: "https://www.hellocycling.jp/")!, appStore: URL(string: "https://apps.apple.com/app/id1216653677")!)
+        case .docomo: OperatorApp(link: URL(string: "https://docomo-cycle.jp/")!, appStore: URL(string: "https://apps.apple.com/app/id1475196715")!)
         default: nil
         }
     }
@@ -264,12 +272,15 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         case .bicimad: UIColor(red: 0.000000, green: 0.439216, blue: 0.784314, alpha: 1)
         case .villo: UIColor(red: 0.121569, green: 0.164706, blue: 0.478431, alpha: 1)
         case .velov: UIColor(red: 0.878431, green: 0.000000, blue: 0.156863, alpha: 1)
+        case .hellocycling: UIColor(red: 0.611765, green: 0.400000, blue: 0.000000, alpha: 1)
+        case .docomo: UIColor(red: 0.800000, green: 0.000000, blue: 0.200000, alpha: 1)
         }
     }
 
     private static let systemIDMatchers: [(provider: ScooterProvider, exact: [String], prefixes: [String])] = [
         (.bike_share_toronto, [], ["bike_share_toronto"]),
         (.ride_mobility, [], ["ride_mobility"]),
+        (.hellocycling, [], ["hellocycling"]),
         (.kickgoing, [], ["kickgoing_"]),
         (.publibike, ["velospot"], ["publibike"]),
         (.bolt_hopp, [], ["bolt_hopp"]),
@@ -291,6 +302,7 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         (.swabi, [], ["swabi_"]),
         (.velib, [], ["velib_"]),
         (.bicing, [], ["bicing"]),
+        (.docomo, [], ["docomo"]),
         (.beryl, [], ["beryl"]),
         (.hoppy, [], ["hoppy"]),
         (.saham, [], ["saham"]),
@@ -433,6 +445,18 @@ extension ScooterRentalLinkPolicy {
         // Vélo'v, the Métropole de Lyon's docked bike share, is JCDecaux's (Cyclocity). Its feed (GBFS 3.0) lists no
         // bike and links no station: Open in opens the app's store page.
         "velov": ProviderPolicy(schemes: [], httpsHosts: []),
+        // HELLO CYCLING is OpenStreet's docked bike share across Japan, all e-bikes at its ports (stations). Its feed
+        // (GBFS 2.3, on ODPT, api-public.odpt.org/api/v4/gbfs/hellocycling) lists no bike and links each port on
+        // www.hellocycling.jp/app/port/detail/, which its Android app claims (assetlinks.json) and which opens the
+        // port's page on an iPhone (the site publishes no apple-app-site-association); its app's scheme is
+        // hellocycling://. Its yellow, #f8b800 on its icon, is darkened to amber to read under white initials (4.9 to
+        // 1).
+        "hellocycling": ProviderPolicy(schemes: ["hellocycling"], httpsHosts: ["hellocycling.jp"]),
+        // docomo bike share is Docomo Bikeshare's docked bike share in Tokyo and other towns of Japan, its app now
+        // named NOLL. Its feed (GBFS 2.3, on ODPT, api-public.odpt.org/api/v4/gbfs/docomo-cycle; docomo-cycle-tokyo is
+        // the same stations in Tokyo alone) lists no bike, names no vehicle type and links no station: Open in opens
+        // the app's store page. Its red is docomo's own.
+        "docomo": ProviderPolicy(schemes: [], httpsHosts: []),
     ]
 }
 

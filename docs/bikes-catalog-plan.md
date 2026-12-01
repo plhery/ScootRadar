@@ -261,6 +261,17 @@ provider the live apps don't know, so its feed waits for that release.
 Their colours are their own, darkened or lightened where white initials would not read (4.8 to 12.6 to 1), and Call a
 Bike's is DB's darker red, so as not to be taken for Zeus's.
 
+Japan's two, checked at about 19:55 UTC the same evening and in data/providers.json for 1.5.5 too, their feeds held as
+the others':
+
+- **HELLO CYCLING** (`hellocycling`, OpenStreet): `https://api-public.odpt.org/api/v4/gbfs/hellocycling/gbfs.json` (GBFS
+  2.3, on ODPT), 55,427 bikes, all e-bikes (its one type), at 15,923 ports (stations) across Japan, 15,207 of them
+  renting; no vehicle feed, so a docked share. Each port links on www.hellocycling.jp/app/port/detail/<id>, which its
+  Android app claims; an iPhone opens the port's page. Its yellow is darkened to amber for white initials.
+- **docomo bike share** (`docomo`, its app now named NOLL): `https://api-public.odpt.org/api/v4/gbfs/docomo-cycle/gbfs.json`,
+  21,798 bikes at 6,200 stations, a docked share with no vehicle types and no links. Its `docomo-cycle-tokyo` feed is
+  1,939 of the same stations (every id is in the national feed), so the national feed alone is read.
+
 ## Decisions for the user
 
 1. **Bike towns with Scooters chosen:** found by search, with a dock that offers bikes. Answered: the user approved
