@@ -185,6 +185,15 @@
   box-shadow: none;
 }
 
+/* A dock's own name can be long ("Riverside/Norwich Train Station", Beryl's in Norwich): cut short, so that its walk
+   stays beside it on a phone, where a sign at the middle of the map left the name to run off the screen. The card
+   says it whole. */
+.station-name b {
+  max-width: 8em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .leaflet-top {
   top: calc(var(--sat) + 8px);
 }

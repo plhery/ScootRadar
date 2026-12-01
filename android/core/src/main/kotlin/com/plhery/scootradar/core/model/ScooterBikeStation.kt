@@ -39,6 +39,18 @@ data class ScooterBikeStation(
     /** The station's own name, without the spaces some feeds leave around it; empty for a virtual one. */
     val place: String get() = name.trim()
 
+    /**
+     * The name the sign says beside it while its card is open: past 14 characters, its first 13 and "…", as the website
+     * cuts it at 8em, so that the walk stays beside it on a phone ("Riverside/Nor…" for Beryl's Riverside/Norwich Train
+     * Station). The card says it whole.
+     */
+    val signName: String
+        get() {
+            val place = place
+            if (place.codePointCount(0, place.length) <= SIGN_NAME_LENGTH) return place
+            return place.substring(0, place.offsetByCodePoints(0, SIGN_NAME_LENGTH - 1)).trimEnd() + "…"
+        }
+
     /** "Beryl station", or "Lime parking spot" for a virtual one: the card's title. */
     val title: String
         get() = stringFormat(
@@ -136,3 +148,6 @@ data class ScooterBikeStation(
         openLink: suspend (url: URI, appOnly: Boolean) -> Boolean,
     ): ScooterRentalOpening? = openRental(rentalURLs, providerInfo, openRentalLink, openLink)
 }
+
+/** The most characters of its name a station's sign says, with "…" for one longer ([ScooterBikeStation.signName]). */
+private const val SIGN_NAME_LENGTH = 14

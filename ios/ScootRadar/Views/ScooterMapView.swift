@@ -913,7 +913,7 @@ struct ScooterMapView: UIViewRepresentable {
             let isSelected = station.id == appliedStationID
             let pill = isSelected ? ScooterNamePillView.Content(
                 provider: station.providerInfo,
-                name: station.place ?? station.providerInfo?.briefName ?? station.providerName,
+                name: station.signName ?? station.providerInfo?.briefName ?? station.providerName,
                 time: parent.stationWalkMinutes.map { String(format: String(localized: "%lld min"), Int64($0)) },
                 isFilled: true,
                 isDark: isDark,

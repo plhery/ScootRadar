@@ -1271,7 +1271,7 @@ class ScooterMarkerScene(
      */
     fun stationPill(station: ScooterBikeStation): ScooterMarkerArt.PillContent? {
         if (station.id != appliedStationID) return null
-        val name = station.place.ifEmpty { station.providerName }
+        val name = station.signName.ifEmpty { station.providerName }
         return ScooterMarkerArt.PillContent(station.providerInfo, name, stationWalk, isFilled = false, isDark = isDark)
     }
 

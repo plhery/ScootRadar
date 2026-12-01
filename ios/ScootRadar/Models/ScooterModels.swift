@@ -755,6 +755,18 @@ struct ScooterBikeStation: Identifiable, Equatable, Sendable {
         return place.isEmpty ? nil : place
     }
 
+    /// The most characters of its name the sign says, with "…" for one longer (`signName`).
+    static let signNameLength = 14
+
+    /// The name the sign says beside it while its card is open: past 14 characters, its first 13 and "…", as the
+    /// website cuts it at 8em, so that the walk stays beside it on a phone ("Riverside/Nor…" for Beryl's
+    /// Riverside/Norwich Train Station). The card says it whole.
+    var signName: String? {
+        guard let place else { return nil }
+        guard place.count > Self.signNameLength else { return place }
+        return String(place.prefix(Self.signNameLength - 1)).trimmingCharacters(in: .whitespaces) + "…"
+    }
+
     var isClosed: Bool { !isRenting }
 
     var signState: SignState {

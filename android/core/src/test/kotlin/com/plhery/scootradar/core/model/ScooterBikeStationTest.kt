@@ -82,6 +82,21 @@ class ScooterBikeStationTest {
     }
 
     @Test
+    fun aLongNameIsCutShortOnTheSignAsOnTheWebsite() {
+        // Beryl's in Norwich: the website shows "Riverside/Nor… 1 min" beside it.
+        val long = station(name = "Riverside/Norwich Train Station")
+        assertEquals("Riverside/Nor…", long.signName)
+        assertEquals("Riverside/Norwich Train Station", long.place)
+        assertEquals("Old Street", station(name = " Old Street ").signName)
+        assertEquals("Fourteen chars", station(name = "Fourteen chars").signName)
+        // No space before the ellipsis, and a character outside the BMP is never cut in two.
+        assertEquals("Gare de Lille…", station(name = "Gare de Lille Flandres").signName)
+        assertEquals("Library Road…", station(name = "Library Road North").signName)
+        assertEquals("\uD83D\uDEB2\uD83D\uDEB2 Velo Stati…", station(name = "\uD83D\uDEB2\uD83D\uDEB2 Velo Station Nord").signName)
+        assertEquals("", station(name = "", isVirtual = true).signName)
+    }
+
+    @Test
     fun aStationsSignCountsItsBikesToRent() {
         assertEquals("4", station().signCount)
         assertEquals("0", station(bikes = 0).signCount)
