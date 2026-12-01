@@ -74,6 +74,7 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
     case mobi
     case ovfiets
     case bluebike
+    case santander_cycles
 
     var id: String { rawValue }
 
@@ -149,6 +150,7 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         case .mobi: "Mobi by Rogers"
         case .ovfiets: "OV-fiets"
         case .bluebike: "Blue-bike"
+        case .santander_cycles: "Santander Cycles"
         }
     }
 
@@ -224,6 +226,7 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         case .mobi: "Mo"
         case .ovfiets: "OV"
         case .bluebike: "BB"
+        case .santander_cycles: "SC"
         }
     }
 
@@ -281,6 +284,7 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         case .mobi: OperatorApp(link: URL(string: "https://www.mobibikes.ca/")!, appStore: URL(string: "https://apps.apple.com/app/id1076524221")!)
         case .ovfiets: OperatorApp(link: URL(string: "https://www.ns.nl/ov-fiets")!, appStore: URL(string: "https://apps.apple.com/app/id370362301")!)
         case .bluebike: OperatorApp(link: URL(string: "https://blue-bike.be/")!, appStore: URL(string: "https://apps.apple.com/app/id6448990220")!)
+        case .santander_cycles: OperatorApp(link: URL(string: "https://tfl.gov.uk/modes/cycling/santander-cycles")!, appStore: URL(string: "https://apps.apple.com/app/id6748404131")!)
         default: nil
         }
     }
@@ -359,11 +363,13 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         case .mobi: UIColor(red: 0.854902, green: 0.156863, blue: 0.109804, alpha: 1)
         case .ovfiets: UIColor(red: 0.576471, green: 0.439216, blue: 0.000000, alpha: 1)
         case .bluebike: UIColor(red: 0.000000, green: 0.490196, blue: 0.670588, alpha: 1)
+        case .santander_cycles: UIColor(red: 0.850980, green: 0.168627, blue: 0.141176, alpha: 1)
         }
     }
 
     private static let systemIDMatchers: [(provider: ScooterProvider, exact: [String], prefixes: [String])] = [
         (.bike_share_toronto, [], ["bike_share_toronto"]),
+        (.santander_cycles, [], ["santander_cycles"]),
         (.velo_antwerpen, [], ["velo_antwerpen"]),
         (.ride_mobility, [], ["ride_mobility"]),
         (.hellocycling, [], ["hellocycling"]),
@@ -647,6 +653,12 @@ extension ScooterRentalLinkPolicy {
         // Boston's Bluebikes (bluebikes in MobilityData's catalog, Lyft's) is not taken for it. Its blue, #00b4f5 on
         // its icon, is darkened to read under white initials (4.6 to 1).
         "bluebike": ProviderPolicy(schemes: [], httpsHosts: []),
+        // Santander Cycles, Transport for London's docked bike share. Its app, TfL Santander Cycles, is one Lyft made
+        // for it (from 17 November 2026; not the Lyft app). It has no GBFS feed: TfL's open BikePoint API
+        // (api.tfl.gov.uk/BikePoint) counts the bikes, e-bikes and empty docks at each docking station and links none,
+        // so Open in opens the app's store page. Its red, #e22e27 on its icon, is darkened a little to read under white
+        // initials (4.9 to 1).
+        "santander_cycles": ProviderPolicy(schemes: [], httpsHosts: []),
     ]
 }
 

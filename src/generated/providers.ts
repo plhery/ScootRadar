@@ -81,6 +81,7 @@ const PROVIDER_DEFINITIONS = {
   mobi: { name: "Mobi by Rogers", color: "#da281c", initial: "Mo", app: { link: "https://www.mobibikes.ca/", appStoreId: 1076524221 }, bikesOnly: true },
   ovfiets: { name: "OV-fiets", color: "#937000", initial: "OV", app: { link: "https://www.ns.nl/ov-fiets", appStoreId: 370362301 }, bikesOnly: true },
   bluebike: { name: "Blue-bike", color: "#007dab", initial: "BB", app: { link: "https://blue-bike.be/", appStoreId: 6448990220 }, bikesOnly: true },
+  santander_cycles: { name: "Santander Cycles", color: "#d92b24", initial: "SC", app: { link: "https://tfl.gov.uk/modes/cycling/santander-cycles", appStoreId: 6748404131 }, bikesOnly: true },
 } as const;
 
 export type ProviderKey = keyof typeof PROVIDER_DEFINITIONS;
@@ -94,6 +95,7 @@ export const SWISS_PROVIDER_KEYS: readonly ProviderKey[] = ["bolt","bird","dott"
 
 const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: string[] }> = {
   bike_share_toronto: {"prefixes":["bike_share_toronto"]},
+  santander_cycles: {"prefixes":["santander_cycles"]},
   velo_antwerpen: {"prefixes":["velo_antwerpen"]},
   ride_mobility: {"prefixes":["ride_mobility"]},
   hellocycling: {"prefixes":["hellocycling"]},
@@ -377,4 +379,9 @@ export const RENTAL_LINK_POLICIES: Record<string, RentalLinkPolicy> = {
   // (bluebikes in MobilityData's catalog, Lyft's) is not taken for it. Its blue, #00b4f5 on its icon, is darkened to
   // read under white initials (4.6 to 1).
   bluebike: { schemes: [], httpsHosts: [] },
+  // Santander Cycles, Transport for London's docked bike share. Its app, TfL Santander Cycles, is one Lyft made for it
+  // (from 17 November 2026; not the Lyft app). It has no GBFS feed: TfL's open BikePoint API (api.tfl.gov.uk/BikePoint)
+  // counts the bikes, e-bikes and empty docks at each docking station and links none, so Open in opens the app's store
+  // page. Its red, #e22e27 on its icon, is darkened a little to read under white initials (4.9 to 1).
+  santander_cycles: { schemes: [], httpsHosts: [] },
 };

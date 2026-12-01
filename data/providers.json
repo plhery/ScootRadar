@@ -728,5 +728,15 @@
     "systemIds": { "exact": ["bluebike"], "prefixes": ["bluebike_"] },
     "app": { "link": "https://blue-bike.be/", "appStoreId": 6448990220, "googlePlayId": "be.bluebike.rider" },
     "rental": { "schemes": [], "hosts": [], "note": "Blue-bike is Blue-mobility's bike hire at about 330 stations in Belgium, at railway stations, bus stops and park and rides, a day rental more than a share: each bike's digital lock opens in Blue-bike's app, and the bike goes back where it was taken, except in Ghent's and Leuven's transport regions and at Brussels Airport. Its feed (GBFS 2.3, on De Lijn's API, api.delijn.be/gbfs) counts the bikes at each station, lists no bike and links no station: Open in opens the app's store page. Its id is bluebike alone or starts bluebike_, so that Boston's Bluebikes (bluebikes in MobilityData's catalog, Lyft's) is not taken for it. Its blue, #00b4f5 on its icon, is darkened to read under white initials (4.6 to 1)." }
+  },
+  {
+    "key": "santander_cycles",
+    "name": "Santander Cycles",
+    "color": "#d92b24",
+    "initial": "SC",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["santander_cycles"] },
+    "app": { "link": "https://tfl.gov.uk/modes/cycling/santander-cycles", "appStoreId": 6748404131, "googlePlayId": "com.lyft.android.londonapp" },
+    "rental": { "schemes": [], "hosts": [], "note": "Santander Cycles, Transport for London's docked bike share. Its app, TfL Santander Cycles, is one Lyft made for it (from 17 November 2026; not the Lyft app). It has no GBFS feed: TfL's open BikePoint API (api.tfl.gov.uk/BikePoint) counts the bikes, e-bikes and empty docks at each docking station and links none, so Open in opens the app's store page. Its red, #e22e27 on its icon, is darkened a little to read under white initials (4.9 to 1)." }
   }
 ]

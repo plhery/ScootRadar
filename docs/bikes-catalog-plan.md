@@ -321,6 +321,12 @@ others'. Each is a docked share whose feed links no station or bike, unless said
   Fifteen's, 2,008 bikes (378 e-bikes) at 262 stations. Not a docked share: its `free_bike_status` lists 2,178 bikes,
   2,169 of them at a station, as nextbike's does. Its links are placeholders (`todo://app?sid=…`). Its red is its
   icon's own.
+- **Santander Cycles** (`santander_cycles`, London): in the catalog for 1.5.5 too (ctl-2352), its feed held, and its
+  collector still to write: it has no GBFS feed. TfL's open BikePoint API (`https://api.tfl.gov.uk/BikePoint`, no key)
+  counted 8,377 bikes (745 e-bikes) and 10,443 empty docks at 798 docking stations at 22:46 UTC on 1 December 2026,
+  last updated a minute before, and links no station. Its only app is TfL Santander Cycles, Lyft's (App Store
+  6748404131, `com.lyft.android.londonapp`, from 17 November 2026), not the Lyft app, so it is a provider of its own,
+  as Bike Share Toronto is. Its red, #e22e27 on its icon (4.5 to 1), is darkened to #d92b24 (4.9).
 
 White initials read at 4.6 to 1 or more on each (VélôToulouse's 4.58, Velo Antwerpen's 5.3, Sevici's 7.1, BA
 Ecobici's 7.4, Valenbisi's 10.6).
