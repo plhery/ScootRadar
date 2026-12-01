@@ -11,6 +11,15 @@ zone of Lime's Athens region, is a municipality apart, so the map lists it
 as a town. Only scooter pins inside the published service polygons are
 included; see [Lime's map](lime-app-map.md) for the collection and checks.
 
+Update, 1 December 2026: Dott's Piraeus region (`dott_gr_piraeus`) is
+retired. It thinned from 32 scooters on 24 October 2026 to none from 2
+November, one for an hour on the evening of the 4th aside, and listed none
+when read from Netcup on 1 December, while Thessaloniki's held about 610.
+Dott's locations page names Athens and not Piraeus, and Dott's public
+`athens` region answers 403 (`ERR_REGION_OFFLINE`); no notice was found.
+Piraeus stays on the map with Hopp's area (97 scooters that morning), and
+Lime's Athens region reaches the port.
+
 Update, 3 November 2026: Hopp took its **Faliraki** scooters in (its Rhodes
 feed, `gr-rhodes`) by 31 October. They went from 100 on 26 October to none
 from about 07:41 UTC on the 31st, and the feed has listed none since. Hopp's

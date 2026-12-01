@@ -5800,7 +5800,6 @@ enum ScooterProviderCoverage {
         systems.append((.hoppy, GeoBounds(south: 36.2745, west: 28.1567, north: 36.2952, east: 28.1895)))
         systems.append((.hoppy, GeoBounds(south: 36.2372, west: 28.1335, north: 36.271, east: 28.1787)))
         systems.append((.dott, GeoBounds(south: 40.5586, west: 22.8837, north: 40.7779, east: 23.1412)))
-        systems.append((.dott, GeoBounds(south: 37.904, west: 23.6145, north: 38.0306, east: 23.7848)))
         systems.append((.ridemovi, GeoBounds(south: 40.5619, west: 22.88678, north: 40.69243, east: 22.99924)))
         systems.append((.ridemovi, GeoBounds(south: 39.34945, west: 22.91787, north: 39.3902, east: 22.97741)))
         systems.append((.lime, GeoBounds(south: 37.80738, west: 23.76336919, north: 37.82085467, east: 23.78795)))
@@ -5825,10 +5824,10 @@ enum ScooterProviderCoverage {
         systems.append((.lime, GeoBounds(south: 38.09077934, west: 23.79246, north: 38.09859, east: 23.83423)))
         systems.append((.lime, GeoBounds(south: 40.56226, west: 22.93343366, north: 40.57573467, east: 22.98231)))
         systems.append((.lime, GeoBounds(south: 40.57573467, west: 22.93343366, north: 40.58920934, east: 22.98231)))
+        systems.append((.lime, GeoBounds(south: 40.58920934, west: 22.93343366, north: 40.602684, east: 22.98231)))
     }
 
     private static func appendRegionalSystems52(_ systems: inout [(ScooterProvider, GeoBounds)]) {
-        systems.append((.lime, GeoBounds(south: 40.58920934, west: 22.93343366, north: 40.602684, east: 22.98231)))
         systems.append((.lime, GeoBounds(south: 40.602684, west: 22.93343366, north: 40.61615867, east: 22.98231)))
         systems.append((.lime, GeoBounds(south: 40.61615867, west: 22.93343366, north: 40.62963334, east: 22.98231)))
         systems.append((.lime, GeoBounds(south: 40.62963334, west: 22.89796, north: 40.64310801, east: 22.96890733)))
@@ -5928,10 +5927,10 @@ enum ScooterProviderCoverage {
         systems.append((.ryde, GeoBounds(south: 60.16454422, west: 25.0289422, north: 60.17352734, east: 25.04698845)))
         systems.append((.ryde, GeoBounds(south: 60.16454422, west: 25.04698845, north: 60.17352734, east: 25.06503469)))
         systems.append((.ryde, GeoBounds(south: 60.17352734, west: 24.83043349, north: 60.18251045, east: 24.84847974)))
+        systems.append((.ryde, GeoBounds(south: 60.17352734, west: 24.84847974, north: 60.18251045, east: 24.86652599)))
     }
 
     private static func appendRegionalSystems53(_ systems: inout [(ScooterProvider, GeoBounds)]) {
-        systems.append((.ryde, GeoBounds(south: 60.17352734, west: 24.84847974, north: 60.18251045, east: 24.86652599)))
         systems.append((.ryde, GeoBounds(south: 60.17352734, west: 24.90261848, north: 60.18251045, east: 24.92066472)))
         systems.append((.ryde, GeoBounds(south: 60.17352734, west: 24.92066472, north: 60.18251045, east: 24.93871097)))
         systems.append((.ryde, GeoBounds(south: 60.17352734, west: 24.93871097, north: 60.18251045, east: 24.95675722)))
@@ -6031,10 +6030,10 @@ enum ScooterProviderCoverage {
         systems.append((.ryde, GeoBounds(south: 60.22742601, west: 24.83043349, north: 60.23640912, east: 24.84847974)))
         systems.append((.ryde, GeoBounds(south: 60.22742601, west: 24.84847974, north: 60.23640912, east: 24.86652599)))
         systems.append((.ryde, GeoBounds(south: 60.22742601, west: 24.86652599, north: 60.23640912, east: 24.88457223)))
+        systems.append((.ryde, GeoBounds(south: 60.22742601, west: 24.88457223, north: 60.23640912, east: 24.90261848)))
     }
 
     private static func appendRegionalSystems54(_ systems: inout [(ScooterProvider, GeoBounds)]) {
-        systems.append((.ryde, GeoBounds(south: 60.22742601, west: 24.88457223, north: 60.23640912, east: 24.90261848)))
         systems.append((.ryde, GeoBounds(south: 60.22742601, west: 24.90261848, north: 60.23640912, east: 24.92066472)))
         systems.append((.ryde, GeoBounds(south: 60.22742601, west: 24.92066472, north: 60.23640912, east: 24.93871097)))
         systems.append((.ryde, GeoBounds(south: 60.22742601, west: 24.93871097, north: 60.23640912, east: 24.95675722)))
@@ -6134,10 +6133,10 @@ enum ScooterProviderCoverage {
         systems.append((.ryde, GeoBounds(south: 61.00645645, west: 24.38570797, north: 61.01543956, east: 24.40421995)))
         systems.append((.ryde, GeoBounds(south: 61.00645645, west: 24.40421995, north: 61.01543956, east: 24.42273192)))
         systems.append((.ryde, GeoBounds(south: 61.00645645, west: 24.42273192, north: 61.01543956, east: 24.4412439)))
+        systems.append((.ryde, GeoBounds(south: 61.00645645, west: 24.4412439, north: 61.01543956, east: 24.45975587)))
     }
 
     private static func appendRegionalSystems55(_ systems: inout [(ScooterProvider, GeoBounds)]) {
-        systems.append((.ryde, GeoBounds(south: 61.00645645, west: 24.4412439, north: 61.01543956, east: 24.45975587)))
         systems.append((.ryde, GeoBounds(south: 61.00645645, west: 24.45975587, north: 61.01543956, east: 24.47826785)))
         systems.append((.ryde, GeoBounds(south: 61.00645645, west: 24.47826785, north: 61.01543956, east: 24.49677982)))
         systems.append((.ryde, GeoBounds(south: 61.00645645, west: 24.49677982, north: 61.01543956, east: 24.5152918)))
@@ -6237,10 +6236,10 @@ enum ScooterProviderCoverage {
         systems.append((.ryde, GeoBounds(south: 62.23863945, west: 25.76843485, north: 62.24762256, east: 25.78769766)))
         systems.append((.ryde, GeoBounds(south: 62.23863945, west: 25.78769766, north: 62.24762256, east: 25.80696047)))
         systems.append((.ryde, GeoBounds(south: 62.23863945, west: 25.80696047, north: 62.24762256, east: 25.82622328)))
+        systems.append((.ryde, GeoBounds(south: 62.23863945, west: 25.82622328, north: 62.24762256, east: 25.84548609)))
     }
 
     private static func appendRegionalSystems56(_ systems: inout [(ScooterProvider, GeoBounds)]) {
-        systems.append((.ryde, GeoBounds(south: 62.23863945, west: 25.82622328, north: 62.24762256, east: 25.84548609)))
         systems.append((.ryde, GeoBounds(south: 62.23863945, west: 25.84548609, north: 62.24762256, east: 25.8647489)))
         systems.append((.ryde, GeoBounds(south: 62.23863945, west: 25.8647489, north: 62.24762256, east: 25.876292)))
         systems.append((.ryde, GeoBounds(south: 62.24762256, west: 25.67212081, north: 62.25660567, east: 25.69138362)))
@@ -6340,10 +6339,10 @@ enum ScooterProviderCoverage {
         systems.append((.ryde, GeoBounds(south: 62.91524112, west: 27.65655739, north: 62.92422423, east: 27.67622686)))
         systems.append((.ryde, GeoBounds(south: 62.91524112, west: 27.67622686, north: 62.92422423, east: 27.69589632)))
         systems.append((.ryde, GeoBounds(south: 62.91524112, west: 27.69589632, north: 62.92422423, east: 27.71556578)))
+        systems.append((.ryde, GeoBounds(south: 62.92422423, west: 27.61721846, north: 62.93320734, east: 27.63688793)))
     }
 
     private static func appendRegionalSystems57(_ systems: inout [(ScooterProvider, GeoBounds)]) {
-        systems.append((.ryde, GeoBounds(south: 62.92422423, west: 27.61721846, north: 62.93320734, east: 27.63688793)))
         systems.append((.ryde, GeoBounds(south: 62.92422423, west: 27.65655739, north: 62.93320734, east: 27.67622686)))
         systems.append((.ryde, GeoBounds(south: 62.92422423, west: 27.67622686, north: 62.93320734, east: 27.69589632)))
         systems.append((.ryde, GeoBounds(south: 62.93320734, west: 27.61721846, north: 62.940036, east: 27.63688793)))
@@ -6443,10 +6442,10 @@ enum ScooterProviderCoverage {
         systems.append((.ryde, GeoBounds(south: 61.06265434, west: 28.23109809, north: 61.07163745, east: 28.2496481)))
         systems.append((.ryde, GeoBounds(south: 61.06265434, west: 28.2496481, north: 61.07163745, east: 28.26819811)))
         systems.append((.ryde, GeoBounds(south: 61.06265434, west: 28.26819811, north: 61.07163745, east: 28.28674812)))
+        systems.append((.ryde, GeoBounds(south: 61.06265434, west: 28.28674812, north: 61.07163745, east: 28.30529814)))
     }
 
     private static func appendRegionalSystems58(_ systems: inout [(ScooterProvider, GeoBounds)]) {
-        systems.append((.ryde, GeoBounds(south: 61.06265434, west: 28.28674812, north: 61.07163745, east: 28.30529814)))
         systems.append((.ryde, GeoBounds(south: 61.07163745, west: 28.13834803, north: 61.08062056, east: 28.15689805)))
         systems.append((.ryde, GeoBounds(south: 61.07163745, west: 28.15689805, north: 61.08062056, east: 28.17544806)))
         systems.append((.ryde, GeoBounds(south: 61.07163745, west: 28.17544806, north: 61.08062056, east: 28.19399807)))
@@ -6546,10 +6545,10 @@ enum ScooterProviderCoverage {
         systems.append((.ryde, GeoBounds(south: 61.46009711, west: 21.78870561, north: 61.46908022, east: 21.80750233)))
         systems.append((.ryde, GeoBounds(south: 61.46009711, west: 21.80750233, north: 61.46908022, east: 21.82629906)))
         systems.append((.ryde, GeoBounds(south: 61.46009711, west: 21.82629906, north: 61.46908022, east: 21.84509578)))
+        systems.append((.ryde, GeoBounds(south: 61.46009711, west: 21.84509578, north: 61.46908022, east: 21.8638925)))
     }
 
     private static func appendRegionalSystems59(_ systems: inout [(ScooterProvider, GeoBounds)]) {
-        systems.append((.ryde, GeoBounds(south: 61.46009711, west: 21.84509578, north: 61.46908022, east: 21.8638925)))
         systems.append((.ryde, GeoBounds(south: 61.46009711, west: 21.8638925, north: 61.46908022, east: 21.87676)))
         systems.append((.ryde, GeoBounds(south: 61.46908022, west: 21.694722, north: 61.47806334, east: 21.71351872)))
         systems.append((.ryde, GeoBounds(south: 61.46908022, west: 21.71351872, north: 61.47806334, east: 21.73231544)))
@@ -6649,10 +6648,10 @@ enum ScooterProviderCoverage {
         systems.append((.ryde, GeoBounds(south: 61.429404, west: 23.87063599, north: 61.43838711, east: 23.88941963)))
         systems.append((.ryde, GeoBounds(south: 61.43838711, west: 23.73915049, north: 61.44737022, east: 23.75793413)))
         systems.append((.ryde, GeoBounds(south: 61.43838711, west: 23.77671778, north: 61.44737022, east: 23.79550142)))
+        systems.append((.ryde, GeoBounds(south: 61.43838711, west: 23.79550142, north: 61.44737022, east: 23.81428506)))
     }
 
     private static func appendRegionalSystems60(_ systems: inout [(ScooterProvider, GeoBounds)]) {
-        systems.append((.ryde, GeoBounds(south: 61.43838711, west: 23.79550142, north: 61.44737022, east: 23.81428506)))
         systems.append((.ryde, GeoBounds(south: 61.43838711, west: 23.81428506, north: 61.44737022, east: 23.8330687)))
         systems.append((.ryde, GeoBounds(south: 61.43838711, west: 23.8330687, north: 61.44737022, east: 23.85185234)))
         systems.append((.ryde, GeoBounds(south: 61.43838711, west: 23.85185234, north: 61.44737022, east: 23.87063599)))
@@ -6752,10 +6751,10 @@ enum ScooterProviderCoverage {
         systems.append((.ryde, GeoBounds(south: 61.51025201, west: 23.68279957, north: 61.51923512, east: 23.70158321)))
         systems.append((.ryde, GeoBounds(south: 61.51025201, west: 23.75793413, north: 61.51923512, east: 23.77671778)))
         systems.append((.ryde, GeoBounds(south: 61.51025201, west: 23.77671778, north: 61.51923512, east: 23.79550142)))
+        systems.append((.ryde, GeoBounds(south: 61.51025201, west: 23.79550142, north: 61.51923512, east: 23.81428506)))
     }
 
     private static func appendRegionalSystems61(_ systems: inout [(ScooterProvider, GeoBounds)]) {
-        systems.append((.ryde, GeoBounds(south: 61.51025201, west: 23.79550142, north: 61.51923512, east: 23.81428506)))
         systems.append((.ryde, GeoBounds(south: 61.51025201, west: 23.8330687, north: 61.51923512, east: 23.85185234)))
         systems.append((.ryde, GeoBounds(south: 61.51923512, west: 23.62644864, north: 61.52821823, east: 23.64523228)))
         systems.append((.ryde, GeoBounds(south: 61.51923512, west: 23.64523228, north: 61.52821823, east: 23.66401593)))
@@ -6855,10 +6854,10 @@ enum ScooterProviderCoverage {
         systems.append((.ryde, GeoBounds(south: 60.46699389, west: 22.2899037, north: 60.47597701, east: 22.30808756)))
         systems.append((.ryde, GeoBounds(south: 60.46699389, west: 22.30808756, north: 60.47597701, east: 22.32627141)))
         systems.append((.ryde, GeoBounds(south: 60.46699389, west: 22.32627141, north: 60.47597701, east: 22.34445527)))
+        systems.append((.ryde, GeoBounds(south: 60.47597701, west: 22.19898442, north: 60.48496012, east: 22.21716828)))
     }
 
     private static func appendRegionalSystems62(_ systems: inout [(ScooterProvider, GeoBounds)]) {
-        systems.append((.ryde, GeoBounds(south: 60.47597701, west: 22.19898442, north: 60.48496012, east: 22.21716828)))
         systems.append((.ryde, GeoBounds(south: 60.47597701, west: 22.21716828, north: 60.48496012, east: 22.23535213)))
         systems.append((.ryde, GeoBounds(south: 60.47597701, west: 22.23535213, north: 60.48496012, east: 22.25353599)))
         systems.append((.ryde, GeoBounds(south: 60.47597701, west: 22.25353599, north: 60.48496012, east: 22.27171985)))
@@ -6958,10 +6957,10 @@ enum ScooterProviderCoverage {
         systems.append((.ryde, GeoBounds(south: 60.32985178, west: 25.04864258, north: 60.33828, east: 25.06675518)))
         systems.append((.ryde, GeoBounds(south: 60.32985178, west: 25.06675518, north: 60.33828, east: 25.083268)))
         systems.append((.hoppy, GeoBounds(south: 45.3081, west: 14.353, north: 45.3587, east: 14.4896)))
+        systems.append((.zelectra, GeoBounds(south: 50.3748, west: 30.4036, north: 50.5282, east: 30.663)))
     }
 
     private static func appendRegionalSystems63(_ systems: inout [(ScooterProvider, GeoBounds)]) {
-        systems.append((.zelectra, GeoBounds(south: 50.3748, west: 30.4036, north: 50.5282, east: 30.663)))
         systems.append((.bolt, GeoBounds(south: 50.359, west: 30.3519, north: 50.5298, east: 30.6785)))
         systems.append((.bolt, GeoBounds(south: 49.7692, west: 23.9392, north: 49.8878, east: 24.0928)))
         systems.append((.bolt, GeoBounds(south: 46.3779, west: 30.6886, north: 46.5025, east: 30.7788)))
@@ -7061,10 +7060,10 @@ enum ScooterProviderCoverage {
         systems.append((.spin, GeoBounds(south: 44.8835, west: -93.3417, north: 45.0603, east: -93.189)))
         systems.append((.spin, GeoBounds(south: 36.0296, west: -86.8834, north: 36.2505, east: -86.6253)))
         systems.append((.spin, GeoBounds(south: 35.7313, west: -78.7468, north: 35.8458, east: -78.5618)))
+        systems.append((.spin, GeoBounds(south: 35.7313, west: -78.7468, north: 35.8458, east: -78.5618)))
     }
 
     private static func appendRegionalSystems64(_ systems: inout [(ScooterProvider, GeoBounds)]) {
-        systems.append((.spin, GeoBounds(south: 35.7313, west: -78.7468, north: 35.8458, east: -78.5618)))
         systems.append((.spin, GeoBounds(south: 41.8475, west: -71.4342, north: 41.9094, east: -71.3219)))
         systems.append((.spin, GeoBounds(south: 41.7634, west: -71.4893, north: 41.9094, east: -71.3219)))
         systems.append((.spin, GeoBounds(south: 33.3539, west: -112.1275, north: 33.5193, east: -111.9717)))
@@ -7164,10 +7163,10 @@ enum ScooterProviderCoverage {
         systems.append((.lime, GeoBounds(south: 39.78042134, west: -86.32635, north: 39.79389601, east: -85.94143692)))
         systems.append((.lime, GeoBounds(south: 39.79389601, west: -86.32635, north: 39.80737068, east: -85.94143692)))
         systems.append((.lime, GeoBounds(south: 39.80737068, west: -86.32635, north: 39.82084535, east: -85.94143692)))
+        systems.append((.lime, GeoBounds(south: 39.82084535, west: -86.32635, north: 39.83432001, east: -85.94143692)))
     }
 
     private static func appendRegionalSystems65(_ systems: inout [(ScooterProvider, GeoBounds)]) {
-        systems.append((.lime, GeoBounds(south: 39.82084535, west: -86.32635, north: 39.83432001, east: -85.94143692)))
         systems.append((.lime, GeoBounds(south: 39.83432001, west: -86.32635, north: 39.84779468, east: -85.94143692)))
         systems.append((.lime, GeoBounds(south: 39.84779468, west: -86.32635, north: 39.86126935, east: -85.94143692)))
         systems.append((.lime, GeoBounds(south: 39.86126935, west: -86.32635, north: 39.87474402, east: -85.93808)))
@@ -7267,10 +7266,10 @@ enum ScooterProviderCoverage {
         systems.append((.lime, GeoBounds(south: 34.01055801, west: -118.53697028, north: 34.02403267, east: -118.50449036)))
         systems.append((.lime, GeoBounds(south: 34.01055801, west: -118.45577048, north: 34.02403267, east: -118.17969116)))
         systems.append((.lime, GeoBounds(south: 34.02403267, west: -118.58569016, north: 34.03750734, east: -118.50449036)))
+        systems.append((.lime, GeoBounds(south: 34.02403267, west: -118.47201044, north: 34.03750734, east: -118.17969116)))
     }
 
     private static func appendRegionalSystems66(_ systems: inout [(ScooterProvider, GeoBounds)]) {
-        systems.append((.lime, GeoBounds(south: 34.02403267, west: -118.47201044, north: 34.03750734, east: -118.17969116)))
         systems.append((.lime, GeoBounds(south: 34.03750734, west: -118.58569016, north: 34.05098201, east: -118.17969116)))
         systems.append((.lime, GeoBounds(south: 34.05098201, west: -118.5694502, north: 34.06445668, east: -118.1634512)))
         systems.append((.lime, GeoBounds(south: 34.06445668, west: -118.53697028, north: 34.07793134, east: -118.15965)))
@@ -7370,10 +7369,10 @@ enum ScooterProviderCoverage {
         systems.append((.lime, GeoBounds(south: 47.70677267, west: -117.2468306, north: 47.70956, east: -117.18686696)))
         systems.append((.lime, GeoBounds(south: 45.34703, west: -122.79866747, north: 45.36050467, east: -122.7603224)))
         systems.append((.lime, GeoBounds(south: 45.36050467, west: -122.81784, north: 45.37397934, east: -122.72197733)))
+        systems.append((.lime, GeoBounds(south: 45.37397934, west: -122.81784, north: 45.387454, east: -122.72193)))
     }
 
     private static func appendRegionalSystems67(_ systems: inout [(ScooterProvider, GeoBounds)]) {
-        systems.append((.lime, GeoBounds(south: 45.37397934, west: -122.81784, north: 45.387454, east: -122.72193)))
         systems.append((.lime, GeoBounds(south: 45.387454, west: -122.81784, north: 45.40092867, east: -122.72197733)))
         systems.append((.lime, GeoBounds(south: 45.40092867, west: -122.7603224, north: 45.40286, east: -122.72197733)))
         systems.append((.lime, GeoBounds(south: 38.50082, west: -121.58904, north: 38.51429467, east: -121.53738648)))
@@ -7473,10 +7472,10 @@ enum ScooterProviderCoverage {
         systems.append((.lime, GeoBounds(south: 33.69257868, west: -111.93000881, north: 33.70605335, east: -111.78468523)))
         systems.append((.lime, GeoBounds(south: 33.70605335, west: -111.93000881, north: 33.71952802, east: -111.78468523)))
         systems.append((.lime, GeoBounds(south: 33.71952802, west: -111.93000881, north: 33.73300269, east: -111.78468523)))
+        systems.append((.lime, GeoBounds(south: 33.73300269, west: -111.93000881, north: 33.74647736, east: -111.78468523)))
     }
 
     private static func appendRegionalSystems68(_ systems: inout [(ScooterProvider, GeoBounds)]) {
-        systems.append((.lime, GeoBounds(south: 33.73300269, west: -111.93000881, north: 33.74647736, east: -111.78468523)))
         systems.append((.lime, GeoBounds(south: 33.74647736, west: -111.91386174, north: 33.75835, east: -111.80083229)))
         systems.append((.lime, GeoBounds(south: 32.61333, west: -97.00054, north: 32.62680467, east: -96.93655218)))
         systems.append((.lime, GeoBounds(south: 32.61333, west: -96.77658263, north: 32.62680467, east: -96.72859176)))
@@ -7576,10 +7575,10 @@ enum ScooterProviderCoverage {
         systems.append((.lime, GeoBounds(south: 41.35212601, west: -96.07073464, north: 41.36560068, east: -96.03492275)))
         systems.append((.lime, GeoBounds(south: 41.35212601, west: -95.98120493, north: 41.36560068, east: -95.9274871)))
         systems.append((.lime, GeoBounds(south: 41.36560068, west: -96.08864058, north: 41.37907535, east: -96.03492275)))
+        systems.append((.lime, GeoBounds(south: 41.36560068, west: -95.98120493, north: 41.37907535, east: -95.94539304)))
     }
 
     private static func appendRegionalSystems69(_ systems: inout [(ScooterProvider, GeoBounds)]) {
-        systems.append((.lime, GeoBounds(south: 41.36560068, west: -95.98120493, north: 41.37907535, east: -95.94539304)))
         systems.append((.lime, GeoBounds(south: 41.37907535, west: -96.07073464, north: 41.39255001, east: -96.03492275)))
         systems.append((.lime, GeoBounds(south: 41.39255001, west: -96.07073464, north: 41.39292, east: -96.03492275)))
         systems.append((.lime, GeoBounds(south: 37.45549, west: -77.51647833, north: 37.46896467, east: -77.48252966)))
@@ -7679,10 +7678,10 @@ enum ScooterProviderCoverage {
         systems.append((.lime, GeoBounds(south: 27.85897269, west: -97.33326595, north: 27.87244736, east: -97.22686776)))
         systems.append((.lime, GeoBounds(south: 27.87244736, west: -97.66766026, north: 27.88592202, east: -97.60686129)))
         systems.append((.lime, GeoBounds(south: 27.87244736, west: -97.51566284, north: 27.88592202, east: -97.45486388)))
+        systems.append((.lime, GeoBounds(south: 27.87244736, west: -97.4244644, north: 27.88592202, east: -97.34846569)))
     }
 
     private static func appendRegionalSystems70(_ systems: inout [(ScooterProvider, GeoBounds)]) {
-        systems.append((.lime, GeoBounds(south: 27.87244736, west: -97.4244644, north: 27.88592202, east: -97.34846569)))
         systems.append((.lime, GeoBounds(south: 27.87244736, west: -97.30286647, north: 27.88592202, east: -97.2420675)))
         systems.append((.lime, GeoBounds(south: 27.88592202, west: -97.63726078, north: 27.89569, east: -97.60686129)))
         systems.append((.lime, GeoBounds(south: 35.60276, west: -97.51491, north: 35.61623467, east: -97.44194)))
@@ -7782,10 +7781,10 @@ enum ScooterProviderCoverage {
         systems.append((.lime, GeoBounds(south: 36.07983334, west: -96.03019, north: 36.09330801, east: -95.8317)))
         systems.append((.lime, GeoBounds(south: 36.09330801, west: -96.03019, north: 36.10678267, east: -95.8317)))
         systems.append((.lime, GeoBounds(south: 36.10678267, west: -96.03019, north: 36.12025734, east: -95.8317)))
+        systems.append((.lime, GeoBounds(south: 36.12025734, west: -96.01353176, north: 36.13373201, east: -95.8317)))
     }
 
     private static func appendRegionalSystems71(_ systems: inout [(ScooterProvider, GeoBounds)]) {
-        systems.append((.lime, GeoBounds(south: 36.12025734, west: -96.01353176, north: 36.13373201, east: -95.8317)))
         systems.append((.lime, GeoBounds(south: 36.13373201, west: -96.01353176, north: 36.14720668, east: -95.8317)))
         systems.append((.lime, GeoBounds(south: 36.14720668, west: -96.03019, north: 36.16068134, east: -95.8317)))
         systems.append((.lime, GeoBounds(south: 36.16068134, west: -96.03019, north: 36.17415601, east: -95.88026586)))
@@ -7885,10 +7884,10 @@ enum ScooterProviderCoverage {
         systems.append((.lime, GeoBounds(south: 47.60231334, west: -122.22271, north: 47.61578801, east: -122.08744)))
         systems.append((.lime, GeoBounds(south: 47.61578801, west: -122.22271, north: 47.62926267, east: -122.08744)))
         systems.append((.lime, GeoBounds(south: 47.62926267, west: -122.22271, north: 47.64273734, east: -122.1029601)))
+        systems.append((.lime, GeoBounds(south: 47.64273734, west: -122.22271, north: 47.65621201, east: -122.14287673)))
     }
 
     private static func appendRegionalSystems72(_ systems: inout [(ScooterProvider, GeoBounds)]) {
-        systems.append((.lime, GeoBounds(south: 47.64273734, west: -122.22271, north: 47.65621201, east: -122.14287673)))
         systems.append((.lime, GeoBounds(south: 47.64273734, west: -122.12291842, north: 47.65621201, east: -122.1029601)))
         systems.append((.lime, GeoBounds(south: 47.65621201, west: -122.18279337, north: 47.66072, east: -122.14287673)))
         systems.append((.lime, GeoBounds(south: 37.84587, west: -122.3266, north: 37.85934467, east: -122.23421)))
@@ -7988,10 +7987,10 @@ enum ScooterProviderCoverage {
         systems.append((.lime, GeoBounds(south: 53.5963, west: -113.6858, north: 53.6747, east: -113.5601)))
         systems.append((.lime, GeoBounds(south: 53.3297, west: -113.459, north: 53.3752, east: -113.377)))
         systems.append((.lime, GeoBounds(south: 49.78, west: -119.5355, north: 49.9733, east: -119.361)))
+        systems.append((.lime, GeoBounds(south: 43.4744, west: -79.8043, north: 43.6832, east: -79.5394)))
     }
 
     private static func appendRegionalSystems73(_ systems: inout [(ScooterProvider, GeoBounds)]) {
-        systems.append((.lime, GeoBounds(south: 43.4744, west: -79.8043, north: 43.6832, east: -79.5394)))
         systems.append((.lime, GeoBounds(south: 45.3613, west: -75.7701, north: 45.4581, east: -75.6275)))
         systems.append((.lime, GeoBounds(south: 49.2181, west: -123.179, north: 49.3026, east: -123.0101)))
         systems.append((.move, GeoBounds(south: 45.896829, west: -66.716137, north: 45.998963, east: -66.577678)))
@@ -8091,10 +8090,10 @@ enum ScooterProviderCoverage {
         systems.append((.lime, GeoBounds(south: 52.18004734, west: -106.56752301, north: 52.19352201, east: -106.52686)))
         systems.append((.lime, GeoBounds(south: 52.19352201, west: -106.63328867, north: 52.19555, east: -106.61136679)))
         systems.append((.dott, GeoBounds(south: 25.0536, west: 55.1151, north: 25.2925, east: 55.5142)))
+        systems.append((.dott, GeoBounds(south: 25.0797, west: 55.2242, north: 25.1268, east: 55.2674)))
     }
 
     private static func appendRegionalSystems74(_ systems: inout [(ScooterProvider, GeoBounds)]) {
-        systems.append((.dott, GeoBounds(south: 25.0797, west: 55.2242, north: 25.1268, east: 55.2674)))
         systems.append((.dott, GeoBounds(south: 24.3979, west: 54.307, north: 24.5216, east: 54.6349)))
         systems.append((.lime, GeoBounds(south: 24.39574, west: 54.54608139, north: 24.40921467, east: 54.62005995)))
         systems.append((.lime, GeoBounds(south: 24.40921467, west: 54.53128568, north: 24.42268934, east: 54.63474)))
@@ -8194,10 +8193,10 @@ enum ScooterProviderCoverage {
         systems.append((.lime, GeoBounds(south: 31.802034, west: 34.60202, north: 31.81550867, east: 34.67574)))
         systems.append((.lime, GeoBounds(south: 31.81550867, west: 34.61786797, north: 31.82898334, east: 34.67574)))
         systems.append((.lime, GeoBounds(south: 31.82898334, west: 34.61786797, north: 31.84185, east: 34.67574)))
+        systems.append((.lime, GeoBounds(south: 29.49094, west: 34.90274, north: 29.50441467, east: 34.93370082)))
     }
 
     private static func appendRegionalSystems75(_ systems: inout [(ScooterProvider, GeoBounds)]) {
-        systems.append((.lime, GeoBounds(south: 29.49094, west: 34.90274, north: 29.50441467, east: 34.93370082)))
         systems.append((.lime, GeoBounds(south: 29.50441467, west: 34.90274, north: 29.51788934, east: 34.93370082)))
         systems.append((.lime, GeoBounds(south: 29.51788934, west: 34.91822041, north: 29.531364, east: 34.94918123)))
         systems.append((.lime, GeoBounds(south: 29.531364, west: 34.93370082, north: 29.54483867, east: 34.97526)))
@@ -8297,10 +8296,10 @@ enum ScooterProviderCoverage {
         systems.append((.lime, GeoBounds(south: 35.56695934, west: 139.66518729, north: 35.580434, east: 139.79766369)))
         systems.append((.lime, GeoBounds(south: 35.580434, west: 139.64862775, north: 35.59390867, east: 139.79766369)))
         systems.append((.lime, GeoBounds(south: 35.59390867, west: 139.61550865, north: 35.60738334, east: 139.79766369)))
+        systems.append((.lime, GeoBounds(south: 35.60738334, west: 139.58238955, north: 35.62085801, east: 139.81422324)))
     }
 
     private static func appendRegionalSystems76(_ systems: inout [(ScooterProvider, GeoBounds)]) {
-        systems.append((.lime, GeoBounds(south: 35.60738334, west: 139.58238955, north: 35.62085801, east: 139.81422324)))
         systems.append((.lime, GeoBounds(south: 35.62085801, west: 139.58238955, north: 35.63433267, east: 139.84734234)))
         systems.append((.lime, GeoBounds(south: 35.63433267, west: 139.58238955, north: 35.64780734, east: 139.84734234)))
         systems.append((.lime, GeoBounds(south: 35.64780734, west: 139.58238955, north: 35.66128201, east: 139.84734234)))
@@ -8400,10 +8399,10 @@ enum ScooterProviderCoverage {
         systems.append((.whoosh, GeoBounds(south: -23.6305, west: -46.75008, north: -23.49574, east: -46.55206)))
         systems.append((.whoosh, GeoBounds(south: -26.45213, west: -49.20084, north: -26.07424, east: -48.72326)))
         systems.append((.whoosh, GeoBounds(south: -20.47173, west: -54.67169, north: -20.42416, east: -54.54795)))
+        systems.append((.whoosh, GeoBounds(south: -22.76292, west: -45.61556, north: -22.69277, east: -45.53982)))
     }
 
     private static func appendRegionalSystems77(_ systems: inout [(ScooterProvider, GeoBounds)]) {
-        systems.append((.whoosh, GeoBounds(south: -22.76292, west: -45.61556, north: -22.69277, east: -45.53982)))
         systems.append((.whoosh, GeoBounds(south: -25.47325, west: -49.3193, north: -25.40597, east: -49.2327)))
         systems.append((.whoosh, GeoBounds(south: -8.15296, west: -34.92407, north: -8.02252, east: -34.86337)))
         systems.append((.jet, GeoBounds(south: -33.764879, west: -70.787597, north: -33.336412, east: -70.490242)))
@@ -8503,10 +8502,10 @@ enum ScooterProviderCoverage {
         systems.append((.lime, GeoBounds(south: 44.46498734, west: 26.03279744, north: 44.47846201, east: 26.14587233)))
         systems.append((.lime, GeoBounds(south: 44.47846201, west: 25.99510581, north: 44.49193668, east: 26.14587233)))
         systems.append((.lime, GeoBounds(south: 44.49193668, west: 25.99510581, north: 44.50121, east: 26.14587233)))
+        systems.append((.lime, GeoBounds(south: 46.7461, west: 23.54211, north: 46.75957467, east: 23.64043186)))
     }
 
     private static func appendRegionalSystems78(_ systems: inout [(ScooterProvider, GeoBounds)]) {
-        systems.append((.lime, GeoBounds(south: 46.7461, west: 23.54211, north: 46.75957467, east: 23.64043186)))
         systems.append((.lime, GeoBounds(south: 46.75957467, west: 23.54211, north: 46.77304934, east: 23.64043186)))
         systems.append((.lime, GeoBounds(south: 46.77304934, west: 23.54211, north: 46.786524, east: 23.64365)))
         systems.append((.lime, GeoBounds(south: 46.786524, west: 23.54211, north: 46.7994, east: 23.64365)))
@@ -8606,10 +8605,10 @@ enum ScooterProviderCoverage {
         systems.append((.lime, GeoBounds(south: -27.30356065, west: 153.04939717, north: -27.29008598, east: 153.07972004)))
         systems.append((.lime, GeoBounds(south: -27.29008598, west: 153.04939717, north: -27.28388, east: 153.07972004)))
         systems.append((.lime, GeoBounds(south: -37.89166, west: 144.9643176, north: -37.87818533, east: 144.99843601)))
+        systems.append((.lime, GeoBounds(south: -37.87818533, west: 144.9643176, north: -37.86471066, east: 145.01029)))
     }
 
     private static func appendRegionalSystems79(_ systems: inout [(ScooterProvider, GeoBounds)]) {
-        systems.append((.lime, GeoBounds(south: -37.87818533, west: 144.9643176, north: -37.86471066, east: 145.01029)))
         systems.append((.lime, GeoBounds(south: -37.86471066, west: 144.9472584, north: -37.851236, east: 145.01029)))
         systems.append((.lime, GeoBounds(south: -37.851236, west: 144.91314, north: -37.83776133, east: 144.99843601)))
         systems.append((.lime, GeoBounds(south: -37.83776133, west: 144.91314, north: -37.826, east: 144.98137681)))
@@ -8709,10 +8708,10 @@ enum ScooterProviderCoverage {
         systems.append((.xingxing, GeoBounds(south: 35.1135, west: 128.4792, north: 35.2811, east: 128.7381)))
         systems.append((.swing, GeoBounds(south: 35.0689, west: 128.4751, north: 35.3542, east: 128.8465)))
         systems.append((.deer, GeoBounds(south: 35.0689, west: 128.4751, north: 35.3542, east: 128.8465)))
+        systems.append((.kickgoing, GeoBounds(south: 37.4621, west: 126.7382, north: 37.5486, east: 126.837)))
     }
 
     private static func appendRegionalSystems80(_ systems: inout [(ScooterProvider, GeoBounds)]) {
-        systems.append((.kickgoing, GeoBounds(south: 37.4621, west: 126.7382, north: 37.5486, east: 126.837)))
         systems.append((.swing, GeoBounds(south: 37.4557, west: 126.7382, north: 37.5533, east: 126.837)))
         systems.append((.gcoo, GeoBounds(south: 36.0579, west: 128.2748, north: 36.1772, east: 128.4758)))
         systems.append((.swing, GeoBounds(south: 36.0579, west: 128.2678, north: 36.2001, east: 128.4971)))
@@ -8812,10 +8811,10 @@ enum ScooterProviderCoverage {
         systems.append((.swing, GeoBounds(south: 35.8066, west: 129.1496, north: 35.9041, east: 129.2602)))
         systems.append((.deer, GeoBounds(south: 35.8066, west: 129.1496, north: 35.9041, east: 129.2602)))
         systems.append((.xingxing, GeoBounds(south: 36.9499, west: 127.8514, north: 36.9885, east: 127.8965)))
+        systems.append((.swing, GeoBounds(south: 36.9247, west: 127.8778, north: 37.0324, east: 127.9696)))
     }
 
     private static func appendRegionalSystems81(_ systems: inout [(ScooterProvider, GeoBounds)]) {
-        systems.append((.swing, GeoBounds(south: 36.9247, west: 127.8778, north: 37.0324, east: 127.9696)))
         systems.append((.gcoo, GeoBounds(south: 34.7668, west: 126.3416, north: 34.8461, east: 126.4627)))
         systems.append((.gcoo, GeoBounds(south: 37.3024, west: 126.8993, north: 37.3814, east: 126.9655)))
         systems.append((.kickgoing, GeoBounds(south: 37.3269, west: 126.8994, north: 37.3814, east: 126.9655)))
@@ -8915,10 +8914,10 @@ enum ScooterProviderCoverage {
         systems.append((.alpaca, GeoBounds(south: 36.2458, west: 127.2164, north: 36.3153, east: 127.2948)))
         systems.append((.alpaca, GeoBounds(south: 35.4981, west: 127.6958, north: 35.543, east: 127.7514)))
         systems.append((.dart, GeoBounds(south: 34.7167, west: 127.6192, north: 34.7927, east: 127.7645)))
+        systems.append((.dart, GeoBounds(south: 37.3713, west: 126.598, north: 37.6341, east: 126.7764)))
     }
 
     private static func appendRegionalSystems82(_ systems: inout [(ScooterProvider, GeoBounds)]) {
-        systems.append((.dart, GeoBounds(south: 37.3713, west: 126.598, north: 37.6341, east: 126.7764)))
         systems.append((.dart, GeoBounds(south: 37.3767, west: 126.7177, north: 37.4661, east: 126.8335)))
         systems.append((.dart, GeoBounds(south: 35.2845, west: 128.6948, north: 35.3288, east: 128.7608)))
         systems.append((.dart, GeoBounds(south: 37.1226, west: 127.0252, north: 37.1961, east: 127.1071)))
@@ -9942,7 +9941,7 @@ enum ScooterCityCatalog {
         cities.append(ScooterCity(id: "hu:Érd", name: "Érd", countryCode: "HU", center: GeoPoint(latitude: 47.391125, longitude: 18.882925), bounds: GeoBounds(south: 47.35228, west: 18.80177, north: 47.42997, east: 18.96408), feeds: [ScooterCityFeed(id: "hungary:lime_hu_app_erd_000"), ScooterCityFeed(id: "hungary:lime_hu_app_erd_001"), ScooterCityFeed(id: "hungary:lime_hu_app_erd_002"), ScooterCityFeed(id: "hungary:lime_hu_app_erd_003"), ScooterCityFeed(id: "hungary:lime_hu_app_erd_004"), ScooterCityFeed(id: "hungary:lime_hu_app_erd_005"), ScooterCityFeed(id: "hungary:lime_hu_app_erd_006"), ScooterCityFeed(id: "hungary:lime_hu_app_erd_007"), ScooterCityFeed(id: "hungary:lime_hu_app_erd_008"), ScooterCityFeed(id: "hungary:lime_hu_app_erd_009")]))
         cities.append(ScooterCity(id: "hu:Százhalombatta", name: "Százhalombatta", countryCode: "HU", center: GeoPoint(latitude: 47.319125, longitude: 18.918235), bounds: GeoBounds(south: 47.30103, west: 18.88965, north: 47.33722, east: 18.94682), feeds: [ScooterCityFeed(id: "hungary:lime_hu_app_szazhalombatta_000"), ScooterCityFeed(id: "hungary:lime_hu_app_szazhalombatta_001"), ScooterCityFeed(id: "hungary:lime_hu_app_szazhalombatta_002")]))
         cities.append(ScooterCity(id: "gr:Faliraki", name: "Faliraki", countryCode: "GR", center: GeoPoint(latitude: 36.3403, longitude: 28.202), bounds: GeoBounds(south: 36.2953, west: 28.1747, north: 36.39, east: 28.247), feeds: [ScooterCityFeed(id: "greece:hopp_gr_rhodes", pause: ScooterSeasonalPause(from: "10-31", until: "04-01", timeZone: "Europe/Athens")), ScooterCityFeed(id: "greece:hoppy_gr_rhodes")]))
-        cities.append(ScooterCity(id: "gr:Piraeus", name: "Piraeus", countryCode: "GR", center: GeoPoint(latitude: 37.9432, longitude: 23.6471), bounds: GeoBounds(south: 37.904, west: 23.602, north: 38.0306, east: 23.7848), feeds: [ScooterCityFeed(id: "greece:hopp_gr_piraeus"), ScooterCityFeed(id: "greece:dott_gr_piraeus")]))
+        cities.append(ScooterCity(id: "gr:Piraeus", name: "Piraeus", countryCode: "GR", center: GeoPoint(latitude: 37.9432, longitude: 23.6471), bounds: GeoBounds(south: 37.9208, west: 23.602, north: 37.9967, east: 23.6771), feeds: [ScooterCityFeed(id: "greece:hopp_gr_piraeus")]))
         cities.append(ScooterCity(id: "gr:Argostoli", name: "Argostoli", countryCode: "GR", center: GeoPoint(latitude: 38.1757, longitude: 20.4879), bounds: GeoBounds(south: 38.1459, west: 20.4613, north: 38.1995, east: 20.5084), feeds: [ScooterCityFeed(id: "greece:hopp_gr_kefalonia")]))
         cities.append(ScooterCity(id: "gr:Ioannina", name: "Ioannina", countryCode: "GR", center: GeoPoint(latitude: 39.664, longitude: 20.8523), bounds: GeoBounds(south: 39.5875, west: 20.7955, north: 39.6989, east: 20.9053), feeds: [ScooterCityFeed(id: "greece:hopp_gr_ioannina")]))
         cities.append(ScooterCity(id: "gr:Kos", name: "Kos", countryCode: "GR", center: GeoPoint(latitude: 36.8938, longitude: 27.2877), bounds: GeoBounds(south: 36.8666, west: 27.174, north: 36.9192, east: 27.3618), feeds: [ScooterCityFeed(id: "greece:hoppy_gr_kos")]))

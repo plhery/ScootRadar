@@ -946,7 +946,8 @@ banned shared scooters, and feeds that were empty when checked.
 - **Greece** ([guide](greek-scooter-feeds.md#known-gaps)): Hopp in Faliraki,
   Piraeus, Argostoli and Ioannina, and Hoppy on Rhodes, on Kos, in Rethymno
   and on Zakynthos, are covered.
-  - Dott now covers Thessaloniki and Piraeus through its anonymous app map.
+  - Dott covers Thessaloniki through its anonymous app map. Its Piraeus
+    region, empty from 2 November 2026, was retired on 1 December.
     Its Voula region was empty. Lime's public address answers 404 for Athens
     and Thessaloniki, but its rider map covers Athens, Kifisia, Thessaloniki
     and Heraklion since 25 October 2026. Bolt has no scooter area in Athens
@@ -1793,12 +1794,6 @@ Bonaire had feeds to add. Survey files are in
   feed is still polled, and its "feed empty" alert is silenced in Grafana
   until 1 December, 08:00 UTC. Then read Dott's feed from Netcup and look for
   a notice; whether it stays is decided then.
-- **1 December 2026:** Dott Piraeus (`dott_gr_piraeus`). It thinned from 32
-  scooters on 24 October 2026 to none from 2 November (one for an hour on the
-  evening of 4 November), while Thessaloniki runs on with about 690; no notice
-  or season was found. The feed stays ok and is still polled; its "feed
-  empty" alert is silenced in Grafana until 1 December, 08:00 UTC. Then read
-  it from Netcup and look for a notice; whether it stays is decided then.
 - **1 December 2026:** Dott Lubliniec (`dott_pl_lubliniec`). It held about
   128 scooters on 24 October 2026 and 102 on the morning of 28 October, when
   they were taken in by day, from 11:00 to 12:00 and 17:45 to 19:45 UTC; the

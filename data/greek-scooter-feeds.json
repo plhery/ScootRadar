@@ -294,29 +294,6 @@
       ]
     },
     {
-      "id": "dott_gr_piraeus",
-      "country": "GR",
-      "provider": "dott",
-      "city": "Piraeus",
-      "center": [
-        37.9432,
-        23.6471
-      ],
-      "bounds": {
-        "south": 37.904,
-        "north": 38.0306,
-        "west": 23.6145,
-        "east": 23.7848
-      },
-      "discoveryUrl": "https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles",
-      "dottAppRegion": "D07sCNSvfDmZ0Xhahl9G",
-      "aliases": [
-        "Pireas",
-        "Pireás",
-        "Πειραιάς"
-      ]
-    },
-    {
       "id": "ridemovi_gr_thessaloniki",
       "country": "GR",
       "provider": "ridemovi",
