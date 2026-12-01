@@ -217,7 +217,7 @@ object ScooterCityCatalog {
 
     /**
      * The towns of bikes alone, as Paris, which no scooter provider serves (REGIONAL_BIKE_CITIES on the web): a search
-     * with bikes chosen finds them, and one found or linked to is shown whole. In none of the scooter lists: not the
+     * finds them, and one found or linked to is shown whole. In none of the scooter lists: not the
      * start city, the nearest cities, the counts above, nor a season's, as on the web.
      */
     val bikeCities: List<ScooterCity> get() = CatalogData.value.bikeCities

@@ -44,6 +44,9 @@ internal object TestCatalog {
     private val rome = city("it:Roma", "Roma", "IT", 41.9028, 12.4964, GeoBounds(41.6884, 12.2183, 42.0928, 12.7268))
     private val lyon = city("fr:Lyon", "Lyon", "FR", 45.7578, 4.832, GeoBounds(45.7065, 4.757, 45.8489, 4.9294))
 
+    /** A town of bikes alone: Dott's and Voi's e-bikes, and no scooters. */
+    private val paris = city("fr:Paris", "Paris", "FR", 48.8566, 2.3522, GeoBounds(48.78, 2.18, 48.945, 2.49))
+
     /** Oslo bans renting every night from 23:00 to 05:00. */
     private val oslo = city(
         "no:Oslo", "Oslo", "NO", 59.9109, 10.7528, GeoBounds(59.8134, 10.6158, 59.9871, 10.9574),
@@ -128,6 +131,8 @@ internal object TestCatalog {
             listOf(Bolt, Voi, Ryde).map { it to oslo.bounds } +
             listOf(Ryde to skien.bounds, Whoosh to astana.bounds, Whoosh to zapopan.bounds) +
             listOf(Bolt, Jet).map { it to almaty.bounds },
+        bikeCities = listOf(paris),
+        bikeAreas = listOf(Dott, Voi).map { it to paris.bounds },
         curfews = listOf(
             RentalCurfew(
                 city = "Oslo",

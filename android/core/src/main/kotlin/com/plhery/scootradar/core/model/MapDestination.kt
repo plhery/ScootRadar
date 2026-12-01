@@ -11,19 +11,10 @@ data class MapDestination(
     val kind: Kind,
     /**
      * False when no operator serves the place: nothing may promise scooters there. True in a town of bikes alone too,
-     * as Paris, which has data only for bikes: [isCovered] for the vehicles chosen tells.
+     * as Paris, whose dock offers its bikes while scooters are chosen, as on the website.
      */
     val isCovered: Boolean,
 ) {
-    /**
-     * Whether the map has data at the place for the vehicles chosen: a place where only bikes are shared, in a town of
-     * bikes alone as Paris, has none with scooters alone.
-     */
-    fun isCovered(kinds: ScooterVehicleKinds): Boolean {
-        if (!isCovered || kinds.includesBikes) return isCovered
-        return ScooterCityCatalog.contains(point) || !ScooterCityCatalog.contains(point, bikes = true)
-    }
-
     enum class Kind {
         Address,
 
@@ -109,7 +100,7 @@ sealed interface ScooterSearchBarState {
     val subtitle: String?
         get() = when (this) {
             // "Scooters near this place" would be untrue where there is no scooter data.
-            is Place -> if (destination.isCovered(kinds)) {
+            is Place -> if (destination.isCovered) {
                 when (kinds) {
                     ScooterVehicleKinds.Scooters -> localized("Scooters near this place")
                     ScooterVehicleKinds.Bikes -> localized("Bikes near this place")
@@ -123,7 +114,7 @@ sealed interface ScooterSearchBarState {
 
     val accessibilityLabel: String
         get() = when (this) {
-            is Place -> if (destination.isCovered(kinds)) {
+            is Place -> if (destination.isCovered) {
                 val format = when (kinds) {
                     ScooterVehicleKinds.Scooters -> localized("Showing scooters near %@")
                     ScooterVehicleKinds.Bikes -> localized("Showing bikes near %@")

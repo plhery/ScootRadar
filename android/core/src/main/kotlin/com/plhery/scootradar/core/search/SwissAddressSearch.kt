@@ -104,9 +104,6 @@ class SwissAddressSearchModel(
     /** Sent with every search, so places near the map come first. */
     var near: GeoPoint? = null
 
-    /** Sent with every search while bikes are chosen, so the towns of bikes alone are found and covered. */
-    var bikes: Boolean = false
-
     private var searchTask: Job? = null
 
     /**
@@ -175,7 +172,7 @@ class SwissAddressSearchModel(
     private suspend fun search(text: String) {
         rateLimitedUntil?.let { delay(it - clock.markNow()) }
         val results = try {
-            api.search(query = text, language = language ?: ScooterLanguage.current.rawValue, near = near, bikes = bikes)
+            api.search(query = text, language = language ?: ScooterLanguage.current.rawValue, near = near)
         } catch (refusal: AddressSearchAPIError.RateLimited) {
             // Between a second and a minute, as on the web.
             val wait = (refusal.retryAfter ?: rateLimitPause).coerceIn(1.seconds, 60.seconds)

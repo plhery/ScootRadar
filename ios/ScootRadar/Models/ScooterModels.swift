@@ -1643,7 +1643,7 @@ struct MapDestination: Equatable, Identifiable, Sendable {
     let point: GeoPoint
     let kind: Kind
     /// False when no operator serves the place: nothing may promise scooters there. True in a town of bikes
-    /// alone too, as Paris, which has data only for bikes: isCovered(for:) tells.
+    /// alone too, as Paris, whose dock offers its bikes while scooters are chosen, as on the website.
     let isCovered: Bool
 
     init(
@@ -1659,13 +1659,6 @@ struct MapDestination: Equatable, Identifiable, Sendable {
         self.kind = kind
         // Without the search's own answer the bundled service areas decide, those of bikes alone too.
         self.isCovered = isCovered ?? ScooterCityCatalog.contains(point, bikes: true)
-    }
-
-    /// Whether the map has data at the place for the vehicles chosen: a place where only bikes are shared, in a
-    /// town of bikes alone as Paris, has none with scooters alone.
-    func isCovered(for kinds: ScooterVehicleChoice) -> Bool {
-        guard isCovered, !kinds.includesBikes else { return isCovered }
-        return ScooterCityCatalog.contains(point) || !ScooterCityCatalog.contains(point, bikes: true)
     }
 
     var id: String { "\(title)|\(point.latitude)|\(point.longitude)" }
@@ -1982,6 +1975,9 @@ enum ScooterDockContent: Equatable, Sendable {
     case waiting
     /// No provider operates here: the three closest covered cities.
     case outsideCoverage([ScooterCityDistance])
+    /// Scooters chosen in a town of bikes alone, as Paris: no scooter provider operates here, but bikes are
+    /// shared, and Show bikes shows them (the website's bikesHere).
+    case bikesHere
     /// There are scooters here, all of them hidden by the filters.
     case filtersHideEverything(ScooterFilterSummary)
     /// Count, status line, notices and chips.
@@ -2499,7 +2495,7 @@ enum ScooterSearchBarState: Equatable, Sendable {
         switch self {
         case let .place(destination):
             // "Scooters near this place" would be untrue where there is no scooter data.
-            destination.isCovered(for: kinds)
+            destination.isCovered
                 ? kinds.words(
                     scooters: String(localized: "Scooters near this place"),
                     bikes: String(localized: "Bikes near this place"),
@@ -2513,7 +2509,7 @@ enum ScooterSearchBarState: Equatable, Sendable {
 
     func accessibilityLabel(kinds: ScooterVehicleChoice) -> String {
         switch self {
-        case let .place(destination) where destination.isCovered(for: kinds):
+        case let .place(destination) where destination.isCovered:
             String(
                 format: kinds.words(
                     scooters: String(localized: "Showing scooters near %@"),

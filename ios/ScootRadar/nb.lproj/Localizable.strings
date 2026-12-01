@@ -385,3 +385,6 @@
 "Showing vehicles near %@" = "Viser kjøretøy nær %@";
 "Waiting for bike data" = "Venter på data om sykler";
 "Waiting for vehicle data" = "Venter på data om kjøretøy";
+"No scooters here, but bikes" = "Ingen elsparkesykler her, men sykler";
+"This town has shared bikes and no scooters." = "Denne byen har delesykler, men ingen elsparkesykler.";
+"Show bikes" = "Vis sykler";

@@ -82,7 +82,8 @@ lay far off (College Station and Tuscaloosa had a bike in another state), plus a
 - **Catalog.** `bikesOnlyProblem` accepts an area in a town of the scooters, within its bounds, as before, or in a
   town no scooter system names: a bike town, no wider than a town may be, whose middle is in no scooter town of its
   country (else it is most likely one of them under another name). `REGIONAL_BIKE_CITIES` merges them. They are in
-  none of the generated lists: `COVERED_CITIES`, the start city, the landing pages and the apps' catalogs.
+  none of the generated lists `COVERED_CITIES`, the start city and the landing pages; the apps' catalogs carry them
+  apart from 1.5.5 (`bikeCities`, below).
 - **Answers.** `BIKE_COVERAGE` (src/lib/feedCoverage.ts): a request asking for bikes there is not `outsideCoverage`.
   `providersForViewport` and `isPointCovered` take the kinds asked for, scooters alone by default, as the apps ask.
 - **Totals.** The city totals count a bike town's bikes, and never a scooter: a scooter counts only among the scooter
@@ -90,7 +91,7 @@ lay far off (College Station and Tuscaloosa had a bike in another state), plus a
   named apart (`bikeFailedSources`), at overview zoom too, only to a request for bikes.
 - **Website.** The address search sends `bikes: true`: the bike towns are found as the cities with scooter data are
   and covered, whatever is chosen. With Scooters chosen in one, the dock says "No scooters here, but bikes" with a
-  Show bikes button (`bikesHere`). The apps don't send it, and are answered as before.
+  Show bikes button (`bikesHere`). The apps do the same from 1.5.5; 1.5.4 doesn't send it, and is answered as before.
 
 ### Bike areas past a scooter town's box
 
@@ -164,11 +165,13 @@ For release 1.5.5:
   down), so a bike town's empty view is no longer "outside coverage", and a point in one is covered. The start city,
   "Cities with scooters", the closest cities, the city and country counts, and seasons keep the scooter towns, as
   on the website.
-- **Search.** With Bikes or Both chosen the apps send `bikes: true` to `/api/geocode`, as the website does, so a bike
-  town is found and covered; a town found is shown whole (`city(centredAt:)` reads the bike towns too). With Scooters
-  alone the search is as in 1.5.4: a bike town is tagged "No data". A place covered only for bikes reads "Tap to
-  search a city or address" once Scooters is chosen (`MapDestination.isCovered(for:)`). The website's search finds
-  bike towns whatever is chosen, with a dock that offers their bikes; the apps' dock has no such state yet.
+- **Search and the dock.** Done on main for 1.5.5 (both apps, 1 December 2026), as on the website (decision 1
+  below). The apps send `bikes: true` to `/api/geocode` with every search, so a bike town is found and covered
+  whatever is chosen; a town found is shown whole (`city(centredAt:)` reads the bike towns too). With Scooters chosen
+  in a view where only bikes are shared, the dock says "No scooters here, but bikes" ("This town has shared bikes and
+  no scooters.") with Show bikes, which chooses Bikes and counts as `vehicles_filter`, rather than the closest
+  cities: the website's `bikesHere`, its strings in the nine languages. 1.5.4 tags a bike town "No data" in search
+  and offers the closest cities there.
 - **Bike bounds.** A scooter town whose bikes reach past its box (London, Birmingham, Coventry, Port Phillip, St.
   Petersburg and Marseille, `SCOOTER_TOWN_BIKE_BOUNDS`) is covered past it for bikes by the bike areas themselves,
   Lime's e-bike zones by Borehamwood for London. The apps use a town's box only for its scooters' rules (seasons,
@@ -219,8 +222,8 @@ counts (the beta's phase 3), not vehicles.
 
 ## Decisions for the user
 
-1. **Bike towns with Scooters chosen:** found by search, with a dock that offers bikes (recommended), or hidden until
-   Bikes is chosen.
+1. **Bike towns with Scooters chosen:** found by search, with a dock that offers bikes. Answered: the user approved
+   it (section A), and the apps follow the website from 1.5.5.
 2. **Bikes docked at virtual stations** (Lime Paris 7,095, Lime Nice 1,028, Pony Marseille ~590): show each at its
    spot as a free bike now, or wait for stations.
 3. **First unknown providers**, which go with an app release: recommended Inurba (Gdańsk), Donkey and Swabi in towns

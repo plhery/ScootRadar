@@ -10,14 +10,14 @@ import com.plhery.scootradar.core.model.GeoBounds
 import com.plhery.scootradar.core.model.GeoPoint
 import com.plhery.scootradar.core.model.InMemoryScooterDefaults
 import com.plhery.scootradar.core.model.MapDestination
-import com.plhery.scootradar.core.model.ScooterSearchBarState
-import com.plhery.scootradar.core.model.ScooterVehicleKinds
-import com.plhery.scootradar.core.model.localized
 import com.plhery.scootradar.core.model.RentalCurfew
 import com.plhery.scootradar.core.model.ScooterCatalog
 import com.plhery.scootradar.core.model.ScooterCityCatalog
 import com.plhery.scootradar.core.model.ScooterProviderCoverage
 import com.plhery.scootradar.core.model.ScooterResponse
+import com.plhery.scootradar.core.model.ScooterSearchBarState
+import com.plhery.scootradar.core.model.ScooterVehicleKinds
+import com.plhery.scootradar.core.model.localized
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -81,19 +81,15 @@ class ScooterCatalogTest {
         // Only scooters count the scooter towns and their countries.
         assertEquals(ScooterCityCatalog.cities.size, ScooterCityCatalog.cityCount)
 
-        // A place there has data for bikes, not for scooters alone.
+        // A place there is covered, as the website's search answers: with scooters chosen the dock offers its bikes.
         val place = paris.destination
-        assertTrue(place.isCovered(ScooterVehicleKinds.Bikes))
-        assertTrue(place.isCovered(ScooterVehicleKinds.Both))
-        assertFalse(place.isCovered(ScooterVehicleKinds.Scooters))
+        assertTrue(place.isCovered)
         assertTrue(MapDestination(title = "Paris", point = paris.center).isCovered)
         assertEquals(
-            localized("Tap to search a city or address"),
+            localized("Scooters near this place"),
             ScooterSearchBarState.Place(place, kinds = ScooterVehicleKinds.Scooters).subtitle,
         )
-        val zurich = MapDestination(title = "Zürich", point = GeoPoint(latitude = 47.3769, longitude = 8.5417))
-        assertTrue(zurich.isCovered(ScooterVehicleKinds.Scooters))
-        assertTrue(zurich.isCovered(ScooterVehicleKinds.Bikes))
+        assertEquals(localized("Bikes near this place"), ScooterSearchBarState.Place(place, kinds = ScooterVehicleKinds.Bikes).subtitle)
 
         // Lime's e-bikes past London's scooter zone, by Borehamwood.
         val borehamwood = GeoPoint(latitude = 51.67, longitude = -0.28)

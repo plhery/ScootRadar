@@ -279,7 +279,7 @@ const SCOOTER_CITY_IDS = new Set(REGIONAL_SCOOTER_CITIES.map(city => city.id));
  * Paris, where Dott and Voi have e-bikes and no scooter (bikesOnlyProblem in scripts/country-catalog.mjs). They
  * answer and count a rider asking for bikes, and are found by the website's search whatever is chosen, but are in
  * none of the scooter lists: COVERED_CITIES, the start city and the landing pages. The apps' generated catalogs carry
- * them apart from release 1.5.5 (bikeCities), found by a search with bikes chosen (docs/bikes-catalog-plan.md). A town
+ * them apart from release 1.5.5 (bikeCities), found by any search (docs/bikes-catalog-plan.md). A town
  * that gets scooters is theirs.
  */
 const BIKE_AREA_TOWNS = mergeCities(REGIONAL_BIKE_SYSTEMS.filter(system => system.country !== 'CH'));

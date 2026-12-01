@@ -385,3 +385,6 @@
 "Showing vehicles near %@" = "Showing vehicles near %@";
 "Waiting for bike data" = "Waiting for bike data";
 "Waiting for vehicle data" = "Waiting for vehicle data";
+"No scooters here, but bikes" = "No scooters here, but bikes";
+"This town has shared bikes and no scooters." = "This town has shared bikes and no scooters.";
+"Show bikes" = "Show bikes";

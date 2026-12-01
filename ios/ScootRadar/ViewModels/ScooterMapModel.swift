@@ -842,6 +842,11 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         Set(availableProviders).isSubset(of: enabledProviders)
     }
 
+    /// Scooters chosen where only bikes are shared, as in Paris: a provider of bikes alone operates in the view.
+    var bikesHere: Bool {
+        vehicleChoice == .scooters && !ScooterProviderCoverage.providers(in: viewport, bikes: true).isEmpty
+    }
+
     /// The providers operating in the viewport, or with vehicles in view: with bikes chosen, those of bikes alone
     /// too, as Dott and Voi in Paris (providersForViewport on the web).
     var availableProviders: [ScooterProvider] {
@@ -980,8 +985,11 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         let showsFaded = visibleLastSeenCount > 0
         let fadedApps = fadedApps
         if isEmpty {
-            // No provider operates here, whatever the pending request answers.
-            if availableProviders.isEmpty, !showsFaded { return .outsideCoverage(closestCities) }
+            // No provider operates here, whatever the pending request answers. With scooters chosen in a town of
+            // bikes alone, as Paris, the dock offers its bikes rather than saying there is no data (the website's).
+            if availableProviders.isEmpty, !showsFaded {
+                return bikesHere ? .bikesHere : .outsideCoverage(closestCities)
+            }
             // The data on the map is for another area: no count to show yet.
             guard viewportIsLoaded else { return .finding(chips: dockChips) }
             if !showsFaded, let filterSummary = hiddenByFilters { return .filtersHideEverything(filterSummary) }
@@ -1103,7 +1111,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         case let .outOfDate(failure, lastUpdate):
             let title = String(localized: "These positions are out of date")
             return "\(title). \(ScooterDockStatus.outOfDateBody(failure, lastUpdate: lastUpdate))"
-        case .finding, .waiting, .outsideCoverage, .filtersHideEverything, .summary:
+        case .finding, .waiting, .outsideCoverage, .bikesHere, .filtersHideEverything, .summary:
             return nil
         }
     }
@@ -1144,6 +1152,8 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
             return ScooterDockLine(mark: .symbol("hourglass"), title: vehicleChoice.waitingText)
         case .outsideCoverage:
             return ScooterDockLine(mark: .symbol("map"), title: vehicleChoice.noDataText)
+        case .bikesHere:
+            return ScooterDockLine(mark: .symbol("bicycle"), title: String(localized: "No scooters here, but bikes"))
         case let .filtersHideEverything(summary):
             return ScooterDockLine(
                 mark: .symbol("line.3.horizontal.decrease"),
@@ -1557,8 +1567,8 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         refresh()
     }
 
-    /// The rider's choice in the Filters sheet's Vehicles, counted as `vehicles_filter` as on the website; Reset's
-    /// return to Scooters sends `filters_reset` alone.
+    /// The rider's choice in the Filters sheet's Vehicles, or Show bikes in the dock of a town of bikes alone,
+    /// counted as `vehicles_filter` as on the website; Reset's return to Scooters sends `filters_reset` alone.
     func chooseVehicles(_ choice: ScooterVehicleChoice) {
         guard choice != vehicleChoice else { return }
         ScooterAnalytics.shared.track("vehicles_filter", result: choice.analyticsResult)

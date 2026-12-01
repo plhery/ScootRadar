@@ -93,8 +93,9 @@ The same on the web, the iPhone and Android:
 6. **Notices:** the night-ban and off-season notices are not shown with Bikes alone.
 7. **The range filter on the device** (where an app filters too) passes every bike, as the cache does.
 8. **Where there are bikes** (the apps from release 1.5.5, as the website): with Bikes or Both, the providers of
-   the feeds of bikes alone operate where their areas are, a point there is covered, and the search finds the towns
-   of bikes alone (docs/bikes-catalog-plan.md).
+   the feeds of bikes alone operate where their areas are, and a point there is covered. The search finds the towns
+   of bikes alone whatever is chosen, and with Scooters chosen in one the dock says "No scooters here, but bikes",
+   with Show bikes, rather than the closest cities (docs/bikes-catalog-plan.md).
 
 ### The strings both native apps share
 
@@ -107,6 +108,7 @@ Android app reads too (`android/core/build.gradle.kts`), have these keys, the En
 | Filters button | `Show 0 bikes`, `Show 1 bike`, `Show %lld bikes`, `Show 0 vehicles`, `Show 1 vehicle`, `Show %lld vehicles` |
 | Map total | `bike nearby`, `bikes nearby`, `vehicle nearby`, `vehicles nearby`, `bike on this map`, `bikes on this map`, `vehicle on this map`, `vehicles on this map` |
 | Nearest | `to the nearest bike`, `to the nearest vehicle`, `Nearest bike: %1$@, %2$@ away, %3$lld min on foot. Show details.`, `Nearest bike: %1$@, %2$@ away, %3$lld min on foot`, `Nearest vehicle: %1$@, %2$@ away, %3$lld min on foot. Show details.`, `Nearest vehicle: %1$@, %2$@ away, %3$lld min on foot` |
+| Town of bikes alone | `No scooters here, but bikes`, `This town has shared bikes and no scooters.`, `Show bikes` |
 | Empty and filtered | `No bikes here right now. Zoom out or move the map.`, `No vehicles here right now. Zoom out or move the map.`, `No bike data here yet`, `No vehicle data here yet`, `No bikes match your filters here`, `No vehicles match your filters here`, `1 bike hidden by your filters`, `%lld bikes hidden by your filters`, `1 vehicle hidden by your filters`, `%lld vehicles hidden by your filters`, `Finding bikes…`, `Finding vehicles…` |
 | Card and markers | `E-bike`, `Bike`, `Pedal bike`, `%@ e-bike`, `%@ bike`, `Shows bike details`, `Close bike details`, `Centers this bike on the map` |
 | Groups | `%@, %lld vehicles`, `%@, one vehicle`, `Zooms in to show individual vehicles` |

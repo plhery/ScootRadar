@@ -217,7 +217,7 @@ export function scooterCities(swissAreas, systems, countries) {
  * The towns of bikes alone, as REGIONAL_BIKE_CITIES in src/lib/regionalScooterSystems.ts merges them: those the areas
  * of the systems of bikes alone (`bikeSystems`, bikesOnly) name and none of `cities`, the scooter towns, is, as Paris.
  * Each has its id, name, country, centre and bounds, and neither feeds nor pauses: seasons are scooter rules. The
- * apps from release 1.5.5 find them by a search with bikes chosen, and show one found whole; the bikes of a scooter
+ * apps from release 1.5.5 find them by any search, and show one found whole; the bikes of a scooter
  * town past its box, as London's, are in their coverage by their areas (coverageAreas), and its box stays its
  * scooters' (docs/bikes-catalog-plan.md).
  */

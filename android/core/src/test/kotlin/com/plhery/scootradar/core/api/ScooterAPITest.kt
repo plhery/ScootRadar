@@ -828,23 +828,11 @@ class ScooterAPITest {
         assertNull(api.http.cache)
         assertEquals("application/json", request.headers["Content-Type"])
         val json = Json.parseToJsonElement(request.body!!.utf8()) as JsonObject
-        assertEquals(mapOf("q" to JsonPrimitive("Ankerstrasse 114"), "lang" to JsonPrimitive("de")), json)
-    }
-
-    /** Bikes chosen: true, as the website sends it; with scooters alone it is left out, as before. */
-    @Test
-    fun bikesAreSentOnlyWhenChosen() = runBlocking<Unit> {
-        server.enqueue(answer(200, "[]"))
-        server.enqueue(answer(200, "[]"))
-        val api = AddressSearchAPI(baseURL = server.url("/"), client = client, homeCountry = null)
-
-        api.search(query = "Paris", language = "fr", near = null, bikes = true)
-        api.search(query = "Paris", language = "fr", near = null)
-
-        val withBikes = Json.parseToJsonElement(server.takeRequest().body!!.utf8()) as JsonObject
-        assertEquals(JsonPrimitive(true), withBikes["bikes"])
-        val scooters = Json.parseToJsonElement(server.takeRequest().body!!.utf8()) as JsonObject
-        assertNull(scooters["bikes"])
+        // Every search asks for the towns of bikes alone too, as the website's: Paris is found whatever is chosen.
+        assertEquals(
+            mapOf("q" to JsonPrimitive("Ankerstrasse 114"), "lang" to JsonPrimitive("de"), "bikes" to JsonPrimitive(true)),
+            json,
+        )
     }
 
     @Test
@@ -872,7 +860,15 @@ class ScooterAPITest {
 
         val request = server.takeRequest()
         val json = Json.parseToJsonElement(request.body!!.utf8()) as JsonObject
-        assertEquals(mapOf("q" to JsonPrimitive("Congress Ave"), "lang" to JsonPrimitive("en"), "country" to JsonPrimitive("US")), json)
+        assertEquals(
+            mapOf(
+                "q" to JsonPrimitive("Congress Ave"),
+                "lang" to JsonPrimitive("en"),
+                "country" to JsonPrimitive("US"),
+                "bikes" to JsonPrimitive(true),
+            ),
+            json,
+        )
         assertEquals("US", ScooterStartPlace.country(forTimeZone = "America/Chicago"))
         assertEquals("CA", ScooterStartPlace.country(forTimeZone = "America/Montreal"))
         assertNull(ScooterStartPlace.country(forTimeZone = "UTC"))

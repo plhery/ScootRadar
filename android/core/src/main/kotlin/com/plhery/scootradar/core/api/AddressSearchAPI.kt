@@ -162,13 +162,6 @@ interface AddressSearchAPIClient {
      * leaves the order to the server.
      */
     suspend fun search(query: String, language: String, near: GeoPoint?): List<AddressSearchResult>
-
-    /**
-     * As above, and with [bikes] the towns of bikes alone, as Paris, are found as the cities with scooter data are,
-     * and a place in one is covered. A client that knows nothing of bikes searches as for scooters.
-     */
-    suspend fun search(query: String, language: String, near: GeoPoint?, bikes: Boolean): List<AddressSearchResult> =
-        search(query, language, near)
 }
 
 class AddressSearchAPI(
@@ -189,10 +182,10 @@ class AddressSearchAPI(
         /** The country of the phone's time zone, sent only without a centre. */
         val country: String? = null,
         /**
-         * True with bikes chosen, and left out otherwise: the towns of bikes alone are then found and covered, as the
-         * website asks (docs/bikes-catalog-plan.md).
+         * Always true, as the website sends it: the towns of bikes alone, as Paris, are found as the cities with
+         * scooter data are, and a place in one is covered. With scooters chosen its dock offers its bikes.
          */
-        val bikes: Boolean? = null,
+        val bikes: Boolean,
     )
 
     // A search waits 12 seconds at most for the server: to connect, and between bytes. Nothing is kept, and a
@@ -207,10 +200,7 @@ class AddressSearchAPI(
         .writeTimeout(12, TimeUnit.SECONDS)
         .build()
 
-    override suspend fun search(query: String, language: String, near: GeoPoint?): List<AddressSearchResult> =
-        search(query, language, near, bikes = false)
-
-    override suspend fun search(query: String, language: String, near: GeoPoint?, bikes: Boolean): List<AddressSearchResult> {
+    override suspend fun search(query: String, language: String, near: GeoPoint?): List<AddressSearchResult> {
         val body = ScooterAPIJson.encodeToString(
             SearchRequest.serializer(),
             SearchRequest(
@@ -218,7 +208,7 @@ class AddressSearchAPI(
                 lang = language,
                 near = near?.let { listOf(it.latitude, it.longitude) },
                 country = if (near == null) homeCountry else null,
-                bikes = if (bikes) true else null,
+                bikes = true,
             ),
         )
         val request = Request.Builder()

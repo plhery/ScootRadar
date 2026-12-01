@@ -1,5 +1,7 @@
 package com.plhery.scootradar.core.map
 
+import com.plhery.scootradar.core.generated.ScooterProvider.Dott
+import com.plhery.scootradar.core.generated.ScooterProvider.Voi
 import com.plhery.scootradar.core.model.GeoPoint
 import com.plhery.scootradar.core.model.InMemoryScooterDefaults
 import com.plhery.scootradar.core.model.MapDestination
@@ -182,6 +184,36 @@ class ScooterVehicleKindsControllerTest {
         assertEquals(0, model.minimumRange.value)
         assertFalse(model.hasActiveFilters)
         assertTrue(waitUntil { !model.isLoading.value && api.lastKinds == Scooters })
+    }
+
+    // Scooters chosen in a town of bikes alone, as Paris: the dock offers its bikes rather than the closest cities, as
+    // the website's, and Show bikes shows them (docs/bikes-catalog-plan.md).
+    @Test
+    fun aTownOfBikesAloneOffersItsBikesWithScootersChosen() = runTest {
+        val api = StubScooterAPI(ScooterResponse(vehicles = emptyList()))
+        val model = makeController(api)
+        model.updateViewport(MapRegion(GeoPoint(48.8566, 2.3522), latitudeDelta = 0.02, longitudeDelta = 0.02), zoom = 14)
+        assertTrue(waitUntil { api.calls == 1 && model.lastUpdated.value != null && !model.isLoading.value })
+
+        assertEquals(Scooters, model.vehicleKinds.value)
+        assertTrue(model.availableProviders.isEmpty())
+        assertTrue(model.bikesHere)
+        assertEquals(ScooterDockContent.BikesHere, model.dock)
+        assertEquals(
+            ScooterDockLine(mark = ScooterDockLine.Mark.Symbol("bicycle"), title = "No scooters here, but bikes"),
+            model.dockLine(at = Instant.now()),
+        )
+
+        model.chooseVehicleKinds(Bikes)
+        assertEquals(Bikes, model.vehicleKinds.value)
+        assertFalse(model.bikesHere)
+        assertEquals(listOf(Dott, Voi), model.availableProviders)
+        assertFalse(model.dock == ScooterDockContent.BikesHere || model.dock is ScooterDockContent.OutsideCoverage)
+
+        // Where nothing is shared, the closest cities still.
+        model.chooseVehicleKinds(Scooters)
+        model.updateViewport(MapRegion(GeoPoint(46.7741, 8.1558), latitudeDelta = 0.02, longitudeDelta = 0.02), zoom = 14)
+        assertFalse(model.bikesHere)
     }
 
     /**

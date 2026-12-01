@@ -366,6 +366,8 @@ struct ScooterControlDock: View {
                 .frame(maxWidth: .infinity, minHeight: Self.headerHeight, alignment: .leading)
         case let .outsideCoverage(cities):
             outsideCoverageCard(cities)
+        case .bikesHere:
+            bikesHereCard
         case let .filtersHideEverything(summary):
             hiddenByFiltersCard(summary)
         case let .summary(summary):
@@ -651,6 +653,27 @@ struct ScooterControlDock: View {
         }
     }
 
+    /// Scooters chosen in a town of bikes alone, as Paris: there are bikes, and Show bikes shows them.
+    private var bikesHereCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            DockCardHeader(
+                systemImage: "bicycle",
+                tint: ScooterPalette.actionText,
+                title: String(localized: "No scooters here, but bikes"),
+                message: String(localized: "This town has shared bikes and no scooters.")
+            )
+
+            DockActionRow {
+                Button { model.chooseVehicles(.bikes) } label: {
+                    Label("Show bikes", systemImage: "bicycle")
+                        .frame(maxWidth: .infinity)
+                        .foregroundStyle(.white)
+                }
+                .dockActionStyle(prominent: true)
+            }
+        }
+    }
+
     private func hiddenByFiltersCard(_ summary: ScooterFilterSummary) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             DockCardHeader(
@@ -690,6 +713,7 @@ private extension ScooterDockContent {
         case .finding: "finding"
         case .waiting: "waiting"
         case .outsideCoverage: "outsideCoverage"
+        case .bikesHere: "bikesHere"
         case .filtersHideEverything: "filtersHideEverything"
         case .summary: "summary"
         }

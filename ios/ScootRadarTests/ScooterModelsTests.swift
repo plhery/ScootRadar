@@ -1849,16 +1849,12 @@ extension ScooterModelsTests {
         // Only scooters count the scooter towns and their countries.
         XCTAssertEqual(ScooterCityCatalog.cityCount, ScooterCityCatalog.cities.count)
 
-        // A place there has data for bikes, not for scooters alone.
+        // A place there is covered, as the website's search answers: with scooters chosen the dock offers its bikes.
         let place = paris.destination
-        XCTAssertTrue(place.isCovered(for: .bikes))
-        XCTAssertTrue(place.isCovered(for: .both))
-        XCTAssertFalse(place.isCovered(for: .scooters))
+        XCTAssertTrue(place.isCovered)
         XCTAssertTrue(MapDestination(title: "Paris", point: paris.center).isCovered)
-        XCTAssertNotEqual(ScooterSearchBarState.place(place).subtitle(kinds: .scooters), "Scooters near this place")
-        let zurich = MapDestination(title: "Zürich", point: GeoPoint(latitude: 47.3769, longitude: 8.5417))
-        XCTAssertTrue(zurich.isCovered(for: .scooters))
-        XCTAssertTrue(zurich.isCovered(for: .bikes))
+        XCTAssertEqual(ScooterSearchBarState.place(place).subtitle(kinds: .scooters), "Scooters near this place")
+        XCTAssertEqual(ScooterSearchBarState.place(place).subtitle(kinds: .bikes), "Bikes near this place")
 
         // Lime's e-bikes past London's scooter zone, by Borehamwood.
         let borehamwood = GeoPoint(latitude: 51.67, longitude: -0.28)

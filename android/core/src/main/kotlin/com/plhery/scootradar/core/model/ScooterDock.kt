@@ -37,6 +37,12 @@ sealed interface ScooterDockContent {
     /** No provider operates here: the three closest covered cities. */
     data class OutsideCoverage(val cities: List<ScooterCityDistance>) : ScooterDockContent
 
+    /**
+     * Scooters chosen in a town of bikes alone, as Paris: no scooter provider operates here, but bikes are shared, and
+     * Show bikes shows them (the website's bikesHere).
+     */
+    data object BikesHere : ScooterDockContent
+
     /** There are scooters here, all of them hidden by the filters. */
     data class FiltersHideEverything(val summary: ScooterFilterSummary) : ScooterDockContent
 

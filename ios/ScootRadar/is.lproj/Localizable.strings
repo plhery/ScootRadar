@@ -385,3 +385,6 @@
 "Showing vehicles near %@" = "Valinn staður: %@. Sýnir farartæki í nágrenninu";
 "Waiting for bike data" = "Bíður eftir gögnum um hjól";
 "Waiting for vehicle data" = "Bíður eftir gögnum um farartæki";
+"No scooters here, but bikes" = "Engar rafskútur hér, en hjól";
+"This town has shared bikes and no scooters." = "Í þessum bæ eru deilihjól en engar rafskútur.";
+"Show bikes" = "Sýna hjól";

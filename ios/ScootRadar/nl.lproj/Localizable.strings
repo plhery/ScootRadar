@@ -385,3 +385,6 @@
 "Showing vehicles near %@" = "Je ziet voertuigen rond %@";
 "Waiting for bike data" = "Wachten op data van de deelfietsen";
 "Waiting for vehicle data" = "Wachten op data van de voertuigen";
+"No scooters here, but bikes" = "Hier geen deelsteps, wel deelfietsen";
+"This town has shared bikes and no scooters." = "Deze stad heeft deelfietsen, maar geen deelsteps.";
+"Show bikes" = "Deelfietsen tonen";

@@ -863,8 +863,8 @@ class ScooterMapController(
     }
 
     /**
-     * The rider's choice in the Filters sheet's Vehicles, counted as `vehicles_filter` as on the website; Reset's
-     * return to Scooters sends `filters_reset` alone.
+     * The rider's choice in the Filters sheet's Vehicles, or Show bikes in the dock of a town of bikes alone, counted as
+     * `vehicles_filter` as on the website; Reset's return to Scooters sends `filters_reset` alone.
      */
     fun chooseVehicleKinds(value: ScooterVehicleKinds) {
         if (value == vehicleKinds.value) return

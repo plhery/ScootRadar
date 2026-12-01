@@ -385,3 +385,6 @@
 "Showing vehicles near %@" = "Fahrzeuge in der Nähe von %@ werden angezeigt";
 "Waiting for bike data" = "Warten auf Bike-Daten";
 "Waiting for vehicle data" = "Warten auf Fahrzeugdaten";
+"No scooters here, but bikes" = "Hier keine Scooter, aber Bikes";
+"This town has shared bikes and no scooters." = "Diese Stadt hat Leih-Bikes, aber keine Scooter.";
+"Show bikes" = "Bikes anzeigen";

@@ -536,7 +536,7 @@ ${appends.calls}
 ${appends.functions}
 
     /// The towns of bikes alone, as Paris, which no scooter provider serves (REGIONAL_BIKE_CITIES on the web): a
-    /// search with bikes chosen finds them, and one found or linked to is shown whole. In none of the scooter lists:
+    /// search finds them, and one found or linked to is shown whole. In none of the scooter lists:
     /// not the start city, the nearest cities, the counts below, nor a season's, as on the web.
     static let bikeCities: [ScooterCity] = makeBikeCities()
 

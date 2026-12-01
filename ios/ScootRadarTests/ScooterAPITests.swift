@@ -471,8 +471,12 @@ final class AddressSearchAPITests: XCTestCase {
         XCTAssertEqual(request?.cachePolicy, .reloadIgnoringLocalCacheData)
         XCTAssertEqual(request?.value(forHTTPHeaderField: "Content-Type"), "application/json")
         let body = try XCTUnwrap(request?.httpBody)
-        let json = try XCTUnwrap(JSONSerialization.jsonObject(with: body) as? [String: String])
-        XCTAssertEqual(json, ["q": "Ankerstrasse 114", "lang": "de"])
+        let json = try XCTUnwrap(JSONSerialization.jsonObject(with: body) as? [String: Any])
+        XCTAssertEqual(Set(json.keys), ["q", "lang", "bikes"])
+        XCTAssertEqual(json["q"] as? String, "Ankerstrasse 114")
+        XCTAssertEqual(json["lang"] as? String, "de")
+        // Every search asks for the towns of bikes alone too, as the website's: Paris is found whatever is chosen.
+        XCTAssertEqual(json["bikes"] as? Bool, true)
     }
 
     func testTheMapCentreIsSentWhenThereIsOne() async throws {
@@ -499,8 +503,10 @@ final class AddressSearchAPITests: XCTestCase {
 
         let request = await session.lastRequest
         let body = try XCTUnwrap(request?.httpBody)
-        let json = try XCTUnwrap(JSONSerialization.jsonObject(with: body) as? [String: String])
-        XCTAssertEqual(json, ["q": "Congress Ave", "lang": "en", "country": "US"])
+        let json = try XCTUnwrap(JSONSerialization.jsonObject(with: body) as? [String: Any])
+        XCTAssertEqual(Set(json.keys), ["q", "lang", "country", "bikes"])
+        XCTAssertEqual(json["country"] as? String, "US")
+        XCTAssertEqual(json["bikes"] as? Bool, true)
         XCTAssertEqual(ScooterStartPlace.country(forTimeZone: "America/Chicago"), "US")
         XCTAssertEqual(ScooterStartPlace.country(forTimeZone: "America/Montreal"), "CA")
         XCTAssertNil(ScooterStartPlace.country(forTimeZone: "UTC"))
@@ -778,33 +784,6 @@ final class AddressSearchModelTests: XCTestCase {
         XCTAssertEqual(nears, [nil, GeoPoint(latitude: 47.37, longitude: 8.54)])
     }
 
-    // With bikes chosen the towns of bikes alone, as Paris, are found and covered; with scooters alone, as before.
-    func testASearchAsksForTheTownsOfBikesAloneOnlyWithBikesChosen() async throws {
-        let api = StubAddressSearchClient(answers: [.places([zurich]), .places([zurich])])
-        let model = SwissAddressSearchModel(api: api, debounce: .zero)
-
-        model.query = "Paris"
-        var settled = await waitUntil { model.status != .searching }
-        XCTAssertTrue(settled)
-        model.bikes = true
-        model.query = "Paris 1er"
-        settled = await waitUntil { model.status != .searching }
-        XCTAssertTrue(settled)
-        let bikes = await api.bikes
-        XCTAssertEqual(bikes, [false, true])
-
-        let session = StubAddressSearchSession(data: Data("[]".utf8))
-        let client = AddressSearchAPI(baseURL: URL(string: "https://example.com")!, session: session, homeCountry: nil)
-        _ = try await client.search(query: "Paris", language: "fr", near: nil, bikes: true)
-        var request = await session.lastRequest
-        var json = try XCTUnwrap(JSONSerialization.jsonObject(with: XCTUnwrap(request?.httpBody)) as? [String: Any])
-        XCTAssertEqual(json["bikes"] as? Bool, true)
-        _ = try await client.search(query: "Paris", language: "fr", near: nil)
-        request = await session.lastRequest
-        json = try XCTUnwrap(JSONSerialization.jsonObject(with: XCTUnwrap(request?.httpBody)) as? [String: Any])
-        XCTAssertNil(json["bikes"])
-    }
-
     func testSearchLanguageIsTheOneTheAppIsShownIn() async {
         XCTAssertEqual(ScooterLanguage(localizations: ["de"]), .de)
         XCTAssertEqual(ScooterLanguage(localizations: ["fr", "en"]), .fr)
@@ -862,18 +841,16 @@ private actor StubAddressSearchClient: AddressSearchAPIClient {
     private(set) var queries: [String] = []
     private(set) var languages: [String] = []
     private(set) var nears: [GeoPoint?] = []
-    private(set) var bikes: [Bool] = []
 
     init(answers: [Answer], delay: Duration = .zero) {
         self.answers = answers
         self.delay = delay
     }
 
-    func search(query: String, language: String, near: GeoPoint?, bikes: Bool) async throws -> [AddressSearchResult] {
+    func search(query: String, language: String, near: GeoPoint?) async throws -> [AddressSearchResult] {
         queries.append(query)
         languages.append(language)
         nears.append(near)
-        self.bikes.append(bikes)
         let answer = answers.isEmpty ? Answer.places([]) : answers.removeFirst()
         try await Task.sleep(for: delay)
         switch answer {
@@ -899,7 +876,7 @@ private actor RateLimitedAddressSearchClient: AddressSearchAPIClient {
         self.clock = clock
     }
 
-    func search(query: String, language: String, near: GeoPoint?, bikes: Bool) async throws -> [AddressSearchResult] {
+    func search(query: String, language: String, near: GeoPoint?) async throws -> [AddressSearchResult] {
         queries.append(query)
         let now = clock.now
         let allowedFrom = allowedFrom ?? now + retryAfter

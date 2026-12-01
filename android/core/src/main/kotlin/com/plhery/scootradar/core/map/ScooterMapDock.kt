@@ -155,6 +155,10 @@ val ScooterMapController.availableProviders: List<ScooterProvider>
         return ScooterProvider.entries.filter { it in providers }
     }
 
+/** Scooters chosen where only bikes are shared, as in Paris: a provider of bikes alone operates in the view. */
+val ScooterMapController.bikesHere: Boolean
+    get() = vehicleKinds.value == ScooterVehicleKinds.Scooters && catalog.providers(viewport.value, bikes = true).isNotEmpty()
+
 /** A range minimum, an app switched off, or kinds of vehicle other than scooters alone. */
 val ScooterMapController.hasActiveFilters: Boolean
     get() = minimumRange.value > 0 || !allProvidersSelected || vehicleKinds.value != ScooterVehicleKinds.Scooters
@@ -345,8 +349,11 @@ val ScooterMapController.dock: ScooterDockContent
         val hasFaded = visibleLastSeenCount.value > 0
         val fadedApps = fadedApps
         if (isEmpty) {
-            // No provider operates here, whatever the pending request answers.
-            if (availableProviders.isEmpty() && !hasFaded) return ScooterDockContent.OutsideCoverage(closestCities)
+            // No provider operates here, whatever the pending request answers. With scooters chosen in a town of
+            // bikes alone, as Paris, the dock offers its bikes rather than saying there is no data (the website's).
+            if (availableProviders.isEmpty() && !hasFaded) {
+                return if (bikesHere) ScooterDockContent.BikesHere else ScooterDockContent.OutsideCoverage(closestCities)
+            }
             // The data on the map is for another area: no count to show yet.
             if (!viewportIsLoaded) return ScooterDockContent.Finding(chips = dockChips)
             if (!hasFaded) hiddenByFilters?.let { return ScooterDockContent.FiltersHideEverything(it) }
@@ -493,7 +500,7 @@ val ScooterMapController.dockAnnouncement: String?
             "$title. ${ScooterDockStatus.outOfDateBody(dock.failure, lastUpdate = dock.lastUpdate)}"
         }
         is ScooterDockContent.Finding, ScooterDockContent.Waiting, is ScooterDockContent.OutsideCoverage,
-        is ScooterDockContent.FiltersHideEverything, is ScooterDockContent.Summary,
+        ScooterDockContent.BikesHere, is ScooterDockContent.FiltersHideEverything, is ScooterDockContent.Summary,
         -> null
     }
 
@@ -541,6 +548,10 @@ fun ScooterMapController.dockLine(at: Instant): ScooterDockLine = when (val dock
     is ScooterDockContent.OutsideCoverage -> ScooterDockLine(
         mark = ScooterDockLine.Mark.Symbol("map"),
         title = noDataTitle,
+    )
+    ScooterDockContent.BikesHere -> ScooterDockLine(
+        mark = ScooterDockLine.Mark.Symbol("bicycle"),
+        title = localized("No scooters here, but bikes"),
     )
     is ScooterDockContent.FiltersHideEverything -> ScooterDockLine(
         mark = ScooterDockLine.Mark.Symbol("line.3.horizontal.decrease"),

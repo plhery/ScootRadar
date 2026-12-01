@@ -2319,6 +2319,35 @@ extension ScooterMapModelTests {
         XCTAssertEqual(model.recentPlace, cities[1].city.destination)
     }
 
+    // Scooters chosen in a town of bikes alone, as Paris: the dock offers its bikes rather than the closest cities,
+    // as the website's, and Show bikes shows them (docs/bikes-catalog-plan.md).
+    func testATownOfBikesAloneOffersItsBikesWithScootersChosen() async {
+        let api = StubScooterAPI(response: ScooterResponse(vehicles: []))
+        let model = makeModel(api: api)
+
+        model.updateViewport(parisRegion, zoom: 14)
+        let loaded = await waitUntil { await api.snapshot().calls == 1 && model.lastUpdated != nil && !model.isLoading }
+
+        XCTAssertTrue(loaded)
+        XCTAssertEqual(model.vehicleChoice, .scooters)
+        XCTAssertTrue(model.availableProviders.isEmpty)
+        XCTAssertTrue(model.bikesHere)
+        guard case .bikesHere = model.dock else { return XCTFail("Expected the card of a town of bikes alone") }
+        XCTAssertEqual(model.dockLine(at: Date()).title, "No scooters here, but bikes")
+
+        model.chooseVehicles(.bikes)
+        XCTAssertEqual(model.vehicleChoice, .bikes)
+        XCTAssertFalse(model.bikesHere)
+        XCTAssertEqual(model.availableProviders, [.dott, .voi])
+        if case .bikesHere = model.dock { XCTFail("Bikes are shown") }
+        if case .outsideCoverage = model.dock { XCTFail("Dott and Voi operate here") }
+
+        // Where nothing is shared, the closest cities still.
+        model.chooseVehicles(.scooters)
+        model.updateViewport(lungernRegion, zoom: 14)
+        XCTAssertFalse(model.bikesHere)
+    }
+
     func testFiltersThatHideEverythingReportWhatIsHidden() async {
         let api = StubScooterAPI(response: ScooterResponse(vehicles: [
             scooter(id: "lime-low", provider: "lime", battery: 40),
@@ -4007,6 +4036,14 @@ extension ScooterMapModelTests {
             horizontalAccuracy: 25,
             verticalAccuracy: 10,
             timestamp: Date()
+        )
+    }
+
+    /// Paris, a town of bikes alone: Dott's and Voi's e-bikes, and no scooters.
+    private var parisRegion: MKCoordinateRegion {
+        MKCoordinateRegion(
+            center: CLLocationCoordinate2D(latitude: 48.8566, longitude: 2.3522),
+            span: MKCoordinateSpan(latitudeDelta: 0.02, longitudeDelta: 0.02)
         )
     }
 

@@ -72,6 +72,7 @@ import com.plhery.scootradar.core.model.ScooterFilterSummary
 import com.plhery.scootradar.core.model.ScooterLanguage
 import com.plhery.scootradar.core.model.ScooterNumberFormat
 import com.plhery.scootradar.core.model.ScooterProviderEntry
+import com.plhery.scootradar.core.model.ScooterVehicleKinds
 import com.plhery.scootradar.core.model.localized
 import com.plhery.scootradar.ui.Announcer
 import com.plhery.scootradar.ui.FitOrScroll
@@ -277,6 +278,7 @@ internal val ScooterDockContent.kind: String
         is ScooterDockContent.Finding -> "finding"
         ScooterDockContent.Waiting -> "waiting"
         is ScooterDockContent.OutsideCoverage -> "outsideCoverage"
+        ScooterDockContent.BikesHere -> "bikesHere"
         is ScooterDockContent.FiltersHideEverything -> "filtersHideEverything"
         is ScooterDockContent.Summary -> "summary"
     }
@@ -340,6 +342,7 @@ private fun DockContent(controller: ScooterMapController, content: ScooterDockCo
             Text(controller.waitingTitle, style = ScootType.subheadline.weight(FontWeight.SemiBold), color = scootColors.dockText)
         }
         is ScooterDockContent.OutsideCoverage -> OutsideCoverageCard(controller, content.cities)
+        ScooterDockContent.BikesHere -> BikesHereCard(controller)
         is ScooterDockContent.FiltersHideEverything -> HiddenByFiltersCard(controller, content.summary, onEditFilters)
         is ScooterDockContent.Summary -> SummaryContent(controller, content.summary, layout)
     }
@@ -608,6 +611,24 @@ private fun OutsideCoverageCard(controller: ScooterMapController, cities: List<S
                         Text(entry.label, style = ScootType.subheadline.weight(FontWeight.SemiBold).monospacedDigit(), color = colors.dockText)
                     }
                 }
+            }
+        }
+    }
+}
+
+/** Scooters chosen in a town of bikes alone, as Paris: there are bikes, and Show bikes shows them. */
+@Composable
+private fun BikesHereCard(controller: ScooterMapController) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        DockCardHeader(
+            Symbols.bicycle,
+            scootColors.actionText,
+            localized("No scooters here, but bikes"),
+            localized("This town has shared bikes and no scooters."),
+        )
+        DockActionRow {
+            DockActionButton(prominent = true, onClick = { controller.chooseVehicleKinds(ScooterVehicleKinds.Bikes) }) {
+                DockActionLabel(localized("Show bikes"), Symbols.bicycle)
             }
         }
     }
