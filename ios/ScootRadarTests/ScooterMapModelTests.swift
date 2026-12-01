@@ -2338,9 +2338,10 @@ extension ScooterMapModelTests {
         model.chooseVehicles(.bikes)
         XCTAssertEqual(model.vehicleChoice, .bikes)
         XCTAssertFalse(model.bikesHere)
-        XCTAssertEqual(model.availableProviders, [.dott, .voi])
+        // Lime's Paris, counted at its parking spots, is a bike area of its own since the bike stations (8ddbb72a).
+        XCTAssertEqual(model.availableProviders, [.dott, .lime, .voi])
         if case .bikesHere = model.dock { XCTFail("Bikes are shown") }
-        if case .outsideCoverage = model.dock { XCTFail("Dott and Voi operate here") }
+        if case .outsideCoverage = model.dock { XCTFail("Dott, Lime and Voi operate here") }
 
         // Where nothing is shared, the closest cities still.
         model.chooseVehicles(.scooters)
