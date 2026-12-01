@@ -1775,14 +1775,6 @@ Bonaire had feeds to add. Survey files are in
 - **Late November 2026:** Dott Sharjah, at University City: 93 to 96
   scooters and about 7 rides in 11 hours on 15 October 2026. Add it if it is
   ridden more as the weather cools.
-- **1 December 2026:** Dott Trondheim and Stjørdal (`dott_no_trondheim`,
-  `dott_no_stjordal`), paused from 14 November to 15 March after Entur stopped
-  serving both on 13 November 2026, with 840 and 61 scooters out; Dott's
-  `trondheim` region answered 403 `ERR_REGION_OFFLINE`
-  ([Norway's feeds](belgian-norwegian-british-scooter-feeds.md#dott-trondheim-and-stjørdal-november-2026)).
-  Read Entur's manifest for `dotttrondheim` and `dottstjordal`. If they are
-  back, the map shows them already: move Trondheim's `from` back to `12-02`
-  and give Stjørdal the season its kommune sets, or none.
 - **December 2026:** Halifax's pilot runs to 30 November 2026 by the council
   report of 9 July 2024, with a possible extension into 2027, or for two years
   from 15 May 2025 by the project page. Check whether Bird's Halifax feed and
@@ -1819,6 +1811,27 @@ Bonaire had feeds to add. Survey files are in
   December, 08:00 UTC, and the feed stays polled. If it is still empty then,
   look for a notice and for the university's winter break, and pause it until
   the spring term if Spin stores its scooters over the break.
+- **15 December 2026:** four more college towns that emptied in Thanksgiving
+  week, as Auburn: Bird Bloomington and Bird Jacksonville
+  (`bird_us_app_bloomington`, `bird_us_app_jacksonville`), from 112 and 38
+  scooters, about 19:00 and 18:00 UTC on 24 November 2026, Spin Tallahassee
+  (`spin_us_tallahassee`), from 25, on the 25th, and Spin East Lansing
+  (`spin_us_east_lansing`), thinning from 105 on the 21st to none on the 27th.
+  Their "feed empty" alerts are silenced in Grafana until 15 December, 08:00
+  UTC. Read them again as Auburn: one still empty is paused for the winter
+  break, or for the winter where its city sets a season.
+- **15 December 2026:** five feeds that emptied in November 2026 with no winter
+  to explain it and no notice found: Beam Pyeongtaek (`beam_kr_pyeongtaek`),
+  thinning from 344 scooters on 16 November to none from about 09:30 UTC on
+  the 27th; Bird Caleta de Fuste on Fuerteventura (`bird_es_caleta_de_fuste`),
+  from 128 to none from about 09:00 UTC on the 27th; and JET's Sorocaba,
+  Matinhos and Novo Hamburgo (`jet_br_sorocaba`, `jet_br_matinhos`,
+  `jet_br_novo-hamburgo`), from 54 and 32 to none from the evenings of 24 and
+  25 November, and none since 13 November. Their "feed empty" alerts are
+  silenced in Grafana until 15 December, 08:00 UTC. Then see whether the
+  operator still lists each region (Beam's regions, Bird's rider map, JET's
+  city list), look for a notice from the operator or the city, and retire
+  those it has left.
 - **17 December 2026:** Leoben (`dott_at_leoben`). Its council banned
   e-scooters from the town centre on 24 September 2026, then suspended the
   ban once the ministry held, under the 36th StVO-Novelle, that a pedestrian
@@ -1864,6 +1877,20 @@ Bonaire had feeds to add. Survey files are in
   through the winter, look for the city's dates and add a `seasonal` window.
 - **1 January 2027:** Brussels's ban starts; Bolt and Dott Bruxelles should
   empty.
+- **2 January 2027:** Ludwigsburg. The city's contracts with Dott and Zeus end
+  with 2026, and Lime and Voi replace them from 1 January 2027, at most 200
+  scooters each
+  ([Stadt Ludwigsburg, 16 November 2026](https://www.ludwigsburg.de/start/rathaus+und+service/neue+anbieter+fuer+e-scooter-sharing+ab+2027.html)).
+  Zeus's own feed (`zeus_de_ludwigsburg`) has listed its 162 scooters as all
+  disabled since 28 November 2026, none reporting after 24 November, and its
+  ATOM id 82 and MobiData BW's copy list none: frozen or withdrawn a month
+  early. Its "feed empty" alert is silenced in Grafana until 2 January 2027,
+  08:00 UTC. Then retire Zeus Ludwigsburg and Dott Ludwigsburg
+  (`dott_de_ludwigsburg`) once each is empty. Voi's arrive on the map
+  through MobiData BW's state feed (`voi_de_bw`), whose bounds cover the
+  town; Lime has no German market feed near it, so look for Lime's Ludwigsburg
+  market and add it. Update the guide (`src/guides/de/e-scooter-ludwigsburg.ts`)
+  with what each app shows.
 - **Early January 2027:** Bird and Lime Lisboa. Lisboa's council approved on
   21 October 2026 ending its agreement with the operators and banning shared
   scooters from the municipality: after 10 days for the operators to answer
@@ -1904,6 +1931,12 @@ Bonaire had feeds to add. Survey files are in
   Zwickau and no notice was found. Its "feed empty" alert is silenced in
   Grafana until 15 January 2027, 08:00 UTC. Then read it again and look for
   a notice, or for the town's permit.
+- **15 January 2027:** Zeus Neustadt an der Weinstraße (`zeus_de_neustadt`,
+  MobiData BW's `zeus_neustadt`, ATOM id 190). It held 140 scooters on 13
+  October 2026 and has listed none since about 12 November, in MobiData BW's
+  copy and in Zeus's ATOM feed alike; no notice was found. Its "feed empty"
+  alert is silenced in Grafana until 15 January 2027, 08:00 UTC. Then read it
+  again, with Zeus's list of cities, and retire it if Zeus has left.
 - **15 January 2027:** Bird Orlando and Bird University of Central Florida,
   live but unridden on 14 and 16 October 2026. Poll each on a weekday
   afternoon beside a Bird feed on the map, matching scooters by place, and
@@ -1988,6 +2021,18 @@ Bonaire had feeds to add. Survey files are in
   "feed empty" alerts are silenced in Grafana until 15 March 2027, 08:00 UTC.
   Then read them again: those still empty, with their public region gone or
   no notice of a return, are retired.
+- **16 March 2027:** Dott Trondheim and Stjørdal (`dott_no_trondheim`,
+  `dott_no_stjordal`), paused from 14 November to 15 March after Entur stopped
+  serving both on 13 November 2026, with 840 and 61 scooters out
+  ([Norway's feeds](belgian-norwegian-british-scooter-feeds.md#dott-trondheim-and-stjørdal-november-2026)).
+  Read again on 1 December 2026: Entur's manifest still listed no Dott
+  system, `dotttrondheim/gbfs` and `dottstjordal/gbfs` answered 404, Dott's
+  `trondheim` region 403 `ERR_REGION_OFFLINE` and its Norwegian listing no
+  region, so the pause stands, and Trondheim's own season, from 2 December,
+  follows it. Read Entur's manifest for both again once the season ends. If
+  they are back, the map shows them already: move Trondheim's `from` back to
+  `12-02` and give Stjørdal the season its kommune sets, or none. If not,
+  look for a notice from Dott before retiring them.
 - **Late March 2027:** Bird Penticton, paused from 1 November until 1
   April by the city's notice that its first season ended on 31 October 2026.
   The scooters came out on 30 March in 2026: if they are back before 1 April,
@@ -2030,6 +2075,18 @@ Bonaire had feeds to add. Survey files are in
   on 3 November), so the map does not show the town as off season. If Hopp's
   scooters are back earlier, move `until` to that day; if its page drops
   Rhodes, take the feed off the map.
+- **1 April 2027:** winter pauses with no season published, which emptied from
+  10 to 28 November 2026: Bolt's Jonava and Kėdainiai (`bolt_lt_app_340`,
+  `bolt_lt_app_665`), Bielsko-Biała and Tarnów (`bolt_pl_app_561`,
+  `bolt_pl_app_569`), Võru (`bolt_ee_app_530`), Oradea and Târgu Mureș
+  (`bolt_ro_app_1049`, `bolt_ro_app_1053`); Spin Minneapolis, St. Paul and
+  Canton (`spin_us_minneapolis`, `spin_us_saint_paul`, `spin_us_app_canton`);
+  Bird Mankato (`bird_us_app_mankato`); Voi Gävle (`voi_se_app_296`, from 571
+  scooters on 24 November); and zelectra Kyiv (`zelectra_ua_kyiv`, from 1,000
+  on 16 November to none from the 25th). Their "feed empty" alerts are
+  silenced in Grafana until 1 April 2027, 08:00 UTC. Those still empty then
+  are read again, and retired if their operator has left; those back give
+  their dates, for a `seasonal` window the next winter.
 - **1 April 2027:** Hoppy Zakynthos (`hoppy_gr_zakynthos`, ATOM 2198). It
   fell from 33 scooters on 24 October 2026 to none by 27 October, 18:00 UTC,
   as its season ended ([Greek feeds](greek-scooter-feeds.md)), with Kos and
@@ -2153,10 +2210,26 @@ Bonaire had feeds to add. Survey files are in
   blockers](turkish-app-maps.md), rather than treating `gbfs.heyhop.app` as
   the investigated Hop app's endpoint.
 - **1 May 2027:** Bird's other Canadian towns (Lethbridge, Red Deer, Kamloops,
+  Edmonton, St. Albert, Hamilton,
   Vernon, Brampton, Oshawa, Laval and the rest listed above) and Lime's
   former Neuron towns (Red Deer, Saskatoon, Regina, Waterloo Region): probe
   the slugs again, as a public feed would replace Lime's rider map there. Windsor's one-year contract with Bird, from May 2026, ends
   then too: check that `windsor-on` still answers.
+  Bird Lethbridge, Hamilton, St. Albert, Edmonton and Kamloops
+  (`bird_ca_app_lethbridge`, `bird_ca_hamilton`, `bird_ca_app_st_albert`,
+  `bird_ca_edmonton`, `bird_ca_app_kamloops`), which emptied from 12 to 25
+  November 2026 (Edmonton from 579 scooters on 16 November), have their "feed
+  empty" alerts silenced in Grafana until 1 May 2027, 08:00 UTC.
+- **1 May 2027:** northern winter pauses with no season published, which
+  emptied from 10 to 28 November 2026: Hopp Kiruna (`hopp_se_kiruna`), Vík
+  and Sauðárkrókur (`hopp_is_vik`, `hopp_is_saudarkrokur`) and Mariehamn
+  (`hopp_fi_mariehamn`, from 34 scooters on 25 November); Qick Borlänge and
+  Falun (`qick_se_borlange`, `qick_se_falun`, from 149 on 25 November); Ryde
+  Sandefjord (`ryde_no_sandefjord`, 1 to 3 scooters through November); and
+  Luup Sapporo (`luup_jp_sapporo`). Their "feed empty" alerts are silenced in
+  Grafana until 1 May 2027, 08:00 UTC, as Ryde's and Dott's northern towns.
+  Those back by then give their dates, for a `seasonal` window the next
+  winter.
 - **1 May 2027:** Lime Blackfalds and Lime Lacombe (`lime_ca_app_blackfalds`,
   `lime_ca_app_lacombe`), empty since 28 October 2026. They held 12 and 11
   scooters on 27 October and none in the collection of 28 October about 16:30
