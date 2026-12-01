@@ -9015,10 +9015,12 @@ enum ScooterProviderCoverage {
     private static func appendBikeAreas0(_ areas: inout [(ScooterProvider, GeoBounds)]) {
         areas.append((.pony, GeoBounds(south: 43.1605, west: 5.2163, north: 43.4002, east: 5.545)))
         areas.append((.dott, GeoBounds(south: 48.78, west: 2.22, north: 48.935, east: 2.49)))
+        areas.append((.lime, GeoBounds(south: 48.78, west: 2.22, north: 48.935, east: 2.49)))
         areas.append((.voi, GeoBounds(south: 48.81, west: 2.18, north: 48.945, east: 2.47)))
         areas.append((.voi, GeoBounds(south: 47.1165, west: -1.7268, north: 47.3145, east: -1.4251)))
         areas.append((.voi, GeoBounds(south: 45.6407, west: 4.7741, north: 45.7144, east: 4.8368)))
         areas.append((.pony, GeoBounds(south: 43.5579, west: 7.0514, north: 43.8021, east: 7.5172)))
+        areas.append((.lime, GeoBounds(south: 43.5579, west: 7.0514, north: 43.8021, east: 7.5172)))
         areas.append((.pony, GeoBounds(south: 43.3575, west: -1.7793, north: 43.5322, east: -1.4587)))
         areas.append((.pony, GeoBounds(south: 45.815, west: 1.2274, north: 45.8751, east: 1.316)))
         areas.append((.lime, GeoBounds(south: 43.53833, west: 7.05048184, north: 43.55180467, east: 7.0690698)))
@@ -9111,11 +9113,11 @@ enum ScooterProviderCoverage {
         areas.append((.lime, GeoBounds(south: 40.833124, west: 14.15647, north: 40.84659867, east: 14.29374)))
         areas.append((.lime, GeoBounds(south: 40.84659867, west: 14.17426825, north: 40.86007334, east: 14.29374)))
         areas.append((.lime, GeoBounds(south: 40.86007334, west: 14.20986475, north: 40.87354801, east: 14.29374)))
-        areas.append((.lime, GeoBounds(south: 40.87354801, west: 14.20986475, north: 40.88702267, east: 14.29374)))
-        areas.append((.lime, GeoBounds(south: 40.88702267, west: 14.22766299, north: 40.90049734, east: 14.29374)))
     }
 
     private static func appendBikeAreas1(_ areas: inout [(ScooterProvider, GeoBounds)]) {
+        areas.append((.lime, GeoBounds(south: 40.87354801, west: 14.20986475, north: 40.88702267, east: 14.29374)))
+        areas.append((.lime, GeoBounds(south: 40.88702267, west: 14.22766299, north: 40.90049734, east: 14.29374)))
         areas.append((.lime, GeoBounds(south: 40.90049734, west: 14.24546124, north: 40.90403, east: 14.28105774)))
         areas.append((.lime, GeoBounds(south: 44.31062, west: 9.16881, north: 44.32409467, east: 9.22217)))
         areas.append((.lime, GeoBounds(south: 44.32409467, west: 9.16881, north: 44.33756934, east: 9.22217)))
@@ -9214,11 +9216,11 @@ enum ScooterProviderCoverage {
         areas.append((.lime, GeoBounds(south: 52.56903467, west: -2.01468, north: 52.58250934, east: -1.93477)))
         areas.append((.lime, GeoBounds(south: 52.58250934, west: -2.01468, north: 52.595984, east: -1.93477)))
         areas.append((.lime, GeoBounds(south: 52.595984, west: -2.01468, north: 52.60783, east: -1.93477)))
-        areas.append((.lime, GeoBounds(south: 52.49988, west: -2.02995, north: 52.51335467, east: -1.9705)))
-        areas.append((.lime, GeoBounds(south: 52.51335467, west: -2.02995, north: 52.52682934, east: -1.9705)))
     }
 
     private static func appendBikeAreas2(_ areas: inout [(ScooterProvider, GeoBounds)]) {
+        areas.append((.lime, GeoBounds(south: 52.49988, west: -2.02995, north: 52.51335467, east: -1.9705)))
+        areas.append((.lime, GeoBounds(south: 52.51335467, west: -2.02995, north: 52.52682934, east: -1.9705)))
         areas.append((.lime, GeoBounds(south: 52.52682934, west: -2.02995, north: 52.53506, east: -1.9705)))
         areas.append((.lime, GeoBounds(south: 41.35627, west: 2.12311149, north: 41.36974467, east: 2.15901447)))
         areas.append((.lime, GeoBounds(south: 41.35627, west: 2.17696596, north: 41.36974467, east: 2.21286894)))

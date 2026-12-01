@@ -1,4 +1,5 @@
 export type {
+  BikeStation,
   ParkingLocation,
   FeedSourceStatus,
   RentalUris,

@@ -548,7 +548,8 @@
         "west": 8.4319,
         "east": 8.7884
       },
-      "discoveryUrl": "https://data.lime.bike/api/partners/v2/gbfs/frankfurt/gbfs.json"
+      "discoveryUrl": "https://data.lime.bike/api/partners/v2/gbfs/frankfurt/gbfs.json",
+      "bikeStations": true
     },
     {
       "id": "lime_de_wuppertal",

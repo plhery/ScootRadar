@@ -11,6 +11,11 @@
       "type": "array",
       "items": { "$ref": "#/$defs/ParkingLocation" }
     },
+    "stations": {
+      "description": "The bike stations in view of the apps whose feeds dock their bikes at stations (docs/bikes-beta.md, \"Stations\"), with their bikes counted: only in an answer to a request asking for bikes, at the zooms whose vehicles are not grouped (mode vehicles). Absent where there are none. The bikes docked at them are in vehicles too, each with its station_id, so a client that draws no stations shows them one by one.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/BikeStation" }
+    },
     "vehicles": {
       "type": "array",
       "items": { "$ref": "#/$defs/Vehicle" }
@@ -71,6 +76,84 @@
         },
         "mandatory": {
           "type": "boolean"
+        }
+      }
+    },
+    "BikeStation": {
+      "description": "A place where an app's bikes are docked or left: a dock, or a virtual station, a spot marked on the ground or in the app to leave its bikes at, as Lime's parking spots in Paris. Its bikes are counted from the bikes docked at it in the answer (Vehicle.station_id).",
+      "x-swift-name": "ScooterBikeStationPayload",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "provider",
+        "name",
+        "lat",
+        "lng",
+        "virtual",
+        "renting",
+        "bikes",
+        "ebikes"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "description": "Its name, as its feed gives it; empty where the feed names it only by a code, as virtual stations' are.",
+          "type": "string"
+        },
+        "lat": {
+          "x-swift-name": "latitude",
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "lng": {
+          "x-swift-name": "longitude",
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "virtual": {
+          "description": "A spot to leave bikes at, without docks (GBFS is_virtual_station).",
+          "x-swift-name": "isVirtual",
+          "type": "boolean"
+        },
+        "renting": {
+          "description": "False where the station is closed: installed but not renting, its bikes not to be taken (and not in vehicles).",
+          "x-swift-name": "isRenting",
+          "type": "boolean"
+        },
+        "bikes": {
+          "description": "The bikes to rent there now: those in vehicles with its station_id.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "ebikes": {
+          "description": "Of bikes, the electric ones.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "docks": {
+          "description": "Of a station with docks, the places free to return a bike to, where its feed says; absent for a virtual station.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "rental_uris": {
+          "x-swift-name": "rentalURIs",
+          "$ref": "#/$defs/RentalUris"
+        },
+        "distance_m": {
+          "description": "From the request's origin, in metres, where it gives one.",
+          "x-swift-name": "distanceMeters",
+          "type": "number",
+          "minimum": 0
         }
       }
     },
@@ -219,6 +302,12 @@
         "vehicle_type": {
           "description": "What the vehicle is where it is not a standing e-scooter: \"ebike\", a bike with a motor, or \"bike\", one without. Absent for a scooter. Only an answer to a request whose vehicles parameter asks for bikes holds any, so the apps that never send it are given scooters alone, as before. A plain string, not an enum, so that a kind a client does not know yet does not fail its whole answer: a client shows such a vehicle as a bike.",
           "x-swift-name": "vehicleType",
+          "type": "string",
+          "minLength": 1
+        },
+        "station_id": {
+          "description": "Of a bike docked at a station drawn on the map, that station's id (BikeStation.id): a client that draws the stations counts the bike on its station's sign and does not draw it alone. Absent for a vehicle that is not at such a station.",
+          "x-swift-name": "stationID",
           "type": "string",
           "minLength": 1
         }

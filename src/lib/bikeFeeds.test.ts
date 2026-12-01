@@ -60,7 +60,7 @@ describe('a feed of bikes alone', () => {
     expect(collector.zoneSource).toBeUndefined();
   });
 
-  it('is collected for its bikes left out of a dock, and none of its scooters', async () => {
+  it('is collected for its bikes, one docked shown as a free one where its stations are not drawn, and none of its scooters', async () => {
     const base = 'https://gbfs.lyft.com/gbfs/2.3/bay/en/';
     const bike = { bike_id: 'free', lat: 37.7793, lon: -122.4193, is_reserved: false, is_disabled: false, vehicle_type_id: '2',
       current_range_meters: 30_000 };
@@ -80,8 +80,10 @@ describe('a feed of bikes alone', () => {
       throw new Error(`Unexpected upstream ${url}`);
     }));
     const collected = await independentCollectableFeeds().find(definition => definition.id === bikeFeedId)!.collect();
-    expect(collected.vehicles.map(vehicle => [vehicle.vehicle_id, vehicle.vehicle_type]).sort()).toEqual([
-      ['lyft_us_san_francisco:classic', 'bike'], ['lyft_us_san_francisco:free', 'ebike']]);
+    expect(collected.vehicles.map(vehicle => [vehicle.vehicle_id, vehicle.vehicle_type, vehicle.station_id]).sort()).toEqual([
+      ['lyft_us_san_francisco:classic', 'bike', undefined], ['lyft_us_san_francisco:docked', 'ebike', undefined],
+      ['lyft_us_san_francisco:free', 'ebike', undefined]]);
+    expect(collected.stations).toBeUndefined();
   });
 
   it('counts its bikes in the town, and its failures in no town\'s health nor an answer for scooters', () => {

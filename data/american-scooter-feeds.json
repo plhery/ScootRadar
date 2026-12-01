@@ -225,7 +225,8 @@
             "District of Columbia"
           ]
         }
-      ]
+      ],
+      "bikeStations": true
     },
     {
       "id": "bird_us_tempe",
@@ -1224,7 +1225,8 @@
         "west": -84.5506,
         "east": -84.301
       },
-      "discoveryUrl": "https://data.lime.bike/api/partners/v2/gbfs/atlanta/gbfs.json"
+      "discoveryUrl": "https://data.lime.bike/api/partners/v2/gbfs/atlanta/gbfs.json",
+      "bikeStations": true
     },
     {
       "id": "lime_us_chicago",

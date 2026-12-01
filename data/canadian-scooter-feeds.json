@@ -664,7 +664,8 @@
         "west": -79.8043,
         "east": -79.5394
       },
-      "discoveryUrl": "https://data.lime.bike/api/partners/v2/gbfs/mississauga/gbfs.json"
+      "discoveryUrl": "https://data.lime.bike/api/partners/v2/gbfs/mississauga/gbfs.json",
+      "bikeStations": true
     },
     {
       "id": "lime_ca_ottawa",

@@ -10,6 +10,21 @@ export interface ParkingLocation {
   mandatory: boolean;
 }
 
+export interface BikeStation {
+  id: string;
+  provider: string;
+  name: string;
+  lat: number;
+  lng: number;
+  virtual: boolean;
+  renting: boolean;
+  bikes: number;
+  ebikes: number;
+  docks?: number;
+  rental_uris?: RentalUris;
+  distance_m?: number;
+}
+
 export type FeedSourceStatus = "fresh" | "stale" | "partial" | "failed" | "skipped";
 
 export type ScooterResponseMode = "vehicles" | "clusters";
@@ -41,6 +56,7 @@ export interface Vehicle {
   pricing?: RidePricing;
   distance_m: number | null;
   vehicle_type?: string;
+  station_id?: string;
 }
 
 export interface LastSeen {
@@ -91,6 +107,7 @@ export interface ScooterResponseMeta {
 
 export interface ScooterResponse {
   parking?: ParkingLocation[];
+  stations?: BikeStation[];
   vehicles: Vehicle[];
   clusters: ScooterCluster[];
   lastSeen?: LastSeen;

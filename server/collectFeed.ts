@@ -48,6 +48,8 @@ export async function collectSnapshotFeed(
       attemptedAt: Date.now(), collectedAt: Date.now(), stale: result.stale, failed: false, skipped: result.skipped ?? false,
       collectionMs: smoothedCollectionMs(old?.collectionMs, performance.now() - started),
       ...(result.seasonOver ? { seasonOver: true } : {}), ...(kinds ? { kinds } : {}), ...(kept ? { keptBikes: kept } : {}),
+      // Stations not read this time keep the last read's, as parking does; a paused feed's are none.
+      ...(!result.skipped && (result.stations ?? old?.stations) ? { stations: result.stations ?? old!.stations } : {}),
       parking: result.skipped ? undefined : old?.parking };
   } catch (error) {
     record = { ...base, vehicles: old?.vehicles ?? [], observedAt: old?.observedAt ?? 0,
@@ -56,7 +58,8 @@ export async function collectSnapshotFeed(
       // A failure says nothing of the season: a region closed for it stays closed. Its scooters, kept, are still of
       // the kinds the last success asked for.
       ...(old?.seasonOver ? { seasonOver: true } : {}), ...(old?.kinds ? { kinds: old.kinds } : {}),
-      ...(old?.keptBikes ? { keptBikes: old.keptBikes } : {}), parking: old?.parking };
+      ...(old?.keptBikes ? { keptBikes: old.keptBikes } : {}), ...(old?.stations ? { stations: old.stations } : {}),
+      parking: old?.parking };
     console.warn(JSON.stringify({ event: 'snapshot_feed_failed', feed: definition.id,
       error: error instanceof Error ? error.message : String(error), ...statusAge(error), ...limeAccount(error) }));
   }

@@ -1,0 +1,104 @@
+// The stations of the apps whose bikes dock (docs/bikes-beta.md, "Stations"): where they are, whether they rent,
+// and, in an answer, the bikes docked at each, counted from the bikes themselves.
+
+import { haversineM } from './geo';
+import { normalizeRentalUris } from './rentalLinks';
+import type { BikeStation, Vehicle } from './types';
+
+/**
+ * A station as the cache keeps it, of a feed whose catalog entry has bikeStations: its bikes are not kept with it but
+ * counted when an answer is made, from the bikes docked at it (Vehicle.station_id), so that the filters count them.
+ */
+export type StationPlace = Omit<BikeStation, 'bikes' | 'ebikes' | 'distance_m'>;
+
+type Flag = boolean | 0 | 1 | undefined;
+const isSet = (value: Flag) => value === true || value === 1;
+
+export interface StationInformation {
+  data?: { stations?: Array<{
+    station_id?: unknown; name?: unknown; lat?: unknown; lon?: unknown; is_virtual_station?: unknown;
+    rental_uris?: { ios?: unknown; android?: unknown; web?: unknown };
+  }> };
+}
+export interface StationStatus {
+  last_updated?: number | string;
+  data?: { stations?: Array<{
+    station_id?: unknown; is_installed?: Flag; is_renting?: Flag; is_returning?: Flag; num_docks_available?: unknown;
+  }> };
+}
+
+/** A name as GBFS 2 writes it, or GBFS 3's in several languages, the one asked for first. */
+function stationName(name: unknown, language: string): string {
+  if (typeof name === 'string') return name.trim().slice(0, 120);
+  if (Array.isArray(name)) {
+    const named = name.find(entry => entry?.language === language) ?? name.find(entry => typeof entry?.text === 'string');
+    return named ? stationName(named.text, language) : '';
+  }
+  return '';
+}
+
+/**
+ * A feed's stations, by their id in the feed, where it says how each is (its station status): a station with no status
+ * is left out, unknown. A station rents when it says so and, if it has docks, is installed: Pony's virtual bays all say
+ * is_installed false, and rent (1 December 2026). A virtual station is unnamed: Lime names its parking spots in Paris
+ * "updated" and in Lille by codes ("PP49", "YAODY"), Pony its bays by theirs ("marseille_parking_M01_07_zid9OK2JXRU").
+ */
+export function stationPlaces(
+  feedId: string,
+  provider: string,
+  information: StationInformation,
+  status: StationStatus,
+  serves: (lat: number, lng: number) => boolean,
+  language: string
+): Map<string, StationPlace> {
+  const states = new Map((status.data?.stations ?? []).flatMap(state =>
+    typeof state?.station_id === 'string' ? [[state.station_id, state] as const] : []));
+  const places = new Map<string, StationPlace>();
+  for (const station of information.data?.stations ?? []) {
+    const { station_id: id, lat, lon } = station ?? {};
+    if (typeof id !== 'string' || !id || typeof lat !== 'number' || typeof lon !== 'number' ||
+      !Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180 || !serves(lat, lon)) continue;
+    const state = states.get(id);
+    if (!state) continue;
+    const virtual = station.is_virtual_station === true;
+    const free = state.num_docks_available;
+    const docks = virtual ? undefined : state.is_returning === false || state.is_returning === 0 ? 0
+      : typeof free === 'number' && Number.isInteger(free) && free >= 0 ? free : undefined;
+    const links = normalizeRentalUris(provider, station.rental_uris);
+    places.set(id, {
+      id: `${feedId}:${id}`, provider, name: virtual ? '' : stationName(station.name, language), lat, lng: lon, virtual,
+      renting: isSet(state.is_renting) && (virtual || isSet(state.is_installed)),
+      ...(docks !== undefined ? { docks } : {}),
+      ...(links.ios || links.android || links.web ? { rental_uris: links } : {}),
+    });
+  }
+  return places;
+}
+
+/**
+ * The stations of an answer: each in view, with the bikes of the answer docked at it counted, and its distance from
+ * the request's origin. A station whose app is filtered out is not one of them.
+ */
+export function answerStations(
+  places: Iterable<StationPlace>,
+  vehicles: readonly Vehicle[],
+  inView: (station: StationPlace) => boolean,
+  origin?: readonly [number, number] | null
+): BikeStation[] {
+  const counts = new Map<string, { bikes: number; ebikes: number }>();
+  for (const vehicle of vehicles) {
+    if (!vehicle.station_id) continue;
+    const count = counts.get(vehicle.station_id) ?? { bikes: 0, ebikes: 0 };
+    count.bikes++;
+    if (vehicle.vehicle_type === 'ebike') count.ebikes++;
+    counts.set(vehicle.station_id, count);
+  }
+  const stations: BikeStation[] = [];
+  for (const place of places) {
+    if (!inView(place)) continue;
+    const { bikes, ebikes } = counts.get(place.id) ?? { bikes: 0, ebikes: 0 };
+    stations.push({ ...place, bikes, ebikes,
+      ...(origin ? { distance_m: Math.round(haversineM(origin[0], origin[1], place.lat, place.lng) * 10) / 10 } : {}) });
+  }
+  return stations;
+}

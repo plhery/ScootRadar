@@ -65,7 +65,8 @@
             "east": -1.9151
           }
         }
-      ]
+      ],
+      "bikeStations": true
     },
     {
       "id": "beryl_gb_brighton",
@@ -87,7 +88,8 @@
         "Brighton and Hove",
         "Brighton & Hove",
         "Hove"
-      ]
+      ],
+      "bikeStations": true
     },
     {
       "id": "beryl_gb_cornwall",
@@ -167,7 +169,8 @@
             "Cornwall"
           ]
         }
-      ]
+      ],
+      "bikeStations": true
     },
     {
       "id": "beryl_gb_leeds",
@@ -184,7 +187,8 @@
         "west": -1.6112,
         "east": -1.4765
       },
-      "discoveryUrl": "https://beryl-gbfs-production.web.app/v2_2/Leeds/gbfs.json"
+      "discoveryUrl": "https://beryl-gbfs-production.web.app/v2_2/Leeds/gbfs.json",
+      "bikeStations": true
     },
     {
       "id": "beryl_gb_norwich",
@@ -229,7 +233,8 @@
             "east": 1.1503
           }
         }
-      ]
+      ],
+      "bikeStations": true
     },
     {
       "id": "beryl_gb_plymouth",
@@ -246,7 +251,8 @@
         "west": -4.1953,
         "east": -4.0967
       },
-      "discoveryUrl": "https://beryl-gbfs-production.web.app/v2_2/Plymouth/gbfs.json"
+      "discoveryUrl": "https://beryl-gbfs-production.web.app/v2_2/Plymouth/gbfs.json",
+      "bikeStations": true
     },
     {
       "id": "bolt_gb_liverpool",

@@ -370,7 +370,8 @@
             "east": 3.2248
           }
         }
-      ]
+      ],
+      "bikeStations": true
     },
     {
       "id": "lime_fr_marseille",
@@ -508,7 +509,8 @@
             "east": 2.2103
           }
         }
-      ]
+      ],
+      "bikeStations": true
     },
     {
       "id": "naolib_fr_nantes",
@@ -556,7 +558,8 @@
             "east": -1.622
           }
         }
-      ]
+      ],
+      "bikeStations": true
     },
     {
       "id": "pony_fr_angers",
@@ -572,7 +575,8 @@
         "north": 47.543,
         "east": -0.4546
       },
-      "discoveryUrl": "https://proxy.transport.data.gouv.fr/resource/pony-angers-gbfs/gbfs.json"
+      "discoveryUrl": "https://proxy.transport.data.gouv.fr/resource/pony-angers-gbfs/gbfs.json",
+      "bikeStations": true
     },
     {
       "id": "pony_fr_beauvais",
@@ -604,7 +608,8 @@
         "north": 44.9725,
         "east": -0.458
       },
-      "discoveryUrl": "https://proxy.transport.data.gouv.fr/resource/pony-bordeaux-gbfs/gbfs.json"
+      "discoveryUrl": "https://proxy.transport.data.gouv.fr/resource/pony-bordeaux-gbfs/gbfs.json",
+      "bikeStations": true
     },
     {
       "id": "pony_fr_bourges",
@@ -636,7 +641,8 @@
         "north": 48.6587,
         "east": 2.476
       },
-      "discoveryUrl": "https://proxy.transport.data.gouv.fr/resource/pony-evry-gbfs/gbfs.json"
+      "discoveryUrl": "https://proxy.transport.data.gouv.fr/resource/pony-evry-gbfs/gbfs.json",
+      "bikeStations": true
     },
     {
       "id": "pony_fr_herouville",
@@ -728,7 +734,8 @@
             "east": 3.0736
           }
         }
-      ]
+      ],
+      "bikeStations": true
     },
     {
       "id": "pony_fr_poitiers",
@@ -772,7 +779,8 @@
             "east": 0.1525
           }
         }
-      ]
+      ],
+      "bikeStations": true
     },
     {
       "id": "voi_fr_422",
@@ -1001,7 +1009,8 @@
         "east": 5.545
       },
       "discoveryUrl": "https://proxy.transport.data.gouv.fr/resource/pony-marseille-gbfs/gbfs.json",
-      "bikesOnly": true
+      "bikesOnly": true,
+      "bikeStations": true
     },
     {
       "id": "dott_fr_paris",
@@ -1019,6 +1028,24 @@
       },
       "discoveryUrl": "https://gbfs.api.ridedott.com/public/v2/paris/gbfs.json",
       "bikesOnly": true
+    },
+    {
+      "id": "lime_fr_paris",
+      "provider": "lime",
+      "city": "Paris",
+      "center": [
+        48.8566,
+        2.3522
+      ],
+      "bounds": {
+        "south": 48.78,
+        "west": 2.22,
+        "north": 48.935,
+        "east": 2.49
+      },
+      "discoveryUrl": "https://data.lime.bike/api/partners/v2/gbfs/paris/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
     },
     {
       "id": "voi_fr_352",
@@ -1105,7 +1132,26 @@
         "east": 7.5172
       },
       "discoveryUrl": "https://proxy.transport.data.gouv.fr/resource/pony-nice-gbfs/gbfs.json",
-      "bikesOnly": true
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "lime_fr_nice",
+      "provider": "lime",
+      "city": "Nice",
+      "center": [
+        43.7034,
+        7.2663
+      ],
+      "bounds": {
+        "south": 43.5579,
+        "north": 43.8021,
+        "west": 7.0514,
+        "east": 7.5172
+      },
+      "discoveryUrl": "https://data.lime.bike/api/partners/v2/gbfs/nice/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
     },
     {
       "id": "pony_fr_pays_basque",
@@ -1127,7 +1173,8 @@
         "Biarritz",
         "Anglet"
       ],
-      "bikesOnly": true
+      "bikesOnly": true,
+      "bikeStations": true
     },
     {
       "id": "pony_fr_limoges",
@@ -1144,7 +1191,8 @@
         "east": 1.316
       },
       "discoveryUrl": "https://proxy.transport.data.gouv.fr/resource/pony-limoges-gbfs/gbfs.json",
-      "bikesOnly": true
+      "bikesOnly": true,
+      "bikeStations": true
     },
     {
       "id": "lime_fr_app_sophia_antipolis",

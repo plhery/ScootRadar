@@ -1360,7 +1360,8 @@ describe('a plan the scooters name before the cache has it', () => {
     const vehicles = (await feed.collect()).vehicles;
     expect(Object.fromEntries(vehicles.map(vehicle => [vehicle.vehicle_id, [vehicle.vehicle_type ?? 'scooter', vehicle.pricing?.minute_fee_minor_units]])))
       .toEqual({ 'lime_zurich:lime-1': ['scooter', 42], 'lime_zurich:bike-day': ['ebike', 42],
-        'lime_zurich:bike-own': ['ebike', undefined], 'lime_zurich:bike-none': ['ebike', undefined] });
+        'lime_zurich:bike-own': ['ebike', undefined], 'lime_zurich:bike-none': ['ebike', undefined],
+        'lime_zurich:bike-docked': ['ebike', undefined] });
     now += 10 * 60_000;
     await feed.collect();
     expect(planFetches).toBe(1);

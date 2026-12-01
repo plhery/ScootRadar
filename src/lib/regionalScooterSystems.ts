@@ -149,6 +149,12 @@ export interface RegionalScooterSystem extends ScooterServiceArea {
    */
   stationScooters?: boolean;
   /**
+   * The feed docks its bikes at stations, which the map draws with their bikes counted (docs/bikes-beta.md,
+   * "Stations"): Pony's virtual bays, Beryl's, Lime's parking spots where most of its bikes stand docked, as in Paris and
+   * Lille. Its bikes docked at a station are shown on its sign; elsewhere a docked bike is shown as a free one.
+   */
+  bikeStations?: true;
+  /**
    * Where the discovery's feeds may be, when not under the discovery's own directory: Nantes
    * Métropole's Naolib feed lists them on another host of Ecovelo's, its vehicle types at the root.
    */

@@ -24,6 +24,7 @@ import { SERVICE_CLIENT, SERVICE_CONTACT, SERVICE_USER_AGENT } from '@/lib/servi
 import { feedPaused } from '@/lib/seasonalPauses';
 import { gbfsVehicleKind, isElectricScooter, type GbfsVehicleType } from '@/lib/scooterTypes';
 import { isBike, wantsKind, type VehicleKind } from '@/lib/vehicleKinds';
+import { stationPlaces, type StationInformation, type StationPlace, type StationStatus } from '@/lib/bikeStations';
 import { systemServesPoint } from '@/lib/townOutlines';
 import type { MapBounds, Vehicle } from '@/lib/types';
 import { legacyRentalLink, normalizeRentalUris } from '@/lib/rentalLinks';
@@ -278,6 +279,8 @@ export interface SourceVehicles {
    * while someone views the group with bikes (LimeBikeViews in server/limeApp.ts).
    */
   kinds?: VehicleKind[];
+  /** Of a feed that docks its bikes (RegionalScooterSystem.bikeStations), its stations, where it could read them. */
+  stations?: StationPlace[];
 }
 
 export interface CollectableScooterFeed {
@@ -595,7 +598,8 @@ function filterVehicles(
   query: FeedQuery,
   plans: PlanPrices = NO_PLANS,
   scooterPlanId?: string,
-  unlisted?: Set<string>
+  unlisted?: Set<string>,
+  stations?: ReadonlyMap<string, StationPlace>
 ): Vehicle[] {
   const provider = providerKeyForSystemId(systemId);
   if (!provider || (query.providers && !query.providers.has(provider))) return [];
@@ -606,8 +610,10 @@ function filterVehicles(
     // Scooters, and the bikes beside them (docs/bikes-beta.md), which the answers give only to a request asking for them.
     const kind = raw.vehicle_type_id ? gbfsVehicleKind(types.get(raw.vehicle_type_id), provider) : null;
     if (!kind) continue;
-    // A bike docked at a station is not shown yet: a station is a place of its own, with its count (phase 3).
-    if (kind !== 'scooter' && raw.station_id) continue;
+    // A bike docked at a station its feed's stations draw is counted on its sign (bikeStations), unless the station is
+    // closed: its bikes are not to be taken. Elsewhere, as at Voi's few virtual stations in Paris, it is shown as a free one.
+    const station = kind !== 'scooter' && raw.station_id ? stations?.get(raw.station_id) : undefined;
+    if (station && !station.renting) continue;
 
     const lat = raw.lat;
     const lng = raw.lon ?? raw.lng;
@@ -619,7 +625,7 @@ function filterVehicles(
 
     const vehicle = toVehicle(systemId, provider, raw, query, plans, types.get(raw.vehicle_type_id!), scooterPlanId, unlisted, kind);
     if (!vehicle) continue;
-    filtered.push(vehicle);
+    filtered.push(station ? { ...vehicle, station_id: station.id } : vehicle);
   }
   return filtered;
 }
@@ -1464,7 +1470,7 @@ async function fetchRegionalSystemFeeds(
     return { vehicles: [], stale: discovery.stale || types.stale, skipped: true };
   }
 
-  const [status, plans, docked] = await Promise.all([
+  const [status, plans, docked, stations] = await Promise.all([
     fetchJson<StatusFeed>(statusUrl, {
       validate: value => { if (!isEmptyUndatedStatus(value) && !isLeftoverStatus(value)) validateVehicleStatus(value); },
       revalidate: STATUS_REVALIDATE_SECONDS,
@@ -1475,6 +1481,7 @@ async function fetchRegionalSystemFeeds(
       country: system.country,
     }),
     system.stationScooters ? fetchDockedScooters(system, entries, baseUrl, typesById) : undefined,
+    system.bikeStations ? fetchBikeStations(system, entries, baseUrl) : undefined,
   ]);
   if (!Array.isArray(status.data.data?.bikes) && !Array.isArray(status.data.data?.vehicles)) {
     throw new Error(`${system.id} status contains no vehicle array`);
@@ -1492,12 +1499,39 @@ async function fetchRegionalSystemFeeds(
     vehicles: (await pricedScooters(plans, (prices, unlisted) => filterVehicles(system.id, raw, typesById, {
       ...query,
       bounds,
-    }, prices, unlinkedScooterPlan(system.provider, typesById, prices), unlisted)))
+    }, prices, unlinkedScooterPlan(system.provider, typesById, prices), unlisted, stations)))
       // A bike feed's few scooters, as the three Voi lists at one spot in Brussels, are not its own to show.
       .filter(vehicle => systemServesPoint(system, vehicle.lat, vehicle.lng) && (!system.bikesOnly || isBike(vehicle))),
     stale: discovery.stale || types.stale || status.stale || Boolean(docked?.stale),
     ...(strayIds.length ? { strayIds } : {}),
+    ...(stations ? { stations: [...stations.values()] } : {}),
   };
+}
+
+/**
+ * The stations of a feed that docks its bikes (bikeStations), by their id in the feed; undefined where they cannot be
+ * read, its docked bikes then shown as free ones rather than the feed failing.
+ */
+async function fetchBikeStations(
+  system: RegionalScooterSystem,
+  entries: DiscoveryFeedEntry[],
+  baseUrl: string
+): Promise<Map<string, StationPlace> | undefined> {
+  const informationUrl = discoveredFeedUrl(entries, 'station_information', baseUrl);
+  const statusUrl = discoveredFeedUrl(entries, 'station_status', baseUrl);
+  try {
+    if (!informationUrl || !statusUrl) throw new Error(`${system.id} discovery contains no station feeds`);
+    const [information, status] = await Promise.all([
+      fetchJson<StationInformation>(informationUrl, { validate: validateStations, revalidate: METADATA_REVALIDATE_SECONDS }),
+      fetchJson<StationStatus>(statusUrl, { validate: validateStations, revalidate: STATUS_REVALIDATE_SECONDS }),
+    ]);
+    return stationPlaces(system.id, system.provider, information.data, status.data,
+      (lat, lng) => systemServesPoint(system, lat, lng), system.country.toLowerCase());
+  } catch (error) {
+    console.warn(JSON.stringify({ event: 'bike_stations_failed', feed: system.id,
+      error: error instanceof Error ? error.message : String(error) }));
+    return undefined;
+  }
 }
 
 // Farther than any van takes a scooter: 3electra puts Kyiv's in Lima, 12,000 km away

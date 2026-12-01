@@ -33,8 +33,9 @@ is refused (400, "Unknown vehicle type").
   the scooters'.
 - Night bans and seasonal pauses (`data/rental-curfews.json`, `seasonalPauses.ts`) are scooter rules: the apps
   say nothing of them to a reader asking for bikes alone. Zones and parking stay as they are, the operator's.
-- Docked bikes, at a station, are not shown (phase 3: a station object, with its count): a GBFS vehicle with a
-  `station_id` is left out when it is a bike.
+- A bike docked at a station is counted at its station where the feed's stations are drawn (`bikeStations` in the
+  catalogs, "Stations" below), and shown as a free bike at its spot everywhere else; one at a station that is not
+  renting is left out.
 - The cache counts each feed's bikes in `scootradar_feed_bikes`; `scootradar_feed_vehicles`, which the
   feed-empty alert reads, stays its scooters (docs/OBSERVABILITY.md).
 
@@ -58,6 +59,21 @@ scooters too and have no bikes to add: on 30 November 2026 BinBin's map, asked f
 15 km of İstanbul's centre, and Skyss's service list named no Ryde bike in Bergen (docs/binbin-app-map.md,
 docs/ryde-app-map.md); Ryde's bridge; docked bike shares; Beryl's in Greater Manchester; Lime's Dutch, Swiss and docked regions; and the towns of bikes alone in the live apps (1.5.4), whose coverage catalogs (compiled into them) leave them out until 1.5.5 (docs/bikes-catalog-plan.md). Dott's bikes come from its public feeds
 (Brussels, Bristol, Bordeaux, Munich, København) and from its app map in the towns that read it.
+
+**Stations.** Since 1 December 2026 (Desk [535], answer A), the bike apps' own stations: Pony's virtual bays in
+its nine French towns, Lime's in Lille, Paris West, Lisbon, Tel Aviv, Washington, Atlanta, Frankfurt and Mississauga,
+Beryl's docks in its six English towns, Naolib's in Nantes, and Lime's Paris and Nice, added that day as bike areas
+whose 7,095 and 1,028 e-bikes are almost all at its parking spots, counted there as Lime's app does. A feed is flagged
+`bikeStations` where at least about a quarter of its bikes, and some twenty, were docked on 1 December. The cache reads
+the feed's `station_information` and `station_status` with its vehicles (src/lib/bikeStations.ts): a station it
+serves, with a status, named (a virtual one unnamed: Lime names them "updated" or by a code, Pony by an id), renting
+when `is_renting` and, but for a virtual one, `is_installed`, with its places to return (`docks`, 0 when not
+returning, none for a virtual one) and its rental links. A docked bike keeps its place among the vehicles with a
+`station_id`, the station's id (`<feed>:<station>`), so the apps of before (1.5.4) draw it as a bike; the answer gains
+`stations`, in vehicle mode only (zoom 16 and closer) when bikes are asked for, each with the bikes the answer's own
+vehicles count there (`bikes`, `ebikes`), so a provider or battery filter counts them as it shows them. A feed whose
+stations fail is logged `bike_stations_failed` and shows its bikes as free ones. Not yet: the big docked systems
+(Vélib', Citi Bike, Lyft's, about 465,000 bikes in 590 systems: docs/bikes-catalog-plan.md, "Docked bike shares").
 
 **Lime's bikes on demand.** A Lime group nobody views with bikes is swept for its scooters alone, as before bikes, and
 its record says so (`kinds` on the feed's snapshot). A request that asks for bikes (`vehicles=bike` or

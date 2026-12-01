@@ -7,6 +7,7 @@ import { boundsCenter, boundsContainPoint, crossesDateLine, haversineM } from '@
 import { providersForViewport } from '@/lib/catalogCoverage';
 import { CITY_OVERVIEW_MAX_ZOOM } from '@/lib/mapCoverage';
 import { PARKING_MAX_AGE_MS, PARKING_MIN_ZOOM, type ParkingSnapshot } from '@/lib/parking';
+import { answerStations, type StationPlace } from '@/lib/bikeStations';
 import { scooterResponse } from '@/lib/scooterResponse';
 import { snapshotPaused } from '@/lib/seasonalPauses';
 import { effectiveRange, passesMinimums, reportsBatteryOnly } from '@/lib/range';
@@ -32,6 +33,11 @@ export const REFRESHING_RETRY_SECONDS = 3;
 
 export interface FeedSnapshot {
   parking?: ParkingSnapshot;
+  /**
+   * Of a feed that docks its bikes (RegionalScooterSystem.bikeStations), its stations, without their bikes: an answer
+   * counts those from the bikes docked at each (bikeStations.ts).
+   */
+  stations?: StationPlace[];
   id: string;
   source: keyof ScooterFetchMetadata['sources'];
   provider: string;
@@ -1032,6 +1038,13 @@ export function querySnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom
     ...seasonOverIn(snapshot, query.bounds),
   }, previous, Object.fromEntries([...lastSeenProviders].map(([provider, { seenAt, updating }]) =>
     [provider, { seenAt: new Date(seenAt).toISOString(), updating }])));
+  // The bike stations in view, where the bikes show one by one: those of the feeds whose positions show, with the bikes of
+  // the answer docked at each counted (docs/bikes-beta.md, "Stations").
+  if (response.meta.mode === 'vehicles' && wantsBikes(query.vehicleKinds)) {
+    const stations = answerStations(relevant.filter(feed => !feed.skipped && feed.stations && showsPositions(feed, now))
+      .flatMap(feed => feed.stations!), vehicles, station => boundsContainPoint(query.bounds, station.lat, station.lng), query.origin);
+    if (stations.length) response.stations = stations;
+  }
   if (zoom !== null && zoom >= PARKING_MIN_ZOOM) {
     // The app maps' feeds collect no parking, so none of theirs is missing.
     const systems = relevant.filter(collectsParking);

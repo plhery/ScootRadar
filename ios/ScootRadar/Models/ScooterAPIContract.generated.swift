@@ -12,6 +12,36 @@ struct ScooterParkingLocationPayload: Decodable, Sendable {
     let mandatory: Bool
 }
 
+struct ScooterBikeStationPayload: Decodable, Sendable {
+    let id: String
+    let provider: String
+    let name: String
+    let latitude: Double
+    let longitude: Double
+    let isVirtual: Bool
+    let isRenting: Bool
+    let bikes: Int
+    let ebikes: Int
+    let docks: Int?
+    let rentalURIs: ScooterRentalURIsPayload?
+    let distanceMeters: Double?
+
+    private enum CodingKeys: String, CodingKey {
+        case id
+        case provider
+        case name
+        case latitude = "lat"
+        case longitude = "lng"
+        case isVirtual = "virtual"
+        case isRenting = "renting"
+        case bikes
+        case ebikes
+        case docks
+        case rentalURIs = "rental_uris"
+        case distanceMeters = "distance_m"
+    }
+}
+
 enum ScooterFeedSourceStatusPayload: String, Decodable, Sendable {
     case fresh = "fresh"
     case stale = "stale"
@@ -61,6 +91,7 @@ struct ScooterVehiclePayload: Decodable, Sendable {
     let pricing: ScooterRidePricingPayload?
     let distanceMeters: Double?
     let vehicleType: String?
+    let stationID: String?
 
     private enum CodingKeys: String, CodingKey {
         case provider
@@ -74,6 +105,7 @@ struct ScooterVehiclePayload: Decodable, Sendable {
         case pricing
         case distanceMeters = "distance_m"
         case vehicleType = "vehicle_type"
+        case stationID = "station_id"
     }
 }
 
@@ -135,6 +167,7 @@ struct ScooterResponseMetadataPayload: Decodable, Sendable {
 
 struct ScooterAPIResponsePayload: Decodable, Sendable {
     let parking: [ScooterParkingLocationPayload]?
+    let stations: [ScooterBikeStationPayload]?
     let vehicles: [ScooterVehiclePayload]
     let clusters: [ScooterClusterPayload]
     let lastSeen: ScooterLastSeenPayload?

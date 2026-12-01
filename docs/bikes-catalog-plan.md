@@ -76,7 +76,7 @@ Then Lime's regions of e-bikes alone, from its rider map through the Lime sessio
 Napoli, Paris-Saclay, Santa Margherita Ligure and Vallée Sud Grand Paris, whose boxes are their service zones'.
 
 Not added: Beryl's Greater Manchester, 62 free bikes beside about 1,040 at its stations, whose middle is on the edge
-of Salford's box; Lime's Paris and Nice, mostly docked; its Dutch regions and Lausanne; Getafe, Geelong and Oslo,
+of Salford's box; Lime's Paris and Nice, mostly docked, until 1 December, when they came with stations (docs/bikes-beta.md, "Stations"); its Dutch regions and Lausanne; Getafe, Geelong and Oslo,
 empty. Cassis, a Lime region of its own past Marseille's box, is a bike area of Marseille's (below). Each town's box is its bikes' spread that evening, the farthest hundredth on each side left out where it
 lay far off (College Station and Tuscaloosa had a bike in another state), plus about 500 m. How it works:
 
@@ -226,7 +226,9 @@ counts (the beta's phase 3), not vehicles.
 1. **Bike towns with Scooters chosen:** found by search, with a dock that offers bikes. Answered: the user approved
    it (section A), and the apps follow the website from 1.5.5.
 2. **Bikes docked at virtual stations** (Lime Paris 7,095, Lime Nice 1,028, Pony Marseille ~590): show each at its
-   spot as a free bike now, or wait for stations.
+   spot as a free bike now, or wait for stations. Answered on 1 December 2026 (Desk [535], A): stations, empty ones
+   hollow, the bike apps' own first and the docked systems after, Lime's Paris and Nice counted at their parking
+   spots (docs/bikes-beta.md, "Stations").
 3. **First unknown providers**, which go with an app release: recommended Inurba (Gdańsk), Donkey and Swabi in towns
    we cover, then Cooltra and Check with a Dutch catalog.
 4. **When to release:** bike towns and new providers both need the apps' generated catalogs, so one release can
