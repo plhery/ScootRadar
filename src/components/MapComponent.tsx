@@ -865,7 +865,9 @@ export default function MapComponent({
         ? t('station.marker.closed', { label: title })
         : t(isSingular(station.bikes, locale) ? 'station.marker.one' : 'station.marker.other', { label: title, count: formatNumber(station.bikes) });
       const selected = id === selectedStationId;
-      const distanceM = selected && routeRemainingM !== null ? routeRemainingM : station.distance_m ?? null;
+      // The walk as a bike's name has it: the route left, or else from where the distances are measured.
+      const distanceM = selected && routeRemainingM !== null ? routeRemainingM
+        : distanceOrigin ? haversineM(distanceOrigin[0], distanceOrigin[1], station.lat, station.lng) : station.distance_m ?? null;
       const name = selected
         ? { app: place || app, walk: distanceM === null ? null : t('card.duration', { minutes: formatNumber(walkingMinutes(distanceM)) }) }
         : null;
@@ -874,7 +876,9 @@ export default function MapComponent({
       const existing = markers.get(id);
       if (existing?.signature === signature) continue;
       const icon = createStationIcon(station, selected, name);
-      const zIndexOffset = selected ? 1600 : 1100;
+      // Above the plain dots, below the nearest bike of each app (1000) and its name: in Paris on 1 December 2026 a
+      // Lime spot's sign covered the nearest Dott's "Dott 1 min" beside it.
+      const zIndexOffset = selected ? 1600 : 900;
       if (existing) {
         // Changed in place, so that a station selected from the keyboard keeps the focus.
         if (!existing.marker.getLatLng().equals(at)) existing.marker.setLatLng(at);
@@ -894,7 +898,7 @@ export default function MapComponent({
       labelMarker(marker, label);
       markers.set(id, { marker, signature });
     }
-  }, [formatNumber, frameLng, locale, readyMap, routeRemainingM, selectedStationId, stations, t]);
+  }, [distanceOrigin, formatNumber, frameLng, locale, readyMap, routeRemainingM, selectedStationId, stations, t]);
 
   // A faded scooter pressed: whose it is, when it was seen, and that it may have moved since. It has
   // nothing to rent: the light of the scooter, when it is found again, has.

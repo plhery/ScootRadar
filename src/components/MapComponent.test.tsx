@@ -157,6 +157,10 @@ describe('bikes (in beta)', () => {
       await waitFor(() => expect(spot.querySelector('.station-marker')).toHaveClass('station-marker-selected'));
       expect(signOf('Lime parking spot: 3 bikes to rent')).toBe(spot);
       expect(spot.querySelector('.station-name')).toHaveTextContent('Lime2 min');
+      // Measured as a bike's walk is, from where the map measures, which the answer's distance is not.
+      view.rerender(bikesMap({ vehicles: [], vehicleMode: 'bike', stations, selectedStationId: 'lime_x:a', onStationSelect,
+        distanceOrigin: [47.3772, 8.5422] }));
+      await waitFor(() => expect(spot.querySelector('.station-name')).toHaveTextContent('Lime1 min'));
 
       view.rerender(bikesMap({ vehicles: [], vehicleMode: 'bike', stations: [], selectedStationId: null, onStationSelect }));
       await waitFor(() => expect(document.querySelector('.station-marker-wrap')).toBeNull());
