@@ -102,6 +102,8 @@ extension ScooterWalkTarget {
             )
         case let .parking(parking):
             destination.name = parking.name.isEmpty ? parking.bayTitle : parking.name
+        case let .station(station):
+            destination.name = station.place ?? station.title
         }
         destination.openInMaps(launchOptions: [
             MKLaunchOptionsDirectionsModeKey: MKLaunchOptionsDirectionsModeWalking

@@ -333,6 +333,8 @@ struct ScooterControlDock: View {
             ScooterCard(model: model, scooter: scooter)
         case let .parking(parking):
             ParkingBayCard(model: model, parking: parking)
+        case let .station(station):
+            StationCard(model: model, station: station)
         case let .outOfDate(failure, lastUpdate):
             outOfDateCard(failure, lastUpdate: lastUpdate)
         case let .finding(chips, notices, status):
@@ -709,6 +711,7 @@ private extension ScooterDockContent {
         switch self {
         case .scooter: "scooter"
         case let .parking(parking): "parking:\(parking.id)"
+        case let .station(station): "station:\(station.id)"
         case .outOfDate: "outOfDate"
         case .finding: "finding"
         case .waiting: "waiting"
@@ -2103,6 +2106,139 @@ private struct ParkingBayCard: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity)
         }
+    }
+}
+
+/// A bike station's card (docs/bikes-beta.md, "Stations"; the website's StationCard): whose it is, the bikes to rent
+/// there and how many are electric, the places to return one, the walk, and its app.
+private struct StationCard: View {
+    let model: ScooterMapModel
+    let station: ScooterBikeStation
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    /// The app's tile, as the scooter card's: 40 pt across at the standard text size, up to 56.
+    @ScaledMetric(relativeTo: .body) private var tileSide: CGFloat = 40
+    /// Taps on "Open in" that opened nothing, for the error haptic.
+    @State private var failedOpens = 0
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            if model.cardStatus != nil {
+                CardStatusLine(model: model)
+                    .padding(.bottom, 10)
+            }
+
+            header
+
+            if station.isClosed {
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    Image(systemName: "info.circle")
+                        .accessibilityHidden(true)
+                    Text(ScooterBikeStation.closedNotice)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 0)
+                }
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(ScooterPalette.warning)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 10)
+                .background(ScooterPalette.warning.opacity(0.14), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .padding(.top, 14)
+            } else {
+                figures(station.figures())
+                    .padding(.top, 14)
+            }
+
+            if let note = model.walkNote(for: .station(station)) {
+                WalkNoteRow(note: note)
+                    .padding(.top, 12)
+                    .transition(.opacity)
+            }
+
+            // "Open in …" is the wider of the two, as on the scooter card; Directions leads without it.
+            DockActionRow(weights: station.opensInApp ? [1.5, 1] : []) {
+                if station.opensInApp {
+                    Button {
+                        ScooterAnalytics.shared.track(
+                            "rental_open",
+                            provider: station.provider,
+                            result: station.rentalURLs.isEmpty ? "app" : nil,
+                            target: "station"
+                        )
+                        Task {
+                            if await station.openRental() == nil { failedOpens += 1 }
+                        }
+                    } label: {
+                        Label(String(format: String(localized: "Open in %@"), station.providerName), systemImage: "bicycle")
+                    }
+                    .dockActionStyle(prominent: true)
+                    .sensoryFeedback(.error, trigger: failedOpens)
+                }
+
+                DirectionsButton(model: model, target: .station(station), prominent: !station.opensInApp)
+            }
+            .padding(.top, 12)
+        }
+    }
+
+    private var header: some View {
+        HStack(spacing: 11) {
+            HStack(spacing: 11) {
+                tile
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(station.title)
+                        .designFont(19, .heavy, relativeTo: .headline)
+                        .tracking(-0.38)
+                    let subtitle = model.stationSubtitle(for: station)
+                    if !subtitle.isEmpty {
+                        Text(subtitle)
+                            .designFont(12.5, relativeTo: .footnote)
+                            .foregroundStyle(ScooterPalette.dockQuiet)
+                            .monospacedDigit()
+                    }
+                }
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(minHeight: 40, alignment: .leading)
+            }
+            .accessibilityElement(children: .combine)
+
+            Spacer(minLength: 4)
+
+            DockCloseButton(accessibilityLabel: String(localized: "Close station details")) {
+                model.selectStation(nil)
+            }
+        }
+    }
+
+    /// The app's colour with its initials, in the ink that reads on it, as the scooter card's.
+    private var tile: some View {
+        let provider = station.providerInfo
+        let isDark = colorScheme == .dark
+        let side = min(tileSide, 56)
+        return Text(verbatim: provider?.shortName ?? "?")
+            .font(.system(size: side * 0.35, weight: .heavy))
+            .foregroundStyle(Color(uiColor: ScooterMapLook.ink(on: provider, isDark: isDark)))
+            .frame(width: side, height: side)
+            .background(
+                Color(uiColor: ScooterMapLook.dotColor(provider, isDark: isDark)),
+                in: RoundedRectangle(cornerRadius: side * 0.3, style: .continuous)
+            )
+            .accessibilityHidden(true)
+    }
+
+    /// The figures in equal cells, as the scooter card's; with very large text, one a row.
+    private func figures(_ figures: [ScooterCardFigure]) -> some View {
+        let cells = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(spacing: 8))
+            : AnyLayout(CardFigureRow())
+        return cells {
+            ForEach(figures) { figure in
+                CardFigureCell(figure: figure)
+                    .accessibilityElement(children: .combine)
+            }
+        }
+        .fixedSize(horizontal: false, vertical: true)
     }
 }
 

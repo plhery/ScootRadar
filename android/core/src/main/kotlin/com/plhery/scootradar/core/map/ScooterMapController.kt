@@ -22,6 +22,7 @@ import com.plhery.scootradar.core.model.RidePriceEstimator
 import com.plhery.scootradar.core.model.RidePriceQuote
 import com.plhery.scootradar.core.model.Scooter
 import com.plhery.scootradar.core.model.ScooterAppearance
+import com.plhery.scootradar.core.model.ScooterBikeStation
 import com.plhery.scootradar.core.model.ScooterCatalog
 import com.plhery.scootradar.core.model.ScooterCity
 import com.plhery.scootradar.core.model.ScooterCityCatalog
@@ -39,6 +40,7 @@ import com.plhery.scootradar.core.model.ScooterLastSeenStatus
 import com.plhery.scootradar.core.model.ScooterLoadIssue
 import com.plhery.scootradar.core.model.ScooterLocationIssue
 import com.plhery.scootradar.core.model.ScooterMapLink
+import com.plhery.scootradar.core.model.ScooterMapLook
 import com.plhery.scootradar.core.model.ScooterMapStart
 import com.plhery.scootradar.core.model.ScooterParking
 import com.plhery.scootradar.core.model.ScooterRangeFilter
@@ -211,6 +213,42 @@ class ScooterMapController(
             return shown
         }
 
+    private val _stations = MutableStateFlow<List<ScooterBikeStation>>(emptyList())
+
+    /**
+     * The bike stations of the answer shown (docs/bikes-beta.md, "Stations"): the server sends them in vehicle mode
+     * when bikes are asked for. Cleared with the scooters when the data is out of date.
+     */
+    val stations: StateFlow<List<ScooterBikeStation>> = _stations.asStateFlow()
+
+    /**
+     * Whether the stations' signs are drawn: never with scooters alone, and only from the scale at which a dot takes
+     * its app's initials ([ScooterMapLook.closeUpMetresPerPoint], the website's CLOSE_UP_ZOOM 18). Further out a
+     * docked bike is a dot of its own, and zoomed out it joins its app's group.
+     */
+    internal val showsStations: Boolean
+        get() = vehicleKinds.value.includesBikes &&
+            ScooterMapLook.isCloseUp(zoomLevel = viewportZoomLevel.value, latitude = viewport.value.center.latitude)
+
+    /**
+     * The stations drawn on the map: close up ([showsStations]), for the providers that are shown, in view; and the
+     * station walked to wherever the map is, as the latest data has it, or as it was when Directions was pressed.
+     */
+    val mapStations: List<ScooterBikeStation>
+        get() {
+            val shown = if (!showsStations) {
+                mutableListOf()
+            } else {
+                stations.value.filter { station ->
+                    val provider = station.providerInfo ?: return@filter false
+                    provider in enabledProviders.value && viewport.value.contains(station.latitude, station.longitude)
+                }.toMutableList()
+            }
+            val held = walk.value?.heldStation
+            if (held != null && shown.none { it.id == held.id }) shown += stations.value.firstOrNull { it.id == held.id } ?: held
+            return shown
+        }
+
     private val _viewport = MutableStateFlow(GeoBounds(start.region))
     val viewport: StateFlow<GeoBounds> = _viewport.asStateFlow()
 
@@ -295,6 +333,10 @@ class ScooterMapController(
     /** Selecting a bay clears the selected scooter, and the other way round. */
     private val _selectedParkingID = MutableStateFlow<String?>(null)
     val selectedParkingID: StateFlow<String?> = _selectedParkingID.asStateFlow()
+
+    /** A scooter, a bay or a bike station: one selected at a time, selecting one clears the others. */
+    private val _selectedStationID = MutableStateFlow<String?>(null)
+    val selectedStationID: StateFlow<String?> = _selectedStationID.asStateFlow()
 
     /**
      * The panel of a large window folded down to its search bar and one line under it, as the card of Maps
@@ -601,6 +643,13 @@ class ScooterMapController(
     private val _mapScooters = MutableStateFlow<List<Scooter>>(emptyList())
     val mapScooters: StateFlow<List<Scooter>> = _mapScooters.asStateFlow()
 
+    /**
+     * The scooters shown, filters applied, with the bikes docked at a station whose sign is drawn, which [mapScooters]
+     * leaves to the sign: the nearest of them leads the dock, as on the website.
+     */
+    internal var leadScooters: List<Scooter> = emptyList()
+        private set
+
     private val _mapScootersRevision = MutableStateFlow(0)
     val mapScootersRevision: StateFlow<Int> = _mapScootersRevision.asStateFlow()
 
@@ -667,8 +716,13 @@ class ScooterMapController(
     fun setSelectedScooterID(value: String?) {
         val oldValue = _selectedScooterID.value
         _selectedScooterID.value = value
-        if (value != null) setSelectedParkingID(null)
+        if (value != null) {
+            setSelectedParkingID(null)
+            setSelectedStationID(null)
+        }
         if (value == oldValue) return
+        // A bike docked at a station drawn shows while its card is open, and goes back to the sign's count after.
+        rebuildMapScooters()
         if (!isFollowingScooter) {
             _scooterChoices.value += 1
             // Another choice: its neighbours are those around it now.
@@ -688,6 +742,12 @@ class ScooterMapController(
     private fun setSelectedParkingID(value: String?) {
         val oldValue = _selectedParkingID.value
         _selectedParkingID.value = value
+        if (value != oldValue) endWalkIfTargetLeftSelection()
+    }
+
+    private fun setSelectedStationID(value: String?) {
+        val oldValue = _selectedStationID.value
+        _selectedStationID.value = value
         if (value != oldValue) endWalkIfTargetLeftSelection()
     }
 
@@ -1144,6 +1204,8 @@ class ScooterMapController(
             _viewportZoomLevel.value = nextZoomLevel
             if (responseMetadata.value?.overview == true) rebuildMapClusters()
         }
+        // The stations drawn change with the view, and with them the docked bikes their signs count.
+        rebuildMapScooters()
         clearSelectionIfHidden()
 
         if (queryCovers(nextViewport, zoom = zoom, pending = false)) {
@@ -1315,6 +1377,7 @@ class ScooterMapController(
         if (!keepsWalk) {
             setSelectedScooterID(null)
             setSelectedParkingID(null)
+            setSelectedStationID(null)
         }
         placeChoices += 1
         setSearchedDestination(destination)
@@ -1414,15 +1477,33 @@ class ScooterMapController(
     /** Selects a parking bay by id, or closes the bay card with null. The map reports `parking_select` itself, so nothing is tracked here. */
     fun selectParking(id: String?) {
         if (id == selectedParkingID.value) return
-        if (id != null) setSelectedScooterID(null)
+        if (id != null) {
+            setSelectedScooterID(null)
+            setSelectedStationID(null)
+        }
         setSelectedParkingID(id)
         if (id != null) _isPanelCollapsed.value = false
     }
 
-    /** A tap on the map background: closes the scooter or the bay card. */
+    /**
+     * Selects a bike station by id, which clears the scooter and the bay selected, or closes the station's card with
+     * null. The map reports `station_select` itself, so nothing is tracked here.
+     */
+    fun selectStation(id: String?) {
+        if (id == selectedStationID.value) return
+        if (id != null) {
+            setSelectedScooterID(null)
+            setSelectedParkingID(null)
+        }
+        setSelectedStationID(id)
+        if (id != null) _isPanelCollapsed.value = false
+    }
+
+    /** A tap on the map background: closes the scooter's, the bay's or the station's card. */
     fun clearSelection() {
         selectScooter(null)
         setSelectedParkingID(null)
+        setSelectedStationID(null)
     }
 
     fun dismissLocationIssue() {
@@ -1444,6 +1525,14 @@ class ScooterMapController(
         // The scooter walked to stays on the map whatever the map shows around it.
         val held = walk.value?.heldScooter
         if (held != null && next.none { it.id == held.id }) next += held
+        leadScooters = next.toList()
+        // A bike docked at a station whose sign is drawn is counted on the sign, not drawn itself, but for the one
+        // whose card is open (the website's mapVehicles).
+        val drawnStations = if (next.any { it.stationID != null }) mapStations.mapTo(HashSet()) { it.id } else emptySet()
+        if (drawnStations.isNotEmpty()) {
+            val kept = setOfNotNull(selectedScooterID.value, held?.id)
+            next.removeAll { scooter -> scooter.stationID?.let { it in drawnStations } == true && scooter.id !in kept }
+        }
         if (next == mapScooters.value) return
         _mapScooters.value = next
         _mapScootersRevision.value += 1
@@ -1550,6 +1639,12 @@ class ScooterMapController(
         if (selectedParkingID != null && mapParking.none { it.id == selectedParkingID }) {
             setSelectedParkingID(null)
         }
+        // A station's card closes as a bay's does: out of view, further out than its sign, its provider switched off,
+        // or with scooters alone; the station walked to stays.
+        val selectedStationID = selectedStationID.value
+        if (selectedStationID != null && mapStations.none { it.id == selectedStationID }) {
+            setSelectedStationID(null)
+        }
 
         // The scooter walked to stays selected wherever the map goes.
         val selectedScooter = selectedScooter ?: return
@@ -1624,6 +1719,7 @@ class ScooterMapController(
                 _lastSeenVehicles.value = response.lastSeenVehicles
                 _lastSeenClusters.value = response.lastSeenClusters
                 _parking.value = response.parking
+                _stations.value = response.stations
                 staleProviders = staleProviderTimes(response, receivedAt = receivedAt)
                 _responseMetadata.value = response.meta
                 _batteryRanges.value = response.batteryRanges
@@ -1702,7 +1798,8 @@ class ScooterMapController(
             return
         }
 
-        // Only now is the data both expired and impossible to renew.
+        // Only now is the data both expired and impossible to renew. The stations count the bikes cleared.
+        _stations.value = emptyList()
         setVehicles(emptyList())
         setClusters(emptyList())
         setLastSeenVehicles(emptyList())
@@ -1713,6 +1810,7 @@ class ScooterMapController(
         _batteryRanges.value = emptyMap()
         setSelectedScooterID(null)
         setSelectedParkingID(null)
+        setSelectedStationID(null)
         queryBounds = null
         _loadIssue.value = ScooterLoadIssue.OutOfDate(failure, lastUpdate = lastUpdated)
     }

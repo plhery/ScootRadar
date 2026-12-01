@@ -107,6 +107,19 @@ object ScooterMapLook {
      */
     const val closeUpMetresPerPoint: Double = 0.5
 
+    /**
+     * The metres a point of the flat map covers at the iPhone's zoom [zoomLevel], the world 256 points wide at 0 as in
+     * Leaflet, where the map looks at [latitude].
+     */
+    fun metresPerPoint(zoomLevel: Double, latitude: Double): Double =
+        2 * PI * 6_378_137.0 * cos(latitude * PI / 180) / (256 * 2.0.pow(zoomLevel))
+
+    /**
+     * Whether the map at [zoomLevel] is as close as [closeUpMetresPerPoint], where a dot takes its app's initials and
+     * a bike station its sign: from about zoom 17.7 in Zürich, the website's CLOSE_UP_ZOOM 18.
+     */
+    fun isCloseUp(zoomLevel: Double, latitude: Double): Boolean = metresPerPoint(zoomLevel, latitude) <= closeUpMetresPerPoint
+
     /** The scale at which dots have their plain sizes: a little wider than the view the map opens on around the rider. */
     const val referenceMetresPerPoint: Double = 1.07
     private const val walkingMetresPerMinute = 80.0
@@ -609,6 +622,11 @@ data class ScooterCardFigure(
         Price,
         Battery,
         Range,
+
+        /** A bike station's: its bikes to rent, how many of them are electric, and its places to return one. */
+        Bikes,
+        Electric,
+        Docks,
     }
 
     val id: Kind get() = kind

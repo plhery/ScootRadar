@@ -266,6 +266,12 @@ struct ScooterMapView: UIViewRepresentable {
     var parking: [ScooterParking] = []
     var selectedParkingID: String? = nil
     var onParkingSelectionChange: (String?) -> Void = { _ in }
+    /// The bike stations drawn as signs (ScooterMapModel.mapStations), the one whose card is open, and the walk to
+    /// it in minutes for the name beside its sign.
+    var stations: [ScooterBikeStation] = []
+    var selectedStationID: String? = nil
+    var onStationSelectionChange: (String?) -> Void = { _ in }
+    var stationWalkMinutes: Int? = nil
     /// Where distances are counted from: the rider or the searched place,
     /// while it is on the map or near it. Without it every dot looks the same.
     var origin: GeoPoint? = nil
@@ -332,6 +338,8 @@ struct ScooterMapView: UIViewRepresentable {
         )
         mapView.register(MKMarkerAnnotationView.self,
             forAnnotationViewWithReuseIdentifier: ScooterParkingAnnotation.reuseIdentifier)
+        mapView.register(ScooterStationSignView.self,
+            forAnnotationViewWithReuseIdentifier: ScooterStationSignView.reuseIdentifier)
         mapView.register(
             ScooterLastSeenView.self,
             forAnnotationViewWithReuseIdentifier: ScooterLastSeenAnnotation.reuseIdentifier
@@ -358,6 +366,7 @@ struct ScooterMapView: UIViewRepresentable {
         mapView.registerForTraitChanges([UITraitUserInterfaceStyle.self, UITraitPreferredContentSizeCategory.self]) {
             [coordinator = context.coordinator] (mapView: MKMapView, _) in
             coordinator.updateLook(on: mapView)
+            coordinator.updateStationLooks(on: mapView)
             coordinator.updateTrailLook(on: mapView)
             coordinator.applyZones(on: mapView)
         }
@@ -378,9 +387,11 @@ struct ScooterMapView: UIViewRepresentable {
             lastSeenScooters, lastSeenClusters, revision: lastSeenRevision, statuses: lastSeenStatuses, on: mapView
         )
         context.coordinator.reconcileParking(parking, on: mapView)
+        context.coordinator.reconcileStations(stations, on: mapView)
         context.coordinator.applyDestination(destination, on: mapView)
         context.coordinator.applySelection(selectedScooterID, on: mapView)
         context.coordinator.applyParkingSelection(selectedParkingID, on: mapView)
+        context.coordinator.applyStationSelection(selectedStationID, on: mapView)
         context.coordinator.applyWalking(on: mapView)
         // The margins first: a move is measured with the margins it is shown
         // with, and a change of them doesn't stop a move begun in this update.
@@ -394,6 +405,7 @@ struct ScooterMapView: UIViewRepresentable {
         context.coordinator.updateScale(on: mapView)
         context.coordinator.updateCompass(on: mapView)
         context.coordinator.updateLook(on: mapView)
+        context.coordinator.updateStationLooks(on: mapView)
         // The dock may have grown over a name.
         context.coordinator.movePills(on: mapView)
     }
@@ -404,6 +416,8 @@ struct ScooterMapView: UIViewRepresentable {
         private var clusterAnnotationsByID: [String: ScooterServerClusterAnnotation] = [:]
         private var parkingAnnotationsByID: [String: ScooterParkingAnnotation] = [:]
         private var reconciledParking: [ScooterParking] = []
+        private var stationAnnotationsByID: [String: ScooterStationAnnotation] = [:]
+        private var reconciledStations: [ScooterBikeStation] = []
         private var lastSeenAnnotationsByID: [String: ScooterLastSeenAnnotation] = [:]
         private var reconciledLastSeenRevision: Int?
         private var reconciledLastSeenStatuses: [ScooterProvider: ScooterLastSeenStatus] = [:]
@@ -418,6 +432,7 @@ struct ScooterMapView: UIViewRepresentable {
         private var lastZoomToken: Int?
         private var appliedSelectionID: String?
         private var appliedParkingID: String?
+        private var appliedStationID: String?
         private var reconciledScooterRevision: Int?
         private var reconciledClusterRevision: Int?
         private var clusteringEnabled: Bool?
@@ -654,6 +669,29 @@ struct ScooterMapView: UIViewRepresentable {
             mapView.addAnnotations(added)
         }
 
+        /// A station whose bikes changed keeps its marker, redrawn; one that moved is drawn again where it is.
+        func reconcileStations(_ stations: [ScooterBikeStation], on mapView: MKMapView) {
+            guard stations != reconciledStations else { return }
+            reconciledStations = stations
+            let incoming = Dictionary(stations.map { ($0.id, $0) }, uniquingKeysWith: { _, latest in latest })
+            let removed = stationAnnotationsByID.values.filter { annotation in
+                guard let station = incoming[annotation.station.id] else { return true }
+                return station.latitude != annotation.station.latitude || station.longitude != annotation.station.longitude
+            }
+            if removed.contains(where: { $0.station.id == appliedStationID }) {
+                // A station that is still selected is selected again once it is back on the map.
+                appliedStationID = nil
+            }
+            mapView.removeAnnotations(removed)
+            for annotation in removed { stationAnnotationsByID.removeValue(forKey: annotation.station.id) }
+            for (id, annotation) in stationAnnotationsByID {
+                if let station = incoming[id], station != annotation.station { annotation.station = station }
+            }
+            let added = stations.filter { stationAnnotationsByID[$0.id] == nil }.map(ScooterStationAnnotation.init)
+            for annotation in added { stationAnnotationsByID[annotation.station.id] = annotation }
+            mapView.addAnnotations(added)
+        }
+
         func reconcile(_ clusters: [ScooterCluster], revision: Int, on mapView: MKMapView) {
             guard revision != reconciledClusterRevision else { return }
             reconciledClusterRevision = revision
@@ -841,6 +879,49 @@ struct ScooterMapView: UIViewRepresentable {
             if let selectedID, let annotation = parkingAnnotationsByID[selectedID] {
                 mapView.selectAnnotation(annotation, animated: animated)
             }
+        }
+
+        func applyStationSelection(_ selectedID: String?, on mapView: MKMapView) {
+            guard selectedID != appliedStationID else { return }
+            appliedStationID = selectedID
+
+            let animated = !UIAccessibility.isReduceMotionEnabled
+            for case let annotation as ScooterStationAnnotation in mapView.selectedAnnotations
+            where annotation.station.id != selectedID {
+                mapView.deselectAnnotation(annotation, animated: animated)
+            }
+
+            if let selectedID, let annotation = stationAnnotationsByID[selectedID] {
+                mapView.selectAnnotation(annotation, animated: animated)
+            }
+            updateStationLooks(on: mapView)
+        }
+
+        /// Each sign as its station is now: its bikes, whether its card is open, with the name and the walk beside
+        /// it then, by day or by night; and what VoiceOver reads of it.
+        func updateStationLooks(on mapView: MKMapView) {
+            guard !stationAnnotationsByID.isEmpty else { return }
+            let isDark = isDark(mapView)
+            let textScale = ScooterMapLook.textScale(for: mapView.traitCollection.preferredContentSizeCategory)
+            for annotation in stationAnnotationsByID.values {
+                guard let view = mapView.view(for: annotation) as? ScooterStationSignView else { continue }
+                style(view, for: annotation.station, isDark: isDark, textScale: textScale)
+            }
+        }
+
+        private func style(_ view: ScooterStationSignView, for station: ScooterBikeStation, isDark: Bool, textScale: CGFloat) {
+            let isSelected = station.id == appliedStationID
+            let pill = isSelected ? ScooterNamePillView.Content(
+                provider: station.providerInfo,
+                name: station.place ?? station.providerInfo?.briefName ?? station.providerName,
+                time: parent.stationWalkMinutes.map { String(format: String(localized: "%lld min"), Int64($0)) },
+                isFilled: true,
+                isDark: isDark,
+                textScale: textScale,
+                isBike: true
+            ) : nil
+            view.show(ScooterStationSignView.Look(station: station, isSelected: isSelected, isDark: isDark, pill: pill))
+            Self.describe(view, as: station)
         }
 
         func applyFocus(_ request: MapFocusRequest?, on mapView: MKMapView) {
@@ -1225,6 +1306,7 @@ struct ScooterMapView: UIViewRepresentable {
         func keepSelectionClearOfPanel(on mapView: MKMapView) {
             let key = parent.selectedScooterID.map { "scooter:\($0)" }
                 ?? parent.selectedParkingID.map { "parking:\($0)" }
+                ?? parent.selectedStationID.map { "station:\($0)" }
             let now = ProcessInfo.processInfo.systemUptime
             if key != watchedSelection?.key {
                 watchedSelection = key.map { ($0, now + 1) }
@@ -1235,6 +1317,7 @@ struct ScooterMapView: UIViewRepresentable {
                   let panel = panel(in: mapView) else { return }
             let annotation: MKAnnotation? = parent.selectedScooterID.flatMap { annotationsByID[$0] }
                 ?? parent.selectedParkingID.flatMap { parkingAnnotationsByID[$0] }
+                ?? parent.selectedStationID.flatMap { stationAnnotationsByID[$0] }
             guard let coordinate = annotation?.coordinate,
                   panel.contains(mapView.convert(coordinate, toPointTo: mapView)) else { return }
             watchedSelection = (watched.key, 0)
@@ -1750,6 +1833,19 @@ struct ScooterMapView: UIViewRepresentable {
                 return view
             }
 
+            if let station = annotation as? ScooterStationAnnotation {
+                let view = mapView.dequeueReusableAnnotationView(
+                    withIdentifier: ScooterStationSignView.reuseIdentifier, for: station
+                ) as! ScooterStationSignView
+                style(
+                    view,
+                    for: station.station,
+                    isDark: isDark(mapView),
+                    textScale: ScooterMapLook.textScale(for: mapView.traitCollection.preferredContentSizeCategory)
+                )
+                return view
+            }
+
             if let address = annotation as? SearchedAddressAnnotation {
                 let view = mapView.dequeueReusableAnnotationView(
                     withIdentifier: SearchedAddressAnnotation.reuseIdentifier,
@@ -1818,6 +1914,13 @@ struct ScooterMapView: UIViewRepresentable {
             view.accessibilityHint = String(localized: "Shows parking details")
         }
 
+        /// What VoiceOver reads of a bike station: "Beryl station · Old Steine: 4 bikes to rent".
+        private static func describe(_ view: MKAnnotationView, as station: ScooterBikeStation) {
+            view.accessibilityLabel = station.accessibilityLabel()
+            view.accessibilityHint = String(localized: "Shows station details")
+            view.accessibilityTraits = .button
+        }
+
         private static func zoomLevel(on mapView: MKMapView) -> Double {
             guard mapView.bounds.width > 0, mapView.visibleMapRect.width > 0 else { return 0 }
             let zoomScale = Double(mapView.bounds.width) / mapView.visibleMapRect.width
@@ -1830,6 +1933,14 @@ struct ScooterMapView: UIViewRepresentable {
             guard !Self.isCompassView(mapView.hitTest(point, with: nil)) else { return }
             guard !isExcludedFromMapInteraction(point, on: mapView) else {
                 registerExcludedChromeInteraction()
+                return
+            }
+            // A station's sign stands over the scooters' dots, as it is drawn.
+            if let station = stationAnnotation(at: point, on: mapView) {
+                hideFadedTip()
+                registerDirectMapTap(selectionID: nil)
+                publishStationSelection(station, on: mapView)
+                mapView.selectAnnotation(station, animated: !UIAccessibility.isReduceMotionEnabled)
                 return
             }
             let scooter = scooterAnnotation(at: point, on: mapView)
@@ -2013,6 +2124,35 @@ struct ScooterMapView: UIViewRepresentable {
             }
         }
 
+        private func stationAnnotation(
+            at point: CGPoint,
+            on mapView: MKMapView
+        ) -> ScooterStationAnnotation? {
+            var hitView = mapView.hitTest(point, with: nil)
+            while let view = hitView, view !== mapView {
+                if let station = (view as? MKAnnotationView)?.annotation as? ScooterStationAnnotation {
+                    return station
+                }
+                hitView = view.superview
+            }
+            // The target of a dot nearby can lie over the sign.
+            return stationAnnotationsByID.values.first { annotation in
+                guard let view = mapView.view(for: annotation), !view.isHidden, view.window != nil else {
+                    return false
+                }
+                return view.convert(view.bounds, to: mapView).contains(point)
+            }
+        }
+
+        private func publishStationSelection(_ annotation: ScooterStationAnnotation, on mapView: MKMapView) {
+            let stationID = annotation.station.id
+            guard appliedStationID != stationID else { return }
+            appliedStationID = stationID
+            ScooterAnalytics.shared.track("station_select", provider: annotation.station.provider)
+            parent.onStationSelectionChange(stationID)
+            updateStationLooks(on: mapView)
+        }
+
         private func publishSelection(_ annotation: ScooterMapAnnotation) {
             let scooterID = annotation.scooter.id
             guard appliedSelectionID != scooterID else { return }
@@ -2029,6 +2169,14 @@ struct ScooterMapView: UIViewRepresentable {
         }
 
         func clearSelection(on mapView: MKMapView) {
+            if appliedStationID != nil {
+                appliedStationID = nil
+                for case let annotation as ScooterStationAnnotation in mapView.selectedAnnotations {
+                    mapView.deselectAnnotation(annotation, animated: false)
+                }
+                parent.onStationSelectionChange(nil)
+                updateStationLooks(on: mapView)
+            }
             if appliedParkingID != nil {
                 appliedParkingID = nil
                 for case let annotation as ScooterParkingAnnotation in mapView.selectedAnnotations {
@@ -2078,6 +2226,8 @@ struct ScooterMapView: UIViewRepresentable {
                 guard let annotation = annotationsByID[directTapSelectionID] else { return }
                 mapView.selectAnnotation(annotation, animated: false)
             } else if let appliedParkingID, let annotation = parkingAnnotationsByID[appliedParkingID] {
+                mapView.selectAnnotation(annotation, animated: false)
+            } else if let appliedStationID, let annotation = stationAnnotationsByID[appliedStationID] {
                 mapView.selectAnnotation(annotation, animated: false)
             }
         }
@@ -2166,6 +2316,16 @@ struct ScooterMapView: UIViewRepresentable {
                 publishParkingSelection(parking)
                 return
             }
+            if let station = view.annotation as? ScooterStationAnnotation {
+                // A station MapKit resolves after a direct tap on something else does not replace it.
+                if now < suppressMapKitSelectionUntil, appliedStationID != station.station.id {
+                    mapView.deselectAnnotation(station, animated: false)
+                    restoreDirectSelection(on: mapView)
+                    return
+                }
+                publishStationSelection(station, on: mapView)
+                return
+            }
             guard let annotation = view.annotation as? ScooterMapAnnotation else { return }
             if Self.shouldSuppressMapKitSelection(
                 candidateID: annotation.scooter.id,
@@ -2194,6 +2354,13 @@ struct ScooterMapView: UIViewRepresentable {
                 guard appliedParkingID == parking.parking.id else { return }
                 appliedParkingID = nil
                 parent.onParkingSelectionChange(nil)
+                return
+            }
+            if let station = view.annotation as? ScooterStationAnnotation {
+                guard appliedStationID == station.station.id else { return }
+                appliedStationID = nil
+                parent.onStationSelectionChange(nil)
+                updateStationLooks(on: mapView)
                 return
             }
             guard let annotation = view.annotation as? ScooterMapAnnotation,
@@ -2364,6 +2531,17 @@ struct ScooterMapView: UIViewRepresentable {
                 }
                 return true
             }
+            if let station = annotation as? ScooterStationAnnotation {
+                let id = station.station.id
+                guard id == appliedStationID, id == parent.selectedStationID else { return false }
+                Task { @MainActor [weak self, weak mapView] in
+                    guard let self, let mapView, parent.isWalking, appliedStationID == id,
+                          let annotation = stationAnnotationsByID[id],
+                          !mapView.selectedAnnotations.contains(where: { $0 === annotation }) else { return }
+                    mapView.selectAnnotation(annotation, animated: false)
+                }
+                return true
+            }
             return false
         }
     }
@@ -2386,6 +2564,19 @@ final class ScooterParkingAnnotation: NSObject, MKAnnotation {
     var title: String? { parking.bayTitle }
     var subtitle: String? { parking.name }
     init(parking: ScooterParking) { self.parking = parking; super.init() }
+}
+
+/// A bike station's sign. Its bikes change in place; a station that moves is drawn again.
+final class ScooterStationAnnotation: NSObject, MKAnnotation {
+    var station: ScooterBikeStation
+    let coordinate: CLLocationCoordinate2D
+    var title: String? { station.title }
+    var subtitle: String? { station.place }
+    init(station: ScooterBikeStation) {
+        self.station = station
+        coordinate = station.coordinate
+        super.init()
+    }
 }
 
 final class SearchedAddressAnnotation: NSObject, MKAnnotation {

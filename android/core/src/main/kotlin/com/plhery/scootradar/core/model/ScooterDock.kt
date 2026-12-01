@@ -16,6 +16,9 @@ sealed interface ScooterDockContent {
     /** Only the parking bay card. */
     data class Parking(val parking: ScooterParking) : ScooterDockContent
 
+    /** Only the bike station card. */
+    data class Station(val station: ScooterBikeStation) : ScooterDockContent
+
     /** The out-of-date card with a Refresh button, instead of count and chips. */
     data class OutOfDate(val failure: ScooterLoadFailure, val lastUpdate: Instant) : ScooterDockContent
 

@@ -17,14 +17,18 @@ import androidx.core.view.ViewCompat
 import com.google.gson.JsonObject
 import com.plhery.scootradar.core.api.ScooterAnalytics
 import com.plhery.scootradar.core.map.ScooterMapController
+import com.plhery.scootradar.core.map.approximateWalkingMinutes
 import com.plhery.scootradar.core.map.isWalking
 import com.plhery.scootradar.core.map.lastSeenStatuses
 import com.plhery.scootradar.core.map.mapOrigin
+import com.plhery.scootradar.core.map.selectedStation
 import com.plhery.scootradar.core.map.walkRemainingMetres
 import com.plhery.scootradar.core.model.GeoPoint
 import com.plhery.scootradar.core.model.ScooterMapProjection
 import com.plhery.scootradar.core.model.ScreenPoint
 import com.plhery.scootradar.core.model.ScreenRect
+import com.plhery.scootradar.core.model.localized
+import com.plhery.scootradar.core.model.stringFormat
 import com.plhery.scootradar.ui.Announcement
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -87,6 +91,7 @@ class ScooterMarkers(
         art,
         onSelectionChange = controller::selectScooter,
         onParkingSelectionChange = controller::selectParking,
+        onStationSelectionChange = controller::selectStation,
         track = { name, provider -> analytics?.track(name, provider = provider) },
         move = move,
         animates = animates,
@@ -442,12 +447,15 @@ class ScooterMarkers(
                 controller.lastSeenProviders,
                 controller.isPausedForIdle,
                 controller.parking,
+                controller.stations,
                 controller.viewport,
                 controller.viewportZoom,
+                controller.viewportZoomLevel,
                 controller.enabledProviders,
                 controller.walk,
                 controller.selectedScooterID,
                 controller.selectedParkingID,
+                controller.selectedStationID,
                 controller.responseMetadata,
                 controller.lastUpdated,
                 controller.loadIssue,
@@ -573,8 +581,12 @@ class ScooterMarkers(
             controller.lastSeenStatuses,
         )
         scene.reconcileParking(controller.mapParking)
+        scene.reconcileStations(controller.mapStations)
         scene.applySelection(controller.selectedScooterID.value, markerMap)
         scene.applyParkingSelection(controller.selectedParkingID.value)
+        // The selected station's name carries the walk to it, as a selected scooter's does.
+        val walk = controller.selectedStation?.let { controller.approximateWalkingMinutes(it) }
+        scene.applyStationSelection(controller.selectedStationID.value, walk?.let { stringFormat(localized("%lld min"), it.toLong()) })
         scene.updateClusters(level)
         scene.updateLook(markerMap)
         // MapKit hands the new views over once they are added.

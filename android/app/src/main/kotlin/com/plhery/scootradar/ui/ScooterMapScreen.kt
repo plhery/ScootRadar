@@ -225,6 +225,7 @@ fun ScooterMapScreen(
     var origin by remember { mutableStateOf(Offset.Zero) }
     val selectedScooter by controller.selectedScooterID.collectAsStateWithLifecycle()
     val selectedParking by controller.selectedParkingID.collectAsStateWithLifecycle()
+    val selectedStation by controller.selectedStationID.collectAsStateWithLifecycle()
     val isLocating by controller.isLocating.collectAsStateWithLifecycle()
     val isPanelCollapsed by controller.isPanelCollapsed.collectAsStateWithLifecycle()
 
@@ -233,7 +234,7 @@ fun ScooterMapScreen(
         layout = chrome.layout,
         isSearching = searchIsExpanded,
         isPresenting = sheetOpen,
-        hasCard = selectedScooter != null || selectedParking != null,
+        hasCard = selectedScooter != null || selectedParking != null || selectedStation != null,
         isFolded = isPanelCollapsed,
         isLocating = isLocating,
     )
@@ -449,9 +450,10 @@ fun ScooterMapScreen(
     }
     OnChange(sheetOpen) { open -> if (!open) focusReturn.closed() }
 
-    // Back closes the search, else the card of the scooter or bay chosen (UI-250), as Escape does on the iPad.
-    // A sheet over the map takes Back first.
-    BackHandler(enabled = !sheetOpen && (searchIsExpanded || selectedScooter != null || selectedParking != null)) {
+    // Back closes the search, else the card of the scooter, bay or bike station chosen (UI-250), as Escape does on the
+    // iPad. A sheet over the map takes Back first.
+    val hasSelection = selectedScooter != null || selectedParking != null || selectedStation != null
+    BackHandler(enabled = !sheetOpen && (searchIsExpanded || hasSelection)) {
         if (searchIsExpanded) searchIsExpanded = false else controller.clearSelection()
     }
 
@@ -503,6 +505,7 @@ private fun DockChrome(
     val units by controller.units.collectAsStateWithLifecycle()
     val scooterChoices by controller.scooterChoices.collectAsStateWithLifecycle()
     val selectedParking by controller.selectedParkingID.collectAsStateWithLifecycle()
+    val selectedStation by controller.selectedStationID.collectAsStateWithLifecycle()
     val loadIssue by controller.loadIssue.collectAsStateWithLifecycle()
     val locationIssue by controller.locationIssue.collectAsStateWithLifecycle()
     // Only a first load that failed is reported under the search bar; later failures are the dock's to report.
@@ -516,6 +519,7 @@ private fun DockChrome(
     // A card that follows its scooter to a new id is no new choice.
     SelectionFeedback(scooterChoices)
     SelectionFeedback(selectedParking)
+    SelectionFeedback(selectedStation)
 
     val density = LocalDensity.current
     val dockHeight = remember { mutableIntStateOf(with(density) { 128.dp.roundToPx() }) }
@@ -841,6 +845,7 @@ private fun PanelChrome(
     val units by controller.units.collectAsStateWithLifecycle()
     val scooterChoices by controller.scooterChoices.collectAsStateWithLifecycle()
     val selectedParking by controller.selectedParkingID.collectAsStateWithLifecycle()
+    val selectedStation by controller.selectedStationID.collectAsStateWithLifecycle()
     val loadIssue by controller.loadIssue.collectAsStateWithLifecycle()
     val locationIssue by controller.locationIssue.collectAsStateWithLifecycle()
     val firstLoadFailure = (loadIssue as? ScooterLoadIssue.FirstLoadFailed)?.failure
@@ -853,6 +858,7 @@ private fun PanelChrome(
     // A card that follows its scooter to a new id is no new choice.
     SelectionFeedback(scooterChoices)
     SelectionFeedback(selectedParking)
+    SelectionFeedback(selectedStation)
 
     val density = LocalDensity.current
     // Measured only while the search is closed, as on the iPhone.

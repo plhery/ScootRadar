@@ -183,15 +183,17 @@ struct WalkRoute: Equatable, Sendable {
     }
 }
 
-/// What a walk leads to: the scooter or the bay whose card asked for it.
+/// What a walk leads to: the scooter, the bay or the bike station whose card asked for it.
 enum ScooterWalkTarget: Equatable, Sendable {
     case scooter(Scooter)
     case parking(ScooterParking)
+    case station(ScooterBikeStation)
 
     var id: String {
         switch self {
         case let .scooter(scooter): scooter.id
         case let .parking(parking): parking.id
+        case let .station(station): station.id
         }
     }
 
@@ -199,6 +201,7 @@ enum ScooterWalkTarget: Equatable, Sendable {
         switch self {
         case let .scooter(scooter): GeoPoint(latitude: scooter.latitude, longitude: scooter.longitude)
         case let .parking(parking): GeoPoint(latitude: parking.latitude, longitude: parking.longitude)
+        case let .station(station): station.point
         }
     }
 
@@ -206,6 +209,7 @@ enum ScooterWalkTarget: Equatable, Sendable {
         switch self {
         case let .scooter(scooter): scooter.provider
         case let .parking(parking): parking.provider
+        case let .station(station): station.provider
         }
     }
 
@@ -214,6 +218,7 @@ enum ScooterWalkTarget: Equatable, Sendable {
         switch self {
         case .scooter: "vehicle"
         case .parking: "parking"
+        case .station: "station"
         }
     }
 
@@ -222,6 +227,7 @@ enum ScooterWalkTarget: Equatable, Sendable {
         switch (self, other) {
         case let (.scooter(first), .scooter(second)): first.id == second.id
         case let (.parking(first), .parking(second)): first.id == second.id
+        case let (.station(first), .station(second)): first.id == second.id
         default: false
         }
     }
@@ -445,6 +451,12 @@ struct ScooterWalk: Equatable, Sendable {
     var heldParking: ScooterParking? {
         guard isUnderway, case let .parking(parking) = target else { return nil }
         return parking
+    }
+
+    /// The bike station drawn on the map whatever the zoom, the vehicles chosen and the data leave out.
+    var heldStation: ScooterBikeStation? {
+        guard isUnderway, case let .station(station) = target else { return nil }
+        return station
     }
 
     /// What is left to walk along the route, while it is on the map.

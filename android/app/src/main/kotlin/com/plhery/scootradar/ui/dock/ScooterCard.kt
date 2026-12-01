@@ -60,6 +60,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.plhery.scootradar.core.IosMotion
 import com.plhery.scootradar.core.SpringSpec
+import com.plhery.scootradar.core.generated.ScooterProvider
 import com.plhery.scootradar.core.map.ScooterMapController
 import com.plhery.scootradar.core.map.cardContent
 import com.plhery.scootradar.core.map.cardStatus
@@ -266,9 +267,12 @@ internal const val CARD_FACTS_TAG = "cardFacts"
  * proportion (ddd8e672).
  */
 @Composable
-private fun ProviderTile(scooter: Scooter, modifier: Modifier = Modifier) {
+private fun ProviderTile(scooter: Scooter, modifier: Modifier = Modifier) = ProviderTile(scooter.providerInfo, modifier)
+
+/** The provider's tile of a scooter's card, as a bike station's card shows it too. */
+@Composable
+internal fun ProviderTile(provider: ScooterProvider?, modifier: Modifier = Modifier) {
     val colors = scootColors
-    val provider = scooter.providerInfo
     val side = minOf(bodyMetric(40f), 56.dp)
     // 14 points in the 40-point tile at the standard size.
     val size = with(LocalDensity.current) { (side * 0.35f).toSp() }
@@ -287,7 +291,7 @@ private fun ProviderTile(scooter: Scooter, modifier: Modifier = Modifier) {
 
 /** The provider's name, large, with a line under it, at least as tall as the tile. */
 @Composable
-private fun TitleBlock(
+internal fun TitleBlock(
     name: String,
     modifier: Modifier = Modifier,
     /** A bike's kind beside the name, "E-bike" or "Bike"; null for a scooter, whose name stands alone. */
@@ -394,7 +398,7 @@ internal fun CardFigureRow(modifier: Modifier = Modifier, content: @Composable (
 
 /** One figure: a large number with its unit, and what it measures under it. */
 @Composable
-private fun CardFigureCell(
+internal fun CardFigureCell(
     figure: ScooterCardFigure,
     modifier: Modifier = Modifier,
     /** The number's colour when it is not the text's. */

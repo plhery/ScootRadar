@@ -24,6 +24,11 @@ data class Scooter(
      * pedalled; null for a scooter. Any other value is a kind of bike this build does not know yet, shown as a bike.
      */
     val vehicleType: String? = null,
+    /**
+     * The bike station it is docked at, the station's id ([ScooterBikeStation.id]), where its app's feed says: it is
+     * counted on the station's sign while the sign is drawn (docs/bikes-beta.md, "Stations").
+     */
+    val stationID: String? = null,
 ) {
     /** A bike, with a motor or not: drawn square, and judged by no range minimum (docs/bikes-beta.md). */
     val isBike: Boolean get() = vehicleType != null
@@ -82,15 +87,7 @@ data class Scooter(
     suspend fun openRental(
         openRentalLink: suspend (URI) -> Boolean,
         openLink: suspend (url: URI, appOnly: Boolean) -> Boolean,
-    ): ScooterRentalOpening? {
-        for (url in rentalURLs) {
-            if (openRentalLink(url)) return ScooterRentalOpening.Link(url)
-        }
-        val app = providerInfo?.app ?: return null
-        val link = URI(app.link)
-        if (openLink(link, true)) return ScooterRentalOpening.App(link)
-        return app.storePages.firstOrNull { openLink(it, false) }?.let(ScooterRentalOpening::Store)
-    }
+    ): ScooterRentalOpening? = openRental(rentalURLs, providerInfo, openRentalLink, openLink)
 
     companion object {
         /**
@@ -210,6 +207,25 @@ enum class ScooterBatteryLevel {
             else -> Critical
         }
     }
+}
+
+/**
+ * Each of [urls] with [openRentalLink] until one opens, else [provider]'s app with [openLink], else its store page:
+ * "Open in" on a scooter's card and on a bike station's.
+ */
+internal suspend fun openRental(
+    urls: List<URI>,
+    provider: ScooterProvider?,
+    openRentalLink: suspend (URI) -> Boolean,
+    openLink: suspend (url: URI, appOnly: Boolean) -> Boolean,
+): ScooterRentalOpening? {
+    for (url in urls) {
+        if (openRentalLink(url)) return ScooterRentalOpening.Link(url)
+    }
+    val app = provider?.app ?: return null
+    val link = URI(app.link)
+    if (openLink(link, true)) return ScooterRentalOpening.App(link)
+    return app.storePages.firstOrNull { openLink(it, false) }?.let(ScooterRentalOpening::Store)
 }
 
 data class ScooterRentalURIs(

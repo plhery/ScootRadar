@@ -17,6 +17,9 @@ struct Scooter: Identifiable, Hashable, Sendable {
     let pricing: ScooterRidePricing?
     /// A scooter, as every vehicle was before bikes, or a bike: an e-bike or one pedalled (docs/bikes-beta.md).
     let kind: ScooterVehicleKind
+    /// The bike station it is docked at, or parked at for a virtual one: its `id` (docs/bikes-beta.md, "Stations").
+    /// While the station's sign is drawn, the bike is counted on it rather than drawn itself.
+    let stationID: String?
 
     init(
         provider: String,
@@ -29,7 +32,8 @@ struct Scooter: Identifiable, Hashable, Sendable {
         rentalURIs: ScooterRentalURIs?,
         distanceMeters: Double?,
         pricing: ScooterRidePricing? = nil,
-        kind: ScooterVehicleKind = .scooter
+        kind: ScooterVehicleKind = .scooter,
+        stationID: String? = nil
     ) {
         self.provider = provider
         self.latitude = latitude
@@ -42,6 +46,7 @@ struct Scooter: Identifiable, Hashable, Sendable {
         self.distanceMeters = distanceMeters
         self.pricing = pricing
         self.kind = kind
+        self.stationID = stationID
     }
 
     /// An e-bike or a bike pedalled, which the map draws square and the range minimum lets through.
@@ -109,10 +114,21 @@ struct Scooter: Identifiable, Hashable, Sendable {
     func openRental(
         using open: @MainActor (URL, _ appOnly: Bool) async -> Bool = Scooter.openURL
     ) async -> ScooterRentalOpening? {
-        for url in rentalURLs where await open(url, false) {
+        await Self.openRental(rentalURLs, of: providerInfo, using: open)
+    }
+
+    /// "Open in" on these links, in order, and then the operator's app as a scooter's opens it: a bike station's
+    /// card opens its app the same way.
+    @MainActor
+    static func openRental(
+        _ urls: [URL],
+        of provider: ScooterProvider?,
+        using open: @MainActor (URL, _ appOnly: Bool) async -> Bool
+    ) async -> ScooterRentalOpening? {
+        for url in urls where await open(url, false) {
             return .link(url)
         }
-        guard let app = providerInfo?.app else { return nil }
+        guard let app = provider?.app else { return nil }
         if await open(app.link, true) { return .app(app.link) }
         return await open(app.appStore, false) ? .store(app.appStore) : nil
     }
@@ -663,6 +679,206 @@ struct ScooterParking: Identifiable, Equatable, Sendable {
     }
 }
 
+/// A bike station of a bike app (docs/bikes-beta.md, "Stations"): a dock of its own, as Beryl's and Pony's, or a
+/// virtual one, a spot where its bikes are left and counted, as Lime's in Paris. The answer has them in vehicle mode,
+/// only when bikes are asked for; the bikes docked there stay among its vehicles with the station's `id`.
+struct ScooterBikeStation: Identifiable, Equatable, Sendable {
+    /// "<feed>:<station>".
+    let id: String
+    let provider: String
+    /// Empty for a virtual station, which its app names by a code.
+    let name: String
+    let latitude: Double
+    let longitude: Double
+    let isVirtual: Bool
+    /// False while its app rents nothing there, nor takes anything back: closed.
+    let isRenting: Bool
+    let bikes: Int
+    let ebikes: Int
+    /// The places to return a bike: never for a virtual station, 0 while it takes none back.
+    let docks: Int?
+    let rentalURIs: ScooterRentalURIs?
+    let distanceMeters: Double?
+
+    init(
+        id: String,
+        provider: String,
+        name: String = "",
+        latitude: Double,
+        longitude: Double,
+        isVirtual: Bool = false,
+        isRenting: Bool = true,
+        bikes: Int,
+        ebikes: Int = 0,
+        docks: Int? = nil,
+        rentalURIs: ScooterRentalURIs? = nil,
+        distanceMeters: Double? = nil
+    ) {
+        self.id = id
+        self.provider = provider
+        self.name = name
+        self.latitude = latitude
+        self.longitude = longitude
+        self.isVirtual = isVirtual
+        self.isRenting = isRenting
+        self.bikes = bikes
+        self.ebikes = ebikes
+        self.docks = docks
+        self.rentalURIs = rentalURIs
+        self.distanceMeters = distanceMeters
+    }
+
+    /// How its sign is drawn: filled while it has bikes to rent, hollow while it has none, grey while closed.
+    enum SignState: Equatable, Sendable {
+        case renting
+        case empty
+        case closed
+    }
+
+    var coordinate: CLLocationCoordinate2D {
+        CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
+    }
+
+    var point: GeoPoint { GeoPoint(latitude: latitude, longitude: longitude) }
+
+    var providerInfo: ScooterProvider? {
+        ScooterProvider(rawValue: provider)
+    }
+
+    var providerName: String {
+        providerInfo?.name ?? provider.capitalized
+    }
+
+    /// Its name, nil for a virtual station or one unnamed.
+    var place: String? {
+        let place = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        return place.isEmpty ? nil : place
+    }
+
+    var isClosed: Bool { !isRenting }
+
+    var signState: SignState {
+        isClosed ? .closed : bikes == 0 ? .empty : .renting
+    }
+
+    /// The sign's figure: the bikes to rent, "99+" above 99, "–" while closed.
+    var signCount: String {
+        isClosed ? "–" : bikes > 99 ? "99+" : "\(bikes)"
+    }
+
+    /// "Beryl station", or "Lime parking spot" for a virtual one: the card's title.
+    var title: String {
+        String(
+            format: isVirtual ? String(localized: "%@ parking spot") : String(localized: "%@ station"),
+            providerName
+        )
+    }
+
+    /// What VoiceOver reads at the sign: "Beryl station · Old Steine: 4 bikes to rent", "Lime parking spot: 1 bike
+    /// to rent", "Pony station · Gare: closed".
+    func accessibilityLabel(language: String = ScooterPlural.language) -> String {
+        let label = place.map { String(format: String(localized: "%1$@ · %2$@"), title, $0.isolated) } ?? title
+        guard !isClosed else { return String(format: String(localized: "%@: closed"), label) }
+        return String(
+            format: ScooterPlural.isSingular(bikes, language: language)
+                ? String(localized: "%1$@: %2$lld bike to rent")
+                : String(localized: "%1$@: %2$lld bikes to rent"),
+            label,
+            Int64(bikes)
+        )
+    }
+
+    /// What the card measures, as the scooter card's figures: the bikes to rent ("e-bikes" when all are electric),
+    /// how many of them are electric when only some are, and the places to return one, or, at a virtual station,
+    /// that it has no dock. None while it is closed: the card says so instead.
+    func figures(language: String = ScooterPlural.language) -> [ScooterCardFigure] {
+        guard !isClosed else { return [] }
+        let one = { ScooterPlural.isSingular($0, language: language) }
+        let allElectric = bikes > 0 && ebikes == bikes
+        let bikesLabel = allElectric
+            ? (one(bikes) ? String(localized: "e-bike to rent") : String(localized: "e-bikes to rent"))
+            : (one(bikes) ? String(localized: "bike to rent") : String(localized: "bikes to rent"))
+        var figures = [ScooterCardFigure(kind: .bikes, value: "\(bikes)", unit: nil, label: bikesLabel)]
+        if ebikes > 0, ebikes < bikes {
+            figures.append(ScooterCardFigure(
+                kind: .electric,
+                value: "\(ebikes)",
+                unit: nil,
+                label: String(localized: "of them electric")
+            ))
+        }
+        if isVirtual {
+            figures.append(ScooterCardFigure(
+                kind: .noDock,
+                value: String(localized: "No dock"),
+                unit: nil,
+                label: String(localized: "leave it at the spot")
+            ))
+        } else if let docks {
+            figures.append(ScooterCardFigure(
+                kind: .docks,
+                value: "\(docks)",
+                unit: nil,
+                label: one(docks) ? String(localized: "place to return") : String(localized: "places to return")
+            ))
+        }
+        return figures
+    }
+
+    /// The card's notice while it is closed.
+    static var closedNotice: String {
+        String(localized: "Closed: no bike can be taken or returned here now.")
+    }
+
+    /// The safe links to the station in its app, the iOS one first, then the web one.
+    var rentalURLs: [URL] {
+        ScooterRentalLinkPolicy.rentalURLs(provider: provider, rentalURIs: rentalURIs, legacyLink: nil)
+    }
+
+    /// The operator's app, for "Open in" where the feed links no station, as a scooter's card opens it.
+    var operatorApp: ScooterProvider.OperatorApp? {
+        rentalURLs.isEmpty ? providerInfo?.app : nil
+    }
+
+    /// Whether the card has "Open in": not while closed, nor for an app this one cannot open.
+    var opensInApp: Bool {
+        !isClosed && (!rentalURLs.isEmpty || operatorApp != nil)
+    }
+
+    /// "Open in": the station in its app, or else its app, as a scooter's.
+    @MainActor
+    @discardableResult
+    func openRental(
+        using open: @MainActor (URL, _ appOnly: Bool) async -> Bool = Scooter.openURL
+    ) async -> ScooterRentalOpening? {
+        await Scooter.openRental(rentalURLs, of: providerInfo, using: open)
+    }
+
+    func distance(from origin: GeoPoint) -> CLLocationDistance {
+        CLLocation(latitude: origin.latitude, longitude: origin.longitude)
+            .distance(from: CLLocation(latitude: latitude, longitude: longitude))
+    }
+}
+
+extension ScooterBikeStationPayload {
+    var model: ScooterBikeStation {
+        ScooterBikeStation(
+            id: id,
+            provider: provider,
+            name: name,
+            latitude: latitude,
+            longitude: longitude,
+            isVirtual: isVirtual,
+            isRenting: isRenting,
+            bikes: max(0, bikes),
+            ebikes: max(0, ebikes),
+            docks: isVirtual ? nil : docks.map { max(0, $0) },
+            rentalURIs: rentalURIs.map { ScooterRentalURIs(ios: $0.ios, android: $0.android, web: $0.web) },
+            distanceMeters: distanceMeters
+        )
+    }
+}
+
 /// What a vehicle is, from the answer's `vehicle_type` (docs/bikes-beta.md): none for a scooter, as every vehicle
 /// was before bikes, "ebike" for a bike with a motor, "bike" for one pedalled. A kind this app does not know yet is
 /// a bike, as the web reads it (src/lib/vehicleKinds.ts).
@@ -844,6 +1060,8 @@ struct ScooterResponse: Sendable {
     let batteryRanges: [String: Int]
     let meta: ScooterResponseMetadata?
     let parking: [ScooterParking]
+    /// The bike stations in view: in vehicle mode, and only when bikes are asked for (docs/bikes-beta.md, "Stations").
+    let stations: [ScooterBikeStation]
     /// How far the clock of this device is ahead of the server's (negative when
     /// it is behind), from the response's Date header. 0 without the header.
     var clockOffset: TimeInterval
@@ -860,6 +1078,7 @@ struct ScooterResponse: Sendable {
         batteryRanges: [String: Int] = [:],
         meta: ScooterResponseMetadata? = nil,
         parking: [ScooterParking] = [],
+        stations: [ScooterBikeStation] = [],
         clockOffset: TimeInterval = 0,
         maintenance: ScooterMaintenance? = nil
     ) {
@@ -872,6 +1091,7 @@ struct ScooterResponse: Sendable {
         self.batteryRanges = batteryRanges
         self.meta = meta
         self.parking = parking
+        self.stations = stations
         self.clockOffset = clockOffset
         self.maintenance = maintenance
     }
@@ -1107,7 +1327,8 @@ extension ScooterVehiclePayload {
                     listedOn: payload.listedOn.flatMap { $0.wholeMatch(of: /\d{4}-\d{2}-\d{2}/) == nil ? nil : $0 }
                 )
             },
-            kind: ScooterVehicleKind(vehicleType: vehicleType)
+            kind: ScooterVehicleKind(vehicleType: vehicleType),
+            stationID: stationID
         )
     }
 }
@@ -1167,7 +1388,8 @@ extension ScooterAPIResponsePayload {
             batteryRanges: (batteryRanges ?? [:]).filter { $0.value > 0 },
             meta: meta.model,
             parking: (parking ?? []).map { ScooterParking(id: $0.id, provider: $0.provider,
-                name: $0.name, latitude: $0.lat, longitude: $0.lng, mandatory: $0.mandatory) }
+                name: $0.name, latitude: $0.lat, longitude: $0.lng, mandatory: $0.mandatory) },
+            stations: (stations ?? []).map(\.model)
         )
     }
 }
@@ -1963,6 +2185,8 @@ enum ScooterDockContent: Equatable, Sendable {
     case scooter(Scooter)
     /// Only the parking bay card.
     case parking(ScooterParking)
+    /// Only the bike station card.
+    case station(ScooterBikeStation)
     /// The out-of-date card with a Refresh button, instead of count and chips.
     case outOfDate(ScooterLoadFailure, lastUpdate: Date)
     /// The answer for this view is on its way: "Finding scooters…" instead of

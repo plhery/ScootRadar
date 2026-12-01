@@ -7,6 +7,7 @@ import android.graphics.Bitmap
 import androidx.compose.animation.core.CubicBezierEasing
 import com.plhery.scootradar.core.model.GeoBounds
 import com.plhery.scootradar.core.model.GeoPoint
+import com.plhery.scootradar.core.model.ScooterBikeStation
 import com.plhery.scootradar.core.model.ScooterDotState
 import com.plhery.scootradar.core.model.ScooterMapLook
 import com.plhery.scootradar.core.model.ScreenPoint
@@ -68,6 +69,7 @@ object MarkerFeatures {
                 isRaised = isSelected,
             )
         }
+        for (station in scene.stations) features += station(station, scene, art)
         for (cluster in clusters) features += cluster(cluster, scene.isDark, art, over = scene.parent.isOverview)
         scene.destination?.let { place ->
             val look = scene.balloons
@@ -81,6 +83,37 @@ object MarkerFeatures {
             )
         }
         return features
+    }
+
+    /**
+     * A bike station's sign, its foot on the station, above the dots; the selected one raised with its name and the
+     * walk to it beside its plate, as the website's sign (createStationIcon).
+     */
+    fun station(station: ScooterBikeStation, scene: ScooterMarkerScene, art: ScooterMarkerArt): List<MarkerFeature> {
+        val key = scene.stationKey(station)
+        val sign = MarkerFeature(
+            id = "s:${station.id}",
+            coordinate = station.coordinate,
+            image = key.id,
+            picture = { art.stationImage(key) },
+            offset = art.stationOffset(key),
+            sortKey = if (key.isSelected) ScooterMarkerScene.STATION_SELECTED_SORT else ScooterMarkerScene.STATION_SORT,
+            isRaised = key.isSelected,
+        )
+        val pill = scene.stationPill(station) ?: return listOf(sign)
+        val frame = scene.stationPillFrame(station, pill)
+        return listOf(
+            sign,
+            MarkerFeature(
+                id = "sn:${station.id}",
+                coordinate = station.coordinate,
+                image = pill.id,
+                picture = { art.pillImage(pill) },
+                offset = ScreenPoint(frame.midX, frame.midY),
+                sortKey = ScooterMarkerScene.STATION_SELECTED_SORT,
+                isRaised = true,
+            ),
+        )
     }
 
     /**

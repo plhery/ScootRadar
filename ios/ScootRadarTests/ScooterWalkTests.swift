@@ -438,6 +438,63 @@ final class ScooterWalkTests: XCTestCase {
         XCTAssertEqual(h.model.directionsControl(for: .parking(bay)), .hideRoute)
     }
 
+    /// A station walked to stays on the map and in its card while the walk holds, as a bay does, whatever the zoom;
+    /// once the walk is over, the card closes with its sign.
+    func testTheStationWalkedToStaysOnTheMapWhenZoomedOut() async throws {
+        let at = point(east: 200, north: 100)
+        let station = ScooterBikeStation(
+            id: "beryl_brighton:42", provider: "beryl", name: "Old Steine",
+            latitude: at.latitude, longitude: at.longitude, bikes: 3, ebikes: 1, docks: 5
+        )
+        let h = try await harness(vehicles: [], stations: [station], rider: rider)
+        h.directions.result = nil
+        h.model.vehicleChoice = .bikes
+        h.model.updateViewport(region, zoom: 18, zoomLevel: 18)
+        XCTAssertEqual(h.model.mapStations, [station])
+        h.model.selectStation(station.id)
+        XCTAssertEqual(h.model.selectedStation, station)
+
+        h.model.showWalkingRoute(to: .station(station))
+        let shown = await waitUntil { h.model.walk?.phase == .shown }
+        XCTAssertTrue(shown)
+        let minutes = ScooterMapLook.walkingMinutes(metres: try XCTUnwrap(h.model.walkRemainingMetres))
+        XCTAssertEqual(h.model.approximateWalkingMinutes(to: station), minutes)
+
+        h.model.updateViewport(region, zoom: 14)
+
+        XCTAssertEqual(h.model.mapStations, [station])
+        XCTAssertEqual(h.model.selectedStation, station)
+        XCTAssertEqual(h.model.dock, .station(station))
+        XCTAssertEqual(h.model.directionsControl(for: .station(station)), .hideRoute)
+
+        h.model.hideWalkingRoute()
+        XCTAssertTrue(h.model.mapStations.isEmpty)
+        XCTAssertNil(h.model.selectedStationID)
+    }
+
+    /// Choosing another card ends the walk to a station, as it ends one to a bay.
+    func testChoosingAnotherCardEndsTheWalkToAStation() async throws {
+        let at = point(east: 200, north: 100)
+        let station = ScooterBikeStation(
+            id: "beryl_brighton:42", provider: "beryl", name: "Old Steine",
+            latitude: at.latitude, longitude: at.longitude, bikes: 3, ebikes: 1, docks: 5
+        )
+        let bike = scooter("b1", provider: "beryl", at: point(east: -100, north: 0))
+        let h = try await harness(vehicles: [bike], stations: [station], rider: rider)
+        h.directions.result = nil
+        h.model.vehicleChoice = .both
+        h.model.updateViewport(region, zoom: 18, zoomLevel: 18)
+        h.model.selectStation(station.id)
+        h.model.showWalkingRoute(to: .station(station))
+        let shown = await waitUntil { h.model.walk?.phase == .shown }
+        XCTAssertTrue(shown)
+        XCTAssertEqual(h.model.walk?.target.analyticsTarget, "station")
+
+        h.model.selectScooter(bike.id)
+        XCTAssertNil(h.model.walk)
+        XCTAssertNil(h.model.selectedStationID)
+    }
+
     // MARK: Taken scooters
 
     func testATakenScooterKeepsItsCardWithoutActionsUntilItIsBack() async throws {
@@ -1133,10 +1190,11 @@ final class ScooterWalkTests: XCTestCase {
     private func harness(
         vehicles: [Scooter],
         parking: [ScooterParking] = [],
+        stations: [ScooterBikeStation] = [],
         rider: GeoPoint?,
         status: CLAuthorizationStatus = .authorizedWhenInUse
     ) async throws -> Harness {
-        let api = WalkStubAPI(response: ScooterResponse(vehicles: vehicles, parking: parking))
+        let api = WalkStubAPI(response: ScooterResponse(vehicles: vehicles, parking: parking, stations: stations))
         let directions = FakeWalkingDirections(result: .success(detour))
         let manager = WalkLocationManager(status: status)
         let clock = WalkClock()

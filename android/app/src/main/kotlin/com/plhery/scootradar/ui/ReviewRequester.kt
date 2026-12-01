@@ -63,9 +63,10 @@ internal fun ReviewWhenTheMapRests(
     val moments by controller.reviewMoments.collectAsStateWithLifecycle()
     val scooter by controller.selectedScooterID.collectAsStateWithLifecycle()
     val bay by controller.selectedParkingID.collectAsStateWithLifecycle()
+    val station by controller.selectedStationID.collectAsStateWithLifecycle()
     // The moment this try waits for, as the keys saw it.
     val moment = moments
-    LaunchedEffect(moments, nothingOverTheMap, scooter, bay) {
+    LaunchedEffect(moments, nothingOverTheMap, scooter, bay, station) {
         if (!controller.reviewDue) return@LaunchedEffect
         if (!nothingOverTheMap) return@LaunchedEffect controller.dropReviewMoment(moment)
         requester.prepare()

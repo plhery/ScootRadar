@@ -132,6 +132,32 @@ class ScooterAPITest {
         assertTrue(legacy.parking.isEmpty())
     }
 
+    /** A bike station of the answer (docs/bikes-beta.md, "Stations"), and the docked bike that names it. */
+    @Test
+    fun bikeStationsAreDecodedWithTheBikesDockedAtThem() = runBlocking<Unit> {
+        val data = """{"vehicles":[{"provider":"lime","lat":48.8566,"lng":2.3522,"vehicle_id":"b1","vehicle_type":"ebike","station_id":"lime_paris:st1"}],"clusters":[],"providers":{},"stations":[{"id":"lime_paris:st1","provider":"lime","name":"","lat":48.8566,"lng":2.3522,"virtual":true,"renting":true,"bikes":3,"ebikes":3,"rental_uris":{"web":"https://lime.app/st1"},"distance_m":120.5},{"id":"beryl_london:9","provider":"beryl","name":" Old Street ","lat":51.5257,"lng":-0.0877,"virtual":false,"renting":false,"bikes":0,"ebikes":0,"docks":0}],"meta":{"partial":false,"stale":false,"failedSources":[],"sources":{},"generatedAt":"2026-12-01T12:00:00Z","truncated":false,"totalVehicles":1,"mode":"vehicles","zoom":18}}"""
+        val response = makeAPI(responseStatus = 200, data = data).scooters(bounds = bounds, zoom = 18)
+        assertEquals("lime_paris:st1", response.vehicles.single().stationID)
+        assertEquals(2, response.stations.size)
+        val spot = response.stations[0]
+        assertTrue(spot.isVirtual)
+        assertTrue(spot.isRenting)
+        assertEquals(3, spot.bikes)
+        assertEquals(3, spot.ebikes)
+        assertNull(spot.docks)
+        assertEquals("https://lime.app/st1", spot.rentalURIs?.web)
+        assertEquals(120.5, spot.distanceMeters ?: 0.0, 0.0)
+        val dock = response.stations[1]
+        assertEquals("Old Street", dock.place)
+        assertFalse(dock.isRenting)
+        assertEquals(0, dock.docks)
+        assertEquals(51.5257, dock.coordinate.latitude, 0.0)
+        // An answer of before, or without bikes, has none.
+        val legacy = makeAPI(responseStatus = 200, data = emptyResponseData).scooters(bounds = bounds, zoom = 16)
+        assertTrue(legacy.stations.isEmpty())
+        assertNull(legacy.vehicles.firstOrNull()?.stationID)
+    }
+
     @Test
     fun successfulResponseIsDecoded() = runBlocking<Unit> {
         val api = makeAPI(responseStatus = 200, data = emptyResponseData)

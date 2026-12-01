@@ -135,8 +135,16 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         }
         return shown
     }
+    private(set) var stations: [ScooterBikeStation] = []
+    /// The bike stations drawn as signs (docs/bikes-beta.md, "Stations"): close up, where a light has its app's
+    /// initials (isCloseUp), never with Scooters chosen, of the apps shown and in view; and the station walked to
+    /// wherever the map is. A bike docked at one of them is counted on its sign rather than drawn itself.
+    private(set) var mapStations: [ScooterBikeStation] = []
     var viewport = GeoBounds(region: ScooterMapStart.switzerland.region) {
-        didSet { rebuildVisibleCounts() }
+        didSet {
+            rebuildVisibleCounts()
+            rebuildMapStations()
+        }
     }
     private(set) var viewportZoom = ScooterMapStart.switzerland.zoom
     /// The zoom as MapKit has it, between whole levels: it decides which city totals are drawn as one.
@@ -181,6 +189,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
                 defaults.removeObject(forKey: Self.onlyProviderKey)
             }
             defaults.removeObject(forKey: Self.legacyEnabledProvidersKey)
+            rebuildMapStations()
             rebuildMapScooters()
             rebuildMapClusters()
             rebuildMapLastSeen()
@@ -191,8 +200,13 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     }
     var selectedScooterID: String? {
         didSet {
-            if selectedScooterID != nil { selectedParkingID = nil }
+            if selectedScooterID != nil {
+                selectedParkingID = nil
+                selectedStationID = nil
+            }
             guard selectedScooterID != oldValue else { return }
+            // A bike docked at a station drawn as a sign is drawn itself only while its card is open.
+            if !mapStations.isEmpty { rebuildMapScooters() }
             if isFollowingScooter, let selectedScooterID {
                 neighbours?.follow(to: selectedScooterID)
             } else {
@@ -215,6 +229,12 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     private(set) var selectedParkingID: String? {
         didSet {
             if selectedParkingID != oldValue { endWalkIfTargetLeftSelection() }
+        }
+    }
+    /// A bike station, selected alone as a bay is: selecting it clears the scooter and the bay, and they it.
+    private(set) var selectedStationID: String? {
+        didSet {
+            if selectedStationID != oldValue { endWalkIfTargetLeftSelection() }
         }
     }
     /// The panel of a large window folded down to its search bar and one line
@@ -269,6 +289,8 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
             defaults.set(vehicleChoice.rawValue, forKey: Self.vehicleChoiceKey)
             filtersDidChange()
             rebuildMapClusters()
+            rebuildMapStations()
+            clearSelectionIfHidden()
             scheduleFetch(for: viewport.expanded(by: 0.25), zoom: viewportZoom, debounce: true)
         }
     }
@@ -757,6 +779,17 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         return mapParking.first { $0.id == selectedParkingID }
     }
 
+    /// The selected bike station, while its sign is drawn on the map.
+    var selectedStation: ScooterBikeStation? {
+        guard let selectedStationID else { return nil }
+        return mapStations.first { $0.id == selectedStationID }
+    }
+
+    /// Close up, where a light has its app's initials and bike stations have signs.
+    var isCloseUp: Bool {
+        ScooterMapLook.isCloseUp(zoomLevel: viewportZoomLevel, latitude: (viewport.south + viewport.north) / 2)
+    }
+
     /// The location card under the search bar, unless it was dismissed. The
     /// next locate attempt brings it back.
     var locationIssue: ScooterLocationIssue? {
@@ -970,6 +1003,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     var dock: ScooterDockContent {
         if let selectedScooter { return .scooter(selectedScooter) }
         if let selectedParking { return .parking(selectedParking) }
+        if let selectedStation { return .station(selectedStation) }
         if case let .outOfDate(failure, lastUpdate) = loadIssue {
             // The notice under the search bar says why the map is empty, and that it is coming back.
             if maintenance != nil { return .waiting }
@@ -1108,6 +1142,11 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
                 .filter { !$0.isEmpty }
                 .joined(separator: ", ")
             return "\(heading). \(parking.notice)"
+        case let .station(station):
+            let heading = [station.title, stationSubtitle(for: station)]
+                .filter { !$0.isEmpty }
+                .joined(separator: ", ")
+            return station.isClosed ? "\(heading). \(ScooterBikeStation.closedNotice)" : heading
         case let .outOfDate(failure, lastUpdate):
             let title = String(localized: "These positions are out of date")
             return "\(title). \(ScooterDockStatus.outOfDateBody(failure, lastUpdate: lastUpdate))"
@@ -1139,6 +1178,13 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
                 mark: .provider(parking.providerInfo),
                 title: parking.bayTitle,
                 details: [parking.name.isEmpty ? nil : parking.name, walk].compactMap { $0 }
+            )
+        case let .station(station):
+            let walk = approximateWalkingMinutes(to: station).map { walkPart(minutes: $0) }
+            return ScooterDockLine(
+                mark: .provider(station.providerInfo),
+                title: station.title,
+                details: [station.place, walk].compactMap { $0 }
             )
         case .outOfDate:
             return ScooterDockLine(
@@ -1267,6 +1313,35 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
             )
         }
         return String(format: String(localized: "≈%1$lld min walk · %2$@"), Int64(minutes), distance)
+    }
+
+    /// The walk to a bike station: what is left of the route on the map, or else the straight line from the place
+    /// walked from, as to a bay. Nil without an origin.
+    func approximateWalkingMinutes(to station: ScooterBikeStation) -> Int? {
+        if let metres = routeDistance(to: .station(station)) { return ScooterMapLook.walkingMinutes(metres: metres) }
+        guard let origin = activeOrigin?.point else { return nil }
+        let distance = station.distance(from: origin)
+        guard distance.isFinite else { return nil }
+        return ScooterMapLook.walkingMinutes(metres: distance)
+    }
+
+    /// The minutes on the name beside the selected station's sign: the walk as its card has it, or else from where
+    /// the answer was asked (`distance_m`), as on the web.
+    func signWalkingMinutes(to station: ScooterBikeStation) -> Int? {
+        approximateWalkingMinutes(to: station)
+            ?? station.distanceMeters.flatMap { $0.isFinite ? ScooterMapLook.walkingMinutes(metres: $0) : nil }
+    }
+
+    /// The second line of the station card: "Old Steine · ≈3 min walk", as the bay card's, the name alone without
+    /// an origin, the walk alone for a station unnamed.
+    func stationSubtitle(for station: ScooterBikeStation) -> String {
+        let walk = approximateWalkingMinutes(to: station).map { walkPart(minutes: $0) }
+        switch (station.place, walk) {
+        case let (place?, walk?): return String(format: String(localized: "%1$@ · %2$@"), place.isolated, walk)
+        case let (place?, nil): return place
+        case let (nil, walk?): return walk
+        case (nil, nil): return ""
+        }
     }
 
     /// The second line of the bay card: "Rue Faidherbe · ≈3 min walk", with
@@ -1543,6 +1618,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         if nextZoomLevel != viewportZoomLevel {
             viewportZoomLevel = nextZoomLevel
             if responseMetadata?.overview == true { rebuildMapClusters() }
+            rebuildMapStations()
         }
         clearSelectionIfHidden()
 
@@ -1723,6 +1799,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         if !keepsWalk {
             selectedScooterID = nil
             selectedParkingID = nil
+            selectedStationID = nil
         }
         placeChoices += 1
         searchedDestination = destination
@@ -1819,15 +1896,31 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     /// reports `parking_select` itself, so nothing is tracked here.
     func selectParking(_ id: String?) {
         guard id != selectedParkingID else { return }
-        if id != nil { selectedScooterID = nil }
+        if id != nil {
+            selectedScooterID = nil
+            selectedStationID = nil
+        }
         selectedParkingID = id
         if id != nil { isPanelCollapsed = false }
     }
 
-    /// A tap on the map background: closes the scooter or the bay card.
+    /// Selects a bike station by id, or closes its card with nil: the scooter and the bay selected go. The map
+    /// reports `station_select` itself, as it does `parking_select`.
+    func selectStation(_ id: String?) {
+        guard id != selectedStationID else { return }
+        if id != nil {
+            selectedScooterID = nil
+            selectedParkingID = nil
+        }
+        selectedStationID = id
+        if id != nil { isPanelCollapsed = false }
+    }
+
+    /// A tap on the map background: closes the scooter, the bay or the station card.
     func clearSelection() {
         selectScooter(nil)
         selectedParkingID = nil
+        selectedStationID = nil
     }
 
     func dismissLocationIssue() {
@@ -1865,6 +1958,15 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
             enabledProviders: enabledProviders,
             kinds: vehicleChoice
         )
+        // A bike docked at a station whose sign is drawn is counted on the sign, not drawn itself, but for the one
+        // whose card is open.
+        if !mapStations.isEmpty {
+            let drawn = Set(mapStations.map(\.id))
+            next.removeAll { bike in
+                guard let stationID = bike.stationID, drawn.contains(stationID) else { return false }
+                return bike.id != selectedScooterID
+            }
+        }
         // The scooter walked to stays on the map whatever the map shows around it.
         if let held = walk?.heldScooter, !next.contains(where: { $0.id == held.id }) {
             next.append(held)
@@ -1872,6 +1974,27 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         guard next != mapScooters else { return }
         mapScooters = next
         mapScootersRevision &+= 1
+    }
+
+    /// The signs of the bike stations (mapStations). A change in which are drawn changes which bikes are.
+    private func rebuildMapStations() {
+        var next: [ScooterBikeStation] = []
+        if vehicleChoice.includesBikes, isCloseUp {
+            let allProvidersEnabled = enabledProviders == Set(ScooterProvider.allCases)
+            next = stations.filter { station in
+                (allProvidersEnabled || station.providerInfo.map(enabledProviders.contains) == true)
+                    && viewport.contains(latitude: station.latitude, longitude: station.longitude)
+            }
+        }
+        // The station walked to stays on the map whatever the map shows around it, with its bikes as the latest
+        // answer counts them.
+        if let held = walk?.heldStation, !next.contains(where: { $0.id == held.id }) {
+            next.append(stations.first { $0.id == held.id } ?? held)
+        }
+        guard next != mapStations else { return }
+        let redraws = Set(next.map(\.id)) != Set(mapStations.map(\.id))
+        mapStations = next
+        if redraws { rebuildMapScooters() }
     }
 
     private func rebuildMapClusters() {
@@ -1965,6 +2088,11 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         if let selectedParkingID, !mapParking.contains(where: { $0.id == selectedParkingID }) {
             self.selectedParkingID = nil
         }
+        // A station's card closes as a bay's does: out of view, further out than its sign, its app switched off or
+        // Scooters chosen; the station walked to stays (mapStations).
+        if let selectedStationID, !mapStations.contains(where: { $0.id == selectedStationID }) {
+            self.selectedStationID = nil
+        }
 
         // The scooter walked to stays selected wherever the map goes.
         guard let selectedScooter, walk?.heldScooter?.id != selectedScooter.id else { return }
@@ -2038,6 +2166,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
                 lastSeenVehicles = response.lastSeenVehicles
                 lastSeenClusters = response.lastSeenClusters
                 parking = response.parking
+                stations = response.stations
                 batteryRanges = response.batteryRanges
                 responseMetadata = response.meta
                 isApplyingResponse = false
@@ -2049,6 +2178,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
                 followWalkTarget(in: response.meta, loadedFor: bounds, previousIDs: previousIDs)
                 if let cardScooter { followCardScooter(cardScooter, previousIDs: previousIDs) }
                 noteNeighbours()
+                rebuildMapStations()
                 rebuildMapScooters()
                 rebuildMapClusters()
                 rebuildMapLastSeen()
@@ -2120,8 +2250,12 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         staleReports = nil
         // The figures were those of the scooters cleared.
         batteryRanges = [:]
+        // A station's counts are those of the bikes cleared.
+        stations = []
+        rebuildMapStations()
         selectedScooterID = nil
         selectedParkingID = nil
+        selectedStationID = nil
         queryBounds = nil
         loadIssue = .outOfDate(failure, lastUpdate: lastUpdated)
     }
@@ -2849,6 +2983,7 @@ extension ScooterMapModel {
         let isSelected = switch walk.target {
         case let .scooter(scooter): selectedScooterID == scooter.id
         case let .parking(parking): selectedParkingID == parking.id
+        case let .station(station): selectedStationID == station.id
         }
         if !isSelected { endWalk() }
     }
@@ -2865,6 +3000,13 @@ extension ScooterMapModel {
 
     private func walkDidChange(from old: ScooterWalk?) {
         if old?.heldScooter != walk?.heldScooter { rebuildMapScooters() }
+        if old?.heldStation?.id != walk?.heldStation?.id {
+            rebuildMapStations()
+            // The walk over, a station out of the signs drawn closes its card, as one that leaves them does.
+            if let selectedStationID, !mapStations.contains(where: { $0.id == selectedStationID }) {
+                self.selectedStationID = nil
+            }
+        }
         let filter = walk?.isUnderway == true && walk?.origin == .rider
             ? Self.walkingDistanceFilter
             : Self.distanceFilter

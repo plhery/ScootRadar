@@ -2,6 +2,7 @@ package com.plhery.scootradar.core.model
 
 import com.plhery.scootradar.core.api.ScooterMaintenance
 import com.plhery.scootradar.core.generated.ScooterAPIResponsePayload
+import com.plhery.scootradar.core.generated.ScooterBikeStationPayload
 import com.plhery.scootradar.core.generated.ScooterClusterPayload
 import com.plhery.scootradar.core.generated.ScooterProvider
 import com.plhery.scootradar.core.generated.ScooterResponseMetadataPayload
@@ -54,6 +55,11 @@ data class ScooterResponse(
     val providers: Map<String, Int> = emptyMap(),
     val meta: ScooterResponseMetadata? = null,
     val parking: List<ScooterParking> = emptyList(),
+    /**
+     * The bike stations in view, in vehicle mode when bikes are asked for (docs/bikes-beta.md, "Stations"). Their docked
+     * bikes are among [vehicles] too, each with its station's id.
+     */
+    val stations: List<ScooterBikeStation> = emptyList(),
     /**
      * How far a full battery takes, pessimistically, each app's scooters in view that report a battery and no range,
      * in metres, by provider id: the range filter judges such a scooter by its battery times its app's figure
@@ -174,6 +180,23 @@ val ScooterVehiclePayload.model: Scooter
             }
         },
         vehicleType = vehicleType,
+        stationID = stationID,
+    )
+
+val ScooterBikeStationPayload.model: ScooterBikeStation
+    get() = ScooterBikeStation(
+        id = id,
+        provider = provider,
+        name = name,
+        latitude = latitude,
+        longitude = longitude,
+        isVirtual = isVirtual,
+        isRenting = isRenting,
+        bikes = bikes.saturated.coerceAtLeast(0),
+        ebikes = ebikes.saturated.coerceAtLeast(0),
+        docks = docks?.saturated?.coerceAtLeast(0),
+        rentalURIs = rentalURIs?.let { ScooterRentalURIs(ios = it.ios, android = it.android, web = it.web) },
+        distanceMeters = distanceMeters,
     )
 
 val ScooterClusterPayload.model: ScooterCluster
@@ -216,6 +239,7 @@ val ScooterAPIResponsePayload.model: ScooterResponse
         parking = parking.orEmpty().map {
             ScooterParking(id = it.id, provider = it.provider, name = it.name, latitude = it.lat, longitude = it.lng, mandatory = it.mandatory)
         },
+        stations = stations.orEmpty().map { it.model },
         // Only lengths: an app named with 0 or less is left to the 10 km every other app gets (the iPhone, 6fe33d6d).
         batteryRanges = batteryRanges.orEmpty().saturated.filterValues { it > 0 },
     )

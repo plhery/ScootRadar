@@ -6,6 +6,7 @@ import com.plhery.scootradar.core.generated.ScooterProvider
 import com.plhery.scootradar.core.model.GeoPoint
 import com.plhery.scootradar.core.model.RentalCurfew
 import com.plhery.scootradar.core.model.Scooter
+import com.plhery.scootradar.core.model.ScooterBikeStation
 import com.plhery.scootradar.core.model.ScooterCardContent
 import com.plhery.scootradar.core.model.ScooterCityCatalog
 import com.plhery.scootradar.core.model.ScooterCityDistance
@@ -67,6 +68,13 @@ val ScooterMapController.selectedParking: ScooterParking?
         return mapParking.firstOrNull { it.id == id }
     }
 
+/** The selected bike station, while its sign is drawn on the map, as the latest data has it. */
+val ScooterMapController.selectedStation: ScooterBikeStation?
+    get() {
+        val id = selectedStationID.value ?: return null
+        return mapStations.firstOrNull { it.id == id }
+    }
+
 val ScooterMapController.searchBarState: ScooterSearchBarState
     get() {
         searchedDestination.value?.let { return ScooterSearchBarState.Place(it, kinds = vehicleKinds.value) }
@@ -120,7 +128,7 @@ val ScooterMapController.mapOrigin: GeoPoint?
  */
 val ScooterMapController.dockLead: ScooterDockLead?
     get() = ScooterDockLead.nearest(
-        of = mapScooters.value,
+        of = leadScooters,
         from = activeOrigin?.point,
         viewport = viewport.value,
         grouped = responseMetadata.value?.mode == "clusters" || ScooterClusteringPolicy.shouldCluster(viewportZoom.value),
@@ -334,6 +342,7 @@ val ScooterMapController.dock: ScooterDockContent
     get() {
         selectedScooter?.let { return ScooterDockContent.Scooter(it) }
         selectedParking?.let { return ScooterDockContent.Parking(it) }
+        selectedStation?.let { return ScooterDockContent.Station(it) }
         val loadIssue = loadIssue.value
         if (loadIssue is ScooterLoadIssue.OutOfDate) {
             // The notice under the search bar says why the map is empty, and that it is coming back.
@@ -495,6 +504,18 @@ val ScooterMapController.dockAnnouncement: String?
                 .joinToString(", ")
             "$heading. ${parking.notice}"
         }
+        is ScooterDockContent.Station -> {
+            val station = dock.station
+            val heading = listOf(station.title, stationSubtitle(station))
+                .filter { it.isNotEmpty() }
+                .joinToString(", ")
+            if (station.isRenting) {
+                val figures = station.figures.joinToString(", ") { "${it.value} ${it.label}" }
+                "$heading. $figures"
+            } else {
+                "$heading. ${localized("Bike station closed notice")}"
+            }
+        }
         is ScooterDockContent.OutOfDate -> {
             val title = localized("These positions are out of date")
             "$title. ${ScooterDockStatus.outOfDateBody(dock.failure, lastUpdate = dock.lastUpdate)}"
@@ -529,6 +550,15 @@ fun ScooterMapController.dockLine(at: Instant): ScooterDockLine = when (val dock
             mark = ScooterDockLine.Mark.Provider(parking.providerInfo),
             title = parking.bayTitle,
             details = listOfNotNull(parking.name.ifEmpty { null }, walk),
+        )
+    }
+    is ScooterDockContent.Station -> {
+        val station = dock.station
+        val walk = approximateWalkingMinutes(station)?.let { walkPart(minutes = it) }
+        ScooterDockLine(
+            mark = ScooterDockLine.Mark.Provider(station.providerInfo),
+            title = station.title,
+            details = listOfNotNull(station.place.ifEmpty { null }, walk),
         )
     }
     is ScooterDockContent.OutOfDate -> ScooterDockLine(
@@ -660,6 +690,18 @@ fun ScooterMapController.approximateWalkingMinutes(parking: ScooterParking): Int
 }
 
 /**
+ * The walk to a bike station: along the route on the map, else in a straight line from where walking times start,
+ * else from where the server measured it; null without any.
+ */
+fun ScooterMapController.approximateWalkingMinutes(station: ScooterBikeStation): Int? {
+    routeDistance(ScooterWalkTarget.Station(station))?.let { return ScooterMapLook.walkingMinutes(metres = it) }
+    val origin = activeOrigin?.point
+    val distance = if (origin != null) ScooterMapController.distance(origin, station.coordinate) else station.distanceMeters
+    if (distance == null || !distance.isFinite()) return null
+    return ScooterMapLook.walkingMinutes(metres = distance)
+}
+
+/**
  * The second line of the scooter card: "≈4 min walk · 320 m", or "≈4 min walk from Zürich HB · 320 m" when
  * the origin is a searched place. Null without an origin.
  */
@@ -687,6 +729,18 @@ fun ScooterMapController.parkingSubtitle(parking: ScooterParking): String {
     val walk = walkPart(minutes = minutes)
     if (parking.name.isEmpty()) return walk
     return stringFormat(localized("%1\$@ · %2\$@"), parking.name.isolated, walk)
+}
+
+/**
+ * The second line of a bike station's card, as a bay's: "Old Street · ≈3 min walk", the walk alone for a virtual
+ * station, which is unnamed, and the name alone without an origin.
+ */
+fun ScooterMapController.stationSubtitle(station: ScooterBikeStation): String {
+    val place = station.place
+    val minutes = approximateWalkingMinutes(station) ?: return place
+    val walk = walkPart(minutes = minutes)
+    if (place.isEmpty()) return walk
+    return stringFormat(localized("%1\$@ · %2\$@"), place.isolated, walk)
 }
 
 /** "≈3 min walk", or "≈3 min walk from Zürich HB" when the origin is a searched place. */
