@@ -72,5 +72,5 @@ private val ScooterMapController.reviewTrouble: Boolean
         val down = providerHealth.downProviders.toSet()
         if (down.isNotEmpty() && down.containsAll(availableProviders)) return true
         val userLocation = userLocation.value ?: return false
-        return !catalog.contains(userLocation)
+        return !catalog.contains(userLocation, bikes = vehicleKinds.value.includesBikes)
     }

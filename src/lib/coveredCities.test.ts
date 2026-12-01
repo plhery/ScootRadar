@@ -2,14 +2,14 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { COUNTRY_CODES } from '@/generated/countries';
 import { SWISS_PROVIDER_KEYS } from '@/generated/providers';
 import { describe, expect, it } from 'vitest';
-import { CATALOG_CITIES, isPointCovered, providersForViewport } from '@/lib/catalogCoverage';
+import { BIKE_CATALOG_CITIES, CATALOG_CITIES, isPointCovered, providersForViewport } from '@/lib/catalogCoverage';
 import {
   COVERED_CITIES, COVERED_CITY_TOTAL, COVERED_COUNTRY_TOTAL, COVERED_PROVIDER_TOTAL, nearestCoveredCities,
 } from '@/lib/coveredCities';
 import { SWISS_SCOOTER_AREAS } from '@/lib/feedCoverage';
 import { boundsContainPoint } from '@/lib/geo';
 import {
-  REGIONAL_SCOOTER_CITIES, REGIONAL_SCOOTER_SYSTEMS, regionalCityId, regionalSource, serviceAreas,
+  REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_CITIES, REGIONAL_SCOOTER_SYSTEMS, regionalCityId, regionalSource, serviceAreas,
 } from '@/lib/regionalScooterSystems';
 
 const PARADEPLATZ: [number, number] = [47.369, 8.539];
@@ -178,30 +178,65 @@ describe('the count of covered cities and countries', () => {
 });
 
 describe('iOS city catalogue', () => {
-  // scripts/generate-provider-catalog.mjs repeats the merge in plain JavaScript;
-  // the iOS app must offer exactly the cities the web app does.
-  it('is generated with the same cities, in the same order', () => {
+  /** The towns the Swift catalog appends to `list`, cities or bikeCities, as the web's lists have them. */
+  function swiftCities(list: 'cities' | 'bikeCities') {
     const swift = readFileSync('ios/ScootRadar/Models/ProviderCatalog.generated.swift', 'utf8');
     const text = '("(?:[^"\\\\]|\\\\.)*")';
     const number = '(-?[\\d.]+)';
     const pattern = new RegExp(
-      `ScooterCity\\(id: ${text}, name: ${text}, countryCode: ${text}, ` +
+      `^        ${list}\\.append\\(ScooterCity\\(id: ${text}, name: ${text}, countryCode: ${text}, ` +
       `center: GeoPoint\\(latitude: ${number}, longitude: ${number}\\), ` +
       `bounds: GeoBounds\\(south: ${number}, west: ${number}, north: ${number}, east: ${number}\\)` +
       // A town with a winter pause, Ottawa's, lists it after its bounds, then a town of the
       // catalogs its feeds.
-      `(?:, pauses: \\[[^\\]]*\\])?(?:, feeds: \\[[^\\]]*\\])?\\)`,
-      'g'
+      `(?:, pauses: \\[[^\\]]*\\])?(?:, feeds: \\[[^\\]]*\\])?\\)\\)$`,
+      'gm'
     );
-    const cities = [...swift.matchAll(pattern)].map(([, id, name, country, lat, lng, south, west, north, east]) => ({
+    return [...swift.matchAll(pattern)].map(([, id, name, country, lat, lng, south, west, north, east]) => ({
       id: JSON.parse(id),
       city: JSON.parse(name),
       country: JSON.parse(country),
       center: [Number(lat), Number(lng)],
       bounds: { south: Number(south), west: Number(west), north: Number(north), east: Number(east) },
     }));
+  }
 
-    expect(cities).toEqual(CATALOG_CITIES);
+  // scripts/generate-provider-catalog.mjs repeats the merge in plain JavaScript;
+  // the iOS app must offer exactly the cities the web app does.
+  it('is generated with the same cities, in the same order', () => {
+    expect(swiftCities('cities')).toEqual(CATALOG_CITIES);
+  });
+
+  // From release 1.5.5 the apps' search finds the towns of bikes alone, as Paris, and the nearest towns list them
+  // with bikes chosen (docs/bikes-catalog-plan.md).
+  it('is generated with the towns of bikes alone apart, as the website finds them', () => {
+    const bikeTowns = swiftCities('bikeCities');
+    expect(bikeTowns).toEqual(BIKE_CATALOG_CITIES);
+    expect(bikeTowns.map(town => town.id)).toContain('fr:Paris');
+    expect(bikeTowns.filter(town => CATALOG_CITIES.some(city => city.id === town.id))).toEqual([]);
+  });
+
+  // Where a rider asking for bikes is covered, and which providers run there: the areas of the feeds of bikes alone,
+  // Lime's views joined along a row as the scooters' are (coverageAreas in scripts/country-catalog.mjs).
+  it('is generated with the areas of bikes alone apart, each provider where its feeds are', () => {
+    const swift = readFileSync('ios/ScootRadar/Models/ProviderCatalog.generated.swift', 'utf8');
+    const number = '(-?[\\d.]+)';
+    const areas = [...swift.matchAll(new RegExp(`^        areas\\.append\\(\\(\\.([a-z0-9_]+), GeoBounds\\(south: ${number}, ` +
+      `west: ${number}, north: ${number}, east: ${number}\\)\\)\\)$`, 'gm'))]
+      .map(([, provider, south, west, north, east]) => ({ provider, south: Number(south), west: Number(west), north: Number(north), east: Number(east) }));
+    expect(areas.length).toBeGreaterThan(0);
+    expect(new Set(areas.map(area => area.provider))).toEqual(new Set(REGIONAL_BIKE_SYSTEMS.map(system => system.provider)));
+    for (const system of REGIONAL_BIKE_SYSTEMS) {
+      for (const { bounds } of serviceAreas(system)) {
+        const [lat, lng] = [(bounds.south + bounds.north) / 2, (bounds.west + bounds.east) / 2];
+        expect(areas.some(area => area.provider === system.provider && boundsContainPoint(area, lat, lng)), system.id).toBe(true);
+      }
+    }
+    // Each area is one of theirs, or Lime's views of a row joined: none is in a scooter area's place alone.
+    const bikeBounds = REGIONAL_BIKE_SYSTEMS.flatMap(system => serviceAreas(system).map(area => area.bounds));
+    for (const area of areas) {
+      expect(bikeBounds.some(bounds => boundsContainPoint(area, (bounds.south + bounds.north) / 2, (bounds.west + bounds.east) / 2))).toBe(true);
+    }
   });
 
   // The app tells a town whose operators have all closed its season as closedForSeason does

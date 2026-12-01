@@ -157,7 +157,7 @@ interface Search {
   address: string | null;
   /** The requests sent to Geoapify for it, which the cache counts (countGeoapifyRequests). */
   geoapifyRequests: number;
-  /** Asked by the website, which shows the towns of bikes alone: a place in one has data (GeocodeInput). */
+  /** Asked by the website, and by the apps with bikes chosen: a place in a town of bikes alone has data (GeocodeInput). */
   bikes: boolean;
 }
 
@@ -174,9 +174,9 @@ interface GeocodeInput {
   /** The country of the device's time zone, sent without a centre: its places come first. */
   country: string | null;
   /**
-   * Sent by the website alone, which has bikes in beta: the towns of bikes alone, as Paris, are found as the
-   * cities with scooter data are, and a place in one is covered. The apps' builds know none of them, and are
-   * answered as before (docs/bikes-catalog-plan.md).
+   * Sent by the website, which has bikes in beta, and by the apps from release 1.5.5 with bikes chosen: the towns of
+   * bikes alone, as Paris, are found as the cities with scooter data are, and a place in one is covered. Earlier
+   * builds know none of them, and are answered as before (docs/bikes-catalog-plan.md).
    */
   bikes?: boolean;
 }

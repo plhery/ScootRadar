@@ -114,6 +114,13 @@ class CatalogParityTest {
             swift.filter { it.startsWith("        systems.append(") },
             data.regionalSystems.map { (provider, area) -> "        systems.append((.${provider.rawValue}, ${bounds(area)}))" },
         )
+        // The areas of bikes alone, which count with bikes chosen: the iPhone's bikeAreas.
+        val bikeAreas = swift.filter { it.startsWith("        areas.append(") }
+        assertTrue(bikeAreas.isNotEmpty())
+        assertEquals(
+            bikeAreas,
+            data.bikeAreas.map { (provider, area) -> "        areas.append((.${provider.rawValue}, ${bounds(area)}))" },
+        )
     }
 
     @Test
@@ -128,6 +135,14 @@ class CatalogParityTest {
                 "longitude: ${number(city.center.longitude)}), bounds: ${bounds(city.bounds)}$pauses$feeds))"
         }
         assertEquals(swift.filter { it.startsWith("        cities.append(") }, cities)
+        // The towns of bikes alone, as Paris, apart: the iPhone's bikeCities.
+        val bikeCities = data.bikeCities.map { city ->
+            "        bikeCities.append(ScooterCity(id: ${string(city.id)}, name: ${string(city.name)}, " +
+                "countryCode: ${string(city.countryCode)}, center: GeoPoint(latitude: ${number(city.center.latitude)}, " +
+                "longitude: ${number(city.center.longitude)}), bounds: ${bounds(city.bounds)}))"
+        }
+        assertTrue(bikeCities.any { it.contains("id: \"fr:Paris\"") })
+        assertEquals(swift.filter { it.startsWith("        bikeCities.append(") }, bikeCities)
         assertTrue("    static let cityCount = ${ScooterCityCatalog.cityCount}" in swift)
         assertTrue("    static let countryCount = ${ScooterCityCatalog.countryCount}" in swift)
     }

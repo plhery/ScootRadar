@@ -114,6 +114,8 @@ fun ScooterSearchIsland(
     nearbyCities: List<ScooterCity> = emptyList(),
     /** The map centre, rounded, when the map shows a city or less: places near it are found first. */
     near: GeoPoint? = null,
+    /** Bikes chosen: the towns of bikes alone, as Paris, are found and covered. */
+    bikes: Boolean = false,
     /** Where the open panel has to end when no keyboard is up, in the window's coordinates. */
     bottomLimit: Dp = Dp.Infinity,
     onChooseCity: (ScooterCity) -> Unit = {},
@@ -196,7 +198,10 @@ fun ScooterSearchIsland(
                         held?.search(make) ?: make(scope)
                     }
                     DisposableEffect(model) { onDispose { if (held == null) model.cancel() } }
-                    SideEffect { model.near = near }
+                    SideEffect {
+                        model.near = near
+                        model.bikes = bikes
+                    }
                     ScooterSearchPanel(
                         model = model,
                         recentPlace = recentPlace,

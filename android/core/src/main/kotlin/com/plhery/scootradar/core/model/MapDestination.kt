@@ -9,9 +9,21 @@ data class MapDestination(
     val subtitle: String,
     val point: GeoPoint,
     val kind: Kind,
-    /** False when no operator serves the place: nothing may promise scooters there. */
+    /**
+     * False when no operator serves the place: nothing may promise scooters there. True in a town of bikes alone too,
+     * as Paris, which has data only for bikes: [isCovered] for the vehicles chosen tells.
+     */
     val isCovered: Boolean,
 ) {
+    /**
+     * Whether the map has data at the place for the vehicles chosen: a place where only bikes are shared, in a town of
+     * bikes alone as Paris, has none with scooters alone.
+     */
+    fun isCovered(kinds: ScooterVehicleKinds): Boolean {
+        if (!isCovered || kinds.includesBikes) return isCovered
+        return ScooterCityCatalog.contains(point) || !ScooterCityCatalog.contains(point, bikes = true)
+    }
+
     enum class Kind {
         Address,
 
@@ -33,8 +45,8 @@ data class MapDestination(
             subtitle = subtitle,
             point = point,
             kind = kind,
-            // Without the search's own answer the bundled service areas decide.
-            isCovered = isCovered ?: ScooterCityCatalog.contains(point),
+            // Without the search's own answer the bundled service areas decide, those of bikes alone too.
+            isCovered = isCovered ?: ScooterCityCatalog.contains(point, bikes = true),
         )
     }
 }
@@ -97,7 +109,7 @@ sealed interface ScooterSearchBarState {
     val subtitle: String?
         get() = when (this) {
             // "Scooters near this place" would be untrue where there is no scooter data.
-            is Place -> if (destination.isCovered) {
+            is Place -> if (destination.isCovered(kinds)) {
                 when (kinds) {
                     ScooterVehicleKinds.Scooters -> localized("Scooters near this place")
                     ScooterVehicleKinds.Bikes -> localized("Bikes near this place")
@@ -111,7 +123,7 @@ sealed interface ScooterSearchBarState {
 
     val accessibilityLabel: String
         get() = when (this) {
-            is Place -> if (destination.isCovered) {
+            is Place -> if (destination.isCovered(kinds)) {
                 val format = when (kinds) {
                     ScooterVehicleKinds.Scooters -> localized("Showing scooters near %@")
                     ScooterVehicleKinds.Bikes -> localized("Showing bikes near %@")

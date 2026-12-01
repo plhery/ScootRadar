@@ -14,7 +14,11 @@ import kotlinx.serialization.json.jsonPrimitive
 internal class CatalogData(
     val swissAreas: List<GeoBounds>,
     val regionalSystems: List<Pair<ScooterProvider, GeoBounds>>,
+    /** The areas of the feeds of bikes alone (bikesOnly), which count with bikes chosen. */
+    val bikeAreas: List<Pair<ScooterProvider, GeoBounds>>,
     val cities: List<ScooterCity>,
+    /** The towns of bikes alone, as Paris, which no scooter provider serves. */
+    val bikeCities: List<ScooterCity>,
     val countryCount: Int,
     val curfews: List<RentalCurfew>,
     val ruleZones: List<CityRuleZone>,
@@ -38,10 +42,16 @@ internal class CatalogData(
             val file = stream.use { Json.decodeFromStream(File.serializer(), it) }
             return CatalogData(
                 swissAreas = file.swissAreas.map(::bounds),
-                regionalSystems = file.regionalSystems.map { system ->
-                    val key = system[0].jsonPrimitive.content
-                    val provider = checkNotNull(ScooterProvider.fromRawValue(key)) { "Unknown provider $key" }
-                    provider to bounds(DoubleArray(4) { system[it + 1].jsonPrimitive.double })
+                regionalSystems = file.regionalSystems.map(::providerArea),
+                bikeAreas = file.bikeAreas.map(::providerArea),
+                bikeCities = file.bikeCities.map { city ->
+                    ScooterCity(
+                        id = city.id,
+                        name = city.name,
+                        countryCode = city.countryCode,
+                        center = GeoPoint(city.center[0], city.center[1]),
+                        bounds = bounds(city.bounds),
+                    )
                 },
                 cities = file.cities.map { city ->
                     ScooterCity(
@@ -109,6 +119,13 @@ internal class CatalogData(
             )
         }
 
+        /** A provider's key, then its area's south, west, north and east. */
+        private fun providerArea(system: JsonArray): Pair<ScooterProvider, GeoBounds> {
+            val key = system[0].jsonPrimitive.content
+            val provider = checkNotNull(ScooterProvider.fromRawValue(key)) { "Unknown provider $key" }
+            return provider to bounds(DoubleArray(4) { system[it + 1].jsonPrimitive.double })
+        }
+
         private fun bounds(values: DoubleArray): GeoBounds {
             check(values.size == 4) { "A box needs south, west, north and east" }
             return GeoBounds(values[0], values[1], values[2], values[3])
@@ -125,7 +142,9 @@ internal class CatalogData(
     private class File(
         val swissAreas: List<DoubleArray>,
         val regionalSystems: List<JsonArray>,
+        val bikeAreas: List<JsonArray>,
         val cities: List<CityEntry>,
+        val bikeCities: List<CityEntry>,
         val curfews: List<CurfewEntry>,
         val ruleZones: List<RuleZoneEntry>,
         val zoneDownloads: List<ZoneDownloadEntry>,

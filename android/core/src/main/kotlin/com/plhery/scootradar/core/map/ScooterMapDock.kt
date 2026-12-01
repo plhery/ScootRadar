@@ -144,9 +144,14 @@ val ScooterMapController.visibleCount: Int get() = visibleScooterCount.value
 
 val ScooterMapController.allProvidersSelected: Boolean get() = enabledProviders.value.containsAll(availableProviders)
 
+/**
+ * The providers operating in the viewport, or with vehicles in view: with bikes chosen, those of bikes alone too, as
+ * Dott and Voi in Paris (providersForViewport on the web).
+ */
 val ScooterMapController.availableProviders: List<ScooterProvider>
     get() {
-        val providers = catalog.providers(viewport.value).toSet() + visibleProviderCounts.value.keys
+        val providers = catalog.providers(viewport.value, bikes = vehicleKinds.value.includesBikes).toSet() +
+            visibleProviderCounts.value.keys
         return ScooterProvider.entries.filter { it in providers }
     }
 
@@ -170,7 +175,7 @@ val ScooterMapController.providerHealth: ScooterProviderHealth
         }
         return ScooterProviderHealth(
             failedSources = responseMetadata.failedSources,
-            operating = catalog.providers(viewport.value),
+            operating = catalog.providers(viewport.value, bikes = vehicleKinds.value.includesBikes),
             inView = unfilteredVisibleProviders,
         )
     }

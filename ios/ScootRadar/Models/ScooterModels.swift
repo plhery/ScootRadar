@@ -1642,7 +1642,8 @@ struct MapDestination: Equatable, Identifiable, Sendable {
     let subtitle: String
     let point: GeoPoint
     let kind: Kind
-    /// False when no operator serves the place: nothing may promise scooters there.
+    /// False when no operator serves the place: nothing may promise scooters there. True in a town of bikes
+    /// alone too, as Paris, which has data only for bikes: isCovered(for:) tells.
     let isCovered: Bool
 
     init(
@@ -1656,8 +1657,15 @@ struct MapDestination: Equatable, Identifiable, Sendable {
         self.subtitle = subtitle
         self.point = point
         self.kind = kind
-        // Without the search's own answer the bundled service areas decide.
-        self.isCovered = isCovered ?? ScooterCityCatalog.contains(point)
+        // Without the search's own answer the bundled service areas decide, those of bikes alone too.
+        self.isCovered = isCovered ?? ScooterCityCatalog.contains(point, bikes: true)
+    }
+
+    /// Whether the map has data at the place for the vehicles chosen: a place where only bikes are shared, in a
+    /// town of bikes alone as Paris, has none with scooters alone.
+    func isCovered(for kinds: ScooterVehicleChoice) -> Bool {
+        guard isCovered, !kinds.includesBikes else { return isCovered }
+        return ScooterCityCatalog.contains(point) || !ScooterCityCatalog.contains(point, bikes: true)
     }
 
     var id: String { "\(title)|\(point.latitude)|\(point.longitude)" }
@@ -1770,13 +1778,14 @@ struct RecentPlaceStore: Sendable {
 }
 
 extension ScooterCityCatalog {
-    /// The city whose centre the point is. The address search answers a typed
+    /// The city whose centre the point is, a town of bikes alone too. The address search answers a typed
     /// city name with that centre; addresses, stations and places lie elsewhere.
     static func city(centredAt point: GeoPoint) -> ScooterCity? {
-        cities.first {
-            abs($0.center.latitude - point.latitude) < 0.000_001 &&
-                abs($0.center.longitude - point.longitude) < 0.000_001
+        let centred = { (city: ScooterCity) in
+            abs(city.center.latitude - point.latitude) < 0.000_001 &&
+                abs(city.center.longitude - point.longitude) < 0.000_001
         }
+        return cities.first(where: centred) ?? bikeCities.first(where: centred)
     }
 }
 
@@ -2490,7 +2499,7 @@ enum ScooterSearchBarState: Equatable, Sendable {
         switch self {
         case let .place(destination):
             // "Scooters near this place" would be untrue where there is no scooter data.
-            destination.isCovered
+            destination.isCovered(for: kinds)
                 ? kinds.words(
                     scooters: String(localized: "Scooters near this place"),
                     bikes: String(localized: "Bikes near this place"),
@@ -2504,7 +2513,7 @@ enum ScooterSearchBarState: Equatable, Sendable {
 
     func accessibilityLabel(kinds: ScooterVehicleChoice) -> String {
         switch self {
-        case let .place(destination) where destination.isCovered:
+        case let .place(destination) where destination.isCovered(for: kinds):
             String(
                 format: kinds.words(
                     scooters: String(localized: "Showing scooters near %@"),

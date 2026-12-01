@@ -251,6 +251,23 @@ class AddressSearchModelTest {
         assertEquals(listOf(null, GeoPoint(latitude = 47.37, longitude = 8.54)), api.nears)
     }
 
+    /** With bikes chosen the towns of bikes alone, as Paris, are found and covered; with scooters alone, as before. */
+    @Test
+    fun aSearchAsksForTheTownsOfBikesAloneOnlyWithBikesChosen() = runTest {
+        val api = StubAddressSearchClient(answers = listOf(Answer.Places(listOf(zurich)), Answer.Places(listOf(zurich))))
+        val model = SwissAddressSearchModel(scope = backgroundScope, analytics = null, api = api, debounce = Duration.ZERO)
+
+        model.query = "Paris"
+        var settled = waitUntil { model.status.value != Searching }
+        assertTrue(settled)
+        model.bikes = true
+        model.query = "Paris 1er"
+        settled = waitUntil { model.status.value != Searching }
+        assertTrue(settled)
+
+        assertEquals(listOf(false, true), api.bikes)
+    }
+
     @Test
     fun searchLanguageIsTheOneTheAppIsShownIn() = runTest {
         assertEquals(ScooterLanguage.De, ScooterLanguage.fromLocalizations(listOf("de")))
@@ -311,11 +328,16 @@ class AddressSearchModelTest {
         val queries = mutableListOf<String>()
         val languages = mutableListOf<String>()
         val nears = mutableListOf<GeoPoint?>()
+        val bikes = mutableListOf<Boolean>()
 
-        override suspend fun search(query: String, language: String, near: GeoPoint?): List<AddressSearchResult> {
+        override suspend fun search(query: String, language: String, near: GeoPoint?): List<AddressSearchResult> =
+            search(query, language, near, bikes = false)
+
+        override suspend fun search(query: String, language: String, near: GeoPoint?, bikes: Boolean): List<AddressSearchResult> {
             queries += query
             languages += language
             nears += near
+            this.bikes += bikes
             val answer = answers.removeFirstOrNull() ?: Answer.Places(emptyList())
             delay(delay)
             return when (answer) {

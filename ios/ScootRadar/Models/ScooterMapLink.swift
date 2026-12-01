@@ -71,10 +71,10 @@ struct ScooterMapLink: Equatable, Sendable {
 }
 
 extension ScooterCityCatalog {
-    /// The city whose centre a link names. The site writes the centre as
+    /// The city whose centre a link names, a town of bikes alone too. The site writes the centre as
     /// JavaScript prints the number, so a hair's difference is allowed.
     static func city(linkedAt point: GeoPoint) -> ScooterCity? {
-        cities
+        (cities + bikeCities)
             .filter {
                 abs($0.center.latitude - point.latitude) < 0.000_5 &&
                     abs($0.center.longitude - point.longitude) < 0.000_5

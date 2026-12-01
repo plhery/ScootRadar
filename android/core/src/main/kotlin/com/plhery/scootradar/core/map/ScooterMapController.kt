@@ -1360,7 +1360,7 @@ class ScooterMapController(
             return
         }
         keepsMapOnFirstFix = true
-        val city = ScooterCityCatalog.city(linkedAt = origin, among = catalog.cities)
+        val city = ScooterCityCatalog.city(linkedAt = origin, among = catalog.cities + catalog.bikeCities)
         if (city != null) {
             analytics?.track("link_open", result = "city")
             choosePlace(city.destination, remembers = false)

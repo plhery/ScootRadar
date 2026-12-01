@@ -278,16 +278,18 @@ const SCOOTER_CITY_IDS = new Set(REGIONAL_SCOOTER_CITIES.map(city => city.id));
  * The towns of bikes alone: those the areas of the bike systems (bikesOnly) name and no scooter system does, as
  * Paris, where Dott and Voi have e-bikes and no scooter (bikesOnlyProblem in scripts/country-catalog.mjs). They
  * answer and count a rider asking for bikes, and are found by the website's search whatever is chosen, but are in
- * none of the scooter lists: COVERED_CITIES, the start city, the landing pages, and the apps' compiled catalogs,
- * which a release would have to carry them in (docs/bikes-catalog-plan.md). A town that gets scooters is theirs.
+ * none of the scooter lists: COVERED_CITIES, the start city and the landing pages. The apps' generated catalogs carry
+ * them apart from release 1.5.5 (bikeCities), found by a search with bikes chosen (docs/bikes-catalog-plan.md). A town
+ * that gets scooters is theirs.
  */
 const BIKE_AREA_TOWNS = mergeCities(REGIONAL_BIKE_SYSTEMS.filter(system => system.country !== 'CH'));
 export const REGIONAL_BIKE_CITIES: RegionalScooterCity[] = BIKE_AREA_TOWNS.filter(city => !SCOOTER_CITY_IDS.has(city.id));
 /**
  * The bounds of a scooter town for its bikes, where its bike areas reach past its scooters' bounds, as Lime's e-bike
  * zones around London's scooter zone (bikesOnlyProblem in scripts/country-catalog.mjs): a bike there counts in the town
- * (cityOverviewSteps), and a request for bikes there is answered (BIKE_COVERAGE, from the areas themselves). On the
- * website only: the apps' boxes, and the scooters', stay the town's bounds (docs/bikes-catalog-plan.md).
+ * (cityOverviewSteps), and a request for bikes there is answered (BIKE_COVERAGE, from the areas themselves). The
+ * apps from release 1.5.5 have the areas themselves (their bikeAreas), and their towns' boxes stay the scooters'
+ * (docs/bikes-catalog-plan.md).
  */
 export const SCOOTER_TOWN_BIKE_BOUNDS: ReadonlyMap<string, MapBounds> = new Map(BIKE_AREA_TOWNS.flatMap(bikes => {
   const town = REGIONAL_SCOOTER_CITIES.find(city => city.id === bikes.id);

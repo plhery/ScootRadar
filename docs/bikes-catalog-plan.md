@@ -146,9 +146,10 @@ by itself. The generator would emit the bike towns with their kind beside the sc
 ### Without an app release
 
 The website needs none: everything above is in src/lib and ships on deploy. The live apps (iPhone 1.5.4, Android
-1.5.4) carry the scooter towns, boxes and provider lists compiled in: they don't list a bike town, call it not
-covered, and may not ask the API there at all. Bike towns in the apps need a release whose generated catalogs carry
-the kind; until then they are the website's.
+1.5.4) carry the scooter towns, boxes and provider lists compiled in: they don't list a bike town or its providers,
+and call an empty view of one not covered. They ask the API wherever the map is, so its bikes reach their map with
+Bikes chosen, but its switches and the search don't. Bike towns in the apps need a release whose generated catalogs
+carry them: 1.5.5, below.
 
 For release 1.5.5:
 
@@ -156,11 +157,23 @@ For release 1.5.5:
   an answer that holds none of them yet but says it is refreshing (a Lime group swept for bikes for the first time,
   docs/bikes-beta.md, "Lime's bikes on demand") keeps "Finding bikes…" (or "Finding vehicles…"), until an answer that
   is not refreshing holds none. Scooters keep their words. 1.5.4 says "No bikes here right now" there.
-- **Search.** The apps' search lists the towns of bikes alone (Paris, the 16 public-feed towns and Lime's 19) only from
-  the release whose generated catalogs carry them; until then a rider finds them on the website only.
+- **Towns and areas of bikes alone.** Done on main for 1.5.5 (both apps, 1 December 2026). The generated catalogs carry
+  the 33 towns of bikes alone (`bikeCities`, REGIONAL_BIKE_CITIES's, Paris first) and the areas of the 374 bike systems
+  (`bikeAreas`, 294 boxes, Lime's views joined along a row as the scooters' are) apart from the scooter lists. With Bikes or
+  Both chosen, the bike areas' providers operate in a view (the filter's switches, the dock's chips, the providers
+  down), so a bike town's empty view is no longer "outside coverage", and a point in one is covered. The start city,
+  "Cities with scooters", the closest cities, the city and country counts, and seasons keep the scooter towns, as
+  on the website.
+- **Search.** With Bikes or Both chosen the apps send `bikes: true` to `/api/geocode`, as the website does, so a bike
+  town is found and covered; a town found is shown whole (`city(centredAt:)` reads the bike towns too). With Scooters
+  alone the search is as in 1.5.4: a bike town is tagged "No data". A place covered only for bikes reads "Tap to
+  search a city or address" once Scooters is chosen (`MapDestination.isCovered(for:)`). The website's search finds
+  bike towns whatever is chosen, with a dock that offers their bikes; the apps' dock has no such state yet.
 - **Bike bounds.** A scooter town whose bikes reach past its box (London, Birmingham, Coventry, Port Phillip, St.
-  Petersburg and Marseille, `SCOOTER_TOWN_BIKE_BOUNDS`) needs those bounds in the apps' generated catalogs, beside the scooter box,
-  for the apps to call the bikes beyond it covered and to ask the API there.
+  Petersburg and Marseille, `SCOOTER_TOWN_BIKE_BOUNDS`) is covered past it for bikes by the bike areas themselves,
+  Lime's e-bike zones by Borehamwood for London. The apps use a town's box only for its scooters' rules (seasons,
+  zone downloads, links), so the box stays the scooters'. The apps ask the API wherever the map is, so nothing else
+  stood between them and those bikes.
 
 ## Providers the apps don't know
 

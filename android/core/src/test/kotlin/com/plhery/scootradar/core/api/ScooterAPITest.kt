@@ -831,6 +831,22 @@ class ScooterAPITest {
         assertEquals(mapOf("q" to JsonPrimitive("Ankerstrasse 114"), "lang" to JsonPrimitive("de")), json)
     }
 
+    /** Bikes chosen: true, as the website sends it; with scooters alone it is left out, as before. */
+    @Test
+    fun bikesAreSentOnlyWhenChosen() = runBlocking<Unit> {
+        server.enqueue(answer(200, "[]"))
+        server.enqueue(answer(200, "[]"))
+        val api = AddressSearchAPI(baseURL = server.url("/"), client = client, homeCountry = null)
+
+        api.search(query = "Paris", language = "fr", near = null, bikes = true)
+        api.search(query = "Paris", language = "fr", near = null)
+
+        val withBikes = Json.parseToJsonElement(server.takeRequest().body!!.utf8()) as JsonObject
+        assertEquals(JsonPrimitive(true), withBikes["bikes"])
+        val scooters = Json.parseToJsonElement(server.takeRequest().body!!.utf8()) as JsonObject
+        assertNull(scooters["bikes"])
+    }
+
     @Test
     fun theMapCentreIsSentWhenThereIsOne() = runBlocking<Unit> {
         server.enqueue(answer(200, "[]"))

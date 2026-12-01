@@ -99,8 +99,17 @@ struct AddressSearchResult: Decodable, Equatable, Identifiable, Sendable {
 
 protocol AddressSearchAPIClient: Sendable {
     /// `near` is the map centre, rounded, when the map shows a city or less:
-    /// places near it come first. Nil leaves the order to the server.
-    func search(query: String, language: String, near: GeoPoint?) async throws -> [AddressSearchResult]
+    /// places near it come first. Nil leaves the order to the server. With
+    /// `bikes`, the towns of bikes alone, as Paris, are found as the cities
+    /// with scooter data are, and a place in one is covered.
+    func search(query: String, language: String, near: GeoPoint?, bikes: Bool) async throws -> [AddressSearchResult]
+}
+
+extension AddressSearchAPIClient {
+    /// A search for scooters alone.
+    func search(query: String, language: String, near: GeoPoint?) async throws -> [AddressSearchResult] {
+        try await search(query: query, language: language, near: near, bikes: false)
+    }
 }
 
 protocol AddressSearchNetworkSession: Sendable {
@@ -121,6 +130,9 @@ actor AddressSearchAPI: AddressSearchAPIClient {
         let near: [Double]?
         /// The country of the iPhone's time zone, sent only without a centre.
         let country: String?
+        /// True with bikes chosen, and left out otherwise: the towns of bikes alone are then found and covered,
+        /// as the website asks (docs/bikes-catalog-plan.md).
+        let bikes: Bool?
     }
 
     private let baseURL: URL
@@ -139,14 +151,15 @@ actor AddressSearchAPI: AddressSearchAPIClient {
         self.homeCountry = homeCountry
     }
 
-    func search(query: String, language: String, near: GeoPoint?) async throws -> [AddressSearchResult] {
+    func search(query: String, language: String, near: GeoPoint?, bikes: Bool) async throws -> [AddressSearchResult] {
         var request = URLRequest(url: baseURL.appending(path: "api/geocode"))
         request.httpMethod = "POST"
         request.httpBody = try JSONEncoder().encode(SearchRequest(
             q: query,
             lang: language,
             near: near.map { [$0.latitude, $0.longitude] },
-            country: near == nil ? homeCountry : nil
+            country: near == nil ? homeCountry : nil,
+            bikes: bikes ? true : nil
         ))
         request.timeoutInterval = 12
         request.cachePolicy = .reloadIgnoringLocalCacheData

@@ -39,6 +39,7 @@ struct ScooterSearchIsland: View {
                     recentPlace: recentPlace,
                     nearbyCities: nearbyCities,
                     near: near,
+                    bikes: kinds.includesBikes,
                     bottomLimit: bottomLimit,
                     onSelect: { destination in
                         onSelect(destination)
@@ -314,6 +315,7 @@ struct ScooterSearchPanel: View {
     private let recentPlace: MapDestination?
     private let nearbyCities: [ScooterCity]
     private let near: GeoPoint?
+    private let bikes: Bool
     private let bottomLimit: CGFloat
     private let autofocus: Bool
     private let onSelect: (MapDestination) -> Void
@@ -329,6 +331,7 @@ struct ScooterSearchPanel: View {
         recentPlace: MapDestination? = nil,
         nearbyCities: [ScooterCity] = [],
         near: GeoPoint? = nil,
+        bikes: Bool = false,
         bottomLimit: CGFloat = .infinity,
         autofocus: Bool = true,
         onSelect: @escaping (MapDestination) -> Void,
@@ -343,6 +346,7 @@ struct ScooterSearchPanel: View {
         self.recentPlace = recentPlace
         self.nearbyCities = nearbyCities
         self.near = near
+        self.bikes = bikes
         self.bottomLimit = bottomLimit
         self.autofocus = autofocus
         self.onSelect = onSelect
@@ -394,6 +398,9 @@ struct ScooterSearchPanel: View {
         }
         .onChange(of: near, initial: true) { _, near in
             searchModel.near = near
+        }
+        .onChange(of: bikes, initial: true) { _, bikes in
+            searchModel.bikes = bikes
         }
         .task {
             guard autofocus else { return }
@@ -817,6 +824,8 @@ final class SwissAddressSearchModel {
     @ObservationIgnored private let language: String?
     /// Sent with every search, so places near the map come first.
     @ObservationIgnored var near: GeoPoint?
+    /// Sent with every search while bikes are chosen, so the towns of bikes alone are found and covered.
+    @ObservationIgnored var bikes = false
     @ObservationIgnored private let clock: any SearchClock
     @ObservationIgnored private var searchTask: Task<Void, Never>?
     /// Until when the server refuses searches as too many. Nothing is sent
@@ -905,7 +914,8 @@ final class SwissAddressSearchModel {
             results = try await api.search(
                 query: text,
                 language: language ?? ScooterLanguage.current.rawValue,
-                near: near
+                near: near,
+                bikes: bikes
             )
         } catch let AddressSearchAPIError.rateLimited(retryAfter) {
             // Between a second and a minute, as on the web.

@@ -54,7 +54,7 @@ its scooters (docs/dott-app-map.md, "E-bikes"), and RideMovi's, whose request na
 beside its scooters since then too (docs/ridemovi-app-map.md, "Bikes"). Not yet: BinBin's and Skyss's, which name
 scooters too and have no bikes to add: on 30 November 2026 BinBin's map, asked for its other types, listed none within
 15 km of İstanbul's centre, and Skyss's service list named no Ryde bike in Bergen (docs/binbin-app-map.md,
-docs/ryde-app-map.md); Ryde's bridge; docked bike shares; Beryl's in Greater Manchester; Lime's Dutch, Swiss and docked regions; and the towns of bikes alone in the apps, whose coverage catalogs (compiled into them) leave them out. Dott's bikes come from its public feeds
+docs/ryde-app-map.md); Ryde's bridge; docked bike shares; Beryl's in Greater Manchester; Lime's Dutch, Swiss and docked regions; and the towns of bikes alone in the live apps (1.5.4), whose coverage catalogs (compiled into them) leave them out until 1.5.5 (docs/bikes-catalog-plan.md). Dott's bikes come from its public feeds
 (Brussels, Bristol, Bordeaux, Munich, København) and from its app map in the towns that read it.
 
 **Lime's bikes on demand.** A Lime group nobody views with bikes is swept for its scooters alone, as before bikes, and
@@ -92,6 +92,9 @@ The same on the web, the iPhone and Android:
    filtered states, and the accessibility labels. Scooters keeps every word it has today.
 6. **Notices:** the night-ban and off-season notices are not shown with Bikes alone.
 7. **The range filter on the device** (where an app filters too) passes every bike, as the cache does.
+8. **Where there are bikes** (the apps from release 1.5.5, as the website): with Bikes or Both, the providers of
+   the feeds of bikes alone operate where their areas are, a point there is covered, and the search finds the towns
+   of bikes alone (docs/bikes-catalog-plan.md).
 
 ### The strings both native apps share
 

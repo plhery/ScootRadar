@@ -1,7 +1,7 @@
 import { mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import {
-  bikesOnlyProblem, binbinAreasProblem, birdAreasProblem, catalogSystems, coverageAreas, curfewZoneProblem, kotlinCountries, scooterCities, swissCatalogProblem, swiftCityFeeds, swiftCityPauses, swiftCountries,
+  bikeCities, bikesOnlyProblem, binbinAreasProblem, birdAreasProblem, catalogSystems, coverageAreas, curfewZoneProblem, kotlinCountries, scooterCities, swissCatalogProblem, swiftCityFeeds, swiftCityPauses, swiftCountries,
   townOutlinesProblem,
   typescriptCatalogs, typescriptCountries, validateCountries,
 } from './country-catalog.mjs';
@@ -48,10 +48,12 @@ const countriesPath = resolve(root, 'src/generated/countries.ts');
 const catalogsPath = resolve(root, 'src/generated/countryCatalogs.ts');
 const coveredCitiesPath = resolve(root, 'src/generated/coveredCities.ts');
 const { landingFirst, countries } = readJson('data/countries.json');
-// Every catalog's systems, in the order of data/countries.json, each with its country, but those of
-// bikes alone (bikesOnly), which no list of the apps has: their bikes come in the website's answers.
+// Every catalog's systems, in the order of data/countries.json, each with its country. Those of bikes alone
+// (bikesOnly) are in none of the scooter lists: the apps from release 1.5.5 have their areas and their towns apart
+// (bikeSystems), which count only with bikes chosen, as on the website (docs/bikes-catalog-plan.md).
 const catalogEntries = catalogSystems(countries, readCatalog);
 const regionalSystems = catalogEntries.filter(system => !system.bikesOnly);
+const bikeSystems = catalogEntries.filter(system => system.bikesOnly);
 const curfews = readJson('data/rental-curfews.json').curfews;
 const ruleZones = readJson('data/rule-zones.json').zones;
 // The apps draw a city's zones, each one ring, but not yet the pavements a scooter may ride on,
@@ -414,6 +416,8 @@ ${chunk.join('\n')}
 function swiftCoverage() {
   const systems = swiftAppendFunctions('appendRegionalSystems', 'systems', '[(ScooterProvider, GeoBounds)]',
     coverageAreas(regionalSystems).map(area => `        systems.append((.${area.provider}, ${swiftBounds(area.bounds)}))`));
+  const bikes = swiftAppendFunctions('appendBikeAreas', 'areas', '[(ScooterProvider, GeoBounds)]',
+    coverageAreas(bikeSystems).map(area => `        areas.append((.${area.provider}, ${swiftBounds(area.bounds)}))`));
   return `
 enum ScooterProviderCoverage {
     private static let swissAreas: [GeoBounds] = [
@@ -429,10 +433,23 @@ ${systems.calls}
     }
 ${systems.functions}
 
+    /// The areas of the feeds of bikes alone (bikesOnly): Dott's and Voi's in Paris, a town of bikes alone, and
+    /// Lime's e-bike zones past London's scooter zone. They count with bikes chosen, as on the website.
+    private static let bikeAreas: [(ScooterProvider, GeoBounds)] = makeBikeAreas()
+
+    private static func makeBikeAreas() -> [(ScooterProvider, GeoBounds)] {
+        var areas: [(ScooterProvider, GeoBounds)] = []
+${bikes.calls}
+        return areas
+    }
+${bikes.functions}
+
     /// The providers the Swiss open data names; the others run scooters only abroad.
     static let swissProviders: [ScooterProvider] = [${providers.filter(provider => provider.switzerland).map(provider => `.${provider.key}`).join(', ')}]
 
-    static func providers(in viewport: GeoBounds) -> [ScooterProvider] {
+    /// The providers operating in the viewport, in catalogue order: those of scooters, and with bikes those of
+    /// bikes alone too, as providersForViewport on the web.
+    static func providers(in viewport: GeoBounds, bikes: Bool = false) -> [ScooterProvider] {
         var available = Set<ScooterProvider>()
         if swissAreas.contains(where: { $0.intersects(viewport) }) {
             available.formUnion(swissProviders)
@@ -440,12 +457,20 @@ ${systems.functions}
         for (provider, bounds) in regionalSystems where bounds.intersects(viewport) {
             available.insert(provider)
         }
+        if bikes {
+            for (provider, bounds) in bikeAreas where bounds.intersects(viewport) {
+                available.insert(provider)
+            }
+        }
         return ScooterProvider.allCases.filter { available.contains($0) }
     }
 
-    static func contains(latitude: Double, longitude: Double) -> Bool {
+    /// Whether a provider operates at the point: one of scooters, and with bikes one of bikes alone too, as
+    /// isPointCovered on the web.
+    static func contains(latitude: Double, longitude: Double, bikes: Bool = false) -> Bool {
         swissAreas.contains { $0.contains(latitude: latitude, longitude: longitude) } ||
-            regionalSystems.contains { $0.1.contains(latitude: latitude, longitude: longitude) }
+            regionalSystems.contains { $0.1.contains(latitude: latitude, longitude: longitude) } ||
+            (bikes && bikeAreas.contains { $0.1.contains(latitude: latitude, longitude: longitude) })
     }
 }
 `;
@@ -461,6 +486,10 @@ function swiftCities() {
       `center: GeoPoint(latitude: ${city.center[0]}, longitude: ${city.center[1]}), bounds: ${swiftBounds(city.bounds)}${swiftCityPauses(city)}${swiftCityFeeds(city)}))`;
   });
   const appends = swiftAppendFunctions('appendCities', 'cities', '[ScooterCity]', cities);
+  const bikeTowns = swiftAppendFunctions('appendBikeCities', 'bikeCities', '[ScooterCity]',
+    bikeCities(covered, bikeSystems, countries).map(city =>
+      `        bikeCities.append(ScooterCity(id: ${JSON.stringify(city.id)}, name: ${JSON.stringify(city.name)}, countryCode: ${JSON.stringify(city.country)}, ` +
+      `center: GeoPoint(latitude: ${city.center[0]}, longitude: ${city.center[1]}), bounds: ${swiftBounds(city.bounds)}))`));
 
   return `
 struct ScooterCity: Identifiable, Equatable, Sendable {
@@ -506,6 +535,18 @@ ${appends.calls}
     }
 ${appends.functions}
 
+    /// The towns of bikes alone, as Paris, which no scooter provider serves (REGIONAL_BIKE_CITIES on the web): a
+    /// search with bikes chosen finds them, and one found or linked to is shown whole. In none of the scooter lists:
+    /// not the start city, the nearest cities, the counts below, nor a season's, as on the web.
+    static let bikeCities: [ScooterCity] = makeBikeCities()
+
+    private static func makeBikeCities() -> [ScooterCity] {
+        var bikeCities: [ScooterCity] = []
+${bikeTowns.calls}
+        return bikeCities
+    }
+${bikeTowns.functions}
+
     /// How many cities the app covers, and in how many countries, for the card outside coverage:
     /// the entries above and their countries, as COVERED_CITY_TOTAL and COVERED_COUNTRY_TOTAL count them on the web.
     static let cityCount = ${covered.length}
@@ -519,13 +560,14 @@ ${appends.functions}
         return Array(distances.sorted { $0.distanceMeters < $1.distanceMeters }.prefix(max(0, count)))
     }
 
-    /// Whether the point is inside an operator's service area, like isPointCovered on the web.
-    static func contains(latitude: Double, longitude: Double) -> Bool {
-        ScooterProviderCoverage.contains(latitude: latitude, longitude: longitude)
+    /// Whether the point is inside an operator's service area, like isPointCovered on the web: with bikes, a
+    /// service area of bikes alone too.
+    static func contains(latitude: Double, longitude: Double, bikes: Bool = false) -> Bool {
+        ScooterProviderCoverage.contains(latitude: latitude, longitude: longitude, bikes: bikes)
     }
 
-    static func contains(_ point: GeoPoint) -> Bool {
-        contains(latitude: point.latitude, longitude: point.longitude)
+    static func contains(_ point: GeoPoint, bikes: Bool = false) -> Bool {
+        contains(latitude: point.latitude, longitude: point.longitude, bikes: bikes)
     }
 
     // haversineM from src/lib/geo.ts, so both apps show the same distances.
@@ -851,7 +893,12 @@ function kotlinCatalogData() {
   const sections = {
     swissAreas: list(swissAreas.map(area => bounds(area.bounds))),
     regionalSystems: list(coverageAreas(regionalSystems).map(area => [area.provider, ...bounds(area.bounds)])),
+    // The areas and the towns of bikes alone, which count with bikes chosen, as the iPhone's bikeAreas and bikeCities.
+    bikeAreas: list(coverageAreas(bikeSystems).map(area => [area.provider, ...bounds(area.bounds)])),
     cities: list(cities),
+    bikeCities: list(bikeCities(scooterCities(swissAreas, regionalSystems, countries), bikeSystems, countries).map(city => ({
+      id: city.id, name: city.name, countryCode: city.country, center: city.center, bounds: bounds(city.bounds),
+    }))),
     curfews: list(curfews.map(curfew => ({
       city: curfew.city,
       timeZone: curfew.timeZone,

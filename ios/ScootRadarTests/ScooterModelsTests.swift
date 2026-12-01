@@ -1828,6 +1828,46 @@ extension ScooterModelsTests {
         XCTAssertTrue(italian.localizedString(forKey: pricing, value: nil, table: nil).contains("nell’app dell’operatore"))
     }
 
+    // From release 1.5.5 the catalog has the towns of bikes alone, as Paris, and the areas of bikes alone, as Lime's
+    // e-bike zones past London's scooter zone, apart from the scooters': they count with bikes chosen, and a town
+    // found by the search is shown whole (docs/bikes-catalog-plan.md).
+    func testTheTownsAndAreasOfBikesAloneCountOnlyWithBikesChosen() throws {
+        let paris = try XCTUnwrap(ScooterCityCatalog.bikeCities.first { $0.id == "fr:Paris" })
+        XCTAssertFalse(ScooterCityCatalog.cities.contains { $0.id == "fr:Paris" })
+        XCTAssertFalse(ScooterCityCatalog.contains(paris.center))
+        XCTAssertTrue(ScooterCityCatalog.contains(paris.center, bikes: true))
+        let view = GeoBounds(
+            south: paris.center.latitude - 0.01, west: paris.center.longitude - 0.01,
+            north: paris.center.latitude + 0.01, east: paris.center.longitude + 0.01
+        )
+        XCTAssertEqual(ScooterProviderCoverage.providers(in: view), [])
+        XCTAssertEqual(ScooterProviderCoverage.providers(in: view, bikes: true), [.dott, .voi])
+        // The nearest cities are those "Cities with scooters" lists, as on the web.
+        XCTAssertNotEqual(ScooterCityCatalog.nearest(to: paris.center, count: 1).first?.city.id, "fr:Paris")
+        XCTAssertEqual(ScooterCityCatalog.city(centredAt: paris.center)?.id, "fr:Paris")
+        XCTAssertEqual(ScooterCityCatalog.city(linkedAt: paris.center)?.id, "fr:Paris")
+        // Only scooters count the scooter towns and their countries.
+        XCTAssertEqual(ScooterCityCatalog.cityCount, ScooterCityCatalog.cities.count)
+
+        // A place there has data for bikes, not for scooters alone.
+        let place = paris.destination
+        XCTAssertTrue(place.isCovered(for: .bikes))
+        XCTAssertTrue(place.isCovered(for: .both))
+        XCTAssertFalse(place.isCovered(for: .scooters))
+        XCTAssertTrue(MapDestination(title: "Paris", point: paris.center).isCovered)
+        XCTAssertNotEqual(ScooterSearchBarState.place(place).subtitle(kinds: .scooters), "Scooters near this place")
+        let zurich = MapDestination(title: "Zürich", point: GeoPoint(latitude: 47.3769, longitude: 8.5417))
+        XCTAssertTrue(zurich.isCovered(for: .scooters))
+        XCTAssertTrue(zurich.isCovered(for: .bikes))
+
+        // Lime's e-bikes past London's scooter zone, by Borehamwood.
+        let borehamwood = GeoPoint(latitude: 51.67, longitude: -0.28)
+        let london = try XCTUnwrap(ScooterCityCatalog.cities.first { $0.id == "gb:London" })
+        XCTAssertFalse(london.bounds.contains(borehamwood))
+        XCTAssertFalse(ScooterProviderCoverage.contains(latitude: borehamwood.latitude, longitude: borehamwood.longitude))
+        XCTAssertTrue(ScooterProviderCoverage.contains(latitude: borehamwood.latitude, longitude: borehamwood.longitude, bikes: true))
+    }
+
     func testClosestCityLabelsShowWholeKilometres() throws {
         let lungern = GeoPoint(latitude: 46.7741, longitude: 8.1558)
         let closest = ScooterCityCatalog.nearest(to: lungern, count: 3)

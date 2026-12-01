@@ -213,6 +213,20 @@ export function scooterCities(swissAreas, systems, countries) {
   return [...cities.values()];
 }
 
+/**
+ * The towns of bikes alone, as REGIONAL_BIKE_CITIES in src/lib/regionalScooterSystems.ts merges them: those the areas
+ * of the systems of bikes alone (`bikeSystems`, bikesOnly) name and none of `cities`, the scooter towns, is, as Paris.
+ * Each has its id, name, country, centre and bounds, and neither feeds nor pauses: seasons are scooter rules. The
+ * apps from release 1.5.5 find them by a search with bikes chosen, and show one found whole; the bikes of a scooter
+ * town past its box, as London's, are in their coverage by their areas (coverageAreas), and its box stays its
+ * scooters' (docs/bikes-catalog-plan.md).
+ */
+export function bikeCities(cities, bikeSystems, countries) {
+  const scooterTowns = new Set(cities.map(city => city.id));
+  return scooterCities([], bikeSystems, countries).filter(city => !scooterTowns.has(city.id))
+    .map(({ id, name, region, country, center, bounds }) => ({ id, name, ...(region ? { region } : {}), country, center, bounds }));
+}
+
 const swiftPause = pause => `ScooterSeasonalPause(from: ${JSON.stringify(pause.from)}, ` +
   `until: ${JSON.stringify(pause.until)}, timeZone: ${JSON.stringify(pause.timeZone)})`;
 
@@ -507,8 +521,9 @@ export function swissCatalogProblem(systems, swissAreas) {
  * no wider than a town may be, whose middle is in no scooter town of its country, or it would most likely be
  * one of them under another name. A scooter town's bikes may reach past its bounds, as Lime's e-bike zones
  * around London's scooter zone do: the town with them, its bike bounds (SCOOTER_TOWN_BIKE_BOUNDS in
- * src/lib/regionalScooterSystems.ts), is no wider than a town may be either. Neither adds a town, box or
- * provider to the apps' lists, which leave both out.
+ * src/lib/regionalScooterSystems.ts), is no wider than a town may be either. Neither is in the apps' scooter
+ * lists: the apps from release 1.5.5 have the bike towns apart (bikeCities) and the bike areas apart (coverageAreas
+ * of the bike systems), which count only with bikes chosen.
  */
 export function bikesOnlyProblem(systems, cities) {
   const towns = new Map(cities.map(city => [city.id, city]));

@@ -842,8 +842,11 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         Set(availableProviders).isSubset(of: enabledProviders)
     }
 
+    /// The providers operating in the viewport, or with vehicles in view: with bikes chosen, those of bikes alone
+    /// too, as Dott and Voi in Paris (providersForViewport on the web).
     var availableProviders: [ScooterProvider] {
-        let providers = Set(ScooterProviderCoverage.providers(in: viewport)).union(visibleProviderCounts.keys)
+        let providers = Set(ScooterProviderCoverage.providers(in: viewport, bikes: vehicleChoice.includesBikes))
+            .union(visibleProviderCounts.keys)
         return ScooterProvider.allCases.filter { providers.contains($0) }
     }
 
@@ -862,7 +865,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
               (queryMinimumRange ?? 0) == 0 else { return .healthy }
         return ScooterProviderHealth(
             failedSources: responseMetadata.failedSources,
-            operating: ScooterProviderCoverage.providers(in: viewport),
+            operating: ScooterProviderCoverage.providers(in: viewport, bikes: vehicleChoice.includesBikes),
             inView: unfilteredVisibleProviders
         )
     }
@@ -3141,6 +3144,8 @@ extension ScooterMapModel {
         let down = Set(providerHealth.downProviders)
         if !down.isEmpty, Set(availableProviders).isSubset(of: down) { return true }
         guard let userLocation else { return false }
-        return !ScooterProviderCoverage.contains(latitude: userLocation.latitude, longitude: userLocation.longitude)
+        return !ScooterProviderCoverage.contains(
+            latitude: userLocation.latitude, longitude: userLocation.longitude, bikes: vehicleChoice.includesBikes
+        )
     }
 }

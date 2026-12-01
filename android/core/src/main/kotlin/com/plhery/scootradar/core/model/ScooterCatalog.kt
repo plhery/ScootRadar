@@ -215,24 +215,38 @@ object ScooterCityCatalog {
     val cityCount: Int get() = cities.size
     val countryCount: Int get() = CatalogData.value.countryCount
 
+    /**
+     * The towns of bikes alone, as Paris, which no scooter provider serves (REGIONAL_BIKE_CITIES on the web): a search
+     * with bikes chosen finds them, and one found or linked to is shown whole. In none of the scooter lists: not the
+     * start city, the nearest cities, the counts above, nor a season's, as on the web.
+     */
+    val bikeCities: List<ScooterCity> get() = CatalogData.value.bikeCities
+
     /** Cities by distance from the point to their centre, nearest first. */
     fun nearest(to: GeoPoint, count: Int, among: List<ScooterCity> = cities): List<ScooterCityDistance> =
         among.map { ScooterCityDistance(it, distanceMeters(to, it.center)) }
             .sortedBy { it.distanceMeters }
             .take(maxOf(0, count))
 
-    /** Whether the point is inside an operator's service area, like isPointCovered on the web. */
-    fun contains(latitude: Double, longitude: Double): Boolean = ScooterProviderCoverage.contains(latitude, longitude)
+    /**
+     * Whether the point is inside an operator's service area, like isPointCovered on the web: with [bikes], a service
+     * area of bikes alone too.
+     */
+    fun contains(latitude: Double, longitude: Double, bikes: Boolean = false): Boolean =
+        ScooterProviderCoverage.contains(latitude, longitude, bikes)
 
-    fun contains(point: GeoPoint): Boolean = contains(point.latitude, point.longitude)
+    fun contains(point: GeoPoint, bikes: Boolean = false): Boolean = contains(point.latitude, point.longitude, bikes)
 
     /**
-     * The city whose centre the point is. The address search answers a typed city name with that centre;
-     * addresses, stations and places lie elsewhere.
+     * The city whose centre the point is, a town of bikes alone too. The address search answers a typed city name
+     * with that centre; addresses, stations and places lie elsewhere.
      */
-    fun city(centredAt: GeoPoint): ScooterCity? = cities.firstOrNull {
-        kotlin.math.abs(it.center.latitude - centredAt.latitude) < 0.000_001 &&
-            kotlin.math.abs(it.center.longitude - centredAt.longitude) < 0.000_001
+    fun city(centredAt: GeoPoint): ScooterCity? {
+        val centred = { city: ScooterCity ->
+            kotlin.math.abs(city.center.latitude - centredAt.latitude) < 0.000_001 &&
+                kotlin.math.abs(city.center.longitude - centredAt.longitude) < 0.000_001
+        }
+        return cities.firstOrNull(centred) ?: bikeCities.firstOrNull(centred)
     }
 
     // haversineM from src/lib/geo.ts, so both apps show the same distances.
@@ -250,20 +264,31 @@ object ScooterProviderCoverage {
     /** The providers the Swiss open data names; the others run scooters only abroad. */
     val swissProviders: List<ScooterProvider> get() = ScooterProvider.swissProviders
 
-    fun providers(viewport: GeoBounds): List<ScooterProvider> {
+    /**
+     * The providers operating in the viewport, in catalogue order: those of scooters, and with [bikes] those of bikes
+     * alone too, as Dott and Voi in Paris (providersForViewport on the web).
+     */
+    fun providers(viewport: GeoBounds, bikes: Boolean = false): List<ScooterProvider> {
         val data = CatalogData.value
         val available = mutableSetOf<ScooterProvider>()
         if (data.swissAreas.any { it.intersects(viewport) }) available += swissProviders
         for ((provider, bounds) in data.regionalSystems) {
             if (bounds.intersects(viewport)) available += provider
         }
+        if (bikes) {
+            for ((provider, bounds) in data.bikeAreas) {
+                if (bounds.intersects(viewport)) available += provider
+            }
+        }
         return ScooterProvider.entries.filter { it in available }
     }
 
-    fun contains(latitude: Double, longitude: Double): Boolean {
+    /** Whether a provider operates at the point: one of scooters, and with [bikes] one of bikes alone too. */
+    fun contains(latitude: Double, longitude: Double, bikes: Boolean = false): Boolean {
         val data = CatalogData.value
         return data.swissAreas.any { it.contains(latitude, longitude) } ||
-            data.regionalSystems.any { it.second.contains(latitude, longitude) }
+            data.regionalSystems.any { it.second.contains(latitude, longitude) } ||
+            (bikes && data.bikeAreas.any { it.second.contains(latitude, longitude) })
     }
 }
 
@@ -276,6 +301,9 @@ object ScooterProviderCoverage {
 interface ScooterCatalog {
     /** Every city with scooter data. */
     val cities: List<ScooterCity>
+
+    /** The towns of bikes alone, as Paris, which count with bikes chosen. */
+    val bikeCities: List<ScooterCity> get() = emptyList()
 
     /** The cities' bans on renting at night. */
     val curfews: List<RentalCurfew>
@@ -298,11 +326,11 @@ interface ScooterCatalog {
     /** The cities whose zones are in [ruleZones], which an index's are left aside for. */
     val zoneCities: Set<String>
 
-    /** The providers operating in the viewport, in catalogue order. */
-    fun providers(viewport: GeoBounds): List<ScooterProvider>
+    /** The providers operating in the viewport, in catalogue order: with [bikes], those of bikes alone too. */
+    fun providers(viewport: GeoBounds, bikes: Boolean = false): List<ScooterProvider>
 
-    /** Whether the point is inside an operator's service area. */
-    fun contains(point: GeoPoint): Boolean
+    /** Whether the point is inside an operator's service area: with [bikes], one of bikes alone too. */
+    fun contains(point: GeoPoint, bikes: Boolean = false): Boolean
 
     /**
      * The catalog generated from data/: ScooterCityCatalog, ScooterProviderCoverage, RentalCurfew.all, CityRuleZone.onMap,
@@ -310,15 +338,18 @@ interface ScooterCatalog {
      */
     data object Generated : ScooterCatalog {
         override val cities: List<ScooterCity> get() = ScooterCityCatalog.cities
+        override val bikeCities: List<ScooterCity> get() = ScooterCityCatalog.bikeCities
         override val curfews: List<RentalCurfew> get() = RentalCurfew.all
         override val ruleZones: List<CityRuleZone> get() = CityRuleZone.onMap
         override val ruleZonesIfRead: List<CityRuleZone>? get() = if (CityZoneData.isRead) CityRuleZone.onMap else null
         override val zoneDownloads: List<CityZoneDownload> get() = CityZoneDownloads.builtIn
         override val zoneCities: Set<String> get() = CityZoneDownloads.builtInCities
 
-        override fun providers(viewport: GeoBounds): List<ScooterProvider> = ScooterProviderCoverage.providers(viewport)
+        override fun providers(viewport: GeoBounds, bikes: Boolean): List<ScooterProvider> =
+            ScooterProviderCoverage.providers(viewport, bikes)
 
-        override fun contains(point: GeoPoint): Boolean = ScooterProviderCoverage.contains(point.latitude, point.longitude)
+        override fun contains(point: GeoPoint, bikes: Boolean): Boolean =
+            ScooterProviderCoverage.contains(point.latitude, point.longitude, bikes)
 
         override suspend fun readRuleZones(): List<CityRuleZone> = withContext(Dispatchers.IO) { CityRuleZone.onMap }
 
@@ -341,13 +372,17 @@ interface ScooterCatalog {
         override val ruleZones: List<CityRuleZone> = emptyList(),
         override val zoneDownloads: List<CityZoneDownload> = emptyList(),
         override val zoneCities: Set<String> = emptySet(),
+        override val bikeCities: List<ScooterCity> = emptyList(),
+        /** The service areas of bikes alone, which count with bikes chosen. */
+        val bikeAreas: List<Pair<ScooterProvider, GeoBounds>> = emptyList(),
     ) : ScooterCatalog {
-        override fun providers(viewport: GeoBounds): List<ScooterProvider> {
-            val available = areas.filter { it.second.intersects(viewport) }.mapTo(HashSet()) { it.first }
+        override fun providers(viewport: GeoBounds, bikes: Boolean): List<ScooterProvider> {
+            val available = (if (bikes) areas + bikeAreas else areas).filter { it.second.intersects(viewport) }.mapTo(HashSet()) { it.first }
             return ScooterProvider.entries.filter { it in available }
         }
 
-        override fun contains(point: GeoPoint): Boolean = areas.any { it.second.contains(point.latitude, point.longitude) }
+        override fun contains(point: GeoPoint, bikes: Boolean): Boolean =
+            (if (bikes) areas + bikeAreas else areas).any { it.second.contains(point.latitude, point.longitude) }
     }
 }
 

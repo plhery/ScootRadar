@@ -9,6 +9,10 @@ import com.plhery.scootradar.core.model.CityRuleZone
 import com.plhery.scootradar.core.model.GeoBounds
 import com.plhery.scootradar.core.model.GeoPoint
 import com.plhery.scootradar.core.model.InMemoryScooterDefaults
+import com.plhery.scootradar.core.model.MapDestination
+import com.plhery.scootradar.core.model.ScooterSearchBarState
+import com.plhery.scootradar.core.model.ScooterVehicleKinds
+import com.plhery.scootradar.core.model.localized
 import com.plhery.scootradar.core.model.RentalCurfew
 import com.plhery.scootradar.core.model.ScooterCatalog
 import com.plhery.scootradar.core.model.ScooterCityCatalog
@@ -50,6 +54,52 @@ class ScooterCatalogTest {
             assertTrue(generated.contains(area.center))
         }
         assertFalse(generated.contains(GeoPoint(latitude = 30.0, longitude = -40.0)))
+    }
+
+    /**
+     * From release 1.5.5 the catalog has the towns of bikes alone, as Paris, and the areas of bikes alone, as Lime's
+     * e-bike zones past London's scooter zone, apart from the scooters': they count with bikes chosen, and a town found
+     * by the search is shown whole (docs/bikes-catalog-plan.md).
+     */
+    @Test
+    fun theTownsAndAreasOfBikesAloneCountOnlyWithBikesChosen() {
+        val paris = ScooterCityCatalog.bikeCities.single { it.id == "fr:Paris" }
+        assertFalse(ScooterCityCatalog.cities.any { it.id == "fr:Paris" })
+        assertFalse(ScooterCityCatalog.contains(paris.center))
+        assertTrue(ScooterCityCatalog.contains(paris.center, bikes = true))
+        val view = GeoBounds(
+            south = paris.center.latitude - 0.01, west = paris.center.longitude - 0.01,
+            north = paris.center.latitude + 0.01, east = paris.center.longitude + 0.01,
+        )
+        val catalog = ScooterCatalog.Generated
+        assertEquals(emptyList<ScooterProvider>(), catalog.providers(view))
+        assertEquals(listOf(ScooterProvider.Dott, Voi), catalog.providers(view, bikes = true))
+        assertEquals(ScooterCityCatalog.bikeCities, catalog.bikeCities)
+        // The nearest cities are those "Cities with scooters" lists, as on the web.
+        assertFalse(ScooterCityCatalog.nearest(paris.center, 1).single().city.id == "fr:Paris")
+        assertEquals("fr:Paris", ScooterCityCatalog.city(centredAt = paris.center)?.id)
+        // Only scooters count the scooter towns and their countries.
+        assertEquals(ScooterCityCatalog.cities.size, ScooterCityCatalog.cityCount)
+
+        // A place there has data for bikes, not for scooters alone.
+        val place = paris.destination
+        assertTrue(place.isCovered(ScooterVehicleKinds.Bikes))
+        assertTrue(place.isCovered(ScooterVehicleKinds.Both))
+        assertFalse(place.isCovered(ScooterVehicleKinds.Scooters))
+        assertTrue(MapDestination(title = "Paris", point = paris.center).isCovered)
+        assertEquals(
+            localized("Tap to search a city or address"),
+            ScooterSearchBarState.Place(place, kinds = ScooterVehicleKinds.Scooters).subtitle,
+        )
+        val zurich = MapDestination(title = "Zürich", point = GeoPoint(latitude = 47.3769, longitude = 8.5417))
+        assertTrue(zurich.isCovered(ScooterVehicleKinds.Scooters))
+        assertTrue(zurich.isCovered(ScooterVehicleKinds.Bikes))
+
+        // Lime's e-bikes past London's scooter zone, by Borehamwood.
+        val borehamwood = GeoPoint(latitude = 51.67, longitude = -0.28)
+        assertFalse(ScooterCityCatalog.cities.single { it.id == "gb:London" }.bounds.contains(borehamwood))
+        assertFalse(catalog.contains(borehamwood))
+        assertTrue(catalog.contains(borehamwood, bikes = true))
     }
 
     @Test

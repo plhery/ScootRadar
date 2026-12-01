@@ -1517,6 +1517,7 @@ private fun SearchIsland(
         if (isSearching) controller.nearbyCities.map { it.city } else emptyList()
     }
     val near = remember(controller, changes, isSearching) { if (isSearching) controller.searchNear else null }
+    val vehicleKinds by controller.vehicleKinds.collectAsStateWithLifecycle()
     ScooterSearchIsland(
         state = state,
         isSearching = isSearching,
@@ -1525,6 +1526,7 @@ private fun SearchIsland(
         recentPlace = recentPlace,
         nearbyCities = nearbyCities,
         near = near,
+        bikes = vehicleKinds.includesBikes,
         bottomLimit = bottomLimit,
         onSelect = controller::focusOnAddress,
         onChooseCity = controller::chooseCity,
