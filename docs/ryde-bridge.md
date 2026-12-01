@@ -99,6 +99,10 @@ request cost and city-by-city completeness remain production observations.
   least used and can trap consecutive launches, causing a service-wide AppFailing
   hold (observed 7 November 2026). A working launch's cancelled requests do not
   qualify; neither do HTTP errors, including authentication failures or 403/429.
+  Each such failure in a row doubles the gateway's wait, up to 12 hours
+  (`TRANSPORT_COOLDOWN_MAX`, `transportStrikes` in the pool's state), and a launch Ryde
+  answers with fewer than two failures makes it 15 minutes again: since 1 December 2026
+  (below) Ryde has stopped answering some addresses for days.
   The cooldown survives restarts, changes no request counts, and does not change
   the gateway during a native launch. When every route is cooling, collection waits.
 - `worker.py`: one process lock, query deadline, app trigger, private result spool,
@@ -794,17 +798,26 @@ was no second cause: the Mac did not sleep or restart, and the worker kept its p
 After such a stop, resolve these issues once the bridge reads its usual 450 or so maps an
 hour again, not at its first map.
 
-On 1 December 2026 from 13:01 to 13:38 UTC the Mac, loaded by builds and tests (a load
-average of about 15), completed 6 to 13 maps in ten minutes where it reads some 30 to 100;
-Ryde answered every request it was sent (`egress-requests.jsonl`), and the worker never held
-itself off. The jobs it could not finish went back as "deadline exceeded" or "could not
-complete the map request", and nine groups whose three days fell due in that half hour
-(Seinäjoki, Kuopio and Tampere in Finland, Kristianstad, Luleå, Östersund's two, Sundsvall
-and Västerås in Sweden) expired ten minutes on, CACHE-66 again; all nine were read from 13:39
-to 13:54. These towns were not paused for the winter as Hämeenlinna, Pori and Lahti are:
-their maps came back on the next try. A group now expires two hours, not ten minutes, past
-its three days, as a Bird area and the app maps do: a slow half hour at its turn no longer
-takes its scooters off the map or reports it, and no sweep is made sooner for it.
+On 1 December 2026 from 12:40 to 13:40 UTC, and again from 15:00, the bridge completed 6 to
+13 maps in ten minutes where it reads some 30 to 100. It was not the Mac, though builds and
+tests loaded it (a load average of about 15 at first, 8 the second time), nor Ryde's maps:
+it was the datacenter pool. Ryde had stopped answering some of its addresses: 13 of the 100
+failed every launch, most of them from that morning, and some 12 more failed one launch in
+two, grouped in a few address ranges (one /16 had all four of its addresses failing), while
+the other 75 failed none of 355 launches. Each refused gateway came back after its 15
+minutes, least used, and was chosen ahead of the healthy ones, so a dozen launches in a row
+failed, some two minutes each, whenever their cooldowns ended together. The jobs went back
+as "deadline exceeded" or "could not complete the map request", and nine groups whose three
+days fell due in the first hour (Seinäjoki, Kuopio and Tampere in Finland, Kristianstad,
+Luleå, Östersund's two, Sundsvall and Västerås in Sweden) expired ten minutes on,
+CACHE-66 again; all nine were read from 13:39 to 13:54, so these towns were not paused for
+the winter as Hämeenlinna, Pori and Lahti are. Two changes followed. A group now expires
+two hours, not ten minutes, past its three days, as a Bird area and the app maps do, and no
+sweep is made sooner for it. A gateway that fails launches in a row waits twice as long
+each time, up to 12 hours (`egress.py`, above). The refused addresses stay in the pool and
+are tried again twice a day at most; replacing them with the proxy provider is the user's
+call. To count them, group `producer/egress-requests.jsonl` by gateway: a refused one has
+only `httpStatus` 0 on `/appRyde/getTimeService`, its first call.
 
 The worker keeps results for a day and the Map Control helper's replies for an hour,
 deleting older ones hourly, and `lifecycle.jsonl` rotates at 8 MiB with one previous

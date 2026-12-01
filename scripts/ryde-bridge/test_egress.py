@@ -174,6 +174,41 @@ class PoolTests(unittest.TestCase):
             self.assertEqual(sum(single.snapshot(1932)['rollingHour'].values()), 2)
         finally: single.close()
 
+    def test_a_route_that_keeps_failing_waits_longer_each_time_until_a_launch_works(self):
+        self.config['gateways'] = self.config['gateways'][:1]; self.write_config()
+        single = Pool(self.base)
+        try:
+            def launch(at, statuses):
+                key = single.begin_cycle(at)
+                for n, status in enumerate(statuses):
+                    single.charge(f'{at}-{n}', 10, at+1); single.settle(f'{at}-{n}', status, 0, at+2)
+                return key
+            def failed_then_wait(at):
+                key = launch(at, [0, 0])
+                with self.assertRaises(EgressWait): single.begin_cycle(at+31)
+                return single._get('transportCooldowns')[key]-(at+31)
+            # Ryde refused 13 of the 100 addresses on 1 December 2026, for days: 15 minutes, then twice as long.
+            self.assertEqual(failed_then_wait(1000), 900)
+            self.assertEqual(failed_then_wait(1932), 1800)
+            self.assertEqual(failed_then_wait(3764), 3600)
+            # A launch with no response at all but too short to judge changes nothing.
+            key = launch(7396, [0, 0]); single.begin_cycle(7410)
+            self.assertEqual(single._get('transportStrikes')[key], 3)
+            # A launch Ryde answers makes the route new again: its next failure waits 15 minutes.
+            single._set('active', dict(single._get('active'), startedAt=7410, until=7560))
+            single.charge('ok', 10, 7411); single.settle('ok', 200, 0, 7412)
+            single.begin_cycle(7442)
+            self.assertNotIn(key, single._get('transportStrikes'))
+            # (The launch above at 7442 is the one that fails next.)
+            for n in range(2): single.charge(f'again-{n}', 10, 7443); single.settle(f'again-{n}', 0, 0, 7444)
+            with self.assertRaises(EgressWait): single.begin_cycle(7473)
+            self.assertEqual(single._get('transportCooldowns')[key]-7473, 900)
+            # Never more than twelve hours, so a refused address is still tried twice a day.
+            single._set('transportStrikes', {key: 10})
+            self.assertEqual(failed_then_wait(8400), 12*3600)
+            self.assertEqual(single.snapshot(8431)['transportStrikes'], {key: 11})
+        finally: single.close()
+
     def test_concurrent_clients_cannot_exceed_the_same_ip_budget(self):
         key = self.pool.begin_cycle(1000)
         def send(prefix):

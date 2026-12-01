@@ -132,9 +132,10 @@ export const RYDE_LOOKED_INTERVAL_MS = 24 * 60 * 60_000;
 /**
  * How long past its three days a group may go without a sweep before it expires: two hours, as a Bird area and the
  * app maps (BIRD_IDLE_GRACE_MS), not ten minutes. Its sweep falls due three days after the last and the Mac's worker
- * reads it behind those queued before: on 1 December 2026 from 13:01 to 13:38 UTC the Mac, loaded by builds and tests,
- * completed 6 to 13 maps in ten minutes instead of some 30 to 100, Ryde answering every request it was sent, and nine
- * groups due then in Finland and Sweden expired ten minutes on and came back from 13:39 (SCOOTRADAR-CACHE-66). It
+ * reads it behind those queued before: on 1 December 2026 from 12:40 to 13:40 UTC the bridge completed 6 to 13 maps in
+ * ten minutes instead of some 30 to 100, its launches failing on the datacenter addresses Ryde had stopped answering
+ * (docs/ryde-bridge.md), and nine groups due then in Finland and Sweden expired ten minutes on and came back from 13:39
+ * (SCOOTRADAR-CACHE-66). It
  * changes no sweep's turn, only when one late is told as stopped and its scooters leave the map.
  */
 export const RYDE_IDLE_GRACE_MS = 2 * 60 * 60_000;

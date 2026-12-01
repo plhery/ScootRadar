@@ -10,6 +10,9 @@ import time
 WINDOW = 3600
 LAUNCH_RESERVE = 50  # observed cold launch: 39 calls; every actual call is also checked
 TRANSPORT_COOLDOWN = 15 * 60
+# A gateway whose launches keep failing waits twice as long each time, up to twelve hours: on 1 December
+# 2026 Ryde stopped answering 13 of the 100 addresses, and every 15 minutes they were tried again in a row.
+TRANSPORT_COOLDOWN_MAX = 12 * 3600
 FAILED_STARTUP_SECONDS = 25
 
 
@@ -110,19 +113,30 @@ class Pool:
         active = self._get('active', {})
         # Existing active cycles predate startedAt; their lease was always exactly 150 seconds.
         began = active.get('startedAt', active['until']-150 if 'until' in active else None)
-        if began is None or active.get('transportFailed') or now-began < FAILED_STARTUP_SECONDS:
+        if began is None or active.get('transportFailed'):
             return
         failed, answered = self.db.execute('''SELECT coalesce(sum(status=0),0),
             coalesce(sum(status>0),0) FROM requests WHERE gateway=? AND at>=?''',
             (active.get('gateway'), began)).fetchone()
-        if failed < 2 or answered:
+        strikes = self._get('transportStrikes', {})
+        if answered and failed < 2 and active.get('gateway') in strikes:
+            # A launch Ryde answered without failing makes the route new again.
+            del strikes[active['gateway']]
+            self._set('transportStrikes', strikes)
+        if now-began < FAILED_STARTUP_SECONDS or failed < 2 or answered:
             return
+        # Failed launches in a row double the wait: Ryde refuses some addresses for days, and a
+        # route back every 15 minutes, least used, is chosen again before the healthy ones.
+        strike = strikes.get(active['gateway'], 0)+1
+        wait = min(TRANSPORT_COOLDOWN*2**(strike-1), TRANSPORT_COOLDOWN_MAX)
+        strikes[active['gateway']] = strike
+        self._set('transportStrikes', strikes)
         cooling = {key: until for key, until in self._get('transportCooldowns', {}).items() if until > now}
-        cooling[active['gateway']] = now+TRANSPORT_COOLDOWN
+        cooling[active['gateway']] = now+wait
         self._set('transportCooldowns', cooling)
         self._set('active', dict(active, transportFailed=True))
         self._set('lastTransportCooldown', {'at': now, 'gateway': active['gateway'],
-                  'failedRequests': failed, 'until': now+TRANSPORT_COOLDOWN})
+                  'failedRequests': failed, 'strike': strike, 'until': now+wait})
 
     def available_at(self, now=None):
         # This is only a readiness hint. Actual selection and charging still acquire the
@@ -222,6 +236,7 @@ class Pool:
                 'holdUntil': self._get('holdUntil', 0), 'active': self._get('active'),
                 'transportCooldowns': self._get('transportCooldowns', {}),
                 'lastTransportCooldown': self._get('lastTransportCooldown'),
+                'transportStrikes': self._get('transportStrikes', {}),
                 'rollingHour': self._counts(now),
                 'lastDay': [{'gateway': r[0], 'requests': r[1], 'requestBytes': r[2],
                              'responseBytes': r[3], 'refusals': r[4] or 0} for r in rows]}
