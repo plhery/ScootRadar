@@ -3,8 +3,10 @@
 Verified 16 October 2026, New Zealand time. New Zealand's feeds are
 Flamingo's (`data.rideflamingo.com`, GBFS 3.0) and JOLT's
 (`prod-api.joltscooters.co.nz`, GBFS 2.3): 10 feeds in 11 towns, from
-Auckland to Dunedin. All ten are in
-[MobilityData's GBFS registry](https://github.com/MobilityData/gbfs/blob/master/systems.csv).
+Auckland to Dunedin, and since 1 December 2026 JOLT's Napier, the twelfth
+(below). The first ten are in
+[MobilityData's GBFS registry](https://github.com/MobilityData/gbfs/blob/master/systems.csv);
+Napier's is not.
 Every feed was polled every five minutes from 19:33 to 21:53 on Thursday 15
 October and from 08:00 to 09:50 on Friday 16 October, New Zealand time, then
 again from 09:59 to 10:58 on the Friday, just before the commit: 63 polls of
@@ -13,6 +15,14 @@ directory. No account credentials or private rider APIs are used for them. The c
 is [`new-zealand-scooter-feeds.json`](../data/new-zealand-scooter-feeds.json);
 what is left out, and when to look again, is in
 [Coverage gaps](coverage-gaps.md#no-public-data-in-covered-countries).
+
+JOLT's three feeds left out in October, `hutt_valley`, `napier` and
+`selwyn`'s Lincoln, were polled again every five minutes from 06:56 to 10:03
+on Wednesday 2 December 2026, New Zealand time: 38 polls of each. `napier`,
+empty in October, then had 29 scooters in the median poll (25 to 30) and 6
+rides, and was added (`jolt_nz_napier`): its 60 zones are in Napier's
+suburbs, Taradale among them, and none is in Hastings. JOLT's plan there is NZ$1 and
+NZ$0.55 a minute, all day.
 
 Lime's scooters in Auckland, Christchurch, Hamilton, Wellington and Palmerston
 North, about 1,590, 1,110, 720, 570 and 120, were added on 26 October 2026
@@ -35,6 +45,7 @@ The table lists the public feeds.
 | Flamingo | `waimakariri` | Kaiapoi | 27 (25–28) | 6 |
 | JOLT | `new_plymouth` | New Plymouth | 28 (26–29) | 2 |
 | JOLT | `selwyn` | Rolleston | 18 (17–18) | 4 |
+| JOLT | `napier` | Napier (2 December) | 29 (25–30) | 6 |
 
 The counts are as the map counts them (see [Towns](#towns-and-their-outlines)),
 without Wellington's e-bikes.
@@ -60,6 +71,9 @@ apart start the count afresh.
 Every town had rides by that count. The smallest have few: New Plymouth 2,
 Rolleston 4, Tawa 5, Kaiapoi 6 and Rangiora 9, where staff also put out 10. Each has about 10 or more available scooters and
 riders on them, so all stay. What fell short is in [Known gaps](#known-gaps).
+On the morning of 2 December, Napier had 6 rides, where staff also put out 4,
+Rolleston 3 (22 scooters), Lincoln 1 (13) and the Hutt none: its one new id,
+at 08:22 with 3 km of range, came when no scooter had left the feed.
 
 ## Towns and their outlines
 
@@ -76,7 +90,7 @@ the `wellington` feed's, and one inside Porirua City under Porirua.
 and Pegasus, which are left out (see [Known gaps](#known-gaps)).
 
 Christchurch, Kaiapoi, Rangiora and Rolleston need no outline: their boxes
-don't touch. OpenStreetMap has no boundary for Rangiora, Kaiapoi or Rolleston
+don't touch. Nor does Napier, alone in Hawke's Bay. OpenStreetMap has no boundary for Rangiora, Kaiapoi or Rolleston
 anyway, only for their districts, Waimakariri and Selwyn, whose outlines
 would take in farmland and the small towns left out.
 
@@ -131,7 +145,7 @@ the South Island.
   out. JOLT's declare one scooter type.
 - **Prices.** Flamingo's plans are NZ$1 to unlock and NZ$0.45 a minute in
   Auckland, Christchurch and Dunedin, NZ$0.55 elsewhere; JOLT's NZ$1 and
-  NZ$0.50 in New Plymouth, NZ$0.45 in Selwyn. New Zealand's prices include
+  NZ$0.50 in New Plymouth, NZ$0.45 in Selwyn and NZ$0.55 in Napier. New Zealand's prices include
   GST. Flamingo marks its plans `is_taxable`, but the map adds "+ tax" only
   in the United States and Canada, so the card reads "NZ$1.00 to unlock, then
   NZ$0.55 a minute" in an American English browser and "$1.00 to unlock, then
@@ -216,7 +230,7 @@ stations are on Queen Street. Its feed doesn't say so: its Queen St zone lets
 a ride end anywhere and flags no bay. So from zoom 16 the map shows all of
 Flamingo's stations as parking spots, none of them required, and Queen
 Street's rule is left to Flamingo's app. JOLT lists stations too (72 in New
-Plymouth, 19 in Selwyn), with no bay zone, and the map shows them the same
+Plymouth, 19 in Selwyn, 60 in Napier), with no bay zone, and the map shows them the same
 way. Neither operator's zones are drawn on the map: in Auckland, 458 of
 Flamingo's 511 forbid ending a ride, 156 of them riding too, mostly parks,
 schools and motorways.
@@ -240,12 +254,12 @@ schools and motorways.
   - JOLT's `hutt_valley` feed, with 30 scooters in Lower Hutt and 14 in Upper
     Hutt in the median poll, none of which was ridden, by the count above,
     in any poll, Friday's morning commute included. On Sunday 18 October
-    2026, from 14:28 to 15:18, it held no scooter at all. Recheck on 1
-    December.
-  - JOLT's `napier` feed, which has 53 zones and no scooter. Not in the
-    registry. Recheck on 1 December 2026.
-  - Lincoln, in JOLT's `selwyn` feed: about 9 scooters a poll, none ridden.
-    Recheck on 1 December 2026.
+    2026, from 14:28 to 15:18, it held no scooter at all. On the morning of
+    Wednesday 2 December, 37 and 21, and again none ridden in 38 polls.
+    Poll it on a weekend afternoon.
+  - Lincoln, in JOLT's `selwyn` feed: about 9 scooters a poll, none ridden,
+    in October; on 2 December 13 and one ride in 38 polls. Poll it on a
+    weekend afternoon too before adding it, as an area of `selwyn` of its own.
   - Woodend and Pegasus, in Flamingo's `waimakariri` feed: about 5 scooters,
     none ridden.
 - **No public feed:** Beam, in Queenstown, Taupō and Whangārei, whose feed

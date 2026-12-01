@@ -473,9 +473,9 @@ it('asks for both sides of the 180° line and counts the scooters on both', asyn
   // The two on screen, not the one beyond its west edge.
   expect(screen.getByTestId('vehicles')).toHaveTextContent('2');
   expect(dockCount()).toHaveTextContent(/^2\s*scooters on this map$/);
-  // The middle of the view is on the line, not in the Atlantic.
+  // The middle of the view is on the line, not in the Atlantic: Napier, 333 km off, is the nearest town, then Tauranga, 336.
   fireEvent.click(screen.getByRole('button', { name: 'Open the search' }));
-  expect(screen.getByTestId('cities').textContent!.split(', ')[0]).toBe('Tauranga');
+  expect(screen.getByTestId('cities').textContent!.split(', ').slice(0, 2)).toEqual(['Napier', 'Tauranga']);
 });
 
 it('locates from the scooter card without moving the map away from the scooter', async () => {

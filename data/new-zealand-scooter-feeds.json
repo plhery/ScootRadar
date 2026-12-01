@@ -272,6 +272,28 @@
       "discoveryUrl": "https://prod-api.joltscooters.co.nz/api/gbfs/selwyn/gbfs.json"
     },
     {
+      "id": "jolt_nz_napier",
+      "country": "NZ",
+      "provider": "jolt",
+      "city": "Napier",
+      "region": "HKB",
+      "timeZone": "Pacific/Auckland",
+      "center": [
+        -39.4926,
+        176.9142
+      ],
+      "bounds": {
+        "south": -39.5533,
+        "north": -39.4522,
+        "west": 176.8315,
+        "east": 176.9306
+      },
+      "discoveryUrl": "https://prod-api.joltscooters.co.nz/api/gbfs/napier/gbfs.json",
+      "aliases": [
+        "Ahuriri"
+      ]
+    },
+    {
       "id": "lime_nz_app_auckland",
       "provider": "lime",
       "city": "Auckland",

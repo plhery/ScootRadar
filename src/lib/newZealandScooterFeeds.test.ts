@@ -61,6 +61,7 @@ describe('New Zealand', () => {
       ['flamingo_nz_waimakariri', 'https://data.rideflamingo.com/gbfs/3/waimakariri/gbfs.json'],
       ['jolt_nz_new_plymouth', 'https://prod-api.joltscooters.co.nz/api/gbfs/new_plymouth/gbfs.json'],
       ['jolt_nz_selwyn', 'https://prod-api.joltscooters.co.nz/api/gbfs/selwyn/gbfs.json'],
+      ['jolt_nz_napier', 'https://prod-api.joltscooters.co.nz/api/gbfs/napier/gbfs.json'],
     ]);
     // Lime publishes no feed here: its rider map, read in small groups, since 26 October 2026.
     expect([...new Set(nz.filter(entry => entry.limeAppMap).map(entry => entry.city))])
@@ -74,7 +75,8 @@ describe('New Zealand', () => {
     expect(serviceAreas(system('flamingo_nz_waimakariri')).map(area => area.city)).toEqual(['Rangiora', 'Kaiapoi']);
     expect(REGIONAL_SCOOTER_CITIES.filter(entry => entry.country === 'NZ').map(entry => entry.id)).toEqual([
       'nz:auk:Auckland', 'nz:can:Christchurch', 'nz:wgn:Wellington', 'nz:wgn:Porirua', 'nz:ota:Dunedin', 'nz:bop:Tauranga',
-      'nz:mwt:Palmerston North', 'nz:can:Rangiora', 'nz:can:Kaiapoi', 'nz:tki:New Plymouth', 'nz:can:Rolleston', 'nz:wko:Hamilton',
+      'nz:mwt:Palmerston North', 'nz:can:Rangiora', 'nz:can:Kaiapoi', 'nz:tki:New Plymouth', 'nz:can:Rolleston', 'nz:hkb:Napier',
+      'nz:wko:Hamilton',
     ]);
     // Its regions say which town is meant, but its totals are the country's and its towns go by their own names.
     expect(COUNTRY_REGIONS.NZ).toMatchObject({ showInCityNames: false, totals: false });
@@ -160,6 +162,7 @@ describe('New Zealand', () => {
     ['Palmerston North, Manawatū-Whanganui', 'Palmerston North'], ['Palmerston North Manawatu-Whanganui', 'Palmerston North'],
     ['Porirua', 'Porirua'], ['Kaiapoi', 'Kaiapoi'], ['Rangiora', 'Rangiora'], ['New Plymouth', 'New Plymouth'], ['Ngāmotu', 'New Plymouth'],
     ['Ngamotu', 'New Plymouth'], ['New Plymouth, Taranaki', 'New Plymouth'], ['Rolleston, NZ', 'Rolleston'],
+    ['Napier', 'Napier'], ['Ahuriri', 'Napier'], ['Napier, Hawke\'s Bay', 'Napier'],
   ])('finds "%s" as %s', (query, title) => {
     expect(namedCities(query)[0]).toMatchObject({ city: { title, subtitle: 'New Zealand' } });
   });

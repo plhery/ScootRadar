@@ -487,6 +487,7 @@ export const COUNTRY_REGIONS: Partial<Record<CountryCode, {
     { code: "AUK", name: "Auckland" },
     { code: "BOP", name: "Bay of Plenty" },
     { code: "CAN", name: "Canterbury" },
+    { code: "HKB", name: "Hawke's Bay" },
     { code: "MWT", name: "Manawatū-Whanganui" },
     { code: "OTA", name: "Otago" },
     { code: "TKI", name: "Taranaki" },

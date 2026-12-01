@@ -205,7 +205,7 @@
     "color": "#1a1a1a",
     "initial": "J",
     "systemIds": { "prefixes": ["jolt"] },
-    "rental": { "schemes": [], "hosts": ["joltscooters.co.nz"], "note": "JOLT, in New Plymouth and Rolleston, links each scooter by a uuid on its own site." }
+    "rental": { "schemes": [], "hosts": ["joltscooters.co.nz"], "note": "JOLT, in New Plymouth, Rolleston and Napier, links each scooter by a uuid on its own site." }
   },
   {
     "key": "qick",

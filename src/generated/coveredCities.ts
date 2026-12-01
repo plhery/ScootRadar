@@ -822,6 +822,7 @@ export const COVERED_CITY_ROWS: readonly CoveredCityRow[] = [
   ["nz:can:Kaiapoi","Kaiapoi","NZ",-43.3796,172.6594],
   ["nz:tki:New Plymouth","New Plymouth","NZ",-39.0572,174.0752],
   ["nz:can:Rolleston","Rolleston","NZ",-43.5956,172.382],
+  ["nz:hkb:Napier","Napier","NZ",-39.4926,176.9142],
   ["nz:wko:Hamilton","Hamilton","NZ",-37.78333,175.28333],
   ["cr:Tamarindo","Tamarindo","CR",10.2984,-85.84],
   ["bq:Kralendijk","Kralendijk","BQ",12.1473,-68.274],

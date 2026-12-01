@@ -1334,18 +1334,18 @@ banned shared scooters, and feeds that were empty when checked.
     and Bird's nationwide `israel` feed has no scooter in any of the three.
 - **New Zealand** ([guide](new-zealand-scooter-feeds.md#known-gaps)):
   Flamingo in Auckland, Christchurch, Wellington, Dunedin, Tauranga,
-  Palmerston North, Porirua, Rangiora and Kaiapoi, JOLT in New Plymouth
-  and Rolleston, and Lime in Auckland, Christchurch, Hamilton, Wellington and
+  Palmerston North, Porirua, Rangiora and Kaiapoi, JOLT in New Plymouth,
+  Rolleston and Napier (since 1 December 2026), and Lime in Auckland, Christchurch, Hamilton, Wellington and
   Palmerston North, from its rider map since 26 October 2026, are covered.
   - **JOLT `hutt_valley`:** 30 scooters in Lower Hutt and 14 in Upper Hutt
     in the median poll, none ridden in polls on the evening of Thursday 15
     October and the morning of Friday 16 October 2026, the commute included.
     On Sunday 18 October, from 14:28 to 15:18 New Zealand time, it held no
-    scooter at all. See [Dates to check again](#dates-to-check-again).
-  - **JOLT `napier`:** 53 zones and no scooter; not in the registry.
-  - **Too few rides:** Lincoln, in JOLT's `selwyn` feed (about 9 scooters),
-    and Woodend and Pegasus, in Flamingo's `waimakariri` feed (about 5),
-    none ridden. The map drops their scooters rather than count them under
+    scooter at all. On the morning of Wednesday 2 December, 37 and 21, and
+    none ridden in 38 polls. See [Dates to check again](#dates-to-check-again).
+  - **Too few rides:** Lincoln, in JOLT's `selwyn` feed (about 9 scooters in
+    October, none ridden; 13 and one ride on 2 December), and Woodend and
+    Pegasus, in Flamingo's `waimakariri` feed (about 5), none ridden. The map drops their scooters rather than count them under
     Rolleston or Rangiora.
   - **Hamilton's zones:** the council sends riders to the operator's app for
     its no-riding and no-parking areas
@@ -1800,15 +1800,23 @@ Bonaire had feeds to add. Survey files are in
   Bolt's GBFS, on request; look there for Lime and Bird too. Look on
   Germany's Mobilithek for Bolt, Voi and Lime outside Baden-Württemberg. So may Slovenia, for Ljubljana: look
   for Bolt's feed 359 there, or at `mds.bolt.eu`, and for an official Kvik
-  feed. On 18 October 2026 none of these access points held vehicle
+  feed. On 18 October 2026 none of these access points held scooter
   positions: Austria, Bulgaria, Czechia, Denmark, Estonia, Finland, Greece,
   Ireland, Italy, Lithuania, Luxembourg, the Netherlands, Poland, Romania,
-  Slovakia and Slovenia. Check them all between 2 and 15 December.
-- **1 December 2026:** JOLT in New Zealand: `hutt_valley` again, which held
-  no scooter on the afternoon of Sunday 18 October; `napier`, which had no
-  scooter; and Lincoln, in
-  `selwyn`, with about 9 scooters none rode. Poll each on a weekday morning
-  and a weekend afternoon, New Zealand time.
+  Slovakia and Slovenia. On 1 December 2026, from 20:10 to 20:31 UTC, still
+  none of them, nor Spain's, Portugal's or Germany's, listed scooters. The
+  Netherlands' national feed (CROW, open) has bikes, cargo bikes, mopeds and
+  cars but no scooter, though its listing names scooter sharing; Ireland's
+  has had Dublin's three bike shares since 2022; Germany's Mobilithek relays
+  the NRW hub's Bolt, Voi, Lime and Dott feeds on registration and approval
+  only; Bulgaria's new access point (sipbg.gov.bg/bgnap) has public transport
+  only. Check them all again by 15 December.
+- **5 December 2026:** JOLT in New Zealand: `hutt_valley`, which held no
+  scooter on the afternoon of Sunday 18 October and had none ridden on the
+  morning of Wednesday 2 December, and Lincoln, in `selwyn`, with 13 scooters
+  and one ride that morning. Poll both on a weekend afternoon, New Zealand
+  time: 01:00 to 04:00 UTC on Saturday 5 or Sunday 6 December. Napier, empty
+  in October, had 29 scooters and 6 rides on 2 December and was added.
 - **15 December 2026:** Spin Auburn, Alabama (`spin_us_app_auburn`, Bird's
   rider map). It held 110 to 122 scooters until the sweep of Saturday 7
   November 2026, a college football day, and none on 7 or 8 November, then
