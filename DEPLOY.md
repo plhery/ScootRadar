@@ -398,6 +398,14 @@ app name and canonical domain are ScootRadar and `scootradar.com`.
 - Repository: `plhery/ScootRadar`, branch `production-cache`, Dockerfile `/server/Dockerfile`.
 - Origin: `https://scooter-data.plhery.com`, container port 3001.
 - Persistent named volume: `mouc13tsnvylg0v9ee9wp5v5-scooter-snapshots`, mounted at `/data`.
+  The snapshot is saved every minute and on shutdown in `/data/snapshot/`, a feed to a file
+  (`feeds/`), with the feeds in order in `head.json` and the city totals in `overview.json`;
+  a save writes only the feeds that changed, logged as `snapshot_saved` (feeds written,
+  bytes, milliseconds). Until December 2026 it was the one file `/data/scooters.json`, all
+  320 MB of it rewritten every minute (460 GB a day). The first start of the folder's
+  version reads that file, saves the folder and removes it; an image from before reads
+  only the file, so rolled back to, it starts with no scooters and collects them again,
+  and its file, more recent than the folder, is what the next start reads.
 - Resource limits: 2 CPUs, 3072 MiB, set in the application's Resource Limits
   (`limits_cpus` in Coolify's database), which every deploy applies. No host port is
   exposed. It had one CPU until 14 November 2026, when the kernel's throttling of

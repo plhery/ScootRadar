@@ -1,13 +1,14 @@
 import { randomUUID } from 'node:crypto';
 import { createWriteStream } from 'node:fs';
-import { mkdir, open, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { mkdir, open, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pipeline } from 'node:stream/promises';
-import type { MobilitySnapshot } from '../src/lib/scooterSnapshots';
+import type { FeedSnapshot, MobilitySnapshot } from '../src/lib/scooterSnapshots';
 import type { FeedStateEntry } from './feedStateLog';
 
-// The snapshot is saved as one JSON document, so that any version of the cache can read it, but
-// written a feed at a time, one feed to a line, and read back the same way:
+// The cache saved the snapshot as one file until December 2026 (createSnapshotStore now): one JSON
+// document, so that any version of the cache could read it, written a feed at a time, one feed to a
+// line, and read back the same way:
 //
 //   {"version":1,"updatedAt":…,"overview":{…},"feeds":[
 //   {…the first feed…},
@@ -27,7 +28,7 @@ function isSnapshot(value: unknown): value is MobilitySnapshot {
   return snapshot?.version === 1 && Array.isArray(snapshot.feeds) && Array.isArray(snapshot.overview?.cities);
 }
 
-/** Writes the snapshot to the path, a feed at a time. */
+/** Writes the snapshot to the path, a feed at a time, as the cache did until December 2026. */
 export async function writeSnapshot(path: string, snapshot: MobilitySnapshot): Promise<void> {
   const { feeds, ...rest } = snapshot;
   // Each line is written once the file has taken the one before.
@@ -45,7 +46,8 @@ export async function writeSnapshot(path: string, snapshot: MobilitySnapshot): P
 /**
  * Reads a snapshot writeSnapshot wrote, a feed at a time, or one saved whole by an earlier
  * version: null if it is of another version, which the cache leaves to be replaced. Rejects a
- * file cut short or not JSON.
+ * file cut short or not JSON. The cache reads one once, when it first runs with createSnapshotStore,
+ * or after a version that wrote it ran again.
  */
 export async function readSnapshot(path: string): Promise<MobilitySnapshot | null> {
   const file = await open(path);
@@ -74,6 +76,182 @@ export async function readSnapshot(path: string): Promise<MobilitySnapshot | nul
   if (!head || !ended) throw new Error('Snapshot file is cut short');
   const snapshot = { ...head, feeds };
   return isSnapshot(snapshot) ? snapshot : null;
+}
+
+// The snapshot is saved as a folder, a feed to a file, so that a save writes only the feeds that
+// changed since the last. Saved whole every minute, the one file was 320 MB on 1 December 2026, 460 GB
+// written a day, each save 2.2 to 2.7 seconds, when some 60 of the 7,900 feeds, 13 MB, changed in a
+// minute:
+//
+//   head.json                          {"version":1,"updatedAt":…,"feeds":["france:dott_fr_lyon",…]}
+//   overview.json                      the city totals, written when they are built again (hourly)
+//   feeds/france%3Adott_fr_lyon.json   a feed, written when it changed
+//
+// Each file is written whole into the temporary folder and renamed into place (saveAtomically): the
+// city totals and the feeds that changed first, then the head, which lists the feeds in order, then
+// the files of the feeds that left are removed. A save cut short leaves every file whole, as it was
+// or as it is now, and a snapshot made of them: a feed not in the head yet is collected again, and one
+// whose file is gone is left out.
+
+/** What a save of the snapshot wrote. */
+export interface SnapshotSaved {
+  /** The feeds in the snapshot, those written, and those whose file was removed as they left it. */
+  feeds: number;
+  written: number;
+  removed: number;
+  /** The bytes written, with the head and the city totals. */
+  bytes: number;
+}
+
+export interface SnapshotStore {
+  /**
+   * Reads the snapshot saved, or the one file an earlier version saved if that is more recent: null if
+   * none was saved, or saved by another version. Its feeds count as saved: the next save writes only
+   * those changed since. Rejects a head or city totals not JSON.
+   */
+  restore(): Promise<MobilitySnapshot | null>;
+  /**
+   * Saves the snapshot as `kept` keeps each feed (retained), writing only the feeds that changed since
+   * they were saved or restored, and removes the one file an earlier version saved once it has.
+   */
+  save(snapshot: MobilitySnapshot, kept: (feed: FeedSnapshot) => FeedSnapshot): Promise<SnapshotSaved>;
+}
+
+const STORE_VERSION = 1;
+const feedFile = (id: string) => `${encodeURIComponent(id)}.json`;
+
+// Each object a fingerprint names, by a number of its own, which does not keep it alive.
+const objectNumbers = new WeakMap<object, number>();
+let objects = 0;
+function token(value: unknown): string {
+  if (value === null || typeof value !== 'object') return JSON.stringify(value) ?? '-';
+  let number = objectNumbers.get(value);
+  if (number === undefined) objectNumbers.set(value, number = ++objects);
+  return `#${number}`;
+}
+
+/**
+ * What a feed's file holds: the record's fields but its sweep, which is not saved, each object by which
+ * it is, as a record's fields are replaced and never changed in place (a sweep under way replaces the
+ * record with its sweep alone changed); and which of its data the save drops past its cap (retained).
+ */
+function fingerprint(feed: FeedSnapshot, kept: FeedSnapshot): string {
+  let text = `${kept.vehicles === feed.vehicles ? '' : 'v'}${kept.parking === feed.parking ? '' : 'p'}`;
+  for (const [key, value] of Object.entries(feed)) if (key !== 'sweep') text += `,${key}=${token(value)}`;
+  return text;
+}
+
+const missing = (error: unknown) => (error as NodeJS.ErrnoException).code === 'ENOENT';
+
+/**
+ * The snapshot saved in `directory`, through `temporaryDirectory` on the same volume; `legacyPath` is
+ * the one file the cache saved it as before, read if more recent than the folder, and removed once the
+ * folder has been saved.
+ */
+export function createSnapshotStore(directory: string, temporaryDirectory: string, legacyPath?: string): SnapshotStore {
+  const headPath = join(directory, 'head.json');
+  const overviewPath = join(directory, 'overview.json');
+  const feedsDirectory = join(directory, 'feeds');
+  // What each feed's file holds (fingerprint), and the city totals'.
+  const savedAs = new Map<string, string>();
+  let overviewWritten: string | undefined;
+  // The one file of an earlier version, removed at the first save.
+  let legacyLeft = false;
+  // Files of feeds the head does not list, as a save cut short leaves: removed at the first save.
+  let straysLeft = true;
+
+  async function restoreFolder(): Promise<MobilitySnapshot | null> {
+    let head: { version?: unknown; updatedAt?: unknown; feeds?: unknown };
+    try {
+      head = JSON.parse(await readFile(headPath, 'utf8'));
+    } catch (error) {
+      if (missing(error)) return null;
+      throw error;
+    }
+    if (head?.version !== STORE_VERSION || typeof head.updatedAt !== 'number' || !Array.isArray(head.feeds)) return null;
+    const overview = JSON.parse(await readFile(overviewPath, 'utf8')) as MobilitySnapshot['overview'];
+    const ids = head.feeds.filter((id): id is string => typeof id === 'string');
+    const feeds: (FeedSnapshot | undefined)[] = new Array(ids.length);
+    let next = 0, unreadable = 0;
+    // A few files at a time: thousands at once would hold as many buffers.
+    await Promise.all(Array.from({ length: 8 }, async () => {
+      while (next < ids.length) {
+        const index = next++;
+        try {
+          const feed = JSON.parse(await readFile(join(feedsDirectory, feedFile(ids[index])), 'utf8')) as FeedSnapshot;
+          if (feed?.id === ids[index] && Array.isArray(feed.vehicles)) feeds[index] = feed;
+          else unreadable++;
+        } catch (error) {
+          if (!missing(error)) unreadable++;
+        }
+      }
+    }));
+    if (unreadable) console.error(`Snapshot restore left out ${unreadable} unreadable feeds`);
+    const snapshot = { version: 1 as const, updatedAt: head.updatedAt, overview,
+      feeds: feeds.filter((feed): feed is FeedSnapshot => feed !== undefined) };
+    if (!isSnapshot(snapshot)) return null;
+    for (const feed of snapshot.feeds) savedAs.set(feed.id, fingerprint(feed, feed));
+    overviewWritten = token(overview);
+    return snapshot;
+  }
+
+  async function write(path: string, name: string, text: string) {
+    await saveAtomically(path, temporaryDirectory, name, temporaryPath => writeFile(temporaryPath, text));
+    return Buffer.byteLength(text);
+  }
+
+  return {
+    async restore() {
+      const [legacy, head] = await Promise.all([legacyPath, headPath].map(path => path
+        ? stat(path).then(stats => stats.mtimeMs, error => { if (missing(error)) return undefined; throw error; }) : undefined));
+      legacyLeft = legacy !== undefined;
+      // Saved by an earlier version, after the folder if there is one: a version rolled back to.
+      if (legacyPath && legacy !== undefined && (head === undefined || legacy > head)) return readSnapshot(legacyPath);
+      return restoreFolder();
+    },
+
+    async save(snapshot, kept) {
+      await mkdir(feedsDirectory, { recursive: true });
+      const ids = new Set<string>();
+      let written = 0, bytes = 0;
+      const overview = token(snapshot.overview);
+      if (overview !== overviewWritten) {
+        bytes += await write(overviewPath, 'overview', `${JSON.stringify(snapshot.overview)}\n`);
+        overviewWritten = overview;
+      }
+      for (const feed of snapshot.feeds) {
+        ids.add(feed.id);
+        const saved = kept(feed);
+        const print = fingerprint(feed, saved);
+        if (savedAs.get(feed.id) === print) continue;
+        // A sweep under way is not kept: a restart ends it.
+        bytes += await write(join(feedsDirectory, feedFile(feed.id)), 'feed',
+          `${JSON.stringify(saved.sweep ? { ...saved, sweep: undefined } : saved)}\n`);
+        savedAs.set(feed.id, print);
+        written++;
+      }
+      bytes += await write(headPath, 'head', `${JSON.stringify({ version: STORE_VERSION, updatedAt: snapshot.updatedAt, feeds: [...ids] })}\n`);
+      let removed = 0;
+      for (const id of savedAs.keys()) {
+        if (ids.has(id)) continue;
+        await rm(join(feedsDirectory, feedFile(id)), { force: true });
+        savedAs.delete(id);
+        removed++;
+      }
+      if (straysLeft) {
+        const files = new Set([...ids].map(feedFile));
+        for (const name of await readdir(feedsDirectory)) {
+          if (!files.has(name)) await rm(join(feedsDirectory, name), { force: true });
+        }
+        straysLeft = false;
+      }
+      if (legacyLeft && legacyPath) {
+        await rm(legacyPath, { force: true });
+        legacyLeft = false;
+      }
+      return { feeds: ids.size, written, removed, bytes };
+    },
+  };
 }
 
 // The feed states (createFeedStateLog) are saved beside the snapshot, with it, as one JSON document

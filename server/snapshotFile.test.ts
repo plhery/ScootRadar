@@ -1,10 +1,11 @@
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, readdir, readFile, rm, stat, utimes, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { FeedSnapshot, MobilitySnapshot } from '../src/lib/scooterSnapshots';
+import { retained } from './cadence';
 import type { FeedStateEntry } from './feedStateLog';
-import { FEED_STATES_MAX_AGE_MS, readFeedStates, readSnapshot, writeFeedStates, writeSnapshot } from './snapshotFile';
+import { createSnapshotStore, FEED_STATES_MAX_AGE_MS, readFeedStates, readSnapshot, writeFeedStates, writeSnapshot } from './snapshotFile';
 
 const feed = (id: string, name = 'Lyon'): FeedSnapshot => ({
   id, source: 'france', provider: 'dott', coverage: [{ south: 45.7, west: 4.8, north: 45.8, east: 4.9 }],
@@ -23,6 +24,123 @@ beforeEach(async () => { directory = await mkdtemp(join(tmpdir(), 'scootradar-sn
 afterEach(async () => { await rm(directory, { recursive: true, force: true }); });
 
 describe('the saved snapshot', () => {
+  const store = () => createSnapshotStore(join(directory, 'snapshot'), join(directory, 'tmp'), join(directory, 'scooters.json'));
+  const feedsDirectory = () => join(directory, 'snapshot', 'feeds');
+  const asSaved = (feed: FeedSnapshot) => feed;
+  const ids = (saved: MobilitySnapshot | null) => saved?.feeds.map(({ id }) => id);
+
+  it('is saved a feed to a file and restored as it was, in its order', async () => {
+    // A line break or a name outside Latin-1 inside a feed stays inside its file.
+    const saved = snapshot([feed('fr:b', 'Rue de la\nRépublique'), feed('fr:a'), feed('ua:c', 'Хрещатик')]);
+    expect(await store().save(saved, asSaved)).toMatchObject({ feeds: 3, written: 3, removed: 0 });
+    expect((await readdir(feedsDirectory())).sort()).toEqual(['fr%3Aa.json', 'fr%3Ab.json', 'ua%3Ac.json']);
+    expect(await readdir(join(directory, 'tmp'))).toEqual([]);
+    expect(await store().restore()).toEqual(saved);
+  });
+
+  it('writes only the feeds changed since they were saved or restored, and the city totals when built again', async () => {
+    const [a, b, c] = [feed('fr:a'), feed('fr:b'), feed('fr:c')];
+    const first = store();
+    const saved = snapshot([a, b, c]);
+    await first.save(saved, asSaved);
+    // Collected again, b is written; a sweep under way, which is not saved, writes nothing.
+    const collected = { ...b, attemptedAt: 5_000 };
+    const sweeping = { ...a, sweep: { startedAt: 4_000, vehicles: [], swept: [] } };
+    const written = await first.save({ ...saved, updatedAt: 6_000, feeds: [sweeping, collected, c] }, asSaved);
+    const size = async (...path: string[]) => (await stat(join(directory, 'snapshot', ...path))).size;
+    expect(written).toEqual({ feeds: 3, written: 1, removed: 0, bytes: await size('feeds', 'fr%3Ab.json') + await size('head.json') });
+    // A cache restarted writes none of what it restored, until the city totals are built again.
+    const second = store();
+    const restored = (await second.restore())!;
+    expect(restored).toEqual({ ...saved, updatedAt: 6_000, feeds: [a, collected, c] });
+    expect(await second.save(restored, asSaved)).toMatchObject({ written: 0, bytes: await size('head.json') });
+    const overview = { ...restored.overview, generatedAt: 7_000 };
+    expect(await second.save({ ...restored, overview }, asSaved))
+      .toMatchObject({ written: 0, bytes: await size('head.json') + await size('overview.json') });
+    expect((await store().restore())!.overview).toEqual(overview);
+  });
+
+  it('drops the data past its cap, and writes a feed again when its data passes it', async () => {
+    const capped = feed('us:bird_us_a'), other = feed('fr:a');
+    let at = capped.observedAt + 10 * 60_000;
+    const kept = (feed: FeedSnapshot) => retained(feed, at, feed.id === capped.id ? 15 * 60_000 : undefined);
+    const saving = store();
+    expect(await saving.save(snapshot([capped, other]), kept)).toMatchObject({ written: 2 });
+    at = capped.observedAt + 16 * 60_000;
+    expect(await saving.save(snapshot([capped, other]), kept)).toMatchObject({ written: 1 });
+    expect(await saving.save(snapshot([capped, other]), kept)).toMatchObject({ written: 0 });
+    expect((await store().restore())!.feeds).toEqual([{ ...capped, vehicles: [] }, other]);
+  });
+
+  it('removes the files of the feeds that left it, and of those its head does not list', async () => {
+    await store().save(snapshot([feed('fr:a'), feed('fr:b')]), asSaved);
+    // A feed written by a save cut short before the head.
+    await writeFile(join(feedsDirectory(), 'fr%3Ax.json'), JSON.stringify(feed('fr:x')));
+    const restarted = store();
+    const restored = (await restarted.restore())!;
+    expect(ids(restored)).toEqual(['fr:a', 'fr:b']);
+    expect(await restarted.save({ ...restored, feeds: restored.feeds.slice(1) }, asSaved))
+      .toMatchObject({ feeds: 1, written: 0, removed: 1 });
+    expect(await readdir(feedsDirectory())).toEqual(['fr%3Ab.json']);
+    expect(ids(await store().restore())).toEqual(['fr:b']);
+  });
+
+  it('restores the feeds whose file is whole, and nothing without a head of its version', async () => {
+    const failed = vi.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      expect(await store().restore()).toBeNull();
+      await store().save(snapshot([feed('fr:a'), feed('fr:b'), feed('fr:c')]), asSaved);
+      await rm(join(feedsDirectory(), 'fr%3Aa.json'));
+      await writeFile(join(feedsDirectory(), 'fr%3Ac.json'), '{"id":');
+      expect(ids(await store().restore())).toEqual(['fr:b']);
+      expect(failed).toHaveBeenCalledWith('Snapshot restore left out 1 unreadable feeds');
+      const head = join(directory, 'snapshot', 'head.json');
+      await writeFile(head, JSON.stringify({ ...JSON.parse(await readFile(head, 'utf8')), version: 2 }));
+      expect(await store().restore()).toBeNull();
+      await writeFile(head, '{"version":');
+      await expect(store().restore()).rejects.toThrow(SyntaxError);
+    } finally {
+      failed.mockRestore();
+    }
+  });
+
+  it('reads the one file an earlier version saved, if more recent, and removes it once saved', async () => {
+    const legacy = join(directory, 'scooters.json');
+    const saved = snapshot([feed('fr:a'), feed('fr:b')]);
+    await writeSnapshot(legacy, saved);
+    const first = store();
+    const restored = (await first.restore())!;
+    expect(restored).toEqual(saved);
+    expect(await first.save(restored, asSaved)).toMatchObject({ written: 2 });
+    await expect(stat(legacy)).rejects.toMatchObject({ code: 'ENOENT' });
+    expect(await store().restore()).toEqual(saved);
+    // Saved again by a version rolled back to, after the folder.
+    const head = await stat(join(directory, 'snapshot', 'head.json'));
+    await writeSnapshot(legacy, snapshot([feed('fr:c')]));
+    await utimes(legacy, head.atime, new Date(head.mtimeMs + 1_000));
+    expect(ids(await store().restore())).toEqual(['fr:c']);
+    // Saved before the folder, it is not read, and goes at the next save.
+    await utimes(legacy, head.atime, new Date(head.mtimeMs - 1_000));
+    const third = store();
+    const folder = (await third.restore())!;
+    expect(ids(folder)).toEqual(['fr:a', 'fr:b']);
+    expect(await third.save(folder, asSaved)).toMatchObject({ written: 0 });
+    await expect(stat(legacy)).rejects.toMatchObject({ code: 'ENOENT' });
+  });
+
+  it('writes at the next save what a save that failed did not', async () => {
+    // A file where the temporary folder goes.
+    await writeFile(join(directory, 'tmp'), '');
+    const saving = store();
+    const saved = snapshot([feed('fr:a'), feed('fr:b')]);
+    await expect(saving.save(saved, asSaved)).rejects.toThrow();
+    await rm(join(directory, 'tmp'));
+    expect(await saving.save(saved, asSaved)).toMatchObject({ written: 2 });
+    expect(await store().restore()).toEqual(saved);
+  });
+});
+
+describe('the snapshot saved as one file, until December 2026', () => {
   it('is written a feed to a line and read back as it was', async () => {
     const path = join(directory, 'scooters.json');
     // A line break or a name outside Latin-1 inside a feed stays inside its line.

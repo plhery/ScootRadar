@@ -20,7 +20,7 @@ import { statusAge } from '../src/lib/feedValidation';
 import { FeedScheduler, restoredFrom, type CollectionAttention } from './feedScheduler';
 import { withinCollection } from './sweeps';
 import { COLD_WAIT_MS, createSnapshotServer } from './snapshotServer';
-import { readFeedStates, readSnapshot, saveAtomically, writeFeedStates, writeSnapshot } from './snapshotFile';
+import { createSnapshotStore, readFeedStates, saveAtomically, writeFeedStates } from './snapshotFile';
 import { collectSnapshotFeed } from './collectFeed';
 import { createFeedStateLog, expiredBeside, expiredReportDelay, feedState, restoredFailures, stalledAt, waitOutCurfew, type FeedCadence,
   type FeedFailure, type FeedStateEntry } from './feedStateLog';
@@ -103,11 +103,15 @@ for (const host of new Set(REGIONAL_SCOOTER_SYSTEMS.map(system => new URL(system
 }
 // Bird's, Spin's and Bolt's vehicles are not kept, nor served stale, past their licences' 15 minutes.
 for (const [host, capMs] of RETENTION_CAPS_MS) upstreamJsonCache.capHost(host, capMs);
+// Where the snapshot was saved as one file until December 2026: the folder that replaced it, and the
+// other files saved with it, are beside it.
 const snapshotPath = process.env.SCOOTER_SNAPSHOT_PATH ?? '/data/scooters.json';
 // Each save is written to a temporary file and renamed over the snapshot. The temporary file sits in
 // its own folder beside the snapshot, on the same volume so the rename stays atomic, which lets the
 // host's backup skip it: one vanishing while restic read it failed the backup on 19 Oct 2026.
 const temporaryDirectory = join(dirname(snapshotPath), 'tmp');
+// The snapshot, a feed to a file (createSnapshotStore).
+const snapshotStore = createSnapshotStore(join(dirname(snapshotPath), 'snapshot'), temporaryDirectory, snapshotPath);
 // Each feed's state, and any expiry Sentry is still to hear of, saved beside the snapshot with it
 // and restored after a restart (createFeedStateLog).
 const feedStatesPath = join(dirname(snapshotPath), 'feed-states.json');
@@ -125,9 +129,10 @@ const limePlansPath = join(dirname(snapshotPath), 'lime-plans.json');
 // (visitorLedger.ts), saved beside the snapshot with it and restored after a restart: a deploy gives no network its
 // 1,500 a day and 300 an hour again, but for the requests made after the old cache's last save.
 const visitorCountsPath = join(dirname(snapshotPath), 'visitor-counts.json');
-// The snapshot is saved a feed at a time (snapshotFile.ts), at most once a minute and on shutdown:
-// a restart loses at most a minute of collections, which it makes again. Saved whole every five
-// seconds, 150,000 vehicles took 0.6 s of every five, and 300,000 a gigabyte of memory each time.
+// The snapshot is saved a feed to a file, the feeds that changed (snapshotFile.ts), at most once a
+// minute and on shutdown: a restart loses at most a minute of collections, which it makes again. Saved
+// whole every five seconds, 150,000 vehicles took 0.6 s of every five, and 300,000 a gigabyte of memory
+// each time; saved whole every minute, 1.2 million took 2.5 s and wrote 320 MB, 460 GB a day.
 const SAVE_EVERY_MS = 60_000;
 // The snapshot's checks run every five seconds; each drops the capped data that would pass its cap
 // before the next.
@@ -246,7 +251,7 @@ let cappedOverview: MobilitySnapshot['overview'] | undefined;
 let baseRebuilding = false;
 const OVERVIEW_SLICE_MS = 20;
 try {
-  const persisted = await readSnapshot(snapshotPath);
+  const persisted = await snapshotStore.restore();
   if (persisted) {
     // Its capped feeds' data past its cap goes as soon as their definitions say which they are (setDefinitions).
     snapshot = persisted;
@@ -500,16 +505,18 @@ async function persist(final = false) {
   if (!final && now - savedAt < SAVE_EVERY_MS) return;
   dirty = false;
   savedAt = now;
-  // Saved at most every minute, the file holds no capped data that would pass its cap before the next
-  // save, a minute and the time it takes later, could replace it; nor the capped feeds' city totals,
-  // which a restart builds again from what it holds.
-  const saved = { ...snapshot, overview: baseOverview ?? snapshot.overview,
-    feeds: snapshot.feeds.map(feed => retained(feed, now + 2 * SAVE_EVERY_MS, retentionCap(feed.id))) };
+  // Saved at most every minute, the snapshot holds no capped data that would pass its cap before the
+  // next save, a minute and the time it takes later, could replace it; nor the capped feeds' city
+  // totals, which a restart builds again from what it holds.
+  const saved = { ...snapshot, overview: baseOverview ?? snapshot.overview };
+  const kept = (feed: FeedSnapshot) => retained(feed, now + 2 * SAVE_EVERY_MS, retentionCap(feed.id));
   const states = logFeedStates.saved(), discovered = discoveredAt, silences = workerSilences(now), looks = rydeViews?.savedLooks(now), sweeps = savedBirdSupplements(),
     ids = vehicleIds.saved(now, 2 * SAVE_EVERY_MS), plans = limePlans.saved(), networkCounts = visitors.savedCounts(now);
   persisting = (async () => {
     try {
-      await saveAtomically(snapshotPath, temporaryDirectory, 'scooters', path => writeSnapshot(path, saved));
+      const started = performance.now();
+      const written = await snapshotStore.save(saved, kept);
+      console.log(JSON.stringify({ event: 'snapshot_saved', ...written, ms: Math.round(performance.now() - started) }));
     } catch (error) {
       dirty = true;
       console.error('Snapshot persistence failed', error);
