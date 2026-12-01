@@ -63,6 +63,6 @@
 "places to return (bike station)" = "anclajes para devolver";
 "No dock (bike station)" = "Sin anclaje";
 "leave it at the spot (bike station)" = "déjala en el punto";
-"Bike station closed notice" = "Cerrada: ahora no se puede coger ni devolver ninguna bici aquí.";
+"Bike station closed notice" = "Cerrada: ahora no se puede sacar ni devolver ninguna bici aquí.";
 "Close station details (bike station)" = "Cerrar detalles de la estación";
 "show station details (bike station)" = "mostrar los detalles de la estación";

@@ -2693,7 +2693,7 @@ const dictionaries: Record<AppLocale, Dictionary> = {
     'station.figure.docks.other': 'anclajes para devolver',
     'station.noDock': 'Sin anclaje',
     'station.figure.noDock': 'déjala en el punto',
-    'station.closed': 'Cerrada: ahora no se puede coger ni devolver ninguna bici aquí.',
+    'station.closed': 'Cerrada: ahora no se puede sacar ni devolver ninguna bici aquí.',
     'station.close': 'Cerrar detalles de la estación',
   },
   is: {
