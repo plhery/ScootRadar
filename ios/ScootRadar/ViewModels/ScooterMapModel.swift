@@ -551,6 +551,9 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     /// be merged again each time. Within it, the same are drawn.
     @ObservationIgnored private var ruleZoneArea: GeoBounds?
     private(set) var mapScooters: [Scooter] = []
+    /// The scooters shown, filters applied, with the bikes docked at a station whose sign is drawn, which `mapScooters`
+    /// leaves to the sign: the nearest of them leads the dock, as on the website and on Android.
+    private(set) var leadScooters: [Scooter] = []
     private(set) var mapScootersRevision = 0
     private(set) var mapClusters: [ScooterCluster] = []
     private(set) var mapClustersRevision = 0
@@ -850,7 +853,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     /// map and every scooter has its own dot, as on the web.
     var dockLead: ScooterDockLead? {
         ScooterDockLead.nearest(
-            of: mapScooters,
+            of: leadScooters,
             from: activeOrigin?.point,
             in: viewport,
             grouped: responseMetadata?.mode == "clusters" || ScooterClusteringPolicy.shouldCluster(at: viewportZoom),
@@ -1958,6 +1961,11 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
             enabledProviders: enabledProviders,
             kinds: vehicleChoice
         )
+        var lead = next
+        if let held = walk?.heldScooter, !lead.contains(where: { $0.id == held.id }) {
+            lead.append(held)
+        }
+        if lead != leadScooters { leadScooters = lead }
         // A bike docked at a station whose sign is drawn is counted on the sign, not drawn itself, but for the one
         // whose card is open.
         if !mapStations.isEmpty {

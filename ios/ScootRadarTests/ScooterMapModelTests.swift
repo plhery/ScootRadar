@@ -2553,8 +2553,10 @@ extension ScooterMapModelTests {
         XCTAssertEqual(model.stations, [station])
         XCTAssertEqual(model.mapStations, [station])
         XCTAssertEqual(model.mapScooters.map(\.id), [free.id])
-        // Its bikes are counted as before: the sign hides a dot, not a bike.
+        // Its bikes are counted as before: the sign hides a dot, not a bike, and the dock's lead still finds it, as
+        // the website's and Android's do.
         XCTAssertEqual(model.visibleCount, 2)
+        XCTAssertEqual(Set(model.leadScooters.map(\.id)), [docked.id, free.id])
 
         // The docked bike whose card is open is drawn, until its card closes.
         model.selectScooter(docked.id)
