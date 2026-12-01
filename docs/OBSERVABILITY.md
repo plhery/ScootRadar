@@ -297,6 +297,14 @@ those not from sharedmobility.ch (see [Empty feeds](#empty-feeds)):
   From 30 November 04:30 UTC to the same time on 1 December, 19 of the 22 holds outside a
   start began with a scrape. Since then (`server/metrics.ts`), each list of vehicles is
   counted once, and each feed's labels are written once.
+  Each start holds the loop once, 1.0 to 1.7 seconds, from the volume's claim until the
+  server listens, so no request waits behind it; `event_loop_held` says so two seconds
+  later, as it always waits that long. `startup_steps` splits it: at 22:08 UTC on 1
+  December 2026, 763 ms listing the feeds (the national ones of the saved snapshot and the
+  catalogs', with their app collectors), 341 ms setting their definitions and the first
+  city totals, 27 ms starting the scheduler. The same work after each hourly discovery
+  holds it for less than a second, as no other hold shows it: most of the start's is
+  first-run work, and none is worth moving off the main thread.
 
 Counters start at zero with the process; the dashboard's "Deploys" annotation marks
 restarts.
