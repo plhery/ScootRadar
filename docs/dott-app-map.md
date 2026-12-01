@@ -31,6 +31,9 @@ The catalog adds 157 app-backed regions and 69,570 scooters from that sweep:
 | Italy | 16 |
 | Poland | 37 |
 
+Dott left Hungary in November 2026, and its five Hungarian regions were
+retired on 1 December ([Hungarian feeds](hungarian-scooter-feeds.md)).
+
 Bochum was also live again through public GBFS and uses that richer source.
 Previously excluded small Norwegian, Saudi and Emirati fleets retain their
 existing audit decisions. Paris's single scooter was excluded: the city's

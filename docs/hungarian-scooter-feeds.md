@@ -19,6 +19,21 @@ Szigetszentmiklós, across the Danube, is another region. Balaton North's one
 zone, Keszthely's, held no scooter near its centre at midnight; read it again
 by day.
 
+Update, 1 December 2026: Dott has left Hungary, and its five feeds, Budapest,
+Győr, Hatvan, Pápa and Dunaújváros, read from its app map, are retired. The
+cache counted about 1,050 scooters in Budapest on 25 October and 109 by 4
+November, when Budapest, Dunaújváros and Pápa went to none together; Hatvan
+listed none from 28 October and Győr, about 170 on 7 November, none from the
+morning of 24 November. All five still listed none on 1 December. Hungarian
+papers reported the exit on 9 November
+([Pénzcentrum](https://www.penzcentrum.hu/vallalkozas/20261109/ennyi-volt-ujabb-multi-vonul-ki-magyarorszagrol-november-15-evel-mindenhol-lehuzzak-a-rolot-1208723),
+[HVG](https://hvg.hu/cegauto/20261109_kivonul-magyarorszagrol-az-egyik-nagyobb-e-roller-szolgaltato-mar-el-is-tuntek-gepeik)):
+Budapest's scooters were gone, and service in the rest of the country ended
+by 15 November; Dott gave no reason. Lime and Hopp cover Hungary on; Hatvan,
+Pápa, Dunaújváros and Győr, where Dott was the only operator covered, leave
+the map. The weekly catalog check names a Dott region the catalog lacks, so a
+return would be reported.
+
 
 Verified 13 October 2026. The
 [MobilityData GBFS registry](https://github.com/MobilityData/gbfs/blob/master/systems.csv)
