@@ -1346,7 +1346,8 @@ private actor WalkStubAPI: ScooterAPIClient {
                               lastSeenClusters: response.lastSeenClusters, lastSeenProviders: response.lastSeenProviders,
                               providers: response.providers, batteryRanges: response.batteryRanges, meta: ScooterResponseMetadata(
                                 partial: false, failedSources: [], shownSince: Dictionary(uniqueKeysWithValues: providers.map { ($0, read) })
-                              ), parking: response.parking, clockOffset: response.clockOffset, maintenance: response.maintenance)
+                              ), parking: response.parking, stations: response.stations, clockOffset: response.clockOffset,
+                              maintenance: response.maintenance)
     }
 
     func setResponse(_ response: ScooterResponse) {

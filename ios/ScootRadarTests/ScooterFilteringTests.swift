@@ -1127,8 +1127,9 @@ final class ScooterFilteringTests: XCTestCase {
         XCTAssertTrue(view.accessibilityTraits.contains(.button))
         XCTAssertGreaterThanOrEqual(view.bounds.width, 44)
         XCTAssertGreaterThanOrEqual(view.bounds.height, 44)
-        // The foot's centre, 3 pt above the bottom of the marker, is on the station.
-        XCTAssertEqual(view.bounds.height / 2 + view.centerOffset.y, view.bounds.height - ScooterStationSignView.footInset)
+        // The foot's centre, 3 pt above the bottom of the marker, is on the station: MapKit moves a view down by a
+        // positive offset, so the coordinate stands at half the height less the offset.
+        XCTAssertEqual(view.bounds.height / 2 - view.centerOffset.y, view.bounds.height - ScooterStationSignView.footInset)
         XCTAssertEqual(view.look?.count, "3")
         XCTAssertFalse(view.look?.isSelected ?? true)
         XCTAssertNil(view.pillFrame)
