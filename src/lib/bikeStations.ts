@@ -39,8 +39,8 @@ function stationName(name: unknown, language: string): string {
 
 /**
  * A feed's stations, by their id in the feed, where it says how each is (its station status): a station with no status
- * is left out, unknown. A station rents when it says so and, if it has docks, is installed: Pony's virtual bays all say
- * is_installed false, and rent (1 December 2026). A virtual station is unnamed: Lime names its parking spots in Paris
+ * is left out, unknown, and so is a dock that says it is not installed. A station rents when it says so and, if it has
+ * docks, is installed: Pony's virtual bays all say is_installed false, and rent (1 December 2026). A virtual station is unnamed: Lime names its parking spots in Paris
  * "updated" and in Lille by codes ("PP49", "YAODY"), Pony its bays by theirs ("marseille_parking_M01_07_zid9OK2JXRU").
  */
 export function stationPlaces(
@@ -61,6 +61,8 @@ export function stationPlaces(
     const state = states.get(id);
     if (!state) continue;
     const virtual = station.is_virtual_station === true;
+    // A dock not installed is not on the street: Citi Bike lists 41 such, last heard of in 1970 (1 December 2026).
+    if (!virtual && (state.is_installed === false || state.is_installed === 0)) continue;
     const free = state.num_docks_available;
     const docks = virtual ? undefined : state.is_returning === false || state.is_returning === 0 ? 0
       : typeof free === 'number' && Number.isInteger(free) && free >= 0 ? free : undefined;

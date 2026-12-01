@@ -1288,6 +1288,19 @@ May 2026 request to make that permanent was undecided as far as found on
   The same feed's `num_scooters_available`, 1,033 then, is a count of Lyft's
   own that the map does not read. Biketown's stations in Portland held no
   scooter.
+- **Lyft's docked bikes** (`"dockedBikes": true`, since 1 December 2026;
+  [Stations](bikes-beta.md)): its station status counts the bikes docked at
+  each station by type, as Divvy's scooters, and its `free_bike_status` lists
+  only those left away from one. Each is a bike at its station, counted on the
+  station's sign, shown to a rider asking for bikes. At 18:00 UTC that day:
+  Citi Bike 34,608 at 2,463 stations renting, in Manhattan, Brooklyn, Queens,
+  the Bronx, Jersey City and Hoboken (`lyft_us_new_york`, feed `bkn`, a feed
+  of bikes alone, Queens and the Bronx being towns of scooters); Divvy 5,392
+  in Chicago; Capital Bikeshare 4,287 in its areas around Washington; Bay
+  Wheels 3,414 in San Francisco, whose area is the city's (its stations in
+  Oakland, Berkeley, Emeryville and San Jose wait); Biketown 605 e-bikes in
+  Portland. Citi Bike's 41 stations that say they are not installed, last heard
+  from in 1970, are left out. CoGo in Columbus (`cmh`) had no bike out.
 - **Spin:** GBFS 2.3. Nothing in its feeds names Spin but the host:
   `system_information` calls each system "provider null" and its town, its
   operator "Bird Rides, Inc.", which has owned Spin since 2023, and gives

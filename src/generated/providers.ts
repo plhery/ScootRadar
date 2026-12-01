@@ -54,6 +54,7 @@ const PROVIDER_DEFINITIONS = {
   mevo: { name: "MEVO", color: "#3b5bdb", initial: "Me", app: { link: "https://rowermevo.pl/", appStoreId: 6452801246 }, bikesOnly: true },
   donkey: { name: "Donkey Republic", color: "#c2410c", initial: "Do", bikesOnly: true },
   swabi: { name: "Swabi", color: "#5b6b80", initial: "Sb", bikesOnly: true },
+  velib: { name: "Vélib’", color: "#1a6fb8", initial: "Vé", app: { link: "https://www.velib-metropole.fr/", appStoreId: 577807727 }, bikesOnly: true },
 } as const;
 
 export type ProviderKey = keyof typeof PROVIDER_DEFINITIONS;
@@ -83,6 +84,7 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   binbin: {"prefixes":["binbin"]},
   swing: {"prefixes":["swing_"]},
   swabi: {"prefixes":["swabi_"]},
+  velib: {"prefixes":["velib_"]},
   beryl: {"prefixes":["beryl"]},
   hoppy: {"prefixes":["hoppy"]},
   saham: {"prefixes":["saham"]},
@@ -197,4 +199,8 @@ export const RENTAL_LINK_POLICIES: Record<string, RentalLinkPolicy> = {
   // Swabi, Stadtwerke Augsburg's bike share, runs on Fifteen's system: its feed links each bike on
   // this-product.com/swabi, the redirect Fifteen keeps for the apps it runs, which leads to Swabi's page for the bike.
   swabi: { schemes: [], httpsHosts: ["this-product.com"] },
+  // Vélib' Métropole, Paris's docked bike share (Smovengo for the Syndicat Autolib' et Vélib' Métropole). Its feed
+  // links no station or bike, and its site claims no app link (it answers 403 to the files that would): Open in opens
+  // the app's store page.
+  velib: { schemes: [], httpsHosts: [] },
 };

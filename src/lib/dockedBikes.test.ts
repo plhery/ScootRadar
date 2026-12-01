@@ -1,0 +1,163 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { DOCKED_BIKE_TYPE, DOCKED_EBIKE_TYPE, dockedVehicles, stationCounts, validateDockedStations, withStringIds } from './dockedBikes';
+import { REGIONAL_BIKE_CITIES, REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_CITIES, regionalCityId, regionalSource, serviceAreas } from './regionalScooterSystems';
+import { independentCollectableFeeds } from './scooterFeeds';
+import { buildCityOverview, querySnapshot, type FeedSnapshot, type MobilitySnapshot } from './scooterSnapshots';
+import { upstreamJsonCache } from './upstreamJsonCache';
+
+const response = (data: unknown) => new Response(JSON.stringify(data));
+beforeEach(() => upstreamJsonCache.clear());
+afterEach(() => { upstreamJsonCache.clear(); vi.unstubAllGlobals(); });
+
+describe('a docked share\'s counts', () => {
+  const lyftTypes = new Set(['1', '2', '3']);
+
+  it('are by the feed\'s types, else Vélib\'s two kinds, else its e-bikes among its bikes, else its bikes', () => {
+    // Citi Bike's: by type, a type the feed does not list left out.
+    expect(stationCounts({ vehicle_types_available: [{ vehicle_type_id: '1', count: 11 }, { vehicle_type_id: '2', count: 4 },
+      { vehicle_type_id: '9', count: 2 }, { vehicle_type_id: '3', count: 0 }], num_bikes_available: 17 }, lyftTypes))
+      .toEqual([['1', 11], ['2', 4]]);
+    // Vélib's, whose feed has no types.
+    expect(stationCounts({ num_bikes_available: 18, num_bikes_available_types: [{ mechanical: 12 }, { ebike: 6 }] }, new Set()))
+      .toEqual([[DOCKED_BIKE_TYPE, 12], [DOCKED_EBIKE_TYPE, 6]]);
+    expect(stationCounts({ num_bikes_available: 7, num_ebikes_available: 3 }, new Set())).toEqual([[DOCKED_BIKE_TYPE, 4], [DOCKED_EBIKE_TYPE, 3]]);
+    expect(stationCounts({ num_vehicles_available: 5 }, new Set())).toEqual([[DOCKED_BIKE_TYPE, 5]]);
+    expect(stationCounts({ num_bikes_available: -1, num_ebikes_available: 2.5 }, new Set())).toEqual([]);
+  });
+
+  it('make a vehicle each at a station that rents, numbered by kind, the scooters\' ids as before bikes', () => {
+    const information = { data: { stations: [
+      { station_id: 'a', lat: 40.75, lon: -73.98, rental_uris: { ios: 'https://bkn.lft.to/lastmile_qr_scan' } },
+      { station_id: 'shut', lat: 40.76, lon: -73.97 }, { station_id: 'gone', lat: 40.77, lon: -73.96 },
+      { station_id: 'huge', lat: 40.78, lon: -73.95 },
+    ] } };
+    const status = { data: { stations: [
+      { station_id: 'a', is_installed: 1 as const, is_renting: 1 as const, vehicle_types_available: [
+        { vehicle_type_id: '1', count: 2 }, { vehicle_type_id: '2', count: 1 }, { vehicle_type_id: '3', count: 2 }] },
+      { station_id: 'shut', is_installed: 1 as const, is_renting: 0 as const, vehicle_types_available: [{ vehicle_type_id: '1', count: 3 }] },
+      { station_id: 'gone', is_installed: 0 as const, is_renting: 0 as const, vehicle_types_available: [{ vehicle_type_id: '1', count: 3 }] },
+      { station_id: 'huge', is_installed: 1 as const, is_renting: 1 as const, vehicle_types_available: [
+        { vehicle_type_id: '1', count: 301 }, { vehicle_type_id: '3', count: 51 }, { vehicle_type_id: '2', count: 1 }] },
+    ] } };
+    const kinds = { '1': 'bike', '2': 'ebike', '3': 'scooter' } as const;
+    const docked = dockedVehicles(information, status, lyftTypes, typeId => kinds[typeId as keyof typeof kinds] ?? null);
+    expect(docked.map(vehicle => [vehicle.vehicle_id, vehicle.vehicle_type_id, vehicle.station_id])).toEqual([
+      ['station:a:bike:1', '1', 'a'], ['station:a:bike:2', '1', 'a'], ['station:a:ebike:1', '2', 'a'],
+      ['station:a:1', '3', 'a'], ['station:a:2', '3', 'a'], ['station:huge:ebike:1', '2', 'huge']]);
+    expect(docked[0]).toMatchObject({ lat: 40.75, lon: -73.98, rental_uris: { ios: 'https://bkn.lft.to/lastmile_qr_scan' } });
+    // Without its scooters (a share that docks none), the same bikes.
+    expect(dockedVehicles(information, status, lyftTypes, typeId => typeId === '3' ? null : kinds[typeId as keyof typeof kinds])
+      .map(vehicle => vehicle.vehicle_id)).toEqual(['station:a:bike:1', 'station:a:bike:2', 'station:a:ebike:1', 'station:huge:ebike:1']);
+  });
+
+  it('read Vélib\'s stations, numbered, and its time where it writes it', () => {
+    const feed = { lastUpdatedOther: 1796147514, data: { stations: [{ station_id: 213688169 }, { station_id: 'x' }] } };
+    expect(() => validateDockedStations(feed)).not.toThrow();
+    expect(withStringIds(feed).data.stations.map(station => station.station_id)).toEqual(['213688169', 'x']);
+    expect(() => validateDockedStations({ data: { stations: [{ station_id: 1.5 }] } })).toThrow('Invalid station ID');
+    expect(() => validateDockedStations({ data: {} })).toThrow('Station list is missing');
+  });
+});
+
+// Citi Bike, Lyft's docked share in New York and Jersey City: 34,600 bikes docked at 2,500 stations, none listed free.
+const citiBike = REGIONAL_BIKE_SYSTEMS.find(system => system.id === 'lyft_us_new_york')!;
+const feedId = `${regionalSource(citiBike)}:${citiBike.id}`;
+const base = 'https://gbfs.lyft.com/gbfs/2.3/bkn/en/';
+const link = 'https://bkn.lft.to/lastmile_qr_scan';
+const seconds = () => Math.floor(Date.now() / 1000);
+
+describe('a docked bike share', () => {
+  const stub = (format: 'lyft' | 'velib', statusAge = 0) => vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+    const feeds = format === 'lyft'
+      ? ['system_information', 'station_information', 'station_status', 'free_bike_status', 'vehicle_types']
+      : ['system_information', 'station_information', 'station_status'];
+    if (url === citiBike.discoveryUrl) return response({ version: '2.3', data: { en: { feeds: feeds.map(name => ({ name, url: `${base}${name}.json` })) } } });
+    if (format === 'lyft') {
+      if (url === `${base}vehicle_types.json`) return response({ version: '2.3', data: { vehicle_types: [
+        { vehicle_type_id: '1', form_factor: 'bicycle', propulsion_type: 'human' },
+        { vehicle_type_id: '2', form_factor: 'bicycle', propulsion_type: 'electric_assist' }] } });
+      if (url === `${base}free_bike_status.json`) return response({ version: '2.3', last_updated: seconds(), data: { bikes: [] } });
+      if (url === `${base}station_information.json`) return response({ version: '2.3', last_updated: seconds(), data: { stations: [
+        { station_id: 'times-sq', name: 'Broadway & W 41 St', lat: 40.7551, lon: -73.9866, capacity: 40, rental_uris: { ios: link, android: link } },
+        { station_id: 'closed', name: 'W 42 St & 8 Ave', lat: 40.7575, lon: -73.9900, capacity: 30 },
+        { station_id: 'removed', name: 'W 41 St & 8 Ave', lat: 40.7564, lon: -73.9897, capacity: 30 },
+      ] } });
+      if (url === `${base}station_status.json`) return response({ version: '2.3', last_updated: seconds() - statusAge, data: { stations: [
+        { station_id: 'times-sq', is_installed: 1, is_renting: 1, is_returning: 1, num_docks_available: 35, num_bikes_available: 5,
+          vehicle_types_available: [{ vehicle_type_id: '1', count: 3 }, { vehicle_type_id: '2', count: 2 }] },
+        { station_id: 'closed', is_installed: 1, is_renting: 0, is_returning: 0, num_docks_available: 0, num_bikes_available: 4,
+          vehicle_types_available: [{ vehicle_type_id: '1', count: 4 }] },
+        { station_id: 'removed', is_installed: 0, is_renting: 0, is_returning: 0, last_reported: 86400, num_bikes_available: 0 },
+      ] } });
+    } else {
+      // As Vélib' writes its feeds: numbered stations, its time as lastUpdatedOther, its bikes by its two kinds.
+      if (url === `${base}station_information.json`) return response({ lastUpdatedOther: seconds(), ttl: 3600, data: { stations: [
+        { station_id: 213688169, stationCode: '16107', name: 'Benjamin Godard - Victor Hugo', lat: 40.7551, lon: -73.9866, capacity: 35 }] } });
+      if (url === `${base}station_status.json`) return response({ lastUpdatedOther: seconds() - statusAge, ttl: 3600, data: { stations: [
+        { station_id: 213688169, num_bikes_available: 18, num_bikes_available_types: [{ mechanical: 12 }, { ebike: 6 }],
+          num_docks_available: 17, is_installed: 1, is_returning: 1, is_renting: 1, stationCode: '16107' }] } });
+    }
+    throw new Error(`Unexpected upstream ${url}`);
+  }));
+  const collect = () => independentCollectableFeeds().find(definition => definition.id === feedId)!.collect();
+
+  it('is a feed of bikes alone in New York\'s boroughs and Jersey City, Bronx and Queens those of the scooters', () => {
+    expect(citiBike).toMatchObject({ provider: 'lyft', bikesOnly: true, dockedBikes: true,
+      discoveryUrl: 'https://gbfs.lyft.com/gbfs/2.3/bkn/gbfs.json' });
+    expect(serviceAreas(citiBike).map(area => regionalCityId(citiBike, area))).toEqual(['us:ny:Manhattan', 'us:ny:Brooklyn', 'us:ny:Queens',
+      'us:ny:Bronx', 'us:nj:Jersey City', 'us:nj:Hoboken']);
+    expect(REGIONAL_SCOOTER_CITIES.filter(city => ['us:ny:Queens', 'us:ny:Bronx'].includes(city.id))).toHaveLength(2);
+    expect(REGIONAL_BIKE_CITIES.map(city => city.id)).toEqual(expect.arrayContaining(['us:ny:Manhattan', 'us:ny:Brooklyn',
+      'us:nj:Jersey City', 'us:nj:Hoboken']));
+    for (const id of ['lyft_us_san_francisco', 'lyft_us_washington']) {
+      expect(REGIONAL_BIKE_SYSTEMS.find(system => system.id === id)?.dockedBikes).toBe(true);
+    }
+  });
+
+  it('is collected as a bike at its station for each its station status counts, with its stations', async () => {
+    stub('lyft');
+    const collected = await collect();
+    expect(collected.vehicles.map(vehicle => [vehicle.vehicle_id, vehicle.vehicle_type, vehicle.station_id])).toEqual([
+      ['lyft_us_new_york:station:times-sq:bike:1', 'bike', 'lyft_us_new_york:times-sq'],
+      ['lyft_us_new_york:station:times-sq:bike:2', 'bike', 'lyft_us_new_york:times-sq'],
+      ['lyft_us_new_york:station:times-sq:bike:3', 'bike', 'lyft_us_new_york:times-sq'],
+      ['lyft_us_new_york:station:times-sq:ebike:1', 'ebike', 'lyft_us_new_york:times-sq'],
+      ['lyft_us_new_york:station:times-sq:ebike:2', 'ebike', 'lyft_us_new_york:times-sq']]);
+    expect(collected.vehicles[0]).toMatchObject({ provider: 'lyft', lat: 40.7551, lng: -73.9866, battery: null,
+      rental_uris: { ios: link, android: link, web: null } });
+    // The dock not installed is not on the street; the closed one is, grey.
+    expect(collected.stations?.map(station => [station.id, station.name, station.renting, station.docks])).toEqual([
+      ['lyft_us_new_york:times-sq', 'Broadway & W 41 St', true, 35], ['lyft_us_new_york:closed', 'W 42 St & 8 Ave', false, 0]]);
+
+    const record: FeedSnapshot = { id: feedId, source: regionalSource(citiBike), provider: 'lyft',
+      coverage: serviceAreas(citiBike).map(area => area.bounds), vehicles: collected.vehicles, stations: collected.stations,
+      observedAt: collected.observedAt!, attemptedAt: Date.now(), stale: false, failed: false, skipped: false };
+    const cached: MobilitySnapshot = { version: 1, updatedAt: Date.now(), feeds: [record], overview: buildCityOverview([record], Date.now()) };
+    const bounds = { south: 40.75, west: -73.995, north: 40.76, east: -73.98 };
+    const answer = querySnapshot(cached, { bounds, minBattery: 0, vehicleKinds: new Set(['bike'] as const) }, 17, Date.now());
+    expect(answer.stations?.map(({ id, bikes, ebikes, renting }) => [id, bikes, ebikes, renting])).toEqual([
+      ['lyft_us_new_york:times-sq', 5, 2, true], ['lyft_us_new_york:closed', 0, 0, false]]);
+    // Asked for scooters alone, none.
+    const scooters = querySnapshot(cached, { bounds, minBattery: 0 }, 17, Date.now());
+    expect([scooters.vehicles.length, scooters.stations]).toEqual([0, undefined]);
+  });
+
+  it('reads a share with no vehicle feed nor types, as Vélib\'s, by its two kinds', async () => {
+    stub('velib');
+    const collected = await collect();
+    const kinds = collected.vehicles.map(vehicle => vehicle.vehicle_type);
+    expect([kinds.length, kinds.filter(kind => kind === 'ebike').length]).toEqual([18, 6]);
+    expect(collected.vehicles[0]).toMatchObject({ vehicle_id: 'lyft_us_new_york:station:213688169:bike:1',
+      station_id: 'lyft_us_new_york:213688169' });
+    expect(collected.stations?.map(station => [station.id, station.name, station.docks])).toEqual([
+      ['lyft_us_new_york:213688169', 'Benjamin Godard - Victor Hugo', 17]]);
+  });
+
+  it('fails, rather than show no bike, when its station status is out of date', async () => {
+    stub('lyft', 3600);
+    await expect(collect()).rejects.toThrow();
+    upstreamJsonCache.clear();
+    stub('velib', 3600);
+    await expect(collect()).rejects.toThrow();
+  });
+});

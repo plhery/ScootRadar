@@ -458,5 +458,15 @@
     "bikesOnly": true,
     "systemIds": { "prefixes": ["swabi_"] },
     "rental": { "schemes": [], "hosts": ["this-product.com"], "note": "Swabi, Stadtwerke Augsburg's bike share, runs on Fifteen's system: its feed links each bike on this-product.com/swabi, the redirect Fifteen keeps for the apps it runs, which leads to Swabi's page for the bike." }
+  },
+  {
+    "key": "velib",
+    "name": "Vélib’",
+    "color": "#1a6fb8",
+    "initial": "Vé",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["velib_"] },
+    "app": { "link": "https://www.velib-metropole.fr/", "appStoreId": 577807727, "googlePlayId": "com.paris.velib" },
+    "rental": { "schemes": [], "hosts": [], "note": "Vélib' Métropole, Paris's docked bike share (Smovengo for the Syndicat Autolib' et Vélib' Métropole). Its feed links no station or bike, and its site claims no app link (it answers 403 to the files that would): Open in opens the app's store page." }
   }
 ]

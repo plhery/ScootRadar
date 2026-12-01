@@ -218,8 +218,18 @@ knew Deer (62416ef3). Feeds and links, read on 30 November 2026:
 
 590 public systems answered with stations: about 177,000 stations and 465,000 docked bikes. Japan 79,000 (4
 systems), United States 70,000 (50; Citi Bike alone 35,500), France 62,000, Switzerland 41,000, Germany 40,000, Spain
-25,000, Poland 18,000, the Netherlands 17,000, Belgium 17,000 and Canada 14,000. They need stations as places with
-counts (the beta's phase 3), not vehicles.
+25,000, Poland 18,000, the Netherlands 17,000, Belgium 17,000 and Canada 14,000.
+
+Built on 1 December 2026, on the website first (docs/bikes-beta.md, "Stations"): a share whose station status counts
+its bikes and whose vehicle status lists none is `dockedBikes`, and each bike counted is a vehicle at its station,
+counted on its sign. Lyft's first, a provider the apps know: Citi Bike (`lyft_us_new_york`, new, bikes alone, in
+Manhattan, Brooklyn, Queens, the Bronx, Jersey City and Hoboken), Divvy, Capital Bikeshare, Bay Wheels and Biketown,
+about 48,000 bikes. Vélib' (17,700 bikes in 1,500 stations, GBFS with numbered stations, `lastUpdatedOther` and its
+bikes by kind, all read) is in data/providers.json for 1.5.5, as MEVO; its feed waits, as theirs: the live apps
+(1.5.4, iPhone and Android) draw a vehicle of a provider they don't know when every provider is on, so with Bikes in
+Paris a Vélib' bike would be a marker in no app's colour named "Velib", in no chip or group, with no app to open. Next, biggest first,
+where a catalog has the towns: HELLO CYCLING and docomo in Japan (new providers), Bluebikes in Boston (Lyft's, `bos`,
+4,900), Bike Share Toronto (PBSC, GBFS 3.0), nextbike's systems, Call a Bike, Bicing, BiciMAD, Villo, Vélo'v.
 
 ## Decisions for the user
 

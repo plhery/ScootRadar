@@ -155,6 +155,13 @@ export interface RegionalScooterSystem extends ScooterServiceArea {
    */
   bikeStations?: true;
   /**
+   * The feed is a docked bike share's, whose station status counts the bikes docked at each station and whose vehicle
+   * status, if it has one, lists none of them, as Citi Bike's and Vélib's (src/lib/dockedBikes.ts): each is a bike at
+   * its station, counted on its sign, which the map draws as bikeStations'. Its stations are its data: a feed whose
+   * stations fail fails.
+   */
+  dockedBikes?: true;
+  /**
    * Where the discovery's feeds may be, when not under the discovery's own directory: Nantes
    * Métropole's Naolib feed lists them on another host of Ecovelo's, its vehicle types at the root.
    */

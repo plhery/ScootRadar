@@ -66,7 +66,9 @@ describe('a feed of bikes alone', () => {
       current_range_meters: 30_000 };
     vi.stubGlobal('fetch', vi.fn(async (url: string) => {
       if (url === bayWheels.discoveryUrl) return response({ version: '2.3', last_updated: now / 1000, data: { en: { feeds:
-        ['vehicle_types', 'free_bike_status'].map(name => ({ name, url: `${base}${name}.json` })) } } });
+        ['vehicle_types', 'free_bike_status', 'station_information', 'station_status'].map(name => ({ name, url: `${base}${name}.json` })) } } });
+      // Bay Wheels docks its bikes too (dockedBikes): no station in this one's feeds.
+      if (url.startsWith(`${base}station_`)) return response({ version: '2.3', last_updated: Date.now() / 1000, data: { stations: [] } });
       if (url === `${base}vehicle_types.json`) return response({ version: '2.3', data: { vehicle_types: [
         { vehicle_type_id: '1', form_factor: 'bicycle', propulsion_type: 'human' },
         { vehicle_type_id: '2', form_factor: 'bicycle', propulsion_type: 'electric_assist', max_range_meters: 60_000 },
@@ -83,7 +85,7 @@ describe('a feed of bikes alone', () => {
     expect(collected.vehicles.map(vehicle => [vehicle.vehicle_id, vehicle.vehicle_type, vehicle.station_id]).sort()).toEqual([
       ['lyft_us_san_francisco:classic', 'bike', undefined], ['lyft_us_san_francisco:docked', 'ebike', undefined],
       ['lyft_us_san_francisco:free', 'ebike', undefined]]);
-    expect(collected.stations).toBeUndefined();
+    expect(collected.stations).toEqual([]);
   });
 
   it('counts its bikes in the town, and its failures in no town\'s health nor an answer for scooters', () => {

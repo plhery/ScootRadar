@@ -47,6 +47,7 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
     case mevo
     case donkey
     case swabi
+    case velib
 
     var id: String { rawValue }
 
@@ -95,6 +96,7 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         case .mevo: "MEVO"
         case .donkey: "Donkey Republic"
         case .swabi: "Swabi"
+        case .velib: "Vélib’"
         }
     }
 
@@ -143,6 +145,7 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         case .mevo: "Me"
         case .donkey: "Do"
         case .swabi: "Sb"
+        case .velib: "Vé"
         }
     }
 
@@ -173,6 +176,7 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         case .alpaca: OperatorApp(link: URL(string: "https://alpaca.kr/")!, appStore: URL(string: "https://apps.apple.com/app/id1328860619")!)
         case .ridemovi: OperatorApp(link: URL(string: "https://ridemovi.app.link/ZduGyMtOD6")!, appStore: URL(string: "https://apps.apple.com/app/id1503536800")!)
         case .mevo: OperatorApp(link: URL(string: "https://rowermevo.pl/")!, appStore: URL(string: "https://apps.apple.com/app/id6452801246")!)
+        case .velib: OperatorApp(link: URL(string: "https://www.velib-metropole.fr/")!, appStore: URL(string: "https://apps.apple.com/app/id577807727")!)
         default: nil
         }
     }
@@ -224,6 +228,7 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         case .mevo: UIColor(red: 0.231373, green: 0.356863, blue: 0.858824, alpha: 1)
         case .donkey: UIColor(red: 0.760784, green: 0.254902, blue: 0.047059, alpha: 1)
         case .swabi: UIColor(red: 0.356863, green: 0.419608, blue: 0.501961, alpha: 1)
+        case .velib: UIColor(red: 0.101961, green: 0.435294, blue: 0.721569, alpha: 1)
         }
     }
 
@@ -245,6 +250,7 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         (.binbin, [], ["binbin"]),
         (.swing, [], ["swing_"]),
         (.swabi, [], ["swabi_"]),
+        (.velib, [], ["velib_"]),
         (.beryl, [], ["beryl"]),
         (.hoppy, [], ["hoppy"]),
         (.saham, [], ["saham"]),
@@ -352,6 +358,10 @@ extension ScooterRentalLinkPolicy {
         // this-product.com/swabi, the redirect Fifteen keeps for the apps it runs, which leads to Swabi's page for the
         // bike.
         "swabi": ProviderPolicy(schemes: [], httpsHosts: ["this-product.com"]),
+        // Vélib' Métropole, Paris's docked bike share (Smovengo for the Syndicat Autolib' et Vélib' Métropole). Its
+        // feed links no station or bike, and its site claims no app link (it answers 403 to the files that would): Open
+        // in opens the app's store page.
+        "velib": ProviderPolicy(schemes: [], httpsHosts: []),
     ]
 }
 
@@ -9009,6 +9019,7 @@ enum ScooterProviderCoverage {
         appendBikeAreas0(&areas)
         appendBikeAreas1(&areas)
         appendBikeAreas2(&areas)
+        appendBikeAreas3(&areas)
         return areas
     }
 
@@ -9241,6 +9252,12 @@ enum ScooterProviderCoverage {
         areas.append((.lime, GeoBounds(south: 57.06058334, west: 9.85359, north: 57.07405801, east: 9.97727017)))
         areas.append((.lime, GeoBounds(south: 57.07405801, west: 9.85359, north: 57.08753267, east: 9.97727017)))
         areas.append((.lime, GeoBounds(south: 57.08753267, west: 9.85359, north: 57.08808, east: 9.87832603)))
+        areas.append((.lyft, GeoBounds(south: 40.7001, west: -74.0201, north: 40.8761, east: -73.9098)))
+        areas.append((.lyft, GeoBounds(south: 40.6082, west: -74.0438, north: 40.7357, east: -73.8791)))
+        areas.append((.lyft, GeoBounds(south: 40.6926, west: -73.9637, north: 40.789, east: -73.8293)))
+        areas.append((.lyft, GeoBounds(south: 40.7974, west: -73.934, north: 40.9154, east: -73.8705)))
+        areas.append((.lyft, GeoBounds(south: 40.6858, west: -74.1011, north: 40.7517, east: -74.0291)))
+        areas.append((.lyft, GeoBounds(south: 40.7328, west: -74.0455, north: 40.7575, east: -74.021)))
         areas.append((.lyft, GeoBounds(south: 37.6991, west: -122.5259, north: 37.8216, east: -122.3469)))
         areas.append((.lyft, GeoBounds(south: 38.7862, west: -77.1309, north: 39.0046, east: -76.8978)))
         areas.append((.lyft, GeoBounds(south: 38.8194, west: -77.1832, north: 38.9436, east: -77.0157)))
@@ -9313,6 +9330,9 @@ enum ScooterProviderCoverage {
         areas.append((.lime, GeoBounds(south: 53.80816934, west: -9.54985521, north: 53.821644, east: -9.34461213)))
         areas.append((.lime, GeoBounds(south: 53.821644, west: -9.41302649, north: 53.83511867, east: -9.25339298)))
         areas.append((.lime, GeoBounds(south: 53.83511867, west: -9.3902217, north: 53.84859334, east: -9.25339298)))
+    }
+
+    private static func appendBikeAreas3(_ areas: inout [(ScooterProvider, GeoBounds)]) {
         areas.append((.lime, GeoBounds(south: 53.84859334, west: -9.3902217, north: 53.86206801, east: -9.25339298)))
         areas.append((.lime, GeoBounds(south: 53.86206801, west: -9.32180734, north: 53.87554267, east: -9.20778341)))
         areas.append((.lime, GeoBounds(south: 53.87554267, west: -9.27619777, north: 53.88786, east: -9.1975)))
@@ -10603,6 +10623,10 @@ enum ScooterCityCatalog {
         bikeCities.append(ScooterCity(id: "es:Barcelona", name: "Barcelona", countryCode: "ES", center: GeoPoint(latitude: 41.3874, longitude: 2.1686), bounds: GeoBounds(south: 41.35627, west: 2.10516, north: 41.43528, east: 2.2278)))
         bikeCities.append(ScooterCity(id: "dk:Region Hovedstaden", name: "Region Hovedstaden", countryCode: "DK", center: GeoPoint(latitude: 55.7815, longitude: 12.4746), bounds: GeoBounds(south: 55.6019, west: 12.3262, north: 55.9191, east: 12.6059)))
         bikeCities.append(ScooterCity(id: "dk:Roskilde", name: "Roskilde", countryCode: "DK", center: GeoPoint(latitude: 55.6415, longitude: 12.0803), bounds: GeoBounds(south: 55.6209, west: 12.0236, north: 55.6788, east: 12.1528)))
+        bikeCities.append(ScooterCity(id: "us:ny:Manhattan", name: "Manhattan, NY", countryCode: "US", center: GeoPoint(latitude: 40.7831, longitude: -73.9712), bounds: GeoBounds(south: 40.7001, west: -74.0201, north: 40.8761, east: -73.9098)))
+        bikeCities.append(ScooterCity(id: "us:ny:Brooklyn", name: "Brooklyn, NY", countryCode: "US", center: GeoPoint(latitude: 40.6782, longitude: -73.9442), bounds: GeoBounds(south: 40.6082, west: -74.0438, north: 40.7357, east: -73.8791)))
+        bikeCities.append(ScooterCity(id: "us:nj:Jersey City", name: "Jersey City, NJ", countryCode: "US", center: GeoPoint(latitude: 40.7178, longitude: -74.0431), bounds: GeoBounds(south: 40.6858, west: -74.1011, north: 40.7517, east: -74.0291)))
+        bikeCities.append(ScooterCity(id: "us:nj:Hoboken", name: "Hoboken, NJ", countryCode: "US", center: GeoPoint(latitude: 40.744, longitude: -74.0324), bounds: GeoBounds(south: 40.7328, west: -74.0455, north: 40.7575, east: -74.021)))
         bikeCities.append(ScooterCity(id: "us:il:Urbana-Champaign", name: "Urbana-Champaign, IL", countryCode: "US", center: GeoPoint(latitude: 40.1106, longitude: -88.2272), bounds: GeoBounds(south: 40.0808, west: -88.3294, north: 40.1577, east: -88.1551)))
         bikeCities.append(ScooterCity(id: "us:tx:College Station", name: "College Station, TX", countryCode: "US", center: GeoPoint(latitude: 30.628, longitude: -96.3344), bounds: GeoBounds(south: 30.5898, west: -96.4164, north: 30.6312, east: -96.3242)))
         bikeCities.append(ScooterCity(id: "us:al:Tuscaloosa", name: "Tuscaloosa, AL", countryCode: "US", center: GeoPoint(latitude: 33.2098, longitude: -87.5692), bounds: GeoBounds(south: 33.1919, west: -87.5709, north: 33.2251, east: -87.5214)))

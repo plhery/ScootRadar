@@ -25,6 +25,10 @@ import { feedPaused } from '@/lib/seasonalPauses';
 import { gbfsVehicleKind, isElectricScooter, type GbfsVehicleType } from '@/lib/scooterTypes';
 import { isBike, wantsKind, type VehicleKind } from '@/lib/vehicleKinds';
 import { stationPlaces, type StationInformation, type StationPlace, type StationStatus } from '@/lib/bikeStations';
+import {
+  DOCKED_BIKE_TYPES, STATION_MAX_SCOOTERS, dockedStatusTime, dockedVehicles, validateDockedStations, withStringIds,
+  type DockedStationInformation, type DockedStationStatus,
+} from '@/lib/dockedBikes';
 import { systemServesPoint } from '@/lib/townOutlines';
 import type { MapBounds, Vehicle } from '@/lib/types';
 import { legacyRentalLink, normalizeRentalUris } from '@/lib/rentalLinks';
@@ -43,8 +47,6 @@ const PUBLIBIKE_FREE_FLOATING_URL =
   'https://velospot.info/customer/public/api/pbvsng/freeFloating';
 const PUBLIBIKE_STATIONS_URL = 'https://velospot.info/customer/public/api/pbvsng/stations';
 const PUBLIBIKE_ESCOOTER_TYPE = 5;
-// Far above any real station; bounds the markers a malformed count can create.
-const STATION_MAX_SCOOTERS = 50;
 
 const STATUS_REVALIDATE_SECONDS = 30;
 const METADATA_REVALIDATE_SECONDS = 3600;
@@ -1460,51 +1462,60 @@ async function fetchRegionalSystemFeeds(
   const statusUrl = discoveredFeedUrl(entries, 'vehicle_status', baseUrl) ??
     discoveredFeedUrl(entries, 'free_bike_status', baseUrl);
   const typesUrl = discoveredFeedUrl(entries, 'vehicle_types', baseUrl);
-  if (!statusUrl || !typesUrl) {
+  // A docked bike share's stations are its data: Vélib' has neither a vehicle status nor types (dockedBikes).
+  if (!system.dockedBikes && (!statusUrl || !typesUrl)) {
     throw new Error(`${system.id} discovery contains no supported scooter feeds`);
   }
 
-  const types = await fetchScooterTypes(typesUrl, system.provider);
-  const typesById = types.byId;
-  if (!types.shows) {
+  const types = typesUrl ? await fetchScooterTypes(typesUrl, system.provider)
+    : { byId: new Map<string, VehicleType>(), shows: true, stale: false };
+  const feedTypes = new Set(types.byId.keys());
+  const typesById = system.dockedBikes
+    ? new Map([...types.byId, ...DOCKED_BIKE_TYPES.map(type => [type.vehicle_type_id, type] as const)])
+    : types.byId;
+  if (!types.shows && !system.dockedBikes) {
     return { vehicles: [], stale: discovery.stale || types.stale, skipped: true };
   }
 
   const [status, plans, docked, stations] = await Promise.all([
-    fetchJson<StatusFeed>(statusUrl, {
+    statusUrl ? fetchJson<StatusFeed>(statusUrl, {
       validate: value => { if (!isEmptyUndatedStatus(value) && !isLeftoverStatus(value)) validateVehicleStatus(value); },
       revalidate: STATUS_REVALIDATE_SECONDS,
-    }),
+    }) : undefined,
     // Another operator's feed prices the ride at its own fares, not the ones the provider's riders pay.
     fetchPricingPlans(system.feedOperator ? null : discoveredFeedUrl(entries, 'system_pricing_plans', baseUrl), {
       source: system.id,
       country: system.country,
     }),
-    system.stationScooters ? fetchDockedScooters(system, entries, baseUrl, typesById) : undefined,
-    system.bikeStations ? fetchBikeStations(system, entries, baseUrl) : undefined,
+    system.dockedBikes ? fetchDockedBikes(system, entries, baseUrl, feedTypes, typesById)
+      : system.stationScooters ? fetchDockedScooters(system, entries, baseUrl, typesById) : undefined,
+    system.bikeStations && !system.dockedBikes ? fetchBikeStations(system, entries, baseUrl) : undefined,
   ]);
-  if (!Array.isArray(status.data.data?.bikes) && !Array.isArray(status.data.data?.vehicles)) {
+  if (status && !Array.isArray(status.data.data?.bikes) && !Array.isArray(status.data.data?.vehicles)) {
     throw new Error(`${system.id} status contains no vehicle array`);
   }
   // No scooter out and no time: Bird's town out of season or under snow is empty, not failing. So is a town Bird has
-  // left with a few scooters still listed, none of which could be rented in the last day.
-  if (isEmptyUndatedStatus(status.data) || isLeftoverStatus(status.data)) {
+  // left with a few scooters still listed, none of which could be rented in the last day. A docked share's bikes are
+  // at its stations, whatever its vehicle status lists.
+  if (status && !system.dockedBikes && (isEmptyUndatedStatus(status.data) || isLeftoverStatus(status.data))) {
     return { vehicles: [], stale: discovery.stale || types.stale || status.stale, skipped: true };
   }
 
-  const raw = docked ? [...rawVehicles(status.data), ...docked.vehicles] : rawVehicles(status.data);
+  const listed = status ? rawVehicles(status.data) : [];
+  const raw = docked ? [...listed, ...docked.vehicles] : listed;
   const strayIds = strayVehicleIds(system, raw);
+  const places = docked?.places ?? stations;
   return {
-    observedAt: Math.min(fetchedStatusObservedAt(status), docked?.observedAt ?? Infinity),
+    observedAt: Math.min(status ? fetchedStatusObservedAt(status) : Infinity, docked?.observedAt ?? Infinity),
     vehicles: (await pricedScooters(plans, (prices, unlisted) => filterVehicles(system.id, raw, typesById, {
       ...query,
       bounds,
-    }, prices, unlinkedScooterPlan(system.provider, typesById, prices), unlisted, stations)))
+    }, prices, unlinkedScooterPlan(system.provider, typesById, prices), unlisted, places)))
       // A bike feed's few scooters, as the three Voi lists at one spot in Brussels, are not its own to show.
       .filter(vehicle => systemServesPoint(system, vehicle.lat, vehicle.lng) && (!system.bikesOnly || isBike(vehicle))),
-    stale: discovery.stale || types.stale || status.stale || Boolean(docked?.stale),
+    stale: discovery.stale || types.stale || Boolean(status?.stale) || Boolean(docked?.stale),
     ...(strayIds.length ? { strayIds } : {}),
-    ...(stations ? { stations: [...stations.values()] } : {}),
+    ...(places ? { stations: [...places.values()] } : {}),
   };
 }
 
@@ -1559,7 +1570,7 @@ async function fetchDockedScooters(
   entries: DiscoveryFeedEntry[],
   baseUrl: string,
   types: Map<string, VehicleType>
-): Promise<{ vehicles: RawVehicle[]; observedAt: number; stale: boolean }> {
+): Promise<{ vehicles: RawVehicle[]; places?: undefined; observedAt: number; stale: boolean }> {
   const informationUrl = discoveredFeedUrl(entries, 'station_information', baseUrl);
   const statusUrl = discoveredFeedUrl(entries, 'station_status', baseUrl);
   if (!informationUrl || !statusUrl) {
@@ -1575,6 +1586,45 @@ async function fetchDockedScooters(
   return {
     vehicles: dockedScooters(information.data, status.data, typeId => isElectricScooter(types.get(typeId), system.provider)),
     observedAt: fetchedStatusObservedAt(status),
+    stale: information.stale || status.stale,
+  };
+}
+
+/**
+ * The bikes docked at the stations of a docked bike share (dockedBikes), and its scooters there where it docks them too
+ * (stationScooters, Divvy's in Chicago), with its stations, which the map draws. Unlike fetchBikeStations', a failure
+ * fails the feed: its stations are its data.
+ */
+async function fetchDockedBikes(
+  system: RegionalScooterSystem,
+  entries: DiscoveryFeedEntry[],
+  baseUrl: string,
+  feedTypes: ReadonlySet<string>,
+  types: Map<string, VehicleType>
+): Promise<{ vehicles: RawVehicle[]; places: Map<string, StationPlace>; observedAt: number; stale: boolean }> {
+  const informationUrl = discoveredFeedUrl(entries, 'station_information', baseUrl);
+  const statusUrl = discoveredFeedUrl(entries, 'station_status', baseUrl);
+  if (!informationUrl || !statusUrl) {
+    throw new Error(`${system.id} discovery contains no station feeds`);
+  }
+  const [information, status] = await Promise.all([
+    fetchJson<DockedStationInformation>(informationUrl, { validate: validateDockedStations, revalidate: METADATA_REVALIDATE_SECONDS }),
+    fetchJson<DockedStationStatus>(statusUrl, {
+      validate: value => { validateDockedStations(value); statusObservedAt(dockedStatusTime(value)); },
+      revalidate: STATUS_REVALIDATE_SECONDS,
+    }),
+  ]);
+  const stationInformation = withStringIds(information.data);
+  const stationStatus = withStringIds(status.data);
+  const kindOf = (typeId: string) => {
+    const kind = gbfsVehicleKind(types.get(typeId), system.provider);
+    return kind === 'scooter' && !system.stationScooters ? null : kind;
+  };
+  return {
+    vehicles: dockedVehicles(stationInformation, stationStatus, feedTypes, kindOf),
+    places: stationPlaces(system.id, system.provider, stationInformation as StationInformation, stationStatus as StationStatus,
+      (lat, lng) => systemServesPoint(system, lat, lng), system.country.toLowerCase()),
+    observedAt: fetchedStatusObservedAt({ data: dockedStatusTime(status.data), failure: status.failure }),
     stale: information.stale || status.stale,
   };
 }

@@ -57,7 +57,7 @@ its scooters (docs/dott-app-map.md, "E-bikes"), and RideMovi's, whose request na
 beside its scooters since then too (docs/ridemovi-app-map.md, "Bikes"). Not yet: BinBin's and Skyss's, which name
 scooters too and have no bikes to add: on 30 November 2026 BinBin's map, asked for its other types, listed none within
 15 km of İstanbul's centre, and Skyss's service list named no Ryde bike in Bergen (docs/binbin-app-map.md,
-docs/ryde-app-map.md); Ryde's bridge; docked bike shares; Beryl's in Greater Manchester; Lime's Dutch, Swiss and docked regions; and the towns of bikes alone in the live apps (1.5.4), whose coverage catalogs (compiled into them) leave them out until 1.5.5 (docs/bikes-catalog-plan.md). Dott's bikes come from its public feeds
+docs/ryde-app-map.md); Ryde's bridge; the docked bike shares but Lyft's ("Stations", below); Beryl's in Greater Manchester; Lime's Dutch, Swiss and docked regions; and the towns of bikes alone in the live apps (1.5.4), whose coverage catalogs (compiled into them) leave them out until 1.5.5 (docs/bikes-catalog-plan.md). Dott's bikes come from its public feeds
 (Brussels, Bristol, Bordeaux, Munich, København) and from its app map in the towns that read it.
 
 **Stations.** Since 1 December 2026 (Desk [535], answer A), the bike apps' own stations: Pony's virtual bays in
@@ -79,9 +79,20 @@ with its name and walk beside while its card is open (src/components/MapComponen
 docked at a station drawn is counted on its sign, not drawn itself, but for the one whose card is open; further out,
 docked bikes are dots and join their app's groups as free ones do. The station's card (src/components/StationCard.tsx)
 gives the bikes to rent, how many of them are electric, the places to return one (or no dock, for a spot), its app
-and Directions, which walks to it as to a bay. The iPhone and Android apps draw them from 1.5.5. Not yet: the big
-docked systems (Vélib', Citi Bike, Lyft's, about 465,000 bikes in 590 systems: docs/bikes-catalog-plan.md, "Docked
-bike shares").
+and Directions, which walks to it as to a bay. The iPhone and Android apps draw them from 1.5.5.
+
+Since the evening of that day, the docked bike shares too, whose station status counts the bikes docked at each station
+and whose vehicle status lists none of them (`dockedBikes` in the catalogs, src/lib/dockedBikes.ts): Lyft's first,
+Citi Bike in New York and Jersey City (34,600 bikes), Divvy, Capital Bikeshare, Bay Wheels and Biketown
+(docs/american-scooter-feeds.md). Each bike counted is a vehicle at its station, with the station's links and no
+charge, numbered by kind (`station:<id>:bike:<n>`, `station:<id>:ebike:<n>`; a share's docked scooters keep
+`station:<id>:<n>`), so that the sign, the groups, the totals and the filters count it as any bike docked there. The
+counts are by the feed's types (`vehicle_types_available`), or for a share with neither types nor a vehicle feed, as
+Vélib', by its two kinds (`num_bikes_available_types`), else its e-bikes among its bikes. Vélib's station ids are
+numbers and its time is `lastUpdatedOther`: both are read. Its stations are such a share's data, so a feed whose
+stations fail, or whose station status is out of date, fails. A dock that says it is not installed is not drawn, in
+any feed: Citi Bike lists 41, last heard from in 1970. Not yet: the other docked systems, Vélib' first, a provider the
+apps learn in 1.5.5 (docs/bikes-catalog-plan.md, "Docked bike shares").
 
 **Lime's bikes on demand.** A Lime group nobody views with bikes is swept for its scooters alone, as before bikes, and
 its record says so (`kinds` on the feed's snapshot). A request that asks for bikes (`vehicles=bike` or

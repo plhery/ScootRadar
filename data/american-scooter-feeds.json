@@ -1475,7 +1475,115 @@
         "east": -87.5437
       },
       "discoveryUrl": "https://gbfs.lyft.com/gbfs/2.3/chi/gbfs.json",
-      "stationScooters": true
+      "stationScooters": true,
+      "dockedBikes": true
+    },
+    {
+      "id": "lyft_us_new_york",
+      "country": "US",
+      "provider": "lyft",
+      "city": "Manhattan",
+      "region": "NY",
+      "timeZone": "America/New_York",
+      "center": [
+        40.7831,
+        -73.9712
+      ],
+      "bounds": {
+        "south": 40.6082,
+        "north": 40.9154,
+        "west": -74.1011,
+        "east": -73.8293
+      },
+      "discoveryUrl": "https://gbfs.lyft.com/gbfs/2.3/bkn/gbfs.json",
+      "areas": [
+        {
+          "city": "Manhattan",
+          "region": "NY",
+          "center": [
+            40.7831,
+            -73.9712
+          ],
+          "bounds": {
+            "south": 40.7001,
+            "north": 40.8761,
+            "west": -74.0201,
+            "east": -73.9098
+          }
+        },
+        {
+          "city": "Brooklyn",
+          "region": "NY",
+          "center": [
+            40.6782,
+            -73.9442
+          ],
+          "bounds": {
+            "south": 40.6082,
+            "north": 40.7357,
+            "west": -74.0438,
+            "east": -73.8791
+          }
+        },
+        {
+          "city": "Queens",
+          "region": "NY",
+          "center": [
+            40.7447,
+            -73.9235
+          ],
+          "bounds": {
+            "south": 40.6926,
+            "north": 40.789,
+            "west": -73.9637,
+            "east": -73.8293
+          }
+        },
+        {
+          "city": "Bronx",
+          "region": "NY",
+          "center": [
+            40.83,
+            -73.9
+          ],
+          "bounds": {
+            "south": 40.7974,
+            "north": 40.9154,
+            "west": -73.934,
+            "east": -73.8705
+          }
+        },
+        {
+          "city": "Jersey City",
+          "region": "NJ",
+          "center": [
+            40.7178,
+            -74.0431
+          ],
+          "bounds": {
+            "south": 40.6858,
+            "north": 40.7517,
+            "west": -74.1011,
+            "east": -74.0291
+          }
+        },
+        {
+          "city": "Hoboken",
+          "region": "NJ",
+          "center": [
+            40.744,
+            -74.0324
+          ],
+          "bounds": {
+            "south": 40.7328,
+            "north": 40.7575,
+            "west": -74.0455,
+            "east": -74.021
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "dockedBikes": true
     },
     {
       "id": "lyft_us_portland",
@@ -1494,7 +1602,8 @@
         "west": -122.764,
         "east": -122.4778
       },
-      "discoveryUrl": "https://gbfs.lyft.com/gbfs/2.3/pdx/gbfs.json"
+      "discoveryUrl": "https://gbfs.lyft.com/gbfs/2.3/pdx/gbfs.json",
+      "dockedBikes": true
     },
     {
       "id": "lyft_us_san_francisco",
@@ -1514,7 +1623,8 @@
         "east": -122.3469
       },
       "discoveryUrl": "https://gbfs.lyft.com/gbfs/2.3/bay/gbfs.json",
-      "bikesOnly": true
+      "bikesOnly": true,
+      "dockedBikes": true
     },
     {
       "id": "lyft_us_washington",
@@ -1620,7 +1730,8 @@
           }
         }
       ],
-      "bikesOnly": true
+      "bikesOnly": true,
+      "dockedBikes": true
     },
     {
       "id": "spin_us_akron",
