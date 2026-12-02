@@ -953,13 +953,17 @@ export default function Home() {
   }, [endWalk, walkedBack]);
 
   // The apps that run in the view, by the catalogs once they are in, and until then by the answer for the view.
-  const availableProviders = viewportBounds
+  // Worked out again only when the view or the answer changes: the page renders far more often, and the catalogs
+  // hold hundreds of systems.
+  const availableProviders = useMemo(() => viewportBounds
     ? [...new Set([...coverage ? coverage.providersForViewport(viewportBounds, modeKinds(vehicleMode)) : responseMeta?.availableProviders ?? [],
       ...Object.keys(viewportData.providerCounts)])]
-    : Object.keys(PROVIDERS);
+    : Object.keys(PROVIDERS),
+  [coverage, responseMeta?.availableProviders, vehicleMode, viewportBounds, viewportData.providerCounts]);
   // Scooters chosen in a town of bikes alone, as Paris: the dock offers its bikes rather than saying there is no data.
-  const bikesHere = vehicleMode === 'scooter' && coverage !== null && viewportBounds !== null &&
-    coverage.providersForViewport(viewportBounds, modeKinds('bike')).length > 0;
+  const bikesHere = useMemo(() => vehicleMode === 'scooter' && coverage !== null && viewportBounds !== null &&
+    coverage.providersForViewport(viewportBounds, modeKinds('bike')).length > 0,
+  [coverage, vehicleMode, viewportBounds]);
   const showBikes = () => { track('vehicles_filter', { result: 'bike' }); chooseSetting('vehicles'); setVehicleMode('bike'); };
   // Bikes, or both, count as a filter: Reset puts the map back to scooters.
   const hasActiveFilters = vehicleMode !== 'scooter' || appliedRange > 0 ||
@@ -993,6 +997,13 @@ export default function Home() {
     viewportBounds !== null && answered.viewport !== null && boundsIntersect(answered.viewport, viewportBounds);
   const loadedProviders = answersQuery ? providersHere : loadingNearby ? answered.providers : null;
 
+  const unfilteredCount = useMemo(() => unfilteredCountInView({
+    meta: responseMeta,
+    vehicles,
+    clusters,
+    viewport: viewportBounds,
+    serverMinRange: scooterQuery?.minRange ?? 0,
+  }), [clusters, responseMeta, scooterQuery?.minRange, vehicles, viewportBounds]);
   const dockInput: DockInput = {
     count: viewportData.totalCount,
     lastSeenCount: lastSeenData.count,
@@ -1025,13 +1036,7 @@ export default function Home() {
     enabledProviders,
     minRange: appliedRange,
     vehicles: vehicleMode,
-    unfilteredCount: unfilteredCountInView({
-      meta: responseMeta,
-      vehicles,
-      clusters,
-      viewport: viewportBounds,
-      serverMinRange: scooterQuery?.minRange ?? 0,
-    }),
+    unfilteredCount,
   };
   const dock = dockModel(dockInput);
 
