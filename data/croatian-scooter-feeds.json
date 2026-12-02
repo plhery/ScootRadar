@@ -21,6 +21,126 @@
       "aliases": [
         "Fiume"
       ]
+    },
+    {
+      "id": "nextbike_hr_hd",
+      "country": "HR",
+      "provider": "nextbike",
+      "city": "Zagreb",
+      "timeZone": "Europe/Zagreb",
+      "center": [
+        45.7989,
+        15.9692
+      ],
+      "bounds": {
+        "south": 45.7285,
+        "north": 45.8654,
+        "west": 15.8289,
+        "east": 16.1162
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_hd/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_hr_gt",
+      "country": "HR",
+      "provider": "nextbike",
+      "city": "Split",
+      "timeZone": "Europe/Zagreb",
+      "center": [
+        43.5115,
+        16.4614
+      ],
+      "bounds": {
+        "south": 43.479,
+        "north": 43.6064,
+        "west": 16.2377,
+        "east": 16.6024
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_gt/gbfs.json",
+      "areas": [
+        {
+          "city": "Split",
+          "center": [
+            43.5115,
+            16.4614
+          ],
+          "bounds": {
+            "south": 43.4959,
+            "north": 43.5302,
+            "west": 16.3967,
+            "east": 16.5635
+          }
+        },
+        {
+          "city": "Kaštela",
+          "center": [
+            43.5487,
+            16.3766
+          ],
+          "bounds": {
+            "south": 43.5418,
+            "north": 43.5558,
+            "west": 16.3317,
+            "east": 16.4282
+          }
+        },
+        {
+          "city": "Solin",
+          "center": [
+            43.536,
+            16.4983
+          ],
+          "bounds": {
+            "south": 43.5273,
+            "north": 43.547,
+            "west": 16.4588,
+            "east": 16.535
+          }
+        },
+        {
+          "city": "Trogir",
+          "center": [
+            43.5155,
+            16.2615
+          ],
+          "bounds": {
+            "south": 43.5016,
+            "north": 43.5262,
+            "west": 16.2377,
+            "east": 16.2987
+          }
+        },
+        {
+          "city": "Dugopolje",
+          "center": [
+            43.5925,
+            16.5748
+          ],
+          "bounds": {
+            "south": 43.5775,
+            "north": 43.6064,
+            "west": 16.5417,
+            "east": 16.6024
+          }
+        },
+        {
+          "city": "Podstrana",
+          "center": [
+            43.4935,
+            16.5438
+          ],
+          "bounds": {
+            "south": 43.479,
+            "north": 43.508,
+            "west": 16.5268,
+            "east": 16.5609
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "bikeStations": true
     }
   ]
 }

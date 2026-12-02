@@ -22,6 +22,141 @@
       "boltAppCategories": [
         "783"
       ]
+    },
+    {
+      "id": "nextbike_si_cn",
+      "country": "SI",
+      "provider": "nextbike",
+      "city": "Celje",
+      "timeZone": "Europe/Ljubljana",
+      "center": [
+        46.2385,
+        15.2673
+      ],
+      "bounds": {
+        "south": 46.2022,
+        "north": 46.3823,
+        "west": 15.1127,
+        "east": 15.4865
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_cn/gbfs.json",
+      "areas": [
+        {
+          "city": "Celje",
+          "center": [
+            46.2385,
+            15.2673
+          ],
+          "bounds": {
+            "south": 46.2032,
+            "north": 46.2739,
+            "west": 15.2247,
+            "east": 15.3281
+          }
+        },
+        {
+          "city": "Šentjur",
+          "center": [
+            46.2154,
+            15.4016
+          ],
+          "bounds": {
+            "south": 46.2022,
+            "north": 46.2291,
+            "west": 15.3829,
+            "east": 15.446
+          }
+        },
+        {
+          "city": "Žalec",
+          "center": [
+            46.2506,
+            15.1667
+          ],
+          "bounds": {
+            "south": 46.2271,
+            "north": 46.2699,
+            "west": 15.1127,
+            "east": 15.2271
+          }
+        },
+        {
+          "city": "Slovenske Konjice",
+          "center": [
+            46.3376,
+            15.4381
+          ],
+          "bounds": {
+            "south": 46.3227,
+            "north": 46.3466,
+            "west": 15.4112,
+            "east": 15.4865
+          }
+        },
+        {
+          "city": "Zreče",
+          "center": [
+            46.3695,
+            15.3925
+          ],
+          "bounds": {
+            "south": 46.3496,
+            "north": 46.3823,
+            "west": 15.3778,
+            "east": 15.4124
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_si_cc",
+      "country": "SI",
+      "provider": "nextbike",
+      "city": "Ljubljana",
+      "timeZone": "Europe/Ljubljana",
+      "center": [
+        46.0618,
+        14.5115
+      ],
+      "bounds": {
+        "south": 46.0161,
+        "north": 46.1558,
+        "west": 14.3694,
+        "east": 14.6202
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_cc/gbfs.json",
+      "areas": [
+        {
+          "city": "Ljubljana",
+          "center": [
+            46.0618,
+            14.5115
+          ],
+          "bounds": {
+            "south": 46.0161,
+            "north": 46.123,
+            "west": 14.4411,
+            "east": 14.6202
+          }
+        },
+        {
+          "city": "Medvode",
+          "center": [
+            46.1409,
+            14.408
+          ],
+          "bounds": {
+            "south": 46.1184,
+            "north": 46.1558,
+            "west": 14.3694,
+            "east": 14.4392
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "bikeStations": true
     }
   ]
 }

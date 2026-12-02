@@ -1386,6 +1386,336 @@
       "dockedBikes": true
     },
     {
+      "id": "nextbike_pl_zz",
+      "country": "PL",
+      "provider": "nextbike",
+      "city": "Katowice / Chorzów",
+      "timeZone": "Europe/Warsaw",
+      "center": [
+        50.2664,
+        18.9957
+      ],
+      "bounds": {
+        "south": 50.0838,
+        "north": 50.4994,
+        "west": 18.5651,
+        "east": 19.2778
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_zz/gbfs.json",
+      "areas": [
+        {
+          "city": "Katowice / Chorzów",
+          "center": [
+            50.2664,
+            18.9957
+          ],
+          "bounds": {
+            "south": 50.17,
+            "north": 50.3508,
+            "west": 18.8916,
+            "east": 19.1146
+          }
+        },
+        {
+          "city": "Sosnowiec",
+          "center": [
+            50.2771,
+            19.1588
+          ],
+          "bounds": {
+            "south": 50.2293,
+            "north": 50.3169,
+            "west": 19.0717,
+            "east": 19.2778
+          }
+        },
+        {
+          "city": "Radzionków",
+          "center": [
+            50.3585,
+            18.8973
+          ],
+          "bounds": {
+            "south": 50.316,
+            "north": 50.4099,
+            "west": 18.7895,
+            "east": 18.9646
+          }
+        },
+        {
+          "city": "Gliwice",
+          "center": [
+            50.2992,
+            18.6655
+          ],
+          "bounds": {
+            "south": 50.2434,
+            "north": 50.3689,
+            "west": 18.5651,
+            "east": 18.74
+          }
+        },
+        {
+          "city": "Zabrze",
+          "center": [
+            50.3146,
+            18.7882
+          ],
+          "bounds": {
+            "south": 50.2559,
+            "north": 50.3832,
+            "west": 18.7313,
+            "east": 18.8438
+          }
+        },
+        {
+          "city": "Tychy",
+          "center": [
+            50.1161,
+            18.9895
+          ],
+          "bounds": {
+            "south": 50.0838,
+            "north": 50.1644,
+            "west": 18.9444,
+            "east": 19.057
+          }
+        },
+        {
+          "city": "Ruda Śląska",
+          "center": [
+            50.2811,
+            18.8652
+          ],
+          "bounds": {
+            "south": 50.2282,
+            "north": 50.3327,
+            "west": 18.8178,
+            "east": 18.918
+          }
+        },
+        {
+          "city": "Dąbrowa Górnicza",
+          "center": [
+            50.3323,
+            19.2053
+          ],
+          "bounds": {
+            "south": 50.3125,
+            "north": 50.3819,
+            "west": 19.1626,
+            "east": 19.2695
+          }
+        },
+        {
+          "city": "Będzin",
+          "center": [
+            50.3295,
+            19.123
+          ],
+          "bounds": {
+            "south": 50.3078,
+            "north": 50.3576,
+            "west": 19.0739,
+            "east": 19.1686
+          }
+        },
+        {
+          "city": "Piekary Śląskie",
+          "center": [
+            50.376,
+            18.9675
+          ],
+          "bounds": {
+            "south": 50.3356,
+            "north": 50.4176,
+            "west": 18.9313,
+            "east": 19.0164
+          }
+        },
+        {
+          "city": "Tarnowskie Góry",
+          "center": [
+            50.4447,
+            18.8406
+          ],
+          "bounds": {
+            "south": 50.4106,
+            "north": 50.4994,
+            "west": 18.7855,
+            "east": 18.8887
+          }
+        },
+        {
+          "city": "Mysłowice",
+          "center": [
+            50.2227,
+            19.1368
+          ],
+          "bounds": {
+            "south": 50.1763,
+            "north": 50.2518,
+            "west": 19.0959,
+            "east": 19.1673
+          }
+        },
+        {
+          "city": "Knurów",
+          "center": [
+            50.2217,
+            18.6572
+          ],
+          "bounds": {
+            "south": 50.1841,
+            "north": 50.2414,
+            "west": 18.615,
+            "east": 18.6875
+          }
+        },
+        {
+          "city": "Czeladź",
+          "center": [
+            50.3142,
+            19.0818
+          ],
+          "bounds": {
+            "south": 50.2974,
+            "north": 50.337,
+            "west": 19.0543,
+            "east": 19.1114
+          }
+        },
+        {
+          "city": "Pyskowice",
+          "center": [
+            50.3954,
+            18.6209
+          ],
+          "bounds": {
+            "south": 50.3724,
+            "north": 50.4141,
+            "west": 18.5763,
+            "east": 18.6411
+          }
+        },
+        {
+          "city": "Mikołów",
+          "center": [
+            50.1842,
+            18.8779
+          ],
+          "bounds": {
+            "south": 50.1602,
+            "north": 50.2278,
+            "west": 18.8093,
+            "east": 18.9309
+          }
+        },
+        {
+          "city": "Łaziska Górne",
+          "center": [
+            50.1481,
+            18.8505
+          ],
+          "bounds": {
+            "south": 50.1249,
+            "north": 50.1637,
+            "west": 18.8138,
+            "east": 18.8828
+          }
+        },
+        {
+          "city": "Gierałtowice",
+          "center": [
+            50.2321,
+            18.757
+          ],
+          "bounds": {
+            "south": 50.2073,
+            "north": 50.2576,
+            "west": 18.7155,
+            "east": 18.7969
+          }
+        },
+        {
+          "city": "Siewierz",
+          "center": [
+            50.4707,
+            19.2361
+          ],
+          "bounds": {
+            "south": 50.4517,
+            "north": 50.4836,
+            "west": 19.2111,
+            "east": 19.2631
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_pl_pl",
+      "country": "PL",
+      "provider": "nextbike",
+      "city": "Wrocław",
+      "timeZone": "Europe/Warsaw",
+      "center": [
+        51.1065,
+        17.0216
+      ],
+      "bounds": {
+        "south": 51.0209,
+        "north": 51.2155,
+        "west": 16.8585,
+        "east": 17.2839
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_pl/gbfs.json",
+      "areas": [
+        {
+          "city": "Wrocław",
+          "center": [
+            51.1065,
+            17.0216
+          ],
+          "bounds": {
+            "south": 51.0209,
+            "north": 51.2014,
+            "west": 16.8585,
+            "east": 17.1649
+          }
+        },
+        {
+          "city": "Wisznia Mała",
+          "center": [
+            51.1905,
+            17.0342
+          ],
+          "bounds": {
+            "south": 51.1696,
+            "north": 51.2155,
+            "west": 17.0117,
+            "east": 17.0561
+          }
+        },
+        {
+          "city": "Czernica",
+          "center": [
+            51.0826,
+            17.2149
+          ],
+          "bounds": {
+            "south": 51.0688,
+            "north": 51.099,
+            "west": 17.1664,
+            "east": 17.2839
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
       "id": "lime_pl_app_gdansk_gdynia_sopot",
       "provider": "lime",
       "city": "Gdańsk / Gdynia / Sopot",

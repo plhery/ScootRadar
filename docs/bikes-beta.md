@@ -64,7 +64,9 @@ Ecobici's, in Argentina, which has no catalog ("Stations", below); Lime's Dutch,
 **Stations.** Since 1 December 2026 (Desk [535], answer A), the bike apps' own stations: Pony's virtual bays in
 its nine French towns, Lime's in Lille, Paris West, Lisbon, Tel Aviv, Washington, Atlanta, Frankfurt and Mississauga,
 Beryl's docks in its six English towns (and, from 2 December, in ten more of its schemes, Greater Manchester's and
-Belfast's among them: docs/bikes-catalog-plan.md, "Beryl's bike schemes"), Naolib's in Nantes, and Lime's Paris and Nice, added that day as bike areas
+Belfast's among them: docs/bikes-catalog-plan.md, "Beryl's bike schemes"), Naolib's in Nantes, from 2 December Donkey
+Republic's, Swabi's, Mobi's, nextbike's and Call a Bike's (docs/bikes-catalog-plan.md, "Switched on: the held bike
+feeds"), and Lime's Paris and Nice, added that day as bike areas
 whose 7,095 and 1,028 e-bikes are almost all at its parking spots, counted there as Lime's app does. A feed is flagged
 `bikeStations` where at least about a quarter of its bikes, and some twenty, were docked on 1 December. The cache reads
 the feed's `station_information` and `station_status` with its vehicles (src/lib/bikeStations.ts): a station it

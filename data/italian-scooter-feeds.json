@@ -671,6 +671,46 @@
       "dockedBikes": true
     },
     {
+      "id": "nextbike_it_ib",
+      "country": "IT",
+      "provider": "nextbike",
+      "city": "Bergamo",
+      "timeZone": "Europe/Rome",
+      "center": [
+        45.6949,
+        9.6695
+      ],
+      "bounds": {
+        "south": 45.6622,
+        "north": 45.7226,
+        "west": 9.6174,
+        "east": 9.7154
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ib/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_it_fa",
+      "country": "IT",
+      "provider": "nextbike",
+      "city": "Senigallia",
+      "timeZone": "Europe/Rome",
+      "center": [
+        43.7119,
+        13.2232
+      ],
+      "bounds": {
+        "south": 43.6727,
+        "north": 43.7492,
+        "west": 13.1745,
+        "east": 13.2939
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_fa/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
       "id": "lime_it_app_genova",
       "provider": "lime",
       "city": "Genova",

@@ -349,10 +349,11 @@ held bike feeds", below).
   stations, a docked share. JCDecaux's other towns (VélÔToulouse 2,676, Sevici 2,281, Valenbisi 1,945, Dublinbikes
   1,268, Vel'OH! 1,023) are each a brand and an app of their own.
 - **nextbike** (`nextbike`): one feed a system, `https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_<xx>/gbfs.json`
-  (GBFS 2.3), 209 systems, 61,000 bikes at 16,200 stations (METROROWER in Warsaw 6,351, MyRadl, WienMobil Rad, Berlin
-  2,882). Not a docked share: its `free_bike_status` lists each bike, a docked one with its station (6,351 of 6,359 in
-  Warsaw, 2,889 of 5,833 in Berlin), as the bike apps' own stations are, and links bikes and stations on
+  (GBFS 2.3), 209 systems, 61,000 bikes at 16,200 stations (METROROWER in Silesia's GZM 6,351, MyRadl, WienMobil Rad,
+  Berlin 2,882). Not a docked share: its `free_bike_status` lists each bike, a docked one with its station (6,351 of
+  6,359 in the GZM, 2,889 of 5,833 in Berlin), as the bike apps' own stations are, and links bikes and stations on
   app.nextbike.net (both apps claim it) and nxtb.it. All are rented in the nextbike app, whatever the city calls them.
+  On the map since 2 December 2026, with Call a Bike ("Switched on: the held bike feeds", below).
 - **Call a Bike** (`callabike`): `https://api.mobidata-bw.de/sharing/gbfs/v3/callabike/gbfs` (GBFS 3.0; DB's own API
   asks for a key), 5,794 bikes, 5,528 of them at its 1,661 stations, each linked on www.callabike.de/bike?number=.
   Not a docked share either. StadtRAD Hamburg and Lüneburg, DB's too, are behind DB's key.
@@ -643,6 +644,48 @@ reserved, within the areas.
   others) are left for now. Its systems of Bamberg, Regensburg, Regensburg-Straubing, Kelheim, Ergolding, Neutraubling
   and Obertraubling are views of Bayern Komplett's 273 bikes, read once through `bayern_komplett`, and `kielsmile` one of
   Kiel's.
+
+### Second push: nextbike and Call a Bike
+
+83 systems of the two providers, read live between 19:06 and 19:14 UTC: 70,652 bikes (10,873 e-bikes) at 14,866
+stations in 202 areas, counted as the cache counts them, a bike at its station or free, neither disabled nor reserved,
+within the areas, and nextbike's few vehicles of another kind (a scooter on Usedom, an "other" in Offenburg) left out.
+
+| Provider | Systems | Towns | Bikes | Stations |
+| --- | ---: | --- | ---: | ---: |
+| nextbike, Germany | 36 | Berlin, Köln, Nürnberg, Leipzig, Hannover, Düsseldorf and 12 more; München, Bonn, Bremen, Mainz, Freiburg im Breisgau and 15 more past their boxes; 31 new (Usedom, Gießen, Marburg, Offenburg, Soest, Greifswald and others) | 33,672 | 5,825 |
+| nextbike, Poland | 2 | Wrocław, Katowice / Chorzów, Gliwice, Zabrze, Tychy and 3 more past their boxes; 14 new (Sosnowiec, Dąbrowa Górnicza, Ruda Śląska and others) | 7,921 | 1,157 |
+| nextbike, Austria | 6 | Wien, Innsbruck, Linz, Klagenfurt, Wiener Neustadt, Korneuburg; Wien and Mödling past their boxes; St. Pölten, Kufstein, Krems an der Donau, Tulln an der Donau, Amstetten (new) | 5,908 | 640 |
+| Call a Bike, Germany | 1 | Berlin, Frankfurt, München, Köln, Darmstadt, Potsdam; Crailsheim (new) | 5,727 | 1,655 |
+| nextbike, Czechia | 12 | Ostrava and Brno past their boxes; 17 new (Praha, Mladá Boleslav, Hradec Králové, Beroun, Přerov, Zlín and others) | 4,681 | 3,192 |
+| nextbike, Spain | 10 | Barcelona (shared); 30 new (Palma, León, Las Palmas de Gran Canaria, Logroño, Santander, Bilbao and its neighbours, and Barcelona's) | 4,511 | 715 |
+| nextbike, Croatia | 2 | 7 new (Zagreb, Split and five by Split) | 3,178 | 292 |
+| nextbike, Sweden | 1 | Göteborg | 1,402 | 141 |
+| nextbike, Cyprus | 1 | Paphos; Limassol and Nicosia past their boxes; Larnaca, Ayia Napa, Protaras (new) | 917 | 316 |
+| nextbike, France | 3 | Conflans-Sainte-Honorine past its box; 8 new (Mulhouse and four of its neighbours, Strasbourg, Cergy, Pontoise) | 825 | 123 |
+| nextbike, Slovakia | 3 | Bratislava past its box; Žilina, Senec (new) | 607 | 509 |
+| nextbike, Slovenia | 2 | Ljubljana past its box; Celje and five more (new) | 536 | 141 |
+| nextbike, Italy | 2 | Bergamo; Senigallia (new) | 522 | 96 |
+| nextbike, Portugal | 1 | Barcelos (new) | 165 | 41 |
+| nextbike, Belgium | 1 | Bruxelles, past its box | 80 | 23 |
+| **All** | **83** | **202 areas, 126 new towns of bikes alone** | **70,652** | **14,866** |
+
+- **Boxes that hold a neighbour's middle:** MVG Rad's München holds Germering's, Fürstenfeldbruck's, Dachau's and
+  Unterschleißheim's, as Vélib's Paris holds its neighbours', and Mulhouse's holds Riedisheim's; each keeps its own
+  area too, by its stations.
+- **Generated catalogs.** 224 towns of bikes alone where there were 98, and 612 bike area boxes where there were 410.
+- **Pace.** nextbike serves its 82 systems' feeds from one host, gbfs.nextbike.net, so the cache spaces its requests
+  there 150 ms apart, as it does Dott's and NRW's (server/scooter-cache.ts), beside its limit of two at a time a host.
+- **Left out by the boxes:** 377 stations (1,173 bikes) beyond their system's towns: the villages around Brussels on
+  nextbike's Belgian system (Galmaarden, Herne, Londerzeel, Kampenhout and others: 45 stations, 159 bikes), the GZM
+  metropolis's outskirts (57, 151), Lower Austria's villages (49, 52), Freiburg's, Bonn's, Strasbourg's, the Ortenau's,
+  Celje's and Ljubljana's surroundings, and a few strays: Call a Bike's stations in Halle and Magdeburg, 110 to 131 km from its nearest town,
+  and one of nextbike's Achim system, "HighQ Developer", in Freiburg, 562 km off.
+- **Not added:** nextbike's other 127 systems, read between 19:50 and 20:05 UTC: 42 no longer served (404; 23 Polish,
+  Warsaw's Veturilo among them, 16 Czech, 2 British, 1 Croatian), 22 empty, and 59 with fewer than 100 bikes each
+  (2,424 in all), but four: MOBIbike in Dresden (1,752 bikes), left with Dresden's other work; nextbike Switzerland
+  (1,246) and invia BikeShare in Chur (314), left for now as Donkey's Swiss systems are; and MV-Rad (382), spread across
+  Mecklenburg-Vorpommern, whose towns are still to draw.
 
 ## Decisions for the user
 

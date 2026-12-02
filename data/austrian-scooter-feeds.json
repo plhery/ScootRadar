@@ -259,6 +259,232 @@
       "birdAppArea": "3061996e-a695-43d1-ba1e-d9e240fc9d3a"
     },
     {
+      "id": "nextbike_at_wr",
+      "country": "AT",
+      "provider": "nextbike",
+      "city": "Wien",
+      "timeZone": "Europe/Vienna",
+      "center": [
+        48.2077,
+        16.3725
+      ],
+      "bounds": {
+        "south": 48.1253,
+        "north": 48.296,
+        "west": 16.2551,
+        "east": 16.5178
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_wr/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_at_la",
+      "country": "AT",
+      "provider": "nextbike",
+      "city": "St. Pölten",
+      "timeZone": "Europe/Vienna",
+      "center": [
+        48.2048,
+        15.6302
+      ],
+      "bounds": {
+        "south": 47.8044,
+        "north": 48.4272,
+        "west": 14.8323,
+        "east": 16.6217
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_la/gbfs.json",
+      "areas": [
+        {
+          "city": "St. Pölten",
+          "center": [
+            48.2048,
+            15.6302
+          ],
+          "bounds": {
+            "south": 48.1682,
+            "north": 48.2362,
+            "west": 15.5943,
+            "east": 15.6645
+          }
+        },
+        {
+          "city": "Wiener Neustadt",
+          "center": [
+            47.8216,
+            16.2466
+          ],
+          "bounds": {
+            "south": 47.8044,
+            "north": 47.8492,
+            "west": 16.2107,
+            "east": 16.2782
+          }
+        },
+        {
+          "city": "Krems an der Donau",
+          "center": [
+            48.4105,
+            15.6125
+          ],
+          "bounds": {
+            "south": 48.3982,
+            "north": 48.4272,
+            "west": 15.581,
+            "east": 15.6634
+          }
+        },
+        {
+          "city": "Wien",
+          "center": [
+            48.1502,
+            16.3277
+          ],
+          "bounds": {
+            "south": 48.062,
+            "north": 48.3497,
+            "west": 16.1474,
+            "east": 16.6217
+          }
+        },
+        {
+          "city": "Mödling",
+          "center": [
+            48.0766,
+            16.2999
+          ],
+          "bounds": {
+            "south": 48.0371,
+            "north": 48.0955,
+            "west": 16.2637,
+            "east": 16.3306
+          }
+        },
+        {
+          "city": "Tulln an der Donau",
+          "center": [
+            48.3275,
+            16.0578
+          ],
+          "bounds": {
+            "south": 48.3151,
+            "north": 48.3374,
+            "west": 16.0293,
+            "east": 16.0849
+          }
+        },
+        {
+          "city": "Korneuburg",
+          "center": [
+            48.3502,
+            16.3271
+          ],
+          "bounds": {
+            "south": 48.3323,
+            "north": 48.365,
+            "west": 16.3101,
+            "east": 16.3503
+          }
+        },
+        {
+          "city": "Amstetten",
+          "center": [
+            48.1193,
+            14.8726
+          ],
+          "bounds": {
+            "south": 48.1039,
+            "north": 48.1319,
+            "west": 14.8323,
+            "east": 14.8903
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_at_si",
+      "country": "AT",
+      "provider": "nextbike",
+      "city": "Innsbruck",
+      "timeZone": "Europe/Vienna",
+      "center": [
+        47.2653,
+        11.3986
+      ],
+      "bounds": {
+        "south": 47.2494,
+        "north": 47.2833,
+        "west": 11.338,
+        "east": 11.4637
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_si/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_at_al",
+      "country": "AT",
+      "provider": "nextbike",
+      "city": "Linz",
+      "timeZone": "Europe/Vienna",
+      "center": [
+        48.3064,
+        14.2949
+      ],
+      "bounds": {
+        "south": 48.2844,
+        "north": 48.3417,
+        "west": 14.2699,
+        "east": 14.3271
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_al/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_at_ka",
+      "country": "AT",
+      "provider": "nextbike",
+      "city": "Klagenfurt",
+      "timeZone": "Europe/Vienna",
+      "center": [
+        46.6232,
+        14.2998
+      ],
+      "bounds": {
+        "south": 46.5858,
+        "north": 46.6609,
+        "west": 14.2452,
+        "east": 14.3496
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ka/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_at_vt",
+      "country": "AT",
+      "provider": "nextbike",
+      "city": "Kufstein",
+      "timeZone": "Europe/Vienna",
+      "center": [
+        47.5834,
+        12.1688
+      ],
+      "bounds": {
+        "south": 47.5665,
+        "north": 47.5985,
+        "west": 12.1443,
+        "east": 12.195
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_vt/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
       "id": "lime_at_app_innsbruck",
       "provider": "lime",
       "city": "Innsbruck",

@@ -624,6 +624,26 @@
       "bikeStations": true
     },
     {
+      "id": "nextbike_be_hf",
+      "country": "BE",
+      "provider": "nextbike",
+      "city": "Bruxelles",
+      "timeZone": "Europe/Brussels",
+      "center": [
+        50.8771,
+        4.3341
+      ],
+      "bounds": {
+        "south": 50.7693,
+        "north": 50.9404,
+        "west": 4.1993,
+        "east": 4.4603
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_hf/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
       "id": "lime_be_app_antwerpen",
       "provider": "lime",
       "city": "Antwerpen",

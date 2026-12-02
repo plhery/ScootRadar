@@ -662,6 +662,509 @@
       "dockedBikes": true
     },
     {
+      "id": "nextbike_es_bs",
+      "country": "ES",
+      "provider": "nextbike",
+      "city": "Barcelona",
+      "timeZone": "Europe/Madrid",
+      "center": [
+        41.377,
+        2.1313
+      ],
+      "bounds": {
+        "south": 41.2609,
+        "north": 41.4867,
+        "west": 1.9379,
+        "east": 2.2733
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_bs/gbfs.json",
+      "areas": [
+        {
+          "city": "Barcelona",
+          "center": [
+            41.377,
+            2.1313
+          ],
+          "bounds": {
+            "south": 41.3398,
+            "north": 41.453,
+            "west": 2.0854,
+            "east": 2.2362
+          }
+        },
+        {
+          "city": "Badalona",
+          "center": [
+            41.4505,
+            2.2385
+          ],
+          "bounds": {
+            "south": 41.4271,
+            "north": 41.4867,
+            "west": 2.2076,
+            "east": 2.2733
+          }
+        },
+        {
+          "city": "Sant Feliu de Llobregat",
+          "center": [
+            41.3842,
+            2.0475
+          ],
+          "bounds": {
+            "south": 41.3745,
+            "north": 41.3968,
+            "west": 2.0345,
+            "east": 2.0608
+          }
+        },
+        {
+          "city": "Castelldefels",
+          "center": [
+            41.2764,
+            1.9743
+          ],
+          "bounds": {
+            "south": 41.2609,
+            "north": 41.2939,
+            "west": 1.9379,
+            "east": 1.9987
+          }
+        },
+        {
+          "city": "Viladecans",
+          "center": [
+            41.315,
+            2.017
+          ],
+          "bounds": {
+            "south": 41.2988,
+            "north": 41.327,
+            "west": 1.9962,
+            "east": 2.0375
+          }
+        },
+        {
+          "city": "Sant Boi de Llobregat",
+          "center": [
+            41.3443,
+            2.0361
+          ],
+          "bounds": {
+            "south": 41.3248,
+            "north": 41.3624,
+            "west": 2.0174,
+            "east": 2.0558
+          }
+        },
+        {
+          "city": "El Prat de Llobregat",
+          "center": [
+            41.3246,
+            2.0948
+          ],
+          "bounds": {
+            "south": 41.3129,
+            "north": 41.3355,
+            "west": 2.0776,
+            "east": 2.1095
+          }
+        },
+        {
+          "city": "Cornellà de Llobregat",
+          "center": [
+            41.358,
+            2.0782
+          ],
+          "bounds": {
+            "south": 41.3438,
+            "north": 41.3711,
+            "west": 2.0567,
+            "east": 2.0963
+          }
+        },
+        {
+          "city": "Santa Coloma de Gramenet",
+          "center": [
+            41.4515,
+            2.2096
+          ],
+          "bounds": {
+            "south": 41.4375,
+            "north": 41.465,
+            "west": 2.1922,
+            "east": 2.2242
+          }
+        },
+        {
+          "city": "Gavà",
+          "center": [
+            41.3052,
+            2.0003
+          ],
+          "bounds": {
+            "south": 41.291,
+            "north": 41.3173,
+            "west": 1.9845,
+            "east": 2.0167
+          }
+        },
+        {
+          "city": "Sant Joan Despí",
+          "center": [
+            41.3705,
+            2.0613
+          ],
+          "bounds": {
+            "south": 41.3582,
+            "north": 41.3817,
+            "west": 2.0412,
+            "east": 2.0798
+          }
+        },
+        {
+          "city": "Molins de Rei",
+          "center": [
+            41.4115,
+            2.0202
+          ],
+          "bounds": {
+            "south": 41.401,
+            "north": 41.4213,
+            "west": 2.0057,
+            "east": 2.0317
+          }
+        },
+        {
+          "city": "Esplugues de Llobregat",
+          "center": [
+            41.3766,
+            2.09
+          ],
+          "bounds": {
+            "south": 41.3666,
+            "north": 41.3873,
+            "west": 2.0741,
+            "east": 2.1062
+          }
+        },
+        {
+          "city": "Sant Just Desvern",
+          "center": [
+            41.385,
+            2.0737
+          ],
+          "bounds": {
+            "south": 41.3742,
+            "north": 41.3974,
+            "west": 2.0537,
+            "east": 2.0867
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_es_ea",
+      "country": "ES",
+      "provider": "nextbike",
+      "city": "Palma",
+      "timeZone": "Europe/Madrid",
+      "center": [
+        39.5819,
+        2.6554
+      ],
+      "bounds": {
+        "south": 39.5339,
+        "north": 39.6483,
+        "west": 2.6071,
+        "east": 2.7209
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ea/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_es_bw",
+      "country": "ES",
+      "provider": "nextbike",
+      "city": "Barakaldo",
+      "timeZone": "Europe/Madrid",
+      "center": [
+        43.2885,
+        -2.991
+      ],
+      "bounds": {
+        "south": 43.2514,
+        "north": 43.3827,
+        "west": -3.0523,
+        "east": -2.9209
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_bw/gbfs.json",
+      "areas": [
+        {
+          "city": "Barakaldo",
+          "center": [
+            43.2885,
+            -2.991
+          ],
+          "bounds": {
+            "south": 43.2514,
+            "north": 43.3071,
+            "west": -3.021,
+            "east": -2.9672
+          }
+        },
+        {
+          "city": "Getxo",
+          "center": [
+            43.3478,
+            -3.0097
+          ],
+          "bounds": {
+            "south": 43.3189,
+            "north": 43.3827,
+            "west": -3.0259,
+            "east": -2.9944
+          }
+        },
+        {
+          "city": "Berango",
+          "center": [
+            43.3627,
+            -2.9967
+          ],
+          "bounds": {
+            "south": 43.351,
+            "north": 43.3729,
+            "west": -3.008,
+            "east": -2.9862
+          }
+        },
+        {
+          "city": "Portugalete",
+          "center": [
+            43.3178,
+            -3.0209
+          ],
+          "bounds": {
+            "south": 43.3067,
+            "north": 43.3281,
+            "west": -3.0371,
+            "east": -3.0068
+          }
+        },
+        {
+          "city": "Santurtzi",
+          "center": [
+            43.3292,
+            -3.0361
+          ],
+          "bounds": {
+            "south": 43.3158,
+            "north": 43.342,
+            "west": -3.0523,
+            "east": -3.0178
+          }
+        },
+        {
+          "city": "Leioa",
+          "center": [
+            43.3268,
+            -2.9931
+          ],
+          "bounds": {
+            "south": 43.3141,
+            "north": 43.3395,
+            "west": -3.0125,
+            "east": -2.976
+          }
+        },
+        {
+          "city": "Erandio",
+          "center": [
+            43.3049,
+            -2.9752
+          ],
+          "bounds": {
+            "south": 43.2862,
+            "north": 43.3203,
+            "west": -2.9913,
+            "east": -2.956
+          }
+        },
+        {
+          "city": "Sestao",
+          "center": [
+            43.3077,
+            -3
+          ],
+          "bounds": {
+            "south": 43.2996,
+            "north": 43.3154,
+            "west": -3.015,
+            "east": -2.976
+          }
+        },
+        {
+          "city": "Bilbao",
+          "center": [
+            43.2706,
+            -2.9533
+          ],
+          "bounds": {
+            "south": 43.2564,
+            "north": 43.2865,
+            "west": -2.9799,
+            "east": -2.9209
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_es_sl",
+      "country": "ES",
+      "provider": "nextbike",
+      "city": "León",
+      "timeZone": "Europe/Madrid",
+      "center": [
+        42.5969,
+        -5.5742
+      ],
+      "bounds": {
+        "south": 42.5582,
+        "north": 42.6386,
+        "west": -5.6093,
+        "east": -5.5432
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_sl/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_es_el",
+      "country": "ES",
+      "provider": "nextbike",
+      "city": "Las Palmas de Gran Canaria",
+      "timeZone": "Atlantic/Canary",
+      "center": [
+        28.1135,
+        -15.4332
+      ],
+      "bounds": {
+        "south": 28.0646,
+        "north": 28.161,
+        "west": -15.4842,
+        "east": -15.4078
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_el/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_es_ej",
+      "country": "ES",
+      "provider": "nextbike",
+      "city": "Logroño",
+      "timeZone": "Europe/Madrid",
+      "center": [
+        42.4621,
+        -2.4467
+      ],
+      "bounds": {
+        "south": 42.446,
+        "north": 42.4789,
+        "west": -2.488,
+        "east": -2.4019
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ej/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_es_ek",
+      "country": "ES",
+      "provider": "nextbike",
+      "city": "Santander",
+      "timeZone": "Europe/Madrid",
+      "center": [
+        43.4624,
+        -3.8193
+      ],
+      "bounds": {
+        "south": 43.4348,
+        "north": 43.4867,
+        "west": -3.8776,
+        "east": -3.7697
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ek/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_es_aa",
+      "country": "ES",
+      "provider": "nextbike",
+      "city": "Arteixo",
+      "timeZone": "Europe/Madrid",
+      "center": [
+        43.3225,
+        -8.4896
+      ],
+      "bounds": {
+        "south": 43.2897,
+        "north": 43.3526,
+        "west": -8.558,
+        "east": -8.438
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_aa/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_es_ra",
+      "country": "ES",
+      "provider": "nextbike",
+      "city": "Roquetas de Mar",
+      "timeZone": "Europe/Madrid",
+      "center": [
+        36.769,
+        -2.6062
+      ],
+      "bounds": {
+        "south": 36.7128,
+        "north": 36.8196,
+        "west": -2.6558,
+        "east": -2.5645
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ra/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_es_by",
+      "country": "ES",
+      "provider": "nextbike",
+      "city": "Boadilla del Monte",
+      "timeZone": "Europe/Madrid",
+      "center": [
+        40.4173,
+        -3.894
+      ],
+      "bounds": {
+        "south": 40.3944,
+        "north": 40.4494,
+        "west": -3.9274,
+        "east": -3.8576
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_by/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
       "id": "lime_es_app_barcelona",
       "provider": "lime",
       "city": "Barcelona",

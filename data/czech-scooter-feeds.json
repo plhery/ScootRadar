@@ -3,6 +3,400 @@
   "catalogSource": "https://www.li.me/locations",
   "systems": [
     {
+      "id": "nextbike_cz_tg",
+      "provider": "nextbike",
+      "city": "Praha",
+      "timeZone": "Europe/Prague",
+      "center": [
+        50.0872,
+        14.4392
+      ],
+      "bounds": {
+        "south": 49.9587,
+        "north": 50.1672,
+        "west": 14.2729,
+        "east": 14.7108
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_tg/gbfs.json",
+      "areas": [
+        {
+          "city": "Praha",
+          "center": [
+            50.0872,
+            14.4392
+          ],
+          "bounds": {
+            "south": 49.9869,
+            "north": 50.1672,
+            "west": 14.2729,
+            "east": 14.6351
+          }
+        },
+        {
+          "city": "Říčany",
+          "center": [
+            49.9947,
+            14.6651
+          ],
+          "bounds": {
+            "south": 49.9587,
+            "north": 50.0165,
+            "west": 14.6256,
+            "east": 14.7108
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_cz_to",
+      "provider": "nextbike",
+      "city": "Ostrava",
+      "timeZone": "Europe/Prague",
+      "center": [
+        49.8197,
+        18.2388
+      ],
+      "bounds": {
+        "south": 49.7418,
+        "north": 49.9097,
+        "west": 18.1065,
+        "east": 18.3708
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_to/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_cz_te",
+      "provider": "nextbike",
+      "city": "Brno",
+      "timeZone": "Europe/Prague",
+      "center": [
+        49.2018,
+        16.6027
+      ],
+      "bounds": {
+        "south": 49.1321,
+        "north": 49.3228,
+        "west": 16.4909,
+        "east": 16.7014
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_te/gbfs.json",
+      "areas": [
+        {
+          "city": "Brno",
+          "center": [
+            49.2018,
+            16.6027
+          ],
+          "bounds": {
+            "south": 49.1321,
+            "north": 49.2562,
+            "west": 16.4909,
+            "east": 16.7014
+          }
+        },
+        {
+          "city": "Kuřim",
+          "center": [
+            49.3038,
+            16.5377
+          ],
+          "bounds": {
+            "south": 49.2889,
+            "north": 49.3228,
+            "west": 16.495,
+            "east": 16.5697
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_cz_tl",
+      "provider": "nextbike",
+      "city": "Hradec Králové",
+      "timeZone": "Europe/Prague",
+      "center": [
+        50.2061,
+        15.8365
+      ],
+      "bounds": {
+        "south": 50.1026,
+        "north": 50.2999,
+        "west": 15.7693,
+        "east": 16.271
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_tl/gbfs.json",
+      "areas": [
+        {
+          "city": "Hradec Králové",
+          "center": [
+            50.2061,
+            15.8365
+          ],
+          "bounds": {
+            "south": 50.149,
+            "north": 50.2593,
+            "west": 15.7693,
+            "east": 15.949
+          }
+        },
+        {
+          "city": "Týniště nad Orlicí",
+          "center": [
+            50.1484,
+            16.0688
+          ],
+          "bounds": {
+            "south": 50.136,
+            "north": 50.1603,
+            "west": 16.0451,
+            "east": 16.0914
+          }
+        },
+        {
+          "city": "Kostelec nad Orlicí",
+          "center": [
+            50.1209,
+            16.2142
+          ],
+          "bounds": {
+            "south": 50.1026,
+            "north": 50.1367,
+            "west": 16.1661,
+            "east": 16.271
+          }
+        },
+        {
+          "city": "Dobruška",
+          "center": [
+            50.2904,
+            16.1581
+          ],
+          "bounds": {
+            "south": 50.2769,
+            "north": 50.2999,
+            "west": 16.138,
+            "east": 16.1762
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_cz_tq",
+      "provider": "nextbike",
+      "city": "Mladá Boleslav",
+      "timeZone": "Europe/Prague",
+      "center": [
+        50.4212,
+        14.9125
+      ],
+      "bounds": {
+        "south": 50.3813,
+        "north": 50.5413,
+        "west": 14.8743,
+        "east": 14.9915
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_tq/gbfs.json",
+      "areas": [
+        {
+          "city": "Mladá Boleslav",
+          "center": [
+            50.4212,
+            14.9125
+          ],
+          "bounds": {
+            "south": 50.3813,
+            "north": 50.4535,
+            "west": 14.8743,
+            "east": 14.9855
+          }
+        },
+        {
+          "city": "Mnichovo Hradiště",
+          "center": [
+            50.5231,
+            14.9724
+          ],
+          "bounds": {
+            "south": 50.5057,
+            "north": 50.5413,
+            "west": 14.9538,
+            "east": 14.9915
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_cz_td",
+      "provider": "nextbike",
+      "city": "Beroun",
+      "timeZone": "Europe/Prague",
+      "center": [
+        49.9588,
+        14.057
+      ],
+      "bounds": {
+        "south": 49.9256,
+        "north": 49.9954,
+        "west": 14.0061,
+        "east": 14.1083
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_td/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_cz_vm",
+      "provider": "nextbike",
+      "city": "Vsetín",
+      "timeZone": "Europe/Prague",
+      "center": [
+        49.3368,
+        17.9946
+      ],
+      "bounds": {
+        "south": 49.317,
+        "north": 49.5066,
+        "west": 17.942,
+        "east": 18.0379
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_vm/gbfs.json",
+      "areas": [
+        {
+          "city": "Vsetín",
+          "center": [
+            49.3368,
+            17.9946
+          ],
+          "bounds": {
+            "south": 49.317,
+            "north": 49.3538,
+            "west": 17.9655,
+            "east": 18.0379
+          }
+        },
+        {
+          "city": "Valašské Meziříčí",
+          "center": [
+            49.4737,
+            17.975
+          ],
+          "bounds": {
+            "south": 49.4508,
+            "north": 49.5066,
+            "west": 17.942,
+            "east": 18.0137
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_cz_nr",
+      "provider": "nextbike",
+      "city": "Přerov",
+      "timeZone": "Europe/Prague",
+      "center": [
+        49.4564,
+        17.4488
+      ],
+      "bounds": {
+        "south": 49.4221,
+        "north": 49.5189,
+        "west": 17.3668,
+        "east": 17.5202
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_nr/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_cz_tv",
+      "provider": "nextbike",
+      "city": "Zlín",
+      "timeZone": "Europe/Prague",
+      "center": [
+        49.2262,
+        17.6654
+      ],
+      "bounds": {
+        "south": 49.1996,
+        "north": 49.2746,
+        "west": 17.5625,
+        "east": 17.7533
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_tv/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_cz_tk",
+      "provider": "nextbike",
+      "city": "Kladno",
+      "timeZone": "Europe/Prague",
+      "center": [
+        50.1416,
+        14.0987
+      ],
+      "bounds": {
+        "south": 50.1136,
+        "north": 50.1875,
+        "west": 14.0114,
+        "east": 14.1443
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_tk/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_cz_ts",
+      "provider": "nextbike",
+      "city": "Frýdek-Místek",
+      "timeZone": "Europe/Prague",
+      "center": [
+        49.6811,
+        18.3437
+      ],
+      "bounds": {
+        "south": 49.6403,
+        "north": 49.7408,
+        "west": 18.2592,
+        "east": 18.4207
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ts/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_cz_tw",
+      "provider": "nextbike",
+      "city": "Krnov",
+      "timeZone": "Europe/Prague",
+      "center": [
+        50.0854,
+        17.6946
+      ],
+      "bounds": {
+        "south": 50.0424,
+        "north": 50.1283,
+        "west": 17.6033,
+        "east": 17.7618
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_tw/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
       "id": "lime_cz_app_ceske_budejovice",
       "provider": "lime",
       "city": "České Budějovice",

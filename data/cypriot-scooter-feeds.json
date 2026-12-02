@@ -69,6 +69,106 @@
         "Λευκωσία",
         "Lefkoşa"
       ]
+    },
+    {
+      "id": "nextbike_cy_cy",
+      "country": "CY",
+      "provider": "nextbike",
+      "city": "Limassol",
+      "timeZone": "Asia/Nicosia",
+      "center": [
+        34.6932,
+        33.0596
+      ],
+      "bounds": {
+        "south": 34.6435,
+        "north": 35.1843,
+        "west": 32.3174,
+        "east": 34.0762
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_cy/gbfs.json",
+      "areas": [
+        {
+          "city": "Limassol",
+          "center": [
+            34.6932,
+            33.0596
+          ],
+          "bounds": {
+            "south": 34.6435,
+            "north": 34.8942,
+            "west": 32.7892,
+            "east": 33.1804
+          }
+        },
+        {
+          "city": "Nicosia",
+          "center": [
+            35.1571,
+            33.358
+          ],
+          "bounds": {
+            "south": 35.1088,
+            "north": 35.1843,
+            "west": 33.1431,
+            "east": 33.4191
+          }
+        },
+        {
+          "city": "Paphos",
+          "center": [
+            34.773,
+            32.4185
+          ],
+          "bounds": {
+            "south": 34.7372,
+            "north": 34.9009,
+            "west": 32.3174,
+            "east": 32.4493
+          }
+        },
+        {
+          "city": "Larnaca",
+          "center": [
+            34.9219,
+            33.6356
+          ],
+          "bounds": {
+            "south": 34.8851,
+            "north": 34.9763,
+            "west": 33.6002,
+            "east": 33.6784
+          }
+        },
+        {
+          "city": "Ayia Napa",
+          "center": [
+            34.988,
+            33.9859
+          ],
+          "bounds": {
+            "south": 34.9772,
+            "north": 34.9995,
+            "west": 33.938,
+            "east": 34.0216
+          }
+        },
+        {
+          "city": "Protaras",
+          "center": [
+            35.0174,
+            34.0464
+          ],
+          "bounds": {
+            "south": 34.9832,
+            "north": 35.0362,
+            "west": 34.0239,
+            "east": 34.0762
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "bikeStations": true
     }
   ]
 }

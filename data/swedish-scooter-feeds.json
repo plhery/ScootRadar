@@ -521,6 +521,26 @@
       ]
     },
     {
+      "id": "nextbike_se_zg",
+      "country": "SE",
+      "provider": "nextbike",
+      "city": "Göteborg",
+      "timeZone": "Europe/Stockholm",
+      "center": [
+        57.6944,
+        11.9705
+      ],
+      "bounds": {
+        "south": 57.6359,
+        "north": 57.7333,
+        "west": 11.9009,
+        "east": 12.0356
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_zg/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
       "id": "ryde_app_se_borlange",
       "provider": "ryde",
       "city": "Borlänge",

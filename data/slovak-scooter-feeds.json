@@ -43,6 +43,66 @@
       "boltAppCategories": [
         "249"
       ]
+    },
+    {
+      "id": "nextbike_sk_bi",
+      "country": "SK",
+      "provider": "nextbike",
+      "city": "Bratislava",
+      "timeZone": "Europe/Bratislava",
+      "center": [
+        48.1457,
+        17.1204
+      ],
+      "bounds": {
+        "south": 48.0838,
+        "north": 48.1925,
+        "west": 17.0296,
+        "east": 17.1923
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_bi/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_sk_ak",
+      "country": "SK",
+      "provider": "nextbike",
+      "city": "Žilina",
+      "timeZone": "Europe/Bratislava",
+      "center": [
+        49.2146,
+        18.7453
+      ],
+      "bounds": {
+        "south": 49.192,
+        "north": 49.2437,
+        "west": 18.7038,
+        "east": 18.7823
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ak/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_sk_as",
+      "country": "SK",
+      "provider": "nextbike",
+      "city": "Senec",
+      "timeZone": "Europe/Bratislava",
+      "center": [
+        48.2197,
+        17.4022
+      ],
+      "bounds": {
+        "south": 48.2087,
+        "north": 48.2356,
+        "west": 17.3802,
+        "east": 17.4451
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_as/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
     }
   ]
 }

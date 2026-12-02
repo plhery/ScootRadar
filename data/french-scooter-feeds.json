@@ -1299,6 +1299,171 @@
       "dockedBikes": true
     },
     {
+      "id": "nextbike_fr_af",
+      "provider": "nextbike",
+      "city": "Mulhouse",
+      "timeZone": "Europe/Paris",
+      "center": [
+        47.748,
+        7.3323
+      ],
+      "bounds": {
+        "south": 47.7129,
+        "north": 47.7948,
+        "west": 7.2902,
+        "east": 7.4151
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_af/gbfs.json",
+      "areas": [
+        {
+          "city": "Mulhouse",
+          "center": [
+            47.748,
+            7.3323
+          ],
+          "bounds": {
+            "south": 47.7189,
+            "north": 47.7811,
+            "west": 7.2902,
+            "east": 7.3694
+          }
+        },
+        {
+          "city": "Riedisheim",
+          "center": [
+            47.7454,
+            7.362
+          ],
+          "bounds": {
+            "south": 47.7402,
+            "north": 47.7506,
+            "west": 7.3503,
+            "east": 7.3736
+          }
+        },
+        {
+          "city": "Rixheim",
+          "center": [
+            47.7536,
+            7.395
+          ],
+          "bounds": {
+            "south": 47.7426,
+            "north": 47.7685,
+            "west": 7.3744,
+            "east": 7.4151
+          }
+        },
+        {
+          "city": "Kingersheim",
+          "center": [
+            47.7896,
+            7.3256
+          ],
+          "bounds": {
+            "south": 47.7843,
+            "north": 47.7948,
+            "west": 7.3089,
+            "east": 7.3423
+          }
+        },
+        {
+          "city": "Brunstatt-Didenheim",
+          "center": [
+            47.7185,
+            7.3098
+          ],
+          "bounds": {
+            "south": 47.7129,
+            "north": 47.7241,
+            "west": 7.2953,
+            "east": 7.3243
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_fr_ae",
+      "provider": "nextbike",
+      "city": "Strasbourg",
+      "timeZone": "Europe/Paris",
+      "center": [
+        48.581,
+        7.7505
+      ],
+      "bounds": {
+        "south": 48.5573,
+        "north": 48.6045,
+        "west": 7.6848,
+        "east": 7.7888
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ae/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_fr_ah",
+      "provider": "nextbike",
+      "city": "Cergy",
+      "timeZone": "Europe/Paris",
+      "center": [
+        49.042,
+        2.0515
+      ],
+      "bounds": {
+        "south": 49.01,
+        "north": 49.0684,
+        "west": 2.0047,
+        "east": 2.1174
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ah/gbfs.json",
+      "areas": [
+        {
+          "city": "Cergy",
+          "center": [
+            49.042,
+            2.0515
+          ],
+          "bounds": {
+            "south": 49.0263,
+            "north": 49.0573,
+            "west": 2.0047,
+            "east": 2.0904
+          }
+        },
+        {
+          "city": "Pontoise",
+          "center": [
+            49.049,
+            2.0913
+          ],
+          "bounds": {
+            "south": 49.0287,
+            "north": 49.0684,
+            "west": 2.0786,
+            "east": 2.1056
+          }
+        },
+        {
+          "city": "Conflans-Sainte-Honorine",
+          "center": [
+            49.0233,
+            2.0902
+          ],
+          "bounds": {
+            "south": 49.01,
+            "north": 49.0368,
+            "west": 2.0435,
+            "east": 2.1174
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
       "id": "lime_fr_app_sophia_antipolis",
       "provider": "lime",
       "city": "Sophia Antipolis",

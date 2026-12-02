@@ -4651,6 +4651,1455 @@
       "bikeStations": true
     },
     {
+      "id": "callabike_de_germany",
+      "country": "DE",
+      "provider": "callabike",
+      "city": "Berlin",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        52.5096,
+        13.394
+      ],
+      "bounds": {
+        "south": 48.1032,
+        "north": 52.5609,
+        "west": 6.8626,
+        "east": 13.534
+      },
+      "discoveryUrl": "https://api.mobidata-bw.de/sharing/gbfs/v3/callabike/gbfs",
+      "areas": [
+        {
+          "city": "Berlin",
+          "center": [
+            52.5096,
+            13.394
+          ],
+          "bounds": {
+            "south": 52.4621,
+            "north": 52.5609,
+            "west": 13.2339,
+            "east": 13.534
+          }
+        },
+        {
+          "city": "Frankfurt",
+          "center": [
+            50.1166,
+            8.6676
+          ],
+          "bounds": {
+            "south": 50.064,
+            "north": 50.1792,
+            "west": 8.5446,
+            "east": 8.818
+          }
+        },
+        {
+          "city": "München",
+          "center": [
+            48.1448,
+            11.5681
+          ],
+          "bounds": {
+            "south": 48.1032,
+            "north": 48.1998,
+            "west": 11.4075,
+            "east": 11.6289
+          }
+        },
+        {
+          "city": "Köln",
+          "center": [
+            50.9405,
+            6.9479
+          ],
+          "bounds": {
+            "south": 50.8959,
+            "north": 51.0007,
+            "west": 6.8626,
+            "east": 7.0333
+          }
+        },
+        {
+          "city": "Darmstadt",
+          "center": [
+            49.8777,
+            8.6647
+          ],
+          "bounds": {
+            "south": 49.8161,
+            "north": 49.9355,
+            "west": 8.614,
+            "east": 8.8616
+          }
+        },
+        {
+          "city": "Crailsheim",
+          "center": [
+            49.1348,
+            10.0622
+          ],
+          "bounds": {
+            "south": 49.1204,
+            "north": 49.1466,
+            "west": 10.0323,
+            "east": 10.0884
+          }
+        },
+        {
+          "city": "Potsdam",
+          "center": [
+            52.4162,
+            13.1828
+          ],
+          "bounds": {
+            "south": 52.4018,
+            "north": 52.4264,
+            "west": 13.1719,
+            "east": 13.196
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_de_bn",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Berlin",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        52.5047,
+        13.3963
+      ],
+      "bounds": {
+        "south": 52.3996,
+        "north": 52.6015,
+        "west": 13.1527,
+        "east": 13.6988
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_bn/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_de_ml",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "München",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        48.1427,
+        11.5634
+      ],
+      "bounds": {
+        "south": 47.8422,
+        "north": 48.337,
+        "west": 11.1451,
+        "east": 11.7703
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ml/gbfs.json",
+      "areas": [
+        {
+          "city": "München",
+          "center": [
+            48.1427,
+            11.5634
+          ],
+          "bounds": {
+            "south": 47.8422,
+            "north": 48.337,
+            "west": 11.1613,
+            "east": 11.7703
+          }
+        },
+        {
+          "city": "Unterschleißheim",
+          "center": [
+            48.2785,
+            11.5697
+          ],
+          "bounds": {
+            "south": 48.2581,
+            "north": 48.2926,
+            "west": 11.5264,
+            "east": 11.5963
+          }
+        },
+        {
+          "city": "Fürstenfeldbruck",
+          "center": [
+            48.1777,
+            11.2468
+          ],
+          "bounds": {
+            "south": 48.1561,
+            "north": 48.1975,
+            "west": 11.2177,
+            "east": 11.269
+          }
+        },
+        {
+          "city": "Germering",
+          "center": [
+            48.1312,
+            11.3675
+          ],
+          "bounds": {
+            "south": 48.1105,
+            "north": 48.1467,
+            "west": 11.3447,
+            "east": 11.3932
+          }
+        },
+        {
+          "city": "Holzkirchen",
+          "center": [
+            47.884,
+            11.7059
+          ],
+          "bounds": {
+            "south": 47.8727,
+            "north": 47.8975,
+            "west": 11.6907,
+            "east": 11.7274
+          }
+        },
+        {
+          "city": "Mammendorf",
+          "center": [
+            48.2082,
+            11.1655
+          ],
+          "bounds": {
+            "south": 48.198,
+            "north": 48.2211,
+            "west": 11.1451,
+            "east": 11.1809
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_de_kg",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Köln",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        50.9442,
+        6.9724
+      ],
+      "bounds": {
+        "south": 50.8415,
+        "north": 51.0566,
+        "west": 6.7918,
+        "east": 7.166
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_kg/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_de_vn",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Heidelberg",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        49.4061,
+        8.6731
+      ],
+      "bounds": {
+        "south": 49.1825,
+        "north": 49.6434,
+        "west": 7.6554,
+        "east": 8.8168
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_vn/gbfs.json",
+      "areas": [
+        {
+          "city": "Heidelberg",
+          "center": [
+            49.4061,
+            8.6731
+          ],
+          "bounds": {
+            "south": 49.3548,
+            "north": 49.4774,
+            "west": 8.548,
+            "east": 8.8168
+          }
+        },
+        {
+          "city": "Mannheim",
+          "center": [
+            49.4878,
+            8.4851
+          ],
+          "bounds": {
+            "south": 49.4084,
+            "north": 49.5387,
+            "west": 8.383,
+            "east": 8.57
+          }
+        },
+        {
+          "city": "Kaiserslautern",
+          "center": [
+            49.4396,
+            7.7598
+          ],
+          "bounds": {
+            "south": 49.4195,
+            "north": 49.4581,
+            "west": 7.6554,
+            "east": 7.8062
+          }
+        },
+        {
+          "city": "Ludwigshafen am Rhein",
+          "center": [
+            49.4866,
+            8.4116
+          ],
+          "bounds": {
+            "south": 49.439,
+            "north": 49.5468,
+            "west": 8.3202,
+            "east": 8.4628
+          }
+        },
+        {
+          "city": "Worms",
+          "center": [
+            49.6325,
+            8.3555
+          ],
+          "bounds": {
+            "south": 49.6231,
+            "north": 49.6434,
+            "west": 8.3319,
+            "east": 8.3827
+          }
+        },
+        {
+          "city": "Landau in der Pfalz",
+          "center": [
+            49.198,
+            8.1179
+          ],
+          "bounds": {
+            "south": 49.1825,
+            "north": 49.2113,
+            "west": 8.0981,
+            "east": 8.1491
+          }
+        },
+        {
+          "city": "Walldorf",
+          "center": [
+            49.3004,
+            8.6473
+          ],
+          "bounds": {
+            "south": 49.2849,
+            "north": 49.318,
+            "west": 8.6283,
+            "east": 8.6708
+          }
+        },
+        {
+          "city": "Neustadt an der Weinstraße",
+          "center": [
+            49.3537,
+            8.1484
+          ],
+          "bounds": {
+            "south": 49.3365,
+            "north": 49.3761,
+            "west": 8.1138,
+            "east": 8.1906
+          }
+        },
+        {
+          "city": "Leimen",
+          "center": [
+            49.3386,
+            8.6744
+          ],
+          "bounds": {
+            "south": 49.3184,
+            "north": 49.3526,
+            "west": 8.6428,
+            "east": 8.7028
+          }
+        },
+        {
+          "city": "Weinheim",
+          "center": [
+            49.5458,
+            8.6555
+          ],
+          "bounds": {
+            "south": 49.5222,
+            "north": 49.567,
+            "west": 8.6268,
+            "east": 8.6793
+          }
+        },
+        {
+          "city": "Wiesloch",
+          "center": [
+            49.2947,
+            8.6859
+          ],
+          "bounds": {
+            "south": 49.284,
+            "north": 49.3065,
+            "west": 8.6577,
+            "east": 8.7076
+          }
+        },
+        {
+          "city": "Frankenthal",
+          "center": [
+            49.488,
+            8.3173
+          ],
+          "bounds": {
+            "south": 49.4835,
+            "north": 49.4925,
+            "west": 8.3104,
+            "east": 8.3242
+          }
+        },
+        {
+          "city": "Lampertheim",
+          "center": [
+            49.5981,
+            8.4728
+          ],
+          "bounds": {
+            "south": 49.5899,
+            "north": 49.6064,
+            "west": 8.4459,
+            "east": 8.525
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_de_dv",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Nürnberg",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        49.4475,
+        11.0799
+      ],
+      "bounds": {
+        "south": 49.316,
+        "north": 49.6326,
+        "west": 10.9424,
+        "east": 11.1696
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_dv/gbfs.json",
+      "areas": [
+        {
+          "city": "Nürnberg",
+          "center": [
+            49.4475,
+            11.0799
+          ],
+          "bounds": {
+            "south": 49.3617,
+            "north": 49.6326,
+            "west": 10.9454,
+            "east": 11.1696
+          }
+        },
+        {
+          "city": "Erlangen",
+          "center": [
+            49.5878,
+            11.0009
+          ],
+          "bounds": {
+            "south": 49.5429,
+            "north": 49.6163,
+            "west": 10.9424,
+            "east": 11.0466
+          }
+        },
+        {
+          "city": "Fürth",
+          "center": [
+            49.4776,
+            10.9846
+          ],
+          "bounds": {
+            "south": 49.4533,
+            "north": 49.4971,
+            "west": 10.9448,
+            "east": 11.0165
+          }
+        },
+        {
+          "city": "Schwabach",
+          "center": [
+            49.3359,
+            11.0273
+          ],
+          "bounds": {
+            "south": 49.316,
+            "north": 49.3668,
+            "west": 10.9878,
+            "east": 11.059
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_de_wa",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Bonn",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        50.7479,
+        7.1377
+      ],
+      "bounds": {
+        "south": 50.5876,
+        "north": 50.8728,
+        "west": 6.916,
+        "east": 7.3529
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_wa/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_de_bq",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Bremen",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        53.0924,
+        8.7941
+      ],
+      "bounds": {
+        "south": 53.021,
+        "north": 53.2014,
+        "west": 8.5351,
+        "east": 8.9715
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_bq/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_de_le",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Leipzig",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        51.3464,
+        12.3722
+      ],
+      "bounds": {
+        "south": 51.2856,
+        "north": 51.4139,
+        "west": 12.2763,
+        "east": 12.4496
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_le/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_de_mz",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Mainz",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        49.9909,
+        8.2607
+      ],
+      "bounds": {
+        "south": 49.9063,
+        "north": 50.0358,
+        "west": 8.1399,
+        "east": 8.3697
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_mz/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_de_df",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Freiburg im Breisgau",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        48.001,
+        7.8308
+      ],
+      "bounds": {
+        "south": 47.8678,
+        "north": 48.14,
+        "west": 7.6639,
+        "east": 7.9221
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_df/gbfs.json",
+      "areas": [
+        {
+          "city": "Freiburg im Breisgau",
+          "center": [
+            48.001,
+            7.8308
+          ],
+          "bounds": {
+            "south": 47.9518,
+            "north": 48.0692,
+            "west": 7.689,
+            "east": 7.9221
+          }
+        },
+        {
+          "city": "Bad Krozingen",
+          "center": [
+            47.9231,
+            7.6899
+          ],
+          "bounds": {
+            "south": 47.8992,
+            "north": 47.9599,
+            "west": 7.6639,
+            "east": 7.7113
+          }
+        },
+        {
+          "city": "Emmendingen",
+          "center": [
+            48.117,
+            7.8579
+          ],
+          "bounds": {
+            "south": 48.0939,
+            "north": 48.14,
+            "west": 7.8193,
+            "east": 7.8929
+          }
+        },
+        {
+          "city": "Staufen im Breisgau",
+          "center": [
+            47.877,
+            7.7182
+          ],
+          "bounds": {
+            "south": 47.8678,
+            "north": 47.8898,
+            "west": 7.6871,
+            "east": 7.7366
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_de_ur",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Usedom",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        54,
+        14.0285
+      ],
+      "bounds": {
+        "south": 53.8696,
+        "north": 54.1318,
+        "west": 13.8032,
+        "east": 14.2746
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ur/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_de_dn",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Braunschweig",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        52.2681,
+        10.5261
+      ],
+      "bounds": {
+        "south": 52.2087,
+        "north": 52.3312,
+        "west": 10.4469,
+        "east": 10.6126
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_dn/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_de_fg",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Karlsruhe",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        49.0079,
+        8.3901
+      ],
+      "bounds": {
+        "south": 48.7418,
+        "north": 49.132,
+        "west": 8.184,
+        "east": 8.6059
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_fg/gbfs.json",
+      "areas": [
+        {
+          "city": "Karlsruhe",
+          "center": [
+            49.0079,
+            8.3901
+          ],
+          "bounds": {
+            "south": 48.9545,
+            "north": 49.0571,
+            "west": 8.2605,
+            "east": 8.4881
+          }
+        },
+        {
+          "city": "Ettlingen",
+          "center": [
+            48.9359,
+            8.3986
+          ],
+          "bounds": {
+            "south": 48.8927,
+            "north": 48.9613,
+            "west": 8.3618,
+            "east": 8.4477
+          }
+        },
+        {
+          "city": "Rastatt",
+          "center": [
+            48.8592,
+            8.213
+          ],
+          "bounds": {
+            "south": 48.8396,
+            "north": 48.8784,
+            "west": 8.1892,
+            "east": 8.2415
+          }
+        },
+        {
+          "city": "Baden-Baden",
+          "center": [
+            48.7695,
+            8.2232
+          ],
+          "bounds": {
+            "south": 48.7418,
+            "north": 48.795,
+            "west": 8.184,
+            "east": 8.2624
+          }
+        },
+        {
+          "city": "Bruchsal",
+          "center": [
+            49.1241,
+            8.5931
+          ],
+          "bounds": {
+            "south": 49.1125,
+            "north": 49.132,
+            "west": 8.5821,
+            "east": 8.6059
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_de_dg",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Bielefeld",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        52.025,
+        8.5322
+      ],
+      "bounds": {
+        "south": 51.9358,
+        "north": 52.1003,
+        "west": 8.4485,
+        "east": 8.6447
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_dg/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_de_dw",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Köln",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        51.0477,
+        7.0141
+      ],
+      "bounds": {
+        "south": 50.9855,
+        "north": 51.1098,
+        "west": 6.9044,
+        "east": 7.1273
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_dw/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_de_dc",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Potsdam",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        52.3899,
+        13.0502
+      ],
+      "bounds": {
+        "south": 52.2273,
+        "north": 52.479,
+        "west": 12.8764,
+        "east": 13.1493
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_dc/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_de_re",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Rhein-Erft-Kreis",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        50.9632,
+        6.7302
+      ],
+      "bounds": {
+        "south": 50.7771,
+        "north": 51.0459,
+        "west": 6.5438,
+        "east": 7.0319
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_re/gbfs.json",
+      "areas": [
+        {
+          "city": "Rhein-Erft-Kreis",
+          "center": [
+            50.9632,
+            6.7302
+          ],
+          "bounds": {
+            "south": 50.8936,
+            "north": 51.0459,
+            "west": 6.5438,
+            "east": 6.8793
+          }
+        },
+        {
+          "city": "Köln",
+          "center": [
+            50.8229,
+            6.9359
+          ],
+          "bounds": {
+            "south": 50.791,
+            "north": 50.852,
+            "west": 6.8713,
+            "east": 7.0319
+          }
+        },
+        {
+          "city": "Erftstadt",
+          "center": [
+            50.815,
+            6.7849
+          ],
+          "bounds": {
+            "south": 50.7771,
+            "north": 50.8514,
+            "west": 6.7188,
+            "east": 6.8399
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_de_dh",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Hannover",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        52.3771,
+        9.7314
+      ],
+      "bounds": {
+        "south": 52.3147,
+        "north": 52.4265,
+        "west": 9.6626,
+        "east": 9.8178
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_dh/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_de_eh",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Offenburg",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        48.4707,
+        7.9458
+      ],
+      "bounds": {
+        "south": 48.304,
+        "north": 48.6377,
+        "west": 7.7909,
+        "east": 8.0911
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_eh/gbfs.json",
+      "areas": [
+        {
+          "city": "Offenburg",
+          "center": [
+            48.4707,
+            7.9458
+          ],
+          "bounds": {
+            "south": 48.4537,
+            "north": 48.4893,
+            "west": 7.9111,
+            "east": 7.9723
+          }
+        },
+        {
+          "city": "Lahr",
+          "center": [
+            48.3379,
+            7.8565
+          ],
+          "bounds": {
+            "south": 48.304,
+            "north": 48.3645,
+            "west": 7.7909,
+            "east": 7.9293
+          }
+        },
+        {
+          "city": "Friesenheim",
+          "center": [
+            48.3813,
+            7.8801
+          ],
+          "bounds": {
+            "south": 48.3604,
+            "north": 48.4047,
+            "west": 7.8423,
+            "east": 7.908
+          }
+        },
+        {
+          "city": "Kehl",
+          "center": [
+            48.5675,
+            7.8162
+          ],
+          "bounds": {
+            "south": 48.5579,
+            "north": 48.5806,
+            "west": 7.8002,
+            "east": 7.8397
+          }
+        },
+        {
+          "city": "Achern",
+          "center": [
+            48.6287,
+            8.0733
+          ],
+          "bounds": {
+            "south": 48.6204,
+            "north": 48.6377,
+            "west": 8.0588,
+            "east": 8.0911
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_de_mx",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Halle (Saale)",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        51.4843,
+        11.9638
+      ],
+      "bounds": {
+        "south": 51.4223,
+        "north": 51.5238,
+        "west": 11.8971,
+        "east": 12.0418
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_mx/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_de_hb",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Soest",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        51.5678,
+        8.1069
+      ],
+      "bounds": {
+        "south": 51.4794,
+        "north": 51.7179,
+        "west": 7.9497,
+        "east": 8.4178
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_hb/gbfs.json",
+      "areas": [
+        {
+          "city": "Soest",
+          "center": [
+            51.5678,
+            8.1069
+          ],
+          "bounds": {
+            "south": 51.5288,
+            "north": 51.5934,
+            "west": 8.044,
+            "east": 8.162
+          }
+        },
+        {
+          "city": "Lippstadt",
+          "center": [
+            51.6745,
+            8.3518
+          ],
+          "bounds": {
+            "south": 51.6493,
+            "north": 51.7179,
+            "west": 8.2944,
+            "east": 8.4178
+          }
+        },
+        {
+          "city": "Ense",
+          "center": [
+            51.4943,
+            7.9735
+          ],
+          "bounds": {
+            "south": 51.4794,
+            "north": 51.5078,
+            "west": 7.9497,
+            "east": 7.9934
+          }
+        },
+        {
+          "city": "Bad Sassendorf",
+          "center": [
+            51.5837,
+            8.1744
+          ],
+          "bounds": {
+            "south": 51.5632,
+            "north": 51.5955,
+            "west": 8.1546,
+            "east": 8.191
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_de_an",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Aachen",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        50.7718,
+        6.0952
+      ],
+      "bounds": {
+        "south": 50.7004,
+        "north": 50.8371,
+        "west": 6.0197,
+        "east": 6.1853
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_an/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_de_ng",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Gießen",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        50.5814,
+        8.6793
+      ],
+      "bounds": {
+        "south": 50.5507,
+        "north": 50.6104,
+        "west": 8.6405,
+        "east": 8.7349
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ng/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_de_nm",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Marburg",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        50.8091,
+        8.7684
+      ],
+      "bounds": {
+        "south": 50.7739,
+        "north": 50.8482,
+        "west": 8.7435,
+        "east": 8.7899
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_nm/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_de_dk",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Kassel",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        51.3139,
+        9.4809
+      ],
+      "bounds": {
+        "south": 51.2745,
+        "north": 51.3457,
+        "west": 9.4167,
+        "east": 9.544
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_dk/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_de_dd",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Düsseldorf",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        51.2251,
+        6.7893
+      ],
+      "bounds": {
+        "south": 51.1282,
+        "north": 51.3096,
+        "west": 6.7162,
+        "east": 6.9151
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_dd/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_de_sn",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Mönchengladbach",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        51.199,
+        6.4531
+      ],
+      "bounds": {
+        "south": 51.1245,
+        "north": 51.3369,
+        "west": 6.3364,
+        "east": 6.5785
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_sn/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_de_ug",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Greifswald",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        54.091,
+        13.3981
+      ],
+      "bounds": {
+        "south": 54.0686,
+        "north": 54.1241,
+        "west": 13.3418,
+        "east": 13.4615
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ug/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_de_wn",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Wiesbaden",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        50.0782,
+        8.2372
+      ],
+      "bounds": {
+        "south": 50.054,
+        "north": 50.1002,
+        "west": 8.2092,
+        "east": 8.2807
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_wn/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_de_ac",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Köln",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        50.9893,
+        7.1393
+      ],
+      "bounds": {
+        "south": 50.8912,
+        "north": 51.1221,
+        "west": 7.0353,
+        "east": 7.3322
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ac/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_de_nn",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Hamburg",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        53.7045,
+        10.0014
+      ],
+      "bounds": {
+        "south": 53.6771,
+        "north": 53.7387,
+        "west": 9.9699,
+        "east": 10.0536
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_nn/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_de_kk",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Konstanz",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        47.6808,
+        9.1724
+      ],
+      "bounds": {
+        "south": 47.6504,
+        "north": 47.7504,
+        "west": 9.1093,
+        "east": 9.2213
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_kk/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_de_ed",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Berlin",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        52.4117,
+        13.7919
+      ],
+      "bounds": {
+        "south": 52.3787,
+        "north": 52.4578,
+        "west": 13.7454,
+        "east": 13.8302
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ed/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_de_am",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Achim",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        53.0128,
+        9.0381
+      ],
+      "bounds": {
+        "south": 52.9939,
+        "north": 53.1558,
+        "west": 8.9584,
+        "east": 9.1832
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_am/gbfs.json",
+      "areas": [
+        {
+          "city": "Achim",
+          "center": [
+            53.0128,
+            9.0381
+          ],
+          "bounds": {
+            "south": 52.9939,
+            "north": 53.0345,
+            "west": 8.9584,
+            "east": 9.0978
+          }
+        },
+        {
+          "city": "Ottersberg",
+          "center": [
+            53.1165,
+            9.1198
+          ],
+          "bounds": {
+            "south": 53.087,
+            "north": 53.1558,
+            "west": 9.0298,
+            "east": 9.1832
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_de_cb",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Berlin",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        52.628,
+        13.5009
+      ],
+      "bounds": {
+        "south": 52.6198,
+        "north": 52.6407,
+        "west": 13.4841,
+        "east": 13.5182
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_cb/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_de_do",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Rüsselsheim",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        49.9915,
+        8.4254
+      ],
+      "bounds": {
+        "south": 49.9773,
+        "north": 50.0063,
+        "west": 8.3927,
+        "east": 8.4633
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_do/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
       "id": "ryde_app_de_aachen",
       "provider": "ryde",
       "city": "Aachen",
