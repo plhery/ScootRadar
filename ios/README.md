@@ -415,3 +415,9 @@ On 2 December 2026 the walk (about 850 markers, 2,600 frames) missed 294 and 382
 zooms, with frames up to 125 ms, before a marker's spread was drawn inside it rather than by its centerOffset (MapKit
 placed every marker in depth again on each change of one); and 29 and 42 after, 3 and 7 in the zooms, the longest
 frame 55 to 68 ms.
+
+Look at the map at rest too: launched without `-MapTour`, the main thread should be idle once the markers are in. On
+3 December 2026 it was not while the dock said Live: the live dot's ring pulsed by a SwiftUI animation that never
+ends, so SwiftUI drew the dock again at each frame of the screen, its shadow with it, 66 ms of the main thread in each
+second with the map still. Core Animation plays the ring now (LivePulseView) and the main thread does nothing at rest.
+A SwiftUI `repeatForever` anywhere on the map screen does the same: give it to Core Animation.

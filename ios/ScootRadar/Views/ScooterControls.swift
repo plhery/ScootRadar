@@ -3638,25 +3638,89 @@ private struct ZoneSwatch: View {
 }
 
 private struct LiveIndicator: View {
-    @State private var isPulsing = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         ZStack {
-            Circle()
-                .stroke(.green.opacity(reduceMotion ? 0.18 : (isPulsing ? 0 : 0.32)), lineWidth: 2)
-                .scaleEffect(reduceMotion ? 1.35 : (isPulsing ? 1.75 : 0.8))
+            if reduceMotion {
+                Circle()
+                    .stroke(.green.opacity(0.18), lineWidth: 2)
+                    .scaleEffect(1.35)
+            } else {
+                LivePulse()
+            }
             Circle()
                 .fill(.green)
         }
         .frame(width: 7, height: 7)
         .accessibilityHidden(true)
-        .task {
-            guard !reduceMotion else { return }
-            withAnimation(.easeOut(duration: 1.6).repeatForever(autoreverses: false)) {
-                isPulsing = true
-            }
+    }
+}
+
+/// The live dot's ring, spreading and fading every 1.6 s. Core Animation plays it: a SwiftUI animation that never
+/// ends had SwiftUI draw the dock again at each frame of the screen, its shadow with it, even with the map still
+/// (ios/README.md, "Smoothness").
+private struct LivePulse: UIViewRepresentable {
+    func makeUIView(context: Context) -> LivePulseView { LivePulseView() }
+    func updateUIView(_ view: LivePulseView, context: Context) {}
+}
+
+private final class LivePulseView: UIView {
+    private let ring = CAShapeLayer()
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        isUserInteractionEnabled = false
+        ring.fillColor = nil
+        ring.lineWidth = 2
+        // Nothing shows but what the animation draws.
+        ring.opacity = 0
+        layer.addSublayer(ring)
+        // Its green is the dark appearance's in dark mode.
+        registerForTraitChanges([UITraitUserInterfaceStyle.self]) { (view: LivePulseView, _: UITraitCollection) in
+            view.setNeedsLayout()
         }
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        // As SwiftUI strokes a Circle: the line on the circle's edge, half of it outside; scaled with it.
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        ring.frame = bounds
+        ring.path = UIBezierPath(ovalIn: bounds).cgPath
+        ring.strokeColor = UIColor.systemGreen.resolvedColor(with: traitCollection).cgColor
+        CATransaction.commit()
+    }
+
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        // Given as the dot comes on screen, and again should it have lost it while away.
+        guard window != nil, ring.animation(forKey: Self.key) == nil else { return }
+        ring.add(Self.pulse(), forKey: Self.key)
+    }
+
+    private static let key = "pulse"
+
+    /// From 0.8 times the dot at 0.32 opacity to 1.75 times at none, easing out, over and over.
+    static func pulse() -> CAAnimation {
+        let scale = CABasicAnimation(keyPath: "transform.scale")
+        scale.fromValue = 0.8
+        scale.toValue = 1.75
+        let fade = CABasicAnimation(keyPath: "opacity")
+        fade.fromValue = 0.32
+        fade.toValue = 0
+        let group = CAAnimationGroup()
+        group.animations = [scale, fade]
+        group.duration = 1.6
+        group.timingFunction = CAMediaTimingFunction(name: .easeOut)
+        group.repeatCount = .infinity
+        group.isRemovedOnCompletion = false
+        group.fillMode = .forwards
+        return group
     }
 }
 
