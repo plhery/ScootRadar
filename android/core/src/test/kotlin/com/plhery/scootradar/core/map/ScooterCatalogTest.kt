@@ -73,8 +73,9 @@ class ScooterCatalogTest {
         )
         val catalog = ScooterCatalog.Generated
         assertEquals(emptyList<ScooterProvider>(), catalog.providers(view))
-        // Lime's Paris, counted at its parking spots, is a bike area of its own since the bike stations (8ddbb72a).
-        assertEquals(listOf(ScooterProvider.Dott, Lime, Voi), catalog.providers(view, bikes = true))
+        // Lime's Paris, counted at its parking spots, is a bike area of its own since the bike stations (8ddbb72a), and
+        // Vélib's docked bikes one since 2 December 2026.
+        assertEquals(listOf(ScooterProvider.Dott, Lime, Voi, ScooterProvider.Velib), catalog.providers(view, bikes = true))
         assertEquals(ScooterCityCatalog.bikeCities, catalog.bikeCities)
         // The nearest cities are those "Cities with scooters" lists, as on the web.
         assertFalse(ScooterCityCatalog.nearest(paris.center, 1).single().city.id == "fr:Paris")
