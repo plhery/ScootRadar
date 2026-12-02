@@ -656,6 +656,37 @@ final class ScooterFilteringTests: XCTestCase {
         XCTAssertNil(view.pillFrame)
     }
 
+    /// Scooters on one spot are spread inside their markers: MapKit places every marker of the map in depth again at
+    /// each change of one's centerOffset, which made each step of a zoom or a turn in Paris cost the square of the
+    /// markers (2 December 2026). The dot, its name and its target move; the marker stays on the scooter's place.
+    @MainActor
+    func testASpreadDotMovesInsideItsMarkerAndTheMarkerStaysOnItsPlace() throws {
+        let annotation = ScooterMapAnnotation(scooter: scooter(id: "voi", provider: "voi", battery: 82))
+        let view = ScooterAnnotationView(annotation: annotation, reuseIdentifier: nil)
+        var look = ScooterMapLook.look(metres: 400, state: .head, metresPerPoint: 1.07)
+        look.offset = CGPoint(x: 9, y: -4)
+        annotation.look = look
+        annotation.pill = ScooterNamePillView.Content(
+            provider: .voi, name: "Voi", time: "5 min", isFilled: false, isDark: false
+        )
+        annotation.pillOrigin = ScooterMapLook.pillOrigin(.right, width: 80, reach: look.footprint / 2)
+        view.refreshLook(animated: false)
+
+        XCTAssertEqual(view.centerOffset, .zero)
+        XCTAssertEqual(view.dotOffset, CGPoint(x: 9, y: -4))
+        XCTAssertEqual(view.dotCentre, CGPoint(x: view.bounds.midX + 9, y: view.bounds.midY - 4))
+        let name = try XCTUnwrap(view.pillFrame)
+        XCTAssertEqual(name.minX, view.dotCentre.x + annotation.pillOrigin.x, accuracy: 0.001)
+        XCTAssertEqual(name.minY, view.dotCentre.y + annotation.pillOrigin.y, accuracy: 0.001)
+        // The touch target is the marker's square around the dot as drawn.
+        XCTAssertTrue(view.point(inside: CGPoint(x: view.bounds.maxX + 6, y: view.bounds.midY), with: nil))
+        XCTAssertFalse(view.point(inside: CGPoint(x: view.bounds.minX + 2, y: view.bounds.maxY - 2), with: nil))
+
+        view.prepareForReuse()
+        XCTAssertEqual(view.dotOffset, .zero)
+        XCTAssertEqual(view.centerOffset, .zero)
+    }
+
     @MainActor
     func testTheDotTakesItsProviderWhenScooterAnnotationsAreReused() {
         let view = ScooterAnnotationView(

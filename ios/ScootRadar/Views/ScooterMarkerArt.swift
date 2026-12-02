@@ -322,14 +322,29 @@ final class ScooterNamePillView: UIView {
         /// A bike's dot is a small rounded square, as its marker is.
         var isBike = false
 
+        /// Measured once for each name, time and text size: the names are placed again at each frame while the map
+        /// moves, where measuring their text took half of that work.
         @MainActor
         var width: CGFloat {
+            let key = WidthKey(name: name, time: time, textScale: textScale)
+            if let width = Self.widths[key] { return width }
             var width = leading + ScooterNamePillView.dotSize + gap + ceil(textWidth(name, nameFont))
             if let time {
                 width += gap + ceil(textWidth(time, timeFont))
             }
-            return width + trailing
+            width += trailing
+            if Self.widths.count >= 512 { Self.widths.removeAll() }
+            Self.widths[key] = width
+            return width
         }
+
+        private struct WidthKey: Hashable {
+            let name: String
+            let time: String?
+            let textScale: CGFloat
+        }
+
+        @MainActor private static var widths: [WidthKey: CGFloat] = [:]
 
         var height: CGFloat {
             (ScooterMapLook.pillHeight * textScale).rounded()

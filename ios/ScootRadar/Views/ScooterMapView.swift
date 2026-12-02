@@ -226,6 +226,7 @@ enum ScooterScreenshotCamera {
         defaults.string(forKey: "ScreenshotTerrain") == "realistic"
     }
 }
+
 /// A walk of the camera to measure the map's smoothness by, in DEBUG builds only: `-MapTour <seconds>` waits that
 /// long after launch, then pans, zooms and turns the map as a hand would, three times over, and logs how many frames
 /// came late ("MapTour" lines; ios/README.md, "Smoothness").
@@ -338,7 +339,9 @@ struct ScooterMapView: UIViewRepresentable {
     /// A hand began to move the map (Coordinator.isMovedByHand).
     var onMovedByHand: () -> Void = {}
     let onSelectionChange: (String?) -> Void
-    var userHeading: ScooterUserHeading? = nil
+    /// The way the rider faces. Read by the map as it changes rather than handed in: the compass turns it many times a
+    /// second, and read in the screen's body each turn updated the whole screen and the whole map (Coordinator.watchHeading).
+    var userHeading: () -> ScooterUserHeading? = { nil }
     var showsMapCompass = true
     var parking: [ScooterParking] = []
     var selectedParkingID: String? = nil
@@ -480,6 +483,7 @@ struct ScooterMapView: UIViewRepresentable {
         context.coordinator.applyTrail(walkTrail, on: mapView)
         context.coordinator.applyZones(on: mapView)
         context.coordinator.updateUserHeading(on: mapView, animated: true)
+        context.coordinator.watchHeading(on: mapView)
         context.coordinator.updateScale(on: mapView)
         context.coordinator.updateCompass(on: mapView)
         context.coordinator.updateLook(on: mapView)
@@ -555,6 +559,8 @@ struct ScooterMapView: UIViewRepresentable {
         private var pillNeighbours: [String: [CGRect]] = [:]
         /// The dots light up once, the first time they appear.
         private var lightUpEnds: TimeInterval?
+        /// Whether a change of the heading is awaited (watchHeading).
+        private var watchesHeading = false
         private let trail = WalkTrailOverlay()
         private let zoneLayer = ScooterZoneLayer()
         /// The scooter walked to, which MapKit never gathers into a cluster.
@@ -740,11 +746,12 @@ struct ScooterMapView: UIViewRepresentable {
                 // A bay that is still selected is selected again once it is back on the map.
                 appliedParkingID = nil
             }
-            mapView.removeAnnotations(removed)
+            // Even empty, either call has MapKit look over what is visible at once.
+            if !removed.isEmpty { mapView.removeAnnotations(removed) }
             for annotation in removed { parkingAnnotationsByID.removeValue(forKey: annotation.parking.id) }
             let added = locations.filter { parkingAnnotationsByID[$0.id] == nil }.map(ScooterParkingAnnotation.init)
             for annotation in added { parkingAnnotationsByID[annotation.parking.id] = annotation }
-            mapView.addAnnotations(added)
+            if !added.isEmpty { mapView.addAnnotations(added) }
         }
 
         /// A station whose bikes changed keeps its marker, redrawn; one that moved is drawn again where it is.
@@ -760,14 +767,14 @@ struct ScooterMapView: UIViewRepresentable {
                 // A station that is still selected is selected again once it is back on the map.
                 appliedStationID = nil
             }
-            mapView.removeAnnotations(removed)
+            if !removed.isEmpty { mapView.removeAnnotations(removed) }
             for annotation in removed { stationAnnotationsByID.removeValue(forKey: annotation.station.id) }
             for (id, annotation) in stationAnnotationsByID {
                 if let station = incoming[id], station != annotation.station { annotation.station = station }
             }
             let added = stations.filter { stationAnnotationsByID[$0.id] == nil }.map(ScooterStationAnnotation.init)
             for annotation in added { stationAnnotationsByID[annotation.station.id] = annotation }
-            mapView.addAnnotations(added)
+            if !added.isEmpty { mapView.addAnnotations(added) }
         }
 
         func reconcile(_ clusters: [ScooterCluster], revision: Int, on mapView: MKMapView) {
@@ -1842,14 +1849,32 @@ struct ScooterMapView: UIViewRepresentable {
             guard let view = mapView.view(for: mapView.userLocation) as? ScooterUserLocationView else {
                 return
             }
-            view.updateHeading(parent.userHeading, on: mapView, animated: animated)
+            view.updateHeading(parent.userHeading(), on: mapView, animated: animated)
+        }
+
+        /// Turns the heading's beam each time the heading changes, and only it: an observation of the heading alone,
+        /// made again after each change, as SwiftUI would make it of a body.
+        func watchHeading(on mapView: MKMapView) {
+            guard !watchesHeading else { return }
+            watchesHeading = true
+            _ = withObservationTracking {
+                parent.userHeading()
+            } onChange: { [weak self, weak mapView] in
+                Task { @MainActor in
+                    guard let self else { return }
+                    self.watchesHeading = false
+                    guard let mapView else { return }
+                    self.updateUserHeading(on: mapView, animated: true)
+                    self.watchHeading(on: mapView)
+                }
+            }
         }
 
         func mapView(_ mapView: MKMapView, didAdd views: [MKAnnotationView]) {
             for view in views where view.annotation is MKUserLocation {
                 Self.prioritizeUserLocationView(view)
                 (view as? ScooterUserLocationView)?.updateHeading(
-                    parent.userHeading,
+                    parent.userHeading(),
                     on: mapView,
                     animated: false
                 )
@@ -2132,10 +2157,10 @@ struct ScooterMapView: UIViewRepresentable {
                       !view.isHidden,
                       view.alpha > 0.01,
                       view.window != nil else { continue }
-                let frame = view.convert(view.bounds, to: mapView)
+                let centre = (view as? ScooterAnnotationView)?.dotCentre ?? CGPoint(x: view.bounds.midX, y: view.bounds.midY)
                 dots.append((
                     annotation.scooter.id,
-                    CGPoint(x: frame.midX, y: frame.midY),
+                    view.convert(centre, to: mapView),
                     max(Self.tapReach, annotation.look.footprint / 2 + 6)
                 ))
             }
@@ -2803,6 +2828,12 @@ final class ScooterAnnotationView: MKAnnotationView {
     private var pillView: ScooterNamePillView?
     /// The picture the marker shows: the dot with its ring and its glow.
     private(set) var art: ScooterDotArt.Key?
+    /// How far the dot and its name stand from the scooter's place, where it shares that place with others
+    /// (ScooterMapLook.spread). Drawn inside the marker rather than as its centerOffset: MapKit answers each
+    /// change of a marker's centerOffset by placing every marker of the map in depth again, which made each
+    /// step of a zoom or a turn cost the square of the scooters spread on the screen (34% of the main thread
+    /// in Paris, 2 December 2026).
+    private(set) var dotOffset: CGPoint = .zero
 
     override var annotation: MKAnnotation? {
         didSet { refreshAppearance() }
@@ -2840,13 +2871,29 @@ final class ScooterAnnotationView: MKAnnotationView {
         super.layoutSubviews()
         CATransaction.begin()
         CATransaction.setDisableActions(true)
-        dotLayer.position = CGPoint(x: bounds.midX, y: bounds.midY)
+        dotLayer.position = dotCentre
         CATransaction.commit()
+    }
+
+    /// The centre of the dot as drawn, in the marker's own coordinates.
+    var dotCentre: CGPoint {
+        CGPoint(x: bounds.midX + dotOffset.x, y: bounds.midY + dotOffset.y)
+    }
+
+    /// The target of a touch, and what VoiceOver frames, is the marker's square around the dot where it is drawn.
+    override func point(inside point: CGPoint, with event: UIEvent?) -> Bool {
+        bounds.offsetBy(dx: dotOffset.x, dy: dotOffset.y).contains(point)
+    }
+
+    override var accessibilityFrame: CGRect {
+        get { UIAccessibility.convertToScreenCoordinates(bounds.offsetBy(dx: dotOffset.x, dy: dotOffset.y), in: self) }
+        set { super.accessibilityFrame = newValue }
     }
 
     override func prepareForReuse() {
         super.prepareForReuse()
         art = nil
+        dotOffset = .zero
         dotLayer.removeAllAnimations()
         dotLayer.contents = nil
         pillView?.removeFromSuperview()
@@ -2921,6 +2968,7 @@ final class ScooterAnnotationView: MKAnnotationView {
 
         CATransaction.begin()
         CATransaction.setDisableActions(!animated)
+        CATransaction.setAnimationDuration(0.22)
         if key != art {
             art = key
             let image = ScooterDotArt.image(for: key)
@@ -2928,19 +2976,13 @@ final class ScooterAnnotationView: MKAnnotationView {
             dotLayer.contentsScale = image.scale
             dotLayer.bounds = CGRect(origin: .zero, size: image.size)
         }
-        dotLayer.position = CGPoint(x: bounds.midX, y: bounds.midY)
+        dotOffset = look.offset
+        dotLayer.position = dotCentre
         dotLayer.opacity = Float(look.strength)
         CATransaction.commit()
 
         if zPriority.rawValue != look.zPriority {
             zPriority = MKAnnotationViewZPriority(rawValue: look.zPriority)
-        }
-        if centerOffset != look.offset {
-            if animated {
-                UIView.animate(withDuration: 0.22) { self.centerOffset = look.offset }
-            } else {
-                centerOffset = look.offset
-            }
         }
         showPill(
             scooterAnnotation.pillIsCovered ? nil : scooterAnnotation.pill,
@@ -2956,8 +2998,8 @@ final class ScooterAnnotationView: MKAnnotationView {
             return
         }
         let frame = CGRect(
-            x: bounds.midX + origin.x,
-            y: bounds.midY + origin.y,
+            x: dotCentre.x + origin.x,
+            y: dotCentre.y + origin.y,
             width: content.width,
             height: content.height
         )

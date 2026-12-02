@@ -79,7 +79,7 @@ struct ScooterMapScreen: View {
                     onRegionChange: { model.updateViewport($0, zoom: $1, zoomLevel: $2) },
                     onMovedByHand: model.mapMovedByHand,
                     onSelectionChange: model.selectScooter,
-                    userHeading: model.userHeading,
+                    userHeading: { model.userHeading },
                     // Beside the panel the compass is far from the search.
                     showsMapCompass: layout == .panel || !searchIsExpanded,
                     parking: model.mapParking,

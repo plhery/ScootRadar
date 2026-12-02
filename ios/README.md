@@ -410,3 +410,8 @@ some 23 s after launch, which a phone without VoiceOver never does. The automati
 restarts, and a full test run then fails the parking bay's and the station's VoiceOver hints ("Shows more info"): before
 testing, switch it off with `xcrun simctl spawn <id> defaults write com.apple.Accessibility <key> -bool false` for
 `AccessibilityEnabled`, `ApplicationAccessibilityEnabled` and `AutomationEnabled`, and shut the simulator down.
+
+On 2 December 2026 the walk (about 850 markers, 2,600 frames) missed 294 and 382 frames, 203 and 281 of them in the
+zooms, with frames up to 125 ms, before a marker's spread was drawn inside it rather than by its centerOffset (MapKit
+placed every marker in depth again on each change of one); and 29 and 42 after, 3 and 7 in the zooms, the longest
+frame 55 to 68 ms.
