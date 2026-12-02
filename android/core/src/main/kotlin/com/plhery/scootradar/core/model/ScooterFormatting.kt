@@ -8,6 +8,8 @@ import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import kotlin.math.abs
+import kotlin.math.floor
 
 // Lengths, dates, times and lists as Foundation writes them on the iPhone. Each goes through a hook the app
 // sets to Android's own ICU data, as ScooterNumberFormat does for numbers; the defaults read the JDK's CLDR
@@ -171,9 +173,23 @@ internal fun swiftDouble(text: String): Double? = when {
         ?: if (swiftNaN.matches(text)) Double.NaN else null
 }
 
-/** Double.rounded(): to the nearest whole number, halves away from zero. */
-internal fun Double.roundedAwayFromZero(): Double =
-    if (isFinite()) BigDecimal(this).setScale(0, RoundingMode.HALF_UP).toDouble() else this
+/**
+ * Double.rounded(): to the nearest whole number, halves away from zero, as BigDecimal's HALF_UP gives it, zero always
+ * positive. Worked out on the double itself, whose part after the point is exact, rather than through a BigDecimal:
+ * the map rounds each marker's size with it at every frame of a zoom, where making the BigDecimals was half of
+ * working out the markers' looks.
+ */
+internal fun Double.roundedAwayFromZero(): Double {
+    // Infinities and NaN as they are; from 2^52 on, every double is whole.
+    if (!isFinite() || abs(this) >= WHOLE_FROM) return this
+    val size = abs(this)
+    val whole = floor(size)
+    val rounded = if (size - whole >= 0.5) whole + 1 else whole
+    return if (rounded == 0.0) 0.0 else if (this < 0) -rounded else rounded
+}
+
+/** 2^52: the first double past which there are no fractions. */
+private const val WHOLE_FROM = 4_503_599_627_370_496.0
 
 /** The decimal with no zeros after its last digit, and none of its whole digits written as a power of ten. */
 internal fun BigDecimal.withoutTrailingZeros(): BigDecimal =
