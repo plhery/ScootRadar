@@ -9322,6 +9322,34 @@ enum ScooterProviderCoverage {
     }
 
     private static func appendBikeAreas0(_ areas: inout [(ScooterProvider, GeoBounds)]) {
+        areas.append((.publibike, GeoBounds(south: 47.3206, west: 8.3834, north: 47.4566, east: 8.6546)))
+        areas.append((.publibike, GeoBounds(south: 46.8622, west: 7.3285, north: 47.0255, east: 7.57)))
+        areas.append((.publibike, GeoBounds(south: 47.5279, west: 7.5374, north: 47.6075, east: 7.8143)))
+        areas.append((.publibike, GeoBounds(south: 47.042, west: 7.0939, north: 47.1967, east: 7.4061)))
+        areas.append((.publibike, GeoBounds(south: 46.1075, west: 8.693, north: 46.1932, east: 8.9344)))
+        areas.append((.publibike, GeoBounds(south: 46.2026, west: 7.2511, north: 46.2698, east: 7.432)))
+        areas.append((.publibike, GeoBounds(south: 47.4139, west: 8.5486, north: 47.4417, east: 8.5789)))
+        areas.append((.publibike, GeoBounds(south: 47.4372, west: 8.5568, north: 47.4559, east: 8.5899)))
+        areas.append((.publibike, GeoBounds(south: 47.2647, west: 8.6062, north: 47.2863, east: 8.6512)))
+        areas.append((.publibike, GeoBounds(south: 46.7672, west: 7.0743, north: 46.8294, east: 7.1822)))
+        areas.append((.publibike, GeoBounds(south: 45.9197, west: 8.8689, north: 46.1016, east: 8.9939)))
+        areas.append((.publibike, GeoBounds(south: 46.2465, west: 7.4447, north: 46.3167, east: 7.5842)))
+        areas.append((.publibike, GeoBounds(south: 46.0878, west: 7.0317, north: 46.1431, east: 7.1459)))
+        areas.append((.publibike, GeoBounds(south: 47.3575, west: 8.0242, north: 47.4062, east: 8.0914)))
+        areas.append((.publibike, GeoBounds(south: 46.1382, west: 8.9348, north: 46.2725, east: 9.0724)))
+        areas.append((.publibike, GeoBounds(south: 45.8452, west: 8.9312, north: 45.9105, east: 9.0155)))
+        areas.append((.publibike, GeoBounds(south: 47.0735, west: 6.7787, north: 47.118, east: 6.8509)))
+        areas.append((.publibike, GeoBounds(south: 45.8215, west: 8.9749, north: 45.8565, east: 9.0407)))
+        areas.append((.publibike, GeoBounds(south: 46.4466, west: 6.8291, north: 46.4731, east: 6.8733)))
+        areas.append((.publibike, GeoBounds(south: 46.3032, west: 6.9278, north: 46.3277, east: 6.9932)))
+        areas.append((.publibike, GeoBounds(south: 46.3742, west: 6.8719, north: 46.4508, east: 6.9326)))
+        areas.append((.publibike, GeoBounds(south: 47.2, west: 7.5379, north: 47.2091, east: 7.5512)))
+        areas.append((.publibike, GeoBounds(south: 47.5376, west: 7.9357, north: 47.565, east: 7.9568)))
+        areas.append((.publibike, GeoBounds(south: 47.5555, west: 8.0543, north: 47.5703, east: 8.08)))
+        areas.append((.publibike, GeoBounds(south: 47.4763, west: 8.2018, north: 47.4863, east: 8.2173)))
+        areas.append((.publibike, GeoBounds(south: 46.5728, west: 6.4252, north: 46.5819, east: 6.4384)))
+        areas.append((.publibike, GeoBounds(south: 46.6127, west: 6.4046, north: 46.6218, east: 6.4178)))
+        areas.append((.publibike, GeoBounds(south: 46.5918, west: 6.3864, north: 46.6009, east: 6.3996)))
         areas.append((.pony, GeoBounds(south: 43.1605, west: 5.2163, north: 43.4002, east: 5.545)))
         areas.append((.dott, GeoBounds(south: 48.78, west: 2.22, north: 48.935, east: 2.49)))
         areas.append((.lime, GeoBounds(south: 48.78, west: 2.22, north: 48.935, east: 2.49)))
@@ -9394,6 +9422,9 @@ enum ScooterProviderCoverage {
         areas.append((.lime, GeoBounds(south: 50.98836, west: 13.77523653, north: 51.00183467, east: 13.85219)))
         areas.append((.lime, GeoBounds(south: 51.00183467, west: 13.71101827, north: 51.01530934, east: 13.85219)))
         areas.append((.lime, GeoBounds(south: 51.01530934, west: 13.66820609, north: 51.028784, east: 13.85219)))
+    }
+
+    private static func appendBikeAreas1(_ areas: inout [(ScooterProvider, GeoBounds)]) {
         areas.append((.lime, GeoBounds(south: 51.028784, west: 13.6468, north: 51.04225867, east: 13.8394548)))
         areas.append((.lime, GeoBounds(south: 51.04225867, west: 13.6468, north: 51.05573334, east: 13.8394548)))
         areas.append((.lime, GeoBounds(south: 51.05573334, west: 13.66820609, north: 51.06920801, east: 13.79664262)))
@@ -9422,9 +9453,6 @@ enum ScooterProviderCoverage {
         areas.append((.lime, GeoBounds(south: 40.833124, west: 14.15647, north: 40.84659867, east: 14.29374)))
         areas.append((.lime, GeoBounds(south: 40.84659867, west: 14.17426825, north: 40.86007334, east: 14.29374)))
         areas.append((.lime, GeoBounds(south: 40.86007334, west: 14.20986475, north: 40.87354801, east: 14.29374)))
-    }
-
-    private static func appendBikeAreas1(_ areas: inout [(ScooterProvider, GeoBounds)]) {
         areas.append((.lime, GeoBounds(south: 40.87354801, west: 14.20986475, north: 40.88702267, east: 14.29374)))
         areas.append((.lime, GeoBounds(south: 40.88702267, west: 14.22766299, north: 40.90049734, east: 14.29374)))
         areas.append((.lime, GeoBounds(south: 40.90049734, west: 14.24546124, north: 40.90403, east: 14.28105774)))
@@ -9497,6 +9525,9 @@ enum ScooterProviderCoverage {
         areas.append((.lime, GeoBounds(south: 52.42730467, west: -1.90362613, north: 52.44077934, east: -1.85944356)))
         areas.append((.lime, GeoBounds(south: 52.44077934, west: -1.9699, north: 52.454254, east: -1.92571742)))
         areas.append((.lime, GeoBounds(south: 52.44077934, west: -1.88153485, north: 52.454254, east: -1.75498)))
+    }
+
+    private static func appendBikeAreas2(_ areas: inout [(ScooterProvider, GeoBounds)]) {
         areas.append((.lime, GeoBounds(south: 52.454254, west: -1.9699, north: 52.46772867, east: -1.94780871)))
         areas.append((.lime, GeoBounds(south: 52.454254, west: -1.88153485, north: 52.46772867, east: -1.83735227)))
         areas.append((.lime, GeoBounds(south: 52.454254, west: -1.81526098, north: 52.46772867, east: -1.79316969)))
@@ -9525,9 +9556,6 @@ enum ScooterProviderCoverage {
         areas.append((.lime, GeoBounds(south: 51.69813467, west: -0.21666, north: 51.70873, east: -0.16312)))
         areas.append((.lime, GeoBounds(south: 52.36356, west: -1.8197, north: 52.37703467, east: -1.75350157)))
         areas.append((.lime, GeoBounds(south: 52.37703467, west: -1.8197, north: 52.39050934, east: -1.72905)))
-    }
-
-    private static func appendBikeAreas2(_ areas: inout [(ScooterProvider, GeoBounds)]) {
         areas.append((.lime, GeoBounds(south: 52.39050934, west: -1.8197, north: 52.403984, east: -1.72905)))
         areas.append((.lime, GeoBounds(south: 52.403984, west: -1.8197, north: 52.41745867, east: -1.73143542)))
         areas.append((.lime, GeoBounds(south: 52.41745867, west: -1.8197, north: 52.43093334, east: -1.75350157)))
@@ -9600,6 +9628,9 @@ enum ScooterProviderCoverage {
         areas.append((.lime, GeoBounds(south: 27.69826, west: -82.69273699, north: 27.71173467, east: -82.63186259)))
         areas.append((.lime, GeoBounds(south: 27.71173467, west: -82.70795559, north: 27.72520934, east: -82.61664398)))
         areas.append((.lime, GeoBounds(south: 27.72520934, west: -82.70795559, north: 27.738684, east: -82.61664398)))
+    }
+
+    private static func appendBikeAreas3(_ areas: inout [(ScooterProvider, GeoBounds)]) {
         areas.append((.lime, GeoBounds(south: 27.738684, west: -82.70795559, north: 27.75215867, east: -82.61664398)))
         areas.append((.lime, GeoBounds(south: 27.75215867, west: -82.76883, north: 27.76563334, east: -82.66229979)))
         areas.append((.lime, GeoBounds(south: 27.75215867, west: -82.63186259, north: 27.76563334, east: -82.61664398)))
@@ -9628,9 +9659,6 @@ enum ScooterProviderCoverage {
         areas.append((.lime, GeoBounds(south: 34.981864, west: 135.67691778, north: 34.99533867, east: 135.82252)))
         areas.append((.lime, GeoBounds(south: 34.99533867, west: 135.67691778, north: 35.00881334, east: 135.80841999)))
         areas.append((.lime, GeoBounds(south: 35.00881334, west: 135.66048, north: 35.02228801, east: 135.80841999)))
-    }
-
-    private static func appendBikeAreas3(_ areas: inout [(ScooterProvider, GeoBounds)]) {
         areas.append((.lime, GeoBounds(south: 35.02228801, west: 135.66048, north: 35.03576267, east: 135.80841999)))
         areas.append((.lime, GeoBounds(south: 35.03576267, west: 135.69335555, north: 35.04923734, east: 135.80841999)))
         areas.append((.lime, GeoBounds(south: 35.04923734, west: 135.70979333, north: 35.06271201, east: 135.80841999)))
@@ -10925,6 +10953,25 @@ enum ScooterCityCatalog {
     }
 
     private static func appendBikeCities0(_ bikeCities: inout [ScooterCity]) {
+        bikeCities.append(ScooterCity(id: "ch:Fribourg", name: "Fribourg", countryCode: "CH", center: GeoPoint(latitude: 46.8004, longitude: 7.1435), bounds: GeoBounds(south: 46.7672, west: 7.0743, north: 46.8294, east: 7.1822)))
+        bikeCities.append(ScooterCity(id: "ch:Lugano", name: "Lugano", countryCode: "CH", center: GeoPoint(latitude: 46.0109, longitude: 8.947), bounds: GeoBounds(south: 45.9197, west: 8.8689, north: 46.1016, east: 8.9939)))
+        bikeCities.append(ScooterCity(id: "ch:Sierre", name: "Sierre", countryCode: "CH", center: GeoPoint(latitude: 46.2877, longitude: 7.5252), bounds: GeoBounds(south: 46.2465, west: 7.4447, north: 46.3167, east: 7.5842)))
+        bikeCities.append(ScooterCity(id: "ch:Martigny", name: "Martigny", countryCode: "CH", center: GeoPoint(latitude: 46.1062, longitude: 7.0792), bounds: GeoBounds(south: 46.0878, west: 7.0317, north: 46.1431, east: 7.1459)))
+        bikeCities.append(ScooterCity(id: "ch:Aarau", name: "Aarau", countryCode: "CH", center: GeoPoint(latitude: 47.3894, longitude: 8.0525), bounds: GeoBounds(south: 47.3575, west: 8.0242, north: 47.4062, east: 8.0914)))
+        bikeCities.append(ScooterCity(id: "ch:Bellinzona", name: "Bellinzona", countryCode: "CH", center: GeoPoint(latitude: 46.1876, longitude: 9.0044), bounds: GeoBounds(south: 46.1382, west: 8.9348, north: 46.2725, east: 9.0724)))
+        bikeCities.append(ScooterCity(id: "ch:Mendrisio", name: "Mendrisio", countryCode: "CH", center: GeoPoint(latitude: 45.8695, longitude: 8.9728), bounds: GeoBounds(south: 45.8452, west: 8.9312, north: 45.9105, east: 9.0155)))
+        bikeCities.append(ScooterCity(id: "ch:La Chaux-de-Fonds", name: "La Chaux-de-Fonds", countryCode: "CH", center: GeoPoint(latitude: 47.1002, longitude: 6.8246), bounds: GeoBounds(south: 47.0735, west: 6.7787, north: 47.118, east: 6.8509)))
+        bikeCities.append(ScooterCity(id: "ch:Chiasso", name: "Chiasso", countryCode: "CH", center: GeoPoint(latitude: 45.8395, longitude: 9.0178), bounds: GeoBounds(south: 45.8215, west: 8.9749, north: 45.8565, east: 9.0407)))
+        bikeCities.append(ScooterCity(id: "ch:Vevey", name: "Vevey", countryCode: "CH", center: GeoPoint(latitude: 46.4592, longitude: 6.8499), bounds: GeoBounds(south: 46.4466, west: 6.8291, north: 46.4731, east: 6.8733)))
+        bikeCities.append(ScooterCity(id: "ch:Aigle", name: "Aigle", countryCode: "CH", center: GeoPoint(latitude: 46.3171, longitude: 6.963), bounds: GeoBounds(south: 46.3032, west: 6.9278, north: 46.3277, east: 6.9932)))
+        bikeCities.append(ScooterCity(id: "ch:Montreux", name: "Montreux", countryCode: "CH", center: GeoPoint(latitude: 46.4215, longitude: 6.9039), bounds: GeoBounds(south: 46.3742, west: 6.8719, north: 46.4508, east: 6.9326)))
+        bikeCities.append(ScooterCity(id: "ch:Solothurn", name: "Solothurn", countryCode: "CH", center: GeoPoint(latitude: 47.2046, longitude: 7.5445), bounds: GeoBounds(south: 47.2, west: 7.5379, north: 47.2091, east: 7.5512)))
+        bikeCities.append(ScooterCity(id: "ch:Stein AG", name: "Stein AG", countryCode: "CH", center: GeoPoint(latitude: 47.5528, longitude: 7.9473), bounds: GeoBounds(south: 47.5376, west: 7.9357, north: 47.565, east: 7.9568)))
+        bikeCities.append(ScooterCity(id: "ch:Laufenburg", name: "Laufenburg", countryCode: "CH", center: GeoPoint(latitude: 47.5629, longitude: 8.0672), bounds: GeoBounds(south: 47.5555, west: 8.0543, north: 47.5703, east: 8.08)))
+        bikeCities.append(ScooterCity(id: "ch:Brugg", name: "Brugg", countryCode: "CH", center: GeoPoint(latitude: 47.4813, longitude: 8.2095), bounds: GeoBounds(south: 47.4763, west: 8.2018, north: 47.4863, east: 8.2173)))
+        bikeCities.append(ScooterCity(id: "ch:Pampigny", name: "Pampigny", countryCode: "CH", center: GeoPoint(latitude: 46.5774, longitude: 6.4318), bounds: GeoBounds(south: 46.5728, west: 6.4252, north: 46.5819, east: 6.4384)))
+        bikeCities.append(ScooterCity(id: "ch:L'Isle", name: "L'Isle", countryCode: "CH", center: GeoPoint(latitude: 46.6173, longitude: 6.4112), bounds: GeoBounds(south: 46.6127, west: 6.4046, north: 46.6218, east: 6.4178)))
+        bikeCities.append(ScooterCity(id: "ch:Montricher", name: "Montricher", countryCode: "CH", center: GeoPoint(latitude: 46.5963, longitude: 6.393), bounds: GeoBounds(south: 46.5918, west: 6.3864, north: 46.6009, east: 6.3996)))
         bikeCities.append(ScooterCity(id: "fr:Paris", name: "Paris", countryCode: "FR", center: GeoPoint(latitude: 48.8566, longitude: 2.3522), bounds: GeoBounds(south: 48.78, west: 2.18, north: 48.945, east: 2.49)))
         bikeCities.append(ScooterCity(id: "fr:Nantes Métropole", name: "Nantes Métropole", countryCode: "FR", center: GeoPoint(latitude: 47.2184, longitude: -1.5536), bounds: GeoBounds(south: 47.1165, west: -1.7268, north: 47.3145, east: -1.4251)))
         bikeCities.append(ScooterCity(id: "fr:Saint-Genis-Laval", name: "Saint-Genis-Laval", countryCode: "FR", center: GeoPoint(latitude: 45.6953, longitude: 4.7929), bounds: GeoBounds(south: 45.6407, west: 4.7741, north: 45.7144, east: 4.8368)))

@@ -411,6 +411,11 @@ function bikeReach<T extends OverviewTown & { id: string }>(town: T): T {
   return bounds ? { ...town, bounds } : town;
 }
 
+// Switzerland's towns for its bikes: its areas, each as far as its bikes reach, and the towns of PubliBike's station bikes
+// alone, as Fribourg (REGIONAL_BIKE_CITIES). A bike in none of their boxes counts in the nearest area, as before them.
+const SWISS_BIKE_TOWNS: OverviewTown[] = [...SWISS_SCOOTER_AREAS.map(bikeReach),
+  ...REGIONAL_BIKE_CITIES.filter(city => city.country === 'CH')];
+
 // Each catalog source's towns, the same list each time, so its grid is built once: for its bikes, with the towns
 // of bikes alone, and each town as far as its bikes reach; for its scooters, without, so that none counts in Paris
 // for being nearer its middle.
@@ -424,15 +429,15 @@ const townsOfSource = (source: string, bikes: boolean) => TOWNS_OF_SOURCE.get(`$
  * towns' bounds overlap too much to tell them apart, as around Tel Aviv or
  * Lille (townOutlines.ts); else the nearest centre among the towns whose bounds
  * hold it, those of its own feed first, or the nearest centre of all when none
- * does. The nearest centre alone is not enough: most of east Oslo is nearer
+ * does, of `nearest` if given. The nearest centre alone is not enough: most of east Oslo is nearer
  * Lørenskog's, and much of Lisbon nearer Almada's across the river.
  */
-function townOf<T extends OverviewTown>(vehicle: Vehicle, towns: T[], own: Set<string>): T {
+function townOf<T extends OverviewTown>(vehicle: Vehicle, towns: T[], own: Set<string>, nearest: T[] = towns): T {
   const outlined = outlinedTown(towns, vehicle.lat, vehicle.lng);
   if (outlined) return outlined;
   const holding = townsHolding(towns, vehicle.lat, vehicle.lng);
   const owned = holding.filter(town => own.has(town.id));
-  return nearestTown(vehicle, owned.length ? owned : holding.length ? holding : towns);
+  return nearestTown(vehicle, owned.length ? owned : holding.length ? holding : nearest);
 }
 
 /**
@@ -469,7 +474,8 @@ export function* cityOverviewSteps(feeds: FeedSnapshot[], now: number, countsUnp
   const totals = new Map<string, CityTotals>();
   for (const city of [...regionalCities, ...SWISS_SCOOTER_AREAS]) {
     const country = regionalCities.find(candidate => candidate.id === city.id)?.country;
-    const countrySource = country ? COUNTRY_SOURCES[country] : null;
+    // A Swiss town of bikes alone is Switzerland's, as its areas are.
+    const countrySource = country && country !== 'CH' ? COUNTRY_SOURCES[country] : null;
     // A bike feed's bikes count in the town, but its failures are not its scooters' (bikesOnly): they are named
     // apart, to a request for bikes.
     const near = (bounds: MapBounds) => feeds.filter(feed => (countrySource ? feed.source === countrySource : isSwissSource(feed.source)) &&
@@ -487,7 +493,7 @@ export function* cityOverviewSteps(feeds: FeedSnapshot[], now: number, countsUnp
   for (const feed of feeds) {
     if (feed.skipped || !counts(feed)) continue;
     const swiss = isSwissSource(feed.source);
-    const cities = swiss ? SWISS_SCOOTER_AREAS : townsOfSource(feed.source, true);
+    const cities = swiss ? SWISS_BIKE_TOWNS : townsOfSource(feed.source, true);
     const scooterCities = swiss ? SWISS_SCOOTER_AREAS : townsOfSource(feed.source, false);
     if (!cities.length) continue;
     const cap = feed.vehicles.length ? retention?.(feed.id) : undefined;
@@ -500,7 +506,8 @@ export function* cityOverviewSteps(feeds: FeedSnapshot[], now: number, countsUnp
       // Assign each scooter once, including where neighbouring service areas overlap.
       const bike = isBike(vehicle);
       if (!bike && !scooterCities.length) continue;
-      const total = totals.get(townOf(vehicle, bike ? cities : scooterCities, own).id)!;
+      const total = totals.get(townOf(vehicle, bike ? cities : scooterCities, own,
+        bike && swiss ? SWISS_SCOOTER_AREAS : undefined).id)!;
       if (bike) {
         total.bikes![vehicle.provider] = (total.bikes![vehicle.provider] ?? 0) + 1;
         continue;

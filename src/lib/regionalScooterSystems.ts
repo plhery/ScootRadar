@@ -169,6 +169,15 @@ export interface RegionalScooterSystem extends ScooterServiceArea {
    */
   tflBikePoint?: true;
   /**
+   * The docked share is read from the PubliBike app's station list, its discoveryUrl
+   * (https://velospot.info/customer/public/api/pbvsng/stations), and not from a GBFS discovery: PubliBike's station bikes,
+   * Velospot's among them, in Switzerland, whose open data has them only late (src/lib/velospotStations.ts). One request a
+   * collection lists every station with its bikes and e-bikes, the list whose e-scooters the 'publibike-stations' feed
+   * reads, read as a docked share's station feeds (dockedBikes, which the entry has too). The one catalog entry of bikes
+   * alone Switzerland has: its towns are its areas, or towns of bikes alone (bikesOnlyProblem in scripts/country-catalog.mjs).
+   */
+  velospotStations?: true;
+  /**
    * Where the discovery's feeds may be, when not under the discovery's own directory: Nantes
    * Métropole's Naolib feed lists them on another host of Ecovelo's, its vehicle types at the root.
    */
@@ -293,16 +302,18 @@ export function mergeCities(systems: readonly RegionalScooterSystem[], regions: 
 }
 // Switzerland's towns are its areas, SWISS_SCOOTER_AREAS in feedCoverage.ts, and not the catalog's.
 export const REGIONAL_SCOOTER_CITIES = mergeCities(REGIONAL_SCOOTER_SYSTEMS.filter(system => system.country !== 'CH'));
-const SCOOTER_CITY_IDS = new Set(REGIONAL_SCOOTER_CITIES.map(city => city.id));
+// The scooter towns, Switzerland's areas among them, which a town of bikes alone is none of.
+const SCOOTER_CITY_IDS = new Set([...swissAreas.map(area => area.id), ...REGIONAL_SCOOTER_CITIES.map(city => city.id)]);
 /**
  * The towns of bikes alone: those the areas of the bike systems (bikesOnly) name and no scooter system does, as
  * Paris, where Dott and Voi have e-bikes and no scooter (bikesOnlyProblem in scripts/country-catalog.mjs). They
  * answer and count a rider asking for bikes, and are found by the website's search whatever is chosen, but are in
  * none of the scooter lists: COVERED_CITIES, the start city and the landing pages. The apps' generated catalogs carry
  * them apart from release 1.5.5 (bikeCities), found by any search (docs/bikes-catalog-plan.md). A town
- * that gets scooters is theirs.
+ * that gets scooters is theirs. Switzerland's are PubliBike's station bikes' (velospotStations), as Fribourg: those
+ * in or beside one of its areas are that area's, by its name.
  */
-const BIKE_AREA_TOWNS = mergeCities(REGIONAL_BIKE_SYSTEMS.filter(system => system.country !== 'CH'));
+const BIKE_AREA_TOWNS = mergeCities(REGIONAL_BIKE_SYSTEMS);
 export const REGIONAL_BIKE_CITIES: RegionalScooterCity[] = BIKE_AREA_TOWNS.filter(city => !SCOOTER_CITY_IDS.has(city.id));
 /**
  * The bounds of a scooter town for its bikes, where its bike areas reach past its scooters' bounds, as Lime's e-bike
@@ -312,7 +323,8 @@ export const REGIONAL_BIKE_CITIES: RegionalScooterCity[] = BIKE_AREA_TOWNS.filte
  * (docs/bikes-catalog-plan.md).
  */
 export const SCOOTER_TOWN_BIKE_BOUNDS: ReadonlyMap<string, MapBounds> = new Map(BIKE_AREA_TOWNS.flatMap(bikes => {
-  const town = REGIONAL_SCOOTER_CITIES.find(city => city.id === bikes.id);
+  // A Swiss area's PubliBike stations reach past it too, as Sion's to Ardon and Vétroz.
+  const town = [...swissAreas, ...REGIONAL_SCOOTER_CITIES].find(city => city.id === bikes.id);
   if (!town) return [];
   const bounds = { south: Math.min(town.bounds.south, bikes.bounds.south), west: Math.min(town.bounds.west, bikes.bounds.west),
     north: Math.max(town.bounds.north, bikes.bounds.north), east: Math.max(town.bounds.east, bikes.bounds.east) };

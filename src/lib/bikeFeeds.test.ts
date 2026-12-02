@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { searchCoveredCities } from '@/app/api/geocode/cities';
 import { BIKE_CATALOG_CITIES, CATALOG_CITIES, isPointCovered, providersForViewport } from './catalogCoverage';
+import { SWISS_SCOOTER_AREAS } from './feedCoverage';
 import { COVERED_CITIES } from './coveredCities';
 import { nothingToShow } from './nothingToShow';
 import { toPlace } from './places';
@@ -43,7 +44,9 @@ describe('a feed of bikes alone', () => {
     expect(REGIONAL_SCOOTER_SYSTEMS.filter(system => system.bikesOnly)).toEqual([]);
     for (const system of REGIONAL_BIKE_SYSTEMS) {
       for (const area of serviceAreas(system)) {
-        expect([...REGIONAL_SCOOTER_CITIES, ...REGIONAL_BIKE_CITIES].some(city => city.id === regionalCityId(system, area))).toBe(true);
+        // Switzerland's scooter towns are its areas, PubliBike's station bikes' among them.
+        expect([...SWISS_SCOOTER_AREAS, ...REGIONAL_SCOOTER_CITIES, ...REGIONAL_BIKE_CITIES].some(city => city.id === regionalCityId(system, area)))
+          .toBe(true);
       }
     }
     expect(REGIONAL_BIKE_CITIES.filter(city => REGIONAL_SCOOTER_CITIES.some(other => other.id === city.id))).toEqual([]);

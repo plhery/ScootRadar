@@ -478,7 +478,8 @@ arises:
   inactive, as Bird in Biel and Schaffhausen. Bird Grenchen, inactive since August
   2026, is left out of collection with its town (`LEFT_OUT_SWISS_SYSTEMS`).
 - Velospot's copy on sharedmobility.ch, 15 to 75 minutes behind, gave way to the
-  PubliBike app's station list (feed `publibike-stations`).
+  PubliBike app's station list (feed `publibike-stations`), which gives its
+  station bikes too (feed `switzerland:publibike_ch_bikes`, from 2 December 2026).
 
 The alert rules:
 

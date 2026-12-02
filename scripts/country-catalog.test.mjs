@@ -472,7 +472,22 @@ describe('the countries of data/countries.json', () => {
     expect(bikesOnlyProblem([{ ...voiZone, provider: 'dott' }], cities))
       .toBe('voi_us_app_384: a feed of bikes alone is a public feed or Lime\'s or Voi\'s rider map, and has no voiAppZone');
     expect(bikesOnlyProblem([{ ...system, country: 'CH' }], cities))
-      .toBe('lyft_us_san_francisco: Switzerland\'s bikes come from its open data');
+      .toBe('lyft_us_san_francisco: Switzerland\'s bikes come from its open data, or PubliBike\'s own station list (velospotStations)');
+    // PubliBike's station bikes, read from its app's station list, a docked share's: in a Swiss area, by its name, or in
+    // a town of bikes alone, whose middle is in none of them.
+    const bern = { id: 'ch:bern', name: 'Bern', country: 'CH', center: [46.948, 7.4474], bounds: { south: 46.9, west: 7.35, north: 47, east: 7.55 } };
+    const publibike = { id: 'publibike_ch_bikes', provider: 'publibike', country: 'CH', city: 'Bern', center: [46.9475, 7.4438],
+      bounds: { south: 46.8622, north: 47.0255, west: 7.3285, east: 7.57 }, discoveryUrl: 'https://velospot.info/customer/public/api/pbvsng/stations',
+      bikesOnly: true, dockedBikes: true, velospotStations: true };
+    expect(bikesOnlyProblem([publibike], [...cities, bern])).toBeNull();
+    expect(bikesOnlyProblem([{ ...publibike, city: 'Fribourg', center: [46.8004, 7.1435],
+      bounds: { south: 46.7672, north: 46.8294, west: 7.0743, east: 7.1822 } }], [...cities, bern])).toBeNull();
+    expect(bikesOnlyProblem([{ ...publibike, city: 'Köniz' }], [...cities, bern]))
+      .toBe('ch:Köniz, a town of bikes alone, has its middle in ch:bern: name that town');
+    expect(bikesOnlyProblem([{ ...publibike, dockedBikes: undefined }], [...cities, bern]))
+      .toBe('publibike_ch_bikes: velospotStations is true, in Switzerland, on a docked share');
+    expect(bikesOnlyProblem([{ ...system, dockedBikes: true, velospotStations: true }], cities))
+      .toBe('lyft_us_san_francisco: velospotStations is true, in Switzerland, on a docked share');
     expect(bikesOnlyProblem([{ ...system, bikesOnly: undefined, city: 'Oakland' }], cities)).toBeNull();
     // The catalogs' own: their towns are those of the scooters, which they leave as they were.
     const systems = catalogSystems(countries.countries, readCatalog);
@@ -491,9 +506,12 @@ describe('the countries of data/countries.json', () => {
     expect(swissCatalogProblem([{ ...system, center: [47.37, 8.54] }], swissAreas))
       .toBe('lime_ch_app_kloten: its centre is outside the bounds of ch:kloten');
     expect(swissCatalogProblem([{ ...system, country: 'DE', limeAppMap: undefined }], swissAreas)).toBeNull();
+    // PubliBike's station bikes are bikes alone, which bikesOnlyProblem places.
+    expect(swissCatalogProblem([{ ...system, limeAppMap: undefined, city: 'Fribourg', bikesOnly: true }], swissAreas)).toBeNull();
     const systems = catalogSystems(countries.countries, readCatalog);
     expect(swissCatalogProblem(systems, swissAreas)).toBeNull();
-    expect(scooterCities(swissAreas, systems, countries.countries).filter(city => city.country === 'CH'))
+    const scooters = systems.filter(entry => !entry.bikesOnly);
+    expect(scooterCities(swissAreas, scooters, countries.countries).filter(city => city.country === 'CH'))
       .toEqual(scooterCities(swissAreas, [], countries.countries));
   });
 

@@ -161,6 +161,17 @@ endpoints used by the official PubliBike Velospot app instead:
   returns how many e-scooters each station holds. The map shows that many
   markers at the station: they are not individual vehicle positions or IDs.
 
+The same station list gives PubliBike's bikes and e-bikes, Velospot's among
+them, at about 1,640 stations across Switzerland, which the map shows with
+Bikes chosen from 2 December 2026: a station's counts by type, read as a
+docked share's station status (`src/lib/velospotStations.ts`), as many bikes at
+its station as it counts, with no position, ID, battery or name of their own.
+Types 1 and 3 are bikes and 2 and 4 e-bikes, as the operator's GBFS copy at
+MobiData BW (`velospot_ch`) has them; that copy, hours behind, is not read. Its
+catalog entry, `publibike_ch_bikes` in `data/swiss-scooter-feeds.json`, is
+reported as `switzerland` in `meta.sources`, and asks for the list as the
+e-scooters' feed does, so that one request serves both.
+
 PubliBike does not publish a redistribution license for these endpoints; its
 [API documentation](https://api.publibike.ch/v1/static/api.html) directs
 license questions to PubliBike. Responses advertise a 500-request limit without
@@ -170,8 +181,8 @@ Lime's Kloten zone, a region apart from its Zürich and Opfikon zones, is in no
 feed either, nor is its Sion zone. Since 28 October 2026 the cache reads both
 from Lime's rider map, signed in, as in Europe (see
 [the Lime catalog](docs/lime-app-map.md)), from Switzerland's catalog,
-`data/swiss-scooter-feeds.json`, which holds only such app maps, reported as
-`switzerland` in `meta.sources`. Their scooters count under the towns' areas
+`data/swiss-scooter-feeds.json`, which holds only such app maps and
+PubliBike's station bikes (above), reported as `switzerland` in `meta.sources`. Their scooters count under the towns' areas
 with the dataset's: Kloten's, and Sion's, which only Lime serves, its zone and
 1 km around it, centred on GeoNames' coordinates for the town (CC BY 4.0).
 `SCOOTER_ALWAYS_FAST=CH`, which stands for the dataset, Hopp and PubliBike,

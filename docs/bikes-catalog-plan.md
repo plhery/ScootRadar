@@ -458,13 +458,78 @@ others'. Each is a docked share whose feed links no station or bike, unless said
 White initials read at 4.6 to 1 or more on each (VélôToulouse's 4.58, Velo Antwerpen's 5.3, Sevici's 7.1, BA
 Ecobici's 7.4, Valenbisi's 10.6).
 
-Velospot (`https://api.mobidata-bw.de/sharing/gbfs/v3/velospot_ch/gbfs`, GBFS 3.0) needs no entry: it is PubliBike /
-Velospot (`publibike`), the same apps (App Store 6739938966, `ch.publibike2.app`), which 1.5.4 knows. Bikes mostly: its
-`vehicle_status` lists 8,612 vehicles, 8,219 at its 1,684 stations (all virtual), 5,526 e-bikes, 2,530 bikes, 11 cargo
-bikes and 545 e-scooters, the scooters the map reads from velospot.info already. Its stations link
-app.publibike.ch/station?id=, under publibike.ch, which `publibike` lets through. Its vehicles were last updated at
-20:16 UTC, read at 22:04. A feed of it would take an id the apps match to `publibike` (one starting `publibike`, or
-`velospot` alone); `velospot_ch` matches none.
+**PubliBike's station bikes** (Velospot's among them), on the map from 2 December 2026 under `publibike`, the
+provider of the e-scooters the map already reads from velospot.info, which the live apps know (iPhone 1.5.4, Android
+1.5.5). One entry, `publibike_ch_bikes` in data/swiss-scooter-feeds.json, `bikesOnly`, `dockedBikes` and
+`velospotStations`, Switzerland's first of bikes alone; its feed is `switzerland:publibike_ch_bikes`.
+
+- **Source.** Not a GBFS feed: the station list PubliBike's own app reads
+  (`https://velospot.info/customer/public/api/pbvsng/stations`, public, 1,683 stations in 440 kB of JSON, 47 kB
+  gzipped), the list whose e-scooters the `publibike-stations` feed shows in Biel and Locarno. Each station gives its
+  id, its place, whether it is out of service and its vehicles by type, and neither a name nor a time. The types,
+  settled against the operator's GBFS copy at MobiData BW (`velospot_ch`, whose stations are these by id and place):
+  1 bike, 2 e-bike, 3 a bike with a battery of the rider's own (`hbike`, pedalled: a bike), 4 cargo e-bike (an
+  e-bike), 5 e-scooter (the scooter feed's, not this one's), 6 none anywhere. Both copies of it lag: sharedmobility.ch's
+  runs 15 to 75 minutes behind, and MobiData BW's was 281 minutes behind at 01:04 UTC. PubliBike's own GBFS
+  (`api.publibike.ch/v1/gbfs/v2`) lists no station.
+- **Reader.** src/lib/velospotStations.ts reads the list as a GBFS docked share's `station_information` and
+  `station_status`: each station virtual, as the GBFS copy has them, renting and returning unless out of service
+  (44 were, 33 of them Basel's), types 1 and 3 its bikes, 2 and 4 its e-bikes. So its bikes, stations and cards are a
+  docked share's: a bike at its station for each counted, signs from zoom 16, a card with its bikes and e-bikes, no
+  dock to return to and no name, since the list has none and none is made up, and Open in its app's store page, since
+  no station links one. A station out of service is closed, grey.
+- **One request for both.** The bike feed asks for the list as the scooter feed does, fresh for 30 seconds, so a
+  collection of either within 30 seconds of the other's request sends none. The scooter feed is collected every
+  minute (`SCOOTER_ALWAYS_FAST=CH`), the bike feed at the scheduler's default, once a minute while watched and every
+  20 minutes when not: about one request a minute, as before it. The list gives no time, so its bikes are as of the
+  request, as the e-scooters are.
+- **Towns.** Stations in or beside a Swiss area are a bike area of that area's town, by its name; the others are
+  towns of bikes alone, named as the town is. Each box is its stations' spread plus about 500 m. Locarno's reaches
+  Cugnasco-Gerra and Gambarogno past its box, and Sion's Ardon and Vétroz (`SCOOTER_TOWN_BIKE_BOUNDS`); Opfikon's
+  takes in four of Zürich's stations beside it, which count in Zürich by its outline. Biel's box holds Grenchen and St
+  Peter's Island, Basel's Rheinfelden on both banks of the Rhine, and Uster's Meilen, whose three stations are its
+  area.
+- **Totals.** A Swiss bike counts in the town whose box holds it, the towns of bikes alone among them, and one in no
+  box in the nearest Swiss area, as before (cityOverviewSteps in src/lib/scooterSnapshots.ts): the national dataset's
+  bikes in a town of bikes alone count there too.
+
+Read at 01:30 UTC on 2 December 2026 and collected through the reader: 7,510 bikes (5,043 e-bikes) at 1,645 stations,
+1,608 of them open.
+
+| Town | Entry | Bikes | E-bikes | Stations |
+| --- | --- | ---: | ---: | ---: |
+| Zürich | Swiss area | 2,180 | 1,325 | 280 |
+| Bern | Swiss area | 1,631 | 1,138 | 335 |
+| Basel | Swiss area | 1,026 | 652 | 314 |
+| Biel/Bienne | Swiss area | 376 | 160 | 63 |
+| Locarno | Swiss area, past its box | 297 | 230 | 142 |
+| Sion | Swiss area, past its box | 268 | 213 | 69 |
+| Opfikon, Kloten, Uster | Swiss areas, Opfikon's past its box | 108 | 93 | 17 |
+| Fribourg | town of bikes alone | 422 | 319 | 63 |
+| Lugano | town of bikes alone | 259 | 183 | 74 |
+| Sierre | town of bikes alone | 155 | 129 | 39 |
+| Martigny | town of bikes alone | 129 | 129 | 35 |
+| Aarau | town of bikes alone | 121 | 87 | 26 |
+| Bellinzona | town of bikes alone | 116 | 86 | 52 |
+| Mendrisio | town of bikes alone | 87 | 61 | 33 |
+| La Chaux-de-Fonds | town of bikes alone | 82 | 82 | 24 |
+| Chiasso | town of bikes alone | 67 | 46 | 23 |
+| Vevey, Aigle, Montreux | towns of bikes alone | 116 | 63 | 45 |
+| Solothurn, Stein AG, Laufenburg, Brugg | towns of bikes alone | 55 | 38 | 8 |
+| Pampigny, L'Isle, Montricher | towns of bikes alone | 15 | 9 | 3 |
+| **All** | 9 areas, 19 towns of bikes alone | **7,510** | **5,043** | **1,645** |
+
+Left out: the Paul Scherrer Institute's 31 stations around Villigen and Würenlingen (136 bikes), most named by its
+building codes in the GBFS copy, most likely its staff's fleet, and Andermatt's 7 (with Hospental and Realp), all out
+of service for the winter. Aarau's box holds five stations the GBFS copy names "Test Station" and a place (FC Aarau, a
+gym, three streets of the Regimo estates; ids 631 and 2208 to 2211, 25 bikes that night), which the list doesn't tell
+apart: shown, as the app shows them. The daily catalog check reads the list too (scripts/check-french-feeds.mjs, its
+bikes at stations not out of service in the areas).
+
+The website shows them once CI passes and the deploy is done. `npm run generate:providers` adds them to the iPhone
+app's catalog: 78 towns of bikes alone where there were 59, and 359 bike area boxes where there were 331 (Android's is
+made at its build). The live apps ask the API wherever the map is, so with Bikes chosen these bikes reach their maps;
+the Swiss areas are already theirs, and the towns of bikes alone wait for the next build of each.
 
 Left out: MobiData BW's Mobility (`mobility_ch`, car sharing: 14 vehicle types, all cars) and MyBuxi (`mybuxi_ch`, its
 one type an electric car).

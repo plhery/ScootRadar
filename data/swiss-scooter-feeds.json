@@ -11,6 +11,391 @@
   ],
   "systems": [
     {
+      "id": "publibike_ch_bikes",
+      "provider": "publibike",
+      "city": "Zürich",
+      "center": [
+        47.3862,
+        8.5286
+      ],
+      "bounds": {
+        "south": 45.8215,
+        "north": 47.6075,
+        "west": 6.3864,
+        "east": 9.0724
+      },
+      "discoveryUrl": "https://velospot.info/customer/public/api/pbvsng/stations",
+      "areas": [
+        {
+          "city": "Zürich",
+          "center": [
+            47.3862,
+            8.5286
+          ],
+          "bounds": {
+            "south": 47.3206,
+            "north": 47.4566,
+            "west": 8.3834,
+            "east": 8.6546
+          }
+        },
+        {
+          "city": "Bern",
+          "center": [
+            46.9475,
+            7.4438
+          ],
+          "bounds": {
+            "south": 46.8622,
+            "north": 47.0255,
+            "west": 7.3285,
+            "east": 7.57
+          }
+        },
+        {
+          "city": "Basel",
+          "center": [
+            47.557,
+            7.5958
+          ],
+          "bounds": {
+            "south": 47.5279,
+            "north": 47.6075,
+            "west": 7.5374,
+            "east": 7.8143
+          }
+        },
+        {
+          "city": "Biel/Bienne",
+          "center": [
+            47.1407,
+            7.2613
+          ],
+          "bounds": {
+            "south": 47.042,
+            "north": 47.1967,
+            "west": 7.0939,
+            "east": 7.4061
+          }
+        },
+        {
+          "city": "Locarno",
+          "center": [
+            46.1656,
+            8.8032
+          ],
+          "bounds": {
+            "south": 46.1075,
+            "north": 46.1932,
+            "west": 8.693,
+            "east": 8.9344
+          }
+        },
+        {
+          "city": "Sion",
+          "center": [
+            46.233,
+            7.3481
+          ],
+          "bounds": {
+            "south": 46.2026,
+            "north": 46.2698,
+            "west": 7.2511,
+            "east": 7.432
+          }
+        },
+        {
+          "city": "Opfikon",
+          "center": [
+            47.4278,
+            8.5628
+          ],
+          "bounds": {
+            "south": 47.4139,
+            "north": 47.4417,
+            "west": 8.5486,
+            "east": 8.5789
+          }
+        },
+        {
+          "city": "Kloten",
+          "center": [
+            47.4472,
+            8.5759
+          ],
+          "bounds": {
+            "south": 47.4372,
+            "north": 47.4559,
+            "west": 8.5568,
+            "east": 8.5899
+          }
+        },
+        {
+          "city": "Uster",
+          "center": [
+            47.2737,
+            8.6338
+          ],
+          "bounds": {
+            "south": 47.2647,
+            "north": 47.2863,
+            "west": 8.6062,
+            "east": 8.6512
+          }
+        },
+        {
+          "city": "Fribourg",
+          "center": [
+            46.8004,
+            7.1435
+          ],
+          "bounds": {
+            "south": 46.7672,
+            "north": 46.8294,
+            "west": 7.0743,
+            "east": 7.1822
+          }
+        },
+        {
+          "city": "Lugano",
+          "center": [
+            46.0109,
+            8.947
+          ],
+          "bounds": {
+            "south": 45.9197,
+            "north": 46.1016,
+            "west": 8.8689,
+            "east": 8.9939
+          }
+        },
+        {
+          "city": "Sierre",
+          "center": [
+            46.2877,
+            7.5252
+          ],
+          "bounds": {
+            "south": 46.2465,
+            "north": 46.3167,
+            "west": 7.4447,
+            "east": 7.5842
+          }
+        },
+        {
+          "city": "Martigny",
+          "center": [
+            46.1062,
+            7.0792
+          ],
+          "bounds": {
+            "south": 46.0878,
+            "north": 46.1431,
+            "west": 7.0317,
+            "east": 7.1459
+          }
+        },
+        {
+          "city": "Aarau",
+          "center": [
+            47.3894,
+            8.0525
+          ],
+          "bounds": {
+            "south": 47.3575,
+            "north": 47.4062,
+            "west": 8.0242,
+            "east": 8.0914
+          }
+        },
+        {
+          "city": "Bellinzona",
+          "center": [
+            46.1876,
+            9.0044
+          ],
+          "bounds": {
+            "south": 46.1382,
+            "north": 46.2725,
+            "west": 8.9348,
+            "east": 9.0724
+          }
+        },
+        {
+          "city": "Mendrisio",
+          "center": [
+            45.8695,
+            8.9728
+          ],
+          "bounds": {
+            "south": 45.8452,
+            "north": 45.9105,
+            "west": 8.9312,
+            "east": 9.0155
+          }
+        },
+        {
+          "city": "La Chaux-de-Fonds",
+          "center": [
+            47.1002,
+            6.8246
+          ],
+          "bounds": {
+            "south": 47.0735,
+            "north": 47.118,
+            "west": 6.7787,
+            "east": 6.8509
+          }
+        },
+        {
+          "city": "Chiasso",
+          "center": [
+            45.8395,
+            9.0178
+          ],
+          "bounds": {
+            "south": 45.8215,
+            "north": 45.8565,
+            "west": 8.9749,
+            "east": 9.0407
+          }
+        },
+        {
+          "city": "Vevey",
+          "center": [
+            46.4592,
+            6.8499
+          ],
+          "bounds": {
+            "south": 46.4466,
+            "north": 46.4731,
+            "west": 6.8291,
+            "east": 6.8733
+          }
+        },
+        {
+          "city": "Aigle",
+          "center": [
+            46.3171,
+            6.963
+          ],
+          "bounds": {
+            "south": 46.3032,
+            "north": 46.3277,
+            "west": 6.9278,
+            "east": 6.9932
+          }
+        },
+        {
+          "city": "Montreux",
+          "center": [
+            46.4215,
+            6.9039
+          ],
+          "bounds": {
+            "south": 46.3742,
+            "north": 46.4508,
+            "west": 6.8719,
+            "east": 6.9326
+          }
+        },
+        {
+          "city": "Solothurn",
+          "center": [
+            47.2046,
+            7.5445
+          ],
+          "bounds": {
+            "south": 47.2,
+            "north": 47.2091,
+            "west": 7.5379,
+            "east": 7.5512
+          }
+        },
+        {
+          "city": "Stein AG",
+          "center": [
+            47.5528,
+            7.9473
+          ],
+          "bounds": {
+            "south": 47.5376,
+            "north": 47.565,
+            "west": 7.9357,
+            "east": 7.9568
+          }
+        },
+        {
+          "city": "Laufenburg",
+          "center": [
+            47.5629,
+            8.0672
+          ],
+          "bounds": {
+            "south": 47.5555,
+            "north": 47.5703,
+            "west": 8.0543,
+            "east": 8.08
+          }
+        },
+        {
+          "city": "Brugg",
+          "center": [
+            47.4813,
+            8.2095
+          ],
+          "bounds": {
+            "south": 47.4763,
+            "north": 47.4863,
+            "west": 8.2018,
+            "east": 8.2173
+          }
+        },
+        {
+          "city": "Pampigny",
+          "center": [
+            46.5774,
+            6.4318
+          ],
+          "bounds": {
+            "south": 46.5728,
+            "north": 46.5819,
+            "west": 6.4252,
+            "east": 6.4384
+          }
+        },
+        {
+          "city": "L'Isle",
+          "center": [
+            46.6173,
+            6.4112
+          ],
+          "bounds": {
+            "south": 46.6127,
+            "north": 46.6218,
+            "west": 6.4046,
+            "east": 6.4178
+          }
+        },
+        {
+          "city": "Montricher",
+          "center": [
+            46.5963,
+            6.393
+          ],
+          "bounds": {
+            "south": 46.5918,
+            "north": 46.6009,
+            "west": 6.3864,
+            "east": 6.3996
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "dockedBikes": true,
+      "velospotStations": true
+    },
+    {
       "id": "lime_ch_app_kloten",
       "provider": "lime",
       "city": "Kloten",

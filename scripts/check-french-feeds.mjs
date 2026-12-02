@@ -205,10 +205,29 @@ async function bikePoints(system, result) {
     updatedAt: new Date(updatedAt).toISOString(), ageSeconds };
 }
 
+// The PubliBike app's station list, not a GBFS discovery (velospotStations, src/lib/velospotStations.ts): the bikes and
+// e-bikes, types 1 to 4, at its stations not out of service in the entry's areas. The list gives no time: it is as of now.
+async function velospotStations(system, result) {
+  const stations = await json(system.discoveryUrl);
+  if (!Array.isArray(stations)) throw new Error('PubliBike station list is missing');
+  let availableBikes = 0;
+  for (const station of stations) {
+    const { latitude: lat, longitude: lon } = station ?? {};
+    if (station?.out_of_service !== false || !Number.isFinite(lat) || !Number.isFinite(lon) ||
+      !(system.areas ?? [system]).some(({ bounds }) => lat >= bounds.south && lat <= bounds.north && lon >= bounds.west && lon <= bounds.east)) continue;
+    for (const { type, count } of Array.isArray(station.available_vehicles) ? station.available_vehicles : []) {
+      if ([1, 2, 3, 4].includes(type) && Number.isInteger(count) && count > 0) availableBikes += count;
+    }
+  }
+  return { ...result, state: 'ok', version: 'velospot', availableBikes, withBattery: 0, withRange: 0, withRentalLink: 0,
+    updatedAt: new Date().toISOString(), ageSeconds: 0 };
+}
+
 async function inspect(system) {
   const result = { system: system.id, country: system.country, city: system.city, provider: system.provider, discoveryUrl: system.discoveryUrl };
   try {
     if (system.tflBikePoint) return await bikePoints(system, result);
+    if (system.velospotStations) return await velospotStations(system, result);
     if (isAppMap(system) && apps === 'cache') return cachedFeed(system, result, 'app-map (cache)');
     if (behindToken(system) && apps === 'cache') return cachedFeed(system, result, 'gbfs (cache)');
     if (isAppMap(system)) {

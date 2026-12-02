@@ -30,6 +30,7 @@ import {
   type DockedStationInformation, type DockedStationStatus,
 } from '@/lib/dockedBikes';
 import { bikePointStations, bikePointTime, validateBikePoints } from '@/lib/tflBikePoint';
+import { validateVelospotStations, velospotStations } from '@/lib/velospotStations';
 import { systemServesPoint } from '@/lib/townOutlines';
 import type { MapBounds, Vehicle } from '@/lib/types';
 import { legacyRentalLink, normalizeRentalUris } from '@/lib/rentalLinks';
@@ -46,6 +47,8 @@ const NATIONAL_V23_REGISTRY_URL = 'https://sharedmobility.ch/v2/gbfs';
 const SPATIAL_IDENTIFY_URL = 'https://api.sharedmobility.ch/v1/sharedmobility/identify';
 const PUBLIBIKE_FREE_FLOATING_URL =
   'https://velospot.info/customer/public/api/pbvsng/freeFloating';
+// Also the discoveryUrl of PubliBike's station bikes in Switzerland's catalog (velospotStations), asked for as here, so
+// that one request serves both.
 const PUBLIBIKE_STATIONS_URL = 'https://velospot.info/customer/public/api/pbvsng/stations';
 const PUBLIBIKE_ESCOOTER_TYPE = 5;
 
@@ -1459,6 +1462,7 @@ async function fetchRegionalSystemFeeds(
   bounds: MapBounds
 ): Promise<SourceVehicles> {
   if (system.tflBikePoint) return fetchBikePointVehicles(system, query, bounds);
+  if (system.velospotStations) return fetchVelospotStationBikes(system, query, bounds);
   const baseUrl = feedBase(system);
   const discovery = await fetchJson<DiscoveryFeed>(system.discoveryUrl, {
     validate: validateDiscovery,
@@ -1673,6 +1677,30 @@ async function fetchBikePointVehicles(
     vehicles: filterVehicles(system.id, vehicles, DOCKED_TYPES_BY_ID, { ...query, bounds }, NO_PLANS, undefined, undefined, places)
       .filter(vehicle => systemServesPoint(system, vehicle.lat, vehicle.lng) && isBike(vehicle)),
     stale: points.stale,
+    stations: [...places.values()],
+  };
+}
+
+/**
+ * PubliBike's station bikes, Velospot's among them (velospotStations): its app's station list, its discoveryUrl, read as a
+ * GBFS docked share's station feeds (src/lib/velospotStations.ts). It is the list the 'publibike-stations' feed reads for
+ * its e-scooters, asked for as that feed asks, so the one document serves both: a collection of either within 30 seconds
+ * of the other's request sends none. It gives no time: its stations are as of when it was read, as the e-scooters are.
+ */
+async function fetchVelospotStationBikes(
+  system: RegionalScooterSystem,
+  query: FeedQuery,
+  bounds: MapBounds
+): Promise<SourceVehicles> {
+  const result = await fetchJson<unknown>(system.discoveryUrl, { revalidate: STATUS_REVALIDATE_SECONDS });
+  validateVelospotStations(result.data);
+  const { information, status } = velospotStations(result.data);
+  const { vehicles, places } = dockedShare(system, information, status, new Set(), DOCKED_TYPES_BY_ID);
+  return {
+    observedAt: result.fetchedAt,
+    vehicles: filterVehicles(system.id, vehicles, DOCKED_TYPES_BY_ID, { ...query, bounds }, NO_PLANS, undefined, undefined, places)
+      .filter(vehicle => systemServesPoint(system, vehicle.lat, vehicle.lng) && isBike(vehicle)),
+    stale: result.stale,
     stations: [...places.values()],
   };
 }
