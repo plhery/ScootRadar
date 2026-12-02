@@ -1841,8 +1841,9 @@ extension ScooterModelsTests {
             north: paris.center.latitude + 0.01, east: paris.center.longitude + 0.01
         )
         XCTAssertEqual(ScooterProviderCoverage.providers(in: view), [])
-        // Lime's Paris, counted at its parking spots, is a bike area of its own since the bike stations (8ddbb72a).
-        XCTAssertEqual(ScooterProviderCoverage.providers(in: view, bikes: true), [.dott, .lime, .voi])
+        // Lime's Paris, counted at its parking spots, is a bike area of its own since the bike stations (8ddbb72a),
+        // and Vélib's docked bikes are Paris's since the held bike feeds came on the map (4080b5e5).
+        XCTAssertEqual(ScooterProviderCoverage.providers(in: view, bikes: true), [.dott, .lime, .voi, .velib])
         // The nearest cities are those "Cities with scooters" lists, as on the web.
         XCTAssertNotEqual(ScooterCityCatalog.nearest(to: paris.center, count: 1).first?.city.id, "fr:Paris")
         XCTAssertEqual(ScooterCityCatalog.city(centredAt: paris.center)?.id, "fr:Paris")
