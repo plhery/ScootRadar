@@ -204,10 +204,9 @@ Not added:
   cache, which alone collects feeds of bikes alone, deploys on data/** (server/deploy-watch-paths.txt).
 - **Generated catalogs.** `npm run generate:providers` adds them to the iPhone app's catalog: 59 towns of bikes alone
   where there were 50, and 331 bike area boxes where there were 320. Android's catalog is made at its build.
-- **Android 1.5.5.** Android 1.5.5 (19) was built at 9908170a (tag `android-1.5.5-19`), the commit before these, so
-  its catalogs don't carry them. Their coverage, the Beryl switch in their views, and search for the new towns wait for
-  the next Android build.
-- **iPhone 1.5.5.** It has no tag. If it was built before this commit, the same holds for it.
+- **1.5.5.** Both apps' 1.5.5 were built at 9908170a, the commit before these: Android 1.5.5 (19), tag
+  `android-1.5.5-19`, and iPhone 1.5.5 (2920), whose build number is that commit's count. Their catalogs don't carry
+  them: their coverage, the Beryl switch in their views and search for the new towns wait for the next build of each.
 - **Until then.** The live apps ask the API wherever the map is, so with Bikes chosen these bikes reach their maps.
 
 ### Catalog shape
@@ -239,7 +238,7 @@ The website needs none: everything above is in src/lib and ships on deploy. The 
 and call an empty view of one not covered. They ask the API wherever the map is, so its bikes reach their map with
 Bikes chosen, but its switches and the search don't. Bike towns in the apps need a release whose generated catalogs
 carry them: 1.5.5, below, for the towns on main when each app's 1.5.5 was built. A town added after that waits for
-the next build: Beryl's of 2 December came after Android 1.5.5 (19) ("Beryl's bike schemes", above).
+the next build: Beryl's of 2 December came after both apps' 1.5.5 ("Beryl's bike schemes", above).
 
 For release 1.5.5:
 
