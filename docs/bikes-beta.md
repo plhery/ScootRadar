@@ -99,6 +99,8 @@ iPhone's ScooterMapLook.dockedShareMetresPerPoint, four times the close-up's, ab
 Android's the same); the apps of before draw a docked share's bikes as dots from zoom 16 and its signs close up.
 Not yet: the other docked systems, Vélib' first, a provider the
 apps learn in 1.5.5 (docs/bikes-catalog-plan.md, "Docked bike shares").
+A share with no GBFS feed is read as one: Santander Cycles in London from TfL's BikePoint API (`tflBikePoint`,
+src/lib/tflBikePoint.ts), each Place a station, in one request a collection, its feed held as Vélib's.
 
 **Lime's bikes on demand.** A Lime group nobody views with bikes is swept for its scooters alone, as before bikes, and
 its record says so (`kinds` on the feed's snapshot). A request that asks for bikes (`vehicles=bike` or

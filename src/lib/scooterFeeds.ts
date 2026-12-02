@@ -29,6 +29,7 @@ import {
   DOCKED_BIKE_TYPES, STATION_MAX_SCOOTERS, dockedStatusTime, dockedVehicles, validateDockedStations, withStringIds,
   type DockedStationInformation, type DockedStationStatus,
 } from '@/lib/dockedBikes';
+import { bikePointStations, bikePointTime, validateBikePoints } from '@/lib/tflBikePoint';
 import { systemServesPoint } from '@/lib/townOutlines';
 import type { MapBounds, Vehicle } from '@/lib/types';
 import { legacyRentalLink, normalizeRentalUris } from '@/lib/rentalLinks';
@@ -403,14 +404,18 @@ export function independentCollectableFeeds(): CollectableScooterFeed[] {
         zoneSource: { discoveryUrl: system.discoveryUrl, baseUrl: feedBase(system) },
       } : system.gcooAppMap && system.country === 'US' ? { zoneSource: GCOO_US_ZONES } : {}),
     })),
-    // A bike feed's zones are its bikes', and not a scooter rider's to follow.
-    ...REGIONAL_BIKE_SYSTEMS.map(system => ({
-      host: new URL(system.discoveryUrl).hostname,
-      id: `${regionalSource(system)}:${system.id}`, source: regionalSource(system), provider: system.provider,
-      coverage: serviceAreas(system).map(area => area.bounds),
-      collect: () => fetchRegionalSystemVehicles(system, { bounds: system.bounds, minBattery: 0 }),
-    })),
+    ...REGIONAL_BIKE_SYSTEMS.map(system => bikeCollectableFeed(system)),
   ];
+}
+
+/** The feed of a system of bikes alone (bikesOnly). Its zones are its bikes', and not a scooter rider's to follow. */
+export function bikeCollectableFeed(system: RegionalScooterSystem): CollectableScooterFeed {
+  return {
+    host: new URL(system.discoveryUrl).hostname,
+    id: `${regionalSource(system)}:${system.id}`, source: regionalSource(system), provider: system.provider,
+    coverage: serviceAreas(system).map(area => area.bounds),
+    collect: () => fetchRegionalSystemVehicles(system, { bounds: system.bounds, minBattery: 0 }),
+  };
 }
 
 interface NationalSystem {
@@ -1453,6 +1458,7 @@ async function fetchRegionalSystemFeeds(
   query: FeedQuery,
   bounds: MapBounds
 ): Promise<SourceVehicles> {
+  if (system.tflBikePoint) return fetchBikePointVehicles(system, query, bounds);
   const baseUrl = feedBase(system);
   const discovery = await fetchJson<DiscoveryFeed>(system.discoveryUrl, {
     validate: validateDiscovery,
@@ -1614,8 +1620,23 @@ async function fetchDockedBikes(
       revalidate: STATUS_REVALIDATE_SECONDS,
     }),
   ]);
-  const stationInformation = withStringIds(information.data);
-  const stationStatus = withStringIds(status.data);
+  return {
+    ...dockedShare(system, information.data, status.data, feedTypes, types),
+    observedAt: fetchedStatusObservedAt({ data: dockedStatusTime(status.data), failure: status.failure }),
+    stale: information.stale || status.stale,
+  };
+}
+
+/** A docked share's bikes, each at its station, and its stations, from station feeds as GBFS writes them. */
+function dockedShare(
+  system: RegionalScooterSystem,
+  information: DockedStationInformation,
+  status: DockedStationStatus,
+  feedTypes: ReadonlySet<string>,
+  types: ReadonlyMap<string, VehicleType>
+): { vehicles: RawVehicle[]; places: Map<string, StationPlace> } {
+  const stationInformation = withStringIds(information);
+  const stationStatus = withStringIds(status);
   const kindOf = (typeId: string) => {
     const kind = gbfsVehicleKind(types.get(typeId), system.provider);
     return kind === 'scooter' && !system.stationScooters ? null : kind;
@@ -1624,11 +1645,35 @@ async function fetchDockedBikes(
     (lat, lng) => systemServesPoint(system, lat, lng), system.country.toLowerCase());
   // Its signs are drawn from zoom 16, where its dozens of bikes on one point would be fanned out as dots.
   for (const place of places.values()) place.docked_share = true;
+  return { vehicles: dockedVehicles(stationInformation, stationStatus, feedTypes, kindOf), places };
+}
+
+const DOCKED_TYPES_BY_ID = new Map<string, VehicleType>(DOCKED_BIKE_TYPES.map(type => [type.vehicle_type_id, type]));
+
+/**
+ * A docked share read from TfL's BikePoint API (tflBikePoint), Santander Cycles in London: one request, its
+ * discoveryUrl, lists every docking station with its bikes, e-bikes and empty docks, read as a GBFS docked share's
+ * station feeds (fetchDockedBikes). It is a station status, fresh for 30 seconds as TfL's own max-age says, so a
+ * collection asks for it once and no more often than a GBFS share asks for its station status. Its time is the latest
+ * change of any station, and it fails, as a GBFS share's out-of-date station status does, when that is too old.
+ */
+async function fetchBikePointVehicles(
+  system: RegionalScooterSystem,
+  query: FeedQuery,
+  bounds: MapBounds
+): Promise<SourceVehicles> {
+  const points = await fetchJson<unknown>(system.discoveryUrl, {
+    validate: value => { validateBikePoints(value); statusObservedAt(bikePointTime(value)); },
+    revalidate: STATUS_REVALIDATE_SECONDS,
+  });
+  const { information, status } = bikePointStations(points.data);
+  const { vehicles, places } = dockedShare(system, information, status, new Set(), DOCKED_TYPES_BY_ID);
   return {
-    vehicles: dockedVehicles(stationInformation, stationStatus, feedTypes, kindOf),
-    places,
-    observedAt: fetchedStatusObservedAt({ data: dockedStatusTime(status.data), failure: status.failure }),
-    stale: information.stale || status.stale,
+    observedAt: fetchedStatusObservedAt({ data: status, failure: points.failure }),
+    vehicles: filterVehicles(system.id, vehicles, DOCKED_TYPES_BY_ID, { ...query, bounds }, NO_PLANS, undefined, undefined, places)
+      .filter(vehicle => systemServesPoint(system, vehicle.lat, vehicle.lng) && isBike(vehicle)),
+    stale: points.stale,
+    stations: [...places.values()],
   };
 }
 

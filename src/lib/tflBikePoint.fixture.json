@@ -1,0 +1,54 @@
+[
+  {"id": "BikePoints_1", "url": "/Place/BikePoints_1", "commonName": "River Street , Clerkenwell", "placeType": "BikePoint", "lat": 51.529163, "lon": -0.10997, "additionalProperties": [
+    {"category": "Description", "key": "TerminalName", "sourceSystemKey": "BikePoints", "value": "001023", "modified": "2026-12-01T23:24:38.727Z"},
+    {"category": "Description", "key": "Installed", "sourceSystemKey": "BikePoints", "value": "true", "modified": "2026-12-01T23:24:38.727Z"},
+    {"category": "Description", "key": "Locked", "sourceSystemKey": "BikePoints", "value": "false", "modified": "2026-12-01T23:24:38.727Z"},
+    {"category": "Description", "key": "InstallDate", "sourceSystemKey": "BikePoints", "value": "1278947280000", "modified": "2026-12-01T23:24:38.727Z"},
+    {"category": "Description", "key": "RemovalDate", "sourceSystemKey": "BikePoints", "value": "", "modified": "2026-12-01T23:24:38.727Z"},
+    {"category": "Description", "key": "Temporary", "sourceSystemKey": "BikePoints", "value": "false", "modified": "2026-12-01T23:24:38.727Z"},
+    {"category": "Description", "key": "NbBikes", "sourceSystemKey": "BikePoints", "value": "7", "modified": "2026-12-01T23:24:38.727Z"},
+    {"category": "Description", "key": "NbEmptyDocks", "sourceSystemKey": "BikePoints", "value": "5", "modified": "2026-12-01T23:24:38.727Z"},
+    {"category": "Description", "key": "NbDocks", "sourceSystemKey": "BikePoints", "value": "19", "modified": "2026-12-01T23:24:38.727Z"},
+    {"category": "Description", "key": "NbStandardBikes", "sourceSystemKey": "BikePoints", "value": "6", "modified": "2026-12-01T23:24:38.727Z"},
+    {"category": "Description", "key": "NbEBikes", "sourceSystemKey": "BikePoints", "value": "1", "modified": "2026-12-01T23:24:38.727Z"}
+  ]},
+  {"id": "BikePoints_316", "url": "/Place/BikePoints_316", "commonName": "Warwick Row, Westminster", "placeType": "BikePoint", "lat": 51.497998, "lon": -0.14296, "additionalProperties": [
+    {"category": "Description", "key": "TerminalName", "sourceSystemKey": "BikePoints", "value": "000968", "modified": "2026-12-01T23:13:41.16Z"},
+    {"category": "Description", "key": "Installed", "sourceSystemKey": "BikePoints", "value": "true", "modified": "2026-12-01T23:13:41.16Z"},
+    {"category": "Description", "key": "Locked", "sourceSystemKey": "BikePoints", "value": "false", "modified": "2026-12-01T23:13:41.16Z"},
+    {"category": "Description", "key": "InstallDate", "sourceSystemKey": "BikePoints", "value": "1279884840000", "modified": "2026-12-01T23:13:41.16Z"},
+    {"category": "Description", "key": "RemovalDate", "sourceSystemKey": "BikePoints", "value": "1539845760000", "modified": "2026-12-01T23:13:41.16Z"},
+    {"category": "Description", "key": "Temporary", "sourceSystemKey": "BikePoints", "value": "false", "modified": "2026-12-01T23:13:41.16Z"},
+    {"category": "Description", "key": "NbBikes", "sourceSystemKey": "BikePoints", "value": "1", "modified": "2026-12-01T23:13:41.16Z"},
+    {"category": "Description", "key": "NbEmptyDocks", "sourceSystemKey": "BikePoints", "value": "19", "modified": "2026-12-01T23:13:41.16Z"},
+    {"category": "Description", "key": "NbDocks", "sourceSystemKey": "BikePoints", "value": "21", "modified": "2026-12-01T23:13:41.16Z"},
+    {"category": "Description", "key": "NbStandardBikes", "sourceSystemKey": "BikePoints", "value": "0", "modified": "2026-12-01T23:13:41.16Z"},
+    {"category": "Description", "key": "NbEBikes", "sourceSystemKey": "BikePoints", "value": "1", "modified": "2026-12-01T23:13:41.16Z"}
+  ]},
+  {"id": "BikePoints_391", "url": "/Place/BikePoints_391", "commonName": "Clifford Street, Mayfair", "placeType": "BikePoint", "lat": 51.510662, "lon": -0.142345, "additionalProperties": [
+    {"category": "Description", "key": "TerminalName", "sourceSystemKey": "BikePoints", "value": "002688", "modified": "2026-12-01T22:10:01.737Z"},
+    {"category": "Description", "key": "Installed", "sourceSystemKey": "BikePoints", "value": "false", "modified": "2026-12-01T22:10:01.737Z"},
+    {"category": "Description", "key": "Locked", "sourceSystemKey": "BikePoints", "value": "false", "modified": "2026-12-01T22:10:01.737Z"},
+    {"category": "Description", "key": "InstallDate", "sourceSystemKey": "BikePoints", "value": "1297956480000", "modified": "2026-12-01T22:10:01.737Z"},
+    {"category": "Description", "key": "RemovalDate", "sourceSystemKey": "BikePoints", "value": "1539846000000", "modified": "2026-12-01T22:10:01.737Z"},
+    {"category": "Description", "key": "Temporary", "sourceSystemKey": "BikePoints", "value": "false", "modified": "2026-12-01T22:10:01.737Z"},
+    {"category": "Description", "key": "NbBikes", "sourceSystemKey": "BikePoints", "value": "2", "modified": "2026-12-01T22:10:01.737Z"},
+    {"category": "Description", "key": "NbEmptyDocks", "sourceSystemKey": "BikePoints", "value": "13", "modified": "2026-12-01T22:10:01.737Z"},
+    {"category": "Description", "key": "NbDocks", "sourceSystemKey": "BikePoints", "value": "17", "modified": "2026-12-01T22:10:01.737Z"},
+    {"category": "Description", "key": "NbStandardBikes", "sourceSystemKey": "BikePoints", "value": "2", "modified": "2026-12-01T22:10:01.737Z"},
+    {"category": "Description", "key": "NbEBikes", "sourceSystemKey": "BikePoints", "value": "0", "modified": "2026-12-01T22:10:01.737Z"}
+  ]},
+  {"id": "BikePoints_633", "url": "/Place/BikePoints_633", "commonName": "Vereker Road, West Kensington", "placeType": "BikePoint", "lat": 51.489591, "lon": -0.209378, "additionalProperties": [
+    {"category": "Description", "key": "TerminalName", "sourceSystemKey": "BikePoints", "value": "200116", "modified": "2026-12-01T19:28:55.487Z"},
+    {"category": "Description", "key": "Installed", "sourceSystemKey": "BikePoints", "value": "true", "modified": "2026-12-01T19:28:55.487Z"},
+    {"category": "Description", "key": "Locked", "sourceSystemKey": "BikePoints", "value": "true", "modified": "2026-12-01T19:28:55.487Z"},
+    {"category": "Description", "key": "InstallDate", "sourceSystemKey": "BikePoints", "value": "1381402920000", "modified": "2026-12-01T19:28:55.487Z"},
+    {"category": "Description", "key": "RemovalDate", "sourceSystemKey": "BikePoints", "value": "", "modified": "2026-12-01T19:28:55.487Z"},
+    {"category": "Description", "key": "Temporary", "sourceSystemKey": "BikePoints", "value": "false", "modified": "2026-12-01T19:28:55.487Z"},
+    {"category": "Description", "key": "NbBikes", "sourceSystemKey": "BikePoints", "value": "3", "modified": "2026-12-01T19:28:55.487Z"},
+    {"category": "Description", "key": "NbEmptyDocks", "sourceSystemKey": "BikePoints", "value": "4", "modified": "2026-12-01T19:28:55.487Z"},
+    {"category": "Description", "key": "NbDocks", "sourceSystemKey": "BikePoints", "value": "7", "modified": "2026-12-01T19:28:55.487Z"},
+    {"category": "Description", "key": "NbStandardBikes", "sourceSystemKey": "BikePoints", "value": "2", "modified": "2026-12-01T19:28:55.487Z"},
+    {"category": "Description", "key": "NbEBikes", "sourceSystemKey": "BikePoints", "value": "1", "modified": "2026-12-01T19:28:55.487Z"}
+  ]}
+]

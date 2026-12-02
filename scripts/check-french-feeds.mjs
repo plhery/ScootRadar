@@ -184,9 +184,31 @@ function cachedFeed(system, result, version) {
     withBattery: null, withRange: null, withRentalLink: 0, ...age };
 }
 
+// TfL's BikePoint API, not a GBFS discovery (tflBikePoint, src/lib/tflBikePoint.ts): the bikes docked at Santander
+// Cycles' stations, installed and not locked, as of the latest change of any of them.
+async function bikePoints(system, result) {
+  const places = await json(system.discoveryUrl);
+  if (!Array.isArray(places)) throw new Error('BikePoint list is missing');
+  let availableBikes = 0;
+  let updatedAt = -Infinity;
+  for (const place of places) {
+    const properties = Array.isArray(place?.additionalProperties) ? place.additionalProperties : [];
+    for (const { modified } of properties) if (Date.parse(modified) > updatedAt) updatedAt = Date.parse(modified);
+    const counts = Object.fromEntries(properties.map(property => [property.key, property.value]));
+    const { south, north, west, east } = system.bounds;
+    if (counts.Installed === 'true' && counts.Locked === 'false' && /^\d+$/.test(counts.NbBikes) &&
+      place.lat >= south && place.lat <= north && place.lon >= west && place.lon <= east) availableBikes += Number(counts.NbBikes);
+  }
+  const ageSeconds = Math.round((Date.now() - updatedAt) / 1000);
+  if (!Number.isFinite(updatedAt) || ageSeconds > 900 || ageSeconds < -300) throw new Error('Status timestamp missing or out of date');
+  return { ...result, state: 'ok', version: 'tfl-bikepoint', availableBikes, withBattery: 0, withRange: 0, withRentalLink: 0,
+    updatedAt: new Date(updatedAt).toISOString(), ageSeconds };
+}
+
 async function inspect(system) {
   const result = { system: system.id, country: system.country, city: system.city, provider: system.provider, discoveryUrl: system.discoveryUrl };
   try {
+    if (system.tflBikePoint) return await bikePoints(system, result);
     if (isAppMap(system) && apps === 'cache') return cachedFeed(system, result, 'app-map (cache)');
     if (behindToken(system) && apps === 'cache') return cachedFeed(system, result, 'gbfs (cache)');
     if (isAppMap(system)) {

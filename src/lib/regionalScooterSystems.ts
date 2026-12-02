@@ -162,6 +162,13 @@ export interface RegionalScooterSystem extends ScooterServiceArea {
    */
   dockedBikes?: true;
   /**
+   * The docked share is read from TfL's open BikePoint API, its discoveryUrl (https://api.tfl.gov.uk/BikePoint), and not
+   * from a GBFS discovery: Santander Cycles in London, which has no GBFS feed (src/lib/tflBikePoint.ts). One request a
+   * collection lists every docking station with its bikes, e-bikes and empty docks, read as a docked share's station
+   * feeds (dockedBikes, which the entry has too).
+   */
+  tflBikePoint?: true;
+  /**
    * Where the discovery's feeds may be, when not under the discovery's own directory: Nantes
    * Métropole's Naolib feed lists them on another host of Ecovelo's, its vehicle types at the root.
    */

@@ -321,12 +321,52 @@ others'. Each is a docked share whose feed links no station or bike, unless said
   Fifteen's, 2,008 bikes (378 e-bikes) at 262 stations. Not a docked share: its `free_bike_status` lists 2,178 bikes,
   2,169 of them at a station, as nextbike's does. Its links are placeholders (`todo://app?sid=…`). Its red is its
   icon's own.
-- **Santander Cycles** (`santander_cycles`, London): in the catalog for 1.5.5 too (ctl-2352), its feed held, and its
-  collector still to write: it has no GBFS feed. TfL's open BikePoint API (`https://api.tfl.gov.uk/BikePoint`, no key)
+- **Santander Cycles** (`santander_cycles`, London): in the catalog for 1.5.5 too (ctl-2352), its feed held. It has
+  no GBFS feed. TfL's open BikePoint API (`https://api.tfl.gov.uk/BikePoint`, no key)
   counted 8,377 bikes (745 e-bikes) and 10,443 empty docks at 798 docking stations at 22:46 UTC on 1 December 2026,
   last updated a minute before, and links no station. Its only app is TfL Santander Cycles, Lyft's (App Store
   6748404131, `com.lyft.android.londonapp`, from 17 November 2026), not the Lyft app, so it is a provider of its own,
   as Bike Share Toronto is. Its red, #e22e27 on its icon (4.5 to 1), is darkened to #d92b24 (4.9).
+
+  Its collector is written (src/lib/tflBikePoint.ts): an entry with `tflBikePoint` and `dockedBikes` is read from
+  BikePoint, its `discoveryUrl`, and not from a GBFS discovery. Each Place is read as a GBFS docked share's station:
+  its id the station's, `NbStandardBikes` and `NbEBikes` its bikes by Vélib's two kinds (an e-bike its own type),
+  `NbEmptyDocks` its places to return a bike. A dock not `Installed` is left out, as GBFS's are; a `Locked` one is
+  shown closed, grey, with no place to return. The data's age is the latest `modified` of any count: a station's
+  changes only when the station does, hours ago for some at night, and the newest was a minute or two old each time
+  it was read; older than 15 minutes, the feed fails, as a GBFS status would. One request a collection, 2.2 MB of
+  JSON (88 kB gzipped), kept 30 seconds as TfL's `max-age` says: the scheduler's default, once a minute while someone
+  watches London and once every 20 minutes when nobody does, the cadence of a GBFS docked share, whose feeds take
+  several requests. Read through it at 00:10 UTC on 2 December 2026: 8,438 bikes (741 e-bikes) and 10,374 places to return
+  at 798 stations, one of them locked. Its bounds are the stations' own box, 0.003° wider. The daily catalog check
+  reads it too (scripts/check-french-feeds.mjs, its bikes at stations installed and not locked).
+
+  To switch it on, this entry goes in data/british-scooter-feeds.json after `dott_gb_brunel_university`, then
+  `npm run generate:providers` adds its bike area to the iPhone app's catalog (Android's is made at its build):
+
+  ```json
+  {
+    "id": "santander_cycles_gb_london",
+    "country": "GB",
+    "provider": "santander_cycles",
+    "city": "London",
+    "timeZone": "Europe/London",
+    "center": [
+      51.5072,
+      -0.1276
+    ],
+    "bounds": {
+      "south": 51.4499,
+      "north": 51.5524,
+      "west": -0.2398,
+      "east": 0.008
+    },
+    "discoveryUrl": "https://api.tfl.gov.uk/BikePoint",
+    "tflBikePoint": true,
+    "dockedBikes": true,
+    "bikesOnly": true
+  }
+  ```
 
 White initials read at 4.6 to 1 or more on each (VélôToulouse's 4.58, Velo Antwerpen's 5.3, Sevici's 7.1, BA
 Ecobici's 7.4, Valenbisi's 10.6).
