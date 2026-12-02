@@ -259,6 +259,26 @@
       ]
     },
     {
+      "id": "bike_itau_cl_santiago",
+      "country": "CL",
+      "provider": "bike_itau",
+      "city": "Santiago",
+      "timeZone": "America/Santiago",
+      "center": [
+        -33.4222,
+        -70.5883
+      ],
+      "bounds": {
+        "south": -33.4714,
+        "north": -33.3663,
+        "west": -70.669,
+        "east": -70.4998
+      },
+      "discoveryUrl": "https://santiago.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json",
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
       "id": "lime_cl_app_santiago",
       "provider": "lime",
       "city": "Santiago",

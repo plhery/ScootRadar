@@ -72,6 +72,49 @@
       ]
     },
     {
+      "id": "ecobici_mx_ciudad_de_mexico",
+      "country": "MX",
+      "provider": "ecobici",
+      "city": "Ciudad de México",
+      "timeZone": "America/Mexico_City",
+      "center": [
+        19.4083,
+        -99.1676
+      ],
+      "bounds": {
+        "south": 19.3396,
+        "north": 19.4756,
+        "west": -99.2176,
+        "east": -99.1262
+      },
+      "discoveryUrl": "https://gbfs.mex.lyftbikes.com/gbfs/gbfs.json",
+      "aliases": [
+        "Mexico City"
+      ],
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
+      "id": "mibici_mx_guadalajara",
+      "country": "MX",
+      "provider": "mibici",
+      "city": "Guadalajara",
+      "timeZone": "America/Mexico_City",
+      "center": [
+        20.6782,
+        -103.362
+      ],
+      "bounds": {
+        "south": 20.6316,
+        "north": 20.744,
+        "west": -103.438,
+        "east": -103.2923
+      },
+      "discoveryUrl": "https://guadalajara.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json",
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
       "id": "lime_mx_app_queretaro",
       "provider": "lime",
       "city": "Querétaro",

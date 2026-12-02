@@ -4456,6 +4456,201 @@
       "ridemoviAppArea": "1451"
     },
     {
+      "id": "swabi_de_augsburg",
+      "country": "DE",
+      "provider": "swabi",
+      "city": "Augsburg",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        48.3589,
+        10.8961
+      ],
+      "bounds": {
+        "south": 48.2887,
+        "north": 48.4157,
+        "west": 10.8103,
+        "east": 10.9601
+      },
+      "discoveryUrl": "https://gbfs.partners.fifteen.eu/gbfs/2.2/swabi/en/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "donkey_de_regensburg",
+      "country": "DE",
+      "provider": "donkey",
+      "city": "Regensburg",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        49.0039,
+        12.0881
+      ],
+      "bounds": {
+        "south": 48.5196,
+        "north": 49.0977,
+        "west": 11.8501,
+        "east": 12.6645
+      },
+      "discoveryUrl": "https://stables.donkey.bike/api/public/gbfs/3.0/bayern_komplett/gbfs.json",
+      "areas": [
+        {
+          "city": "Regensburg",
+          "center": [
+            49.0039,
+            12.0881
+          ],
+          "bounds": {
+            "south": 48.8977,
+            "north": 49.0977,
+            "west": 11.8501,
+            "east": 12.2608
+          }
+        },
+        {
+          "city": "Straubing",
+          "center": [
+            48.88,
+            12.5775
+          ],
+          "bounds": {
+            "south": 48.8589,
+            "north": 48.907,
+            "west": 12.5061,
+            "east": 12.6645
+          }
+        },
+        {
+          "city": "Landshut",
+          "center": [
+            48.5444,
+            12.159
+          ],
+          "bounds": {
+            "south": 48.5196,
+            "north": 48.5817,
+            "west": 12.1296,
+            "east": 12.2058
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "donkey_de_hannover",
+      "country": "DE",
+      "provider": "donkey",
+      "city": "Hannover",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        52.3744,
+        9.736
+      ],
+      "bounds": {
+        "south": 52.3241,
+        "north": 52.4166,
+        "west": 9.6598,
+        "east": 9.8359
+      },
+      "discoveryUrl": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_hannover/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "donkey_de_kiel",
+      "country": "DE",
+      "provider": "donkey",
+      "city": "Kiel",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        54.3283,
+        10.1776
+      ],
+      "bounds": {
+        "south": 54.1483,
+        "north": 54.4859,
+        "west": 9.5979,
+        "east": 10.4568
+      },
+      "discoveryUrl": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_kiel/gbfs.json",
+      "areas": [
+        {
+          "city": "Kiel",
+          "center": [
+            54.3283,
+            10.1776
+          ],
+          "bounds": {
+            "south": 54.2124,
+            "north": 54.4384,
+            "west": 9.9261,
+            "east": 10.4224
+          }
+        },
+        {
+          "city": "Rendsburg",
+          "center": [
+            54.3049,
+            9.6691
+          ],
+          "bounds": {
+            "south": 54.2847,
+            "north": 54.3362,
+            "west": 9.5979,
+            "east": 9.7177
+          }
+        },
+        {
+          "city": "Eckernförde",
+          "center": [
+            54.4639,
+            9.8376
+          ],
+          "bounds": {
+            "south": 54.4411,
+            "north": 54.4859,
+            "west": 9.8186,
+            "east": 9.8631
+          }
+        },
+        {
+          "city": "Plön",
+          "center": [
+            54.1565,
+            10.4219
+          ],
+          "bounds": {
+            "south": 54.1483,
+            "north": 54.1641,
+            "west": 10.3968,
+            "east": 10.4568
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "donkey_de_schleswig",
+      "country": "DE",
+      "provider": "donkey",
+      "city": "Schleswig",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        54.5157,
+        9.5538
+      ],
+      "bounds": {
+        "south": 54.492,
+        "north": 54.5384,
+        "west": 9.5179,
+        "east": 9.5939
+      },
+      "discoveryUrl": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_schleswig/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
       "id": "ryde_app_de_aachen",
       "provider": "ryde",
       "city": "Aachen",

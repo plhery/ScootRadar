@@ -45,6 +45,26 @@
       ]
     },
     {
+      "id": "molbubi_hu_budapest",
+      "country": "HU",
+      "provider": "molbubi",
+      "city": "Budapest",
+      "timeZone": "Europe/Budapest",
+      "center": [
+        47.4947,
+        19.0624
+      ],
+      "bounds": {
+        "south": 47.4368,
+        "north": 47.5529,
+        "west": 18.9865,
+        "east": 19.2652
+      },
+      "discoveryUrl": "https://gbfs.urbansharing.com/molbubi.hu/gbfs.json",
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
       "id": "lime_hu_app_ajka",
       "provider": "lime",
       "city": "Ajka",

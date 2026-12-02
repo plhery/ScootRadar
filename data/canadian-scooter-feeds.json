@@ -779,6 +779,69 @@
       ]
     },
     {
+      "id": "bike_share_toronto_ca_toronto",
+      "country": "CA",
+      "provider": "bike_share_toronto",
+      "city": "Toronto",
+      "region": "ON",
+      "timeZone": "America/Toronto",
+      "center": [
+        43.6826,
+        -79.387
+      ],
+      "bounds": {
+        "south": 43.5836,
+        "north": 43.8171,
+        "west": -79.6097,
+        "east": -79.117
+      },
+      "discoveryUrl": "https://toronto.publicbikesystem.net/customer/gbfs/v2/gbfs.json",
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
+      "id": "bixi_ca_montreal",
+      "country": "CA",
+      "provider": "bixi",
+      "city": "Montréal",
+      "region": "QC",
+      "timeZone": "America/Toronto",
+      "center": [
+        45.5168,
+        -73.5795
+      ],
+      "bounds": {
+        "south": 45.4316,
+        "north": 45.633,
+        "west": -73.6736,
+        "east": -73.4931
+      },
+      "discoveryUrl": "https://gbfs.velobixi.com/gbfs/2-2/gbfs.json",
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
+      "id": "mobi_ca_vancouver",
+      "country": "CA",
+      "provider": "mobi",
+      "city": "Vancouver",
+      "region": "BC",
+      "timeZone": "America/Vancouver",
+      "center": [
+        49.2715,
+        -123.1255
+      ],
+      "bounds": {
+        "south": 49.2337,
+        "north": 49.3071,
+        "west": -123.2656,
+        "east": -123.05
+      },
+      "discoveryUrl": "https://gbfs.kappa.fifteen.eu/gbfs/2.2/mobi/en/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
       "id": "lime_ca_app_burnaby",
       "provider": "lime",
       "city": "Burnaby",

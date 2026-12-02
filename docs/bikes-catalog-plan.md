@@ -5,9 +5,10 @@ towns that already have scooters, marked `bikesOnly` in the catalogs (src/lib/re
 the evening of that day, towns with bikes and no scooters on the website: Paris first (Dott's and Voi's e-bikes),
 then the other towns of the table below from providers the apps know, and 13 of Lime's regions of e-bikes alone
 ("Built: towns of bikes alone" below), and on 2 December ten more of Beryl's schemes, Greater Manchester's among them
-("Beryl's bike schemes" below). Not built: Lime's e-bikes past its scooter towns' boxes,
-bike towns in the apps, and bike providers the apps don't know. This page is the design for them, with the counts a survey of public feeds gave that
-day (GBFS only, at most one request a second per host, no rider app).
+("Beryl's bike schemes" below), then, with both apps' 1.5.5 live, the bike providers held for that release, in three
+pushes ("Switched on: the held bike feeds" below). Not built: Lime's e-bikes past its scooter towns' boxes, and the
+bike providers no release knows yet (Cooltra, Check and the others below). This page is the design for them, with the
+counts a survey of public feeds gave that day (GBFS only, at most one request a second per host, no rider app).
 
 ## What a bikes-only feed does today
 
@@ -268,7 +269,10 @@ For release 1.5.5:
 
 ## Providers the apps don't know
 
-Free-floating bikes in public feeds, by provider. A town in bold is already a scooter town of ours.
+Free-floating bikes in public feeds, by provider, read on 30 November 2026. A town in bold is already a scooter town
+of ours. Inurba's (MEVO, and MOL Bubi as a provider of its own), Donkey Republic, Call a Bike and Swabi are known
+since 1.5.5 and on the map since 2 December 2026, Call a Bike in a second push ("Switched on: the held bike feeds",
+below); the others wait for a release.
 
 | Provider | Bikes | Towns |
 | --- | ---: | --- |
@@ -289,12 +293,15 @@ providers their build doesn't know from totals, counts and filters. The website 
 
 MEVO (Inurba's bike share in Gdańsk, Gdynia and Sopot), Donkey Republic and Swabi are in data/providers.json since
 30 November 2026, as providers of bikes alone (`bikesOnly`, which keeps them out of the e-scooter copy), so that release
-1.5.5 knows them. Their feeds come after that release is live on both apps, as Deer's scooters came after the build that
-knew Deer (62416ef3). Feeds and links, read on 30 November 2026:
+1.5.5 knows them. Their feeds waited until that release was live on both apps, as Deer's scooters came after the build
+that knew Deer (62416ef3), and are on the map since 2 December 2026, with the docked shares' ("Switched on: the held
+bike feeds", below): MEVO as a docked share, its few free bikes beside its stations' (`dockedBikes`), Donkey's twelve
+systems and Swabi with their bikes at their stations (`bikeStations`). Feeds and links, read on 30 November 2026:
 
 - **MEVO:** `https://gbfs.urbansharing.com/rowermevo.pl/gbfs.json`, 648 bikes, all free; each links to
   `rowermevo://vehicles/<id>`, and without the app the button opens its store page. Inurba's MOL Bubi in Budapest
-  (`gbfs.urbansharing.com/molbubi.hu`, 29 free bikes) waits: it is another brand, and would be a provider of its own.
+  (`gbfs.urbansharing.com/molbubi.hu`, 29 free bikes) is another brand, a provider of its own (`molbubi`) from 1.5.5,
+  and on the map with its docked bikes since 2 December 2026.
 - **Donkey Republic:** `https://stables.donkey.bike/api/public/gbfs/3.0/<system>/gbfs.json` (GBFS 3.0,
   `vehicle_status`); Copenhagen listed 4,303 bikes, 65 of them free. Links on `dnky.bike`, which its Android app claims
   and which sends a phone without it to the app's Branch link.
@@ -312,15 +319,20 @@ its bikes and whose vehicle status lists none is `dockedBikes`, and each bike co
 counted on its sign. Lyft's first, a provider the apps know: Citi Bike (`lyft_us_new_york`, new, bikes alone, in
 Manhattan, Brooklyn, Queens, the Bronx, Jersey City and Hoboken), Divvy, Capital Bikeshare, Bay Wheels and Biketown,
 about 48,000 bikes. Vélib' (17,700 bikes in 1,500 stations, GBFS with numbered stations, `lastUpdatedOther` and its
-bikes by kind, all read) is in data/providers.json for 1.5.5, as MEVO; its feed waits, as theirs: the live apps
-(1.5.4, iPhone and Android) draw a vehicle of a provider they don't know when every provider is on, so with Bikes in
-Paris a Vélib' bike would be a marker in no app's colour named "Velib", in no chip or group, with no app to open. Next, biggest first,
+bikes by kind, all read) is in data/providers.json for 1.5.5, as MEVO; its feed waited, as theirs, until both apps'
+1.5.5 were live: the apps of before (1.5.4, iPhone and Android) draw a vehicle of a provider they don't know when every
+provider is on, so with Bikes in Paris a Vélib' bike would have been a marker in no app's colour named "Velib", in no
+chip or group, with no app to open. iPhone 1.5.5 was in the App Store from 16:55 UTC on 2 December 2026 and Android
+1.5.5 on Google Play from about 00:10 UTC that day, and the held feeds were switched on that evening ("Switched on: the
+held bike feeds", below). Next, biggest first,
 where a catalog has the towns: Bluebikes in Boston (Lyft's, `bos`, 4,956 in thirteen towns, the same evening), then
 HELLO CYCLING and docomo in Japan (new providers), Bike Share Toronto (PBSC, GBFS 3.0), nextbike's systems, Call a Bike,
 Bicing, BiciMAD, Villo, Vélo'v.
 
 Checked on the evening of 1 December 2026 (about 19:20 UTC), and in data/providers.json for 1.5.5, as Vélib': each is a
-provider the live apps don't know, so its feed waits for that release.
+provider the apps of before 1.5.5 don't know, so its feed waited for that release. Bike Share Toronto, Bicing, BiciMAD,
+Villo and Vélo'v are on the map since 2 December 2026, nextbike and Call a Bike in a second push ("Switched on: the
+held bike feeds", below).
 
 - **Bike Share Toronto** (`bike_share_toronto`): `https://toronto.publicbikesystem.net/customer/gbfs/v2/gbfs.json`
   (GBFS 2.3; 3.0 at `…/v3.0/`), PBSC's system, its contact Lyft's. 7,146 bikes (1,184 e-bikes: EFIT, ASTRO, BOOST) at
@@ -360,7 +372,8 @@ the others':
   1,939 of the same stations (every id is in the national feed), so the national feed alone is read.
 
 The next fifteen, read at 21:55 UTC the same evening and in data/providers.json for 1.5.5 too, their feeds held as the
-others'. Each is a docked share whose feed links no station or bike, unless said:
+others' and switched on with them on 2 December 2026, but BA Ecobici's ("Switched on: the held bike feeds", below). Each
+is a docked share whose feed links no station or bike, unless said:
 
 - **Ecobici** (`ecobici`, Mexico City): `https://gbfs.mex.lyftbikes.com/gbfs/gbfs.json` (GBFS 1.0, no version given),
   3,664 bikes at 677 stations, no types. Lyft's host and Lyft's app (ECOBICI, App Store 1608397837,
@@ -408,8 +421,9 @@ others'. Each is a docked share whose feed links no station or bike, unless said
   Fifteen's, 2,008 bikes (378 e-bikes) at 262 stations. Not a docked share: its `free_bike_status` lists 2,178 bikes,
   2,169 of them at a station, as nextbike's does. Its links are placeholders (`todo://app?sid=…`). Its red is its
   icon's own.
-- **Santander Cycles** (`santander_cycles`, London): in the catalog for 1.5.5 too (ctl-2352), its feed held. It has
-  no GBFS feed. TfL's open BikePoint API (`https://api.tfl.gov.uk/BikePoint`, no key)
+- **Santander Cycles** (`santander_cycles`, London): in the catalog for 1.5.5 too (ctl-2352), its feed held until both
+  apps' 1.5.5 were live, and on the map since 2 December 2026, a bike area of London ("Switched on: the held bike
+  feeds", below). It has no GBFS feed. TfL's open BikePoint API (`https://api.tfl.gov.uk/BikePoint`, no key)
   counted 8,377 bikes (745 e-bikes) and 10,443 empty docks at 798 docking stations at 22:46 UTC on 1 December 2026,
   last updated a minute before, and links no station. Its only app is TfL Santander Cycles, Lyft's (App Store
   6748404131, `com.lyft.android.londonapp`, from 17 November 2026), not the Lyft app, so it is a provider of its own,
@@ -428,8 +442,10 @@ others'. Each is a docked share whose feed links no station or bike, unless said
   at 798 stations, one of them locked. Its bounds are the stations' own box, 0.003° wider. The daily catalog check
   reads it too (scripts/check-french-feeds.mjs, its bikes at stations installed and not locked).
 
-  To switch it on, this entry goes in data/british-scooter-feeds.json after `dott_gb_brunel_university`, then
-  `npm run generate:providers` adds its bike area to the iPhone app's catalog (Android's is made at its build):
+  It was switched on with this entry, in data/british-scooter-feeds.json after `dott_gb_brunel_university`, its bounds
+  the stations' own box (read again at 18:47 UTC on 2 December 2026, 795 installed stations, the box still held them,
+  0.2 to 0.35 km inside its edges); `npm run generate:providers` added its bike area to the iPhone app's catalog
+  (Android's is made at its build):
 
   ```json
   {
@@ -557,6 +573,77 @@ or lists a bike:
   catalog, Lyft's) would match, as `mobi_` keeps Mobility out. Its blue, #00b4f5 on its icon, is darkened to #007dab
   (4.6 to 1).
 
+## Switched on: the held bike feeds
+
+The providers release 1.5.5 knows, whose feeds waited for it (above), were switched on in three pushes on the evening of
+2 December 2026, once both apps' 1.5.5 were live: iPhone 1.5.5 in the App Store from 16:55 UTC, Android 1.5.5 on Google
+Play from about 00:10 UTC. Each entry is a feed of bikes alone (`bikesOnly`): `dockedBikes` where its station status
+counts bikes its vehicle feed doesn't list, `bikeStations` where its vehicle feed lists its bikes with their stations
+(Donkey Republic's, Swabi's, Mobi's, nextbike's and Call a Bike's). Each area is a bike area of the scooter town of its
+name, in or past that town's box, or a town of bikes alone, new or shared with one already there: Paris with Dott's and
+Voi's, Barcelona with Lime's, Gent and Region Hovedstaden with Dott's. Each box is the stations' spread plus about
+500 m, strays left out. The website shows them once the deploy is done. The live apps know the providers, and ask the
+API wherever the map is, so with Bikes chosen these bikes reach their maps; the new towns of bikes alone, and the bike
+areas past a scooter town's box, are in neither app's coverage or search until the next build of each.
+
+### First push: the docked shares and the others
+
+37 systems of 24 providers, read live at 18:47 UTC: 105,744 bikes (28,578 e-bikes) at 18,559 stations, counted as the
+cache counts them, a docked share's at its installed and renting stations and a vehicle feed's neither disabled nor
+reserved, within the areas.
+
+| Provider | Systems | Towns | Bikes | Stations |
+| --- | ---: | --- | ---: | ---: |
+| Vélib' | 1 | Paris (shared) | 18,532 | 1,521 |
+| Donkey Republic | 12 | København, Aarhus, Hannover, Kiel, Regensburg, Antwerpen, Mechelen, Sint-Niklaas, Helsinki, Turku; Gent and Region Hovedstaden (shared); Straubing, Landshut, Rendsburg, Eckernförde, Plön, Schleswig, Zele, Westhoek, Store Heddinge (new) | 9,888 | 5,963 |
+| Santander Cycles | 1 | London | 8,472 | 795 |
+| Bike Share Toronto | 1 | Toronto (new) | 6,975 | 1,076 |
+| Bike Itaú | 3 | Rio de Janeiro, São Paulo, Santiago | 6,360 | 842 |
+| BiciMAD | 1 | Madrid (new) | 5,456 | 679 |
+| BikeMi | 1 | Milano | 4,356 | 319 |
+| Bicing | 1 | Barcelona (shared) | 4,096 | 543 |
+| MEVO | 1 | Gdańsk / Gdynia / Sopot, Pruszcz Gdański, Tczew; Kartuzy, Władysławowo (new) | 4,092 | 837 |
+| Velo Antwerpen | 1 | Antwerpen | 3,910 | 322 |
+| Villo! | 1 | Bruxelles | 3,754 | 344 |
+| Ecobici | 1 | Ciudad de México (new) | 3,692 | 677 |
+| MiBici | 1 | Guadalajara (new) | 2,977 | 470 |
+| VélôToulouse | 1 | Toulouse (new) | 2,790 | 454 |
+| Vélo'v | 1 | Lyon | 2,596 | 457 |
+| MOL Bubi | 1 | Budapest | 2,583 | 852 |
+| BIXI | 1 | Montréal | 2,387 | 261 |
+| Sevici | 1 | Sevilla (new) | 2,351 | 236 |
+| Indego | 1 | Philadelphia (new) | 2,055 | 325 |
+| Mobi by Rogers | 1 | Vancouver | 1,994 | 262 |
+| Valenbisi | 1 | València (new) | 1,990 | 275 |
+| V'lille | 1 | Lille Métropole, Roubaix | 1,963 | 267 |
+| Tembici | 1 | Bogotá (new) | 1,585 | 256 |
+| Swabi | 1 | Augsburg | 890 | 526 |
+| **All** | **37** | **51 areas, 20 new towns of bikes alone** | **105,744** | **18,559** |
+
+- **Past a scooter town's box:** Lyon, Roubaix, Regensburg, Kiel, Antwerpen, Mechelen, Sint-Niklaas, København,
+  Gdańsk / Gdynia / Sopot, Pruszcz Gdański, Tczew, Budapest, Montréal (whose scooter box doesn't hold BIXI's middle),
+  Vancouver and Rio de Janeiro, each with the town no wider than 150 km (`SCOOTER_TOWN_BIKE_BOUNDS`). Their bikes count
+  in that town's totals.
+- **Generated catalogs.** `npm run generate:providers` adds them to the iPhone app's catalog: 98 towns of bikes alone
+  where there were 78, and 410 bike area boxes where there were 359 (Android's is made at its build).
+- **Strays left out**, by the boxes: Vélo'v's "PLATINE PLAISIR BEE" in Plaisir (Yvelines), 387 km off; VélôToulouse's
+  workshop terminal, 25 km off; Sevici's workshop and two of BIXI's stations at 0° 0°; Indego's "Philadelphia
+  Marathon", 6 km off and empty; Bike Itaú Santiago's two "Galpon" stations at Madrid's and São Paulo's coordinates and
+  Tembici Bogotá's "Calle 13 - 316" at São Paulo's, 198 bikes each, and its "Calle 13 - 320", 198 more 3.7 km west of
+  Bogotá's box, a depot by its count; and 167 of Donkey's Helsinki bikes at a station its list doesn't give, east of the
+  box.
+- **Outlying stations left out:** Donkey Antwerp's 102 in the province's villages (Essen, Malle, Booischot,
+  Heist-op-den-Berg and others; 280 bikes) beyond its four towns' boxes, MEVO's 43 in small towns around the Tricity
+  (109 bikes), Donkey Kiel's 8 in Owschlag, Brekendorf and Osterby (29), Donkey Schleswig's 5 in Süderbrarup and
+  Maasholm (22) and Donkey Regensburg's one in Miltach (4). Each would be a town of bikes alone of a few stations.
+- **Not added:** BA Ecobici, since Argentina has no catalog (no data/*-scooter-feeds.json). Of Donkey's other systems,
+  33 were empty that evening (Aalborg, Odense, Malmö, Budapest, Reykjavik, Plymouth and others) and the rest had a few
+  bikes each (Worthing 29, Milton Park 22, Ochtrup 15, Augsburg 12, Valenciennes 7, the same 4 in Oxford's and eleven
+  Cotswold systems); its Dutch and Liechtenstein systems have no catalog, and its six Swiss ones (Geneva, Thun and
+  others) are left for now. Its systems of Bamberg, Regensburg, Regensburg-Straubing, Kelheim, Ergolding, Neutraubling
+  and Obertraubling are views of Bayern Komplett's 273 bikes, read once through `bayern_komplett`, and `kielsmile` one of
+  Kiel's.
+
 ## Decisions for the user
 
 1. **Bike towns with Scooters chosen:** found by search, with a dock that offers bikes. Answered: the user approved
@@ -566,7 +653,9 @@ or lists a bike:
    hollow, the bike apps' own first and the docked systems after, Lime's Paris and Nice counted at their parking
    spots (docs/bikes-beta.md, "Stations").
 3. **First unknown providers**, which go with an app release: recommended Inurba (Gdańsk), Donkey and Swabi in towns
-   we cover, then Cooltra and Check with a Dutch catalog.
+   we cover, then Cooltra and Check with a Dutch catalog. Done: MEVO, Donkey and Swabi came with 1.5.5 and the docked
+   shares beside them, all on the map since 2 December 2026 ("Switched on: the held bike feeds"); Cooltra and Check
+   wait for a Dutch catalog.
 4. **When to release:** bike towns and new providers both need the apps' generated catalogs, so one release can
    carry both.
 5. **NS OV-fiets and Blue-bike:** day rentals at stations, not shares in the same sense. OV-fiets

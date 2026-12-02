@@ -111,6 +111,94 @@
       "bikesOnly": true
     },
     {
+      "id": "donkey_dk_aarhus",
+      "country": "DK",
+      "provider": "donkey",
+      "city": "Aarhus",
+      "timeZone": "Europe/Copenhagen",
+      "center": [
+        56.1582,
+        10.2006
+      ],
+      "bounds": {
+        "south": 56.0928,
+        "north": 56.2089,
+        "west": 10.0897,
+        "east": 10.2895
+      },
+      "discoveryUrl": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_aarhus/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "donkey_dk_copenhagen",
+      "country": "DK",
+      "provider": "donkey",
+      "city": "København",
+      "timeZone": "Europe/Copenhagen",
+      "center": [
+        55.6792,
+        12.564
+      ],
+      "bounds": {
+        "south": 55.6119,
+        "north": 55.9391,
+        "west": 12.3026,
+        "east": 12.663
+      },
+      "discoveryUrl": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_copenhagen/gbfs.json",
+      "areas": [
+        {
+          "city": "København",
+          "center": [
+            55.6792,
+            12.564
+          ],
+          "bounds": {
+            "south": 55.6119,
+            "north": 55.7374,
+            "west": 12.4736,
+            "east": 12.663
+          }
+        },
+        {
+          "city": "Region Hovedstaden",
+          "center": [
+            55.819,
+            12.4592
+          ],
+          "bounds": {
+            "south": 55.7637,
+            "north": 55.9391,
+            "west": 12.3026,
+            "east": 12.5333
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "donkey_dk_store_heddinge",
+      "country": "DK",
+      "provider": "donkey",
+      "city": "Store Heddinge",
+      "timeZone": "Europe/Copenhagen",
+      "center": [
+        55.3325,
+        12.3965
+      ],
+      "bounds": {
+        "south": 55.2749,
+        "north": 55.4017,
+        "west": 12.2821,
+        "east": 12.4576
+      },
+      "discoveryUrl": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_store_heddinge/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
       "id": "lime_dk_app_aalborg",
       "provider": "lime",
       "city": "Aalborg",

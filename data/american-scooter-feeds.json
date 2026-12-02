@@ -3882,6 +3882,28 @@
       "gcooAppMap": true
     },
     {
+      "id": "indego_us_philadelphia",
+      "country": "US",
+      "provider": "indego",
+      "city": "Philadelphia",
+      "region": "PA",
+      "timeZone": "America/New_York",
+      "center": [
+        39.9599,
+        -75.1747
+      ],
+      "bounds": {
+        "south": 39.8854,
+        "north": 40.0426,
+        "west": -75.2553,
+        "east": -75.0953
+      },
+      "discoveryUrl": "https://gbfs.bcycle.com/bcycle_indego/gbfs.json",
+      "feedBaseUrl": "https://gbfs.bcycle.com/1/bcycle_indego/",
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
       "id": "lime_us_app_cincinnati",
       "provider": "lime",
       "city": "Cincinnati",

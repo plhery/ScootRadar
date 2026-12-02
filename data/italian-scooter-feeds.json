@@ -651,6 +651,26 @@
       "ridemoviAppArea": "1414"
     },
     {
+      "id": "bikemi_it_milano",
+      "country": "IT",
+      "provider": "bikemi",
+      "city": "Milano",
+      "timeZone": "Europe/Rome",
+      "center": [
+        45.472,
+        9.1864
+      ],
+      "bounds": {
+        "south": 45.4325,
+        "north": 45.5313,
+        "west": 9.0879,
+        "east": 9.2432
+      },
+      "discoveryUrl": "https://gbfs.urbansharing.com/bikemi.com/gbfs.json",
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
       "id": "lime_it_app_genova",
       "provider": "lime",
       "city": "Genova",

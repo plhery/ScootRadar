@@ -163,7 +163,10 @@ describe('the count of covered cities and countries', () => {
       .map(({ key, name }) => [key, name]));
     const names = new Set(SWISS_PROVIDER_KEYS.map(key => providers.get(key)));
     for (const file of readdirSync('data').filter(name => name.endsWith('-scooter-feeds.json'))) {
-      for (const { provider } of JSON.parse(readFileSync(`data/${file}`, 'utf8')).systems) names.add(providers.get(provider));
+      // A provider of bikes alone, as Vélib', runs no scooter: the count is of those that do.
+      for (const { provider, bikesOnly } of JSON.parse(readFileSync(`data/${file}`, 'utf8')).systems) {
+        if (!bikesOnly) names.add(providers.get(provider));
+      }
     }
     expect(names).not.toContain(undefined);
     expect(COVERED_PROVIDER_TOTAL).toBe(names.size);

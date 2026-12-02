@@ -1299,6 +1299,93 @@
       ]
     },
     {
+      "id": "mevo_pl_gdansk",
+      "country": "PL",
+      "provider": "mevo",
+      "city": "Gdańsk / Gdynia / Sopot",
+      "timeZone": "Europe/Warsaw",
+      "center": [
+        54.4276,
+        18.5554
+      ],
+      "bounds": {
+        "south": 54.0559,
+        "north": 54.838,
+        "west": 18.1229,
+        "east": 18.8517
+      },
+      "discoveryUrl": "https://gbfs.urbansharing.com/rowermevo.pl/gbfs.json",
+      "areas": [
+        {
+          "city": "Gdańsk / Gdynia / Sopot",
+          "center": [
+            54.4276,
+            18.5554
+          ],
+          "bounds": {
+            "south": 54.2798,
+            "north": 54.6365,
+            "west": 18.2181,
+            "east": 18.8517
+          }
+        },
+        {
+          "city": "Pruszcz Gdański",
+          "center": [
+            54.2635,
+            18.6317
+          ],
+          "bounds": {
+            "south": 54.2358,
+            "north": 54.3071,
+            "west": 18.5464,
+            "east": 18.6914
+          }
+        },
+        {
+          "city": "Tczew",
+          "center": [
+            54.089,
+            18.7827
+          ],
+          "bounds": {
+            "south": 54.0559,
+            "north": 54.1077,
+            "west": 18.749,
+            "east": 18.814
+          }
+        },
+        {
+          "city": "Kartuzy",
+          "center": [
+            54.3369,
+            18.1913
+          ],
+          "bounds": {
+            "south": 54.3188,
+            "north": 54.3612,
+            "west": 18.1229,
+            "east": 18.2362
+          }
+        },
+        {
+          "city": "Władysławowo",
+          "center": [
+            54.7999,
+            18.3844
+          ],
+          "bounds": {
+            "south": 54.7794,
+            "north": 54.838,
+            "west": 18.2949,
+            "east": 18.4241
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
       "id": "lime_pl_app_gdansk_gdynia_sopot",
       "provider": "lime",
       "city": "Gdańsk / Gdynia / Sopot",

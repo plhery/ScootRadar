@@ -24,6 +24,26 @@
         "Medellin",
         "MDE"
       ]
+    },
+    {
+      "id": "tembici_co_bogota",
+      "country": "CO",
+      "provider": "tembici",
+      "city": "Bogotá",
+      "timeZone": "America/Bogota",
+      "center": [
+        4.6711,
+        -74.055
+      ],
+      "bounds": {
+        "south": 4.5896,
+        "north": 4.741,
+        "west": -74.0866,
+        "east": -74.0218
+      },
+      "discoveryUrl": "https://bogota.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json",
+      "bikesOnly": true,
+      "dockedBikes": true
     }
   ]
 }

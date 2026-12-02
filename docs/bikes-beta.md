@@ -57,7 +57,8 @@ its scooters (docs/dott-app-map.md, "E-bikes"), and RideMovi's, whose request na
 beside its scooters since then too (docs/ridemovi-app-map.md, "Bikes"). Not yet: BinBin's and Skyss's, which name
 scooters too and have no bikes to add: on 30 November 2026 BinBin's map, asked for its other types, listed none within
 15 km of İstanbul's centre, and Skyss's service list named no Ryde bike in Bergen (docs/binbin-app-map.md,
-docs/ryde-app-map.md); Ryde's bridge; the docked bike shares but Lyft's ("Stations", below); Lime's Dutch, Swiss and docked regions; and the towns of bikes alone in the live apps (1.5.4), whose coverage catalogs (compiled into them) leave them out until 1.5.5 (docs/bikes-catalog-plan.md). Dott's bikes come from its public feeds
+docs/ryde-app-map.md); Ryde's bridge; the docked shares of OV-fiets and Blue-bike, held for the user's answer, and BA
+Ecobici's, in Argentina, which has no catalog ("Stations", below); Lime's Dutch, Swiss and docked regions; and the towns of bikes alone in the live apps (1.5.4), whose coverage catalogs (compiled into them) leave them out until 1.5.5 (docs/bikes-catalog-plan.md). Dott's bikes come from its public feeds
 (Brussels, Bristol, Bordeaux, Munich, København) and from its app map in the towns that read it.
 
 **Stations.** Since 1 December 2026 (Desk [535], answer A), the bike apps' own stations: Pony's virtual bays in
@@ -98,10 +99,10 @@ signs are drawn from zoom 16, two levels before the close-up, with their bikes c
 48 St). A parking spot, as Lime's, keeps zoom 18. The website from 1 December 2026, the apps from 1.5.5 (the
 iPhone's ScooterMapLook.dockedShareMetresPerPoint, four times the close-up's, about zoom 15.7 in Zürich, and
 Android's the same); the apps of before draw a docked share's bikes as dots from zoom 16 and its signs close up.
-Not yet: the other docked systems, Vélib' first, a provider the
-apps learn in 1.5.5 (docs/bikes-catalog-plan.md, "Docked bike shares").
+Since 2 December 2026, once both apps' 1.5.5 were live, the other docked systems that release knows, Vélib' first
+(docs/bikes-catalog-plan.md, "Switched on: the held bike feeds").
 A share with no GBFS feed is read as one: Santander Cycles in London from TfL's BikePoint API (`tflBikePoint`,
-src/lib/tflBikePoint.ts), each Place a station, in one request a collection, its feed held as Vélib's; and, on the map
+src/lib/tflBikePoint.ts), each Place a station, in one request a collection, on the map with Vélib's; and, on the map
 from 2 December 2026, PubliBike's bikes and e-bikes across Switzerland from its app's station list (`velospotStations`,
 src/lib/velospotStations.ts), each station virtual and unnamed, in the one request its e-scooters' feed makes
 (docs/bikes-catalog-plan.md, "PubliBike's station bikes").

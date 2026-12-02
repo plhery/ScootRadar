@@ -477,6 +477,46 @@
       "voiAppZone": "49"
     },
     {
+      "id": "donkey_fi_helsinki",
+      "country": "FI",
+      "provider": "donkey",
+      "city": "Helsinki",
+      "timeZone": "Europe/Helsinki",
+      "center": [
+        60.1757,
+        24.9426
+      ],
+      "bounds": {
+        "south": 60.1449,
+        "north": 60.2123,
+        "west": 24.8677,
+        "east": 25.0229
+      },
+      "discoveryUrl": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_helsinki/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "donkey_fi_turku",
+      "country": "FI",
+      "provider": "donkey",
+      "city": "Turku",
+      "timeZone": "Europe/Helsinki",
+      "center": [
+        60.4498,
+        22.2708
+      ],
+      "bounds": {
+        "south": 60.3899,
+        "north": 60.4947,
+        "west": 22.086,
+        "east": 22.3718
+      },
+      "discoveryUrl": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_turku/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
       "id": "ryde_app_fi_espoo",
       "provider": "ryde",
       "city": "Espoo",

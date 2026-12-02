@@ -632,6 +632,27 @@
       "bikesOnly": true
     },
     {
+      "id": "santander_cycles_gb_london",
+      "country": "GB",
+      "provider": "santander_cycles",
+      "city": "London",
+      "timeZone": "Europe/London",
+      "center": [
+        51.5072,
+        -0.1276
+      ],
+      "bounds": {
+        "south": 51.4499,
+        "north": 51.5524,
+        "west": -0.2398,
+        "east": 0.008
+      },
+      "discoveryUrl": "https://api.tfl.gov.uk/BikePoint",
+      "tflBikePoint": true,
+      "dockedBikes": true,
+      "bikesOnly": true
+    },
+    {
       "id": "voi_gb_app_219",
       "provider": "voi",
       "city": "Kettering",

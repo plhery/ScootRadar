@@ -470,6 +470,160 @@
       ]
     },
     {
+      "id": "villo_be_bruxelles",
+      "country": "BE",
+      "provider": "villo",
+      "city": "Bruxelles",
+      "timeZone": "Europe/Brussels",
+      "center": [
+        50.8428,
+        4.3611
+      ],
+      "bounds": {
+        "south": 50.7871,
+        "north": 50.902,
+        "west": 4.2583,
+        "east": 4.4728
+      },
+      "discoveryUrl": "https://api.cyclocity.fr/contracts/bruxelles/gbfs/v3/gbfs.json",
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
+      "id": "velo_antwerpen_be_antwerpen",
+      "country": "BE",
+      "provider": "velo_antwerpen",
+      "city": "Antwerpen",
+      "timeZone": "Europe/Brussels",
+      "center": [
+        51.2102,
+        4.4131
+      ],
+      "bounds": {
+        "south": 51.1584,
+        "north": 51.2671,
+        "west": 4.3311,
+        "east": 4.4903
+      },
+      "discoveryUrl": "https://gbfs.smartbike.com/antwerp/1.0/gbfs.json",
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
+      "id": "donkey_be_antwerp",
+      "country": "BE",
+      "provider": "donkey",
+      "city": "Antwerpen",
+      "timeZone": "Europe/Brussels",
+      "center": [
+        51.2174,
+        4.4197
+      ],
+      "bounds": {
+        "south": 50.9755,
+        "north": 51.3644,
+        "west": 3.9632,
+        "east": 4.5963
+      },
+      "discoveryUrl": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_antwerp/gbfs.json",
+      "areas": [
+        {
+          "city": "Antwerpen",
+          "center": [
+            51.2174,
+            4.4197
+          ],
+          "bounds": {
+            "south": 51.0887,
+            "north": 51.3644,
+            "west": 4.2099,
+            "east": 4.5936
+          }
+        },
+        {
+          "city": "Mechelen",
+          "center": [
+            51.0361,
+            4.4815
+          ],
+          "bounds": {
+            "south": 50.9755,
+            "north": 51.1026,
+            "west": 4.3529,
+            "east": 4.5963
+          }
+        },
+        {
+          "city": "Sint-Niklaas",
+          "center": [
+            51.1721,
+            4.1483
+          ],
+          "bounds": {
+            "south": 51.1026,
+            "north": 51.2411,
+            "west": 4.0316,
+            "east": 4.2467
+          }
+        },
+        {
+          "city": "Zele",
+          "center": [
+            51.0892,
+            4.0141
+          ],
+          "bounds": {
+            "south": 51.0604,
+            "north": 51.1144,
+            "west": 3.9632,
+            "east": 4.0633
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "donkey_be_gent",
+      "country": "BE",
+      "provider": "donkey",
+      "city": "Gent",
+      "timeZone": "Europe/Brussels",
+      "center": [
+        51.0518,
+        3.7242
+      ],
+      "bounds": {
+        "south": 50.9937,
+        "north": 51.1039,
+        "west": 3.6464,
+        "east": 3.8072
+      },
+      "discoveryUrl": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_gh/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "donkey_be_westhoek",
+      "country": "BE",
+      "provider": "donkey",
+      "city": "Westhoek",
+      "timeZone": "Europe/Brussels",
+      "center": [
+        51.0961,
+        2.6367
+      ],
+      "bounds": {
+        "south": 51.0397,
+        "north": 51.145,
+        "west": 2.5583,
+        "east": 2.7079
+      },
+      "discoveryUrl": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_westhoek/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
       "id": "lime_be_app_antwerpen",
       "provider": "lime",
       "city": "Antwerpen",

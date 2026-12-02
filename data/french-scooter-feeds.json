@@ -1195,6 +1195,110 @@
       "bikeStations": true
     },
     {
+      "id": "velib_fr_paris",
+      "provider": "velib",
+      "city": "Paris",
+      "timeZone": "Europe/Paris",
+      "center": [
+        48.8573,
+        2.3421
+      ],
+      "bounds": {
+        "south": 48.7389,
+        "north": 48.9621,
+        "west": 2.1587,
+        "east": 2.5451
+      },
+      "discoveryUrl": "https://velib-metropole-opendata.smovengo.cloud/opendata/Velib_Metropole/gbfs.json",
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
+      "id": "velov_fr_lyon",
+      "provider": "velov",
+      "city": "Lyon",
+      "timeZone": "Europe/Paris",
+      "center": [
+        45.7591,
+        4.8513
+      ],
+      "bounds": {
+        "south": 45.6888,
+        "north": 45.892,
+        "west": 4.7721,
+        "east": 4.976
+      },
+      "discoveryUrl": "https://api.cyclocity.fr/contracts/lyon/gbfs/v3/gbfs.json",
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
+      "id": "velotoulouse_fr_toulouse",
+      "provider": "velotoulouse",
+      "city": "Toulouse",
+      "timeZone": "Europe/Paris",
+      "center": [
+        43.6005,
+        1.4366
+      ],
+      "bounds": {
+        "south": 43.5347,
+        "north": 43.672,
+        "west": 1.3138,
+        "east": 1.5232
+      },
+      "discoveryUrl": "https://api.cyclocity.fr/contracts/toulouse/gbfs/v3/gbfs.json",
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
+      "id": "vlille_fr_lille",
+      "provider": "vlille",
+      "city": "Lille Métropole",
+      "timeZone": "Europe/Paris",
+      "center": [
+        50.6345,
+        3.066
+      ],
+      "bounds": {
+        "south": 50.5985,
+        "north": 50.7413,
+        "west": 2.9768,
+        "east": 3.206
+      },
+      "discoveryUrl": "https://media.ilevia.fr/opendata/gbfs.json",
+      "areas": [
+        {
+          "city": "Lille Métropole",
+          "center": [
+            50.6345,
+            3.066
+          ],
+          "bounds": {
+            "south": 50.5985,
+            "north": 50.6911,
+            "west": 2.9768,
+            "east": 3.1557
+          }
+        },
+        {
+          "city": "Roubaix",
+          "center": [
+            50.6974,
+            3.1665
+          ],
+          "bounds": {
+            "south": 50.659,
+            "north": 50.7413,
+            "west": 3.123,
+            "east": 3.206
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
       "id": "lime_fr_app_sophia_antipolis",
       "provider": "lime",
       "city": "Sophia Antipolis",

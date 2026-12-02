@@ -576,6 +576,92 @@
       "dottAppRegion": "KLs0sgkg1hNYHuFhSTjA"
     },
     {
+      "id": "bicing_es_barcelona",
+      "country": "ES",
+      "provider": "bicing",
+      "city": "Barcelona",
+      "timeZone": "Europe/Madrid",
+      "center": [
+        41.3995,
+        2.1677
+      ],
+      "bounds": {
+        "south": 41.3423,
+        "north": 41.4666,
+        "west": 2.1032,
+        "east": 2.2267
+      },
+      "discoveryUrl": "https://barcelona.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json",
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
+      "id": "bicimad_es_madrid",
+      "country": "ES",
+      "provider": "bicimad",
+      "city": "Madrid",
+      "timeZone": "Europe/Madrid",
+      "center": [
+        40.4253,
+        -3.688
+      ],
+      "bounds": {
+        "south": 40.328,
+        "north": 40.5202,
+        "west": -3.8223,
+        "east": -3.5426
+      },
+      "discoveryUrl": "https://madrid.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json",
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
+      "id": "sevici_es_sevilla",
+      "country": "ES",
+      "provider": "sevici",
+      "city": "Sevilla",
+      "timeZone": "Europe/Madrid",
+      "center": [
+        37.3874,
+        -5.9779
+      ],
+      "bounds": {
+        "south": 37.3158,
+        "north": 37.4293,
+        "west": -6.0177,
+        "east": -5.9037
+      },
+      "discoveryUrl": "https://api.cyclocity.fr/contracts/seville/gbfs/v3/gbfs.json",
+      "aliases": [
+        "Seville"
+      ],
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
+      "id": "valenbisi_es_valencia",
+      "country": "ES",
+      "provider": "valenbisi",
+      "city": "València",
+      "timeZone": "Europe/Madrid",
+      "center": [
+        39.4717,
+        -0.3714
+      ],
+      "bounds": {
+        "south": 39.4353,
+        "north": 39.5059,
+        "west": -0.4322,
+        "east": -0.3177
+      },
+      "discoveryUrl": "https://api.cyclocity.fr/contracts/valence/gbfs/v3/gbfs.json",
+      "aliases": [
+        "Valencia"
+      ],
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
       "id": "lime_es_app_barcelona",
       "provider": "lime",
       "city": "Barcelona",

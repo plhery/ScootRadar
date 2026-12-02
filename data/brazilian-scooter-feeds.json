@@ -1117,6 +1117,46 @@
         "Recife",
         "REC"
       ]
+    },
+    {
+      "id": "bike_itau_br_rio_de_janeiro",
+      "country": "BR",
+      "provider": "bike_itau",
+      "city": "Rio de Janeiro",
+      "timeZone": "America/Sao_Paulo",
+      "center": [
+        -22.9464,
+        -43.2169
+      ],
+      "bounds": {
+        "south": -23.0359,
+        "north": -22.8517,
+        "west": -43.4845,
+        "east": -43.1599
+      },
+      "discoveryUrl": "https://riodejaneiro.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json",
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
+      "id": "bike_itau_br_sao_paulo",
+      "country": "BR",
+      "provider": "bike_itau",
+      "city": "São Paulo",
+      "timeZone": "America/Sao_Paulo",
+      "center": [
+        -23.5767,
+        -46.6744
+      ],
+      "bounds": {
+        "south": -23.6233,
+        "north": -23.5257,
+        "west": -46.7456,
+        "east": -46.6296
+      },
+      "discoveryUrl": "https://saopaulo.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json",
+      "bikesOnly": true,
+      "dockedBikes": true
     }
   ]
 }
