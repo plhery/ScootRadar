@@ -389,3 +389,24 @@ Boot the simulator and wait for it before the first run, with its id from
 `xcrun simctl list devices`: `xcrun simctl boot <id>` then
 `xcrun simctl bootstatus <id> -b`. Started cold by `xcodebuild`, the test host
 once failed to launch ("did not return a process handle") and no test ran.
+
+### Smoothness
+
+A DEBUG build walks the map's camera when launched with `-MapTour <seconds>`: after that long it pans, zooms and
+turns the map three times over and logs how many frames came late (`MapTour done: … missed (pan, zoom, turn) …`).
+Measure in Paris with bikes, where about 900 markers are on the map: build Release with
+`SWIFT_ACTIVE_COMPILATION_CONDITIONS=DEBUG CODE_SIGNING_ALLOWED=NO`, then launch it under the Time Profiler, which
+also tells where the time went:
+
+```sh
+xcrun xctrace record --device <id> --template 'Time Profiler' --time-limit 60s --output tour.trace \
+  --launch -- "$(xcrun simctl get_app_container <id> com.plhery.scootradar app)" \
+  -ScreenshotCamera 48.8590,2.3470,1200,0,0 -vehicles both -MapTour 12
+xcrun simctl spawn <id> log show --last 2m --predicate 'eventMessage CONTAINS "MapTour"'
+```
+
+Launched by device automation instead, the simulator's accessibility runs in the app and stops it for about a second
+some 23 s after launch, which a phone without VoiceOver never does. The automation also leaves it switched on across
+restarts, and a full test run then fails the parking bay's and the station's VoiceOver hints ("Shows more info"): before
+testing, switch it off with `xcrun simctl spawn <id> defaults write com.apple.Accessibility <key> -bool false` for
+`AccessibilityEnabled`, `ApplicationAccessibilityEnabled` and `AutomationEnabled`, and shut the simulator down.

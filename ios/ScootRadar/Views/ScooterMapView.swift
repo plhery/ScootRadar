@@ -226,6 +226,83 @@ enum ScooterScreenshotCamera {
         defaults.string(forKey: "ScreenshotTerrain") == "realistic"
     }
 }
+/// A walk of the camera to measure the map's smoothness by, in DEBUG builds only: `-MapTour <seconds>` waits that
+/// long after launch, then pans, zooms and turns the map as a hand would, three times over, and logs how many frames
+/// came late ("MapTour" lines; ios/README.md, "Smoothness").
+@MainActor
+final class ScooterMapTour: NSObject {
+    private static var current: ScooterMapTour?
+    private weak var mapView: MKMapView?
+    private var last: CFTimeInterval = 0
+    private var phase = "pan"
+    private var frames = 0
+    private var late = 0
+    private var missed: [String: Int] = [:]
+    private var worst: CFTimeInterval = 0
+
+    static func start(on mapView: MKMapView, defaults: UserDefaults = .standard) {
+        let delay = defaults.double(forKey: "MapTour")
+        guard delay > 0 else { return }
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(delay))
+            let tour = ScooterMapTour()
+            tour.mapView = mapView
+            current = tour
+            await tour.run()
+            current = nil
+        }
+    }
+
+    private func run() async {
+        guard let mapView else { return }
+        let home = mapView.camera.copy() as! MKMapCamera
+        NSLog("MapTour start: %d annotations, distance %.0f m", mapView.annotations.count, home.centerCoordinateDistance)
+        let link = CADisplayLink(target: self, selector: #selector(tick(_:)))
+        link.add(to: .main, forMode: .common)
+        for _ in 0 ..< 3 {
+            let east = mapView.convert(
+                CGPoint(x: mapView.bounds.midX + mapView.bounds.width * 0.7, y: mapView.bounds.midY),
+                toCoordinateFrom: mapView
+            )
+            let panned = home.copy() as! MKMapCamera
+            panned.centerCoordinate = east
+            let closer = home.copy() as! MKMapCamera
+            closer.centerCoordinateDistance = home.centerCoordinateDistance / 2.5
+            let turned = home.copy() as! MKMapCamera
+            turned.heading = home.heading + 70
+            for (phase, camera) in [("pan", panned), ("zoom", closer), ("turn", turned)] {
+                self.phase = phase
+                await move(mapView, to: camera)
+                await move(mapView, to: home)
+            }
+        }
+        link.invalidate()
+        NSLog(
+            "MapTour done: %d frames, %d late, %d missed (pan %d, zoom %d, turn %d), worst %.1f ms; %d annotations",
+            frames, late, missed.values.reduce(0, +), missed["pan"] ?? 0, missed["zoom"] ?? 0, missed["turn"] ?? 0,
+            worst * 1000, mapView.annotations.count
+        )
+    }
+
+    private func move(_ mapView: MKMapView, to camera: MKMapCamera) async {
+        UIView.animate(withDuration: 1.6, delay: 0, options: [.curveEaseInOut, .allowUserInteraction]) {
+            mapView.camera = camera
+        }
+        try? await Task.sleep(for: .seconds(2.4))
+    }
+
+    @objc private func tick(_ link: CADisplayLink) {
+        defer { last = link.timestamp }
+        guard last > 0 else { return }
+        let period = link.duration > 0 ? link.duration : 1.0 / 60
+        let gap = link.timestamp - last
+        frames += 1
+        worst = max(worst, gap)
+        guard gap > period * 1.5 else { return }
+        late += 1
+        missed[phase, default: 0] += Int((gap / period).rounded()) - 1
+    }
+}
 #endif
 
 struct ScooterMapView: UIViewRepresentable {
@@ -359,6 +436,7 @@ struct ScooterMapView: UIViewRepresentable {
         if let camera = ScooterScreenshotCamera.fromLaunchArguments() {
             mapView.setCamera(camera, animated: false)
         }
+        ScooterMapTour.start(on: mapView)
         #endif
         context.coordinator.installCompass(on: mapView)
         context.coordinator.updateScale(on: mapView)
