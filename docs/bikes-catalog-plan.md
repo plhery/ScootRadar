@@ -362,7 +362,7 @@ Their colours are their own, darkened or lightened where white initials would no
 Bike's is DB's darker red, so as not to be taken for Zeus's.
 
 Japan's two, checked at about 19:55 UTC the same evening and in data/providers.json for 1.5.5 too, their feeds held as
-the others':
+the others' and switched on in a third push on 2 December 2026 ("Switched on: the held bike feeds", below):
 
 - **HELLO CYCLING** (`hellocycling`, OpenStreet): `https://api-public.odpt.org/api/v4/gbfs/hellocycling/gbfs.json` (GBFS
   2.3, on ODPT), 55,427 bikes, all e-bikes (its one type), at 15,923 ports (stations) across Japan, 15,207 of them
@@ -686,6 +686,25 @@ within the areas, and nextbike's few vehicles of another kind (a scooter on Used
   (2,424 in all), but four: MOBIbike in Dresden (1,752 bikes), left with Dresden's other work; nextbike Switzerland
   (1,246) and invia BikeShare in Chur (314), left for now as Donkey's Swiss systems are; and MV-Rad (382), spread across
   Mecklenburg-Vorpommern, whose towns are still to draw.
+
+### Third push: HELLO CYCLING and docomo
+
+Japan's two docked shares, one feed each on ODPT, read live at 20:00 and 20:02 UTC: 71,261 bikes at 20,157 stations
+(ports) in 52 areas, counted at the installed stations in the areas, a renting one's bikes.
+
+| Provider | Systems | Towns | Bikes | Stations |
+| --- | ---: | --- | ---: | ---: |
+| HELLO CYCLING | 1 | Tokyo, Osaka, Kawasaki, Yokohama, Nagoya, Kobe, Naha, Kitakyushu, Okazaki and Hiroshima past their boxes; Kyoto and Takamatsu; 23 new (Chiba, Saitama, Fujisawa, Shizuoka, Hirakata, Sakai, Funabashi, Hachioji and others) | 50,491 | 14,357 |
+| docomo bike share | 1 | Tokyo, Kyoto, Kawasaki, Hiroshima and Kobe; Osaka, Nagoya, Yokohama, Sendai, Naha and Takamatsu past their boxes; 6 new (Kanazawa, Okayama, Miyazaki, Himeji, Oita, Kagoshima) | 20,770 | 5,800 |
+| **All** | **2** | **52 areas, 29 new towns of bikes alone** | **71,261** | **20,157** |
+
+- **E-bikes.** HELLO CYCLING's are all e-bikes, its one type. docomo's feed names no type, so its bikes count as
+  bikes.
+- **Generated catalogs.** 253 towns of bikes alone where there were 224, and 664 bike area boxes where there were 612.
+- **Left out by the boxes:** HELLO CYCLING's 1,570 ports (3,750 bikes) beyond its 35 areas, in some 80 places across
+  Japan (Ikeda, Yao, Shōdoshima, Okinawa beyond Naha, Sagamihara, Azumino, Yamaguchi, Mito and others), and docomo's
+  404 stations (1,029 bikes) beyond its 17 (Niigata, Kawachinagano, Fukui and others). Each would be a town or area of
+  its own to draw.
 
 ## Decisions for the user
 
