@@ -152,9 +152,11 @@ fun MapScaleBar(
 internal fun ScaleArt(step: MapScale.Step, locale: Locale, dark: Boolean, modifier: Modifier = Modifier) {
     val ink = if (dark) Color.White else Color.Black
     val halo = if (dark) Color.Black.copy(alpha = 0.6f) else Color.White.copy(alpha = 0.9f)
-    val style = scaleStyle(LocalDensity.current, ink, halo)
-    val legend = ScooterMeasureFormat.length(step.value, step.unit, locale)
-    val spoken = remember(step, locale) { spokenLength(step, locale) }
+    val density = LocalDensity.current
+    val style = remember(density, dark) { scaleStyle(density, ink, halo) }
+    // Written once for each length: the step's points change at each frame of a zoom, its length only now and then.
+    val legend = remember(step.value, step.unit, locale) { ScooterMeasureFormat.length(step.value, step.unit, locale) }
+    val spoken = remember(step.value, step.unit, locale) { spokenLength(step, locale) }
     val rightToLeft = LocalLayoutDirection.current == LayoutDirection.Rtl
     Column(modifier.testTag(SCALE_TAG).clearAndSetSemantics { contentDescription = spoken }) {
         // "0" over the leading end, and the length ending over the other, or after the "0" where the bar is short.
