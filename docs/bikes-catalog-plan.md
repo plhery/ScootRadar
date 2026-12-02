@@ -4,7 +4,8 @@ Written 30 November 2026, beside the bikes beta (docs/bikes-beta.md). Built so f
 towns that already have scooters, marked `bikesOnly` in the catalogs (src/lib/regionalScooterSystems.ts), and, since
 the evening of that day, towns with bikes and no scooters on the website: Paris first (Dott's and Voi's e-bikes),
 then the other towns of the table below from providers the apps know, and 13 of Lime's regions of e-bikes alone
-("Built: towns of bikes alone" below). Not built: Greater Manchester, Lime's e-bikes past its scooter towns' boxes,
+("Built: towns of bikes alone" below), and on 2 December ten more of Beryl's schemes, Greater Manchester's among them
+("Beryl's bike schemes" below). Not built: Lime's e-bikes past its scooter towns' boxes,
 bike towns in the apps, and bike providers the apps don't know. This page is the design for them, with the counts a survey of public feeds gave that
 day (GBFS only, at most one request a second per host, no rider app).
 
@@ -43,7 +44,7 @@ Free-floating bikes in public feeds, in towns no catalog has (Lime's from its ri
 | Mons | Dott | 124 | |
 | V'Lônes (Lons-le-Saunier) | Voi (406) | 100 | |
 | Roskilde | Dott | 91 | |
-| Greater Manchester | Beryl | 64 | mostly docked elsewhere |
+| Greater Manchester | Beryl | 64 | mostly docked elsewhere: a bike area of Salford with its stations since 2 December 2026 ("Beryl's bike schemes", below) |
 | Brunel University | Dott | 56 | |
 | Basque Country | Pony | 38 | |
 | Limoges | Pony | 23 | |
@@ -76,7 +77,8 @@ Then Lime's regions of e-bikes alone, from its rider map through the Lime sessio
 Napoli, Paris-Saclay, Santa Margherita Ligure and Vallée Sud Grand Paris, whose boxes are their service zones'.
 
 Not added: Beryl's Greater Manchester, 62 free bikes beside about 1,040 at its stations, whose middle is on the edge
-of Salford's box; Lime's Paris and Nice, mostly docked, until 1 December, when they came with stations (docs/bikes-beta.md, "Stations"); its Dutch regions and Lausanne; Getafe, Geelong and Oslo,
+of Salford's box, until 2 December, when it came as a bike area of Salford with its stations ("Beryl's bike schemes",
+below); Lime's Paris and Nice, mostly docked, until 1 December, when they came with stations (docs/bikes-beta.md, "Stations"); its Dutch regions and Lausanne; Getafe, Geelong and Oslo,
 empty. Cassis, a Lime region of its own past Marseille's box, is a bike area of Marseille's (below). Each town's box is its bikes' spread that evening, the farthest hundredth on each side left out where it
 lay far off (College Station and Tuscaloosa had a bike in another state), plus about 500 m. How it works:
 
@@ -123,6 +125,91 @@ Then Cassis, a Lime region of its own whose middle is in Marseille's box, as a m
 (`lime_fr_app_marseille`, 5 groups and 17 views, 19,539 of the idle budget in all), since Lime's Marseille scooters come
 from its public feed, which lists none of Cassis's bikes.
 
+### Beryl's bike schemes
+
+Added on 2 December 2026: ten of the schemes MobilityData lists for Beryl beside the six of 1 December (BCP, Brighton,
+Cornwall, Leeds, Norwich and Plymouth), read between 00:00 and 00:02 UTC, each feed last updated between 23:50 and
+23:54 UTC on 1 December. Their discoveries are Beryl's production host's
+(`beryl-gbfs-production.web.app/v2_2/<Scheme>/gbfs.json`), as the six's are. Each lists Beryl's scooter type but no
+scooter, and almost all its bikes at a station, so each is `bikesOnly` and `bikeStations`. Beryl is a provider the
+apps know.
+
+| Scheme | Entry | Bikes | E-bikes | At a station | Stations |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Greater Manchester ("Starling Bikes") | bike area of Salford, past its box | 1,094 | 381 | 1,023 | 291 |
+| Belfast | town of bikes alone | 311 | 89 | 305 | 65 |
+| Watford (with Bushey and Croxley) | bike area of London, past its box | 290 | 207 | 278 | 97 |
+| Hereford (with Credenhill) | town of bikes alone | 245 | 78 | 231 | 73 |
+| Guildford | town of bikes alone | 206 | 206 | 201 | 56 |
+| Canterbury | town of bikes alone | 132 | 132 | 131 | 27 |
+| Bradford | town of bikes alone | 125 | 125 | 119 | 45 |
+| Stevenage | town of bikes alone | 116 | 116 | 114 | 48 |
+| Worcester | town of bikes alone | 115 | 115 | 112 | 56 |
+| Weymouth (with Portland) and Dorchester | two towns of bikes alone | 76 | 76 | 72 | 33 |
+| **All ten** | | **2,710** | **1,525** | **2,586** | **791** |
+
+- **Greater Manchester** is a bike area of Salford, Lime's scooter town, which has Manchester as an alias. As a town
+  of bikes alone it would be refused, since its middle, Manchester's, is on the east edge of Salford's box. Its bike
+  area reaches past that box, as Lime's e-bike zones reach past theirs: 53.418 to 53.5064 N and 2.3335 to 2.1723 W,
+  about 13 km wide with Salford's box, where the limit is 150. Its bikes, Manchester's and Trafford's among them,
+  count in Salford's totals.
+- **Watford** is a bike area of London, since its middle (51.6565 N, 0.3963 W) is inside London's box, as Lime's
+  Borehamwood e-bikes are. Its bikes count in London's totals.
+- **Weymouth** is one feed for two towns: Weymouth with Portland (25 stations, 56 bikes, 52 of them at a station) and
+  Dorchester (8 stations, 20 bikes, all at a station), 11 km apart.
+- **Boxes.** Each box is drawn as the other towns' are: the stations' spread with the free bikes within 1 km of a
+  station, plus about 500 m. Strays farther off are left out: three of Bradford's bikes 9 km away in Leeds, one of
+  Guildford's 1.6 km off, and two of Hereford's 1.35 and 2.8 km off.
+
+Read through the cache's collector at about 00:15 UTC, no feed failed or was stale:
+
+| Feed | Bikes | At a station | Counted in |
+| --- | ---: | ---: | --- |
+| Greater Manchester | 1,095 | 1,026 | Salford |
+| Belfast | 304 | 298 | Belfast |
+| Watford | 292 | 280 | London |
+| Weymouth | 76 | 72 | Weymouth 56, Dorchester 20 |
+
+At zoom 16 with Bikes chosen, a view answered 293 bikes at 88 stations in Manchester, 64 at 28 in Watford, and 74 at
+30 in Belfast.
+
+Not added:
+
+- **Empty.** These seven listed no bike, not even a disabled one. Every dock was free and every station neither renting
+  nor returning, though their feeds were fresh:
+
+  | Scheme | Stations | Docks |
+  | --- | ---: | ---: |
+  | West Midlands | 257 | 3,105 |
+  | Southampton | 105 | 658 |
+  | Portsmouth | 100 | 603 |
+  | Isle of Wight | 88 | 496 |
+  | Hertsmere | 27 | 118 |
+  | Eastleigh | 13 | 79 |
+  | Wool | 7 | 48 |
+
+  They were read at midnight in Britain. Each station's `last_reported` is the feed's own time, so it can't tell a
+  scheme closed for the night from a dormant one. Southampton, Portsmouth and the Isle of Wight are Voi's scooter
+  towns: if their bikes come back, they would be bike areas of those towns.
+- **Hackney Cargo Bike.** Empty too: 4 stations renting, with 8 docks and no bike. Its cargo bikes would count as bikes
+  (`cargo_bicycle`, src/lib/scooterTypes.ts).
+- **CoGo** (Columbus, Ohio, Lyft's): dead. Its feed (`gbfs.lyft.com/gbfs/2.3/cmh`) was last updated at 19:09 UTC on
+  8 July 2025, and its `station_information` is empty. Its `station_status` lists 92 stations, last reporting between
+  January 2023 and May 2025: one is renting, and none has a bike. Its `system_information` names it Lyft (`lyft_cmh`)
+  in Los Angeles's time zone. gbfs.cogobikeshare.com has no address.
+
+**Website and apps.**
+
+- **Website.** It shows them once CI passes and the deploy is done: src/lib ships with the website, and the scooter
+  cache, which alone collects feeds of bikes alone, deploys on data/** (server/deploy-watch-paths.txt).
+- **Generated catalogs.** `npm run generate:providers` adds them to the iPhone app's catalog: 59 towns of bikes alone
+  where there were 50, and 331 bike area boxes where there were 320. Android's catalog is made at its build.
+- **Android 1.5.5.** Android 1.5.5 (19) was built at 9908170a (tag `android-1.5.5-19`), the commit before these, so
+  its catalogs don't carry them. Their coverage, the Beryl switch in their views, and search for the new towns wait for
+  the next Android build.
+- **iPhone 1.5.5.** It has no tag. If it was built before this commit, the same holds for it.
+- **Until then.** The live apps ask the API wherever the map is, so with Bikes chosen these bikes reach their maps.
+
 ### Catalog shape
 
 Keep `bikesOnly` on the system, and let its areas name towns no scooter system has: such a town is a bike town.
@@ -151,7 +238,8 @@ The website needs none: everything above is in src/lib and ships on deploy. The 
 1.5.4) carry the scooter towns, boxes and provider lists compiled in: they don't list a bike town or its providers,
 and call an empty view of one not covered. They ask the API wherever the map is, so its bikes reach their map with
 Bikes chosen, but its switches and the search don't. Bike towns in the apps need a release whose generated catalogs
-carry them: 1.5.5, below.
+carry them: 1.5.5, below, for the towns on main when each app's 1.5.5 was built. A town added after that waits for
+the next build: Beryl's of 2 December came after Android 1.5.5 (19) ("Beryl's bike schemes", above).
 
 For release 1.5.5:
 

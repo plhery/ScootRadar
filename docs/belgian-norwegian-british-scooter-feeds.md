@@ -65,7 +65,10 @@ feeds are routed per town. The bounds, discovery URLs and aliases are in
 - **Beryl** (`beryl`, United Kingdom): GBFS 2.2 on
   `beryl-gbfs-production.web.app`. The `gbfs.beryl.cc` discovery files that the
   registry lists point to the production host, which breaks the same-origin
-  rule, so the catalog uses the production URLs.
+  rule, so the catalog uses the production URLs. Ten of its bike schemes
+  followed on 2 December 2026 as feeds of bikes alone, Greater Manchester's,
+  Watford's and Belfast's among them; see "Beryl's bike schemes" in
+  [the bikes catalog plan](bikes-catalog-plan.md#beryls-bike-schemes).
 
 ## Hoppy's Flemish towns, October 2026
 

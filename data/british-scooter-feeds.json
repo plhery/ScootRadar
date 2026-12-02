@@ -255,6 +255,224 @@
       "bikeStations": true
     },
     {
+      "id": "beryl_gb_belfast",
+      "country": "GB",
+      "provider": "beryl",
+      "city": "Belfast",
+      "center": [
+        54.5964,
+        -5.9301
+      ],
+      "bounds": {
+        "south": 54.5683,
+        "north": 54.6258,
+        "west": -5.9857,
+        "east": -5.8608
+      },
+      "discoveryUrl": "https://beryl-gbfs-production.web.app/v2_2/Belfast/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "beryl_gb_bradford",
+      "country": "GB",
+      "provider": "beryl",
+      "city": "Bradford",
+      "center": [
+        53.7926,
+        -1.7531
+      ],
+      "bounds": {
+        "south": 53.7799,
+        "north": 53.8444,
+        "west": -1.8023,
+        "east": -1.7034
+      },
+      "discoveryUrl": "https://beryl-gbfs-production.web.app/v2_2/Bradford/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "beryl_gb_canterbury",
+      "country": "GB",
+      "provider": "beryl",
+      "city": "Canterbury",
+      "center": [
+        51.2802,
+        1.0789
+      ],
+      "bounds": {
+        "south": 51.2625,
+        "north": 51.3016,
+        "west": 1.0545,
+        "east": 1.1144
+      },
+      "discoveryUrl": "https://beryl-gbfs-production.web.app/v2_2/Canterbury/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "beryl_gb_greater_manchester",
+      "country": "GB",
+      "provider": "beryl",
+      "city": "Salford",
+      "center": [
+        53.48771,
+        -2.29042
+      ],
+      "bounds": {
+        "south": 53.418,
+        "north": 53.5064,
+        "west": -2.3335,
+        "east": -2.1723
+      },
+      "discoveryUrl": "https://beryl-gbfs-production.web.app/v2_2/Greater_Manchester/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "beryl_gb_guildford",
+      "country": "GB",
+      "provider": "beryl",
+      "city": "Guildford",
+      "center": [
+        51.2362,
+        -0.5704
+      ],
+      "bounds": {
+        "south": 51.2088,
+        "north": 51.2663,
+        "west": -0.6242,
+        "east": -0.5225
+      },
+      "discoveryUrl": "https://beryl-gbfs-production.web.app/v2_2/Guildford/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "beryl_gb_hereford",
+      "country": "GB",
+      "provider": "beryl",
+      "city": "Hereford",
+      "center": [
+        52.0565,
+        -2.716
+      ],
+      "bounds": {
+        "south": 52.0307,
+        "north": 52.0918,
+        "west": -2.8008,
+        "east": -2.6718
+      },
+      "discoveryUrl": "https://beryl-gbfs-production.web.app/v2_2/Hereford/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "beryl_gb_stevenage",
+      "country": "GB",
+      "provider": "beryl",
+      "city": "Stevenage",
+      "center": [
+        51.9017,
+        -0.2019
+      ],
+      "bounds": {
+        "south": 51.8707,
+        "north": 51.9289,
+        "west": -0.2287,
+        "east": -0.1511
+      },
+      "discoveryUrl": "https://beryl-gbfs-production.web.app/v2_2/Stevenage/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "beryl_gb_watford",
+      "country": "GB",
+      "provider": "beryl",
+      "city": "London",
+      "center": [
+        51.6565,
+        -0.3963
+      ],
+      "bounds": {
+        "south": 51.6327,
+        "north": 51.7011,
+        "west": -0.463,
+        "east": -0.3397
+      },
+      "discoveryUrl": "https://beryl-gbfs-production.web.app/v2_2/Watford/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "beryl_gb_weymouth",
+      "country": "GB",
+      "provider": "beryl",
+      "city": "Weymouth",
+      "center": [
+        50.6144,
+        -2.4576
+      ],
+      "bounds": {
+        "south": 50.5635,
+        "north": 50.7207,
+        "west": -2.5048,
+        "east": -2.4131
+      },
+      "discoveryUrl": "https://beryl-gbfs-production.web.app/v2_2/Weymouth/gbfs.json",
+      "areas": [
+        {
+          "city": "Weymouth",
+          "center": [
+            50.6144,
+            -2.4576
+          ],
+          "bounds": {
+            "south": 50.5635,
+            "north": 50.6531,
+            "west": -2.5048,
+            "east": -2.4131
+          }
+        },
+        {
+          "city": "Dorchester",
+          "center": [
+            50.7154,
+            -2.4367
+          ],
+          "bounds": {
+            "south": 50.6992,
+            "north": 50.7207,
+            "west": -2.473,
+            "east": -2.4158
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "beryl_gb_worcester",
+      "country": "GB",
+      "provider": "beryl",
+      "city": "Worcester",
+      "center": [
+        52.192,
+        -2.22
+      ],
+      "bounds": {
+        "south": 52.1673,
+        "north": 52.2252,
+        "west": -2.2618,
+        "east": -2.1539
+      },
+      "discoveryUrl": "https://beryl-gbfs-production.web.app/v2_2/Worcester/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
       "id": "bolt_gb_liverpool",
       "country": "GB",
       "provider": "bolt",
