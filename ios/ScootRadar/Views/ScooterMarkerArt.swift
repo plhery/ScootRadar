@@ -49,7 +49,16 @@ enum ScooterDotArt {
         let side = diameter * bikeSide
         let half = side / 2 + reach
         let rect = CGRect(x: centre.x - half, y: centre.y - half, width: 2 * half, height: 2 * half)
-        return UIBezierPath(roundedRect: rect, cornerRadius: max(0, side * bikeCorner + reach)).cgPath
+        return roundedRect(rect, radius: side * bikeCorner + reach)
+    }
+
+    /// A rectangle with round corners of `radius`, as the web's border-radius and outline draw them. Not
+    /// UIBezierPath's roundedRect: past about a third of the shorter side it rounds the whole rectangle off as a
+    /// capsule, which drew a bike's rings as discs around its square and a parking spot's dashed edge as an oval
+    /// around its plate.
+    nonisolated static func roundedRect(_ rect: CGRect, radius: CGFloat) -> CGPath {
+        let radius = min(max(0, radius), rect.width / 2, rect.height / 2)
+        return CGPath(roundedRect: rect, cornerWidth: radius, cornerHeight: radius, transform: nil)
     }
 
     /// Smaller than the others' dots, which stand out over it, as on the web.
@@ -784,12 +793,12 @@ final class ScooterStationSignView: MKAnnotationView {
 
         dashLayer.isHidden = !look.showsDashedOutline
         dashLayer.frame = bounds
-        dashLayer.path = UIBezierPath(roundedRect: plate.insetBy(dx: -3, dy: -3), cornerRadius: Look.plateRadius + 3).cgPath
+        dashLayer.path = ScooterDotArt.roundedRect(plate.insetBy(dx: -3, dy: -3), radius: Look.plateRadius + 3)
         dashLayer.strokeColor = look.appColor.cgColor
 
         let outer = look.isSelected ? selectionLayer.frame : look.showsGroundRing ? groundRingLayer.frame : plate
         shadowLayer.frame = bounds
-        shadowLayer.shadowPath = UIBezierPath(roundedRect: outer, cornerRadius: Look.plateRadius + (outer.width - plate.width) / 2).cgPath
+        shadowLayer.shadowPath = ScooterDotArt.roundedRect(outer, radius: Look.plateRadius + (outer.width - plate.width) / 2)
         switch look.shadow {
         case .none:
             shadowLayer.shadowOpacity = 0

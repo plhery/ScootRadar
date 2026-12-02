@@ -2019,6 +2019,32 @@ extension ScooterModelsTests {
         XCTAssertNil(Look(station: station(bikes: 5), isSelected: false, isDark: false, pill: pill).pill)
     }
 
+    /// A parking spot's dashed edge keeps 3 pt round its plate, its corners rounded by 3 pt more, as the website's
+    /// outline is: UIBezierPath's roundedRect drew it as an oval round the plate (Zürich, PubliBike, 2 December 2026).
+    @MainActor
+    func testAParkingSpotsDashedEdgeKeepsToItsPlatesCorners() throws {
+        typealias Look = ScooterStationSignView.Look
+        for (bikes, isDark) in [(3, true), (3, false), (120, false)] {
+            let look = Look(station: station(name: "", isVirtual: true, bikes: bikes), isSelected: false, isDark: isDark)
+            let sign = ScooterStationSignView(annotation: nil, reuseIdentifier: nil)
+            sign.show(look)
+            let dashes = try XCTUnwrap(sign.layer.sublayers?.compactMap { $0 as? CAShapeLayer }.first)
+            XCTAssertFalse(dashes.isHidden)
+            let path = try XCTUnwrap(dashes.path)
+            let edge = path.boundingBoxOfPath
+            XCTAssertEqual(edge.height, look.plateHeight + 6, accuracy: 0.01)
+            XCTAssertEqual(edge.width, look.plateWidth + 6, accuracy: 0.01)
+            // Just inside each corner, where an oval or a capsule as wide and as tall leaves the map.
+            for corner in [
+                CGPoint(x: edge.minX + 4, y: edge.minY + 4), CGPoint(x: edge.maxX - 4, y: edge.minY + 4),
+                CGPoint(x: edge.minX + 4, y: edge.maxY - 4), CGPoint(x: edge.maxX - 4, y: edge.maxY - 4)
+            ] {
+                XCTAssertTrue(path.contains(corner), "\(bikes) \(corner)")
+            }
+            XCTAssertFalse(path.contains(CGPoint(x: edge.minX + 1.5, y: edge.minY + 1.5)))
+        }
+    }
+
     /// The card's figures, as the website's StationCard: the bikes to rent, "e-bikes" when all are electric, how many
     /// are electric when only some are, the places to return one, and no dock at a virtual station; none closed.
     func testBikeStationCardFiguresCountTheBikesTheElectricOnesAndThePlacesToReturn() {

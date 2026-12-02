@@ -1033,6 +1033,30 @@ extension ScooterMapLookTests {
         XCTAssertEqual(nearest?.kinds, .both)
     }
 
+    /// A bike's rings, of the ground, of its app's colour and of the selection, are rounded squares around its
+    /// square, as the website's box-shadows are, and not discs. Just inside each ring's corner, on the diagonal, is
+    /// out of a disc as wide: UIBezierPath's roundedRect drew a ring as one once its radius passed a third of its side.
+    @MainActor
+    func testABikesRingsKeepToItsSquaresCorners() {
+        for diameter: CGFloat in [10, 14, 18, 24] {
+            let side = diameter * ScooterDotArt.bikeSide
+            for reach: CGFloat in [1.5, 2, 2.5, 3, 4, 6] {
+                let ring = ScooterDotArt.dotPath(centre: .zero, diameter: diameter, reach: reach, isBike: true)
+                let half = side / 2 + reach
+                let radius = side * ScooterDotArt.bikeCorner + reach
+                let corner = half - radius + radius / 2.squareRoot() - 0.3
+                XCTAssertTrue(ring.contains(CGPoint(x: corner, y: corner)), "\(diameter), \(reach)")
+                XCTAssertTrue(ring.contains(CGPoint(x: -corner, y: corner)), "\(diameter), \(reach)")
+                XCTAssertGreaterThan(corner * 2.squareRoot(), half, "\(diameter), \(reach)")
+                XCTAssertEqual(ring.boundingBoxOfPath.width, 2 * half, accuracy: 0.01)
+            }
+        }
+        // A radius past half the side rounds it off as a capsule, without failing.
+        let capsule = ScooterDotArt.roundedRect(CGRect(x: 0, y: 0, width: 40, height: 20), radius: 30)
+        XCTAssertEqual(capsule.boundingBoxOfPath, CGRect(x: 0, y: 0, width: 40, height: 20))
+        XCTAssertTrue(capsule.contains(CGPoint(x: 20, y: 10)))
+    }
+
     /// A bike's dot is a rounded square, at every size the map draws, the far-zoom dots included; a scooter's
     /// stays round. On its axis the square stops short of where the disc reaches; on its diagonal it goes further.
     @MainActor
