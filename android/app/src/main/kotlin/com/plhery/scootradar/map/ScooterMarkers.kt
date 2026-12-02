@@ -255,6 +255,19 @@ class ScooterMarkers(
     internal var markersWritten = 0
         private set
 
+    /** How many features the scooters' source was last given: dots, bays, stations and clusters (MapTour). */
+    internal var markersOnMap = 0
+        private set
+
+    /** The writes of each of the markers' sources, and the pictures sent to the style: what the map tour counts. */
+    internal val sourceWrites = HashMap<String, Int>()
+    internal var picturesAdded = 0
+        private set
+
+    private fun wrote(source: String) {
+        sourceWrites[source] = (sourceWrites[source] ?: 0) + 1
+    }
+
     /**
      * Whether the map has shown its first markers: once the light-up of the first written has started, their tiles
      * laid out, or the frame after they were written where none lights up. Android's own: the app reports its
@@ -637,6 +650,7 @@ class ScooterMarkers(
             breatheGroups(style, MarkerFeatures.breathingGroups(scene))
             write(style, ScooterMarkerLayers.LAST_SEEN_SOURCE, MarkerFeatures.lastSeen(scene, art, groupScale))
             style.getSourceAs<GeoJsonSource>(ScooterMarkerLayers.LAST_SEEN_DOTS_SOURCE)?.setGeoJson(MarkerFeatures.json(MarkerFeatures.fadedDots(scene)))
+            wrote(ScooterMarkerLayers.LAST_SEEN_DOTS_SOURCE)
             // TalkBack reads the faded scooters too, by their tips' titles.
             accessibility.refresh()
         }
@@ -649,6 +663,7 @@ class ScooterMarkers(
         writtenMarkers = scene.markersVersion
         markersWritten += 1
         val features = MarkerFeatures.markers(scene, art)
+        markersOnMap = features.size
         write(style, ScooterMarkerLayers.MARKERS_SOURCE, features)
         // The first markers are shown as their light-up starts (release), or drawn as they are if none lights up.
         if (!markersAwaited && features.isNotEmpty()) {
@@ -673,6 +688,7 @@ class ScooterMarkers(
         // A band's layer draws its markers in the order they are written in.
         val written = if (bands.isNullOrEmpty()) features else features.sortedBy { it.sortKey }
         style.getSourceAs<GeoJsonSource>(source)?.setGeoJson(MarkerFeatures.json(written, bands.orEmpty()))
+        wrote(source)
     }
 
     /** Adds the pictures a source's markers need to the style, and takes out those none needs once there are many. */
@@ -686,6 +702,7 @@ class ScooterMarkers(
         if (needed.isNotEmpty()) {
             style.addImages(needed)
             images += needed.keys
+            picturesAdded += needed.size
         }
         used[source] = names
         // Zooming through every scale draws many sizes; the style does not keep them all (MAP-247).
@@ -842,6 +859,7 @@ class ScooterMarkers(
         fun write(id: String, clearance: Double) {
             val into = source ?: style.getSourceAs<GeoJsonSource>(ScooterMarkerLayers.MARKERS_SOURCE)?.also { source = it } ?: return
             into.setFeatureState(id, clearState(clearance))
+            wrote("state:clear")
             if (clearance == 1.0) clearances.remove(id) else clearances[id] = clearance
         }
         val gone = if (clearances.isEmpty()) null else HashSet(clearances.keys)
@@ -907,6 +925,7 @@ class ScooterMarkers(
             handBack(style, ids)
             style.getSourceAs<GeoJsonSource>(ScooterMarkerLayers.MOVING_SOURCE)?.let { source ->
                 source.setGeoJson(json)
+                wrote(ScooterMarkerLayers.MOVING_SOURCE)
                 movers = ids
                 if (moversTaking == null) moversTaking = ids else moversQueued = ids
             }
@@ -927,6 +946,7 @@ class ScooterMarkers(
         for (id in taken) {
             if (id !in movers || !handedOver.add(id)) continue
             source.setFeatureState(id, handed(true))
+            wrote("state:moving")
         }
     }
 
@@ -941,6 +961,7 @@ class ScooterMarkers(
         val source = style.getSourceAs<GeoJsonSource>(ScooterMarkerLayers.MARKERS_SOURCE) ?: return
         val back = handedOver.filter { it !in ids }
         for (id in back) source.setFeatureState(id, handed(false))
+        sourceWrites["state:moving"] = (sourceWrites["state:moving"] ?: 0) + back.size
         handedOver.removeAll(back.toSet())
     }
 

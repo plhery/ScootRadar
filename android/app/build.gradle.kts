@@ -1,4 +1,5 @@
 import com.android.build.api.artifact.SingleArtifact
+import com.android.build.api.variant.BuildConfigField
 import com.android.build.api.variant.HostTestBuilder
 import java.util.Properties
 import org.gradle.api.artifacts.component.ModuleComponentIdentifier
@@ -257,6 +258,13 @@ androidComponents {
     beforeVariants { variant -> variant.hostTests[HostTestBuilder.UNIT_TEST_TYPE]?.enable = true }
     onVariants { variant ->
         val name = variant.name.replaceFirstChar { it.uppercase() }
+        // The debug build reads its launch's extras (LaunchArgumentDefaults), and so does the benchmark build, which no
+        // store ships, so that the map tour can be measured minified, as Play installs the app (MapTour).
+        val readsArguments = variant.buildType == "debug" || variant.buildType == "benchmarkRelease"
+        variant.buildConfigFields?.put(
+            "READS_LAUNCH_ARGUMENTS",
+            BuildConfigField("boolean", readsArguments.toString(), "Whether the launch's extras are read"),
+        )
         tasks.register<AdvertisingIdCheck>("check${name}AdvertisingId") {
             manifest.set(variant.artifacts.get(SingleArtifact.MERGED_MANIFEST))
             libraries.set(variant.runtimeConfiguration.incoming.resolutionResult.rootComponent.map { AdvertisingIdCheck.libraries(it) })

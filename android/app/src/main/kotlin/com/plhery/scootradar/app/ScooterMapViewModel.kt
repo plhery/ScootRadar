@@ -76,7 +76,11 @@ class ScooterMapViewModel(
 
     /** A debug build's camera for screenshots, from the launch's ScreenshotCamera extra (MAP-005). */
     val screenshotCamera: ScooterScreenshotCamera.Camera? =
-        if (BuildConfig.DEBUG) ScooterScreenshotCamera.fromLaunchArguments(defaults) else null
+        if (BuildConfig.READS_LAUNCH_ARGUMENTS) ScooterScreenshotCamera.fromLaunchArguments(defaults) else null
+
+    /** A debug or benchmark build's map tour, from the launch's MapTour extra: how many seconds after the map is made (MapTour). */
+    val mapTour: Double? =
+        if (BuildConfig.READS_LAUNCH_ARGUMENTS) defaults.string(forKey = LaunchArgumentDefaults.MAP_TOUR)?.toDoubleOrNull() else null
 
     val controller = ScooterMapController(
         api = api,

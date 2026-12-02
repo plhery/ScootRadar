@@ -18,12 +18,14 @@ class LaunchArgumentDefaultsTest {
     @Test
     fun onlyTheArgumentsTheAppReadsAreTakenFromTheLaunch() {
         // am start -e ScreenshotCamera "47.37,8.54,900,20,0" -e ScreenshotTerrain realistic --ez ReviewPromptDue true
-        // --ez analytics-smoke-test true
+        // --ez analytics-smoke-test true -e MapTour 60 -e vehicles scooter,bike
         val extras = Bundle().apply {
             putString("ScreenshotCamera", "47.37,8.54,900,20,0")
             putString("ScreenshotTerrain", "realistic")
             putBoolean("ReviewPromptDue", true)
             putBoolean(LaunchArgumentDefaults.ANALYTICS_SMOKE_TEST, true)
+            putString("MapTour", "60")
+            putString("vehicles", "scooter,bike")
             putString("Other", "x")
         }
         assertEquals(
@@ -32,6 +34,8 @@ class LaunchArgumentDefaultsTest {
                 "ScreenshotTerrain" to "realistic",
                 "ReviewPromptDue" to true,
                 LaunchArgumentDefaults.ANALYTICS_SMOKE_TEST to true,
+                LaunchArgumentDefaults.MAP_TOUR to "60",
+                LaunchArgumentDefaults.VEHICLES to "scooter,bike",
             ),
             LaunchArgumentDefaults.arguments(extras),
         )

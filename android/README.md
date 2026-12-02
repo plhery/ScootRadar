@@ -1,0 +1,46 @@
+# ScootRadar — Android app
+
+How to build, install and publish the app is in the [repository's README](../README.md#android-app). This page
+holds what concerns its code alone.
+
+## Smoothness
+
+The debug build and the benchmark build, which no store ships, walk the map when launched with the extra
+`MapTour <seconds>`: after that long, a finger drawn across 70% of the map pans it, two fingers spread 2.5 times
+apart bring it closer and two turned by 70° turn it, each and back, three times over, 1.6 s each way, as the
+iPhone's tour does (ios/README.md, "Smoothness"). The touches go to MapLibre's own gestures, so the app takes them
+as a hand's, and is at rest only once each has ended; moving the camera from code would put it at rest at every
+frame. The tour logs, under the tag `MapTour`:
+
+- `MapTour done`: the main thread's frames, those that came late and how many it missed, by kind of move, and the
+  longest; then the frames MapLibre drew in the same time on its own GL thread (TextureView mode), with the mean and
+  longest time it took to draw one;
+- `MapTour main thread busy`: the main thread's own CPU time in each kind of move, which does not depend on the GPU;
+- `MapTour writes in …`: what the markers wrote to MapLibre in each kind of move, by source, the pictures they
+  added, and the feature states they set.
+
+Measure the benchmark build, minified and with the Baseline Profile as Play installs it, in Paris with bikes:
+
+```sh
+./gradlew :app:assemblePlayBenchmarkRelease   # in android/
+adb install -r app/build/outputs/apk/play/benchmarkRelease/app-play-benchmarkRelease.apk
+adb logcat -G 16M && adb logcat -c
+adb shell am start -n com.plhery.scootradar/.MainActivity -e ScreenshotCamera 48.8590,2.3470,1200,0,0 \
+  -e vehicles scooter,bike -e MapTour 60
+adb logcat -s MapTour:I
+```
+
+Wait a minute before the tour, so the first data is in, and keep TalkBack and other accessibility services off. An
+emulator's log is small and system services fill it within a minute: give it room (`logcat -G`) or follow it as the
+tour runs. `simpleperf record --app com.plhery.scootradar -e cpu-clock -g` over the tour tells where the time goes
+(the NDK's `stackcollapse.py --proguard-mapping-file` reads the benchmark build's names back).
+
+An emulator draws with SwiftShader, on the Mac's processor, and each GL call that waits for an answer crosses to the
+host and back. On 2 December 2026, on the ScootRadar_Resizable emulator (Android 17, 1080 × 2400, 60 Hz) with the
+Mac under a load of 10 to 25, MapLibre's GL thread spent 45 s of a 50 s tour on the processor, 25 s of them in
+`glUnmapBuffer`, 8 to 9 s in `glGenVertexArrays` and 3 to 4 s waiting on fences; it drew 190 to 380 frames, 120 to
+260 ms each, and the main thread, which waits on that frame to draw the screen's (TextureView's fence), missed 250
+to 1,100 of about 2,400. The markers' layers took about 60% of each GL frame: without them MapLibre drew one in
+78 ms rather than 199. The main thread itself was busy 1.9 to 2.8 s of the tour. Its frames are not a phone's, then,
+and they vary more from run to run than any change to the app's code moves them: compare builds by their CPU profile,
+or alternate them, run for run, and on a phone where one is at hand.

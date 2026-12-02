@@ -54,6 +54,7 @@ import com.plhery.scootradar.core.model.ScreenRect
 import com.plhery.scootradar.ui.Announcer
 import com.plhery.scootradar.ui.glass.LocalGlass
 import com.plhery.scootradar.ui.theme.scootColors
+import kotlinx.coroutines.Job
 import org.maplibre.android.MapLibre
 import org.maplibre.android.camera.CameraPosition
 import org.maplibre.android.maps.MapLibreMapOptions
@@ -159,6 +160,8 @@ fun ScooterMap(
     imagery: SatelliteSource? = null,
     /** A debug build's camera for screenshots, in place of the start place. */
     screenshot: ScooterScreenshotCamera.Camera? = null,
+    /** A debug build's map tour, after this many seconds (MapTour). */
+    tour: Double? = null,
     /** Where the taps on bays go, as the iPhone's map tracks parking_select. */
     analytics: ScooterAnalytics? = null,
     /** TalkBack's focus is on a marker the map no longer has, which TalkBack moves on by itself. */
@@ -210,6 +213,7 @@ fun ScooterMap(
         var zoned: ScooterZoneLayer? = null
         var trailed: WalkTrailLayer? = null
         var watching: MapCameraWatch? = null
+        var touring: Job? = null
         view.getMapAsync { map ->
             drawn = MapGround(map, currentLook, tiles, imagery, scope).also { ground = it }
             val moving = MapCamera(map, view, controller, memory, scope).also {
@@ -235,8 +239,14 @@ fun ScooterMap(
             // After the markers, whose layers it goes above.
             shown = ScooterRider(map, view, controller, scope).also { rider = it }
             watching = MapCameraWatch(map).also { watch = it }
+            touring = MapTour.start(
+                tour, map, view, scope,
+                markers = { marked?.markersOnMap ?: 0 },
+                writes = { marked?.let { it.sourceWrites + ("pictures" to it.picturesAdded) }.orEmpty() },
+            )
         }
         onDispose {
+            touring?.cancel()
             made?.close()
             view.camera = null
             view.markers = null

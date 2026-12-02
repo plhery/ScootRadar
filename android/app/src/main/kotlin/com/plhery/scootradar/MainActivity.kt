@@ -51,7 +51,7 @@ class MainActivity : AppCompatActivity() {
         viewModelFactory {
             initializer {
                 val container = (application as ScooterApplication).container
-                val arguments = if (BuildConfig.DEBUG) LaunchArgumentDefaults.arguments(intent.extras) else emptyMap()
+                val arguments = if (BuildConfig.READS_LAUNCH_ARGUMENTS) LaunchArgumentDefaults.arguments(intent.extras) else emptyMap()
                 container.analyticsSmokeTest = arguments[LaunchArgumentDefaults.ANALYTICS_SMOKE_TEST] == true
                 ScooterMapViewModel(
                     container = container,
@@ -97,7 +97,7 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        askPlaysStandIn = BuildConfig.DEBUG &&
+        askPlaysStandIn = BuildConfig.READS_LAUNCH_ARGUMENTS &&
             LaunchArgumentDefaults(LaunchArgumentDefaults.arguments(intent.extras), (application as ScooterApplication).container.defaults)
                 .bool(LaunchArgumentDefaults.REVIEW_PROMPT_DUE)
         ScreenOrientation.apply(this)
@@ -123,6 +123,7 @@ class MainActivity : AppCompatActivity() {
                         tiles = model.groundTiles,
                         dark = dark,
                         screenshot = model.screenshotCamera,
+                        tour = model.mapTour,
                         analytics = model.analytics,
                         focusOnAGoneMarker = ::talkBacksFocusOnAGoneMarker,
                     )

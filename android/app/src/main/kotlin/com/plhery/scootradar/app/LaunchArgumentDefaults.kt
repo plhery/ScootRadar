@@ -5,9 +5,9 @@ import com.plhery.scootradar.core.model.ScooterDefaults
 
 /**
  * The defaults with what the app was launched with in front, as UserDefaults reads `-ScreenshotCamera …` from
- * the iPhone app's launch arguments before its own domain: in debug builds only, from the launching intent's
- * extras (`am start -e ScreenshotCamera "47.37,8.54,900,20,0" --ez ReviewPromptDue true`). What the app sets
- * is kept in `stored`, but the launch's value is read while the app runs.
+ * the iPhone app's launch arguments before its own domain: in the debug and benchmark builds only, from the launching
+ * intent's extras (`am start -e ScreenshotCamera "47.37,8.54,900,20,0" --ez ReviewPromptDue true`). What the app
+ * sets is kept in `stored`, but the launch's value is read while the app runs.
  */
 class LaunchArgumentDefaults(
     private val arguments: Map<String, Any>,
@@ -44,8 +44,20 @@ class LaunchArgumentDefaults(
         /** Every calm moment the one to ask for a rating, and the first load after the launch one (LOG-312). */
         const val REVIEW_PROMPT_DUE = "ReviewPromptDue"
 
-        /** The launch arguments the debug build reads (ScooterScreenshotCamera, the review prompt, the smoke test). */
-        val keys: List<String> = listOf("ScreenshotCamera", "ScreenshotTerrain", REVIEW_PROMPT_DUE, ANALYTICS_SMOKE_TEST)
+        /** The map tour's wait, in seconds, after which it walks the camera to measure the map's smoothness (MapTour). */
+        const val MAP_TOUR = "MapTour"
+
+        /**
+         * The vehicles the map shows, as the Filters sheet keeps them (`-e vehicles scooter,bike` for both), as the
+         * iPhone's `-vehicles both`.
+         */
+        const val VEHICLES = "vehicles"
+
+        /**
+         * The launch arguments the debug and benchmark builds read (ScooterScreenshotCamera, the review prompt, the smoke test, the
+         * map tour and the vehicles shown).
+         */
+        val keys: List<String> = listOf("ScreenshotCamera", "ScreenshotTerrain", REVIEW_PROMPT_DUE, ANALYTICS_SMOKE_TEST, MAP_TOUR, VEHICLES)
 
         /** Those of [keys] among an intent's extras. */
         fun arguments(extras: Bundle?): Map<String, Any> {
