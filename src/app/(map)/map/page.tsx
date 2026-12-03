@@ -718,13 +718,14 @@ export default function Home() {
   }, [enabledProviders, parking, parkingOn, viewportBounds, viewportZoom]);
 
   // A bike station's sign from the zoom where bikes get their initials, as bays, and a docked share's from zoom 16: only
-  // of the providers switched on, in view, and never with scooters alone (docs/bikes-beta.md, "Stations"). Further out
-  // its bikes are dots, and groups.
+  // of the providers switched on, in view, never with scooters alone (docs/bikes-beta.md, "Stations"), and no app's
+  // parking spot with Parking spots turned off, its bikes then drawn as free ones. Further out its bikes are dots, and
+  // groups.
   const visibleStations = useMemo<BikeStation[]>(() => {
     if (!viewportBounds || viewportZoom < DOCKED_SHARE_ZOOM || vehicleMode === 'scooter') return [];
-    return stations.filter(station => drawsStationSign(station, viewportZoom) && enabledProviders.has(station.provider) &&
-      viewportContainsPoint(viewportBounds, station.lat, station.lng));
-  }, [enabledProviders, stations, vehicleMode, viewportBounds, viewportZoom]);
+    return stations.filter(station => drawsStationSign(station, viewportZoom, parkingOn) &&
+      enabledProviders.has(station.provider) && viewportContainsPoint(viewportBounds, station.lat, station.lng));
+  }, [enabledProviders, parkingOn, stations, vehicleMode, viewportBounds, viewportZoom]);
 
   // The scooter walked to, as the latest data has it. Some feeds give a scooter a
   // new id on each read, others now and then (below): one of the same app

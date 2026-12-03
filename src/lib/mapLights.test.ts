@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   NAME_HEIGHT,
   NAME_WEIGHT,
+  drawsStationSign,
   fanOut,
   lightAt,
   lightDiameter,
@@ -231,5 +232,21 @@ describe('lightAt', () => {
 
   it('counts the whole of a large scooter whatever the reach', () => {
     expect(lightAt(lights, 312, 300, 4)).toBe('c');
+  });
+});
+
+describe('drawsStationSign', () => {
+  it("draws a parking spot's sign close up, and a docked share's from zoom 16", () => {
+    expect(drawsStationSign({ virtual: true }, 17)).toBe(false);
+    expect(drawsStationSign({ virtual: true }, 18)).toBe(true);
+    expect(drawsStationSign({ docked_share: true }, 16)).toBe(true);
+    expect(drawsStationSign({}, 17)).toBe(false);
+  });
+
+  it("draws no bike app's parking spot with Parking spots off, and every dock (Desk [540])", () => {
+    expect(drawsStationSign({ virtual: true }, 18, false)).toBe(false);
+    expect(drawsStationSign({ virtual: true }, 18, true)).toBe(true);
+    expect(drawsStationSign({ virtual: false }, 18, false)).toBe(true);
+    expect(drawsStationSign({ docked_share: true }, 16, false)).toBe(true);
   });
 });

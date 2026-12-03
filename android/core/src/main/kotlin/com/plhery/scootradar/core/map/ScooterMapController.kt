@@ -230,9 +230,10 @@ class ScooterMapController(
      * The stations drawn on the map, never with scooters alone: a parking spot's sign, as Lime's, from the scale at
      * which a dot takes its app's initials ([ScooterMapLook.closeUpMetresPerPoint], the website's CLOSE_UP_ZOOM 18), a
      * docked share's, as Citi Bike's, from two levels further out ([ScooterMapLook.drawsSign], the website's
-     * DOCKED_SHARE_ZOOM 16); for the providers that are shown, in view. Further out a docked bike is a dot of its own,
-     * and zoomed out it joins its app's group. And the station walked to wherever the map is, as the latest data has
-     * it, or as it was when Directions was pressed.
+     * DOCKED_SHARE_ZOOM 16); for the providers that are shown, in view; and no app's parking spot (a virtual station,
+     * as Lime's or Pony's) while Parking spots is off, its bikes then drawn as free ones (Desk [540]), where a dock, as
+     * Beryl's, stays. Further out a docked bike is a dot of its own, and zoomed out it joins its app's group. And the
+     * station walked to wherever the map is, as the latest data has it, or as it was when Directions was pressed.
      */
     val mapStations: List<ScooterBikeStation>
         get() {
@@ -241,9 +242,11 @@ class ScooterMapController(
             } else {
                 val zoomLevel = viewportZoomLevel.value
                 val latitude = viewport.value.center.latitude
+                val parking = showsParking.value
                 stations.value.filter { station ->
                     val provider = station.providerInfo ?: return@filter false
                     ScooterMapLook.drawsSign(station, zoomLevel = zoomLevel, latitude = latitude) &&
+                        (parking || !station.isVirtual) &&
                         provider in enabledProviders.value && viewport.value.contains(station.latitude, station.longitude)
                 }.toMutableList()
             }
@@ -474,9 +477,10 @@ class ScooterMapController(
     private var linkShowsParking: Boolean? = null
 
     /**
-     * The operators' parking bays on the map, their "P" markers: on, as before, unless Parking spots is switched off
-     * in the Filters (Desk [543], answer "filter"; issue #16), and kept like the other filters. Off is a filter Reset
-     * turns back on. The bike stations stay, Lime's and Pony's parking spots among them, as they hold bikes to rent.
+     * The operators' parking spots on the map: on, as before, unless Parking spots is switched off in the Filters
+     * (Desk [543], answer "filter"; issue #16), and kept like the other filters. Off is a filter Reset turns back on.
+     * Off hides the scooter apps' bays, their "P" markers, and the bike apps' spots, Lime's and Pony's virtual
+     * stations, whose bikes are then drawn as free ones (Desk [540]); a dock, as Beryl's or Citi Bike's, stays.
      */
     private val _showsParking = MutableStateFlow(chosenShowsParking)
     val showsParking: StateFlow<Boolean> = _showsParking.asStateFlow()
@@ -1020,13 +1024,14 @@ class ScooterMapController(
     }
 
     /**
-     * Shows the parking bays as a link set them for its visit, or else as the rider did; hidden, a bay's card that is
-     * open closes, and the walk to it.
+     * Shows the parking spots as a link set them for its visit, or else as the rider did; hidden, a bay's card that is
+     * open closes, and the walk to it, and a bike app's spot's card, its bikes drawn as free ones ([mapStations]).
      */
     private fun showParking() {
         val value = linkShowsParking ?: chosenShowsParking
         if (value == _showsParking.value) return
         _showsParking.value = value
+        rebuildMapScooters()
         clearSelectionIfHidden()
     }
 

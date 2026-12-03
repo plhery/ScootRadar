@@ -25,9 +25,13 @@ export const CLOSE_UP_ZOOM = 18;
  */
 export const DOCKED_SHARE_ZOOM = 16;
 
-/** Whether a station's sign is drawn at this zoom. */
-export const drawsStationSign = (station: { docked_share?: boolean }, zoom: number): boolean =>
-  zoom >= (station.docked_share ? DOCKED_SHARE_ZOOM : CLOSE_UP_ZOOM);
+/**
+ * Whether a station's sign is drawn at this zoom, and with the Filters' Parking spots switched off (parking false) none
+ * of a bike app's parking spots (a virtual station, as Lime's or Pony's), as no scooter bay is: its bikes are drawn as
+ * free ones then. A dock, as Beryl's or Citi Bike's, is a station and not a parking spot, and is drawn either way.
+ */
+export const drawsStationSign = (station: { docked_share?: boolean; virtual?: boolean }, zoom: number, parking = true): boolean =>
+  (parking || !station.virtual) && zoom >= (station.docked_share ? DOCKED_SHARE_ZOOM : CLOSE_UP_ZOOM);
 
 /** A plain scooter, the nearest one of its app, or the one whose card is open. */
 export type LightKind = 'dot' | 'head' | 'selected';

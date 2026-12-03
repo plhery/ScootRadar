@@ -216,38 +216,49 @@ class ScooterBikeStationsTest {
     }
 
     /**
-     * Parking spots off in the Filters hides the operators' bays and closes the bay's card, and nothing else: the
-     * stations, Lime's and Pony's parking spots among them, and the vehicles stay (Desk [543], answer "filter").
+     * Parking spots off in the Filters hides the operators' bays and closes the bay's card, and the bike apps' parking
+     * spots, as Lime's and Pony's, whose card closes and whose bikes are then drawn as free ones (Desk [540]); a dock,
+     * as Beryl's, is a station and stays, and so do the vehicles (Desk [543], answer "filter").
      */
     @Test
-    fun parkingSpotsOffHidesTheBaysAloneAndClosesTheirCard() = runTest {
+    fun parkingSpotsOffHidesTheBaysAndTheBikeParkingSpotsButNotTheDocks() = runTest {
         val bay = ScooterParking(
             id = "lime:bay", provider = "lime", name = "Bay", latitude = centre.latitude, longitude = centre.longitude, mandatory = false,
         )
-        val spot = station.copy(id = "lime_zurich:spot", isVirtual = true)
-        val api = StubScooterAPI(ScooterResponse(vehicles = listOf(docked, free), parking = listOf(bay), stations = listOf(station, spot)))
+        val spot = station.copy(id = "lime_zurich:spot", name = "", isVirtual = true, docks = null)
+        val atSpot = bike(id = "at-spot").copy(stationID = spot.id)
+        val api = StubScooterAPI(
+            ScooterResponse(vehicles = listOf(docked, atSpot, free), parking = listOf(bay), stations = listOf(station, spot)),
+        )
         val model = makeController(api)
         model.setVehicleKinds(Both)
         model.updateViewport(region, zoom = 18, zoomLevel = 18.0)
         assertTrue(waitUntil { model.lastUpdated.value != null && !model.isLoading.value })
         assertEquals(listOf(bay), model.mapParking)
-        val vehicles = shown(model)
+        assertEquals(listOf(station, spot), model.mapStations)
+        assertEquals(setOf("free"), shown(model))
         model.selectParking(bay.id)
         assertEquals(ScooterDockContent.Parking(bay), model.dock)
 
         model.chooseShowsParking(false)
         assertTrue(model.mapParking.isEmpty())
         assertNull(model.selectedParkingID.value)
-        assertEquals(listOf(station, spot), model.mapStations)
-        assertEquals(vehicles, shown(model))
+        assertEquals(listOf(station), model.mapStations)
+        assertEquals(setOf("at-spot", "free"), shown(model))
         assertEquals(listOf(bay), model.parking.value)
 
         model.chooseShowsParking(true)
         assertEquals(listOf(bay), model.mapParking)
-        // A station's card stays open as the bays go.
+        assertEquals(listOf(station, spot), model.mapStations)
+        assertEquals(setOf("free"), shown(model))
+        // A spot's card closes as a bay's does; a dock's stays open.
         model.selectStation(spot.id)
         model.chooseShowsParking(false)
-        assertEquals(spot.id, model.selectedStationID.value)
+        assertNull(model.selectedStationID.value)
+        model.chooseShowsParking(true)
+        model.selectStation(station.id)
+        model.chooseShowsParking(false)
+        assertEquals(station.id, model.selectedStationID.value)
     }
 
     private fun TestScope.loaded(

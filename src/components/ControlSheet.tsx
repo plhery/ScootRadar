@@ -303,8 +303,9 @@ export default function ControlSheet({
             {rangeHelp && <p id={rangeHelpId} className="filter-help">{rangeHelp}</p>}
             {vehicles === 'both' && <p id={rangeScootersId} className="filter-help">{t('filter.rangeScooters')}</p>}
           </section>}
-          {/* The operators' parking bays, their P markers, which a rider looking for a vehicle alone may hide (GitHub
-              issue #16). Nothing else goes with them: a bike app's parking spot holds its bikes. */}
+          {/* The operators' parking spots, which a rider looking for a vehicle alone may hide (GitHub issue #16): the
+              scooter apps' bays, their P markers, and the bike apps' spots, whose bikes are then drawn as free ones
+              (Desk [540]). A dock, as Beryl's or Citi Bike's, is a station and stays. */}
           <section className="settings-section">
             <label className="zone-toggle filter-toggle">
               {t('filter.parking')}

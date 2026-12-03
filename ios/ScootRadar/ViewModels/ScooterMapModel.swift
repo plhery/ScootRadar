@@ -140,8 +140,8 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     private(set) var stations: [ScooterBikeStation] = []
     /// The bike stations drawn as signs (docs/bikes-beta.md, "Stations"): close up, where a light has its app's
     /// initials (isCloseUp), and a docked share's from two levels further out (ScooterMapLook.drawsSign); never with
-    /// Scooters chosen, of the apps shown and in view; and the station walked to wherever the map is. A bike docked at
-    /// one of them is counted on its sign rather than drawn itself.
+    /// Scooters chosen, of the apps shown and in view, and no app's parking spot with Parking spots off; and the station
+    /// walked to wherever the map is. A bike docked at one of them is counted on its sign rather than drawn itself.
     private(set) var mapStations: [ScooterBikeStation] = []
     var viewport = GeoBounds(region: ScooterMapStart.switzerland.region) {
         didSet {
@@ -415,11 +415,13 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
 
     /// The zones a scootradar.com link turned on or off (`zones`), ahead of the rider's and not kept.
     private var linkShowsZones: Bool?
-    /// The operators' parking bays over the map, their "P" signs, on unless Parking spots is turned off in the
-    /// Filters (issue #16; the website and Android have the same switch). Off hides every bay, the one walked to as
-    /// well, and closes a bay's card, which ends a walk to it. It hides nothing else: the bike stations, Lime's and
-    /// Pony's parking spots that hold bikes among them, are drawn from the stations, and the zones keep their own
-    /// switch in Settings. The rider's choice is counted in showParking; Reset turns it back on without counting it.
+    /// The operators' parking spots over the map, on unless Parking spots is turned off in the Filters (issue #16;
+    /// the website and Android have the same switch): the scooter apps' bays, their "P" signs, and the bike apps'
+    /// spots, Lime's and Pony's virtual stations (Desk [540]). Off hides every bay, the one walked to as well, and
+    /// closes a bay's card, which ends a walk to it; it hides every bike app's spot but the one walked to, its bikes
+    /// then drawn as free ones (mapStations). A dock, as Beryl's or Citi Bike's, is a station and stays, and the zones
+    /// keep their own switch in Settings. The rider's choice is counted in showParking; Reset turns it back on without
+    /// counting it.
     /// A link's (`parking`) shows ahead of the rider's while the app runs, as its minimum range does; the rider's
     /// choice and Reset are kept and end it.
     var showsParking: Bool { linkShowsParking ?? chosenShowsParking }
@@ -440,7 +442,13 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         let before = showsParking
         linkShowsParking = nil
         chosenShowsParking = shows
-        if showsParking != before { clearSelectionIfHidden() }
+        if showsParking != before { parkingDidChange() }
+    }
+
+    /// Parking spots turned on or off: the bike apps' spots are drawn or not, and a card no longer shown closes.
+    private func parkingDidChange() {
+        rebuildMapStations()
+        clearSelectionIfHidden()
     }
     /// What the zones' legend says.
     private(set) var zoneState = ScooterZoneState.off
@@ -1936,7 +1944,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
             refetchFilteredClusters()
         }
         if showsZones != zonesBefore { updateZones() }
-        if showsParking != parkingBefore { clearSelectionIfHidden() }
+        if showsParking != parkingBefore { parkingDidChange() }
         guard let origin = link.origin else {
             ScooterAnalytics.shared.track("link_open", result: "map")
             return
@@ -2086,6 +2094,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
             let latitude = (viewport.south + viewport.north) / 2
             next = stations.filter { station in
                 ScooterMapLook.drawsSign(of: station, zoomLevel: viewportZoomLevel, latitude: latitude)
+                    && (showsParking || !station.isVirtual)
                     && (allProvidersEnabled || station.providerInfo.map(enabledProviders.contains) == true)
                     && viewport.contains(latitude: station.latitude, longitude: station.longitude)
             }

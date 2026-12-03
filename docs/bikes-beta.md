@@ -77,7 +77,9 @@ returning, none for a virtual one) and its rental links. A docked bike keeps its
 `stations`, in vehicle mode only (zoom 16 and closer) when bikes are asked for, each with the bikes the answer's own
 vehicles count there (`bikes`, `ebikes`), so a provider or battery filter counts them as it shows them. A feed whose
 stations fail is logged `bike_stations_failed` and shows its bikes as free ones. The map draws them close in (zoom 18,
-where a bike has its app's initial), with Bikes or Both and for the apps shown, as signs in the app's colour with the
+where a bike has its app's initial), with Bikes or Both and for the apps shown, and a virtual one, an app's parking
+spot, only while the Filters' Parking spots is on (Desk [540], 3 December 2026: off, its bikes are drawn as free
+ones, where a dock stays), as signs in the app's colour with the
 bikes to rent on a short stem: hollow when empty, grey when closed, a dashed edge for a virtual one, ringed in blue
 with its name and walk beside while its card is open (src/components/MapComponent.tsx, createStationIcon). A bike
 docked at a station drawn is counted on its sign, not drawn itself, but for the one whose card is open; further out,

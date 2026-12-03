@@ -2556,41 +2556,46 @@ extension ScooterMapModelTests {
         XCTAssertTrue(makeModel().showsParking)
     }
 
-    /// Off hides every bay and closes a bay's card, and nothing else: a parking spot of Lime's that holds bikes is a
-    /// station, and stays, and so do the vehicles.
-    func testParkingSpotsOffHideTheBaysAndCloseTheirCardButLeaveStationsAndVehicles() async {
+    /// Off hides every bay and closes a bay's card, and every bike app's parking spot, as Lime's, whose bikes are then
+    /// drawn as free ones (Desk [540]); a dock, as Beryl's, is a station and stays, and the vehicles' count is the same.
+    func testParkingSpotsOffHideTheBaysAndTheBikeParkingSpotsButLeaveDocksAndVehicles() async {
         let bay = ScooterParking(id: "lime:bay", provider: "lime", name: "Bay",
             latitude: 47.3769, longitude: 8.5417, mandatory: false)
         let spot = ScooterBikeStation(id: "lime_zurich:1", provider: "lime", name: "Spot", latitude: 47.3769,
             longitude: 8.5417, isVirtual: true, bikes: 1, ebikes: 1, docks: nil)
+        let dock = ScooterBikeStation(id: "lime_zurich:2", provider: "lime", name: "Dock", latitude: 47.3766,
+            longitude: 8.5414, isVirtual: false, bikes: 1, ebikes: 1, docks: 3)
         let docked = scooter(id: "docked", provider: "lime", kind: .ebike, stationID: spot.id)
+        let atDock = scooter(id: "at-dock", provider: "lime", latitude: 47.3766, longitude: 8.5414, kind: .ebike,
+            stationID: dock.id)
         let parked = scooter(id: "parked", provider: "lime", latitude: 47.3772)
-        let api = StubScooterAPI(response: ScooterResponse(vehicles: [docked, parked], parking: [bay], stations: [spot]))
+        let api = StubScooterAPI(response: ScooterResponse(
+            vehicles: [docked, atDock, parked], parking: [bay], stations: [spot, dock]))
         let model = makeModel(api: api)
         model.vehicleChoice = .both
         model.updateViewport(zurichRegion, zoom: 18, zoomLevel: 18)
         let loaded = await waitUntil { await api.snapshot().calls >= 1 && model.lastUpdated != nil && !model.isLoading }
         XCTAssertTrue(loaded)
         XCTAssertEqual(model.mapParking, [bay])
-        XCTAssertEqual(model.mapStations, [spot])
-        let scooters = model.mapScooters
+        XCTAssertEqual(Set(model.mapStations.map(\.id)), [spot.id, dock.id])
+        XCTAssertEqual(Set(model.mapScooters.map(\.id)), ["lime:parked"])
         let count = model.visibleCount
 
-        model.selectParking(bay.id)
-        XCTAssertEqual(model.dock, .parking(bay))
+        model.selectStation(spot.id)
+        XCTAssertEqual(model.selectedStationID, spot.id)
 
         model.showParking(false)
         XCTAssertTrue(model.mapParking.isEmpty)
-        XCTAssertNil(model.selectedParkingID)
-        XCTAssertNil(model.selectedParking)
+        XCTAssertEqual(model.mapStations, [dock])
+        XCTAssertNil(model.selectedStationID)
         guard case .summary = model.dock else { return XCTFail("Expected the dock summary") }
-        XCTAssertEqual(model.mapStations, [spot])
-        XCTAssertEqual(model.mapScooters, scooters)
+        XCTAssertEqual(Set(model.mapScooters.map(\.id)), ["lime:docked", "lime:parked"])
         XCTAssertEqual(model.visibleCount, count)
 
         model.showParking(true)
         XCTAssertEqual(model.mapParking, [bay])
-        XCTAssertEqual(model.mapStations, [spot])
+        XCTAssertEqual(Set(model.mapStations.map(\.id)), [spot.id, dock.id])
+        XCTAssertEqual(Set(model.mapScooters.map(\.id)), ["lime:parked"])
     }
 
     /// Off, Parking spots leave no bay on the map, so the dock says nothing of them, nor of a link's parking=0; on,
