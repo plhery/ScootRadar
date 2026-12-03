@@ -69,7 +69,7 @@ class FiltersScreenshotTest(private val state: FiltersState, private val look: L
                 IosSheet(isPresented = true, onDismiss = {}, detents = state.detents, title = "Filters") { bottomInset ->
                     FilterSheetContent(
                         entries = state.entries,
-                        hasActiveFilters = state.minimumRange > 0 || state.entries.any { !it.isEnabled },
+                        hasActiveFilters = state.minimumRange > 0 || state.entries.any { !it.isEnabled } || state.showsParking == false,
                         showResults = state.showResults(),
                         bottomInset = bottomInset,
                         onToggle = {},
@@ -78,6 +78,7 @@ class FiltersScreenshotTest(private val state: FiltersState, private val look: L
                         minimumRange = state.minimumRange,
                         rangeUnit = ScooterRangeFilter.Unit.of(ScooterLanguage.current.locale),
                         rangeHelp = state.rangeHelp(),
+                        showsParking = state.showsParking,
                     )
                 }
             }
@@ -96,8 +97,8 @@ class FiltersScreenshotTest(private val state: FiltersState, private val look: L
 /**
  * The sheet's states: at the medium height a phone opens it at, at the large one a short phone does, with filters
  * chosen, with a provider not sharing data, where no provider operates, while the scooters are being found, and with
- * a minimum range in kilometres and in miles (issue #12), where every app in view gives a range, and where three
- * have scooters that only report their battery.
+ * a minimum range in kilometres and in miles (issue #12), where every app in view gives a range, where three
+ * have scooters that only report their battery, and with the parking bays switched off.
  */
 enum class FiltersState(
     val detents: List<SheetDetent> = listOf(SheetDetent.Medium, SheetDetent.Large),
@@ -109,6 +110,8 @@ enum class FiltersState(
     private val batteryRanges: Map<String, Int> = emptyMap(),
     /** How many scooters the map shows; null while it is finding them. */
     private val shown: Int? = 32,
+    /** The Parking spots switch; null for the sheet without it, as these pictures were taken before it. */
+    val showsParking: Boolean? = null,
 ) {
     Medium,
     Large(detents = listOf(SheetDetent.Large)),
@@ -135,6 +138,7 @@ enum class FiltersState(
         batteryRanges = mapOf("lime" to 11_500, "bolt" to 29_400, "voi" to 72_800),
         shown = 11,
     ),
+    ParkingOff(detents = listOf(SheetDetent.Large), showsParking = false),
     ;
 
     val fileName: String get() = name.replaceFirstChar { it.lowercase() }

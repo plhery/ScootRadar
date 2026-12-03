@@ -116,6 +116,34 @@ class ScooterMapEventsTest {
     }
 
     /**
+     * The Parking spots switch, as the website sends it: `parking_filter` with enabled or disabled. A switch already
+     * where it is sends nothing, nor does Reset's return to on, which is `filters_reset`.
+     */
+    @Test
+    fun theParkingFilterTellsWhetherTheBaysAreShown() = runTest {
+        val analytics = RecordingAnalytics()
+        val model = makeController(empty(), analytics = analytics)
+
+        model.chooseShowsParking(true)
+        model.chooseShowsParking(false)
+        model.chooseShowsParking(false)
+        model.resetFilters()
+        model.chooseShowsParking(false)
+        model.chooseShowsParking(true)
+
+        assertEquals(
+            listOf(
+                TrackedEvent("parking_filter", result = "disabled"),
+                TrackedEvent("filters_reset"),
+                TrackedEvent("parking_filter", result = "disabled"),
+                TrackedEvent("parking_filter", result = "enabled"),
+            ),
+            analytics.events,
+        )
+        assertTrue(model.showsParking.value)
+    }
+
+    /**
      * The minimum range in metres: a whole step of the slider's unit, sent a second after the slider's last step, so
      * that a drag across many is one choice. The units chosen in Settings send nothing.
      */

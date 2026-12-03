@@ -460,6 +460,7 @@ class ScooterMarkers(
                 controller.lastSeenProviders,
                 controller.isPausedForIdle,
                 controller.parking,
+                controller.showsParking,
                 controller.stations,
                 controller.viewport,
                 controller.viewportZoom,

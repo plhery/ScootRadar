@@ -849,6 +849,46 @@ class ScooterMapControllerTest {
         assertEquals(2, model.dockChips.firstOrNull()?.count)
     }
 
+    /**
+     * Parking spots is on at first, and off is kept on the device as the other filters are, across a new start of the
+     * app. Off is a filter: the search bar's badge and Reset say so, and Reset turns it on and forgets it.
+     */
+    @Test
+    fun parkingSpotsIsOnAtFirstKeptWhenOffAndTurnedOnByReset() = runTest {
+        val defaults = InMemoryScooterDefaults()
+        // A list the server cut short, which cannot say whether filters hide anything here.
+        val cut = ScooterResponse(
+            vehicles = emptyList(),
+            meta = ScooterResponseMetadata(partial = false, failedSources = emptyList(), truncated = true, totalVehicles = 4_000),
+        )
+        fun launch() = makeController(StubScooterAPI(cut), defaults = defaults)
+        val first = launch()
+        assertTrue(first.showsParking.value)
+        assertFalse(first.hasActiveFilters)
+
+        first.chooseShowsParking(false)
+        assertFalse(first.showsParking.value)
+        assertTrue(first.hasActiveFilters)
+        assertEquals(false, defaults.boolean(forKey = "map-parking"))
+
+        val second = launch()
+        assertFalse(second.showsParking.value)
+        assertTrue(second.hasActiveFilters)
+        second.updateViewport(zurichRegion, zoom = 16)
+        assertTrue(waitUntil { second.lastUpdated.value != null && !second.isLoading.value })
+        // The bays hidden hide no vehicle: an empty map is not the filters' doing.
+        assertFalse(second.dock is ScooterDockContent.FiltersHideEverything)
+        second.toggle(Lime)
+        assertTrue(second.dock is ScooterDockContent.FiltersHideEverything)
+        second.toggle(Lime)
+
+        second.resetFilters()
+        assertTrue(second.showsParking.value)
+        assertFalse(second.hasActiveFilters)
+        assertNull(defaults.boolean(forKey = "map-parking"))
+        assertTrue(launch().showsParking.value)
+    }
+
     @Test
     fun providerChoicePersistsAcrossModelInstances() = runTest {
         val defaults = InMemoryScooterDefaults()
@@ -3596,6 +3636,7 @@ class ScooterMapControllerTest {
         model.setMinimumRange(3_219)
         model.setMapStyle(AppleMapStyle.Satellite)
         model.setShowsZones(false)
+        model.chooseShowsParking(false)
         model.setAppearance(ScooterAppearance.Dark)
         model.toggle(Bird)
         model.setRideEstimateMinutes(20)
@@ -3617,7 +3658,7 @@ class ScooterMapControllerTest {
         val allowed = setOf(
             "minimum-range", "apple-map-style", "map-zones", "appearance", "disabled-providers",
             "ride-estimate-minutes-v1", "provider-ride-passes-v1", "has-located-once", "only-provider",
-            "providers-one-app-checked", "review-use-days", "review-last-use-day", "review-bad-day", "review-asked-version", "review-asked-day",
+            "providers-one-app-checked", "map-parking", "review-use-days", "review-last-use-day", "review-bad-day", "review-asked-version", "review-asked-day",
         )
         val keys = defaults.writes.map { it.substringBefore(" = ") }.toSet()
         assertTrue("Stored: $keys", allowed.containsAll(keys))

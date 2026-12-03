@@ -215,6 +215,41 @@ class ScooterBikeStationsTest {
         assertTrue(model.stationSubtitle(spot).isNotEmpty())
     }
 
+    /**
+     * Parking spots off in the Filters hides the operators' bays and closes the bay's card, and nothing else: the
+     * stations, Lime's and Pony's parking spots among them, and the vehicles stay (Desk [543], answer "filter").
+     */
+    @Test
+    fun parkingSpotsOffHidesTheBaysAloneAndClosesTheirCard() = runTest {
+        val bay = ScooterParking(
+            id = "lime:bay", provider = "lime", name = "Bay", latitude = centre.latitude, longitude = centre.longitude, mandatory = false,
+        )
+        val spot = station.copy(id = "lime_zurich:spot", isVirtual = true)
+        val api = StubScooterAPI(ScooterResponse(vehicles = listOf(docked, free), parking = listOf(bay), stations = listOf(station, spot)))
+        val model = makeController(api)
+        model.setVehicleKinds(Both)
+        model.updateViewport(region, zoom = 18, zoomLevel = 18.0)
+        assertTrue(waitUntil { model.lastUpdated.value != null && !model.isLoading.value })
+        assertEquals(listOf(bay), model.mapParking)
+        val vehicles = shown(model)
+        model.selectParking(bay.id)
+        assertEquals(ScooterDockContent.Parking(bay), model.dock)
+
+        model.chooseShowsParking(false)
+        assertTrue(model.mapParking.isEmpty())
+        assertNull(model.selectedParkingID.value)
+        assertEquals(listOf(station, spot), model.mapStations)
+        assertEquals(vehicles, shown(model))
+        assertEquals(listOf(bay), model.parking.value)
+
+        model.chooseShowsParking(true)
+        assertEquals(listOf(bay), model.mapParking)
+        // A station's card stays open as the bays go.
+        model.selectStation(spot.id)
+        model.chooseShowsParking(false)
+        assertEquals(spot.id, model.selectedStationID.value)
+    }
+
     private fun TestScope.loaded(
         kinds: ScooterVehicleKinds,
         parking: List<ScooterParking> = emptyList(),

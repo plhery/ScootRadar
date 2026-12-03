@@ -167,8 +167,12 @@ val ScooterMapController.availableProviders: List<ScooterProvider>
 val ScooterMapController.bikesHere: Boolean
     get() = vehicleKinds.value == ScooterVehicleKinds.Scooters && catalog.providers(viewport.value, bikes = true).isNotEmpty()
 
-/** A range minimum, an app switched off, or kinds of vehicle other than scooters alone. */
+/** A range minimum, an app switched off, kinds of vehicle other than scooters alone, or the parking bays hidden. */
 val ScooterMapController.hasActiveFilters: Boolean
+    get() = filtersVehicles || !showsParking.value
+
+/** The filters that hide vehicles: a range minimum, an app switched off, or kinds of vehicle other than scooters alone. */
+private val ScooterMapController.filtersVehicles: Boolean
     get() = minimumRange.value > 0 || !allProvidersSelected || vehicleKinds.value != ScooterVehicleKinds.Scooters
 
 /**
@@ -624,7 +628,8 @@ private val ScooterMapController.viewportIsLoaded: Boolean
 /** The filters and what they hide, when they are the reason the loaded area is empty. */
 private val ScooterMapController.hiddenByFilters: ScooterFilterSummary?
     get() {
-        if (!hasActiveFilters) return null
+        // The bays hidden hide no vehicle.
+        if (!filtersVehicles) return null
         // The response cannot tell how many scooters there are once the server filtered clustered data by
         // range or cut the list short.
         val isCountKnown = (queryMinimumRange ?: 0) == 0 &&

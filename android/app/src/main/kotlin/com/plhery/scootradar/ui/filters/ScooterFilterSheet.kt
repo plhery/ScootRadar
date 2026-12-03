@@ -27,6 +27,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -74,6 +75,7 @@ import com.plhery.scootradar.ui.dock.glassButton
 import com.plhery.scootradar.ui.dock.plainButton
 import com.plhery.scootradar.ui.rememberControllerChanges
 import com.plhery.scootradar.ui.settings.FormSegmentedRow
+import com.plhery.scootradar.ui.settings.FormToggleRow
 import com.plhery.scootradar.ui.sheet.SheetBarButton
 import com.plhery.scootradar.ui.sheet.SheetTitleBar
 import com.plhery.scootradar.ui.theme.CapsuleShape
@@ -95,8 +97,9 @@ import kotlin.math.roundToInt
 // (ui.md UI-060, UI-062, UI-064 to UI-066, UI-175).
 
 /**
- * Filters: the kinds of vehicle shown, in beta, the minimum range, the filters' only minimum, and the providers shown,
- * which change the map at once, with Reset in the bar and the button that closes the sheet on what the map now shows.
+ * Filters: the kinds of vehicle shown, in beta, the minimum range, the filters' only minimum, whether the parking bays
+ * are drawn, and the providers shown, which change the map at once, with Reset in the bar and the button that closes
+ * the sheet on what the map now shows.
  */
 @Composable
 fun ScooterFilterSheet(
@@ -109,6 +112,7 @@ fun ScooterFilterSheet(
     val changes = rememberControllerChanges(controller)
     val minimumRange by controller.minimumRange.collectAsState()
     val kinds by controller.vehicleKinds.collectAsState()
+    val showsParking by controller.showsParking.collectAsState()
     // The range's steps are in the units lengths are written in, on Automatic the phone's region's, which may
     // change while the filters are open.
     val language by controller.language.collectAsState()
@@ -144,6 +148,8 @@ fun ScooterFilterSheet(
         inPopover = inPopover,
         kinds = kinds,
         onChooseKinds = controller::chooseVehicleKinds,
+        showsParking = showsParking,
+        onChooseParking = controller::chooseShowsParking,
     )
 }
 
@@ -177,6 +183,12 @@ internal fun FilterSheetContent(
      */
     kinds: ScooterVehicleKinds? = null,
     onChooseKinds: (ScooterVehicleKinds) -> Unit = {},
+    /**
+     * Whether the operators' parking bays are drawn, the Parking spots switch; null for a sheet without it, as the
+     * filters' pictures from before it are.
+     */
+    showsParking: Boolean? = null,
+    onChooseParking: (Boolean) -> Unit = {},
 ) {
     val colors = scootColors
     Column(if (inPopover) Modifier.fillMaxWidth() else Modifier.fillMaxSize()) {
@@ -202,6 +214,7 @@ internal fun FilterSheetContent(
                     }
                     RangeFilter(minimumRange, rangeUnit, help, onChoose = onChooseRange)
                 }
+                if (showsParking != null) ParkingFilter(showsParking, onChoose = onChooseParking)
                 ProviderFilters(entries, kinds ?: ScooterVehicleKinds.Scooters, onToggle = onToggle)
             }
         }
@@ -266,6 +279,18 @@ private fun VehicleKindsFilter(kinds: ScooterVehicleKinds, onChoose: (ScooterVeh
                 modifier = Modifier.padding(horizontal = 4.dp),
             )
         }
+    }
+}
+
+/**
+ * Parking spots, a switch on a card of its own as the Vehicles control is, which Settings' toggle rows draw: TalkBack
+ * reads the row as one switch, "Parking spots", on or off, and a tap anywhere on it flips it.
+ */
+@Composable
+private fun ParkingFilter(isOn: Boolean, onChoose: (Boolean) -> Unit) {
+    val shape = SquircleShape(16.dp)
+    Box(Modifier.fillMaxWidth().clip(shape).background(scootColors.secondarySystemGroupedBackground)) {
+        FormToggleRow(localized("Parking spots"), isOn, onChoose)
     }
 }
 

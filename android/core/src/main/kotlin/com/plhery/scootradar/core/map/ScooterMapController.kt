@@ -197,9 +197,14 @@ class ScooterMapController(
     private val _parking = MutableStateFlow<List<ScooterParking>>(emptyList())
     val parking: StateFlow<List<ScooterParking>> = _parking.asStateFlow()
 
-    /** The bays drawn on the map: zoom 16 and closer, for the providers that are shown, and the bay walked to wherever the map is. */
+    /**
+     * The bays drawn on the map: zoom 16 and closer, for the providers that are shown, and the bay walked to wherever the
+     * map is; none while Parking spots is off in the Filters, the bay walked to neither, as its card closes and the walk
+     * with it.
+     */
     val mapParking: List<ScooterParking>
         get() {
+            if (!showsParking.value) return emptyList()
             val shown = if (viewportZoom.value < 16) {
                 mutableListOf()
             } else {
@@ -451,6 +456,14 @@ class ScooterMapController(
     /** The operators' zones over the map, on unless turned off in Settings. */
     private val _showsZones = MutableStateFlow(defaults.boolean(forKey = SHOWS_ZONES_KEY) ?: true)
     val showsZones: StateFlow<Boolean> = _showsZones.asStateFlow()
+
+    /**
+     * The operators' parking bays on the map, their "P" markers: on, as before, unless Parking spots is switched off
+     * in the Filters (Desk [543], answer "filter"; issue #16), and kept like the other filters. Off is a filter Reset
+     * turns back on. The bike stations stay, Lime's and Pony's parking spots among them, as they hold bikes to rent.
+     */
+    private val _showsParking = MutableStateFlow(defaults.boolean(forKey = SHOWS_PARKING_KEY) ?: true)
+    val showsParking: StateFlow<Boolean> = _showsParking.asStateFlow()
 
     /** What the zones' legend says. */
     internal val _zoneState = MutableStateFlow(ScooterZoneState.Off)
@@ -947,6 +960,25 @@ class ScooterMapController(
         fetchIfNeeded(viewport.value, debounce = true)
     }
 
+    /**
+     * The rider's choice in the Filters sheet's Parking spots switch, counted as `parking_filter` as on the website;
+     * Reset's return to on sends `filters_reset` alone.
+     */
+    fun chooseShowsParking(value: Boolean) {
+        if (value == showsParking.value) return
+        analytics?.track("parking_filter", result = if (value) "enabled" else "disabled")
+        setShowsParking(value)
+    }
+
+    /** Shows the parking bays or hides them, which closes a bay's card that is open, and the walk to it. */
+    private fun setShowsParking(value: Boolean) {
+        if (value == showsParking.value) return
+        _showsParking.value = value
+        // On, every app's start, is no choice to keep, as Scooters is not.
+        if (value) defaults.removeObject(forKey = SHOWS_PARKING_KEY) else defaults.set(false, forKey = SHOWS_PARKING_KEY)
+        clearSelectionIfHidden()
+    }
+
     /** The minimum range changed, or the unit it is read in, or the kinds of vehicle shown. */
     private fun filtersDidChange() {
         rebuildMapScooters()
@@ -1272,6 +1304,7 @@ class ScooterMapController(
         val minimumChanged = minimumRange.value != 0
         assignMinimumRange(0)
         setEnabledProviders(ScooterProvider.entries.toSet())
+        setShowsParking(true)
         if (vehicleKinds.value != ScooterVehicleKinds.Scooters) {
             setVehicleKinds(ScooterVehicleKinds.Scooters)
         } else if (minimumChanged) {
@@ -2153,6 +2186,7 @@ class ScooterMapController(
         private const val UNITS_KEY = "units"
         private const val MAP_STYLE_KEY = "apple-map-style"
         private const val SHOWS_ZONES_KEY = "map-zones"
+        private const val SHOWS_PARKING_KEY = "map-parking"
         private const val APPEARANCE_KEY = "appearance"
         private const val DISABLED_PROVIDERS_KEY = "disabled-providers"
         /** The provider on where it is the only one, kept beside those turned off since 10 November 2026. */

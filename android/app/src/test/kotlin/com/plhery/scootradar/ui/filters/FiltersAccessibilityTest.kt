@@ -11,6 +11,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsEnabled
@@ -20,6 +21,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -296,13 +298,41 @@ class FiltersAccessibilityTest {
                 ScooterFilterSheet(model, bottomInset = 0.dp, onDone = {})
             }
         }
-        assertEquals("Providers", afterTheSlider())
+        // The sheet's Parking spots switch comes between the range and the providers.
+        assertEquals("Parking spots", afterTheSlider())
 
         compose.onNodeWithContentDescription("Range").performSemanticsAction(SemanticsActions.SetProgress) { it(6f) }
         assertEquals("Scooters that only report a battery need at least 53% (Lime). $neither", afterTheSlider())
 
         compose.runOnIdle { model.toggle(ScooterProvider.Lime) }
         assertEquals(neither, afterTheSlider())
+    }
+
+    /**
+     * Parking spots is one switch for TalkBack, read by its name and on or off as Settings' switches are, and a tap
+     * anywhere on its row flips it. Off is a filter, which Reset turns back on.
+     */
+    @Test
+    fun parkingSpotsIsOneSwitchThatResetTurnsBackOn() {
+        val model = controllers.make(EmptyScooterAPI, defaults = zonesOffDefaults())
+        compose.setContent {
+            ScootTheme(dark = false, reduceMotion = true) {
+                ScooterFilterSheet(model, bottomInset = 0.dp, onDone = {})
+            }
+        }
+        val switch = compose.onNode(role(Role.Switch))
+        val node = switch.fetchSemanticsNode()
+        assertEquals(listOf("Parking spots"), node.config[SemanticsProperties.Text].map { it.text })
+        assertTrue(node.children.isEmpty())
+        switch.assert(SemanticsMatcher.expectValue(SemanticsProperties.ToggleableState, ToggleableState.On))
+        compose.onNode(hasText("Reset")).assertIsNotEnabled()
+
+        switch.performClick()
+        switch.assert(SemanticsMatcher.expectValue(SemanticsProperties.ToggleableState, ToggleableState.Off))
+        assertFalse(model.showsParking.value)
+        compose.onNode(hasText("Reset")).assertIsEnabled().performClick()
+        switch.assert(SemanticsMatcher.expectValue(SemanticsProperties.ToggleableState, ToggleableState.On))
+        assertTrue(model.showsParking.value)
     }
 
     /**
