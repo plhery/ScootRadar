@@ -249,6 +249,8 @@ export interface DockInput {
   unfilteredCount: number | null;
   /** Scooters chosen in a town of bikes alone, as Paris (nothingToShow.ts): the card offers its bikes. */
   bikesHere?: boolean;
+  /** False with Parking spots turned off in the filters: the bays are not shown, nor any notice of them. */
+  parking?: boolean;
   /**
    * What the map shows (bikes in beta), whose words the dock speaks: "12 bikes on this map", "No vehicles here";
    * scooters when absent. It filters nothing itself: an empty view of bikes is empty, not hidden by a filter.
@@ -393,7 +395,9 @@ function dockNotices(input: DockInput, health: ProviderHealth): DockNotice[] {
       text: { key: 'dock.truncated', numbers: { shown: input.representedCount, total: meta.totalVehicles } },
     });
   }
-  if (meta?.parkingStatus === 'failed' || meta?.parkingStatus === 'partial') {
+  if (input.parking === false) {
+    // No bays on the map, so nothing to say of them.
+  } else if (meta?.parkingStatus === 'failed' || meta?.parkingStatus === 'partial') {
     notices.push({ kind: 'parking', text: { key: 'dock.parkingUnavailable' } });
   } else if (meta?.parkingStatus === 'stale') {
     notices.push({ kind: 'parking', text: { key: 'dock.parkingStale' } });

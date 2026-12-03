@@ -1034,6 +1034,7 @@ export default function Home() {
     viewportProviders: availableProviders,
     viewportCenter,
     bikesHere,
+    parking: parkingOn,
     // Night bans and off seasons are the scooters': with bikes alone the dock says neither.
     curfews: vehicleMode === 'bike' ? [] : rules.curfews,
     seasonalPause: vehicleMode === 'bike' ? undefined : coverage?.seasonalPause,

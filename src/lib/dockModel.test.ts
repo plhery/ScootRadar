@@ -471,6 +471,13 @@ describe('dock notices', () => {
     expect(summary({ meta: meta({ parkingStatus: 'skipped' }) }).notices).toEqual([]);
   });
 
+  it('says nothing of the parking bays with Parking spots turned off', () => {
+    expect(summary({ meta: meta({ parkingStatus: 'failed' }), parking: false }).notices).toEqual([]);
+    expect(summary({ meta: meta({ parkingStatus: 'stale' }), parking: false }).notices).toEqual([]);
+    expect(summary({ meta: meta({ parkingStatus: 'stale' }), parking: true }).notices)
+      .toEqual([{ kind: 'parking', text: { key: 'dock.parkingStale' } }]);
+  });
+
   it('lists them in a fixed order, one line each', () => {
     expect(summary({
       meta: meta({ failedSources: ['hopp'], truncated: true, totalVehicles: 9000, parkingStatus: 'stale' }),
