@@ -729,6 +729,24 @@ Lime's feeds for Nogent-sur-Marne (`nogent`, 118 e-bikes) and Les Lilas (`leslil
 on 3 December 2026 Lime Paris's feed, on the map as `lime_fr_paris`, listed 118 bikes in Nogent's spread and 28 in
 Les Lilas's under other ids, so they would show each bike twice.
 
+### Not added: Bird Barcelona
+
+Bird's e-bikes in Barcelona, from its public feed (`https://mds.bird.co/gbfs/v2/public/barcelona/gbfs.json`, GBFS
+2.3), whose stations file their vehicles under its scooter type (docs/portuguese-spanish-icelandic-scooter-feeds.md,
+"Vehicle types"). Read on 3 December 2026 at 00:02 UTC, then at 12:30 and 12:45 UTC (13:30 and 13:45 in Barcelona),
+either side of one of the feed's 15-minute updates. At 12:30 its vehicle status listed 248 e-bikes of its one bicycle
+type, 150 rentable and 98 disabled, none at a station; its 3,587 virtual stations held 463 vehicles, all of the scooter
+type, and 105 of the 150 rentable e-bikes stood within 20 m of one of them.
+
+- **Not ridden.** Its ids change at each update, so the bikes were matched by place. From 12:30 to 12:45 no e-bike
+  stood anywhere new: 244 of the 248 had not moved and 4 (1 rentable) left the list. From 00:02 to 12:30, 242 of 263
+  stayed within 50 m and 6 stood somewhere new. The stations' counts moved by 5 in the quarter hour: 2 vehicles left
+  and 3 arrived.
+- **Not clean either way.** A `bikesOnly` entry would read the vehicle status alone, without counting a bike twice or
+  showing a scooter, but would show about 150 bikes nobody rode. Reading the stations too would count most of those
+  bikes twice and show the rest as scooters. So it stays out, as Beryl's dormant schemes do. Barcelona's bikes on the
+  map are Bicing's, nextbike's and Lime's.
+
 ### Then: Blue-bike
 
 Blue-bike's stations in Belgium as a docked share (`bluebike_be_belgium`, `https://api.delijn.be/gbfs/gbfs.json`),
