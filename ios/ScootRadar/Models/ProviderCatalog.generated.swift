@@ -12671,6 +12671,8 @@ enum ScooterCountryCatalog {
         ("NO: Kartverket boundaries · CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"),
         ("NO: Skyss map", "https://www.skyss.no/"),
         ("UK: Beryl · CDLA-Permissive-2.0", "https://cdla.dev/permissive-2-0/"),
+        ("UK: Santander Cycles · Powered by TfL Open Data", "https://tfl.gov.uk/corporate/terms-and-conditions/transport-data-service"),
+        ("UK: Contains OS data © Crown copyright and database rights 2016 and Geomni UK Map data © and database rights [2019]", "https://tfl.gov.uk/corporate/terms-and-conditions/transport-data-service"),
         ("UK: ONS boundaries · OGL v3.0", "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"),
         ("PT: DGT boundaries · CC BY 4.0", "https://www.dgterritorio.gov.pt/cartografia/cartografia-tematica/caop"),
         ("DE/SE: Qick map", "https://www.qickscooters.com/"),

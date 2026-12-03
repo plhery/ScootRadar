@@ -2484,6 +2484,22 @@ map adds Antwerpen, Liège, Charleroi, Namur and Dinant in Belgium; see
 Bergen, where no operator publishes a feed, come from its rider map, signed
 in, as in Europe (see [the Lime catalog](docs/lime-app-map.md)).
 
+Since 2 December 2026, Santander Cycles' docking stations in London come from
+TfL's open [BikePoint API](https://api.tfl.gov.uk/BikePoint), with no key, one
+request a collection for all of them (`src/lib/tflBikePoint.ts`), far below the
+500 calls a minute its licence allows. TfL licenses it under its
+[transport data service terms](https://tfl.gov.uk/corporate/terms-and-conditions/transport-data-service),
+read on 3 December 2026: version 2.0 of the Open Government Licence with TfL's
+amendments, which allows copying, publishing and use in an app, commercial
+included, with two statements: "Powered by TfL Open Data" and "Contains OS
+data © Crown copyright and database rights 2016 and Geomni UK Map data © and
+database rights [2019]". The map's credits give both, linked to those terms,
+since 3 December 2026. They forbid suggesting TfL's endorsement, using its logos
+outside its branding guidelines, and scraping the Santander Cycles website,
+which ScootRadar doesn't read. The terms say the licence applies from
+registration; the cache reads the API without registering, and registering for
+a key at TfL's API portal is the user's call.
+
 Since 28 October 2026, Ryde's scooters in Bergen, about 4,700, come from the
 map that Skyss, Vestland's public transport authority, shows in its travel
 app to riders who have not signed in. The user asked for it on 27 October.

@@ -428,7 +428,9 @@ is a docked share whose feed links no station or bike, unless said:
   counted 8,377 bikes (745 e-bikes) and 10,443 empty docks at 798 docking stations at 22:46 UTC on 1 December 2026,
   last updated a minute before, and links no station. Its only app is TfL Santander Cycles, Lyft's (App Store
   6748404131, `com.lyft.android.londonapp`, from 17 November 2026), not the Lyft app, so it is a provider of its own,
-  as Bike Share Toronto is. Its red, #e22e27 on its icon (4.5 to 1), is darkened to #d92b24 (4.9).
+  as Bike Share Toronto is. Its red, #e22e27 on its icon (4.5 to 1), is darkened to #d92b24 (4.9). The map's
+  credits give the two statements TfL's licence asks for, "Powered by TfL Open Data" and its Ordnance Survey and
+  Geomni notice, since 3 December 2026 (DATA_SOURCES.md, "Belgium, Norway and the United Kingdom").
 
   Its collector is written (src/lib/tflBikePoint.ts): an entry with `tflBikePoint` and `dockedBikes` is read from
   BikePoint, its `discoveryUrl`, and not from a GBFS discovery. Each Place is read as a GBFS docked share's station:

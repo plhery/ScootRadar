@@ -193,10 +193,12 @@
       "featuredCities": ["gb:Bristol", "gb:Liverpool", "gb:Nottingham", "gb:Leeds", "gb:Brighton", "gb:Bournemouth"],
       "credits": {
         "code": "UK",
-        "attribution": "United Kingdom: Beryl GBFS, CDLA-Permissive-2.0 (https://cdla.dev/permissive-2-0/), Bolt, Dott GBFS; Voi authenticated rider map; Lime authenticated rider map; Brighton & Hove's no-ride streets and skate parks traced on OpenStreetMap, ODbL; GeoNames city coordinates, CC BY 4.0",
+        "attribution": "United Kingdom: Beryl GBFS, CDLA-Permissive-2.0 (https://cdla.dev/permissive-2-0/), Bolt, Dott GBFS; Voi authenticated rider map; Lime authenticated rider map; Brighton & Hove's no-ride streets and skate parks traced on OpenStreetMap, ODbL; GeoNames city coordinates, CC BY 4.0; Santander Cycles from TfL's BikePoint API: Powered by TfL Open Data. Contains OS data (c) Crown copyright and database rights 2016 and Geomni UK Map data (c) and database rights [2019]",
         "gbfs": ["Bolt", "Dott"],
         "links": [
           { "label": "UK: Beryl · CDLA-Permissive-2.0", "href": "https://cdla.dev/permissive-2-0/" },
+          { "label": "UK: Santander Cycles · Powered by TfL Open Data", "href": "https://tfl.gov.uk/corporate/terms-and-conditions/transport-data-service" },
+          { "label": "UK: Contains OS data © Crown copyright and database rights 2016 and Geomni UK Map data © and database rights [2019]", "href": "https://tfl.gov.uk/corporate/terms-and-conditions/transport-data-service" },
           { "label": "UK: ONS boundaries · OGL v3.0", "href": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" },
           { "label": "UK: Voi map", "href": "https://www.voi.com/" },
           { "label": "UK: Lime map", "href": "https://www.li.me/" },
