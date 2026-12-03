@@ -1396,7 +1396,7 @@ export default function Home() {
         onThemeChange={next => { track('map_style', { style: next }); chooseSetting('theme'); setTheme(next); }}
         onMapStyleChange={next => { track('map_style', { style: next }); chooseSetting('map'); setMapStyle(next); }}
         onZonesChange={next => { track('zones_toggle', { enabled: next }); chooseSetting('zones'); setZonesOn(next); }}
-        onParkingChange={next => { track('parking_filter', { enabled: next }); chooseSetting('parking'); setParkingOn(next); }}
+        onParkingChange={next => { track('parking_filter', { result: next ? 'enabled' : 'disabled' }); chooseSetting('parking'); setParkingOn(next); }}
       />
 
       <LocationHelpSheet open={locationHelpOpen} onClose={() => setLocationHelpOpen(false)} />
