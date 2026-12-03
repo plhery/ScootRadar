@@ -472,8 +472,15 @@ describe('the countries of data/countries.json', () => {
       .toBe('voi_us_app_384: a feed of bikes alone is a public feed or Lime\'s or Voi\'s rider map, and has no limeAppRegion');
     expect(bikesOnlyProblem([{ ...voiZone, provider: 'dott' }], cities))
       .toBe('voi_us_app_384: a feed of bikes alone is a public feed or Lime\'s or Voi\'s rider map, and has no voiAppZone');
-    expect(bikesOnlyProblem([{ ...system, country: 'CH' }], cities))
-      .toBe('lyft_us_san_francisco: Switzerland\'s bikes come from its open data, or PubliBike\'s own station list (velospotStations)');
+    // In Switzerland, whose open data gives the rider maps' operators' bikes, a public feed, as nextbike's and Donkey's.
+    expect(bikesOnlyProblem([{ ...limeGroup, country: 'CH' }], cities))
+      .toBe('lime_us_app_san_francisco_000: Switzerland\'s open data gives its rider maps\' bikes; its other bikes come from a public feed or PubliBike\'s own station list (velospotStations)');
+    expect(bikesOnlyProblem([{ ...voiZone, country: 'CH' }], cities))
+      .toBe('voi_us_app_384: Switzerland\'s open data gives its rider maps\' bikes; its other bikes come from a public feed or PubliBike\'s own station list (velospotStations)');
+    const thun = { id: 'donkey_ch_thun', provider: 'donkey', country: 'CH', city: 'Thun', timeZone: 'Europe/Zurich', center: [46.758, 7.628],
+      bounds: { south: 46.7232, north: 46.7902, west: 7.5892, east: 7.6743 },
+      discoveryUrl: 'https://stables.donkey.bike/api/public/gbfs/3.0/donkey_thun/gbfs.json', bikesOnly: true, bikeStations: true };
+    expect(bikesOnlyProblem([thun], cities)).toBeNull();
     // PubliBike's station bikes, read from its app's station list, a docked share's: in a Swiss area, by its name, or in
     // a town of bikes alone, whose middle is in none of them.
     const bern = { id: 'ch:bern', name: 'Bern', country: 'CH', center: [46.948, 7.4474], bounds: { south: 46.9, west: 7.35, north: 47, east: 7.55 } };

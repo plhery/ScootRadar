@@ -177,12 +177,20 @@ PubliBike does not publish a redistribution license for these endpoints; its
 license questions to PubliBike. Responses advertise a 500-request limit without
 documenting the time window, so the app caches each for 30 seconds.
 
+sharedmobility.ch lists neither nextbike nor Donkey Republic. Their Swiss bikes
+come from the operators' own public GBFS feeds, as in the other countries, since
+3 December 2026: nextbike Switzerland (Luzern and around) and invia BikeShare
+(Chur) from `gbfs.nextbike.net`, and Donkey Republic's Geneva, Neuchâtel, Thun,
+Yverdon-les-Bains and Kreuzlingen systems from `stables.donkey.bike`, in
+`data/swiss-scooter-feeds.json` (docs/bikes-catalog-plan.md, "Then: nextbike and
+Donkey in Switzerland").
+
 Lime's Kloten zone, a region apart from its Zürich and Opfikon zones, is in no
 feed either, nor is its Sion zone. Since 28 October 2026 the cache reads both
 from Lime's rider map, signed in, as in Europe (see
 [the Lime catalog](docs/lime-app-map.md)), from Switzerland's catalog,
 `data/swiss-scooter-feeds.json`, which holds only such app maps and
-PubliBike's station bikes (above), reported as `switzerland` in `meta.sources`. Their scooters count under the towns' areas
+the station bikes of PubliBike, nextbike and Donkey (above), reported as `switzerland` in `meta.sources`. Their scooters count under the towns' areas
 with the dataset's: Kloten's, and Sion's, which only Lime serves, its zone and
 1 km around it, centred on GeoNames' coordinates for the town (CC BY 4.0).
 `SCOOTER_ALWAYS_FAST=CH`, which stands for the dataset, Hopp and PubliBike,

@@ -641,7 +641,7 @@ reserved, within the areas.
   33 were empty that evening (Aalborg, Odense, Malmö, Budapest, Reykjavik, Plymouth and others) and the rest had a few
   bikes each (Worthing 29, Milton Park 22, Ochtrup 15, Augsburg 12, Valenciennes 7, the same 4 in Oxford's and eleven
   Cotswold systems); its Dutch and Liechtenstein systems have no catalog, and its six Swiss ones (Geneva, Thun and
-  others) are left for now. Its systems of Bamberg, Regensburg, Regensburg-Straubing, Kelheim, Ergolding, Neutraubling
+  others) were left until 3 December 2026 ("Then: nextbike and Donkey in Switzerland"). Its systems of Bamberg, Regensburg, Regensburg-Straubing, Kelheim, Ergolding, Neutraubling
   and Obertraubling are views of Bayern Komplett's 273 bikes, read once through `bayern_komplett`, and `kielsmile` one of
   Kiel's.
 
@@ -684,8 +684,8 @@ within the areas, and nextbike's few vehicles of another kind (a scooter on Used
 - **Not added:** nextbike's other 127 systems, read between 19:50 and 20:05 UTC: 42 no longer served (404; 23 Polish,
   Warsaw's Veturilo among them, 16 Czech, 2 British, 1 Croatian), 22 empty, and 59 with fewer than 100 bikes each
   (2,424 in all), but four: MOBIbike in Dresden (1,752 bikes), left with Dresden's other work; nextbike Switzerland
-  (1,246) and invia BikeShare in Chur (314), left for now as Donkey's Swiss systems are; and MV-Rad (382), spread across
-  Mecklenburg-Vorpommern, whose towns are still to draw.
+  (1,246) and invia BikeShare in Chur (314), left as Donkey's Swiss systems were until 3 December 2026 ("Then: nextbike
+  and Donkey in Switzerland"); and MV-Rad (382), spread across Mecklenburg-Vorpommern, whose towns are still to draw.
 
 ### Third push: HELLO CYCLING and docomo
 
@@ -778,6 +778,35 @@ stations, all installed and renting, 287 of them reported within the hour.
   of its own, "NL: OV-fiets · openOV · CC BY-SA 3.0". The apps know the country from the version after 1.5.5.
 
 With a Dutch catalog, Cooltra and Check, and Lime's Dutch towns (docs/lime-app-map.md), are each an entry in it.
+
+### Then: nextbike and Donkey in Switzerland
+
+Seven station feeds of two providers the apps know since 1.5.5, in Switzerland, switched on on the website alone on
+3 December 2026, so that 1.5.6 stays as built: nextbike's `nextbike_ch` ("nextbike Switzerland", Luzern and around)
+and `nextbike_ms` (invia BikeShare in Chur), and Donkey Republic's Geneva, Neuchâtel, Thun, Yverdon-les-Bains and
+Kreuzlingen systems, each its operator's own public GBFS feed as in the other countries. Read at about 03:00 UTC.
+
+- **Why Switzerland's rule changed.** Its bikes alone came only from PubliBike's station list (`velospotStations`),
+  as its open data, sharedmobility.ch, gives the other operators' bikes. It lists neither nextbike nor Donkey (the
+  cache reads its Bird, Bolt, Dott, Lime and Voi systems), so their bikes were in no feed of ours. A Swiss system of
+  bikes alone may now be a public feed too, but not a rider map, whose operators' bikes the open data gives
+  (`bikesOnlyProblem` in scripts/country-catalog.mjs).
+- **Entries.** `nextbike_ch_ch`, `nextbike_ch_ms`, `donkey_ch_geneva`, `donkey_ch_neuchatel`, `donkey_ch_thun`,
+  `donkey_ch_yverdon` and `donkey_ch_kreuzlingen` in data/swiss-scooter-feeds.json, `bikesOnly` and `bikeStations`,
+  read by the cache's nextbike and Donkey readers like their systems elsewhere, at the pace of the Swiss catalog's
+  other feeds (`switzerland`, not the open data's `SCOOTER_ALWAYS_FAST`).
+- **Towns.** 15 towns of bikes alone, none in a Swiss scooter area. Each is its stations' spread plus about 500 m,
+  where they held 20 bikes or more. Donkey's are one town each, its stations 2.5 km or less apart: Genève 1,344 bikes
+  at 481 stations across the canton, Neuchâtel 276 (Vaumarcus to Cressier, along the lake), Thun 236,
+  Yverdon-les-Bains 141 and Kreuzlingen 64. nextbike Switzerland's stations, 2.5 km apart, run from Stans to Hochdorf,
+  so each counts in its nearest town within 8 km: Luzern 698, Stans 148, Sursee 130, Hochdorf 85, Sarnen 62, Sempach
+  61, Wolhusen 33 and Altdorf 32. invia's: Chur 262 and Landquart 53. The generated catalogs have 364 towns of bikes
+  alone where 1.5.6 has 349.
+- **Left out by the boxes:** 16 bikes: Donkey Neuchâtel's 6 and Geneva's 5 (EPI La Combe), and nextbike's 5 more than
+  8 km from a town. Not added: Donkey Sion (empty), EPFL's 4 bikes in Lausanne and MV-Rad (above).
+- **What a rider sees.** On the website, the stations with Bikes chosen, and with Scooters chosen in one of these
+  towns the dock offers its bikes, as in Paris. The apps from 1.5.5 show the stations from the API wherever the map
+  is; the towns come up in their search, and their bike areas in their provider list, from the release after 1.5.6.
 
 ## Decisions for the user
 

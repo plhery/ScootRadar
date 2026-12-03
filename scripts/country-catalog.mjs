@@ -179,8 +179,9 @@ export function scooterCities(swissAreas, systems, countries) {
   const samePause = (a, b) => a === b || (!!a && !!b && a.from === b.from && a.until === b.until && a.timeZone === b.timeZone);
   for (const system of systems) {
     for (const area of system.areas ?? [system]) {
-      // A Swiss app map counts in its town's area, which is already one (swissCatalogProblem), and so do PubliBike's
-      // station bikes there; theirs elsewhere are towns of bikes alone, as Fribourg (bikesOnlyProblem).
+      // A Swiss app map counts in its town's area, which is already one (swissCatalogProblem), and so do Swiss bikes
+      // alone there, PubliBike's, nextbike's and Donkey's; theirs elsewhere are towns of bikes alone, as Fribourg and
+      // Luzern (bikesOnlyProblem).
       if (system.country === 'CH' && swissAreas.some(swiss => swiss.city === area.city)) continue;
       const region = areaRegion(system, area);
       const id = cityId(system.country, region, area.city);
@@ -498,11 +499,12 @@ function metresBetween([lat1, lng1], [lat2, lng2]) {
  * the towns where it lists no Lime, as Kloten, and of those it would otherwise lose with
  * sharedmobility.ch, as Zürich (LIME_STANDBY_MARKETS in src/lib/feedCoverage.ts). Each names an
  * area's town, its centre within that area's bounds, and its scooters count there (regionalCityId
- * in src/lib/regionalScooterSystems.ts). Its other entry, PubliBike's station bikes, is bikes alone (bikesOnlyProblem).
+ * in src/lib/regionalScooterSystems.ts). Its other entries, PubliBike's, nextbike's and Donkey's station bikes, are
+ * bikes alone (bikesOnlyProblem).
  */
 export function swissCatalogProblem(systems, swissAreas) {
   for (const system of systems) {
-    // PubliBike's station bikes are bikes alone (bikesOnlyProblem).
+    // PubliBike's, nextbike's and Donkey's station bikes are bikes alone (bikesOnlyProblem).
     if (system.country !== 'CH' || system.bikesOnly) continue;
     if (!system.limeAppMap) return `${system.id}: Switzerland's catalog lists only Lime app maps`;
     for (const area of system.areas ?? [system]) {
@@ -518,11 +520,11 @@ export function swissCatalogProblem(systems, swissAreas) {
 
 /**
  * Why a system of bikes alone (bikesOnly in src/lib/regionalScooterSystems.ts) is not where it may be,
- * or null. It reads a public feed, Lime's rider map (a market of data/lime-app-regions.json whose zones
- * are its e-bikes', as Dresden's) or Voi's (a zone of its map, `voiAppZone`, read for its e-bikes alone, as
- * Dresden's), outside Switzerland, whose open data gives its towns' bikes, but for PubliBike's station bikes,
- * read from its app's station list (velospotStations), whose towns are Switzerland's areas, by their names, or
- * towns of bikes alone. Each of its
+ * or null. It reads a public feed, as nextbike's and Donkey's in Switzerland too, Lime's rider map (a market of
+ * data/lime-app-regions.json whose zones are its e-bikes', as Dresden's) or Voi's (a zone of its map, `voiAppZone`,
+ * read for its e-bikes alone, as Dresden's), outside Switzerland, whose open data gives the bikes of the rider
+ * maps' operators, or PubliBike's station bikes, read from its app's station list (velospotStations). A Swiss
+ * system's towns are Switzerland's areas, by their names, or towns of bikes alone. Each of its
  * service areas is either a town the catalogs have for their scooters, `cities`, by its id, where its bikes
  * count, or a town of bikes alone, as Paris, which no scooter system names: a bike town (REGIONAL_BIKE_CITIES),
  * no wider than a town may be, whose middle is in no scooter town of its country, or it would most likely be
@@ -544,8 +546,8 @@ export function bikesOnlyProblem(systems, cities) {
     if (system.bikesOnly !== true) return `${system.id}: bikesOnly is true or left out`;
     if (system.velospotStations !== undefined && (system.velospotStations !== true || system.country !== 'CH' ||
       system.dockedBikes !== true)) return `${system.id}: velospotStations is true, in Switzerland, on a docked share`;
-    if (system.country === 'CH' && !system.velospotStations) {
-      return `${system.id}: Switzerland's bikes come from its open data, or PubliBike's own station list (velospotStations)`;
+    if (system.country === 'CH' && (system.limeAppMap !== undefined || system.voiAppZone !== undefined)) {
+      return `${system.id}: Switzerland's open data gives its rider maps' bikes; its other bikes come from a public feed or PubliBike's own station list (velospotStations)`;
     }
     const riderMapKeys = system.provider === 'lime' && system.limeAppMap === true ? limeKeys
       : system.provider === 'voi' && typeof system.voiAppZone === 'string' ? voiKeys : new Set();

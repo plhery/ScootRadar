@@ -396,6 +396,273 @@
       "velospotStations": true
     },
     {
+      "id": "nextbike_ch_ch",
+      "provider": "nextbike",
+      "city": "Luzern",
+      "timeZone": "Europe/Zurich",
+      "center": [
+        47.0502,
+        8.3093
+      ],
+      "bounds": {
+        "south": 46.8667,
+        "north": 47.2175,
+        "west": 8.0514,
+        "east": 8.6514
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ch/gbfs.json",
+      "areas": [
+        {
+          "city": "Luzern",
+          "center": [
+            47.0502,
+            8.3093
+          ],
+          "bounds": {
+            "south": 47.0035,
+            "north": 47.1123,
+            "west": 8.2275,
+            "east": 8.3976
+          }
+        },
+        {
+          "city": "Stans",
+          "center": [
+            46.958,
+            8.366
+          ],
+          "bounds": {
+            "south": 46.8881,
+            "north": 47.0076,
+            "west": 8.3,
+            "east": 8.4203
+          }
+        },
+        {
+          "city": "Sursee",
+          "center": [
+            47.1712,
+            8.1112
+          ],
+          "bounds": {
+            "south": 47.1338,
+            "north": 47.2175,
+            "west": 8.0514,
+            "east": 8.1454
+          }
+        },
+        {
+          "city": "Hochdorf",
+          "center": [
+            47.168,
+            8.292
+          ],
+          "bounds": {
+            "south": 47.1176,
+            "north": 47.2124,
+            "west": 8.2715,
+            "east": 8.3604
+          }
+        },
+        {
+          "city": "Sarnen",
+          "center": [
+            46.8961,
+            8.2457
+          ],
+          "bounds": {
+            "south": 46.8765,
+            "north": 46.9296,
+            "west": 8.218,
+            "east": 8.2676
+          }
+        },
+        {
+          "city": "Sempach",
+          "center": [
+            47.1355,
+            8.1924
+          ],
+          "bounds": {
+            "south": 47.0661,
+            "north": 47.1657,
+            "west": 8.1316,
+            "east": 8.2278
+          }
+        },
+        {
+          "city": "Wolhusen",
+          "center": [
+            47.0597,
+            8.0739
+          ],
+          "bounds": {
+            "south": 47.051,
+            "north": 47.093,
+            "west": 8.0617,
+            "east": 8.1426
+          }
+        },
+        {
+          "city": "Altdorf",
+          "center": [
+            46.8805,
+            8.6442
+          ],
+          "bounds": {
+            "south": 46.8667,
+            "north": 46.8971,
+            "west": 8.6219,
+            "east": 8.6514
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_ch_ms",
+      "provider": "nextbike",
+      "city": "Chur",
+      "timeZone": "Europe/Zurich",
+      "center": [
+        46.8508,
+        9.532
+      ],
+      "bounds": {
+        "south": 46.8254,
+        "north": 46.9866,
+        "west": 9.4596,
+        "east": 9.583
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ms/gbfs.json",
+      "areas": [
+        {
+          "city": "Chur",
+          "center": [
+            46.8508,
+            9.532
+          ],
+          "bounds": {
+            "south": 46.8254,
+            "north": 46.8822,
+            "west": 9.4596,
+            "east": 9.5542
+          }
+        },
+        {
+          "city": "Landquart",
+          "center": [
+            46.967,
+            9.554
+          ],
+          "bounds": {
+            "south": 46.9303,
+            "north": 46.9866,
+            "west": 9.5467,
+            "east": 9.583
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "donkey_ch_geneva",
+      "provider": "donkey",
+      "city": "Genève",
+      "timeZone": "Europe/Zurich",
+      "center": [
+        46.2044,
+        6.1432
+      ],
+      "bounds": {
+        "south": 46.1396,
+        "north": 46.3001,
+        "west": 6.0263,
+        "east": 6.2368
+      },
+      "discoveryUrl": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_ge/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "donkey_ch_neuchatel",
+      "provider": "donkey",
+      "city": "Neuchâtel",
+      "timeZone": "Europe/Zurich",
+      "center": [
+        46.99,
+        6.9293
+      ],
+      "bounds": {
+        "south": 46.9252,
+        "north": 47.0568,
+        "west": 6.8085,
+        "east": 7.0464
+      },
+      "discoveryUrl": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_neuchatel/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "donkey_ch_thun",
+      "provider": "donkey",
+      "city": "Thun",
+      "timeZone": "Europe/Zurich",
+      "center": [
+        46.758,
+        7.628
+      ],
+      "bounds": {
+        "south": 46.7232,
+        "north": 46.7902,
+        "west": 7.5892,
+        "east": 7.6743
+      },
+      "discoveryUrl": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_thun/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "donkey_ch_yverdon",
+      "provider": "donkey",
+      "city": "Yverdon-les-Bains",
+      "timeZone": "Europe/Zurich",
+      "center": [
+        46.7785,
+        6.6412
+      ],
+      "bounds": {
+        "south": 46.756,
+        "north": 46.7959,
+        "west": 6.6094,
+        "east": 6.6649
+      },
+      "discoveryUrl": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_yverdon-les-bains/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "donkey_ch_kreuzlingen",
+      "provider": "donkey",
+      "city": "Kreuzlingen",
+      "timeZone": "Europe/Zurich",
+      "center": [
+        47.6458,
+        9.1783
+      ],
+      "bounds": {
+        "south": 47.6217,
+        "north": 47.6641,
+        "west": 9.126,
+        "east": 9.2529
+      },
+      "discoveryUrl": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_kreuzlingen/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
       "id": "lime_ch_app_kloten",
       "provider": "lime",
       "city": "Kloten",
