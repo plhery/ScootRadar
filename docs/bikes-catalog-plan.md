@@ -717,6 +717,10 @@ about 500 m, Rollegem and Kooigem in it, so it is a bike area of Kortrijk, Hoppy
 to the south and east: 665 bike area boxes in the generated catalogs. Lime Brussels's feed listed 2 vehicles at its
 2,134 racks the same night, so it is left out.
 
+Lime's feeds for Nogent-sur-Marne (`nogent`, 118 e-bikes) and Les Lilas (`leslilas`, 25) are not added: at 00:25 UTC
+on 3 December 2026 Lime Paris's feed, on the map as `lime_fr_paris`, listed 118 bikes in Nogent's spread and 28 in
+Les Lilas's under other ids, so they would show each bike twice.
+
 ## Decisions for the user
 
 1. **Bike towns with Scooters chosen:** found by search, with a dock that offers bikes. Answered: the user approved
