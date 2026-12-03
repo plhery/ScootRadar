@@ -721,6 +721,34 @@ Lime's feeds for Nogent-sur-Marne (`nogent`, 118 e-bikes) and Les Lilas (`leslil
 on 3 December 2026 Lime Paris's feed, on the map as `lime_fr_paris`, listed 118 bikes in Nogent's spread and 28 in
 Les Lilas's under other ids, so they would show each bike twice.
 
+### Then: Blue-bike
+
+Blue-bike's stations in Belgium as a docked share (`bluebike_be_belgium`, `https://api.delijn.be/gbfs/gbfs.json`),
+`bikesOnly` and `dockedBikes`, once the user said to show it (Desk [542], 3 December 2026). Read at 00:51 UTC on
+3 December: 3,535 bikes at 336 stations, all installed and renting, its one type a bicycle without assistance.
+
+- **Old station times.** 70 stations, 1,882 of the bikes among them, Gent-Sint-Pieters, Leuven, Brugge, Oostende and
+  Antwerpen-Centraal's, last reported between 2023 and 2025. Their counts are live all the same: between reads at
+  00:27 and 00:51 UTC, 2 of those 70 changed their count, with the same old times, where none of the other 266 did. So
+  the reader keeps them, as it keeps every docked share's stations, without reading `last_reported`. Lyft's Portland
+  (310 of 312 stations) and Chicago (900 of 2,085, its public racks) have such old times too, so a rule on them would
+  empty Portland.
+- **Places to return.** Blue-bike gives each station's capacity as its free docks (257 of its 266 recent stations,
+  and all 70 others), so the card's places to return are the station's size. A bike goes back where it was taken
+  in any case, but in Gent's and Leuven's transport regions and at Brussels Airport.
+- **Towns.** 33 areas, each its stations' spread plus about 500 m: 13 in the towns that already held its stations
+  (Gent, Antwerpen, Mechelen, Bruxelles with Brussels Airport past its box, Oostende, Kortrijk, Sint-Niklaas, Zele
+  with Lokeren, Mons, Namur, Liège, Blankenberge and Westhoek's De Panne), and 20 new towns of bikes alone, where its
+  stations 2.5 km or less apart held 20 bikes or more: Leuven (with Heverlee, Herent and Wijgmaal), Hasselt, Deinze,
+  Brugge, Geel, Vilvoorde, Aarschot, Diest, Roeselare, Tienen, Lier, Mol, Nazareth, Dendermonde, Eeklo, Halle,
+  Aalst, Herentals, Aalter and Wetteren. 2,573 bikes at 189 stations in them, read by the cache's reader. The
+  generated catalogs have 273 towns of bikes alone where they had 253, and 698 bike area boxes where they had 665.
+- **Left out by the boxes:** 148 stations with 969 bikes in 131 places, none of them with 20 bikes (Waregem,
+  Oudenaarde, Knokke, Gavere and Lochristi had 18 or 19, most others 5 to 10, at a village's railway station).
+  Each would be a town or area of its own to draw.
+
+NS OV-fiets, the other answer of [542], waits for a Dutch catalog: the Netherlands are no country of ours yet.
+
 ## Decisions for the user
 
 1. **Bike towns with Scooters chosen:** found by search, with a dock that offers bikes. Answered: the user approved
@@ -740,3 +768,5 @@ Les Lilas's under other ids, so they would show each bike twice.
    1 December 2026, Blue-bike (`https://api.delijn.be/gbfs/gbfs.json`, on De Lijn's API, GBFS 2.3) 3,509 at 333.
    Both are in data/providers.json for 1.5.5 (`ovfiets` and `bluebike`, above), their feeds held: whether the map shows
    them as docked shares waits for the user (Desk [542]), and a yes needs only their feeds, not another release.
+   Answered on 3 December 2026 (Desk [542], show): Blue-bike is on the map ("Then: Blue-bike"), and OV-fiets waits
+   for a Dutch catalog.

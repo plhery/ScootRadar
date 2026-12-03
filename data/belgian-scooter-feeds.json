@@ -529,6 +529,457 @@
       "dockedBikes": true
     },
     {
+      "id": "bluebike_be_belgium",
+      "country": "BE",
+      "provider": "bluebike",
+      "city": "Gent",
+      "timeZone": "Europe/Brussels",
+      "center": [
+        51.0543,
+        3.7174
+      ],
+      "bounds": {
+        "south": 50.4501,
+        "north": 51.3164,
+        "west": 2.5945,
+        "east": 5.573
+      },
+      "discoveryUrl": "https://api.delijn.be/gbfs/gbfs.json",
+      "areas": [
+        {
+          "city": "Gent",
+          "center": [
+            51.0543,
+            3.7174
+          ],
+          "bounds": {
+            "south": 50.9899,
+            "north": 51.1181,
+            "west": 3.6414,
+            "east": 3.81
+          }
+        },
+        {
+          "city": "Leuven",
+          "center": [
+            50.8798,
+            4.7159
+          ],
+          "bounds": {
+            "south": 50.8423,
+            "north": 50.9604,
+            "west": 4.6632,
+            "east": 4.7643
+          }
+        },
+        {
+          "city": "Antwerpen",
+          "center": [
+            51.2211,
+            4.3997
+          ],
+          "bounds": {
+            "south": 51.1588,
+            "north": 51.286,
+            "west": 4.3426,
+            "east": 4.5024
+          }
+        },
+        {
+          "city": "Mechelen",
+          "center": [
+            51.0281,
+            4.4794
+          ],
+          "bounds": {
+            "south": 50.9975,
+            "north": 51.0396,
+            "west": 4.4638,
+            "east": 4.4969
+          }
+        },
+        {
+          "city": "Hasselt",
+          "center": [
+            50.932,
+            5.327
+          ],
+          "bounds": {
+            "south": 50.9116,
+            "north": 50.9587,
+            "west": 5.3193,
+            "east": 5.398
+          }
+        },
+        {
+          "city": "Deinze",
+          "center": [
+            50.9782,
+            3.5338
+          ],
+          "bounds": {
+            "south": 50.9737,
+            "north": 50.9869,
+            "west": 3.5185,
+            "east": 3.5409
+          }
+        },
+        {
+          "city": "Bruxelles",
+          "center": [
+            50.8467,
+            4.3525
+          ],
+          "bounds": {
+            "south": 50.8311,
+            "north": 50.9138,
+            "west": 4.3266,
+            "east": 4.4929
+          }
+        },
+        {
+          "city": "Brugge",
+          "center": [
+            51.197,
+            3.2187
+          ],
+          "bounds": {
+            "south": 51.1923,
+            "north": 51.2015,
+            "west": 3.2089,
+            "east": 3.2259
+          }
+        },
+        {
+          "city": "Geel",
+          "center": [
+            51.1688,
+            4.9888
+          ],
+          "bounds": {
+            "south": 51.148,
+            "north": 51.1733,
+            "west": 4.9566,
+            "east": 5.0081
+          }
+        },
+        {
+          "city": "Oostende",
+          "center": [
+            51.2253,
+            2.9197
+          ],
+          "bounds": {
+            "south": 51.2238,
+            "north": 51.2328,
+            "west": 2.9185,
+            "east": 2.9328
+          }
+        },
+        {
+          "city": "Kortrijk",
+          "center": [
+            50.8279,
+            3.2649
+          ],
+          "bounds": {
+            "south": 50.8192,
+            "north": 50.829,
+            "west": 3.2558,
+            "east": 3.2725
+          }
+        },
+        {
+          "city": "Vilvoorde",
+          "center": [
+            50.9239,
+            4.4322
+          ],
+          "bounds": {
+            "south": 50.9194,
+            "north": 50.9284,
+            "west": 4.4251,
+            "east": 4.4393
+          }
+        },
+        {
+          "city": "Aarschot",
+          "center": [
+            50.9847,
+            4.823
+          ],
+          "bounds": {
+            "south": 50.9793,
+            "north": 51.0101,
+            "west": 4.8158,
+            "east": 4.8719
+          }
+        },
+        {
+          "city": "Diest",
+          "center": [
+            50.9928,
+            5.0517
+          ],
+          "bounds": {
+            "south": 50.978,
+            "north": 50.9973,
+            "west": 5.032,
+            "east": 5.0698
+          }
+        },
+        {
+          "city": "Roeselare",
+          "center": [
+            50.9495,
+            3.1306
+          ],
+          "bounds": {
+            "south": 50.945,
+            "north": 50.954,
+            "west": 3.1234,
+            "east": 3.1377
+          }
+        },
+        {
+          "city": "Tienen",
+          "center": [
+            50.808,
+            4.9267
+          ],
+          "bounds": {
+            "south": 50.8027,
+            "north": 50.8172,
+            "west": 4.9192,
+            "east": 4.9484
+          }
+        },
+        {
+          "city": "Lier",
+          "center": [
+            51.1358,
+            4.5615
+          ],
+          "bounds": {
+            "south": 51.1207,
+            "north": 51.1403,
+            "west": 4.5543,
+            "east": 4.59
+          }
+        },
+        {
+          "city": "Mol",
+          "center": [
+            51.1906,
+            5.1154
+          ],
+          "bounds": {
+            "south": 51.1767,
+            "north": 51.1951,
+            "west": 5.1052,
+            "east": 5.1226
+          }
+        },
+        {
+          "city": "Nazareth",
+          "center": [
+            50.9607,
+            3.6278
+          ],
+          "bounds": {
+            "south": 50.9521,
+            "north": 50.9718,
+            "west": 3.5903,
+            "east": 3.6653
+          }
+        },
+        {
+          "city": "Sint-Niklaas",
+          "center": [
+            51.165,
+            4.1395
+          ],
+          "bounds": {
+            "south": 51.1669,
+            "north": 51.1759,
+            "west": 4.1364,
+            "east": 4.1507
+          }
+        },
+        {
+          "city": "Zele",
+          "center": [
+            51.0892,
+            4.0141
+          ],
+          "bounds": {
+            "south": 51.0686,
+            "north": 51.1119,
+            "west": 3.9796,
+            "east": 4.049
+          }
+        },
+        {
+          "city": "Dendermonde",
+          "center": [
+            51.0228,
+            4.0987
+          ],
+          "bounds": {
+            "south": 51.0183,
+            "north": 51.0273,
+            "west": 4.0915,
+            "east": 4.1058
+          }
+        },
+        {
+          "city": "Eeklo",
+          "center": [
+            51.181,
+            3.5747
+          ],
+          "bounds": {
+            "south": 51.1765,
+            "north": 51.1889,
+            "west": 3.5584,
+            "east": 3.5819
+          }
+        },
+        {
+          "city": "Halle",
+          "center": [
+            50.7338,
+            4.2405
+          ],
+          "bounds": {
+            "south": 50.7293,
+            "north": 50.7383,
+            "west": 4.2334,
+            "east": 4.2476
+          }
+        },
+        {
+          "city": "Aalst",
+          "center": [
+            50.9429,
+            4.0386
+          ],
+          "bounds": {
+            "south": 50.9384,
+            "north": 50.9475,
+            "west": 4.0315,
+            "east": 4.0476
+          }
+        },
+        {
+          "city": "Herentals",
+          "center": [
+            51.1811,
+            4.8293
+          ],
+          "bounds": {
+            "south": 51.1766,
+            "north": 51.1856,
+            "west": 4.8221,
+            "east": 4.8365
+          }
+        },
+        {
+          "city": "Aalter",
+          "center": [
+            51.0926,
+            3.4486
+          ],
+          "bounds": {
+            "south": 51.0814,
+            "north": 51.0971,
+            "west": 3.4414,
+            "east": 3.4561
+          }
+        },
+        {
+          "city": "Wetteren",
+          "center": [
+            51.0019,
+            3.8835
+          ],
+          "bounds": {
+            "south": 50.997,
+            "north": 51.0064,
+            "west": 3.8751,
+            "east": 3.8906
+          }
+        },
+        {
+          "city": "Mons",
+          "center": [
+            50.4542,
+            3.9567
+          ],
+          "bounds": {
+            "south": 50.4501,
+            "north": 50.4591,
+            "west": 3.9334,
+            "east": 3.9475
+          }
+        },
+        {
+          "city": "Namur",
+          "center": [
+            50.4669,
+            4.86746
+          ],
+          "bounds": {
+            "south": 50.4641,
+            "north": 50.4731,
+            "west": 4.8549,
+            "east": 4.869
+          }
+        },
+        {
+          "city": "Liège",
+          "center": [
+            50.6326,
+            5.5797
+          ],
+          "bounds": {
+            "south": 50.6212,
+            "north": 50.6302,
+            "west": 5.5588,
+            "east": 5.573
+          }
+        },
+        {
+          "city": "Blankenberge",
+          "center": [
+            51.3131,
+            3.1316
+          ],
+          "bounds": {
+            "south": 51.3074,
+            "north": 51.3164,
+            "west": 3.1263,
+            "east": 3.1407
+          }
+        },
+        {
+          "city": "Westhoek",
+          "center": [
+            51.0961,
+            2.6367
+          ],
+          "bounds": {
+            "south": 51.0729,
+            "north": 51.0819,
+            "west": 2.5945,
+            "east": 2.6088
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
       "id": "donkey_be_antwerp",
       "country": "BE",
       "provider": "donkey",
