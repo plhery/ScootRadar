@@ -27,6 +27,7 @@ function sheetProps(overrides: Partial<Props> = {}): Props {
     theme: 'auto',
     mapStyle: 'calm',
     zones: false,
+    parking: true,
     onClose: vi.fn(),
     onMinRangeChange: vi.fn(),
     onProviderToggle: vi.fn(),
@@ -35,6 +36,7 @@ function sheetProps(overrides: Partial<Props> = {}): Props {
     onThemeChange: vi.fn(),
     onMapStyleChange: vi.fn(),
     onZonesChange: vi.fn(),
+    onParkingChange: vi.fn(),
     ...overrides,
   };
 }
@@ -495,6 +497,22 @@ describe('ControlSheet settings', () => {
 
     rerender({ panel: 'settings', mapStyle: 'detailed' });
     expect(pressed(map)).toEqual(['Calm:false', 'Detailed:true']);
+  });
+
+  it('offers the parking bays as a switch in the filters, before the providers, on until turned off', () => {
+    const { props, rerender } = renderSheet();
+    const parking = screen.getByRole('switch', { name: 'Parking spots' });
+    expect(parking).toBeChecked();
+    // Between the vehicles and the providers, as in the apps.
+    expect(screen.getByRole('group', { name: 'Vehicles' }).compareDocumentPosition(parking) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(parking.compareDocumentPosition(screen.getByRole('group', { name: 'Providers' })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    fireEvent.click(parking);
+    expect(props.onParkingChange).toHaveBeenCalledExactlyOnceWith(false);
+    rerender({ parking: false });
+    expect(parking).not.toBeChecked();
+    // Not a setting: the settings panel has no such switch.
+    rerender({ panel: 'settings' });
+    expect(screen.queryByRole('switch', { name: 'Parking spots' })).toBeNull();
   });
 
   it('offers the operators\' zones as a switch, off until turned on', () => {

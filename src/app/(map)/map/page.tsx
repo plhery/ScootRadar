@@ -196,7 +196,7 @@ function loadParamsFromStorage(): ClientParams | null {
 /** What the link sets, and the settings saved on this device. */
 function readUrlParams(): { link: ClientParams; saved: ClientParams | null } {
   if (typeof window === 'undefined') {
-    return { link: { origin: null, minRange: undefined, theme: undefined, map: undefined, zones: undefined, vehicles: undefined }, saved: null };
+    return { link: { origin: null, minRange: undefined, theme: undefined, map: undefined, zones: undefined, vehicles: undefined, parking: undefined }, saved: null };
   }
   // A launch from the home screen has no link: the settings are those saved. The address then shows them once
   // they are set.
@@ -270,6 +270,8 @@ export default function Home() {
   const [mapStyle, setMapStyle] = useState<MapStyleName>('calm');
   // The operators' zones: on unless turned off in the settings or by a link.
   const [zonesOn, setZonesOn] = useState(true);
+  // The operators' parking bays: on unless turned off in the filters or by a link (GitHub issue #16).
+  const [parkingOn, setParkingOn] = useState(true);
   // What the map shows, chosen at the top of the filters: scooters alone, the default, bikes, or both, in beta
   // (docs/bikes-beta.md). With bikes alone the range minimum, a scooter's, is kept but neither applied nor sent.
   const [vehicleMode, setVehicleMode] = useState<VehicleMode>('scooter');
@@ -363,6 +365,7 @@ export default function Home() {
     if (params.map) setMapStyle(params.map);
     if (params.zones !== undefined) setZonesOn(params.zones);
     if (params.vehicles) setVehicleMode(params.vehicles);
+    if (params.parking !== undefined) setParkingOn(params.parking);
 
     // Preserve old shared links without persisting their coordinates again.
     // It opens there at once, as the covered city below does: not at the zoom of all of Switzerland, which
@@ -415,17 +418,17 @@ export default function Home() {
   // Sync state to URL + localStorage
   useEffect(() => {
     if (!preferencesReady) return;
-    const p = serializeClientParams({ minRange: rangeMinimum, theme, map: mapStyle, zones: zonesOn, vehicles: vehicleMode }, linkSettings.only);
+    const p = serializeClientParams({ minRange: rangeMinimum, theme, map: mapStyle, zones: zonesOn, vehicles: vehicleMode, parking: parkingOn }, linkSettings.only);
     const qs = addressQuery(p);
     const newUrl = qs ? `?${qs}` : window.location.pathname;
     window.history.replaceState(null, '', newUrl);
 
     // Persist to localStorage for PWA home screen launches
     const stored: Record<string, string> = {};
-    settingsToSave({ minRange: rangeMinimum, theme, map: mapStyle, zones: zonesOn, vehicles: vehicleMode }, linkSettings.saved, linkSettings.only)
+    settingsToSave({ minRange: rangeMinimum, theme, map: mapStyle, zones: zonesOn, vehicles: vehicleMode, parking: parkingOn }, linkSettings.saved, linkSettings.only)
       .forEach((v, k) => { stored[k] = v; });
     saveParamsToStorage(stored);
-  }, [rangeMinimum, theme, mapStyle, zonesOn, vehicleMode, linkSettings, preferencesReady]);
+  }, [rangeMinimum, theme, mapStyle, zonesOn, vehicleMode, parkingOn, linkSettings, preferencesReady]);
 
   /* eslint-enable react-hooks/set-state-in-effect */
 
@@ -600,8 +603,10 @@ export default function Home() {
     setMinRange(0);
     chooseSetting('vehicles');
     setVehicleMode('scooter');
+    chooseSetting('parking');
+    setParkingOn(true);
     setEnabledProviders(new Set(Object.keys(PROVIDERS)));
-  }, [chooseSetting, setVehicleMode]);
+  }, [chooseSetting, setParkingOn, setVehicleMode]);
 
   // The range minimum, judged as the cache judges it: a scooter that says only its battery by its battery
   // times how far a full one takes its app's, the latest answer's batteryRanges (range.ts). Every bike passes.
@@ -704,12 +709,13 @@ export default function Home() {
     display_name: [searchedPlace.title, searchedPlace.subtitle].filter(Boolean).join(', '),
   }, [searchedPlace]);
 
-  // Like the scooters: only the bays of the providers switched on, inside the exact viewport.
+  // Like the scooters: only the bays of the providers switched on, inside the exact viewport, and none with Parking
+  // spots turned off in the filters.
   const visibleParking = useMemo<ParkingLocation[]>(() => {
-    if (!viewportBounds || viewportZoom < PARKING_MIN_ZOOM) return [];
+    if (!parkingOn || !viewportBounds || viewportZoom < PARKING_MIN_ZOOM) return [];
     return parking.filter(location => enabledProviders.has(location.provider) &&
       viewportContainsPoint(viewportBounds, location.lat, location.lng));
-  }, [enabledProviders, parking, viewportBounds, viewportZoom]);
+  }, [enabledProviders, parking, parkingOn, viewportBounds, viewportZoom]);
 
   // A bike station's sign from the zoom where bikes get their initials, as bays, and a docked share's from zoom 16: only
   // of the providers switched on, in view, and never with scooters alone (docs/bikes-beta.md, "Stations"). Further out
@@ -966,7 +972,7 @@ export default function Home() {
   [coverage, vehicleMode, viewportBounds]);
   const showBikes = () => { track('vehicles_filter', { result: 'bike' }); chooseSetting('vehicles'); setVehicleMode('bike'); };
   // Bikes, or both, count as a filter: Reset puts the map back to scooters.
-  const hasActiveFilters = vehicleMode !== 'scooter' || appliedRange > 0 ||
+  const hasActiveFilters = vehicleMode !== 'scooter' || appliedRange > 0 || !parkingOn ||
     availableProviders.some(provider => !enabledProviders.has(provider));
 
   // On the right side of the 180° line when the view crosses it.
@@ -1381,6 +1387,7 @@ export default function Home() {
         theme={theme}
         mapStyle={mapStyle}
         zones={zonesOn}
+        parking={parkingOn}
         onMinRangeChange={next => { chooseSetting('minRange'); setMinRange(next); }}
         onVehiclesChange={next => { track('vehicles_filter', { result: next }); chooseSetting('vehicles'); setVehicleMode(next); }}
         onProviderToggle={handleProviderToggle}
@@ -1388,6 +1395,7 @@ export default function Home() {
         onThemeChange={next => { track('map_style', { style: next }); chooseSetting('theme'); setTheme(next); }}
         onMapStyleChange={next => { track('map_style', { style: next }); chooseSetting('map'); setMapStyle(next); }}
         onZonesChange={next => { track('zones_toggle', { enabled: next }); chooseSetting('zones'); setZonesOn(next); }}
+        onParkingChange={next => { track('parking_filter', { enabled: next }); chooseSetting('parking'); setParkingOn(next); }}
       />
 
       <LocationHelpSheet open={locationHelpOpen} onClose={() => setLocationHelpOpen(false)} />

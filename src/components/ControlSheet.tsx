@@ -97,6 +97,8 @@ interface ControlSheetProps {
   mapStyle: MapStyleName;
   /** The operators' zones over the map, a preview. */
   zones: boolean;
+  /** The operators' parking bays on the map, from street level: on unless turned off in the filters. */
+  parking: boolean;
   onClose: () => void;
   /** In metres, a whole step of the units in use, as the slider moves. */
   onMinRangeChange: (meters: number) => void;
@@ -106,6 +108,7 @@ interface ControlSheetProps {
   onThemeChange: (theme: ThemeName) => void;
   onMapStyleChange: (style: MapStyleName) => void;
   onZonesChange: (zones: boolean) => void;
+  onParkingChange: (parking: boolean) => void;
 }
 
 export default function ControlSheet({
@@ -123,6 +126,7 @@ export default function ControlSheet({
   theme,
   mapStyle,
   zones,
+  parking,
   onClose,
   onMinRangeChange,
   onVehiclesChange,
@@ -131,6 +135,7 @@ export default function ControlSheet({
   onThemeChange,
   onMapStyleChange,
   onZonesChange,
+  onParkingChange,
 }: ControlSheetProps) {
   const i18n = useI18n();
   const { t, locale, localeChoice, unitsRegion, units, setUnits, formatNumber } = i18n;
@@ -298,6 +303,19 @@ export default function ControlSheet({
             {rangeHelp && <p id={rangeHelpId} className="filter-help">{rangeHelp}</p>}
             {vehicles === 'both' && <p id={rangeScootersId} className="filter-help">{t('filter.rangeScooters')}</p>}
           </section>}
+          {/* The operators' parking bays, their P markers, which a rider looking for a vehicle alone may hide (GitHub
+              issue #16). Nothing else goes with them: a bike app's parking spot holds its bikes. */}
+          <section className="settings-section">
+            <label className="zone-toggle filter-toggle">
+              {t('filter.parking')}
+              <input
+                type="checkbox"
+                role="switch"
+                checked={parking}
+                onChange={event => { selectionFeedback(); onParkingChange(event.currentTarget.checked); }}
+              />
+            </label>
+          </section>
           <section className="settings-section">
             <h3>{t('filter.providers')}</h3>
             <div className="settings-group provider-options" role="group" aria-label={t('filter.providers')}>

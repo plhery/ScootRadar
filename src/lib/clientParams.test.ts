@@ -144,7 +144,7 @@ describe('client params', () => {
 
   it('saves the settings shown but those a link set and the rider has not changed, which stay as saved', () => {
     const saved = parseStoredClientParams(JSON.stringify({ minRange: '8000', theme: 'dark', zones: '0' }));
-    const shown = { minRange: 5000, theme: 'light', map: 'detailed', zones: true, vehicles: 'scooter' } as const;
+    const shown = { minRange: 5000, theme: 'light', map: 'detailed', zones: true, vehicles: 'scooter', parking: true } as const;
     expect(settingsToSave(shown, saved, new Set()).toString()).toBe('minRange=5000&theme=light&map=detailed');
     expect(settingsToSave(shown, saved, new Set(['minRange', 'theme', 'map', 'zones'])).toString()).toBe('minRange=8000&theme=dark&zones=0');
     expect(settingsToSave(shown, saved, new Set(['map'])).toString()).toBe('minRange=5000&theme=light');
@@ -170,6 +170,26 @@ describe('client params', () => {
     expect(serializeClientParams({ theme: 'auto', map: 'calm', zones: true }).toString()).toBe('');
     expect(parseStoredClientParams(JSON.stringify({ zones: '0' }))).toMatchObject({ zones: false });
     expect(parseStoredClientParams(JSON.stringify({ zones: '1' }))).toMatchObject({ zones: true });
+  });
+
+  it('keeps the parking bays in the URL only while they are off, and saves them as a link sets them', () => {
+    expect(parse('parking=0').parking).toBe(false);
+    expect(parse('parking=1').parking).toBe(true);
+    expect(parse('parking=no').parking).toBeUndefined();
+    expect(parse('').parking).toBeUndefined();
+    expect(serializeClientParams({ theme: 'auto', map: 'calm', parking: false }).toString()).toBe('parking=0');
+    expect(serializeClientParams({ theme: 'auto', map: 'calm', parking: true }).toString()).toBe('');
+    expect(serializeClientParams({ theme: 'auto', map: 'calm', parking: true }, new Set(['parking'])).toString()).toBe('parking=1');
+    expect(parseStoredClientParams(JSON.stringify({ parking: '0' }))).toMatchObject({ parking: false });
+    expect(parseStoredClientParams(JSON.stringify({ parking: '1' }))).toMatchObject({ parking: true });
+    const saved = parseStoredClientParams(JSON.stringify({ parking: '0' }));
+    expect(startingClientParams(parse(''), saved).parking).toBe(false);
+    expect(startingClientParams(parse('parking=1'), saved).parking).toBe(true);
+    expect([...settingsSetBy(parse('parking=1'))]).toEqual(['parking']);
+    const shown = { minRange: 0, theme: 'auto', map: 'calm', zones: true, vehicles: 'scooter', parking: true } as const;
+    // A link that showed the bays for its visit leaves them off for the next.
+    expect(settingsToSave(shown, saved, new Set(['parking'])).toString()).toBe('parking=0');
+    expect(settingsToSave({ ...shown, parking: false }, null, new Set()).toString()).toBe('parking=0');
   });
 
   it('never writes the old tile setting, a battery minimum or an origin', () => {
@@ -224,7 +244,7 @@ describe('client params', () => {
       expect(startingClientParams(parse(''), saved).vehicles).toBe('bike');
       expect(startingClientParams(parse('vehicles=scooter,bike'), saved).vehicles).toBe('both');
       expect([...settingsSetBy(parse('vehicles=bike'))]).toEqual(['vehicles']);
-      const shown = { minRange: 0, theme: 'auto', map: 'calm', zones: true, vehicles: 'both' } as const;
+      const shown = { minRange: 0, theme: 'auto', map: 'calm', zones: true, vehicles: 'both', parking: true } as const;
       expect(addressQuery(settingsToSave(shown, saved, new Set()))).toBe('vehicles=scooter,bike');
       expect(settingsToSave(shown, saved, new Set(['vehicles'])).toString()).toBe('vehicles=bike');
       expect(settingsToSave(shown, null, new Set(['vehicles'])).toString()).toBe('');

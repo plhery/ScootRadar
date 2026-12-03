@@ -142,6 +142,7 @@ describe('Settings › About', () => {
           theme="auto"
           mapStyle="calm"
           zones={false}
+          parking
           onClose={vi.fn()}
           onMinRangeChange={vi.fn()}
           onProviderToggle={vi.fn()}
@@ -149,6 +150,7 @@ describe('Settings › About', () => {
           onThemeChange={vi.fn()}
           onMapStyleChange={vi.fn()}
           onZonesChange={vi.fn()}
+          onParkingChange={vi.fn()}
         />
       </I18nProvider>
     );

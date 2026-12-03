@@ -18,13 +18,15 @@ export interface ClientParams {
   zones: boolean | undefined;
   /** Undefined when nothing was chosen, which means scooters alone (vehicleMode.ts). */
   vehicles: VehicleMode | undefined;
+  /** Undefined when nothing was chosen, which means the operators' parking bays are shown (GitHub issue #16). */
+  parking: boolean | undefined;
 }
 
 /**
  * What a link to the map could carry while the map was at "/", which mark a link there as the map's
  * (mapAddress.ts, and the apps' ScooterMapLink). "tile" is the style setting of older links, and minBattery
  * the battery minimum the range minimum replaced, both still marking a link to the map. Those added since,
- * zones, minRange and vehicles, are read on the map alone.
+ * zones, minRange, vehicles and parking, are read on the map alone.
  */
 export const CLIENT_PARAMETERS = ['origin', 'minBattery', 'theme', 'map', 'tile'] as const;
 
@@ -75,6 +77,7 @@ export function parseClientParams(params: URLSearchParams): ClientParams {
     map: parseMapStyle(params.get('map'), legacyTile),
     zones: params.get('zones') === '0' ? false : params.get('zones') === '1' ? true : undefined,
     vehicles: parseVehicleMode(params.get('vehicles')),
+    parking: params.get('parking') === '0' ? false : params.get('parking') === '1' ? true : undefined,
   };
 }
 
@@ -90,13 +93,13 @@ export function parseStoredClientParams(raw: string | null): ClientParams | null
     // Origins from older releases are intentionally ignored. Preferences may
     // persist locally, but precise map/location coordinates should not. A battery
     // minimum saved before the range minimum is dropped with the next save.
-    for (const key of ['minRange', 'theme', 'map', 'tile', 'zones', 'vehicles']) {
+    for (const key of ['minRange', 'theme', 'map', 'tile', 'zones', 'vehicles', 'parking']) {
       if (typeof record[key] === 'string') params.set(key, record[key]);
     }
 
     const parsed = parseClientParams(params);
     return parsed.minRange !== undefined || parsed.theme || parsed.map ||
-      parsed.zones !== undefined || parsed.vehicles !== undefined
+      parsed.zones !== undefined || parsed.vehicles !== undefined || parsed.parking !== undefined
       ? parsed
       : null;
   } catch {
@@ -117,15 +120,16 @@ export function startingClientParams(link: ClientParams, saved: ClientParams | n
     map: link.map ?? saved?.map,
     zones: link.zones ?? saved?.zones,
     vehicles: link.vehicles ?? saved?.vehicles,
+    parking: link.parking ?? saved?.parking,
   };
 }
 
 /** The settings a link can set. */
-export type LinkSetting = 'minRange' | 'theme' | 'map' | 'zones' | 'vehicles';
+export type LinkSetting = 'minRange' | 'theme' | 'map' | 'zones' | 'vehicles' | 'parking';
 
 /** The settings this link sets: shown on the visit it opens, and not saved on the device unless the rider changes them. */
 export function settingsSetBy(link: ClientParams): Set<LinkSetting> {
-  return new Set((['minRange', 'theme', 'map', 'zones', 'vehicles'] as const).filter(setting => link[setting] !== undefined));
+  return new Set((['minRange', 'theme', 'map', 'zones', 'vehicles', 'parking'] as const).filter(setting => link[setting] !== undefined));
 }
 
 /**
@@ -133,7 +137,7 @@ export function settingsSetBy(link: ClientParams): Set<LinkSetting> {
  * changed during it, which stay as they were saved, so that the next visit without the link shows them again.
  */
 export function settingsToSave(
-  shown: { minRange: number; theme: ThemeName; map: MapStyleName; zones: boolean; vehicles: VehicleMode },
+  shown: { minRange: number; theme: ThemeName; map: MapStyleName; zones: boolean; vehicles: VehicleMode; parking: boolean },
   saved: ClientParams | null,
   linkOnly: ReadonlySet<LinkSetting>,
 ): URLSearchParams {
@@ -143,6 +147,7 @@ export function settingsToSave(
     map: linkOnly.has('map') ? saved?.map ?? 'calm' : shown.map,
     zones: linkOnly.has('zones') ? saved?.zones : shown.zones,
     vehicles: linkOnly.has('vehicles') ? saved?.vehicles : shown.vehicles,
+    parking: linkOnly.has('parking') ? saved?.parking : shown.parking,
   });
 }
 
@@ -152,6 +157,7 @@ export function serializeClientParams({
   map,
   zones = true,
   vehicles = 'scooter',
+  parking = true,
 }: {
   /** In whole metres, as the map shows it. */
   minRange?: number;
@@ -159,6 +165,7 @@ export function serializeClientParams({
   map: MapStyleName;
   zones?: boolean;
   vehicles?: VehicleMode;
+  parking?: boolean;
 }, explicit?: ReadonlySet<LinkSetting>): URLSearchParams {
   const params = new URLSearchParams();
   if (minRange !== 0 || explicit?.has('minRange')) params.set('minRange', String(minRange));
@@ -167,6 +174,7 @@ export function serializeClientParams({
   if (!zones || explicit?.has('zones')) params.set('zones', zones ? '1' : '0');
   // A link that asks for scooters by name keeps asking for them: "vehicles=scooter".
   if (vehicles !== 'scooter' || explicit?.has('vehicles')) params.set('vehicles', vehiclesParam(vehicles) ?? 'scooter');
+  if (!parking || explicit?.has('parking')) params.set('parking', parking ? '1' : '0');
   return params;
 }
 
