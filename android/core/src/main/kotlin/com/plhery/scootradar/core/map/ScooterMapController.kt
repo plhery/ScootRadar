@@ -438,13 +438,21 @@ class ScooterMapController(
     )
     val minimumRange: StateFlow<Int> = _minimumRange.asStateFlow()
 
+    /** The kinds of vehicle the rider chose, kept like the other settings: scooters until Bikes or Both is chosen. */
+    private var chosenVehicleKinds: ScooterVehicleKinds =
+        ScooterVehicleKinds.fromRawValue(defaults.string(forKey = VEHICLE_KINDS_KEY)) ?: ScooterVehicleKinds.Scooters
+
+    /**
+     * The kinds a link to the map set, shown in place of the rider's for its visit alone, as its minimum range is
+     * (linkMinimumRange): not saved, and ended by a choice of the rider's, Reset too.
+     */
+    private var linkVehicleKinds: ScooterVehicleKinds? = null
+
     /**
      * The kinds of vehicle the map shows and asks for, in beta (docs/bikes-beta.md): scooters, as before, until Bikes or
      * Both is chosen in the filters, and kept like the other settings.
      */
-    private val _vehicleKinds = MutableStateFlow(
-        ScooterVehicleKinds.fromRawValue(defaults.string(forKey = VEHICLE_KINDS_KEY)) ?: ScooterVehicleKinds.Scooters,
-    )
+    private val _vehicleKinds = MutableStateFlow(chosenVehicleKinds)
     val vehicleKinds: StateFlow<ScooterVehicleKinds> = _vehicleKinds.asStateFlow()
 
     // The quiet ground is what the dots are made for; a style chosen in Settings is kept.
@@ -453,16 +461,24 @@ class ScooterMapController(
     )
     val mapStyle: StateFlow<AppleMapStyle> = _mapStyle.asStateFlow()
 
-    /** The operators' zones over the map, on unless turned off in Settings. */
-    private val _showsZones = MutableStateFlow(defaults.boolean(forKey = SHOWS_ZONES_KEY) ?: true)
+    /** The zones as the rider set them in Settings, kept on the device; a link's are shown for its visit alone. */
+    private var chosenShowsZones: Boolean = defaults.boolean(forKey = SHOWS_ZONES_KEY) ?: true
+    private var linkShowsZones: Boolean? = null
+
+    /** The operators' zones over the map, on unless turned off in Settings, or by a link for its visit. */
+    private val _showsZones = MutableStateFlow(chosenShowsZones)
     val showsZones: StateFlow<Boolean> = _showsZones.asStateFlow()
+
+    /** Parking spots as the rider set it, kept on the device; a link's is shown for its visit alone. */
+    private var chosenShowsParking: Boolean = defaults.boolean(forKey = SHOWS_PARKING_KEY) ?: true
+    private var linkShowsParking: Boolean? = null
 
     /**
      * The operators' parking bays on the map, their "P" markers: on, as before, unless Parking spots is switched off
      * in the Filters (Desk [543], answer "filter"; issue #16), and kept like the other filters. Off is a filter Reset
      * turns back on. The bike stations stay, Lime's and Pony's parking spots among them, as they hold bikes to rent.
      */
-    private val _showsParking = MutableStateFlow(defaults.boolean(forKey = SHOWS_PARKING_KEY) ?: true)
+    private val _showsParking = MutableStateFlow(chosenShowsParking)
     val showsParking: StateFlow<Boolean> = _showsParking.asStateFlow()
 
     /** What the zones' legend says. */
@@ -779,12 +795,22 @@ class ScooterMapController(
         defaults.set(value.rawValue, forKey = MAP_STYLE_KEY)
     }
 
+    /** The rider's choice in Settings: saved, and it ends a link's for the visit. */
     fun setShowsZones(value: Boolean) {
-        val oldValue = _showsZones.value
+        linkShowsZones = null
+        if (value != chosenShowsZones) {
+            chosenShowsZones = value
+            defaults.set(value, forKey = SHOWS_ZONES_KEY)
+        }
+        if (value != showsZones.value) analytics?.track("zones_toggle", result = if (value) "enabled" else "disabled")
+        showZones()
+    }
+
+    /** Shows the zones as a link set them for its visit, or else as the rider did. */
+    private fun showZones() {
+        val value = linkShowsZones ?: chosenShowsZones
+        if (value == _showsZones.value) return
         _showsZones.value = value
-        if (oldValue == value) return
-        analytics?.track("zones_toggle", result = if (value) "enabled" else "disabled")
-        defaults.set(value, forKey = SHOWS_ZONES_KEY)
         updateZones()
     }
 
@@ -943,21 +969,33 @@ class ScooterMapController(
         setVehicleKinds(value)
     }
 
-    /**
-     * Scooters, Bikes or Both. The vehicles of the kinds no longer chosen leave the map at once, and those now chosen
-     * are asked for at any zoom; the groups the server counted stay until the new ones come, as for a new minimum.
-     */
+    /** Scooters, Bikes or Both, as the rider chose: saved, and it ends a link's for the visit. */
     fun setVehicleKinds(value: ScooterVehicleKinds) {
-        if (value == vehicleKinds.value) return
-        _vehicleKinds.value = value
-        // Scooters, every app's start, is no choice to keep: the key stays as no build before bikes wrote it.
-        if (value == ScooterVehicleKinds.Scooters) {
-            defaults.removeObject(forKey = VEHICLE_KINDS_KEY)
-        } else {
-            defaults.set(value.rawValue, forKey = VEHICLE_KINDS_KEY)
+        linkVehicleKinds = null
+        if (value != chosenVehicleKinds) {
+            chosenVehicleKinds = value
+            // Scooters, every app's start, is no choice to keep: the key stays as no build before bikes wrote it.
+            if (value == ScooterVehicleKinds.Scooters) {
+                defaults.removeObject(forKey = VEHICLE_KINDS_KEY)
+            } else {
+                defaults.set(value.rawValue, forKey = VEHICLE_KINDS_KEY)
+            }
         }
+        showVehicleKinds()
+    }
+
+    /**
+     * Shows the kinds a link set for its visit, or else the rider's; whether they changed. The vehicles of the kinds no
+     * longer shown leave the map at once, and those now shown are asked for at any zoom; the groups the server counted
+     * stay until the new ones come, as for a new minimum.
+     */
+    private fun showVehicleKinds(): Boolean {
+        val value = linkVehicleKinds ?: chosenVehicleKinds
+        if (value == _vehicleKinds.value) return false
+        _vehicleKinds.value = value
         filtersDidChange()
         fetchIfNeeded(viewport.value, debounce = true)
+        return true
     }
 
     /**
@@ -970,12 +1008,25 @@ class ScooterMapController(
         setShowsParking(value)
     }
 
-    /** Shows the parking bays or hides them, which closes a bay's card that is open, and the walk to it. */
+    /** Parking spots as the rider chose, or Reset: saved, and it ends a link's for the visit. */
     private fun setShowsParking(value: Boolean) {
-        if (value == showsParking.value) return
+        linkShowsParking = null
+        if (value != chosenShowsParking) {
+            chosenShowsParking = value
+            // On, every app's start, is no choice to keep, as Scooters is not.
+            if (value) defaults.removeObject(forKey = SHOWS_PARKING_KEY) else defaults.set(false, forKey = SHOWS_PARKING_KEY)
+        }
+        showParking()
+    }
+
+    /**
+     * Shows the parking bays as a link set them for its visit, or else as the rider did; hidden, a bay's card that is
+     * open closes, and the walk to it.
+     */
+    private fun showParking() {
+        val value = linkShowsParking ?: chosenShowsParking
+        if (value == _showsParking.value) return
         _showsParking.value = value
-        // On, every app's start, is no choice to keep, as Scooters is not.
-        if (value) defaults.removeObject(forKey = SHOWS_PARKING_KEY) else defaults.set(false, forKey = SHOWS_PARKING_KEY)
         clearSelectionIfHidden()
     }
 
@@ -1304,12 +1355,11 @@ class ScooterMapController(
         val minimumChanged = minimumRange.value != 0
         assignMinimumRange(0)
         setEnabledProviders(ScooterProvider.entries.toSet())
+        // Each ends a link's for the visit, as the minimum does, also where the link's was already the reset one.
         setShowsParking(true)
-        if (vehicleKinds.value != ScooterVehicleKinds.Scooters) {
-            setVehicleKinds(ScooterVehicleKinds.Scooters)
-        } else if (minimumChanged) {
-            refetchFilteredClusters()
-        }
+        val kindsChanged = vehicleKinds.value != ScooterVehicleKinds.Scooters
+        setVehicleKinds(ScooterVehicleKinds.Scooters)
+        if (!kindsChanged && minimumChanged) refetchFilteredClusters()
     }
 
     /**
@@ -1443,11 +1493,19 @@ class ScooterMapController(
     fun open(link: ScooterMapLink) {
         // A link changes the map: a moment to ask for a rating waits for its fresh load.
         reviewDue = false
-        // The link's minimum is for this visit: the rider's own stays saved, and no range_filter is sent, as the rider
-        // chose none. A link without one shows the rider's own again, as on the iPhone and the website, where each
-        // link is a page of its own: a second link, which Android hands to the running app, kept the first one's.
+        // The link's minimum, zones, kinds of vehicle and parking bays are for this visit: the rider's own stay saved,
+        // and no range_filter, zones_toggle, vehicles_filter or parking_filter is sent, as the rider chose none. A link
+        // without one shows the rider's own again, as on the iPhone and the website, where each link is a page of its
+        // own: a second link, which Android hands to the running app, kept the first one's minimum.
         linkMinimumRange = link.minimumRange?.let { max(0, it) }
-        if (readMinimumRange()) refetchFilteredClusters()
+        linkShowsZones = link.showsZones
+        linkVehicleKinds = link.vehicleKinds
+        linkShowsParking = link.showsParking
+        showZones()
+        showParking()
+        // Both before the request, which asks for the kinds and the minimum shown.
+        val minimumChanged = readMinimumRange()
+        if (!showVehicleKinds() && minimumChanged) refetchFilteredClusters()
         val origin = link.origin
         if (origin == null) {
             analytics?.track("link_open", result = "map")

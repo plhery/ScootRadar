@@ -70,6 +70,53 @@ class ScooterMapLinkTest {
         assertEquals(ScooterMapLink(), link("https://scootradar.com/?minBattery=60"))
     }
 
+    /**
+     * The zones, the kinds of vehicle and the parking bays, as the web reads them (clientParams.ts, parseClientParams;
+     * vehicleMode.ts, parseVehicleMode): anything else is no choice, and the rider's own stays.
+     */
+    @Test
+    fun readsTheZonesTheVehiclesAndTheParkingBays() {
+        assertEquals(
+            ScooterMapLink(showsZones = false, vehicleKinds = ScooterVehicleKinds.Both, showsParking = false),
+            link("https://scootradar.com/map?zones=0&vehicles=scooter,bike&parking=0"),
+        )
+        assertEquals(
+            ScooterMapLink(
+                origin = GeoPoint(latitude = 47.3769, longitude = 8.5417),
+                minimumRange = 5_000,
+                showsZones = true,
+                vehicleKinds = ScooterVehicleKinds.Bikes,
+                showsParking = true,
+            ),
+            link("https://scootradar.com/map?origin=47.3769,8.5417&minRange=5000&zones=1&vehicles=bike&parking=1"),
+        )
+        assertEquals(ScooterVehicleKinds.Scooters, link("https://scootradar.com/map?vehicles=scooter")?.vehicleKinds)
+        // The comma as the site's address writes it or encoded, either order, any case, spaces and empty kinds left out.
+        for (value in listOf("scooter,bike", "scooter%2Cbike", "bike,scooter", "Bike%2C%20SCOOTER", "scooter,bike,", "bike,,bike,scooter")) {
+            assertEquals(value, ScooterVehicleKinds.Both, link("https://scootradar.com/map?vehicles=$value")?.vehicleKinds)
+        }
+        assertEquals(ScooterVehicleKinds.Both, ScooterMapLink("https://scootradar.com/map?vehicles=scooter, bike")?.vehicleKinds)
+        assertEquals(ScooterVehicleKinds.Bikes, ScooterMapLink.vehicleKinds(" BIKE "))
+
+        // Anything else is no choice.
+        for (value in listOf("", "%20", ",", "tram", "scooter,tram", "bikes", "scooters", "both", "all", "scooter+bike", "scooter;bike")) {
+            assertNull(value, link("https://scootradar.com/map?vehicles=$value")?.vehicleKinds)
+        }
+        for (value in listOf("", "true", "false", "on", "off", "yes", "00", "01", "%200", "0%20", "1.0", "+1", "-0")) {
+            assertEquals(value, ScooterMapLink(), link("https://scootradar.com/map?zones=$value&parking=$value"))
+        }
+        assertEquals(ScooterMapLink(), link("https://scootradar.com/map?zones&vehicles&parking"))
+        // The first of a name counts, as for the others.
+        assertEquals(ScooterMapLink(showsZones = true), link("https://scootradar.com/map?zones=1&zones=0"))
+
+        // The map was at "/" before they existed: read on the map alone, as minRange, unless an origin marks the link.
+        assertNull(link("https://scootradar.com/?zones=0&vehicles=bike&parking=0"))
+        assertEquals(
+            ScooterMapLink(origin = GeoPoint(latitude = 46.9481, longitude = 7.4474), vehicleKinds = ScooterVehicleKinds.Bikes),
+            link("https://scootradar.com/?origin=46.9481,7.4474&vehicles=bike"),
+        )
+    }
+
     @Test
     fun ignoresARangeThatIsNoWholeNumberOfMetres() {
         for (text in listOf("", "far", "-1000", "5000.5", "5e3", "nan", "5000m", "\u0665\u0660\u0660\u0660")) {

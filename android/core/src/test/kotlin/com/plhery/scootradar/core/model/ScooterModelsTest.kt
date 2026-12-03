@@ -1770,6 +1770,34 @@ class ScooterModelsTest {
         )
     }
 
+    /**
+     * With Parking spots off in the Filters, no bay is on the map, and the dock says nothing of them, unavailable or out
+     * of date, as the website's (dockModel.ts, 6d9bc62c); the other notices stay.
+     */
+    @Test
+    fun dockNoticesSayNothingOfTheBaysWithParkingSpotsOff() {
+        val oneDown = ScooterProviderHealth(downProviders = listOf(ScooterProvider.Bird), hasUnknownFailures = false)
+        for (status in listOf("failed", "partial", "stale")) {
+            val metadata = ScooterResponseMetadata(
+                partial = true, failedSources = listOf("bird_zurich"), truncated = true,
+                totalVehicles = 5_412, parkingStatus = status,
+            )
+            assertEquals(
+                status,
+                listOf(
+                    ScooterDockNotice.ProvidersDown(listOf(ScooterProvider.Bird)),
+                    ScooterDockNotice.Truncated(shown = 2_000, total = 5_412),
+                ),
+                ScooterDockNotice.notices(health = oneDown, metadata = metadata, shownCount = 2_000, parking = false),
+            )
+            assertEquals(
+                status,
+                if (status == "stale") ScooterDockNotice.ParkingOutOfDate else ScooterDockNotice.ParkingUnavailable,
+                ScooterDockNotice.notices(health = oneDown, metadata = metadata, shownCount = 2_000, parking = true).last(),
+            )
+        }
+    }
+
     @Test
     fun citiesBanRentingOnTheirNightsInLocalTime() {
         // The bans as data/ had them on 28 October 2026, each area a box but Nashville's, whose county line goes round

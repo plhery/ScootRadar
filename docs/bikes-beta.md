@@ -126,7 +126,8 @@ The same on the web, the iPhone and Android:
 
 1. **A setting, Scooters (the default), Bikes or Both,** kept like the others. Sent as `vehicles=bike` or
    `vehicles=scooter,bike`; nothing for Scooters. On the web it is also in the page's address, `vehicles=bike`
-   or `vehicles=scooter,bike`, as `minRange` is.
+   or `vehicles=scooter,bike`, as `minRange` is. A link to the map with one shows it for that visit without saving
+   it, on the web and in the Android app (android/README.md, "Links to the map").
 2. **In the Filters sheet, at the top:** the heading "Vehicles" with a small "Beta" tag beside it, and a
    segmented control Scooters | Bikes | Both. With Bikes or Both chosen, one quiet line under it: "Bikes are
    new: not every app's bikes are on the map yet." With Bikes alone, the range slider is hidden (it applies to

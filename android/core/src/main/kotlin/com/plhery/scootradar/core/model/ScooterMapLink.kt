@@ -6,6 +6,7 @@ import java.net.URISyntaxException
 import java.nio.ByteBuffer
 import java.nio.charset.CharacterCodingException
 import java.nio.charset.CodingErrorAction
+import java.util.Locale
 import kotlin.math.abs
 
 // ios/ScootRadar/Models/ScooterMapLink.swift.
@@ -13,15 +14,22 @@ import kotlin.math.abs
 /**
  * A link to the map on scootradar.com that the phone opened in the app rather than in the browser (App
  * Links, as the iPhone's universal links: public/.well-known/apple-app-site-association). It reads what
- * the web map reads from a link (src/lib/clientParams.ts): the place to open on and the minimum range. The
- * appearance and map style in a link are the website's own and are left out, and so is the battery minimum of the
- * links from before the range became the filters' only minimum.
+ * the web map reads from a link (src/lib/clientParams.ts): the place to open on, the minimum range, the operators'
+ * zones, the kinds of vehicle and the parking bays, each shown for the link's visit alone, as the website shows them
+ * (ScooterMapController.open). The appearance and map style in a link are the website's own and are left out, and so
+ * is the battery minimum of the links from before the range became the filters' only minimum.
  */
 data class ScooterMapLink(
     /** The place the map opens on: a city's centre on the site's own links. */
     val origin: GeoPoint? = null,
     /** A minimum range in metres, or null to keep the rider's own. */
     val minimumRange: Int? = null,
+    /** The operators' zones on (zones=1) or off (zones=0), or null to keep the rider's own. */
+    val showsZones: Boolean? = null,
+    /** The kinds of vehicle the map shows (vehicles=), the Filters sheet's Vehicles, or null to keep the rider's own. */
+    val vehicleKinds: ScooterVehicleKinds? = null,
+    /** The operators' parking bays on (parking=1) or off (parking=0), or null to keep the rider's own. */
+    val showsParking: Boolean? = null,
 ) {
     companion object {
         val hosts: Set<String> = setOf("scootradar.com", "www.scootradar.com")
@@ -29,7 +37,7 @@ data class ScooterMapLink(
         /**
          * What a link to the map can carry, as on the web: the map at "/" before the landing page took its
          * place is a link to the map with one of them, minBattery too, though its minimum is no longer read. Those
-         * added since, zones and minRange, are read on the map alone.
+         * added since, zones, minRange, vehicles and parking, are read on the map alone.
          */
         val parameters: List<String> = listOf("origin", "minBattery", "theme", "map", "tile")
 
@@ -51,6 +59,9 @@ data class ScooterMapLink(
             return ScooterMapLink(
                 origin = value("origin")?.let(::coordinate),
                 minimumRange = value("minRange")?.let(::range),
+                showsZones = value("zones")?.let(::onOrOff),
+                vehicleKinds = value("vehicles")?.let(::vehicleKinds),
+                showsParking = value("parking")?.let(::onOrOff),
             )
         }
 
@@ -113,6 +124,27 @@ data class ScooterMapLink(
             val trimmed = text.trim(::isWhitespace)
             if (!wholeNumber.matches(trimmed)) return null
             return trimmed.toIntOrNull()?.takeIf { it >= 0 }
+        }
+
+        /** zones= and parking= as the web reads them: "1" is on, "0" off, anything else no choice. */
+        fun onOrOff(text: String): Boolean? = when (text) {
+            "1" -> true
+            "0" -> false
+            else -> null
+        }
+
+        /**
+         * vehicles= as the web reads it (vehicleMode.ts, parseVehicleMode): scooter, bike or both, "scooter,bike" in
+         * either order, each kind in any case and trimmed; null for a value that names no kind, or one it does not know.
+         */
+        fun vehicleKinds(text: String): ScooterVehicleKinds? {
+            val kinds = text.split(",").map { it.trim().lowercase(Locale.ROOT) }.filter { it.isNotEmpty() }
+            if (kinds.isEmpty() || kinds.any { it != "scooter" && it != "bike" }) return null
+            return when {
+                "bike" !in kinds -> ScooterVehicleKinds.Scooters
+                "scooter" in kinds -> ScooterVehicleKinds.Both
+                else -> ScooterVehicleKinds.Bikes
+            }
         }
 
         /** What Int(text) reads: digits after an optional sign, ASCII ones only. */

@@ -73,6 +73,9 @@ import com.plhery.scootradar.core.model.ScooterRidePricing
 import com.plhery.scootradar.core.model.ScooterSearchBarState
 import com.plhery.scootradar.core.model.ScooterSeasonalPause
 import com.plhery.scootradar.core.model.ScooterUnits
+import com.plhery.scootradar.core.model.ScooterVehicleKinds.Bikes
+import com.plhery.scootradar.core.model.ScooterVehicleKinds.Both
+import com.plhery.scootradar.core.model.ScooterVehicleKinds.Scooters
 import com.plhery.scootradar.core.model.ScooterWalkTarget
 import com.plhery.scootradar.core.model.ScreenRect
 import com.plhery.scootradar.core.model.ScreenSize
@@ -887,6 +890,41 @@ class ScooterMapControllerTest {
         assertFalse(second.hasActiveFilters)
         assertNull(defaults.boolean(forKey = "map-parking"))
         assertTrue(launch().showsParking.value)
+    }
+
+    /**
+     * With Parking spots off, no bay is on the map, and the dock says nothing of them, as the website's (6d9bc62c):
+     * neither that they are unavailable nor that they may be out of date. On, it says so as before; a link's
+     * parking=0 hides them, and the notice with them, for its visit.
+     */
+    @Test
+    fun theDockSaysNothingOfTheBaysWhileParkingSpotsIsOff() = runTest {
+        for (status in listOf("partial", "stale")) {
+            val api = StubScooterAPI(
+                ScooterResponse(
+                    vehicles = listOf(scooter(id = "s", provider = "lime")),
+                    meta = ScooterResponseMetadata(partial = false, failedSources = emptyList(), parkingStatus = status),
+                ),
+            )
+            val model = makeController(api)
+            model.updateViewport(zurichRegion, zoom = 16)
+            assertTrue(waitUntil { api.calls == 1 && model.lastUpdated.value != null && !model.isLoading.value })
+            val notice = if (status == "stale") ScooterDockNotice.ParkingOutOfDate else ScooterDockNotice.ParkingUnavailable
+            fun parkingNotices() = model.dockNotices.filter {
+                it == ScooterDockNotice.ParkingOutOfDate || it == ScooterDockNotice.ParkingUnavailable
+            }
+            assertEquals(status, listOf(notice), parkingNotices())
+
+            model.chooseShowsParking(false)
+            assertEquals(status, emptyList<ScooterDockNotice>(), parkingNotices())
+            model.chooseShowsParking(true)
+            assertEquals(status, listOf(notice), parkingNotices())
+
+            model.open(ScooterMapLink(showsParking = false))
+            assertEquals(status, emptyList<ScooterDockNotice>(), parkingNotices())
+            model.open(ScooterMapLink())
+            assertEquals(status, listOf(notice), parkingNotices())
+        }
     }
 
     @Test
@@ -5216,6 +5254,93 @@ class ScooterMapControllerTest {
                 TrackedEvent("filters_reset"),
             ),
             analytics.events.filter { it.name in setOf("range_filter", "link_open", "filters_reset") },
+        )
+    }
+
+    /**
+     * A link's zones, kinds of vehicle and parking bays take the place of the rider's for its visit, as its minimum range
+     * does: not saved, nor counted as the rider's choice. A choice of the rider's, Reset too, ends them, and a later link
+     * without them, or with a value the web reads as none, shows the rider's own again; the website does the same
+     * (clientParams.ts, settingsSetBy and settingsToSave).
+     */
+    @Test
+    fun aLinksZonesVehiclesAndParkingAreForItsVisitAlone() = runTest {
+        val defaults = InMemoryScooterDefaults()
+        val analytics = RecordingAnalytics()
+        val api = StubScooterAPI(ScooterResponse(vehicles = emptyList()))
+        val model = makeController(api, defaults = defaults, analytics = analytics)
+        model.updateViewport(zurichRegion, zoom = 16)
+        assertTrue(waitUntil { api.calls == 1 && !model.isLoading.value })
+        fun open(address: String) = model.open(ScooterMapLink(address) ?: error("A map link: $address"))
+        fun ScooterMapController.shown() = Triple(showsZones.value, vehicleKinds.value, showsParking.value)
+        fun launched() = makeController(StubScooterAPI(ScooterResponse(vehicles = emptyList())), defaults = defaults).shown()
+
+        // The rider's own: the zones off in Settings, bikes alone and the bays hidden in the Filters.
+        model.setShowsZones(false)
+        model.chooseVehicleKinds(Bikes)
+        model.chooseShowsParking(false)
+        assertTrue(waitUntil { api.calls == 2 && !model.isLoading.value })
+        val own = Triple(false, Bikes, false)
+
+        open("https://scootradar.com/map?zones=1&vehicles=scooter%2Cbike&parking=1")
+        assertEquals(Triple(true, Both, true), model.shown())
+        assertTrue(model.hasActiveFilters)
+        // The map asks for the link's kinds.
+        assertTrue(waitUntil { api.calls == 3 && !model.isLoading.value })
+        assertEquals(Both, api.lastKinds)
+        // The rider's own stay saved, and the next launch shows them.
+        assertEquals(false, defaults.boolean(forKey = "map-zones"))
+        assertEquals("bike", defaults.string(forKey = "vehicles"))
+        assertEquals(false, defaults.boolean(forKey = "map-parking"))
+        assertEquals(own, launched())
+
+        // A later link without them shows the rider's own again, and so does one with values the web reads as none.
+        open("https://scootradar.com/map")
+        assertEquals(own, model.shown())
+        open("https://scootradar.com/map?zones=1&vehicles=scooter&parking=1")
+        assertEquals(Triple(true, Scooters, true), model.shown())
+        open("https://scootradar.com/map?zones=on&vehicles=tram&parking=true")
+        assertEquals(own, model.shown())
+
+        // A choice of the rider's during the visit is theirs: saved and counted, and the link's is over.
+        open("https://scootradar.com/map?zones=1&vehicles=scooter&parking=1")
+        model.setShowsZones(false)
+        model.chooseVehicleKinds(Both)
+        model.chooseShowsParking(false)
+        assertEquals(Triple(false, Both, false), model.shown())
+        assertEquals("scooter,bike", defaults.string(forKey = "vehicles"))
+        open("https://scootradar.com/map")
+        assertEquals(Triple(false, Both, false), model.shown())
+        assertEquals(Triple(false, Both, false), launched())
+
+        // Reset too, even where the link showed what Reset shows: Scooters and the bays on are then the rider's.
+        open("https://scootradar.com/map?vehicles=scooter&parking=1")
+        assertEquals(Triple(false, Scooters, true), model.shown())
+        model.resetFilters()
+        assertEquals(Triple(false, Scooters, true), model.shown())
+        assertNull(defaults.string(forKey = "vehicles"))
+        assertNull(defaults.boolean(forKey = "map-parking"))
+        open("https://scootradar.com/map")
+        assertEquals(Triple(false, Scooters, true), model.shown())
+        assertEquals(Triple(false, Scooters, true), launched())
+
+        val link = TrackedEvent("link_open", result = "map")
+        assertEquals(
+            listOf(
+                TrackedEvent("zones_toggle", result = "disabled"),
+                TrackedEvent("vehicles_filter", result = "bike"),
+                TrackedEvent("parking_filter", result = "disabled"),
+                link, link, link, link, link,
+                TrackedEvent("zones_toggle", result = "disabled"),
+                TrackedEvent("vehicles_filter", result = "both"),
+                TrackedEvent("parking_filter", result = "disabled"),
+                link, link,
+                TrackedEvent("filters_reset"),
+                link,
+            ),
+            analytics.events.filter {
+                it.name in setOf("zones_toggle", "vehicles_filter", "parking_filter", "link_open", "filters_reset")
+            },
         )
     }
 

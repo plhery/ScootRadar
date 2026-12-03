@@ -427,7 +427,8 @@ sealed interface ScooterDockNotice {
          * A night ban first, as some operators keep listing their scooters through it, then the season,
          * providers down, truncation and parking. A pause until the streets are clear has no end to wait for:
          * it gives way once `scootersInView`, whatever the filters hide. So does a season its operators have
-         * closed: they say when it opens again.
+         * closed: they say when it opens again. With Parking spots off in the Filters, the map shows no bays, and
+         * nothing is said of them, as on the website (dockModel.ts).
          */
         fun notices(
             curfew: RentalCurfew.Active? = null,
@@ -436,6 +437,7 @@ sealed interface ScooterDockNotice {
             health: ScooterProviderHealth,
             metadata: ScooterResponseMetadata,
             shownCount: Int,
+            parking: Boolean = true,
         ): List<ScooterDockNotice> {
             val notices = mutableListOf<ScooterDockNotice>()
             if (curfew != null) notices += Curfew(curfew)
@@ -452,10 +454,13 @@ sealed interface ScooterDockNotice {
             if (metadata.truncated) {
                 notices += Truncated(shown = shownCount, total = metadata.totalVehicles ?: shownCount)
             }
-            if (metadata.parkingStatus == "failed" || metadata.parkingStatus == "partial") {
-                notices += ParkingUnavailable
-            } else if (metadata.parkingStatus == "stale") {
-                notices += ParkingOutOfDate
+            // With the bays off the map, nothing is said of them.
+            if (parking) {
+                if (metadata.parkingStatus == "failed" || metadata.parkingStatus == "partial") {
+                    notices += ParkingUnavailable
+                } else if (metadata.parkingStatus == "stale") {
+                    notices += ParkingOutOfDate
+                }
             }
             return notices
         }

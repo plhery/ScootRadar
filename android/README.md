@@ -3,6 +3,23 @@
 How to build, install and publish the app is in the [repository's README](../README.md#android-app). This page
 holds what concerns its code alone.
 
+## Links to the map
+
+A link to the map on scootradar.com opens in the app (App Links: the manifest takes `/map`, and `/` for the links
+from before the landing page), and `ScooterMapLink` reads what the web map reads from it (`src/lib/clientParams.ts`):
+
+- `origin`, the place the map opens on: a city's centre opens like the city chosen in the search;
+- `minRange`, the range filter, in whole metres;
+- `zones=0` or `zones=1`, the operators' zones (Settings);
+- `vehicles=scooter`, `bike` or `scooter,bike` (`%2C` too, either order), the Filters' Vehicles;
+- `parking=0` or `parking=1`, the Filters' Parking spots.
+
+Each setting a link sets is shown for its visit alone, as on the website: the rider's own stays saved on the device
+and comes back at the next launch, or with the next link that doesn't set it. A choice of the rider's during the
+visit, in the Filters or in Settings, ends the link's and is saved, and so is Reset's. A value the web doesn't read,
+as `zones=off` or `vehicles=tram`, changes nothing. The appearance and map style of a link are the website's own and
+are left out, and so is the old links' `minBattery`.
+
 ## Smoothness
 
 The debug build and the benchmark build, which no store ships, walk the map when launched with the extra

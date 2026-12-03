@@ -198,7 +198,8 @@ val ScooterMapController.providerHealth: ScooterProviderHealth
 
 /**
  * The calm lines under the dock status: a night ban, the season, providers down, truncation, parking. Night bans and
- * seasonal pauses are scooter rules, of which nothing is said with bikes alone (docs/bikes-beta.md).
+ * seasonal pauses are scooter rules, of which nothing is said with bikes alone (docs/bikes-beta.md), and the parking
+ * bays are not spoken of while Parking spots is off, as none is on the map.
  */
 val ScooterMapController.dockNotices: List<ScooterDockNotice>
     get() {
@@ -220,6 +221,7 @@ val ScooterMapController.dockNotices: List<ScooterDockNotice>
             health = providerHealth,
             metadata = responseMetadata,
             shownCount = representedVehicleCount,
+            parking = showsParking.value,
         )
     }
 
