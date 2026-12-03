@@ -192,8 +192,14 @@ Not added:
   They were read at midnight in Britain. Each station's `last_reported` is the feed's own time, so it can't tell a
   scheme closed for the night from a dormant one. Southampton, Portsmouth and the Isle of Wight are Voi's scooter
   towns: if their bikes come back, they would be bike areas of those towns.
+
+  **Dormant.** Read again at 12:00 UTC on 3 December 2026, midday in Britain, through the discoveries MobilityData
+  lists (gbfs.beryl.cc's for five of them name the same production feeds), each was as empty: no bike, not even a
+  disabled one, and every station installed but neither renting nor returning, its docks all free, while the feeds
+  were fresh (updated between 11:50 and 11:55 UTC). So they are dormant, not closed for the night, and stay out.
 - **Hackney Cargo Bike.** Empty too: 4 stations renting, with 8 docks and no bike. Its cargo bikes would count as bikes
-  (`cargo_bicycle`, src/lib/scooterTypes.ts).
+  (`cargo_bicycle`, src/lib/scooterTypes.ts). At midday on 3 December it was the same, its 4 stations renting and
+  returning with no bike (16 docks free where their capacity is 8), and it stays out with the seven.
 - **CoGo** (Columbus, Ohio, Lyft's): dead. Its feed (`gbfs.lyft.com/gbfs/2.3/cmh`) was last updated at 19:09 UTC on
   8 July 2025, and its `station_information` is empty. Its `station_status` lists 92 stations, last reporting between
   January 2023 and May 2025: one is renting, and none has a bike. Its `system_information` names it Lyft (`lyft_cmh`)
