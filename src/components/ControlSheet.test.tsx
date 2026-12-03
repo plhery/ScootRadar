@@ -736,6 +736,7 @@ describe('ControlSheet settings', () => {
       'CH/FR/DE/AT/IT/BE/NO/UK/PT/ES/DK/SE/PL/HU/GR/US/CA/AE/IL/NZ/JP/CL/MX/RO/CZ/QA/AU/IE: Lime map',
       'TR/MK/BA/XK: BinBin map',
       'CH/DE/AT/IT/BE/NO/UK/PT/DK/LV/PL/HU/GR/CY/UA/US/CA/AE/IL/NZ/JP/CL/MX/RO/CZ/QA/AU/EE/LT/SK/BG/MD/SI/IE/MK/BA/XK: GeoNames · CC BY 4.0',
+      'NL: OV-fiets · openOV · CC BY-SA 3.0',
       'Search · Geoapify',
       'Search · Photon, komoot',
       'Parking · Métropole Européenne de Lille',

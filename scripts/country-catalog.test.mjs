@@ -109,6 +109,7 @@ describe('the countries of data/countries.json', () => {
       'DE/BE/PT/IS/SE/LV/PL/CY/UA/RO/EE/LT/SK/BG/MD/SI/IE: Bolt map', 'CH/FR/DE/AT/IT/BE/NO/UK/PT/ES/DK/SE/PL/HU/GR/RO/CZ/IE: Lime map',
       'TR/MK/BA/XK: BinBin map',
       'CH/DE/AT/IT/BE/NO/UK/PT/DK/LV/PL/HU/GR/CY/UA/RO/CZ/EE/LT/SK/BG/MD/SI/IE/MK/BA/XK: GeoNames · CC BY 4.0',
+      'NL: OV-fiets · openOV · CC BY-SA 3.0',
       'CA: City of Toronto · OGL Toronto',
     ]);
   });

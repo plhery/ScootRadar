@@ -50,8 +50,9 @@ describe('Costa Rica and the Caribbean Netherlands', () => {
     expect(COUNTRY_REGIONS.CR).toBeUndefined();
     expect(COUNTRY_REGIONS.BQ).toBeUndefined();
     expect([COUNTRY_CONTINENTS.CR, COUNTRY_CONTINENTS.BQ]).toEqual(['north-america', 'north-america']);
-    // Bonaire is the Caribbean Netherlands', not the Netherlands', which the map doesn't cover.
-    expect(COUNTRY_CONTINENTS).not.toHaveProperty('NL');
+    // Bonaire is the Caribbean Netherlands', not the Netherlands', a country of Europe with bikes alone on the map.
+    expect(COUNTRY_CONTINENTS.NL).toBe('europe');
+    expect(REGIONAL_SCOOTER_CITIES.filter(entry => entry.country === 'NL')).toEqual([]);
   });
 
   it('opens the map on Tamarindo or Kralendijk for a device on Costa Rica\'s or Bonaire\'s clock', () => {

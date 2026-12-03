@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { DOCKED_BIKE_TYPE, DOCKED_EBIKE_TYPE, dockedVehicles, stationCounts, validateDockedStations, withStringIds } from './dockedBikes';
+import { DOCKED_BIKE_TYPE, DOCKED_EBIKE_TYPE, dockedStatusTime, dockedVehicles, stationCounts, validateDockedStations, withStringIds } from './dockedBikes';
 import { REGIONAL_BIKE_CITIES, REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_CITIES, SCOOTER_TOWN_BIKE_BOUNDS, regionalCityId, regionalSource, serviceAreas } from './regionalScooterSystems';
 import { independentCollectableFeeds } from './scooterFeeds';
 import { outlinedTown, systemServesPoint } from './townOutlines';
@@ -38,7 +38,7 @@ describe('a docked share\'s counts', () => {
       { station_id: 'shut', is_installed: 1 as const, is_renting: 0 as const, vehicle_types_available: [{ vehicle_type_id: '1', count: 3 }] },
       { station_id: 'gone', is_installed: 0 as const, is_renting: 0 as const, vehicle_types_available: [{ vehicle_type_id: '1', count: 3 }] },
       { station_id: 'huge', is_installed: 1 as const, is_renting: 1 as const, vehicle_types_available: [
-        { vehicle_type_id: '1', count: 301 }, { vehicle_type_id: '3', count: 51 }, { vehicle_type_id: '2', count: 1 }] },
+        { vehicle_type_id: '1', count: 2_001 }, { vehicle_type_id: '3', count: 51 }, { vehicle_type_id: '2', count: 1 }] },
     ] } };
     const kinds = { '1': 'bike', '2': 'ebike', '3': 'scooter' } as const;
     const docked = dockedVehicles(information, status, lyftTypes, typeId => kinds[typeId as keyof typeof kinds] ?? null);
@@ -57,6 +57,14 @@ describe('a docked share\'s counts', () => {
     expect(withStringIds(feed).data.stations.map(station => station.station_id)).toEqual(['213688169', 'x']);
     expect(() => validateDockedStations({ data: { stations: [{ station_id: 1.5 }] } })).toThrow('Invalid station ID');
     expect(() => validateDockedStations({ data: {} })).toThrow('Station list is missing');
+  });
+
+  it('read OV-fiets\' time where openOV writes it, and its stations of hundreds of bikes', () => {
+    expect(dockedStatusTime({ last_update: 1796261479, ttl: 60, data: { stations: [] } })).toEqual({ last_updated: 1796261479 });
+    expect(dockedStatusTime({ last_updated: 1796261479, last_update: 1 })).toEqual({ last_updated: 1796261479 });
+    const utrecht = { data: { stations: [{ station_id: 'ut001', lat: 52.0894, lon: 5.1101 }] } };
+    const status = { data: { stations: [{ station_id: 'ut001', is_installed: 1 as const, is_renting: 1 as const, num_bikes_available: 863 }] } };
+    expect(dockedVehicles(utrecht, status, new Set(), () => 'bike')).toHaveLength(863);
   });
 });
 

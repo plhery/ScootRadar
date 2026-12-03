@@ -1855,6 +1855,22 @@
         "attribution": "Dominican Republic: Hopp GBFS",
         "gbfs": ["Hopp"]
       }
+    },
+    {
+      "code": "NL",
+      "continent": "europe",
+      "catalog": "data/dutch-scooter-feeds.json",
+      "source": "netherlands",
+      "names": { "en": "Netherlands", "de": "Niederlande", "fr": "Pays-Bas", "it": "Paesi Bassi", "nl": "Nederland", "nb": "Nederland", "pt": "Países Baixos", "es": "Países Bajos", "is": "Holland" },
+      "searchWords": ["netherlands", "the netherlands", "niederlande", "pays bas", "paesi bassi", "nederland", "paises baixos", "paises bajos", "holland", "holanda"],
+      "anchor": [52.16, 5.39],
+      "anchorNote": "At Amersfoort, in the middle of the country: the Netherlands has bikes alone on the map, NS's OV-fiets at its railway stations from Groningen to Maastricht, and no scooters.",
+      "credits": {
+        "attribution": "Netherlands: NS OV-fiets GBFS (openOV), CC BY-SA 3.0 NL",
+        "links": [
+          { "label": "NL: OV-fiets · openOV · CC BY-SA 3.0", "href": "https://creativecommons.org/licenses/by-sa/3.0/nl/" }
+        ]
+      }
     }
   ]
 }

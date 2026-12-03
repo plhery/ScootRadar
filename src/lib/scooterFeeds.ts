@@ -991,6 +991,9 @@ function trustedFeedUrl(rawUrl: string | undefined, trustedBaseUrl: string): str
   try {
     const url = new URL(rawUrl);
     const base = new URL(trustedBaseUrl);
+    // A discovery read over https that lists its own host's feeds over http, as openOV's for OV-fiets does: they are
+    // read over https too, from the same host.
+    if (url.protocol === 'http:' && base.protocol === 'https:' && url.host === base.host) url.protocol = 'https:';
     const basePath = base.pathname.replace(/\/$/, '');
     if (
       url.protocol !== 'https:' ||

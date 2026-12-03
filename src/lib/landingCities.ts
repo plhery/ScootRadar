@@ -23,13 +23,15 @@ export interface LandingCountryCities {
   more: number;
 }
 
+/** The countries with scooter towns: the Netherlands, with bikes alone on the map, is not named with a total of 0. */
 export function landingCountries(): LandingCountryCities[] {
-  return COUNTRY_ORDER.map(country => {
+  return COUNTRY_ORDER.flatMap(country => {
     const cities = COVERED_CITIES.filter(city => city.country === country);
+    if (!cities.length) return [];
     const featured = FEATURED[country].flatMap(id => {
       const city = cities.find(candidate => candidate.id === id);
       return city ? [{ name: city.city, href: mapAt(city.center) }] : [];
     });
-    return { country, total: cities.length, featured, more: cities.length - featured.length };
+    return [{ country, total: cities.length, featured, more: cities.length - featured.length }];
   });
 }

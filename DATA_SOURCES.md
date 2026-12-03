@@ -2999,3 +2999,18 @@ Hopp links its privacy policy, not a licence. The map's credits name it under
 the GBFS line for North America. See the
 [coverage audit](docs/dominican-scooter-feeds.md) for the system, the town,
 the rules, the gaps and the recheck command.
+
+## Netherlands
+
+The reviewed catalog lives in `data/dutch-scooter-feeds.json`: 1 feed, NS's
+OV-fiets (`ns_ov_fiets`), bikes alone, with no scooter. It is openOV's copy of
+OV-fiets' station counts, GBFS 1.0, in
+[MobilityData's GBFS registry](https://github.com/MobilityData/gbfs/blob/master/systems.csv)
+as `ovfiets`, listed there over http; it is read over https from the same
+host. It counts the bikes at about 290 railway stations and stops, of which
+the 168 with their neighbours' 20 bikes or more make 76 towns of bikes alone.
+
+openOV licenses it CC BY-SA 3.0 NL. The map's credits name it on a line of its
+own, "NL: OV-fiets · openOV · CC BY-SA 3.0". See
+[the bikes plan](docs/bikes-catalog-plan.md), "Then: OV-fiets", for the feed,
+the towns and what is left out.

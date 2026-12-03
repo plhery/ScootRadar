@@ -27,8 +27,9 @@ describe('covered cities', () => {
     expect(COVERED_CITIES).toHaveLength(SWISS_SCOOTER_AREAS.length + REGIONAL_SCOOTER_CITIES.length);
     expect(new Set(COVERED_CITIES.map(city => city.id)).size).toBe(COVERED_CITIES.length);
     expect(COVERED_CITIES.slice(0, SWISS_SCOOTER_AREAS.length).every(city => city.country === 'CH')).toBe(true);
-    // Every country of data/countries.json has cities, and no city is elsewhere.
-    expect(new Set(COVERED_CITIES.map(city => city.country))).toEqual(new Set(COUNTRY_CODES));
+    // Every country of data/countries.json has cities but the Netherlands, whose towns have bikes alone (OV-fiets'), and no
+    // city is elsewhere.
+    expect(new Set(COVERED_CITIES.map(city => city.country))).toEqual(new Set(COUNTRY_CODES.filter(code => code !== 'NL')));
     expect(COUNTRY_CODES).toEqual(expect.arrayContaining(['CH', 'FR', 'DE', 'IT', 'BE', 'NO', 'GB', 'PT', 'ES', 'IS', 'SE', 'LV', 'PL', 'HU', 'GR', 'CY', 'FI', 'HR', 'UA']));
     expect(COVERED_CITIES).toEqual(expect.arrayContaining([
       {

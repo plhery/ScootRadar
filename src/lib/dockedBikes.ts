@@ -13,9 +13,10 @@ export const DOCKED_BIKE_TYPES: readonly GbfsVehicleType[] = [
   { vehicle_type_id: DOCKED_EBIKE_TYPE, form_factor: 'bicycle', propulsion_type: 'electric_assist' },
 ];
 
-// Far above any real station: Citi Bike's biggest held 114 bikes on 1 December 2026, Vélib's 61. They bound the vehicles
-// a malformed count can make.
-export const STATION_MAX_BIKES = 300;
+// Far above any real station: OV-fiets' biggest, at Utrecht Centraal, held 863 bikes on 3 December 2026, and 13 of its
+// stations more than 300; Citi Bike's biggest held 114 on 1 December 2026, Vélib's 61. They bound the vehicles a
+// malformed count can make.
+export const STATION_MAX_BIKES = 2_000;
 export const STATION_MAX_SCOOTERS = 50;
 
 type Flag = boolean | 0 | 1 | undefined;
@@ -30,6 +31,8 @@ export interface DockedStationInformation {
 export interface DockedStationStatus {
   last_updated?: number | string;
   lastUpdatedOther?: number;
+  /** OV-fiets' (openOV's GBFS 1.0), which has it in place of last_updated. */
+  last_update?: number;
   data?: { stations?: Array<{
     station_id?: unknown;
     is_installed?: Flag;
@@ -63,10 +66,13 @@ export function validateDockedStations(value: unknown): void {
   }
 }
 
-/** The time of a station status, where GBFS writes it or where Vélib' does (lastUpdatedOther, and no last_updated). */
+/**
+ * The time of a station status, where GBFS writes it, where Vélib' does (lastUpdatedOther, and no last_updated), or where
+ * openOV's copy of OV-fiets' does (last_update, and no last_updated).
+ */
 export const dockedStatusTime = (value: unknown) => {
   const status = (value ?? {}) as DockedStationStatus;
-  return { last_updated: status.last_updated ?? status.lastUpdatedOther };
+  return { last_updated: status.last_updated ?? status.lastUpdatedOther ?? status.last_update };
 };
 
 /** A station feed with its ids as strings, as the stations of the other feeds have them (stationPlaces). */

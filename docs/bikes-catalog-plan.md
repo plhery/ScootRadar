@@ -747,7 +747,37 @@ Blue-bike's stations in Belgium as a docked share (`bluebike_be_belgium`, `https
   Oudenaarde, Knokke, Gavere and Lochristi had 18 or 19, most others 5 to 10, at a village's railway station).
   Each would be a town or area of its own to draw.
 
-NS OV-fiets, the other answer of [542], waits for a Dutch catalog: the Netherlands are no country of ours yet.
+### Then: OV-fiets
+
+NS's OV-fiets as a docked share (`ns_ov_fiets`, `https://gbfs.openov.nl/ovfiets/gbfs.json`), `bikesOnly` and
+`dockedBikes`, the other answer of [542] (3 December 2026), in the Netherlands, a country of bikes alone: its catalog,
+data/dutch-scooter-feeds.json, has this one feed and no scooter. Read at 01:31 UTC on 3 December: 13,861 bikes at 291
+stations, all installed and renting, 287 of them reported within the hour.
+
+- **Its feed.** openOV's copy, GBFS 1.0 with no version given, licensed CC BY-SA 3.0 NL (its system information). It
+  writes its time as `last_update`, not `last_updated`, which the reader now reads as it reads Vélib's
+  `lastUpdatedOther` (`dockedStatusTime`), and its discovery lists its feeds over plain http. The host answers on
+  https with a valid certificate, so the catalog has the https discovery, and a feed it lists over http on the
+  discovery's own host is read over https (`trustedFeedUrl`); none of the other 462 discoveries read that night
+  listed a feed over http.
+- **Big stations.** 13 stations held more than 300 bikes, Utrecht Centraal Stationsplein 863, Den Haag Centraal 662
+  and Rotterdam Centraal 529: the most a station may hold (`STATION_MAX_BIKES`, which bounds a malformed count) is
+  2,000 where it was 300, which had dropped them.
+- **Towns.** 76 towns of bikes alone, each its stations' spread plus about 500 m: its stations 2.5 km or less apart,
+  named by the station with the most bikes and joined by that name (Amsterdam's Centraal, Amstel, Zuid, Sloterdijk and
+  Bijlmer ArenA are one town, 11 km across), where they held 20 bikes or more, as Blue-bike's. 12,907 bikes at 168
+  stations, read by the cache's reader. Kerkrade's one station is in Aachen's box, but a town of bikes alone is held
+  only by its own country's scooter towns. The generated catalogs have 349 towns of bikes alone where they had 273,
+  and 774 bike area boxes where they had 698.
+- **Left out by the boxes:** 123 stations with 954 bikes in 116 places, none with 20 (Barneveld Noord 19, Heiloo and
+  't Harde 17, Rijswijk, Heemstede-Aerdenhout and Dronten 16, most others fewer than 10).
+- **What a rider sees.** With Scooters chosen in one of these towns, the dock says there are no scooters but bikes and
+  offers them, as in Paris; elsewhere in the Netherlands, it says there is no scooter data and names the nearest
+  towns. The landing page lists the countries with scooter towns only, so not the Netherlands, and the counts of
+  towns and countries in its title and the map's coverage card are the scooter towns' as before. Its credit is a line
+  of its own, "NL: OV-fiets · openOV · CC BY-SA 3.0". The apps know the country from the version after 1.5.5.
+
+With a Dutch catalog, Cooltra and Check, and Lime's Dutch towns (docs/lime-app-map.md), are each an entry in it.
 
 ## Decisions for the user
 
@@ -760,7 +790,7 @@ NS OV-fiets, the other answer of [542], waits for a Dutch catalog: the Netherlan
 3. **First unknown providers**, which go with an app release: recommended Inurba (Gdańsk), Donkey and Swabi in towns
    we cover, then Cooltra and Check with a Dutch catalog. Done: MEVO, Donkey and Swabi came with 1.5.5 and the docked
    shares beside them, all on the map since 2 December 2026 ("Switched on: the held bike feeds"); Cooltra and Check
-   wait for a Dutch catalog.
+   waited for a Dutch catalog, which OV-fiets started on 3 December 2026 ("Then: OV-fiets").
 4. **When to release:** bike towns and new providers both need the apps' generated catalogs, so one release can
    carry both.
 5. **NS OV-fiets and Blue-bike:** day rentals at stations, not shares in the same sense. OV-fiets
@@ -768,5 +798,5 @@ NS OV-fiets, the other answer of [542], waits for a Dutch catalog: the Netherlan
    1 December 2026, Blue-bike (`https://api.delijn.be/gbfs/gbfs.json`, on De Lijn's API, GBFS 2.3) 3,509 at 333.
    Both are in data/providers.json for 1.5.5 (`ovfiets` and `bluebike`, above), their feeds held: whether the map shows
    them as docked shares waits for the user (Desk [542]), and a yes needs only their feeds, not another release.
-   Answered on 3 December 2026 (Desk [542], show): Blue-bike is on the map ("Then: Blue-bike"), and OV-fiets waits
-   for a Dutch catalog.
+   Answered on 3 December 2026 (Desk [542], show): both are on the map ("Then: Blue-bike" and "Then: OV-fiets"),
+   OV-fiets in a Dutch catalog of its own, the Netherlands a country of bikes alone.

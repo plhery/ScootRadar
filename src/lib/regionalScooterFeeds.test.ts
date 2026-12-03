@@ -738,6 +738,18 @@ describe('German and Italian scooter coverage', () => {
     expect(feed('https://gbfs.api.ridedott.com/public/v2/wołomin/free_bike_status.json')).toBe(encoded);
     expect(feed('https://gbfs.api.ridedott.com/public/v2/wolomin/free_bike_status.json')).toBeNull();
   });
+  // openOV's discovery for OV-fiets lists its feeds over http; it answers on https, which is how they are read.
+  it('reads a discovery\'s own feeds over https when it lists them over http', () => {
+    const base = new URL('.', 'https://gbfs.openov.nl/ovfiets/gbfs.json').toString();
+    const feed = (url: string) => discoveredFeedUrl([{ name: 'station_status', url }], 'station_status', base);
+    expect(feed('http://gbfs.openov.nl/ovfiets/station_status.json')).toBe('https://gbfs.openov.nl/ovfiets/station_status.json');
+    expect(feed('http://gbfs.openov.nl:8080/ovfiets/station_status.json')).toBeNull();
+    expect(feed('http://elsewhere.example/ovfiets/station_status.json')).toBeNull();
+    expect(feed('http://gbfs.openov.nl/other/station_status.json')).toBeNull();
+    // A discovery read over http is not one the catalog takes (its discoveryUrl is https), and its feeds stay unread.
+    expect(discoveredFeedUrl([{ name: 'station_status', url: 'http://gbfs.openov.nl/ovfiets/station_status.json' }], 'station_status',
+      'http://gbfs.openov.nl/ovfiets/')).toBeNull();
+  });
   it('collects multi-city feeds once and skips the empty space between their service areas', async () => {
     const definitions = independentCollectableFeeds().filter(feed => feed.id === 'germany:lime_de_bw');
     expect(definitions).toHaveLength(1);

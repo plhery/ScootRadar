@@ -8,12 +8,17 @@ import { landingCountries } from '@/lib/landingCities';
 describe('the cities of the landing page', () => {
   it('counts every city of the catalogue, country by country', () => {
     const countries = landingCountries();
-    // Switzerland and its neighbours first, then every other country of data/countries.json in its order.
+    // Switzerland and its neighbours first, then every other country of data/countries.json with scooter towns in its
+    // order: not the Netherlands, whose towns have bikes alone.
+    const scooterCountries = new Set(COVERED_CITIES.map(city => city.country));
     expect(countries.map(({ country }) => country)).toEqual(['CH', 'DE', 'FR', 'IT',
-      ...COUNTRY_CODES.filter(code => !['CH', 'DE', 'FR', 'IT'].includes(code))]);
+      ...COUNTRY_CODES.filter(code => !['CH', 'DE', 'FR', 'IT'].includes(code) && scooterCountries.has(code))]);
+    expect(COUNTRY_CODES).toContain('NL');
+    expect(countries.map(({ country }) => country)).not.toContain('NL');
     expect(countries.reduce((sum, { total }) => sum + total, 0)).toBe(COVERED_CITIES.length);
     // The title's count and the lede's are the app's.
-    expect(countries.filter(({ total }) => total > 0)).toHaveLength(COVERED_COUNTRY_TOTAL);
+    expect(countries.every(({ total }) => total > 0)).toBe(true);
+    expect(countries).toHaveLength(COVERED_COUNTRY_TOTAL);
     expect(COVERED_CITY_TOTAL).toBe(COVERED_CITIES.length);
   });
 
