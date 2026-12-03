@@ -124,8 +124,10 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     }
     private(set) var parking: [ScooterParking] = []
     /// The bays drawn on the map: zoom 16 and closer, for the providers that
-    /// are shown, and the bay walked to wherever the map is.
+    /// are shown, and the bay walked to wherever the map is; none with Parking
+    /// spots off in the Filters, which the rider asked for.
     var mapParking: [ScooterParking] {
+        guard showsParking else { return [] }
         var shown = viewportZoom < 16 ? [] : parking.filter { location in
             guard let provider = ScooterProvider(rawValue: location.provider) else { return false }
             return enabledProviders.contains(provider) && viewport.contains(latitude: location.latitude, longitude: location.longitude)
@@ -378,6 +380,18 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
             updateZones()
         }
     }
+    /// The operators' parking bays over the map, their "P" signs, on unless Parking spots is turned off in the
+    /// Filters (issue #16; the website and Android have the same switch). Off hides every bay, the one walked to as
+    /// well, and closes a bay's card, which ends a walk to it. It hides nothing else: the bike stations, Lime's and
+    /// Pony's parking spots that hold bikes among them, are drawn from the stations, and the zones keep their own
+    /// switch in Settings. The rider's choice is counted in showParking; Reset turns it back on without counting it.
+    private(set) var showsParking: Bool {
+        didSet {
+            guard oldValue != showsParking else { return }
+            defaults.set(showsParking, forKey: Self.showsParkingKey)
+            clearSelectionIfHidden()
+        }
+    }
     /// What the zones' legend says.
     private(set) var zoneState = ScooterZoneState.off
     /// The zones drawn on the map: those of the providers shown, from zoom 14,
@@ -580,6 +594,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     private static let vehicleChoiceKey = "vehicles"
     private static let mapStyleKey = "apple-map-style"
     private static let showsZonesKey = "map-zones"
+    private static let showsParkingKey = "map-parking"
     private static let appearanceKey = "appearance"
     private static let disabledProvidersKey = "disabled-providers"
     /// The provider on where it is the only one, kept beside those turned off since 10 November 2026.
@@ -720,6 +735,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         // Settings is kept.
         mapStyle = AppleMapStyle(rawValue: savedStyle ?? "") ?? .quiet
         showsZones = defaults.object(forKey: Self.showsZonesKey) as? Bool ?? true
+        showsParking = defaults.object(forKey: Self.showsParkingKey) as? Bool ?? true
         // Day and night until one is chosen in Settings.
         appearance = ScooterAppearance(rawValue: defaults.string(forKey: Self.appearanceKey) ?? "") ?? .sun
 
@@ -893,7 +909,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     }
 
     var hasActiveFilters: Bool {
-        minimumRange > 0 || !allProvidersSelected || vehicleChoice != .scooters
+        minimumRange > 0 || !allProvidersSelected || vehicleChoice != .scooters || !showsParking
     }
 
     /// The providers that are not sharing data here: a feed of theirs failed, they
@@ -1655,6 +1671,14 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         vehicleChoice = choice
     }
 
+    /// The rider's choice in the Filters sheet's Parking spots, counted as `parking_filter` as on the website and
+    /// as `zones_toggle` is; Reset's return to on sends `filters_reset` alone.
+    func showParking(_ shows: Bool) {
+        guard shows != showsParking else { return }
+        ScooterAnalytics.shared.track("parking_filter", result: shows ? "enabled" : "disabled")
+        showsParking = shows
+    }
+
     func showAllProviders() {
         ScooterAnalytics.shared.track("providers_all")
         enabledProviders = Set(ScooterProvider.allCases)
@@ -1684,8 +1708,9 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         }
     }
 
-    /// The sheet's Reset, back to Scooters too; the dock's "Show all", which shows what the filters hide of the
-    /// vehicles chosen, `keepsVehicles`.
+    /// The sheet's Reset, back to Scooters and to the parking bays too; the dock's "Show all", which shows what the
+    /// filters hide of the vehicles chosen, `keepsVehicles`, and leaves the bays as the rider set them, as they hide
+    /// no vehicle.
     func resetFilters(keepsVehicles: Bool = false) {
         ScooterAnalytics.shared.track("filters_reset")
         // A range the slider had not rested on was never chosen.
@@ -1695,6 +1720,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         linkMinimumRange = nil
         chosenMinimumRange = 0
         enabledProviders = Set(ScooterProvider.allCases)
+        if !keepsVehicles { showsParking = true }
         // A new choice asks again at every zoom, which the new minimum's groups don't need on top.
         if !keepsVehicles, vehicleChoice != .scooters {
             vehicleChoice = .scooters

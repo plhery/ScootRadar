@@ -2358,6 +2358,7 @@ struct ScooterFilterSheet: View {
                     if model.vehicleChoice.includesScooters {
                         rangeFilter
                     }
+                    parkingFilter
                     providerFilters
                 }
                 .padding(.horizontal, 20)
@@ -2482,6 +2483,23 @@ struct ScooterFilterSheet: View {
                     .padding(.horizontal, 4)
             }
         }
+    }
+
+    /// Parking spots, on or off: the operators' parking bays over the map (issue #16), with no line of help, as on
+    /// the website and Android. A plain switch, which VoiceOver reads as "Parking spots, switch, on".
+    private var parkingFilter: some View {
+        Toggle("Parking spots", isOn: Binding(
+            get: { model.showsParking },
+            set: { model.showParking($0) }
+        ))
+        .font(.body.weight(.medium))
+        .padding(.horizontal, 14)
+        .padding(.vertical, 8)
+        .frame(minHeight: 56)
+        .background(
+            Color(uiColor: .secondarySystemGroupedBackground),
+            in: RoundedRectangle(cornerRadius: 16, style: .continuous)
+        )
     }
 
     private var providerFilters: some View {

@@ -2522,6 +2522,77 @@ extension ScooterMapModelTests {
         XCTAssertNil(model.selectedParking)
     }
 
+    // MARK: Parking spots (issue #16)
+
+    /// The Filters' Parking spots is on until turned off, is kept across launches, counts as a filter, and Reset turns
+    /// it back on; the dock's "Show all", which shows the vehicles the filters hide, leaves it off.
+    func testParkingSpotsAreOnUntilTurnedOffAndTheChoiceIsKeptUntilReset() {
+        let defaults = isolatedDefaults()
+        func makeModel() -> ScooterMapModel {
+            ScooterMapModel(
+                api: StubScooterAPI(response: ScooterResponse(vehicles: [])),
+                locationManager: CLLocationManager(),
+                defaults: defaults,
+                builtInZones: []
+            )
+        }
+        let model = makeModel()
+        XCTAssertTrue(model.showsParking)
+        XCTAssertFalse(model.hasActiveFilters)
+
+        model.showParking(false)
+        XCTAssertFalse(model.showsParking)
+        XCTAssertTrue(model.hasActiveFilters)
+        let relaunched = makeModel()
+        XCTAssertFalse(relaunched.showsParking)
+        XCTAssertTrue(relaunched.hasActiveFilters)
+
+        model.resetFilters(keepsVehicles: true)
+        XCTAssertFalse(model.showsParking)
+
+        model.resetFilters()
+        XCTAssertTrue(model.showsParking)
+        XCTAssertFalse(model.hasActiveFilters)
+        XCTAssertTrue(makeModel().showsParking)
+    }
+
+    /// Off hides every bay and closes a bay's card, and nothing else: a parking spot of Lime's that holds bikes is a
+    /// station, and stays, and so do the vehicles.
+    func testParkingSpotsOffHideTheBaysAndCloseTheirCardButLeaveStationsAndVehicles() async {
+        let bay = ScooterParking(id: "lime:bay", provider: "lime", name: "Bay",
+            latitude: 47.3769, longitude: 8.5417, mandatory: false)
+        let spot = ScooterBikeStation(id: "lime_zurich:1", provider: "lime", name: "Spot", latitude: 47.3769,
+            longitude: 8.5417, isVirtual: true, bikes: 1, ebikes: 1, docks: nil)
+        let docked = scooter(id: "docked", provider: "lime", kind: .ebike, stationID: spot.id)
+        let parked = scooter(id: "parked", provider: "lime", latitude: 47.3772)
+        let api = StubScooterAPI(response: ScooterResponse(vehicles: [docked, parked], parking: [bay], stations: [spot]))
+        let model = makeModel(api: api)
+        model.vehicleChoice = .both
+        model.updateViewport(zurichRegion, zoom: 18, zoomLevel: 18)
+        let loaded = await waitUntil { await api.snapshot().calls >= 1 && model.lastUpdated != nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+        XCTAssertEqual(model.mapParking, [bay])
+        XCTAssertEqual(model.mapStations, [spot])
+        let scooters = model.mapScooters
+        let count = model.visibleCount
+
+        model.selectParking(bay.id)
+        XCTAssertEqual(model.dock, .parking(bay))
+
+        model.showParking(false)
+        XCTAssertTrue(model.mapParking.isEmpty)
+        XCTAssertNil(model.selectedParkingID)
+        XCTAssertNil(model.selectedParking)
+        guard case .summary = model.dock else { return XCTFail("Expected the dock summary") }
+        XCTAssertEqual(model.mapStations, [spot])
+        XCTAssertEqual(model.mapScooters, scooters)
+        XCTAssertEqual(model.visibleCount, count)
+
+        model.showParking(true)
+        XCTAssertEqual(model.mapParking, [bay])
+        XCTAssertEqual(model.mapStations, [spot])
+    }
+
     // MARK: Bike stations (docs/bikes-beta.md, "Stations")
 
     /// Close up is where a light has its app's initials (ScooterMapLook.closeUpMetresPerPoint): about zoom 17.7 in

@@ -310,6 +310,9 @@
 /* What VoiceOver reads for the tile in Settings › Appearance and the segment in Settings › Units that show "Auto" (the key "Automatic"): the whole word, as "Auto" alone also means a car in German, Dutch, Norwegian and Italian. One word for both, the choice's. */
 "Automatic (read aloud)" = "Automatique";
 
+/* Filters: the switch after the range and before the providers, on by default, that hides the operators’ parking bays (their "P" signs) on the map when off. The bike stations stay. */
+"Parking spots" = "Places de stationnement";
+
 /* Bikes beside scooters, in beta (docs/bikes-beta.md). Filters: the heading of the choice Scooters | Bikes | Both, its small tag, the line under it while bikes are shown, and the line under the range slider with Both. */
 "Vehicles" = "Véhicules";
 "Scooters" = "Trottinettes";
