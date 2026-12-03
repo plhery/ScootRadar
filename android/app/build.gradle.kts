@@ -22,10 +22,10 @@ android {
         applicationId = "com.plhery.scootradar"
         minSdk = 31
         targetSdk = 37
-        versionCode = 19
+        versionCode = 20
         // The iPhone app's version (MARKETING_VERSION). versionCode goes up by one with each release, in a commit of
         // its own that both stores' builds are made from: Play's and the F-Droid repo's (one version, one commit).
-        versionName = "1.5.5"
+        versionName = "1.5.6"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
