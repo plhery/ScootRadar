@@ -855,3 +855,9 @@ Kreuzlingen systems, each its operator's own public GBFS feed as in the other co
    them as docked shares waits for the user (Desk [542]), and a yes needs only their feeds, not another release.
    Answered on 3 December 2026 (Desk [542], show): both are on the map ("Then: Blue-bike" and "Then: OV-fiets"),
    OV-fiets in a Dutch catalog of its own, the Netherlands a country of bikes alone.
+6. **Naolib's docked bikes in Nantes:** JCDecaux's Cyclocity feed for the contract `nantes` (GBFS v3). On the night of
+   2 to 3 December 2026, 107 of its 120 stations were not installed and 79 bikes were rentable at 13. The provider
+   `naolib` the apps know is Naolib Micromob', the scooters, which has no app, while these bikes are rented in
+   JCDecaux's Naolib app. Answered on 3 December 2026 (Desk [547], own): when they go on the map they get a provider of
+   their own, named after the service, whose link opens JCDecaux's Naolib app (`com.jcdecaux.vls.nantes`). They stay
+   held until more of the stations are open.
