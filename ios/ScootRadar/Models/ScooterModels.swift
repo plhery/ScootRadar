@@ -2621,14 +2621,17 @@ enum ScooterDockNotice: Hashable, Identifiable, Sendable {
     /// it, then the season, providers down, truncation and parking. A pause until
     /// the streets are clear has no end to wait for: it gives way once
     /// `scootersInView`, whatever the filters hide. So does a season its
-    /// operators have closed: they say when it opens again.
+    /// operators have closed: they say when it opens again. With Parking spots
+    /// turned off in the Filters (`showsParking` false) no bay is on the map,
+    /// so nothing is said of them, as on the website (dockModel.ts, 6d9bc62c).
     static func notices(
         curfew: RentalCurfew.Active? = nil,
         season: ScooterSeasonalPause.Active? = nil,
         scootersInView: Bool = false,
         health: ScooterProviderHealth,
         metadata: ScooterResponseMetadata,
-        shownCount: Int
+        shownCount: Int,
+        showsParking: Bool = true
     ) -> [ScooterDockNotice] {
         var notices: [ScooterDockNotice] = []
         if let curfew {
@@ -2648,7 +2651,9 @@ enum ScooterDockNotice: Hashable, Identifiable, Sendable {
         if metadata.truncated {
             notices.append(.truncated(shown: shownCount, total: metadata.totalVehicles ?? shownCount))
         }
-        if metadata.parkingStatus == "failed" || metadata.parkingStatus == "partial" {
+        if !showsParking {
+            // No bays on the map, so nothing to say of them.
+        } else if metadata.parkingStatus == "failed" || metadata.parkingStatus == "partial" {
             notices.append(.parkingUnavailable)
         } else if metadata.parkingStatus == "stale" {
             notices.append(.parkingOutOfDate)

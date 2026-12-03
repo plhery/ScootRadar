@@ -61,6 +61,52 @@ final class ScooterMapLinkTests: XCTestCase {
         XCTAssertNil(ScooterMapLink(url: URL(string: "https://scootradar.com/map?minRange=-5")!)?.minimumRange)
     }
 
+    /// zones and parking, "1" or "0", and vehicles, as the website reads them (parseClientParams, parseVehicleMode):
+    /// anything else, or none, is no choice and leaves the rider's own.
+    func testReadsTheZonesTheVehiclesAndTheParkingBaysOfALink() throws {
+        func link(_ query: String) throws -> ScooterMapLink {
+            try XCTUnwrap(ScooterMapLink(url: XCTUnwrap(URL(string: "https://scootradar.com/map?\(query)"))), query)
+        }
+        XCTAssertEqual(
+            try link("origin=47.3769,8.5417&zones=0&vehicles=bike&parking=0"),
+            ScooterMapLink(origin: GeoPoint(latitude: 47.3769, longitude: 8.5417), showsZones: false,
+                           vehicleChoice: .bikes, showsParking: false)
+        )
+        XCTAssertEqual(try link("zones=1&vehicles=scooter&parking=1"),
+                       ScooterMapLink(showsZones: true, vehicleChoice: .scooters, showsParking: true))
+        XCTAssertEqual(try link("vehicles=scooter,bike").vehicleChoice, .both)
+        XCTAssertEqual(try link("vehicles=scooter%2Cbike").vehicleChoice, .both)
+        XCTAssertEqual(try link("vehicles=bike,scooter").vehicleChoice, .both)
+        XCTAssertEqual(try link("vehicles=Bike").vehicleChoice, .bikes)
+        XCTAssertEqual(try link("vehicles=%20bike%20,scooter").vehicleChoice, .both)
+        XCTAssertEqual(try link("vehicles=scooter,+bike").vehicleChoice, .both)
+        XCTAssertEqual(try link("vehicles=bike,,bike").vehicleChoice, .bikes)
+
+        XCTAssertEqual(try link("origin=47.3769,8.5417"),
+                       ScooterMapLink(origin: GeoPoint(latitude: 47.3769, longitude: 8.5417)))
+        for flag in ["", "no", "true", "2", "01", " 1", "+1", "on"] {
+            let encoded = try XCTUnwrap(flag.addingPercentEncoding(withAllowedCharacters: .alphanumerics))
+            XCTAssertNil(try link("zones=\(encoded)").showsZones, flag)
+            XCTAssertNil(try link("parking=\(encoded)").showsParking, flag)
+        }
+        XCTAssertNil(try link("zones").showsZones)
+        XCTAssertNil(try link("parking=1+").showsParking)
+        for refused in ["", ",", "planes", "bike,planes", "ebike", "scooters", "bikes", "both"] {
+            let encoded = try XCTUnwrap(refused.addingPercentEncoding(withAllowedCharacters: .alphanumerics))
+            XCTAssertNil(try link("vehicles=\(encoded)").vehicleChoice, refused)
+            XCTAssertNil(ScooterMapLink.vehicles(refused), refused)
+        }
+
+        // The map was at "/" before they existed: the site reads them on the map alone, as minRange, and on a link
+        // to "/" that carries what the map read then.
+        XCTAssertNil(ScooterMapLink(url: URL(string: "https://scootradar.com/?zones=0&vehicles=bike&parking=0")!))
+        XCTAssertEqual(
+            ScooterMapLink(url: URL(string: "https://scootradar.com/?origin=46.9481,7.4474&vehicles=bike&parking=0")!),
+            ScooterMapLink(origin: GeoPoint(latitude: 46.9481, longitude: 7.4474), vehicleChoice: .bikes,
+                           showsParking: false)
+        )
+    }
+
     func testFindsTheCityWhoseCentreALinkNames() throws {
         let zurich = try XCTUnwrap(ScooterCityCatalog.cities.first { $0.id == "ch:zurich" })
         let near = GeoPoint(latitude: zurich.center.latitude + 0.0001, longitude: zurich.center.longitude - 0.0001)

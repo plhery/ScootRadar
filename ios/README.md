@@ -179,9 +179,14 @@ city's **Open the map** in a guide, opens in the app when it is installed
 (universal links: `public/.well-known/apple-app-site-association` and
 `ScootRadar.entitlements`). `Models/ScooterMapLink.swift` reads it as the web
 map does: a city's centre opens like the city chosen in the search, any other
-point moves the map there and `minRange` sets the range filter, in metres, for
-that visit. The next launch or a link without a range restores the rider's saved
-minimum. Moving the slider saves the new choice. Reset saves **Any** as the minimum. The battery minimum of an older link,
+point moves the map there, `minRange` sets the range filter, in metres,
+`zones=0` or `zones=1` turns the zones off or on, `vehicles=scooter`, `bike` or
+`scooter,bike` sets the Filters' Vehicles, and `parking=0` or `parking=1` turns
+Parking spots off or on, each for that visit; any other value sets nothing. The
+next launch or a link without one restores the rider's saved setting. Moving the
+slider, choosing the vehicles or flipping a switch saves the new choice. Reset
+saves **Any** as the minimum, Scooters and the parking bays on, and leaves the
+zones, which are no filter. The battery minimum of an older link,
 `minBattery`, is left out. The first location
 fix after a link leaves the map where the link put it. Safari's Smart
 App Banner on the site names the page it is on, with the link's parameters, so

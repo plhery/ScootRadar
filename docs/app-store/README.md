@@ -315,8 +315,10 @@ English (U.K.). So:
 query, and the old links to the map at `/` that carry `origin`. The app claims
 `applinks:scootradar.com` (`ios/ScootRadar/ScootRadar.entitlements`) and reads
 the link in `ScooterMapLink`: a city's centre opens like the city chosen in the
-search, any other point moves the map there, and `minRange` sets the range
-filter, in metres; the `minBattery` of links from before it is ignored.
+search, any other point moves the map there, `minRange` sets the range
+filter, in metres, and `zones`, `vehicles` and `parking` the zones, the
+Filters' Vehicles and Parking spots, as on the web map, for that visit; the
+`minBattery` of links from before it is ignored.
 `src/lib/appSiteAssociation.test.ts` keeps the file, the entitlement
 and the Xcode project in step.
 

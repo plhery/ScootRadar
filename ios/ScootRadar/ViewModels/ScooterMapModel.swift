@@ -285,17 +285,37 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
 
     /// Scooters, Bikes or Both, at the top of the filters (docs/bikes-beta.md), kept as the other settings are:
     /// Scooters, as before bikes, until the rider picks another. A change asks for the vehicles chosen at once, at
-    /// every zoom; meanwhile those of the earlier answer it leaves out go, its groups with them.
+    /// every zoom; meanwhile those of the earlier answer it leaves out go, its groups with them. A link's
+    /// (`vehicles`) shows ahead of the rider's while the app runs, as its minimum range does; setting it is the
+    /// rider's choice, kept, and ends the link's.
     var vehicleChoice: ScooterVehicleChoice {
-        didSet {
-            guard oldValue != vehicleChoice else { return }
-            defaults.set(vehicleChoice.rawValue, forKey: Self.vehicleChoiceKey)
-            filtersDidChange()
-            rebuildMapClusters()
-            rebuildMapStations()
-            clearSelectionIfHidden()
-            scheduleFetch(for: viewport.expanded(by: 0.25), zoom: viewportZoom, debounce: true)
+        get { linkVehicleChoice ?? chosenVehicleChoice }
+        set {
+            let before = vehicleChoice
+            linkVehicleChoice = nil
+            chosenVehicleChoice = newValue
+            vehicleChoiceDidChange(from: before)
         }
+    }
+
+    /// The rider's own Scooters, Bikes or Both, kept.
+    private var chosenVehicleChoice: ScooterVehicleChoice {
+        didSet {
+            guard oldValue != chosenVehicleChoice else { return }
+            defaults.set(chosenVehicleChoice.rawValue, forKey: Self.vehicleChoiceKey)
+        }
+    }
+
+    /// The vehicles a scootradar.com link set (`vehicles`), ahead of the rider's and not kept, as `linkMinimumRange`.
+    private var linkVehicleChoice: ScooterVehicleChoice?
+
+    private func vehicleChoiceDidChange(from before: ScooterVehicleChoice) {
+        guard vehicleChoice != before else { return }
+        filtersDidChange()
+        rebuildMapClusters()
+        rebuildMapStations()
+        clearSelectionIfHidden()
+        scheduleFetch(for: viewport.expanded(by: 0.25), zoom: viewportZoom, debounce: true)
     }
 
     /// The minimum range in metres a scootradar.com link set (`minRange`), ahead of the rider's own and not kept: a
@@ -371,26 +391,56 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         }
     }
 
-    /// The operators' zones over the map, on unless turned off in Settings.
+    /// The operators' zones over the map, on unless turned off in Settings. A link's (`zones`) shows ahead of the
+    /// rider's while the app runs, as its minimum range does; setting it is the rider's choice, kept and counted, and
+    /// ends the link's.
     var showsZones: Bool {
-        didSet {
-            guard oldValue != showsZones else { return }
-            ScooterAnalytics.shared.track("zones_toggle", result: showsZones ? "enabled" : "disabled")
-            defaults.set(showsZones, forKey: Self.showsZonesKey)
+        get { linkShowsZones ?? chosenShowsZones }
+        set {
+            guard newValue != showsZones else { return }
+            ScooterAnalytics.shared.track("zones_toggle", result: newValue ? "enabled" : "disabled")
+            linkShowsZones = nil
+            chosenShowsZones = newValue
             updateZones()
         }
     }
+
+    /// The rider's own zones setting, kept.
+    private var chosenShowsZones: Bool {
+        didSet {
+            guard oldValue != chosenShowsZones else { return }
+            defaults.set(chosenShowsZones, forKey: Self.showsZonesKey)
+        }
+    }
+
+    /// The zones a scootradar.com link turned on or off (`zones`), ahead of the rider's and not kept.
+    private var linkShowsZones: Bool?
     /// The operators' parking bays over the map, their "P" signs, on unless Parking spots is turned off in the
     /// Filters (issue #16; the website and Android have the same switch). Off hides every bay, the one walked to as
     /// well, and closes a bay's card, which ends a walk to it. It hides nothing else: the bike stations, Lime's and
     /// Pony's parking spots that hold bikes among them, are drawn from the stations, and the zones keep their own
     /// switch in Settings. The rider's choice is counted in showParking; Reset turns it back on without counting it.
-    private(set) var showsParking: Bool {
+    /// A link's (`parking`) shows ahead of the rider's while the app runs, as its minimum range does; the rider's
+    /// choice and Reset are kept and end it.
+    var showsParking: Bool { linkShowsParking ?? chosenShowsParking }
+
+    /// The rider's own Parking spots, kept.
+    private var chosenShowsParking: Bool {
         didSet {
-            guard oldValue != showsParking else { return }
-            defaults.set(showsParking, forKey: Self.showsParkingKey)
-            clearSelectionIfHidden()
+            guard oldValue != chosenShowsParking else { return }
+            defaults.set(chosenShowsParking, forKey: Self.showsParkingKey)
         }
+    }
+
+    /// The bays a scootradar.com link turned on or off (`parking`), ahead of the rider's and not kept.
+    private var linkShowsParking: Bool?
+
+    /// Parking spots as the rider set them, kept, which ends a link's.
+    private func chooseShowsParking(_ shows: Bool) {
+        let before = showsParking
+        linkShowsParking = nil
+        chosenShowsParking = shows
+        if showsParking != before { clearSelectionIfHidden() }
     }
     /// What the zones' legend says.
     private(set) var zoneState = ScooterZoneState.off
@@ -728,14 +778,14 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         }
         chosenMinimumRange = max(0, defaults.object(forKey: Self.minimumRangeKey) as? Int ?? 0)
         defaults.removeObject(forKey: Self.legacyMinimumBatteryKey)
-        vehicleChoice = ScooterVehicleChoice(rawValue: defaults.string(forKey: Self.vehicleChoiceKey) ?? "") ?? .scooters
+        chosenVehicleChoice = ScooterVehicleChoice(rawValue: defaults.string(forKey: Self.vehicleChoiceKey) ?? "") ?? .scooters
 
         let savedStyle = defaults.string(forKey: Self.mapStyleKey)
         // The quiet ground is what the dots are made for; a style chosen in
         // Settings is kept.
         mapStyle = AppleMapStyle(rawValue: savedStyle ?? "") ?? .quiet
-        showsZones = defaults.object(forKey: Self.showsZonesKey) as? Bool ?? true
-        showsParking = defaults.object(forKey: Self.showsParkingKey) as? Bool ?? true
+        chosenShowsZones = defaults.object(forKey: Self.showsZonesKey) as? Bool ?? true
+        chosenShowsParking = defaults.object(forKey: Self.showsParkingKey) as? Bool ?? true
         // Day and night until one is chosen in Settings.
         appearance = ScooterAppearance(rawValue: defaults.string(forKey: Self.appearanceKey) ?? "") ?? .sun
 
@@ -928,7 +978,8 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         )
     }
 
-    /// The calm lines under the dock status: a night ban, the season, providers down, truncation, parking.
+    /// The calm lines under the dock status: a night ban, the season, providers down, truncation, parking (none
+    /// with Parking spots off).
     var dockNotices: [ScooterDockNotice] {
         guard let responseMetadata else { return [] }
         // Night bans and seasons are rules for scooters: with bikes alone they are not said.
@@ -941,7 +992,8 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
             scootersInView: unfilteredVisibleCount > 0,
             health: providerHealth,
             metadata: responseMetadata,
-            shownCount: representedVehicleCount
+            shownCount: representedVehicleCount,
+            showsParking: showsParking
         )
     }
 
@@ -1676,7 +1728,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     func showParking(_ shows: Bool) {
         guard shows != showsParking else { return }
         ScooterAnalytics.shared.track("parking_filter", result: shows ? "enabled" : "disabled")
-        showsParking = shows
+        chooseShowsParking(shows)
     }
 
     func showAllProviders() {
@@ -1720,11 +1772,14 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         linkMinimumRange = nil
         chosenMinimumRange = 0
         enabledProviders = Set(ScooterProvider.allCases)
-        if !keepsVehicles { showsParking = true }
-        // A new choice asks again at every zoom, which the new minimum's groups don't need on top.
-        if !keepsVehicles, vehicleChoice != .scooters {
+        let vehiclesBefore = vehicleChoice
+        if !keepsVehicles {
+            // Kept as the rider's, also where a link had set them, as the website's Reset does.
+            chooseShowsParking(true)
             vehicleChoice = .scooters
-        } else if minimumChanged {
+        }
+        // A new choice asks again at every zoom, which the new minimum's groups don't need on top.
+        if vehicleChoice == vehiclesBefore, minimumChanged {
             refetchFilteredClusters()
         }
     }
@@ -1862,14 +1917,26 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     func open(_ link: ScooterMapLink) {
         // A link changes the map: a moment to ask for a rating waits for its fresh load.
         reviewDue = false
-        // Its minimum shows while the app runs, not kept nor counted as a choice (range_filter); a link without one
-        // shows the rider's own again.
+        // Its minimum, zones, vehicles and parking bays show while the app runs, not kept nor counted as choices
+        // (range_filter, zones_toggle, vehicles_filter, parking_filter); a link without one shows the rider's own
+        // again, as the website shows a link's for its visit (settingsSetBy in clientParams.ts).
         let minimumBefore = minimumRange
+        let vehiclesBefore = vehicleChoice
+        let zonesBefore = showsZones
+        let parkingBefore = showsParking
         linkMinimumRange = link.minimumRange
-        if minimumRange != minimumBefore {
+        linkVehicleChoice = link.vehicleChoice
+        linkShowsZones = link.showsZones
+        linkShowsParking = link.showsParking
+        // Other vehicles are asked for again at every zoom, which the new minimum's groups don't need on top.
+        if vehicleChoice != vehiclesBefore {
+            vehicleChoiceDidChange(from: vehiclesBefore)
+        } else if minimumRange != minimumBefore {
             filtersDidChange()
             refetchFilteredClusters()
         }
+        if showsZones != zonesBefore { updateZones() }
+        if showsParking != parkingBefore { clearSelectionIfHidden() }
         guard let origin = link.origin else {
             ScooterAnalytics.shared.track("link_open", result: "map")
             return

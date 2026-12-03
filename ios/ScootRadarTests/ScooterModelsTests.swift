@@ -1077,6 +1077,28 @@ extension ScooterModelsTests {
         )
     }
 
+    /// With Parking spots turned off in the Filters no bay is on the map, so the dock says nothing of them, as the
+    /// website (6d9bc62c); the other notices stay, and with the bays on they are said as before.
+    func testDockNoticesSayNothingOfTheBaysWithParkingSpotsOff() {
+        let health = ScooterProviderHealth(downProviders: [.bird], hasUnknownFailures: false)
+        for (status, notice) in [("failed", ScooterDockNotice.parkingUnavailable), ("partial", .parkingUnavailable),
+                                 ("stale", .parkingOutOfDate)] {
+            let metadata = ScooterResponseMetadata(partial: true, failedSources: ["bird_zurich"], parkingStatus: status)
+            XCTAssertEqual(
+                ScooterDockNotice.notices(health: health, metadata: metadata, shownCount: 0, showsParking: false),
+                [.providersDown([.bird])], status
+            )
+            XCTAssertEqual(
+                ScooterDockNotice.notices(health: health, metadata: metadata, shownCount: 0, showsParking: true),
+                [.providersDown([.bird]), notice], status
+            )
+            XCTAssertEqual(
+                ScooterDockNotice.notices(health: health, metadata: metadata, shownCount: 0),
+                [.providersDown([.bird]), notice], status
+            )
+        }
+    }
+
     func testCitiesBanRentingOnTheirNightsInLocalTime() throws {
         let oslo = GeoPoint(latitude: 59.9139, longitude: 10.7522)
         let osloTime = try XCTUnwrap(TimeZone(identifier: "Europe/Oslo"))

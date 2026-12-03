@@ -2593,6 +2593,28 @@ extension ScooterMapModelTests {
         XCTAssertEqual(model.mapStations, [spot])
     }
 
+    /// Off, Parking spots leave no bay on the map, so the dock says nothing of them, nor of a link's parking=0; on,
+    /// it says they are unavailable as before (the website's 6d9bc62c).
+    func testParkingSpotsOffSayNothingOfTheBaysInTheDock() async {
+        let api = StubScooterAPI(response: ScooterResponse(
+            vehicles: [scooter(id: "parked", provider: "lime")],
+            meta: ScooterResponseMetadata(partial: false, failedSources: [], parkingStatus: "partial")
+        ))
+        let model = makeModel(api: api)
+        model.updateViewport(zurichRegion, zoom: 18, zoomLevel: 18)
+        let loaded = await waitUntil { await api.snapshot().calls >= 1 && model.lastUpdated != nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+        XCTAssertTrue(model.dockNotices.contains(.parkingUnavailable))
+
+        model.showParking(false)
+        XCTAssertFalse(model.dockNotices.contains(.parkingUnavailable))
+        model.showParking(true)
+        XCTAssertTrue(model.dockNotices.contains(.parkingUnavailable))
+
+        model.open(ScooterMapLink(showsParking: false))
+        XCTAssertFalse(model.dockNotices.contains(.parkingUnavailable))
+    }
+
     // MARK: Bike stations (docs/bikes-beta.md, "Stations")
 
     /// Close up is where a light has its app's initials (ScooterMapLook.closeUpMetresPerPoint): about zoom 17.7 in
@@ -7079,6 +7101,92 @@ extension ScooterMapModelTests {
         XCTAssertEqual(model.minimumRange, 15_000)
         model.open(ScooterMapLink(minimumRange: nil))
         XCTAssertEqual(model.minimumRange, 4_000)
+    }
+
+    /// A link's zones, vehicles and parking bays show while the app runs, as its minimum range does: not kept nor
+    /// counted, and the rider's own at the next launch and after a link without them. The rider's choice in Settings
+    /// or the Filters is kept and counted and ends the link's, and so does Reset for the vehicles and the bays.
+    func testALinksZonesVehiclesAndParkingAreForThatVisitAndNotTheRidersOwn() throws {
+        let defaults = isolatedDefaults()
+        var events: [String] = []
+        ScooterAnalytics.shared.observer = { name, _ in
+            if let name { events.append(name) }
+        }
+        defer { ScooterAnalytics.shared.observer = nil }
+        func makeModel() -> ScooterMapModel {
+            ScooterMapModel(
+                api: StubScooterAPI(response: ScooterResponse(vehicles: [])), locationManager: CLLocationManager(),
+                defaults: defaults, builtInZones: []
+            )
+        }
+        let model = makeModel()
+        // The rider's own: no zones, bikes, no bays.
+        model.showsZones = false
+        model.chooseVehicles(.bikes)
+        model.showParking(false)
+        events.removeAll()
+
+        // A friend's link: shown, not kept, not counted.
+        let link = try XCTUnwrap(ScooterMapLink(url: XCTUnwrap(URL(
+            string: "https://scootradar.com/map?zones=1&vehicles=scooter%2Cbike&parking=1"
+        ))))
+        model.open(link)
+        XCTAssertTrue(model.showsZones)
+        XCTAssertNotEqual(model.zoneState, .off)
+        XCTAssertEqual(model.vehicleChoice, .both)
+        XCTAssertTrue(model.showsParking)
+        XCTAssertEqual(events, ["link_open"])
+        XCTAssertEqual(defaults.object(forKey: "map-zones") as? Bool, false)
+        XCTAssertEqual(defaults.string(forKey: "vehicles"), "bikes")
+        XCTAssertEqual(defaults.object(forKey: "map-parking") as? Bool, false)
+        // The next launch: the rider's own.
+        let relaunched = makeModel()
+        XCTAssertFalse(relaunched.showsZones)
+        XCTAssertEqual(relaunched.vehicleChoice, .bikes)
+        XCTAssertFalse(relaunched.showsParking)
+
+        // A link without them, after one with: the rider's own again.
+        model.open(ScooterMapLink())
+        XCTAssertFalse(model.showsZones)
+        XCTAssertEqual(model.zoneState, .off)
+        XCTAssertEqual(model.vehicleChoice, .bikes)
+        XCTAssertFalse(model.showsParking)
+
+        // A choice in Settings or the Filters is the rider's own, kept and counted, and the link's is gone.
+        model.open(ScooterMapLink(showsZones: false, vehicleChoice: .scooters, showsParking: false))
+        events.removeAll()
+        model.showsZones = true
+        model.chooseVehicles(.both)
+        model.showParking(true)
+        XCTAssertEqual(events, ["zones_toggle", "vehicles_filter", "parking_filter"])
+        XCTAssertTrue(model.showsZones)
+        XCTAssertEqual(model.vehicleChoice, .both)
+        XCTAssertTrue(model.showsParking)
+        XCTAssertEqual(defaults.object(forKey: "map-zones") as? Bool, true)
+        XCTAssertEqual(defaults.string(forKey: "vehicles"), "both")
+        XCTAssertEqual(defaults.object(forKey: "map-parking") as? Bool, true)
+        model.open(ScooterMapLink())
+        XCTAssertTrue(model.showsZones)
+        XCTAssertEqual(model.vehicleChoice, .both)
+        XCTAssertTrue(model.showsParking)
+
+        // Reset ends a link's vehicles and bays and keeps Scooters and the bays on; the zones are no filter.
+        model.open(ScooterMapLink(showsZones: false, vehicleChoice: .bikes, showsParking: false))
+        XCTAssertTrue(model.hasActiveFilters)
+        model.resetFilters()
+        XCTAssertEqual(model.vehicleChoice, .scooters)
+        XCTAssertTrue(model.showsParking)
+        XCTAssertFalse(model.showsZones)
+        XCTAssertFalse(model.hasActiveFilters)
+        XCTAssertEqual(defaults.string(forKey: "vehicles"), "scooters")
+        XCTAssertEqual(defaults.object(forKey: "map-parking") as? Bool, true)
+        // A link that names Scooters over the rider's bikes: Reset keeps Scooters as the rider's too.
+        model.chooseVehicles(.bikes)
+        model.open(ScooterMapLink(vehicleChoice: .scooters))
+        model.resetFilters()
+        XCTAssertEqual(defaults.string(forKey: "vehicles"), "scooters")
+        model.open(ScooterMapLink())
+        XCTAssertEqual(model.vehicleChoice, .scooters)
     }
 
     /// Settings › Units: Automatic, as before there was a choice, or kilometres or miles, at once
