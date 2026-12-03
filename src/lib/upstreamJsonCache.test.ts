@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { retryAfterAt, UpstreamHttpError, UpstreamJsonCache, upstreamCacheEntriesFor, type UpstreamJsonOptions } from '@/lib/upstreamJsonCache';
+import { retryAfterAt, UpstreamEmptyDocumentError, UpstreamHttpError, UpstreamJsonCache, upstreamCacheEntriesFor,
+  type UpstreamJsonOptions } from '@/lib/upstreamJsonCache';
 import { fetchedStatusObservedAt, statusObservedAt } from '@/lib/feedValidation';
 
 const options: UpstreamJsonOptions = {
@@ -258,6 +259,31 @@ describe('UpstreamJsonCache', () => {
       await Promise.all([status, plans]);
       expect(started[2] - started[1]).toBe(500);
     } finally { vi.useRealTimers(); }
+  });
+
+  it('names a document answered empty, as openOV\'s OV-fiets files, and serves the copy it keeps', async () => {
+    const warning = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    let now = 0;
+    let body: string | undefined = JSON.stringify({ stations: [] });
+    const fetcher = vi.fn(async () => body === undefined
+      ? new Response(null, { status: 200, headers: { 'Content-Length': '0' } })
+      : new Response(body, { status: 200 }));
+    const cache = new UpstreamJsonCache({ fetcher, now: () => now });
+    await cache.fetch('https://gbfs.openov.nl/ovfiets/station_status.json', options);
+    body = undefined;
+    now = 60_000;
+    const kept = await cache.fetch('https://gbfs.openov.nl/ovfiets/station_status.json', options);
+    expect(kept).toMatchObject({ data: { stations: [] }, stale: true });
+    expect(kept.failure).toBeInstanceOf(UpstreamEmptyDocumentError);
+    expect(JSON.parse(warning.mock.calls[0][0] as string)).toMatchObject({ event: 'upstream_stale_fallback',
+      host: 'gbfs.openov.nl', errorType: 'UpstreamEmptyDocumentError', stage: 'body' });
+    // Whitespace alone is as empty; without a copy, the error itself.
+    body = ' \n';
+    const fresh = new UpstreamJsonCache({ fetcher, now: () => 0 });
+    await expect(fresh.fetch('https://gbfs.openov.nl/ovfiets/station_information.json', options)).rejects.toMatchObject({
+      name: 'UpstreamEmptyDocumentError', status: 200, host: 'gbfs.openov.nl',
+      message: 'GBFS request answered HTTP 200 with an empty document' });
+    warning.mockRestore();
   });
 
   it('does not cache unsuccessful HTTP responses without a stale value', async () => {

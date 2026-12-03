@@ -1046,7 +1046,11 @@ Tracing is off, and no trace headers go to the operators' feeds.
   kept Voi's twelve feeds there expired together for 130, 128 and 136 minutes on 25 and
   26 October 2026 and 54 on 8 November, back on their own each time, and Voi publishes no feed of its own
   for those towns to fall back on, so Grafana's "feed stopped" shows such a stall and
-  Sentry hears of it once it outlasts any seen; an hour for Lime's Zürich, Basel and Uster
+  Sentry hears of it once it outlasts any seen; 3 hours too for OV-fiets while openOV still
+  answers it with an empty document (`UpstreamEmptyDocumentError`) or one refused for its time:
+  it served its station documents empty, HTTP 200 with Content-Length 0, from about 03:55 UTC on
+  3 December 2026, the day the feed went on, with one whole copy at 04:59, and Sentry heard of
+  its expiries at 04:24 and 05:14 (SCOOTRADAR-CACHE-6P); an hour for Lime's Zürich, Basel and Uster
   feeds while sharedmobility.ch still answers them: they stopped together at about 01:15 UTC on
   10 and 11 November 2026, no other operator's with them, and stayed expired up to 27 minutes
   (Basel and Uster again for 13 minutes from 03:21 on the 11th; none on the 12th) while Lime's

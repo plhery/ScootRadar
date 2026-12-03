@@ -89,6 +89,8 @@ export interface FeedFailure {
   statusAgeSeconds?: number | null;
   /** The status an operator answered with (UpstreamHttpError). */
   httpStatus?: number;
+  /** Set when the host answered with an empty document (UpstreamEmptyDocumentError). */
+  emptyDocument?: boolean;
 }
 
 /** The failure's rejected status document's age, when it has one. */
@@ -145,7 +147,15 @@ export const SLOW_SWEEP_REPORT_DELAY_MS = 30 * 60_000;
  * towns come from MobiData BW and its rider map. Prometheus and Grafana's "feed stopped" show such a stall; Sentry
  * hears of it only once it outlasts any seen.
  */
-const STALL_REPORT_DELAYS_MS: Readonly<Record<string, number>> = { 'www.mobilitaetsdaten.nrw': 3 * 3600_000 };
+const STALL_REPORT_DELAYS_MS: Readonly<Record<string, number>> = {
+  'www.mobilitaetsdaten.nrw': 3 * 3600_000,
+  /**
+   * openOV, whose copy of NS's OV-fiets feed is the only one, served its station documents empty from about 03:55 UTC on
+   * 3 December 2026, the day the feed went on, with one whole copy at 04:59: the feed expired at 04:24 and again at
+   * 05:14, and Sentry heard of each (SCOOTRADAR-CACHE-6P). The map says OV-fiets is not sharing data either way.
+   */
+  'gbfs.openov.nl': 3 * 3600_000,
+};
 
 /**
  * Longer for a national feed Lime's groups stand by for (hasStandby) when it stalls while sharedmobility.ch still answers.
@@ -167,14 +177,15 @@ export const RATE_LIMITED_REPORT_DELAY_MS = 30 * 60_000;
 
 /**
  * Whether a feed's last collection says its host answered while its data had stopped: it succeeded, and its data
- * then aged past the limit; it refused the status document for its time; or the platform answered 404 or a server
- * error, as NRW.Mobidrom's documents and manifests did on 26 October 2026. A refused token (401, 403) or no answer at
- * all may be ours, and is reported as usual; a refusal for asking too often (429) after half an hour
- * (RATE_LIMITED_REPORT_DELAY_MS).
+ * then aged past the limit; it refused the status document for its time; the host answered with an empty document,
+ * as openOV did on 3 December 2026; or the platform answered 404 or a server error, as NRW.Mobidrom's documents and
+ * manifests did on 26 October 2026. A refused token (401, 403) or no answer at all may be ours, and is reported as
+ * usual; a refusal for asking too often (429) after half an hour (RATE_LIMITED_REPORT_DELAY_MS).
  */
 export function stalledAt(feed: FeedSnapshot, host: string | undefined, failure: FeedFailure | undefined): string | undefined {
   const status = failure?.httpStatus;
-  const answered = !feed.failed || failure?.statusAgeSeconds !== undefined || status === 404 || (status !== undefined && status >= 500);
+  const answered = !feed.failed || failure?.statusAgeSeconds !== undefined || failure?.emptyDocument === true || status === 404 ||
+    (status !== undefined && status >= 500);
   return answered ? host : undefined;
 }
 

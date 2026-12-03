@@ -455,6 +455,20 @@ it('tells Sentry of NRW.Mobidrom\'s stalls only once they outlast any seen, and 
   expect(delay({ message: timestamp, statusAgeSeconds: 1699 }, { id: 'national:voiscooters.com' }, 'api.sharedmobility.ch')).toBe(15);
 });
 
+it('tells Sentry of openOV\'s empty documents only after 3 hours, as on 3 December 2026, and of what may be ours as usual', () => {
+  const ovFiets = feed({ id: 'netherlands:ns_ov_fiets', source: 'netherlands', failed: true });
+  const delay = (failure: FeedFailure | undefined, host = 'gbfs.openov.nl') =>
+    expiredReportDelay(ovFiets, 0, stalledAt(ovFiets, host, failure), failure) / 60_000;
+  const empty = { message: 'GBFS request answered HTTP 200 with an empty document', emptyDocument: true };
+  // Empty, or the copy it kept refused for its time: openOV still answers.
+  expect([delay(empty), delay({ message: 'Status timestamp is missing or out of date', statusAgeSeconds: 946 })]).toEqual([180, 180]);
+  // A refused token, no answer, or a body that is not JSON: as usual.
+  expect([delay({ message: 'GBFS request failed with HTTP 403', httpStatus: 403 }), delay({ message: 'fetch failed' }),
+    delay({ message: 'Unexpected token \'<\', "<html>" is not valid JSON' })]).toEqual([5, 5, 5]);
+  // Another host's empty document: a stall there, told after 5 minutes as before.
+  expect(delay(empty, 'gbfs.nextbike.net')).toBe(5);
+});
+
 it('tells Sentry of a feed refused for asking too often (429) only after half an hour, as Yoio\'s Erfurt on 28 November 2026', () => {
   const minutes = (count: number) => count * 60_000;
   const erfurt = 'germany:yoio_de_erfurt';

@@ -14,7 +14,7 @@ import type { Vehicle } from '../src/lib/types';
 import { feedCurfewEnds, feedCurfewed } from '../src/lib/feedCurfews';
 import { feedPaused, snapshotPaused } from '../src/lib/seasonalPauses';
 import { withListedPricing } from '../src/lib/listedPrices';
-import { upstreamCacheEntriesFor, upstreamJsonCache, UpstreamHttpError } from '../src/lib/upstreamJsonCache';
+import { upstreamCacheEntriesFor, upstreamJsonCache, UpstreamEmptyDocumentError, UpstreamHttpError } from '../src/lib/upstreamJsonCache';
 import { fetchRegionalParking } from '../src/lib/parkingFeeds';
 import { statusAge } from '../src/lib/feedValidation';
 import { FeedScheduler, restoredFrom, type CollectionAttention } from './feedScheduler';
@@ -481,7 +481,8 @@ async function collect(definition: CollectableScooterFeed, attention: Collection
       if (error instanceof UpstreamHttpError) retryAt = error.retryAt;
       metrics.recordCollection(definition, true, (performance.now() - started) / 1000);
       lastErrors.set(definition.id, { message: (error instanceof Error ? error.message : String(error)).slice(0, 300),
-        ...statusAge(error), ...(error instanceof UpstreamHttpError ? { httpStatus: error.status } : {}) });
+        ...statusAge(error), ...(error instanceof UpstreamHttpError ? { httpStatus: error.status } : {}),
+        ...(error instanceof UpstreamEmptyDocumentError ? { emptyDocument: true } : {}) });
       throw error;
     }
   };
@@ -648,7 +649,7 @@ void discover();
 const startupDiscovering = performance.now();
 // Sentry hears of a feed still expired after 5 minutes, 15 for Voi's Swiss feed, 30 for one swept
 // slowly on purpose, as the app maps, or for one its host refuses for asking too often (429), 3 hours
-// for NRW.Mobidrom's while it still answers, or an hour for a national feed Lime's groups stand by for
+// for NRW.Mobidrom's and openOV's while it still answers, or an hour for a national feed Lime's groups stand by for
 // while sharedmobility.ch still answers (expiredReportDelay). A restart goes on from the states saved
 // before it (restoredFeedStates).
 const logFeedStates = createFeedStateLog(console.log, undefined, cadence, { afterMs: feed => expiredReportDelay(feed,

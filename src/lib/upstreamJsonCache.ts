@@ -32,6 +32,18 @@ export class UpstreamHttpError extends Error {
 }
 
 /**
+ * A host that answered with a document holding nothing at all: it is up, and its data has stopped. openOV served
+ * OV-fiets's station documents so, HTTP 200 with Content-Length 0, from about 03:55 UTC on 3 December 2026, with one
+ * whole copy at 04:59 in three hours, where the reader only saw "Unexpected end of JSON input".
+ */
+export class UpstreamEmptyDocumentError extends Error {
+  constructor(readonly status: number, readonly host: string) {
+    super(`GBFS request answered HTTP ${status} with an empty document`);
+    this.name = 'UpstreamEmptyDocumentError';
+  }
+}
+
+/**
  * When a Retry-After header lets the host be asked again: in seconds or an HTTP date, at most an hour on
  * (MAX_RETRY_AFTER_MS); nothing when it is missing, unreadable or not ahead of `now`.
  */
@@ -293,7 +305,9 @@ export class UpstreamJsonCache {
           throw error;
         }
         try {
-          data = await response.json() as T;
+          const text = await response.text();
+          if (text.trim() === '') throw new UpstreamEmptyDocumentError(response.status, new URL(url).hostname);
+          data = JSON.parse(text) as T;
           break;
         } catch (error) {
           if (cutRetried || !cutOff(error)) throw error;
