@@ -333,7 +333,15 @@ are emptied within 5 seconds of its coming back, so no scooter counts twice. Onc
 it has shown nothing for 15 minutes, by its positions' age, so a feed that freezes
 counts too, they are read as any Lime market, except every 30 minutes rather than
 every three days: about 4 of the accounts' 36 requests a minute while nobody looks,
-only during an outage (`withLimeStandby` in `server/swissAppMaps.ts`). A view wakes
+only during an outage (`withLimeStandby` in `server/swissAppMaps.ts`). Checked
+again at 01:50 UTC on 3 December 2026, with Uster's national feed 4 hours 16
+minutes old: Lime's partner GBFS (`data.lime.bike/api/partners/v1` and `v2`)
+answers 404 for zurich, zuerich, basel and uster, where Opfikon's answers.
+MobilityData lists the three at MobiData BW's copies
+(`api.mobidata-bw.de/sharing/gbfs/v3/lime_<town>/gbfs`), and those mirror
+sharedmobility.ch's: Basel's 385 scooters in both, and Uster's as old to the
+minute. So the national feeds stay their source and the rider map their standby
+(Uster's held 123 that night). A view wakes
 its groups at once, as anywhere, and Zürich is looked at around the clock: from 01:00
 to 08:00 UTC on 1 November 2026 the three markets took about 26 of the 36 (24 to 28 by
 the hour), 85 to 90% of the rider map's collections, and every turn of the two
