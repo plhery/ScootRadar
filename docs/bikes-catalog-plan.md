@@ -706,6 +706,17 @@ Japan's two docked shares, one feed each on ODPT, read live at 20:00 and 20:02 U
   404 stations (1,029 bikes) beyond its 17 (Niigata, Kawachinagano, Fukui and others). Each would be a town or area of
   its own to draw.
 
+### Then: Lime Kortrijk
+
+Lime's e-bikes in Kortrijk, from its public feed (`lime_be_kortrijk`,
+`https://data.lime.bike/api/partners/v2/gbfs/kortrijk/gbfs.json`, GBFS 2.2), `bikesOnly` and `bikeStations` as Lime's
+Paris and Nice. Read at 23:54 UTC on 2 December 2026, its data a second old: 232 e-bikes, 225 of them parked at 483
+"City Bike Racks" (virtual stations, 2,448 places) and 7 free, and no scooter. Lime's own Kortrijk region in its rider
+map held no scooter in October (docs/lime-app-map.md), so no Lime town covered it. The box is the racks' spread plus
+about 500 m, Rollegem and Kooigem in it, so it is a bike area of Kortrijk, Hoppy's scooter town, past that town's box
+to the south and east: 665 bike area boxes in the generated catalogs. Lime Brussels's feed listed 2 vehicles at its
+2,134 racks the same night, so it is left out.
+
 ## Decisions for the user
 
 1. **Bike towns with Scooters chosen:** found by search, with a dock that offers bikes. Answered: the user approved

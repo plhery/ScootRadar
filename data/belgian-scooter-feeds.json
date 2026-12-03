@@ -220,6 +220,25 @@
       ]
     },
     {
+      "id": "lime_be_kortrijk",
+      "country": "BE",
+      "provider": "lime",
+      "city": "Kortrijk",
+      "center": [
+        50.8279,
+        3.2649
+      ],
+      "bounds": {
+        "south": 50.7334,
+        "north": 50.8608,
+        "west": 3.213,
+        "east": 3.3386
+      },
+      "discoveryUrl": "https://data.lime.bike/api/partners/v2/gbfs/kortrijk/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
       "id": "hoppy_be_mechelen",
       "country": "BE",
       "provider": "hoppy",
