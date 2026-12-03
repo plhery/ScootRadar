@@ -701,7 +701,7 @@ class ScooterMarkers(
             if (feature.image !in images && feature.image !in needed) needed[feature.image] = feature.picture()
         }
         if (needed.isNotEmpty()) {
-            style.addImages(needed)
+            addImages(style, needed)
             images += needed.keys
             picturesAdded += needed.size
         }
@@ -718,6 +718,11 @@ class ScooterMarkers(
                 grownNames.clear()
             }
         }
+    }
+
+    /** Sends pictures to the style in [batches] of a few megabytes, never a write's hundreds in one call. */
+    private fun addImages(style: Style, pictures: Map<String, Bitmap>) {
+        for (batch in batches(pictures)) style.addImages(batch)
     }
 
     private fun addLayers(style: Style) {
@@ -839,7 +844,7 @@ class ScooterMarkers(
             drawn[name] = bitmap
         }
         if (drawn.isEmpty()) return
-        style.addImages(drawn)
+        addImages(style, drawn)
         images += drawn.keys
         groupBreathsDrawn += drawn.size
     }
@@ -1119,7 +1124,7 @@ class ScooterMarkers(
                     }
                 }
             }
-            style.addImages(drawn)
+            addImages(style, drawn)
             for (bitmap in lent) spare.getOrPut(bitmap.width to bitmap.height) { ArrayDeque() }.addLast(bitmap)
             picturesGrown += drawn.size
             grownNames += drawn.keys
@@ -1139,6 +1144,36 @@ class ScooterMarkers(
     companion object {
         /** The pictures the style keeps before those no layer draws are taken out. */
         private const val MOST_IMAGES = 600
+
+        /** The most bytes of pixels sent to the style in one call: 15 to 36 of a tablet's counts. */
+        internal const val MOST_BYTES_SENT = 4L * 1024 * 1024
+
+        /**
+         * Pictures for the style a few at a time: each batch holds at most [most] bytes of pixels, or one picture larger
+         * than that. MapLibre copies each picture of a call into an array of its own on the Java heap (Style.toImage) and
+         * holds them all until it has handed them over, so a write sent in one call held all its new pictures there at
+         * once. After a zoom or a switch to dark a tablet's overview has a new picture for nearly every count, in up to
+         * some 475 squares of 48 points on a Xiaomi Pad 7 at about 2.5 pixels a point, 113 to 274 KB each: 50 to 110 MB
+         * in one call. 1.5.2 ran out of memory in that call twice, on 29 and 30 November 2026, once on a Pad 7 (Android
+         * vitals). Once the style has them, the pictures are out of the Java heap, as Android keeps a bitmap's pixels.
+         */
+        internal fun batches(pictures: Map<String, Bitmap>, most: Long = MOST_BYTES_SENT): List<HashMap<String, Bitmap>> {
+            val batches = ArrayList<HashMap<String, Bitmap>>()
+            var batch = HashMap<String, Bitmap>()
+            var bytes = 0L
+            for ((name, picture) in pictures) {
+                val size = picture.byteCount.toLong()
+                if (batch.isNotEmpty() && bytes + size > most) {
+                    batches += batch
+                    batch = HashMap()
+                    bytes = 0L
+                }
+                batch[name] = picture
+                bytes += size
+            }
+            if (batch.isNotEmpty()) batches += batch
+            return batches
+        }
 
         /** The longest the light-up waits for its scooters to be drawn, in seconds. */
         internal const val MOST_HELD = 1.5
