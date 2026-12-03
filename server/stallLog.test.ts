@@ -27,14 +27,19 @@ function run(ms: number) {
   }
 }
 
-it('logs the event loop held, with the collections that ended around it', () => {
+it('logs the event loop held, with the collections that ended around it and the CPU time used over it', () => {
   const lines: string[] = [];
-  const watch = watchStalls(line => lines.push(line), 100, 20);
+  // CPU time in microseconds: the main thread's, and the process's with it.
+  const cpu = { thread: 0, process: 0 };
+  const watch = watchStalls(line => lines.push(line), 100, 20, () => ({ ...cpu }));
   stop = watch.stop;
   run(50);
   expect(lines).toEqual([]);
   watch.ended('norway:voi_no_oslo');
   clock.now += 200; // held: no timer runs
+  // The main thread worked 30 ms of it, and the process's other threads 150 ms more.
+  cpu.thread += 30_000;
+  cpu.process += 180_000;
   run(50);
   watch.ended('france:dott_fr_bordeaux');
   run(1_950);
@@ -42,7 +47,7 @@ it('logs the event loop held, with the collections that ended around it', () => 
   run(20);
   const held = lines.map(line => JSON.parse(line)).filter(line => line.event === 'event_loop_held');
   // Oslo's ended before the loop was held, Bordeaux's after it was let go.
-  expect(held).toEqual([{ event: 'event_loop_held', ms: 200, ended: [
+  expect(held).toEqual([{ event: 'event_loop_held', ms: 200, mainCpuMs: 30, processCpuMs: 180, ended: [
     { id: 'norway:voi_no_oslo', ms: -210 },
     { id: 'france:dott_fr_bordeaux', ms: 40 },
   ] }]);

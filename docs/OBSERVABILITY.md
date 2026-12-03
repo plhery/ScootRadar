@@ -276,7 +276,11 @@ those not from sharedmobility.ch (see [Empty feeds](#empty-feeds)):
 - `process_*` and `nodejs_*`: memory, CPU, start time and event loop delay. Each hold of
   the loop of a second or more is in Loki as `event_loop_held`, with the collections that
   ended around it, and a garbage collection of half a second or more as `gc_pause`
-  (`server/stallLog.ts`). The container had one CPU until 14 November 2026 and has two
+  (`server/stallLog.ts`). Since 3 December 2026 each hold also gives the CPU time the main
+  thread (`mainCpuMs`) and the whole process (`processCpuMs`) used over it: about the hold's
+  length on the main thread for work of its own, much less for a thread that was stopped, as
+  by the container's CPU quota. The holds rose from 28 on 1 December to 65 on the 2nd, and most
+  came at no gauges' scrape, save, collection or answer that would explain them. The container had one CPU until 14 November 2026 and has two
   since (DEPLOY.md). With one, the main thread shared it with V8's and libuv's threads:
   when they ran together, the kernel stopped all of them for the rest of each 100 ms,
   and the loop was held with no long work of its own. `/sys/fs/cgroup/cpu.stat` in the
