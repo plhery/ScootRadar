@@ -5034,8 +5034,9 @@ extension ScooterMapModelTests {
         model.focusOnAddress(bellecour)
         XCTAssertEqual(model.searchBarState, .place(bellecour))
 
-        // Geneva, but not a catalogued centre: the map moves there and the bar no longer names Bellecour.
-        let geneva = GeoPoint(latitude: 46.2044, longitude: 6.1432)
+        // Geneva, but not its town's centre (Donkey's bikes made it a town): the map moves there and the bar no longer
+        // names Bellecour.
+        let geneva = GeoPoint(latitude: 46.2, longitude: 6.15)
         XCTAssertNil(ScooterCityCatalog.city(linkedAt: geneva))
         model.open(ScooterMapLink(origin: geneva))
         XCTAssertEqual(try XCTUnwrap(model.focusRequest).point, geneva)
