@@ -494,7 +494,7 @@ The alert rules:
 | ScootRadar down for 15 minutes | either of the two above has held for 15 minutes: users see no scooters. The one rule sent to Telegram (see below) |
 | ScootRadar collector stalled | no collection has finished for 5 minutes (Swiss feeds alone finish one every few seconds) |
 | ScootRadar feed stopped | a feed served more than half of the last 7 days has been expired for 10 minutes (15 for Voi Switzerland, as Sentry), by its cadence's rule; one alert per feed. Not in its seasonal pause, whose days count as served, so a feed that does not come back after its season is reported; nor under a night ban at all its service areas, until 30 minutes after it, as Sentry (the ban holds the feed out for 20 minutes after it ends, then the rule waits its 10). The Ryde bridge's groups are among them, but each expires only 3 days and 2 hours after its last sweep, so "Ryde bridge stopped" tells of the bridge first |
-| ScootRadar feed empty | a feed has listed no available scooter for 3 days, outside its seasonal pause (see [Empty feeds](#empty-feeds)); a warning |
+| ScootRadar feed empty | a feed, or a town read in groups, has listed no available scooter for 3 days, outside its seasonal pause (see [Empty feeds](#empty-feeds)); a warning, grouped by provider |
 | ScootRadar Ryde bridge stopped | the Ryde bridge worker on the Mac has said it is held, for any reason, for 15 minutes; or has asked the cache for no job for 30 minutes; or jobs were queued and none was completed for 45 minutes. Sent to Telegram, and it keeps firing until the bridge reads a map again (see below) |
 | ScootRadar Ryde session expired | the Ryde bridge worker has said for 5 minutes that it is held as SessionExpired: Ryde's session on the Mac has ended and needs the user's sign-in (docs/ryde-bridge.md, Desk 490). A warning in Grafana only; "Ryde bridge stopped" counts the same hold and notifies after 15 minutes |
 | ScootRadar feed discovery stale | no successful discovery for 2 hours |
@@ -628,8 +628,15 @@ stand in for their national feeds: on standby they list nothing by design.
   (`lime_…_app_<town>_000` and on, src/lib/limeGrid.ts), each once in 72 hours, and a
   group over cells where no scooter stands lists none for good: on 27 October 2026, 23
   of Doha's 32 groups, 4 of Brisbane's, one of Santiago's and one of Naha's, while each
-  town held its usual fleet. A group is reported only if every group of its town has
-  listed none for 3 days.
+  town held its usual fleet. A town is reported only if every group of its town has
+  listed none for 3 days, and since 4 December 2026 once, under its first group's id
+  (`…_000`): that morning the rule fired 514 times by group, 375 of them for the groups
+  of Ryde's 14 Finnish and Swedish towns, where 123 feeds and towns were empty. A silence
+  of a town's groups (`…_app_<town>_[0-9]{3}`) matches its `_000`.
+- **Grouped by provider.** The rule groups its alerts by `provider` (its own
+  `group_by`, beside `alertname` and `grafana_folder`), so a provider whose towns all
+  empty at once is one group in Grafana's Alerting, Active notifications. Each feed
+  and town stays its own alert, so the silences set on a feed still hold.
 
 The rule reads each feed's 3 days of counts once, Lime's groups by town, and its pauses
 hour by hour: it took 11 seconds of Grafana's 30 on 2 November 2026, when it read

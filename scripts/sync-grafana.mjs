@@ -75,7 +75,8 @@ function toProvisionedRule(rule) {
     labels: { service: 'scootradar', severity: rule.severity, ...(rule.notify && { notify: rule.notify }) },
     isPaused: false,
     // A rule may send to its contact point directly, with its own grouping and reminders, rather
-    // than through the notification policies. None does: Telegram is for notify=user alone.
+    // than through the notification policies. Only "feed empty" does, to the same grafana-only, to
+    // group its alerts by provider; Telegram stays for notify=user alone.
     notification_settings: rule.notificationSettings ?? null,
   };
 }
