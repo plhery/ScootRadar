@@ -161,6 +161,8 @@ describe('a docked bike share', () => {
       ['lyft_us_new_york:station:times-sq:ebike:2', 'ebike', 'lyft_us_new_york:times-sq']]);
     expect(collected.vehicles[0]).toMatchObject({ provider: 'lyft', lat: 40.7551, lng: -73.9866, battery: null,
       rental_uris: { ios: link, android: link, web: null } });
+    // The station's links, made safe once for its five bikes.
+    expect(new Set(collected.vehicles.map(vehicle => vehicle.rental_uris)).size).toBe(1);
     // The dock not installed is not on the street; the closed one is, grey.
     expect(collected.stations?.map(station => [station.id, station.name, station.renting, station.docks])).toEqual([
       ['lyft_us_new_york:times-sq', 'Broadway & W 41 St', true, 35], ['lyft_us_new_york:closed', 'W 42 St & 8 Ave', false, 0]]);

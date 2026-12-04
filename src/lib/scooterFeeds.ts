@@ -34,6 +34,7 @@ import { validateVelospotStations, velospotStations } from '@/lib/velospotStatio
 import { systemServesPoint } from '@/lib/townOutlines';
 import type { MapBounds, Vehicle } from '@/lib/types';
 import { legacyRentalLink, normalizeRentalUris } from '@/lib/rentalLinks';
+import type { RentalUris } from '@/generated/scooterApi';
 import { ClientCredentialsToken, type UpstreamAuth } from '@/lib/clientCredentialsToken';
 import { upstreamJsonCache, UpstreamHttpError, type CachedJson } from '@/lib/upstreamJsonCache';
 import { GCOO_US_AREAS_URL, type GcooZoneSource } from '@/lib/gcooZones';
@@ -547,6 +548,21 @@ function vehicleId(systemId: string, vehicle: RawVehicle): string | null {
   return id.startsWith(`${systemId}:`) ? id : `${systemId}:${id}`;
 }
 
+/**
+ * A vehicle's links, made safe (normalizeRentalUris). The bikes docked at a station share its links, one object
+ * (dockedVehicles), made safe once for them all: Hello Cycling's 50,000 bikes stand at 14,000 stations, and making
+ * each bike's safe was 40% of its collection's work and much of its garbage (60 ms on a Mac, 36 since).
+ */
+function sharedRentalUris(provider: ProviderKey, raw: RawVehicle, stationLinks?: Map<object, RentalUris>): RentalUris {
+  const links = raw.rental_uris;
+  if (!stationLinks || !raw.station_id || raw.hopp_deeplink != null || !links || typeof links !== 'object') {
+    return normalizeRentalUris(provider, links, raw.hopp_deeplink);
+  }
+  let safe = stationLinks.get(links);
+  if (!safe) stationLinks.set(links, safe = normalizeRentalUris(provider, links));
+  return safe;
+}
+
 function toVehicle(
   systemId: string,
   provider: ProviderKey,
@@ -556,7 +572,8 @@ function toVehicle(
   type?: VehicleType,
   scooterPlanId?: string,
   unlisted?: Set<string>,
-  kind: 'scooter' | 'ebike' | 'bike' = 'scooter'
+  kind: 'scooter' | 'ebike' | 'bike' = 'scooter',
+  stationLinks?: Map<object, RentalUris>
 ): Vehicle | null {
   const lat = raw.lat;
   const lng = raw.lon ?? raw.lng;
@@ -566,11 +583,7 @@ function toVehicle(
   const range = Number.isFinite(reported) && reported >= 0 ? reported : null;
   const maxRange = type?.max_range_meters;
   const rangeIsCharge = range !== null && maxRange != null && maxRange > MAX_SCOOTER_RANGE_M && range <= maxRange;
-  const rentalUris = normalizeRentalUris(
-    provider,
-    raw.rental_uris,
-    raw.hopp_deeplink
-  );
+  const rentalUris = sharedRentalUris(provider, raw, stationLinks);
 
   const distance = query.origin
     ? Math.round(haversineM(query.origin[0], query.origin[1], lat, lng) * 10) / 10
@@ -615,6 +628,7 @@ function filterVehicles(
   if (!provider || (query.providers && !query.providers.has(provider))) return [];
 
   const filtered: Vehicle[] = [];
+  const stationLinks = new Map<object, RentalUris>();
   for (const raw of vehicles) {
     if (isSet(raw.is_disabled) || isSet(raw.is_reserved)) continue;
     // Scooters, and the bikes beside them (docs/bikes-beta.md), which the answers give only to a request asking for them.
@@ -633,7 +647,8 @@ function filterVehicles(
       !boundsContainPoint(query.bounds, lat, lng)
     ) continue;
 
-    const vehicle = toVehicle(systemId, provider, raw, query, plans, types.get(raw.vehicle_type_id!), scooterPlanId, unlisted, kind);
+    const vehicle = toVehicle(systemId, provider, raw, query, plans, types.get(raw.vehicle_type_id!), scooterPlanId, unlisted, kind,
+      stationLinks);
     if (!vehicle) continue;
     filtered.push(station ? { ...vehicle, station_id: station.id } : vehicle);
   }

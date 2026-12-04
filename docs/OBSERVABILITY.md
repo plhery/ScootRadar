@@ -301,6 +301,25 @@ those not from sharedmobility.ch (see [Empty feeds](#empty-feeds)):
   From 30 November 04:30 UTC to the same time on 1 December, 19 of the 22 holds outside a
   start began with a scrape. Since then (`server/metrics.ts`), each list of vehicles is
   counted once, and each feed's labels are written once.
+  The holds tripled on 3 December 2026, from 65 to 211, 6 of them of 2 seconds or more, and
+  were about 20 an hour on the 4th, nearly all with the main thread's CPU time under 70% of
+  the hold. They were the garbage collector's, beside a heap of 1.3 GB. A profile of the
+  main thread from 11:20 to 11:25 UTC on the 4th found it collecting garbage for 7.5 of the
+  11.8 seconds it went 300 ms or more without idling (the profiler's own start left out),
+  and the CPU time of each of the process's threads, read every second, had Node's four V8
+  worker threads use 1.2 to 1.7 seconds of it in a second at each major collection, every
+  minute or two, while the main thread used 0.4 to 0.65 and the container was throttled 7 to
+  11 times: the four took both CPUs, and the kernel stopped the main thread mid-collection
+  until the next 100 ms. Hello Cycling's collection, every 20 minutes at minute 2, 22 and
+  42, 50,000 bikes at 14,000 stations, set one off as it ended, as at 11:22:21 and at
+  hh:02:23 the day before. Since then the cache runs with one V8 worker (`--v8-pool-size=1`,
+  server/Dockerfile), which leaves the main thread its CPU: in a container of two CPUs on
+  netcup, a synthetic heap of 1 GB churned as the cache's was throttled in 165 and 177 of
+  700 periods in 70 seconds with four workers, and in 8 and 23 with one, with 26 and 24
+  holds of 300 ms or more against 10 and 19, the longest 0.7 to 0.9 seconds either way. Each
+  docked bike shares its station's links, made safe once for the station rather than once a
+  bike (`sharedRentalUris` in src/lib/scooterFeeds.ts), which took Hello Cycling's
+  collection from about 60 to 36 ms on a Mac.
   Each start holds the loop once, 1.0 to 1.7 seconds, from the volume's claim until the
   server listens, so no request waits behind it; `event_loop_held` says so two seconds
   later, as it always waits that long. `startup_steps` splits it: at 22:08 UTC on 1
