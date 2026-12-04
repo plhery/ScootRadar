@@ -121,7 +121,7 @@ const guide: Guide = {
             ],
           },
         },
-        '**Am 11.11.2026**, einem Mittwoch, darfst du Leih-Scooter laut KVB vom Vorabend um 23 Uhr bis zum 11. November in sechs Zonen nicht abstellen: in der Altstadt, rund um den Chlodwigplatz, auf dem Bahnhofsvorplatz und rund um den Dom, in zwei Zonen an Zülpicher Strasse und Uni-Wiese sowie an Friesenplatz und Friesenstrasse. Beende die Fahrt ausserhalb und geh das letzte Stück zu Fuss. Mit Sperren rechnen musst du auch zu den Weihnachtsmärkten und an Karneval 2027 (Weiberfastnacht ist am 4. Februar).',
+        '**Am 11.11.2026**, einem Mittwoch, durfte man Leih-Scooter laut KVB vom Vorabend um 23 Uhr bis zum 11. November in sechs Zonen nicht abstellen: in der Altstadt, rund um den Chlodwigplatz, auf dem Bahnhofsvorplatz und rund um den Dom, in zwei Zonen an Zülpicher Strasse und Uni-Wiese sowie an Friesenplatz und Friesenstrasse. Mit Sperren rechnen musst du auch zu den Weihnachtsmärkten und an Karneval 2027 (Weiberfastnacht ist am 4. Februar).',
         'Auch nach dem Kölsch gelten auf dem Scooter die Promillegrenzen fürs Auto: ab 1,1 Promille ist es eine Straftat, der Führerschein ist dann in der Regel weg; unter 21 oder in der Probezeit gilt 0,0. 2023 standen laut Polizei 83 der 400 in Köln verletzten E-Scooter-Fahrer unter Alkohol.',
       ],
     },
@@ -191,7 +191,7 @@ const guide: Guide = {
     },
     {
       question: 'Darf ich an Karneval mit dem E-Scooter fahren?',
-      answer: 'Durchfahren ja, aber in den Feierzonen kannst du die Fahrt nicht beenden. Am 11.11.2026 gilt das laut KVB vom 10. November, 23 Uhr, bis zum 11. November in der Altstadt, am Chlodwigplatz, rund um Dom und Bahnhofsvorplatz, an Zülpicher Strasse und Uni-Wiese sowie an Friesenplatz und Friesenstrasse. Auf dem Scooter gelten die Promillegrenzen fürs Auto.',
+      answer: 'Durchfahren ja, aber in den Feierzonen kannst du die Fahrt nicht beenden. Am 11.11.2026 galt das laut KVB vom 10. November, 23 Uhr, bis zum 11. November in der Altstadt, am Chlodwigplatz, rund um Dom und Bahnhofsvorplatz, an Zülpicher Strasse und Uni-Wiese sowie an Friesenplatz und Friesenstrasse. Auf dem Scooter gelten die Promillegrenzen fürs Auto.',
     },
     {
       question: 'Darf ich einen E-Scooter in Bahn und Bus der KVB mitnehmen?',

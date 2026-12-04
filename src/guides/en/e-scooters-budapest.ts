@@ -17,7 +17,7 @@ const guide: Guide = {
       heading: 'Lime rents e-scooters in Budapest. Dott listings ended on 4 November',
       blocks: [
         '**Lime** rents out e-scooters (elektromos roller) in Budapest. Its app shows the price before you unlock, and where you may ride and park; where a scooter is free right now, the [Budapest map](map:hu:Budapest) shows.',
-        '**Dott** has listed no scooters for rent in Budapest since 4 November 2026, when its listings for Dunaújváros and Pápa emptied too. In Győr it still listed about 170 on 7 November.',
+        '**Dott** has listed no scooters for rent in Budapest since 4 November 2026, when its listings for Dunaújváros and Pápa emptied too. In Győr, the last Hungarian town where it listed any, it went from about 170 on 7 November to none from the morning of 24 November.',
         'On 27 October 2026 the Hatvan news site 3000hatvan.hu reported that the town’s rental scooters, run by Dott since December 2024, were being taken back to Budapest and that the service would end that week. The town’s chief of staff, Milán Jagodics, said the operator had told the council a few weeks earlier that it was leaving Hungary.',
       ],
     },
