@@ -974,3 +974,20 @@ it('judges only the feeds due when a request starts a collection, not the thousa
     expect(judged).toBeLessThan(10);
   } finally { scheduler.stop(); }
 });
+
+it('looks for late feeds only once one can be late, not through every feed at each collection', async () => {
+  // wakeLate went through all 8,074 feeds at each pump on 5 December 2026 to find none late (docs/OBSERVABILITY.md).
+  let looked = 0;
+  const feeds = Array.from({ length: 8_000 }, (_, i) => ({ id: `feed-${i}`, host: `host-${i % 300}`,
+    get paced() { looked++; return true; } }));
+  const { scheduler, calls } = schedule(feeds, { lastCollectedAt: () => T0 - MINUTE, phase: () => 0.5 });
+  try {
+    await vi.advanceTimersByTimeAsync(0);
+    expect(calls).toEqual([]);
+    looked = 0;
+    expect(scheduler.demand(['feed-42'])).toEqual(['feed-42']);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(calls.map(call => call.id)).toEqual(['feed-42']);
+    expect(looked).toBeLessThan(100);
+  } finally { scheduler.stop(); }
+});

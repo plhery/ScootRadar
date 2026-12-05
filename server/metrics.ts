@@ -159,7 +159,8 @@ export function createSnapshotMetrics(version = 'local', sources: MetricsSources
   };
   const closeLimeWindow = (now: number) => {
     const window = Math.floor(now / LIME_WAKE_WINDOW_MS);
-    if (window === limeWindow) return;
+    // Two renders under way at once each close it as of their own time: one of a time gone by closes nothing.
+    if (window <= limeWindow) return;
     for (const count of limeWakesOf.values()) {
       const [bucket] = LIME_WAKE_BUCKETS.find(([, most]) => count <= most)!;
       limeWakeClients.set(bucket, limeWakeClients.get(bucket)! + 1);
@@ -258,7 +259,22 @@ export function createSnapshotMetrics(version = 'local', sources: MetricsSources
      * than the 15 s since the other job's.
      */
     render(snapshot: MobilitySnapshot | undefined, now = Date.now(), countersOnly = false): string {
+      return [...this.chunks(snapshot, now, countersOnly)].join('');
+    },
+    /**
+     * The render in parts, a family of each feed's gauges or a few families of counters at a time, which together
+     * make the same text: the server sends each as it comes and lets the event loop run between them. Whole, the
+     * full render held the loop 100 to 300 ms with its 9.8 MB of text, and the collections that ended meanwhile
+     * waited behind it, as did the other job's scrape a second later (docs/OBSERVABILITY.md, Metrics).
+     */
+    *chunks(snapshot: MobilitySnapshot | undefined, now = Date.now(), countersOnly = false): Generator<string, void, undefined> {
       const out: string[] = [];
+      // The lines since the previous part, each ending in a line break.
+      const flush = () => {
+        const text = out.length ? `${out.join('\n')}\n` : '';
+        out.length = 0;
+        return text;
+      };
       const header = (name: string, type: string, help: string) => out.push(`# HELP ${name} ${help}`, `# TYPE ${name} ${type}`);
       const metric = (name: string, type: string, help: string, samples: [Labels, number][]) => {
         header(name, type, help);
@@ -288,6 +304,7 @@ export function createSnapshotMetrics(version = 'local', sources: MetricsSources
           snapshot ? [[{}, seconds(snapshot.overview.generatedAt)]] : []);
         metric('scootradar_discovery_success_timestamp_seconds', 'gauge', 'When the feed catalog was last discovered.',
           discoveredAt ? [[{}, seconds(discoveredAt)]] : []);
+        yield flush();
         // Each feed's state, judged once for all its gauges.
         const states = new Map<string, FeedState>();
         const stateOf = (feed: typeof counted[number]) => {
@@ -301,12 +318,15 @@ export function createSnapshotMetrics(version = 'local', sources: MetricsSources
           const state = stateOf(feed), labels = feedLabelText(feed);
           for (const candidate of FEED_STATES) out.push(`scootradar_feed_state{${labels}${STATE_LABELS[candidate]}} ${candidate === state ? 1 : 0}`);
         }
+        yield flush();
         feedMetric('scootradar_feed_paused', 'gauge',
           'Whether every service area of the feed is in its seasonal pause, as Montréal each winter, or its operator says its season is over, as Whoosh in Almaty: it may serve nothing, the map says the town is paused for the season, and the feed-stopped and feed-empty alerts ignore it. In the cache, a feed collected through a worker that has stopped asking for jobs, as the Ryde bridge paused on its Mac, is paused too until the worker asks again, though the map does not say so.',
           counted, feed => feed.seasonOver || paused(feed.id, now) ? 1 : 0);
+        yield flush();
         feedMetric('scootradar_feed_curfewed', 'gauge',
           'Whether a night ban holds at every service area of the feed, as in Trondheim on Friday and Saturday nights: its operator may take the feed down until morning, and the feed-stopped alert waits for the ban to end.',
           counted, feed => curfewed(feed.id, now) ? 1 : 0);
+        yield flush();
         // The scooters and the bikes beside them (docs/bikes-beta.md) apart: the feed-empty alert and the panels count scooters.
         const held = (feed: typeof counted[number], kind: 'scooters' | 'priced' | 'bikes') =>
           stateOf(feed) === 'expired' ? 0 : countsOf(feed.vehicles)[kind];
@@ -314,23 +334,31 @@ export function createSnapshotMetrics(version = 'local', sources: MetricsSources
         const scooterFeeds = counted.filter(feed => !isBikesOnlyFeed(feed));
         feedMetric('scootradar_feed_vehicles', 'gauge', 'Available standing scooters held for the feed, 0 once it has expired or while its operator lists none. Not its bikes, scootradar_feed_bikes, nor a feed of bikes alone.',
           scooterFeeds, feed => held(feed, 'scooters'));
+        yield flush();
         feedMetric('scootradar_feed_priced_vehicles', 'gauge', 'Of those, the scooters with a price: the rest name no plan, a plan the feed does not list, or one the app cannot show.',
           scooterFeeds, feed => held(feed, 'priced'));
+        yield flush();
         feedMetric('scootradar_feed_bikes', 'gauge', 'Available bikes and e-bikes held for the feed beside its scooters (in beta, docs/bikes-beta.md), which the map shows to a reader asking for them; 0 once it has expired.',
           counted, feed => held(feed, 'bikes'));
+        yield flush();
         feedMetric('scootradar_feed_info', 'gauge', 'The country of the feed, in English, for the alerts to name.',
           counted, () => 1, feed => countryLabelOf(feed.source));
+        yield flush();
         feedMetric('scootradar_feed_observation_timestamp_seconds', 'gauge', 'The source timestamp of the positions held for the feed.',
           feeds.filter(feed => feed.observedAt > 0), feed => seconds(feed.observedAt));
+        yield flush();
         feedMetric('scootradar_feed_attempt_timestamp_seconds', 'gauge', 'When the feed was last collected, successfully or not.',
           feeds, feed => seconds(feed.attemptedAt));
+        yield flush();
         feedMetric('scootradar_feed_parking_up', 'gauge', 'Whether the feed\'s parking availability is as fresh as its cadence promises, for the regional feeds that collect parking (not the app maps).',
           feeds.filter(collectsParking), feed => parkingUp(feed, now, cadence) ? 1 : 0);
+        yield flush();
         if (sources.cadenceModes) {
           metric('scootradar_feeds_by_cadence', 'gauge',
             'Feeds by cadence: always (collected every minute), watched (someone looked recently, every minute), idle.',
             Object.entries(sources.cadenceModes(now)).map(([mode, count]) => [{ cadence: mode }, count]));
         }
+        yield flush();
       }
       metric('scootradar_collections_started_total', 'counter',
         'Collections started, by reason: always, watched, wake (a request found the data over a minute old), wide (an app map a view of groups of scooters keeps shown, every ten minutes), idle, retry (an idle feed that failed).',
@@ -387,6 +415,7 @@ export function createSnapshotMetrics(version = 'local', sources: MetricsSources
           'Documents dropped, least recently used first, to make room while they could still be served.',
           [[{}, cache.evictions]]);
       }
+      yield flush();
       closeLimeWindow(now);
       metric('scootradar_lime_wake_clients_total', 'counter',
         'Visitors whose requests set off refreshes of Lime rider-map feeds, counted as each 15-minute window closes, by how many they set off in it (refreshes: 1, 2-3, 4-7, 8-15, 16+).',
@@ -439,6 +468,7 @@ export function createSnapshotMetrics(version = 'local', sources: MetricsSources
             [[{}, visitors.lastWindow.areas]]);
         }
       }
+      yield flush();
       // By build: during a deploy the old and the new container both answer for a minute,
       // and one count read from each in turn would look reset again and again.
       metric('scootradar_geoapify_requests_total', 'counter',
@@ -456,16 +486,19 @@ export function createSnapshotMetrics(version = 'local', sources: MetricsSources
           `scootradar_refresh_seconds_sum${formatLabels(entry.labels)} ${round(entry.seconds)}`,
           `scootradar_refresh_seconds_count${formatLabels(entry.labels)} ${entry.count}`);
       }
+      yield flush();
       header('scootradar_feed_collections_total', 'counter', 'Feed collections by outcome.');
       for (const entry of collections.values()) {
         out.push(`scootradar_feed_collections_total{${entry.text},outcome="ok"} ${entry.ok}`,
           `scootradar_feed_collections_total{${entry.text},outcome="failed"} ${entry.failed}`);
       }
+      yield flush();
       header('scootradar_feed_collection_duration_seconds', 'summary', 'Time spent collecting the feed.');
       for (const entry of collections.values()) {
         out.push(`scootradar_feed_collection_duration_seconds_sum{${entry.text}} ${round(entry.seconds)}`,
           `scootradar_feed_collection_duration_seconds_count{${entry.text}} ${entry.ok + entry.failed}`);
       }
+      yield flush();
       metric('scootradar_http_requests_total', 'counter', 'Requests answered, by route and status.',
         [...requests.values()].map(entry => [entry.labels, entry.count]));
       metric('scootradar_http_request_duration_seconds', 'summary', 'Time spent answering requests, by route.', []);
@@ -476,7 +509,7 @@ export function createSnapshotMetrics(version = 'local', sources: MetricsSources
 
       const cpu = process.cpuUsage();
       metric('process_cpu_seconds_total', 'counter', 'User and system CPU time spent.', [[{}, round((cpu.user + cpu.system) / 1e6)]]);
-      if (countersOnly) return `${out.join('\n')}\n`;
+      if (countersOnly) { yield flush(); return; }
       const memory = process.memoryUsage();
       metric('process_start_time_seconds', 'gauge', 'When the process started.',
         [[{}, Math.round(performance.timeOrigin / 1000)]]);
@@ -488,7 +521,7 @@ export function createSnapshotMetrics(version = 'local', sources: MetricsSources
         [[{}, lag(eventLoop.percentile(99))]]);
       metric('nodejs_eventloop_lag_max_seconds', 'gauge', 'The longest event loop delay.', [[{}, lag(eventLoop.max)]]);
       eventLoop.reset();
-      return `${out.join('\n')}\n`;
+      yield flush();
     },
   };
 }

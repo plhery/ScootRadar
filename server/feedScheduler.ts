@@ -208,6 +208,8 @@ export class FeedScheduler<T extends ScheduledFeed> {
   private readonly options: SchedulerOptions<T>;
   private timer?: ReturnType<typeof setTimeout>;
   private stopped = true;
+  // Before then no feed can be late (wakeLate): the earliest a paced feed neither asked for nor being collected becomes so.
+  private lateCheckAt = -Infinity;
 
   constructor(private readonly collect: (feed: T, attention: CollectionAttention) => Promise<CollectionOutcome | void>,
     options: Partial<SchedulerOptions<T>> = {}) {
@@ -216,6 +218,7 @@ export class FeedScheduler<T extends ScheduledFeed> {
 
   setFeeds(definitions: T[]): void {
     this.definitions = definitions;
+    this.lateCheckAt = -Infinity;
     const now = Date.now();
     const ids = new Set(definitions.map(feed => feed.id));
     for (const map of [this.due, this.startedAt, this.collectedAt, this.failures, this.watchedSince, this.watchedUntil,
@@ -558,19 +561,38 @@ export class FeedScheduler<T extends ScheduledFeed> {
    * (SCOOTRADAR-CACHE-5W).
    */
   private wakeLate(now: number): void {
+    // Until the first feed can be late there is none to look for. Each pump looked through all 8,074 feeds for one,
+    // 0.58 of the 21 seconds the main thread worked in 4 minutes on 5 December 2026, nearly always finding none.
+    if (now < this.lateCheckAt) return;
     const busy = new Set([...this.late].flatMap(id => {
       const feed = this.byId.get(id);
       return feed ? [this.slotKey(feed)] : [];
     }));
-    const late = this.definitions.filter(feed => feed.paced && !this.woken.has(feed.id) && !this.running.has(feed.id) &&
-      now - (this.startedAt.get(feed.id) ?? now) >= (feed.idleIntervalMs ?? this.options.idleIntervalMs) + LATE_MS &&
-      this.mode(feed, now) === 'idle').sort((a, b) => this.startedAt.get(a.id)! - this.startedAt.get(b.id)!);
+    let next = Infinity;
+    const late: T[] = [];
+    for (const feed of this.definitions) {
+      if (!feed.paced || this.woken.has(feed.id) || this.running.has(feed.id)) continue;
+      const lateAt = this.lateAt(feed);
+      if (lateAt > now) next = Math.min(next, lateAt);
+      // One late but looked at is late again once nobody does: look again at the next pump.
+      else if (this.mode(feed, now) === 'idle') late.push(feed);
+      else next = -Infinity;
+    }
+    late.sort((a, b) => this.startedAt.get(a.id)! - this.startedAt.get(b.id)!);
     for (const feed of late) {
-      if (busy.has(this.slotKey(feed))) continue;
+      // One left waiting behind another of its host's is woken at a later pump.
+      if (busy.has(this.slotKey(feed))) { next = -Infinity; continue; }
       busy.add(this.slotKey(feed));
       this.late.add(feed.id);
       this.woken.add(feed.id);
     }
+    this.lateCheckAt = next;
+  }
+
+  /** When the feed is late, LATE_MS past its idle interval since its last collection started; never if it has none. */
+  private lateAt(feed: T): number {
+    const started = this.startedAt.get(feed.id);
+    return started === undefined ? Infinity : started + (feed.idleIntervalMs ?? this.options.idleIntervalMs) + LATE_MS;
   }
 
   private slotKey(feed: T): string { return feed.paced ? feed.concurrencyKey ?? feed.host : feed.host; }
@@ -626,6 +648,9 @@ export class FeedScheduler<T extends ScheduledFeed> {
   private settle(id: string): void {
     this.woken.delete(id);
     this.late.delete(id);
+    // A feed no longer asked for, or whose collection ended, may be late by then (wakeLate).
+    const feed = this.byId.get(id);
+    if (feed?.paced) this.lateCheckAt = Math.min(this.lateCheckAt, this.lateAt(feed));
     const waiting = this.waiters.get(id);
     this.waiters.delete(id);
     for (const callback of waiting ?? []) callback();

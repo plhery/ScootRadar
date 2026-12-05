@@ -35,6 +35,14 @@ alias, in two jobs; the token is in its `prometheus.yml`.
   loop's delay, whose histogram each full render resets. Since 28 October 2026 at
   09:31 UTC.
 
+Prometheus sets each target's moment in the 30 seconds from a hash of its labels and
+address, with no setting to choose it, and the containers job's address changes with each
+deploy: on 5 December 2026 the two jobs read about a second apart, 12.5 and 13.5 seconds
+past each half minute. Rather than space them, the cache sends `/metrics` in parts, a family
+of the feeds' gauges or a few families of counters at a time, with the event loop free
+between them (`chunks` in server/metrics.ts): the two renders, the collections that end and
+the requests meanwhile take turns rather than wait for a whole render and its 9.8 MB.
+
 During a deploy the alias answers from the old and the new container in turn. A gauge
 survives that, but a counter read through it falls each time the new container answers
 after the old one, and `increase()` and `rate()` took each drop for a restart and counted it
@@ -344,6 +352,11 @@ those not from sharedmobility.ch (see [Empty feeds](#empty-feeds)):
   ran one after another. Since then (`server/feedScheduler.ts`) a pump puts in order only the
   feeds due, each judged once, and finds the next due time in one pass: with 8,074 feeds on a
   Mac, a pump took 1.6 ms rather than 14 on average, the longest 4 ms rather than 87.
+  A profile after it, 4 minutes from 11:41 UTC, found the main thread working 21.3 seconds:
+  the garbage collector 5.0, the pump 1.3, the metrics' render 0.8 (some 100 ms each full
+  scrape, its 9.8 MB then sent at once), and the search for late feeds (`wakeLate`), which
+  went through every feed at each pump and nearly always found none, 0.58. Since then the
+  search waits until the first feed can be late, and the metrics are sent in parts (Metrics).
   Each start holds the loop once, 1.0 to 1.7 seconds, from the volume's claim until the
   server listens, so no request waits behind it; `event_loop_held` says so two seconds
   later, as it always waits that long. `startup_steps` splits it: at 22:08 UTC on 1

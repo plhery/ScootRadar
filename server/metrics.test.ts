@@ -122,6 +122,31 @@ it('buckets visitors by the Lime refreshes they set off in each quarter hour', (
   const later = metrics.render(undefined, start + 2 * quarter, true);
   expect(sample(later, 'scootradar_lime_wake_clients_total{refreshes="16+"}')).toBe('1');
   expect(sample(later, 'scootradar_lime_wakes_total{refreshes="16+"}')).toBe('20');
+  // A render begun before then, ending after a wake of the new quarter, leaves the quarter open: two scrapes can
+  // render at once (chunks).
+  metrics.recordLimeWakes('d', 1, start + 2 * quarter + 1_000);
+  const begunBefore = metrics.render(undefined, start + 2 * quarter - 1_000, true);
+  expect(sample(begunBefore, 'scootradar_lime_wake_clients_total{refreshes="1"}')).toBe('1');
+  const next = metrics.render(undefined, start + 3 * quarter, true);
+  expect(sample(next, 'scootradar_lime_wake_clients_total{refreshes="1"}')).toBe('2');
+});
+
+it('renders in parts that make the same text, each family of the feeds\' gauges apart', () => {
+  const metrics = createSnapshotMetrics('abc123', { upstreamCache: () => ({ entries: 3, capacity: 10, evictions: 1 }) });
+  const feeds = [feed({}), feed({ id: 'germany:dott_de_leipzig', source: 'germany', provider: 'dott' })];
+  metrics.recordCollection(feeds[0], false, 0.25);
+  // The process's own figures change from one render to the next.
+  const steady = (text: string) => text.split('\n').filter(line => !/^(# (HELP|TYPE) )?(process|nodejs)_/.test(line)).join('\n');
+  for (const countersOnly of [false, true]) {
+    const parts = [...metrics.chunks(snapshot(feeds), now, countersOnly)];
+    expect(steady(parts.join(''))).toBe(steady(metrics.render(snapshot(feeds), now, countersOnly)));
+    for (const part of parts.filter(Boolean)) expect(part.endsWith('\n')).toBe(true);
+    if (!countersOnly) {
+      expect(parts.length).toBeGreaterThan(10);
+      const state = parts.find(part => part.startsWith('# HELP scootradar_feed_state '))!;
+      expect(state.split('\n').filter(line => line && !line.startsWith('#'))).toHaveLength(2 * 3);
+    }
+  }
 });
 
 it('exports the visitors by requests and areas, counters to each container and the last quarter hour as gauges', () => {

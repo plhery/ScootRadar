@@ -221,8 +221,15 @@ export function createSnapshotServer(options: ServerOptions) {
         response.writeHead(401, { 'WWW-Authenticate': 'Bearer' }); response.end('{}'); return;
       }
       response.writeHead(200, { 'Content-Type': 'text/plain; version=0.0.4; charset=utf-8' });
-      response.end(options.metrics.render(snapshot, now, url.searchParams.get('only') === 'counters') +
-        (options.rydeBridge?.metrics() ?? '') + (options.rydeViews?.metrics() ?? ''));
+      // Part by part, the event loop free between them: the collections that end meanwhile, the requests and the
+      // other job's scrape no longer wait for the whole 9.8 MB (metrics.chunks).
+      for (const chunk of options.metrics.chunks(snapshot, now, url.searchParams.get('only') === 'counters')) {
+        if (response.destroyed) return;
+        if (chunk) response.write(chunk);
+        await new Promise(resolve => setImmediate(resolve));
+      }
+      if (response.destroyed) return;
+      response.end((options.rydeBridge?.metrics() ?? '') + (options.rydeViews?.metrics() ?? ''));
       return;
     }
     const zones = url.pathname === ZONES_PATH && options.zones;
