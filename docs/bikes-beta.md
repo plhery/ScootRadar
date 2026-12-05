@@ -161,8 +161,11 @@ The same on the web, the iPhone and Android:
    Bikes, the bikes'; with Both, "Providers" holds two groups under small headings, Scooters and Bikes, each with its
    own ticks and counts, and an app with both types (PubliBike, Lime, Voi) is in each. The Bikes group lists the apps
    with bikes in view and the feeds of bikes alone there; a group with no provider is left out, heading and all. The
-   two lists are kept apart on the device (on the website, the bikes' under `scooters-bike-providers-off`, the
-   providers whose bikes are off); a device that kept one list before starts with its providers off for bikes too.
+   two lists are kept apart on the device (the providers whose bikes are off: on the website under
+   `scooters-bike-providers-off`, in the iPhone and Android apps under `disabled-bike-providers`, beside the scooters'
+   `disabled-providers`); a device that kept one list before starts with its providers off for bikes too, and the
+   apps save the bikes' list from the first change of either. The dock's All chip is selected only while every
+   provider in view is on for both types.
    Zones and parking bays follow the chosen type's ticks, or either's with Both; bike stations follow the bikes'.
    The chips on the map and the desktop legend act on the chosen type's ticks, or on both with Both. The groups'
    counts come from `ScooterCluster.bikeProviders` (The API).
