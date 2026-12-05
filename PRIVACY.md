@@ -116,7 +116,7 @@ searches, except the last place chosen in the search, which stays on the device 
 
 - Location permission can be withdrawn in the browser or device settings, and
   analytics turned off (see below); the map works without either. Nothing kept
-  is linked to an account or a person; an error report is deleted on request
+  is linked to an account, a name or an email address; an error report is deleted on request
   before its 90 days, given its time and place on the map.
 
 Cloudflare, Sentry, FOSSGIS, Geoapify, komoot and upstream providers may process limited network or security
@@ -139,7 +139,19 @@ We do not collect search text, precise coordinates, vehicle IDs, other URL
 queries, fragments, advertising IDs, or session recordings.
 Umami processes IP/user-agent information to derive approximate geography,
 device information and short-lived sessions; it does not store raw IPs. No
-analytics cookies or persistent user IDs are used. Session cache stays in memory.
+analytics cookies are used. Session cache stays in memory.
+
+To count returning riders (the share of last week's or last month's riders who
+came back), the website keeps a random ID (a UUID) in local storage under
+`scootradar-rider-id` and sends it as Umami's distinct ID with each page view
+and named action, never with error reports; the iOS and Android apps do the
+same with a random install ID of their own from the versions after 1.5.7, kept
+outside their backups. The ID is made on the device the first time analytics
+sends while it is on, is replaced 13 months after it was made, and is deleted
+when analytics is turned off (on the web also by Do Not Track or Global Privacy
+Control); events counted before stay in Umami under the old ID. It holds
+nothing about the rider and is linked to no account, name, email address or
+advertising ID.
 Analytics is on by default. Turn it off on the web privacy page or in the iOS
 and Android apps under Settings › About › Privacy. Web collection also respects Do Not Track and
 Global Privacy Control. Development/preview web hosts, iOS simulators/tests and Android debug builds

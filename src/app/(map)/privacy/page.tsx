@@ -44,7 +44,7 @@ export default function PrivacyPage() {
       <article className="legal-content">
         <Link className="legal-back" href="/map">← Back to {SITE_NAME}</Link>
         <h1>Privacy</h1>
-        <p>Last updated: 25 November 2026</p>
+        <p>Last updated: 5 December 2026</p>
 
         <h2>Overview</h2>
         <p>
@@ -130,8 +130,19 @@ export default function PrivacyPage() {
           the page of another website you came from, other parts of the addresses you open,
           or advertising identifiers. Umami processes your IP address and user agent
           to derive approximate location, device information, and short-lived session statistics.
-          It does not store raw IP addresses. We use no analytics cookies or persistent user IDs,
-          and do not record your screen or replay sessions.
+          It does not store raw IP addresses. We use no analytics cookies, and do not record your
+          screen or replay sessions.
+        </p>
+        <p>
+          So that we can tell how many riders come back from one week or month to the next, the website
+          keeps a random ID in your browser&apos;s local storage and sends it with each page view and action;
+          the iOS and Android apps do the same with a random ID of their own from the versions after 1.5.7.
+          The ID is made on your device the first time analytics sends while it is on. It holds nothing
+          about you, and nothing links it to an account, your name, your email address or your device&apos;s
+          advertising identifier: we cannot tell who you are from it, only that the same browser or app came
+          back. It is replaced by a new one 13 months after it was made, the apps keep theirs outside their
+          backups, and turning usage analytics off deletes it. What was counted before stays in Umami under
+          the old ID, which is then no longer on your device.
         </p>
         <p>
           Usage analytics is on by default. You can turn it off below, or in the iOS and Android apps under
@@ -163,8 +174,9 @@ export default function PrivacyPage() {
           shows the city close up: the request names the city, not a position, and the zones are
           kept until the app or the system clears its cache. A
           service worker caches the application shell and static assets for faster and offline
-          launches. You can remove this data through your browser
-          or by deleting the app.
+          launches. While usage analytics is on, the website and, from the versions after 1.5.7, the iOS and
+          Android apps also keep the random ID described under Usage analytics. You can remove this data
+          through your browser or by deleting the app.
         </p>
 
         <h2>Infrastructure logs</h2>
@@ -263,7 +275,7 @@ export default function PrivacyPage() {
         <p>
           You can withdraw location permission at any time in your browser or device settings, and
           turn off usage analytics as described above; the map works without either. Nothing
-          {' '}{SITE_NAME} keeps is linked to an account or to you. To ask about an error report or have
+          {' '}{SITE_NAME} keeps is linked to an account, your name or your email address. To ask about an error report or have
           it deleted before its 90 days are up, write to us with the time and the place on the
           map, and we will delete it.
         </p>

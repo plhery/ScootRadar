@@ -44,6 +44,45 @@ export function analyticsEnabled(): boolean {
   try { return !localStorage.getItem('umami.disabled'); } catch { return false; }
 }
 
+// The rider's random ID (Desk [574]), so that a rider who comes back weeks or months later is counted as
+// returning, as Umami's own session changes each month and with the network. It is made in this browser the first
+// time analytics sends while on, holds nothing but itself, and goes as Umami's distinct ID (`id`) with each page
+// view and event, never with an error report. A new one 13 months after it was made, however often it is used;
+// none while analytics is off, and the one kept is deleted then (AnalyticsPreference, Do Not Track, Global
+// Privacy Control). The iPhone and Android apps keep one of their own, outside their backups (docs/analytics.md).
+export const RIDER_ID_KEY = 'scootradar-rider-id';
+export const RIDER_ID_LIFETIME_MS = 395 * 24 * 60 * 60 * 1000;
+const RIDER_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+
+function randomRiderId(): string {
+  if (typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+}
+
+/** The ID this browser sends, made or renewed as needed; none where storage is blocked. Call only while analytics is on. */
+export function riderId(now = Date.now()): string | undefined {
+  try {
+    const saved: unknown = JSON.parse(localStorage.getItem(RIDER_ID_KEY) ?? 'null');
+    if (saved && typeof saved === 'object' && 'id' in saved && 'created' in saved) {
+      const { id, created } = saved;
+      // A clock set back a day or more, or a value that is not one we made, starts again.
+      if (typeof id === 'string' && RIDER_ID.test(id) && typeof created === 'number' &&
+        now - created < RIDER_ID_LIFETIME_MS && created - now < 86_400_000) return id;
+    }
+    const id = randomRiderId();
+    localStorage.setItem(RIDER_ID_KEY, JSON.stringify({ id, created: now }));
+    return id;
+  } catch { return undefined; }
+}
+
+export function forgetRiderId(): void {
+  try { localStorage.removeItem(RIDER_ID_KEY); } catch { /* Storage may be blocked by browser privacy settings. */ }
+}
+
 // The pages of the app, with the title each is counted under, and the landing
 // page, one per language, English at "/": src/lib/landingCopy.ts. The pages of
 // the site (the landing page, the guides and their lists) give theirs: PageView.
@@ -150,7 +189,9 @@ function send(type: 'event' | 'error', body: string): void {
 
 export function track(event?: AnalyticsEvent, data: AnalyticsData = {}, page?: CountedPage): void {
   if (!event && page) sitePage = page;
-  if (!analyticsEnabled() || disabledByServer || pending >= 30) return;
+  if (!analyticsEnabled()) { forgetRiderId(); return; }
+  if (disabledByServer || pending >= 30) return;
+  const id = riderId();
   const given = page ?? sitePage;
   const counted = given && SITE_PATH.test(given.path) ? given : undefined;
   const platform = analyticsPlatform();
@@ -164,6 +205,7 @@ export function track(event?: AnalyticsEvent, data: AnalyticsData = {}, page?: C
     url: countedPath(given) + (source?.query ?? ''),
     title: counted?.title.slice(0, 120) ?? PUBLIC_PAGES.get(window.location.pathname) ?? `${SITE_NAME}`,
     referrer: source?.referrer ?? '', language: navigator.language, tag: platform,
+    ...(id ? { id } : {}),
     ...(event ? { name: event, data: { ...safeAnalyticsData(data), platform } } : {}),
   };
   send('event', JSON.stringify({ type: 'event', payload }));

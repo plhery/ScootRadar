@@ -1,0 +1,496 @@
+{
+  "uid": "scootradar-riders",
+  "title": "ScootRadar — Returning riders",
+  "description": "How many riders come back from one week or month to the next, from the random ID the website and apps send with their analytics (Desk 574). Reads Umami's database through the read-only Postgres (Umami) data source. See docs/analytics.md, Returning riders.",
+  "tags": [
+    "scootradar"
+  ],
+  "schemaVersion": 39,
+  "editable": true,
+  "graphTooltip": 1,
+  "refresh": "1h",
+  "time": {
+    "from": "now-180d",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "utc",
+  "annotations": {
+    "list": []
+  },
+  "templating": {
+    "list": []
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "table",
+      "title": "Return rate now",
+      "description": "A rider is one random ID: a browser's, or an app install's (the apps send one from the versions after 1.5.7). A period's return rate is the share of the riders of the period before who were active again in it (ISO weeks and calendar months, UTC). Riders whose analytics is off, and sessions without an ID, are not counted. See docs/analytics.md, Returning riders.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "unfollowmonkey-umami"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 10
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "unfollowmonkey-umami"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH p(period, ord0, cur, len) AS (VALUES\n    ('week', 1, date_trunc('week', now() AT TIME ZONE 'UTC'), interval '1 week'),\n    ('month', 2, date_trunc('month', now() AT TIME ZONE 'UTC'), interval '1 month')),\nw AS (\n  SELECT period, ord0 * 10 + 1 AS ord, 'Last whole ' || period AS win, cur - 2 * len AS base_from, cur - len AS base_to, cur AS target_to FROM p\n  UNION ALL\n  SELECT period, ord0 * 10 + 2, 'This ' || period || ' so far', cur - len, cur, now() AT TIME ZONE 'UTC' FROM p),\nev AS (\n  SELECT CASE e.website_id WHEN '6e60b4ab-b4ee-4785-9699-a7f32127b358' THEN 'Web'\n           WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS platform,\n         s.distinct_id AS rider, e.created_at AT TIME ZONE 'UTC' AS at\n  FROM website_event e JOIN session s ON s.session_id = e.session_id\n  WHERE e.website_id IN ('6e60b4ab-b4ee-4785-9699-a7f32127b358', '72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85')\n    AND s.distinct_id IS NOT NULL\n    AND e.created_at >= (date_trunc('month', now() AT TIME ZONE 'UTC') - interval '2 months') AT TIME ZONE 'UTC'),\nx AS (\n  SELECT w.ord, w.win, ev.platform, ev.rider,\n         bool_or(ev.at >= w.base_from AND ev.at < w.base_to) AS in_base,\n         bool_or(ev.at >= w.base_to AND ev.at < w.target_to) AS in_target\n  FROM w JOIN ev ON ev.at >= w.base_from AND ev.at < w.target_to\n  GROUP BY 1, 2, 3, 4)\nSELECT win AS \"Period\", coalesce(platform, 'All') AS \"Platform\",\n       count(*) FILTER (WHERE in_base) AS \"Riders the period before\",\n       count(*) FILTER (WHERE in_base AND in_target) AS \"Came back\",\n       round(100.0 * count(*) FILTER (WHERE in_base AND in_target) / nullif(count(*) FILTER (WHERE in_base), 0), 1) AS \"Return rate (%)\",\n       count(*) FILTER (WHERE in_target) AS \"Riders in the period\"\nFROM x\nGROUP BY GROUPING SETS ((ord, win, platform), (ord, win))\nORDER BY ord, platform NULLS LAST"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Return rate (%)"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      }
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Weekly return rate",
+      "description": "Each bar is a whole week (from Monday 00:00 UTC): the share of the week before's riders who came back in it.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "unfollowmonkey-umami"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 10,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "unfollowmonkey-umami"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "WITH ids AS (\n  SELECT DISTINCT CASE e.website_id WHEN '6e60b4ab-b4ee-4785-9699-a7f32127b358' THEN 'Web' WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS platform, s.distinct_id AS rider,\n         date_trunc('week', e.created_at AT TIME ZONE 'UTC') AS period\n  FROM website_event e JOIN session s ON s.session_id = e.session_id\n  WHERE e.website_id IN ('6e60b4ab-b4ee-4785-9699-a7f32127b358', '72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85') AND s.distinct_id IS NOT NULL\n    AND e.created_at >= $__timeFrom()::timestamptz - interval '14 days' AND e.created_at < $__timeTo()::timestamptz)\nSELECT b.period + interval '1 week' AS time, b.platform AS metric,\n       round(100.0 * count(c.rider) / count(*), 1) AS value\nFROM ids b LEFT JOIN ids c ON c.platform = b.platform AND c.rider = b.rider AND c.period = b.period + interval '1 week'\nWHERE b.period + interval '1 week' < date_trunc('week', now() AT TIME ZONE 'UTC')\nGROUP BY 1, 2 ORDER BY 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "decimals": 1,
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 70,
+            "barAlignment": -1,
+            "lineWidth": 1
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Web"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "iOS"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "purple"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Android"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "green"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Monthly return rate",
+      "description": "Each bar is a whole month (UTC): the share of the month before's riders who came back in it.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "unfollowmonkey-umami"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 10,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "unfollowmonkey-umami"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "WITH ids AS (\n  SELECT DISTINCT CASE e.website_id WHEN '6e60b4ab-b4ee-4785-9699-a7f32127b358' THEN 'Web' WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS platform, s.distinct_id AS rider,\n         date_trunc('month', e.created_at AT TIME ZONE 'UTC') AS period\n  FROM website_event e JOIN session s ON s.session_id = e.session_id\n  WHERE e.website_id IN ('6e60b4ab-b4ee-4785-9699-a7f32127b358', '72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85') AND s.distinct_id IS NOT NULL\n    AND e.created_at >= $__timeFrom()::timestamptz - interval '2 months' AND e.created_at < $__timeTo()::timestamptz)\nSELECT b.period + interval '1 month' AS time, b.platform AS metric,\n       round(100.0 * count(c.rider) / count(*), 1) AS value\nFROM ids b LEFT JOIN ids c ON c.platform = b.platform AND c.rider = b.rider AND c.period = b.period + interval '1 month'\nWHERE b.period + interval '1 month' < date_trunc('month', now() AT TIME ZONE 'UTC')\nGROUP BY 1, 2 ORDER BY 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "decimals": 1,
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 70,
+            "barAlignment": -1,
+            "lineWidth": 1
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Web"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "iOS"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "purple"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Android"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "green"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Riders per week",
+      "description": "Random IDs active in each week (from Monday 00:00 UTC); the last bar is the week so far.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "unfollowmonkey-umami"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 19,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "unfollowmonkey-umami"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "WITH ids AS (\n  SELECT DISTINCT CASE e.website_id WHEN '6e60b4ab-b4ee-4785-9699-a7f32127b358' THEN 'Web' WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS platform, s.distinct_id AS rider,\n         date_trunc('week', e.created_at AT TIME ZONE 'UTC') AS period\n  FROM website_event e JOIN session s ON s.session_id = e.session_id\n  WHERE e.website_id IN ('6e60b4ab-b4ee-4785-9699-a7f32127b358', '72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85') AND s.distinct_id IS NOT NULL\n    AND e.created_at >= $__timeFrom()::timestamptz - interval '0 days' AND e.created_at < $__timeTo()::timestamptz)\nSELECT period AS time, platform AS metric, count(*) AS value FROM ids\nWHERE period >= date_trunc('week', $__timeFrom()::timestamptz AT TIME ZONE 'UTC')\nGROUP BY 1, 2 ORDER BY 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0,
+          "decimals": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 70,
+            "barAlignment": -1,
+            "lineWidth": 1
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Web"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "iOS"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "purple"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Android"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "green"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Riders per month",
+      "description": "Random IDs active in each month (UTC); the last bar is the month so far.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "unfollowmonkey-umami"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 19,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "unfollowmonkey-umami"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "WITH ids AS (\n  SELECT DISTINCT CASE e.website_id WHEN '6e60b4ab-b4ee-4785-9699-a7f32127b358' THEN 'Web' WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS platform, s.distinct_id AS rider,\n         date_trunc('month', e.created_at AT TIME ZONE 'UTC') AS period\n  FROM website_event e JOIN session s ON s.session_id = e.session_id\n  WHERE e.website_id IN ('6e60b4ab-b4ee-4785-9699-a7f32127b358', '72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85') AND s.distinct_id IS NOT NULL\n    AND e.created_at >= $__timeFrom()::timestamptz - interval '0 days' AND e.created_at < $__timeTo()::timestamptz)\nSELECT period AS time, platform AS metric, count(*) AS value FROM ids\nWHERE period >= date_trunc('month', $__timeFrom()::timestamptz AT TIME ZONE 'UTC')\nGROUP BY 1, 2 ORDER BY 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0,
+          "decimals": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 70,
+            "barAlignment": -1,
+            "lineWidth": 1
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Web"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "iOS"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "purple"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Android"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "green"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    }
+  ]
+}

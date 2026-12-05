@@ -175,7 +175,7 @@ To try it:
    website if the app isn't installed), where riders unlock and pay; ScootRadar
    itself rents nothing.
 4. Filters (range, operators) and Settings (appearance, map style, language,
-   ride passes, privacy switch for anonymous usage statistics) open from the
+   ride passes, privacy switch for usage statistics) open from the
    search bar.
 5. Links to the map on scootradar.com open in the app, e.g.
    https://scootradar.com/map?origin=47.3769,8.5417 opens it on Zürich.

@@ -142,7 +142,8 @@ What the events mean on the web:
 ## Delivery and privacy
 
 Events are best effort with a bounded queue of 30, a five-second request timeout,
-no retry/offline persistence, and in-memory Umami session-cache reuse. Blocking
+no retry/offline persistence, and in-memory Umami session-cache reuse. Page views and
+named events carry the rider's random ID (see Returning riders). Blocking
 analytics never prevents map use or outbound navigation. The first page view of
 a page load says where the visit came from (`visitSource` in `src/lib/analytics.ts`):
 the referring website's origin alone, or, for a link without one whose `utm_source`
@@ -162,6 +163,38 @@ collection check. Android sends from the `release` build type only (not the benc
 measure the app on an emulator): a debug build sends when started with `--ez analytics-smoke-test true`, and
 never under its tests. Physical-device installations collect after rebuilding/installing
 this revision. Existing installed binaries cannot gain tracking through a web deploy.
+
+## Returning riders
+
+To tell how many riders come back (Desk [574]), each client sends a random ID as
+Umami's distinct ID (`id` in the payload of `/api/send`) with its page or screen views
+and named events, never with error reports. The website makes it with the first send
+while analytics is on (`riderId` in `src/lib/analytics.ts`) and keeps it in
+`localStorage['scootradar-rider-id']` as `{id, created}`, a UUID v4 and the time it was
+made. It is replaced 13 months after it was made, whatever the use meanwhile, and
+deleted when analytics is off: the switch on `/privacy`, `umami.disabled`, Do Not Track
+or Global Privacy Control. The iOS and Android apps keep a random install ID the same
+way from the versions after 1.5.7, outside their backups. The ID holds nothing about the
+rider and is joined to nothing else.
+
+Umami 3.5 stores the ID in `session.distinct_id` when it makes a session, and mixes it
+into the session's hash, so a session is still per website, month, address and user
+agent: visitor counts do not change, but the sessions open when the website started
+sending it (5 December 2026) were counted twice that day. A rider is the distinct ID;
+active in a period means at least one event (`website_event.created_at`) in it, by ISO
+weeks and calendar months in UTC. The return rate of a period is the share of the
+previous period's riders active again in it. Sessions without an ID (the apps up to
+1.5.7, browsers before the deploy) are left out of these numbers, so the first weekly
+rate over two whole weeks is the one for the week of 14 December 2026, and the first
+monthly one January 2027's.
+
+Grafana's dashboard "ScootRadar — Returning riders" (uid `scootradar-riders`, folder
+ScootRadar, source `observability/grafana/scootradar-riders.json`, applied with
+`scripts/sync-grafana.mjs`) shows each platform's return rate for the last whole week
+and month and for the current ones so far, and the weekly and monthly rates and riders
+over time. It reads Umami's database with SQL through the data source "Postgres
+(Umami)" (`grafana_reader`, SELECT only), so it needs no exporter, and shows counts
+only, never an ID.
 
 ## Error reports
 

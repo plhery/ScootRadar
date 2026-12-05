@@ -1,6 +1,7 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
+import { forgetRiderId } from '@/lib/analytics';
 const subscribe = (update: () => void) => {
   window.addEventListener('storage', update);
   window.addEventListener('analytics-preference', update);
@@ -20,10 +21,14 @@ export default function AnalyticsPreference() {
       <input type="checkbox" checked={enabled} onChange={event => {
         try {
           if (event.target.checked) localStorage.removeItem('umami.disabled');
-          else localStorage.setItem('umami.disabled', '1');
+          else {
+            localStorage.setItem('umami.disabled', '1');
+            // The rider's random ID goes with it: turned on again, analytics makes a new one.
+            forgetRiderId();
+          }
           window.dispatchEvent(new Event('analytics-preference'));
         } catch { /* Storage may be blocked by browser privacy settings. */ }
-      }} />{' '}Share anonymous usage on this browser
+      }} />{' '}Share usage statistics on this browser
     </label>
   );
 }

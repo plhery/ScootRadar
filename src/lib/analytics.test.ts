@@ -37,7 +37,7 @@ describe('analytics privacy boundary', () => {
     vi.stubGlobal('navigator', { globalPrivacyControl: true });
     expect(analyticsEnabled()).toBe(false);
   });
-  it('sends only safe paths, no queries, referrers or identities of its own, and reuses the session cache', async () => {
+  it('sends only safe paths, no queries or referrers, the rider\'s random ID alone as an identity, and reuses the session cache', async () => {
     const fetcher = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ cache: 'session-cache' }) });
     vi.stubGlobal('fetch', fetcher);
     const { track } = await import('./analytics');
@@ -52,7 +52,41 @@ describe('analytics privacy boundary', () => {
     expect(request.credentials).toBe('omit');
     expect(request.referrerPolicy).toBe('no-referrer');
     expect(request.body).not.toMatch(/47\.3|8\.5|private|session-cache/);
-    expect(body.payload).not.toHaveProperty('id');
+    const saved = JSON.parse(localStorage.getItem('scootradar-rider-id') ?? 'null');
+    expect(saved.id).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+    expect(body.payload.id).toBe(saved.id);
+    expect(JSON.parse(fetcher.mock.calls[0][1].body).payload.id).toBe(saved.id);
+  });
+  it("keeps the rider's ID 13 months from when it was made, then makes a new one", async () => {
+    const { riderId, RIDER_ID_LIFETIME_MS } = await import('./analytics');
+    const made = Date.UTC(2026, 11, 5);
+    const first = riderId(made);
+    expect(first).toBeDefined();
+    expect(riderId(made + 1000)).toBe(first);
+    expect(riderId(made + RIDER_ID_LIFETIME_MS - 1)).toBe(first);
+    const second = riderId(made + RIDER_ID_LIFETIME_MS);
+    expect(second).not.toBe(first);
+    // Its use does not extend it: the new one counts from when it was made.
+    expect(JSON.parse(localStorage.getItem('scootradar-rider-id') ?? 'null').created).toBe(made + RIDER_ID_LIFETIME_MS);
+    // A value it did not make, or one from a clock a day ahead, is replaced.
+    localStorage.setItem('scootradar-rider-id', JSON.stringify({ id: 'someone@example.com', created: made }));
+    expect(riderId(made)).toMatch(/^[0-9a-f-]{36}$/);
+    localStorage.setItem('scootradar-rider-id', JSON.stringify({ id: second, created: made + 2 * 86_400_000 }));
+    expect(riderId(made)).not.toBe(second);
+  });
+  it("makes no rider's ID while analytics is off, and deletes the one kept", async () => {
+    const fetcher = vi.fn().mockResolvedValue({ ok: true, json: async () => ({}) });
+    vi.stubGlobal('fetch', fetcher);
+    const { track } = await import('./analytics');
+    localStorage.setItem('scootradar-rider-id', JSON.stringify({ id: '0b9f6a2e-3c1d-4e5f-8a7b-9c0d1e2f3a4b', created: Date.now() }));
+    vi.stubGlobal('navigator', { ...navigator, globalPrivacyControl: true });
+    track('rental_open', { provider: 'lime' });
+    expect(localStorage.getItem('scootradar-rider-id')).toBeNull();
+    vi.stubGlobal('navigator', { ...navigator, globalPrivacyControl: false });
+    localStorage.setItem('umami.disabled', '1');
+    track('rental_open', { provider: 'lime' });
+    expect(localStorage.getItem('scootradar-rider-id')).toBeNull();
+    expect(fetcher).not.toHaveBeenCalled();
   });
   it('counts each language of the landing page under its own path, and anything unknown under the app', async () => {
     const fetcher = vi.fn().mockResolvedValue({ ok: true, json: async () => ({}) });
