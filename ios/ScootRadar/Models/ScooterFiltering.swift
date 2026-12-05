@@ -7,6 +7,35 @@ struct VisibleScooterSummary: Equatable {
     let unfilteredCount: Int
     /// Providers with a scooter in the viewport before those filters.
     let unfilteredProviders: Set<ScooterProvider>
+    /// Of providerCounts, each provider's bikes; its scooters are the rest.
+    var bikeProviderCounts: [ScooterProvider: Int] = [:]
+}
+
+/// The two sets of providers the filters keep, one for each kind of vehicle (Desk [552]): a provider's scooters are
+/// shown where the scooter set has it on, its bikes where the bike set does, so that PubliBike's bikes can be hidden
+/// and its scooters kept. With Both chosen, the Filters list the providers in a group of each.
+enum ScooterFilterKind: String, CaseIterable, Identifiable, Sendable {
+    case scooter
+    case bike
+
+    var id: String { rawValue }
+
+    /// The kind of a vehicle.
+    init(of vehicle: Scooter) {
+        self = vehicle.isBike ? .bike : .scooter
+    }
+
+    /// The single choice of its vehicles in the Vehicles control, whose words and title the group takes.
+    var vehicles: ScooterVehicleChoice { self == .bike ? .bikes : .scooters }
+
+    /// The group's heading with Both chosen: the Vehicles control's "Scooters" or "Bikes".
+    var title: String { vehicles.title }
+
+    /// The SF Symbol beside the heading, the markers' and the Vehicles control's: "scooter", or "bicycle".
+    var symbol: String { self == .bike ? "bicycle" : "scooter" }
+
+    /// `provider_filter`'s `kind` from the Filters (docs/analytics.md): scooter or bike, the set ticked.
+    var analyticsKind: String { rawValue }
 }
 
 enum ScooterFiltering {
@@ -26,20 +55,46 @@ enum ScooterFiltering {
         return overflow ? battery > 0 : reach >= minimumRange * 100
     }
 
-    /// The vehicles drawn: those of the kinds chosen, passing the range minimum and the provider filter. An answer
-    /// gives only the kinds asked for; until the one for a new choice comes, those it leaves out go at once.
+    /// Whether the provider filter shows a vehicle: its kind's set has its provider on (Desk [552]). The bike set is
+    /// the scooters' where none is given, one set for both kinds as before.
+    struct ProviderTest {
+        let scooters: Set<ScooterProvider>
+        let bikes: Set<ScooterProvider>
+        private let allScooters: Bool
+        private let allBikes: Bool
+
+        init(scooters: Set<ScooterProvider>, bikes: Set<ScooterProvider>?) {
+            self.scooters = scooters
+            self.bikes = bikes ?? scooters
+            let all = Set(ScooterProvider.allCases)
+            allScooters = scooters == all
+            allBikes = self.bikes == all
+        }
+
+        func shows(_ vehicle: Scooter) -> Bool {
+            if vehicle.isBike {
+                return allBikes || vehicle.providerInfo.map(bikes.contains) == true
+            }
+            return allScooters || vehicle.providerInfo.map(scooters.contains) == true
+        }
+    }
+
+    /// The vehicles drawn: those of the kinds chosen, passing the range minimum and the provider filter, each by its
+    /// kind's set. An answer gives only the kinds asked for; until the one for a new choice comes, those it leaves out
+    /// go at once.
     static func mapScooters(
         from vehicles: [Scooter],
         minimumRange: Int = 0,
         batteryRanges: [String: Int] = [:],
         enabledProviders: Set<ScooterProvider>,
+        enabledBikeProviders: Set<ScooterProvider>? = nil,
         kinds: ScooterVehicleChoice = .scooters
     ) -> [Scooter] {
-        let allProvidersEnabled = enabledProviders == Set(ScooterProvider.allCases)
+        let providers = ProviderTest(scooters: enabledProviders, bikes: enabledBikeProviders)
         return vehicles.filter { scooter in
             kinds.shows(scooter) &&
             passesRange(scooter, minimumRange: minimumRange, batteryRanges: batteryRanges) &&
-                (allProvidersEnabled || scooter.providerInfo.map(enabledProviders.contains) == true)
+                providers.shows(scooter)
         }
     }
 
@@ -49,15 +104,17 @@ enum ScooterFiltering {
         minimumRange: Int = 0,
         batteryRanges: [String: Int] = [:],
         enabledProviders: Set<ScooterProvider>,
+        enabledBikeProviders: Set<ScooterProvider>? = nil,
         kinds: ScooterVehicleChoice = .scooters
     ) -> VisibleScooterSummary {
         var visibleCount = 0
         var unfilteredCount = 0
         var unfilteredProviders = Set<ScooterProvider>()
         var providerCounts: [ScooterProvider: Int] = [:]
+        var bikeProviderCounts: [ScooterProvider: Int] = [:]
         providerCounts.reserveCapacity(ScooterProvider.allCases.count)
 
-        let allProvidersEnabled = enabledProviders == Set(ScooterProvider.allCases)
+        let providers = ProviderTest(scooters: enabledProviders, bikes: enabledBikeProviders)
         // A vehicle of a kind not chosen is not hidden by the filters: it is not asked for.
         for scooter in vehicles where kinds.shows(scooter) {
             guard viewport.contains(latitude: scooter.latitude, longitude: scooter.longitude) else { continue }
@@ -67,8 +124,9 @@ enum ScooterFiltering {
 
             if let provider = scooter.providerInfo {
                 providerCounts[provider, default: 0] += 1
+                if scooter.isBike { bikeProviderCounts[provider, default: 0] += 1 }
             }
-            if allProvidersEnabled || scooter.providerInfo.map(enabledProviders.contains) == true {
+            if providers.shows(scooter) {
                 visibleCount += 1
             }
         }
@@ -77,7 +135,8 @@ enum ScooterFiltering {
             count: visibleCount,
             providerCounts: providerCounts,
             unfilteredCount: unfilteredCount,
-            unfilteredProviders: unfilteredProviders
+            unfilteredProviders: unfilteredProviders,
+            bikeProviderCounts: bikeProviderCounts
         )
     }
 
@@ -291,6 +350,18 @@ struct ScooterProviderEntry: Identifiable, Equatable, Sendable {
     var downLabel: String {
         String(format: String(localized: "%@: not sharing data right now"), provider.name)
     }
+}
+
+/// A group of the providers in the Filters, the scooters' or the bikes', each with its own ticks and counts (Desk [552]):
+/// with Both chosen both, under their headings, and otherwise the one of the vehicles chosen, without a heading.
+struct ScooterProviderGroup: Identifiable, Equatable, Sendable {
+    let kind: ScooterFilterKind
+    /// Each with its count of this kind in view and its tick in this kind's set.
+    let entries: [ScooterProviderEntry]
+    /// With Both chosen: "SCOOTERS" or "BIKES", with its symbol, over the group.
+    let showsHeading: Bool
+
+    var id: String { kind.id }
 }
 
 /// Why the filters leave nothing on the map, for the "hidden by your filters" card.

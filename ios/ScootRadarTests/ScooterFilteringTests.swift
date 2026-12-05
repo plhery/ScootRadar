@@ -1739,3 +1739,117 @@ extension ScooterFilteringTests {
         )
     }
 }
+
+// The provider sets of each kind (Desk [552]).
+extension ScooterFilteringTests {
+    private func vehicle(_ id: String, _ provider: String, kind: ScooterVehicleKind = .scooter) -> Scooter {
+        Scooter(
+            provider: provider, latitude: 47.3769, longitude: 8.5417, battery: 80, rangeMeters: nil,
+            vehicleID: id, deepLink: nil, rentalURIs: nil, distanceMeters: 0, kind: kind
+        )
+    }
+
+    /// A vehicle is shown when its kind's set has its provider on: PubliBike's bikes off, its scooters stay. The counts
+    /// ignore the ticks and give each provider's bikes apart.
+    func testEachVehicleIsJudgedByItsKindsSet() {
+        let vehicles = [
+            vehicle("pb-scooter", "publibike"), vehicle("pb-bike", "publibike", kind: .bike),
+            vehicle("pb-ebike", "publibike", kind: .ebike), vehicle("lime-scooter", "lime"),
+            vehicle("lime-ebike", "lime", kind: .ebike), vehicle("bolt-scooter", "bolt"),
+        ]
+        let all = Set(ScooterProvider.allCases)
+        let noPubliBike = all.subtracting([.publibike])
+        let shown = ScooterFiltering.mapScooters(
+            from: vehicles, enabledProviders: all, enabledBikeProviders: noPubliBike, kinds: .both
+        )
+        XCTAssertEqual(shown.map(\.id), ["publibike:pb-scooter", "lime:lime-scooter", "lime:lime-ebike", "bolt:bolt-scooter"])
+        // The other way round: its bikes, not its scooters.
+        XCTAssertEqual(
+            ScooterFiltering.mapScooters(from: vehicles, enabledProviders: noPubliBike, enabledBikeProviders: all, kinds: .both)
+                .filter { $0.provider == "publibike" }.map(\.id),
+            ["publibike:pb-bike", "publibike:pb-ebike"]
+        )
+        // Without a bike set, one set for both kinds, as before.
+        XCTAssertFalse(
+            ScooterFiltering.mapScooters(from: vehicles, enabledProviders: noPubliBike, kinds: .both)
+                .contains { $0.provider == "publibike" }
+        )
+
+        let viewport = GeoBounds(south: 47.3, west: 8.4, north: 47.4, east: 8.6)
+        let summary = ScooterFiltering.visibleSummary(
+            for: vehicles, viewport: viewport, enabledProviders: all, enabledBikeProviders: noPubliBike, kinds: .both
+        )
+        XCTAssertEqual(summary.count, 4)
+        XCTAssertEqual(summary.providerCounts, [.publibike: 3, .lime: 2, .bolt: 1])
+        XCTAssertEqual(summary.bikeProviderCounts, [.publibike: 2, .lime: 1])
+        XCTAssertEqual(summary.unfilteredCount, 6)
+    }
+
+    /// A group counts, of each app, its scooters where the scooter set has it on and its bikes where the bike set does,
+    /// and is left out at 0. Without bikeProviders, an answer from before them, it is scooters alone, but bikes alone
+    /// with Bikes chosen.
+    func testAGroupCountsEachAppsScootersAndBikesByTheirOwnSet() throws {
+        let all = Set(ScooterProvider.allCases)
+        let noPubliBike = all.subtracting([.publibike])
+        let group = ScooterCluster(
+            id: "13:1:1", latitude: 47.37, longitude: 8.54, count: 19,
+            providers: ["publibike": 12, "lime": 5, "bolt": 2], bikeProviders: ["publibike": 9, "lime": 1]
+        )
+        XCTAssertEqual(group.bikes(of: "publibike", kinds: .both), 9)
+        XCTAssertEqual(group.bikes(of: "bolt", kinds: .both), 0)
+
+        let bikesOff = try XCTUnwrap(group.filtered(scooters: all, bikes: noPubliBike, kinds: .both))
+        XCTAssertEqual(bikesOff.count, 10)
+        XCTAssertEqual(bikesOff.providers, ["publibike": 3, "lime": 5, "bolt": 2])
+        XCTAssertEqual(bikesOff.bikeProviders, ["lime": 1])
+
+        let scootersOff = try XCTUnwrap(group.filtered(scooters: noPubliBike, bikes: all, kinds: .both))
+        XCTAssertEqual(scootersOff.count, 16)
+        XCTAssertEqual(scootersOff.providers, ["publibike": 9, "lime": 5, "bolt": 2])
+        XCTAssertEqual(scootersOff.bikeProviders, ["publibike": 9, "lime": 1])
+
+        // One set for both kinds, as before.
+        XCTAssertEqual(group.filtered(to: noPubliBike)?.count, 7)
+
+        // Only PubliBike's bikes, off: nothing is left.
+        let bikesAlone = ScooterCluster(
+            id: "13:1:2", latitude: 47.37, longitude: 8.54, count: 4, providers: ["publibike": 4],
+            bikeProviders: ["publibike": 4]
+        )
+        XCTAssertNil(bikesAlone.filtered(scooters: all, bikes: noPubliBike, kinds: .both))
+        XCTAssertEqual(bikesAlone.filtered(scooters: noPubliBike, bikes: all, kinds: .both)?.count, 4)
+
+        // An answer without the field: its scooters with Scooters and Both, judged by the scooter set; its bikes with Bikes.
+        let old = ScooterCluster(id: "13:1:3", latitude: 47.37, longitude: 8.54, count: 6, providers: ["publibike": 6])
+        XCTAssertEqual(old.bikes(of: "publibike", kinds: .scooters), 0)
+        XCTAssertEqual(old.bikes(of: "publibike", kinds: .both), 0)
+        XCTAssertEqual(old.bikes(of: "publibike", kinds: .bikes), 6)
+        XCTAssertEqual(old.filtered(scooters: all, bikes: noPubliBike, kinds: .both)?.count, 6)
+        XCTAssertNil(old.filtered(scooters: noPubliBike, bikes: all, kinds: .both))
+        XCTAssertNil(old.filtered(scooters: all, bikes: noPubliBike, kinds: .bikes))
+        XCTAssertEqual(old.filtered(scooters: noPubliBike, bikes: all, kinds: .bikes)?.count, 6)
+
+        // Bikes beyond the app's count are read as its count.
+        let odd = ScooterCluster(id: "13:1:4", latitude: 47.37, longitude: 8.54, count: 2, providers: ["lime": 2],
+                                 bikeProviders: ["lime": 5])
+        XCTAssertEqual(odd.bikes(of: "lime", kinds: .both), 2)
+    }
+
+    /// The totals the map groups add up their bikes by app too.
+    func testGroupedCityTotalsAddUpTheirBikesByApp() throws {
+        let zurich = ScooterCluster(id: "city:ch:zurich", latitude: 47.3769, longitude: 8.5417, count: 30,
+                                    providers: ["publibike": 20, "bolt": 10], city: "Zürich",
+                                    bikeProviders: ["publibike": 15])
+        let winterthur = ScooterCluster(id: "city:ch:winterthur", latitude: 47.4996, longitude: 8.7241, count: 8,
+                                        providers: ["publibike": 3, "lime": 5], city: "Winterthur",
+                                        bikeProviders: ["publibike": 1, "lime": 2])
+        let bern = ScooterCluster(id: "city:ch:bern", latitude: 46.948, longitude: 7.4474, count: 4,
+                                  providers: ["bolt": 4], city: "Bern")
+        let country = try XCTUnwrap(ScooterCityGrouping.group([zurich, winterthur, bern], zoomLevel: 4).first)
+        XCTAssertEqual(country.count, 42)
+        XCTAssertEqual(country.providers, ["publibike": 23, "bolt": 14, "lime": 5])
+        XCTAssertEqual(country.bikeProviders, ["publibike": 16, "lime": 2])
+        // Of scooters alone, none.
+        XCTAssertNil(ScooterCityGrouping.group([bern], zoomLevel: 4).first?.bikeProviders)
+    }
+}

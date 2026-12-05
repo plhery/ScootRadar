@@ -120,7 +120,8 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     private var staleReports: [ScooterProvider: Date]?
     /// The same, of the apps switched on: an app filtered out delays nothing shown.
     private var staleApps: [ScooterProvider: Date]? {
-        staleReports?.filter { enabledProviders.contains($0.key) }
+        let shown = providersShown
+        return staleReports?.filter { shown.contains($0.key) }
     }
     private(set) var parking: [ScooterParking] = []
     /// The bays drawn on the map: zoom 16 and closer, for the providers that
@@ -128,9 +129,10 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     /// spots off in the Filters, which the rider asked for.
     var mapParking: [ScooterParking] {
         guard showsParking else { return [] }
+        let providers = providersShown
         var shown = viewportZoom < 16 ? [] : parking.filter { location in
             guard let provider = ScooterProvider(rawValue: location.provider) else { return false }
-            return enabledProviders.contains(provider) && viewport.contains(latitude: location.latitude, longitude: location.longitude)
+            return providers.contains(provider) && viewport.contains(latitude: location.latitude, longitude: location.longitude)
         }
         if let held = walk?.heldParking, !shown.contains(where: { $0.id == held.id }) {
             shown.append(held)
@@ -177,6 +179,8 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         }
     }
     private var locationIssueDismissed = false
+    /// The scooter set of the provider filter (Desk [552]): the providers whose scooters are shown. It was the one set
+    /// for both kinds until bikes had their own, and keeps its keys and its rule for one app alone.
     private(set) var enabledProviders = Set(ScooterProvider.allCases) {
         didSet {
             // The providers turned off, as Android keeps them: one the catalog adds later is on until turned off.
@@ -192,14 +196,66 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
                 defaults.removeObject(forKey: Self.onlyProviderKey)
             }
             defaults.removeObject(forKey: Self.legacyEnabledProvidersKey)
-            rebuildMapStations()
-            rebuildMapScooters()
-            rebuildMapClusters()
-            rebuildMapLastSeen()
-            rebuildMapZones()
-            rebuildVisibleCounts()
-            clearSelectionIfHidden()
+            // The bike set is kept from the first change of either set, as it was read at launch.
+            saveBikeProviders()
+            if !isSettingProviderSets { providersDidChange() }
         }
+    }
+    /// The bike set of the provider filter (Desk [552]): the providers whose bikes are shown, and their bike stations.
+    /// Kept as the providers whose bikes are off, so that one the catalog adds later has its bikes on; until either set
+    /// is changed, it is read at launch as a copy of the scooter set.
+    private(set) var enabledBikeProviders = Set(ScooterProvider.allCases) {
+        didSet {
+            saveBikeProviders()
+            if !isSettingProviderSets { providersDidChange() }
+        }
+    }
+    /// While both sets change at once, the map is rebuilt once, after them.
+    @ObservationIgnored private var isSettingProviderSets = false
+
+    private func saveBikeProviders() {
+        defaults.set(
+            ScooterProvider.allCases.filter { !enabledBikeProviders.contains($0) }.map(\.rawValue).sorted(),
+            forKey: Self.disabledBikeProvidersKey
+        )
+    }
+
+    /// Sets both provider sets, or one, and rebuilds the map once.
+    private func setProviderSets(scooters: Set<ScooterProvider>?, bikes: Set<ScooterProvider>?) {
+        isSettingProviderSets = true
+        if let scooters { enabledProviders = scooters }
+        if let bikes { enabledBikeProviders = bikes }
+        isSettingProviderSets = false
+        providersDidChange()
+    }
+
+    private func providersDidChange() {
+        rebuildMapStations()
+        rebuildMapScooters()
+        rebuildMapClusters()
+        rebuildMapLastSeen()
+        rebuildMapZones()
+        rebuildVisibleCounts()
+        clearSelectionIfHidden()
+    }
+
+    /// What the haptic of a provider's tick or chip follows: either set.
+    var providerSelection: [Set<ScooterProvider>] { [enabledProviders, enabledBikeProviders] }
+
+    /// The providers with something shown of the vehicles chosen: the scooter set's with Scooters, the bike set's with
+    /// Bikes, and with Both those either has on. Their zones and parking spots are drawn, and the dock's chips and the
+    /// panel's rows show as on.
+    var providersShown: Set<ScooterProvider> {
+        switch vehicleChoice {
+        case .scooters: enabledProviders
+        case .bikes: enabledBikeProviders
+        case .both: enabledProviders.union(enabledBikeProviders)
+        }
+    }
+
+    /// A kind's set.
+    func enabledProviders(of kind: ScooterFilterKind) -> Set<ScooterProvider> {
+        kind == .bike ? enabledBikeProviders : enabledProviders
     }
     var selectedScooterID: String? {
         didSet {
@@ -314,6 +370,8 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         filtersDidChange()
         rebuildMapClusters()
         rebuildMapStations()
+        // Zones and parking spots follow the set, or sets, of the vehicles chosen.
+        rebuildMapZones()
         clearSelectionIfHidden()
         scheduleFetch(for: viewport.expanded(by: 0.25), zoom: viewportZoom, debounce: true)
     }
@@ -641,6 +699,8 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     /// groups included, as the chips count the others.
     private(set) var visibleLastSeenProviderCounts: [ScooterProvider: Int] = [:]
     private(set) var visibleProviderCounts: [ScooterProvider: Int] = [:]
+    /// Of visibleProviderCounts, each provider's bikes; its scooters are the rest (Desk [552]).
+    private(set) var visibleBikeProviderCounts: [ScooterProvider: Int] = [:]
     private var unfilteredVisibleCount = 0
     private var unfilteredVisibleProviders = Set<ScooterProvider>()
 
@@ -655,6 +715,8 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     private static let showsParkingKey = "map-parking"
     private static let appearanceKey = "appearance"
     private static let disabledProvidersKey = "disabled-providers"
+    /// The providers whose bikes are off, the bike set's, since 5 December 2026 (Desk [552]); none saved before.
+    static let disabledBikeProvidersKey = "disabled-bike-providers"
     /// The provider on where it is the only one, kept beside those turned off since 10 November 2026.
     private static let onlyProviderKey = "only-provider"
     /// Kept at each launch since 14 November 2026: the providers turned off were read once against the catalog's 40 of
@@ -803,11 +865,13 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         rideEstimateMinutes = RideEstimateDuration.normalized(savedEstimateMinutes)
         ridePasses = Self.loadRidePasses(from: defaults)
 
+        // Read into a local first: the bike set copies it where none is kept, and the model can't read itself yet.
+        var scooterProviders = Set(ScooterProvider.allCases)
         if let only = defaults.string(forKey: Self.onlyProviderKey).flatMap(ScooterProvider.init(rawValue:)) {
             // One app alone was on: those the catalog added since stay off.
-            enabledProviders = [only]
+            scooterProviders = [only]
         } else if let disabledIDs = defaults.array(forKey: Self.disabledProvidersKey) as? [String] {
-            enabledProviders = Set(Self.providersOn(
+            scooterProviders = Set(Self.providersOn(
                 disabled: disabledIDs,
                 checked: defaults.bool(forKey: Self.disabledProvidersCheckedKey),
                 catalog: ScooterProvider.allCases.map(\.rawValue)
@@ -820,8 +884,18 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
                 if let last = Self.catalogAdditions.lastIndex(where: { !savedProviders.isDisjoint(with: $0) }) {
                     known.formUnion(Self.catalogAdditions[...last].joined())
                 }
-                enabledProviders = Set(ScooterProvider.allCases).subtracting(known.subtracting(savedProviders))
+                scooterProviders = Set(ScooterProvider.allCases).subtracting(known.subtracting(savedProviders))
             }
+        }
+
+        enabledProviders = scooterProviders
+
+        if let disabledBikeIDs = defaults.array(forKey: Self.disabledBikeProvidersKey) as? [String] {
+            enabledBikeProviders = Set(ScooterProvider.allCases).subtracting(disabledBikeIDs.compactMap(ScooterProvider.init(rawValue:)))
+        } else {
+            // Not kept yet, as before bikes had their own: what was off stays off for both kinds. It is kept from the
+            // first change of either set.
+            enabledBikeProviders = scooterProviders
         }
 
         super.init()
@@ -949,8 +1023,17 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
 
     var visibleCount: Int { visibleScooterCount }
 
+    /// No provider listed for the vehicles chosen is off in its group's set: the filters' indicator is off, and so is
+    /// the dock's All chip's highlight. With Both, the scooter group's against the scooter set and the bike group's
+    /// against the bike set.
     var allProvidersSelected: Bool {
-        Set(availableProviders).isSubset(of: enabledProviders)
+        switch vehicleChoice {
+        case .scooters: Set(availableProviders).isSubset(of: enabledProviders)
+        case .bikes: Set(availableProviders).isSubset(of: enabledBikeProviders)
+        case .both:
+            Set(listedProviders(of: .scooter)).isSubset(of: enabledProviders)
+                && Set(listedProviders(of: .bike)).isSubset(of: enabledBikeProviders)
+        }
     }
 
     /// Scooters chosen where only bikes are shared, as in Paris: a provider of bikes alone operates in the view.
@@ -964,6 +1047,35 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         let providers = Set(ScooterProviderCoverage.providers(in: viewport, bikes: vehicleChoice.includesBikes))
             .union(visibleProviderCounts.keys)
         return ScooterProvider.allCases.filter { providers.contains($0) }
+    }
+
+    /// The providers a group of the Filters lists, in catalogue order (Desk [552]). With Scooters or Bikes chosen, those
+    /// available. With Both, the scooters' group lists those Scooters would, operating here or with scooters in view;
+    /// the bikes' those with bikes in view, ticked or not, and those of bikes alone operating here, so that Bolt is not
+    /// listed under Bikes in Zürich.
+    func listedProviders(of kind: ScooterFilterKind) -> [ScooterProvider] {
+        guard vehicleChoice == .both else { return availableProviders }
+        let scooterProviders = Set(ScooterProviderCoverage.providers(in: viewport))
+        var listed: Set<ScooterProvider>
+        switch kind {
+        case .scooter:
+            listed = scooterProviders
+            for (provider, count) in visibleProviderCounts where count - visibleBikeProviderCounts[provider, default: 0] > 0 {
+                listed.insert(provider)
+            }
+        case .bike:
+            listed = Set(ScooterProviderCoverage.providers(in: viewport, bikes: true)).subtracting(scooterProviders)
+            for (provider, count) in visibleBikeProviderCounts where count > 0 {
+                listed.insert(provider)
+            }
+        }
+        return ScooterProvider.allCases.filter { listed.contains($0) }
+    }
+
+    /// A provider's vehicles of a kind in view that pass the range filter, ticked or not.
+    func count(for provider: ScooterProvider, kind: ScooterFilterKind) -> Int {
+        let bikes = visibleBikeProviderCounts[provider, default: 0]
+        return kind == .bike ? bikes : max(0, visibleProviderCounts[provider, default: 0] - bikes)
     }
 
     var hasActiveFilters: Bool {
@@ -1011,15 +1123,17 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
 
     var allProviderCount: Int { visibleProviderCounts.values.reduce(0, +) }
 
-    /// The providers in the filter sheet, in catalogue order.
+    /// The providers of the dock's chips and the panel's list, in catalogue order: each counts its vehicles of the kinds
+    /// chosen and shows as on where its set, or with Both either set, has it on.
     var filterProviders: [ScooterProviderEntry] {
         let down = Set(providerHealth.downProviders)
         let isFilteringProviders = !allProvidersSelected
         let statuses = lastSeenStatuses
+        let shown = providersShown
         return availableProviders.map { provider in
             let count = count(for: provider)
             let isDown = down.contains(provider)
-            let isEnabled = enabledProviders.contains(provider)
+            let isEnabled = shown.contains(provider)
             let fadedCount = visibleLastSeenProviderCounts[provider, default: 0]
             return ScooterProviderEntry(
                 provider: provider,
@@ -1036,14 +1150,46 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         }
     }
 
+    /// The providers in the Filters sheet (Desk [552]): with Both chosen a group for scooters and one for bikes, each
+    /// left out without a provider; otherwise the one of the vehicles chosen, without a heading, empty where no
+    /// provider operates. Each row counts its kind in view and is ticked by its kind's set.
+    var filterProviderGroups: [ScooterProviderGroup] {
+        let down = Set(providerHealth.downProviders)
+        func group(_ kind: ScooterFilterKind, showsHeading: Bool) -> ScooterProviderGroup {
+            let enabled = enabledProviders(of: kind)
+            return ScooterProviderGroup(
+                kind: kind,
+                entries: listedProviders(of: kind).map { provider in
+                    let isDown = down.contains(provider)
+                    let isEnabled = enabled.contains(provider)
+                    return ScooterProviderEntry(
+                        provider: provider,
+                        count: count(for: provider, kind: kind),
+                        isEnabled: isEnabled,
+                        isSelected: false,
+                        isDown: isDown
+                    )
+                },
+                showsHeading: showsHeading
+            )
+        }
+        switch vehicleChoice {
+        case .scooters: return [group(.scooter, showsHeading: false)]
+        case .bikes: return [group(.bike, showsHeading: false)]
+        case .both:
+            return [group(.scooter, showsHeading: true), group(.bike, showsHeading: true)].filter { !$0.entries.isEmpty }
+        }
+    }
+
     /// The apps whose scooters are drawn faded in view now, in catalogue order: those shown by the
     /// provider filter, with what is known of theirs.
     var fadedApps: [ScooterFadedApp] {
         guard visibleLastSeenCount > 0 else { return [] }
         let statuses = lastSeenStatuses
+        let shown = providersShown
         return ScooterProvider.allCases.compactMap { provider in
             guard let status = statuses[provider], visibleLastSeenProviderCounts[provider, default: 0] > 0,
-                  enabledProviders.contains(provider) else { return nil }
+                  shown.contains(provider) else { return nil }
             return ScooterFadedApp(provider: provider, status: status)
         }
     }
@@ -1333,9 +1479,10 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
 
         var providers: [ScooterProvider] = []
         if !allProvidersSelected {
-            providers = availableProviders.filter(enabledProviders.contains)
+            let shown = providersShown
+            providers = availableProviders.filter(shown.contains)
             if providers.isEmpty {
-                providers = ScooterProvider.allCases.filter(enabledProviders.contains)
+                providers = ScooterProvider.allCases.filter(shown.contains)
             }
         }
         return ScooterFilterSummary(
@@ -1484,6 +1631,8 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     func start() {
         guard !hasStarted else { return }
         hasStarted = true
+        // What the map opened with, saved or a link's, once each start, as the website's on each page load (Desk [552]).
+        ScooterAnalytics.shared.track("vehicles_start", result: vehicleChoice.analyticsResult)
 
         switch locationManager.authorizationStatus {
         case .authorizedAlways, .authorizedWhenInUse:
@@ -1739,32 +1888,57 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         chooseShowsParking(shows)
     }
 
+    /// The dock's All chip and the panel's All providers row: both sets, whatever the vehicles chosen.
     func showAllProviders() {
         ScooterAnalytics.shared.track("providers_all")
-        enabledProviders = Set(ScooterProvider.allCases)
+        let all = Set(ScooterProvider.allCases)
+        setProviderSets(scooters: all, bikes: all)
     }
 
+    /// Those providers alone, in the set, or with Both the sets, of the vehicles chosen.
     func showProviders(_ providers: Set<ScooterProvider>) {
         ScooterAnalytics.shared.track("provider_filter", provider: providers.count == 1 ? providers.first?.rawValue : nil, value: providers.count)
-        enabledProviders = providers
+        setProviderSets(
+            scooters: vehicleChoice.includesScooters ? providers : nil,
+            bikes: vehicleChoice.includesBikes ? providers : nil
+        )
     }
 
+    /// A chip of the dock or a row of the panel, on the set, or with Both the sets, of the vehicles chosen: from all
+    /// providers, that one alone; that one alone, all again; otherwise it turns the provider off where it shows as on,
+    /// in either set with Both, and on in both where it is off in both.
     func toggleQuickProvider(_ provider: ScooterProvider) {
+        let shown = providersShown
         if allProvidersSelected {
             showProviders([provider])
-        } else if enabledProviders == [provider] {
+        } else if shown == [provider] {
             showAllProviders()
         } else {
-            toggle(provider: provider)
+            let turnsOn = !shown.contains(provider)
+            ScooterAnalytics.shared.track("provider_filter", provider: provider.rawValue, result: turnsOn ? "enabled" : "disabled")
+            func toggled(_ set: Set<ScooterProvider>) -> Set<ScooterProvider> {
+                turnsOn ? set.union([provider]) : set.subtracting([provider])
+            }
+            setProviderSets(
+                scooters: vehicleChoice.includesScooters ? toggled(enabledProviders) : nil,
+                bikes: vehicleChoice.includesBikes ? toggled(enabledBikeProviders) : nil
+            )
         }
     }
 
-    func toggle(provider: ScooterProvider) {
-        ScooterAnalytics.shared.track("provider_filter", provider: provider.rawValue, result: enabledProviders.contains(provider) ? "disabled" : "enabled")
-        if enabledProviders.contains(provider) {
-            enabledProviders.remove(provider)
-        } else {
-            enabledProviders.insert(provider)
+    /// A provider's tick in the Filters sheet, in a kind's set: by default the set of the vehicles chosen, the scooters'
+    /// with Both. Counted as `provider_filter` with the kind ticked (docs/analytics.md).
+    func toggle(provider: ScooterProvider, kind: ScooterFilterKind? = nil) {
+        let kind = kind ?? (vehicleChoice == .bikes ? .bike : .scooter)
+        let isOn = enabledProviders(of: kind).contains(provider)
+        ScooterAnalytics.shared.track(
+            "provider_filter", provider: provider.rawValue, result: isOn ? "disabled" : "enabled", kind: kind.analyticsKind
+        )
+        switch kind {
+        case .scooter:
+            if isOn { enabledProviders.remove(provider) } else { enabledProviders.insert(provider) }
+        case .bike:
+            if isOn { enabledBikeProviders.remove(provider) } else { enabledBikeProviders.insert(provider) }
         }
     }
 
@@ -1779,7 +1953,8 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         let minimumChanged = minimumRange != 0
         linkMinimumRange = nil
         chosenMinimumRange = 0
-        enabledProviders = Set(ScooterProvider.allCases)
+        let all = Set(ScooterProvider.allCases)
+        setProviderSets(scooters: all, bikes: all)
         let vehiclesBefore = vehicleChoice
         if !keepsVehicles {
             // Kept as the rider's, also where a link had set them, as the website's Reset does.
@@ -2061,6 +2236,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
             minimumRange: minimumRange,
             batteryRanges: batteryRanges,
             enabledProviders: enabledProviders,
+            enabledBikeProviders: enabledBikeProviders,
             kinds: vehicleChoice
         )
         var lead = next
@@ -2090,12 +2266,13 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     private func rebuildMapStations() {
         var next: [ScooterBikeStation] = []
         if vehicleChoice.includesBikes {
-            let allProvidersEnabled = enabledProviders == Set(ScooterProvider.allCases)
+            // The bike set's.
+            let allProvidersEnabled = enabledBikeProviders == Set(ScooterProvider.allCases)
             let latitude = (viewport.south + viewport.north) / 2
             next = stations.filter { station in
                 ScooterMapLook.drawsSign(of: station, zoomLevel: viewportZoomLevel, latitude: latitude)
                     && (showsParking || !station.isVirtual)
-                    && (allProvidersEnabled || station.providerInfo.map(enabledProviders.contains) == true)
+                    && (allProvidersEnabled || station.providerInfo.map(enabledBikeProviders.contains) == true)
                     && viewport.contains(latitude: station.latitude, longitude: station.longitude)
             }
         }
@@ -2111,7 +2288,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     }
 
     private func rebuildMapClusters() {
-        var next = shownClusters.compactMap { $0.filtered(to: enabledProviders) }
+        var next = shownClusters.compactMap(filteredByProviders)
         if responseMetadata?.overview == true {
             let locale = language.locale
             next = ScooterCityGrouping.group(next, zoomLevel: viewportZoomLevel, language: language) { code in
@@ -2131,10 +2308,11 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
             minimumRange: minimumRange,
             batteryRanges: batteryRanges,
             enabledProviders: enabledProviders,
+            enabledBikeProviders: enabledBikeProviders,
             kinds: vehicleChoice
         )
         let groups = responseMetadata?.mode == "clusters"
-            ? shownLastSeenClusters.compactMap { $0.filtered(to: enabledProviders) }
+            ? shownLastSeenClusters.compactMap(filteredByProviders)
             : []
         guard scooters != mapLastSeenScooters || groups != mapLastSeenClusters else { return }
         mapLastSeenScooters = scooters
@@ -2149,13 +2327,19 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         )
     }
 
+    /// A group as the provider sets leave it: each app's scooters by the scooter set and its bikes by the bike set.
+    private func filteredByProviders(_ cluster: ScooterCluster) -> ScooterCluster? {
+        cluster.filtered(scooters: enabledProviders, bikes: enabledBikeProviders, kinds: vehicleChoice)
+    }
+
     private func rebuildVisibleCounts() {
         let summary = ScooterFiltering.visibleSummary(
             for: vehicles, viewport: viewport, minimumRange: minimumRange, batteryRanges: batteryRanges,
-            enabledProviders: enabledProviders, kinds: vehicleChoice
+            enabledProviders: enabledProviders, enabledBikeProviders: enabledBikeProviders, kinds: vehicleChoice
         )
         var count = summary.count
         var providers = summary.providerCounts
+        var bikeProviders = summary.bikeProviderCounts
         var unfilteredCount = summary.unfilteredCount
         var unfilteredProviders = summary.unfilteredProviders
         if responseMetadata?.mode == "clusters" {
@@ -2165,24 +2349,29 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
                     guard let provider = ScooterProvider(rawValue: providerID) else { continue }
                     if providerCount > 0 { unfilteredProviders.insert(provider) }
                     providers[provider, default: 0] += providerCount
-                    if enabledProviders.contains(provider) { count += providerCount }
+                    // Its scooters by the scooter set, its bikes by the bike set.
+                    let bikes = cluster.bikes(of: providerID, kinds: vehicleChoice)
+                    if bikes > 0 { bikeProviders[provider, default: 0] += bikes }
+                    if enabledProviders.contains(provider) { count += providerCount - bikes }
+                    if enabledBikeProviders.contains(provider) { count += bikes }
                 }
             }
         }
         visibleScooterCount = count
         visibleProviderCounts = providers
+        visibleBikeProviderCounts = bikeProviders
         unfilteredVisibleCount = unfilteredCount
         unfilteredVisibleProviders = unfilteredProviders
 
         let lastSeen = ScooterFiltering.visibleSummary(
             for: lastSeenVehicles, viewport: viewport, minimumRange: minimumRange, batteryRanges: batteryRanges,
-            enabledProviders: enabledProviders, kinds: vehicleChoice
+            enabledProviders: enabledProviders, enabledBikeProviders: enabledBikeProviders, kinds: vehicleChoice
         )
         var lastSeenCount = lastSeen.count
         var lastSeenProviders = lastSeen.providerCounts
         if responseMetadata?.mode == "clusters" {
             for cluster in shownLastSeenClusters where viewport.contains(latitude: cluster.latitude, longitude: cluster.longitude) {
-                lastSeenCount += cluster.filtered(to: enabledProviders)?.count ?? 0
+                lastSeenCount += filteredByProviders(cluster)?.count ?? 0
                 for (providerID, providerCount) in cluster.providers where providerCount > 0 {
                     guard let provider = ScooterProvider(rawValue: providerID) else { continue }
                     lastSeenProviders[provider, default: 0] += providerCount
@@ -2213,7 +2402,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
             latitude: selectedScooter.latitude,
             longitude: selectedScooter.longitude
         ) && passesMinimums(selectedScooter) && (
-            allProvidersSelected || selectedScooter.providerInfo.map(enabledProviders.contains) == true
+            allProvidersSelected || selectedScooter.providerInfo.map(enabledProviders(of: ScooterFilterKind(of: selectedScooter)).contains) == true
         )
 
         if !remainsVisible {
@@ -3325,8 +3514,10 @@ extension ScooterMapModel {
     /// Like the scooters: only the zones of the providers switched on, and
     /// none further out than zoom 14; and the cities' rules and zones over the map.
     fileprivate func rebuildMapZones() {
+        // The set of the vehicles chosen, and with Both either set (providersShown).
+        let providers = providersShown
         let shown = zoneState == .off || zoneState == .zoomIn ? [] : (zoneAnswer?.zones ?? []).filter { zone in
-            ScooterProvider(rawValue: zone.provider).map { enabledProviders.contains($0) } ?? false
+            ScooterProvider(rawValue: zone.provider).map { providers.contains($0) } ?? false
         }
         if viewportZoom < ScooterZoneArea.minimumZoom {
             ruleZoneArea = nil

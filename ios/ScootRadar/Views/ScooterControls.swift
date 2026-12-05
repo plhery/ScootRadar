@@ -227,7 +227,7 @@ struct ScooterControlDock: View {
             guard UIAccessibility.isVoiceOverRunning, let announcement else { return }
             UIAccessibility.post(notification: .announcement, argument: announcement.text)
         }
-        .sensoryFeedback(.selection, trigger: model.enabledProviders)
+        .sensoryFeedback(.selection, trigger: model.providerSelection)
     }
 
     private static let shape = RoundedRectangle(cornerRadius: 28, style: .continuous)
@@ -579,10 +579,12 @@ struct ScooterControlDock: View {
         if model.allProvidersSelected {
             return String(localized: "Shows only this provider")
         }
-        if model.enabledProviders == [provider] {
+        // The set, or with Both the sets, of the vehicles chosen, as the chip acts on them.
+        let shown = model.providersShown
+        if shown == [provider] {
             return String(localized: "Shows all providers")
         }
-        if model.enabledProviders.contains(provider) {
+        if shown.contains(provider) {
             return String(localized: "Hides this provider")
         }
         return String(localized: "Adds this provider")
@@ -2382,7 +2384,7 @@ struct ScooterFilterSheet: View {
             } action: { _, height in
                 wholeHeight = height
             }
-            .sensoryFeedback(.selection, trigger: model.enabledProviders)
+            .sensoryFeedback(.selection, trigger: model.providerSelection)
             .sensoryFeedback(.selection, trigger: model.minimumRange)
         }
         // No least height: in a short window the popover gets less, and the list scrolls.
@@ -2502,23 +2504,55 @@ struct ScooterFilterSheet: View {
         )
     }
 
+    /// "Providers" over one list, the scooters' with Scooters chosen and the bikes' with Bikes, or with Both a group of
+    /// each under its own heading, "SCOOTERS" and "BIKES" with the markers' symbols, each with its own ticks and counts,
+    /// so that PubliBike's bikes can be hidden and its scooters kept (Desk [552]).
     private var providerFilters: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        let groups = model.filterProviderGroups
+        return VStack(alignment: .leading, spacing: 10) {
             sectionHeader("Providers")
 
-            VStack(alignment: .leading, spacing: 0) {
-                let entries = model.filterProviders
-                if entries.isEmpty {
-                    // No provider operates in this part of the map.
-                    Text(model.vehicleChoice.noDataText)
-                        .font(.subheadline)
-                        .foregroundStyle(ScooterPalette.secondaryText)
-                        .padding(.horizontal, 14)
-                        .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
+            if groups.allSatisfy(\.entries.isEmpty) {
+                // No provider operates in this part of the map.
+                Text(model.vehicleChoice.noDataText)
+                    .font(.subheadline)
+                    .foregroundStyle(ScooterPalette.secondaryText)
+                    .padding(.horizontal, 14)
+                    .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
+                    .background(
+                        Color(uiColor: .secondarySystemGroupedBackground),
+                        in: RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    )
+            } else {
+                VStack(alignment: .leading, spacing: 16) {
+                    ForEach(groups) { group in
+                        providerGroup(group)
+                    }
                 }
-                ForEach(entries) { entry in
-                    providerRow(entry)
-                    if entry.id != entries.last?.id {
+            }
+        }
+    }
+
+    private func providerGroup(_ group: ScooterProviderGroup) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if group.showsHeading {
+                Label {
+                    Text(verbatim: group.kind.title)
+                        .textCase(.uppercase)
+                } icon: {
+                    Image(systemName: group.kind.symbol)
+                }
+                .labelStyle(GroupHeadingLabelStyle())
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(ScooterPalette.secondaryText)
+                .padding(.horizontal, 4)
+                .accessibilityAddTraits(.isHeader)
+            }
+
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(group.entries) { entry in
+                    providerRow(entry, kind: group.kind)
+                    if entry.id != group.entries.last?.id {
                         Divider()
                             .padding(.leading, 62)
                     }
@@ -2531,9 +2565,19 @@ struct ScooterFilterSheet: View {
         }
     }
 
-    private func providerRow(_ entry: ScooterProviderEntry) -> some View {
+    /// The symbol close beside the heading's words, as a list's section header has them.
+    private struct GroupHeadingLabelStyle: LabelStyle {
+        func makeBody(configuration: Configuration) -> some View {
+            HStack(alignment: .firstTextBaseline, spacing: 5) {
+                configuration.icon
+                configuration.title
+            }
+        }
+    }
+
+    private func providerRow(_ entry: ScooterProviderEntry, kind: ScooterFilterKind) -> some View {
         Button {
-            model.toggle(provider: entry.provider)
+            model.toggle(provider: entry.provider, kind: kind)
         } label: {
             HStack(spacing: 12) {
                 // Dark initials on a tint of the provider's colour, never white on the colour itself.
@@ -2581,7 +2625,7 @@ struct ScooterFilterSheet: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(providerAccessibilityLabel(entry))
+        .accessibilityLabel(providerAccessibilityLabel(entry, kind: kind))
         .accessibilityValue(entry.isEnabled ? String(localized: "Shown") : String(localized: "Hidden"))
     }
 
@@ -2676,9 +2720,10 @@ struct ScooterFilterSheet: View {
             .accessibilityAddTraits(.isHeader)
     }
 
-    private func providerAccessibilityLabel(_ entry: ScooterProviderEntry) -> String {
+    /// "Lime, 12 scooters" or "Lime, 3 bikes": the row's kind, which VoiceOver hears after the group's heading.
+    private func providerAccessibilityLabel(_ entry: ScooterProviderEntry, kind: ScooterFilterKind) -> String {
         if entry.isDown { return entry.downLabel }
-        return model.vehicleChoice.providerCount(entry.provider.name, count: entry.count)
+        return kind.vehicles.providerCount(entry.provider.name, count: entry.count)
     }
 }
 

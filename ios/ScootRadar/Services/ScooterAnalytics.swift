@@ -16,6 +16,8 @@ final class ScooterAnalytics {
     /// Each event with its value as it is asked for, before the checks that keep tests, previews and the Simulator
     /// from sending it: the tests watch the events with it.
     var observer: ((_ name: String?, _ value: Int?) -> Void)?
+    /// The same with the event's text data as it is sent (provider, result, target, kind), for the tests that check it.
+    var dataObserver: ((_ name: String?, _ data: [String: String]) -> Void)?
     private let session: URLSession = {
         let configuration = URLSessionConfiguration.ephemeral
         configuration.httpShouldSetCookies = false
@@ -37,7 +39,8 @@ final class ScooterAnalytics {
     }
 
     static func payload(_ name: String?, provider: String? = nil, value: Int? = nil,
-                        result: String? = nil, target: String? = nil, screen: String = "/") -> [String: Any] {
+                        result: String? = nil, target: String? = nil, kind: String? = nil,
+                        screen: String = "/") -> [String: Any] {
         var payload: [String: Any] = [
             "website": website, "hostname": "scootradar.com",
             "url": ["/", "/filters", "/settings"].contains(screen) ? screen : "/",
@@ -49,7 +52,7 @@ final class ScooterAnalytics {
         ]
         if let name {
             var data: [String: Any] = ["platform": "ios"]
-            for (key, entry) in [("provider", provider), ("result", result), ("target", target)] {
+            for (key, entry) in [("provider", provider), ("result", result), ("target", target), ("kind", kind)] {
                 if let entry, entry.range(of: "^[a-zA-Z0-9_-]{1,40}$", options: .regularExpression) != nil {
                     data[key] = entry
                 }
@@ -68,11 +71,18 @@ final class ScooterAnalytics {
         return "Mozilla/5.0 (iPhone; CPU iPhone OS \(os) like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148"
     }
 
+    /// `kind`, scooter or bike, is the set a tick in the Filters changed (`provider_filter`, Desk [552]).
     func track(_ name: String? = nil, provider: String? = nil, value: Int? = nil,
-               result: String? = nil, target: String? = nil, screen: String = "/") {
+               result: String? = nil, target: String? = nil, kind: String? = nil, screen: String = "/") {
         observer?(name, value)
+        if let dataObserver {
+            let data = Self.payload(name, provider: provider, result: result, target: target, kind: kind)["data"]
+            dataObserver(name, (data as? [String: Any] ?? [:]).compactMapValues { $0 as? String })
+        }
         guard enabled, pending < 30 else { return }
-        let payload = Self.payload(name, provider: provider, value: value, result: result, target: target, screen: screen)
+        let payload = Self.payload(
+            name, provider: provider, value: value, result: result, target: target, kind: kind, screen: screen
+        )
         guard let body = try? JSONSerialization.data(withJSONObject: ["type": "event", "payload": payload]) else { return }
         pending += 1
         let predecessor = previous

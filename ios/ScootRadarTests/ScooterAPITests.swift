@@ -155,6 +155,16 @@ final class ScooterAPITests: XCTestCase {
         XCTAssertEqual(response.clusters.first?.count, 5)
     }
 
+    /// A group's bikes by app (Desk [552]) are kept beside its providers; a group without them, of scooters alone or
+    /// from an answer before the field, has none.
+    func testAGroupsBikesByAppAreDecoded() async throws {
+        let data = Data(#"{"vehicles":[],"clusters":[{"id":"13:1:1","lat":47.37,"lng":8.54,"count":9,"providers":{"publibike":7,"bolt":2},"bikes":5,"bikeProviders":{"publibike":5}},{"id":"13:1:2","lat":47.38,"lng":8.55,"count":3,"providers":{"bolt":3}}],"providers":{"publibike":7,"bolt":5},"bikeProviders":{"publibike":5},"meta":{"partial":false,"stale":false,"failedSources":[],"sources":{},"generatedAt":"2026-12-05T12:00:00Z","truncated":false,"totalVehicles":12,"mode":"clusters","zoom":13}}"#.utf8)
+        let response = try await makeAPI(responseStatus: 200, data: data).scooters(bounds: bounds, zoom: 13)
+        XCTAssertEqual(response.clusters.map(\.bikeProviders), [["publibike": 5], nil])
+        XCTAssertEqual(response.clusters.first?.bikes(of: "publibike", kinds: .both), 5)
+        XCTAssertEqual(response.clusters.first?.bikes(of: "bolt", kinds: .both), 0)
+    }
+
     /// How far a full battery takes each app's scooters at the least, for those that report only a battery
     /// (issue #12), is kept as the server names the apps, one this build does not know too; a figure that is
     /// not a length is left out, and an answer from before it has none.

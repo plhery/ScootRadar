@@ -445,26 +445,60 @@ struct ScooterCluster: Identifiable, Hashable, Sendable {
     var city: String? = nil
     /// Where the cities of a group lie, for a total that stands for several.
     var bounds: GeoBounds? = nil
+    /// Of `providers`, each app's bikes (docs/bikes-beta.md, "The API"; Desk [552]); nil where the group holds none,
+    /// and in an answer from before the field.
+    var bikeProviders: [String: Int]? = nil
 
     var coordinate: CLLocationCoordinate2D {
         CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
     }
 
-    func filtered(to enabledProviders: Set<ScooterProvider>) -> ScooterCluster? {
-        let filteredProviders = providers.filter { providerID, _ in
-            ScooterProvider(rawValue: providerID).map(enabledProviders.contains) == true
+    /// Of an app's vehicles in the group, its bikes, no more than its count; the rest are its scooters. A group without
+    /// `bikeProviders`, which an answer from before the field gives too, is read as scooters alone, but with Bikes chosen
+    /// as bikes alone, which is all such an answer holds.
+    func bikes(of providerID: String, kinds: ScooterVehicleChoice) -> Int {
+        let count = max(0, providers[providerID] ?? 0)
+        guard let bikeProviders else { return kinds == .bikes ? count : 0 }
+        return min(count, max(0, bikeProviders[providerID] ?? 0))
+    }
+
+    /// The group as the filters leave it: of each app, its scooters where the scooter set has it on and its bikes where
+    /// the bike set does (Desk [552]); nil when that leaves none.
+    func filtered(
+        scooters: Set<ScooterProvider>,
+        bikes: Set<ScooterProvider>,
+        kinds: ScooterVehicleChoice
+    ) -> ScooterCluster? {
+        var shown: [String: Int] = [:]
+        var shownBikes: [String: Int] = [:]
+        for (providerID, count) in providers {
+            guard let provider = ScooterProvider(rawValue: providerID) else { continue }
+            let bikeCount = self.bikes(of: providerID, kinds: kinds)
+            var kept = 0
+            if scooters.contains(provider) { kept += max(0, count) - bikeCount }
+            if bikes.contains(provider), bikeCount > 0 {
+                kept += bikeCount
+                shownBikes[providerID] = bikeCount
+            }
+            if kept > 0 { shown[providerID] = kept }
         }
-        let filteredCount = filteredProviders.values.reduce(0, +)
-        guard filteredCount > 0 else { return nil }
+        let shownCount = shown.values.reduce(0, +)
+        guard shownCount > 0 else { return nil }
         return ScooterCluster(
             id: id,
             latitude: latitude,
             longitude: longitude,
-            count: filteredCount,
-            providers: filteredProviders,
+            count: shownCount,
+            providers: shown,
             city: city,
-            bounds: bounds
+            bounds: bounds,
+            bikeProviders: shownBikes.isEmpty ? nil : shownBikes
         )
+    }
+
+    /// With one set for both kinds, as before Desk [552].
+    func filtered(to enabledProviders: Set<ScooterProvider>) -> ScooterCluster? {
+        filtered(scooters: enabledProviders, bikes: enabledProviders, kinds: .both)
     }
 }
 
@@ -584,8 +618,12 @@ enum ScooterCityGrouping {
         _ members: [ScooterCluster], id: String, latitude: Double, longitude: Double, name: String
     ) -> ScooterCluster {
         var providers: [String: Int] = [:]
+        var bikeProviders: [String: Int]?
         for member in members {
             providers.merge(member.providers, uniquingKeysWith: +)
+            if let bikes = member.bikeProviders {
+                bikeProviders = (bikeProviders ?? [:]).merging(bikes, uniquingKeysWith: +)
+            }
         }
         return ScooterCluster(
             id: id,
@@ -599,7 +637,8 @@ enum ScooterCityGrouping {
                 west: members.map { $0.bounds?.west ?? $0.longitude }.min()!,
                 north: members.map { $0.bounds?.north ?? $0.latitude }.max()!,
                 east: members.map { $0.bounds?.east ?? $0.longitude }.max()!
-            )
+            ),
+            bikeProviders: bikeProviders
         )
     }
 
@@ -1359,7 +1398,8 @@ extension ScooterClusterPayload {
             longitude: longitude,
             count: count,
             providers: providers,
-            city: city
+            city: city,
+            bikeProviders: bikeProviders
         )
     }
 }

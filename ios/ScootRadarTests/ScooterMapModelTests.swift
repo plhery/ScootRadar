@@ -2778,15 +2778,18 @@ extension ScooterMapModelTests {
         model.updateViewport(zurichRegion, zoom: 17, zoomLevel: 17)
         XCTAssertNil(model.selectedStationID)
 
-        // So it does when its app is switched off.
+        // So it does when its app's bikes are switched off (Desk [552]); its scooters' tick leaves it.
         model.updateViewport(zurichRegion, zoom: 18, zoomLevel: 18)
         model.selectStation(station.id)
-        model.toggle(provider: .lime)
+        model.toggle(provider: .lime, kind: .scooter)
+        XCTAssertEqual(model.selectedStationID, station.id)
+        model.toggle(provider: .lime, kind: .scooter)
+        model.toggle(provider: .lime, kind: .bike)
         XCTAssertNil(model.selectedStationID)
         XCTAssertNil(model.selectedStation)
 
         // And when Scooters are chosen.
-        model.toggle(provider: .lime)
+        model.toggle(provider: .lime, kind: .bike)
         model.selectStation(station.id)
         XCTAssertEqual(model.selectedStation, station)
         model.vehicleChoice = .scooters
@@ -7482,5 +7485,304 @@ extension ScooterMapModelTests {
         XCTAssertEqual(model.dockNotices.first, .curfew(curfew))
         XCTAssertEqual(model.dockLine(at: clock.now).title, "2 vehicles")
         XCTAssertEqual(model.showResultsTitle, "Show 2 vehicles")
+    }
+}
+
+// MARK: Providers by kind (Desk [552])
+
+extension ScooterMapModelTests {
+    /// In Zürich: PubliBike's scooters and bikes, Lime's, and Bolt's scooters.
+    private func zurichVehicles() -> [Scooter] {
+        [
+            scooter(id: "pb-s1", provider: "publibike"),
+            scooter(id: "pb-s2", provider: "publibike", latitude: 47.3771),
+            scooter(id: "pb-b1", provider: "publibike", latitude: 47.3767, kind: .bike),
+            scooter(id: "pb-b2", provider: "publibike", latitude: 47.3765, kind: .ebike),
+            scooter(id: "pb-b3", provider: "publibike", latitude: 47.3773, kind: .ebike),
+            scooter(id: "lime-s", provider: "lime", latitude: 47.3770),
+            scooter(id: "lime-b", provider: "lime", latitude: 47.3768, kind: .ebike),
+            scooter(id: "bolt-s", provider: "bolt", latitude: 47.3772),
+        ]
+    }
+
+    private func entry(_ group: ScooterProviderGroup, _ provider: ScooterProvider) -> ScooterProviderEntry? {
+        group.entries.first { $0.provider == provider }
+    }
+
+    /// With Both, the Filters list the scooters' providers and the bikes' apart, each with its count and its ticks; the
+    /// bikes' only those with bikes in view, so not Bolt. PubliBike's bikes ticked off go and its scooters stay, and it
+    /// stays listed under Bikes. Scooters lists the scooter set alone, Bikes the bike set, as before.
+    func testWithBothTheFiltersListScootersAndBikesApartSoPubliBikesBikesCanBeHidden() async {
+        var filterEvents: [[String: String]] = []
+        ScooterAnalytics.shared.dataObserver = { name, data in
+            if name == "provider_filter" { filterEvents.append(data) }
+        }
+        defer { ScooterAnalytics.shared.dataObserver = nil }
+        let api = StubScooterAPI(response: ScooterResponse(vehicles: zurichVehicles()))
+        let model = makeModel(api: api)
+        model.chooseVehicles(.both)
+        model.updateViewport(zurichRegion, zoom: 18, zoomLevel: 18)
+        let loaded = await waitUntil { await api.snapshot().calls >= 1 && model.lastUpdated != nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+
+        let groups = model.filterProviderGroups
+        XCTAssertEqual(groups.map(\.kind), [.scooter, .bike])
+        XCTAssertTrue(groups.allSatisfy(\.showsHeading))
+        XCTAssertEqual(entry(groups[0], .publibike)?.count, 2)
+        XCTAssertEqual(entry(groups[0], .lime)?.count, 1)
+        XCTAssertEqual(entry(groups[0], .bolt)?.count, 1)
+        XCTAssertEqual(entry(groups[1], .publibike)?.count, 3)
+        XCTAssertEqual(entry(groups[1], .lime)?.count, 1)
+        XCTAssertNil(entry(groups[1], .bolt))
+        XCTAssertEqual(model.visibleCount, 8)
+        XCTAssertTrue(model.allProvidersSelected)
+
+        model.toggle(provider: .publibike, kind: .bike)
+        XCTAssertEqual(
+            Set(model.mapScooters.filter { $0.provider == "publibike" }.map(\.id)),
+            ["publibike:pb-s1", "publibike:pb-s2"]
+        )
+        XCTAssertEqual(model.visibleCount, 5)
+        XCTAssertEqual(model.showResultsTitle, ScooterFiltering.showResultsTitle(count: 5, kinds: .both))
+        XCTAssertFalse(model.allProvidersSelected)
+        let after = model.filterProviderGroups
+        XCTAssertEqual(entry(after[1], .publibike)?.isEnabled, false)
+        XCTAssertEqual(entry(after[1], .publibike)?.count, 3)
+        XCTAssertEqual(entry(after[0], .publibike)?.isEnabled, true)
+        // Its chip shows as on: its scooters are shown.
+        XCTAssertEqual(model.filterProviders.first { $0.provider == .publibike }?.isEnabled, true)
+        XCTAssertEqual(filterEvents, [["platform": "ios", "provider": "publibike", "result": "disabled", "kind": "bike"]])
+
+        // Scooters: one list, of the scooter set, which hides nothing.
+        model.chooseVehicles(.scooters)
+        let scooterList = model.filterProviderGroups
+        XCTAssertEqual(scooterList.map(\.kind), [.scooter])
+        XCTAssertFalse(scooterList[0].showsHeading)
+        XCTAssertEqual(entry(scooterList[0], .publibike)?.isEnabled, true)
+        XCTAssertEqual(entry(scooterList[0], .publibike)?.count, 2)
+        XCTAssertTrue(model.allProvidersSelected)
+        XCTAssertFalse(model.hasActiveFilters)
+
+        // Bikes: one list, of the bike set, the providers it listed before, Bolt too.
+        model.chooseVehicles(.bikes)
+        let bikeList = model.filterProviderGroups
+        XCTAssertEqual(bikeList.map(\.kind), [.bike])
+        XCTAssertEqual(entry(bikeList[0], .publibike)?.isEnabled, false)
+        XCTAssertNotNil(entry(bikeList[0], .bolt))
+        XCTAssertFalse(model.allProvidersSelected)
+        XCTAssertEqual(model.mapScooters.map(\.id), ["lime:lime-b"])
+        // A tick there is the bike set's.
+        model.toggle(provider: .lime)
+        XCTAssertEqual(filterEvents.last?["kind"], "bike")
+        XCTAssertFalse(model.enabledBikeProviders.contains(.lime))
+        XCTAssertTrue(model.enabledProviders.contains(.lime))
+        // A scooter's tick in Both.
+        model.chooseVehicles(.both)
+        model.toggle(provider: .bolt, kind: .scooter)
+        XCTAssertEqual(filterEvents.last, ["platform": "ios", "provider": "bolt", "result": "disabled", "kind": "scooter"])
+    }
+
+    /// A group counts each app's scooters by the scooter set and its bikes by the bike set: one that holds only
+    /// PubliBike's bikes goes with them, and the Filters still count them.
+    func testWithBothAGroupCountsEachAppsScootersAndBikesByTheirOwnSet() async {
+        let api = StubScooterAPI(response: ScooterResponse(
+            vehicles: [],
+            clusters: [
+                ScooterCluster(id: "13:1:1", latitude: 47.377, longitude: 8.541, count: 14,
+                               providers: ["publibike": 12, "bolt": 2], bikeProviders: ["publibike": 9]),
+                ScooterCluster(id: "13:1:2", latitude: 47.378, longitude: 8.542, count: 4,
+                               providers: ["publibike": 4], bikeProviders: ["publibike": 4]),
+            ],
+            meta: ScooterResponseMetadata(partial: false, failedSources: [], mode: "clusters", zoom: 13)
+        ))
+        let model = makeModel(api: api)
+        model.chooseVehicles(.both)
+        model.updateViewport(zurichRegion, zoom: 13, zoomLevel: 13)
+        let loaded = await waitUntil { await api.snapshot().calls >= 1 && model.mapClusters.count == 2 && !model.isLoading }
+        XCTAssertTrue(loaded)
+        XCTAssertEqual(model.visibleCount, 18)
+        XCTAssertEqual(model.count(for: .publibike, kind: .scooter), 3)
+        XCTAssertEqual(model.count(for: .publibike, kind: .bike), 13)
+
+        model.toggle(provider: .publibike, kind: .bike)
+        XCTAssertEqual(model.visibleCount, 5)
+        XCTAssertEqual(model.mapClusters.map(\.id), ["13:1:1"])
+        XCTAssertEqual(model.mapClusters.first?.count, 5)
+        let bikes = model.filterProviderGroups.first { $0.kind == .bike }
+        XCTAssertEqual(bikes.flatMap { entry($0, .publibike) }?.count, 13)
+        XCTAssertEqual(bikes.flatMap { entry($0, .publibike) }?.isEnabled, false)
+
+        model.toggle(provider: .publibike, kind: .scooter)
+        XCTAssertEqual(model.visibleCount, 2)
+        XCTAssertEqual(model.mapClusters.first?.providers, ["bolt": 2])
+    }
+
+    /// A chip acts on the set of the vehicles chosen, and with Both on both: on in either, a tap turns it off in both,
+    /// otherwise on in both. All, Show all and Reset clear both sets.
+    func testQuickChipsActOnTheSetsOfTheVehiclesChosenAndShowAllClearsBoth() async {
+        var quickEvents: [[String: String]] = []
+        ScooterAnalytics.shared.dataObserver = { name, data in
+            if name == "provider_filter" { quickEvents.append(data) }
+        }
+        defer { ScooterAnalytics.shared.dataObserver = nil }
+        let all = Set(ScooterProvider.allCases)
+        let api = StubScooterAPI(response: ScooterResponse(vehicles: zurichVehicles()))
+        let model = makeModel(api: api)
+        model.chooseVehicles(.both)
+        model.updateViewport(zurichRegion, zoom: 18, zoomLevel: 18)
+        let loaded = await waitUntil { await api.snapshot().calls >= 1 && model.lastUpdated != nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+
+        model.toggleQuickProvider(.publibike)
+        XCTAssertEqual(model.enabledProviders, [.publibike])
+        XCTAssertEqual(model.enabledBikeProviders, [.publibike])
+        model.toggleQuickProvider(.publibike)
+        XCTAssertEqual(model.enabledProviders, all)
+        XCTAssertEqual(model.enabledBikeProviders, all)
+
+        // PubliBike's bikes off in the Filters: its chip is on, as its scooters show.
+        model.toggle(provider: .publibike, kind: .bike)
+        XCTAssertTrue(model.providersShown.contains(.publibike))
+        quickEvents.removeAll()
+        model.toggleQuickProvider(.publibike)
+        XCTAssertFalse(model.enabledProviders.contains(.publibike))
+        XCTAssertFalse(model.enabledBikeProviders.contains(.publibike))
+        XCTAssertFalse(model.providersShown.contains(.publibike))
+        model.toggleQuickProvider(.publibike)
+        XCTAssertEqual(model.enabledProviders, all)
+        XCTAssertEqual(model.enabledBikeProviders, all)
+        XCTAssertTrue(model.allProvidersSelected)
+        // A chip's carries no kind.
+        XCTAssertEqual(quickEvents.map { $0["kind"] }, [nil, nil])
+
+        // With Scooters, the scooter set alone; with Bikes, the bike set alone.
+        model.chooseVehicles(.scooters)
+        model.toggleQuickProvider(.lime)
+        XCTAssertEqual(model.enabledProviders, [.lime])
+        XCTAssertEqual(model.enabledBikeProviders, all)
+        model.chooseVehicles(.bikes)
+        model.toggleQuickProvider(.voi)
+        XCTAssertEqual(model.enabledBikeProviders, [.voi])
+        XCTAssertEqual(model.enabledProviders, [.lime])
+
+        model.showAllProviders()
+        XCTAssertEqual(model.enabledProviders, all)
+        XCTAssertEqual(model.enabledBikeProviders, all)
+
+        model.toggle(provider: .publibike)
+        model.chooseVehicles(.scooters)
+        model.toggle(provider: .bolt)
+        model.resetFilters(keepsVehicles: true)
+        XCTAssertEqual(model.enabledProviders, all)
+        XCTAssertEqual(model.enabledBikeProviders, all)
+        model.toggle(provider: .bolt, kind: .bike)
+        model.resetFilters()
+        XCTAssertEqual(model.enabledBikeProviders, all)
+    }
+
+    /// The bike set starts as a copy of the scooter set where none is kept, and is kept from the first change of either;
+    /// from then on each is its own. One the catalog adds later has its bikes on.
+    func testTheBikeSetStartsAsACopyOfTheScooterSetAndIsKeptFromTheFirstChange() {
+        let all = Set(ScooterProvider.allCases)
+        let defaults = isolatedDefaults()
+        func makeModel() -> ScooterMapModel {
+            ScooterMapModel(
+                api: StubScooterAPI(response: ScooterResponse(vehicles: [])),
+                locationManager: CLLocationManager(),
+                defaults: defaults,
+                builtInZones: []
+            )
+        }
+        defaults.set(["voi", "bolt"], forKey: "disabled-providers")
+        let first = makeModel()
+        XCTAssertEqual(first.enabledBikeProviders, all.subtracting([.voi, .bolt]))
+        XCTAssertNil(defaults.array(forKey: ScooterMapModel.disabledBikeProvidersKey))
+        XCTAssertEqual(ScooterMapModel.disabledBikeProvidersKey, "disabled-bike-providers")
+
+        // A change of the scooter set keeps the bike set as it was read.
+        first.toggle(provider: .bolt)
+        XCTAssertEqual(defaults.array(forKey: "disabled-bike-providers") as? [String], ["bolt", "voi"])
+        let second = makeModel()
+        XCTAssertEqual(second.enabledProviders, all.subtracting([.voi]))
+        XCTAssertEqual(second.enabledBikeProviders, all.subtracting([.voi, .bolt]))
+
+        second.toggle(provider: .voi, kind: .bike)
+        XCTAssertEqual(makeModel().enabledBikeProviders, all.subtracting([.bolt]))
+        XCTAssertEqual(makeModel().enabledProviders, all.subtracting([.voi]))
+
+        // A list kept before a provider came, or naming one gone.
+        defaults.set(["bolt", "gone"], forKey: "disabled-bike-providers")
+        XCTAssertEqual(makeModel().enabledBikeProviders, all.subtracting([.bolt]))
+
+        // One app alone among the scooters: its bikes alone too, kept as the others off, without the rule for one app.
+        let other = isolatedDefaults()
+        other.set("lime", forKey: "only-provider")
+        let alone = ScooterMapModel(
+            api: StubScooterAPI(response: ScooterResponse(vehicles: [])), locationManager: CLLocationManager(),
+            defaults: other, builtInZones: []
+        )
+        XCTAssertEqual(alone.enabledBikeProviders, [.lime])
+        alone.chooseVehicles(.bikes)
+        alone.toggle(provider: .voi)
+        XCTAssertEqual(alone.enabledBikeProviders, [.lime, .voi])
+        XCTAssertEqual(alone.enabledProviders, [.lime])
+        XCTAssertEqual(other.string(forKey: "only-provider"), "lime")
+        XCTAssertEqual(
+            Set(other.array(forKey: "disabled-bike-providers") as? [String] ?? []),
+            Set(all.subtracting([.lime, .voi]).map(\.rawValue))
+        )
+    }
+
+    /// Bike stations follow the bike set; parking spots the scooter set with Scooters, the bike set with Bikes, and with
+    /// Both either.
+    func testStationsFollowTheBikeSetAndParkingTheSetsOfTheVehiclesChosen() async {
+        let bay = ScooterParking(id: "publibike:bay", provider: "publibike", name: "Bay",
+            latitude: 47.3769, longitude: 8.5417, mandatory: false)
+        let dock = ScooterBikeStation(id: "publibike_ch_bikes:1", provider: "publibike", name: "Dock", latitude: 47.3766,
+            longitude: 8.5414, isVirtual: false, bikes: 1, ebikes: 1, docks: 3)
+        let api = StubScooterAPI(response: ScooterResponse(
+            vehicles: [scooter(id: "pb-s", provider: "publibike", latitude: 47.3772)], parking: [bay], stations: [dock]))
+        let model = makeModel(api: api)
+        model.chooseVehicles(.both)
+        model.updateViewport(zurichRegion, zoom: 18, zoomLevel: 18)
+        let loaded = await waitUntil { await api.snapshot().calls >= 1 && model.lastUpdated != nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+        XCTAssertEqual(model.mapParking, [bay])
+        XCTAssertEqual(model.mapStations, [dock])
+
+        model.toggle(provider: .publibike, kind: .bike)
+        XCTAssertTrue(model.mapStations.isEmpty)
+        XCTAssertEqual(model.mapParking, [bay])
+        model.chooseVehicles(.bikes)
+        XCTAssertTrue(model.mapParking.isEmpty)
+        model.chooseVehicles(.scooters)
+        XCTAssertEqual(model.mapParking, [bay])
+
+        model.chooseVehicles(.both)
+        model.toggle(provider: .publibike, kind: .bike)
+        model.toggle(provider: .publibike, kind: .scooter)
+        XCTAssertEqual(model.mapStations, [dock])
+        XCTAssertEqual(model.mapParking, [bay])
+        XCTAssertTrue(model.mapScooters.isEmpty)
+    }
+
+    /// `vehicles_start` says once what the map opened with.
+    func testVehiclesStartSaysOnceWhatTheMapOpenedWith() {
+        let defaults = isolatedDefaults()
+        defaults.set("bikes", forKey: "vehicles")
+        let model = ScooterMapModel(
+            api: StubScooterAPI(response: ScooterResponse(vehicles: [])), locationManager: CLLocationManager(),
+            defaults: defaults, builtInZones: []
+        )
+        var results: [String?] = []
+        ScooterAnalytics.shared.dataObserver = { name, data in
+            if name == "vehicles_start" { results.append(data["result"]) }
+        }
+        defer { ScooterAnalytics.shared.dataObserver = nil }
+        model.start()
+        model.start()
+        XCTAssertEqual(results, ["bike"])
+        XCTAssertEqual(ScooterAnalytics.payload("vehicles_start", result: "both")["data"] as? [String: String],
+                       ["platform": "ios", "result": "both"])
     }
 }
