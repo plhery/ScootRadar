@@ -21,16 +21,50 @@ data class ScooterCluster(
     val city: String? = null,
     /** Where the cities of a group lie, for a total that stands for several. */
     val bounds: GeoBounds? = null,
+    /**
+     * Of [providers], the bikes: each app's count of them in the group (the API's bikeProviders, Desk [552]), so that
+     * the filters can hide one app's bikes and keep its scooters; an app's scooters are its [providers] less these.
+     * Null where the group holds no bikes, or the answer is from a server before them.
+     */
+    val bikeProviders: Map<String, Int>? = null,
 ) {
     val coordinate: GeoPoint get() = GeoPoint(latitude, longitude)
 
-    fun filtered(enabledProviders: Set<ScooterProvider>): ScooterCluster? {
-        val filteredProviders = providers.filterKeys { providerID ->
-            ScooterProvider.fromRawValue(providerID)?.let { it in enabledProviders } == true
+    /**
+     * The bikes of [providerID] in the group, no more than all its vehicles there. A group that counts none apart is of
+     * scooters alone, as a server's groups of scooters are, or one's from before bikes were counted apart; with Bikes
+     * alone ([kinds]) it is of bikes alone, as that server's answer for bikes was (SPEC-552, Map).
+     */
+    fun bikes(providerID: String, kinds: ScooterVehicleKinds = ScooterVehicleKinds.Both): Int {
+        val total = (providers[providerID] ?: 0).coerceAtLeast(0)
+        val bikes = bikeProviders?.let { it[providerID] ?: 0 } ?: if (kinds == ScooterVehicleKinds.Bikes) total else 0
+        return bikes.coerceIn(0, total)
+    }
+
+    /**
+     * The group as the provider filters leave it, null where they leave nothing: of each app this build knows, its
+     * scooters where [enabledProviders] has it on, and its bikes where [enabledBikeProviders] has it (Desk [552]), of
+     * the [kinds] shown alone, as the vehicles of a kind no longer shown leave the map before the next answer comes.
+     * Its count is theirs, and its bikes those left. With one set for both, it keeps each app on in it, as before.
+     */
+    fun filtered(
+        enabledProviders: Set<ScooterProvider>,
+        enabledBikeProviders: Set<ScooterProvider> = enabledProviders,
+        kinds: ScooterVehicleKinds = ScooterVehicleKinds.Both,
+    ): ScooterCluster? {
+        val shown = LinkedHashMap<String, Int>()
+        val shownBikes = LinkedHashMap<String, Int>()
+        for ((providerID, total) in providers) {
+            val provider = ScooterProvider.fromRawValue(providerID) ?: continue
+            val bikes = bikes(providerID, kinds)
+            val scooters = if (kinds.includesScooters && provider in enabledProviders) total.coerceAtLeast(0) - bikes else 0
+            val bikesShown = if (kinds.includesBikes && provider in enabledBikeProviders) bikes else 0
+            if (scooters + bikesShown > 0) shown[providerID] = scooters + bikesShown
+            if (bikesShown > 0) shownBikes[providerID] = bikesShown
         }
-        val filteredCount = filteredProviders.values.sum()
-        if (filteredCount <= 0) return null
-        return copy(count = filteredCount, providers = filteredProviders)
+        val count = shown.values.sum()
+        if (count <= 0) return null
+        return copy(count = count, providers = shown, bikeProviders = shownBikes.takeIf { it.isNotEmpty() })
     }
 }
 
@@ -163,8 +197,11 @@ object ScooterCityGrouping {
 
     private fun combined(members: List<ScooterCluster>, id: String, latitude: Double, longitude: Double, name: String): ScooterCluster {
         val providers = LinkedHashMap<String, Int>()
+        // And their bikes, as the server adds up a group's (groupCityTotals): none where no member counts any.
+        val bikeProviders = LinkedHashMap<String, Int>()
         for (member in members) {
             for ((provider, count) in member.providers) providers[provider] = (providers[provider] ?: 0) + count
+            for ((provider, count) in member.bikeProviders.orEmpty()) bikeProviders[provider] = (bikeProviders[provider] ?: 0) + count
         }
         return ScooterCluster(
             id = id,
@@ -172,6 +209,7 @@ object ScooterCityGrouping {
             longitude = longitude,
             count = members.sumOf { it.count },
             providers = providers,
+            bikeProviders = bikeProviders.takeIf { members.any { it.bikeProviders != null } },
             city = name,
             bounds = GeoBounds(
                 south = members.minOf { it.bounds?.south ?: it.latitude },

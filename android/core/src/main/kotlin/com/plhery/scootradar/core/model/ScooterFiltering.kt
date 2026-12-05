@@ -15,6 +15,8 @@ data class VisibleScooterSummary(
     val unfilteredCount: Int,
     /** Providers with a scooter in the viewport before those filters. */
     val unfilteredProviders: Set<ScooterProvider>,
+    /** Of [providerCounts], the bikes, whose apps the Filters list apart with Both (Desk [552]). */
+    val bikeProviderCounts: Map<ScooterProvider, Int> = emptyMap(),
 )
 
 object ScooterFiltering {
@@ -34,8 +36,24 @@ object ScooterFiltering {
     }
 
     /**
+     * The provider filter, of scooters and of bikes apart (Desk [552]): a vehicle passes where its provider is on among
+     * those of its kind, [scooters] or [bikes]; and every vehicle of a kind whose every provider is on, of an app this
+     * build does not know too.
+     */
+    class ProviderFilter(val scooters: Set<ScooterProvider>, val bikes: Set<ScooterProvider> = scooters) {
+        private val allScooters = scooters.containsAll(ScooterProvider.entries)
+        private val allBikes = bikes.containsAll(ScooterProvider.entries)
+
+        fun passes(vehicle: Scooter): Boolean {
+            val all = if (vehicle.isBike) allBikes else allScooters
+            return all || vehicle.providerInfo?.let { it in (if (vehicle.isBike) bikes else scooters) } == true
+        }
+    }
+
+    /**
      * The vehicles drawn: those of the kinds chosen ([kinds], every kind by default) that pass the range minimum and
-     * the provider filter. A vehicle of another kind is one of the answer before the kinds changed, until the next.
+     * the provider filter, a scooter's provider on in [enabledProviders] and a bike's in [enabledBikeProviders]. A
+     * vehicle of another kind is one of the answer before the kinds changed, until the next.
      */
     fun mapScooters(
         from: List<Scooter>,
@@ -43,12 +61,11 @@ object ScooterFiltering {
         batteryRanges: Map<String, Int> = emptyMap(),
         enabledProviders: Set<ScooterProvider>,
         kinds: ScooterVehicleKinds = ScooterVehicleKinds.Both,
+        enabledBikeProviders: Set<ScooterProvider> = enabledProviders,
     ): List<Scooter> {
-        val allProvidersEnabled = enabledProviders == ScooterProvider.entries.toSet()
+        val providers = ProviderFilter(enabledProviders, enabledBikeProviders)
         return from.filter { scooter ->
-            kinds.includes(scooter) &&
-                passesRange(scooter, minimumRange, batteryRanges) &&
-                (allProvidersEnabled || scooter.providerInfo?.let { it in enabledProviders } == true)
+            kinds.includes(scooter) && passesRange(scooter, minimumRange, batteryRanges) && providers.passes(scooter)
         }
     }
 
@@ -59,13 +76,15 @@ object ScooterFiltering {
         batteryRanges: Map<String, Int> = emptyMap(),
         enabledProviders: Set<ScooterProvider>,
         kinds: ScooterVehicleKinds = ScooterVehicleKinds.Both,
+        enabledBikeProviders: Set<ScooterProvider> = enabledProviders,
     ): VisibleScooterSummary {
         var visibleCount = 0
         var unfilteredCount = 0
         val unfilteredProviders = LinkedHashSet<ScooterProvider>()
         val providerCounts = LinkedHashMap<ScooterProvider, Int>()
+        val bikeProviderCounts = LinkedHashMap<ScooterProvider, Int>()
 
-        val allProvidersEnabled = enabledProviders == ScooterProvider.entries.toSet()
+        val providers = ProviderFilter(enabledProviders, enabledBikeProviders)
         for (scooter in vehicles) {
             // A vehicle of a kind not chosen is not filtered out but gone, its answer outdated.
             if (!kinds.includes(scooter) || !viewport.contains(scooter.latitude, scooter.longitude)) continue
@@ -73,10 +92,11 @@ object ScooterFiltering {
             scooter.providerInfo?.let { unfilteredProviders += it }
             if (!passesRange(scooter, minimumRange, batteryRanges)) continue
 
-            scooter.providerInfo?.let { providerCounts[it] = (providerCounts[it] ?: 0) + 1 }
-            if (allProvidersEnabled || scooter.providerInfo?.let { it in enabledProviders } == true) {
-                visibleCount += 1
+            scooter.providerInfo?.let {
+                providerCounts[it] = (providerCounts[it] ?: 0) + 1
+                if (scooter.isBike) bikeProviderCounts[it] = (bikeProviderCounts[it] ?: 0) + 1
             }
+            if (providers.passes(scooter)) visibleCount += 1
         }
 
         return VisibleScooterSummary(
@@ -84,6 +104,7 @@ object ScooterFiltering {
             providerCounts = providerCounts,
             unfilteredCount = unfilteredCount,
             unfilteredProviders = unfilteredProviders,
+            bikeProviderCounts = bikeProviderCounts,
         )
     }
 
@@ -256,6 +277,17 @@ data class ScooterProviderEntry(
     /** The faded ones' number, greyed, where the provider has none counted in view; null otherwise. */
     val fadedInPlaceOfCount: ScooterFadedCount? get() = if (count == 0) faded else null
 }
+
+/**
+ * A list of providers in the Filters: those whose [kind] of vehicle the ticks show or hide, Scooters or Bikes. With Both
+ * chosen, the sheet has one of each under Providers, so that a rider can hide an app's bikes and keep its scooters
+ * (Desk [552]); with one kind, one.
+ */
+data class ScooterProviderGroup(
+    /** Scooters or Bikes: whose ticks the rows are, and the subheading with Both. */
+    val kind: ScooterVehicleKinds,
+    val entries: List<ScooterProviderEntry>,
+)
 
 /** A provider's scooters drawn faded in view where they were last seen, which the chips and the list count apart. */
 data class ScooterFadedCount(

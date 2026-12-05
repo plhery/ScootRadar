@@ -52,10 +52,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import com.plhery.scootradar.core.map.ScooterMapController
 import com.plhery.scootradar.core.map.dock
-import com.plhery.scootradar.core.map.filterProviders
+import com.plhery.scootradar.core.map.filterGroups
 import com.plhery.scootradar.core.map.findingTitle
 import com.plhery.scootradar.core.map.hasActiveFilters
 import com.plhery.scootradar.core.map.noDataTitle
@@ -73,6 +74,7 @@ import com.plhery.scootradar.ui.dock.bodyMetric
 import com.plhery.scootradar.ui.dock.chipAccessibilityLabel
 import com.plhery.scootradar.ui.dock.glassButton
 import com.plhery.scootradar.ui.dock.plainButton
+import com.plhery.scootradar.ui.dock.scaledMetric
 import com.plhery.scootradar.ui.rememberControllerChanges
 import com.plhery.scootradar.ui.settings.FormSegmentedRow
 import com.plhery.scootradar.ui.settings.FormToggleRow
@@ -125,7 +127,8 @@ fun ScooterFilterSheet(
         ScooterRangeFilter.help(controller.minimumRange.value, controller.batteryRanges.value, controller.enabledProviders.value)
     }
     val hasActiveFilters = remember(controller, changes) { controller.hasActiveFilters }
-    val entries = remember(controller, changes) { controller.filterProviders }
+    // One list, of the kinds chosen; with Both, the scooters' and the bikes', a group left out where it lists none.
+    val groups = remember(controller, changes) { controller.filterGroups }
     val showResults = remember(controller, changes) {
         // While the answer for a new minimum, or new kinds, is on its way there is no count to promise.
         if (controller.dock is ScooterDockContent.Finding) controller.findingTitle else controller.showResultsTitle
@@ -137,12 +140,16 @@ fun ScooterFilterSheet(
         minimumRange = minimumRange,
         rangeUnit = rangeUnit,
         rangeHelp = rangeHelp,
-        entries = entries,
+        entries = groups.firstOrNull { kinds != ScooterVehicleKinds.Both || it.kind == ScooterVehicleKinds.Scooters }?.entries.orEmpty(),
+        bikeEntries = groups.takeIf { kinds == ScooterVehicleKinds.Both }?.let { both ->
+            both.firstOrNull { it.kind == ScooterVehicleKinds.Bikes }?.entries.orEmpty()
+        },
         hasActiveFilters = hasActiveFilters,
         showResults = showResults,
         bottomInset = bottomInset,
         onChooseRange = controller::setMinimumRange,
-        onToggle = { controller.toggle(it.provider) },
+        onToggle = { controller.toggle(it.provider, if (kinds == ScooterVehicleKinds.Bikes) ScooterVehicleKinds.Bikes else ScooterVehicleKinds.Scooters) },
+        onToggleBike = { controller.toggle(it.provider, ScooterVehicleKinds.Bikes) },
         onReset = controller::resetFilters,
         onDone = onDone,
         inPopover = inPopover,
@@ -189,6 +196,12 @@ internal fun FilterSheetContent(
      */
     showsParking: Boolean? = null,
     onChooseParking: (Boolean) -> Unit = {},
+    /**
+     * With Both, the Bikes group: the providers whose bikes the ticks show or hide, [entries] being the Scooters group
+     * (Desk [552]); null with one kind, whose list [entries] is.
+     */
+    bikeEntries: List<ScooterProviderEntry>? = null,
+    onToggleBike: (ScooterProviderEntry) -> Unit = {},
 ) {
     val colors = scootColors
     Column(if (inPopover) Modifier.fillMaxWidth() else Modifier.fillMaxSize()) {
@@ -215,7 +228,13 @@ internal fun FilterSheetContent(
                     RangeFilter(minimumRange, rangeUnit, help, onChoose = onChooseRange)
                 }
                 if (showsParking != null) ParkingFilter(showsParking, onChoose = onChooseParking)
-                ProviderFilters(entries, kinds ?: ScooterVehicleKinds.Scooters, onToggle = onToggle)
+                ProviderFilters(
+                    entries,
+                    kinds ?: ScooterVehicleKinds.Scooters,
+                    onToggle = onToggle,
+                    bikeEntries = bikeEntries.takeIf { kinds == ScooterVehicleKinds.Both },
+                    onToggleBike = onToggleBike,
+                )
             }
         }
         // The list ends above the button instead of showing through and under it, and fades out just above it.
@@ -424,23 +443,76 @@ private val RANGE_TARGET_HEIGHT = 48.dp
 private val RANGE_TRACK_LIGHT = Color(0x33787880)
 private val RANGE_TRACK_DARK = Color(0x5C787880)
 
+/**
+ * Providers: one list, of the kinds chosen; with Both and [bikeEntries], two, SCOOTERS and BIKES, each under its glyph
+ * and with its own ticks, one without a provider left out, heading and all (Desk [552], design A).
+ */
 @Composable
-private fun ProviderFilters(entries: List<ScooterProviderEntry>, kinds: ScooterVehicleKinds, onToggle: (ScooterProviderEntry) -> Unit) {
-    val colors = scootColors
+private fun ProviderFilters(
+    entries: List<ScooterProviderEntry>,
+    kinds: ScooterVehicleKinds,
+    onToggle: (ScooterProviderEntry) -> Unit,
+    bikeEntries: List<ScooterProviderEntry>? = null,
+    onToggleBike: (ScooterProviderEntry) -> Unit = {},
+) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         SectionHeader(localized("Providers"))
-        Column(Modifier.fillMaxWidth().background(colors.secondarySystemGroupedBackground, SquircleShape(16.dp))) {
-            if (entries.isEmpty()) {
-                // No provider operates in this part of the map.
-                Box(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 14.dp), contentAlignment = Alignment.CenterStart) {
-                    Text(noDataTitle(kinds), style = ScootType.subheadline, color = colors.secondaryText)
-                }
+        if (bikeEntries == null || (entries.isEmpty() && bikeEntries.isEmpty())) {
+            ProviderList(entries, kinds, onToggle)
+        } else {
+            Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
+                if (entries.isNotEmpty()) ProviderGroup(ScooterVehicleKinds.Scooters, entries, onToggle)
+                if (bikeEntries.isNotEmpty()) ProviderGroup(ScooterVehicleKinds.Bikes, bikeEntries, onToggleBike)
             }
-            entries.forEachIndexed { index, entry ->
-                ProviderRow(entry, kinds, onClick = { onToggle(entry) })
-                if (index < entries.lastIndex) {
-                    Box(Modifier.padding(start = 62.dp).fillMaxWidth().height(0.5.dp).background(colors.separator))
-                }
+        }
+    }
+}
+
+/** A group of Both's providers: "SCOOTERS" or "BIKES" with the glyph of the Vehicles control, then its list. */
+@Composable
+private fun ProviderGroup(kind: ScooterVehicleKinds, entries: List<ScooterProviderEntry>, onToggle: (ScooterProviderEntry) -> Unit) {
+    val colors = scootColors
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        val title = kind.title
+        val style = ScootType.footnote.weight(IosWeight.semibold)
+        Row(
+            // TalkBack reads the word, not its capitals one by one, as a heading.
+            Modifier.padding(horizontal = 4.dp).clearAndSetSemantics {
+                contentDescription = title
+                heading()
+            },
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            SymbolIcon(
+                if (kind == ScooterVehicleKinds.Bikes) Symbols.bicycle else Symbols.scooter,
+                scaledMetric(15f, 13f),
+                colors.secondaryText,
+            )
+            Text(
+                title.uppercase(ScooterLanguage.current.locale),
+                style = style.copy(letterSpacing = 0.5.sp),
+                color = colors.secondaryText,
+            )
+        }
+        ProviderList(entries, kind, onToggle)
+    }
+}
+
+@Composable
+private fun ProviderList(entries: List<ScooterProviderEntry>, kinds: ScooterVehicleKinds, onToggle: (ScooterProviderEntry) -> Unit) {
+    val colors = scootColors
+    Column(Modifier.fillMaxWidth().background(colors.secondarySystemGroupedBackground, SquircleShape(16.dp))) {
+        if (entries.isEmpty()) {
+            // No provider operates in this part of the map.
+            Box(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 14.dp), contentAlignment = Alignment.CenterStart) {
+                Text(noDataTitle(kinds), style = ScootType.subheadline, color = colors.secondaryText)
+            }
+        }
+        entries.forEachIndexed { index, entry ->
+            ProviderRow(entry, kinds, onClick = { onToggle(entry) })
+            if (index < entries.lastIndex) {
+                Box(Modifier.padding(start = 62.dp).fillMaxWidth().height(0.5.dp).background(colors.separator))
             }
         }
     }

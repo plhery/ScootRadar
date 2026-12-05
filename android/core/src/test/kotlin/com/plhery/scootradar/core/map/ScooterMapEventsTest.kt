@@ -73,15 +73,42 @@ class ScooterMapEventsTest {
                 // The provider only when there is exactly one, and how many are shown.
                 TrackedEvent("provider_filter", provider = "bird", value = 1),
                 TrackedEvent("provider_filter", value = 2),
-                // A toggle says what it did.
-                TrackedEvent("provider_filter", provider = "dott", result = "disabled"),
-                TrackedEvent("provider_filter", provider = "voi", result = "enabled"),
+                // A toggle says what it did, and whose tick it was: the scooters' with Scooters.
+                TrackedEvent("provider_filter", provider = "dott", result = "disabled", kind = "scooter"),
+                TrackedEvent("provider_filter", provider = "voi", result = "enabled", kind = "scooter"),
                 TrackedEvent("providers_all"),
                 TrackedEvent("provider_filter", provider = "lime", value = 1),
                 TrackedEvent("providers_all"),
                 TrackedEvent("filters_reset"),
             ),
             analytics.events,
+        )
+    }
+
+    /**
+     * A tick in the Filters says whose it is, in every mode: the bikes' with Bikes, and with Both the group's it is in
+     * (Desk [552]). A quick chip, which acts on both with Both, says none.
+     */
+    @Test
+    fun aProvidersTickTellsWhetherItIsTheScootersOrTheBikes() = runTest {
+        val analytics = RecordingAnalytics()
+        val model = makeController(empty(), analytics = analytics)
+
+        model.chooseVehicleKinds(ScooterVehicleKinds.Bikes)
+        model.toggle(Dott)
+        model.chooseVehicleKinds(ScooterVehicleKinds.Both)
+        model.toggle(Lime, ScooterVehicleKinds.Bikes)
+        model.toggle(Lime, ScooterVehicleKinds.Scooters)
+        model.toggleQuickProvider(Voi)
+
+        assertEquals(
+            listOf(
+                TrackedEvent("provider_filter", provider = "dott", result = "disabled", kind = "bike"),
+                TrackedEvent("provider_filter", provider = "lime", result = "disabled", kind = "bike"),
+                TrackedEvent("provider_filter", provider = "lime", result = "disabled", kind = "scooter"),
+                TrackedEvent("provider_filter", provider = "voi", result = "disabled"),
+            ),
+            analytics.events.filter { it.name == "provider_filter" },
         )
     }
 

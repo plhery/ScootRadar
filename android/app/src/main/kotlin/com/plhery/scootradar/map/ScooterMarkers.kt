@@ -466,6 +466,7 @@ class ScooterMarkers(
                 controller.viewportZoom,
                 controller.viewportZoomLevel,
                 controller.enabledProviders,
+                controller.enabledBikeProviders,
                 controller.walk,
                 controller.selectedScooterID,
                 controller.selectedParkingID,

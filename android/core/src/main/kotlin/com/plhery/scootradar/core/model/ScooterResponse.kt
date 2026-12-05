@@ -201,7 +201,15 @@ val ScooterBikeStationPayload.model: ScooterBikeStation
     )
 
 val ScooterClusterPayload.model: ScooterCluster
-    get() = ScooterCluster(id = id, latitude = latitude, longitude = longitude, count = count.saturated, providers = providers.saturated, city = city)
+    get() = ScooterCluster(
+        id = id,
+        latitude = latitude,
+        longitude = longitude,
+        count = count.saturated,
+        providers = providers.saturated,
+        city = city,
+        bikeProviders = bikeProviders?.saturated,
+    )
 
 val ScooterResponseMetadataPayload.model: ScooterResponseMetadata
     get() = ScooterResponseMetadata(

@@ -208,15 +208,16 @@ private fun ScooterMapController.setZones(state: ScooterZoneState) {
 }
 
 /**
- * Like the scooters: only the zones of the providers switched on, and none further out than zoom 14; and the cities'
- * rules and zones over the map.
+ * Like the scooters: only the zones of the providers switched on ([ScooterMapController.shownProviders]: with Both, on
+ * for either kind), and none further out than zoom 14; and the cities' rules and zones over the map.
  */
 internal fun ScooterMapController.rebuildMapZones() {
+    val providers = shownProviders
     val shown = if (zoneState.value == ScooterZoneState.Off || zoneState.value == ScooterZoneState.ZoomIn) {
         emptyList()
     } else {
         (zoneAnswer?.zones ?: emptyList()).filter { zone ->
-            ScooterProvider.fromRawValue(zone.provider)?.let { it in enabledProviders.value } ?: false
+            ScooterProvider.fromRawValue(zone.provider)?.let { it in providers } ?: false
         }
     }
     val view = viewport.value

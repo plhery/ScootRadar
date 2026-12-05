@@ -38,7 +38,7 @@ private fun ScooterMapController.chromeStates(): List<StateFlow<*>> = listOf(
     viewport, viewportZoom, viewportZoomLevel,
     isLoading, isLocating, loadIssue, lastUpdated, responseMetadata, isPausedForIdle,
     userLocation, hasLocatedOnce, locationIssue,
-    enabledProviders, selectedScooterID, scooterChoices, selectedParkingID, selectedStationID, isPanelCollapsed,
+    enabledProviders, enabledBikeProviders, selectedScooterID, scooterChoices, selectedParkingID, selectedStationID, isPanelCollapsed,
     searchedDestination, recentPlace,
     walk, walkAnnouncement, reviewMoments,
     minimumRange, vehicleKinds, showsParking, batteryRanges, mapStyle, showsZones, zoneState, mapZones, mapZonesRevision, mapRuleZones, mapZoneNotices,
@@ -47,6 +47,7 @@ private fun ScooterMapController.chromeStates(): List<StateFlow<*>> = listOf(
     rideEstimateMinutes, ridePasses,
     mapScootersRevision, mapClustersRevision, mapLastSeenRevision,
     visibleScooterCount, visibleLastSeenCount, visibleLastSeenProviderCounts, visibleProviderCounts,
+    visibleBikeProviderCounts, visibleLastSeenBikeProviderCounts,
 )
 
 /** The time the chrome's statuses are told at: the phone's, or a test's clock. */

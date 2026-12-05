@@ -84,6 +84,7 @@ internal fun ProviderChips(controller: ScooterMapController, chips: List<Scooter
     val motion = if (LocalReduceMotion.current) null else IosMotion.snappy(duration = 0.25)
     // "All" and the hints read these through the controller.
     controller.enabledProviders.collectAsState().value
+    controller.enabledBikeProviders.collectAsState().value
     controller.visibleProviderCounts.collectAsState().value
     val kinds = controller.vehicleKinds.collectAsState().value
     // The counts roll only in the animation of a new order, as `.numericText()` inside `.animation(value: order)`.
@@ -139,9 +140,9 @@ internal fun ProviderChips(controller: ScooterMapController, chips: List<Scooter
     }
 }
 
-/** What a chip does when tapped, said after its name. */
+/** What a chip does when tapped, said after its name: of the kinds shown, with Both on where either kind is. */
 internal fun quickProviderHint(controller: ScooterMapController, provider: ScooterProvider): String {
-    val enabled = controller.enabledProviders.value
+    val enabled = controller.shownProviders
     return when {
         controller.allProvidersSelected -> localized("show only this provider")
         enabled == setOf(provider) -> localized("show all providers")

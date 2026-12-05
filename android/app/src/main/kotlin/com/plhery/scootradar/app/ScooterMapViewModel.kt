@@ -18,6 +18,7 @@ import com.plhery.scootradar.core.model.ScooterDefaults
 import com.plhery.scootradar.core.model.ScooterLanguageChoice
 import com.plhery.scootradar.core.model.ScooterMapStart
 import com.plhery.scootradar.core.model.ScooterScreenshotCamera
+import com.plhery.scootradar.core.model.ScooterVehicleKinds
 import com.plhery.scootradar.map.GroundTiles
 import com.plhery.scootradar.map.MapCameraMemory
 import com.plhery.scootradar.ui.ScreenState
@@ -119,6 +120,12 @@ class ScooterMapViewModel(
     private var hasStarted = false
 
     /**
+     * The kinds of vehicle the link that opened the app shows, which the screen applies once it is drawn: the map opens
+     * on them rather than on those saved, so vehicles_start says them (MainActivity sets it before the first start).
+     */
+    var launchVehicleKinds: ScooterVehicleKinds? = null
+
+    /**
      * The activity is being made again for a new configuration: a font size, a language, a density. The iPhone's
      * scene keeps its phase through such a change, so it is neither a leave nor a return.
      */
@@ -134,6 +141,9 @@ class ScooterMapViewModel(
             location.cameToForeground()
             analytics.track()
             analytics.track("app_open")
+            // What the Vehicles control opened on, saved or a link's, once an app start: vehicles_filter counts only
+            // its changes, and a rider who chose Bikes keeps them (Desk [552], as the website's vehicles_start).
+            analytics.track("vehicles_start", result = (launchVehicleKinds ?: controller.vehicleKinds.value).analyticsResult)
             controller.start()
         } else if (recreating) {
             recreating = false

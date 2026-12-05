@@ -72,12 +72,14 @@ class ScooterMapViewModelTest {
         // With no data: iOS sends none with these.
         val pageView = TrackedEvent(null)
         val open = TrackedEvent("app_open")
+        // What the Vehicles control opened on: scooters, as nothing was saved and no link opened the app.
+        val vehicles = TrackedEvent("vehicles_start", result = "scooter")
         val foreground = TrackedEvent("app_foreground")
 
-        // The page view and app_open, then the controller starts: its first load, the moment.
+        // The page view, app_open and vehicles_start, then the controller starts: its first load, the moment.
         activity.start().resume()
         idle()
-        assertEquals(listOf(pageView, open), analytics.events)
+        assertEquals(listOf(pageView, open, vehicles), analytics.events)
         assertEquals(1, api.calls)
         assertNotNull(model.controller.lastUpdated.value)
         assertTrue(model.controller.reviewDue)
@@ -87,7 +89,7 @@ class ScooterMapViewModelTest {
         assertFalse(model.controller.reviewDue)
         activity.restart().resume()
         idle()
-        assertEquals(listOf(pageView, open, foreground), analytics.events)
+        assertEquals(listOf(pageView, open, vehicles, foreground), analytics.events)
         assertTrue(model.controller.reviewDue)
 
         // The activity made again, as a change of font size or display size does (the manifest keeps it through a
@@ -95,7 +97,7 @@ class ScooterMapViewModelTest {
         activity.recreate()
         activity.get().lifecycle.addObserver(model)
         idle()
-        assertEquals(listOf(pageView, open, foreground), analytics.events)
+        assertEquals(listOf(pageView, open, vehicles, foreground), analytics.events)
         assertTrue(model.controller.reviewDue)
         assertEquals(1, api.calls)
 
@@ -104,7 +106,7 @@ class ScooterMapViewModelTest {
         assertFalse(model.controller.reviewDue)
         activity.restart().resume()
         idle()
-        assertEquals(listOf(pageView, open, foreground, foreground), analytics.events)
+        assertEquals(listOf(pageView, open, vehicles, foreground, foreground), analytics.events)
     }
 
     /** On the main thread, after the call that asked returns, as a Swift Task on the main actor. */

@@ -80,6 +80,7 @@ internal fun ProviderList(controller: ScooterMapController, chips: List<ScooterP
     val motion = if (LocalReduceMotion.current) null else IosMotion.snappy(duration = 0.25)
     // "All providers" and the hints read these through the controller.
     controller.enabledProviders.collectAsState().value
+    controller.enabledBikeProviders.collectAsState().value
     controller.visibleProviderCounts.collectAsState().value
     val kinds = controller.vehicleKinds.collectAsState().value
     // The counts roll only in the animation of a new order, as `.numericText()` inside `.animation(value: order)`.

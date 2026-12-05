@@ -66,10 +66,12 @@ class ScooterAnalytics(
         result: String? = null,
         target: String? = null,
         screen: String = "/",
+        /** Of a provider's tick in the Filters, whose it is: "scooter" or "bike" (Desk [552]). */
+        kind: String? = null,
     ) {
         val website = website
         if (website == null || !enabled) return
-        val payload = payload(name, provider = provider, value = value, result = result, target = target, screen = screen, website = website)
+        val payload = payload(name, provider = provider, value = value, result = result, target = target, screen = screen, website = website, kind = kind)
         val body = buildJsonObject {
             put("type", "event")
             put("payload", payload)
@@ -135,6 +137,7 @@ class ScooterAnalytics(
             target: String? = null,
             screen: String = "/",
             website: String,
+            kind: String? = null,
         ): JsonObject = buildJsonObject {
             put("website", website)
             put("hostname", "scootradar.com")
@@ -150,7 +153,7 @@ class ScooterAnalytics(
                     "data",
                     buildJsonObject {
                         put("platform", "android")
-                        for ((key, entry) in listOf("provider" to provider, "result" to result, "target" to target)) {
+                        for ((key, entry) in listOf("provider" to provider, "result" to result, "target" to target, "kind" to kind)) {
                             if (entry != null && allowedValue.matches(entry)) put(key, entry)
                         }
                         if (value != null) put("value", value)

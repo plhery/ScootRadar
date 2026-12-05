@@ -34,6 +34,7 @@ import com.plhery.scootradar.core.model.ScooterProviderEntry
 import com.plhery.scootradar.core.model.ScooterRangeFilter
 import com.plhery.scootradar.core.model.ScooterResponse
 import com.plhery.scootradar.core.model.ScooterUnits
+import com.plhery.scootradar.core.model.ScooterVehicleKinds
 import com.plhery.scootradar.scooter
 import com.plhery.scootradar.zonesOffDefaults
 import com.plhery.scootradar.zurichRegion
@@ -115,6 +116,49 @@ class FiltersAccessibilityTest {
     private fun role(role: Role) = SemanticsMatcher.expectValue(SemanticsProperties.Role, role)
 
     private val heading = SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading)
+
+    /**
+     * Desk [552]: with Both, the providers in two groups, each under a heading TalkBack reads as its word, not its
+     * capitals, and each row counting its own kind and turning its own tick.
+     */
+    @Test
+    fun withBothTheProvidersAreReadInTwoGroupsUnderTheirHeadings() {
+        val toggled = mutableListOf<String>()
+        var bikeEntries by mutableStateOf(
+            listOf(ScooterProviderEntry(ScooterProvider.Publibike, count = 2, isEnabled = false, isSelected = true, isDown = false)),
+        )
+        compose.setContent {
+            ScootTheme(dark = false, reduceMotion = true) {
+                FilterSheetContent(
+                    entries = entries.take(2),
+                    bikeEntries = bikeEntries,
+                    hasActiveFilters = true,
+                    showResults = "Show 12 vehicles",
+                    bottomInset = 0.dp,
+                    onToggle = { toggled += "scooter:${it.provider.rawValue}" },
+                    onToggleBike = { toggled += "bike:${it.provider.rawValue}" },
+                    onReset = {},
+                    onDone = {},
+                    kinds = ScooterVehicleKinds.Both,
+                )
+            }
+        }
+        compose.waitForIdle()
+        for (title in listOf("Scooters", "Bikes")) {
+            compose.onNode(hasContentDescription(title) and heading).assertExists()
+        }
+        compose.onNodeWithContentDescription("Lime, 12 scooters").performSemanticsAction(SemanticsActions.OnClick)
+        val bikes = compose.onNodeWithContentDescription("PubliBike / Velospot, 2 bikes")
+        assertEquals("Hidden", bikes.fetchSemanticsNode().config[SemanticsProperties.StateDescription])
+        bikes.performSemanticsAction(SemanticsActions.OnClick)
+        assertEquals(listOf("scooter:lime", "bike:publibike"), toggled)
+
+        // No group without a provider: none of bikes, no Bikes heading.
+        bikeEntries = emptyList()
+        compose.waitForIdle()
+        compose.onNode(hasContentDescription("Scooters") and heading).assertExists()
+        compose.onNode(hasContentDescription("Bikes") and heading).assertDoesNotExist()
+    }
 
     /**
      * UI-290: a provider's row is one button, read by its name and count, or why it shares no data, then "Shown" or

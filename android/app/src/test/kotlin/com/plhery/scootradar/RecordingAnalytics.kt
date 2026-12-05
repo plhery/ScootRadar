@@ -27,6 +27,7 @@ data class TrackedEvent(
     val result: String? = null,
     val target: String? = null,
     val url: String = "/",
+    val kind: String? = null,
 )
 
 /**
@@ -49,6 +50,7 @@ class RecordingAnalytics {
                 result = string("result"),
                 target = string("target"),
                 url = (payload["url"] as? JsonPrimitive)?.content ?: "/",
+                kind = string("kind"),
             )
         }
 

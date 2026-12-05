@@ -30,6 +30,7 @@ import com.plhery.scootradar.core.model.ScooterMapLook
 import com.plhery.scootradar.core.model.ScooterParking
 import com.plhery.scootradar.core.model.ScooterPlural
 import com.plhery.scootradar.core.model.ScooterProviderEntry
+import com.plhery.scootradar.core.model.ScooterProviderGroup
 import com.plhery.scootradar.core.model.ScooterProviderHealth
 import com.plhery.scootradar.core.model.ScooterSearchBarState
 import com.plhery.scootradar.core.model.ScooterSeasonalPause
@@ -150,7 +151,47 @@ fun ScooterMapController.cardContent(scooter: Scooter): ScooterCardContent = Sco
 
 val ScooterMapController.visibleCount: Int get() = visibleScooterCount.value
 
-val ScooterMapController.allProvidersSelected: Boolean get() = enabledProviders.value.containsAll(availableProviders)
+/**
+ * No provider listed in the Filters is off: of the kinds shown, every one in view; with Both, every one of the Scooters
+ * group with its scooters on and of the Bikes group with its bikes on (Desk [552]). Off, the filters are active.
+ */
+val ScooterMapController.allProvidersSelected: Boolean
+    get() = when (vehicleKinds.value) {
+        ScooterVehicleKinds.Scooters -> enabledProviders.value.containsAll(availableProviders)
+        ScooterVehicleKinds.Bikes -> enabledBikeProviders.value.containsAll(availableProviders)
+        ScooterVehicleKinds.Both ->
+            enabledProviders.value.containsAll(scooterGroupProviders) && enabledBikeProviders.value.containsAll(bikeGroupProviders)
+    }
+
+/**
+ * With Both, the providers of the Filters' Scooters group, in catalogue order: as the list with Scooters, those of
+ * scooters operating in the viewport, or with scooters in view.
+ */
+val ScooterMapController.scooterGroupProviders: List<ScooterProvider>
+    get() {
+        if (vehicleKinds.value == ScooterVehicleKinds.Scooters) return availableProviders
+        val scooters = scooterCounts
+        val providers = catalog.providers(viewport.value).toSet() + scooters.filterValues { it > 0 }.keys
+        return ScooterProvider.entries.filter { it in providers }
+    }
+
+/**
+ * With Both, the providers of the Filters' Bikes group, in catalogue order: those with bikes in view, whether or not
+ * they are shown, and of systems of bikes alone in the viewport; so not Bolt in Zürich, whose scooters alone are there.
+ */
+val ScooterMapController.bikeGroupProviders: List<ScooterProvider>
+    get() {
+        if (vehicleKinds.value == ScooterVehicleKinds.Bikes) return availableProviders
+        val providers = catalog.bikeProviders(viewport.value).toSet() + visibleBikeProviderCounts.value.filterValues { it > 0 }.keys
+        return ScooterProvider.entries.filter { it in providers }
+    }
+
+/** Of each provider's vehicles in view that pass the range filter, whether or not it is shown, the scooters. */
+private val ScooterMapController.scooterCounts: Map<ScooterProvider, Int>
+    get() {
+        val bikes = visibleBikeProviderCounts.value
+        return visibleProviderCounts.value.mapValues { (provider, count) -> (count - (bikes[provider] ?: 0)).coerceAtLeast(0) }
+    }
 
 /**
  * The providers operating in the viewport, or with vehicles in view: with bikes chosen, those of bikes alone too, as
@@ -249,9 +290,10 @@ val ScooterMapController.fadedApps: List<ScooterFadedApp>
         if (visibleLastSeenCount.value == 0) return emptyList()
         val statuses = lastSeenStatuses
         val counts = visibleLastSeenProviderCounts.value
+        val shown = shownProviders
         return ScooterProvider.entries.mapNotNull { provider ->
             val status = statuses[provider] ?: return@mapNotNull null
-            if ((counts[provider] ?: 0) == 0 || provider !in enabledProviders.value) return@mapNotNull null
+            if ((counts[provider] ?: 0) == 0 || provider !in shown) return@mapNotNull null
             ScooterFadedApp(provider = provider, status = status)
         }
     }
@@ -264,33 +306,75 @@ val ScooterMapController.fadedApps: List<ScooterFadedApp>
 val ScooterMapController.staleApps: Map<ScooterProvider, Instant>?
     get() {
         if (responseMetadata.value?.stale != true) return null
-        return staleProviders?.filterKeys { it in enabledProviders.value }
+        val shown = shownProviders
+        return staleProviders?.filterKeys { it in shown }
     }
 
-/** The providers in the filter sheet, in catalogue order. */
+/**
+ * The providers of the dock's chips and the panel's list, in catalogue order: those in view, each on where it is shown
+ * ([shownProviders]: with Both, its scooters or its bikes), counting its vehicles of the kinds shown.
+ */
 val ScooterMapController.filterProviders: List<ScooterProviderEntry>
+    get() = providerEntries(
+        providers = availableProviders,
+        enabled = shownProviders,
+        counts = visibleProviderCounts.value,
+        fadedCounts = visibleLastSeenProviderCounts.value,
+    )
+
+/**
+ * The Filters' lists of providers: with Scooters or Bikes one, today's, whose ticks are those of that kind; with Both,
+ * one for the scooters and one for the bikes, each with its own ticks and counts, and one without a provider left out
+ * (Desk [552], design A).
+ */
+val ScooterMapController.filterGroups: List<ScooterProviderGroup>
     get() {
-        val down = providerHealth.downProviders.toSet()
-        val isFilteringProviders = !allProvidersSelected
-        val statuses = lastSeenStatuses
-        val fadedCounts = visibleLastSeenProviderCounts.value
-        return availableProviders.map { provider ->
-            val count = count(provider)
-            val isDown = provider in down
-            val isEnabled = provider in enabledProviders.value
-            val fadedCount = fadedCounts[provider] ?: 0
-            ScooterProviderEntry(
-                provider = provider,
-                count = count,
-                isEnabled = isEnabled,
-                isSelected = isFilteringProviders && isEnabled && !isDown,
-                isDown = isDown,
-                faded = statuses[provider]?.takeIf { fadedCount > 0 }?.let {
-                    ScooterFadedCount(count = fadedCount, seenAt = it.seenAt, updating = it.updating)
-                },
-            )
-        }
+        val kinds = vehicleKinds.value
+        if (kinds != ScooterVehicleKinds.Both) return listOf(ScooterProviderGroup(kind = kinds, entries = filterProviders))
+        val bikes = visibleBikeProviderCounts.value
+        val fadedBikes = visibleLastSeenBikeProviderCounts.value
+        val faded = visibleLastSeenProviderCounts.value
+        val scooters = ScooterProviderGroup(
+            kind = ScooterVehicleKinds.Scooters,
+            entries = providerEntries(
+                providers = scooterGroupProviders,
+                enabled = enabledProviders.value,
+                counts = scooterCounts,
+                fadedCounts = faded.mapValues { (provider, count) -> count - (fadedBikes[provider] ?: 0) },
+            ),
+        )
+        val bikeGroup = ScooterProviderGroup(
+            kind = ScooterVehicleKinds.Bikes,
+            entries = providerEntries(providers = bikeGroupProviders, enabled = enabledBikeProviders.value, counts = bikes, fadedCounts = fadedBikes),
+        )
+        return listOf(scooters, bikeGroup).filter { it.entries.isNotEmpty() }
     }
+
+private fun ScooterMapController.providerEntries(
+    providers: List<ScooterProvider>,
+    enabled: Set<ScooterProvider>,
+    counts: Map<ScooterProvider, Int>,
+    fadedCounts: Map<ScooterProvider, Int>,
+): List<ScooterProviderEntry> {
+    val down = providerHealth.downProviders.toSet()
+    val isFilteringProviders = !allProvidersSelected
+    val statuses = lastSeenStatuses
+    return providers.map { provider ->
+        val isDown = provider in down
+        val isEnabled = provider in enabled
+        val fadedCount = fadedCounts[provider] ?: 0
+        ScooterProviderEntry(
+            provider = provider,
+            count = counts[provider] ?: 0,
+            isEnabled = isEnabled,
+            isSelected = isFilteringProviders && isEnabled && !isDown,
+            isDown = isDown,
+            faded = statuses[provider]?.takeIf { fadedCount > 0 }?.let {
+                ScooterFadedCount(count = fadedCount, seenAt = it.seenAt, updating = it.updating)
+            },
+        )
+    }
+}
 
 /** The chips after "All": providers that are down first, then by count, largest first. Ties keep the catalogue order. */
 val ScooterMapController.dockChips: List<ScooterProviderEntry>
@@ -642,9 +726,10 @@ private val ScooterMapController.hiddenByFilters: ScooterFilterSummary?
 
         var providers: List<ScooterProvider> = emptyList()
         if (!allProvidersSelected) {
-            providers = availableProviders.filter { it in enabledProviders.value }
+            val shown = shownProviders
+            providers = availableProviders.filter { it in shown }
             if (providers.isEmpty()) {
-                providers = ScooterProvider.entries.filter { it in enabledProviders.value }
+                providers = ScooterProvider.entries.filter { it in shown }
             }
         }
         return ScooterFilterSummary(

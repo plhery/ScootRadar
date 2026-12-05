@@ -283,6 +283,12 @@ object ScooterProviderCoverage {
         return ScooterProvider.entries.filter { it in available }
     }
 
+    /** The providers of systems of bikes alone in the viewport, in catalogue order, as Dott and Voi in Paris. */
+    fun bikeProviders(viewport: GeoBounds): List<ScooterProvider> {
+        val available = CatalogData.value.bikeAreas.filter { it.second.intersects(viewport) }.mapTo(HashSet()) { it.first }
+        return ScooterProvider.entries.filter { it in available }
+    }
+
     /** Whether a provider operates at the point: one of scooters, and with [bikes] one of bikes alone too. */
     fun contains(latitude: Double, longitude: Double, bikes: Boolean = false): Boolean {
         val data = CatalogData.value
@@ -329,6 +335,12 @@ interface ScooterCatalog {
     /** The providers operating in the viewport, in catalogue order: with [bikes], those of bikes alone too. */
     fun providers(viewport: GeoBounds, bikes: Boolean = false): List<ScooterProvider>
 
+    /**
+     * The providers of systems of bikes alone in the viewport, in catalogue order, as Dott and Voi in Paris: listed in
+     * the Filters' Bikes group with Both wherever their bikes are, none in view (Desk [552]).
+     */
+    fun bikeProviders(viewport: GeoBounds): List<ScooterProvider> = providers(viewport, bikes = true) - providers(viewport).toSet()
+
     /** Whether the point is inside an operator's service area: with [bikes], one of bikes alone too. */
     fun contains(point: GeoPoint, bikes: Boolean = false): Boolean
 
@@ -347,6 +359,8 @@ interface ScooterCatalog {
 
         override fun providers(viewport: GeoBounds, bikes: Boolean): List<ScooterProvider> =
             ScooterProviderCoverage.providers(viewport, bikes)
+
+        override fun bikeProviders(viewport: GeoBounds): List<ScooterProvider> = ScooterProviderCoverage.bikeProviders(viewport)
 
         override fun contains(point: GeoPoint, bikes: Boolean): Boolean =
             ScooterProviderCoverage.contains(point.latitude, point.longitude, bikes)
@@ -378,6 +392,11 @@ interface ScooterCatalog {
     ) : ScooterCatalog {
         override fun providers(viewport: GeoBounds, bikes: Boolean): List<ScooterProvider> {
             val available = (if (bikes) areas + bikeAreas else areas).filter { it.second.intersects(viewport) }.mapTo(HashSet()) { it.first }
+            return ScooterProvider.entries.filter { it in available }
+        }
+
+        override fun bikeProviders(viewport: GeoBounds): List<ScooterProvider> {
+            val available = bikeAreas.filter { it.second.intersects(viewport) }.mapTo(HashSet()) { it.first }
             return ScooterProvider.entries.filter { it in available }
         }
 

@@ -198,9 +198,9 @@ class ScooterMapController(
     val parking: StateFlow<List<ScooterParking>> = _parking.asStateFlow()
 
     /**
-     * The bays drawn on the map: zoom 16 and closer, for the providers that are shown, and the bay walked to wherever the
-     * map is; none while Parking spots is off in the Filters, the bay walked to neither, as its card closes and the walk
-     * with it.
+     * The bays drawn on the map: zoom 16 and closer, for the providers that are shown ([shownProviders]: of the kinds
+     * shown, either with Both), and the bay walked to wherever the map is; none while Parking spots is off in the
+     * Filters, the bay walked to neither, as its card closes and the walk with it.
      */
     val mapParking: List<ScooterParking>
         get() {
@@ -208,9 +208,10 @@ class ScooterMapController(
             val shown = if (viewportZoom.value < 16) {
                 mutableListOf()
             } else {
+                val providers = shownProviders
                 parking.value.filter { location ->
                     val provider = ScooterProvider.fromRawValue(location.provider) ?: return@filter false
-                    provider in enabledProviders.value && viewport.value.contains(location.latitude, location.longitude)
+                    provider in providers && viewport.value.contains(location.latitude, location.longitude)
                 }.toMutableList()
             }
             val held = walk.value?.heldParking
@@ -230,7 +231,7 @@ class ScooterMapController(
      * The stations drawn on the map, never with scooters alone: a parking spot's sign, as Lime's, from the scale at
      * which a dot takes its app's initials ([ScooterMapLook.closeUpMetresPerPoint], the website's CLOSE_UP_ZOOM 18), a
      * docked share's, as Citi Bike's, from two levels further out ([ScooterMapLook.drawsSign], the website's
-     * DOCKED_SHARE_ZOOM 16); for the providers that are shown, in view; and no app's parking spot (a virtual station,
+     * DOCKED_SHARE_ZOOM 16); for the providers whose bikes are shown, in view; and no app's parking spot (a virtual station,
      * as Lime's or Pony's) while Parking spots is off, its bikes then drawn as free ones (Desk [540]), where a dock, as
      * Beryl's, stays. Further out a docked bike is a dot of its own, and zoomed out it joins its app's group. And the
      * station walked to wherever the map is, as the latest data has it, or as it was when Directions was pressed.
@@ -247,7 +248,7 @@ class ScooterMapController(
                     val provider = station.providerInfo ?: return@filter false
                     ScooterMapLook.drawsSign(station, zoomLevel = zoomLevel, latitude = latitude) &&
                         (parking || !station.isVirtual) &&
-                        provider in enabledProviders.value && viewport.value.contains(station.latitude, station.longitude)
+                        provider in enabledBikeProviders.value && viewport.value.contains(station.latitude, station.longitude)
                 }.toMutableList()
             }
             val held = walk.value?.heldStation
@@ -322,8 +323,29 @@ class ScooterMapController(
         keepOneAppOfEarlierBuilds(defaults, providersOfEarlierBuilds)
     }
 
+    /** The providers whose scooters are shown: the Filters' providers with Scooters, and their Scooters group with Both. */
     private val _enabledProviders = MutableStateFlow(savedProviders(defaults) ?: ScooterProvider.entries.toSet())
     val enabledProviders: StateFlow<Set<ScooterProvider>> = _enabledProviders.asStateFlow()
+
+    /**
+     * The providers whose bikes are shown, apart from those whose scooters are (Desk [552]), so that a rider can hide
+     * PubliBike's bikes and keep its scooters: the Filters' providers with Bikes, and their Bikes group with Both. Those
+     * turned off are kept, one a later catalog adds showing, and no app is kept as the only one. Until either set first
+     * changes, they are those turned off for the scooters, which the builds before kept for both.
+     */
+    private val _enabledBikeProviders = MutableStateFlow(savedBikeProviders(defaults) ?: _enabledProviders.value)
+    val enabledBikeProviders: StateFlow<Set<ScooterProvider>> = _enabledBikeProviders.asStateFlow()
+
+    /**
+     * The providers shown as the kinds shown read them: those of the scooters with Scooters, of the bikes with Bikes,
+     * and with Both those on in either. A chip is on for them, and they have their zones and parking bays drawn.
+     */
+    val shownProviders: Set<ScooterProvider>
+        get() = when (vehicleKinds.value) {
+            ScooterVehicleKinds.Scooters -> enabledProviders.value
+            ScooterVehicleKinds.Bikes -> enabledBikeProviders.value
+            ScooterVehicleKinds.Both -> enabledProviders.value + enabledBikeProviders.value
+        }
 
     private val _selectedScooterID = MutableStateFlow<String?>(null)
     val selectedScooterID: StateFlow<String?> = _selectedScooterID.asStateFlow()
@@ -714,6 +736,16 @@ class ScooterMapController(
     private val _visibleProviderCounts = MutableStateFlow<Map<ScooterProvider, Int>>(emptyMap())
     val visibleProviderCounts: StateFlow<Map<ScooterProvider, Int>> = _visibleProviderCounts.asStateFlow()
 
+    /**
+     * Of [visibleProviderCounts], the bikes, and of [visibleLastSeenProviderCounts] the faded ones: the Filters count
+     * each app's bikes and scooters apart with Both (Desk [552]).
+     */
+    private val _visibleBikeProviderCounts = MutableStateFlow<Map<ScooterProvider, Int>>(emptyMap())
+    val visibleBikeProviderCounts: StateFlow<Map<ScooterProvider, Int>> = _visibleBikeProviderCounts.asStateFlow()
+
+    private val _visibleLastSeenBikeProviderCounts = MutableStateFlow<Map<ScooterProvider, Int>>(emptyMap())
+    val visibleLastSeenBikeProviderCounts: StateFlow<Map<ScooterProvider, Int>> = _visibleLastSeenBikeProviderCounts.asStateFlow()
+
     internal var unfilteredVisibleCount = 0
         private set
     internal var unfilteredVisibleProviders: Set<ScooterProvider> = emptySet()
@@ -940,14 +972,18 @@ class ScooterMapController(
         _locationIssue.value = if (locationIssueDismissed) null else locationProblem
     }
 
-    private fun setEnabledProviders(value: Set<ScooterProvider>) {
+    /** The providers whose scooters are shown, [value], and whose bikes are, [bikes]: kept, and the map redrawn. */
+    private fun setEnabledProviders(value: Set<ScooterProvider>, bikes: Set<ScooterProvider> = enabledBikeProviders.value) {
         _enabledProviders.value = value
+        _enabledBikeProviders.value = bikes
         // The providers turned off, as the iPhone keeps them since 17118b3b: one a later catalog adds shows.
         defaults.set((ScooterProvider.entries - value).map { it.rawValue }.sorted(), forKey = DISABLED_PROVIDERS_KEY)
         // And the one on, where one alone is: a rider with one app keeps one app, those a later catalog adds staying
         // off (Desk card 350, item 4; the iPhone's only-provider, the website's scooters-provider-only).
         val only = value.singleOrNull()
         if (only != null) defaults.set(only.rawValue, forKey = ONLY_PROVIDER_KEY) else defaults.removeObject(forKey = ONLY_PROVIDER_KEY)
+        // Those whose bikes are off, saved from the first change of either, after which the two go their own ways.
+        defaults.set((ScooterProvider.entries - bikes).map { it.rawValue }.sorted(), forKey = DISABLED_BIKE_PROVIDERS_KEY)
         rebuildMapScooters()
         rebuildMapClusters()
         rebuildMapLastSeen()
@@ -997,6 +1033,9 @@ class ScooterMapController(
         val value = linkVehicleKinds ?: chosenVehicleKinds
         if (value == _vehicleKinds.value) return false
         _vehicleKinds.value = value
+        // A group's vehicles of a kind no longer shown leave it, and the zones follow the providers of the kinds shown.
+        rebuildMapClusters()
+        rebuildMapZones()
         filtersDidChange()
         fetchIfNeeded(viewport.value, debounce = true)
         return true
@@ -1315,41 +1354,64 @@ class ScooterMapController(
         refresh()
     }
 
+    /** Every provider's scooters and bikes, "All" and Show all. */
     fun showAllProviders() {
         analytics?.track("providers_all")
-        setEnabledProviders(ScooterProvider.entries.toSet())
+        setEnabledProviders(ScooterProvider.entries.toSet(), bikes = ScooterProvider.entries.toSet())
     }
 
+    /** Only these providers, of the kinds shown: their scooters, their bikes, or both with Both. */
     fun showProviders(providers: Set<ScooterProvider>) {
         analytics?.track(
             "provider_filter",
             provider = if (providers.size == 1) providers.firstOrNull()?.rawValue else null,
             value = providers.size,
         )
-        setEnabledProviders(providers)
+        when (vehicleKinds.value) {
+            ScooterVehicleKinds.Scooters -> setEnabledProviders(providers)
+            ScooterVehicleKinds.Bikes -> setEnabledProviders(enabledProviders.value, bikes = providers)
+            ScooterVehicleKinds.Both -> setEnabledProviders(providers, bikes = providers)
+        }
     }
 
+    /**
+     * A provider's chip in the dock, or its row in the panel's list: from all, that one alone; from that one alone, all;
+     * else the one shown or hidden, of the kinds shown. With Both, it acts on its scooters and bikes together, hiding
+     * both where either shows, else showing both (SPEC-552).
+     */
     fun toggleQuickProvider(provider: ScooterProvider) {
         if (allProvidersSelected) {
             showProviders(setOf(provider))
-        } else if (enabledProviders.value == setOf(provider)) {
+        } else if (shownProviders == setOf(provider)) {
             showAllProviders()
         } else {
-            toggle(provider)
+            val shown = provider in shownProviders
+            analytics?.track("provider_filter", provider = provider.rawValue, result = if (shown) "disabled" else "enabled")
+            fun Set<ScooterProvider>.toggled() = if (shown) this - provider else this + provider
+            when (vehicleKinds.value) {
+                ScooterVehicleKinds.Scooters -> setEnabledProviders(enabledProviders.value.toggled())
+                ScooterVehicleKinds.Bikes -> setEnabledProviders(enabledProviders.value, bikes = enabledBikeProviders.value.toggled())
+                ScooterVehicleKinds.Both -> setEnabledProviders(enabledProviders.value.toggled(), bikes = enabledBikeProviders.value.toggled())
+            }
         }
     }
 
-    fun toggle(provider: ScooterProvider) {
+    /**
+     * A provider's tick in the Filters: its scooters', or with [kind] Bikes its bikes' (Desk [552]); by default those
+     * of the kinds shown, the scooters' with Both. `provider_filter` says which, `kind` scooter or bike.
+     */
+    fun toggle(provider: ScooterProvider, kind: ScooterVehicleKinds = vehicleKinds.value) {
+        val bikes = kind == ScooterVehicleKinds.Bikes
+        val enabled = if (bikes) enabledBikeProviders.value else enabledProviders.value
+        val shown = provider in enabled
         analytics?.track(
             "provider_filter",
             provider = provider.rawValue,
-            result = if (provider in enabledProviders.value) "disabled" else "enabled",
+            result = if (shown) "disabled" else "enabled",
+            kind = if (bikes) "bike" else "scooter",
         )
-        if (provider in enabledProviders.value) {
-            setEnabledProviders(enabledProviders.value - provider)
-        } else {
-            setEnabledProviders(enabledProviders.value + provider)
-        }
+        val next = if (shown) enabled - provider else enabled + provider
+        if (bikes) setEnabledProviders(enabledProviders.value, bikes = next) else setEnabledProviders(next)
     }
 
     fun resetFilters() {
@@ -1359,7 +1421,7 @@ class ScooterMapController(
         rangeBeforeDrag = null
         val minimumChanged = minimumRange.value != 0
         assignMinimumRange(0)
-        setEnabledProviders(ScooterProvider.entries.toSet())
+        setEnabledProviders(ScooterProvider.entries.toSet(), bikes = ScooterProvider.entries.toSet())
         // Each ends a link's for the visit, as the minimum does, also where the link's was already the reset one.
         setShowsParking(true)
         val kindsChanged = vehicleKinds.value != ScooterVehicleKinds.Scooters
@@ -1615,6 +1677,7 @@ class ScooterMapController(
             batteryRanges = batteryRanges.value,
             enabledProviders = enabledProviders.value,
             kinds = vehicleKinds.value,
+            enabledBikeProviders = enabledBikeProviders.value,
         ).toMutableList()
         // The scooter walked to stays on the map whatever the map shows around it.
         val held = walk.value?.heldScooter
@@ -1633,7 +1696,7 @@ class ScooterMapController(
     }
 
     private fun rebuildMapClusters() {
-        var next = clusters.value.mapNotNull { it.filtered(enabledProviders.value) }
+        var next = clusters.value.mapNotNull { it.filtered(enabledProviders.value, enabledBikeProviders.value, vehicleKinds.value) }
         if (responseMetadata.value?.overview == true) {
             val language = language.value
             val locale = language.locale
@@ -1654,9 +1717,10 @@ class ScooterMapController(
             batteryRanges = batteryRanges.value,
             enabledProviders = enabledProviders.value,
             kinds = vehicleKinds.value,
+            enabledBikeProviders = enabledBikeProviders.value,
         )
         val groups = if (responseMetadata.value?.mode == "clusters") {
-            lastSeenClusters.value.mapNotNull { it.filtered(enabledProviders.value) }
+            lastSeenClusters.value.mapNotNull { it.filtered(enabledProviders.value, enabledBikeProviders.value, vehicleKinds.value) }
         } else {
             emptyList()
         }
@@ -1671,33 +1735,44 @@ class ScooterMapController(
         vehiclesByID = vehicles.value.associateBy { it.id }
     }
 
+    /**
+     * What the map holds in view: of the vehicles and groups shown, how many pass the filters; and of each provider,
+     * how many pass the range filter, whether or not it is shown, and of those its bikes (Desk [552]). A group's
+     * vehicles of a kind no longer shown are counted nowhere, as a vehicle's are not.
+     */
     private fun rebuildVisibleCounts() {
+        val kinds = vehicleKinds.value
         val summary = ScooterFiltering.visibleSummary(
             vehicles = vehicles.value,
             viewport = viewport.value,
             minimumRange = minimumRange.value,
             batteryRanges = batteryRanges.value,
             enabledProviders = enabledProviders.value,
-            kinds = vehicleKinds.value,
+            kinds = kinds,
+            enabledBikeProviders = enabledBikeProviders.value,
         )
         var count = summary.count
         val providers = summary.providerCounts.toMutableMap()
+        val bikes = summary.bikeProviderCounts.toMutableMap()
         var unfilteredCount = summary.unfilteredCount
         val unfilteredProviders = summary.unfilteredProviders.toMutableSet()
         if (responseMetadata.value?.mode == "clusters") {
             for (cluster in clusters.value) {
                 if (!viewport.value.contains(cluster.latitude, cluster.longitude)) continue
-                for ((providerID, providerCount) in cluster.providers) {
+                count += cluster.filtered(enabledProviders.value, enabledBikeProviders.value, kinds)?.count ?: 0
+                for (providerID in cluster.providers.keys) {
+                    val (providerCount, providerBikes) = cluster.ofKinds(providerID, kinds)
                     unfilteredCount += providerCount
                     val provider = ScooterProvider.fromRawValue(providerID) ?: continue
                     if (providerCount > 0) unfilteredProviders += provider
                     providers[provider] = (providers[provider] ?: 0) + providerCount
-                    if (provider in enabledProviders.value) count += providerCount
+                    if (providerBikes > 0) bikes[provider] = (bikes[provider] ?: 0) + providerBikes
                 }
             }
         }
         _visibleScooterCount.value = count
         _visibleProviderCounts.value = providers
+        _visibleBikeProviderCounts.value = bikes
         unfilteredVisibleCount = unfilteredCount
         unfilteredVisibleProviders = unfilteredProviders
 
@@ -1707,22 +1782,36 @@ class ScooterMapController(
             minimumRange = minimumRange.value,
             batteryRanges = batteryRanges.value,
             enabledProviders = enabledProviders.value,
-            kinds = vehicleKinds.value,
+            kinds = kinds,
+            enabledBikeProviders = enabledBikeProviders.value,
         )
         var lastSeenCount = lastSeen.count
         val lastSeenProviders = lastSeen.providerCounts.toMutableMap()
+        val lastSeenBikes = lastSeen.bikeProviderCounts.toMutableMap()
         if (responseMetadata.value?.mode == "clusters") {
             for (cluster in lastSeenClusters.value) {
                 if (!viewport.value.contains(cluster.latitude, cluster.longitude)) continue
-                lastSeenCount += cluster.filtered(enabledProviders.value)?.count ?: 0
-                for ((providerID, providerCount) in cluster.providers) {
+                lastSeenCount += cluster.filtered(enabledProviders.value, enabledBikeProviders.value, kinds)?.count ?: 0
+                for (providerID in cluster.providers.keys) {
                     val provider = ScooterProvider.fromRawValue(providerID) ?: continue
+                    val (providerCount, providerBikes) = cluster.ofKinds(providerID, kinds)
                     lastSeenProviders[provider] = (lastSeenProviders[provider] ?: 0) + providerCount
+                    if (providerBikes > 0) lastSeenBikes[provider] = (lastSeenBikes[provider] ?: 0) + providerBikes
                 }
             }
         }
         _visibleLastSeenCount.value = lastSeenCount
         _visibleLastSeenProviderCounts.value = lastSeenProviders
+        _visibleLastSeenBikeProviderCounts.value = lastSeenBikes
+    }
+
+    /** Of [providerID]'s vehicles in the group, those of the kinds shown, and of these its bikes. */
+    private fun ScooterCluster.ofKinds(providerID: String, kinds: ScooterVehicleKinds): Pair<Int, Int> {
+        val total = providers[providerID] ?: 0
+        val bikes = bikes(providerID, kinds)
+        val scooters = if (kinds.includesScooters) total - bikes else 0
+        val shownBikes = if (kinds.includesBikes) bikes else 0
+        return (scooters + shownBikes) to shownBikes
     }
 
     internal val representedVehicleCount: Int
@@ -1745,7 +1834,7 @@ class ScooterMapController(
         if (walk.value?.heldScooter?.id == selectedScooter.id) return
         val remainsVisible = viewport.value.contains(selectedScooter.latitude, selectedScooter.longitude) &&
             passesMinimums(selectedScooter) &&
-            (allProvidersSelected || selectedScooter.providerInfo?.let { it in enabledProviders.value } == true)
+            (allProvidersSelected || ScooterFiltering.ProviderFilter(enabledProviders.value, enabledBikeProviders.value).passes(selectedScooter))
 
         if (!remainsVisible) {
             setSelectedScooterID(null)
@@ -2252,6 +2341,8 @@ class ScooterMapController(
         private const val SHOWS_PARKING_KEY = "map-parking"
         private const val APPEARANCE_KEY = "appearance"
         private const val DISABLED_PROVIDERS_KEY = "disabled-providers"
+        /** The providers whose bikes are off, apart from their scooters, since Desk [552] (5 December 2026). */
+        internal const val DISABLED_BIKE_PROVIDERS_KEY = "disabled-bike-providers"
         /** The provider on where it is the only one, kept beside those turned off since 10 November 2026. */
         private const val ONLY_PROVIDER_KEY = "only-provider"
         /** True once the providers turned off were read against those of the builds before only-provider. */
@@ -2305,6 +2396,15 @@ class ScooterMapController(
         private fun savedProviders(defaults: ScooterDefaults): Set<ScooterProvider>? {
             defaults.string(forKey = ONLY_PROVIDER_KEY)?.let { ScooterProvider.fromRawValue(it) }?.let { return setOf(it) }
             val disabledIDs = defaults.stringArray(forKey = DISABLED_PROVIDERS_KEY) ?: return null
+            return ScooterProvider.entries.toSet() - disabledIDs.mapNotNull { ScooterProvider.fromRawValue(it) }.toSet()
+        }
+
+        /**
+         * The saved choice of bikes: every provider but those whose bikes were turned off, of which one this version
+         * doesn't know is passed over. Null until either set first changes: the bikes then take the scooters' choice.
+         */
+        private fun savedBikeProviders(defaults: ScooterDefaults): Set<ScooterProvider>? {
+            val disabledIDs = defaults.stringArray(forKey = DISABLED_BIKE_PROVIDERS_KEY) ?: return null
             return ScooterProvider.entries.toSet() - disabledIDs.mapNotNull { ScooterProvider.fromRawValue(it) }.toSet()
         }
 

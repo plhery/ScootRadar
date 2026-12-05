@@ -1,0 +1,354 @@
+package com.plhery.scootradar.core.map
+
+import com.plhery.scootradar.core.generated.ScooterProvider
+import com.plhery.scootradar.core.generated.ScooterProvider.Bird
+import com.plhery.scootradar.core.generated.ScooterProvider.Bolt
+import com.plhery.scootradar.core.generated.ScooterProvider.Dott
+import com.plhery.scootradar.core.generated.ScooterProvider.Lime
+import com.plhery.scootradar.core.generated.ScooterProvider.Publibike
+import com.plhery.scootradar.core.generated.ScooterProvider.Voi
+import com.plhery.scootradar.core.model.GeoPoint
+import com.plhery.scootradar.core.model.InMemoryScooterDefaults
+import com.plhery.scootradar.core.model.MapRegion
+import com.plhery.scootradar.core.model.Scooter
+import com.plhery.scootradar.core.model.ScooterBikeStation
+import com.plhery.scootradar.core.model.ScooterCluster
+import com.plhery.scootradar.core.model.ScooterDefaults
+import com.plhery.scootradar.core.model.ScooterLanguage
+import com.plhery.scootradar.core.model.ScooterParking
+import com.plhery.scootradar.core.model.ScooterResponse
+import com.plhery.scootradar.core.model.ScooterResponseMetadata
+import com.plhery.scootradar.core.model.ScooterVehicleKinds
+import com.plhery.scootradar.core.model.ScooterVehicleKinds.Bikes
+import com.plhery.scootradar.core.model.ScooterVehicleKinds.Both
+import com.plhery.scootradar.core.model.ScooterVehicleKinds.Scooters
+import java.util.Locale
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.runTest
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+
+// Desk [552], design A (SPEC-552): each app's bikes shown or hidden apart from its scooters, so that a rider can hide
+// PubliBike's bikes and keep its scooters. The Filters list the two apart with Both; the map, the counts, the stations,
+// the bays and the chips follow.
+@OptIn(ExperimentalCoroutinesApi::class)
+class ScooterProviderSetsTest {
+    private val launchLocale = ScooterLanguage.launchLocale
+    private val centre = GeoPoint(47.3769, 8.5417)
+    private val zurich = MapRegion(centre, latitudeDelta = 0.002, longitudeDelta = 0.002)
+    private val all = ScooterProvider.entries.toSet()
+
+    /** In Zürich: Bolt's scooter, PubliBike's scooter and two bikes, and Lime's bike. */
+    private val vehicles = listOf(
+        scooter(id = "bolt", provider = "bolt"),
+        scooter(id = "pb-scooter", provider = "publibike"),
+        bike("pb-ebike", provider = "publibike"),
+        bike("pb-bike", provider = "publibike", type = "bike"),
+        bike("lime-bike", provider = "lime"),
+    )
+
+    @Before
+    fun showEnglish() {
+        ScooterLanguage.launchLocale = { Locale.US }
+        ScooterLanguage.current = ScooterLanguage.En
+    }
+
+    @After
+    fun showTheLaunchLanguage() {
+        ScooterLanguage.current = ScooterLanguage.atLaunch
+        ScooterLanguage.launchLocale = launchLocale
+    }
+
+    @Test
+    fun withoutABikeChoiceSavedTheBikesTakeTheScootersOnesAndAreSavedFromTheFirstChange() = runTest {
+        val defaults = InMemoryScooterDefaults()
+        // Saved by a build before Desk [552]: Bird off, which hid its scooters and its bikes.
+        defaults.set(listOf("bird"), forKey = "disabled-providers")
+        val model = idle(defaults)
+        assertEquals(all - Bird, model.enabledProviders.value)
+        assertEquals(all - Bird, model.enabledBikeProviders.value)
+        // Nothing is written until either changes.
+        assertNull(defaults.stringArray(forKey = "disabled-bike-providers"))
+
+        // Lime's scooters off: the bikes are saved as they were.
+        model.toggle(Lime)
+        assertEquals(listOf("bird", "lime"), defaults.stringArray(forKey = "disabled-providers"))
+        assertEquals(listOf("bird"), defaults.stringArray(forKey = "disabled-bike-providers"))
+
+        // From then on the two go their own ways: Bird's bikes on, its scooters still off.
+        model.setVehicleKinds(Bikes)
+        model.toggle(Bird)
+        assertEquals(all - Bird - Lime, model.enabledProviders.value)
+        assertEquals(all, model.enabledBikeProviders.value)
+        assertEquals(emptyList<String>(), defaults.stringArray(forKey = "disabled-bike-providers"))
+        val restored = idle(defaults)
+        assertEquals(all - Bird - Lime, restored.enabledProviders.value)
+        assertEquals(all, restored.enabledBikeProviders.value)
+    }
+
+    @Test
+    fun theBikesTurnedOffAreKeptSoAnAppAddedLaterHasItsBikesOn() = runTest {
+        val defaults = InMemoryScooterDefaults()
+        // Saved before Voi came, and with an app since dropped.
+        defaults.set(listOf("dott", "gone-since"), forKey = "disabled-bike-providers")
+        defaults.set(listOf("lime"), forKey = "disabled-providers")
+        val model = idle(defaults)
+        assertEquals(all - Dott, model.enabledBikeProviders.value)
+        assertEquals(all - Lime, model.enabledProviders.value)
+
+        // One app's bikes alone: no app is kept as the only one, so one added later comes on.
+        model.setVehicleKinds(Bikes)
+        model.showProviders(setOf(Lime))
+        assertEquals(setOf(Lime), model.enabledBikeProviders.value)
+        assertEquals(all - Lime, model.enabledProviders.value)
+        val disabled = defaults.stringArray(forKey = "disabled-bike-providers").orEmpty()
+        defaults.set(disabled - "voi", forKey = "disabled-bike-providers")
+        assertEquals(setOf(Lime, Voi), idle(defaults).enabledBikeProviders.value)
+    }
+
+    @Test
+    fun withBothAnAppsBikesHideApartFromItsScooters() = runTest {
+        val model = loaded(Both)
+        assertEquals(setOf("bolt", "pb-scooter", "pb-ebike", "pb-bike", "lime-bike"), shown(model))
+        assertEquals(5, model.visibleCount)
+
+        model.toggle(Publibike, Bikes)
+        assertEquals(setOf("bolt", "pb-scooter", "lime-bike"), shown(model))
+        assertEquals(3, model.visibleCount)
+        assertEquals(all, model.enabledProviders.value)
+        assertEquals(all - Publibike, model.enabledBikeProviders.value)
+
+        model.toggle(Publibike, Scooters)
+        assertEquals(setOf("bolt", "lime-bike"), shown(model))
+
+        // With one kind, its ticks alone: PubliBike's bikes on again show with Bikes, its scooters still off.
+        model.toggle(Publibike, Bikes)
+        model.setVehicleKinds(Bikes)
+        assertTrue(waitUntil { !model.isLoading.value })
+        assertEquals(setOf("pb-ebike", "pb-bike", "lime-bike"), shown(model))
+        model.setVehicleKinds(Scooters)
+        assertTrue(waitUntil { !model.isLoading.value })
+        assertEquals(setOf("bolt"), shown(model))
+    }
+
+    @Test
+    fun withBothTheFiltersListTheScootersAndTheBikesApartEachWithItsOwnTicksAndCounts() = runTest {
+        val model = loaded(Both)
+        val groups = model.filterGroups
+        assertEquals(listOf(Scooters, Bikes), groups.map { it.kind })
+        // The Scooters group is the list with Scooters: Zürich's apps, their scooters counted.
+        assertEquals(ScooterProvider.entries.filter { it in TestCatalog.swissProviders }, groups[0].entries.map { it.provider })
+        val scooters = groups[0].entries.associate { it.provider to it.count }
+        assertEquals(1, scooters[Bolt])
+        assertEquals(1, scooters[Publibike])
+        assertEquals(0, scooters[Lime])
+        // The Bikes group, only the apps with bikes in view: not Bolt, whose scooters alone are here.
+        assertEquals(setOf(Lime, Publibike), groups[1].entries.map { it.provider }.toSet())
+        assertEquals(mapOf(Lime to 1, Publibike to 2), groups[1].entries.associate { it.provider to it.count })
+        assertTrue(model.allProvidersSelected)
+
+        // PubliBike's bikes unticked: still listed and counted, as the counts ignore the ticks; its scooters ticked.
+        model.toggle(Publibike, Bikes)
+        val bikes = model.filterGroups[1].entries.associateBy { it.provider }
+        assertEquals(setOf(Lime, Publibike), bikes.keys)
+        assertTrue(bikes.getValue(Lime).isEnabled)
+        assertFalse(bikes.getValue(Publibike).isEnabled)
+        assertEquals(2, bikes.getValue(Publibike).count)
+        assertTrue(model.filterGroups[0].entries.first { it.provider == Publibike }.isEnabled)
+        assertFalse(model.allProvidersSelected)
+
+        // Bolt's bikes off hide nothing listed: no provider filter is active.
+        model.toggle(Publibike, Bikes)
+        model.toggle(Bolt, Bikes)
+        assertTrue(model.allProvidersSelected)
+    }
+
+    @Test
+    fun aGroupWithoutAProviderIsLeftOutAndOneKindHasOneList() = runTest {
+        // Zürich without bikes: Both lists the scooters alone.
+        val scootersOnly = loaded(Both, response = ScooterResponse(vehicles = vehicles.filter { !it.isBike }))
+        assertEquals(listOf(Scooters), scootersOnly.filterGroups.map { it.kind })
+
+        // With one kind, today's list, its ticks that kind's.
+        val bikes = loaded(Bikes)
+        assertEquals(listOf(Bikes), bikes.filterGroups.map { it.kind })
+        assertEquals(bikes.filterProviders, bikes.filterGroups.single().entries)
+        bikes.toggle(Lime)
+        assertFalse(bikes.filterGroups.single().entries.first { it.provider == Lime }.isEnabled)
+        assertEquals(all - Lime, bikes.enabledBikeProviders.value)
+        assertEquals(all, bikes.enabledProviders.value)
+
+        // Paris, whose apps share bikes alone: the Bikes group, with Dott and Voi, none in view.
+        val paris = makeController(StubScooterAPI(ScooterResponse(vehicles = emptyList())))
+        paris.setVehicleKinds(Both)
+        paris.updateViewport(MapRegion(GeoPoint(48.8566, 2.3522), latitudeDelta = 0.01, longitudeDelta = 0.01), zoom = 16)
+        settle()
+        assertEquals(listOf(Bikes), paris.filterGroups.map { it.kind })
+        assertEquals(setOf(Dott, Voi), paris.filterGroups.single().entries.map { it.provider }.toSet())
+    }
+
+    @Test
+    fun aGroupOnTheMapCountsAnAppsScootersAndBikesByTheirOwnTicks() = runTest {
+        val model = loaded(Both, response = grouped(bikeProviders = mapOf("publibike" to 7)), zoom = 13)
+        assertEquals(15, model.visibleCount)
+        assertEquals(listOf(15), model.mapClusters.value.map { it.count })
+        val groups = model.filterGroups
+        assertEquals(3, groups[0].entries.first { it.provider == Publibike }.count)
+        assertEquals(5, groups[0].entries.first { it.provider == Bolt }.count)
+        assertEquals(listOf(Publibike), groups[1].entries.map { it.provider })
+        assertEquals(7, groups[1].entries.single().count)
+
+        model.toggle(Publibike, Bikes)
+        assertEquals(8, model.visibleCount)
+        assertEquals(listOf(8), model.mapClusters.value.map { it.count })
+        // Counted whatever the ticks.
+        assertEquals(7, model.filterGroups[1].entries.single().count)
+
+        // Nothing of the group left: it is hidden.
+        model.toggle(Publibike, Scooters)
+        model.toggle(Bolt, Scooters)
+        assertEquals(0, model.visibleCount)
+        assertTrue(model.mapClusters.value.isEmpty())
+    }
+
+    @Test
+    fun aGroupThatCountsNoBikesApartIsOfTheKindsAskedForAndWithBothOfScooters() = runTest {
+        // Both: judged by the scooters' ticks.
+        val both = loaded(Both, response = grouped(bikeProviders = null), zoom = 13)
+        assertEquals(15, both.visibleCount)
+        both.toggle(Publibike, Bikes)
+        assertEquals(15, both.visibleCount)
+        assertEquals(listOf(Scooters), both.filterGroups.map { it.kind })
+        both.toggle(Publibike, Scooters)
+        assertEquals(5, both.visibleCount)
+
+        // Bikes: of bikes alone, by the bikes' ticks.
+        val bikes = loaded(Bikes, response = grouped(bikeProviders = null), zoom = 13)
+        assertEquals(15, bikes.visibleCount)
+        bikes.toggle(Publibike)
+        assertEquals(5, bikes.visibleCount)
+        assertEquals(listOf(5), bikes.mapClusters.value.map { it.count })
+    }
+
+    @Test
+    fun withBothAQuickChipActsOnTheScootersAndTheBikesTogether() = runTest {
+        val model = loaded(Both)
+        // From all, that one alone, of both kinds; and back.
+        model.toggleQuickProvider(Lime)
+        assertEquals(setOf(Lime), model.enabledProviders.value)
+        assertEquals(setOf(Lime), model.enabledBikeProviders.value)
+        model.toggleQuickProvider(Lime)
+        assertEquals(all, model.enabledProviders.value)
+        assertEquals(all, model.enabledBikeProviders.value)
+
+        // On for either kind, the chip is on, and a tap turns both off.
+        model.toggle(Publibike, Bikes)
+        assertTrue(model.dockChips.first { it.provider == Publibike }.isEnabled)
+        model.toggleQuickProvider(Publibike)
+        assertFalse(Publibike in model.enabledProviders.value)
+        assertFalse(Publibike in model.enabledBikeProviders.value)
+        assertFalse(model.dockChips.first { it.provider == Publibike }.isEnabled)
+        // Off for both, a tap turns both on.
+        model.toggleQuickProvider(Publibike)
+        assertEquals(all, model.enabledProviders.value)
+        assertEquals(all, model.enabledBikeProviders.value)
+
+        // With Bikes, a chip acts on the bikes alone.
+        model.setVehicleKinds(Bikes)
+        assertTrue(waitUntil { !model.isLoading.value })
+        model.toggleQuickProvider(Lime)
+        assertEquals(setOf(Lime), model.enabledBikeProviders.value)
+        assertEquals(all, model.enabledProviders.value)
+    }
+
+    @Test
+    fun showAllAndResetShowEveryAppsScootersAndBikes() = runTest {
+        val model = loaded(Both)
+        model.toggle(Publibike, Bikes)
+        model.toggle(Bolt, Scooters)
+        model.showAllProviders()
+        assertEquals(all, model.enabledProviders.value)
+        assertEquals(all, model.enabledBikeProviders.value)
+
+        model.toggle(Publibike, Bikes)
+        model.toggle(Bolt, Scooters)
+        model.resetFilters()
+        assertEquals(all, model.enabledProviders.value)
+        assertEquals(all, model.enabledBikeProviders.value)
+    }
+
+    @Test
+    fun stationsFollowTheBikesAndBaysAndZonesTheKindsShown() = runTest {
+        val station = ScooterBikeStation(
+            id = "publibike:st1", provider = "publibike", name = "Hauptbahnhof", latitude = centre.latitude,
+            longitude = centre.longitude, isVirtual = false, isRenting = true, bikes = 1, ebikes = 1, docks = 4,
+        )
+        val bay = ScooterParking(
+            id = "publibike:bay", provider = "publibike", name = "Bahnhofplatz", latitude = centre.latitude,
+            longitude = centre.longitude, mandatory = true,
+        )
+        val model = loaded(Both, response = ScooterResponse(vehicles = vehicles, parking = listOf(bay), stations = listOf(station)), zoom = 18)
+        assertEquals(listOf(station), model.mapStations)
+        assertEquals(listOf(bay), model.mapParking)
+
+        // PubliBike's bikes off: its stations go, its bays stay for its scooters, as its zones.
+        model.toggle(Publibike, Bikes)
+        assertTrue(model.mapStations.isEmpty())
+        assertEquals(listOf(bay), model.mapParking)
+        assertTrue(Publibike in model.shownProviders)
+
+        // With Bikes the bays follow the bikes, with Scooters the scooters.
+        model.setVehicleKinds(Bikes)
+        assertTrue(waitUntil { !model.isLoading.value })
+        assertTrue(model.mapParking.isEmpty())
+        assertFalse(Publibike in model.shownProviders)
+        model.setVehicleKinds(Scooters)
+        assertTrue(waitUntil { !model.isLoading.value })
+        assertEquals(listOf(bay), model.mapParking)
+
+        // Off for both kinds, none with Both.
+        model.setVehicleKinds(Both)
+        assertTrue(waitUntil { !model.isLoading.value })
+        model.toggle(Publibike, Scooters)
+        assertTrue(model.mapParking.isEmpty())
+        assertFalse(Publibike in model.shownProviders)
+    }
+
+    /** A Zürich group of 15: PubliBike's 10, of which [bikeProviders] says the bikes, and Bolt's 5 scooters. */
+    private fun grouped(bikeProviders: Map<String, Int>?) = ScooterResponse(
+        vehicles = emptyList(),
+        clusters = listOf(
+            ScooterCluster(
+                id = "z", latitude = centre.latitude, longitude = centre.longitude, count = 15,
+                providers = mapOf("publibike" to 10, "bolt" to 5), bikeProviders = bikeProviders,
+            ),
+        ),
+        meta = ScooterResponseMetadata(partial = false, failedSources = emptyList(), mode = "clusters", zoom = 13),
+    )
+
+    private fun TestScope.idle(defaults: ScooterDefaults): ScooterMapController =
+        makeController(StubScooterAPI(ScooterResponse(vehicles = emptyList())), defaults = defaults)
+
+    private fun TestScope.loaded(
+        kinds: ScooterVehicleKinds,
+        response: ScooterResponse = ScooterResponse(vehicles = vehicles),
+        zoom: Int = 16,
+    ): ScooterMapController {
+        val model = makeController(StubScooterAPI(response))
+        model.setVehicleKinds(kinds)
+        model.updateViewport(zurich, zoom = zoom, zoomLevel = zoom.toDouble())
+        assertTrue(waitUntil { model.lastUpdated.value != null && !model.isLoading.value })
+        return model
+    }
+
+    private fun shown(model: ScooterMapController): Set<String> = model.mapScooters.value.mapNotNull { it.vehicleID }.toSet()
+
+    private fun bike(id: String, provider: String, type: String = "ebike"): Scooter =
+        scooter(id = id, provider = provider, battery = 60).copy(vehicleType = type)
+}

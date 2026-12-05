@@ -224,7 +224,11 @@ class MainActivity : AppCompatActivity() {
     private fun open(intent: Intent, launched: Boolean) {
         when (val link = AppLink.of(intent)) {
             null -> Unit
-            is AppLink.Map -> links.trySend(link.link)
+            is AppLink.Map -> {
+                // The kinds the link opens on, said by vehicles_start at the start that follows.
+                if (launched) model.launchVehicleKinds = link.link.vehicleKinds
+                links.trySend(link.link)
+            }
             is AppLink.Page -> {
                 try {
                     startActivity(AppLink.browser(link.uri))

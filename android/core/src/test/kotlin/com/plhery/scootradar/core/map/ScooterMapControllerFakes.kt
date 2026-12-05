@@ -276,6 +276,7 @@ internal data class TrackedEvent(
     val value: Int? = null,
     val result: String? = null,
     val target: String? = null,
+    val kind: String? = null,
 )
 
 /**
@@ -309,6 +310,7 @@ internal class RecordingAnalytics(
                 value = (data?.get("value") as? JsonPrimitive)?.int,
                 result = string("result"),
                 target = string("target"),
+                kind = string("kind"),
             )
         }
 

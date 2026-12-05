@@ -186,9 +186,13 @@ class ScooterBikeStationsTest {
 
         model.updateViewport(region, zoom = 18, zoomLevel = 18.0)
         model.selectStation(station.id)
-        model.toggle(Lime)
+        // Its app's bikes switched off, which it follows; its scooters off leave it open (Desk [552]).
+        model.toggle(Lime, Scooters)
+        assertEquals(station.id, model.selectedStationID.value)
+        model.toggle(Lime, Scooters)
+        model.toggle(Lime, Bikes)
         assertNull(model.selectedStationID.value)
-        model.toggle(Lime)
+        model.toggle(Lime, Bikes)
 
         model.selectStation(station.id)
         model.setVehicleKinds(Scooters)
