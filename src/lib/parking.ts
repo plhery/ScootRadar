@@ -74,13 +74,26 @@ function polygons(geometry: Geometry): number[][][][] {
   return geometry?.type === 'Polygon' ? [geometry.coordinates as number[][][]]
     : geometry?.type === 'MultiPolygon' ? geometry.coordinates as number[][][][] : [];
 }
+// Read in place: a list of every point, and an iterator for each, made for each zone of each collection of parking
+// were a twelfth of what the cache allocated after b0ffa325 on 5 December 2026 (docs/OBSERVABILITY.md).
 function polygonBounds(parts: number[][][][]): MapBounds | undefined {
-  const points = parts.flat(2);
-  if (!points.length || points.some(point => point.length < 2 || !point.every(Number.isFinite))) return undefined;
   const bounds = { west: Infinity, east: -Infinity, south: Infinity, north: -Infinity };
-  for (const [x, y] of points) { bounds.west = Math.min(bounds.west, x); bounds.east = Math.max(bounds.east, x);
-    bounds.south = Math.min(bounds.south, y); bounds.north = Math.max(bounds.north, y); }
-  return bounds;
+  let points = 0;
+  for (const polygon of parts) {
+    for (const ring of polygon) {
+      for (const point of ring) {
+        if (point.length < 2) return undefined;
+        for (let index = 0; index < point.length; index++) if (!Number.isFinite(point[index])) return undefined;
+        const x = point[0], y = point[1];
+        if (x < bounds.west) bounds.west = x;
+        if (x > bounds.east) bounds.east = x;
+        if (y < bounds.south) bounds.south = y;
+        if (y > bounds.north) bounds.north = y;
+        points++;
+      }
+    }
+  }
+  return points ? bounds : undefined;
 }
 // Within about a metre: the same shape can come at another precision.
 function boundsWithin(inner: MapBounds, outer: MapBounds, margin = 0.00001): boolean {

@@ -366,7 +366,10 @@ those not from sharedmobility.ch (see [Empty feeds](#empty-feeds)):
   source is a country's; and 7% for the pump's two arrays of every feed. Since then the
   detail is judged once in 10 seconds (DEPLOY.md), the bans holding each service area are
   found once (`src/lib/feedCurfews.ts`), the sources are a set, and the pump goes through
-  the feeds once.
+  the feeds once: 612 MB a minute in the 2 minutes from 13:02 UTC, rather than 1,007. A
+  twelfth of that was the bounds of the parking zones, each zone's points copied into one
+  list at each collection of parking (`polygonBounds` in src/lib/parking.ts), since read in
+  place.
   Each start holds the loop once, 1.0 to 1.7 seconds, from the volume's claim until the
   server listens, so no request waits behind it; `event_loop_held` says so two seconds
   later, as it always waits that long. `startup_steps` splits it: at 22:08 UTC on 1
