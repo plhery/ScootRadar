@@ -74,6 +74,14 @@ riders on them, so all stay. What fell short is in [Known gaps](#known-gaps).
 On the morning of 2 December, Napier had 6 rides, where staff also put out 4,
 Rolleston 3 (22 scooters), Lincoln 1 (13) and the Hutt none: its one new id,
 at 08:22 with 3 km of range, came when no scooter had left the feed.
+On the afternoon of Saturday 5 December, from 13:55 to 17:01 (38 polls of
+`hutt_valley` and `selwyn`), Lower Hutt had 9 rides (40 scooters), on 5 of
+its scooters, Upper Hutt 2 (20), both in the last poll, Rolleston 4 (22) and
+Lincoln 1 (10). The count gave Upper Hutt 4, but its new id at 14:25 came
+when no scooter had left the feed, and the one at 16:46 was put out 4 m from
+a fully charged one; staff also put out 6 there at 16:26. Lincoln may have
+had a second: a scooter that left with its full range at 16:21 was back
+540 m away at 16:31, which the count leaves out as a charged one put out.
 
 ## Towns and their outlines
 
@@ -255,11 +263,15 @@ schools and motorways.
     Hutt in the median poll, none of which was ridden, by the count above,
     in any poll, Friday's morning commute included. On Sunday 18 October
     2026, from 14:28 to 15:18, it held no scooter at all. On the morning of
-    Wednesday 2 December, 37 and 21, and again none ridden in 38 polls.
-    Poll it on a weekend afternoon.
+    Wednesday 2 December, 37 and 21, and again none ridden in 38 polls. On
+    the afternoon of Saturday 5 December, 40 and 20, with 9 rides in Lower
+    Hutt and 2 in Upper Hutt in 38 polls (see [Rides](#rides)): about 10 or
+    more available scooters and riders on them in both towns.
   - Lincoln, in JOLT's `selwyn` feed: about 9 scooters a poll, none ridden,
-    in October; on 2 December 13 and one ride in 38 polls. Poll it on a
-    weekend afternoon too before adding it, as an area of `selwyn` of its own.
+    in October; on 2 December 13 and one ride in 38 polls; on the afternoon
+    of Saturday 5 December 10 (9 to 10) and one ride, perhaps two, in 38
+    polls, so no more ridden at the weekend than on a weekday morning. It
+    would be added as an area of `selwyn` of its own.
   - Woodend and Pegasus, in Flamingo's `waimakariri` feed: about 5 scooters,
     none ridden.
 - **No public feed:** Beam, in Queenstown, Taupō and Whangārei, whose feed
