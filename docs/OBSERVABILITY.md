@@ -332,6 +332,18 @@ those not from sharedmobility.ch (see [Empty feeds](#empty-feeds)):
   docked bike shares its station's links, made safe once for the station rather than once a
   bike (`sharedRentalUris` in src/lib/scooterFeeds.ts), which took Hello Cycling's
   collection from about 60 to 36 ms on a Mac.
+  In the 12 hours after, the holds were 3.3 an hour, none of 2 seconds; from 01:00 to 09:00
+  UTC on 5 December they were 16 to 32 an hour again, 11 of 2 seconds or more, with the main
+  thread busy through each (its CPU time 1.03 to 1.17 times the hold), and 80 of the 188
+  began in the 5 seconds from second 10 or 40 of the minute, when the two scrapes read the
+  metrics. The feed scheduler's pump, run as each collection ends, sorted all 8,074 feeds
+  each time, its comparisons judging both feeds of each pair: a profile of 4 minutes from
+  11:07 UTC that day found it 15.1 of the 36.6 seconds the main thread worked, the garbage
+  collector 3.5 and the scrapes 1.1. By night, with up to twice the day's collections (6,757
+  from 01:00 to 02:00), the pumps of the collections that ended while a scrape held the loop
+  ran one after another. Since then (`server/feedScheduler.ts`) a pump puts in order only the
+  feeds due, each judged once, and finds the next due time in one pass: with 8,074 feeds on a
+  Mac, a pump took 1.6 ms rather than 14 on average, the longest 4 ms rather than 87.
   Each start holds the loop once, 1.0 to 1.7 seconds, from the volume's claim until the
   server listens, so no request waits behind it; `event_loop_held` says so two seconds
   later, as it always waits that long. `startup_steps` splits it: at 22:08 UTC on 1

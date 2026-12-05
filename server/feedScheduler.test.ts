@@ -954,3 +954,23 @@ it('queues an expired wide view behind the older idle sweep', async () => {
     expect(calls.slice(-2).map(({ id, reason }) => [id, reason])).toEqual([['idle', 'idle'], ['mitte', 'idle']]);
   } finally { scheduler.stop(); }
 });
+
+it('judges only the feeds due when a request starts a collection, not the thousands waiting for their turn', async () => {
+  // Each pump sorted all 8,074 feeds on 5 December 2026, judging each pair's modes at each comparison: 41% of the
+  // main thread's work, and holds of the event loop by night (docs/OBSERVABILITY.md, event_loop_held).
+  let judged = 0;
+  const feeds = Array.from({ length: 8_000 }, (_, i) => ({ id: `feed-${i}`, host: `host-${i % 300}` }));
+  const { scheduler, calls } = schedule(feeds, {
+    // Collected a minute ago, their turns come 10 minutes on.
+    lastCollectedAt: () => T0 - MINUTE, phase: () => 0.5,
+    alwaysFast: () => { judged++; return false; },
+  });
+  try {
+    await vi.advanceTimersByTimeAsync(0);
+    expect(calls).toEqual([]);
+    judged = 0;
+    expect(scheduler.demand(['feed-42'])).toEqual(['feed-42']);
+    expect(calls.map(call => call.id)).toEqual(['feed-42']);
+    expect(judged).toBeLessThan(10);
+  } finally { scheduler.stop(); }
+});

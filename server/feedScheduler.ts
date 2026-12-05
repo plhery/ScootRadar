@@ -487,30 +487,37 @@ export class FeedScheduler<T extends ScheduledFeed> {
         : started + (feed.idleIntervalMs ?? this.options.idleIntervalMs);
     };
     const waiting = this.definitions.filter(feed => !this.running.has(feed.id));
+    // Only the feeds due are put in order, each judged once: the others wait for their turn whatever their place. A
+    // pump runs as each collection ends, and sorting all 8,074 feeds, judging both of each pair at each of some 100,000
+    // comparisons, was 15 of the 37 seconds the main thread worked in 4 minutes on 5 December 2026; by night, with twice
+    // the collections, the pumps of those that ended behind a scrape held the event loop a second or more together.
+    const due = waiting.filter(feed => rank(feed) <= now);
     // Where the client keeps turns for an idle sweep, its idle feeds due go nearest their expiry first,
     // since those turns are all they may have. On the morning of 1 November 2026 the groups a night's
     // views had left due at its end, collected hours before, took the idle sweeps of two Lime accounts
     // whose slots Zürich held, and a Hamburg and a Zürich group at their interval expired behind them.
-    const expiring = new Map(waiting.filter(feed => feed.keepsIdleTurns && idle(feed) && rank(feed) <= now).map(feed =>
-      [feed.id, (this.collectedAt.get(feed.id) ?? -Infinity) + (feed.idleIntervalMs ?? this.options.idleIntervalMs)]));
-    const order = (feed: T) => expiring.get(feed.id) ?? rank(feed);
-    const pending = waiting.sort((a, b) => {
-      const aWake = wakeOrder.get(a.id), bWake = wakeOrder.get(b.id);
-      if (aWake === undefined || bWake === undefined) return idle(a) - idle(b) || order(a) - order(b);
-      return expires(a) - expires(b) || aWake - bWake;
-    });
+    const order = (feed: T, idleness: number) => feed.keepsIdleTurns && idleness
+      ? (this.collectedAt.get(feed.id) ?? -Infinity) + (feed.idleIntervalMs ?? this.options.idleIntervalMs) : rank(feed);
+    const pending = due.map(feed => {
+      const wake = wakeOrder.get(feed.id), idleness = idle(feed);
+      return { feed, wake, idleness, order: order(feed, idleness), expires: wake === undefined ? 0 : expires(feed) };
+    }).sort((a, b) => a.wake === undefined || b.wake === undefined
+      ? a.idleness - b.idleness || a.order - b.order : a.expires - b.expires || a.wake - b.wake);
     // After the deploy of 24 October 2026, paced app-map sweeps held every shared slot, and
     // idle feeds on other hosts went uncollected for over half an hour.
     let shared = [...this.running.values()].filter(feed => !feed.paced).length;
-    for (const feed of pending) {
-      if (rank(feed) > now || (!feed.paced && shared >= MAX_RUNNING) || this.hostFull(feed, now)) continue;
+    for (const { feed } of pending) {
+      if ((!feed.paced && shared >= MAX_RUNNING) || this.hostFull(feed, now)) continue;
       this.run(feed, now);
       if (!feed.paced) shared++;
     }
     // Blocked hosts are woken by completion; future due times need only one timer.
-    const nextDue = this.definitions.filter(feed => !this.running.has(feed.id))
-      .map(feed => this.due.get(feed.id) ?? 0).filter(due => due > now);
-    if (nextDue.length) this.timer = setTimeout(() => this.pump(), Math.max(1, Math.min(...nextDue) - now));
+    let next = Infinity;
+    for (const feed of waiting) {
+      const at = this.due.get(feed.id) ?? 0;
+      if (at > now && at < next && !this.running.has(feed.id)) next = at;
+    }
+    if (next < Infinity) this.timer = setTimeout(() => this.pump(), Math.max(1, next - now));
   }
 
   /**
