@@ -419,6 +419,7 @@ import germanRulesEn from './en/e-scooter-rules-germany';
 import cologneEn from './en/e-scooters-cologne';
 import portugueseRulesEn from './en/e-scooter-rules-portugal';
 import newPlymouthEn from './en/e-scooters-new-plymouth';
+import frankfurtEn from './en/e-scooters-frankfurt';
 import vinaDelMarEn from './en/e-scooters-vina-del-mar';
 import coquitlamEn from './en/e-scooters-coquitlam';
 
@@ -473,6 +474,7 @@ export const GUIDES: readonly Guide[] = [
   cologneDe,
   cologneEn,
   frankfurtDe,
+  frankfurtEn,
   stuttgartDe,
   dusseldorfDe,
   hanoverDe,
