@@ -415,6 +415,7 @@ import richmondBcEn from './en/e-scooters-richmond-bc';
 import napierEn from './en/e-scooters-napier';
 import faroEn from './en/e-scooters-faro';
 import highWycombeEn from './en/e-scooters-high-wycombe';
+import germanRulesEn from './en/e-scooter-rules-germany';
 import portugueseRulesEn from './en/e-scooter-rules-portugal';
 import newPlymouthEn from './en/e-scooters-new-plymouth';
 import vinaDelMarEn from './en/e-scooters-vina-del-mar';
@@ -465,6 +466,7 @@ export const GUIDES: readonly Guide[] = [
   winterthurDe,
   stGallenDe,
   germanRulesDe,
+  germanRulesEn,
   berlinDe,
   munichDe,
   cologneDe,
