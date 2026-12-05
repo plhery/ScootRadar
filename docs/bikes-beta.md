@@ -155,6 +155,17 @@ The same on the web, the iPhone and Android:
    the feeds of bikes alone operate where their areas are, and a point there is covered. The search finds the towns
    of bikes alone whatever is chosen, and with Scooters chosen in one the dock says "No scooters here, but bikes",
    with Show bikes, rather than the closest cities (docs/bikes-catalog-plan.md).
+9. **Providers by type** (Desk [552], design A, chosen on 5 December 2026; the website from that day, the apps from
+   the release after 1.5.6): a provider's scooters and its bikes are ticked apart, so that PubliBike's bikes can be
+   hidden and its scooters kept. With Scooters chosen, the Filters sheet lists the scooters' ticks as before; with
+   Bikes, the bikes'; with Both, "Providers" holds two groups under small headings, Scooters and Bikes, each with its
+   own ticks and counts, and an app with both types (PubliBike, Lime, Voi) is in each. The Bikes group lists the apps
+   with bikes in view and the feeds of bikes alone there; a group with no provider is left out, heading and all. The
+   two lists are kept apart on the device (on the website, the bikes' under `scooters-bike-providers-off`, the
+   providers whose bikes are off); a device that kept one list before starts with its providers off for bikes too.
+   Zones and parking bays follow the chosen type's ticks, or either's with Both; bike stations follow the bikes'.
+   The chips on the map and the desktop legend act on the chosen type's ticks, or on both with Both. The groups'
+   counts come from `ScooterCluster.bikeProviders` (The API).
 
 ### The strings both native apps share
 

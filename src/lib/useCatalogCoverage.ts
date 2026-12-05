@@ -16,6 +16,7 @@ import type { VehicleKind } from '@/lib/vehicleKinds';
 export interface CatalogCoverage {
   /** With bikes in `kinds`, the providers of the feeds of bikes alone too (catalogCoverage.ts). */
   providersForViewport: (bounds: MapBounds, kinds?: ReadonlySet<VehicleKind>) => string[];
+  bikeOnlyProvidersForViewport: (bounds: MapBounds) => string[];
   isPointCovered: (lat: number, lng: number, kinds?: ReadonlySet<VehicleKind>) => boolean;
   seasonalPause: (point: [number, number] | null, now: number, seasonOver: ReadonlySet<string>) => ActiveSeasonalPause | null;
 }
@@ -35,9 +36,10 @@ const getServer = () => null;
 export function loadCatalogCoverage(): Promise<void> {
   if (coverage) return Promise.resolve();
   loading ??= Promise.all([import('@/lib/catalogCoverage'), import('@/lib/seasonalPauses')]).then(
-    ([{ providersForViewport, isPointCovered }, { activeSeasonalPause }]) => {
+    ([{ providersForViewport, bikeOnlyProvidersForViewport, isPointCovered }, { activeSeasonalPause }]) => {
       coverage = {
         providersForViewport,
+        bikeOnlyProvidersForViewport,
         isPointCovered,
         seasonalPause: (point, now, seasonOver) => activeSeasonalPause(point, now, undefined, seasonOver),
       };

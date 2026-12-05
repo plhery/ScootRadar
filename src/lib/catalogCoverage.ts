@@ -54,6 +54,14 @@ export function providersForViewport(bounds: MapBounds, kinds?: ReadonlySet<Vehi
   return PROVIDER_KEYS.filter(key => providers.has(key));
 }
 
+/** The providers of the feeds of bikes alone (bikesOnly, towns of bikes alone) in the view: the Filters sheet's Bikes group lists them with Both chosen. */
+export function bikeOnlyProvidersForViewport(bounds: MapBounds): string[] {
+  const providers = new Set(REGIONAL_BIKE_SYSTEMS
+    .filter(system => serviceAreas(system).some(area => boundsIntersect(area.bounds, bounds)))
+    .map(system => system.provider));
+  return PROVIDER_KEYS.filter(key => providers.has(key));
+}
+
 // The operators' own envelopes rather than the merged city boxes, so a covered
 // point always has at least one provider in providersForViewport.
 const SERVICE_AREA_BOUNDS: MapBounds[] = [

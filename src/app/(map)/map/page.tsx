@@ -26,8 +26,10 @@ import { snapMinimumRange } from '@/lib/rangeSlider';
 import type { BikeStation, MapBounds, ParkingLocation, ScooterCluster, Vehicle } from '@/lib/types';
 import { PROVIDERS } from '@/lib/types';
 import {
-  LEGACY_PROVIDERS_STORAGE_KEY, PROVIDER_ONLY_STORAGE_KEY, PROVIDERS_OFF_CHECKED_STORAGE_KEY, PROVIDERS_OFF_STORAGE_KEY, providerOnlyToSave, providersOffToSave, savedProvidersOff,
+  BIKE_PROVIDERS_OFF_STORAGE_KEY, LEGACY_PROVIDERS_STORAGE_KEY, PROVIDER_ONLY_STORAGE_KEY, PROVIDERS_OFF_CHECKED_STORAGE_KEY, PROVIDERS_OFF_STORAGE_KEY,
+  providerOnlyToSave, providersOffToSave, savedBikeProvidersOff, savedProvidersOff,
 } from '@/lib/providerFilterStorage';
+import { countClusterKinds, providersOn, tickedCluster, vehicleTicked, type ProviderGroup, type ProviderKind, type ProviderTicks } from '@/lib/providerKinds';
 import {
   addressQuery,
   parseClientParams,
@@ -287,9 +289,18 @@ export default function Home() {
     only.delete(setting);
     return { ...current, only };
   }), []);
+  // The providers whose scooters are shown, and apart those whose bikes are (Desk [552]): the Filters sheet ticks
+  // the first with Scooters chosen, the second with Bikes, each in its group with Both (providerKinds.ts).
   const [enabledProviders, setEnabledProviders] = useState<Set<string>>(
     new Set(Object.keys(PROVIDERS))
   );
+  const [enabledBikeProviders, setEnabledBikeProviders] = useState<Set<string>>(
+    new Set(Object.keys(PROVIDERS))
+  );
+  const ticks = useMemo<ProviderTicks>(() => ({ scooters: enabledProviders, bikes: enabledBikeProviders }),
+    [enabledBikeProviders, enabledProviders]);
+  // The providers on in the chosen mode, for what is of no one type, the zones and the bays, and for the dock's chips.
+  const shownProviders = useMemo(() => providersOn(vehicleMode, ticks), [ticks, vehicleMode]);
   const [viewportBounds, setViewportBounds] = useState<MapViewport | null>(null);
   const [viewportZoom, setViewportZoom] = useState(INITIAL_ZOOM);
   const [mapQuery, setMapQuery] = useState<ScooterMapQuery | null>(null);
@@ -352,6 +363,8 @@ export default function Home() {
     try {
       const off = savedProvidersOff(key => localStorage.getItem(key), Object.keys(PROVIDERS));
       if (off) setEnabledProviders(new Set(Object.keys(PROVIDERS).filter(provider => !off.has(provider))));
+      const bikesOff = savedBikeProvidersOff(key => localStorage.getItem(key), Object.keys(PROVIDERS), off);
+      if (bikesOff) setEnabledBikeProviders(new Set(Object.keys(PROVIDERS).filter(provider => !bikesOff.has(provider))));
     } catch {}
     let located = false;
     try { located = localStorage.getItem(LOCATED_ONCE_STORAGE_KEY) === '1'; } catch {}
@@ -415,8 +428,9 @@ export default function Home() {
       else localStorage.removeItem(PROVIDER_ONLY_STORAGE_KEY);
       localStorage.setItem(PROVIDERS_OFF_CHECKED_STORAGE_KEY, '1');
       localStorage.removeItem(LEGACY_PROVIDERS_STORAGE_KEY);
+      localStorage.setItem(BIKE_PROVIDERS_OFF_STORAGE_KEY, providersOffToSave(Object.keys(PROVIDERS), enabledBikeProviders));
     } catch {}
-  }, [enabledProviders, preferencesReady]);
+  }, [enabledBikeProviders, enabledProviders, preferencesReady]);
 
   // Sync state to URL + localStorage
   useEffect(() => {
@@ -509,8 +523,8 @@ export default function Home() {
   const zoneData = useZoneData(mapQuery, zonesOn);
   // Like the scooters: only the zones of the providers switched on.
   const mapZones = useMemo(
-    () => zoneData.zones.filter(zone => enabledProviders.has(zone.provider)),
-    [enabledProviders, zoneData.zones]
+    () => zoneData.zones.filter(zone => shownProviders.has(zone.provider)),
+    [shownProviders, zoneData.zones]
   );
   // The cities' rules, loaded once the map has a view: their night bans, and the streets a city
   // forbids riding on and the zones a city sets, the law, so drawn whether or not the zones are on.
@@ -533,9 +547,11 @@ export default function Home() {
   const drawnRuleZones = useMemo(() => areaRules.map((zone, index) => ruleShape(zone, activeRules[index] === '1')),
     [areaRules, activeRules]);
 
-  const handleProviderToggle = (provider: string) => {
-    track('provider_filter', { provider, enabled: !enabledProviders.has(provider), source: 'filters' });
-    setEnabledProviders(current => {
+  // A provider's tick in the Filters sheet, of the type of its list: its scooters' or its bikes'.
+  const handleProviderToggle = (provider: string, kind: ProviderKind) => {
+    const enabled = kind === 'bike' ? enabledBikeProviders : enabledProviders;
+    track('provider_filter', { provider, enabled: !enabled.has(provider), source: 'filters', kind });
+    (kind === 'bike' ? setEnabledBikeProviders : setEnabledProviders)(current => {
       const next = new Set(current);
       if (next.has(provider)) next.delete(provider);
       else next.add(provider);
@@ -546,6 +562,7 @@ export default function Home() {
   const handleShowAllProviders = () => {
     track('providers_all');
     setEnabledProviders(new Set(Object.keys(PROVIDERS)));
+    setEnabledBikeProviders(new Set(Object.keys(PROVIDERS)));
   };
 
   // A search result, the place chosen last time or a city with scooters: it becomes the
@@ -609,6 +626,7 @@ export default function Home() {
     chooseSetting('parking');
     setParkingOn(true);
     setEnabledProviders(new Set(Object.keys(PROVIDERS)));
+    setEnabledBikeProviders(new Set(Object.keys(PROVIDERS)));
   }, [chooseSetting, setParkingOn, setVehicleMode]);
 
   // The range minimum, judged as the cache judges it: a scooter that says only its battery by its battery
@@ -619,12 +637,15 @@ export default function Home() {
   // The response covers a padded area; only markers inside the exact viewport,
   // what the screen shows even of a turned map, are rendered and counted. Provider counts intentionally ignore the active
   // provider selection so every pill shows how many are available on screen.
+  // Each type is counted apart too, for the Filters sheet's groups with Both chosen (Desk [552]).
   const viewportData = useMemo(() => {
     const clustered = responseMeta?.mode === 'clusters';
     const providerCounts: Record<string, number> = {};
+    const scooterCounts: Record<string, number> = {};
+    const bikeCounts: Record<string, number> = {};
     const visibleVehicles: Vehicle[] = [];
     const visibleClusters: ScooterCluster[] = [];
-    if (!viewportBounds) return { providerCounts, visibleVehicles, visibleClusters, totalCount: 0 };
+    if (!viewportBounds) return { providerCounts, scooterCounts, bikeCounts, visibleVehicles, visibleClusters, totalCount: 0 };
 
     for (const vehicle of vehicles) {
       if (!showsVehicle(vehicleMode, vehicle)) continue;
@@ -632,7 +653,9 @@ export default function Home() {
       if (!reachesMinimum(vehicle)) continue;
 
       providerCounts[vehicle.provider] = (providerCounts[vehicle.provider] ?? 0) + 1;
-      if (enabledProviders.has(vehicle.provider)) visibleVehicles.push(vehicle);
+      const kindCounts = vehicle.vehicle_type === undefined ? scooterCounts : bikeCounts;
+      kindCounts[vehicle.provider] = (kindCounts[vehicle.provider] ?? 0) + 1;
+      if (vehicleTicked(vehicle, ticks)) visibleVehicles.push(vehicle);
     }
 
     if (clustered) {
@@ -641,11 +664,9 @@ export default function Home() {
         for (const [provider, count] of Object.entries(cluster.providers)) {
           providerCounts[provider] = (providerCounts[provider] ?? 0) + count;
         }
-        const providers = Object.fromEntries(
-          Object.entries(cluster.providers).filter(([provider]) => enabledProviders.has(provider))
-        );
-        const count = Object.values(providers).reduce((total, value) => total + value, 0);
-        if (count > 0) visibleClusters.push({ ...cluster, count, providers });
+        countClusterKinds(cluster, vehicleMode, scooterCounts, bikeCounts);
+        const ticked = tickedCluster(cluster, vehicleMode, ticks);
+        if (ticked) visibleClusters.push(ticked);
       }
     }
 
@@ -653,12 +674,12 @@ export default function Home() {
       (total, cluster) => total + cluster.count,
       0
     );
-    return { providerCounts, visibleVehicles, visibleClusters, totalCount };
+    return { providerCounts, scooterCounts, bikeCounts, visibleVehicles, visibleClusters, totalCount };
   }, [
     clusters,
-    enabledProviders,
     reachesMinimum,
     responseMeta?.mode,
+    ticks,
     vehicleMode,
     vehicles,
     viewportBounds,
@@ -676,22 +697,19 @@ export default function Home() {
       if (!viewportContainsPoint(viewportBounds, vehicle.lat, vehicle.lng)) continue;
       if (!reachesMinimum(vehicle)) continue;
       byProvider[vehicle.provider] = (byProvider[vehicle.provider] ?? 0) + 1;
-      if (enabledProviders.has(vehicle.provider)) visibleVehicles.push(vehicle);
+      if (vehicleTicked(vehicle, ticks)) visibleVehicles.push(vehicle);
     }
     if (responseMeta?.mode === 'clusters') {
       for (const cluster of lastSeenClusters) {
         if (!viewportContainsPoint(viewportBounds, cluster.lat, cluster.lng)) continue;
         for (const [provider, value] of Object.entries(cluster.providers)) byProvider[provider] = (byProvider[provider] ?? 0) + value;
-        const providers = Object.fromEntries(
-          Object.entries(cluster.providers).filter(([provider]) => enabledProviders.has(provider))
-        );
-        const count = Object.values(providers).reduce((total, value) => total + value, 0);
-        if (count > 0) visibleClusters.push({ ...cluster, count, providers });
+        const ticked = tickedCluster(cluster, vehicleMode, ticks);
+        if (ticked) visibleClusters.push(ticked);
       }
     }
     const count = visibleVehicles.length + visibleClusters.reduce((total, cluster) => total + cluster.count, 0);
     return { visibleVehicles, visibleClusters, count, byProvider };
-  }, [enabledProviders, lastSeenClusters, lastSeenVehicles, reachesMinimum, responseMeta?.mode, vehicleMode, viewportBounds]);
+  }, [lastSeenClusters, lastSeenVehicles, reachesMinimum, responseMeta?.mode, ticks, vehicleMode, viewportBounds]);
 
   // Zoomed out, a country, a state or province, or neighbouring cities are drawn as one total.
   const mapClusters = useMemo(() => {
@@ -716,9 +734,9 @@ export default function Home() {
   // spots turned off in the filters.
   const visibleParking = useMemo<ParkingLocation[]>(() => {
     if (!parkingOn || !viewportBounds || viewportZoom < PARKING_MIN_ZOOM) return [];
-    return parking.filter(location => enabledProviders.has(location.provider) &&
+    return parking.filter(location => shownProviders.has(location.provider) &&
       viewportContainsPoint(viewportBounds, location.lat, location.lng));
-  }, [enabledProviders, parking, parkingOn, viewportBounds, viewportZoom]);
+  }, [parking, parkingOn, shownProviders, viewportBounds, viewportZoom]);
 
   // A bike station's sign from the zoom where bikes get their initials, as bays, and a docked share's from zoom 16: only
   // of the providers switched on, in view, never with scooters alone (docs/bikes-beta.md, "Stations"), and no app's
@@ -727,8 +745,8 @@ export default function Home() {
   const visibleStations = useMemo<BikeStation[]>(() => {
     if (!viewportBounds || viewportZoom < DOCKED_SHARE_ZOOM || vehicleMode === 'scooter') return [];
     return stations.filter(station => drawsStationSign(station, viewportZoom, parkingOn) &&
-      enabledProviders.has(station.provider) && viewportContainsPoint(viewportBounds, station.lat, station.lng));
-  }, [enabledProviders, parkingOn, stations, vehicleMode, viewportBounds, viewportZoom]);
+      enabledBikeProviders.has(station.provider) && viewportContainsPoint(viewportBounds, station.lat, station.lng));
+  }, [enabledBikeProviders, parkingOn, stations, vehicleMode, viewportBounds, viewportZoom]);
 
   // The scooter walked to, as the latest data has it. Some feeds give a scooter a
   // new id on each read, others now and then (below): one of the same app
@@ -827,22 +845,22 @@ export default function Home() {
   const selectedParking = useMemo<SelectedParking | null>(() => {
     if (selectedParkingId === null) return null;
     const bay = walkedParking ?? visibleParking.find(location => location.id === selectedParkingId);
-    if (!bay || (!enabledProviders.has(bay.provider) && !(walkOnMap && bay === walkedParking))) return null;
+    if (!bay || (!shownProviders.has(bay.provider) && !(walkOnMap && bay === walkedParking))) return null;
     return { parking: bay, walk: alongRoute(walkEstimate(walkOrigin, bay.lat, bay.lng), routeRemainingM) };
-  }, [enabledProviders, routeRemainingM, selectedParkingId, visibleParking, walkOnMap, walkOrigin, walkedParking]);
+  }, [shownProviders, routeRemainingM, selectedParkingId, visibleParking, walkOnMap, walkOrigin, walkedParking]);
 
   const selectedStation = useMemo<SelectedStation | null>(() => {
     if (selectedStationId === null) return null;
     const station = walkedStation ?? visibleStations.find(candidate => candidate.id === selectedStationId);
-    if (!station || (!enabledProviders.has(station.provider) && !(walkOnMap && station === walkedStation))) return null;
+    if (!station || (!enabledBikeProviders.has(station.provider) && !(walkOnMap && station === walkedStation))) return null;
     return { station, walk: alongRoute(walkEstimate(walkOrigin, station.lat, station.lng), routeRemainingM) };
-  }, [enabledProviders, routeRemainingM, selectedStationId, visibleStations, walkOnMap, walkOrigin, walkedStation]);
+  }, [enabledBikeProviders, routeRemainingM, selectedStationId, visibleStations, walkOnMap, walkOrigin, walkedStation]);
 
   const selectedVehicle = useMemo<SelectedVehicle | null>(() => {
     if (!selectedVehicleKey) return null;
     const vehicle = walkedVehicle ??
       viewportData.visibleVehicles.find(candidate => vehicleKey(candidate) === selectedVehicleKey);
-    if (!vehicle || (!enabledProviders.has(vehicle.provider) && !(walkOnMap && vehicle === walkedVehicle))) return null;
+    if (!vehicle || (!vehicleTicked(vehicle, ticks) && !(walkOnMap && vehicle === walkedVehicle))) return null;
     return {
       vehicle,
       walk: alongRoute(walkEstimate(walkOrigin, vehicle.lat, vehicle.lng), routeRemainingM),
@@ -850,7 +868,7 @@ export default function Home() {
       curfew: isBike(vehicle) ? null : activeCurfew([vehicle.lat, vehicle.lng], now, rules.curfews),
       choice: chosenVehicleKey ?? selectedVehicleKey,
     };
-  }, [chosenVehicleKey, enabledProviders, now, routeRemainingM, rules.curfews, selectedVehicleKey, viewportData.visibleVehicles, walkOnMap, walkOrigin,
+  }, [chosenVehicleKey, now, routeRemainingM, rules.curfews, selectedVehicleKey, ticks, viewportData.visibleVehicles, walkOnMap, walkOrigin,
     walkedVehicle]);
 
   // The scooter that leads the dock: the nearest one shown, while single scooters are.
@@ -975,9 +993,31 @@ export default function Home() {
     coverage.providersForViewport(viewportBounds, modeKinds('bike')).length > 0,
   [coverage, vehicleMode, viewportBounds]);
   const showBikes = () => { track('vehicles_filter', { result: 'bike' }); chooseSetting('vehicles'); setVehicleMode('bike'); };
+  // The Filters sheet's lists of providers: with Scooters or Bikes chosen one, that type's ticks; with Both a group of
+  // each (Desk [552], design A), the scooters' as with Scooters chosen, the bikes' of the apps with bikes in view, their
+  // count whatever is ticked, and of the feeds of bikes alone.
+  const providerGroups = useMemo<ProviderGroup[]>(() => {
+    if (vehicleMode !== 'both') {
+      const bikes = vehicleMode === 'bike';
+      return [{ kind: bikes ? 'bike' : 'scooter', providers: availableProviders,
+        counts: bikes ? viewportData.bikeCounts : viewportData.scooterCounts, enabled: bikes ? enabledBikeProviders : enabledProviders }];
+    }
+    const scooterProviders = viewportBounds
+      ? [...new Set([...coverage ? coverage.providersForViewport(viewportBounds, modeKinds('scooter')) : responseMeta?.availableProviders ?? [],
+        ...Object.keys(viewportData.scooterCounts)])]
+      : Object.keys(PROVIDERS);
+    const bikeProviders = viewportBounds
+      ? [...new Set([...Object.keys(viewportData.bikeCounts), ...coverage ? coverage.bikeOnlyProvidersForViewport(viewportBounds) : []])]
+      : [];
+    return [
+      { kind: 'scooter', providers: scooterProviders, counts: viewportData.scooterCounts, enabled: enabledProviders },
+      { kind: 'bike', providers: bikeProviders, counts: viewportData.bikeCounts, enabled: enabledBikeProviders },
+    ];
+  }, [availableProviders, coverage, enabledBikeProviders, enabledProviders, responseMeta?.availableProviders, vehicleMode,
+    viewportBounds, viewportData.bikeCounts, viewportData.scooterCounts]);
   // Bikes, or both, count as a filter: Reset puts the map back to scooters.
   const hasActiveFilters = vehicleMode !== 'scooter' || appliedRange > 0 || !parkingOn ||
-    availableProviders.some(provider => !enabledProviders.has(provider));
+    providerGroups.some(group => group.providers.some(provider => !group.enabled.has(provider)));
 
   // On the right side of the 180° line when the view crosses it.
   const viewportCenter = useMemo<[number, number] | null>(() => viewportBounds && boundsCenter(viewportBounds), [viewportBounds]);
@@ -1044,7 +1084,7 @@ export default function Home() {
     seasonalPause: vehicleMode === 'bike' ? undefined : coverage?.seasonalPause,
     providerCounts: viewportData.providerCounts,
     providersInView: loadedProviders,
-    enabledProviders,
+    enabledProviders: shownProviders,
     minRange: appliedRange,
     vehicles: vehicleMode,
     unfilteredCount,
@@ -1211,16 +1251,21 @@ export default function Home() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [desktop]);
 
+  // A chip of the dock or a row of the desktop legend: the chosen mode's ticks, or with Both both types' together,
+  // judged by the providers on in either (Desk [552]).
   const handleQuickProviderToggle = (provider: string) => {
     track('provider_filter', { provider, source: 'quick' });
-    setEnabledProviders(current => {
-      if (current.size === 1 && current.has(provider)) return new Set(Object.keys(PROVIDERS));
-      if (availableProviders.every(key => current.has(key))) return new Set([provider]);
-      const next = new Set(current);
+    const current = shownProviders;
+    let next: Set<string>;
+    if (current.size === 1 && current.has(provider)) next = new Set(Object.keys(PROVIDERS));
+    else if (availableProviders.every(key => current.has(key))) next = new Set([provider]);
+    else {
+      next = new Set(current);
       if (next.has(provider)) next.delete(provider);
       else next.add(provider);
-      return next;
-    });
+    }
+    if (vehicleMode !== 'bike') setEnabledProviders(next);
+    if (vehicleMode !== 'scooter') setEnabledBikeProviders(new Set(next));
   };
 
   return (
@@ -1379,8 +1424,7 @@ export default function Home() {
         vehicles={vehicleMode}
         batteryRanges={batteryRanges}
         enabledProviders={enabledProviders}
-        availableProviders={availableProviders}
-        providerCounts={viewportData.providerCounts}
+        providerGroups={providerGroups}
         downProviders={providerHealth({
           meta: responseMeta,
           viewportProviders: availableProviders,

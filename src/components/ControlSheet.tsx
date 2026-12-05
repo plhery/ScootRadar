@@ -10,6 +10,7 @@ import { formatMinimumRange, rangeFilterHelp, rangeScale, rangeSteps, rangeSteps
 import { SITE } from '@/lib/site';
 import { isSingular } from '@/lib/uiText';
 import { showsBikes, VEHICLE_MODES, type VehicleMode } from '@/lib/vehicleMode';
+import type { ProviderGroup, ProviderKind } from '@/lib/providerKinds';
 import { vehicleWord } from '@/lib/vehicleWords';
 import { measurementSystem, type UnitsChoice } from '@/lib/walking';
 import { PROVIDERS, PROVIDER_KEYS } from '@/lib/types';
@@ -82,11 +83,14 @@ interface ControlSheetProps {
    * (response.batteryRanges): the line under the slider says what battery they need.
    */
   batteryRanges: Readonly<Record<string, number>>;
-  enabledProviders: Set<string>;
-  /** Providers that operate in the viewport. */
-  availableProviders: string[];
-  /** Scooters per provider in the viewport with the range minimum, whether or not the provider is switched on. */
-  providerCounts: Readonly<Record<string, number>>;
+  /** The providers whose scooters are shown, whose range help the slider gives. */
+  enabledProviders: ReadonlySet<string>;
+  /**
+   * The lists of providers: one, of the chosen type, with Scooters or Bikes chosen; with Both a list of each type
+   * under its own heading (Desk [552], design A). Each with the providers in view, its type's count of each in view
+   * with the range minimum whether or not it is ticked, and its ticks.
+   */
+  providerGroups: readonly ProviderGroup[];
   /** Providers that are not sharing data right now and so have nothing in view, from providerHealth(). */
   downProviders: readonly string[];
   hasActiveFilters: boolean;
@@ -103,7 +107,7 @@ interface ControlSheetProps {
   /** In metres, a whole step of the units in use, as the slider moves. */
   onMinRangeChange: (meters: number) => void;
   onVehiclesChange?: (vehicles: VehicleMode) => void;
-  onProviderToggle: (provider: string) => void;
+  onProviderToggle: (provider: string, kind: ProviderKind) => void;
   onResetFilters: () => void;
   onThemeChange: (theme: ThemeName) => void;
   onMapStyleChange: (style: MapStyleName) => void;
@@ -118,8 +122,7 @@ export default function ControlSheet({
   vehicles = 'scooter',
   batteryRanges,
   enabledProviders,
-  availableProviders,
-  providerCounts,
+  providerGroups,
   downProviders,
   hasActiveFilters,
   showCount,
@@ -198,18 +201,19 @@ export default function ControlSheet({
   // the slider started, after a drag away and back, is no choice and is not counted.
   const rangeCounting = useRef<ReturnType<typeof setTimeout>>(undefined);
   const rangeStart = useRef<number | null>(null);
-  // In catalogue order, as the iOS filters list them.
-  const providers = PROVIDER_KEYS.filter(key => availableProviders.includes(key)).map(key => {
-    const count = providerCounts[key] ?? 0;
-    return {
+  // In catalogue order, as the iOS filters list them. With Both, a group without a provider is left out, heading and all.
+  const groups = providerGroups.map(group => ({
+    kind: group.kind,
+    providers: PROVIDER_KEYS.filter(key => group.providers.includes(key)).map(key => ({
       key,
       ...PROVIDERS[key],
-      count,
-      enabled: enabledProviders.has(key),
+      count: group.counts[key] ?? 0,
+      enabled: group.enabled.has(key),
       // Like the dashed chip in the dock.
       down: downProviders.includes(key),
-    };
-  });
+    })),
+  })).filter((group, _, all) => all.length === 1 || group.providers.length > 0);
+  const grouped = providerGroups.length > 1;
 
   return (
     <ModalSheet
@@ -319,42 +323,59 @@ export default function ControlSheet({
           </section>
           <section className="settings-section">
             <h3>{t('filter.providers')}</h3>
-            <div className="settings-group provider-options" role="group" aria-label={t('filter.providers')}>
-              {/* No provider operates in this part of the map. */}
-              {providers.length === 0 && <p className="provider-none">{t(vehicleWord('coverage.title', vehicles))}</p>}
-              {providers.map((provider) => (
-                <button
-                  key={provider.key}
-                  type="button"
-                  className={provider.down ? 'provider-down' : undefined}
-                  aria-pressed={provider.enabled}
-                  aria-label={provider.down
-                    ? t('dock.down.chip', { name: provider.name })
-                    : t('providers.toggleLabel', {
-                        name: provider.name,
-                        count: formatNumber(provider.count),
-                        state: t(provider.enabled ? 'providers.selected' : 'providers.notSelected'),
-                      })}
-                  onClick={tap(() => onProviderToggle(provider.key))}
-                >
-                  <span
-                    className="provider-symbol"
-                    style={{ '--provider-color': providerSurfaceColor(provider.key, provider.color) } as CSSProperties}
-                  >
-                    {provider.initial}
-                  </span>
-                  <span className="provider-copy">
-                    <span>{provider.name}</span>
-                    {provider.down && <span className="provider-note">{t('filter.down')}</span>}
-                  </span>
-                  {!provider.down && <span className="provider-count">{formatNumber(provider.count)}</span>}
-                  {/* A check when shown, an empty circle when hidden, a dashed one when chosen but without data. */}
-                  <span className="provider-check">
-                    {provider.enabled && !provider.down && <Icon name="check" size={14} />}
-                  </span>
-                </button>
-              ))}
-            </div>
+            {/* No provider operates in this part of the map. */}
+            {groups.every(group => group.providers.length === 0) && (
+              <div className="settings-group provider-options" role="group" aria-label={t('filter.providers')}>
+                <p className="provider-none">{t(vehicleWord('coverage.title', vehicles))}</p>
+              </div>
+            )}
+            {groups.filter(group => group.providers.length > 0).map(group => {
+              const heading = t(group.kind === 'bike' ? 'filter.bikes' : 'filter.scooters');
+              return (
+                <div key={group.kind} className="provider-group">
+                  {grouped && (
+                    <h4 className="provider-kind">
+                      <Icon name={group.kind} size={14} />
+                      {heading}
+                    </h4>
+                  )}
+                  <div className="settings-group provider-options" role="group" aria-label={grouped ? heading : t('filter.providers')}>
+                    {group.providers.map((provider) => (
+                      <button
+                        key={provider.key}
+                        type="button"
+                        className={provider.down ? 'provider-down' : undefined}
+                        aria-pressed={provider.enabled}
+                        aria-label={provider.down
+                          ? t('dock.down.chip', { name: provider.name })
+                          : t('providers.toggleLabel', {
+                              name: provider.name,
+                              count: formatNumber(provider.count),
+                              state: t(provider.enabled ? 'providers.selected' : 'providers.notSelected'),
+                            })}
+                        onClick={tap(() => onProviderToggle(provider.key, group.kind))}
+                      >
+                        <span
+                          className="provider-symbol"
+                          style={{ '--provider-color': providerSurfaceColor(provider.key, provider.color) } as CSSProperties}
+                        >
+                          {provider.initial}
+                        </span>
+                        <span className="provider-copy">
+                          <span>{provider.name}</span>
+                          {provider.down && <span className="provider-note">{t('filter.down')}</span>}
+                        </span>
+                        {!provider.down && <span className="provider-count">{formatNumber(provider.count)}</span>}
+                        {/* A check when shown, an empty circle when hidden, a dashed one when chosen but without data. */}
+                        <span className="provider-check">
+                          {provider.enabled && !provider.down && <Icon name="check" size={14} />}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
           </section>
         </>
       ) : view === 'credits' ? (

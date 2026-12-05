@@ -77,21 +77,21 @@ vi.mock('@/components/SearchIsland', () => ({ default: ({
   {recentPlace && <button onClick={onForgetRecent}>Forget the recent place</button>}
   <span data-testid="cities">{nearbyCities.map(city => city.city).join(', ')}</span></> }));
 vi.mock('@/components/ControlSheet', () => ({ default: ({
-  showCount, providerCounts, downProviders, hasActiveFilters, theme, mapStyle, minRange, batteryRanges,
+  showCount, providerGroups, downProviders, hasActiveFilters, theme, mapStyle, minRange, batteryRanges,
   onProviderToggle, onMinRangeChange, onResetFilters, onThemeChange, onMapStyleChange, open, onClose,
 }: {
   open: boolean; onClose: () => void;
-  showCount: number | null; providerCounts: Record<string, number>; downProviders: string[]; hasActiveFilters: boolean;
+  showCount: number | null; providerGroups: { counts: Record<string, number> }[]; downProviders: string[]; hasActiveFilters: boolean;
   theme: string; mapStyle: string; minRange: number; batteryRanges: Record<string, number>;
-  onProviderToggle: (provider: string) => void;
+  onProviderToggle: (provider: string, kind: 'scooter' | 'bike') => void;
   onMinRangeChange: (meters: number) => void; onResetFilters: () => void;
   onThemeChange: (theme: string) => void; onMapStyleChange: (style: string) => void;
-}) => <><button onClick={() => onProviderToggle('lime')}>Lime in the filters</button>
+}) => <><button onClick={() => onProviderToggle('lime', 'scooter')}>Lime in the filters</button>
   <button onClick={() => onMinRangeChange(5000)}>At least 5 km in the filters</button>
   <button onClick={onResetFilters}>Reset the filters</button>
   <span data-testid="minimums">{`range ${minRange}`}</span>
   <span data-testid="battery-ranges">{JSON.stringify(batteryRanges)}</span>
-  <span data-testid="filters">{JSON.stringify({ show: showCount, counts: providerCounts, down: downProviders, active: hasActiveFilters })}</span>
+  <span data-testid="filters">{JSON.stringify({ show: showCount, counts: providerGroups[0]?.counts ?? {}, down: downProviders, active: hasActiveFilters })}</span>
   {['auto', 'light', 'dark'].map(name => <button key={name} onClick={() => onThemeChange(name)}>Appearance {name}</button>)}
   {['calm', 'detailed'].map(name => <button key={name} onClick={() => onMapStyleChange(name)}>Map {name}</button>)}
   <span data-testid="settings">{theme} {mapStyle}</span>

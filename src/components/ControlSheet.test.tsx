@@ -13,14 +13,14 @@ vi.mock('@/lib/analytics', () => ({ track: vi.fn() }));
 type Props = React.ComponentProps<typeof ControlSheet>;
 
 function sheetProps(overrides: Partial<Props> = {}): Props {
+  const enabledProviders = overrides.enabledProviders ?? new Set(PROVIDER_KEYS);
   return {
     open: true,
     panel: 'filters',
     minRange: 0,
     batteryRanges: {},
-    enabledProviders: new Set(PROVIDER_KEYS),
-    availableProviders: ['lime', 'bird', 'dott', 'bolt'],
-    providerCounts: { bolt: 4, dott: 2, lime: 1200 },
+    enabledProviders,
+    providerGroups: [{ kind: 'scooter', providers: ['lime', 'bird', 'dott', 'bolt'], counts: { bolt: 4, dott: 2, lime: 1200 }, enabled: enabledProviders }],
     downProviders: [],
     hasActiveFilters: false,
     showCount: 14,
@@ -239,7 +239,38 @@ describe('ControlSheet filters', () => {
     expect(rows.map(row => row.querySelector('.provider-check svg') !== null)).toEqual([true, true, false, true]);
 
     fireEvent.click(rows[2]);
-    expect(props.onProviderToggle).toHaveBeenCalledExactlyOnceWith('dott');
+    expect(props.onProviderToggle).toHaveBeenCalledExactlyOnceWith('dott', 'scooter');
+  });
+
+  it('lists the providers of each type under its own heading with Both chosen, an app with both types in each', () => {
+    const scooters = new Set(PROVIDER_KEYS);
+    const bikes = new Set(PROVIDER_KEYS.filter(provider => provider !== 'publibike'));
+    const { props } = renderSheet({
+      vehicles: 'both',
+      providerGroups: [
+        { kind: 'scooter', providers: ['publibike', 'bolt', 'lime'], counts: { bolt: 95, lime: 120, publibike: 118 }, enabled: scooters },
+        { kind: 'bike', providers: ['publibike', 'lime'], counts: { lime: 66, publibike: 339 }, enabled: bikes },
+      ],
+    });
+    expect(screen.getAllByRole('heading', { level: 4 }).map(heading => heading.textContent)).toEqual(['Scooters', 'Bikes']);
+    const scooterRows = within(screen.getByRole('group', { name: 'Scooters' })).getAllByRole('button');
+    const bikeRows = within(screen.getByRole('group', { name: 'Bikes' })).getAllByRole('button');
+    expect(scooterRows.map(row => row.getAttribute('aria-label'))).toEqual(['Bolt, 95. Shown.', 'Lime, 120. Shown.', 'PubliBike / Velospot, 118. Shown.']);
+    expect(bikeRows.map(row => row.getAttribute('aria-label'))).toEqual(['Lime, 66. Shown.', 'PubliBike / Velospot, 339. Hidden.']);
+    fireEvent.click(bikeRows[1]);
+    expect(props.onProviderToggle).toHaveBeenCalledExactlyOnceWith('publibike', 'bike');
+  });
+
+  it('leaves out, with Both chosen, a type no provider has in view, heading and all', () => {
+    renderSheet({
+      vehicles: 'both',
+      providerGroups: [
+        { kind: 'scooter', providers: ['bolt'], counts: { bolt: 4 }, enabled: new Set(PROVIDER_KEYS) },
+        { kind: 'bike', providers: [], counts: {}, enabled: new Set(PROVIDER_KEYS) },
+      ],
+    });
+    expect(screen.getAllByRole('heading', { level: 4 }).map(heading => heading.textContent)).toEqual(['Scooters']);
+    expect(screen.queryByRole('group', { name: 'Bikes' })).toBeNull();
   });
 
   it('says that a provider is not sharing data instead of counting it, and keeps it a choice', () => {
@@ -257,11 +288,11 @@ describe('ControlSheet filters', () => {
     expect(lime).toHaveAccessibleName(`Lime, ${grouped(1200)}. Shown.`);
 
     fireEvent.click(bird);
-    expect(props.onProviderToggle).toHaveBeenCalledExactlyOnceWith('bird');
+    expect(props.onProviderToggle).toHaveBeenCalledExactlyOnceWith('bird', 'scooter');
   });
 
   it('says so where no provider operates', () => {
-    renderSheet({ availableProviders: [], providerCounts: {}, showCount: 0 });
+    renderSheet({ providerGroups: [{ kind: 'scooter', providers: [], counts: {}, enabled: new Set() }], showCount: 0 });
     const group = screen.getByRole('group', { name: 'Providers' });
     expect(within(group).queryAllByRole('button')).toHaveLength(0);
     expect(group).toHaveTextContent('No scooter data here yet');
@@ -392,7 +423,7 @@ describe('ControlSheet vehicles (bikes in beta)', () => {
   });
 
   it('says no data in the words of the mode where no provider operates', () => {
-    renderSheet({ vehicles: 'bike', availableProviders: [], providerCounts: {}, showCount: 0 });
+    renderSheet({ vehicles: 'bike', providerGroups: [{ kind: 'bike', providers: [], counts: {}, enabled: new Set() }], showCount: 0 });
     expect(screen.getByRole('group', { name: 'Providers' })).toHaveTextContent('No bike data here yet');
   });
 

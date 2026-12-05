@@ -1768,6 +1768,21 @@ svg {
   border-color: var(--ink-3);
   background: transparent;
 }
+/* With Both chosen, the providers in two groups, Scooters and Bikes, each under its type's small heading (Desk [552]). */
+.provider-group + .provider-group {
+  margin-top: 14px;
+}
+.provider-kind {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 6px 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
 .provider-none {
   display: flex;
   align-items: center;

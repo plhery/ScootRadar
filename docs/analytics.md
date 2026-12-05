@@ -98,7 +98,11 @@ What the events mean on the web:
   it asks for, its asks again with the scooters included; a 5xx the Worker sends
   for a server that is down is `status_` and its status too. The iOS app doesn't.
 - `provider_filter` comes with `source: quick` from the chips and the desktop
-  legend, and with `source: filters` and `enabled` from the Filters sheet.
+  legend, and with `source: filters` and `enabled` from the Filters sheet. From
+  the Filters sheet it also carries `kind`, `scooter` or `bike`, the type whose
+  tick it was, since a provider's scooters and bikes are ticked apart (Desk
+  [552], docs/bikes-beta.md; the website from 5 December 2026), so that a tick of
+  the Bikes group with Both chosen can be told from one of the Scooters group.
   `filters_reset` is Reset in that sheet or "Show all" on the card that says
   the filters hide every scooter.
 - `panel_close` closes Filters or Settings.

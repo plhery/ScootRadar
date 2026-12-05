@@ -112,3 +112,21 @@ export function providerOnlyToSave(providers: readonly string[], shown: Readonly
   const on = providers.filter(provider => shown.has(provider));
   return on.length === 1 ? on[0] : null;
 }
+
+/**
+ * The providers whose bikes a visitor turned off, apart from their scooters (Desk [552], design A, 5 December 2026):
+ * the Filters sheet's Bikes list, and its Bikes group with Both chosen. A provider the map adds later has its bikes on.
+ */
+export const BIKE_PROVIDERS_OFF_STORAGE_KEY = 'scooters-bike-providers-off';
+
+/**
+ * The providers whose bikes are kept off, among those the map has. Before the bikes had their own list, one list
+ * held both types: a visitor without one starts with the providers off for scooters (`scootersOff`, savedProvidersOff's)
+ * off for bikes too, and the two go their own ways from the first save.
+ */
+export function savedBikeProvidersOff(read: (key: string) => string | null, providers: readonly string[],
+  scootersOff: ReadonlySet<string> | null): Set<string> | null {
+  const off = stringList(read(BIKE_PROVIDERS_OFF_STORAGE_KEY));
+  if (off) return new Set(off.filter(provider => providers.includes(provider)));
+  return scootersOff ? new Set(scootersOff) : null;
+}

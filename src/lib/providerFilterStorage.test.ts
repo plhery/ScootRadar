@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { PROVIDERS } from '@/lib/types';
 import {
-  LEGACY_PROVIDERS_STORAGE_KEY, PROVIDER_ONLY_STORAGE_KEY, PROVIDERS_OF_NOVEMBER_2026, PROVIDERS_OFF_CHECKED_STORAGE_KEY,
-  PROVIDERS_OFF_STORAGE_KEY, providerOnlyToSave, providersOffToSave, savedProvidersOff,
+  BIKE_PROVIDERS_OFF_STORAGE_KEY, LEGACY_PROVIDERS_STORAGE_KEY, PROVIDER_ONLY_STORAGE_KEY, PROVIDERS_OF_NOVEMBER_2026, PROVIDERS_OFF_CHECKED_STORAGE_KEY,
+  PROVIDERS_OFF_STORAGE_KEY, providerOnlyToSave, providersOffToSave, savedBikeProvidersOff, savedProvidersOff,
 } from './providerFilterStorage';
 
 const BEFORE = ['bird', 'bolt', 'dott', 'hopp', 'lime', 'pony', 'publibike', 'voi'];
@@ -116,5 +116,25 @@ describe('a visitor who kept one provider before the map kept that choice', () =
   it('reads the list as kept where its one provider left on is no longer on the map', () => {
     const gone = FORTY.filter(provider => provider !== 'zippy');
     expect(shown(gone, { [PROVIDERS_OFF_STORAGE_KEY]: JSON.stringify(gone) })).toEqual([]);
+  });
+});
+
+describe('the providers whose bikes a visitor keeps off (Desk [552])', () => {
+  it('reads its own list, among the providers the map has', () => {
+    const read = reading({ [BIKE_PROVIDERS_OFF_STORAGE_KEY]: '["publibike","gone"]' });
+    expect(sorted(savedBikeProvidersOff(read, NOW, new Set(['bolt'])))).toEqual(['publibike']);
+  });
+
+  it('starts from the providers off for scooters where none was kept, and from none where neither was', () => {
+    expect(sorted(savedBikeProvidersOff(reading({}), NOW, new Set(['lime', 'voi'])))).toEqual(['lime', 'voi']);
+    expect(savedBikeProvidersOff(reading({}), NOW, null)).toBeNull();
+  });
+
+  it('keeps an empty list as every bike on, whatever is off for scooters', () => {
+    expect(sorted(savedBikeProvidersOff(reading({ [BIKE_PROVIDERS_OFF_STORAGE_KEY]: '[]' }), NOW, new Set(['lime'])))).toEqual([]);
+  });
+
+  it('falls back to the scooters\' list where its own cannot be read', () => {
+    expect(sorted(savedBikeProvidersOff(reading({ [BIKE_PROVIDERS_OFF_STORAGE_KEY]: '{' }), NOW, new Set(['dott'])))).toEqual(['dott']);
   });
 });

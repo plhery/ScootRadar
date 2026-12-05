@@ -25,8 +25,10 @@ export interface AnalyticsData {
   value?: number; count?: number; result?: string; style?: string;
   language?: string; target?: 'vehicle' | 'parking' | 'station'; direction?: 'in' | 'out';
   place?: 'map' | 'guide' | 'landing' | 'settings';
+  /** Of provider_filter from the Filters sheet, the type whose tick it is (Desk [552]). */
+  kind?: 'scooter' | 'bike';
 }
-const keys = new Set(['provider', 'enabled', 'source', 'value', 'count', 'result', 'style', 'language', 'target', 'direction', 'place']);
+const keys = new Set(['provider', 'enabled', 'source', 'value', 'count', 'result', 'style', 'language', 'target', 'direction', 'place', 'kind']);
 
 export function safeAnalyticsData(data: AnalyticsData): Record<string, string | number | boolean> {
   return Object.fromEntries(Object.entries(data).filter(([key, value]) => keys.has(key) && (
