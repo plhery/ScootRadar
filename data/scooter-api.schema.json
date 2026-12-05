@@ -381,6 +381,11 @@
         "providers": {
           "type": "object",
           "additionalProperties": { "type": "integer", "minimum": 1 }
+        },
+        "bikeProviders": {
+          "description": "Of providers, the bikes: each app's count of them in the group, for the filters to hide one app's bikes and keep its scooters (an app's scooters are providers[app] - bikeProviders[app]). Absent where the group holds none; the apps before it read every vehicle of the group as of its provider.",
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 1 }
         }
       }
     },

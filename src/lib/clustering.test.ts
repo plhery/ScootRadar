@@ -55,8 +55,25 @@ describe('web clustering', () => {
       vehicle('bird-2', 'bird', 47.39001, 8.57001),
     ], 15);
     const [bikes, scooters] = [...result.clusters].sort((a, b) => b.count - a.count);
-    expect(bikes).toMatchObject({ count: 3, bikes: 2, providers: { lime: 2, voi: 1 } });
+    expect(bikes).toMatchObject({ count: 3, bikes: 2, providers: { lime: 2, voi: 1 }, bikeProviders: { lime: 1, voi: 1 } });
     expect(scooters).not.toHaveProperty('bikes');
+    expect(scooters).not.toHaveProperty('bikeProviders');
+  });
+
+  it('adds up the bikes of the city totals it groups, by provider, and names none where they have none', () => {
+    const city = (id: string, lat: number, lng: number, providers: Record<string, number>, bikeProviders?: Record<string, number>) => ({
+      id: `city:fr:${id}`, city: id, lat, lng, count: Object.values(providers).reduce((a, b) => a + b, 0), providers,
+      ...(bikeProviders ? { bikes: Object.values(bikeProviders).reduce((a, b) => a + b, 0), bikeProviders } : {}),
+    });
+    const paris = city('Paris', 48.8566, 2.3522, { dott: 50, voi: 30 }, { dott: 50, voi: 10 });
+    const boulogne = city('Boulogne', 48.8397, 2.2399, { lime: 20, voi: 5 }, { voi: 5 });
+    const lyon = city('Lyon', 45.764, 4.8357, { lime: 40 });
+    const [group, other] = groupCityTotals([paris, boulogne, lyon], 6);
+    expect(group).toMatchObject({ count: 105, bikes: 65, bikeProviders: { dott: 50, voi: 15 }, providers: { dott: 50, voi: 35, lime: 20 } });
+    expect(other).not.toHaveProperty('bikes');
+    expect(other).not.toHaveProperty('bikeProviders');
+    const [france] = groupCityTotals([paris, boulogne, lyon], 4, () => 'France');
+    expect(france).toMatchObject({ count: 145, bikes: 65, bikeProviders: { dott: 50, voi: 15 } });
   });
 
   it('returns raw vehicles above the clustering threshold', () => {

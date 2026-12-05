@@ -58,6 +58,7 @@ export function clusterVehicles(vehicles: Vehicle[], zoom: number): ClusteredVeh
     }
 
     const providers: Record<string, number> = {};
+    const bikeProviders: Record<string, number> = {};
     let latitude = 0;
     let longitude = 0;
     let bikes = 0;
@@ -65,7 +66,10 @@ export function clusterVehicles(vehicles: Vehicle[], zoom: number): ClusteredVeh
       latitude += vehicle.lat;
       longitude += vehicle.lng;
       providers[vehicle.provider] = (providers[vehicle.provider] ?? 0) + 1;
-      if (vehicle.vehicle_type !== undefined) bikes++;
+      if (vehicle.vehicle_type !== undefined) {
+        bikes++;
+        bikeProviders[vehicle.provider] = (bikeProviders[vehicle.provider] ?? 0) + 1;
+      }
     }
     clusters.push({
       id,
@@ -74,6 +78,7 @@ export function clusterVehicles(vehicles: Vehicle[], zoom: number): ClusteredVeh
       count: cell.length,
       ...(bikes ? { bikes } : {}),
       providers,
+      ...(bikes ? { bikeProviders } : {}),
     });
   }
 
@@ -134,6 +139,17 @@ function sumProviders(totals: ScooterCluster[]): Record<string, number> {
   return providers;
 }
 
+/** The members' bikes, in all and by provider, as each total of them holds (none: neither). */
+function sumBikes(totals: ScooterCluster[]): Pick<ScooterCluster, 'bikes' | 'bikeProviders'> {
+  const bikeProviders: Record<string, number> = {};
+  let bikes = 0;
+  for (const total of totals) {
+    bikes += total.bikes ?? 0;
+    for (const [provider, count] of Object.entries(total.bikeProviders ?? {})) bikeProviders[provider] = (bikeProviders[provider] ?? 0) + count;
+  }
+  return { ...(bikes ? { bikes } : {}), ...(Object.keys(bikeProviders).length ? { bikeProviders } : {}) };
+}
+
 function byCount(a: ScooterCluster, b: ScooterCluster): number {
   return b.count - a.count || a.id.localeCompare(b.id);
 }
@@ -162,6 +178,7 @@ function countryTotals(cities: ScooterCluster[], countryName: (code: string) => 
       id, city: name, lat, lng,
       count: members.reduce((total, member) => total + member.count, 0),
       providers: sumProviders(members),
+      ...sumBikes(members),
       bounds: boundsOf(members),
     });
   }
@@ -187,7 +204,9 @@ function spaceApart(totals: CityGroup[], zoom: number): CityGroup[] {
 
     const names = members.map(member => member.city).filter((name): name is string => Boolean(name));
     groups.push({
+      // The head's bikes are among the members': where they have none, neither has it.
       ...head.total,
+      ...sumBikes(members),
       id: `group:${head.total.id}`,
       city: names.length > CITY_GROUP_NAMES ? `${names.slice(0, CITY_GROUP_NAMES).join(', ')}…` : names.join(', '),
       count: members.reduce((total, member) => total + member.count, 0),

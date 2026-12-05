@@ -1080,7 +1080,8 @@ describe('bikes beside scooters (docs/bikes-beta.md)', () => {
     const all = wide({ ...query, vehicleKinds: both, minBattery: 50 });
     expect(all.providers).toEqual({ dott: 4 });
     expect(all.bikeProviders).toEqual({ dott: 3 });
-    expect(all.clusters.find(group => group.city === 'Lyon')).toMatchObject({ count: 4, bikes: 3, providers: { dott: 4 } });
+    expect(all.clusters.find(group => group.city === 'Lyon')).toMatchObject({ count: 4, bikes: 3, providers: { dott: 4 }, bikeProviders: { dott: 3 } });
+    expect(wide(query).clusters.find(group => group.city === 'Lyon')).not.toHaveProperty('bikeProviders');
     expect(all.meta.totalVehicles).toBe(4);
   });
 

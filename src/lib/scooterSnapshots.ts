@@ -628,11 +628,13 @@ function overviewResponse(snapshot: MobilitySnapshot, query: FeedQuery, zoom: nu
     // Of every app, whichever the provider filter keeps.
     if (scooters) for (const provider of city.batteryOnly ?? []) batteryRanges[provider] = batteryFullRange(provider);
     const counts: Record<string, number> = {};
+    const cityBikeProviders: Record<string, number> = {};
     let cityBikes = 0;
     if (bikes) for (const [provider, count] of Object.entries(city.bikes!)) {
       if ((query.providers && !query.providers.has(provider)) || count <= 0) continue;
       // No minimum judges a bike.
       counts[provider] = count;
+      cityBikeProviders[provider] = count;
       providers[provider] = (providers[provider] ?? 0) + count;
       bikeProviders[provider] = (bikeProviders[provider] ?? 0) + count;
       cityBikes += count;
@@ -656,7 +658,7 @@ function overviewResponse(snapshot: MobilitySnapshot, query: FeedQuery, zoom: nu
     }
     const count = Object.values(counts).reduce((a, b) => a + b, 0);
     if (count) clusters.push({ id: `city:${city.id}`, city: city.city, lat: city.lat, lng: city.lng, count,
-      ...(cityBikes ? { bikes: cityBikes } : {}), providers: counts });
+      ...(cityBikes ? { bikes: cityBikes } : {}), providers: counts, ...(cityBikes ? { bikeProviders: cityBikeProviders } : {}) });
     for (const source of Object.keys(meta.sources) as Array<keyof typeof meta.sources>) {
       meta.sources[source] = joinStatus(meta.sources[source], city.sources[source] ?? 'skipped');
     }

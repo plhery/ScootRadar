@@ -18,6 +18,10 @@ is refused (400, "Unknown vehicle type").
 - `Vehicle.vehicle_type`: `"ebike"` (a bike with a motor) or `"bike"` (pedalled); absent for a scooter. A plain
   string, not an enum: an app shows a value it does not know as a bike.
 - `ScooterCluster.bikes`: of `count`, the bikes; absent for none. The city totals' groups have it too.
+- `ScooterCluster.bikeProviders` (since 5 December 2026, Desk [552]): of the group's `providers`, each app's bikes;
+  absent where the group holds none. An app's scooters in the group are `providers[app] - (bikeProviders[app] ?? 0)`,
+  so that the filters can hide one app's bikes and keep its scooters (PubliBike's, Lime's, Voi's) at every zoom. The
+  city totals and the groups the map makes of them (`groupCityTotals`) add them up, and their `bikes` with them.
 - `bikeProviders`: of `providers`, each app's bikes; absent where the answer has none. An app's scooters are
   `providers[app] - (bikeProviders[app] ?? 0)`.
 - `meta.totalVehicles` counts both kinds, as `providers` does.

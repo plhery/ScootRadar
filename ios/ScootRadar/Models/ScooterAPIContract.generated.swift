@@ -130,6 +130,7 @@ struct ScooterClusterPayload: Decodable, Sendable {
     let bikes: Int?
     let city: String?
     let providers: [String: Int]
+    let bikeProviders: [String: Int]?
 
     private enum CodingKeys: String, CodingKey {
         case id
@@ -139,6 +140,7 @@ struct ScooterClusterPayload: Decodable, Sendable {
         case bikes
         case city
         case providers
+        case bikeProviders
     }
 }
 

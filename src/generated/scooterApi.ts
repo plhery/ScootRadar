@@ -79,6 +79,7 @@ export interface ScooterCluster {
   bikes?: number;
   city?: string;
   providers: Record<string, number>;
+  bikeProviders?: Record<string, number>;
 }
 
 export interface ScooterResponseMeta {
