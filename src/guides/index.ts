@@ -410,6 +410,7 @@ import laatzenDe from './de/e-scooter-laatzen';
 import germeringDe from './de/e-scooter-germering';
 import ludwigsburgDe from './de/e-scooter-ludwigsburg';
 import hamburgEn from './en/e-scooters-hamburg';
+import santiagoEn from './en/e-scooters-santiago';
 
 export const GUIDES: readonly Guide[] = [
   swissRulesEn,
@@ -619,6 +620,7 @@ export const GUIDES: readonly Guide[] = [
   salfordEn,
   liegeFr,
   santiagoEs,
+  santiagoEn,
   saoPauloEn,
   helsinkiEn,
   gdanskEn,
