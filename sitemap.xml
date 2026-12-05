@@ -411,6 +411,15 @@
 <priority>0.7</priority>
 </url>
 <url>
+<loc>https://scootradar.com/guides/e-scooters-hamburg</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://scootradar.com/guides/e-scooters-hamburg" />
+<xhtml:link rel="alternate" hreflang="de" href="https://scootradar.com/de/ratgeber/e-scooter-hamburg" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://scootradar.com/guides/e-scooters-hamburg" />
+<lastmod>2026-12-05T00:00:00.000Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
 <loc>https://scootradar.com/guides/e-scooters-paris</loc>
 <xhtml:link rel="alternate" hreflang="en" href="https://scootradar.com/guides/e-scooters-paris" />
 <xhtml:link rel="alternate" hreflang="fr" href="https://scootradar.com/fr/guides/trottinette-libre-service-paris" />
@@ -1035,6 +1044,12 @@
 <priority>0.7</priority>
 </url>
 <url>
+<loc>https://scootradar.com/guides/e-scooters-faro</loc>
+<lastmod>2026-12-05T00:00:00.000Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
 <loc>https://scootradar.com/pt/guias/trotinetes-cascais</loc>
 <lastmod>2026-10-26T00:00:00.000Z</lastmod>
 <changefreq>monthly</changefreq>
@@ -1210,6 +1225,12 @@
 <url>
 <loc>https://scootradar.com/guides/e-scooters-vancouver</loc>
 <lastmod>2026-10-26T00:00:00.000Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://scootradar.com/guides/e-scooters-richmond-bc</loc>
+<lastmod>2026-12-05T00:00:00.000Z</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
@@ -1527,6 +1548,9 @@
 </url>
 <url>
 <loc>https://scootradar.com/de/ratgeber/e-scooter-hamburg</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://scootradar.com/guides/e-scooters-hamburg" />
+<xhtml:link rel="alternate" hreflang="de" href="https://scootradar.com/de/ratgeber/e-scooter-hamburg" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://scootradar.com/guides/e-scooters-hamburg" />
 <lastmod>2026-10-25T00:00:00.000Z</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
@@ -1743,7 +1767,19 @@
 </url>
 <url>
 <loc>https://scootradar.com/es/guias/scooters-electricos-santiago-chile</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://scootradar.com/guides/e-scooters-santiago" />
+<xhtml:link rel="alternate" hreflang="es" href="https://scootradar.com/es/guias/scooters-electricos-santiago-chile" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://scootradar.com/guides/e-scooters-santiago" />
 <lastmod>2026-10-25T00:00:00.000Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://scootradar.com/guides/e-scooters-santiago</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://scootradar.com/guides/e-scooters-santiago" />
+<xhtml:link rel="alternate" hreflang="es" href="https://scootradar.com/es/guias/scooters-electricos-santiago-chile" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://scootradar.com/guides/e-scooters-santiago" />
+<lastmod>2026-12-05T00:00:00.000Z</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
@@ -2458,6 +2494,12 @@
 <url>
 <loc>https://scootradar.com/guides/e-scooters-tauranga</loc>
 <lastmod>2026-10-31T00:00:00.000Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://scootradar.com/guides/e-scooters-napier</loc>
+<lastmod>2026-12-05T00:00:00.000Z</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
