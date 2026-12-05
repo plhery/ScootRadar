@@ -1015,9 +1015,10 @@ export default function Home() {
     ];
   }, [availableProviders, coverage, enabledBikeProviders, enabledProviders, responseMeta?.availableProviders, vehicleMode,
     viewportBounds, viewportData.bikeCounts, viewportData.scooterCounts]);
+  // A provider here turned off, of either type with Both chosen: the dock's "All" is then not selected.
+  const providersHidden = providerGroups.some(group => group.providers.some(provider => !group.enabled.has(provider)));
   // Bikes, or both, count as a filter: Reset puts the map back to scooters.
-  const hasActiveFilters = vehicleMode !== 'scooter' || appliedRange > 0 || !parkingOn ||
-    providerGroups.some(group => group.providers.some(provider => !group.enabled.has(provider)));
+  const hasActiveFilters = vehicleMode !== 'scooter' || appliedRange > 0 || !parkingOn || providersHidden;
 
   // On the right side of the 180° line when the view crosses it.
   const viewportCenter = useMemo<[number, number] | null>(() => viewportBounds && boundsCenter(viewportBounds), [viewportBounds]);
@@ -1085,6 +1086,7 @@ export default function Home() {
     providerCounts: viewportData.providerCounts,
     providersInView: loadedProviders,
     enabledProviders: shownProviders,
+    allProvidersOn: !providersHidden,
     minRange: appliedRange,
     vehicles: vehicleMode,
     unfilteredCount,
@@ -1258,7 +1260,7 @@ export default function Home() {
     const current = shownProviders;
     let next: Set<string>;
     if (current.size === 1 && current.has(provider)) next = new Set(Object.keys(PROVIDERS));
-    else if (availableProviders.every(key => current.has(key))) next = new Set([provider]);
+    else if (!providersHidden && availableProviders.every(key => current.has(key))) next = new Set([provider]);
     else {
       next = new Set(current);
       if (next.has(provider)) next.delete(provider);

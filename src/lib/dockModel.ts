@@ -58,10 +58,13 @@ function catalogueIndex(provider: string): number {
   return index < 0 ? PROVIDER_KEYS.length : index;
 }
 
-export function dockChips({ viewportProviders, providerCounts, enabledProviders, down, fadedCounts = {}, lastSeenProviders = {} }: {
+export function dockChips({ viewportProviders, providerCounts, enabledProviders, allProvidersOn = true, down, fadedCounts = {},
+  lastSeenProviders = {} }: {
   viewportProviders: readonly string[];
   providerCounts: Readonly<Record<string, number>>;
   enabledProviders: ReadonlySet<string>;
+  /** DockInput's: false holds "All" unselected whatever enabledProviders has. */
+  allProvidersOn?: boolean;
   /** Providers that are not sharing data, from providerHealth(). */
   down: readonly string[];
   fadedCounts?: Readonly<Record<string, number>>;
@@ -70,7 +73,7 @@ export function dockChips({ viewportProviders, providerCounts, enabledProviders,
   const keys = [...new Set(viewportProviders)]
     .filter(key => PROVIDERS[key])
     .sort((a, b) => catalogueIndex(a) - catalogueIndex(b));
-  const allSelected = keys.every(key => enabledProviders.has(key));
+  const allSelected = allProvidersOn && keys.every(key => enabledProviders.has(key));
   const chips = keys.map((provider): DockChip => {
     const count = providerCounts[provider] ?? 0;
     const enabled = enabledProviders.has(provider);
@@ -243,6 +246,12 @@ export interface DockInput {
    */
   providersInView: ReadonlySet<string> | null;
   enabledProviders: ReadonlySet<string>;
+  /**
+   * With Both chosen, false while one type of a provider here is off and the other on, as PubliBike's bikes off and its
+   * scooters on (Desk [552]): its chip is on, as enabledProviders holds the providers on in either type, but "All" is
+   * not selected, since the map does not show every vehicle. True or absent otherwise.
+   */
+  allProvidersOn?: boolean;
   /** In metres, as FilterState has it; 0 or absent for none. */
   minRange?: number;
   /** From unfilteredCountInView(). */

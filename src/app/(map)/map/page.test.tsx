@@ -1707,10 +1707,15 @@ it('lists the providers of each type apart with Both chosen, and hides one app\'
   expect(bikes).toMatchObject({ kind: 'bike', counts: { lime: 1, publibike: 2 }, off: [] });
   expect(bikes.providers).toEqual(expect.arrayContaining(['lime', 'publibike']));
   expect(screen.getByTestId('vehicles')).toHaveTextContent('4');
+  const all = () => screen.getByRole('button', { name: /^All providers/ });
+  expect(all()).toHaveAttribute('aria-pressed', 'true');
 
   // Lime's bikes off: its scooter stays, PubliBike's bikes too, and the choice is kept apart from the scooters'.
   fireEvent.click(screen.getByRole('button', { name: 'Lime bikes in the filters' }));
   expect(screen.getByTestId('vehicles')).toHaveTextContent('3');
+  // Lime's chip stays on, its scooter shown, but the dock's All no longer says everything is.
+  expect(screen.getByRole('button', { name: /^Lime, / })).toHaveAttribute('aria-pressed', 'true');
+  expect(all()).toHaveAttribute('aria-pressed', 'false');
   expect(groups()[1].off).toEqual(['lime']);
   expect(groups()[0].off).toEqual([]);
   expect(JSON.parse(localStorage.getItem('scooters-bike-providers-off')!)).toEqual(['lime']);

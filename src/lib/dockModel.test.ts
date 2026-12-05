@@ -519,6 +519,13 @@ describe('dock chips', () => {
     expect(providers.filter(chip => chip.enabled).map(chip => chip.provider)).toEqual(['voi', 'lime']);
   });
 
+  it('leaves "All" unselected, with Both chosen, while one type of a provider is off and its chip on (Desk [552])', () => {
+    const { providers, allSelected } = chips({ allProvidersOn: false });
+    expect(allSelected).toBe(false);
+    expect(providers.filter(chip => chip.selected).map(chip => chip.provider))
+      .toEqual(['voi', 'dott', 'lime', 'bolt', 'bird', 'hopp', 'publibike']);
+  });
+
   it('counts scooters of providers that are switched off in "All"', () => {
     expect(chips({ enabledProviders: new Set(['lime']) }).allCount).toBe(25);
   });
