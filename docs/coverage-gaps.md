@@ -1846,6 +1846,10 @@ Bonaire had feeds to add. Survey files are in
   operator still lists each region (Beam's regions, Bird's rider map, JET's
   city list), look for a notice from the operator or the city, and retire
   those it has left.
+- **15 December 2026:** GCOO Los Angeles (`gcoo_us_los_angeles`), which listed
+  3 scooters at most in the fortnight before and none since 30 November 2026.
+  Its "feed empty" alert is silenced in Grafana until 15 December, 08:00 UTC.
+  Then look for a notice and retire it if GCOO has left.
 - **17 December 2026:** Leoben (`dott_at_leoben`). Its council banned
   e-scooters from the town centre on 24 September 2026, then suspended the
   ban once the ministry held, under the 36th StVO-Novelle, that a pedestrian
@@ -1905,6 +1909,41 @@ Bonaire had feeds to add. Survey files are in
   town; Lime has no German market feed near it, so look for Lime's Ludwigsburg
   market and add it. Update the guide (`src/guides/de/e-scooter-ludwigsburg.ts`)
   with what each app shows.
+- **4 January 2027:** Bird's and Spin's departures. Bolt is buying Spin, which
+  leaves California with the deal, pending approval
+  ([SF Standard, 1 December 2026](https://sfstandard.com/2026/12/01/spin-ends-san-francisco-scooter-operations-plans-exit-california/)),
+  and Bird is leaving dozens of cities, every one in Italy and Spain among
+  them, and has asked some to pass its permits to Bolt
+  ([Gadget Review, 2 December 2026](https://www.gadgetreview.com/?p=435072)).
+  From 27 November to 5 December 2026 the US feeds listing scooters fell from
+  35 to 24 for Bird and from 35 to 21 for Spin, and Bird's from 11 to 5 in
+  Portugal, 7 to 2 in France and 5 to 2 in Spain, while its rider map kept
+  listing its other towns (Austin about 2,850, Charlotte about 900): not our
+  account. Twenty emptied from 28 November to 2 December: Bird Santa Monica,
+  Culver City, Long Beach (up to 989 scooters in the fortnight before),
+  Sacramento, Mesa, Scottsdale and St. Louis (`bird_us_santa_monica`,
+  `bird_us_culver_city`, `bird_us_app_long_beach`, `bird_us_app_sacramento`,
+  `bird_us_app_mesa`, `bird_us_app_scottsdale`, `bird_us_st_louis`); Spin Santa
+  Monica, SDSU, UC San Diego and Davis (`spin_us_app_santa_monica`,
+  `spin_us_app_sdsu`, `spin_us_san_diego`, `spin_us_davis`; Spin's own San
+  Diego feed listed none on 5 December); Bird Palermo (up to 1,388), Getafe,
+  Oviedo and Pájara (`bird_it_palermo`, `bird_es_app_getafe`,
+  `bird_es_app_oviedo`, `bird_es_pajara`); Bird Coimbra, Maia and Covilhã
+  (`bird_pt_coimbra`, `bird_pt_maia`, `bird_pt_app_covilha`); and Bird Agen and
+  Châlons-en-Champagne (`bird_fr_agen`, `bird_fr_chalonsenchampagne`). No
+  notice found names the Portuguese, French or Arizona towns or St. Louis.
+  Their "feed empty" alerts are silenced in Grafana until 4 January 2027,
+  08:00 UTC. Then retire those still empty, check that Bolt's town is on the
+  map where it took the permit, and update the guides that name Bird or Spin
+  there (Long Beach, San Diego, Santa Monica, Palermo, Coimbra).
+- **4 January 2027:** Dott Düsseldorf (`dott_de_dusseldorf`). The city gave its
+  three e-scooter and pedelec concessions to Lime, Bolt and Voi from 1
+  December 2026, for three years
+  ([Landeshauptstadt Düsseldorf](https://www.duesseldorf.de/medienportal/pressedienst-einzelansicht/pld/e-scooter-und-pedelec-sharing-neu-geregelt)),
+  and Dott's region has answered offline since 2 December (up to 1,060
+  scooters the fortnight before). Its "feed empty" alert is silenced in
+  Grafana until 4 January 2027, 08:00 UTC. Retire it and update the guide
+  (`src/guides/de/e-scooter-duesseldorf.ts`), which names Dott.
 - **Early January 2027:** Bird and Lime Lisboa. Lisboa's council approved on
   21 October 2026 ending its agreement with the operators and banning shared
   scooters from the municipality: after 10 days for the operators to answer
@@ -1969,6 +2008,12 @@ Bonaire had feeds to add. Survey files are in
   available, on 15 October 2026. Add it if it holds about ten available
   scooters that are ridden. Hopp Accra
   (`gh-accra`) too, whose 13 scooters were all disabled on 18 October.
+- **15 January 2027:** four college towns that emptied after Thanksgiving, with
+  the winter break next: Spin Stillwater, Fayetteville, Moscow and St. George
+  (`spin_us_stillwater`, `spin_us_fayetteville`, `spin_us_app_moscow`,
+  `spin_us_st_george`), from 29 November to 2 December 2026. Their "feed
+  empty" alerts are silenced in Grafana until 15 January 2027, 08:00 UTC. Read
+  them again as Auburn; Spin's sale to Bolt may end them too.
 - **January 2027:** Ballarat, whose Neuron scheme ended on 31 March 2026,
   chooses a new operator, and Rio de Janeiro accredits its operators under
   edital CCPAR 01/2026: see whether either publishes a feed.
@@ -2101,6 +2146,19 @@ Bonaire had feeds to add. Survey files are in
   silenced in Grafana until 1 April 2027, 08:00 UTC. Those still empty then
   are read again, and retired if their operator has left; those back give
   their dates, for a `seasonal` window the next winter.
+- **1 April 2027:** winter pauses with no season published, which emptied from
+  28 November to 2 December 2026: Bird Innsbruck (`bird_at_app_innsbruck`);
+  Bird Ogden and Spin Salt Lake City, Meridian and Greenwood Village
+  (`bird_us_app_ogden`, `spin_us_salt_lake_city`, `spin_us_meridian`,
+  `spin_us_app_greenwood_village`); Bolt's Lviv, Bila Tserkva, Cherkasy and
+  Uzhhorod (`bolt_ua_app_496`, `bolt_ua_app_1079`, `bolt_ua_app_1087`,
+  `bolt_ua_app_1131`) and Almaty (`bolt_kz_app_122`, up to 1,027 scooters), with
+  JET Almaty (`jet_kz_almaty`, up to 3,345); Ride Mobility Riga
+  (`ride_mobility_lv_riga`); Lime Deva (`lime_ro_app_deva`); Hopp Knurów
+  (`hopp_pl_knurow`); Hoppy Rijeka (`hoppy_hr_rijeka`); Ryde Herne
+  (`ryde_app_de_herne`, 2 scooters at most); and Voi Borås (`voi_se_app_282`,
+  up to 614), as Voi Gävle. Their "feed empty" alerts are silenced in Grafana
+  until 1 April 2027, 08:00 UTC, and are read again then as the entry above.
 - **1 April 2027:** Hoppy Zakynthos (`hoppy_gr_zakynthos`, ATOM 2198). It
   fell from 33 scooters on 24 October 2026 to none by 27 October, 18:00 UTC,
   as its season ended ([Greek feeds](greek-scooter-feeds.md)), with Kos and
@@ -2244,6 +2302,14 @@ Bonaire had feeds to add. Survey files are in
   Grafana until 1 May 2027, 08:00 UTC, as Ryde's and Dott's northern towns.
   Those back by then give their dates, for a `seasonal` window the next
   winter.
+- **1 May 2027:** northern winter pauses with no season published, which
+  emptied from 28 November to 2 December 2026: Bird Mississauga and Halifax
+  (`bird_ca_app_mississauga`, `bird_ca_halifax`; Halifax's pilot ran to 30
+  November, see December above) and Lime Edmonton (`lime_ca_edmonton`, up to
+  724); Dott Nokia and Porvoo (`dott_fi_nokia`, `dott_fi_porvoo`); and Ryde
+  Borås, Falun, Karlstad and Oulu (`ryde_app_se_boras`, `ryde_app_se_falun`,
+  `ryde_app_se_karlstad`, `ryde_app_fi_oulu`). Their "feed empty" alerts are
+  silenced in Grafana until 1 May 2027, 08:00 UTC, as the other northern towns.
 - **1 May 2027:** Lime Blackfalds and Lime Lacombe (`lime_ca_app_blackfalds`,
   `lime_ca_app_lacombe`), empty since 28 October 2026. They held 12 and 11
   scooters on 27 October and none in the collection of 28 October about 16:30
