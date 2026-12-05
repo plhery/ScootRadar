@@ -81,12 +81,16 @@ vi.mock('@/components/ControlSheet', () => ({ default: ({
   onProviderToggle, onMinRangeChange, onResetFilters, onThemeChange, onMapStyleChange, open, onClose,
 }: {
   open: boolean; onClose: () => void;
-  showCount: number | null; providerGroups: { counts: Record<string, number> }[]; downProviders: string[]; hasActiveFilters: boolean;
+  showCount: number | null; providerGroups: { kind: string; providers: readonly string[]; counts: Record<string, number>; enabled: ReadonlySet<string> }[];
+  downProviders: string[]; hasActiveFilters: boolean;
   theme: string; mapStyle: string; minRange: number; batteryRanges: Record<string, number>;
   onProviderToggle: (provider: string, kind: 'scooter' | 'bike') => void;
   onMinRangeChange: (meters: number) => void; onResetFilters: () => void;
   onThemeChange: (theme: string) => void; onMapStyleChange: (style: string) => void;
 }) => <><button onClick={() => onProviderToggle('lime', 'scooter')}>Lime in the filters</button>
+  <button onClick={() => onProviderToggle('lime', 'bike')}>Lime bikes in the filters</button>
+  <span data-testid="provider-groups">{JSON.stringify(providerGroups.map(group => ({ kind: group.kind,
+    providers: [...group.providers].sort(), counts: group.counts, off: group.providers.filter(provider => !group.enabled.has(provider)) })))}</span>
   <button onClick={() => onMinRangeChange(5000)}>At least 5 km in the filters</button>
   <button onClick={onResetFilters}>Reset the filters</button>
   <span data-testid="minimums">{`range ${minRange}`}</span>
@@ -1685,6 +1689,33 @@ it('tells the filters what the map will show, what each provider has in view and
   fireEvent.click(screen.getByRole('button', { name: 'Lime in the filters' }));
   expect(filters()).toEqual({ show: 0, counts: { lime: 1 }, down: ['bird'], active: true });
   expect(screen.queryByRole('button', { name: 'Voi: not sharing data right now' })).not.toBeInTheDocument();
+});
+
+it('lists the providers of each type apart with Both chosen, and hides one app\'s bikes and keeps its scooters (Desk [552])', async () => {
+  localStorage.setItem('scooters-params', JSON.stringify({ vehicles: 'scooter,bike' }));
+  const body = response();
+  const bike = (provider: string, id: string): Vehicle => ({ ...body.vehicles[0], provider, vehicle_id: id, vehicle_type: 'ebike' });
+  body.vehicles.push(bike('lime', 'lime-bike'), bike('publibike', 'pb-1'), bike('publibike', 'pb-2'));
+  body.providers = { lime: 2, publibike: 2 };
+  vi.stubGlobal('fetch', vi.fn(async () => Response.json(body)));
+  mount();
+  await act(async () => vi.advanceTimersByTimeAsync(180));
+  const groups = () => JSON.parse(screen.getByTestId('provider-groups').textContent!);
+  const [scooters, bikes] = groups();
+  expect(scooters).toMatchObject({ kind: 'scooter', counts: { lime: 1 }, off: [] });
+  expect(scooters.providers).toContain('lime');
+  expect(bikes).toMatchObject({ kind: 'bike', counts: { lime: 1, publibike: 2 }, off: [] });
+  expect(bikes.providers).toEqual(expect.arrayContaining(['lime', 'publibike']));
+  expect(screen.getByTestId('vehicles')).toHaveTextContent('4');
+
+  // Lime's bikes off: its scooter stays, PubliBike's bikes too, and the choice is kept apart from the scooters'.
+  fireEvent.click(screen.getByRole('button', { name: 'Lime bikes in the filters' }));
+  expect(screen.getByTestId('vehicles')).toHaveTextContent('3');
+  expect(groups()[1].off).toEqual(['lime']);
+  expect(groups()[0].off).toEqual([]);
+  expect(JSON.parse(localStorage.getItem('scooters-bike-providers-off')!)).toEqual(['lime']);
+  expect(JSON.parse(localStorage.getItem('scooters-providers-off')!)).toEqual([]);
+  expect(JSON.parse(screen.getByTestId('filters').textContent!).active).toBe(true);
 });
 
 it('counts and leads with only what a turned map shows, not the corners of its bounds', async () => {
