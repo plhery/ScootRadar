@@ -1061,13 +1061,16 @@ private actor StubAddressSearchSession: AddressSearchNetworkSession {
 
 @MainActor
 final class ScooterAnalyticsTests: XCTestCase {
-    func testPayloadExcludesSensitiveValuesAndPersistentIdentity() {
+    func testPayloadExcludesSensitiveValuesAndCarriesOnlyTheIdItIsGiven() {
         let payload = ScooterAnalytics.payload("rental_open", provider: "lime", value: 10,
             result: "47.123,8.456", target: "private address", screen: "/?lat=47.123")
         XCTAssertEqual(payload["url"] as? String, "/")
         XCTAssertEqual(payload["referrer"] as? String, "")
         XCTAssertEqual(payload["tag"] as? String, "ios")
+        // The install's id is ScooterAnalytics' to give (AnalyticsIdentityStoreTests).
         XCTAssertNil(payload["id"])
+        let id = "0b0c84d4-5b4f-4c3e-9a51-6f1f0e7a2b3c"
+        XCTAssertEqual(ScooterAnalytics.payload("refresh", id: id)["id"] as? String, id)
         let data = payload["data"] as? [String: Any]
         XCTAssertEqual(data?["provider"] as? String, "lime")
         XCTAssertEqual(data?["platform"] as? String, "ios")
@@ -1102,5 +1105,291 @@ final class ScooterAnalyticsTests: XCTestCase {
 
     func testPayloadGoesToTheAppsOwnWebsite() {
         XCTAssertEqual(ScooterAnalytics.payload(nil)["website"] as? String, "72c49567-e00d-4a92-bfaf-d1ae7b083fd8")
+    }
+
+    // The install's id, as ScooterAnalytics sends it (Android's AnalyticsIdentityStoreTest).
+
+    func testEveryEventCarriesTheInstallsIdAndOtherwiseItsPayload() async throws {
+        let store = identityStore()
+        let sent = AnalyticsSentEvents()
+        let analytics = makeAnalytics(identity: store, sent: sent)
+        analytics.track(screen: "/settings")
+        analytics.track("rental_open", provider: "lime", value: 3)
+        await analytics.waitForEvents()
+
+        let id = try XCTUnwrap(store.kept())
+        let sentPayloads = try payloads(await sent.bodies)
+        XCTAssertEqual(sentPayloads.map { $0["id"] as? String }, [id, id])
+        XCTAssertEqual(
+            NSDictionary(dictionary: sentPayloads[0]),
+            NSDictionary(dictionary: ScooterAnalytics.payload(nil, screen: "/settings", id: id))
+        )
+        var named = sentPayloads[1]
+        named["id"] = nil
+        XCTAssertEqual(
+            NSDictionary(dictionary: named),
+            NSDictionary(dictionary: ScooterAnalytics.payload("rental_open", provider: "lime", value: 3))
+        )
+    }
+
+    func testEachLaunchSendsTheSameIdUntilItIs395DaysOld() async throws {
+        let clock = AnalyticsTestClock(made)
+        let store = identityStore(clock: clock)
+        func launch() async throws -> String? {
+            let sent = AnalyticsSentEvents()
+            let analytics = makeAnalytics(identity: store, sent: sent)
+            analytics.track("refresh")
+            await analytics.waitForEvents()
+            return try payloads(await sent.bodies).first?["id"] as? String
+        }
+
+        let first = try await launch()
+        XCTAssertEqual(first?.count, 36)
+        clock.set(made.addingTimeInterval(200 * day))
+        let again = try await launch()
+        XCTAssertEqual(again, first)
+        clock.set(made.addingTimeInterval(395 * day))
+        let second = try await launch()
+        XCTAssertEqual(second?.count, 36)
+        XCTAssertNotEqual(second, first)
+    }
+
+    func testNoIdIsMadeWhileUsageIsNotSent() async {
+        let store = identityStore()
+        let sent = AnalyticsSentEvents()
+        let turnedOff = isolatedDefaults()
+        turnedOff.set(true, forKey: ScooterAnalytics.disabledKey)
+        // Turned off in Settings, or a build that does not send: a test, a preview, the Simulator without
+        // -analytics-smoke-test.
+        for analytics in [
+            makeAnalytics(defaults: turnedOff, identity: store, sent: sent),
+            makeAnalytics(identity: store, sends: false, sent: sent),
+            ScooterAnalytics(defaults: isolatedDefaults(), identity: store)
+        ] {
+            analytics.track()
+            analytics.track("refresh")
+            await analytics.waitForEvents()
+        }
+        XCTAssertFalse(FileManager.default.fileExists(atPath: store.file.path))
+        let count = await sent.count
+        XCTAssertEqual(count, 0)
+    }
+
+    func testTurningUsageOffDeletesTheIdAtOnceAndTurningItOnMakesANewOne() async throws {
+        let store = identityStore()
+        let sent = AnalyticsSentEvents()
+        let defaults = isolatedDefaults()
+        let analytics = makeAnalytics(defaults: defaults, identity: store, sent: sent)
+        analytics.track("refresh")
+        await analytics.waitForEvents()
+        let first = try XCTUnwrap(store.kept())
+
+        // Settings › About › Privacy.
+        defaults.set(true, forKey: ScooterAnalytics.disabledKey)
+        analytics.forgetId()
+        XCTAssertFalse(FileManager.default.fileExists(atPath: store.file.path))
+        analytics.track("refresh")
+        await analytics.waitForEvents()
+        let whileOff = await sent.count
+        XCTAssertEqual(whileOff, 1)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: store.file.path))
+
+        defaults.set(false, forKey: ScooterAnalytics.disabledKey)
+        analytics.track("refresh")
+        await analytics.waitForEvents()
+        let ids = try payloads(await sent.bodies).map { $0["id"] as? String }
+        XCTAssertEqual(ids.count, 2)
+        XCTAssertEqual(ids.first, first)
+        XCTAssertEqual(ids.last??.count, 36)
+        XCTAssertNotEqual(ids.last, first)
+        XCTAssertEqual(store.kept(), ids.last)
+    }
+
+    func testAnEventWaitingAsUsageIsTurnedOffDoesNotGo() async {
+        let store = identityStore()
+        let sent = AnalyticsSentEvents()
+        let defaults = isolatedDefaults()
+        let analytics = makeAnalytics(defaults: defaults, identity: store, sent: sent)
+        // The event waits for the main actor, which the test holds until it awaits.
+        analytics.track("refresh")
+        defaults.set(true, forKey: ScooterAnalytics.disabledKey)
+        analytics.forgetId()
+        await analytics.waitForEvents()
+        let count = await sent.count
+        XCTAssertEqual(count, 0)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: store.file.path))
+    }
+
+    private let made = Date(timeIntervalSince1970: 1_796_464_800) // 2026-12-05T10:00:00Z
+    private let day: TimeInterval = 24 * 60 * 60
+
+    /// A store in a directory of its own, deleted when the test ends.
+    private func identityStore(clock: AnalyticsTestClock? = nil) -> AnalyticsIdentityStore {
+        let directory = FileManager.default.temporaryDirectory
+            .appending(path: "AnalyticsIdentityStoreTests-\(UUID().uuidString)", directoryHint: .isDirectory)
+        addTeardownBlock { try? FileManager.default.removeItem(at: directory) }
+        guard let clock else { return AnalyticsIdentityStore(directory: directory) }
+        return AnalyticsIdentityStore(directory: directory, now: { clock.now })
+    }
+
+    private func isolatedDefaults() -> UserDefaults {
+        let suite = "ScooterAnalyticsTests-\(UUID().uuidString)"
+        addTeardownBlock { UserDefaults().removePersistentDomain(forName: suite) }
+        return UserDefaults(suiteName: suite)!
+    }
+
+    /// Analytics that sends, as a release build does, to a stand-in for Umami that keeps each event and answers {}.
+    private func makeAnalytics(defaults: UserDefaults? = nil, identity: AnalyticsIdentityStore, sends: Bool = true,
+                               sent: AnalyticsSentEvents) -> ScooterAnalytics {
+        ScooterAnalytics(defaults: defaults ?? isolatedDefaults(), identity: identity, sends: sends) { request in
+            await sent.append(request.httpBody)
+            let response = HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: "HTTP/1.1", headerFields: nil)!
+            return (Data("{}".utf8), response)
+        }
+    }
+}
+
+/// The install's analytics id as it is kept (Android's AnalyticsIdentityStoreTest): a random UUID, read back by each
+/// launch, replaced 395 days after it was made, deleted as usage is turned off, and kept outside the backups.
+final class AnalyticsIdentityStoreTests: XCTestCase {
+    private let made = Date(timeIntervalSince1970: 1_796_464_800) // 2026-12-05T10:00:00Z
+    private let day: TimeInterval = 24 * 60 * 60
+
+    func testTheIdIsARandomLowercaseUUIDThatTheNextLaunchReadsBack() throws {
+        let (store, _) = identityStore()
+        XCTAssertNil(store.kept())
+        let id = try XCTUnwrap(store.current())
+        XCTAssertEqual(id.count, 36)
+        XCTAssertNotNil(id.range(of: uuidV4, options: .regularExpression), id)
+        // Another store on the same file, as the app's next launch makes.
+        let next = AnalyticsIdentityStore(directory: store.directory)
+        XCTAssertEqual(next.kept(), id)
+        XCTAssertEqual(next.current(), id)
+        // Another install, or a new iPhone, has its own.
+        XCTAssertNotEqual(identityStore().store.current(), id)
+    }
+
+    func testItIsKeptOutsideBackupsWithWhenItWasMadeAndNothingElse() throws {
+        let (store, _) = identityStore()
+        let id = try XCTUnwrap(store.current())
+        let values = try URL(filePath: store.file.path).resourceValues(forKeys: [.isExcludedFromBackupKey])
+        XCTAssertEqual(values.isExcludedFromBackup, true)
+        let saved = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: store.file)) as? [String: Any])
+        XCTAssertEqual(Set(saved.keys), ["id", "created"])
+        XCTAssertEqual(saved["id"] as? String, id)
+        XCTAssertEqual(saved["created"] as? String, "2026-12-05T10:00:00Z")
+
+        // A new id is a new file, which is excluded again.
+        store.forget()
+        XCTAssertNotNil(store.current())
+        let again = try URL(filePath: store.file.path).resourceValues(forKeys: [.isExcludedFromBackupKey])
+        XCTAssertEqual(again.isExcludedFromBackup, true)
+
+        // The app's own file is in Application Support, not in UserDefaults or the caches.
+        let standard = try XCTUnwrap(AnalyticsIdentityStore.standard)
+        XCTAssertEqual(standard.file.lastPathComponent, "analytics-id-v1.json")
+        XCTAssertEqual(standard.directory.lastPathComponent, "Application Support")
+    }
+
+    func testANewIdComes395DaysAfterTheFirstWasMadeHoweverOftenItWasSent() throws {
+        let (store, clock) = identityStore()
+        let first = try XCTUnwrap(store.current())
+        // Sent every day: using it does not make it last longer.
+        for days in 1...394 {
+            clock.set(made.addingTimeInterval(Double(days) * day))
+            XCTAssertEqual(store.current(), first, "\(days)")
+        }
+        clock.set(made.addingTimeInterval(395 * day - 1))
+        XCTAssertEqual(store.current(), first)
+
+        clock.set(made.addingTimeInterval(395 * day))
+        XCTAssertNil(store.kept())
+        let second = try XCTUnwrap(store.current())
+        XCTAssertNotNil(second.range(of: uuidV4, options: .regularExpression))
+        XCTAssertNotEqual(second, first)
+        // The new one lasts 395 days from when it was made.
+        clock.set(made.addingTimeInterval((395 + 394) * day))
+        XCTAssertEqual(store.current(), second)
+    }
+
+    func testForgettingItDeletesItAndTheNextIdIsANewOne() throws {
+        let (store, _) = identityStore()
+        let first = try XCTUnwrap(store.current())
+        store.forget()
+        XCTAssertFalse(FileManager.default.fileExists(atPath: store.file.path))
+        XCTAssertNil(store.kept())
+        XCTAssertNotEqual(store.current(), first)
+    }
+
+    func testWhatCannotBeReadAsAnIdOrMadeAheadOfTheClockIsReplaced() throws {
+        let (store, _) = identityStore()
+        let id = "0b0c84d4-5b4f-4c3e-9a51-6f1f0e7a2b3c"
+        try FileManager.default.createDirectory(at: store.directory, withIntermediateDirectories: true)
+        for text in [
+            "not JSON",
+            #"{"id":"\#(id)"}"#,
+            #"{"id":"\#(id)","created":"yesterday"}"#,
+            #"{"id":"\#(id.uppercased())","created":"2026-12-05T10:00:00Z"}"#,
+            // A version 1 UUID, which carries the time and the device's address.
+            #"{"id":"0b0c84d4-5b4f-1c3e-9a51-6f1f0e7a2b3c","created":"2026-12-05T10:00:00Z"}"#,
+            // Made more than a day ahead of the iPhone's clock, which would make it last longer than 395 days.
+            #"{"id":"\#(id)","created":"2026-12-07T10:00:00Z"}"#
+        ] {
+            try Data(text.utf8).write(to: store.file)
+            XCTAssertNil(store.kept(), text)
+            let replaced = try XCTUnwrap(store.current(), text)
+            XCTAssertNotNil(replaced.range(of: uuidV4, options: .regularExpression), text)
+            XCTAssertNotEqual(replaced, id, text)
+        }
+
+        // A clock set back an hour, as a time zone travelled through can, keeps it.
+        try Data(#"{"id":"\#(id)","created":"2026-12-05T11:00:00Z"}"#.utf8).write(to: store.file)
+        XCTAssertEqual(store.current(), id)
+    }
+
+    private let uuidV4 = "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+
+    /// A store in a directory of its own, deleted when the test ends, on a clock the test moves.
+    private func identityStore() -> (store: AnalyticsIdentityStore, clock: AnalyticsTestClock) {
+        let directory = FileManager.default.temporaryDirectory
+            .appending(path: "AnalyticsIdentityStoreTests-\(UUID().uuidString)", directoryHint: .isDirectory)
+        addTeardownBlock { try? FileManager.default.removeItem(at: directory) }
+        let clock = AnalyticsTestClock(made)
+        return (AnalyticsIdentityStore(directory: directory, now: { clock.now }), clock)
+    }
+}
+
+/// A clock a test sets.
+private final class AnalyticsTestClock: Sendable {
+    private let time: Mutex<Date>
+
+    init(_ date: Date) {
+        time = Mutex(date)
+    }
+
+    var now: Date { time.withLock { $0 } }
+
+    func set(_ date: Date) {
+        time.withLock { $0 = date }
+    }
+}
+
+/// The events a test's analytics sent, in order: the body of each.
+private actor AnalyticsSentEvents {
+    private(set) var bodies: [Data] = []
+
+    var count: Int { bodies.count }
+
+    func append(_ body: Data?) {
+        bodies.append(body ?? Data())
+    }
+}
+
+/// The payload of each event sent.
+private func payloads(_ bodies: [Data]) throws -> [[String: Any]] {
+    try bodies.map { body in
+        let event = try XCTUnwrap(JSONSerialization.jsonObject(with: body) as? [String: Any])
+        XCTAssertEqual(event["type"] as? String, "event")
+        return try XCTUnwrap(event["payload"] as? [String: Any])
     }
 }

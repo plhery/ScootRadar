@@ -3027,7 +3027,11 @@ struct ScooterPrivacySettings: View {
             Section {
                 Toggle("Share anonymous usage", isOn: Binding(
                     get: { !analyticsDisabled },
-                    set: { analyticsDisabled = !$0 }
+                    set: { on in
+                        analyticsDisabled = !on
+                        // Off deletes the install's id at once; on, the next event makes a new one.
+                        if !on { ScooterAnalytics.shared.forgetId() }
+                    }
                 ))
             } footer: {
                 Text("Helps improve ScootRadar. No addresses or precise locations are sent.")
