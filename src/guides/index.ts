@@ -415,6 +415,7 @@ import richmondBcEn from './en/e-scooters-richmond-bc';
 import napierEn from './en/e-scooters-napier';
 import faroEn from './en/e-scooters-faro';
 import highWycombeEn from './en/e-scooters-high-wycombe';
+import portugueseRulesEn from './en/e-scooter-rules-portugal';
 
 export const GUIDES: readonly Guide[] = [
   swissRulesEn,
@@ -508,6 +509,7 @@ export const GUIDES: readonly Guide[] = [
   kristiansandNb,
   fredrikstadNb,
   portugueseRulesPt,
+  portugueseRulesEn,
   howToRentPt,
   lisbonPt,
   portoPt,
