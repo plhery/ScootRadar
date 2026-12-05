@@ -44,7 +44,7 @@ export default function PrivacyPage() {
       <article className="legal-content">
         <Link className="legal-back" href="/map">← Back to {SITE_NAME}</Link>
         <h1>Privacy</h1>
-        <p>Last updated: 5 December 2026</p>
+        <p>Last updated: 6 December 2026</p>
 
         <h2>Overview</h2>
         <p>
@@ -143,6 +143,10 @@ export default function PrivacyPage() {
           back. It is replaced by a new one 13 months after it was made, the apps keep theirs outside their
           backups, and turning usage analytics off deletes it. What was counted before stays in Umami under
           the old ID, which is then no longer on your device.
+        </p>
+        <p>
+          Usage statistics in Umami, the error reports sent to it included, are kept for 25 months,
+          then deleted.
         </p>
         <p>
           Usage analytics is on by default. You can turn it off below, or in the iOS and Android apps under

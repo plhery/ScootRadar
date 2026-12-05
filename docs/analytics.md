@@ -196,6 +196,19 @@ over time. It reads Umami's database with SQL through the data source "Postgres
 (Umami)" (`grafana_reader`, SELECT only), so it needs no exporter, and shows counts
 only, never an ID.
 
+## Retention
+
+ScootRadar has no consent banner (Desk [586], 6 December 2026); instead Umami keeps
+its rows for at most 25 months, as the privacy notice says. On netcup,
+`scootradar-umami-purge.timer` runs on the 2nd of each month at 10:20 UTC and deletes,
+for ScootRadar's three websites only (web, Android, iOS), the events, event data,
+session data, error reports and other visit rows older than 25 months, then the
+sessions nothing newer points to; the other sites in that Umami are never touched.
+Each run's counts go to `/var/log/scootradar-umami-purge.log` and the journal. Running
+`/usr/local/sbin/scootradar-umami-purge` without `--apply` is a read-only dry run.
+Sources and undo: the netcup-server skill's `scripts/scootradar-umami-purge/`. The
+oldest rows are from 8 September 2026, so the first deletes come in October 2028.
+
 ## Error reports
 
 Since 14 November 2026 the website also sends Umami a report of each error of its own

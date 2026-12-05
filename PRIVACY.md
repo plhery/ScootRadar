@@ -1,6 +1,6 @@
 # Privacy
 
-Last updated: 25 November 2026
+Last updated: 6 December 2026
 
 ScootRadar has no accounts or advertising. It does not intentionally retain precise user locations or address
 searches, except the last place chosen in the search, which stays on the device (see below).
@@ -152,6 +152,8 @@ when analytics is turned off (on the web also by Do Not Track or Global Privacy
 Control); events counted before stay in Umami under the old ID. It holds
 nothing about the rider and is linked to no account, name, email address or
 advertising ID.
+Usage statistics in Umami, error reports sent to it included, are kept for 25
+months, then deleted.
 Analytics is on by default. Turn it off on the web privacy page or in the iOS
 and Android apps under Settings › About › Privacy. Web collection also respects Do Not Track and
 Global Privacy Control. Development/preview web hosts, iOS simulators/tests and Android debug builds
