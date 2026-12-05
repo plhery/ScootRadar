@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Wellington, New Zealand: Flamingo and Lime, prices, the rules, the hills and the airport',
   lede: 'You can rent an e-scooter in Wellington, Te Whanganui-a-Tara, from Flamingo or Lime. Flamingo charges NZ$1 to unlock plus 55c a minute, 24 hours a day (published rate, 23 October 2026), so a 10-minute ride costs $6.50; Lime shows its price in its app. You need no driving licence, and no law requires a helmet, though Flamingo’s terms do. You may ride on the footpath with care, on shared paths, on the road and, since 1 October 2026, in cycle lanes; Flamingo keeps its riders on the road along the Golden Mile and out of Cuba Mall.',
   published: '2026-10-23',
-  updated: '2026-10-26',
+  updated: '2026-12-05',
   city: 'nz:wgn:Wellington',
   sections: [
     {
@@ -96,7 +96,7 @@ const guide: Guide = {
         '**Hills.** Greater Wellington’s e-scooter guide advises avoiding steps and steep inclines where you can; on steeper ones you may have to push with your foot or walk the scooter. Flamingo says its scooters govern their speed downhill.',
         '**Kelburn and the university.** The Wellington Cable Car climbs 119 m over 609 m from Lambton Quay to Kelburn, in 4 to 5 minutes, with cars every 10 minutes. A one-way adult fare is $7, or $4 at the ticket box with a New Zealand student ID, SuperGold or Community Services card. Te Herenga Waka Victoria University asks riders to take particular care on the hilly streets around Kelburn and to walk scooters through campus, where they can’t be parked.',
         '**Wind.** Spring is consistently Wellington’s windiest season, NIWA says: in an average October, gusts top 60 km/h at the airport on about half the days. Flamingo’s terms bar riding in strong wind, heavy rain or electrical storms, so plan around them.',
-        '**To the Hutt.** Te Ara Tupua, a 4.5 km walking and cycling path along the harbour from Ngā Ūranga to Pito-One (Petone), opened in May 2026. the map showed no Flamingo zones or scooters along it beyond Ngā Ūranga, and Lower Hutt isn’t on our map: check the app’s service area first.',
+        '**To the Hutt.** Te Ara Tupua, a 4.5 km walking and cycling path along the harbour from Ngā Ūranga to Pito-One (Petone), opened in May 2026. The map showed no Flamingo zones or scooters along it beyond Ngā Ūranga, so check the app’s service area before you ride it. In the Hutt Valley the scooters are Jolt’s, a separate app: on the afternoon of 5 December 2026 the [Lower Hutt map](map:nz:wgn:Lower Hutt) showed about 40 in Lower Hutt and 20 in Upper Hutt.',
       ],
     },
     {

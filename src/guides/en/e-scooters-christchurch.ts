@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Christchurch, New Zealand: Flamingo and Lime, prices, the rules, Hagley Park and the buses',
   lede: 'You can rent an e-scooter in Christchurch, New Zealand, from Flamingo or Lime. Flamingo charges NZ$1 to unlock plus 45c a minute (published rate, 23 October 2026), so a 7-minute ride, about the average shared trip in a December 2024 council report, costs around $4; Lime shows its price in its app. You need no driving licence, and no law requires a helmet, though Flamingo’s terms do. You may ride on the footpath with care, on shared paths and on the road, and since 1 October 2026 in cycle lanes, but not on Hagley Park’s grass or in the Botanic Gardens.',
   published: '2026-10-23',
-  updated: '2026-10-26',
+  updated: '2026-12-05',
   city: 'nz:can:Christchurch',
   sections: [
     {
@@ -19,7 +19,7 @@ const guide: Guide = {
         'Two companies run shared e-scooters in Ōtautahi Christchurch in 2026: **Flamingo** and **Lime**. A scooter-share company needs Christchurch City Council’s permission to trade on the street, and the council sets the number of scooters and the conditions in each licence.',
         'Early on the morning of 23 October 2026 the [map of Christchurch](map:nz:can:Christchurch) showed about 1,160 Flamingo scooters free to rent at that moment, from Hornby and Halswell to Belfast and east to New Brighton. **Lime runs in Christchurch too**, and since 26 October 2026 our map shows its scooters as well.',
         'In December 2024 the council picked Lime and a newcomer, Ario, for a five-year licensing period from 31 January 2025; Ario pulled out in August 2025, and Flamingo, which had run here in 2020–21, returned in mid-December 2025. The terms of Flamingo’s licence (its start, its cap and its end date) aren’t published.',
-        'North of the city, Flamingo has its own area in the Waimakariri District (Rangiora, Kaiapoi, Woodend and Pegasus), at $1 plus 55c a minute and for riders of 18 or over. The district council approved it in April 2024 for up to three years, to 30 April 2027, and Flamingo told councillors its licence allowed up to 200 scooters. That morning the map showed about 45 in [Rangiora](map:nz:can:Rangiora) and 20 in Kaiapoi, and about 20 Jolt scooters in [Rolleston](map:nz:can:Rolleston), in Selwyn.',
+        'North of the city, Flamingo has its own area in the Waimakariri District (Rangiora, Kaiapoi, Woodend and Pegasus), at $1 plus 55c a minute and for riders of 18 or over. The district council approved it in April 2024 for up to three years, to 30 April 2027, and Flamingo told councillors its licence allowed up to 200 scooters. That morning the map showed about 45 in [Rangiora](map:nz:can:Rangiora) and 20 in Kaiapoi, and about 20 Jolt scooters in [Rolleston](map:nz:can:Rolleston), in Selwyn. Since 5 December 2026 the map shows Jolt’s scooters in [Lincoln](map:nz:can:Lincoln) too, about 10 that afternoon.',
         '**Looking for Christchurch in Dorset, England?** Its Beryl e-scooters are in our [Bournemouth guide](guide:bournemouth).',
       ],
     },

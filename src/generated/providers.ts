@@ -228,7 +228,8 @@ export const RENTAL_LINK_POLICIES: Record<string, RentalLinkPolicy> = {
   // Flamingo, in New Zealand, links each scooter on ride.flamingoscooters.com: /vehicle/<id> for iPhones, /v/<id> for
   // Android, so no one link serves both and the web gets none.
   flamingo: { schemes: [], httpsHosts: ["flamingoscooters.com"] },
-  // JOLT, in New Plymouth, Rolleston and Napier, links each scooter by a uuid on its own site.
+  // JOLT, in New Plymouth, Rolleston, Lincoln, Napier, Lower Hutt and Upper Hutt, links each scooter by a uuid on its
+  // own site.
   jolt: { schemes: [], httpsHosts: ["joltscooters.co.nz"] },
   qick: { schemes: [], httpsHosts: ["qickscooters.app.link","qickscooters.com"] },
   // JET's rider map, in Tbilisi and Uzbekistan, links each scooter on its QR code's link, ure.su/j/ and the number it

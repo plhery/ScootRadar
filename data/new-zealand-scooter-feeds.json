@@ -264,12 +264,40 @@
         172.382
       ],
       "bounds": {
-        "south": -43.6426,
+        "south": -43.6623,
         "north": -43.5743,
         "west": 172.3437,
-        "east": 172.4189
+        "east": 172.5199
       },
-      "discoveryUrl": "https://prod-api.joltscooters.co.nz/api/gbfs/selwyn/gbfs.json"
+      "discoveryUrl": "https://prod-api.joltscooters.co.nz/api/gbfs/selwyn/gbfs.json",
+      "areas": [
+        {
+          "city": "Rolleston",
+          "center": [
+            -43.5956,
+            172.382
+          ],
+          "bounds": {
+            "south": -43.6426,
+            "north": -43.5743,
+            "west": 172.3437,
+            "east": 172.4189
+          }
+        },
+        {
+          "city": "Lincoln",
+          "center": [
+            -43.6414,
+            172.4794
+          ],
+          "bounds": {
+            "south": -43.6623,
+            "north": -43.6162,
+            "west": 172.4452,
+            "east": 172.5199
+          }
+        }
+      ]
     },
     {
       "id": "jolt_nz_napier",
@@ -291,6 +319,61 @@
       "discoveryUrl": "https://prod-api.joltscooters.co.nz/api/gbfs/napier/gbfs.json",
       "aliases": [
         "Ahuriri"
+      ]
+    },
+    {
+      "id": "jolt_nz_hutt_valley",
+      "country": "NZ",
+      "provider": "jolt",
+      "city": "Lower Hutt",
+      "region": "WGN",
+      "timeZone": "Pacific/Auckland",
+      "center": [
+        -41.2092,
+        174.9081
+      ],
+      "bounds": {
+        "south": -41.3077,
+        "north": -41.0789,
+        "west": 174.8485,
+        "east": 175.1276
+      },
+      "discoveryUrl": "https://prod-api.joltscooters.co.nz/api/gbfs/hutt_valley/gbfs.json",
+      "areas": [
+        {
+          "city": "Lower Hutt",
+          "center": [
+            -41.2092,
+            174.9081
+          ],
+          "bounds": {
+            "south": -41.3077,
+            "north": -41.1552,
+            "west": 174.8485,
+            "east": 174.9827
+          },
+          "aliases": [
+            "Te Awa Kairangi ki Tai",
+            "Petone",
+            "Pito-One"
+          ]
+        },
+        {
+          "city": "Upper Hutt",
+          "center": [
+            -41.1244,
+            175.0708
+          ],
+          "bounds": {
+            "south": -41.1713,
+            "north": -41.0789,
+            "west": 174.9963,
+            "east": 175.1276
+          },
+          "aliases": [
+            "Te Awa Kairangi ki Uta"
+          ]
+        }
       ]
     },
     {

@@ -4,7 +4,8 @@ Verified 16 October 2026, New Zealand time. New Zealand's feeds are
 Flamingo's (`data.rideflamingo.com`, GBFS 3.0) and JOLT's
 (`prod-api.joltscooters.co.nz`, GBFS 2.3): 10 feeds in 11 towns, from
 Auckland to Dunedin, and since 1 December 2026 JOLT's Napier, the twelfth
-(below). The first ten are in
+(below), and since 5 December its Hutt Valley, in Lower Hutt and Upper Hutt,
+and Lincoln, in `selwyn` beside Rolleston, 12 feeds in 15 towns. The first ten are in
 [MobilityData's GBFS registry](https://github.com/MobilityData/gbfs/blob/master/systems.csv);
 Napier's is not.
 Every feed was polled every five minutes from 19:33 to 21:53 on Thursday 15
@@ -23,6 +24,15 @@ empty in October, then had 29 scooters in the median poll (25 to 30) and 6
 rides, and was added (`jolt_nz_napier`): its 60 zones are in Napier's
 suburbs, Taradale among them, and none is in Hastings. JOLT's plan there is NZ$1 and
 NZ$0.55 a minute, all day.
+
+`hutt_valley` and Lincoln were polled again on the afternoon of Saturday 5
+December, from 13:55 to 17:01 (see [Rides](#rides)), and both were added that
+evening (`jolt_nz_hutt_valley`, with Lower Hutt and Upper Hutt as its areas,
+and Lincoln as an area of `jolt_nz_selwyn`): Lower Hutt had about 40 scooters
+and 9 rides, Upper Hutt 20 and 2, and Lincoln 10 and one, perhaps two. Lincoln
+meets the rule only just, but the coverage is useful to riders between Lincoln
+and Rolleston, so it was added all the same. JOLT's plan in the Hutt Valley is
+NZ$1 and NZ$0.55 a minute, in Selwyn NZ$0.45, all day.
 
 Lime's scooters in Auckland, Christchurch, Hamilton, Wellington and Palmerston
 North, about 1,590, 1,110, 720, 570 and 120, were added on 26 October 2026
@@ -46,6 +56,9 @@ The table lists the public feeds.
 | JOLT | `new_plymouth` | New Plymouth | 28 (26–29) | 2 |
 | JOLT | `selwyn` | Rolleston | 18 (17–18) | 4 |
 | JOLT | `napier` | Napier (2 December) | 29 (25–30) | 6 |
+| JOLT | `hutt_valley` | Lower Hutt (5 December) | 40 (37–40) | 9 |
+| JOLT | `hutt_valley` | Upper Hutt (5 December) | 20 (16–22) | 2 |
+| JOLT | `selwyn` | Lincoln (5 December) | 10 (9–10) | 1 |
 
 The counts are as the map counts them (see [Towns](#towns-and-their-outlines)),
 without Wellington's e-bikes.
@@ -97,7 +110,20 @@ the `wellington` feed's, and one inside Porirua City under Porirua.
 `waimakariri` covers Rangiora and Kaiapoi, each with its own area, and Woodend
 and Pegasus, which are left out (see [Known gaps](#known-gaps)).
 
-Christchurch, Kaiapoi, Rangiora and Rolleston need no outline: their boxes
+JOLT's `hutt_valley` covers two cities, Lower Hutt (Hutt City, Petone and
+Wainuiomata among it) and Upper Hutt, whose councils share a boundary across
+the valley at Silverstream, and whose boxes reach into Wellington City's hills
+and Porirua's. Their council boundaries are in `town-outlines.json` too
+(OpenStreetMap relations 4266371 and 4266375), so a scooter counts under the
+council it stands in, and a JOLT scooter in Wellington City or Porirua, where
+JOLT runs none, is dropped. Replayed over the 76 polls of 2 and 5 December,
+none was dropped; the medians were 36 in Lower Hutt and 23 in Upper Hutt,
+where the counts above, which split the towns by a line across the valley,
+gave about 3 more to Lower Hutt. None of Flamingo's 717 scooters in its
+`wellington` and `porirua` feeds stood in either outline on 5 December at
+09:10 UTC, and Lime's Wellington grid ends at 174.8443° E, west of both.
+
+Christchurch, Kaiapoi, Rangiora, Rolleston and Lincoln need no outline: their boxes
 don't touch. Nor does Napier, alone in Hawke's Bay. OpenStreetMap has no boundary for Rangiora, Kaiapoi or Rolleston
 anyway, only for their districts, Waimakariri and Selwyn, whose outlines
 would take in farmland and the small towns left out.
@@ -109,7 +135,7 @@ by where they stand in their district):
 - **Misnamed:** none.
 - **Dropped:** of the covered towns' scooters, none. The scooters of the
   towns left out are dropped by design: Flamingo's in Woodend and Pegasus,
-  about 5 a poll, and JOLT's in Lincoln, about 9.
+  about 5 a poll (and JOLT's in Lincoln, about 9, until 5 December 2026).
 - **Outside every town:** one `wellington` scooter, on a wharf in Evans Bay,
   stood just outside Wellington City's land boundary, and counts under
   Wellington, whose box holds it.
@@ -121,7 +147,12 @@ the 99th percentile, joined with its zones' extent, plus about 1 km on every
 side. Two were changed by hand: Tauranga's south edge goes to 37.7585° S, to
 take in Tauranga Crossing, where scooters stand; and Kaiapoi's leaves out the
 zones Flamingo draws along the corridor to Woodend and Pegasus. Rolleston's
-box ends at 172.4189° E, west of Lincoln and Prebbleton.
+box ends at 172.4189° E, west of Lincoln and Prebbleton. Lincoln's, from
+the polls of 2 and 5 December and its own zones, leaves out the zones JOLT
+draws in Prebbleton, where no scooter stood, and along Boundary Road and the
+Springston–Lincoln path, and ends at 43.6162° S, south of Christchurch's box.
+The Hutt's boxes were made the same way from the same polls, with each zone
+in the town whose outline holds its middle.
 
 **City names.** New Zealand's regions are in the catalog (Auckland,
 Canterbury, Wellington, Otago, Manawatū-Whanganui, Bay of Plenty and
@@ -132,7 +163,8 @@ region.
 **Search** finds Auckland as Tāmaki Makaurau, Christchurch as Ōtautahi or
 Otautahi, Wellington as Te Whanganui-a-Tara, Dunedin as Ōtepoti, New
 Plymouth as Ngāmotu or Ngamotu, Tauranga as Mount Maunganui, Mt Maunganui or
-Papamoa, and Palmerston North as Palmy, or with its region, written with or
+Papamoa, Lower Hutt as Petone, Pito-One or Te Awa Kairangi ki Tai, Upper Hutt
+as Te Awa Kairangi ki Uta, and Palmerston North as Palmy, or with its region, written with or
 without macrons ("Palmerston North, Manawatū-Whanganui"). New Zealand is
 found as Aotearoa and NZ. A town written with or without its macrons is the
 same town: Taupō and Taupo find the same thing (nothing; Beam's fleet there
@@ -153,7 +185,7 @@ the South Island.
   out. JOLT's declare one scooter type.
 - **Prices.** Flamingo's plans are NZ$1 to unlock and NZ$0.45 a minute in
   Auckland, Christchurch and Dunedin, NZ$0.55 elsewhere; JOLT's NZ$1 and
-  NZ$0.50 in New Plymouth, NZ$0.45 in Selwyn and NZ$0.55 in Napier. New Zealand's prices include
+  NZ$0.50 in New Plymouth, NZ$0.45 in Selwyn and NZ$0.55 in Napier and the Hutt Valley. New Zealand's prices include
   GST. Flamingo marks its plans `is_taxable`, but the map adds "+ tax" only
   in the United States and Canada, so the card reads "NZ$1.00 to unlock, then
   NZ$0.55 a minute" in an American English browser and "$1.00 to unlock, then
@@ -238,7 +270,7 @@ stations are on Queen Street. Its feed doesn't say so: its Queen St zone lets
 a ride end anywhere and flags no bay. So from zoom 16 the map shows all of
 Flamingo's stations as parking spots, none of them required, and Queen
 Street's rule is left to Flamingo's app. JOLT lists stations too (72 in New
-Plymouth, 19 in Selwyn, 60 in Napier), with no bay zone, and the map shows them the same
+Plymouth, 19 in Selwyn, 8 of them in Lincoln, 60 in Napier, 83 in the Hutt Valley), with no bay zone, and the map shows them the same
 way. Neither operator's zones are drawn on the map: in Auckland, 458 of
 Flamingo's 511 forbid ending a ride, 156 of them riding too, mostly parks,
 schools and motorways.
@@ -258,20 +290,24 @@ schools and motorways.
 
 ## Known gaps
 
-- **Left out:**
+- **Added on 5 December 2026, after being left out:**
   - JOLT's `hutt_valley` feed, with 30 scooters in Lower Hutt and 14 in Upper
-    Hutt in the median poll, none of which was ridden, by the count above,
-    in any poll, Friday's morning commute included. On Sunday 18 October
-    2026, from 14:28 to 15:18, it held no scooter at all. On the morning of
-    Wednesday 2 December, 37 and 21, and again none ridden in 38 polls. On
-    the afternoon of Saturday 5 December, 40 and 20, with 9 rides in Lower
-    Hutt and 2 in Upper Hutt in 38 polls (see [Rides](#rides)): about 10 or
-    more available scooters and riders on them in both towns.
+    Hutt in the median poll in October, none of which was ridden, by the
+    count above, in any poll, Friday's morning commute included. On Sunday
+    18 October 2026, from 14:28 to 15:18, it held no scooter at all. On the
+    morning of Wednesday 2 December, 37 and 21, and again none ridden in 38
+    polls. On the afternoon of Saturday 5 December, 40 and 20, with 9 rides
+    in Lower Hutt and 2 in Upper Hutt in 38 polls (see [Rides](#rides)):
+    about 10 or more available scooters and riders on them in both towns.
+    Its weekday mornings stay quiet: if it empties again, as on 18 October,
+    the "feed empty" alert says so after 3 days.
   - Lincoln, in JOLT's `selwyn` feed: about 9 scooters a poll, none ridden,
     in October; on 2 December 13 and one ride in 38 polls; on the afternoon
     of Saturday 5 December 10 (9 to 10) and one ride, perhaps two, in 38
     polls, so no more ridden at the weekend than on a weekday morning. It
-    would be added as an area of `selwyn` of its own.
+    meets the rule only just and was added as an area of `selwyn`, for the
+    coverage between Lincoln and Rolleston.
+- **Left out:**
   - Woodend and Pegasus, in Flamingo's `waimakariri` feed: about 5 scooters,
     none ridden.
 - **No public feed:** Beam, in Queenstown, Taupō and Whangārei, whose feed

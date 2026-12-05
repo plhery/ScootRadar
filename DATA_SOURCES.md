@@ -2870,18 +2870,20 @@ the rules, the parking, the gaps and the recheck command.
 
 ## New Zealand
 
-The reviewed catalog lives in `data/new-zealand-scooter-feeds.json`: 10 feeds
-in 11 towns, from Auckland to Dunedin. Flamingo's 8 feeds at
-`data.rideflamingo.com` (GBFS 3.0) and JOLT's `new_plymouth` and `selwyn` at
+The reviewed catalog lives in `data/new-zealand-scooter-feeds.json`: 12 feeds
+in 15 towns, from Auckland to Dunedin. Flamingo's 8 feeds at
+`data.rideflamingo.com` (GBFS 3.0) and JOLT's `new_plymouth`, `selwyn`,
+`napier` and `hutt_valley` at
 `prod-api.joltscooters.co.nz` (GBFS 2.3) are each the operator's own public
-GBFS feed, all in
+GBFS feed, all but `napier` in
 [MobilityData's GBFS registry](https://github.com/MobilityData/gbfs/blob/master/systems.csv).
-JOLT's `hutt_valley` and `napier` feeds are left out: the first's scooters
-weren't ridden while polled, and the second lists none.
+JOLT's `napier` was added on 1 December 2026, and its `hutt_valley` and
+Lincoln, in `selwyn`, on 5 December, once their scooters were seen ridden.
 
 Flamingo's `porirua` feed reaches into Tawa, a suburb of Wellington, so
 Wellington City's and Porirua City's council boundaries decide which town a
-scooter there counts under. They are OpenStreetMap's, read through
+scooter there counts under; JOLT's `hutt_valley` spans Lower Hutt and Upper
+Hutt, whose council boundaries do the same. They are OpenStreetMap's, read through
 Nominatim, © OpenStreetMap contributors, under the
 [ODbL](https://opendatacommons.org/licenses/odbl/); simplified to within 20 m
 in `data/town-outlines.json`, they stay under the ODbL, and the credits link

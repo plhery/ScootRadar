@@ -1335,21 +1335,16 @@ banned shared scooters, and feeds that were empty when checked.
 - **New Zealand** ([guide](new-zealand-scooter-feeds.md#known-gaps)):
   Flamingo in Auckland, Christchurch, Wellington, Dunedin, Tauranga,
   Palmerston North, Porirua, Rangiora and Kaiapoi, JOLT in New Plymouth,
-  Rolleston and Napier (since 1 December 2026), and Lime in Auckland, Christchurch, Hamilton, Wellington and
+  Rolleston, Napier (since 1 December 2026), Lower Hutt, Upper Hutt and
+  Lincoln (since 5 December), and Lime in Auckland, Christchurch, Hamilton, Wellington and
   Palmerston North, from its rider map since 26 October 2026, are covered.
-  - **JOLT `hutt_valley`:** 30 scooters in Lower Hutt and 14 in Upper Hutt
-    in the median poll, none ridden in polls on the evening of Thursday 15
-    October and the morning of Friday 16 October 2026, the commute included.
-    On Sunday 18 October, from 14:28 to 15:18 New Zealand time, it held no
-    scooter at all. On the morning of Wednesday 2 December, 37 and 21, and
-    none ridden in 38 polls. On the afternoon of Saturday 5 December, from
-    13:55 to 17:01, 40 and 20, with 9 rides in Lower Hutt and 2 in Upper
-    Hutt in 38 polls. See [Dates to check again](#dates-to-check-again).
-  - **Too few rides:** Lincoln, in JOLT's `selwyn` feed (about 9 scooters in
-    October, none ridden; 13 and one ride on 2 December; 10 and one, perhaps
-    two, on the afternoon of Saturday 5 December), and Woodend and
+  JOLT's `hutt_valley` and Lincoln, left out from October, were added after
+  the afternoon of Saturday 5 December, from 13:55 to 17:01: 40 scooters in
+  Lower Hutt and 20 in Upper Hutt, with 9 and 2 rides, and 10 in Lincoln with
+  one, perhaps two (38 polls), Lincoln meeting the rule only just.
+  - **Too few rides:** Woodend and
     Pegasus, in Flamingo's `waimakariri` feed (about 5), none ridden. The map drops their scooters rather than count them under
-    Rolleston or Rangiora.
+    Rangiora.
   - **Hamilton's zones:** the council sends riders to the operator's app for
     its no-riding and no-parking areas
     ([micro-mobility page](https://hamilton.govt.nz/parking-and-transport/transport/micro-mobility)),
@@ -1814,15 +1809,14 @@ Bonaire had feeds to add. Survey files are in
   the NRW hub's Bolt, Voi, Lime and Dott feeds on registration and approval
   only; Bulgaria's new access point (sipbg.gov.bg/bgnap) has public transport
   only. Check them all again by 15 December.
-- **5 December 2026:** JOLT in New Zealand, polled on the afternoon of
+- **5 December 2026 (done):** JOLT in New Zealand, polled on the afternoon of
   Saturday 5 December, from 13:55 to 17:01 New Zealand time (38 polls).
   `hutt_valley`, which held no scooter on the afternoon of Sunday 18 October
   and had none ridden on the morning of Wednesday 2 December, had 40
   scooters in Lower Hutt and 20 in Upper Hutt, with 9 and 2 rides. Lincoln,
   in `selwyn`, had 10 and one ride, perhaps two, as on the morning of 2
-  December (13 and one). No other poll is due: both stay left out until they
-  are added. Napier, empty in October, had 29 scooters and 6 rides on 2
-  December and was added.
+  December (13 and one). Both were added that day. Napier, empty in October,
+  had 29 scooters and 6 rides on 2 December and was added.
 - **15 December 2026:** Spin Auburn, Alabama (`spin_us_app_auburn`, Bird's
   rider map). It held 110 to 122 scooters until the sweep of Saturday 7
   November 2026, a college football day, and none on 7 or 8 November, then

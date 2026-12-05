@@ -48,7 +48,7 @@ const flamingoVehicle = (id: string, lat: number, lon: number, type = 'flamingo-
 });
 
 describe('New Zealand', () => {
-  it('reads Flamingo in eight towns, JOLT in two and Lime in five, every area by New Zealand\'s clock', () => {
+  it('reads Flamingo in eight towns, JOLT in six and Lime in five, every area by New Zealand\'s clock', () => {
     const nz = REGIONAL_SCOOTER_SYSTEMS.filter(entry => entry.country === 'NZ');
     expect(nz.filter(entry => !entry.limeAppMap).map(entry => [entry.id, entry.discoveryUrl])).toEqual([
       ['flamingo_nz_auckland', 'https://data.rideflamingo.com/gbfs/3/auckland/gbfs.json'],
@@ -62,6 +62,7 @@ describe('New Zealand', () => {
       ['jolt_nz_new_plymouth', 'https://prod-api.joltscooters.co.nz/api/gbfs/new_plymouth/gbfs.json'],
       ['jolt_nz_selwyn', 'https://prod-api.joltscooters.co.nz/api/gbfs/selwyn/gbfs.json'],
       ['jolt_nz_napier', 'https://prod-api.joltscooters.co.nz/api/gbfs/napier/gbfs.json'],
+      ['jolt_nz_hutt_valley', 'https://prod-api.joltscooters.co.nz/api/gbfs/hutt_valley/gbfs.json'],
     ]);
     // Lime publishes no feed here: its rider map, read in small groups, since 26 October 2026.
     expect([...new Set(nz.filter(entry => entry.limeAppMap).map(entry => entry.city))])
@@ -73,10 +74,12 @@ describe('New Zealand', () => {
     // Porirua's feed serves Tawa too, which is in Wellington.
     expect(serviceAreas(system('flamingo_nz_porirua')).map(area => area.city)).toEqual(['Porirua', 'Wellington']);
     expect(serviceAreas(system('flamingo_nz_waimakariri')).map(area => area.city)).toEqual(['Rangiora', 'Kaiapoi']);
+    expect(serviceAreas(system('jolt_nz_selwyn')).map(area => area.city)).toEqual(['Rolleston', 'Lincoln']);
+    expect(serviceAreas(system('jolt_nz_hutt_valley')).map(area => area.city)).toEqual(['Lower Hutt', 'Upper Hutt']);
     expect(REGIONAL_SCOOTER_CITIES.filter(entry => entry.country === 'NZ').map(entry => entry.id)).toEqual([
       'nz:auk:Auckland', 'nz:can:Christchurch', 'nz:wgn:Wellington', 'nz:wgn:Porirua', 'nz:ota:Dunedin', 'nz:bop:Tauranga',
-      'nz:mwt:Palmerston North', 'nz:can:Rangiora', 'nz:can:Kaiapoi', 'nz:tki:New Plymouth', 'nz:can:Rolleston', 'nz:hkb:Napier',
-      'nz:wko:Hamilton',
+      'nz:mwt:Palmerston North', 'nz:can:Rangiora', 'nz:can:Kaiapoi', 'nz:tki:New Plymouth', 'nz:can:Rolleston', 'nz:can:Lincoln',
+      'nz:hkb:Napier', 'nz:wgn:Lower Hutt', 'nz:wgn:Upper Hutt', 'nz:wko:Hamilton',
     ]);
     // Its regions say which town is meant, but its totals are the country's and its towns go by their own names.
     expect(COUNTRY_REGIONS.NZ).toMatchObject({ showInCityNames: false, totals: false });
@@ -132,12 +135,12 @@ describe('New Zealand', () => {
     expect(count('nz:wgn:Porirua')).toBe(2);
   });
 
-  it('keeps Kaiapoi, Rangiora and Rolleston apart from Christchurch, and leaves out Woodend, Pegasus and Lincoln', () => {
+  it('keeps Kaiapoi, Rangiora, Rolleston and Lincoln apart from Christchurch, and leaves out Woodend and Pegasus', () => {
     for (const [id, town, lat, lng, served] of [
       ['flamingo_nz_waimakariri', 'Rangiora', -43.30077, 172.57849, true], ['flamingo_nz_waimakariri', 'Kaiapoi', -43.36271, 172.67342, true],
       ['jolt_nz_selwyn', 'Rolleston', -43.60408, 172.37082, true], ['flamingo_nz_christchurch', 'Christchurch', -43.53486, 172.62975, true],
-      // A few scooters a poll by Pegasus and Woodend, and JOLT's in Lincoln: too few rides to show.
-      ['flamingo_nz_waimakariri', 'Pegasus', -43.31599, 172.6931, false], ['jolt_nz_selwyn', 'Lincoln', -43.64226, 172.475, false],
+      // JOLT's Lincoln, an area of its own since 5 December 2026; a few scooters a poll by Pegasus and Woodend, too few rides to show.
+      ['jolt_nz_selwyn', 'Lincoln', -43.64226, 172.475, true], ['flamingo_nz_waimakariri', 'Pegasus', -43.31599, 172.6931, false],
     ] as const) {
       expect(systemServesPoint(system(id), lat, lng), `${id} in ${town}`).toBe(served);
     }
@@ -152,6 +155,30 @@ describe('New Zealand', () => {
     }
   });
 
+  // Positions from the polls of 5 December 2026 (NZDT).
+  it('counts JOLT\'s Hutt Valley under Lower Hutt and Upper Hutt by their councils\' outlines, and not in Wellington City', () => {
+    const hutt = system('jolt_nz_hutt_valley');
+    for (const [town, lat, lng] of [['Lower Hutt', -41.20956, 174.90468], ['Lower Hutt', -41.21289, 174.86808],
+      ['Lower Hutt', -41.19094, 174.95034], ['Upper Hutt', -41.12665, 175.06679], ['Upper Hutt', -41.1599, 175.01331]] as const) {
+      expect(systemServesPoint(hutt, lat, lng), town).toBe(true);
+    }
+    // Inside Lower Hutt's box but in Wellington City, on the hills above Ngā Ūranga, where JOLT runs none.
+    expect(systemServesPoint(hutt, -41.2, 174.849)).toBe(false);
+    const now = Date.now();
+    const feed: FeedSnapshot = {
+      id: 'newzealand:jolt_nz_hutt_valley', source: 'newzealand', provider: 'jolt', coverage: serviceAreas(hutt).map(area => area.bounds),
+      vehicles: [[-41.20956, 174.90468], [-41.21289, 174.86808], [-41.19094, 174.95034], [-41.12665, 175.06679], [-41.1599, 175.01331]]
+        .map(([lat, lng], index) => ({ provider: 'jolt', vehicle_id: `jolt_nz_hutt_valley:${index}`, lat, lng, battery: 80, range_m: 20000,
+          deep_link: null, distance_m: 0 })),
+      observedAt: now, attemptedAt: now, collectedAt: now, stale: false, failed: false, skipped: false,
+    };
+    const overview = buildCityOverview([feed], now);
+    const count = (id: string) => Object.values(overview.cities.find(city => city.id === id)!.batteries)
+      .reduce((sum, bins) => sum + bins.reduce((total, n) => total + n, 0), 0);
+    expect(count('nz:wgn:Lower Hutt')).toBe(3);
+    expect(count('nz:wgn:Upper Hutt')).toBe(2);
+  });
+
   it.each([
     ['Auckland', 'Auckland'], ['Tāmaki Makaurau', 'Auckland'], ['Tamaki Makaurau', 'Auckland'], ['Auckland, New Zealand', 'Auckland'],
     ['Auckland NZ', 'Auckland'], ['Auckland Aotearoa', 'Auckland'], ['Christchurch New Zealand', 'Christchurch'],
@@ -163,6 +190,9 @@ describe('New Zealand', () => {
     ['Porirua', 'Porirua'], ['Kaiapoi', 'Kaiapoi'], ['Rangiora', 'Rangiora'], ['New Plymouth', 'New Plymouth'], ['Ngāmotu', 'New Plymouth'],
     ['Ngamotu', 'New Plymouth'], ['New Plymouth, Taranaki', 'New Plymouth'], ['Rolleston, NZ', 'Rolleston'],
     ['Napier', 'Napier'], ['Ahuriri', 'Napier'], ['Napier, Hawke\'s Bay', 'Napier'],
+    ['Lower Hutt', 'Lower Hutt'], ['Petone', 'Lower Hutt'], ['Pito-One', 'Lower Hutt'], ['Te Awa Kairangi ki Tai', 'Lower Hutt'],
+    ['Upper Hutt', 'Upper Hutt'], ['Te Awa Kairangi ki Uta', 'Upper Hutt'], ['Upper Hutt, Wellington', 'Upper Hutt'],
+    ['Lincoln, NZ', 'Lincoln'], ['Lincoln, Canterbury', 'Lincoln'],
   ])('finds "%s" as %s', (query, title) => {
     expect(namedCities(query)[0]).toMatchObject({ city: { title, subtitle: 'New Zealand' } });
   });
