@@ -70,6 +70,9 @@ The weekly catalog check sends the token from the GitHub secret `METRICS_TOKEN`,
 same value as Prometheus's in its `prometheus.yml`. To read them by hand, either
 send it, or ask from inside the container:
 `ssh netcup 'sudo -n docker exec $(sudo -n docker ps -q --filter name=mouc13tsnvylg0v9ee9wp5v5 | head -1) wget -q -O - http://127.0.0.1:3001/feeds'`.
+Since 5 December 2026 the feeds `/health` and `/ready` name are those judged in the
+last 10 seconds, as the health check asks every 2; their status code and `live`,
+`ready` and `draining` are judged at each request.
 
 The authenticated rider adapters use private files beside the snapshot:
 `voi-session.json` and `lime-session.json` by default, overridden with

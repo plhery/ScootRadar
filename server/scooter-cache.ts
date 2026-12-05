@@ -261,7 +261,7 @@ const server = createSnapshotServer({ rydeBridge, rydeViews, snapshot: () => sna
   // A slow feed's last positions stand faded until it is due again while nobody looks: Lime's for three days.
   lastSeenMaxAgeMs: id => ownLastSeenMaxAge(id) ?? Math.max(LAST_SEEN_MAX_AGE_MS, ownIdleExpiry(id) ?? 0), draining: () => draining,
   // Lime's groups are swept for their e-bikes only while a view of bikes looks at them (limeApp.ts).
-  paused: pausedNow, bikeViews: limeBikeViews });
+  paused: pausedNow, bikeViews: limeBikeViews, healthDetailMs: 10_000 });
 // The city totals, built in two parts (cityOverview): those of the feeds without a retention cap, and
 // those of the capped feeds. The file keeps the first only.
 let baseOverview: MobilitySnapshot['overview'] | undefined;

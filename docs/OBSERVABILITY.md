@@ -357,6 +357,16 @@ those not from sharedmobility.ch (see [Empty feeds](#empty-feeds)):
   scrape, its 9.8 MB then sent at once), and the search for late feeds (`wakeLate`), which
   went through every feed at each pump and nearly always found none, 0.58. Since then the
   search waits until the first feed can be late, and the metrics are sent in parts (Metrics).
+  The garbage collector then did most of the remaining stretches of 300 ms or more. An
+  allocation profile of 2 minutes from 12:36 UTC found the cache allocating about 1 GB a
+  minute: a fifth for the detail of `/health`, judging every feed for Docker's health check
+  every 2 seconds (an operator, from inside the container), which throws it away; an eighth
+  for the night bans, each service area of each feed looked for in every ban's areas at
+  each scrape; an eighth for the list of sources made for each feed asked whether its
+  source is a country's; and 7% for the pump's two arrays of every feed. Since then the
+  detail is judged once in 10 seconds (DEPLOY.md), the bans holding each service area are
+  found once (`src/lib/feedCurfews.ts`), the sources are a set, and the pump goes through
+  the feeds once.
   Each start holds the loop once, 1.0 to 1.7 seconds, from the volume's claim until the
   server listens, so no request waits behind it; `event_loop_held` says so two seconds
   later, as it always waits that long. `startup_steps` splits it: at 22:08 UTC on 1

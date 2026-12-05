@@ -893,6 +893,29 @@ describe('collection on demand', () => {
     expect(health.pausedFeeds).toBe(2);
   });
 
+  it('names the feeds to Docker\'s check, every 2 seconds, as it judged them in the last 10, its status judged afresh', async () => {
+    const now = Date.now();
+    let feeds = [feed('france:dott_fr_lyon', lyon, now - minutes(2))];
+    let current: MobilitySnapshot = { version: 1, updatedAt: now, feeds, overview: buildCityOverview(feeds, now) };
+    let draining = false;
+    const { port } = await start(undefined, { snapshot: () => current, draining: () => draining, healthDetailMs: 10_000 });
+    const health = async () => {
+      const response = await fetch(`http://127.0.0.1:${port}/health`);
+      return { status: response.status, body: await response.json() as Record<string, unknown> };
+    };
+    try {
+      expect(await health()).toMatchObject({ status: 200, body: { draining: false, feeds: 1, warmingFeeds: [] } });
+      feeds = [...feeds, feed('france:dott_fr_paris', paris, 0, { attemptedAt: 0 })];
+      current = { ...current, feeds };
+      draining = true;
+      expect(await health()).toMatchObject({ status: 503, body: { draining: true, feeds: 1, warmingFeeds: [] } });
+      vi.useFakeTimers({ now: now + 11_000, toFake: ['Date'] });
+      expect(await health()).toMatchObject({ status: 503, body: { feeds: 2, warmingFeeds: ['france:dott_fr_paris'] } });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('answers the zones of a street view to the Worker, and lets it keep a complete answer', async () => {
     const view = 'south=47.36&west=8.53&north=47.38&east=8.55';
     expect((await fetch(`http://127.0.0.1:${(await start()).port}/api/zones?${view}&zoom=15`,

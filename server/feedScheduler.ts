@@ -489,12 +489,20 @@ export class FeedScheduler<T extends ScheduledFeed> {
       return looked !== undefined ? Math.max(started, since) + VEHICLE_MAX_AGE_MS
         : started + (feed.idleIntervalMs ?? this.options.idleIntervalMs);
     };
-    const waiting = this.definitions.filter(feed => !this.running.has(feed.id));
     // Only the feeds due are put in order, each judged once: the others wait for their turn whatever their place. A
     // pump runs as each collection ends, and sorting all 8,074 feeds, judging both of each pair at each of some 100,000
     // comparisons, was 15 of the 37 seconds the main thread worked in 4 minutes on 5 December 2026; by night, with twice
     // the collections, the pumps of those that ended behind a scrape held the event loop a second or more together.
-    const due = waiting.filter(feed => rank(feed) <= now);
+    // The first turn of the others, which nothing started now changes, sets the timer: in the same pass, as two
+    // arrays of every feed at each pump were 7% of what the cache allocated that day.
+    const due: T[] = [];
+    let next = Infinity;
+    for (const feed of this.definitions) {
+      if (this.running.has(feed.id)) continue;
+      const at = rank(feed);
+      if (at <= now) due.push(feed);
+      else if (at < next) next = at;
+    }
     // Where the client keeps turns for an idle sweep, its idle feeds due go nearest their expiry first,
     // since those turns are all they may have. On the morning of 1 November 2026 the groups a night's
     // views had left due at its end, collected hours before, took the idle sweeps of two Lime accounts
@@ -514,9 +522,9 @@ export class FeedScheduler<T extends ScheduledFeed> {
       this.run(feed, now);
       if (!feed.paced) shared++;
     }
-    // Blocked hosts are woken by completion; future due times need only one timer.
-    let next = Infinity;
-    for (const feed of waiting) {
+    // Blocked hosts are woken by completion; future due times need only one timer. A feed asked for, though its turn
+    // is to come, waits for it if its host is full.
+    for (const feed of due) {
       const at = this.due.get(feed.id) ?? 0;
       if (at > now && at < next && !this.running.has(feed.id)) next = at;
     }

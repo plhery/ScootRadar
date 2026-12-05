@@ -9,7 +9,7 @@ import { scooterView } from '../src/lib/scooterView';
 import { parseScooterQuery, scooterAnswerZoom } from '../src/lib/scooterQuery';
 import { shouldClusterAtZoom } from '../src/lib/clustering';
 import { answerKeepUntil, collectsSlowly, demandedFeeds, feedsForQuery, lacksKinds, querySnapshot, showsPositions, VEHICLE_MAX_AGE_MS,
-  type MobilitySnapshot } from '../src/lib/scooterSnapshots';
+  type FeedSnapshot, type MobilitySnapshot } from '../src/lib/scooterSnapshots';
 import { wantsBikes } from '../src/lib/vehicleKinds';
 import { ScooterFeedsUnavailableError } from '../src/lib/scooterFeeds';
 import { scooterResponseHeaders, serverTiming } from '../src/lib/scooterResponse';
@@ -108,6 +108,13 @@ interface ServerOptions {
    * has stopped asking for jobs, as the Ryde bridge's paused on its Mac (scooter-cache.ts).
    */
   paused?: (feed: { id: string; seasonOver?: boolean }, now: number) => boolean;
+  /**
+   * How long the feeds /health and /ready name to an operator are given again rather than judged afresh, their status
+   * judged at each request all the same: Docker's check asks every 2 seconds from inside the container, an operator,
+   * and judging every feed for it was 0.6 seconds a minute of the main thread's work and a fifth of what it allocated
+   * on 5 December 2026, all for a body it throws away. 0, the default: judged at each request.
+   */
+  healthDetailMs?: number;
 }
 
 // The Worker's address searches report here how many requests they sent to Geoapify.
@@ -138,6 +145,8 @@ export function createSnapshotServer(options: ServerOptions) {
     timingSafeEqual(metricsTokenHash, createHash('sha256').update(request.headers.authorization ?? '').digest());
   // The feeds' list and states, which name the operators' apps the cache reads: for the metrics token, or from
   // inside the container (Coolify's health check, `docker exec … wget`), which no proxy has passed on.
+  // The feeds /health and /ready last named to an operator, and when (healthDetailMs).
+  let healthDetail: { at: number; detail: Record<string, unknown> } | undefined;
   const operator = (request: IncomingMessage) => hasMetricsToken(request) ||
     (loopback(request) && !request.headers['x-forwarded-for'] && !request.headers['cf-connecting-ip']);
   async function handle(request: IncomingMessage, response: ServerResponse) {
@@ -164,13 +173,10 @@ export function createSnapshotServer(options: ServerOptions) {
     let snapshot = options.snapshot();
     const now = Date.now();
     if (url.pathname === '/health' || url.pathname === '/ready') {
-      const feeds = (snapshot?.feeds ?? []).filter(feed => !feed.skipped);
-      // Not attempted yet, as a feed a deploy adds: warming up, not failed.
-      const attempted = feeds.filter(feed => feed.attemptedAt > 0);
       const live = !!snapshot && now - snapshot.updatedAt < VEHICLE_MAX_AGE_MS;
       // Usable: collected as often as its cadence promises, so served at once or on the next request.
-      const usable = feeds.filter(feed => feedState(feed, now, cadence) !== 'expired');
-      const ready = live && usable.length > 0;
+      const usable = (feed: FeedSnapshot) => !feed.skipped && feedState(feed, now, cadence) !== 'expired';
+      const ready = live && !!snapshot?.feeds.some(usable);
       const draining = options.draining?.() ?? false;
       response.writeHead(!draining && (url.pathname === '/health' ? live : ready) ? 200 : 503);
       // To anyone else, the state alone: the feeds failing and warming name what the cache reads.
@@ -178,20 +184,27 @@ export function createSnapshotServer(options: ServerOptions) {
         response.end(JSON.stringify({ live, ready, draining, updatedAt: snapshot?.updatedAt, version: options.version ?? 'local' }));
         return;
       }
-      response.end(JSON.stringify({ live, ready, draining, updatedAt: snapshot?.updatedAt, feeds: snapshot?.feeds.length ?? 0,
-        usableFeeds: usable.length,
-        // Positions recent enough to show without collecting again.
-        servedFeeds: feeds.filter(feed => showsPositions(feed, now)).length,
-        // A paused feed is expected to stop: counted apart, as the feed-stopped alert leaves it out, and as
-        // scootradar_feed_paused counts them, a skipped one outside sharedmobility.ch included (gaugedFeeds).
-        failedFeeds: attempted.filter(feed => feedState(feed, now, cadence) !== 'ok' && !paused(feed, now)).map(feed => feed.id),
-        pausedFeeds: gaugedFeeds(snapshot?.feeds ?? []).filter(feed => paused(feed, now)).length,
-        warmingFeeds: feeds.filter(feed => feed.attemptedAt === 0).map(feed => feed.id),
-        oldestUsableAgeSeconds: usable.length ? Math.round(Math.max(...usable.map(feed => now - feed.observedAt)) / 1000) : null,
-        parkingLocations: feeds.reduce((sum, feed) => sum + (feed.parking?.locations.length ?? 0), 0),
-        // The app maps collect no parking, so only the feeds that do can miss it.
-        failedParkingFeeds: attempted.filter(feed => collectsParking(feed) && !parkingUp(feed, now, cadence)).map(feed => feed.id),
-        cities: snapshot?.overview.cities.length, version: options.version ?? 'local' }));
+      if (!healthDetail || now - healthDetail.at >= (options.healthDetailMs ?? 0)) {
+        const feeds = (snapshot?.feeds ?? []).filter(feed => !feed.skipped);
+        // Not attempted yet, as a feed a deploy adds: warming up, not failed.
+        const attempted = feeds.filter(feed => feed.attemptedAt > 0);
+        const usableFeeds = feeds.filter(usable);
+        healthDetail = { at: now, detail: { feeds: snapshot?.feeds.length ?? 0, usableFeeds: usableFeeds.length,
+          // Positions recent enough to show without collecting again.
+          servedFeeds: feeds.filter(feed => showsPositions(feed, now)).length,
+          // A paused feed is expected to stop: counted apart, as the feed-stopped alert leaves it out, and as
+          // scootradar_feed_paused counts them, a skipped one outside sharedmobility.ch included (gaugedFeeds).
+          failedFeeds: attempted.filter(feed => feedState(feed, now, cadence) !== 'ok' && !paused(feed, now)).map(feed => feed.id),
+          pausedFeeds: gaugedFeeds(snapshot?.feeds ?? []).filter(feed => paused(feed, now)).length,
+          warmingFeeds: feeds.filter(feed => feed.attemptedAt === 0).map(feed => feed.id),
+          oldestUsableAgeSeconds: usableFeeds.length ? Math.round(Math.max(...usableFeeds.map(feed => now - feed.observedAt)) / 1000) : null,
+          parkingLocations: feeds.reduce((sum, feed) => sum + (feed.parking?.locations.length ?? 0), 0),
+          // The app maps collect no parking, so only the feeds that do can miss it.
+          failedParkingFeeds: attempted.filter(feed => collectsParking(feed) && !parkingUp(feed, now, cadence)).map(feed => feed.id),
+          cities: snapshot?.overview.cities.length } };
+      }
+      response.end(JSON.stringify({ live, ready, draining, updatedAt: snapshot?.updatedAt, ...healthDetail.detail,
+        version: options.version ?? 'local' }));
       return;
     }
     if (url.pathname === '/feeds') {

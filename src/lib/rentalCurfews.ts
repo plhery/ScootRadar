@@ -152,6 +152,11 @@ function nightHolds(night: CurfewNight, { minutes, weekday, date }: ReturnType<t
   return night.dates?.some(holiday => holidayEvening(holiday, year) === evening) ?? false;
 }
 
+/** Those of the bans whose areas hold the point, in order: activeCurfew answers among them alone as among all. */
+export function curfewsAt(point: [number, number] | null, curfews: readonly RentalCurfew[]): RentalCurfew[] {
+  return point ? curfews.filter(curfew => curfew.areas.some(area => inArea(area, point))) : [];
+}
+
 /**
  * The ban of those cities in force at that point and instant, if any: none while the map page has yet to load
  * them, when the dock and the cards say what they would with no ban known.
