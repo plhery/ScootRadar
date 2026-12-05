@@ -19,9 +19,9 @@ AntiFeatures:
     en-US: '"Open in" hands each rental to its operator''s own app, which is not free software, or to that app''s store
       page when it isn''t installed.'
   Tracking:
-    en-US: Sends which screens and actions are used to the project's own Umami analytics, without your position, your
-      searches or an identifier; Umami works out a rough area from the connection. Settings › About › Privacy › Share
-      anonymous usage turns it off.
+    en-US: Sends which screens and actions are used to the project's own Umami analytics, with a random id made on the
+      phone and replaced every 13 months, without your position or your searches; Umami works out a rough area from
+      the connection. Settings › About › Privacy › Share usage statistics turns it off and deletes the id.
 
 Name: ScootRadar
 Summary: Every shared e-scooter near you on one live map

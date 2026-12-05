@@ -1002,7 +1002,7 @@ class ScooterAPITest {
     // ScooterAnalyticsTests
 
     @Test
-    fun payloadExcludesSensitiveValuesAndPersistentIdentity() {
+    fun payloadExcludesSensitiveValuesAndCarriesOnlyTheIdItIsGiven() {
         val payload = ScooterAnalytics.payload(
             "rental_open", provider = "lime", value = 10,
             result = "47.123,8.456", target = "private address", screen = "/?lat=47.123", website = testWebsite,
@@ -1010,7 +1010,10 @@ class ScooterAPITest {
         assertEquals("/", payload.string("url"))
         assertEquals("", payload.string("referrer"))
         assertEquals("android", payload.string("tag"))
+        // The install's id is ScooterAnalytics' to give (AnalyticsIdentityStoreTest).
         assertNull(payload["id"])
+        val id = "0b0c84d4-5b4f-4c3e-9a51-6f1f0e7a2b3c"
+        assertEquals(id, ScooterAnalytics.payload("refresh", website = testWebsite, id = id).string("id"))
         val data = payload["data"] as? JsonObject
         assertEquals("lime", data.string("provider"))
         assertEquals("android", data.string("platform"))
@@ -1142,11 +1145,14 @@ class ScooterAPITest {
         assertNull(first.headers["Cookie"])
         val event = Json.parseToJsonElement(first.body!!.utf8()) as JsonObject
         assertEquals("event", event.string("type"))
-        assertEquals(ScooterAnalytics.payload(null, website = testWebsite), event["payload"])
+        val id = (event["payload"] as JsonObject).string("id")
+        assertEquals(ScooterAnalytics.payload(null, website = testWebsite, id = id), event["payload"])
+        assertEquals(36, id?.length)
         val second = server.takeRequest()
         assertEquals("first-cache", second.headers["x-umami-cache"])
         val payload = (Json.parseToJsonElement(second.body!!.utf8()) as JsonObject)["payload"] as JsonObject
         assertEquals("rental_open", payload.string("name"))
+        assertEquals(id, payload.string("id"))
     }
 
     @Test

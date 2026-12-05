@@ -29,6 +29,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.scootradar.EmptyScooterAPI
 import com.plhery.scootradar.TestClock
 import com.plhery.scootradar.TestControllers
+import com.plhery.scootradar.core.api.AnalyticsIdentityStore
 import com.plhery.scootradar.core.api.ScooterAnalytics
 import com.plhery.scootradar.core.generated.ScooterProvider
 import com.plhery.scootradar.core.model.AppleMapStyle
@@ -38,6 +39,7 @@ import com.plhery.scootradar.core.model.ScooterDateFormat
 import com.plhery.scootradar.core.model.ScooterLanguage
 import com.plhery.scootradar.core.model.ScooterRangeFilter
 import com.plhery.scootradar.core.model.ScooterUnits
+import com.plhery.scootradar.ui.LocalAnalytics
 import com.plhery.scootradar.ui.LocalClock
 import com.plhery.scootradar.ui.sheet.IosSheet
 import com.plhery.scootradar.ui.sheet.SheetDetent
@@ -45,6 +47,8 @@ import com.plhery.scootradar.ui.theme.ScootTheme
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -52,6 +56,8 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import java.time.ZoneId
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 
 /**
  * What the settings sheet does with a tap (ui.md UI-070 to UI-089, UI-210): its pages come and go, and each
@@ -68,6 +74,17 @@ class SettingsSheetTest {
     private val model = controllers.make(EmptyScooterAPI, clock)
     private val defaults = InMemoryScooterDefaults()
     private var done = 0
+
+    /** The install's analytics id, which turning usage off deletes. */
+    private val analyticsId = AnalyticsIdentityStore()
+    private val analytics = ScooterAnalytics(
+        website = "test-website",
+        sends = false,
+        userAgent = "test",
+        defaults = defaults,
+        identity = analyticsId,
+        scope = CoroutineScope(Dispatchers.Unconfined),
+    )
 
     @Before
     fun setUp() {
@@ -93,7 +110,11 @@ class SettingsSheetTest {
 
     private fun show(pages: List<SettingsPage> = listOf(SettingsPage.Root), inSheet: Boolean = false) {
         compose.setContent {
-            CompositionLocalProvider(LocalClock provides { clock.now }, LocalUriHandler provides uriHandler) {
+            CompositionLocalProvider(
+                LocalClock provides { clock.now },
+                LocalUriHandler provides uriHandler,
+                LocalAnalytics provides analytics,
+            ) {
                 ScootTheme(dark = false, reduceMotion = true) {
                     val settings = @Composable {
                         ScooterSettingsSheet(
@@ -226,13 +247,18 @@ class SettingsSheetTest {
     }
 
     @Test
-    fun turningUsageOffIsKeptWhereAnalyticsReadsIt() {
+    fun turningUsageOffIsKeptWhereAnalyticsReadsItAndDeletesTheInstallsId() {
+        val id = analyticsId.current()
         show(listOf(SettingsPage.Root, SettingsPage.Privacy))
-        compose.onNodeWithText("Share anonymous usage").assertIsOn().performClick()
+        compose.onNodeWithText("Share usage statistics").assertIsOn().performClick()
         compose.waitForIdle()
         assertTrue(defaults.bool(forKey = ScooterAnalytics.disabledKey))
-        compose.onNodeWithText("Share anonymous usage").assertIsOff().performClick()
+        assertNull(analyticsId.kept())
+        compose.onNodeWithText("Share usage statistics").assertIsOff().performClick()
         assertFalse(defaults.bool(forKey = ScooterAnalytics.disabledKey))
+        // A new id comes with the next event sent, not with the switch.
+        assertNull(analyticsId.kept())
+        assertNotEquals(id, analyticsId.current())
     }
 
     @Test

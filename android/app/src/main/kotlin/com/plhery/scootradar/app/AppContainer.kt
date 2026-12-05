@@ -12,6 +12,7 @@ import androidx.core.net.toUri
 import com.plhery.scootradar.BuildConfig
 import com.plhery.scootradar.core.api.AddressSearchAPI
 import com.plhery.scootradar.core.api.AddressSearchAPIClient
+import com.plhery.scootradar.core.api.AnalyticsIdentityStore
 import com.plhery.scootradar.core.api.ScooterAPI
 import com.plhery.scootradar.core.api.ScooterAnalytics
 import com.plhery.scootradar.core.api.ScootRadarWalkingDirections
@@ -51,6 +52,14 @@ class AppContainer(private val context: Context) {
         build = BuildConfig.VERSION_CODE.toString(),
     )
 
+    /**
+     * The install's analytics id, in a file of its own, AnalyticsId.xml, which no backup takes either: a reinstall or a
+     * new phone has a new id.
+     */
+    val analyticsId = AnalyticsIdentityStore(
+        SharedPreferencesScooterDefaults(context.getSharedPreferences("AnalyticsId", Context.MODE_PRIVATE)),
+    )
+
     val languages = AppLanguages(context)
 
     val formats = AndroidFormats(context)
@@ -84,6 +93,7 @@ class AppContainer(private val context: Context) {
             sends = sendsAnalytics(BuildConfig.BUILD_TYPE, analyticsSmokeTest),
             userAgent = ScooterAnalytics.userAgent(Build.VERSION.RELEASE, chromeMajor()),
             defaults = defaults,
+            identity = analyticsId,
             scope = scope,
         )
     }

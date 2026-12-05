@@ -101,6 +101,7 @@ import com.plhery.scootradar.core.model.ScooterLinks
 import com.plhery.scootradar.core.model.formatted
 import com.plhery.scootradar.core.model.localized
 import com.plhery.scootradar.core.model.stringFormat
+import com.plhery.scootradar.ui.LocalAnalytics
 import com.plhery.scootradar.ui.LocalClock
 import com.plhery.scootradar.ui.PrimaryClicksOnlyAroundTheContent
 import com.plhery.scootradar.ui.ReturnsAccessibilityFocus
@@ -968,12 +969,15 @@ private fun ExpiredRow() {
 @Composable
 private fun PrivacySettings(defaults: ScooterDefaults?, language: ScooterLanguage, links: Links) {
     var sharing by remember { mutableStateOf(defaults?.bool(forKey = ScooterAnalytics.disabledKey) != true) }
+    val analytics = LocalAnalytics.current
     FormSection(
         footer = localized("Helps improve ScootRadar. No addresses or precise locations are sent."),
         rows = listOf {
             FormToggleRow(localized("Share anonymous usage"), sharing) { on ->
                 sharing = on
                 defaults?.set(!on, forKey = ScooterAnalytics.disabledKey)
+                // Off deletes the install's id at once; on, the next event makes a new one.
+                if (!on) analytics?.forgetId()
             }
         },
     )

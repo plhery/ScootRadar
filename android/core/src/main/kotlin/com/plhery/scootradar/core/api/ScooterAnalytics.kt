@@ -24,7 +24,10 @@ import okhttp3.RequestBody.Companion.toRequestBody
 
 // From ios/ScootRadar/Services/ScooterAnalytics.swift.
 
-/** First-party Umami events. No advertising IDs, coordinates, addresses, or vehicle IDs. */
+/**
+ * First-party Umami events. No advertising IDs, coordinates, addresses, or vehicle IDs: the one id they carry is the
+ * install's own random one ([AnalyticsIdentityStore]), which nothing else is attached to.
+ */
 class ScooterAnalytics(
     /** The Umami website the events go to; without one nothing is sent. */
     private val website: String? = Companion.website,
@@ -33,6 +36,8 @@ class ScooterAnalytics(
     /** A phone browser's user agent, from userAgent(androidVersion, chromeMajor). */
     private val userAgent: String,
     private val defaults: ScooterDefaults,
+    /** The install's id, sent with each event; kept in memory unless the app gives it its file. */
+    private val identity: AnalyticsIdentityStore = AnalyticsIdentityStore(),
     /** Where events are sent from, one after another; the app's own, which outlives every screen. */
     private val scope: CoroutineScope,
     private val endpoint: HttpUrl = Companion.endpoint,
@@ -71,13 +76,17 @@ class ScooterAnalytics(
     ) {
         val website = website
         if (website == null || !enabled) return
-        val payload = payload(name, provider = provider, value = value, result = result, target = target, screen = screen, website = website, kind = kind)
-        val body = buildJsonObject {
-            put("type", "event")
-            put("payload", payload)
-        }.toString().encodeToByteArray()
         synchronized(lock) {
             if (pending >= 30) return
+            // The install's id is made here, with the first event that goes while usage is shared, never before.
+            val payload = payload(
+                name, provider = provider, value = value, result = result, target = target, screen = screen,
+                website = website, kind = kind, id = identity.current(),
+            )
+            val body = buildJsonObject {
+                put("type", "event")
+                put("payload", payload)
+            }.toString().encodeToByteArray()
             pending += 1
             val predecessor = previous
             previous = scope.launch {
@@ -90,6 +99,12 @@ class ScooterAnalytics(
             }
         }
     }
+
+    /**
+     * Deletes the install's id at once, as usage is turned off in Settings › About › Privacy; an event that waits
+     * goes no more, and the first one sent once usage is on again makes a new id.
+     */
+    fun forgetId() = identity.forget()
 
     private suspend fun send(body: ByteArray) {
         val request = Request.Builder()
@@ -138,6 +153,8 @@ class ScooterAnalytics(
             screen: String = "/",
             website: String,
             kind: String? = null,
+            /** The install's id ([AnalyticsIdentityStore]), which Umami keeps as the session's distinct id. */
+            id: String? = null,
         ): JsonObject = buildJsonObject {
             put("website", website)
             put("hostname", "scootradar.com")
@@ -147,6 +164,7 @@ class ScooterAnalytics(
             put("tag", "android")
             // The language in the phone's region, without the units chosen in Settings: "de-CH", never "de-CH-u-ms-ussystem".
             put("language", ScooterLanguage.current.locale(ScooterUnits.Automatic).toLanguageTag())
+            if (id != null) put("id", id)
             if (name != null) {
                 put("name", name)
                 put(

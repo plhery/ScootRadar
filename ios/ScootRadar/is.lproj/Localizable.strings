@@ -86,7 +86,7 @@
 "Parking" = "Stæði";
 
 // Self-hosted usage analytics
-"Share anonymous usage" = "Deila nafnlausum notkunargögnum";
+"Share anonymous usage" = "Deila notkunartölfræði";
 "Helps improve ScootRadar. No addresses or precise locations are sent." = "Hjálpar til við að bæta ScootRadar. Við sendum hvorki heimilisföng né nákvæma staðsetningu.";
 
 /* UX alignment: search bar */

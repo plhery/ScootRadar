@@ -86,7 +86,7 @@
 "Parking" = "Parkplatz";
 
 // Self-hosted usage analytics
-"Share anonymous usage" = "Anonyme Nutzung teilen";
+"Share anonymous usage" = "Nutzungsstatistik teilen";
 "Helps improve ScootRadar. No addresses or precise locations are sent." = "Hilft, ScootRadar zu verbessern. Adressen und genaue Standorte werden nicht gesendet.";
 
 /* UX alignment: search bar */

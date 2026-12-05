@@ -17,8 +17,8 @@ import java.util.Properties
 
 /**
  * LOG-298: the settings go into the phone's backups and to a new phone, as the iPhone's UserDefaults go into its
- * backups, with the language chosen for the app; nothing else does, not the last place chosen in the search. The rules
- * are read from the app's resources and the manifest as the build merged it.
+ * backups, with the language chosen for the app; nothing else does, not the last place chosen in the search nor the
+ * install's analytics id. The rules are read from the app's resources and the manifest as the build merged it.
  */
 @RunWith(AndroidJUnit4::class)
 class BackupRulesTest {
@@ -92,6 +92,24 @@ class BackupRulesTest {
         val rules = sections(R.xml.data_extraction_rules).values.flatten() + sections(R.xml.backup_rules).values.flatten()
         assertTrue(rules.none { it.path.startsWith("RecentPlace") })
         assertEquals(place, AppContainer(context).recentPlace.load())
+    }
+
+    /**
+     * The install's analytics id is in a file of its own, AnalyticsId.xml, which no rule names either, as the iPhone
+     * keeps its file out of its backups: a reinstall or a new phone has a new id. The next launch reads it back.
+     */
+    @Test
+    fun theAnalyticsIdIsInAFileTheRulesLeaveOut() {
+        val id = AppContainer(context).analyticsId.current()
+        assertTrue(context.getSharedPreferences("AnalyticsId", Context.MODE_PRIVATE).contains("analytics-id-v1"))
+        val settings = context.getSharedPreferences("ScooterDefaults", Context.MODE_PRIVATE).all.values
+        assertFalse(settings.any { it.toString().contains(id) })
+        val rules = sections(R.xml.data_extraction_rules).values.flatten() + sections(R.xml.backup_rules).values.flatten()
+        assertTrue(rules.none { it.path.startsWith("AnalyticsId") })
+        assertEquals(id, AppContainer(context).analyticsId.kept())
+
+        AppContainer(context).analyticsId.forget()
+        assertFalse(context.getSharedPreferences("AnalyticsId", Context.MODE_PRIVATE).contains("analytics-id-v1"))
     }
 
     @Test

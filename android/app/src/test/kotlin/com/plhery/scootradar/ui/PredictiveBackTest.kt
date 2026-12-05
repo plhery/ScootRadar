@@ -233,7 +233,7 @@ class PredictiveBackTest {
     }
 
     private val page = SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange)
-    private val privacy = page and hasAnyDescendant(hasText("Share anonymous usage"))
+    private val privacy = page and hasAnyDescendant(hasText("Share usage statistics"))
     private val settings = page and hasAnyDescendant(hasText("Map & data credits"))
 
     private fun title(text: String) = SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading) and hasText(text)

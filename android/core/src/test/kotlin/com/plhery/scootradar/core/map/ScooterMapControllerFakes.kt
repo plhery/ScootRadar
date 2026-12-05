@@ -2,6 +2,7 @@
 
 package com.plhery.scootradar.core.map
 
+import com.plhery.scootradar.core.api.AnalyticsIdentityStore
 import com.plhery.scootradar.core.api.ScooterAPIClient
 import com.plhery.scootradar.core.api.ScooterAPIError
 import com.plhery.scootradar.core.api.ScooterAnalytics
@@ -290,6 +291,8 @@ internal class RecordingAnalytics(
     scope: CoroutineScope = CoroutineScope(Dispatchers.Unconfined),
     /** The app's defaults, which the analytics reads its switch from. */
     defaults: ScooterDefaults = InMemoryScooterDefaults(),
+    /** The install's id the events carry. */
+    identity: AnalyticsIdentityStore = AnalyticsIdentityStore(),
 ) {
     private val sent = mutableListOf<okhttp3.Request>()
     private val bodies = mutableListOf<JsonObject>()
@@ -322,6 +325,7 @@ internal class RecordingAnalytics(
         sends = true,
         userAgent = ScooterAnalytics.userAgent(androidVersion = "16", chromeMajor = 141),
         defaults = defaults,
+        identity = identity,
         scope = scope,
         client = OkHttpClient.Builder()
             // A call runs on the thread that makes it, so an event is sent before track returns.
