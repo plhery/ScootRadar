@@ -412,6 +412,7 @@ import ludwigsburgDe from './de/e-scooter-ludwigsburg';
 import hamburgEn from './en/e-scooters-hamburg';
 import santiagoEn from './en/e-scooters-santiago';
 import richmondBcEn from './en/e-scooters-richmond-bc';
+import napierEn from './en/e-scooters-napier';
 
 export const GUIDES: readonly Guide[] = [
   swissRulesEn,
@@ -742,6 +743,7 @@ export const GUIDES: readonly Guide[] = [
   hildesheimDe,
   palmerstonNorthEn,
   taurangaEn,
+  napierEn,
   puertoMonttEs,
   temucoEs,
   elmshornDe,
