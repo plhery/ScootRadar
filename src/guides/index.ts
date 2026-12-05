@@ -416,6 +416,7 @@ import napierEn from './en/e-scooters-napier';
 import faroEn from './en/e-scooters-faro';
 import highWycombeEn from './en/e-scooters-high-wycombe';
 import portugueseRulesEn from './en/e-scooter-rules-portugal';
+import newPlymouthEn from './en/e-scooters-new-plymouth';
 
 export const GUIDES: readonly Guide[] = [
   swissRulesEn,
@@ -749,6 +750,7 @@ export const GUIDES: readonly Guide[] = [
   palmerstonNorthEn,
   taurangaEn,
   napierEn,
+  newPlymouthEn,
   puertoMonttEs,
   temucoEs,
   elmshornDe,
