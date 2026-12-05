@@ -418,6 +418,7 @@ import highWycombeEn from './en/e-scooters-high-wycombe';
 import portugueseRulesEn from './en/e-scooter-rules-portugal';
 import newPlymouthEn from './en/e-scooters-new-plymouth';
 import vinaDelMarEn from './en/e-scooters-vina-del-mar';
+import coquitlamEn from './en/e-scooters-coquitlam';
 
 export const GUIDES: readonly Guide[] = [
   swissRulesEn,
@@ -542,6 +543,7 @@ export const GUIDES: readonly Guide[] = [
   aachenDe,
   vancouverEn,
   richmondBcEn,
+  coquitlamEn,
   sandefjordNb,
   tubingenDe,
   detroitEn,
