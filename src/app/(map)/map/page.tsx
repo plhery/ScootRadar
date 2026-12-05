@@ -365,6 +365,9 @@ export default function Home() {
     if (params.map) setMapStyle(params.map);
     if (params.zones !== undefined) setZonesOn(params.zones);
     if (params.vehicles) setVehicleMode(params.vehicles);
+    // What the map opened with, saved or a link's: the share of maps that open on bikes, which vehicles_filter, sent
+    // only when the control is changed, cannot tell (docs/analytics.md).
+    track('vehicles_start', { result: params.vehicles ?? 'scooter' });
     if (params.parking !== undefined) setParkingOn(params.parking);
 
     // Preserve old shared links without persisting their coordinates again.

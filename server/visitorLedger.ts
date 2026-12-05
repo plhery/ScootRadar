@@ -125,6 +125,11 @@ export interface VisitorCounts {
   mostUnverifiedToday: number;
   /** Requests for scooters by the agent and the kind of referrer the Worker named (scooterClient.ts). */
   byReferrer: [ScooterAgent, ScooterReferrer, number][];
+  /**
+   * Requests for scooters that kept their view collected, at a zoom past the city totals, by the agent (`unknown`
+   * where the Worker named none) and the town whose box holds the view's centre (`townOf`); none outside every town.
+   */
+  byTown: [ScooterAgent | 'unknown', string, number][];
 }
 
 /**
@@ -192,8 +197,8 @@ interface VisitorDay {
  * holds a pass once Turnstile has passed, and is not held. A preview's map, on another host, is.
  */
 export function createVisitorLedger({ enforceAllowance = [], holdSustained = false, countSecret, requirePass = false,
-  holdWithoutReferrer = false }: { enforceAllowance?: readonly ScooterAgent[]; holdSustained?: boolean; countSecret?: string;
-  requirePass?: boolean; holdWithoutReferrer?: boolean } = {}) {
+  holdWithoutReferrer = false, townOf }: { enforceAllowance?: readonly ScooterAgent[]; holdSustained?: boolean; countSecret?: string;
+  requirePass?: boolean; holdWithoutReferrer?: boolean; townOf?: (lat: number, lng: number) => string | undefined } = {}) {
   const salt = randomBytes(16);
   const idOf = (client: string) => createHash('sha256').update(salt).update(client).digest('base64url');
   let passRequired = 0;
@@ -213,6 +218,15 @@ export function createVisitorLedger({ enforceAllowance = [], holdSustained = fal
   const held = new Map(HELD_REASONS.map(reason => [reason, 0]));
   const hold = (reason: HeldReason) => { held.set(reason, held.get(reason)! + 1); return false; };
   const byReferrer = new Map(['browser', 'app'].flatMap(agent => SCOOTER_REFERRERS.map(referrer => [`${agent} ${referrer}`, 0])));
+  // The requests of each town by agent, counted as they come, from the request alone: no visitor is linked to a town.
+  const byTown = new Map<ScooterAgent | 'unknown', Map<string, number>>();
+  const countTown = (bounds: MapBounds, agent: ScooterAgent | null) => {
+    const town = townOf?.(...boundsCenter(bounds));
+    if (!town) return;
+    const towns = byTown.get(agent ?? 'unknown') ?? new Map<string, number>();
+    byTown.set(agent ?? 'unknown', towns);
+    towns.set(town, (towns.get(town) ?? 0) + 1);
+  };
   const daily: PeriodCounts = { period: -1, counts: new Map() };
   const hourly: PeriodCounts = { period: -1, counts: new Map() };
   const networkKey = (scope: 'day' | 'hour', period: number, network: string) =>
@@ -352,7 +366,9 @@ export function createVisitorLedger({ enforceAllowance = [], holdSustained = fal
         if (visitor.watched.size >= AREAS_WATCHED_PER_WINDOW) { unwatched++; return false; }
         visitor.watched.add(area);
       }
-      return allowance(visitorDay, asker === 'verified', agent);
+      const watches = allowance(visitorDay, asker === 'verified', agent);
+      if (watches) countTown(bounds, agent);
+      return watches;
     },
     /**
      * Counts a request for scooters of a browser without a pass against its network's day, when Turnstile could have
@@ -377,7 +393,7 @@ export function createVisitorLedger({ enforceAllowance = [], holdSustained = fal
         mostUnverifiedToday, byReferrer: [...byReferrer].map(([key, count]) => {
           const [agent, referrer] = key.split(' ') as [ScooterAgent, ScooterReferrer];
           return [agent, referrer, count];
-        }) };
+        }), byTown: [...byTown].flatMap(([agent, towns]) => [...towns].map(([town, count]) => [agent, town, count] as [ScooterAgent | 'unknown', string, number])) };
     },
     /** Whether the networks' requests are counted and held to NETWORK_REQUESTS_PER_DAY and _PER_HOUR (`countSecret`). */
     countsNetworks: !!countSecret,

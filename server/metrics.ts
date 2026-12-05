@@ -427,6 +427,9 @@ export function createSnapshotMetrics(version = 'local', sources: MetricsSources
         metric('scootradar_scooter_requests_by_referrer_total', 'counter',
           'Requests for scooters by the agent the Worker named (browser or app, by the user agent) and the kind of referrer they carried: own (a page of https://scootradar.com), other, or none. Every request is counted, held or not; those of browsers without a map pass and without own are held (scootradar_held_requests_total{reason="referrer"}).',
           visitors.byReferrer.map(([agent, referrer, count]) => [{ agent, referrer }, count]));
+        metric('scootradar_town_requests_total', 'counter',
+          'Requests for scooters that kept their view collected, at a zoom past the city totals, by the town whose box holds the view\'s centre (the smallest where boxes overlap; a town of bikes alone too) and the agent the Worker named (browser, app, or unknown). An open map asks about once a minute, so a town\'s count is near the minutes its map was looked at. Counted from the request alone, linked to no visitor; requests held or outside every town are not counted.',
+          visitors.byTown.map(([agent, town, count]) => [{ town, agent }, count]));
         if (!countersOnly) {
           metric('scootradar_visitor_max_requests', 'gauge', 'The most requests for scooters one visitor made in the last closed quarter hour.',
             [[{}, visitors.lastWindow.requests]]);

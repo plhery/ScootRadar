@@ -28,6 +28,18 @@ export const CATALOG_CITIES: (CoveredCity & { bounds: MapBounds })[] = [
 export const BIKE_CATALOG_CITIES: (CoveredCity & { bounds: MapBounds })[] =
   REGIONAL_BIKE_CITIES.map(({ id, city, country, center, bounds }) => ({ id, city, country, center, bounds }));
 
+const boxArea = ({ south, north, west, east }: MapBounds) => (north - south) * (east >= west ? east - west : east + 360 - west);
+let townBoxes: (CoveredCity & { bounds: MapBounds })[] | undefined;
+/**
+ * The id of the town of scooters or of bikes alone whose box holds the point, the smallest where boxes overlap (a
+ * town's inside its region's); none outside every box. The cache counts the
+ * views of each town by it (scootradar_town_requests_total, docs/OBSERVABILITY.md).
+ */
+export function townAt(lat: number, lng: number): string | undefined {
+  townBoxes ??= [...CATALOG_CITIES, ...BIKE_CATALOG_CITIES].sort((a, b) => boxArea(a.bounds) - boxArea(b.bounds));
+  return townBoxes.find(town => boundsContainPoint(town.bounds, lat, lng))?.id;
+}
+
 // Independent of counts and saved filters: empty batteries or a temporary
 // outage must not make a provider switch disappear. With bikes asked for (`kinds`), the providers of the
 // feeds of bikes alone too (bikesOnly), as Dott and Voi in Paris; by default, as the apps, scooters alone.

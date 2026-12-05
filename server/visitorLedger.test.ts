@@ -24,6 +24,21 @@ describe('visitor ledger', () => {
     expect(ledger.counts(start + 2 * VISITOR_WINDOW_MS).lastWindow).toEqual({ requests: 0, areas: 0 });
   });
 
+  it('counts the requests that keep a view collected by its town and agent, from the request alone', () => {
+    const ledger = createVisitorLedger({ townOf: (lat, lng) => (lng < 9 ? `town ${lat > 0 ? 'north' : 'south'}` : undefined) });
+    for (let i = 0; i < 3; i++) ledger.record('192.0.2.1', view(), 16, start + i * 60_000, 'verified', 'browser');
+    ledger.record('192.0.2.2', view(), 15, start, 'app', 'app');
+    ledger.record('192.0.2.3', view(), 15, start, 'map');
+    // The city totals, a view outside every town and a client other than ours are not counted.
+    ledger.record('192.0.2.1', view(), 8, start, 'verified', 'browser');
+    ledger.record('192.0.2.1', view(2), 16, start, 'verified', 'browser');
+    ledger.record('192.0.2.4', view(), 16, start, 'other', 'browser');
+    expect(ledger.counts(start + 60_000).byTown).toEqual(expect.arrayContaining([
+      ['browser', 'town north', 3], ['app', 'town north', 1], ['unknown', 'town north', 1]]));
+    expect(ledger.counts(start + 60_000).byTown).toHaveLength(3);
+    expect(JSON.stringify(ledger.counts(start + 60_000))).not.toContain('192.0.2');
+  });
+
   it('lets a visitor keep collected the areas of a map, and not a sweep past them', () => {
     const ledger = createVisitorLedger();
     const watched = Array.from({ length: AREAS_WATCHED_PER_WINDOW + 5 }, (_, i) => ledger.record('192.0.2.1', view(i), 16, start));

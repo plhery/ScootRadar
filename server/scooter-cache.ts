@@ -27,6 +27,7 @@ import { createFeedStateLog, expiredBeside, expiredReportDelay, feedState, resto
   type FeedFailure, type FeedStateEntry } from './feedStateLog';
 import { createSnapshotMetrics } from './metrics';
 import { createVisitorLedger } from './visitorLedger';
+import { townAt } from '../src/lib/catalogCoverage';
 import { createPublicVehicleIds, readPublicVehicleIds, writePublicVehicleIds } from './publicVehicleIds';
 import { discoverOnceMore, registerFeedDefinitions } from './feedDefinitions';
 import { initErrorReporting, reportDiscoveryFailing, reportedWorkerSilence, reportError, reportFeedExpired, reportWorkerSilent,
@@ -235,7 +236,7 @@ const countedAt = (now: number) => (feed: FeedSnapshot) => feedState(feed, now, 
 // counted, and held past 1,500 and 300; without it, they are neither.
 const visitorCountSecret = process.env.VISITOR_COUNT_SECRET;
 const visitors = createVisitorLedger({ enforceAllowance: ['browser'], holdSustained: true, requirePass: true,
-  holdWithoutReferrer: true, countSecret: visitorCountSecret && visitorCountSecret.length >= 32 ? visitorCountSecret : undefined });
+  holdWithoutReferrer: true, townOf: townAt, countSecret: visitorCountSecret && visitorCountSecret.length >= 32 ? visitorCountSecret : undefined });
 if (!visitors.countsNetworks) {
   console.log(JSON.stringify({ event: 'network_limits_off', reason: visitorCountSecret
     ? 'VISITOR_COUNT_SECRET has fewer than 32 characters' : 'VISITOR_COUNT_SECRET is not set' }));

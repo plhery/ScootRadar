@@ -207,6 +207,18 @@ those not from sharedmobility.ch (see [Empty feeds](#empty-feeds)):
   (`server/visitorLedger.ts`); past 10,000 in a quarter hour the others are not
   counted. A map is looked at in one area or a few; 32 or more is a sweep (see
   [Scraping](#scraping)). Since 6 November 2026.
+- `scootradar_town_requests_total{town,agent="browser|app|unknown"}`: the requests for
+  scooters that kept their view collected, at a zoom past the city totals, by the town
+  whose box holds the view's centre (`townAt` in `src/lib/catalogCoverage.ts`: the
+  smallest box where they overlap, a town of bikes alone too) and the agent the Worker
+  named. An open map asks about once a minute, so a town's count is near the minutes
+  its map was looked at; a held request, the city totals and a view outside every
+  town are not counted. It is counted from the request alone, linked to no visitor.
+  It answers which towns are looked at and whether a town's audience follows its
+  coverage, e.g. the towns of one go-live week:
+  `sum by (town)(increase(scootradar_town_requests_total{town=~"nz:.*"}[7d]))`; the
+  weekly review's queries are in `~/lane-notes/scootradar/metrics.md`. Since
+  5 December 2026.
 - `scootradar_unwatched_requests_total`: requests for scooters answered from what the
   cache holds without collecting their view: their visitor had already asked for 32
   other areas that quarter hour.
