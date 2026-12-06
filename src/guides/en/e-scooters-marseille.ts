@@ -43,7 +43,7 @@ const guide: Guide = {
     {
       heading: 'Where to park, and where you can’t ride',
       blocks: [
-        'End every ride in one of the parking zones your app shows; many are marked on the ground. Riders who abandon a scooter in the street face a **€25** penalty.',
+        'End every ride in one of the parking zones your app shows; many are marked on the ground. Riders who abandon a scooter in the street face a **€25** penalty. The police can also fine obstructive parking (“stationnement gênant”) **€35**, for example a scooter left in a pedestrian area outside the marked bays, and have it impounded; parking fines get no discount for paying early.',
         'The apps also slow scooters down or stop them in some places. Voi’s zones on 6 December 2026:',
         {
           table: {
@@ -154,7 +154,7 @@ const guide: Guide = {
     { title: 'Marseille Tourist Office: e-scooters in Marseille (French)', url: 'https://www.marseille-tourisme.com/organisez-votre-sejour/acces-et-infos-pratiques/trottinette-marseille/' },
     { title: 'Marseille Tourist Office: airport–Gare Saint-Charles shuttle A1 (French)', url: 'https://www.marseille-tourisme.com/offres/navette-marseille-aeroport-gare-st-charles-marseille-1er-fr-3382452/' },
     { title: 'Mediaterranee: Marseille’s Christmas market on the Vieux-Port, 28 November 2026 to 3 January 2027 (French)', url: 'https://www.mediaterranee.com/2862026-marseille-installe-son-marche-de-noel-gratuit-sur-le-vieux-port.html' },
-    { title: 'Code de la route, edition of 26 November 2026: articles R412-6-1, R412-43-1 and R412-43-3 (PDF, French)', url: 'https://codes.droit.org/PDF/Code%20de%20la%20route.pdf' },
+    { title: 'Code de la route, edition of 26 November 2026: articles R412-6-1, R412-43-1, R412-43-3 and R417-10 (PDF, French)', url: 'https://codes.droit.org/PDF/Code%20de%20la%20route.pdf' },
     { title: 'Service-Public.gouv.fr: e-scooter (EDPM) rules (French)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F308' },
     { title: 'Service-Public.gouv.fr: drink-driving limits and penalties (French)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F2881' },
     { title: 'Service-Public.gouv.fr: fixed fines, reduced and increased amounts (French)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F18509' },
