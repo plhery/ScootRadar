@@ -8,15 +8,15 @@ const guide: Guide = {
   title: 'E-Scooter Neuss 2026: Anbieter, Preise, Parkverbote',
   description: 'E-Scooter Neuss: Voi, Dott, Bolt und Lime, wo du in Innenstadt und Parks nicht parkst, was die Stadt regelt und was in Bus und Bahn nach Düsseldorf gilt.',
   headline: 'E-Scooter Neuss: Anbieter, Preise, Parkverbote und der Weg nach Düsseldorf',
-  lede: 'Einen E-Scooter in Neuss leihst du ohne Führerschein bei Voi, Dott, Bolt oder Lime: Scooter in der App suchen, QR-Code scannen, losfahren; bei Dott und Bolt musst du 18 sein. Voi kostet 0,30 € pro Minute ohne Entsperrgebühr (Stand November 2026), bei den anderen zeigt dir die App den Preis vor dem Entsperren. Du fährst auf Radweg oder Fahrbahn, nicht auf dem Gehweg. Bei Voi endet die Fahrt nicht im Kern der Innenstadt, von Büchel und Niederstrasse bis zum Markt; in Parks stellst du nach der Grünanlagenordnung keine Fahrzeuge ab, also auch keinen E-Scooter. In Bussen und Bahnen der Rheinbahn, auch in der U75 und der 709 nach Düsseldorf, sind E-Scooter seit dem 1. März 2024 verboten.',
+  lede: 'Einen E-Scooter in Neuss leihst du ohne Führerschein bei Voi, Dott, Bolt oder Lime: Scooter in der App suchen, QR-Code scannen, losfahren; bei Dott und Bolt musst du 18 sein. Voi kostet 0,30 € pro Minute ohne Entsperrgebühr (Stand Dezember 2026), bei den anderen zeigt dir die App den Preis vor dem Entsperren. Du fährst auf Radweg oder Fahrbahn, nicht auf dem Gehweg. Bei Voi endet die Fahrt nicht im Kern der Innenstadt, von Büchel und Niederstrasse bis zum Markt; in Parks stellst du nach der Grünanlagenordnung keine Fahrzeuge ab, also auch keinen E-Scooter. In Bussen und Bahnen der Rheinbahn, auch in der U75 und der 709 nach Düsseldorf, sind E-Scooter seit dem 1. März 2024 verboten.',
   published: '2026-10-26',
-  updated: '2026-10-26',
+  updated: '2026-12-06',
   city: 'de:Neuss',
   sections: [
     {
       heading: 'Welche E-Scooter-Anbieter gibt es in Neuss?',
       blocks: [
-        'In Neuss vermieten **Voi**, **Dott** (früher Tier), **Bolt** und **Lime** E-Scooter: Am Montag, 26. Oktober 2026, zeigte die [Karte von Neuss](map:de:Neuss) um 7:08 Uhr rund 270 Dott-, 120 Voi- und 190 Bolt-Scooter, die zu diesem Zeitpunkt frei waren, und am Sonntag, 25. Oktober, rund 400 Lime-Scooter nach der letzten Zählung. Im Juni 2025 nannte die Stadtverwaltung Tier, Bolt und Lime als die «bisherigen drei Anbieter» und Voi als den «im April 2025 neu hinzugekommenen vierten Anbieter». Dott und Bolt führen Neuss auf ihren Websites (Stand November 2026), Bolt dort nur mit E-Scootern.',
+        'In Neuss vermieten **Voi**, **Dott** (früher Tier), **Bolt** und **Lime** E-Scooter; die freien Scooter aller vier zeigt die [Karte von Neuss](map:de:Neuss). Im Juni 2025 nannte die Stadtverwaltung Tier, Bolt und Lime als die «bisherigen drei Anbieter» und Voi als den «im April 2025 neu hinzugekommenen vierten Anbieter». Dott und Bolt führen Neuss auf ihren Websites (Stand Dezember 2026), Bolt dort nur mit E-Scootern.',
         'Wie das Mieten in der App geht: [So mietest du einen E-Scooter](guide:how-to-rent).',
         'Ausser den Leih-Scootern gibt es Sharing der Stadtwerke an ihren Mobilstationen: am Berliner Platz etwa «jeweils zwei E-Autos, zwei Elektroroller (sogenannte Scooter)» und zwei E-Fahrräder (Stadt Neuss, März 2026). Leih-E-Bikes boten laut Stadt 2025 auch Tier (höchstens 100) und Bolt (höchstens 50) an.',
       ],
@@ -24,7 +24,7 @@ const guide: Guide = {
     {
       heading: 'Was kostet ein E-Scooter in Neuss?',
       blocks: [
-        'Bei Voi zahlst du in Neuss nichts fürs Entsperren und 0,30 € pro Minute, zehn Minuten kosten also 3 €, 20 Minuten 6 € (Stand November 2026).',
+        'Bei Voi zahlst du in Neuss nichts fürs Entsperren und 0,30 € pro Minute, zehn Minuten kosten also 3 €, 20 Minuten 6 € (Stand Dezember 2026).',
         'Teuer wird Falschparken. Bolt verlangt laut seinen Nutzungsbedingungen (Fassung ab 1. Dezember 2026) 15 €, wenn der Scooter falsch steht und kein deutliches Foto vom Ende der Fahrt da ist, und bis zu 100 € Abholgebühr ausserhalb des erlaubten Parkbereichs. Dott berechnet laut seinen Bedingungen vom September 2025 bis zu 300 € Rückholkosten, wenn du Park- und Sperranweisungen nicht befolgst, und 50 € Verwaltungsgebühr, wenn er ein Bussgeld für dich zahlt.',
       ],
     },
@@ -35,7 +35,7 @@ const guide: Guide = {
         'Leih-Scooter darf in Neuss nur aufstellen, wer eine Sondernutzungserlaubnis der Stadt hat. Laut Stadt (Januar 2022) schreibt sie Flächen vor, auf denen die Scooter angeboten und abgestellt werden dürfen. Welche das für deinen Anbieter sind, zeigt dir seine App: Dort endet die Fahrt, anderswo lässt sie dich nicht abschliessen.',
         'Wie eine solche Erlaubnis aussieht, zeigt die für Spin vom 16. April 2021, gültig bis Ende März 2022; Spin stellte sein Angebot laut Stadt zum 31. Januar 2022 bundesweit ein. Nach dieser Erlaubnis durften Scooter unter anderem weder bereitstehen noch eine Miete beginnen oder enden im «Hauptstrassenzug (Oberstrasse ab Peter-Wilhelm-Kallen-Strasse; Büchel, Niederstrasse, Krefelder Strasse)», in Park- und Grünanlagen, Fussgängerzonen ohne Radverkehr, auf Spielplätzen, Friedhöfen und Brücken. Auf dem Gehweg mussten 2,0 m frei bleiben.',
         'Im Frühjahr 2025 richtete die Stadt laut Verwaltung (Juni 2025) am Rand der Geschäftsgebiete drei feste Abstellzonen ein, «in deren Umkreis eine Beendigung des Mietvorgangs nicht möglich ist»: in Gnadental (Parkplatz an der Erft), Grimlinghausen (Kasterstrasse) und Reuschenberg (Erprather Strasse). Zonen in Holzheim und Grefrath prüfte sie damals. Feste Flächen in der Innenstadt hielt die Verwaltung nicht für nötig; dafür müssten nach ihrer Schätzung rund 50 Pkw-Stellplätze wegfallen.',
-        'Dazu kommen die Zonen der Anbieter. Bei Voi endet die Fahrt nicht im Kern der Innenstadt und nicht direkt am Hauptbahnhof (Stand November 2026):',
+        'Dazu kommen die Zonen der Anbieter. Bei Voi endet die Fahrt nicht im Kern der Innenstadt und nicht direkt am Hauptbahnhof (Stand Dezember 2026):',
         {
           list: [
             '**Innenstadt:** am Büchel und am Freithof, auf Niederstrasse und Krefelder Strasse, auf dem grössten Teil des Markts, am Hamtorplatz und auf dem ersten Stück der Oberstrasse am Markt, dazu auf Teilen von Münsterplatz und Glockhammer.',
@@ -52,7 +52,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Neuss mit dem E-Scooter fahren? Parks und Fussgängerzone',
       blocks: [
-        'Innerorts nimmst du den Radweg, wo es einen gibt, auch Radfahr- und Schutzstreifen; nur wo nichts davon da ist, fährst du auf der Fahrbahn. Gehwege und Fussgängerzonen sind tabu, ausser ein Zusatzschild «Elektrokleinstfahrzeuge frei» erlaubt es. «Radverkehr frei» reicht dafür erst ab dem 1. März 2027, dann im Schritttempo.',
+        'Innerorts nimmst du den Radweg oder den Radfahrstreifen, wo es einen gibt; nur wo nichts davon da ist, fährst du auf der Fahrbahn. Gehwege und Fussgängerzonen sind tabu, ausser ein Zusatzschild «Elektrokleinstfahrzeuge frei» erlaubt es. «Radverkehr frei» reicht dafür erst ab dem 1. März 2027, dann im Schritttempo.',
         'Für Parks und andere Grünflächen gilt die Grünanlagenordnung der Stadt vom 29. März 2019, zuletzt geändert am 14. Juli 2025. Die Wege mit Fahrzeugen zu befahren, «die ein amtliches Kennzeichen führen müssen», ist dort nicht gestattet. «Radfahren ist grundsätzlich erlaubt, kann aber auf entsprechend gekennzeichneten Wegen untersagt werden», und «Fussgänger geniessen generell Vorrang». Das «Parken und Abstellen von Fahrzeugen» ist ohne ausdrückliche Erlaubnis nicht gestattet, und weil E-Scooter Kraftfahrzeuge sind (§ 1 eKFV), gilt das auch für sie.',
       ],
     },
@@ -68,7 +68,7 @@ const guide: Guide = {
               ['Auf Gehweg oder in Fussgängerzone gefahren', '15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden', '25 €, bis 40 €'],
               ['Zu zweit auf einem Scooter', '10 €', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt; länger als 1 Sekunde rot: 100 €, 1 Punkt', 'unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'unverändert'],
               ['Unzulässig auf Geh- oder Radweg geparkt', 'behindernd 20 €, gefährdend 30 € (§ 1 StVO)', '55 €, mit Behinderung 70 €'],
             ],
@@ -90,11 +90,11 @@ const guide: Guide = {
     {
       heading: 'Mit dem E-Scooter von Neuss nach Düsseldorf: was über die Stadtgrenze gilt',
       blocks: [
-        'Neuss und Düsseldorf liegen nah beieinander: Laut Stadt hatten 2021 bei einem einzigen Anbieter 7.500 Fahrten ihren Start oder ihr Ziel in Düsseldorf. Jeder Anbieter zieht die Grenze anders (Stand November 2026):',
+        'Neuss und Düsseldorf liegen nah beieinander: Laut Stadt hatten 2021 bei einem einzigen Anbieter 7.500 Fahrten ihren Start oder ihr Ziel in Düsseldorf. Jeder Anbieter zieht die Grenze anders (Stand Dezember 2026):',
         {
           list: [
             '**Voi:** Vois Fahrgebiet um Neuss reicht auf der linken Rheinseite nach Düsseldorf hinein; Luegallee und Hansaallee etwa liegen darin. Burgplatz, Marktplatz, Königsallee und Konrad-Adenauer-Platz am Düsseldorfer Hauptbahnhof liegen in einem eigenen Voi-Fahrgebiet rechts des Rheins.',
-            '**Dott:** Dotts Düsseldorfer Gebiet reicht nicht nach Neuss; Neuss führt Dott als eigenen Standort. Wo du eine Dott-Fahrt beenden darfst, zeigt die App.',
+            '**Dott:** In Düsseldorf vermieten seit dem 1. Dezember 2026 nur noch Lime, Bolt und Voi, denen die Stadt die Konzessionen gab; Dott ist nicht dabei. Wo du eine Dott-Fahrt beenden darfst, zeigt die App.',
             '**Bolt und Lime:** Wo du eine Fahrt über die Stadtgrenze hinweg beenden kannst, zeigt dir die App.',
           ],
         },
@@ -120,7 +120,7 @@ const guide: Guide = {
     },
     {
       question: 'Was kostet ein E-Scooter in Neuss?',
-      answer: 'Bei Voi 0,30 € pro Minute ohne Entsperrgebühr, zehn Minuten also 3 € (Stand November 2026). Teuer wird Falschparken: Bolt verlangt bis zu 100 € Abholgebühr, Dott bis zu 300 € Rückholkosten.',
+      answer: 'Bei Voi 0,30 € pro Minute ohne Entsperrgebühr, zehn Minuten also 3 € (Stand Dezember 2026). Teuer wird Falschparken: Bolt verlangt bis zu 100 € Abholgebühr, Dott bis zu 300 € Rückholkosten.',
     },
     {
       question: 'Wie viele E-Scooter darf ein Anbieter in Neuss aufstellen?',
@@ -128,7 +128,7 @@ const guide: Guide = {
     },
     {
       question: 'Warum kann ich meine Fahrt in der Neusser Innenstadt nicht beenden?',
-      answer: 'Bei Voi endet die Fahrt nicht am Büchel, am Freithof, auf Niederstrasse und Krefelder Strasse, auf dem grössten Teil des Markts und am Hauptbahnhof auf dem Theodor-Heuss-Platz (Stand November 2026). Fahr ein Stück weiter; die App zeigt dir, auch bei Dott, Bolt und Lime, wo du abstellen darfst.',
+      answer: 'Bei Voi endet die Fahrt nicht am Büchel, am Freithof, auf Niederstrasse und Krefelder Strasse, auf dem grössten Teil des Markts und am Hauptbahnhof auf dem Theodor-Heuss-Platz (Stand Dezember 2026). Fahr ein Stück weiter; die App zeigt dir, auch bei Dott, Bolt und Lime, wo du abstellen darfst.',
     },
     {
       question: 'Darf ich einen E-Scooter in Rheinbahn oder Bus mitnehmen?',
@@ -136,7 +136,7 @@ const guide: Guide = {
     },
     {
       question: 'Kann ich mit dem Leih-Scooter von Neuss nach Düsseldorf fahren?',
-      answer: 'Mit Voi reicht das Fahrgebiet auf der linken Rheinseite nach Düsseldorf hinein; die Düsseldorfer Innenstadt rechts des Rheins liegt in einem eigenen Voi-Fahrgebiet. Dotts Düsseldorfer Gebiet reicht nicht nach Neuss, für Neuss hat Dott einen eigenen Standort (Stand November 2026). Bei Dott, Bolt und Lime zeigt die App, wo du abstellen darfst; mehr in [E-Scooter in Düsseldorf](guide:dusseldorf).',
+      answer: 'Mit Voi reicht das Fahrgebiet auf der linken Rheinseite nach Düsseldorf hinein; die Düsseldorfer Innenstadt rechts des Rheins liegt in einem eigenen Voi-Fahrgebiet (Stand Dezember 2026). In Düsseldorf vermieten seit dem 1. Dezember 2026 nur Lime, Bolt und Voi, Dott nicht mehr. Bei Dott, Bolt und Lime zeigt die App, wo du abstellen darfst; mehr in [E-Scooter in Düsseldorf](guide:dusseldorf).',
     },
     {
       question: 'Darf ich im Park mit dem E-Scooter fahren oder ihn dort abstellen?',
@@ -152,6 +152,7 @@ const guide: Guide = {
     { title: 'Stadt Neuss, Ratsinformationssystem: Antrag der FDP/UWG zum Abstellen von Leih-E-Scootern (22. Mai 2026, PDF)', url: 'https://ris-neuss.itk-rheinland.de/sessionnetneubi/getfile.asp?id=245004&type=do' },
     { title: 'Stadt Neuss: Grünanlagenordnung (29. März 2019, Fassung vom 14. Juli 2025)', url: 'https://www.neuss.de/rathaus/ortsrecht/67/04' },
     { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 1', url: 'https://www.gesetze-im-internet.de/ekfv/__1.html' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
     { title: 'Stadt Neuss: Sondernutzungssatzung (Fassung vom 21. Mai 2025)', url: 'https://www.neuss.de/rathaus/ortsrecht/69/02' },
     { title: 'Stadt Neuss: Stadtwerke haben weitere fünf Mobilstationen in Betrieb genommen (5. März 2026)', url: 'https://www.neuss.de/news/2026/03/05/stadtwerke-haben-weitere-fuenf-mobilstationen-in-neuss-in-betrieb-genommen' },
     { title: 'Stadt Neuss: Gleisarbeiten der Rheinbahn am Neusser Hauptbahnhof (12. März 2024)', url: 'https://www.neuss.de/news/2024/03/12/gleisarbeiten-der-rheinbahn-am-neusser-hauptbahnhof' },
@@ -160,8 +161,8 @@ const guide: Guide = {
     { title: 'Beförderungsbedingungen Nahverkehr NRW, gültig ab 1. Januar 2026 (PDF)', url: 'https://www.westfalentarif.de/fileadmin/documents/Tarifbestimmungen_und_Bef%C3%B6rderungsbedingungen_Preise/BB_Nahverkehr_NRW_zum_01.01.2026.pdf' },
     { title: 'VRR: Handbuch Tarif und Vertrieb (Stand 1. Juli 2026, PDF)', url: 'https://www.vrr.de/fileadmin/user_upload/pdf/service/downloads/Tarifhandbuch/VRR_Handbuch_2026.pdf' },
     { title: 'Deutsche Bahn: Mitnahme von E-Tretrollern und E-Scootern', url: 'https://www.bahn.de/faq/15was-muss-ich-bei-der-mitnahme-meines-e-tretrollers-oder-e-scooter-beachten' },
-    { title: 'Voi: Tarif- und Zonendatei für Düsseldorf und Neuss (NeTEx, Stand 4. November 2026)', url: 'https://api.voiapp.io/gbfs/open/v1/174/netex.xml' },
-    { title: 'Dott: Geschäftsgebiet und Zonen in Düsseldorf (GBFS)', url: 'https://gbfs.api.ridedott.com/public/v2/dusseldorf/gbfs.json' },
+    { title: 'Voi: Tarif- und Zonendatei für Düsseldorf und Neuss (NeTEx, Stand 6. Dezember 2026)', url: 'https://api.voiapp.io/gbfs/open/v1/174/netex.xml' },
+    { title: 'Stadt Düsseldorf: E-Scooter- und Pedelec-Sharing neu geregelt (26. November 2026)', url: 'https://www.duesseldorf.de/aktuelles/news/detailansicht/newsdetail/e-scooter-und-pedelec-sharing-neu-geregelt-1' },
     { title: 'Dott: Unsere Standorte', url: 'https://ridedott.com/de/unsere-standorte/' },
     { title: 'Dott: Allgemeine Geschäftsbedingungen Deutschland (23. September 2025)', url: 'https://ridedott.com/de/allgemeine/deutschland/' },
     { title: 'Bolt: Bolt in Neuss', url: 'https://bolt.eu/de-de/cities/neuss/' },
