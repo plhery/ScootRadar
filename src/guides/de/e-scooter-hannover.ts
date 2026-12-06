@@ -8,9 +8,9 @@ const guide: Guide = {
   title: 'E-Scooter Hannover 2026: Anbieter, Preise, Parken, ÜSTRA',
   description: 'E-Scooter Hannover: Voi 0,22 € pro Minute, Dott 0,49 € plus 0,22 €, die fünf Anbieter, Parken in der City, kein Scooter in der ÜSTRA und was der Rat neu regelt.',
   headline: 'E-Scooter Hannover: Anbieter, Preise, Parkzonen und was die neuen Regeln ändern',
-  lede: 'Einen E-Scooter in Hannover leihst du ab 18 und ohne Führerschein bei Bolt, Dott (früher Tier), Lime, Voi oder Ryde. Zehn Minuten kosten im Standardtarif bei Voi 2,20 € und bei Dott 2,69 € (Stand November 2026); verbindlich ist bei allen der Preis in der App. In der Innenstadt parkst du auf markierten Abstellflächen, in Parks wie der Eilenriede und am Maschsee gar nicht. In Stadtbahnen und Bussen der ÜSTRA sind E-Scooter seit dem 1. April 2024 verboten, auch zusammengeklappt.',
+  lede: 'Einen E-Scooter in Hannover leihst du ab 18 und ohne Führerschein bei Bolt, Dott (früher Tier), Lime, Voi oder Ryde. Zehn Minuten kosten im Standardtarif bei Voi 2,20 € und bei Dott 2,69 € (Stand Dezember 2026); verbindlich ist bei allen der Preis in der App. In der Innenstadt parkst du auf markierten Abstellflächen, in Parks wie der Eilenriede und am Maschsee gar nicht. In Stadtbahnen und Bussen der ÜSTRA sind E-Scooter seit dem 1. April 2024 verboten, auch zusammengeklappt.',
   published: '2026-10-13',
-  updated: '2026-11-25',
+  updated: '2026-12-06',
   city: 'de:Hannover',
   sections: [
     {
@@ -18,7 +18,7 @@ const guide: Guide = {
       blocks: [
         'Laut Stadt vermieten fünf Anbieter in Hannover E-Scooter: **Bolt**, **Dott**, **Lime**, **Voi** und **Ryde**. Dott hiess früher Tier; wer Tier fuhr, nutzt heute die Dott-App. Ryde aus Norwegen ist erst seit Mai 2026 in der Stadt.',
         'Du leihst den Scooter in der App des Anbieters, laut Stadt ab 18, obwohl das Gesetz eigene E-Scooter schon ab 14 erlaubt. Schritt für Schritt: [E-Scooter mieten](guide:how-to-rent).',
-        'Am Freitag, 30. Oktober 2026, um 8:27 Uhr standen rund um Hannover rund 2100 Dott-, 2800 Voi- und 900 Bolt-Scooter, die zu diesem Zeitpunkt frei waren, dazu rund 2200 Lime-Scooter nach der letzten Zählung. Wo gerade einer steht, siehst du auf der [Karte rund um Hannover](map:de:Hannover).',
+        'Wo gerade ein Scooter steht, zeigt die [Karte rund um Hannover](map:de:Hannover) für alle fünf Anbieter.',
         'Dotts Gebiet reicht laut seinem Datenfeed über die Stadtgrenze hinaus bis Langenhagen, Laatzen und Garbsen.',
       ],
     },
@@ -27,7 +27,7 @@ const guide: Guide = {
       blocks: [
         {
           table: {
-            caption: 'E-Scooter-Preise in Hannover im Standardtarif (laut Voi, Dott und Bolt, Stand November 2026)',
+            caption: 'E-Scooter-Preise in Hannover im Standardtarif (laut Voi, Dott und Bolt, Stand Dezember 2026)',
             head: ['Anbieter', 'Entsperren', 'Pro Minute', '10 Minuten', '20 Minuten'],
             rows: [
               ['Voi', '0,00 €', '0,22 €', '2,20 €', '4,40 €'],
@@ -55,14 +55,14 @@ const guide: Guide = {
         'In der Innenstadt hat die Stadt 2024 und 2025 rund 60 feste Abstellflächen markiert, jede für mindestens 20 Scooter. Sonst darfst du auf dem Gehweg parken, wenn niemand behindert wird: Laut der Vereinbarung der Stadt mit den Anbietern müssen mindestens 2 m frei bleiben; die Stadt rät zu 2,5 m. Zum Wartebereich von Haltestellen hältst du 10 m Abstand. Tabu sind Radwege, Kreuzungen, Ampeln und Überwege, abgesenkte Bordsteine, Blindenleitstreifen und Grünanlagen.',
         {
           table: {
-            caption: 'Fahrt beenden an bekannten Orten (laut Dotts Zonen, Stand November 2026)',
+            caption: 'Fahrt beenden an bekannten Orten (laut Dotts Zonen, Stand Dezember 2026)',
             head: ['Ort', 'Fahrt beenden'],
             rows: [
               ['Hauptbahnhof und Ernst-August-Platz, Bahnhofstrasse, Kröpcke, Raschplatz', 'Nur an markierten Flächen, etwa am «Mobility HUB» am Ernst-August-Platz oder in der Kurt-Schumacher-Strasse'],
               ['Marktkirche, Neues Rathaus, Steintor, Klagesmarkt', 'Nur an markierten Flächen'],
               ['Opernplatz, Ballhofplatz, mittlere Lister Meile', 'Gar nicht'],
               ['Eilenriede mit Zoo und Lister Turm, Maschsee-Ufer, Maschpark', 'Gar nicht'],
-              ['Grosser Garten, Berggarten, Georgengarten, Limmerstrasse, Ihme-Zentrum', 'Gar nicht'],
+              ['Grosser Garten, Berggarten, Georgengarten, Ihme-Zentrum', 'Gar nicht'],
               ['Heinz-von-Heiden-Arena, Schützenplatz, Messegelände', 'Gar nicht'],
               ['Expo Plaza, Bahnhof Hannover Messe/Laatzen', 'Ja, wenn niemand behindert wird'],
               ['Flughafen Hannover-Langenhagen', 'Gar nicht: ausserhalb von Dotts Gebiet'],
@@ -83,16 +83,16 @@ const guide: Guide = {
         'In Hannover gelten die deutschen Regeln: ab 14 ohne Führerschein, Leih-Scooter ab 18, keine Helmpflicht (die Polizei Hannover rät zum Helm), bauartbedingt höchstens 20 km/h, nur eine Person pro Scooter.',
         {
           table: {
-            caption: 'Bussgelder für E-Scooter-Fahrer (Regelsätze, Stand Oktober 2026)',
+            caption: 'Bussgelder für E-Scooter-Fahrer (BKatV und BGBl. 2026 I Nr. 32, Stand Dezember 2026)',
             head: ['Verstoss', 'Heute', 'Ab 1. März 2027'],
             rows: [
-              ['Auf Gehweg oder in Fussgängerzone gefahren', '15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden', '25 €, bis 40 €'],
-              ['Nebeneinander gefahren', '15 €, bis 30 €', 'erlaubt, wenn niemand behindert wird'],
-              ['Zu zweit auf einem Scooter', '10 €', '25 €'],
-              ['Rote Ampel', '60 €, 1 Punkt', 'unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'neu geregelt'],
-              ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'unverändert'],
-              ['Falsch abgestellt', 'behindernd 20 €, gefährdend 30 € (Stadt Hannover)', 'unzulässig auf Geh- oder Radweg: 55 €, mit Behinderung 70 €'],
+              ['Auf Gehweg oder in Fussgängerzone gefahren', '15 € (20–30 € mit Behinderung, Gefährdung oder Schaden)', '25 € (30–40 €)'],
+              ['Nebeneinander gefahren', '15 € (20–30 €)', 'erlaubt, wenn niemand behindert wird'],
+              ['Zu zweit auf einem Scooter', 'verboten (§ 8 eKFV)', '25 €'],
+              ['Rote Ampel', '60 €, 1 Punkt; 100–180 € mit Gefährdung, Schaden oder bei über 1 Sekunde Rot', 'unverändert'],
+              ['Handy in der Hand', '100 €, 1 Punkt; 150–200 €, 2 Punkte und 1 Monat Fahrverbot mit Gefährdung oder Schaden', '55 € (wie Radfahrende)'],
+              ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto; mit einer früheren Eintragung 1000 €, mit mehreren 1500 €, jeweils 3 Monate', 'unverändert'],
+              ['Falsch abgestellt', 'behindernd 20 €, gefährdend 30 € (Stadt Hannover)', 'unzulässig auf Geh- oder Radweg: 55 €; 70–100 € mit Behinderung, Gefährdung, Schaden oder über eine Stunde'],
             ],
           },
         },
@@ -148,7 +148,7 @@ const guide: Guide = {
             'in der **Innenstadt** Fahrtende nur noch auf markierten Flächen; im übrigen Stadtgebiet kommen nach und nach Flächen dazu, im Umkreis von meist 150 m parkst du dann nur dort.',
           ],
         },
-        'Nur noch drei Anbieter gibt es erst nach der Ausschreibung, die auf diesen Beschluss folgt; bis dahin vermieten laut Stadt alle fünf.',
+        'Vom **1. Dezember 2026 bis zum 11. Januar 2027** läuft laut Stadt das Auswahlverfahren; damit wird das Angebot auf höchstens drei Unternehmen und 7500 Scooter begrenzt. Derzeit sind laut Stadt alle fünf Anbieter aktiv.',
       ],
     },
     {
@@ -169,7 +169,7 @@ const guide: Guide = {
     },
     {
       question: 'Was kostet ein E-Scooter in Hannover?',
-      answer: 'Im Standardtarif (Stand November 2026) bei Voi 0,22 € pro Minute ohne Entsperrgebühr, zehn Minuten also 2,20 € und zwanzig 4,40 €, bei Dott 0,49 € plus 0,22 € pro Minute, also 2,69 € und 4,89 €. Bolt nennt für Deutschland ab 0,15 € pro Minute plus eine kleine Entsperrgebühr. Den Hannover-Preis von Bolt, Lime und Ryde zeigt die App.',
+      answer: 'Im Standardtarif (Stand Dezember 2026) bei Voi 0,22 € pro Minute ohne Entsperrgebühr, zehn Minuten also 2,20 € und zwanzig 4,40 €, bei Dott 0,49 € plus 0,22 € pro Minute, also 2,69 € und 4,89 €. Bolt nennt für Deutschland ab 0,15 € pro Minute plus eine kleine Entsperrgebühr. Den Hannover-Preis von Bolt, Lime und Ryde zeigt die App.',
     },
     {
       question: 'Darf ich meinen E-Scooter in der ÜSTRA mitnehmen?',
@@ -177,7 +177,7 @@ const guide: Guide = {
     },
     {
       question: 'Gibt es in Hannover ein E-Scooter-Verbot?',
-      answer: 'Nein, aber neue Regeln: Der Rat hat am 24. September 2026 beschlossen, künftig nur noch drei Anbieter mit zusammen höchstens 7500 Scootern zuzulassen. Welche drei es werden, entscheidet eine Ausschreibung, die auf den Beschluss folgt; bis dahin vermieten alle fünf. Verboten sind das Fahren auf Gehwegen und in Fussgängerzonen sowie die Mitnahme in Stadtbahnen und Bussen der ÜSTRA.',
+      answer: 'Nein, aber neue Regeln: Der Rat hat am 24. September 2026 beschlossen, künftig nur noch drei Anbieter mit zusammen höchstens 7500 Scootern zuzulassen. Welche drei es werden, entscheidet das Auswahlverfahren, das vom 1. Dezember 2026 bis 11. Januar 2027 läuft; derzeit sind laut Stadt alle fünf aktiv. Verboten sind das Fahren auf Gehwegen und in Fussgängerzonen sowie die Mitnahme in Stadtbahnen und Bussen der ÜSTRA.',
     },
     {
       question: 'Kann ich mit dem E-Scooter zum Flughafen Hannover fahren?',
@@ -185,7 +185,7 @@ const guide: Guide = {
     },
   ],
   sources: [
-    { title: 'Stadt Hannover: E-Scooter in Hannover (29. Juli 2026)', url: 'https://www.hannover.de/Service/Presse-Medien/Hannover.de/Aktuelles/Service-2019/E-Scooter-in-Hannover' },
+    { title: 'Stadt Hannover: E-Scooter in Hannover (Stand 3. Dezember 2026)', url: 'https://www.hannover.de/Service/Presse-Medien/Hannover.de/Aktuelles/Service-2019/E-Scooter-in-Hannover' },
     { title: 'Rat der Stadt Hannover, Drucksache 1366/2026: E-Scooter-Betrieb im Stadtgebiet', url: 'https://e-government.hannover-stadt.de/lhhsimwebre.nsf/DS/1366-2026' },
     { title: 'Rat der Stadt Hannover, Drucksache 1893/2026: Änderungsantrag zu Flottengrösse und Gebühr', url: 'https://e-government.hannover-stadt.de/lhhsimwebre.nsf/DS/1893-2026' },
     { title: 'Stadt Hannover: Vereinbarung zum Verleihbetrieb für E-Scooter (6. Januar 2023, PDF)', url: 'https://www.hannover.de/content/download/915068/file/Vereinbarung%20zum%20Verleihbetrieb%20f%C3%BCr%20E-Scooter%2006.01.2023.pdf' },
@@ -197,6 +197,9 @@ const guide: Guide = {
     { title: 'Voi: Tarif für Hannover in den offenen Daten (NeTEx)', url: 'https://api.voiapp.io/gbfs/open/v1/292/netex.xml' },
     { title: 'Bolt: E-Scooter in Deutschland', url: 'https://bolt.eu/de-de/scooters/' },
     { title: 'Rat der Stadt Hannover, Drucksache 1366/2026, Anlage 4: Entwurf des Sondernutzungsvertrags (Stand 21. Mai 2026, PDF)', url: 'https://e-government.hannover-stadt.de/lhhsimwebdd.nsf/826681B525EEBCA0C1258E1B0017852F/$FILE/1366-2026_Anlage4.pdf' },
+    { title: 'Bundesgesetzblatt 2026 I Nr. 32: Änderung der eKFV, StVO und BKatV (in Kraft 1. März 2027)', url: 'https://www.recht.bund.de/bgbl/1/2026/32/VO.html' },
+    { title: 'Bussgeldkatalog-Verordnung (BKatV), Anlage (gesetze-im-internet.de)', url: 'https://www.gesetze-im-internet.de/bkatv_2013/anlage.html' },
+    { title: 'Fahrerlaubnis-Verordnung (FeV), Anlage 13: Punkte (gesetze-im-internet.de)', url: 'https://www.gesetze-im-internet.de/fev_2010/anlage_13.html' },
   ],
 };
 
