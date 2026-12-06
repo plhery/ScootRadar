@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Hamburg: Anbieter, Preise, Parkverbotszonen und was im hvv gilt',
   lede: 'Einen E-Scooter in Hamburg leihst du in der App von Bolt, Dott (früher Tier), Lime, Ryde oder Voi, Voi auch in hvv switch: freien Scooter suchen, per QR-Code entsperren und ohne Führerschein losfahren; Bolt, Dott, Ryde und Voi vermieten ab 18. Voi verlangt 0,30 € pro Minute und nichts fürs Entsperren, zehn Minuten kosten also 3,00 € (Stand November 2026); bei den anderen zeigt die App den Preis, bevor du entsperrst. Du fährst auf dem Radweg, nie auf dem Gehweg. Am Jungfernstieg, am Hauptbahnhof, an der Elbphilharmonie und in Parks beendest du keine Fahrt; nimm die markierten oder digitalen Abstellflächen in der Nähe. In die U-Bahn darf kein E-Scooter.',
   published: '2026-10-24',
-  updated: '2026-10-25',
+  updated: '2026-12-06',
   city: 'de:Hamburg',
   sections: [
     {
@@ -18,7 +18,7 @@ const guide: Guide = {
       blocks: [
         'Laut der Behörde für Verkehr und Mobilitätswende (BVM) vermieten fünf Anbieter in Hamburg E-Scooter: **Bolt**, **Dott**, **Lime**, **Ryde** und **Voi**. Dott hiess früher Tier; wer Tier fuhr, nutzt heute die Dott-App. Ryde ist neu: Im Februar 2025 nannte die Stadt erst vier Anbieter.',
         'Du leihst den Scooter in der App des Anbieters; Voi buchst du auch in **hvv switch**, der Mobilitäts-App der Hochbahn, in Hamburg und Pinneberg. Bolt, Dott und Ryde vermieten laut ihren Bedingungen ab 18, Voi laut hvv switch ebenso, obwohl das Gesetz eigene E-Scooter schon ab 14 erlaubt; Limes Mindestalter zeigt dir seine App. Schritt für Schritt: [E-Scooter mieten](guide:how-to-rent).',
-        'Am Samstag, 24. Oktober 2026, kurz vor 16 Uhr zeigte die [Karte von Hamburg](map:de:Hamburg) rund 3500 Dott- und 6800 Voi-Scooter, die zu diesem Zeitpunkt frei waren; am Sonntag, 25. Oktober, kurz vor 14 Uhr rund 5600 Bolt-Scooter, die zu diesem Zeitpunkt frei waren, und am Vormittag rund 5900 Lime-Scooter nach der letzten Zählung.',
+        'Auf der [Karte von Hamburg](map:de:Hamburg) siehst du die freien Scooter aller fünf Anbieter.',
         'Laut Vertrag dürfen alle Anbieter zusammen innerhalb des Ring 2 höchstens 5000 E-Scooter und 5000 E-Bikes aufstellen. Die Stadt teilt sie gleichmässig auf: Bei vier Anbietern nennt der Vertrag je 1250, bei fünf wären es rechnerisch je 1000. Ausserhalb gibt es keine Obergrenze, und die Stadt wünscht sich ausdrücklich Scooter in Vierteln, in denen Bus und Bahn seltener fahren.',
       ],
     },
@@ -44,7 +44,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Hamburg mit dem E-Scooter fahren?',
       blocks: [
-        'Du fährst auf dem Radweg, Radfahr- oder Schutzstreifen und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Gehwege sind tabu (15 €, ab 1. März 2027 25 €), ebenso Fussgängerzonen, ausser ein Schild erlaubt es.',
+        'Du fährst auf dem Radweg, dem Radfahrstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Gehwege sind tabu (15 €, ab 1. März 2027 25 €), ebenso Fussgängerzonen, ausser ein Schild erlaubt es.',
         '**Parks:** In Planten un Blomen ist Scooterfahren laut Parkordnung verboten; du schiebst oder lässt den Scooter am Eingang. In keiner Grünanlage und auf keiner Grünfläche am Ufer darfst du laut Vertrag eine Leihfahrt beenden, nur pausieren.',
         '**Alster und Elbe:** Auf einem Uferweg fährst du nur, wenn er ein Radweg ist oder ein Schild «Elektrokleinstfahrzeuge frei» ihn freigibt; «Radverkehr frei» reicht erst ab 1. März 2027. Abstellen ist an den Ufern ohnehin meist tabu: Die Stadt legt ihre Verbotszonen ausdrücklich auch in die Nähe von Gewässern.',
         '**Tempo und Zonen:** Was ein Anbieter zusätzlich sperrt oder bremst, zeigt seine App.',
@@ -88,14 +88,14 @@ const guide: Guide = {
         'In Hamburg gelten die deutschen Regeln: ab 14 ohne Führerschein, Leih-Scooter bei Bolt, Dott, Ryde und Voi ab 18, keine Helmpflicht, bauartbedingt höchstens 20 km/h, nur eine Person pro Scooter.',
         {
           table: {
-            caption: 'Bussgelder für E-Scooter-Fahrer (Regelsätze, Stand Oktober 2026)',
+            caption: 'Bussgelder für E-Scooter-Fahrer (Regelsätze, Stand Dezember 2026)',
             head: ['Verstoss', 'Heute', 'Ab 1. März 2027'],
             rows: [
               ['Auf dem Gehweg gefahren', '15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden', '25 €, bis 40 €'],
-              ['Nebeneinander gefahren', '15 €, bis 30 €', 'erlaubt, wenn niemand behindert wird'],
-              ['Zu zweit auf einem Scooter', '10 €', '25 €'],
+              ['Nebeneinander gefahren', '15 €, bis 30 €', 'erlaubt, wenn der Verkehr dadurch nicht behindert wird'],
+              ['Zu zweit auf einem Scooter', 'verboten: 10 € laut Tatbestandskatalog des KBA', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt', 'unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €, wie beim Radfahren'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'unverändert'],
               ['Falsch abgestellt', 'behindernd 20 €, gefährdend 30 €; der Anbieter gibt es an dich weiter', 'unzulässig auf Geh- oder Radweg: 55 €, mit Behinderung 70 €'],
             ],
@@ -180,6 +180,10 @@ const guide: Guide = {
     { title: 'Dott: Allgemeine Geschäftsbedingungen Deutschland (23. September 2025)', url: 'https://ridedott.com/de/allgemeine/deutschland/' },
     { title: 'Ryde: Nutzungsbedingungen Deutschland', url: 'https://www.ryde-technology.com/terms-conditions-germany' },
     { title: 'Verbraucherzentrale Hamburg: E-Scooter fahren', url: 'https://www.vzhh.de/themen/umwelt-nachhaltigkeit/mobilitaet/e-scooter-fahren-das-sollten-sie-wissen' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), aktuelle Fassung', url: 'https://www.gesetze-im-internet.de/ekfv/BJNR075610019.html' },
+    { title: 'Kraftfahrt-Bundesamt: Bundeseinheitlicher Tatbestandskatalog (Datenbank, Stand 8. Oktober 2026)', url: 'https://www.kba.de/DE/Themen/ZentraleRegister/FAER/BT_KAT_OWI/btkat_node.html' },
+    { title: 'Bussgeldkatalog-Verordnung (BKatV), Anlage', url: 'https://www.gesetze-im-internet.de/bkatv_2013/anlage.html' },
+    { title: 'Verordnung zur Änderung der eKFV, der Bussgeldkatalog-Verordnung und der StVO, BGBl. 2026 I Nr. 32 (30. Januar 2026)', url: 'https://recht.bund.de/bgbl/1/2026/32/VO.html' },
     { title: 'Behörde für Inneres und Sport: Verkehrssicherheitsbilanz 2025', url: 'https://www.hamburg.de/politik-und-verwaltung/behoerden/behoerde-fuer-inneres-und-sport/presseservice/pressemeldungen/verkehrssicherheitsbilanz-2025-1148718' },
     { title: 'Dott: Fahr mit uns', url: 'https://ridedott.com/de/fahr-mit-uns/' },
   ],
