@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Vancouver: Lime’s stations, BC rules and fines, the seawall, SkyTrain and YVR',
   lede: 'You can rent an e-scooter in Vancouver from Lime, the City’s only operator: in the Lime or Uber app, unlock a scooter at one of Lime’s stations, and lock it into a station when you finish. The app shows the fare before you unlock. Lime riders must be 18, a helmet is the law in BC and comes attached to each scooter, and scooters top out at 25 km/h. Ride on streets posted at 50 km/h or less, in bike lanes, on greenways and on the seawall where bikes go, never on the sidewalk: that’s a $109 ticket. Your own scooter is legal too, under a provincial pilot that runs until April 2028. Lime’s scooters don’t reach YVR airport.',
   published: '2026-10-17',
-  updated: '2026-10-26',
+  updated: '2026-12-06',
   city: 'ca:bc:Vancouver',
   sections: [
     {
@@ -25,7 +25,7 @@ const guide: Guide = {
           ],
         },
         'All prices on this page are in Canadian dollars. New to shared scooters? See [how to rent an e-scooter](guide:how-to-rent).',
-        'Around 10:25 am on 17 October 2026 the [map of Vancouver](map:ca:bc:Vancouver) showed about 1,190 Lime scooters: a snapshot, not the fleet.',
+        'To find a scooter near you, open the [map of Vancouver](map:ca:bc:Vancouver): it shows Lime’s scooters.',
       ],
     },
     {
@@ -37,7 +37,7 @@ const guide: Guide = {
           list: [
             '**12 September 2024:** 100 scooters in Hastings-Sunrise and Grandview-Woodland.',
             '**June 2025:** downtown and the West End.',
-            '**17 October 2026:** Lime’s open data listed 245 stations, from Trafalgar Street in Kitsilano east to Boundary Road and south to about 47th Avenue on the east side.',
+            '**December 2026:** Lime’s stations reach from Trafalgar Street in Kitsilano east to Boundary Road, and south to 47th Avenue on the east side.',
           ],
         },
         'Lime told CBC it operated about 700 scooters in October 2025.',
@@ -83,7 +83,7 @@ const guide: Guide = {
           list: [
             '**The seawall.** Its paths run 28 km, from Coal Harbour around Stanley Park and False Creek to Spanish Banks, with separate lanes for walking and cycling. Until April 2024 e-scooters were technically illegal on parts of it. In 2024 the City planned zones where scooters slow down or stop, Global News reported: check the app for those in force.',
             '**Stanley Park.** The park’s section of the seawall is about 9 km, and its bike lane runs one way, counterclockwise. A Lime station at Morton Street and Denman Street, by English Bay in the West End, makes a handy start and end for the loop.',
-            '**Granville Island.** One Lime station stands on West Anderson Street, near the Public Market.',
+            '**Granville Island.** Lime has stations on the island, one of them on West Anderson Street, near the Public Market.',
             '**Slow and no-ride zones.** Lime’s system has both: in 2025 it slowed scooters on Commercial Drive, in parts of Yaletown and along East Hastings, Vancity Lookout reported. Check the app.',
           ],
         },
@@ -101,7 +101,7 @@ const guide: Guide = {
             'have brakes, a bell or horn, and lights for night riding.',
           ],
         },
-        'Hoverboards, electric unicycles and e-skateboards don’t count: the VPD says they aren’t street legal. The pilot covers only the towns that joined: 40 on the Province’s list in September 2026, including Burnaby, Richmond, Coquitlam, both North Vancouvers, West Vancouver, Kelowna and Victoria. Elsewhere you may not ride your own e-scooter on public roads.',
+        'Hoverboards, electric unicycles and e-skateboards don’t count: the VPD says they aren’t street legal. The pilot covers only the communities that joined: 41 on the Province’s list since Castlegar joined on 30 November 2026, among them Burnaby, Richmond, Coquitlam, both North Vancouvers, West Vancouver, Kelowna and Victoria. Elsewhere you may not ride your own e-scooter on public roads.',
       ],
     },
     {
@@ -121,7 +121,7 @@ const guide: Guide = {
             '**Richmond, Coquitlam and Port Moody:** Lime runs e-scooters and e-bikes in central Richmond, where it started in May 2022, and in Coquitlam’s City Centre and Port Moody, whose areas join up. Find its scooters on the maps of [Richmond](map:ca:bc:Richmond), [Coquitlam](map:ca:bc:Coquitlam) and [Port Moody](map:ca:bc:Port Moody).',
             '**Burnaby:** Lime e-bikes only, since 25 June 2026. In May 2026 the city banned e-scooters from major roads without a separated bike lane or path alongside, and from parks not designated for them.',
             '**North Vancouver and West Vancouver:** Lime ran the North Shore’s e-bike share until 30 June 2025, when BCAA’s Evolve took over. Private scooters are allowed, and folding ones ride the SeaBus.',
-            '**Kelowna:** about 750 Lime scooters were on the [Kelowna map](map:ca:bc:Kelowna) at the same moment. Kelowna RCMP said in 2023 that you may not ride in City Park or along the downtown waterfront, or downtown after 10:30 pm.',
+            '**Kelowna:** Lime runs e-scooters there; find them on the [Kelowna map](map:ca:bc:Kelowna). Kelowna RCMP said in 2023 that you may not ride in City Park or along the downtown waterfront, or downtown after 10:30 pm.',
           ],
         },
       ],
@@ -163,7 +163,7 @@ const guide: Guide = {
     },
     {
       question: 'Are private e-scooters legal in Vancouver?',
-      answer: 'Yes. Vancouver is one of 40 BC towns in the provincial pilot, which runs until 5 April 2028. You must be 16, wear a helmet and ride a standing scooter that can’t exceed 25 km/h; no licence or insurance is needed.',
+      answer: 'Yes. Vancouver is one of 41 BC communities in the provincial pilot, which runs until 5 April 2028. You must be 16, wear a helmet and ride a standing scooter that can’t exceed 25 km/h; no licence or insurance is needed.',
     },
     {
       question: 'Can you take an e-scooter on SkyTrain or the SeaBus?',
@@ -175,7 +175,7 @@ const guide: Guide = {
     { title: 'BC Violation Ticket Administration and Fines Regulation, Schedule 3', url: 'https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/89_97_04' },
     { title: 'BC Offence Act, section 4', url: 'https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96338_01' },
     { title: 'Government of BC: electric kick scooter rules', url: 'https://www2.gov.bc.ca/gov/content/transportation/driving-and-cycling/cycling/electric-kick-scooter-rules' },
-    { title: 'Government of BC: electric kick scooter pilot project', url: 'https://www2.gov.bc.ca/gov/content/transportation/driving-and-cycling/cycling/personal-mobility-devices/scooter' },
+    { title: 'Government of BC: electric kick scooter pilot project and participating communities (30 November 2026)', url: 'https://www2.gov.bc.ca/gov/content/transportation/driving-and-cycling/cycling/personal-mobility-devices/scooter' },
     { title: 'Criminal Code of Canada, section 320.14: impaired operation', url: 'https://laws-lois.justice.gc.ca/eng/acts/C-46/section-320.14.html' },
     { title: 'TransLink: bikes on transit', url: 'https://www.translink.ca/rider-guide/bike-and-ride-on-transit/bikes-on-transit' },
     { title: 'TransLink: transferring and AddFare (YVR Airport AddFare)', url: 'https://www.translink.ca/transit-fares/transferring-and-addfare' },
