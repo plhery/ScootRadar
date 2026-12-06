@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'Regels voor de elektrische step in België: leeftijd, helm, voetpad en boetes in 2026',
   lede: 'De regels voor de elektrische step in België, kort samengevat: je moet minstens 16 zijn, je step mag niet sneller kunnen dan 25 km/u, en je rijdt op het fietspad of de rijbaan, binnen de bebouwde kom nooit op het voetpad. Sinds 1 september 2026 is een helm verplicht op steps die sneller kunnen dan 20 km/u; de meeste deelsteps zijn op 20 km/u begrensd en vallen daar dus niet onder. Weegt je eigen step meer dan 25 kg, dan moet hij verzekerd zijn. In Brussel kan je nog tot en met 31 december 2026 een deelstep huren: de Brusselse regering heeft beslist dat deelsteps vanaf 1 januari 2027 verboden zijn, maar je eigen step blijft toegelaten.',
   published: '2026-10-12',
-  updated: '2026-10-26',
+  updated: '2026-12-06',
   city: 'be:Bruxelles',
   sections: [
     {
@@ -80,7 +80,7 @@ const guide: Guide = {
           },
         },
         'Bij de onmiddellijke inning of de minnelijke schikking komt nog een administratieve toeslag van **€ 10,67** (tarief 2026, elk jaar op 1 januari geïndexeerd). Betaal je niet, dan volgt een bevel tot betalen, en dat is duurder: € 127, € 238 of € 350, naargelang de graad.',
-        'Voor rijden op het voetpad noemen de bronnen verschillende bedragen, omdat ze het niet eens zijn over de graad. Daarom geven we hier geen bedrag, maar een boete riskeer je zeker. Hinderlijk parkeren kan de gemeente ook met een GAS-boete bestraffen.',
+        'Ook wie binnen de bebouwde kom op het voetpad rijdt, riskeert een verkeersboete. Hinderlijk parkeren kan de gemeente ook met een GAS-boete bestraffen.',
       ],
     },
     {
@@ -116,13 +116,13 @@ const guide: Guide = {
             'Deelsteps rijden hooguit **20 km/u**, en **8 km/u** in voetgangerszones en parken.',
           ],
         },
-        'Op de [kaart rond Brussel](map:be:Bruxelles) stonden op 12 oktober 2026 ongeveer 6000 deelsteps van Dott en Bolt. Het gepubliceerde tarief van Bolt was die dag € 0,99 om te ontgrendelen en € 0,31 per minuut; de eindprijs zie je in de app van de aanbieder. Alles over huren, dropzones en trage zones lees je in [deelsteps in Brussel](guide:brussels).',
+        'Op de [kaart rond Brussel](map:be:Bruxelles) zie je de deelsteps van Dott en Bolt samen. Het gepubliceerde tarief van Bolt was op 12 oktober 2026 € 0,99 om te ontgrendelen en € 0,31 per minuut; de eindprijs zie je in de app van de aanbieder. Alles over huren, dropzones en trage zones lees je in [deelsteps in Brussel](guide:brussels).',
       ],
     },
     {
       heading: 'Deelsteps in Antwerpen, Kortrijk en Charleroi',
       blocks: [
-        'In **Antwerpen** is het hele gebied binnen de Leien sinds **1 juli 2025** een no park zone voor deelsteps. Je beëindigt je rit daar alleen in een van de **129 dropzones**: witte vakken op de grond met ‘dropzone’ erop en een infobord. In drukke winkelgebieden ligt er een binnen 150 meter, elders binnen 250 meter.',
+        'In **Antwerpen** is het hele gebied binnen de Leien sinds **1 juli 2025** een no park zone voor deelsteps. Je beëindigt je rit daar alleen in een **dropzone**, een wit vak op de grond met ‘dropzone’ erop en een infobord; in juni 2025 waren er 129. In drukke winkelgebieden ligt er een binnen 150 meter, elders binnen 250 meter.',
         'Op de **Meir** en de **Grote Markt** rijdt een deelstep tussen 11 en 19 uur hooguit **8 km/u**. Aan Antwerpen-Centraal, op begraafplaatsen en in natuurgebieden remt de step zelf af tot hij stilstaat.',
         'Bolt, Lime en Voi hebben er een vergunning. De stad houdt het op 16 jaar, zoals de wet, en ook Voi verhuurt vanaf 16; Lime en Bolt vragen 18. Op de [kaart van Antwerpen](map:be:Antwerpen) staan die van alle drie.',
         'In [Kortrijk](map:be:Kortrijk) rijden 200 deelsteps van Hoppy, verdeeld over ongeveer 200 parkeerzones, en je kan er een tot 30 minuten op voorhand reserveren. Op de Grote Markt en aan de Verlaagde Leieboorden rij je hooguit **6 km/u**. Hoppy laat je steppen vanaf 16 jaar en rekent € 50 extra aan als iemand jonger rijdt.',
@@ -178,6 +178,8 @@ const guide: Guide = {
     { title: 'VRT NWS: Brussel verbiedt deelsteps vanaf 2027 (11 juni 2026)', url: 'https://www.vrt.be/vrtnws/nl/2026/06/11/brussel-verbiedt-deelsteps-vanaf-2027/' },
     { title: 'BRUZZ: Deelfietsen blijven beschikbaar na 1 september, Brussel heeft overgangsregeling klaar (21 augustus 2026)', url: 'https://www.bruzz.be/actua/mobiliteit/deelfietsen-blijven-beschikbaar-na-1-september-brussel-heeft-overgangsregeling-klaar-2026-08-21' },
     { title: 'Slim naar Antwerpen: Deelsteps', url: 'https://www.slimnaarantwerpen.be/nl/deelmobiliteit/deelsteps' },
+    { title: 'Slim naar Antwerpen: Uitbreiding no park zone voor deelsteps binnen de Leien (20 juni 2025)', url: 'https://www.slimnaarantwerpen.be/nl/nieuws/uitbreiding-no-park-zone-voor-deelsteps-binnen-leien' },
+    { title: 'Voi: Algemene voorwaarden voor het gebruik, België (gearchiveerd op 13 juni 2026)', url: 'https://web.archive.org/web/20260613180650/https://www.voi.com/nl/juridisch/algemene-voorwaarden-voor-het-gebruik/belgie' },
     { title: 'Wegcode.be: Code van de openbare weg, wat verandert er voor steppers', url: 'https://www.wegcode.be/nl/code-van-de-openbare-weg/wat-verandert-er-voor-jou/wat-verandert-er-voor-steppers' },
   ],
 };
