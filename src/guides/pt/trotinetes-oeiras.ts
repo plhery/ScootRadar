@@ -6,11 +6,11 @@ const guide: Guide = {
   topic: 'oeiras',
   name: 'Trotinetes em Oeiras',
   title: 'Trotinetes em Oeiras 2026: Bird, Lime, Bolt e pontos move',
-  description: 'Trotinetes em Oeiras: Bird, Lime e Bolt, os preços, as 400 estações onde a viagem acaba, o passeio marítimo, Carcavelos, Taguspark e as regras de 2026.',
+  description: 'Trotinetes em Oeiras: Bird, Lime e Bolt, os preços, os pontos move onde a viagem acaba, o passeio marítimo, Carcavelos, Taguspark e as regras de 2026.',
   headline: 'Trotinetes em Oeiras: Bird, Lime e Bolt, os preços, os pontos move e as fronteiras com Lisboa e Cascais',
   lede: 'As trotinetes em Oeiras alugam-se nas apps da Bird, da Lime e da Bolt, e cada viagem começa e acaba num ponto move, um lugar sinalizado para as trotinetes. Em novembro de 2026, a Bolt cobra a partir de 0,15 € por minuto em Portugal, mais um pequeno valor pelo desbloqueio; a Bird e a Lime mostram o preço na app antes de desbloquear. A Bird pede 18 anos e limita o preço a 100 € por dia. No passeio marítimo, as trotinetes só podem circular nos horários definidos pela Câmara, e nos espaços verdes públicos é proibido entrar com veículos motorizados.',
   published: '2026-10-24',
-  updated: '2026-10-26',
+  updated: '2026-12-06',
   city: 'pt:Oeiras',
   sections: [
     {
@@ -22,21 +22,21 @@ const guide: Guide = {
             caption: 'Trotinetes partilhadas em Oeiras: quem e a que preço (em novembro de 2026)',
             head: ['Quem', 'Em Oeiras', 'Preço'],
             rows: [
-              ['Bird', 'Trotinetes e bicicletas elétricas, em 400 estações', 'Até 100 € por dia, pelo contrato da Bird'],
+              ['Bird', 'Trotinetes e bicicletas elétricas, em estações próprias', 'Até 100 € por dia, pelo contrato da Bird'],
               ['Lime', 'Chegou em junho de 2024', 'Veja na app'],
               ['Bolt', 'Chegou em novembro de 2022', 'Em Portugal, a partir de 0,15 € por minuto, mais o desbloqueio'],
             ],
           },
         },
-        'Às 10h13 de sábado, 24 de outubro de 2026, o [mapa de Oeiras](map:pt:Oeiras) mostrava cerca de 390 trotinetes da Bird livres nesse momento; às 12h36 de 30 de outubro, cerca de 30 da Bolt livres nesse momento e cerca de 170 da Lime na última contagem.',
+        'O [mapa de Oeiras](map:pt:Oeiras) mostra as trotinetes livres agora, de todas as operadoras.',
         '**O preço da Bird.** Pelo contrato de aluguer da Bird para Portugal, na versão de 8 de dezembro de 2021, o preço pode incluir uma taxa de início e uma tarifa por minuto. O contrato exige 18 anos, cativa 5 € no cartão antes de cada viagem e limita o preço a 100 € por dia.',
       ],
     },
     {
       heading: 'Onde apanhar e deixar a trotinete: os pontos move',
       blocks: [
-        'Em Oeiras, a regra vem da Câmara: em janeiro de 2023, a vereadora da Mobilidade explicou à Lusa que o estacionamento em lugar próprio é obrigatório e que a viagem só começa e acaba num ponto move sinalizado. A Bird aplica-a: a 3 de novembro de 2026, as suas viagens só podiam terminar numa das suas 400 estações, todas no concelho.',
-        'A rede é mais densa em Carnaxide (78 estações), Linda-a-Velha (70), Algés (63) e Oeiras (58), seguidas da zona de Barcarena, Tercena e Queluz de Baixo, de Paço de Arcos (32) e de Cruz Quebrada (21); Porto Salvo, Queijas e Caxias têm menos. Há estações às duas entradas da estação de comboios de Oeiras, uma a cerca de 20 m dos cais de Paço de Arcos e nove a menos de 300 m da estação de Algés.',
+        'Em Oeiras, a regra vem da Câmara: em janeiro de 2023, a vereadora da Mobilidade explicou à Lusa que o estacionamento em lugar próprio é obrigatório e que a viagem só começa e acaba num ponto move sinalizado. A Bird aplica-a: a 3 de novembro de 2026, as suas viagens só podiam terminar numa das suas estações, todas no concelho.',
+        'A rede é mais densa em Carnaxide, Linda-a-Velha, Algés e Oeiras, seguidas da zona de Barcarena, Tercena e Queluz de Baixo, de Paço de Arcos e de Cruz Quebrada; Porto Salvo, Queijas e Caxias têm menos. Há estações às duas entradas da estação de comboios de Oeiras, uma a cerca de 20 m dos cais de Paço de Arcos e várias perto da estação de Algés.',
         { note: 'A app não deixa terminar a viagem? Siga até ao ponto move mais próximo: o tempo continua a contar. Pelo contrato da Bird, se não conseguir deixar a trotinete num local válido e pedir à Bird que a vá buscar, a taxa de recolha pode chegar a 120 €.' },
       ],
     },
@@ -51,14 +51,14 @@ const guide: Guide = {
     {
       heading: 'Nova SBE, Carcavelos e Taguspark',
       blocks: [
-        '**Nova SBE e Carcavelos ficam no concelho de Cascais.** A fronteira passa entre a Praia da Torre, em Oeiras, e a Nova SBE. A Bird de Oeiras tem uma estação a cerca de 50 m do campus, ainda em Oeiras, e outra na Rua da Medrosa. A ciclovia da Medrosa, de 1,5 km, aberta em setembro de 2023, liga a estação de comboios de Oeiras à Nova SBE e à Praia da Torre. No paredão de Carcavelos valem as regras de Cascais: o regulamento das praias reserva-o aos peões, e a trotinete só circula onde estiver assinalado. Mais em [trotinetes em Cascais](guide:cascais).',
-        '**Taguspark e Lagoas Park** ficam em Porto Salvo: o Taguspark tem seis estações da Bird e o Lagoas Park três. A Ciclovia Empresarial, concluída em 2021, liga a estação de Paço de Arcos à Quinta da Fonte, ao Lagoas Park e ao Taguspark.',
+        '**Nova SBE e Carcavelos ficam no concelho de Cascais.** A fronteira passa entre a Praia da Torre, em Oeiras, e a Nova SBE. A Bird de Oeiras tem uma estação a cerca de 50 m do campus, ainda em Oeiras, e outra na Rua da Medrosa. A ciclovia da Medrosa, de 1,5 km, aberta em setembro de 2023, liga a estação de comboios de Oeiras à Nova SBE e à Praia da Torre. No paredão de Carcavelos valem as regras de Cascais: o regulamento das praias reserva-o à «circulação pedonal», e nos acessos às praias a trotinete só circula onde estiver assinalado. Mais em [trotinetes em Cascais](guide:cascais).',
+        '**Taguspark e Lagoas Park** ficam em Porto Salvo: o Taguspark e o Lagoas Park têm estações da Bird. A Ciclovia Empresarial, concluída em 2021, liga a estação de Paço de Arcos à Quinta da Fonte, ao Lagoas Park e ao Taguspark.',
       ],
     },
     {
       heading: 'De Oeiras para Lisboa e Cascais: onde acaba a viagem',
       blocks: [
-        'A zona onde as trotinetes da Bird de Oeiras podem circular vai de Cascais ao centro de Lisboa e até ao Parque das Nações, mas as estações onde a viagem pode acabar ficam todas em Oeiras. Pode atravessar Algés até Belém, ou seguir para Carcavelos, mas para terminar volte a uma estação de Oeiras ou veja na app onde é possível. Cascais tem uma frota da Bird à parte, com estações próprias, no [mapa de Cascais](map:pt:Cascais).',
+        'A zona onde as trotinetes da Bird de Oeiras podem circular vai de Cascais ao centro de Lisboa e até ao Parque das Nações, mas as estações onde a viagem pode acabar ficam todas em Oeiras. Pode atravessar Algés até Belém, ou seguir para Carcavelos, mas para terminar volte a uma estação de Oeiras ou veja na app onde é possível. Em Cascais, as trotinetes partilhadas da Bird estão suspensas desde 1 de dezembro de 2026, segundo a MobiCascais: veja [trotinetes em Cascais](guide:cascais).',
         '**Lisboa vai acabar com as trotinetes partilhadas?** A 21 de outubro de 2026, a Câmara de Lisboa aprovou a proibição da circulação e do estacionamento das trotinetes partilhadas em todo o concelho, com 60 dias para os operadores as retirarem e 10 para responderem. Se avançar, deixa de poder entrar em Belém com uma trotinete partilhada. Veja [trotinetes em Lisboa](guide:lisbon).',
       ],
     },
@@ -68,7 +68,7 @@ const guide: Guide = {
         {
           list: [
             '**Comboio.** Na Linha de Cascais, uma trotinete própria viaja de graça a qualquer hora, uma por passageiro, sem andar nela no comboio nem na estação. Com uma partilhada, termine a viagem num ponto move junto à estação antes de embarcar.',
-            '**Obras na linha.** Desde 6 de abril de 2026, com obras entre Caxias e Cascais, o comboio é substituído por autocarros nos dias úteis a partir das 21h50, ao sábado a partir das 20h50 e ao domingo entre as 5h30 e as 8h50 e a partir das 19h50. Os autocarros de substituição não levam trotinetes. A partir de 8 de novembro de 2026, a CP muda os horários e a circulação na estação de Oeiras: confirme no site da CP.',
+            '**Obras na linha.** Desde 6 de abril de 2026, com obras entre Caxias e Cascais, o comboio é substituído por autocarros nos dias úteis a partir das 21h50, ao sábado a partir das 20h50 e ao domingo entre as 5h30 e as 8h50 e a partir das 19h50. Os autocarros de substituição não levam trotinetes. Desde 8 de novembro de 2026, há novos horários, e os locais de embarque na estação de Oeiras podem mudar com a fase das obras: confirme no site da CP.',
             '**Autocarros.** Na Carris Metropolitana, o transporte de trotinetes elétricas «depende da disponibilidade de espaço e do veículo», e «a decisão final é do motorista ou agente de fiscalização». As linhas 1608, de Oeiras, e 1616, de Paço de Arcos, vão ao Taguspark; a 1605 e a 1606 ligam Carnaxide a Carcavelos, na Nova SBE.',
           ],
         },
@@ -116,7 +116,7 @@ const guide: Guide = {
     },
     {
       question: 'Onde posso deixar a trotinete em Oeiras?',
-      answer: 'Só num ponto move, um dos lugares sinalizados para as trotinetes: a Câmara não permite deixá-las em qualquer sítio, e a app da Bird não termina a viagem fora deles. A Bird tem 400 estações no concelho, várias junto às estações de comboio e seis no Taguspark.',
+      answer: 'Só num ponto move, um dos lugares sinalizados para as trotinetes: a Câmara não permite deixá-las em qualquer sítio, e a app da Bird não termina a viagem fora deles. A Bird tem estações por todo o concelho, várias junto às estações de comboio e no Taguspark.',
     },
     {
       question: 'Posso andar de trotinete no passeio marítimo de Oeiras?',
@@ -124,7 +124,7 @@ const guide: Guide = {
     },
     {
       question: 'Há trotinetes Lime ou Bolt em Oeiras?',
-      answer: 'Sim: a Bolt chegou em novembro de 2022 e a Lime em junho de 2024. Às 12h36 de 30 de outubro de 2026, o [mapa de Oeiras](map:pt:Oeiras) mostrava cerca de 30 trotinetes da Bolt livres nesse momento e cerca de 170 da Lime na última contagem.',
+      answer: 'Sim: a Bolt chegou em novembro de 2022 e a Lime em junho de 2024. O [mapa de Oeiras](map:pt:Oeiras) mostra as que estão livres agora.',
     },
     {
       question: 'Posso ir de trotinete partilhada de Oeiras para Lisboa?',
@@ -143,7 +143,8 @@ const guide: Guide = {
     { title: 'Bolt: trotinetes partilhadas em Portugal', url: 'https://bolt.eu/pt-pt/scooters/' },
     { title: 'Câmara de Cascais: regulamento das praias (Aviso n.º 25462/2025/2)', url: 'https://www.cascais.pt/sites/default/files/anexos/gerais/new/aviso_n.o_25462_2025_2_dr.pdf' },
     { title: 'CP: transporte de bicicletas e trotinetas', url: 'https://www.cp.pt/info/w/bikes-and-scooters' },
-    { title: 'CP: Linha de Cascais, alterações de serviço', url: 'https://www.cp.pt/info/pt/w/linha-de-cascais-servico-rodoviario' },
+    { title: 'CP: Linha de Cascais, alterações de serviço (30 de novembro de 2026)', url: 'https://www.cp.pt/info/pt/w/linha-de-cascais-servico-rodoviario' },
+    { title: 'MobiCascais: suspensão do serviço de micromobilidade partilhada (30 de novembro de 2026)', url: 'https://mobi.cascais.pt/aviso/suspensao-do-servico-de-micromobilidade-partilhada' },
     { title: 'Carris Metropolitana: perguntas frequentes (15 de abril de 2026)', url: 'https://carrismetropolitana.pt/faq' },
     { title: 'Diário de Aveiro/Lusa: uso de capacete para quem utiliza trotinete e bicicleta elétrica aprovado na generalidade, 2 de outubro de 2026', url: 'https://www.diarioaveiro.pt/2026/10/02/uso-de-capacete-para-quem-utiliza-trotinete-e-bicicleta-eletrica-aprovado-na-generalidade/' },
   ],
