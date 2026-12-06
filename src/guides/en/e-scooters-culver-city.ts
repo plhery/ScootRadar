@@ -5,107 +5,76 @@ const guide: Guide = {
   slug: 'e-scooters-culver-city',
   topic: 'culver-city',
   name: 'E-scooters in Culver City, California',
-  title: 'E-scooters in Culver City, CA 2026: Bird, rules, parking',
-  description: 'E-scooters in Culver City, CA: renting a Bird under the City’s agreement, no sidewalks, where to park, Ballona Creek, the E Line and West LA College.',
-  headline: 'E-scooters in Culver City, California: Bird, the City’s rules, and where to ride and park',
-  lede: 'E-scooters in Culver City come from Bird, which holds the City’s only operating agreement (July 2026 to June 2027); Lime’s app draws its Los Angeles area over the city too. To rent, open the Bird app and scan the scooter’s QR code: the app shows the price before you unlock, and the City must approve Bird’s rates. Riders must be 18 with a driving licence, keep to 15 mph, stay off sidewalks and end the ride upright in the furniture zone, by a bike rack or in a drop zone, with a photo in the app.',
+  title: 'E-scooters in Culver City, CA 2026: Bird shut down, rules',
+  description: 'Bird, Culver City’s only scooter operator, shut down on 30 Nov 2026, and the City has authorized no other. Veo and Lime nearby in LA, and the rules.',
+  headline: 'E-scooters in Culver City, California: Bird has shut down, where to find a scooter nearby, and the rules',
+  lede: 'Bird, the only company the City of Culver City authorized to rent out e-scooters, shut down its rentals on 30 November 2026, and the City has authorized no other, so Culver City has no scooter share now. The nearest shared scooters are across the city line in Los Angeles, where our map shows Lime and Veo, and in Santa Monica, where Veo is the only operator. If you ride into Culver City, or on your own scooter, state law applies: a driving licence or permit, 15 mph at most, a helmet under 18 and no sidewalks.',
   published: '2026-10-27',
-  updated: '2026-11-07',
+  updated: '2026-12-06',
   city: 'us:ca:Culver City',
   sections: [
     {
-      heading: 'Which e-scooters can you rent in Culver City?',
+      heading: 'Can you rent an e-scooter in Culver City?',
       blocks: [
-        'Electric scooter rental in Culver City runs under one agreement: the City’s Dockless Shared Micromobility Pilot Program is with **Bird**, from 1 July 2026 to 30 June 2027, approved unanimously by the City Council on 26 May 2026. It isn’t exclusive, but on 30 June 2026 the Council’s Mobility Subcommittee heard that Bird is the sole provider. City staff plan a competitive procurement for operators from July 2027.',
-        '**Lime’s** app draws its Los Angeles area over all of Culver City (as of 24 October 2026), but the City’s only agreement is with Bird. The City’s first pilot, from July 2018 to March 2020, had interim agreements with Bird and Lime, a City staff report of May 2026 says.',
-        'At 9:58 a.m. on Saturday 31 October 2026 the [Culver City map](map:us:ca:Culver City) showed 193 Bird scooters. That is a snapshot, not the fleets. At 10:44 a.m. on 27 October 243 of Bird’s available scooters stood inside the city, 28 of them within a quarter mile (400 m) of City Hall. The agreement has Bird deploy at least 50 vehicles a day and, at first, no more than 250; the City Manager may change that. **First ride?** See [how to rent an e-scooter](guide:how-to-rent).',
-        '**Bikes.** Bird’s Culver City data list an e-bike model, and LA Metro’s nearest Metro Bike Share station stands just over the city line in Los Angeles.',
+        'Not now. The City’s programme page names **Bird** as the only company authorized to rent out e-scooters in Culver City, where Bird launched its scooters on 20 November 2021. Bird and its sister brand Spin shut down their rentals on 30 November 2026, the Santa Monica Daily Press reported, as Spin pulled out of California. Culver City is not on the list of locations on Bird’s website, and our map no longer shows Bird’s scooters there.',
+        'On 2 December 2026 Bolt agreed to buy some of Bird’s and Spin’s North American markets, subject to approval by the cities concerned; TechCrunch counted Los Angeles among the cities Bird had already left. The City’s page still names Bird alone.',
+        '**Lime** has no agreement with the City, but our map shows its scooters from Los Angeles just across the city line, and some just inside Culver City’s western edge. Check the Lime app before you end a ride there. New to this? See [how to rent an e-scooter](guide:how-to-rent).',
       ],
     },
     {
-      heading: 'How much does a Bird scooter cost in Culver City?',
+      heading: 'Where to find a scooter near Culver City',
       blocks: [
-        'The City’s agreement makes Bird show its rates before each ride, have them approved by the City and give 14 days’ notice of any change, and it requires low-income rates. Bird’s US rental agreement (updated 30 August 2024) says a ride may include a start fee, a charge by time or distance, with time rounded up to the nearest minute, and a minimum fee.',
+        {
+          list: [
+            '**Los Angeles.** Across the city line, our map shows Lime’s and Veo’s scooters in Mar Vista, Lime’s in Palms, and Veo’s in Venice, West LA and Westwood: see the [Los Angeles map](map:us:ca:Los Angeles). The apps, prices and LA’s own rules are in [e-scooters in Los Angeles](guide:los-angeles).',
+            '**Santa Monica.** Spin’s departure “leaves Veo as the only shared mobility operator in Santa Monica”, the Santa Monica Daily Press says, and the [Santa Monica map](map:us:ca:Santa Monica) shows Veo’s scooters. Santa Monica sets its own rules: see [e-scooters in Santa Monica](guide:santa-monica).',
+          ],
+        },
       ],
     },
     {
       heading: 'Culver City scooter rules, and who sets them',
       blocks: [
-        'California’s Vehicle Code (CVC) sets the basics, as UCLA’s Transportation department summarises them (updated September 2026); Culver City adds its own through its agreement with Bird.',
+        'California’s Vehicle Code (CVC) applies to any e-scooter in Culver City, your own included; the City’s programme page adds rules for shared ones.',
         {
           table: {
-            caption: 'E-scooter rules in Culver City, and who sets them (City agreement with Bird, 1 July 2026 to 30 June 2027)',
+            caption: 'E-scooter rules in Culver City, and who sets them',
             head: ['Rule', 'What applies', 'Set by'],
             rows: [
-              ['Age', '18 or over to ride a Bird; state law sets 16, the DMV says', 'City agreement; Bird’s terms; state'],
-              ['Licence', 'A valid driving licence or instruction permit; Bird must check yours', 'State (CVC § 21235); City agreement'],
-              ['Helmet', 'Required under 18, UCLA says; the DMV’s and CHP’s pages say riders must wear one, so wear one', 'State (CVC § 21235); City agreement'],
-              ['Speed', '15 mph at most; Bird’s scooters must be capped at 15 mph', 'State (CVC § 22411); City agreement'],
-              ['Sidewalks', 'Never, except to enter or leave a property', 'State (CVC § 21235); City agreement'],
-              ['Where to ride', 'Streets, bike lanes and bike paths; on a street posted above 25 mph, only in a bike lane or protected bike lane', 'City agreement; state (CVC § 21235)'],
-              ['Riders', 'One per scooter; no riding under the influence; no stunts', 'State; City agreement'],
-              ['Slow areas', 'Scooters stop or slow to 1 mph where the City says', 'City agreement; Bird'],
-              ['Parking', 'Upright in the sidewalk’s furniture zone, by a bike rack or in a drop zone, with a photo in the app', 'City agreement'],
+              ['Age', '16 or over, the DMV says; 18 or over on a shared scooter', 'State; City'],
+              ['Licence', 'A valid driving licence or instruction permit', 'State (CVC § 21235)'],
+              ['Helmet', 'Required by law under 18; the DMV’s, the CHP’s and the City’s pages say every rider must wear one', 'State (CVC § 21235); City'],
+              ['Speed', '15 mph at most, whatever the street’s limit', 'State (CVC § 22411)'],
+              ['Sidewalks', 'Never, except to enter or leave a property next to it', 'State (CVC § 21235); City'],
+              ['Where to ride', 'Streets, bike lanes and bike paths, yielding to bicycles; on a street posted above 25 mph, only in a bike lane or protected bike lane', 'State (CVC § 21235); City'],
+              ['Riders', 'One per scooter; no riding under the influence', 'State'],
+              ['Parking', 'Never lying on its side on a sidewalk, nor parked there so pedestrians can’t get by; a shared scooter upright in the sidewalk’s furniture zone', 'State (CVC § 21235); City'],
             ],
           },
         },
-        'As the Mobility Subcommittee discussed in June 2026, you can report a badly parked scooter by calling 311, to be routed to Bird, or by emailing scootershare@culvercity.org with the location and a photo. From 6 a.m. to 10 p.m. Bird must deal with a report within an hour, and the City may impound a scooter left unmoved for more than 48 hours.',
       ],
     },
     {
-      heading: 'Parking a scooter in Culver City: the agreement and Bird’s zones',
+      heading: 'Parking a scooter in Culver City, and reporting one in the way',
       blocks: [
-        'The agreement sets where Bird’s scooters may stand, and so where you end your ride:',
+        'The City’s parking guide for scooter riders:',
         {
           list: [
-            '**In the furniture zone**, the strip between the curb and the walkway: upright, beside a bike rack or in a drop zone shown in the app. Not on blocks where that strip is narrower than 3 feet.',
-            '**Out of the way:** never at a bus stop (except at its bike rack), a loading zone, disabled parking, a crosswalk, a curb ramp, an entryway, a driveway or a parklet, nor within 15 feet of a corner’s pedestrian ramp (25 feet where there is only one).',
-            '**Off the street only with permission:** parks, plazas, parking lots, transit stations and private property only where the owner has agreed and a sign or the app says so.',
+            '**Do:** park upright in the landscape or furniture zone of the sidewalk, or in a spot marked for scooters.',
+            '**Don’t:** block driveways, entryways, curb ramps, crosswalks, wheelchair access, bike racks, parking meters or fire hydrants, or park on private property without the owner’s permission.',
+            '**Avoid** parking in or right next to bus stops, loading zones and disabled parking.',
           ],
         },
-        'Bird’s open data listed 13 small no-parking zones inside Culver City on 27 October 2026. They cover Veterans Memorial Park, government land along Culver Boulevard by Elenda Street and just east of City Hall, and a handful of blocks of homes, shops and offices. You may ride through them, but not start or end a ride there.',
-        'The same data mark a no-ride area of about 15 square miles (40 km²), mostly in Los Angeles and Marina del Rey, which takes in Culver City’s western tip along Washington Boulevard. Yet at 10:44 a.m. 16 available Birds stood in that tip and some 560 in the Los Angeles part. Follow the Bird app there.',
+        'To report a scooter parked badly, abandoned or vandalized, email scootershare@culvercity.org with its location and a photo. You can also roll it to a safer spot, the City says.',
       ],
     },
     {
-      heading: 'Scooters on the Ballona Creek Bike Path, at the Overlook and in parks',
+      heading: 'The Ballona Creek Bike Path and the E Line',
       blocks: [
         {
           list: [
-            '**Ballona Creek Bike Path.** Los Angeles County’s trails site describes the 6.7-mile path as connecting the Pacific Ocean at Marina del Rey with Culver City, and says in a reply to a rider that County Public Works and the City of Los Angeles run it. State law allows scooters on a bike path “unless prohibited”, the California Highway Patrol says, and the City’s agreement tells riders to yield to bicycles there. The path’s 2.5 miles in Culver City are open to Bird’s scooters, but about 1.4 miles at its Marina del Rey end lie in the no-ride area above. Don’t leave a scooter on it: at the Council’s 26 May 2026 meeting a cyclist raised “Bird scooters discarded on the Bike Path”, the minutes record.',
-            '**Baldwin Hills Scenic Overlook.** California State Parks gives its entrance as 6300 Hetzler Road, off Jefferson Boulevard, and the park’s hours as 8 a.m. to sunset daily. Unless the app shows a parking spot there, end your ride outside.',
-            '**City parks.** Veterans Memorial Park is a no-parking zone in Bird’s data. In the City’s parks, follow the signs.',
-          ],
-        },
-      ],
-    },
-    {
-      heading: 'Metro, the studio lots, Westfield and West LA College',
-      blocks: [
-        {
-          list: [
-            '**Metro E Line.** Metro’s Customer Code of Conduct (amended June 2023) says wheeled devices, kick scooters included, “may not be ridden in Metro facilities or vehicles”. End your ride on the street outside Culver City station: at 10:44 a.m. 27 available Birds stood within a quarter mile of it, 11 of them on the Culver City side.',
-            '**The studio lots.** Sony Pictures Studios, at 10202 West Washington Boulevard, and The Culver Studios, at 9336, lie inside the city but are private. The agreement keeps Bird’s scooters off private land unless the owner agrees, so end your ride outside the gate.',
-            '**Westfield Culver City**, at 6000 Sepulveda Boulevard, is inside the city, and private too: end your ride on the street outside.',
-            '**West Los Angeles College**, at 9000 Overland Avenue, is outside the city, in unincorporated Ladera Heights, where the City’s agreement doesn’t apply.',
-          ],
-        },
-      ],
-    },
-    {
-      heading: 'Crossing into Los Angeles and Santa Monica',
-      blocks: [
-        'Los Angeles lies across about four-fifths of Culver City’s line, and unincorporated Ladera Heights across the rest. Bird’s data give its Culver City, Los Angeles and Santa Monica scooters one riding area of about 185 square miles (480 km²) over west Los Angeles, so a ride may end across the line, where LA’s rules apply: see [e-scooters in Los Angeles](guide:los-angeles) and the [Los Angeles map](map:us:ca:Los Angeles). Santa Monica has its own rules: see [e-scooters in Santa Monica](guide:santa-monica).',
-      ],
-    },
-    {
-      heading: 'Did you know?',
-      blocks: [
-        {
-          list: [
-            '**Wheels in between.** From August 2020 Wheels ran the second phase of the City’s pilot on its own; Bird rejoined in November 2021 and has run there since, the May 2026 staff report says.',
-            '**Culver City decals.** The agreement has Bird mark its drop zones with Culver City-branded floor decals and reward riders who use them with ride credit or a similar incentive.',
-            '**Scooters in trees.** In June 2026 the Mobility Subcommittee heard public comment on Birds “left in trees”, and on Birds blocking “the right of way on the Bike Path for several days at a time”.',
+            '**Ballona Creek Bike Path.** The 6.7-mile path links the Pacific Ocean at Marina del Rey with Culver City, and Los Angeles County Public Works and the City of Los Angeles run it, the County’s trails site says. State law allows scooters on a bike path “unless prohibited”, the California Highway Patrol says. Keep to 15 mph and yield to bicycles.',
+            '**Metro E Line.** Metro’s Customer Code of Conduct (amended June 2023) says wheeled riding devices, kick scooters included, “may not be ridden in Metro facilities or vehicles”, so don’t ride in Culver City station or on the train.',
           ],
         },
       ],
@@ -113,38 +82,33 @@ const guide: Guide = {
   ],
   faq: [
     {
+      question: 'Can you rent an e-scooter in Culver City?',
+      answer: 'Not since 30 November 2026, when Bird, the only company the City authorized, shut down its rentals. The nearest shared scooters are Lime’s and Veo’s across the line in Los Angeles and Veo’s in Santa Monica: see [e-scooters in Los Angeles](guide:los-angeles).',
+    },
+    {
       question: 'Can you ride an e-scooter on the sidewalk in Culver City?',
-      answer: 'No. State law allows it only to enter or leave a property, and the City’s agreement has Bird tell its riders: “Sidewalk riding is prohibited.” Ride on the street, in a bike lane or on a bike path.',
+      answer: 'No. State law allows it only to enter or leave a property, and the City’s page says: “Riding on the sidewalk is strictly prohibited.” Ride on the street, in a bike lane or on a bike path.',
     },
     {
       question: 'Are there Lime scooters in Culver City?',
-      answer: 'Lime’s app draws its Los Angeles area over the whole city, but the City’s only agreement is with Bird (July 2026 to June 2027); Lime held an interim one in the City’s first pilot, which ended in March 2020.',
+      answer: 'The City has no agreement with Lime: its page names Bird alone. Our map shows Lime’s scooters just across the line in Los Angeles, and some just inside Culver City’s western edge; check the Lime app before you end a ride there.',
     },
     {
       question: 'Can you ride a scooter on the Ballona Creek Bike Path?',
-      answer: 'State law allows scooters on bike paths unless prohibited. Bird’s data mark the path’s Marina del Rey end as no-ride. Yield to bicycles, keep to 15 mph and never leave a scooter on the path.',
-    },
-    {
-      question: 'Is West Los Angeles College in Culver City?',
-      answer: 'No. Its campus lies in unincorporated Ladera Heights, so Culver City’s agreement with Bird doesn’t apply there.',
+      answer: 'State law allows scooters on bike paths unless prohibited, the California Highway Patrol says. Keep to 15 mph and yield to bicycles, as the City asks.',
     },
   ],
   sources: [
-    { title: 'Culver City: operating agreement with Bird, July 2026 to June 2027 (PDF)', url: 'https://culver-city.legistar1.com/culver-city/attachments/568c9f8a-1c97-4317-b103-96ed9a4ea1a5.pdf' },
-    { title: 'Culver City: staff report on the Bird agreement, 26 May 2026 (Legistar)', url: 'https://webapi.legistar.com/v1/culver-city/matters/34864/texts/30682' },
-    { title: 'Culver City Council: minutes, 26 May 2026 (PDF)', url: 'https://culver-city.legistar1.com/culver-city/attachments/92cfb9e9-0eb0-41d8-8d0f-f060013c76ea.pdf' },
-    { title: 'Culver City Mobility Subcommittee: minutes, 30 June 2026 (PDF)', url: 'https://culver-city.legistar1.com/culver-city/attachments/73644bf2-b503-4d09-96b2-448091379032.pdf' },
-    { title: 'Bird: Culver City open data (GBFS)', url: 'https://mds.bird.co/gbfs/v2/public/culver-city/gbfs.json' },
-    { title: 'Bird: rental agreement, United States', url: 'https://bird.co/rental-agreements/united-states/' },
+    { title: 'City of Culver City: Shared Micromobility Program (read 6 December 2026)', url: 'https://www.culvercity.gov/Services/Parking-Streets-Transportation/Shared-Micromobility-Program' },
+    { title: 'Santa Monica Daily Press: Spin scooters go into winter hibernation pending sale, 3 December 2026', url: 'https://www.smdp.com/spin-scooters-go-into-winter-hibernation-pending-sale/' },
+    { title: 'TechCrunch: Uber rival Bolt to acquire Bird and Spin assets in North American expansion, 2 December 2026', url: 'https://techcrunch.com/2026/12/02/uber-rival-bolt-to-acquire-bird-and-spin-assets-in-north-america-expansion/' },
+    { title: 'Bird: Find a Bird near you, list of locations (read 6 December 2026)', url: 'https://bird.co/' },
+    { title: 'California Vehicle Code § 21235 (California Public Law, verified 23 November 2026)', url: 'https://california.public.law/codes/vehicle_code_section_21235' },
     { title: 'UCLA Transportation: California e-scooter laws', url: 'https://transportation.ucla.edu/micromobility/safety' },
     { title: 'California DMV: Motorcycles, mopeds, and scooters', url: 'https://www.dmv.ca.gov/portal/vehicle-registration/new-registration/motorcycles-mopeds-and-scooters/' },
     { title: 'CHP: motorcycles and similar vehicles', url: 'https://www.chp.ca.gov/programs-services/programs/california-motorcyclist-safety/motorcycles-and-similar-vehicles/' },
-    { title: 'LA Metro: Customer Code of Conduct (PDF)', url: 'https://media.metro.net/about_us/ethics/images/codeofconduct_customer.pdf' },
-    { title: 'Metro Bike Share: open data (GBFS)', url: 'https://gbfs.bcycle.com/bcycle_lametro/gbfs.json' },
-    { title: 'California State Parks: Baldwin Hills Scenic Overlook', url: 'https://www.parks.ca.gov/?page_id=22790' },
+    { title: 'LA Metro: Customer Code of Conduct, amended 1 June 2023 (PDF)', url: 'https://media.metro.net/about_us/ethics/images/codeofconduct_customer.pdf' },
     { title: 'Los Angeles County Trails: Ballona Creek Bike Path', url: 'https://trails.lacounty.gov/Trail/91/ballona-creek-bike-path' },
-    { title: 'Los Angeles County GIS: parcels', url: 'https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Parcel/MapServer/0' },
-    { title: 'US Census Bureau: TIGERweb boundaries', url: 'https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb' },
   ],
 };
 

@@ -116,7 +116,7 @@ const guide: Guide = {
         {
           list: [
             '**Santa Monica.** Veo has been the City’s only operator since Spin shut down on 30 November 2026, and the [Santa Monica map](map:us:ca:Santa Monica) shows its scooters. The City’s rules, updated in November 2025, make shared scooters shut off or slow to 1 mph on the Pier and Pier Bridge, Third Street Promenade, city parks, the beach bike path, Ocean Front Walk and the rest of the beach. End your ride in a drop zone shown in the app, and the operator must take $1 off.',
-            '**Culver City.** The City’s agreement, running to June 2027, makes Bird its operator, but Bird and Spin shut down rentals on 30 November 2026.',
+            '**Culver City.** Bird, the City’s only operator, shut down its rentals on 30 November 2026, so Culver City has no scooter share now.',
           ],
         },
       ],
