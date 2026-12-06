@@ -8,9 +8,9 @@ const guide: Guide = {
   title: 'E-scooters Tokyo 2026: LUUP, Lime, rules and parking',
   description: 'E-scooters in Tokyo: LUUP and Lime, LUUP’s price, who may ride (16 or over, no licence), the 6 km/h pavement mode, Japan’s penalties and where to park.',
   headline: 'E-scooters in Tokyo: who rents them, who may ride, where to ride and where to park',
-  lede: 'Yes: you can rent e-scooters in Tokyo from LUUP and Lime, in their apps, and, if you are 16 or over, ride one without a driving licence. As of November 2026, LUUP charges ¥50 to start a ride and ¥25 a minute in Tokyo, so 10 minutes cost ¥300; Lime’s app shows its price before you unlock. Since 1 July 2023 Japanese law has put e-scooters that go no faster than 20 km/h, and meet its other standards, in a class of their own, the specified small motorised bicycle (特定小型原動機付自転車), and it asks riders only to try to wear a helmet. Ride at the left edge of the road or on a cycle track, and on the pavement only where a sign lets bicycles on it, in the scooter’s 6 km/h mode. Japan’s guideline asks rental companies to have you pass a rules test or watch a video before your first ride, and to make you end each ride at a rental point.',
+  lede: 'Yes: you can rent e-scooters in Tokyo from LUUP and Lime, in their apps, and, if you are 16 or over, ride one without a driving licence. As of December 2026, LUUP charges ¥50 to start a ride and ¥25 a minute in Tokyo, so 10 minutes cost ¥300; Lime’s app shows its price before you unlock. Since 1 July 2023 Japanese law has put e-scooters that go no faster than 20 km/h, and meet its other standards, in a class of their own, the specified small motorised bicycle (特定小型原動機付自転車), and it asks riders only to try to wear a helmet. Ride at the left edge of the road or on a cycle track, and on the pavement only where a sign lets bicycles on it, in the scooter’s 6 km/h mode. Japan’s guideline asks rental companies to have you pass a rules test or watch a video before your first ride, and to make you end each ride at a rental point.',
   published: '2026-10-27',
-  updated: '2026-11-07',
+  updated: '2026-12-06',
   city: 'jp:Tokyo',
   sections: [
     {
@@ -19,12 +19,12 @@ const guide: Guide = {
         'LUUP and Lime rent e-scooters in Tokyo:',
         {
           list: [
-            '**LUUP**, whose scooters stand at its ports: each port on the [Tokyo map](map:jp:Tokyo) shows how many stand there. At 05:13 on Tuesday 27 October 2026, Tokyo time, the map’s Tokyo figure was about 13,000 LUUP scooters: an early-morning snapshot, not a fleet size.',
-            '**Lime**: a full scan of Lime’s Tokyo zone, which finished at 09:32 on Monday 26 October, found about 2,300 Lime scooters: a separate count, not part of that snapshot.',
+            '**LUUP**, whose scooters stand at its ports: each port on the [Tokyo map](map:jp:Tokyo) shows how many stand there.',
+            '**Lime**, which rents only its seated Lime Rakumo: it had replaced its stand-up scooters with it across the Tokyo area by March 2026. A ride may end at any Lime port.',
           ],
         },
-        '**What a ride costs.** As of November 2026, LUUP’s site gives ¥50 to start a ride plus ¥25 a minute in Tokyo, so 10 minutes cost ¥300; it adds that prices differ in some areas.',
-        'LUUP also rents e-bikes and seated scooters, and docomo bike share rents e-assist bicycles.',
+        '**What a ride costs.** As of December 2026, LUUP’s site gives ¥50 to start a ride plus ¥25 a minute in Tokyo, so 10 minutes cost ¥300; it adds that prices differ in some areas.',
+        'LUUP also rents e-bikes, and docomo bike share rents e-assist bicycles.',
         'New to shared scooters? See [how to rent an e-scooter](guide:how-to-rent).',
       ],
     },
@@ -97,8 +97,8 @@ const guide: Guide = {
     {
       heading: 'Kawasaki, Yokohama and further afield',
       blocks: [
-        'Kawasaki and Yokohama lie next door, in Kanagawa. At 05:13 on 27 October the map showed about 210 LUUP scooters in [Kawasaki](map:jp:Kawasaki) and about 640 in [Yokohama](map:jp:Yokohama). A separate scan of Lime’s Yokohama zone, which finished at 08:52 on 26 October, found about 50 Lime scooters there.',
-        'Heading west? At the same moment the map showed about 3,300 LUUP scooters in [Osaka](map:jp:Osaka) and 1,500 in Kyoto.',
+        'Kawasaki and Yokohama lie next door, in Kanagawa. LUUP rents in both, and Lime in Yokohama: see the maps of [Kawasaki](map:jp:Kawasaki) and [Yokohama](map:jp:Yokohama), and the [Yokohama guide](guide:yokohama). Since July 2025 a ride on a LUUP kickboard or e-bike may start in Tokyo, Kawasaki or Yokohama and end in another of the three. When these rides began, LUUP said one that starts in Tokyo is charged at Tokyo’s rate, now ¥25 a minute, even if it ends in Kawasaki or Yokohama.',
+        'Heading west? LUUP also rents in [Osaka](map:jp:Osaka) and Kyoto, each with a guide of its own: [Osaka](guide:osaka) and [Kyoto](guide:kyoto).',
       ],
     },
     {
@@ -117,7 +117,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Which e-scooters can you rent in Tokyo?',
-      answer: 'LUUP and Lime. As of November 2026, LUUP charges ¥50 to start a ride and ¥25 a minute in Tokyo.',
+      answer: 'LUUP and Lime; Lime’s only scooter, the Lime Rakumo, has a seat. As of December 2026, LUUP charges ¥50 to start a ride and ¥25 a minute in Tokyo.',
     },
     {
       question: 'Do you need a driving licence to ride an e-scooter in Japan?',
@@ -159,6 +159,10 @@ const guide: Guide = {
     { title: 'Yoyogi Park: prohibited activities (Japanese)', url: 'https://www.tokyo-park.or.jp/park/yoyogi/assets/files/yoyogi-kinshi20230919.pdf' },
     { title: 'docomo bike share (Japanese)', url: 'https://docomo-cycle.jp/' },
     { title: 'LUUP: home page, with its prices (Japanese)', url: 'https://luup.sc/' },
+    { title: 'LUUP: prices by area (Japanese)', url: 'https://luup.sc/service/' },
+    { title: 'LUUP: Kawasaki launch and rides between Tokyo, Kawasaki and Yokohama (15 July 2025, Japanese)', url: 'https://luup.sc/news/2025-07-15-kawasaki/' },
+    { title: 'Lime Japan: Lime Rakumo only, the Tokyo area switched (13 March 2026, Japanese)', url: 'https://prtimes.jp/main/html/rd/p/000000039.000147507.html' },
+    { title: 'Lime Japan: Yokohama launch (25 September 2025, Japanese)', url: 'https://prtimes.jp/main/html/rd/p/000000026.000147507.html' },
   ],
 };
 
