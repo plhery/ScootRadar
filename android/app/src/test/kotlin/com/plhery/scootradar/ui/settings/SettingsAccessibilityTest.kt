@@ -24,6 +24,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.scootradar.EmptyScooterAPI
 import com.plhery.scootradar.TestClock
 import com.plhery.scootradar.TestControllers
+import com.plhery.scootradar.app.PlayListing
 import com.plhery.scootradar.core.generated.ScooterProvider
 import com.plhery.scootradar.core.model.AppleMapStyle
 import com.plhery.scootradar.core.model.ScooterAppearance
@@ -55,6 +56,7 @@ class SettingsAccessibilityTest {
     private val controllers = TestControllers()
     private val model = controllers.make(EmptyScooterAPI, TestClock())
     private val version = ScooterLinks.appVersion
+    private val listed = PlayListing.listed
 
     /** The sheet's view, which hands TalkBack its nodes. */
     private lateinit var view: View
@@ -63,6 +65,8 @@ class SettingsAccessibilityTest {
     fun setUp() {
         ScooterLanguage.current = ScooterLanguage.En
         ScooterLinks.appVersion = "1.0.1"
+        // The build for Google Play's Settings, with "Rate ScootRadar", whichever build the tests run in.
+        PlayListing.listed = true
     }
 
     @After
@@ -71,6 +75,7 @@ class SettingsAccessibilityTest {
         ScooterLanguage.current = ScooterLanguage.atLaunch
         ScooterLinks.appVersion = version
         ScooterUnits.current = ScooterUnits.Automatic
+        PlayListing.listed = listed
     }
 
     private fun show(pages: List<SettingsPage>) {
@@ -188,7 +193,7 @@ class SettingsAccessibilityTest {
     @Test
     fun aRowThatLeavesTheAppIsReadByItsTitleAndDetailAlone() {
         show(listOf(SettingsPage.Root))
-        for ((title, detail) in listOf("Send feedback" to "Version 1.0.1", "Source code on GitHub" to null)) {
+        for ((title, detail) in listOf("Rate ScootRadar" to null, "Send feedback" to "Version 1.0.1", "Source code on GitHub" to null)) {
             val row = row(title)
             assertEquals(title, listOfNotNull(title, detail), row.config[SemanticsProperties.Text].map { it.text })
             assertTrue(title, SemanticsProperties.ContentDescription !in row.config)

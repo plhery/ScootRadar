@@ -15,3 +15,9 @@ internal fun storeReviewRequester(activity: Activity, standIn: () -> Boolean): R
         val context = activity.applicationContext
         if (standIn()) FakeReviewManager(context) else ReviewManagerFactory.create(context)
     }
+
+/**
+ * Settings › About's "Rate ScootRadar", which opens ScootRadar's page on Google Play ([PlayListing]): the build for
+ * Google Play has it. The fdroid flavor's StoreReview has none.
+ */
+internal const val STORE_RATES = true

@@ -142,8 +142,10 @@ scripts), then open `android/` in Android Studio and run the `app`
 configuration, or connect a phone and run `./gradlew :app:installPlayDebug` in
 `android/` with JDK 21.
 The `fdroid` flavor (`:app:assembleFdroidRelease`) is the build for F-Droid's
-catalog, without Google Play's card to rate the app.
-[android/README.md](android/README.md) has how to measure the map's smoothness.
+catalog, without Google Play's card to rate the app or Settings' Rate
+ScootRadar, which opens Google Play's page.
+[android/README.md](android/README.md) has how the app asks for a rating and
+how to measure the map's smoothness.
 
 Once a release reaches Google Play, the same commit's `fdroid`
 build, signed with the upload key, goes to the F-Droid repository and GitHub

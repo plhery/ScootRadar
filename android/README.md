@@ -20,6 +20,21 @@ visit, in the Filters or in Settings, ends the link's and is saved, and so is Re
 as `zones=off` or `vehicles=tram`, changes nothing. The appearance and map style of a link are the website's own and
 are left out, and so is the old links' `minBattery`.
 
+## Rating
+
+The build for Google Play asks for a rating as the iPhone's does (ios/README.md, "Rating"): with Google Play's card
+(`app/StoreReview`, X-AD27), and only at a calm moment on the map (`core`'s `ScooterMapReview`), never from a button.
+Play decides whether its card appears, only so often and only in a copy it installed, and may show nothing. Settings ›
+About's first row, **Rate ScootRadar**, is the way to rate at any time: it opens ScootRadar's page in the Play Store
+app, or on a phone without it the same page on the web (`app/PlayListing`), and asks nothing of Play's card. Its tap is
+counted as `review_link_open`, as the iPhone's. The page is that of Google Play's package, `com.plhery.scootradar`,
+not the running copy's.
+
+The fdroid build has neither (`STORE_RATES` in each flavor's `StoreReview`): F-Droid's catalog takes no library that
+isn't free software, as Play's review library isn't, and Google Play's page rates Google Play's copies, which another
+key signs. Its Settings › About begins with **Send feedback**. The screenshot tests show the play build's About, which
+the fdroid build's tests compare with too.
+
 ## Smoothness
 
 The debug build and the benchmark build, which no store ships, walk the map when launched with the extra

@@ -83,6 +83,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.plhery.scootradar.app.PlayListing
 import com.plhery.scootradar.core.IosMotion
 import com.plhery.scootradar.core.api.ScooterAnalytics
 import com.plhery.scootradar.core.generated.ScooterProvider
@@ -438,22 +439,26 @@ private fun SettingsPage.title(): String = when (this) {
     is SettingsPage.Licence -> notice.name
 }
 
-/** Where a row leaving the app goes: a page in the browser, or a new mail in the phone's mail app. */
-private class Links(val open: (URI) -> Unit, val mail: (URI) -> Unit)
+/**
+ * Where a row leaving the app goes: a page in the browser, a new mail in the phone's mail app, or ScootRadar's page on
+ * Google Play, in the Play Store app.
+ */
+private class Links(val open: (URI) -> Unit, val mail: (URI) -> Unit, val playListing: () -> Unit)
 
 @Composable
 private fun rememberLinks(): Links {
     val uriHandler = LocalUriHandler.current
     val context = LocalContext.current
     return remember(uriHandler, context) {
+        val browse = { uri: String ->
+            try {
+                uriHandler.openUri(uri)
+            } catch (_: IllegalArgumentException) {
+                // Nothing on the phone opens a web address.
+            }
+        }
         Links(
-            open = { uri ->
-                try {
-                    uriHandler.openUri(uri.toString())
-                } catch (_: IllegalArgumentException) {
-                    // Nothing on the phone opens a web address.
-                }
-            },
+            open = { uri -> browse(uri.toString()) },
             mail = { uri ->
                 try {
                     context.startActivity(Intent(Intent.ACTION_SENDTO, uri.toString().toUri()))
@@ -461,6 +466,8 @@ private fun rememberLinks(): Links {
                     context.copyAddress(uri)
                 }
             },
+            // The web's page where no Play Store app takes the address.
+            playListing = { PlayListing.open(context, browse) },
         )
     }
 }
@@ -492,6 +499,7 @@ private fun SettingsRoot(
     val units by controller.units.collectAsState()
     val ridePasses by controller.ridePasses.collectAsState()
     val now = LocalClock.current()
+    val analytics = LocalAnalytics.current
 
     FormSection(
         header = localized("Appearance"),
@@ -593,7 +601,24 @@ private fun SettingsRoot(
         header = localized("About"),
         footer = localized("Availability refreshes automatically. Opening a provider app doesn’t reserve a scooter."),
         separatorInset = LABEL_TEXT_INSET,
-        rows = listOf(
+        rows = listOfNotNull<@Composable () -> Unit>(
+            // The store's page, to rate the app and write a review there at any time, where Google Play's card is asked
+            // for only at a calm moment on the map (ScooterMapReview) and may show nothing: in the build for Google
+            // Play alone, as its page rates Google Play's copies ([PlayListing]).
+            if (PlayListing.listed) {
+                {
+                    ExternalLinkRow(
+                        title = localized("Rate ScootRadar"),
+                        onOpen = {
+                            analytics?.track("review_link_open")
+                            links.playListing()
+                        },
+                        symbol = Symbols.starRegular,
+                    )
+                }
+            } else {
+                null
+            },
             {
                 // A way to write rather than rate, open to every rider.
                 ExternalLinkRow(

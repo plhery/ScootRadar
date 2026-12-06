@@ -13,6 +13,7 @@ import androidx.compose.ui.test.performScrollToNode
 import com.plhery.scootradar.EmptyScooterAPI
 import com.plhery.scootradar.TestClock
 import com.plhery.scootradar.TestControllers
+import com.plhery.scootradar.app.PlayListing
 import com.plhery.scootradar.core.generated.ScooterProvider
 import com.plhery.scootradar.core.map.ScooterMapController
 import com.plhery.scootradar.core.model.InMemoryScooterDefaults
@@ -64,6 +65,7 @@ class SettingsScreenshotTest(private val state: SettingsState, private val look:
     private val timeZone = TimeZone.getDefault()
     private val launchLocale = ScooterLanguage.launchLocale
     private val appVersion = ScooterLinks.appVersion
+    private val listed = PlayListing.listed
 
     @Before
     fun setUp() {
@@ -74,6 +76,9 @@ class SettingsScreenshotTest(private val state: SettingsState, private val look:
         ScooterDateFormat.timeZone = { ZoneId.of("Europe/Zurich") }
         ScooterLanguage.current = ScooterLanguage.En
         ScooterLinks.appVersion = "1.2.0"
+        // About as the build for Google Play has it, with "Rate ScootRadar": the fdroid build's tests compare with the
+        // same baselines.
+        PlayListing.listed = true
     }
 
     @After
@@ -81,6 +86,7 @@ class SettingsScreenshotTest(private val state: SettingsState, private val look:
         controllers.close()
         resetFontScale()
         ScooterLinks.appVersion = appVersion
+        PlayListing.listed = listed
         ScooterLanguage.current = ScooterLanguage.atLaunch
         ScooterLanguage.launchLocale = launchLocale
         ScooterDateFormat.timeZone = ZoneId::systemDefault

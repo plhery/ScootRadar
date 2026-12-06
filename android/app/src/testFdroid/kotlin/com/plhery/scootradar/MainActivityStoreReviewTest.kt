@@ -4,8 +4,10 @@ import android.content.Intent
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.scootradar.app.LaunchArgumentDefaults
+import com.plhery.scootradar.app.PlayListing
 import com.plhery.scootradar.app.ScooterApplication
 import org.junit.After
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Before
 import org.junit.Test
@@ -16,7 +18,9 @@ import org.robolectric.Robolectric
 // library isn't one, so there is no store to ask for a rating, even in a debug build launched with ReviewPromptDue,
 // and the map waits for no moment to ask (ScooterMapScreen's reviewRequester). The play build's ask is
 // MainActivityReviewTest's. Nor is Play Integrity's, so the build has no pass for the server (StorePass), whose play
-// build's is PlayIntegrityTest's. CI runs this class alone of the fdroid build's tests.
+// build's is PlayIntegrityTest's. Settings › About has no "Rate ScootRadar" either, as Google Play's page rates Google
+// Play's copies (PlayListing; the play build's row is ExternalDestinationsTest's). CI runs this class alone of the
+// fdroid build's tests.
 
 @RunWith(AndroidJUnit4::class)
 class MainActivityStoreReviewTest {
@@ -44,5 +48,10 @@ class MainActivityStoreReviewTest {
     fun theFDroidBuildHasNoPassForTheServer() {
         val application = ApplicationProvider.getApplicationContext<ScooterApplication>()
         assertNull(application.container.api.pass)
+    }
+
+    @Test
+    fun theFDroidBuildsSettingsHaveNoRateRow() {
+        assertFalse(PlayListing.listed)
     }
 }

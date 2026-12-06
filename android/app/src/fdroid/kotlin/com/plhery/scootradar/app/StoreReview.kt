@@ -10,3 +10,9 @@ import com.plhery.scootradar.ui.ReviewRequester
  */
 @Suppress("UNUSED_PARAMETER")
 internal fun storeReviewRequester(activity: Activity, standIn: () -> Boolean): ReviewRequester? = null
+
+/**
+ * No "Rate ScootRadar" in Settings › About: Google Play's page rates Google Play's copies, and the build for F-Droid's
+ * catalog asks for no rating ([PlayListing]). The play flavor's StoreReview has the row.
+ */
+internal const val STORE_RATES = false
