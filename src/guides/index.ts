@@ -69,6 +69,7 @@ import tenerifeEs from './es/alquiler-patinete-electrico-tenerife-sur';
 import trondheimNb from './nb/elsparkesykkel-trondheim';
 import naplesIt from './it/monopattini-sharing-napoli';
 import antwerpNl from './nl/deelstep-antwerpen';
+import antwerpEn from './en/e-scooters-antwerp';
 import lilleFr from './fr/trottinette-electrique-lille';
 import liverpoolEn from './en/e-scooters-liverpool';
 import nottinghamEn from './en/e-scooters-nottingham';
@@ -522,6 +523,7 @@ export const GUIDES: readonly Guide[] = [
   howToRentNl,
   brusselsNl,
   antwerpNl,
+  antwerpEn,
   norwegianRulesNb,
   howToRentNb,
   osloNb,
