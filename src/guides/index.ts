@@ -175,6 +175,7 @@ import mechelenNl from './nl/deelstep-mechelen';
 import cherbourgFr from './fr/trottinette-electrique-cherbourg';
 import hamburgDe from './de/e-scooter-hamburg';
 import milanIt from './it/monopattini-sharing-milano';
+import milanEn from './en/e-scooters-milan';
 import londonEn from './en/e-scooters-london';
 import nurembergDe from './de/e-scooter-nuernberg';
 import bonnDe from './de/e-scooter-bonn';
@@ -613,6 +614,7 @@ export const GUIDES: readonly Guide[] = [
   cherbourgFr,
   hamburgDe,
   milanIt,
+  milanEn,
   londonEn,
   nurembergDe,
   bonnDe,
