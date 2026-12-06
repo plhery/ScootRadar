@@ -19,7 +19,7 @@ const guide: Guide = {
         'Laut Stadt vermieten fünf Anbieter in Hannover E-Scooter: **Bolt**, **Dott**, **Lime**, **Voi** und **Ryde**. Dott hiess früher Tier; wer Tier fuhr, nutzt heute die Dott-App. Ryde aus Norwegen ist erst seit Mai 2026 in der Stadt.',
         'Du leihst den Scooter in der App des Anbieters, laut Stadt ab 18, obwohl das Gesetz eigene E-Scooter schon ab 14 erlaubt. Schritt für Schritt: [E-Scooter mieten](guide:how-to-rent).',
         'Wo gerade ein Scooter steht, zeigt die [Karte rund um Hannover](map:de:Hannover) für alle fünf Anbieter.',
-        'Dotts Gebiet reicht laut seinem Datenfeed über die Stadtgrenze hinaus bis Langenhagen, Laatzen und Garbsen.',
+        'Dotts Gebiet reicht über die Stadtgrenze hinaus bis Langenhagen, Laatzen und Garbsen.',
       ],
     },
     {
@@ -44,9 +44,9 @@ const guide: Guide = {
       heading: 'Wo darf man in Hannover mit dem E-Scooter fahren?',
       blocks: [
         'Du fährst auf dem Radweg, dem Radfahrstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Gehwege sind tabu.',
-        '**Fussgängerzonen:** Auch die Fussgängerzonen der Innenstadt sind tabu, etwa Bahnhofstrasse, Georgstrasse zwischen Steintor und Ständehausstrasse und Lister Meile ab dem Weisskreuzplatz. Die Dott-App bremst dich dort nicht aus, trotzdem gilt: absteigen und schieben.',
+        '**Fussgängerzonen:** Auch die Fussgängerzonen der Innenstadt sind tabu, etwa Bahnhofstrasse, Georgstrasse zwischen Steintor und Ständehausstrasse und Lister Meile ab dem Weisskreuzplatz. Dort heisst es absteigen und schieben.',
         '**Parks:** In der Eilenriede, im Maschpark und im Georgengarten fährst du nach den Vorgaben der Stadt nur auf ausgeschilderten Radwegen, nie über Wiesen oder Grünstreifen. Den Grossen Garten und den Berggarten in Herrenhausen besuchst du am besten zu Fuss.',
-        '**Tempo und Schienen:** Langsamfahr- oder Fahrverbotszonen hat Dott in Hannover laut Datenfeed nicht; seine Scooter fahren überall höchstens 19 km/h. Die Stadtbahn fährt vielerorts auf der Strasse: Schienen querst du am besten im rechten Winkel, damit das Vorderrad nicht in die Rille rutscht.',
+        '**Tempo und Schienen:** Dott begrenzt seine Scooter in Hannover auf 19 km/h. Die Stadtbahn fährt vielerorts auf der Strasse: Schienen querst du am besten im rechten Winkel, damit das Vorderrad nicht in die Rille rutscht.',
       ],
     },
     {
@@ -88,7 +88,7 @@ const guide: Guide = {
             rows: [
               ['Auf Gehweg oder in Fussgängerzone gefahren', '15 € (20–30 € mit Behinderung, Gefährdung oder Schaden)', '25 € (30–40 €)'],
               ['Nebeneinander gefahren', '15 € (20–30 €)', 'erlaubt, wenn niemand behindert wird'],
-              ['Zu zweit auf einem Scooter', 'verboten (§ 8 eKFV)', '25 €'],
+              ['Zu zweit auf einem Scooter', 'verboten (§ 8 eKFV): 10 € laut Tatbestandskatalog des KBA', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt; 100–180 € mit Gefährdung, Schaden oder bei über 1 Sekunde Rot', 'unverändert'],
               ['Handy in der Hand', '100 €, 1 Punkt; 150–200 €, 2 Punkte und 1 Monat Fahrverbot mit Gefährdung oder Schaden', '55 € (wie Radfahrende)'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto; mit einer früheren Eintragung 1000 €, mit mehreren 1500 €, jeweils 3 Monate', 'unverändert'],
@@ -107,7 +107,7 @@ const guide: Guide = {
         'Schützenplatz, Arena, Maschsee-Ufer und Messegelände liegen das ganze Jahr in Dotts Parkverbotszonen: Dort beendest du keine Dott-Fahrt. Stell den Scooter vorher ab, lauf das letzte Stück und prüf vor dem Fest die Zonen in der App.',
         {
           table: {
-            caption: 'Grosse Termine in Hannover (laut Stadt und Veranstaltern) und wo du die Fahrt beendest (laut Dotts Daten)',
+            caption: 'Grosse Termine in Hannover (laut Stadt und Veranstaltern) und wo du eine Dott-Fahrt beendest',
             head: ['Veranstaltung', 'Nächster Termin', 'Fahrt beenden'],
             rows: [
               ['Weihnachtsmarkt in der Altstadt', '23. November bis 22. Dezember 2026', 'An der Marktkirche nur an markierten Flächen'],
@@ -125,7 +125,7 @@ const guide: Guide = {
       heading: 'E-Scooter und ÜSTRA: Mitnahmeverbot, S-Bahn, Flughafen, sprintRad',
       blocks: [
         'Seit dem 1. April 2024 darfst du E-Tretroller nicht mehr in Stadtbahnen und Bussen der **ÜSTRA** und der **regiobus** mitnehmen, auch nicht zusammengeklappt; Grund ist die Brandgefahr der Akkus. Elektromobile für Menschen mit Behinderung sind etwas anderes und dürfen unter Bedingungen mit.',
-        'In S-Bahn und Regionalzügen gilt ein eigener, zusammengeklappter E-Tretroller laut GVH-Tarif als Handgepäck. Leih-Scooter lassen sich nicht klappen und dürfen nie mit: Fahrt vor der Haltestelle beenden, am Ziel einen neuen mieten.',
+        'In S-Bahn und Regionalzügen gilt ein eigener, zusammengeklappter E-Tretroller laut GVH-Tarif als Handgepäck, sonst gelten die Regeln für Fahrräder. Mit einem Leih-Scooter beendest du die Fahrt vor dem Bahnhof und mietest am Ziel einen neuen.',
         '**Zum Flughafen:** Er liegt ausserhalb von Dotts Gebiet; für die anderen Anbieter schau in deren App. Nimm die S5 ab Hauptbahnhof: Laut Flughafen braucht sie etwa 18 Minuten bis zur Station unter Terminal C.',
         '**sprintRad**, das Leihrad der ÜSTRA, läuft über die App von Donkey Republic: laut ÜSTRA 1100 Fahrräder in Hannover und Ronnenberg.',
         {
@@ -173,7 +173,7 @@ const guide: Guide = {
     },
     {
       question: 'Darf ich meinen E-Scooter in der ÜSTRA mitnehmen?',
-      answer: 'Nein. Seit dem 1. April 2024 sind E-Tretroller in Stadtbahnen und Bussen der ÜSTRA und der regiobus verboten, auch zusammengeklappt. In der S-Bahn darf ein eigener, zusammengeklappter Scooter als Handgepäck mit, ein Leih-Scooter nie.',
+      answer: 'Nein. Seit dem 1. April 2024 sind E-Tretroller in Stadtbahnen und Bussen der ÜSTRA und der regiobus verboten, auch zusammengeklappt. In der S-Bahn darf ein eigener, zusammengeklappter Scooter als Handgepäck mit.',
     },
     {
       question: 'Gibt es in Hannover ein E-Scooter-Verbot?',
@@ -185,6 +185,7 @@ const guide: Guide = {
     },
   ],
   sources: [
+    { title: 'Kraftfahrt-Bundesamt: Bundeseinheitlicher Tatbestandskatalog (Datenbank, Stand 8. Oktober 2026)', url: 'https://www.kba.de/DE/Themen/ZentraleRegister/FAER/BT_KAT_OWI/btkat_node.html' },
     { title: 'Stadt Hannover: E-Scooter in Hannover (Stand 3. Dezember 2026)', url: 'https://www.hannover.de/Service/Presse-Medien/Hannover.de/Aktuelles/Service-2019/E-Scooter-in-Hannover' },
     { title: 'Rat der Stadt Hannover, Drucksache 1366/2026: E-Scooter-Betrieb im Stadtgebiet', url: 'https://e-government.hannover-stadt.de/lhhsimwebre.nsf/DS/1366-2026' },
     { title: 'Rat der Stadt Hannover, Drucksache 1893/2026: Änderungsantrag zu Flottengrösse und Gebühr', url: 'https://e-government.hannover-stadt.de/lhhsimwebre.nsf/DS/1893-2026' },
