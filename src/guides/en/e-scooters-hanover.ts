@@ -83,7 +83,7 @@ const guide: Guide = {
             head: ['Offence', 'Fine today', 'From 1 March 2027'],
             rows: [
               ['Riding on the pavement or in a pedestrian zone', '€15; €20–30 with obstruction, danger or damage', '€25; €30–40'],
-              ['Carrying a passenger', 'Banned (§ 8 eKFV)', '€25'],
+              ['Carrying a passenger', 'Banned (§ 8 eKFV): €10', '€25'],
               ['Running a red light', '€60 and 1 point; €100–180 with danger, damage or a red of over a second', 'Unchanged'],
               ['Phone in hand', '€100 and 1 point; €150–200, 2 points and a one-month ban with danger or damage', '€55'],
               ['From 0.5 ‰ alcohol', '€500, 2 points and a one-month driving ban; €1,000 and three months with one earlier offence on record, €1,500 with more', 'Unchanged'],
@@ -159,6 +159,7 @@ const guide: Guide = {
     },
   ],
   sources: [
+    { title: 'Kraftfahrt-Bundesamt: Bundeseinheitlicher Tatbestandskatalog, no. 608000, carrying a passenger on an e-scooter, €10 (database of 8 October 2026, German)', url: 'https://www.kba.de/DE/Themen/ZentraleRegister/FAER/BT_KAT_OWI/btkat_node.html' },
     { title: 'City of Hanover: E-Scooter in Hannover (updated 3 December 2026)', url: 'https://www.hannover.de/Service/Presse-Medien/Hannover.de/Aktuelles/Service-2019/E-Scooter-in-Hannover' },
     { title: 'Hanover city council, Drucksache 1366/2026: E-Scooter-Betrieb im Stadtgebiet', url: 'https://e-government.hannover-stadt.de/lhhsimwebre.nsf/DS/1366-2026' },
     { title: 'Hanover city council, Drucksache 1893/2026: amendment on fleet size and fee', url: 'https://e-government.hannover-stadt.de/lhhsimwebre.nsf/DS/1893-2026' },

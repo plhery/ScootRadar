@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Berlin: apps, prices, parking zones and the rules',
   lede: 'To rent an e-scooter in Berlin, use the Lime, Bolt, Voi or Dott app (Zeus in Spandau and Reinickendorf): you need a payment card but no driving licence, and Bolt, Dott and Lime rent only to over-18s. Ten minutes cost about €3.19 with Voi and €3.65 with Dott at their standard rates (as of November 2026); the others show their price in the app. Ride on the bike lane, never on the pavement or through a park, and around the sights of Mitte end your ride only at a marked bay such as a Jelbi point.',
   published: '2026-10-12',
-  updated: '2026-11-03',
+  updated: '2026-12-06',
   city: 'de:Berlin',
   sections: [
     {
@@ -60,9 +60,9 @@ const guide: Guide = {
               ['Age, licence, helmet', '14 by law, no licence, no helmet required; Bolt, Dott and Lime rent from 18', 'Unchanged'],
               ['Where to ride', 'Bike lane or path (Radweg) where there is one, otherwise the road; pedestrian zones only where a sign allows it', 'Bike lanes compulsory where a blue bike sign stands, as for cyclists'],
               ['Pavement (Gehweg)', 'Banned unless a sign allows it: €15', 'Banned unless a sign allows it: €25'],
-              ['Passengers', 'Banned', 'Banned: €25'],
+              ['Passengers', 'Banned: €10', 'Banned: €25'],
               ['Red light', '€60 and 1 point', 'Unchanged'],
-              ['Phone in hand', '€100 and 1 point', 'Newly regulated'],
+              ['Phone in hand', '€100 and 1 point', '€55, as for cyclists'],
               ['Alcohol', '0.5‰: €500, 2 points, one-month driving ban that covers cars too. From 1.1‰: a crime, licence usually lost. Under 21 or in your probationary period as a new driver: 0.0‰', 'Unchanged'],
             ],
           },
@@ -179,6 +179,7 @@ const guide: Guide = {
     },
   ],
   sources: [
+    { title: 'Kraftfahrt-Bundesamt: Bundeseinheitlicher Tatbestandskatalog, no. 608000, carrying a passenger on an e-scooter, €10 (database of 8 October 2026, German)', url: 'https://www.kba.de/DE/Themen/ZentraleRegister/FAER/BT_KAT_OWI/btkat_node.html' },
     { title: 'Berlin Senate: permits for station-less micromobility (German)', url: 'https://www.berlin.de/sen/uvk/mobilitaet-und-verkehr/dienste-und-genehmigungen/stationslose-mikromobilitaet/' },
     { title: 'Berlin House of Representatives, written question S19-26660: e-scooter parking and permit conditions, July 2026 (PDF, German)', url: 'https://pardok.parlament-berlin.de/starweb/adis/citat/VT/19/SchrAnfr/S19-26660.pdf' },
     { title: 'Berlin House of Representatives, written question S19-26583: rules, enforcement and accidents, July 2026 (PDF, German)', url: 'https://pardok.parlament-berlin.de/starweb/adis/citat/VT/19/SchrAnfr/S19-26583.pdf' },

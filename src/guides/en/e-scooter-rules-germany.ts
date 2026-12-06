@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooter rules in Germany: what applies today and what changes in 2027',
   lede: 'In Germany a road-legal e-scooter is a small motor vehicle (Elektrokleinstfahrzeug) built for at most 20 km/h. You may ride one from 14 without a licence or helmet, though Bolt, Dott and Ryde rent only from 18. You ride alone, on the cycle path rather than the pavement, under the car drivers’ alcohol and cannabis limits. New riding rules and fines start on 1 March 2027.',
   published: '2026-12-05',
-  updated: '2026-12-05',
+  updated: '2026-12-06',
   sections: [
     {
       heading: 'What changed in 2026, and what changes on 1 March 2027',
@@ -93,7 +93,7 @@ const guide: Guide = {
               ['Riding on the pavement or in a pedestrian zone', '€15; €20–30 with obstruction, danger or damage', '€25; €30–40'],
               ['Not using a cycle path where you must', '€15; €20–30', '€25; €30–40'],
               ['Riding side by side', '€15; €20–30', 'Allowed if it doesn’t hold up traffic'],
-              ['Carrying a passenger', 'Banned (§ 8 eKFV)', '€25'],
+              ['Carrying a passenger', 'Banned (§ 8 eKFV): €10', '€25'],
               ['Running a red light', '€60; €100–180 with danger, damage or a red of over a second', 'Unchanged'],
               ['Phone in hand', '€100; €150–200 and a one-month ban with danger or damage', '€55'],
               ['Parked where it obstructs or endangers others', '€20 if it obstructs, €30 if it endangers (§ 1(2) StVO)', '€55 on a pavement or cycle path; €70–100 with obstruction, danger, damage or over an hour'],
@@ -158,6 +158,7 @@ const guide: Guide = {
     },
   ],
   sources: [
+    { title: 'Kraftfahrt-Bundesamt: Bundeseinheitlicher Tatbestandskatalog, no. 608000, carrying a passenger on an e-scooter, €10 (database of 8 October 2026, German)', url: 'https://www.kba.de/DE/Themen/ZentraleRegister/FAER/BT_KAT_OWI/btkat_node.html' },
     { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), current text (German)', url: 'https://www.gesetze-im-internet.de/ekfv/BJNR075610019.html' },
     { title: 'Federal Law Gazette 2026 I No. 32: regulation amending the eKFV, the fines catalogue and the StVO, 30 January 2026 (German)', url: 'https://www.recht.bund.de/bgbl/1/2026/32/VO.html' },
     { title: 'StVO § 5: overtaking, including cyclists passing queued traffic on the right (German)', url: 'https://www.gesetze-im-internet.de/stvo_2013/__5.html' },

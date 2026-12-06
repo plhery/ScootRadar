@@ -67,7 +67,7 @@ const guide: Guide = {
             head: ['Offence', 'Today', 'From 1 March 2027'],
             rows: [
               ['Riding on the pavement or in a pedestrian zone', '€15; €20–30 with obstruction, danger or damage', '€25; €30–40'],
-              ['Carrying a passenger', 'Banned (§ 8 eKFV); the city lists €10', '€25'],
+              ['Carrying a passenger', 'Banned (§ 8 eKFV): €10', '€25'],
               ['Running a red light', '€60 and 1 point; €100–180 and 1 point with danger, damage or a red of over a second', 'Unchanged'],
               ['Phone in hand', '€100 and 1 point; €150–200, 2 points and a one-month ban with danger or damage', '€55'],
               ['Parked where it obstructs or endangers others', '€20 if it obstructs, €30 if it endangers (§ 1(2) StVO)', '€55 on a pavement or cycle path; €70–100 with obstruction, danger, damage or over an hour'],
@@ -143,6 +143,7 @@ const guide: Guide = {
     },
   ],
   sources: [
+    { title: 'Kraftfahrt-Bundesamt: Bundeseinheitlicher Tatbestandskatalog, no. 608000, carrying a passenger on an e-scooter, €10 (database of 8 October 2026, German)', url: 'https://www.kba.de/DE/Themen/ZentraleRegister/FAER/BT_KAT_OWI/btkat_node.html' },
     { title: 'City of Stuttgart: renting e-scooters (3 November 2025, German)', url: 'https://www.stuttgart.de/leben/mobilitaet/elektromobilitaet/e-scooter/' },
     { title: 'City of Stuttgart: e-scooter questions and answers (30 October 2025, German)', url: 'https://www.stuttgart.de/leben/mobilitaet/elektromobilitaet/e-scooter/faqs-e-scooter' },
     { title: 'City of Stuttgart: new measures, permits for 2025–2026 and parking bays (16 January 2025, German)', url: 'https://www.stuttgart.de/pressemitteilungen/2025/januar/e-scooter-in-stuttgart-neue-massnahmen-fuer-mehr-verkehrssicherheit' },

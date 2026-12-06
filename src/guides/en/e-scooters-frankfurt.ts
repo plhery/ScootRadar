@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Frankfurt: three apps, 263 parking bays and the U-Bahn ban',
   lede: 'To rent an e-scooter in Frankfurt, use the Bolt, Lime or Voi app: since 1 July 2026 they are the only three the city allows. Voi charges €0.27 a minute and nothing to unlock (as of 5 December 2026), so ten minutes cost €2.70. In the city centre, the Bahnhofsviertel, Bockenheim, Höchst and along Berger Strasse you can end a ride only on a marked bay. The Zeil and the parks are off limits for riding, and VGF bans e-scooters from its U-Bahn trains and trams.',
   published: '2026-12-05',
-  updated: '2026-12-05',
+  updated: '2026-12-06',
   city: 'de:Frankfurt',
   sections: [
     {
@@ -87,7 +87,7 @@ const guide: Guide = {
             head: ['Offence', 'Fine today', 'From 1 March 2027'],
             rows: [
               ['Riding on the pavement or in a pedestrian zone', '€15, up to €30 with obstruction, danger or damage', '€25, up to €40'],
-              ['Carrying a passenger', 'Banned', '€25'],
+              ['Carrying a passenger', 'Banned: €10', '€25'],
               ['Running a red light', '€60, or €100 if red for over a second', 'Unchanged'],
               ['Phone in your hand', '€100', '€55, as for cyclists'],
               ['0.5 ‰ alcohol or 3.5 ng/ml THC', '€500 and a one-month driving ban', 'Unchanged'],
@@ -151,6 +151,7 @@ const guide: Guide = {
     },
   ],
   sources: [
+    { title: 'Kraftfahrt-Bundesamt: Bundeseinheitlicher Tatbestandskatalog, no. 608000, carrying a passenger on an e-scooter, €10 (database of 8 October 2026, German)', url: 'https://www.kba.de/DE/Themen/ZentraleRegister/FAER/BT_KAT_OWI/btkat_node.html' },
     { title: 'City of Frankfurt and traffiQ: Frankfurt regulates e-scooter rental more strictly, 26 February 2026 (German)', url: 'https://www.traffiq.de/traffiq/medien/presse-informationen/presse-information/mehr-ordnung-und-sicherheit-frankfurt-reguliert-e-scooter-verleih-staerker.html' },
     { title: 'traffiQ: new bays and no-parking zones in Höchst and on Berger Strasse, 18 June 2026 (PDF, German)', url: 'https://www.traffiq.de/fileadmin/user_upload/pdfs/Presse/2026/traffiQ_2026-113_E-Scooter-Stellplaetze.pdf' },
     { title: 'hessenschau: only three e-scooter operators left in Frankfurt, 2 July 2026 (German)', url: 'https://www.hessenschau.de/wirtschaft/nur-noch-drei-e-scooter-verleiher-in-frankfurt-v2,scooter-frankfurt-verleiher-100.html' },

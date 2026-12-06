@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Hamburg: apps, prices, where to park and what the hvv allows',
   lede: 'To rent an e-scooter in Hamburg, use the Bolt, Dott, Lime, Ryde or Voi app: you need a smartphone but no driving licence, and the operators rent only to over-18s. Voi charges €0.30 a minute and nothing to unlock (as of December 2026), so ten minutes cost €3.00. Ride on the cycle path, never the pavement. At the Jungfernstieg, the Reeperbahn, the Elbphilharmonie and in the parks you can’t end a ride: use the bays nearby. No e-scooter may go on the U-Bahn.',
   published: '2026-12-05',
-  updated: '2026-12-05',
+  updated: '2026-12-06',
   city: 'de:Hamburg',
   sections: [
     {
@@ -80,7 +80,7 @@ const guide: Guide = {
             rows: [
               ['Riding on the pavement or another surface you may not use', '€15, up to €30 with obstruction, danger or damage', '€25, up to €40'],
               ['Riding side by side', '€15, up to €30', 'Allowed if it doesn’t hold up traffic'],
-              ['Carrying a passenger', 'Banned', '€25'],
+              ['Carrying a passenger', 'Banned: €10', '€25'],
               ['Running a red light', '€60, or €100 if red for over a second', 'Unchanged'],
               ['Phone in your hand', '€100; €150 or €200 and a one-month ban with danger or damage', '€55, as for cyclists'],
               ['0.5 ‰ alcohol or more', '€500 and a one-month driving ban', 'Unchanged'],
@@ -144,6 +144,7 @@ const guide: Guide = {
     },
   ],
   sources: [
+    { title: 'Kraftfahrt-Bundesamt: Bundeseinheitlicher Tatbestandskatalog, no. 608000, carrying a passenger on an e-scooter, €10 (database of 8 October 2026, German)', url: 'https://www.kba.de/DE/Themen/ZentraleRegister/FAER/BT_KAT_OWI/btkat_node.html' },
     { title: 'Freie und Hansestadt Hamburg: E-Scooter in Hamburg', url: 'https://www.hamburg.de/verkehr/e-mobilitaet/e-scooter-411320' },
     { title: 'Behörde für Verkehr und Mobilitätswende (BVM): FAQs zu den E-Scootern in Hamburg', url: 'https://www.hamburg.de/politik-und-verwaltung/behoerden/bvm/935518-935518' },
     { title: 'BVM: Digitale Lösung für E-Roller-Abstellflächen in Hamburg (23 March 2026)', url: 'https://www.hamburg.de/politik-und-verwaltung/behoerden/bvm/aktuelles/pressemeldungen/neue-parkzonen-an-100-haltestellen-1158442' },

@@ -39,7 +39,7 @@ const guide: Guide = {
             head: ['Offence', 'Today', 'From 1 March 2027'],
             rows: [
               ['Riding on the pavement or in a pedestrian zone', '€15; €20–30 with obstruction, danger or damage', '€25; €30–40'],
-              ['Carrying a passenger', 'Banned (§ 8 eKFV)', '€25'],
+              ['Carrying a passenger', 'Banned (§ 8 eKFV): €10', '€25'],
               ['Running a red light', '€60 and 1 point; €100–180 with danger, damage or a red of over a second', 'Unchanged'],
               ['Phone in hand', '€100 and 1 point; €150–200, 2 points and a one-month ban with danger or damage', '€55'],
               ['Parked where it obstructs or endangers others', '€20 if it obstructs, €30 if it endangers', '€55 on a pavement or cycle path; €70–100 with obstruction, danger, damage or over an hour'],
@@ -134,6 +134,7 @@ const guide: Guide = {
     },
   ],
   sources: [
+    { title: 'Kraftfahrt-Bundesamt: Bundeseinheitlicher Tatbestandskatalog, no. 608000, carrying a passenger on an e-scooter, €10 (database of 8 October 2026, German)', url: 'https://www.kba.de/DE/Themen/ZentraleRegister/FAER/BT_KAT_OWI/btkat_node.html' },
     { title: 'City of Düsseldorf: e-scooter and pedelec sharing newly regulated, Lime, Bolt and Voi from 1 December 2026, 26 November 2026 (German)', url: 'https://www.duesseldorf.de/aktuelles/news/detailansicht/newsdetail/e-scooter-und-pedelec-sharing-neu-geregelt-1' },
     { title: 'City of Düsseldorf: concession notice for e-scooter and pedelec sharing, EU notice 461064-2026, 6 July 2026 (PDF, German)', url: 'https://ted.europa.eu/de/notice/461064-2026/pdf' },
     { title: 'City of Düsseldorf: special-use permits for e-scooters and the caps for zones A to C (German)', url: 'https://www.duesseldorf.de/verkehrsmanagement/mobil-in-duesseldorf/clever-unterwegs/e-scooter/sondernutzungserlaubnis-fuer-e-scooter' },
