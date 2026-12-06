@@ -6,11 +6,11 @@ const guide: Guide = {
   topic: 'how-to-rent',
   name: 'E-Scooter mieten: Schritt für Schritt',
   title: 'E-Scooter mieten: So geht’s, was es kostet, wo du parkst',
-  description: 'E-Scooter oder E-Trottinett mieten: ab 18 registrieren, QR-Code scannen, richtig abstellen. Mit Voi kosten 10 Minuten in Stuttgart 2,89 €, in Bern CHF 5.20.',
+  description: 'E-Scooter oder E-Trottinett mieten: ab 18 registrieren, QR-Code scannen, richtig abstellen. Mit Voi kosten 10 Minuten in Stuttgart 2,40 €, in Bern CHF 5.20.',
   headline: 'E-Scooter mieten: So funktioniert’s, von der App bis zum Ende der Fahrt',
-  lede: 'E-Scooter mieten funktioniert in der Schweiz und in Deutschland fast überall gleich: App des Anbieters laden, mit Handynummer und Zahlungsmittel registrieren, QR-Code am Lenker scannen und losfahren, am Ziel in einer erlaubten Zone abstellen und die Fahrt mit einem Foto beenden. Die grossen Anbieter vermieten in beiden Ländern erst ab 18; einen Führerausweis oder Führerschein brauchst du nicht. Du zahlst eine Entsperrgebühr und einen Minutenpreis: Voi verlangt in Bern CHF 1.– plus 42 Rappen pro Minute und in Stuttgart 0,49 € plus 0,24 € pro Minute (Stand November 2026); zehn Minuten kosten also CHF 5.20 oder 2,89 €.',
+  lede: 'E-Scooter mieten funktioniert in der Schweiz und in Deutschland fast überall gleich: App des Anbieters laden, mit Handynummer und Zahlungsmittel registrieren, QR-Code am Lenker scannen und losfahren, am Ziel in einer erlaubten Zone abstellen und die Fahrt mit einem Foto beenden. Die grossen Anbieter vermieten in beiden Ländern erst ab 18; einen Führerausweis oder Führerschein brauchst du nicht. Du zahlst eine Entsperrgebühr und einen Minutenpreis: Voi verlangt in Bern CHF 1.– plus 42 Rappen pro Minute (Stand November 2026) und in Stuttgart nichts fürs Entsperren und 0,24 € pro Minute (Stand Dezember 2026); zehn Minuten kosten also CHF 5.20 oder 2,40 €.',
   published: '2026-10-12',
-  updated: '2026-10-24',
+  updated: '2026-12-06',
   sections: [
     {
       heading: 'E-Scooter oder E-Trottinett mieten: Schritt für Schritt',
@@ -64,7 +64,7 @@ const guide: Guide = {
               ['Voi, Bern', 'CHF 1.– + 42 Rp./Min.', 'CHF 5.20', 'CHF 9.40'],
               ['Bolt, Basel', 'CHF 1.– + 45 Rp./Min.', 'CHF 5.50', 'CHF 10.–'],
               ['PubliBike, Zürich und Biel', 'CHF 1.– + 20 Rp./Min.', 'CHF 3.–', 'CHF 5.–'],
-              ['Voi, Stuttgart', '0,49 € + 0,24 €/Min.', '2,89 €', '5,29 €'],
+              ['Voi, Stuttgart (Dezember 2026)', '0 € + 0,24 €/Min.', '2,40 €', '4,80 €'],
               ['Bolt und Voi, Reutlingen und Tübingen', '0 € + 0,20 €/Min.', '2,00 €', '4,00 €'],
             ],
           },

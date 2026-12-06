@@ -8,9 +8,9 @@ const guide: Guide = {
   title: 'How to rent an e-scooter: steps, costs, parking (2026)',
   description: 'How to rent an e-scooter, step by step: the app, ID and licence checks, age, what a ride costs as of November 2026, where to ride, parking, the photo, abroad.',
   headline: 'How to rent an e-scooter: from the app to the end of your ride',
-  lede: 'How to rent an e-scooter, in short: install the operator’s app, sign up with your phone number, add a card, and scan your ID or driving licence if the app asks: every UK operator wants your licence, and in Brussels, Rome and Turin every rider scans an ID. Then scan the QR code on the handlebar and ride; to finish, park where the app allows, tap End ride and take the photo. You pay an unlock fee plus a rate per minute, shown in the app before you unlock: as of November 2026 ten minutes cost CHF 5.20 with Voi in Bern (CHF 1 + CHF 0.42 a minute), £3.50 with Bolt in Liverpool (£1 + 25p) and €2.89 with Voi in Stuttgart (€0.49 + €0.24). Almost every operator rents only to riders aged 18 or over; in Norway, Bolt, Voi and Ryde rent from 16. Ride in cycle lanes or on the road, never on the pavement: that is the law in the UK, Germany and Switzerland, and the last two make you use the cycle lane where there is one.',
+  lede: 'How to rent an e-scooter, in short: install the operator’s app, sign up with your phone number, add a card, and scan your ID or driving licence if the app asks: every UK operator wants your licence, and in Brussels, Rome and Turin every rider scans an ID. Then scan the QR code on the handlebar and ride; to finish, park where the app allows, tap End ride and take the photo. You pay an unlock fee plus a rate per minute, shown in the app before you unlock: as of November 2026 ten minutes cost CHF 5.20 with Voi in Bern (CHF 1 + CHF 0.42 a minute), £3.50 with Bolt in Liverpool (£1 + 25p) and, in December 2026, €2.40 with Voi in Stuttgart (no unlock fee, €0.24 a minute). Almost every operator rents only to riders aged 18 or over; in Norway, Bolt, Voi and Ryde rent from 16. Ride in cycle lanes or on the road, never on the pavement: that is the law in the UK, Germany and Switzerland, and the last two make you use the cycle lane where there is one.',
   published: '2026-10-12',
-  updated: '2026-10-24',
+  updated: '2026-12-06',
   sections: [
     {
       heading: 'How to rent (or hire) an e-scooter, step by step',
@@ -68,7 +68,7 @@ const guide: Guide = {
             rows: [
               ['Voi, Bern', 'CHF 1 + CHF 0.42 a minute', 'CHF 3.10', 'CHF 5.20', 'CHF 9.40'],
               ['Bolt, Liverpool', '£1 + 25p a minute', '£2.25', '£3.50', '£6.00'],
-              ['Voi, Stuttgart', '€0.49 + €0.24 a minute', '€1.69', '€2.89', '€5.29'],
+              ['Voi, Stuttgart (December 2026)', '€0 + €0.24 a minute', '€1.20', '€2.40', '€4.80'],
               ['Voi, Oslo', '10 kr + 2.50 kr a minute', '22.50 kr', '35 kr', '60 kr'],
             ],
           },
