@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Klagenfurt: die 24 Abstellflächen im Ring, die Verordnung der Stadt und die Regeln seit Mai 2026',
   lede: 'Auf der Karte von Klagenfurt am Wörthersee stehen Leih-Scooter von Dott und Lime; was die Fahrt kostet und ab welchem Alter du mietest, schau in der App nach. Innerhalb des Rings beendest du die Fahrt nur an einer der 24 Abstellflächen, die die E-Scooter-Verordnung des Gemeinderats vom 30. Jänner 2024 auflistet. Gefahren wird wie mit dem Rad, nie auf dem Gehsteig, und seit dem 1. Mai 2026 gelten in ganz Österreich eine Helmpflicht unter 16 und eine Grenze von 0,5 Promille.',
   published: '2026-11-02',
-  updated: '2026-11-02',
+  updated: '2026-12-06',
   city: 'at:Klagenfurt',
   sections: [
     {
@@ -115,7 +115,7 @@ const guide: Guide = {
             ],
           },
         },
-        'Die Polizei kann dir ein **Organmandat** ausstellen, eine Strafe gleich an Ort und Stelle (§ 50 Verwaltungsstrafgesetz). Den Rahmen setzt § 99 StVO: bis 726 € für die meisten Verstösse. Ab 0,8 Promille giltst du als beeinträchtigt, dann kostet es 800 bis 3700 €, ab 1,2 Promille 1200 bis 4400 € und ab 1,6 Promille oder wenn du den Test verweigerst 1600 bis 5900 €.',
+        'Die Polizei kann dir gleich an Ort und Stelle ein **Organmandat** ausstellen, eine Strafe von höchstens 90 € (§ 50 Abs. 1 Verwaltungsstrafgesetz). Sonst kosten die meisten Verstösse bis 726 €, auch eine Fahrt mit 0,5 bis 0,8 Promille (§ 99 Abs. 3 lit. a StVO). Ab 0,8 Promille giltst du als beeinträchtigt (§ 5 Abs. 1 StVO), dann kostet es 800 bis 3700 €, ab 1,2 Promille 1200 bis 4400 € und ab 1,6 Promille oder wenn du den Test verweigerst 1600 bis 5900 € (§ 99 Abs. 1 bis 1b StVO).',
         'Was in anderen österreichischen Städten gilt, steht in den Ratgebern [E-Scooter in Wien](guide:vienna), [E-Scooter in Linz](guide:linz) und [E-Scooter in Innsbruck](guide:innsbruck).',
       ],
     },
@@ -153,7 +153,8 @@ const guide: Guide = {
     { title: 'RIS: Strassenverkehrsordnung 1960, § 76a (Fussgängerzone)', url: 'https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10011336&Paragraf=76a' },
     { title: 'RIS: Strassenverkehrsordnung 1960, geltende Fassung', url: 'https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10011336' },
     { title: 'RIS: Kraftfahrgesetz 1967, § 1 (Anwendungsbereich)', url: 'https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10011384&Paragraf=1' },
-    { title: 'RIS: Verwaltungsstrafgesetz 1991, geltende Fassung', url: 'https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10005770' },
+    { title: 'RIS: Strassenverkehrsordnung 1960, § 99 (Strafbestimmungen), gültig ab 30.7.2026', url: 'https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10011336&Paragraf=99' },
+    { title: 'RIS: Verwaltungsstrafgesetz 1991, § 50 (Organstrafverfügung), gültig ab 17.10.2026', url: 'https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10005770&Paragraf=50' },
   ],
 };
 

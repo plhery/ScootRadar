@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Wels: der Verhaltenskodex der Stadt, die Abstellverbote und die Regeln seit Mai 2026',
   lede: 'In Wels leihst du E-Scooter von Dott und Lime in deren App: Konto anlegen, Zahlungsmittel hinterlegen, QR-Code am Lenker scannen. Dott vermietet laut seinen Bedingungen für Österreich ab 18, den Preis zeigt die App vor dem Entsperren. Für die Verleihfirmen gibt es einen Verhaltenskodex, laut Amtsblatt vom April 2021 eine verbindliche Vereinbarung mit der Stadt. Danach dürfen Leih-Scooter etwa nicht auf Gehsteigen unter 2,5 Meter Breite, auf Radwegen oder in Haltestellen stehen, die Firmen sperren die Rückgabe in Burggarten, Pollheimerpark und mehreren Fussgängerzonen und drosseln ihre Roller in den Fussgängerzonen auf 10 km/h. Seit dem 1. Mai 2026 gelten in ganz Österreich eine Helmpflicht unter 16 und eine Grenze von 0,5 Promille.',
   published: '2026-11-03',
-  updated: '2026-11-07',
+  updated: '2026-12-06',
   city: 'at:Wels',
   sections: [
     {
@@ -104,7 +104,7 @@ const guide: Guide = {
             ],
           },
         },
-        'Für die meisten Verstösse gegen die StVO liegt die Strafe bei höchstens 726 € (§ 99 Abs. 3). Teurer wird Alkohol: Ab 0,8 Promille gilt man jedenfalls als beeinträchtigt (§ 5 Abs. 1), und § 99 sieht dann 800 bis 3700 € vor (Abs. 1b), ab 1,2 Promille 1200 bis 4400 € (Abs. 1a) und ab 1,6 Promille oder bei verweigertem Alkotest 1600 bis 5900 € (Abs. 1). Bei bestimmten Übertretungen, die sie selbst feststellen, können Polizisten und ermächtigte Aufsichtsorgane die Geldstrafe mit einer Organstrafverfügung selbst einheben (§ 50 Verwaltungsstrafgesetz).',
+        'Für die meisten Verstösse gegen die StVO, auch für eine Fahrt mit 0,5 bis 0,8 Promille, liegt die Strafe bei höchstens 726 € (§ 99 Abs. 3 lit. a). Teurer wird es ab 0,8 Promille: Dann gilt man jedenfalls als beeinträchtigt (§ 5 Abs. 1), und § 99 sieht 800 bis 3700 € vor (Abs. 1b), ab 1,2 Promille 1200 bis 4400 € (Abs. 1a) und ab 1,6 Promille oder bei verweigertem Alkotest 1600 bis 5900 € (Abs. 1). Bei bestimmten Übertretungen, die sie selbst feststellen, können Polizisten und ermächtigte Aufsichtsorgane eine Geldstrafe von höchstens 90 € mit einer Organstrafverfügung selbst einheben (§ 50 Abs. 1 Verwaltungsstrafgesetz).',
         'Wie eine Stadt die Verleihfirmen per Verordnung bindet, zeigt der Ratgeber [E-Scooter in Klagenfurt](guide:klagenfurt).',
       ],
     },
@@ -143,7 +143,8 @@ const guide: Guide = {
     { title: 'Dott: Allgemeine Geschäftsbedingungen Österreich', url: 'https://ridedott.com/de/allgemeine/oesterreich/' },
     { title: 'RIS: Strassenverkehrsordnung 1960, geltende Fassung', url: 'https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10011336' },
     { title: 'RIS: Kraftfahrgesetz 1967, § 1 (Anwendungsbereich)', url: 'https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10011384&Paragraf=1' },
-    { title: 'RIS: Verwaltungsstrafgesetz 1991, § 50 (Organstrafverfügungen)', url: 'https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10005770&Paragraf=50' },
+    { title: 'RIS: Strassenverkehrsordnung 1960, § 99 (Strafbestimmungen), gültig ab 30.7.2026', url: 'https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10011336&Paragraf=99' },
+    { title: 'RIS: Verwaltungsstrafgesetz 1991, § 50 (Organstrafverfügungen), gültig ab 17.10.2026', url: 'https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10005770&Paragraf=50' },
   ],
 };
 

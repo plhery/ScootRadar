@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Innsbruck: Bird, Dott, Lime und Voi, Preise, die Sperrzone mit 34 Abstellflächen und die Regeln seit Mai 2026',
   lede: 'Einen E-Scooter in Innsbruck leihst du im November 2026 bei Bird, Dott, Lime oder Voi: App des Anbieters laden, Zahlungsmittel hinterlegen, Scooter per QR-Code entsperren. Voi verlangt 0,25 € pro Minute und nichts fürs Entsperren, zehn Minuten kosten also 2,50 € (Stand November 2026). In der Innenstadt und in Teilen von Wilten und Pradl beendest du die Fahrt seit September 2024 nur an einer gekennzeichneten Abstellfläche; im Juli 2024 nannte die Stadt 34. Gefahren wird wie mit dem Rad, nie auf dem Gehsteig, und laut Vereinbarung mit der Stadt fahren Leih-Scooter höchstens 20 km/h, in Fussgängerzonen, die für Räder offen sind, 8 km/h. Seit dem 1. Mai 2026 gelten in ganz Österreich eine Helmpflicht unter 16 und eine Grenze von 0,5 Promille.',
   published: '2026-10-28',
-  updated: '2026-11-05',
+  updated: '2026-12-06',
   city: 'at:Innsbruck',
   sections: [
     {
@@ -93,7 +93,7 @@ const guide: Guide = {
             ],
           },
         },
-        'Die Polizei kann dir ein **Organmandat** ausstellen, eine Strafe gleich an Ort und Stelle (§ 50 Verwaltungsstrafgesetz). Den Rahmen setzt § 99 StVO: bis 726 € für die meisten Verstösse. Ab 0,8 Promille giltst du als beeinträchtigt, dann kostet es 800 bis 3700 €, ab 1,2 Promille 1200 bis 4400 € und ab 1,6 Promille oder wenn du den Test verweigerst 1600 bis 5900 €.',
+        'Die Polizei kann dir gleich an Ort und Stelle ein **Organmandat** ausstellen, eine Strafe von höchstens 90 € (§ 50 Abs. 1 Verwaltungsstrafgesetz). Sonst kosten die meisten Verstösse bis 726 €, auch eine Fahrt mit 0,5 bis 0,8 Promille (§ 99 Abs. 3 lit. a StVO). Ab 0,8 Promille giltst du als beeinträchtigt (§ 5 Abs. 1 StVO), dann kostet es 800 bis 3700 €, ab 1,2 Promille 1200 bis 4400 € und ab 1,6 Promille oder wenn du den Test verweigerst 1600 bis 5900 € (§ 99 Abs. 1 bis 1b StVO).',
         'Auch wer aus Deutschland kommt, fährt hier nach der österreichischen StVO. Wie Wien und Linz dieselben Regeln umsetzen, steht in den Ratgebern [E-Scooter in Wien](guide:vienna) und [E-Scooter in Linz](guide:linz).',
       ],
     },
@@ -150,7 +150,8 @@ const guide: Guide = {
     { title: 'Dott: Städte', url: 'https://ridedott.com/locations/' },
     { title: 'Bolt in Innsbruck', url: 'https://bolt.eu/de-at/cities/innsbruck/' },
     { title: 'RIS: Strassenverkehrsordnung 1960, geltende Fassung', url: 'https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10011336' },
-    { title: 'RIS: Verwaltungsstrafgesetz 1991, geltende Fassung', url: 'https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10005770' },
+    { title: 'RIS: Strassenverkehrsordnung 1960, § 99 (Strafbestimmungen), gültig ab 30.7.2026', url: 'https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10011336&Paragraf=99' },
+    { title: 'RIS: Verwaltungsstrafgesetz 1991, § 50 (Organstrafverfügung), gültig ab 17.10.2026', url: 'https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10005770&Paragraf=50' },
     { title: 'BMIMI: StVO-Reform im Nationalrat beschlossen (25.3.2026)', url: 'https://www.bmimi.gv.at/service/presse/hanke/2026/0325-stvo.html' },
   ],
 };
