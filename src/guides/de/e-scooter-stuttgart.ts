@@ -46,7 +46,7 @@ const guide: Guide = {
       blocks: [
         'Du fährst auf dem Radweg, dem Radfahr- oder Schutzstreifen und nur dort, wo es keinen gibt, auf der Fahrbahn. «Gehwege und Fussgängerzonen sind tabu», schreibt die Stadt.',
         '**Königstrasse:** Die grosse Einkaufsstrasse ist Fussgängerzone, ebenso Nebenstrassen wie Schulstrasse und Calwer Strasse. Keine App sperrt sie oder bremst dich dort. Absteigen und schieben musst du trotzdem, sonst kostet es 15 bis 30 €.',
-        '**Parks:** Im Schlossgarten, im Rosensteinpark und in anderen Grünanlagen darfst du keinen Scooter abstellen. Fahren darfst du dort laut Polizeiverordnung der Stadt nur auf freigegebenen und gekennzeichneten Wegen.',
+        '**Parks:** Die Grünflächensatzung der Stadt verbietet, mit einem E-Scooter durch ihre öffentlichen Grünanlagen zu fahren oder ihn dort abzustellen; auf die Wege dürfen nur Fahrräder und Pedelecs. Laut Stadt stellst du ihn auch in Gärten und Landschaftsschutzgebieten nicht ab.',
         '**Kessel:** «Den Kessel und die Halbhöhe verbinden unzählige Treppen», schreibt die Stadt, und über die Stäffele kommst du mit keinem Scooter. Nach Degerloch oder in die Halbhöhe fährst du deshalb auf Umwegen über die Strasse. Schau vorher auf den Akku, nimm dir bergauf Zeit und brems bergab früh. Dott begrenzt seine Scooter in Stuttgart auf 19 km/h.',
       ],
     },
@@ -63,7 +63,7 @@ const guide: Guide = {
               ['Hauptbahnhof, Vorplatz (Arnulf-Klett-Platz)', 'Nicht auf dem Vorplatz; markierte Flächen rund 170 bis 230 m entfernt, etwa in der Kriegsberg- und der Kronenstrasse'],
               ['Bahnhof Bad Cannstatt', 'An markierten Flächen, etwa in der Frösner- und der Seelbergstrasse'],
               ['Schlossgarten, Rosensteinpark, Wilhelma, Killesberg, König-Karls- und Rosensteinbrücke, Wasen-Festplatz', 'Gar nicht'],
-              ['Flughafen, Messe, Fernsehturm', 'Gar nicht: ausserhalb der Gebiete aller vier Anbieter'],
+              ['Flughafen, Messe, Fernsehturm', 'Gar nicht: ausserhalb der Gebiete von Voi, Bolt und Dott, bei Lime Parkverbotszone'],
             ],
           },
         },
@@ -125,8 +125,8 @@ const guide: Guide = {
             '**Leih-Scooter** lassen sich nicht klappen und dürfen laut Stadt nie mit: Fahrt vor der Haltestelle beenden, am Ziel einen neuen mieten.',
           ],
         },
-        'Die **Zacke** vom Marienplatz nach Degerloch schiebt bergauf einen Wagen für Fahrräder; «andere Fahrzeuge scheiden aus», schreibt die SSB. Ein E-Scooter kommt also nicht auf den Radwagen. Oben in Degerloch beendest du eine Fahrt bei Bolt, Lime und Voi, nicht aber bei Dott.',
-        '**Flughafen und Messe** liegen ausserhalb der Gebiete aller vier Anbieter: Dort endet keine Fahrt, und ein Voi bremst an der Gebietsgrenze ab. Nimm die S-Bahn oder die Stadtbahn.',
+        'Die **Zacke** vom Marienplatz nach Degerloch schiebt bergauf einen Wagen für Fahrräder. Auf ihr gelten laut SSB die Regeln des VVS: Zusammengeklappt fährt dein eigener E-Scooter als «Sache» mit. Oben in Degerloch beendest du eine Fahrt bei Bolt, Lime und Voi, nicht aber bei Dott.',
+        '**Flughafen und Messe** liegen ausserhalb der Gebiete von Voi, Bolt und Dott, und Lime lässt dich dort keine Fahrt beenden. Nimm die S-Bahn oder die Stadtbahn.',
         '**RegioRadStuttgart:** Das Leihradsystem von DB Connect ist am **30. November 2026** offiziell ausgelaufen. Seit dem 1. Dezember 2026 sind die Stationen deaktiviert und die App abgeschaltet. Als Nachfolger hat die Stadt Lime gewählt: Ab Januar 2027 vermietet Lime Pedelecs, 1000 davon in Stuttgart, an den bisherigen Abstellflächen von RegioRad.',
       ],
     },
@@ -145,7 +145,7 @@ const guide: Guide = {
         {
           list: [
             '**Wie viele Stäffele Stuttgart hat, weiss niemand.** Die Stadt zählt «mehr als 400 Freilufttreppen», aber: «Ganz genau weiss die Anzahl niemand.» Ihre Tourismusseite nennt rund 20 Kilometer Stufen, eine Meldung der Stadt von 2025 rund 30.',
-            '**Die Zacke ist keine Touristenbahn.** Laut Stadt ist sie die einzige Zahnradbahn in Deutschland, die nicht touristischen Zwecken dient. Ab Dezember 2026 soll sie dauerhaft bis kurz vor 23 Uhr fahren.',
+            '**Die Zacke ist keine Touristenbahn.** Laut Stadt ist sie die einzige Zahnradbahn in Deutschland, die nicht touristischen Zwecken dient. Ab Dezember 2026 fährt sie laut Stadt dauerhaft bis kurz vor 23 Uhr.',
             '**147 Unfälle, zweimal.** 2021 zählte die Polizei in Stuttgart 147 Unfälle mit E-Scootern, rund 80 Prozent davon verursacht von den Fahrenden. 2024 waren es wieder genau 147.',
           ],
         },
@@ -171,7 +171,7 @@ const guide: Guide = {
     },
     {
       question: 'Gibt es Leih-E-Scooter am Stuttgarter Flughafen?',
-      answer: 'Nein. Flughafen und Messe liegen ausserhalb der Gebiete aller vier Anbieter, dort kannst du keine Fahrt beenden. Nimm die S-Bahn in die Stadt und steig dort auf einen Scooter um.',
+      answer: 'Nein. Flughafen und Messe liegen ausserhalb der Gebiete von Voi, Bolt und Dott, und Lime lässt dich dort keine Fahrt beginnen oder beenden. Nimm die S-Bahn in die Stadt und steig dort auf einen Scooter um.',
     },
   ],
   sources: [
@@ -186,7 +186,9 @@ const guide: Guide = {
     { title: 'Fahrerlaubnis-Verordnung (FeV), Anlage 13: Punkte (gesetze-im-internet.de)', url: 'https://www.gesetze-im-internet.de/fev_2010/anlage_13.html' },
     { title: 'Bundesverkehrsministerium: FAQ zur Novelle der Elektrokleinstfahrzeuge-Verordnung', url: 'https://www.bmv.de/SharedDocs/DE/Artikel/StV/Strassenverkehr/elektrokleinstfahrzeuge-verordnung-faq-novelle.html' },
     { title: 'VVS: Fahrradmitnahme', url: 'https://www.vvs.de/fahrradmitnahme' },
-    { title: 'SSB: Regeln für die Zahnradbahn (PDF)', url: 'https://www.ssb-ag.de/fileadmin/Images/News/Presse/Regeln_Zahnradbahn.pdf' },
+    { title: 'SSB: Regeln für die Zahnradbahn (Stand Mai 2024, PDF)', url: 'https://www.ssb-ag.de/fileadmin/Images/News/Presse/Regeln_Zahnradbahn.pdf' },
+    { title: 'Stadt Stuttgart: Zahnradbahn, längere Betriebszeit soll zum Regelbetrieb werden (1. Oktober 2026)', url: 'https://www.stuttgart.de/service/aktuelle-meldungen/2026/oktober/stuttgarter-zahnradbahn-laengere-betriebszeit-soll-zum-regelbetrieb-werden' },
+    { title: 'Stadt Stuttgart: Grünflächensatzung (16. Juli 2015)', url: 'https://www.stuttgart.de/rathaus/verwaltung/stadtrecht/1/1-13-gruenflaechensatzung-der-landeshauptstadt-stuttgart' },
     { title: 'RegioRadStuttgart: Einstellung zum 30. November 2026', url: 'https://www.regioradstuttgart.de/de/ende' },
     { title: 'Stadt Stuttgart: Lime wird neuer Partner für das Fahrradverleihsystem in der Region (6. Oktober 2025)', url: 'https://www.stuttgart.de/service/aktuelle-meldungen/2025/oktober/neuer-partner-fuer-das-fahrradverleihsystem-in-der-region-stuttgart-gefunden-lime-wird-ab-2027-neuer-partner-der-kommunen' },
     { title: 'Voi: Tarif und Zonen für Stuttgart (NeTEx)', url: 'https://api.voiapp.io/gbfs/open/v1/175/netex.xml' },
