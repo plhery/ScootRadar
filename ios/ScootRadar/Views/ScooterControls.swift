@@ -2728,11 +2728,12 @@ struct ScooterFilterSheet: View {
 }
 
 /// Settings: how the app and its map look, the language and the units, the rider's passes,
-/// and About with a mail for feedback and the version, the credits, the privacy
-/// choice and the source code.
+/// and About with the App Store's page for a review, a mail for feedback and the version,
+/// the credits, the privacy choice and the source code.
 struct ScooterSettingsSheet: View {
     @Bindable var model: ScooterMapModel
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
@@ -2829,6 +2830,16 @@ struct ScooterSettingsSheet: View {
                 }
 
                 Section {
+                    // The App Store's page for a review, open at any time. Apple's prompt is asked only at a calm
+                    // moment on the map (ScooterReviewPrompt), never from a tap, as it may show nothing then.
+                    Button {
+                        ScooterAnalytics.shared.track("review_link_open")
+                        openURL(ScooterLinks.review)
+                    } label: {
+                        ExternalLinkRow(title: String(localized: "Rate ScootRadar"), systemImage: "star")
+                    }
+                    .accessibilityAddTraits(.isLink)
+
                     // A way to write rather than rate, open to every rider.
                     Link(destination: ScooterLinks.feedback) {
                         ExternalLinkRow(
@@ -3006,6 +3017,9 @@ struct ScooterLanguageSettings: View {
 enum ScooterLinks {
     static let privacyNotice = URL(string: "https://scootradar.com/privacy")!
     static let sourceCode = URL(string: "https://github.com/plhery/ScootRadar")!
+    /// The App Store's page for writing a review of ScootRadar, which Settings' "Rate ScootRadar" opens: in the App
+    /// Store app, where the stars and the review can be written at once.
+    static let review = URL(string: "https://apps.apple.com/app/id6823614854?action=write-review")!
     /// The version on sale, such as "1.0.1".
     static let appVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
     /// A mail to ScootRadar whose subject names the version: "ScootRadar 1.0.1 feedback", with an empty body.

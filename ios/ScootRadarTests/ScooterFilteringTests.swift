@@ -1210,6 +1210,8 @@ final class ScooterFilteringTests: XCTestCase {
 
         XCTAssertEqual(ScooterLinks.privacyNotice.absoluteString, "https://scootradar.com/privacy")
         XCTAssertEqual(ScooterLinks.sourceCode.absoluteString, "https://github.com/plhery/ScootRadar")
+        // Settings' "Rate ScootRadar": the App Store's page for ScootRadar (id6823614854), open to write a review.
+        XCTAssertEqual(ScooterLinks.review.absoluteString, "https://apps.apple.com/app/id6823614854?action=write-review")
     }
 
     @MainActor

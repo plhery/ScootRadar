@@ -230,9 +230,11 @@ German, Dutch, Norwegian and Italian; the map's scale, which MapKit
 draws in the iPhone's own units, shows only where both are in miles. Then the
 passes per provider (free unlock, free minutes, optional expiry date), listed
 for the providers that operate where the map is or that already have a pass;
-and About: **Send feedback**, a mail to hello@scootradar.com whose subject names
-the version, shown under it; map and data credits, Privacy with the usage switch
-and the privacy notice, and the source code on GitHub.
+and About: **Rate ScootRadar**, which opens the App Store's page for writing a
+review (`ScooterLinks.review`, event `review_link_open`); **Send feedback**, a
+mail to hello@scootradar.com whose subject names the version, shown under it;
+map and data credits, Privacy with the usage switch and the privacy notice, and
+the source code on GitHub.
 
 **Rating.** The app asks for a rating only with Apple's prompt, and only at a
 calm moment on the map: once a load shows a fresh feed, after 5 seconds with
@@ -248,7 +250,9 @@ outside Switzerland, is no delay while none of its apps is late: it counts the
 day with use and leaves it free to ask. Up to 1.4.0 it
 asked only when the rider came back from the operator's app 5 minutes to 2 hours
 after **Open in**, which riders seldom did. iOS shows the prompt at most three
-times a year, and never in TestFlight. A Debug build launched with
+times a year, and never in TestFlight. Settings' **Rate ScootRadar** is the way
+to rate at any time: it opens the App Store's page for a review, which no limit
+holds back, and asks nothing of Apple's prompt. A Debug build launched with
 `-ReviewPromptDue YES` asks at every calm moment, the first fresh feed's too, so
 a simulator shows the prompt.
 
