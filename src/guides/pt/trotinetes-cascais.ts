@@ -5,52 +5,48 @@ const guide: Guide = {
   slug: 'trotinetes-cascais',
   topic: 'cascais',
   name: 'Trotinetes em Cascais',
-  title: 'Trotinetes em Cascais 2026: Bird, preços, estações e paredão',
-  description: 'Trotinetes em Cascais: a Bird e as 157 estações, os quiosques a 6 € por 30 minutos (novembro de 2026), o paredão, o centro histórico e a ciclovia do Guincho.',
-  headline: 'Trotinetes em Cascais: a Bird, as estações, o paredão e a ciclovia do Guincho',
-  lede: 'Em Cascais, as trotinetes partilhadas são da Bird, a única operadora no concelho em novembro de 2026: apanham-se e deixam-se numa das 157 estações de mobilidade partilhada, e a Bird pede 18 anos. A app mostra o preço antes de desbloquear; ao balcão dos quiosques MobiCascais, uma trotinete custa 6 € por 30 minutos ou 10 € por hora (novembro de 2026). O paredão, entre a Conceição e a Azarujinha, é para peões, e a app não deixa circular em cinco zonas do centro histórico, junto à baía. Para o Guincho, há ciclovia ao longo da costa.',
+  title: 'Trotinetes em Cascais 2026: Bird suspensa, quiosques, regras',
+  description: 'Trotinetes em Cascais: a Bird está suspensa desde 1 de dezembro de 2026. Os quiosques MobiCascais alugam-nas a 6 € por 30 minutos; a Lime e a Bolt, em Oeiras.',
+  headline: 'Trotinetes em Cascais: a Bird está suspensa desde 1 de dezembro de 2026. O que ainda pode alugar e onde andar',
+  lede: 'Desde 1 de dezembro de 2026, as trotinetes partilhadas da Bird estão suspensas em Cascais: segundo a MobiCascais, o serviço de micromobilidade partilhada com veículos da Bird «encontra-se suspenso», «por questões contratuais». O aviso não indica data de regresso. Ainda pode alugar uma trotinete elétrica ao balcão dos quatro quiosques MobiCascais, por 6 € por 30 minutos ou 10 € por hora (dezembro de 2026). As trotinetes partilhadas mais próximas, da Lime e da Bolt, estão no concelho vizinho de Oeiras. Em Cascais, o paredão é para peões, e para o Guincho há ciclovia.',
   published: '2026-10-16',
-  updated: '2026-10-26',
+  updated: '2026-12-06',
   city: 'pt:Cascais',
   sections: [
     {
-      heading: 'Que trotinetes partilhadas há em Cascais?',
+      heading: 'Há trotinetes partilhadas em Cascais?',
       blocks: [
-        'Segundo a MobiCascais, o serviço de mobilidade da Câmara, as 157 estações de mobilidade partilhada do concelho servem veículos «propriedade de uma empresa externa». É a **Bird**, cujos dados abertos para Cascais listam também 157 estações, com trotinetes e bicicletas elétricas. Em 2018, a Câmara fez acordos com as empresas «mediante regras e condições muito claras».',
+        'Não, desde 1 de dezembro de 2026. Num aviso de 30 de novembro, a MobiCascais, o serviço de mobilidade da Câmara, escreve: «Por questões contratuais, o serviço de transporte em Micromobilidade partilhada com veículos da BIRD encontra-se suspenso a partir do dia 1 de dezembro de 2026.» E acrescenta: «Continuaremos a trabalhar para garantir um sistema de micromobilidade de qualidade em Cascais.» O aviso não indica data de regresso nem outra operadora.',
+        'A suspensão abrange os veículos da Bird, também as bicicletas elétricas em que, desde julho de 2026, o Cartão Viver Cascais dava viagens grátis.',
         {
           table: {
-            caption: 'Trotinetes em Cascais: quem as aluga e a que preço (novembro de 2026)',
-            head: ['Quem', 'Em Cascais', 'Preço'],
+            caption: 'Onde alugar uma trotinete em Cascais e perto (dezembro de 2026)',
+            head: ['Quem', 'Onde', 'Preço'],
             rows: [
-              ['Bird', 'Trotinetes e bicicletas elétricas, nas 157 estações', 'Na app'],
-              ['Quiosques MobiCascais', 'Trotinetes ao balcão, em 4 quiosques', '6 € por 30 minutos, 10 € por hora'],
+              ['Quiosques MobiCascais', 'Trotinetes elétricas ao balcão, em 4 quiosques do concelho', '6 € por 30 minutos, 10 € por hora, 15 € por 4 horas'],
+              ['Lime e Bolt', 'Trotinetes partilhadas em Oeiras, o concelho vizinho, a leste da Nova SBE', 'Na app'],
+              ['Bird', 'Suspensa em Cascais desde 1 de dezembro de 2026', '–'],
             ],
           },
         },
-        'Na manhã de 24 de outubro de 2026, o [mapa de Cascais](map:pt:Cascais) mostrava cerca de 640 trotinetes da Bird. Ao lado, o [mapa de Oeiras](map:pt:Oeiras) mostra as trotinetes da Bird, da Lime e da Bolt. Nunca alugou uma? Veja [como alugar uma trotinete elétrica](guide:how-to-rent).',
-      ],
-    },
-    {
-      heading: 'Quanto custa: a Bird e as viagens grátis do Cartão Viver Cascais',
-      blocks: [
-        'O contrato de aluguer da Bird para Portugal (de 8 de dezembro de 2021, o ainda publicado) exige 18 anos, prevê uma cativação de 5 € no cartão antes de cada viagem e fixa o preço máximo em 100 € por dia.',
-        '**Trotinetes grátis?** Não. Desde 17 de julho de 2026, quem tem o Cartão Viver Cascais (residentes, estudantes e trabalhadores no concelho) anda de graça nas **bicicletas elétricas** da Bird, até 60 minutos por viagem, sem limite diário, dentro do concelho. O benefício «aplica-se exclusivamente às bicicletas elétricas Bird»: nas trotinetes, paga o preço normal. O desbloqueio não está incluído. Para ativar:',
-        {
-          steps: [
-            'Registe-se na app da Bird com o mesmo email da conta MyCascais do Cartão Viver Cascais.',
-            'Toque no banner «Viver Cascais» da app.',
-            'Entre com as credenciais MyCascais. Para menores, o encarregado de educação tem de ir a um balcão de atendimento.',
-          ],
-        },
+        'Para as trotinetes de Oeiras, veja o [mapa de Oeiras](map:pt:Oeiras) e as regras do concelho no guia das [trotinetes em Oeiras](guide:oeiras). Nunca alugou uma? Veja [como alugar uma trotinete elétrica](guide:how-to-rent).',
       ],
     },
     {
       heading: 'Alugar uma trotinete sem app: os quiosques MobiCascais',
       blocks: [
-        'Para pagar ao balcão, há quatro quiosques da MobiCascais: no Largo da Estação, em Cascais, na Guia, em Carcavelos e no Estoril. Alugam trotinetes elétricas e biCas, as bicicletas da Câmara.',
+        'Para pagar ao balcão, há quatro quiosques da MobiCascais. Alugam trotinetes elétricas, de 30 minutos a 4 horas, e biCas, as bicicletas da Câmara, até um dia.',
+        {
+          list: [
+            '**Largo da Estação**, em Cascais: Rua Dra. Iracy Doyle, 75.',
+            '**Guia**: Avenida da República, na rotunda Dr. Pedro Monjardino.',
+            '**Carcavelos**: Avenida Tenente-Coronel Melo Antunes.',
+            '**Estoril**: Avenida Clotilde, 8.',
+          ],
+        },
         {
           table: {
-            caption: 'Preços dos quiosques MobiCascais, em novembro de 2026',
+            caption: 'Preços dos quiosques MobiCascais, em dezembro de 2026',
             head: ['Tempo', 'Trotinete elétrica', 'biCa elétrica', 'biCa tradicional'],
             rows: [
               ['30 minutos', '6 €', '–', '–'],
@@ -64,63 +60,44 @@ const guide: Guide = {
       ],
     },
     {
-      heading: 'Onde apanhar e estacionar a trotinete: as estações de mobilidade partilhada',
+      heading: 'Paredão e ciclovia do Guincho: onde andar de trotinete',
       blocks: [
-        'Em Cascais, a viagem só termina numa estação: a Câmara impôs o geofencing, que «não permite o utilizador terminar a viagem se estacionar o veículo fora de locais autorizados». É também aí que encontra as trotinetes: nos dados abertos da Bird de 17 de outubro de 2026, 607 das 643 estavam a menos de 25 m de uma. Desde 2024, as estações passam a lugares marcados, com suportes, «fora dos passeios e zonas pedonais».',
-        'Há estações junto às estações de comboio de Cascais, do Estoril e de São João do Estoril, perto da Boca do Inferno, na Casa da Guia, no Guincho e na Avenida Marginal, em Carcavelos.',
-        { note: 'A app não deixa terminar a viagem? Siga até à estação mais próxima: o tempo continua a contar. Pelo contrato da Bird, se não conseguir deixar a trotinete num local válido e pedir à Bird que a vá buscar, a taxa de recolha pode chegar a 120 €, e as coimas e a remoção ficam por sua conta.' },
-      ],
-    },
-    {
-      heading: 'Paredão, centro histórico e Marina: onde não pode andar de trotinete',
-      blocks: [
-        '**Paredão.** O regulamento municipal das praias, na versão publicada em outubro de 2025, reserva os passeios marítimos de Cascais e de Carcavelos à «circulação pedonal». O mesmo artigo só deixa circular bicicletas e trotinetes, elétricas incluídas, «nos locais destinados para o efeito e devidamente assinalados». Fora desses locais, leve-a à mão no paredão, entre a Praia da Conceição e a Azarujinha (2,75 km), e em Carcavelos. A infração é uma contraordenação ambiental leve, e a lei para que o regulamento remete fixa a coima em 200 a 2000 €, ou 400 a 4000 € se for intencional. A app da Bird pode não a travar aqui: a regra vale na mesma.',
-        '**Centro histórico.** Os dados públicos da Bird marcam cinco zonas no centro onde a trotinete não pode circular, nem de passagem. Cobrem a Praia da Ribeira, o Largo Luís de Camões e boa parte da Rua Frederico Arouca, o Largo da Praia da Rainha, a Praça 5 de Outubro, junto à Câmara, e o Largo da Assunção, junto à Igreja Matriz. Aí, leve-a à mão; a app mostra os limites.',
-        '**Marina, Cidadela e Boca do Inferno.** Valem as regras gerais: nunca no passeio e, na estrada, sempre junto à direita.',
-      ],
-    },
-    {
-      heading: 'A ciclovia do Guincho, o vento e Sintra',
-      blocks: [
-        'A ciclovia sai do Farol de Santa Marta e segue 9 km pela costa até ao Guincho, com mais 1 km até à Areia, segundo a Câmara. A trotinete elétrica, equiparada a bicicleta, deve usar a ciclovia sempre que exista; a pedovia de 7 km, da Casa da Guia ao Guincho, é para quem anda a pé. O Guincho fica dentro da zona da Bird, com estações perto da praia e do parque de campismo.',
-        'Conte com vento: a 9 de junho de 2026, por exemplo, o IPMA previa rajadas até 80 km/h «em especial junto ao Cabo Raso e durante a tarde». A Bird dá às trotinetes de Cascais 24 km de autonomia máxima, e até ao Guincho são 9 km: escolha uma com a bateria cheia.',
-        '**Sintra e Cabo da Roca** ficam fora da zona da Bird, que chega à Malveira da Serra. Termine a viagem em Cascais e apanhe um autocarro da Carris Metropolitana no terminal: a 1624 sobe pela Malveira da Serra e pela Azóia até Almoçageme e à Portela de Sintra, e alguns autocarros param no Cabo da Roca; a 1621 é a expressa para a Portela de Sintra.',
+        '**Paredão.** O regulamento municipal das praias, na versão publicada em outubro de 2025, reserva os passeios marítimos de Cascais e de Carcavelos à «circulação pedonal», e o Código da Estrada proíbe as trotinetes nos passeios. Leve-a à mão no paredão, entre a Praia da Conceição e a Azarujinha (2,75 km), e em Carcavelos.',
+        '**Acessos às praias.** O mesmo artigo só deixa circular trotinetes, elétricas incluídas, «nos locais destinados para o efeito e devidamente assinalados». Fora deles, é uma contraordenação ambiental leve, com coima de 200 a 2000 €, ou de 400 a 4000 € se for intencional.',
+        '**Ciclovia do Guincho.** Sai do Farol de Santa Marta e segue 9 km pela costa até ao Guincho, com mais 1 km até à Areia, segundo a Câmara. A trotinete elétrica, equiparada a bicicleta, deve usar a ciclovia sempre que exista; a pedovia de 7 km, da Casa da Guia ao Guincho, é para quem anda a pé.',
+        '**Centro, Marina e Boca do Inferno.** Valem as regras gerais: nunca no passeio e, na estrada, sempre junto à direita.',
       ],
     },
     {
       heading: 'Regras do Código da Estrada para trotinetes em Cascais',
       blocks: [
-        'Uma trotinete elétrica até 0,25 kW e 25 km/h é equiparada a velocípede: não precisa de carta, de seguro nem, por agora, de capacete. As regras nacionais que mais pesam, em outubro de 2026:',
+        'Uma trotinete elétrica até 0,25 kW e 25 km/h é equiparada a velocípede: não precisa de carta, de seguro nem, por agora, de capacete. As regras nacionais que mais pesam:',
         {
           table: {
-            caption: 'Regras e coimas para trotinetes elétricas (Código da Estrada, outubro de 2026)',
+            caption: 'Regras e coimas para trotinetes elétricas (Código da Estrada, dezembro de 2026)',
             head: ['Regra', 'O que fazer', 'Coima'],
             rows: [
-              ['Passeio', 'Andar na estrada ou na ciclovia, nunca no passeio', '30 a 150 €'],
+              ['Passeio', 'Andar na ciclovia ou na estrada; no passeio, só crianças até aos 10 anos', '30 a 150 €'],
               ['Sentido', 'Pela direita, no sentido do trânsito', '125 a 625 € em sentido contrário'],
               ['Telemóvel e auriculares', 'Telemóvel guardado; no máximo um auricular', '125 a 625 €'],
               ['Passageiro', 'Só uma pessoa por trotinete', '60 a 300 €'],
-              ['Álcool', 'Menos de 0,5 g/l', '125 a 1250 €; crime a partir de 1,2 g/l'],
-              ['Luzes', 'Acesas do anoitecer ao amanhecer', '30 a 150 €'],
+              ['Álcool', 'Limite de 0,5 g/l; a partir de 1,2 g/l é crime', '125 a 625 € (0,5 a 0,8 g/l); 250 a 1250 € (0,8 a 1,2 g/l)'],
+              ['Luzes', 'Acesas do anoitecer ao amanhecer e com pouca visibilidade', '30 a 150 €'],
               ['Capacete', 'Não é obrigatório, mas use-o', 'Nenhuma, por agora'],
-              ['Idade', 'A lei não fixa mínimo; a Bird pede 18 anos', '–'],
             ],
           },
         },
-        'O capacete pode voltar a ser obrigatório: a 30 de setembro de 2026, a Assembleia da República aprovou na generalidade dois projetos de lei nesse sentido; o do PSD prevê uma coima de 60 a 300 € para quem conduza uma trotinete sem capacete. Ainda não são lei: em outubro de 2026, estavam em discussão na especialidade. Mais pormenores nas [regras da trotinete elétrica em Portugal](guide:portuguese-rules).',
+        'O capacete pode voltar a ser obrigatório: a 30 de setembro de 2026, a Assembleia da República aprovou na generalidade dois projetos de lei nesse sentido, do PSD e do PS; o do PSD prevê uma coima de 60 a 300 € para quem conduza uma trotinete sem capacete. Ainda não são lei (dezembro de 2026). Mais pormenores nas [regras da trotinete elétrica em Portugal](guide:portuguese-rules).',
       ],
     },
     {
-      heading: 'Comboio do Cais do Sodré, aeroporto e Lisboa: dicas para Cascais',
+      heading: 'Comboio do Cais do Sodré e Lisboa: dicas para Cascais',
       blocks: [
         {
           list: [
-            '**Comboio da Linha de Cascais.** Uma trotinete própria viaja de graça a qualquer hora, uma por passageiro, sem andar nela no comboio nem na estação. Uma partilhada não entra: termine a viagem antes, numa das estações da Bird junto à estação de Cascais.',
-            '**Obras na linha.** Desde 6 de abril de 2026, com obras entre Caxias e Cascais, o comboio é substituído por autocarros nos dias úteis a partir das 21h50, ao sábado a partir das 20h50 e ao domingo entre as 5h30 e as 8h50 e a partir das 19h50. A CP só leva trotinetes com o comboio a circular normalmente, não nos autocarros de substituição. Confirme no site da CP.',
-            '**Autocarros MobiCascais.** Uma trotinete dobrável pode ir lá dentro, se não tapar lugares nem portas.',
-            '**Aeroporto.** No aeroporto, apanhe o metro, linha vermelha até à Alameda e linha verde até ao Cais do Sodré, e aí o comboio para Cascais.',
-            '**Lisboa.** A zona de circulação da Bird de Cascais estende-se a Oeiras e a Lisboa, mas as estações desta frota ficam todas no concelho: veja na app onde pode terminar. Lisboa tem regras próprias: veja [trotinetes em Lisboa](guide:lisbon).',
-            '**Inverno.** A Bird diz desenvolver «todos os esforços» para funcionar 365 dias por ano, sem o garantir.',
+            '**Comboio da Linha de Cascais.** Uma trotinete própria viaja de graça a qualquer hora, uma por passageiro, sem andar nela no comboio nem na estação.',
+            '**Obras na linha.** Com obras entre Caxias e Cascais, o comboio é substituído por autocarros nos dias úteis a partir das 21h50, ao sábado a partir das 20h50 e ao domingo entre as 5h30 e as 8h50 e a partir das 19h50. Os autocarros de substituição não levam trotinetes. Confirme no site da CP.',
+            '**Lisboa.** A Câmara de Lisboa aprovou a 21 de outubro de 2026 acabar com as trotinetes partilhadas no concelho e conta que já não as haja no fim de janeiro de 2027. Veja [trotinetes em Lisboa](guide:lisbon).',
           ],
         },
       ],
@@ -130,9 +107,8 @@ const guide: Guide = {
       blocks: [
         {
           list: [
-            '**As biCas têm 25 anos.** As bicicletas de Cascais nasceram em 2001, em três quiosques, para passear. Em 2016, com a MobiCascais, passaram a transporte diário, com 12 estações; ano e meio depois, eram 87.',
-            '**Em 2021, havia escolha.** A LINK chegou a Cascais em agosto de 2021 com 200 trotinetes, e a Bolt em novembro. Hoje, a Câmara fala de uma só empresa.',
-            '**Cada vez mais viagens.** Segundo a MobiCascais, o serviço tem vindo a crescer cerca de 20 mil viagens por ano.',
+            '**Em 2021, havia escolha.** A LINK chegou a Cascais em agosto de 2021 com 200 trotinetes, e a Bolt em novembro.',
+            '**Os quiosques podem mudar de mãos.** No plano para 2026–2028, a Cascais Próxima, a empresa municipal que gere a MobiCascais, prevê «concessionar a privados os quatro quiosques para prestação de serviços de micromobilidade e outros».',
           ],
         },
       ],
@@ -140,41 +116,46 @@ const guide: Guide = {
   ],
   faq: [
     {
-      question: 'Quanto custa uma trotinete em Cascais?',
-      answer: 'Nos quiosques MobiCascais, 6 € por 30 minutos, 10 € por hora ou 15 € por 4 horas (novembro de 2026), e o capacete custa mais 1 € por dia. Na Bird, o contrato para Portugal fixa o preço máximo em 100 € por dia.',
+      question: 'Ainda há trotinetes partilhadas em Cascais?',
+      answer: 'Não. Segundo a MobiCascais, o serviço de micromobilidade partilhada com veículos da Bird está suspenso desde 1 de dezembro de 2026, «por questões contratuais», e o aviso não indica data de regresso. As trotinetes partilhadas mais próximas são as da Lime e da Bolt, em Oeiras.',
     },
     {
-      question: 'Há trotinetes grátis em Cascais?',
-      answer: 'Não. O benefício do Cartão Viver Cascais, em vigor desde 17 de julho de 2026, dá viagens grátis até 60 minutos só nas bicicletas elétricas da Bird. Nas trotinetes, paga o preço da app.',
+      question: 'Quanto custa alugar uma trotinete em Cascais?',
+      answer: 'Nos quiosques MobiCascais, 6 € por 30 minutos, 10 € por hora ou 15 € por 4 horas (dezembro de 2026), e o capacete custa mais 1 € por dia.',
+    },
+    {
+      question: 'Há trotinetes ou bicicletas grátis em Cascais?',
+      answer: 'Não. As viagens grátis do Cartão Viver Cascais eram nas bicicletas elétricas da Bird, que a suspensão de 1 de dezembro de 2026 também abrange.',
     },
     {
       question: 'Posso andar de trotinete no paredão de Cascais?',
-      answer: 'Só onde um sinal o permita. O regulamento municipal das praias reserva o paredão a quem anda a pé, e a infração dá coima de 200 a 2000 €, ou de 400 a 4000 € se for intencional. Leve a trotinete à mão.',
+      answer: 'Não: o regulamento municipal das praias reserva o paredão a quem anda a pé, e o Código da Estrada proíbe as trotinetes nos passeios. Leve-a à mão. Nos acessos às praias, só pode circular onde um sinal o permita.',
     },
     {
       question: 'Posso levar a trotinete no comboio de Lisboa para Cascais?',
-      answer: 'Uma trotinete própria, sim: é grátis na Linha de Cascais, a qualquer hora, uma por passageiro. Com as obras de 2026, à noite e ao domingo de manhã cedo o comboio é substituído por autocarros, que não levam trotinetes. Uma trotinete partilhada não entra no comboio.',
+      answer: 'Uma trotinete própria, sim: é grátis na Linha de Cascais, a qualquer hora, uma por passageiro. Com as obras, à noite e ao domingo de manhã cedo o comboio é substituído por autocarros, que não levam trotinetes.',
     },
     {
       question: 'Há trotinetes Lime ou Bolt em Cascais?',
-      answer: 'Em novembro de 2026, as trotinetes partilhadas em Cascais são da Bird. A Lime opera em Lisboa, em Almada e em Oeiras, onde chegou em 2024; a Bolt, em Lisboa e em Oeiras.',
+      answer: 'Não em Cascais. A Bolt e a Lime, que chegou em 2024, operam no concelho vizinho de Oeiras.',
     },
   ],
   sources: [
-    { title: 'MobiCascais: micromobilidade (21 de maio de 2025)', url: 'https://mobi.cascais.pt/geral/micromobilidade' },
-    { title: 'MobiCascais: bicicletas elétricas gratuitas com o Cartão Viver Cascais (17 de julho de 2026)', url: 'https://mobi.cascais.pt/noticia/bicicletas-eletricas-gratuitas-24-horas-por-dia' },
+    { title: 'MobiCascais: suspensão do serviço de micromobilidade partilhada (30 de novembro de 2026)', url: 'https://mobi.cascais.pt/aviso/suspensao-do-servico-de-micromobilidade-partilhada' },
     { title: 'MobiCascais: quiosques, preços e horários', url: 'https://mobi.cascais.pt/geral/quiosques-mobicascais' },
-    { title: 'Bird: dados abertos (GBFS) de Cascais', url: 'https://mds.bird.co/gbfs/v2/public/cascais/gbfs.json' },
-    { title: 'Bird: contrato de aluguer em Portugal (8 de dezembro de 2021)', url: 'https://bird.co/rental-agreements/portugal-pt/' },
-    { title: 'Câmara de Cascais: regulamento das praias balneares (Aviso n.º 25462/2025/2)', url: 'https://www.cascais.pt/sites/default/files/anexos/gerais/new/aviso_n.o_25462_2025_2_dr.pdf' },
+    { title: 'MobiCascais: bicicletas elétricas gratuitas com o Cartão Viver Cascais (17 de julho de 2026)', url: 'https://mobi.cascais.pt/noticia/bicicletas-eletricas-gratuitas-24-horas-por-dia' },
+    { title: 'Câmara de Cascais: regulamento das praias balneares (Aviso n.º 25462/2025/2, 13 de outubro de 2025)', url: 'https://www.cascais.pt/sites/default/files/anexos/gerais/new/aviso_n.o_25462_2025_2_dr.pdf' },
     { title: 'Diário da República: Lei-Quadro das Contraordenações Ambientais (Lei n.º 50/2006)', url: 'https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2006-70149602' },
     { title: 'Câmara de Cascais: ciclovias, pedovias e passeios marítimos', url: 'https://www.cascais.pt/sites/default/files/anexos/gerais/05_parques_urbanos_e_infantis.pdf' },
     { title: 'Código da Estrada, versão consolidada (PGDL)', url: 'https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=349&tabela=leis' },
     { title: 'CP: transporte de bicicletas e trotinetas', url: 'https://www.cp.pt/info/w/transporte-bicicletas' },
-    { title: 'CP: Linha de Cascais, alterações de serviço (21 de setembro de 2026)', url: 'https://www.cp.pt/info/pt/w/linha-de-cascais-servico-rodoviario' },
+    { title: 'CP: Linha de Cascais, alterações de serviço (30 de novembro de 2026)', url: 'https://www.cp.pt/info/pt/w/linha-de-cascais-servico-rodoviario' },
+    { title: 'Observador: Câmara de Lisboa aprova suspensão das trotinetes partilhadas, 21 de outubro de 2026', url: 'https://observador.pt/2026/10/21/camara-de-lisboa-aprova-suspensao-das-trotinetes-partilhadas-livre-e-il-votaram-contra/' },
+    { title: 'RTP: «Não prevemos regresso». Câmara espera já não ter trotinetas em Lisboa em janeiro de 2027', url: 'https://www.rtp.pt/noticias/pais/nao-prevemos-regresso-camara-espera-ja-nao-ter-trotinetas-em-lisboa-em-janeiro-de-2027_n1772050' },
     { title: 'Echo Boomer: a LINK chegou a Cascais (26 de agosto de 2021)', url: 'https://echoboomer.pt/trotinetes-link-chegaram-a-cascais/' },
     { title: 'Echo Boomer: a Bolt chegou a Cascais (16 de novembro de 2021)', url: 'https://echoboomer.pt/trotinetes-eletricas-da-bolt-em-cascais/' },
-    { title: '24 Notícias: previsão do IPMA para 9 de junho de 2026', url: 'https://24noticias.sapo.pt/atualidade/artigos/ceu-limpo-mas-vento-forte-marcam-o-tempo-esta-terca-feira' },
+    { title: 'Echo Boomer: a Lime chega a Oeiras (6 de junho de 2024)', url: 'https://echoboomer.pt/trotinetes-lime-em-oeiras/' },
+    { title: 'Cascais Próxima: plano de atividades plurinual 2026–2028 (PDF)', url: 'https://www.cascais.pt/sites/default/files/anexos/gerais/new/paigp_2026-2028_v._final.pdf' },
     { title: 'Diário de Aveiro/Lusa: uso de capacete para quem utiliza trotinete e bicicleta elétrica aprovado na generalidade, 2 de outubro de 2026', url: 'https://www.diarioaveiro.pt/2026/10/02/uso-de-capacete-para-quem-utiliza-trotinete-e-bicicleta-eletrica-aprovado-na-generalidade/' },
   ],
 };
