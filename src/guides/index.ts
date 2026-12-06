@@ -79,6 +79,7 @@ import dusseldorfDe from './de/e-scooter-duesseldorf';
 import dusseldorfEn from './en/e-scooters-dusseldorf';
 import hanoverDe from './de/e-scooter-hannover';
 import stavangerNb from './nb/elsparkesykkel-stavanger';
+import stavangerEn from './en/e-scooters-stavanger';
 import palermoIt from './it/monopattini-sharing-palermo';
 import stGallenDe from './de/e-trottinett-st-gallen';
 import grenobleFr from './fr/trottinette-electrique-grenoble';
@@ -537,6 +538,7 @@ export const GUIDES: readonly Guide[] = [
   osloNb,
   trondheimNb,
   stavangerNb,
+  stavangerEn,
   tromsoNb,
   kristiansandNb,
   fredrikstadNb,
