@@ -98,6 +98,7 @@ import kosEn from './en/e-scooters-kos';
 import rigaEn from './en/e-scooters-riga';
 import fuerteventuraEn from './en/e-scooters-fuerteventura';
 import dubaiEn from './en/e-scooters-dubai';
+import abuDhabiEn from './en/e-scooters-abu-dhabi';
 import telAvivEn from './en/e-scooters-tel-aviv';
 import washingtonEn from './en/e-scooters-washington-dc';
 import chicagoEn from './en/e-scooters-chicago';
@@ -461,6 +462,7 @@ export const GUIDES: readonly Guide[] = [
   kosEn,
   rigaEn,
   dubaiEn,
+  abuDhabiEn,
   telAvivEn,
   washingtonEn,
   chicagoEn,
