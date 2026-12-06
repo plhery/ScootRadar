@@ -87,6 +87,7 @@ import karlsruheDe from './de/e-scooter-karlsruhe';
 import freiburgDe from './de/e-scooter-freiburg';
 import wuppertalDe from './de/e-scooter-wuppertal';
 import leipzigDe from './de/e-scooter-leipzig';
+import leipzigEn from './en/e-scooters-leipzig';
 import mannheimDe from './de/e-scooter-mannheim';
 import tromsoNb from './nb/elsparkesykkel-tromso';
 import tromsoEn from './en/e-scooters-tromso';
@@ -505,6 +506,7 @@ export const GUIDES: readonly Guide[] = [
   freiburgDe,
   wuppertalDe,
   leipzigDe,
+  leipzigEn,
   mannheimDe,
   swissRulesFr,
   howToRentFr,
