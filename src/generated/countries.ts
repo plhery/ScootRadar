@@ -634,7 +634,7 @@ export const COUNTRY_ATTRIBUTIONS: Record<CountryCode, string> = {
   XK: "Kosovo: BinBin anonymous app map; city centres from GeoNames",
   BH: "Bahrain: Hopp GBFS",
   DO: "Dominican Republic: Hopp GBFS",
-  NL: "Netherlands: NS OV-fiets GBFS (openOV), CC BY-SA 3.0 NL",
+  NL: "Netherlands: NS OV-fiets GBFS (openOV), CC BY-SA 3.0 NL; Donkey Republic GBFS",
 };
 
 /** The countries' own credits, after Switzerland's and France's: their GBFS feeds, then their licences. */

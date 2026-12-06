@@ -1,5 +1,5 @@
 {
-  "verifiedOn": "2026-12-03",
+  "verifiedOn": "2026-12-06",
   "catalogSource": "https://github.com/MobilityData/gbfs/blob/master/systems.csv",
   "systems": [
     {
@@ -1011,6 +1011,354 @@
       ],
       "bikesOnly": true,
       "dockedBikes": true
+    },
+    {
+      "id": "donkey_nl_den_haag",
+      "country": "NL",
+      "provider": "donkey",
+      "city": "Den Haag",
+      "timeZone": "Europe/Amsterdam",
+      "center": [
+        52.0736,
+        4.2944
+      ],
+      "bounds": {
+        "south": 51.9765,
+        "north": 52.1255,
+        "west": 4.2072,
+        "east": 4.5364
+      },
+      "discoveryUrl": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_den_haag/gbfs.json",
+      "areas": [
+        {
+          "city": "Den Haag",
+          "center": [
+            52.0736,
+            4.2944
+          ],
+          "bounds": {
+            "south": 52.0153,
+            "north": 52.1255,
+            "west": 4.2072,
+            "east": 4.4092
+          }
+        },
+        {
+          "city": "Delft",
+          "center": [
+            52.0054,
+            4.3593
+          ],
+          "bounds": {
+            "south": 51.9765,
+            "north": 52.0314,
+            "west": 4.327,
+            "east": 4.3949
+          }
+        },
+        {
+          "city": "Rijswijk",
+          "center": [
+            52.042,
+            4.3303
+          ],
+          "bounds": {
+            "south": 52.0199,
+            "north": 52.0646,
+            "west": 4.2915,
+            "east": 4.3569
+          }
+        },
+        {
+          "city": "Voorburg",
+          "center": [
+            52.0757,
+            4.3585
+          ],
+          "bounds": {
+            "south": 52.057,
+            "north": 52.0947,
+            "west": 4.3424,
+            "east": 4.3938
+          }
+        },
+        {
+          "city": "Leidschendam",
+          "center": [
+            52.0877,
+            4.3947
+          ],
+          "bounds": {
+            "south": 52.0732,
+            "north": 52.1016,
+            "west": 4.3756,
+            "east": 4.4104
+          }
+        },
+        {
+          "city": "Zoetermeer",
+          "center": [
+            52.0467,
+            4.4998
+          ],
+          "bounds": {
+            "south": 52.036,
+            "north": 52.0658,
+            "west": 4.4696,
+            "east": 4.5364
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "donkey_nl_dordrecht",
+      "country": "NL",
+      "provider": "donkey",
+      "city": "Dordrecht",
+      "timeZone": "Europe/Amsterdam",
+      "center": [
+        51.807,
+        4.6724
+      ],
+      "bounds": {
+        "south": 51.7516,
+        "north": 51.8597,
+        "west": 4.5911,
+        "east": 5.0223
+      },
+      "discoveryUrl": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_gorinchem/gbfs.json",
+      "areas": [
+        {
+          "city": "Dordrecht",
+          "center": [
+            51.807,
+            4.6724
+          ],
+          "bounds": {
+            "south": 51.7516,
+            "north": 51.8259,
+            "west": 4.6184,
+            "east": 4.7814
+          }
+        },
+        {
+          "city": "Gorinchem",
+          "center": [
+            51.836,
+            4.9703
+          ],
+          "bounds": {
+            "south": 51.8215,
+            "north": 51.853,
+            "west": 4.9175,
+            "east": 5.0223
+          }
+        },
+        {
+          "city": "Sliedrecht",
+          "center": [
+            51.8247,
+            4.7694
+          ],
+          "bounds": {
+            "south": 51.8131,
+            "north": 51.8364,
+            "west": 4.7254,
+            "east": 4.8104
+          }
+        },
+        {
+          "city": "Zwijndrecht",
+          "center": [
+            51.8175,
+            4.6304
+          ],
+          "bounds": {
+            "south": 51.804,
+            "north": 51.8334,
+            "west": 4.5911,
+            "east": 4.6654
+          }
+        },
+        {
+          "city": "Hardinxveld-Giessendam",
+          "center": [
+            51.8243,
+            4.8338
+          ],
+          "bounds": {
+            "south": 51.8157,
+            "north": 51.8365,
+            "west": 4.8014,
+            "east": 4.8864
+          }
+        },
+        {
+          "city": "Papendrecht",
+          "center": [
+            51.8313,
+            4.7002
+          ],
+          "bounds": {
+            "south": 51.8179,
+            "north": 51.8458,
+            "west": 4.6652,
+            "east": 4.7401
+          }
+        },
+        {
+          "city": "Hendrik-Ido-Ambacht",
+          "center": [
+            51.8392,
+            4.6434
+          ],
+          "bounds": {
+            "south": 51.8273,
+            "north": 51.8597,
+            "west": 4.6103,
+            "east": 4.6667
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "donkey_nl_leiden",
+      "country": "NL",
+      "provider": "donkey",
+      "city": "Leiden",
+      "timeZone": "Europe/Amsterdam",
+      "center": [
+        52.1668,
+        4.4723
+      ],
+      "bounds": {
+        "south": 51.9963,
+        "north": 52.2183,
+        "west": 4.3784,
+        "east": 4.7526
+      },
+      "discoveryUrl": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_katwijk/gbfs.json",
+      "areas": [
+        {
+          "city": "Leiden",
+          "center": [
+            52.1668,
+            4.4723
+          ],
+          "bounds": {
+            "south": 52.1366,
+            "north": 52.1837,
+            "west": 4.4426,
+            "east": 4.517
+          }
+        },
+        {
+          "city": "Gouda",
+          "center": [
+            52.0146,
+            4.7079
+          ],
+          "bounds": {
+            "south": 51.9963,
+            "north": 52.0399,
+            "west": 4.6679,
+            "east": 4.7526
+          }
+        },
+        {
+          "city": "Katwijk",
+          "center": [
+            52.1999,
+            4.4178
+          ],
+          "bounds": {
+            "south": 52.1534,
+            "north": 52.2183,
+            "west": 4.3784,
+            "east": 4.4669
+          }
+        },
+        {
+          "city": "Oegstgeest",
+          "center": [
+            52.1835,
+            4.471
+          ],
+          "bounds": {
+            "south": 52.1624,
+            "north": 52.2052,
+            "west": 4.4401,
+            "east": 4.4939
+          }
+        },
+        {
+          "city": "Waddinxveen",
+          "center": [
+            52.0419,
+            4.6509
+          ],
+          "bounds": {
+            "south": 52.0161,
+            "north": 52.0618,
+            "west": 4.6111,
+            "east": 4.6691
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "donkey_nl_amsterdam",
+      "country": "NL",
+      "provider": "donkey",
+      "city": "Amsterdam",
+      "timeZone": "Europe/Amsterdam",
+      "center": [
+        52.3591,
+        4.8729
+      ],
+      "bounds": {
+        "south": 52.3257,
+        "north": 52.3975,
+        "west": 4.8208,
+        "east": 4.9745
+      },
+      "discoveryUrl": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_am/gbfs.json",
+      "areas": [
+        {
+          "city": "Amsterdam",
+          "center": [
+            52.3591,
+            4.8729
+          ],
+          "bounds": {
+            "south": 52.3327,
+            "north": 52.3975,
+            "west": 4.8208,
+            "east": 4.9633
+          }
+        },
+        {
+          "city": "Diemen",
+          "center": [
+            52.3452,
+            4.9668
+          ],
+          "bounds": {
+            "south": 52.3257,
+            "north": 52.3501,
+            "west": 4.9467,
+            "east": 4.9745
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "bikeStations": true
     }
   ]
 }

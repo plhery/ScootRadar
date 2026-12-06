@@ -3182,6 +3182,123 @@
           "sort": "desc"
         }
       }
+    },
+    {
+      "id": 47,
+      "type": "row",
+      "title": "Towns",
+      "gridPos": {
+        "x": 0,
+        "y": 135,
+        "w": 24,
+        "h": 1
+      },
+      "collapsed": false,
+      "panels": []
+    },
+    {
+      "id": 48,
+      "type": "table",
+      "title": "Map requests by town, last 7 days",
+      "description": "Requests for scooters or bikes that kept a view collected, by the town whose box holds the view's centre, towns of bikes alone too (scootradar_town_requests_total). An open map asks about once a minute, so a count is near the minutes the town's map was looked at. A town added to the catalogs appears here once its map is opened; filter the Town column by its country (\"nl:\").",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 136,
+        "w": 24,
+        "h": 12
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "sum by (town) (increase(scootradar_town_requests_total{job=\"scootradar-cache\"}[7d]))",
+          "legendFormat": "__auto",
+          "range": false,
+          "instant": true,
+          "refId": "A",
+          "format": "table"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "sum by (town) (increase(scootradar_town_requests_total{job=\"scootradar-cache\", agent=\"browser\"}[7d]))",
+          "legendFormat": "__auto",
+          "range": false,
+          "instant": true,
+          "refId": "B",
+          "format": "table"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "sum by (town) (increase(scootradar_town_requests_total{job=\"scootradar-cache\", agent=\"app\"}[7d]))",
+          "legendFormat": "__auto",
+          "range": false,
+          "instant": true,
+          "refId": "C",
+          "format": "table"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "custom": {
+            "align": "auto",
+            "filterable": true
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "sortBy": [
+          {
+            "displayName": "All",
+            "desc": true
+          }
+        ]
+      },
+      "transformations": [
+        {
+          "id": "joinByField",
+          "options": {
+            "byField": "town",
+            "mode": "outer"
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time 1": true,
+              "Time 2": true,
+              "Time 3": true,
+              "Time": true
+            },
+            "renameByName": {
+              "town": "Town",
+              "Value #A": "All",
+              "Value #B": "Website",
+              "Value #C": "Apps"
+            }
+          }
+        }
+      ]
     }
   ]
 }

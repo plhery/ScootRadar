@@ -3028,8 +3028,9 @@ the rules, the gaps and the recheck command.
 
 ## Netherlands
 
-The reviewed catalog lives in `data/dutch-scooter-feeds.json`: 1 feed, NS's
-OV-fiets (`ns_ov_fiets`), bikes alone, with no scooter. It is openOV's copy of
+The reviewed catalog lives in `data/dutch-scooter-feeds.json`: 5 feeds of
+bikes alone, with no scooter: NS's OV-fiets (`ns_ov_fiets`) and, from
+6 December 2026, four of Donkey Republic's (below). OV-fiets' is openOV's copy of
 OV-fiets' station counts, GBFS 1.0, in
 [MobilityData's GBFS registry](https://github.com/MobilityData/gbfs/blob/master/systems.csv)
 as `ovfiets`, listed there over http; it is read over https from the same
@@ -3040,3 +3041,15 @@ openOV licenses it CC BY-SA 3.0 NL. The map's credits name it on a line of its
 own, "NL: OV-fiets · openOV · CC BY-SA 3.0". See
 [the bikes plan](docs/bikes-catalog-plan.md), "Then: OV-fiets", for the feed,
 the towns and what is left out.
+
+Donkey Republic's own public GBFS 3.0 feeds on `stables.donkey.bike`, as in
+the other countries: `donkey_den_haag` (Den Haag, Delft, Rijswijk, Voorburg,
+Leidschendam, Zoetermeer), `donkey_gorinchem` (Dordrecht, Gorinchem and five
+towns between them; `donkey_dordrecht` and `donkey_qbuzz` list the same bikes
+with fewer of their stations), `donkey_katwijk` (Leiden, Gouda, Katwijk,
+Oegstgeest, Waddinxveen) and `donkey_am` (Amsterdam, Diemen): about 2,150
+bikes at 1,370 stations in 20 towns, 13 of them new. Each station and bike is
+in the town PDOK's Locatieserver names for its place (its woonplaats), read
+once to draw the boxes. See
+[the bikes plan](docs/bikes-catalog-plan.md), "Then: Donkey in the
+Netherlands".

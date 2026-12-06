@@ -9326,6 +9326,7 @@ enum ScooterProviderCoverage {
         appendBikeAreas5(&areas)
         appendBikeAreas6(&areas)
         appendBikeAreas7(&areas)
+        appendBikeAreas8(&areas)
         return areas
     }
 
@@ -10140,6 +10141,29 @@ enum ScooterProviderCoverage {
         areas.append((.ovfiets, GeoBounds(south: 51.7221, west: 5.867, north: 51.7311, east: 5.8815)))
         areas.append((.ovfiets, GeoBounds(south: 52.0589, west: 5.1886, north: 52.0679, east: 5.2032)))
         areas.append((.ovfiets, GeoBounds(south: 51.5807, west: 5.3118, north: 51.5896, east: 5.3262)))
+        areas.append((.donkey, GeoBounds(south: 52.0153, west: 4.2072, north: 52.1255, east: 4.4092)))
+        areas.append((.donkey, GeoBounds(south: 51.9765, west: 4.327, north: 52.0314, east: 4.3949)))
+        areas.append((.donkey, GeoBounds(south: 52.0199, west: 4.2915, north: 52.0646, east: 4.3569)))
+        areas.append((.donkey, GeoBounds(south: 52.057, west: 4.3424, north: 52.0947, east: 4.3938)))
+        areas.append((.donkey, GeoBounds(south: 52.0732, west: 4.3756, north: 52.1016, east: 4.4104)))
+        areas.append((.donkey, GeoBounds(south: 52.036, west: 4.4696, north: 52.0658, east: 4.5364)))
+        areas.append((.donkey, GeoBounds(south: 51.7516, west: 4.6184, north: 51.8259, east: 4.7814)))
+        areas.append((.donkey, GeoBounds(south: 51.8215, west: 4.9175, north: 51.853, east: 5.0223)))
+        areas.append((.donkey, GeoBounds(south: 51.8131, west: 4.7254, north: 51.8364, east: 4.8104)))
+        areas.append((.donkey, GeoBounds(south: 51.804, west: 4.5911, north: 51.8334, east: 4.6654)))
+        areas.append((.donkey, GeoBounds(south: 51.8157, west: 4.8014, north: 51.8365, east: 4.8864)))
+    }
+
+    private static func appendBikeAreas8(_ areas: inout [(ScooterProvider, GeoBounds)]) {
+        areas.append((.donkey, GeoBounds(south: 51.8179, west: 4.6652, north: 51.8458, east: 4.7401)))
+        areas.append((.donkey, GeoBounds(south: 51.8273, west: 4.6103, north: 51.8597, east: 4.6667)))
+        areas.append((.donkey, GeoBounds(south: 52.1366, west: 4.4426, north: 52.1837, east: 4.517)))
+        areas.append((.donkey, GeoBounds(south: 51.9963, west: 4.6679, north: 52.0399, east: 4.7526)))
+        areas.append((.donkey, GeoBounds(south: 52.1534, west: 4.3784, north: 52.2183, east: 4.4669)))
+        areas.append((.donkey, GeoBounds(south: 52.1624, west: 4.4401, north: 52.2052, east: 4.4939)))
+        areas.append((.donkey, GeoBounds(south: 52.0161, west: 4.6111, north: 52.0618, east: 4.6691)))
+        areas.append((.donkey, GeoBounds(south: 52.3327, west: 4.8208, north: 52.3975, east: 4.9633)))
+        areas.append((.donkey, GeoBounds(south: 52.3257, west: 4.9467, north: 52.3501, east: 4.9745)))
     }
 
     /// The providers the Swiss open data names; the others run scooters only abroad.
@@ -11703,17 +11727,17 @@ enum ScooterCityCatalog {
         bikeCities.append(ScooterCity(id: "si:Zreče", name: "Zreče", countryCode: "SI", center: GeoPoint(latitude: 46.3695, longitude: 15.3925), bounds: GeoBounds(south: 46.3496, west: 15.3778, north: 46.3823, east: 15.4124)))
         bikeCities.append(ScooterCity(id: "si:Medvode", name: "Medvode", countryCode: "SI", center: GeoPoint(latitude: 46.1409, longitude: 14.408), bounds: GeoBounds(south: 46.1184, west: 14.3694, north: 46.1558, east: 14.4392)))
         bikeCities.append(ScooterCity(id: "ie:Castlebar", name: "Castlebar", countryCode: "IE", center: GeoPoint(latitude: 53.855, longitude: -9.298), bounds: GeoBounds(south: 53.78122, west: -9.57266, north: 53.88786, east: -9.1975)))
-        bikeCities.append(ScooterCity(id: "nl:Amsterdam", name: "Amsterdam", countryCode: "NL", center: GeoPoint(latitude: 52.3785, longitude: 4.8977), bounds: GeoBounds(south: 52.3074, west: 4.8265, north: 52.4069, east: 4.9754)))
+        bikeCities.append(ScooterCity(id: "nl:Amsterdam", name: "Amsterdam", countryCode: "NL", center: GeoPoint(latitude: 52.3785, longitude: 4.8977), bounds: GeoBounds(south: 52.3074, west: 4.8208, north: 52.4069, east: 4.9754)))
         bikeCities.append(ScooterCity(id: "nl:Utrecht", name: "Utrecht", countryCode: "NL", center: GeoPoint(latitude: 52.0907, longitude: 5.1107), bounds: GeoBounds(south: 52.053, west: 5.0368, north: 52.1145, east: 5.1805)))
-        bikeCities.append(ScooterCity(id: "nl:Den Haag", name: "Den Haag", countryCode: "NL", center: GeoPoint(latitude: 52.0813, longitude: 4.323), bounds: GeoBounds(south: 52.051, west: 4.3134, north: 52.0948, east: 4.3967)))
+        bikeCities.append(ScooterCity(id: "nl:Den Haag", name: "Den Haag", countryCode: "NL", center: GeoPoint(latitude: 52.0813, longitude: 4.323), bounds: GeoBounds(south: 52.0153, west: 4.2072, north: 52.1255, east: 4.4092)))
         bikeCities.append(ScooterCity(id: "nl:Rotterdam", name: "Rotterdam", countryCode: "NL", center: GeoPoint(latitude: 51.9234, longitude: 4.4697), bounds: GeoBounds(south: 51.8762, west: 4.4624, north: 51.947, east: 4.5386)))
-        bikeCities.append(ScooterCity(id: "nl:Leiden", name: "Leiden", countryCode: "NL", center: GeoPoint(latitude: 52.1656, longitude: 4.4816), bounds: GeoBounds(south: 52.1426, west: 4.4486, north: 52.1701, east: 4.4899)))
+        bikeCities.append(ScooterCity(id: "nl:Leiden", name: "Leiden", countryCode: "NL", center: GeoPoint(latitude: 52.1656, longitude: 4.4816), bounds: GeoBounds(south: 52.1366, west: 4.4426, north: 52.1837, east: 4.517)))
         bikeCities.append(ScooterCity(id: "nl:Breda", name: "Breda", countryCode: "NL", center: GeoPoint(latitude: 51.595, longitude: 4.7794), bounds: GeoBounds(south: 51.5905, west: 4.7144, north: 51.6104, east: 4.7867)))
         bikeCities.append(ScooterCity(id: "nl:Groningen", name: "Groningen", countryCode: "NL", center: GeoPoint(latitude: 53.2116, longitude: 6.5665), bounds: GeoBounds(south: 53.2003, west: 6.5493, north: 53.2346, east: 6.5937)))
         bikeCities.append(ScooterCity(id: "nl:Zwolle", name: "Zwolle", countryCode: "NL", center: GeoPoint(latitude: 52.5058, longitude: 6.0909), bounds: GeoBounds(south: 52.4988, west: 6.082, north: 52.5103, east: 6.0983)))
         bikeCities.append(ScooterCity(id: "nl:Amersfoort", name: "Amersfoort", countryCode: "NL", center: GeoPoint(latitude: 52.1529, longitude: 5.3748), bounds: GeoBounds(south: 52.1484, west: 5.3661, north: 52.1963, east: 5.4402)))
         bikeCities.append(ScooterCity(id: "nl:Apeldoorn", name: "Apeldoorn", countryCode: "NL", center: GeoPoint(latitude: 52.2096, longitude: 5.9692), bounds: GeoBounds(south: 52.2007, west: 5.9619, north: 52.2202, east: 6.0138)))
-        bikeCities.append(ScooterCity(id: "nl:Delft", name: "Delft", countryCode: "NL", center: GeoPoint(latitude: 52.0065, longitude: 4.3574), bounds: GeoBounds(south: 51.9859, west: 4.3501, north: 52.011, east: 4.3717)))
+        bikeCities.append(ScooterCity(id: "nl:Delft", name: "Delft", countryCode: "NL", center: GeoPoint(latitude: 52.0065, longitude: 4.3574), bounds: GeoBounds(south: 51.9765, west: 4.327, north: 52.0314, east: 4.3949)))
         bikeCities.append(ScooterCity(id: "nl:Arnhem", name: "Arnhem", countryCode: "NL", center: GeoPoint(latitude: 51.984, longitude: 5.9013), bounds: GeoBounds(south: 51.9789, west: 5.894, north: 51.9885, east: 5.9087)))
     }
 
@@ -11731,8 +11755,8 @@ enum ScooterCityCatalog {
         bikeCities.append(ScooterCity(id: "nl:Alkmaar", name: "Alkmaar", countryCode: "NL", center: GeoPoint(latitude: 52.6375, longitude: 4.7398), bounds: GeoBounds(south: 52.633, west: 4.7324, north: 52.6485, east: 4.7711)))
         bikeCities.append(ScooterCity(id: "nl:Deventer", name: "Deventer", countryCode: "NL", center: GeoPoint(latitude: 52.2565, longitude: 6.1608), bounds: GeoBounds(south: 52.246, west: 6.1535, north: 52.273, east: 6.2229)))
         bikeCities.append(ScooterCity(id: "nl:Eindhoven", name: "Eindhoven", countryCode: "NL", center: GeoPoint(latitude: 51.4422, longitude: 5.4803), bounds: GeoBounds(south: 51.4377, west: 5.4497, north: 51.4546, east: 5.4875)))
-        bikeCities.append(ScooterCity(id: "nl:Dordrecht", name: "Dordrecht", countryCode: "NL", center: GeoPoint(latitude: 51.8078, longitude: 4.6678), bounds: GeoBounds(south: 51.8033, west: 4.6331, north: 51.8206, east: 4.6751)))
-        bikeCities.append(ScooterCity(id: "nl:Gouda", name: "Gouda", countryCode: "NL", center: GeoPoint(latitude: 52.018, longitude: 4.705), bounds: GeoBounds(south: 52.0101, west: 4.6977, north: 52.0225, east: 4.7494)))
+        bikeCities.append(ScooterCity(id: "nl:Dordrecht", name: "Dordrecht", countryCode: "NL", center: GeoPoint(latitude: 51.8078, longitude: 4.6678), bounds: GeoBounds(south: 51.7516, west: 4.6184, north: 51.8259, east: 4.7814)))
+        bikeCities.append(ScooterCity(id: "nl:Gouda", name: "Gouda", countryCode: "NL", center: GeoPoint(latitude: 52.018, longitude: 4.705), bounds: GeoBounds(south: 51.9963, west: 4.6679, north: 52.0399, east: 4.7526)))
         bikeCities.append(ScooterCity(id: "nl:Enschede", name: "Enschede", countryCode: "NL", center: GeoPoint(latitude: 52.2217, longitude: 6.8898), bounds: GeoBounds(south: 52.2172, west: 6.8825, north: 52.2262, east: 6.8972)))
         bikeCities.append(ScooterCity(id: "nl:Houten", name: "Houten", countryCode: "NL", center: GeoPoint(latitude: 52.0349, longitude: 5.1666), bounds: GeoBounds(south: 52.0131, west: 5.1593, north: 52.0394, east: 5.1875)))
         bikeCities.append(ScooterCity(id: "nl:Zutphen", name: "Zutphen", countryCode: "NL", center: GeoPoint(latitude: 52.1448, longitude: 6.1959), bounds: GeoBounds(south: 52.1403, west: 6.1885, north: 52.1492, east: 6.2032)))
@@ -11749,7 +11773,7 @@ enum ScooterCityCatalog {
         bikeCities.append(ScooterCity(id: "nl:Alphen aan den Rijn", name: "Alphen aan den Rijn", countryCode: "NL", center: GeoPoint(latitude: 52.1249, longitude: 4.6579), bounds: GeoBounds(south: 52.1204, west: 4.6506, north: 52.1294, east: 4.6652)))
         bikeCities.append(ScooterCity(id: "nl:Roermond", name: "Roermond", countryCode: "NL", center: GeoPoint(latitude: 51.1924, longitude: 5.9935), bounds: GeoBounds(south: 51.1879, west: 5.9864, north: 51.1969, east: 6.0007)))
         bikeCities.append(ScooterCity(id: "nl:Heerenveen", name: "Heerenveen", countryCode: "NL", center: GeoPoint(latitude: 52.961, longitude: 5.9162), bounds: GeoBounds(south: 52.9565, west: 5.9087, north: 52.9655, east: 5.9236)))
-        bikeCities.append(ScooterCity(id: "nl:Zoetermeer", name: "Zoetermeer", countryCode: "NL", center: GeoPoint(latitude: 52.0491, longitude: 4.4766), bounds: GeoBounds(south: 52.0421, west: 4.4693, north: 52.0647, east: 4.4986)))
+        bikeCities.append(ScooterCity(id: "nl:Zoetermeer", name: "Zoetermeer", countryCode: "NL", center: GeoPoint(latitude: 52.0491, longitude: 4.4766), bounds: GeoBounds(south: 52.036, west: 4.4693, north: 52.0658, east: 4.5364)))
         bikeCities.append(ScooterCity(id: "nl:Helmond", name: "Helmond", countryCode: "NL", center: GeoPoint(latitude: 51.4761, longitude: 5.661), bounds: GeoBounds(south: 51.4582, west: 5.6016, north: 51.4806, east: 5.7091)))
         bikeCities.append(ScooterCity(id: "nl:Schiedam", name: "Schiedam", countryCode: "NL", center: GeoPoint(latitude: 51.9215, longitude: 4.4077), bounds: GeoBounds(south: 51.9088, west: 4.4005, north: 51.926, east: 4.44)))
         bikeCities.append(ScooterCity(id: "nl:Hoorn", name: "Hoorn", countryCode: "NL", center: GeoPoint(latitude: 52.6447, longitude: 5.055), bounds: GeoBounds(south: 52.6402, west: 5.0476, north: 52.6581, east: 5.0932)))
@@ -11782,6 +11806,19 @@ enum ScooterCityCatalog {
         bikeCities.append(ScooterCity(id: "nl:Cuijk", name: "Cuijk", countryCode: "NL", center: GeoPoint(latitude: 51.7266, longitude: 5.8742), bounds: GeoBounds(south: 51.7221, west: 5.867, north: 51.7311, east: 5.8815)))
         bikeCities.append(ScooterCity(id: "nl:Bunnik", name: "Bunnik", countryCode: "NL", center: GeoPoint(latitude: 52.0634, longitude: 5.1959), bounds: GeoBounds(south: 52.0589, west: 5.1886, north: 52.0679, east: 5.2032)))
         bikeCities.append(ScooterCity(id: "nl:Boxtel", name: "Boxtel", countryCode: "NL", center: GeoPoint(latitude: 51.5851, longitude: 5.319), bounds: GeoBounds(south: 51.5807, west: 5.3118, north: 51.5896, east: 5.3262)))
+        bikeCities.append(ScooterCity(id: "nl:Rijswijk", name: "Rijswijk", countryCode: "NL", center: GeoPoint(latitude: 52.042, longitude: 4.3303), bounds: GeoBounds(south: 52.0199, west: 4.2915, north: 52.0646, east: 4.3569)))
+        bikeCities.append(ScooterCity(id: "nl:Voorburg", name: "Voorburg", countryCode: "NL", center: GeoPoint(latitude: 52.0757, longitude: 4.3585), bounds: GeoBounds(south: 52.057, west: 4.3424, north: 52.0947, east: 4.3938)))
+        bikeCities.append(ScooterCity(id: "nl:Leidschendam", name: "Leidschendam", countryCode: "NL", center: GeoPoint(latitude: 52.0877, longitude: 4.3947), bounds: GeoBounds(south: 52.0732, west: 4.3756, north: 52.1016, east: 4.4104)))
+        bikeCities.append(ScooterCity(id: "nl:Gorinchem", name: "Gorinchem", countryCode: "NL", center: GeoPoint(latitude: 51.836, longitude: 4.9703), bounds: GeoBounds(south: 51.8215, west: 4.9175, north: 51.853, east: 5.0223)))
+        bikeCities.append(ScooterCity(id: "nl:Sliedrecht", name: "Sliedrecht", countryCode: "NL", center: GeoPoint(latitude: 51.8247, longitude: 4.7694), bounds: GeoBounds(south: 51.8131, west: 4.7254, north: 51.8364, east: 4.8104)))
+        bikeCities.append(ScooterCity(id: "nl:Zwijndrecht", name: "Zwijndrecht", countryCode: "NL", center: GeoPoint(latitude: 51.8175, longitude: 4.6304), bounds: GeoBounds(south: 51.804, west: 4.5911, north: 51.8334, east: 4.6654)))
+        bikeCities.append(ScooterCity(id: "nl:Hardinxveld-Giessendam", name: "Hardinxveld-Giessendam", countryCode: "NL", center: GeoPoint(latitude: 51.8243, longitude: 4.8338), bounds: GeoBounds(south: 51.8157, west: 4.8014, north: 51.8365, east: 4.8864)))
+        bikeCities.append(ScooterCity(id: "nl:Papendrecht", name: "Papendrecht", countryCode: "NL", center: GeoPoint(latitude: 51.8313, longitude: 4.7002), bounds: GeoBounds(south: 51.8179, west: 4.6652, north: 51.8458, east: 4.7401)))
+        bikeCities.append(ScooterCity(id: "nl:Hendrik-Ido-Ambacht", name: "Hendrik-Ido-Ambacht", countryCode: "NL", center: GeoPoint(latitude: 51.8392, longitude: 4.6434), bounds: GeoBounds(south: 51.8273, west: 4.6103, north: 51.8597, east: 4.6667)))
+        bikeCities.append(ScooterCity(id: "nl:Katwijk", name: "Katwijk", countryCode: "NL", center: GeoPoint(latitude: 52.1999, longitude: 4.4178), bounds: GeoBounds(south: 52.1534, west: 4.3784, north: 52.2183, east: 4.4669)))
+        bikeCities.append(ScooterCity(id: "nl:Oegstgeest", name: "Oegstgeest", countryCode: "NL", center: GeoPoint(latitude: 52.1835, longitude: 4.471), bounds: GeoBounds(south: 52.1624, west: 4.4401, north: 52.2052, east: 4.4939)))
+        bikeCities.append(ScooterCity(id: "nl:Waddinxveen", name: "Waddinxveen", countryCode: "NL", center: GeoPoint(latitude: 52.0419, longitude: 4.6509), bounds: GeoBounds(south: 52.0161, west: 4.6111, north: 52.0618, east: 4.6691)))
+        bikeCities.append(ScooterCity(id: "nl:Diemen", name: "Diemen", countryCode: "NL", center: GeoPoint(latitude: 52.3452, longitude: 4.9668), bounds: GeoBounds(south: 52.3257, west: 4.9467, north: 52.3501, east: 4.9745)))
     }
 
     /// How many cities the app covers, and in how many countries, for the card outside coverage:

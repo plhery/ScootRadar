@@ -834,6 +834,52 @@ Kreuzlingen systems, each its operator's own public GBFS feed as in the other co
   towns the dock offers its bikes, as in Paris. The apps from 1.5.5 show the stations from the API wherever the map
   is; the towns come up in their search, and their bike areas in their provider list, from the release after 1.5.6.
 
+### Then: Donkey in the Netherlands
+
+Four station feeds of Donkey Republic, a provider the apps know since 1.5.5, in the Netherlands, which has had a
+catalog since OV-fiets (above): switched on on 6 December 2026, after a new pass over MobilityData's registry for the
+systems of the providers the apps know that the catalogs don't read (below). Read at 19:28 UTC, and at 19:42 UTC
+through the cache's reader: 2,150 bikes, 2,010 of them at their stations, at 1,374 stations in 20 areas.
+
+- **Entries.** `donkey_nl_den_haag` (Donkey's `donkey_den_haag`, 874 bikes at 702 stations), `donkey_nl_dordrecht`
+  (`donkey_gorinchem`, 698 at 321), `donkey_nl_leiden` (`donkey_katwijk`, 373 at 329) and `donkey_nl_amsterdam`
+  (`donkey_am`, 205 at 22) in data/dutch-scooter-feeds.json, `bikesOnly` and `bikeStations`, as Donkey's elsewhere.
+  `donkey_dordrecht`, `donkey_gorinchem` and `donkey_qbuzz` are three views of one fleet of 747 bikes: Gorinchem's
+  lists 327 stations, the other two 201 of them, so it is the one read. A bike at a station its view doesn't list
+  is shown as a free one, where it is (43 in Gorinchem's view, 27 in Amsterdam's).
+- **Towns.** Each station and bike is in the place PDOK's Locatieserver names for it (its woonplaats, asked once for
+  the 1,757 places, to draw the boxes), and a place with 20 bikes or 15 stations is a town, its box their spread plus
+  about 500 m. Seven are OV-fiets' towns too: Den Haag, Delft, Zoetermeer, Dordrecht, Leiden, Gouda and Amsterdam.
+  Thirteen are new towns of bikes alone: Rijswijk, Voorburg and Leidschendam by Den Haag; Gorinchem, Sliedrecht,
+  Zwijndrecht, Hardinxveld-Giessendam, Papendrecht and Hendrik-Ido-Ambacht along the Merwede; Katwijk (with Rijnsburg
+  and Valkenburg, of its municipality), Oegstgeest and Waddinxveen; and Diemen. Den Haag's box holds Rijswijk's and
+  Voorburg's middles, as München's holds its neighbours'. By town at 19:42 UTC, as the totals count them: Den Haag
+  526, Dordrecht 334, Amsterdam 184, Leiden 160, Gorinchem 127, Gouda 108, Voorburg 108, Sliedrecht 95, Rijswijk 94,
+  Delft 82, Katwijk 44, Oegstgeest 44, Zwijndrecht 43, Leidschendam 40, Hardinxveld-Giessendam 39, Papendrecht 34,
+  Hendrik-Ido-Ambacht 26, Zoetermeer 24, Diemen 21 and Waddinxveen 17. The generated catalogs have 377 towns of bikes
+  alone where they had 364.
+- **Left out by the boxes:** about 170 bikes and 100 stations in some fifty villages, none with 20 bikes or 15
+  stations: Voorschoten 13 bikes, Leerdam 12, Halfweg 11, Lisse 9, Noordwijk 8 at 11 stations, and others across the
+  Alblasserwaard, the Krimpenerwaard and the Bollenstreek.
+- **Not added:** Donkey's Rivierenland (34 bikes: Geldermalsen 16, Zaltbommel 7, Culemborg 6, Tiel 3); its Rotterdam,
+  Rotterdam/Den Haag, Utrecht, Utrechtse Heuvelrug and Liechtenstein systems, empty.
+- **Credit.** The Netherlands' attribution names Donkey Republic's GBFS beside OV-fiets'.
+- **What a rider sees.** On the website, the stations and bikes with Bikes chosen, and with Scooters chosen in one of
+  these towns the dock offers its bikes. The apps know Donkey since 1.5.5 and ask the API wherever the map is, so its
+  bikes and stations reach their maps with Bikes chosen; the thirteen new towns come up in their search and coverage
+  from the next build of each.
+
+The rest of that pass, 6 December 2026: of the registry's 1,287 systems, 920 are at an address no catalog reads, 137
+of them on the hosts of providers the apps know apart from nextbike's (Donkey 75, Dott 28, Lime 20, Pony 3, Voi 2 and
+others). Besides Donkey's Dutch systems, none is a gap of bikes: Voi's Antwerpen, Dott's Heilbronn, Friedrichshafen and
+Bourgoin-Jallieu and Lime's Sophia Antipolis, Paris-Saclay, Antony and Sceaux are read from the rider maps; Donkey's
+Bavarian and Kiel systems are views of feeds already read; Donkey's others are as on 2 December (Worthing 26, Milton
+Park 24, Ochtrup 13, the Cotswolds' 4). Lyft's Denver feed (`den`) lists 2,530 scooters and 200 e-bikes and was last
+updated on 16 December 2024: frozen, not added. Dott's Trondheim, Malvik, Melhus, Orkanger, Skaun and Frederikssund
+feeds answer 403 and Pony's three Belgian ones 401. Docked shares of brands the apps don't know, for a later release
+with their providers: Oslo Bysykkel (1,167 bikes at 250 stations), Inurba's Lovélo in Rouen (698 at 127) and Verona
+Bike (421 at 40). nextbike's 125 other systems were not read again in this pass.
+
 ## Decisions for the user
 
 1. **Bike towns with Scooters chosen:** found by search, with a dock that offers bikes. Answered: the user approved
