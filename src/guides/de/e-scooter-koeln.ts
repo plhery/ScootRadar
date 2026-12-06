@@ -6,19 +6,19 @@ const guide: Guide = {
   topic: 'cologne',
   name: 'E-Scooter Köln: Anbieter, Preise, Parken',
   title: 'E-Scooter Köln 2026: Anbieter, Preise, Parken, Karneval',
-  description: 'E-Scooter Köln: sechs Anbieter, Preise (Voi 0,30 €/Min., Dott 1 € + 0,30 €/Min.), Parken in der Altstadt, Sperrzonen an Karneval und das KVB-Verbot.',
+  description: 'E-Scooter Köln: sechs Anbieter, Voi und Dott 0,30 €/Min. ohne Entsperrgebühr, Parken in der Altstadt, Karneval, KVB-Verbot und ab April 2027 drei Anbieter.',
   headline: 'E-Scooter Köln: Anbieter, Preise, Parkzonen und was an Karneval gilt',
-  lede: 'Einen E-Scooter in Köln leihst du ab 18 und ohne Führerschein bei Bolt, Dott, Lime, RideMovi, Ryde oder Voi. Zehn Minuten kosten (Stand November 2026) bei Voi 3 € und bei Dott 4 €; bei Bolt, Lime, RideMovi und Ryde zeigt die App den Preis. In der Altstadt beendest du die Fahrt nur an Stationen, am Rheinufer, auf Brücken und in Parks gar nicht, und an Karneval sperrt die Stadt Ausleihe und Rückgabe in den Feierzonen. In Bahnen und Bussen der KVB sind E-Scooter verboten.',
+  lede: 'Einen E-Scooter in Köln leihst du ohne Führerschein bei Bolt, Dott, Lime, RideMovi, Ryde oder Voi; das Mindestalter legt jeder Anbieter selbst fest. Zehn Minuten kosten (Stand Dezember 2026) bei Voi und bei Dott 3 €; bei Bolt, Lime, RideMovi und Ryde zeigt die App den Preis. In der Altstadt beendest du die Fahrt nur an Stationen, am Rheinufer, auf Brücken und in Parks gar nicht, und an Karneval und den Weihnachtsmärkten sperrt die Stadt Ausleihe und Rückgabe in den Feierzonen. In Bahnen und Bussen der KVB sind E-Scooter verboten. Ab 1. April 2027 lässt die Stadt nur noch drei Anbieter mit zusammen 9999 Scootern zu.',
   published: '2026-10-13',
-  updated: '2026-10-25',
+  updated: '2026-12-06',
   city: 'de:Köln',
   sections: [
     {
       heading: 'Welche E-Scooter-Anbieter gibt es in Köln?',
       blocks: [
         'Laut Stadt vermieten sechs Anbieter in Köln E-Scooter: **Bolt**, **Dott**, **Lime**, **RideMovi**, **Ryde** und **Voi**, im Herbst 2026 zusammen fast 20 000 Scooter. Dott hiess früher Tier: Wer Tier fuhr, nutzt heute die Dott-App, und Vertragspartner ist laut Dotts deutschen AGB weiter die TIER Mobility SE.',
-        'Du leihst den Scooter in der App des Anbieters, laut Stadt ab 18, obwohl das Gesetz E-Scooter schon ab 14 erlaubt. Schritt für Schritt: [E-Scooter mieten](guide:how-to-rent).',
-        'Am Freitag, 30. Oktober 2026, um 5:27 Uhr standen rund um Köln rund 2900 Dott-, 4200 Voi- und 1900 Bolt-Scooter, die zu diesem Zeitpunkt frei waren, dazu rund 4400 Lime-Scooter nach der letzten Zählung. Wo gerade einer steht, siehst du auf der [Karte rund um Köln](map:de:Köln).',
+        'Du leihst den Scooter in der App des Anbieters. Das Gesetz erlaubt E-Scooter ab 14, das Mindestalter für Leih-Scooter überlässt die Stadt den Anbietern: Bolt, Dott und Ryde vermieten laut ihren Bedingungen nur ab 18, RideMovi auch an 16- und 17-Jährige, wenn ein Elternteil das Konto für sie registriert. Schritt für Schritt: [E-Scooter mieten](guide:how-to-rent).',
+        'Wo gerade ein Scooter frei ist, siehst du auf der [Karte rund um Köln](map:de:Köln); sie zeigt alle sechs Anbieter.',
       ],
     },
     {
@@ -26,16 +26,16 @@ const guide: Guide = {
       blocks: [
         {
           table: {
-            caption: 'E-Scooter-Preise in Köln (Stand November 2026)',
+            caption: 'E-Scooter-Preise in Köln (Stand Dezember 2026)',
             head: ['Anbieter', 'Entsperren', 'Pro Minute', '10 Minuten', '20 Minuten'],
             rows: [
               ['Voi', '0,00 €', '0,30 €', '3,00 €', '6,00 €'],
-              ['Dott', '1,00 €', '0,30 €', '4,00 €', '7,00 €'],
+              ['Dott', '0,00 €', '0,30 €', '3,00 €', '6,00 €'],
               ['Bolt, Lime, RideMovi, Ryde', 'in der App', 'in der App', 'in der App', 'in der App'],
             ],
           },
         },
-        'Eine Viertelstunde kostet damit 4,50 € bei Voi und 5,50 € bei Dott: Beide verlangen 0,30 € pro Minute, Voi aber nichts fürs Entsperren. Bolt nennt für Deutschland Minutenpreise ab 0,15 € plus eine Freischaltgebühr, je nach Stadt. Die Anbieter ändern ihre Preise oft; verbindlich ist der Preis, den die App vor dem Entsperren zeigt.',
+        'Eine Viertelstunde kostet damit bei beiden 4,50 €: Voi und Dott verlangen 0,30 € pro Minute und nichts fürs Entsperren. Bolt nennt für Deutschland Minutenpreise ab 0,15 € plus eine Freischaltgebühr, je nach Stadt. Die Anbieter ändern ihre Preise oft; verbindlich ist der Preis, den die App vor dem Entsperren zeigt.',
       ],
     },
     {
@@ -43,18 +43,18 @@ const guide: Guide = {
       blocks: [
         'Du fährst auf dem Radweg, dem Radfahr- oder Schutzstreifen und nur dort, wo es keinen gibt, auf der Fahrbahn. Gehwege und Fussgängerzonen sind tabu, auch **Domplatte**, **Hohe Strasse** und **Schildergasse**. Dotts App sperrt sie nicht, erlaubt ist das Fahren trotzdem nicht: Steig am Rand ab und schieb.',
         'In Grünanlagen wie Rheinpark oder Volksgarten ist das Abstellen verboten.',
-        'Die deutschen Regeln, kurz: ab 14 ohne Führerschein, Leih-Scooter ab 18, keine Helmpflicht, bauartbedingt höchstens 20 km/h, nur eine Person pro Scooter. Trotzdem ahndete die Kölner Polizei 2023 über 580 Fahrten zu zweit.',
+        'Die deutschen Regeln, kurz: ab 14 ohne Führerschein, keine Helmpflicht, bauartbedingt höchstens 20 km/h, nur eine Person pro Scooter. Trotzdem ahndete die Kölner Polizei 2023 über 580 Fahrten zu zweit.',
         {
           table: {
-            caption: 'Bussgelder für E-Scooter-Fahrer (Regelsätze, Stand Oktober 2026)',
+            caption: 'Bussgelder für E-Scooter-Fahrer (Regelsätze, Stand Dezember 2026)',
             head: ['Verstoss', 'Heute', 'Ab 1. März 2027'],
             rows: [
-              ['Auf Gehweg oder in Fussgängerzone gefahren', '15 €, mit Behinderung oder Gefährdung mehr', '25 €, mit Behinderung oder Gefährdung mehr'],
+              ['Auf Gehweg oder in Fussgängerzone gefahren', '15 €, mit Behinderung, Gefährdung oder Schaden 20 bis 30 €', '25 €, mit Behinderung, Gefährdung oder Schaden 30 bis 40 €'],
               ['Zu zweit auf einem Scooter', '10 €', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt', 'unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'unverändert'],
-              ['Falsch abgestellt', 'behindernd: 15 € (Stadt Köln)', 'auf Geh- oder Radweg: 55 €, mit Behinderung 70 €'],
+              ['Falsch abgestellt', 'behindernd: 15 € (Stadt Köln)', 'auf Geh- oder Radweg: 55 €, mit Behinderung, Gefährdung, Schaden oder über eine Stunde 70 bis 100 €'],
             ],
           },
         },
@@ -64,7 +64,7 @@ const guide: Guide = {
     {
       heading: 'E-Scooter in der Kölner Altstadt parken: nur an Stationen',
       blocks: [
-        'In der Altstadt und im Kolumbaviertel beendest du eine Fahrt nur an einer Rückgabestation; im November 2025 hat die Stadt die Zone vergrössert. Ihre Karte vom November 2024 zeigt 16 Stationen, Dotts Datenfeed am 3. November 2026 allein 39 Dott-Stationen in der Zone, etwa am Breslauer Platz und in der Komödienstrasse.',
+        'In der Altstadt und im Kolumbaviertel beendest du eine Fahrt nur an einer Rückgabestation, etwa am Breslauer Platz oder in der Komödienstrasse; im November 2025 hat die Stadt die Zone vergrössert. Wo die nächste Station liegt, zeigt dir die App.',
         {
           table: {
             caption: 'Fahrt beenden an bekannten Orten (Zonen der Stadt und von Dott, Stand November 2026)',
@@ -113,15 +113,15 @@ const guide: Guide = {
             caption: 'Gesperrte Zonen für Leihfahrzeuge: Beispiele aus 2025 und 2026 (Stadt Köln und KVB)',
             head: ['Anlass', 'Zeitraum', 'Gesperrte Zonen'],
             rows: [
+              ['Weihnachtsmärkte 2026', 'ab dem Aufbau bis 23. Dezember, am Heumarkt bis 10. Januar 2027', 'Roncalliplatz, Alter Markt, Heumarkt, Neumarkt, Rudolfplatz und ihre Umgebung'],
               ['11.11.2026', '10. November, 23 Uhr, bis 11. November', 'Altstadt, Chlodwigplatz, Bahnhofsvorplatz und Dom-Umgebung, Zülpicher Strasse und Uni-Wiese, Friesenplatz und Friesenstrasse'],
-              ['Weihnachtsmärkte 2025', 'bis 23. Dezember', 'Roncalliplatz, Alter Markt, Heumarkt, Neumarkt, Rudolfplatz'],
               ['Silvester 2025', '31. Dezember bis Neujahrsmorgen', 'Altstadt vom Hauptbahnhof bis zu den Museen, Rheinboulevard Deutz, Deutzer und Severinsbrücke'],
               ['Strassenkarneval 2026', '12. bis 17. Februar', 'Alter Markt, Heumarkt, Dom, Zülpicher Strasse, Kwartier Latäng, Severinstrasse, Rudolfplatz und mehr'],
               ['gamescom city festival 2026', '28. bis 30. August', 'Rudolfplatz, Hohenzollernring zwischen Brabanter Strasse und Friesenwall'],
             ],
           },
         },
-        '**Am 11.11.2026**, einem Mittwoch, durfte man Leih-Scooter laut KVB vom Vorabend um 23 Uhr bis zum 11. November in sechs Zonen nicht abstellen: in der Altstadt, rund um den Chlodwigplatz, auf dem Bahnhofsvorplatz und rund um den Dom, in zwei Zonen an Zülpicher Strasse und Uni-Wiese sowie an Friesenplatz und Friesenstrasse. Mit Sperren rechnen musst du auch zu den Weihnachtsmärkten und an Karneval 2027 (Weiberfastnacht ist am 4. Februar).',
+        '**Am 11.11.2026**, einem Mittwoch, durfte man Leih-Scooter laut KVB vom Vorabend um 23 Uhr bis zum 11. November in sechs Zonen nicht abstellen: in der Altstadt, rund um den Chlodwigplatz, auf dem Bahnhofsvorplatz und rund um den Dom, in zwei Zonen an Zülpicher Strasse und Uni-Wiese sowie an Friesenplatz und Friesenstrasse. Mit Sperren rechnen musst du auch an Karneval 2027 (Weiberfastnacht ist am 4. Februar).',
         'Auch nach dem Kölsch gelten auf dem Scooter die Promillegrenzen fürs Auto: ab 1,1 Promille ist es eine Straftat, der Führerschein ist dann in der Regel weg; unter 21 oder in der Probezeit gilt 0,0. 2023 standen laut Polizei 83 der 400 in Köln verletzten E-Scooter-Fahrer unter Alkohol.',
       ],
     },
@@ -146,17 +146,17 @@ const guide: Guide = {
       ],
     },
     {
-      heading: 'Ab 2027 nur noch drei Anbieter? Was die Stadt plant',
+      heading: 'Ab April 2027 nur noch drei Anbieter und 9999 Scooter',
       blocks: [
-        'Seit 2022 brauchen die Anbieter in Köln eine Sondernutzungserlaubnis und zahlen laut Satzung (Fassung vom 10. Juni 2024) 7,10 bis 10,80 € pro Scooter und Monat. Zunächst pendelte sich die Flotte laut Stadt bei 10 000 bis 12 500 Scootern ein; mit zwei neuen Anbietern (Juni 2025 und März 2026) wuchs sie auf fast 20 000. Für 2027 plant die Verwaltung deshalb ein Auswahlverfahren:',
+        'Seit 2022 brauchen die Anbieter in Köln eine Sondernutzungserlaubnis und zahlen laut Satzung (Fassung vom 10. Juni 2024) 7,10 bis 10,80 € pro Scooter und Monat. Zunächst pendelte sich die Flotte laut Stadt bei 10 000 bis 12 500 Scootern ein; mit zwei neuen Anbietern (Juni 2025 und März 2026) wuchs sie auf fast 20 000. Bisher bekommen die Anbieter monatliche Erlaubnisse ohne Obergrenze. Am 20. November 2026 hat die Stadt deshalb ein Auswahlverfahren gestartet:',
         {
           list: [
-            'höchstens 9000 bis 10 000 Scooter, rund die Hälfte von heute;',
-            'voraussichtlich drei Anbieter, ausgewählt nach Punkten etwa für Personal, Umgang mit Beschwerden und Abstellen;',
-            'Genehmigungen ab 1. Januar 2027 für ein bis zwei Jahre, ohne neue Anbieter in dieser Zeit.',
+            'Bewerbungen nimmt sie bis zum 20. Dezember 2026 an, abschliessen will sie das Verfahren am 19. Februar 2027;',
+            'die drei Anbieter mit den meisten Punkten für Abstellen, Fahrbetrieb und Sicherheit, Flottenmanagement sowie Kundenservice und Beschwerden erhalten Erlaubnisse vom 1. April 2027 bis 31. März 2029;',
+            'zusammen dürfen sie 9999 Scooter verleihen, jeder bis zu 3333, rund die Hälfte von heute.',
           ],
         },
-        'Veröffentlichen wollte die Verwaltung das Verfahren Ende September 2026. Der Mobilitätsausschuss des Rats vertagte am 22. September aber ihre Mitteilung dazu ebenso wie einen Antrag der Linken zu E-Scootern auf seine Sitzung am 24. November. In Frankfurt verleihen nach einem solchen Verfahren seit Juli 2026 nur noch drei Anbieter: [E-Scooter in Frankfurt](guide:frankfurt). Ein komplettes Verbot liesse das Landesrecht kaum zu: Nach dem Fahrrad- und Nahmobilitätsgesetz von NRW sollen kommunale Satzungen E-Scooter nicht so einschränken, dass ihr Angebot dadurch verhindert wird.',
+        'Wer zum Zug kommt, steht noch nicht fest. Mit den neuen Erlaubnissen muss am Ende jeder Fahrt ein Foto zeigen, dass der Scooter richtig steht. In Frankfurt verleihen nach einem solchen Verfahren seit Juli 2026 nur noch drei Anbieter: [E-Scooter in Frankfurt](guide:frankfurt). Ein komplettes Verbot liesse das Landesrecht kaum zu: Nach dem Fahrrad- und Nahmobilitätsgesetz von NRW sollen kommunale Satzungen E-Scooter nicht so einschränken, dass ihr Angebot dadurch verhindert wird.',
       ],
     },
     {
@@ -175,19 +175,19 @@ const guide: Guide = {
   faq: [
     {
       question: 'Welche E-Scooter-App kann ich in Köln nutzen?',
-      answer: 'Die von Bolt, Dott, Lime, RideMovi, Ryde oder Voi: Diese sechs Anbieter vermieten laut Stadt in Köln E-Scooter. Einen Führerschein brauchst du nicht, aber du musst 18 sein. Wo gerade ein freier Scooter steht, zeigt die [Live-Karte von Köln](map:de:Köln).',
+      answer: 'Die von Bolt, Dott, Lime, RideMovi, Ryde oder Voi: Diese sechs Anbieter vermieten laut Stadt in Köln E-Scooter. Einen Führerschein brauchst du nicht; Bolt, Dott und Ryde vermieten nur ab 18, RideMovi mit Zustimmung eines Elternteils ab 16. Wo gerade ein freier Scooter steht, zeigt die [Live-Karte von Köln](map:de:Köln).',
     },
     {
       question: 'Wie viel kosten zehn Minuten E-Scooter in Köln?',
-      answer: 'Bei Voi 3 € (0,30 € pro Minute, Entsperren gratis), bei Dott 4 € (1 € Entsperren plus 0,30 € pro Minute), Stand November 2026. Bolt, Lime, RideMovi und Ryde zeigen ihren Preis in der App.',
+      answer: 'Bei Voi und bei Dott je 3 € (0,30 € pro Minute, Entsperren gratis), Stand Dezember 2026. Bolt, Lime, RideMovi und Ryde zeigen ihren Preis in der App.',
     },
     {
       question: 'Welcher E-Scooter-Anbieter ist in Köln am günstigsten?',
-      answer: 'Von Voi und Dott ist Voi günstiger: Beide verlangen 0,30 € pro Minute, Voi aber nichts fürs Entsperren. 10 Minuten kosten bei Voi 3 €, bei Dott 4 €, 20 Minuten 6 € und 7 € (Stand November 2026).',
+      answer: 'Voi und Dott kosten gleich viel: Beide verlangen 0,30 € pro Minute und nichts fürs Entsperren, 10 Minuten kosten also 3 €, 20 Minuten 6 € (Stand Dezember 2026). Bolt nennt für Deutschland Minutenpreise ab 0,15 € plus eine Freischaltgebühr, je nach Stadt; Lime, RideMovi und Ryde zeigen ihren Preis in der App.',
     },
     {
       question: 'Gibt es in Köln ein E-Scooter-Verbot?',
-      answer: 'Nein, und ein komplettes Verbot liesse das NRW-Landesrecht kaum zu. Die Stadt will die Flotte aber ab 2027 auf 9000 bis 10 000 Scooter von voraussichtlich drei Anbietern halbieren. Verboten sind E-Scooter in Bahnen und Bussen der KVB.',
+      answer: 'Nein, und ein komplettes Verbot liesse das NRW-Landesrecht kaum zu. Ab 1. April 2027 dürfen aber nur noch drei Anbieter zusammen 9999 Scooter verleihen, rund halb so viele wie heute; bewerben können sie sich bis zum 20. Dezember 2026. Verboten sind E-Scooter in Bahnen und Bussen der KVB.',
     },
     {
       question: 'Darf ich an Karneval mit dem E-Scooter fahren?',
@@ -200,8 +200,11 @@ const guide: Guide = {
   ],
   sources: [
     { title: 'Stadt Köln: Häufig gestellte Fragen zu E-Scootern', url: 'https://www.stadt-koeln.de/artikel/68437/index.html' },
-    { title: 'Stadt Köln, Mitteilung 1701/2026: E-Scooter-Sharing und Zulassungsverfahren ab 2027 (PDF)', url: 'https://ratsinformation.stadt-koeln.de/getfile.asp?id=1099681&type=do' },
-    { title: 'Stadt Köln: Tagesordnung des Mobilitätsausschusses, 24. November 2026', url: 'https://ratsinformation.stadt-koeln.de/si0057.asp?__ksinr=34413' },
+    { title: 'Stadt Köln: Öffentliche Bekanntmachung zum E-Scooter-Auswahlverfahren, 20. November 2026 (PDF)', url: 'https://www.stadt-koeln.de/mediaasset/content/bekanntmachungen/2026/2026.11.20_0220-01_auswahlverfahren_e-scooter.pdf' },
+    { title: 'Stadt Köln: Auswahlverfahren für Verleihfirmen von E-Scootern', url: 'https://www.stadt-koeln.de/leben-in-koeln/verkehr/mobilitaet/auswahlverfahren-fuer-verleihfirmen-von-e-scootern' },
+    { title: 'Stadt Köln: Köln halbiert E-Scooter-Flotte ab April 2027 (20. November 2026)', url: 'https://www.stadt-koeln.de/politik-und-verwaltung/presse/mitteilungen/28798/index.html' },
+    { title: 'Stadt Köln, Mitteilung 1701/2026: E-Scooter-Sharing und geplantes Zulassungsverfahren, September 2026 (PDF)', url: 'https://ratsinformation.stadt-koeln.de/getfile.asp?id=1099681&type=do' },
+    { title: 'Stadt Köln: Adventsverkehr 2026, mit den Sperrzonen für Leihfahrzeuge an den Weihnachtsmärkten (17. November 2026)', url: 'https://www.stadt-koeln.de/politik-und-verwaltung/presseservice/adventsverkehr-2026-entspannt-die-koelner-innenstadt' },
     { title: 'Stadt Köln: Ausweitung der Abstellverbotszonen und feste Rückgabeorte (9. August 2021)', url: 'https://www.stadt-koeln.de/politik-und-verwaltung/presse/mitteilungen/23694/index.html' },
     { title: 'Stadt Köln: Netz von Mobilstationen vergrössert und verdichtet (21. November 2025)', url: 'https://www.stadt-koeln.de/politik-und-verwaltung/presse/mitteilungen/28061/index.html' },
     { title: 'Stadt Köln: Sondernutzungssatzung, Fassung vom 10. Juni 2024 (PDF)', url: 'https://www.stadt-koeln.de/mediaasset/content/satzungen/sondernutzungssatzung_10_06_2024.pdf' },
@@ -214,6 +217,9 @@ const guide: Guide = {
     { title: 'Voi: Tarif und Zonen für Köln in den offenen Daten (NeTEx)', url: 'https://api.voiapp.io/gbfs/open/v1/240/netex.xml' },
     { title: 'Bolt: E-Scooter mieten in Deutschland, Tarife', url: 'https://bolt.eu/de-de/scooters/' },
     { title: 'Bolt: Nutzungsbedingungen für E-Fahrzeuge, gültig ab 1. Dezember 2026', url: 'https://bolt.eu/de-de/legal/micromobility/tnc-e-vehicles/' },
+    { title: 'Ryde: Geschäftsbedingungen für Deutschland', url: 'https://www.ryde-technology.com/terms-conditions-germany' },
+    { title: 'RideMovi: Nutzung unter 18 Jahren', url: 'https://www.ridemovi.com/de/informative/unter-18-jahren' },
+    { title: 'Bussgeldkatalog (BKatV), Anlage mit den Regelsätzen', url: 'https://www.gesetze-im-internet.de/bkatv_2013/anlage.html' },
     { title: 'WDR: Freiwillige ziehen E-Scooter aus dem Rhein (18. Juli 2026)', url: 'https://www1.wdr.de/nrw/koeln/e-scooter-koeln-rhein-bergung-100.html' },
     { title: 'Polizei Köln: Bierdeckel-Kampagne und Zahlen für 2023 (Englisch)', url: 'https://koeln.polizei.nrw/en/have-a-drink-then-leave-the-e-scooter' },
     { title: 'about-drinks: Kampagne von Mühlen Kölsch und Polizei (14. August 2026)', url: 'https://www.about-drinks.com/muehlen-koelsch-und-polizei-koeln-werben-fuer-mehr-verkehrssicherheit-bei-e-scootern/' },
