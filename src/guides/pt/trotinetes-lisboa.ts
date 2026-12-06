@@ -18,7 +18,7 @@ const guide: Guide = {
       blocks: [
         'Em novembro de 2026, há três operadores de trotinetes partilhadas em Lisboa: a **Bolt**, a **Lime** e a **Bird**.',
         'Lisboa não tem um regulamento para as trotinetes partilhadas: as regras vêm de um acordo de colaboração entre a Câmara e os operadores, de 9 de janeiro de 2023, reforçado em 2025 com novas restrições de circulação e estacionamento. O acordo fixa também um limite sazonal por operador: até 1750 veículos de 1 de abril a 31 de outubro e até 1500 de 1 de novembro a 31 de março, números que a Câmara pode rever.',
-        'Segundo o vice-presidente da Câmara, Gonçalo Reis, a cidade chegou a ter 15 mil trotinetes partilhadas, reduzidas para cerca de cinco mil (outubro de 2026). O [mapa de Lisboa](map:pt:Lisboa) mostra as trotinetes livres agora, de todos os operadores.',
+        'Segundo o vice-presidente da Câmara, Gonçalo Reis, a cidade chegou a ter 15 mil trotinetes partilhadas, reduzidas para cerca de cinco mil (abril de 2026). O [mapa de Lisboa](map:pt:Lisboa) mostra as trotinetes livres agora, de todos os operadores.',
       ],
     },
     {
@@ -187,6 +187,7 @@ const guide: Guide = {
     { title: 'Metropolitano de Lisboa: como utilizar o metro', url: 'https://www.metrolisboa.pt/viajar/como-utilizar-o-metro/' },
     { title: 'CP: bicicletas e trotinetes nos comboios (em inglês)', url: 'https://www.cp.pt/info/w/bikes-and-scooters' },
     { title: 'Observador: Câmara de Lisboa aprova suspensão das trotinetes partilhadas, 21 de outubro de 2026', url: 'https://observador.pt/2026/10/21/camara-de-lisboa-aprova-suspensao-das-trotinetes-partilhadas-livre-e-il-votaram-contra/' },
+    { title: 'Renascença: Lisboa com menos trotinetes. São agora cerca de cinco mil na cidade, 16 de abril de 2026', url: 'https://rr.pt/noticia/pais/2026/04/16/lisboa-com-menos-trotinetes-sao-agora-cerca-de-cinco-mil-na-cidade/467147/' },
     { title: 'Jornal Económico: «Queremos as trotinetes removidas até ao final de janeiro», afirma Gonçalo Reis, 16 de outubro de 2026', url: 'https://jornaleconomico.sapo.pt/noticias/queremos-as-trotinetes-removidas-ate-ao-final-de-janeiro-afirma-goncalo-reis-que-garante-que-nao-havera-indemnizacoes/' },
     { title: 'Jornal Económico: Bolt diz estar disponível para discutir com a autarquia modelo para manter as trotinetes em Lisboa, 23 de outubro de 2026', url: 'https://jornaleconomico.sapo.pt/noticias/bolt-diz-estar-disponivel-para-discutir-com-a-autarquia-modelo-para-manter-as-trotinetes-em-lisboa/' },
     { title: 'DN/Lusa: ACP satisfeito com suspensão de trotinetes partilhadas em Lisboa, 19 de outubro de 2026', url: 'https://www.dn.pt/local-geral/acp-satisfeito-com-suspenso-de-trotinetes-partilhadas-em-lisboa' },
