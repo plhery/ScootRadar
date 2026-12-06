@@ -59,6 +59,7 @@ import coimbraPt from './pt/trotinetes-coimbra';
 import howToRentEs from './es/alquilar-patinete-electrico';
 import howToRentIs from './is/leigja-rafskutu';
 import marseilleFr from './fr/trottinette-electrique-marseille';
+import marseilleEn from './en/e-scooters-marseille';
 import bristolEn from './en/e-scooters-bristol';
 import bordeauxFr from './fr/trottinette-electrique-bordeaux';
 import stuttgartDe from './de/e-scooter-stuttgart';
@@ -504,6 +505,7 @@ export const GUIDES: readonly Guide[] = [
   parisFr,
   lyonFr,
   marseilleFr,
+  marseilleEn,
   bordeauxFr,
   lilleFr,
   grenobleFr,
