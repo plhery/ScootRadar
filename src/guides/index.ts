@@ -424,6 +424,7 @@ import vinaDelMarEn from './en/e-scooters-vina-del-mar';
 import coquitlamEn from './en/e-scooters-coquitlam';
 import faroPt from './pt/trotinetes-faro';
 import hanoverEn from './en/e-scooters-hanover';
+import busanEn from './en/e-scooters-busan';
 
 export const GUIDES: readonly Guide[] = [
   swissRulesEn,
@@ -654,6 +655,7 @@ export const GUIDES: readonly Guide[] = [
   florianopolisEn,
   bucharestEn,
   seoulEn,
+  busanEn,
   poznanEn,
   tallinnEn,
   curitibaEn,
