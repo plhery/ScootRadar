@@ -535,6 +535,12 @@
 <priority>0.7</priority>
 </url>
 <url>
+<loc>https://scootradar.com/guides/e-scooters-abu-dhabi</loc>
+<lastmod>2026-12-06T00:00:00.000Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
 <loc>https://scootradar.com/guides/e-scooters-tel-aviv</loc>
 <lastmod>2026-10-23T00:00:00.000Z</lastmod>
 <changefreq>monthly</changefreq>
@@ -857,7 +863,19 @@
 </url>
 <url>
 <loc>https://scootradar.com/fr/guides/trottinette-electrique-marseille</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://scootradar.com/guides/e-scooters-marseille" />
+<xhtml:link rel="alternate" hreflang="fr" href="https://scootradar.com/fr/guides/trottinette-electrique-marseille" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://scootradar.com/guides/e-scooters-marseille" />
 <lastmod>2026-10-13T00:00:00.000Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://scootradar.com/guides/e-scooters-marseille</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://scootradar.com/guides/e-scooters-marseille" />
+<xhtml:link rel="alternate" hreflang="fr" href="https://scootradar.com/fr/guides/trottinette-electrique-marseille" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://scootradar.com/guides/e-scooters-marseille" />
+<lastmod>2026-12-06T00:00:00.000Z</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
@@ -1007,7 +1025,19 @@
 </url>
 <url>
 <loc>https://scootradar.com/nl/gidsen/deelstep-antwerpen</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://scootradar.com/guides/e-scooters-antwerp" />
+<xhtml:link rel="alternate" hreflang="nl" href="https://scootradar.com/nl/gidsen/deelstep-antwerpen" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://scootradar.com/guides/e-scooters-antwerp" />
 <lastmod>2026-11-07T00:00:00.000Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://scootradar.com/guides/e-scooters-antwerp</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://scootradar.com/guides/e-scooters-antwerp" />
+<xhtml:link rel="alternate" hreflang="nl" href="https://scootradar.com/nl/gidsen/deelstep-antwerpen" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://scootradar.com/guides/e-scooters-antwerp" />
+<lastmod>2026-12-06T00:00:00.000Z</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
@@ -1659,7 +1689,19 @@
 </url>
 <url>
 <loc>https://scootradar.com/it/guide/monopattini-sharing-milano</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://scootradar.com/guides/e-scooters-milan" />
+<xhtml:link rel="alternate" hreflang="it" href="https://scootradar.com/it/guide/monopattini-sharing-milano" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://scootradar.com/guides/e-scooters-milan" />
 <lastmod>2026-10-25T00:00:00.000Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://scootradar.com/guides/e-scooters-milan</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://scootradar.com/guides/e-scooters-milan" />
+<xhtml:link rel="alternate" hreflang="it" href="https://scootradar.com/it/guide/monopattini-sharing-milano" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://scootradar.com/guides/e-scooters-milan" />
+<lastmod>2026-12-06T00:00:00.000Z</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
@@ -1737,7 +1779,19 @@
 </url>
 <url>
 <loc>https://scootradar.com/de/ratgeber/e-scooter-wien</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://scootradar.com/guides/e-scooters-vienna" />
+<xhtml:link rel="alternate" hreflang="de" href="https://scootradar.com/de/ratgeber/e-scooter-wien" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://scootradar.com/guides/e-scooters-vienna" />
 <lastmod>2026-10-25T00:00:00.000Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://scootradar.com/guides/e-scooters-vienna</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://scootradar.com/guides/e-scooters-vienna" />
+<xhtml:link rel="alternate" hreflang="de" href="https://scootradar.com/de/ratgeber/e-scooter-wien" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://scootradar.com/guides/e-scooters-vienna" />
+<lastmod>2026-12-06T00:00:00.000Z</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
