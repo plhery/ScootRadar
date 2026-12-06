@@ -62,6 +62,7 @@ import marseilleFr from './fr/trottinette-electrique-marseille';
 import bristolEn from './en/e-scooters-bristol';
 import bordeauxFr from './fr/trottinette-electrique-bordeaux';
 import stuttgartDe from './de/e-scooter-stuttgart';
+import stuttgartEn from './en/e-scooters-stuttgart';
 import winterthurDe from './de/e-trottinett-winterthur';
 import tenerifeEn from './en/e-scooters-tenerife';
 import tenerifeEs from './es/alquiler-patinete-electrico-tenerife-sur';
@@ -481,6 +482,7 @@ export const GUIDES: readonly Guide[] = [
   frankfurtDe,
   frankfurtEn,
   stuttgartDe,
+  stuttgartEn,
   dusseldorfDe,
   dusseldorfEn,
   hanoverDe,
