@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Seoul: who rents them, the licence you need, where to ride and what gets towed',
   lede: 'E-scooters in Seoul, the “kickboards” (킥보드) of Korean signs, are rented from Beam, Kickgoing, Xingxing and Swing, each in its own app, which shows the price before you unlock. You need a driving licence that covers motorised bicycles (mopeds), and a helmet; no passengers. A visitor’s International Driving Permit counts only for the classes written on it, so check with the operator first. Ride on the cycle path or at the right-hand edge of the road, never on the pavement. Five crowded streets, Hongdae’s Red Road among them, are closed to e-scooters in their signed hours. Park in a PM parking zone or a side street: a scooter left on the pavement or where parking is banned can be towed as soon as someone reports it.',
   published: '2026-10-26',
-  updated: '2026-10-26',
+  updated: '2026-12-06',
   city: 'kr:Seoul',
   sections: [
     {
@@ -19,13 +19,13 @@ const guide: Guide = {
         'The map shows four companies’ scooters in Seoul:',
         {
           list: [
-            '**Beam**, with about 5,300.',
-            '**Kickgoing**, with about 4,900.',
-            '**Xingxing** (씽씽), with about 4,900. Kickgoing and Xingxing are run by the same company, PUMP, their websites show.',
-            '**Swing**, with about 560, nearly all in Geumcheon-gu.',
+            '**Beam**.',
+            '**Kickgoing**.',
+            '**Xingxing** (씽씽). Kickgoing and Xingxing are run by the same company, PUMP, their websites show.',
+            '**Swing**, mostly in Geumcheon-gu.',
           ],
         },
-        'That made about 15,700 on the [Seoul map](map:kr:Seoul) at 02:41 on Monday 26 October 2026, Seoul time: a snapshot, not a fleet size. Between 04:00 and 04:15 most stood in Gangnam (about 3,900), Songpa (2,900), Mapo (2,400), Seocho (1,500) and Gangdong (1,200).',
+        'See where they stand now on the [Seoul map](map:kr:Seoul).',
         'Seoul also has its Ttareungyi (따릉이) public bikes, and Swing and others rent e-bikes. In June 2021 the city counted 14 companies running 55,499 shared e-scooters.',
         'New to shared scooters? See [how to rent an e-scooter](guide:how-to-rent).',
       ],
@@ -55,7 +55,7 @@ const guide: Guide = {
       heading: 'Where can you ride in Seoul? Cycle paths, kickboard-free streets and the Han River',
       blocks: [
         '**On the road.** Use the cycle path where there is one; where there is none, keep to the right-hand edge of the road. The pavement is for pedestrians unless a sign lets bicycles on it: riding there otherwise costs ₩30,000. Don’t ride two abreast, and get off and walk the scooter over a pedestrian crossing.',
-        '**Kickboard-free streets** (킥보드 없는 거리). Seoul and the Seoul Metropolitan Police Agency ban e-scooters, self-balancing boards and throttle-only e-bikes from five crowded streets, signed with the section and hours. Riding through costs ₩30,000 and 15 penalty points (₩60,000 and 30 points in a children’s protection zone), though officers may just warn you, and scooters left nearby where parking is banned are towed:',
+        '**Kickboard-free streets** (킥보드 없는 거리). Seoul and the Seoul Metropolitan Police Agency ban e-scooters, self-balancing boards and throttle-only e-bikes from five crowded streets, signed with the section and hours. Riding through costs ₩30,000 and 15 penalty points (₩60,000 and 30 points in a children’s protection zone from 08:00 to 20:00), though officers may just warn you, and scooters left nearby where parking is banned are towed:',
         {
           list: [
             '**Hongdae Red Road** (Mapo-gu, 1.3 km) and **the Banpo academy street** (Seocho-gu, 2.3 km), every day from 12:00 to 23:00: Korea’s first, on trial from 16 May 2025 and permanent since 30 September 2026.',
@@ -76,10 +76,10 @@ const guide: Guide = {
     {
       heading: 'Korea’s e-scooter rules in 2026',
       blocks: [
-        'The national Road Traffic Act (도로교통법) sets the riding rules, and its Enforcement Decree the on-the-spot penalties (범칙금) and fines (과태료), as in force on 26 October 2026. Rental companies need no national permit: a 2024 bill that would make them register with their local authority had not become law by then.',
+        'The national Road Traffic Act (도로교통법) sets the riding rules, and its Enforcement Decree the on-the-spot penalties (범칙금) and fines (과태료), as in force on 3 December 2026. Rental companies need no national permit. In December 2025 the National Assembly’s transport committee passed a PM Act that would make them register and cap their scooters at 20 km/h. After the Constitutional Court upheld the licence requirement on 18 December, the committee took the bill back in January 2026 to write the licence in. The reworked draft was due before a subcommittee on 11 November 2026 and was still pending later that month: it is not law.',
         {
           table: {
-            caption: 'E-scooter rules in Seoul on 26 October 2026, with the penalty and who sets it',
+            caption: 'E-scooter rules in Seoul on 6 December 2026, with the penalty and who sets it',
             head: ['Rule', 'What applies', 'Penalty', 'Who sets it'],
             rows: [
               ['Licence', 'Valid for motorised bicycles; an IDP only for the classes written on it', '₩100,000', 'State: Road Traffic Act arts. 43 and 96; Decree art. 93'],
@@ -89,7 +89,7 @@ const guide: Guide = {
               ['Alcohol', 'Limit 0.03% blood alcohol', '₩100,000; ₩130,000 for refusing a breath test', 'State: Road Traffic Act art. 44'],
               ['Pavement and signals', 'Cycle path or right-hand edge; obey lights and signs', '₩30,000', 'State: Road Traffic Act arts. 5, 13 and 13-2'],
               ['Lights', 'Lights or reflective gear at night', '₩10,000', 'State: Road Traffic Act art. 50(9)'],
-              ['Kickboard-free streets', 'No riding in the signed hours', '₩30,000 and 15 points; ₩60,000 and 30 in a children’s zone', 'City with the Seoul police; penalty under Decree art. 93'],
+              ['Kickboard-free streets', 'No riding in the signed hours', '₩30,000 and 15 points; ₩60,000 and 30 in a children’s zone, 08:00–20:00', 'City with the Seoul police, under Road Traffic Act art. 5; penalty under Decree art. 93'],
               ['Parking', 'Parking zone or side street, not the pavement or where parking is banned', 'Tow ₩40,000 plus ₩700 per 30 minutes, charged to the operator', 'City and districts, under the Road Traffic Act'],
               ['Han River parks', 'Roads and cycle paths only', '₩50,000', 'City: Han River parks ordinance, art. 17 and annex 3'],
             ],
@@ -109,7 +109,7 @@ const guide: Guide = {
     {
       heading: 'Goyang, Seongnam, Bucheon and Hanam',
       blocks: [
-        'The towns around Seoul belong to Gyeonggi Province. At 02:41 on 26 October the map showed about 4,900 scooters in [Goyang](map:kr:Goyang), 4,000 in [Seongnam](map:kr:Seongnam), 3,600 in Bucheon and 2,500 in [Hanam](map:kr:Hanam). The same national law applies there; Seoul’s towing rules and kickboard-free streets stop at the city limits.',
+        'The towns around Seoul belong to Gyeonggi Province, and the map shows scooters in [Goyang](map:kr:Goyang), [Seongnam](map:kr:Seongnam), Bucheon and [Hanam](map:kr:Hanam) too. The same national law applies there; Seoul’s towing rules and kickboard-free streets stop at the city limits.',
       ],
     },
     {
@@ -151,11 +151,16 @@ const guide: Guide = {
     },
   ],
   sources: [
-    { title: 'Road Traffic Act (도로교통법), as in force 13 October 2026 (Korean)', url: 'https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=291133&efYd=20261013' },
-    { title: 'Road Traffic Act Enforcement Decree, annexes 6 and 8, as in force 2 October 2026 (Korean)', url: 'https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=290387&efYd=20261002' },
-    { title: 'Ministry of Government Legislation: bill no. 2201222 on personal mobility devices (Korean)', url: 'https://opinion.lawmaking.go.kr/gcom/nsmLmSts/out/2201222/detailRP' },
+    { title: 'Road Traffic Act (도로교통법), as in force 3 December 2026 (Korean)', url: 'https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=286419&efYd=20261203' },
+    { title: 'Road Traffic Act Enforcement Decree, annexes 6, 8 and 10, as in force 3 December 2026 (Korean)', url: 'https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=292037&efYd=20261203' },
+    { title: 'Road Traffic Act Enforcement Rule, annex 28 (penalty points), as in force 3 December 2026 (Korean)', url: 'https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=292555&efYd=20261203' },
+    { title: 'Chungcheong Maeil: PM Act passes the transport committee, 17 December 2025 (Korean)', url: 'https://www.ccdn.co.kr/news/articleView.html?idxno=1054420' },
+    { title: 'Seoul Economic Daily: licence rule upheld, PM Act taken back for review, 12 January 2026 (Korean)', url: 'https://www.sedaily.com/article/14169495' },
+    { title: 'Bloter: transport bills subcommittee to review the PM Act, 11 November 2026 (Korean)', url: 'https://www.bloter.net/news/articleView.html?idxno=678276' },
+    { title: 'MTN: the PM Act still pending in the National Assembly, 24 November 2026 (Korean)', url: 'https://news.mtn.co.kr/article/2026112414322494107' },
     { title: 'Seoul Metropolitan Government: kickboard-free streets from 30 September, 3 September 2026 (Korean)', url: 'https://www.seoul.go.kr/news/news_report.do?nttNo=465251' },
     { title: 'Seoul Metropolitan Government: kickboard-free streets from 16 May 2025 (modified 12 March 2026, Korean)', url: 'https://news.seoul.go.kr/traffic/archives/514266' },
+    { title: 'Seoul Metropolitan Government: the first kickboard-free streets and their legal basis, 13 May 2025 (Korean)', url: 'https://news.seoul.go.kr/traffic/archives/514221' },
     { title: 'Gangnam-gu: Daechi-dong kickboard-free street, 3 September 2026 (Korean)', url: 'https://www.gangnam.go.kr/board/B_000031/1075336/view.do?mid=ID0' },
     { title: 'Seoul Metropolitan Government: towing without a grace period, and residents’ poll, 6 November 2024 (Korean)', url: 'https://mediahub.seoul.go.kr/archives/2012655' },
     { title: 'Seoul Metropolitan Government: reply on towing, 8 November 2025 (Korean)', url: 'https://eungdapso.seoul.go.kr/exp/pub/complaint_pub_vie.do?rceptNo=CB062C1E02848EACE13BAA9A49ABDC16' },
