@@ -236,6 +236,7 @@ import poznanEn from './en/e-scooters-poznan';
 import tallinnEn from './en/e-scooters-tallinn';
 import curitibaEn from './en/e-scooters-curitiba';
 import monterreyEs from './es/scooters-electricos-monterrey';
+import monterreyEn from './en/e-scooters-monterrey';
 import wroclawEn from './en/e-scooters-wroclaw';
 import antalyaEn from './en/e-scooters-antalya';
 import tokyoEn from './en/e-scooters-tokyo';
@@ -691,6 +692,7 @@ export const GUIDES: readonly Guide[] = [
   tallinnEn,
   curitibaEn,
   monterreyEs,
+  monterreyEn,
   wroclawEn,
   antalyaEn,
   tokyoEn,
