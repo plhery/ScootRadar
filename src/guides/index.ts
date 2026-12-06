@@ -189,6 +189,7 @@ import moenchengladbachDe from './de/e-scooter-moenchengladbach';
 import kasselDe from './de/e-scooter-kassel';
 import braunschweigDe from './de/e-scooter-braunschweig';
 import wienDe from './de/e-scooter-wien';
+import viennaEn from './en/e-scooters-vienna';
 import osnabrueckDe from './de/e-scooter-osnabrueck';
 import northamptonEn from './en/e-scooters-northampton';
 import oxfordEn from './en/e-scooters-oxford';
@@ -628,6 +629,7 @@ export const GUIDES: readonly Guide[] = [
   kasselDe,
   braunschweigDe,
   wienDe,
+  viennaEn,
   osnabrueckDe,
   northamptonEn,
   oxfordEn,
