@@ -8,17 +8,18 @@ const guide: Guide = {
   title: 'Monopattini sharing Milano 2026: Dott, Lime, prezzi, sosta',
   description: 'Monopattini sharing a Milano nel 2026: Dott e Lime dopo lo stop a Bird, prezzi, casco da portare, dove parcheggiare, metro ATM, Trenord e multe.',
   headline: 'Monopattini sharing a Milano: operatori, prezzi, parcheggio, metro e multe nel 2026',
-  lede: 'I monopattini sharing a Milano, a ottobre 2026, sono quelli di Dott e Lime: dopo la revoca di Bird, a luglio, sono gli unici due operatori autorizzati dal Comune, con 4.000 mezzi in tutto, secondo la stampa. Per noleggiarli servono 18 anni e, con Dott, un documento d’identità; il casco lo porti tu, perché è obbligatorio per tutti. Il prezzo lo vedi nell’app, e la corsa si chiude solo negli stalli per bici e moto, mai sul marciapiede.',
+  lede: 'I monopattini sharing a Milano, a dicembre 2026, sono quelli di Dott e Lime: dopo la revoca di Bird, il 15 luglio, sono gli unici due operatori autorizzati dal Comune, con 4.000 mezzi in tutto, fino al 15 dicembre 2026; poi un nuovo avviso sceglierà quelli dei tre anni seguenti. Dott chiede 18 anni e un documento d’identità; il casco lo porti tu, perché è obbligatorio per tutti. Il prezzo lo vedi nell’app, e la corsa si chiude solo negli stalli per bici e moto, mai sul marciapiede.',
   published: '2026-10-24',
-  updated: '2026-10-25',
+  updated: '2026-12-06',
   city: 'it:Milano',
   sections: [
     {
       heading: 'Quali monopattini in sharing ci sono a Milano',
       blocks: [
-        'A ottobre 2026 gli operatori autorizzati dal Comune sono due, **Dott** e **Lime**, «con un totale di 4.000 mezzi disponibili in città»: lo riportavano il 16 luglio 2026 MilanoPost e Il Giornale, riprendendo la nota del Comune sulla revoca di Bird.',
-        'Sabato 24 ottobre 2026 alle 13:26 sulla [mappa intorno a Milano](map:it:Milano), Sesto San Giovanni compreso, c’erano circa 1.500 monopattini Dott, una fotografia di quel momento; domenica 25 ottobre verso le 15 quelli di Lime erano circa 2.700 all’ultimo conteggio, sulla stessa area. Non sono le flotte. Dott e Lime noleggiano anche bici elettriche.',
-        'Il quadro è un avviso pubblico del Comune del 2023: al massimo 6.000 monopattini, in offerte da 2.000 per operatore, per tre anni (MilanoToday, dicembre 2023), con autorizzazioni dal 16 dicembre 2023 a dicembre 2026 (Il Giorno, marzo 2024).',
+        'Gli operatori autorizzati dal Comune sono due, **Dott** e **Lime**, «con un totale di 4.000 mezzi disponibili in città»: lo ha scritto il Comune il 15 luglio 2026, nella nota sulla revoca di Bird.',
+        'La [mappa intorno a Milano](map:it:Milano), Sesto San Giovanni compreso, mostra i monopattini di Dott e di Lime. Dott e Lime noleggiano anche bici elettriche.',
+        'Il quadro è un avviso pubblico del Comune del 2023: al massimo 6.000 monopattini, in offerte da 2.000 per operatore, per tre anni (MilanoToday, dicembre 2023): le autorizzazioni vanno dal 16 dicembre 2023 al 15 dicembre 2026, dice l’avviso.',
+        '**Il nuovo avviso.** Il 28 novembre 2026 la Giunta ha approvato le linee di indirizzo di un nuovo avviso pubblico, per **36 mesi**: di nuovo **6.000** monopattini, con 18.000 bici. Ogni operatore dovrà realizzare **100 aree di sosta** per ogni tipo di mezzo che mette in strada, nei posti indicati dal Comune. Nei monitoraggi semestrali di AMAT, tra le penalità più gravi c’è il mancato rispetto del limite di velocità dei monopattini, controllato via GPS. Gli operatori dei prossimi tre anni usciranno da quell’avviso.',
         {
           table: {
             caption: 'Gli operatori a Milano dall’avviso 2023, secondo la stampa',
@@ -39,7 +40,7 @@ const guide: Guide = {
         {
           steps: [
             'Trova il Dott o il Lime più vicino sulla [mappa di Milano](map:it:Milano).',
-            'Iscriviti nell’app con una carta: Dott e Lime chiedono **18 anni**, non la patente. Dott vuole anche un documento d’identità: a Milano è obbligatorio.',
+            'Iscriviti nell’app con una carta: Dott chiede **18 anni**, non la patente, e un documento d’identità, che a Milano è obbligatorio.',
             'Metti il casco e controlla il contrassegno, sul parafango posteriore o davanti al piantone dello sterzo.',
             'Inquadra il QR code e guida su strada o su pista ciclabile, mai sul marciapiede.',
             'Chiudi il noleggio in uno stallo per bici o moto indicato dall’app e scatta la foto di fine corsa, obbligatoria.',
@@ -78,7 +79,7 @@ const guide: Guide = {
       blocks: [
         'A Milano il monopattino va sulle strade urbane dove possono andare le bici, dicono le condizioni di Dott citando la delibera del Comune, e sulle piste ciclabili; mai sul marciapiede. La legge nazionale aggiunge il limite di 20 km/h, che scende a 6 km/h nelle aree pedonali.',
         'Su OpenStreetMap, la mappa libera, sono segnate come pedonali, almeno in parte, piazza del Duomo, via Dante, piazza della Scala, piazza San Babila, corso Como e via Paolo Sarpi, e ai Navigli tratti dell’alzaia Naviglio Grande e di Ripa di Porta Ticinese: fanno fede i cartelli.',
-        'Nel **Parco Nord Milano** il monopattino entra solo nei giorni feriali, mai la domenica e nei festivi, e solo sui percorsi asfaltati, a 15 km/h al massimo e con una persona sola. Lo stabilisce il regolamento del parco (testo vigente al 29 maggio 2025); la sanzione va da 60 a 180 euro.',
+        'Nel **Parco Nord Milano** il monopattino entra solo se ha i freni o è limitato a 15 km/h, solo nei giorni feriali, mai la domenica e nei festivi, solo sui percorsi asfaltati e con una persona sola. Lo stabilisce il regolamento del parco (testo vigente al 29 maggio 2025): la sanzione va da 60 a 180 euro sui percorsi e da 100 a 300 euro su prati e aree non pavimentate.',
         'Di sera, da mezz’ora dopo il tramonto, la legge chiede le luci accese e il giubbotto o le bretelle retroriflettenti.',
       ],
     },
@@ -88,12 +89,12 @@ const guide: Guide = {
         'Con un biglietto o un abbonamento ATM porti gratis il tuo monopattino, elettrico o a spinta. Le regole sono quelle dell’opuscolo «Bici sui mezzi» di ATM (novembre 2024):',
         {
           list: [
-            '**Metro**: sempre ammesso, aperto o piegato. In stazione lo porti a mano, sulle scale fisse in spalla, mai su scale e tappeti mobili (l’ascensore va bene), e passi dal varco con il simbolo della bici. Su M1, M2 e M3 sali nella seconda o nella quinta carrozza, al massimo 4 per porta; su M4 e M5 nella prima o nell’ultima, al massimo 6 per treno.',
+            '**Metro**: ammesso, aperto o piegato, tranne dall’1 al 24 dicembre. In stazione lo porti a mano, sulle scale fisse in spalla, mai su scale e tappeti mobili (l’ascensore va bene), e passi dal varco con il simbolo della bici. Su M1, M2 e M3 sali nella seconda o nella quinta carrozza, al massimo 4 per porta; su M4 e M5 nella prima o nell’ultima, al massimo 6 per treno.',
             '**Tram, bus e filobus**: solo un monopattino pieghevole, chiuso, al massimo 80×110×40 cm, a qualunque ora.',
             '**Tram 4, 7 e 31**: in via sperimentale, sui tram con il simbolo della bici, anche aperto: nei feriali fino alle 7 e dalle 20, tutto il giorno nel fine settimana e nei festivi; al massimo 2 per tram, dalle porte 3 e 4.',
           ],
         },
-        '**A dicembre.** La pagina di ATM, letta il 24 ottobre 2026, ammette bici e mezzi di micromobilità in metro tutti i giorni «tranne dall’1 al 24 dicembre»; l’opuscolo dice «sempre» e rimanda al sito. In quei giorni controlla prima.',
+        '**A dicembre.** La pagina di ATM ammette bici e mezzi di micromobilità in metro «tutti i giorni, dall’inizio al termine del servizio, tranne dall’1 al 24 dicembre»; l’opuscolo dice «sempre» e rimanda al sito per le variazioni di calendario.',
         'La M4 arriva all’aeroporto di Linate; con le carrozze troppo piene, ATM può sospendere il trasporto.',
         'Sui treni **Trenord**, Malpensa Express compreso, è sempre gratis il trasporto di «monopattini pieghevoli, opportunamente ripiegati» e di mezzi non più grandi di 80×120×45 cm, dice la pagina di Trenord. Le condizioni di trasporto (settembre 2026) chiedono di salire con il monopattino spento e, se pieghevole, chiuso, e di metterlo sotto il sedile o tra due sedili.',
         'Un monopattino in sharing non si piega e, finché non chiudi la corsa, paghi: chiudila prima di entrare in stazione.',
@@ -126,7 +127,7 @@ const guide: Guide = {
     {
       heading: 'Consigli pratici: fuori Milano e alternative',
       blocks: [
-        '**Fuori Milano.** A [Monza](map:it:Monza) la mappa mostrava circa 220 monopattini Dott quel sabato alle 13:26; in centro, dicono le condizioni di Dott, si parcheggia solo nei punti dell’app. A Sesto San Giovanni il Comune ha autorizzato Dott e Lime per tre anni, in via sperimentale e con stalli fissi, riportava Il Giorno a luglio 2025.',
+        '**Fuori Milano.** A [Monza](map:it:Monza) ci sono i monopattini Dott; in centro, dicono le condizioni di Dott, si parcheggia solo nei punti dell’app. A Sesto San Giovanni il Comune ha autorizzato Dott e Lime per tre anni, in via sperimentale e con stalli fissi, riportava Il Giorno a luglio 2025.',
         '**Alternative.** BikeMi, il bike sharing a stazioni: 5.430 bici in 325 stazioni, dalle 6 alle 2. L’abbonamento costa 4,50 euro al giorno, 9 a settimana o 36 l’anno (24 con l’annuale ATM); la bici classica è gratis per 30 minuti, quella elettrica costa 0,25 euro.',
       ],
     },
@@ -146,7 +147,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Quali monopattini in sharing ci sono a Milano?',
-      answer: 'A ottobre 2026 Dott e Lime: secondo la stampa sono gli unici due operatori autorizzati dal Comune, con 4.000 mezzi in tutto. Bird non c’è più: a luglio 2026 il Comune gli ha revocato l’autorizzazione per i mezzi senza contrassegno.',
+      answer: 'A dicembre 2026 Dott e Lime, gli unici due operatori autorizzati dal Comune, con 4.000 mezzi in tutto. Bird non c’è più: il 15 luglio 2026 il Comune gli ha revocato l’autorizzazione per i mezzi senza contrassegno. Le autorizzazioni dell’avviso 2023 scadono il 15 dicembre 2026, e il Comune prepara un nuovo avviso per i tre anni seguenti.',
     },
     {
       question: 'Quanto costa noleggiare un monopattino a Milano?',
@@ -166,6 +167,9 @@ const guide: Guide = {
     },
   ],
   sources: [
+    { title: 'Comune di Milano: revocata l’autorizzazione a Bird (15 luglio 2026)', url: 'https://www.comune.milano.it/w/mobilit%C3%A0.-monopattini-in-sharing-comune-revoca-l-autorizzazione-a-bird-per-mancato-rispetto-delle-normative' },
+    { title: 'Comune di Milano: biciclette e monopattini in sharing, arriva il nuovo bando (28 novembre 2026)', url: 'https://www.comune.milano.it/w/mobilit%C3%A0.-biciclette-e-monopattini-in-sharing-arriva-il-nuovo-bando' },
+    { title: 'Comune di Milano: avviso pubblico per i monopattini in sharing, dal 16 dicembre 2023 al 15 dicembre 2026 (PDF)', url: 'https://servizi.comune.milano.it/documents/20121/107206998/Avviso+Pubblico+Monopattini+Sharing.pdf/3af48fec-0123-1228-4e9a-413d0c296932?t=1689770686986' },
     { title: 'MilanoPost: il Comune revoca l’autorizzazione a Bird (16 luglio 2026)', url: 'https://www.milanopost.info/2026/07/16/mobilita-monopattini-in-sharing-comune-revoca-lautorizzazione-a-bird-per-mancato-rispetto-delle-normative/' },
     { title: 'Il Giorno: revocata l’autorizzazione a Bird (16 luglio 2026)', url: 'https://www.ilgiorno.it/milano/cronaca/monopattini-bird-revocata-autorizzazione-n1hykl7g' },
     { title: 'Il Giornale: 421 multe e stop a Bird (16 luglio 2026)', url: 'https://www.ilgiornale.it/news/monopattini-senza-targa-gi-421-sanzioni-e-giunta-ferma-bird-2694164.html' },
@@ -181,6 +185,7 @@ const guide: Guide = {
     { title: 'Trenord: condizioni di trasporto (settembre 2026, PDF)', url: 'https://www.trenord.it/fileadmin/contenuti/TRENORD/4-Info_e_assistenza/Informazioni_utili/Condizioni_di_trasporto/Condizioni_di_trasporto_IN_VIGORE/TND_CGT_Articolato_settembre26_210x297_web_01.pdf' },
     { title: 'Parco Nord Milano: regolamento d’uso (29 maggio 2025, PDF)', url: 'https://parconord.milano.it/wp-content/uploads/2023/05/Regolamendo-dUso-vigente-al-29_05_2025.pdf' },
     { title: 'BikeMi: abbonamenti e tariffe', url: 'https://www.bikemi.com/' },
+    { title: 'Il Giorno: Sesto, biciclette e monopattini in sharing per tre anni (1 luglio 2025)', url: 'https://www.ilgiorno.it/milano/cronaca/sesto-biciclette-e-monopattini-8ad0eb27' },
   ],
 };
 
