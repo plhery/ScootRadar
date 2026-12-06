@@ -112,6 +112,7 @@ import torreviejaEs from './es/alquiler-patinete-electrico-torrevieja';
 import cataniaIt from './it/monopattini-sharing-catania';
 import losAngelesEn from './en/e-scooters-los-angeles';
 import essenDe from './de/e-scooter-essen';
+import essenEn from './en/e-scooters-essen';
 import baerumNb from './nb/elsparkesykkel-baerum';
 import newYorkEn from './en/e-scooters-new-york';
 import sanFranciscoEn from './en/e-scooters-san-francisco';
@@ -557,6 +558,7 @@ export const GUIDES: readonly Guide[] = [
   howToRentIs,
   reykjavikIs,
   essenDe,
+  essenEn,
   losAngelesEn,
   baerumNb,
   newYorkEn,
