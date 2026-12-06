@@ -6,9 +6,9 @@ const guide: Guide = {
   topic: 'tromso',
   name: 'Leie elsparkesykkel i Tromsø',
   title: 'Elsparkesykkel i Tromsø: Ryde, pris, sesong og åpningstider',
-  description: 'Ryde er eneste utleier av elsparkesykler i Tromsø: 10,90 kr å låse opp og 2,50 kr per minutt, sesong fra 1. mai til 1. november og stengt kl. 23–06 i helgene.',
+  description: 'Ryde er eneste utleier av elsparkesykler i Tromsø: prisen står i appen, sesongen varer fra 1. mai til 1. november, og det er stengt kl. 23–06 i helgene.',
   headline: 'Elsparkesykkel i Tromsø: Ryde, pris, sesong, Tromsøbrua og soner',
-  lede: 'Vil du leie elsparkesykkel i Tromsø, er det Ryde du må bruke: Ryde er eneste utleier i byen. Det koster 10,90 kr å låse opp og 2,50 kr per minutt (per november 2026), og du må ha fylt 16 år. Sesongen varer fra 1. mai til senest 1. november, kortere hvis snøen kommer tidlig, og deretter er sparkesyklene borte til våren. Natt til lørdag, søndag og helligdager er utleien stengt fra kl. 23 til 06, og i tunnelene er elsparkesykler forbudt.',
+  lede: 'Vil du leie elsparkesykkel i Tromsø, er det Ryde du må bruke: Ryde er eneste utleier i byen. Prisen ser du i Ryde-appen, og du må ha fylt 16 år. Sesongen varer fra 1. mai til senest 1. november, kortere hvis snøen kommer tidlig, og deretter er sparkesyklene borte til våren. Natt til lørdag, søndag og helligdager er utleien stengt fra kl. 23 til 06, og i tunnelene er elsparkesykler forbudt.',
   published: '2026-10-14',
   updated: '2026-12-06',
   city: 'no:Tromsø',
@@ -25,29 +25,15 @@ const guide: Guide = {
     {
       heading: 'Hva koster Ryde i Tromsø?',
       blocks: [
-        'Ryde tar 10,90 kr for å låse opp og 2,50 kr per minutt, og minuttprisen rundes alltid opp til nærmeste hele minutt. Den endelige prisen ser du i appen før du låser opp.',
-        {
-          table: {
-            caption: 'Rydes pris per november 2026, og Svipper-bussen til sammenligning',
-            head: ['Tur eller billett', 'Pris'],
-            rows: [
-              ['Ryde, 10 minutter', '35,90 kr'],
-              ['Ryde, 15 minutter', '48,40 kr'],
-              ['Ryde, 20 minutter', '60,90 kr'],
-              ['Buss, enkeltbillett voksen (én sone)', '50 kr'],
-              ['Buss i Tromsø utenom rushtiden (hverdager kl. 09–14 og 17–01)', '30 kr'],
-              ['Buss, 24 timer', '140 kr'],
-            ],
-          },
-        },
-        'Et kvarter på sparkesykkelen koster altså omtrent det samme som en bussbillett. Ryde selger også pass, som månedskort eller dagspass, og et pass gjelder bare i byen der du kjøpte det.',
+        'Ryde har ingen prisliste på nettsiden og skriver at alle oppdaterte priser står i appen. Der ser du prisen før du låser opp, og minuttprisen rundes alltid opp til nærmeste hele minutt.',
+        'Ryde selger også pass, som månedskort eller dagspass, og et pass gjelder bare i byen der du kjøpte det.',
         'Du kan betale med kort som godkjennes med 3-D Secure eller BankID på mobil, med Google Pay eller med Vipps. Med Vipps trekkes turene samlet dagen etter, med et dagstak på 400 kr som standard. Nye kunder betaler et beløp for å bekrefte kontoen, og beløpet blir stående som Ryde Credits til senere turer.',
       ],
     },
     {
       heading: 'Aldersgrense og hjelm',
       blocks: [
-        'Lovens aldersgrense er 12 år, men Ryde krever 16, og hjelm er påbudt under 15 år. Regjeringen foreslo 5. november 2026 å heve den nasjonale aldersgrensen til 16 år. Forslaget er **ikke vedtatt**.',
+        'Lovens aldersgrense er 12 år, men Ryde krever 16, og hjelm er påbudt under 15 år. Et forslag om å heve den nasjonale aldersgrensen til 16 år ble sendt på høring 5. november 2026. Forslaget er **ikke vedtatt**.',
       ],
     },
     {
@@ -67,7 +53,7 @@ const guide: Guide = {
       heading: 'Nattestengt i helgene: når stenger Ryde?',
       blocks: [
         'Natt til lørdag, natt til søndag og natt til helligdager stenger utleien kl. 23 og åpner igjen kl. 06. De andre nettene kan du leie hele natten, også under midnattssola, fra omtrent 20. mai til 22. juli.',
-        'Ryde har de samme stengetidene for helgenettene. Før en helligdag bør du sjekke appen. På kveldstid i helgene må du dessuten ta en reaksjonstest i appen før turen.',
+        'Før en helligdag bør du sjekke appen. På kveldstid i helgene må du dessuten ta en reaksjonstest i appen før turen.',
         'Ved store dager og arrangementer kan sentrum stenges:',
         {
           list: [
@@ -78,37 +64,19 @@ const guide: Guide = {
       ],
     },
     {
-      heading: 'Tromsøbrua, tunnelene og Kvaløya',
+      heading: 'Tromsøbrua og tunnelene',
       blocks: [
-        'Tromsøbrua er stengt for biltrafikk fra 7. april til senest 27. november 2026, mens gang- og sykkelveien på nordsiden blir 0,5 meter bredere. Gående og syklende kan bruke brua hele døgnet, og bussene kjører over kl. 07–17.',
-        'Kjør på gang- og sykkelveien, ikke i kjørebanen: Skilt i begge ender forbyr syklende og elsparkesykler der. Ryde lar deg kjøre over, men du kan ikke avslutte turen på brua.',
-        'På den andre siden ligger Ishavskatedralen, og bak den, i bakken opp Solliveien, Fjellheisens nedre stasjon. Begge ligger innenfor Rydes område, så du kan avslutte turen ved katedralen eller ved Fjellheisen.',
+        'Tromsøbrua var stengt for biltrafikk fra 7. april 2026, mens sykkelveien på brua ble utvidet med en halv meter. I november 2026 skriver fylkeskommunen at brua er åpen for trafikk igjen.',
+        'Kjør på gang- og sykkelveien, ikke i kjørebanen: Skilt i begge ender forbyr syklende og elsparkesykler der.',
         '**Tunnelene er forbudt for elsparkesykler.** Det står forbudsskilt ved begge innkjøringene til Tromsøysundtunnelen (E8) og ved Langnestunnelen og Sentrumstangenten, som henger sammen med Breiviktunnelen under jorda. Hold deg unna alle biltunnelene. Å kjøre der skilt forbyr det, koster 1950 kr.',
-        '**Kvaløya** ligger utenfor Rydes område, og over Sandnessundbrua kan du ikke kjøre med en Ryde.',
       ],
     },
     {
       heading: 'Hvor kan du kjøre og parkere i Tromsø sentrum?',
       blocks: [
         'Kjør i sykkelfeltet eller på sykkelveien der det finnes, ellers i veibanen. På fortauet er det lov når det er lite folk og du ikke er til fare eller hinder, men forbi gående holder du gangfart, aldri over 6 km/t.',
-        'Rydes soner setter ned farten, stopper sparkesykkelen eller hindrer deg i å avslutte turen. Noen eksempler:',
-        {
-          table: {
-            caption: 'Rydes soner 3. november 2026 (det er appen som gjelder)',
-            head: ['Sted', 'Hva Ryde-appen gjør'],
-            rows: [
-              ['Storgata, gågata fra Fredrik Langes gate til Stortorget', 'Maks 12 km/t og parkeringsforbud'],
-              ['Fru Nansens plass', 'Kjøreforbud'],
-              ['Stortorget, Domkirka, Kulturhuset og Polaria', 'Vanlig område: Du kan kjøre og parkere'],
-              ['Prostneset ved Havneterminalen', 'Vanlig område, men ytterst på kaia kan du ikke avslutte turen'],
-              ['Tromsømarka med Prestvannet, og gravplassene', 'Parkeringsforbud, og 15 km/t ved Prestvannet'],
-              ['Telegrafbukta og Charlottenlund aktivitetspark', '15 km/t'],
-              ['UNN og Romssa Arena', 'Parkeringsforbud'],
-              ['UiT og Jekta Storsenter', 'Parkering bare på oppmerkede plasser'],
-            ],
-          },
-        },
-        'I gågata i Storgata gjelder uansett gangfart, maks 6 km/t, selv om sparkesykkelen lar deg kjøre i 12. Grønnegata går parallelt og er en 30-sone.',
+        'Forskriften lar kommunen bestemme digitale soner med parkeringsforbud, bruksforbud eller lavere fart, og Ryde må legge dem inn. Sonene ser du i appen, og du kan bare avslutte turen innenfor driftsområdet, som er markert med rødt på kartet i appen.',
+        'I gågater må du uansett holde gangfart, sier trafikkreglene, også når sparkesykkelen lar deg kjøre fortere.',
         'Kommunen ber deg parkere i sykkelstativ eller der sykler kan stå, utenfor gangtraseen og ikke på åpne plasser eller over ledelinjer for blinde og svaksynte. La det være plass til rullestoler og barnevogner, og sett sparkesykkelen så den ikke velter.',
         { note: 'Feilparkering koster 900 kr i gebyr, og Tromsø Parkering kan fjerne sparkesykkelen. Ryde kan sende gebyret videre til deg: Har du ikke sendt inn et bilde av parkeringen i appen, står du ansvarlig etter vilkårene, og Ryde kan fakturere deg et beløp etter egen vurdering. At appen lar deg avslutte turen, betyr ikke at du har parkert lovlig.' },
         'Vil du klage på et gebyr, gjør du det hos [Tromsø Parkering](https://tromso-parkering.no/klage-pa-ileggelse/). Står en Ryde i veien, kan du ringe Ryde på 67 79 26 44, hverdager kl. 09–15.',
@@ -141,9 +109,7 @@ const guide: Guide = {
       blocks: [
         {
           list: [
-            '**Tromsø lufthavn:** Du kan kjøre dit på sykkelveiene, men ved terminalen kan du bare avslutte turen i et lite, oppmerket område. Ellers kan Ryde ta opptil 500 kr. Flybussen bruker rundt 20 minutter til sentrum, og Svipper-linjene 24, 26, 40 og 42 stopper ved flyplassen.',
-            '**Breivika:** Cruisekaia i Breivika ligger utenfor området der du kan avslutte turen. Ikke parker der.',
-            '**Prostneset:** Havneterminalen, der Hurtigruten legger til, ligger et par hundre meter fra Stortorget og innenfor Rydes vanlige område.',
+            '**Tromsø lufthavn:** Om du kan avslutte turen ved terminalen, ser du i Ryde-appen. Utenfor Rydes område kan det koste opptil 500 kr. Flybussen bruker rundt 20 minutter til sentrum, og Svipper-linjene 24, 26, 40 og 42 stopper ved flyplassen.',
             '**Egen elsparkesykkel på bussen:** Svipper tar den med hvis sjåføren mener det er plass, og den koster en barnebillett. Kan du slå den sammen og bære den under armen, reiser den gratis. På hurtigbåtene avgjør mannskapet, og sykkelbilletten koster 60 kr og selges bare om bord.',
             '**Ryde på bussen:** Nei. Rydes vilkår forbyr deg å ta sparkesykkelen med på buss eller andre transportmidler, så avslutt turen før du går på.',
             '**Bysykkel:** Tromsø har ingen bysykkelordning. Tromsø Outdoor i Fredrik Langes gate leier ut elsykler, og om natten i helgene og om vinteren er bussen alternativet.',
@@ -181,7 +147,7 @@ const guide: Guide = {
     },
     {
       question: 'Kan jeg kjøre elsparkesykkel til flyplassen i Tromsø?',
-      answer: 'Ja, på sykkelveiene, men ved terminalen kan du bare avslutte turen i et lite, oppmerket område. Parkerer du et annet sted ved terminalen, kan Ryde ta opptil 500 kr.',
+      answer: 'Hvor langt Rydes område går, og om du kan avslutte turen ved terminalen, ser du i appen i sesongen. Avslutter du turen utenfor Rydes område, kan det koste opptil 500 kr. Flybussen og Svipper-linjene 24, 26, 40 og 42 går til flyplassen.',
     },
     {
       question: 'Kan jeg ta med elsparkesykkelen på bussen i Tromsø?',
@@ -191,19 +157,20 @@ const guide: Guide = {
   sources: [
     { title: 'Lovdata: Tromsøs utleieforskrift for små elektriske kjøretøy', url: 'https://lovdata.no/dokument/LF/forskrift/2025-09-03-1800' },
     { title: 'Tromsø kommune: Råd og regler om bruk av elsparkesykler', url: 'https://www.tromso.kommune.no/tema/vei-broyting-og-kosting/rad-og-regler-om-bruk-av-elsparkesykler' },
-    { title: 'Troms fylkeskommune: Fv. 862 Tromsøbrua (oppdatert 29. oktober 2026)', url: 'https://www.tromsfylke.no/tjenester/samferdsel/fylkesvei/veiprosjekter/fv-862-tromsobrua.66973.aspx' },
+    { title: 'Troms fylkeskommune: Fv. 862 Tromsøbrua (status november 2026)', url: 'https://www.tromsfylke.no/tjenester/samferdsel/fylkesvei/veiprosjekter/fv-862-tromsobrua.66973.aspx' },
     { title: 'Troms fylkeskommune: Spørsmål og svar om Tromsøbrua (2026)', url: 'https://www.tromsfylke.no/_f/p1/i1031d413-b9af-485f-8d30-a57e9a5f7457/sporsmal_svar_tromsobrua.pdf' },
     { title: 'Troms fylkeskommune: Tromsøbrua, utvidelse av sykkelvegen (folkemøte 25. februar 2026)', url: 'https://www.tromsfylke.no/_f/p1/i51806429-a7a5-4d83-a5c4-565078724863/tromsobrua-utvidelse-sykkelveg-orientering-folkemote-250226.pdf' },
     { title: 'Visit Tromsø: Reise rundt i Tromsø', url: 'https://www.visittromso.no/no/reise-rundt' },
     { title: 'Troms fylkeskommune: Nå ser du sparkesykler i Svipper-appen', url: 'https://www.tromsfylke.no/tjenester/samferdsel/aktuelt-samferdsel/na-ser-du-sparkesykler-i-svipper-appen.71706.aspx' },
     { title: 'Svipper: Sykkel på buss og båt', url: 'https://svipper.no/meny/reise/nyttig-informasjon/sykkel/' },
-    { title: 'Svipper: Busspriser', url: 'https://svipper.no/meny/billetter-og-priser/busspriser/' },
     { title: 'Ryde: Vilkår for Norge', url: 'https://www.ryde-technology.com/terms-conditions-norway' },
     { title: 'Ryde: Sikkerhet (reaksjonstest på kveldstid i helgene, på engelsk)', url: 'https://www.ryde-technology.com/safety' },
     { title: 'Ryde: Vipps og dagstaket (på engelsk)', url: 'https://www.ryde-technology.com/help/do-you-offer-vipps' },
     { title: 'Ryde: Kort med 3-D Secure eller BankID (på engelsk)', url: 'https://www.ryde-technology.com/help/add-payment-card' },
     { title: 'Ryde: Beløpet nye kunder betaler (på engelsk)', url: 'https://www.ryde-technology.com/help/new-account-verification' },
-    { title: 'Ryde: Åpne data for Tromsø (GBFS via Entur, 3. november 2026)', url: 'https://api.entur.io/mobility/v2/gbfs/v3/rydetromso/gbfs' },
+    { title: 'Ryde: Hva koster det? (på engelsk)', url: 'https://www.ryde-technology.com/help/how-much-does-it-cost' },
+    { title: 'Lovdata: Trafikkregler, § 13 nr. 3 om gangfart i gågate', url: 'https://lovdata.no/dokument/SF/forskrift/1986-03-21-747' },
+    { title: 'Samferdselsdepartementet: Sender forslag om å heve aldersgrense for bruk av elsparkesykkel på høring (5. november 2026)', url: 'https://kommunikasjon.ntb.no/pressemelding/19132352/sender-forslag-om-a-heve-aldersgrense-for-bruk-av-elsparkesykkel-pa-horing?lang=no' },
     { title: 'Fjellheisen: Om oss', url: 'https://fjellheisen.no/om-oss' },
     { title: 'iTromsø: 2122 bøter ga penger i kassa (26. september 2025)', url: 'https://www.itromso.no/nyheter/n/bmRjBA/saa-mange-boeter-har-de-faatt-til-naa' },
   ],

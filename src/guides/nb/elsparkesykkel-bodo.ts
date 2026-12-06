@@ -6,9 +6,9 @@ const guide: Guide = {
   topic: 'bodo',
   name: 'Leie elsparkesykkel i Bodø',
   title: 'Elsparkesykkel i Bodø 2026: Ryde, pris, sesong og regler',
-  description: 'Elsparkesykkel i Bodø: bare Ryde, 10,90 kr + 2,50 kr per minutt (november 2026), fra 16 år. Sesongen slutter 30. november, døgnåpent, parkering og soner.',
+  description: 'Elsparkesykkel i Bodø: bare Ryde, pris i appen, fra 16 år. Sesongen 2026 er over, og neste starter 1. april 2027. Døgnåpent, parkering og regler.',
   headline: 'Elsparkesykkel i Bodø: Ryde, pris, sesong, soner og parkering',
-  lede: 'Vil du leie elsparkesykkel i Bodø, er det Ryde du må bruke: Ryde er eneste operatør med kommunens tillatelse i 2026 og 2027. Det koster 10,90 kr å låse opp og 2,50 kr per minutt, så ti minutter koster 35,90 kr (per november 2026), og Ryde krever at du har fylt 16 år. Sesongen varer til og med 30. november 2026, og fra 1. desember er sparkesyklene borte til 1. april 2027. Utleien er åpen hele døgnet, men Ryde har kjøreforbud i Glasshuset og på jernbanestasjonen, og i gågata kjører du i gangfart.',
+  lede: 'Vil du leie elsparkesykkel i Bodø, er det Ryde du må bruke: Ryde er eneste operatør med kommunens tillatelse i 2026 og 2027. Prisen ser du i Ryde-appen, og Ryde krever at du har fylt 16 år. Sesongen 2026 varte til og med 30. november, og sparkesyklene er borte til 1. april 2027. Kommunen har ingen nattestenging, og i gågater kjører du i gangfart.',
   published: '2026-10-22',
   updated: '2026-12-06',
   city: 'no:Bodø',
@@ -18,26 +18,17 @@ const guide: Guide = {
       blocks: [
         'Bodø kommune lyste ut tillatelser for sesongene 2026 og 2027 og fikk én søknad, fra **Ryde**. I tillatelsen av 18. mars 2026 får Ryde leie ut inntil **500** små elektriske kjøretøy i sonen der kommunen begrenser antallet, fra 1. april til 30. november begge år. For de to sesongene betaler Ryde kommunen et gebyr på til sammen 728 000 kr.',
         'Ordningen bygger på kommunens utleieforskrift fra 2022. Den åpner for inntil to operatører, med tillatelse for to sesonger om gangen, og taket på 500 deles likt mellom dem. Taket gjelder bare i sonen kommunen har tegnet. I resten av kommunen er det foreløpig ingen grense, står det i kunngjøringen.',
-        '**Dott er ikke lenger i Bodø.** I 2025 hadde Ryde og Dott, tidligere Tier, 250 sparkesykler hver, og det står fortsatt på kommunens side om elsparkesykler, sist endret 7. juli 2026. Men Dott søkte ikke for 2026 og 2027, og Dotts egen liste over byer i Norge har bare Trondheim, Malvik, Melhus og Stjørdal. **Voi og Bolt** har heller ingen tillatelse i Bodø, og per november 2026 er Ryde eneste utleier av elsparkesykler i Bodø.',
+        '**Dott er ikke lenger i Bodø.** I 2025 hadde Ryde og Dott, tidligere Tier, 250 sparkesykler hver, og det står fortsatt på kommunens side om elsparkesykler, sist endret 16. november 2026. Men Dott søkte ikke for 2026 og 2027, og Dotts egen liste over byer i Norge har bare Trondheim, Malvik, Melhus og Stjørdal. **Voi og Bolt** har heller ingen tillatelse i Bodø, og per november 2026 er Ryde eneste utleier av elsparkesykler i Bodø.',
         'Sesongen 2026 sluttet 30. november, og neste starter 1. april 2027, så det står ingen Ryde-sparkesykler ute i Bodø nå. Hvordan du registrerer deg, låser opp og avslutter turen, står i [guiden om å leie elsparkesykkel](guide:how-to-rent).',
       ],
     },
     {
       heading: 'Hva koster Ryde i Bodø?',
       blocks: [
-        'Per november 2026 koster Ryde i Bodø 10,90 kr å låse opp og 2,50 kr per minutt, og Ryde runder opp til nærmeste hele minutt. Appen viser prisen før du låser opp.',
-        {
-          table: {
-            caption: 'Rydes priser per november 2026 og aldersgrense',
-            head: ['Operatør', 'Opplåsing', 'Per minutt', '10 minutter', '20 minutter', 'Aldersgrense'],
-            rows: [
-              ['Ryde, Bodø', '10,90 kr', '2,50 kr', '35,90 kr', '60,90 kr', '16 år'],
-            ],
-          },
-        },
-        'Et kvarter koster 48,40 kr, omtrent som en enkeltbillett på bussen, som koster fra 45 kr for voksne hos Reis Nordland. Ryde selger også pass, og et pass gjelder bare i byen der du kjøpte det.',
+        'Ryde har ingen prisliste på nettsiden og skriver at alle oppdaterte priser står i appen. Der ser du prisen før du låser opp, og Ryde runder opp til nærmeste hele minutt.',
+        'Ryde selger også pass, og et pass gjelder bare i byen der du kjøpte det.',
         'Hos Ryde kan turen avsluttes automatisk etter 60–65 minutter, og tar du sparkesykkelen ut av driftsområdet, kan det koste opptil 500 kr ekstra.',
-        'Loven sier 12 år, men Ryde krever **16 år** i vilkårene for Norge. Regjeringen foreslo 5. november 2026 å heve den nasjonale aldersgrensen til 16 år. Forslaget ble sendt på høring 5. november 2026, med frist 5. februar 2027, og er **ikke vedtatt**.',
+        'Loven sier 12 år, men Ryde krever **16 år** i vilkårene for Norge. Et forslag om å heve den nasjonale aldersgrensen til 16 år ble sendt på høring 5. november 2026, med frist 5. februar 2027, og er **ikke vedtatt**.',
       ],
     },
     {
@@ -51,7 +42,7 @@ const guide: Guide = {
       heading: 'Døgnåpent: ingen nattestenging i Bodø',
       blocks: [
         'Fram til sommeren 2025 var utleien stengt fra kl. 01 til 05 natt til hverdager og fra kl. 23 til 05 natt til lørdag og søndag. Den 20. juni 2025 endret kommunen forskriften og åpnet for utleie hele døgnet.',
-        'Nå sier forskriften at utleie kan skje «alle dager, hele døgnet», og Ryde har åpent døgnet rundt. Kommunen kan innføre nattestenging igjen, midlertidig eller på ubestemt tid, men per 6. november 2026 gjelder ingen.',
+        'Nå sier forskriften at utleie kan skje «alle dager, hele døgnet». Kommunen kan innføre nattestenging igjen, midlertidig eller på ubestemt tid, men per 6. desember 2026 gjelder ingen.',
       ],
     },
     {
@@ -66,7 +57,6 @@ const guide: Guide = {
             '**Ikke i sykkelstativet.** Rydes generelle råd nevner sykkelstativ, men i Bodø skal elsparkesykler ikke stå der.',
           ],
         },
-        'Ryde har i tillegg parkeringsforbud ved flere skoler, i Rensåsparken, på Aspmyra og i en rekke boliggater, blant annet Rønvikveien, Fjellveien og Solliveien. Du kan kjøre gjennom disse sonene, men ikke avslutte turen der.',
         'Siden våren 2025 skriver kommunen ut gebyrer til utleieselskapene for feilparkerte sparkesykler. I 2025-sesongen ble det **971 gebyrer** på 900 kr, og kommunens postjournal viser at gebyrene fortsetter i 2026.',
         { note: 'Feilparkering koster 900 kr i gebyr. Kommunen sender gebyret til Ryde, og Ryde avgjør om du må betale. Ryde krever at du tar bilde av parkeringen når turen er slutt. Har du ikke gjort det, står du ansvarlig, og Ryde kan fakturere deg et beløp etter egen vurdering. Står en Ryde i veien, kan du ringe Ryde på 67 79 26 44.' },
       ],
@@ -74,16 +64,8 @@ const guide: Guide = {
     {
       heading: 'Hvor kan du kjøre i Bodø?',
       blocks: [
-        'Kjøreområdet (22. oktober 2026) går fra flyplassen og sentrum, gjennom Rønvik og østover til Mørkved og Nord universitet. Rundt ligger et belte der du kan kjøre gjennom, men ikke avslutte turen. Sparkesyklene er sperret til 20 km/t, og Saltstraumen og Kjerringøy ligger langt utenfor.',
-        'Sonene var disse:',
-        {
-          list: [
-            '**Kjøreforbud** i Glasshuset.',
-            '**Gangfart**, maks 6 km/t, i gågata, i deler av sentrum og langs Moloen.',
-            '**Kjøreforbud** på jernbanestasjonen.',
-            '**Kjøreforbud** på Bodin kirkegård, på fotballbanen og i skateparken ved Bodø videregående skole og i skateparken i Bankgata.',
-          ],
-        },
+        'Sparkesyklene er sperret til 20 km/t, og du kan bare avslutte turen innenfor Rydes driftsområde, som er markert med rødt på kartet i appen. Kommunen kan innføre digitale soner med parkeringsforbud, bruksforbud eller lavere fart, og sonene ser du i appen.',
+        'I gågater må du holde gangfart, sier trafikkreglene, også når sparkesykkelen lar deg kjøre fortere.',
         'På fortauet gjelder de nasjonale reglene: Det er lov når det er lite folk og du ikke er til fare eller hinder, men forbi gående kjører du i gangfart, aldri over 6 km/t. Det mørkner tidlig i Bodø om høsten, og kjører du uten påbudt lys i mørket, kan det koste 1950 kr i bot.',
         'I sesongen viser kartet over Bodø hvor nærmeste sparkesykkel står.',
       ],
@@ -91,9 +73,8 @@ const guide: Guide = {
     {
       heading: 'Sentrum, havna og Hurtigruten',
       blocks: [
-        'Stormen, med bibliotek og konserthus, ligger i Rydes vanlige område, og det gjør Rådhuset og Domkirka også. Der kan du avslutte turen, så lenge du følger kommunens parkeringsregler.',
-        'Hurtigruten legger til i Terminalveien, og Ryde har en oppmerket parkeringsplass i samme gate. Fergekaien, med ferger til Moskenes i Lofoten, Værøy og Røst, ligger like nord for sentrum, og hurtigbåtene går fra hurtigbåtkaien i sentrum. Se i appen hvor du kan avslutte turen før du går om bord.',
-        'Bodø stasjon ligger like nordøst for sentrum, og herfra går det flere tog daglig til Trondheim. På stasjonsområdet har Ryde kjøreforbud, så avslutt turen før du kommer dit, og gå det siste stykket.',
+        'Hurtigruten legger til i Terminalveien. Fergekaien, med ferger til Moskenes i Lofoten, Værøy og Røst, ligger like nord for sentrum, og hurtigbåtene går fra hurtigbåtkaien i sentrum. Se i appen hvor du kan avslutte turen før du går om bord.',
+        'Bodø stasjon ligger like nordøst for sentrum, og herfra går det flere tog daglig til Trondheim.',
       ],
     },
     {
@@ -101,10 +82,9 @@ const guide: Guide = {
       blocks: [
         {
           list: [
-            '**Bodø lufthavn:** Det er rundt en kilometer fra terminalen ned til sentrum, skriver Avinor. Du kan kjøre helt fram, men ved terminalen er det parkeringsforbud, unntatt på to små oppmerkede plasser. Busslinje 1 og 4 stopper rett ved hovedinngangen.',
+            '**Bodø lufthavn:** Det er rundt en kilometer fra terminalen ned til sentrum, skriver Avinor. Om du kan avslutte turen ved terminalen, ser du i Ryde-appen. Busslinje 1 og 4 stopper rett ved hovedinngangen.',
             '**Ny bydel Hernes:** Avinor bygger en ny flyplass med rullebanen 900 meter nærmere sjøen, og etter planen står den ferdig i 2029 eller 2030. Da blir rundt 3000 dekar frigjort til den nye bydelen Hernes, som bystyret vedtok å kjøpe i desember 2022. På dagens flyplass landet Luftforsvarets siste F-16 i aktiv tjeneste i januar 2022.',
-            '**Nord universitet på Mørkved:** Campus ligger innenfor kjøreområdet, men ved Mørkvedveien Studentpark er det parkeringsforbud. Med prisene per november 2026 koster en tur på 30 minutter for eksempel 85,90 kr: 10,90 kr + 30 × 2,50 kr. Kjører du hver dag, blir bussen billigere: Reis Ung koster 240 kr for 30 dager hvis du er mellom 6 og 25 år, og studenter til og med 29 år kan reise med studentbillett.',
-            '**Nordlandssykehuset:** Parkeringsforbud rundt sykehuset, med ni oppmerkede plasser der du kan avslutte turen.',
+            '**Nord universitet på Mørkved:** Kjører du hver dag, kan bussen være et alternativ: Reis Ung koster 240 kr for 30 dager hvis du er mellom 6 og 25 år, og studenter til og med 29 år kan reise med studentbillett.',
           ],
         },
       ],
@@ -158,7 +138,7 @@ const guide: Guide = {
     },
     {
       question: 'Er det nattestenging i Bodø?',
-      answer: 'Nei. Siden 20. juni 2025 kan du leie hele døgnet. Kommunen kan innføre nattestenging igjen, men per 6. november 2026 gjelder ingen.',
+      answer: 'Nei. Siden 20. juni 2025 kan du leie hele døgnet. Kommunen kan innføre nattestenging igjen, men per 6. desember 2026 gjelder ingen.',
     },
     {
       question: 'Hvor kan jeg parkere elsparkesykkel i Bodø?',
@@ -166,7 +146,7 @@ const guide: Guide = {
     },
     {
       question: 'Kan jeg kjøre elsparkesykkel til flyplassen i Bodø?',
-      answer: 'Ja, flyplassen ligger rundt en kilometer fra sentrum, og du kan kjøre helt fram. Ved terminalen kan du bare avslutte turen på to små oppmerkede plasser.',
+      answer: 'Flyplassen ligger rundt en kilometer fra sentrum, skriver Avinor. Hvor langt Rydes område går, og om du kan avslutte turen ved terminalen, ser du i appen i sesongen. Busslinje 1 og 4 stopper rett ved hovedinngangen.',
     },
     {
       question: 'Kan jeg ta med elsparkesykkelen på bussen i Bodø?',
@@ -182,7 +162,8 @@ const guide: Guide = {
     { title: 'Bodø kommune: Elsparkesykkel', url: 'https://bodo.kommune.no/tjenester/vei-vann-og-avlop/vei/elsparkesykkel/' },
     { title: 'Bodø kommune: Tidslinje Ny bydel Hernes', url: 'https://bodo.kommune.no/ny-bydel-hernes/tidslinje/' },
     { title: 'Ryde: Vilkår for Norge', url: 'https://www.ryde-technology.com/terms-conditions-norway' },
-    { title: 'Ryde: Åpne data for Bodø (GBFS via Entur)', url: 'https://api.entur.io/mobility/v2/gbfs/v3/rydebodo/gbfs' },
+    { title: 'Ryde: Hva koster det? (på engelsk)', url: 'https://www.ryde-technology.com/help/how-much-does-it-cost' },
+    { title: 'Lovdata: Trafikkregler, § 13 nr. 3 om gangfart i gågate', url: 'https://lovdata.no/dokument/SF/forskrift/1986-03-21-747' },
     { title: 'Dott: Locations', url: 'https://ridedott.com/locations/' },
     { title: 'Reis Nordland: Nyttig informasjon', url: 'https://www.reisnordland.no/nyttig-informasjon' },
     { title: 'Reis Nordland: Priser og billettyper', url: 'https://www.reisnordland.no/priser-og-billettyper' },
