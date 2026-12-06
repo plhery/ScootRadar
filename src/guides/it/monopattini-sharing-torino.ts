@@ -6,27 +6,28 @@ const guide: Guide = {
   topic: 'turin',
   name: 'Monopattini sharing a Torino',
   title: 'Monopattini sharing Torino 2026: operatori, prezzi, sosta',
-  description: 'Monopattini sharing a Torino nel 2026: Bird e Lime in proroga, Dott e Voi nel nuovo servizio, come noleggiare, dove parcheggiare, Valentino, GTT, treni e multe.',
+  description: 'Monopattini sharing a Torino nel 2026: Lime in proroga, Dott e Voi nel nuovo servizio, come noleggiare, dove parcheggiare, Valentino, GTT, treni e multe.',
   headline: 'Monopattini sharing a Torino: operatori, prezzi, parcheggio, GTT e multe nel 2026',
-  lede: 'I monopattini sharing a Torino sono in proroga: Bird, Dott, Lime e Voi, autorizzati dal Comune nel 2024 e ancora elencati sulla sua pagina a novembre 2026, restano fino all’avvio del nuovo servizio della Città metropolitana, che per tre anni autorizza solo Dott e Voi. Scarichi l’app dell’operatore, ti iscrivi con una carta e, prima del primo noleggio, l’operatore controlla il tuo documento d’identità, come chiede il Comune; servono 18 anni, e il casco lo porti tu. Poi inquadri il QR code e parti. Il prezzo, sblocco più minuti, lo vedi nell’app prima di sbloccare. Si guida su strada e sulle piste ciclabili, mai sul marciapiede, e la corsa si chiude nelle aree di sosta del Comune o dove l’app lo consente.',
+  lede: 'I monopattini sharing a Torino sono in proroga: Dott, Lime e Voi, autorizzati dal Comune nel 2024, restano fino all’avvio del nuovo servizio della Città metropolitana, che per tre anni autorizza solo Dott e Voi; Bird, il quarto, ha smesso di noleggiare in Italia il 30 novembre 2026. Scarichi l’app dell’operatore, ti iscrivi con una carta e, prima del primo noleggio, l’operatore controlla il tuo documento d’identità, come chiede il Comune; servono 18 anni, e il casco lo porti tu. Poi inquadri il QR code e parti. Il prezzo, sblocco più minuti, lo vedi nell’app prima di sbloccare. Si guida su strada e sulle piste ciclabili, mai sul marciapiede, e la corsa si chiude nelle aree di sosta del Comune o dove l’app lo consente.',
   published: '2026-10-24',
-  updated: '2026-10-26',
+  updated: '2026-12-06',
   city: 'it:Torino',
   sections: [
     {
       heading: 'Quali monopattini in sharing ci sono a Torino',
       blocks: [
-        'Dal 16 aprile 2024 il Comune autorizza quattro operatori di monopattini, **Bird**, **Dott**, **Lime** e **Voi**, con al massimo 750 mezzi ciascuno (determinazione 1635/2024), e la sua pagina, aggiornata al 10 febbraio 2026, li elenca ancora a novembre 2026. Le autorizzazioni sono scadute il 31 ottobre 2025 e sono state prorogate alle stesse condizioni fino all’avvio del nuovo servizio (determinazione 6850/2025).',
+        'Dal 16 aprile 2024 il Comune ha autorizzato quattro operatori di monopattini, Bird, **Dott**, **Lime** e **Voi**, con al massimo 750 mezzi ciascuno (determinazione 1635/2024). Le autorizzazioni sono scadute il 31 ottobre 2025 e sono state prorogate alle stesse condizioni fino all’avvio del nuovo servizio (determinazione 6850/2025). Bird però ha lasciato l’Italia: dal 30 novembre 2026 non noleggia più, né a Roma né nel resto del Paese, riporta RomaToday, anche se la pagina del Comune, aggiornata al 10 febbraio 2026, lo elenca ancora. Restano Dott, Lime e Voi.',
         'Il nuovo servizio della Città metropolitana copre Torino e altri 15 Comuni per 36 mesi: il 7 agosto 2026 ha autorizzato per i monopattini i primi due in graduatoria, EM Transit, cioè Dott, e Voi; Lime e Bird, terzo e quarto, restano fuori. Il suo disciplinare prevede 3.000 monopattini a Torino e 1.580 negli altri Comuni, metà per operatore: 2.290 a testa. Ogni operatore deve partire entro 90 giorni, con date concordate Comune per Comune.',
         'Lunedì 26 ottobre 2026 alle 9:37 la [mappa di Torino](map:it:Torino) mostrava circa 1.370 monopattini Dott nel Comune. Altri 690 circa erano nei Comuni della cintura: [Collegno](map:it:Collegno) 130, [Moncalieri](map:it:Moncalieri) 130, Settimo Torinese e Nichelino 120 ciascuno, Rivoli 70, Grugliasco 60 e Borgaro Torinese 50. È una fotografia di quel momento, non la flotta. Da domenica 25 ottobre la mappa mostra anche i Lime: quel giorno verso le 16:20 erano circa 1.400, sulla zona di Lime.',
         {
           table: {
-            caption: 'Gli operatori di monopattini a Torino, a ottobre 2026',
+            caption: 'Gli operatori di monopattini a Torino, a dicembre 2026',
             head: ['Operatore', 'Situazione'],
             rows: [
               ['Dott (EM Transit)', 'In proroga; primo in graduatoria per monopattini e bici, già partito in alcuni Comuni della cintura; sulla mappa'],
               ['Voi', 'In proroga; secondo in graduatoria per i monopattini'],
-              ['Lime e Bird', 'In proroga; terzo e quarto in graduatoria, non autorizzati per il nuovo servizio; Lime sulla mappa dal 25 ottobre 2026'],
+              ['Lime', 'In proroga; terzo in graduatoria, non autorizzato per il nuovo servizio; sulla mappa'],
+              ['Bird', 'Quarto in graduatoria; dal 30 novembre 2026 non noleggia più in Italia'],
               ['RideMovi, Yego, Cooltra', 'Nel nuovo servizio solo per bici (RideMovi) e scooter elettrici (Yego, Cooltra)'],
             ],
           },
@@ -138,7 +139,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Quali monopattini in sharing ci sono a Torino?',
-      answer: 'Bird, Dott, Lime e Voi, autorizzati dal Comune nel 2024 e in proroga fino all’avvio del nuovo servizio della Città metropolitana. Da lì, per tre anni, restano solo Dott e Voi, i primi due in graduatoria.',
+      answer: 'Dott, Lime e Voi, autorizzati dal Comune nel 2024 e in proroga fino all’avvio del nuovo servizio della Città metropolitana. Da lì, per tre anni, restano solo Dott e Voi, i primi due in graduatoria. Bird, il quarto operatore, ha smesso di noleggiare in Italia il 30 novembre 2026.',
     },
     {
       question: 'Dove si lascia il monopattino in sharing a Torino?',
@@ -155,6 +156,8 @@ const guide: Guide = {
   ],
   sources: [
     { title: 'Comune di Torino: sharing mobility (10 febbraio 2026)', url: 'https://www.comune.torino.it/schede-informative/sharing-mobility' },
+    { title: 'RomaToday: Bird saluta Roma e l’Italia, stop alle corse dal 30 novembre (30 novembre 2026)', url: 'https://www.romatoday.it/ristoranti/monopattini-bird-roma-stop-servizio-30-novembre.html' },
+    { title: 'Forbes Italia: Voi presente a Torino, Genova, Reggio Emilia e Napoli (27 ottobre 2026)', url: 'https://forbes.it/2026/10/27/voi-technology-400-milioni-cambiare-citta-monopattini' },
     { title: 'Comune di Torino: determinazione 1635/2024, operatori di monopattini (PDF)', url: 'https://risorse.comune.torino.it/bandi/pdf/files/DD-1635-2024.pdf' },
     { title: 'Comune di Torino: disciplinare per i monopattini in sharing (2022, PDF)', url: 'https://risorse.comune.torino.it/bandi/pdf/files/59452022-disciplinare--all_1.pdf' },
     { title: 'Comune di Torino: determinazione 6850/2025, proroga (PDF)', url: 'https://risorse.comune.torino.it/bandi/pdf/DD_6850_2025.pdf' },

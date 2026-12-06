@@ -5,19 +5,19 @@ const guide: Guide = {
   slug: 'monopattini-sharing-napoli',
   topic: 'naples',
   name: 'Monopattini sharing a Napoli',
-  title: 'Monopattini sharing a Napoli 2026: noleggio con Bird e Voi',
-  description: 'Monopattini a Napoli: Bird e Voi, autorizzati fino al 30 giugno 2027, quanto costano, dove non lasciarli e il casco, che porti tu.',
+  title: 'Monopattini sharing a Napoli 2026: noleggio con Voi',
+  description: 'Monopattini a Napoli: Voi, autorizzato fino al 30 giugno 2027 ora che Bird ha lasciato l’Italia, le zone vietate, dove non lasciarlo e il casco, che porti tu.',
   headline: 'Monopattini sharing a Napoli: operatori, prezzi, zone vietate e parcheggio nel 2026',
-  lede: 'I monopattini sharing a Napoli, a ottobre 2026, sono quelli di Bird e Voi, autorizzati dal Comune con 700 mezzi ciascuno fino al 30 giugno 2027. A novembre 2026 Voi costa 1 euro di sblocco più 0,28 euro al minuto; il prezzo di Bird lo vedi nell’app. Bird chiede 18 anni; servono un documento d’identità e il casco, obbligatorio per tutti, che porti tu. Nel centro storico, in piazza del Plebiscito e su via Partenope il Comune vieta la sosta libera: lì non lasciare il monopattino, anche se l’app chiude la corsa.',
+  lede: 'I monopattini sharing a Napoli, a dicembre 2026, sono quelli di Voi, autorizzato dal Comune con 700 mezzi fino al 30 giugno 2027: Bird, che aveva l’altra autorizzazione, ha smesso di noleggiare in Italia il 30 novembre 2026. Il prezzo di Voi lo vedi nell’app prima dello sblocco. Servono un documento d’identità e il casco, obbligatorio per tutti, che porti tu. Nel centro storico, in piazza del Plebiscito e su via Partenope il Comune vieta la sosta libera: lì non lasciare il monopattino, anche se l’app chiude la corsa.',
   published: '2026-10-13',
-  updated: '2026-10-24',
+  updated: '2026-12-06',
   city: 'it:Napoli',
   sections: [
     {
       heading: 'Quali monopattini in sharing ci sono a Napoli',
       blocks: [
-        'A Napoli possono offrire monopattini in sharing solo gli operatori autorizzati dal Comune: a ottobre 2026 sono **Bird** e **Voi**. Il 1° luglio 2025 il Comune ha rinnovato le loro autorizzazioni, 700 monopattini ciascuno, fino al **30 giugno 2027**. L’avviso pubblico del 2023 ammette fino a tre operatori e 2.100 monopattini in tutto.',
-        'Venerdì 30 ottobre 2026 alle 10:36 c’erano circa 620 monopattini Bird e 520 Voi liberi in quel momento. Dove ce n’è uno libero adesso, lo vedi sulla [mappa di Napoli](map:it:Napoli).',
+        'A Napoli possono offrire monopattini in sharing solo gli operatori autorizzati dal Comune: a dicembre 2026 c’è **Voi**. Il 1° luglio 2025 il Comune ha rinnovato la sua autorizzazione, per 700 monopattini, fino al **30 giugno 2027**. L’avviso pubblico del 2023 ammette fino a tre operatori e 2.100 monopattini in tutto. Il Voi più vicino lo trovi sulla [mappa di Napoli](map:it:Napoli).',
+        '**Bird** aveva l’altra autorizzazione rinnovata, anche lei per 700 monopattini fino al 30 giugno 2027, ma ha lasciato l’Italia: dal 30 novembre 2026 non noleggia più, né a Roma né nel resto del Paese, riporta RomaToday, e la sua ultima giornata di corse è stata il 29 novembre. Noleggia un Voi e non contare su un Bird. Per i tre anni dal 2027 il Comune sceglie due operatori con un nuovo avviso: le candidature si chiudono il 16 dicembre 2026.',
         'Si noleggia giorno e notte, tutti i giorni, ma con il maltempo il servizio può essere sospeso.',
       ],
     },
@@ -26,8 +26,8 @@ const guide: Guide = {
       blocks: [
         {
           steps: [
-            'Cerca un Bird o un Voi sulla [mappa](map:it:Napoli) o nell’app dell’operatore.',
-            'Iscriviti nell’app con un documento d’identità (se sei turista va bene il passaporto) e una carta di pagamento. Prima del primo noleggio il Comune impone la registrazione del documento e un test sulle regole, nell’app. Bird chiede **18 anni**; la patente non serve.',
+            'Cerca un Voi sulla [mappa](map:it:Napoli) o nell’app di Voi.',
+            'Iscriviti nell’app con un documento d’identità (se sei turista va bene il passaporto) e una carta di pagamento. Prima del primo noleggio il Comune impone la registrazione del documento e un test sulle regole, nell’app. La legge permette di guidare dai **14 anni**, senza patente.',
             'Metti il casco, controlla freni e luci e verifica che ci sia il contrassegno, sul parafango posteriore o davanti al piantone dello sterzo.',
             'Inquadra il QR code e guida su strada o su pista ciclabile, mai sul marciapiede.',
             'Chiudi il noleggio dove l’app lo consente, fuori dalle zone in cui il Comune vieta la sosta libera, e scatta la foto di fine corsa, obbligatoria.',
@@ -40,17 +40,7 @@ const guide: Guide = {
     {
       heading: 'Noleggio monopattini a Napoli: quanto costa',
       blocks: [
-        'Di solito paghi uno sblocco più una tariffa al minuto. Bird mostra la sua nell’app e conta ogni minuto iniziato.',
-        {
-          table: {
-            caption: 'Le tariffe a consumo a Napoli, a novembre 2026',
-            head: ['Operatore', 'Sblocco', 'Al minuto', '10 minuti', '20 minuti'],
-            rows: [
-              ['Voi', '1 euro', '0,28 euro', '3,80 euro', '6,60 euro'],
-              ['Bird', 'Nell’app', 'Nell’app', 'Nell’app', 'Nell’app'],
-            ],
-          },
-        },
+        'Di solito paghi uno sblocco più una tariffa al minuto: il prezzo lo vedi nell’app di Voi, toccando il monopattino, prima di sbloccarlo.',
       ],
     },
     {
@@ -64,7 +54,7 @@ const guide: Guide = {
             '**i parchi pubblici**, come la Villa Comunale, Capodimonte, il Parco Virgiliano o la Floridiana, a meno che un regolamento non lo permetta.',
           ],
         },
-        'Al 4 novembre 2026 Borgo Marinari è fuori dall’area di Bird, mentre via San Gregorio Armeno e i parchi sono solo zone in cui non si chiude la corsa: il monopattino ci passa. Il divieto del Comune vale comunque: scendi e portalo a mano.',
+        'Se l’app ti lascia entrare, il divieto del Comune vale comunque: scendi e porta il monopattino a mano.',
         'Nelle aree pedonali il Comune impone agli operatori un limitatore a 6 km/h: se il monopattino non rallenta da solo, rallenta tu.',
       ],
     },
@@ -72,26 +62,11 @@ const guide: Guide = {
       heading: 'Dove parcheggiare il monopattino a Napoli',
       blocks: [
         'Mai sul marciapiede: la multa va da 41 a 168 euro. Il Comune chiede di usare prima di tutto gli stalli per bici, motorini e moto, e con una mappa del 2020 vieta la sosta libera in un perimetro fatto di più zone: il centro antico (da piazza Dante al bordo di piazza Garibaldi), piazza Mercato, la zona tra piazza Municipio e il Plebiscito, via Partenope e, al Vomero, piazza Vanvitelli, via Scarlatti e Castel Sant’Elmo.',
-        'Ogni operatore riporta la mappa del Comune nella sua app, ma quella di Bird non coincide:',
-        {
-          table: {
-            caption: 'Dove lasciare il monopattino: la mappa del Comune e l’app di Bird (app di Bird, 4 novembre 2026)',
-            head: ['Luogo', 'Mappa del Comune', 'App di Bird'],
-            rows: [
-              ['Spaccanapoli, via dei Tribunali, Duomo, Galleria Umberto I', 'Sosta libera vietata', 'La corsa non si chiude'],
-              ['Piazza del Plebiscito, piazza Municipio, piazza Dante, piazza Mercato, via Partenope, via Scarlatti', 'Sosta libera vietata', 'La corsa si chiude, ma il divieto del Comune resta'],
-              ['Piazza Vanvitelli, Castel Sant’Elmo', 'Sosta libera vietata', 'La corsa non si chiude'],
-              ['Villa Comunale, Capodimonte, Parco Virgiliano', 'Parchi: vietato anche circolare', 'La corsa non si chiude'],
-              ['Via Caracciolo, Riviera di Chiaia, Mergellina', 'Fuori dal perimetro', 'La corsa si chiude'],
-            ],
-          },
-        },
-        'Dentro il perimetro del Comune, quindi, non lasciare il monopattino anche se l’app chiude la corsa: spostati fuori e cerca uno stallo per bici, motorini o moto. Le zone di Voi le vedi nella sua app; quelle in cui Bird non chiude la corsa anche sulla [mappa](map:it:Napoli), da vicino. Possono cambiare: segui l’app, ma il divieto del Comune vale sempre.',
-        'Con Bird la corsa si chiude in meno di un terzo del territorio comunale: in gran parte della periferia, soprattutto a est, puoi passare ma non lasciare il monopattino.',
+        'L’avviso del Comune chiede che l’app non ti lasci chiudere il noleggio fuori dalle aree consentite. Se dentro il perimetro la corsa si chiude lo stesso, il divieto resta: spostati fuori e cerca uno stallo per bici, motorini o moto. Le zone di Voi le vedi nella sua app e possono cambiare: segui l’app, ma il divieto del Comune vale sempre.',
       ],
     },
     {
-      heading: 'Monopattino in metro e funicolare, stazione Centrale e porto',
+      heading: 'Monopattino in metro, in funicolare e al porto',
       blocks: [
         'Con il **tuo** monopattino sali gratis su metro e funicolari ANM, ma non sempre:',
         {
@@ -107,8 +82,7 @@ const guide: Guide = {
           },
         },
         'Avvisa il personale e porta il monopattino a mano, **mai sulle scale mobili** (nelle funicolari nemmeno in ascensore). Quello in sharing, invece, in pratica resta fuori: non si piega, e la corsa va chiusa in strada.',
-        '**Stazione e aeroporto.** Alla stazione Centrale la corsa con Bird si chiude; all’aeroporto di Capodichino no: per il volo conviene un altro mezzo.',
-        '**Porto.** Al Molo Beverello, da dove partono gli aliscafi per Capri, Ischia e Procida, la corsa con Bird non si chiude, e nemmeno alla Stazione Marittima o a Calata Porta di Massa. Piazza Municipio, a due passi, è nel perimetro del Comune: chiudi la corsa prima, fuori dal perimetro, e fai l’ultimo tratto a piedi.',
+        '**Porto.** Per il Molo Beverello, da dove partono gli aliscafi per Capri, Ischia e Procida, ricorda che piazza Municipio, a due passi, è nel perimetro in cui il Comune vieta la sosta libera: chiudi la corsa prima, fuori dal perimetro, e fai l’ultimo tratto a piedi.',
       ],
     },
     {
@@ -132,15 +106,14 @@ const guide: Guide = {
             ],
           },
         },
-        'Se paghi entro 5 giorni, di solito la multa si riduce del 30%. Le multe che arrivano dopo, per esempio per la sosta, Bird le addebita a chi guidava; se le paga lei, aggiunge una spesa amministrativa.',
+        'Se paghi entro 5 giorni, di solito la multa si riduce del 30%.',
       ],
     },
     {
-      heading: 'Basoli, salite, stadio ed eventi: consigli pratici',
+      heading: 'Basoli, salite ed eventi: consigli pratici',
       blocks: [
         '**Basoli.** I basoli, le lastre di pietra del centro, fanno sobbalzare il monopattino. Lo sa anche il Comune, che nella gara del 2023 ha valutato le sospensioni e ha provato i mezzi allo stadio Maradona, guardando anche a «comfort di guida e vibrazioni». Rallenta, e con la pioggia evita le frenate brusche.',
-        '**Vomero e Posillipo.** Il Vomero arriva ai 251 metri della Certosa di San Martino: parti con la batteria carica e lascia perdere scalinate come il Petraio. Con Bird la corsa si chiude in piazza Medaglie d’Oro, non in piazza Vanvitelli; a Posillipo su via Posillipo e a Marechiaro, non al Parco Virgiliano.',
-        '**Stadio.** Allo stadio Maradona la corsa con Bird non si chiude: nei giorni di partita fermati prima.',
+        '**Vomero e Posillipo.** Il Vomero arriva ai 251 metri della Certosa di San Martino: parti con la batteria carica e lascia perdere scalinate come il Petraio. In piazza Vanvitelli il Comune vieta la sosta libera; nel Parco Virgiliano, come negli altri parchi pubblici, vieta di circolare.',
         '**America’s Cup.** Dal 22 maggio al 19 luglio 2027 nel Golfo di Napoli si corrono la Louis Vuitton Cup e, dal 10 luglio, la 38ª America’s Cup. Il Comune può vietare i monopattini nelle zone degli eventi: per le regate del settembre 2026 il villaggio era sul lungomare Caracciolo. In quei giorni guarda l’app prima di partire.',
         '**Alternative.** Metro e funicolari ANM. Il Comune ha autorizzato 500 bici elettriche di Lime fino al 30 giugno 2026, con un rinnovo possibile per altri due anni.',
       ],
@@ -161,7 +134,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Quali app servono per i monopattini a Napoli?',
-      answer: 'Quelle di Bird e Voi, autorizzati fino al 30 giugno 2027 con 700 monopattini ciascuno. Dove ce n’è uno libero lo vedi sulla [mappa di Napoli](map:it:Napoli), ma noleggi solo dalle loro app: conviene averle tutte e due.',
+      answer: 'Quella di Voi, autorizzato fino al 30 giugno 2027 con 700 monopattini: il più vicino lo trovi sulla [mappa di Napoli](map:it:Napoli), ma noleggi dalla sua app. Bird, che aveva l’altra autorizzazione, ha smesso di noleggiare in Italia il 30 novembre 2026.',
     },
     {
       question: 'Il casco è obbligatorio anche per i maggiorenni?',
@@ -169,15 +142,15 @@ const guide: Guide = {
     },
     {
       question: 'A che età si può noleggiare un monopattino a Napoli? Serve la patente?',
-      answer: 'La legge permette di guidare dai 14 anni, ma Bird chiede 18 anni; l’età minima di Voi te la mostra la sua app prima dello sblocco. La patente non serve: bastano un documento d’identità e il test sulle regole che il Comune impone prima del primo noleggio.',
+      answer: 'La legge permette di guidare dai 14 anni; l’età minima di Voi te la mostra la sua app prima dello sblocco. La patente non serve: bastano un documento d’identità e il test sulle regole che il Comune impone prima del primo noleggio.',
     },
     {
       question: 'Perché non riesco a chiudere la corsa nel centro storico?',
-      answer: 'Perché nel centro antico il Comune vieta la sosta libera, e nel cuore della zona, da Spaccanapoli al Duomo, l’app di Bird non chiude il noleggio. Finché non esci continui a pagare: cerca sulla mappa dell’app un punto consentito fuori dal perimetro del Comune.',
+      answer: 'Perché nel centro antico il Comune vieta la sosta libera, e il suo avviso chiede che l’app non ti lasci chiudere il noleggio dove la sosta non è consentita. Finché non esci continui a pagare: cerca sulla mappa dell’app un punto consentito fuori dal perimetro del Comune.',
     },
     {
       question: 'Si può andare in monopattino sul lungomare di Napoli?',
-      answer: 'Sì: su via Caracciolo e via Partenope si circola, a 6 km/h nei tratti pedonali, ma su Borgo Marinari e nella Villa Comunale è vietato. Via Caracciolo è fuori dal perimetro del Comune, e con Bird ci puoi lasciare il monopattino; su via Partenope il Comune vieta la sosta libera.',
+      answer: 'Sì: su via Caracciolo e via Partenope si circola, a 6 km/h nei tratti pedonali, ma su Borgo Marinari e nella Villa Comunale è vietato. Via Caracciolo è fuori dal perimetro del Comune; su via Partenope il Comune vieta la sosta libera.',
     },
   ],
   sources: [
@@ -187,11 +160,10 @@ const guide: Guide = {
     { title: 'Comune di Napoli: FAQ sull’avviso 2023 (PDF)', url: 'https://static-www.comune.napoli.it/wp-content/uploads/2026/05/FAQ_monopattini-1.pdf' },
     { title: 'Comune di Napoli: graduatoria finale della gara 2023 (PDF)', url: 'https://static-www.comune.napoli.it/wp-content/uploads/2026/05/DETDI_00905_291223__2_-1.pdf' },
     { title: 'Comune di Napoli: rinnovo dell’autorizzazione a Bird (PDF)', url: 'https://static-www.comune.napoli.it/wp-content/uploads/2026/05/1136E_250625_004-REP.pdf' },
+    { title: 'RomaToday: Bird saluta Roma e l’Italia, stop alle corse dal 30 novembre (30 novembre 2026)', url: 'https://www.romatoday.it/ristoranti/monopattini-bird-roma-stop-servizio-30-novembre.html' },
+    { title: 'Comune di Napoli: il Comune cerca operatori per lo sharing di bici e monopattini, candidature entro il 16 dicembre 2026 (16 novembre 2026)', url: 'https://www.comune.napoli.it/novita/il-comune-di-napoli-cerca-operatori-per-i-servizi-di-mobilita-in-sharing-con-biciclette-elettriche-a-pedalata-assistita-e-monopattini-elettrici-nel-territorio-comunale/' },
     { title: 'Comune di Napoli: rinnovo dell’autorizzazione a Voi (PDF)', url: 'https://static-www.comune.napoli.it/wp-content/uploads/2026/05/1136E_250625_005_REP.pdf' },
     { title: 'Comune di Napoli: bici elettriche in sharing, avviso e autorizzazione a Lime', url: 'https://www.comune.napoli.it/novita/avviso-pubblico-servizi-di-mobilita-in-sharing-con-biciclette-elettriche/' },
-    { title: 'Voi: tariffa di Napoli nei dati aperti (NeTEx)', url: 'https://api.voiapp.io/gbfs/open/v1/322/netex.xml' },
-    { title: 'Bird: contratto di noleggio per l’Italia (20 aprile 2026)', url: 'https://bird.co/rental-agreements/italy-it/' },
-    { title: 'Bird: zone di Napoli (dati GBFS pubblici)', url: 'https://mds.bird.co/gbfs/v2/public/napoli-italy/geofencing_zones.json' },
     { title: 'ANM: regolamento per bici e monopattini', url: 'https://www.anm.it/s/regolamento-bici?language=it' },
     { title: 'Comune di Napoli: la 38ª America’s Cup', url: 'https://www.comune.napoli.it/articolo_tematico/napoli-citta-ospitante-della-38esima-edizione-della-americas-cup/' },
   ],

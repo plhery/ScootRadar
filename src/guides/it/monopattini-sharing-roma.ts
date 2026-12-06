@@ -6,25 +6,25 @@ const guide: Guide = {
   topic: 'rome',
   name: 'Monopattini sharing a Roma',
   title: 'Noleggio monopattini a Roma 2026: operatori, bando, casco',
-  description: 'A Roma Bird, Dott e Lime lavorano in proroga in attesa dei nuovi operatori. Servono 18 anni e il casco, che porti tu. Pacchetti di corse con l’annuale Metrebus.',
+  description: 'A Roma restano Dott e Lime, in proroga in attesa dei nuovi operatori. Servono 18 anni e il casco, che porti tu. Pacchetti di corse con l’annuale Metrebus.',
   headline: 'Monopattini sharing a Roma: operatori, casco, parcheggio e multe nel 2026',
-  lede: 'I monopattini sharing a Roma, a ottobre 2026, sono quelli di Bird, Dott e Lime: gli unici tre operatori autorizzati dal Comune, in proroga per il tempo necessario a scegliere i nuovi operatori. Le domande per il nuovo bando si sono chiuse il 2 novembre 2026. Per noleggiarli servono 18 anni e un documento d’identità, e il casco lo porti tu: è obbligatorio per tutti e nessun operatore lo fornisce. Il prezzo te lo mostra l’app prima dello sblocco, e al Colosseo, a Fontana di Trevi o in piazza San Pietro l’app di Bird non ti fa chiudere il noleggio.',
+  lede: 'I monopattini sharing a Roma sono quelli di Dott e Lime, in proroga per il tempo necessario a scegliere i nuovi operatori: Bird, il terzo operatore autorizzato dal Comune, ha smesso di noleggiarli il 30 novembre 2026, lasciando l’Italia. Le domande per il nuovo bando si sono chiuse il 2 novembre 2026. Per noleggiarli servono 18 anni e un documento d’identità, e il casco lo porti tu: è obbligatorio per tutti e nessun operatore lo fornisce. Il prezzo te lo mostra l’app prima dello sblocco, e la corsa si chiude solo dove l’app lo consente.',
   published: '2026-10-12',
-  updated: '2026-11-07',
+  updated: '2026-12-06',
   city: 'it:Roma',
   sections: [
     {
       heading: 'Quali monopattini in sharing ci sono a Roma',
       blocks: [
-        'A Roma possono offrire monopattini in sharing solo gli operatori autorizzati dal Comune: a ottobre 2026 sono **Bird**, **Dott** e **Lime**, secondo Roma Servizi per la Mobilità.',
-        'Sabato 24 ottobre 2026 alle 13:26 intorno a Roma c’erano circa 4.200 monopattini Bird e altrettanti Dott liberi in quel momento, e domenica 25 ottobre verso le 16 circa 4.300 Lime, secondo l’ultimo conteggio. Dove ce n’è uno libero adesso, lo vedi sulla [mappa intorno a Roma](map:it:Roma).',
+        'A Roma possono offrire monopattini in sharing solo gli operatori autorizzati dal Comune. Roma Servizi per la Mobilità ne elenca tre, ma Bird ha sospeso il noleggio il 30 novembre 2026, lasciando l’Italia, e si è impegnata a togliere i monopattini dalle strade di Roma entro il 15 dicembre: restano **Dott** e **Lime**, riporta RomaToday.',
+        'Dove sono i monopattini di Dott e Lime lo vedi sulla [mappa intorno a Roma](map:it:Roma).',
         'In centro ne trovi pochi per scelta del Comune: ogni operatore può tenerne al massimo 30 nella ZTL Tridente, tra piazza del Popolo, via del Corso e piazza di Spagna, 300 nella ZTL Centro Storico e 70 in quella di Trastevere. Se la mappa è vuota, spostati di qualche strada.',
       ],
     },
     {
       heading: 'Proroga e nuovo bando dei monopattini sharing a Roma',
       blocks: [
-        'Le autorizzazioni di Bird, Dott e Lime scadevano il 31 agosto 2026: il Comune le ha prorogate «limitatamente al periodo strettamente necessario» a scegliere i nuovi operatori. Secondo la stampa la proroga arrivava al 31 ottobre 2026, il giorno in cui scadevano anche le autorizzazioni delle bici elettriche. Il 6 novembre 2026 i dati pubblici di Bird mostravano ancora i suoi monopattini a noleggio intorno a Roma.',
+        'Le autorizzazioni di Bird, Dott e Lime scadevano il 31 agosto 2026: il Comune le ha prorogate «limitatamente al periodo strettamente necessario» a scegliere i nuovi operatori. Secondo la stampa la proroga arrivava al 31 ottobre 2026, il giorno in cui scadevano anche le autorizzazioni delle bici elettriche. Bird ha smesso di noleggiare il 30 novembre 2026; Dott e Lime continuano.',
         'Le domande per il nuovo bando, dopo una proroga del termine, si sono chiuse il **2 novembre 2026** alle 15. Il Comune sceglierà fino a tre operatori di monopattini, per tre anni e con 3.000-4.500 mezzi ciascuno; chi vince avrà fino a 150 giorni dall’autorizzazione per partire, quindi gli operatori potrebbero cambiare nel 2027.',
         'Il bando premia chi mette su ogni monopattino un casco certificato, in un vano che si apre con l’app: non è un obbligo, ma chi lo promette deve farlo su tutta la flotta.',
       ],
@@ -34,7 +34,7 @@ const guide: Guide = {
       blocks: [
         {
           steps: [
-            'Trova il Bird, il Dott o il Lime più vicino sulla [mappa di Roma](map:it:Roma).',
+            'Trova il Dott o il Lime più vicino sulla [mappa di Roma](map:it:Roma).',
             'Iscriviti nell’app con un documento d’identità e una carta: servono **18 anni**, non la patente.',
             'Metti il casco e controlla il contrassegno, sul parafango posteriore o davanti al piantone dello sterzo.',
             'Inquadra il QR code e guida su strada o su pista ciclabile, mai sul marciapiede.',
@@ -54,7 +54,6 @@ const guide: Guide = {
             caption: 'Pacchetti per gli abbonati annuali Metrebus, a novembre 2026',
             head: ['Operatore', 'Pacchetto'],
             rows: [
-              ['Bird', 'Gratis: 80 corse al mese o 15 a settimana; si chiede con un modulo'],
               ['Dott', '80 corse al mese per 1 centesimo, o 15 a settimana per 2 (le condizioni di Dott dicono 90 corse e 2 centesimi)'],
               ['Lime', 'Gratis: 80 corse al mese o 15 a settimana; nessun rinnovo finché l’abbonamento è valido'],
             ],
@@ -66,22 +65,7 @@ const guide: Guide = {
     {
       heading: 'Dove parcheggiare il monopattino sharing a Roma',
       blocks: [
-        'A Roma il noleggio si chiude solo nelle aree autorizzate indicate nell’app; altrove continui a pagare. I dati di Bird del 3 novembre 2026 contano 150 zone dove puoi passare ma non chiudere la corsa. Dott e Lime hanno le loro, forse diverse, e le zone cambiano: fa fede l’app.',
-        {
-          table: {
-            caption: 'Dove Bird non faceva chiudere la corsa il 3 novembre 2026 (dati Bird)',
-            head: ['Zona', 'Luoghi'],
-            rows: [
-              ['Roma antica', 'Piazza del Colosseo; Circo Massimo; piazza Venezia'],
-              ['Piazze e fontane', 'Fontana di Trevi; piazza di Spagna e la scalinata; Pantheon e piazza Navona; Campo de’ Fiori; piazza del Popolo'],
-              ['Vaticano', 'Piazza San Pietro e la zona dell’ingresso dei Musei Vaticani'],
-              ['Ville e parchi', 'Tutta Villa Borghese, Pincio e Galleria Borghese compresi; Villa Doria Pamphili; Villa Ada; Villa Celimontana'],
-              ['Tevere e Trastevere', 'Il cuore di Trastevere; lunghi tratti delle banchine del Tevere, con l’Isola Tiberina, Ponte Sisto e Ponte Milvio'],
-              ['Altro', 'La zona dello Stadio Olimpico'],
-            ],
-          },
-        },
-        'Appena fuori puoi chiudere: quel giorno i dati di Bird non avevano limiti a Termini, largo Argentina, piazza Barberini, via del Corso, Castel Sant’Angelo, via della Conciliazione e Ottaviano. Per San Pietro, lascia il monopattino verso Ottaviano o via della Conciliazione e prosegui a piedi.',
+        'A Roma il noleggio si chiude solo nelle aree autorizzate indicate nell’app; altrove continui a pagare. Dott e Lime hanno ciascuno le sue zone dove non si può chiudere la corsa, e le zone cambiano: fa fede l’app.',
         'Mai sul marciapiede. La legge ti lascia sempre usare gli stalli per bici, motorini e moto, ma la corsa si chiude solo dove lo consente l’app.',
       ],
     },
@@ -115,8 +99,8 @@ const guide: Guide = {
       blocks: [
         '**Sampietrini e rotaie.** Li indica il Comune stesso: il bando 2026 dà il massimo dei punti alle ruote da 12 pollici in su, «per il superamento in sicurezza delle asperità stradali (es. sanpietrini, rotaie)». Con la pioggia i sampietrini scivolano: rallenta, e attraversa i binari del tram il più possibile ad angolo retto.',
         '**Salite.** Su Aventino, Esquilino, Gianicolo e Pincio il monopattino fatica; in discesa frena per tempo, perché il limite resta 20 km/h.',
-        '**Tevere.** La ciclabile sulle banchine è molto amata, ma con Bird lì non chiudi la corsa. Dopo le piene di fine febbraio 2026 il fango ha bloccato il tratto tra Ponte Sisto e Ponte Garibaldi, con decine di monopattini abbandonati.',
-        '**Aeroporti.** Fiumicino e Ciampino sono fuori dall’area di Bird, e il monopattino non può andare su strade extraurbane: arriva in città in treno o in bus. Termini è dentro l’area di Bird; l’Appia Antica verso Cecilia Metella è fuori; Ostia ha un’area Bird a parte.',
+        '**Tevere.** Dopo le piene di fine febbraio 2026 il fango ha bloccato la ciclabile delle banchine tra Ponte Sisto e Ponte Garibaldi, con decine di monopattini abbandonati.',
+        '**Aeroporti.** Il monopattino non può andare su strade extraurbane: da Fiumicino e Ciampino arriva in città in treno o in bus.',
         '**Alternative.** Gli scooter di Cooltra, e metro, bus e tram ATAC. Le bici elettriche di Dott e Lime erano autorizzate fino al 31 ottobre 2026, secondo la stampa, e il nuovo bando sceglie anche gli operatori delle bici.',
       ],
     },
@@ -136,15 +120,15 @@ const guide: Guide = {
   faq: [
     {
       question: 'Gli operatori di sharing danno il casco a Roma?',
-      answer: 'No. Bird, Dott e Lime non lo forniscono, e il casco è obbligatorio per tutti dal 14 dicembre 2024: portalo da casa, va bene uno da bici.',
+      answer: 'No. Dott e Lime non lo forniscono, e il casco è obbligatorio per tutti dal 14 dicembre 2024: portalo da casa, va bene uno da bici.',
     },
     {
       question: 'Cosa succede ai monopattini in sharing a Roma dopo il 31 ottobre 2026?',
-      answer: 'Il Comune ha prorogato le autorizzazioni di Bird, Dott e Lime per il tempo necessario a scegliere i nuovi operatori: fino al 31 ottobre 2026, secondo la stampa. Le domande per il nuovo bando si sono chiuse il 2 novembre 2026, e chi vince avrà fino a 150 giorni dall’autorizzazione per partire. Il 6 novembre 2026 i monopattini di Bird erano ancora a noleggio, secondo i suoi dati pubblici.',
+      answer: 'Il Comune ha prorogato le autorizzazioni di Bird, Dott e Lime per il tempo necessario a scegliere i nuovi operatori: fino al 31 ottobre 2026, secondo la stampa. Le domande per il nuovo bando si sono chiuse il 2 novembre 2026, e chi vince avrà fino a 150 giorni dall’autorizzazione per partire. Bird ha smesso di noleggiare il 30 novembre 2026; Dott e Lime continuano.',
     },
     {
       question: 'Perché il noleggio del monopattino non si chiude?',
-      answer: 'Perché sei in una zona dove l’operatore non lo permette: con Bird, per esempio, al Colosseo, a Fontana di Trevi, in piazza San Pietro o in Villa Borghese. Finché non arrivi in un’area consentita, continui a pagare.',
+      answer: 'Perché sei in una zona dove l’operatore non lo permette: Dott e Lime le segnano nella mappa dell’app. Finché non arrivi in un’area consentita, continui a pagare.',
     },
     {
       question: 'Chi paga la multa se il monopattino in sharing non ha la targa?',
@@ -164,8 +148,8 @@ const guide: Guide = {
     { title: 'Roma Servizi per la Mobilità: pacchetti di corse per gli abbonati Metrebus (PDF)', url: 'https://drive.google.com/file/d/1T1-qRH6_yJx4X5NHkfVSL0pfqbyCb9FC/view' },
     { title: 'Turismo Roma: monopattini in sharing, sosta solo nelle aree autorizzate', url: 'https://turismoroma.it/it/node/81426' },
     { title: 'AGCM: sanzioni a Bird, Dott e Lime sui pacchetti Metrebus (6 agosto 2026, in inglese)', url: 'https://en.agcm.it/en/media/press-releases/2026/8/PS13028-PS13029-PS13030' },
-    { title: 'Bird: zone di geofencing di Roma (dati GBFS pubblici)', url: 'https://mds.bird.co/gbfs/v2/public/rome/geofencing_zones.json' },
-    { title: 'Bird: mezzi a noleggio a Roma (dati GBFS pubblici, 6 novembre 2026)', url: 'https://mds.bird.co/gbfs/v2/public/rome/free_bike_status.json' },
+    { title: 'RomaToday: Bird lascia Roma e l’Italia, stop alle corse dal 30 novembre (30 novembre 2026)', url: 'https://www.romatoday.it/ristoranti/monopattini-bird-roma-stop-servizio-30-novembre.html' },
+    { title: 'Moto.it: Bird lascia Roma e l’Italia, restano Lime e Dott (1° dicembre 2026)', url: 'https://www.moto.it/news/bye-bye-bird-la-societa-lascia-roma-e-abbandona-l-italia.html' },
     { title: 'Dott: termini e condizioni per l’Italia', url: 'https://ridedott.com/it/termini-condizioni/italia/' },
     { title: 'Legge 160/2019, art. 1, commi 75 e seguenti, testo vigente (Normattiva)', url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2019-12-27;160~art1' },
   ],

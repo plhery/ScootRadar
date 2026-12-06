@@ -5,19 +5,19 @@ const guide: Guide = {
   slug: 'monopattini-sharing-palermo',
   topic: 'palermo',
   name: 'Monopattini sharing a Palermo',
-  title: 'Monopattini sharing Palermo 2026: Bird, Dott, Lime e regole',
-  description: 'Monopattini sharing a Palermo: Bird, Dott e Lime, come noleggiarli, 18 anni e casco, orari di via Maqueda e del Cassaro, dove lasciarli, Mondello e multe.',
+  title: 'Monopattini sharing Palermo 2026: Dott, Lime e regole',
+  description: 'Monopattini sharing a Palermo: Dott e Lime, come noleggiarli, 18 anni e casco, orari di via Maqueda e del Cassaro, dove lasciarli, Mondello e multe.',
   headline: 'Monopattini in sharing a Palermo: operatori, orari in centro, parcheggio e multe nel 2026',
-  lede: 'A Palermo i monopattini in sharing sono quelli di Bird, Dott e Lime, gli unici tre operatori autorizzati dal Comune, per cinque anni dal 2025, e il servizio funziona giorno e notte. Per noleggiarne uno scarichi l’app, ti iscrivi con un documento d’identità e una carta (servono 18 anni) e inquadri il QR code; il prezzo te lo mostra l’app prima dello sblocco. Il casco, obbligatorio per tutti, lo porti tu. In centro conta l’ora: su via Maqueda, tra via Cavour e piazza Bellini, e sul Cassaro i monopattini passano solo dalle 5 alle 10 del mattino, anche se l’app di Bird non te lo impedisce.',
+  lede: 'A Palermo i monopattini in sharing sono quelli di Dott e Lime, autorizzati dal Comune per cinque anni dal 2025: Bird, il terzo operatore, ha smesso di noleggiare in Italia il 30 novembre 2026. Il servizio funziona giorno e notte. Per noleggiarne uno scarichi l’app, ti iscrivi con un documento d’identità e una carta (servono 18 anni) e inquadri il QR code; il prezzo te lo mostra l’app prima dello sblocco. Il casco, obbligatorio per tutti, lo porti tu. In centro conta l’ora: su via Maqueda, tra via Cavour e piazza Bellini, e sul Cassaro i monopattini passano solo dalle 5 alle 10 del mattino.',
   published: '2026-10-13',
-  updated: '2026-11-07',
+  updated: '2026-12-06',
   city: 'it:Palermo',
   sections: [
     {
       heading: 'Quali monopattini in sharing ci sono a Palermo',
       blocks: [
-        'A Palermo possono offrire monopattini in sharing solo gli operatori scelti dal Comune: **Bird**, **Dott** e **Lime**, autorizzati per cinque anni dal 2025. Per sceglierli ci sono voluti quattro avvisi e più di due anni di ricorsi al TAR; gli esclusi, come Link e Ridemovi, dovevano lasciare la città entro il 28 settembre 2025.',
-        'Il 13 ottobre 2026 sulla [mappa di Palermo](map:it:Palermo) c’erano circa 1.160 monopattini Bird: una fotografia di quel momento, non la flotta ufficiale. Il giorno dopo quasi la metà era tra il Politeama, via Libertà e via Notarbartolo. Dal 24 ottobre la mappa mostra anche Dott, circa 580 quel giorno alle 13:26, e dal 25 ottobre Lime, circa 850 quel giorno verso le 15:20.',
+        'A Palermo possono offrire monopattini in sharing solo gli operatori scelti dal Comune: **Dott** e **Lime**, autorizzati per cinque anni dal 2025 insieme a Bird, che però dal 30 novembre 2026 non noleggia più in Italia, né a Roma né nel resto del Paese (RomaToday). Per sceglierli ci sono voluti quattro avvisi e più di due anni di ricorsi al TAR; gli esclusi, come Link e Ridemovi, dovevano lasciare la città entro il 28 settembre 2025.',
+        'La [mappa di Palermo](map:it:Palermo) mostra i monopattini di Dott e di Lime.',
         'Il Comune prevede da 500 a 1.000 monopattini per operatore, 3.000 in tutto, e può alzare il tetto fino a 1.500 ciascuno. Nella ZTL del centro ogni operatore può tenerne al massimo 100. Il servizio funziona giorno e notte.',
       ],
     },
@@ -26,11 +26,11 @@ const guide: Guide = {
       blocks: [
         {
           steps: [
-            'Cerca un Bird, un Dott o un Lime sulla [mappa](map:it:Palermo).',
-            'Iscriviti nell’app con un documento d’identità e una carta. Servono **18 anni**: lo chiedono il Comune e Bird, nelle condizioni per l’Italia aggiornate il 20 aprile 2026. La patente non serve.',
+            'Cerca un Dott o un Lime sulla [mappa](map:it:Palermo).',
+            'Iscriviti nell’app con un documento d’identità e una carta. Servono **18 anni**: lo chiede il Comune. La patente non serve.',
             'Metti il casco, controlla freni, campanello e batteria, e verifica che ci siano il contrassegno e la targhetta metallica con il QR code che il Comune impone sui mezzi in sharing.',
             'Inquadra il QR code e guida su strada o su pista ciclabile, mai sul marciapiede, e senza passeggeri.',
-            'Chiudi il noleggio dove l’app lo consente e scatta la foto di fine corsa, obbligatoria. Se dimentichi la corsa aperta, con Bird può costarti fino a 100 euro ogni 24 ore.',
+            'Chiudi il noleggio dove l’app lo consente e scatta la foto di fine corsa, obbligatoria.',
           ],
         },
         { note: 'Il casco lo porti tu. È obbligatorio per chiunque guidi un monopattino, anche in sharing, dal 14 dicembre 2024, e gli operatori non lo danno. Va bene un casco da bici (UNI EN 1078); senza, la multa va da 50 a 250 euro.' },
@@ -54,37 +54,20 @@ const guide: Guide = {
             ],
           },
         },
-        'Fuori orario scendi e porta il monopattino a mano; nei tratti pedonali, anche al mattino, vai a 6 km/h. L’app di Bird non applica questi orari: il 7 novembre 2026 le sue zone ti lasciavano percorrere via Maqueda e il Cassaro a qualunque ora. Vale il cartello, e chi non lo rispetta rischia la multa.',
+        'Fuori orario scendi e porta il monopattino a mano; nei tratti pedonali, anche al mattino, vai a 6 km/h. Vale il cartello, anche se l’app ti lascia passare, e chi non lo rispetta rischia la multa.',
       ],
     },
     {
       heading: 'Dove parcheggiare il monopattino a Palermo',
       blocks: [
         'Mai sul marciapiede: la multa va da 41 a 168 euro. Puoi usare gli stalli per bici, motorini e moto, senza intralciare il passaggio, ma la corsa si chiude solo dove lo consente l’app: altrove il noleggio continua a costare.',
-        'Nei dati di Bird di metà ottobre 2026 l’area del servizio va da Mondello e dall’Addaura fino al centro storico, con molte zone in cui puoi passare ma non lasciare il monopattino:',
-        {
-          table: {
-            caption: 'Dove chiudere la corsa con Bird (dati Bird di metà ottobre 2026)',
-            head: ['Luoghi', 'Con Bird'],
-            rows: [
-              ['Politeama, via Libertà, piazza Croci, Cattedrale, piazza San Domenico, piazza Marina, piazza Mondello, Valdesi', 'La corsa si chiude'],
-              ['Piazza Pretoria, piazza Bellini, Ballarò, l’Albergheria, via Maqueda a sud dei Quattro Canti', 'La corsa non si chiude'],
-              ['Kalsa e piazza Magione, scalinata del Teatro Massimo, prato del Foro Italico', 'La corsa non si chiude'],
-              ['Giardino Inglese, Zisa, viale delle Scienze, Fiera del Mediterraneo, spiaggia di Mondello', 'La corsa non si chiude'],
-              ['Stazione Centrale, porto e terminal delle crociere, La Cala, Villa Giulia, Orto Botanico', 'Fuori dall’area del servizio'],
-              ['Aeroporto di Punta Raisi, Monreale, Sferracavallo', 'Fuori dall’area del servizio'],
-            ],
-          },
-        },
-        'Le zone possono cambiare: fa fede la mappa dell’app.',
+        'Dove si chiude la corsa lo vedi sulla mappa dell’app di Dott o di Lime, prima di partire; le zone possono cambiare.',
       ],
     },
     {
-      heading: 'Stazione Centrale, porto, aeroporto e mezzi pubblici',
+      heading: 'Aeroporto e mezzi pubblici',
       blocks: [
-        '**Stazione Centrale.** È appena fuori dall’area di Bird: chiudi la corsa verso piazza Sant’Antonino o in fondo a via Roma e fai a piedi l’ultimo tratto.',
-        '**Porto.** Stazione Marittima, terminal delle crociere e molo Santa Lucia sono fuori dall’area: fermati prima, verso via Crispi o via Emerico Amari, dove l’app lo consente.',
-        '**Aeroporto.** Punta Raisi è a circa 30 km, a Cinisi, e i monopattini in sharing non ci arrivano: prendi il Trinacria Express da Palermo Centrale.',
+        '**Aeroporto.** Punta Raisi è a circa 30 km, a Cinisi: per il volo prendi il Trinacria Express da Palermo Centrale.',
         {
           table: {
             caption: 'Il monopattino sui mezzi pubblici di Palermo',
@@ -127,7 +110,7 @@ const guide: Guide = {
       blocks: [
         '**Mondello.** D’estate il lungomare di viale Regina Elena diventa pedonale (nel 2026 dall’8 maggio al 30 settembre) e ammette bici elettriche e «analoghi dispositivi ad alimentazione elettrica» solo nei giorni feriali, sabato compreso, a 6 km/h. La legge equipara i monopattini alle bici: la domenica e nei festivi portalo a mano.',
         '**Basole.** Il centro storico è lastricato di basole di pietra lavica, che fanno sobbalzare il monopattino e con la pioggia scivolano: rallenta ed evita le frenate brusche.',
-        '**Salite e caldo.** Il centro è in piano; Monte Pellegrino no, e il santuario di Santa Rosalia è fuori dall’area di Bird. D’estate, con lo scirocco, evita le ore più calde; con vento forte o maltempo il servizio può essere sospeso.',
+        '**Salite e caldo.** Il centro è in piano; Monte Pellegrino no. D’estate, con lo scirocco, evita le ore più calde; con vento forte o maltempo il servizio può essere sospeso.',
         '**Eventi.** Per il Festino di Santa Rosalia, il 14 e 15 luglio, il Comune vieta bici e monopattini, anche a noleggio, nelle zone degli eventi (ordinanza dell’8 luglio 2026): controlla quella dell’anno. La Maratona di Palermo (la prossima il 15 novembre 2026) parte e arriva in piazza Ruggero Settimo, al Politeama; nel 2025 erano chiuse anche via Libertà e la Favorita.',
         '**Alternative.** Il bike sharing dell’AMAT ha chiuso il 1° aprile 2025. Le bici elettriche di Dott e Lime sono partite nel 2022 come sperimentazione triennale. Poi ci sono bus e tram AMAT e il passante ferroviario.',
       ],
@@ -137,7 +120,7 @@ const guide: Guide = {
       blocks: [
         {
           list: [
-            'Nel 2021 Palermo è partita con 1.600 monopattini in sharing, 400 a testa per Bird, Bit Mobility, Helbiz e Link. Dei quattro, oggi resta solo Bird.',
+            'Nel 2021 Palermo è partita con 1.600 monopattini in sharing, 400 a testa per Bird, Bit Mobility, Helbiz e Link. Dei quattro non ne resta nessuno: l’ultimo, Bird, ha smesso di noleggiare in Italia il 30 novembre 2026.',
             'Ad agosto 2025, dopo che il TAR aveva bocciato i 400 milioni di minuti gratis l’anno offerti da Link per i dipendenti comunali, cinque operatori si sono ritrovati a pari merito: i tre posti sono andati a chi aveva mandato prima la PEC.',
             'All’inizio del 2025, secondo l’azienda che gestiva Link, venivano rubati almeno una decina di monopattini al giorno, con danni per circa 800.000 euro l’anno; uno è finito a fare da paletto in strada.',
           ],
@@ -147,16 +130,16 @@ const guide: Guide = {
   ],
   faq: [
     {
-      question: 'Quale monopattino scegliere a Palermo: Bird, Dott o Lime?',
-      answer: 'Le regole e i limiti del Comune sono gli stessi per tutti e tre: conta il mezzo più vicino, quindi conviene avere le tre app.',
+      question: 'Quale monopattino scegliere a Palermo: Dott o Lime?',
+      answer: 'Le regole e i limiti del Comune sono gli stessi per tutti e due: conta il mezzo più vicino, quindi conviene avere entrambe le app. Bird, che era il terzo operatore, dal 30 novembre 2026 non noleggia più in Italia.',
     },
     {
       question: 'Si può andare in monopattino in via Maqueda?',
-      answer: 'Tra via Cavour e piazza Bellini, cioè dal Teatro Massimo a poco dopo i Quattro Canti, solo dalle 5 alle 10 del mattino; da piazza Bellini a piazza Sant’Antonino sempre, a 6 km/h. L’app di Bird non ti ferma: vale il cartello.',
+      answer: 'Tra via Cavour e piazza Bellini, cioè dal Teatro Massimo a poco dopo i Quattro Canti, solo dalle 5 alle 10 del mattino; da piazza Bellini a piazza Sant’Antonino sempre, a 6 km/h. Vale il cartello, anche se l’app ti lascia passare.',
     },
     {
       question: 'Ci sono monopattini a Mondello?',
-      answer: 'Sì: l’area di Bird arriva a Mondello, e puoi chiudere la corsa in piazza Mondello o a Valdesi, non sulla spiaggia. Fuori stagione ne trovi pochi: a metà ottobre 2026 ce n’erano un paio. D’estate, la domenica e nei festivi, sul lungomare pedonale conviene portarlo a mano.',
+      answer: 'Sì: la [mappa di Palermo](map:it:Palermo) mostra Dott e Lime anche a Mondello; dove chiudere la corsa te lo dice l’app. D’estate, la domenica e nei festivi, sul lungomare pedonale conviene portarlo a mano.',
     },
   ],
   sources: [
@@ -167,8 +150,8 @@ const guide: Guide = {
     { title: 'Comune di Palermo: ordinanza n. 1243 dell’8 luglio 2026 per il Festino (PDF, copia di PalermoToday)', url: 'https://citynews-palermotoday.stgy.ovh/~media/70011399553946/ordinanza-festino-2026-richiesta-dalla-questura.pdf' },
     { title: 'Comune di Palermo: controlli della polizia municipale, 5-9 ottobre 2026', url: 'https://www.comune.palermo.it/novita/polizia-municipale-controlli-sulla-sicurezza-stradale-il-bilancio-dei-servizi-dal-5-al-9-ottobre-2026/' },
     { title: 'Comune di Palermo: Consulta della Bicicletta sul bike sharing AMAT (PDF)', url: 'https://www.comune.palermo.it/wp-content/uploads/2025/05/7b1fac83-0705-42a9-b291-2006ea6ab400.pdf' },
-    { title: 'Bird: zone di Palermo (dati GBFS pubblici)', url: 'https://mds.bird.co/gbfs/v2/public/palermo-italy/geofencing_zones.json' },
-    { title: 'Bird: contratto di noleggio per l’Italia', url: 'https://www.bird.co/rental-agreements/italy-it/' },
+    { title: 'RomaToday: Bird saluta Roma e l’Italia, stop alle corse dal 30 novembre (30 novembre 2026)', url: 'https://www.romatoday.it/ristoranti/monopattini-bird-roma-stop-servizio-30-novembre.html' },
+    { title: 'Dott: le città in cui opera, Palermo compresa (letta il 6 dicembre 2026)', url: 'https://ridedott.com/locations/' },
     { title: 'Trenitalia: bici e mezzi elettrici sui treni regionali', url: 'https://www.trenitalia.com/it/regionale/bici-e-mezzi-elettrici.html' },
   ],
 };

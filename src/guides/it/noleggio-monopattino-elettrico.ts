@@ -8,14 +8,14 @@ const guide: Guide = {
   title: 'Noleggio monopattino elettrico: come funziona e quanto costa',
   description: 'Noleggio monopattino elettrico in Italia: operatori città per città, come funziona l’app, prezzi a novembre 2026, 18 anni, casco, contrassegno, dove guidare.',
   headline: 'Noleggio monopattino elettrico: come noleggiare un monopattino in sharing',
-  lede: 'Per noleggiare un monopattino elettrico in sharing in Italia scarichi l’app dell’operatore, ti iscrivi con numero di telefono e carta, carichi un documento d’identità se l’app lo chiede (a Roma e a Torino lo chiedono tutti), inquadri il QR code sul manubrio e parti; a fine corsa parcheggi dove l’app lo consente e scatti la foto, obbligatoria per legge. A Roma e a Palermo trovi Bird, Dott e Lime; a Milano e a Verona Dott e Lime; a Torino, in proroga, Bird, Dott, Lime e Voi; a Napoli Bird e Voi; a Bari Bit Mobility, Dott e Lime; a Catania Elerent e Lime; a Reggio Emilia Dott e Voi; a Padova, Bergamo e Ferrara Dott; a Rimini Lime. Paghi uno sblocco più una tariffa al minuto, che l’app ti mostra prima di sbloccare: a novembre 2026 Voi chiede 1 euro più 0,28 al minuto a Napoli e 1 euro più 0,27 a Reggio Emilia, Elerent 1 euro più 0,23-0,25 a Catania. Quasi tutti gli operatori chiedono 18 anni, anche se la legge permette di guidare dai 14, e nessuno la patente. Il casco è obbligatorio per tutti dal 14 dicembre 2024 e lo porti tu; contrassegno (dal 17 maggio 2026) e assicurazione (dal 16 luglio 2026) spettano all’operatore. Si guida solo su strade urbane con limite fino a 50 km/h e sulle piste ciclabili, a 20 km/h al massimo (6 nelle aree pedonali), mai sul marciapiede.',
+  lede: 'Per noleggiare un monopattino elettrico in sharing in Italia scarichi l’app dell’operatore, ti iscrivi con numero di telefono e carta, carichi un documento d’identità se l’app lo chiede (a Roma e a Torino lo chiedono tutti), inquadri il QR code sul manubrio e parti; a fine corsa parcheggi dove l’app lo consente e scatti la foto, obbligatoria per legge. A Roma, a Palermo, a Milano e a Verona trovi Dott e Lime; a Torino, in proroga, Dott, Lime e Voi; a Napoli Voi (Bird ha lasciato l’Italia il 30 novembre 2026); a Bari Bit Mobility, Dott e Lime; a Catania Elerent e Lime; a Reggio Emilia Dott e Voi; a Padova, Bergamo e Ferrara Dott; a Rimini Lime. Paghi uno sblocco più una tariffa al minuto, che l’app ti mostra prima di sbloccare: a novembre 2026 Voi chiede 1 euro più 0,28 al minuto a Napoli e 1 euro più 0,27 a Reggio Emilia, Elerent 1 euro più 0,23-0,25 a Catania. Quasi tutti gli operatori chiedono 18 anni, anche se la legge permette di guidare dai 14, e nessuno la patente. Il casco è obbligatorio per tutti dal 14 dicembre 2024 e lo porti tu; contrassegno (dal 17 maggio 2026) e assicurazione (dal 16 luglio 2026) spettano all’operatore. Si guida solo su strade urbane con limite fino a 50 km/h e sulle piste ciclabili, a 20 km/h al massimo (6 nelle aree pedonali), mai sul marciapiede.',
   published: '2026-10-12',
-  updated: '2026-10-25',
+  updated: '2026-12-06',
   sections: [
     {
       heading: 'Noleggio monopattino elettrico: come funziona, passo per passo',
       blocks: [
-        'Ogni operatore, da Lime a Dott, da Bird a Voi e Bolt, ha la sua app e il suo account. I passaggi cambiano poco:',
+        'Ogni operatore, da Lime a Dott, da Voi a Bolt, ha la sua app e il suo account. I passaggi cambiano poco:',
         {
           steps: [
             '**Scarica l’app e iscriviti** con il numero di telefono, che confermi con un codice via SMS, o con l’email.',
@@ -42,7 +42,7 @@ const guide: Guide = {
             caption: 'Cosa chiedono gli operatori, per Paese (condizioni lette a ottobre 2026)',
             head: ['Paese', 'Età minima', 'Documento o patente', 'Pagamento da sapere'],
             rows: [
-              ['Italia', '18 anni da Dott e Bird', 'Patente no. Documento d’identità con tutti gli operatori a Roma, all’iscrizione, e a Torino, prima del primo noleggio; Dott lo chiede anche a Milano, Monza, Varese, Verona, Jesolo, Arezzo e Modena', 'Satispay da Dott'],
+              ['Italia', '18 anni da Dott','Patente no. Documento d’identità con tutti gli operatori a Roma, all’iscrizione, e a Torino, prima del primo noleggio; Dott lo chiede anche a Milano, Monza, Varese, Verona, Jesolo, Arezzo e Modena', 'Satispay da Dott'],
               ['Svizzera, Ticino compreso', '18 anni da Bolt, Voi, Dott, Bird e PubliBike', 'Licenza di condurre no; un documento solo se l’app lo chiede', 'TWINT da Dott'],
             ],
           },
@@ -69,7 +69,7 @@ const guide: Guide = {
           },
         },
         '**Un esempio.** Prendi un Voi a Zurigo e guidi 9 minuti e 20 secondi: te ne contano 10, cioè 1 + 10 × 0,42 = 5,20 franchi. Se poi giri due minuti in cerca di un parcheggio consentito, i minuti diventano 12 e la corsa costa 6,04 franchi.',
-        '**Pacchetti e abbonamenti** convengono se usi il monopattino spesso. I pacchetti di minuti (il Minute Pass di Dott) e i pass giornalieri o mensili (Bolt, Dott, Bird+) tolgono o riducono lo sblocco: un pass conviene se costa meno degli sblocchi che pagheresti prima che scada. A Roma gli abbonati annuali Metrebus hanno corse gratis o quasi, alle condizioni di ciascun operatore: i dettagli sono nella guida sui [monopattini sharing a Roma](guide:rome).',
+        '**Pacchetti e abbonamenti** convengono se usi il monopattino spesso. I pacchetti di minuti (il Minute Pass di Dott) e i pass giornalieri o mensili (Bolt, Dott) tolgono o riducono lo sblocco: un pass conviene se costa meno degli sblocchi che pagheresti prima che scada. A Roma gli abbonati annuali Metrebus hanno corse gratis o quasi, alle condizioni di ciascun operatore: i dettagli sono nella guida sui [monopattini sharing a Roma](guide:rome).',
         '**La preautorizzazione.** All’inizio della corsa l’app blocca una piccola somma sulla carta: da Dott circa 3 euro in Italia e 3 franchi in Svizzera. Viene liberata a fine corsa, ma la banca può metterci giorni.',
       ],
     },
@@ -80,7 +80,6 @@ const guide: Guide = {
         {
           list: [
             '**Dott:** prenoti 10 minuti gratis, nelle città dove la funzione c’è; in pausa fino a 30 minuti alla tariffa normale.',
-            '**Bird:** prenoti fino a 30 minuti e blocchi il mezzo fino a 75, sempre pagando al minuto.',
             '**Bolt:** prenoti per il tempo e al prezzo che mostra l’app; la pausa solo nei parcheggi blu, a pagamento.',
           ],
         },
@@ -126,7 +125,7 @@ const guide: Guide = {
         {
           list: [
             '**I pass valgono in un solo Paese.** I pass di Dott funzionano solo nel Paese dove li hai comprati, quelli di Bolt solo nella città.',
-            '**Il credito resta nella sua valuta.** Bird e Dott aprono un nuovo portafoglio nella valuta locale, e il saldo Bolt vale solo nella sua valuta: un credito in franchi non paga una corsa in Italia.',
+            '**Il credito resta nella sua valuta.** Dott apre un nuovo portafoglio nella valuta locale, e il saldo Bolt vale solo nella sua valuta: un credito in franchi non paga una corsa in Italia.',
             '**Le regole cambiano al confine.** In Italia casco per tutti, 20 km/h e solo strade urbane con limite fino a 50 km/h: vedi le [regole del monopattino in Italia](guide:italian-rules). In Svizzera niente casco obbligatorio, ma luci accese anche di giorno: vedi le [regole in Svizzera](guide:swiss-rules). A Bruxelles devi scansionare il documento, e a Oslo non si noleggia dalle 23 alle 5.',
           ],
         },
@@ -177,6 +176,7 @@ const guide: Guide = {
     { title: 'Voi: tariffe di Napoli nei dati aperti (NeTEx)', url: 'https://api.voiapp.io/gbfs/open/v1/322/netex.xml' },
     { title: 'Voi: tariffe di Reggio Emilia nei dati aperti (NeTEx)', url: 'https://api.voiapp.io/gbfs/open/v1/252/netex.xml' },
     { title: 'Elerent: tariffe di Catania nei dati aperti (GBFS)', url: 'https://elerent.rideatom.com/gbfs/2166/v3.0/system_pricing_plans' },
+    { title: 'RomaToday: Bird lascia Roma e l’Italia, stop alle corse dal 30 novembre (30 novembre 2026)', url: 'https://www.romatoday.it/ristoranti/monopattini-bird-roma-stop-servizio-30-novembre.html' },
     { title: 'Roma Servizi per la Mobilità: nuovo Codice della strada e monopattini', url: 'https://romamobilita.it/primo-piano/nuovo-codice-della-strada-cosa-cambia-per-luso-dei-monopattini-elettrici/' },
     { title: 'Dott: termini e condizioni per l’Italia', url: 'https://ridedott.com/it/termini-condizioni/italia/' },
     { title: 'Dott: quali sono le forme di pagamento accettate?', url: 'https://help.ridedott.com/it/articles/209' },

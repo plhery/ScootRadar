@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'Monopattino elettrico, regole 2026 in Italia: casco, targa, assicurazione e multe',
   lede: 'In Italia il monopattino elettrico si guida dai 14 anni, senza patente, con il casco, obbligatorio per tutti dal 14 dicembre 2024, il contrassegno (la «targa»), obbligatorio dal 17 maggio 2026, e l’assicurazione, obbligatoria dal 16 luglio 2026. Si va a 20 km/h al massimo, 6 nelle aree pedonali, solo su strade urbane con limite fino a 50 km/h e mai sul marciapiede; per l’alcol vale il limite di 0,5 g/l, come in auto. Senza casco, sul marciapiede o oltre i 20 km/h la multa va da 50 a 250 euro; senza contrassegno o assicurazione da 100 a 400 euro. In sharing contrassegno e assicurazione spettano all’operatore, il casco lo porti tu.',
   published: '2026-10-12',
-  updated: '2026-11-07',
+  updated: '2026-12-06',
   city: 'it:Roma',
   sections: [
     {
@@ -153,10 +153,10 @@ const guide: Guide = {
     {
       heading: 'Monopattini in sharing a Roma',
       blocks: [
-        'A Roma i monopattini in sharing sono di **Bird, Dott e Lime**, secondo Roma Servizi per la Mobilità (pagina aggiornata il 14 ottobre 2026). Le regole del Comune: iscrizione dai 18 anni con un documento d’identità, 20 km/h al massimo e 6 km/h automatici nelle aree pedonali. Gli abbonati annuali Metrebus Roma o Lazio con la zona A hanno diritto a corse gratuite o quasi, alle condizioni di ciascun operatore. Tutto su prezzi, zone e parcheggio nella guida ai [monopattini in sharing a Roma](guide:rome).',
+        'A Roma i monopattini in sharing sono di **Dott e Lime**: Bird, il terzo operatore elencato da Roma Servizi per la Mobilità, ha smesso di noleggiarli il 30 novembre 2026, lasciando l’Italia. Le regole del Comune: iscrizione dai 18 anni con un documento d’identità, 20 km/h al massimo e 6 km/h automatici nelle aree pedonali. Gli abbonati annuali Metrebus Roma o Lazio con la zona A hanno diritto a corse gratuite o quasi, alle condizioni di ciascun operatore. Tutto su prezzi, zone e parcheggio nella guida ai [monopattini in sharing a Roma](guide:rome).',
         'Le autorizzazioni dei tre operatori scadevano il 31 agosto 2026. Il Comune le ha prorogate per il tempo necessario a scegliere i nuovi: secondo la stampa, la proroga arrivava al 31 ottobre 2026.',
         'Le domande per il nuovo bando, dopo una proroga del termine, si sono chiuse il **2 novembre 2026** alle 15. Il Comune sceglierà fino a tre operatori di monopattini per tre anni, e chi vince avrà fino a 150 giorni per avviare il servizio. Il bando premia chi mette su ogni monopattino un casco sbloccabile dall’app.',
-        'Sabato 24 ottobre 2026 alle 13:26, sulla mappa intorno a Roma c’erano circa 4.200 monopattini Bird e altrettanti di Dott; domenica 25 ottobre verso le 16 quelli di Lime erano circa 4.300. [Apri la mappa su Roma](map:it:Roma). Sulla mappa trovi anche i monopattini di [Palermo](map:it:Palermo), [Napoli](map:it:Napoli), [Catania](map:it:Catania), [Milano](map:it:Milano) e [Torino](map:it:Torino).',
+        'I monopattini di Dott e Lime li trovi sulla [mappa di Roma](map:it:Roma). Sulla mappa trovi anche i monopattini di [Palermo](map:it:Palermo), [Napoli](map:it:Napoli), [Catania](map:it:Catania), [Milano](map:it:Milano) e [Torino](map:it:Torino).',
       ],
     },
   ],
@@ -186,6 +186,7 @@ const guide: Guide = {
     { title: 'Roma Servizi per la Mobilità: nuovo Codice della strada, cosa cambia per i monopattini', url: 'https://romamobilita.it/primo-piano/nuovo-codice-della-strada-cosa-cambia-per-luso-dei-monopattini-elettrici/' },
     { title: 'Roma Servizi per la Mobilità: mobilità in sharing', url: 'https://romamobilita.it/muoversi-a-roma/mobilita-sharing/' },
     { title: 'Roma Servizi per la Mobilità: selezione degli operatori di micromobilità in sharing', url: 'https://romamobilita.it/eventi-e-news/selezione-operatori-servizi-di-micromobilita-sharing/' },
+    { title: 'RomaToday: Bird lascia Roma e l’Italia, stop alle corse dal 30 novembre (30 novembre 2026)', url: 'https://www.romatoday.it/ristoranti/monopattini-bird-roma-stop-servizio-30-novembre.html' },
   ],
 };
 
