@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'Elsparkesykkel i Tromsø: Ryde, pris, sesong, Tromsøbrua og soner',
   lede: 'Vil du leie elsparkesykkel i Tromsø, er det Ryde du må bruke: Ryde er eneste utleier i byen. Det koster 10,90 kr å låse opp og 2,50 kr per minutt (per november 2026), og du må ha fylt 16 år. Sesongen varer fra 1. mai til senest 1. november, kortere hvis snøen kommer tidlig, og deretter er sparkesyklene borte til våren. Natt til lørdag, søndag og helligdager er utleien stengt fra kl. 23 til 06, og i tunnelene er elsparkesykler forbudt.',
   published: '2026-10-14',
-  updated: '2026-10-17',
+  updated: '2026-12-06',
   city: 'no:Tromsø',
   sections: [
     {
@@ -19,7 +19,7 @@ const guide: Guide = {
         'Ryde har vært alene i Tromsø siden de første elsparkesyklene kom i 2022. Voi, Bolt og Dott finnes ikke her. Du låser opp og betaler i Ryde-appen. Siden juni 2025 viser også **Svipper-appen** Rydes sparkesykler med pris og rekkevidde, og et trykk tar deg videre til Ryde.',
         'Fra 1. januar 2026 har Tromsø en egen utleieforskrift. Den åpner for inntil to operatører, med tillatelse for to sesonger om gangen.',
         'Forskriften setter også et tak: **200** kjøretøy i sentrum (Sone 1) og **2000** i resten av byområdet (Sone 2).',
-        '14. oktober 2026 sto det rundt 1050 Ryde-sparkesykler i Tromsø som var ledige akkurat da; i sesongen ser du dem på [kartet over Tromsø](map:no:Tromsø). Hvordan du registrerer deg, låser opp og avslutter turen, står i [guiden om å leie elsparkesykkel](guide:how-to-rent).',
+        'Utenfor sesongen står det ingen Ryde-sparkesykler ute i Tromsø; i sesongen ser du dem på kartet over Tromsø. Hvordan du registrerer deg, låser opp og avslutter turen, står i [guiden om å leie elsparkesykkel](guide:how-to-rent).',
       ],
     },
     {
@@ -47,7 +47,7 @@ const guide: Guide = {
     {
       heading: 'Aldersgrense og hjelm',
       blocks: [
-        'Lovens aldersgrense er 12 år, men Ryde krever 16, og hjelm er påbudt under 15 år. Regjeringen foreslo 5. oktober 2026 å heve den nasjonale aldersgrensen til 16 år. Forslaget er **ikke vedtatt**.',
+        'Lovens aldersgrense er 12 år, men Ryde krever 16, og hjelm er påbudt under 15 år. Regjeringen foreslo 5. november 2026 å heve den nasjonale aldersgrensen til 16 år. Forslaget er **ikke vedtatt**.',
       ],
     },
     {
@@ -60,14 +60,14 @@ const guide: Guide = {
             '**Våren 2026** var Ryde tilbake 1. mai, den første sesongen under den nye forskriften.',
           ],
         },
-        'Kl. 13.36 den 30. oktober 2026 var bare 19 Ryde-sparkesykler ledige akkurat da, mot rundt 1050 den 14. oktober. Sesongen 2026 var over senest 1. november; etter forskriften starter neste sesong 1. mai 2027.',
+        'Sesongen 2026 var over senest 1. november; etter forskriften starter neste sesong 1. mai 2027.',
       ],
     },
     {
       heading: 'Nattestengt i helgene: når stenger Ryde?',
       blocks: [
         'Natt til lørdag, natt til søndag og natt til helligdager stenger utleien kl. 23 og åpner igjen kl. 06. De andre nettene kan du leie hele natten, også under midnattssola, fra omtrent 20. mai til 22. juli.',
-        'Rydes åpne data viser de samme stengetidene for helgenettene. Før en helligdag bør du sjekke appen. På kveldstid i helgene må du dessuten ta en reaksjonstest i appen før turen.',
+        'Ryde har de samme stengetidene for helgenettene. Før en helligdag bør du sjekke appen. På kveldstid i helgene må du dessuten ta en reaksjonstest i appen før turen.',
         'Ved store dager og arrangementer kan sentrum stenges:',
         {
           list: [
@@ -149,7 +149,7 @@ const guide: Guide = {
             '**Bysykkel:** Tromsø har ingen bysykkelordning. Tromsø Outdoor i Fredrik Langes gate leier ut elsykler, og om natten i helgene og om vinteren er bussen alternativet.',
           ],
         },
-        'Vil du se hvor nærmeste sparkesykkel står før du går ut, åpner du [kartet over Tromsø](map:no:Tromsø).',
+        'I sesongen viser kartet over Tromsø hvor nærmeste sparkesykkel står.',
       ],
     },
     {
