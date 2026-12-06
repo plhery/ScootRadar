@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'Elsparkesykkel i Stavanger og Sandnes: operatører, priser, soner og parkering',
   lede: 'Vil du leie elsparkesykkel i Stavanger, velger du mellom Voi og Ryde, de to operatørene som har avtale med kommunen. Hos Voi er det gratis å låse opp, hos Ryde koster det 10,90 kr, og begge tar 2,50 kr per minutt (november 2026). Hos Ryde må du ha fylt 16 år, og natt til lørdag, søndag og helligdager er utleien stengt fra midnatt til kl. 05. I store deler av sentrum kan du bare avslutte turen på oppmerkede plasser, og feilparkering kan koste 900 kr.',
   published: '2026-10-13',
-  updated: '2026-10-17',
+  updated: '2026-12-06',
   city: 'no:Stavanger',
   sections: [
     {
@@ -19,7 +19,7 @@ const guide: Guide = {
         'To operatører har avtale med Stavanger kommune: **Voi og Ryde**. Slik har det vært siden sommeren 2023, og før det var også Tier i byen. Bolt og Dott leier ikke ut i Stavanger, Sandnes eller Sola.',
         'Stavanger har en egen utleieforskrift, og etter en endring fra 22. september 2025 gir kommunen tillatelse til opptil to operatører. Voi og Ryde fikk i oktober 2025 tillatelser som gjelder fra 2026 til og med 2028 og kan forlenges med ett år inntil to ganger.',
         'Forskriften setter også et samlet tak, fordelt likt mellom operatørene: **500** kjøretøy i indre sentrum og **1000** i den sentrale byen. I resten av kommunen er det ikke noe tak.',
-        'På [kartet over Stavanger](map:no:Stavanger) viste ScootRadar rundt 5000 elsparkesykler 13. oktober 2026, rundt 2750 fra Voi og 2200 fra Ryde. Kartutsnittet dekker også bydelene utenfor den sentrale byen, Sola, deler av Randaberg og nordre Sandnes, der taket ikke gjelder. Voi og Ryde er begge med, så kartet viser alle operatørene i byen.',
+        '[Kartet over Stavanger](map:no:Stavanger) viser elsparkesyklene fra Voi og Ryde. Kartutsnittet dekker også bydelene utenfor den sentrale byen, Sola, deler av Randaberg og nordre Sandnes, der taket ikke gjelder.',
         'Hvordan du registrerer deg, låser opp og avslutter turen, står i [guiden om å leie elsparkesykkel](guide:how-to-rent).',
       ],
     },
@@ -38,7 +38,7 @@ const guide: Guide = {
           },
         },
         'Tjue minutter koster 50 kr hos Voi og 60,90 kr hos Ryde. Prisene kan endres, og den endelige prisen ser du i appen før du låser opp.',
-        'Loven sier 12 år, men Ryde krever 16 år i vilkårene for Norge. Regjeringen foreslo 5. oktober 2026 å heve den nasjonale aldersgrensen fra 12 til 16 år. Forslaget ble sendt på høring 5. november 2026, med frist 5. februar 2027, og er **ikke vedtatt**.',
+        'Loven sier 12 år, men Ryde krever 16 år i vilkårene for Norge. Regjeringen foreslo 5. november 2026 å heve den nasjonale aldersgrensen fra 12 til 16 år. Forslaget ble sendt på høring 5. november 2026, med frist 5. februar 2027, og er **ikke vedtatt**.',
       ],
     },
     {
@@ -93,7 +93,7 @@ const guide: Guide = {
       heading: 'Elsparkesykkel i Sandnes: Voi og kjøreforbud i Langgata',
       blocks: [
         'I Sandnes er det i praksis bare Voi: Ryde dekker kun området nærmest grensen mot Stavanger, ved Forus. Voi dekker Sandnes sentrum, Lura og Kvadrat og områdene mot Ganddal.',
-        'På [kartet over Sandnes](map:no:Sandnes) sto det rundt 360 Voi-sparkesykler 13. oktober 2026, til samme pris som i Stavanger: gratis opplåsing og 2,50 kr per minutt. Med Voi kan du kjøre mellom Stavanger og Sandnes på én tur, for eksempel langs Sykkelstamveien.',
+        'På [kartet over Sandnes](map:no:Sandnes) står Voi-sparkesyklene, til samme pris som i Stavanger: gratis opplåsing og 2,50 kr per minutt. Med Voi kan du kjøre mellom Stavanger og Sandnes på én tur, for eksempel langs Sykkelstamveien.',
         'I **gågata i Langgata** har Voi kjøreforbud mellom tverrgatene (Vois soner, oktober 2026), og du kan krysse gata i lav fart. Gå av og trill.',
         'I gatene rundt Ruten og Sandnes stasjon setter Voi ned farten, og i sentrumskjernen kan du bare parkere ved en Voi-stasjon. Sandnes Parkering skriver ut gebyrer for feilparkering i hele kommunen.',
       ],

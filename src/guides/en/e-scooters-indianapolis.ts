@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Indianapolis: Bird and Lime, the rules, and where you can ride and park',
   lede: 'You can rent an e-scooter in Indianapolis from Bird or Lime, the two scooter companies the City lists as of November 2026. Get the Bird or Lime app and scan the QR code on the handlebars; each company sets its own fares, and the app shows the price before you unlock. You must be 18 to ride a shared scooter, and a helmet is encouraged but not required. Ride on city streets and in bike lanes only, never on sidewalks, the Cultural Trail or the Monon Trail, and park upright with 4 feet clear for people walking.',
   published: '2026-10-26',
-  updated: '2026-10-26',
+  updated: '2026-12-06',
   city: 'us:in:Indianapolis',
   sections: [
     {
@@ -23,7 +23,7 @@ const guide: Guide = {
             '**What the licence costs.** $15,000 a year plus $1 per scooter per day, paid by the operator.',
           ],
         },
-        'At 2:38 a.m. on Monday 26 October 2026 the [Indianapolis map](map:us:in:Indianapolis) showed roughly 610 Bird scooters free to rent at that moment and about 1,000 Lime scooters as last counted, 96% of them in Center Township, downtown and the neighbourhoods around it. At least 40 stood on IU Indianapolis’s campus and eight on Butler University’s.',
+        'The [Indianapolis map](map:us:in:Indianapolis) shows Bird and Lime scooters, mostly in Center Township, downtown and the neighbourhoods around it, with some on the campuses of IU Indianapolis and Butler University.',
         '**First ride?** Get the Bird or Lime app and scan the QR code on the handlebars: see [how to rent an e-scooter](guide:how-to-rent).',
         '**Prefer a bike?** Pacers Bikeshare, the docked bike share the City lists, has 56 stations as of November 2026; you rent its bikes in the BCycle app, and they must go back to a dock.',
       ],
@@ -32,7 +32,7 @@ const guide: Guide = {
       heading: 'Scooter fares and Pacers Bikeshare prices in Indianapolis',
       blocks: [
         'Bird and Lime each set their own scooter fares, and each files its rate schedule with the City when it applies for a licence.',
-        'Pacers Bikeshare publishes its prices in its open data. As of November 2026 pay as you ride costs $0.20 a minute on a classic bike, and a $3 fee plus $0.25 a minute on an e-bike. An Annual Pass costs $160.50 and covers unlimited rides of up to 60 minutes for a year, then $0.25 a minute. Marion County residents can ask for an IndyRides Free pass, which covers rides of up to 30 minutes for a year. The BCycle app shows the final price.',
+        'Pacers Bikeshare publishes its prices. As of November 2026 pay as you ride costs $0.20 a minute on a classic bike, and a $3 fee plus $0.25 a minute on an e-bike. An Annual Pass costs $160.50 and covers unlimited rides of up to 60 minutes for a year, then $0.25 a minute. Marion County residents can ask for an IndyRides Free pass, which covers rides of up to 30 minutes for a year. The BCycle app shows the final price.',
       ],
     },
     {
@@ -66,12 +66,12 @@ const guide: Guide = {
         {
           list: [
             '**Trail rules.** The IMPD trail rules WRTV published in July 2025 allow Class 1 and 2 e-bikes and manual push scooters but not motorized scooters. Riders who break them may be fined or removed from the trails.',
-            '**White River State Park.** The state park’s rules ban motorized vehicles outside its parking areas, sparing only park and police vehicles, Segways and motorized wheelchairs. The park covers the Canal Walk west of West Street, the pedestrian bridge over White River and Military Park, and is open from 5 a.m. to 11 p.m. Bird’s data bars ending a ride across large parts of it, on both banks of the river, and bars riding at all in a smaller area by the river just south of New York Street.',
+            '**White River State Park.** The state park’s rules ban motorized vehicles outside its parking areas, sparing only park and police vehicles, Segways and motorized wheelchairs. The park covers the Canal Walk west of West Street, the pedestrian bridge over White River and Military Park, and is open from 5 a.m. to 11 p.m. Bird’s zones bar ending a ride across large parts of it, on both banks of the river, and bar riding at all in a smaller area by the river just south of New York Street.',
             '**Indy Parks.** Parks are open dawn to dusk, and vehicles aren’t allowed on the grass.',
-            '**Monument Circle.** Bird’s data makes the middle of the Circle, inside the roadway, a no-ride zone.',
+            '**Monument Circle.** Bird’s zones make the middle of the Circle, inside the roadway, a no-ride zone.',
           ],
         },
-        'Bird’s open data held 10 no-ride and 39 no-parking zones on 26 October 2026, nearly all of them downtown, and the [Indianapolis map](map:us:in:Indianapolis) draws them at street zoom. Lime’s zones are in its app: check them before you set off.',
+        'Bird’s no-ride and no-parking zones lie nearly all downtown, and the [Indianapolis map](map:us:in:Indianapolis) draws them at street zoom. Lime’s zones are in its app: check them before you set off.',
       ],
     },
     {
@@ -85,7 +85,7 @@ const guide: Guide = {
             '**Never** blocking a bus stop, BRT station, accessible parking, a curb ramp, a driveway, a loading zone or a bike-share station; never within 10 feet of a building entrance; not in a street or alley unless approved, and not on private property without permission.',
           ],
         },
-        '**Mass Ave has its own spots.** In September 2025 WRTV reported a Department of Public Works pilot of about 30 designated scooter parking spots along Massachusetts Avenue: a ride won’t end, and the charges keep running, until the scooter stands within inches of one. In August 2026 INDYtoday pointed riders to the Mass Ave parking zones set up with Bird. Bird’s data marks Mass Ave as no-parking from Delaware Street to 9th Street: follow the app to a spot when you end the ride.',
+        '**Mass Ave has its own spots.** In September 2025 WRTV reported a Department of Public Works pilot of about 30 designated scooter parking spots along Massachusetts Avenue: a ride won’t end, and the charges keep running, until the scooter stands within inches of one. In August 2026 INDYtoday pointed riders to the Mass Ave parking zones set up with Bird. Bird’s zones mark Mass Ave as no-parking from Delaware Street to 9th Street: follow the app to a spot when you end the ride.',
         'A company must deal with a badly parked scooter within two hours of notice between 6 a.m. and 9 p.m., and within six hours overnight, and the Code sets a $25 penalty, charged to the company, for each one parked illegally. To report one, call Bird on 1-866-205-2442 or Lime on 1-888-LIME-345, the numbers the City lists.',
       ],
     },

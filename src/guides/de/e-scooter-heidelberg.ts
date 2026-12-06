@@ -17,8 +17,8 @@ const guide: Guide = {
       heading: 'Welche E-Scooter-Anbieter gibt es in Heidelberg?',
       blocks: [
         'Seit 1. April 2026 dürfen in Heidelberg nur noch drei Anbieter Leih-Scooter aufstellen: **Dott**, das früher TIER hiess, **Bolt** und, neu in der Stadt, **Voi**. Die Stadt hat sie in einem Auswahlverfahren bestimmt; ihre Erlaubnisse laufen bis 31. März 2028. Gemietet wird in der App des Anbieters; Schritt für Schritt: [So mietest du einen E-Scooter](guide:how-to-rent).',
-        'Am Samstag, 24. Oktober 2026, standen rund um Heidelberg kurz vor 16 Uhr rund 360 Dott- und 300 Voi-Scooter, die zu diesem Zeitpunkt frei waren, am Sonntag kurz vor 14 Uhr rund 370 von Bolt. Wo gerade einer steht, siehst du auf der [Karte von Heidelberg](map:de:Heidelberg).',
-        '**Lime und Zeus** gehören seit April 2026 nicht mehr zu den Heidelberger Anbietern. Zeus vermietet weiter südlich der Stadt, vor allem in Leimen, dazu in Walldorf und Wiesloch. In Leimen standen am selben Nachmittag rund 70 Scooter, die zu diesem Zeitpunkt frei waren, 60 davon von Zeus, der Rest von Dott, das auch in der Mitte Leimens ein eigenes kleines Gebiet hat: siehe die [Karte von Leimen](map:de:Leimen).',
+        'Die [Karte von Heidelberg](map:de:Heidelberg) zeigt die Scooter von Dott, Voi und Bolt; wo gerade einer steht, siehst du dort.',
+        '**Lime und Zeus** gehören seit April 2026 nicht mehr zu den Heidelberger Anbietern. Zeus vermietet weiter südlich der Stadt, vor allem in Leimen, dazu in Walldorf und Wiesloch. In Leimen hat auch Dott ein eigenes kleines Gebiet in der Mitte: siehe die [Karte von Leimen](map:de:Leimen).',
       ],
     },
     {

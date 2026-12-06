@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'Scooters eléctricos en Monterrey y San Pedro: Whoosh, JET y Lime, dónde encontrarlos y las reglas para andar',
   lede: 'Los scooters eléctricos de Monterrey y San Pedro Garza García se rentan con tres apps: Whoosh, GO JET (de JET) y Lime. En Monterrey rentan Whoosh y Lime, y en San Pedro, Whoosh y JET. Whoosh cobra un monto por desbloquear más una tarifa por minuto que cambia con la demanda, y JET cobra por desbloqueo y por tiempo de uso. Whoosh prohíbe andar por la banqueta, y Whoosh y JET piden ser mayor de edad.',
   published: '2026-10-25',
-  updated: '2026-10-26',
+  updated: '2026-12-06',
   city: 'mx:Monterrey',
   sections: [
     {
@@ -24,7 +24,7 @@ const guide: Guide = {
             '**Lime** llegó a Monterrey en septiembre de 2025 por un convenio con el municipio, con scooters y bicis eléctricas; se renta con su app o con la de Uber. Ese mes empezó también en Guadalupe (Publimetro). En diciembre de 2025 amplió su zona de Monterrey hacia el Distrito Tec (Notiviral).',
           ],
         },
-        'El domingo 25 de octubre de 2026, entre las 14:09 y las 14:11, el [mapa de Monterrey](map:mx:Monterrey) mostraba unos 1,700 scooters estacionados: unos 1,210 de Whoosh y 490 de JET, cada uno según su último recuento. Desde el 26 de octubre de 2026, el mapa muestra también los Lime.',
+        'El [mapa de Monterrey](map:mx:Monterrey) muestra los scooters de Whoosh, JET y Lime.',
         '**Bicis.** El mapa no muestra las bicis eléctricas de Lime. En el Parque Fundidora, Rueda Verde renta bicis y scooters por hora en sus módulos desde abril de 2026 (Publimetro).',
       ],
     },
@@ -106,7 +106,7 @@ const guide: Guide = {
           list: [
             '**Metro.** Con un scooter de renta, no: Whoosh lo prohíbe y te cobra $300 si lo subes. Termina el viaje en una «P» y sigue en Metro.',
             '**Camiones, autos y taxis.** Tampoco: Whoosh te cobra $150.',
-            '**Circuito San Pedro.** El programa de San Pedro conecta los scooters con las paradas de su transporte municipal gratuito, de 19 rutas (Milenio, abril de 2026).',
+            '**Circuito San Pedro.** El programa de San Pedro conecta los scooters con las paradas de su transporte municipal gratuito, de 12 rutas (Milenio, abril de 2026).',
           ],
         },
         'Fuera de Monterrey, el mapa también muestra los Lime de [Querétaro](map:mx:Querétaro) y los Whoosh de [Zapopan](map:mx:Zapopan).',

@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Nashville: Bird, Spin and Lime, the rules, the midnight curfew and where you can’t ride',
   lede: 'E-scooters in Nashville come from three companies, Bird, Spin and Lime, under Metro permits. Metro intends to give a new contract to Lime alone, but on 22 October 2026 that award was still pending. The app shows the price before you unlock. You must be 18 or over, scooters stop from midnight to 5 am, and you may not ride on the sidewalk in a business district, nor on the Vanderbilt and Belmont campuses.',
   published: '2026-10-22',
-  updated: '2026-10-23',
+  updated: '2026-12-06',
   city: 'us:tn:Nashville',
   sections: [
     {
@@ -20,12 +20,12 @@ const guide: Guide = {
         {
           list: [
             '**Bird**, in the Bird app.',
-            '**Spin**, in the Spin app. Spin has joined forces with Bird, its website says, and the two mark the same zones in their open data.',
+            '**Spin**, in the Spin app. Spin has joined forces with Bird, its website says, and the two mark the same zones.',
             '**Lime**, in the Lime app. Metro lists it, and in September 2026 it asked the TLC for 50 more scooters.',
           ],
         },
         'The line-up may change. On 8 June 2026, after scoring five bids, Metro gave notice that it intends to award a new contract to Lime alone. Two bidders protested, a hearing followed on 22 July, and the TLC put off its decision in June, July and August. The award was on its agenda again on 20 October 2026, and on 22 October it was still pending. Once an award is final, the TLC rules end the older permits that have reached their last extension.',
-        'At 14:25 on 17 October 2026 the [Nashville map](map:us:tn:Nashville) showed about 415 Spin and 385 Bird scooters, some 800 in all: what was on the map at that moment, not the fleets.',
+        'The [Nashville map](map:us:tn:Nashville) shows Spin and Bird scooters across the city.',
         '**Visiting?** Install an app and add a payment card before you set out. Bird may ask you to verify your ID before your first ride: Metro makes the companies check that riders are 18. New to this? See [how to rent an e-scooter](guide:how-to-rent).',
       ],
     },
@@ -70,10 +70,10 @@ const guide: Guide = {
       blocks: [
         {
           list: [
-            '**Lower Broadway.** The TLC makes Broadway a 10 mph slow zone from 7th Avenue to the Cumberland River and bans parking scooters on it; 2nd Avenue between Broadway and Union Street is a slow zone too. The companies slow scooters down there remotely. On 22 October 2026 Bird’s and Spin’s open data marked a no-parking strip along Broadway from 1st to 7th Avenue, and another along 1st Avenue North beside Riverfront Park. Park on a side street or in a corral and walk.',
-            '**The John Seigenthaler Pedestrian Bridge.** The same open data made the bridge a no-ride zone on 22 October 2026: walk across to Nissan Stadium and East Nashville.',
-            '**Greenways and parks.** The TLC bans riding on Metro greenways as far as the Parks Board’s rules do (the greenways’ posted rules say “No motorized vehicles on the trails”), and in Metro parks except on their paved streets. The open data made Centennial Park, Shelby Bottoms and Bicentennial Capitol Mall State Park no-parking zones, and part of the Richland Creek Greenway no-ride.',
-            '**Vanderbilt.** The TLC rules make Vanderbilt University and its medical centre no-ride zones for scooters. The university bans rental scooters from nearly all of its campus, riding and parking included, and says their motors cut out at the campus boundary: end your ride before it. In Bird’s and Spin’s open data on 22 October 2026 the campus was a no-parking zone only.',
+            '**Lower Broadway.** The TLC makes Broadway a 10 mph slow zone from 7th Avenue to the Cumberland River and bans parking scooters on it; 2nd Avenue between Broadway and Union Street is a slow zone too. The companies slow scooters down there remotely. On 22 October 2026 Bird and Spin both marked a no-parking strip along Broadway from 1st to 7th Avenue, and another along 1st Avenue North beside Riverfront Park. Park on a side street or in a corral and walk.',
+            '**The John Seigenthaler Pedestrian Bridge.** Both companies made the bridge a no-ride zone on 22 October 2026: walk across to Nissan Stadium and East Nashville.',
+            '**Greenways and parks.** The TLC bans riding on Metro greenways as far as the Parks Board’s rules do (the greenways’ posted rules say “No motorized vehicles on the trails”), and in Metro parks except on their paved streets. The companies made Centennial Park, Shelby Bottoms and Bicentennial Capitol Mall State Park no-parking zones, and part of the Richland Creek Greenway no-ride.',
+            '**Vanderbilt.** The TLC rules make Vanderbilt University and its medical centre no-ride zones for scooters. The university bans rental scooters from nearly all of its campus, riding and parking included, and says their motors cut out at the campus boundary: end your ride before it. On 22 October 2026 Bird and Spin both had the campus as a no-parking zone only.',
             '**Belmont.** Belmont University’s campus security says rented scooters and dockless bikes may not be ridden or stored on its property: end your ride before you reach campus.',
             '**Event days.** Metro adds zones that scooters and e-bikes can’t enter for CMA Fest, the Fourth of July and New Year’s Eve.',
           ],
@@ -121,7 +121,7 @@ const guide: Guide = {
       heading: 'WeGo buses and the airport (BNA)',
       blocks: [
         '**WeGo** buses carry two bikes on the front rack, and its e-bike policy bars rented e-bikes, naming Lime and Bird. End your ride before you reach the stop: the TLC rules ban parking at bus stops, except at a bike rack. Pay by QuickTicket or a contactless card or phone and $2 buys two hours of unlimited rides, capped at $4 a day; exact cash pays $2 a ride, with no transfers.',
-        '**Nashville International Airport (BNA)**, terminal included, lay inside a no-ride zone in Bird’s and Spin’s open data on 22 October 2026, so you can’t ride a scooter to your flight. WeGo’s Route 18 links BNA with WeGo Central downtown for $2: about 20 minutes on an express trip, 35 to 45 on a local one. It leaves from the Ground Transportation Center on Level 1 of the Terminal 2 Garage, and luggage is allowed.',
+        '**Nashville International Airport (BNA)**, terminal included, lay inside a no-ride zone for Bird and Spin on 22 October 2026, so you can’t ride a scooter to your flight. WeGo’s Route 18 links BNA with WeGo Central downtown for $2: about 20 minutes on an express trip, 35 to 45 on a local one. It leaves from the Ground Transportation Center on Level 1 of the Terminal 2 Garage, and luggage is allowed.',
         'Elsewhere in Tennessee, the [Memphis map](map:us:tn:Memphis) shows Bird scooters. Another Southern city with a night stop: [Atlanta](guide:atlanta).',
       ],
     },

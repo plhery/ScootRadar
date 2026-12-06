@@ -19,8 +19,8 @@ const guide: Guide = {
         'Mindestens fünf Anbieter vermieten 2026 E-Scooter in Essen: **Dott** (früher TIER), **Bolt**, **Lime**, **Voi** und **Ryde** aus Norwegen. Dott, Bolt und Lime gaben Radio Essen im Oktober 2026 Auskunft, Voi war im Januar 2026 beim Parktest des Senders dabei. Dott und Ryde führen Essen auf ihren Websites (Stand November 2026). Ryde fährt laut Radio Bochum spätestens seit Juni 2026 auch in Essen. Im Dezember 2024 nannte die Stadt als Anbieter noch **Ridemovi** mit 400 Scootern.',
         'Ende 2024 waren laut Stadt 3100 Leih-Scooter zugelassen, im November 2025 knapp 3800. Radio Essen sprach im Oktober 2026 von mehr als 2000.',
         'Gemietet wird in der App des Anbieters. Schritt für Schritt: [So mietest du einen E-Scooter](guide:how-to-rent).',
-        'Am Samstag, 24. Oktober 2026, kurz nach 15 Uhr zeigte die [Karte von Essen](map:de:Essen) rund 400 Dott- und 1250 Voi-Scooter, die zu diesem Zeitpunkt frei waren, und am Sonntagvormittag, 25. Oktober, rund 1650 Lime-Scooter nach der letzten Zählung.',
-        'Im Süden endet Dotts Gebiet laut Datenfeed auf Höhe der Messe; Bredeney, Werden, Kettwig und der Baldeneysee liegen ausserhalb.',
+        'Die [Karte von Essen](map:de:Essen) zeigt die Scooter von Dott, Voi und Lime.',
+        'Im Süden endet Dotts Gebiet auf Höhe der Messe; Bredeney, Werden, Kettwig und der Baldeneysee liegen ausserhalb.',
       ],
     },
     {
@@ -81,7 +81,7 @@ const guide: Guide = {
             'alle Grünanlagen und Parks, alle Friedhöfe, Waldflächen und Brücken.',
           ],
         },
-        'Bei Dott kannst du die Fahrt laut Datenfeed ausserdem im Stadtgarten und rund um den S-Bahnhof Steele nicht beenden.',
+        'Bei Dott kannst du die Fahrt ausserdem im Stadtgarten und rund um den S-Bahnhof Steele nicht beenden.',
         'Einen Antrag, Leih-Scooter in Fussgängerzonen wie der Kettwiger Strasse per Geofencing zu stoppen und an Schulen, Kitas und Bahnhöfen auf 6 km/h zu drosseln, lehnte der Rat am 16. September 2026 ab. Laut Stadt lässt das Kraftfahrt-Bundesamt solche Sperren bisher nicht zu; rechtlich sei das nicht möglich, sagen auch Dott, Lime und Bolt. Fussgängerzonen und Sperrzonen einzuhalten, liegt also bei dir.',
       ],
     },
@@ -118,9 +118,9 @@ const guide: Guide = {
     {
       heading: 'Hauptbahnhof, Messe, Hafenstrasse: Tipps für Essen',
       blocks: [
-        '**Hauptbahnhof:** Er liegt mitten in der Zone mit Abstellpflicht; Flächen gibt es laut Dott-Feed am Europaplatz, an der Freiheit und am Willy-Brandt-Platz.',
-        '**Messe und Grugahalle:** Zur SPIEL, das nächste Mal vom 21. bis 24. Oktober 2027, wird es voll. Das Dott-Gebiet endet laut Feed rund 100 m vor Messe und Grugahalle, auf Höhe der Haltestelle Messe Ost/Gruga. Beende die Fahrt vorher und geh das letzte Stück.',
-        '**Stadion an der Hafenstrasse:** Das Dott-Gebiet endet laut Feed rund 200 m vor dem Stadion von Rot-Weiss Essen.',
+        '**Hauptbahnhof:** Er liegt mitten in der Zone mit Abstellpflicht; Flächen gibt es am Europaplatz, an der Freiheit und am Willy-Brandt-Platz.',
+        '**Messe und Grugahalle:** Zur SPIEL, das nächste Mal vom 21. bis 24. Oktober 2027, wird es voll. Das Dott-Gebiet endet rund 100 m vor Messe und Grugahalle, auf Höhe der Haltestelle Messe Ost/Gruga. Beende die Fahrt vorher und geh das letzte Stück.',
+        '**Stadion an der Hafenstrasse:** Das Dott-Gebiet endet rund 200 m vor dem Stadion von Rot-Weiss Essen.',
         '**Zeche Zollverein und Baldeneysee:** Beide liegen rund 2 km ausserhalb des Dott-Gebiets; am See gilt zudem die Sperrzone der Stadt. Ob andere Anbieter dorthin fahren, zeigen ihre Apps.',
         '**Rüttenscheid:** Die Rü und der Rüttenscheider Stern liegen im Dott-Gebiet. Städtische Abstellflächen kommen hier erst mit Phase 3; Dott führt am Stern schon eine eigene Abstellzone.',
       ],

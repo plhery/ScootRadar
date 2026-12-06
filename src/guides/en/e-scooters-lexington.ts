@@ -8,17 +8,17 @@ const guide: Guide = {
   title: 'E-scooters in Lexington, KY 2026: Bird, Spin, UK rules',
   description: 'E-scooters in Lexington, KY: Bird and Spin, the $1 Bird unlock UK lists, no sidewalks off campus, UK bike-rack parking, parks, trails and the airport.',
   headline: 'E-scooters in Lexington, Kentucky: Bird and Spin, the University of Kentucky, and where to ride and park',
-  lede: 'E-scooters in Lexington come from Bird and Spin, and Spin’s open data for the city names Bird as its operator; both had scooters out on 6 November 2026. To rent one, open the Bird app, which Spin’s Lexington data links to as well, find the nearest scooter on its map, scan the QR code and follow the prompts; you must be 18. As of November 2026 the University of Kentucky lists Bird at $1 to unlock plus a per-minute fee set by Bird, and the app shows the full price before you unlock. An Urban County ordinance of June 2019 covers all of Fayette County: it keeps scooters off sidewalks and allows them on designated bike paths. On UK’s campus you end your ride at a bike rack or a shared mobility area.',
+  lede: 'E-scooters in Lexington come from Bird and Spin, and Spin names Bird as its operator for the city; both had scooters out on 6 November 2026. To rent one, open the Bird app, which Spin’s Lexington data links to as well, find the nearest scooter on its map, scan the QR code and follow the prompts; you must be 18. As of November 2026 the University of Kentucky lists Bird at $1 to unlock plus a per-minute fee set by Bird, and the app shows the full price before you unlock. An Urban County ordinance of June 2019 covers all of Fayette County: it keeps scooters off sidewalks and allows them on designated bike paths. On UK’s campus you end your ride at a bike rack or a shared mobility area.',
   published: '2026-10-27',
-  updated: '2026-10-27',
+  updated: '2026-12-06',
   city: 'us:ky:Lexington',
   sections: [
     {
       heading: 'Which e-scooters can you rent in Lexington?',
       blocks: [
-        'Electric scooter rental in Lexington comes from two companies, **Bird** and **Spin**, and both published live open data for the city on 6 November 2026. Spin’s Lexington data names Bird Rides, Inc. as its operator and links to the Bird app. The University of Kentucky (UK) names Bird as its preferred e-scooter vendor; Bird’s scooters arrived on campus in September 2020.',
+        'Electric scooter rental in Lexington comes from two companies, **Bird** and **Spin**, and both were running in the city on 6 November 2026. Spin names Bird Rides, Inc. as its operator in Lexington and links to the Bird app. The University of Kentucky (UK) names Bird as its preferred e-scooter vendor; Bird’s scooters arrived on campus in September 2020.',
         'Under the dockless vehicle chapter the Urban County Council added to its Code on 20 June 2019, a company needs an Operating Authority License. As passed, it allows up to five licensed companies, each starting with up to 400 scooters, for $5,000 a licence plus 25 cents a trip. On 6 March 2025 the Council approved a one-year data contract, for “multiple vendors”, to bill that fee and share it with UK.',
-        'At 8:03 a.m. on Tuesday 27 October 2026 the [Lexington map](map:us:ky:Lexington) showed 142 Bird and 136 Spin scooters as they stood at that moment: a snapshot, not a fleet. At 8:12 a.m., 131 of the 277 available ones stood on UK’s campus.',
+        'The [Lexington map](map:us:ky:Lexington) shows Bird’s and Spin’s scooters across the city and on UK’s campus.',
         '**First ride?** See [how to rent an e-scooter](guide:how-to-rent).',
         '**Bikes.** On campus, UK’s Wildcat Wheels Bicycle Library lends bikes free to the UK community, for a semester or up to a week.',
       ],
@@ -58,12 +58,12 @@ const guide: Guide = {
       heading: 'Parking a scooter in Lexington: the Code and the zones on the map',
       blocks: [
         'Off campus you needn’t end at a company’s preferred parking spot, though the company must suggest one before each ride. It may park scooters in parks, plazas, parking lots or on private property only with the owner’s permission, and must tell riders where. So unless the app or a sign says otherwise, end your ride on the public right-of-way, upright and leaving 48 inches of sidewalk clear.',
-        'Both companies published the same 21 no-parking and 4 no-ride zones in their open data on 27 October 2026, and the map draws them at street zoom:',
+        'Both companies mark the same no-parking and no-ride zones, and the map draws them at street zoom:',
         {
           list: [
             '**No parking** over Triangle Park, Thoroughbred Park, Henry A. Tandy Centennial Park, Gatton Park on the Town Branch and the Town Branch Commons corridor, over a dozen or so small blocks in and around downtown, and over nearly all of UK’s central campus (see below).',
             '**No riding** in four small zones: three on UK’s campus and one on South Broadway downtown.',
-            '**Riding area:** the same data mark about 130 square miles where rides may start and end, taking in downtown, UK, Blue Grass Airport and Keeneland.',
+            '**Riding area:** the companies’ riding area covers about 130 square miles where rides may start and end, taking in downtown, UK, Blue Grass Airport and Keeneland.',
           ],
         },
       ],
@@ -75,7 +75,7 @@ const guide: Guide = {
         {
           list: [
             '**Where to ride on campus.** UK’s policy for motorized personal mobility vehicles allows bike lanes, streets, and designated campus sidewalks or shared-use paths, “except in heavily congested pedestrian areas”, where you dismount. Yield to pedestrians, ride with traffic, stay on paved surfaces, and never ride in a building or on an elevated pedestrian walkway. UK put it plainly in 2020: scooters may ride on sidewalks on campus, “but they are not permitted on sidewalks off campus.”',
-            '**The no-parking zone.** Both companies’ data make nearly all of UK’s central campus a no-parking zone, and the map draws it so, yet at 8:12 a.m. on 27 October 141 available scooters stood inside it. Follow UK’s rule, a bike rack or a shared mobility area, and check the app before you end your ride.',
+            '**The no-parking zone.** Both companies make nearly all of UK’s central campus a no-parking zone, and the map draws it so. Follow UK’s rule, a bike rack or a shared mobility area, and check the app before you end your ride.',
             '**UK’s share.** Under a 2019 agreement with the Urban County, UK admits only licensed companies in good standing with UK, and receives up to half the 25-cent trip fee, in proportion to the trips that end on campus; the fee was still shared in 2025.',
             '**Transylvania University.** Its 2026–2027 Student Handbook bars riding bicycles “and similar wheeled devices” in its buildings and on its tennis courts, and bans hoverboards.',
           ],
@@ -135,7 +135,7 @@ const guide: Guide = {
     },
     {
       question: 'Is Spin part of Bird in Lexington?',
-      answer: 'Spin’s open data for Lexington names Bird Rides, Inc. as its operator and links to the Bird app, and UK names Bird as its preferred vendor.',
+      answer: 'Spin names Bird Rides, Inc. as its operator in Lexington and links to the Bird app, and UK names Bird as its preferred vendor.',
     },
     {
       question: 'Can you ride a scooter to Blue Grass Airport?',

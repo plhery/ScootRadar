@@ -18,7 +18,7 @@ const guide: Guide = {
       blocks: [
         'Im Oktober 2026 vermieten zwei Anbieter E-Scooter in Leipzig: **Dott**, das früher TIER hiess, und **Voi**. Die LVB hatten das Angebot 2021 an TIER und Voi vergeben; wie lange die Vereinbarung läuft, sagen weder LVB noch Stadt. Du mietest in der App des Anbieters oder in **LeipzigMOVE**, wo du mit einem Konto auch Fahrkarten, nextbike-Räder und Taxis buchst. Schritt für Schritt: [So mietest du einen E-Scooter](guide:how-to-rent).',
         '**Bolt gibt es in Leipzig nur als Fahrdienst.** Laut seiner Website bietet Bolt in Leipzig Fahrten mit Fahrer und Taxis an, aber keine E-Scooter.',
-        'ScootRadar zeigt auf der [Karte von Leipzig](map:de:Leipzig) Dott und seit dem 24. Oktober 2026 auch Voi: an jenem Samstag kurz vor 16 Uhr rund 350 Dott- und 300 Voi-Scooter. Das ist eine Momentaufnahme, keine Flottengrösse.',
+        'Die [Karte von Leipzig](map:de:Leipzig) zeigt Dott und seit dem 24. Oktober 2026 auch Voi.',
       ],
     },
     {
@@ -43,23 +43,23 @@ const guide: Guide = {
     {
       heading: 'E-Scooter in Leipzig abstellen: nur an Stationen',
       blocks: [
-        'Leipzig lässt E-Scooter nur an festen Stationen verleihen. Einen Verleih ohne Stationen nennt die Stadt «nicht genehmigungsfähig», weil sich Auflagen dann kaum kontrollieren und durchsetzen liessen. Scooter-Stationen innerhalb des Promenadenrings lehnt sie ab. Dotts Datenfeed zeigt dort im Oktober 2026 nur eine, an der Markgrafenstrasse am Südende der Petersstrasse.',
+        'Leipzig lässt E-Scooter nur an festen Stationen verleihen. Einen Verleih ohne Stationen nennt die Stadt «nicht genehmigungsfähig», weil sich Auflagen dann kaum kontrollieren und durchsetzen liessen. Scooter-Stationen innerhalb des Promenadenrings lehnt sie ab. Dott hat dort im Oktober 2026 nur eine, an der Markgrafenstrasse am Südende der Petersstrasse.',
         'Du beendest jede Fahrt also auf einer markierten E-Scooter-Fläche; in LeipzigMOVE erkennst du sie am lila Scooter-Symbol. Woanders lässt sich die Fahrt nicht beenden, die Minuten laufen weiter, und LeipzigMOVE berechnet 25 € Strafgebühr. Das gilt laut LVB für alle Fahrten mit Leipziger E-Scootern.',
         {
           note: 'Liegt dein Ziel in der Altstadt, endet die Fahrt meist am Ring, etwa am Hauptbahnhof, am Augustusplatz oder am Goerdelerring. Den Rest gehst du zu Fuss. Such dir die Station vor dem Losfahren aus, sonst bezahlst du die Suche nach einem freien Platz mit.',
         },
-        'Am 17. Oktober 2026 nannte Dotts Datenfeed 137 Abstellorte, 120 davon an LVB-Mobilitätsstationen. Dazu kommen 15 Flächen etwa an der Media City, an der Arena Leipzig, an der DHfK oder an OBI-Märkten sowie 2 vorübergehende. Stationen auf eigenem Grund konnten Firmen und Privatleute laut Stadt schon zum Start bei den Anbietern anfragen.',
+        'Dott stellt seine Abstellorte vor allem an LVB-Mobilitätsstationen auf. Dazu kommen Flächen etwa an der Media City, an der Arena Leipzig, an der DHfK oder an OBI-Märkten sowie einige vorübergehende. Stationen auf eigenem Grund konnten Firmen und Privatleute laut Stadt schon zum Start bei den Anbietern anfragen.',
         {
           table: {
-            caption: 'Fahrt beenden an bekannten Orten (unsere Auswertung des Dott-Datenfeeds, 17. Oktober 2026)',
-            head: ['Ort', 'Nächster Dott-Abstellort (Plätze)'],
+            caption: 'Fahrt beenden an bekannten Orten (Stand 17. Oktober 2026)',
+            head: ['Ort', 'Nächster Dott-Abstellort'],
             rows: [
-              ['Hauptbahnhof', 'Westseite (12) und Ostseite (6)'],
-              ['Markt, Thomaskirche, Grimmaische Strasse', 'Markgrafenstrasse (5), gut 400 m vom Markt; sonst Goerdelerring (6) oder Thomasiusstrasse (3)'],
-              ['Augustusplatz mit Uni und Gewandhaus', 'Augustusplatz (3) und Georgiring/Schützenstrasse (3)'],
-              ['Zoo Leipzig', 'Station Zoo (6)'],
-              ['Red Bull Arena', 'Wettiner Strasse (3), gut 300 m; Arena Leipzig (20), gut 500 m'],
-              ['Völkerschlachtdenkmal', 'Station Völkerschlachtdenkmal (6)'],
+              ['Hauptbahnhof', 'Westseite und Ostseite'],
+              ['Markt, Thomaskirche, Grimmaische Strasse', 'Markgrafenstrasse, gut 400 m vom Markt; sonst Goerdelerring oder Thomasiusstrasse'],
+              ['Augustusplatz mit Uni und Gewandhaus', 'Augustusplatz und Georgiring/Schützenstrasse'],
+              ['Zoo Leipzig', 'Station Zoo'],
+              ['Red Bull Arena', 'Wettiner Strasse, gut 300 m; Arena Leipzig, gut 500 m'],
+              ['Völkerschlachtdenkmal', 'Station Völkerschlachtdenkmal'],
               ['Neue Messe', 'Keiner in der Nähe, der nächste gut 2 km entfernt'],
               ['Flughafen Leipzig/Halle, Cospudener See', 'Keiner, beide liegen ausserhalb von Dotts Gebiet'],
             ],
@@ -113,9 +113,9 @@ const guide: Guide = {
       heading: 'Hauptbahnhof, Messe, Red Bull Arena: Tipps für Leipzig',
       blocks: [
         '**Ankunft am Hauptbahnhof:** Die Mobilitätsstation Nr. 4 auf der Westseite entstand 2015 als eine der ersten der Stadt und bekam beim Ausbau 2022 Platz für 24 E-Scooter. Mit Fragen kannst du dich persönlich an das LVB-Mobilitätszentrum am Hauptbahnhof (Willy-Brandt-Platz) wenden.',
-        '**Red Bull Arena:** Die meisten Dott-Plätze in der Nähe hat die Arena Leipzig (20), gut 500 m vom Stadion. An der näheren Wettiner Strasse sind es nur 3.',
+        '**Red Bull Arena:** Den Dott-Platz an der Arena Leipzig erreichst du gut 500 m vom Stadion; an der näheren Wettiner Strasse gibt es weniger.',
         '**Messe:** An der Neuen Messe im Norden gibt es keinen Dott-Abstellort. Zur Leipziger Buchmesse, das nächste Mal vom 18. bis 21. März 2027, nimmst du besser die Strassenbahn 16 ab Hauptbahnhof: 2026 fuhr sie zur Buchmesse alle fünf Minuten, und die Eintrittskarte galt als Fahrkarte in der Tarifzone 110 (Leipzig).',
-        '**Uni und HTWK:** Die Stationen Augustusplatz und Richard-Lehmann-Strasse (HTWK) haben laut Dotts Datenfeed nur je 3 Plätze.',
+        '**Uni und HTWK:** Die Stationen Augustusplatz und Richard-Lehmann-Strasse (HTWK) sind klein und haben nur wenige Plätze.',
         '**Flughafen und Seen:** Der Flughafen Leipzig/Halle und der Cospudener See liegen ausserhalb von Dotts Gebiet, und dort gibt es keine Station. Eine Fahrt dorthin könntest du nicht beenden.',
       ],
     },
