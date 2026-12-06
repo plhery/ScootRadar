@@ -803,6 +803,18 @@
 </url>
 <url>
 <loc>https://scootradar.com/de/ratgeber/e-scooter-leipzig</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://scootradar.com/guides/e-scooters-leipzig" />
+<xhtml:link rel="alternate" hreflang="de" href="https://scootradar.com/de/ratgeber/e-scooter-leipzig" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://scootradar.com/guides/e-scooters-leipzig" />
+<lastmod>2026-12-06T00:00:00.000Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://scootradar.com/guides/e-scooters-leipzig</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://scootradar.com/guides/e-scooters-leipzig" />
+<xhtml:link rel="alternate" hreflang="de" href="https://scootradar.com/de/ratgeber/e-scooter-leipzig" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://scootradar.com/guides/e-scooters-leipzig" />
 <lastmod>2026-12-06T00:00:00.000Z</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
@@ -975,7 +987,19 @@
 </url>
 <url>
 <loc>https://scootradar.com/it/guide/monopattini-sharing-napoli</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://scootradar.com/guides/e-scooters-naples" />
+<xhtml:link rel="alternate" hreflang="it" href="https://scootradar.com/it/guide/monopattini-sharing-napoli" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://scootradar.com/guides/e-scooters-naples" />
 <lastmod>2026-10-24T00:00:00.000Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://scootradar.com/guides/e-scooters-naples</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://scootradar.com/guides/e-scooters-naples" />
+<xhtml:link rel="alternate" hreflang="it" href="https://scootradar.com/it/guide/monopattini-sharing-napoli" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://scootradar.com/guides/e-scooters-naples" />
+<lastmod>2026-12-06T00:00:00.000Z</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
@@ -1080,7 +1104,19 @@
 </url>
 <url>
 <loc>https://scootradar.com/nb/guider/elsparkesykkel-stavanger</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://scootradar.com/guides/e-scooters-stavanger" />
+<xhtml:link rel="alternate" hreflang="nb" href="https://scootradar.com/nb/guider/elsparkesykkel-stavanger" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://scootradar.com/guides/e-scooters-stavanger" />
 <lastmod>2026-10-17T00:00:00.000Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://scootradar.com/guides/e-scooters-stavanger</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://scootradar.com/guides/e-scooters-stavanger" />
+<xhtml:link rel="alternate" hreflang="nb" href="https://scootradar.com/nb/guider/elsparkesykkel-stavanger" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://scootradar.com/guides/e-scooters-stavanger" />
+<lastmod>2026-12-06T00:00:00.000Z</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
@@ -1089,7 +1125,7 @@
 <xhtml:link rel="alternate" hreflang="en" href="https://scootradar.com/guides/e-scooters-tromso" />
 <xhtml:link rel="alternate" hreflang="nb" href="https://scootradar.com/nb/guider/elsparkesykkel-tromso" />
 <xhtml:link rel="alternate" hreflang="x-default" href="https://scootradar.com/guides/e-scooters-tromso" />
-<lastmod>2026-10-17T00:00:00.000Z</lastmod>
+<lastmod>2026-12-06T00:00:00.000Z</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
@@ -1266,6 +1302,18 @@
 </url>
 <url>
 <loc>https://scootradar.com/de/ratgeber/e-scooter-essen</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://scootradar.com/guides/e-scooters-essen" />
+<xhtml:link rel="alternate" hreflang="de" href="https://scootradar.com/de/ratgeber/e-scooter-essen" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://scootradar.com/guides/e-scooters-essen" />
+<lastmod>2026-12-06T00:00:00.000Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://scootradar.com/guides/e-scooters-essen</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://scootradar.com/guides/e-scooters-essen" />
+<xhtml:link rel="alternate" hreflang="de" href="https://scootradar.com/de/ratgeber/e-scooter-essen" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://scootradar.com/guides/e-scooters-essen" />
 <lastmod>2026-12-06T00:00:00.000Z</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
@@ -1296,6 +1344,18 @@
 </url>
 <url>
 <loc>https://scootradar.com/de/ratgeber/e-scooter-heidelberg</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://scootradar.com/guides/e-scooters-heidelberg" />
+<xhtml:link rel="alternate" hreflang="de" href="https://scootradar.com/de/ratgeber/e-scooter-heidelberg" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://scootradar.com/guides/e-scooters-heidelberg" />
+<lastmod>2026-12-06T00:00:00.000Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://scootradar.com/guides/e-scooters-heidelberg</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://scootradar.com/guides/e-scooters-heidelberg" />
+<xhtml:link rel="alternate" hreflang="de" href="https://scootradar.com/de/ratgeber/e-scooter-heidelberg" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://scootradar.com/guides/e-scooters-heidelberg" />
 <lastmod>2026-12-06T00:00:00.000Z</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
@@ -1488,7 +1548,7 @@
 </url>
 <url>
 <loc>https://scootradar.com/nb/guider/elsparkesykkel-bodo</loc>
-<lastmod>2026-10-22T00:00:00.000Z</lastmod>
+<lastmod>2026-12-06T00:00:00.000Z</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
@@ -1548,13 +1608,13 @@
 </url>
 <url>
 <loc>https://scootradar.com/guides/e-scooters-christchurch</loc>
-<lastmod>2026-12-05T00:00:00.000Z</lastmod>
+<lastmod>2026-12-06T00:00:00.000Z</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
 <url>
 <loc>https://scootradar.com/guides/e-scooters-wellington</loc>
-<lastmod>2026-12-05T00:00:00.000Z</lastmod>
+<lastmod>2026-12-06T00:00:00.000Z</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
@@ -2018,6 +2078,12 @@
 <priority>0.7</priority>
 </url>
 <url>
+<loc>https://scootradar.com/guides/e-scooters-incheon</loc>
+<lastmod>2026-12-06T00:00:00.000Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
 <loc>https://scootradar.com/guides/e-scooters-poznan</loc>
 <lastmod>2026-10-26T00:00:00.000Z</lastmod>
 <changefreq>monthly</changefreq>
@@ -2037,7 +2103,19 @@
 </url>
 <url>
 <loc>https://scootradar.com/es/guias/scooters-electricos-monterrey</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://scootradar.com/guides/e-scooters-monterrey" />
+<xhtml:link rel="alternate" hreflang="es" href="https://scootradar.com/es/guias/scooters-electricos-monterrey" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://scootradar.com/guides/e-scooters-monterrey" />
 <lastmod>2026-10-26T00:00:00.000Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://scootradar.com/guides/e-scooters-monterrey</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://scootradar.com/guides/e-scooters-monterrey" />
+<xhtml:link rel="alternate" hreflang="es" href="https://scootradar.com/es/guias/scooters-electricos-monterrey" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://scootradar.com/guides/e-scooters-monterrey" />
+<lastmod>2026-12-06T00:00:00.000Z</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
@@ -2571,7 +2649,7 @@
 </url>
 <url>
 <loc>https://scootradar.com/guides/e-scooters-hamilton</loc>
-<lastmod>2026-11-07T00:00:00.000Z</lastmod>
+<lastmod>2026-12-06T00:00:00.000Z</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
@@ -2638,6 +2716,12 @@
 <url>
 <loc>https://scootradar.com/guides/e-scooters-mobile-alabama</loc>
 <lastmod>2026-11-03T00:00:00.000Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://scootradar.com/guides/e-scooters-louisville</loc>
+<lastmod>2026-12-06T00:00:00.000Z</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
@@ -2769,7 +2853,7 @@
 </url>
 <url>
 <loc>https://scootradar.com/nb/guider/elsparkesykkel-moss</loc>
-<lastmod>2026-11-01T00:00:00.000Z</lastmod>
+<lastmod>2026-12-06T00:00:00.000Z</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
