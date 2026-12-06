@@ -8,9 +8,9 @@ const guide: Guide = {
   title: 'Trotinetes em Lisboa 2026: preços, Navegante e suspensão',
   description: 'Trotinetes em Lisboa: Bolt, Lime e Bird, a Bolt desde 0,15 €/min, 200 minutos grátis por mês para residentes com Navegante, 20 km/h, hotspots e a suspensão.',
   headline: 'Trotinetes em Lisboa: operadores, preços, minutos grátis com o Navegante, zonas proibidas, hotspots e o fim anunciado',
-  lede: 'As trotinetes em Lisboa alugam-se nas apps da Bolt, da Lime e da Bird. Em novembro de 2026, a Bolt cobra a partir de 0,15 € por minuto em Portugal, mais um pequeno valor pelo desbloqueio; a Lime e a Bird mostram o preço na app antes de desbloquear. Quem vive em Lisboa e tem o passe Navegante tem até 200 minutos grátis por mês, no máximo 10 por viagem. As regras vêm de um acordo entre a Câmara e os operadores: 20 km/h no máximo, nada de passeios, vias BUS, jardins ou praças, e a viagem só termina num hotspot, um local de estacionamento autorizado. A 21 de outubro de 2026, a Câmara aprovou o fim das trotinetes partilhadas: depois da notificação definitiva, prevista para novembro, os operadores terão 60 dias para as retirar.',
+  lede: 'As trotinetes em Lisboa alugam-se nas apps da Bolt, da Lime e da Bird. Em novembro de 2026, a Bolt cobra a partir de 0,15 € por minuto em Portugal, mais um pequeno valor pelo desbloqueio; a Lime e a Bird mostram o preço na app antes de desbloquear. Quem vive em Lisboa e tem o passe Navegante tem até 200 minutos grátis por mês, no máximo 10 por viagem. As regras vêm de um acordo entre a Câmara e os operadores: 20 km/h no máximo, nada de passeios, vias BUS, jardins ou praças, e a viagem só termina num hotspot, um local de estacionamento autorizado. A 21 de outubro de 2026, a Câmara aprovou o fim das trotinetes partilhadas: depois da notificação definitiva, os operadores terão 60 dias para as retirar, e a Câmara conta já não as ter no fim de janeiro de 2027.',
   published: '2026-10-13',
-  updated: '2026-10-26',
+  updated: '2026-12-06',
   city: 'pt:Lisboa',
   sections: [
     {
@@ -18,7 +18,7 @@ const guide: Guide = {
       blocks: [
         'Em novembro de 2026, há três operadores de trotinetes partilhadas em Lisboa: a **Bolt**, a **Lime** e a **Bird**.',
         'Lisboa não tem um regulamento para as trotinetes partilhadas: as regras vêm de um acordo de colaboração entre a Câmara e os operadores, de 9 de janeiro de 2023, reforçado em 2025 com novas restrições de circulação e estacionamento. O acordo fixa também um limite sazonal por operador: até 1750 veículos de 1 de abril a 31 de outubro e até 1500 de 1 de novembro a 31 de março, números que a Câmara pode rever.',
-        'Segundo o vice-presidente da Câmara, Gonçalo Reis, a cidade chegou a ter 15 mil trotinetes partilhadas, reduzidas para cerca de cinco mil (outubro de 2026). Às 23h03 de 30 de outubro de 2026, o [mapa de Lisboa](map:pt:Lisboa) mostrava cerca de 3100 trotinetes da Bolt, 2300 da Lime e 1400 da Bird livres naquele momento. Só as livres da Bolt e da Lime já passavam o limite de inverno, 1500 por operador; as da Bird ficavam abaixo.',
+        'Segundo o vice-presidente da Câmara, Gonçalo Reis, a cidade chegou a ter 15 mil trotinetes partilhadas, reduzidas para cerca de cinco mil (outubro de 2026). O [mapa de Lisboa](map:pt:Lisboa) mostra as trotinetes livres agora, de todos os operadores.',
       ],
     },
     {
@@ -28,11 +28,11 @@ const guide: Guide = {
         {
           table: {
             caption: 'Preços das trotinetes em Lisboa publicados pelos operadores, em novembro de 2026',
-            head: ['Operador', 'Desbloqueio', 'Por minuto', 'Passes', 'No mapa a 30 de outubro'],
+            head: ['Operador', 'Desbloqueio', 'Por minuto', 'Passes'],
             rows: [
-              ['Bolt', 'Um pequeno valor, indicado na app', 'A partir de 0,15 € (tarifa da Bolt para Portugal, que pode variar com o local)', 'Desbloqueios ilimitados a partir de 0,99 € por mês; passes semanais e mensais', 'Cerca de 3100'],
-              ['Lime', 'Na app', 'Na app', 'Na app', 'Cerca de 2300'],
-              ['Bird', 'Na app', 'Na app; conta cada minuto iniciado', 'Na app', 'Cerca de 1400'],
+              ['Bolt', 'Um pequeno valor, indicado na app', 'A partir de 0,15 € (tarifa da Bolt para Portugal, que pode variar com o local)', 'Desbloqueios ilimitados a partir de 0,99 € por mês; passes semanais e mensais'],
+              ['Lime', 'Na app', 'Na app', 'Na app'],
+              ['Bird', 'Na app', 'Na app; conta cada minuto iniciado', 'Na app'],
             ],
           },
         },
@@ -74,7 +74,7 @@ const guide: Guide = {
     {
       heading: 'Onde estacionar a trotinete em Lisboa: só nos hotspots',
       blocks: [
-        'A viagem só pode terminar num hotspot, um local de estacionamento identificado e georreferenciado: fora destes pontos, não é possível terminar a viagem. A Bird, sozinha, tinha 1753 a 3 de novembro de 2026. O acordo proíbe estacionar nas placas centrais das praças, junto às entradas de monumentos nacionais, nos passeios, nas passadeiras, nos acessos ao Metro, nas paragens de transportes públicos e nas praças de táxis.',
+        'A viagem só pode terminar num hotspot, um local de estacionamento identificado e georreferenciado: fora destes pontos, não é possível terminar a viagem. O acordo proíbe estacionar nas placas centrais das praças, junto às entradas de monumentos nacionais, nos passeios, nas passadeiras, nos acessos ao Metro, nas paragens de transportes públicos e nas praças de táxis.',
         'A Polícia Municipal e a EMEL podem remover as trotinetes mal estacionadas, e a remoção é paga pelo operador. Mas a Bird e a Bolt passam ao utilizador as coimas e as taxas de apreensão, e o acordo obriga os operadores a prever penalizações nos seus termos.',
       ],
     },
@@ -110,7 +110,7 @@ const guide: Guide = {
             '**Aeroporto.** A 3 de novembro de 2026, a Bird tinha hotspots junto ao Terminal 1, na Alameda das Comunidades Portuguesas e na Rua Interior ao Aeroporto da Portela, e nenhum junto ao Terminal 2.',
             '**Barco para Cacilhas.** Nos barcos da TTSL só embarcam trotinetes que possam ir como bagagem de mão: uma partilhada não pode. Termine a viagem perto do Cais do Sodré, atravesse até Cacilhas e procure uma Lime ou uma Bird no [mapa de Almada](map:pt:Almada). As pontes 25 de Abril e Vasco da Gama são autoestradas e estão vedadas às trotinetes.',
             '**Metro e comboio.** O Metro e os comboios urbanos da CP levam trotinetes a bordo, mas a viagem numa trotinete partilhada só pode terminar num hotspot: termine-a perto da estação e entre a pé.',
-            '**Fora de Lisboa.** A Bird também opera em [Oeiras](guide:oeiras) e em [Cascais](guide:cascais), e a Bolt e a Lime (desde 2024) em Oeiras, todas no mapa. O acordo de Lisboa e os minutos do Navegante não se aplicam lá. Para o Porto, veja o guia das [trotinetes no Porto](guide:porto).',
+            '**Fora de Lisboa.** A Bolt e a Lime (desde 2024) operam também em [Oeiras](guide:oeiras), onde o acordo de Lisboa e os minutos do Navegante não se aplicam. Em [Cascais](guide:cascais), as trotinetes partilhadas da Bird estão suspensas desde 1 de dezembro de 2026. Para o Porto, veja o guia das [trotinetes no Porto](guide:porto).',
           ],
         },
       ],
@@ -137,17 +137,17 @@ const guide: Guide = {
     {
       heading: 'As trotinetes partilhadas vão acabar em Lisboa?',
       blocks: [
-        'Sim, se nada mudar. A 21 de outubro de 2026, a Câmara aprovou a resolução unilateral, «por razões de interesse público», do acordo de 2023 com os operadores, e a proibição da circulação e do estacionamento das trotinetes partilhadas em todo o concelho. Seguiu-se uma audiência prévia de 10 dias para os operadores responderem por escrito; sem resposta, a deliberação torna-se definitiva. Após a notificação definitiva, que o vice-presidente Gonçalo Reis previa para novembro, terão 60 dias para retirar todas as trotinetes; depois, a Câmara pode removê-las e cobrar-lhes os custos.',
+        'Sim, se nada mudar. A 21 de outubro de 2026, a Câmara aprovou a resolução unilateral, «por razões de interesse público», do acordo de 2023 com os operadores, e a proibição da circulação e do estacionamento das trotinetes partilhadas em todo o concelho. Seguiu-se uma audiência prévia de 10 dias para os operadores responderem por escrito; sem resposta, a deliberação torna-se definitiva. Após a notificação definitiva, terão 60 dias para retirar todas as trotinetes; depois, a Câmara pode removê-las e cobrar-lhes os custos.',
         'A Câmara invoca o aumento das reclamações e das ocorrências, como a circulação em contramão e nos passeios, apesar de haver menos trotinetes. A 23 de outubro, a Bolt disse-se disponível para discutir com a Câmara um modelo que mantenha as trotinetes.',
         'A Câmara promete também mais estações e bicicletas na rede Gira e um projeto de Regulamento Municipal para a Mobilidade Suave no prazo de um ano. «É uma suspensão em que não prevemos o regresso das trotinetas», disse Gonçalo Reis à RTP Antena 1 a 16 de outubro de 2026; a Câmara conta que já não haja trotinetes partilhadas no fim de janeiro de 2027. Até serem retiradas, as apps funcionam como antes, e o [mapa de Lisboa](map:pt:Lisboa) mostra-as.',
-        'A 19 de outubro de 2026, o Automóvel Club de Portugal (ACP) entregou na Assembleia Municipal cerca de 20 mil assinaturas para um referendo local sobre as trotinetes partilhadas.',
+        'A 19 de outubro de 2026, o Automóvel Club de Portugal (ACP) entregou na Assembleia Municipal cerca de 20 mil assinaturas para um referendo local sobre as trotinetes partilhadas. Depois da votação na Câmara, retirou o pedido, a 9 de novembro.',
       ],
     },
   ],
   faq: [
     {
       question: 'Até quando há trotinetes partilhadas em Lisboa?',
-      answer: 'Previsivelmente até ao fim de janeiro de 2027. A Câmara aprovou a 21 de outubro de 2026 a suspensão das trotinetes partilhadas; depois da notificação definitiva, prevista para novembro, os operadores terão 60 dias para as retirar. Até lá, alugam-se nas apps da Bolt, da Lime e da Bird, como antes.',
+      answer: 'Previsivelmente até ao fim de janeiro de 2027. A Câmara aprovou a 21 de outubro de 2026 a suspensão das trotinetes partilhadas; depois da notificação definitiva, os operadores terão 60 dias para as retirar. Até lá, alugam-se nas apps da Bolt, da Lime e da Bird, como antes.',
     },
     {
       question: 'Porque é que a app não me deixa terminar a viagem?',
@@ -190,6 +190,8 @@ const guide: Guide = {
     { title: 'Jornal Económico: «Queremos as trotinetes removidas até ao final de janeiro», afirma Gonçalo Reis, 16 de outubro de 2026', url: 'https://jornaleconomico.sapo.pt/noticias/queremos-as-trotinetes-removidas-ate-ao-final-de-janeiro-afirma-goncalo-reis-que-garante-que-nao-havera-indemnizacoes/' },
     { title: 'Jornal Económico: Bolt diz estar disponível para discutir com a autarquia modelo para manter as trotinetes em Lisboa, 23 de outubro de 2026', url: 'https://jornaleconomico.sapo.pt/noticias/bolt-diz-estar-disponivel-para-discutir-com-a-autarquia-modelo-para-manter-as-trotinetes-em-lisboa/' },
     { title: 'DN/Lusa: ACP satisfeito com suspensão de trotinetes partilhadas em Lisboa, 19 de outubro de 2026', url: 'https://www.dn.pt/local-geral/acp-satisfeito-com-suspenso-de-trotinetes-partilhadas-em-lisboa' },
+    { title: 'Observador: ACP retira iniciativa de referendo sobre trotinetes partilhadas em Lisboa, 10 de novembro de 2026', url: 'https://observador.pt/2026/11/10/acp-retira-iniciativa-de-referendo-sobre-trotinetes-partilhadas-em-lisboa/' },
+    { title: 'MobiCascais: suspensão do serviço de micromobilidade partilhada (30 de novembro de 2026)', url: 'https://mobi.cascais.pt/aviso/suspensao-do-servico-de-micromobilidade-partilhada' },
   ],
 };
 
