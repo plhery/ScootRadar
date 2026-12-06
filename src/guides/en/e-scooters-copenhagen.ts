@@ -10,14 +10,14 @@ const guide: Guide = {
   headline: 'E-scooters in Copenhagen: renting a Lime, the city’s no-rental zone, and Denmark’s rules',
   lede: 'Lime is the only company with an agreement to rent out e-scooters in Copenhagen for 2025 to 2027, so you rent in the Lime app: find a scooter in it or on the [Copenhagen map](map:dk:København), unlock it in the app and check the price it shows before you ride. Danish rules make a helmet compulsory for every rider, so bring your own; they set the minimum age at 15, limit the motor to 20 km/h and send you onto the cycle track, never the pavement. The city adds its own: no rental scooters standing in the dense centre, and parking only in about 400 selected areas.',
   published: '2026-11-02',
-  updated: '2026-11-02',
+  updated: '2026-12-06',
   city: 'dk:København',
   sections: [
     {
       heading: 'Which e-scooter apps work in Copenhagen?',
       blocks: [
         'Lime. When the Municipality of Copenhagen (Københavns Kommune) last invited companies to rent out scooters, in September 2024, only one applied for 2025 to 2027, so the city made an agreement with Lime alone, its page says (November 2026). You unlock a scooter in the Lime app.',
-        'At 8:57 am on Monday 2 November 2026, Danish time, the [Copenhagen map](map:dk:København) showed about 580 Lime scooters as last counted. The map shows the nearest one and the walk to it, and a button opens the app.',
+        'Lime’s scooters are on the [Copenhagen map](map:dk:København), which shows the nearest one and the walk to it; a button opens the app.',
         'New to shared scooters? See [how to rent an e-scooter](guide:how-to-rent).',
       ],
     },
@@ -78,17 +78,18 @@ const guide: Guide = {
     {
       heading: 'Denmark’s e-scooter rules and fines in one table',
       blocks: [
-        'These national rules apply in Copenhagen as everywhere in Denmark, [Odense](guide:odense) included.',
+        'These national rules apply in Copenhagen as everywhere in Denmark, [Odense](guide:odense) and [Aarhus](guide:aarhus) included. The prosecution service’s guidance (Rigsadvokaten) sets the fines in tiers: breaking a cycling rule is fined at the level for cyclists, breaking the scooter’s own rules at the level for small mopeds.',
         {
           table: {
-            caption: 'E-scooter rules in Denmark on 2 November 2026 (Rådet for Sikker Trafik)',
+            caption: 'E-scooter rules and fines in Denmark, December 2026 (Rådet for Sikker Trafik, Rigsadvokaten)',
             head: ['Rule', 'What applies', 'Fine'],
             rows: [
               ['Minimum age', '15; under 15 only with an adult of 18 or over', '–'],
               ['Helmet', 'Compulsory for every rider since 1 January 2022', 'DKK 1,500'],
               ['Speed', 'The scooter may go no faster than 20 km/h on its motor', '–'],
-              ['Where to ride', 'Cycle track where there is one; follow the cycling rules', 'DKK 1,000'],
-              ['Pavements, footpaths and crossings', 'No riding', 'DKK 1,000'],
+              ['Where to ride', 'Cycle track where there is one; follow the cycling rules', 'DKK 700'],
+              ['Pavements, footpaths and crossings', 'No riding', 'DKK 700'],
+              ['Red light, wrong way, giving way, phone', 'Stop at red, ride with the traffic, give way; no handheld phone', 'DKK 1,000'],
               ['Passengers', 'One rider only', 'DKK 1,000'],
               ['Lights', 'Front and rear lights on day and night', 'DKK 1,000'],
               ['Alcohol', 'Limit 0.5 per mille; zero for illegal drugs', 'DKK 2,000, then 4,000'],
@@ -96,7 +97,7 @@ const guide: Guide = {
             ],
           },
         },
-        'DKK 1,000 is the council’s one fine for breaking the traffic rules on an e-scooter.',
+        'Rådet for Sikker Trafik quotes a single DKK 1,000 for breaking the traffic rules on an e-scooter. A child under 15 can’t be fined, being under the age of criminal responsibility, and the law gives no basis for fining the adult riding with them either.',
       ],
     },
     {
@@ -150,7 +151,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Which e-scooter app works in Copenhagen?',
-      answer: 'Lime, the only company with an agreement with the city for 2025 to 2027. [Our map](map:dk:København) showed about 580 Lime scooters as last counted at 8:57 am on 2 November 2026, and a button opens the app.',
+      answer: 'Lime, the only company with an agreement with the city for 2025 to 2027. Its scooters are on [our map](map:dk:København), which shows the nearest one, and a button opens the app.',
     },
     {
       question: 'Is a helmet compulsory on an e-scooter in Denmark?',
@@ -166,7 +167,7 @@ const guide: Guide = {
     },
     {
       question: 'Can you ride an e-scooter on the pavement in Denmark?',
-      answer: 'No. Pavements, footpaths and pedestrian crossings are off limits; use the cycle track where there is one. Breaking the traffic rules costs DKK 1,000.',
+      answer: 'No. Pavements, footpaths and pedestrian crossings are off limits; use the cycle track where there is one. The prosecution service’s fine for breaking a cycling rule is DKK 700, or DKK 1,000 for a red light, riding against the traffic, not giving way or a handheld phone.',
     },
     {
       question: 'What is the drink-riding limit on an e-scooter in Denmark?',
@@ -178,6 +179,7 @@ const guide: Guide = {
     { title: 'Københavns Kommune, City Council meeting of 24 August 2023, item 19: the model for rental scooters (Danish)', url: 'https://www.kk.dk/dagsordener-og-referater/Borgerrepr%C3%A6sentationen/m%C3%B8de-24082023/referat/punkt-19' },
     { title: 'Københavns Kommune, archive news: rental scooters return to Copenhagen, with limits, 18 October 2021 (Danish)', url: 'https://www.kk.dk/nyheder/udlejningsloebehjul-er-paa-vej-tilbage-i-koebenhavn-men-med-vaesentlige-begraensninger' },
     { title: 'Rådet for Sikker Trafik: El-løbehjul, rules, fines and advice (updated 19 May 2026, Danish)', url: 'https://www.sikkertrafik.dk/rad-og-viden/sma-el-koretojer/regler-for-el-lobehjul/' },
+    { title: 'Rigsadvokaten: fines for cyclists and e-scooters (Version 1 January 2022, Danish)', url: 'https://vidensbasen.anklagemyndigheden.dk/h/6dfa19d8-18cc-47d6-b4c4-3bd07bc15ec0/VB/2a112785-b19e-4e68-bade-45169307b98a' },
     { title: 'Rådet for Sikker Trafik and the police: stop children riding e-scooters illegally, 28 September 2024 (Danish)', url: 'https://www.sikkertrafik.dk/presse/pressemeddelelser/radet-for-sikker-trafik-og-politiet-advarer-stop-borns-ulovlige-korsel-pa-el-lobehjul/' },
     { title: 'Midt- og Vestjyllands Politi: helmets compulsory on e-scooters from 1 January 2022, 10 December 2021 (Danish)', url: 'https://politi.dk/midt-og-vestjyllands-politi/nyhedsliste/el-loebehjul-snart-er-det-lovpligtigt-at-baere-hjelm/2021/12/10' },
     { title: 'Nordsjællands Politi: daily report of 24–25 September 2026, with the rules for e-scooters (Danish)', url: 'https://politi.dk/nordsjaellands-politi/doegnrapporter/nordsjaellands-politi-uddrag-af-doegnrapporten-24-25-september-2026/2026/09/25' },

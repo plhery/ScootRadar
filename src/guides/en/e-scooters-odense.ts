@@ -10,14 +10,14 @@ const guide: Guide = {
   headline: 'E-scooters in Odense: Voi and Lime, where to leave a scooter, and Denmark’s rules',
   lede: 'Voi and Lime rent e-scooters in Odense. Danish rules make a helmet compulsory for every rider, set the minimum age at 15, limit the motor to 20 km/h and send you onto the cycle track, never the pavement. Odense lets you leave a rental scooter almost anywhere it is out of the way, with one rule of its own: never in a park or on a green area.',
   published: '2026-11-02',
-  updated: '2026-11-02',
+  updated: '2026-12-06',
   city: 'dk:Odense',
   sections: [
     {
       heading: 'Which e-scooter apps work in Odense?',
       blocks: [
         'Voi and Lime. They are the two companies that make e-scooters available in Odense, says the e-scooter page of the Municipality of Odense (Odense Kommune), updated 7 January 2026. You download the company’s app, sign up and pay by card: a start fee and a price per minute. Check the price in the app before you unlock.',
-        'At 10:57 am on Monday 2 November 2026, Danish time, the [Odense map](map:dk:Odense) showed about 680 Voi scooters free to rent at that moment and about 690 Lime scooters as last counted. The map shows the nearest one and the walk to it, and a button opens the app.',
+        'Both companies’ scooters are on the [Odense map](map:dk:Odense), which shows the nearest one and the walk to it; a button opens the app.',
         'Each company has approved places where it sets its scooters out every morning; during the day they spread across the whole city. New to shared scooters? See [how to rent an e-scooter](guide:how-to-rent).',
       ],
     },
@@ -84,17 +84,18 @@ const guide: Guide = {
     {
       heading: 'Denmark’s e-scooter rules and fines in one table',
       blocks: [
-        'These national rules apply in Odense as everywhere in Denmark; the last row is the city’s own.',
+        'These national rules apply in Odense as everywhere in Denmark, [Aarhus](guide:aarhus) included; the last row is the city’s own. The prosecution service’s guidance (Rigsadvokaten) sets the fines in tiers: breaking a cycling rule is fined at the level for cyclists, breaking the scooter’s own rules at the level for small mopeds.',
         {
           table: {
-            caption: 'E-scooter rules in Odense on 2 November 2026 (Rådet for Sikker Trafik, BEK 40, Odense Kommune)',
+            caption: 'E-scooter rules and fines in Odense, December 2026 (Rådet for Sikker Trafik, Rigsadvokaten, BEK 40, Odense Kommune)',
             head: ['Rule', 'What applies', 'Fine'],
             rows: [
               ['Minimum age', '15; under 15 only with an adult of 18 or over, or in signed play and home zones', '–'],
               ['Helmet', 'Compulsory for every rider since 1 January 2022', 'DKK 1,500'],
               ['Speed', 'The motor must not be able to drive it faster than 20 km/h', '–'],
-              ['Where to ride', 'Cycle track where there is one; follow the cycling rules', 'DKK 1,000'],
-              ['Pavements, footpaths and crossings', 'No riding', 'DKK 1,000'],
+              ['Where to ride', 'Cycle track where there is one; follow the cycling rules', 'DKK 700'],
+              ['Pavements, footpaths and crossings', 'No riding', 'DKK 700'],
+              ['Red light, wrong way, giving way, phone', 'Stop at red, ride with the traffic, give way; no handheld phone', 'DKK 1,000'],
               ['Passengers', 'One rider only', 'DKK 1,000'],
               ['Lights', 'Front and rear lights on day and night', 'DKK 1,000'],
               ['Alcohol', 'Limit 0.5 per mille; zero for illegal drugs', 'DKK 2,000, then 4,000'],
@@ -103,7 +104,7 @@ const guide: Guide = {
             ],
           },
         },
-        'DKK 1,000 is Rådet for Sikker Trafik’s fine for breaking the traffic rules on an e-scooter.',
+        'Rådet for Sikker Trafik quotes a single DKK 1,000 for breaking the traffic rules on an e-scooter. A child under 15 can’t be fined, being under the age of criminal responsibility, and the law gives no basis for fining the adult riding with them either.',
       ],
     },
     {
@@ -148,7 +149,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Which e-scooter apps work in Odense?',
-      answer: 'Voi and Lime, the two companies the city names. [Our map](map:dk:Odense) showed about 680 Voi scooters free to rent at that moment and about 690 Lime scooters as last counted at 10:57 am on 2 November 2026, and a button opens the app.',
+      answer: 'Voi and Lime, the two companies the city names. Both are on [our map](map:dk:Odense), which shows the nearest scooter, and a button opens the app.',
     },
     {
       question: 'Where can you leave a rental e-scooter in Odense?',
@@ -179,6 +180,7 @@ const guide: Guide = {
     { title: 'Odense Kommune: public transport in Odense (updated 13 November 2024, Danish)', url: 'https://www.odense.dk/borger/trafik-og-veje/transport/busser' },
     { title: 'Odense Letbane: bikes on the tram (read 2 November 2026, Danish)', url: 'https://www.odenseletbane.dk/praktisk-information/cykler-i-letbanen' },
     { title: 'Rådet for Sikker Trafik: El-løbehjul, rules, fines and advice (updated 19 May 2026, Danish)', url: 'https://www.sikkertrafik.dk/rad-og-viden/sma-el-koretojer/regler-for-el-lobehjul/' },
+    { title: 'Rigsadvokaten: fines for cyclists and e-scooters (Version 1 January 2022, Danish)', url: 'https://vidensbasen.anklagemyndigheden.dk/h/6dfa19d8-18cc-47d6-b4c4-3bd07bc15ec0/VB/2a112785-b19e-4e68-bade-45169307b98a' },
     { title: 'Midt- og Vestjyllands Politi: helmets compulsory on e-scooters from 1 January 2022, 10 December 2021 (Danish)', url: 'https://politi.dk/midt-og-vestjyllands-politi/nyhedsliste/el-loebehjul-snart-er-det-lovpligtigt-at-baere-hjelm/2021/12/10' },
     { title: 'Road Traffic Act (færdselsloven), LBK nr 118 af 12/01/2026 (Danish)', url: 'https://www.retsinformation.dk/eli/lta/2026/118' },
     { title: 'Executive order on e-scooters, BEK nr 40 af 14/01/2019 (Danish)', url: 'https://www.retsinformation.dk/eli/lta/2019/40' },
