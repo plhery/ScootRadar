@@ -423,6 +423,7 @@ import frankfurtEn from './en/e-scooters-frankfurt';
 import vinaDelMarEn from './en/e-scooters-vina-del-mar';
 import coquitlamEn from './en/e-scooters-coquitlam';
 import faroPt from './pt/trotinetes-faro';
+import hanoverEn from './en/e-scooters-hanover';
 
 export const GUIDES: readonly Guide[] = [
   swissRulesEn,
@@ -479,6 +480,7 @@ export const GUIDES: readonly Guide[] = [
   stuttgartDe,
   dusseldorfDe,
   hanoverDe,
+  hanoverEn,
   karlsruheDe,
   munsterDe,
   freiburgDe,
