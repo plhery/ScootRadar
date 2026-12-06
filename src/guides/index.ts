@@ -388,6 +388,7 @@ import thessalonikiEn from './en/e-scooters-thessaloniki';
 import heraklionEn from './en/e-scooters-heraklion';
 import rethymnoEn from './en/e-scooters-rethymno';
 import copenhagenEn from './en/e-scooters-copenhagen';
+import aarhusEn from './en/e-scooters-aarhus';
 import odenseEn from './en/e-scooters-odense';
 import sotraNb from './nb/elsparkesykkel-sotra';
 import parmaIt from './it/monopattini-sharing-parma';
@@ -838,6 +839,7 @@ export const GUIDES: readonly Guide[] = [
   heraklionEn,
   rethymnoEn,
   copenhagenEn,
+  aarhusEn,
   odenseEn,
   sotraNb,
   parmaIt,
