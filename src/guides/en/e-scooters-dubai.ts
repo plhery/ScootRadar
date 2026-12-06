@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Dubai: the RTA permit, where you may ride, the fines and what a rental costs',
   lede: 'You can rent an e-scooter in Dubai from Dott, Lime or Skurtt, all approved by the RTA. You must be 16, and unless you hold a UAE or international driving licence, or one the UAE accepts, you need the RTA’s free online e-scooter permit, on a rental too: riding without it costs AED 200. Ride only on the RTA’s designated cycle tracks and e-scooter districts, such as Dubai Marina, JLT, Downtown, Business Bay and Al Karama, never on main roads, pavements or jogging tracks (AED 200). Wear a helmet and a reflective vest (AED 200), keep to 20 km/h on the tracks (AED 100), ride alone (AED 300 for a passenger), walk the scooter across pedestrian crossings and park only in marked spots. As of November 2026 Dott charges AED 3.50 to unlock plus AED 1.50 a minute, AED 18.50 for 10 minutes; Lime’s and Skurtt’s apps show their price before you unlock.',
   published: '2026-10-16',
-  updated: '2026-10-16',
+  updated: '2026-12-06',
   city: 'ae:Dubai',
   sections: [
     {
@@ -25,8 +25,8 @@ const guide: Guide = {
             '**Arnab**, a local operator. It’s still listed, but the RTA’s renting instructions name only the other three.',
           ],
         },
-        'On the evening of 16 October 2026 the [map of Dubai](map:ae:Dubai) showed about 1,700 Dott scooters free to rent at that moment, about 90 of them in Dubai Hills.',
-        'Abu Dhabi sets its own rules and zones. Its [map](map:ae:Abu Dhabi) showed about 500 Dott scooters free to rent at that moment, and Dott charges AED 3.20 to unlock plus AED 1.20 a minute there (as of November 2026).',
+        'The [map of Dubai](map:ae:Dubai) shows Dott’s scooters, Dubai Hills included.',
+        'Abu Dhabi sets its own rules and zones, and there you rent from Dott or Lime: see our [Abu Dhabi guide](guide:abu-dhabi). Dott charges AED 3.20 to unlock plus AED 1.20 a minute there (as of December 2026).',
       ],
     },
     {
@@ -68,6 +68,7 @@ const guide: Guide = {
           ],
         },
         { note: 'Riding without a permit, or a licence that replaces it, costs AED 200. Carry one or the other on every ride.' },
+        '**From 1 January 2027**, Cabinet Decision No. 174 of 2026, the executive regulations of the UAE’s federal traffic law, requires a permit from the licensing authority to ride an e-scooter anywhere in the country, rentals included. The permit is open from age 15 and valid for three years. The decision doesn’t say how this fits Dubai’s minimum age of 16, and in November 2026 the RTA still described its own permit as free and without a validity period: check its page before you ride in 2027.',
       ],
     },
     {
@@ -91,7 +92,7 @@ const guide: Guide = {
             'Pedestrian crossings: get off and walk the scooter across, or pay AED 200.',
           ],
         },
-        '**Parking.** The RTA has set aside spaces for shared scooters along the tracks, at tourist spots and around stations: park only there, blocking no one, or pay AED 200. Dott lists about 350 of these spots, and its terms require you to end the ride at one.',
+        '**Parking.** The RTA has set aside spaces for shared scooters along the tracks, at tourist spots and around stations: park only there, blocking no one, or pay AED 200. Dott’s terms require you to end the ride at one of these spots.',
       ],
     },
     {
@@ -142,7 +143,7 @@ const guide: Guide = {
           list: [
             '**Tourists and visitors held 29% of the first permits:** 11,206 of 38,102 in the platform’s first three months from 28 April 2022.',
             '**Dubai counted 32.3 million e-scooter trips in 2024**, up from 30 million in 2023, according to the RTA.',
-            '**Dott parks scooters in Hatta too.** It lists 14 parking spots there, nearly 100 km east of the city centre as the crow flies.',
+            '**Dott’s Dubai parking spots reach Hatta**, nearly 100 km east of the city centre as the crow flies.',
           ],
         },
       ],
@@ -155,7 +156,7 @@ const guide: Guide = {
     },
     {
       question: 'Is the RTA e-scooter permit free, and how long is it valid?',
-      answer: 'It’s free and never expires. You follow online lectures and pass a 20-question test on rta.ae or in the RTA Dubai app, in about an hour.',
+      answer: 'It’s free, and the RTA says (November 2026) it has no validity period. You follow online lectures and pass a 20-question test on rta.ae or in the RTA Dubai app, in about an hour. From 1 January 2027 a federal rule makes e-scooter permits valid for three years, so check the RTA’s page before you ride then.',
     },
     {
       question: 'What is the fine for riding an e-scooter without a permit in Dubai?',
@@ -176,7 +177,7 @@ const guide: Guide = {
   ],
   sources: [
     { title: 'RTA: e-scooters in Dubai (locations, operators, safety rules)', url: 'https://www.rta.ae/wps/portal/rta/ae/home/about-rta/escooter' },
-    { title: 'RTA: apply for an electrical scooter driving permit, updated 24 July 2026', url: 'https://www.rta.ae/wps/portal/rta/ae/home/rta-services/service-details?serviceId=141' },
+    { title: 'RTA: apply for an electrical scooter driving permit, updated 24 November 2026', url: 'https://www.rta.ae/wps/portal/rta/ae/home/rta-services/service-details?serviceId=141' },
     { title: 'RTA: e-scooter permits via the RTA Dubai and Dubai Now apps, 30 December 2025', url: 'https://www.rta.ae/wps/portal/rta/ae/home/news-and-media/all-news/NewsDetails/providing-e-scooter-permits-via-rta-dubai-and-dubai-now-apps' },
     { title: 'Dubai Legal Portal: Executive Council Resolution No. 13 of 2022 regulating the use of cycles in Dubai', url: 'https://dlp.dubai.gov.ae/Legislation%20Reference/2022/Executive%20Council%20Resolution%20No.%20%2813%29%20of%202022%20Regulating%20the%20Use%20of%20Cycles.html' },
     { title: 'Dubai Legal Portal: Administrative Resolution No. 654 of 2022, the implementing bylaw', url: 'https://dlp.dubai.gov.ae/Legislation%20Reference/2022/Administrative%20Resolution%20No.%20(654)%20of%202022%20Issuing%20the%20Implementing%20Bylaw.html' },
@@ -186,6 +187,9 @@ const guide: Guide = {
     { title: 'Dott: open data for Dubai (GBFS: prices, area, parking spots)', url: 'https://gbfs.api.ridedott.com/public/v2/dubai/gbfs.json' },
     { title: 'Dott: open data for Dubai Hills (GBFS: prices, area)', url: 'https://gbfs.api.ridedott.com/public/v2/dubai-hills/gbfs.json' },
     { title: 'Dott: open data for Abu Dhabi (GBFS: prices)', url: 'https://gbfs.api.ridedott.com/public/v2/abu-dhabi/gbfs.json' },
+    { title: 'The National: UAE traffic rules from 2027, e-scooter permits from age 15 (3 November 2026)', url: 'https://www.thenationalnews.com/news/uae/2026/11/03/uae-traffic-laws-2027-vehicle-registration-fees-e-scooter-rules/' },
+    { title: 'Khaleej Times: e-scooter permits mandatory from 2027, Cabinet Resolution No. 174 of 2026', url: 'https://www.khaleejtimes.com/uae/new-uae-traffic-rules-2027-e-scooter-permits-mandatory-minimum-age-set-at-15' },
+    { title: 'Gulf News: UAE e-scooter rules 2027, Cabinet Decision No. 174 of 2026 (9 November 2026)', url: 'https://gulfnews.com/living-in-uae/transport/uae-e-scooter-rules-2027-permit-age-safety-restrictions-1.500741259' },
     { title: 'Dubai Airports: Metro at DXB', url: 'https://dubaiairports.ae/transport/metro' },
     { title: 'WMO World Weather Information Service: climate of Dubai', url: 'https://worldweather.wmo.int/en/city.html?cityId=1190' },
   ],
