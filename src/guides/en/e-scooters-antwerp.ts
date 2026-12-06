@@ -16,7 +16,7 @@ const guide: Guide = {
     {
       heading: 'Which e-scooter apps work in Antwerp?',
       blocks: [
-        'The city names three operators: **Voi**, **Lime** and **Bolt**. The [Antwerp map](map:be:Antwerpen) shows the scooters of all three, on Linkeroever across the Scheldt too. The city gives each operator a permit for at most three years, renewable once, and its rules limit shared e-scooters to 20 km/h, below the 25 km/h Belgian law allows. In [Brussels](guide:brussels), by contrast, shared e-scooters end on 31 December 2026.',
+        'The city names three operators: **Voi**, **Lime** and **Bolt**. The [Antwerp map](map:be:Antwerpen) shows the scooters of all three, on Linkeroever across the Scheldt too. The city’s rules, in force since 1 October 2026, limit shared e-scooters to 20 km/h, below the 25 km/h Belgian law allows. A permit granted under them runs for at most five years and can’t be renewed; operators licensed under the earlier rules have three months to meet the new ones. In [Brussels](guide:brussels), by contrast, shared e-scooters end on 31 December 2026.',
         'You must be at least 16 to ride a shared scooter, the city says; Bolt’s Belgian terms ask for 18. Bolt keeps you at 15 km/h for your first five rides, detects two people riding one scooter and, at peak hours, makes you pass a short reaction test before you unlock, which it brought in against riding under the influence. First time? Read [how to rent an e-scooter](guide:how-to-rent).',
       ],
     },
@@ -139,7 +139,7 @@ const guide: Guide = {
   ],
   sources: [
     { title: 'Slim naar Antwerpen: shared e-scooters, prices, zones and age (Dutch)', url: 'https://www.slimnaarantwerpen.be/nl/deelmobiliteit/deelsteps' },
-    { title: 'Slim naar Antwerpen: micromobility rules for operators (Dutch)', url: 'https://www.slimnaarantwerpen.be/nl/mobiliteitsaanbieders/reglement-micromobiliteit' },
+    { title: 'Slim naar Antwerpen: micromobility rules for operators, in force since 1 October 2026 (Dutch)', url: 'https://www.slimnaarantwerpen.be/nl/mobiliteitsaanbieders/reglement-micromobiliteit' },
     { title: 'Voi Antwerp: GBFS feed', url: 'https://api.voiapp.io/gbfs/be/7a4cb689-a2ee-409d-a5fe-49d2e8d50717/v2/335/gbfs.json' },
     { title: 'City of Antwerp: no-park zone and dropzones inside the Leien (20 June 2025, Dutch)', url: 'https://pers.antwerpen.be/uitbreiding-no-park-zone-voor-deelsteps-binnen-leien' },
     { title: 'City of Antwerp: no-go, no-park and slow zones (24 June 2022, Dutch)', url: 'https://pers.antwerpen.be/gebruik-deelsteps-in-antwerpen-strenger-gereglementeerd' },
