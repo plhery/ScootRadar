@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter-Regeln in Deutschland: was heute gilt und was sich am 1. März 2027 ändert',
   lede: 'Die E-Scooter-Regeln in Deutschland ändern sich in zwei Schritten: Seit dem 1. April 2026 gelten neue Bauvorschriften für neue Fahrzeuge, ab dem 1. März 2027 neue Verkehrsregeln und Bussgelder. Heute gilt: Ab 14 Jahren darfst du ohne Führerschein fahren, auf dem Radweg statt auf dem Gehweg, nur allein und mit denselben Promillegrenzen wie im Auto. Leih-Scooter bekommst du bei Lime, Voi, Bolt, Dott und Zeus erst ab 18.',
   published: '2026-10-12',
-  updated: '2026-10-26',
+  updated: '2026-12-06',
   sections: [
     {
       heading: 'E-Scooter-Regeln heute und ab 1. März 2027',
@@ -23,7 +23,7 @@ const guide: Guide = {
             '**Ab 1. März 2027:** Die Verhaltensregeln wandern in die Strassenverkehrs-Ordnung (StVO). Dort werden E-Scooter weitgehend wie Fahrräder behandelt, mit neuen Bussgeldern.',
           ],
         },
-        'Bis Ende Februar 2027 gelten also die bisherigen Verkehrsregeln. Die oft gelesene «Blinkerpflicht ab 1. März 2027» gibt es so nicht: Die Pflicht steht seit April 2026 in der eKFV und betrifft laut Verkehrsministerium Fahrzeuge ab Baujahr 2027.',
+        'Bis Ende Februar 2027 gelten also die bisherigen Verkehrsregeln. Die oft gelesene «Blinkerpflicht ab 1. März 2027» gibt es so nicht: Seit dem 1. April 2026 sind Blinker für neue E-Scooter vorgeschrieben (§ 5 Abs. 4 eKFV); für Typen, die vor diesem Tag genehmigt wurden, gelten bis 31. Dezember 2026 noch die alten Regeln (§ 15 Abs. 4 eKFV).',
         {
           table: {
             caption: 'E-Scooter-Regeln in Deutschland: heute und ab 1. März 2027',
@@ -31,9 +31,9 @@ const guide: Guide = {
             rows: [
               ['Gehweg', 'Verboten, ausser mit «Elektrokleinstfahrzeuge frei», dann im Schritttempo', 'Auch «Radverkehr frei» gibt ihn frei, im Schritttempo'],
               ['Fussgängerzone', 'Verboten, ausser mit «Elektrokleinstfahrzeuge frei»', 'Auch mit «Radverkehr frei» erlaubt, im Schritttempo'],
-              ['Radweg', 'Pflicht, wo es einen gibt, auch Radfahr- und Schutzstreifen', 'Pflicht wie für Fahrräder: wo ein blaues Radwegschild steht'],
+              ['Radweg', 'Pflicht, wo es einen gibt, auch Radfahrstreifen und Fahrradstrassen', 'Pflicht wie für Fahrräder: nur wo ein blaues Radwegschild steht'],
               ['Einbahnstrasse in Gegenrichtung', 'Bei «Radverkehr frei» widersprüchlich: Die StVO lässt dich mitfahren, die eKFV verlangt «Elektrokleinstfahrzeuge frei»', 'Erlaubt, wo «Radverkehr frei» sie öffnet'],
-              ['Nebeneinander fahren', 'Verboten', 'Erlaubt, wenn niemand behindert wird'],
+              ['Nebeneinander fahren', 'Verboten', 'Erlaubt, wenn der Verkehr dadurch nicht behindert wird'],
               ['Grünpfeil für Radfahrende', 'Gilt nicht für E-Scooter', 'Gilt auch für E-Scooter'],
             ],
           },
@@ -44,7 +44,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man mit dem E-Scooter fahren? Radweg, Strasse, Gehweg',
       blocks: [
-        'Innerorts musst du den Radweg nehmen, wo es einen gibt: Radwege, gemeinsame Geh- und Radwege, Radfahr- und Schutzstreifen, Fahrradstrassen. Ausserorts zählt auch der Seitenstreifen dazu. Nur wo nichts davon da ist, fährst du auf der Fahrbahn.',
+        'Innerorts musst du den Radweg nehmen, wo es einen gibt: Radwege, gemeinsame Geh- und Radwege, Radfahrstreifen, Fahrradstrassen. Ausserorts zählt auch der Seitenstreifen dazu. Nur wo nichts davon da ist, fährst du auf der Fahrbahn.',
         'Auf dem **Gehweg** und in der Fussgängerzone darfst du nicht fahren, auch nicht mit ausgeschaltetem Motor. Falsche Strassenbenutzung, etwa auf dem Gehweg, war 2025 laut Statistischem Bundesamt der häufigste Fehler von E-Scooter-Fahrenden bei Unfällen.',
         {
           list: [
@@ -53,7 +53,7 @@ const guide: Guide = {
             'Autos müssen beim Überholen innerorts 1,5 m und ausserorts 2 m Abstand zu dir halten.',
           ],
         },
-        'Für die Zeit ab 1. März 2027 folgert der ADAC, dass du ohne blaues Radwegschild auch die Fahrbahn nehmen darfst; das Verkehrsministerium hat das bisher nicht ausdrücklich bestätigt.',
+        'Ab 1. März 2027 entfällt diese Radwegpflicht, weil § 10 eKFV gestrichen wird. Dann musst du den Radweg wie mit dem Fahrrad nur nehmen, wo ein blaues Radwegschild (Zeichen 237, 240 oder 241) steht; sonst darfst du auch auf der Fahrbahn fahren (§ 2 Abs. 4 StVO).',
       ],
     },
     {
@@ -69,7 +69,7 @@ const guide: Guide = {
       blocks: [
         'Auf einem E-Scooter fährt nur eine Person, heute und ab 2027: kein Kind vorne, kein Freund hinten, kein Anhänger. Trotzdem verunglückten 2025 laut Statistischem Bundesamt 822 Mitfahrende auf E-Scootern.',
         'Verboten ist auch, freihändig zu fahren oder dich an ein fahrendes Fahrzeug zu hängen. Hat dein Scooter keine Blinker, zeigst du das Abbiegen rechtzeitig mit der Hand an; der ADAC rät, das vorher zu üben.',
-        'Das **Handy** darfst du beim Fahren nicht in der Hand halten; Sprachsteuerung und ein kurzer Blick sind erlaubt. Heute kostet das 100 € und einen Punkt, mit Gefährdung 150 €, zwei Punkte und einen Monat Fahrverbot. Ab März 2027 führt der Bussgeldkatalog E-Scooter auch in der Handy-Zeile für Radfahrende; ob das Bussgeld dadurch sinkt, ist noch nicht offiziell erläutert.',
+        'Das **Handy** darfst du beim Fahren nicht in der Hand halten; Sprachsteuerung und ein kurzer Blick sind erlaubt. Heute kostet das 100 € und einen Punkt, mit Gefährdung 150 €, zwei Punkte und einen Monat Fahrverbot. Ab 1. März 2027 zahlst du dafür wie beim Radfahren 55 € (Nr. 246.4 Bussgeldkatalog).',
         'Kopfhörer sind nicht verboten, solange du den Verkehr noch hörst. Sonst kostet es 10 €.',
       ],
     },
@@ -86,7 +86,7 @@ const guide: Guide = {
               ['Ab 0,3 ‰ mit Ausfallerscheinungen, etwa Schlangenlinien', 'Straftat'],
               ['Ab 0,5 ‰', '500 €, 2 Punkte, 1 Monat Fahrverbot; beim zweiten Mal 1000 € und 3 Monate'],
               ['Ab 3,5 ng/ml THC', '500 €, 2 Punkte, 1 Monat Fahrverbot'],
-              ['Ab 3,5 ng/ml THC plus Alkohol', '1000 €, 1 Monat Fahrverbot'],
+              ['Ab 3,5 ng/ml THC plus Alkohol', '1000 €, 2 Punkte, 1 Monat Fahrverbot'],
               ['Ab 1,1 ‰', 'Straftat, Führerschein in der Regel weg'],
               ['Ab 1,6 ‰', 'Dazu Pflicht zur MPU (medizinisch-psychologische Untersuchung)'],
             ],
@@ -110,11 +110,11 @@ const guide: Guide = {
             rows: [
               ['Auf Gehweg oder in Fussgängerzone gefahren', '15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden', '25 €, bis 40 €'],
               ['Radweg nicht benutzt, wo Pflicht', '15 €', '25 €, bis 40 €'],
-              ['Nebeneinander gefahren', '15 €, bis 30 €', 'Erlaubt, wenn niemand behindert wird'],
-              ['Zu zweit gefahren', '10 € (Tatbestandskatalog des KBA)', '25 €'],
-              ['Handy in der Hand', '100 € und 1 Punkt', 'Neu geregelt, Betrag noch nicht offiziell erläutert'],
+              ['Nebeneinander gefahren', '15 €, bis 30 €', 'Erlaubt, wenn der Verkehr dadurch nicht behindert wird'],
+              ['Zu zweit gefahren', 'Verboten (§ 8 eKFV): 10 € laut Tatbestandskatalog des KBA', '25 €'],
+              ['Handy in der Hand', '100 € und 1 Punkt', '55 €, wie beim Radfahren'],
               ['Rote Ampel', '60 € und 1 Punkt; länger als 1 Sekunde rot: 100 € und 1 Punkt', 'Unverändert'],
-              ['Unzulässig auf Geh- oder Radweg geparkt', 'Behindernd 20 €, gefährdend 30 € (§ 1 StVO, Regelsatz des Bundes); die Stadt Köln nennt 15 €', '55 €, mit Behinderung 70 €'],
+              ['Unzulässig auf Geh- oder Radweg geparkt', 'Behindernd 20 €, gefährdend 30 € (§ 1 StVO, Regelsatz des Bundes); die Stadt Köln nennt 15 €', '55 €; 70 bis 100 € mit Behinderung, Gefährdung, Schaden oder nach über einer Stunde'],
               ['Ohne gültige Versicherungsplakette', '40 €', 'Unverändert'],
             ],
           },
@@ -152,7 +152,7 @@ const guide: Guide = {
           },
         },
         'Karlsruhe nennt auf seiner Website noch eine Mietsperre in den Nächten auf Samstag und Sonntag von 23 bis 6 Uhr. Dem Gemeinderat sagte die Stadt aber schon 2021, diese Nachtsperre sei seit der Corona-Pandemie ausgesetzt, und Voi und Bolt vermieten laut ihren Angaben heute rund um die Uhr.',
-        'ScootRadar zeigt auf der [Live-Karte](/map) je nach Stadt andere Anbieter. In Berlin sind es Dott, Voi, Lime und Bolt: Die [Karte rund um Berlin](map:de:Berlin) zeigte am Freitag, 30. Oktober 2026, um 9:27 Uhr rund 4700 Dott-, 14 400 Voi- und 9200 Bolt-Scooter, die zu diesem Zeitpunkt frei waren, dazu rund 14 700 Lime-Scooter nach der letzten Zählung. Zeus ist dort ebenfalls zugelassen, fehlt aber auf der Karte. Anbieter, Preise und Parkzonen erklären unsere Ratgeber [E-Scooter in Berlin](guide:berlin) und [E-Scooter in München](guide:munich).',
+        'ScootRadar zeigt auf der [Live-Karte](/map) je nach Stadt andere Anbieter. In Berlin sind es Dott, Voi, Lime und Bolt: Die [Karte rund um Berlin](map:de:Berlin) zeigt ihre freien Scooter. Zeus ist dort ebenfalls zugelassen, fehlt aber auf der Karte. Anbieter, Preise und Parkzonen erklären unsere Ratgeber [E-Scooter in Berlin](guide:berlin) und [E-Scooter in München](guide:munich).',
       ],
     },
     {
@@ -192,8 +192,8 @@ const guide: Guide = {
     { title: 'Bayerische Schlösserverwaltung: Englischer Garten, Hinweise für Besucher (PDF)', url: 'https://www.schloesser.bayern.de/deutsch/service/infomat/screen-pdf/engl-garten_dt.pdf' },
     { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), aktuelle Fassung', url: 'https://www.gesetze-im-internet.de/ekfv/BJNR075610019.html' },
     { title: 'Strassenverkehrs-Ordnung, Anlage 2 (Vorschriftzeichen), aktuelle Fassung', url: 'https://www.gesetze-im-internet.de/stvo_2013/anlage_2.html' },
-    { title: 'Verordnung zur Änderung der eKFV, BGBl. 2026 I Nr. 32', url: 'https://recht.bund.de/bgbl/1/2026/32/VO.html' },
-    { title: 'Bundesministerium für Verkehr: Fragen und Antworten zur eKFV-Novelle', url: 'https://www.bmv.de/SharedDocs/DE/Artikel/StV/Strassenverkehr/elektrokleinstfahrzeuge-verordnung-faq-novelle.html' },
+    { title: 'Strassenverkehrs-Ordnung § 2: Radwegbenutzungspflicht nur mit Zeichen 237, 240 oder 241', url: 'https://www.gesetze-im-internet.de/stvo_2013/__2.html' },
+    { title: 'Verordnung zur Änderung der eKFV, der Bussgeldkatalog-Verordnung und der StVO, BGBl. 2026 I Nr. 32 (30. Januar 2026)', url: 'https://recht.bund.de/bgbl/1/2026/32/VO.html' },
     { title: 'Bundesministerium für Verkehr: Fragen und Antworten zu Elektrokleinstfahrzeugen', url: 'https://www.bmv.de/SharedDocs/DE/Artikel/StV/Strassenverkehr/elektrokleinstfahrzeuge-verordnung-faq.html' },
     { title: 'Bussgeldkatalog-Verordnung (BKatV)', url: 'https://www.gesetze-im-internet.de/bkatv_2013/BJNR049800013.html' },
     { title: 'Kraftfahrt-Bundesamt: Bundeseinheitlicher Tatbestandskatalog (Datenbank, Stand 8. Oktober 2026)', url: 'https://www.kba.de/DE/Themen/ZentraleRegister/FAER/BT_KAT_OWI/btkat_node.html' },
