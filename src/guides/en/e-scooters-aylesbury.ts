@@ -8,38 +8,17 @@ const guide: Guide = {
   title: 'E-scooters Aylesbury 2026: Voi hire, rules, where to park',
   description: 'E-scooters in Aylesbury: Voi runs Buckinghamshire’s hire trial. Who can ride, the 15.5 mph limit, where to ride and park, the station and the hospital.',
   headline: 'E-scooters in Aylesbury: Voi hire, Buckinghamshire’s trial, and where to park',
-  lede: 'E-scooters in Aylesbury come from one company, Voi, in Buckinghamshire Council’s rental trial, which the Department for Transport has extended until 31 May 2028. On 1 November 2026 the map showed them across the town, from the centre and the station to Stoke Mandeville Hospital. You must be 18 or over with at least a provisional driving licence; ride on roads and cycle lanes, never on pavements, start and end each ride at a parking place, and check the price in the Voi app before you unlock. A private e-scooter is illegal everywhere in public.',
+  lede: 'E-scooters in Aylesbury come from one company, Voi, in Buckinghamshire Council’s rental trial, which the Department for Transport has extended until 31 May 2028. You’ll find them across the town, from the centre and the station out to suburbs such as Quarrendon, Bedgrove and Southcourt. You must be 18 or over with at least a provisional driving licence; ride on roads and cycle lanes, never on pavements, start and end each ride at a parking place, and check the price in the Voi app before you unlock. Chiltern Railways bans e-scooters from its trains and stations, and a private e-scooter is illegal everywhere in public.',
   published: '2026-11-01',
-  updated: '2026-11-01',
+  updated: '2026-12-06',
   city: 'gb:Aylesbury',
   sections: [
     {
       heading: 'E-scooters in Aylesbury: Voi and Buckinghamshire Council’s trial',
       blocks: [
         '**Voi** hires out Aylesbury’s e-scooters. Buckinghamshire Council’s trial page says Voi operates the rental scheme, that the Department for Transport has extended the trial until 31 May 2028, and that it runs in Aylesbury and High Wycombe; in Buckinghamshire, it adds, only Voi e-scooters are legal. The government’s list of trial areas, updated on 7 July 2026, includes “Buckinghamshire (Aylesbury, High Wycombe)”, and its change log shows Buckinghamshire added on 21 October 2020. The government says the 21 live trials are due to end on 31 May 2028.',
-        'At 07:33 GMT on Sunday 1 November 2026 the [map of Aylesbury](map:gb:Aylesbury) showed 212 Voi e-scooters free to rent at that moment. At 07:53 GMT that morning the scooters stood in the town centre and its suburbs, from Quarrendon and Elmhurst to Kingsbrook, Bedgrove, Southcourt and Stoke Mandeville Hospital. You unlock and pay in the Voi app.',
-      ],
-    },
-    {
-      heading: 'Where are the scooters in Aylesbury?',
-      blocks: [
-        {
-          table: {
-            caption: 'Voi e-scooters free to rent in Aylesbury at 07:53 GMT on 1 November 2026',
-            head: ['Around', 'Scooters'],
-            rows: [
-              ['The town centre, the station and the streets near them', '144'],
-              ['Quarrendon and the north-west', '15'],
-              ['Elmhurst and Watermead', '15'],
-              ['Kingsbrook, in the north-east', '11'],
-              ['Stoke Mandeville Hospital', '11'],
-              ['Southcourt and Walton Court', '7'],
-              ['Bedgrove and out along Wendover Road', '7'],
-              ['The west, around Coldharbour', '3'],
-            ],
-          },
-        },
-        'The scooters were on the map late at night too: at 23:33 GMT on Saturday 31 October it showed 199 in and around the town. Hours can change, so check the app before a late ride.',
+        'The [map of Aylesbury](map:gb:Aylesbury) shows Voi’s scooters in the town centre and its suburbs, from Quarrendon and Elmhurst to Kingsbrook, Bedgrove and Southcourt. You unlock and pay in the Voi app.',
+        'The trial began in November 2020 with Zipp Mobility. Its scooters were taken off the streets at the end of June 2024, when Zipp’s insurer withdrew from the UK market, and came back with Voi in November 2024. The council said then that the safety features, locations, parking bays and operating hours stayed the same.',
       ],
     },
     {
@@ -77,29 +56,29 @@ const guide: Guide = {
       heading: 'Where can you ride and park a Voi in Aylesbury?',
       blocks: [
         'You may ride a trial e-scooter on the road, except motorways, and in cycle lanes and on cycle paths, but never on the pavement, Buckinghamshire Council says. Every ride has to start and finish at one of the parking places the Voi app shows. The trial zone is geofenced: ride out of it and the scooter slows down and stops. The council also said it would bring in lower-speed zones in some places for safety.',
-        '**The town centre.** At 07:58 GMT on 1 November 2026 the map showed 103 scooters in and around the centre: 26 within 150 metres of the station entrance, 7 of them right beside it, then 10 near the High Street and 7 by Exchange Street.',
+        '**The town centre.** The map shows scooters around the station entrance and near the High Street.',
         'The centre has been changing. The council’s news of 30 October 2025 listed a pedestrian zone in Cambridge Street, traffic restrictions in Kingsbury Square made permanent to improve pedestrian access, and a new walkway in the Pavilion Quarter linking the High Street with the Exchange. The app shows where you may ride and park.',
       ],
     },
     {
       heading: 'Aylesbury station, Chiltern Railways and the buses',
       blocks: [
-        'Chiltern Railways runs the mainline trains to and from Aylesbury, Buckinghamshire Healthcare NHS Trust says. Check Chiltern’s own rules on e-scooters before you bring one to a station, and end your Voi ride at a parking place before you go in.',
-        'The bus station is on Great Western Street, less than 200 metres from the train station; at 07:58 the map showed 11 scooters near it. Buckinghamshire Council’s bus page has the timetables and routes and sends you to Traveline for longer journeys. End your ride before you board a bus.',
+        'Aylesbury station, on Station Way West, is managed by Chiltern Railways, which runs the mainline trains to and from the town. Since **12 June 2023** Chiltern hasn’t allowed e-scooters on its trains or in its stations, nor charging them there, because of the fire risk from lithium-ion batteries, and a station won’t store one or take it as lost property. End your Voi ride at a parking place before you walk in.',
+        'The bus station is on Great Western Street, less than 200 metres from the train station. Buckinghamshire Council’s bus page has the timetables and routes and sends you to Traveline for longer journeys. End your ride before you board a bus.',
       ],
     },
     {
       heading: 'Stoke Mandeville Hospital',
       blocks: [
         'Stoke Mandeville Hospital, on Mandeville Road on the south side of the town, is the biggest hospital in Buckinghamshire, with its emergency department and the National Spinal Injuries Centre, one of the largest specialist spinal injuries units in the world, Buckinghamshire Healthcare NHS Trust says. The trust names Aylesbury station as the closest, 7 minutes by car or taxi or a 30-minute walk away.',
-        'A Voi can cover that walk. At 07:59 GMT on 1 November 2026 the map showed 7 scooters together by the Stadium Approach bus stop on Mandeville Road. End your ride at a parking place the app shows.',
+        'If the Voi app shows a parking place near the hospital, a scooter can cover that walk; every ride has to end at one.',
       ],
     },
     {
       heading: 'High Wycombe and the towns nearby',
       blocks: [
-        'Voi runs the same trial in High Wycombe, about 21 km (13 miles) south of Aylesbury as the crow flies; at 07:33 GMT on 1 November 2026 the [map of High Wycombe](map:gb:High Wycombe) showed 172 e-scooters free to rent at that moment. The geofence stops a scooter that leaves its trial zone, so end your ride before you leave Aylesbury and hire again in High Wycombe.',
-        'Further afield, Voi also rents in Oxford, where the map showed 717 at the same moment (see [e-scooters in Oxford](guide:oxford)), and Lime and Dott rent in Milton Keynes, with 1,113 (see [e-scooters in Milton Keynes](guide:milton-keynes)).',
+        'Voi runs the same trial in High Wycombe, about 21 km (13 miles) south of Aylesbury as the crow flies: see [e-scooters in High Wycombe](guide:high-wycombe) and the [map of High Wycombe](map:gb:High Wycombe). The geofence stops a scooter that leaves its trial zone, so end your ride before you leave Aylesbury and hire again in High Wycombe.',
+        'Further afield, Voi also rents in Oxford (see [e-scooters in Oxford](guide:oxford)), and Lime and Dott rent in Milton Keynes (see [e-scooters in Milton Keynes](guide:milton-keynes)).',
       ],
     },
     {
@@ -123,7 +102,7 @@ const guide: Guide = {
     },
     {
       question: 'Where can I find a Voi e-scooter in Aylesbury?',
-      answer: 'Across the town: at 07:53 GMT on 1 November 2026 the map showed 144 in and around the centre and the rest in suburbs such as Quarrendon, Elmhurst, Kingsbrook, Bedgrove and Southcourt and at Stoke Mandeville Hospital.',
+      answer: 'Across the town: the map shows Voi’s scooters in and around the centre and the station, and in suburbs such as Quarrendon, Elmhurst, Kingsbrook, Bedgrove and Southcourt.',
     },
     {
       question: 'How much does a Voi e-scooter cost in Aylesbury?',
@@ -138,16 +117,24 @@ const guide: Guide = {
       answer: 'No. Each trial zone is geofenced, and a scooter that leaves it slows down and stops, Buckinghamshire Council says. End your ride in Aylesbury and hire another in High Wycombe.',
     },
     {
+      question: 'Can I take an e-scooter on the train at Aylesbury?',
+      answer: 'No. Since 12 June 2023 Chiltern Railways, which manages Aylesbury station, hasn’t allowed e-scooters on its trains or in its stations. End your Voi ride at a parking place before you go in.',
+    },
+    {
       question: 'Can I ride my own e-scooter in Aylesbury?',
       answer: 'No. A private e-scooter is illegal on roads, pavements and cycle lanes and in parks: a £300 fixed penalty and 6 points, and the police can seize it. Ride one only on private land with the owner’s permission.',
     },
   ],
   sources: [
     { title: 'Buckinghamshire Council: Buckinghamshire electric scooter trial', url: 'https://www.buckinghamshire.gov.uk/parking-roads-and-transport/bus-passes-and-travel/buckinghamshire-electric-scooter-trial/' },
+    { title: 'Buckinghamshire Council: Electric scooters for hire return to Buckinghamshire trial areas (13 November 2024, as republished by Great and Little Kimble cum Marsh Parish Council)', url: 'https://kimbleparishcouncil.gov.uk/Contents/ContentItems/4w2gtfmpzspzytnjhqpyasazwe' },
+    { title: 'Greatest Hits Radio: Over 120 rides taken in first week of e-scooter trial in Aylesbury and Wycombe (30 November 2020)', url: 'https://www.hellorayo.co.uk/greatest-hits/beds-bucks-herts/news/buckinghamshire-escooter-trial' },
     { title: 'Buckinghamshire Council: Feedback on the e-scooter trial', url: 'https://www.buckinghamshire.gov.uk/parking-roads-and-transport/bus-passes-and-travel/buckinghamshire-electric-scooter-trial/feedback-buckinghamshire-e-scooter-trial/' },
     { title: 'Buckinghamshire Council: Milestone reached in Aylesbury Town Centre regeneration scheme (30 October 2025)', url: 'https://www.buckinghamshire.gov.uk/news/milestone-reached-in-aylesbury-town-centre-regeneration-scheme/' },
     { title: 'Buckinghamshire Council: Check bus times', url: 'https://www.buckinghamshire.gov.uk/parking-roads-and-transport/bus-passes-and-travel/check-bus-times/' },
     { title: 'Buckinghamshire Council: Paralympic heritage', url: 'https://www.buckinghamshire.gov.uk/schools-libraries-and-parks/arts-culture-and-heritage/paralympic-heritage/' },
+    { title: 'National Rail: Aylesbury station', url: 'https://www.nationalrail.co.uk/stations/aylesbury/' },
+    { title: 'Chiltern Railways: Travelling with your bike and scooter', url: 'https://www.chilternrailways.co.uk/customer-service/travelling-your-bike' },
     { title: 'Buckinghamshire Healthcare NHS Trust: Stoke Mandeville Hospital', url: 'https://www.buckshealthcare.nhs.uk/visiting-your-hospitals/visiting/stoke-mandeville-hospital/' },
     { title: 'GOV.UK: Using a rental e-scooter (updated 7 July 2026)', url: 'https://www.gov.uk/guidance/e-scooter-trials-guidance-for-users' },
     { title: 'GOV.UK: E-scooter trials, guidance for local areas and rental operators', url: 'https://www.gov.uk/government/publications/e-scooter-trials-guidance-for-local-areas-and-rental-operators/e-scooter-trials-guidance-for-local-areas-and-rental-operators' },
