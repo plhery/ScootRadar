@@ -77,7 +77,7 @@ const guide: Guide = {
               ['Feu rouge', 'S’arrêter', '135 €'],
               ['Alcool', 'Rester sous 0,5 g/l ; à partir de 0,8 g/l, c’est un délit', '135 €, jusqu’à 750 € devant le tribunal ; à partir de 0,8 g/l, jusqu’à 9 000 € et 3 ans de prison'],
               ['Gilet', 'Gilet ou équipement réfléchissant la nuit ou par mauvaise visibilité', '35 €'],
-              ['Stationnement gênant', 'Se garer sur un emplacement de l’app', '35 €, fourrière possible'],
+              ['Stationnement gênant', 'Pas dans une aire piétonne hors des emplacements prévus, ni devant une entrée carrossable, entre autres cas', '35 €, fourrière possible'],
             ],
           },
         },
