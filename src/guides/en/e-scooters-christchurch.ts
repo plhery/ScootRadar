@@ -10,23 +10,23 @@ const guide: Guide = {
   headline: 'E-scooters in Christchurch, New Zealand: Flamingo and Lime, prices, the rules, Hagley Park and the buses',
   lede: 'You can rent an e-scooter in Christchurch, New Zealand, from Flamingo or Lime. Flamingo charges NZ$1 to unlock plus 45c a minute (published rate, 23 October 2026), so a 7-minute ride, about the average shared trip in a December 2024 council report, costs around $4; Lime shows its price in its app. You need no driving licence, and no law requires a helmet, though Flamingo’s terms do. You may ride on the footpath with care, on shared paths and on the road, and since 1 October 2026 in cycle lanes, but not on Hagley Park’s grass or in the Botanic Gardens.',
   published: '2026-10-23',
-  updated: '2026-12-05',
+  updated: '2026-12-06',
   city: 'nz:can:Christchurch',
   sections: [
     {
       heading: 'Which e-scooter apps work in Christchurch?',
       blocks: [
         'Two companies run shared e-scooters in Ōtautahi Christchurch in 2026: **Flamingo** and **Lime**. A scooter-share company needs Christchurch City Council’s permission to trade on the street, and the council sets the number of scooters and the conditions in each licence.',
-        'Early on the morning of 23 October 2026 the [map of Christchurch](map:nz:can:Christchurch) showed about 1,160 Flamingo scooters free to rent at that moment, from Hornby and Halswell to Belfast and east to New Brighton. **Lime runs in Christchurch too**, and since 26 October 2026 our map shows its scooters as well.',
+        'The [map of Christchurch](map:nz:can:Christchurch) shows Flamingo scooters from Hornby and Halswell to Belfast and east to New Brighton. **Lime runs in Christchurch too**, and its scooters have been on the map since 26 October 2026.',
         'In December 2024 the council picked Lime and a newcomer, Ario, for a five-year licensing period from 31 January 2025; Ario pulled out in August 2025, and Flamingo, which had run here in 2020–21, returned in mid-December 2025. The terms of Flamingo’s licence (its start, its cap and its end date) aren’t published.',
-        'North of the city, Flamingo has its own area in the Waimakariri District (Rangiora, Kaiapoi, Woodend and Pegasus), at $1 plus 55c a minute and for riders of 18 or over. The district council approved it in April 2024 for up to three years, to 30 April 2027, and Flamingo told councillors its licence allowed up to 200 scooters. That morning the map showed about 45 in [Rangiora](map:nz:can:Rangiora) and 20 in Kaiapoi, and about 20 Jolt scooters in [Rolleston](map:nz:can:Rolleston), in Selwyn. Since 5 December 2026 the map shows Jolt’s scooters in [Lincoln](map:nz:can:Lincoln) too, about 10 that afternoon.',
+        'North of the city, Flamingo has its own area in the Waimakariri District (Rangiora, Kaiapoi, Woodend and Pegasus), at $1 plus 55c a minute and for riders of 18 or over. The district council approved it in April 2024 for up to three years, to 30 April 2027, and Flamingo told councillors its licence allowed up to 200 scooters. The maps show Flamingo’s scooters in [Rangiora](map:nz:can:Rangiora) and Kaiapoi, and Jolt’s in [Rolleston](map:nz:can:Rolleston) and [Lincoln](map:nz:can:Lincoln), in Selwyn.',
         '**Looking for Christchurch in Dorset, England?** Its Beryl e-scooters are in our [Bournemouth guide](guide:bournemouth).',
       ],
     },
     {
       heading: 'How much does an e-scooter cost in Christchurch?',
       blocks: [
-        'Flamingo’s Christchurch rate is NZ$1 to unlock and 45c a minute, 24 hours a day, every day; its open data listed that single plan on 23 October 2026.',
+        'Flamingo’s Christchurch rate is NZ$1 to unlock and 45c a minute, 24 hours a day, every day; as of 23 October 2026 that was its only plan.',
         {
           table: {
             caption: 'Flamingo in Christchurch (published rate, 23 October 2026)',
@@ -100,7 +100,7 @@ const guide: Guide = {
       heading: 'University of Canterbury, Riccarton and the Uni-Cycle',
       blocks: [
         'The council’s December 2024 report found that shared trips cluster in the central city and to and from the University of Canterbury; the average trip was about 1.24 km.',
-        'Flamingo’s zone map has no campus-wide ban at Ilam; College House and Ilam Fields are no-parking zones. On the evening of 23 October the map showed about 100 Flamingo scooters within 1 km of the campus.',
+        'Flamingo’s zone map has no campus-wide ban at Ilam; College House and Ilam Fields are no-parking zones.',
         '**The Uni-Cycle**, Puari ki Pū-taringa-motu, is a 5.6 km route from the campus to the central city via Ilam Fields, Riccarton Bush and Hagley Park, the university says. Riccarton Bush itself is a no-ride zone, so keep to the route.',
       ],
     },
@@ -108,7 +108,7 @@ const guide: Guide = {
       heading: 'Buses, the airport and the stadium',
       blocks: [
         '**Metro buses.** A scooter that folds can go on board, folded and stowed. One that doesn’t fold is the driver’s call, and Metro advises you not to bring it. End a shared ride before you board. From 23 November 2026 Metro takes no Metrocards or cash: pay contactless or with a Motu Move card.',
-        '**Christchurch Airport.** Few scooters wait there: on the evening of 23 October the map showed four Flamingo scooters within 2 km of the terminal. Buses leave from the northern end of International Arrivals, by Door 9: route 3 runs via Avonhead and the central city to Sumner, route 29 to the city via Fendalton.',
+        '**Christchurch Airport.** Buses leave from the northern end of International Arrivals, by Door 9: route 3 runs via Avonhead and the central city to Sumner, route 29 to the city via Fendalton.',
         '**One New Zealand Stadium at Te Kaha.** The stadium’s grass is a no-ride zone; Flamingo has marked parking spots on Madras and Barbadoes streets around it.',
       ],
     },
@@ -132,7 +132,7 @@ const guide: Guide = {
     },
     {
       question: 'Which e-scooter companies operate in Christchurch?',
-      answer: 'Flamingo and Lime. Our [Christchurch map](map:nz:can:Christchurch) shows both: Flamingo’s, about 1,160 scooters early on 23 October 2026, and since 26 October Lime’s.',
+      answer: 'Flamingo and Lime. The [Christchurch map](map:nz:can:Christchurch) shows both.',
     },
     {
       question: 'Is a helmet compulsory on an e-scooter in New Zealand?',

@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Hamilton, New Zealand: Lime, the rules, Garden Place, Hamilton Gardens and the river path',
   lede: 'Shared e-scooters in Hamilton, New Zealand, come from Lime, the one company Hamilton City Council lists: download Lime’s app, sign up, add a payment card and scan the scooter’s QR code. The app shows the price before you unlock. You need no driving licence, and no law requires a helmet. You may ride on the footpath with care (the council asks for 15 km/h or less), on the road and, since 1 October 2026, in cycle lanes, but not in Garden Place, inside Hamilton Gardens or on part of the Hamilton Lake walkway.',
   published: '2026-10-30',
-  updated: '2026-11-07',
+  updated: '2026-12-06',
   city: 'nz:wko:Hamilton',
   sections: [
     {
@@ -18,7 +18,7 @@ const guide: Guide = {
       blocks: [
         'One company rents shared e-scooters in Kirikiriroa Hamilton in 2026: **Lime**. Hamilton City Council’s micro-mobility page, last updated in June 2022, names it as the only company renting e-scooters and e-bikes in the city. Neuron, which joined Lime in July 2021, was no longer on the council’s list by June 2022.',
         '**The council’s permit.** Running a micro-mobility rental scheme counts as trading in a public place under the council’s Trading in Public Places Bylaw 2016, amended on 17 September 2026, so it needs a council permit, which comes with conditions. The last permit terms reported are from July 2021, when Lime and Neuron each got a 12-month permit for up to 500 e-scooters and e-bikes, and the low-speed zones, “off-street times” and no-scooter zones stayed in place, the NZ Herald reported on 1 July 2021.',
-        'At 9.23am on Friday 30 October 2026 the [Hamilton map](map:nz:wko:Hamilton) showed about 680 Lime scooters as last counted, so some may have moved since: the map’s count, not Lime’s fleet. The total covers Lime’s whole Hamilton area, about 67 km² from around Rototuna in the north to Glenview in the south and east past the University of Waikato.',
+        'The [Hamilton map](map:nz:wko:Hamilton) shows Lime scooters. Lime’s Hamilton area covers about 67 km² from around Rototuna in the north to Glenview in the south and east past the University of Waikato.',
         '**Hamilton, Ontario** is another town, in Canada: this guide is about Hamilton in the Waikato.',
       ],
     },
@@ -108,7 +108,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Which e-scooter company operates in Hamilton, New Zealand?',
-      answer: 'Lime, the one company Hamilton City Council lists. At 9.23am on 30 October 2026 our [Hamilton map](map:nz:wko:Hamilton) showed about 680 of its scooters, as last counted.',
+      answer: 'Lime, the one company Hamilton City Council lists. The [Hamilton map](map:nz:wko:Hamilton) shows its scooters.',
     },
     {
       question: 'Can you ride an e-scooter on the footpath in Hamilton?',

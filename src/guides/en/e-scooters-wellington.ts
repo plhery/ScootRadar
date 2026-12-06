@@ -10,22 +10,22 @@ const guide: Guide = {
   headline: 'E-scooters in Wellington, New Zealand: Flamingo and Lime, prices, the rules, the hills and the airport',
   lede: 'You can rent an e-scooter in Wellington, Te Whanganui-a-Tara, from Flamingo or Lime. Flamingo charges NZ$1 to unlock plus 55c a minute, 24 hours a day (published rate, 23 October 2026), so a 10-minute ride costs $6.50; Lime shows its price in its app. You need no driving licence, and no law requires a helmet, though Flamingo’s terms do. You may ride on the footpath with care, on shared paths, on the road and, since 1 October 2026, in cycle lanes; Flamingo keeps its riders on the road along the Golden Mile and out of Cuba Mall.',
   published: '2026-10-23',
-  updated: '2026-12-05',
+  updated: '2026-12-06',
   city: 'nz:wgn:Wellington',
   sections: [
     {
       heading: 'Which e-scooter apps work in Wellington?',
       blocks: [
         'Two companies rent e-scooters on Wellington’s streets in 2026: **Flamingo** and **Lime**. On 20 January 2026 Wellington City Council awarded its shared micromobility tender to both, to follow licences due to expire on 1 March 2026. Flamingo has run here since 2019; Lime launched its e-scooters in March 2026.',
-        'Early on the morning of 23 October 2026 the [map of Wellington](map:nz:wgn:Wellington) showed about 430 Flamingo scooters free to rent at that moment. **Lime runs in Wellington too**, and since 26 October 2026 our map shows its scooters as well. Flamingo also rents e-bikes, and Lime planned to add its own from April 2026; our map shows e-scooters only.',
+        'The [map of Wellington](map:nz:wgn:Wellington) shows Flamingo scooters. **Lime runs in Wellington too**, and its scooters have been on the map since 26 October 2026. Flamingo also rents e-bikes, and Lime planned to add its own from April 2026; the map shows e-scooters only.',
         '**How many are allowed?** The council has agreed to raise the number of shared e-scooters and e-bikes from 1,300 to up to 2,000, split evenly between Lime and Flamingo, RNZ reported on 2 July 2026, when 1,000 e-scooters and 300 e-bikes were in use. When the increase takes effect and when the licences end aren’t published.',
-        '**Porirua and Tawa.** Flamingo runs a separate area to the north, “Porirua City (and Tawa)”, at the same price, so Tawa’s scooters belong to that area; the [Porirua map](map:nz:wgn:Porirua) showed about 50 early on 23 October.',
+        '**Porirua and Tawa.** Flamingo runs a separate area to the north, “Porirua City (and Tawa)”, at the same price, so Tawa’s scooters belong to that area; the [Porirua map](map:nz:wgn:Porirua) shows that area’s scooters.',
       ],
     },
     {
       heading: 'How much does an e-scooter cost in Wellington?',
       blocks: [
-        'Flamingo’s Wellington rate is NZ$1 to unlock and 55c a minute, 24 hours a day; on 23 October 2026 its open data listed that single plan, for scooters and e-bikes alike.',
+        'Flamingo’s Wellington rate is NZ$1 to unlock and 55c a minute, 24 hours a day; as of 23 October 2026 that single plan covered scooters and e-bikes alike.',
         {
           table: {
             caption: 'Flamingo in Wellington (published rate, 23 October 2026)',
@@ -96,14 +96,14 @@ const guide: Guide = {
         '**Hills.** Greater Wellington’s e-scooter guide advises avoiding steps and steep inclines where you can; on steeper ones you may have to push with your foot or walk the scooter. Flamingo says its scooters govern their speed downhill.',
         '**Kelburn and the university.** The Wellington Cable Car climbs 119 m over 609 m from Lambton Quay to Kelburn, in 4 to 5 minutes, with cars every 10 minutes. A one-way adult fare is $7, or $4 at the ticket box with a New Zealand student ID, SuperGold or Community Services card. Te Herenga Waka Victoria University asks riders to take particular care on the hilly streets around Kelburn and to walk scooters through campus, where they can’t be parked.',
         '**Wind.** Spring is consistently Wellington’s windiest season, NIWA says: in an average October, gusts top 60 km/h at the airport on about half the days. Flamingo’s terms bar riding in strong wind, heavy rain or electrical storms, so plan around them.',
-        '**To the Hutt.** Te Ara Tupua, a 4.5 km walking and cycling path along the harbour from Ngā Ūranga to Pito-One (Petone), opened in May 2026. The map showed no Flamingo zones or scooters along it beyond Ngā Ūranga, so check the app’s service area before you ride it. In the Hutt Valley the scooters are Jolt’s, a separate app: on the afternoon of 5 December 2026 the [Lower Hutt map](map:nz:wgn:Lower Hutt) showed about 40 in Lower Hutt and 20 in Upper Hutt.',
+        '**To the Hutt.** Te Ara Tupua, a 4.5 km walking and cycling path along the harbour from Ngā Ūranga to Pito-One (Petone), opened in May 2026. Flamingo’s scooters don’t run along it beyond Ngā Ūranga, so check the app’s service area before you ride it. In the Hutt Valley the scooters are Jolt’s, a separate app, and the [Lower Hutt map](map:nz:wgn:Lower Hutt) shows them in Lower Hutt and Upper Hutt.',
       ],
     },
     {
       heading: 'Metlink buses and trains, and the airport',
       blocks: [
         '**Metlink.** A scooter you can carry by hand, folded where possible, travels free on buses and trains as luggage, if there’s room. A shared scooter stays outside: end your ride before you board. Don’t ride on railway platforms. Wellington Station itself is a no-ride zone for Flamingo, and the stations of the Johnsonville line are no-parking zones.',
-        '**Wellington Airport.** Flamingo puts the ride from the CBD at about 30 minutes and about $20. Its parking area is at the bike parking in the car park building: follow the signs to Covered parking, then the lane marked “Loading Dock”. Arriving, cross the taxi and pick-up lanes from the ground floor and turn left. Few scooters waited there on the evening of 23 October; the Airport Express bus, from Door E, reaches Wellington Station in 25 to 35 minutes.',
+        '**Wellington Airport.** Flamingo puts the ride from the CBD at about 30 minutes and about $20. Its parking area is at the bike parking in the car park building: follow the signs to Covered parking, then the lane marked “Loading Dock”. Arriving, cross the taxi and pick-up lanes from the ground floor and turn left. The Airport Express bus, from Door E, reaches Wellington Station in 25 to 35 minutes.',
       ],
     },
     {
@@ -126,7 +126,7 @@ const guide: Guide = {
     },
     {
       question: 'Which e-scooter companies operate in Wellington?',
-      answer: 'Flamingo and Lime, both chosen by the council in January 2026. Our [Wellington map](map:nz:wgn:Wellington) shows both: Flamingo’s, about 430 scooters early on 23 October 2026, and since 26 October Lime’s.',
+      answer: 'Flamingo and Lime, both chosen by the council in January 2026. The [Wellington map](map:nz:wgn:Wellington) shows both.',
     },
     {
       question: 'Can you ride an e-scooter on the footpath in Wellington?',
