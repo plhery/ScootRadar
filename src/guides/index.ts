@@ -73,6 +73,7 @@ import liverpoolEn from './en/e-scooters-liverpool';
 import nottinghamEn from './en/e-scooters-nottingham';
 import norwichEn from './en/e-scooters-norwich';
 import dusseldorfDe from './de/e-scooter-duesseldorf';
+import dusseldorfEn from './en/e-scooters-dusseldorf';
 import hanoverDe from './de/e-scooter-hannover';
 import stavangerNb from './nb/elsparkesykkel-stavanger';
 import palermoIt from './it/monopattini-sharing-palermo';
@@ -480,6 +481,7 @@ export const GUIDES: readonly Guide[] = [
   frankfurtEn,
   stuttgartDe,
   dusseldorfDe,
+  dusseldorfEn,
   hanoverDe,
   hanoverEn,
   karlsruheDe,
