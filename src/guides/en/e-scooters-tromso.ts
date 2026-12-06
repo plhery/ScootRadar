@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Tromsø: the Ryde app, prices, the summer season and where you can ride',
   lede: 'The e-scooter season in Tromsø is over: the city’s regulation allows rentals from 1 May to 1 November, so the 2026 season has ended and the next can start on 1 May 2027. Until then there are none, northern-lights season included. The only company is Ryde, and in the 2026 season a ride cost NOK 10.90 to unlock plus NOK 2.50 a minute, so 10 minutes came to NOK 35.90. You must be 16, and a foreign phone number and card should work. Rentals stop from 11 pm to 6 am on Friday and Saturday nights and before public holidays, the road tunnels are off limits, and the way to the Arctic Cathedral is the cycle path over Tromsø Bridge.',
   published: '2026-10-14',
-  updated: '2026-10-17',
+  updated: '2026-12-06',
   city: 'no:Tromsø',
   sections: [
     {
@@ -27,7 +27,7 @@ const guide: Guide = {
           ],
         },
         'Since 1 January 2026 a local regulation has provided for two operators, with at most 200 vehicles in the centre and 2,000 elsewhere in the city.',
-        'On 14 October 2026 about 1,050 Ryde e-scooters in Tromsø were free to rent at that moment; in season, the [map of Tromsø](map:no:Tromsø) shows where they stand. New to shared e-scooters? See [how to rent an e-scooter](guide:how-to-rent).',
+        'In season, the [map of Tromsø](map:no:Tromsø) shows where Ryde’s e-scooters stand. New to shared e-scooters? See [how to rent an e-scooter](guide:how-to-rent).',
       ],
     },
     {
@@ -124,7 +124,7 @@ const guide: Guide = {
             caption: 'E-scooter rules and fines in Norway, October 2026',
             head: ['Rule', 'What applies', 'Fine', 'Official source'],
             rows: [
-              ['Age', '12 by law, 16 at Ryde. A national minimum of 16 was proposed on 5 October 2026 and is out for consultation until 5 February 2027; it is not law', '–', '[Driving licence regulation § 12-1](https://lovdata.no/dokument/SF/forskrift/2004-01-19-298/KAPITTEL_12)'],
+              ['Age', '12 by law, 16 at Ryde. A national minimum of 16 was proposed on 5 November 2026 and is out for consultation until 5 February 2027; it is not law', '–', '[Driving licence regulation § 12-1](https://lovdata.no/dokument/SF/forskrift/2004-01-19-298/KAPITTEL_12)'],
               ['Helmet', 'Required under 15, recommended for everyone', '–', '[Protective equipment regulation § 4](https://lovdata.no/dokument/SF/forskrift/1979-09-21-7)'],
               ['Speed', 'E-scooters are limited to 20 km/h; past pedestrians and in pedestrian streets, walking pace, never over 6 km/h', '–', '[Small electric vehicle regulation § 3](https://lovdata.no/dokument/SF/forskrift/2022-05-25-918)'],
               ['Where to ride', 'Road, cycle lane or track; pavement only when quiet; never motorways or roads and tunnels signed against cyclists', 'NOK 1,950 past a ban sign', '[Traffic rules §§ 4 and 20](https://lovdata.no/dokument/SF/forskrift/1986-03-21-747)'],
