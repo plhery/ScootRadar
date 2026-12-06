@@ -69,6 +69,7 @@ import tenerifeEn from './en/e-scooters-tenerife';
 import tenerifeEs from './es/alquiler-patinete-electrico-tenerife-sur';
 import trondheimNb from './nb/elsparkesykkel-trondheim';
 import naplesIt from './it/monopattini-sharing-napoli';
+import naplesEn from './en/e-scooters-naples';
 import antwerpNl from './nl/deelstep-antwerpen';
 import antwerpEn from './en/e-scooters-antwerp';
 import lilleFr from './fr/trottinette-electrique-lille';
@@ -528,6 +529,7 @@ export const GUIDES: readonly Guide[] = [
   italianRulesIt,
   romeIt,
   naplesIt,
+  naplesEn,
   palermoIt,
   cataniaIt,
   belgianRulesNl,
