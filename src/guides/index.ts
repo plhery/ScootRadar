@@ -242,6 +242,7 @@ import campoGrandeEn from './en/e-scooters-campo-grande';
 import fayettevilleEn from './en/e-scooters-fayetteville';
 import indianapolisEn from './en/e-scooters-indianapolis';
 import tampaEn from './en/e-scooters-tampa';
+import stPetersburgEn from './en/e-scooters-st-petersburg';
 import saltLakeCityEn from './en/e-scooters-salt-lake-city';
 import clevelandEn from './en/e-scooters-cleveland';
 import richmondEn from './en/e-scooters-richmond';
@@ -690,6 +691,7 @@ export const GUIDES: readonly Guide[] = [
   fayettevilleEn,
   indianapolisEn,
   tampaEn,
+  stPetersburgEn,
   saltLakeCityEn,
   clevelandEn,
   richmondEn,
