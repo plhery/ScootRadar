@@ -8,23 +8,23 @@ const guide: Guide = {
   title: 'Scooters eléctricos Santiago de Chile: Whoosh, JET y Lime',
   description: 'Scooters eléctricos en Santiago de Chile: Whoosh, JET y Lime, cuánto cuesta un viaje de 10 minutos, en qué comunas hay, casco, ciclovía y dónde estacionar.',
   headline: 'Scooters eléctricos en Santiago de Chile: Whoosh, JET y Lime, cuánto cuestan, comuna por comuna, y las reglas para andar',
-  lede: 'Los scooters eléctricos de Santiago de Chile se arriendan con tres apps, Whoosh, GO JET (de JET) y Lime, y cada comuna decide si los permite. Whoosh y JET cobran un monto por partir más un precio por minuto, que ves en la app antes del viaje; en junio de 2026, un viaje de 10 minutos costaba entre $1.500 y $2.300 según la empresa. Para la ley son ciclos, como las bicicletas: ciclovía o calzada, y casco. Whoosh y JET piden 18 años para arrendar.',
+  lede: 'Los scooters eléctricos de Santiago de Chile se arriendan con tres apps, Whoosh, GO JET (de JET) y Lime, y cada comuna decide si los permite. Whoosh y JET cobran un monto por partir más un precio por minuto, que ves en la app antes del viaje; en junio de 2026, un viaje de 10 minutos costaba entre $1.500 y $2.300 según la empresa. Desde el 1 de diciembre de 2026, en Las Condes solo queda JET. Para la ley son ciclos, como las bicicletas: ciclovía o calzada, y casco. Whoosh y JET piden 18 años para arrendar.',
   published: '2026-10-25',
-  updated: '2026-10-25',
+  updated: '2026-12-06',
   city: 'cl:Santiago',
   sections: [
     {
       heading: '¿Qué scooters de arriendo hay en Santiago?',
       blocks: [
-        'En octubre de 2026 arriendan scooters en Santiago tres empresas:',
+        'En diciembre de 2026 arriendan scooters en Santiago tres empresas:',
         {
           list: [
             '**Whoosh** llegó en 2023 con un «permiso precario» de La Reina, según La Tercera, y en mayo de 2026 sumó Renca, su duodécima comuna de la región.',
-            '**JET** llegó a mediados de 2025 por Huechuraba, según El Dínamo, y se arrienda con su app **GO JET**.',
+            '**JET** empezó por Huechuraba, según El Dínamo, y se arrienda con su app **GO JET**.',
             '**Lime** llegó en 2018 y en junio de 2026 operaba en Las Condes, Vitacura, San Miguel, La Florida y La Cisterna, según Forbes Chile.',
           ],
         },
-        'El domingo 25 de octubre de 2026, entre las 11:47 y las 11:56, había unos 9.300 scooters libres en ese momento en las comunas de Santiago: unos 4.700 de Whoosh, 2.700 de Lime y 1.900 de JET, cada uno según su último recuento. Dónde están, lo ves en el [mapa de Santiago](map:cl:Santiago).',
+        'Desde el 1 de diciembre de 2026, Lime y Whoosh ya no operan en Las Condes, donde JET sigue de forma transitoria mientras la municipalidad prepara una nueva licitación, según Chócale. Dónde hay scooters ahora, lo ves en el [mapa de Santiago](map:cl:Santiago).',
         'Según la prensa, JET opera también en Colina y Paine.',
         '**Bicis.** Whoosh y JET arriendan también bicicletas eléctricas (en Peñalolén, JET tiene solo bicis), y las bicis públicas de **Bike Itaú** tienen estaciones en comunas como Providencia, Las Condes, Vitacura y Ñuñoa.',
         'Fuera de la capital hay guías de [Viña del Mar](guide:vina-del-mar), [La Serena](guide:la-serena), [Rancagua](guide:rancagua), [Pucón](guide:pucon), [Puerto Montt](guide:puerto-montt) y [Temuco](guide:temuco).',
@@ -40,7 +40,7 @@ const guide: Guide = {
             '**JET** te muestra la tarifa en GO JET antes de que confirmes el arriendo, según sus términos.',
           ],
         },
-        'Cuando llegó JET, en septiembre de 2025, La Tercera comparó las tarifas: JET cobraba $400 por desbloquear y $135 por minuto, y Whoosh $500 y $180; con la suscripción mensual de cada una ($2.499 en JET, $2.700 en Whoosh), desbloquear era gratis. En octubre de 2026, 4 de cada 10 viajes de JET en Santiago se hacían con su plan mensual, JET PLUS, según El Diario Santiago.',
+        'Cuando JET llegó a Las Condes, en septiembre de 2025, La Tercera comparó las tarifas: JET cobraba $400 por desbloquear y $135 por minuto, y Whoosh $500 y $180; con la suscripción mensual de cada una ($2.499 en JET, $2.700 en Whoosh), desbloquear era gratis. En octubre de 2026, 4 de cada 10 viajes de JET en Santiago se hacían con su plan mensual, JET PLUS, según El Diario Santiago.',
         'Whoosh puede cobrarte aparte, en pesos chilenos, según sus términos para Chile:',
         {
           table: {
@@ -98,7 +98,7 @@ const guide: Guide = {
               ['San Miguel', 'Whoosh desde el 27 de junio de 2025, por acuerdo con la municipalidad: un piloto de 200 scooters en estacionamientos exclusivos, que crecería a 500. Lime desde octubre de 2025: 200 de libre flotación dentro de un polígono'],
               ['Renca', 'Whoosh desde mayo de 2026: 400 scooters en más de 250 estaciones; el alcalde anunció 15% de descuento con la Tarjeta Vecino'],
               ['Cerrillos', 'JET, en marcha blanca desde el 2 de octubre de 2026: 300 scooters y 200 bicis'],
-              ['Lo Barnechea, Las Condes y Vitacura', 'Licitación conjunta liderada por Lo Barnechea, por casi 1.800 vehículos durante dos años. Lo Barnechea la adjudicó a Lime el 10 de septiembre de 2026, pero el 30 de octubre dejó sin efecto esa adjudicación y la readjudicó a Whoosh, por 24 meses (Mercado Público). Lo Barnechea terminó su contrato anterior el 15 de octubre de 2026 y anunciará cuándo vuelve el servicio'],
+              ['Las Condes, Vitacura y Lo Barnechea', 'Licitación conjunta liderada por Lo Barnechea, por casi 1.800 vehículos durante dos años. Lo Barnechea la adjudicó a Lime el 10 de septiembre de 2026; el 30 de octubre tuvo por desistida la oferta de Lime y la readjudicó a Whoosh, por 24 meses (Mercado Público), pero Whoosh también desistió y la concesión no se concretó. Desde el 1 de diciembre, en Las Condes solo opera JET, de forma transitoria, mientras se prepara una nueva licitación (Chócale). En Vitacura, el mapa muestra Whoosh, Lime y algunos JET. Lo Barnechea terminó su contrato anterior el 15 de octubre de 2026 y anunciará cuándo vuelve el servicio'],
               ['La Reina', 'Whoosh partió ahí en mayo de 2023 y se fue el 31 de julio de 2025, cuando la comuna licitaba el servicio para una sola marca (La Tercera, agosto de 2025)'],
               ['Ñuñoa', 'Whoosh tuvo un permiso piloto de ocho meses que no se renovó; en agosto de 2025 conversaba para volver (La Tercera)'],
               ['Providencia', 'En mayo de 2024 dijo que estos scooters no podrían estacionarse en la comuna (La Tercera); en agosto de 2025, Whoosh decía estar ahí'],
@@ -151,7 +151,7 @@ const guide: Guide = {
     },
     {
       question: '¿Qué app necesito para los scooters de Santiago?',
-      answer: 'Depende de la comuna: Whoosh, GO JET (de JET) o Lime. Dónde están, lo ves en el [mapa de Santiago](map:cl:Santiago).',
+      answer: 'Depende de la comuna: Whoosh, GO JET (de JET) o Lime; en Las Condes, desde el 1 de diciembre de 2026, solo JET. Dónde están, lo ves en el [mapa de Santiago](map:cl:Santiago).',
     },
     {
       question: '¿Es obligatorio el casco para andar en scooter en Chile?',
@@ -159,11 +159,11 @@ const guide: Guide = {
     },
     {
       question: '¿En qué comunas de Santiago hay scooters?',
-      answer: 'En las que dan permiso o convenio. En junio de 2026, Lime operaba en Las Condes, Vitacura, San Miguel, La Florida y La Cisterna, y Whoosh en doce comunas, entre ellas Renca, Quinta Normal y Cerro Navia (Forbes Chile); JET, en Huechuraba y, desde octubre, en Cerrillos, entre otras. El 30 de octubre de 2026, Lo Barnechea readjudicó a Whoosh la concesión conjunta con Las Condes y Vitacura, por 24 meses.',
+      answer: 'En las que dan permiso o convenio. En junio de 2026, Lime operaba en Las Condes, Vitacura, San Miguel, La Florida y La Cisterna, y Whoosh en doce comunas, entre ellas Renca, Quinta Normal y Cerro Navia (Forbes Chile); JET, en Huechuraba y, desde octubre, en Cerrillos, entre otras. Lime y Whoosh desistieron de la concesión conjunta de Las Condes, Vitacura y Lo Barnechea, y desde el 1 de diciembre de 2026 en Las Condes solo opera JET, de forma transitoria.',
     },
     {
       question: '¿Qué es JET y cuánto cuesta?',
-      answer: 'JET es una empresa de scooters y bicis eléctricas que llegó a Santiago a mediados de 2025; se arrienda con la app GO JET, pide 18 años y sus scooters no pasan de 20 km/h. En septiembre de 2025 cobraba $400 por desbloquear y $135 por minuto, y con su suscripción mensual desbloquear era gratis, según La Tercera. Hoy la tarifa y los paquetes de minutos los ves en GO JET antes de confirmar; quienes andan seguido usan su plan mensual, JET PLUS.',
+      answer: 'JET es una empresa de scooters y bicis eléctricas que empezó en Santiago por Huechuraba y, desde el 1 de diciembre de 2026, es la única en Las Condes; se arrienda con la app GO JET, pide 18 años y sus scooters no pasan de 20 km/h. En septiembre de 2025 cobraba $400 por desbloquear y $135 por minuto, y con su suscripción mensual desbloquear era gratis, según La Tercera. Hoy la tarifa y los paquetes de minutos los ves en GO JET antes de confirmar; quienes andan seguido usan su plan mensual, JET PLUS.',
     },
     {
       question: '¿Puedo subir un scooter de arriendo al Metro?',
@@ -189,14 +189,15 @@ const guide: Guide = {
     { title: 'La Tercera: Las Condes y Providencia (mayo de 2024)', url: 'https://www.latercera.com/nacional/noticia/hasta-195-mil-pesos-las-condes-comenzara-a-multar-por-mal-uso-de-scooters-electricos/YHQ5LZDXRJDP5DEAF4AUACFWYY/' },
     { title: 'La Tercera: Whoosh en Santiago (agosto de 2025)', url: 'https://www.latercera.com/pulso/noticia/whoosh-apunta-a-llevar-sus-scooters-electricos-a-todo-el-gran-santiago-para-2028/' },
     { title: 'La Tercera: la licitación del sector oriente (septiembre de 2026)', url: 'https://www.latercera.com/pulso/noticia/licitacion-de-scooters-de-lo-barnechea-vitacura-y-las-condes-enfrenta-a-dos-gigantes-de-estados-unidos-y-rusia/' },
-    { title: 'Mercado Público: readjudicación de la concesión de Lo Barnechea, Las Condes y Vitacura (octubre de 2026)', url: 'https://www.mercadopublico.cl/Procurement/Modules/RFB/DetailsAcquisition.aspx?idlicitacion=2735-73-R126' },
+    { title: 'Chócale: Las Condes mantendrá los scooters de JET tras la salida de Lime y Whoosh (2 de diciembre de 2026)', url: 'https://chocale.cl/2026/12/las-condes-mantendra-scooters-de-jet-tras-salida-de-lime-y-whoosh/' },
+    { title: 'Mercado Público: Decreto DAL 1074 de Lo Barnechea, readjudicación a Whoosh (30 de octubre de 2026)', url: 'https://www.mercadopublico.cl/Procurement/Modules/RFB/StepsProcessAward/PreviewAwardAct.aspx?qs=GjQxvdLOEJGJF4APfoki7Q==' },
     { title: 'Mercado Público: adjudicación a Lime (septiembre de 2026)', url: 'https://www.mercadopublico.cl/Procurement/Modules/RFB/StepsProcessAward/PreviewAwardAct.aspx?qs=RSAVUFXnPKlzJ4qAwujK/w==' },
     { title: 'La Tercera: las tarifas de JET, Whoosh y Lime (septiembre de 2025)', url: 'https://www.latercera.com/tendencias/noticia/jet-entra-al-mercado-de-los-scooters-en-chile-estos-son-los-precios-con-los-que-busca-competir/' },
     { title: 'G5 Noticias: Whoosh en Renca (mayo de 2026)', url: 'https://g5noticias.cl/2026/05/12/renca-incorpora-scooters-electricos-como-nueva-alternativa-de-movilidad-en-la-comuna/' },
     { title: 'El Diario Santiago: JET en Cerrillos (octubre de 2026)', url: 'https://eldiariosantiago.cl/2026/10/03/jet-en-cerrillos-500-vehiculos-electricos/' },
     { title: 'El Diario Santiago: JET en Colina y Peñalolén (octubre de 2026)', url: 'https://eldiariosantiago.cl/2026/10/17/jet-900-vehiculos-electricos-cerrillos-colina-penalolen/' },
     { title: 'Araucanía Noticias: JET en Chile (septiembre de 2026)', url: 'https://araucanianoticias.cl/2026/en-la-semana-mundial-sin-auto-jet-reafirma-su-compromiso-con-la-movilidad-electrica-en-chile/0925316083' },
-    { title: 'El Dínamo: JET en Chile (2026)', url: 'https://www.eldinamo.cl/economia/negocios-economia/2026/04/27/el-ruso-que-quiere-tener-200-mil-scooters-electricos-y-ser-lider-en-micro-movilidad-en-chile/' },
+    { title: 'El Dínamo: JET en Chile (abril de 2026)', url: 'https://www.eldinamo.cl/economia/negocios-economia/2026/04/27/el-ruso-que-quiere-tener-200-mil-scooters-electricos-y-ser-lider-en-micro-movilidad-en-chile/' },
     { title: 'Forbes Chile: el boom de los scooters (junio de 2026)', url: 'https://forbes.cl/negocios/2026-06-01/el-boom-de-los-scooters-en-chile-es-el-pais-con-mayor-frecuencia-de-uso-en-america-latina/' },
     { title: 'T13 / Ex-Ante: el mercado de los scooters (junio de 2026)', url: 'https://www.t13.cl/noticia/ex-ante/scooters-electricos-nuevo-mercado-domina-movilidad-urbana-chile-las-cifras-5-6-2026' },
     { title: 'T13: fiscalización a scooters (noviembre de 2025)', url: 'https://www.t13.cl/noticia/nacional/parte-fiscalizacion-scooters-cuales-son-las-sanciones-desde-cuando-se-aplicaran-20-11-2025' },
