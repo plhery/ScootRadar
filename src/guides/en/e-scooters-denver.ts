@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Denver: Veo, what a ride costs, the rules, and where you can’t ride',
   lede: 'Since mid-May 2026 Veo has been the only scooter app in Denver: Lime and Bird left when their agreements with the City ended. A ride costs $1 to unlock and $0.39 a minute plus tax as of November 2026, or $0.25 a minute with Veo’s Denver Resident Pass, and you must be 18. Scooters are banned on most sidewalks and on the 16th Street Mall, and by 31 December 2026 rides around Union Station will have to end in a marked corral.',
   published: '2026-10-17',
-  updated: '2026-10-23',
+  updated: '2026-12-06',
   city: 'us:co:Denver',
   sections: [
     {
@@ -23,7 +23,7 @@ const guide: Guide = {
             '**Lime and Bird** no longer run in Denver: older articles that send you to their apps are out of date.',
           ],
         },
-        'At 11:25 on 17 October 2026 the [Denver map](map:us:co:Denver) showed about 3,460 Veo scooters free to rent at that moment.',
+        'The [Denver map](map:us:co:Denver) shows Veo’s scooters that are free to rent.',
         '**Visiting?** Get the Veo app before you set out. The City’s code makes Veo test every rider on the local rules before their first scooter ride. New to this? See [how to rent an e-scooter](guide:how-to-rent).',
       ],
     },
@@ -116,9 +116,9 @@ const guide: Guide = {
       blocks: [
         {
           list: [
-            '**Boulder** runs its own scheme with Lime, with stand-up scooters and seated LimeGliders, and a mandatory parking zone across most of central Boulder. You need the Lime app there, and Boulder’s rules differ from Denver’s: see [e-scooters in Boulder](guide:boulder). The [Boulder map](map:us:co:Boulder) shows Lime’s scooters there, as last counted.',
+            '**Boulder** runs its own scheme with Lime, with stand-up scooters and seated LimeGliders, and a mandatory parking zone across most of central Boulder. You need the Lime app there, and Boulder’s rules differ from Denver’s: see [e-scooters in Boulder](guide:boulder). The [Boulder map](map:us:co:Boulder) shows Lime’s scooters there.',
             '**Aurora** has had no shared scooters since its last operator stopped in August 2022, the City says; it still takes licence applications.',
-            '**Colorado Springs and Fort Collins.** CDOT’s Bustang coaches link both with Denver. At 11:25 on 17 October 2026 the map showed about 660 Lime scooters in [Colorado Springs](map:us:co:Colorado Springs) and about 420 Spin scooters in [Fort Collins](map:us:co:Fort Collins).',
+            '**Colorado Springs and Fort Collins.** CDOT’s Bustang coaches link both with Denver: the South Line runs to Colorado Springs and the North Line to Fort Collins. The map shows Lime’s scooters in [Colorado Springs](map:us:co:Colorado Springs), which has rules of its own (see [e-scooters in Colorado Springs](guide:colorado-springs)), and Spin’s in [Fort Collins](map:us:co:Fort Collins).',
           ],
         },
       ],
