@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Santiago: apps, the Las Condes change, rules and fines',
   lede: 'Three apps rent e-scooters in Santiago: Whoosh, JET (through its GO JET app) and Lime, and each commune decides which of them may operate. Since 1 December 2026, JET is the only one left in Las Condes. Chilean law treats these scooters as cycles: cycle lane or road, a helmet, and the pavement only in narrow cases. Whoosh and JET rent only to riders aged 18 or over.',
   published: '2026-12-05',
-  updated: '2026-12-05',
+  updated: '2026-12-06',
   city: 'cl:Santiago',
   sections: [
     {
@@ -66,7 +66,7 @@ const guide: Guide = {
             rows: [
               ['Speed', 'Assistance must stop at 25 km/h. JET caps its scooters at 20 km/h; Whoosh scooters slow down by themselves in zones marked orange in the app'],
               ['Age', '18 to rent a Whoosh or JET scooter'],
-              ['Helmet and lights', 'Compulsory, as Las Condes reminds riders'],
+              ['Helmet, lights and reflective gear', 'A helmet always, as Las Condes reminds riders. From half an hour after sunset to half an hour before sunrise, and in poor visibility, a white or yellow front light, a red rear light and something reflective on you (Decree 102, articles 19 to 21)'],
               ['Where to ride', 'In the cycle lane; without one, in the right-hand lane of the road. On one-way streets with a bus-only lane on the right, keep to the left side of the left lane'],
               ['Pavements', 'Only where there is no cycle lane and you are under 14, an older adult, disabled or riding with a child under 7; or when the cycle lane, the road or the weather make it dangerous to go on. Always at walking pace, giving way to pedestrians'],
               ['Pedestrian crossings', 'Stop first, then cross at walking pace; get off if there are many people'],
@@ -152,6 +152,7 @@ const guide: Guide = {
     { title: 'Whoosh: terms and conditions for Chile', url: 'https://whoosh.bike/terms_cl/es' },
     { title: 'Whoosh: frequently asked questions', url: 'https://whoosh.bike/faq/es_la' },
     { title: 'BCN: Ley 21.088, road coexistence law', url: 'https://www.bcn.cl/leychile/navegar?idNorma=1118358' },
+    { title: 'BCN: Decree 102 of 2019, cycle safety equipment (consolidated text, as amended in January 2024)', url: 'https://www.bcn.cl/leychile/navegar?idNorma=1162453' },
     { title: 'Las Condes: scooter enforcement campaign (May 2024)', url: 'https://www.lascondes.cl/campana-de-fiscalizacion-de-scooters-electricos-en-las-condes/' },
     { title: 'SII: UTM values for 2026', url: 'https://www.sii.cl/valores_y_fechas/utm/utm2026.htm' },
     { title: 'T13: scooter checks and fines (November 2025)', url: 'https://www.t13.cl/noticia/nacional/parte-fiscalizacion-scooters-cuales-son-las-sanciones-desde-cuando-se-aplicaran-20-11-2025' },
