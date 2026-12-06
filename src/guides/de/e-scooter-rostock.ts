@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Rostock: drei Anbieter, Sperrzonen am Wasser und was in Warnemünde gilt',
   lede: 'E-Scooter in Rostock leihst du ohne Führerschein in der App von Voi, Dott oder MOIN; Dott und MOIN vermieten ab 18. Bei Voi kostet die Fahrt 0,49 € fürs Entsperren und 0,24 € pro Minute, zehn Minuten also 2,89 € (Stand November 2026); bei Dott und MOIN zeigt die App den Preis vor dem Entsperren. Du fährst auf dem Radweg, nicht auf dem Gehweg und nicht durch die Fussgängerzonen der Innenstadt. In Parks, am Warnowufer und in Fussgängerzonen lässt sich die Fahrt laut Stadt nicht beenden; durch städtische Parks und den IGA Park schiebst du, am Strand ist Fahren verboten. Zusammengeklappt fährt dein eigener Scooter in Strassenbahn, Bus, S-Bahn und Fähre kostenlos mit.',
   published: '2026-10-25',
-  updated: '2026-10-25',
+  updated: '2026-12-06',
   city: 'de:Rostock',
   sections: [
     {
@@ -91,7 +91,7 @@ const guide: Guide = {
               ['Nebeneinander gefahren', '15 €, bis 30 €', 'Erlaubt, wenn niemand behindert wird'],
               ['Zu zweit gefahren', '10 €', '25 €'],
               ['Rote Ampel', '60 € und 1 Punkt; länger als 1 Sekunde rot: 100 € und 1 Punkt', 'Unverändert'],
-              ['Handy in der Hand', '100 € und 1 Punkt', 'Neu geregelt'],
+              ['Handy in der Hand', '100 € und 1 Punkt', '55 €'],
               ['Unzulässig auf Geh- oder Radweg geparkt', 'Behindernd 20 €, gefährdend 30 € (§ 1 StVO)', '55 €, mit Behinderung 70 €'],
             ],
           },

@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Bielefeld: Anbieter, Preise, Parken und Verbote',
   lede: 'E-Scooter in Bielefeld leihst du laut Stadt bei Dott und Bolt; beide vermieten erst ab 18, einen Führerschein brauchst du nicht. Für Dott nennt moBiel, der städtische Verkehrsbetrieb und Partner von Dott, 1,20 € fürs Entsperren und 0,29 € pro Minute (Stand 25. Oktober 2026); verbindlich ist der Preis in der App, und Bolts Tarif zeigt die Bolt-App. Du fährst auf dem Radweg, sonst auf der Fahrbahn, nicht auf dem Gehweg und nicht durch die Fussgängerzonen um Bahnhofstrasse und Altstadt. Abstellen darfst du am Gehwegrand, wenn 1,80 m frei bleiben, aber nicht in den Verbotszonen der Stadt, zu denen Parks und der Teutoburger Wald gehören. Deinen eigenen E-Scooter darfst du seit 1. April 2024 nicht mehr in die Busse und die Stadtbahn von moBiel mitnehmen.',
   published: '2026-10-25',
-  updated: '2026-10-25',
+  updated: '2026-12-06',
   city: 'de:Bielefeld',
   sections: [
     {
@@ -86,7 +86,7 @@ const guide: Guide = {
           list: [
             '**Gehweg oder Fussgängerzone:** 15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden; ab 1. März 2027 25 €, bis 40 €.',
             '**Zu zweit:** 10 €, ab 1. März 2027 25 €.',
-            '**Rote Ampel:** 60 € und ein Punkt, länger als 1 Sekunde rot 100 € und ein Punkt. **Handy in der Hand:** 100 € und ein Punkt; ab März 2027 neu geregelt.',
+            '**Rote Ampel:** 60 € und ein Punkt, länger als 1 Sekunde rot 100 € und ein Punkt. **Handy in der Hand:** 100 € und ein Punkt; ab 1. März 2027 wie beim Radfahren 55 €.',
             '**Alkohol:** ab 0,5 Promille 500 €, zwei Punkte und ein Monat Fahrverbot; ab 1,1 Promille eine Straftat.',
             '**Falsch geparkt auf Geh- oder Radweg:** behindernd 20 €, gefährdend 30 €; ab 1. März 2027 55 €, mit Behinderung 70 €.',
           ],

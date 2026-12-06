@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Kassel: Anbieter, Preise und wo du seit April 2026 parken darfst',
   lede: 'E-Scooter in Kassel leihst du bei Qick, Bolt oder Dott; auch Zeus steht auf der Anbieterliste der Stadt (Stand November 2026). Du mietest in der App des Anbieters: Scooter auf der Karte finden, QR-Code scannen, losfahren, ab 18 und ohne Führerschein. Den Preis zeigt die App vor dem Entsperren. Seit dem 1. April 2026 beendest du die Fahrt nur an einem Radbügel oder auf einer markierten Abstellfläche, innerhalb des Innenstadtrings nur auf einer von 27 Flächen. Du fährst auf Radweg oder Fahrbahn, nicht durch die Fussgängerzone der Königsstrasse und weder im Bergpark Wilhelmshöhe noch in der Karlsaue.',
   published: '2026-10-25',
-  updated: '2026-10-25',
+  updated: '2026-12-06',
   city: 'de:Kassel',
   sections: [
     {
@@ -99,7 +99,7 @@ const guide: Guide = {
               ['Auf Gehweg oder in Fussgängerzone gefahren', '15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden', '25 €, bis 40 €'],
               ['Zu zweit auf einem Scooter', '10 €', '25 €'],
               ['Rote Ampel', '60 € und 1 Punkt; länger als 1 Sekunde rot: 100 € und 1 Punkt', 'Unverändert'],
-              ['Handy in der Hand', '100 € und 1 Punkt', 'Neu geregelt'],
+              ['Handy in der Hand', '100 € und 1 Punkt', '55 €'],
             ],
           },
         },

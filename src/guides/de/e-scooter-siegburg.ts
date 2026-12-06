@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Siegburg: Anbieter, Preise, Stationen in der Innenstadt und was am Bahnhof, auf dem Michaelsberg und in der Linie 66 gilt',
   lede: 'Einen E-Scooter in Siegburg leihst du ohne Führerschein bei Dott oder Voi, bei Dott laut AGB ab 18. Bei Voi kosten zehn Minuten 1,80 € (Stand November 2026), bei Dott zeigt die App den Preis. In der Innenstadt beginnt und endet eine Fahrt nur an markierten Stationen; in der Fussgängerzone, auf dem Michaelsberg, in Grünflächen und am Wasser endet sie gar nicht. Durch die Fussgängerzone schiebst du. In die Linie 66 und die Busse von SWB Bus und Bahn darf kein E-Tretroller mit.',
   published: '2026-11-24',
-  updated: '2026-11-24',
+  updated: '2026-12-06',
   city: 'de:Siegburg',
   sections: [
     {
@@ -112,7 +112,7 @@ const guide: Guide = {
               ['Auf Gehweg oder in Fussgängerzone gefahren', '15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden', '25 €, bis 40 €'],
               ['Zu zweit auf einem Scooter', '10 €', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt', 'unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'unverändert'],
               ['Falsch abgestellt', 'behindernd 20 €, gefährdend 30 € (§ 1 StVO)', 'unzulässig auf Geh- oder Radweg: 55 €, mit Behinderung 70 €'],
             ],

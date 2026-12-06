@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Hildesheim: Bolt, Dott, die Parkzonen der Innenstadt und die Regeln',
   lede: 'Einen E-Scooter in Hildesheim leihst du ab 18 und ohne Führerschein bei Bolt oder Dott (früher Tier). Bolt nennt bundesweit ab 0,15 € pro Minute plus eine kleine Freischaltungsgebühr (Stand November 2026). Seit dem 1. Januar 2026 beendest du die Fahrt in der Innenstadt nur in einer der 18 ausgeschilderten Parkzonen der Stadt. Durch die Fussgängerzone fährst du nicht, und im Stadtbus fährt ein eigener Scooter mit wie ein Fahrrad.',
   published: '2026-10-31',
-  updated: '2026-10-31',
+  updated: '2026-12-06',
   city: 'de:Hildesheim',
   sections: [
     {
@@ -90,7 +90,7 @@ const guide: Guide = {
               ['Nebeneinander gefahren', '15 €, bis 30 €', 'erlaubt, wenn niemand behindert wird'],
               ['Zu zweit auf einem Scooter', '10 € (Tatbestandskatalog des KBA)', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt', 'unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'unverändert'],
             ],
           },

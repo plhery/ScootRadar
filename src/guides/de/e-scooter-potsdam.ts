@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Potsdam: Preise, Stationen, Verbot in den Schlossparks und was zwischen Potsdam und Berlin gilt',
   lede: 'Einen E-Scooter in Potsdam leihst du ab 18 und ohne Führerschein bei Voi, Dott (früher TIER) oder Bolt, in der App des Anbieters oder in Jelbi: Scooter auf der Karte suchen, QR-Code scannen, losfahren. Voi nimmt 0,49 € fürs Entsperren und 0,24 € pro Minute, Dott 1 € und 0,29 € pro Minute (Stand November 2026); zehn Minuten kosten also 2,89 € bei Voi und 3,90 € bei Dott. Bolts Preis zeigt die App vor dem Entsperren. Beenden kannst du eine Dott-Fahrt nur in der Kernstadt, von Potsdam West und dem Bornstedter Feld bis Babelsberg, und rund um die Jelbi-Stationen der Innenstadt nur an der Station. Du fährst auf Radweg oder Fahrbahn, nie auf dem Gehweg, und in den Schlossparks gar nicht: In Sanssouci, im Neuen Garten und im Park Babelsberg darfst du einen E-Scooter nicht einmal schieben. Dotts Potsdamer Gebiet endet am Griebnitzsee, in Berlin kannst du die Fahrt also nicht beenden. In Tram, Bus und Fähre der ViP darf kein E-Scooter mit.',
   published: '2026-10-23',
-  updated: '2026-10-25',
+  updated: '2026-12-06',
   city: 'de:Potsdam',
   sections: [
     {
@@ -105,7 +105,7 @@ const guide: Guide = {
               ['Auf Gehweg oder in Fussgängerzone gefahren', '15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden', '25 €, bis 40 €'],
               ['Zu zweit auf einem Scooter', '10 €', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt', 'Unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'Neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'Unverändert'],
               ['Falsch abgestellt', 'Behindernd 20 €, gefährdend 30 € (§ 1 StVO)', 'Auf Geh- oder Radweg 55 €, mit Behinderung 70 €'],
             ],

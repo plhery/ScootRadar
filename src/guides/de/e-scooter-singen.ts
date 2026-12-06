@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Singen: Zeus, die Zonen der Innenstadt und der Weg zum Hohentwiel',
   lede: 'Einen E-Scooter in Singen leihst du ab 18 und ohne Führerschein bei Zeus. Laut den offenen Daten von Zeus bei MobiData BW kostet das Entsperren 1 €, jede Minute 0,25 €, und am Bahnhof beendest du keine Fahrt (Stand 2. November 2026). In den Fussgängerzonen August-Ruf-Strasse und Scheffelstrasse sperrt Zeus laut der Seite der Stadt (abgerufen am selben Tag) das Fahren, und bis zur Festungsruine auf dem Hohentwiel kommst du mit dem Leih-Scooter nicht.',
   published: '2026-11-02',
-  updated: '2026-11-02',
+  updated: '2026-12-06',
   city: 'de:Singen',
   sections: [
     {
@@ -86,7 +86,7 @@ const guide: Guide = {
               ['Nebeneinander gefahren', '15 €, bis 30 €', 'erlaubt, wenn niemand behindert wird'],
               ['Zu zweit auf einem Scooter', '10 € (Tatbestandskatalog des KBA)', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt', 'unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'unverändert'],
             ],
           },

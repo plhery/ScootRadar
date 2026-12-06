@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Erlangen: Voi, Dott und Bolt, die Regeln der Stadt und die Bergkirchweih',
   lede: 'Einen E-Scooter in Erlangen leihst du ab 18 und ohne Führerschein bei Voi, Dott (früher Tier) oder Bolt: Diese drei Anbieter nennt die Stadt. Du fährst auf Radweg oder Fahrbahn, nie auf dem Gehweg, auch nicht, wenn er für Radfahrer freigegeben ist. Am Schlossplatz, Hugenottenplatz und Rathausplatz, im Schlossgarten und in den Parks kannst du die Fahrt nicht beenden. Auf dem Gelände der Bergkirchweih sind E-Scooter verboten, und in Bus und U-Bahn des VGN darf laut dpa seit Mai 2024 keiner mit.',
   published: '2026-11-01',
-  updated: '2026-11-01',
+  updated: '2026-12-06',
   city: 'de:Erlangen',
   sections: [
     {
@@ -116,7 +116,7 @@ const guide: Guide = {
               ['Nebeneinander gefahren', '15 €, bis 30 €', 'erlaubt, wenn niemand behindert wird'],
               ['Zu zweit auf einem Scooter', '10 € (Tatbestandskatalog des KBA)', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt', 'unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'unverändert'],
             ],
           },

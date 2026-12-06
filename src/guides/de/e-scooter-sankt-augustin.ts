@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Sankt Augustin: Dott, Voi, die Regeln der Stadt und die Linie 66',
   lede: 'Einen E-Scooter in Sankt Augustin leihst du bei Dott oder Voi, laut Stadt ohne Führerschein; ab welchem Alter du mietest, schau in der App nach. Die Stadt lässt laut ihrer Seite höchstens 300 Leih-Scooter zu, 150 je Anbieter. Du fährst auf dem Radweg oder der Fahrbahn, nie auf dem Gehweg; an Gewässern und in Parkanlagen beendest du keine Fahrt. In die Bahnen und Busse von SWB Bus und Bahn darf seit März 2024 kein E-Tretroller mit.',
   published: '2026-11-02',
-  updated: '2026-11-02',
+  updated: '2026-12-06',
   city: 'de:Sankt Augustin',
   sections: [
     {
@@ -97,7 +97,7 @@ const guide: Guide = {
               ['Nebeneinander gefahren', '15 €, bis 30 €', 'erlaubt, wenn niemand behindert wird'],
               ['Zu zweit auf einem Scooter', '10 € (Tatbestandskatalog des KBA)', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt', 'unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'unverändert'],
             ],
           },

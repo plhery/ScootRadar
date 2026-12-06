@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Erfurt: Yoio und Dott, Preise, Parkverbotszonen und was in der Altstadt gilt',
   lede: 'Einen E-Scooter in Erfurt leihst du ab 18 und ohne Führerschein bei Yoio oder bei Dott, das früher Tier hiess: App laden, Scooter auf der Karte suchen, QR-Code scannen, losfahren. Bei Yoio kostet das Entsperren 1,09 € und die Minute 0,25 €, bei einzelnen Scootern 0,21 € (Stand November 2026); zehn Minuten kosten also 3,59 € oder 3,19 €. Dotts Preis zeigt die App vor dem Entsperren. Du fährst auf dem Radweg oder der Fahrbahn, nie auf dem Gehweg und nie in der Fussgängerzone der Altstadt. Abstellen darfst du im Gebiet der App, aber nicht am Anger, auf der Krämerbrücke, am Fischmarkt, Wenigemarkt, Domplatz und Benediktsplatz und in «Venedig». In Strassenbahn und Bus der EVAG darf kein E-Scooter mit.',
   published: '2026-10-23',
-  updated: '2026-10-24',
+  updated: '2026-12-06',
   city: 'de:Erfurt',
   sections: [
     {
@@ -95,7 +95,7 @@ const guide: Guide = {
               ['Auf Gehweg oder in Fussgängerzone gefahren', '15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden', '25 €, bis 40 €'],
               ['Zu zweit auf einem Scooter', '10 €', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt', 'Unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'Neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'Unverändert'],
               ['Falsch abgestellt', 'Behindernd 20 €, gefährdend 30 € (§ 1 StVO)', 'Auf Geh- oder Radweg 55 €, mit Behinderung 70 €'],
             ],

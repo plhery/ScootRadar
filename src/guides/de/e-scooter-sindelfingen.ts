@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Sindelfingen und Böblingen: Preise, Sperrzonen und Abstellregeln vom Marktplatz bis zum Flugfeld',
   lede: 'Einen E-Scooter in Sindelfingen und Böblingen leihst du ab 18 und ohne Führerschein bei Voi, Dott oder Lime. Voi verlangte laut seinem Datenfeed am 28. Oktober 2026 0,49 € fürs Entsperren und 0,24 € pro Minute, zehn Minuten kosten also 2,89 €; bei Dott und Lime zeigt die App den Preis. Du fährst auf dem Radweg, sonst auf der Fahrbahn, nie auf dem Gehweg, in Sindelfingen auch nicht durch Parks und Wald. Am Marktplatz, am Wettbachplatz und direkt am Bahnhof Sindelfingen beendest du keine Fahrt, in Böblingen nicht an Haltestellen und Bahnhofszugängen.',
   published: '2026-10-29',
-  updated: '2026-10-29',
+  updated: '2026-12-06',
   city: 'de:Sindelfingen',
   sections: [
     {
@@ -84,7 +84,7 @@ const guide: Guide = {
             rows: [
               ['Auf Gehweg oder in Fussgängerzone gefahren', '15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden', '25 €, bis 40 €'],
               ['Zu zweit auf einem Scooter', '10 €', '25 €'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'unverändert'],
               ['Falsch abgestellt', 'behindernd 20 €, gefährdend 30 € (§ 1 StVO)', 'auf Geh- oder Radweg: 55 €, mit Behinderung 70 €'],
             ],

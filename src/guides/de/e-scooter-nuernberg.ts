@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter in Nürnberg mieten: Anbieter, Preise, Sammelparkplätze und was in Altstadt und U-Bahn gilt',
   lede: 'Einen E-Scooter in Nürnberg mietest du ab 18 und ohne Führerschein bei Voi, Dott, Lime oder Bolt; diese vier nennt die Stadt. Du lädst die App des Anbieters, für Voi geht auch NürnbergMOBIL, hinterlegst ein Zahlungsmittel und entsperrst per QR-Code. Voi kostet 0,49 € fürs Entsperren und 0,24 € pro Minute, zehn Minuten also 2,89 € (Stand November 2026); bei Dott, Lime und Bolt zeigt die App den Preis vor dem Entsperren. In der Altstadt und überall innerhalb des Bundesstrassenrings beendest du die Fahrt nur an einem markierten Sammelparkplatz, durch die Fussgängerzone fährst du nicht, und in U-Bahn, Tram und Bus darf kein E-Scooter mit.',
   published: '2026-10-24',
-  updated: '2026-10-25',
+  updated: '2026-12-06',
   city: 'de:Nürnberg',
   sections: [
     {
@@ -83,7 +83,7 @@ const guide: Guide = {
               ['Auf Gehweg oder in Fussgängerzone gefahren', '15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden', '25 €, bis 40 €'],
               ['Zu zweit auf einem Scooter', '10 €', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt; länger als 1 Sekunde rot: 100 €, 1 Punkt', 'Unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'Neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille oder 3,5 ng/ml THC', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'Unverändert'],
               ['Falsch abgestellt', 'Behindernd 20 €, gefährdend 30 € (§ 1 StVO)', 'Unzulässig auf Geh- oder Radweg 55 €, mit Behinderung 70 €'],
             ],

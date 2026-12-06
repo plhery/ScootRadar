@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Ulm: Anbieter, Preise, Parken und Regeln in Ulm und Neu-Ulm',
   lede: 'E-Scooter in Ulm und Neu-Ulm leihst du bei Dott, das seit Juli 2026 die Konzession beider Städte hat: Dott-App laden, registrieren, Scooter suchen, QR-Code scannen, losfahren, ohne Führerschein und laut Dotts Bedingungen erst ab 18. Laut der Konzession kostet die Minute 0,20 € ohne Freischaltgebühr, zehn Minuten also 2 €, und unter anderem ÖPNV-Abonnenten zahlen die Hälfte (Stand November 2026). Du fährst auf Radweg oder Fahrbahn, nicht auf dem Gehweg und nicht durch die Fussgängerzone. In beiden Innenstädten führen die Städte schrittweise Parkverbotszonen ein: Dort beendest du die Fahrt dann nur noch auf ausgewiesenen Parkinseln, die die App zeigt.',
   published: '2026-10-25',
-  updated: '2026-10-25',
+  updated: '2026-12-06',
   city: 'de:Ulm',
   sections: [
     {
@@ -97,7 +97,7 @@ const guide: Guide = {
           list: [
             '**Gehweg oder Fussgängerzone:** 15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden; ab 1. März 2027 25 €, bis 40 €.',
             '**Zu zweit:** 10 €, ab 1. März 2027 25 €. **Ohne Versicherungsplakette:** 40 €.',
-            '**Rote Ampel:** 60 € und ein Punkt, länger als 1 Sekunde rot 100 € und ein Punkt. **Handy in der Hand:** 100 € und ein Punkt; ab März 2027 neu geregelt.',
+            '**Rote Ampel:** 60 € und ein Punkt, länger als 1 Sekunde rot 100 € und ein Punkt. **Handy in der Hand:** 100 € und ein Punkt; ab 1. März 2027 wie beim Radfahren 55 €.',
             '**Alkohol:** ab 0,5 Promille 500 €, zwei Punkte und ein Monat Fahrverbot; ab 1,1 Promille eine Straftat; unter 21 oder in der Probezeit 0,0 Promille.',
             '**Falsch geparkt auf Geh- oder Radweg:** behindernd 20 €, gefährdend 30 €; ab 1. März 2027 55 €, mit Behinderung 70 €.',
           ],

@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Halle (Saale): Bolt, Preise, markierte Abstellflächen und das Verbot in Tram und Bus',
   lede: 'E-Scooter in Halle (Saale) leihst du bei Bolt, dem einzigen Anbieter, den die Stadt nennt: Bolt-App laden, Scooter suchen, QR-Code scannen, losfahren, ab 18 und ohne Führerschein. Den Preis zeigt die App vor dem Entsperren. Du fährst auf Radweg oder Fahrbahn, nicht auf dem Gehweg und nicht durch Fussgängerzonen wie die Leipziger Strasse. Frei abstellen ist laut Stadt nicht vorgesehen: Leih-Scooter gehören auf beantragte Flächen, die der Betreiber farbig markiert. In Strassenbahnen und Bussen der HAVAG darfst du seit Mai 2024 keinen E-Scooter mitnehmen, auch keinen eigenen.',
   published: '2026-10-26',
-  updated: '2026-10-26',
+  updated: '2026-12-06',
   city: 'de:Halle (Saale)',
   sections: [
     {
@@ -88,7 +88,7 @@ const guide: Guide = {
               ['Auf Gehweg oder in Fussgängerzone gefahren', '15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden', '25 €, bis 40 €'],
               ['Zu zweit gefahren', '10 €', '25 €'],
               ['Rote Ampel', '60 € und 1 Punkt; länger als 1 Sekunde rot: 100 € und 1 Punkt', 'Unverändert'],
-              ['Handy in der Hand', '100 € und 1 Punkt', 'Neu geregelt'],
+              ['Handy in der Hand', '100 € und 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'Unverändert'],
               ['Unzulässig auf Geh- oder Radweg geparkt', 'Behindernd 20 €, gefährdend 30 € (§ 1 StVO)', '55 €, mit Behinderung 70 €'],
               ['Ohne gültige Versicherungsplakette', '40 €', 'Unverändert'],

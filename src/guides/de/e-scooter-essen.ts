@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Essen: Anbieter, Preise, Abstellflächen, Sperrzonen und was in der Ruhrbahn gilt',
   lede: 'Einen E-Scooter in Essen leihst du ohne Führerschein bei Dott, Bolt, Lime, Voi oder Ryde, bei Dott, Bolt und Ryde laut deren AGB ab 18. Zehn Minuten kosten im Standardtarif bei Voi 1,80 € und bei Dott 3,50 € (Stand November 2026). In der Innenstadt beendest du die Fahrt seit dem 1. Januar 2026 nur auf einer der rund 54 markierten Abstellflächen, sonst läuft die Miete weiter. In Bussen und Bahnen der Ruhrbahn ist die Mitnahme von E-Scootern seit dem 1. März 2024 untersagt.',
   published: '2026-10-17',
-  updated: '2026-10-26',
+  updated: '2026-12-06',
   city: 'de:Essen',
   sections: [
     {
@@ -97,7 +97,7 @@ const guide: Guide = {
               ['Auf Gehweg oder in Fussgängerzone gefahren', '15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden', '25 €, bis 40 €'],
               ['Zu zweit auf einem Scooter', '10 €', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt', 'unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'unverändert'],
               ['Falsch abgestellt', 'behindernd 20 €, gefährdend 30 € (§ 1 StVO)', 'unzulässig auf Geh- oder Radweg: 55 €, mit Behinderung 70 €'],
             ],

@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Heidelberg: Anbieter, Preise, Abstellflächen und Verbotszonen von der Altstadt bis ins Neuenheimer Feld',
   lede: 'Einen E-Scooter in Heidelberg leihst du in der App von Dott, Voi oder Bolt, den drei Anbietern mit einer Erlaubnis der Stadt bis März 2028: Die App zeigt freie Scooter auf einer Karte, du entsperrst per QR-Code und fährst ohne Führerschein; Dott und Bolt vermieten ab 18. Voi ist günstiger als Dott: Zehn Minuten kosten 2,50 € (0,25 € pro Minute, Entsperren gratis) statt 4,20 € (1 € plus 0,32 € pro Minute), Stand November 2026. In der Altstadt beendest du die Fahrt nur auf markierten Abstellflächen, auf der Neckarwiese bei Dott und Voi gar nicht. In Strassenbahn, Bus und Bergbahn nimmst du keinen Leih-Scooter mit.',
   published: '2026-10-17',
-  updated: '2026-10-25',
+  updated: '2026-12-06',
   city: 'de:Heidelberg',
   sections: [
     {
@@ -91,7 +91,7 @@ const guide: Guide = {
               ['Auf Gehweg oder in Fussgängerzone gefahren', '15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden', '25 €, bis 40 €'],
               ['Zu zweit auf einem Scooter', '10 €', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt', 'unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'unverändert'],
               ['Falsch abgestellt', 'behindernd 20 €, gefährdend 30 € (§ 1 StVO)', 'auf Geh- oder Radweg: 55 €, mit Behinderung 70 €'],
             ],

@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Kiel: Anbieter, Preise, Stationen und warum kein Scooter in Bus oder Fähre darf',
   lede: 'E-Scooter in Kiel leihst du ab 18 und ohne Führerschein bei Bolt, Dott oder Voi. Bolt wirbt deutschlandweit mit «ab 0,15 € pro Minute» plus Entsperrgebühr (Stand 24. Oktober 2026); verbindlich ist der Preis in der App. Du fährst auf dem Radweg, nicht auf dem Gehweg und nicht durch die Fussgängerzone Holstenstrasse; durch städtische Parks schiebst du, denn die Grünflächensatzung verbietet dort Kraftfahrzeuge, und dazu zählen E-Scooter laut Stadt. Steht eine E-Scooter-Station in unmittelbarer Nähe, beendest du die Fahrt laut Stadt dort. In KVG-Busse und auf die Fördefähren darf kein E-Scooter.',
   published: '2026-10-24',
-  updated: '2026-10-25',
+  updated: '2026-12-06',
   city: 'de:Kiel',
   sections: [
     {
@@ -92,7 +92,7 @@ const guide: Guide = {
               ['Nebeneinander gefahren', '15 €, bis 30 €', 'erlaubt, wenn niemand behindert wird'],
               ['Zu zweit auf einem Scooter', '10 €', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt; länger als 1 Sekunde rot 100 €, 1 Punkt', 'unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'unverändert'],
               ['Falsch abgestellt', 'behindernd 20 €, gefährdend 30 €; der Anbieter gibt es an dich weiter', 'unzulässig auf Geh- oder Radweg: 55 €, mit Behinderung 70 €'],
             ],

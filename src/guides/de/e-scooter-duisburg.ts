@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Duisburg: Anbieter, Preise, Parken, Sperrzonen und was bei der DVG gilt',
   lede: 'Einen E-Scooter in Duisburg leihst du ohne Führerschein bei Voi, Dott, Bolt, Lime oder Ryde: App laden, Konto anlegen, Scooter auf der Karte suchen, QR-Code scannen und losfahren. Dott, Bolt und Ryde vermieten ab 18. Voi verlangt in Duisburg 0,18 € pro Minute und nichts fürs Entsperren, zehn Minuten kosten also 1,80 € (Stand November 2026); bei den anderen zeigt die App den Preis vor dem Entsperren. Die Stadt lässt Leih-Scooter wie Fahrräder abstellen, doch Voi sperrt die Rückgabe in der Fussgängerzone rund um die Königstrasse, am Innenhafen und im Landschaftspark. In Bussen und Bahnen der DVG sind E-Scooter laut ADAC seit dem 1. März 2024 verboten.',
   published: '2026-10-25',
-  updated: '2026-10-26',
+  updated: '2026-12-06',
   city: 'de:Duisburg',
   sections: [
     {
@@ -86,7 +86,7 @@ const guide: Guide = {
               ['Auf Gehweg oder in Fussgängerzone gefahren', '15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden', '25 €, bis 40 €'],
               ['Zu zweit auf einem Scooter', '10 €', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt', 'unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'unverändert'],
               ['Falsch abgestellt', 'behindernd 20 €, gefährdend 30 € (§ 1 StVO)', 'unzulässig auf Geh- oder Radweg: 55 €, mit Behinderung 70 €'],
             ],

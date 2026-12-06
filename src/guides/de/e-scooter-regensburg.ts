@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Regensburg: Preise, Abstellflächen in der Altstadt und was an Uni und Bahnhof gilt',
   lede: 'Einen E-Scooter in Regensburg leihst du ohne Führerschein in der App von Lime, Voi, Dott oder Zeus, die die Stadt nennt (Stand November 2025), und entsperrst ihn per QR-Code; Zeus und Dott vermieten erst ab 18. Zeus verlangt je nach Scooter 0 €, 0,50 € oder 1 € fürs Entsperren und immer 0,23 € pro Minute, Voi 0,49 € fürs Entsperren und 0,19 € pro Minute (Stand November 2026): Bis zwölf Minuten fährst du mit einem Zeus ohne Entsperrgebühr am günstigsten, länger mit Voi. In der Altstadt, auf den Wöhrden, in Stadtamhof und am Bahnhof stellst du einen Leih-Scooter seit Juli 2024 nur auf einer der rund 40 markierten Abstellflächen ab, und durch die Fussgängerzone fährst du bis Ende Februar 2027 nicht.',
   published: '2026-10-23',
-  updated: '2026-10-25',
+  updated: '2026-12-06',
   city: 'de:Regensburg',
   sections: [
     {
@@ -93,7 +93,7 @@ const guide: Guide = {
               ['Auf Gehweg oder in Fussgängerzone gefahren', '15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden', '25 €, bis 40 €'],
               ['Zu zweit auf einem Scooter', '10 €', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt; länger als 1 Sekunde rot: 100 €, 1 Punkt', 'Unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'Neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'Unverändert'],
               ['Falsch abgestellt', 'Behindernd 20 €, gefährdend 30 € (§ 1 StVO)', 'Unzulässig auf Geh- oder Radweg 55 €, mit Behinderung 70 €'],
             ],

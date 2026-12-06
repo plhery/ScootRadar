@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Tübingen: Anbieter, Preise und Verbotszonen von der Altstadt bis auf den Schnarrenberg',
   lede: 'Einen E-Scooter in Tübingen leihst du ohne Führerschein in der App von Voi, Bolt oder Dott und entsperrst ihn per QR-Code; Bolt und Dott vermieten ab 18. Voi und Bolt kosten gleich viel, 0,20 € pro Minute ohne Entsperrgebühr, zehn Minuten also 2 € (Stand November 2026); Dotts Preis zeigt die App. In der Fussgängerzone der Altstadt und in Parks und Grünanlagen fährst du nicht und stellst nicht ab, und an Marktplatz, Holzmarkt, Neckarfront und Platanenallee endet bei Voi und Bolt keine Fahrt. Einen eigenen, zusammengeklappten Scooter unter 15 kg nimmt der TüBus kostenlos mit.',
   published: '2026-10-18',
-  updated: '2026-10-24',
+  updated: '2026-12-06',
   city: 'de:Tübingen',
   sections: [
     {
@@ -86,7 +86,7 @@ const guide: Guide = {
               ['Auf Gehweg oder in Fussgängerzone gefahren', '15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden', '25 €, bis 40 €'],
               ['Zu zweit auf einem Scooter', '10 €', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt; länger als 1 Sekunde rot: 100 €, 1 Punkt', 'Unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'Neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'Unverändert'],
               ['Falsch abgestellt', 'Behindernd 20 €, gefährdend 30 € (§ 1 StVO)', 'Unzulässig auf Geh- oder Radweg 55 €, mit Behinderung 70 €'],
             ],

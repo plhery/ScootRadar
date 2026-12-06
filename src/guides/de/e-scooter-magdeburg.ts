@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Magdeburg: Voi, Preise, Parken und die geplanten Stationen',
   lede: 'E-Scooter in Magdeburg leihst du ab 18 und ohne Führerschein bei Voi, dem einzigen Anbieter mit Erlaubnis der Stadt: Voi-App laden, Konto anlegen, Scooter auf der Karte suchen, QR-Code scannen, losfahren. Voi verlangt 0,49 € fürs Entsperren und 0,29 € pro Minute, zehn Minuten kosten also 3,39 € (Stand November 2026). Du fährst auf dem Radweg, nicht auf dem Gehweg und nicht durch Fussgängerzonen wie den Alten Markt oder den Nordabschnitt des Breiten Wegs. Die Fahrt beendest du, wo die App es erlaubt, an Gewässern wie der Elbe laut Stadt nicht. Im Mai 2026 beauftragte der Stadtrat die Oberbürgermeisterin, das freie Abstellen zu untersagen und auf feste Stationen umzustellen.',
   published: '2026-10-26',
-  updated: '2026-10-26',
+  updated: '2026-12-06',
   city: 'de:Magdeburg',
   sections: [
     {
@@ -78,7 +78,7 @@ const guide: Guide = {
               ['Auf Gehweg oder in Fussgängerzone gefahren', '15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden', '25 €, bis 40 €'],
               ['Zu zweit gefahren', '10 €', '25 €'],
               ['Rote Ampel', '60 € und 1 Punkt; länger als 1 Sekunde rot: 100 € und 1 Punkt', 'Unverändert'],
-              ['Handy in der Hand', '100 € und 1 Punkt', 'Neu geregelt'],
+              ['Handy in der Hand', '100 € und 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'Unverändert'],
               ['Unzulässig auf Geh- oder Radweg geparkt', 'Behindernd 20 €, gefährdend 30 € (§ 1 StVO)', '55 €, mit Behinderung 70 €'],
             ],

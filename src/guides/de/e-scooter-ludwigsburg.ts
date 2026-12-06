@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Ludwigsburg: Dott und Zeus bis Silvester, Hubs mit Bonus und kein Scooter im Blühenden Barock',
   lede: 'Einen E-Scooter in Ludwigsburg leihst du bis 31. Dezember 2026 bei Dott oder Zeus, ab 18 und ohne Führerschein; ab 1. Januar 2027 werden laut Stadt Lime und Voi die Leih-Scooter stellen. Du fährst auf dem Radweg, sonst auf der Fahrbahn, nie auf dem Gehweg; über Markt- und Rathausplatz darfst du, wenn dort kein Markt ist. Abstellen kannst du an den Hubs der Stadt, die einen Bonus bringen, oder am Gehwegrand, wenn 2 m frei bleiben.',
   published: '2026-11-24',
-  updated: '2026-11-24',
+  updated: '2026-12-06',
   city: 'de:Ludwigsburg',
   sections: [
     {
@@ -122,7 +122,7 @@ const guide: Guide = {
               ['Auf Gehweg oder in Fussgängerzone gefahren', '15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden', '25 €, bis 40 €'],
               ['Zu zweit auf einem Scooter', '10 €', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt', 'unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'unverändert'],
               ['Falsch abgestellt', 'behindernd 20 €, gefährdend 30 € (§ 1 StVO)', 'unzulässig auf Geh- oder Radweg: 55 €, mit Behinderung 70 €'],
             ],

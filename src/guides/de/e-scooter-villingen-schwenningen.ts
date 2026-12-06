@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Villingen-Schwenningen: Preise, Abstellen in beiden Innenstädten und was in Parks, Bus und Hochschule gilt',
   lede: 'Einen E-Scooter in Villingen-Schwenningen leihst du ab 18 und ohne Führerschein bei Zeus, dem Anbieter, den die Stadt nennt. Laut Datenfeed vom 24. Oktober 2026 kostet eine Fahrt 1 € fürs Entsperren und 0,25 € pro Minute, zehn Minuten also 3,50 €. Du fährst auf dem Radweg oder der Fahrbahn, nicht durch die Fussgängerzonen, nicht auf Gehwegen und nicht auf Parkwegen. Abstellen darfst du wie ein Fahrrad; am Münsterplatz, an der Ringanlage um die Villinger Altstadt und in den Parks lässt dich Zeus laut Feed aber keine Fahrt beenden, an beiden Bahnhöfen schon. In Bus und Bahn darf nur ein eigener Scooter.',
   published: '2026-10-24',
-  updated: '2026-10-24',
+  updated: '2026-12-06',
   city: 'de:Villingen-Schwenningen',
   sections: [
     {
@@ -92,7 +92,7 @@ const guide: Guide = {
               ['Auf Gehweg oder in Fussgängerzone gefahren', '15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden', '25 €, bis 40 €'],
               ['Zu zweit auf einem Scooter', '10 €', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt; länger als 1 Sekunde rot: 100 €, 1 Punkt', 'Unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'Neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'Unverändert'],
               ['Falsch abgestellt', 'Behindernd 20 €, gefährdend 30 € (§ 1 StVO)', 'Unzulässig auf Geh- oder Radweg 55 €, mit Behinderung 70 €'],
             ],

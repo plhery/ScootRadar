@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Wolfsburg: Anbieter, Preise, Parken und was in Autostadt und Allerpark gilt',
   lede: 'Einen E-Scooter in Wolfsburg leihst du in der App von Dott oder Bolt, den beiden Anbietern, die die Stadt an ihren mobiSTATIONEN nennt (Stand November 2026): freien Scooter in der App suchen, per QR-Code entsperren, losfahren. Beide vermieten ab 18, einen Führerschein brauchst du nicht; den Preis zeigt die App, bevor du entsperrst. Du fährst auf Radweg oder Fahrbahn, nicht auf dem Gehweg und nicht durch die Fussgängerzone der Porschestrasse, in Grünanlagen laut Stadt nur auf ausgewiesenen Radwegen. Dein eigener Scooter fährt zusammengeklappt kostenlos im Bus mit, ein Leih-Scooter nicht.',
   published: '2026-10-25',
-  updated: '2026-10-25',
+  updated: '2026-12-06',
   city: 'de:Wolfsburg',
   sections: [
     {
@@ -96,7 +96,7 @@ const guide: Guide = {
               ['Nebeneinander gefahren', '15 €, bis 30 €', 'erlaubt, wenn niemand behindert wird'],
               ['Zu zweit auf einem Scooter', '10 €', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt; länger als 1 Sekunde rot 100 €, 1 Punkt', 'unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'unverändert'],
               ['Falsch abgestellt', 'behindernd 20 €, gefährdend 30 €', 'unzulässig auf Geh- oder Radweg: 55 €, mit Behinderung 70 €'],
             ],

@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Rüsselsheim: Bolt und Dott, 71 Parkzonen und warum kein E-Scooter in den Stadtbus darf',
   lede: 'Einen E-Scooter in Rüsselsheim am Main leihst du ab 18 und ohne Führerschein bei Bolt oder Dott; den Preis zeigt die App, bevor du entsperrst. Du fährst auf dem Radweg, sonst auf der Fahrbahn, aber nicht auf dem Gehweg und nicht durch die Fussgängerzone. Steht eine der 71 Parkzonen in der Nähe, beendest du die Fahrt nur dort; anderswo lässt du auf dem Gehweg 2 m frei. In die Stadtbusse darf kein E-Scooter mit, in die S-Bahn ein eigener, wenn Platz ist.',
   published: '2026-11-24',
-  updated: '2026-11-24',
+  updated: '2026-12-06',
   city: 'de:Rüsselsheim',
   sections: [
     {
@@ -111,7 +111,7 @@ const guide: Guide = {
               ['Auf Gehweg oder in Fussgängerzone gefahren', '15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden', '25 €, bis 40 €'],
               ['Zu zweit auf einem Scooter', '10 €', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt', 'unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'unverändert'],
               ['Falsch abgestellt', 'behindernd 20 €, gefährdend 30 € (§ 1 StVO)', 'unzulässig auf Geh- oder Radweg: 55 €, mit Behinderung 70 €'],
             ],

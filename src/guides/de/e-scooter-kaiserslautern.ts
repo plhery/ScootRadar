@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Kaiserslautern: Dott, Preise, Verbotszonen, der Betzenberg und was in Bus und Bahn gilt',
   lede: 'Einen E-Scooter in Kaiserslautern leihst du in der **Dott-App**: Dott ist der einzige Anbieter, den die Stadt nennt, und vermietet ab 18, ohne Führerschein. Entsperren kostet 1 €, jede Minute 0,41 €, zehn Minuten also 5,10 € und zwanzig 9,20 € (Stand November 2026). In der Fussgängerzone und in Parks darfst du laut Stadt nicht abstellen; rund um Hauptbahnhof und Fritz-Walter-Stadion endet eine Dott-Fahrt nur auf Dotts Abstellzonen. In den Bus darf der Leih-Scooter nicht. Ramstein und Landstuhl liegen ausserhalb von Dotts Gebiet.',
   published: '2026-10-17',
-  updated: '2026-10-17',
+  updated: '2026-12-06',
   city: 'de:Kaiserslautern',
   sections: [
     {
@@ -80,7 +80,7 @@ const guide: Guide = {
               ['Auf Gehweg oder in Fussgängerzone gefahren', '15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden', '25 €, bis 40 €'],
               ['Zu zweit auf einem Scooter', '10 €', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt', 'unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'unverändert'],
               ['Falsch abgestellt', 'behindernd 20 €, gefährdend 30 € (§ 1 StVO)', 'auf Geh- oder Radweg: 55 €, mit Behinderung 70 €'],
             ],

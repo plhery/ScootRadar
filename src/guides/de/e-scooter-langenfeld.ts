@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Langenfeld: Anbieter, Preise, Parkflächen und was an der S-Bahn, im Freizeitpark und im Bus gilt',
   lede: 'Einen E-Scooter in Langenfeld leihst du ohne Führerschein bei Dott oder Lime, laut ihren Bedingungen ab 18. Bei Dott kosten zehn Minuten 4,30 € (Stand November 2026), bei Lime zeigt die App den Preis. Nahe den acht Parkflächen der Stadt, etwa an den S-Bahnhöfen, soll eine Fahrt nur auf der Fläche enden, in Parks und in der Fussgängerzone gar nicht. In den Bus kommt ein Leih-Scooter nicht mit.',
   published: '2026-11-24',
-  updated: '2026-11-24',
+  updated: '2026-12-06',
   city: 'de:Langenfeld',
   sections: [
     {
@@ -131,7 +131,7 @@ const guide: Guide = {
               ['Auf Gehweg oder in Fussgängerzone gefahren', '15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden', '25 €, bis 40 €'],
               ['Zu zweit auf einem Scooter', '10 €', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt', 'unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'unverändert'],
               ['Falsch abgestellt', 'behindernd 20 €, gefährdend 30 € (§ 1 StVO)', 'unzulässig auf Geh- oder Radweg: 55 €, mit Behinderung 70 €'],
             ],

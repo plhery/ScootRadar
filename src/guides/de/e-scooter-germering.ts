@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Germering: Anbieter, Preise, Abstellen am Kleinen Stachus und an den S-Bahnhöfen und was in S-Bahn und Bus gilt',
   lede: 'Einen E-Scooter in Germering leihst du ohne Führerschein bei Lime oder Dott, laut MVV ab 18. Zehn Minuten kosten bei Dott 2,99 € (Stand 25. November 2026), bei Lime zeigt die App den Preis. Rund um den Kleinen Stachus, vor der Stadthalle und in einigen Parks endet keine Fahrt, mit Lime auch nicht an den beiden S-Bahnhöfen. Leih-Scooter dürfen weder in die S-Bahn noch in den Bus.',
   published: '2026-11-24',
-  updated: '2026-11-24',
+  updated: '2026-12-06',
   city: 'de:Germering',
   sections: [
     {
@@ -114,7 +114,7 @@ const guide: Guide = {
               ['Auf Gehweg oder in Fussgängerzone gefahren', '15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden', '25 €, bis 40 €'],
               ['Zu zweit auf einem Scooter', '10 €', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt', 'unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'unverändert'],
               ['Falsch abgestellt', 'behindernd 20 €, gefährdend 30 € (§ 1 StVO)', 'unzulässig auf Geh- oder Radweg: 55 €, mit Behinderung 70 €'],
             ],

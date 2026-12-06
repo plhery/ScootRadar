@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Cottbus: Dott, Go Mobility und die Regeln der Stadt',
   lede: 'Einen E-Scooter in Cottbus leihst du ab 18 und ohne Führerschein bei Dott, das früher Tier hiess, oder beim Lausitzer Anbieter Go Mobility. Go Mobility kostet 1 € fürs Freischalten und 0,30 € pro Minute (Stand November 2026), bei Dott zeigt dir die App den Preis, bevor du entsperrst. Eine eigene Satzung für Leih-Scooter hat die Stadt nicht: Zum Start regelte sie den Verleih mit Kooperationsvereinbarungen, samt Zonen, in denen du nicht parken kannst. In Parks und an Ufern verbietet die Stadtordnung E-Scooter, wo sie nicht eigens vorgesehen sind, im Branitzer Park ganz.',
   published: '2026-11-01',
-  updated: '2026-11-01',
+  updated: '2026-12-06',
   city: 'de:Cottbus',
   sections: [
     {
@@ -82,7 +82,7 @@ const guide: Guide = {
               ['Nebeneinander gefahren', '15 €, bis 30 €', 'erlaubt, wenn niemand behindert wird'],
               ['Zu zweit auf einem Scooter', '10 € (Tatbestandskatalog des KBA)', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt', 'unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'unverändert'],
             ],
           },

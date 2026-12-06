@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Paderborn: Anbieter, Preise, Parken und Verbote',
   lede: 'E-Scooter in Paderborn leihst du laut Stadt bei Voi, Dott und Bolt; sie vermieten erst ab 18, einen Führerschein brauchst du nicht. Voi verlangt laut seinem veröffentlichten Tarif 0,49 € fürs Entsperren und 0,24 € pro Minute, zehn Minuten kosten also 2,89 € (Stand November 2026); Dott und Bolt zeigen ihren Preis in der App. Du fährst auf dem Radweg, sonst auf der Fahrbahn, nicht auf dem Gehweg und nicht durch die Fussgängerzone um Westernstrasse und Marienplatz. Abstellen dürfen die Verleiher laut Stadt nicht in Fussgängerzonen und Parks, an Haltestellen, auf Brücken und auf dem Vorplatz des Hauptbahnhofs; im Inneren Ring gelten die Abstellzonen der App. In die Busse von PaderSprinter darfst du seit 1. April 2024 keinen E-Scooter mehr mitnehmen.',
   published: '2026-10-25',
-  updated: '2026-11-07',
+  updated: '2026-12-06',
   city: 'de:Paderborn',
   sections: [
     {
@@ -94,7 +94,7 @@ const guide: Guide = {
           list: [
             '**Gehweg oder Fussgängerzone:** 15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden; ab 1. März 2027 25 €, bis 40 €.',
             '**Zu zweit:** 10 €, ab 1. März 2027 25 €.',
-            '**Rote Ampel:** 60 € und ein Punkt, länger als 1 Sekunde rot 100 € und ein Punkt. **Handy in der Hand:** 100 € und ein Punkt; ab März 2027 neu geregelt.',
+            '**Rote Ampel:** 60 € und ein Punkt, länger als 1 Sekunde rot 100 € und ein Punkt. **Handy in der Hand:** 100 € und ein Punkt; ab 1. März 2027 wie beim Radfahren 55 €.',
             '**Alkohol:** ab 0,5 Promille 500 €, zwei Punkte und ein Monat Fahrverbot; ab 1,1 Promille eine Straftat.',
             '**Falsch geparkt auf Geh- oder Radweg:** behindernd 20 €, gefährdend 30 €; ab 1. März 2027 55 €, mit Behinderung 70 €.',
           ],

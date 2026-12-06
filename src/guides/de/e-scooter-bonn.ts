@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Bonn: Anbieter, Preise, Parkverbote und was in Parks, am Rhein und in Bus und Bahn gilt',
   lede: 'Einen E-Scooter in Bonn leihst du in der App von Dott, Lime, RideMovi, Ryde oder Voi, ohne Führerschein und in der Regel ab 18. Voi verlangt in Bonn 0,18 € pro Minute ohne Entsperrgebühr (Stand November 2026): Zehn Minuten kosten 1,80 €, zwanzig 3,60 €. Bei Dott, Lime, RideMovi und Ryde zeigt die App den Preis vor dem Entsperren. Du fährst auf dem Radweg oder der Fahrbahn, durch Grünanlagen wie Hofgarten und Rheinaue nur, wo es ausdrücklich erlaubt ist. Abstellen darfst du nicht in der Fussgängerzone rund um Markt und Münsterplatz, am Rheinufer, in Hofgarten, Stadtgarten und Rheinaue und auf Friedhöfen. In Bahnen und Bussen der SWB sind E-Scooter seit März 2024 verboten.',
   published: '2026-10-24',
-  updated: '2026-10-25',
+  updated: '2026-12-06',
   city: 'de:Bonn',
   sections: [
     {
@@ -55,7 +55,7 @@ const guide: Guide = {
               ['Auf Gehweg oder in Fussgängerzone gefahren', '15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden', '25 €, bis 40 €'],
               ['Zu zweit auf einem Scooter', '10 €', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt', 'unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'unverändert'],
               ['Falsch abgestellt', 'behindernd 20 €, gefährdend 30 € (§ 1 StVO)', 'auf Geh- oder Radweg: 55 €, mit Behinderung 70 €'],
             ],

@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Bochum: Anbieter, Preise, Parkverbote und was bei BOGESTRA und VRR gilt',
   lede: 'Einen E-Scooter in Bochum leihst du in der App von Voi, Dott, Bolt, Lime, Ryde oder RideMovi: freien Scooter in der App suchen, per QR-Code entsperren und ohne Führerschein losfahren; Dott, Bolt und Ryde vermieten ab 18. Voi ist günstiger als Dott: Zehn Minuten kosten 1,80 € statt 3,90 € (Stand November 2026). Bei Bolt, Lime und Ryde zeigt die App den Preis, bevor du entsperrst, bei RideMovi nach der Anmeldung. In der Fussgängerzone der City fährst du nicht, in Parks laut Stadt nur auf ausgeschilderten Radwegen, und im Kern der Innenstadt markiert Voi Parkverbotszonen. In Bussen und Bahnen der BOGESTRA sind E-Scooter laut ADAC seit dem 1. April 2024 verboten.',
   published: '2026-10-26',
-  updated: '2026-11-24',
+  updated: '2026-12-06',
   city: 'de:Bochum',
   sections: [
     {
@@ -78,7 +78,7 @@ const guide: Guide = {
               ['Auf Gehweg oder in Fussgängerzone gefahren', '15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden', '25 €, bis 40 €'],
               ['Zu zweit auf einem Scooter', '10 €', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt', 'unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'unverändert'],
               ['Falsch abgestellt', 'behindernd 20 €, gefährdend 30 € (§ 1 StVO)', 'unzulässig auf Geh- oder Radweg: 55 €, mit Behinderung 70 €'],
             ],

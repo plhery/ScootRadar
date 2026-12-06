@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Leipzig: Dott und Voi, Preise, Mobilitätsstationen und was in Innenstadt und Strassenbahn gilt',
   lede: 'Einen E-Scooter in Leipzig leihst du ab 18 und ohne Führerschein bei Dott, früher TIER, oder bei Voi, in deren Apps oder in LeipzigMOVE, der App der Leipziger Verkehrsbetriebe (LVB). In LeipzigMOVE kostet jeder Scooter 1 € fürs Entsperren und 0,22 € pro Minute, in der Dott-App ebenso; zehn Minuten kosten also 3,20 € (Stand 17. Oktober 2026). Abstellen darfst du nur an markierten Stationen, meist Mobilitätsstationen der LVB, und innerhalb des Promenadenrings um die Innenstadt gibt es kaum welche. In Strassenbahnen und Bussen der LVB darf seit dem 1. Mai 2024 kein E-Scooter mehr mit, auch kein eigener.',
   published: '2026-10-17',
-  updated: '2026-10-24',
+  updated: '2026-12-06',
   city: 'de:Leipzig',
   sections: [
     {
@@ -91,7 +91,7 @@ const guide: Guide = {
               ['Auf Gehweg oder in Fussgängerzone gefahren', '15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden', '25 €, bis 40 €'],
               ['Zu zweit auf einem Scooter', '10 €', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt', 'Unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'Neu geregelt, Betrag noch nicht offiziell erläutert'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'Unverändert'],
               ['Falsch abgestellt', 'Behindernd 20 €, gefährdend 30 € (§ 1 StVO)', 'Auf Geh- oder Radweg 55 €, mit Behinderung 70 €'],
             ],

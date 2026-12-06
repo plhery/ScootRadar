@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Pforzheim: Preise, Abstellflächen und Sperrzonen von der Innenstadt bis an Enz und Nagold',
   lede: 'Einen E-Scooter in Pforzheim leihst du ab 18 und ohne Führerschein bei Voi oder Lime, den beiden Anbietern, die die Stadt nennt: Du lädst die App des Anbieters, suchst auf ihrer Karte einen freien Scooter und entsperrst ihn per App. Bei Voi kostet eine Fahrt 0,49 € fürs Entsperren plus 0,24 € pro Minute, zehn Minuten also 2,89 € (Stand November 2026), und Voi vermietet rund um die Uhr. Du fährst auf dem Radweg, sonst auf der Fahrbahn, nicht auf dem Gehweg und nicht durch die Fussgängerzone. In der Innenstadt beendest du die Fahrt seit 21. September 2026 nur auf einer der markierten Abstellflächen, sonst läuft die Uhr weiter.',
   published: '2026-10-24',
-  updated: '2026-10-25',
+  updated: '2026-12-06',
   city: 'de:Pforzheim',
   sections: [
     {
@@ -83,7 +83,7 @@ const guide: Guide = {
               ['Auf Gehweg oder in Fussgängerzone gefahren', '15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden', '25 €, bis 40 €'],
               ['Zu zweit auf einem Scooter', '10 €', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt', 'unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'unverändert'],
               ['Falsch abgestellt', 'behindernd 20 €, gefährdend 30 € (§ 1 StVO)', 'auf Geh- oder Radweg: 55 €, mit Behinderung 70 €'],
             ],

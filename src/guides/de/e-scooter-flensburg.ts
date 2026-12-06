@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Flensburg: Anbieter, Preise, Parken und wann du an der Hafenspitze schiebst',
   lede: 'E-Scooter in Flensburg leihst du ohne Führerschein bei Voi oder Dott, bei Dott laut AGB ab 18. Bei Voi kostet die Fahrt 0,49 € fürs Entsperren und 0,25 € pro Minute (Stand November 2026), Dott zeigt seinen Preis in der App. Du fährst auf dem Radweg, nicht auf dem Gehweg und nicht durch die Fussgängerzone um Holm und Grosse Strasse; dort und in Grünanlagen ist das Fahrtende grundsätzlich gesperrt. An der Hafenspitze schiebst du von April bis Oktober zwischen 10 und 21 Uhr, und in die Busse von Aktiv Bus darf seit März 2024 kein E-Scooter.',
   published: '2026-10-25',
-  updated: '2026-10-25',
+  updated: '2026-12-06',
   city: 'de:Flensburg',
   sections: [
     {
@@ -88,7 +88,7 @@ const guide: Guide = {
               ['Nebeneinander gefahren', '15 €, bis 30 €', 'Erlaubt, wenn niemand behindert wird'],
               ['Zu zweit gefahren', '10 €', '25 €'],
               ['Rote Ampel', '60 € und 1 Punkt; länger als 1 Sekunde rot: 100 € und 1 Punkt', 'Unverändert'],
-              ['Handy in der Hand', '100 € und 1 Punkt', 'Neu geregelt'],
+              ['Handy in der Hand', '100 € und 1 Punkt', '55 €'],
               ['Unzulässig auf Geh- oder Radweg geparkt', 'Behindernd 20 €, gefährdend 30 €', '55 €, mit Behinderung 70 €'],
             ],
           },

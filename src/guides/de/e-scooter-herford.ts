@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Herford: Bolt und Dott, Parkverbote an Aa, Werre und Wall, und was in Bus und Bahn gilt',
   lede: 'Einen E-Scooter in Herford leihst du ab 18 und ohne Führerschein bei Bolt oder Dott; den Preis zeigt die App, bevor du entsperrst. Du fährst auf dem Radweg, sonst auf der Fahrbahn, aber nicht durch die Fussgängerzone. Nicht abstellen darfst du ihn dort, auf dem Wall, direkt an Aa, Werre und Stadtgraben und in Grünanlagen; auf dem Gehweg bleiben 1,50 m frei. In die Stadtbusse darf kein E-Scooter mit.',
   published: '2026-11-24',
-  updated: '2026-11-24',
+  updated: '2026-12-06',
   city: 'de:Herford',
   sections: [
     {
@@ -113,7 +113,7 @@ const guide: Guide = {
               ['Auf Gehweg oder in Fussgängerzone gefahren', '15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden', '25 €, bis 40 €'],
               ['Zu zweit auf einem Scooter', '10 €', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt', 'unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'unverändert'],
               ['Falsch abgestellt', 'behindernd 20 €, gefährdend 30 € (§ 1 StVO)', 'unzulässig auf Geh- oder Radweg: 55 €, mit Behinderung 70 €'],
             ],

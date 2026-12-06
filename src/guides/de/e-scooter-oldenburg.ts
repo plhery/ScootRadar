@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Oldenburg (Oldb.): Bolt, Preise, Parken und was in Bus und Bahn gilt',
   lede: 'E-Scooter in Oldenburg (Oldb.) leihst du ab 18 und ohne Führerschein bei Bolt, dem einzigen Anbieter, den die Stadt nennt; Bolt wirbt bundesweit mit ab 0,15 € pro Minute plus einer kleinen Freischaltungsgebühr (Stand November 2026). Du fährst auf Radweg oder Fahrbahn, nicht auf dem Gehweg und nicht durch die Fussgängerzone. Die mit Bolt vereinbarten Fahr- und Parkverbotszonen betreffen laut Stadt vor allem Grünanlagen, Friedhöfe und Parkhäuser. In die Busse der VWG darf seit dem 1. Juni 2024 kein E-Scooter, in Züge schon.',
   published: '2026-10-26',
-  updated: '2026-10-26',
+  updated: '2026-12-06',
   city: 'de:Oldenburg',
   sections: [
     {
@@ -91,7 +91,7 @@ const guide: Guide = {
               ['Auf Gehweg oder in Fussgängerzone gefahren', '15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden', '25 €, bis 40 €'],
               ['Zu zweit gefahren', '10 €', '25 €'],
               ['Rote Ampel', '60 € und 1 Punkt; länger als 1 Sekunde rot: 100 € und 1 Punkt', 'Unverändert'],
-              ['Handy in der Hand', '100 € und 1 Punkt', 'Neu geregelt'],
+              ['Handy in der Hand', '100 € und 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'Unverändert'],
               ['Unzulässig auf Geh- oder Radweg geparkt', 'Behindernd 20 €, gefährdend 30 € (§ 1 StVO)', '55 €, mit Behinderung 70 €'],
               ['Ohne gültige Versicherungsplakette', '40 €', 'Unverändert'],

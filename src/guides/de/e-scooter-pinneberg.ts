@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Pinneberg: Lime, die Sharing-Richtlinie der Stadt und die Regeln',
   lede: 'Einen E-Scooter in Pinneberg leihst du in der App des Anbieters, etwa bei Lime; ab welchem Alter du mietest, schau in der App nach. Im Mai 2026 stellte die Stadt eine Sharing-Richtlinie vor: Künftig sollen höchstens 300 Leih-Scooter im Stadtgebiet stehen, jeder Anbieter braucht eine Sondernutzungserlaubnis und zahlt 50 € je Roller und Jahr. Auf Grünflächen, in Parks, rund um Schulen und in der Fussgängerzone beendest du laut Stadt keine Fahrt. Durch eine Fussgängerzone fährst du nur, wo ein Schild es erlaubt.',
   published: '2026-11-02',
-  updated: '2026-11-02',
+  updated: '2026-12-06',
   city: 'de:Pinneberg',
   sections: [
     {
@@ -99,7 +99,7 @@ const guide: Guide = {
               ['Nebeneinander gefahren', '15 €, bis 30 €', 'erlaubt, wenn niemand behindert wird'],
               ['Zu zweit auf einem Scooter', '10 € (Tatbestandskatalog des KBA)', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt', 'unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'unverändert'],
             ],
           },

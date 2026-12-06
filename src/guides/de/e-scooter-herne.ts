@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Herne: Anbieter, Preise, Parkzonen und was in Bus, U35 und zur Cranger Kirmes gilt',
   lede: 'Einen E-Scooter in Herne leihst du ab 18 und ohne Führerschein bei Dott, Voi, Lime oder Ryde. Bei Voi kosten zehn Minuten 1,80 € (Stand November 2026), bei den anderen zeigt die App den Preis. Abstellen darfst du fast überall, nur nicht in Parks, an Haltestellen und in den Verbotszonen der App; an sechs Knotenpunkten wie dem Bahnhof Herne gehört der Scooter in die grün markierte Fläche. In Bus, Strassenbahn und U35 fährt er nicht mit.',
   published: '2026-11-24',
-  updated: '2026-11-24',
+  updated: '2026-12-06',
   city: 'de:Herne',
   sections: [
     {
@@ -128,7 +128,7 @@ const guide: Guide = {
               ['Auf Gehweg oder in Fussgängerzone gefahren', '15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden', '25 €, bis 40 €'],
               ['Zu zweit auf einem Scooter', '10 €', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt', 'unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'unverändert'],
               ['Falsch abgestellt', 'behindernd 20 €, gefährdend 30 € (§ 1 StVO)', 'unzulässig auf Geh- oder Radweg: 55 €, mit Behinderung 70 €'],
             ],

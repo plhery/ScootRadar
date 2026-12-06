@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Würzburg: Preise, Fahrverbot in der Fussgängerzone und was an Main, Residenz und Uni gilt',
   lede: 'Einen E-Scooter in Würzburg leihst du ohne Führerschein bei Zeus oder Voi, bei Zeus ab 18: App laden, Scooter auf der Karte suchen, QR-Code scannen, losfahren. Zeus nimmt 1 € fürs Entsperren und 0,25 € pro Minute, Voi 0,49 € und 0,24 € pro Minute (Stand November 2026); zehn Minuten kosten also 3,50 € bei Zeus und 2,89 € bei Voi, das damit günstiger ist. Du fährst auf dem Radweg oder der Fahrbahn, nie durch die Fussgängerzone der Altstadt, über die Alte Mainbrücke, auf Gehwegen oder auf Wegen in Parks. Abstellen darfst du wie ein Fahrrad, aber nicht in der Fussgängerzone, in Grünanlagen und an Haltestellen; bei Zeus endet die Fahrt zudem nicht am Mainufer, am Residenzplatz und im Hofgarten. In Bus und Strassenbahn darf kein E-Scooter mit.',
   published: '2026-10-24',
-  updated: '2026-10-24',
+  updated: '2026-12-06',
   city: 'de:Würzburg',
   sections: [
     {
@@ -93,7 +93,7 @@ const guide: Guide = {
               ['Auf Gehweg oder in Fussgängerzone gefahren', '15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden', '25 €, bis 40 €'],
               ['Zu zweit auf einem Scooter', '10 €', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt; länger als 1 Sekunde rot: 100 €, 1 Punkt', 'Unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'Neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'Unverändert'],
               ['Falsch abgestellt', 'Behindernd 20 €, gefährdend 30 € (§ 1 StVO)', 'Unzulässig auf Geh- oder Radweg 55 €, mit Behinderung 70 €'],
             ],

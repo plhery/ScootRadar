@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Jena: Dott, die Saale, Strassenbahn und Bus und die Regeln der Stadt',
   lede: 'Einen E-Scooter in Jena leihst du ab 18 und ohne Führerschein bei Dott, das früher Tier hiess. Den Preis zeigt dir die App, bevor du entsperrst. Du fährst laut Stadt auf der Strasse und auf Radwegen, nicht auf dem Gehweg und nicht in der Fussgängerzone; ein Schild, das Radfahrer hineinlässt, gilt bis Ende Februar 2027 nicht für dich. Grünflächen, auch in Parks und an Ufern, darfst du laut Verordnung der Stadt weder befahren noch dort parken. In Strassenbahn und Bus schliessen die VMT-Beförderungsbedingungen versicherungspflichtige Fahrzeuge aus, und ein E-Scooter braucht eine Versicherungsplakette.',
   published: '2026-11-02',
-  updated: '2026-11-02',
+  updated: '2026-12-06',
   city: 'de:Jena',
   sections: [
     {
@@ -83,7 +83,7 @@ const guide: Guide = {
               ['Nebeneinander gefahren', '15 €, bis 30 €', 'erlaubt, wenn niemand behindert wird'],
               ['Zu zweit auf einem Scooter', '10 € (Tatbestandskatalog des KBA)', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt', 'unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'unverändert'],
             ],
           },

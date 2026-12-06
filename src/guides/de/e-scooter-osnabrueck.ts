@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Osnabrück: Anbieter, Preise und warum du durch die Fussgängerzone schiebst',
   lede: 'E-Scooter in Osnabrück leihst du ohne Führerschein bei Dott oder Voi: Scooter in der App suchen, QR-Code scannen, losfahren; Dott vermietet ab 18. Bei Voi kostet das Entsperren 0,49 € und die Minute 0,24 €, zehn Minuten also 2,89 € (Stand November 2026); bei Dott zeigt dir die App den Preis vor dem Entsperren. Du fährst auf dem Radweg, nicht auf dem Gehweg und bis Ende Februar 2027 nicht durch die Fussgängerzone, auch abends nicht, wenn dort Räder fahren dürfen. Durch städtische Parks wie den Bürgerpark schiebst du: Die Grünflächensatzung verbietet dort das Fahren mit Kraftfahrzeugen. Zusammengeklappt fährt dein eigener Scooter kostenlos im Bus mit.',
   published: '2026-10-25',
-  updated: '2026-10-25',
+  updated: '2026-12-06',
   city: 'de:Osnabrück',
   sections: [
     {
@@ -87,7 +87,7 @@ const guide: Guide = {
               ['Nebeneinander gefahren', '15 €, bis 30 €', 'Erlaubt, wenn niemand behindert wird'],
               ['Zu zweit gefahren', '10 €', '25 €'],
               ['Rote Ampel', '60 € und 1 Punkt; länger als 1 Sekunde rot: 100 € und 1 Punkt', 'Unverändert'],
-              ['Handy in der Hand', '100 € und 1 Punkt', 'Neu geregelt'],
+              ['Handy in der Hand', '100 € und 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'Unverändert'],
               ['Unzulässig auf Geh- oder Radweg geparkt', 'Behindernd 20 €, gefährdend 30 € (§ 1 StVO)', '55 €, mit Behinderung 70 €'],
             ],

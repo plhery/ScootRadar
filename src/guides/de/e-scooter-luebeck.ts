@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Lübeck: Anbieter, Preise und warum du in der Altstadt nur an Stationen parkst',
   lede: 'E-Scooter in Lübeck leihst du ab 18 und ohne Führerschein bei Voi, Lime oder Ryde, den drei Anbietern, die die Stadtwerke Lübeck nennen: Scooter in der App suchen, QR-Code scannen, losfahren. Bei Voi kosten zehn Minuten 2,89 € (0,49 € zum Entsperren, dann 0,24 € pro Minute, Stand November 2026); bei Lime und Ryde zeigt die App den Preis vor dem Entsperren. Du fährst auf dem Radweg, nicht auf dem Gehweg und nicht durch die Fussgängerzone Breite Strasse. Auf der Altstadtinsel und am Hauptbahnhof beendest du die Fahrt seit Juli 2025 nur an einer der 34 Sharingstationen. Durch die Wallanlagen und andere städtische Parks schiebst du: Die Grünanlagensatzung verbietet dort das Fahren von Kraftfahrzeugen, und dazu zählen E-Scooter. In die Stadtbusse darfst du keinen E-Scooter mitnehmen.',
   published: '2026-10-26',
-  updated: '2026-10-26',
+  updated: '2026-12-06',
   city: 'de:Lübeck',
   sections: [
     {
@@ -89,7 +89,7 @@ const guide: Guide = {
               ['Auf Gehweg oder in Fussgängerzone gefahren', '15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden', '25 €, bis 40 €'],
               ['Zu zweit auf einem Scooter', '10 €', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt; länger als 1 Sekunde rot 100 €, 1 Punkt', 'unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'unverändert'],
               ['Falsch abgestellt', 'behindernd 20 €, gefährdend 30 €', 'unzulässig auf Geh- oder Radweg: 55 €, mit Behinderung 70 €'],
             ],

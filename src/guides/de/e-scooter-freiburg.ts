@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Freiburg: Zeus und Yoio, Preise, Parkzonen und was in der Altstadt gilt',
   lede: 'Einen E-Scooter in Freiburg im Breisgau leihst du in der App von Zeus oder Yoio, ab 18 und ohne Führerschein: freien Scooter in der App suchen, per QR-Code entsperren, losfahren. Zeus ist knapp am günstigsten: Zehn Minuten kosten dort 3,50 €, bei Yoio je nach Scooter 3,59 € oder 3,99 € (Stand November 2026). In der Fussgängerzone der Altstadt darfst du nicht fahren, und beenden kannst du die Fahrt dort ebenso wenig wie in Parks oder näher als 50 m an der Dreisam. Deinen eigenen E-Scooter nimmt die VAG in Strassenbahn und Bus sogar aufgeklappt mit, einen Leih-Scooter nie.',
   published: '2026-10-14',
-  updated: '2026-10-23',
+  updated: '2026-12-06',
   city: 'de:Freiburg im Breisgau',
   sections: [
     {
@@ -102,7 +102,7 @@ const guide: Guide = {
               ['Auf Gehweg oder in Fussgängerzone gefahren', '15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden', '25 €, bis 40 €'],
               ['Zu zweit auf einem Scooter', '10 €', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt', 'unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'unverändert'],
               ['Falsch abgestellt', 'behindernd 20 €, gefährdend 30 € (§ 1 StVO)', 'auf Geh- oder Radweg: 55 €, mit Behinderung 70 €'],
             ],

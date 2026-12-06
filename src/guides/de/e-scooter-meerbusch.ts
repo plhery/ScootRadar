@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Meerbusch: Lime, die Satzung der Stadt und wo keine Fahrt enden darf',
   lede: 'In Meerbusch vermietet Lime E-Scooter; gemietet wird in der App, und ab welchem Alter du mietest, schau in der App nach. Seit März 2025 gilt eine eigene Satzung der Stadt: Jedes Sharing-Angebot braucht auf öffentlichen Strassen eine Sondernutzungserlaubnis. In Park- und Grünanlagen, auf dem Rheindamm, auf Wirtschaftswegen, Spielplätzen, Friedhöfen und Schulhöfen darf laut Satzung keine Fahrt beginnen oder enden. Du fährst auf dem Radweg oder der Fahrbahn, nie auf dem Gehweg.',
   published: '2026-11-02',
-  updated: '2026-11-02',
+  updated: '2026-12-06',
   city: 'de:Meerbusch',
   sections: [
     {
@@ -100,7 +100,7 @@ const guide: Guide = {
               ['Nebeneinander gefahren', '15 €, bis 30 €', 'erlaubt, wenn niemand behindert wird'],
               ['Zu zweit auf einem Scooter', '10 € (Tatbestandskatalog des KBA)', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt', 'unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'unverändert'],
             ],
           },

@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Elmshorn: Lime, die Standorte der Stadt und die Regeln',
   lede: 'Einen E-Scooter in Elmshorn leihst du ab 18 und ohne Führerschein bei Lime, in seiner App oder in der Uber-App. Den Preis zeigt dir die App, bevor du entsperrst. Die Stadt nennt 20 Standorte für E-Scooter, vom Bahnhof bis zum Badepark; zum Start 2022 sperrte sie die Fussgängerzone rund um die Königstrasse, ihre Parks und Gewässer fürs Abstellen. Durch die Fussgängerzone fährst du nicht, und im Stadtbus fährt ein eigener Scooter zusammengeklappt als Handgepäck mit.',
   published: '2026-10-31',
-  updated: '2026-10-31',
+  updated: '2026-12-06',
   city: 'de:Elmshorn',
   sections: [
     {
@@ -84,7 +84,7 @@ const guide: Guide = {
               ['Nebeneinander gefahren', '15 €, bis 30 €', 'erlaubt, wenn niemand behindert wird'],
               ['Zu zweit auf einem Scooter', '10 € (Tatbestandskatalog des KBA)', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt', 'unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'unverändert'],
             ],
           },

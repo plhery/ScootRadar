@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Recklinghausen: Dott, die Abstellflächen der Stadt und die Regeln',
   lede: 'Einen E-Scooter in Recklinghausen leihst du ab 18 und ohne Führerschein bei Dott, das früher Tier hiess: Dott-App laden, Konto anlegen, Scooter auf der Karte suchen, QR-Code scannen, losfahren. Den Preis zeigt dir die App, bevor du entsperrst. Die Stadt hat 2023 elf feste Abstellflächen markiert, zwei davon am Hauptbahnhof; zum Start 2020 wies sie mit den Anbietern Zonen aus, in denen Fahren «nicht erwünscht» und Abstellen nicht möglich war, etwa die Altstadt innerhalb des Wallrings. In die Busse der Vestischen darf kein E-Scooter mit, auch kein eigener.',
   published: '2026-11-01',
-  updated: '2026-11-01',
+  updated: '2026-12-06',
   city: 'de:Recklinghausen',
   sections: [
     {
@@ -94,7 +94,7 @@ const guide: Guide = {
               ['Nebeneinander gefahren', '15 €, bis 30 €', 'erlaubt, wenn niemand behindert wird'],
               ['Zu zweit auf einem Scooter', '10 € (Tatbestandskatalog des KBA)', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt', 'unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'unverändert'],
             ],
           },

@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Dresden: Anbieter, Preise, Rote Zonen und was in Tram, Bus und Fähre gilt',
   lede: 'E-Scooter in Dresden verleihen laut Stadt RideMovi und Bolt; Voi soll «ab Herbst 2026» dazukommen (Stand November 2026). Du mietest in der App des Anbieters: Scooter suchen, QR-Code scannen, losfahren, bei Bolt ab 18 und ohne Führerschein. Den Preis zeigt die App vor dem Entsperren. Du fährst auf Radweg oder Fahrbahn, nicht auf dem Gehweg, und stellst Leih-Scooter nicht in den 15 Roten Zonen der Stadt ab, etwa am Neumarkt, am Altmarkt, an der Prager Strasse und auf mehreren Elbbrücken. Einen eigenen E-Scooter darfst du zusammengeklappt kostenlos in Strassenbahn und Bus mitnehmen.',
   published: '2026-10-26',
-  updated: '2026-10-26',
+  updated: '2026-12-06',
   city: 'de:Dresden',
   sections: [
     {
@@ -94,7 +94,7 @@ const guide: Guide = {
               ['Auf Gehweg oder in Fussgängerzone gefahren', '15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden', '25 €, bis 40 €'],
               ['Zu zweit gefahren', '10 €', '25 €'],
               ['Rote Ampel', '60 € und 1 Punkt; länger als 1 Sekunde rot: 100 € und 1 Punkt', 'Unverändert'],
-              ['Handy in der Hand', '100 € und 1 Punkt', 'Neu geregelt'],
+              ['Handy in der Hand', '100 € und 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'Unverändert'],
               ['Unzulässig auf Geh- oder Radweg geparkt', 'Behindernd 20 €, gefährdend 30 € (§ 1 StVO)', '55 €, mit Behinderung 70 €'],
               ['Ohne gültige Versicherungsplakette', '40 €', 'Unverändert'],

@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Ludwigshafen: Anbieter, Preise, feste Abstellflächen und der Weg über den Rhein nach Mannheim',
   lede: 'Einen E-Scooter in Ludwigshafen leihst du ohne Führerschein bei Bolt, Dott oder Voi, laut ihren Bedingungen ab 18. Voi kostet 0,49 € fürs Entsperren und 0,22 € pro Minute, zehn Minuten also 2,69 € (Stand November 2026); bei Bolt und Dott zeigt die App den Preis. Seit 1. Januar 2024 beendest du eine Fahrt nur an einer der rund 200 Abstellflächen der Stadt, sonst läuft die Miete weiter. In Strassenbahn und Bus nimmst du nur einen kleinen, zusammengeklappten eigenen Scooter mit.',
   published: '2026-11-24',
-  updated: '2026-11-24',
+  updated: '2026-12-06',
   city: 'de:Ludwigshafen am Rhein',
   sections: [
     {
@@ -92,7 +92,7 @@ const guide: Guide = {
               ['Auf Gehweg oder in Fussgängerzone gefahren', '15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden', '25 €, bis 40 €'],
               ['Zu zweit auf einem Scooter', '10 €', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt', 'unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'neu geregelt, Betrag noch offen'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'unverändert'],
               ['Falsch abgestellt', 'behindernd 20 €, gefährdend 30 € (§ 1 StVO)', 'auf Geh- oder Radweg: 55 €, mit Behinderung 70 €'],
             ],

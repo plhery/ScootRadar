@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Neumünster: Dott, die Parks, die SWN-Busse und die Regeln der Stadt',
   lede: 'Einen E-Scooter in Neumünster leihst du ab 18 und ohne Führerschein bei Dott, das früher Tier hiess. Den Preis zeigt dir die App, bevor du entsperrst. Abgestellt wird laut Stadt wie ein Fahrrad, ohne Fussgänger und Rollstuhlfahrer zu behindern. In den städtischen Parks verbietet die Grünflächensatzung von 2025, mit Kraftfahrzeugen zu fahren oder sie abzustellen, und ein E-Scooter zählt laut eKFV dazu. In die Busse der SWN darf seit dem 1. Juli 2024 kein E-Scooter mehr, in den Regionalzug ein eigener, wenn Platz ist.',
   published: '2026-11-02',
-  updated: '2026-11-02',
+  updated: '2026-12-06',
   city: 'de:Neumünster',
   sections: [
     {
@@ -80,7 +80,7 @@ const guide: Guide = {
               ['Nebeneinander gefahren', '15 €, bis 30 €', 'erlaubt, wenn niemand behindert wird'],
               ['Zu zweit auf einem Scooter', '10 € (Tatbestandskatalog des KBA)', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt', 'unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'unverändert'],
             ],
           },

@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Mönchengladbach: Anbieter, Preise, Sperrzonen, Borussia-Park und was in Bus und Bahn gilt',
   lede: 'Einen E-Scooter in Mönchengladbach leihst du ohne Führerschein bei Voi, Dott oder Bolt; Dott und Bolt vermieten ab 18. So geht es: App des Anbieters laden, Konto anlegen, Scooter auf der Karte suchen, QR-Code scannen, losfahren. Voi verlangt in Mönchengladbach 0,49 € fürs Entsperren und 0,24 € pro Minute, zehn Minuten kosten also 2,89 € (Stand November 2026); bei Dott und Bolt zeigt die App den Preis vor dem Entsperren. In Parks und Grünanlagen verbietet die Stadt, Fahrzeuge abzustellen, und Voi sperrt die Rückgabe unter anderem im Bunten Garten, hinter dem Hauptbahnhof und am Borussia-Park. Gehwege, Fussgängerzonen und Busspuren sind tabu. In den Bussen der NEW zählt ein vollständig zusammengeklappter eigener E-Scooter als Handgepäck, ein Leih-Scooter nicht.',
   published: '2026-10-25',
-  updated: '2026-10-26',
+  updated: '2026-12-06',
   city: 'de:Mönchengladbach',
   sections: [
     {
@@ -90,7 +90,7 @@ const guide: Guide = {
               ['Auf Gehweg oder in Fussgängerzone gefahren', '15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden', '25 €, bis 40 €'],
               ['Zu zweit auf einem Scooter', '10 €', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt', 'unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'unverändert'],
               ['Falsch abgestellt', 'behindernd 20 €, gefährdend 30 € (§ 1 StVO)', 'unzulässig auf Geh- oder Radweg: 55 €, mit Behinderung 70 €'],
             ],

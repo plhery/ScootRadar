@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter in Solingen: Dott, Bolt, Preise, Parkregeln, Schloss Burg und was in Bus und Bahn gilt',
   lede: 'Einen E-Scooter in Solingen leihst du ab 18 und ohne Führerschein bei Dott oder Bolt: App laden, Konto anlegen, Scooter auf der Karte suchen, QR-Code scannen, losfahren. Den Preis zeigt dir die App vor dem Entsperren. Du fährst auf Radweg oder Fahrbahn, nicht auf dem Gehweg und nicht durch Fussgängerzonen. Abstellen darfst du dort, wo die App das Fahrtende erlaubt, und so, dass niemand behindert wird; Parks, Wälder, Friedhöfe und Ufer sind nach der Strassenordnung der Stadt für Kraftfahrzeuge tabu. In die Busse der Stadtwerke Solingen darf ein eigener Scooter zusammengeklappt als Handgepäck mit, in die Fernzüge der Bahn ebenso.',
   published: '2026-10-26',
-  updated: '2026-10-26',
+  updated: '2026-12-06',
   city: 'de:Solingen',
   sections: [
     {
@@ -81,7 +81,7 @@ const guide: Guide = {
               ['Auf Gehweg oder in Fussgängerzone gefahren', '15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden', '25 €, bis 40 €'],
               ['Zu zweit gefahren', '10 €', '25 €'],
               ['Rote Ampel', '60 € und 1 Punkt; länger als 1 Sekunde rot: 100 € und 1 Punkt', 'Unverändert'],
-              ['Handy in der Hand', '100 € und 1 Punkt', 'Neu geregelt'],
+              ['Handy in der Hand', '100 € und 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'Unverändert'],
               ['Unzulässig auf Geh- oder Radweg geparkt', 'Behindernd 20 €, gefährdend 30 € (§ 1 StVO)', '55 €, mit Behinderung 70 €'],
               ['Ohne gültige Versicherungsplakette', '40 €', 'Unverändert'],

@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Rheine: Dott, Parkverbote an der Ems, die Fussgängerzone und was in Bus und Bahn gilt',
   lede: 'Einen E-Scooter in Rheine leihst du bei Dott, laut seinen Bedingungen ab 18 und ohne Führerschein; den Preis zeigt die App, bevor du entsperrst. Du fährst auf dem Radweg, sonst auf der Fahrbahn, aber nicht durch die Fussgängerzone mit Emsstrasse und Markt. Nicht abstellen darfst du ihn in Parks, Grünanlagen, auf Friedhöfen und nahe der Ems; auf dem Gehweg bleiben 1,5 m frei. Einen eigenen, zusammengeklappten E-Scooter nehmen die Busse der RVM mit.',
   published: '2026-11-24',
-  updated: '2026-11-24',
+  updated: '2026-12-06',
   city: 'de:Rheine',
   sections: [
     {
@@ -105,7 +105,7 @@ const guide: Guide = {
               ['Auf Gehweg oder in Fussgängerzone gefahren', '15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden', '25 €, bis 40 €'],
               ['Zu zweit auf einem Scooter', '10 €', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt', 'unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'unverändert'],
               ['Falsch abgestellt', 'behindernd 20 €, gefährdend 30 € (§ 1 StVO)', 'unzulässig auf Geh- oder Radweg: 55 €, mit Behinderung 70 €'],
             ],

@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Heilbronn: Preise, Sharingstationen und Parkverbote von der Innenstadt bis zum Neckarbogen',
   lede: 'Einen E-Scooter in Heilbronn leihst du ab 18 und ohne Führerschein bei Dott, laut Stadt derzeit dem einzigen Anbieter: Scooter in der Dott-App suchen, QR-Code scannen, losfahren. Eine Fahrt kostet 1 € zum Entsperren plus 0,44 € pro Minute, zehn Minuten also 5,40 € (Stand November 2026). Du fährst auf dem Radweg, sonst auf der Fahrbahn, nicht auf dem Gehweg. In der Innenstadt, am Hauptbahnhof und im Neckarbogen beendest du die Fahrt nur an einer der blau markierten Sharingstationen.',
   published: '2026-10-23',
-  updated: '2026-10-23',
+  updated: '2026-12-06',
   city: 'de:Heilbronn',
   sections: [
     {
@@ -87,7 +87,7 @@ const guide: Guide = {
               ['Auf Gehweg oder in Fussgängerzone gefahren', '15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden', '25 €, bis 40 €'],
               ['Zu zweit auf einem Scooter', '10 €', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt', 'unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'unverändert'],
               ['Falsch abgestellt', 'behindernd 20 €, gefährdend 30 € (§ 1 StVO)', 'auf Geh- oder Radweg: 55 €, mit Behinderung 70 €'],
             ],

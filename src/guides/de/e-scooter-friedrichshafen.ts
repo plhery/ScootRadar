@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Friedrichshafen: Dott, die Uferpromenade und die Regeln der Stadt',
   lede: 'Einen E-Scooter in Friedrichshafen leihst du ab 18 und ohne Führerschein bei Dott, das früher Tier hiess. Den Preis zeigt dir die App, bevor du entsperrst. Zum Neustart 2023 wählte die Stadt den Anbieter über ein Interessenbekundungsverfahren aus, gab die Fussgängerzone bis auf zwei Strassen frei und liess Stellplätze markieren. Die Uferpromenade am See ist laut Stadt (März 2025) von April bis September allein den Fussgängern vorbehalten.',
   published: '2026-11-02',
-  updated: '2026-11-02',
+  updated: '2026-12-06',
   city: 'de:Friedrichshafen',
   sections: [
     {
@@ -84,7 +84,7 @@ const guide: Guide = {
               ['Nebeneinander gefahren', '15 €, bis 30 €', 'erlaubt, wenn niemand behindert wird'],
               ['Zu zweit auf einem Scooter', '10 € (Tatbestandskatalog des KBA)', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt', 'unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'unverändert'],
             ],
           },

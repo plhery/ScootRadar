@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Göttingen: Yoio, Qick, Lime und Bolt, Preise, Parkverbotszonen und was in der Innenstadt gilt',
   lede: 'Einen E-Scooter in Göttingen leihst du in der App von Yoio, einem Anbieter aus Göttingen, von Qick oder von Lime; auch Bolt führt die Stadt auf seiner Website mit E-Scootern. Du entsperrst per QR-Code und fährst ohne Führerschein; Yoio und Qick vermieten ab 18. Bei Yoio kostet das Entsperren 1 € und die Minute je nach Scooter 0,25 € oder 0,21 €, zehn Minuten also 3,50 € oder 3,10 € (Stand November 2026); bei Qick, Lime und Bolt zeigt die App den Preis, bevor du entsperrst. Du fährst auf dem Radweg oder der Fahrbahn, nie auf dem Gehweg und nie in der Fussgängerzone um Weender Strasse und Markt. Eine Yoio-Fahrt beendest du im Gebiet der App, aber nicht in der Fussgängerzone, auf weiten Teilen des Walls, im Leinepark und direkt vor dem Bahnhofsgebäude.',
   published: '2026-10-24',
-  updated: '2026-10-25',
+  updated: '2026-12-06',
   city: 'de:Göttingen',
   sections: [
     {
@@ -104,7 +104,7 @@ const guide: Guide = {
               ['Auf Gehweg oder in Fussgängerzone gefahren', '15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden', '25 €, bis 40 €'],
               ['Zu zweit auf einem Scooter', '10 €', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt', 'Unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'Neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'Unverändert'],
               ['Falsch abgestellt', 'Behindernd 20 €, gefährdend 30 € (§ 1 StVO)', 'Auf Geh- oder Radweg 55 €, mit Behinderung 70 €'],
             ],

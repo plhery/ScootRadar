@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Bremerhaven: Dott, Bus, Bahn, Weserfähre und die Regeln',
   lede: 'Einen E-Scooter in Bremerhaven leihst du ab 18 und ohne Führerschein bei Dott, das früher Tier hiess. Den Preis zeigt dir die App, bevor du entsperrst. Du fährst auf dem Radweg oder der Fahrbahn, nie auf dem Gehweg. In die Busse von BREMERHAVEN BUS darf laut VBN kein E-Scooter mit, auch kein zusammengeklappter; in den Regionalzug ab dem Hauptbahnhof ein eigener mit FahrradTicket, solange Platz ist.',
   published: '2026-11-02',
-  updated: '2026-11-02',
+  updated: '2026-12-06',
   city: 'de:Bremerhaven',
   sections: [
     {
@@ -97,7 +97,7 @@ const guide: Guide = {
               ['Nebeneinander gefahren', '15 €, bis 30 €', 'erlaubt, wenn niemand behindert wird'],
               ['Zu zweit auf einem Scooter', '10 € (Tatbestandskatalog des KBA)', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt', 'unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'unverändert'],
             ],
           },

@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Laatzen: Bolt, Dott und Voi zwischen Leine-Center, Messebahnhof und Leinemasch',
   lede: 'Einen E-Scooter in Laatzen leihst du ohne Führerschein, vor allem bei Bolt und Dott, laut ihren Bedingungen ab 18. Zehn Minuten kosten bei Voi 2,20 € und bei Dott 2,69 € (Stand 25. November 2026). Feste Parkflächen gibt es nicht: Du stellst am Gehwegrand ab, lässt Haltestellen, Eingänge und Rettungswege frei und beachtest die Verbotszonen der App. Im Park der Sinne fährst du nicht, und in Stadtbahn und Bus darf kein E-Scooter mit.',
   published: '2026-11-24',
-  updated: '2026-11-24',
+  updated: '2026-12-06',
   city: 'de:Laatzen',
   sections: [
     {
@@ -120,7 +120,7 @@ const guide: Guide = {
               ['Auf Gehweg oder in Fussgängerzone gefahren', '15 €, bis 30 € mit Behinderung, Gefährdung oder Schaden', '25 €, bis 40 €'],
               ['Zu zweit auf einem Scooter', '10 €', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt', 'unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'unverändert'],
               ['Falsch abgestellt', 'behindernd 20 €, gefährdend 30 € (§ 1 StVO)', 'unzulässig auf Geh- oder Radweg: 55 €, mit Behinderung 70 €'],
             ],

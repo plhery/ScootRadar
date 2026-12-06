@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Schwerin: Voi, die Promenaden am Wasser, Strassenbahn und Bus und die Regeln der Stadt',
   lede: 'Einen E-Scooter in Schwerin leihst du ab 18 und ohne Führerschein bei Voi; MOIN aus Rostock führt Schwerin auf seiner Seite (Stand November 2025), fehlt aber auf unserer Karte. Den Preis zeigt dir die App, bevor du entsperrst. Du fährst auf dem Radweg oder der Fahrbahn, nicht auf dem Gehweg und nicht durch die Fussgängerzone. Auf öffentlichen Grünflächen, auch auf der Schlosspromenade und den Promenaden am Pfaffenteich und am Strand Zippendorf, verbietet die Satzung der Stadt, mit Kraftfahrzeugen zu fahren oder sie abzustellen, und ein E-Scooter ist eines. In Strassenbahn und Bus der NVS fährt ein eigener «E-Roller» mit ermässigtem Fahrschein mit, zusammengeklappt und bis 15 kg kostenlos.',
   published: '2026-11-02',
-  updated: '2026-11-02',
+  updated: '2026-12-06',
   city: 'de:Schwerin',
   sections: [
     {
@@ -79,7 +79,7 @@ const guide: Guide = {
               ['Nebeneinander gefahren', '15 €, bis 30 €', 'erlaubt, wenn niemand behindert wird'],
               ['Zu zweit auf einem Scooter', '10 € (Tatbestandskatalog des KBA)', '25 €'],
               ['Rote Ampel', '60 €, 1 Punkt', 'unverändert'],
-              ['Handy in der Hand', '100 €, 1 Punkt', 'neu geregelt'],
+              ['Handy in der Hand', '100 €, 1 Punkt', '55 €'],
               ['Ab 0,5 Promille', '500 €, 2 Punkte, 1 Monat Fahrverbot, auch fürs Auto', 'unverändert'],
             ],
           },
