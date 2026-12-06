@@ -116,6 +116,7 @@ import baerumNb from './nb/elsparkesykkel-baerum';
 import newYorkEn from './en/e-scooters-new-york';
 import sanFranciscoEn from './en/e-scooters-san-francisco';
 import heidelbergDe from './de/e-scooter-heidelberg';
+import heidelbergEn from './en/e-scooters-heidelberg';
 import edmontonEn from './en/e-scooters-edmonton';
 import atlantaEn from './en/e-scooters-atlanta';
 import baltimoreEn from './en/e-scooters-baltimore';
@@ -561,6 +562,7 @@ export const GUIDES: readonly Guide[] = [
   newYorkEn,
   sanFranciscoEn,
   heidelbergDe,
+  heidelbergEn,
   edmontonEn,
   atlantaEn,
   baltimoreEn,
