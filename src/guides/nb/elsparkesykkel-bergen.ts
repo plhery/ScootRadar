@@ -8,9 +8,9 @@ const guide: Guide = {
   title: 'Elsparkesykkel Bergen 2026: Ryde, Lime, RideMovi og regler',
   description: 'Elsparkesykkel i Bergen: Ryde, Lime og RideMovi. Ryde koster 10,90 kr + 2,50 kr/min. Stengt kl. 23–05 i helgenettene, parkering og forbud på Bryggen.',
   headline: 'Elsparkesykkel i Bergen: Ryde, Lime og RideMovi, nattestenging, parkering og forbudssoner',
-  lede: 'Vil du leie elsparkesykkel i Bergen, velger du mellom Ryde, Lime og RideMovi, som har kommunens tillatelse fra 1. april 2026 til og med 31. mars 2027. Ryde koster 10,90 kr å låse opp og 2,50 kr per minutt, så 10 minutter koster 35,90 kr (per november 2026); Lime og RideMovi bestemmer prisen selv, og du ser den i appen. Alle tre stenger kl. 23 natt til lørdag og natt til søndag og åpner igjen kl. 05. Forskriften stenger også kl. 01–05 de andre nettene, men Rydes egne åpningstider har bare helgestengingen. I indre sentrum parkerer du bare på oppmerkede plasser, og på Bryggen, Torgallmenningen og Festplassen kan du ikke kjøre en leid elsparkesykkel.',
+  lede: 'Vil du leie elsparkesykkel i Bergen, velger du mellom Ryde, Lime og RideMovi, som har kommunens tillatelse fra 1. april 2026 til og med 31. mars 2027. Ryde koster 10,90 kr å låse opp og 2,50 kr per minutt, så 10 minutter koster 35,90 kr (per desember 2026); Lime og RideMovi bestemmer prisen selv, og du ser den i appen. Alle tre stenger kl. 23 natt til lørdag og natt til søndag og åpner igjen kl. 05. Forskriften stenger også kl. 01–05 de andre nettene, men Rydes egne åpningstider har bare helgestengingen. I indre sentrum parkerer du bare på oppmerkede plasser, og på Bryggen, Torgallmenningen og Festplassen kan du ikke kjøre en leid elsparkesykkel.',
   published: '2026-10-28',
-  updated: '2026-10-28',
+  updated: '2026-12-06',
   city: 'no:Bergen',
   sections: [
     {
@@ -19,18 +19,18 @@ const guide: Guide = {
         'Bergen kommune har gitt tillatelse til tre operatører: **Ryde, Lime og RideMovi**. Tillatelsene gjelder fra 1. april 2026 til og med 31. mars 2027. De varer ett år, ikke to som før, så kommunen kan samordne dem med en ny bysykkelordning fra 2027.',
         'Utleieforskriften fra 2022 deler Bergen i fire soner. Den setter et tak på 900 kjøretøy i sone 1, indre sentrum, og 1500 i sone 2, bygatesonen rundt, fordelt likt mellom operatørene. Kommunen kan endre taket, og 19. november 2025 skrev den at taket i sone 1 skulle ned til 750 fra 28. november. Lenger ut setter forskriften ikke noe tak.',
         'Ifølge kommunen var det over 9500 elsparkesykler i Bergen i september 2026, i alle bydeler unntatt Arna.',
-        '[Kartet over Bergen](map:no:Bergen) viste rundt 6800 elsparkesykler kl. 18.50 onsdag 28. oktober 2026: rundt 4700 fra Ryde og 2100 fra Lime.',
+        '[Kartet over Bergen](map:no:Bergen) viser elsparkesyklene til alle tre operatørene.',
         '[Askøy](map:no:Askøy), [Sotra](guide:sotra) og [Knarvik](guide:knarvik) er egne byer på kartet, med Voi.',
       ],
     },
     {
       heading: 'Hva koster det å leie elsparkesykkel i Bergen?',
       blocks: [
-        '**Ryde** koster 10,90 kr å låse opp og 2,50 kr per minutt, ifølge Rydes åpne data for Bergen (per november 2026). 10 minutter koster da 35,90 kr og 20 minutter 60,90 kr. Lime og RideMovi bestemmer prisen selv, skriver kommunen, og den ser du i appen før du låser opp.',
+        '**Ryde** koster 10,90 kr å låse opp og 2,50 kr per minutt, ifølge Rydes åpne data for Bergen (per desember 2026). 10 minutter koster da 35,90 kr og 20 minutter 60,90 kr. Lime og RideMovi bestemmer prisen selv, skriver kommunen, og den ser du i appen før du låser opp.',
         'Rydes vilkår for Norge sier at du betaler for hvert påbegynte minutt, og at turen kan avsluttes automatisk etter 60–65 minutter. Tar du sparkesykkelen ut av driftsområdet, kan det koste opptil 500 kr ekstra.',
         {
           table: {
-            caption: 'Operatørene i Bergen (28. oktober 2026)',
+            caption: 'Operatørene i Bergen (desember 2026)',
             head: ['Operatør', 'Farge', 'Aldersgrense', 'Kundeservice'],
             rows: [
               ['Ryde', 'Grønn', '16 år', '67 79 26 44, mandag–fredag kl. 09–15'],
@@ -47,7 +47,7 @@ const guide: Guide = {
       heading: 'Når stenger Ryde og Lime i Bergen? Natt og vinter',
       blocks: [
         'Utleien i Bergen er stengt **fra kl. 23 til 05 natt til lørdag og natt til søndag**, altså fra fredag og lørdag kveld. Det er kommunen som bestemmer det, i utleieforskriften § 11, så det gjelder Ryde, Lime og RideMovi likt.',
-        'Den samme paragrafen stenger utleien kl. 01–05 natt til hverdager, og sier at kommunen kan oppheve nattestengingen hvis den mener det er forsvarlig. Kommunens nettside, oppdatert 7. oktober 2026, nevner bare natt til lørdag og natt til søndag, og Rydes åpningstider i Entur stenger også bare de to nettene (per november 2026). Skal du kjøre etter kl. 01 en hverdag, sjekk appen.',
+        'Den samme paragrafen stenger utleien kl. 01–05 natt til hverdager, og sier at kommunen kan oppheve nattestengingen hvis den mener det er forsvarlig. Kommunens nettside, oppdatert 7. oktober 2026, nevner bare natt til lørdag og natt til søndag, og Rydes åpningstider i Entur stenger også bare de to nettene (per desember 2026). Skal du kjøre etter kl. 01 en hverdag, sjekk appen.',
         'Bystyret vedtok **en ny utleieforskrift 17. juni 2026**, men den gjelder bare nye tillatelser. For Ryde, Lime og RideMovi gjelder forskriften fra 2022. Etter den nye er utleien stengt kl. 23–05 natt til lørdag, søndag og røde dager, og kommunen kan stenge kl. 01–05 de andre nettene hvis den mener det er nødvendig. Den gamle forskriften oppheves når de nye tillatelsene starter, og senest 31. mars 2028.',
         'Den nye forskriften gir plass til høyst to operatører, valgt etter konkurranse, for tre år med mulighet for to til, og setter taket i sone 1 til 750.',
         'Forskriften har ingen fast vintersesong. Kommunen kan kreve at utleien stanser på dager med snø og is, og operatørene skal fjerne sparkesyklene når det trengs for vinterdriften. Når operatørene stenger i andre byer, står i guiden om [åpningstider for elsparkesykkel](guide:opening-hours).',
@@ -83,7 +83,7 @@ const guide: Guide = {
           ],
         },
         'Kommunen skrev 19. november 2025 at alle saktesoner i sentrum fra 20. november skulle ha maks 12 km/t fra kl. 07.30 til 20, og 9 km/t på lørdager fra kl. 09 til 18. Sonene gjelder bare leide sparkesykler, for private kan ikke styres digitalt, skriver kommunen.',
-        'Alle sonene ser du i [kommunens kart over parkering og soner](https://www.bergenskart.no/portal/apps/sites/#/bergenskart/app/64eef270a9834ac089dca4d4b217208e). Der står det fortsatt plasser på Festplassen og nord på Torgallmenningen, men de ligger i forbudssonene fra 18. mai 2026. Siden 29. oktober 2026 tegner også ScootRadar-kartet disse sonene fra kommunens kart når du zoomer inn, med Bergen kommune som kilde: 176 parkeringsplasser, 149 soner med parkeringsforbud, 74 saktesoner og 373 soner med kjøreforbud.',
+        'Alle sonene ser du i [kommunens kart over parkering og soner](https://www.bergenskart.no/portal/apps/sites/#/bergenskart/app/64eef270a9834ac089dca4d4b217208e). Der står det fortsatt plasser på Festplassen og nord på Torgallmenningen, men de ligger i forbudssonene fra 18. mai 2026. Siden 29. oktober 2026 tegner også ScootRadar-kartet disse sonene fra kommunens kart når du zoomer inn, med Bergen kommune som kilde.',
       ],
     },
     {
@@ -112,7 +112,7 @@ const guide: Guide = {
             '**Flesland:** Bybanens linje 1 går helt til Bergen lufthavn og stopper i underetasjen av terminalen, skriver Avinor.',
           ],
         },
-        '**Bergen Bysykkel** driftes av UIP Bauer Media Outdoor Norge AS. Stasjonene er åpne fra kl. 05 til 24, og betaler du per tur, koster det 3 kr å låse opp, med den første timen inkludert (28. oktober 2026). Syklene har ingen motor, og få velger å sykle oppover, skriver kommunen. Bysyklene ser du i Bergen Bysykkel-appen, ikke på kartet.',
+        '**Bergen Bysykkel**, som ble driftet av UIP Bauer Media Outdoor Norge AS, la ned driften **1. november 2026**, og sykler og stasjoner tas bort fra gatene. Kommunen skriver at elektriske bysykler skal erstatte dem i løpet av 2027: operatører av elsparkesykler og elsykler kunne søke om konsesjon til 9. november 2026, og to får konsesjon.',
       ],
     },
     {
@@ -142,7 +142,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Når stenger Ryde i Bergen?',
-      answer: 'Ryde stenger kl. 23 natt til lørdag og natt til søndag og åpner igjen kl. 05, og det gjelder Lime og RideMovi også. De andre nettene er Rydes egne åpningstider døgnåpne (per november 2026), men forskriften stenger kl. 01–05 natt til hverdager, så sjekk appen hvis du skal kjøre sent en hverdag.',
+      answer: 'Ryde stenger kl. 23 natt til lørdag og natt til søndag og åpner igjen kl. 05, og det gjelder Lime og RideMovi også. De andre nettene er Rydes egne åpningstider døgnåpne (per desember 2026), men forskriften stenger kl. 01–05 natt til hverdager, så sjekk appen hvis du skal kjøre sent en hverdag.',
     },
     {
       question: 'Hvilke elsparkesykler kan jeg leie i Bergen?',
@@ -150,7 +150,7 @@ const guide: Guide = {
     },
     {
       question: 'Hva koster det å leie elsparkesykkel i Bergen?',
-      answer: 'Hos Ryde koster det 10,90 kr å låse opp og 2,50 kr per minutt (per november 2026), så 10 minutter koster 35,90 kr og 20 minutter 60,90 kr. Lime og RideMovi bestemmer prisen selv, og den ser du i appen før du låser opp.',
+      answer: 'Hos Ryde koster det 10,90 kr å låse opp og 2,50 kr per minutt (per desember 2026), så 10 minutter koster 35,90 kr og 20 minutter 60,90 kr. Lime og RideMovi bestemmer prisen selv, og den ser du i appen før du låser opp.',
     },
     {
       question: 'Kan jeg kjøre elsparkesykkel på Bryggen og Torgallmenningen?',
@@ -167,7 +167,7 @@ const guide: Guide = {
   ],
   sources: [
     { title: 'Lovdata: Bergens utleieforskrift (2022, endret 17. desember 2025)', url: 'https://lovdata.no/dokument/LF/forskrift/2022-03-30-521' },
-    { title: 'Lovdata: Bergens nye utleieforskrift (17. juni 2026)', url: 'https://lovdata.no/dokument/LF/forskrift/2026-06-17-1345' },
+    { title: 'Lovdata: Bergens nye utleieforskrift (17. juni 2026, endret 27. oktober 2026)', url: 'https://lovdata.no/dokument/LF/forskrift/2026-06-17-1345' },
     { title: 'Bergen kommune: Elsparkesykler i Bergen (oppdatert 7. oktober 2026)', url: 'https://www.bergen.kommune.no/innbyggerhjelpen/vann-vei-og-trafikk/vei-transport-og-parkering/sykkel/elsparkesykler-i-bergen' },
     { title: 'Bergen kommune: Ryde, Lime og RideMovi får leie ut elsparkesykler (16. februar 2026)', url: 'https://www.bergen.kommune.no/hvaskjer/bymiljo/ryde-lime-og-ridemovi-far-leie-ut-elsparkesykler-i-bergen' },
     { title: 'Bergen kommune: Strammer inn på bruken av elektriske løperhjul (19. november 2025)', url: 'https://www.bergen.kommune.no/hvaskjer/bymiljo/strammer-inn-pa-bruken-av-elektriske-loperhjul' },
@@ -177,7 +177,8 @@ const guide: Guide = {
     { title: 'Bergen kommune: Kart over parkeringsarealer og reguleringssoner', url: 'https://www.bergenskart.no/portal/apps/sites/#/bergenskart/app/64eef270a9834ac089dca4d4b217208e' },
     { title: 'Ryde: Vilkår for Norge', url: 'https://www.ryde-technology.com/terms-conditions-norway' },
     { title: 'RideMovi: Felles regler for brukere under 18', url: 'https://www.ridemovi.com/under-18/' },
-    { title: 'Bergen Bysykkel: Kjøp produkt', url: 'https://bergenbysykkel.no/kjop' },
+    { title: 'Bergen Bysykkel: Bergen Bysykkel har lagt ned driften 1. november', url: 'https://bergenbysykkel.no/' },
+    { title: 'Bergen kommune: Farvel bysykkel, god dag elsykkel (6. november 2026)', url: 'https://www.bergen.kommune.no/hvaskjer/bymiljo/farvel-bysykkel-god-dag-elsykkel' },
     { title: 'Fløibanen: Ofte stilte spørsmål', url: 'https://www.floyen.no/floibanen/ofte-stilte-sporsmal' },
     { title: 'UiB: Hvordan komme seg til campus?', url: 'https://www4.uib.no/for-studenter/studiestart/hvordan-komme-seg-til-campus' },
     { title: 'Vy: Sykkel på toget', url: 'https://www.vy.no/reis-med-vy/om-bord-pa-toget/sykkel-pa-toget' },
