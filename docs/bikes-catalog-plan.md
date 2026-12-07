@@ -910,11 +910,17 @@ cache's reader at 00:22 UTC on 7 December: 1,749 bikes at 642 stations in 36 are
   so the catalog names those towns for them (`bikesOnlyProblem`). Pristina's 84 bikes carry no station in the feed
   and are shown as free bikes, where they are.
 - **Left out.** Ravne na Koroškem (`cx`, 47 bikes at 11 stations) and Šempeter pri Gorici (`ce`, 35 at 5), where no
-  station rents in December; the places of MV-Rad's 46 other stations and AW-bike's 9, none with 20 bikes; a
-  one-area system's strays stay in its feed and are counted with its town (Kunovice with Uherské Hradiště). Not in
-  this batch: westBike in Heinsberg (five towns under 20 bikes), Eifel e-Bike (36 bikes over 55 stations), nextbike
-  Croatia's scattered `hr`, Essen's Stadtlastenrad (`mr`, 20 cargo bikes), and the company schemes (SAP in Walldorf, Roche, Amprion, LVR,
-  Graben).
+  station rents in December; the places of MV-Rad's 46 other stations and AW-bike's 9, none with 20 bikes.
+  Kunovice's stations lie in Uherské Hradiště's box and count with it. Not in this batch: Essen's Stadtlastenrad
+  (`mr`, 20 cargo bikes) and the company schemes (SAP in Walldorf, Roche, Amprion, LVR, Graben).
+- **The last three shares over 20 bikes**, later on 7 December, their towns with 10 bikes, read through the cache's
+  reader at 10:49 UTC, 105 bikes at 41 stations: westBike in the Kreis Heinsberg (`nextbike_de_gh`, 72 bikes at 20
+  stations: Geilenkirchen 17, Heinsberg 14, Hückelhoven 11, and Wegberg 17 and Erkelenz 13, whose middles are in the
+  box of Mönchengladbach's scooters and which the catalog names for that town, two areas of one name as Washington's);
+  Eifel e-Bike (`nextbike_de_eb`) in Euskirchen, 14 bikes at 14 stations, its other 24 bikes standing at 41 stations
+  in some 26 villages of the district, none with more than 5; and nextbike Croatia (`nextbike_hr_hr`) in Vrbovec, 10
+  bikes at 3 stations, and Vodnjan, 9 at 4, its other 24 bikes in nine places from Vela Luka to Suhopolje. Six new
+  towns of bikes alone (486 where there were 480).
 - **What a rider sees.** As the Dutch towns above: on the website now, with Bikes chosen; in the apps, which know
   nextbike, the bikes and stations wherever the map is, and the new towns in search and coverage from the next build
   of each. How often each town's map is opened is on Grafana, "Map requests by town, last 7 days"

@@ -6308,6 +6308,113 @@
       "bikeStations": true
     },
     {
+      "id": "nextbike_de_gh",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Geilenkirchen",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        50.9641,
+        6.1236
+      ],
+      "bounds": {
+        "south": 50.9562,
+        "north": 51.1494,
+        "west": 6.0845,
+        "east": 6.3282
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_gh/gbfs.json",
+      "areas": [
+        {
+          "city": "Geilenkirchen",
+          "center": [
+            50.9641,
+            6.1236
+          ],
+          "bounds": {
+            "south": 50.9562,
+            "north": 50.9776,
+            "west": 6.1018,
+            "east": 6.153
+          }
+        },
+        {
+          "city": "Mönchengladbach",
+          "center": [
+            51.1403,
+            6.2795
+          ],
+          "bounds": {
+            "south": 51.1152,
+            "north": 51.1494,
+            "west": 6.1876,
+            "east": 6.2875
+          }
+        },
+        {
+          "city": "Mönchengladbach",
+          "center": [
+            51.0804,
+            6.3144
+          ],
+          "bounds": {
+            "south": 51.0528,
+            "north": 51.0877,
+            "west": 6.2668,
+            "east": 6.3282
+          }
+        },
+        {
+          "city": "Heinsberg",
+          "center": [
+            51.0616,
+            6.0965
+          ],
+          "bounds": {
+            "south": 51.0542,
+            "north": 51.0674,
+            "west": 6.0845,
+            "east": 6.1152
+          }
+        },
+        {
+          "city": "Hückelhoven",
+          "center": [
+            51.0551,
+            6.2259
+          ],
+          "bounds": {
+            "south": 51.0289,
+            "north": 51.0638,
+            "west": 6.2115,
+            "east": 6.2806
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_de_eb",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Euskirchen",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        50.6435,
+        6.7923
+      ],
+      "bounds": {
+        "south": 50.6,
+        "north": 50.6733,
+        "west": 6.7496,
+        "east": 6.8548
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_eb/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
       "id": "ryde_app_de_aachen",
       "provider": "ryde",
       "city": "Aachen",

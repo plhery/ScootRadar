@@ -221,6 +221,54 @@
       "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_zd/gbfs.json",
       "bikesOnly": true,
       "bikeStations": true
+    },
+    {
+      "id": "nextbike_hr_hr",
+      "country": "HR",
+      "provider": "nextbike",
+      "city": "Vrbovec",
+      "timeZone": "Europe/Zagreb",
+      "center": [
+        45.8826,
+        16.4106
+      ],
+      "bounds": {
+        "south": 44.9266,
+        "north": 45.8899,
+        "west": 13.7914,
+        "east": 16.4244
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_hr/gbfs.json",
+      "areas": [
+        {
+          "city": "Vrbovec",
+          "center": [
+            45.8826,
+            16.4106
+          ],
+          "bounds": {
+            "south": 45.8696,
+            "north": 45.8899,
+            "west": 16.4018,
+            "east": 16.4244
+          }
+        },
+        {
+          "city": "Vodnjan",
+          "center": [
+            44.9676,
+            13.8558
+          ],
+          "bounds": {
+            "south": 44.9266,
+            "north": 44.9721,
+            "west": 13.7914,
+            "east": 13.9481
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "bikeStations": true
     }
   ]
 }
