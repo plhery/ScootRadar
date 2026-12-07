@@ -18,7 +18,7 @@ ONDE FUNCIONA
 As trotinetes de 39 operadores, em mais de 1000 cidades e vilas de 59 países: Portugal, Espanha, França, Suíça, Alemanha, Itália, Reino Unido, Bélgica, Polónia, Noruega, Suécia, Finlândia e outros países da Europa; Estados Unidos e Canadá; Brasil, Chile e México; Japão e Coreia do Sul; Israel, Turquia, Nova Zelândia e outros. Entre elas estão Lisboa, Berlim, Oslo, Tóquio, Chicago, Santiago do Chile, Roma, São Paulo, Estocolmo, Seul e Zurique. Onde nenhum operador publica os dados, o mapa avisa e indica as cidades mais próximas que os têm.
 
 PRIVACIDADE DE RAIZ
-Sem conta e sem anúncios. A sua localização é usada no seu iPhone, para centrar o mapa e calcular os tempos a pé; o servidor só recebe a parte do mapa que está a ver. As estatísticas de utilização anónimas podem ser desativadas nas Definições.
+Sem conta e sem anúncios. A sua localização é usada no seu iPhone, para centrar o mapa e calcular os tempos a pé; o servidor só recebe a parte do mapa que está a ver. As estatísticas de utilização podem ser desativadas nas Definições.
 
 E AINDA
 • Aspeto claro e escuro, e os mapas Padrão, Simples e Satélite

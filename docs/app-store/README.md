@@ -21,7 +21,7 @@ in `screenshots/<locale>/`.
 | Privacy policy URL | https://scootradar.com/privacy |
 | Accessibility URL | https://scootradar.com/accessibility (see Accessibility) |
 | Copyright | 2026 Paul-Louis Hery |
-| Version | 1.5.7 |
+| Version | 1.5.8 |
 | Devices | iPhone and iPad (`TARGETED_DEVICE_FAMILY = "1,2"`), iOS 26 or newer. iPhones keep the app upright; iPads turn it every way |
 | Export compliance | `ITSAppUsesNonExemptEncryption = NO` in the build: the app only uses HTTPS through Apple's APIs |
 | Sign-in for review | none: the app has no accounts |
@@ -53,10 +53,11 @@ code and the backends say why each type is there:
 | Search History | App Functionality | No | No | Address text goes through the server to Geoapify (and Photon as a fallback), which keep it up to 24 hours. |
 | Usage Data › Product Interaction | Analytics | No | No | Screen views and named actions to the self-hosted Umami (`docs/analytics.md`); on by default, off under Settings › About › Privacy. |
 | Diagnostics › Other Diagnostic Data | Analytics, App Functionality | No | No | Generic failure events in Umami, and the server's own error reports in Sentry. |
+| Identifiers › Device ID | Analytics | No | No | From 1.5.8, a random install ID sent with each Umami event, so that a rider who comes back is counted once (Desk [574]): made on the phone, kept out of backups, replaced after 13 months and deleted when Settings › About › Privacy is turned off. It is joined to no account, name or advertising ID (Desk [593], 6 December 2026). |
 
 Not collected: contact info, health, financial info, contacts, user content,
-browsing history, identifiers (no IDFA, no persistent user ID), purchases,
-sensitive info. `ios/ScootRadar/PrivacyInfo.xcprivacy` declares the same, with
+browsing history, the advertising identifier (no IDFA), purchases, sensitive
+info. `ios/ScootRadar/PrivacyInfo.xcprivacy` declares the same, with
 no tracking domains, and the required-reason APIs the app calls: UserDefaults
 (`CA92.1`) and the system uptime (`35F9.1`, for time between events). The app
 links no third-party SDK.
