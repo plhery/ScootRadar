@@ -6100,6 +6100,214 @@
       "bikeStations": true
     },
     {
+      "id": "nextbike_de_ev",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Friedrichsdorf",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        50.2578,
+        8.6463
+      ],
+      "bounds": {
+        "south": 50.2394,
+        "north": 50.2797,
+        "west": 8.6276,
+        "east": 8.683
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ev/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_de_lc",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Leipzig",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        51.3994,
+        12.218
+      ],
+      "bounds": {
+        "south": 51.3837,
+        "north": 51.4095,
+        "west": 12.1769,
+        "east": 12.2505
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_lc/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_de_wd",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Hamburg",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        53.3606,
+        10.208
+      ],
+      "bounds": {
+        "south": 53.3259,
+        "north": 53.3844,
+        "west": 10.1784,
+        "east": 10.2454
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_wd/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_de_rh",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Remagen",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        50.5639,
+        7.2493
+      ],
+      "bounds": {
+        "south": 50.5337,
+        "north": 50.5823,
+        "west": 7.0898,
+        "east": 7.2807
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_rh/gbfs.json",
+      "areas": [
+        {
+          "city": "Remagen",
+          "center": [
+            50.5639,
+            7.2493
+          ],
+          "bounds": {
+            "south": 50.5337,
+            "north": 50.5823,
+            "west": 7.2103,
+            "east": 7.2807
+          }
+        },
+        {
+          "city": "Bad Neuenahr-Ahrweiler",
+          "center": [
+            50.5414,
+            7.1103
+          ],
+          "bounds": {
+            "south": 50.536,
+            "north": 50.5518,
+            "west": 7.0898,
+            "east": 7.152
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_de_um",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Prora",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        54.4513,
+        13.5691
+      ],
+      "bounds": {
+        "south": 53.266,
+        "north": 54.4558,
+        "west": 12.7877,
+        "east": 14.0522
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_um/gbfs.json",
+      "areas": [
+        {
+          "city": "Prora",
+          "center": [
+            54.4513,
+            13.5691
+          ],
+          "bounds": {
+            "south": 54.4468,
+            "north": 54.4558,
+            "west": 13.5614,
+            "east": 13.5768
+          }
+        },
+        {
+          "city": "Pasewalk",
+          "center": [
+            53.5044,
+            13.9904
+          ],
+          "bounds": {
+            "south": 53.494,
+            "north": 53.5215,
+            "west": 13.9807,
+            "east": 14.0017
+          }
+        },
+        {
+          "city": "Torgelow",
+          "center": [
+            53.6343,
+            14.016
+          ],
+          "bounds": {
+            "south": 53.6245,
+            "north": 53.6477,
+            "west": 14.0015,
+            "east": 14.0522
+          }
+        },
+        {
+          "city": "Mirow",
+          "center": [
+            53.2783,
+            12.8161
+          ],
+          "bounds": {
+            "south": 53.266,
+            "north": 53.2945,
+            "west": 12.7877,
+            "east": 12.8314
+          }
+        },
+        {
+          "city": "Lubmin",
+          "center": [
+            54.1371,
+            13.6273
+          ],
+          "bounds": {
+            "south": 54.1271,
+            "north": 54.1554,
+            "west": 13.6055,
+            "east": 13.6559
+          }
+        },
+        {
+          "city": "Kröslin",
+          "center": [
+            54.1332,
+            13.7325
+          ],
+          "bounds": {
+            "south": 54.117,
+            "north": 54.144,
+            "west": 13.7098,
+            "east": 13.7613
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
       "id": "ryde_app_de_aachen",
       "provider": "ryde",
       "city": "Aachen",

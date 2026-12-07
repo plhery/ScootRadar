@@ -22,6 +22,63 @@
         "Сарајево",
         "Saraybosna"
       ]
+    },
+    {
+      "id": "nextbike_ba_ba",
+      "provider": "nextbike",
+      "city": "Sarajevo",
+      "timeZone": "Europe/Sarajevo",
+      "center": [
+        43.8579,
+        18.3795
+      ],
+      "bounds": {
+        "south": 43.8062,
+        "north": 43.9086,
+        "west": 18.3107,
+        "east": 18.4405
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ba/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_ba_bz",
+      "provider": "nextbike",
+      "city": "Zenica",
+      "timeZone": "Europe/Sarajevo",
+      "center": [
+        44.2013,
+        17.9119
+      ],
+      "bounds": {
+        "south": 44.188,
+        "north": 44.2152,
+        "west": 17.8935,
+        "east": 17.9485
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_bz/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_ba_bj",
+      "provider": "nextbike",
+      "city": "Banja Luka",
+      "timeZone": "Europe/Sarajevo",
+      "center": [
+        44.7724,
+        17.2
+      ],
+      "bounds": {
+        "south": 44.7532,
+        "north": 44.7853,
+        "west": 17.1847,
+        "east": 17.2134
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_bj/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
     }
   ]
 }

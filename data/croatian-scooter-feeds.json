@@ -141,6 +141,86 @@
       ],
       "bikesOnly": true,
       "bikeStations": true
+    },
+    {
+      "id": "nextbike_hr_em",
+      "country": "HR",
+      "provider": "nextbike",
+      "city": "Osijek",
+      "timeZone": "Europe/Zagreb",
+      "center": [
+        45.5548,
+        18.6913
+      ],
+      "bounds": {
+        "south": 45.4971,
+        "north": 45.573,
+        "west": 18.6104,
+        "east": 18.7517
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_em/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_hr_gk",
+      "country": "HR",
+      "provider": "nextbike",
+      "city": "Križevci",
+      "timeZone": "Europe/Zagreb",
+      "center": [
+        46.0227,
+        16.5447
+      ],
+      "bounds": {
+        "south": 46.0035,
+        "north": 46.0437,
+        "west": 16.5269,
+        "east": 16.5575
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_gk/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_hr_bc",
+      "country": "HR",
+      "provider": "nextbike",
+      "city": "Šibenik",
+      "timeZone": "Europe/Zagreb",
+      "center": [
+        43.7342,
+        15.8938
+      ],
+      "bounds": {
+        "south": 43.7161,
+        "north": 43.7509,
+        "west": 15.8782,
+        "east": 15.9118
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_bc/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_hr_zd",
+      "country": "HR",
+      "provider": "nextbike",
+      "city": "Zadar",
+      "timeZone": "Europe/Zagreb",
+      "center": [
+        44.1132,
+        15.237
+      ],
+      "bounds": {
+        "south": 44.0888,
+        "north": 44.1355,
+        "west": 15.2045,
+        "east": 15.266
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_zd/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
     }
   ]
 }

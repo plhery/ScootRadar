@@ -157,6 +157,46 @@
       ],
       "bikesOnly": true,
       "bikeStations": true
+    },
+    {
+      "id": "nextbike_si_ce",
+      "country": "SI",
+      "provider": "nextbike",
+      "city": "Nova Gorica",
+      "timeZone": "Europe/Ljubljana",
+      "center": [
+        45.9575,
+        13.6458
+      ],
+      "bounds": {
+        "south": 45.9373,
+        "north": 45.9793,
+        "west": 13.6284,
+        "east": 13.6946
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ce/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_si_cf",
+      "country": "SI",
+      "provider": "nextbike",
+      "city": "Zagorje ob Savi",
+      "timeZone": "Europe/Ljubljana",
+      "center": [
+        46.1388,
+        14.9904
+      ],
+      "bounds": {
+        "south": 46.1162,
+        "north": 46.1582,
+        "west": 14.9227,
+        "east": 15.0123
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_cf/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
     }
   ]
 }

@@ -25,6 +25,24 @@
         "Приштина",
         "Priştine"
       ]
+    },
+    {
+      "id": "nextbike_xk_gs",
+      "provider": "nextbike",
+      "city": "Pristina",
+      "center": [
+        42.6527,
+        21.1628
+      ],
+      "bounds": {
+        "south": 42.6424,
+        "north": 42.6868,
+        "west": 21.119,
+        "east": 21.1856
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_gs/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
     }
   ]
 }

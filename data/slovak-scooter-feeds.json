@@ -103,6 +103,26 @@
       "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_as/gbfs.json",
       "bikesOnly": true,
       "bikeStations": true
+    },
+    {
+      "id": "nextbike_sk_zu",
+      "country": "SK",
+      "provider": "nextbike",
+      "city": "Piešťany",
+      "timeZone": "Europe/Bratislava",
+      "center": [
+        48.5917,
+        17.8259
+      ],
+      "bounds": {
+        "south": 48.567,
+        "north": 48.6123,
+        "west": 17.7584,
+        "east": 17.8575
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_zu/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
     }
   ]
 }

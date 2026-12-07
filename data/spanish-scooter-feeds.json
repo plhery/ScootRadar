@@ -1165,6 +1165,46 @@
       "bikeStations": true
     },
     {
+      "id": "nextbike_es_en",
+      "country": "ES",
+      "provider": "nextbike",
+      "city": "Torrent",
+      "timeZone": "Europe/Madrid",
+      "center": [
+        39.4316,
+        -0.4731
+      ],
+      "bounds": {
+        "south": 39.4141,
+        "north": 39.4458,
+        "west": -0.4951,
+        "east": -0.4537
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_en/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "nextbike_es_ad",
+      "country": "ES",
+      "provider": "nextbike",
+      "city": "Mislata",
+      "timeZone": "Europe/Madrid",
+      "center": [
+        39.475,
+        -0.4153
+      ],
+      "bounds": {
+        "south": 39.4431,
+        "north": 39.4925,
+        "west": -0.4334,
+        "east": -0.3409
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ad/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
       "id": "lime_es_app_barcelona",
       "provider": "lime",
       "city": "Barcelona",

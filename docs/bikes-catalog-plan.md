@@ -878,7 +878,47 @@ Park 24, Ochtrup 13, the Cotswolds' 4). Lyft's Denver feed (`den`) lists 2,530 s
 updated on 16 December 2024: frozen, not added. Dott's Trondheim, Malvik, Melhus, Orkanger, Skaun and Frederikssund
 feeds answer 403 and Pony's three Belgian ones 401. Docked shares of brands the apps don't know, for a later release
 with their providers: Oslo Bysykkel (1,167 bikes at 250 stations), Inurba's Lovélo in Rouen (698 at 127) and Verona
-Bike (421 at 40). nextbike's 125 other systems were not read again in this pass.
+Bike (421 at 40). nextbike's other systems are below.
+
+### Then: nextbike's small towns
+
+Thirty of nextbike's systems the catalogs didn't read, switched on on 7 December 2026: the town shares of Czechia,
+Croatia, Bosnia and Herzegovina, Slovenia and Germany, MV-Rad in Mecklenburg-Vorpommern, and one each in Austria,
+Slovakia, Kosovo and two near València. nextbike's 125 other systems were read on 6 December (19:47 to 20:00 UTC):
+46 are gone (404), 24 empty, 14 have under 20 bikes and 41 have 20 or more, 4,319 bikes in all. Read through the
+cache's reader at 00:22 UTC on 7 December: 1,749 bikes at 642 stations in 36 areas.
+
+- **Entries**, `nextbike_<country>_<nextbike's domain>` in each country's catalog, `bikesOnly` and `bikeStations`, as
+  nextbike's elsewhere. By town at 00:22 UTC, as the totals count them:
+  - Czechia (data/czech-scooter-feeds.json): Uherské Hradiště 97 (`tt`, with Kunovice's 16), Třebíč 87 (`tu`), Dvůr
+    Králové nad Labem 73 (`tf`), Hodonín 71 (`nh`), Hranice 58 (`na`), Jičín 58 (`nt`), Otrokovice 54 (`ot`), Uničov 41
+    (`nu`), Lipník nad Bečvou 30 (`lb`), Kyjov 29 (`ky`) and Litovel 29 (`nl`).
+  - Croatia: Osijek 68 (`em`), Križevci 47 (`gk`), Šibenik 39 (`bc`) and Zadar 28 (`zd`).
+  - Bosnia and Herzegovina: Sarajevo 55 (`ba`), Zenica 49 (`bz`) and Banja Luka 36 (`bj`).
+  - Slovenia: Nova Gorica 57 (`ce`) and Zagorje ob Savi 28 (`cf`).
+  - Germany: MV-Rad (`um`) in Prora 52, Pasewalk 28, Torgelow 27, Mirow 26, Lubmin 24 and Kröslin 20; AW-bike (`rh`)
+    in Remagen 24 and Bad Neuenahr-Ahrweiler 21; Friedrichsdorf 35 (`ev`); Winsen (Luhe) 64 (`wd`) and Schkeuditz 37
+    (`lc`), which are Hamburg's and Leipzig's bikes here (below).
+  - Dornbirn 88 (`vo`), Piešťany 65 (`zu`), Pristina 84 (`gs`), and Torrent 74 (`en`) and Mislata 46 (`ad`) by
+    València.
+- **Towns.** nextbike's own town list (`maps.nextbike.net/maps/nextbike-live.json`) names each station's town, and a
+  town with 20 bikes or 15 stations is one here, its box the stations' spread plus about 500 m without the strays
+  more than 8 km from its middle. MV-Rad and AW-bike are one nextbike town each over a whole district, so their
+  stations are grouped where they stand, 2.5 km apart at most, and a group is named for its place. Thirty-one are
+  new towns of bikes alone (408 where there were 377). Five are towns of scooters: Sarajevo, Pristina and Dornbirn by
+  their names, and Winsen (Luhe) and Schkeuditz, whose middles are in the boxes of Hamburg's and Leipzig's scooters,
+  so the catalog names those towns for them (`bikesOnlyProblem`). Pristina's 84 bikes carry no station in the feed
+  and are shown as free bikes, where they are.
+- **Left out.** Ravne na Koroškem (`cx`, 47 bikes at 11 stations) and Šempeter pri Gorici (`ce`, 35 at 5), where no
+  station rents in December; the places of MV-Rad's 46 other stations and AW-bike's 9, none with 20 bikes; a
+  one-area system's strays stay in its feed and are counted with its town (Kunovice with Uherské Hradiště). Not in
+  this batch: westBike in Heinsberg (five towns under 20 bikes), Eifel e-Bike (36 bikes over 55 stations), nextbike
+  Croatia's scattered `hr`, Essen's Stadtlastenrad (`mr`, 20 cargo bikes), and the company schemes (SAP in Walldorf, Roche, Amprion, LVR,
+  Graben).
+- **What a rider sees.** As the Dutch towns above: on the website now, with Bikes chosen; in the apps, which know
+  nextbike, the bikes and stations wherever the map is, and the new towns in search and coverage from the next build
+  of each. How often each town's map is opened is on Grafana, "Map requests by town, last 7 days"
+  (scootradar-cache, panel 48).
 
 ## Decisions for the user
 

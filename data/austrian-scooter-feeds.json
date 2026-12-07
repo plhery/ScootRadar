@@ -485,6 +485,26 @@
       "bikeStations": true
     },
     {
+      "id": "nextbike_at_vo",
+      "country": "AT",
+      "provider": "nextbike",
+      "city": "Dornbirn",
+      "timeZone": "Europe/Vienna",
+      "center": [
+        47.412,
+        9.7385
+      ],
+      "bounds": {
+        "south": 47.385,
+        "north": 47.4372,
+        "west": 9.704,
+        "east": 9.762
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_vo/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
       "id": "lime_at_app_innsbruck",
       "provider": "lime",
       "city": "Innsbruck",
