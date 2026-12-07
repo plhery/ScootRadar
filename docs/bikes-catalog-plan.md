@@ -920,6 +920,41 @@ cache's reader at 00:22 UTC on 7 December: 1,749 bikes at 642 stations in 36 are
   of each. How often each town's map is opened is on Grafana, "Map requests by town, last 7 days"
   (scootradar-cache, panel 48).
 
+### Then: Japan's outlying towns
+
+The places HELLO CYCLING and docomo bike share serve beyond the areas of the third push (above), switched on on
+7 December 2026: 58 towns for HELLO CYCLING and 15 for docomo, Nara in both, 72 new towns of bikes alone (480 where
+there were 408). Read at 00:35 UTC, and at 01:09 UTC through the cache's reader: HELLO CYCLING 53,684 bikes at 15,517
+stations in 93 areas, docomo 20,511 at 6,129 in 32.
+
+- **Towns.** Each station beyond the old boxes is in its municipality, which the Geospatial Information Authority of
+  Japan's reverse geocoder names (asked once for each of the 1,166 hundredth-of-a-degree cells that hold one), a ward
+  of a designated city counting as its city; the English name is Wikidata's for the municipality's code, without its
+  macrons, and each area keeps the Japanese name as an alias. A municipality with 20 bikes or 15 stations is a town,
+  its box the stations' spread plus about 500 m without the strays more than 8 km from its middle.
+- **HELLO CYCLING**, 2,966 bikes at 1,104 stations beyond its old boxes. By town at 01:09 UTC, as the totals count
+  them, a town's box taking the nearer stations of a neighbour's too: Takarazuka 163, Matsumoto 147, Yamaguchi 144,
+  Zama 133, Mito 129, Shodoshima 128, Izumiotsu 108, Miura 99, Kashiwa 95, Matsuyama 91, Fujikawaguchiko 89, Fussa
+  89, Ikeda 89, Tonosho 88, Sagamihara 80, Fujieda 78, Toyohashi 75, Daito 73, Nara 71, Takatsuki 70, Tajimi 64,
+  Kawanishi 63, Anjo 59, Nishihara 55, Izunokuni 49, Hayama 47, Mishima 46, Ginowan 44, Miyakojima 42, Wakayama 41,
+  Numazu 39, Chatan 38, Tottori 38, Ena 37, Nagano 34, Nikko 34, Odawara 33, Takaishi 33, Fujiyoshida 32, Toyokawa
+  31, Koryo 29, Gamagori 28, Nagaizumi 27, Samukawa 27, Tawaramoto 27, Tondabayashi 27, Ashiya 26, Yao 26,
+  Nakagusuku 25, Ise 23, Kasukabe 23, Hatsukaichi 22, Kashihara 21, Kosai 21, Tenri 21, Hakone 20, Azumino 16 and
+  Sakurai 9.
+- **docomo bike share**, 760 bikes at 290 stations beyond its old boxes: Niigata 150, Nara 98, Fukui 90, Izumi 89,
+  Komatsu 63, Tsuruga 47, Matsue 38, Tsuyama 34, Koshu 33, Kasama 30, Hachijo 25, Kishiwada 22, Otsu 20, Kato 15 and
+  Izumo 14. Miyazaki's box now reaches its university at Kibana, the stadiums and the zoo (52 bikes at 22 stations
+  past the old one; 351 in all).
+- **The system's own box.** A system's `bounds` is the span of its areas: the reader makes a station's bikes only
+  inside it, so HELLO CYCLING's now reaches Miyakojima, Nikko and Mito. With the old one, six of the new towns showed
+  their stations empty.
+- **Left out by the boxes:** HELLO CYCLING's 461 stations (708 bikes), in municipalities under 20 bikes and 15
+  stations but for Kitahiroshima's 17, which hold no bike in December, and Yokosuka's 6 past its box; docomo's 89
+  stations (196 bikes).
+- **What a rider sees.** As the towns above: on the website now, with Bikes chosen; in the apps, which know both
+  brands, the stations wherever the map is, and the new towns in search and coverage from the next build of each. How
+  often each town's map is opened is on Grafana, "Map requests by town, last 7 days" (scootradar-cache, panel 48).
+
 ## Decisions for the user
 
 1. **Bike towns with Scooters chosen:** found by search, with a dock that offers bikes. Answered: the user approved

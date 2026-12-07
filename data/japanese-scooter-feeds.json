@@ -451,10 +451,10 @@
         139.6771
       ],
       "bounds": {
-        "south": 26.1725,
-        "north": 35.9834,
-        "west": 127.6472,
-        "east": 140.2251
+        "south": 24.7744,
+        "north": 36.7657,
+        "west": 125.2562,
+        "east": 140.505
       },
       "discoveryUrl": "https://api-public.odpt.org/api/v4/gbfs/hellocycling/gbfs.json",
       "areas": [
@@ -981,6 +981,934 @@
             "west": 132.3468,
             "east": 132.4911
           }
+        },
+        {
+          "city": "Shodoshima",
+          "center": [
+            34.4724,
+            134.2764
+          ],
+          "bounds": {
+            "south": 34.4256,
+            "north": 34.5125,
+            "west": 134.2083,
+            "east": 134.3351
+          },
+          "aliases": [
+            "小豆島"
+          ]
+        },
+        {
+          "city": "Yamaguchi",
+          "center": [
+            34.1689,
+            131.4653
+          ],
+          "bounds": {
+            "south": 34.1454,
+            "north": 34.2002,
+            "west": 131.4341,
+            "east": 131.5037
+          },
+          "aliases": [
+            "山口"
+          ]
+        },
+        {
+          "city": "Matsumoto",
+          "center": [
+            36.2337,
+            137.972
+          ],
+          "bounds": {
+            "south": 36.2052,
+            "north": 36.268,
+            "west": 137.9386,
+            "east": 138.0042
+          },
+          "aliases": [
+            "松本"
+          ]
+        },
+        {
+          "city": "Mito",
+          "center": [
+            36.3717,
+            140.457
+          ],
+          "bounds": {
+            "south": 36.3317,
+            "north": 36.4045,
+            "west": 140.4018,
+            "east": 140.505
+          },
+          "aliases": [
+            "水戸"
+          ]
+        },
+        {
+          "city": "Izumiotsu",
+          "center": [
+            34.5064,
+            135.4103
+          ],
+          "bounds": {
+            "south": 34.4907,
+            "north": 34.5283,
+            "west": 135.39,
+            "east": 135.4353
+          },
+          "aliases": [
+            "泉大津"
+          ]
+        },
+        {
+          "city": "Matsuyama",
+          "center": [
+            33.8401,
+            132.765
+          ],
+          "bounds": {
+            "south": 33.8045,
+            "north": 33.8714,
+            "west": 132.741,
+            "east": 132.7921
+          },
+          "aliases": [
+            "松山"
+          ]
+        },
+        {
+          "city": "Miura",
+          "center": [
+            35.1603,
+            139.6247
+          ],
+          "bounds": {
+            "south": 35.1308,
+            "north": 35.1954,
+            "west": 139.607,
+            "east": 139.6584
+          },
+          "aliases": [
+            "三浦"
+          ]
+        },
+        {
+          "city": "Fussa",
+          "center": [
+            35.7388,
+            139.3316
+          ],
+          "bounds": {
+            "south": 35.7148,
+            "north": 35.7571,
+            "west": 139.314,
+            "east": 139.3484
+          },
+          "aliases": [
+            "福生"
+          ]
+        },
+        {
+          "city": "Zama",
+          "center": [
+            35.4905,
+            139.4216
+          ],
+          "bounds": {
+            "south": 35.4762,
+            "north": 35.516,
+            "west": 139.3736,
+            "east": 139.4383
+          },
+          "aliases": [
+            "座間"
+          ]
+        },
+        {
+          "city": "Fujikawaguchiko",
+          "center": [
+            35.4979,
+            138.7628
+          ],
+          "bounds": {
+            "south": 35.4725,
+            "north": 35.5274,
+            "west": 138.7281,
+            "east": 138.787
+          },
+          "aliases": [
+            "富士河口湖"
+          ]
+        },
+        {
+          "city": "Ikeda",
+          "center": [
+            34.8238,
+            135.4326
+          ],
+          "bounds": {
+            "south": 34.8096,
+            "north": 34.8676,
+            "west": 135.4112,
+            "east": 135.4513
+          },
+          "aliases": [
+            "池田"
+          ]
+        },
+        {
+          "city": "Tonosho",
+          "center": [
+            34.4881,
+            134.1738
+          ],
+          "bounds": {
+            "south": 34.4627,
+            "north": 34.5096,
+            "west": 134.1621,
+            "east": 134.2308
+          },
+          "aliases": [
+            "土庄"
+          ]
+        },
+        {
+          "city": "Sagamihara",
+          "center": [
+            35.5842,
+            139.3379
+          ],
+          "bounds": {
+            "south": 35.5407,
+            "north": 35.609,
+            "west": 139.2962,
+            "east": 139.3491
+          },
+          "aliases": [
+            "相模原"
+          ]
+        },
+        {
+          "city": "Toyohashi",
+          "center": [
+            34.7467,
+            137.391
+          ],
+          "bounds": {
+            "south": 34.6918,
+            "north": 34.7943,
+            "west": 137.3641,
+            "east": 137.4443
+          },
+          "aliases": [
+            "豊橋"
+          ]
+        },
+        {
+          "city": "Fujieda",
+          "center": [
+            34.8593,
+            138.2524
+          ],
+          "bounds": {
+            "south": 34.8363,
+            "north": 34.9233,
+            "west": 138.2097,
+            "east": 138.2879
+          },
+          "aliases": [
+            "藤枝"
+          ]
+        },
+        {
+          "city": "Nara",
+          "center": [
+            34.6841,
+            135.793
+          ],
+          "bounds": {
+            "south": 34.6563,
+            "north": 34.7312,
+            "west": 135.7271,
+            "east": 135.8454
+          },
+          "aliases": [
+            "奈良"
+          ]
+        },
+        {
+          "city": "Kashiwa",
+          "center": [
+            35.8996,
+            139.9421
+          ],
+          "bounds": {
+            "south": 35.8905,
+            "north": 35.9161,
+            "west": 139.9148,
+            "east": 139.9795
+          },
+          "aliases": [
+            "柏"
+          ]
+        },
+        {
+          "city": "Tajimi",
+          "center": [
+            35.3372,
+            137.1174
+          ],
+          "bounds": {
+            "south": 35.2998,
+            "north": 35.3599,
+            "west": 137.0831,
+            "east": 137.1619
+          },
+          "aliases": [
+            "多治見"
+          ]
+        },
+        {
+          "city": "Daito",
+          "center": [
+            34.7123,
+            135.6393
+          ],
+          "bounds": {
+            "south": 34.7015,
+            "north": 34.7303,
+            "west": 135.6213,
+            "east": 135.6527
+          },
+          "aliases": [
+            "大東"
+          ]
+        },
+        {
+          "city": "Takarazuka",
+          "center": [
+            34.7992,
+            135.3572
+          ],
+          "bounds": {
+            "south": 34.7709,
+            "north": 34.8272,
+            "west": 135.3344,
+            "east": 135.3961
+          },
+          "aliases": [
+            "宝塚"
+          ]
+        },
+        {
+          "city": "Anjo",
+          "center": [
+            34.9605,
+            137.0854
+          ],
+          "bounds": {
+            "south": 34.913,
+            "north": 34.9981,
+            "west": 137.0549,
+            "east": 137.1041
+          },
+          "aliases": [
+            "安城"
+          ]
+        },
+        {
+          "city": "Nishihara",
+          "center": [
+            26.2279,
+            127.7628
+          ],
+          "bounds": {
+            "south": 26.2079,
+            "north": 26.2585,
+            "west": 127.7466,
+            "east": 127.7805
+          },
+          "aliases": [
+            "西原"
+          ]
+        },
+        {
+          "city": "Takatsuki",
+          "center": [
+            34.8351,
+            135.5931
+          ],
+          "bounds": {
+            "south": 34.8138,
+            "north": 34.8664,
+            "west": 135.5736,
+            "east": 135.6205
+          },
+          "aliases": [
+            "高槻"
+          ]
+        },
+        {
+          "city": "Izunokuni",
+          "center": [
+            35.0346,
+            138.9409
+          ],
+          "bounds": {
+            "south": 34.9901,
+            "north": 35.0602,
+            "west": 138.9221,
+            "east": 138.9669
+          },
+          "aliases": [
+            "伊豆の国"
+          ]
+        },
+        {
+          "city": "Kawanishi",
+          "center": [
+            34.8274,
+            135.4132
+          ],
+          "bounds": {
+            "south": 34.8109,
+            "north": 34.8396,
+            "west": 135.3942,
+            "east": 135.429
+          },
+          "aliases": [
+            "川西"
+          ]
+        },
+        {
+          "city": "Mishima",
+          "center": [
+            35.1201,
+            138.9159
+          ],
+          "bounds": {
+            "south": 35.1057,
+            "north": 35.1326,
+            "west": 138.9026,
+            "east": 138.9265
+          },
+          "aliases": [
+            "三島"
+          ]
+        },
+        {
+          "city": "Hayama",
+          "center": [
+            35.2721,
+            139.5784
+          ],
+          "bounds": {
+            "south": 35.253,
+            "north": 35.285,
+            "west": 139.5651,
+            "east": 139.6153
+          },
+          "aliases": [
+            "葉山"
+          ]
+        },
+        {
+          "city": "Wakayama",
+          "center": [
+            34.2321,
+            135.1788
+          ],
+          "bounds": {
+            "south": 34.1897,
+            "north": 34.2483,
+            "west": 135.1442,
+            "east": 135.2177
+          },
+          "aliases": [
+            "和歌山"
+          ]
+        },
+        {
+          "city": "Miyakojima",
+          "center": [
+            24.8012,
+            125.2814
+          ],
+          "bounds": {
+            "south": 24.7744,
+            "north": 24.8186,
+            "west": 125.2562,
+            "east": 125.3027
+          },
+          "aliases": [
+            "宮古島"
+          ]
+        },
+        {
+          "city": "Numazu",
+          "center": [
+            35.1006,
+            138.8615
+          ],
+          "bounds": {
+            "south": 35.0687,
+            "north": 35.1249,
+            "west": 138.836,
+            "east": 138.8861
+          },
+          "aliases": [
+            "沼津"
+          ]
+        },
+        {
+          "city": "Ena",
+          "center": [
+            35.452,
+            137.4109
+          ],
+          "bounds": {
+            "south": 35.4428,
+            "north": 35.4838,
+            "west": 137.3951,
+            "east": 137.4241
+          },
+          "aliases": [
+            "恵那"
+          ]
+        },
+        {
+          "city": "Chatan",
+          "center": [
+            26.316,
+            127.7585
+          ],
+          "bounds": {
+            "south": 26.2918,
+            "north": 26.3374,
+            "west": 127.7391,
+            "east": 127.7752
+          },
+          "aliases": [
+            "北谷"
+          ]
+        },
+        {
+          "city": "Tottori",
+          "center": [
+            35.4979,
+            134.2289
+          ],
+          "bounds": {
+            "south": 35.4808,
+            "north": 35.5474,
+            "west": 134.169,
+            "east": 134.2497
+          },
+          "aliases": [
+            "鳥取"
+          ]
+        },
+        {
+          "city": "Toyokawa",
+          "center": [
+            34.8252,
+            137.3793
+          ],
+          "bounds": {
+            "south": 34.8045,
+            "north": 34.8688,
+            "west": 137.3246,
+            "east": 137.4369
+          },
+          "aliases": [
+            "豊川"
+          ]
+        },
+        {
+          "city": "Nagano",
+          "center": [
+            36.6433,
+            138.1899
+          ],
+          "bounds": {
+            "south": 36.5853,
+            "north": 36.6674,
+            "west": 138.1812,
+            "east": 138.1963
+          },
+          "aliases": [
+            "長野"
+          ]
+        },
+        {
+          "city": "Nikko",
+          "center": [
+            36.7502,
+            139.6134
+          ],
+          "bounds": {
+            "south": 36.7392,
+            "north": 36.7657,
+            "west": 139.5744,
+            "east": 139.6314
+          },
+          "aliases": [
+            "日光"
+          ]
+        },
+        {
+          "city": "Odawara",
+          "center": [
+            35.2607,
+            139.1578
+          ],
+          "bounds": {
+            "south": 35.23,
+            "north": 35.2941,
+            "west": 139.1254,
+            "east": 139.1942
+          },
+          "aliases": [
+            "小田原"
+          ]
+        },
+        {
+          "city": "Fujiyoshida",
+          "center": [
+            35.4844,
+            138.7974
+          ],
+          "bounds": {
+            "south": 35.4685,
+            "north": 35.5015,
+            "west": 138.7829,
+            "east": 138.8175
+          },
+          "aliases": [
+            "富士吉田"
+          ]
+        },
+        {
+          "city": "Ginowan",
+          "center": [
+            26.276,
+            127.7436
+          ],
+          "bounds": {
+            "south": 26.2497,
+            "north": 26.2901,
+            "west": 127.7242,
+            "east": 127.79
+          },
+          "aliases": [
+            "宜野湾"
+          ]
+        },
+        {
+          "city": "Gamagori",
+          "center": [
+            34.8122,
+            137.2302
+          ],
+          "bounds": {
+            "south": 34.7621,
+            "north": 34.8276,
+            "west": 137.1671,
+            "east": 137.2655
+          },
+          "aliases": [
+            "蒲郡"
+          ]
+        },
+        {
+          "city": "Nagaizumi",
+          "center": [
+            35.1376,
+            138.8982
+          ],
+          "bounds": {
+            "south": 35.1138,
+            "north": 35.1531,
+            "west": 138.8854,
+            "east": 138.9119
+          },
+          "aliases": [
+            "長泉"
+          ]
+        },
+        {
+          "city": "Takaishi",
+          "center": [
+            34.5228,
+            135.4363
+          ],
+          "bounds": {
+            "south": 34.516,
+            "north": 34.5332,
+            "west": 135.4252,
+            "east": 135.4568
+          },
+          "aliases": [
+            "高石"
+          ]
+        },
+        {
+          "city": "Tondabayashi",
+          "center": [
+            34.5102,
+            135.6036
+          ],
+          "bounds": {
+            "south": 34.4998,
+            "north": 34.5282,
+            "west": 135.5953,
+            "east": 135.6149
+          },
+          "aliases": [
+            "富田林"
+          ]
+        },
+        {
+          "city": "Ashiya",
+          "center": [
+            34.7368,
+            135.301
+          ],
+          "bounds": {
+            "south": 34.7308,
+            "north": 34.749,
+            "west": 135.2936,
+            "east": 135.3119
+          },
+          "aliases": [
+            "芦屋"
+          ]
+        },
+        {
+          "city": "Yao",
+          "center": [
+            34.6255,
+            135.6356
+          ],
+          "bounds": {
+            "south": 34.6032,
+            "north": 34.6459,
+            "west": 135.6235,
+            "east": 135.6578
+          },
+          "aliases": [
+            "八尾"
+          ]
+        },
+        {
+          "city": "Kashihara",
+          "center": [
+            34.5042,
+            135.7924
+          ],
+          "bounds": {
+            "south": 34.4754,
+            "north": 34.5174,
+            "west": 135.7535,
+            "east": 135.8321
+          },
+          "aliases": [
+            "橿原"
+          ]
+        },
+        {
+          "city": "Samukawa",
+          "center": [
+            35.3824,
+            139.3859
+          ],
+          "bounds": {
+            "south": 35.3704,
+            "north": 35.4018,
+            "west": 139.3736,
+            "east": 139.4038
+          },
+          "aliases": [
+            "寒川"
+          ]
+        },
+        {
+          "city": "Ise",
+          "center": [
+            34.4903,
+            136.7222
+          ],
+          "bounds": {
+            "south": 34.4614,
+            "north": 34.5116,
+            "west": 136.7037,
+            "east": 136.7966
+          },
+          "aliases": [
+            "伊勢"
+          ]
+        },
+        {
+          "city": "Hatsukaichi",
+          "center": [
+            34.3485,
+            132.3299
+          ],
+          "bounds": {
+            "south": 34.3072,
+            "north": 34.3659,
+            "west": 132.2989,
+            "east": 132.3464
+          },
+          "aliases": [
+            "廿日市"
+          ]
+        },
+        {
+          "city": "Tenri",
+          "center": [
+            34.597,
+            135.8366
+          ],
+          "bounds": {
+            "south": 34.5549,
+            "north": 34.634,
+            "west": 135.7909,
+            "east": 135.8549
+          },
+          "aliases": [
+            "天理"
+          ]
+        },
+        {
+          "city": "Kosai",
+          "center": [
+            34.7126,
+            137.5465
+          ],
+          "bounds": {
+            "south": 34.6847,
+            "north": 34.7279,
+            "west": 137.4806,
+            "east": 137.5742
+          },
+          "aliases": [
+            "湖西"
+          ]
+        },
+        {
+          "city": "Koryo",
+          "center": [
+            34.5528,
+            135.7422
+          ],
+          "bounds": {
+            "south": 34.5298,
+            "north": 34.5746,
+            "west": 135.719,
+            "east": 135.7686
+          },
+          "aliases": [
+            "広陵"
+          ]
+        },
+        {
+          "city": "Nakagusuku",
+          "center": [
+            26.25,
+            127.7705
+          ],
+          "bounds": {
+            "south": 26.2392,
+            "north": 26.2891,
+            "west": 127.7605,
+            "east": 127.8209
+          },
+          "aliases": [
+            "中城"
+          ]
+        },
+        {
+          "city": "Hakone",
+          "center": [
+            35.1985,
+            139.0254
+          ],
+          "bounds": {
+            "south": 35.1851,
+            "north": 35.2429,
+            "west": 138.9887,
+            "east": 139.0363
+          },
+          "aliases": [
+            "箱根"
+          ]
+        },
+        {
+          "city": "Tawaramoto",
+          "center": [
+            34.557,
+            135.7962
+          ],
+          "bounds": {
+            "south": 34.5449,
+            "north": 34.5768,
+            "west": 135.7642,
+            "east": 135.8235
+          },
+          "aliases": [
+            "田原本"
+          ]
+        },
+        {
+          "city": "Azumino",
+          "center": [
+            36.3243,
+            137.8805
+          ],
+          "bounds": {
+            "south": 36.2647,
+            "north": 36.3769,
+            "west": 137.8101,
+            "east": 137.9359
+          },
+          "aliases": [
+            "安曇野"
+          ]
+        },
+        {
+          "city": "Kasukabe",
+          "center": [
+            35.9792,
+            139.7588
+          ],
+          "bounds": {
+            "south": 35.9547,
+            "north": 35.9935,
+            "west": 139.7346,
+            "east": 139.8142
+          },
+          "aliases": [
+            "春日部"
+          ]
+        },
+        {
+          "city": "Sakurai",
+          "center": [
+            34.5137,
+            135.8475
+          ],
+          "bounds": {
+            "south": 34.4607,
+            "north": 34.549,
+            "west": 135.8348,
+            "east": 135.9067
+          },
+          "aliases": [
+            "桜井"
+          ]
         }
       ],
       "bikesOnly": true,
@@ -1146,10 +2074,10 @@
             131.4263
           ],
           "bounds": {
-            "south": 31.8797,
-            "north": 31.9688,
+            "south": 31.7816,
+            "north": 31.9877,
             "west": 131.3793,
-            "east": 131.4748
+            "east": 131.4929
           },
           "aliases": [
             "宮崎"
@@ -1241,6 +2169,246 @@
             "west": 134.0226,
             "east": 134.0692
           }
+        },
+        {
+          "city": "Niigata",
+          "center": [
+            37.918,
+            139.0568
+          ],
+          "bounds": {
+            "south": 37.8992,
+            "north": 37.9361,
+            "west": 139.0213,
+            "east": 139.0773
+          },
+          "aliases": [
+            "新潟"
+          ]
+        },
+        {
+          "city": "Nara",
+          "center": [
+            34.6842,
+            135.8123
+          ],
+          "bounds": {
+            "south": 34.663,
+            "north": 34.7034,
+            "west": 135.7767,
+            "east": 135.8519
+          },
+          "aliases": [
+            "奈良"
+          ]
+        },
+        {
+          "city": "Fukui",
+          "center": [
+            36.0643,
+            136.2181
+          ],
+          "bounds": {
+            "south": 36.0345,
+            "north": 36.091,
+            "west": 136.1794,
+            "east": 136.2472
+          },
+          "aliases": [
+            "福井"
+          ]
+        },
+        {
+          "city": "Izumi",
+          "center": [
+            34.4608,
+            135.4536
+          ],
+          "bounds": {
+            "south": 34.4095,
+            "north": 34.5145,
+            "west": 135.4183,
+            "east": 135.5183
+          },
+          "aliases": [
+            "和泉"
+          ]
+        },
+        {
+          "city": "Komatsu",
+          "center": [
+            36.4015,
+            136.4487
+          ],
+          "bounds": {
+            "south": 36.329,
+            "north": 36.4295,
+            "west": 136.407,
+            "east": 136.5317
+          },
+          "aliases": [
+            "小松"
+          ]
+        },
+        {
+          "city": "Matsue",
+          "center": [
+            35.4685,
+            133.0504
+          ],
+          "bounds": {
+            "south": 35.4123,
+            "north": 35.4833,
+            "west": 133.0042,
+            "east": 133.0713
+          },
+          "aliases": [
+            "松江"
+          ]
+        },
+        {
+          "city": "Tsuruga",
+          "center": [
+            35.6478,
+            136.0671
+          ],
+          "bounds": {
+            "south": 35.6239,
+            "north": 35.6673,
+            "west": 136.0262,
+            "east": 136.081
+          },
+          "aliases": [
+            "敦賀"
+          ]
+        },
+        {
+          "city": "Tsuyama",
+          "center": [
+            35.0607,
+            134.0047
+          ],
+          "bounds": {
+            "south": 35.0487,
+            "north": 35.0864,
+            "west": 133.9831,
+            "east": 134.0368
+          },
+          "aliases": [
+            "津山"
+          ]
+        },
+        {
+          "city": "Koshu",
+          "center": [
+            35.6722,
+            138.7343
+          ],
+          "bounds": {
+            "south": 35.661,
+            "north": 35.7094,
+            "west": 138.718,
+            "east": 138.7482
+          },
+          "aliases": [
+            "甲州"
+          ]
+        },
+        {
+          "city": "Kasama",
+          "center": [
+            36.3693,
+            140.2589
+          ],
+          "bounds": {
+            "south": 36.346,
+            "north": 36.3956,
+            "west": 140.1816,
+            "east": 140.312
+          },
+          "aliases": [
+            "笠間"
+          ]
+        },
+        {
+          "city": "Hachijo",
+          "center": [
+            33.1187,
+            139.7908
+          ],
+          "bounds": {
+            "south": 33.0883,
+            "north": 33.1478,
+            "west": 139.7635,
+            "east": 139.821
+          },
+          "aliases": [
+            "八丈"
+          ]
+        },
+        {
+          "city": "Izumo",
+          "center": [
+            35.39,
+            132.6912
+          ],
+          "bounds": {
+            "south": 35.3566,
+            "north": 35.4018,
+            "west": 132.6816,
+            "east": 132.7616
+          },
+          "aliases": [
+            "出雲"
+          ]
+        },
+        {
+          "city": "Kishiwada",
+          "center": [
+            34.4565,
+            135.3913
+          ],
+          "bounds": {
+            "south": 34.419,
+            "north": 34.4881,
+            "west": 135.3576,
+            "east": 135.4443
+          },
+          "aliases": [
+            "岸和田"
+          ]
+        },
+        {
+          "city": "Kato",
+          "center": [
+            34.9241,
+            134.962
+          ],
+          "bounds": {
+            "south": 34.9052,
+            "north": 34.9455,
+            "west": 134.9291,
+            "east": 135.0224
+          },
+          "aliases": [
+            "加東"
+          ]
+        },
+        {
+          "city": "Otsu",
+          "center": [
+            34.9656,
+            135.9395
+          ],
+          "bounds": {
+            "south": 34.9583,
+            "north": 34.9892,
+            "west": 135.9201,
+            "east": 135.947
+          },
+          "aliases": [
+            "大津"
+          ]
         }
       ],
       "bikesOnly": true,
