@@ -93,7 +93,7 @@ describe('Dott collection', () => {
       });
     });
     expect(await readDottVehicles(bounds)).toHaveLength(1);
-    expect(connect).toHaveBeenCalledWith('https://rider.api.ridedott.com', { minVersion: 'TLSv1.2', maxVersion: 'TLSv1.2' });
+    expect(connect).toHaveBeenCalledWith('https://rider.api.ridedott.com', { minVersion: 'TLSv1.3' });
     await closed;
     expect(request).toEqual(watchRequest(bounds));
   });

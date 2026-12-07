@@ -60,15 +60,19 @@ page, decide what the catalog reads.
 
 ## Protocol and collection
 
-The cache now uses Node 26, matching the project's toolchain. A deployment
-compatibility check found that Node 24 and Node 26 Linux images with
-OpenSSL 3.5 received an HTML 404 during TLS 1.3 requests, while the Mac's
-Node 26/OpenSSL 4 client succeeded. Selecting TLS 1.2 for this endpoint
-completed a full Hamburg sync from a temporary `node:26-alpine` container
-on Netcup (3,548 scooters). This transport setting is limited to Dott;
-no proxy, credentials, extra runtime dependency or request-signing workaround
-is needed. The earlier assumption that non-app clients were refused was
-not enough to explain these results: TLS compatibility affects retrieval.
+The cache uses Node 26, matching the project's toolchain. Dott's frontend
+answers an HTML 404 to some TLS handshakes and has changed which. At first,
+Node 24 and Node 26 Linux images with OpenSSL 3.5 got it with their default
+handshake, which offers TLS 1.2 and 1.3, while TLS 1.2 alone completed a full
+Hamburg sync on Netcup (3,548 scooters). From about 16:30 UTC on 7 December
+2026 TLS 1.2 got it too, from the Mac as from Netcup, and the default
+handshake still did from the cache, while one offering TLS 1.3 alone completed
+a full Zurich sync from the production cache (584 vehicles). The client
+therefore offers TLS 1.3 only. This transport setting is limited to Dott; no
+proxy, credentials, extra runtime dependency or request-signing workaround is
+needed. When the feeds report `Dott map HTTP 404` again, compare the three
+handshakes (TLS 1.2 only, 1.3 only, both) from inside the cache container: the
+Mac's OpenSSL 4 succeeds where Linux's OpenSSL 3.5 does not.
 
 `server/dottApp.ts` opens a bidirectional HTTP/2 gRPC watch at
 `https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles`.

@@ -15,9 +15,9 @@ const pace = new Pacer(500);
 // One bounded, anonymous map sync per region. The scheduler limits this host to two streams.
 export function readDottVehicles(bounds: MapBounds, timeoutMs = 20_000): Promise<DottMapVehicle[]> {
   return new Promise((resolve, reject) => {
-    // Dott's frontend returns 404 to the Linux Node/OpenSSL 3.5 TLS 1.3
-    // handshake. TLS 1.2 completed a full sync in node:26-alpine on Netcup.
-    const client = connect(new URL(DOTT_MAP_URL).origin, { minVersion: 'TLSv1.2', maxVersion: 'TLSv1.2' });
+    // Dott's frontend answers 404 to some TLS handshakes, and changes which (docs/dott-app-map.md). From Netcup's
+    // Node 26/OpenSSL 3.5, a handshake offering TLS 1.2, alone or beside 1.3, now gets it; TLS 1.3 alone syncs.
+    const client = connect(new URL(DOTT_MAP_URL).origin, { minVersion: 'TLSv1.3' });
     const stream = client.request({
       ':method': 'POST', ':path': new URL(DOTT_MAP_URL).pathname,
       'content-type': 'application/grpc', te: 'trailers', 'grpc-timeout': `${timeoutMs}m`,
