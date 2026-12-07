@@ -196,6 +196,22 @@ over time. It reads Umami's database with SQL through the data source "Postgres
 (Umami)" (`grafana_reader`, SELECT only), so it needs no exporter, and shows counts
 only, never an ID.
 
+## Feature use
+
+A change that adds something riders see or use also counts how often it is shown and how
+often it is used, on a Grafana panel (Desk 604). Grafana's dashboard "ScootRadar — Feature
+use" (uid `scootradar-features`, folder ScootRadar, source
+`observability/grafana/scootradar-features.json`, applied with `scripts/sync-grafana.mjs`)
+holds the panels that read the apps' events from Umami's database, through the same
+read-only data source as the returning riders', and shows counts only.
+
+- **Rate ScootRadar** (Settings › About, the iPhone's and Google Play's build from the
+  versions after 1.5.7). Shown: the sessions that opened Settings (`/settings`), the nearest
+  count there is, since About is a section of Settings and sends no view of its own. Used:
+  `review_link_open`, as taps, as sessions and as a share of the Settings sessions, per app,
+  with the taps per week. Beside them, the times an app asked for the store's rating card
+  (`review_ask`), which is not the row.
+
 ## Retention
 
 ScootRadar has no consent banner (Desk [586], 6 December 2026); instead Umami keeps

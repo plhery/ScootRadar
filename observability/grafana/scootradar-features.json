@@ -1,0 +1,260 @@
+{
+  "uid": "scootradar-features",
+  "title": "ScootRadar — Feature use",
+  "description": "How often a feature of the apps is shown and how often it is used, from the events the apps send to Umami (Desk 604). Reads Umami's database through the read-only Postgres (Umami) data source, counts only. See docs/analytics.md, Feature use.",
+  "tags": [
+    "scootradar"
+  ],
+  "schemaVersion": 39,
+  "editable": true,
+  "graphTooltip": 1,
+  "refresh": "1h",
+  "time": {
+    "from": "now-30d",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "utc",
+  "annotations": {
+    "list": []
+  },
+  "templating": {
+    "list": []
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "table",
+      "title": "Rate ScootRadar: shown and tapped",
+      "description": "Rate ScootRadar is the first row of Settings › About, from the versions after 1.5.7 (the iPhone's and Google Play's build; F-Droid's has no row). Shown: the sessions that opened Settings, the nearest count there is, since About sends no view of its own and is its last section. Used: review_link_open, a tap on the row, which opens the store's page. The store's rating card (review_ask) is asked by the app at a calm moment and is not the row. Over the dashboard's time range; riders whose analytics is off are not counted. Before the versions with the row are out, the taps are 0.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "unfollowmonkey-umami"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 9
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Tapped, of Settings sessions (%)"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "unfollowmonkey-umami"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH ev AS (\n  SELECT CASE e.website_id WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS platform, e.session_id,\n         (e.event_type = 1 AND e.url_path = '/settings') AS settings,\n         (e.event_name = 'review_link_open') AS tap,\n         (e.event_name = 'review_ask') AS ask\n  FROM website_event e\n  WHERE e.website_id IN ('72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85')\n    AND e.created_at >= $__timeFrom()::timestamptz AND e.created_at < $__timeTo()::timestamptz\n    AND ((e.event_type = 1 AND e.url_path = '/settings') OR e.event_name IN ('review_link_open', 'review_ask')))\nSELECT p.platform AS \"Platform\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.settings) AS \"Sessions that opened Settings\",\n       count(*) FILTER (WHERE ev.tap) AS \"Taps on Rate ScootRadar\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.tap) AS \"Sessions that tapped\",\n       round(100.0 * count(DISTINCT ev.session_id) FILTER (WHERE ev.tap)\n             / nullif(count(DISTINCT ev.session_id) FILTER (WHERE ev.settings), 0), 1) AS \"Tapped, of Settings sessions (%)\",\n       count(*) FILTER (WHERE ev.ask) AS \"Store's rating card asked\"\nFROM (VALUES ('iOS', 1), ('Android', 2)) AS p(platform, ord) LEFT JOIN ev ON ev.platform = p.platform\nGROUP BY p.platform, p.ord ORDER BY p.ord"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Taps on Rate ScootRadar per week",
+      "description": "Each bar is a week (from Monday 00:00 UTC): the taps on Rate ScootRadar in Settings › About (review_link_open), by app.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "unfollowmonkey-umami"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 12,
+        "h": 9
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0,
+          "decimals": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 70,
+            "barAlignment": 1,
+            "lineWidth": 1
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "iOS"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "purple"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Android"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "green"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "unfollowmonkey-umami"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT date_trunc('week', e.created_at AT TIME ZONE 'UTC') AS time, CASE e.website_id WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS metric, count(*) AS value\nFROM website_event e\nWHERE e.website_id IN ('72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85') AND e.event_name = 'review_link_open'\n  AND e.created_at >= $__timeFrom()::timestamptz AND e.created_at < $__timeTo()::timestamptz\nGROUP BY 1, 2 ORDER BY 1, 2"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Store's rating card asked per week",
+      "description": "Each bar is a week (from Monday 00:00 UTC): the times an app asked for a rating with Apple's prompt or Google Play's card (review_ask). The store decides whether it shows.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "unfollowmonkey-umami"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 9,
+        "w": 12,
+        "h": 9
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0,
+          "decimals": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 70,
+            "barAlignment": 1,
+            "lineWidth": 1
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "iOS"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "purple"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Android"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "green"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "unfollowmonkey-umami"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT date_trunc('week', e.created_at AT TIME ZONE 'UTC') AS time, CASE e.website_id WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS metric, count(*) AS value\nFROM website_event e\nWHERE e.website_id IN ('72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85') AND e.event_name = 'review_ask'\n  AND e.created_at >= $__timeFrom()::timestamptz AND e.created_at < $__timeTo()::timestamptz\nGROUP BY 1, 2 ORDER BY 1, 2"
+        }
+      ]
+    }
+  ]
+}
