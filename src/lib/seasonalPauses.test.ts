@@ -18,6 +18,10 @@ const fixture = vi.hoisted(() => {
       { id: 'lime_quebec', provider: 'lime', country: 'CA' as const, ...montreal,
         areas: [{ ...montreal, seasonal: { from: '12-01', until: '04-01', timeZone: 'America/Toronto' } }, laval],
         discoveryUrl: 'https://data.lime.bike/api/partners/v2/gbfs/montreal/gbfs.json' },
+      // Station bikes that stop for the winter too, as nextbike's in Frýdek-Místek.
+      { id: 'bixi_laval', provider: 'nextbike', country: 'CA' as const, ...laval, bikesOnly: true as const, bikeStations: true as const,
+        seasonal: { from: '11-16', until: '04-15', timeZone: 'America/Toronto' },
+        discoveryUrl: 'https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_xx/gbfs.json' },
     ],
   };
 });
@@ -122,6 +126,14 @@ describe('a city with a winter pause', () => {
     // Lime runs in Laval all year.
     expect(feedPaused('canada:lime_quebec', JANUARY)).toBe(false);
     expect(feedPaused('national:lime_zurich', JANUARY)).toBe(false);
+  });
+
+  it('pauses a feed of bikes alone in its pause, and tells no season for its town', () => {
+    expect(feedPaused('canada:bixi_laval', JANUARY)).toBe(true);
+    expect(feedPaused('canada:bixi_laval', JULY)).toBe(false);
+    // Laval has Lime's scooters all year; the bikes' pause is none of the town's.
+    expect(REGIONAL_SCOOTER_CITIES.find(entry => entry.id === 'ca:Laval')).not.toHaveProperty('pauses');
+    expect(activeSeasonalPause(LAVAL, JANUARY)).toBeNull();
   });
 
   it('tells a rider in it when the scooters are back, once every operator has stopped', () => {

@@ -925,6 +925,29 @@ cache's reader at 00:22 UTC on 7 December: 1,749 bikes at 642 stations in 36 are
   nextbike, the bikes and stations wherever the map is, and the new towns in search and coverage from the next build
   of each. How often each town's map is opened is on Grafana, "Map requests by town, last 7 days"
   (scootradar-cache, panel 48).
+- **Winter breaks.** nextbike takes a small town's bikes in for the winter, and its feed then answers 404 and its
+  domain lists no town: Frýdek-Místek's (`nextbike_cz_ts`) from 7 December 2026, its season being 1 March to 30
+  November. A system of bikes alone says its break with `seasonal`, as a scooter system (src/lib/seasonalPauses.ts):
+  from the first day without bikes until the first day they are back. In it the cache's alerts stay quiet and the
+  feed is not named as failed; bikes that are still listed are shown and counted all the same, so a break written
+  too wide hides nothing. The dock tells seasons for scooters only, and a town of bikes alone carries no pause in the
+  apps' catalogs: its map is empty in the break and says nothing of it.
+  The Czech breaks are those of each town's page on nextbikeczech.com ("Provoz: 1. 3. – 30. 11. 2026"), read on 7
+  December 2026; `until` is the day the 2026 season began, the 2027 one not being published. Frýdek-Místek 1
+  December to 1 March; Dvůr Králové nad Labem 21 December to 20 March; Hranice 16 December to 15 April; Lipník nad
+  Bečvou 16 December to 15 March; Uničov and Litovel 16 December to 15 May; and from 1 January Jičín, Přerov and
+  Kladno to 1 March, Otrokovice to 2 March, Zlín to 1 April and Kyjov to 30 April. The 22 Czech systems whose period
+  had ended by 7 December list no town on nextbike's map that day, and Kolín no bike. All year by their pages: Praha,
+  Brno, Ostrava, Hradec Králové, Mladá Boleslav, Beroun, Krnov, Uherské Hradiště, Třebíč, Hodonín. Piešťany
+  (`nextbike_sk_zu`): nextbike Slovakia ends the Trnava region's season on 15 December and names no day for the
+  spring, so its break is from 16 December until `clear`, 1 May at the latest.
+  No season: Vsetín and Valašské Meziříčí (`nextbike_cz_vm`), whose page ends the period on 31 October 2026 and which
+  had 184 bikes out on 7 December; Říčany and Dobruška, whose pages end on 31 December, are areas of Praha's and
+  Hradec Králové's feeds, which run all year, so a break of theirs would change nothing. No break is published for
+  the other towns of 7 December (Croatia, Bosnia and Herzegovina, Slovenia, Germany, Dornbirn, Pristina, Torrent,
+  Mislata), which all listed bikes that day. nextbike's map flags Osijek, Šibenik, Zadar, Vodnjan and Pristina
+  `break`, but so it does the 3,600 bikes around Katowice and Split's, and their feeds rent: it is not read as a
+  season.
 
 ### Then: Japan's outlying towns
 

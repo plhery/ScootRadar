@@ -317,6 +317,11 @@
         "east": 17.5202
       },
       "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_nr/gbfs.json",
+      "seasonal": {
+        "from": "01-01",
+        "until": "03-01",
+        "timeZone": "Europe/Prague"
+      },
       "bikesOnly": true,
       "bikeStations": true
     },
@@ -336,6 +341,11 @@
         "east": 17.7533
       },
       "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_tv/gbfs.json",
+      "seasonal": {
+        "from": "01-01",
+        "until": "04-01",
+        "timeZone": "Europe/Prague"
+      },
       "bikesOnly": true,
       "bikeStations": true
     },
@@ -355,6 +365,11 @@
         "east": 14.1443
       },
       "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_tk/gbfs.json",
+      "seasonal": {
+        "from": "01-01",
+        "until": "03-01",
+        "timeZone": "Europe/Prague"
+      },
       "bikesOnly": true,
       "bikeStations": true
     },
@@ -374,6 +389,11 @@
         "east": 18.4207
       },
       "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ts/gbfs.json",
+      "seasonal": {
+        "from": "12-01",
+        "until": "03-01",
+        "timeZone": "Europe/Prague"
+      },
       "bikesOnly": true,
       "bikeStations": true
     },
@@ -450,6 +470,11 @@
         "east": 15.8597
       },
       "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_tf/gbfs.json",
+      "seasonal": {
+        "from": "12-21",
+        "until": "03-20",
+        "timeZone": "Europe/Prague"
+      },
       "bikesOnly": true,
       "bikeStations": true
     },
@@ -488,6 +513,11 @@
         "east": 17.7574
       },
       "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_na/gbfs.json",
+      "seasonal": {
+        "from": "12-16",
+        "until": "04-15",
+        "timeZone": "Europe/Prague"
+      },
       "bikesOnly": true,
       "bikeStations": true
     },
@@ -507,6 +537,11 @@
         "east": 15.4055
       },
       "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_nt/gbfs.json",
+      "seasonal": {
+        "from": "01-01",
+        "until": "03-01",
+        "timeZone": "Europe/Prague"
+      },
       "bikesOnly": true,
       "bikeStations": true
     },
@@ -526,6 +561,11 @@
         "east": 17.5524
       },
       "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ot/gbfs.json",
+      "seasonal": {
+        "from": "01-01",
+        "until": "03-02",
+        "timeZone": "Europe/Prague"
+      },
       "bikesOnly": true,
       "bikeStations": true
     },
@@ -545,6 +585,11 @@
         "east": 17.1483
       },
       "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_nu/gbfs.json",
+      "seasonal": {
+        "from": "12-16",
+        "until": "05-15",
+        "timeZone": "Europe/Prague"
+      },
       "bikesOnly": true,
       "bikeStations": true
     },
@@ -564,6 +609,11 @@
         "east": 17.6042
       },
       "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_lb/gbfs.json",
+      "seasonal": {
+        "from": "12-16",
+        "until": "03-15",
+        "timeZone": "Europe/Prague"
+      },
       "bikesOnly": true,
       "bikeStations": true
     },
@@ -583,6 +633,11 @@
         "east": 17.1421
       },
       "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ky/gbfs.json",
+      "seasonal": {
+        "from": "01-01",
+        "until": "04-30",
+        "timeZone": "Europe/Prague"
+      },
       "bikesOnly": true,
       "bikeStations": true
     },
@@ -602,6 +657,11 @@
         "east": 17.0878
       },
       "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_nl/gbfs.json",
+      "seasonal": {
+        "from": "12-16",
+        "until": "05-15",
+        "timeZone": "Europe/Prague"
+      },
       "bikesOnly": true,
       "bikeStations": true
     },

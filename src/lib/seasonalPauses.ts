@@ -1,7 +1,7 @@
 import { SWISS_SCOOTER_AREAS } from '@/lib/feedCoverage';
 import { boundsContainPoint } from '@/lib/geo';
 import {
-  REGIONAL_SCOOTER_CITIES, REGIONAL_SCOOTER_SYSTEMS, regionalCityId, regionalSource, serviceAreas,
+  REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_CITIES, REGIONAL_SCOOTER_SYSTEMS, regionalCityId, regionalSource, serviceAreas,
   type RegionalScooterCity, type RegionalScooterSystem,
 } from '@/lib/regionalScooterSystems';
 
@@ -101,8 +101,14 @@ export function systemPauses(system: RegionalScooterSystem): (SeasonalPause | un
   return serviceAreas(system).map(area => area.seasonal ?? system.seasonal);
 }
 
-/** Each regional system, by its feed's id (`<source>:<system>`). */
-export const SYSTEMS_BY_FEED = new Map(REGIONAL_SCOOTER_SYSTEMS.map(system => [`${regionalSource(system)}:${system.id}`, system]));
+/**
+ * Each regional system, by its feed's id (`<source>:<system>`), those of bikes alone too: nextbike takes Frýdek-Místek's
+ * bikes in on 30 November and its feed answers 404 until 1 March. A pause of theirs keeps the cache's alerts quiet and
+ * the feed out of the failed ones, as a scooter feed's; the dock tells no season for bikes, and their towns carry no
+ * pause (bikeCities in scripts/country-catalog.mjs).
+ */
+export const SYSTEMS_BY_FEED = new Map([...REGIONAL_SCOOTER_SYSTEMS, ...REGIONAL_BIKE_SYSTEMS]
+  .map(system => [`${regionalSource(system)}:${system.id}`, system]));
 
 /**
  * Whether the feed's every service area is in its seasonal pause: its operator is expected to
