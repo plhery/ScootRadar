@@ -82,6 +82,14 @@ const PROVIDER_DEFINITIONS = {
   ovfiets: { name: "OV-fiets", color: "#937000", initial: "OV", app: { link: "https://www.ns.nl/ov-fiets", appStoreId: 370362301 }, bikesOnly: true },
   bluebike: { name: "Blue-bike", color: "#007dab", initial: "BB", app: { link: "https://blue-bike.be/", appStoreId: 6448990220 }, bikesOnly: true },
   santander_cycles: { name: "Santander Cycles", color: "#d92b24", initial: "SC", app: { link: "https://tfl.gov.uk/modes/cycling/santander-cycles", appStoreId: 6748404131 }, bikesOnly: true },
+  felyx: { name: "felyx", color: "#005029", initial: "Fx", app: { link: "https://www.felyx.com/", appStoreId: 1250107307 }, bikesOnly: true },
+  cooltra: { name: "Cooltra", color: "#0075d9", initial: "Co", app: { link: "https://cooltra.com/", appStoreId: 1083424977 }, bikesOnly: true },
+  check: { name: "Check", color: "#111111", initial: "Ch", app: { link: "https://ridecheck.app/", appStoreId: 1484477681 }, bikesOnly: true },
+  dublinbikes: { name: "dublinbikes", color: "#c21a17", initial: "Db", app: { link: "https://www.dublinbikes.ie/", appStoreId: 1539150180 }, bikesOnly: true },
+  veloh: { name: "vel'OH!", color: "#027bb3", initial: "VO", app: { link: "https://myveloh.lu/", appStoreId: 1414204999 }, bikesOnly: true },
+  lovelo: { name: "Lovélo", color: "#a10d59", initial: "Lo", app: { link: "https://lovelolibreservice.fr/", appStoreId: 6448919282 }, bikesOnly: true },
+  verona_bike: { name: "Verona Bike", color: "#004c92", initial: "VB", app: { link: "https://bikeverona.it/", appStoreId: 1495050516 }, bikesOnly: true },
+  oslo_bysykkel: { name: "Oslo Bysykkel", color: "#0072e4", initial: "OB", app: { link: "https://oslobysykkel.no/", appStoreId: 1092618048 }, bikesOnly: true },
 } as const;
 
 export type ProviderKey = keyof typeof PROVIDER_DEFINITIONS;
@@ -98,9 +106,12 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   santander_cycles: {"prefixes":["santander_cycles"]},
   velo_antwerpen: {"prefixes":["velo_antwerpen"]},
   ride_mobility: {"prefixes":["ride_mobility"]},
+  oslo_bysykkel: {"prefixes":["oslo_bysykkel"]},
   hellocycling: {"prefixes":["hellocycling"]},
   velotoulouse: {"prefixes":["velotoulouse"]},
   ovfiets: {"prefixes":["ns_ov_fiets"]},
+  dublinbikes: {"prefixes":["dublinbikes"]},
+  verona_bike: {"prefixes":["verona_bike"]},
   kickgoing: {"prefixes":["kickgoing_"]},
   ecobici: {"prefixes":["ecobici_mx"]},
   ba_ecobici: {"prefixes":["ba_ecobici"]},
@@ -115,6 +126,7 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   zelectra: {"prefixes":["zelectra"]},
   flamingo: {"prefixes":["flamingo"]},
   ridemovi: {"prefixes":["ridemovi"]},
+  cooltra: {"prefixes":["cooltra_"]},
   elerent: {"prefixes":["elerent"]},
   whoosh: {"prefixes":["whoosh_"]},
   alpaca: {"prefixes":["alpaca_"]},
@@ -135,6 +147,9 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   sevici: {"prefixes":["sevici"]},
   vlille: {"prefixes":["vlille"]},
   indego: {"prefixes":["indego"]},
+  felyx: {"prefixes":["felyx_"]},
+  check: {"prefixes":["check_"]},
+  lovelo: {"prefixes":["lovelo"]},
   beryl: {"prefixes":["beryl"]},
   hoppy: {"prefixes":["hoppy"]},
   saham: {"prefixes":["saham"]},
@@ -147,6 +162,7 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   villo: {"prefixes":["villo"]},
   velov: {"prefixes":["velov"]},
   mobi: {"prefixes":["mobi_"]},
+  veloh: {"prefixes":["veloh"]},
   bolt: {"prefixes":["bolt"]},
   bird: {"prefixes":["bird"]},
   dott: {"prefixes":["dott"]},
@@ -385,4 +401,44 @@ export const RENTAL_LINK_POLICIES: Record<string, RentalLinkPolicy> = {
   // counts the bikes, e-bikes and empty docks at each docking station and links none, so Open in opens the app's store
   // page. Its red, #e22e27 on its icon, is darkened a little to read under white initials (4.9 to 1).
   santander_cycles: { schemes: [], httpsHosts: [] },
+  // felyx, Cooltra's, rents e-mopeds and, in Rotterdam and Nijmegen, e-bikes left anywhere in its area, in the felyx
+  // app. Its feeds (GBFS 3.0, maas.zeus.cooltra.com/gbfs/<town>/3.0/en/, system Cooltra) list its mopeds too, which the
+  // reader leaves out, and link no bike: Open in opens the app's store page. A town's feed also lists a few of another
+  // town's bikes (Rotterdam's two of Barcelona's, Nijmegen's 37 of Rotterdam's), which its box leaves out. Its green is
+  // its icon's.
+  felyx: { schemes: [], httpsHosts: [] },
+  // Cooltra rents e-mopeds in Spain, Italy, Paris and Lisbon and, in Barcelona, e-bikes left anywhere in its area, in
+  // its app (the felyx app rents them too). Its feeds are felyx's, on the same host (GBFS 3.0,
+  // maas.zeus.cooltra.com/gbfs/barcelona/3.0/en/), and link no bike: Open in opens the Cooltra app's store page, though
+  // the feed's rental_apps names felyx's. Its blue, #008aff on its icon, is darkened to read under white initials (4.6
+  // to 1).
+  cooltra: { schemes: [], httpsHosts: [] },
+  // Check (Check Technologies) rents e-mopeds across the Netherlands and, in Rotterdam, Tilburg, Breda and Schiedam,
+  // e-bikes left anywhere in its area, in its app. Its feeds (GBFS 3.0, api.ridecheck.app/gbfs/v3/<town>/) list its
+  // mopeds too, which the reader leaves out, give no rental_apps and link no bike: Open in opens the app's store page.
+  // Its black is its icon's.
+  check: { schemes: [], httpsHosts: [] },
+  // dublinbikes, Dublin City Council's docked bike share, is JCDecaux's (Cyclocity) and is rented in the RedClick
+  // dublinbikes app. Its feed (GBFS 3.0, api.cyclocity.fr/contracts/dublin) lists no bike and links no station: Open in
+  // opens the app's store page. Its red is its icon's.
+  dublinbikes: { schemes: [], httpsHosts: [] },
+  // vel'OH!, the City of Luxembourg's docked bike share, all e-bikes, is JCDecaux's (Cyclocity). Its feed (GBFS 3.0,
+  // api.cyclocity.fr/contracts/luxembourg) lists no bike and links no station: Open in opens the app's store page. Its
+  // blue, #0289c7 on its icon, is darkened to read under white initials (4.7 to 1).
+  veloh: { schemes: [], httpsHosts: [] },
+  // Lovélo libre-service, the Métropole Rouen Normandie's docked bike share, is Inurba's (CITYBIKE Normandie) on Urban
+  // Sharing's system. Its feed (GBFS 2.3, gbfs.urbansharing.com/lovelolibreservice.fr) lists no bike and links each
+  // station to the app by the scheme its rental_apps gives, lovelolibreservice://stations/ and the station's id;
+  // without the app, its store page opens. Its plum is its icon's.
+  lovelo: { schemes: ["lovelolibreservice"], httpsHosts: [] },
+  // Verona Bike, Verona's docked bike share, is IGPDecaux's on Urban Sharing's system. Its feed (GBFS 2.3,
+  // gbfs.urbansharing.com/bikeverona.it) lists no bike and links each station on "Verona Bike://stations/", a scheme
+  // with a space, which no app can claim: none is taken, and Open in opens the app's store page. Its blue is its
+  // icon's.
+  verona_bike: { schemes: [], httpsHosts: [] },
+  // Oslo Bysykkel, Oslo's docked bike share, is UIP Bauer Media Outdoor Norge's on Urban Sharing's system. Its feed
+  // (GBFS 2.3, gbfs.urbansharing.com/oslobysykkel.no) lists no bike and links each station to the app by the scheme its
+  // rental_apps gives, oslobysykkel://stations/ and the station's id; without the app, its store page opens. Its blue,
+  // #0073e6 on its icon, is darkened a shade to read under white initials (4.6 to 1).
+  oslo_bysykkel: { schemes: ["oslobysykkel"], httpsHosts: [] },
 };

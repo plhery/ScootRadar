@@ -255,6 +255,64 @@
           "rawSql": "SELECT date_trunc('week', e.created_at AT TIME ZONE 'UTC') AS time, CASE e.website_id WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS metric, count(*) AS value\nFROM website_event e\nWHERE e.website_id IN ('72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85') AND e.event_name = 'review_ask'\n  AND e.created_at >= $__timeFrom()::timestamptz AND e.created_at < $__timeTo()::timestamptz\nGROUP BY 1, 2 ORDER BY 1, 2"
         }
       ]
+    },
+    {
+      "id": 4,
+      "type": "table",
+      "title": "Rental taps by bike brand",
+      "description": "The seven bike brands of Desk [621] (felyx and Cooltra being one company under two names and apps), from the release after 1.5.7 on the iPhone and Android and from their feeds switched on, on the website. Cards opened: vehicle_select and station_select with the brand (shown). Rental taps: rental_open with the brand, a tap on Open in (used), per client. The last row is every brand, scooters too, for scale. Over the dashboard's time range; riders whose analytics is off are not counted. Before the release and the feeds, every brand row is 0.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "unfollowmonkey-umami"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 18,
+        "w": 24,
+        "h": 10
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Taps per card opened (%)"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "unfollowmonkey-umami"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH brands(provider, brand, ord) AS (VALUES ('felyx', 'felyx', 1), ('cooltra', 'Cooltra', 2), ('check', 'Check', 3), ('dublinbikes', 'dublinbikes', 4), ('veloh', 'vel''OH!', 5), ('lovelo', 'Lovélo', 6), ('verona_bike', 'Verona Bike', 7), ('oslo_bysykkel', 'Oslo Bysykkel', 8)),\nev AS (\n  SELECT CASE e.website_id WHEN '6e60b4ab-b4ee-4785-9699-a7f32127b358' THEN 'Web' WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS client,\n         e.session_id, e.event_name, d.string_value AS provider\n  FROM website_event e JOIN event_data d ON d.website_event_id = e.event_id AND d.data_key = 'provider'\n  WHERE e.website_id IN ('6e60b4ab-b4ee-4785-9699-a7f32127b358', '72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85')\n    AND e.event_name IN ('vehicle_select', 'station_select', 'rental_open')\n    AND e.created_at >= $__timeFrom()::timestamptz AND e.created_at < $__timeTo()::timestamptz)\nSELECT b.brand AS \"Brand\",\n       count(ev.provider) FILTER (WHERE ev.event_name <> 'rental_open') AS \"Cards opened\",\n       count(ev.provider) FILTER (WHERE ev.event_name = 'rental_open' AND ev.client = 'Web') AS \"Rental taps, web\",\n       count(ev.provider) FILTER (WHERE ev.event_name = 'rental_open' AND ev.client = 'iOS') AS \"Rental taps, iPhone\",\n       count(ev.provider) FILTER (WHERE ev.event_name = 'rental_open' AND ev.client = 'Android') AS \"Rental taps, Android\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'rental_open') AS \"Sessions that tapped\",\n       round(100.0 * count(ev.provider) FILTER (WHERE ev.event_name = 'rental_open')\n             / nullif(count(ev.provider) FILTER (WHERE ev.event_name <> 'rental_open'), 0), 1) AS \"Taps per card opened (%)\"\nFROM (SELECT provider, brand, ord FROM brands UNION ALL SELECT NULL, 'Every brand, scooters too, for scale', 9) AS b\nLEFT JOIN ev ON ev.provider = b.provider OR b.provider IS NULL\nGROUP BY b.brand, b.ord ORDER BY b.ord"
+        }
+      ]
     }
   ]
 }

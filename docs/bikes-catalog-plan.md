@@ -7,7 +7,8 @@ then the other towns of the table below from providers the apps know, and 13 of 
 ("Built: towns of bikes alone" below), and on 2 December ten more of Beryl's schemes, Greater Manchester's among them
 ("Beryl's bike schemes" below), then, with both apps' 1.5.5 live, the bike providers held for that release, in three
 pushes ("Switched on: the held bike feeds" below). Not built: Lime's e-bikes past its scooter towns' boxes, and the
-bike providers no release knows yet (Cooltra, Check and the others below). This page is the design for them, with the
+feeds of seven brands no release knows yet, in data/providers.json from 7 December 2026 for the release after 1.5.7
+("Held for the release after 1.5.7" below). This page is the design for them, with the
 counts a survey of public feeds gave that day (GBFS only, at most one request a second per host, no rider app).
 
 ## What a bikes-only feed does today
@@ -582,6 +583,71 @@ or lists a bike:
   catalog, Lyft's) would match, as `mobi_` keeps Mobility out. Its blue, #00b4f5 on its icon, is darkened to #007dab
   (4.6 to 1).
 
+### Held for the release after 1.5.7: seven brands (Desk [620], [621])
+
+The user chose all seven brands of the Android lane's survey (Desk [621], 7 December 2026, 15:13 Paris) and one release
+of both apps carrying them (Desk [620]). Eight entries in data/providers.json, each `bikesOnly`, from 7 December 2026:
+felyx and Cooltra are one company, two names and two apps (below). Their feeds are held, as Vélib's were for 1.5.5,
+until both apps' release with them is live; then each goes in its country's catalog. Read at 14:30 UTC on 7 December
+2026, from MobilityData's systems.csv addresses (bikes only; the mopeds the moped brands also list are left out by the
+reader, whose form factors are scooters and bicycles):
+
+- **felyx** (`felyx`, the Netherlands): `https://maas.zeus.cooltra.com/gbfs/<town>/3.0/en/gbfs.json` (GBFS 3.0, system
+  name Cooltra), free e-bikes in `rotterdam` and `nijmegen`, read once each across the feeds: Rotterdam 1,047 (180 of
+  them on Schiedam's side) and Nijmegen 282. A feed also lists a few of another town's bikes (Rotterdam's 2 in
+  Barcelona, Nijmegen's 37 in Rotterdam), which each box leaves out. Its other Dutch and Belgian feeds list mopeds
+  alone (Amsterdam, Delft, Eindhoven, Haarlem, The Hague, Brussels) or answer 410 Gone (Antwerp, Arnhem, Breda, Den
+  Bosch, Enschede, Groningen, Tilburg, Zwolle: the eight that failed on 7 December at 00:28 UTC). The feeds' rental_apps
+  name the felyx app (App Store 1250107307, `com.felyx.android`, scheme `felyx://`); no bike carries a link. Ids
+  `felyx_nl_rotterdam` and `felyx_nl_nijmegen`.
+- **Cooltra** (`cooltra`, Spain): the same host's `barcelona` feed, 407 free e-bikes. Its Spanish and Italian others
+  list mopeds alone (Turin) or nothing (Madrid, Seville, Valencia, Milan, Rome). The feed names the felyx app, which
+  rents Cooltra's Barcelona e-bikes too (its App Store text), but Barcelona's riders know Cooltra and its app (App
+  Store 1083424977, `com.mobime.ecooltra`), which Open in opens. Id `cooltra_es_barcelona`.
+- **Check** (`check`, the Netherlands): `https://api.ridecheck.app/gbfs/v3/<town>/gbfs.json` (GBFS 3.0), free e-bikes in
+  `rotterdam` 664, `tilburg` 237, `breda` 202 and `schiedam` 46 (and 1 in Amsterdam), 1,149 in all. 15 other towns list
+  mopeds alone; Den Bosch, Eindhoven, Nijmegen, Vlaardingen and Zwolle answer an empty list (`vehicles: null`), and
+  Lansingerland "unknown city". The host answers 429 above about one request a second. No rental_apps; its app is App
+  Store 1484477681, `app.ridecheck.android`. Ids `check_nl_<town>`.
+- **dublinbikes** (`dublinbikes`, Ireland): `https://api.cyclocity.fr/contracts/dublin/gbfs/v3/gbfs.json` (JCDecaux,
+  GBFS 3.0), 1,335 bikes (487 e-bikes) at 114 stations, 113 renting. A docked share (`dockedBikes`); links no station.
+  Id `dublinbikes_ie_dublin`.
+- **vel'OH!** (`veloh`, Luxembourg): `https://api.cyclocity.fr/contracts/luxembourg/gbfs/v3/gbfs.json` (JCDecaux, GBFS
+  3.0), 826 e-bikes at 149 stations, 140 renting, all in and around the City of Luxembourg. A docked share; links no
+  station. Its system information gives Europe/Paris; the town's time zone is Europe/Luxembourg. Id
+  `veloh_lu_luxembourg`.
+- **Lovélo** (`lovelo`, France): `https://gbfs.urbansharing.com/lovelolibreservice.fr/gbfs.json` (Urban Sharing, GBFS
+  2.3), 704 bikes at 127 stations in Rouen. A docked share; each station links `lovelolibreservice://stations/<id>`.
+  Id `lovelo_fr_rouen`.
+- **Verona Bike** (`verona_bike`, Italy): `https://gbfs.urbansharing.com/bikeverona.it/gbfs.json` (Urban Sharing, GBFS
+  2.3), 434 bikes (98 e-bikes) at 40 stations. A docked share; its station links' scheme, `Verona Bike://`, has a space,
+  so none is taken. Id `verona_bike_it_verona`, in Verona's scooter town.
+- **Oslo Bysykkel** (`oslo_bysykkel`, Norway): `https://gbfs.urbansharing.com/oslobysykkel.no/gbfs.json` (Urban
+  Sharing, GBFS 2.3), 1,182 bikes (460 e-bikes) at 252 stations, 250 renting; each station links
+  `oslobysykkel://stations/<id>`. Its winter break, if any, is to be checked on the day it comes on. Id
+  `oslo_bysykkel_no_oslo`, in Oslo's scooter town.
+
+In all, about 7,500 bikes. **Luxembourg** comes into data/countries.json with vel'OH!'s feed, as the Netherlands came with
+OV-fiets': the catalog check refuses a country whose catalog lists no system, and neither app needs it before then (both
+name a country in the phone's language, and a country without an anchor has its total on its town). The entry to add
+then, after the Netherlands', with data/luxembourgish-scooter-feeds.json:
+
+```json
+{
+  "code": "LU",
+  "continent": "europe",
+  "catalog": "data/luxembourgish-scooter-feeds.json",
+  "source": "luxembourg",
+  "names": { "en": "Luxembourg", "de": "Luxemburg", "fr": "Luxembourg", "it": "Lussemburgo", "nl": "Luxemburg", "nb": "Luxembourg", "pt": "Luxemburgo", "es": "Luxemburgo", "is": "Lúxemborg" },
+  "searchWords": ["luxembourg", "luxemburg", "lussemburgo", "luxemburgo", "luxemborg", "letzebuerg"],
+  "anchor": [49.61, 6.13],
+  "anchorNote": "At the City of Luxembourg, in the country's south: all of vel'OH!'s stations are in and around it, and Luxembourg has no scooters on the map.",
+  "credits": {
+    "attribution": "Luxembourg: vel'OH! GBFS (JCDecaux)"
+  }
+}
+```
+
 ## Switched on: the held bike feeds
 
 The providers release 1.5.5 knows, whose feeds waited for it (above), were switched on in three pushes on the evening of
@@ -803,7 +869,8 @@ stations, all installed and renting, 287 of them reported within the hour.
   towns and countries in its title and the map's coverage card are the scooter towns' as before. Its credit is a line
   of its own, "NL: OV-fiets · openOV · CC BY-SA 3.0". The apps know the country from the version after 1.5.5.
 
-With a Dutch catalog, Cooltra and Check, and Lime's Dutch towns (docs/lime-app-map.md), are each an entry in it.
+With a Dutch catalog, Cooltra's (felyx's) and Check's e-bikes, and Lime's Dutch towns (docs/lime-app-map.md), are each
+an entry in it; felyx and Check are held for the release after 1.5.7 ("Held for the release after 1.5.7").
 
 ### Then: nextbike and Donkey in Switzerland
 
@@ -995,7 +1062,9 @@ stations in 93 areas, docomo 20,511 at 6,129 in 32.
 3. **First unknown providers**, which go with an app release: recommended Inurba (Gdańsk), Donkey and Swabi in towns
    we cover, then Cooltra and Check with a Dutch catalog. Done: MEVO, Donkey and Swabi came with 1.5.5 and the docked
    shares beside them, all on the map since 2 December 2026 ("Switched on: the held bike feeds"); Cooltra and Check
-   waited for a Dutch catalog, which OV-fiets started on 3 December 2026 ("Then: OV-fiets").
+   waited for a Dutch catalog, which OV-fiets started on 3 December 2026 ("Then: OV-fiets"), and are in
+   data/providers.json from 7 December 2026 with five other brands, for the release after 1.5.7 (Desk [620], [621];
+   "Held for the release after 1.5.7").
 4. **When to release:** bike towns and new providers both need the apps' generated catalogs, so one release can
    carry both.
 5. **NS OV-fiets and Blue-bike:** day rentals at stations, not shares in the same sense. OV-fiets

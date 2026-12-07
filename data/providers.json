@@ -738,5 +738,85 @@
     "systemIds": { "prefixes": ["santander_cycles"] },
     "app": { "link": "https://tfl.gov.uk/modes/cycling/santander-cycles", "appStoreId": 6748404131, "googlePlayId": "com.lyft.android.londonapp" },
     "rental": { "schemes": [], "hosts": [], "note": "Santander Cycles, Transport for London's docked bike share. Its app, TfL Santander Cycles, is one Lyft made for it (from 17 November 2026; not the Lyft app). It has no GBFS feed: TfL's open BikePoint API (api.tfl.gov.uk/BikePoint) counts the bikes, e-bikes and empty docks at each docking station and links none, so Open in opens the app's store page. Its red, #e22e27 on its icon, is darkened a little to read under white initials (4.9 to 1)." }
+  },
+  {
+    "key": "felyx",
+    "name": "felyx",
+    "color": "#005029",
+    "initial": "Fx",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["felyx_"] },
+    "app": { "link": "https://www.felyx.com/", "appStoreId": 1250107307, "googlePlayId": "com.felyx.android" },
+    "rental": { "schemes": [], "hosts": [], "note": "felyx, Cooltra's, rents e-mopeds and, in Rotterdam and Nijmegen, e-bikes left anywhere in its area, in the felyx app. Its feeds (GBFS 3.0, maas.zeus.cooltra.com/gbfs/<town>/3.0/en/, system Cooltra) list its mopeds too, which the reader leaves out, and link no bike: Open in opens the app's store page. A town's feed also lists a few of another town's bikes (Rotterdam's two of Barcelona's, Nijmegen's 37 of Rotterdam's), which its box leaves out. Its green is its icon's." }
+  },
+  {
+    "key": "cooltra",
+    "name": "Cooltra",
+    "color": "#0075d9",
+    "initial": "Co",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["cooltra_"] },
+    "app": { "link": "https://cooltra.com/", "appStoreId": 1083424977, "googlePlayId": "com.mobime.ecooltra" },
+    "rental": { "schemes": [], "hosts": [], "note": "Cooltra rents e-mopeds in Spain, Italy, Paris and Lisbon and, in Barcelona, e-bikes left anywhere in its area, in its app (the felyx app rents them too). Its feeds are felyx's, on the same host (GBFS 3.0, maas.zeus.cooltra.com/gbfs/barcelona/3.0/en/), and link no bike: Open in opens the Cooltra app's store page, though the feed's rental_apps names felyx's. Its blue, #008aff on its icon, is darkened to read under white initials (4.6 to 1)." }
+  },
+  {
+    "key": "check",
+    "name": "Check",
+    "color": "#111111",
+    "initial": "Ch",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["check_"] },
+    "app": { "link": "https://ridecheck.app/", "appStoreId": 1484477681, "googlePlayId": "app.ridecheck.android" },
+    "rental": { "schemes": [], "hosts": [], "note": "Check (Check Technologies) rents e-mopeds across the Netherlands and, in Rotterdam, Tilburg, Breda and Schiedam, e-bikes left anywhere in its area, in its app. Its feeds (GBFS 3.0, api.ridecheck.app/gbfs/v3/<town>/) list its mopeds too, which the reader leaves out, give no rental_apps and link no bike: Open in opens the app's store page. Its black is its icon's." }
+  },
+  {
+    "key": "dublinbikes",
+    "name": "dublinbikes",
+    "color": "#c21a17",
+    "initial": "Db",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["dublinbikes"] },
+    "app": { "link": "https://www.dublinbikes.ie/", "appStoreId": 1539150180, "googlePlayId": "com.jcdecaux.vls.dublin" },
+    "rental": { "schemes": [], "hosts": [], "note": "dublinbikes, Dublin City Council's docked bike share, is JCDecaux's (Cyclocity) and is rented in the RedClick dublinbikes app. Its feed (GBFS 3.0, api.cyclocity.fr/contracts/dublin) lists no bike and links no station: Open in opens the app's store page. Its red is its icon's." }
+  },
+  {
+    "key": "veloh",
+    "name": "vel'OH!",
+    "color": "#027bb3",
+    "initial": "VO",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["veloh"] },
+    "app": { "link": "https://myveloh.lu/", "appStoreId": 1414204999, "googlePlayId": "com.jcdecaux.vls.luxembourg" },
+    "rental": { "schemes": [], "hosts": [], "note": "vel'OH!, the City of Luxembourg's docked bike share, all e-bikes, is JCDecaux's (Cyclocity). Its feed (GBFS 3.0, api.cyclocity.fr/contracts/luxembourg) lists no bike and links no station: Open in opens the app's store page. Its blue, #0289c7 on its icon, is darkened to read under white initials (4.7 to 1)." }
+  },
+  {
+    "key": "lovelo",
+    "name": "Lovélo",
+    "color": "#a10d59",
+    "initial": "Lo",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["lovelo"] },
+    "app": { "link": "https://lovelolibreservice.fr/", "appStoreId": 6448919282, "googlePlayId": "com.urbansharing.citybike.rouen" },
+    "rental": { "schemes": ["lovelolibreservice"], "hosts": [], "note": "Lovélo libre-service, the Métropole Rouen Normandie's docked bike share, is Inurba's (CITYBIKE Normandie) on Urban Sharing's system. Its feed (GBFS 2.3, gbfs.urbansharing.com/lovelolibreservice.fr) lists no bike and links each station to the app by the scheme its rental_apps gives, lovelolibreservice://stations/ and the station's id; without the app, its store page opens. Its plum is its icon's." }
+  },
+  {
+    "key": "verona_bike",
+    "name": "Verona Bike",
+    "color": "#004c92",
+    "initial": "VB",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["verona_bike"] },
+    "app": { "link": "https://bikeverona.it/", "appStoreId": 1495050516, "googlePlayId": "com.urbansharing.citybike.verona" },
+    "rental": { "schemes": [], "hosts": [], "note": "Verona Bike, Verona's docked bike share, is IGPDecaux's on Urban Sharing's system. Its feed (GBFS 2.3, gbfs.urbansharing.com/bikeverona.it) lists no bike and links each station on \"Verona Bike://stations/\", a scheme with a space, which no app can claim: none is taken, and Open in opens the app's store page. Its blue is its icon's." }
+  },
+  {
+    "key": "oslo_bysykkel",
+    "name": "Oslo Bysykkel",
+    "color": "#0072e4",
+    "initial": "OB",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["oslo_bysykkel"] },
+    "app": { "link": "https://oslobysykkel.no/", "appStoreId": 1092618048, "googlePlayId": "no.urbaninfrastructure.bysykkel" },
+    "rental": { "schemes": ["oslobysykkel"], "hosts": [], "note": "Oslo Bysykkel, Oslo's docked bike share, is UIP Bauer Media Outdoor Norge's on Urban Sharing's system. Its feed (GBFS 2.3, gbfs.urbansharing.com/oslobysykkel.no) lists no bike and links each station to the app by the scheme its rental_apps gives, oslobysykkel://stations/ and the station's id; without the app, its store page opens. Its blue, #0073e6 on its icon, is darkened a shade to read under white initials (4.6 to 1)." }
   }
 ]

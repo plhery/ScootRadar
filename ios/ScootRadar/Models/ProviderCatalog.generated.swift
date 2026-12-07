@@ -75,6 +75,14 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
     case ovfiets
     case bluebike
     case santander_cycles
+    case felyx
+    case cooltra
+    case check
+    case dublinbikes
+    case veloh
+    case lovelo
+    case verona_bike
+    case oslo_bysykkel
 
     var id: String { rawValue }
 
@@ -151,6 +159,14 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         case .ovfiets: "OV-fiets"
         case .bluebike: "Blue-bike"
         case .santander_cycles: "Santander Cycles"
+        case .felyx: "felyx"
+        case .cooltra: "Cooltra"
+        case .check: "Check"
+        case .dublinbikes: "dublinbikes"
+        case .veloh: "vel'OH!"
+        case .lovelo: "Lovélo"
+        case .verona_bike: "Verona Bike"
+        case .oslo_bysykkel: "Oslo Bysykkel"
         }
     }
 
@@ -227,6 +243,14 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         case .ovfiets: "OV"
         case .bluebike: "BB"
         case .santander_cycles: "SC"
+        case .felyx: "Fx"
+        case .cooltra: "Co"
+        case .check: "Ch"
+        case .dublinbikes: "Db"
+        case .veloh: "VO"
+        case .lovelo: "Lo"
+        case .verona_bike: "VB"
+        case .oslo_bysykkel: "OB"
         }
     }
 
@@ -285,6 +309,14 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         case .ovfiets: OperatorApp(link: URL(string: "https://www.ns.nl/ov-fiets")!, appStore: URL(string: "https://apps.apple.com/app/id370362301")!)
         case .bluebike: OperatorApp(link: URL(string: "https://blue-bike.be/")!, appStore: URL(string: "https://apps.apple.com/app/id6448990220")!)
         case .santander_cycles: OperatorApp(link: URL(string: "https://tfl.gov.uk/modes/cycling/santander-cycles")!, appStore: URL(string: "https://apps.apple.com/app/id6748404131")!)
+        case .felyx: OperatorApp(link: URL(string: "https://www.felyx.com/")!, appStore: URL(string: "https://apps.apple.com/app/id1250107307")!)
+        case .cooltra: OperatorApp(link: URL(string: "https://cooltra.com/")!, appStore: URL(string: "https://apps.apple.com/app/id1083424977")!)
+        case .check: OperatorApp(link: URL(string: "https://ridecheck.app/")!, appStore: URL(string: "https://apps.apple.com/app/id1484477681")!)
+        case .dublinbikes: OperatorApp(link: URL(string: "https://www.dublinbikes.ie/")!, appStore: URL(string: "https://apps.apple.com/app/id1539150180")!)
+        case .veloh: OperatorApp(link: URL(string: "https://myveloh.lu/")!, appStore: URL(string: "https://apps.apple.com/app/id1414204999")!)
+        case .lovelo: OperatorApp(link: URL(string: "https://lovelolibreservice.fr/")!, appStore: URL(string: "https://apps.apple.com/app/id6448919282")!)
+        case .verona_bike: OperatorApp(link: URL(string: "https://bikeverona.it/")!, appStore: URL(string: "https://apps.apple.com/app/id1495050516")!)
+        case .oslo_bysykkel: OperatorApp(link: URL(string: "https://oslobysykkel.no/")!, appStore: URL(string: "https://apps.apple.com/app/id1092618048")!)
         default: nil
         }
     }
@@ -364,6 +396,14 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         case .ovfiets: UIColor(red: 0.576471, green: 0.439216, blue: 0.000000, alpha: 1)
         case .bluebike: UIColor(red: 0.000000, green: 0.490196, blue: 0.670588, alpha: 1)
         case .santander_cycles: UIColor(red: 0.850980, green: 0.168627, blue: 0.141176, alpha: 1)
+        case .felyx: UIColor(red: 0.000000, green: 0.313725, blue: 0.160784, alpha: 1)
+        case .cooltra: UIColor(red: 0.000000, green: 0.458824, blue: 0.850980, alpha: 1)
+        case .check: UIColor(red: 0.066667, green: 0.066667, blue: 0.066667, alpha: 1)
+        case .dublinbikes: UIColor(red: 0.760784, green: 0.101961, blue: 0.090196, alpha: 1)
+        case .veloh: UIColor(red: 0.007843, green: 0.482353, blue: 0.701961, alpha: 1)
+        case .lovelo: UIColor(red: 0.631373, green: 0.050980, blue: 0.349020, alpha: 1)
+        case .verona_bike: UIColor(red: 0.000000, green: 0.298039, blue: 0.572549, alpha: 1)
+        case .oslo_bysykkel: UIColor(red: 0.000000, green: 0.447059, blue: 0.894118, alpha: 1)
         }
     }
 
@@ -372,9 +412,12 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         (.santander_cycles, [], ["santander_cycles"]),
         (.velo_antwerpen, [], ["velo_antwerpen"]),
         (.ride_mobility, [], ["ride_mobility"]),
+        (.oslo_bysykkel, [], ["oslo_bysykkel"]),
         (.hellocycling, [], ["hellocycling"]),
         (.velotoulouse, [], ["velotoulouse"]),
         (.ovfiets, [], ["ns_ov_fiets"]),
+        (.dublinbikes, [], ["dublinbikes"]),
+        (.verona_bike, [], ["verona_bike"]),
         (.kickgoing, [], ["kickgoing_"]),
         (.ecobici, [], ["ecobici_mx"]),
         (.ba_ecobici, [], ["ba_ecobici"]),
@@ -389,6 +432,7 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         (.zelectra, [], ["zelectra"]),
         (.flamingo, [], ["flamingo"]),
         (.ridemovi, [], ["ridemovi"]),
+        (.cooltra, [], ["cooltra_"]),
         (.elerent, [], ["elerent"]),
         (.whoosh, [], ["whoosh_"]),
         (.alpaca, [], ["alpaca_"]),
@@ -409,6 +453,9 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         (.sevici, [], ["sevici"]),
         (.vlille, [], ["vlille"]),
         (.indego, [], ["indego"]),
+        (.felyx, [], ["felyx_"]),
+        (.check, [], ["check_"]),
+        (.lovelo, [], ["lovelo"]),
         (.beryl, [], ["beryl"]),
         (.hoppy, [], ["hoppy"]),
         (.saham, [], ["saham"]),
@@ -421,6 +468,7 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         (.villo, [], ["villo"]),
         (.velov, [], ["velov"]),
         (.mobi, [], ["mobi_"]),
+        (.veloh, [], ["veloh"]),
         (.bolt, [], ["bolt"]),
         (.bird, [], ["bird"]),
         (.dott, [], ["dott"]),
@@ -660,6 +708,46 @@ extension ScooterRentalLinkPolicy {
         // so Open in opens the app's store page. Its red, #e22e27 on its icon, is darkened a little to read under white
         // initials (4.9 to 1).
         "santander_cycles": ProviderPolicy(schemes: [], httpsHosts: []),
+        // felyx, Cooltra's, rents e-mopeds and, in Rotterdam and Nijmegen, e-bikes left anywhere in its area, in the
+        // felyx app. Its feeds (GBFS 3.0, maas.zeus.cooltra.com/gbfs/<town>/3.0/en/, system Cooltra) list its mopeds
+        // too, which the reader leaves out, and link no bike: Open in opens the app's store page. A town's feed also
+        // lists a few of another town's bikes (Rotterdam's two of Barcelona's, Nijmegen's 37 of Rotterdam's), which its
+        // box leaves out. Its green is its icon's.
+        "felyx": ProviderPolicy(schemes: [], httpsHosts: []),
+        // Cooltra rents e-mopeds in Spain, Italy, Paris and Lisbon and, in Barcelona, e-bikes left anywhere in its
+        // area, in its app (the felyx app rents them too). Its feeds are felyx's, on the same host (GBFS 3.0,
+        // maas.zeus.cooltra.com/gbfs/barcelona/3.0/en/), and link no bike: Open in opens the Cooltra app's store page,
+        // though the feed's rental_apps names felyx's. Its blue, #008aff on its icon, is darkened to read under white
+        // initials (4.6 to 1).
+        "cooltra": ProviderPolicy(schemes: [], httpsHosts: []),
+        // Check (Check Technologies) rents e-mopeds across the Netherlands and, in Rotterdam, Tilburg, Breda and
+        // Schiedam, e-bikes left anywhere in its area, in its app. Its feeds (GBFS 3.0,
+        // api.ridecheck.app/gbfs/v3/<town>/) list its mopeds too, which the reader leaves out, give no rental_apps and
+        // link no bike: Open in opens the app's store page. Its black is its icon's.
+        "check": ProviderPolicy(schemes: [], httpsHosts: []),
+        // dublinbikes, Dublin City Council's docked bike share, is JCDecaux's (Cyclocity) and is rented in the RedClick
+        // dublinbikes app. Its feed (GBFS 3.0, api.cyclocity.fr/contracts/dublin) lists no bike and links no station:
+        // Open in opens the app's store page. Its red is its icon's.
+        "dublinbikes": ProviderPolicy(schemes: [], httpsHosts: []),
+        // vel'OH!, the City of Luxembourg's docked bike share, all e-bikes, is JCDecaux's (Cyclocity). Its feed (GBFS
+        // 3.0, api.cyclocity.fr/contracts/luxembourg) lists no bike and links no station: Open in opens the app's store
+        // page. Its blue, #0289c7 on its icon, is darkened to read under white initials (4.7 to 1).
+        "veloh": ProviderPolicy(schemes: [], httpsHosts: []),
+        // Lovélo libre-service, the Métropole Rouen Normandie's docked bike share, is Inurba's (CITYBIKE Normandie) on
+        // Urban Sharing's system. Its feed (GBFS 2.3, gbfs.urbansharing.com/lovelolibreservice.fr) lists no bike and
+        // links each station to the app by the scheme its rental_apps gives, lovelolibreservice://stations/ and the
+        // station's id; without the app, its store page opens. Its plum is its icon's.
+        "lovelo": ProviderPolicy(schemes: ["lovelolibreservice"], httpsHosts: []),
+        // Verona Bike, Verona's docked bike share, is IGPDecaux's on Urban Sharing's system. Its feed (GBFS 2.3,
+        // gbfs.urbansharing.com/bikeverona.it) lists no bike and links each station on "Verona Bike://stations/", a
+        // scheme with a space, which no app can claim: none is taken, and Open in opens the app's store page. Its blue
+        // is its icon's.
+        "verona_bike": ProviderPolicy(schemes: [], httpsHosts: []),
+        // Oslo Bysykkel, Oslo's docked bike share, is UIP Bauer Media Outdoor Norge's on Urban Sharing's system. Its
+        // feed (GBFS 2.3, gbfs.urbansharing.com/oslobysykkel.no) lists no bike and links each station to the app by the
+        // scheme its rental_apps gives, oslobysykkel://stations/ and the station's id; without the app, its store page
+        // opens. Its blue, #0073e6 on its icon, is darkened a shade to read under white initials (4.6 to 1).
+        "oslo_bysykkel": ProviderPolicy(schemes: ["oslobysykkel"], httpsHosts: []),
     ]
 }
 
