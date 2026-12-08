@@ -192,6 +192,7 @@ import kielDe from './de/e-scooter-kiel';
 import dortmundDe from './de/e-scooter-dortmund';
 import wiesbadenDe from './de/e-scooter-wiesbaden';
 import turinIt from './it/monopattini-sharing-torino';
+import turinEn from './en/e-scooters-turin';
 import duisburgDe from './de/e-scooter-duisburg';
 import saarbrueckenDe from './de/e-scooter-saarbruecken';
 import moenchengladbachDe from './de/e-scooter-moenchengladbach';
@@ -647,6 +648,7 @@ export const GUIDES: readonly Guide[] = [
   dortmundDe,
   wiesbadenDe,
   turinIt,
+  turinEn,
   duisburgDe,
   saarbrueckenDe,
   moenchengladbachDe,
