@@ -252,8 +252,13 @@ does not imply endorsement.
 
 ### French cities
 
-The app also reads 32 reviewed public GBFS feeds from Dott, Bird, Lime, Voi and
-Pony across 56 French cities or operating areas. The catalog is checked into
+The app also reads 32 reviewed public GBFS feeds of scooters from Dott, Bird,
+Lime, Voi, Pony and Naolib Micromob' across 58 French towns or operating areas.
+The same catalog holds 22 entries of bikes alone, which add 19 towns: 17 GBFS
+feeds (Vélib', Vélo'v, VélôToulouse, V'lille, nextbike's three, and ten of
+Dott's, Lime's, Pony's and Voi's read for their bikes alone) and 5 areas of
+Lime's rider map ([the bikes plan](docs/bikes-catalog-plan.md)). The catalog is
+checked into
 [`data/french-scooter-feeds.json`](data/french-scooter-feeds.json), using the
 [MobilityData registry](https://github.com/MobilityData/gbfs/blob/master/systems.csv)
 and [transport.data.gouv.fr](https://transport.data.gouv.fr/datasets?format=gbfs&subtype=scooter)
