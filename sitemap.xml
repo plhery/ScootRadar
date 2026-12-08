@@ -161,7 +161,7 @@
 <xhtml:link rel="alternate" hreflang="es" href="https://scootradar.com/es/guias" />
 <xhtml:link rel="alternate" hreflang="is" href="https://scootradar.com/is/leidarvisar" />
 <xhtml:link rel="alternate" hreflang="x-default" href="https://scootradar.com/guides" />
-<lastmod>2026-12-06T00:00:00.000Z</lastmod>
+<lastmod>2026-12-08T00:00:00.000Z</lastmod>
 <changefreq>weekly</changefreq>
 <priority>0.6</priority>
 </url>
@@ -1005,7 +1005,19 @@
 </url>
 <url>
 <loc>https://scootradar.com/it/guide/monopattini-sharing-palermo</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://scootradar.com/guides/e-scooters-palermo" />
+<xhtml:link rel="alternate" hreflang="it" href="https://scootradar.com/it/guide/monopattini-sharing-palermo" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://scootradar.com/guides/e-scooters-palermo" />
 <lastmod>2026-12-06T00:00:00.000Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://scootradar.com/guides/e-scooters-palermo</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://scootradar.com/guides/e-scooters-palermo" />
+<xhtml:link rel="alternate" hreflang="it" href="https://scootradar.com/it/guide/monopattini-sharing-palermo" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://scootradar.com/guides/e-scooters-palermo" />
+<lastmod>2026-12-08T00:00:00.000Z</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
@@ -1017,7 +1029,19 @@
 </url>
 <url>
 <loc>https://scootradar.com/nl/gidsen/elektrische-step-regels-belgie</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://scootradar.com/guides/e-scooter-rules-belgium" />
+<xhtml:link rel="alternate" hreflang="nl" href="https://scootradar.com/nl/gidsen/elektrische-step-regels-belgie" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://scootradar.com/guides/e-scooter-rules-belgium" />
 <lastmod>2026-12-06T00:00:00.000Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://scootradar.com/guides/e-scooter-rules-belgium</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://scootradar.com/guides/e-scooter-rules-belgium" />
+<xhtml:link rel="alternate" hreflang="nl" href="https://scootradar.com/nl/gidsen/elektrische-step-regels-belgie" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://scootradar.com/guides/e-scooter-rules-belgium" />
+<lastmod>2026-12-08T00:00:00.000Z</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
@@ -1067,7 +1091,19 @@
 </url>
 <url>
 <loc>https://scootradar.com/nb/guider/elsparkesykkel-regler</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://scootradar.com/guides/e-scooter-rules-norway" />
+<xhtml:link rel="alternate" hreflang="nb" href="https://scootradar.com/nb/guider/elsparkesykkel-regler" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://scootradar.com/guides/e-scooter-rules-norway" />
 <lastmod>2026-10-24T00:00:00.000Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://scootradar.com/guides/e-scooter-rules-norway</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://scootradar.com/guides/e-scooter-rules-norway" />
+<xhtml:link rel="alternate" hreflang="nb" href="https://scootradar.com/nb/guider/elsparkesykkel-regler" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://scootradar.com/guides/e-scooter-rules-norway" />
+<lastmod>2026-12-08T00:00:00.000Z</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
@@ -1779,7 +1815,19 @@
 </url>
 <url>
 <loc>https://scootradar.com/de/ratgeber/e-scooter-nuernberg</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://scootradar.com/guides/e-scooters-nuremberg" />
+<xhtml:link rel="alternate" hreflang="de" href="https://scootradar.com/de/ratgeber/e-scooter-nuernberg" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://scootradar.com/guides/e-scooters-nuremberg" />
 <lastmod>2026-12-06T00:00:00.000Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://scootradar.com/guides/e-scooters-nuremberg</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://scootradar.com/guides/e-scooters-nuremberg" />
+<xhtml:link rel="alternate" hreflang="de" href="https://scootradar.com/de/ratgeber/e-scooter-nuernberg" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://scootradar.com/guides/e-scooters-nuremberg" />
+<lastmod>2026-12-08T00:00:00.000Z</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
@@ -1809,7 +1857,19 @@
 </url>
 <url>
 <loc>https://scootradar.com/it/guide/monopattini-sharing-torino</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://scootradar.com/guides/e-scooters-turin" />
+<xhtml:link rel="alternate" hreflang="it" href="https://scootradar.com/it/guide/monopattini-sharing-torino" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://scootradar.com/guides/e-scooters-turin" />
 <lastmod>2026-12-06T00:00:00.000Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://scootradar.com/guides/e-scooters-turin</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://scootradar.com/guides/e-scooters-turin" />
+<xhtml:link rel="alternate" hreflang="it" href="https://scootradar.com/it/guide/monopattini-sharing-torino" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://scootradar.com/guides/e-scooters-turin" />
+<lastmod>2026-12-08T00:00:00.000Z</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
@@ -1923,7 +1983,19 @@
 </url>
 <url>
 <loc>https://scootradar.com/de/ratgeber/e-scooter-bremen</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://scootradar.com/guides/e-scooters-bremen" />
+<xhtml:link rel="alternate" hreflang="de" href="https://scootradar.com/de/ratgeber/e-scooter-bremen" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://scootradar.com/guides/e-scooters-bremen" />
 <lastmod>2026-11-07T00:00:00.000Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://scootradar.com/guides/e-scooters-bremen</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://scootradar.com/guides/e-scooters-bremen" />
+<xhtml:link rel="alternate" hreflang="de" href="https://scootradar.com/de/ratgeber/e-scooter-bremen" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://scootradar.com/guides/e-scooters-bremen" />
+<lastmod>2026-12-08T00:00:00.000Z</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
@@ -2337,7 +2409,19 @@
 </url>
 <url>
 <loc>https://scootradar.com/de/ratgeber/e-scooter-dresden</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://scootradar.com/guides/e-scooters-dresden" />
+<xhtml:link rel="alternate" hreflang="de" href="https://scootradar.com/de/ratgeber/e-scooter-dresden" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://scootradar.com/guides/e-scooters-dresden" />
 <lastmod>2026-12-06T00:00:00.000Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://scootradar.com/guides/e-scooters-dresden</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://scootradar.com/guides/e-scooters-dresden" />
+<xhtml:link rel="alternate" hreflang="de" href="https://scootradar.com/de/ratgeber/e-scooter-dresden" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://scootradar.com/guides/e-scooters-dresden" />
+<lastmod>2026-12-08T00:00:00.000Z</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
@@ -2552,6 +2636,12 @@
 <priority>0.7</priority>
 </url>
 <url>
+<loc>https://scootradar.com/guides/e-scooters-oakland</loc>
+<lastmod>2026-12-08T00:00:00.000Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
 <loc>https://scootradar.com/guides/e-scooters-albuquerque</loc>
 <lastmod>2026-10-29T00:00:00.000Z</lastmod>
 <changefreq>monthly</changefreq>
@@ -2632,6 +2722,12 @@
 <url>
 <loc>https://scootradar.com/guides/e-scooters-nagoya</loc>
 <lastmod>2026-10-29T00:00:00.000Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://scootradar.com/guides/e-scooters-hiroshima</loc>
+<lastmod>2026-12-08T00:00:00.000Z</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
@@ -2722,6 +2818,12 @@
 <url>
 <loc>https://scootradar.com/guides/e-scooters-louisville</loc>
 <lastmod>2026-12-06T00:00:00.000Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://scootradar.com/guides/e-scooters-birmingham-al</loc>
+<lastmod>2026-12-08T00:00:00.000Z</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
