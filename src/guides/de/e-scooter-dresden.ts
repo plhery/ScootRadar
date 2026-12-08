@@ -10,14 +10,14 @@ const guide: Guide = {
   headline: 'E-Scooter Dresden: Anbieter, Preise, Rote Zonen und was in Tram, Bus und Fähre gilt',
   lede: 'E-Scooter in Dresden verleihen laut Stadt RideMovi und Bolt; Voi soll «ab Herbst 2026» dazukommen (Stand November 2026). Du mietest in der App des Anbieters: Scooter suchen, QR-Code scannen, losfahren, bei Bolt ab 18 und ohne Führerschein. Den Preis zeigt die App vor dem Entsperren. Du fährst auf Radweg oder Fahrbahn, nicht auf dem Gehweg, und stellst Leih-Scooter nicht in den 15 Roten Zonen der Stadt ab, etwa am Neumarkt, am Altmarkt, an der Prager Strasse und auf mehreren Elbbrücken. Einen eigenen E-Scooter darfst du zusammengeklappt kostenlos in Strassenbahn und Bus mitnehmen.',
   published: '2026-10-26',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Dresden',
   sections: [
     {
       heading: 'Welche E-Scooter-Anbieter gibt es in Dresden?',
       blocks: [
         'Wer in Dresden E-Scooter (auch E-Roller genannt) verleiht, braucht laut Stadt eine Sondernutzungserlaubnis und zahlt Gebühren. Nach einer Ausschreibung mit sechs Bewerbern und einem Losverfahren «erhielten BOLT, VOI und RideMovi am 18. Juli 2025 eine Sondernutzungserlaubnis für jeweils bis zu 833 Fahrzeuge», für drei Jahre ab dem 1. August 2025 (Pressemitteilung vom 28. Juli 2025). Heute nennt die Stadt für E-Scooter «RideMovi (seit August 2025), BOLT (seit März 2026) und Voi (ab Herbst 2026) – insgesamt 2.500 E-Scooter möglich» (Stand November 2026). Lime, dessen E-Scooter laut derselben Pressemitteilung «durch die neuen Angebote ersetzt» werden sollten, führt die Stadt heute nur noch bei den E-Bikes (seit August 2025).',
-        'Die [Karte von Dresden](map:de:Dresden) zeigt die freien Scooter von Bolt und RideMovi. Am 26. Oktober 2026 standen dort zwischen 14:50 und 15 Uhr rund 515 Bolt-Scooter: 514 in Dresden, gut 200 davon in den Gemarkungen Altstadt I und II und Neustadt, und einer in Radebeul. Das ist eine Momentaufnahme, keine Flottengrösse.',
+        'Die [Karte von Dresden](map:de:Dresden) zeigt die freien Scooter von Bolt und RideMovi.',
         'Wie das Mieten geht, steht in [So mietest du einen E-Scooter](guide:how-to-rent).',
         'Dazu kommt MOBIbike, das städtische Leihrad, betrieben von den Dresdner Verkehrsbetrieben (DVB), laut Stadt mit «rund 2.000 Fahrrädern (Stand Juli 2025)». Mit DVB-Abo oder Deutschlandticket und dem Zusatzprodukt «MOBI» kannst du es «bis zu 30 Minuten kostenfrei nutzen – und das mehrmals täglich».',
       ],
@@ -41,7 +41,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Dresden mit dem E-Scooter fahren?',
       blocks: [
-        'Du fährst auf dem Radweg, dem Radfahr- oder Schutzstreifen und nur dort, wo es keinen gibt, auf der Fahrbahn. Gehweg und Fussgängerzone sind tabu, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es, dann im Schritttempo; ab 1. März 2027 genügt auch «Radverkehr frei». Diese Regeln setzt der Bund.',
+        'Du fährst auf dem Radweg, auch dem gemeinsamen Geh- und Radweg, dem Radfahrstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn (§ 10 eKFV). Gehweg und Fussgängerzone sind tabu, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es, dann im Schritttempo; ab 1. März 2027 genügt auch «Radverkehr frei». Diese Regeln setzt der Bund.',
         {
           table: {
             caption: 'Wo in Dresden eigene Regeln gelten und wer sie setzt (Stand 26. Oktober 2026)',
@@ -67,7 +67,7 @@ const guide: Guide = {
     {
       heading: 'E-Scooter in Dresden parken: Rote Zonen in Altstadt und Neustadt',
       blocks: [
-        'Die Stadt bittet: «Halten Sie Gehwege, abgesenkte Bordsteine, Engstellen, Haltestellen und Rampen stets frei. Stellen Sie die Fahrzeuge nicht auf Grünflächen oder vor Eingängen ab.» In Bolts Bedingungen heisst es: «Für das Parken von E-Scootern gelten die für Fahrräder geltenden Parkvorschriften entsprechend»; in den roten Bereichen der App stellst du nicht ab. Abstellen auf dem Gehweg ist erlaubt, solange niemand behindert oder gefährdet wird. Ab 1. März 2027 steht das ausdrücklich in der StVO.',
+        'In Bolts Bedingungen heisst es: «Für das Parken von E-Scootern gelten die für Fahrräder geltenden Parkvorschriften entsprechend»; in den roten Bereichen der App stellst du nicht ab. Abstellen auf dem Gehweg ist erlaubt, solange niemand behindert oder gefährdet wird. Ab 1. März 2027 steht das ausdrücklich in der StVO.',
         'Die Sharing-Leitlinien der Stadt legen 15 «Rote Zonen mit Abstellverbot» fest; laut der Ausschreibung von 2025 gelten sie für die heutigen Anbieter. Dazu gehören Altmarkt, Neumarkt, Fürstenzug, Schlossplatz, Schlossstrasse, Theaterplatz und Zwinger, die Brühlsche Terrasse, Neustädter Markt und Hauptstrasse, die Prager Strasse, Lennéstrasse und Lingnerallee sowie die Marien-, Augustus- und Albertbrücke. Rot markierte Flächen sind «ganzjährig» gesperrt, schraffierte «zu Zeiten von bestimmten Märkten & Veranstaltungen». Auf der Karte der Stadt ist etwa der Neustädter Markt ganzjährig gesperrt, die Hauptstrasse nur zu diesen Zeiten.',
         'Die Karte (Ausgabe vom 22. Dezember 2021) ist laut eigenem Vermerk «nicht rechtsverbindlich»; was gerade gesperrt ist, zeigt die App. Erweitert die Stadt die Verbotszonen, muss jeder Anbieter sie binnen vier Wochen in seiner App umsetzen.',
         {
@@ -156,6 +156,7 @@ const guide: Guide = {
     { title: 'Landeshauptstadt Dresden: Grünanlagensatzung vom 27. Januar 2011 (PDF)', url: 'https://www.dresden.de/media/pdf/gruenflaechen/Satzung_sondernutzung_gruenanlagen.pdf' },
     { title: 'Landeshauptstadt Dresden: Neue Piktogramme auf der Hauptstrasse (Pressemitteilung, 22. Oktober 2025)', url: 'https://www.dresden.de/de/rathaus/aktuelles/pressemitteilungen/10/Pm_048.php' },
     { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 1', url: 'https://www.gesetze-im-internet.de/ekfv/__1.html' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
     { title: 'Bolt: Allgemeine Nutzungsbedingungen für E-Fahrzeuge (gültig ab 1. August 2023 bis 1. Dezember 2026)', url: 'https://bolt.eu/de-de/legal/micromobility/tnc-e-vehicle-old/' },
     { title: 'Bolt: Allgemeine Nutzungsbedingungen für E-Fahrzeuge (gültig ab 1. Dezember 2026)', url: 'https://bolt.eu/de-de/legal/micromobility/tnc-e-vehicles/' },
     { title: 'TU Dresden: Hausordnung vom 3. September 2026 (Amtliche Bekanntmachungen Nr. 11/2026, PDF)', url: 'https://www.verw.tu-dresden.de/AmtBek/PDF-Dateien/2026-11/20_AB26_208_Hausordnung.pdf' },

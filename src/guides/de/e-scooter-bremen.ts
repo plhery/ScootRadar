@@ -6,11 +6,11 @@ const guide: Guide = {
   topic: 'bremen',
   name: 'E-Scooter Bremen: Anbieter, Parken, Regeln',
   title: 'E-Scooter Bremen 2026: Dott, Lime, Parken, Bürgerpark, BSAG',
-  description: 'E-Scooter Bremen: Dott und Lime, ab 18, wo du fährst und parkst, was Falschparken kostet, warum der Bürgerpark tabu ist und was in Bahn und Bus gilt.',
+  description: 'E-Scooter Bremen: Dott und Lime, wo du fährst und parkst, was Falschparken kostet, warum der Bürgerpark tabu ist und was in Bahn und Bus gilt.',
   headline: 'E-Scooter Bremen: Anbieter, Parken und die Regeln der Stadt',
-  lede: 'E-Scooter in Bremen leihst du bei Dott oder Lime in der App, ab 18 und ohne Führerschein. Die Stadt lässt höchstens zwei Anbieter zu und hat die Erlaubnisse im Juni 2025 für drei Jahre ab 1. August 2025 verlost: an Tier Mobility, heute Dott, und an LimeBike Germany. Den Preis zeigt die App vor dem Entsperren. Du fährst auf dem Radweg, nicht durch Bürgerpark und Stadtwald, und in Grünanlagen kannst du die Fahrt nicht beenden. Abstellen darfst du meist frei auf dem Gehweg, parallel zur Fahrbahn und mit 1,80 m Platz; wer falsch parkt, zahlt dem Anbieter ab dem zweiten Mal 15 €. In Strassenbahn und Bus der BSAG darf kein E-Scooter mit, auch kein zusammengeklappter.',
+  lede: 'E-Scooter in Bremen leihst du bei Dott oder Lime in der App, ohne Führerschein; Dott vermietet laut seinen Bedingungen erst ab 18. Die Stadt lässt höchstens zwei Anbieter zu und hat die Erlaubnisse im Juni 2025 für drei Jahre ab 1. August 2025 verlost: an Tier Mobility, heute Dott, und an LimeBike Germany. Den Preis zeigt die App vor dem Entsperren. Du fährst auf dem Radweg, nicht durch Bürgerpark und Stadtwald, und in Grünanlagen kannst du die Fahrt nicht beenden. Abstellen darfst du meist frei auf dem Gehweg, parallel zur Fahrbahn und mit 1,80 m Platz; wer falsch parkt, zahlt dem Anbieter ab dem zweiten Mal 15 €. In Strassenbahn und Bus der BSAG darf kein E-Scooter mit, auch kein zusammengeklappter.',
   published: '2026-10-25',
-  updated: '2026-11-07',
+  updated: '2026-12-08',
   city: 'de:Bremen',
   sections: [
     {
@@ -18,7 +18,7 @@ const guide: Guide = {
       blocks: [
         'Wer in Bremen Leih-Scooter auf die Strasse stellt, braucht eine Sondernutzungserlaubnis des Ordnungsamts. Seit einem Konzept von 2021 vergibt die Stadt höchstens zwei. Nach dem neuen Konzept, das der Senat im Oktober 2024 beschloss, entscheidet unter den geeigneten Bewerbern das Los. Am 5. Juni 2025 zog die Stadt laut Senat unter sechs geeigneten Bewerbern **Tier Mobility** und **LimeBike Germany**. Ihre Erlaubnisse gelten drei Jahre ab dem 1. August 2025. Neu vergeben wird laut Innenbehörde erst im Sommer 2028 (Landesteilhabebeirat, 19. November 2025).',
         'Im April 2025 waren es noch **Bolt** und **Lime** (Beirat Neustadt). Bolts Bremen-Seite nennt heute nur Fahrten mit Fahrer und Taxis (Stand November 2026). **Lime** bot im Oktober 2025 dem Beirat Hemelingen ein Gespräch an.',
-        'Tier ist mit Dott fusioniert; Dotts Bedingungen nennen die TIER Mobility SE als Vertragspartner. ScootRadar zeigt auf der [Karte von Bremen](map:de:Bremen) beide: am Sonntag, 25. Oktober 2026, um 7:47 Uhr rund 650 Dott-Scooter, die zu diesem Zeitpunkt frei waren, dazu gegen 9 Uhr rund 1250 Lime-Scooter nach der letzten Zählung.',
+        'Tier ist mit Dott fusioniert; Dotts Bedingungen nennen die TIER Mobility SE als Vertragspartner. Die [Karte von Bremen](map:de:Bremen) zeigt die Scooter beider Anbieter.',
         'Gemietet wird in der App, bei Dott laut Bedingungen erst ab 18, obwohl das Gesetz E-Scooter ab 14 erlaubt. Schritt für Schritt: [So mietest du einen E-Scooter](guide:how-to-rent).',
       ],
     },
@@ -63,7 +63,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Bremen mit dem E-Scooter fahren?',
       blocks: [
-        'Du fährst auf Radwegen, gemeinsamen Geh- und Radwegen, Radfahr- und Schutzstreifen und in Fahrradstrassen; nur wo es nichts davon gibt, auf der Fahrbahn. Gehweg und Fussgängerzone sind tabu, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es, dann im Schritttempo; ab 1. März 2027 genügt auch «Radverkehr frei». Diese Regeln setzt der Bund.',
+        'Du fährst auf Radwegen, gemeinsamen Geh- und Radwegen, Radfahrstreifen und in Fahrradstrassen; nur wo es nichts davon gibt, auf der Fahrbahn (§ 10 eKFV). Gehweg und Fussgängerzone sind tabu, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es, dann im Schritttempo; ab 1. März 2027 genügt auch «Radverkehr frei». Diese Regeln setzt der Bund.',
         {
           table: {
             caption: 'Wo in Bremen was gilt (Stand 25. Oktober 2026)',
@@ -72,7 +72,7 @@ const guide: Guide = {
               ['Bürgerpark und Stadtwald', 'Mit E-Scootern «auf allen Wegen grundsätzlich nicht gestattet»; Radfahren nur auf freigegebenen Wegen', 'Bürgerparkverein, Parkordnung vom August 2025, in Übereinstimmung mit der Stadt'],
               ['Alle Grünanlagen', 'Fahrt beenden oder pausieren nicht möglich, ausser der Verantwortliche lässt das Abstellen zu', 'Stadt, Erlaubnis der Anbieter'],
               ['Innenstadt', 'Parkverbotszonen («Negativzonen») laut Protokoll des Beirats Hemelingen vom Oktober 2025; wo genau, zeigt die App', 'Stadt, Erlaubnis der Anbieter'],
-              ['Flughafen', 'Abstellverbot laut Beirat Neustadt, der im April 2025 eine Ausnahme nahe Terminal 1 forderte', 'Ordnungsamt und Mobilitätsbehörde (laut Beirat)'],
+              ['Flughafen', 'Im April 2025 ein Abstellverbot, als der Beirat Neustadt eine Ausnahme nahe Terminal 1 forderte; was heute gilt, zeigt die App', 'Ordnungsamt und Mobilitätsbehörde (laut Beirat, April 2025)'],
               ['Fussgängerzone', 'Absteigen und schieben, ausser ein Schild erlaubt das Fahren', 'Bund'],
             ],
           },
@@ -180,6 +180,7 @@ const guide: Guide = {
     { title: 'Beirat Neustadt: Abstellmöglichkeiten für E-Scooter am Flughafen (3. April 2025, PDF)', url: 'https://www.ortsamt-woltmershausen.bremen.de/sixcms/media.php/13/250403_FA_MobS_Scooter_Abstellfl%C3%A4che_Flughafen.pdf' },
     { title: 'Ortsamt Hemelingen: Protokoll des Fachausschusses vom 6. Oktober 2025 (PDF)', url: 'https://www.ortsamt-hemelingen.bremen.de/sixcms/media.php/13/2025-10-06_Protokoll%20FA%20StadtteilentwWirtschaftMobilit.docx.pdf' },
     { title: 'Bürgerparkverein: Parkordnung für den Bremer Bürgerpark und Stadtwald (August 2025, PDF)', url: 'https://www.buergerpark-bremen.de/bilder/Parkordnung.pdf' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
     { title: 'VBN: Tarifbestimmungen und Beförderungsbedingungen 2026 (PDF)', url: 'https://www.vbn.de/fileadmin/content/_Tickets/Tarifbestimmungen/Tarifbestimmungen_und_Befoerderungsbedingungen_2026.pdf' },
     { title: 'Dott: Allgemeine Geschäftsbedingungen Deutschland', url: 'https://ridedott.com/de/allgemeine/deutschland/' },
     { title: 'Bolt: Bremen', url: 'https://bolt.eu/de-de/cities/bremen/' },

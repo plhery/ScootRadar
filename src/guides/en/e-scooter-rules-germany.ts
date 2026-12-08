@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooter rules in Germany: what applies today and what changes in 2027',
   lede: 'In Germany a road-legal e-scooter is a small motor vehicle (Elektrokleinstfahrzeug) built for at most 20 km/h. You may ride one from 14 without a licence or helmet, though Bolt, Dott and Ryde rent only from 18. You ride alone, on the cycle path rather than the pavement, under the car drivers’ alcohol and cannabis limits. New riding rules and fines start on 1 March 2027.',
   published: '2026-12-05',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   sections: [
     {
       heading: 'What changed in 2026, and what changes on 1 March 2027',
@@ -119,11 +119,14 @@ const guide: Guide = {
         {
           list: [
             '**Berlin:** BVG, all vehicles and stations, since 1 May 2024.',
-            '**Munich:** MVG U-Bahn, trams, buses and U-Bahn stations, since 2 April 2024; Augsburg and Nuremberg too.',
+            '**Munich:** MVG U-Bahn, trams, buses and U-Bahn stations, since 2 April 2024; Augsburg has followed.',
+            '**Nuremberg:** U-Bahn, trams and buses across the VGN network, since 13 May 2024.',
             '**Hamburg:** Hochbahn trains, since summer 2023.',
             '**Cologne, Düsseldorf, Dortmund, Essen, Duisburg and Wuppertal:** all the city operators’ buses and trains, since 1 March 2024; Bochum since 1 April 2024.',
             '**Frankfurt:** VGF U-Bahn and trams, since 1 October 2024.',
-            '**Leipzig and Bremen:** buses and trains, since 1 May 2024 in Leipzig and 1 June 2024 on VBN in Bremen; NSH buses in Schleswig-Holstein since July 2024.',
+            '**Leipzig:** buses and trains, since 1 May 2024.',
+            '**Bremen:** BSAG trams and buses, since 1 June 2024; in the wider VBN network, e-scooters may go on trains only.',
+            '**Schleswig-Holstein:** NSH buses, since July 2024.',
           ],
         },
         'Deutsche Bahn’s long-distance trains (ICE, ECE, IC/EC, RJX, TGV) take e-scooters: folded and safely stowed, free as hand luggage; unfolded, only if it can be stowed safely. You may not remove, charge or otherwise use the battery on board. In Hamburg, hvv takes a folded e-scooter as hand luggage on the S-Bahn, AKN, buses and ferries, but not on the U-Bahn.',
@@ -181,6 +184,9 @@ const guide: Guide = {
     { title: 'Destatis: e-scooter crashes in 2025, press release of 16 July 2026 (German)', url: 'https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/07/PD26_N049_462.html' },
     { title: 'ADAC: e-scooter bans on local public transport, 17 November 2025 (German)', url: 'https://www.adac.de/news/verkehr-e-scooter-mitnahmeverbot-nahverkehr/' },
     { title: 'BVG: e-scooter ban on Berlin’s buses and trains (German)', url: 'https://www.bvg.de/de/service-und-kontakt/e-tretroller-verbot' },
+    { title: 'VGN: e-scooter ban on U-Bahn trains, trams and buses, 13 May 2024 (German)', url: 'https://www.vgn.de/presse/240513_mitnahme-escooter' },
+    { title: 'BSAG: conditions of carriage leaflet, no e-scooters on buses or trams (July 2025, PDF)', url: 'https://www.bsag.de/fileadmin/user_upload/redakteure/tickets/pdf/Flyer_ENG_Befoerderungsbedingungen_DL_6s_2025_web.pdf' },
+    { title: 'VBN: tariff and conditions of carriage 2026, section 13.3, e-scooters on trains only (version of 23 April 2026, PDF, German)', url: 'https://www.vbn.de/fileadmin/content/_Tickets/Tarifbestimmungen/Tarifbestimmungen_und_Befoerderungsbedingungen_2026.pdf' },
     { title: 'hvv: questions and answers on scooters on Hamburg’s buses and trains (German)', url: 'https://www.hvv.de/de/service/fragen-und-antworten/scooter' },
     { title: 'Deutsche Bahn: taking an e-scooter on long-distance trains (German)', url: 'https://www.bahn.de/faq/15was-muss-ich-bei-der-mitnahme-meines-e-tretrollers-oder-e-scooter-beachten' },
     { title: 'Bolt: terms for e-vehicles in Germany, from 1 December 2026 (German)', url: 'https://bolt.eu/de-de/legal/micromobility/tnc-e-vehicles/' },

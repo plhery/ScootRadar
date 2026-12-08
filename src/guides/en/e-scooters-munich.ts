@@ -10,14 +10,14 @@ const guide: Guide = {
   headline: 'E-scooters in Munich: apps, prices, parking and the Oktoberfest rules',
   lede: 'To rent an e-scooter in Munich, use the Dott, Lime, Voi, Bolt or RideMovi app: you need a payment card but no driving licence, and must usually be 18. Ten minutes cost €3.59 with Voi and €2.99 with Dott at their standard rates (as of November 2026); Lime, Bolt and RideMovi show their price in the app. In the old town you end a ride only at a marked bay, the English Garden is off limits, and MVG bans e-scooters from its U-Bahn, trams and buses.',
   published: '2026-10-13',
-  updated: '2026-11-25',
+  updated: '2026-12-08',
   city: 'de:München',
   sections: [
     {
       heading: 'Which e-scooter apps work in Munich?',
       blocks: [
         'The city and MVV, Munich’s public transport network, list four e-scooter operators: **Dott**, **Lime**, **Voi** and **Bolt**. **RideMovi**, from Italy, rents e-scooters too, and the area its app shows covers the whole city. If an older guide mentions Tier, that’s Dott now: the two merged.',
-        'At 9:27 on Friday 30 October 2026 the [map around Munich](map:de:München) showed about 3,400 Dott, 6,700 Voi and 3,600 Bolt scooters free to rent at that moment, and about 9,400 Lime scooters as last counted. It showed about 1,800 RideMovi scooters as last counted on the afternoon of 24 November 2026.',
+        'The [map around Munich](map:de:München) shows the free scooters of Dott, Voi, Bolt and Lime.',
         'You rent in the operator’s app; Dott and Voi also work in **MVGO**, the app of MVG, Munich’s transport company, with an M-Login account. MVV says Dott, Lime, Voi and Bolt rent only to riders of 18 or over, as Dott’s and Bolt’s terms confirm, although German law allows e-scooters from 14. Only RideMovi also lets 16- and 17-year-olds ride, its terms say, if a parent sets up the account for them. Step by step: [how to rent an e-scooter](guide:how-to-rent).',
         'MVV also lists **emmy**, which rents e-mopeds, not e-scooters.',
       ],
