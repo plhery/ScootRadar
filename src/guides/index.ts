@@ -15,6 +15,7 @@ import frenchRulesFr from './fr/trottinette-electrique-regles-france';
 import swissRulesIt from './it/monopattino-elettrico-regole-svizzera';
 import italianRulesIt from './it/monopattino-elettrico-regole-italia';
 import belgianRulesNl from './nl/elektrische-step-regels-belgie';
+import belgianRulesEn from './en/e-scooter-rules-belgium';
 import norwegianRulesNb from './nb/elsparkesykkel-regler';
 import norwegianRulesEn from './en/e-scooter-rules-norway';
 import osloNb from './nb/elsparkesykkel-oslo';
@@ -545,6 +546,7 @@ export const GUIDES: readonly Guide[] = [
   palermoEn,
   cataniaIt,
   belgianRulesNl,
+  belgianRulesEn,
   howToRentNl,
   brusselsNl,
   antwerpNl,
