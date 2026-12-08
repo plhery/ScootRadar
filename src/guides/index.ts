@@ -451,6 +451,7 @@ import faroPt from './pt/trotinetes-faro';
 import hanoverEn from './en/e-scooters-hanover';
 import busanEn from './en/e-scooters-busan';
 import louisvilleEn from './en/e-scooters-louisville';
+import birminghamAlEn from './en/e-scooters-birmingham-al';
 import incheonEn from './en/e-scooters-incheon';
 
 export const GUIDES: readonly Guide[] = [
@@ -808,6 +809,7 @@ export const GUIDES: readonly Guide[] = [
   tulsaEn,
   mobileAlabamaEn,
   louisvilleEn,
+  birminghamAlEn,
   szekesfehervarEn,
   szombathelyEn,
   riminiIt,
