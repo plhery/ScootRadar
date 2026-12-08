@@ -312,6 +312,7 @@ import jyvaskylaEn from './en/e-scooters-jyvaskyla';
 import arlingtonEn from './en/e-scooters-arlington';
 import ramatGanEn from './en/e-scooters-ramat-gan';
 import sanJoseEn from './en/e-scooters-san-jose';
+import oaklandEn from './en/e-scooters-oakland';
 import albuquerqueEn from './en/e-scooters-albuquerque';
 import vasterasEn from './en/e-scooters-vasteras';
 import borasEn from './en/e-scooters-boras';
@@ -775,6 +776,7 @@ export const GUIDES: readonly Guide[] = [
   arlingtonEn,
   ramatGanEn,
   sanJoseEn,
+  oaklandEn,
   albuquerqueEn,
   vasterasEn,
   borasEn,
