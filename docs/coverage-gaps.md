@@ -2200,6 +2200,17 @@ Bonaire had feeds to add. Survey files are in
   Lime Rochester, Minnesota (`lime_us_app_rochester`, from 149). Their "feed
   empty" alerts are silenced in Grafana until 1 April 2027, 08:00 UTC, and are
   read again then as the entries above.
+- **1 April 2027:** Lime Ostrava and České Budějovice
+  (`lime_cz_app_ostrava`, from 279 scooters, `lime_cz_app_ceske_budejovice`,
+  from 263), which emptied from 3 to 6 December 2026 while Brno kept its 470
+  to 530, and Bolt Rivne (`bolt_ua_app_1086`, from 171), which emptied from 4
+  to 7 December as Bolt's Ukrainian towns went from 2,865 scooters to 778 in
+  eight days. Their feeds answer, empty; no notice found, so they are taken
+  for winter pauses with no season published. Their "feed empty" alerts,
+  České Budějovice's firing on 8 December, are silenced in Grafana until
+  1 April 2027, 08:00 UTC, and are read again then as the entries above. Lime
+  Sibiu (`lime_ro_app_sibiu`, from 179 to none on 7 December) is not silenced:
+  look at it when its alert is due, on 10 December.
 - **1 April 2027:** Hoppy Zakynthos (`hoppy_gr_zakynthos`, ATOM 2198). It
   fell from 33 scooters on 24 October 2026 to none by 27 October, 18:00 UTC,
   as its season ended ([Greek feeds](greek-scooter-feeds.md)), with Kos and
