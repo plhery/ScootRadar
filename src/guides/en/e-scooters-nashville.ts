@@ -10,21 +10,21 @@ const guide: Guide = {
   headline: 'E-scooters in Nashville: Bird, Spin and Lime, the rules, the midnight curfew and where you can’t ride',
   lede: 'E-scooters in Nashville come from three companies, Bird, Spin and Lime, under Metro permits. Metro intends to give a new contract to Lime alone, but on 22 October 2026 that award was still pending. The app shows the price before you unlock. You must be 18 or over, scooters stop from midnight to 5 am, and you may not ride on the sidewalk in a business district, nor on the Vanderbilt and Belmont campuses.',
   published: '2026-10-22',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'us:tn:Nashville',
   sections: [
     {
       heading: 'Which e-scooter apps work in Nashville?',
       blocks: [
-        'Metro Nashville’s Transportation Licensing Commission (TLC) issues the permits and writes the rules for “shared urban mobility devices”, its name for rental scooters and bikes. On 22 October 2026 Metro’s programme page listed three companies, all of which rent e-bikes as well as scooters:',
+        'Metro Nashville’s Transportation Licensing Commission (TLC) issues the permits and writes the rules for “shared urban mobility devices”, its name for rental scooters and bikes. Metro’s programme page lists three companies, all of which rent e-bikes as well as scooters:',
         {
           list: [
             '**Bird**, in the Bird app.',
-            '**Spin**, in the Spin app. Spin has joined forces with Bird, its website says, and the two mark the same zones.',
+            '**Spin**, in the Spin app. Spin has joined forces with Bird, its website says.',
             '**Lime**, in the Lime app. Metro lists it, and in September 2026 it asked the TLC for 50 more scooters.',
           ],
         },
-        'The line-up may change. On 8 June 2026, after scoring five bids, Metro gave notice that it intends to award a new contract to Lime alone. Two bidders protested, a hearing followed on 22 July, and the TLC put off its decision in June, July and August. The award was on its agenda again on 20 October 2026, and on 22 October it was still pending. Once an award is final, the TLC rules end the older permits that have reached their last extension.',
+        'The line-up may change. On 8 June 2026, after scoring five bids, Metro gave notice that it intends to award a new contract to Lime alone. Two bidders protested, a hearing followed on 22 July, and the TLC put off its decision in June, July and August. The award was on its agenda again on 20 October 2026, and on 22 October it was still pending; the TLC’s agenda for 17 November listed an update on it. Once an award is final, the TLC rules end the older permits that have reached their last extension. Bird has also asked Metro to transfer its permit to Bolt, which has agreed to buy Bird’s and Spin’s operations in “select” North American markets, TechCrunch reported on 2 December 2026.',
         'The [Nashville map](map:us:tn:Nashville) shows Spin and Bird scooters across the city.',
         '**Visiting?** Install an app and add a payment card before you set out. Bird may ask you to verify your ID before your first ride: Metro makes the companies check that riders are 18. New to this? See [how to rent an e-scooter](guide:how-to-rent).',
       ],
@@ -66,14 +66,13 @@ const guide: Guide = {
       ],
     },
     {
-      heading: 'Broadway, the pedestrian bridge and parks: where you can’t ride',
+      heading: 'Broadway, greenways and parks: where you can’t ride',
       blocks: [
         {
           list: [
-            '**Lower Broadway.** The TLC makes Broadway a 10 mph slow zone from 7th Avenue to the Cumberland River and bans parking scooters on it; 2nd Avenue between Broadway and Union Street is a slow zone too. The companies slow scooters down there remotely. On 22 October 2026 Bird and Spin both marked a no-parking strip along Broadway from 1st to 7th Avenue, and another along 1st Avenue North beside Riverfront Park. Park on a side street or in a corral and walk.',
-            '**The John Seigenthaler Pedestrian Bridge.** Both companies made the bridge a no-ride zone on 22 October 2026: walk across to Nissan Stadium and East Nashville.',
-            '**Greenways and parks.** The TLC bans riding on Metro greenways as far as the Parks Board’s rules do (the greenways’ posted rules say “No motorized vehicles on the trails”), and in Metro parks except on their paved streets. The companies made Centennial Park, Shelby Bottoms and Bicentennial Capitol Mall State Park no-parking zones, and part of the Richland Creek Greenway no-ride.',
-            '**Vanderbilt.** The TLC rules make Vanderbilt University and its medical centre no-ride zones for scooters. The university bans rental scooters from nearly all of its campus, riding and parking included, and says their motors cut out at the campus boundary: end your ride before it. On 22 October 2026 Bird and Spin both had the campus as a no-parking zone only.',
+            '**Lower Broadway.** The TLC makes Broadway a 10 mph slow zone from 7th Avenue to the Cumberland River and bans parking scooters on it; 2nd Avenue between Broadway and Union Street is a slow zone too. The companies slow scooters down there remotely. Park on a side street or in a corral and walk.',
+            '**Greenways and parks.** The TLC bans riding on Metro greenways as far as the Parks Board’s rules do (the greenways’ posted rules say “No motorized vehicles on the trails”), and in Metro parks except on their paved streets.',
+            '**Vanderbilt.** The TLC rules make Vanderbilt University and its medical centre no-ride zones for scooters. The university bans rental scooters from nearly all of its campus, riding and parking included, and says their motors cut out at the campus boundary: end your ride before it.',
             '**Belmont.** Belmont University’s campus security says rented scooters and dockless bikes may not be ridden or stored on its property: end your ride before you reach campus.',
             '**Event days.** Metro adds zones that scooters and e-bikes can’t enter for CMA Fest, the Fourth of July and New Year’s Eve.',
           ],
@@ -121,7 +120,7 @@ const guide: Guide = {
       heading: 'WeGo buses and the airport (BNA)',
       blocks: [
         '**WeGo** buses carry two bikes on the front rack, and its e-bike policy bars rented e-bikes, naming Lime and Bird. End your ride before you reach the stop: the TLC rules ban parking at bus stops, except at a bike rack. Pay by QuickTicket or a contactless card or phone and $2 buys two hours of unlimited rides, capped at $4 a day; exact cash pays $2 a ride, with no transfers.',
-        '**Nashville International Airport (BNA)**, terminal included, lay inside a no-ride zone for Bird and Spin on 22 October 2026, so you can’t ride a scooter to your flight. WeGo’s Route 18 links BNA with WeGo Central downtown for $2: about 20 minutes on an express trip, 35 to 45 on a local one. It leaves from the Ground Transportation Center on Level 1 of the Terminal 2 Garage, and luggage is allowed.',
+        '**Nashville International Airport (BNA).** WeGo’s Route 18 links BNA with WeGo Central downtown for $2: about 20 minutes on an express trip, 35 to 45 on a local one. It leaves from the Ground Transportation Center on Level 1 of the Terminal 2 Garage, and luggage is allowed.',
         'Elsewhere in Tennessee, the [Memphis map](map:us:tn:Memphis) shows Bird scooters. Another Southern city with a night stop: [Atlanta](guide:atlanta).',
       ],
     },
@@ -142,7 +141,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Which scooter companies operate in Nashville?',
-      answer: 'Bird, Spin and Lime, under permits from Metro’s TLC. Metro intends to award a new contract to Lime alone, but that award was still pending on 22 October 2026. Find Bird’s and Spin’s scooters on the [Nashville map](map:us:tn:Nashville), and Lime’s in the Lime app.',
+      answer: 'Bird, Spin and Lime, under permits from Metro’s TLC. Metro intends to award a new contract to Lime alone, but that award was still pending on 22 October 2026, and Bird has asked Metro to transfer its permit to Bolt, TechCrunch reported on 2 December. Find Bird’s and Spin’s scooters on the [Nashville map](map:us:tn:Nashville), and Lime’s in the Lime app.',
     },
     {
       question: 'What time do scooters stop in Nashville?',
@@ -174,16 +173,16 @@ const guide: Guide = {
     { title: 'Transportation Licensing Commission: Minutes, 18 August 2026 (PDF)', url: 'https://www.nashville.gov/sites/default/files/2026-10/TLC_Minutes_8-18-2026.pdf' },
     { title: 'Transportation Licensing Commission: Agenda, 15 September 2026 (PDF)', url: 'https://www.nashville.gov/sites/default/files/2026-09/TLC_Agenda_SEPT2026.pdf' },
     { title: 'Transportation Licensing Commission: Agenda, 20 October 2026 (PDF)', url: 'https://www.nashville.gov/sites/default/files/2026-10/TLC_Agenda_OCT2026.pdf' },
+    { title: 'Transportation Licensing Commission: Agenda, 17 November 2026 (PDF)', url: 'https://www.nashville.gov/sites/default/files/2026-11/TLC_Agenda_NOV2026.pdf' },
     { title: 'Metro Parks: Greenways resources and rules', url: 'https://www.nashville.gov/departments/parks/greenways-and-open-space/resources-and-rules' },
     { title: 'Vanderbilt University, MoveVU: Scooter', url: 'https://www.vanderbilt.edu/movevu/scooter/' },
     { title: 'Belmont University, Office of Campus Security: Building Access and Parking', url: 'https://www.belmont.edu/ocs/building-access-parking.html' },
     { title: 'Bird: Terms of service', url: 'https://www.bird.co/terms/' },
     { title: 'Bird: How to ride', url: 'https://www.bird.co/how/' },
     { title: 'Bird: Access', url: 'https://www.bird.co/access/' },
-    { title: 'Bird: Nashville open data (GBFS)', url: 'https://mds.bird.co/gbfs/v2/public/nashville/gbfs.json' },
     { title: 'Spin', url: 'https://www.spin.app/' },
     { title: 'Spin: Terms of use', url: 'https://www.spin.app/legal' },
-    { title: 'Spin: Nashville open data (GBFS)', url: 'https://gbfs.spin.pm/api/gbfs/v2_3/nashville/gbfs' },
+    { title: 'TechCrunch: Uber rival Bolt to acquire Bird and Spin assets in North American expansion, 2 December 2026', url: 'https://techcrunch.com/2026/12/02/uber-rival-bolt-to-acquire-bird-and-spin-assets-in-north-america-expansion/' },
     { title: 'WeGo Public Transit: E-bike policy, effective 1 March 2024 (PDF)', url: 'https://www.wegotransit.com/assets/1/6/2024-02-08_ebike_policy_FINAL.pdf' },
     { title: 'WeGo Public Transit: Bike and Ride', url: 'https://www.wegotransit.com/ride/transit-services/bike-ride/' },
     { title: 'WeGo Public Transit: Fare and ticket information', url: 'https://www.wegotransit.com/buy/fare-information/' },

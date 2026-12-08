@@ -10,13 +10,13 @@ const guide: Guide = {
   headline: 'E-scooters in Mobile, Alabama: Lime, the age rule, the speed cap and parking',
   lede: 'You can rent a Lime e-scooter in Mobile, Alabama; check the fare in the app. The City says riders must be 18 or older and one to a scooter, and in June 2026 it announced terms for extending Lime’s franchise under which Lime is to cap its scooters at 8 mph and add parking corrals. Alabama law treats a shared scooter’s rider much like a cyclist, needs no driver’s licence or insurance for one, and bars parking it on a sidewalk where it gets in people’s way.',
   published: '2026-11-03',
-  updated: '2026-11-03',
+  updated: '2026-12-08',
   city: 'us:al:Mobile',
   sections: [
     {
       heading: 'Which e-scooter apps work in Mobile?',
       blocks: [
-        'At 10:49 pm Central Time on Monday 2 November 2026, the [map of Mobile](map:us:al:Mobile) showed about 440 Lime scooters as last counted.',
+        'The [map of Mobile](map:us:al:Mobile) shows Lime’s scooters free to rent.',
         'Lime’s franchise agreement with the City of Mobile began in 2023 and was for three years; on 2 June 2026 the City announced that it was looking to give it a “multi-year extension”, with new terms on speed, parking and where the scooters can go. The City said it had worked the terms out with Lime after hearing from residents, to make riding safer and keep sidewalks clear while letting the scooters reach more of the city. State law makes the City’s permission a must: a shared scooter or bike system may not put its devices on the state’s public roads or bikeways without permission from the city or county it operates in (Code of Alabama § 32-19-2(a), as enacted in 2019).',
         'Check the fare in the Lime app before you unlock. New to shared scooters? See [how to rent an e-scooter](guide:how-to-rent).',
       ],

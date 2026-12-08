@@ -10,13 +10,13 @@ const guide: Guide = {
   headline: 'E-scooters in Berkeley, California: Lime, Veo, the state rules and where to park',
   lede: 'You can rent Lime and Veo e-scooters in Berkeley, California; check the fares and each company’s minimum age in the app. Under California law a motorized scooter, the stand-up kind, may go no faster than 15 mph, and its rider needs a driver’s license or instruction permit, plus a helmet under 18. A City ordinance of 2021 bans riding on any sidewalk in Berkeley, and the City’s permit terms of March 2026 have shared scooters locked to a bike rack or corral, or left in a marked zone.',
   published: '2026-11-03',
-  updated: '2026-11-03',
+  updated: '2026-12-08',
   city: 'us:ca:Berkeley',
   sections: [
     {
       heading: 'Which e-scooter apps work in Berkeley?',
       blocks: [
-        'At 8:49 pm Pacific Time on Monday 2 November 2026, the [map of Berkeley](map:us:ca:Berkeley) showed about 240 Veo scooters free to rent at that moment and about 140 Lime scooters as last counted.',
+        'The [map of Berkeley](map:us:ca:Berkeley) shows Veo’s and Lime’s scooters free to rent.',
         'Shared scooters may run in Berkeley only under a permit from the City’s Public Works Department. Ordinance No. 7,786-N.S., adopted by the City Council on 12 October 2021, added Chapter 14.63 to the Berkeley Municipal Code, and the department’s Terms and Conditions of March 2026 are issued under it (BMC 14.63.050). These permit terms bind the companies, and each must serve all of Berkeley unless the City approves a smaller area in writing (Terms IV(N)(3)).',
         'Under the City’s permit terms of March 2026, each company must offer:',
         {

@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in San Jose, California: Lime, the rules, where to ride and where to park',
   lede: 'You can rent e-scooters in San Jose, California from Lime, which the City granted a permit in March 2026, and its scooters are on the map. Check Lime’s price in the app before you unlock. California law asks for a driving licence or instruction permit and a helmet under 18, caps scooters at 15 mph and bans sidewalk riding. San José State’s campus is a dismount zone: leave the scooter at its edge.',
   published: '2026-10-29',
-  updated: '2026-10-29',
+  updated: '2026-12-08',
   city: 'us:ca:San Jose',
   sections: [
     {
@@ -19,7 +19,7 @@ const guide: Guide = {
         'Electric scooter rental in San Jose needs a City permit. The Department of Transportation runs the Shared Micro-Mobility Device Permit Program under chapter 11.92 of the Municipal Code, which the City Council set up in December 2018, and sets each permit’s terms, such as how many scooters a company may and must put out.',
         '**Lime** is the company renting in 2026. Its scooters came back in early March, and the Department of Transportation announced on 10 March 2026 that Lime had been granted a permit, the Spartan Daily, San José State’s student paper, reported on 26 March.',
         'The gap before Lime explains the new terms. Bird ran here until 2024; from September 2024 to August 2025 Spin was the City’s only operator, allowed up to 1,000 scooters and required to keep at least 500. It fell short, the City didn’t renew its permit, and Spin stopped on 27 August 2025, San José Spotlight reported. A call for a new operator, open from 25 August to 12 September 2025, drew no applicant, so on 13 January 2026 the City Council cut the City’s yearly fee from $139 to $100 a scooter, with effect from 1 January; staff had aimed to issue a new permit by 1 March.',
-        'The [San Jose map](map:us:ca:San Jose) showed 925 Lime scooters at 3:55 a.m. on Thursday 29 October 2026: what stood there at that moment, not Lime’s fleet. **First ride?** See [how to rent an e-scooter](guide:how-to-rent).',
+        'The [San Jose map](map:us:ca:San Jose) shows where Lime’s scooters stand. **First ride?** See [how to rent an e-scooter](guide:how-to-rent).',
       ],
     },
     {

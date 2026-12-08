@@ -10,13 +10,13 @@ const guide: Guide = {
   headline: 'E-scooters in Nagoya: renting LUUP, who may ride, where to ride and where to park',
   lede: 'You rent e-scooters in Nagoya from LUUP, at its ports. Japanese law lets anyone 16 or over ride the 20 km/h class without a driving licence, and asks riders only to try to wear a helmet. Keep to the left edge of the road, use the pavement only where a sign lets bicycles on it and only in the 6 km/h mode, and end the ride at a LUUP port: the City removes e-scooters left in its no-parking zones, Sakae’s among them, and charges ¥5,000 to give one back.',
   published: '2026-10-29',
-  updated: '2026-10-29',
+  updated: '2026-12-08',
   city: 'jp:Nagoya',
   sections: [
     {
       heading: 'Electric scooter rental in Nagoya: LUUP on the map',
       blocks: [
-        '**LUUP** rents e-scooters in Nagoya from its ports, and each port on the [Nagoya map](map:jp:Nagoya) shows how many scooters stand there. At 03:06 on Friday 30 October 2026, Nagoya time, the map’s Nagoya figure was about 830 LUUP scooters free to rent at that moment. Zoomed in, the website draws the pavements the Aichi police open to bicycles, and so to the 6 km/h mode (JARTIC open data).',
+        '**LUUP** rents e-scooters in Nagoya from its ports, and each port on the [Nagoya map](map:jp:Nagoya) shows how many scooters stand there. Zoomed in, the website draws the pavements the Aichi police open to bicycles, and so to the 6 km/h mode (JARTIC open data).',
         'LUUP also rents e-bikes and seated scooters. **Su_i** (スーイ), the e-scooter share of Crystal, a Nagoya company, ran in the Nagoya area in August 2024, Space Connect reported.',
         'New to shared scooters? See [how to rent an e-scooter](guide:how-to-rent).',
       ],
@@ -27,16 +27,16 @@ const guide: Guide = {
         'LUUP started in Nagoya on 30 May 2023, with about 50 ports planned, the whole city as its area and the busiest roads closed to its riders by LUUP itself, marked in the app, Impress Watch reported. Its fares:',
         {
           table: {
-            caption: 'LUUP’s fares as Impress Watch reported them',
-            head: ['Fare', 'Price', 'Reported'],
+            caption: 'LUUP’s fares in Nagoya',
+            head: ['Fare', 'Price', 'Source'],
             rows: [
-              ['Nagoya at launch', '¥50 to start, then ¥15 a minute', '18 May 2023'],
-              ['Standard fare in Japan', '¥50 to start, then ¥20 a minute; some areas differ', '8 July 2026'],
-              ['Monthly plan, Nagoya among its areas', '¥980 a month, then ¥200 for each 30 minutes', '8 July 2026'],
+              ['Nagoya, as of December 2026', '¥50 to start, then ¥15 a minute, tax included, for e-scooters and e-bikes alike', 'LUUP’s fare list'],
+              ['Nagoya at launch', '¥50 to start, then ¥15 a minute', 'Impress Watch, 18 May 2023'],
+              ['Monthly plan, Nagoya among its areas', '¥980 a month, then ¥200 for each 30 minutes', 'Impress Watch, 8 July 2026'],
             ],
           },
         },
-        'LUUP’s app shows the price before you ride.',
+        'LUUP says fares may differ by area and asks you to check the price in the app before you ride.',
         'Nagoya City has provided public land for share ports since April 2020, first as a trial. Its permanent scheme runs from 1 November 2026 to 31 March 2031 with the four partners it chose on 10 September 2026: LUUP, Charichari, Meitetsu Kyosho and a consortium of Enephant and Open Street (HELLO CYCLING). On 1 November the City counted 24 public ports, which the companies share, City Hall’s and Sakura-dori Marunouchi’s among them. The scheme is for bicycles, e-assist ones included, not e-scooters.',
         'Japan’s guideline for rental companies asks them to make riders return the scooter to a rental point (貸出拠点); the app shows where a ride may end. Japanese law sets no night ban.',
       ],
@@ -127,7 +127,7 @@ const guide: Guide = {
     },
     {
       question: 'How much does LUUP cost in Nagoya?',
-      answer: 'Impress Watch gave LUUP’s standard fare in Japan as ¥50 to start and ¥20 a minute on 8 July 2026, adding that some areas differ. The app shows the price before you ride.',
+      answer: 'As of December 2026, ¥50 to start and ¥15 a minute, tax included, for an e-scooter or an e-bike, LUUP’s fare list says. Fares may differ by area, LUUP adds: check the price in the app before you ride.',
     },
     {
       question: 'Do you need a driving licence to ride an e-scooter in Nagoya?',
@@ -155,6 +155,7 @@ const guide: Guide = {
     { title: 'Nagoya City: share scheme partners chosen, 10 September 2026 (Japanese)', url: 'https://www.city.nagoya.jp/jigyou/boshu/1014251/1014337/1050306.html' },
     { title: 'Nagoya City: public share-cycle ports, 29 October 2026 (Japanese)', url: 'https://www.city.nagoya.jp/kurashi/koutsu/1014924/1054654.html' },
     { title: 'Nagoya City: using Hisaya-odori Park (Japanese)', url: 'https://www.city.nagoya.jp/kurashi/douro/1014853/1014872/1034770/1014855.html' },
+    { title: 'LUUP: service and fares (Japanese)', url: 'https://luup.sc/service/' },
     { title: 'Impress Watch: LUUP comes to Nagoya, 18 May 2023 (Japanese)', url: 'https://www.watch.impress.co.jp/docs/news/1501493.html' },
     { title: 'Impress Watch: LUUP’s plan and fares, 8 July 2026 (Japanese)', url: 'https://www.watch.impress.co.jp/docs/news/2123523.html' },
     { title: 'FamilyMart: LUUP at a Nagoya FamilyMart, 22 January 2025 (Japanese)', url: 'https://www.family.co.jp/company/news_releases/2025/20250122_01.html' },
