@@ -1936,6 +1936,39 @@ Bonaire had feeds to add. Survey files are in
   08:00 UTC. Then retire those still empty, check that Bolt's town is on the
   map where it took the permit, and update the guides that name Bird or Spin
   there (Long Beach, San Diego, Santa Monica, Palermo, Coimbra).
+- **4 January 2027:** Bird's and Spin's departures, the towns that emptied
+  from 3 to 8 December 2026. Bird's public feeds listed 32,038 scooters a
+  fortnight before 8 December and 10,562 that day, Spin's 12,452 and 5,737:
+  Italy fell from 5,430 to 57, Portugal from 4,226 to 66, Spain from 1,552
+  to 30, France from 1,545 to 94 and Bird's Swiss feeds from 1,053 to 64,
+  while Israel kept its 3,100. Los Angeles (`bird_us_los_angeles`, from 6,321
+  to 8), New York, Dallas and Yonkers (`bird_us_new_york`, `bird_us_dallas`,
+  `bird_us_app_yonkers`) and Spin San Francisco (`spin_us_san_francisco`,
+  from 2,799 to none); Rome and Naples (`bird_it_rome`, from 3,472 to 38,
+  `bird_it_napoli`), where Bird's rider map over the centre of Rome listed
+  none either on 7 December; Lisbon (`bird_pt_lisboa`, from 1,353 to 62),
+  Cascais, Oeiras, Porto, Portimão, Matosinhos, Olhão and Almada
+  (`bird_pt_cascais`, `bird_pt_oeiras`, `bird_pt_porto`, `bird_pt_portimao`,
+  `bird_pt_matosinhos`, `bird_pt_olhao`, `bird_pt_almada`); Playa de las
+  Américas and Gijón (`bird_es_playa_de_las_americas`, `bird_es_gijon`); and
+  Cherbourg, Laval, Blois, Ajaccio and Vichy (`bird_fr_cherbourg`,
+  `bird_fr_laval`, `bird_fr_blois-france`, `bird_fr_ajaccio`, `bird_fr_vichy`).
+  Bird left dozens of markets on 1 December, Dallas, Los Angeles, New York
+  and every town in Italy and Spain among them, and Bolt is buying Bird's and
+  Spin's operations in some North American markets
+  ([TechCrunch, 2 December 2026](https://techcrunch.com/2026/12/02/uber-rival-bolt-to-acquire-bird-and-spin-assets-in-north-america-expansion/));
+  Rome's 4,500 scooters are to be off its streets by mid-December
+  ([moto.it, 1 December 2026](https://www.moto.it/news/bye-bye-bird-la-societa-lascia-roma-e-abbandona-l-italia.html)).
+  No notice found names Portugal, France or Switzerland, where Zürich's
+  feed fell from 801 to 33 and Basel's from 203 to 30 (`bird-zurich`,
+  `bird-basel`, not silenced: sharedmobility.ch's copies). The 22 feeds'
+  "feed empty" alerts, eight of them firing on 8 December, are silenced in
+  Grafana until 4 January 2027, 08:00 UTC, and are read then with the twenty
+  above; 138 guides name Bird.
+- **4 January 2027:** Hopp Bahrain (`hopp_bh_bahrain`), which listed 12 or 13
+  scooters until 4 December 2026 and none since, its feed answering on time.
+  No notice found. Its "feed empty" alert is silenced in Grafana until
+  4 January 2027, 08:00 UTC: retire it if it is still empty then.
 - **4 January 2027:** Dott Düsseldorf (`dott_de_dusseldorf`). The city gave its
   three e-scooter and pedelec concessions to Lime, Bolt and Voi from 1
   December 2026, for three years
@@ -2159,6 +2192,14 @@ Bonaire had feeds to add. Survey files are in
   (`ryde_app_de_herne`, 2 scooters at most); and Voi Borås (`voi_se_app_282`,
   up to 614), as Voi Gävle. Their "feed empty" alerts are silenced in Grafana
   until 1 April 2027, 08:00 UTC, and are read again then as the entry above.
+- **1 April 2027:** winter pauses with no season published, which emptied from
+  30 November to 5 December 2026: Bolt's Rakvere (`bolt_ee_app_273`, from 139
+  scooters on 25 November), Alytus (`bolt_lt_app_252`), Botoșani
+  (`bolt_ro_app_1059`), Vinnytsia, Khmelnytskyi and Zhytomyr
+  (`bolt_ua_app_501`, `bolt_ua_app_1081`, from 428, `bolt_ua_app_1083`), and
+  Lime Rochester, Minnesota (`lime_us_app_rochester`, from 149). Their "feed
+  empty" alerts are silenced in Grafana until 1 April 2027, 08:00 UTC, and are
+  read again then as the entries above.
 - **1 April 2027:** Hoppy Zakynthos (`hoppy_gr_zakynthos`, ATOM 2198). It
   fell from 33 scooters on 24 October 2026 to none by 27 October, 18:00 UTC,
   as its season ended ([Greek feeds](greek-scooter-feeds.md)), with Kos and
