@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Düsseldorf: the three apps since December 2026, prices, SharingStations and the Rheinbahn ban',
   lede: 'To rent an e-scooter in Düsseldorf, use the Lime, Bolt or Voi app: since 1 December 2026 these three hold the city’s sharing concessions, at first for three years. Voi charges €0.30 a minute and nothing to unlock (as of 6 December 2026). Ride on the cycle path, never the pavement. In the Altstadt, Carlstadt, Stadtmitte and on the Königsallee you can end a ride only at a marked SharingStation. Rheinbahn bans e-scooters from its buses and trains.',
   published: '2026-12-06',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Düsseldorf',
   sections: [
     {
@@ -30,7 +30,7 @@ const guide: Guide = {
     {
       heading: 'Where you can ride in Düsseldorf',
       blocks: [
-        'Ride on the cycle path, the cycle lane or the advisory lane (Schutzstreifen) wherever there is one; only where there is none do you ride on the road. Pavements and pedestrian zones are off limits unless a sign allows e-scooters.',
+        'Ride on the cycle path, the cycle lane or the cycle street wherever there is one; only where there is none do you ride on the road. Pavements and pedestrian zones are off limits unless a sign allows e-scooters.',
         'Parks are off limits too. Düsseldorf’s street bylaw (Straßenordnung) bans motor vehicles, which in German law include e-scooters, from its public green spaces, cemeteries, playgrounds, woods and shore areas (Uferzonen), for riding and parking alike (§ 5).',
         'German fines apply, and several change on 1 March 2027 (more in [e-scooter rules in Germany](guide:german-rules)):',
         {

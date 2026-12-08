@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Cologne: apps, prices, where to park and the 2027 cut to three operators',
   lede: 'To rent an e-scooter in Cologne, use the Bolt, Dott, Lime, RideMovi, Ryde or Voi app: you need a smartphone but no driving licence. Dott charges €0.30 a minute and nothing to unlock (as of 5 December 2026). Ride on the cycle path, never the pavement. In the Altstadt you can end a ride only at a marked station, and never on the Rhine bank, a bridge or in a park. KVB bans e-scooters from its trams and buses. From 1 April 2027 the city will allow only three operators and 9,999 scooters.',
   published: '2026-12-05',
-  updated: '2026-12-05',
+  updated: '2026-12-08',
   city: 'de:Köln',
   sections: [
     {
@@ -31,7 +31,7 @@ const guide: Guide = {
     {
       heading: 'Where you can ride in Cologne',
       blocks: [
-        'Ride on the cycle path, the cycle lane or the advisory lane (Schutzstreifen) wherever there is one, even a cycle path without a blue sign: unlike cyclists, you can’t choose the road instead. Only where there is none do you ride on the road.',
+        'Ride on the cycle path (a shared foot and cycle path included), the cycle lane or the cycle street wherever there is one, even a cycle path without a blue sign: unlike cyclists, you can’t choose the road instead. Only where there is none do you ride on the road.',
         'Pavements and pedestrian zones, such as the Schildergasse shopping street, are off limits. A “Radfahrer frei” sign (cyclists allowed) doesn’t open a footpath or pedestrian zone to e-scooters, the city says; it opens only one-way streets to e-scooters riding against the traffic. Riding on the pavement costs €15 to €30, and the city also fines riding where e-scooters are banned.',
         'The alcohol limit is 0.5 ‰, and zero if you are under 21 or a new driver still on probation; from 1.1 ‰ riding is a crime. Several federal rules for e-scooters change on 1 March 2027: see [e-scooter rules in Germany](guide:german-rules).',
       ],
@@ -163,6 +163,7 @@ const guide: Guide = {
     { title: 'RideMovi: riders under 18 (German)', url: 'https://www.ridemovi.com/de/informative/unter-18-jahren' },
     { title: 'WDR: volunteers pull e-scooters out of the Rhine, 18 July 2026 (German)', url: 'https://www1.wdr.de/nrw/koeln/e-scooter-koeln-rhein-bergung-100.html' },
     { title: 'about-drinks: Mühlen Kölsch and the Cologne police campaign for e-scooter safety, 14 August 2026 (German)', url: 'https://www.about-drinks.com/muehlen-koelsch-und-polizei-koeln-werben-fuer-mehr-verkehrssicherheit-bei-e-scootern/' },
+    { title: 'Small Electric Vehicles Ordinance (eKFV), § 10: where you may ride (German)', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 

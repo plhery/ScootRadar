@@ -17,7 +17,7 @@ const guide: Guide = {
       heading: 'Which e-scooter apps work in Munich?',
       blocks: [
         'The city and MVV, Munich’s public transport network, list four e-scooter operators: **Dott**, **Lime**, **Voi** and **Bolt**. **RideMovi**, from Italy, rents e-scooters too, and the area its app shows covers the whole city. If an older guide mentions Tier, that’s Dott now: the two merged.',
-        'The [map around Munich](map:de:München) shows the free scooters of Dott, Voi, Bolt and Lime.',
+        'The [map around Munich](map:de:München) shows the free scooters of Dott, Voi, Bolt, Lime and RideMovi.',
         'You rent in the operator’s app; Dott and Voi also work in **MVGO**, the app of MVG, Munich’s transport company, with an M-Login account. MVV says Dott, Lime, Voi and Bolt rent only to riders of 18 or over, as Dott’s and Bolt’s terms confirm, although German law allows e-scooters from 14. Only RideMovi also lets 16- and 17-year-olds ride, its terms say, if a parent sets up the account for them. Step by step: [how to rent an e-scooter](guide:how-to-rent).',
         'MVV also lists **emmy**, which rents e-mopeds, not e-scooters.',
       ],
@@ -192,6 +192,7 @@ const guide: Guide = {
     { title: 'Dott: terms and conditions for Germany (German)', url: 'https://ridedott.com/de/allgemeine/deutschland/' },
     { title: 'Bolt: terms for e-vehicles in Germany, from 1 December 2026 (German)', url: 'https://bolt.eu/de-de/legal/micromobility/tnc-e-vehicles/' },
     { title: 'RideMovi: under-18s', url: 'https://www.ridemovi.com/en/informative/under-18s' },
+    { title: 'RideMovi: cities', url: 'https://www.ridemovi.com/en/citta/lista' },
     { title: 'RideMovi: information notice and terms and conditions (PDF)', url: 'https://ops-cards-ridemovi.s3.eu-central-1.amazonaws.com/termsandcondition/EN_termsandcondition.pdf' },
     { title: 'Federal Ministry for Transport: questions and answers on e-scooters (German)', url: 'https://www.bmv.de/SharedDocs/DE/Artikel/StV/Strassenverkehr/elektrokleinstfahrzeuge-verordnung-faq.html' },
   ],
