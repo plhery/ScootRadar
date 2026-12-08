@@ -82,6 +82,7 @@ import hanoverDe from './de/e-scooter-hannover';
 import stavangerNb from './nb/elsparkesykkel-stavanger';
 import stavangerEn from './en/e-scooters-stavanger';
 import palermoIt from './it/monopattini-sharing-palermo';
+import palermoEn from './en/e-scooters-palermo';
 import stGallenDe from './de/e-trottinett-st-gallen';
 import grenobleFr from './fr/trottinette-electrique-grenoble';
 import karlsruheDe from './de/e-scooter-karlsruhe';
@@ -535,6 +536,7 @@ export const GUIDES: readonly Guide[] = [
   naplesIt,
   naplesEn,
   palermoIt,
+  palermoEn,
   cataniaIt,
   belgianRulesNl,
   howToRentNl,
