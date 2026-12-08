@@ -1642,6 +1642,13 @@ Bonaire had feeds to add. Survey files are in
 
 ## Dates to check again
 
+The "feed empty" alerts silenced on 8 December 2026 are four silences in
+Grafana (Alerting, Silences, created by `scootradar-lane`): `c16d1c0b`, 22
+Bird and Spin towns, and `4858ada6`, Hopp Bahrain, both until 4 January 2027;
+`31666eff`, six Bolt towns and Lime Rochester, and `ca1073e9`, Lime Ostrava
+and České Budějovice and Bolt Rivne, both until 1 April 2027. Each has its
+entry under its date below.
+
 - **Tuesday 1 December 2026:** Zeus's move to ATOM Mobility. Nothing had
   changed on 20 October 2026, nor on 10 November: the 26 ids still answered
   "GBFS disabled", the empty ones still listed no vehicle, MobiData BW still
@@ -1656,6 +1663,22 @@ Bonaire had feeds to add. Survey files are in
   scooters has frozen, so read that town from its ATOM id. Check again every
   few weeks until the move is done, at one request a second on
   `zeus.rideatom.com`; id 189 is a warehouse.
+- **Wednesday 16 December 2026:** Bird's nine Italian and Spanish entries
+  (`bird_it_rome`, `bird_it_napoli`, `bird_it_palermo`, `bird_es_gijon`,
+  `bird_es_app_oviedo`, `bird_es_app_getafe`, `bird_es_pajara`,
+  `bird_es_caleta_de_fuste`, `bird_es_playa_de_las_americas`). Bird stopped
+  renting in Italy on 30 November 2026 and stops operating on 15 December,
+  company sources told
+  [OKDIARIO (1 December 2026)](https://okdiario.com/okgreen/bird-quiere-desmantelar-red-5-000-patinetes-bicicletas-espana-sin-indemnizar-sus-trabajadores-21316029),
+  which names Gijón, Oviedo and Getafe. On 8 December its feeds still listed
+  37 scooters in Rome, 19 in Naples, 18 in Gijón and 12 in Playa de las
+  Américas, and none in the other five. Retire each entry once its feed
+  reads empty, not before the 16th. Gijón, Oviedo, Getafe and Pájara have no
+  other operator and leave the map's towns then: take `es:Gijón` and
+  `es:Getafe` out of Spain's featured towns (`data/countries.json`) for the
+  next largest still served, and take the `city` and the `map:` links to
+  those towns, and Bird's tables, out of the Spanish guides (Gijón, how to
+  rent, the rules), whose pages stay.
 - **Mid-December 2026:** Rome's operator selection. Bids closed at 15:00 on
   Monday 2 November 2026
   ([Roma Servizi per la Mobilità](https://romamobilita.it/eventi-e-news/selezione-operatori-servizi-di-micromobilita-sharing/),
