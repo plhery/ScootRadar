@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Ludwigshafen: Anbieter, Preise, feste Abstellflächen und der Weg über den Rhein nach Mannheim',
   lede: 'Einen E-Scooter in Ludwigshafen leihst du ohne Führerschein bei Bolt, Dott oder Voi, laut ihren Bedingungen ab 18. Voi kostet 0,49 € fürs Entsperren und 0,22 € pro Minute, zehn Minuten also 2,69 € (Stand November 2026); bei Bolt und Dott zeigt die App den Preis. Seit 1. Januar 2024 beendest du eine Fahrt nur an einer der rund 200 Abstellflächen der Stadt, sonst läuft die Miete weiter. In Strassenbahn und Bus nimmst du nur einen kleinen, zusammengeklappten eigenen Scooter mit.',
   published: '2026-11-24',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Ludwigshafen am Rhein',
   sections: [
     {
@@ -51,7 +51,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Ludwigshafen mit dem E-Scooter fahren?',
       blocks: [
-        'Du fährst auf dem Radweg, dem Radfahr- oder Schutzstreifen und nur, wo es keinen gibt, auf der Fahrbahn. Auf Gehwegen und in Fussgängerzonen fährst du nicht, das betont auch die Stadt; erlaubt ist es nur, wo ein Schild «Elektrokleinstfahrzeuge frei» es zulässt.',
+        'Du fährst auf dem Radweg, auch dem gemeinsamen Geh- und Radweg, dem Radfahrstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Auf Gehwegen und in Fussgängerzonen fährst du nicht, das betont auch die Stadt; erlaubt ist es nur, wo ein Schild «Elektrokleinstfahrzeuge frei» es zulässt.',
         '**Fussgängerzonen:** In der Innenstadt umfasst die Fussgängerzone laut Satzung der Stadt die Bismarckstrasse zwischen Jägerstrasse und Kaiser-Wilhelm-Strasse. Weitere gibt es in der Prinzregentenstrasse im Hemshof und am Schillerplatz und Hans-Warsch-Platz in Oggersheim. In diesen beiden dürfen Radfahrer laut Satzung fahren, du mit dem E-Scooter nicht: Bis Ende Februar 2027 öffnet nur ein Schild «Elektrokleinstfahrzeuge frei» eine Fussgängerzone für dich. Ab 1. März 2027 wird auch «Radverkehr frei» genügen, dann im Schritttempo. Massgeblich sind die Schilder vor Ort.',
       ],
     },

@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Magdeburg: Voi, Preise, Parken und die geplanten Stationen',
   lede: 'E-Scooter in Magdeburg leihst du ab 18 und ohne Führerschein bei Voi, dem einzigen Anbieter mit Erlaubnis der Stadt: Voi-App laden, Konto anlegen, Scooter auf der Karte suchen, QR-Code scannen, losfahren. Voi verlangt 0,49 € fürs Entsperren und 0,29 € pro Minute, zehn Minuten kosten also 3,39 € (Stand November 2026). Du fährst auf dem Radweg, nicht auf dem Gehweg und nicht durch Fussgängerzonen wie den Alten Markt oder den Nordabschnitt des Breiten Wegs. Die Fahrt beendest du, wo die App es erlaubt, an Gewässern wie der Elbe laut Stadt nicht. Im Mai 2026 beauftragte der Stadtrat die Oberbürgermeisterin, das freie Abstellen zu untersagen und auf feste Stationen umzustellen.',
   published: '2026-10-26',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Magdeburg',
   sections: [
     {
@@ -32,7 +32,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Magdeburg mit dem E-Scooter fahren?',
       blocks: [
-        'Du fährst auf dem Radweg, dem Radfahr- oder Schutzstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Gehweg und Fussgängerzone sind tabu, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es, dann im Schritttempo; ab 1. März 2027 genügt auch «Radverkehr frei». Diese Regeln setzt der Bund.',
+        'Du fährst auf dem Radweg, dem Radfahrstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Gehweg und Fussgängerzone sind tabu, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es, dann im Schritttempo; ab 1. März 2027 genügt auch «Radverkehr frei». Diese Regeln setzt der Bund.',
         '**Fussgängerzonen:** Laut Stadtverwaltung (Januar 2024) sind unter anderem der Nordabschnitt des Breiten Wegs, der Alte Markt, die Strassen Am Dom und Am Alten Theater, der Willy-Brandt-Platz, der Ulrichplatz, die Goldschmiedebrücke, der Neustädter Platz und die Kosmospromenade als Fussgängerzone ausgeschildert. Ohne Zusatzschild steigst du dort ab und schiebst.',
         '**Gehweg mit «Radverkehr frei»:** Ein solcher Gehweg ist laut Stadt kein Radweg, und «E-Scooter sind nicht erlaubt», ausser mit dem Zusatzzeichen «Elektrokleinstfahrzeuge frei» (Protokoll der Einwohnerversammlung Lemsdorf vom 2. Oktober 2026).',
         '**Stadtpark Rotehorn, Klosterbergegarten, Elbuferpromenade:** Die Grünanlagensatzung der Stadt vom 2. Juni 2020, zuletzt im Dezember 2024 geändert, untersagt in städtischen Grünanlagen «das Fahren, Schieben, Parken, Reinigen und Abstellen von Kraftfahrzeugen», ausgenommen Wege und Flächen, «welche für den entsprechenden Verkehr freigegeben sind». Ihr Verzeichnis nennt den Stadtpark Rotehorn, den Klosterbergegarten und beide Abschnitte der Elbuferpromenade. E-Scooter sind rechtlich Kraftfahrzeuge (§ 1 eKFV), und die Gefahrenabwehrverordnung der Stadt von 2022 schreibt in ihren Begriffsbestimmungen «Kraftfahrzeuge (einschliesslich Elektrokleinstfahrzeuge)».',
@@ -149,6 +149,7 @@ const guide: Guide = {
     { title: 'Hochschule Magdeburg-Stendal: Campusplan und Anreise', url: 'https://www.h2.de/hochschule/standorte/standort-magdeburg/campusplan-und-anreise.html' },
     { title: 'Deutsche Bahn: Beförderungsbedingungen (Stand 26. Oktober 2026), A.7.1', url: 'https://www.bahn.de/agb' },
     { title: 'Deutsche Bahn: Mitnahme von E-Tretrollern und E-Scootern', url: 'https://www.bahn.de/faq/15was-muss-ich-bei-der-mitnahme-meines-e-tretrollers-oder-e-scooter-beachten' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 

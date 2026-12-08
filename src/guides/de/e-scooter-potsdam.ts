@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Potsdam: Preise, Stationen, Verbot in den Schlossparks und was zwischen Potsdam und Berlin gilt',
   lede: 'Einen E-Scooter in Potsdam leihst du ab 18 und ohne Führerschein bei Voi, Dott (früher TIER) oder Bolt, in der App des Anbieters oder in Jelbi: Scooter auf der Karte suchen, QR-Code scannen, losfahren. Voi nimmt 0,49 € fürs Entsperren und 0,24 € pro Minute, Dott 1 € und 0,29 € pro Minute (Stand November 2026); zehn Minuten kosten also 2,89 € bei Voi und 3,90 € bei Dott. Bolts Preis zeigt die App vor dem Entsperren. Beenden kannst du eine Dott-Fahrt nur in der Kernstadt, von Potsdam West und dem Bornstedter Feld bis Babelsberg, und rund um die Jelbi-Stationen der Innenstadt nur an der Station. Du fährst auf Radweg oder Fahrbahn, nie auf dem Gehweg, und in den Schlossparks gar nicht: In Sanssouci, im Neuen Garten und im Park Babelsberg darfst du einen E-Scooter nicht einmal schieben. Dotts Potsdamer Gebiet endet am Griebnitzsee, in Berlin kannst du die Fahrt also nicht beenden. In Tram, Bus und Fähre der ViP darf kein E-Scooter mit.',
   published: '2026-10-23',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Potsdam',
   sections: [
     {
@@ -79,7 +79,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Potsdam mit dem E-Scooter fahren?',
       blocks: [
-        'Du fährst auf dem Radweg, dem Radfahr- oder Schutzstreifen und nur dort, wo es keinen gibt, auf der Fahrbahn. Gehwege und Fussgängerzonen sind tabu, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es. Dott begrenzt seine Scooter im ganzen Potsdamer Gebiet auf 19 km/h.',
+        'Du fährst auf dem Radweg, auch dem gemeinsamen Geh- und Radweg, dem Radfahrstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Gehwege und Fussgängerzonen sind tabu, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es. Dott begrenzt seine Scooter im ganzen Potsdamer Gebiet auf 19 km/h.',
         '**Brandenburger Strasse:** Sie ist vom Brandenburger Tor bis Am Bassin Fussgängerzone, der Abschnitt östlich der Friedrich-Ebert-Strasse seit März 2026. Fahrräder dürfen dort laut Stadt nur von 20 bis 10 Uhr fahren, E-Scooter heute gar nicht: Du steigst ab und schiebst. Ab dem 1. März 2027 gilt eine Freigabe für Fahrräder grundsätzlich auch für E-Scooter, im Schritttempo, sofern die Stadt sie nicht eigens ausschliesst. Achte auf die Schilder.',
         '**Universität:** Der Campus Griebnitzsee liegt in Dotts Gebiet, die Campus Am Neuen Palais und Golm nicht. Nach Golm fährst du besser Bus oder Bahn.',
       ],
@@ -191,6 +191,7 @@ const guide: Guide = {
     { title: 'SPSG: Allgemeinverfügung zum Radfahren in den Parks, Fassung vom 12. Mai 2014 (PDF)', url: 'https://www.spsg.de/fileadmin/user_upload/SPSG_Allgemeinverfuegung_2014-05-12.pdf' },
     { title: 'Waldgesetz des Landes Brandenburg (LWaldG), § 16', url: 'https://bravors.brandenburg.de/gesetze/lwaldg' },
     { title: 'Bundesministerium für Verkehr: Fragen und Antworten zur eKFV-Novelle', url: 'https://www.bmv.de/SharedDocs/DE/Artikel/StV/Strassenverkehr/elektrokleinstfahrzeuge-verordnung-faq-novelle.html' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 

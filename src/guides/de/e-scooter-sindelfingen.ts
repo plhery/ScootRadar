@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Sindelfingen und Böblingen: Preise, Sperrzonen und Abstellregeln vom Marktplatz bis zum Flugfeld',
   lede: 'Einen E-Scooter in Sindelfingen und Böblingen leihst du ab 18 und ohne Führerschein bei Voi, Dott oder Lime. Voi verlangte laut seinem Datenfeed am 28. Oktober 2026 0,49 € fürs Entsperren und 0,24 € pro Minute, zehn Minuten kosten also 2,89 €; bei Dott und Lime zeigt die App den Preis. Du fährst auf dem Radweg, sonst auf der Fahrbahn, nie auf dem Gehweg, in Sindelfingen auch nicht durch Parks und Wald. Am Marktplatz, am Wettbachplatz und direkt am Bahnhof Sindelfingen beendest du keine Fahrt, in Böblingen nicht an Haltestellen und Bahnhofszugängen.',
   published: '2026-10-29',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Sindelfingen',
   sections: [
     {
@@ -40,7 +40,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Sindelfingen und Böblingen mit dem E-Scooter fahren?',
       blocks: [
-        'Du fährst auf dem Radweg, dem Radfahr- oder Schutzstreifen und in Fahrradstrassen; nur wo es keinen Radweg gibt, auf der Fahrbahn. Gehwege und Fussgängerzonen sind tabu, ausser das Zusatzschild «Elektrokleinstfahrzeuge frei» erlaubt es, ab 1. März 2027 auch «Radverkehr frei»; dann fährst du im Schritttempo. Laut Stadt Böblingen gilt das Verbot auch mit ausgeschaltetem Motor.',
+        'Du fährst auf dem Radweg, dem Radfahrstreifen und in Fahrradstrassen; nur wo es nichts davon gibt, auf der Fahrbahn. Gehwege und Fussgängerzonen sind tabu, ausser das Zusatzschild «Elektrokleinstfahrzeuge frei» erlaubt es, ab 1. März 2027 auch «Radverkehr frei»; dann fährst du im Schritttempo. Laut Stadt Böblingen gilt das Verbot auch mit ausgeschaltetem Motor.',
         '**Einbahnstrassen:** Öffnet das Zusatzschild «Radfahrer frei» unter dem Schild «Verbot der Einfahrt» eine Einbahnstrasse in Gegenrichtung, gilt das laut Stadt Sindelfingen auch für E-Scooter. Das Bundesrecht ist hier bis Ende Februar 2027 widersprüchlich: Die Strassenverkehrs-Ordnung lässt E-Scooter mit diesem Schild einfahren, die E-Scooter-Verordnung verlangt «Elektrokleinstfahrzeuge frei». Ab 1. März 2027 ist es eindeutig erlaubt.',
         '**Parks und Wald:** In Sindelfingen ist das Fahren in allen öffentlichen Grünanlagen und im Wald verboten, «auch dann, wenn der Weg wie ein öffentlicher Radweg aussieht», schreibt die Stadt. Das gilt am Klostersee, im Sommerhofenpark und im Stadthallenpark. Auch in Böblingen darfst du in Parks nicht abstellen.',
         '**Geschäftsgebiet:** Laut Vois Feed vom 28. Oktober 2026 reicht sein Gebiet von Maichingen über beide Innenstädte und das Flugfeld bis zur Hulb. Darmsheim und Dagersheim liegen ausserhalb, bei Voi wie laut Limes App (Stand 24. Oktober 2026) bei Lime; das Krankenhaus Sindelfingen liegt nur bei Lime im Gebiet, Maichingen nur bei Voi.',
@@ -180,6 +180,7 @@ const guide: Guide = {
     { title: 'Strassenverkehrsgesetz § 8: Halterhaftung seit 1. Oktober 2026', url: 'https://www.gesetze-im-internet.de/stvg/__8.html' },
     { title: 'StVO Anlage 2: Vorschriftzeichen und Zusatzzeichen', url: 'https://www.gesetze-im-internet.de/stvo_2013/anlage_2.html' },
     { title: 'eKFV § 12: Verkehrsverbote und Zusatzzeichen', url: 'https://www.gesetze-im-internet.de/ekfv/__12.html' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 

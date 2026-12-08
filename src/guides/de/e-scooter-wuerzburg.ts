@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Würzburg: Preise, Fahrverbot in der Fussgängerzone und was an Main, Residenz und Uni gilt',
   lede: 'Einen E-Scooter in Würzburg leihst du ohne Führerschein bei Zeus oder Voi, bei Zeus ab 18: App laden, Scooter auf der Karte suchen, QR-Code scannen, losfahren. Zeus nimmt 1 € fürs Entsperren und 0,25 € pro Minute, Voi 0,49 € und 0,24 € pro Minute (Stand November 2026); zehn Minuten kosten also 3,50 € bei Zeus und 2,89 € bei Voi, das damit günstiger ist. Du fährst auf dem Radweg oder der Fahrbahn, nie durch die Fussgängerzone der Altstadt, über die Alte Mainbrücke, auf Gehwegen oder auf Wegen in Parks. Abstellen darfst du wie ein Fahrrad, aber nicht in der Fussgängerzone, in Grünanlagen und an Haltestellen; bei Zeus endet die Fahrt zudem nicht am Mainufer, am Residenzplatz und im Hofgarten. In Bus und Strassenbahn darf kein E-Scooter mit.',
   published: '2026-10-24',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Würzburg',
   sections: [
     {
@@ -46,7 +46,7 @@ const guide: Guide = {
         'So fasst die Stadt das Bundesrecht zusammen, ergänzt um ihre Fahrverbotszonen und den Hofgarten:',
         {
           list: [
-            '**Radweg nehmen**, wo es einen gibt, auch wenn er für Radfahrer nicht vorgeschrieben ist und nur ein Fahrrad-Piktogramm trägt. Schutzstreifen auf der Fahrbahn nutzt du ebenfalls, sonst fährst du auf der Fahrbahn.',
+            '**Radweg nehmen**, wo es einen gibt, auch wenn er für Radfahrer nicht vorgeschrieben ist und nur ein Fahrrad-Piktogramm trägt. Radfahrstreifen und Fahrradstrassen nutzt du ebenfalls, sonst fährst du auf der Fahrbahn.',
             '**Keine Fussgängerzone**, und dazu zählt in Würzburg die **Alte Mainbrücke**: Beide hat die Stadt für E-Scooter nicht freigegeben. Das Schild «Elektrokleinstfahrzeuge frei» hängt laut Stadt bisher nirgends in Würzburg.',
             '**Keine Gehwege** und keine Fusswege in Grünanlagen, auch nicht mit «Fahrrad frei»: Das gilt bis Ende Februar 2027 nur für Fahrräder. Gemeinsame Geh- und Radwege mit blauem Schild nimmst du dagegen.',
             '**Kein Hofgarten:** Die Bayerische Schlösserverwaltung verbietet in Hofgarten und Rosenbachpark, «Wege mit dem Fahrrad oder sonstigen Fahrzeugen – ausgenommen Krankenrollstühle und Kinderwagen – zu befahren» (Anlagenvorschriften vom 3. März 2026). Offen ist der Hofgarten laut Residenz täglich bis zum Einbruch der Dunkelheit, längstens bis 20 Uhr.',
@@ -188,6 +188,7 @@ const guide: Guide = {
     { title: 'Strassenverkehrs-Ordnung, Anlage 2 (Verkehrszeichen)', url: 'https://www.gesetze-im-internet.de/stvo_2013/anlage_2.html' },
     { title: 'Bundesgesetzblatt 2026 I Nr. 32: Änderung der StVO und der eKFV', url: 'https://recht.bund.de/bgbl/1/2026/32/VO.html' },
     { title: 'Bundesverkehrsministerium: FAQ zur Novelle der Elektrokleinstfahrzeuge-Verordnung', url: 'https://www.bmv.de/SharedDocs/DE/Artikel/StV/Strassenverkehr/elektrokleinstfahrzeuge-verordnung-faq-novelle.html' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 

@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Pforzheim: Preise, Abstellflächen und Sperrzonen von der Innenstadt bis an Enz und Nagold',
   lede: 'Einen E-Scooter in Pforzheim leihst du ab 18 und ohne Führerschein bei Voi oder Lime, den beiden Anbietern, die die Stadt nennt: Du lädst die App des Anbieters, suchst auf ihrer Karte einen freien Scooter und entsperrst ihn per App. Bei Voi kostet eine Fahrt 0,49 € fürs Entsperren plus 0,24 € pro Minute, zehn Minuten also 2,89 € (Stand November 2026), und Voi vermietet rund um die Uhr. Du fährst auf dem Radweg, sonst auf der Fahrbahn, nicht auf dem Gehweg und nicht durch die Fussgängerzone. In der Innenstadt beendest du die Fahrt seit 21. September 2026 nur auf einer der markierten Abstellflächen, sonst läuft die Uhr weiter.',
   published: '2026-10-24',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Pforzheim',
   sections: [
     {
@@ -39,7 +39,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Pforzheim mit dem E-Scooter fahren?',
       blocks: [
-        'Du fährst auf dem Radweg, dem Radfahr- oder Schutzstreifen und in Fahrradstrassen; nur wo es keinen Radweg gibt, auf der Fahrbahn. Gehwege sind tabu, ausser das Zusatzschild «Elektrokleinstfahrzeuge frei» erlaubt es, ab 1. März 2027 auch «Radverkehr frei»; dann fährst du im Schritttempo. Ob du Einbahnstrassen, die «Radverkehr frei» für Radfahrende in Gegenrichtung öffnet, schon heute mit dem E-Scooter gegen die Einbahnrichtung fahren darfst, regelt der Bund widersprüchlich: Die Strassenverkehrs-Ordnung erlaubt es, die E-Scooter-Verordnung verlangt «Elektrokleinstfahrzeuge frei». Ab 1. März 2027 ist es eindeutig erlaubt.',
+        'Du fährst auf dem Radweg, dem Radfahrstreifen und in Fahrradstrassen; nur wo es nichts davon gibt, auf der Fahrbahn. Gehwege sind tabu, ausser das Zusatzschild «Elektrokleinstfahrzeuge frei» erlaubt es, ab 1. März 2027 auch «Radverkehr frei»; dann fährst du im Schritttempo. Ob du Einbahnstrassen, die «Radverkehr frei» für Radfahrende in Gegenrichtung öffnet, schon heute mit dem E-Scooter gegen die Einbahnrichtung fahren darfst, regelt der Bund widersprüchlich: Die Strassenverkehrs-Ordnung erlaubt es, die E-Scooter-Verordnung verlangt «Elektrokleinstfahrzeuge frei». Ab 1. März 2027 ist es eindeutig erlaubt.',
         '**Fussgängerzone:** Hier fährst du heute nur, wo das Zusatzschild «Elektrokleinstfahrzeuge frei» es erlaubt; ab 1. März 2027 genügt «Radverkehr frei», im Schritttempo und sofern die Stadt E-Scooter nicht eigens ausschliesst. Sonst steigst du ab und schiebst. Die Freigabe von Bahnhof- und Leopoldstrasse für Fahrräder und Busse auf E-Scooter zu erweitern, hat der Jugendgemeinderat im November 2025 beantragt. Das Fahren kontrolliert laut Stadt die Verkehrspolizei.',
         '**An Enz und Nagold:** Laut Vois Datenfeed vom 23. Oktober 2026 liegen die Flussläufe der Innenstadt samt Ufern und Brücken wie Rossbrücke und Altstädter Brücke ausserhalb des Geschäftsgebiets, ebenso der Stadtgarten: Dort endet keine Fahrt. Ob du über die Brücken weiterfahren kannst, zeigt dir die App.',
         '**Geschäftsgebiet:** Laut Feed vom 23. Oktober 2026 deckt es die Kernstadt mit Brötzingen, Wilferdinger Höhe, Buckenberg, Haidach und Teilen von Eutingen ab. Dillweissenstein, Huchenfeld, Würm, Büchenbronn, Sonnenhof, Wildpark und Enzauenpark liegen ausserhalb: Dort beginnst und beendest du keine Fahrt.',
@@ -181,6 +181,7 @@ const guide: Guide = {
     { title: 'Bussgeldkatalog-Verordnung (BKatV)', url: 'https://www.gesetze-im-internet.de/bkatv_2013/BJNR049800013.html' },
     { title: 'Strassenverkehrsgesetz § 8: Halterhaftung seit 1. Oktober 2026', url: 'https://www.gesetze-im-internet.de/stvg/__8.html' },
     { title: 'StVO Anlage 2: Vorschriftzeichen und Zusatzzeichen', url: 'https://www.gesetze-im-internet.de/stvo_2013/anlage_2.html' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 

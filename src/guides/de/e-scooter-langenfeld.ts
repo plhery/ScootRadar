@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Langenfeld: Anbieter, Preise, Parkflächen und was an der S-Bahn, im Freizeitpark und im Bus gilt',
   lede: 'Einen E-Scooter in Langenfeld leihst du ohne Führerschein bei Dott oder Lime, laut ihren Bedingungen ab 18. Bei Dott kosten zehn Minuten 4,30 € (Stand November 2026), bei Lime zeigt die App den Preis. Nahe den acht Parkflächen der Stadt, etwa an den S-Bahnhöfen, soll eine Fahrt nur auf der Fläche enden, in Parks und in der Fussgängerzone gar nicht. In den Bus kommt ein Leih-Scooter nicht mit.',
   published: '2026-11-24',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Langenfeld',
   sections: [
     {
@@ -64,7 +64,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Langenfeld mit dem E-Scooter fahren?',
       blocks: [
-        'Du fährst auf dem Radweg, dem Radfahr- oder Schutzstreifen und nur dort, wo es keinen gibt, auf der Fahrbahn. Gehwege und Fussgängerzonen sind tabu, dort schiebst du; erlaubt ist es nur, wo ein Schild «Elektrokleinstfahrzeuge frei» steht. Ab 1. März 2027 wird bundesweit auch «Radverkehr frei» genügen, dann im Schritttempo.',
+        'Du fährst auf dem Radweg, auch dem gemeinsamen Geh- und Radweg, dem Radfahrstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Gehwege und Fussgängerzonen sind tabu, dort schiebst du; erlaubt ist es nur, wo ein Schild «Elektrokleinstfahrzeuge frei» steht. Ab 1. März 2027 wird bundesweit auch «Radverkehr frei» genügen, dann im Schritttempo.',
         '**Parks, Friedhöfe, Ufer:** Die Verordnung der Stadt verbietet das Fahren in Anlagen, ausdrücklich auch mit E-Scootern. Anlagen sind Grün-, Erholungs-, Spiel- und Sportflächen, Wälder, Gärten, Friedhöfe und Ufer, gleich wem sie gehören. Wo die Strassenverkehrs-Ordnung den Verkehr regelt, gilt sie statt der Verordnung. Wer gegen die Verordnung verstösst, riskiert ein Bussgeld.',
       ],
     },

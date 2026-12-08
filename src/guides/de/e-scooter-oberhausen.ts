@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Oberhausen: Anbieter, Preise, Parken und was bei STOAG, VRR und DB gilt',
   lede: 'Einen E-Scooter in Oberhausen leihst du ohne Führerschein bei Voi, Dott, Bolt, Lime oder Ryde: Scooter in der App suchen, QR-Code scannen, losfahren; Dott, Bolt und Ryde vermieten ab 18. Voi verlangt 0,18 € pro Minute und nichts fürs Entsperren, zehn Minuten kosten also 1,80 € (Stand November 2026); die anderen zeigen ihren Preis in der App. Du fährst auf Radweg oder Fahrbahn, nicht auf dem Gehweg und nicht durch die Fussgängerzone der Innenstadt, wo Polizei und Ordnungsdienst 2026 mehrfach kontrolliert haben. In Bussen und Bahnen der STOAG sind E-Scooter seit dem 1. März 2024 verboten.',
   published: '2026-10-26',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Oberhausen',
   sections: [
     {
@@ -41,7 +41,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Oberhausen mit dem E-Scooter fahren? Innenstadt',
       blocks: [
-        'Du fährst auf dem Radweg, dem Radfahr- oder Schutzstreifen und nur dort, wo es keinen gibt, auf der Fahrbahn. Gehwege und Fussgängerzonen sind tabu, auch mit ausgeschaltetem Motor, ausser ein Zusatzschild «Elektrokleinstfahrzeuge frei» erlaubt es. Diese Regeln setzt der Bund in der Elektrokleinstfahrzeuge-Verordnung (eKFV).',
+        'Du fährst auf dem Radweg, auch dem gemeinsamen Geh- und Radweg, dem Radfahrstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Gehwege und Fussgängerzonen sind tabu, auch mit ausgeschaltetem Motor, ausser ein Zusatzschild «Elektrokleinstfahrzeuge frei» erlaubt es. Diese Regeln setzt der Bund in der Elektrokleinstfahrzeuge-Verordnung (eKFV).',
         '**Innenstadt:** Die Polizei kontrolliert dort nach eigenen Angaben regelmässig, oft mit dem Kommunalen Ordnungsdienst. Am 12. Mai 2026 waren beide zwischen 11 und 19 Uhr vor allem in der Fussgängerzone auf der Marktstrasse unterwegs und stellten 37 E-Scooter-Fahrer und 55 Radfahrer fest, die verbotswidrig durch die Fussgängerzone fuhren. Auch am 1. Juni und am 9. Oktober ahndete die Polizei Fahrten durch die Fussgängerzone, im Juni dazu Mitfahrer auf E-Scootern. Hier steigst du also ab und schiebst.',
         'Wo du mit dem Leih-Scooter fahren und die Fahrt beenden darfst, zeigt die App.',
       ],
@@ -162,6 +162,7 @@ const guide: Guide = {
     { title: 'mobil.nrw: Mobilitätsgarantie NRW', url: 'https://www.mobil.nrw/fahren/mobigarantie.html' },
     { title: 'Stadt Mülheim an der Ruhr: E-Scooter-Sharing (9. September 2025)', url: 'https://cms.muelheim-ruhr.de/rathaus/aemter-und-einrichtungen/ordnungsamt/strassenverkehrsbehoerde/sondernutzung-oeffentlicher/e' },
     { title: 'Gasometer Oberhausen: Mythos Wald und Weihnachtsmarkt', url: 'https://www.gasometer.de/de' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 

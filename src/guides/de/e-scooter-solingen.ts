@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter in Solingen: Dott, Bolt, Preise, Parkregeln, Schloss Burg und was in Bus und Bahn gilt',
   lede: 'Einen E-Scooter in Solingen leihst du ab 18 und ohne Führerschein bei Dott oder Bolt: App laden, Konto anlegen, Scooter auf der Karte suchen, QR-Code scannen, losfahren. Den Preis zeigt dir die App vor dem Entsperren. Du fährst auf Radweg oder Fahrbahn, nicht auf dem Gehweg und nicht durch Fussgängerzonen. Abstellen darfst du dort, wo die App das Fahrtende erlaubt, und so, dass niemand behindert wird; Parks, Wälder, Friedhöfe und Ufer sind nach der Strassenordnung der Stadt für Kraftfahrzeuge tabu. In die Busse der Stadtwerke Solingen darf ein eigener Scooter zusammengeklappt als Handgepäck mit, in die Fernzüge der Bahn ebenso.',
   published: '2026-10-26',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Solingen',
   sections: [
     {
@@ -41,7 +41,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Solingen mit dem E-Scooter fahren?',
       blocks: [
-        'Du fährst auf dem Radweg, dem Radfahr- oder Schutzstreifen und nur dort, wo es keinen gibt, auf der Fahrbahn. Gehweg und Fussgängerzone sind tabu, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es, dann im Schritttempo; ab 1. März 2027 genügt auch «Radverkehr frei». Diese Regeln setzt der Bund.',
+        'Du fährst auf dem Radweg, auch dem gemeinsamen Geh- und Radweg, dem Radfahrstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Gehweg und Fussgängerzone sind tabu, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es, dann im Schritttempo; ab 1. März 2027 genügt auch «Radverkehr frei». Diese Regeln setzt der Bund.',
         {
           list: [
             '**Parks, Wälder, Friedhöfe und Ufer:** Die Strassenordnung der Stadt vom 14. Februar 2019 zählt Waldungen, Park- und Grünanlagen, Friedhöfe sowie «Gewässer und Uferzonen» zu den Anlagen, wem auch immer sie gehören, und sagt: «Das Befahren von Anlagen mit Kraftfahrzeugen und Anhängern ist verboten. Auch das Parken ist hier unzulässig.» E-Scooter sind rechtlich Kraftfahrzeuge (§ 1 eKFV): Du fährst und parkst dort keinen E-Scooter, auch nicht am Ufer der Wupper. Vorsätzliche Verstösse gegen die Strassenordnung kann die Stadt mit bis zu 1000 € ahnden, fahrlässige mit bis zu 500 €.',
@@ -158,6 +158,7 @@ const guide: Guide = {
     { title: 'Beförderungsbedingungen Nahverkehr NRW, gültig ab 1. Januar 2026 (PDF)', url: 'https://www.westfalentarif.de/fileadmin/documents/Tarifbestimmungen_und_Bef%C3%B6rderungsbedingungen_Preise/BB_Nahverkehr_NRW_zum_01.01.2026.pdf' },
     { title: 'VRR: Handbuch Tarif und Vertrieb, Stand 1. Juli 2026 (PDF)', url: 'https://www.vrr.de/fileadmin/user_upload/pdf/service/downloads/Tarifhandbuch/VRR_Handbuch_2026.pdf' },
     { title: 'Deutsche Bahn: Mitnahme von E-Tretrollern und E-Scootern', url: 'https://www.bahn.de/faq/15was-muss-ich-bei-der-mitnahme-meines-e-tretrollers-oder-e-scooter-beachten' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 

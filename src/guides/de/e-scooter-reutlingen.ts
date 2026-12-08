@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Reutlingen: Preise, Sperrzonen und Abstellregeln von der Wilhelmstrasse bis zur Pomologie',
   lede: 'Einen E-Scooter in Reutlingen leihst du in der App von Voi, Bolt oder Dott, ab 18 und ohne Führerschein. Voi und Bolt vermieten rund um die Uhr und verlangen keine Entsperrgebühr und 0,20 € pro Minute (Stand November 2026): Zehn Minuten kosten bei beiden 2,00 €, zwanzig 4,00 €. Bei Dott zeigt die App den Preis vor dem Entsperren. Du fährst auf dem Radweg, sonst auf der Fahrbahn, nicht auf dem Gehweg und nicht durch die Fussgängerzone. In der Altstadt rund um Wilhelmstrasse und Marktplatz, in Pomologie und Volkspark beendest du keine Fahrt, am Hauptbahnhof schon.',
   published: '2026-10-24',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Reutlingen',
   sections: [
     {
@@ -41,7 +41,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Reutlingen mit dem E-Scooter fahren?',
       blocks: [
-        'Du fährst auf dem Radweg, dem Radfahr- oder Schutzstreifen und in Fahrradstrassen; nur wo es keinen Radweg gibt, auf der Fahrbahn. Gehwege sind tabu, ausser das Zusatzschild «Elektrokleinstfahrzeuge frei» erlaubt es, ab 1. März 2027 auch «Radverkehr frei»; dann fährst du im Schritttempo. Ob du Einbahnstrassen, die «Radverkehr frei» für Radfahrende in Gegenrichtung öffnet, schon heute mit dem E-Scooter gegen die Einbahnrichtung fahren darfst, regelt der Bund widersprüchlich: Die Strassenverkehrs-Ordnung erlaubt es, die E-Scooter-Verordnung verlangt «Elektrokleinstfahrzeuge frei». Ab 1. März 2027 ist es eindeutig erlaubt.',
+        'Du fährst auf dem Radweg, dem Radfahrstreifen und in Fahrradstrassen; nur wo es nichts davon gibt, auf der Fahrbahn. Gehwege sind tabu, ausser das Zusatzschild «Elektrokleinstfahrzeuge frei» erlaubt es, ab 1. März 2027 auch «Radverkehr frei»; dann fährst du im Schritttempo. Ob du Einbahnstrassen, die «Radverkehr frei» für Radfahrende in Gegenrichtung öffnet, schon heute mit dem E-Scooter gegen die Einbahnrichtung fahren darfst, regelt der Bund widersprüchlich: Die Strassenverkehrs-Ordnung erlaubt es, die E-Scooter-Verordnung verlangt «Elektrokleinstfahrzeuge frei». Ab 1. März 2027 ist es eindeutig erlaubt.',
         '**Fussgängerzone:** Fahrräder dürfen laut Stadt von 19 bis 10 Uhr im Schritttempo durch die Fussgängerzone der Altstadt; das Zusatzschild, das die Stadt dazu zeigt, gilt nur für Fahrräder. Die Selbstverpflichtung der Anbieter erlaubt E-Scootern in Wilhelmstrasse, Katharinenstrasse, Marktplatz, Nikolaiplatz, Albtorplatz und Weibermarkt dieselben Zeiten, «analog» zu Fahrrädern. Nach Bundesrecht gilt die Freigabe für Fahrräder heute aber nicht für E-Scooter, wie auch das Faltblatt der Stadt schreibt: Ohne «Elektrokleinstfahrzeuge frei» schiebst du. Ab 1. März 2027 gilt sie auch für dich, im Schritttempo, sofern die Stadt E-Scooter nicht eigens ausschliesst.',
         '**Parks:** In Grünanlagen fährst du laut Stadt nur auf beschilderten Radwegen.',
         '**Geschäftsgebiet:** Laut ihren Feeds vom 23. und 24. Oktober 2026 decken Voi und Bolt die Kernstadt, Betzingen, Orschel-Hagen, Sondelfingen und das Industriegebiet West ab, Bolt zusätzlich Rommelsbach. Die meisten Bezirksgemeinden wie Ohmenhausen, Gönningen, Altenburg und Mittelstadt liegen ausserhalb, ebenso Pfullingen und Eningen. Ausserhalb seines Gebiets lässt Voi laut Feed nicht einmal das Weiterfahren zu. Die genauen Grenzen zeigt die App.',
@@ -185,6 +185,7 @@ const guide: Guide = {
     { title: 'Bussgeldkatalog-Verordnung (BKatV)', url: 'https://www.gesetze-im-internet.de/bkatv_2013/BJNR049800013.html' },
     { title: 'Strassenverkehrsgesetz § 8: Halterhaftung seit 1. Oktober 2026', url: 'https://www.gesetze-im-internet.de/stvg/__8.html' },
     { title: 'StVO Anlage 2: Vorschriftzeichen und Zusatzzeichen', url: 'https://www.gesetze-im-internet.de/stvo_2013/anlage_2.html' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 

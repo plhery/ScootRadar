@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Lübeck: Anbieter, Preise und warum du in der Altstadt nur an Stationen parkst',
   lede: 'E-Scooter in Lübeck leihst du ab 18 und ohne Führerschein bei Voi, Lime oder Ryde, den drei Anbietern, die die Stadtwerke Lübeck nennen: Scooter in der App suchen, QR-Code scannen, losfahren. Bei Voi kosten zehn Minuten 2,89 € (0,49 € zum Entsperren, dann 0,24 € pro Minute, Stand November 2026); bei Lime und Ryde zeigt die App den Preis vor dem Entsperren. Du fährst auf dem Radweg, nicht auf dem Gehweg und nicht durch die Fussgängerzone Breite Strasse. Auf der Altstadtinsel und am Hauptbahnhof beendest du die Fahrt seit Juli 2025 nur an einer der 34 Sharingstationen. Durch die Wallanlagen und andere städtische Parks schiebst du: Die Grünanlagensatzung verbietet dort das Fahren von Kraftfahrzeugen, und dazu zählen E-Scooter. In die Stadtbusse darfst du keinen E-Scooter mitnehmen.',
   published: '2026-10-26',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Lübeck',
   sections: [
     {
@@ -47,7 +47,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Lübeck mit dem E-Scooter fahren?',
       blocks: [
-        'Du fährst auf dem Radweg, Radfahr- oder Schutzstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Auf gemeinsamen Geh- und Radwegen haben Fussgänger Vorrang. Gehwege sind tabu (15 €, ab 1. März 2027 25 €), ebenso Fussgängerzonen, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es; ab 1. März 2027 reicht auch «Radverkehr frei».',
+        'Du fährst auf dem Radweg, dem Radfahrstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Auf gemeinsamen Geh- und Radwegen haben Fussgänger Vorrang. Gehwege sind tabu (15 €, ab 1. März 2027 25 €), ebenso Fussgängerzonen, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es; ab 1. März 2027 reicht auch «Radverkehr frei».',
         '**Breite Strasse:** Die Einkaufsstrasse ist laut Stadt (Dezember 2025) Fussgängerzone mit Freigabe für den Radverkehr, ebenso Fleischhauer-, Meng-, Hüx- und Dr.-Julius-Leber-Strasse. Bis Ende Februar 2027 genügt «Radverkehr frei» für E-Scooter nicht: Du schiebst. Ab 1. März 2027 darfst du dort im Schritttempo fahren, soweit das Schild Radfahrende zulässt.',
         '**Wallanlagen, Drägerpark und andere Parks:** Die Grünanlagensatzung der Stadt vom 15. Mai 2018 verbietet in städtischen Grünanlagen «das Fahren, Parken, Reinigen und Abstellen von Kraftfahrzeugen», sofern Wege nicht dafür besonders ausgewiesen sind. Sie zählt die Wallanlagen, den Drägerpark, den Stadtpark und die Grünanlage am Holstentor ausdrücklich auf. Sie gilt damit für E-Scooter, die nach § 1 eKFV Kraftfahrzeuge sind: Durch die Parks schiebst du. Auf gekennzeichneten Wegen erlaubt die Stadt laut ihrem Faltblatt «Fahrräder ohne Motor», Inline-Skates und Kickboards.',
       ],
@@ -169,6 +169,7 @@ const guide: Guide = {
     { title: 'Voi: Tarif und Zonen für Lübeck in den offenen Daten (NeTEx)', url: 'https://api.voiapp.io/gbfs/open/v1/157/netex.xml' },
     { title: 'Bolt in Lübeck', url: 'https://bolt.eu/de-de/cities/lubeck/' },
     { title: 'Dott: Unsere Standorte', url: 'https://ridedott.com/de/unsere-standorte/' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 

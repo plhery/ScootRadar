@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Ulm: Anbieter, Preise, Parken und Regeln in Ulm und Neu-Ulm',
   lede: 'E-Scooter in Ulm und Neu-Ulm leihst du bei Dott, das seit Juli 2026 die Konzession beider Städte hat: Dott-App laden, registrieren, Scooter suchen, QR-Code scannen, losfahren, ohne Führerschein und laut Dotts Bedingungen erst ab 18. Laut der Konzession kostet die Minute 0,20 € ohne Freischaltgebühr, zehn Minuten also 2 €, und unter anderem ÖPNV-Abonnenten zahlen die Hälfte (Stand November 2026). Du fährst auf Radweg oder Fahrbahn, nicht auf dem Gehweg und nicht durch die Fussgängerzone. In beiden Innenstädten führen die Städte schrittweise Parkverbotszonen ein: Dort beendest du die Fahrt dann nur noch auf ausgewiesenen Parkinseln, die die App zeigt.',
   published: '2026-10-25',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Ulm',
   sections: [
     {
@@ -54,7 +54,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Ulm mit dem E-Scooter fahren?',
       blocks: [
-        'Du fährst auf Radwegen, Radfahr- und Schutzstreifen und in Fahrradstrassen; nur wo es nichts davon gibt, auf der Fahrbahn. Gehweg und Fussgängerzone sind tabu, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es, ab 1. März 2027 auch «Radverkehr frei», dann im Schritttempo. Gegen die Fahrtrichtung einer Einbahnstrasse darfst du mit «Elektrokleinstfahrzeuge frei». Bei «Radverkehr frei» ist es bis Ende Februar 2027 widersprüchlich: Die Strassenverkehrs-Ordnung lässt dich mitfahren, die E-Scooter-Verordnung verlangt «Elektrokleinstfahrzeuge frei». Ab 1. März 2027 ist es erlaubt, wo «Radverkehr frei» die Einbahnstrasse öffnet. Diese Regeln setzt der Bund.',
+        'Du fährst auf Radwegen, Radfahrstreifen und in Fahrradstrassen; nur wo es nichts davon gibt, auf der Fahrbahn. Gehweg und Fussgängerzone sind tabu, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es, ab 1. März 2027 auch «Radverkehr frei», dann im Schritttempo. Gegen die Fahrtrichtung einer Einbahnstrasse darfst du mit «Elektrokleinstfahrzeuge frei». Bei «Radverkehr frei» ist es bis Ende Februar 2027 widersprüchlich: Die Strassenverkehrs-Ordnung lässt dich mitfahren, die E-Scooter-Verordnung verlangt «Elektrokleinstfahrzeuge frei». Ab 1. März 2027 ist es erlaubt, wo «Radverkehr frei» die Einbahnstrasse öffnet. Diese Regeln setzt der Bund.',
         {
           table: {
             caption: 'Wo in Ulm und Neu-Ulm was gilt (Stand 25. Oktober 2026)',
@@ -171,6 +171,7 @@ const guide: Guide = {
     { title: 'Schwäbische Zeitung: Tier-E-Scooter in Ulm und Neu-Ulm künftig nur noch über die Dott-App (28. Oktober 2024)', url: 'https://www.schwaebische.de/regional/ulm-alb-donau/ulm/xs-ul-tier-e-scooter-und-e-bikes-in-ulm-und-neu-ulm-ab-morgen-ueber-dott-verfuegbar-3025025' },
     { title: 'LGL Baden-Württemberg: Open GeoData', url: 'https://opengeodata.lgl-bw.de/' },
     { title: 'Bayern: Open Data, Verwaltungsgebiete', url: 'https://geodaten.bayern.de/opengeodata/OpenDataDetail.html?pn=verwaltung' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 

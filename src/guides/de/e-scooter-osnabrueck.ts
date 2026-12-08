@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Osnabrück: Anbieter, Preise und warum du durch die Fussgängerzone schiebst',
   lede: 'E-Scooter in Osnabrück leihst du ohne Führerschein bei Dott oder Voi: Scooter in der App suchen, QR-Code scannen, losfahren; Dott vermietet ab 18. Bei Voi kostet das Entsperren 0,49 € und die Minute 0,24 €, zehn Minuten also 2,89 € (Stand November 2026); bei Dott zeigt dir die App den Preis vor dem Entsperren. Du fährst auf dem Radweg, nicht auf dem Gehweg und bis Ende Februar 2027 nicht durch die Fussgängerzone, auch abends nicht, wenn dort Räder fahren dürfen. Durch städtische Parks wie den Bürgerpark schiebst du: Die Grünflächensatzung verbietet dort das Fahren mit Kraftfahrzeugen. Zusammengeklappt fährt dein eigener Scooter kostenlos im Bus mit.',
   published: '2026-10-25',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Osnabrück',
   sections: [
     {
@@ -42,7 +42,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Osnabrück mit dem E-Scooter fahren?',
       blocks: [
-        'Du fährst auf dem Radweg, Radfahr- oder Schutzstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Auf gemeinsamen Geh- und Radwegen haben Fussgänger Vorrang. Gehwege sind tabu (15 €, ab 1. März 2027 25 €), ebenso Fussgängerzonen, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es; ab 1. März 2027 reicht auch «Radverkehr frei», dann im Schritttempo. Diese Regeln setzt der Bund. Einen Helm empfiehlt die Polizei.',
+        'Du fährst auf dem Radweg, dem Radfahrstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Auf gemeinsamen Geh- und Radwegen haben Fussgänger Vorrang. Gehwege sind tabu (15 €, ab 1. März 2027 25 €), ebenso Fussgängerzonen, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es; ab 1. März 2027 reicht auch «Radverkehr frei», dann im Schritttempo. Diese Regeln setzt der Bund. Einen Helm empfiehlt die Polizei.',
         '**Fussgängerzone:** In der Grossen Strasse dürfen Räder laut Stadt von 20 bis 10.30 Uhr fahren (Mitteilung vom Januar 2020). Für E-Scooter gilt diese Freigabe bis Ende Februar 2027 nicht; das schrieb die Stadt im September 2020: Fussgängerzonen mit «Radfahrer frei» «dürfen hingegen nicht mit E-Scootern befahren werden». Ab 1. März 2027 darfst du, wo und wann «Radverkehr frei» gilt, im Schritttempo fahren. Was in den übrigen Gassen von Innen- und Altstadt gilt, zeigt das Schild an der Einfahrt.',
         '**Parks:** Die Grünflächensatzung der Stadt verbietet ohne Genehmigung «das Befahren der und Parken auf den Grünflächen mit Kraftfahrzeugen», bei Geldbusse bis 5000 €. Sie gilt für Grün- und Parkanlagen, Promenaden und Wald in städtischer Pflege. E-Scooter sind laut eKFV Kraftfahrzeuge: Im Bürgerpark und in anderen städtischen Parks schiebst du also, auch auf den Wegen. Die Stadt schrieb 2020 selbst: «kein Befahren und Abstellen in Grünanlagen». Im Schlossgarten an der Universität achtest du auf die Schilder.',
         '**Friedhöfe:** Laut Friedhofssatzung der Stadt vom 27. Juni 2023 darfst du die Wege nicht mit Kraftfahrzeugen befahren. Radfahren im Schritttempo ist nur auf dem Hase- und dem Johannisfriedhof erlaubt; für E-Scooter gilt das nicht.',
@@ -173,6 +173,7 @@ const guide: Guide = {
     { title: 'Hasepost: Roller von Tier verschwinden, jetzt kommt Dott (4. Oktober 2024)', url: 'https://hasepost.de/roller-von-tier-verschwinden-aus-osnabrueck-jetzt-kommt-dot-520812/' },
     { title: 'VfL Osnabrück: Informationen für Gästefans 2026/27 (PDF)', url: 'https://res.cloudinary.com/diheptxu2/image/upload/v1786030965/Informationen_f%C3%BCr_Gaestefans_26_27_u1nyrc.pdf' },
     { title: 'Stadt Osnabrück: Maiwoche', url: 'https://erleben.osnabrueck.de/de/stadt-erleben/city-events/maiwoche/' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 

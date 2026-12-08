@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Tübingen: Anbieter, Preise und Verbotszonen von der Altstadt bis auf den Schnarrenberg',
   lede: 'Einen E-Scooter in Tübingen leihst du ohne Führerschein in der App von Voi, Bolt oder Dott und entsperrst ihn per QR-Code; Bolt und Dott vermieten ab 18. Voi und Bolt kosten gleich viel, 0,20 € pro Minute ohne Entsperrgebühr, zehn Minuten also 2 € (Stand November 2026); Dotts Preis zeigt die App. In der Fussgängerzone der Altstadt und in Parks und Grünanlagen fährst du nicht und stellst nicht ab, und an Marktplatz, Holzmarkt, Neckarfront und Platanenallee endet bei Voi und Bolt keine Fahrt. Einen eigenen, zusammengeklappten Scooter unter 15 kg nimmt der TüBus kostenlos mit.',
   published: '2026-10-18',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Tübingen',
   sections: [
     {
@@ -76,7 +76,7 @@ const guide: Guide = {
     {
       heading: 'E-Scooter-Regeln in Tübingen: wo du fährst, Bussgelder, Promille',
       blocks: [
-        'Es gelten die deutschen Regeln: ab 14 ohne Führerschein, Leih-Scooter bei Bolt und Dott ab 18, keine Helmpflicht, bauartbedingt höchstens 20 km/h, nur eine Person pro Scooter. Du fährst auf dem Radweg, dem Radfahr- oder Schutzstreifen und nur, wo es keinen gibt, auf der Fahrbahn. Auf Gehwegen und in der Fussgängerzone fährst du nicht. Der Kommunale Ordnungsdienst kontrolliert laut Stadt (Juni 2023) gezielt Räder und E-Scooter auf Gehwegen und darf dich anhalten und verwarnen; die Bussgelder legt aber der bundesweite Bussgeldkatalog fest.',
+        'Es gelten die deutschen Regeln: ab 14 ohne Führerschein, Leih-Scooter bei Bolt und Dott ab 18, keine Helmpflicht, bauartbedingt höchstens 20 km/h, nur eine Person pro Scooter. Du fährst auf dem Radweg, auch dem gemeinsamen Geh- und Radweg, dem Radfahrstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Auf Gehwegen und in der Fussgängerzone fährst du nicht. Der Kommunale Ordnungsdienst kontrolliert laut Stadt (Juni 2023) gezielt Räder und E-Scooter auf Gehwegen und darf dich anhalten und verwarnen; die Bussgelder legt aber der bundesweite Bussgeldkatalog fest.',
         'Manche Gassen der Altstadt öffnet ein Zusatzschild für den Radverkehr. Für E-Scooter gilt es heute nicht. Ab 1. März 2027 gibt «Radverkehr frei» auch E-Scooter frei, im Schritttempo: Ob du dann durch eine Altstadtgasse fahren darfst, hängt vom Schild ab. Voi und Bolt vermieten rund um die Uhr.',
         {
           table: {
@@ -187,6 +187,7 @@ const guide: Guide = {
     { title: 'TüBus: Ticketfreier Samstag im TüBus', url: 'https://www.tuebus.de/fahrgastinformationen/ticketfreier-samstag-im-tuebus.html' },
     { title: 'Verbraucherzentrale: E-Scooter, diese Regeln gelten für Elektrotretroller (15. April 2026)', url: 'https://www.verbraucherzentrale.de/wissen/energie/emobilitaet/escooter-diese-regeln-gelten-fuer-elektrotretroller-35716' },
     { title: 'Stadt Tübingen: Geschichte der Platanenallee', url: 'https://www.tuebingen.de/17634/25773.html' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 

@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Oldenburg (Oldb.): Bolt, Preise, Parken und was in Bus und Bahn gilt',
   lede: 'E-Scooter in Oldenburg (Oldb.) leihst du ab 18 und ohne Führerschein bei Bolt, dem einzigen Anbieter, den die Stadt nennt; Bolt wirbt bundesweit mit ab 0,15 € pro Minute plus einer kleinen Freischaltungsgebühr (Stand November 2026). Du fährst auf Radweg oder Fahrbahn, nicht auf dem Gehweg und nicht durch die Fussgängerzone. Die mit Bolt vereinbarten Fahr- und Parkverbotszonen betreffen laut Stadt vor allem Grünanlagen, Friedhöfe und Parkhäuser. In die Busse der VWG darf seit dem 1. Juni 2024 kein E-Scooter, in Züge schon.',
   published: '2026-10-26',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Oldenburg',
   sections: [
     {
@@ -40,7 +40,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Oldenburg mit dem E-Scooter fahren?',
       blocks: [
-        'Du fährst auf dem Radweg, dem Radfahr- oder Schutzstreifen und nur dort, wo es keinen gibt, auf der Fahrbahn. Gehweg und Fussgängerzone sind tabu, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es, dann im Schritttempo; ab 1. März 2027 genügt auch «Radverkehr frei». Diese Regeln setzt der Bund.',
+        'Du fährst auf dem Radweg, auch dem gemeinsamen Geh- und Radweg, dem Radfahrstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Gehweg und Fussgängerzone sind tabu, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es, dann im Schritttempo; ab 1. März 2027 genügt auch «Radverkehr frei». Diese Regeln setzt der Bund.',
         'In Oldenburg zählt das besonders: Laut Stadt gibt es Gehwege mit «Radverkehr frei», und mit einer Ausnahme sind alle Einbahnstrassen für Radfahrende in Gegenrichtung freigegeben (Stand 17. Juli 2026). In der Einbahnstrasse gegen die Richtung ist es bei «Radverkehr frei» heute widersprüchlich: Die StVO lässt dich mitfahren, die eKFV verlangt «Elektrokleinstfahrzeuge frei». Ab 1. März 2027 ist die Gegenrichtung erlaubt, wo «Radverkehr frei» sie öffnet.',
         {
           table: {

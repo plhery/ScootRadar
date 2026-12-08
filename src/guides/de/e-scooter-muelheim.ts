@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Mülheim an der Ruhr: Anbieter, Stationen, Sperrzonen und was bei Ruhrbahn, VRR und DB gilt',
   lede: 'Einen E-Scooter in Mülheim an der Ruhr leihst du ohne Führerschein, etwa bei Dott oder Lime, bei Dott laut AGB ab 18; den Preis zeigt dir die App vor dem Entsperren. Du fährst auf Radweg oder Fahrbahn, nicht auf dem Gehweg und nicht durch die Fussgängerzone rund um die Schlossstrasse. Im Stadtzentrum und in den Stadtteilzentren leihst du laut Stadt nur an festen Stationen aus und gibst dort auch zurück, und in der MüGa darfst du die Miete nicht beenden. In Bussen und Bahnen der Ruhrbahn sind E-Scooter seit dem 1. März 2024 verboten.',
   published: '2026-10-26',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Mülheim an der Ruhr',
   sections: [
     {
@@ -32,7 +32,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Mülheim mit dem E-Scooter fahren? Innenstadt, MüGa, Hochschule',
       blocks: [
-        'Du fährst auf dem Radweg, dem Radfahr- oder Schutzstreifen und nur dort, wo es keinen gibt, auf der Fahrbahn. Gehwege und Fussgängerzonen sind tabu, auch mit ausgeschaltetem Motor, ausser ein Zusatzschild «Elektrokleinstfahrzeuge frei» erlaubt es. Diese Regeln setzt der Bund in der Elektrokleinstfahrzeuge-Verordnung (eKFV).',
+        'Du fährst auf dem Radweg, auch dem gemeinsamen Geh- und Radweg, dem Radfahrstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Gehwege und Fussgängerzonen sind tabu, auch mit ausgeschaltetem Motor, ausser ein Zusatzschild «Elektrokleinstfahrzeuge frei» erlaubt es. Diese Regeln setzt der Bund in der Elektrokleinstfahrzeuge-Verordnung (eKFV).',
         {
           list: [
             '**Innenstadt:** Rund um die Schlossstrasse liegt die Fussgängerzone der Innenstadt. Kraftfahrzeuge dürfen laut Stadt nur zu festen Zeiten für Lieferungen hinein. Mit dem E-Scooter steigst du hier ab und schiebst. Bei Kontrollen am 17. September 2026, vor allem in den Fussgängerzonen von Essen und Mülheim, mussten E-Scooter-Fahrer laut Polizei in beiden Städten zusammen in 47 Fällen ein Verwarngeld zahlen, weil sie verbotenerweise durch die Fussgängerzone fuhren.',
@@ -140,6 +140,7 @@ const guide: Guide = {
     { title: 'VRR: Handbuch Tarif und Vertrieb (Stand 1. Juli 2026, PDF)', url: 'https://www.vrr.de/fileadmin/user_upload/pdf/service/downloads/Tarifhandbuch/VRR_Handbuch_2026.pdf' },
     { title: 'Deutsche Bahn: Mitnahme von E-Tretrollern und E-Scootern', url: 'https://www.bahn.de/faq/15was-muss-ich-bei-der-mitnahme-meines-e-tretrollers-oder-e-scooter-beachten' },
     { title: 'mobil.nrw: Mobilitätsgarantie NRW', url: 'https://www.mobil.nrw/fahren/mobigarantie.html' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 

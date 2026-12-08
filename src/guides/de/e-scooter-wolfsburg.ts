@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Wolfsburg: Anbieter, Preise, Parken und was in Autostadt und Allerpark gilt',
   lede: 'Einen E-Scooter in Wolfsburg leihst du in der App von Dott oder Bolt, den beiden Anbietern, die die Stadt an ihren mobiSTATIONEN nennt (Stand November 2026): freien Scooter in der App suchen, per QR-Code entsperren, losfahren. Beide vermieten ab 18, einen Führerschein brauchst du nicht; den Preis zeigt die App, bevor du entsperrst. Du fährst auf Radweg oder Fahrbahn, nicht auf dem Gehweg und nicht durch die Fussgängerzone der Porschestrasse, in Grünanlagen laut Stadt nur auf ausgewiesenen Radwegen. Dein eigener Scooter fährt zusammengeklappt kostenlos im Bus mit, ein Leih-Scooter nicht.',
   published: '2026-10-25',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Wolfsburg',
   sections: [
     {
@@ -44,7 +44,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Wolfsburg mit dem E-Scooter fahren?',
       blocks: [
-        'Du fährst auf Radwegen, Radfahr- und Schutzstreifen und in Fahrradstrassen; nur wo es nichts davon gibt, auf der Fahrbahn. Gehweg und Fussgängerzone sind tabu, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es; ab 1. März 2027 reicht auch «Radverkehr frei», dann im Schritttempo. Diese Regeln setzt der Bund.',
+        'Du fährst auf Radwegen, Radfahrstreifen und in Fahrradstrassen; nur wo es nichts davon gibt, auf der Fahrbahn. Gehweg und Fussgängerzone sind tabu, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es; ab 1. März 2027 reicht auch «Radverkehr frei», dann im Schritttempo. Diese Regeln setzt der Bund.',
         '**Parks:** Die Verordnung über die öffentliche Sicherheit der Stadt (seit 25. Januar 2019) verbietet, öffentliche Anlagen «mit Kraftfahrzeugen aller Art» zu befahren, «es sei denn, die Wege sind dazu durch eine entsprechende Beschilderung freigegeben», und dort Kraftfahrzeuge ausserhalb ausgewiesener Flächen abzustellen (§ 3 Abs. 2 Nr. 1 und 2), bei bis zu 5000 € Bussgeld. E-Scooter sind laut eKFV Kraftfahrzeuge, also gilt das auch für sie. Die E-Mobilitäts-Seite der Stadt sagt es so: In Grünanlagen wird nicht gefahren und nicht geparkt, «ausgenommen ausgewiesene Radwege».',
         '**Allerpark:** Hier gilt zusätzlich eine eigene Ordnung, vom Rat am 17. Juni 2026 beschlossen und im Amtsblatt vom 26. Juni 2026 bekannt gemacht; sie gilt seit dem Tag danach und ersetzt die von 2009. Ihr § 4 Abs. 3: «Rennräder, E-Roller und andere Fortbewegungsmittel mit hoher Geschwindigkeit dürfen im Allerpark nur unter Berücksichtigung der Sicherheit aller Besucher benutzt werden.» Dass «E-Roller» auch E-Scooter meint, ist unsere Lesart.',
         {
@@ -177,6 +177,7 @@ const guide: Guide = {
     { title: 'phaeno: Anreise und Parken', url: 'https://www.phaeno.de/anreise-parken/' },
     { title: 'regionalHeute: Wolfsburg weitet Angebot für Elektro-Tretroller aus (28. Mai 2021)', url: 'https://regionalheute.de/wolfsburg/wolfsburg-weitet-angebot-fuer-elektro-tretroller-aus-wolfsburg-1622193562/' },
     { title: 'regionalHeute: Keine TIER-Scooter mehr (1. Oktober 2024)', url: 'https://regionalheute.de/das-koennte-das-stadtbild-veraendern-keine-e-scooter-der-marke-tier-mehr-braunschweig-gifhorn-goslar-harz-helmstedt-peine-salzgitter-wolfenbuettel-wolfsburg-1727811096/' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 

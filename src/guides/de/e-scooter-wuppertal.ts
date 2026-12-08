@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Wuppertal: Anbieter, Preise, Parkzonen, Schwebebahn und Nordbahntrasse',
   lede: 'Einen E-Scooter in Wuppertal leihst du ohne Führerschein bei Lime, Voi, Ridemovi oder Ryde, ab 18, bei Ridemovi ab 16, wenn ein Elternteil das Konto anlegt. Zehn Minuten kosten bei Ryde laut Presse vom Juli 2026 1,80 €. In Fussgängerzonen, Parks, auf Brücken und rund um die Schwebebahnhöfe beendest du keine Fahrt. In Bussen und in der Schwebebahn der WSW sind E-Scooter seit dem 18. März 2024 verboten.',
   published: '2026-10-16',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Wuppertal',
   sections: [
     {
@@ -41,7 +41,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Wuppertal mit dem E-Scooter fahren?',
       blocks: [
-        'Du fährst auf dem Radweg, dem Radfahr- oder Schutzstreifen und nur dort, wo es keinen gibt, auf der Fahrbahn. Gehwege und Fussgängerzonen sind tabu.',
+        'Du fährst auf dem Radweg, auch dem gemeinsamen Geh- und Radweg, dem Radfahrstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Gehwege und Fussgängerzonen sind tabu.',
         '**«Radverkehr frei» gilt nicht für dich:** Unter dem Schild Gehweg oder Fussgängerzone erlaubt dieses Zusatzzeichen nur Fahrräder. Einen Bürgerantrag, solche Stellen stadtweit auch für E-Scooter freizugeben, lehnte der Verkehrsausschuss im Juni 2024 ab; die Stadt prüft nur im Einzelfall. Ab dem 1. März 2027 darfst du dort mit Schrittgeschwindigkeit fahren.',
         '**Elberfeld und Barmen:** Zur Fussgängerzone gehören laut Stadt in Elberfeld unter anderem Poststrasse, Alte Freiheit, Herzogstrasse, Kerstenplatz und Willy-Brandt-Platz, in Barmen Werth, Alter Markt, Rolingswerth und Johannes-Rau-Platz, dazu der Wupperfelder Markt. Dort steigst du ab und schiebst.',
         '**Nordbahntrasse:** Der Verein Wuppertalbewegung beschreibt sie als rund 23 km langen, autofreien und fast kreuzungsfreien Fuss-, Rad- und Skateweg von Vohwinkel bis zum Tunnel Schee, eröffnet am 19. Dezember 2014. Gewidmet ist sie für nichtmotorisierten Verkehr und Pedelecs; ein E-Scooter ist rechtlich ein Kraftfahrzeug. Halte dich an die Schilder an den Zugängen. Fährst du, dann langsam und auf dem Asphalt, nicht auf dem Pflaster für Fussgänger: Innerstädtisch ist die Trasse laut Wuppertalbewegung stark genutzt und eher zu eng.',
@@ -176,6 +176,7 @@ const guide: Guide = {
     { title: 'RideMovi: Verbraucherinformationen und Allgemeine Geschäftsbedingungen (PDF)', url: 'https://ops-cards-ridemovi.s3.eu-central-1.amazonaws.com/termsandcondition/DE_termsandcondition.pdf' },
     { title: 'WZ: «Ryde», weiterer E-Scooter-Anbieter in Wuppertal (11. Juli 2026)', url: 'https://www.wz.de/nrw/wuppertal/ryde-weiterer-e-scooter-anbieter-in-wuppertal_aid-151344003' },
     { title: 'Wuppertaler Rundschau: Weiterer E-Scooter-Anbieter in Wuppertal gestartet (18. Juli 2026)', url: 'https://www.wuppertaler-rundschau.de/lokales/weiterer-e-scooter-anbieter-in-wuppertal-gestartet_aid-151691979' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 

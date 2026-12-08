@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Ludwigsburg: Dott und Zeus bis Silvester, Hubs mit Bonus und kein Scooter im Blühenden Barock',
   lede: 'Einen E-Scooter in Ludwigsburg leihst du bis 31. Dezember 2026 bei Dott oder Zeus, ab 18 und ohne Führerschein; ab 1. Januar 2027 werden laut Stadt Lime und Voi die Leih-Scooter stellen. Du fährst auf dem Radweg, sonst auf der Fahrbahn, nie auf dem Gehweg; über Markt- und Rathausplatz darfst du, wenn dort kein Markt ist. Abstellen kannst du an den Hubs der Stadt, die einen Bonus bringen, oder am Gehwegrand, wenn 2 m frei bleiben.',
   published: '2026-11-24',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Ludwigsburg',
   sections: [
     {
@@ -57,7 +57,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Ludwigsburg mit dem E-Scooter fahren? Innenstadt und Marktplatz',
       blocks: [
-        'Du fährst auf dem Radweg, dem Radfahrstreifen oder dem Schutzstreifen und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Gehwege und Fussgängerzonen sind tabu; schieben darfst du.',
+        'Du fährst auf dem Radweg, dem Radfahrstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Gehwege und Fussgängerzonen sind tabu; schieben darfst du.',
         {
           list: [
             '**Markt- und Rathausplatz:** Wie mit dem Fahrrad darfst du laut der Seite der Stadt über beide Plätze fahren, solange dort kein Markt und keine Veranstaltung ist. Der Wochenmarkt ist dienstags und donnerstags von 7 bis 13 Uhr und samstags von 7 bis 14 Uhr; vom 17. November bis 26. Dezember 2026 weicht er auf den Rathaushof aus.',

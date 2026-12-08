@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Rostock: drei Anbieter, Sperrzonen am Wasser und was in Warnemünde gilt',
   lede: 'E-Scooter in Rostock leihst du ohne Führerschein in der App von Voi, Dott oder MOIN; Dott und MOIN vermieten ab 18. Bei Voi kostet die Fahrt 0,49 € fürs Entsperren und 0,24 € pro Minute, zehn Minuten also 2,89 € (Stand November 2026); bei Dott und MOIN zeigt die App den Preis vor dem Entsperren. Du fährst auf dem Radweg, nicht auf dem Gehweg und nicht durch die Fussgängerzonen der Innenstadt. In Parks, am Warnowufer und in Fussgängerzonen lässt sich die Fahrt laut Stadt nicht beenden; durch städtische Parks und den IGA Park schiebst du, am Strand ist Fahren verboten. Zusammengeklappt fährt dein eigener Scooter in Strassenbahn, Bus, S-Bahn und Fähre kostenlos mit.',
   published: '2026-10-25',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Rostock',
   sections: [
     {
@@ -42,7 +42,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Rostock mit dem E-Scooter fahren?',
       blocks: [
-        'Du fährst auf dem Radweg, Radfahr- oder Schutzstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Auf gemeinsamen Geh- und Radwegen haben Fussgänger Vorrang. Gehwege sind tabu, ebenso Fussgängerzonen, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es; ab 1. März 2027 reicht auch «Radverkehr frei», dann im Schritttempo. Diese Regeln setzt der Bund.',
+        'Du fährst auf dem Radweg, dem Radfahrstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Auf gemeinsamen Geh- und Radwegen haben Fussgänger Vorrang. Gehwege sind tabu, ebenso Fussgängerzonen, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es; ab 1. März 2027 reicht auch «Radverkehr frei», dann im Schritttempo. Diese Regeln setzt der Bund.',
         '**Innenstadt:** Die Kröpeliner Strasse und ihr Umfeld sind Fussgängerzone (Zonenkarte der Stadt, Stand Juli 2021); dort schiebst du.',
         '**Einbahnstrassen:** Bei «Radverkehr frei» ist die Lage bis Ende Februar 2027 widersprüchlich: Die StVO lässt dich mitfahren, die eKFV verlangt «Elektrokleinstfahrzeuge frei». Die Stadt schreibt knapp, «Rad frei» gelte nicht für E-Tretroller. Ab 1. März 2027 ist die Gegenrichtung erlaubt, wo «Radverkehr frei» sie öffnet.',
         '**Parks:** Die Grünflächensatzung von 2009 verbietet in städtischen Grün- und Parkanlagen, sie «mit Kraftfahrzeugen zu befahren» und Fahrzeuge abzustellen (§ 4), bei 5 bis 1000 € Geldbusse (§ 11). E-Scooter nennt sie nicht, laut eKFV sind sie aber Kraftfahrzeuge. In den Wallanlagen und anderen städtischen Parks schiebst du also, auch auf den Wegen.',
@@ -182,6 +182,7 @@ const guide: Guide = {
     { title: 'Voi: Tarif und Zonen Rostock (NeTEx)', url: 'https://api.voiapp.io/gbfs/open/v1/182/netex.xml' },
     { title: 'Hanse Sail Rostock 2027', url: 'https://www.hansesail.com/' },
     { title: 'Ostseestadion: Stadionordnung, August 2025 (PDF)', url: 'https://www.fch.de/files/pdf/Sicherheit/Stadionordnung_August%202025.pdf' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 

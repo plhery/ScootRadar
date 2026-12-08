@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Mönchengladbach: Anbieter, Preise, Sperrzonen, Borussia-Park und was in Bus und Bahn gilt',
   lede: 'Einen E-Scooter in Mönchengladbach leihst du ohne Führerschein bei Voi, Dott oder Bolt; Dott und Bolt vermieten ab 18. So geht es: App des Anbieters laden, Konto anlegen, Scooter auf der Karte suchen, QR-Code scannen, losfahren. Voi verlangt in Mönchengladbach 0,49 € fürs Entsperren und 0,24 € pro Minute, zehn Minuten kosten also 2,89 € (Stand November 2026); bei Dott und Bolt zeigt die App den Preis vor dem Entsperren. In Parks und Grünanlagen verbietet die Stadt, Fahrzeuge abzustellen, und Voi sperrt die Rückgabe unter anderem im Bunten Garten, hinter dem Hauptbahnhof und am Borussia-Park. Gehwege, Fussgängerzonen und Busspuren sind tabu. In den Bussen der NEW zählt ein vollständig zusammengeklappter eigener E-Scooter als Handgepäck, ein Leih-Scooter nicht.',
   published: '2026-10-25',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Mönchengladbach',
   sections: [
     {
@@ -65,7 +65,7 @@ const guide: Guide = {
       heading: 'Wo darf man in Mönchengladbach mit dem E-Scooter fahren?',
       blocks: [
         'Du fährst auf dem Radweg, dem Radfahrstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Gehweg und Fussgängerzone sind tabu, auch mit ausgeschaltetem Motor, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es; ohne ein solches Schild schiebst du durch die Fussgängerzonen der Hindenburgstrasse und der Rheydter Hauptstrasse. Gegen die Fahrtrichtung einer Einbahnstrasse mit «Radverkehr frei» ist die Lage bis Ende Februar 2027 widersprüchlich: Die Strassenverkehrs-Ordnung lässt dich mitfahren, die E-Scooter-Verordnung verlangt «Elektrokleinstfahrzeuge frei». Ab 1. März 2027 ist es dort erlaubt. Diese Regeln setzt der Bund.',
-        'Die Polizei Mönchengladbach fasst zusammen (Juli 2025): Wo es Radwege, Radfahrstreifen oder Schutzstreifen gibt, musst du sie nutzen, rechts und in Fahrtrichtung; sonst fährst du auf der Fahrbahn möglichst weit rechts. Verboten sind Gehwege, Fussgängerzonen und Busspuren. Auf gemeinsamen Geh- und Radwegen haben Fussgänger und Radfahrer Vorrang, und du passt dein Tempo so an, dass schnellere Radfahrer überholen können. Ihr fahrt hintereinander, nicht nebeneinander, und einen Richtungswechsel zeigst du mit dem Blinker an oder, wenn der Scooter keinen hat, mit einem deutlichen Handzeichen.',
+        'Wo es Radwege, Radfahrstreifen oder Fahrradstrassen gibt, musst du sie nutzen; sonst fährst du auf der Fahrbahn (§ 10 eKFV). Die Polizei Mönchengladbach fasst zusammen (Juli 2025): Du fährst rechts und in Fahrtrichtung, auf der Fahrbahn auch auf dem Schutzstreifen. Verboten sind Gehwege, Fussgängerzonen und Busspuren. Auf gemeinsamen Geh- und Radwegen haben Fussgänger und Radfahrer Vorrang, und du passt dein Tempo so an, dass schnellere Radfahrer überholen können. Ihr fahrt hintereinander, nicht nebeneinander, und einen Richtungswechsel zeigst du mit dem Blinker an oder, wenn der Scooter keinen hat, mit einem deutlichen Handzeichen.',
         'In Parks, Gärten und auf Friedhöfen fährst du nach der Anlagenverordnung der Stadt nur auf den dafür zugelassenen Wegen.',
         'Ausserhalb des Voi-Gebiets liegen (Stand November 2026):',
         {
@@ -193,6 +193,7 @@ const guide: Guide = {
     { title: 'mobil.nrw: Mobilitätsgarantie NRW', url: 'https://www.mobil.nrw/fahren/mobigarantie.html' },
     { title: 'Borussia Mönchengladbach: Fohlen spielen ab 2026/27 im ista-Borussia-Park', url: 'https://www.borussia.de/news/fohlen-spielen-ab-2026-27-im-ista-borussia-park' },
     { title: 'Borussia Mönchengladbach: Stadionordnung (Fassung vom 1. August 2026)', url: 'https://www.borussia.de/stadionordnung' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 

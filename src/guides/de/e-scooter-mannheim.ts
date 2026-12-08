@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Mannheim: Anbieter, Preise, feste Abstellflächen und Verbotszonen von den Quadraten bis Ludwigshafen',
   lede: 'Einen E-Scooter in Mannheim leihst du ohne Führerschein bei Voi, Dott oder Bolt, den drei Anbietern mit einer Erlaubnis der Stadt bis Ende 2026; Dott und Bolt vermieten ab 18. Voi kostet 0,49 € fürs Entsperren und 0,22 € pro Minute, zehn Minuten also 2,69 € (Stand November 2026). Rund um Hauptbahnhof und Wasserturm stellst du nur auf markierten Flächen ab, auf Brücken, am Neckarufer und in Parks gar nicht. In Strassenbahn und Bus nimmst du nur einen kleinen, zusammengeklappten Scooter mit, keinen Leih-Scooter.',
   published: '2026-10-17',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Mannheim',
   sections: [
     {
@@ -43,7 +43,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Mannheim mit dem E-Scooter fahren?',
       blocks: [
-        'Du fährst auf dem Radweg, dem Radfahr- oder Schutzstreifen und nur, wo es keinen gibt, auf der Fahrbahn. Auf Gehwegen und in Fussgängerzonen fährst du nicht, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es. Der Ordnungsdienst der Stadt achtet bei seinen täglichen Kontrollen in der Innenstadt auch auf E-Scooter.',
+        'Du fährst auf dem Radweg, auch dem gemeinsamen Geh- und Radweg, dem Radfahrstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Auf Gehwegen und in Fussgängerzonen fährst du nicht, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es. Der Ordnungsdienst der Stadt achtet bei seinen täglichen Kontrollen in der Innenstadt auch auf E-Scooter.',
         '**Die Quadrate:** In der Innenstadt tragen die Blöcke statt Strassennamen Buchstabe und Zahl, etwa A 1, N 2 oder O 7.',
         '**Planken und Breite Strasse:** Die beiden Einkaufsstrassen gehören zur Fussgängerzone Innenstadt, durch die auch die Strassenbahn fährt. Dort ist das Fahren mit E-Scootern laut Stadt verboten: Steig ab und schieb. Fahrräder dürfen dort laut Satzung der Stadt von 20 bis 8 Uhr und an Sonn- und Feiertagen fahren. Ab 1. März 2027 gilt ein Schild «Radverkehr frei» auch für E-Scooter, im Schritttempo.',
         '**Über den Rhein nach Ludwigshafen:** Bei Voi bilden Mannheim und Ludwigshafen ein Gebiet. Auf Vois Gebietskarte liegen die Abschnitte beider Rheinbrücken über dem Fluss aber ausserhalb der Fläche, in der Voi-Scooter fahren dürfen (Stand November 2026): Schau vor der Fahrt in die App, ob Voi dich hinüberlässt. In Ludwigshafen stellst du Leih-Scooter laut Wochenblatt seit 1. Januar 2024 nur auf festgelegten Abstellflächen ab, die die App anzeigt. Stehst du nicht auf oder direkt an einer, lässt sich die Fahrt nicht beenden, und die Miete läuft weiter. Voi führt dort rund 190 solcher Flächen (Stand November 2026).',
@@ -191,6 +191,7 @@ const guide: Guide = {
     { title: 'VRNnextbike: Tarife', url: 'https://www.vrnnextbike.de/de/' },
     { title: 'Heidelberg24: VRNrad löst VRNnextbike ab (10. Dezember 2025)', url: 'https://www.heidelberg24.de/region/neues-jahr-neues-mietradsystem-vrnnextbike-ende-2025-um-verleih-rhein-neckar-kreis-fahrrad-94077470.html' },
     { title: 'Stadt Mannheim: Faltblatt Drais-Route (PDF)', url: 'https://www.mannheim.de/sites/default/files/page/220/drais_flyer_web.pdf' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 

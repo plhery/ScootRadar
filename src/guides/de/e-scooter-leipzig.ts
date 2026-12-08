@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Leipzig: Dott und Voi, Preise, Mobilitätsstationen und was in Innenstadt und Strassenbahn gilt',
   lede: 'Einen E-Scooter in Leipzig leihst du ab 18 und ohne Führerschein bei Dott, früher TIER, oder bei Voi, in deren Apps oder in LeipzigMOVE, der App der Leipziger Verkehrsbetriebe (LVB). In LeipzigMOVE kostet jeder Scooter 1 € fürs Entsperren und 0,22 € pro Minute, in der Dott-App ebenso; zehn Minuten kosten also 3,20 € (Stand 17. Oktober 2026). Abstellen darfst du nur an markierten Stationen, meist Mobilitätsstationen der LVB, und innerhalb des Promenadenrings um die Innenstadt gibt es kaum welche. In Strassenbahnen und Bussen der LVB darf seit dem 1. Mai 2024 kein E-Scooter mehr mit, auch kein eigener.',
   published: '2026-10-17',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Leipzig',
   sections: [
     {
@@ -71,7 +71,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Leipzig mit dem E-Scooter fahren?',
       blocks: [
-        'Du fährst auf dem Radweg, dem Radfahr- oder Schutzstreifen und nur dort, wo es keinen gibt, auf der Fahrbahn. Gehwege und Fussgängerzonen sind tabu, ausser ein Zusatzschild «Elektrokleinstfahrzeuge frei» erlaubt es.',
+        'Du fährst auf dem Radweg, auch dem gemeinsamen Geh- und Radweg, dem Radfahrstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Gehwege und Fussgängerzonen sind tabu, ausser ein Zusatzschild «Elektrokleinstfahrzeuge frei» erlaubt es.',
         '**Innenstadt:** Die Achsen Hainstrasse–Markt–Petersstrasse und Thomasgasse–Markt–Grimmaische Strasse sind Fussgängerzonen. Radfahren erlaubt die Stadt nur von 20 bis 11 Uhr, und zwar in der Petersstrasse zwischen Markt und Peterskirchhof, der Hainstrasse, der Nikolaistrasse zwischen Brühl und Nikolaikirchhof und der Grimmaischen Strasse zwischen Markt und Augustusplatz. Für E-Scooter gilt diese Freigabe heute nicht: Steig ab und schieb.',
         '**Ab 1. März 2027** gilt jedes Verkehrsschild mit Fahrrad-Symbol auch für E-Scooter, also auch die Freigabe einer Fussgängerzone für den Radverkehr; dort fährst du dann im Schritttempo. Städte dürfen E-Scooter aber eigens ausschliessen. Ob Leipzig das in der Innenstadt tut, hat die Stadt bisher nicht gesagt (Stand Oktober 2026); sonst dürftest du dort zu denselben Zeiten fahren wie Fahrräder.',
         '**Merseburger Strasse:** In Lindenau ist sie zwischen Karl-Heine-Strasse und Aurelienstrasse seit dem 9. September 2024 Fussgängerzone. Auch dort schiebst du.',
@@ -174,6 +174,7 @@ const guide: Guide = {
     { title: 'Leipziger Zeitung: Mit den LVB auf die Leipziger Buchmesse (März 2026)', url: 'https://www.l-iz.de/melder/verkehrsmelder/2026/03/mit-den-lvb-auf-die-leipziger-buchmesse-650312' },
     { title: 'Leipziger Buchmesse: 18. bis 21. März 2027', url: 'https://www.leipziger-buchmesse.de/' },
     { title: 'Bolt: Leipzig', url: 'https://bolt.eu/de-de/cities/leipzig/' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 

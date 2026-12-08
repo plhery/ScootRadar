@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter München: Anbieter, Preise, Abstellflächen und was auf der Wiesn gilt',
   lede: 'Einen E-Scooter in München mietest du ohne Führerschein und in der Regel ab 18 bei Dott, Lime, Voi, Bolt oder RideMovi. Zehn Minuten kosten im Standardtarif bei Voi 3,59 € und bei Dott 2,99 € (Stand November 2026); bei Lime, Bolt und RideMovi zeigt die App den Preis. Innerhalb des Altstadtrings beendest du die Fahrt nur auf ausgewiesenen Abstellflächen, im Englischen Garten sind E-Scooter verboten, und in U-Bahn, Tram und Bus der MVG darfst du sie nicht mitnehmen.',
   published: '2026-10-12',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:München',
   sections: [
     {
@@ -43,7 +43,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in München E-Scooter fahren? Altstadt, Englischer Garten, Parks',
       blocks: [
-        'Du fährst auf dem Radweg, dem Radfahr- oder Schutzstreifen und nur dort, wo es keinen gibt, auf der Fahrbahn. Gehwege und Fussgängerzonen sind tabu, auch die zwischen Stachus und Marienplatz (Neuhauser Strasse und Kaufingerstrasse). Bei Dott sind sie und der Viktualienmarkt Fahrverbotszonen: Dort steigst du ab und schiebst.',
+        'Du fährst auf dem Radweg, auch dem gemeinsamen Geh- und Radweg, dem Radfahrstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Gehwege und Fussgängerzonen sind tabu, auch die zwischen Stachus und Marienplatz (Neuhauser Strasse und Kaufingerstrasse). Bei Dott sind sie und der Viktualienmarkt Fahrverbotszonen: Dort steigst du ab und schiebst.',
         'Im **Englischen Garten** sind E-Scooter als Kraftfahrzeuge nach der Landschaftsschutzverordnung der Stadt verboten. Das gilt laut Bayerischer Schlösserverwaltung «auch für abgestellte E-Scooter». Laut Stadt sind Fahren und Abstellen auch im Schlosspark Nymphenburg, im Hofgarten, in den Maximiliansanlagen und in allen Landschaftsschutzgebieten verboten.',
         'Dott sperrt auch den Olympiapark weitgehend fürs Fahren, und am Flaucher an der Isar kannst du einen Dott nicht abstellen (Stand November 2026). Jede App zeigt ihre eigenen Sperrzonen.',
         'Unser Rat: Quere Tramschienen möglichst im rechten Winkel, damit das kleine Vorderrad nicht in die Rille rutscht. München ist meist flach; bergauf geht es vor allem an den Isarhängen, etwa am Gasteig oder am Nockherberg.',
@@ -191,6 +191,7 @@ const guide: Guide = {
     { title: 'Bolt: Nutzungsbedingungen für E-Fahrzeuge, gültig ab 1. Dezember 2026', url: 'https://bolt.eu/de-de/legal/micromobility/tnc-e-vehicles/' },
     { title: 'RideMovi: Unter 18 Jahren', url: 'https://www.ridemovi.com/de/informative/unter-18-jahren' },
     { title: 'RideMovi: Verbraucherinformationen und Allgemeine Geschäftsbedingungen (PDF)', url: 'https://ops-cards-ridemovi.s3.eu-central-1.amazonaws.com/termsandcondition/DE_termsandcondition.pdf' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 
