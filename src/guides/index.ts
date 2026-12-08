@@ -215,6 +215,7 @@ import cheltenhamEn from './en/e-scooters-cheltenham';
 import padovaIt from './it/monopattini-sharing-padova';
 import portlandEn from './en/e-scooters-portland';
 import bremenDe from './de/e-scooter-bremen';
+import bremenEn from './en/e-scooters-bremen';
 import rostockDe from './de/e-scooter-rostock';
 import paderbornDe from './de/e-scooter-paderborn';
 import augsburgDe from './de/e-scooter-augsburg';
@@ -679,6 +680,7 @@ export const GUIDES: readonly Guide[] = [
   padovaIt,
   portlandEn,
   bremenDe,
+  bremenEn,
   rostockDe,
   paderbornDe,
   augsburgDe,
