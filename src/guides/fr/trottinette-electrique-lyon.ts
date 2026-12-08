@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'Trottinette électrique à Lyon : casque obligatoire, Dott, prix et stationnement en 2026',
   lede: 'Pour louer une trottinette électrique à Lyon, il n’y a plus qu’un opérateur autorisé, Dott : téléchargez son app, qui vérifie que vous avez 18 ans, déverrouillez une trottinette, puis terminez la location uniquement sur un emplacement signalé par un P dans l’app. À novembre 2026, Dott facture 1 € le déverrouillage puis 0,29 € la minute, soit 3,90 € les 10 minutes et 6,80 € les 20 minutes. Depuis le 28 septembre 2026, le casque et un gilet haute visibilité sont obligatoires dans tout le Rhône, de jour comme de nuit : 135 € d’amende sans casque, 35 € sans gilet. Le trottoir est interdit (135 €) : prenez la piste cyclable, sinon une rue limitée à 50 km/h au plus. Villeurbanne n’a pas de trottinettes en libre-service, et la Ville a lancé en août 2026 un appel à projets pour choisir l’opérateur unique du contrat qui doit commencer en février 2027.',
   published: '2026-10-12',
-  updated: '2026-10-13',
+  updated: '2026-12-08',
   city: 'fr:Lyon',
   sections: [
     {
@@ -25,7 +25,7 @@ const guide: Guide = {
             '**Combien** : **135 €** sans casque, **35 €** sans gilet.',
           ],
         },
-        'La préfecture a annoncé une période de pédagogie avant des contrôles stricts. L’arrêté cite un chiffre qui parle : dans le Rhône, la nuit concentre 38 % des accidents de trottinettes et d’engins semblables, mais 64 % des morts.',
+        'Après une période de pédagogie, les contrevenants s’exposent à l’amende depuis le **lundi 2 novembre 2026**. L’arrêté cite un chiffre qui parle : dans le Rhône, la nuit concentre 38 % des accidents de trottinettes et d’engins semblables, mais 64 % des morts.',
       ],
     },
     {
@@ -48,38 +48,29 @@ const guide: Guide = {
           },
         },
         'Ce tarif s’entend hors pass et promotions ; l’app affiche le prix final. Pour la marche à suivre, lisez notre guide [louer une trottinette électrique](guide:how-to-rent).',
-        'Le 12 octobre 2026, ScootRadar affichait environ 3 500 trottinettes Dott sur la [carte autour de Lyon](map:fr:Lyon). Vous déverrouillez et payez dans l’app Dott.',
+        'La [carte autour de Lyon](map:fr:Lyon) montre les trottinettes Dott libres ; vous les déverrouillez et payez dans l’app Dott.',
         '**Et après février 2027 ?** En juillet 2026, Laurent Bosetti, adjoint au maire chargé des mobilités, a annoncé un nouveau contrat dès février 2027, avec un cahier des charges renforcé sur la sécurité routière et le stationnement. L’autorisation de Dott court jusqu’au 28 février 2027, et en août 2026 la Ville a lancé un appel à projets pour choisir **un seul opérateur** de trottinettes en libre-service à Lyon, avec jusqu’à 3 500 trottinettes ; les candidats avaient jusqu’au 2 octobre 2026 pour se faire connaître. L’opérateur peut donc changer en 2027.',
       ],
     },
     {
       heading: 'Où garer sa trottinette électrique à Lyon',
       blocks: [
-        'À Lyon, pas question de laisser la trottinette n’importe où : vous terminez la location **uniquement sur un emplacement Dott**, signalé par un P dans l’app. Le 12 octobre 2026, Dott en publiait 1 366, dont 1 177 dans Lyon. Ils sont inégalement répartis : repérez-en un avant de partir.',
-        {
-          list: [
-            '**Gare de la Part-Dieu** : une demi-douzaine seulement à moins de 400 m.',
-            '**Jean-Macé** : 27 à moins de 400 m.',
-            '**Bellecour, Terreaux, Saint-Jean, Croix-Rousse** : quatre ou cinq à moins de 200 m.',
-            '**Entrée principale du parc de la Tête d’Or** : aucun à moins de 200 m.',
-          ],
-        },
+        'À Lyon, pas question de laisser la trottinette n’importe où : vous terminez la location **uniquement sur un emplacement Dott**, signalé par un P dans l’app. Repérez-en un près de votre destination avant de partir.',
         'Mal se garer coûte cher. Tant que la location n’est pas correctement terminée, le compteur tourne. Les conditions de Dott prévoient aussi jusqu’à **300 €** de frais de récupération si vous ne suivez pas ses consignes de stationnement, **50 €** de pénalité pour toute violation des conditions, et la refacturation de vos amendes avec **50 €** de frais. Côté police, le stationnement gênant coûte 35 €, fourrière possible.',
       ],
     },
     {
       heading: 'Zones lentes et zones interdites : où rouler à Lyon',
       blocks: [
-        'La trottinette est bridée à 20 km/h, et l’app la ralentit ou l’arrête à certains endroits. Ces zones changent souvent : **l’app fait foi**. Quelques exemples relevés le 12 octobre 2026, parmi plus d’une centaine de zones lentes et 90 zones interdites :',
+        'La trottinette est bridée à **20 km/h**, et l’app la ralentit ou l’arrête à certains endroits : ces zones changent, **l’app fait foi**. La Ville de Lyon fixe aussi ses propres règles :',
         {
           table: {
-            caption: 'Zones lentes et interdites dans l’app Dott à Lyon (exemples relevés le 12 octobre 2026)',
-            head: ['Dans l’app Dott', 'Exemples'],
+            caption: 'Les règles propres à la Ville de Lyon pour les trottinettes en libre-service (janvier 2025)',
+            head: ['Où', 'Règle de la Ville'],
             rows: [
-              ['7 km/h au plus', 'Place Bellecour, place des Terreaux, rue de la République aux Cordeliers, place Carnot, rue Saint-Jean dans le Vieux Lyon, et beaucoup de petites places et rues piétonnes'],
-              ['10 km/h au plus', 'Parc de la Tête d’Or, parc Sergent-Blandan'],
-              ['Interdit d’y rouler', 'Hôtel-Dieu, pôle de loisirs de Confluence, abords des théâtres romains de Fourvière'],
-              ['20 km/h, sans zone particulière', 'Berges du Rhône, quais de Saône à Saint-Paul, Part-Dieu, Perrache, plateau de la Croix-Rousse'],
+              ['Partout', '20 km/h au plus'],
+              ['Aires piétonnes', '6 km/h au plus'],
+              ['Trottoirs, Rives de Saône, passerelles piétonnes, parcs et squares, entre autres', 'Interdit d’y rouler'],
             ],
           },
         },
@@ -184,6 +175,7 @@ const guide: Guide = {
   sources: [
     { title: 'Préfecture du Rhône : arrêté n° 69-2026-09 du 28 septembre 2026 imposant le casque et le gilet haute visibilité aux conducteurs d’EDPM (copie publiée par la commune de Ternay)', url: 'https://www.ternay.fr/wp-content/uploads/2026/09/ap_signe_port_casque_gilet_haute_visibilite_edpm_rhone.pdf' },
     { title: 'Ville de Lyon : Plus de sécurité pour les usagers de l’espace public (28 septembre 2026)', url: 'https://www.lyon.fr/actualite/mobilites/plus-de-securite-pour-les-usagers-de-lespace-public' },
+    { title: 'Ville de Lyon : les trottinettes en libre-service, présentation du service lyonnais (janvier 2025, publiée par le Cerema)', url: 'https://www.cerema.fr/fr/system/files?file=documents/2025/02/5_-_ville_de_lyon_-_trottinettes_en_libre_service.pdf' },
     { title: 'Ville de Lyon : Renforcement des contrôles des trottinettes électriques (3 juillet 2026)', url: 'https://www.lyon.fr/node/939328' },
     { title: 'Dott : conditions générales d’utilisation en France (mises à jour le 23 septembre 2025)', url: 'https://ridedott.com/fr/conditions-generales/france/' },
     { title: 'Dott : flux de données public (GBFS) de Lyon, tarif au 6 novembre 2026, emplacements et zones', url: 'https://gbfs.api.ridedott.com/public/v2/lyon/' },
@@ -191,7 +183,9 @@ const guide: Guide = {
     { title: 'Visit Lyon : la trottinette Dott, communes desservies et stationnement', url: 'https://www.visiterlyon.com/sejourner/venir-et-se-deplacer-a-lyon/transport-et-transfert/dott' },
     { title: 'Lyon Capitale : « Faire toujours mieux », Dott renforce la sécurité de ses nouvelles trottinettes (4 mai 2026)', url: 'https://www.lyoncapitale.fr/actualite/faire-toujours-mieux-a-lyon-dott-renforce-la-securite-de-ses-nouvelles-trottinettes' },
     { title: 'Lyon Capitale : la police renforce ses contrôles des trottinettes cet été, nouveau contrat en février 2027 (3 juillet 2026)', url: 'https://www.lyoncapitale.fr/actualite/lyon-la-police-renforce-ses-operations-de-controles-des-trottinettes-electriques-cet-ete' },
+    { title: 'Lyon Capitale : trottinettes électriques, un mois après l’obligation du port du casque à Lyon (4 novembre 2026)', url: 'https://www.lyoncapitale.fr/actualite/trottinettes-electriques-un-mois-apres-lobligation-du-port-du-casque-a-lyon-quelles-consequences-sur-la-frequentation' },
     { title: 'Lyon Capitale : la Ville de Lyon conserve un opérateur unique de trottinettes en libre-service (19 décembre 2024)', url: 'https://www.lyoncapitale.fr/actualite/trottinettes-en-libre-service-la-ville-de-lyon-conserve-un-operateur-unique-sans-nouvel-appel-a-projets' },
+    { title: 'LyonMag : Dott et Tier désignés pour proposer des trottinettes en libre-service (31 juillet 2020)', url: 'https://www.lyonmag.com/article/109471/lyon-dott-et-tier-designes-pour-proposer-des-trottinettes-en-libre-service' },
     { title: 'LyonMag : Villeurbanne garde son interdiction des trottinettes en libre-service (28 août 2026)', url: 'https://www.lyonmag.com/article/153741/' },
     { title: 'TCL : Règlement du réseau TCL unifié (article 6.1)', url: 'https://www.tcl.fr/a-propos-de-tcl/reglement-du-reseau' },
     { title: 'Le Progrès : trottinettes en libre-service, la Ville de Lyon lance un appel à projets pour un seul opérateur (27 août 2026)', url: 'https://www.leprogres.fr/environnement/2026/08/27/trottinettes-en-libre-service-dans-les-rues-de-lyon-dott-sera-t-il-encore-present-en-2027' },

@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Brussels: renting until 31 December 2026, prices, drop zones and the 2027 ban',
   lede: 'You can still rent an e-scooter in Brussels until 31 December 2026, from Bolt (€0.99 to unlock, then €0.31 a minute) or Dott (€1, then €0.37 a minute), under a transitional arrangement (rates published on 30 October 2026). You must be 18, scan an ID document in the app and end every ride in a drop zone. The Brussels government has decided there will be no shared e-scooters from 1 January 2027, only shared bikes; your own e-scooter stays legal.',
   published: '2026-10-13',
-  updated: '2026-10-25',
+  updated: '2026-12-08',
   city: 'be:Bruxelles',
   sections: [
     {
@@ -18,7 +18,7 @@ const guide: Guide = {
       blocks: [
         'Yes, until 31 December 2026, from **Bolt** and **Dott**, the two operators the region chose at the end of 2023, under a transitional arrangement announced on 21 August 2026.',
         { note: 'The last day is 31 December 2026: the Brussels government has decided there will be no shared e-scooters in the Brussels-Capital Region from 1 January 2027.' },
-        'At 13:36 on 30 October 2026 the [map around Brussels](map:be:Bruxelles) showed about 5,750 free to rent at that moment, not the whole fleet: some 3,100 from Dott and 2,650 from Bolt. To rent one:',
+        'The [map around Brussels](map:be:Bruxelles) shows Dott’s and Bolt’s scooters free to rent. To rent one:',
         {
           steps: [
             'Find the nearest scooter on the map: ScootRadar shows Bolt and Dott together.',
@@ -36,7 +36,7 @@ const guide: Guide = {
         'On 11 June 2026 the Brussels government decided to grant no more licences for shared e-scooters after 2026. It pointed to 666 people injured in e-scooter accidents in the region in 2025 (all e-scooters, not only shared ones; 26% more than in 2024), to blocked pavements and to crime: the Brussels prosecutor said shared scooters had been used in 25 shootings over the previous year.',
         'On 29 July 2026, ruling on appeals by Lime, the Council of State annulled every Brussels licence for shared scooters and free-floating bikes, Bolt’s and Dott’s included. Brussels Mobility first told the operators to clear the streets by 1 September; then, on 21 August, the government announced a transitional arrangement: shared scooters may stay until 31 December 2026, while the end on 1 January 2027 stands.',
         'The decision still stood on 30 October 2026; a petition to keep the scooters, signed by over 1,000 Brussels residents, is to be heard by Parliament’s mobility committee. Only **shared** scooters go. Your **own e-scooter** stays legal, though from 1 June 2027 no e-scooter may go faster than 20 km/h anywhere in the Brussels Region.',
-        '**Shared bikes** take over: under the transitional arrangement, up to 2,500 free-floating bikes per operator until May 2028, then two licences of 4,800 bikes each, awarded by tender.',
+        '**Shared bikes** take over. The ordinance the Brussels Parliament approved in November 2026, which confirms that shared e-scooters go on 1 January 2027, lets any operator that meets the conditions put out up to 2,500 free-floating bikes until 1 May 2028. From 2 May 2028, Brussels is to award licences by tender to two or three operators, for 4,000 to 8,000 bikes each.',
       ],
     },
     {
@@ -144,7 +144,7 @@ const guide: Guide = {
     {
       heading: 'Alternatives to e-scooters in Brussels: shared e-bikes and Villo!',
       blocks: [
-        'Bolt’s and Dott’s **shared e-bikes** stay after 31 December 2026. At 14:02 on 30 October 2026, about 1,750 Bolt and 1,850 Dott e-bikes were free to rent at that moment, not the whole fleet; Bolt had just added 500 on 6 October, La Libre reported. Voi rents shared bikes too. You park them in drop zones.',
+        'Bolt’s and Dott’s **shared e-bikes** stay after 31 December 2026; Bolt added 500 on 6 October 2026, La Libre reported. Voi rents shared bikes too. You park them in drop zones.',
         '**Villo!**, JCDecaux’s docked bike network, has 360 stations (30 October 2026) and runs until September 2028, before a new station-based e-bike network. It works by subscription; prices are on [villo.be](https://www.villo.be).',
         'One last scooter ride before 1 January? Find the nearest Bolt or Dott on the [map of Brussels](map:be:Bruxelles).',
       ],
@@ -191,6 +191,7 @@ const guide: Guide = {
   sources: [
     { title: 'VRT NWS: Brussels bans shared e-scooters from 2027 (11 June 2026, Dutch)', url: 'https://www.vrt.be/vrtnws/nl/2026/06/11/brussel-verbiedt-deelsteps-vanaf-2027/' },
     { title: 'BRUZZ: Brussels’ transitional arrangement for shared bikes and scooters (21 August 2026, Dutch)', url: 'https://www.bruzz.be/actua/mobiliteit/deelfietsen-blijven-beschikbaar-na-1-september-brussel-heeft-overgangsregeling-klaar-2026-08-21' },
+    { title: 'Nieuwsfiets: Brussels sets a new framework for shared bikes (24 November 2026, Dutch)', url: 'https://nieuwsfiets.nu/2026/11/24/brussel-legt-nieuw-kader-voor-deelfietsen-vast/' },
     { title: 'democratie.brussels: petition to keep shared e-scooters in Brussels (French)', url: 'https://democratie.brussels/initiatives/i-271?locale=fr' },
     { title: 'BRUZZ: shared scooters barred from the city centre again ahead of a pupils’ protest (22 October 2026, Dutch)', url: 'https://www.bruzz.be/actua/mobiliteit/opnieuw-stepverbod-stadscentrum-vanwege-aangekondigd-scholierenprotest-2026-10-22' },
     { title: 'La DH: no date yet for the ban on bikes and scooters in the piétonnier (16 October 2026, French)', url: 'https://www.dhnet.be/regions/bruxelles/bruxelles-mobilite/2026/10/16/a-quand-linterdiction-des-velos-sur-le-pietonnier-de-bruxelles-la-mesure-annoncee-pour-janvier-dernier-peine-a-se-concretiser-STP4637UTZH6TOTYP2RYNI7V5Y/' },

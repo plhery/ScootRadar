@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'Réglementation de la trottinette électrique en France en 2026 : âge, casque, assurance et amendes',
   lede: 'La réglementation de la trottinette électrique en France tient en quelques règles : 14 ans minimum, pas de permis, une assurance si la trottinette vous appartient, 25 km/h au maximum, la piste cyclable ou une route limitée à 50 km/h, le trottoir interdit et personne d’autre à bord. La loi nationale n’impose le casque que sur les routes à 80 km/h ouvertes aux trottinettes, mais un nombre croissant de préfets l’exigent dans leur département : à Paris et en petite couronne depuis le 7 août 2026, dans tout le Rhône, Lyon compris, depuis le 28 septembre 2026. La plupart des amendes sont de 35 € ou de 135 €.',
   published: '2026-10-12',
-  updated: '2026-10-24',
+  updated: '2026-12-08',
   sections: [
     {
       heading: 'Réglementation de la trottinette électrique : ce qui a changé depuis 2023',
@@ -142,7 +142,7 @@ const guide: Guide = {
       blocks: [
         '**Paris** n’a plus de trottinettes en libre-service depuis le 1er septembre 2023. À la votation du 2 avril 2023, 89 % des votants ont dit « contre », avec environ 7,5 % de participation, et les conventions de Dott, Lime et Tier ont pris fin le 31 août 2023. Pour savoir quoi louer à la place, lisez notre guide de la [trottinette en libre-service à Paris](guide:paris).',
         'En grande banlieue, le 12 octobre 2026, la carte en montrait autour de Versailles (à La Celle-Saint-Cloud, au Chesnay-Rocquencourt et à Bougival), à Saint-Quentin-en-Yvelines et dans le Grand Paris Seine et Oise (Yvelines), autour de Lagny-sur-Marne et de Bussy-Saint-Georges (Marne-la-Vallée, Seine-et-Marne) et à Évry-Courcouronnes (Essonne). Le casque est obligatoire dans les Yvelines, en Seine-et-Marne et, depuis le 5 octobre 2026, en Essonne.',
-        '**Lyon** n’autorise plus qu’un opérateur, Dott, depuis le 1er janvier 2025 : 18 ans minimum, vitesse bridée à 20 km/h, trottinettes immatriculées. Le 12 octobre 2026, ScootRadar affichait environ 3 500 véhicules Dott sur la carte autour de [Lyon](map:fr:Lyon). Prix, casque et règles locales : voyez notre guide de la [trottinette électrique à Lyon](guide:lyon).',
+        '**Lyon** n’autorise plus qu’un opérateur, Dott, depuis le 1er janvier 2025 : 18 ans minimum, vitesse bridée à 20 km/h, trottinettes immatriculées. Ses trottinettes sont sur la [carte de Lyon](map:fr:Lyon). Prix, casque et règles locales : voyez notre guide de la [trottinette électrique à Lyon](guide:lyon).',
         '**Bordeaux Métropole** a retenu Dott et Pony, 1 000 trottinettes chacun, du 1er novembre 2025 au 1er novembre 2029 : 18 ans minimum, départ et retour uniquement sur les près de 600 emplacements dédiés. [Voir Bordeaux sur la carte](map:fr:Bordeaux).',
         '**Métropole lilloise** : la ville de Lille n’autorise que des vélos en libre-service ; dans les autres communes de la Métropole, les trottinettes Lime se rendent dans l’une des près de 1 400 stations, et tant que la trottinette n’y est pas garée, la location continue d’être facturée.',
         'Le 12 octobre 2026, la carte montrait aussi Lime et Voi à [Marseille](map:fr:Marseille), Voi à Grenoble et au Havre, Pony ou Bird dans des villes comme Angers, Perpignan ou Laval. Pour trouver la trottinette la plus proche, ouvrez [la carte](/map) : un bouton ouvre l’app de l’opérateur, où vous la déverrouillez et payez.',

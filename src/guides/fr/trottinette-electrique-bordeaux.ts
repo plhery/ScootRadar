@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'Trottinette électrique à Bordeaux : Dott, Pony, prix, zones et stationnement en 2026',
   lede: 'Pour louer une trottinette électrique à Bordeaux, vous avez le choix entre **Dott** et **Pony**, que Bordeaux Métropole autorise à déployer 1 000 trottinettes chacun jusqu’en novembre 2029 ; il faut avoir 18 ans. Repérez une trottinette sur la [carte de Bordeaux](map:fr:Bordeaux) ou dans l’app de l’opérateur, ajoutez un moyen de paiement et scannez le QR code. Chez l’un comme chez l’autre, comptez 1 € pour déverrouiller puis 0,29 € la minute, soit 3,90 € les 10 minutes (novembre 2026) ; pour 20 minutes, un vélo électrique Le Vélo by TBM, à 2 €, revient bien moins cher. La location se termine uniquement sur un emplacement marqué au sol, et à Talence, restée en dehors du dispositif, c’est presque partout impossible.',
   published: '2026-10-13',
-  updated: '2026-10-14',
+  updated: '2026-12-08',
   city: 'fr:Bordeaux',
   sections: [
     {
@@ -108,8 +108,8 @@ const guide: Guide = {
     {
       heading: 'Trottinette dans le tram, le bus et Le Bato (TBM)',
       blocks: [
-        'Sur le réseau TBM, **une trottinette non pliée est interdite dans le tram et le bus** ; pliée et peu encombrante, elle passe partout. Une Dott ou une Pony ne se plie pas : terminez la location sur un emplacement près de l’arrêt.',
-        '**Le Bato**, la navette fluviale, accepte les trottinettes, pliées ou non, dans la limite de 6 places partagées avec les vélos. Avec une Dott ou une Pony, la location continue de tourner pendant toute la traversée : c’est surtout utile avec une trottinette personnelle.',
+        'Sur le réseau TBM, une trottinette **pliée**, musculaire ou électrique, monte gratuitement à toute heure dans le tram et le bus. **Non pliée**, elle est interdite dans le bus ; dans le tram, elle est admise si l’affluence le permet, tous les jours avant 7 h, entre 9 h et 15 h et après 19 h. Avec une Dott ou une Pony, la location continue de tourner pendant le trajet : terminez-la plutôt sur un emplacement près de l’arrêt.',
+        '**Le Bato**, la navette fluviale, accepte les trottinettes, électriques comprises, dans la limite des places disponibles et avec l’accord de l’équipage : pliez la vôtre si elle est pliante, et montez à bord à pied. TBM y admet aussi jusqu’à 10 vélos par traversée, moins en cas de forte affluence. Avec une Dott ou une Pony, la location continue de tourner pendant toute la traversée : c’est surtout utile avec une trottinette personnelle.',
         { note: 'Ne roulez pas sur les rails du tram. Sur une partie du réseau, le tram est alimenté par un rail central posé dans la chaussée : selon TBM, vous pouvez glisser dessus ou coincer une roue dans les rails latéraux. Traversez les voies le plus perpendiculairement possible. Et un tram de 50 tonnes a besoin de 50 m pour s’arrêter.' },
       ],
     },
@@ -166,7 +166,7 @@ const guide: Guide = {
     },
     {
       question: 'Peut-on monter dans le tram avec une trottinette à Bordeaux ?',
-      answer: 'Pas avec une Dott ou une Pony : TBM interdit les trottinettes non pliées dans le tram et le bus, et celles-ci ne se plient pas. Le Bato les accepte, mais la location continue de tourner pendant la traversée.',
+      answer: 'Oui si elle est pliée, à toute heure, comme dans le bus. Non pliée, seulement si l’affluence le permet, tous les jours avant 7 h, entre 9 h et 15 h et après 19 h ; dans le bus, jamais. Avec une Dott ou une Pony, la location continue de tourner pendant le trajet. Le Bato accepte aussi les trottinettes, avec l’accord de l’équipage.',
     },
     {
       question: 'Le casque est-il obligatoire en trottinette à Bordeaux ?',
@@ -188,7 +188,8 @@ const guide: Guide = {
     { title: 'Pony : flux de données public (GBFS) de Bordeaux', url: 'https://proxy.transport.data.gouv.fr/resource/pony-bordeaux-gbfs/gbfs.json' },
     { title: 'Pony à Bordeaux : tarifs, pass et stationnement', url: 'https://getapony.com/cities/bordeaux' },
     { title: 'Dott : conditions générales d’utilisation en France (mises à jour le 23 septembre 2025)', url: 'https://ridedott.com/fr/conditions-generales/france/' },
-    { title: 'TBM : vélos, rollers et trottinettes sur le réseau', url: 'https://aide.infotbm.com/?question=velos-rollers-trotinettes-ils-autorises-reseau-tbm' },
+    { title: 'TBM : règlement public d’utilisation du réseau, article 1.9.4 (novembre 2025)', url: 'https://www.infotbm.com/sites/default/files/medias/fichiers/cgv_rpu/RPU_TBM.pdf' },
+    { title: 'TBM : Le Bato, la navette fluviale', url: 'https://www.infotbm.com/fr/le_bato_par_tbm.html' },
     { title: 'TBM : la sécurité aux abords du tram', url: 'https://www.infotbm.com/fr/securite' },
     { title: 'TBM : Le Vélo, mode d’emploi et tarifs', url: 'https://www.infotbm.com/fr/v3-comment-ca-marche.html' },
     { title: 'Bordeaux Métropole : dossier de presse de l’extension du tram A à l’aéroport (29 avril 2023)', url: 'https://www.bordeaux-metropole.fr/sites/MET-BXMETRO-DRUPAL/files/2023-05/05-Dossier-de-Presse-Extension-Tram-A_2023-04-29.pdf' },

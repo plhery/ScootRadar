@@ -171,7 +171,7 @@ const guide: Guide = {
     { title: 'Wegcode.be: Verkeersreglement (KB van 1 december 1975)', url: 'https://www.wegcode.be/nl/regelgeving/1975120109~hra8v386pu' },
     { title: 'Wegcode.be: Helm verplicht op e-steps met een maximumsnelheid van meer dan 20 km/u', url: 'https://www.wegcode.be/nl/nieuws/helm-verplicht-op-e-steps-met-een-maximumsnelheid-van-meer-dan-20-km-u~boxcfov1nc' },
     { title: 'Vlaanderen.be: Elektrische step zonder zadel', url: 'https://www.vlaanderen.be/mobiliteit-en-openbare-werken/te-voet-fiets-bromfiets/elektrische-step-zonder-zadel' },
-    { title: 'Justel: WAM-wet van 21 november 1989, artikel 2bis', url: 'https://www.ejustice.just.fgov.be/eli/wet/1989/11/21/1989011371/justel' },
+    { title: 'Wegcode.be: WAM-wet van 21 november 1989, artikel 2bis', url: 'https://www.wegcode.be/nl/regelgeving/1989011371~e9i0a75brp' },
     { title: 'Wegcode.be: Verkeersovertredingen per graad', url: 'https://www.wegcode.be/nl/verkeersovertredingen/overtredingen-per-graad' },
     { title: 'Wegcode.be: Rijden onder invloed', url: 'https://www.wegcode.be/nl/verkeersovertredingen/rijden-onder-invloed' },
     { title: 'Wegcode.be: Besluit van de Brusselse regering van 13 juli 2023 over deelvoertuigen', url: 'https://www.wegcode.be/nl/regelgeving/2023043869~u3gajpiwqf' },

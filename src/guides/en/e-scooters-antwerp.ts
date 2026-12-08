@@ -146,7 +146,7 @@ const guide: Guide = {
     { title: 'Slim naar Antwerpen: Bolt launches shared e-scooters in Antwerp (March 2025, Dutch)', url: 'https://www.slimnaarantwerpen.be/nl/nieuws/bolt-lanceert-elektrische-deelsteps-in-antwerpen' },
     { title: 'Bolt Belgium: electric scooters', url: 'https://bolt.eu/en-be/scooters/' },
     { title: 'Bolt Belgium: e-vehicle terms from 1 December 2026 (Dutch)', url: 'https://bolt.eu/nl-be/legal/micromobility/new-terms-for-e-vehicles/' },
-    { title: 'Justel: Royal Decree of 9 March 2014 on municipal fines for parking (Dutch)', url: 'https://www.ejustice.just.fgov.be/eli/besluit/2014/03/09/2014014326/justel' },
+    { title: 'Wegcode.be: Royal Decree of 9 March 2014 on municipal fines for parking (Dutch)', url: 'https://www.wegcode.be/nl/regelgeving/2014014326~gjbw2h5vpa' },
     { title: 'Vlaanderen.be: electric scooters without a seat (Dutch)', url: 'https://www.vlaanderen.be/mobiliteit-en-openbare-werken/te-voet-fiets-bromfiets/elektrische-step-zonder-zadel' },
     { title: 'Wegcode.be: helmets on e-scooters faster than 20 km/h (Dutch)', url: 'https://www.wegcode.be/nl/nieuws/helm-verplicht-op-e-steps-met-een-maximumsnelheid-van-meer-dan-20-km-u~boxcfov1nc' },
     { title: 'Slim naar Antwerpen: the helmet rule since 1 September 2026 and shared scooters (Dutch)', url: 'https://www.slimnaarantwerpen.be/nl/nieuws/nieuwe-helmplicht-voor-elektrische-steps-sinds-1-september-2026' },
