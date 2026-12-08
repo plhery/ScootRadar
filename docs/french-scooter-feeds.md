@@ -31,7 +31,8 @@ Cherbourg-en-Cotentin joined the catalog the same day; see
 [Bird Cherbourg-en-Cotentin, October 2026](#bird-cherbourg-en-cotentin-october-2026).
 
 Rechecked 15 October 2026: Dott Tignes has a summer season, and Dott
-Bourgoin-Jallieu left the catalog; see
+Bourgoin-Jallieu left the catalog, until its feed came back (8 December
+2026); see
 [Dott Tignes and Bourgoin-Jallieu, October 2026](#dott-tignes-and-bourgoin-jallieu-october-2026).
 The same evening 27 towns around Lille, west of Paris and along the Seine got
 their communes' outlines, which name each scooter's town where the boxes
@@ -61,7 +62,7 @@ Total: **15,262 available scooters**, with **0 failed feeds** in the final catal
 | Bird | Laval | 237 | [Discovery](https://mds.bird.co/gbfs/v2/public/laval/gbfs.json) |
 | Bird | Vichy | 68 | [Discovery](https://mds.bird.co/gbfs/v2/public/vichy/gbfs.json) |
 | Dott | Bordeaux | 933 | [Discovery](https://gbfs.api.ridedott.com/public/v2/bordeaux/gbfs.json) |
-| Dott | Bourgoin-Jallieu | 143; left the catalog on 15 October 2026, offline since early October | [Discovery](https://gbfs.api.ridedott.com/public/v2/bourgoin-jallieu/gbfs.json) |
+| Dott | Bourgoin-Jallieu | 143; offline from early October 2026 and out of the catalog from 15 October to 8 December, when it listed 183 | [Discovery](https://gbfs.api.ridedott.com/public/v2/bourgoin-jallieu/gbfs.json) |
 | Dott | Lyon | 3,514 | [Discovery](https://gbfs.api.ridedott.com/public/v2/lyon/gbfs.json) |
 | Dott | Marne-la-Vallée (SIEMU) | 238 | [Discovery](https://gbfs.api.ridedott.com/public/v2/siemu/gbfs.json) |
 | Dott | Tignes | 30; summer only, 22 June to 7 September in 2026 | [Discovery](https://gbfs.api.ridedott.com/public/v2/tignes/gbfs.json) |
@@ -451,9 +452,14 @@ SIEMU and Versailles Grand Parc only.
   [page on getting around](https://www.bourgoinjallieu.fr/vie-quotidienne/se-deplacer/comment-se-deplacer)
   still says Dott renewed its fleet of 175 scooters and 75 e-bikes in April and
   May 2026, and Dott's [locations page](https://ridedott.com/locations/) still
-  lists the town. Dott's error is "offline", not "not found", so it may come
-  back: check it in March 2027, and add it again if it lists scooters that are
-  ridden.
+  lists the town. Dott's error was "offline", not "not found", and the feed
+  came back: on 8 December 2026 at 04:06 UTC it listed 183 scooters and 49
+  e-bikes, each reported within the hour, and Dott's rider map held as many,
+  183 and 49, in one region over the town (`rqbLbXFMJh1way43XNIy`). The counts
+  move from day to day (177 and 42 some days before,
+  [bikes catalog plan](bikes-catalog-plan.md)), as a fleet in use does. The
+  entry is in the catalog again since 8 December, read from the public feed
+  as before.
 
 ## Findings that affect integration
 

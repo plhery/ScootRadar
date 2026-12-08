@@ -109,7 +109,7 @@ describe('nearest covered cities', () => {
 
   it('crosses borders and starts with the city you are in', () => {
     expect(nearestCoveredCities(LAUSANNE, 6).map(city => city.city))
-      .toEqual(['Sion', 'Bern', 'Biel/Bienne', 'Tignes', 'Basel', 'Lyon']);
+      .toEqual(['Sion', 'Bern', 'Biel/Bienne', 'Tignes', 'Basel', 'Bourgoin-Jallieu']);
     expect(nearestCoveredCities([47.3769, 8.5417], 1)).toEqual([
       expect.objectContaining({ city: 'Zürich', distanceM: 0 }),
     ]);

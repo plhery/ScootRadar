@@ -589,10 +589,12 @@ banned shared scooters, and feeds that were empty when checked.
     Ajaccio listed about 200 scooters.
   - Lime Paris-Saclay, Nogent-sur-Marne and Les Lilas list e-bikes only, and
     YEGO's Paris, Bordeaux, Toulouse and Nice feeds list e-mopeds.
-  - Dott Bourgoin-Jallieu has been offline (403 `ERR_REGION_OFFLINE`) since
-    early October 2026, after 143 scooters on 7 September, and left the
-    catalog on 15 October 2026. Neither the city nor Dott has published a
-    closure ([French guide](french-scooter-feeds.md#dott-tignes-and-bourgoin-jallieu-october-2026)).
+  - Dott Bourgoin-Jallieu is back in the catalog since 8 December 2026. Its
+    feed was offline (403 `ERR_REGION_OFFLINE`) from early October 2026,
+    after 143 scooters on 7 September, and it left the catalog on 15 October;
+    on 8 December the feed and Dott's rider map both listed 183 scooters and
+    49 e-bikes
+    ([French guide](french-scooter-feeds.md#dott-tignes-and-bourgoin-jallieu-october-2026)).
   - Lime Le Havre needs partner credentials.
 - **Germany** ([guide](german-italian-scooter-feeds.md#known-gaps)):
   - Dott closed most of its public regions in September 2026. Since 24 October,
@@ -2082,9 +2084,6 @@ entry under its date below.
   Forster-Tuncurry) end on 22 January 2027 and the state decides what
   follows: look for a public feed, and check Flamingo `sydney` sooner than
   March if Sydney is opened to scooters.
-- **1 March 2027:** Dott Bourgoin-Jallieu, offline since early October 2026.
-  Check `bourgoin-jallieu` and Dott's French listing, and add it again if it
-  lists scooters that are ridden.
 - **1 March 2027:** Lime Ciudad de México, empty since SEMOVI's pilot ended
   on 31 August 2026, and Lime Bogotá (`bogota`), empty on 15 October 2026.
   Check Lime's Monterrey and Guadalupe slugs, Whoosh (its Mexico City region,

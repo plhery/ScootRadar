@@ -55,7 +55,7 @@ Lime's e-bike-only zones beyond its scooter zones (Birmingham and Coventry, Lond
 others, 360 cells in October, read since the night of 30 November 2026, below) and its 26 regions with e-bikes and no scooter zone (Utrecht, Lausanne, Genoa, Rotterdam, Kyoto,
 Oslo, Paris and others, 1,794 cells) are in docs/lime-app-map.md, "E-bikes": they come from its rider map, so they
 would be towns of the catalogs read by the Lime session, not `bikesOnly` public feeds. Dott Bourgoin-Jallieu (177
-scooters, 42 e-bikes) is a scooter gap, not a bike town.
+scooters, 42 e-bikes) is a scooter gap, not a bike town; it is in the catalog again since 8 December 2026.
 
 ### Built: towns of bikes alone
 

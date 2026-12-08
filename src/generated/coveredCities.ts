@@ -36,6 +36,7 @@ export const COVERED_CITY_ROWS: readonly CoveredCityRow[] = [
   ["fr:Laval","Laval","FR",48.0706,-0.7733],
   ["fr:Vichy","Vichy","FR",46.1278,3.4266],
   ["fr:Bordeaux","Bordeaux","FR",44.8378,-0.5792],
+  ["fr:Bourgoin-Jallieu","Bourgoin-Jallieu","FR",45.5864,5.2736],
   ["fr:Lyon","Lyon","FR",45.7578,4.832],
   ["fr:Marne-la-Vallée (SIEMU)","Marne-la-Vallée (SIEMU)","FR",48.855,2.7067],
   ["fr:Tignes","Tignes","FR",45.4687,6.9063],
