@@ -276,6 +276,7 @@ import linzDe from './de/e-scooter-linz';
 import hagenDe from './de/e-scooter-hagen';
 import oldenburgDe from './de/e-scooter-oldenburg';
 import dresdenDe from './de/e-scooter-dresden';
+import dresdenEn from './en/e-scooters-dresden';
 import magdeburgDe from './de/e-scooter-magdeburg';
 import halleDe from './de/e-scooter-halle';
 import hammDe from './de/e-scooter-hamm';
@@ -736,6 +737,7 @@ export const GUIDES: readonly Guide[] = [
   hagenDe,
   oldenburgDe,
   dresdenDe,
+  dresdenEn,
   magdeburgDe,
   halleDe,
   hammDe,
