@@ -188,6 +188,7 @@ import milanIt from './it/monopattini-sharing-milano';
 import milanEn from './en/e-scooters-milan';
 import londonEn from './en/e-scooters-london';
 import nurembergDe from './de/e-scooter-nuernberg';
+import nurembergEn from './en/e-scooters-nuremberg';
 import bonnDe from './de/e-scooter-bonn';
 import kielDe from './de/e-scooter-kiel';
 import dortmundDe from './de/e-scooter-dortmund';
@@ -646,6 +647,7 @@ export const GUIDES: readonly Guide[] = [
   milanEn,
   londonEn,
   nurembergDe,
+  nurembergEn,
   bonnDe,
   kielDe,
   dortmundDe,
