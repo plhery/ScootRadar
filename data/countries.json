@@ -1868,10 +1868,23 @@
       "anchor": [52.16, 5.39],
       "anchorNote": "At Amersfoort, in the middle of the country: the Netherlands has bikes alone on the map, NS's OV-fiets at its railway stations from Groningen to Maastricht, and no scooters.",
       "credits": {
-        "attribution": "Netherlands: NS OV-fiets GBFS (openOV), CC BY-SA 3.0 NL; Donkey Republic GBFS",
+        "attribution": "Netherlands: NS OV-fiets GBFS (openOV), CC BY-SA 3.0 NL; Donkey Republic GBFS; felyx GBFS (Cooltra); Check GBFS",
         "links": [
           { "label": "NL: OV-fiets · openOV · CC BY-SA 3.0", "href": "https://creativecommons.org/licenses/by-sa/3.0/nl/" }
         ]
+      }
+    },
+    {
+      "code": "LU",
+      "continent": "europe",
+      "catalog": "data/luxembourgish-scooter-feeds.json",
+      "source": "luxembourg",
+      "names": { "en": "Luxembourg", "de": "Luxemburg", "fr": "Luxembourg", "it": "Lussemburgo", "nl": "Luxemburg", "nb": "Luxembourg", "pt": "Luxemburgo", "es": "Luxemburgo", "is": "Lúxemborg" },
+      "searchWords": ["luxembourg", "luxemburg", "lussemburgo", "luxemburgo", "luxemborg", "letzebuerg"],
+      "anchor": [49.61, 6.13],
+      "anchorNote": "At the City of Luxembourg, in the country's south: all of vel'OH!'s stations are in and around it, and Luxembourg has no scooters on the map.",
+      "credits": {
+        "attribution": "Luxembourg: vel'OH! GBFS (JCDecaux)"
       }
     }
   ]

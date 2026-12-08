@@ -3033,9 +3033,10 @@ the rules, the gaps and the recheck command.
 
 ## Netherlands
 
-The reviewed catalog lives in `data/dutch-scooter-feeds.json`: 5 feeds of
-bikes alone, with no scooter: NS's OV-fiets (`ns_ov_fiets`) and, from
-6 December 2026, four of Donkey Republic's (below). OV-fiets' is openOV's copy of
+The reviewed catalog lives in `data/dutch-scooter-feeds.json`: 11 feeds of
+bikes alone, with no scooter: NS's OV-fiets (`ns_ov_fiets`), from
+6 December 2026 four of Donkey Republic's and, from 8 December, felyx's two
+and Check's four (below). OV-fiets' is openOV's copy of
 OV-fiets' station counts, GBFS 1.0, in
 [MobilityData's GBFS registry](https://github.com/MobilityData/gbfs/blob/master/systems.csv)
 as `ovfiets`, listed there over http; it is read over https from the same
@@ -3060,3 +3061,21 @@ in the town PDOK's Locatieserver names for its place (its woonplaats), read
 once to draw the boxes. See
 [the bikes plan](docs/bikes-catalog-plan.md), "Then: Donkey in the
 Netherlands".
+
+felyx's e-bikes in Rotterdam, with Schiedam, and Nijmegen come from Cooltra's
+public GBFS 3.0 feeds at `maas.zeus.cooltra.com` (felyx is Cooltra's name in
+the Netherlands), and Check's in Rotterdam, Tilburg, Breda and Schiedam from
+its own at `api.ridecheck.app`, read at most once every 1.2 seconds as the
+host asks. Both list mopeds too, which the map leaves out. See
+[the bikes plan](docs/bikes-catalog-plan.md), "Then: the seven brands of
+1.5.8".
+
+## Luxembourg
+
+The reviewed catalog lives in `data/luxembourgish-scooter-feeds.json`: one
+feed of bikes alone, with no scooter, vel'OH! (`veloh_lu_luxembourg`), the
+City of Luxembourg's docked e-bikes, on the map since 8 December 2026. It is
+JCDecaux's public GBFS 3.0 feed at `api.cyclocity.fr`, as dublinbikes' in
+Dublin: the bikes at about 150 stations in and around the city. See
+[the bikes plan](docs/bikes-catalog-plan.md), "Then: the seven brands of
+1.5.8".

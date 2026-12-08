@@ -1480,6 +1480,26 @@
       "bikeStations": true
     },
     {
+      "id": "lovelo_fr_rouen",
+      "country": "FR",
+      "provider": "lovelo",
+      "city": "Rouen",
+      "timeZone": "Europe/Paris",
+      "center": [
+        49.4431,
+        1.0993
+      ],
+      "bounds": {
+        "south": 49.3877,
+        "north": 49.456,
+        "west": 1.0272,
+        "east": 1.1705
+      },
+      "discoveryUrl": "https://gbfs.urbansharing.com/lovelolibreservice.fr/gbfs.json",
+      "dockedBikes": true,
+      "bikesOnly": true
+    },
+    {
       "id": "lime_fr_app_sophia_antipolis",
       "provider": "lime",
       "city": "Sophia Antipolis",

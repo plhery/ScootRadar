@@ -1205,6 +1205,25 @@
       "bikeStations": true
     },
     {
+      "id": "cooltra_es_barcelona",
+      "country": "ES",
+      "provider": "cooltra",
+      "city": "Barcelona",
+      "timeZone": "Europe/Madrid",
+      "center": [
+        41.3874,
+        2.1686
+      ],
+      "bounds": {
+        "south": 41.3467,
+        "north": 41.4474,
+        "west": 2.0954,
+        "east": 2.2276
+      },
+      "discoveryUrl": "https://maas.zeus.cooltra.com/gbfs/barcelona/3.0/en/gbfs.json",
+      "bikesOnly": true
+    },
+    {
       "id": "lime_es_app_barcelona",
       "provider": "lime",
       "city": "Barcelona",

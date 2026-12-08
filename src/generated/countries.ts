@@ -3,11 +3,11 @@
 // countries' names or credits don't load every city.
 
 /** Every country with scooter data, in the order of data/countries.json. */
-export const COUNTRY_CODES = ["CH", "FR", "DE", "AT", "IT", "BE", "NO", "GB", "PT", "ES", "IS", "DK", "SE", "LV", "PL", "HU", "GR", "CY", "FI", "HR", "UA", "US", "CA", "AE", "SA", "IL", "NZ", "CR", "BQ", "JP", "BR", "CL", "MX", "KZ", "UZ", "AZ", "GE", "CO", "BY", "ZA", "RO", "CZ", "QA", "AU", "TR", "MY", "KR", "EE", "LT", "SK", "BG", "MD", "SI", "IE", "MK", "BA", "XK", "BH", "DO", "NL"] as const;
+export const COUNTRY_CODES = ["CH", "FR", "DE", "AT", "IT", "BE", "NO", "GB", "PT", "ES", "IS", "DK", "SE", "LV", "PL", "HU", "GR", "CY", "FI", "HR", "UA", "US", "CA", "AE", "SA", "IL", "NZ", "CR", "BQ", "JP", "BR", "CL", "MX", "KZ", "UZ", "AZ", "GE", "CO", "BY", "ZA", "RO", "CZ", "QA", "AU", "TR", "MY", "KR", "EE", "LT", "SK", "BG", "MD", "SI", "IE", "MK", "BA", "XK", "BH", "DO", "NL", "LU"] as const;
 export type CountryCode = typeof COUNTRY_CODES[number];
 
 /** The countries with a catalog, data/<adjective>-scooter-feeds.json: all, Switzerland's only for its app maps. */
-export type CatalogCountry = 'CH' | 'FR' | 'DE' | 'AT' | 'IT' | 'BE' | 'NO' | 'GB' | 'PT' | 'ES' | 'IS' | 'DK' | 'SE' | 'LV' | 'PL' | 'HU' | 'GR' | 'CY' | 'FI' | 'HR' | 'UA' | 'US' | 'CA' | 'AE' | 'SA' | 'IL' | 'NZ' | 'CR' | 'BQ' | 'JP' | 'BR' | 'CL' | 'MX' | 'KZ' | 'UZ' | 'AZ' | 'GE' | 'CO' | 'BY' | 'ZA' | 'RO' | 'CZ' | 'QA' | 'AU' | 'TR' | 'MY' | 'KR' | 'EE' | 'LT' | 'SK' | 'BG' | 'MD' | 'SI' | 'IE' | 'MK' | 'BA' | 'XK' | 'BH' | 'DO' | 'NL';
+export type CatalogCountry = 'CH' | 'FR' | 'DE' | 'AT' | 'IT' | 'BE' | 'NO' | 'GB' | 'PT' | 'ES' | 'IS' | 'DK' | 'SE' | 'LV' | 'PL' | 'HU' | 'GR' | 'CY' | 'FI' | 'HR' | 'UA' | 'US' | 'CA' | 'AE' | 'SA' | 'IL' | 'NZ' | 'CR' | 'BQ' | 'JP' | 'BR' | 'CL' | 'MX' | 'KZ' | 'UZ' | 'AZ' | 'GE' | 'CO' | 'BY' | 'ZA' | 'RO' | 'CZ' | 'QA' | 'AU' | 'TR' | 'MY' | 'KR' | 'EE' | 'LT' | 'SK' | 'BG' | 'MD' | 'SI' | 'IE' | 'MK' | 'BA' | 'XK' | 'BH' | 'DO' | 'NL' | 'LU';
 
 export type CountryNameLanguage = 'en' | 'de' | 'fr' | 'it' | 'nl' | 'nb' | 'pt' | 'es' | 'is';
 
@@ -75,6 +75,7 @@ export const COUNTRY_SOURCES = {
   BH: 'bahrain',
   DO: 'dominicanrepublic',
   NL: 'netherlands',
+  LU: 'luxembourg',
 } as const;
 
 export const COUNTRY_CONTINENTS: Record<CountryCode, Continent> = {
@@ -138,6 +139,7 @@ export const COUNTRY_CONTINENTS: Record<CountryCode, Continent> = {
   BH: 'asia',
   DO: 'north-america',
   NL: 'europe',
+  LU: 'europe',
 };
 
 /**
@@ -209,6 +211,7 @@ export const COUNTRY_NAMES: Record<CountryCode, Readonly<Record<CountryNameLangu
   BH: { en: "Bahrain", de: "Bahrain", fr: "Bahreïn", it: "Bahrein", nl: "Bahrein", nb: "Bahrain", pt: "Barém", es: "Baréin", is: "Barein" },
   DO: { en: "Dominican Republic", de: "Dominikanische Republik", fr: "République dominicaine", it: "Repubblica Dominicana", nl: "Dominicaanse Republiek", nb: "Den dominikanske republikk", pt: "República Dominicana", es: "República Dominicana", is: "Dóminíska lýðveldið" },
   NL: { en: "Netherlands", de: "Niederlande", fr: "Pays-Bas", it: "Paesi Bassi", nl: "Nederland", nb: "Nederland", pt: "Países Baixos", es: "Países Bajos", is: "Holland" },
+  LU: { en: "Luxembourg", de: "Luxemburg", fr: "Luxembourg", it: "Lussemburgo", nl: "Luxemburg", nb: "Luxembourg", pt: "Luxemburgo", es: "Luxemburgo", is: "Lúxemborg" },
 };
 
 /** Typed beside a city to say which one is meant: "Lindau Deutschland". */
@@ -273,6 +276,7 @@ export const COUNTRY_SEARCH_WORDS: Record<CountryCode, readonly string[]> = {
   BH: ["bahrain", "bahrein", "barem", "barein", "البحرين"],
   DO: ["dominican republic", "dominikanische republik", "republique dominicaine", "repubblica dominicana", "dominicaanse republiek", "den dominikanske republikk", "dominikanske republikk", "republica dominicana", "dominiska lydveldid"],
   NL: ["netherlands", "the netherlands", "niederlande", "pays bas", "paesi bassi", "nederland", "paises baixos", "paises bajos", "holland", "holanda"],
+  LU: ["luxembourg", "luxemburg", "lussemburgo", "luxemburgo", "luxemborg", "letzebuerg"],
 };
 
 /** Where a country's total stands, zoomed out: inland and about the middle of the country. */
@@ -389,6 +393,9 @@ export const COUNTRY_ANCHORS: Record<CountryCode, readonly [number, number]> = {
   // At Amersfoort, in the middle of the country: the Netherlands has bikes alone on the map, NS's
   // OV-fiets at its railway stations from Groningen to Maastricht, and no scooters.
   NL: [52.16, 5.39],
+  // At the City of Luxembourg, in the country's south: all of vel'OH!'s stations are in and around
+  // it, and Luxembourg has no scooters on the map.
+  LU: [49.61, 6.13],
 };
 
 /** A state or province of a country that has them. */
@@ -565,10 +572,11 @@ export const FEATURED_CITIES: Record<CountryCode, readonly string[]> = {
   BH: ["bh:Manama"],
   DO: ["do:Punta Cana"],
   NL: [],
+  LU: [],
 };
 
 /** The order of the countries on the landing page. */
-export const LANDING_COUNTRY_ORDER: readonly CountryCode[] = ["CH", "DE", "FR", "IT", "AT", "BE", "NO", "GB", "PT", "ES", "IS", "DK", "SE", "LV", "PL", "HU", "GR", "CY", "FI", "HR", "UA", "US", "CA", "AE", "SA", "IL", "NZ", "CR", "BQ", "JP", "BR", "CL", "MX", "KZ", "UZ", "AZ", "GE", "CO", "BY", "ZA", "RO", "CZ", "QA", "AU", "TR", "MY", "KR", "EE", "LT", "SK", "BG", "MD", "SI", "IE", "MK", "BA", "XK", "BH", "DO", "NL"];
+export const LANDING_COUNTRY_ORDER: readonly CountryCode[] = ["CH", "DE", "FR", "IT", "AT", "BE", "NO", "GB", "PT", "ES", "IS", "DK", "SE", "LV", "PL", "HU", "GR", "CY", "FI", "HR", "UA", "US", "CA", "AE", "SA", "IL", "NZ", "CR", "BQ", "JP", "BR", "CL", "MX", "KZ", "UZ", "AZ", "GE", "CO", "BY", "ZA", "RO", "CZ", "QA", "AU", "TR", "MY", "KR", "EE", "LT", "SK", "BG", "MD", "SI", "IE", "MK", "BA", "XK", "BH", "DO", "NL", "LU"];
 
 /**
  * Whose data the map shows, by country, which the X-Mobility-Data-Source header of an answer names for the
@@ -634,7 +642,8 @@ export const COUNTRY_ATTRIBUTIONS: Record<CountryCode, string> = {
   XK: "Kosovo: BinBin anonymous app map; city centres from GeoNames",
   BH: "Bahrain: Hopp GBFS",
   DO: "Dominican Republic: Hopp GBFS",
-  NL: "Netherlands: NS OV-fiets GBFS (openOV), CC BY-SA 3.0 NL; Donkey Republic GBFS",
+  NL: "Netherlands: NS OV-fiets GBFS (openOV), CC BY-SA 3.0 NL; Donkey Republic GBFS; felyx GBFS (Cooltra); Check GBFS",
+  LU: "Luxembourg: vel'OH! GBFS (JCDecaux)",
 };
 
 /** The countries' own credits, after Switzerland's and France's: their GBFS feeds, then their licences. */

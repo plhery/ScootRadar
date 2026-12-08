@@ -25,6 +25,26 @@
       ]
     },
     {
+      "id": "dublinbikes_ie_dublin",
+      "country": "IE",
+      "provider": "dublinbikes",
+      "city": "Dublin",
+      "timeZone": "Europe/Dublin",
+      "center": [
+        53.3498,
+        -6.2603
+      ],
+      "bounds": {
+        "south": 53.3256,
+        "north": 53.3645,
+        "west": -6.3175,
+        "east": -6.2233
+      },
+      "discoveryUrl": "https://api.cyclocity.fr/contracts/dublin/gbfs/v3/gbfs.json",
+      "dockedBikes": true,
+      "bikesOnly": true
+    },
+    {
       "id": "lime_ie_app_castlebar",
       "provider": "lime",
       "city": "Castlebar",

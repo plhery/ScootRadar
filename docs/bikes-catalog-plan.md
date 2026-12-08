@@ -6,9 +6,9 @@ the evening of that day, towns with bikes and no scooters on the website: Paris 
 then the other towns of the table below from providers the apps know, and 13 of Lime's regions of e-bikes alone
 ("Built: towns of bikes alone" below), and on 2 December ten more of Beryl's schemes, Greater Manchester's among them
 ("Beryl's bike schemes" below), then, with both apps' 1.5.5 live, the bike providers held for that release, in three
-pushes ("Switched on: the held bike feeds" below). Not built: Lime's e-bikes past its scooter towns' boxes, and the
-feeds of seven brands no release knows yet, in data/providers.json from 7 December 2026 for the release after 1.5.7
-("Held for the release after 1.5.7" below). This page is the design for them, with the
+pushes ("Switched on: the held bike feeds" below). Then, with both apps' 1.5.8 live, the seven brands held
+for that release, on 8 December ("Held for the release after 1.5.7" and "Then: the seven brands of 1.5.8" below). Not
+built: Lime's e-bikes past its scooter towns' boxes. This page is the design for them, with the
 counts a survey of public feeds gave that day (GBFS only, at most one request a second per host, no rider app).
 
 ## What a bikes-only feed does today
@@ -585,6 +585,9 @@ or lists a bike:
 
 ### Held for the release after 1.5.7: seven brands (Desk [620], [621])
 
+Switched on on 8 December 2026, with both apps' 1.5.8 live ("Then: the seven brands of 1.5.8" below, with the counts of
+that day). What follows is the hold as written on 7 December.
+
 The user chose all seven brands of the Android lane's survey (Desk [621], 7 December 2026, 15:13 Paris) and one release
 of both apps carrying them (Desk [620]). Eight entries in data/providers.json, each `bikesOnly`, from 7 December 2026:
 felyx and Cooltra are one company, two names and two apps (below). Their feeds are held, as Vélib's were for 1.5.5,
@@ -870,7 +873,8 @@ stations, all installed and renting, 287 of them reported within the hour.
   of its own, "NL: OV-fiets · openOV · CC BY-SA 3.0". The apps know the country from the version after 1.5.5.
 
 With a Dutch catalog, Cooltra's (felyx's) and Check's e-bikes, and Lime's Dutch towns (docs/lime-app-map.md), are each
-an entry in it; felyx and Check are held for the release after 1.5.7 ("Held for the release after 1.5.7").
+an entry in it; felyx and Check, held for the release after 1.5.7, are in it since 8 December 2026 ("Then: the seven
+brands of 1.5.8").
 
 ### Then: nextbike and Donkey in Switzerland
 
@@ -1051,6 +1055,45 @@ stations in 93 areas, docomo 20,511 at 6,129 in 32.
   brands, the stations wherever the map is, and the new towns in search and coverage from the next build of each. How
   often each town's map is opened is on Grafana, "Map requests by town, last 7 days" (scootradar-cache, panel 48).
 
+### Then: the seven brands of 1.5.8
+
+The eight providers of release 1.5.8 ("Held for the release after 1.5.7" above; Desk [620], [621]), switched on in one
+push on 8 December 2026, once both apps' 1.5.8 were live: Android on Google Play from 01:24 UTC, iPhone in the App
+Store from 06:21 UTC. Twelve systems, each `bikesOnly`, read at 08:44 UTC through the cache's reader: 6,808 bikes.
+
+| Provider | Systems | Towns | Bikes | Stations |
+| --- | ---: | --- | ---: | ---: |
+| felyx | 2 | Rotterdam, Schiedam, Nijmegen | 1,213 | |
+| Check | 4 | Rotterdam, Tilburg, Breda, Schiedam | 954 | |
+| Cooltra | 1 | Barcelona (shared) | 362 | |
+| dublinbikes | 1 | Dublin (new) | 1,178 | 114 |
+| Oslo Bysykkel | 1 | Oslo | 1,154 | 251 |
+| vel'OH! | 1 | Luxembourg (new, and a new country) | 823 | 149 |
+| Lovélo | 1 | Rouen (new) | 698 | 127 |
+| Verona Bike | 1 | Verona | 426 | 40 |
+
+- **Free bikes** (felyx, Cooltra, Check): each feed's e-bikes neither disabled nor reserved, in its town's box; the
+  mopeds the same feeds list are left out by the reader. Each box is the bikes' spread on 7 and 8 December plus about
+  500 m, strays left out (a bike with fewer than three others within 1 km), and so are the bikes a feed lists in
+  another town (Nijmegen's feed had 31 in Rotterdam). felyx's Rotterdam feed is two areas, Rotterdam and, west of
+  4.418° E, Schiedam (about 100 bikes on 8 December, a few of them at Vlaardingen's edge). Check's host answers 429
+  above about one request a second, so the cache spaces its requests to it 1.2 s apart (`paceHost` in
+  server/scooter-cache.ts). Neither feed gives a bike a rental link: Open in opens the brand's app.
+- **Docked shares** (`dockedBikes`: dublinbikes, vel'OH!, Lovélo, Verona Bike, Oslo Bysykkel): the bikes at the
+  stations installed and renting, in the stations' spread plus about 500 m. vel'OH!'s box reaches from Capellen and
+  Mamer to Niederanven, 21 km, around the City of Luxembourg; its town's time zone is Europe/Luxembourg, whatever its
+  feed says. Lovélo's and Oslo Bysykkel's stations carry their apps' links.
+- **Oslo Bysykkel's winter:** on 8 December 249 of its 251 stations rent, with 1,154 bikes (450 e-bikes), so it has no
+  season in the catalog. If it closes for a winter, its stations stop renting and the map shows none of its bikes.
+- **Luxembourg** is in data/countries.json with data/luxembourgish-scooter-feeds.json, a country of bikes alone as the
+  Netherlands: the landing page and the counts of towns and countries, which are the scooters', don't name it.
+- **Towns.** Dublin, Luxembourg and Rouen are new towns of bikes alone; Rotterdam, Schiedam, Nijmegen, Tilburg and
+  Breda were OV-fiets', and Barcelona Bicing's and Lime's; Verona and Oslo are scooter towns.
+- **What a rider sees.** On the website now, with Bikes chosen. Both apps' 1.5.8 know the eight providers and ask
+  the API wherever the map is, so these bikes reach their maps; Dublin, Luxembourg and Rouen are in neither app's
+  search or coverage until the next build of each. How often each brand's cards are opened and its Open in tapped is
+  on Grafana, "Rental taps by bike brand" (scootradar-features, panel 4).
+
 ## Decisions for the user
 
 1. **Bike towns with Scooters chosen:** found by search, with a dock that offers bikes. Answered: the user approved
@@ -1064,7 +1107,7 @@ stations in 93 areas, docomo 20,511 at 6,129 in 32.
    shares beside them, all on the map since 2 December 2026 ("Switched on: the held bike feeds"); Cooltra and Check
    waited for a Dutch catalog, which OV-fiets started on 3 December 2026 ("Then: OV-fiets"), and are in
    data/providers.json from 7 December 2026 with five other brands, for the release after 1.5.7 (Desk [620], [621];
-   "Held for the release after 1.5.7").
+   "Held for the release after 1.5.7"), and on the map since 8 December ("Then: the seven brands of 1.5.8").
 4. **When to release:** bike towns and new providers both need the apps' generated catalogs, so one release can
    carry both.
 5. **NS OV-fiets and Blue-bike:** day rentals at stations, not shares in the same sense. OV-fiets

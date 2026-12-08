@@ -711,6 +711,26 @@
       "bikeStations": true
     },
     {
+      "id": "verona_bike_it_verona",
+      "country": "IT",
+      "provider": "verona_bike",
+      "city": "Verona",
+      "timeZone": "Europe/Rome",
+      "center": [
+        45.4379,
+        10.9919
+      ],
+      "bounds": {
+        "south": 45.3993,
+        "north": 45.4613,
+        "west": 10.9568,
+        "east": 11.0403
+      },
+      "discoveryUrl": "https://gbfs.urbansharing.com/bikeverona.it/gbfs.json",
+      "dockedBikes": true,
+      "bikesOnly": true
+    },
+    {
       "id": "lime_it_app_genova",
       "provider": "lime",
       "city": "Genova",

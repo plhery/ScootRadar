@@ -1359,6 +1359,148 @@
       ],
       "bikesOnly": true,
       "bikeStations": true
+    },
+    {
+      "id": "felyx_nl_rotterdam",
+      "country": "NL",
+      "provider": "felyx",
+      "city": "Rotterdam",
+      "timeZone": "Europe/Amsterdam",
+      "center": [
+        51.9234,
+        4.4697
+      ],
+      "bounds": {
+        "south": 51.8659,
+        "north": 51.9845,
+        "west": 4.3324,
+        "east": 4.5935
+      },
+      "discoveryUrl": "https://maas.zeus.cooltra.com/gbfs/rotterdam/3.0/en/gbfs.json",
+      "areas": [
+        {
+          "city": "Rotterdam",
+          "center": [
+            51.9234,
+            4.4697
+          ],
+          "bounds": {
+            "south": 51.8659,
+            "north": 51.9845,
+            "west": 4.418,
+            "east": 4.5935
+          }
+        },
+        {
+          "city": "Schiedam",
+          "center": [
+            51.9215,
+            4.4077
+          ],
+          "bounds": {
+            "south": 51.8989,
+            "north": 51.9529,
+            "west": 4.3324,
+            "east": 4.418
+          }
+        }
+      ],
+      "bikesOnly": true
+    },
+    {
+      "id": "felyx_nl_nijmegen",
+      "country": "NL",
+      "provider": "felyx",
+      "city": "Nijmegen",
+      "timeZone": "Europe/Amsterdam",
+      "center": [
+        51.8428,
+        5.8534
+      ],
+      "bounds": {
+        "south": 51.7761,
+        "north": 51.8876,
+        "west": 5.7724,
+        "east": 5.9054
+      },
+      "discoveryUrl": "https://maas.zeus.cooltra.com/gbfs/nijmegen/3.0/en/gbfs.json",
+      "bikesOnly": true
+    },
+    {
+      "id": "check_nl_rotterdam",
+      "country": "NL",
+      "provider": "check",
+      "city": "Rotterdam",
+      "timeZone": "Europe/Amsterdam",
+      "center": [
+        51.9234,
+        4.4697
+      ],
+      "bounds": {
+        "south": 51.8653,
+        "north": 51.9729,
+        "west": 4.4066,
+        "east": 4.5715
+      },
+      "discoveryUrl": "https://api.ridecheck.app/gbfs/v3/rotterdam/gbfs.json",
+      "bikesOnly": true
+    },
+    {
+      "id": "check_nl_tilburg",
+      "country": "NL",
+      "provider": "check",
+      "city": "Tilburg",
+      "timeZone": "Europe/Amsterdam",
+      "center": [
+        51.5602,
+        5.0864
+      ],
+      "bounds": {
+        "south": 51.5338,
+        "north": 51.5957,
+        "west": 4.9902,
+        "east": 5.1245
+      },
+      "discoveryUrl": "https://api.ridecheck.app/gbfs/v3/tilburg/gbfs.json",
+      "bikesOnly": true
+    },
+    {
+      "id": "check_nl_breda",
+      "country": "NL",
+      "provider": "check",
+      "city": "Breda",
+      "timeZone": "Europe/Amsterdam",
+      "center": [
+        51.595,
+        4.7794
+      ],
+      "bounds": {
+        "south": 51.5582,
+        "north": 51.6192,
+        "west": 4.7215,
+        "east": 4.8224
+      },
+      "discoveryUrl": "https://api.ridecheck.app/gbfs/v3/breda/gbfs.json",
+      "bikesOnly": true
+    },
+    {
+      "id": "check_nl_schiedam",
+      "country": "NL",
+      "provider": "check",
+      "city": "Schiedam",
+      "timeZone": "Europe/Amsterdam",
+      "center": [
+        51.9215,
+        4.4077
+      ],
+      "bounds": {
+        "south": 51.9028,
+        "north": 51.9416,
+        "west": 4.3635,
+        "east": 4.4232
+      },
+      "discoveryUrl": "https://api.ridecheck.app/gbfs/v3/schiedam/gbfs.json",
+      "bikesOnly": true
     }
   ]
 }

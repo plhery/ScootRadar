@@ -104,6 +104,8 @@ upstreamJsonCache.paceHost('gbfs.api.ridedott.com', 150);
 upstreamJsonCache.paceHost('www.mobilitaetsdaten.nrw', 150);
 // nextbike serves its 82 systems' feeds, each read on its own, from one host.
 upstreamJsonCache.paceHost('gbfs.nextbike.net', 150);
+// Check serves its four towns' feeds from one host, which answers 429 above about one request a second.
+upstreamJsonCache.paceHost('api.ridecheck.app', 1200);
 // ATOM Mobility hosts its operators (Hoppy, Ride Mobility, Yoio) under rideatom.com and refuses
 // bursts, so each of its hosts gets at most two requests a second, cold starts included.
 for (const host of new Set(REGIONAL_SCOOTER_SYSTEMS.map(system => new URL(system.discoveryUrl).hostname))) {

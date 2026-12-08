@@ -60,6 +60,7 @@ import kosovarCatalog from '../../data/kosovar-scooter-feeds.json';
 import bahrainiCatalog from '../../data/bahraini-scooter-feeds.json';
 import dominicanCatalog from '../../data/dominican-scooter-feeds.json';
 import dutchCatalog from '../../data/dutch-scooter-feeds.json';
+import luxembourgishCatalog from '../../data/luxembourgish-scooter-feeds.json';
 
 /** Every catalog's systems, each with its country, in the order of data/countries.json. */
 export const CATALOG_SYSTEMS = [
@@ -123,4 +124,5 @@ export const CATALOG_SYSTEMS = [
   ...bahrainiCatalog.systems.map(system => ({ ...system, country: 'BH' as const })),
   ...dominicanCatalog.systems.map(system => ({ ...system, country: 'DO' as const })),
   ...dutchCatalog.systems.map(system => ({ ...system, country: 'NL' as const })),
+  ...luxembourgishCatalog.systems.map(system => ({ ...system, country: 'LU' as const })),
 ];

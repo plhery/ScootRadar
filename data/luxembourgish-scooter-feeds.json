@@ -1,0 +1,26 @@
+{
+  "verifiedOn": "2026-12-08",
+  "catalogSource": "https://github.com/MobilityData/gbfs/blob/master/systems.csv",
+  "systems": [
+    {
+      "id": "veloh_lu_luxembourg",
+      "country": "LU",
+      "provider": "veloh",
+      "city": "Luxembourg",
+      "timeZone": "Europe/Luxembourg",
+      "center": [
+        49.6116,
+        6.1319
+      ],
+      "bounds": {
+        "south": 49.561,
+        "north": 49.666,
+        "west": 5.9754,
+        "east": 6.2625
+      },
+      "discoveryUrl": "https://api.cyclocity.fr/contracts/luxembourg/gbfs/v3/gbfs.json",
+      "dockedBikes": true,
+      "bikesOnly": true
+    }
+  ]
+}

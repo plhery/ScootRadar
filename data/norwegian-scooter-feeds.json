@@ -972,6 +972,26 @@
       "ridemoviAppArea": "1552"
     },
     {
+      "id": "oslo_bysykkel_no_oslo",
+      "country": "NO",
+      "provider": "oslo_bysykkel",
+      "city": "Oslo",
+      "timeZone": "Europe/Oslo",
+      "center": [
+        59.9109,
+        10.7528
+      ],
+      "bounds": {
+        "south": 59.8939,
+        "north": 59.9574,
+        "west": 10.6421,
+        "east": 10.8228
+      },
+      "discoveryUrl": "https://gbfs.urbansharing.com/oslobysykkel.no/gbfs.json",
+      "dockedBikes": true,
+      "bikesOnly": true
+    },
+    {
       "id": "ryde_app_no_drammen",
       "provider": "ryde",
       "city": "Drammen",
