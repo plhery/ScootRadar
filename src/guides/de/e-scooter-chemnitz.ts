@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Chemnitz: Anbieter, Preise, Parken und was in Strassenbahn, Bus und Zug gilt',
   lede: 'E-Scooter in Chemnitz verleiht Dott: Dott-App laden, Scooter suchen, QR-Code scannen, losfahren, ab 18 und ohne Führerschein. Den Preis zeigt dir die App vor dem Entsperren. Du fährst auf Radweg oder Fahrbahn, nicht auf dem Gehweg, und stellst den Scooter ab wie ein Fahrrad, ohne jemanden zu behindern. In Strassenbahnen und Bussen der CVAG darfst du keinen E-Scooter mitnehmen, auch keinen zusammengeklappten.',
   published: '2026-10-26',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Chemnitz',
   sections: [
     {
@@ -41,7 +41,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Chemnitz mit dem E-Scooter fahren? Hauptbahnhof und TU',
       blocks: [
-        'Du fährst auf dem Radweg, dem Radfahr- oder Schutzstreifen und nur dort, wo es keinen gibt, auf der Fahrbahn. Gehweg und Fussgängerzone sind tabu, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es, dann im Schritttempo; ab 1. März 2027 genügt auch «Radverkehr frei». Diese Regeln setzt der Bund.',
+        'Du fährst auf dem Radweg, auch dem gemeinsamen Geh- und Radweg, dem Radfahrstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Gehweg und Fussgängerzone sind tabu, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es, dann im Schritttempo; ab 1. März 2027 genügt auch «Radverkehr frei». Diese Regeln setzt der Bund.',
         {
           table: {
             caption: 'Wo in Chemnitz eigene Regeln gelten und wer sie setzt (Stand 26. Oktober 2026)',
@@ -152,6 +152,7 @@ const guide: Guide = {
     { title: 'TU Chemnitz: Hausordnung vom 4. März 2026 (PDF)', url: 'https://www.tu-chemnitz.de/verwaltung/technik/documents/public/Hausordnung.pdf' },
     { title: 'Deutsche Bahn: Mitnahme von E-Tretrollern und E-Scootern (FAQ)', url: 'https://www.bahn.de/faq/15was-muss-ich-bei-der-mitnahme-meines-e-tretrollers-oder-e-scooter-beachten' },
     { title: 'Deutsche Bahn: Beförderungsbedingungen (Stand 26. Oktober 2026), A.7.1', url: 'https://www.bahn.de/agb' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 

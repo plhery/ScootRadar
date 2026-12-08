@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Aachen: Anbieter, Preise, Abstellflächen, ASEAG-Bus und die Grenze zu Vaals und Kelmis',
   lede: 'Einen E-Scooter in Aachen leihst du ab 18 und ohne Führerschein bei Dott, Voi, RideMovi oder Ryde, laut Stadt je 500 Stück. Zehn Minuten kosten bei Voi 2,89 € (0,49 € fürs Entsperren plus 0,24 € pro Minute), bei Dott 4,30 € (alles Stand November 2026). Du fährst höchstens 20 km/h, auf dem Radweg oder, wo es keinen gibt, auf der Fahrbahn, nicht auf dem Gehweg; eine Helmpflicht gibt es nicht. Rund um Dom, Markt und Elisenbrunnen endet eine Dott-Fahrt nur an einer Station, sonst läuft die Miete weiter. Nach Vaals oder Kelmis kommst du mit Dott nicht: Das Gebiet endet noch auf Aachener Seite.',
   published: '2026-10-17',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Aachen',
   sections: [
     {
@@ -77,7 +77,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Aachen fahren? Regeln und Bussgelder',
       blocks: [
-        'In Aachen gelten die deutschen Regeln: ab 14 ohne Führerschein, Leih-Scooter laut Stadt ab 18, keine Helmpflicht, bauartbedingt höchstens 20 km/h. Ein eigener Scooter braucht eine Versicherungsplakette. Du fährst auf dem Radweg, dem gemeinsamen Geh- und Radweg, dem Radfahr- oder Schutzstreifen oder in der Fahrradstrasse. Nur wo es nichts davon gibt, fährst du auf der Fahrbahn. Auf Gehwegen und in Fussgängerzonen fährst du nicht, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es, und dann im Schritttempo. Ab 1. März 2027 gilt das auch, wo «Radverkehr frei» steht. Und du fährst allein.',
+        'In Aachen gelten die deutschen Regeln: ab 14 ohne Führerschein, Leih-Scooter laut Stadt ab 18, keine Helmpflicht, bauartbedingt höchstens 20 km/h. Ein eigener Scooter braucht eine Versicherungsplakette. Du fährst auf dem Radweg, dem gemeinsamen Geh- und Radweg, dem Radfahrstreifen oder in der Fahrradstrasse. Nur wo es nichts davon gibt, fährst du auf der Fahrbahn. Auf Gehwegen und in Fussgängerzonen fährst du nicht, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es, und dann im Schritttempo. Ab 1. März 2027 gilt das auch, wo «Radverkehr frei» steht. Und du fährst allein.',
         {
           table: {
             caption: 'Bussgelder für E-Scooter-Fahrer (Regelsätze, Stand Oktober 2026)',
@@ -174,6 +174,7 @@ const guide: Guide = {
     { title: 'CHIO Aachen: Noch 300 Tage bis zur Eröffnungsfeier 2027 (2. September 2026)', url: 'https://www.chioaachen.de/de/news/der-chio-aachen-2027-noch-300-tage-bis-zur-eroeffnungsfeier/' },
     { title: 'CHIO Aachen: Anfahrt', url: 'https://www.chioaachen.de/de/informationen-fuer-besucher/anfahrt/' },
     { title: 'Voi: Tarif und Zonen für Aachen in den offenen Daten (NeTEx)', url: 'https://api.voiapp.io/gbfs/open/v1/176/netex.xml' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 

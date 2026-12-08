@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Kassel: Anbieter, Preise und wo du seit April 2026 parken darfst',
   lede: 'E-Scooter in Kassel leihst du bei Qick, Bolt oder Dott; auch Zeus steht auf der Anbieterliste der Stadt (Stand November 2026). Du mietest in der App des Anbieters: Scooter auf der Karte finden, QR-Code scannen, losfahren, ab 18 und ohne Führerschein. Den Preis zeigt die App vor dem Entsperren. Seit dem 1. April 2026 beendest du die Fahrt nur an einem Radbügel oder auf einer markierten Abstellfläche, innerhalb des Innenstadtrings nur auf einer von 27 Flächen. Du fährst auf Radweg oder Fahrbahn, nicht durch die Fussgängerzone der Königsstrasse und weder im Bergpark Wilhelmshöhe noch in der Karlsaue.',
   published: '2026-10-25',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Kassel',
   sections: [
     {
@@ -53,7 +53,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Kassel mit dem E-Scooter fahren?',
       blocks: [
-        'Du fährst auf Radwegen, Radfahr- und Schutzstreifen und, wo es nichts davon gibt, auf der Fahrbahn. Gehwege und Fussgängerzonen sind tabu, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es. Solche Freigaben gibt es in Kassel laut Stadt nicht, und sie sind auch nicht vorgesehen, schrieb sie 2021. Gegen die Fahrtrichtung einer Einbahnstrasse ist es bei «Radverkehr frei» widersprüchlich: Die StVO lässt dich mitfahren, die eKFV verlangt «Elektrokleinstfahrzeuge frei». Ab 1. März 2027 ist es erlaubt, wo «Radverkehr frei» sie öffnet. Diese Regeln setzt der Bund.',
+        'Du fährst auf Radwegen, Radfahrstreifen und in Fahrradstrassen und, wo es nichts davon gibt, auf der Fahrbahn. Gehwege und Fussgängerzonen sind tabu, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es. Solche Freigaben gibt es in Kassel laut Stadt nicht, und sie sind auch nicht vorgesehen, schrieb sie 2021. Gegen die Fahrtrichtung einer Einbahnstrasse ist es bei «Radverkehr frei» widersprüchlich: Die StVO lässt dich mitfahren, die eKFV verlangt «Elektrokleinstfahrzeuge frei». Ab 1. März 2027 ist es erlaubt, wo «Radverkehr frei» sie öffnet. Diese Regeln setzt der Bund.',
         {
           table: {
             caption: 'Wo in Kassel was gilt (Stand 25. Oktober 2026)',
@@ -173,6 +173,7 @@ const guide: Guide = {
     { title: 'Bolt: Nutzungsbedingungen für E-Fahrzeuge in Deutschland', url: 'https://bolt.eu/de-de/legal/micromobility/tnc-e-vehicles/' },
     { title: 'Dott: AGB Deutschland (23. September 2025)', url: 'https://ridedott.com/de/allgemeine/deutschland/' },
     { title: 'nextbike Kassel: Tarife', url: 'https://www.nextbike.de/kassel/de/' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 

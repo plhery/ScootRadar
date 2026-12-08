@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Fürth: Voi, Bolt, Dott und Lime, Preise, Parken und was in U-Bahn, Bus und Zug gilt',
   lede: 'Einen E-Scooter in Fürth leihst du ab 18 und ohne Führerschein bei Voi, Bolt, Dott oder Lime. Den Preis zeigt dir die App vor dem Entsperren. Du fährst auf Radweg oder Fahrbahn, nicht auf dem Gehweg und nicht durch Fussgängerzonen, und stellst den Scooter so ab, dass niemand behindert wird.',
   published: '2026-10-26',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Fürth',
   sections: [
     {
@@ -40,7 +40,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Fürth mit dem E-Scooter fahren?',
       blocks: [
-        'Du fährst auf dem Radweg, dem Radfahr- oder Schutzstreifen und nur dort, wo es keinen gibt, auf der Fahrbahn. Gehweg und Fussgängerzone sind tabu, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es, dann im Schritttempo; ab 1. März 2027 genügt auch «Radverkehr frei». Diese Regeln setzt der Bund.',
+        'Du fährst auf dem Radweg, auch dem gemeinsamen Geh- und Radweg, dem Radfahrstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Gehweg und Fussgängerzone sind tabu, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es, dann im Schritttempo; ab 1. März 2027 genügt auch «Radverkehr frei». Diese Regeln setzt der Bund.',
         {
           list: [
             '**Fussgängerzone in der Innenstadt:** Als Fussgängerzone führt das amtliche Landschaftsmodell des LDBV (ATKIS Basis-DLM) unter anderem Abschnitte der Schwabacher Strasse, der Rudolf-Breitscheid-Strasse, der Alexanderstrasse und der Hallstrasse sowie den Hallplatz und den Marktplatz. Was dort gilt, zeigen die Schilder: Ohne «Elektrokleinstfahrzeuge frei» steigst du ab und schiebst.',
@@ -150,6 +150,7 @@ const guide: Guide = {
     { title: 'VAG_Rad: Fahrradverleih in Nürnberg, Fürth, Erlangen und Schwabach', url: 'https://www.vagrad.de/de/' },
     { title: 'Deutsche Bahn: Beförderungsbedingungen (Stand 26. Oktober 2026), A.7.1', url: 'https://www.bahn.de/agb' },
     { title: 'LDBV: ATKIS Basis-DLM (Open Data, CC BY 4.0)', url: 'https://geodaten.bayern.de/opengeodata/OpenDataDetail.html?pn=atkis_basis_dlm' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 

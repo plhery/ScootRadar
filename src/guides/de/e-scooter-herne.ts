@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Herne: Anbieter, Preise, Parkzonen und was in Bus, U35 und zur Cranger Kirmes gilt',
   lede: 'Einen E-Scooter in Herne leihst du ab 18 und ohne Führerschein bei Dott, Voi, Lime oder Ryde. Bei Voi kosten zehn Minuten 1,80 € (Stand November 2026), bei den anderen zeigt die App den Preis. Abstellen darfst du fast überall, nur nicht in Parks, an Haltestellen und in den Verbotszonen der App; an sechs Knotenpunkten wie dem Bahnhof Herne gehört der Scooter in die grün markierte Fläche. In Bus, Strassenbahn und U35 fährt er nicht mit.',
   published: '2026-11-24',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Herne',
   sections: [
     {
@@ -57,7 +57,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Herne mit dem E-Scooter fahren? Fussgängerzone, Parks, Kanal',
       blocks: [
-        'Du fährst auf dem Radweg, dem Radfahr- oder Schutzstreifen und nur dort, wo es keinen gibt, auf der Fahrbahn. Gehwege und Fussgängerzonen wie die Bahnhofstrasse in Herne-Mitte sind tabu, dort schiebst du. Die Stadt betont, dass ein Zusatzzeichen «Radfahrer frei» eine Fläche nicht für E-Scooter öffnet, nur «Elektrokleinstfahrzeuge frei»; ab 1. März 2027 genügt bundesweit auch «Radverkehr frei», dann im Schritttempo. Auch auf Wegen am Rhein-Herne-Kanal entscheidet das Schild.',
+        'Du fährst auf dem Radweg, auch dem gemeinsamen Geh- und Radweg, dem Radfahrstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Gehwege und Fussgängerzonen wie die Bahnhofstrasse in Herne-Mitte sind tabu, dort schiebst du. Die Stadt betont, dass ein Zusatzzeichen «Radfahrer frei» eine Fläche nicht für E-Scooter öffnet, nur «Elektrokleinstfahrzeuge frei»; ab 1. März 2027 genügt bundesweit auch «Radverkehr frei», dann im Schritttempo. Auch auf Wegen am Rhein-Herne-Kanal entscheidet das Schild.',
         'In Parks gilt dasselbe: Auf Fusswegen, etwa im Stadtgarten, im Revierpark Gysenberg oder im Schlosspark Strünkede, steigst du ab und schiebst. Abstellen darfst du den Leih-Scooter in Grün- und Parkanlagen nicht.',
       ],
     },

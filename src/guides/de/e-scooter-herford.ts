@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Herford: Bolt und Dott, Parkverbote an Aa, Werre und Wall, und was in Bus und Bahn gilt',
   lede: 'Einen E-Scooter in Herford leihst du ab 18 und ohne Führerschein bei Bolt oder Dott; den Preis zeigt die App, bevor du entsperrst. Du fährst auf dem Radweg, sonst auf der Fahrbahn, aber nicht durch die Fussgängerzone. Nicht abstellen darfst du ihn dort, auf dem Wall, direkt an Aa, Werre und Stadtgraben und in Grünanlagen; auf dem Gehweg bleiben 1,50 m frei. In die Stadtbusse darf kein E-Scooter mit.',
   published: '2026-11-24',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Herford',
   sections: [
     {
@@ -49,7 +49,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Herford mit dem E-Scooter fahren? Fussgängerzone, Wall, Aa',
       blocks: [
-        'Du fährst auf dem Radweg, dem Radfahr- oder Schutzstreifen und nur dort, wo es keinen gibt, auf der Fahrbahn. Gehwege, Fusswege und die Fussgängerzone sind laut Stadtverkehr tabu; dort steigst du ab und schiebst.',
+        'Du fährst auf dem Radweg, auch dem gemeinsamen Geh- und Radweg, dem Radfahrstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Gehwege, Fusswege und die Fussgängerzone sind laut Stadtverkehr tabu; dort steigst du ab und schiebst.',
         'Herfords Fussgängerzone reicht vom Alten Markt über Gehrenberg und Höckerstrasse bis zum Neuen Markt; laut einer Vorlage des Verkehrsausschusses von 2015 gehören auch Bäckerstrasse, Brüderstrasse, Lübberstrasse, Gänsemarkt und Steinstrasse dazu. Für E-Scooter öffnet ein Zusatzzeichen für Radfahrer die Fussgängerzone heute nicht, nur «Elektrokleinstfahrzeuge frei». Ab 1. März 2027 genügt bundesweit auch «Radverkehr frei», dann im Schritttempo. Was gilt, zeigt das Schild an der Einfahrt.',
         'Auf Wegen an Aa und Werre, am Wall und durch Grünanlagen entscheidet ebenfalls das Schild: Ist ein Weg nur für Fussgänger, schiebst du. Auf gemeinsamen Geh- und Radwegen haben Fussgänger Vorrang.',
       ],

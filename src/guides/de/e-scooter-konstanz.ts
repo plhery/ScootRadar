@@ -88,7 +88,7 @@ const guide: Guide = {
     {
       heading: 'E-Scooter-Regeln in Konstanz: wo du fährst, Bussgelder, Promille',
       blocks: [
-        'Es gelten die deutschen Regeln: ab 14 ohne Führerschein, Leih-Scooter bei Hopp und Zeus ab 18, keine Helmpflicht, bauartbedingt höchstens 20 km/h, nur eine Person pro Scooter. Du fährst auf dem Radweg, dem Radfahr- oder Schutzstreifen und nur, wo es keinen gibt, auf der Fahrbahn. Auf Gehwegen und in der Fussgängerzone der Altstadt fährst du nicht; die Uferpromenade sollen Leih-Scooter laut Stadt (Januar 2024) ebenfalls meiden.',
+        'Es gelten die deutschen Regeln: ab 14 ohne Führerschein, Leih-Scooter bei Hopp und Zeus ab 18, keine Helmpflicht, bauartbedingt höchstens 20 km/h, nur eine Person pro Scooter. Du fährst auf dem Radweg, auch dem gemeinsamen Geh- und Radweg, dem Radfahrstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Auf Gehwegen und in der Fussgängerzone der Altstadt fährst du nicht; die Uferpromenade sollen Leih-Scooter laut Stadt (Januar 2024) ebenfalls meiden.',
         'Manche Gassen öffnet ein Zusatzschild für den Radverkehr. Für E-Scooter gilt es heute nicht. Ab 1. März 2027 gibt «Radverkehr frei» auch E-Scooter frei, im Schritttempo; Hopp sperrt im Kern der Altstadt das Fahren aber unabhängig davon. Alle drei Anbieter vermieten rund um die Uhr.',
         {
           table: {
@@ -188,6 +188,7 @@ const guide: Guide = {
     { title: 'Stadtwerke Konstanz: Fähre Konstanz–Meersburg, Tarife 2026', url: 'https://www.stadtwerke-konstanz.de/faehre/tarife/' },
     { title: 'Stadtwerke Konstanz: Beförderungsbedingungen Fähre Konstanz–Meersburg (Mai 2025)', url: 'https://www.stadtwerke-konstanz.de/public/uploads/mobilitaet/doc/2025-05-befoerderungsbedingungen-ohne-preise.pdf' },
     { title: 'Insel Mainau: Besucherfragen', url: 'https://www.mainau.de/de/besucherfragen.html' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 

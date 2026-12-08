@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Göttingen: Yoio, Qick, Lime und Bolt, Preise, Parkverbotszonen und was in der Innenstadt gilt',
   lede: 'Einen E-Scooter in Göttingen leihst du in der App von Yoio, einem Anbieter aus Göttingen, von Qick oder von Lime; auch Bolt führt die Stadt auf seiner Website mit E-Scootern. Du entsperrst per QR-Code und fährst ohne Führerschein; Yoio und Qick vermieten ab 18. Bei Yoio kostet das Entsperren 1 € und die Minute je nach Scooter 0,25 € oder 0,21 €, zehn Minuten also 3,50 € oder 3,10 € (Stand November 2026); bei Qick, Lime und Bolt zeigt die App den Preis, bevor du entsperrst. Du fährst auf dem Radweg oder der Fahrbahn, nie auf dem Gehweg und nie in der Fussgängerzone um Weender Strasse und Markt. Eine Yoio-Fahrt beendest du im Gebiet der App, aber nicht in der Fussgängerzone, auf weiten Teilen des Walls, im Leinepark und direkt vor dem Bahnhofsgebäude.',
   published: '2026-10-24',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Göttingen',
   sections: [
     {
@@ -42,7 +42,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Göttingen mit dem E-Scooter fahren?',
       blocks: [
-        'Du fährst auf dem Radweg, dem Radfahr- oder Schutzstreifen und nur dort, wo es keinen gibt, auf der Fahrbahn. Gehwege und Fussgängerzonen sind tabu, ausser ein Zusatzschild «Elektrokleinstfahrzeuge frei» erlaubt es. Wo eine Fussgängerzone beginnt und endet, legt die Stadt mit ihren Verkehrsschildern fest; die Schilder vor Ort gehen jeder Karte vor.',
+        'Du fährst auf dem Radweg, auch dem gemeinsamen Geh- und Radweg, dem Radfahrstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Gehwege und Fussgängerzonen sind tabu, ausser ein Zusatzschild «Elektrokleinstfahrzeuge frei» erlaubt es. Wo eine Fussgängerzone beginnt und endet, legt die Stadt mit ihren Verkehrsschildern fest; die Schilder vor Ort gehen jeder Karte vor.',
         '**Innenstadt:** Laut Stadtplan der Stadt für Radfahrende (Stand 2020) dürfen in der Fussgängerzone I nicht einmal Fahrräder fahren: Weender Strasse etwa ab der Jacobikirche, Markt, Kornmarkt und Kurze Strasse. Dort schiebst du. In der übrigen Innenstadt dürfen Fahrräder laut Stadt fast überall fahren, in vielen Gassen nur in einer Richtung. Ob das auch für dich gilt, hängt am Schild.',
         '**Achtung bei «Radverkehr frei»:** Yoios Hilfe schreibt, das Schild «Fahrräder frei» gelte auch für E-Scooter. Heute stimmt das höchstens in Einbahnstrassen: Lässt ein Zusatzschild Radfahrende gegen die Fahrtrichtung fahren, darfst du das laut Strassenverkehrs-Ordnung auch mit dem E-Scooter, die E-Scooter-Verordnung verlangt dafür aber bis Ende Februar 2027 «Elektrokleinstfahrzeuge frei». Gehwege und Fussgängerzonen, die nur für den Radverkehr frei sind, bleiben für dich bis zum 28. Februar 2027 tabu. **Ab 1. März 2027** gilt «Radverkehr frei» dort und auf Busspuren auch für E-Scooter, auf Gehwegen und in Fussgängerzonen im Schritttempo. Laut Bundesverkehrsministerium können Kommunen E-Scooter dort aber eigens verbieten.',
         '**Radschnellweg und Fahrradstrassen:** Der Radschnellweg führt laut Stadt vom Bahnhof zum Universitätsklinikum und zu den grossen Uni-Einrichtungen. In Fahrradstrassen wie der Gosslerstrasse sind laut Stadt Fahrräder und Elektrokleinstfahrzeuge zugelassen.',
@@ -178,6 +178,7 @@ const guide: Guide = {
     { title: 'Bundesministerium für Verkehr: Fragen und Antworten zur eKFV-Novelle', url: 'https://www.bmv.de/SharedDocs/DE/Artikel/StV/Strassenverkehr/elektrokleinstfahrzeuge-verordnung-faq-novelle.html' },
     { title: 'Göttingen Tourismus: Das Gänseliesel-Fest feiert ein Doppeljubiläum', url: 'https://www.goettingen-tourismus.de/top-post/goettingen-geht-auf-zeitreise-das-gaenseliesel-fest-feiert-ein-doppeljubilaeum/' },
     { title: 'Qick: Nutzungsbedingungen', url: 'https://qickscooters.com/de/terms' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 

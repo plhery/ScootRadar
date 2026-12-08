@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Freiburg: Zeus und Yoio, Preise, Parkzonen und was in der Altstadt gilt',
   lede: 'Einen E-Scooter in Freiburg im Breisgau leihst du in der App von Zeus oder Yoio, ab 18 und ohne Führerschein: freien Scooter in der App suchen, per QR-Code entsperren, losfahren. Zeus ist knapp am günstigsten: Zehn Minuten kosten dort 3,50 €, bei Yoio je nach Scooter 3,59 € oder 3,99 € (Stand November 2026). In der Fussgängerzone der Altstadt darfst du nicht fahren, und beenden kannst du die Fahrt dort ebenso wenig wie in Parks oder näher als 50 m an der Dreisam. Deinen eigenen E-Scooter nimmt die VAG in Strassenbahn und Bus sogar aufgeklappt mit, einen Leih-Scooter nie.',
   published: '2026-10-14',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Freiburg im Breisgau',
   sections: [
     {
@@ -45,7 +45,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Freiburg mit dem E-Scooter fahren?',
       blocks: [
-        'Du fährst auf dem Radweg, dem Radfahr- oder Schutzstreifen und nur dort, wo es keinen gibt, auf der Fahrbahn. Gehwege sind tabu, laut Stadt ausserdem «Fussgängerzonen, weitere Teile der Innenstadt sowie die Ortschaften westlich der Autobahn».',
+        'Du fährst auf dem Radweg, auch dem gemeinsamen Geh- und Radweg, dem Radfahrstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Gehwege sind tabu, laut Stadt ausserdem «Fussgängerzonen, weitere Teile der Innenstadt sowie die Ortschaften westlich der Autobahn».',
         '**Altstadt:** Rund um Münsterplatz, Bertoldsbrunnen und Augustinerplatz sowie auf der Kaiser-Joseph-Strasse, der KaJo, ist Fussgängerzone.',
         {
           note: 'Die Apps lassen dich durch die Altstadt fahren und sperren dort nur das Abstellen. Das Fahrverbot steht auf den Schildern: In der Fussgängerzone steigst du ab und schiebst. Wer fährt, zahlt heute 15 bis 30 €, ab März 2027 25 bis 40 €.',
@@ -197,6 +197,7 @@ const guide: Guide = {
     { title: 'Freiburger Weihnachtsmarkt 2026: Öffnungszeiten', url: 'https://weihnachtsmarkt.freiburg.de/' },
     { title: 'VAG Freiburg: Sonderverkehre, Zusatzverkehre zu den SC-Heimspielen', url: 'https://www.vag-freiburg.de/fahrplan/sonderverkehre' },
     { title: 'Zelt-Musik-Festival Freiburg', url: 'https://zmf.de/' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 

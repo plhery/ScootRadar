@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Berlin: Anbieter, Preise, Parkzonen und was du wissen musst',
   lede: 'E-Scooter in Berlin mietest du bei Lime, Bolt, Voi oder Dott, in Spandau und Reinickendorf auch bei Zeus: App laden, ohne Führerschein registrieren, QR-Code scannen. Bolt, Dott, Lime und Zeus vermieten erst ab 18. Zehn Minuten kosten bei Voi rund 3,19 € und bei Dott rund 3,65 € (Standardtarife, Stand November 2026); die anderen zeigen den Preis in der App. Du fährst auf dem Radweg, nie auf dem Gehweg oder durch Parks, und rund um die Sehenswürdigkeiten in Mitte beendest du die Fahrt nur an markierten Flächen wie den Jelbi-Punkten.',
   published: '2026-10-12',
-  updated: '2026-11-03',
+  updated: '2026-12-08',
   city: 'de:Berlin',
   sections: [
     {
@@ -51,7 +51,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man mit dem E-Scooter in Berlin fahren?',
       blocks: [
-        'Du fährst auf dem Radweg, Radfahrstreifen oder Schutzstreifen, und nur wo es keinen gibt, auf der Fahrbahn. Auf dem Gehweg ist Fahren verboten (15 €, ab 1. März 2027 25 €), ebenso in Fussgängerzonen, ausser ein Schild erlaubt es.',
+        'Du fährst auf dem Radweg, dem Radfahrstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Auf dem Gehweg ist Fahren verboten (15 €, ab 1. März 2027 25 €), ebenso in Fussgängerzonen, ausser ein Schild erlaubt es.',
         '**Parks sind tabu.** In Berlins öffentlichen Grünanlagen ist Fahren und Parken mit Kraftfahrzeugen verboten, und ein E-Scooter zählt als Kraftfahrzeug. Du erkennst sie am **Tulpenschild** am Eingang, einem dreieckigen Schild mit grünem Rand und einer Tulpe. Das kann ein Verwarnungsgeld bis 55 € kosten: So viel zahlte laut Berliner Zeitung (März 2024) Jan Böhmermann, als er mit dem E-Scooter durch den Tiergarten fuhr. Auf dem Tempelhofer Feld sind Kraftfahrzeuge nach Angaben von Grün Berlin ebenfalls verboten.',
         'In keiner Zone bremst dich der Scooter automatisch ab: Technisch ginge das, schrieb Bolt dem Senat im Juli 2026, das deutsche Recht lasse es derzeit aber nicht zu. Auf Kopfsteinpflaster fährst du also selbst langsamer, und Tramschienen überquerst du möglichst quer.',
         'Die Regeln für ganz Deutschland, kurz:',
@@ -203,6 +203,7 @@ const guide: Guide = {
     { title: 'Zeus Scooters: Allgemeine Geschäftsbedingungen', url: 'https://zeusscooters.com/terms-and-conditions/' },
     { title: 'Flughafen BER: Anreise und Abreise', url: 'https://ber.berlin-airport.de/de/orientierung/anreiseundabreise.html' },
     { title: 'Volksstimme (dpa): Bündnis fordert feste Stationen für E-Scooter ab 2027 (30. Juni 2026)', url: 'https://www.volksstimme.de/panorama/bundnis-fordert-feste-stationen-fur-e-scooter-ab-2027-4277244' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 

@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Halle (Saale): Bolt, Preise, markierte Abstellflächen und das Verbot in Tram und Bus',
   lede: 'E-Scooter in Halle (Saale) leihst du bei Bolt, dem einzigen Anbieter, den die Stadt nennt: Bolt-App laden, Scooter suchen, QR-Code scannen, losfahren, ab 18 und ohne Führerschein. Den Preis zeigt die App vor dem Entsperren. Du fährst auf Radweg oder Fahrbahn, nicht auf dem Gehweg und nicht durch Fussgängerzonen wie die Leipziger Strasse. Frei abstellen ist laut Stadt nicht vorgesehen: Leih-Scooter gehören auf beantragte Flächen, die der Betreiber farbig markiert. In Strassenbahnen und Bussen der HAVAG darfst du seit Mai 2024 keinen E-Scooter mitnehmen, auch keinen eigenen.',
   published: '2026-10-26',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Halle (Saale)',
   sections: [
     {
@@ -41,7 +41,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Halle mit dem E-Scooter fahren?',
       blocks: [
-        'Du fährst auf dem Radweg, dem Radfahr- oder Schutzstreifen und nur dort, wo es keinen gibt, auf der Fahrbahn. Gehweg und Fussgängerzone sind tabu, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es, dann im Schritttempo; ab 1. März 2027 genügt auch «Radverkehr frei». Diese Regeln setzt der Bund.',
+        'Du fährst auf dem Radweg, auch dem gemeinsamen Geh- und Radweg, dem Radfahrstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Gehweg und Fussgängerzone sind tabu, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es, dann im Schritttempo; ab 1. März 2027 genügt auch «Radverkehr frei». Diese Regeln setzt der Bund.',
         {
           list: [
             '**Leipziger Strasse:** Die Stadt spricht von der «Fussgängerzone der Leipziger Strasse» (Pressemitteilung vom 11. Mai 2023), ebenso im März 2026. Ohne Schild «Elektrokleinstfahrzeuge frei» steigst du dort ab und schiebst. Das Fahren dort regeln laut Stadt eKFV und StVO, nicht ihre Erlaubnis für die Anbieter: «Eine Einschränkung über die Sondernutzung ist nicht möglich» (April 2023).',
@@ -160,6 +160,7 @@ const guide: Guide = {
     { title: 'Bolt: Bolt in Merseburg', url: 'https://bolt.eu/de-de/cities/merseburg/' },
     { title: 'Deutsche Bahn: Mitnahme von E-Tretrollern und E-Scootern', url: 'https://www.bahn.de/faq/15was-muss-ich-bei-der-mitnahme-meines-e-tretrollers-oder-e-scooter-beachten' },
     { title: 'Deutsche Bahn: Beförderungsbedingungen (Stand 26. Oktober 2026), A.7.1', url: 'https://www.bahn.de/agb' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 

@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Dortmund: Anbieter, Preise, Parkzonen, Sperrzonen und was bei DSW21 gilt',
   lede: 'Einen E-Scooter in Dortmund leihst du ohne Führerschein bei Voi, Dott, Bolt, Lime, Ryde oder RideMovi: Scooter in der App suchen, QR-Code scannen, losfahren; Dott, Bolt und Ryde vermieten ab 18. Voi verlangt in Dortmund 0,18 € pro Minute und nichts fürs Entsperren, zehn Minuten kosten also 1,80 € (Stand November 2026); bei den anderen zeigt die App den Preis. In der Innenstadt-West leihst du seit dem 1. Oktober 2026 nur noch auf einer der 86 markierten Parkzonen aus und gibst dort auch zurück. In Bussen und Stadtbahnen von DSW21 sind E-Scooter seit dem 1. März 2024 verboten.',
   published: '2026-10-24',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Dortmund',
   sections: [
     {
@@ -65,7 +65,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Dortmund mit dem E-Scooter fahren? Sperrzonen',
       blocks: [
-        'Du fährst auf dem Radweg, dem Radfahr- oder Schutzstreifen und nur dort, wo es keinen gibt, auf der Fahrbahn. Gehwege und Fussgängerzonen sind tabu, auch mit ausgeschaltetem Motor, ausser ein Zusatzschild «Elektrokleinstfahrzeuge frei» erlaubt es. Auf Westenhellweg und Ostenhellweg steigst du also ab und schiebst.',
+        'Du fährst auf dem Radweg, auch dem gemeinsamen Geh- und Radweg, dem Radfahrstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Gehwege und Fussgängerzonen sind tabu, auch mit ausgeschaltetem Motor, ausser ein Zusatzschild «Elektrokleinstfahrzeuge frei» erlaubt es. Auf Westenhellweg und Ostenhellweg steigst du also ab und schiebst.',
         'Voi sperrt dort nur das Abstellen, nicht das Fahren (Stand November 2026); das Fahrverbot der Fussgängerzone gilt trotzdem.',
         'Dazu kommen die Regeln von Parks und Anbietern:',
         {
@@ -196,6 +196,7 @@ const guide: Guide = {
     { title: 'Ryde: Nutzungsbedingungen Deutschland', url: 'https://www.ryde-technology.com/terms-conditions-germany' },
     { title: 'RideMovi: Unter 18 Jahren', url: 'https://www.ridemovi.com/de/informative/unter-18-jahren' },
     { title: 'RideMovi: Verbraucherinformationen und Allgemeine Geschäftsbedingungen (PDF)', url: 'https://ops-cards-ridemovi.s3.eu-central-1.amazonaws.com/termsandcondition/DE_termsandcondition.pdf' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 

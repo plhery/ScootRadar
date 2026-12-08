@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Bochum: Anbieter, Preise, Parkverbote und was bei BOGESTRA und VRR gilt',
   lede: 'Einen E-Scooter in Bochum leihst du in der App von Voi, Dott, Bolt, Lime, Ryde oder RideMovi: freien Scooter in der App suchen, per QR-Code entsperren und ohne Führerschein losfahren; Dott, Bolt und Ryde vermieten ab 18. Voi ist günstiger als Dott: Zehn Minuten kosten 1,80 € statt 3,90 € (Stand November 2026). Bei Bolt, Lime und Ryde zeigt die App den Preis, bevor du entsperrst, bei RideMovi nach der Anmeldung. In der Fussgängerzone der City fährst du nicht, in Parks laut Stadt nur auf ausgeschilderten Radwegen, und im Kern der Innenstadt markiert Voi Parkverbotszonen. In Bussen und Bahnen der BOGESTRA sind E-Scooter laut ADAC seit dem 1. April 2024 verboten.',
   published: '2026-10-26',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Bochum',
   sections: [
     {
@@ -61,7 +61,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Bochum mit dem E-Scooter fahren? Fussgängerzone und Parks',
       blocks: [
-        'Du fährst auf dem Radweg, dem Radfahr- oder Schutzstreifen und nur dort, wo es keinen gibt, auf der Fahrbahn. Gehwege und Fussgängerzonen sind tabu, auch mit ausgeschaltetem Motor, ausser ein Zusatzschild «Elektrokleinstfahrzeuge frei» erlaubt es. Für die City schrieb die Stadt 2019: «die komplette Fussgängerzone ist für E-Tretroller tabu». Auf der Kortumstrasse zwischen Südring und Brückstrasse steigst du also ab und schiebst.',
+        'Du fährst auf dem Radweg, auch dem gemeinsamen Geh- und Radweg, dem Radfahrstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Gehwege und Fussgängerzonen sind tabu, auch mit ausgeschaltetem Motor, ausser ein Zusatzschild «Elektrokleinstfahrzeuge frei» erlaubt es. Für die City schrieb die Stadt 2019: «die komplette Fussgängerzone ist für E-Tretroller tabu». Auf der Kortumstrasse zwischen Südring und Brückstrasse steigst du also ab und schiebst.',
         'Grünanlagen zu befahren, verbietet die Bochumer Sicherheitsverordnung (Fassung vom 20. Mai 2026) grundsätzlich, gleich wem die Fläche gehört; ausgenommen ist unter anderem «das Radfahren auf dafür bestimmten und entsprechend gekennzeichneten Wegen». Verstösse kosten bis zu 1000 €. Das Verbot gilt auch für E-Scooter. Den Anbietern schrieb die Stadt 2019 vor, dass in Parks nur auf Wegen mit blauem Radwegschild (Zeichen 237, 240 und 241) gefahren werden darf. Im Stadtpark und im Westpark bleibst du also auf diesen Wegen oder schiebst.',
         'Leih-Scooter fahren nur in einem Teil der Stadt; wo genau, zeigt die App.',
       ],
@@ -182,6 +182,7 @@ const guide: Guide = {
     { title: 'Ryde: Nutzungsbedingungen Deutschland', url: 'https://www.ryde-technology.com/terms-conditions-germany' },
     { title: 'RideMovi: Unter 18 Jahren', url: 'https://www.ridemovi.com/de/informative/unter-18-jahren' },
     { title: 'RideMovi: Verbraucherinformationen und Allgemeine Geschäftsbedingungen (PDF)', url: 'https://ops-cards-ridemovi.s3.eu-central-1.amazonaws.com/termsandcondition/DE_termsandcondition.pdf' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 

@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Heilbronn: Preise, Sharingstationen und Parkverbote von der Innenstadt bis zum Neckarbogen',
   lede: 'Einen E-Scooter in Heilbronn leihst du ab 18 und ohne Führerschein bei Dott, laut Stadt derzeit dem einzigen Anbieter: Scooter in der Dott-App suchen, QR-Code scannen, losfahren. Eine Fahrt kostet 1 € zum Entsperren plus 0,44 € pro Minute, zehn Minuten also 5,40 € (Stand November 2026). Du fährst auf dem Radweg, sonst auf der Fahrbahn, nicht auf dem Gehweg. In der Innenstadt, am Hauptbahnhof und im Neckarbogen beendest du die Fahrt nur an einer der blau markierten Sharingstationen.',
   published: '2026-10-23',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Heilbronn',
   sections: [
     {
@@ -41,7 +41,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Heilbronn mit dem E-Scooter fahren?',
       blocks: [
-        'Du fährst auf dem Radweg, dem Radfahr- oder Schutzstreifen, in Fahrradstrassen und Fahrradzonen und nur, wo es keinen Radweg gibt, auf der Fahrbahn. Auf Gehwegen und in Fussgängerzonen fährst du nicht, ausser das Zusatzschild «Elektrokleinstfahrzeuge frei» erlaubt es, dann im Schritttempo. Das ist Bundesrecht; die Stadt wiederholt es auf ihrer Seite und rät zum Helm.',
+        'Du fährst auf dem Radweg, dem Radfahrstreifen oder in der Fahrradstrasse und nur, wo es nichts davon gibt, auf der Fahrbahn, auch in Fahrradzonen. Auf Gehwegen und in Fussgängerzonen fährst du nicht, ausser das Zusatzschild «Elektrokleinstfahrzeuge frei» erlaubt es, dann im Schritttempo. Das ist Bundesrecht; die Stadt wiederholt es auf ihrer Seite und rät zum Helm.',
         '**Fussgängerzone:** Ein Schild, das nur Fahrräder freigibt, gilt heute nicht für E-Scooter, auch wenn die Mobilitätsbroschüre der Stadt beide in einem Satz nennt. Ab 1. März 2027 gibt auch «Radverkehr frei» die Zone für E-Scooter frei, im Schritttempo, sofern die Stadt sie dort nicht eigens ausschliesst. Ohne Freigabe steigst du ab und schiebst.',
         '**Am Neckar:** Wo der Weg am Ufer ein gemeinsamer Geh- und Radweg ist, fährst du dort, mit Rücksicht auf Fussgänger. Reine Fusswege in Parks und Grünanlagen sind tabu, und auf den Neckarbrücken und an unbefestigten Ufern endet laut Stadt keine Fahrt.',
         '**Tempo:** Dott hinterlegt für Heilbronn im Datenfeed 19 km/h, und seine Zonen regeln dort nur das Abstellen (Stand November 2026).',
@@ -188,6 +188,7 @@ const guide: Guide = {
     { title: 'Verordnung zur Änderung der eKFV, BGBl. 2026 I Nr. 32', url: 'https://recht.bund.de/bgbl/1/2026/32/VO.html' },
     { title: 'Bundesministerium für Verkehr: Fragen und Antworten zur eKFV-Novelle', url: 'https://www.bmv.de/SharedDocs/DE/Artikel/StV/Strassenverkehr/elektrokleinstfahrzeuge-verordnung-faq-novelle.html' },
     { title: 'Bussgeldkatalog-Verordnung (BKatV)', url: 'https://www.gesetze-im-internet.de/bkatv_2013/BJNR049800013.html' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 

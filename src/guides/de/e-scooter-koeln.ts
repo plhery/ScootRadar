@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Köln: Anbieter, Preise, Parkzonen und was an Karneval gilt',
   lede: 'Einen E-Scooter in Köln leihst du ohne Führerschein bei Bolt, Dott, Lime, RideMovi, Ryde oder Voi; das Mindestalter legt jeder Anbieter selbst fest. Zehn Minuten kosten (Stand Dezember 2026) bei Voi und bei Dott 3 €; bei Bolt, Lime, RideMovi und Ryde zeigt die App den Preis. In der Altstadt beendest du die Fahrt nur an Stationen, am Rheinufer, auf Brücken und in Parks gar nicht, und an Karneval und den Weihnachtsmärkten sperrt die Stadt Ausleihe und Rückgabe in den Feierzonen. In Bahnen und Bussen der KVB sind E-Scooter verboten. Ab 1. April 2027 lässt die Stadt nur noch drei Anbieter mit zusammen 9999 Scootern zu.',
   published: '2026-10-13',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Köln',
   sections: [
     {
@@ -41,7 +41,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Köln mit dem E-Scooter fahren?',
       blocks: [
-        'Du fährst auf dem Radweg, dem Radfahr- oder Schutzstreifen und nur dort, wo es keinen gibt, auf der Fahrbahn. Gehwege und Fussgängerzonen sind tabu, auch **Domplatte**, **Hohe Strasse** und **Schildergasse**. Dotts App sperrt sie nicht, erlaubt ist das Fahren trotzdem nicht: Steig am Rand ab und schieb.',
+        'Du fährst auf dem Radweg, auch dem gemeinsamen Geh- und Radweg, dem Radfahrstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Gehwege und Fussgängerzonen sind tabu, auch **Domplatte**, **Hohe Strasse** und **Schildergasse**. Dotts App sperrt sie nicht, erlaubt ist das Fahren trotzdem nicht: Steig am Rand ab und schieb.',
         'In Grünanlagen wie Rheinpark oder Volksgarten ist das Abstellen verboten.',
         'Die deutschen Regeln, kurz: ab 14 ohne Führerschein, keine Helmpflicht, bauartbedingt höchstens 20 km/h, nur eine Person pro Scooter. Trotzdem ahndete die Kölner Polizei 2023 über 580 Fahrten zu zweit.',
         {
@@ -224,6 +224,7 @@ const guide: Guide = {
     { title: 'Polizei Köln: Bierdeckel-Kampagne und Zahlen für 2023 (Englisch)', url: 'https://koeln.polizei.nrw/en/have-a-drink-then-leave-the-e-scooter' },
     { title: 'about-drinks: Kampagne von Mühlen Kölsch und Polizei (14. August 2026)', url: 'https://www.about-drinks.com/muehlen-koelsch-und-polizei-koeln-werben-fuer-mehr-verkehrssicherheit-bei-e-scootern/' },
     { title: 'Fahrrad- und Nahmobilitätsgesetz NRW, § 30', url: 'https://recht.nrw.de/lrgv/gesetz/01012022-fahrrad-und-nahmobilitaetsgesetz-des-landes-nordrhein-westfalen-fahrrad-und/' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 

@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Flensburg: Anbieter, Preise, Parken und wann du an der Hafenspitze schiebst',
   lede: 'E-Scooter in Flensburg leihst du ohne Führerschein bei Voi oder Dott, bei Dott laut AGB ab 18. Bei Voi kostet die Fahrt 0,49 € fürs Entsperren und 0,25 € pro Minute (Stand November 2026), Dott zeigt seinen Preis in der App. Du fährst auf dem Radweg, nicht auf dem Gehweg und nicht durch die Fussgängerzone um Holm und Grosse Strasse; dort und in Grünanlagen ist das Fahrtende grundsätzlich gesperrt. An der Hafenspitze schiebst du von April bis Oktober zwischen 10 und 21 Uhr, und in die Busse von Aktiv Bus darf seit März 2024 kein E-Scooter.',
   published: '2026-10-25',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Flensburg',
   sections: [
     {
@@ -42,7 +42,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Flensburg mit dem E-Scooter fahren?',
       blocks: [
-        'Du fährst auf Radweg, Radfahr- oder Schutzstreifen oder in der Fahrradstrasse, sonst auf der Fahrbahn; ab 1. März 2027 gilt die Radwegpflicht wie für Fahrräder, wo ein blaues Radwegschild steht. Auf gemeinsamen Geh- und Radwegen haben Fussgänger Vorrang. Gehweg und Fussgängerzone sind tabu (15 €, ab 1. März 2027 25 €), ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es, ab 1. März 2027 auch «Radverkehr frei»; dann fährst du Schritttempo. Diese Regeln setzt der Bund; das Fahren kontrolliert laut Stadt die Polizei.',
+        'Du fährst auf Radweg, Radfahrstreifen oder in der Fahrradstrasse, sonst auf der Fahrbahn; ab 1. März 2027 gilt die Radwegpflicht wie für Fahrräder, wo ein blaues Radwegschild steht. Auf gemeinsamen Geh- und Radwegen haben Fussgänger Vorrang. Gehweg und Fussgängerzone sind tabu (15 €, ab 1. März 2027 25 €), ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es, ab 1. März 2027 auch «Radverkehr frei»; dann fährst du Schritttempo. Diese Regeln setzt der Bund; das Fahren kontrolliert laut Stadt die Polizei.',
         '**Holm und Grosse Strasse:** Der Holm ist laut Stadtchronik seit 1968 Fussgängerzone; 1976 richtete die Stadt die geschlossene Zone vom Holm über die Grosse Strasse bis zum Nordermarkt ein. Du schiebst, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt das Fahren, ab 1. März 2027 auch «Radverkehr frei».',
         '**Hafenspitze:** Seit Juli 2025 ist die Fussgängerzone «Am Kanalschuppen» zwischen dem Spielplatz Hafenspitze und dem Kanalschuppen eine Schiebestrecke. Laut Stadt müssen dort von April bis Oktober täglich von 10 bis 21 Uhr «Fahrräder, E-Roller und ähnliche Fahrzeuge geschoben werden»; die Ausweichroute über den Hafendamm ist ausgeschildert. Das ist eine Regel der Stadt für alle Fahrenden, keine Sperrzone eines Anbieters; die App zeigt sie womöglich nicht. Sonst ist die Zone laut Stadt im Schritttempo befahrbar, für dich aber nur mit Schild «Elektrokleinstfahrzeuge frei», ab 1. März 2027 auch mit «Radverkehr frei».',
         '**Strände:** Die Strandsatzung der Stadt von 2023 verbietet an den Stränden Ostseebad und Solitüde ganzjährig, mit Kraftfahrzeugen zu fahren oder sie abzustellen. E-Scooter sind laut Stadt Kraftfahrzeuge: Fahr also nicht auf den Strand und stell dort keinen ab.',
@@ -170,6 +170,7 @@ const guide: Guide = {
     { title: 'Europa-Universität Flensburg: Auf den Campus kommen', url: 'https://www.uni-flensburg.de/die-universitaet/unser-hochschulcampus/auf-den-campus-kommen-anfahrt' },
     { title: 'Flensburger Förde: Rumregatta', url: 'https://www.flensburger-foerde.de/events/detail/rumregatta' },
     { title: 'Kraftfahrt-Bundesamt: Fahreignungsregister', url: 'https://www.kba.de/DE/Themen/ZentraleRegister/FAER/faer_node.html' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 

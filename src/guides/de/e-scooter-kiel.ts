@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Kiel: Anbieter, Preise, Stationen und warum kein Scooter in Bus oder Fähre darf',
   lede: 'E-Scooter in Kiel leihst du ab 18 und ohne Führerschein bei Bolt, Dott oder Voi. Bolt wirbt deutschlandweit mit «ab 0,15 € pro Minute» plus Entsperrgebühr (Stand 24. Oktober 2026); verbindlich ist der Preis in der App. Du fährst auf dem Radweg, nicht auf dem Gehweg und nicht durch die Fussgängerzone Holstenstrasse; durch städtische Parks schiebst du, denn die Grünflächensatzung verbietet dort Kraftfahrzeuge, und dazu zählen E-Scooter laut Stadt. Steht eine E-Scooter-Station in unmittelbarer Nähe, beendest du die Fahrt laut Stadt dort. In KVG-Busse und auf die Fördefähren darf kein E-Scooter.',
   published: '2026-10-24',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Kiel',
   sections: [
     {
@@ -43,7 +43,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Kiel mit dem E-Scooter fahren?',
       blocks: [
-        'Du fährst auf dem Radweg, Radfahr- oder Schutzstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Auf gemeinsamen Geh- und Radwegen haben Fussgänger Vorrang. Gehwege sind tabu (15 €, ab 1. März 2027 25 €), ebenso Fussgängerzonen, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es; ab 1. März 2027 reicht auch «Radverkehr frei».',
+        'Du fährst auf dem Radweg, dem Radfahrstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Auf gemeinsamen Geh- und Radwegen haben Fussgänger Vorrang. Gehwege sind tabu (15 €, ab 1. März 2027 25 €), ebenso Fussgängerzonen, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es; ab 1. März 2027 reicht auch «Radverkehr frei».',
         '**Holstenstrasse:** Kiels Einkaufsstrasse ist zwischen Holstenplatz und Altem Markt Fussgängerzone, also keine Strecke für den Scooter. Seit März 2026 baut die Stadt den oberen Teil am Alten Markt um, mit Winterpause von Mitte November 2026 bis Anfang 2027; fertig sein soll er im Herbst 2027.',
         '**Parks:** Die Grünflächensatzung der Stadt von 2022 verbietet, auf städtischen Grünflächen mit Kraftfahrzeugen zu fahren oder sie dort abzustellen. Laut Stadt gelten E-Scooter rechtlich als Kraftfahrzeuge. Im Schrevenpark, rund um den Kleinen Kiel oder im Schwanenseepark schiebst du also, auch auf den Wegen.',
         '**Kiellinie:** Auf der Promenade vom Ostseekai bis zur Wik fährst du nur, wo sie ein Radweg ist oder ein Schild «Elektrokleinstfahrzeuge frei» sie freigibt, sonst auf Radweg oder Fahrbahn daneben.',
@@ -173,6 +173,7 @@ const guide: Guide = {
     { title: 'Bolt: Allgemeine Nutzungsbedingungen für E-Fahrzeuge (gültig ab 1. Dezember 2026)', url: 'https://bolt.eu/de-de/legal/micromobility/tnc-e-vehicles/' },
     { title: 'Dott: Allgemeine Geschäftsbedingungen Deutschland', url: 'https://ridedott.com/de/allgemeine/deutschland/' },
     { title: 'Statistikamt Nord: Verkehrsunfälle in Schleswig-Holstein 2025 (PDF)', url: 'https://www.statistik-nord.de/fileadmin/Dokumente/SI26_92.pdf' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 

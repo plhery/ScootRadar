@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Karlsruhe: Anbieter, Preise, Abstellflächen und warum du auf der Kaiserstrasse schiebst',
   lede: 'Einen E-Scooter in Karlsruhe leihst du in der App von Voi, Bolt oder Dott, ab 18 und ohne Führerschein: freien Scooter in der App suchen, QR-Code scannen, losfahren. Am günstigsten ist Bolt: Zehn Minuten kosten dort 3,39 €, bei Voi 3,49 € und bei Dott 3,69 € (Stand November 2026). Auf der Kaiserstrasse zwischen Europaplatz und Kronenplatz und auf dem Marktplatz darfst du nicht fahren, und rund um die Kaiserstrasse und am Hauptbahnhof stellst du nur auf markierten Flächen ab. Im KVV zählt dein eigener Scooter als Fahrrad; einen Leih-Scooter stellst du vor der Fahrt mit Bus oder Bahn ab.',
   published: '2026-10-14',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Karlsruhe',
   sections: [
     {
@@ -41,7 +41,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Karlsruhe mit dem E-Scooter fahren?',
       blocks: [
-        'Du fährst auf dem Radweg, dem Radfahr- oder Schutzstreifen und nur dort, wo es keinen gibt, auf der Fahrbahn. Auf dem Gehweg fährst du nicht, auch nicht mit ausgeschaltetem Motor.',
+        'Du fährst auf dem Radweg, auch dem gemeinsamen Geh- und Radweg, dem Radfahrstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Auf dem Gehweg fährst du nicht, auch nicht mit ausgeschaltetem Motor.',
         '**Kaiserstrasse und Marktplatz:** Beide sind laut Stadt «auch für E-Tretroller verbotene Zonen». Zwischen Europaplatz und Kronenplatz ist die Kaiserstrasse Fussgängerzone, gesperrt auch für Fahrräder; die Strassenbahn fährt dort seit 2021 im Tunnel. Keine App sperrt oder bremst dich dort: Die Regel ist die der Stadt, durchgesetzt von Ordnungsdienst und Polizei. Steig ab und schieb. Östlich vom Kronenplatz ist die Kaiserstrasse eine normale Strasse mit Strassenbahn.',
         '**Andere Fussgängerzonen** sind ebenfalls tabu, auch wenn ein Schild Fahrräder durchlässt. Ab 1. März 2027 gilt «Radverkehr frei» auch für E-Scooter, im Schritttempo; auf Kaiserstrasse und Marktplatz, wo kein Fahrrad fahren darf, ändert das nichts.',
         '**Parks:** In städtischen Grünanlagen wie Stadtgarten, Günther-Klotz-Anlage oder Otto-Dullenkopf-Park fährst du nur auf Wegen, die dafür ausgeschildert sind.',
@@ -186,6 +186,7 @@ const guide: Guide = {
     { title: 'Stadt Karlsruhe, Vorlage 2026/0605, Anlage 5: Regelsätze 2027 (PDF)', url: 'https://web1.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/00680803.pdf' },
     { title: 'VBK: Spatenstich für die neue Turmbergbahn in Durlach (28. Oktober 2026)', url: 'https://www.vbk.info/unternehmen/news/detail/aufbruch-in-eine-neue-aera-spatenstich-fuer-die-neue-turmbergbahn-in-durlach-1.html' },
     { title: 'KVV: KVV.nextbike in Karlsruhe und der Region', url: 'https://www.kvv.de/mobilitaet/kvvnextbike.html' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 

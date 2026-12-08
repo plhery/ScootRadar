@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Essen: Anbieter, Preise, Abstellflächen, Sperrzonen und was in der Ruhrbahn gilt',
   lede: 'Einen E-Scooter in Essen leihst du ohne Führerschein bei Dott, Bolt, Lime, Voi oder Ryde, bei Dott, Bolt und Ryde laut deren AGB ab 18. Zehn Minuten kosten im Standardtarif bei Voi 1,80 € und bei Dott 3,50 € (Stand November 2026). In der Innenstadt beendest du die Fahrt seit dem 1. Januar 2026 nur auf einer der rund 54 markierten Abstellflächen, sonst läuft die Miete weiter. In Bussen und Bahnen der Ruhrbahn ist die Mitnahme von E-Scootern seit dem 1. März 2024 untersagt.',
   published: '2026-10-17',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Essen',
   sections: [
     {
@@ -70,7 +70,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Essen mit dem E-Scooter fahren? Sperrzonen',
       blocks: [
-        'Du fährst auf dem Radweg, dem Radfahr- oder Schutzstreifen und nur dort, wo es keinen gibt, auf der Fahrbahn. Gehwege und Fussgängerzonen sind tabu, laut Stadt auch mit ausgeschaltetem Motor, ausser ein Zusatzschild «Elektrokleinstfahrzeuge frei» erlaubt es. In den Fussgängerzonen der Innenstadt, etwa auf der Kettwiger und der Limbecker Strasse, steigst du also ab und schiebst.',
+        'Du fährst auf dem Radweg, auch dem gemeinsamen Geh- und Radweg, dem Radfahrstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Gehwege und Fussgängerzonen sind tabu, laut Stadt auch mit ausgeschaltetem Motor, ausser ein Zusatzschild «Elektrokleinstfahrzeuge frei» erlaubt es. In den Fussgängerzonen der Innenstadt, etwa auf der Kettwiger und der Limbecker Strasse, steigst du also ab und schiebst.',
         'Dazu kommen Sperrzonen, in denen E-Scooter laut Stadt nicht fahren dürfen. Ihre Liste (Stand Oktober 2021) nennt:',
         {
           list: [
@@ -206,6 +206,7 @@ const guide: Guide = {
     { title: 'Radio Bochum: Neuer E-Scooter-Anbieter in Bochum gestartet (16. Juni 2026)', url: 'https://www.radiobochum.de/artikel/neuer-e-scooter-anbieter-in-bochum-gestartet-2670400' },
     { title: 'Stadt Mülheim an der Ruhr: E-Scooter-Sharing', url: 'https://cms.muelheim-ruhr.de/rathaus/aemter-und-einrichtungen/ordnungsamt/strassenverkehrsbehoerde/sondernutzung-oeffentlicher/e' },
     { title: 'SPIEL Essen: 21. bis 24. Oktober 2027', url: 'https://www.spiel-essen.de/de/' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 

@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Kaiserslautern: Dott, Preise, Verbotszonen, der Betzenberg und was in Bus und Bahn gilt',
   lede: 'Einen E-Scooter in Kaiserslautern leihst du in der **Dott-App**: Dott ist der einzige Anbieter, den die Stadt nennt, und vermietet ab 18, ohne Führerschein. Entsperren kostet 1 €, jede Minute 0,41 €, zehn Minuten also 5,10 € und zwanzig 9,20 € (Stand November 2026). In der Fussgängerzone und in Parks darfst du laut Stadt nicht abstellen; rund um Hauptbahnhof und Fritz-Walter-Stadion endet eine Dott-Fahrt nur auf Dotts Abstellzonen. In den Bus darf der Leih-Scooter nicht. Ramstein und Landstuhl liegen ausserhalb von Dotts Gebiet.',
   published: '2026-10-17',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Kaiserslautern',
   sections: [
     {
@@ -63,7 +63,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Kaiserslautern mit dem E-Scooter fahren?',
       blocks: [
-        'Du fährst auf dem Radweg, dem gemeinsamen Geh- und Radweg, dem Radfahr- oder Schutzstreifen oder in der Fahrradstrasse. Nur wo es nichts davon gibt, fährst du auf der Fahrbahn. Auf dem Gehweg fährst du nicht, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es.',
+        'Du fährst auf dem Radweg, dem gemeinsamen Geh- und Radweg, dem Radfahrstreifen oder in der Fahrradstrasse. Nur wo es nichts davon gibt, fährst du auf der Fahrbahn. Auf dem Gehweg fährst du nicht, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es.',
         '**Fussgängerzone:** In den Fussgängerzonen der Innenstadt dürfen E-Scooter laut Stadt weiterhin nicht fahren. Dort steigst du ab und schiebst.',
         '**Ab 1. März 2027** gilt das Zusatzschild «Radverkehr frei» auch für E-Scooter, etwa auf Gehwegen und in Fussgängerzonen; dort fährst du dann im Schritttempo. Auf ihrer Website nennt die Stadt dafür einen anderen Tag, den 1. April 2026. Die Fussgängerzonen und manche für Räder freigegebene Gehwege will die Stadt aber mit dem Schild «Verbot für Elektrokleinstfahrzeuge» für E-Scooter sperren.',
       ],
@@ -177,6 +177,7 @@ const guide: Guide = {
     { title: 'GACO: German-American Community Office Kaiserslautern', url: 'https://gaco.kaiserslautern.de/welcome/' },
     { title: 'Japanischer Garten Kaiserslautern: Chronik', url: 'https://www.japanischergarten.de/mitmachen/chronik' },
     { title: '1. FC Kaiserslautern: Kader und Spielplan', url: 'https://fck.de/profis/kader/' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 

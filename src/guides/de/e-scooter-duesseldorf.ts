@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Düsseldorf: Anbieter seit Dezember 2026, Preise, Sharingstationen und Event-Regeln',
   lede: 'Seit dem 1. Dezember 2026 vermieten in Düsseldorf nur noch drei konzessionierte Anbieter E-Scooter ohne Führerschein: Lime, Bolt und Voi; Dott ist nicht dabei. Zehn Minuten kosten bei Voi 3,00 € (Stand Dezember 2026), bei Bolt und Lime zeigt die App den Preis. In Altstadt, Carlstadt, Stadtmitte und auf der Kö beendest du die Fahrt nur an einer markierten Sharingstation, sonst zahlst du weiter. In Bussen und Bahnen der Rheinbahn sind E-Scooter seit dem 1. März 2024 verboten.',
   published: '2026-10-13',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Düsseldorf',
   sections: [
     {
@@ -43,7 +43,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Düsseldorf mit dem E-Scooter fahren?',
       blocks: [
-        'Du fährst auf dem Radweg, dem Radfahr- oder Schutzstreifen und nur dort, wo es keinen gibt, auf der Fahrbahn. Gehwege und Fussgängerzonen sind tabu.',
+        'Du fährst auf dem Radweg, auch dem gemeinsamen Geh- und Radweg, dem Radfahrstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Gehwege und Fussgängerzonen sind tabu.',
         '**Altstadt:** Grosse Teile sind Fussgängerzone. Wo das Schild steht, steigst du ab und schiebst, auch wenn die App dich weiterfahren lässt.',
         '**Rheinuferpromenade:** Fahr nur, wo ein Radweg ausgeschildert ist, sonst schieb.',
         '**Rheinbrücken:** Über die Oberkasseler Brücke, die Rheinkniebrücke und die Theodor-Heuss-Brücke fährst du auf dem Radweg.',

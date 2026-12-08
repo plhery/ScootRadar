@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Erfurt: Yoio und Dott, Preise, Parkverbotszonen und was in der Altstadt gilt',
   lede: 'Einen E-Scooter in Erfurt leihst du ab 18 und ohne Führerschein bei Yoio oder bei Dott, das früher Tier hiess: App laden, Scooter auf der Karte suchen, QR-Code scannen, losfahren. Bei Yoio kostet das Entsperren 1,09 € und die Minute 0,25 €, bei einzelnen Scootern 0,21 € (Stand November 2026); zehn Minuten kosten also 3,59 € oder 3,19 €. Dotts Preis zeigt die App vor dem Entsperren. Du fährst auf dem Radweg oder der Fahrbahn, nie auf dem Gehweg und nie in der Fussgängerzone der Altstadt. Abstellen darfst du im Gebiet der App, aber nicht am Anger, auf der Krämerbrücke, am Fischmarkt, Wenigemarkt, Domplatz und Benediktsplatz und in «Venedig». In Strassenbahn und Bus der EVAG darf kein E-Scooter mit.',
   published: '2026-10-23',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Erfurt',
   sections: [
     {
@@ -41,7 +41,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Erfurt mit dem E-Scooter fahren?',
       blocks: [
-        'Du fährst auf dem Radweg, dem Radfahr- oder Schutzstreifen und nur dort, wo es keinen gibt, auf der Fahrbahn. Gehwege und Fussgängerzonen sind tabu, ausser ein Zusatzschild «Elektrokleinstfahrzeuge frei» erlaubt es.',
+        'Du fährst auf dem Radweg, auch dem gemeinsamen Geh- und Radweg, dem Radfahrstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Gehwege und Fussgängerzonen sind tabu, ausser ein Zusatzschild «Elektrokleinstfahrzeuge frei» erlaubt es.',
         '**Anger:** Der Anger ist Erfurts Fussgängerzone: Steig ab und schieb.',
         '**Ab 1. März 2027** gilt eine Freigabe mit dem Zusatzschild «Radverkehr frei» laut Bundesverkehrsministerium auch für E-Scooter, im Schritttempo. Die Kommunen können E-Scooter aber eigens verbieten.',
         '**Skateparks:** In den Skateparks im Nordpark, am Alten Nordhäuser Bahnhof (Domizil) und im Südpark sowie auf einer kleinen Fläche an der Rosa-Luxemburg-Strasse darfst du mit Yoio laut seinen offenen Daten weder starten noch beenden noch durchfahren.',
@@ -167,6 +167,7 @@ const guide: Guide = {
     { title: 'egapark Erfurt: Parkordnung', url: 'https://www.egapark-erfurt.de/pb/egapark/Home/Kontakt/Parkordnung' },
     { title: 'Bundesministerium für Verkehr: Fragen und Antworten zur eKFV-Novelle', url: 'https://www.bmv.de/SharedDocs/DE/Artikel/StV/Strassenverkehr/elektrokleinstfahrzeuge-verordnung-faq-novelle.html' },
     { title: 'Erfurt Tourismus: Krämerbrücke', url: 'https://www.erfurt-tourismus.de/sehenswertes/kraemerbruecke' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 

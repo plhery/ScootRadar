@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Hagen: Lime und Ryde, Regeln, Bussgelder, Seen, Hochschulen und was bei HST, VRR und DB gilt',
   lede: 'Einen E-Scooter in Hagen leihst du in der App von Lime oder Ryde: freien Scooter suchen, per QR-Code entsperren, losfahren. Ryde vermietet ab 18, und den Preis zeigt die App, bevor du entsperrst. Die Regeln, die zählen: Du fährst ab 14 und ohne Führerschein, allein auf dem Scooter (zu zweit 10 €), auf Radweg oder Fahrbahn, nie auf dem Gehweg oder durch die Fussgängerzone um die Elberfelder Strasse (15 €, ab 1. März 2027 25 €). Über Rot zu fahren kostet 60 €, das Handy in der Hand 100 €, ab 0,5 Promille sind es 500 € und ein Monat Fahrverbot. Abstellen darfst du wie ein Fahrrad, ohne jemanden zu behindern (sonst 20 €), und nur dort, wo die App das Fahrtende erlaubt. In den Bussen der Hagener Strassenbahn (HST) sind E-Scooter seit dem 15. April 2024 verboten.',
   published: '2026-10-26',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Hagen',
   sections: [
     {
@@ -31,7 +31,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Hagen mit dem E-Scooter fahren? Innenstadt, Seen, Hochschulen',
       blocks: [
-        'Du fährst auf dem Radweg, dem Radfahr- oder Schutzstreifen und nur dort, wo es keinen gibt, auf der Fahrbahn. Gehwege und Fussgängerzonen sind tabu, auch mit ausgeschaltetem Motor, ausser ein Zusatzschild «Elektrokleinstfahrzeuge frei» erlaubt es. Diese Regeln setzt der Bund in der Elektrokleinstfahrzeuge-Verordnung (eKFV).',
+        'Du fährst auf dem Radweg, auch dem gemeinsamen Geh- und Radweg, dem Radfahrstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Gehwege und Fussgängerzonen sind tabu, auch mit ausgeschaltetem Motor, ausser ein Zusatzschild «Elektrokleinstfahrzeuge frei» erlaubt es. Diese Regeln setzt der Bund in der Elektrokleinstfahrzeuge-Verordnung (eKFV).',
         {
           list: [
             '**Innenstadt:** Die Elberfelder Strasse liegt in der Fussgängerzone der Innenstadt; so beschreibt es die Polizei Hagen in Meldungen vom Juni 2025 und vom Februar 2026. Wie weit die Zone reicht, zeigen die Schilder vor Ort. Dort steigst du ab und schiebst, solange kein Zusatzschild das Fahren erlaubt. Ab 1. März 2027 öffnet auch «Radverkehr frei» eine Fussgängerzone für E-Scooter, im Schritttempo.',

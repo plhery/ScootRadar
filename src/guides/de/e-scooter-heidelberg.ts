@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Heidelberg: Anbieter, Preise, Abstellflächen und Verbotszonen von der Altstadt bis ins Neuenheimer Feld',
   lede: 'Einen E-Scooter in Heidelberg leihst du in der App von Dott, Voi oder Bolt, den drei Anbietern mit einer Erlaubnis der Stadt bis März 2028: Die App zeigt freie Scooter auf einer Karte, du entsperrst per QR-Code und fährst ohne Führerschein; Dott und Bolt vermieten ab 18. Voi ist günstiger als Dott: Zehn Minuten kosten 2,50 € (0,25 € pro Minute, Entsperren gratis) statt 4,20 € (1 € plus 0,32 € pro Minute), Stand November 2026. In der Altstadt beendest du die Fahrt nur auf markierten Abstellflächen, auf der Neckarwiese bei Dott und Voi gar nicht. In Strassenbahn, Bus und Bergbahn nimmst du keinen Leih-Scooter mit.',
   published: '2026-10-17',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Heidelberg',
   sections: [
     {
@@ -42,7 +42,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Heidelberg mit dem E-Scooter fahren?',
       blocks: [
-        'Du fährst auf dem Radweg, dem Radfahr- oder Schutzstreifen und nur, wo es keinen gibt, auf der Fahrbahn. Auf Gehwegen und in Fussgängerzonen fährst du nicht, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es. Ein Nachtverbot gibt es nicht: Laut Stadt kannst du rund um die Uhr mieten.',
+        'Du fährst auf dem Radweg, auch dem gemeinsamen Geh- und Radweg, dem Radfahrstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Auf Gehwegen und in Fussgängerzonen fährst du nicht, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es. Ein Nachtverbot gibt es nicht: Laut Stadt kannst du rund um die Uhr mieten.',
         '**Hauptstrasse:** Die Einkaufsstrasse der Altstadt ist Fussgängerzone. Dort steigst du ab und schiebst. Ob du ab 1. März 2027 dort fahren darfst, hängt von den Schildern ab: Ein «Radverkehr frei» gilt dann auch für E-Scooter, im Schritttempo.',
         '**Alte Brücke und Philosophenweg:** Beide liegen ausserhalb von Dotts Gebiet, ebenso der Zoo, Ziegelhausen, Emmertsgrund, Boxberg, das Patrick-Henry-Village und der Königstuhl. Dort beendest du keine Dott-Fahrt. Die Dott-Station «Alte Brücke» liegt am Altstadt-Ende der Brücke.',
         '**Schloss:** Am Schloss endet keine Dott-Fahrt: Es liegt in einer Zone, in der du nur an Stationen abstellst, und dort gibt es keine. Die nächsten liegen in der Altstadt nahe dem Kornmarkt, etwa in der Heiliggeiststrasse und der Neuen Schlossstrasse. Vom Kornmarkt fährt die Bergbahn hinauf.',
@@ -180,6 +180,7 @@ const guide: Guide = {
     { title: 'Stadt Heidelberg: Veranstaltungen und Festivals', url: 'https://www.heidelberg.de/HD/Leben/Veranstaltungen%20_%20Festivals.html' },
     { title: 'Stadt Heidelberg: Hauptstrasse auf Platz eins der vielfältigsten Einkaufsstrassen (22. April 2025)', url: 'https://www.heidelberg.de/HD/Presse/22_04_2025+heidelberger+hauptstrasse+deutschlandweit+auf+platz+eins+der+vielfaeltigsten+einkaufsstrassen.html' },
     { title: 'Universität Heidelberg: Karl Freiherr von Drais', url: 'https://www.uni-heidelberg.de/en/node/11162' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 

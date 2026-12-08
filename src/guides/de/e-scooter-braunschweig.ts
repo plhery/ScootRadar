@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Braunschweig: Anbieter, Preise und warum du in der Innenstadt nur an Stationen parkst',
   lede: 'E-Scooter in Braunschweig leihst du ohne Führerschein bei Bolt, Dott, Ryde oder Voi: App laden, Scooter auf der Karte suchen, QR-Code scannen, losfahren. Bolt, Dott und Ryde vermieten ab 18. Bei Voi kostet die Minute 0,22 € ohne Entsperrgebühr, zehn Minuten also 2,20 € (Stand November 2026); bei Bolt, Dott und Ryde zeigt die App den Preis vor dem Entsperren. Du fährst auf dem Radweg, nicht auf dem Gehweg und nicht durch die Fussgängerzone; auf den Wegen der städtischen Parks erlaubt die Parksatzung E-Scooter ausdrücklich, Fussgänger haben dort Vorrang. Innerhalb der Okerumflut stellst du den Scooter nur an markierten Stationen ab. Zusammengeklappt fährt dein eigener Scooter kostenlos in Bus und Tram mit.',
   published: '2026-10-25',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'de:Braunschweig',
   sections: [
     {
@@ -42,7 +42,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Braunschweig mit dem E-Scooter fahren?',
       blocks: [
-        'Du fährst auf dem Radweg, Radfahr- oder Schutzstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Auf gemeinsamen Geh- und Radwegen haben Fussgänger Vorrang. Gehwege sind tabu (15 €, ab 1. März 2027 25 €), ebenso Fussgängerzonen, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es; ab 1. März 2027 reicht auch «Radverkehr frei», dann im Schritttempo. Diese Regeln setzt der Bund.',
+        'Du fährst auf dem Radweg, dem Radfahrstreifen oder in der Fahrradstrasse und nur dort, wo es nichts davon gibt, auf der Fahrbahn. Auf gemeinsamen Geh- und Radwegen haben Fussgänger Vorrang. Gehwege sind tabu (15 €, ab 1. März 2027 25 €), ebenso Fussgängerzonen, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es; ab 1. März 2027 reicht auch «Radverkehr frei», dann im Schritttempo. Diese Regeln setzt der Bund.',
         '**Fussgängerzone:** In der Parkverbotszone «Fussgängerzone» der Stadt liegen unter anderem Schuhstrasse, Hutfiltern, Kohlmarkt, Sack, Damm, Neue Strasse, Burgplatz und Domplatz. Ob du dort fahren darfst, entscheidet das Schild an der Einfahrt; ohne Freigabe schiebst du.',
         '**Parks:** Die Park- und Grünanlagensatzung der Stadt vom 27. Juni 2023 erlaubt auf den Wegen in Park- und Grünanlagen ausdrücklich Elektrokleinstfahrzeuge, «zum Beispiel E-Scooter»; dem Fussgängerverkehr ist «Vorrang einzuräumen». Das gilt etwa im Bürgerpark, Prinz-Albrecht-Park, Theaterpark und in Viewegs Garten. Abseits der Wege ist das Fahren mit Kraftfahrzeugen, laut Stadt auch E-Scooter, verboten, ebenso das Abstellen ausserhalb ausgewiesener Flächen. Verstösse kann die Stadt mit bis zu 5000 € ahnden.',
         '**Ringgleis:** Rund um die Kernstadt führt laut Stadt das Ringgleis, ein 22,5 km langer kombinierter Fuss- und Radweg auf oder nahe der früheren Industriebahntrasse. Piktogramme der Stadt mahnen dort «Gemeinsam mit Rücksicht».',
@@ -177,6 +177,7 @@ const guide: Guide = {
     { title: 'Ryde: Allgemeine Geschäftsbedingungen Deutschland', url: 'https://www.ryde-technology.com/terms-conditions-germany' },
     { title: 'VELOLEO (nextbike): Tarife', url: 'https://www.nextbike.de/veloleo/de/' },
     { title: 'VELOLEO: CAMPUSbike', url: 'https://www.nextbike.de/veloleo/de/campusbike/' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 

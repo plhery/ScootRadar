@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Augsburg: Anbieter, Preise, Parken und Regeln',
   lede: 'E-Scooter in Augsburg leihst du in der App von Voi, Lime, Bolt oder Ryde, ohne Führerschein; auch Hopp führt Augsburg auf seiner Website. Bolt und Hopp vermieten erst ab 18, einen eigenen E-Scooter darfst du schon ab 14 fahren. Voi verlangt 0,21 € pro Minute ohne Entsperrgebühr, Hopp 0,50 € zum Start und 0,20 € pro Minute (Stand November 2026): Zehn Minuten kosten bei Voi 2,10 €, bei Hopp 2,50 €, zwanzig Minuten 4,20 € und 4,50 €. Bei Lime, Bolt und Ryde zeigt die App den Preis vor dem Entsperren. Du fährst auf dem Radweg, nicht auf dem Gehweg und nicht durch die Fussgängerzone. In der Innenstadt stellst du Leih-Scooter nur auf markierten Flächen ab. In Tram und Bus darf kein E-Scooter mit, auch zusammengeklappt nicht, und durch städtische Parks fährst du laut Grünanlagensatzung nicht.',
   published: '2026-10-25',
-  updated: '2026-10-25',
+  updated: '2026-12-08',
   city: 'de:Augsburg',
   sections: [
     {
@@ -43,7 +43,7 @@ const guide: Guide = {
     {
       heading: 'Wo darf man in Augsburg mit dem E-Scooter fahren?',
       blocks: [
-        'Du fährst auf Radwegen, Radfahr- und Schutzstreifen und in Fahrradstrassen; nur wo es nichts davon gibt, auf der Fahrbahn. Gehweg und Fussgängerzone sind tabu, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es, ab 1. März 2027 auch «Radverkehr frei», dann im Schritttempo. Gegen die Fahrtrichtung einer Einbahnstrasse ist es bei «Radverkehr frei» bis Ende Februar 2027 widersprüchlich: Die Strassenverkehrs-Ordnung (StVO) lässt dich mitfahren, die Elektrokleinstfahrzeuge-Verordnung (eKFV) verlangt «Elektrokleinstfahrzeuge frei». Ab 1. März 2027 ist es erlaubt, wo «Radverkehr frei» die Einbahnstrasse öffnet. Diese Regeln setzt der Bund.',
+        'Du fährst auf Radwegen, Radfahrstreifen und in Fahrradstrassen; nur wo es nichts davon gibt, auf der Fahrbahn. Gehweg und Fussgängerzone sind tabu, ausser ein Schild «Elektrokleinstfahrzeuge frei» erlaubt es, ab 1. März 2027 auch «Radverkehr frei», dann im Schritttempo. Gegen die Fahrtrichtung einer Einbahnstrasse ist es bei «Radverkehr frei» bis Ende Februar 2027 widersprüchlich: Die Strassenverkehrs-Ordnung (StVO) lässt dich mitfahren, die Elektrokleinstfahrzeuge-Verordnung (eKFV) verlangt «Elektrokleinstfahrzeuge frei». Ab 1. März 2027 ist es erlaubt, wo «Radverkehr frei» die Einbahnstrasse öffnet. Diese Regeln setzt der Bund.',
         'Die Stadt sagt es kurz: «Bleib auf dem Radweg oder der Fahrbahn. Gehwege und die Fussgängerzone sind tabu» (26. Mai 2026). Radfahrer dürfen durch Annastrasse, Philippine-Welser-Strasse, Martin-Luther-Platz und Steingasse abends und morgens fahren, über Königsplatz, Bürgermeister-Fischer-Strasse und «kurze Maximilianstrasse» jederzeit im Schritttempo. Für dich zählt bis Ende Februar 2027 nur ein Schild «Elektrokleinstfahrzeuge frei»: Halte dich an das Schild vor Ort.',
         {
           table: {
@@ -167,6 +167,7 @@ const guide: Guide = {
     { title: 'Hopp: Locations (englisch)', url: 'https://hopp.bike/locations' },
     { title: 'Ryde: Locations (englisch)', url: 'https://www.ryde-technology.com/Locations' },
     { title: 'Hopp: Terms of Service für Deutschland (englisch)', url: 'https://hopp.bike/tos?group=389FGQfb9eqWNoxBiQlENu' },
+    { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };
 
