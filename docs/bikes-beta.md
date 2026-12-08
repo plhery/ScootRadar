@@ -114,6 +114,9 @@ src/lib/tflBikePoint.ts), each Place a station, in one request a collection, on 
 from 2 December 2026, PubliBike's bikes and e-bikes across Switzerland from its app's station list (`velospotStations`,
 src/lib/velospotStations.ts), each station virtual and unnamed, in the one request its e-scooters' feed makes
 (docs/bikes-catalog-plan.md, "PubliBike's station bikes").
+The weekly catalog check (scripts/check-french-feeds.mjs) reads a docked share the same way since 8 December 2026: the
+bikes at its stations installed and renting, at its station status's time. Until then it asked each for a vehicle
+status, called all of them failed, and ended without a report on 7 December when JCDecaux's host closed a connection.
 
 **Lime's bikes on demand.** A Lime group nobody views with bikes is swept for its scooters alone, as before bikes, and
 its record says so (`kinds` on the feed's snapshot). A request that asks for bikes (`vehicles=bike` or

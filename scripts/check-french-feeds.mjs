@@ -102,6 +102,9 @@ function feedUrl(entries, names, system) {
   const entry = names.map(name => entries.find(entry => entry.name === name)).find(Boolean);
   if (!entry) throw new Error(`Missing ${names.join('/')} feed`);
   const url = new URL(entry.url);
+  // As trustedFeedUrl in src/lib/scooterFeeds.ts: openOV's discovery for OV-fiets, read over https, lists its own
+  // host's feeds over http, and they are read over https too.
+  if (url.protocol === 'http:' && base.protocol === 'https:' && url.host === base.host) url.protocol = 'https:';
   if (url.protocol !== 'https:' || url.origin !== base.origin || url.username || url.password || !url.pathname.startsWith(base.pathname)) {
     throw new Error(`Feed URL outside reviewed city base: ${url.origin}${url.pathname}`);
   }
@@ -223,6 +226,40 @@ async function velospotStations(system, result) {
     updatedAt: new Date().toISOString(), ageSeconds: 0 };
 }
 
+// A docked bike share's bikes (dockedBikes; dockedVehicles and stationCounts in src/lib/dockedBikes.ts): its station
+// status counts them at each station, by the feed's types where it counts them so, else by Vélib's two kinds, else
+// as bikes. Those at a station installed and renting, in the entry's areas; a count above 2,000 is malformed.
+const whole = value => Number.isInteger(value) && value > 0 ? value : 0;
+const isSet = value => value === true || value === 1;
+const stationId = id => typeof id === 'string' ? id : Number.isSafeInteger(id) ? String(id) : undefined;
+function stationBikes(state, types) {
+  if (types?.all.size && Array.isArray(state.vehicle_types_available)) {
+    return state.vehicle_types_available.map(({ vehicle_type_id: id, count }) => types.bikes.has(id) ? whole(count) : 0);
+  }
+  if (Array.isArray(state.num_bikes_available_types)) {
+    const kinds = Object.assign({}, ...state.num_bikes_available_types.filter(kind => kind && typeof kind === 'object'));
+    return [whole(kinds.mechanical), whole(kinds.ebike)];
+  }
+  const all = whole(state.num_bikes_available ?? state.num_vehicles_available);
+  const electric = Math.min(whole(state.num_ebikes_available), all);
+  return [all - electric, electric];
+}
+function dockedBikes(system, feedTypes, information, status) {
+  if (!Array.isArray(information.data?.stations) || !Array.isArray(status.data?.stations)) throw new Error('Station list is missing');
+  const types = feedTypes && { all: new Set(feedTypes.data.vehicle_types.map(type => type.vehicle_type_id)), bikes: bikeTypes(feedTypes) };
+  const places = new Map(information.data.stations.map(station => [stationId(station?.station_id), station]));
+  let available = 0;
+  for (const state of status.data.stations) {
+    const place = places.get(stationId(state?.station_id));
+    if (!place || !Number.isFinite(place.lat) || !Number.isFinite(place.lon) || !isSet(state.is_installed) || !isSet(state.is_renting) ||
+      !(system.areas ?? [system]).some(({ bounds }) => place.lat >= bounds.south && place.lat <= bounds.north &&
+        place.lon >= bounds.west && place.lon <= bounds.east)) continue;
+    for (const count of stationBikes(state, types)) if (count <= 2_000) available += count;
+  }
+  // Vélib' writes its time as lastUpdatedOther and openOV's copy of OV-fiets' as last_update (dockedStatusTime).
+  return { available, lastUpdated: status.last_updated ?? status.lastUpdatedOther ?? status.last_update };
+}
+
 async function inspect(system) {
   const result = { system: system.id, country: system.country, city: system.city, provider: system.provider, discoveryUrl: system.discoveryUrl };
   try {
@@ -241,14 +278,25 @@ async function inspect(system) {
     const discovery = await json(system.discoveryUrl);
     const entries = feedEntries(discovery);
     if (!Array.isArray(entries)) throw new Error('Invalid GBFS discovery');
-    const [types, status] = await Promise.all([
-      json(feedUrl(entries, ['vehicle_types'], system)),
-      json(feedUrl(entries, ['vehicle_status', 'free_bike_status'], system)),
-    ]);
-    const scooters = system.bikesOnly ? bikeTypes(types) : scooterTypes(types, system.provider);
-    const vehicles = status.data?.vehicles ?? status.data?.bikes;
+    // Each feed's address before any request: a feed the discovery lacks throws here, with no request left without a
+    // reader. One left so, of a docked share with types and no vehicle status, ended the whole check when its host
+    // closed the connection (7 December 2026).
+    const named = (...names) => entries.some(entry => names.includes(entry.name));
+    const urls = [
+      system.dockedBikes && !named('vehicle_types') ? null : feedUrl(entries, ['vehicle_types'], system),
+      // A docked share's stations are its data: Vélib' has neither a vehicle status nor types.
+      system.dockedBikes && !named('vehicle_status', 'free_bike_status') ? null
+        : feedUrl(entries, ['vehicle_status', 'free_bike_status'], system),
+      ...system.dockedBikes ? [feedUrl(entries, ['station_information'], system), feedUrl(entries, ['station_status'], system)] : [],
+    ];
+    const [types, status, stationInformation, stationStatus] = await Promise.all(urls.map(url => url && json(url)));
+    const docked = system.dockedBikes && dockedBikes(system, types, stationInformation, stationStatus);
+    const scooters = !types ? new Set() : system.bikesOnly ? bikeTypes(types) : scooterTypes(types, system.provider);
+    const vehicles = status ? status.data?.vehicles ?? status.data?.bikes : [];
     if (!Array.isArray(vehicles)) throw new Error('Missing vehicle array');
-    const updatedAt = typeof status.last_updated === 'number' ? status.last_updated * 1000 : Date.parse(status.last_updated);
+    // A docked share's time is its station status's, whatever its vehicle status says.
+    const lastUpdated = docked ? docked.lastUpdated : status.last_updated;
+    const updatedAt = typeof lastUpdated === 'number' ? lastUpdated * 1000 : Date.parse(lastUpdated);
     const ageSeconds = Math.round((Date.now() - updatedAt) / 1000);
     if (!Number.isFinite(updatedAt) || ageSeconds > 900 || ageSeconds < -300) throw new Error('Status timestamp missing or out of date');
     const available = vehicles.filter(vehicle => (
@@ -260,7 +308,9 @@ async function inspect(system) {
         vehicle.lon >= area.bounds.west && vehicle.lon <= area.bounds.east)
     ));
     return {
-      ...result, state: 'ok', version: discovery.version, ...system.bikesOnly ? { availableBikes: available.length } : { availableScooters: available.length },
+      ...result, state: 'ok', version: discovery.version, ...system.bikesOnly ? { availableBikes: available.length + (docked ? docked.available : 0) }
+        // A docked share in a town of scooters, as Lyft's in Portland: its free scooters, and the bikes at its stations.
+        : { availableScooters: available.length, ...docked && { availableBikes: docked.available } },
       withBattery: available.filter(vehicle => Number.isFinite(vehicle.current_fuel_percent) || Number.isFinite(vehicle.hopp_battery_level)).length,
       withRange: available.filter(vehicle => Number.isFinite(vehicle.current_range_meters)).length,
       withRentalLink: available.filter(vehicle => vehicle.rental_uris?.ios || vehicle.rental_uris?.android || vehicle.rental_uris?.web).length,
