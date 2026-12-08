@@ -6,11 +6,11 @@ const guide: Guide = {
   topic: 'how-to-rent',
   name: 'Cómo alquilar un patinete eléctrico con app',
   title: 'Alquilar patinete eléctrico con app: dónde, precio y casco',
-  description: 'Cómo alquilar un patinete eléctrico en España: Hoppy, Bird, Hopp o Dott en cada ciudad, paso a paso, precios, 18 años, casco obligatorio y dónde aparcar.',
+  description: 'Cómo alquilar un patinete eléctrico en España: Hoppy, Hopp o Dott en cada ciudad, paso a paso, precios, 18 años, casco obligatorio y dónde aparcar.',
   headline: 'Cómo alquilar un patinete eléctrico con app en España: paso a paso, precios y dónde quedan',
-  lede: 'Para alquilar un patinete eléctrico en España, descarga la app del operador, regístrate con tu móvil y una tarjeta, escanea el código QR del manillar y, al acabar, aparca donde te deje la app y haz la foto. En Madrid, Barcelona, Valencia, Sevilla y Málaga no hay patinetes compartidos; quedan sobre todo en Canarias y la Costa Blanca. En el sur de Tenerife hay Hoppy, Bird, Hopp y Dott; en Santa Cruz de Tenerife, Dott; en Fuerteventura, Hoppy y Bird; en Puerto del Carmen (Lanzarote) y la Marina Baixa, Hoppy; en Torrevieja, Hoppy y Hopp; en Pilar de la Horadada y Jávea, Hopp, y en Orihuela Costa, Vamoz. En el resto de España, Bird está en Gijón, Oviedo y Getafe, y Dott, en Estepona. Pagas un desbloqueo más cada minuto: en noviembre de 2026, diez minutos cuestan 3,45 € con Hopp en el sur de Tenerife y en Jávea, 4,29 € con Hopp en Torrevieja y de 3,80 a 4,50 € con Hoppy en Torrevieja, según el patinete; Bird y Dott te muestran su precio en la app antes de desbloquear. Necesitas 18 años y, desde el 1 de octubre de 2026, tu propio casco. Ve por la calzada o por el carril bici donde se permita, nunca por la acera.',
+  lede: 'Para alquilar un patinete eléctrico en España, descarga la app del operador, regístrate con tu móvil y una tarjeta, escanea el código QR del manillar y, al acabar, aparca donde te deje la app y haz la foto. En Madrid, Barcelona, Valencia, Sevilla y Málaga no hay patinetes compartidos; quedan sobre todo en Canarias y la Costa Blanca. En el sur de Tenerife hay Hoppy, Hopp y Dott; en Santa Cruz de Tenerife, Dott; en Fuerteventura, Hoppy; en Puerto del Carmen (Lanzarote) y la Marina Baixa, Hoppy; en Torrevieja, Hoppy y Hopp; en Pilar de la Horadada y Jávea, Hopp, y en Orihuela Costa, Vamoz. En el resto de España, Dott está en Estepona. Bird, que opera en Gijón, Oviedo y Getafe, se va de España: su web ya no lista ninguna ciudad de España (TechCrunch, 2 de diciembre de 2026), y dejará de operar el 15 de diciembre de 2026, según fuentes de la empresa que cita OKDIARIO. Pagas un desbloqueo más cada minuto: en noviembre de 2026, diez minutos cuestan 3,45 € con Hopp en el sur de Tenerife y en Jávea, 4,29 € con Hopp en Torrevieja y de 3,80 a 4,50 € con Hoppy en Torrevieja, según el patinete; Dott te muestra su precio en la app antes de desbloquear. Necesitas 18 años y, desde el 1 de octubre de 2026, tu propio casco. Ve por la calzada o por el carril bici donde se permita, nunca por la acera.',
   published: '2026-10-13',
-  updated: '2026-11-04',
+  updated: '2026-12-08',
   sections: [
     {
       heading: '¿Hay patinetes de alquiler en Madrid? Dónde quedan en España',
@@ -20,13 +20,13 @@ const guide: Guide = {
         {
           list: [
             '**Hoppy:** el sur de Tenerife, de Los Cristianos a Costa Adeje; Fuerteventura (Caleta de Fuste y Corralejo); Lanzarote (Puerto del Carmen); y, en la Costa Blanca, Torrevieja y la Marina Baixa (Altea, L’Albir, L’Alfàs del Pi y La Nucía).',
-            '**Bird:** [Gijón](map:es:Gijón), [Oviedo](map:es:Oviedo), [Getafe](map:es:Getafe), el sur de Tenerife y Fuerteventura (Caleta de Fuste, Costa Calma y Morro Jable).',
+            '**Bird** se va de España: su web ya no lista ninguna ciudad de España (TechCrunch, 2 de diciembre de 2026), y dejará de operar el 15 de diciembre de 2026, según fuentes de la empresa que cita OKDIARIO. Opera en [Gijón](map:es:Gijón), [Oviedo](map:es:Oviedo) y [Getafe](map:es:Getafe), entre otras ciudades, según ese diario: no cuentes con él para después.',
             '**Hopp:** [Torrevieja](map:es:Torrevieja) y Pilar de la Horadada, en la Costa Blanca; Jávea (y Dénia, según su web), en la Marina Alta; y el sur de Tenerife, en [Playa de las Américas](map:es:Playa de las Américas) y Golf del Sur.',
             '**Dott:** el sur de Tenerife, Santa Cruz de Tenerife (desde 2024, según el Ayuntamiento) y [Estepona](map:es:Estepona), en la Costa del Sol. Tiene condiciones y seguro para España y Canarias.',
             '**Vamoz:** Orihuela Costa, en la Costa Blanca, donde el Ayuntamiento de Orihuela adjudicó en 2026 a la empresa de la app un contrato de cuatro años con 190 puntos de aparcamiento (The Leader, 11 de octubre de 2026).',
           ],
         },
-        'En Oviedo, según la prensa, Bird gestiona desde junio de 2025 el servicio municipal, con 200 patinetes en 171 puntos fijos.',
+        'En Oviedo, según la prensa, Bird gestiona desde junio de 2025 el servicio municipal, con 200 patinetes en 171 puntos fijos, hasta que deje de operar, el 15 de diciembre de 2026.',
         'Dónde hay uno libre ahora, lo ves en [el mapa](/map).',
       ],
     },
@@ -173,7 +173,7 @@ const guide: Guide = {
   faq: [
     {
       question: '¿Por qué no hay patinetes de alquiler en Madrid?',
-      answer: 'Porque el Ayuntamiento revocó en septiembre de 2024 los permisos de Lime, Dott y Tier por incumplir las condiciones del servicio, y ha dicho que no concederá otros nuevos. Las empresas siguieron unos meses gracias a unas medidas cautelares, hasta que la justicia las anuló: desde febrero de 2025 no queda ninguno en la ciudad. En la Comunidad de Madrid quedan en Getafe, con Bird.',
+      answer: 'Porque el Ayuntamiento revocó en septiembre de 2024 los permisos de Lime, Dott y Tier por incumplir las condiciones del servicio, y ha dicho que no concederá otros nuevos. Las empresas siguieron unos meses gracias a unas medidas cautelares, hasta que la justicia las anuló: desde febrero de 2025 no queda ninguno en la ciudad. En la Comunidad de Madrid quedan en Getafe, con Bird, hasta que deje de operar, el 15 de diciembre de 2026, según OKDIARIO.',
     },
     {
       question: '¿Se puede alquilar un patinete eléctrico con 16 años?',
@@ -185,7 +185,7 @@ const guide: Guide = {
     },
     {
       question: '¿Cómo se llama la app para alquilar patinetes eléctricos?',
-      answer: 'No hay una sola: cada operador tiene la suya, y en España son sobre todo Hoppy, Bird, Hopp y Dott, y Vamoz en Orihuela Costa. La de Hoppy se llama «Hoppy Mobility» en las tiendas de apps. Dónde hay uno libre lo ves en [el mapa](/map); desbloqueas y pagas en la app del operador.',
+      answer: 'No hay una sola: cada operador tiene la suya, y en España son sobre todo Hoppy, Hopp y Dott, y Vamoz en Orihuela Costa; Bird deja de operar el 15 de diciembre de 2026, según OKDIARIO. La de Hoppy se llama «Hoppy Mobility» en las tiendas de apps. Dónde hay uno libre lo ves en [el mapa](/map); desbloqueas y pagas en la app del operador.',
     },
   ],
   sources: [
@@ -193,6 +193,8 @@ const guide: Guide = {
     { title: 'elDiario.es: Almeida prohíbe los patinetes de alquiler en Madrid (5 de septiembre de 2024)', url: 'https://www.eldiario.es/madrid/somos/almeida-prohibe-patinetes-alquiler-madrid_1_11630578.html' },
     { title: 'Última Hora (Europa Press): las empresas de alquiler de patinetes eléctricos dejan de operar en Madrid (4 de febrero de 2025)', url: 'https://www.ultimahora.es/noticias/comunidades/2025/02/04/2319299/empresas-alquiler-patinetes-electricos-dejan-operar-madrid.html' },
     { title: 'Bird: contrato de alquiler para España', url: 'https://bird.co/rental-agreements/spain-es/' },
+    { title: 'OKDIARIO: Bird quiere desmantelar su red de 5.000 patinetes y bicicletas en España (1 de diciembre de 2026)', url: 'https://okdiario.com/okgreen/bird-quiere-desmantelar-red-5-000-patinetes-bicicletas-espana-sin-indemnizar-sus-trabajadores-21316029' },
+    { title: 'TechCrunch: Bolt comprará activos de Bird y Spin en Norteamérica (2 de diciembre de 2026, en inglés)', url: 'https://techcrunch.com/2026/12/02/uber-rival-bolt-to-acquire-bird-and-spin-assets-in-north-america-expansion/' },
     { title: 'Hoppy: condiciones generales, con las de España', url: 'https://behoppy.eu/es/terminos-y-condiciones/' },
     { title: 'Hoppy: cómo funciona y dónde terminar el viaje', url: 'https://behoppy.eu/es/antes-del-viaje/' },
     { title: 'Hoppy: tarifas del sur de Tenerife (GBFS)', url: 'https://hoppy.rideatom.com/gbfs/1193/v3.0/system_pricing_plans' },

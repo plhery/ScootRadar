@@ -5,19 +5,20 @@ const guide: Guide = {
   slug: 'alquiler-patinete-electrico-gijon',
   topic: 'gijon',
   name: 'Alquiler de patinete eléctrico en Gijón',
-  title: 'Alquiler patinete eléctrico Gijón 2026: Bird, casco y normas',
-  description: 'Alquiler de patinete eléctrico en Gijón con Bird: cómo se paga, casco obligatorio, por qué el Muro y Cimadevilla van a pie y dónde aparcar.',
-  headline: 'Alquiler de patinete eléctrico en Gijón: Bird, precio, casco y por dónde circular',
-  lede: 'Para el alquiler de patinete eléctrico en Gijón tienes Bird, que va de La Calzada y El Arbeyal a la Universidad Laboral y Cabueñes. Lo desbloqueas con la app de Bird y pagas por minuto empezado, hasta que cierras el viaje; la tarifa la ves en la app antes de desbloquear. Necesitas 18 años y, desde el 1 de octubre de 2026, casco, que llevas tú. Gijón no tiene ordenanza de patinetes, pero la ley y su ordenanza de circulación prohíben ir en cualquier vehículo por aceras y zonas peatonales: el paseo del Muro y las calles peatonales de Cimadevilla, a pie.',
+  title: 'Alquiler patinete eléctrico Gijón: Bird se va el 15 dic.',
+  description: 'Alquiler de patinete eléctrico en Gijón: Bird deja de operar el 15 de diciembre de 2026. Hasta entonces, cómo se paga, casco, normas y dónde aparcar.',
+  headline: 'Alquiler de patinete eléctrico en Gijón: Bird se va el 15 de diciembre, casco y por dónde circular',
+  lede: 'Para el alquiler de patinete eléctrico en Gijón tienes Bird, que va de La Calzada y El Arbeyal a la Universidad Laboral y Cabueñes, pero por poco tiempo. Bird se va de España: su web ya no lista ninguna ciudad de España (TechCrunch, 2 de diciembre de 2026), y dejará de operar el 15 de diciembre de 2026, según fuentes de la empresa que cita OKDIARIO. Nuestro mapa no muestra otro operador de patinetes en Gijón; quedan las bicis eléctricas de GijónBici. Mientras Bird siga, lo desbloqueas con la app de Bird y pagas por minuto empezado, hasta que cierras el viaje; la tarifa la ves en la app antes de desbloquear. Necesitas 18 años y, desde el 1 de octubre de 2026, casco, que llevas tú. Gijón no tiene ordenanza de patinetes, pero la ley y su ordenanza de circulación prohíben ir en cualquier vehículo por aceras y zonas peatonales: el paseo del Muro y las calles peatonales de Cimadevilla, a pie.',
   published: '2026-10-24',
-  updated: '2026-10-24',
+  updated: '2026-12-08',
   city: 'es:Gijón',
   sections: [
     {
       heading: '¿Qué patinetes de alquiler hay en Gijón?',
       blocks: [
-        'En noviembre de 2026, **Bird** alquila en Gijón patinetes eléctricos compartidos, que desbloqueas con el móvil y pagas por minutos. No tiene estaciones: lo coges y lo dejas dentro de su zona.',
-        'A las 11:19 del sábado 24 de octubre de 2026, el [mapa de Gijón](map:es:Gijón) mostraba unos 320 patinetes de Bird.',
+        '**Bird** alquila en Gijón patinetes eléctricos compartidos, que desbloqueas con el móvil y pagas por minutos, pero se va de España: su web ya no lista ninguna ciudad de España (TechCrunch, 2 de diciembre de 2026), y dejará de operar el 15 de diciembre de 2026, según fuentes de la empresa que cita OKDIARIO. La empresa no lo ha confirmado y, el 2 de diciembre, su app seguía alquilando, según el mismo diario. No tiene estaciones: lo coges y lo dejas dentro de su zona.',
+        'Nuestro mapa no muestra otro operador de patinetes compartidos en Gijón. Cuando Bird se vaya, quedan las bicis eléctricas de GijónBici, de las que hablamos más abajo.',
+        'El [mapa de Gijón](map:es:Gijón) muestra los patinetes de Bird que siguen en la calle.',
         '**Su zona.** Según los datos abiertos de Bird, va de La Calzada y El Arbeyal a la Universidad Laboral, el hospital de Cabueñes y el Parque Científico Tecnológico, y por el sur hasta Roces y Contrueces. Quedan fuera El Musel y el Jardín Botánico. Si sales de la zona, Bird puede cobrarte por cada minuto fuera.',
         '**La ordenanza anulada.** En 2021, el Ayuntamiento quería adjudicar el servicio por concurso con su nueva ordenanza de movilidad, pero el Tribunal Superior de Justicia de Asturias la declaró nula, en una sentencia firme que el BOPA publicó el 10 de noviembre de 2023.',
       ],
@@ -133,11 +134,11 @@ const guide: Guide = {
   faq: [
     {
       question: '¿Cuánto cuesta alquilar un patinete Bird en Gijón?',
-      answer: 'Bird cobra por minuto empezado, desde que desbloqueas hasta que cierras el viaje, y puede sumar un importe por desbloquear. La tarifa la ves en su app antes de desbloquear.',
+      answer: 'Bird cobra por minuto empezado, desde que desbloqueas hasta que cierras el viaje, y puede sumar un importe por desbloquear. La tarifa la ves en su app antes de desbloquear. Bird dejará de operar el 15 de diciembre de 2026, según OKDIARIO.',
     },
     {
       question: '¿Qué app necesito para los patinetes de Gijón?',
-      answer: 'La de Bird. [Nuestro mapa](map:es:Gijón) te enseña dónde están sus patinetes y te lleva a su app.',
+      answer: 'La de Bird, hasta que se vaya: dejará de operar el 15 de diciembre de 2026, según OKDIARIO, y nuestro mapa no muestra otro operador en Gijón. [Nuestro mapa](map:es:Gijón) te enseña dónde están sus patinetes y te lleva a su app.',
     },
     {
       question: '¿Están prohibidos los patinetes en el centro de Gijón?',
@@ -166,6 +167,8 @@ const guide: Guide = {
     { title: 'Ayuntamiento de Gijón: Plan de Movilidad Sostenible 2023-2032', url: 'https://drupal.gijon.es/sites/default/files/2023-04/221221_PMS%2023-32_firmado.pdf' },
     { title: 'Bird: datos abiertos de Gijón', url: 'https://mds.bird.co/gbfs/v2/public/gijon/gbfs.json' },
     { title: 'Bird: contrato de alquiler para España (actualizado el 25 de julio de 2023)', url: 'https://www.bird.co/rental-agreements/spain-es/' },
+    { title: 'OKDIARIO: Bird quiere desmantelar su red de 5.000 patinetes y bicicletas en España (1 de diciembre de 2026)', url: 'https://okdiario.com/okgreen/bird-quiere-desmantelar-red-5-000-patinetes-bicicletas-espana-sin-indemnizar-sus-trabajadores-21316029' },
+    { title: 'TechCrunch: Bolt comprará activos de Bird y Spin en Norteamérica (2 de diciembre de 2026, en inglés)', url: 'https://techcrunch.com/2026/12/02/uber-rival-bolt-to-acquire-bird-and-spin-assets-in-north-america-expansion/' },
     { title: 'BOE: Reglamento General de Circulación', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514' },
     { title: 'BOE: Ley de Tráfico (anexo I, acera-bici)', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722' },
     { title: 'BOE: Real Decreto 465/2025, señal R-118', url: 'https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-12199' },
