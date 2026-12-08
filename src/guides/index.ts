@@ -324,6 +324,7 @@ import yonkersEn from './en/e-scooters-yonkers';
 import newRochelleEn from './en/e-scooters-new-rochelle';
 import hartfordEn from './en/e-scooters-hartford';
 import nagoyaEn from './en/e-scooters-nagoya';
+import hiroshimaEn from './en/e-scooters-hiroshima';
 import orlandoEn from './en/e-scooters-orlando';
 import lahtiEn from './en/e-scooters-lahti';
 import hamiltonEn from './en/e-scooters-hamilton';
@@ -787,6 +788,7 @@ export const GUIDES: readonly Guide[] = [
   newRochelleEn,
   hartfordEn,
   nagoyaEn,
+  hiroshimaEn,
   orlandoEn,
   lahtiEn,
   hamiltonEn,
