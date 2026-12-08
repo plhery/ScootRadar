@@ -1476,6 +1476,20 @@ banned shared scooters, and feeds that were empty when checked.
     Luka on 17 August 2026. E-Enjoy, in Skopje, runs on Joyride, whose feed
     hosts no longer resolve.
 
+- **Netherlands** ([bikes plan](bikes-catalog-plan.md#then-ov-fiets)):
+  OV-fiets is down. openOV, whose copy of NS's station counts is its only
+  public feed, has served its station documents empty (HTTP 200, 0 bytes)
+  since 6 December 2026. Its discovery still names the same files, which it
+  rewrites every few minutes, empty. The entry stays: the map says OV-fiets
+  is not sharing data, and its bikes come back on their own when openOV's
+  documents do. Donkey Republic's four feeds are not affected.
+  - Nothing else replaces it yet. The file openOV's GBFS is made from,
+    `fiets.openov.nl/locaties.json`, is live (on 8 December 288 of its 310
+    places had been read within the minute, with 14,086 bikes), but it names
+    no licence, and openOV's list of datasets leaves it out. MobilityData's
+    registry lists only openOV's feed, and NS's own API (apiportal.ns.nl)
+    answers only with a subscription key.
+
 ## Countries not covered yet
 
 Surveyed on the night of 12–13 October 2026: MobilityData's GBFS registry, the
@@ -1665,6 +1679,11 @@ entry under its date below.
   scooters has frozen, so read that town from its ATOM id. Check again every
   few weeks until the move is done, at one request a second on
   `zeus.rideatom.com`; id 189 is a warehouse.
+- **Tuesday 15 December 2026:** OV-fiets (`ns_ov_fiets`), empty since
+  6 December (Netherlands, above). If openOV's station documents are still
+  empty, the choice is the user's: read its `locaties.json` instead, which
+  names no licence, or take the entry and its 76 towns of bikes alone out of
+  the catalog.
 - **Wednesday 16 December 2026:** Bird's nine Italian and Spanish entries
   (`bird_it_rome`, `bird_it_napoli`, `bird_it_palermo`, `bird_es_gijon`,
   `bird_es_app_oviedo`, `bird_es_app_getafe`, `bird_es_pajara`,

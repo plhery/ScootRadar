@@ -3036,6 +3036,8 @@ OV-fiets' station counts, GBFS 1.0, in
 as `ovfiets`, listed there over http; it is read over https from the same
 host. It counts the bikes at about 290 railway stations and stops, of which
 the 168 with their neighbours' 20 bikes or more make 76 towns of bikes alone.
+openOV has served its station documents empty since 6 December 2026, so
+OV-fiets is down ([coverage gaps](docs/coverage-gaps.md)).
 
 openOV licenses it CC BY-SA 3.0 NL. The map's credits name it on a line of its
 own, "NL: OV-fiets · openOV · CC BY-SA 3.0". See
