@@ -10,14 +10,14 @@ const guide: Guide = {
   headline: 'E-scooters in Piacenza: renting a RideMovi, parking, the old town’s pedestrian zone, buses, trains and fines',
   lede: 'Piacenza’s shared e-scooters are RideMovi’s: the city has extended its agreement with the operator until 26 December 2026 at the latest while it chooses who runs the service next. The app shows the price. RideMovi rents from 18, or 16 if a parent registers the account, and you bring your own helmet. You may leave a scooter at public bike racks; in the old town’s pedestrian zone the limit is 6 km/h, and on Via XX Settembre you walk it.',
   published: '2026-11-24',
-  updated: '2026-11-24',
+  updated: '2026-12-08',
   city: 'it:Piacenza',
   sections: [
     {
       heading: 'Which e-scooters can you rent in Piacenza?',
       blocks: [
         'Piacenza’s shared bikes, e-bikes and e-scooters are run by RideMovi, a Milan company the city chose after a call for expressions of interest, as the city’s page, updated on 30 June 2026, explains. You rent all of them in RideMovi’s app.',
-        'The [map of Piacenza](map:it:Piacenza) showed about 90 RideMovi scooters as last counted, at 12:49 pm on Tuesday 24 November 2026, spread across the districts, with few in the old town. The map shows the nearest one and how far you have to walk, and a button opens RideMovi’s app.',
+        'The [map of Piacenza](map:it:Piacenza) shows RideMovi’s scooters free to rent, the nearest one and how far you have to walk, and a button opens RideMovi’s app.',
         'RideMovi’s agreement with the city, signed in 2023 and renewed in June 2025, was due to end on 26 June 2026. The day before, the city extended it by six months at most, to 26 December 2026, and published a call to choose who runs sharing next: up to two operators, with electric mopeds as a new addition. On 30 October 2026 it appointed the panel assessing the proposals.',
         {
           table: {
@@ -123,7 +123,7 @@ const guide: Guide = {
               ['Speed', '20 km/h; 6 km/h in pedestrian areas', '€50–250'],
               ['Passengers', 'None: one rider, no objects or animals', '€50–250'],
               ['After dark', 'Lights, plus a reflective vest or braces from half an hour after sunset', '€50–250'],
-              ['Alcohol', 'Limit 0.5 g/l; a criminal offence above 0.8 g/l', '€543–2,170 between 0.5 and 0.8 g/l'],
+              ['Alcohol', 'Limit 0.5 g/l; a criminal offence above 0.8 g/l', '€543–2,170 between 0.5 and 0.8 g/l; €800–3,200 and up to 6 months’ arrest up to 1.5 g/l; €1,500–6,000 and 6–12 months’ arrest above 1.5 g/l'],
               ['Parking', 'Never on the pavement, except in areas set aside for e-scooters', '€41–168'],
             ],
           },
@@ -153,7 +153,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Which e-scooters can you rent in Piacenza?',
-      answer: 'RideMovi’s, the operator the city has entrusted with shared bikes, e-bikes and e-scooters: about 90 on the map as last counted, on 24 November 2026. You rent them in RideMovi’s app.',
+      answer: 'RideMovi’s, the operator the city has entrusted with shared bikes, e-bikes and e-scooters. You rent them in RideMovi’s app.',
     },
     {
       question: 'How long will RideMovi run in Piacenza?',
@@ -194,6 +194,7 @@ const guide: Guide = {
     { title: 'RideMovi: terms and conditions (PDF)', url: 'https://ops-cards-ridemovi.s3.eu-central-1.amazonaws.com/termsandcondition/EN_termsandcondition.pdf' },
     { title: 'Italian Law 160/2019, art. 1, paragraphs 75 ff.: the e-scooter rules (Normattiva, Italian)', url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2019-12-27;160~art1' },
     { title: 'Italian Law 177/2024, art. 14: the new Highway Code on e-scooters (Normattiva, Italian)', url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2024-11-25;177~art14' },
+    { title: 'Italian Highway Code, art. 186: drink-riding fines (Normattiva, Italian)', url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art186' },
   ],
 };
 

@@ -10,14 +10,14 @@ const guide: Guide = {
   headline: 'E-scooters in Imperia: renting a RideMovi, prices, parking bays, Oneglia, Porto Maurizio, the seafront cycle path, buses, trains and fines',
   lede: 'Imperia’s shared e-scooters are RideMovi’s. The city handed it the service after Bolt pulled out of Italy: from 23 March 2026, for a year at most, until a new tender picks the next operator. At the handover the fare was announced as Bolt’s: €0.25 to unlock plus €0.25 a minute. Rides end only in the service’s parking bays. The area in the app joins Oneglia and Porto Maurizio and takes in the station, the hospital and the seafront cycle path as far as San Lorenzo al Mare. RideMovi rents from 18, or 16 if a parent registers the account.',
   published: '2026-11-24',
-  updated: '2026-11-24',
+  updated: '2026-12-08',
   city: 'it:Imperia',
   sections: [
     {
       heading: 'Which e-scooters can you rent in Imperia?',
       blocks: [
         'Imperia’s shared e-scooters and e-bikes belong to RideMovi, a Milan company the city appointed directly by executive decision no. 473 of 9 March 2026. Bolt, which had held the concession since March 2024, left Italy; RideMovi took over on 23 March 2026 for a year at most, while the city prepares a new tender. At the handover the councillor in charge, Gianmarco Oneglio, spoke of a service running until 31 December 2026, the time needed to draw up the call.',
-        'The [map of Imperia](map:it:Imperia) showed about 150 RideMovi scooters as last counted, at 11:26 am on Tuesday 24 November 2026 (the map’s count, not the fleet): spread between Oneglia, Porto Maurizio and Borgo Prino, mostly in small groups. The map shows the nearest one, and a button opens RideMovi’s app.',
+        'The [map of Imperia](map:it:Imperia) shows RideMovi’s scooters free to rent and the nearest one, and a button opens RideMovi’s app.',
         {
           table: {
             caption: 'RideMovi in Imperia, according to the city and the launch on 23 March 2026',
@@ -140,7 +140,7 @@ const guide: Guide = {
               ['Speed', '20 km/h; 6 km/h in pedestrian areas', '€50–250'],
               ['Passengers', 'None: one rider, no objects or animals', '€50–250'],
               ['After dark', 'Lights, plus a reflective vest or braces from half an hour after sunset', '€50–250'],
-              ['Alcohol', 'Limit 0.5 g/l; a criminal offence above 0.8 g/l', '€543–2,170 between 0.5 and 0.8 g/l'],
+              ['Alcohol', 'Limit 0.5 g/l; a criminal offence above 0.8 g/l', '€543–2,170 between 0.5 and 0.8 g/l; €800–3,200 and up to 6 months’ arrest up to 1.5 g/l; €1,500–6,000 and 6–12 months’ arrest above 1.5 g/l'],
               ['Parking', 'Never on the pavement, except in areas set aside for e-scooters', '€41–168'],
             ],
           },
@@ -164,7 +164,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Which e-scooters can you rent in Imperia?',
-      answer: 'RideMovi’s, which has run the service for the city since 23 March 2026, for a year at most: about 150 on the map as last counted, on 24 November 2026.',
+      answer: 'RideMovi’s, which has run the service for the city since 23 March 2026, for a year at most.',
     },
     {
       question: 'How much does a shared e-scooter cost in Imperia?',
@@ -208,6 +208,7 @@ const guide: Guide = {
     { title: 'RideMovi: terms and conditions (PDF)', url: 'https://ops-cards-ridemovi.s3.eu-central-1.amazonaws.com/termsandcondition/EN_termsandcondition.pdf' },
     { title: 'Italian Law 160/2019, art. 1, paragraphs 75 ff.: the e-scooter rules (Normattiva, Italian)', url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2019-12-27;160~art1' },
     { title: 'Italian Law 177/2024, art. 14: the new Highway Code on e-scooters (Normattiva, Italian)', url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2024-11-25;177~art14' },
+    { title: 'Italian Highway Code, art. 186: drink-riding fines (Normattiva, Italian)', url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art186' },
   ],
 };
 

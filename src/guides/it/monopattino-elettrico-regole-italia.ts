@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'Monopattino elettrico, regole 2026 in Italia: casco, targa, assicurazione e multe',
   lede: 'In Italia il monopattino elettrico si guida dai 14 anni, senza patente, con il casco, obbligatorio per tutti dal 14 dicembre 2024, il contrassegno (la «targa»), obbligatorio dal 17 maggio 2026, e l’assicurazione, obbligatoria dal 16 luglio 2026. Si va a 20 km/h al massimo, 6 nelle aree pedonali, solo su strade urbane con limite fino a 50 km/h e mai sul marciapiede; per l’alcol vale il limite di 0,5 g/l, come in auto. Senza casco, sul marciapiede o oltre i 20 km/h la multa va da 50 a 250 euro; senza contrassegno o assicurazione da 100 a 400 euro. In sharing contrassegno e assicurazione spettano all’operatore, il casco lo porti tu.',
   published: '2026-10-12',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'it:Roma',
   sections: [
     {
@@ -125,7 +125,7 @@ const guide: Guide = {
           },
         },
         'La confisca è prevista solo per i finti monopattini: quelli con motore a scoppio o con motore elettrico oltre 1 kW.',
-        'Per il telefono in mano, la legge sui monopattini punisce chi stacca le mani dal manubrio, da 50 a 250 euro; il Codice della strada punisce il telefono alla guida con una multa da 250 a 1.000 euro.',
+        'Per il telefono in mano, la legge sui monopattini punisce chi stacca le mani dal manubrio, da 50 a 250 euro; il Codice della strada (art. 173) punisce il telefono alla guida con una multa da 250 a 1.000 euro, che sale da 350 a 1.400 euro se la stessa persona lo rifà entro due anni.',
       ],
     },
     {
@@ -177,6 +177,7 @@ const guide: Guide = {
   sources: [
     { title: 'Legge 160/2019, art. 1, commi 75 e seguenti, testo vigente (Normattiva)', url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2019-12-27;160~art1' },
     { title: 'Legge 177/2024, art. 14: il nuovo Codice della strada sui monopattini (Normattiva)', url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2024-11-25;177~art14' },
+    { title: 'Codice della strada, art. 173: telefono e cuffie alla guida, testo vigente (Normattiva)', url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art173' },
     { title: 'Portale dell’Automobilista: contrassegno identificativo dei monopattini', url: 'https://www.ilportaledellautomobilista.it/web/portale-automobilista/monopattini-contrassegno-identificativo' },
     { title: 'Ministero delle infrastrutture e dei trasporti: FAQ sul contrassegno (20 luglio 2026)', url: 'https://www.ilportaledellautomobilista.it/documents/56611/57319/210726_20260720_FAQ+Monopattini_PdA.pdf/6e2832cb-a7e5-4334-aa09-1d8c6809e7dc' },
     { title: 'Ministero delle infrastrutture e dei trasporti: comunicato sul contrassegno (14 maggio 2026)', url: 'https://www.mit.gov.it/node/22065' },

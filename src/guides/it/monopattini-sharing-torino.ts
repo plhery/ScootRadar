@@ -6,11 +6,11 @@ const guide: Guide = {
   topic: 'turin',
   name: 'Monopattini sharing a Torino',
   title: 'Monopattini sharing Torino 2026: operatori, prezzi, sosta',
-  description: 'Monopattini sharing a Torino nel 2026: Lime in proroga, Dott e Voi nel nuovo servizio, come noleggiare, dove parcheggiare, Valentino, GTT, treni e multe.',
+  description: 'Monopattini sharing a Torino nel 2026: Dott, Lime e il ricorso al TAR, come noleggiare, dove parcheggiare, via Roma, Valentino, GTT, treni e multe.',
   headline: 'Monopattini sharing a Torino: operatori, prezzi, parcheggio, GTT e multe nel 2026',
-  lede: 'I monopattini sharing a Torino sono in proroga: Dott, Lime e Voi, autorizzati dal Comune nel 2024, restano fino all’avvio del nuovo servizio della Città metropolitana, che per tre anni autorizza solo Dott e Voi; Bird, il quarto, ha smesso di noleggiare in Italia il 30 novembre 2026. Scarichi l’app dell’operatore, ti iscrivi con una carta e, prima del primo noleggio, l’operatore controlla il tuo documento d’identità, come chiede il Comune; servono 18 anni, e il casco lo porti tu. Poi inquadri il QR code e parti. Il prezzo, sblocco più minuti, lo vedi nell’app prima di sbloccare. Si guida su strada e sulle piste ciclabili, mai sul marciapiede, e la corsa si chiude nelle aree di sosta del Comune o dove l’app lo consente.',
+  lede: 'A Torino i monopattini sharing sono di Dott, Lime e Voi, autorizzati dal Comune nel 2024 e prorogati fino all’avvio del nuovo servizio della Città metropolitana, che per tre anni autorizza Dott e Voi. Lime, terzo in graduatoria, ha fatto ricorso: il TAR del Piemonte gli permette di continuare a noleggiare almeno fino a febbraio 2027, quando è attesa la sentenza, e intanto ha sospeso l’autorizzazione di Voi. Bird, il quarto, ha smesso di noleggiare in Italia il 30 novembre 2026. Scarichi l’app dell’operatore, ti iscrivi con una carta e, prima del primo noleggio, l’operatore controlla il tuo documento d’identità, come chiede il Comune; servono 18 anni, e il casco lo porti tu. Poi inquadri il QR code e parti. Il prezzo, sblocco più minuti, lo vedi nell’app prima di sbloccare. Si guida su strada e sulle piste ciclabili, mai sul marciapiede né in via Roma, e la corsa si chiude nelle aree di sosta del Comune o dove l’app lo consente.',
   published: '2026-10-24',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'it:Torino',
   sections: [
     {
@@ -18,15 +18,16 @@ const guide: Guide = {
       blocks: [
         'Dal 16 aprile 2024 il Comune ha autorizzato quattro operatori di monopattini, Bird, **Dott**, **Lime** e **Voi**, con al massimo 750 mezzi ciascuno (determinazione 1635/2024). Le autorizzazioni sono scadute il 31 ottobre 2025 e sono state prorogate alle stesse condizioni fino all’avvio del nuovo servizio (determinazione 6850/2025). Bird però ha lasciato l’Italia: dal 30 novembre 2026 non noleggia più, né a Roma né nel resto del Paese, riporta RomaToday, anche se la pagina del Comune, aggiornata al 10 febbraio 2026, lo elenca ancora. Restano Dott, Lime e Voi.',
         'Il nuovo servizio della Città metropolitana copre Torino e altri 15 Comuni per 36 mesi: il 7 agosto 2026 ha autorizzato per i monopattini i primi due in graduatoria, EM Transit, cioè Dott, e Voi; Lime e Bird, terzo e quarto, restano fuori. Il suo disciplinare prevede 3.000 monopattini a Torino e 1.580 negli altri Comuni, metà per operatore: 2.290 a testa. Ogni operatore deve partire entro 90 giorni, con date concordate Comune per Comune.',
-        'Lunedì 26 ottobre 2026 alle 9:37 la [mappa di Torino](map:it:Torino) mostrava circa 1.370 monopattini Dott nel Comune. Altri 690 circa erano nei Comuni della cintura: [Collegno](map:it:Collegno) 130, [Moncalieri](map:it:Moncalieri) 130, Settimo Torinese e Nichelino 120 ciascuno, Rivoli 70, Grugliasco 60 e Borgaro Torinese 50. È una fotografia di quel momento, non la flotta. Da domenica 25 ottobre la mappa mostra anche i Lime: quel giorno verso le 16:20 erano circa 1.400, sulla zona di Lime.',
+        '**Il ricorso di Lime.** Lime ha fatto ricorso al TAR del Piemonte contro le graduatorie e le autorizzazioni. Il TAR ha sospeso in via cautelare l’autorizzazione di Voi per i monopattini e quella di RideMovi per le bici elettriche, e con loro gli atti con cui il Comune di Torino chiedeva a Lime di ritirare a poco a poco i suoi mezzi, riportava La Voce il 31 ottobre 2026. Dott, primo in graduatoria, può partire; Lime può tenere in circolazione monopattini e bici almeno fino all’udienza di febbraio 2027, quando è attesa la sentenza di merito. La sospensiva non annulla le autorizzazioni e non garantisce a Lime un posto tra gli operatori dei prossimi tre anni.',
+        'La [mappa di Torino](map:it:Torino) mostra i monopattini di Dott e di Lime; nei Comuni della cintura, come [Collegno](map:it:Collegno) e [Moncalieri](map:it:Moncalieri), quelli di Dott.',
         {
           table: {
             caption: 'Gli operatori di monopattini a Torino, a dicembre 2026',
             head: ['Operatore', 'Situazione'],
             rows: [
               ['Dott (EM Transit)', 'In proroga; primo in graduatoria per monopattini e bici, già partito in alcuni Comuni della cintura; sulla mappa'],
-              ['Voi', 'In proroga; secondo in graduatoria per i monopattini'],
-              ['Lime', 'In proroga; terzo in graduatoria, non autorizzato per il nuovo servizio; sulla mappa'],
+              ['Voi', 'In proroga; secondo in graduatoria per i monopattini, ma il TAR ha sospeso la sua autorizzazione per il nuovo servizio'],
+              ['Lime', 'Terzo in graduatoria, non autorizzato per il nuovo servizio; dopo il suo ricorso il TAR gli permette di restare almeno fino a febbraio 2027; sulla mappa'],
               ['Bird', 'Quarto in graduatoria; dal 30 novembre 2026 non noleggia più in Italia'],
               ['RideMovi, Yego, Cooltra', 'Nel nuovo servizio solo per bici (RideMovi) e scooter elettrici (Yego, Cooltra)'],
             ],
@@ -61,9 +62,10 @@ const guide: Guide = {
     {
       heading: 'Dove parcheggiare i monopattini sharing a Torino',
       blocks: [
-        'Con l’ordinanza 1953 del 3 aprile 2025 il Comune ha creato 214 aree «da utilizzarsi in modo esclusivo alla sosta dei monopattini elettrici», fuori dal traffico e segnate a terra con il simbolo del monopattino; l’ordinanza 7144 del 26 novembre 2025 ne ha aggiunte altre. Sul marciapiede, fuori da queste aree, la sosta è vietata e la polizia può rimuovere il mezzo. Puoi usare anche gli stalli per bici, motorini e moto.',
+        'Con l’ordinanza 1953 del 3 aprile 2025 il Comune ha creato 214 aree «da utilizzarsi in modo esclusivo alla sosta dei monopattini elettrici», fuori dal traffico e segnate a terra con il simbolo del monopattino; l’ordinanza 7144 del 26 novembre 2025 ne ha aggiunte altre: a novembre 2026 erano 231, con circa 1.600 posti. Sul marciapiede, fuori da queste aree, la sosta è vietata e la polizia può rimuovere il mezzo. Puoi usare anche gli stalli per bici, motorini e moto.',
         'Le aree sono sulla [mappa delle aree di sosta](https://www.muoversiatorino.it/it/aree-sosta-monopattini/) di Muoversi a Torino. Le condizioni di Dott per Torino aggiungono che in alcune zone si parcheggia solo nei punti indicati nell’app.',
         'In centro il disciplinare del Comune del 2022, che vale anche con la proroga, vieta di iniziare o chiudere la corsa in piazza San Giovanni e nelle piazze auliche: San Carlo, Castello, Vittorio Veneto, Carlo Alberto, Carignano e Palazzo di Città. Lì si sosta solo nelle aree delimitate, e per ogni mezzo trovato fuori l’operatore rischia 50 euro. Il disciplinare del nuovo servizio tiene il divieto «nelle piazze auliche delle città», salvo nelle aree di sosta apposite.',
+        '**La delibera della Giunta.** Con una delibera annunciata a novembre 2026 la Giunta comunale ha confermato che non si chiude il noleggio né si lasciano mezzi in sharing nelle piazze auliche: piazza Castello, piazzetta Reale, piazza San Giovanni, piazza San Carlo, piazza Carlo Alberto, piazza Carignano, piazza Vittorio Veneto, piazza Palazzo di Città, piazza Statuto e piazzale Cesare Augusto, salvo le postazioni individuate dal Comune. Il divieto vale anche per l’area dei Murazzi. La stessa delibera vuole superare a poco a poco il «free floating» e passare a una rete di postazioni dedicate in tutti i quartieri, perché i marciapiedi restino liberi per chi cammina, per le persone con disabilità e per le famiglie con i passeggini; una seconda serie di aree di sosta è prevista entro la fine del 2026.',
         'Se lo lasci nel posto sbagliato, paghi:',
         {
           list: [
@@ -75,11 +77,11 @@ const guide: Guide = {
       ],
     },
     {
-      heading: 'Dove si guida: centro, Valentino e Murazzi',
+      heading: 'Dove si guida: via Roma, Valentino e Murazzi',
       blocks: [
         'Il monopattino va sulle strade urbane con limite fino a 50 km/h e sulle piste ciclabili, a 20 km/h al massimo e a 6 km/h nelle aree pedonali; mai sul marciapiede. Il disciplinare del Comune del 2022 chiede agli operatori di rallentare da soli i mezzi a 6 km/h nelle aree pedonali.',
-        'Sotto i portici di via Roma la polizia locale controlla i monopattini: lì il transito «è vietato e comporta sanzioni da 50 a 250 euro», riportava TorinoCronaca il 6 agosto 2026.',
-        'Su OpenStreetMap sono segnate come pedonali, almeno in parte, via Garibaldi, via Roma, via Lagrange, via Carlo Alberto, via Mercanti e i Murazzi del Po: fanno fede i cartelli.',
+        '**Via Roma**, la strada che porta dalla stazione di Porta Nuova al Palazzo Reale, è chiusa a monopattini elettrici, bici a pedalata assistita, ciclomotori, moto e quadricicli: lo ha confermato la Giunta comunale nella delibera annunciata a novembre 2026. I portici non sono una scorciatoia: lì il transito dei monopattini «è vietato e comporta sanzioni da 50 a 250 euro», riportava TorinoCronaca il 6 agosto 2026, quando la polizia locale ha fatto i controlli. Scendi e porta il monopattino a mano, o cambia strada.',
+        'Su OpenStreetMap sono segnate come pedonali, almeno in parte, via Garibaldi, via Lagrange, via Carlo Alberto, via Mercanti e i Murazzi del Po: fanno fede i cartelli.',
         '**Parchi.** Il regolamento del verde del Comune, in vigore dal 21 luglio 2026, vieta in tutti gli spazi verdi «l’accesso, la circolazione e la sosta di veicoli a motore» e ammette «biciclette e velocipedi in genere», a velocità moderata, su viali, strade e percorsi pedonali, dando la precedenza ai pedoni. Quello del Valentino classifica il parco come «zona pedonale», tiene le bici sui viali e sulle piste ciclabili, fuori dai prati, e chiede agli «altri veicoli atipici» la stessa prudenza e la precedenza ai pedoni. Ai Murazzi, come nei parchi, segui i cartelli.',
       ],
     },
@@ -139,7 +141,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Quali monopattini in sharing ci sono a Torino?',
-      answer: 'Dott, Lime e Voi, autorizzati dal Comune nel 2024 e in proroga fino all’avvio del nuovo servizio della Città metropolitana. Da lì, per tre anni, restano solo Dott e Voi, i primi due in graduatoria. Bird, il quarto operatore, ha smesso di noleggiare in Italia il 30 novembre 2026.',
+      answer: 'Dott, Lime e Voi, autorizzati dal Comune nel 2024 e in proroga fino all’avvio del nuovo servizio della Città metropolitana, che per tre anni autorizza Dott e Voi, i primi due in graduatoria. Lime, terzo, ha fatto ricorso: il TAR del Piemonte ha sospeso l’autorizzazione di Voi e permette a Lime di continuare a noleggiare almeno fino a febbraio 2027, quando è attesa la sentenza. Bird, il quarto operatore, ha smesso di noleggiare in Italia il 30 novembre 2026.',
     },
     {
       question: 'Dove si lascia il monopattino in sharing a Torino?',
@@ -163,6 +165,9 @@ const guide: Guide = {
     { title: 'Comune di Torino: determinazione 6850/2025, proroga (PDF)', url: 'https://risorse.comune.torino.it/bandi/pdf/DD_6850_2025.pdf' },
     { title: 'Comune di Torino: ordinanza 1953 del 3 aprile 2025, aree di sosta (PDF)', url: 'https://www.comune.torino.it/media/3624' },
     { title: 'Comune di Torino: ordinanza 7144 del 26 novembre 2025, aree di sosta (PDF)', url: 'https://www.comune.torino.it/media/9884' },
+    { title: 'La Voce: il TAR blocca due assegnazioni, Lime continua a operare (31 ottobre 2026)', url: 'https://www.giornalelavoce.it/news/attualita/752099/monopattini-e-bici-elettriche-bufera-sul-maxi-bando-il-tar-blocca-due-assegnazioni-e-congela-l-arrivo-dei-nuovi-operatori.html' },
+    { title: 'Eco dalle Città: la delibera della Giunta sulla micromobilità in sharing (12 novembre 2026)', url: 'https://www.ecodallecitta.it/torino-mezzi-sharing-fine-free-floating/' },
+    { title: 'Il Post: a Torino i mezzi in sharing non si potranno più parcheggiare ovunque (11 novembre 2026)', url: 'https://www.ilpost.it/2026/11/11/torino-mezzi-sharing-parcheggio-free-floating/' },
     { title: 'Città metropolitana di Torino: approvata la graduatoria (30 luglio 2026)', url: 'https://www.cittametropolitana.torino.it/comunicazione/approvata-la-graduatoria-la-micromobilita-sharing' },
     { title: 'Città metropolitana di Torino: determinazione 3782 del 7 agosto 2026 (PDF)', url: 'https://www.cittametropolitana.torino.it/sites/default/files/pagina/allegati/trasporti/SHARING/DD%20n.3782%20del%2007.08.2026_Autorizzazione%20al%20servizio%20in%20sharing.pdf' },
     { title: 'Città metropolitana di Torino: avviso 65/2025 e disciplinare tecnico (Sintel)', url: 'https://www.sintel.regione.lombardia.it/eprocdata/auctionDetail.xhtml?id=209683928' },

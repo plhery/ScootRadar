@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'Monopattini in sharing a Palermo: operatori, orari in centro, parcheggio e multe nel 2026',
   lede: 'A Palermo i monopattini in sharing sono quelli di Dott e Lime, autorizzati dal Comune per cinque anni dal 2025: Bird, il terzo operatore, ha smesso di noleggiare in Italia il 30 novembre 2026. Il servizio funziona giorno e notte. Per noleggiarne uno scarichi l’app, ti iscrivi con un documento d’identità e una carta (servono 18 anni) e inquadri il QR code; il prezzo te lo mostra l’app prima dello sblocco. Il casco, obbligatorio per tutti, lo porti tu. In centro conta l’ora: su via Maqueda, tra via Cavour e piazza Bellini, e sul Cassaro i monopattini passano solo dalle 5 alle 10 del mattino.',
   published: '2026-10-13',
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   city: 'it:Palermo',
   sections: [
     {
@@ -74,7 +74,7 @@ const guide: Guide = {
             head: ['Mezzo', 'Il tuo monopattino', 'Quello in sharing'],
             rows: [
               ['Treni regionali Trenitalia, passante e Trinacria Express compresi', 'Gratis se piegato e spento, fino a 120×80×45 cm', 'No'],
-              ['Bus AMAT', 'Vietato da marzo 2021 (nota AMAT citata dai giornali)', 'No'],
+              ['Bus AMAT', 'Vietato da marzo 2021, con una nota del presidente dell’AMAT', 'No'],
             ],
           },
         },
@@ -139,7 +139,7 @@ const guide: Guide = {
     },
     {
       question: 'Ci sono monopattini a Mondello?',
-      answer: 'Sì: la [mappa di Palermo](map:it:Palermo) mostra Dott e Lime anche a Mondello; dove chiudere la corsa te lo dice l’app. D’estate, la domenica e nei festivi, sul lungomare pedonale conviene portarlo a mano.',
+      answer: 'Sì: la [mappa di Palermo](map:it:Palermo) mostra monopattini Lime anche a Mondello; dove chiudere la corsa te lo dice l’app. D’estate, la domenica e nei festivi, sul lungomare pedonale conviene portarlo a mano.',
     },
   ],
   sources: [
@@ -153,6 +153,7 @@ const guide: Guide = {
     { title: 'RomaToday: Bird saluta Roma e l’Italia, stop alle corse dal 30 novembre (30 novembre 2026)', url: 'https://www.romatoday.it/ristoranti/monopattini-bird-roma-stop-servizio-30-novembre.html' },
     { title: 'Dott: le città in cui opera, Palermo compresa (letta il 6 dicembre 2026)', url: 'https://ridedott.com/locations/' },
     { title: 'Trenitalia: bici e mezzi elettrici sui treni regionali', url: 'https://www.trenitalia.com/it/regionale/bici-e-mezzi-elettrici.html' },
+    { title: 'BlogSicilia: l’AMAT vieta i monopattini sugli autobus a Palermo (20 marzo 2021)', url: 'https://www.blogsicilia.it/palermo/amat-vieta-i-monopattini-sugli-autobus-a-palermo-protesta-consigliere-comunale/585656/' },
   ],
 };
 
