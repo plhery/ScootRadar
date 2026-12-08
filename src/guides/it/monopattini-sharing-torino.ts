@@ -100,7 +100,7 @@ const guide: Guide = {
         'A Torino valgono le regole nazionali, spiegate nella [guida alle regole del monopattino elettrico](guide:italian-rules). Quelle che contano per chi noleggia:',
         {
           table: {
-            caption: 'Le regole principali e le multe, a ottobre 2026',
+            caption: 'Le regole principali e le multe, a dicembre 2026',
             head: ['Regola', 'Cosa prevede', 'Multa'],
             rows: [
               ['Casco', 'Per tutti dal 14 dicembre 2024, anche in sharing', '50-250 euro'],
@@ -110,7 +110,8 @@ const guide: Guide = {
               ['Velocità', '20 km/h; 6 km/h nelle aree pedonali', '50-250 euro'],
               ['Passeggeri', 'Nessuno: una persona sola, senza oggetti né animali', '50-250 euro'],
               ['Di sera', 'Luci accese e giubbotto o bretelle retroriflettenti da mezz’ora dopo il tramonto', '50-250 euro'],
-              ['Alcol', 'Limite 0,5 g/l; oltre 0,8 g/l è reato', '543-2.170 euro tra 0,5 e 0,8 g/l'],
+              ['Alcol', 'Limite 0,5 g/l; oltre 0,8 g/l è reato', '543-2.170 euro tra 0,5 e 0,8 g/l; 800-3.200 euro e arresto fino a 6 mesi fino a 1,5 g/l; 1.500-6.000 euro e arresto da 6 mesi a 1 anno oltre 1,5 g/l'],
+              ['Telefono', 'Vietato usarlo alla guida', '250-1.000 euro; 350-1.400 euro se lo rifai entro due anni'],
               ['Sosta', 'Mai sul marciapiede, salvo nelle aree riservate ai monopattini', '41-168 euro'],
             ],
           },
@@ -131,7 +132,7 @@ const guide: Guide = {
         {
           list: [
             'Dott in Italia è partito da Torino, nel 2019, ha raccontato l’azienda a luglio 2026.',
-            'Dal 1° gennaio all’8 ottobre 2026 la polizia locale di Torino ha fatto quasi 12.000 multe ai monopattini, 43 al giorno; quasi una su due (46,7%) in Centro e Crocetta, secondo i dati presentati in Consiglio comunale.',
+            'Dal 1° gennaio all’8 ottobre 2026 la polizia locale di Torino ha fatto quasi 12.000 multe ai monopattini, 43 al giorno, ha detto in Consiglio comunale l’assessore alla Sicurezza; nella sua ripartizione per circoscrizione, quasi una su due (46,7%) era nella Circoscrizione 1, Centro e Crocetta.',
             'Negli stessi dati la prima causa di multa è la sosta: il 40,2% tra il 16 maggio e il 31 agosto 2026, davanti al casco (22%) e al contrassegno (14,9%).',
           ],
         },
@@ -176,6 +177,8 @@ const guide: Guide = {
     { title: 'TorinoCronaca: da Mappano a Torino Stura dal 26 ottobre (24 ottobre 2026)', url: 'https://www.torinocronaca.it/news/provincia/717196/in-provincia-arrivano-bici-e-monopattini-in-sharing-dal-26-ottobre-si-potra-arrivare-fino-a-torino-stura.html' },
     { title: 'TorinoCronaca: stop ai monopattini sotto i portici di via Roma (6 agosto 2026)', url: 'https://www.torinocronaca.it/news/torino/677260/stop-ai-monopattini-sotto-i-portici-controlli-della-polizia-locale-e-multe-in-via-roma.html' },
     { title: 'Quotidiano Piemontese: quasi 12 mila multe nel 2026 (12 ottobre 2026)', url: 'https://www.quotidianopiemontese.it/2026/10/12/multe-monopattini-elettrici-torino-2026/' },
+    { title: 'Codice della strada, art. 186: guida sotto l’influenza dell’alcool, testo vigente (Normattiva)', url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art186' },
+    { title: 'Codice della strada, art. 173: telefono e cuffie alla guida, testo vigente (Normattiva)', url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art173' },
     { title: 'Comune di Torino: regolamento del verde n. 317 (21 luglio 2026)', url: 'https://www.comune.torino.it/amministrazione/documenti-dati/documenti/n-317-regolamento-verde-pubblico-privato' },
     { title: 'Dott: condizioni generali per l’Italia', url: 'https://ridedott.com/it/termini-condizioni/italia/' },
     { title: 'GTT: regolamento di bus e tram', url: 'https://www.gtt.to.it/cms/linee-e-orari/torino-e-cintura/urbana/250-regolamento' },

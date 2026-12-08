@@ -145,7 +145,7 @@ const guide: Guide = {
         '**Lyon** n’autorise plus qu’un opérateur, Dott, depuis le 1er janvier 2025 : 18 ans minimum, vitesse bridée à 20 km/h, trottinettes immatriculées. Ses trottinettes sont sur la [carte de Lyon](map:fr:Lyon). Prix, casque et règles locales : voyez notre guide de la [trottinette électrique à Lyon](guide:lyon).',
         '**Bordeaux Métropole** a retenu Dott et Pony, 1 000 trottinettes chacun, du 1er novembre 2025 au 1er novembre 2029 : 18 ans minimum, départ et retour uniquement sur les près de 600 emplacements dédiés. [Voir Bordeaux sur la carte](map:fr:Bordeaux).',
         '**Métropole lilloise** : la ville de Lille n’autorise que des vélos en libre-service ; dans les autres communes de la Métropole, les trottinettes Lime se rendent dans l’une des près de 1 400 stations, et tant que la trottinette n’y est pas garée, la location continue d’être facturée.',
-        'Le 12 octobre 2026, la carte montrait aussi Lime et Voi à [Marseille](map:fr:Marseille), Voi à Grenoble et au Havre, Pony ou Bird dans des villes comme Angers, Perpignan ou Laval. Pour trouver la trottinette la plus proche, ouvrez [la carte](/map) : un bouton ouvre l’app de l’opérateur, où vous la déverrouillez et payez.',
+        'La carte montre aussi Lime et Voi à [Marseille](map:fr:Marseille), Voi à Grenoble et au Havre, Pony à Angers ou à Perpignan. Pour trouver la trottinette la plus proche, ouvrez [la carte](/map) : un bouton ouvre l’app de l’opérateur, où vous la déverrouillez et payez.',
         'En libre-service, c’est l’app qui décide où la location peut se terminer : hors zone, la facturation continue ou l’opérateur peut vous pénaliser.',
       ],
     },

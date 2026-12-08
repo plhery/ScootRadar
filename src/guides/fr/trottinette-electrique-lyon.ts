@@ -127,9 +127,9 @@ const guide: Guide = {
       blocks: [
         {
           list: [
-            '**Les collines.** Fourvière et la Croix-Rousse sont dans la zone Dott, avec des emplacements en haut, dont un à 55 m de la basilique. Dans les descentes, freinez tôt.',
+            '**Les collines.** Pour Fourvière et la Croix-Rousse, repérez dans l’app un emplacement en haut avant de monter. Dans les descentes, freinez tôt.',
             '**Les rails du tram.** Traversez-les le plus perpendiculairement possible, surtout sous la pluie.',
-            '**L’aéroport et le stade.** Lyon-Saint-Exupéry est bien au-delà de la zone Dott : prenez le Rhônexpress à la gare Part-Dieu. Pour le Groupama Stadium, à Décines, vérifiez dans l’app : le 12 octobre 2026, la zone publiée par Dott pour Lyon ne l’incluait pas.',
+            '**L’aéroport et le stade.** Pour Lyon-Saint-Exupéry, prenez le Rhônexpress à la gare Part-Dieu. Pour le Groupama Stadium, à Décines, vérifiez dans l’app si vous pouvez y terminer la location.',
           ],
         },
       ],
@@ -178,7 +178,7 @@ const guide: Guide = {
     { title: 'Ville de Lyon : les trottinettes en libre-service, présentation du service lyonnais (janvier 2025, publiée par le Cerema)', url: 'https://www.cerema.fr/fr/system/files?file=documents/2025/02/5_-_ville_de_lyon_-_trottinettes_en_libre_service.pdf' },
     { title: 'Ville de Lyon : Renforcement des contrôles des trottinettes électriques (3 juillet 2026)', url: 'https://www.lyon.fr/node/939328' },
     { title: 'Dott : conditions générales d’utilisation en France (mises à jour le 23 septembre 2025)', url: 'https://ridedott.com/fr/conditions-generales/france/' },
-    { title: 'Dott : flux de données public (GBFS) de Lyon, tarif au 6 novembre 2026, emplacements et zones', url: 'https://gbfs.api.ridedott.com/public/v2/lyon/' },
+    { title: 'Dott : flux de données public (GBFS) de Lyon, tarif', url: 'https://gbfs.api.ridedott.com/public/v2/lyon/' },
     { title: 'Vélo’v (Métropole de Lyon) : offres et tarifs', url: 'https://velov.grandlyon.com/fr/offers/groups' },
     { title: 'Visit Lyon : la trottinette Dott, communes desservies et stationnement', url: 'https://www.visiterlyon.com/sejourner/venir-et-se-deplacer-a-lyon/transport-et-transfert/dott' },
     { title: 'Lyon Capitale : « Faire toujours mieux », Dott renforce la sécurité de ses nouvelles trottinettes (4 mai 2026)', url: 'https://www.lyoncapitale.fr/actualite/faire-toujours-mieux-a-lyon-dott-renforce-la-securite-de-ses-nouvelles-trottinettes' },

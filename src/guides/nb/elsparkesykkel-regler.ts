@@ -40,7 +40,7 @@ const guide: Guide = {
       heading: 'Aldersgrense og hjelm på elsparkesykkel',
       blocks: [
         'Du må ha fylt **12 år** og ha «nødvendig ferdighet» for å kjøre elsparkesykkel. Det står i førerkortforskriften § 12-1.',
-        'Den 5. oktober 2026 foreslo regjeringen å heve aldersgrensen til **16 år**, fordi skadene blant barn og unge har økt kraftig fra 2024 til 2026. Statens vegvesen sendte forslaget på høring 5. november 2026, med høringsfrist 5. februar 2027.',
+        'Den 5. oktober 2026 foreslo regjeringen å heve aldersgrensen til **16 år**, fordi skadene blant barn og unge har økt kraftig fra 2024 til 2026. Statens vegvesen sendte forslaget på høring 5. november 2026, med høringsfrist 5. februar 2027. Som følge av forslaget foreslås det også å oppheve kravet om sykkelhjelm for førere under 15 år.',
         '**Forslaget er ikke vedtatt.** Det gjelder alle små elektriske motorvogner, også private elsparkesykler, og målet er at endringen kan gjelde fra våren 2027. Inntil videre gjelder 12 år. Flere operatører har egne, høyere grenser, se avsnittet om leie nedenfor.',
         'Er du under 15 år, skal du bruke en godkjent og CE-merket sykkelhjelm når du kjører. Fra 15 år er hjelmen frivillig, men Statens vegvesen anbefaler den for alle.',
         { note: 'Tolv personer døde i ulykker med elsparkesykkel i årene 2019–2024. Ingen av dem hadde hjelm, og Statens vegvesen mener at åtte av dem kunne ha overlevd med hjelm.' },
@@ -171,7 +171,7 @@ const guide: Guide = {
             ],
           },
         },
-        'Alle byene i tabellen finner du på kartet, for eksempel [Trondheim](map:no:Trondheim) og [Stavanger](map:no:Stavanger).',
+        'Byene i tabellen finner du på kartet når utleien er i gang, for eksempel [Stavanger](map:no:Stavanger) og [Kristiansand](map:no:Kristiansand).',
       ],
     },
   ],
