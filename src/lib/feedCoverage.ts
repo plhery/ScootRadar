@@ -68,11 +68,16 @@ const SYSTEM_SUFFIXES = [
  * of its pilot in February 2023, so neither is a town of the map any more. Bird Grenchen last
  * sent positions on 8 August 2026, and Bird's Bulle system has no vehicle feed: JM Fleets rents
  * its Bulle scooters in its own app now, which publishes none. With no other operator there,
- * Grenchen and Bulle left the map's towns on 15 October 2026. Check them again
- * (docs/coverage-gaps.md): Winterthur in 2028, the others in spring 2027.
+ * Grenchen and Bulle left the map's towns on 15 October 2026. Bird's own Zürich feed has listed
+ * the same one scooter, unchanged, since 21:41 UTC on 7 December 2026, as Bird's Swiss fleets
+ * emptied over that week; the list leaves out operators' own feeds (OPERATOR_SWISS_SYSTEMS) as
+ * well, so Bird Zürich isn't shown as down in a town its other operators serve. Check them again
+ * (docs/coverage-gaps.md): Bird Zürich on 4 January 2027, Winterthur in 2028, the others in
+ * spring 2027.
  */
 export const LEFT_OUT_SWISS_SYSTEMS: ReadonlySet<string> = new Set([
   'lime_winterthur', 'lime_zug', 'lime_wetzikon', 'bird-grenchen', 'bird-platform-partner-jmfleets-bulle',
+  'bird-zurich',
 ]);
 
 /**

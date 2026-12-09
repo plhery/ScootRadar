@@ -560,6 +560,15 @@ banned shared scooters, and feeds that were empty when checked.
     Bird's Bulle system lists none; Nyon's shared vehicles are Voi's e-bikes.
     Bird Grenchen and Bird Bulle are in `LEFT_OUT_SWISS_SYSTEMS`
     ([Data sources](../DATA_SOURCES.md#mobility-data)).
+  - Bird Zürich is left out of collection since 9 December 2026
+    (`bird-zurich` in `LEFT_OUT_SWISS_SYSTEMS`, which leaves out operators'
+    own feeds too). Its own feed (`mds.bird.co/gbfs/v2/public/zurich`) has
+    listed the same one scooter, its status unchanged, since 21:41 UTC on 7
+    December, after falling from 801 scooters at the end of November, as
+    Bird left dozens of markets. Read while frozen, it showed Bird as down
+    in Zürich views. Zürich keeps its other operators. Check it on 4 January
+    2027 with Bird's other towns, and take it out of the list if its feed
+    is back with ridden scooters.
   - Lichtensteig left the map's towns on 18 October 2026. Dott St. Gallen
     draws a zone there and lists 13 scooters, but from Friday 16 October at
     18:10 to Sunday 18 October at 03:30 twelve of them stayed at the same
@@ -2005,7 +2014,11 @@ entry under its date below.
   ([moto.it, 1 December 2026](https://www.moto.it/news/bye-bye-bird-la-societa-lascia-roma-e-abbandona-l-italia.html)).
   No notice found names Portugal, France or Switzerland, where Zürich's
   feed fell from 801 to 33 and Basel's from 203 to 30 (`bird-zurich`,
-  `bird-basel`, not silenced: sharedmobility.ch's copies). The 22 feeds'
+  `bird-basel`, Bird's own feeds on `mds.bird.co`). Zürich's then stopped
+  on 7 December at 21:41 UTC and is left out of collection since 9
+  December (see Switzerland, above); on 9 December Basel's listed one
+  disabled scooter, on time. On 4 January, put `bird-zurich` back if its
+  feed lists ridden scooters again. The 22 feeds'
   "feed empty" alerts, eight of them firing on 8 December, are silenced in
   Grafana until 4 January 2027, 08:00 UTC, and are read then with the twenty
   above; 138 guides name Bird.

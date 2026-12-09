@@ -440,7 +440,8 @@ const operatorSwissSystem = (id: string, provider: ProviderKey, discoveryUrl: st
 // Winterthur, Schaffhausen and Biel feeds have sent no position, there as on sharedmobility.ch,
 // and are skipped as inactive until they do. Lime publishes no feed of its own for Zürich, Basel
 // or Uster, nor JM Fleets for Bird's Biel partner system, which still come from the registry; while
-// Lime's are out of it its rider map stands in (withLimeStandby in server/swissAppMaps.ts).
+// Lime's are out of it its rider map stands in (withLimeStandby in server/swissAppMaps.ts). Those
+// in LEFT_OUT_SWISS_SYSTEMS are not read at all.
 const OPERATOR_SWISS_SYSTEMS: NationalSystem[] = [
   operatorSwissSystem('bird-zurich', 'bird', 'https://mds.bird.co/gbfs/v2/public/zurich/gbfs.json'),
   operatorSwissSystem('bird-basel', 'bird', 'https://mds.bird.co/gbfs/v2/public/basel/gbfs.json'),
@@ -449,7 +450,7 @@ const OPERATOR_SWISS_SYSTEMS: NationalSystem[] = [
   operatorSwissSystem('bird-schaffhausen', 'bird', 'https://mds.bird.co/gbfs/v2/public/schaffhausen/gbfs.json'),
   operatorSwissSystem('bird-biel', 'bird', 'https://mds.bird.co/gbfs/v2/public/biel/gbfs.json'),
   operatorSwissSystem('lime_opfikon', 'lime', 'https://data.lime.bike/api/partners/v2/gbfs/opfikon/gbfs.json'),
-];
+].filter(system => !LEFT_OUT_SWISS_SYSTEMS.has(system.id));
 
 export class ScooterFeedsUnavailableError extends Error {
   readonly failedSources: string[];

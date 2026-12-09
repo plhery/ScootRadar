@@ -481,8 +481,8 @@ describe('fetchScooters source health', () => {
     vi.stubGlobal('fetch', fetchMock);
 
     const feeds = independentCollectableFeeds().filter(feed => feed.source === 'national');
+    // Bird Zürich is in LEFT_OUT_SWISS_SYSTEMS, so its own feed isn't read either.
     expect(feeds.map(feed => [feed.id, feed.host, feed.provider])).toEqual([
-      ['national:bird-zurich', 'mds.bird.co', 'bird'],
       ['national:bird-basel', 'mds.bird.co', 'bird'],
       ['national:bird-kloten', 'mds.bird.co', 'bird'],
       ['national:bird-winterthur', 'mds.bird.co', 'bird'],
@@ -490,10 +490,10 @@ describe('fetchScooters source health', () => {
       ['national:bird-biel', 'mds.bird.co', 'bird'],
       ['national:lime_opfikon', 'data.lime.bike', 'lime'],
     ]);
-    const kloten = feeds[2];
+    const kloten = feeds.find(feed => feed.id === 'national:bird-kloten')!;
     expect(kloten.zoneSource).toEqual({ discoveryUrl: `${base}/gbfs.json`, baseUrl: `${base}/`, authenticated: false });
     expect((await kloten.collect()).vehicles).toEqual([expect.objectContaining({ provider: 'bird', lat: 47.45 })]);
-    expect(await feeds[3].collect()).toMatchObject({ vehicles: [], skipped: true });
+    expect(await feeds.find(feed => feed.id === 'national:bird-winterthur')!.collect()).toMatchObject({ vehicles: [], skipped: true });
     // sharedmobility.ch's contact header is for sharedmobility.ch alone.
     for (const [, init] of fetchMock.mock.calls as unknown as [string, RequestInit][]) {
       expect(new Headers(init.headers).has('Authorization')).toBe(false);
@@ -789,7 +789,7 @@ describe('fetchScooters source health', () => {
       const url = String(input);
       if (url === 'https://sharedmobility.ch/v2/gbfs') {
         return jsonResponse({
-          systems: ['lime_winterthur', 'lime_zug', 'lime_wetzikon', 'bird-grenchen', 'bird-platform-partner-jmfleets-bulle']
+          systems: ['lime_winterthur', 'lime_zug', 'lime_wetzikon', 'bird-grenchen', 'bird-platform-partner-jmfleets-bulle', 'bird-zurich']
             .map(id => ({ id, url: `https://sharedmobility.ch/v2/gbfs/${id}/gbfs` })),
         });
       }
