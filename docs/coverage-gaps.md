@@ -1673,7 +1673,9 @@ Bird and Spin towns, and `4858ada6`, Hopp Bahrain, both until 4 January 2027;
 `31666eff`, six Bolt towns and Lime Rochester, and `ca1073e9`, Lime Ostrava
 and České Budějovice and Bolt Rivne, both until 1 April 2027. A fifth,
 `94468526`, made on 10 December, holds Hopp Vestmannaeyjar and Húsavík until
-1 May 2027. Each has its entry under its date below.
+1 May 2027, and a sixth, `4e56145c`, made the same day, holds Bird Los
+Angeles's "feed stopped" alert until 4 January 2027. Each has its entry under
+its date below.
 
 - **Tuesday 1 December 2026:** Zeus's move to ATOM Mobility. Nothing had
   changed on 20 October 2026, nor on 10 November: the 26 ids still answered
@@ -2022,7 +2024,13 @@ and České Budějovice and Bolt Rivne, both until 1 April 2027. A fifth,
   feed lists ridden scooters again. The 22 feeds'
   "feed empty" alerts, eight of them firing on 8 December, are silenced in
   Grafana until 4 January 2027, 08:00 UTC, and are read then with the twenty
-  above; 138 guides name Bird.
+  above; 138 guides name Bird. Los Angeles's feed was still served on 10
+  December, with a status last updated at 16:38 UTC on 9 December and 12
+  scooters left, 7 of them available. Since then the cache's state for it has
+  gone back and forth between ok, expired and skipped, so its "feed stopped"
+  alert is silenced until 4 January too (`4e56145c`). It retires then with the
+  others; it is the fixture of two tests in
+  `src/lib/scooterSnapshots.overview.test.ts`.
 - **4 January 2027:** Hopp Bahrain (`hopp_bh_bahrain`), which listed 12 or 13
   scooters until 4 December 2026 and none since, its feed answering on time.
   No notice found. Its "feed empty" alert is silenced in Grafana until
