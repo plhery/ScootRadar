@@ -1671,8 +1671,9 @@ The "feed empty" alerts silenced on 8 December 2026 are four silences in
 Grafana (Alerting, Silences, created by `scootradar-lane`): `c16d1c0b`, 22
 Bird and Spin towns, and `4858ada6`, Hopp Bahrain, both until 4 January 2027;
 `31666eff`, six Bolt towns and Lime Rochester, and `ca1073e9`, Lime Ostrava
-and České Budějovice and Bolt Rivne, both until 1 April 2027. Each has its
-entry under its date below.
+and České Budějovice and Bolt Rivne, both until 1 April 2027. A fifth,
+`94468526`, made on 10 December, holds Hopp Vestmannaeyjar and Húsavík until
+1 May 2027. Each has its entry under its date below.
 
 - **Tuesday 1 December 2026:** Zeus's move to ATOM Mobility. Nothing had
   changed on 20 October 2026, nor on 10 November: the 26 ids still answered
@@ -2263,8 +2264,9 @@ entry under its date below.
   for winter pauses with no season published. Their "feed empty" alerts,
   České Budějovice's firing on 8 December, are silenced in Grafana until
   1 April 2027, 08:00 UTC, and are read again then as the entries above. Lime
-  Sibiu (`lime_ro_app_sibiu`, from 179 to none on 7 December) is not silenced:
-  look at it when its alert is due, on 10 December.
+  Sibiu (`lime_ro_app_sibiu`), which went from 179 to none on 7 December and
+  was left unsilenced, listed 160 scooters again from about 14:00 UTC on 9
+  December: nothing to do there.
 - **1 April 2027:** Hoppy Zakynthos (`hoppy_gr_zakynthos`, ATOM 2198). It
   fell from 33 scooters on 24 October 2026 to none by 27 October, 18:00 UTC,
   as its season ended ([Greek feeds](greek-scooter-feeds.md)), with Kos and
@@ -2416,6 +2418,14 @@ entry under its date below.
   Borås, Falun, Karlstad and Oulu (`ryde_app_se_boras`, `ryde_app_se_falun`,
   `ryde_app_se_karlstad`, `ryde_app_fi_oulu`). Their "feed empty" alerts are
   silenced in Grafana until 1 May 2027, 08:00 UTC, as the other northern towns.
+- **1 May 2027:** Hopp Vestmannaeyjar and Húsavík
+  (`hopp_is_vestmannaeyjar`, 14 scooters on 26 November 2026,
+  `hopp_is_husavik`, 2), empty by 7 and 6 December 2026, as Vík and
+  Sauðárkrókur above. Their feeds answer on time, empty; no notice found, so
+  they are taken for winter pauses with no season published. Their "feed
+  empty" alerts are silenced in Grafana until 1 May 2027, 08:00 UTC
+  (`94468526`). Those back by then give their dates, for a `seasonal` window
+  the next winter.
 - **1 May 2027:** Lime Blackfalds and Lime Lacombe (`lime_ca_app_blackfalds`,
   `lime_ca_app_lacombe`), empty since 28 October 2026. They held 12 and 11
   scooters on 27 October and none in the collection of 28 October about 16:30
