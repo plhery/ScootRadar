@@ -543,6 +543,27 @@
       ]
     },
     {
+      "id": "voi_it_app_241",
+      "provider": "voi",
+      "city": "Torino",
+      "center": [
+        45.0678,
+        7.6825
+      ],
+      "bounds": {
+        "south": 44.995,
+        "north": 45.138,
+        "west": 7.537,
+        "east": 7.749
+      },
+      "timeZone": "Europe/Rome",
+      "discoveryUrl": "https://api.voiapp.io/v2/rides/vehicles?zone_id=241&include_suggestion=false",
+      "voiAppZone": "241",
+      "aliases": [
+        "Turin"
+      ]
+    },
+    {
       "id": "ridemovi_it_parma",
       "country": "IT",
       "provider": "ridemovi",

@@ -57,6 +57,28 @@
       "voiAppZone": "187"
     },
     {
+      "id": "voi_dk_app_12",
+      "provider": "voi",
+      "city": "København",
+      "center": [
+        55.67594,
+        12.56553
+      ],
+      "bounds": {
+        "south": 55.613,
+        "north": 55.739,
+        "west": 12.441,
+        "east": 12.659
+      },
+      "timeZone": "Europe/Copenhagen",
+      "discoveryUrl": "https://api.voiapp.io/v2/rides/vehicles?zone_id=12&include_suggestion=false",
+      "voiAppZone": "12",
+      "aliases": [
+        "Copenhagen"
+      ],
+      "bikesOnly": true
+    },
+    {
       "id": "dott_dk_kobenhavn",
       "country": "DK",
       "provider": "dott",

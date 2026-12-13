@@ -51,7 +51,8 @@ Bikeshare, Veo's in Orlando, Pony's in Marseille), which count in no town's scoo
 Dott's and Voi's in Paris, then 16 more from Voi, Dott, Pony and Veo, from Nantes Métropole to Bend
 (docs/bikes-catalog-plan.md, "Built: towns of bikes alone"); and the app maps whose answers already hold them: Bolt, Voi
 (and since 1 December 2026 its zone in Dresden, read for its e-bikes alone, `bikesOnly`, in a town of Bolt's and RideMovi's
-scooters: docs/voi-app-map.md, "Dresden"),
+scooters: docs/voi-app-map.md, "Dresden", and from 13 December 2026 its zone in København, 3,192 e-bikes, the same
+way: "Torino and København"),
 Bird, Beam, JET (free-floating), Whoosh, Swing, GCOO, Alpaca, Kickgoing and Atom, and Lime's, whose views ask for
 its e-bikes beside its scooters in the same call since 30 November 2026, inside its scooter zones, since the evening of that
 day only for a group someone views with Bikes or Both, for three minutes after; and since the same day in Dresden, a region

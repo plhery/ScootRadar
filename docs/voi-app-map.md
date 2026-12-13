@@ -106,7 +106,22 @@ e-bikes, all of category `ebike`, and no scooter: `scootradar_feed_bikes`
 689, no `scootradar_feed_vehicles`, its state ok. The website, asked for
 bikes in central Dresden, showed 73 of them beside Lime's 160.
 
-## Validation and official access
+## Torino and København, December 2026
+
+Riders asked for Torino 13 times and Moncalieri 10 in the week to 13 December 2026, and København 25 times; the
+controller asked for both leads (ctl-2025). That evening, at about 21:00 UTC, the zone list (`/v1/gateway/zone-centers`)
+was read once more, through the cache's own session inside its container, with each zone near the two towns read once:
+152 zones, the authentication token unchanged, only ids, centres and counts kept.
+
+- **Torino, zone 241** (centre 45.06851, 7.6374, 3.9 km west of the city's): 788 scooters and no bike, from Collegno and
+  Grugliasco (7.5566) to the north of Moncalieri (45.0093) and the hills (7.7301). It held none on 24 October, before
+  the Città metropolitana's new service, which authorises Dott and Voi alone, started early in November. On the map as
+  `voi_it_app_241`, in Torino's town with its centre, its box the zone's spread plus about 1.5 km.
+- **København, zone 12** (centre 55.66519, 12.48534): 3,192 e-bikes and no scooter, from 55.6174 to 55.7346 and
+  12.4489 to 12.6516; Voi rents e-bikes there since May 2026. On the map as `voi_dk_app_12`, `bikesOnly` as Dresden's,
+  with København's centre and its spread plus about 500 m as its box.
+- Zones 7 (Malmö) and 281 (Lund), within 40 km of København, are on the map already, as `voi_se_app_7` and
+  `voi_se_app_281`: 634 scooters and 244 e-bikes, and 143 scooters, that evening.
 
 The session, parser and collection tests exercise concurrent renewal,
 rotation/restart, authentication failure, rate limiting, malformed replies,

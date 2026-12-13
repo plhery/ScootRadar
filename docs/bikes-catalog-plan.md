@@ -651,6 +651,27 @@ then, after the Netherlands', with data/luxembourgish-scooter-feeds.json:
 }
 ```
 
+### Held for the next release: Metro Bike Share (Desk [713])
+
+The user said yes to Desk [713] on 13 December 2026: Los Angeles's docked bike share, a brand the apps don't know,
+goes in the Indego way. Its entry in data/providers.json (`metro_bike_share`, `bikesOnly`, initials Mt, green
+#40851e, App Store 1121738367, `com.bicycletransit.MetroBikeShare`) is in from that day; its feed is held until both
+apps' release with it is live, then goes in data/american-scooter-feeds.json in one push. Read at about 20:30 UTC on
+13 December 2026:
+
+- **Feed:** `https://gbfs.bcycle.com/bcycle_lametro/gbfs.json` (GBFS 1.1, BCycle's system, as Indego's; no licence
+  stated), feed base `https://gbfs.bcycle.com/1/bcycle_lametro/`. 1,512 bikes at 225 stations, 221 renting, from
+  Santa Monica and the beach at Dockweiler to downtown and North Hollywood. Its rental_apps name the BCycle app, and
+  each station links www.bcycle.com/applink, which redirects to revolutionbts.com, so no link is taken and Open in
+  opens the Metro Bike Share app's store page; bikeshare.metro.net/app links that app on both stores.
+- **Entry:** id `metro_bike_share_us_los_angeles`, city Los Angeles, region CA, time zone America/Los_Angeles,
+  center Los Angeles's (34.0522, -118.2437), `bikesOnly` and `dockedBikes`. Box, the stations' spread plus about
+  500 m: south 33.924, north 34.1822, west -118.4968, east -118.22. Its 4 stations in Santa Monica (58 bikes that day)
+  fall in that town's box too; Culver City has none.
+- **Asked for:** Los Angeles 231 times and Santa Monica 67 in the week to 13 December 2026.
+- **Use counter:** its row is in "Rental taps by bike brand" (Feature use, panel 4) from the same day, 0 until the
+  release and the feed.
+
 ## Switched on: the held bike feeds
 
 The providers release 1.5.5 knows, whose feeds waited for it (above), were switched on in three pushes on the evening of

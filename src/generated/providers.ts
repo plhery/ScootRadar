@@ -78,6 +78,7 @@ const PROVIDER_DEFINITIONS = {
   vlille: { name: "V’lille", color: "#da381b", initial: "VL", app: { link: "https://www.ilevia.fr/v-lille", appStoreId: 429143032 }, bikesOnly: true },
   bixi: { name: "BIXI", color: "#e91101", initial: "BX", app: { link: "https://bixi.com/", appStoreId: 628543321 }, bikesOnly: true },
   indego: { name: "Indego", color: "#1f7ab9", initial: "In", app: { link: "https://www.rideindego.com/", appStoreId: 1071466134 }, bikesOnly: true },
+  metro_bike_share: { name: "Metro Bike Share", color: "#40851e", initial: "Mt", app: { link: "https://bikeshare.metro.net/", appStoreId: 1121738367 }, bikesOnly: true },
   mobi: { name: "Mobi by Rogers", color: "#da281c", initial: "Mo", app: { link: "https://www.mobibikes.ca/", appStoreId: 1076524221 }, bikesOnly: true },
   ovfiets: { name: "OV-fiets", color: "#937000", initial: "OV", app: { link: "https://www.ns.nl/ov-fiets", appStoreId: 370362301 }, bikesOnly: true },
   bluebike: { name: "Blue-bike", color: "#007dab", initial: "BB", app: { link: "https://blue-bike.be/", appStoreId: 6448990220 }, bikesOnly: true },
@@ -103,6 +104,7 @@ export const SWISS_PROVIDER_KEYS: readonly ProviderKey[] = ["bolt","bird","dott"
 
 const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: string[] }> = {
   bike_share_toronto: {"prefixes":["bike_share_toronto"]},
+  metro_bike_share: {"prefixes":["metro_bike_share"]},
   santander_cycles: {"prefixes":["santander_cycles"]},
   velo_antwerpen: {"prefixes":["velo_antwerpen"]},
   ride_mobility: {"prefixes":["ride_mobility"]},
@@ -377,6 +379,14 @@ export const RENTAL_LINK_POLICIES: Record<string, RentalLinkPolicy> = {
   // association files answer with redirects too: Open in opens the Indego app's store page. Its blue, #2184c8 on its
   // icon, is darkened a little to read under white initials (4.6 to 1).
   indego: { schemes: [], httpsHosts: [] },
+  // Metro Bike Share, Los Angeles Metro's docked bike share, runs on BCycle's system, as Indego does, and has an app of
+  // its own, Bicycle Transit Systems', which bikeshare.metro.net/app links. Its feed (GBFS 1.1,
+  // gbfs.bcycle.com/bcycle_lametro) names the BCycle app in rental_apps and links each station on
+  // www.bcycle.com/applink, which redirects to a page on revolutionbts.com: Open in opens the Metro Bike Share app's
+  // store page. Its green, #78d64a on its icon, is darkened to read under white initials (4.6 to 1), and its initials
+  // are Mt, as MiBici's, green too, are MB. Its feed is held until both apps carry the brand (Desk [713], 13 December
+  // 2026).
+  metro_bike_share: { schemes: [], httpsHosts: [] },
   // Mobi by Rogers, Vancouver's docked bike share, runs on Fifteen's system (Smoove), whose app it is. Its feed (GBFS
   // 2.2, gbfs.kappa.fifteen.eu) lists each bike, nearly all at their station, and gives bikes, stations and the app
   // alike a placeholder link, todo://app: Open in opens the app's store page. Its red is its icon's own (4.9 to 1).
