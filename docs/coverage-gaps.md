@@ -2336,6 +2336,16 @@ and Uster, until 4 January 2027. Each has its entry under its date below.
   while Dott Helsinki and Vantaa still serve. Their feeds answer, empty.
   Their "feed empty" alerts are silenced in Grafana until 1 April 2027, 08:00
   UTC (`d264e59f`), and are read again then as the entries above.
+- **1 April 2027:** Bolt's Estonian towns but Tallinn and Kuressaare, which
+  emptied from 10 to 13 December 2026: Viljandi (`bolt_ee_app_28`, from 144
+  scooters on 9 December), Haapsalu (`bolt_ee_app_27`, from 130), Pärnu
+  (`bolt_ee_app_6`, from 207), Tartu (`bolt_ee_app_2`, from 1,314 on 29
+  November to 1), Narva (`bolt_ee_app_16`, from 255 to 2) and Kohtla-Järve /
+  Jõhvi (`bolt_ee_app_477`, from 288 to 1), as Rakvere and Võru before them.
+  Tallinn (1,109, from 4,058 on 29 November) and Kuressaare (98) still serve.
+  Their feeds answer; no notice was found. Their "feed empty" alerts,
+  Viljandi's firing on 13 December, are silenced in Grafana until 1 April
+  2027, 08:00 UTC (`6eddd409`), and are read again then as the entries above.
 - **1 April 2027:** Hoppy Zakynthos (`hoppy_gr_zakynthos`, ATOM 2198). It
   fell from 33 scooters on 24 October 2026 to none by 27 October, 18:00 UTC,
   as its season ended ([Greek feeds](greek-scooter-feeds.md)), with Kos and
