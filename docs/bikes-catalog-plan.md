@@ -672,6 +672,31 @@ apps' release with it is live, then goes in data/american-scooter-feeds.json in 
 - **Use counter:** its row is in "Rental taps by bike brand" (Feature use, panel 4) from the same day, 0 until the
   release and the feed.
 
+### Held for the next release: the seven docked shares of Desk [716]
+
+The user answered Desk [716] "All seven" on 13 December 2026: seven docked bike shares in towns asked for 10 times or
+more, brands the apps don't know, go in as Metro Bike Share does. Their entries in data/providers.json are in from that
+day; their feeds are held until both apps' release with them is live, then go in their countries' catalogs in one push,
+with Metro Bike Share's. Each is `bikesOnly` and `dockedBikes` (HSL's `bikeStations` instead, below), and its row is in
+"Rental taps by bike brand" (Feature use, panel 4), 0 until then. Read at about 20:15 UTC on 13 December 2026; asked
+for in the week to 13 December, from docs/coverage-gaps.md.
+
+| Brand (key, initials, colour) | App (App Store, Google Play) | Feed | That evening | Planned entry and box (stations' spread plus about 500 m) |
+| --- | --- | --- | --- | --- |
+| Tugo (`tugo`, Tg, #216093, its logo's) | PBSC, which tugobikeshare.com links: 557237724, `pbsc.bikes` | `https://tucson.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json`, GBFS 3.0, with vehicle types | 240 bikes at 40 stations, all renting | `tugo_us_tucson`, Tucson, America/Phoenix; S 32.1982, N 32.2481, W -111.0118, E -110.9133. Tucson 40 |
+| Lundahoj (`lundahoj`, Lu, #bc591f from its icon's #ea6e26) | Lundahoj Official: 1614408734, `com.jcdecaux.vls.lund` | `https://api.cyclocity.fr/contracts/lund/gbfs/v3/gbfs.json`, GBFS 3.0, JCDecaux's open licence | 326 bikes at 25 stations, 24 renting; one station at 0, 0, which the box leaves out | `lundahoj_se_lund`, Lund, Europe/Stockholm; S 55.6859, N 55.7213, W 13.1644, E 13.2257. Lund 37 |
+| Bublr Bikes (`bublr`, Bl, #127fa3 from its logo's #1ab7ea) | BCycle, which its feed and bublrbikes.org name: 371185597, `com.bcycle` | `https://gbfs.bcycle.com/bcycle_bublr/gbfs.json`, GBFS 1.1, feed base `https://gbfs.bcycle.com/1/bcycle_bublr/`, as Indego's | 749 bikes at 165 stations, all renting; its applink stations redirect, so no link | `bublr_us_milwaukee`, Milwaukee, America/Chicago; S 42.9837, N 43.1046, W -88.0496, E -87.8660. Milwaukee 23 |
+| Careem BIKE (`careem_bike`, Ca, #00493e, its icon's dark green) | Careem: 592978487, `com.careem.acma`; stations link `careem://bike.careem.com/station?id=` | `https://careem.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json`, GBFS 3.0, with vehicle types | 1,730 e-bikes at 227 stations, all renting, in Dubai alone | `careem_bike_ae_dubai`, Dubai, Asia/Dubai; S 24.8446, N 25.3124, W 55.1225, E 55.4820. Dubai 11 |
+| HSL city bikes (`hsl_city_bikes`, HS, #0179c8 from the HSL app's #017ac9) | HSL: 1340229182, `fi.hsl.app` (sign-up; a bike is unlocked at its station) | `https://gbfs.theta.fifteen.eu/gbfs/2.2/helsinki/en/gbfs.json`, GBFS 2.2, Fifteen's, ODbL, with each bike in free_bike_status, as Mobi's | none at its 456 stations: its season is 1 April to 31 October, and Vantaa's is suspended for 2026 to 2028 | `hsl_city_bikes_fi_helsinki`, Helsinki and Espoo, Europe/Helsinki, `bikeStations` as Mobi's; S 60.1430, N 60.2853, W 24.7123, E 25.1684. Helsinki 110 |
+| Malmö by bike (`malmo_by_bike`, Ma, #003f24, its icon's) | Malmö by bike: 1087062544, `com.smartbikeapp.malmo` | no GBFS: `https://rider.api.urbansharing.com/systems/bmo-malmo/dock-groups`, the list its site's map reads, read by `urbanSharingDockGroups` (src/lib/urbanSharingDockGroups.ts) | 819 bikes at 95 stations active and online; 4 more in "testing", depots and a test rig, left out | `malmo_by_bike_se_malmo`, Malmö, Europe/Stockholm, `urbanSharingDockGroups`; S 55.5444, N 55.6212, W 12.9065, E 13.0600. Malmö 85 |
+| Le Vélo par TBM (`le_velo_tbm`, LV, #e2007a, infotbm.com's for Le Vélo) | TBM mobilités, which unlocks a bike from the phone: 1492096341, `com.infotbm.tbm` | Bordeaux Métropole's open dataset `ci_vcub_p`, Licence Ouverte: `https://datahub.bordeaux-metropole.fr/api/explore/v2.1/catalog/datasets/ci_vcub_p/exports/json?select=ident,nom,etat,nbplaces,nbvelos,nbelec,nbclassiq,mdate,geo_point_2d`, read by `bordeauxVcub` (src/lib/bordeauxVcub.ts); its GBFS is Mecatran's, with a key in the address | 1,637 bikes, 609 electric, at 220 stations, 2 in maintenance | `le_velo_tbm_fr_bordeaux`, Bordeaux, Europe/Paris, `bordeauxVcub`; S 44.7772, N 44.9023, W -0.6661, E -0.5042, with Mérignac, Talence, Pessac and Bègles. Bordeaux 36 |
+
+At switch-on, beside the entries: DATA_SOURCES.md names each source and its licence (JCDecaux's for Lund, the ODbL for
+HSL's, the Licence Ouverte for Bordeaux's, and Urban Sharing's rider API, which states none), and the countries'
+attributions in data/countries.json take those that ask for one; `npm run check:catalogs` reads the two readers' sources
+as the cache does (scripts/check-french-feeds.mjs). Both readers count an answer whose shape they don't know, which
+"ScootRadar source changed shape" reports (docs/OBSERVABILITY.md); their tests read a saved sample of each.
+
 ## Switched on: the held bike feeds
 
 The providers release 1.5.5 knows, whose feeds waited for it (above), were switched on in three pushes on the evening of

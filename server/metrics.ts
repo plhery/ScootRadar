@@ -54,6 +54,8 @@ interface MetricsSources {
   limeAddressHeld?: () => { requests: number; ms: number };
   /** RideMovi vehicles of a type the cache does not know, left off the map, by type (ridemoviUnknownTypes). */
   ridemoviUnknownTypes?: () => ReadonlyMap<string, number>;
+  /** Answers of a docked share's own station list whose shape its reader does not know, by reader (src/lib/sourceShape.ts). */
+  sourceShapeErrors?: () => ReadonlyMap<string, number>;
   /** Pricing plans fetched again for scooters naming plans they did not list, by outcome. */
   planRefreshes?: () => Record<string, number>;
   /** How full the cache of operators' documents is, and how many it dropped to make room. */
@@ -398,6 +400,11 @@ export function createSnapshotMetrics(version = 'local', sources: MetricsSources
         metric('scootradar_ridemovi_unknown_vehicles_total', 'counter',
           'RideMovi vehicles of a type the cache does not know, by type, left off the map: each still counts towards what its reply vouches for, and its type should be looked at (docs/ridemovi-app-map.md).',
           [...sources.ridemoviUnknownTypes()].map(([type, count]): [Labels, number] => [{ type }, count]));
+      }
+      if (sources.sourceShapeErrors) {
+        metric('scootradar_source_shape_errors_total', 'counter',
+          'Answers of a docked share\'s own station list, where it has no GBFS feed we read (Malmö by bike\'s, Le Vélo par TBM\'s), whose shape its reader does not know, by reader: its owner changed it, and the reader needs looking at (src/lib/sourceShape.ts).',
+          [...sources.sourceShapeErrors()].map(([reader, count]): [Labels, number] => [{ reader }, count]));
       }
       if (sources.planRefreshes) {
         metric('scootradar_pricing_plan_refreshes_total', 'counter',

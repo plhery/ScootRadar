@@ -28,6 +28,7 @@ import { createFeedStateLog, expiredBeside, expiredReportDelay, feedState, resto
 import { createSnapshotMetrics } from './metrics';
 import { createVisitorLedger } from './visitorLedger';
 import { townAt } from '../src/lib/catalogCoverage';
+import { sourceShapeErrors } from '../src/lib/sourceShape';
 import { createPublicVehicleIds, readPublicVehicleIds, writePublicVehicleIds } from './publicVehicleIds';
 import { discoverOnceMore, registerFeedDefinitions } from './feedDefinitions';
 import { initErrorReporting, reportDiscoveryFailing, reportedWorkerSilence, reportError, reportFeedExpired, reportWorkerSilent,
@@ -253,7 +254,7 @@ const metrics = createSnapshotMetrics(process.env.SOURCE_COMMIT, { cadence, visi
       boltMapRequests.metadata + birdMapRequests.metadata + jetRiderMapRequests.metadata,
   }),
   planRefreshes: () => planRefreshCounts,
-  limeAccountRequests, limeAddressHeld, ridemoviUnknownTypes: () => ridemoviUnknownTypes,
+  limeAccountRequests, limeAddressHeld, ridemoviUnknownTypes: () => ridemoviUnknownTypes, sourceShapeErrors,
   upstreamCache: () => ({ entries: upstreamJsonCache.size, capacity: upstreamJsonCache.capacity,
     evictions: upstreamJsonCache.evictions }) });
 const server = createSnapshotServer({ rydeBridge, rydeViews, snapshot: () => snapshot,

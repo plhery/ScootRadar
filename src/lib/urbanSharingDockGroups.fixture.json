@@ -1,0 +1,234 @@
+{
+  "data": [
+    {
+      "id": 9433,
+      "createdAt": "2016-03-30T10:13:00.000Z",
+      "updatedAt": "2026-10-14T06:52:18.570Z",
+      "type": "physical",
+      "state": "active",
+      "online": true,
+      "name": "035",
+      "title": "035 - Kronprinsen",
+      "subtitle": "Nils Perssons plan",
+      "address": "Nils Perssons plan",
+      "availabilityInfo": {
+        "totalDocks": 24,
+        "virtualDocks": 0,
+        "availableVirtualDocks": 0,
+        "physicalDocks": 24,
+        "availablePhysicalDocks": 8,
+        "availableDocks": 8,
+        "unavailableDocks": 1,
+        "availableVehicles": 14,
+        "reservedVehicles": 0,
+        "unavailableVehicles": 1,
+        "availableVehicleCategories": [
+          {
+            "count": 14,
+            "category": "bike"
+          }
+        ],
+        "reservedVehicleCategories": [
+          {
+            "count": 0,
+            "category": "bike"
+          }
+        ],
+        "unavailableVehicleCategories": [
+          {
+            "count": 1,
+            "category": "bike"
+          }
+        ],
+        "brokenDocks": 1,
+        "brokenVehicles": 1,
+        "jammedVehicles": 0,
+        "damagedVehicles": 1,
+        "docksWithVehicles": 15,
+        "virtuallyDockedVehicles": 0,
+        "virtualOverflowAllowed": false
+      },
+      "geometry": {
+        "center": {
+          "type": "Point",
+          "coordinates": [
+            12.986181,
+            55.5990581
+          ]
+        }
+      }
+    },
+    {
+      "id": 9421,
+      "createdAt": "2016-03-30T10:13:00.000Z",
+      "updatedAt": "2026-11-03T11:37:24.406Z",
+      "type": "physical",
+      "state": "active",
+      "online": true,
+      "name": "022",
+      "title": "022 - Isbergs gata",
+      "subtitle": "Dockplatsen",
+      "address": "Dockplatsen",
+      "availabilityInfo": {
+        "totalDocks": 24,
+        "virtualDocks": 0,
+        "availableVirtualDocks": 0,
+        "physicalDocks": 24,
+        "availablePhysicalDocks": 16,
+        "availableDocks": 16,
+        "unavailableDocks": 0,
+        "availableVehicles": 8,
+        "reservedVehicles": 0,
+        "unavailableVehicles": 0,
+        "availableVehicleCategories": [
+          {
+            "count": 6,
+            "category": "bike"
+          },
+          {
+            "count": 2,
+            "category": "ebike"
+          },
+          {
+            "count": 1,
+            "category": "cargo"
+          }
+        ],
+        "reservedVehicleCategories": [
+          {
+            "count": 0,
+            "category": "bike"
+          }
+        ],
+        "unavailableVehicleCategories": [
+          {
+            "count": 0,
+            "category": "bike"
+          }
+        ],
+        "brokenDocks": 0,
+        "brokenVehicles": 0,
+        "jammedVehicles": 0,
+        "damagedVehicles": 0,
+        "docksWithVehicles": 8,
+        "virtuallyDockedVehicles": 0,
+        "virtualOverflowAllowed": false
+      },
+      "geometry": {
+        "center": {
+          "type": "Point",
+          "coordinates": [
+            12.990169907,
+            55.614592044
+          ]
+        }
+      }
+    },
+    {
+      "id": 9408,
+      "createdAt": "2016-03-30T10:13:00.000Z",
+      "updatedAt": "2026-10-26T10:16:32.445Z",
+      "type": "physical",
+      "state": "active",
+      "online": false,
+      "name": "005",
+      "title": "005 - Stortorget",
+      "subtitle": "Stortorget 6",
+      "address": "Stortorget 6",
+      "availabilityInfo": {
+        "totalDocks": 24,
+        "virtualDocks": 0,
+        "availableVirtualDocks": 0,
+        "physicalDocks": 24,
+        "availablePhysicalDocks": 18,
+        "availableDocks": 18,
+        "unavailableDocks": 2,
+        "availableVehicles": 0,
+        "reservedVehicles": 0,
+        "unavailableVehicles": 4,
+        "availableVehicleCategories": [
+          {
+            "count": 0,
+            "category": "bike"
+          }
+        ],
+        "reservedVehicleCategories": [
+          {
+            "count": 0,
+            "category": "bike"
+          }
+        ],
+        "unavailableVehicleCategories": [
+          {
+            "count": 4,
+            "category": "bike"
+          }
+        ],
+        "brokenDocks": 2,
+        "brokenVehicles": 4,
+        "jammedVehicles": 0,
+        "damagedVehicles": 4,
+        "docksWithVehicles": 4,
+        "virtuallyDockedVehicles": 0,
+        "virtualOverflowAllowed": false
+      },
+      "geometry": {
+        "center": {
+          "type": "Point",
+          "coordinates": [
+            12.999797,
+            55.606473
+          ]
+        }
+      }
+    },
+    {
+      "id": 9450,
+      "createdAt": "2017-08-09T07:44:00.000Z",
+      "updatedAt": "2026-11-06T08:00:53.975Z",
+      "type": "physical",
+      "state": "testing",
+      "online": false,
+      "name": "MalmoLager",
+      "title": "MalmoLager - MalmoLager",
+      "subtitle": null,
+      "address": null,
+      "availabilityInfo": {
+        "totalDocks": 3,
+        "virtualDocks": 0,
+        "availableVirtualDocks": 0,
+        "physicalDocks": 3,
+        "availablePhysicalDocks": 0,
+        "availableDocks": 0,
+        "unavailableDocks": 3,
+        "availableVehicles": 3,
+        "reservedVehicles": 0,
+        "unavailableVehicles": 0,
+        "availableVehicleCategories": [
+          {
+            "count": 3,
+            "category": "bike"
+          }
+        ],
+        "reservedVehicleCategories": [],
+        "unavailableVehicleCategories": [],
+        "brokenDocks": 3,
+        "brokenVehicles": 0,
+        "jammedVehicles": 0,
+        "damagedVehicles": 0,
+        "docksWithVehicles": 0,
+        "virtuallyDockedVehicles": 0,
+        "virtualOverflowAllowed": false
+      },
+      "geometry": {
+        "center": {
+          "type": "Point",
+          "coordinates": [
+            13.03145,
+            55.59717
+          ]
+        }
+      }
+    }
+  ]
+}

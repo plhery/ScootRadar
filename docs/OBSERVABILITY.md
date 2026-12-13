@@ -269,6 +269,13 @@ those not from sharedmobility.ch (see [Empty feeds](#empty-feeds)):
   vehicle of an unknown type" at most once an hour for each; look the type up and add
   it ([RideMovi](ridemovi-app-map.md)). Until 30 November 2026 such a vehicle failed
   its town's whole sweep. Since 30 November 2026.
+- `scootradar_source_shape_errors_total{reader}`: answers of a docked share's own station
+  list, where it has no GBFS feed we read, whose shape its reader does not know: its list
+  gone, or a field renamed so that no station reads (`src/lib/sourceShape.ts`). Readers
+  `urbansharing-dock-groups` (Malmö by bike, Urban Sharing's rider API) and
+  `bordeaux-vcub` (Le Vélo par TBM, Bordeaux Métropole's dataset `ci_vcub_p`), each at 0
+  from the start. Both feeds are held until both apps carry their brands (Desk [716];
+  docs/bikes-catalog-plan.md), so it stays at 0 until then. Since 13 December 2026.
 - `scootradar_pricing_plan_refreshes_total{outcome="listed|unlisted"}`: a feed's
   pricing plans fetched again because a scooter named a plan they did not list, as
   Lime's do when its rate changes; `unlisted` if one is still missing afterwards or the
@@ -582,6 +589,7 @@ The alert rules:
 | ScootRadar Ryde bridge stopped | the Ryde bridge worker on the Mac has said it is held, for any reason, for 15 minutes; or has asked the cache for no job for 30 minutes; or jobs were queued and none was completed for 45 minutes. Sent to Telegram, and it keeps firing until the bridge reads a map again (see below) |
 | ScootRadar Ryde session expired | the Ryde bridge worker has said for 5 minutes that it is held as SessionExpired: Ryde's session on the Mac has ended and needs the user's sign-in (docs/ryde-bridge.md, Desk 490). A warning in Grafana only; "Ryde bridge stopped" counts the same hold and notifies after 15 minutes |
 | ScootRadar feed discovery stale | no successful discovery for 2 hours |
+| ScootRadar source changed shape | a reader of a docked share's own station list (Malmö by bike's, Le Vélo par TBM's) did not know the shape of its answer twice or more in an hour, for 10 minutes (`scootradar_source_shape_errors_total`); one alert per reader, a warning in Grafana only. The source changed without a word: read it by hand, mend the reader and its saved sample, deploy the cache |
 | ScootRadar cache restarting | one build has restarted more than three times in an hour (a deploy is not counted) |
 | ScootRadar cache memory high | over 2.7 GB, or a V8 heap over 2.1 GB, for 15 minutes (the container's limit is 3072 MiB, of which the cache gives the heap 2304 MiB, and the heap runs out first) |
 | ScootRadar Geoapify near its daily limit | address searches sent Geoapify over 2,400 requests in 24 hours (its free plan allows 3,000 a day); a rolling day, so it fires no later than the calendar day does |

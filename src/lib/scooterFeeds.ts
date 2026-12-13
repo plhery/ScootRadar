@@ -30,6 +30,8 @@ import {
   type DockedStationInformation, type DockedStationStatus,
 } from '@/lib/dockedBikes';
 import { bikePointStations, bikePointTime, validateBikePoints } from '@/lib/tflBikePoint';
+import { dockGroupStations, validateDockGroups } from '@/lib/urbanSharingDockGroups';
+import { validateVcubStations, vcubStations, vcubTime } from '@/lib/bordeauxVcub';
 import { validateVelospotStations, velospotStations } from '@/lib/velospotStations';
 import { systemServesPoint } from '@/lib/townOutlines';
 import type { MapBounds, Vehicle } from '@/lib/types';
@@ -1482,6 +1484,8 @@ async function fetchRegionalSystemFeeds(
 ): Promise<SourceVehicles> {
   if (system.tflBikePoint) return fetchBikePointVehicles(system, query, bounds);
   if (system.velospotStations) return fetchVelospotStationBikes(system, query, bounds);
+  if (system.urbanSharingDockGroups) return fetchDockGroupBikes(system, query, bounds);
+  if (system.bordeauxVcub) return fetchVcubBikes(system, query, bounds);
   const baseUrl = feedBase(system);
   const discovery = await fetchJson<DiscoveryFeed>(system.discoveryUrl, {
     validate: validateDiscovery,
@@ -1717,6 +1721,54 @@ async function fetchVelospotStationBikes(
   const { vehicles, places } = dockedShare(system, information, status, new Set(), DOCKED_TYPES_BY_ID);
   return {
     observedAt: result.fetchedAt,
+    vehicles: filterVehicles(system.id, vehicles, DOCKED_TYPES_BY_ID, { ...query, bounds }, NO_PLANS, undefined, undefined, places)
+      .filter(vehicle => systemServesPoint(system, vehicle.lat, vehicle.lng) && isBike(vehicle)),
+    stale: result.stale,
+    stations: [...places.values()],
+  };
+}
+
+/**
+ * A docked share read from Urban Sharing's rider API (urbanSharingDockGroups), Malmö by bike: one request, its
+ * discoveryUrl, lists every dock group with its bikes by category and empty docks, read as a GBFS docked share's station
+ * feeds (src/lib/urbanSharingDockGroups.ts). It gives no time: its stations are as of when it was read, as Velospot's.
+ */
+async function fetchDockGroupBikes(
+  system: RegionalScooterSystem,
+  query: FeedQuery,
+  bounds: MapBounds
+): Promise<SourceVehicles> {
+  const result = await fetchJson<unknown>(system.discoveryUrl, { validate: validateDockGroups, revalidate: STATUS_REVALIDATE_SECONDS });
+  const { information, status } = dockGroupStations(result.data);
+  const { vehicles, places } = dockedShare(system, information, status, new Set(), DOCKED_TYPES_BY_ID);
+  return {
+    observedAt: result.fetchedAt,
+    vehicles: filterVehicles(system.id, vehicles, DOCKED_TYPES_BY_ID, { ...query, bounds }, NO_PLANS, undefined, undefined, places)
+      .filter(vehicle => systemServesPoint(system, vehicle.lat, vehicle.lng) && isBike(vehicle)),
+    stale: result.stale,
+    stations: [...places.values()],
+  };
+}
+
+/**
+ * A docked share read from Bordeaux Métropole's open dataset of its stations (bordeauxVcub), Le Vélo par TBM: one request,
+ * its discoveryUrl, exports every station with its bikes, e-bikes and empty docks, read as a GBFS docked share's station
+ * feeds (src/lib/bordeauxVcub.ts). Its time is the dataset's last update, and it fails, as a GBFS share's out-of-date
+ * station status does, when that is too old.
+ */
+async function fetchVcubBikes(
+  system: RegionalScooterSystem,
+  query: FeedQuery,
+  bounds: MapBounds
+): Promise<SourceVehicles> {
+  const result = await fetchJson<unknown>(system.discoveryUrl, {
+    validate: value => { validateVcubStations(value); statusObservedAt(vcubTime(value)); },
+    revalidate: STATUS_REVALIDATE_SECONDS,
+  });
+  const { information, status } = vcubStations(result.data);
+  const { vehicles, places } = dockedShare(system, information, status, new Set(), DOCKED_TYPES_BY_ID);
+  return {
+    observedAt: fetchedStatusObservedAt({ data: status, failure: result.failure }),
     vehicles: filterVehicles(system.id, vehicles, DOCKED_TYPES_BY_ID, { ...query, bounds }, NO_PLANS, undefined, undefined, places)
       .filter(vehicle => systemServesPoint(system, vehicle.lat, vehicle.lng) && isBike(vehicle)),
     stale: result.stale,

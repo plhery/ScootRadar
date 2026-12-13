@@ -91,6 +91,13 @@ const PROVIDER_DEFINITIONS = {
   lovelo: { name: "Lovélo", color: "#a10d59", initial: "Lo", app: { link: "https://lovelolibreservice.fr/", appStoreId: 6448919282 }, bikesOnly: true },
   verona_bike: { name: "Verona Bike", color: "#004c92", initial: "VB", app: { link: "https://bikeverona.it/", appStoreId: 1495050516 }, bikesOnly: true },
   oslo_bysykkel: { name: "Oslo Bysykkel", color: "#0072e4", initial: "OB", app: { link: "https://oslobysykkel.no/", appStoreId: 1092618048 }, bikesOnly: true },
+  tugo: { name: "Tugo", color: "#216093", initial: "Tg", app: { link: "https://tugobikeshare.com/", appStoreId: 557237724 }, bikesOnly: true },
+  lundahoj: { name: "Lundahoj", color: "#bc591f", initial: "Lu", app: { link: "https://www.lundahoj.se/", appStoreId: 1614408734 }, bikesOnly: true },
+  bublr: { name: "Bublr Bikes", color: "#127fa3", initial: "Bl", app: { link: "https://bublrbikes.org/", appStoreId: 371185597 }, bikesOnly: true },
+  careem_bike: { name: "Careem BIKE", color: "#00493e", initial: "Ca", app: { link: "https://www.careem.com/en-AE/bike/", appStoreId: 592978487 }, bikesOnly: true },
+  hsl_city_bikes: { name: "HSL city bikes", color: "#0179c8", initial: "HS", app: { link: "https://www.hsl.fi/en/citybikes", appStoreId: 1340229182 }, bikesOnly: true },
+  malmo_by_bike: { name: "Malmö by bike", color: "#003f24", initial: "Ma", app: { link: "https://www.malmobybike.se/", appStoreId: 1087062544 }, bikesOnly: true },
+  le_velo_tbm: { name: "Le Vélo par TBM", color: "#e2007a", initial: "LV", app: { link: "https://www.infotbm.com/fr/le-velo-conseils-utilisation", appStoreId: 1492096341 }, bikesOnly: true },
 } as const;
 
 export type ProviderKey = keyof typeof PROVIDER_DEFINITIONS;
@@ -107,13 +114,17 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   metro_bike_share: {"prefixes":["metro_bike_share"]},
   santander_cycles: {"prefixes":["santander_cycles"]},
   velo_antwerpen: {"prefixes":["velo_antwerpen"]},
+  hsl_city_bikes: {"prefixes":["hsl_city_bikes"]},
   ride_mobility: {"prefixes":["ride_mobility"]},
   oslo_bysykkel: {"prefixes":["oslo_bysykkel"]},
+  malmo_by_bike: {"prefixes":["malmo_by_bike"]},
   hellocycling: {"prefixes":["hellocycling"]},
   velotoulouse: {"prefixes":["velotoulouse"]},
   ovfiets: {"prefixes":["ns_ov_fiets"]},
   dublinbikes: {"prefixes":["dublinbikes"]},
   verona_bike: {"prefixes":["verona_bike"]},
+  careem_bike: {"prefixes":["careem_bike"]},
+  le_velo_tbm: {"prefixes":["le_velo_tbm"]},
   kickgoing: {"prefixes":["kickgoing_"]},
   ecobici: {"prefixes":["ecobici_mx"]},
   ba_ecobici: {"prefixes":["ba_ecobici"]},
@@ -129,6 +140,7 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   flamingo: {"prefixes":["flamingo"]},
   ridemovi: {"prefixes":["ridemovi"]},
   cooltra: {"prefixes":["cooltra_"]},
+  lundahoj: {"prefixes":["lundahoj"]},
   elerent: {"prefixes":["elerent"]},
   whoosh: {"prefixes":["whoosh_"]},
   alpaca: {"prefixes":["alpaca_"]},
@@ -165,6 +177,7 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   velov: {"prefixes":["velov"]},
   mobi: {"prefixes":["mobi_"]},
   veloh: {"prefixes":["veloh"]},
+  bublr: {"prefixes":["bublr"]},
   bolt: {"prefixes":["bolt"]},
   bird: {"prefixes":["bird"]},
   dott: {"prefixes":["dott"]},
@@ -181,6 +194,7 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   luup: {"prefixes":["luup"]},
   jet: {"prefixes":["jet_"]},
   bixi: {"prefixes":["bixi"]},
+  tugo: {"prefixes":["tugo"]},
   voi: {"prefixes":["voi"]},
   veo: {"prefixes":["veo"]},
 };
@@ -451,4 +465,50 @@ export const RENTAL_LINK_POLICIES: Record<string, RentalLinkPolicy> = {
   // rental_apps gives, oslobysykkel://stations/ and the station's id; without the app, its store page opens. Its blue,
   // #0073e6 on its icon, is darkened a shade to read under white initials (4.6 to 1).
   oslo_bysykkel: { schemes: ["oslobysykkel"], httpsHosts: [] },
+  // Tugo, Tucson's docked bike share, runs on PBSC's system (Lyft Urban Solutions) and is rented in PBSC's own app,
+  // which tugobikeshare.com links on both stores. Its feed (GBFS 3.0, tucson.publicbikesystem.net) names no app and
+  // links no station: Open in opens the PBSC app's store page. Its blue is its logo's (6.7 to 1). Its feed is held
+  // until both apps carry the brand (Desk [716], 13 December 2026).
+  tugo: { schemes: [], httpsHosts: [] },
+  // Lundahoj, Lund's docked bike share, is JCDecaux's and has an app of its own, Lundahoj Official, which lundahoj.se
+  // links on both stores. Its feed (GBFS 3.0, api.cyclocity.fr/contracts/lund, under JCDecaux's open licence) names no
+  // app and links no station: Open in opens the app's store page. Its orange, #ea6e26 on its icon, is darkened to read
+  // under white initials (4.6 to 1). Its feed is held until both apps carry the brand (Desk [716], 13 December 2026).
+  lundahoj: { schemes: [], httpsHosts: [] },
+  // Bublr Bikes, Milwaukee's docked bike share, runs on BCycle's system and is rented in the BCycle app, which its
+  // feed's rental_apps and bublrbikes.org name on both stores. Its feed (GBFS 1.1, gbfs.bcycle.com/bcycle_bublr) links
+  // each station on www.bcycle.com/applink, which redirects to a page on revolutionbts.com, as Indego's does: no link
+  // is taken, and Open in opens the BCycle app's store page. Its blue, #1ab7ea on its logo, is darkened to read under
+  // white initials (4.6 to 1), and its initials are Bl, as Binbin's are Bb and BUBI's Bu. Its feed is held until both
+  // apps carry the brand (Desk [716], 13 December 2026).
+  bublr: { schemes: [], httpsHosts: [] },
+  // Careem BIKE, Dubai's docked e-bike share, Careem's on PBSC's system (Lyft Urban Solutions), is rented in the Careem
+  // app, which its feed's rental_apps and careem.com/en-AE/bike name on both stores. Its feed (GBFS 3.0,
+  // careem.publicbikesystem.net) links each station to the app by careem://bike.careem.com/station and the station's
+  // id; without the app, its store page opens. Its green is the dark one of its icon (10.4 to 1): its bright green,
+  // #01e783, would read under white initials only darkened to Bike Share Toronto's and Ecobici's. Its initials are Ca,
+  // as Call a Bike's are CB. Its feed is held until both apps carry the brand (Desk [716], 13 December 2026).
+  careem_bike: { schemes: ["careem"], httpsHosts: [] },
+  // Helsinki's and Espoo's city bikes are HSL's (Helsinki Region Transport), on Fifteen's system, run by Inurba. A
+  // rider signs up in the HSL app or on hsl.fi and unlocks a bike at its station with a cyclist id; the app shows the
+  // stations. Its feed (GBFS 2.2, gbfs.theta.fifteen.eu, under the ODbL) names no app and links no station: Open in
+  // opens the HSL app's store page. Its season is 1 April to 31 October: out of it, its 456 stations list no bike. Its
+  // blue, #017ac9 on the HSL app's icon, is darkened a shade to read under white initials (4.6 to 1). Its feed is held
+  // until both apps carry the brand (Desk [716], 13 December 2026).
+  hsl_city_bikes: { schemes: [], httpsHosts: [] },
+  // Malmö by bike, Malmö's docked bike share, is Bauer Media Outdoor's on Urban Sharing's system, with an app of its
+  // own, whose store pages name malmobybike.se. It has no GBFS feed: its stations are read from the list its own site's
+  // map reads, Urban Sharing's rider API (rider.api.urbansharing.com/systems/bmo-malmo/dock-groups,
+  // src/lib/urbanSharingDockGroups.ts), which links no station: Open in opens the app's store page. Its green is its
+  // icon's (12 to 1), and its initials are Ma, as MiBici's are MB. Its feed is held until both apps carry the brand
+  // (Desk [716], 13 December 2026).
+  malmo_by_bike: { schemes: [], httpsHosts: [] },
+  // Le Vélo par TBM, Bordeaux Métropole's docked bike share on its TBM network (Keolis Bordeaux), is rented in the TBM
+  // mobilités app, which unlocks a bike from the phone; infotbm.com links it on the App Store, and on Android still
+  // links Cykleo's former Le Vélo app, which Google Play no longer has. Its GBFS is Mecatran's, with a key in its
+  // address: its stations are read from Bordeaux Métropole's open dataset ci_vcub_p (Licence Ouverte,
+  // src/lib/bordeauxVcub.ts), which links no station: Open in opens the TBM mobilités app's store page. Its magenta is
+  // the one infotbm.com gives Le Vélo's pages (4.6 to 1), and its initials are LV. Its feed is held until both apps
+  // carry the brand (Desk [716], 13 December 2026).
+  le_velo_tbm: { schemes: [], httpsHosts: [] },
 };

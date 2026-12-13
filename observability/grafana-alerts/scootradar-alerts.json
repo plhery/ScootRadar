@@ -109,6 +109,17 @@
       "description": "Discovery runs hourly and retries every minute on failure; the cache keeps its previous catalog meanwhile, so new systems are missing and retired ones stay. The Sentry discovery issue in scootradar-cache has the error."
     },
     {
+      "uid": "scootradar-source-shape",
+      "title": "ScootRadar source changed shape",
+      "expr": "sum by (reader) (increase(scootradar_source_shape_errors_total{job=\"scootradar-cache\"}[1h])) >= bool 2",
+      "for": "10m",
+      "severity": "warning",
+      "noDataState": "KeepLast",
+      "perSeries": true,
+      "summary": "The {{ $labels.reader }} reader did not know the shape of its source's answer twice or more in the last hour.",
+      "description": "Two docked shares with no GBFS feed we read are read from their own station lists: Malmö by bike's from Urban Sharing's rider API (urbansharing-dock-groups, src/lib/urbanSharingDockGroups.ts) and Le Vélo par TBM's from Bordeaux Métropole's dataset ci_vcub_p (bordeaux-vcub, src/lib/bordeauxVcub.ts). Each counts an answer it cannot read, its list gone or a field renamed so that no station reads (scootradar_source_shape_errors_total, src/lib/sourceShape.ts): the owner has changed the source without a word, as a GBFS feed's would not, and its bikes are off the map, or old, until the reader follows. Read the source again by hand, mend the reader and its saved sample, and deploy the cache. One error alone, a half-written answer, is not reported; a changed shape fails every collection, every 20 minutes or every minute while watched, so two in an hour is one. The counter starts at 0 for each reader with the cache, so the rule answers 0 when all is well, and increase() reads over a restart; the feeds are held until both apps carry their brands (docs/bikes-catalog-plan.md), so it stays at 0 until they are switched on."
+    },
+    {
       "uid": "scootradar-cache-restarting",
       "title": "ScootRadar cache restarting",
       "expr": "max(changes((process_start_time_seconds{job=\"scootradar-cache\"} * on (instance) group_left (version) scootradar_build_info{job=\"scootradar-cache\"})[1h:30s])) > bool 3",

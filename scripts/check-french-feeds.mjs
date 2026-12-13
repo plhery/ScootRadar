@@ -226,6 +226,45 @@ async function velospotStations(system, result) {
     updatedAt: new Date().toISOString(), ageSeconds: 0 };
 }
 
+// Urban Sharing's rider API, not a GBFS discovery (urbanSharingDockGroups, src/lib/urbanSharingDockGroups.ts): the bikes
+// and e-bikes at Malmö by bike's dock groups active and online in the entry's areas. The list gives no time: it is as of now.
+async function dockGroups(system, result) {
+  const answer = await json(system.discoveryUrl);
+  if (!Array.isArray(answer?.data)) throw new Error('Dock group list is missing');
+  let availableBikes = 0;
+  for (const group of answer.data) {
+    const [lon, lat] = Array.isArray(group?.geometry?.center?.coordinates) ? group.geometry.center.coordinates : [];
+    if (group?.state !== 'active' || group.online !== true || !Number.isFinite(lat) || !Number.isFinite(lon) ||
+      !(system.areas ?? [system]).some(({ bounds }) => lat >= bounds.south && lat <= bounds.north && lon >= bounds.west && lon <= bounds.east)) continue;
+    const categories = group.availabilityInfo?.availableVehicleCategories;
+    for (const { category, count } of Array.isArray(categories) ? categories : []) {
+      if ((category === 'bike' || category === 'ebike') && Number.isInteger(count) && count > 0) availableBikes += count;
+    }
+  }
+  return { ...result, state: 'ok', version: 'urbansharing-dock-groups', availableBikes, withBattery: 0, withRange: 0, withRentalLink: 0,
+    updatedAt: new Date().toISOString(), ageSeconds: 0 };
+}
+
+// Bordeaux Métropole's open dataset of Le Vélo's stations, not a GBFS discovery (bordeauxVcub, src/lib/bordeauxVcub.ts):
+// the bikes at its stations CONNECTEE in the entry's areas, as of the dataset's last update.
+async function vcubStations(system, result) {
+  const stations = await json(system.discoveryUrl);
+  if (!Array.isArray(stations)) throw new Error('Le Vélo station list is missing');
+  let availableBikes = 0;
+  let updatedAt = -Infinity;
+  for (const station of stations) {
+    if (Date.parse(station?.mdate) > updatedAt) updatedAt = Date.parse(station.mdate);
+    const { lat, lon } = station?.geo_point_2d ?? {};
+    if (station?.etat !== 'CONNECTEE' || !Number.isInteger(station.nbvelos) || !Number.isFinite(lat) || !Number.isFinite(lon) ||
+      !(system.areas ?? [system]).some(({ bounds }) => lat >= bounds.south && lat <= bounds.north && lon >= bounds.west && lon <= bounds.east)) continue;
+    availableBikes += Math.max(0, station.nbvelos);
+  }
+  const ageSeconds = Math.round((Date.now() - updatedAt) / 1000);
+  if (!Number.isFinite(updatedAt) || ageSeconds > 900 || ageSeconds < -300) throw new Error('Status timestamp missing or out of date');
+  return { ...result, state: 'ok', version: 'bordeaux-vcub', availableBikes, withBattery: 0, withRange: 0, withRentalLink: 0,
+    updatedAt: new Date(updatedAt).toISOString(), ageSeconds };
+}
+
 // A docked bike share's bikes (dockedBikes; dockedVehicles and stationCounts in src/lib/dockedBikes.ts): its station
 // status counts them at each station, by the feed's types where it counts them so, else by Vélib's two kinds, else
 // as bikes. Those at a station installed and renting, in the entry's areas; a count above 2,000 is malformed.
@@ -265,6 +304,8 @@ async function inspect(system) {
   try {
     if (system.tflBikePoint) return await bikePoints(system, result);
     if (system.velospotStations) return await velospotStations(system, result);
+    if (system.urbanSharingDockGroups) return await dockGroups(system, result);
+    if (system.bordeauxVcub) return await vcubStations(system, result);
     if (isAppMap(system) && apps === 'cache') return cachedFeed(system, result, 'app-map (cache)');
     if (behindToken(system) && apps === 'cache') return cachedFeed(system, result, 'gbfs (cache)');
     if (isAppMap(system)) {

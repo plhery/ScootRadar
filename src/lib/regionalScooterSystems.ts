@@ -178,6 +178,20 @@ export interface RegionalScooterSystem extends ScooterServiceArea {
    */
   velospotStations?: true;
   /**
+   * The docked share is read from Urban Sharing's rider API, its discoveryUrl
+   * (https://rider.api.urbansharing.com/systems/<system>/dock-groups), and not from a GBFS discovery: Malmö by bike, which
+   * has none (src/lib/urbanSharingDockGroups.ts). One request a collection lists every station with its bikes by category
+   * and empty docks, read as a docked share's station feeds (dockedBikes, which the entry has too).
+   */
+  urbanSharingDockGroups?: true;
+  /**
+   * The docked share is read from Bordeaux Métropole's open dataset of its stations, its discoveryUrl (ci_vcub_p's JSON
+   * export), and not from a GBFS discovery: Le Vélo par TBM, whose GBFS asks for a key (src/lib/bordeauxVcub.ts). One
+   * request a collection lists every station with its bikes, e-bikes and empty docks, read as a docked share's station
+   * feeds (dockedBikes, which the entry has too).
+   */
+  bordeauxVcub?: true;
+  /**
    * Where the discovery's feeds may be, when not under the discovery's own directory: Nantes
    * Métropole's Naolib feed lists them on another host of Ecovelo's, its vehicle types at the root.
    */

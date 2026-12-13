@@ -828,5 +828,75 @@
     "systemIds": { "prefixes": ["oslo_bysykkel"] },
     "app": { "link": "https://oslobysykkel.no/", "appStoreId": 1092618048, "googlePlayId": "no.urbaninfrastructure.bysykkel" },
     "rental": { "schemes": ["oslobysykkel"], "hosts": [], "note": "Oslo Bysykkel, Oslo's docked bike share, is UIP Bauer Media Outdoor Norge's on Urban Sharing's system. Its feed (GBFS 2.3, gbfs.urbansharing.com/oslobysykkel.no) lists no bike and links each station to the app by the scheme its rental_apps gives, oslobysykkel://stations/ and the station's id; without the app, its store page opens. Its blue, #0073e6 on its icon, is darkened a shade to read under white initials (4.6 to 1)." }
+  },
+  {
+    "key": "tugo",
+    "name": "Tugo",
+    "color": "#216093",
+    "initial": "Tg",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["tugo"] },
+    "app": { "link": "https://tugobikeshare.com/", "appStoreId": 557237724, "googlePlayId": "pbsc.bikes" },
+    "rental": { "schemes": [], "hosts": [], "note": "Tugo, Tucson's docked bike share, runs on PBSC's system (Lyft Urban Solutions) and is rented in PBSC's own app, which tugobikeshare.com links on both stores. Its feed (GBFS 3.0, tucson.publicbikesystem.net) names no app and links no station: Open in opens the PBSC app's store page. Its blue is its logo's (6.7 to 1). Its feed is held until both apps carry the brand (Desk [716], 13 December 2026)." }
+  },
+  {
+    "key": "lundahoj",
+    "name": "Lundahoj",
+    "color": "#bc591f",
+    "initial": "Lu",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["lundahoj"] },
+    "app": { "link": "https://www.lundahoj.se/", "appStoreId": 1614408734, "googlePlayId": "com.jcdecaux.vls.lund" },
+    "rental": { "schemes": [], "hosts": [], "note": "Lundahoj, Lund's docked bike share, is JCDecaux's and has an app of its own, Lundahoj Official, which lundahoj.se links on both stores. Its feed (GBFS 3.0, api.cyclocity.fr/contracts/lund, under JCDecaux's open licence) names no app and links no station: Open in opens the app's store page. Its orange, #ea6e26 on its icon, is darkened to read under white initials (4.6 to 1). Its feed is held until both apps carry the brand (Desk [716], 13 December 2026)." }
+  },
+  {
+    "key": "bublr",
+    "name": "Bublr Bikes",
+    "color": "#127fa3",
+    "initial": "Bl",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["bublr"] },
+    "app": { "link": "https://bublrbikes.org/", "appStoreId": 371185597, "googlePlayId": "com.bcycle" },
+    "rental": { "schemes": [], "hosts": [], "note": "Bublr Bikes, Milwaukee's docked bike share, runs on BCycle's system and is rented in the BCycle app, which its feed's rental_apps and bublrbikes.org name on both stores. Its feed (GBFS 1.1, gbfs.bcycle.com/bcycle_bublr) links each station on www.bcycle.com/applink, which redirects to a page on revolutionbts.com, as Indego's does: no link is taken, and Open in opens the BCycle app's store page. Its blue, #1ab7ea on its logo, is darkened to read under white initials (4.6 to 1), and its initials are Bl, as Binbin's are Bb and BUBI's Bu. Its feed is held until both apps carry the brand (Desk [716], 13 December 2026)." }
+  },
+  {
+    "key": "careem_bike",
+    "name": "Careem BIKE",
+    "color": "#00493e",
+    "initial": "Ca",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["careem_bike"] },
+    "app": { "link": "https://www.careem.com/en-AE/bike/", "appStoreId": 592978487, "googlePlayId": "com.careem.acma" },
+    "rental": { "schemes": ["careem"], "hosts": [], "note": "Careem BIKE, Dubai's docked e-bike share, Careem's on PBSC's system (Lyft Urban Solutions), is rented in the Careem app, which its feed's rental_apps and careem.com/en-AE/bike name on both stores. Its feed (GBFS 3.0, careem.publicbikesystem.net) links each station to the app by careem://bike.careem.com/station and the station's id; without the app, its store page opens. Its green is the dark one of its icon (10.4 to 1): its bright green, #01e783, would read under white initials only darkened to Bike Share Toronto's and Ecobici's. Its initials are Ca, as Call a Bike's are CB. Its feed is held until both apps carry the brand (Desk [716], 13 December 2026)." }
+  },
+  {
+    "key": "hsl_city_bikes",
+    "name": "HSL city bikes",
+    "color": "#0179c8",
+    "initial": "HS",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["hsl_city_bikes"] },
+    "app": { "link": "https://www.hsl.fi/en/citybikes", "appStoreId": 1340229182, "googlePlayId": "fi.hsl.app" },
+    "rental": { "schemes": [], "hosts": [], "note": "Helsinki's and Espoo's city bikes are HSL's (Helsinki Region Transport), on Fifteen's system, run by Inurba. A rider signs up in the HSL app or on hsl.fi and unlocks a bike at its station with a cyclist id; the app shows the stations. Its feed (GBFS 2.2, gbfs.theta.fifteen.eu, under the ODbL) names no app and links no station: Open in opens the HSL app's store page. Its season is 1 April to 31 October: out of it, its 456 stations list no bike. Its blue, #017ac9 on the HSL app's icon, is darkened a shade to read under white initials (4.6 to 1). Its feed is held until both apps carry the brand (Desk [716], 13 December 2026)." }
+  },
+  {
+    "key": "malmo_by_bike",
+    "name": "Malmö by bike",
+    "color": "#003f24",
+    "initial": "Ma",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["malmo_by_bike"] },
+    "app": { "link": "https://www.malmobybike.se/", "appStoreId": 1087062544, "googlePlayId": "com.smartbikeapp.malmo" },
+    "rental": { "schemes": [], "hosts": [], "note": "Malmö by bike, Malmö's docked bike share, is Bauer Media Outdoor's on Urban Sharing's system, with an app of its own, whose store pages name malmobybike.se. It has no GBFS feed: its stations are read from the list its own site's map reads, Urban Sharing's rider API (rider.api.urbansharing.com/systems/bmo-malmo/dock-groups, src/lib/urbanSharingDockGroups.ts), which links no station: Open in opens the app's store page. Its green is its icon's (12 to 1), and its initials are Ma, as MiBici's are MB. Its feed is held until both apps carry the brand (Desk [716], 13 December 2026)." }
+  },
+  {
+    "key": "le_velo_tbm",
+    "name": "Le Vélo par TBM",
+    "color": "#e2007a",
+    "initial": "LV",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["le_velo_tbm"] },
+    "app": { "link": "https://www.infotbm.com/fr/le-velo-conseils-utilisation", "appStoreId": 1492096341, "googlePlayId": "com.infotbm.tbm" },
+    "rental": { "schemes": [], "hosts": [], "note": "Le Vélo par TBM, Bordeaux Métropole's docked bike share on its TBM network (Keolis Bordeaux), is rented in the TBM mobilités app, which unlocks a bike from the phone; infotbm.com links it on the App Store, and on Android still links Cykleo's former Le Vélo app, which Google Play no longer has. Its GBFS is Mecatran's, with a key in its address: its stations are read from Bordeaux Métropole's open dataset ci_vcub_p (Licence Ouverte, src/lib/bordeauxVcub.ts), which links no station: Open in opens the TBM mobilités app's store page. Its magenta is the one infotbm.com gives Le Vélo's pages (4.6 to 1), and its initials are LV. Its feed is held until both apps carry the brand (Desk [716], 13 December 2026)." }
   }
 ]

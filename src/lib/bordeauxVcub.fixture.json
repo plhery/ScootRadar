@@ -1,0 +1,58 @@
+[
+  {
+    "ident": 1,
+    "nom": "Meriadeck",
+    "etat": "CONNECTEE",
+    "nbplaces": 13,
+    "nbvelos": 2,
+    "nbelec": 1,
+    "nbclassiq": "1",
+    "mdate": "2026-12-13T20:17:00+00:00",
+    "geo_point_2d": {
+      "lon": -0.58437,
+      "lat": 44.83803
+    }
+  },
+  {
+    "ident": 2,
+    "nom": "Saint-Bruno - Hôtel de Région",
+    "etat": "CONNECTEE",
+    "nbplaces": 6,
+    "nbvelos": 11,
+    "nbelec": 4,
+    "nbclassiq": "7",
+    "mdate": "2026-12-13T20:17:00+00:00",
+    "geo_point_2d": {
+      "lon": -0.59028,
+      "lat": 44.83784
+    }
+  },
+  {
+    "ident": 59,
+    "nom": "CAPC",
+    "etat": "MAINTENANCE",
+    "nbplaces": 2,
+    "nbvelos": 8,
+    "nbelec": 1,
+    "nbclassiq": "7",
+    "mdate": "2026-12-13T20:17:00+00:00",
+    "geo_point_2d": {
+      "lon": -0.57024,
+      "lat": 44.84978
+    }
+  },
+  {
+    "ident": 19,
+    "nom": "Tourny",
+    "etat": "CONNECTEE",
+    "nbplaces": 29,
+    "nbvelos": 0,
+    "nbelec": 0,
+    "nbclassiq": "0",
+    "mdate": "2026-12-13T20:17:00+00:00",
+    "geo_point_2d": {
+      "lon": -0.57745,
+      "lat": 44.84465
+    }
+  }
+]

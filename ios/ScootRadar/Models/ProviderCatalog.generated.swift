@@ -84,6 +84,13 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
     case lovelo
     case verona_bike
     case oslo_bysykkel
+    case tugo
+    case lundahoj
+    case bublr
+    case careem_bike
+    case hsl_city_bikes
+    case malmo_by_bike
+    case le_velo_tbm
 
     var id: String { rawValue }
 
@@ -169,6 +176,13 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         case .lovelo: "Lovélo"
         case .verona_bike: "Verona Bike"
         case .oslo_bysykkel: "Oslo Bysykkel"
+        case .tugo: "Tugo"
+        case .lundahoj: "Lundahoj"
+        case .bublr: "Bublr Bikes"
+        case .careem_bike: "Careem BIKE"
+        case .hsl_city_bikes: "HSL city bikes"
+        case .malmo_by_bike: "Malmö by bike"
+        case .le_velo_tbm: "Le Vélo par TBM"
         }
     }
 
@@ -254,6 +268,13 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         case .lovelo: "Lo"
         case .verona_bike: "VB"
         case .oslo_bysykkel: "OB"
+        case .tugo: "Tg"
+        case .lundahoj: "Lu"
+        case .bublr: "Bl"
+        case .careem_bike: "Ca"
+        case .hsl_city_bikes: "HS"
+        case .malmo_by_bike: "Ma"
+        case .le_velo_tbm: "LV"
         }
     }
 
@@ -321,6 +342,13 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         case .lovelo: OperatorApp(link: URL(string: "https://lovelolibreservice.fr/")!, appStore: URL(string: "https://apps.apple.com/app/id6448919282")!)
         case .verona_bike: OperatorApp(link: URL(string: "https://bikeverona.it/")!, appStore: URL(string: "https://apps.apple.com/app/id1495050516")!)
         case .oslo_bysykkel: OperatorApp(link: URL(string: "https://oslobysykkel.no/")!, appStore: URL(string: "https://apps.apple.com/app/id1092618048")!)
+        case .tugo: OperatorApp(link: URL(string: "https://tugobikeshare.com/")!, appStore: URL(string: "https://apps.apple.com/app/id557237724")!)
+        case .lundahoj: OperatorApp(link: URL(string: "https://www.lundahoj.se/")!, appStore: URL(string: "https://apps.apple.com/app/id1614408734")!)
+        case .bublr: OperatorApp(link: URL(string: "https://bublrbikes.org/")!, appStore: URL(string: "https://apps.apple.com/app/id371185597")!)
+        case .careem_bike: OperatorApp(link: URL(string: "https://www.careem.com/en-AE/bike/")!, appStore: URL(string: "https://apps.apple.com/app/id592978487")!)
+        case .hsl_city_bikes: OperatorApp(link: URL(string: "https://www.hsl.fi/en/citybikes")!, appStore: URL(string: "https://apps.apple.com/app/id1340229182")!)
+        case .malmo_by_bike: OperatorApp(link: URL(string: "https://www.malmobybike.se/")!, appStore: URL(string: "https://apps.apple.com/app/id1087062544")!)
+        case .le_velo_tbm: OperatorApp(link: URL(string: "https://www.infotbm.com/fr/le-velo-conseils-utilisation")!, appStore: URL(string: "https://apps.apple.com/app/id1492096341")!)
         default: nil
         }
     }
@@ -409,6 +437,13 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         case .lovelo: UIColor(red: 0.631373, green: 0.050980, blue: 0.349020, alpha: 1)
         case .verona_bike: UIColor(red: 0.000000, green: 0.298039, blue: 0.572549, alpha: 1)
         case .oslo_bysykkel: UIColor(red: 0.000000, green: 0.447059, blue: 0.894118, alpha: 1)
+        case .tugo: UIColor(red: 0.129412, green: 0.376471, blue: 0.576471, alpha: 1)
+        case .lundahoj: UIColor(red: 0.737255, green: 0.349020, blue: 0.121569, alpha: 1)
+        case .bublr: UIColor(red: 0.070588, green: 0.498039, blue: 0.639216, alpha: 1)
+        case .careem_bike: UIColor(red: 0.000000, green: 0.286275, blue: 0.243137, alpha: 1)
+        case .hsl_city_bikes: UIColor(red: 0.003922, green: 0.474510, blue: 0.784314, alpha: 1)
+        case .malmo_by_bike: UIColor(red: 0.000000, green: 0.247059, blue: 0.141176, alpha: 1)
+        case .le_velo_tbm: UIColor(red: 0.886275, green: 0.000000, blue: 0.478431, alpha: 1)
         }
     }
 
@@ -417,13 +452,17 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         (.metro_bike_share, [], ["metro_bike_share"]),
         (.santander_cycles, [], ["santander_cycles"]),
         (.velo_antwerpen, [], ["velo_antwerpen"]),
+        (.hsl_city_bikes, [], ["hsl_city_bikes"]),
         (.ride_mobility, [], ["ride_mobility"]),
         (.oslo_bysykkel, [], ["oslo_bysykkel"]),
+        (.malmo_by_bike, [], ["malmo_by_bike"]),
         (.hellocycling, [], ["hellocycling"]),
         (.velotoulouse, [], ["velotoulouse"]),
         (.ovfiets, [], ["ns_ov_fiets"]),
         (.dublinbikes, [], ["dublinbikes"]),
         (.verona_bike, [], ["verona_bike"]),
+        (.careem_bike, [], ["careem_bike"]),
+        (.le_velo_tbm, [], ["le_velo_tbm"]),
         (.kickgoing, [], ["kickgoing_"]),
         (.ecobici, [], ["ecobici_mx"]),
         (.ba_ecobici, [], ["ba_ecobici"]),
@@ -439,6 +478,7 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         (.flamingo, [], ["flamingo"]),
         (.ridemovi, [], ["ridemovi"]),
         (.cooltra, [], ["cooltra_"]),
+        (.lundahoj, [], ["lundahoj"]),
         (.elerent, [], ["elerent"]),
         (.whoosh, [], ["whoosh_"]),
         (.alpaca, [], ["alpaca_"]),
@@ -475,6 +515,7 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         (.velov, [], ["velov"]),
         (.mobi, [], ["mobi_"]),
         (.veloh, [], ["veloh"]),
+        (.bublr, [], ["bublr"]),
         (.bolt, [], ["bolt"]),
         (.bird, [], ["bird"]),
         (.dott, [], ["dott"]),
@@ -491,6 +532,7 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         (.luup, [], ["luup"]),
         (.jet, [], ["jet_"]),
         (.bixi, [], ["bixi"]),
+        (.tugo, [], ["tugo"]),
         (.voi, [], ["voi"]),
         (.veo, [], ["veo"]),
     ]
@@ -762,6 +804,55 @@ extension ScooterRentalLinkPolicy {
         // scheme its rental_apps gives, oslobysykkel://stations/ and the station's id; without the app, its store page
         // opens. Its blue, #0073e6 on its icon, is darkened a shade to read under white initials (4.6 to 1).
         "oslo_bysykkel": ProviderPolicy(schemes: ["oslobysykkel"], httpsHosts: []),
+        // Tugo, Tucson's docked bike share, runs on PBSC's system (Lyft Urban Solutions) and is rented in PBSC's own
+        // app, which tugobikeshare.com links on both stores. Its feed (GBFS 3.0, tucson.publicbikesystem.net) names no
+        // app and links no station: Open in opens the PBSC app's store page. Its blue is its logo's (6.7 to 1). Its
+        // feed is held until both apps carry the brand (Desk [716], 13 December 2026).
+        "tugo": ProviderPolicy(schemes: [], httpsHosts: []),
+        // Lundahoj, Lund's docked bike share, is JCDecaux's and has an app of its own, Lundahoj Official, which
+        // lundahoj.se links on both stores. Its feed (GBFS 3.0, api.cyclocity.fr/contracts/lund, under JCDecaux's open
+        // licence) names no app and links no station: Open in opens the app's store page. Its orange, #ea6e26 on its
+        // icon, is darkened to read under white initials (4.6 to 1). Its feed is held until both apps carry the brand
+        // (Desk [716], 13 December 2026).
+        "lundahoj": ProviderPolicy(schemes: [], httpsHosts: []),
+        // Bublr Bikes, Milwaukee's docked bike share, runs on BCycle's system and is rented in the BCycle app, which
+        // its feed's rental_apps and bublrbikes.org name on both stores. Its feed (GBFS 1.1,
+        // gbfs.bcycle.com/bcycle_bublr) links each station on www.bcycle.com/applink, which redirects to a page on
+        // revolutionbts.com, as Indego's does: no link is taken, and Open in opens the BCycle app's store page. Its
+        // blue, #1ab7ea on its logo, is darkened to read under white initials (4.6 to 1), and its initials are Bl, as
+        // Binbin's are Bb and BUBI's Bu. Its feed is held until both apps carry the brand (Desk [716], 13 December
+        // 2026).
+        "bublr": ProviderPolicy(schemes: [], httpsHosts: []),
+        // Careem BIKE, Dubai's docked e-bike share, Careem's on PBSC's system (Lyft Urban Solutions), is rented in the
+        // Careem app, which its feed's rental_apps and careem.com/en-AE/bike name on both stores. Its feed (GBFS 3.0,
+        // careem.publicbikesystem.net) links each station to the app by careem://bike.careem.com/station and the
+        // station's id; without the app, its store page opens. Its green is the dark one of its icon (10.4 to 1): its
+        // bright green, #01e783, would read under white initials only darkened to Bike Share Toronto's and Ecobici's.
+        // Its initials are Ca, as Call a Bike's are CB. Its feed is held until both apps carry the brand (Desk [716],
+        // 13 December 2026).
+        "careem_bike": ProviderPolicy(schemes: ["careem"], httpsHosts: []),
+        // Helsinki's and Espoo's city bikes are HSL's (Helsinki Region Transport), on Fifteen's system, run by Inurba.
+        // A rider signs up in the HSL app or on hsl.fi and unlocks a bike at its station with a cyclist id; the app
+        // shows the stations. Its feed (GBFS 2.2, gbfs.theta.fifteen.eu, under the ODbL) names no app and links no
+        // station: Open in opens the HSL app's store page. Its season is 1 April to 31 October: out of it, its 456
+        // stations list no bike. Its blue, #017ac9 on the HSL app's icon, is darkened a shade to read under white
+        // initials (4.6 to 1). Its feed is held until both apps carry the brand (Desk [716], 13 December 2026).
+        "hsl_city_bikes": ProviderPolicy(schemes: [], httpsHosts: []),
+        // Malmö by bike, Malmö's docked bike share, is Bauer Media Outdoor's on Urban Sharing's system, with an app of
+        // its own, whose store pages name malmobybike.se. It has no GBFS feed: its stations are read from the list its
+        // own site's map reads, Urban Sharing's rider API (rider.api.urbansharing.com/systems/bmo-malmo/dock-groups,
+        // src/lib/urbanSharingDockGroups.ts), which links no station: Open in opens the app's store page. Its green is
+        // its icon's (12 to 1), and its initials are Ma, as MiBici's are MB. Its feed is held until both apps carry the
+        // brand (Desk [716], 13 December 2026).
+        "malmo_by_bike": ProviderPolicy(schemes: [], httpsHosts: []),
+        // Le Vélo par TBM, Bordeaux Métropole's docked bike share on its TBM network (Keolis Bordeaux), is rented in
+        // the TBM mobilités app, which unlocks a bike from the phone; infotbm.com links it on the App Store, and on
+        // Android still links Cykleo's former Le Vélo app, which Google Play no longer has. Its GBFS is Mecatran's,
+        // with a key in its address: its stations are read from Bordeaux Métropole's open dataset ci_vcub_p (Licence
+        // Ouverte, src/lib/bordeauxVcub.ts), which links no station: Open in opens the TBM mobilités app's store page.
+        // Its magenta is the one infotbm.com gives Le Vélo's pages (4.6 to 1), and its initials are LV. Its feed is
+        // held until both apps carry the brand (Desk [716], 13 December 2026).
+        "le_velo_tbm": ProviderPolicy(schemes: [], httpsHosts: []),
     ]
 }
 
