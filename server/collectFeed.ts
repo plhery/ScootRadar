@@ -30,11 +30,17 @@ function keptBikes(old: FeedSnapshot | undefined): FeedSnapshot['keptBikes'] {
 export const smoothedCollectionMs = (previous: number | undefined, took: number) =>
   Math.round(previous === undefined ? took : (2 * previous + took) / 3);
 
+/**
+ * Collects the feed and publishes its record. A feed in its seasonal pause (`paused`, snapshotPaused) is expected to
+ * fail: nextbike's small towns answer 404 all winter, Frýdek-Místek's from 7 December 2026 to its season in March, and
+ * its retries logged 144 failures a day. In a pause only the first failure of a run is logged, marked paused.
+ */
 export async function collectSnapshotFeed(
   definition: CollectableScooterFeed,
   old: FeedSnapshot | undefined,
   publish: (record: FeedSnapshot) => void,
   collectParking?: () => Promise<ParkingSnapshot>,
+  paused = false,
 ) {
   const base = { id: definition.id, source: definition.source, provider: definition.provider, coverage: definition.coverage };
   let record: FeedSnapshot;
@@ -60,8 +66,9 @@ export async function collectSnapshotFeed(
       ...(old?.seasonOver ? { seasonOver: true } : {}), ...(old?.kinds ? { kinds: old.kinds } : {}),
       ...(old?.keptBikes ? { keptBikes: old.keptBikes } : {}), ...(old?.stations ? { stations: old.stations } : {}),
       parking: old?.parking };
-    console.warn(JSON.stringify({ event: 'snapshot_feed_failed', feed: definition.id,
-      error: error instanceof Error ? error.message : String(error), ...statusAge(error), ...limeAccount(error) }));
+    if (!paused || !old?.failed) console.warn(JSON.stringify({ event: 'snapshot_feed_failed', feed: definition.id,
+      error: error instanceof Error ? error.message : String(error), ...statusAge(error), ...limeAccount(error),
+      ...(paused ? { paused: true } : {}) }));
   }
   publish(record);
   // A skipped feed, as a region its operator has paused, has no parking either.

@@ -496,7 +496,8 @@ async function collect(definition: CollectableScooterFeed, attention: Collection
     const reads = record.failed ? records.get(definition.id)!.reads : scope.reads();
     records.set(definition.id, reads ? { ...record, reads } : record);
     publish();
-  }, system && !isAppMapSystem(system) ? () => fetchRegionalParking(system) : undefined)
+  }, system && !isAppMapSystem(system) ? () => fetchRegionalParking(system) : undefined,
+  snapshotPaused(records.get(definition.id) ?? definition, Date.now()))
     .catch(error => { failed = true; throw error; })
     .finally(() => { stalls.ended(definition.id); metrics.recordRefreshEnded(definition.id, failed); });
   return { failed, retryAt };

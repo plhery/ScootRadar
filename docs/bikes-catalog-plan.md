@@ -1000,7 +1000,8 @@ cache's reader at 00:22 UTC on 7 December: 1,749 bikes at 642 stations in 36 are
   domain lists no town: Frýdek-Místek's (`nextbike_cz_ts`) from 7 December 2026, its season being 1 March to 30
   November. A system of bikes alone says its break with `seasonal`, as a scooter system (src/lib/seasonalPauses.ts):
   from the first day without bikes until the first day they are back. In it the cache's alerts stay quiet and the
-  feed is not named as failed; bikes that are still listed are shown and counted all the same, so a break written
+  feed is not named as failed, and its failures are logged once, when they start, marked `paused`: from 7 to 13
+  December 2026 Frýdek-Místek's retries, every 10 minutes, logged 144 failures a day (`collectSnapshotFeed`); bikes that are still listed are shown and counted all the same, so a break written
   too wide hides nothing. The dock tells seasons for scooters only, and a town of bikes alone carries no pause in the
   apps' catalogs: its map is empty in the break and says nothing of it.
   The Czech breaks are those of each town's page on nextbikeczech.com ("Provoz: 1. 3. – 30. 11. 2026"), read on 7

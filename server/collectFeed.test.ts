@@ -104,6 +104,25 @@ it('names the Lime account whose call failed, and whether it lent it, in the fai
   warning.mockRestore();
 });
 
+it('logs only the first failure of a run while the feed is in its seasonal pause, marked paused', async () => {
+  const warning = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+  const definition = { id: 'czechia:nextbike_cz_ts', provider: 'nextbike' as const, source: 'czechia' as const, host: 'test', coverage: [],
+    collect: async () => { throw new Error('GBFS request failed with HTTP 404'); } };
+  let record: FeedSnapshot | undefined;
+  const collect = (paused: boolean) => collectSnapshotFeed(definition, record, published => { record = published; }, undefined, paused);
+  await collect(true);
+  await collect(true);
+  await collect(true);
+  expect(record?.failed).toBe(true);
+  // Out of the pause every failure is logged, as before.
+  await collect(false);
+  expect(warning.mock.calls.map(([line]) => JSON.parse(String(line)))).toEqual([
+    { event: 'snapshot_feed_failed', feed: 'czechia:nextbike_cz_ts', error: 'GBFS request failed with HTTP 404', paused: true },
+    { event: 'snapshot_feed_failed', feed: 'czechia:nextbike_cz_ts', error: 'GBFS request failed with HTTP 404' },
+  ]);
+  warning.mockRestore();
+});
+
 it('keeps the bikes of a Lime group\'s last sweep for them while its sweeps ask for scooters alone, and stands them faded for a view of bikes', async () => {
   const now = Date.now();
   const bounds = { south: 52.4, west: 13.3, north: 52.6, east: 13.5 };
