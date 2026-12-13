@@ -536,6 +536,9 @@ banned shared scooters, and feeds that were empty when checked.
     in `server/swissAppMaps.ts`). They held about 746, 310 and 112 scooters at
     02:00. The map on map.geo.admin.ch still shows them, but from a frozen file:
     its GeoJSON was last modified at 02:10:18 UTC.
+    By 29 November 2026 the three answered again, fresh only part of each day
+    (from 1 to 70%), the rider map standing in for the rest: see 4 January
+    2027 under [Dates to check again](#dates-to-check-again).
   - Bird's Biel partner system (`bird-platform-partner-jmfleetswl-biel`) and
     sharedmobility.ch's PubliBike system (`publibike`) are out with it, and
     the map loses nothing: in the cache's records, back to 16 October 2026,
@@ -1674,8 +1677,11 @@ Bird and Spin towns, and `4858ada6`, Hopp Bahrain, both until 4 January 2027;
 and České Budějovice and Bolt Rivne, both until 1 April 2027. A fifth,
 `94468526`, made on 10 December, holds Hopp Vestmannaeyjar and Húsavík until
 1 May 2027, and a sixth, `4e56145c`, made the same day, holds Bird Los
-Angeles's "feed stopped" alert until 4 January 2027. Each has its entry under
-its date below.
+Angeles's "feed stopped" alert until 4 January 2027. Four more were made on 13
+December: `d264e59f`, nine winter pauses until 1 April 2027; `a2ce9fb3`, Voi
+Tampere, until 1 May 2027; `50f1a480`, JET Torres, until 15 January 2027; and
+`b3d13dc3`, the "feed stopped" alerts of sharedmobility.ch's Lime Zürich, Basel
+and Uster, until 4 January 2027. Each has its entry under its date below.
 
 - **Tuesday 1 December 2026:** Zeus's move to ATOM Mobility. Nothing had
   changed on 20 October 2026, nor on 10 November: the 26 ids still answered
@@ -2043,6 +2049,19 @@ its date below.
   scooters the fortnight before). Its "feed empty" alert is silenced in
   Grafana until 4 January 2027, 08:00 UTC. Retire it and update the guide
   (`src/guides/de/e-scooter-duesseldorf.ts`), which names Dott.
+- **4 January 2027:** sharedmobility.ch's Lime Zürich, Basel and Uster
+  (`national:lime_zurich`, `national:lime_basel`, `national:lime_uster`). Its
+  copies answer again, but fresh only part of each day: from 29 November to 13
+  December 2026 Zürich's was fresh 34 to 68% of each day, Basel's 23 to 70%
+  and Uster's 1 to 64%, and on 12 and 13 December 44, 28 and 21% of the
+  five-minute samples. Lime's rider map stands in while one is stale
+  (`withLimeStandby`), and the map showed Lime's scooters in all three towns
+  in 852 of 865 five-minute samples from 10 to 13 December, each gap a single
+  sample as the two hand over. Their "feed stopped" alerts, Zürich's firing
+  from 10:45 UTC on 13 December, are silenced in Grafana until 4 January 2027,
+  08:00 UTC (`b3d13dc3`). Then read how often each is fresh: if they are
+  fresh again all day, nothing to do; if they still lapse, ask whether the
+  standby should count as the national feed's own for the alert.
 - **Early January 2027:** Bird and Lime Lisboa. Lisboa's council approved on
   21 October 2026 ending its agreement with the operators and banning shared
   scooters from the municipality: after 10 days for the operators to answer
@@ -2113,6 +2132,14 @@ its date below.
   `spin_us_st_george`), from 29 November to 2 December 2026. Their "feed
   empty" alerts are silenced in Grafana until 15 January 2027, 08:00 UTC. Read
   them again as Auburn; Spin's sale to Bolt may end them too.
+- **15 January 2027:** JET Torres (`jet_br_torres`), in Rio Grande do Sul,
+  from 133 scooters on 29 November 2026 to 7 on 1 December and none from 10
+  December, as Brazil's beach season starts. Its feed answers, empty; no
+  notice found. JET opened Torres among its first, small towns and has since
+  turned to the state capitals
+  ([Startups, 2026](https://startups.com.br/negocios/mobilidade/os-patinetes-estao-vivos-no-brasil-e-a-jet-pode-provar/)).
+  Its "feed empty" alert is silenced in Grafana until 15 January 2027, 08:00
+  UTC (`50f1a480`). Then retire it if JET has left.
 - **January 2027:** Ballarat, whose Neuron scheme ended on 31 March 2026,
   chooses a new operator, and Rio de Janeiro accredits its operators under
   edital CCPAR 01/2026: see whether either publishes a feed.
@@ -2275,6 +2302,20 @@ its date below.
   Sibiu (`lime_ro_app_sibiu`), which went from 179 to none on 7 December and
   was left unsilenced, listed 160 scooters again from about 14:00 UTC on 9
   December: nothing to do there.
+- **1 April 2027:** winter pauses with no season published, which emptied from
+  30 November to 11 December 2026: Bolt's Chernivtsi (`bolt_ua_app_1084`,
+  from 222 scooters on 29 November), Chișinău (`bolt_md_app_331`, from 342
+  on 3 December), Arad (`bolt_ro_app_1048`, from 94), Sibiu
+  (`bolt_ro_app_803`, from 74; Lime Sibiu still serves) and Panevėžys
+  (`bolt_lt_app_455`, 2); Hopp Września (`hopp_pl_wrzesnia`, 9); Lime St.
+  Louis Park, Minnesota (`lime_us_app_st_louis_park`, 6), as Rochester, and
+  Farmington, Utah (`lime_us_app_farmington`, 3), as Ogden and Salt Lake City;
+  and Dott Espoo (`dott_fi_espoo`, from 368, empty from 10 December), whose
+  2026 season began on 18 March
+  ([Espoo, April 2026](https://www.espoo.fi/en/news/2026/04/electric-scooter-season-has-begun-espoo)),
+  while Dott Helsinki and Vantaa still serve. Their feeds answer, empty.
+  Their "feed empty" alerts are silenced in Grafana until 1 April 2027, 08:00
+  UTC (`d264e59f`), and are read again then as the entries above.
 - **1 April 2027:** Hoppy Zakynthos (`hoppy_gr_zakynthos`, ATOM 2198). It
   fell from 33 scooters on 24 October 2026 to none by 27 October, 18:00 UTC,
   as its season ended ([Greek feeds](greek-scooter-feeds.md)), with Kos and
@@ -2434,6 +2475,13 @@ its date below.
   empty" alerts are silenced in Grafana until 1 May 2027, 08:00 UTC
   (`94468526`). Those back by then give their dates, for a `seasonal` window
   the next winter.
+- **1 May 2027:** Voi Tampere (`voi_fi_app_136`), from 1,730 scooters on 29
+  November 2026 to 847 on 9 December and none from 11 December, as Dott
+  Tampere in November and Ryde Tampere from 10 December, while Voi Helsinki
+  and Turku still serve. Its feed answers, empty; no notice found, so it is
+  taken for a northern winter pause with no season published. Its "feed
+  empty" alert is silenced in Grafana until 1 May 2027, 08:00 UTC
+  (`a2ce9fb3`).
 - **1 May 2027:** Lime Blackfalds and Lime Lacombe (`lime_ca_app_blackfalds`,
   `lime_ca_app_lacombe`), empty since 28 October 2026. They held 12 and 11
   scooters on 27 October and none in the collection of 28 October about 16:30
