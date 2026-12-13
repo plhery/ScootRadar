@@ -19,4 +19,7 @@ HEALTHCHECK --interval=2s --timeout=5s --start-period=60s --retries=10 CMD node 
 # One V8 worker thread rather than Node's four: the container has two CPUs (DEPLOY.md), and the four collecting
 # the garbage of a 1.3 GB heap beside the main thread took more than both, so the kernel stopped the main thread
 # mid-collection until the next 100 ms (docs/OBSERVABILITY.md, event_loop_held).
-CMD ["node", "--v8-pool-size=1", "cache.mjs"]
+# A heap of 2304 MiB rather than the 1632 MiB Node gives it of the container's 3072: with 1.2 to 1.35 GB alive after
+# each full collection, V8, which puts the next one halfway to its limit at most, marked the whole heap every 70
+# seconds on 13 December 2026, the main thread 2 seconds of each time, and the holds came then (DEPLOY.md).
+CMD ["node", "--v8-pool-size=1", "--max-old-space-size=2304", "cache.mjs"]

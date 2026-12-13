@@ -370,6 +370,21 @@ those not from sharedmobility.ch (see [Empty feeds](#empty-feeds)):
   twelfth of that was the bounds of the parking zones, each zone's points copied into one
   list at each collection of parking (`polygonBounds` in src/lib/parking.ts), since read in
   place.
+  The holds grew again over the container started at 12:12 UTC on 9 December 2026: 77 that
+  afternoon, 195 on the 10th, 287 on the 11th and 315 on the 12th, 9, 37 and 41 of them of 2
+  seconds or more, the main thread busy through each and the process using about twice its CPU
+  time. The heap was 1.2 to 1.35 GB after each full collection, of the 1632 MiB Node gave it, and
+  V8 puts the next full collection halfway to that limit at most. Its collections, traced from
+  15:41 to 15:55 UTC on 13 December (`--trace-gc-nvp`, set through the inspector), came every 70
+  seconds, each marking the heap for 2.1 to 2.5 seconds, the main thread doing 1.8 to 2.2 seconds
+  of it beside the one worker; 4 of the 11 ran to reduce memory, the young generation cut to 1 MB,
+  and one was finished at once when an allocation failed, a pause of 1.5 seconds. All four holds
+  of those 14 minutes came within a marking, though the eleven took 3% of the time. A sampling
+  heap profile from 15:16 to 15:38 found 218 MB of the 445 MB it left alive to be the operators'
+  status documents, kept parsed for 15 minutes to be served stale on an error (`fetchFresh` in
+  src/lib/upstreamJsonCache.ts). Since then the heap may grow to 2304 MiB (server/Dockerfile,
+  DEPLOY.md), and a status document is kept as its text, one object the collector does not trace,
+  parsed again if it is asked for again.
   Each start holds the loop once, 1.0 to 1.7 seconds, from the volume's claim until the
   server listens, so no request waits behind it; `event_loop_held` says so two seconds
   later, as it always waits that long. `startup_steps` splits it: at 22:08 UTC on 1
@@ -568,7 +583,7 @@ The alert rules:
 | ScootRadar Ryde session expired | the Ryde bridge worker has said for 5 minutes that it is held as SessionExpired: Ryde's session on the Mac has ended and needs the user's sign-in (docs/ryde-bridge.md, Desk 490). A warning in Grafana only; "Ryde bridge stopped" counts the same hold and notifies after 15 minutes |
 | ScootRadar feed discovery stale | no successful discovery for 2 hours |
 | ScootRadar cache restarting | one build has restarted more than three times in an hour (a deploy is not counted) |
-| ScootRadar cache memory high | over 2.7 GB, or a V8 heap over 1.5 GB, for 15 minutes (the container's limit is 3072 MiB, of which Node gives the heap 1632 MiB, and the heap runs out first) |
+| ScootRadar cache memory high | over 2.7 GB, or a V8 heap over 2.1 GB, for 15 minutes (the container's limit is 3072 MiB, of which the cache gives the heap 2304 MiB, and the heap runs out first) |
 | ScootRadar Geoapify near its daily limit | address searches sent Geoapify over 2,400 requests in 24 hours (its free plan allows 3,000 a day); a rolling day, so it fires no later than the calendar day does |
 | ScootRadar possible scraper | in the last hour a visitor asked for 32 areas or more in a quarter hour, over 50 requests went uncollected past a visitor's areas, over 20 asked for a box no screen shows, over 200 came from `other` clients (which the Worker refuses: these passed it), or over 200 were of browsers asked for a map pass first (428); or a visitor without a map pass has kept feeds collected 32 quarter hours today (see [Scraping](#scraping)); a warning, which clears an hour after (the last at the end of the UTC day) |
 

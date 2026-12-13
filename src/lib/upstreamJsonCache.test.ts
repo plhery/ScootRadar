@@ -331,6 +331,36 @@ it('logs the age of a status document refused for its time, and says why the cop
   warning.mockRestore();
 });
 
+it('holds a status document as its text, parsing it anew for each answer, fresh or stale, and metadata as parsed', async () => {
+  let now = 0;
+  let failing = false;
+  const fetcher = vi.fn(async () => {
+    if (failing) throw new Error('upstream unavailable');
+    return jsonResponse({ last_updated: 1, data: { bikes: [{ bike_id: 'a', lat: 47.37, lon: 8.54 }] } });
+  });
+  const cache = new UpstreamJsonCache({ fetcher, now: () => now });
+  const warning = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+  const status = { ...options, staleIfErrorSeconds: 900 };
+  const metadata = { ...options, freshSeconds: 3_600, staleIfErrorSeconds: 86_400 };
+  const url = 'https://example.com/free_bike_status.json';
+  const first = await cache.fetch<{ last_updated: number; data: { bikes: unknown[] } }>(url, status);
+  const fresh = await cache.fetch<{ last_updated: number; data: { bikes: unknown[] } }>(url, status);
+  expect(fresh).toEqual(first);
+  // Each answer its own copy: what a reader does to one does not reach the next.
+  expect(fresh.data).not.toBe(first.data);
+  first.data.data.bikes.length = 0;
+  now = 60_000;
+  failing = true;
+  await expect(cache.fetch(url, status)).resolves.toMatchObject({ stale: true, fetchedAt: 0,
+    data: { data: { bikes: [{ bike_id: 'a', lat: 47.37, lon: 8.54 }] } } });
+  expect(fetcher).toHaveBeenCalledTimes(2);
+  failing = false;
+  const types = await cache.fetch('https://example.com/vehicle_types.json', metadata);
+  await expect(cache.fetch('https://example.com/vehicle_types.json', metadata)).resolves.toMatchObject({ data: types.data });
+  expect((await cache.fetch('https://example.com/vehicle_types.json', metadata)).data).toBe(types.data);
+  warning.mockRestore();
+});
+
 describe('a host whose data may be kept 15 minutes', () => {
   const MINUTE = 60_000;
   // As scooterFeeds.ts reads status documents: fresh for 30 seconds, then stale for 15 minutes on an error.

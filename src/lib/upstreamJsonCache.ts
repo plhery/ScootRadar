@@ -94,6 +94,16 @@ interface CacheEntry {
   retryAfter: number;
   hasValue: boolean;
   value?: unknown;
+  /**
+   * A status document is held as the text it came in, and parsed again for each answer (valueOf): a status document
+   * is fresh for half a minute and served stale for 15 more on an error, and so, parsed, it held the vehicles of every
+   * feed collected in the last quarter of an hour twice, as the operator sent them and as the map shows them. A
+   * sampling heap profile of the cache on 13 December 2026 found 218 MB of the 445 MB that the 22 minutes from 15:16
+   * UTC left alive to be these documents: some millions of small objects the garbage collector traced at each full
+   * collection, on a heap of 1.3 GB whose collections held the loop 1.3 to 3.3 seconds. A text is one object, not
+   * traced, and few documents are asked for twice in their half minute.
+   */
+  text?: string;
   /** Why the held value is being served: the error of the last request, until one succeeds. */
   failure?: unknown;
   pending?: Promise<CachedJson<unknown>>;
@@ -124,6 +134,9 @@ export interface UpstreamJsonOptions {
 
 /** A status document, kept a minute or less, holds the vehicles or the parking; metadata is kept longer. */
 const documentKind = (options: UpstreamJsonOptions) => options.freshSeconds <= 60 ? 'status' : 'metadata';
+
+/** The document an entry holds: a status document parsed anew from its text (CacheEntry.text), metadata as it was parsed. */
+const valueOf = <T>(entry: CacheEntry): T => (entry.text !== undefined ? JSON.parse(entry.text) : entry.value) as T;
 
 /** When a GBFS document says its data dates from: seconds in version 2, a date in version 3. */
 function lastUpdated(data: unknown) {
@@ -178,10 +191,10 @@ export class UpstreamJsonCache {
 
     const young = options.maxAgeSeconds === undefined || now - (entry?.fetchedAt ?? 0) < options.maxAgeSeconds * 1000;
     if (entry?.hasValue && entry.freshUntil > now && young) {
-      return { data: entry.value as T, stale: false, fetchedAt: entry.fetchedAt };
+      return { data: valueOf<T>(entry), stale: false, fetchedAt: entry.fetchedAt };
     }
     if (entry?.hasValue && entry.staleUntil > now && entry.retryAfter > now) {
-      return { data: entry.value as T, stale: true, fetchedAt: entry.fetchedAt, failure: entry.failure };
+      return { data: valueOf<T>(entry), stale: true, fetchedAt: entry.fetchedAt, failure: entry.failure };
     }
     if (entry?.pending) {
       return entry.pending as Promise<CachedJson<T>>;
@@ -264,6 +277,7 @@ export class UpstreamJsonCache {
     let answered = false;
     try {
       let data: T;
+      let text: string;
       // A body cut off is asked for once more at once (cutOff); a second cut falls back as any failure.
       // So is a request whose token the host refuses, with a new token; a second 401 is a failure.
       let cutRetried = false;
@@ -305,7 +319,7 @@ export class UpstreamJsonCache {
           throw error;
         }
         try {
-          const text = await response.text();
+          text = await response.text();
           if (text.trim() === '') throw new UpstreamEmptyDocumentError(response.status, new URL(url).hostname);
           data = JSON.parse(text) as T;
           break;
@@ -318,9 +332,11 @@ export class UpstreamJsonCache {
       options.validate?.(data);
       const completedAt = this.now();
       entry.fetchedAt = completedAt;
-      entry.value = data;
+      const status = documentKind(options) === 'status';
+      entry.value = status ? undefined : data;
+      entry.text = status ? text : undefined;
       entry.hasValue = true;
-      const cap = documentKind(options) === 'status' ? this.hostCaps.get(new URL(url).hostname) : undefined;
+      const cap = status ? this.hostCaps.get(new URL(url).hostname) : undefined;
       entry.keepUntil = cap === undefined ? Infinity : Math.min(completedAt, lastUpdated(data) ?? completedAt) + cap;
       entry.freshUntil = Math.min(entry.keepUntil, completedAt + options.freshSeconds * 1000);
       entry.staleUntil = Math.min(entry.keepUntil, entry.freshUntil + options.staleIfErrorSeconds * 1000);
@@ -340,7 +356,7 @@ export class UpstreamJsonCache {
             : { errorType: error instanceof Error ? error.name : 'UnknownError', ...errorCode(error),
                 stage: answered ? 'body' : 'request', ...statusAge(error) }),
         }));
-        return { data: entry.value as T, stale: true, fetchedAt: entry.fetchedAt, failure: error };
+        return { data: valueOf<T>(entry), stale: true, fetchedAt: entry.fetchedAt, failure: error };
       }
 
       this.entries.delete(url);
@@ -378,7 +394,7 @@ export class UpstreamJsonCache {
       if (entry.hasValue && entry.staleUntil > now && entry.keepUntil > now + aheadMs) continue;
       // A request under way keeps its entry, but not a document it may no longer serve.
       if (!entry.pending) this.entries.delete(key);
-      else if (entry.hasValue) { entry.hasValue = false; entry.value = undefined; }
+      else if (entry.hasValue) { entry.hasValue = false; entry.value = undefined; entry.text = undefined; }
     }
   }
 }

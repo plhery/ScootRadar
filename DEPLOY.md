@@ -716,7 +716,12 @@ and `meta.parkingStatus`; zoom 15 and below omit individual parking locations.
 
 The Germany/Italy catalog expands the collector to approximately 80 feeds.
 Allocate 3072 MiB to the cache container. Node 26 gives its heap 1632 MiB of
-that (1072 MiB of 2048 MiB, 816 MiB of 1536 MiB), and the heap is what runs out first. With 1536 MiB
+that (1072 MiB of 2048 MiB, 816 MiB of 1536 MiB), and the heap is what runs out first. Since 13 December 2026
+the cache sets it to 2304 MiB (`--max-old-space-size`, server/Dockerfile): with 1.5 million vehicles the heap
+was 1.2 to 1.35 GB after each full collection, and V8, which puts the next one halfway to its limit at most,
+marked the whole heap every 70 seconds, holding the loop (docs/OBSERVABILITY.md, event_loop_held). The process
+used up to 352 MiB beside its heap that day, so a heap at its limit, 2400 MiB with its young generation,
+leaves about 200 MiB of the 3072 with the kernel's share. With 1536 MiB
 and 594 feeds, the heap peaked at 704 MB in the day before Beam and South
 Korea's three signed-out app maps were added, on 24 October 2026. GCOO's,
 Kickgoing's and Swing's Korean feeds hold about 187,000 scooters at night,
