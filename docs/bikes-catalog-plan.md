@@ -1095,6 +1095,16 @@ Store from 06:21 UTC. Twelve systems, each `bikesOnly`, read at 08:44 UTC throug
   search or coverage until the next build of each. How often each brand's cards are opened and its Open in tapped is
   on Grafana, "Rental taps by bike brand" (scootradar-features, panel 4).
 
+### Then: MOBIbike in Dresden
+
+nextbike's Dresden share (`nextbike_de_dx`), left out of the second push with Dresden's other work, is on the map
+since 13 December 2026, when riders asked for Dresden 337 times in the week (`scootradar_town_requests_total`): 1,717
+bikes at 542 stations, read through the cache's reader at about 16:50 UTC, bikesOnly and bikeStations as nextbike's
+elsewhere, a provider the apps know. Its box is its stations' spread plus about 500 m, without the 8 km rule for
+strays: that rule would have cut 86 places with 92 bikes in Dresden's own outer districts, all of which nextbike names
+Dresden, and the box is about the one Dresden's other feeds use. Its 13 stations in
+Heidenau (26 bikes), a town no rider asked for that week, are left out.
+
 ## Decisions for the user
 
 1. **Bike towns with Scooters chosen:** found by search, with a dock that offers bikes. Answered: the user approved

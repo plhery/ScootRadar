@@ -54,6 +54,7 @@ were added.
 | **Rider sign-ins for six ATOM apps** | IslaRide (Tenerife), wer2 (Doha), Reby (Dakar), IZZY (Tashkent), Silk Road Samarkand and e-moob (Tamarindo) answer their map only to a signed-in rider, and each needs its own phone and SMS sign-in, as MoVe's did. On 25 October 2026 the user chose to leave them for another day. Reby also refused a sign-in from a Swiss IP (error `11-6`), and e-moob's Aruba fleet stays out, since Aruba banned e-scooters from public roads in July 2026. See [the apps](atom-operator-apps.md) |
 | **Bird's rider app** | Since 28 October 2026 it supplies the areas where Bird or Spin publishes no feed, signed in, each area swept whole, at one request every 30 seconds for all of them: 37 since 3 November, 23 American ones, from Austin to Yonkers, 8 of them Spin's, and fourteen Canadian ones, from Lethbridge to Mississauga. Its map made up scooters twice on 27 October 2026, both times after about 200 requests, so the request limit, not published, is the constraint: the cache stays near half of it. On 1 and 2 November 2026 a search read the area list at every American town of 15,000 people or more and every Canadian one of 8,000, and swept whole each area a read at its centre couldn't clear: the 15 fleets found ridden went on the map on 3 November, Oklahoma City's, hardly ridden, came off, and 12 others with ten scooters or more barely moved and wait for spring. See [requests, limits and evidence](bird-app-map.md) |
 | **Boulder's parking corrals** (Colorado) | The City of Boulder publishes its Lime Groves (parking corrals) and Lime zones in the `trans/LimeScooterLocations` map service on gis.bouldercolorado.gov, which holds proposed Groves beside the active ones. Since at least 29 October 2026 the server has answered scripts with HTTP 403 and a Cloudflare challenge, from Switzerland and from Germany, and no copy of the layer is on ArcGIS Online. The zones are drawn from Lime's public zone file instead, since 29 October 2026, with the user's leave (`DATA_SOURCES.md`); the corrals are not in that file, so the Mandatory Parking Zone, most of central Boulder, where a ride ends at one, is not drawn either. The City's 2023 PDF maps of Downtown and University Hill are pictures only |
+| **Metro Bike Share** (Los Angeles) | Los Angeles's docked bike share, on BCycle's system as Indego, publishes GBFS 1.1 with no licence (`gbfs.bcycle.com/bcycle_lametro`): 1,528 bikes at 225 stations on 13 December 2026, from Santa Monica to downtown and North Hollywood. Los Angeles was asked for 231 times in the week to 13 December. Its brand is not in the apps, so, as the brands of 1.5.8, it waits on a Desk card and on the release that carries it |
 | **NRW.Mobidrom** in North Rhine-Westphalia | Voi's 12 systems are on the map since 24 October 2026, read with the shared client login the datasets publish (see [the audit](german-italian-scooter-feeds.md#voi-in-north-rhine-westphalia-october-2026)). Lime's two systems (Essen, Dortmund; dl-de/by-2-0) answer, but NRW.Mobidrom updates them, with Bolt's four (Köln-Bonn, Düsseldorf-Mönchengladbach, Essen-Duisburg, Dortmund-Bochum; CC BY 4.0), about once an hour: at 13:52, 13:55, 14:12, 14:54 and 15:54 that day, while the map shows no position older than 15 minutes. Both operators' scooters there come from their rider maps since 25 October 2026, [Bolt's](bolt-app-map.md) and [Lime's](lime-app-map.md), so their NRW.Mobidrom feeds are not needed |
 
 It was decided on 13 October 2026 not to ask Lime, Bird or Hopp for a written
@@ -656,6 +657,11 @@ banned shared scooters, and feeds that were empty when checked.
       left out and logged, to move the zone to a scooter feed once Voi's
       scooters are out
       ([voi-app-map.md](voi-app-map.md#dresden-a-zone-of-e-bikes-alone)).
+    - MOBIbike, nextbike's Dresden share, is on the map since 13 December
+      2026, its 1,717 bikes at 542 stations read that day, beside Lime's and
+      Voi's e-bikes; its 13 stations in Heidenau, a town no rider asked for
+      that week, are left out
+      ([bikes plan](bikes-catalog-plan.md#then-mobibike-in-dresden)).
   - Cottbus shows Dott only. Go Mobility, from Neupetershain, has rented
     e-scooters and e-bikes there since 18 June 2024 (40 scooters and 30
     e-bikes at the start), but publishes no feed: it isn't in MobilityData's
@@ -691,6 +697,16 @@ banned shared scooters, and feeds that were empty when checked.
     Benediktsplatz).
   - Hopp Augsburg listed 42 scooters, all disabled and unchanged, on the
     evening of 13 October 2026; check it in spring.
+  - Bikes in the towns most asked for, checked against MobilityData's list on
+    13 December 2026: StadtRAD Hamburg and StadtRAD Lüneburg, Deutsche
+    Bahn's, publish only through DB's API Marketplace, which asks for an
+    account and a key, as NRW.Mobidrom does; RegioRad Stuttgart's and Lime
+    Stuttgart's copies on MobiData BW (`regiorad_stuttgart`,
+    `lime_stuttgart`) answer 404, Lime's Stuttgart scooters coming from its
+    rider map; Donkey Republic's Munich system lists one station and no
+    bike; and nextbike's Ruhr system (`nextbike_mr`) is Essen's Stadtlastenrad,
+    19 cargo bikes, and LVR's in Langenfeld a company's, 17, both left out as
+    in the nextbike pushes.
 - **Italy** ([guide](german-italian-scooter-feeds.md#known-gaps)): Bird in
   Roma, Palermo and Napoli and Elerent in Catania are covered.
   - Dott now covers 16 Italian regions through its anonymous app map, including
@@ -777,6 +793,10 @@ banned shared scooters, and feeds that were empty when checked.
     regions held no scooter in their whole scooter zones that day: Lime rents
     e-bikes there, and Dott and Voi run the two e-scooter schemes.
   - Zeus's UK feeds are stale; several Beryl and Dott schemes list bikes only.
+  - Dott, the third operator of London's trial, publishes no London feed:
+    its public UK index lists Bath, Bristol, Brunel University, Colchester,
+    Milton Keynes and Nottingham, all on the map, and its London region
+    answers `ERR_REGION_NOT_FOUND` (13 December 2026).
 - **Portugal** ([guide](portuguese-spanish-icelandic-scooter-feeds.md#known-gaps)):
   - Bolt (Lisboa, Porto, Faro, Coimbra) offers its GBFS only on request, on
     Portugal's access point; its scooters there and in Matosinhos and

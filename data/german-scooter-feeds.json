@@ -6415,6 +6415,26 @@
       "bikeStations": true
     },
     {
+      "id": "nextbike_de_dx",
+      "country": "DE",
+      "provider": "nextbike",
+      "city": "Dresden",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        51.0567,
+        13.7492
+      ],
+      "bounds": {
+        "south": 50.9806,
+        "north": 51.1912,
+        "west": 13.5974,
+        "east": 13.8836
+      },
+      "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_dx/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
       "id": "ryde_app_de_aachen",
       "provider": "ryde",
       "city": "Aachen",
