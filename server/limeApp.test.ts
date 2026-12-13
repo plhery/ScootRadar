@@ -10,7 +10,7 @@ import { REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_SYSTEMS, regionalSource, type R
 import { independentCollectableFeeds } from '../src/lib/scooterFeeds';
 import type { MapBounds } from '../src/lib/types';
 import { idPhase } from './feedScheduler';
-import { LimeClient, LimeAccountError, LimeAccountPool, LimePlans, LIME_PLAN_MAX_AGE_MS, limeAccount, LIME_ADDRESS_CALLS, LIME_ADDRESS_OPENING_CALLS, LIME_ADDRESS_WINDOW_MS, LIME_MAX_ACCOUNTS, LIME_OPENING_CALLS, readLimeAccounts, withLimeAppCollectors, limeDaytime, LIME_IDLE_INTERVAL_MS, limeClientAssertion, LimeMapCollector, LimeBikeViews, limePlanKey, parseLimePins, limeCellCovered } from './limeApp';
+import { LimeClient, LimeAccountError, LimeAccountPool, LimePlans, LIME_PLAN_MAX_AGE_MS, limeAccount, LIME_ADDRESS_CALLS, LIME_ADDRESS_OPENING_CALLS, LIME_ADDRESS_WINDOW_MS, LIME_MAX_ACCOUNTS, LIME_OPENING_CALLS, readLimeAccounts, withLimeAppCollectors, limeDaytime, LIME_IDLE_INTERVAL_MS, limeClientAssertion, LimeMapCollector, LIME_SWEEP_MAX_MS, LimeBikeViews, limePlanKey, parseLimePins, limeCellCovered } from './limeApp';
 import type { CollectableScooterFeed } from '../src/lib/scooterFeeds';
 import { LIME_QUERY_INTERVAL_MS, LIME_ROUTINE_EVERY } from './limeAreas';
 import { PACE_WINDOW_MS, withinCollection } from './sweeps';
@@ -882,6 +882,10 @@ describe('complete Lime scooter maps', () => {
     expect(vehicles).toHaveLength(199 + 4 + 4);
     expect(vehicles.every(v => v.vehicle_type === 'ebike' || v.vehicle_type === 'bike')).toBe(true);
     expect(vehicles.filter(v => v.vehicle_type === 'bike')).toHaveLength(4);
+  });
+  it('gives a sweep time for all its calls at one account\'s pace, as an idle sweep goes, with half as much again', () => {
+    // Twelve calls a minute: a call every five seconds.
+    expect(LIME_SWEEP_MAX_MS).toBeGreaterThanOrEqual(256 * 5_000 * 1.5);
   });
   it('fails a capped result at the request/depth limit and does not replace the previous plan after failure', async () => {
     const api = { pins: vi.fn(async () => map(...Array.from({ length: 200 }, (_, i) => pin(String(i))))) };

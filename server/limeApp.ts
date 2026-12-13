@@ -464,11 +464,20 @@ export class LimeBikeViews {
 export const limeBikeViews = new LimeBikeViews();
 
 /**
+ * How long a sweep may take: its 256 calls at one account's twelve a minute, an idle sweep's pace, take 21 minutes 20
+ * seconds, and half as long again leaves room for the turns lent to the groups someone looks at. Until 13 December 2026
+ * it was 15 minutes, which no idle sweep of more than 180 views could keep to: London's e-bikes from Paddington to
+ * Holborn (`lime_gb_app_london_bikes_029`, 3,511 bikes and 184 views on 9 December) failed every sweep from 18:09 UTC on
+ * 11 December, each after 15 minutes and about 180 calls, and their bikes left the map the next afternoon.
+ */
+export const LIME_SWEEP_MAX_MS = 32 * 60_000;
+
+/**
  * A capped viewport is never published as a complete fleet. Empty leaves remain in the plan. The
  * cell nearest where people look goes next, and each one found complete is reported (sweeps.ts).
  */
 export class LimeMapCollector {
-  constructor(private readonly api: LimeViews, private readonly limits = { requests: 256, depth: 9, milliseconds: 900_000 },
+  constructor(private readonly api: LimeViews, private readonly limits = { requests: 256, depth: 9, milliseconds: LIME_SWEEP_MAX_MS },
     private readonly plans = new LimePlans()) {}
   /**
    * The group's scooters, and its e-bikes with `bikes` (LimeBikeViews). A sweep of scooters alone says so (`kinds`):

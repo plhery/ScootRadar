@@ -37,7 +37,13 @@ covers its cell when the returned radius reaches beyond every cell corner,
 with a 50 m margin; otherwise the collector subdivides it. A capped response
 with mixed or repeated identifiers does not establish that radius. Depth,
 request and time limits fail the collection if completeness cannot be
-established. Parent observations are retained and those parent views are
+established: 256 calls, and 32 minutes since 13 December 2026, the 256 calls
+at one account's twelve a minute and half as long again (`LIME_SWEEP_MAX_MS`).
+The 15 minutes before could not hold an idle sweep of more than 180 views:
+London's e-bikes from Paddington to Holborn (`lime_gb_app_london_bikes_029`,
+3,511 bikes in 184 views on 9 December) failed every sweep from 18:09 UTC on
+11 December, after 15 minutes and about 180 calls each, and left the map the
+next afternoon. Parent observations are retained and those parent views are
 queried again on warm refreshes: a live Brisbane child view omitted a valid
 scooter seen in its parent, despite returning no pins. Discarding the parent
 would therefore lose a known available scooter. Since 14 November 2026 a
