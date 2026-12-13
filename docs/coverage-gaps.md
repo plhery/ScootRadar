@@ -54,7 +54,8 @@ were added.
 | **Rider sign-ins for six ATOM apps** | IslaRide (Tenerife), wer2 (Doha), Reby (Dakar), IZZY (Tashkent), Silk Road Samarkand and e-moob (Tamarindo) answer their map only to a signed-in rider, and each needs its own phone and SMS sign-in, as MoVe's did. On 25 October 2026 the user chose to leave them for another day. Reby also refused a sign-in from a Swiss IP (error `11-6`), and e-moob's Aruba fleet stays out, since Aruba banned e-scooters from public roads in July 2026. See [the apps](atom-operator-apps.md) |
 | **Bird's rider app** | Since 28 October 2026 it supplies the areas where Bird or Spin publishes no feed, signed in, each area swept whole, at one request every 30 seconds for all of them: 37 since 3 November, 23 American ones, from Austin to Yonkers, 8 of them Spin's, and fourteen Canadian ones, from Lethbridge to Mississauga. Its map made up scooters twice on 27 October 2026, both times after about 200 requests, so the request limit, not published, is the constraint: the cache stays near half of it. On 1 and 2 November 2026 a search read the area list at every American town of 15,000 people or more and every Canadian one of 8,000, and swept whole each area a read at its centre couldn't clear: the 15 fleets found ridden went on the map on 3 November, Oklahoma City's, hardly ridden, came off, and 12 others with ten scooters or more barely moved and wait for spring. See [requests, limits and evidence](bird-app-map.md) |
 | **Boulder's parking corrals** (Colorado) | The City of Boulder publishes its Lime Groves (parking corrals) and Lime zones in the `trans/LimeScooterLocations` map service on gis.bouldercolorado.gov, which holds proposed Groves beside the active ones. Since at least 29 October 2026 the server has answered scripts with HTTP 403 and a Cloudflare challenge, from Switzerland and from Germany, and no copy of the layer is on ArcGIS Online. The zones are drawn from Lime's public zone file instead, since 29 October 2026, with the user's leave (`DATA_SOURCES.md`); the corrals are not in that file, so the Mandatory Parking Zone, most of central Boulder, where a ride ends at one, is not drawn either. The City's 2023 PDF maps of Downtown and University Hill are pictures only |
-| **Metro Bike Share** (Los Angeles) | Los Angeles's docked bike share, on BCycle's system as Indego, publishes GBFS 1.1 with no licence (`gbfs.bcycle.com/bcycle_lametro`): 1,528 bikes at 225 stations on 13 December 2026, from Santa Monica to downtown and North Hollywood. Los Angeles was asked for 231 times in the week to 13 December. Its brand is not in the apps, so, as the brands of 1.5.8, it waits on a Desk card and on the release that carries it |
+| **Metro Bike Share** (Los Angeles) | Los Angeles's docked bike share, on BCycle's system as Indego, publishes GBFS 1.1 with no licence (`gbfs.bcycle.com/bcycle_lametro`): 1,528 bikes at 225 stations on 13 December 2026, from Santa Monica to downtown and North Hollywood. Los Angeles was asked for 231 times in the week to 13 December, and Santa Monica, where 4 of its stations held 58 bikes, 67 times; Culver City has none. Its brand is not in the apps, so, as the brands of 1.5.8, it waits on a Desk card and on the release that carries it |
+| **Docked bike shares whose brands the apps don't know** | Public and live on 13 December 2026, in towns asked for 10 times or more in the week to 13 December, with the requests: Malmö by Bike (Malmö, 85), 812 bikes at 95 of its 98 stations, read only through Urban Sharing's public GraphQL (`core.urbansharing.com`, system `bmo-malmo`), with no GBFS, so it needs a reader; Lundahoj (Lund, 37), JCDecaux's GBFS 3.0 under its open licence (`api.cyclocity.fr/contracts/lund`), 326 bikes at 25 stations; Le Vélo par TBM (Bordeaux, 36), 1,602 bikes, 602 of them electric, at 220 stations, from Bordeaux Métropole's keyless `ci_vcub_p` dataset under the Licence Ouverte, since its GBFS asks for a key, so it needs a reader too; Tugo (Tucson, 40), GBFS 3.0 at `tucson.publicbikesystem.net`, 240 bikes at 40 stations; Bublr (Milwaukee, 23), BCycle's GBFS 1.1 (`gbfs.bcycle.com/bcycle_bublr`), 749 bikes at 165 stations; and Careem BIKE (Dubai, 11), GBFS 3.0 at `careem.publicbikesystem.net`, 1,709 e-bikes at 227 stations, in Dubai only. Helsinki's city bikes (110; Fifteen's GBFS, ODbL) are closed from 1 November to 1 April, and Trondheim Bysykkel (12) listed no bike at its 75 stations, closed for the winter. Each brand waits on a Desk card and on the release that carries it, as Metro Bike Share does |
 | **NRW.Mobidrom** in North Rhine-Westphalia | Voi's 12 systems are on the map since 24 October 2026, read with the shared client login the datasets publish (see [the audit](german-italian-scooter-feeds.md#voi-in-north-rhine-westphalia-october-2026)). Lime's two systems (Essen, Dortmund; dl-de/by-2-0) answer, but NRW.Mobidrom updates them, with Bolt's four (Köln-Bonn, Düsseldorf-Mönchengladbach, Essen-Duisburg, Dortmund-Bochum; CC BY 4.0), about once an hour: at 13:52, 13:55, 14:12, 14:54 and 15:54 that day, while the map shows no position older than 15 minutes. Both operators' scooters there come from their rider maps since 25 October 2026, [Bolt's](bolt-app-map.md) and [Lime's](lime-app-map.md), so their NRW.Mobidrom feeds are not needed |
 
 It was decided on 13 October 2026 not to ask Lime, Bird or Hopp for a written
@@ -706,7 +707,9 @@ banned shared scooters, and feeds that were empty when checked.
     rider map; Donkey Republic's Munich system lists one station and no
     bike; and nextbike's Ruhr system (`nextbike_mr`) is Essen's Stadtlastenrad,
     19 cargo bikes, and LVR's in Langenfeld a company's, 17, both left out as
-    in the nextbike pushes.
+    in the nextbike pushes. esel.ac's GBFS in Aachen lists 16 bikes, a brand
+    the apps don't know, and Donkey Republic's Augsburg system cargo bikes
+    only.
 - **Italy** ([guide](german-italian-scooter-feeds.md#known-gaps)): Bird in
   Roma, Palermo and Napoli and Elerent in Catania are covered.
   - Dott now covers 16 Italian regions through its anonymous app map, including
@@ -743,16 +746,20 @@ banned shared scooters, and feeds that were empty when checked.
   - Helbiz and Link no longer resolve. Cooltra lists mopeds and e-bikes only.
     Pony's site lists Turin, but its server answered `UNKNOWN_REGION` for
     Turin and Torino.
+  - Bikes in Milano (13 December 2026): BikeMi is on the map; Bolt's and
+    RideMovi's e-bikes there publish no feed.
 - **Belgium** ([guide](belgian-norwegian-british-scooter-feeds.md#known-gaps)):
   - Brussels bans shared scooters from 1 January 2027, so Bolt's and Dott's
     feeds there should empty.
   - Pony publishes nothing for Brussels; its Brussels region, read with the
     key published for La Roche-sur-Yon, listed 4 scooters, all disabled.
-  - Lime Brussels and Kortrijk, Dott Ghent and Mons and Bolt Ghent list
+  - Lime Kortrijk, Dott Ghent and Mons and Bolt Ghent list
     e-bikes only, as do Hoppy's Vervoerregio West-Vlaanderen, Kempen, Dender
     and Genk systems. Bolt's scooters in Antwerpen, Liège, Charleroi, Namur
     and Dinant come from its [rider map](bolt-app-map.md) since 25 October
     2026.
+  - Lime Brussels, which listed e-bikes only, listed no vehicle at its 2,134
+    racks on 13 December 2026, and Dott's public `antwerp` feed none.
   - Lime Antwerp and Dott Kortrijk answer 404. Bird Antwerp is empty. Lime's
     scooters in Antwerpen come from its rider map since 25 October 2026; the
     map's Brussels market held no scooter that day.
@@ -782,6 +789,9 @@ banned shared scooters, and feeds that were empty when checked.
     none moved in 16 polls from 12:07 to 13:23 that Sunday. Check it again
     in April 2027. Dott Melhus (7 to 11 available, a few of them ridden) and
     Skaun (6 or 7) are too small.
+  - Bikes: Bergen Bysykkel ended on 1 November 2026 (Bergen kommune), and
+    Trondheim Bysykkel listed no bike at its 75 stations on 13 December 2026,
+    closed for the winter.
 - **United Kingdom** ([guide](belgian-norwegian-british-scooter-feeds.md#known-gaps)):
   - Voi (London, Oxford, Cambridge, Essex, Northamptonshire and more) and Lime
     (London, the West Midlands, Salford and more) publish no public feed; both
@@ -818,6 +828,8 @@ banned shared scooters, and feeds that were empty when checked.
     Lime Lisboa will then empty (January 2027 below).
   - Braga banned shared scooters in September 2026. Bird Braga and Faro are
     dead, and Bird Vila Nova de Gaia's 7 scooters never moved.
+  - Lisboa's GIRA bikes: EMEL's open-data portal (`opendata.emel.pt`)
+    answered scripts with HTTP 403 on 13 December 2026.
 - **Spain** ([guide](portuguese-spanish-icelandic-scooter-feeds.md#known-gaps)):
   - Madrid, Barcelona, Valencia, Sevilla, Málaga, Zaragoza and the Basque
     Country have no shared scooters.
@@ -912,7 +924,9 @@ banned shared scooters, and feeds that were empty when checked.
     map: its 23 sparkeringar and the 3 areas where a ride cannot end. Its
     Centralstationen, which the kommune's page lists too, is not in the
     layer, and its 6 km/h on pedestrian streets has no layer.
-  - Donkey Republic, Styr & Ställ and Lundahoj are bikes only.
+  - Donkey Republic and Styr & Ställ are bikes only. Lundahoj, in Lund, and
+    Malmö by Bike, docked bikes whose brands the apps don't know, wait on a
+    decision (above).
 - **Latvia** ([guide](latvian-scooter-feeds.md#known-gaps)): Ride Mobility
   in Rīga is covered.
   - Bolt publishes no feed; its scooters in 12 Latvian towns, Rīga among
@@ -1010,6 +1024,8 @@ banned shared scooters, and feeds that were empty when checked.
     check them again in spring.
   - nextbike's four Athens suburbs have e-bikes only. The national access
     point (nap.gov.gr) is a landing page, and its catalogue timed out.
+  - Athens (13 December 2026): no system id was found for Hoppy's scooters
+    there, and Dott's Athens region answers `ERR_REGION_OFFLINE`.
 - **Cyprus** ([guide](cypriot-scooter-feeds.md#known-gaps)): Hopp in Paphos
   and Limassol is covered.
   - Bolt runs e-scooters in Nicosia, parked at fixed stations, with no
@@ -1053,8 +1069,9 @@ banned shared scooters, and feeds that were empty when checked.
     provider if its scooters are ridden.
   - The national access point (finap.fi) lists Voi's static NeTEx for Helsinki,
     Turku, Tampere and Jyväskylä: zones, prices and hours, no vehicles.
-    Digitransit needs a key and carries city bikes only. Donkey Republic and
-    Helsinki's city bikes are bikes only.
+    Digitransit needs a key and carries city bikes only. Donkey Republic is
+    bikes only, and Helsinki's city bikes, closed from 1 November to 1 April,
+    wait on a decision (above).
   - Helsinki, Espoo, Vantaa, Turku and Oulu ban renting or riding on weekend
     nights. Helsinki, Espoo and Vantaa now have curfew entries; Turku and Oulu
     are still absent from the map.
@@ -1306,7 +1323,8 @@ banned shared scooters, and feeds that were empty when checked.
     scooter in their full-area audits on 26 October 2026.
   - **Gone:** Yaldi's ATOM host (`yaldi.rideatom.com`, system 511) no longer
     resolves, and yaldi.ae now rents cars.
-  - **Bikes only:** Careem BIKE, docked bikes in Dubai and Abu Dhabi.
+  - **Bikes only:** Careem BIKE, docked bikes, in Dubai only on 13 December
+    2026; it waits on a decision (above).
   - **Dubai Pulse,** the emirate's data portal, has no scooter feed, and its
     datasets need a key.
 - **Saudi Arabia** ([guide](saudi-scooter-feeds.md#known-gaps)): SAHAM in
@@ -1366,6 +1384,9 @@ banned shared scooters, and feeds that were empty when checked.
   - **No shared scooters found** in Jerusalem, Haifa or Be'er Sheva on 16
     October 2026. Jerusalem's only service was a 2019 pilot in Har Hotzvim,
     and Bird's nationwide `israel` feed has no scooter in any of the three.
+  - **Bikes:** Metrofun (formerly Tel-O-Fun), docked in Tel Aviv, publishes no
+    feed: its stations page says "Coming soon" and its API needs an account
+    (13 December 2026).
 - **New Zealand** ([guide](new-zealand-scooter-feeds.md#known-gaps)):
   Flamingo in Auckland, Christchurch, Wellington, Dunedin, Tauranga,
   Palmerston North, Porirua, Rangiora and Kaiapoi, JOLT in New Plymouth,
@@ -1446,6 +1467,8 @@ banned shared scooters, and feeds that were empty when checked.
     See [the app investigation](turkish-app-maps.md).
   - **BinBin at İstanbul Airport** (İGA) is not swept: two scooters on 24
     October 2026, 15 km north of İstanbul Avrupa.
+  - **Tripy,** İstanbul's shared e-bikes, licensed by İBB in February 2026,
+    publishes no feed that could be found (13 December 2026).
 - **South Korea** ([guide](south-korean-scooter-feeds.md#known-gaps)): GCOO in
   76 towns, Swing in 66, Xingxing in 32, Deer in 31, Alpaca in 29, Kickgoing
   in 9 and DART in 6 are covered, read from their apps' signed-out maps,
@@ -1472,10 +1495,14 @@ banned shared scooters, and feeds that were empty when checked.
   - **Bikes:** GCOO's and Swing's maps hold bicycles and e-bikes too, Swing's
     mopeds as well, which the map leaves out. In Seoul they are most of both
     fleets: GCOO has no scooter system there, and Swing 545 scooters.
+    Seoul's docked Ttareungyi publishes its stations only through Seoul's
+    open-data API, which needs a key.
 - **Estonia** ([guide](bolt-country-scooter-feeds.md#estonia)): Bolt in ten
   towns is covered, from its [rider map](bolt-app-map.md) since 25 October
   2026.
   - Ride Mobility publishes no feed, and its ATOM ids answer for Riga only.
+  - Rekola's bikes in Tallinn, since August 2024, publish no feed that could
+    be found (13 December 2026).
 - **Lithuania** ([guide](bolt-country-scooter-feeds.md#lithuania)): Bolt in
   eight towns is covered, from its rider map since 25 October 2026.
   - Ride Mobility publishes no feed. Bolt's Marijampolė market was empty that
@@ -1638,14 +1665,14 @@ a licence. Neither is published by its operator:
 
 | Country | Covered, and what is still missing |
 | --- | --- |
-| Denmark | Voi’s authenticated map now supplies Aarhus, Odense and Aalborg, and Lime's authenticated rider map København and Odense since 25 October 2026. Lime's Aarhus market held no scooter in its full-area audit that day; Hopp Roskilde held 1 disabled scooter on 13 October 2026 |
+| Denmark | Voi’s authenticated map now supplies Aarhus, Odense and Aalborg, and Lime's authenticated rider map København and Odense since 25 October 2026. Lime's Aarhus market held no scooter in its full-area audit that day; Hopp Roskilde held 1 disabled scooter on 13 October 2026. Voi's e-bikes in København (since May 2026) and Bolt's bikes there publish no feed; Voi's might be read from its rider map, as its bikes-only zone in Dresden is, once their zone is known (13 December 2026) |
 | Czechia | Lime České Budějovice is now mapped through its full operating polygons, and Brno and Ostrava since 25 October 2026. Lime's Praha, Liberec and Olomouc markets held no scooter in their full-area audits that day. Prague banned shared scooters from 1 January 2026; Golemio's feed needs a token. Bolt's rider map still has a Prague market, with no scooter on 25 October 2026, and none for Brno, Ostrava, Olomouc or České Budějovice |
-| Romania | Lime Deva is now covered, and București, Cluj-Napoca, Iași, Alba Iulia, Sibiu, Târgu Mureș and Târgoviște, like Bolt's eight markets from its [rider map](bolt-app-map.md), since 25 October 2026. Lime's Arad, Brașov, Constanța and Galați markets held no scooter in their full-area audits that day, and Oradea's a single one. Its PBSC bike-share feeds list a scooter type with no scooters. Hopp's `ro-bucharest` feed answers but held no scooter at night or in 7 polls from 08:30 to 09:30 on Sunday 18 October 2026, and Hopp's site no longer lists Bucharest; check it again in April 2027 |
+| Romania | Lime Deva is now covered, and București, Cluj-Napoca, Iași, Alba Iulia, Sibiu, Târgu Mureș and Târgoviște, like Bolt's eight markets from its [rider map](bolt-app-map.md), since 25 October 2026. Lime's Arad, Brașov, Constanța and Galați markets held no scooter in their full-area audits that day, and Oradea's a single one. Its PBSC bike-share feeds list a scooter type with no scooters. Hopp's `ro-bucharest` feed answers but held no scooter at night or in 7 polls from 08:30 to 09:30 on Sunday 18 October 2026, and Hopp's site no longer lists Bucharest; check it again in April 2027. București's i'Velo bikes, relaunched in March 2026, are rented only through its app and publish no feed (13 December 2026) |
 | Belarus, Georgia, Azerbaijan, Kazakhstan | Bolt's GBFS answers 401, and so does Whoosh (`api.whoosh.bike/gbfs`). Bolt's [rider map](bolt-app-map.md) supplies Almaty since 25 October 2026 (1,222 scooters); its Tbilisi, Batumi, Kutaisi and Baku markets were empty that day, and Astana's held no scooter. Eleven, Yandex Go, Urent, JET, Mimo, BusyFly, YerevanRide, Ozim and Scroll publish nothing, and Kolobike has closed; the [signed-out Go Jet map](gojet-app-map.md) now supplies Almaty (4,552 available scooters), Baku (3,004) and Batumi (1,422). JET's separate [authenticated rider collector](jet-rider-app-map.md) now adds Tbilisi (1,936 scooters on 23 November 2026, parked ones included). Ganja and Minsk, in JET's directory, held no JET scooter on the night of 22 November. Other surveyed Kazakh cities held no individual scooter that day; Armenia is not established. Whoosh's [authenticated collector](whoosh-app-map.md) covers Minsk, Borisov, Soligorsk, Almaty and Astana, with Kazakhstan's two regions currently season-closed. No registry rows, no ATOM Mobility systems, nothing on the national open-data portals. Almaty is the biggest fleet: about 22,500 scooters in April 2026, with JET holding over 70% of the market. Yerevan has about 1,500 (JET and YerevanRide) |
 | Uzbekistan | Since 22 November 2026, JET's [authenticated rider map](jet-rider-app-map.md) supplies individual available scooters in nine reviewed cities through nine collection regions, from Urgench to the Fergana Valley. Since 23 November it reads the scooters standing in parkings too, with their range: 3,340 in Tashkent that evening, where the map listed 2,556 loose ones. Karshi and Jizzakh are in JET's directory but held no scooter at 21:30 local time that day, nor the night before, and are not enabled. IZZY in Tashkent and Silk Road Sharing in Samarkand remain separate gaps: their ATOM feeds are disabled and their rider apps need their own logins |
 | Qatar | Lime's Doha scooters come from its [rider map](lime-app-map.md) since 24 October 2026 ([Qatari guide](qatari-scooter-feeds.md)). wer2, in Doha, is on ATOM Mobility, but its 11 systems (1824, 1836, 1837, 1838, 1840, 1841, 2050, 2109, 2110, 2132, 2143) answer "GBFS disabled". Loop, Dart, OWLO, Fenix and Falcon Ride publish no feed; OTORide, which runs OWLO, answers 404 on every `/gbfs` path. data.gov.qa has no scooter data. Dott's Qatari terms (changed 23 September 2025) name TIER Mobility Doha, but Dott lists no Qatari region and its Qatari slugs answer 404 (18 October 2026). Loop had over 500 scooters in 2020 and wer2 over 700 in 2022. wer2, or ATOM, would have to switch the feed on; no one has asked |
 | South Africa | Zippy's [authorized rider map](south-african-scooter-feeds.md) now supplies Langebaan's Club Mykonos area. Its systems 2028, 2075 and 2318 still do not provide public GBFS. Cape Town has app polygons but no available scooters were observed |
-| Australia | Beam is integrated in [11 collection regions](beam-app-map.md). Lime is covered in Brisbane, since 26 October 2026 in Port Phillip and since 27 October in Canberra, from its rider map; its Gold Coast region, where it rents e-bikes, and its Sydney region, a single small zone in St Peters, held no scooter on 26 October, nor did its Perth region, where the city suspended e-scooter hire in June 2025, on 27 October. About 8,000 scooters in about 20 towns: Brisbane (Lime 1,700 and Beam), Canberra (Lime, about 1,200), Adelaide (Neuron and Beam, about 940), Darwin (Beam, up to 750), Port Phillip (Lime and Neuron, about 460), Townsville, Cairns, Perth's Stirling and Beam's regional towns. Neuron's and Beam's feeds (one company since September 2025) answer 401, Beam's signed-in collector is integrated (see [coverage and verification](beam-app-map.md)), and Lime answers 404 for about 80 town names; no state's or city's open-data portal has positions (Brisbane publishes monthly trip counts). New South Wales's trials (Forster-Tuncurry and Wollongong, to 22 January 2027) send their data to a closed government platform. Flamingo's `sydney` feed is still a static test on 18 October 2026: 2,331 scooters that never move, with new ids at every poll, at Transport for NSW's Crash Lab test site. Check again on 1 March 2027 |
+| Australia | Beam is integrated in [11 collection regions](beam-app-map.md). Lime is covered in Brisbane, since 26 October 2026 in Port Phillip and since 27 October in Canberra, from its rider map; its Gold Coast region, where it rents e-bikes, and its Sydney region, a single small zone in St Peters, held no scooter on 26 October, nor did its Perth region, where the city suspended e-scooter hire in June 2025, on 27 October. About 8,000 scooters in about 20 towns: Brisbane (Lime 1,700 and Beam), Canberra (Lime, about 1,200), Adelaide (Neuron and Beam, about 940), Darwin (Beam, up to 750), Port Phillip (Lime and Neuron, about 460), Townsville, Cairns, Perth's Stirling and Beam's regional towns. Neuron's and Beam's feeds (one company since September 2025) answer 401, Beam's signed-in collector is integrated (see [coverage and verification](beam-app-map.md)), and Lime answers 404 for about 80 town names; no state's or city's open-data portal has positions (Brisbane publishes monthly trip counts). New South Wales's trials (Forster-Tuncurry and Wollongong, to 22 January 2027) send their data to a closed government platform. Flamingo's `sydney` feed is still a static test on 18 October 2026: 2,331 scooters that never move, with new ids at every poll, at Transport for NSW's Crash Lab test site. Neuron's Brisbane scooters answer 401 too: Beam's signed-in reader could read them, but Neuron is a brand the apps don't know, so that waits on a Desk card (13 December 2026). Check again on 1 March 2027 |
 | Japan | LUUP is now covered through its authenticated rider map in 19 cities, using standing-scooter counts at ports (see [coverage and verification](luup-app-map.md)). Lime is covered in Naha, Tokyo and Yokohama from its rider map; its Tokyo region's Chiba and Kawasaki (Takatsu) zones held no scooter on the morning of 26 October 2026. Private campuses and resorts, and Saitama's sampled ports with no standing scooters, remain outside the reviewed catalog. JOJO and TOCKLE run on Joyride, whose three feed hosts no longer resolve. Beam still lists Osaka City on its page for partner cities, but its rider page no longer lists Japan (both read on 29 October 2026), and the catalog holds no Japanese Beam region. The national open-data hub (ODPT) has bike-share feeds only (docomo bike share, HELLO CYCLING) |
 | Malaysia | Zeus's Kuala Lumpur feed holds 47 scooters, all disabled, last reported two to five years ago. Beam's [authenticated collector](beam-app-map.md) supplies nine collection regions (Penang, empty from 25 October 2026, retired on 1 December), including campus networks in Johor and Sarawak; Neuron publishes no feed |
 | Colombia | Lime `bogota` answers but lists no vehicle (16:11 to 17:04 Bogotá time, 15 October 2026, and again at 15:51 on Saturday 24 October). Whoosh's [authenticated Medellín map](whoosh-app-map.md) is integrated; its GBFS feeds remain private. Yango, in Valledupar (400+) and licensed in Medellín, publishes no feed; its Bogotá launch waits for the city's rules. datos.gov.co has nothing. Check again on 1 March 2027 |
@@ -2168,6 +2195,9 @@ Bolt towns in Estonia, until 1 April 2027, and `e7c2c394`, Ryde Tampere, until
 - **January 2027:** Belgrade's call for 2,000 scooters, suspended in July
   2026, and Vienna's scooter concessions, whose 2023 licences were for three
   years: see whether either asks operators for a public feed.
+- **January 2027:** Lime Brussels, which listed no vehicle at its 2,134
+  racks on 13 December 2026, and Dott's public `antwerp` feed, empty that
+  day: see whether either has vehicles again.
 - **February 2027:** Helsinki drafts its 2027 permit terms from this
   season's data: see whether they ask operators for a public feed.
 - **February 2027:** New South Wales's scooter trials (Wollongong and
@@ -2200,6 +2230,13 @@ Bolt towns in Estonia, until 1 April 2027, and `e7c2c394`, Ryde Tampere, until
   the winter, with no set end; the feed stays polled and its "feed empty"
   alert is silenced in Grafana until 1 March 2027, 08:00 UTC. If it is
   still empty then, retire it.
+- **1 March 2027:** Veturilo, Warsaw's nextbike system (`nextbike_vw`),
+  closed for the winter: its season ran from 1 March to 30 November in 2026,
+  with 3,460 bikes at 344 stations, and its feed answered 404 on 13 December,
+  as did nextbike's systems around it, in Piaseczno, Pruszków, Otwock,
+  Grodzisk Mazowiecki, Józefów and Marki, and Poland's other nextbike systems
+  closed for the winter. Add those that answer as the other nextbike systems
+  are; Warsaw was asked for 81 times in the week to 13 December.
 - **15 March 2027:** Dott's Polish towns that emptied from late October:
   Tarnowskie Góry and Lubliniec (27 to 29 October 2026), Katowice and
   Chorzów, Częstochowa, Nowy Targ, Radzionków and Zawiercie (2 November),
