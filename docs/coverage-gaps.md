@@ -1701,7 +1701,9 @@ Angeles's "feed stopped" alert until 4 January 2027. Four more were made on 13
 December: `d264e59f`, nine winter pauses until 1 April 2027; `a2ce9fb3`, Voi
 Tampere, until 1 May 2027; `50f1a480`, JET Torres, until 15 January 2027; and
 `b3d13dc3`, the "feed stopped" alerts of sharedmobility.ch's Lime Zürich, Basel
-and Uster, until 4 January 2027. Each has its entry under its date below.
+and Uster, until 4 January 2027. Two more came later that day: `6eddd409`, six
+Bolt towns in Estonia, until 1 April 2027, and `e7c2c394`, Ryde Tampere, until
+1 May 2027. Each has its entry under its date below.
 
 - **Tuesday 1 December 2026:** Zeus's move to ATOM Mobility. Nothing had
   changed on 20 October 2026, nor on 10 November: the 26 ids still answered
@@ -2512,6 +2514,16 @@ and Uster, until 4 January 2027. Each has its entry under its date below.
   taken for a northern winter pause with no season published. Its "feed
   empty" alert is silenced in Grafana until 1 May 2027, 08:00 UTC
   (`a2ce9fb3`).
+- **1 May 2027:** Ryde Tampere (`ryde_app_fi_tampere_000` to `_060`), from
+  1,413 scooters on the morning of 9 December 2026 to 451 by 14:00 UTC and to
+  none by 16:00 UTC on 10 December, in two steps a day apart, as Voi Tampere
+  above; Ryde Helsinki (4,170 on 8 December), Espoo and Vantaa emptied from 9
+  to 13 December the same way, while Ryde Turku still had 675. Not Ryde's
+  bridge: on 13 December Tampere's 61 tiles were all in state ok, 30 of them
+  read in the six hours before, each empty, while the same bridge carried
+  50,279 Ryde scooters elsewhere. Its "feed empty" alert, firing from 14:11
+  UTC on 13 December, is silenced in Grafana until 1 May 2027, 08:00 UTC
+  (`e7c2c394`).
 - **1 May 2027:** Lime Blackfalds and Lime Lacombe (`lime_ca_app_blackfalds`,
   `lime_ca_app_lacombe`), empty since 28 October 2026. They held 12 and 11
   scooters on 27 October and none in the collection of 28 October about 16:30
