@@ -1,5 +1,260 @@
 {
   "about": "Brands known to rent e-scooters in a town where ScootRadar shows none of theirs yet: the map lists each greyed out, as not on ScootRadar yet, and a tap says the scooters are in the brand's own app. Each area names its first-party source and the day it was read. A brand whose feeds the map reads leaves the list wherever they reach.",
   "checked": "2026-12-14",
-  "brands": []
+  "brands": [
+    {
+      "id": "bit",
+      "name": "BIT",
+      "areas": [
+        {
+          "id": "bit_it_bari",
+          "city": "Bari",
+          "country": "IT",
+          "bounds": {
+            "south": 41.01606,
+            "west": 16.71724,
+            "north": 41.16978,
+            "east": 17.03341
+          },
+          "source": "https://www.bitmobility.it/dove-siamo/",
+          "checked": "2026-12-14",
+          "note": "BIT’s own town list: Bari since July 2020, 500 e-scooters."
+        },
+        {
+          "id": "bit_it_bergamo",
+          "city": "Bergamo",
+          "country": "IT",
+          "bounds": {
+            "south": 45.65542,
+            "west": 9.61936,
+            "north": 45.7314,
+            "east": 9.71371
+          },
+          "source": "https://www.bitmobility.it/dove-siamo/",
+          "checked": "2026-12-14",
+          "note": "BIT’s own town list: Bergamo since August 2020, 595 e-scooters and 200 mopeds."
+        },
+        {
+          "id": "bit_it_la_spezia",
+          "city": "La Spezia",
+          "country": "IT",
+          "bounds": {
+            "south": 44.06381,
+            "west": 9.7637,
+            "north": 44.15154,
+            "east": 9.89235
+          },
+          "source": "https://www.bitmobility.it/dove-siamo/",
+          "checked": "2026-12-14",
+          "note": "BIT’s own town list: La Spezia since June 2020, 300 e-scooters."
+        },
+        {
+          "id": "bit_it_lecce",
+          "city": "Lecce",
+          "country": "IT",
+          "bounds": {
+            "south": 40.31239,
+            "west": 18.03991,
+            "north": 40.5064,
+            "east": 18.30737
+          },
+          "source": "https://www.bitmobility.it/dove-siamo/",
+          "checked": "2026-12-14",
+          "note": "BIT’s own town list: Lecce since August 2020, 250 e-scooters, 50 e-bikes and 100 mopeds."
+        },
+        {
+          "id": "bit_it_mestre",
+          "city": "Mestre",
+          "country": "IT",
+          "bounds": {
+            "south": 45.45431,
+            "west": 12.20181,
+            "north": 45.53431,
+            "east": 12.28181
+          },
+          "source": "https://www.bitmobility.it/dove-siamo/",
+          "checked": "2026-12-14",
+          "note": "BIT’s own town list: Mestre, Venezia, since November 2021, 300 e-scooters."
+        },
+        {
+          "id": "bit_it_novara",
+          "city": "Novara",
+          "country": "IT",
+          "bounds": {
+            "south": 45.38152,
+            "west": 8.52906,
+            "north": 45.50507,
+            "east": 8.7034
+          },
+          "source": "https://www.bitmobility.it/dove-siamo/",
+          "checked": "2026-12-14",
+          "note": "BIT’s own town list: Novara since October 2021, 300 e-scooters."
+        },
+        {
+          "id": "bit_it_pescara",
+          "city": "Pescara",
+          "country": "IT",
+          "bounds": {
+            "south": 42.41525,
+            "west": 14.15277,
+            "north": 42.49456,
+            "east": 14.25396
+          },
+          "source": "https://www.bitmobility.it/dove-siamo/",
+          "checked": "2026-12-14",
+          "note": "BIT’s own town list: Pescara since July 2022, 500 e-scooters and 250 e-bikes."
+        },
+        {
+          "id": "bit_it_pisa",
+          "city": "Pisa",
+          "country": "IT",
+          "bounds": {
+            "south": 43.58072,
+            "west": 10.26846,
+            "north": 43.75077,
+            "east": 10.45628
+          },
+          "source": "https://www.bitmobility.it/dove-siamo/",
+          "checked": "2026-12-14",
+          "note": "BIT’s own town list: Pisa since October 2020, 300 e-scooters."
+        },
+        {
+          "id": "bit_it_rimini",
+          "city": "Rimini",
+          "country": "IT",
+          "bounds": {
+            "south": 43.9693,
+            "west": 12.43843,
+            "north": 44.11579,
+            "east": 12.63289
+          },
+          "source": "https://www.bitmobility.it/dove-siamo/",
+          "checked": "2026-12-14",
+          "note": "BIT’s own town list: Rimini since January 2023, 500 e-scooters and 400 e-bikes."
+        },
+        {
+          "id": "bit_it_taranto",
+          "city": "Taranto",
+          "country": "IT",
+          "bounds": {
+            "south": 40.33016,
+            "west": 17.11655,
+            "north": 40.59152,
+            "east": 17.47272
+          },
+          "source": "https://www.bitmobility.it/dove-siamo/",
+          "checked": "2026-12-14",
+          "note": "BIT’s own town list: Taranto since October 2020, 300 e-scooters."
+        },
+        {
+          "id": "bit_it_viareggio",
+          "city": "Viareggio",
+          "country": "IT",
+          "bounds": {
+            "south": 43.81553,
+            "west": 10.2273,
+            "north": 43.89691,
+            "east": 10.31174
+          },
+          "source": "https://www.bitmobility.it/dove-siamo/",
+          "checked": "2026-12-14",
+          "note": "BIT’s own town list: Viareggio since July 2023, 100 e-scooters and 70 e-bikes."
+        }
+      ]
+    },
+    {
+      "id": "neuron",
+      "name": "Neuron",
+      "areas": [
+        {
+          "id": "neuron_au_adelaide",
+          "city": "Adelaide",
+          "country": "AU",
+          "bounds": {
+            "south": -34.94198,
+            "west": 138.57722,
+            "north": -34.89878,
+            "east": 138.62422
+          },
+          "source": "https://www.cityofadelaide.com.au/transport-parking/public-transport/e-scooters/",
+          "checked": "2026-12-14",
+          "note": "The City of Adelaide: Beam and Neuron operate shared e-scooters in the city; an expression of interest for the next operators is under way."
+        },
+        {
+          "id": "neuron_au_brisbane",
+          "city": "Brisbane",
+          "country": "AU",
+          "bounds": {
+            "south": -27.66022,
+            "west": 152.67969,
+            "north": -27.02154,
+            "east": 153.46823
+          },
+          "source": "https://www.brisbane.qld.gov.au/traffic-and-transport/transport-plan-for-brisbane/transport-plan-for-brisbane-implementation-plan/brisbanes-e-mobility-strategy",
+          "checked": "2026-12-14",
+          "note": "Brisbane City Council: its shared e-scooter and e-bike scheme is provided by Lime and Neuron Mobility."
+        }
+      ]
+    },
+    {
+      "id": "sitycleta",
+      "name": "Sitycleta",
+      "areas": [
+        {
+          "id": "sitycleta_es_las_palmas_de_gran_canaria",
+          "city": "Las Palmas de Gran Canaria",
+          "country": "ES",
+          "bounds": {
+            "south": 28.02443,
+            "west": -15.52725,
+            "north": 28.18143,
+            "east": -15.3949
+          },
+          "source": "https://www.moxsi.es/es/",
+          "checked": "2026-12-14",
+          "note": "nextbike’s Moxsi site: Sítyneta, the city’s public e-scooters at stations, daily 6:00 to 23:00, rented in the Sitycleta app; listed by the app’s name, as the map says to find them there."
+        }
+      ]
+    },
+    {
+      "id": "skurtt",
+      "name": "Skurtt",
+      "areas": [
+        {
+          "id": "skurtt_ae_dubai",
+          "city": "Dubai",
+          "country": "AE",
+          "bounds": {
+            "south": 24.95,
+            "west": 55.02,
+            "north": 25.3,
+            "east": 55.45
+          },
+          "source": "https://rta.ae/wps/portal/rta/ae/home/about-rta/escooter",
+          "checked": "2026-12-14",
+          "note": "Dubai’s RTA names Skurtt among its approved e-scooter operators, rented in the Skurtt app beside Dott and Lime."
+        }
+      ]
+    },
+    {
+      "id": "trott",
+      "name": "Trott’",
+      "areas": [
+        {
+          "id": "trott_ch_bulle",
+          "city": "Bulle",
+          "country": "CH",
+          "bounds": {
+            "south": 46.56952,
+            "west": 6.99339,
+            "north": 46.64054,
+            "east": 7.09527
+          },
+          "source": "https://www.bulle.ch/mobilite/27914",
+          "checked": "2026-12-14",
+          "note": "The town of Bulle: JM Fleets Intl rents shared e-scooters there through its Trott’ app, since July 2020."
+        }
+      ]
+    }
+  ]
 }
