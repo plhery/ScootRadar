@@ -1735,8 +1735,13 @@ Tampere, until 1 May 2027; `50f1a480`, JET Torres, until 15 January 2027; and
 and Uster, until 4 January 2027. Two more came later that day: `6eddd409`, six
 Bolt towns in Estonia, until 1 April 2027, and `e7c2c394`, Ryde Tampere, until
 1 May 2027. One was made on 14 December: `925e1dbb`, Dott Helsinki, Kerava and
-Vantaa and Lime Clearfield, until 1 April 2027. Each has its entry under its
-date below.
+Vantaa and Lime Clearfield, until 1 April 2027. The same day the four silences
+of the 15 December entries, `bf07113d` (Spin Auburn), `ed3a58b2` (Bird
+Bloomington and Jacksonville, Spin Tallahassee and East Lansing), `2900cd22`
+(Beam Pyeongtaek, Bird Caleta de Fuste, JET's three towns) and `f0129e33` (GCOO
+Los Angeles), were extended to 29 December 2026, 08:00 UTC: each feed was still
+empty, and pausing or retiring them is the user's call. Each has its entry
+under its date below.
 
 - **Tuesday 1 December 2026:** Zeus's move to ATOM Mobility. Nothing had
   changed on 20 October 2026, nor on 10 November: the 26 ids still answered
