@@ -229,19 +229,38 @@ struct ScooterControlDock: View {
         }
         .sensoryFeedback(.selection, trigger: model.providerSelection)
         // A greyed chip tapped: the same tick as a chip that filters, when the explanation opens.
-        .sensoryFeedback(.selection, trigger: model.unsupportedExplanation) { _, explanation in explanation != nil }
+        .sensoryFeedback(.selection, trigger: unshownExplanation) { _, explanation in explanation != nil }
+        // One alert for both kinds of greyed chips, of a provider no longer shown here and of a brand not shown yet:
+        // a view holds one alert at a time.
         .alert(
-            model.unsupportedExplanation?.title ?? "",
+            unshownExplanation?.title ?? "",
             isPresented: Binding(
-                get: { model.unsupportedExplanation != nil },
-                set: { if !$0 { model.unsupportedExplanation = nil } }
+                get: { unshownExplanation != nil },
+                set: { if !$0 { model.unsupportedExplanation = nil; model.notYetExplanation = nil } }
             ),
-            presenting: model.unsupportedExplanation
+            presenting: unshownExplanation
         ) { _ in
             Button(String(localized: "OK"), role: .cancel) {}
         } message: { explanation in
             Text(explanation.message)
         }
+    }
+
+    /// Why a greyed chip's provider or brand isn't shown here, once its chip is tapped.
+    private var unshownExplanation: UnshownExplanation? {
+        if let explanation = model.unsupportedExplanation {
+            return UnshownExplanation(id: "unsupported:\(explanation.id)", title: explanation.title, message: explanation.message)
+        }
+        if let explanation = model.notYetExplanation {
+            return UnshownExplanation(id: "notYet:\(explanation.id)", title: explanation.title, message: explanation.message)
+        }
+        return nil
+    }
+
+    private struct UnshownExplanation: Equatable {
+        let id: String
+        let title: String
+        let message: String
     }
 
     private static let shape = RoundedRectangle(cornerRadius: 28, style: .continuous)
@@ -351,7 +370,7 @@ struct ScooterControlDock: View {
             StationCard(model: model, station: station)
         case let .outOfDate(failure, lastUpdate):
             outOfDateCard(failure, lastUpdate: lastUpdate)
-        case let .finding(chips, notices, status):
+        case let .finding(chips, notYet, notices, status):
             VStack(alignment: .leading, spacing: 10) {
                 VStack(alignment: .leading, spacing: 1) {
                     HStack(spacing: 8) {
@@ -372,8 +391,8 @@ struct ScooterControlDock: View {
                     noticeRows(notices)
                 }
 
-                if !chips.isEmpty {
-                    providerFilters(chips)
+                if !chips.isEmpty || !notYet.isEmpty {
+                    providerFilters(chips, notYet: notYet)
                 }
             }
         case .waiting:
@@ -454,7 +473,7 @@ struct ScooterControlDock: View {
                 noticeRows(summary.notices)
             }
 
-            providerFilters(summary.chips)
+            providerFilters(summary.chips, notYet: summary.notYet)
 
             if let hint = summary.hint {
                 DockNoteRow(
@@ -491,16 +510,22 @@ struct ScooterControlDock: View {
     }
 
     /// The providers: chips side by side in a phone's dock, and in the panel
-    /// of a large window a list.
+    /// of a large window a list. The brands ScootRadar doesn't show here yet
+    /// come last, greyed.
     @ViewBuilder
-    private func providerFilters(_ chips: [ScooterProviderEntry]) -> some View {
+    private func providerFilters(_ chips: [ScooterProviderEntry], notYet: [ScooterNotYetBrand]) -> some View {
         switch layout {
-        case .dock: providerChips(chips)
-        case .panel: providerList(chips)
+        case .dock: providerChips(chips, notYet: notYet)
+        case .panel: providerList(chips, notYet: notYet)
         }
     }
 
-    private func providerChips(_ chips: [ScooterProviderEntry]) -> some View {
+    /// What the chips' order animates by: the providers', then the brands not shown yet.
+    private static func chipOrder(_ chips: [ScooterProviderEntry], notYet: [ScooterNotYetBrand]) -> [String] {
+        chips.map(\.id) + notYet.map { "notYet:\($0.id)" }
+    }
+
+    private func providerChips(_ chips: [ScooterProviderEntry], notYet: [ScooterNotYetBrand]) -> some View {
         ScrollView(.horizontal) {
             HStack(spacing: 7) {
                 QuickProviderFilterChip(
@@ -517,10 +542,17 @@ struct ScooterControlDock: View {
                 ForEach(chips) { entry in
                     providerChip(entry)
                 }
+
+                ForEach(notYet) { brand in
+                    UnshownProviderChip(name: brand.name, accessibilityLabel: brand.accessibilityLabel) {
+                        model.explainNotYet(brand)
+                    }
+                    .onAppear { model.noteNotYetChipShown(brand) }
+                }
             }
             .animation(
                 reduceMotion ? nil : .snappy(duration: 0.25),
-                value: chips.map(\.provider)
+                value: Self.chipOrder(chips, notYet: notYet)
             )
         }
         .scrollIndicators(.hidden)
@@ -534,7 +566,7 @@ struct ScooterControlDock: View {
     @ViewBuilder
     private func providerChip(_ entry: ScooterProviderEntry) -> some View {
         if entry.isUnsupported {
-            UnsupportedProviderChip(entry: entry) {
+            UnshownProviderChip(name: entry.provider.name, accessibilityLabel: entry.unsupportedLabel) {
                 model.explainUnsupported(entry.provider)
             }
             .onAppear { model.noteUnsupportedChipShown(entry.provider) }
@@ -565,7 +597,7 @@ struct ScooterControlDock: View {
     /// its count and a check while it is shown. A row does what its chip
     /// does, so folding an iPhone Duo between the panel and the dock changes
     /// nothing but the look.
-    private func providerList(_ chips: [ScooterProviderEntry]) -> some View {
+    private func providerList(_ chips: [ScooterProviderEntry], notYet: [ScooterNotYetBrand]) -> some View {
         VStack(spacing: 0) {
             ProviderListRow(
                 title: String(localized: "All providers"),
@@ -579,7 +611,7 @@ struct ScooterControlDock: View {
 
             ForEach(chips) { entry in
                 if entry.isUnsupported {
-                    UnsupportedProviderListRow(entry: entry) {
+                    UnshownProviderListRow(name: entry.provider.name, accessibilityLabel: entry.unsupportedLabel) {
                         model.explainUnsupported(entry.provider)
                     }
                     .onAppear { model.noteUnsupportedChipShown(entry.provider) }
@@ -587,10 +619,17 @@ struct ScooterControlDock: View {
                     providerListRow(entry)
                 }
             }
+
+            ForEach(notYet) { brand in
+                UnshownProviderListRow(name: brand.name, accessibilityLabel: brand.accessibilityLabel) {
+                    model.explainNotYet(brand)
+                }
+                .onAppear { model.noteNotYetChipShown(brand) }
+            }
         }
         .animation(
             reduceMotion ? nil : .snappy(duration: 0.25),
-            value: chips.map(\.provider)
+            value: Self.chipOrder(chips, notYet: notYet)
         )
         // The rows and the lines between them run to the edges of the card.
         .padding(.horizontal, -16)
@@ -1299,11 +1338,12 @@ struct QuickProviderFilterChip: View {
     }
 }
 
-/// A provider that rents scooters in view but that ScootRadar no longer shows there, last in the dock's row: greyed,
-/// with a quiet fill and a plain outline rather than the dashed one of a provider not sharing data, no count but an
-/// info symbol, and never selected. It filters nothing: a tap says why it isn't shown.
-struct UnsupportedProviderChip: View {
-    let entry: ScooterProviderEntry
+/// A provider that rents scooters in view but that ScootRadar no longer shows there, or a brand it doesn't show yet,
+/// last in the dock's row: greyed, with a quiet fill and a plain outline rather than the dashed one of a provider not
+/// sharing data, no count but an info symbol, and never selected. It filters nothing: a tap says why it isn't shown.
+struct UnshownProviderChip: View {
+    let name: String
+    let accessibilityLabel: String
     let action: () -> Void
 
     private static let shape = RoundedRectangle(cornerRadius: 14, style: .continuous)
@@ -1316,7 +1356,7 @@ struct UnsupportedProviderChip: View {
                     .frame(width: 8, height: 8)
                     .accessibilityHidden(true)
 
-                Text(entry.provider.name)
+                Text(verbatim: name)
                     .designFont(13, .semibold, relativeTo: .footnote)
                     .lineLimit(1)
 
@@ -1335,14 +1375,16 @@ struct UnsupportedProviderChip: View {
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(entry.unsupportedLabel)
+        .accessibilityLabel(accessibilityLabel)
         .accessibilityAddTraits(.isButton)
     }
 }
 
-/// The same provider in the panel's list: its dot and name greyed, an info symbol where the count is, and no check.
-private struct UnsupportedProviderListRow: View {
-    let entry: ScooterProviderEntry
+/// The same provider or brand in the panel's list: its dot and name greyed, an info symbol where the count is, and no
+/// check.
+private struct UnshownProviderListRow: View {
+    let name: String
+    let accessibilityLabel: String
     let action: () -> Void
     @ScaledMetric(relativeTo: .subheadline) private var checkSize: CGFloat = 20
 
@@ -1353,7 +1395,7 @@ private struct UnsupportedProviderListRow: View {
                     .fill(ScooterPalette.dockQuiet)
                     .frame(width: 10, height: 10)
 
-                Text(entry.provider.name)
+                Text(verbatim: name)
                     .designFont(14.5, .semibold, relativeTo: .subheadline)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
@@ -1379,7 +1421,7 @@ private struct UnsupportedProviderListRow: View {
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(entry.unsupportedLabel)
+        .accessibilityLabel(accessibilityLabel)
         .accessibilityAddTraits(.isButton)
     }
 }
@@ -2634,7 +2676,7 @@ struct ScooterFilterSheet: View {
         return VStack(alignment: .leading, spacing: 10) {
             sectionHeader("Providers")
 
-            if groups.allSatisfy(\.entries.isEmpty) {
+            if groups.allSatisfy(\.isEmpty) {
                 // No provider operates in this part of the map.
                 Text(model.vehicleChoice.noDataText)
                     .font(.subheadline)
@@ -2674,11 +2716,28 @@ struct ScooterFilterSheet: View {
             VStack(alignment: .leading, spacing: 0) {
                 ForEach(group.entries) { entry in
                     if entry.isUnsupported {
-                        unsupportedProviderRow(entry)
+                        unshownProviderRow(
+                            initials: entry.provider.shortName,
+                            name: entry.provider.name,
+                            note: String(localized: "No longer shown here"),
+                            accessibilityLabel: entry.unsupportedLabel
+                        )
                     } else {
                         providerRow(entry, kind: group.kind)
                     }
-                    if entry.id != group.entries.last?.id {
+                    if entry.id != group.entries.last?.id || !group.notYet.isEmpty {
+                        Divider()
+                            .padding(.leading, 62)
+                    }
+                }
+                ForEach(group.notYet) { brand in
+                    unshownProviderRow(
+                        initials: brand.shortName,
+                        name: brand.name,
+                        note: String(localized: "Not on ScootRadar yet"),
+                        accessibilityLabel: brand.accessibilityLabel
+                    )
+                    if brand.id != group.notYet.last?.id {
                         Divider()
                             .padding(.leading, 62)
                     }
@@ -2755,11 +2814,11 @@ struct ScooterFilterSheet: View {
         .accessibilityValue(entry.isEnabled ? String(localized: "Shown") : String(localized: "Hidden"))
     }
 
-    /// A provider ScootRadar no longer shows here, after the others: its initials and name greyed over
-    /// "No longer shown here", no count and no check, and nothing to tick.
-    private func unsupportedProviderRow(_ entry: ScooterProviderEntry) -> some View {
+    /// A provider ScootRadar no longer shows here, or a brand it doesn't show yet, after the others: its initials and
+    /// name greyed over "No longer shown here" or "Not on ScootRadar yet", no count and no check, and nothing to tick.
+    private func unshownProviderRow(initials: String, name: String, note: String, accessibilityLabel: String) -> some View {
         HStack(spacing: 12) {
-            Text(verbatim: entry.provider.shortName)
+            Text(verbatim: initials)
                 .font(.footnote.weight(.bold))
                 .lineLimit(1)
                 .minimumScaleFactor(0.4)
@@ -2768,9 +2827,9 @@ struct ScooterFilterSheet: View {
                 .background(Color.secondary.opacity(0.14), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
 
             VStack(alignment: .leading, spacing: 1) {
-                Text(entry.provider.name)
+                Text(verbatim: name)
                     .font(.body.weight(.medium))
-                Text("No longer shown here")
+                Text(verbatim: note)
                     .font(.caption)
             }
             .foregroundStyle(ScooterPalette.secondaryText)
@@ -2783,7 +2842,7 @@ struct ScooterFilterSheet: View {
         .padding(.vertical, 8)
         .frame(minHeight: 56)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(entry.unsupportedLabel)
+        .accessibilityLabel(accessibilityLabel)
     }
 
     /// A check for a provider that is shown, an empty circle for one that is

@@ -1311,6 +1311,11 @@ struct ScooterResponseMetadata: Sendable {
     /// order, as Ryde in the 64 towns its bridge read until 14 December 2026: the dock lists each greyed out,
     /// without a count, and a tap on it says why. Those this build does not know are left out.
     let unsupported: [ScooterProvider]
+    /// The brands known to rent scooters in the answer's box whose scooters ScootRadar doesn't show there yet, by
+    /// name and sorted by it (meta.notYet, data/not-yet-providers.json): the dock lists each greyed out after those no
+    /// longer shown, without a count, and a tap on it says that their scooters are in their own app. A brand need not
+    /// be a provider this build knows, so each is kept, with its name.
+    let notYet: [ScooterNotYetBrand]
 
     init(
         partial: Bool,
@@ -1334,7 +1339,8 @@ struct ScooterResponseMetadata: Sendable {
         expiresAt: String? = nil,
         parkingExpiresAt: String? = nil,
         seasonOver: Set<String> = [],
-        unsupported: [ScooterProvider] = []
+        unsupported: [ScooterProvider] = [],
+        notYet: [ScooterNotYetBrand] = []
     ) {
         self.partial = partial
         self.stale = stale
@@ -1358,6 +1364,38 @@ struct ScooterResponseMetadata: Sendable {
         self.parkingExpiresAt = parkingExpiresAt
         self.seasonOver = seasonOver
         self.unsupported = unsupported
+        self.notYet = notYet
+    }
+}
+
+/// A brand known to rent scooters in view whose scooters ScootRadar doesn't show there yet (meta.notYet), as the
+/// answer names it: its id is a provider key where ScootRadar shows the brand elsewhere ("lime"), otherwise a slug of
+/// its own ("trott"), so it is shown by its name, which this build need not know.
+struct ScooterNotYetBrand: Identifiable, Hashable, Sendable {
+    let id: String
+    let name: String
+
+    /// The provider of the same id, where ScootRadar shows the brand elsewhere.
+    var provider: ScooterProvider? { ScooterProvider(rawValue: id) }
+
+    /// The initials in its tile in the Filters: the provider's where this build knows it, or else the name's first
+    /// letter, as "T" for Trott'.
+    var shortName: String {
+        if let provider { return provider.shortName }
+        return name.first { $0.isLetter || $0.isNumber }.map { String($0).uppercased() } ?? "?"
+    }
+
+    /// "Trott': not on ScootRadar yet", the accessibility label of its chip and of its row in the Filters.
+    var accessibilityLabel: String {
+        String(format: String(localized: "%@: not on ScootRadar yet"), name)
+    }
+
+    /// The brands of the answer, in the server's order, by name: one each, and none without a name.
+    static func sorted(_ brands: [ScooterNotYetBrand]) -> [ScooterNotYetBrand] {
+        var seen = Set<String>()
+        return brands
+            .filter { !$0.id.isEmpty && !$0.name.trimmingCharacters(in: .whitespaces).isEmpty && seen.insert($0.id).inserted }
+            .sorted { $0.name.compare($1.name, locale: Locale(identifier: "en")) == .orderedAscending }
     }
 }
 
@@ -1434,7 +1472,8 @@ extension ScooterResponseMetadataPayload {
             expiresAt: expiresAt,
             parkingExpiresAt: parkingExpiresAt,
             seasonOver: Set(seasonOver ?? []),
-            unsupported: Self.knownProviders(unsupported)
+            unsupported: Self.knownProviders(unsupported),
+            notYet: ScooterNotYetBrand.sorted((notYet ?? []).map { ScooterNotYetBrand(id: $0.id, name: $0.name) })
         )
     }
 
@@ -2279,7 +2318,12 @@ enum ScooterDockContent: Equatable, Sendable {
     /// server collects an app's map again and only faded scooters stand in
     /// view, which can last a minute or two, the notices show as well, and
     /// the status line under it says whose they are and when they were seen.
-    case finding(chips: [ScooterProviderEntry], notices: [ScooterDockNotice] = [], status: ScooterDockStatus? = nil)
+    case finding(
+        chips: [ScooterProviderEntry],
+        notYet: [ScooterNotYetBrand] = [],
+        notices: [ScooterDockNotice] = [],
+        status: ScooterDockStatus? = nil
+    )
     /// Nothing has loaded and the load failed: "Waiting for scooter data", no count, no chips.
     case waiting
     /// No provider operates here: the three closest covered cities.
@@ -2312,15 +2356,17 @@ struct ScooterDockSummary: Equatable, Sendable {
     let hint: ScooterDockHint?
     /// Providers after the "All" chip, in display order.
     let chips: [ScooterProviderEntry]
+    /// The brands ScootRadar doesn't show here yet, greyed after the chips, by name.
+    var notYet: [ScooterNotYetBrand] = []
     /// The nearest scooter in view, which takes the place of the count while
     /// the rider or the searched place is on the map and no scooter is grouped.
     var lead: ScooterDockLead? = nil
     /// Every provider in the viewport is down: the notice that says so explains the
     /// empty map, which is then neither live nor merely empty.
     var everyProviderDown = false
-    /// No provider operates in the viewport but those ScootRadar no longer shows here, as Ryde in Umeå: the notice
-    /// that says so explains the empty map, as where every provider is down.
-    var everyProviderUnsupported = false
+    /// No provider operates in the viewport but those ScootRadar no longer shows here, as Ryde in Umeå, or doesn't
+    /// show yet: the notice that says so explains the empty map, as where every provider is down.
+    var everyProviderUnshown = false
     /// The apps whose scooters are drawn faded in view where they were last seen, in catalogue order:
     /// the status line says whose they are, and whether new positions are on their way.
     var fadedApps: [ScooterFadedApp] = []
@@ -2358,7 +2404,7 @@ struct ScooterDockSummary: Equatable, Sendable {
         // groups a wide view leaves idle: the line says so rather than "Live" over them.
         if let line = ScooterLastSeenLine(fadedApps) { return .lastSeen(line) }
         // "Live", or an age, would be of no scooters at all.
-        if everyProviderDown || everyProviderUnsupported { return nil }
+        if everyProviderDown || everyProviderUnshown { return nil }
 
         if age < ScooterDockStatus.liveWindow { return .live }
         if age < 3_600 { return .updatedMinutesAgo(Int(age / 60)) }
@@ -2609,6 +2655,8 @@ enum ScooterDockNotice: Hashable, Identifiable, Sendable {
     case providersDown([ScooterProvider])
     /// The providers ScootRadar no longer shows here, where no other operates, in catalogue order; never empty.
     case providersUnsupported([ScooterProvider])
+    /// The brands ScootRadar doesn't show here yet, where no other operates, by name; never empty.
+    case brandsNotYet([ScooterNotYetBrand])
     /// Only sources that belong to no known provider failed.
     case someProvidersDown
     case truncated(shown: Int, total: Int)
@@ -2621,7 +2669,7 @@ enum ScooterDockNotice: Hashable, Identifiable, Sendable {
         switch self {
         case .curfew: "moon.fill"
         case .season: "calendar"
-        case .providersUnsupported: "info.circle"
+        case .providersUnsupported, .brandsNotYet: "info.circle"
         default: "exclamationmark.triangle"
         }
     }
@@ -2687,6 +2735,16 @@ enum ScooterDockNotice: Hashable, Identifiable, Sendable {
             )
         case .providersUnsupported:
             String(localized: "ScootRadar no longer shows some providers here.")
+        case let .brandsNotYet(brands) where brands.count == 1:
+            String(format: String(localized: "ScootRadar doesn’t show %@ here yet."), brands[0].name)
+        case let .brandsNotYet(brands) where brands.count == 2:
+            String(
+                format: String(localized: "ScootRadar doesn’t show %1$@ or %2$@ here yet."),
+                brands[0].name,
+                brands[1].name
+            )
+        case .brandsNotYet:
+            String(localized: "ScootRadar doesn’t show some providers here yet.")
         case let .truncated(shown, total):
             String(
                 format: String(localized: "Showing %1$@ of %2$@ — zoom in to see all"),
@@ -2702,7 +2760,8 @@ enum ScooterDockNotice: Hashable, Identifiable, Sendable {
 
     /// A night ban first, as some operators keep listing their scooters through
     /// it, then the season, the providers no longer shown here where no other
-    /// operates (`unsupported`), providers down, truncation and parking. A pause until
+    /// operates (`unsupported`), the brands not shown yet there (`notYet`),
+    /// providers down, truncation and parking. A pause until
     /// the streets are clear has no end to wait for: it gives way once
     /// `scootersInView`, whatever the filters hide. So does a season its
     /// operators have closed: they say when it opens again. With Parking spots
@@ -2713,6 +2772,7 @@ enum ScooterDockNotice: Hashable, Identifiable, Sendable {
         season: ScooterSeasonalPause.Active? = nil,
         scootersInView: Bool = false,
         unsupported: [ScooterProvider] = [],
+        notYet: [ScooterNotYetBrand] = [],
         health: ScooterProviderHealth,
         metadata: ScooterResponseMetadata,
         shownCount: Int,
@@ -2730,6 +2790,9 @@ enum ScooterDockNotice: Hashable, Identifiable, Sendable {
         }
         if !unsupported.isEmpty {
             notices.append(.providersUnsupported(unsupported))
+        }
+        if !notYet.isEmpty {
+            notices.append(.brandsNotYet(notYet))
         }
         if !health.downProviders.isEmpty {
             notices.append(.providersDown(health.downProviders))

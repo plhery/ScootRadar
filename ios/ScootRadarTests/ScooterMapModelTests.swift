@@ -3236,7 +3236,7 @@ extension ScooterMapModelTests {
         model.refresh()
         let refreshed = await waitUntil { await api.snapshot().calls >= 2 && !model.isLoading }
         XCTAssertTrue(refreshed)
-        guard case let .finding(_, _, status) = model.dock else { return XCTFail("Expected Finding scooters…, got \(model.dock)") }
+        guard case let .finding(_, _, _, status) = model.dock else { return XCTFail("Expected Finding scooters…, got \(model.dock)") }
         XCTAssertEqual(status?.isUpdating, true)
         XCTAssertTrue(status?.text.contains("Lime") == true, "\(String(describing: status))")
         assertRenders(ScooterControlDock(model: model), "finding with faded ones updating")
@@ -3471,7 +3471,7 @@ extension ScooterMapModelTests {
         XCTAssertTrue(loaded)
 
         let curfew = try XCTUnwrap(RentalCurfew.active(at: model.viewport.center, on: clock.now))
-        guard case let .finding(chips, notices, status) = model.dock else { return XCTFail("Expected Finding scooters…") }
+        guard case let .finding(chips, _, notices, status) = model.dock else { return XCTFail("Expected Finding scooters…") }
         XCTAssertEqual(chips, model.dockChips)
         XCTAssertFalse(chips.isEmpty)
         XCTAssertEqual(notices.first, .curfew(curfew))
@@ -7832,7 +7832,7 @@ extension ScooterMapModelTests {
         XCTAssertEqual(summary.count, 0)
         XCTAssertEqual(summary.notices, [.providersUnsupported([.ryde])])
         XCTAssertEqual(summary.chips, [.unsupported(.ryde)])
-        XCTAssertTrue(summary.everyProviderUnsupported)
+        XCTAssertTrue(summary.everyProviderUnshown)
         XCTAssertFalse(summary.everyProviderDown)
         XCTAssertNil(summary.hint)
         XCTAssertNil(summary.status())
@@ -7898,7 +7898,7 @@ extension ScooterMapModelTests {
         XCTAssertEqual(chips.filter(\.isUnsupported).map(\.provider), [.ryde])
         guard case let .summary(summary) = model.dock else { return XCTFail("Expected the dock summary") }
         XCTAssertEqual(summary.chips.last, .unsupported(.ryde))
-        XCTAssertFalse(summary.everyProviderUnsupported)
+        XCTAssertFalse(summary.everyProviderUnshown)
         XCTAssertEqual(summary.notices, [])
         XCTAssertNotNil(summary.status())
 
@@ -8055,5 +8055,294 @@ extension ScooterMapModelTests {
         XCTAssertEqual(model.dockNotices, [])
         XCTAssertTrue(model.availableProviders.contains(.voi))
         XCTAssertEqual(model.dockChips.last, .unsupported(.ryde))
+    }
+}
+
+/// The brands known to rent scooters in an area whose scooters ScootRadar doesn't show there yet (meta.notYet), by name:
+/// greyed in the dock and the Filters after the providers no longer shown, never a filter, never down.
+extension ScooterMapModelTests {
+    /// A made-up brand, which this build does not know.
+    private var trott: ScooterNotYetBrand { ScooterNotYetBrand(id: "trott", name: "Trott'") }
+
+    private func notYetResponse(
+        _ vehicles: [Scooter] = [],
+        notYet: [ScooterNotYetBrand],
+        unsupported: [ScooterProvider] = [],
+        failed: [String] = []
+    ) -> ScooterResponse {
+        ScooterResponse(vehicles: vehicles, meta: ScooterResponseMetadata(
+            partial: false, failedSources: failed, unsupported: unsupported, notYet: notYet
+        ))
+    }
+
+    /// Where a brand ScootRadar doesn't show yet is the only operator, as Trott' in Lungern would be, the dock keeps
+    /// its summary rather than offering the closest covered cities: it counts none, says that ScootRadar doesn't show
+    /// Trott' here yet, without "Live" or the hint to look elsewhere, and lists Trott' greyed after the chips. It is no
+    /// filter there, nor down, and with bikes alone nothing is said of it.
+    func testWhereOnlyABrandNotOnScootRadarYetRunsTheDockSaysSoInsteadOfOutsideCoverage() async {
+        let api = StubScooterAPI(response: notYetResponse(notYet: [trott]))
+        let model = makeModel(api: api)
+        model.updateViewport(lungernRegion, zoom: 16)
+        let loaded = await waitUntil { await api.snapshot().calls == 1 && model.lastUpdated != nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+
+        XCTAssertEqual(model.availableProviders, [])
+        XCTAssertEqual(model.notYetBrands, [trott])
+        XCTAssertEqual(model.unsupportedProviders, [])
+        XCTAssertEqual(model.providerHealth, .healthy)
+        XCTAssertTrue(model.allProvidersSelected)
+        XCTAssertEqual(model.allProviderCount, 0)
+        XCTAssertEqual(model.dockChips, [])
+        XCTAssertEqual(model.dockNotices, [.brandsNotYet([trott])])
+        guard case let .summary(summary) = model.dock else { return XCTFail("Expected the dock summary, not \(model.dock)") }
+        XCTAssertEqual(summary.count, 0)
+        XCTAssertEqual(summary.notices, [.brandsNotYet([trott])])
+        XCTAssertEqual(summary.chips, [])
+        XCTAssertEqual(summary.notYet, [trott])
+        XCTAssertTrue(summary.everyProviderUnshown)
+        XCTAssertFalse(summary.everyProviderDown)
+        XCTAssertNil(summary.hint)
+        XCTAssertNil(summary.status())
+
+        // The Filters list Trott' alone, greyed, with nothing to tick; the rider's filters leave it as it is.
+        XCTAssertEqual(
+            model.filterProviderGroups,
+            [ScooterProviderGroup(kind: .scooter, entries: [], showsHeading: false, notYet: [trott])]
+        )
+        // So they list it rather than say that there is no data here.
+        XCTAssertFalse(model.filterProviderGroups.allSatisfy(\.isEmpty))
+        model.showProviders([.voi])
+        XCTAssertTrue(model.allProvidersSelected)
+        XCTAssertEqual(model.notYetBrands, [trott])
+        guard case .summary = model.dock else { return XCTFail("Expected the dock summary with a filter") }
+
+        // With Both, the scooters' group lists it, and no bikes' group does.
+        model.chooseVehicles(.both)
+        let both = model.filterProviderGroups
+        XCTAssertEqual(both.first?.kind, .scooter)
+        XCTAssertEqual(both.first?.notYet, [trott])
+        XCTAssertTrue(both.dropFirst().allSatisfy { $0.notYet.isEmpty })
+
+        // Bikes alone: no scooter of anyone's, so nothing to say of Trott'.
+        model.chooseVehicles(.bikes)
+        XCTAssertEqual(model.notYetBrands, [])
+        XCTAssertFalse(model.dockNotices.contains(.brandsNotYet([trott])))
+        XCTAssertTrue(model.filterProviderGroups.allSatisfy { $0.notYet.isEmpty })
+    }
+
+    /// Where Ryde, no longer shown, and a brand not shown yet are the only ones, both notices are said, Ryde's first,
+    /// and both greyed: Ryde among the chips, Trott' after them. A brand of the not-yet list that the answer names as no
+    /// longer shown is said once, as no longer shown.
+    func testABrandNotYetFollowsAProviderNoLongerShownWhereTheyAloneRun() async {
+        let api = StubScooterAPI(response: notYetResponse(
+            notYet: [trott, ScooterNotYetBrand(id: "ryde", name: "Ryde")], unsupported: [.ryde],
+            failed: ["unsupported:ryde_app_se_umea"]
+        ))
+        let model = makeModel(api: api)
+        model.updateViewport(umeaRegion, zoom: 16)
+        let loaded = await waitUntil { await api.snapshot().calls == 1 && model.lastUpdated != nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+
+        XCTAssertEqual(model.unsupportedProviders, [.ryde])
+        XCTAssertEqual(model.notYetBrands, [trott])
+        XCTAssertEqual(model.dockNotices, [.providersUnsupported([.ryde]), .brandsNotYet([trott])])
+        guard case let .summary(summary) = model.dock else { return XCTFail("Expected the dock summary, not \(model.dock)") }
+        XCTAssertEqual(summary.chips, [.unsupported(.ryde)])
+        XCTAssertEqual(summary.notYet, [trott])
+        XCTAssertTrue(summary.everyProviderUnshown)
+        XCTAssertNil(summary.status())
+        XCTAssertEqual(model.filterProviderGroups.first?.entries, [.unsupported(.ryde)])
+        XCTAssertEqual(model.filterProviderGroups.first?.notYet, [trott])
+    }
+
+    /// Beside providers that are shown, the brand not shown yet comes after every chip, the greyed ones of providers no
+    /// longer shown included, without a notice. It is never selected, ticked or counted in All. A brand whose scooters
+    /// are counted in view is shown, so it is not listed.
+    func testABrandNotYetBesideOthersComesLastAndIsNoFilter() async {
+        let vehicles = [
+            scooter(id: "lime-one", provider: "lime"),
+            scooter(id: "lime-two", provider: "lime", latitude: 47.3770, longitude: 8.5418),
+        ]
+        let api = StubScooterAPI(response: notYetResponse(
+            vehicles, notYet: [trott, ScooterNotYetBrand(id: "lime", name: "Lime")], unsupported: [.ryde],
+            failed: ["unsupported:ryde_app_x"]
+        ))
+        let model = makeModel(api: api)
+        model.updateViewport(zurichRegion, zoom: 16)
+        let loaded = await waitUntil { await api.snapshot().calls == 1 && model.lastUpdated != nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+
+        XCTAssertEqual(model.notYetBrands, [trott])
+        XCTAssertTrue(model.availableProviders.contains(.lime))
+        XCTAssertEqual(model.providerHealth, .healthy)
+        XCTAssertEqual(model.dockNotices, [])
+        XCTAssertEqual(model.dockChips.first?.provider, .lime)
+        XCTAssertEqual(model.dockChips.last, .unsupported(.ryde))
+        guard case let .summary(summary) = model.dock else { return XCTFail("Expected the dock summary") }
+        XCTAssertEqual(summary.chips.last, .unsupported(.ryde))
+        XCTAssertEqual(summary.notYet, [trott])
+        XCTAssertFalse(summary.everyProviderUnshown)
+        XCTAssertEqual(summary.notices, [])
+        XCTAssertNotNil(summary.status())
+
+        // A filter selects Lime alone: Trott' stays as it is, never selected nor counted in All.
+        model.showProviders([.lime])
+        XCTAssertFalse(model.allProvidersSelected)
+        XCTAssertEqual(model.allProviderCount, 2)
+        XCTAssertEqual(model.notYetBrands, [trott])
+        model.showAllProviders()
+        XCTAssertTrue(model.allProvidersSelected)
+
+        let groups = model.filterProviderGroups
+        XCTAssertEqual(groups.count, 1)
+        XCTAssertEqual(groups[0].entries.last, .unsupported(.ryde))
+        XCTAssertEqual(groups[0].notYet, [trott])
+
+        // With Both, the scooters' list ends with it, and the bikes' has none of it.
+        model.chooseVehicles(.both)
+        let both = model.filterProviderGroups
+        XCTAssertEqual(both.first?.kind, .scooter)
+        XCTAssertEqual(both.first?.notYet, [trott])
+        XCTAssertTrue(both.dropFirst().allSatisfy { $0.notYet.isEmpty })
+        model.chooseVehicles(.scooters)
+
+        // Far from the answer's box, before the next answer, nothing is said of it.
+        model.viewport = GeoBounds(south: 59.32, west: 18.05, north: 59.34, east: 18.08)
+        XCTAssertEqual(model.notYetBrands, [])
+    }
+
+    /// A brand of a provider this build knows is left out where that provider is among the dock's chips, as Bird, whose
+    /// area this build's catalog lists in Zürich, with none of its scooters in view: as the website leaves out a brand
+    /// whose feed it reads in the view, and Android a brand among the dock's chips. Where it isn't, as Lime in Lungern,
+    /// it is greyed by the answer's name, with its provider's initials.
+    func testABrandNotYetOfAProviderAmongTheChipsIsLeftOut() async {
+        let bird = ScooterNotYetBrand(id: "bird", name: "Bird")
+        let api = StubScooterAPI(response: notYetResponse([scooter(id: "lime", provider: "lime")], notYet: [bird, trott]))
+        let model = makeModel(api: api)
+        model.updateViewport(zurichRegion, zoom: 16)
+        let loaded = await waitUntil { await api.snapshot().calls == 1 && model.lastUpdated != nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+
+        XCTAssertTrue(ScooterProviderCoverage.providers(in: model.viewport).contains(.bird))
+        XCTAssertEqual(model.count(for: .bird), 0)
+        XCTAssertTrue(model.availableProviders.contains(.bird))
+        XCTAssertTrue(model.dockChips.contains { $0.provider == .bird })
+        XCTAssertEqual(model.notYetBrands, [trott])
+        XCTAssertEqual(model.providerHealth, .healthy)
+        XCTAssertEqual(model.dockNotices, [])
+        guard case let .summary(summary) = model.dock else { return XCTFail("Expected the dock summary, not \(model.dock)") }
+        XCTAssertEqual(summary.notYet, [trott])
+
+        let lime = ScooterNotYetBrand(id: "lime", name: "Lime")
+        let lungernAPI = StubScooterAPI(response: notYetResponse(notYet: [lime]))
+        let lungern = makeModel(api: lungernAPI)
+        lungern.updateViewport(lungernRegion, zoom: 16)
+        let loadedLungern = await waitUntil {
+            await lungernAPI.snapshot().calls == 1 && lungern.lastUpdated != nil && !lungern.isLoading
+        }
+        XCTAssertTrue(loadedLungern)
+        XCTAssertEqual(lungern.availableProviders, [])
+        XCTAssertEqual(lungern.notYetBrands, [lime])
+        XCTAssertEqual(lime.shortName, ScooterProvider.lime.shortName)
+        XCTAssertEqual(lungern.dockNotices, [.brandsNotYet([lime])])
+        XCTAssertEqual(lungern.filterProviderGroups.first?.notYet, [lime])
+    }
+
+    /// `not_yet_view` once an app start for each brand whose greyed chip the dock shows, with its id, and
+    /// `not_yet_open` at each tap, which opens the explanation; one explanation is open at a time.
+    func testTheGreyedChipOfABrandNotYetIsCountedOnceShownAndAtEachTap() {
+        var events: [String: [[String: String]]] = [:]
+        ScooterAnalytics.shared.dataObserver = { name, data in
+            if let name, name.hasPrefix("not_yet_") { events[name, default: []].append(data) }
+        }
+        defer { ScooterAnalytics.shared.dataObserver = nil }
+        let model = makeModel(api: StubScooterAPI(response: ScooterResponse(vehicles: [])))
+
+        model.noteNotYetChipShown(trott)
+        model.noteNotYetChipShown(trott)
+        model.noteNotYetChipShown(ScooterNotYetBrand(id: "lime", name: "Lime"))
+        XCTAssertEqual(events["not_yet_view"], [
+            ["platform": "ios", "provider": "trott"], ["platform": "ios", "provider": "lime"]
+        ])
+
+        XCTAssertNil(model.notYetExplanation)
+        model.explainNotYet(trott)
+        XCTAssertEqual(model.notYetExplanation, ScooterNotYetExplanation(brand: trott))
+        model.notYetExplanation = nil
+        model.explainNotYet(trott)
+        XCTAssertEqual(events["not_yet_open"], [
+            ["platform": "ios", "provider": "trott"], ["platform": "ios", "provider": "trott"]
+        ])
+
+        model.explainUnsupported(.ryde)
+        XCTAssertNil(model.notYetExplanation)
+        XCTAssertEqual(model.unsupportedExplanation, ScooterUnsupportedExplanation(provider: .ryde))
+        model.explainNotYet(trott)
+        XCTAssertNil(model.unsupportedExplanation)
+        XCTAssertEqual(model.notYetExplanation, ScooterNotYetExplanation(brand: trott))
+    }
+
+    /// The dock draws the greyed chip of a brand not shown yet, in the phone's row and the panel's list, with the
+    /// notice where it alone runs and beside others, at every size, and the Filters their greyed row, in a window as
+    /// the sheet is: ImageRenderer draws no scroll view.
+    func testTheDockDrawsTheGreyedChipOfABrandNotYet() async throws {
+        let api = StubScooterAPI(response: notYetResponse(notYet: [ScooterNotYetBrand(id: "ahoy", name: "Ahoy"), trott]))
+        let model = makeModel(api: api)
+        model.updateViewport(lungernRegion, zoom: 16)
+        let loaded = await waitUntil { await api.snapshot().calls == 1 && model.lastUpdated != nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+        XCTAssertEqual(model.dockNotices, [.brandsNotYet([ScooterNotYetBrand(id: "ahoy", name: "Ahoy"), trott])])
+        assertRenders(ScooterControlDock(model: model), "only brands not yet")
+        assertRenders(ScooterControlDock(model: model, layout: .panel), "only brands not yet, panel")
+        let filters = try window(showing: ScooterFilterSheet(model: model))
+        defer { filters.isHidden = true }
+        try await Task.sleep(for: .milliseconds(300))
+        XCTAssertEqual(model.filterProviderGroups.last?.notYet.last, trott)
+
+        await api.setResponse(notYetResponse([scooter(id: "lime", provider: "lime")], notYet: [trott]))
+        model.updateViewport(zurichRegion, zoom: 16)
+        let beside = await waitUntil { await api.snapshot().calls == 2 && !model.isLoading && model.visibleCount == 1 }
+        XCTAssertTrue(beside)
+        assertRenders(ScooterControlDock(model: model), "a brand not yet beside others")
+        assertRenders(ScooterControlDock(model: model, layout: .panel), "a brand not yet beside others, panel")
+    }
+
+    /// Jyväskylä's season, Voi's from 3 November until the streets are clear, is not said while a brand ScootRadar
+    /// doesn't show yet runs in the view, as on the website: it may run through the winter. Its chip comes after Voi's.
+    func testNoSeasonIsSaidWhileABrandNotYetRunsInTheView() async throws {
+        let clock = TestClock()
+        clock.now = try XCTUnwrap(ISO8601DateFormatter().date(from: "2026-12-14T12:00:00Z"))
+        let formatter = ISO8601DateFormatter()
+        func response(notYet: [ScooterNotYetBrand]) -> ScooterResponse {
+            ScooterResponse(vehicles: [], meta: ScooterResponseMetadata(
+                partial: false,
+                failedSources: [],
+                generatedAt: formatter.string(from: clock.now),
+                refreshAfterSeconds: 60,
+                expiresAt: formatter.string(from: clock.now.addingTimeInterval(300)),
+                notYet: notYet
+            ))
+        }
+        let api = StubScooterAPI(response: response(notYet: []))
+        let model = makeModel(api: api, clock: clock)
+        model.updateViewport(MKCoordinateRegion(
+            center: CLLocationCoordinate2D(latitude: 62.24067, longitude: 25.7444),
+            span: MKCoordinateSpan(latitudeDelta: 0.01, longitudeDelta: 0.01)
+        ), zoom: 16)
+        let loaded = await waitUntil { await api.snapshot().calls == 1 && model.lastUpdated != nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+        XCTAssertEqual(
+            model.dockNotices, [.season(ScooterSeasonalPause.Active(city: "Jyväskylä", back: .clear(from: "11-03")))]
+        )
+
+        await api.setResponse(response(notYet: [trott]))
+        model.refresh()
+        let named = await waitUntil { await api.snapshot().calls == 2 && !model.isLoading && model.notYetBrands == [self.trott] }
+        XCTAssertTrue(named)
+        XCTAssertEqual(model.dockNotices, [])
+        XCTAssertTrue(model.availableProviders.contains(.voi))
+        guard case let .summary(summary) = model.dock else { return XCTFail("Expected the dock summary, not \(model.dock)") }
+        XCTAssertEqual(summary.notYet, [trott])
+        XCTAssertFalse(summary.everyProviderUnshown)
     }
 }

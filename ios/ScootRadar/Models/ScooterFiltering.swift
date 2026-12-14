@@ -391,6 +391,30 @@ struct ScooterUnsupportedExplanation: Identifiable, Equatable, Sendable {
     }
 }
 
+/// What a tap on the chip of a brand ScootRadar doesn't show here yet opens: that its scooters are in its own app, in
+/// an alert with OK.
+struct ScooterNotYetExplanation: Identifiable, Equatable, Sendable {
+    let brand: ScooterNotYetBrand
+
+    var id: String { brand.id }
+
+    /// "Trott' isn’t on ScootRadar yet".
+    var title: String {
+        String(format: String(localized: "%@ isn’t on ScootRadar yet"), brand.name)
+    }
+
+    /// That the brand rents scooters here that ScootRadar can't show yet, and that its own app does.
+    var message: String {
+        String(
+            format: String(
+                localized: "%1$@ rents scooters in this area, but ScootRadar can’t show them yet. You can find them in the %2$@ app."
+            ),
+            brand.name,
+            brand.name
+        )
+    }
+}
+
 /// A group of the providers in the Filters, the scooters' or the bikes', each with its own ticks and counts (Desk [552]):
 /// with Both chosen both, under their headings, and otherwise the one of the vehicles chosen, without a heading.
 struct ScooterProviderGroup: Identifiable, Equatable, Sendable {
@@ -399,8 +423,14 @@ struct ScooterProviderGroup: Identifiable, Equatable, Sendable {
     let entries: [ScooterProviderEntry]
     /// With Both chosen: "SCOOTERS" or "BIKES", with its symbol, over the group.
     let showsHeading: Bool
+    /// The scooters' group ends with the brands ScootRadar doesn't show here yet, greyed, by name: "Not on ScootRadar
+    /// yet", with nothing to tick.
+    var notYet: [ScooterNotYetBrand] = []
 
     var id: String { kind.id }
+
+    /// Nothing listed: neither a provider nor a brand not shown yet.
+    var isEmpty: Bool { entries.isEmpty && notYet.isEmpty }
 }
 
 /// Why the filters leave nothing on the map, for the "hidden by your filters" card.

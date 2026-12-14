@@ -1063,10 +1063,23 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         return named.filter { visibleProviderCounts[$0] == nil }
     }
 
-    /// No provider operates in view but those ScootRadar no longer shows here, as Ryde in Umeå: the dock says so
-    /// rather than offering the closest covered cities.
-    private var everyProviderUnsupported: Bool {
-        !unsupportedProviders.isEmpty && availableProviders.isEmpty
+    /// The brands known to rent scooters in view whose scooters ScootRadar doesn't show there yet, as the answer names
+    /// them (meta.notYet), by name: a brand need not be a provider this build knows, as Trott'. Like those no longer
+    /// shown, they are no filter: never counted, never ticked, never down, and never in "All". Of an answer whose box
+    /// meets the view; none with bikes alone, none of a provider among the dock's chips, operating in view or with
+    /// vehicles there, which is shown (a feed read in the view, on the website), and none that ScootRadar no longer
+    /// shows here, which says more.
+    var notYetBrands: [ScooterNotYetBrand] {
+        guard let named = responseMetadata?.notYet, !named.isEmpty, vehicleChoice.includesScooters,
+              queryVehicleChoice?.includesScooters == true, queryBounds?.intersects(viewport) == true else { return [] }
+        let shown = Set(availableProviders).union(unsupportedProviders)
+        return named.filter { brand in brand.provider.map { !shown.contains($0) } ?? true }
+    }
+
+    /// No provider operates in view but those ScootRadar no longer shows here, as Ryde in Umeå, or doesn't show yet:
+    /// the dock says so rather than offering the closest covered cities.
+    private var everyProviderUnshown: Bool {
+        (!unsupportedProviders.isEmpty || !notYetBrands.isEmpty) && availableProviders.isEmpty
     }
 
     /// The providers a group of the Filters lists, in catalogue order (Desk [552]). With Scooters or Bikes chosen, those
@@ -1119,22 +1132,25 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         )
     }
 
-    /// The calm lines under the dock status: a night ban, the season, the providers no longer shown here where no
-    /// other operates, providers down, truncation, parking (none with Parking spots off).
+    /// The calm lines under the dock status: a night ban, the season, the providers no longer shown here and the
+    /// brands not shown yet where no other operates, providers down, truncation, parking (none with Parking spots off).
     var dockNotices: [ScooterDockNotice] {
         guard let responseMetadata else { return [] }
         // Night bans and seasons are rules for scooters: with bikes alone they are not said.
         let scooters = vehicleChoice.includesScooters
         let unsupported = unsupportedProviders
+        let notYet = notYetBrands
+        let everyProviderUnshown = everyProviderUnshown
         return ScooterDockNotice.notices(
             curfew: scooters ? RentalCurfew.active(at: viewport.center, on: clock()) : nil,
-            // Nor the season while a provider no longer shown runs in the view, as the website: it may run through
-            // the season (Ryde in Jyväskylä).
-            season: scooters && unsupported.isEmpty
+            // Nor the season while a provider no longer shown, or not shown yet, runs in the view, as the website: it
+            // may run through the season (Ryde in Jyväskylä).
+            season: scooters && unsupported.isEmpty && notYet.isEmpty
                 ? ScooterSeasonalPause.active(at: viewport.center, on: clock(), seasonOver: responseMetadata.seasonOver)
                 : nil,
             scootersInView: unfilteredVisibleCount > 0,
-            unsupported: everyProviderUnsupported ? unsupported : [],
+            unsupported: everyProviderUnshown ? unsupported : [],
+            notYet: everyProviderUnshown ? notYet : [],
             health: providerHealth,
             metadata: responseMetadata,
             shownCount: representedVehicleCount,
@@ -1178,10 +1194,12 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     /// The providers in the Filters sheet (Desk [552]): with Both chosen a group for scooters and one for bikes, each
     /// left out without a provider; otherwise the one of the vehicles chosen, without a heading, empty where no
     /// provider operates. Each row counts its kind in view and is ticked by its kind's set. The scooters' list ends
-    /// with the providers ScootRadar no longer shows here, greyed, which no tick changes.
+    /// with the providers ScootRadar no longer shows here, then the brands it doesn't show yet, greyed, which no tick
+    /// changes.
     var filterProviderGroups: [ScooterProviderGroup] {
         let down = Set(providerHealth.downProviders)
         let unsupported = unsupportedProviders.map(ScooterProviderEntry.unsupported)
+        let notYet = notYetBrands
         func group(_ kind: ScooterFilterKind, showsHeading: Bool) -> ScooterProviderGroup {
             let enabled = enabledProviders(of: kind)
             let entries = listedProviders(of: kind).map { provider in
@@ -1198,14 +1216,16 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
             return ScooterProviderGroup(
                 kind: kind,
                 entries: kind == .scooter ? entries + unsupported : entries,
-                showsHeading: showsHeading
+                showsHeading: showsHeading,
+                notYet: kind == .scooter ? notYet : []
             )
         }
         switch vehicleChoice {
         case .scooters: return [group(.scooter, showsHeading: false)]
         case .bikes: return [group(.bike, showsHeading: false)]
         case .both:
-            return [group(.scooter, showsHeading: true), group(.bike, showsHeading: true)].filter { !$0.entries.isEmpty }
+            return [group(.scooter, showsHeading: true), group(.bike, showsHeading: true)]
+                .filter { !$0.isEmpty }
         }
     }
 
@@ -1253,7 +1273,28 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     /// A tap on the greyed chip: why the provider isn't shown here, counted as `unsupported_open` at each tap.
     func explainUnsupported(_ provider: ScooterProvider) {
         ScooterAnalytics.shared.track("unsupported_open", provider: provider.rawValue)
+        notYetExplanation = nil
         unsupportedExplanation = ScooterUnsupportedExplanation(provider: provider)
+    }
+
+    /// The explanation open over the map, after a tap on the chip of a brand ScootRadar doesn't show here yet.
+    var notYetExplanation: ScooterNotYetExplanation?
+    /// The brands, by id, whose greyed chip the dock has shown since the app started, each counted once.
+    @ObservationIgnored private var notYetChipsCounted: Set<String> = []
+
+    /// The greyed chip of a brand ScootRadar doesn't show here yet is in the dock: counted as `not_yet_view` with the
+    /// brand's id, once an app start for each brand (docs/analytics.md, "Feature use").
+    func noteNotYetChipShown(_ brand: ScooterNotYetBrand) {
+        guard notYetChipsCounted.insert(brand.id).inserted else { return }
+        ScooterAnalytics.shared.track("not_yet_view", provider: brand.id)
+    }
+
+    /// A tap on its greyed chip: that its scooters are in its own app, counted as `not_yet_open` at each tap, which
+    /// tells which missing brand riders want most.
+    func explainNotYet(_ brand: ScooterNotYetBrand) {
+        ScooterAnalytics.shared.track("not_yet_open", provider: brand.id)
+        unsupportedExplanation = nil
+        notYetExplanation = ScooterNotYetExplanation(brand: brand)
     }
 
     /// What the filter sheet's "Show n scooters" button promises: filters apply
@@ -1291,27 +1332,27 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         // Faded scooters on screen: the map is not empty, and the status line says whose they are.
         let showsFaded = visibleLastSeenCount > 0
         let fadedApps = fadedApps
-        // No provider operates here but those ScootRadar no longer shows, as Ryde in Umeå: the summary, its notice
-        // and their greyed chips say so, rather than the closest covered cities.
-        let everyProviderUnsupported = everyProviderUnsupported
+        // No provider operates here but those ScootRadar no longer shows, as Ryde in Umeå, or doesn't show yet: the
+        // summary, its notice and their greyed chips say so, rather than the closest covered cities.
+        let everyProviderUnshown = everyProviderUnshown
         if isEmpty {
             // No provider operates here, whatever the pending request answers. With scooters chosen in a town of
             // bikes alone, as Paris, the dock offers its bikes rather than saying there is no data (the website's).
-            if availableProviders.isEmpty, !everyProviderUnsupported, !showsFaded {
+            if availableProviders.isEmpty, !everyProviderUnshown, !showsFaded {
                 return bikesHere ? .bikesHere : .outsideCoverage(closestCities)
             }
             // The data on the map is for another area: no count to show yet.
-            guard viewportIsLoaded else { return .finding(chips: dockChips) }
+            guard viewportIsLoaded else { return .finding(chips: dockChips, notYet: notYetBrands) }
             if !showsFaded, let filterSummary = hiddenByFilters { return .filtersHideEverything(filterSummary) }
             // None counted yet, only faded ones: the server's sweep is finding them, which may take a minute
             // or two. The line under says whose and since when.
             if let status = ScooterDockStatus.updating(fadedApps) {
-                return .finding(chips: dockChips, notices: dockNotices, status: status)
+                return .finding(chips: dockChips, notYet: notYetBrands, notices: dockNotices, status: status)
             }
             // Bikes whose answer is still refreshing, as a Lime group's first sweep for its e-bikes: none found yet is
             // not "No bikes here" until an answer that is not refreshing holds none (docs/bikes-beta.md).
             if vehicleChoice.includesBikes, responseMetadata?.refreshing == true {
-                return .finding(chips: dockChips, notices: dockNotices)
+                return .finding(chips: dockChips, notYet: notYetBrands, notices: dockNotices)
             }
         }
 
@@ -1319,7 +1360,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         let down = providerHealth.downProviders
         let everyProviderDown = !down.isEmpty && Set(availableProviders).isSubset(of: down)
         let hint: ScooterDockHint? = if isEmpty {
-            everyProviderDown || everyProviderUnsupported || showsFaded ? nil : .emptyArea
+            everyProviderDown || everyProviderUnshown || showsFaded ? nil : .emptyArea
         } else {
             isOverview && visibleCount > 0 ? .tapCity : nil
         }
@@ -1334,9 +1375,10 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
             notices: dockNotices,
             hint: hint,
             chips: dockChips,
+            notYet: notYetBrands,
             lead: isOverview ? nil : dockLead,
             everyProviderDown: everyProviderDown,
-            everyProviderUnsupported: everyProviderUnsupported,
+            everyProviderUnshown: everyProviderUnshown,
             fadedApps: fadedApps,
             staleApps: staleApps,
             kinds: vehicleChoice
@@ -1469,7 +1511,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
                 title: String(localized: "These positions are out of date"),
                 isWarning: true
             )
-        case let .finding(_, _, status):
+        case let .finding(_, _, _, status):
             return ScooterDockLine(mark: .progress, title: vehicleChoice.findingText, status: status)
         case .waiting:
             return ScooterDockLine(mark: .symbol("hourglass"), title: vehicleChoice.waitingText)
@@ -3653,7 +3695,7 @@ extension ScooterMapModel {
         if loadIssue != nil || delayedStatus != nil { return true }
         let down = Set(providerHealth.downProviders)
         if !down.isEmpty, Set(availableProviders).isSubset(of: down) { return true }
-        if everyProviderUnsupported { return true }
+        if everyProviderUnshown { return true }
         guard let userLocation else { return false }
         return !ScooterProviderCoverage.contains(
             latitude: userLocation.latitude, longitude: userLocation.longitude, bikes: vehicleChoice.includesBikes

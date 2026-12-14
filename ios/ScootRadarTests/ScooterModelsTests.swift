@@ -1112,13 +1112,94 @@ extension ScooterModelsTests {
         let summary = ScooterDockSummary(
             count: 0, countContext: .onThisMap, lastUpdated: Date(), refreshFailure: nil, isOverview: false,
             isDelayed: false, notices: [.providersUnsupported([.ryde])], hint: nil, chips: [.unsupported(.ryde)],
-            everyProviderUnsupported: true
+            everyProviderUnshown: true
         )
         XCTAssertNil(summary.status())
         let entry = ScooterProviderEntry.unsupported(.ryde)
         XCTAssertTrue(entry.isUnsupported)
         XCTAssertFalse(entry.isDown || entry.isEnabled || entry.isSelected)
         XCTAssertEqual(entry.count, 0)
+    }
+
+    /// The answer names the brands known to rent scooters in its box whose scooters ScootRadar doesn't show there yet
+    /// (meta.notYet), each by id and name: a brand this build does not know is kept, by its name, and so is one of a
+    /// provider it knows. Sorted by name as the server sorts them, one each, none without a name, and none from an
+    /// answer that does not say.
+    func testBrandsNotOnScootRadarYetAreReadFromTheAnswerByName() throws {
+        let payload = try JSONDecoder().decode(ScooterResponseMetadataPayload.self, from: Data(#"""
+        {"partial": false, "stale": false, "failedSources": [], "sources": {},
+         "generatedAt": "2026-12-14T12:00:00.000Z",
+         "notYet": [{"id": "trott", "name": "Trott'"}, {"id": "lime", "name": "Lime"}, {"id": "trott", "name": "Trott'"},
+                    {"id": "blank", "name": " "}, {"id": "an_operator_of_later", "name": "Ahoy"}],
+         "truncated": false, "totalVehicles": 0, "mode": "vehicles"}
+        """#.utf8))
+        let trott = ScooterNotYetBrand(id: "trott", name: "Trott'")
+        let lime = ScooterNotYetBrand(id: "lime", name: "Lime")
+        let ahoy = ScooterNotYetBrand(id: "an_operator_of_later", name: "Ahoy")
+        XCTAssertEqual(payload.model.notYet, [ahoy, lime, trott])
+        // No failure comes with them, so nothing is down.
+        XCTAssertEqual(payload.model.failedSources, [])
+        let without = try JSONDecoder().decode(ScooterResponseMetadataPayload.self, from: Data(#"""
+        {"partial": false, "stale": false, "failedSources": [], "sources": {},
+         "generatedAt": "2026-12-14T12:00:00.000Z", "truncated": false, "totalVehicles": 0, "mode": "vehicles"}
+        """#.utf8))
+        XCTAssertEqual(without.model.notYet, [])
+        XCTAssertEqual(ScooterResponseMetadata(partial: false, failedSources: []).notYet, [])
+
+        // A brand this build does not know has no provider, and its initial is its name's; one it knows keeps the
+        // provider's initials.
+        XCTAssertNil(trott.provider)
+        XCTAssertEqual(trott.shortName, "T")
+        XCTAssertEqual(lime.provider, .lime)
+        XCTAssertEqual(lime.shortName, ScooterProvider.lime.shortName)
+        XCTAssertEqual(ScooterNotYetBrand(id: "x", name: "'élan").shortName, "É")
+        XCTAssertEqual(trott.accessibilityLabel, String(format: String(localized: "%@: not on ScootRadar yet"), "Trott'"))
+    }
+
+    /// Where no other operator runs, the dock names the brands ScootRadar doesn't show yet, with an info symbol,
+    /// after those it no longer shows, and before any that is down.
+    func testTheDockSaysWhichBrandsAreNotOnScootRadarYetWhereNoOtherOperates() {
+        let trott = ScooterNotYetBrand(id: "trott", name: "Trott'")
+        let ahoy = ScooterNotYetBrand(id: "ahoy", name: "Ahoy")
+        let metadata = ScooterResponseMetadata(partial: false, failedSources: [], notYet: [trott])
+        XCTAssertEqual(
+            ScooterDockNotice.notices(notYet: [trott], health: .healthy, metadata: metadata, shownCount: 0),
+            [.brandsNotYet([trott])]
+        )
+        XCTAssertEqual(ScooterDockNotice.notices(health: .healthy, metadata: metadata, shownCount: 0), [])
+        XCTAssertEqual(
+            ScooterDockNotice.notices(
+                unsupported: [.ryde],
+                notYet: [trott],
+                health: ScooterProviderHealth(downProviders: [], hasUnknownFailures: true),
+                metadata: metadata,
+                shownCount: 0
+            ),
+            [.providersUnsupported([.ryde]), .brandsNotYet([trott]), .someProvidersDown]
+        )
+
+        let one = ScooterDockNotice.brandsNotYet([trott]).text
+        let two = ScooterDockNotice.brandsNotYet([ahoy, trott]).text
+        let some = ScooterDockNotice.brandsNotYet([ahoy, ScooterNotYetBrand(id: "lime", name: "Lime"), trott]).text
+        XCTAssertEqual(one, String(format: String(localized: "ScootRadar doesn’t show %@ here yet."), "Trott'"))
+        XCTAssertEqual(
+            two, String(format: String(localized: "ScootRadar doesn’t show %1$@ or %2$@ here yet."), "Ahoy", "Trott'")
+        )
+        XCTAssertEqual(some, String(localized: "ScootRadar doesn’t show some providers here yet."))
+        XCTAssertTrue(one.contains("Trott'") && two.contains("Ahoy") && !some.contains("Trott'"))
+        XCTAssertEqual(ScooterDockNotice.brandsNotYet([trott]).systemImage, "info.circle")
+        XCTAssertFalse(ScooterDockNotice.brandsNotYet([trott]).isCalm)
+
+        let summary = ScooterDockSummary(
+            count: 0, countContext: .onThisMap, lastUpdated: Date(), refreshFailure: nil, isOverview: false,
+            isDelayed: false, notices: [.brandsNotYet([trott])], hint: nil, chips: [], notYet: [trott],
+            everyProviderUnshown: true
+        )
+        XCTAssertNil(summary.status())
+
+        let explanation = ScooterNotYetExplanation(brand: trott)
+        XCTAssertEqual(explanation.title, String(format: String(localized: "%@ isn’t on ScootRadar yet"), "Trott'"))
+        XCTAssertEqual(explanation.message.components(separatedBy: "Trott'").count, 3)
     }
 
     func testDockNoticesNameProvidersThenTruncationThenParking() {
