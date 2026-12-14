@@ -9,6 +9,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import com.plhery.scootradar.core.generated.ScooterProvider
 import com.plhery.scootradar.core.model.ScooterFiltering
 import com.plhery.scootradar.core.model.ScooterLanguage
+import com.plhery.scootradar.core.model.ScooterNotYetBrand
 import com.plhery.scootradar.core.model.ScooterProviderEntry
 import com.plhery.scootradar.core.model.ScooterRangeFilter
 import com.plhery.scootradar.core.model.ScooterUnits
@@ -81,6 +82,7 @@ class FiltersScreenshotTest(private val state: FiltersState, private val look: L
                         rangeUnit = ScooterRangeFilter.Unit.of(ScooterLanguage.current.locale),
                         rangeHelp = state.rangeHelp(),
                         showsParking = state.showsParking,
+                        notYet = state.notYet,
                     )
                 }
             }
@@ -98,7 +100,7 @@ class FiltersScreenshotTest(private val state: FiltersState, private val look: L
 
 /**
  * The sheet's states: at the medium height a phone opens it at, at the large one a short phone does, with filters
- * chosen, with a provider not sharing data, with one no longer shown here, where no provider operates, while the scooters are being found, and with
+ * chosen, with a provider not sharing data, with one no longer shown here, and a brand not shown here yet, where no provider operates, while the scooters are being found, and with
  * a minimum range in kilometres and in miles (issue #12), where every app in view gives a range, where three
  * have scooters that only report their battery, and with the parking bays switched off.
  */
@@ -114,6 +116,8 @@ enum class FiltersState(
     private val shown: Int? = 32,
     /** The Parking spots switch; null for the sheet without it, as these pictures were taken before it. */
     val showsParking: Boolean? = null,
+    /** The brands ScootRadar doesn't show here yet, after the providers. */
+    val notYet: List<ScooterNotYetBrand> = emptyList(),
 ) {
     Medium,
     Large(detents = listOf(SheetDetent.Large)),
@@ -135,6 +139,14 @@ enum class FiltersState(
         detents = listOf(SheetDetent.Large),
         entries = listOf(entry(ScooterProvider.Voi, 3), ScooterProviderEntry.unsupported(ScooterProvider.Ryde)),
         shown = 3,
+    ),
+
+    /** As [Unsupported], and last a brand ScootRadar doesn't show there yet, made up: greyed, with no count or check. */
+    NotYet(
+        detents = listOf(SheetDetent.Large),
+        entries = listOf(entry(ScooterProvider.Voi, 3), ScooterProviderEntry.unsupported(ScooterProvider.Ryde)),
+        shown = 3,
+        notYet = listOf(ScooterNotYetBrand(id = "trott", name = "Trott")),
     ),
     NoProviders(entries = emptyList(), shown = 0),
     Finding(shown = null),

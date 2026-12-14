@@ -145,6 +145,12 @@ data class ScooterResponseMetadata(
      * here, and passes over those entries ([ScooterProviderHealth]).
      */
     val unsupported: List<String> = emptyList(),
+    /**
+     * The brands known to rent scooters in the answer's box whose scooters ScootRadar doesn't show there yet, each by its
+     * id and its name, sorted by name (data/not-yet-providers.json): an id is a provider key only where ScootRadar shows
+     * the brand elsewhere, so they are told by their names. Nothing of them is in `failedSources`.
+     */
+    val notYet: List<ScooterNotYetBrand> = emptyList(),
 )
 
 /** A day as the price lists give it, "2026-10-18", in digits of any script, as Swift's \d reads them. */
@@ -242,6 +248,7 @@ val ScooterResponseMetadataPayload.model: ScooterResponseMetadata
         parkingExpiresAt = parkingExpiresAt,
         seasonOver = seasonOver.orEmpty().toSet(),
         unsupported = unsupported.orEmpty(),
+        notYet = ScooterNotYetBrand.of(notYet.orEmpty().map { ScooterNotYetBrand(id = it.id, name = it.name) }),
     )
 
 val ScooterAPIResponsePayload.model: ScooterResponse

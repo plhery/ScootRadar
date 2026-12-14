@@ -63,6 +63,8 @@ import com.plhery.scootradar.core.map.noDataTitle
 import com.plhery.scootradar.core.map.showResultsTitle
 import com.plhery.scootradar.core.model.ScooterDockContent
 import com.plhery.scootradar.core.model.ScooterLanguage
+import com.plhery.scootradar.core.model.ScooterNotYetBrand
+import com.plhery.scootradar.core.model.ScooterNotYetExplanation
 import com.plhery.scootradar.core.model.ScooterNumberFormat
 import com.plhery.scootradar.core.model.ScooterProviderEntry
 import com.plhery.scootradar.core.model.ScooterRangeFilter
@@ -142,6 +144,7 @@ fun ScooterFilterSheet(
         rangeUnit = rangeUnit,
         rangeHelp = rangeHelp,
         entries = groups.firstOrNull { kinds != ScooterVehicleKinds.Both || it.kind == ScooterVehicleKinds.Scooters }?.entries.orEmpty(),
+        notYet = groups.firstOrNull { it.kind != ScooterVehicleKinds.Bikes }?.notYet.orEmpty(),
         bikeEntries = groups.takeIf { kinds == ScooterVehicleKinds.Both }?.let { both ->
             both.firstOrNull { it.kind == ScooterVehicleKinds.Bikes }?.entries.orEmpty()
         },
@@ -203,6 +206,8 @@ internal fun FilterSheetContent(
      */
     bikeEntries: List<ScooterProviderEntry>? = null,
     onToggleBike: (ScooterProviderEntry) -> Unit = {},
+    /** After [entries], greyed and without a tick, the brands ScootRadar doesn't show here yet. */
+    notYet: List<ScooterNotYetBrand> = emptyList(),
 ) {
     val colors = scootColors
     Column(if (inPopover) Modifier.fillMaxWidth() else Modifier.fillMaxSize()) {
@@ -235,6 +240,7 @@ internal fun FilterSheetContent(
                     onToggle = onToggle,
                     bikeEntries = bikeEntries.takeIf { kinds == ScooterVehicleKinds.Both },
                     onToggleBike = onToggleBike,
+                    notYet = notYet.takeIf { kinds != ScooterVehicleKinds.Bikes }.orEmpty(),
                 )
             }
         }
@@ -446,7 +452,8 @@ private val RANGE_TRACK_DARK = Color(0x5C787880)
 
 /**
  * Providers: one list, of the kinds chosen; with Both and [bikeEntries], two, SCOOTERS and BIKES, each under its glyph
- * and with its own ticks, one without a provider left out, heading and all (Desk [552], design A).
+ * and with its own ticks, one without a provider left out, heading and all (Desk [552], design A). The brands of
+ * [notYet] end the scooters' list.
  */
 @Composable
 private fun ProviderFilters(
@@ -455,14 +462,16 @@ private fun ProviderFilters(
     onToggle: (ScooterProviderEntry) -> Unit,
     bikeEntries: List<ScooterProviderEntry>? = null,
     onToggleBike: (ScooterProviderEntry) -> Unit = {},
+    notYet: List<ScooterNotYetBrand> = emptyList(),
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         SectionHeader(localized("Providers"))
-        if (bikeEntries == null || (entries.isEmpty() && bikeEntries.isEmpty())) {
-            ProviderList(entries, kinds, onToggle)
+        val noScooters = entries.isEmpty() && notYet.isEmpty()
+        if (bikeEntries == null || (noScooters && bikeEntries.isEmpty())) {
+            ProviderList(entries, kinds, onToggle, notYet)
         } else {
             Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
-                if (entries.isNotEmpty()) ProviderGroup(ScooterVehicleKinds.Scooters, entries, onToggle)
+                if (!noScooters) ProviderGroup(ScooterVehicleKinds.Scooters, entries, onToggle, notYet)
                 if (bikeEntries.isNotEmpty()) ProviderGroup(ScooterVehicleKinds.Bikes, bikeEntries, onToggleBike)
             }
         }
@@ -471,7 +480,12 @@ private fun ProviderFilters(
 
 /** A group of Both's providers: "SCOOTERS" or "BIKES" with the glyph of the Vehicles control, then its list. */
 @Composable
-private fun ProviderGroup(kind: ScooterVehicleKinds, entries: List<ScooterProviderEntry>, onToggle: (ScooterProviderEntry) -> Unit) {
+private fun ProviderGroup(
+    kind: ScooterVehicleKinds,
+    entries: List<ScooterProviderEntry>,
+    onToggle: (ScooterProviderEntry) -> Unit,
+    notYet: List<ScooterNotYetBrand> = emptyList(),
+) {
     val colors = scootColors
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         val title = kind.title
@@ -496,27 +510,46 @@ private fun ProviderGroup(kind: ScooterVehicleKinds, entries: List<ScooterProvid
                 color = colors.secondaryText,
             )
         }
-        ProviderList(entries, kind, onToggle)
+        ProviderList(entries, kind, onToggle, notYet)
     }
 }
 
+/** The rows of [entries], then those of the brands of [notYet], with a line between two. */
 @Composable
-private fun ProviderList(entries: List<ScooterProviderEntry>, kinds: ScooterVehicleKinds, onToggle: (ScooterProviderEntry) -> Unit) {
+private fun ProviderList(
+    entries: List<ScooterProviderEntry>,
+    kinds: ScooterVehicleKinds,
+    onToggle: (ScooterProviderEntry) -> Unit,
+    notYet: List<ScooterNotYetBrand> = emptyList(),
+) {
     val colors = scootColors
     Column(Modifier.fillMaxWidth().background(colors.secondarySystemGroupedBackground, SquircleShape(16.dp))) {
-        if (entries.isEmpty()) {
+        if (entries.isEmpty() && notYet.isEmpty()) {
             // No provider operates in this part of the map.
             Box(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 14.dp), contentAlignment = Alignment.CenterStart) {
                 Text(noDataTitle(kinds), style = ScootType.subheadline, color = colors.secondaryText)
             }
         }
+        val last = entries.size + notYet.size - 1
         entries.forEachIndexed { index, entry ->
-            if (entry.isUnsupported) UnsupportedProviderRow(entry) else ProviderRow(entry, kinds, onClick = { onToggle(entry) })
-            if (index < entries.lastIndex) {
-                Box(Modifier.padding(start = 62.dp).fillMaxWidth().height(0.5.dp).background(colors.separator))
+            if (entry.isUnsupported) {
+                UnshownProviderRow(entry.provider.displayName, entry.provider.shortName, ScooterUnsupportedExplanation.note)
+            } else {
+                ProviderRow(entry, kinds, onClick = { onToggle(entry) })
             }
+            if (index < last) RowSeparator()
+        }
+        notYet.forEachIndexed { index, brand ->
+            UnshownProviderRow(brand.name, brand.initial, ScooterNotYetExplanation.note)
+            if (entries.size + index < last) RowSeparator()
         }
     }
+}
+
+/** The line between two providers' rows, from under their names to the list's edge. */
+@Composable
+private fun RowSeparator() {
+    Box(Modifier.padding(start = 62.dp).fillMaxWidth().height(0.5.dp).background(scootColors.separator))
 }
 
 @Composable
@@ -580,14 +613,13 @@ private fun ProviderRow(entry: ScooterProviderEntry, kinds: ScooterVehicleKinds,
 }
 
 /**
- * A provider ScootRadar no longer shows here, after the others: its initials and name greyed, "No longer shown here"
- * under the name, and no count or check, as there is nothing to choose. TalkBack reads it as text.
+ * A provider ScootRadar no longer shows here, after the others, or a brand it doesn't show here yet, after those: its
+ * initials and name greyed, "No longer shown here" or "Not on ScootRadar yet" under the name, and no count or check,
+ * as there is nothing to choose. TalkBack reads it as text.
  */
 @Composable
-private fun UnsupportedProviderRow(entry: ScooterProviderEntry) {
+private fun UnshownProviderRow(title: String, initials: String, note: String) {
     val colors = scootColors
-    val title = entry.provider.displayName
-    val note = ScooterUnsupportedExplanation.note
     Row(
         Modifier
             .fillMaxWidth()
@@ -597,18 +629,18 @@ private fun UnsupportedProviderRow(entry: ScooterProviderEntry) {
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        val initials = ScootType.footnote.weight(IosWeight.bold)
+        val initialsStyle = ScootType.footnote.weight(IosWeight.bold)
         Box(
             Modifier.size(36.dp).background(colors.secondaryLabel.copy(alpha = 0.14f), SquircleShape(10.dp)),
             contentAlignment = Alignment.Center,
         ) {
             Text(
-                entry.provider.shortName,
-                style = initials,
+                initials,
+                style = initialsStyle,
                 color = colors.secondaryText,
                 maxLines = 1,
                 softWrap = false,
-                autoSize = shrinking(initials, 0.4f),
+                autoSize = shrinking(initialsStyle, 0.4f),
             )
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {

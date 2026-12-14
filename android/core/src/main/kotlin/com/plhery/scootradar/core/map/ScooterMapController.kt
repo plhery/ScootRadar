@@ -42,6 +42,8 @@ import com.plhery.scootradar.core.model.ScooterLocationIssue
 import com.plhery.scootradar.core.model.ScooterMapLink
 import com.plhery.scootradar.core.model.ScooterMapLook
 import com.plhery.scootradar.core.model.ScooterMapStart
+import com.plhery.scootradar.core.model.ScooterNotYetBrand
+import com.plhery.scootradar.core.model.ScooterNotYetExplanation
 import com.plhery.scootradar.core.model.ScooterParking
 import com.plhery.scootradar.core.model.ScooterRangeFilter
 import com.plhery.scootradar.core.model.ScooterRefreshPolicy
@@ -303,6 +305,16 @@ class ScooterMapController(
 
     /** The providers whose greyed chip this launch has counted as shown (unsupported_view, once each). */
     private val unsupportedChipsCounted = mutableSetOf<ScooterProvider>()
+
+    /**
+     * Where the scooters of a brand ScootRadar doesn't show here yet are, as a tap on its greyed chip asks
+     * ([explainNotYet]), until it is dismissed; null while none is asked.
+     */
+    private val _notYetExplanation = MutableStateFlow<ScooterNotYetExplanation?>(null)
+    val notYetExplanation: StateFlow<ScooterNotYetExplanation?> = _notYetExplanation.asStateFlow()
+
+    /** The ids of the brands whose greyed chip this launch has counted as shown (not_yet_view, once each). */
+    private val notYetChipsCounted = mutableSetOf<String>()
 
     /**
      * How far a full battery takes, at the least, each app's scooters in view that report a battery and no range, in
@@ -1448,6 +1460,31 @@ class ScooterMapController(
     /** The explanation's OK, or its window dismissed. */
     fun dismissUnsupportedExplanation() {
         _unsupportedExplanation.value = null
+    }
+
+    /**
+     * The dock shows the greyed chips of these brands, whose scooters ScootRadar doesn't show here yet ([notYetBrands]):
+     * each is counted the first time this launch shows it (not_yet_view, with the brand's id), as the website counts
+     * them.
+     */
+    fun notYetChipsShown(brands: List<ScooterNotYetBrand>) {
+        for (brand in brands) {
+            if (notYetChipsCounted.add(brand.id)) analytics?.track("not_yet_view", provider = brand.id)
+        }
+    }
+
+    /**
+     * A tap on the greyed chip of a brand ScootRadar doesn't show here yet: what it changes is nothing on the map, but
+     * the explanation, which says where its scooters are (not_yet_open, with the brand's id, at each tap).
+     */
+    fun explainNotYet(brand: ScooterNotYetBrand) {
+        analytics?.track("not_yet_open", provider = brand.id)
+        _notYetExplanation.value = ScooterNotYetExplanation(brand)
+    }
+
+    /** That explanation's OK, or its window dismissed. */
+    fun dismissNotYetExplanation() {
+        _notYetExplanation.value = null
     }
 
     fun resetFilters() {

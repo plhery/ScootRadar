@@ -50,8 +50,8 @@ import java.util.TimeZone
 
 /**
  * The phone's screen with Increase Contrast on (UI-186), with a glass control half-way into its swell under a finger
- * (UI-211), with the card's price menu open (UI-404), and with the explanation of a provider no longer shown here:
- * light and dark, at font scale 1.0 and 2.0, as DockScreenshotTest takes the dock.
+ * (UI-211), with the card's price menu open (UI-404), and with the explanation of a provider no longer shown here, and
+ * of a brand not shown here yet: light and dark, at font scale 1.0 and 2.0, as DockScreenshotTest takes the dock.
  */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -164,6 +164,17 @@ enum class IosLook(val state: DockState, val increasedContrast: Boolean = false)
             compose.onNode(hasContentDescription("Ryde: no longer shown here") and hasClickAction()).performClick()
             compose.waitForIdle()
             // The dialog is a window of its own, over the screen's.
+            compose.putFramesOnSurfaces()
+            captureScreenRoboImage("src/test/screenshots/$name.png", roborazziOptions = screenshotOptions)
+        }
+    },
+
+    /** A brand's grey chip tapped where ScootRadar doesn't show it yet: where its scooters are, over the screen, and OK. */
+    NotYetExplanation(DockState.EveryProviderNotYet) {
+        @OptIn(ExperimentalRoborazziApi::class)
+        override fun take(compose: ComposeContentTestRule, name: String) {
+            compose.onNode(hasContentDescription("Trott: not on ScootRadar yet") and hasClickAction()).performClick()
+            compose.waitForIdle()
             compose.putFramesOnSurfaces()
             captureScreenRoboImage("src/test/screenshots/$name.png", roborazziOptions = screenshotOptions)
         }

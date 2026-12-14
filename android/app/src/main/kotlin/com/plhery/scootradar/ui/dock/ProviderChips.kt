@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
@@ -58,6 +59,7 @@ import com.plhery.scootradar.core.map.allProviderCount
 import com.plhery.scootradar.core.map.allProvidersSelected
 import com.plhery.scootradar.core.model.ScooterFadedCount
 import com.plhery.scootradar.core.model.ScooterLanguage
+import com.plhery.scootradar.core.model.ScooterNotYetBrand
 import com.plhery.scootradar.core.model.ScooterNumberFormat
 import com.plhery.scootradar.core.model.ScooterProviderEntry
 import com.plhery.scootradar.core.model.ScooterVehicleKinds
@@ -77,11 +79,16 @@ import com.plhery.scootradar.ui.theme.scootColors
 
 /**
  * "All", then a chip for each provider in view, side by side in a row that scrolls and runs to the edges of the
- * dock, and last a grey one for each that ScootRadar no longer shows here. A chip is 40 points to look at in a row
- * that is 44 to touch. When the order changes the chips slide to their new places.
+ * dock, then a grey one for each that ScootRadar no longer shows here, and last a grey one for each brand of [notYet],
+ * which it doesn't show here yet. A chip is 40 points to look at in a row that is 44 to touch. When the order changes
+ * the chips slide to their new places.
  */
 @Composable
-internal fun ProviderChips(controller: ScooterMapController, chips: List<ScooterProviderEntry>) {
+internal fun ProviderChips(
+    controller: ScooterMapController,
+    chips: List<ScooterProviderEntry>,
+    notYet: List<ScooterNotYetBrand> = emptyList(),
+) {
     val colors = scootColors
     val motion = if (LocalReduceMotion.current) null else IosMotion.snappy(duration = 0.25)
     // "All" and the hints read these through the controller.
@@ -90,11 +97,17 @@ internal fun ProviderChips(controller: ScooterMapController, chips: List<Scooter
     controller.visibleProviderCounts.collectAsState().value
     val kinds = controller.vehicleKinds.collectAsState().value
     val explain = rememberUnsupportedExplainer(controller)
+    val explainNotYet = rememberNotYetExplainer(controller)
     // The counts roll only in the animation of a new order, as `.numericText()` inside `.animation(value: order)`.
     val order = chips.map { it.provider }
     val lastOrder = remember { arrayOf(order) }
     val rolls = motion != null && order != lastOrder[0]
     SideEffect { lastOrder[0] = order }
+    fun LazyItemScope.placement(): Modifier = if (motion == null) {
+        Modifier.animateItem(fadeInSpec = null, placementSpec = null, fadeOutSpec = null)
+    } else {
+        Modifier.animateItem(fadeInSpec = motion.animation(), placementSpec = motion.animation(), fadeOutSpec = motion.animation())
+    }
     LazyRow(
         Modifier.layout { measurable, constraints ->
             // padding(.horizontal, -16) and padding(.vertical, -2).
@@ -120,11 +133,7 @@ internal fun ProviderChips(controller: ScooterMapController, chips: List<Scooter
             )
         }
         items(chips, key = { it.provider.id }) { entry ->
-            val placement = if (motion == null) {
-                Modifier.animateItem(fadeInSpec = null, placementSpec = null, fadeOutSpec = null)
-            } else {
-                Modifier.animateItem(fadeInSpec = motion.animation(), placementSpec = motion.animation(), fadeOutSpec = motion.animation())
-            }
+            val placement = placement()
             if (entry.isUnsupported) {
                 UnsupportedProviderChip(
                     title = entry.provider.displayName,
@@ -149,6 +158,15 @@ internal fun ProviderChips(controller: ScooterMapController, chips: List<Scooter
                     modifier = placement,
                 )
             }
+        }
+        // Keys of their own: a brand's id can be a provider's, as "lime" where ScootRadar shows Lime elsewhere.
+        items(notYet, key = { "notYet:${it.id}" }) { brand ->
+            UnsupportedProviderChip(
+                title = brand.name,
+                accessibilityLabel = brand.label,
+                onClick = { explainNotYet(brand) },
+                modifier = placement(),
+            )
         }
     }
 }
@@ -180,9 +198,24 @@ internal fun rememberUnsupportedExplainer(controller: ScooterMapController): (Sc
 }
 
 /**
- * The chip of a provider ScootRadar no longer shows here, after the others: its dot and name grey, an info symbol in
- * place of its count, under a plain grey line where a provider not sharing data has a dashed one. Never chosen and
- * not a filter: a tap says why it isn't shown.
+ * A tap on a brand ScootRadar doesn't show here yet: the chips' tick, then where its scooters are, in a dialog, as for a
+ * provider no longer shown here.
+ */
+@Composable
+internal fun rememberNotYetExplainer(controller: ScooterMapController): (ScooterNotYetBrand) -> Unit {
+    val haptics = LocalHapticFeedback.current
+    return remember(controller, haptics) {
+        { brand ->
+            haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+            controller.explainNotYet(brand)
+        }
+    }
+}
+
+/**
+ * The chip of a provider ScootRadar no longer shows here, after the others, or of a brand it doesn't show here yet,
+ * after those: its dot and name grey, an info symbol in place of its count, under a plain grey line where a provider
+ * not sharing data has a dashed one. Never chosen and not a filter: a tap says why it isn't shown.
  */
 @Composable
 internal fun UnsupportedProviderChip(title: String, accessibilityLabel: String, onClick: () -> Unit, modifier: Modifier = Modifier) {

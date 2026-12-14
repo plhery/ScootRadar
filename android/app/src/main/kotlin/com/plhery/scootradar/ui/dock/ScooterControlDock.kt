@@ -73,6 +73,7 @@ import com.plhery.scootradar.core.model.ScooterDockStatus
 import com.plhery.scootradar.core.model.ScooterDockSummary
 import com.plhery.scootradar.core.model.ScooterFilterSummary
 import com.plhery.scootradar.core.model.ScooterLanguage
+import com.plhery.scootradar.core.model.ScooterNotYetBrand
 import com.plhery.scootradar.core.model.ScooterNumberFormat
 import com.plhery.scootradar.core.model.ScooterProviderEntry
 import com.plhery.scootradar.core.model.ScooterVehicleKinds
@@ -197,31 +198,36 @@ fun ScooterControlDock(
             )
         }
     }
-    UnsupportedExplanationDialog(controller)
+    controller.unsupportedExplanation.collectAsState().value?.let { explanation ->
+        ExplanationDialog(explanation.title, explanation.body, explanation.dismiss, controller::dismissUnsupportedExplanation)
+    }
+    controller.notYetExplanation.collectAsState().value?.let { explanation ->
+        ExplanationDialog(explanation.title, explanation.body, explanation.dismiss, controller::dismissNotYetExplanation)
+    }
 }
 
 /**
  * Why a grey chip's provider isn't shown here, from a tap on the chip: "Ryde isn't shown here", that ScootRadar can no
- * longer show its scooters in this area and that its app still does, and OK. The controller holds it, so it stays
- * open as the screen turns.
+ * longer show its scooters in this area and that its app still does, and OK; or, of a brand ScootRadar doesn't show
+ * here yet, "Trott' isn't on ScootRadar yet", that its scooters are in its own app, and OK. The controller holds it, so
+ * it stays open as the screen turns.
  */
 @Composable
-private fun UnsupportedExplanationDialog(controller: ScooterMapController) {
-    val explanation = controller.unsupportedExplanation.collectAsState().value ?: return
+private fun ExplanationDialog(title: String, body: String, dismiss: String, onDismiss: () -> Unit) {
     val colors = scootColors.elevated()
     AlertDialog(
-        onDismissRequest = controller::dismissUnsupportedExplanation,
+        onDismissRequest = onDismiss,
         // A window of its own, which the screen's filter doesn't reach: a right click dismisses nothing (X-AD22).
         modifier = Modifier.primaryClicksOnly(),
         confirmButton = {
-            TextButton(onClick = controller::dismissUnsupportedExplanation) {
-                Text(explanation.dismiss, style = ScootType.body.weight(FontWeight.SemiBold), color = colors.accent)
+            TextButton(onClick = onDismiss) {
+                Text(dismiss, style = ScootType.body.weight(FontWeight.SemiBold), color = colors.accent)
             }
         },
-        title = { Text(explanation.title, style = ScootType.headline, color = colors.label) },
+        title = { Text(title, style = ScootType.headline, color = colors.label) },
         text = {
             PrimaryClicksOnlyAroundTheContent()
-            Text(explanation.body, style = ScootType.body, color = colors.label)
+            Text(body, style = ScootType.body, color = colors.label)
         },
         containerColor = colors.secondarySystemGroupedBackground,
     )
@@ -376,7 +382,7 @@ private fun DockContent(controller: ScooterMapController, content: ScooterDockCo
                 }
             }
             if (content.notices.isNotEmpty()) NoticeRows(content.notices)
-            if (content.chips.isNotEmpty()) ProviderFilters(controller, content.chips, layout)
+            if (content.chips.isNotEmpty() || content.notYet.isNotEmpty()) ProviderFilters(controller, content.chips, content.notYet, layout)
         }
         ScooterDockContent.Waiting -> Box(Modifier.fillMaxWidth().heightIn(min = headerHeight), contentAlignment = Alignment.CenterStart) {
             Text(controller.waitingTitle, style = ScootType.subheadline.weight(FontWeight.SemiBold), color = scootColors.dockText)
@@ -390,17 +396,26 @@ private fun DockContent(controller: ScooterMapController, content: ScooterDockCo
 
 /**
  * The providers: chips side by side in a phone's dock, and in the panel of a large window a list. The grey ones of
- * providers no longer shown here are counted as they come, each once an app start (`unsupported_view`).
+ * providers no longer shown here, and of the brands of [notYet] not shown here yet, are counted as they come, each once
+ * an app start (`unsupported_view`, `not_yet_view`).
  */
 @Composable
-private fun ProviderFilters(controller: ScooterMapController, chips: List<ScooterProviderEntry>, layout: ScooterChromeLayout) {
+private fun ProviderFilters(
+    controller: ScooterMapController,
+    chips: List<ScooterProviderEntry>,
+    notYet: List<ScooterNotYetBrand>,
+    layout: ScooterChromeLayout,
+) {
     val unsupported = chips.mapNotNull { entry -> entry.provider.takeIf { entry.isUnsupported } }
     LaunchedEffect(controller, unsupported) {
         if (unsupported.isNotEmpty()) controller.unsupportedChipsShown(unsupported)
     }
+    LaunchedEffect(controller, notYet) {
+        if (notYet.isNotEmpty()) controller.notYetChipsShown(notYet)
+    }
     when (layout) {
-        ScooterChromeLayout.Dock -> ProviderChips(controller, chips)
-        ScooterChromeLayout.Panel -> ProviderList(controller, chips)
+        ScooterChromeLayout.Dock -> ProviderChips(controller, chips, notYet)
+        ScooterChromeLayout.Panel -> ProviderList(controller, chips, notYet)
     }
 }
 
@@ -445,7 +460,7 @@ private fun SummaryContent(controller: ScooterMapController, summary: ScooterDoc
 
         if (summary.notices.isNotEmpty()) NoticeRows(summary.notices)
 
-        ProviderFilters(controller, summary.chips, layout)
+        ProviderFilters(controller, summary.chips, summary.notYet, layout)
 
         summary.hint?.let { hint ->
             val symbol = if (hint == ScooterDockHint.TapCity) Symbols.mapPin else Symbols.named(summary.kinds.symbol) ?: Symbols.scooter

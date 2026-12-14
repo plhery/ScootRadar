@@ -21,6 +21,7 @@ import com.plhery.scootradar.core.model.ScooterDateFormat
 import com.plhery.scootradar.core.model.ScooterDockContent
 import com.plhery.scootradar.core.model.ScooterLanguage
 import com.plhery.scootradar.core.model.ScooterLoadIssue
+import com.plhery.scootradar.core.model.ScooterNotYetBrand
 import com.plhery.scootradar.core.model.ScooterParking
 import com.plhery.scootradar.core.model.ScooterResponse
 import com.plhery.scootradar.core.model.ScooterRentalURIs
@@ -236,6 +237,29 @@ enum class DockState {
             ),
         )
     },
+
+    /**
+     * Umeå with a brand ScootRadar doesn't show yet, as Trott (made up), and none it shows: no scooters, the notice that
+     * says so, and its grey chip, rather than the closest cities.
+     */
+    EveryProviderNotYet {
+        override fun make(controllers: TestControllers, clock: TestClock): ScooterMapController =
+            umea(controllers, clock, vehicles = emptyList(), unsupported = emptyList(), notYet = listOf(TROTT))
+    },
+
+    /** Voi's scooters in Umeå, then Ryde's grey chip, then the brand's, last, with no notice. */
+    NotYetBesideOthers {
+        override fun make(controllers: TestControllers, clock: TestClock): ScooterMapController = umea(
+            controllers,
+            clock,
+            vehicles = listOf(
+                scooter(id = "a", provider = "voi", latitude = 63.8260, longitude = 20.2635),
+                scooter(id = "b", provider = "voi", latitude = 63.8252, longitude = 20.2622),
+                scooter(id = "c", provider = "voi", latitude = 63.8264, longitude = 20.2618),
+            ),
+            notYet = listOf(TROTT),
+        )
+    },
     ;
 
     val fileName: String get() = name.replaceFirstChar { it.lowercase() }
@@ -251,17 +275,27 @@ enum class DockState {
 
     protected open fun reach(model: ScooterMapController, api: StubScooterAPI, controllers: TestControllers, clock: TestClock) = Unit
 
-    /** A controller loaded over Umeå's centre with [vehicles], whose answer says Ryde is no longer shown there. */
-    protected fun umea(controllers: TestControllers, clock: TestClock, vehicles: List<Scooter>): ScooterMapController {
+    /**
+     * A controller loaded over Umeå's centre with [vehicles], whose answer says Ryde is no longer shown there, unless
+     * [unsupported] says otherwise, and names the brands of [notYet] as not shown there yet.
+     */
+    protected fun umea(
+        controllers: TestControllers,
+        clock: TestClock,
+        vehicles: List<Scooter>,
+        unsupported: List<String> = listOf("ryde"),
+        notYet: List<ScooterNotYetBrand> = emptyList(),
+    ): ScooterMapController {
         val api = StubScooterAPI(
             ScooterResponse(
                 vehicles = vehicles,
                 meta = ScooterResponseMetadata(
-                    partial = true,
-                    failedSources = listOf("unsupported:ryde_app_se_umea"),
+                    partial = unsupported.isNotEmpty(),
+                    failedSources = unsupported.map { "unsupported:${it}_app_se_umea" },
                     generatedAt = iso(clock.now),
                     expiresAt = iso(clock.now.addingTimeInterval(300.0)),
-                    unsupported = listOf("ryde"),
+                    unsupported = unsupported,
+                    notYet = notYet,
                 ),
             ),
         )
@@ -275,7 +309,9 @@ enum class DockState {
     private val expectedKind: String
         get() = when (this) {
             Finding -> "finding"
-            Summary, Nearest, ProviderChosen, RefreshFailed, EveryProviderUnsupported, UnsupportedBesideOthers -> "summary"
+            Summary, Nearest, ProviderChosen, RefreshFailed, EveryProviderUnsupported, UnsupportedBesideOthers,
+            EveryProviderNotYet, NotYetBesideOthers,
+            -> "summary"
             FiltersHideEverything -> "filtersHideEverything"
             OutOfDate -> "outOfDate"
             OutsideCoverage -> "outsideCoverage"
@@ -284,6 +320,9 @@ enum class DockState {
             ParkingBay -> "parking:dott:bay"
         }
 }
+
+/** A brand no build of the app knows, which ScootRadar doesn't show yet: made up for the pictures. */
+private val TROTT = ScooterNotYetBrand(id = "trott", name = "Trott")
 
 /** The first load over Zürich's centre at a street's zoom. */
 private fun load(model: ScooterMapController, api: StubScooterAPI, controllers: TestControllers) {

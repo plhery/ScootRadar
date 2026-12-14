@@ -324,6 +324,62 @@ data class ScooterUnsupportedExplanation(val provider: ScooterProvider) {
 }
 
 /**
+ * A brand known to rent scooters here whose scooters ScootRadar doesn't show yet (meta.notYet,
+ * data/not-yet-providers.json): greyed out after the providers no longer shown here, by its own name, without a count,
+ * never enabled, selected or down. It need not be a provider this build knows, so it is told by its name alone, and
+ * its initial is the name's. Its chip is no filter, and a tap on it says where its scooters are
+ * ([ScooterNotYetExplanation]); its row in the Filters has no tick, and says "Not on ScootRadar yet".
+ */
+data class ScooterNotYetBrand(
+    /**
+     * A provider key where ScootRadar shows the brand elsewhere, as "lime", or else the brand's own, as "trott": what
+     * not_yet_view and not_yet_open count it by.
+     */
+    val id: String,
+    /** The brand as riders know it, as "Trott'". */
+    val name: String,
+) {
+    /** "Trott': not on ScootRadar yet", the accessibility label of its chip or its row in the dock. */
+    val label: String get() = stringFormat(localized("%@: not on ScootRadar yet"), name)
+
+    /** The first letter of its name, capital, on its grey tile in the Filters, where a provider has its initials. */
+    val initial: String
+        get() = name.firstOrNull { it.isLetterOrDigit() }?.toString()?.uppercase(ScooterLanguage.current.locale) ?: "?"
+
+    companion object {
+        /**
+         * The brands an answer names, in the order the server gives them, by name: the first of each id. One without a
+         * name or an id is passed over.
+         */
+        fun of(names: List<ScooterNotYetBrand>): List<ScooterNotYetBrand> =
+            names.filter { it.id.isNotBlank() && it.name.isNotBlank() }.distinctBy { it.id }
+    }
+}
+
+/**
+ * A brand ScootRadar doesn't show here yet: what a tap on its greyed chip opens, as on the website. "Trott' isn’t on
+ * ScootRadar yet", where its scooters are, and OK.
+ */
+data class ScooterNotYetExplanation(val brand: ScooterNotYetBrand) {
+    val title: String get() = stringFormat(localized("%@ isn’t on ScootRadar yet"), brand.name)
+
+    /** The brand's name twice: whose scooters, and whose app they are in. */
+    val body: String
+        get() = stringFormat(
+            localized("%1\$@ rents scooters in this area, but ScootRadar can’t show them yet. You can find them in the %2\$@ app."),
+            brand.name,
+            brand.name,
+        )
+
+    val dismiss: String get() = localized("OK")
+
+    companion object {
+        /** Under the brand's name, in its row in the Filters. */
+        val note: String get() = localized("Not on ScootRadar yet")
+    }
+}
+
+/**
  * A list of providers in the Filters: those whose [kind] of vehicle the ticks show or hide, Scooters or Bikes. With Both
  * chosen, the sheet has one of each under Providers, so that a rider can hide an app's bikes and keep its scooters
  * (Desk [552]); with one kind, one.
@@ -332,7 +388,15 @@ data class ScooterProviderGroup(
     /** Scooters or Bikes: whose ticks the rows are, and the subheading with Both. */
     val kind: ScooterVehicleKinds,
     val entries: List<ScooterProviderEntry>,
-)
+    /**
+     * After [entries], greyed and without a tick, the brands ScootRadar doesn't show here yet: in the scooters' list
+     * alone.
+     */
+    val notYet: List<ScooterNotYetBrand> = emptyList(),
+) {
+    /** No provider and no brand: the list says there is no data here. */
+    val isEmpty: Boolean get() = entries.isEmpty() && notYet.isEmpty()
+}
 
 /** A provider's scooters drawn faded in view where they were last seen, which the chips and the list count apart. */
 data class ScooterFadedCount(

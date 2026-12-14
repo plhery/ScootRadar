@@ -53,6 +53,7 @@ import com.plhery.scootradar.core.map.ScooterMapController
 import com.plhery.scootradar.core.map.allProviderCount
 import com.plhery.scootradar.core.map.allProvidersSelected
 import com.plhery.scootradar.core.model.ScooterFadedCount
+import com.plhery.scootradar.core.model.ScooterNotYetBrand
 import com.plhery.scootradar.core.model.ScooterProviderEntry
 import com.plhery.scootradar.core.model.ScooterVehicleKinds
 import com.plhery.scootradar.core.model.localized
@@ -75,7 +76,11 @@ import kotlinx.coroutines.launch
  * edges of the card, and slide to their new places when the order changes.
  */
 @Composable
-internal fun ProviderList(controller: ScooterMapController, chips: List<ScooterProviderEntry>) {
+internal fun ProviderList(
+    controller: ScooterMapController,
+    chips: List<ScooterProviderEntry>,
+    notYet: List<ScooterNotYetBrand> = emptyList(),
+) {
     val colors = scootColors
     val motion = if (LocalReduceMotion.current) null else IosMotion.snappy(duration = 0.25)
     // "All providers" and the hints read these through the controller.
@@ -84,6 +89,7 @@ internal fun ProviderList(controller: ScooterMapController, chips: List<ScooterP
     controller.visibleProviderCounts.collectAsState().value
     val kinds = controller.vehicleKinds.collectAsState().value
     val explain = rememberUnsupportedExplainer(controller)
+    val explainNotYet = rememberNotYetExplainer(controller)
     // The counts roll only in the animation of a new order, as `.numericText()` inside `.animation(value: order)`.
     val order = chips.map { it.provider }
     val lastOrder = remember { arrayOf(order) }
@@ -132,6 +138,17 @@ internal fun ProviderList(controller: ScooterMapController, chips: List<ScooterP
                         modifier = Modifier.slidesToItsPlace(motion?.animation()),
                     )
                 }
+            }
+        }
+        // Last, the brands ScootRadar doesn't show here yet, by their own names.
+        notYet.forEach { brand ->
+            key("notYet:${brand.id}") {
+                UnsupportedProviderListRow(
+                    title = brand.name,
+                    accessibilityLabel = brand.label,
+                    onClick = { explainNotYet(brand) },
+                    modifier = Modifier.slidesToItsPlace(motion?.animation()),
+                )
             }
         }
     }
@@ -240,8 +257,9 @@ internal fun ProviderListRow(
 }
 
 /**
- * The row of a provider ScootRadar no longer shows here, after the others, as its chip in the dock: its dot and name
- * grey, an info symbol in place of its count, and no check, as it is never shown. A tap says why.
+ * The row of a provider ScootRadar no longer shows here, after the others, or of a brand it doesn't show here yet,
+ * after those, as its chip in the dock: its dot and name grey, an info symbol in place of its count, and no check, as
+ * it is never shown. A tap says why.
  */
 @Composable
 internal fun UnsupportedProviderListRow(title: String, accessibilityLabel: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
