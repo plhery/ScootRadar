@@ -69,7 +69,9 @@ class FiltersScreenshotTest(private val state: FiltersState, private val look: L
                 IosSheet(isPresented = true, onDismiss = {}, detents = state.detents, title = "Filters") { bottomInset ->
                     FilterSheetContent(
                         entries = state.entries,
-                        hasActiveFilters = state.minimumRange > 0 || state.entries.any { !it.isEnabled } || state.showsParking == false,
+                        hasActiveFilters = state.minimumRange > 0 ||
+                            state.entries.any { !it.isEnabled && !it.isUnsupported } ||
+                            state.showsParking == false,
                         showResults = state.showResults(),
                         bottomInset = bottomInset,
                         onToggle = {},
@@ -96,7 +98,7 @@ class FiltersScreenshotTest(private val state: FiltersState, private val look: L
 
 /**
  * The sheet's states: at the medium height a phone opens it at, at the large one a short phone does, with filters
- * chosen, with a provider not sharing data, where no provider operates, while the scooters are being found, and with
+ * chosen, with a provider not sharing data, with one no longer shown here, where no provider operates, while the scooters are being found, and with
  * a minimum range in kilometres and in miles (issue #12), where every app in view gives a range, where three
  * have scooters that only report their battery, and with the parking bays switched off.
  */
@@ -126,6 +128,13 @@ enum class FiltersState(
         detents = listOf(SheetDetent.Large),
         entries = listOf(entry(ScooterProvider.Voi, 0, isDown = true)) + zurich.filter { it.provider != ScooterProvider.Voi },
         shown = 29,
+    ),
+
+    /** Umeå's Voi, and after it Ryde, which ScootRadar no longer shows there: greyed, with no count or check. */
+    Unsupported(
+        detents = listOf(SheetDetent.Large),
+        entries = listOf(entry(ScooterProvider.Voi, 3), ScooterProviderEntry.unsupported(ScooterProvider.Ryde)),
+        shown = 3,
     ),
     NoProviders(entries = emptyList(), shown = 0),
     Finding(shown = null),

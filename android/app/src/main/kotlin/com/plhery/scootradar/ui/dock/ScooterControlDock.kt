@@ -19,8 +19,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -76,8 +79,10 @@ import com.plhery.scootradar.core.model.ScooterVehicleKinds
 import com.plhery.scootradar.core.model.localized
 import com.plhery.scootradar.ui.Announcer
 import com.plhery.scootradar.ui.FitOrScroll
+import com.plhery.scootradar.ui.PrimaryClicksOnlyAroundTheContent
 import com.plhery.scootradar.ui.chrome.overTheMap
 import com.plhery.scootradar.ui.glass.chromeGlass
+import com.plhery.scootradar.ui.primaryClicksOnly
 import com.plhery.scootradar.ui.rememberAnnouncementOnChange
 import com.plhery.scootradar.ui.rememberControllerChanges
 import com.plhery.scootradar.ui.rememberNow
@@ -192,6 +197,34 @@ fun ScooterControlDock(
             )
         }
     }
+    UnsupportedExplanationDialog(controller)
+}
+
+/**
+ * Why a grey chip's provider isn't shown here, from a tap on the chip: "Ryde isn't shown here", that ScootRadar can no
+ * longer show its scooters in this area and that its app still does, and OK. The controller holds it, so it stays
+ * open as the screen turns.
+ */
+@Composable
+private fun UnsupportedExplanationDialog(controller: ScooterMapController) {
+    val explanation = controller.unsupportedExplanation.collectAsState().value ?: return
+    val colors = scootColors.elevated()
+    AlertDialog(
+        onDismissRequest = controller::dismissUnsupportedExplanation,
+        // A window of its own, which the screen's filter doesn't reach: a right click dismisses nothing (X-AD22).
+        modifier = Modifier.primaryClicksOnly(),
+        confirmButton = {
+            TextButton(onClick = controller::dismissUnsupportedExplanation) {
+                Text(explanation.dismiss, style = ScootType.body.weight(FontWeight.SemiBold), color = colors.accent)
+            }
+        },
+        title = { Text(explanation.title, style = ScootType.headline, color = colors.label) },
+        text = {
+            PrimaryClicksOnlyAroundTheContent()
+            Text(explanation.body, style = ScootType.body, color = colors.label)
+        },
+        containerColor = colors.secondarySystemGroupedBackground,
+    )
 }
 
 /** Under the content of the panel's card, the room its grabber takes. */
@@ -355,9 +388,16 @@ private fun DockContent(controller: ScooterMapController, content: ScooterDockCo
     }
 }
 
-/** The providers: chips side by side in a phone's dock, and in the panel of a large window a list. */
+/**
+ * The providers: chips side by side in a phone's dock, and in the panel of a large window a list. The grey ones of
+ * providers no longer shown here are counted as they come, each once an app start (`unsupported_view`).
+ */
 @Composable
 private fun ProviderFilters(controller: ScooterMapController, chips: List<ScooterProviderEntry>, layout: ScooterChromeLayout) {
+    val unsupported = chips.mapNotNull { entry -> entry.provider.takeIf { entry.isUnsupported } }
+    LaunchedEffect(controller, unsupported) {
+        if (unsupported.isNotEmpty()) controller.unsupportedChipsShown(unsupported)
+    }
     when (layout) {
         ScooterChromeLayout.Dock -> ProviderChips(controller, chips)
         ScooterChromeLayout.Panel -> ProviderList(controller, chips)

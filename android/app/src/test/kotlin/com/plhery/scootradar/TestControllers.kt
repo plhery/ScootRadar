@@ -3,6 +3,7 @@ package com.plhery.scootradar
 import com.plhery.scootradar.app.NotDeterminedLocationManager
 import com.plhery.scootradar.core.api.ScooterAPIClient
 import com.plhery.scootradar.core.api.ScooterAPIError
+import com.plhery.scootradar.core.api.ScooterAnalytics
 import com.plhery.scootradar.core.api.WalkingDirectionsClient
 import com.plhery.scootradar.core.map.ScooterLocationManager
 import com.plhery.scootradar.core.map.ScooterMapController
@@ -120,6 +121,8 @@ class TestControllers {
         openInMaps: (ScooterWalkTarget) -> Unit = {},
         defaults: ScooterDefaults = zonesOffDefaults(),
         catalog: ScooterCatalog = TestCatalog.catalog,
+        /** Where the controller's events go; none unless a test reads them. */
+        analytics: ScooterAnalytics? = null,
     ): ScooterMapController = ScooterMapController(
         api = api,
         locationManager = locationManager,
@@ -130,6 +133,7 @@ class TestControllers {
         now = now(clock),
         phoneLanguages = { listOf("en-US") },
         keepAppLanguages = {},
+        analytics = analytics,
         catalog = catalog,
         // The cities' zones are read on the scheduler too.
         cityZoneFiles = StandardTestDispatcher(scheduler),
@@ -162,6 +166,12 @@ val zurichRegion = MapRegion(GeoPoint(47.3769, 8.5417), latitudeDelta = 0.01, lo
 
 /** Lungern, where no operator serves in the tests' catalog (TestCatalog). */
 val lungernRegion = MapRegion(GeoPoint(46.7741, 8.1558), latitudeDelta = 0.02, longitudeDelta = 0.02)
+
+/**
+ * Umeå's centre, at a street's zoom: outside the tests' catalog, as it is outside the app's since Ryde, its only
+ * operator there, blocked ScootRadar on 14 December 2026.
+ */
+val umeaRegion = MapRegion(GeoPoint(63.8258, 20.2630), latitudeDelta = 0.01, longitudeDelta = 0.01)
 
 fun scooter(
     id: String,

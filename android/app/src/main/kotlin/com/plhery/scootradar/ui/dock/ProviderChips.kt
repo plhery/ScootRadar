@@ -38,7 +38,9 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -75,8 +77,8 @@ import com.plhery.scootradar.ui.theme.scootColors
 
 /**
  * "All", then a chip for each provider in view, side by side in a row that scrolls and runs to the edges of the
- * dock. A chip is 40 points to look at in a row that is 44 to touch. When the order changes the chips slide to
- * their new places.
+ * dock, and last a grey one for each that ScootRadar no longer shows here. A chip is 40 points to look at in a row
+ * that is 44 to touch. When the order changes the chips slide to their new places.
  */
 @Composable
 internal fun ProviderChips(controller: ScooterMapController, chips: List<ScooterProviderEntry>) {
@@ -87,6 +89,7 @@ internal fun ProviderChips(controller: ScooterMapController, chips: List<Scooter
     controller.enabledBikeProviders.collectAsState().value
     controller.visibleProviderCounts.collectAsState().value
     val kinds = controller.vehicleKinds.collectAsState().value
+    val explain = rememberUnsupportedExplainer(controller)
     // The counts roll only in the animation of a new order, as `.numericText()` inside `.animation(value: order)`.
     val order = chips.map { it.provider }
     val lastOrder = remember { arrayOf(order) }
@@ -117,25 +120,35 @@ internal fun ProviderChips(controller: ScooterMapController, chips: List<Scooter
             )
         }
         items(chips, key = { it.provider.id }) { entry ->
-            QuickProviderFilterChip(
-                title = entry.provider.displayName,
-                accessibilityTitle = if (entry.isDown) entry.downLabel else entry.provider.displayName,
-                count = entry.count,
-                color = colors.providerAccent(entry.provider),
-                isSelected = entry.isSelected,
-                isDown = entry.isDown,
-                faded = entry.faded,
-                accessibilityIsShown = entry.isEnabled,
-                hint = quickProviderHint(controller, entry.provider),
-                onClick = { controller.toggleQuickProvider(entry.provider) },
-                countRolls = rolls,
-                kinds = kinds,
-                modifier = if (motion == null) {
-                    Modifier.animateItem(fadeInSpec = null, placementSpec = null, fadeOutSpec = null)
-                } else {
-                    Modifier.animateItem(fadeInSpec = motion.animation(), placementSpec = motion.animation(), fadeOutSpec = motion.animation())
-                },
-            )
+            val placement = if (motion == null) {
+                Modifier.animateItem(fadeInSpec = null, placementSpec = null, fadeOutSpec = null)
+            } else {
+                Modifier.animateItem(fadeInSpec = motion.animation(), placementSpec = motion.animation(), fadeOutSpec = motion.animation())
+            }
+            if (entry.isUnsupported) {
+                UnsupportedProviderChip(
+                    title = entry.provider.displayName,
+                    accessibilityLabel = entry.unsupportedLabel,
+                    onClick = { explain(entry.provider) },
+                    modifier = placement,
+                )
+            } else {
+                QuickProviderFilterChip(
+                    title = entry.provider.displayName,
+                    accessibilityTitle = if (entry.isDown) entry.downLabel else entry.provider.displayName,
+                    count = entry.count,
+                    color = colors.providerAccent(entry.provider),
+                    isSelected = entry.isSelected,
+                    isDown = entry.isDown,
+                    faded = entry.faded,
+                    accessibilityIsShown = entry.isEnabled,
+                    hint = quickProviderHint(controller, entry.provider),
+                    onClick = { controller.toggleQuickProvider(entry.provider) },
+                    countRolls = rolls,
+                    kinds = kinds,
+                    modifier = placement,
+                )
+            }
         }
     }
 }
@@ -148,6 +161,56 @@ internal fun quickProviderHint(controller: ScooterMapController, provider: Scoot
         enabled == setOf(provider) -> localized("show all providers")
         provider in enabled -> localized("hide this provider")
         else -> localized("add this provider")
+    }
+}
+
+/**
+ * A tap on a provider ScootRadar no longer shows here: the chips' tick, then why, in a dialog. Nothing is chosen, so
+ * the tick that follows the shown providers doesn't come.
+ */
+@Composable
+internal fun rememberUnsupportedExplainer(controller: ScooterMapController): (ScooterProvider) -> Unit {
+    val haptics = LocalHapticFeedback.current
+    return remember(controller, haptics) {
+        { provider ->
+            haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+            controller.explainUnsupported(provider)
+        }
+    }
+}
+
+/**
+ * The chip of a provider ScootRadar no longer shows here, after the others: its dot and name grey, an info symbol in
+ * place of its count, under a plain grey line where a provider not sharing data has a dashed one. Never chosen and
+ * not a filter: a tap says why it isn't shown.
+ */
+@Composable
+internal fun UnsupportedProviderChip(title: String, accessibilityLabel: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val colors = scootColors
+    val shape = SquircleShape(14.dp)
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    val hovered by interaction.collectIsHoveredAsState()
+    Row(
+        modifier
+            .graphicsLayer { alpha = if (pressed) 0.4f else if (hovered) hoveredAlpha(0.4f) else 1f }
+            .clickable(interaction, FocusRing(shape), role = Role.Button, onClick = onClick)
+            .clearAndSetSemantics {
+                contentDescription = accessibilityLabel
+                role = Role.Button
+                onClick { onClick(); true }
+            }
+            .padding(vertical = 2.dp)
+            .clip(shape)
+            .hairline(shape, colors.dockQuiet.copy(alpha = 0.7f))
+            .heightIn(min = 40.dp)
+            .padding(horizontal = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(7.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        androidx.compose.foundation.layout.Box(Modifier.size(8.dp).clip(CircleShape).background(colors.dockQuiet))
+        Text(title, style = designFont(13f, FontWeight.SemiBold), color = colors.dockQuiet, maxLines = 1)
+        SymbolIcon(Symbols.info, textSymbolSize(12f), colors.dockQuiet)
     }
 }
 

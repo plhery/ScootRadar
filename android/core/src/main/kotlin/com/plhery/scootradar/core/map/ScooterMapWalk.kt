@@ -431,13 +431,15 @@ private fun ScooterMapController.standsFaded(scooter: Scooter): Boolean {
 
 /**
  * Whether data would list the scooter if it were still there: single scooters, not cut short, loaded around
- * it, with every feed of its provider in. A failed feed nobody can name might be its provider's.
+ * it, with every feed of its provider in. A failed feed nobody can name might be its provider's; the area of a
+ * provider ScootRadar no longer shows ("unsupported:…") is no failed feed.
  */
 private fun listsEveryScooter(provider: String, at: GeoPoint, meta: ScooterResponseMetadata?, loadedFor: GeoBounds): Boolean {
     if (!loadedFor.contains(at)) return false
     meta ?: return true
     if (meta.mode == "clusters" || meta.overview || meta.truncated) return false
     return meta.failedSources.all { source ->
+        if (source.startsWith(ScooterProviderHealth.UNSUPPORTED_SOURCE)) return@all true
         val failed = ScooterProviderHealth.provider(forSource = source) ?: return@all false
         failed.rawValue != provider
     }

@@ -50,6 +50,7 @@ import com.plhery.scootradar.core.model.ScooterResponseMetadata
 import com.plhery.scootradar.core.model.ScooterReviewPrompt
 import com.plhery.scootradar.core.model.ScooterStartPlace
 import com.plhery.scootradar.core.model.ScooterUnits
+import com.plhery.scootradar.core.model.ScooterUnsupportedExplanation
 import com.plhery.scootradar.core.model.ScooterVehicleKinds
 import com.plhery.scootradar.core.model.ScooterWalk
 import com.plhery.scootradar.core.model.ScooterWalkAnnouncement
@@ -292,6 +293,16 @@ class ScooterMapController(
 
     private val _responseMetadata = MutableStateFlow<ScooterResponseMetadata?>(null)
     val responseMetadata: StateFlow<ScooterResponseMetadata?> = _responseMetadata.asStateFlow()
+
+    /**
+     * Why a provider isn't shown here, as a tap on its greyed chip asks ([explainUnsupported]), until it is dismissed;
+     * null while none is asked.
+     */
+    private val _unsupportedExplanation = MutableStateFlow<ScooterUnsupportedExplanation?>(null)
+    val unsupportedExplanation: StateFlow<ScooterUnsupportedExplanation?> = _unsupportedExplanation.asStateFlow()
+
+    /** The providers whose greyed chip this launch has counted as shown (unsupported_view, once each). */
+    private val unsupportedChipsCounted = mutableSetOf<ScooterProvider>()
 
     /**
      * How far a full battery takes, at the least, each app's scooters in view that report a battery and no range, in
@@ -1412,6 +1423,31 @@ class ScooterMapController(
         )
         val next = if (shown) enabled - provider else enabled + provider
         if (bikes) setEnabledProviders(enabledProviders.value, bikes = next) else setEnabledProviders(next)
+    }
+
+    /**
+     * The dock shows the greyed chips of these providers, which ScootRadar no longer shows here
+     * ([unsupportedProviders]): each is counted the first time this launch shows it (unsupported_view, with the
+     * provider), as the iPhone and the website count theirs.
+     */
+    fun unsupportedChipsShown(providers: List<ScooterProvider>) {
+        for (provider in providers) {
+            if (unsupportedChipsCounted.add(provider)) analytics?.track("unsupported_view", provider = provider.rawValue)
+        }
+    }
+
+    /**
+     * A tap on the greyed chip of a provider ScootRadar no longer shows here: what it changes is nothing on the map, but
+     * the explanation, which says why (unsupported_open, with the provider, at each tap).
+     */
+    fun explainUnsupported(provider: ScooterProvider) {
+        analytics?.track("unsupported_open", provider = provider.rawValue)
+        _unsupportedExplanation.value = ScooterUnsupportedExplanation(provider)
+    }
+
+    /** The explanation's OK, or its window dismissed. */
+    fun dismissUnsupportedExplanation() {
+        _unsupportedExplanation.value = null
     }
 
     fun resetFilters() {

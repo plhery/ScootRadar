@@ -268,14 +268,59 @@ data class ScooterProviderEntry(
      * positions are on their way (a spinner). Null without any.
      */
     val faded: ScooterFadedCount? = null,
+    /**
+     * It rents scooters here, but ScootRadar no longer shows them (meta.unsupported), as Ryde in its Swedish, Finnish
+     * and German towns: greyed out after the others, without a count, never enabled, selected or down. Its chip is no
+     * filter, and a tap on it says why ([ScooterUnsupportedExplanation]); its row in the Filters has no tick, and says
+     * "No longer shown here".
+     */
+    val isUnsupported: Boolean = false,
 ) {
     val id: String get() = provider.id
 
     /** "Bird: not sharing data right now", the accessibility label of a down chip. */
     val downLabel: String get() = stringFormat(localized("%@: not sharing data right now"), provider.displayName)
 
+    /** "Ryde: no longer shown here", the accessibility label of the chip or the row of a provider no longer shown here. */
+    val unsupportedLabel: String get() = stringFormat(localized("%@: no longer shown here"), provider.displayName)
+
     /** The faded ones' number, greyed, where the provider has none counted in view; null otherwise. */
     val fadedInPlaceOfCount: ScooterFadedCount? get() = if (count == 0) faded else null
+
+    companion object {
+        /** The chip and the row of a provider ScootRadar no longer shows here ([isUnsupported]). */
+        fun unsupported(provider: ScooterProvider): ScooterProviderEntry = ScooterProviderEntry(
+            provider = provider,
+            count = 0,
+            isEnabled = false,
+            isSelected = false,
+            isDown = false,
+            isUnsupported = true,
+        )
+    }
+}
+
+/**
+ * A provider ScootRadar no longer shows here: what a tap on its greyed chip opens, as on the iPhone and the website.
+ * "Ryde isn’t shown here", why, and OK.
+ */
+data class ScooterUnsupportedExplanation(val provider: ScooterProvider) {
+    val title: String get() = stringFormat(localized("%@ isn’t shown here"), provider.displayName)
+
+    /** The provider's name twice: whose scooters, and whose app they are still in. */
+    val body: String
+        get() = stringFormat(
+            localized("Unfortunately, ScootRadar can no longer show %1\$@’s scooters in this area. You can still find them in the %2\$@ app."),
+            provider.displayName,
+            provider.displayName,
+        )
+
+    val dismiss: String get() = localized("OK")
+
+    companion object {
+        /** Under the provider's name, in its row in the Filters. */
+        val note: String get() = localized("No longer shown here")
+    }
 }
 
 /**

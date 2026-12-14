@@ -85,6 +85,11 @@ data class ScooterDockSummary(
      */
     val everyProviderDown: Boolean = false,
     /**
+     * Every provider in view is one ScootRadar no longer shows here, as Ryde alone in Umeå: the notice that says so
+     * explains the empty map, as [everyProviderDown]'s does.
+     */
+    val everyProviderUnsupported: Boolean = false,
+    /**
      * The apps whose scooters are drawn faded in view where they were last seen, in catalogue order: whether new
      * positions of theirs are on their way, and since when they stand there.
      */
@@ -126,7 +131,7 @@ data class ScooterDockSummary(
         // wide view leaves idle: the line says so rather than "Live" over them.
         ScooterDockStatus.LastSeen.of(fadedApps)?.let { return it }
         // "Live", or an age, would be of no scooters at all.
-        if (everyProviderDown) return null
+        if (everyProviderDown || everyProviderUnsupported) return null
 
         if (age < ScooterDockStatus.liveWindow) return ScooterDockStatus.Live
         if (age < 3_600) return ScooterDockStatus.UpdatedMinutesAgo((age / 60).toInt())
@@ -361,6 +366,12 @@ sealed interface ScooterDockNotice {
     /** Only sources that belong to no known provider failed. */
     data object SomeProvidersDown : ScooterDockNotice
 
+    /**
+     * Every provider in view is one ScootRadar no longer shows here (meta.unsupported), as Ryde in Umeå: named, in
+     * catalogue order; never empty. Where another provider operates in view, its greyed chip alone says it.
+     */
+    data class Unsupported(val providers: List<ScooterProvider>) : ScooterDockNotice
+
     data class Truncated(val shown: Int, val total: Int) : ScooterDockNotice
 
     data object ParkingUnavailable : ScooterDockNotice
@@ -374,6 +385,8 @@ sealed interface ScooterDockNotice {
         get() = when (this) {
             is Curfew -> "moon.fill"
             is Season -> "calendar"
+            // Not trouble with the data: ScootRadar's own choice, which the chip's tap explains.
+            is Unsupported -> "info.circle"
             else -> "exclamationmark.triangle"
         }
 
@@ -413,6 +426,15 @@ sealed interface ScooterDockNotice {
                 else -> stringFormat(localized("%lld providers aren’t sharing data right now."), providers.size.toLong())
             }
             SomeProvidersDown -> localized("Some providers aren’t sharing data right now.")
+            is Unsupported -> when (providers.size) {
+                1 -> stringFormat(localized("ScootRadar no longer shows %@ here."), providers[0].displayName)
+                2 -> stringFormat(
+                    localized("ScootRadar no longer shows %1\$@ and %2\$@ here."),
+                    providers[0].displayName,
+                    providers[1].displayName,
+                )
+                else -> localized("ScootRadar no longer shows some providers here.")
+            }
             is Truncated -> stringFormat(
                 localized("Showing %1\$@ of %2\$@ — zoom in to see all"),
                 shown.formatted(ScooterLanguage.current.locale),
@@ -428,7 +450,8 @@ sealed interface ScooterDockNotice {
          * providers down, truncation and parking. A pause until the streets are clear has no end to wait for:
          * it gives way once `scootersInView`, whatever the filters hide. So does a season its operators have
          * closed: they say when it opens again. With Parking spots off in the Filters, the map shows no bays, and
-         * nothing is said of them, as on the website (dockModel.ts).
+         * nothing is said of them, as on the website (dockModel.ts). [everyUnsupported] are the providers ScootRadar no
+         * longer shows here where no other operates in view, named after those down.
          */
         fun notices(
             curfew: RentalCurfew.Active? = null,
@@ -438,6 +461,7 @@ sealed interface ScooterDockNotice {
             metadata: ScooterResponseMetadata,
             shownCount: Int,
             parking: Boolean = true,
+            everyUnsupported: List<ScooterProvider> = emptyList(),
         ): List<ScooterDockNotice> {
             val notices = mutableListOf<ScooterDockNotice>()
             if (curfew != null) notices += Curfew(curfew)
@@ -451,6 +475,7 @@ sealed interface ScooterDockNotice {
             } else if (health.hasUnknownFailures) {
                 notices += SomeProvidersDown
             }
+            if (everyUnsupported.isNotEmpty()) notices += Unsupported(everyUnsupported)
             if (metadata.truncated) {
                 notices += Truncated(shown = shownCount, total = metadata.totalVehicles ?: shownCount)
             }

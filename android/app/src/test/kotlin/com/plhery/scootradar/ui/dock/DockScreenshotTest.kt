@@ -15,6 +15,7 @@ import com.plhery.scootradar.core.generated.ScooterProvider
 import com.plhery.scootradar.core.map.ScooterMapController
 import com.plhery.scootradar.core.map.dock
 import com.plhery.scootradar.core.model.GeoPoint
+import com.plhery.scootradar.core.model.Scooter
 import com.plhery.scootradar.core.model.ScooterAppearance
 import com.plhery.scootradar.core.model.ScooterDateFormat
 import com.plhery.scootradar.core.model.ScooterDockContent
@@ -35,6 +36,7 @@ import com.plhery.scootradar.ui.theme.PHONE
 import com.plhery.scootradar.ui.theme.resetFontScale
 import com.plhery.scootradar.ui.theme.screenshot
 import com.plhery.scootradar.ui.theme.useFontScale
+import com.plhery.scootradar.umeaRegion
 import com.plhery.scootradar.zurichRegion
 import org.junit.After
 import org.junit.Assert.assertTrue
@@ -212,6 +214,28 @@ enum class DockState {
             return model
         }
     },
+
+    /**
+     * Umeå, where Ryde, its only operator, is no longer shown since 14 December 2026: no scooters, the notice that
+     * says so, and Ryde's grey chip, rather than the closest cities.
+     */
+    EveryProviderUnsupported {
+        override fun make(controllers: TestControllers, clock: TestClock): ScooterMapController =
+            umea(controllers, clock, vehicles = emptyList())
+    },
+
+    /** Voi's scooters in Umeå, and after their chip Ryde's, grey, with no notice. */
+    UnsupportedBesideOthers {
+        override fun make(controllers: TestControllers, clock: TestClock): ScooterMapController = umea(
+            controllers,
+            clock,
+            vehicles = listOf(
+                scooter(id = "a", provider = "voi", latitude = 63.8260, longitude = 20.2635),
+                scooter(id = "b", provider = "voi", latitude = 63.8252, longitude = 20.2622),
+                scooter(id = "c", provider = "voi", latitude = 63.8264, longitude = 20.2618),
+            ),
+        )
+    },
     ;
 
     val fileName: String get() = name.replaceFirstChar { it.lowercase() }
@@ -227,10 +251,31 @@ enum class DockState {
 
     protected open fun reach(model: ScooterMapController, api: StubScooterAPI, controllers: TestControllers, clock: TestClock) = Unit
 
+    /** A controller loaded over Umeå's centre with [vehicles], whose answer says Ryde is no longer shown there. */
+    protected fun umea(controllers: TestControllers, clock: TestClock, vehicles: List<Scooter>): ScooterMapController {
+        val api = StubScooterAPI(
+            ScooterResponse(
+                vehicles = vehicles,
+                meta = ScooterResponseMetadata(
+                    partial = true,
+                    failedSources = listOf("unsupported:ryde_app_se_umea"),
+                    generatedAt = iso(clock.now),
+                    expiresAt = iso(clock.now.addingTimeInterval(300.0)),
+                    unsupported = listOf("ryde"),
+                ),
+            ),
+        )
+        val model = controllers.make(api, clock)
+        model.updateViewport(umeaRegion, zoom = 16)
+        assertTrue(controllers.waitUntil { api.calls == 1 && model.lastUpdated.value != null && !model.isLoading.value })
+        check(model.dock.kind == expectedKind) { "$this: ${model.dock}" }
+        return model
+    }
+
     private val expectedKind: String
         get() = when (this) {
             Finding -> "finding"
-            Summary, Nearest, ProviderChosen, RefreshFailed -> "summary"
+            Summary, Nearest, ProviderChosen, RefreshFailed, EveryProviderUnsupported, UnsupportedBesideOthers -> "summary"
             FiltersHideEverything -> "filtersHideEverything"
             OutOfDate -> "outOfDate"
             OutsideCoverage -> "outsideCoverage"

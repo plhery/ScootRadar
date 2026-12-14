@@ -141,25 +141,37 @@ data class ScooterProviderHealth(
         /**
          * `inView` holds the providers with a scooter in view in the loaded data, before the rider's own
          * filters. One failed city feed does not make a provider down while its scooters from other feeds
-         * are on the map.
+         * are on the map. A provider ScootRadar no longer shows here ([unsupported], meta.unsupported) is never
+         * down, and the areas the answer names for it in `failedSources` for the builds before, as
+         * "unsupported:ryde_app_se_umea", are no failure at all: they make no provider down, nor an unknown one.
          */
         operator fun invoke(
             failedSources: List<String>,
             operating: List<ScooterProvider>,
             inView: Set<ScooterProvider>,
+            unsupported: Set<ScooterProvider> = emptySet(),
         ): ScooterProviderHealth {
             val failed = mutableSetOf<ScooterProvider>()
             var hasUnknownFailures = false
             for (source in failedSources) {
+                if (source.startsWith(UNSUPPORTED_SOURCE)) continue
                 val provider = provider(forSource = source)
                 if (provider != null) failed += provider else hasUnknownFailures = true
             }
             val operatingSet = operating.toSet()
             return ScooterProviderHealth(
-                downProviders = ScooterProvider.entries.filter { it in failed && it in operatingSet && it !in inView },
+                downProviders = ScooterProvider.entries.filter {
+                    it in failed && it in operatingSet && it !in inView && it !in unsupported
+                },
                 hasUnknownFailures = hasUnknownFailures,
             )
         }
+
+        /**
+         * The start of the entries of `failedSources` that name an area of a provider ScootRadar no longer shows, for the
+         * builds before meta.unsupported (UNSUPPORTED_SOURCE in src/lib/unsupportedProviders.ts).
+         */
+        const val UNSUPPORTED_SOURCE: String = "unsupported:"
 
         /**
          * The provider behind an entry of `failedSources`. An id can carry its source in front

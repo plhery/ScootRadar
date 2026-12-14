@@ -66,6 +66,7 @@ import com.plhery.scootradar.core.model.ScooterLanguage
 import com.plhery.scootradar.core.model.ScooterNumberFormat
 import com.plhery.scootradar.core.model.ScooterProviderEntry
 import com.plhery.scootradar.core.model.ScooterRangeFilter
+import com.plhery.scootradar.core.model.ScooterUnsupportedExplanation
 import com.plhery.scootradar.core.model.ScooterVehicleKinds
 import com.plhery.scootradar.core.model.localized
 import com.plhery.scootradar.ui.dock.SYMBOL_FRAME
@@ -510,7 +511,7 @@ private fun ProviderList(entries: List<ScooterProviderEntry>, kinds: ScooterVehi
             }
         }
         entries.forEachIndexed { index, entry ->
-            ProviderRow(entry, kinds, onClick = { onToggle(entry) })
+            if (entry.isUnsupported) UnsupportedProviderRow(entry) else ProviderRow(entry, kinds, onClick = { onToggle(entry) })
             if (index < entries.lastIndex) {
                 Box(Modifier.padding(start = 62.dp).fillMaxWidth().height(0.5.dp).background(colors.separator))
             }
@@ -575,6 +576,45 @@ private fun ProviderRow(entry: ScooterProviderEntry, kinds: ScooterVehicleKinds,
         Spacer(Modifier.width(8.dp))
         if (!entry.isDown && !countUnderName) ProviderCount(entry)
         ProviderCheck(entry)
+    }
+}
+
+/**
+ * A provider ScootRadar no longer shows here, after the others: its initials and name greyed, "No longer shown here"
+ * under the name, and no count or check, as there is nothing to choose. TalkBack reads it as text.
+ */
+@Composable
+private fun UnsupportedProviderRow(entry: ScooterProviderEntry) {
+    val colors = scootColors
+    val title = entry.provider.displayName
+    val note = ScooterUnsupportedExplanation.note
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clearAndSetSemantics { contentDescription = "$title, $note" }
+            .heightIn(min = 56.dp)
+            .padding(horizontal = 14.dp, vertical = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        val initials = ScootType.footnote.weight(IosWeight.bold)
+        Box(
+            Modifier.size(36.dp).background(colors.secondaryLabel.copy(alpha = 0.14f), SquircleShape(10.dp)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                entry.provider.shortName,
+                style = initials,
+                color = colors.secondaryText,
+                maxLines = 1,
+                softWrap = false,
+                autoSize = shrinking(initials, 0.4f),
+            )
+        }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+            Text(title, style = ScootType.body.weight(IosWeight.medium), color = colors.secondaryText)
+            Text(note, style = ScootType.caption, color = colors.secondaryText)
+        }
     }
 }
 

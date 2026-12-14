@@ -172,7 +172,8 @@ val ScooterMapController.scooterGroupProviders: List<ScooterProvider>
         if (vehicleKinds.value == ScooterVehicleKinds.Scooters) return availableProviders
         val scooters = scooterCounts
         val providers = catalog.providers(viewport.value).toSet() + scooters.filterValues { it > 0 }.keys
-        return ScooterProvider.entries.filter { it in providers }
+        val unsupported = unsupportedProviders.toSet()
+        return ScooterProvider.entries.filter { it in providers && it !in unsupported }
     }
 
 /**
@@ -195,13 +196,32 @@ private val ScooterMapController.scooterCounts: Map<ScooterProvider, Int>
 
 /**
  * The providers operating in the viewport, or with vehicles in view: with bikes chosen, those of bikes alone too, as
- * Dott and Voi in Paris (providersForViewport on the web).
+ * Dott and Voi in Paris (providersForViewport on the web). Not those ScootRadar no longer shows here
+ * ([unsupportedProviders]), whatever this build's catalog says of them.
  */
 val ScooterMapController.availableProviders: List<ScooterProvider>
     get() {
         val providers = catalog.providers(viewport.value, bikes = vehicleKinds.value.includesBikes).toSet() +
             visibleProviderCounts.value.keys
-        return ScooterProvider.entries.filter { it in providers }
+        val unsupported = unsupportedProviders.toSet()
+        return ScooterProvider.entries.filter { it in providers && it !in unsupported }
+    }
+
+/**
+ * The providers that rent scooters in view but that ScootRadar no longer shows here, in catalogue order: those the
+ * latest answer names (meta.unsupported), as Ryde in Umeå since 14 December 2026, of the providers this build knows.
+ * They are none of the Filters' providers: never counted, toggled, enabled or down, and "All" is all without them. A
+ * provider with a vehicle in view after all is shown as any other. None with bikes alone, for which the server names
+ * none.
+ */
+val ScooterMapController.unsupportedProviders: List<ScooterProvider>
+    get() {
+        if (!vehicleKinds.value.includesScooters) return emptyList()
+        val named = responseMetadata.value?.unsupported.orEmpty()
+        if (named.isEmpty()) return emptyList()
+        val providers = named.mapNotNullTo(HashSet()) { ScooterProvider.fromRawValue(it) }
+        val inView = unfilteredVisibleProviders
+        return ScooterProvider.entries.filter { it in providers && it !in inView }
     }
 
 /** Scooters chosen where only bikes are shared, as in Paris: a provider of bikes alone operates in the view. */
@@ -220,7 +240,8 @@ private val ScooterMapController.filtersVehicles: Boolean
  * The providers that are not sharing data here: a feed of theirs failed, they operate in the viewport and
  * the map holds none of their scooters in view, whatever the rider's filters hide. City totals name no
  * one, and neither does data that cannot tell who has scooters here: loaded for another area, or already
- * without the scooters under the range minimum, which the server leaves out of clusters.
+ * without the scooters under the range minimum, which the server leaves out of clusters. A provider
+ * ScootRadar no longer shows here is never down, and its areas in failedSources are no failure.
  */
 val ScooterMapController.providerHealth: ScooterProviderHealth
     get() {
@@ -234,13 +255,15 @@ val ScooterMapController.providerHealth: ScooterProviderHealth
             failedSources = responseMetadata.failedSources,
             operating = catalog.providers(viewport.value, bikes = vehicleKinds.value.includesBikes),
             inView = unfilteredVisibleProviders,
+            unsupported = unsupportedProviders.toSet(),
         )
     }
 
 /**
- * The calm lines under the dock status: a night ban, the season, providers down, truncation, parking. Night bans and
- * seasonal pauses are scooter rules, of which nothing is said with bikes alone (docs/bikes-beta.md), and the parking
- * bays are not spoken of while Parking spots is off, as none is on the map.
+ * The calm lines under the dock status: a night ban, the season, providers down, providers no longer shown here where
+ * no other operates, truncation, parking. Night bans and seasonal pauses are scooter rules, of which nothing is said
+ * with bikes alone (docs/bikes-beta.md), and the parking bays are not spoken of while Parking spots is off, as none is
+ * on the map.
  */
 val ScooterMapController.dockNotices: List<ScooterDockNotice>
     get() {
@@ -248,7 +271,9 @@ val ScooterMapController.dockNotices: List<ScooterDockNotice>
         val scooterRules = vehicleKinds.value.includesScooters
         return ScooterDockNotice.notices(
             curfew = if (scooterRules) RentalCurfew.active(at = viewport.value.center, on = clock(), among = catalog.curfews) else null,
-            season = if (scooterRules) {
+            // No season while a provider ScootRadar no longer shows here operates in view: it may run through it, as
+            // Ryde in Jyväskylä (dockModel.ts).
+            season = if (scooterRules && unsupportedProviders.isEmpty()) {
                 ScooterSeasonalPause.active(
                     at = viewport.value.center,
                     on = clock(),
@@ -263,7 +288,20 @@ val ScooterMapController.dockNotices: List<ScooterDockNotice>
             metadata = responseMetadata,
             shownCount = representedVehicleCount,
             parking = showsParking.value,
+            everyUnsupported = everyUnsupportedProvider,
         )
+    }
+
+/**
+ * The providers ScootRadar no longer shows here, where they are the only ones in view, as Ryde in Umeå: the dock's
+ * notice names them, in place of the card of the closest cities. Empty where another provider operates in view, whose
+ * scooters the chips count beside their greyed ones.
+ */
+private val ScooterMapController.everyUnsupportedProvider: List<ScooterProvider>
+    get() {
+        val unsupported = unsupportedProviders
+        if (unsupported.isEmpty() || availableProviders.isNotEmpty()) return emptyList()
+        return unsupported
     }
 
 fun ScooterMapController.count(provider: ScooterProvider): Int = visibleProviderCounts.value[provider] ?: 0
@@ -325,12 +363,16 @@ val ScooterMapController.filterProviders: List<ScooterProviderEntry>
 /**
  * The Filters' lists of providers: with Scooters or Bikes one, today's, whose ticks are those of that kind; with Both,
  * one for the scooters and one for the bikes, each with its own ticks and counts, and one without a provider left out
- * (Desk [552], design A).
+ * (Desk [552], design A). The scooters' list ends with the providers ScootRadar no longer shows here, greyed, without a
+ * tick.
  */
 val ScooterMapController.filterGroups: List<ScooterProviderGroup>
     get() {
         val kinds = vehicleKinds.value
-        if (kinds != ScooterVehicleKinds.Both) return listOf(ScooterProviderGroup(kind = kinds, entries = filterProviders))
+        val unsupported = unsupportedEntries
+        if (kinds != ScooterVehicleKinds.Both) {
+            return listOf(ScooterProviderGroup(kind = kinds, entries = filterProviders + unsupported))
+        }
         val bikes = visibleBikeProviderCounts.value
         val fadedBikes = visibleLastSeenBikeProviderCounts.value
         val faded = visibleLastSeenProviderCounts.value
@@ -341,7 +383,7 @@ val ScooterMapController.filterGroups: List<ScooterProviderGroup>
                 enabled = enabledProviders.value,
                 counts = scooterCounts,
                 fadedCounts = faded.mapValues { (provider, count) -> count - (fadedBikes[provider] ?: 0) },
-            ),
+            ) + unsupported,
         )
         val bikeGroup = ScooterProviderGroup(
             kind = ScooterVehicleKinds.Bikes,
@@ -376,14 +418,21 @@ private fun ScooterMapController.providerEntries(
     }
 }
 
-/** The chips after "All": providers that are down first, then by count, largest first. Ties keep the catalogue order. */
+/**
+ * The chips after "All": providers that are down first, then by count, largest first, and last, greyed, those
+ * ScootRadar no longer shows here. Ties keep the catalogue order.
+ */
 val ScooterMapController.dockChips: List<ScooterProviderEntry>
     get() {
         val entries = filterProviders
         // sortedByDescending is stable: ties keep the catalogue order.
         val sharing = entries.filter { !it.isDown }.sortedByDescending { it.count }
-        return entries.filter { it.isDown } + sharing
+        return entries.filter { it.isDown } + sharing + unsupportedEntries
     }
+
+/** The chips and rows of the providers ScootRadar no longer shows here, in catalogue order. */
+private val ScooterMapController.unsupportedEntries: List<ScooterProviderEntry>
+    get() = unsupportedProviders.map { ScooterProviderEntry.unsupported(it) }
 
 /**
  * What the filter sheet's "Show n scooters" button promises, bikes or vehicles: filters apply as they are chosen, so
@@ -447,10 +496,13 @@ val ScooterMapController.dock: ScooterDockContent
         // Faded scooters on the map: it is not empty, and the status line says whose they are.
         val hasFaded = visibleLastSeenCount.value > 0
         val fadedApps = fadedApps
+        // Providers ScootRadar no longer shows here, as Ryde in Umeå: their town is no gap in the coverage, and the
+        // dock names them rather than sending the rider to the closest cities.
+        val everyUnsupported = everyUnsupportedProvider
         if (isEmpty) {
             // No provider operates here, whatever the pending request answers. With scooters chosen in a town of
             // bikes alone, as Paris, the dock offers its bikes rather than saying there is no data (the website's).
-            if (availableProviders.isEmpty() && !hasFaded) {
+            if (availableProviders.isEmpty() && !hasFaded && everyUnsupported.isEmpty()) {
                 return if (bikesHere) ScooterDockContent.BikesHere else ScooterDockContent.OutsideCoverage(closestCities)
             }
             // The data on the map is for another area: no count to show yet.
@@ -471,8 +523,9 @@ val ScooterMapController.dock: ScooterDockContent
         val isOverview = responseMetadata.value?.overview == true
         val down = providerHealth.downProviders
         val everyProviderDown = down.isNotEmpty() && down.toSet().containsAll(availableProviders)
+        val everyProviderUnsupported = everyUnsupported.isNotEmpty()
         val hint = if (isEmpty) {
-            if (everyProviderDown || hasFaded) null else ScooterDockHint.EmptyArea
+            if (everyProviderDown || everyProviderUnsupported || hasFaded) null else ScooterDockHint.EmptyArea
         } else {
             if (isOverview && visibleCount > 0) ScooterDockHint.TapCity else null
         }
@@ -494,6 +547,7 @@ val ScooterMapController.dock: ScooterDockContent
                 chips = dockChips,
                 lead = if (isOverview) null else dockLead,
                 everyProviderDown = everyProviderDown,
+                everyProviderUnsupported = everyProviderUnsupported,
                 fadedApps = fadedApps,
                 staleApps = staleApps,
                 kinds = vehicleKinds.value,

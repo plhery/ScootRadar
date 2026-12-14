@@ -83,6 +83,7 @@ internal fun ProviderList(controller: ScooterMapController, chips: List<ScooterP
     controller.enabledBikeProviders.collectAsState().value
     controller.visibleProviderCounts.collectAsState().value
     val kinds = controller.vehicleKinds.collectAsState().value
+    val explain = rememberUnsupportedExplainer(controller)
     // The counts roll only in the animation of a new order, as `.numericText()` inside `.animation(value: order)`.
     val order = chips.map { it.provider }
     val lastOrder = remember { arrayOf(order) }
@@ -108,20 +109,29 @@ internal fun ProviderList(controller: ScooterMapController, chips: List<ScooterP
         )
         chips.forEach { entry ->
             key(entry.provider.id) {
-                ProviderListRow(
-                    title = entry.provider.displayName,
-                    accessibilityTitle = if (entry.isDown) entry.downLabel else entry.provider.displayName,
-                    count = entry.count,
-                    color = colors.providerAccent(entry.provider),
-                    isShown = entry.isEnabled,
-                    isDown = entry.isDown,
-                    faded = entry.faded,
-                    hint = quickProviderHint(controller, entry.provider),
-                    onClick = { controller.toggleQuickProvider(entry.provider) },
-                    countRolls = rolls,
-                    kinds = kinds,
-                    modifier = Modifier.slidesToItsPlace(motion?.animation()),
-                )
+                if (entry.isUnsupported) {
+                    UnsupportedProviderListRow(
+                        title = entry.provider.displayName,
+                        accessibilityLabel = entry.unsupportedLabel,
+                        onClick = { explain(entry.provider) },
+                        modifier = Modifier.slidesToItsPlace(motion?.animation()),
+                    )
+                } else {
+                    ProviderListRow(
+                        title = entry.provider.displayName,
+                        accessibilityTitle = if (entry.isDown) entry.downLabel else entry.provider.displayName,
+                        count = entry.count,
+                        color = colors.providerAccent(entry.provider),
+                        isShown = entry.isEnabled,
+                        isDown = entry.isDown,
+                        faded = entry.faded,
+                        hint = quickProviderHint(controller, entry.provider),
+                        onClick = { controller.toggleQuickProvider(entry.provider) },
+                        countRolls = rolls,
+                        kinds = kinds,
+                        modifier = Modifier.slidesToItsPlace(motion?.animation()),
+                    )
+                }
             }
         }
     }
@@ -226,6 +236,40 @@ internal fun ProviderListRow(
                 isShown -> SymbolIcon(Symbols.checkBold, textSymbolSize(14f), colors.actionText)
             }
         }
+    }
+}
+
+/**
+ * The row of a provider ScootRadar no longer shows here, after the others, as its chip in the dock: its dot and name
+ * grey, an info symbol in place of its count, and no check, as it is never shown. A tap says why.
+ */
+@Composable
+internal fun UnsupportedProviderListRow(title: String, accessibilityLabel: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val colors = scootColors
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    val hovered by interaction.collectIsHoveredAsState()
+    Row(
+        modifier
+            .fillMaxWidth()
+            .clickable(interaction, FocusRing(), role = Role.Button, onClick = onClick)
+            .clearAndSetSemantics {
+                contentDescription = accessibilityLabel
+                role = Role.Button
+                onClick { onClick(); true }
+            }
+            .drawBehind { drawRect(colors.dockHairline, size = Size(size.width, 1.dp.toPx())) }
+            .heightIn(min = 48.dp)
+            .graphicsLayer { alpha = if (pressed) 0.4f else if (hovered) hoveredAlpha(0.4f) else 1f }
+            .padding(horizontal = 16.dp, vertical = 6.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.size(10.dp).clip(CircleShape).background(colors.dockQuiet))
+        Text(title, Modifier.weight(1f), style = designFont(14.5f, FontWeight.SemiBold), color = colors.dockQuiet)
+        SymbolIcon(Symbols.info, textSymbolSize(13f), colors.dockQuiet)
+        // Where the others' check is, so that the symbol stands over their counts.
+        Box(Modifier.size(scaledMetric(20f, 15f)))
     }
 }
 

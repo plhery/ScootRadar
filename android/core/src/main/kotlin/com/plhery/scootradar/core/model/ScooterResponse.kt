@@ -138,6 +138,13 @@ data class ScooterResponseMetadata(
      * "kazakhstan:whoosh_kz_nqz".
      */
     val seasonOver: Set<String> = emptySet(),
+    /**
+     * The providers that rent scooters in the answer's box but that ScootRadar no longer shows there, by provider id,
+     * in catalogue order: "ryde" in Ryde's Swedish, Finnish, German and Norwegian towns since 14 December 2026. Their areas are in
+     * `failedSources` as well, as "unsupported:ryde_app_se_umea", for the builds before this field; this one reads them
+     * here, and passes over those entries ([ScooterProviderHealth]).
+     */
+    val unsupported: List<String> = emptyList(),
 )
 
 /** A day as the price lists give it, "2026-10-18", in digits of any script, as Swift's \d reads them. */
@@ -234,6 +241,7 @@ val ScooterResponseMetadataPayload.model: ScooterResponseMetadata
         expiresAt = expiresAt,
         parkingExpiresAt = parkingExpiresAt,
         seasonOver = seasonOver.orEmpty().toSet(),
+        unsupported = unsupported.orEmpty(),
     )
 
 val ScooterAPIResponsePayload.model: ScooterResponse
