@@ -456,6 +456,11 @@
           "type": "array",
           "items": { "type": "string" }
         },
+        "unsupported": {
+          "description": "Providers that rent scooters in view but that ScootRadar no longer shows there, in catalogue order, as Ryde in its Swedish, Finnish and German towns since 14 December 2026 (data/unsupported-providers.json): the map lists each greyed out, without a count, and a tap on it says why. A provider whose feeds still read reach the view is not named. Absent when there is none. The answer also names their areas in failedSources, as unsupported:<area id>, for the apps built before this field, which then show the provider as not sharing data; an app that reads this field does not.",
+          "type": "array",
+          "items": { "type": "string" }
+        },
         "truncated": { "type": "boolean" },
         "totalVehicles": { "type": "integer", "minimum": 0 },
         "mode": { "$ref": "#/$defs/ScooterResponseMode" },

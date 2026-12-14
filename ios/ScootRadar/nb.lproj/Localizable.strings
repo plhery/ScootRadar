@@ -139,6 +139,14 @@
 "%lld providers aren’t sharing data right now." = "%lld operatører deler ikke data akkurat nå.";
 "Some providers aren’t sharing data right now." = "Noen operatører deler ikke data akkurat nå.";
 "%@: not sharing data right now" = "%@: deler ikke data akkurat nå";
+"%@: no longer shown here" = "%@: vises ikke lenger her";
+"No longer shown here" = "Vises ikke lenger her";
+"%@ isn’t shown here" = "%@ vises ikke her";
+"Unfortunately, ScootRadar can no longer show %1$@’s scooters in this area. You can still find them in the %2$@ app." = "Dessverre kan ScootRadar ikke lenger vise elsparkesyklene til %1$@ i dette området. Du finner dem fortsatt i %2$@-appen.";
+"ScootRadar no longer shows %@ here." = "ScootRadar viser ikke lenger %@ her.";
+"ScootRadar no longer shows %1$@ and %2$@ here." = "ScootRadar viser ikke lenger %1$@ og %2$@ her.";
+"ScootRadar no longer shows some providers here." = "ScootRadar viser ikke lenger enkelte operatører her.";
+"OK" = "OK";
 "Showing %1$@ of %2$@ — zoom in to see all" = "Viser %1$@ av %2$@ – zoom inn for å se alle";
 "Parking bays unavailable right now" = "Parkeringsplassene kan ikke vises akkurat nå";
 "Parking bays may be out of date" = "Parkeringsplassene kan være utdaterte";

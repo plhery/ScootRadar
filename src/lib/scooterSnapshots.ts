@@ -10,6 +10,7 @@ import { PARKING_MAX_AGE_MS, PARKING_MIN_ZOOM, type ParkingSnapshot } from '@/li
 import { answerStations, type StationPlace } from '@/lib/bikeStations';
 import { scooterResponse } from '@/lib/scooterResponse';
 import { snapshotPaused } from '@/lib/seasonalPauses';
+import { withUnsupported } from '@/lib/unsupportedProviders';
 import { effectiveRange, passesMinimums, reportsBatteryOnly } from '@/lib/range';
 import { addBatteryRanges, batteryFullRange } from '@/lib/batteryFullRanges';
 import { skippedSources } from '@/lib/scooterSources';
@@ -816,8 +817,17 @@ export interface SnapshotQueryOptions {
   lastSeenMaxAgeMs?: (feedId: string) => number | undefined;
 }
 
+/**
+ * The answer to the query from the snapshot, naming the providers ScootRadar no longer shows in its box
+ * (withUnsupported), whose towns are outside coverage when no other operator runs there, as Ryde's in Umeå.
+ */
 export function querySnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom: number | null, now = Date.now(),
   options: SnapshotQueryOptions = {}): ScooterResponse {
+  return withUnsupported(answerSnapshot(snapshot, query, zoom, now, options), query.bounds, query.vehicleKinds);
+}
+
+function answerSnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom: number | null, now: number,
+  options: SnapshotQueryOptions): ScooterResponse {
   if (query.outsideCoverage) return scooterResponse({ vehicles: [], meta: emptyHealth() }, zoom, { availableProviders: [] });
   if (zoom !== null && zoom <= CITY_OVERVIEW_MAX_ZOOM) return overviewResponse(snapshot, query, zoom, now);
   const candidates = [...feedsForQuery(snapshot, { ...query, providers: undefined }, zoom), ...(options.observations ?? [])];

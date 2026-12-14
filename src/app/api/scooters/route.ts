@@ -7,6 +7,7 @@ import { rateLimitAllows } from '@/lib/rateLimit';
 import { parseScooterQuery, scooterAnswerZoom } from '@/lib/scooterQuery';
 import { scooterResponse, scooterResponseHeaders, serverTiming } from '@/lib/scooterResponse';
 import { skippedSources } from '@/lib/scooterSources';
+import { withUnsupported } from '@/lib/unsupportedProviders';
 
 export async function GET(request: NextRequest) {
   if (!await rateLimitAllows(request, 'SCOOTER_API_RATE_LIMITER')) {
@@ -36,7 +37,7 @@ export async function GET(request: NextRequest) {
     const asked = performance.now();
     const result = await fetchScooters(parsed.query);
     const read = performance.now();
-    const body = scooterResponse(result, zoom);
+    const body = withUnsupported(scooterResponse(result, zoom), parsed.query.bounds, parsed.query.vehicleKinds);
     return NextResponse.json(body, { headers: { ...scooterResponseHeaders(body),
       'Server-Timing': serverTiming({ read: read - asked, filter: performance.now() - read }) } });
   } catch (error) {
@@ -48,10 +49,10 @@ export async function GET(request: NextRequest) {
         const source = id.split(':')[0];
         if (source in sources) sources[source as keyof typeof sources] = 'failed';
       }
-      const body = scooterResponse({
+      const body = withUnsupported(scooterResponse({
         vehicles: [],
         meta: { partial: true, stale: false, failedSources: error.failedSources, sources },
-      }, zoom);
+      }, zoom), parsed.query.bounds, parsed.query.vehicleKinds);
       return NextResponse.json(body, { headers: scooterResponseHeaders(body) });
     }
 

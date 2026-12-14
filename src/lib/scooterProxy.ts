@@ -1,5 +1,6 @@
 import { sameBytes, utf8 } from '@/lib/bytes';
 import { providersForViewport } from '@/lib/catalogCoverage';
+import { unsupportedProvidersForViewport } from '@/lib/unsupportedProviders';
 import { clientNetwork } from '@/lib/clientNetwork';
 import { boundsContainPoint } from '@/lib/geo';
 import { holdsMapPass, MAP_PASS_HEADER, validMapPass } from '@/lib/mapPass';
@@ -219,6 +220,10 @@ function cropToBox(body: StoredBody, bounds: MapBounds, kinds?: ReadonlySet<Vehi
   }
   if (parking) body.parking = parking.filter(inside);
   meta.availableProviders = providersForViewport(bounds, kinds);
+  // Those no longer shown, as the cache names them for a box (withUnsupported); the wider box's areas stay in failedSources.
+  const unsupported = unsupportedProvidersForViewport(bounds, kinds);
+  if (unsupported.length) meta.unsupported = unsupported;
+  else delete meta.unsupported;
   return body;
 }
 

@@ -139,6 +139,14 @@
 "%lld providers aren’t sharing data right now." = "%lld aanbieders delen nu geen data.";
 "Some providers aren’t sharing data right now." = "Sommige aanbieders delen nu geen data.";
 "%@: not sharing data right now" = "%@: deelt nu geen data";
+"%@: no longer shown here" = "%@: hier niet meer getoond";
+"No longer shown here" = "Hier niet meer getoond";
+"%@ isn’t shown here" = "%@ wordt hier niet getoond";
+"Unfortunately, ScootRadar can no longer show %1$@’s scooters in this area. You can still find them in the %2$@ app." = "Helaas kan ScootRadar de deelsteps van %1$@ in dit gebied niet meer tonen. Je vindt ze nog wel in de app van %2$@.";
+"ScootRadar no longer shows %@ here." = "ScootRadar toont %@ hier niet meer.";
+"ScootRadar no longer shows %1$@ and %2$@ here." = "ScootRadar toont %1$@ en %2$@ hier niet meer.";
+"ScootRadar no longer shows some providers here." = "ScootRadar toont sommige aanbieders hier niet meer.";
+"OK" = "OK";
 "Showing %1$@ of %2$@ — zoom in to see all" = "%1$@ van %2$@ getoond — zoom in om alles te zien";
 "Parking bays unavailable right now" = "Parkeerplekken nu niet beschikbaar";
 "Parking bays may be out of date" = "Parkeerplekken zijn mogelijk niet actueel";

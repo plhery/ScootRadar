@@ -163,6 +163,7 @@ struct ScooterResponseMetadataPayload: Decodable, Sendable {
     let lastSeenAt: String?
     let availableProviders: [String]?
     let seasonOver: [String]?
+    let unsupported: [String]?
     let truncated: Bool
     let totalVehicles: Int
     let mode: ScooterResponseModePayload

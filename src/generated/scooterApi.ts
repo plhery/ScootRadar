@@ -101,6 +101,7 @@ export interface ScooterResponseMeta {
   lastSeenAt?: string;
   availableProviders?: string[];
   seasonOver?: string[];
+  unsupported?: string[];
   truncated: boolean;
   totalVehicles: number;
   mode: ScooterResponseMode;

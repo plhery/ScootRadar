@@ -139,6 +139,14 @@
 "%lld providers aren’t sharing data right now." = "%lld providers aren’t sharing data right now.";
 "Some providers aren’t sharing data right now." = "Some providers aren’t sharing data right now.";
 "%@: not sharing data right now" = "%@: not sharing data right now";
+"%@: no longer shown here" = "%@: no longer shown here";
+"No longer shown here" = "No longer shown here";
+"%@ isn’t shown here" = "%@ isn’t shown here";
+"Unfortunately, ScootRadar can no longer show %1$@’s scooters in this area. You can still find them in the %2$@ app." = "Unfortunately, ScootRadar can no longer show %1$@’s scooters in this area. You can still find them in the %2$@ app.";
+"ScootRadar no longer shows %@ here." = "ScootRadar no longer shows %@ here.";
+"ScootRadar no longer shows %1$@ and %2$@ here." = "ScootRadar no longer shows %1$@ and %2$@ here.";
+"ScootRadar no longer shows some providers here." = "ScootRadar no longer shows some providers here.";
+"OK" = "OK";
 "Showing %1$@ of %2$@ — zoom in to see all" = "Showing %1$@ of %2$@ — zoom in to see all";
 "Parking bays unavailable right now" = "Parking bays unavailable right now";
 "Parking bays may be out of date" = "Parking bays may be out of date";

@@ -60,7 +60,11 @@ import { skyssMapRequests, withSkyssAppCollectors } from './skyssApp';
 import { ridemoviMapRequests, ridemoviUnknownTypes, withRidemoviAppCollectors } from './ridemoviApp';
 import { readsSwissAppMap, standingDown, withLimeStandby, withSwissAppMaps } from './swissAppMaps';
 
-const rydeConfig=loadRydeRuntimeConfig();
+// Ryde blocked the bridge's account and address on 14 December 2026 (docs/ryde-bridge.md): its towns are no longer
+// read, and the map lists Ryde there as not supported (data/unsupported-providers.json). The bridge is not started,
+// whatever /data/ryde-bridge.json holds; RYDE_BRIDGE=on starts it again, with no feed to read until the catalogs
+// list its towns again (scripts/generate-ryde-app-feeds.mjs).
+const rydeConfig=process.env.RYDE_BRIDGE === 'on' ? loadRydeRuntimeConfig() : undefined;
 const rydeBridge=rydeConfig ? new RydeBroker(rydeConfig.token) : undefined;
 const rydeViews=rydeBridge && rydeConfig ? new RydeWatchedViews(rydeBridge, rydeAreas.areas as unknown as RydeArea[],
   rydeConfig.areas, REGIONAL_SCOOTER_SYSTEMS) : undefined;
