@@ -19,7 +19,10 @@ export type AnalyticsEvent =
   // hidden for a week, never again. Each says where: the map's chip, a guide's card, the landing page's
   // button, or the map's Settings. Until 25 November 2026, the closed test's: also invite_open (its steps opened),
   // invite_group and invite_optin (the first two steps' links followed).
-  | 'invite_view' | 'invite_install' | 'invite_dismiss' | 'invite_never';
+  | 'invite_view' | 'invite_install' | 'invite_dismiss' | 'invite_never'
+  // A provider ScootRadar no longer shows in the view (data/unsupported-providers.json): its greyed chip shown, once
+  // a visit for each provider, and tapped for why, each time; with the provider.
+  | 'unsupported_view' | 'unsupported_open';
 export interface AnalyticsData {
   provider?: string; enabled?: boolean; source?: 'quick' | 'filters';
   value?: number; count?: number; result?: string; style?: string;

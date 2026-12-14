@@ -635,9 +635,13 @@ describe('feeds collected on demand', () => {
 
   it('keeps a wide Ryde view from queuing a whole city ahead of the street being watched',()=>{
     const augsburg={south:48.3119,north:48.4049,west:10.8358,east:10.9538};
-    const groups=REGIONAL_SCOOTER_SYSTEMS.filter(s=>s.id.startsWith('ryde_app_de_augsburg_')).map(system=>
-      feed({id:`${regionalSource(system)}:${system.id}`,source:'germany',provider:'ryde',
-        coverage:serviceAreas(system).map(area=>area.bounds),observedAt:now-minutes(40)}));
+    // Ryde's groups are no longer catalogued (14 December 2026), so a grid of 25 stands in for Augsburg's.
+    const [rows,cols]=[5,5],[height,width]=[(augsburg.north-augsburg.south)/rows,(augsburg.east-augsburg.west)/cols];
+    const groups=Array.from({length:rows*cols},(_,i)=>{
+      const [row,col]=[Math.floor(i/cols),i%cols],south=augsburg.south+row*height,west=augsburg.west+col*width;
+      return feed({id:`germany:ryde_app_de_augsburg_${i+1}`,source:'germany',provider:'ryde',
+        coverage:[{south,north:south+height,west,east:west+width}],observedAt:now-minutes(40)});
+    });
     const dott=feed({id:'germany:dott_de_augsburg',source:'germany',coverage:[augsburg]});
     expect(groups.length).toBeGreaterThan(20);
     const asked=demandedFeeds([dott,...groups],augsburg);

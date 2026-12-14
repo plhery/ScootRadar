@@ -39,6 +39,11 @@ export interface DockChip {
   /** Not sharing data, so nothing in view: dashed, never selected, with a warning icon. */
   down: boolean;
   /**
+   * Runs here, but ScootRadar no longer shows it (data/unsupported-providers.json): greyed, last, with an info icon
+   * and no count. A tap explains why rather than filtering anything.
+   */
+  unsupported: boolean;
+  /**
    * Its scooters drawn faded in the viewport where they were last seen, counted apart: how many, when,
    * and whether new positions are on their way (a spinner). Null without any.
    */
@@ -59,7 +64,7 @@ function catalogueIndex(provider: string): number {
 }
 
 export function dockChips({ viewportProviders, providerCounts, enabledProviders, allProvidersOn = true, down, fadedCounts = {},
-  lastSeenProviders = {} }: {
+  lastSeenProviders = {}, unsupportedProviders = [] }: {
   viewportProviders: readonly string[];
   providerCounts: Readonly<Record<string, number>>;
   enabledProviders: ReadonlySet<string>;
@@ -69,6 +74,8 @@ export function dockChips({ viewportProviders, providerCounts, enabledProviders,
   down: readonly string[];
   fadedCounts?: Readonly<Record<string, number>>;
   lastSeenProviders?: Readonly<Record<string, LastSeenStatus>>;
+  /** DockInput's: providers that run here but are no longer shown, as chips of their own after the others. */
+  unsupportedProviders?: readonly string[];
 }): DockChips {
   const keys = [...new Set(viewportProviders)]
     .filter(key => PROVIDERS[key])
@@ -87,9 +94,13 @@ export function dockChips({ viewportProviders, providerCounts, enabledProviders,
       enabled,
       selected: enabled && !allSelected && !isDown,
       down: isDown,
+      unsupported: false,
       faded: fadedCount > 0 && status ? { count: fadedCount, ...status } : null,
     };
   });
+  const unsupported = PROVIDER_KEYS.filter(key => unsupportedProviders.includes(key) && !keys.includes(key))
+    .map((provider): DockChip => ({ provider, name: PROVIDERS[provider].name, count: 0, enabled: false, selected: false,
+      down: false, unsupported: true, faded: null }));
   return {
     allCount: chips.reduce((total, chip) => total + chip.count, 0),
     allSelected,
@@ -97,6 +108,7 @@ export function dockChips({ viewportProviders, providerCounts, enabledProviders,
     providers: [
       ...chips.filter(chip => chip.down),
       ...chips.filter(chip => !chip.down).sort((a, b) => b.count - a.count),
+      ...unsupported,
     ],
   };
 }
@@ -119,7 +131,7 @@ export interface DockNotice {
    * A curfew is the city's night ban on renting, shown with a moon rather than a warning; a
    * season, the part of the year the city has no scooters, with a calendar.
    */
-  kind: 'curfew' | 'season' | 'providers' | 'truncated' | 'parking';
+  kind: 'curfew' | 'season' | 'providers' | 'unsupported' | 'truncated' | 'parking';
   text: UiText;
 }
 
@@ -230,6 +242,11 @@ export interface DockInput {
   representedCount: number;
   /** Providers that operate in the viewport. */
   viewportProviders: readonly string[];
+  /**
+   * Providers that run in the viewport but ScootRadar no longer shows there, none of viewportProviders
+   * (unsupportedProviders.ts, meta.unsupported). Greyed chips after the others; alone in the view, a notice too.
+   */
+  unsupportedProviders?: readonly string[];
   viewportCenter: [number, number] | null;
   /** The cities' night bans on renting, once the page has loaded them (useRuleCatalogs); none, and no notice, until then. */
   curfews?: readonly RentalCurfew[];
@@ -377,6 +394,19 @@ export function dockIssue(input: StatusInput & Pick<DockInput, 'loading' | 'outO
   return { status, retry, busy: input.loading !== null };
 }
 
+/** DockInput's unsupportedProviders, known providers only, in catalogue order, without those that run here after all. */
+function unsupportedHere(input: Pick<DockInput, 'unsupportedProviders' | 'viewportProviders'>): string[] {
+  return PROVIDER_KEYS.filter(key => input.unsupportedProviders?.includes(key) && !input.viewportProviders.includes(key));
+}
+
+/** "ScootRadar no longer shows Ryde here.", of one or two named, of more not; null of none. */
+export function unsupportedNotice(providers: readonly string[]): UiText | null {
+  const names = providers.map(key => PROVIDERS[key]?.name ?? key);
+  if (names.length === 1) return { key: 'dock.unsupported.one', values: { name: names[0] } };
+  if (names.length === 2) return { key: 'dock.unsupported.two', values: { first: names[0], second: names[1] } };
+  return names.length > 2 ? { key: 'dock.unsupported.some' } : null;
+}
+
 function dockNotices(input: DockInput, health: ProviderHealth): DockNotice[] {
   const { meta } = input;
   const notices: DockNotice[] = [];
@@ -388,7 +418,10 @@ function dockNotices(input: DockInput, health: ProviderHealth): DockNotice[] {
   // Its operators may list nothing or stop answering: they are not named as down (scooterSnapshots.ts).
   // A pause until the streets are clear has no end to wait for: it gives way once scooters are in view.
   // So does a town whose operators have closed its season: they say when it opens again.
-  const season = input.seasonalPause?.(input.viewportCenter, input.now, new Set(meta?.seasonOver)) ?? null;
+  // Not while a provider ScootRadar no longer shows runs in the view: it may run through the season (Ryde in Jyväskylä).
+  const season = unsupportedHere(input).length > 0
+    ? null
+    : input.seasonalPause?.(input.viewportCenter, input.now, new Set(meta?.seasonOver)) ?? null;
   if (season && 'month' in season) {
     notices.push({ kind: 'season', text: { key: 'dock.season', values: { city: season.city }, month: season.month } });
   } else if (season && (input.unfilteredCount ?? input.count) === 0) {
@@ -398,6 +431,9 @@ function dockNotices(input: DockInput, health: ProviderHealth): DockNotice[] {
   }
   const providers = providersDownNotice(health);
   if (providers) notices.push({ kind: 'providers', text: providers });
+  // Only they run here: the notice says why the map is empty. Beside others, their chips say it.
+  const unsupported = input.viewportProviders.length === 0 ? unsupportedNotice(unsupportedHere(input)) : null;
+  if (unsupported) notices.push({ kind: 'unsupported', text: unsupported });
   if (meta?.truncated) {
     notices.push({
       kind: 'truncated',
@@ -514,7 +550,7 @@ function scooterDockModel(input: DockInput): DockModel {
     viewportProviders: input.viewportProviders,
     inView: input.providersInView,
   });
-  const providerChips = dockChips({ ...input, down: health.down });
+  const providerChips = dockChips({ ...input, down: health.down, unsupportedProviders: unsupportedHere(input) });
   // "All" on its own filters nothing, so there are chips only where providers operate.
   const chips = providerChips.providers.length > 0 ? providerChips : null;
   // A failure already explains an empty view, so it never reads "Finding scooters…".
@@ -529,6 +565,8 @@ function scooterDockModel(input: DockInput): DockModel {
   // Every provider here is down: the notice explains the empty map, which is then
   // neither live, of no scooters at all, nor empty for the want of any.
   const allDown = health.down.length > 0 && input.viewportProviders.every(provider => health.down.some(key => key === provider));
+  // Only providers ScootRadar no longer shows run here: their notice explains the empty map just as well.
+  const onlyUnsupported = nothing?.kind === 'unsupported';
   const { status, retry } = dockStatus(input);
   return {
     kind: 'summary',
@@ -547,7 +585,7 @@ function scooterDockModel(input: DockInput): DockModel {
           place: input.nearest.place,
         }
       : null,
-    status: allDown && (status?.kind === 'live' || status?.kind === 'updated') ? null : status,
+    status: (allDown || onlyUnsupported) && (status?.kind === 'live' || status?.kind === 'updated') ? null : status,
     retry,
     busy,
     notices: dockNotices(input, health),

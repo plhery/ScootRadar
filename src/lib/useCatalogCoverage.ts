@@ -10,8 +10,8 @@ import type { VehicleKind } from '@/lib/vehicleKinds';
 // need none of it: the start city and the closest cities come from the list of cities the catalogs' generator
 // writes (coveredCities.ts), and each answer names the apps that run in its view (meta.availableProviders). So the
 // page loads them once the map is up and its first answer is in, after what the first scooters need rather than
-// beside it. Until then the filter and the dock go by the answer's apps, no season notice is given, and a
-// remembered place has no "No data" tag. They are loaded once, and asked for again at the next answer if they failed.
+// beside it. Until then the filter and the dock go by the answer's apps, and by those it names as no longer shown
+// (meta.unsupported), no season notice is given, and a remembered place has no "No data" tag. They are loaded once, and asked for again at the next answer if they failed.
 
 export interface CatalogCoverage {
   /** With bikes in `kinds`, the providers of the feeds of bikes alone too (catalogCoverage.ts). */
@@ -19,6 +19,8 @@ export interface CatalogCoverage {
   bikeOnlyProvidersForViewport: (bounds: MapBounds) => string[];
   isPointCovered: (lat: number, lng: number, kinds?: ReadonlySet<VehicleKind>) => boolean;
   seasonalPause: (point: [number, number] | null, now: number, seasonOver: ReadonlySet<string>) => ActiveSeasonalPause | null;
+  /** The providers ScootRadar no longer shows in the view, of those that run there (unsupportedProviders.ts). */
+  unsupportedProvidersForViewport: (bounds: MapBounds, kinds?: ReadonlySet<VehicleKind>) => string[];
 }
 
 let coverage: CatalogCoverage | null = null;
@@ -35,13 +37,14 @@ const getServer = () => null;
 /** Loads the catalogs, once; a load that failed is tried again at the next call. */
 export function loadCatalogCoverage(): Promise<void> {
   if (coverage) return Promise.resolve();
-  loading ??= Promise.all([import('@/lib/catalogCoverage'), import('@/lib/seasonalPauses')]).then(
-    ([{ providersForViewport, bikeOnlyProvidersForViewport, isPointCovered }, { activeSeasonalPause }]) => {
+  loading ??= Promise.all([import('@/lib/catalogCoverage'), import('@/lib/seasonalPauses'), import('@/lib/unsupportedProviders')]).then(
+    ([{ providersForViewport, bikeOnlyProvidersForViewport, isPointCovered }, { activeSeasonalPause }, { unsupportedProvidersForViewport }]) => {
       coverage = {
         providersForViewport,
         bikeOnlyProvidersForViewport,
         isPointCovered,
         seasonalPause: (point, now, seasonOver) => activeSeasonalPause(point, now, undefined, seasonOver),
+        unsupportedProvidersForViewport,
       };
       for (const listener of listeners) listener();
     },

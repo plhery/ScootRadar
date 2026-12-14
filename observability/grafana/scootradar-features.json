@@ -313,6 +313,64 @@
           "rawSql": "WITH brands(provider, brand, ord) AS (VALUES ('felyx', 'felyx', 1), ('cooltra', 'Cooltra', 2), ('check', 'Check', 3), ('dublinbikes', 'dublinbikes', 4), ('veloh', 'vel''OH!', 5), ('lovelo', 'Lovélo', 6), ('verona_bike', 'Verona Bike', 7), ('oslo_bysykkel', 'Oslo Bysykkel', 8), ('metro_bike_share', 'Metro Bike Share', 9), ('tugo', 'Tugo', 10), ('lundahoj', 'Lundahoj', 11), ('bublr', 'Bublr Bikes', 12), ('careem_bike', 'Careem BIKE', 13), ('hsl_city_bikes', 'HSL city bikes', 14), ('malmo_by_bike', 'Malmö by bike', 15), ('le_velo_tbm', 'Le Vélo par TBM', 16)),\nev AS (\n  SELECT CASE e.website_id WHEN '6e60b4ab-b4ee-4785-9699-a7f32127b358' THEN 'Web' WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS client,\n         e.session_id, e.event_name, d.string_value AS provider\n  FROM website_event e JOIN event_data d ON d.website_event_id = e.event_id AND d.data_key = 'provider'\n  WHERE e.website_id IN ('6e60b4ab-b4ee-4785-9699-a7f32127b358', '72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85')\n    AND e.event_name IN ('vehicle_select', 'station_select', 'rental_open')\n    AND e.created_at >= $__timeFrom()::timestamptz AND e.created_at < $__timeTo()::timestamptz)\nSELECT b.brand AS \"Brand\",\n       count(ev.provider) FILTER (WHERE ev.event_name <> 'rental_open') AS \"Cards opened\",\n       count(ev.provider) FILTER (WHERE ev.event_name = 'rental_open' AND ev.client = 'Web') AS \"Rental taps, web\",\n       count(ev.provider) FILTER (WHERE ev.event_name = 'rental_open' AND ev.client = 'iOS') AS \"Rental taps, iPhone\",\n       count(ev.provider) FILTER (WHERE ev.event_name = 'rental_open' AND ev.client = 'Android') AS \"Rental taps, Android\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'rental_open') AS \"Sessions that tapped\",\n       round(100.0 * count(ev.provider) FILTER (WHERE ev.event_name = 'rental_open')\n             / nullif(count(ev.provider) FILTER (WHERE ev.event_name <> 'rental_open'), 0), 1) AS \"Taps per card opened (%)\"\nFROM (SELECT provider, brand, ord FROM brands UNION ALL SELECT NULL, 'Every brand, scooters too, for scale', 9) AS b\nLEFT JOIN ev ON ev.provider = b.provider OR b.provider IS NULL\nGROUP BY b.brand, b.ord ORDER BY b.ord"
         }
       ]
+    },
+    {
+      "id": 5,
+      "type": "table",
+      "title": "Providers no longer shown: greyed chip seen and tapped",
+      "description": "Where an operator still runs but ScootRadar no longer shows it (data/unsupported-providers.json: Ryde's 64 towns read through the Mac's bridge until Ryde blocked it on 14 December 2026), the dock and the Filters list it greyed, and a tap says why. Shown: unsupported_view, sent once a visit for each provider when the dock first shows its greyed chip, as sessions. Used: unsupported_open, a tap on the chip or on its row in Filters, which opens the explanation, as taps, as sessions and as a share of the sessions shown, per client: the website from 14 December 2026, the iPhone and Android apps from their next releases. Both carry the provider. Over the dashboard's time range; riders whose analytics is off are not counted. Before the apps' release their rows are 0.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "unfollowmonkey-umami"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 28,
+        "w": 24,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Tapped, of sessions shown (%)"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "unfollowmonkey-umami"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH ev AS (\n  SELECT CASE e.website_id WHEN '6e60b4ab-b4ee-4785-9699-a7f32127b358' THEN 'Web' WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS client,\n         e.session_id, e.event_name\n  FROM website_event e\n  WHERE e.website_id IN ('6e60b4ab-b4ee-4785-9699-a7f32127b358', '72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85')\n    AND e.event_name IN ('unsupported_view', 'unsupported_open')\n    AND e.created_at >= $__timeFrom()::timestamptz AND e.created_at < $__timeTo()::timestamptz)\nSELECT c.client AS \"Client\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'unsupported_view') AS \"Sessions shown a greyed provider\",\n       count(*) FILTER (WHERE ev.event_name = 'unsupported_open') AS \"Taps for why\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'unsupported_open') AS \"Sessions that tapped\",\n       round(100.0 * count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'unsupported_open')\n             / nullif(count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'unsupported_view'), 0), 1) AS \"Tapped, of sessions shown (%)\"\nFROM (VALUES ('Web', 1), ('iOS', 2), ('Android', 3)) AS c(client, ord) LEFT JOIN ev ON ev.client = c.client\nGROUP BY c.client, c.ord ORDER BY c.ord"
+        }
+      ]
     }
   ]
 }

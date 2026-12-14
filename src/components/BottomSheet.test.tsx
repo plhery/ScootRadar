@@ -747,4 +747,50 @@ describe('BottomSheet', () => {
       expect(screen.getByRole('heading', { name: 'These positions are out of date' })).toBeVisible();
     });
   });
+
+  describe('a provider ScootRadar no longer shows', () => {
+    const drammen = { count: 0, representedCount: 0, unfilteredCount: 0, viewportProviders: [], providerCounts: {},
+      providersInView: new Set<string>(), unsupportedProviders: ['ryde'], viewportCenter: [59.7439, 10.2045] as [number, number] };
+
+    it('greys its chip last, with an info icon and no count, and explains it when tapped instead of filtering', () => {
+      const onUnsupportedInfo = vi.fn();
+      const props = renderSheet({ dock: dock({ unsupportedProviders: ['ryde'] }), onUnsupportedInfo });
+
+      expect(chipNames().at(-1)).toBe('Ryde: no longer shown here');
+      const ryde = screen.getByRole('button', { name: 'Ryde: no longer shown here' });
+      expect(ryde).toHaveClass('chip-unsupported');
+      expect(ryde).not.toHaveAttribute('aria-pressed');
+      expect(ryde).toHaveAttribute('aria-haspopup', 'dialog');
+      expect(ryde.querySelector('.chip-info')).toBeInTheDocument();
+      expect(ryde.querySelector('.chip-count')).not.toBeInTheDocument();
+      // The chip says it: no notice beside providers that are shown.
+      expect(screen.queryByText('ScootRadar no longer shows Ryde here.')).not.toBeInTheDocument();
+
+      fireEvent.click(ryde);
+      expect(onUnsupportedInfo).toHaveBeenCalledWith('ryde');
+      expect(props.onProviderToggle).not.toHaveBeenCalled();
+    });
+
+    it('says why the map is empty where it alone runs, with no card of a place outside coverage', () => {
+      renderSheet({ dock: dock(drammen) });
+
+      expect(count()).toHaveTextContent(/^0\s*scooters on this map$/);
+      expect(screen.getByText('ScootRadar no longer shows Ryde here.').closest('.dock-note')).toHaveClass('dock-note-calm');
+      expect(screen.queryByRole('heading', { name: /outside/i })).not.toBeInTheDocument();
+      expect(document.querySelector('.dock-card')).not.toBeInTheDocument();
+      expect(chipNames()).toEqual(['All providers, 0. Show all.', 'Ryde: no longer shown here']);
+    });
+
+    it('lists it last in the desktop legend, greyed with its note, and explains it when clicked', () => {
+      const onUnsupportedInfo = vi.fn();
+      renderSheet({ desktop: true, dock: dock({ unsupportedProviders: ['ryde'] }), onUnsupportedInfo });
+
+      const ryde = screen.getByRole('button', { name: 'Ryde: no longer shown here' });
+      expect(ryde).toHaveClass('legend-unsupported');
+      expect(ryde).toHaveTextContent('RydeNo longer shown here');
+      expect(ryde.querySelector('.legend-check')).not.toBeInTheDocument();
+      fireEvent.click(ryde);
+      expect(onUnsupportedInfo).toHaveBeenCalledWith('ryde');
+    });
+  });
 });

@@ -291,6 +291,30 @@ describe('ControlSheet filters', () => {
     expect(props.onProviderToggle).toHaveBeenCalledExactlyOnceWith('bird', 'scooter');
   });
 
+  it('lists a provider ScootRadar no longer shows last, greyed, and explains it rather than filtering', () => {
+    const onUnsupportedInfo = vi.fn();
+    const { props } = renderSheet({ unsupportedProviders: ['ryde', 'lime'], onUnsupportedInfo });
+    const rows = providerRows();
+    // Lime runs here after all, so only Ryde, after the others.
+    expect(rows.map(row => row.getAttribute('aria-label') ?? row.textContent).at(-1)).toBe('Ryde: no longer shown here');
+    const ryde = rows.at(-1)!;
+    expect(ryde).toHaveClass('provider-unsupported');
+    expect(ryde).toHaveTextContent('No longer shown here');
+    expect(ryde).not.toHaveAttribute('aria-pressed');
+    expect(ryde.querySelector('.provider-count')).toBeNull();
+    expect(rows.filter(row => row.classList.contains('provider-unsupported'))).toHaveLength(1);
+
+    fireEvent.click(ryde);
+    expect(onUnsupportedInfo).toHaveBeenCalledExactlyOnceWith('ryde');
+    expect(props.onProviderToggle).not.toHaveBeenCalled();
+  });
+
+  it('lists it where it alone runs, rather than saying no provider operates', () => {
+    renderSheet({ providerGroups: [{ kind: 'scooter', providers: [], counts: {}, enabled: new Set() }], showCount: 0,
+      unsupportedProviders: ['ryde'] });
+    expect(providerRows().map(row => row.getAttribute('aria-label'))).toEqual(['Ryde: no longer shown here']);
+  });
+
   it('says so where no provider operates', () => {
     renderSheet({ providerGroups: [{ kind: 'scooter', providers: [], counts: {}, enabled: new Set() }], showCount: 0 });
     const group = screen.getByRole('group', { name: 'Providers' });

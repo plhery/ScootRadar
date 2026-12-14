@@ -16,9 +16,6 @@ import { buildCityOverview, LIME_GROUPS_PER_REQUEST, type FeedSnapshot, type Mob
 import type { ScooterResponse } from '../src/lib/types';
 import { REGIONAL_SCOOTER_SYSTEMS, regionalSource, serviceAreas } from '../src/lib/regionalScooterSystems';
 import { RydeWatchedViews } from './rydeWatchedViews';
-import type { RydeQuery } from './rydeBridge';
-import type { RydeArea } from './rydeApp';
-import rydeAreas from '../data/ryde-bridge-areas.json';
 
 const token = 'a-test-origin-token-with-at-least-32-characters';
 const servers: Server[] = [];
@@ -376,92 +373,6 @@ describe('collection on demand', () => {
     await (await fetch(lyonUrl(port), { headers })).text();
     expect(wait).toHaveBeenCalled();
     expect(read).toHaveBeenCalledTimes(2);
-  });
-
-  it('refreshes newly viewed Ryde cities without waiting for or waking exhaustive group scans', async () => {
-    const now = Date.now();
-    const augsburg = { south: 48.364, north: 48.369, west: 10.89, east: 10.90 };
-    const drammen = { south: 59.742, north: 59.747, west: 10.20, east: 10.21 };
-    const make = (area: string, bounds: typeof augsburg, source: FeedSnapshot['source']) => {
-      const system = REGIONAL_SCOOTER_SYSTEMS.find(s => s.rydeAppArea === area)!;
-      const [lat, lng] = boundsCenter(bounds);
-      return feed(`${source}:${system.id}`, bounds, now - minutes(40), { provider: 'ryde', source,
-        collectionMs: 30_000, vehicles: [{ ...vehicle('old-not-returned'), provider: 'ryde', lat, lng }] });
-    };
-    const feeds = [make('de-augsburg', augsburg, 'germany'), make('drammen', drammen, 'norway')];
-    const query = vi.fn(async (q: RydeQuery) => ({ version: 1 as const, id: 'a'.repeat(32),
-      query: { ...q, version: 1 as const, id: 'a'.repeat(32), expiresAt: now / 1000 + 120 },
-      observedAt: now / 1000, coverage: 'unknown' as const,
-      scooters: [{ id: String(q.cityId).padStart(32, '0'), lat: q.latitude, lng: q.longitude }] }));
-    const views = new RydeWatchedViews({ query }, rydeAreas.areas as unknown as RydeArea[], '*', REGIONAL_SCOOTER_SYSTEMS);
-    const demand = vi.fn<(ids: string[]) => string[]>(() => []);
-    const { port } = await start({ version: 1, updatedAt: now, feeds, overview: buildCityOverview(feeds, now) }, {
-      rydeViews: views, refresher: { demand, refreshing: () => true, wait: async () => false } });
-    const get = async (bounds: typeof augsburg) => {
-      const params = new URLSearchParams(Object.entries(bounds).map(([key, value]) => [key, String(value)]));
-      const r = await fetch(`http://127.0.0.1:${port}/api/scooters?${params}&zoom=17`, { headers });
-      expect(r.status).toBe(200);
-      return { body: await r.json() as ScooterResponse, cache: r.headers.get('X-Scooter-Public-Cache-Control') };
-    };
-    for (const bounds of [augsburg, drammen]) {
-      const pending = await get(bounds);
-      expect(pending.body.meta.refreshing).toBe(true);
-      expect(pending.cache).toBe('no-store');
-      const fresh = await get(bounds);
-      expect(fresh.body.vehicles.filter(v => v.provider === 'ryde')).toHaveLength(1);
-      // A reply short of the area's saturation count listed its circle: an old scooter there it did not mention is gone.
-      expect(fresh.body.lastSeen).toBeUndefined();
-      expect(fresh.body.meta.generatedAt).toBe(new Date(now).toISOString());
-    }
-    await get(augsburg);
-    expect(query).toHaveBeenCalledTimes(2);
-    expect(demand.mock.calls.every(([ids]) => ids.length === 0)).toBe(true);
-    expect(feeds.every(f => f.observedAt === now - minutes(40))).toBe(true);
-  });
-
-  it('asks promptly for a panned Ryde view even with recent observations elsewhere in the city', async () => {
-    const now = Date.now();
-    const bounds = { south: 48.36, north: 48.39, west: 10.88, east: 10.92 };
-    const system = REGIONAL_SCOOTER_SYSTEMS.find(s => s.rydeAppArea === 'de-augsburg')!;
-    const old = feed(`germany:${system.id}`, bounds, now - minutes(40), { provider: 'ryde', source: 'germany',
-      collectionMs: 30_000, vehicles: [] });
-    const replies: (() => void)[] = [];
-    const query = vi.fn((q: RydeQuery) => new Promise<import('./rydeBridge').RydeResult>(resolve => {
-      replies.push(() => resolve({ version: 1, id: 'a'.repeat(32),
-        query: { ...q, version: 1, id: 'a'.repeat(32), expiresAt: now / 1000 + 120 },
-        observedAt: now / 1000, coverage: 'unknown',
-        scooters: [{ id: 'b'.repeat(32), lat: q.latitude, lng: q.longitude }] }));
-    }));
-    const views = new RydeWatchedViews({ query }, rydeAreas.areas as unknown as RydeArea[], '*', REGIONAL_SCOOTER_SYSTEMS);
-    const { port } = await start({ version: 1, updatedAt: now, feeds: [old], overview: buildCityOverview([old], now) }, {
-      rydeViews: views, refresher: { demand: () => [], refreshing: () => false, wait: async () => false } });
-    const get = async (latitude: number) => {
-      const response = await fetch(`http://127.0.0.1:${port}/api/scooters?south=${latitude - .002}&north=${latitude + .002}&west=10.894&east=10.902&zoom=17`, { headers });
-      expect(response.status).toBe(200);
-      return { body: await response.json() as ScooterResponse, cache: response.headers.get('X-Scooter-Public-Cache-Control') };
-    };
-    await get(48.368);
-    replies.shift()!();
-    const initial = await get(48.368);
-    expect(initial.body.vehicles).toHaveLength(1);
-    expect(initial.body.meta.refreshing).toBeUndefined();
-    // The first observation is still fresh, but outside this new view. Previously that made the
-    // API say refreshAfterSeconds: 60, hiding a native result available seconds after the pan.
-    for (let i = 0; i < 3; i++) {
-      const moved = await get(48.379);
-      expect(moved.body.vehicles).toHaveLength(0);
-      expect(moved.body.meta).toMatchObject({ refreshing: true, followUpMs: 3000, refreshAfterSeconds: 3 });
-      expect(moved.cache).toBe('no-store');
-    }
-    expect(query).toHaveBeenCalledTimes(2);
-    replies.shift()!();
-    const completed = await get(48.379);
-    expect(completed.body.vehicles).toHaveLength(1);
-    expect(completed.body.meta.refreshing).toBeUndefined();
-    expect(completed.body.meta.refreshAfterSeconds).toBe(60);
-    // Returning to the first view reuses its observation without another native request.
-    expect((await get(48.368)).body.vehicles).toHaveLength(1);
-    expect(query).toHaveBeenCalledTimes(2);
   });
 
   it('tells the scheduler a view of groups of scooters from a street\'s', async () => {
@@ -947,11 +858,11 @@ describe('collection on demand', () => {
   });
 });
 
-describe('a held visitor in a town where only Ryde runs', () => {
-  // Karlstad: Ryde's groups are swept every 1 to 3 days while nobody looks (c04b607e) and their last positions stand
-  // faded 3 hours at most (rydeApp.ts, lastSeenMaxAgeMs). A visitor the ledger holds collects nothing: every feed in
-  // view is idle (week review of 24 November 2026, C2).
-  const system = REGIONAL_SCOOTER_SYSTEMS.find(candidate => candidate.id.startsWith('ryde_app_se_karlstad_'))!;
+describe('a held visitor in a town where only one app map runs', () => {
+  // Dachau, where only Lime's map is read, its group's last positions given 3 hours to stand faded, as Ryde's groups had
+  // in Karlstad until Ryde blocked its bridge on 14 December 2026 (rydeApp.ts, lastSeenMaxAgeMs). A visitor the ledger
+  // holds collects nothing: every feed in view is idle (week review of 24 November 2026, C2).
+  const system = REGIONAL_SCOOTER_SYSTEMS.find(candidate => candidate.id.startsWith('lime_de_app_dachau'))!;
   const feedId = `${regionalSource(system)}:${system.id}`;
   // The middle of the group's own box, and a street's view there.
   const lat = (system.bounds.south + system.bounds.north) / 2, lng = (system.bounds.west + system.bounds.east) / 2;
@@ -959,14 +870,14 @@ describe('a held visitor in a town where only Ryde runs', () => {
   const network = '198.51.100.7';
   afterEach(() => vi.useRealTimers());
 
-  /** What a visitor sees of Karlstad at 14:00 UTC, the town's Ryde group last scanned `scannedHoursAgo` ago. */
-  async function karlstad(scannedHoursAgo: number, held: boolean) {
+  /** What a visitor sees of Dachau at 14:00 UTC, the town's Lime group last scanned `scannedHoursAgo` ago. */
+  async function dachau(scannedHoursAgo: number, held: boolean) {
     const now = Math.floor(Date.now() / VISITOR_DAY_MS) * VISITOR_DAY_MS + 14 * 60 * 60_000;
     vi.useFakeTimers({ now, toFake: ['Date'] });
     const at = now - scannedHoursAgo * 60 * 60_000;
-    const vehicles = Array.from({ length: 12 }, (_, index) => ({ provider: 'ryde', vehicle_id: `ryde-app:${index}`,
+    const vehicles = Array.from({ length: 12 }, (_, index) => ({ provider: 'lime', vehicle_id: `lime-app:${index}`,
       lat: lat + (index - 6) * 0.0001, lng: lng + (index - 6) * 0.0002, battery: null, range_m: null, distance_m: null, deep_link: null }));
-    const feeds: FeedSnapshot[] = [{ id: feedId, source: regionalSource(system), provider: 'ryde', coverage: [system.bounds], vehicles,
+    const feeds: FeedSnapshot[] = [{ id: feedId, source: regionalSource(system), provider: 'lime', coverage: [system.bounds], vehicles,
       observedAt: at, attemptedAt: at, collectedAt: at, collectionMs: 600_000, stale: false, failed: false, skipped: false }];
     const visitors = createVisitorLedger({ enforceAllowance: ['browser'], holdSustained: true, requirePass: true });
     // A map left open on the network, asking every minute through the morning's nine quarter hours in a row: it asks
@@ -982,46 +893,46 @@ describe('a held visitor in a town where only Ryde runs', () => {
     const demanded: string[] = [];
     const { port } = await start({ version: 1, updatedAt: now, feeds, overview: buildCityOverview(feeds, now, () => true) }, { visitors,
       refresher: { demand: ids => { demanded.push(...ids); return ids; }, refreshing: id => demanded.includes(id), wait: async () => false },
-      // As scooter-cache.ts gives Ryde's feeds (withRydeAppCollectors' lastSeenMaxAgeMs).
+      // As scooter-cache.ts gave Ryde's feeds (withRydeAppCollectors' lastSeenMaxAgeMs).
       lastSeenMaxAgeMs: () => LAST_SEEN_MAX_AGE_MS });
     const response = await fetch(`http://127.0.0.1:${port}/api/scooters?south=${view.south}&west=${view.west}&north=${view.north}&east=${view.east}&zoom=16`,
       { headers: { Authorization: `Bearer ${token}`, 'X-Scooter-Client-IP': network, 'X-Scooter-Client': 'verified', 'X-Scooter-Agent': 'browser' } });
     const answer = await response.json() as ScooterResponse;
     const lastSeenCount = answer.lastSeen?.vehicles.length ?? 0;
     // What the web map's dock makes of it; the iPhone and Android apps read the same fields alike (ScooterDockSummary).
-    const dock = dockModel({ count: answer.vehicles.length, lastSeenCount, fadedCounts: lastSeenCount ? { ryde: lastSeenCount } : {},
+    const dock = dockModel({ count: answer.vehicles.length, lastSeenCount, fadedCounts: lastSeenCount ? { lime: lastSeenCount } : {},
       lastSeenProviders: Object.fromEntries(Object.entries(answer.lastSeen?.providers ?? {}).map(([provider, status]) =>
         [provider, { seenAt: Date.parse(status.seenAt), updating: status.updating }])),
       originInViewport: false, nearest: null, loading: null, failure: null, outOfDate: false, hasData: true, meta: answer.meta,
       lastUpdated: Math.min(Date.parse(answer.meta.generatedAt), now), now, representedCount: answer.vehicles.length,
       viewportProviders: answer.meta.availableProviders ?? [], viewportCenter: [lat, lng], providerCounts: {},
-      providersInView: new Set(answer.vehicles.map(vehicle => vehicle.provider)), enabledProviders: new Set(['ryde']), unfilteredCount: answer.vehicles.length });
+      providersInView: new Set(answer.vehicles.map(vehicle => vehicle.provider)), enabledProviders: new Set(['lime']), unfilteredCount: answer.vehicles.length });
     return { demanded, answer, at, status: response.headers.get('x-mobility-data-status'), lastSeenCount,
       dock: dock.kind === 'summary' ? { status: dock.status?.text, hint: dock.hint?.text.key ?? null } : { kind: dock.kind } };
   }
 
   it('control: not held, the group is collected for the view and the answer says so', async () => {
-    const { demanded, answer } = await karlstad(5, false);
+    const { demanded, answer } = await dachau(5, false);
     expect(demanded).toEqual([feedId]);
     expect(answer.meta.refreshing).toBe(true);
   });
 
   it('control: held, a group scanned 2 hours ago stands faded, and the dock says when it was seen', async () => {
-    const { demanded, lastSeenCount, dock, at } = await karlstad(2, true);
+    const { demanded, lastSeenCount, dock, at } = await dachau(2, true);
     expect(demanded).toEqual([]);
     expect(lastSeenCount).toBe(12);
-    expect(dock).toEqual({ status: { key: 'dock.lastSeen.idle', values: { name: 'Ryde' }, time: at }, hint: null });
+    expect(dock).toEqual({ status: { key: 'dock.lastSeen.idle', values: { name: 'Lime' }, time: at }, hint: null });
   });
 
   it('held, a group scanned 5 hours ago, too old to stand faded, is said to be delayed, not live', async () => {
-    const { demanded, answer, at, status, lastSeenCount, dock } = await karlstad(5, true);
+    const { demanded, answer, at, status, lastSeenCount, dock } = await dachau(5, true);
     expect(demanded).toEqual([]);
     // Until then: no scooter, every source skipped, fresh, and the dock "Live" over "No scooters here right now".
     expect({ vehicles: answer.vehicles.length, lastSeenCount, stale: answer.meta.stale, refreshing: answer.meta.refreshing ?? false,
-      failedSources: answer.meta.failedSources, sweden: answer.meta.sources?.[regionalSource(system) as keyof typeof answer.meta.sources],
+      failedSources: answer.meta.failedSources, germany: answer.meta.sources?.[regionalSource(system) as keyof typeof answer.meta.sources],
       staleProviders: answer.meta.staleProviders, status }).toEqual({ vehicles: 0, lastSeenCount: 0, stale: true, refreshing: false,
-      failedSources: [], sweden: 'stale', staleProviders: { ryde: new Date(at).toISOString() }, status: 'stale' });
-    // "Ryde data delayed · showing 09:00".
-    expect(dock).toEqual({ status: { key: 'dock.delayed.one', values: { name: 'Ryde' }, time: at }, hint: 'dock.empty' });
+      failedSources: [], germany: 'stale', staleProviders: { lime: new Date(at).toISOString() }, status: 'stale' });
+    // "Lime data delayed · showing 09:00".
+    expect(dock).toEqual({ status: { key: 'dock.delayed.one', values: { name: 'Lime' }, time: at }, hint: 'dock.empty' });
   });
 });

@@ -18,6 +18,7 @@ import MapNotices from '@/components/MapNotices';
 import SearchIsland from '@/components/SearchIsland';
 import ControlSheet from '@/components/ControlSheet';
 import LocationHelpSheet from '@/components/LocationHelpSheet';
+import UnsupportedProviderSheet from '@/components/UnsupportedProviderSheet';
 import PlayTestChip from '@/components/PlayTestChip';
 import ZoneLegend from '@/components/ZoneLegend';
 import { selectionFeedback } from '@/lib/feedback';
@@ -988,6 +989,18 @@ export default function Home() {
       ...Object.keys(viewportData.providerCounts)])]
     : Object.keys(PROVIDERS),
   [coverage, responseMeta?.availableProviders, vehicleMode, viewportBounds, viewportData.providerCounts]);
+  // The providers that run in the view but ScootRadar no longer shows there, as Ryde in Drammen: by the catalogs once
+  // they are in, and until then by the answer. Scooters' alone, so none with bikes alone chosen.
+  const unsupportedProviders = useMemo(() => vehicleMode === 'bike' || !viewportBounds
+    ? []
+    : (coverage ? coverage.unsupportedProvidersForViewport(viewportBounds, modeKinds(vehicleMode)) : responseMeta?.unsupported ?? [])
+      .filter(provider => !availableProviders.includes(provider)),
+  [availableProviders, coverage, responseMeta?.unsupported, vehicleMode, viewportBounds]);
+  const [unsupportedInfo, setUnsupportedInfo] = useState<string | null>(null);
+  const openUnsupportedInfo = (provider: string) => {
+    track('unsupported_open', { provider });
+    setUnsupportedInfo(provider);
+  };
   // Scooters chosen in a town of bikes alone, as Paris: the dock offers its bikes rather than saying there is no data.
   const bikesHere = useMemo(() => vehicleMode === 'scooter' && coverage !== null && viewportBounds !== null &&
     coverage.providersForViewport(viewportBounds, modeKinds('bike')).length > 0,
@@ -1077,6 +1090,7 @@ export default function Home() {
     clockOffsetMs,
     representedCount: representedVehicleCount,
     viewportProviders: availableProviders,
+    unsupportedProviders,
     viewportCenter,
     bikesHere,
     parking: parkingOn,
@@ -1092,6 +1106,18 @@ export default function Home() {
     unfilteredCount,
   };
   const dock = dockModel(dockInput);
+  // Each greyed chip counted once a visit, when the dock first shows it.
+  const unsupportedShown = dock.kind === 'summary' && !searchExpanded
+    ? dock.chips?.providers.filter(chip => chip.unsupported).map(chip => chip.provider).join(',') ?? ''
+    : '';
+  const unsupportedCounted = useRef(new Set<string>());
+  useEffect(() => {
+    for (const provider of unsupportedShown ? unsupportedShown.split(',') : []) {
+      if (unsupportedCounted.current.has(provider)) continue;
+      unsupportedCounted.current.add(provider);
+      track('unsupported_view', { provider });
+    }
+  }, [unsupportedShown]);
 
   const openPanel = (panel: 'filters' | 'settings') => {
     track(panel === 'filters' ? 'filters_open' : 'settings_open');
@@ -1348,6 +1374,7 @@ export default function Home() {
         hidden={searchExpanded}
         onShowAllProviders={handleShowAllProviders}
         onProviderToggle={handleQuickProviderToggle}
+        onUnsupportedInfo={openUnsupportedInfo}
         onClearSelection={closeCard}
         // "Show all" and a closest city leave with their card.
         onResetFilters={() => { resetFilters(); focusSearchBar(); }}
@@ -1432,6 +1459,8 @@ export default function Home() {
           viewportProviders: availableProviders,
           inView: loadedProviders,
         }).down}
+        unsupportedProviders={unsupportedProviders}
+        onUnsupportedInfo={openUnsupportedInfo}
         hasActiveFilters={hasActiveFilters}
         // While the answer for a new view or minimum is on its way there is no count to promise.
         showCount={loading === 'load' ? null : viewportData.totalCount}
@@ -1450,6 +1479,7 @@ export default function Home() {
       />
 
       <LocationHelpSheet open={locationHelpOpen} onClose={() => setLocationHelpOpen(false)} />
+      <UnsupportedProviderSheet provider={unsupportedInfo} onClose={() => setUnsupportedInfo(null)} />
     </div>
   );
 }

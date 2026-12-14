@@ -93,6 +93,12 @@ interface ControlSheetProps {
   providerGroups: readonly ProviderGroup[];
   /** Providers that are not sharing data right now and so have nothing in view, from providerHealth(). */
   downProviders: readonly string[];
+  /**
+   * Providers that run in view but ScootRadar no longer shows there (unsupportedProviders.ts): greyed rows after the
+   * scooters' others, with no tick; a tap explains why (onUnsupportedInfo).
+   */
+  unsupportedProviders?: readonly string[];
+  onUnsupportedInfo?: (provider: string) => void;
   hasActiveFilters: boolean;
   /** What the map shows with the current choices; null while the answer is on its way. */
   showCount: number | null;
@@ -124,6 +130,8 @@ export default function ControlSheet({
   enabledProviders,
   providerGroups,
   downProviders,
+  unsupportedProviders = [],
+  onUnsupportedInfo = () => {},
   hasActiveFilters,
   showCount,
   theme,
@@ -212,7 +220,11 @@ export default function ControlSheet({
       // Like the dashed chip in the dock.
       down: downProviders.includes(key),
     })),
-  })).filter((group, _, all) => all.length === 1 || group.providers.length > 0);
+    // Scooters' alone, as the dock's chips (Ryde's town maps were of scooters).
+    unsupported: group.kind === 'scooter'
+      ? PROVIDER_KEYS.filter(key => unsupportedProviders.includes(key) && !group.providers.includes(key)).map(key => ({ key, ...PROVIDERS[key] }))
+      : [],
+  })).filter((group, _, all) => all.length === 1 || group.providers.length + group.unsupported.length > 0);
   const grouped = providerGroups.length > 1;
 
   return (
@@ -324,12 +336,12 @@ export default function ControlSheet({
           <section className="settings-section">
             <h3>{t('filter.providers')}</h3>
             {/* No provider operates in this part of the map. */}
-            {groups.every(group => group.providers.length === 0) && (
+            {groups.every(group => group.providers.length + group.unsupported.length === 0) && (
               <div className="settings-group provider-options" role="group" aria-label={t('filter.providers')}>
                 <p className="provider-none">{t(vehicleWord('coverage.title', vehicles))}</p>
               </div>
             )}
-            {groups.filter(group => group.providers.length > 0).map(group => {
+            {groups.filter(group => group.providers.length + group.unsupported.length > 0).map(group => {
               const heading = t(group.kind === 'bike' ? 'filter.bikes' : 'filter.scooters');
               return (
                 <div key={group.kind} className="provider-group">
@@ -370,6 +382,23 @@ export default function ControlSheet({
                         <span className="provider-check">
                           {provider.enabled && !provider.down && <Icon name="check" size={14} />}
                         </span>
+                      </button>
+                    ))}
+                    {group.unsupported.map((provider) => (
+                      <button
+                        key={provider.key}
+                        type="button"
+                        className="provider-unsupported"
+                        aria-haspopup="dialog"
+                        aria-label={t('dock.unsupported.chip', { name: provider.name })}
+                        onClick={tap(() => onUnsupportedInfo(provider.key))}
+                      >
+                        <span className="provider-symbol">{provider.initial}</span>
+                        <span className="provider-copy">
+                          <span>{provider.name}</span>
+                          <span className="provider-note">{t('filter.unsupported')}</span>
+                        </span>
+                        <Icon name="info" size={18} className="chip-info" />
                       </button>
                     ))}
                   </div>

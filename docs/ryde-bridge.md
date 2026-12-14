@@ -1,5 +1,40 @@
 # Ryde bridge implementation and rollout
 
+## Stopped since 14 December 2026
+
+Ryde blocked the account the bridge was signed in with, and the Mac's address, on
+14 December 2026: the worker was held as SessionExpired from about 07:00 CET and read
+nothing more. Since then:
+
+- the Mac's launchd jobs `com.scootradar.ryde-worker` and `com.scootradar.ryde-bridge`
+  are booted out and disabled, and RydeMapControl is stopped;
+- the cache no longer starts the bridge (`server/scooter-cache.ts`: only `RYDE_BRIDGE=on`
+  would), and no catalog lists the 64 towns' groups: their `rydeAppArea` systems left
+  `data/{norwegian,swedish,finnish,german}-scooter-feeds.json`, and
+  `scripts/generate-ryde-app-feeds.mjs` is no longer run by `generate:providers`;
+- the 64 towns are in `data/unsupported-providers.json`: for a view that meets one of
+  them and none of Ryde's feeds still read, each answer names Ryde in `meta.unsupported`,
+  and the website and
+  the apps list it greyed, without a count, after the others; a tap says that ScootRadar
+  can no longer show Ryde's scooters in this area (`src/lib/unsupportedProviders.ts`). For
+  the apps built before, the answer also names each such town in `failedSources` as
+  `unsupported:<area id>`, so they show Ryde as not sharing data. The 19 towns where Ryde
+  ran alone are no longer among the covered cities;
+- Grafana's "Ryde bridge stopped" and "Ryde session expired" are deleted
+  (docs/OBSERVABILITY.md).
+
+Ryde's public feeds (Entur's, in Norway) and Skyss's map in Bergen are read as before.
+The bridge's root certificate for `api.ryde.vip` is still trusted in the Mac's System
+keychain, for Ryde only; taking it out asks for an administrator's password.
+
+Bringing it back would take the reverse: the catalogs' groups written again by
+`scripts/generate-ryde-app-feeds.mjs` (and the script back in `generate:providers` and
+`check:providers`), the towns taken out of `data/unsupported-providers.json`,
+`RYDE_BRIDGE=on` in the cache's environment, and on the Mac
+`launchctl enable gui/$(id -u)/com.scootradar.ryde-worker` (and `…ryde-bridge`) then
+`python3 scripts/ryde-bridge/install.py --worker`. The rest of this page is the bridge as
+it ran until then.
+
 The catalog covers **all 83 official Ryde cities**. The native Mac bridge uses
 the configured datacenter pool below; the original Mac connection is held after
 an upstream refusal. A successful native map does not establish complete fleet

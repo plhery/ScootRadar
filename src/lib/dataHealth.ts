@@ -3,14 +3,20 @@ import { viewportContainsPoint, type MapViewport } from '@/lib/geo';
 import type { ScooterCluster, ScooterResponseMeta, Vehicle } from '@/lib/types';
 import type { UiText } from '@/lib/uiText';
 
+/** The source of the failedSources entries that name an area of a provider ScootRadar no longer shows. */
+export const UNSUPPORTED_SOURCE = 'unsupported';
+
 /**
  * The provider behind an entry of meta.failedSources. Those ids name the feed
  * with its source in front ("national:lime_zurich", "france:dott_fr_bordeaux",
  * "hopp:hopp_ch_basel"), so the source has to go before the system id can be
  * matched.
- * Null for ids that belong to no provider, such as "city-overview".
+ * Null for ids that belong to no provider, such as "city-overview", and for the areas of providers ScootRadar no
+ * longer shows ("unsupported:ryde_app_no_drammen").
  */
 export function providerForFailedSource(id: string): ProviderKey | null {
+  // An area of a provider no longer shown failed nothing (UNSUPPORTED_SOURCE).
+  if (id.startsWith(`${UNSUPPORTED_SOURCE}:`)) return null;
   return providerKeyForSystemId(id.slice(id.indexOf(':') + 1));
 }
 
@@ -74,6 +80,9 @@ export function providerHealth({ meta, viewportProviders, inView }: {
   const failed = new Set<ProviderKey>();
   let unknown = false;
   for (const id of meta.failedSources) {
+    // Areas of providers ScootRadar no longer shows, named there for the apps built before meta.unsupported
+    // (unsupportedProviders.ts): nothing failed, and the dock greys them instead.
+    if (id.startsWith(`${UNSUPPORTED_SOURCE}:`)) continue;
     const provider = providerForFailedSource(id);
     if (provider) failed.add(provider);
     else unknown = true;

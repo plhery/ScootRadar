@@ -5,10 +5,10 @@ import { boundsIntersect } from '@/lib/geo';
 import type { MapBounds, ScooterResponse } from '@/lib/types';
 import { SCOOTERS_ONLY, type VehicleKind } from '@/lib/vehicleKinds';
 
-// Where an operator still rents scooters that ScootRadar no longer shows (data/unsupported-providers.json), as Ryde in
-// its Swedish, Finnish and German towns since 14 December 2026, when Ryde blocked the account and the address the Mac's
-// bridge read its map with (docs/ryde-bridge.md). The map lists the operator there greyed out, without a count, and a
-// tap on it says why, so that a rider looking for it knows it is not a gap in the data.
+// Where an operator still rents scooters that ScootRadar no longer shows (data/unsupported-providers.json), as Ryde
+// in its Swedish, German, Finnish and Norwegian towns since 14 December 2026, when Ryde blocked the account and the
+// address the Mac's bridge read its map with (docs/ryde-bridge.md). The map lists the operator there greyed out,
+// without a count, and a tap on it says why, so that a rider looking for it knows it is not a gap in the data.
 
 export interface UnsupportedArea {
   /** The id of the feed that was read there, as `ryde_app_se_umea`. */
@@ -19,11 +19,14 @@ export interface UnsupportedArea {
   bounds: MapBounds;
 }
 
+/**
+ * The source of the failedSources entries that name an unsupported area, for the apps before meta.unsupported. The
+ * map's own is dataHealth.ts's, kept apart so that the cache is not built from the map's code (unsupportedProviders.test.ts).
+ */
+const UNSUPPORTED_SOURCE = 'unsupported';
+
 export const UNSUPPORTED_AREAS: readonly UnsupportedArea[] = catalog.providers.flatMap(({ provider, areas }) =>
   areas.map(area => ({ ...area, provider })));
-
-/** The prefix of the entries of meta.failedSources that name an unsupported area, for the apps before meta.unsupported. */
-export const UNSUPPORTED_SOURCE = 'unsupported';
 
 /**
  * The providers ScootRadar no longer shows in the view, in catalogue order: those with an area of

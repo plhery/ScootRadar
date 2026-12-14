@@ -508,7 +508,7 @@ describe('dock chips', () => {
     const { providers } = chips({ down: ['bird', 'publibike'], enabledProviders: new Set(['bird', 'lime']) });
     expect(providers.map(chip => chip.provider))
       .toEqual(['bird', 'publibike', 'voi', 'dott', 'lime', 'bolt', 'hopp']);
-    expect(providers[0]).toEqual({ provider: 'bird', name: 'Bird', count: 0, enabled: true, selected: false, down: true, faded: null });
+    expect(providers[0]).toEqual({ provider: 'bird', name: 'Bird', count: 0, enabled: true, selected: false, down: true, unsupported: false, faded: null });
     expect(providers[1]).toMatchObject({ provider: 'publibike', enabled: false, selected: false, down: true });
   });
 
@@ -869,5 +869,64 @@ describe('the dock in the words of what the map shows (bikes in beta)', () => {
     const night = Date.parse('2026-10-12T22:30:00Z');
     expect(summary({ vehicles: 'both', viewportCenter: oslo, curfews: RENTAL_CURFEWS, now: night, lastUpdated: night - 30_000 }).notices[0])
       .toMatchObject({ kind: 'curfew', text: { key: 'dock.curfew' } });
+  });
+});
+
+describe('providers ScootRadar no longer shows (data/unsupported-providers.json)', () => {
+  const JYVASKYLA: [number, number] = [62.2407, 25.7444];
+  // Voi's Jyväskylä pause until the streets are clear, as activeSeasonalPause gives it in January.
+  const voiAway = () => ({ city: 'Jyväskylä', from: '11-03' });
+
+  it('greys Ryde after the others, with no count and nothing to toggle, and leaves "All" as it was', () => {
+    const { chips, notices } = summary({ unsupportedProviders: ['ryde'] });
+    expect(chips!.allSelected).toBe(true);
+    expect(chips!.allCount).toBe(22);
+    expect(chips!.providers.at(-1)).toEqual({ provider: 'ryde', name: 'Ryde', count: 0, enabled: false, selected: false,
+      down: false, unsupported: true, faded: null });
+    expect(chips!.providers.filter(chip => chip.unsupported)).toHaveLength(1);
+    // Beside providers that are shown, the chip says it: no notice.
+    expect(notices).toEqual([]);
+  });
+
+  it('shows the count, the greyed chip and why where Ryde alone runs, not the card of a place outside coverage', () => {
+    const model = summary({ count: 0, representedCount: 0, unfilteredCount: 0, viewportProviders: [], providerCounts: {},
+      providersInView: new Set(), unsupportedProviders: ['ryde'], viewportCenter: [59.7439, 10.2045] });
+    expect(model.count.value).toBe(0);
+    expect(model.notices).toEqual([{ kind: 'unsupported', text: { key: 'dock.unsupported.one', values: { name: 'Ryde' } } }]);
+    expect(model.chips!.providers.map(chip => [chip.provider, chip.unsupported])).toEqual([['ryde', true]]);
+    // Neither "Live" over nothing nor "No scooters here right now".
+    expect(model.status).toBeNull();
+    expect(model.hint).toBeNull();
+  });
+
+  it('names two, and of more says some', () => {
+    const alone = { count: 0, representedCount: 0, unfilteredCount: 0, viewportProviders: [], providerCounts: {},
+      providersInView: new Set<string>() };
+    expect(summary({ ...alone, unsupportedProviders: ['voi', 'ryde'] }).notices)
+      .toEqual([{ kind: 'unsupported', text: { key: 'dock.unsupported.two', values: { first: 'Voi', second: 'Ryde' } } }]);
+    expect(summary({ ...alone, unsupportedProviders: ['voi', 'ryde', 'lime'] }).notices)
+      .toEqual([{ kind: 'unsupported', text: { key: 'dock.unsupported.some' } }]);
+  });
+
+  it('leaves out a provider that runs here after all, and one it does not know', () => {
+    const { chips } = summary({ unsupportedProviders: ['lime', 'nobody'] });
+    expect(chips!.providers.some(chip => chip.unsupported)).toBe(false);
+    expect(chips!.providers.filter(chip => chip.provider === 'lime')).toHaveLength(1);
+  });
+
+  it('keeps the off season unsaid while Ryde, which may run through it, is no longer shown', () => {
+    const winter = { count: 0, representedCount: 0, unfilteredCount: 0, viewportProviders: ['voi'], providerCounts: {},
+      providersInView: new Set<string>(), viewportCenter: JYVASKYLA, seasonalPause: voiAway };
+    expect(summary(winter).notices.map(notice => notice.kind)).toEqual(['season']);
+    expect(summary({ ...winter, unsupportedProviders: ['ryde'] }).notices).toEqual([]);
+  });
+
+  it('has its texts in every language', () => {
+    for (const locale of SUPPORTED_LOCALES) {
+      for (const key of ['dock.unsupported.chip', 'dock.unsupported.one', 'dock.unsupported.two', 'dock.unsupported.some',
+        'unsupported.title', 'unsupported.body', 'unsupported.ok', 'filter.unsupported'] as TranslationKey[]) {
+        expect(translate(locale, key, { name: 'Ryde', first: 'Voi', second: 'Ryde' })).not.toMatch(/\{|^$/);
+      }
+    }
   });
 });

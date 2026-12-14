@@ -1,10 +1,6 @@
 import { describe,expect,it } from 'vitest';
 import { checkRydeReference,scanRydeArea,withRydeAppCollectors,collectRydeArea,type RydeArea } from './rydeApp';
 import type { RydeQuery } from './rydeBridge';
-import { ownIdleExpiries } from './cadence';
-// Imported here, not in the test that reads every feed, so they compile as the file is collected and not on its clock.
-import { independentCollectableFeeds } from '../src/lib/scooterFeeds';
-import { REGIONAL_SCOOTER_SYSTEMS } from '../src/lib/regionalScooterSystems';
 const area:RydeArea={id:'test',city:'Test',cityId:43,country:'NO',bounds:{south:59.74,north:59.741,west:10.2,east:10.201},
   rings:[[[59.74,10.2],[59.74,10.201],[59.741,10.201],[59.741,10.2]]],geometryEvidence:'fixture',coverageEvidence:'fixture',coverageValidated:false,uptimeEvidence:'',uptimeValidated:false,saturationCount:2,cellM:1000};
 const api=(scooters:{id:string;lat:number;lng:number}[])=>({query:async(q:RydeQuery)=>({version:1 as const,id:'a'.repeat(32),query:{...q,version:1 as const,id:'a'.repeat(32),expiresAt:200},observedAt:100,coverage:'unknown' as const,scooters})});
@@ -75,44 +71,6 @@ it('distinguishes intentionally filtered reference points from missing in-area s
     stationaryReference:2,stationaryEligible:1,stationaryOutside:1,stationaryMissing:1,stationaryMissingEligible:0,
   });
   expect(checkRydeReference(area,[inside,outside],[inside,outside],[]).stationaryMissingEligible).toBe(1);
-});
-
-it('enables only catalogued groups through an explicit production pilot and leaves public feeds alone',()=>{
-  const feeds=independentCollectableFeeds();
-  const groups=REGIONAL_SCOOTER_SYSTEMS.filter(s=>s.rydeAppArea);
-  // A visitor has opened the first group's city within the week: its groups are swept every day, the others every three.
-  const opened=groups[0].rydeAppArea!;
-  const wrapped=withRydeAppCollectors(feeds,api([]) as never,'*',undefined,REGIONAL_SCOOTER_SYSTEMS,true,id=>id===opened);
-  expect(wrapped).toHaveLength(feeds.length);
-  const DAY=24*60*60_000,midnight=Date.now()-Date.now()%DAY;
-  const zones={NO:'Europe/Oslo',SE:'Europe/Stockholm',FI:'Europe/Helsinki',DE:'Europe/Berlin'} as Record<string,string>;
-  // One clock and one lookup a town and a feed, not one made for each of the 2,356 groups or a search of the 7,500 feeds:
-  // with the feeds compiled here, the test took 1.8 s in a full run and 3.9 s with two at once (28 November).
-  const clocks=new Map(Object.values(zones).map(timeZone=>[timeZone,new Intl.DateTimeFormat('en-GB',{timeZone,hour:'2-digit',hourCycle:'h23'})]));
-  const hour=(at:number,timeZone:string)=>Number(clocks.get(timeZone)!.format(at));
-  const byId=new Map(wrapped.map(f=>[f.id.slice(f.id.lastIndexOf(':')+1),f]));
-  expect(new Set(groups.map(s=>s.rydeAppArea)).size).toBe(64);
-  const expiries=ownIdleExpiries(wrapped);
-  for(const system of groups){
-    const feed=byId.get(system.id)!;
-    expect(feed.paced).toBe(true);expect(feed.keepsIdleTurns).toBe(true);expect(feed.worker).toBeDefined();
-    expect(feed.idleIntervalMs).toBe(3*DAY);
-    // Late by up to two hours behind a busy Mac, it is not told as stopped (RYDE_IDLE_GRACE_MS).
-    expect(feed.idleGraceMs).toBe(2*60*60_000);
-    expect(expiries(feed.id)).toBe(3*DAY+2*60*60_000);
-    const daily=feed.idleSooner!();
-    expect(daily?.intervalMs).toBe(system.rydeAppArea===opened?DAY:undefined);
-    // Both turns fall between 08:00 and 21:00 in its town.
-    for(const at of [feed.idlePhase!*3*DAY,...daily?[daily.phase*DAY]:[]]){
-      const local=hour(midnight+at%DAY,zones[system.country]);
-      expect(local).toBeGreaterThanOrEqual(8);expect(local).toBeLessThan(21);
-    }
-    // A sweep by night is not made again in the morning: Ryde's map shows the same by night.
-    expect(feed.nightEnds).toBeUndefined();
-    expect(feed.lastSeenMaxAgeMs).toBe(3*60*60_000);
-    expect(system.rydeMapTiles!.length).toBeLessThanOrEqual(2);
-  }
-  for(let i=0;i<feeds.length;i++)if(!feeds[i].id.includes(':ryde_app_'))expect(wrapped[i]).toBe(feeds[i]);
 });
 
 it('collects only planned views, filters public coverage, and retains raw saturation after deduplication',async()=>{

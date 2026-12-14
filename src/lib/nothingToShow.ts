@@ -99,6 +99,11 @@ export interface NothingToShowInput extends FilterState {
    * alone does (providersForViewport with bikes).
    */
   bikesHere?: boolean;
+  /**
+   * Providers that run in the view but ScootRadar no longer shows there (unsupportedProviders.ts): with none other
+   * the view is not outside coverage, its riders are told why it is empty.
+   */
+  unsupportedProviders?: readonly string[];
 }
 
 export type NothingToShow =
@@ -106,6 +111,8 @@ export type NothingToShow =
   | { kind: 'outsideCoverage'; cities: NearbyCoveredCity[] }
   /** No scooter provider operates here, but bikes are shared: a town of bikes alone, with scooters chosen. */
   | { kind: 'bikesHere' }
+  /** Only providers ScootRadar no longer shows operate here, as Ryde in Drammen since 14 December 2026. */
+  | { kind: 'unsupported' }
   /** hiddenCount is null when it is not known. */
   | { kind: 'filtersHideAll'; hiddenCount: number | null; summary: FilterSummaryPart[] }
   /** A covered area that has no scooters at the moment. */
@@ -120,6 +127,7 @@ export function nothingToShow(input: NothingToShowInput): NothingToShow | null {
   if (input.count > 0 || (input.lastSeenCount ?? 0) > 0 || input.loading === 'load' || input.failure || !input.hasData) return null;
   if (input.viewportProviders.length === 0) {
     if (input.bikesHere) return { kind: 'bikesHere' };
+    if ((input.unsupportedProviders?.length ?? 0) > 0) return { kind: 'unsupported' };
     return {
       kind: 'outsideCoverage',
       cities: input.viewportCenter ? nearestCoveredCities(input.viewportCenter, COVERAGE_CITY_COUNT) : [],

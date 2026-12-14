@@ -830,6 +830,21 @@ svg {
 .chip-warning {
   color: var(--warning-ink);
 }
+/* A provider ScootRadar no longer shows here (data/unsupported-providers.json): greyed, last, with an info icon
+   in place of a count; a tap explains why. Its dot is grey rather than its colour. */
+.chip-unsupported {
+  border-color: transparent;
+  background: var(--fill-quaternary);
+  color: var(--ink-2);
+}
+.chip-unsupported .chip-dot,
+.legend-unsupported .chip-dot {
+  background: var(--ink-3);
+  opacity: 0.5;
+}
+.chip-info {
+  color: var(--ink-3);
+}
 
 /* Cards take the place of the count and the chips: a selected scooter, or
    the reason there is nothing to show. */
@@ -1763,6 +1778,17 @@ svg {
 .provider-down {
   color: var(--ink-2);
 }
+/* No longer shown here: greyed, its note calm, an info icon in place of the check; a tap explains why. */
+.provider-unsupported {
+  color: var(--ink-2);
+}
+.provider-unsupported .provider-symbol {
+  background: var(--fill-tertiary);
+  color: var(--ink-2);
+}
+.provider-unsupported .provider-note {
+  color: var(--ink-2);
+}
 .provider-options .provider-down[aria-pressed='true'] .provider-check {
   border-style: dashed;
   border-color: var(--ink-3);
@@ -2037,6 +2063,13 @@ svg {
   margin: 16px 0 0;
   color: var(--ink-2);
   font-size: 13px;
+  line-height: 1.45;
+}
+/* Why a provider that runs here is greyed (UnsupportedProviderSheet). */
+.unsupported-body {
+  margin: 4px 0 8px;
+  color: var(--ink-2);
+  font-size: 15px;
   line-height: 1.45;
 }
 /* On an iPhone, the app that remembers instead: a quiet last line. */
@@ -2616,6 +2649,9 @@ svg {
   .chip-down:hover {
     background: var(--fill-quaternary);
   }
+  .chip-unsupported:hover {
+    background: var(--fill-tertiary);
+  }
   .card-actions > *:hover,
   .sheet-primary:hover,
   .near-me:hover:not(:disabled),
@@ -2845,9 +2881,10 @@ svg {
   height: 16px;
   color: var(--blue);
 }
-/* Switched off, or not sharing data and with nothing in view. */
+/* Switched off, not sharing data and with nothing in view, or no longer shown here. */
 .legend [aria-pressed='false'],
-.legend-down {
+.legend-down,
+.legend .legend-unsupported {
   color: var(--ink-2);
 }
 .legend-down .chip-dot {
