@@ -2516,11 +2516,13 @@ extension ScooterModelsTests {
         // Pickering, Waterloo Region and Windsor from 1 November, Cochrane, Cranbrook, Okotoks and
         // Oshawa from 2 November and Brampton from 7 November until 1 April, Spruce Grove from 29 October until 1 May, Moncton from
         // 15 November until 16 April, Laval from 16 November until 15 April, Red Deer from 1 November until 16 March, Saskatoon from 1 November until 15 April,
-        // Târgoviște from 30 October until 1 April, and Pietarsaari from 31 October until 1 April, each
-        // by its own clock. Hopp's Faliraki pauses from 31 October too, but Hoppy runs on there.
+        // Târgoviște from 30 October until 1 April, Pietarsaari from 31 October until 1 April, and
+        // Jyväskylä from 3 November until the streets are clear (Voi's, since the catalogs no longer list
+        // the Ryde it had all year), each by its own clock. Hopp's Faliraki pauses from 31 October too,
+        // but Hoppy runs on there.
         XCTAssertEqual(ScooterCityCatalog.cities.filter { !$0.pauses.isEmpty }.map(\.id),
                        ["fr:Tignes", "no:Stjørdal", "no:Trondheim", "no:Bodø", "no:Lillestrøm", "no:Lørenskog", "no:Porsgrunn", "no:Skien", "no:Tromsø",
-                        "is:Dalvík", "is:Ólafsvík", "is:Hellissandur", "is:Stykkishólmur", "fi:Pietarsaari",
+                        "is:Dalvík", "is:Ólafsvík", "is:Hellissandur", "is:Stykkishólmur", "fi:Pietarsaari", "fi:Jyväskylä",
                         "us:mn:Winona", "us:ca:South Lake Tahoe",
                         "ca:ab:Leduc", "ca:on:Ottawa", "ca:on:Vaughan", "ca:on:Windsor", "ca:on:Brampton", "ca:ab:Cochrane",
                         "ca:bc:Cranbrook",
