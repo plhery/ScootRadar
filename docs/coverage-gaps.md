@@ -1734,7 +1734,9 @@ Tampere, until 1 May 2027; `50f1a480`, JET Torres, until 15 January 2027; and
 `b3d13dc3`, the "feed stopped" alerts of sharedmobility.ch's Lime Zürich, Basel
 and Uster, until 4 January 2027. Two more came later that day: `6eddd409`, six
 Bolt towns in Estonia, until 1 April 2027, and `e7c2c394`, Ryde Tampere, until
-1 May 2027. Each has its entry under its date below.
+1 May 2027. One was made on 14 December: `925e1dbb`, Dott Helsinki, Kerava and
+Vantaa and Lime Clearfield, until 1 April 2027. Each has its entry under its
+date below.
 
 - **Tuesday 1 December 2026:** Zeus's move to ATOM Mobility. Nothing had
   changed on 20 October 2026, nor on 10 November: the 26 ids still answered
@@ -2376,9 +2378,22 @@ Bolt towns in Estonia, until 1 April 2027, and `e7c2c394`, Ryde Tampere, until
   and Dott Espoo (`dott_fi_espoo`, from 368, empty from 10 December), whose
   2026 season began on 18 March
   ([Espoo, April 2026](https://www.espoo.fi/en/news/2026/04/electric-scooter-season-has-begun-espoo)),
-  while Dott Helsinki and Vantaa still serve. Their feeds answer, empty.
+  while Dott Helsinki and Vantaa served until 11 and 12 December (below).
+  Their feeds answer, empty.
   Their "feed empty" alerts are silenced in Grafana until 1 April 2027, 08:00
   UTC (`d264e59f`), and are read again then as the entries above.
+- **1 April 2027:** Dott Helsinki (`dott_fi_helsinki`, from 631 scooters on
+  30 November 2026 and 397 on 9 December), Kerava (`dott_fi_kerava`, 165 on 10
+  December) and Vantaa (`dott_fi_vantaa`, 209 on 10 December), which emptied
+  on 11 and 12 December, as Espoo above. Helsinki licenses its scooters from
+  1 April to 30 November, a season that may run longer at either end
+  ([Helsinki's questions and answers](https://www.hel.fi/fi/kaupunkiymparisto-ja-liikenne/sahkopotkulaudat-usein-kysytyt-kysymykset)).
+  Lime Clearfield, Utah (`lime_us_app_clearfield_000` to `_014`, 84 to 98
+  scooters until 8 December, 21 on 11 December, none since), is empty as
+  Farmington above, while Salt Lake City still lists about 2,000. Their feeds
+  answer, empty. Their "feed empty" alerts are silenced in Grafana until 1
+  April 2027, 08:00 UTC (`925e1dbb`); Vantaa's was silenced before it was due.
+  They are read again then as the entries above.
 - **1 April 2027:** Bolt's Estonian towns but Tallinn and Kuressaare, which
   emptied from 10 to 13 December 2026: Viljandi (`bolt_ee_app_28`, from 144
   scooters on 9 December), Haapsalu (`bolt_ee_app_27`, from 130), Pärnu
