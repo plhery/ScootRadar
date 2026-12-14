@@ -10,6 +10,7 @@ import {
   type DockLead,
   type DockModel,
   type DockStatus,
+  type UnshownProvider,
 } from '@/lib/dockModel';
 import { selectionFeedback } from '@/lib/feedback';
 import { useI18n } from '@/lib/i18n';
@@ -45,8 +46,11 @@ interface BottomSheetProps {
   hidden: boolean;
   onShowAllProviders: () => void;
   onProviderToggle: (provider: string) => void;
-  /** Explains why a provider ScootRadar no longer shows is greyed, from its chip (DockChip.unsupported). */
-  onUnsupportedInfo?: (provider: string) => void;
+  /**
+   * Explains why a provider is greyed, from its chip: no longer shown (DockChip.unsupported) or not shown yet
+   * (DockChip.notYet).
+   */
+  onUnsupportedInfo?: (provider: UnshownProvider) => void;
   onClearSelection: () => void;
   onResetFilters: () => void;
   onEditFilters: () => void;
@@ -141,13 +145,13 @@ function RetryButton({ className, busy, onRetry, children }: {
 }
 
 /**
- * The chip of a provider ScootRadar no longer shows here: greyed, with an info icon in place of a count, and no
- * filter to toggle. It opens the explanation.
+ * The chip of a provider ScootRadar no longer shows here, or of a brand it doesn't show yet: greyed, with an info icon
+ * in place of a count, and no filter to toggle. It opens the explanation.
  */
 function UnsupportedChip({ chip, className, onInfo, children }: {
   chip: DockChip;
   className: string;
-  onInfo: (provider: string) => void;
+  onInfo: (provider: UnshownProvider) => void;
   children?: ReactNode;
 }) {
   const { t } = useI18n();
@@ -156,8 +160,8 @@ function UnsupportedChip({ chip, className, onInfo, children }: {
       type="button"
       className={className}
       aria-haspopup="dialog"
-      aria-label={t('dock.unsupported.chip', { name: chip.name })}
-      onClick={tap(() => onInfo(chip.provider))}
+      aria-label={t(chip.notYet ? 'dock.notYet.chip' : 'dock.unsupported.chip', { name: chip.name })}
+      onClick={tap(() => onInfo({ provider: chip.provider, name: chip.name, notYet: chip.notYet }))}
     >
       <span className="chip-dot" aria-hidden="true" />
       {children ?? chip.name}
@@ -171,7 +175,7 @@ function ProviderChips({ chips, vehicles, onShowAll, onToggle, onInfo }: {
   vehicles: VehicleMode;
   onShowAll: () => void;
   onToggle: (provider: string) => void;
-  onInfo: (provider: string) => void;
+  onInfo: (provider: UnshownProvider) => void;
 }) {
   const { t, formatNumber } = useI18n();
   const chipLabel = useChipLabel();
@@ -190,7 +194,7 @@ function ProviderChips({ chips, vehicles, onShowAll, onToggle, onInfo }: {
         {t('providers.all')}
         <span className="chip-count">{formatNumber(chips.allCount)}</span>
       </button>
-      {chips.providers.map((chip) => chip.unsupported ? (
+      {chips.providers.map((chip) => chip.unsupported || chip.notYet ? (
         <UnsupportedChip key={chip.provider} chip={chip} className="chip chip-unsupported" onInfo={onInfo} />
       ) : (
         <button
@@ -268,18 +272,18 @@ function ProviderLegend({ chips, vehicles, onToggle, onInfo }: {
   chips: DockChips;
   vehicles: VehicleMode;
   onToggle: (provider: string) => void;
-  onInfo: (provider: string) => void;
+  onInfo: (provider: UnshownProvider) => void;
 }) {
   const i18n = useI18n();
   const { t } = i18n;
   const chipLabel = useChipLabel();
   return (
     <div className="legend" role="group" aria-label={t(vehicleWord('providers.filter', vehicles))}>
-      {chips.providers.map((chip) => chip.unsupported ? (
+      {chips.providers.map((chip) => chip.unsupported || chip.notYet ? (
         <UnsupportedChip key={chip.provider} chip={chip} className="legend-unsupported" onInfo={onInfo}>
           <span className="legend-name">
             {chip.name}
-            <small className="legend-faded">{t('filter.unsupported')}</small>
+            <small className="legend-faded">{t(chip.notYet ? 'filter.notYet' : 'filter.unsupported')}</small>
           </span>
         </UnsupportedChip>
       ) : (
@@ -613,8 +617,9 @@ export default function BottomSheet({
         <div className="dock-notes" role="status">
           {dock.notices.map((notice) => (
             <p key={notice.kind} className={`dock-note${notice.kind === 'curfew' || notice.kind === 'season' || notice.kind === 'unsupported'
-              ? ' dock-note-calm' : ''}`}>
-              <Icon name={notice.kind === 'curfew' ? 'moon' : notice.kind === 'season' ? 'calendar' : notice.kind === 'unsupported' ? 'info' : 'warning'}
+              || notice.kind === 'notYet' ? ' dock-note-calm' : ''}`}>
+              <Icon name={notice.kind === 'curfew' ? 'moon' : notice.kind === 'season' ? 'calendar'
+                : notice.kind === 'unsupported' || notice.kind === 'notYet' ? 'info' : 'warning'}
                 size={13} strokeWidth={2.2} />
               <span>{text(notice.text)}</span>
             </p>

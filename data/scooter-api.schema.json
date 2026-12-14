@@ -389,6 +389,19 @@
         }
       }
     },
+    "NotYetBrand": {
+      "x-swift-name": "ScooterNotYetBrandPayload",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name"],
+      "properties": {
+        "id": {
+          "description": "The brand's key in the provider catalog when it has one, as \"lime\", or else a slug of its own, as \"trott\".",
+          "type": "string"
+        },
+        "name": { "description": "The brand as riders know it, as \"Trott'\".", "type": "string" }
+      }
+    },
     "ScooterResponseMeta": {
       "x-swift-name": "ScooterResponseMetadataPayload",
       "type": "object",
@@ -457,9 +470,14 @@
           "items": { "type": "string" }
         },
         "unsupported": {
-          "description": "Providers that rent scooters in view but that ScootRadar no longer shows there, in catalogue order, as Ryde in its Swedish, Finnish and German towns since 14 December 2026 (data/unsupported-providers.json): the map lists each greyed out, without a count, and a tap on it says why. A provider whose feeds still read reach the view is not named. Absent when there is none. The answer also names their areas in failedSources, as unsupported:<area id>, for the apps built before this field, which then show the provider as not sharing data; an app that reads this field does not.",
+          "description": "Providers that rent scooters in view but that ScootRadar no longer shows there, in catalogue order, as Ryde in the 64 towns its bridge read until 14 December 2026 (data/unsupported-providers.json): the map lists each greyed out, without a count, and a tap on it says why. A provider whose feeds still read reach the view is not named. Absent when there is none. The answer also names their areas in failedSources, as unsupported:<area id>, for the apps built before this field, which then show the provider as not sharing data; an app that reads this field does not.",
           "type": "array",
           "items": { "type": "string" }
+        },
+        "notYet": {
+          "description": "Brands known to rent scooters in view that ScootRadar doesn't show yet, by name (data/not-yet-providers.json): the map lists each greyed out after those no longer shown, without a count, and a tap says their scooters are in the brand's own app. A brand need not be one the apps know, so each carries its name. A brand whose feeds the map reads in the view is not named. Absent when there is none. Nothing of them is in failedSources, so the apps built before this field show nothing of them.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/NotYetBrand" }
         },
         "truncated": { "type": "boolean" },
         "totalVehicles": { "type": "integer", "minimum": 0 },

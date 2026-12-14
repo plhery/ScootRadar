@@ -21,7 +21,7 @@ afterEach(() => {
 describe('UnsupportedProviderSheet', () => {
   it('says that ScootRadar can no longer show the provider here, and closes with OK', () => {
     const onClose = vi.fn();
-    const view = render(<I18nProvider><UnsupportedProviderSheet provider="ryde" onClose={onClose} /></I18nProvider>);
+    const view = render(<I18nProvider><UnsupportedProviderSheet provider={{ provider: 'ryde', name: 'Ryde', notYet: false }} onClose={onClose} /></I18nProvider>);
 
     expect(screen.getByRole('dialog', { name: 'Ryde isn’t shown here' })).toBeVisible();
     expect(screen.getByText('Unfortunately, ScootRadar can no longer show Ryde’s scooters in this area. ' +
@@ -32,5 +32,15 @@ describe('UnsupportedProviderSheet', () => {
     // Its words stay while it slides away.
     view.rerender(<I18nProvider><UnsupportedProviderSheet provider={null} onClose={onClose} /></I18nProvider>);
     expect(screen.getByRole('heading', { name: 'Ryde isn’t shown here', hidden: true })).toBeInTheDocument();
+  });
+
+  it('says that a brand is not on ScootRadar yet, by the name it is given, and that its scooters are in its app', () => {
+    render(<I18nProvider>
+      <UnsupportedProviderSheet provider={{ provider: 'trott', name: 'Trott’', notYet: true }} onClose={() => {}} />
+    </I18nProvider>);
+
+    expect(screen.getByRole('dialog', { name: 'Trott’ isn’t on ScootRadar yet' })).toBeVisible();
+    expect(screen.getByText('Trott’ rents scooters in this area, but ScootRadar can’t show them yet. ' +
+      'You can find them in the Trott’ app.')).toBeVisible();
   });
 });

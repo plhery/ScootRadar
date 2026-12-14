@@ -60,6 +60,7 @@ iPhone's map model, and `zones_error`, which the iPhone doesn't: where a row say
 | Price tools (iOS, Android) | `ride_duration`, `ride_pass_change` | duration, provider; never pass expiry or financial details |
 | Android test (web) | `invite_view`, `invite_open`, `invite_group`, `invite_optin`, `invite_install`, `invite_dismiss`, `invite_never` | `place`: where the invitation to test the Android app on Google Play was: `map` (the chip under the map's search bar), `guide` (the card under a guide's headline), `landing` (the landing page's Android app button) or `settings` (the map's Settings › About › Android app, which sends `invite_open` only) |
 | Providers no longer shown | `unsupported_view`, `unsupported_open` | `provider`: an operator that still runs in the view but ScootRadar no longer shows there (data/unsupported-providers.json, Ryde's 64 towns read through the Mac's bridge until Ryde blocked it on 14 December 2026), listed greyed in the dock and in Filters. `unsupported_view`: its greyed chip shown, once a visit (on the website, a page load; in the apps, an app start) for each provider; `unsupported_open`: a tap on the chip, or on the website on its row in Filters too, which opens why. On the website from 14 December 2026, in the iPhone and Android apps from their next releases |
+| Brands not on ScootRadar yet | `not_yet_view`, `not_yet_open` | `provider`: a brand known to rent scooters in the view whose scooters ScootRadar doesn't show there yet (data/not-yet-providers.json, each town with a first-party source), by its id: a provider key where ScootRadar shows it elsewhere, otherwise the brand's own. Listed greyed as "Not on ScootRadar yet" in the dock and in Filters. `not_yet_view`: its greyed chip shown, once a visit for each brand; `not_yet_open`: a tap on the chip, or on the website on its row in Filters too, which says its scooters are in its own app. A measure of which brand riders look for most. On the website from 14 December 2026, in the iPhone and Android apps from their next releases |
 | Rating (iOS, Android) | `review_ask`, `review_link_open` | `review_link_open`: a tap on **Rate ScootRadar** in Settings › About, which opens the App Store's page for a review, or on Android Google Play's page (Google Play's build only, not F-Droid's), from the release after 1.5.7; it carries nothing. For `review_ask`, `result`: the moment the app asked for a rating with Apple's prompt, or on Android Google Play's card: `calm_map` (a fresh feed on a map left untouched 5 seconds with nothing over it, from the third day of use), or `rental_return` (back from the operator's app 5 minutes to 2 hours after **Open in**) from iOS up to 1.4.0 and Android up to 1.3.0, which asked at no other moment. None was sent up to 9 November 2026. It counts asks, not prompts shown: iOS decides whether the prompt appears, at most three times a year, and Google Play whether its card does, only so often and only in a copy of the app it installed |
 
 Useful funnels: `app_open` → `vehicle_select` → `rental_open`, and for the guides,
@@ -233,6 +234,13 @@ read-only data source as the returning riders', and shows counts only.
   chip, as sessions. Used: `unsupported_open`, a tap on the chip (on the website, on its
   row in Filters too), which says why, as taps, as sessions and as a share of the sessions shown, per client
   (web, iPhone, Android); the apps' rows are 0 until their next releases.
+
+- **Brands not on ScootRadar yet** (data/not-yet-providers.json: brands known, from a
+  first-party source, to rent scooters in a town where ScootRadar shows none of theirs), one
+  row a brand, the most tapped first. Shown: `not_yet_view`, once a visit for each brand when
+  the dock first shows its greyed chip, as sessions. Used: `not_yet_open`, a tap on the chip
+  (on the website, on its row in Filters too), as taps per client (web, iPhone, Android), as
+  sessions and as a share of the sessions shown: which missing brand riders want most.
 
 ## Retention
 

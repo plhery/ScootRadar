@@ -146,6 +146,13 @@
 "ScootRadar no longer shows %@ here." = "ScootRadar toont %@ hier niet meer.";
 "ScootRadar no longer shows %1$@ and %2$@ here." = "ScootRadar toont %1$@ en %2$@ hier niet meer.";
 "ScootRadar no longer shows some providers here." = "ScootRadar toont sommige aanbieders hier niet meer.";
+"%@: not on ScootRadar yet" = "%@: nog niet op ScootRadar";
+"Not on ScootRadar yet" = "Nog niet op ScootRadar";
+"%@ isn’t on ScootRadar yet" = "%@ staat nog niet op ScootRadar";
+"%1$@ rents scooters in this area, but ScootRadar can’t show them yet. You can find them in the %2$@ app." = "%1$@ verhuurt deelsteps in dit gebied, maar ScootRadar kan ze nog niet tonen. Je vindt ze in de app van %2$@.";
+"ScootRadar doesn’t show %@ here yet." = "ScootRadar toont %@ hier nog niet.";
+"ScootRadar doesn’t show %1$@ or %2$@ here yet." = "ScootRadar toont %1$@ en %2$@ hier nog niet.";
+"ScootRadar doesn’t show some providers here yet." = "ScootRadar toont sommige aanbieders hier nog niet.";
 "OK" = "OK";
 "Showing %1$@ of %2$@ — zoom in to see all" = "%1$@ van %2$@ getoond — zoom in om alles te zien";
 "Parking bays unavailable right now" = "Parkeerplekken nu niet beschikbaar";

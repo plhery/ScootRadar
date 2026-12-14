@@ -1,6 +1,6 @@
 import { sameBytes, utf8 } from '@/lib/bytes';
 import { providersForViewport } from '@/lib/catalogCoverage';
-import { unsupportedProvidersForViewport } from '@/lib/unsupportedProviders';
+import { notYetBrandsForViewport, unsupportedProvidersForViewport } from '@/lib/unsupportedProviders';
 import { clientNetwork } from '@/lib/clientNetwork';
 import { boundsContainPoint } from '@/lib/geo';
 import { holdsMapPass, MAP_PASS_HEADER, validMapPass } from '@/lib/mapPass';
@@ -224,6 +224,10 @@ function cropToBox(body: StoredBody, bounds: MapBounds, kinds?: ReadonlySet<Vehi
   const unsupported = unsupportedProvidersForViewport(bounds, kinds);
   if (unsupported.length) meta.unsupported = unsupported;
   else delete meta.unsupported;
+  // And the brands not shown yet, which are nowhere in failedSources.
+  const notYet = notYetBrandsForViewport(bounds, kinds);
+  if (notYet.length) meta.notYet = notYet;
+  else delete meta.notYet;
   return body;
 }
 

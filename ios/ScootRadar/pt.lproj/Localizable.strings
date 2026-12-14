@@ -146,6 +146,13 @@
 "ScootRadar no longer shows %@ here." = "O ScootRadar já não mostra %@ aqui.";
 "ScootRadar no longer shows %1$@ and %2$@ here." = "O ScootRadar já não mostra %1$@ nem %2$@ aqui.";
 "ScootRadar no longer shows some providers here." = "O ScootRadar já não mostra alguns operadores aqui.";
+"%@: not on ScootRadar yet" = "%@: ainda não está no ScootRadar";
+"Not on ScootRadar yet" = "Ainda não está no ScootRadar";
+"%@ isn’t on ScootRadar yet" = "%@ ainda não está no ScootRadar";
+"%1$@ rents scooters in this area, but ScootRadar can’t show them yet. You can find them in the %2$@ app." = "%1$@ aluga trotinetes nesta zona, mas o ScootRadar ainda não as pode mostrar. Pode encontrá-las na app %2$@.";
+"ScootRadar doesn’t show %@ here yet." = "O ScootRadar ainda não mostra %@ aqui.";
+"ScootRadar doesn’t show %1$@ or %2$@ here yet." = "O ScootRadar ainda não mostra %1$@ nem %2$@ aqui.";
+"ScootRadar doesn’t show some providers here yet." = "O ScootRadar ainda não mostra alguns operadores aqui.";
 "OK" = "OK";
 "Showing %1$@ of %2$@ — zoom in to see all" = "A mostrar %1$@ de %2$@ — amplie para ver todas";
 "Parking bays unavailable right now" = "Locais de estacionamento indisponíveis de momento";

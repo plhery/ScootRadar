@@ -305,7 +305,24 @@ describe('ControlSheet filters', () => {
     expect(rows.filter(row => row.classList.contains('provider-unsupported'))).toHaveLength(1);
 
     fireEvent.click(ryde);
-    expect(onUnsupportedInfo).toHaveBeenCalledExactlyOnceWith('ryde');
+    expect(onUnsupportedInfo).toHaveBeenCalledExactlyOnceWith({ provider: 'ryde', name: 'Ryde', notYet: false });
+    expect(props.onProviderToggle).not.toHaveBeenCalled();
+  });
+
+  it('lists a brand ScootRadar doesn’t show yet after those, by its own name, and explains it', () => {
+    const onUnsupportedInfo = vi.fn();
+    const { props } = renderSheet({ unsupportedProviders: ['ryde'],
+      notYetBrands: [{ id: 'trott', name: 'Trott’' }, { id: 'lime', name: 'Lime' }], onUnsupportedInfo });
+    const rows = providerRows();
+    // Lime runs here after all, so only Trott’, after Ryde.
+    expect(rows.map(row => row.getAttribute('aria-label') ?? row.textContent).slice(-2))
+      .toEqual(['Ryde: no longer shown here', 'Trott’: not on ScootRadar yet']);
+    const trott = rows.at(-1)!;
+    expect(trott).toHaveClass('provider-unsupported');
+    expect(trott).toHaveTextContent('TTrott’Not on ScootRadar yet');
+
+    fireEvent.click(trott);
+    expect(onUnsupportedInfo).toHaveBeenCalledExactlyOnceWith({ provider: 'trott', name: 'Trott’', notYet: true });
     expect(props.onProviderToggle).not.toHaveBeenCalled();
   });
 

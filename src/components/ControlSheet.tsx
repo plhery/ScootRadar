@@ -4,7 +4,9 @@ import { track } from '@/lib/analytics';
 
 import { useId, useRef, useState, type CSSProperties } from 'react';
 import { flushSync } from 'react-dom';
+import type { NotYetBrand } from '@/generated/scooterApi';
 import type { MapStyleName, ThemeName } from '@/lib/clientParams';
+import type { UnshownProvider } from '@/lib/dockModel';
 import { SUPPORTED_LOCALES, useI18n, type AppLocale, type LocaleChoice, type TranslationKey } from '@/lib/i18n';
 import { formatMinimumRange, rangeFilterHelp, rangeScale, rangeSteps, rangeStepsMeters } from '@/lib/rangeSlider';
 import { SITE } from '@/lib/site';
@@ -98,7 +100,9 @@ interface ControlSheetProps {
    * scooters' others, with no tick; a tap explains why (onUnsupportedInfo).
    */
   unsupportedProviders?: readonly string[];
-  onUnsupportedInfo?: (provider: string) => void;
+  /** Brands known to run in view that ScootRadar doesn't show yet (meta.notYet): greyed rows after those. */
+  notYetBrands?: readonly NotYetBrand[];
+  onUnsupportedInfo?: (provider: UnshownProvider) => void;
   hasActiveFilters: boolean;
   /** What the map shows with the current choices; null while the answer is on its way. */
   showCount: number | null;
@@ -131,6 +135,7 @@ export default function ControlSheet({
   providerGroups,
   downProviders,
   unsupportedProviders = [],
+  notYetBrands = [],
   onUnsupportedInfo = () => {},
   hasActiveFilters,
   showCount,
@@ -222,7 +227,13 @@ export default function ControlSheet({
     })),
     // Scooters' alone, as the dock's chips (Ryde's town maps were of scooters).
     unsupported: group.kind === 'scooter'
-      ? PROVIDER_KEYS.filter(key => unsupportedProviders.includes(key) && !group.providers.includes(key)).map(key => ({ key, ...PROVIDERS[key] }))
+      ? [
+          ...PROVIDER_KEYS.filter(key => unsupportedProviders.includes(key) && !group.providers.includes(key))
+            .map(key => ({ key, name: PROVIDERS[key].name, initial: PROVIDERS[key].initial, notYet: false })),
+          ...notYetBrands.filter(brand => !group.providers.includes(brand.id) && !unsupportedProviders.includes(brand.id))
+            .map(brand => ({ key: brand.id, name: brand.name, initial: PROVIDERS[brand.id]?.initial ?? brand.name.charAt(0).toUpperCase(),
+              notYet: true })),
+        ]
       : [],
   })).filter((group, _, all) => all.length === 1 || group.providers.length + group.unsupported.length > 0);
   const grouped = providerGroups.length > 1;
@@ -390,13 +401,13 @@ export default function ControlSheet({
                         type="button"
                         className="provider-unsupported"
                         aria-haspopup="dialog"
-                        aria-label={t('dock.unsupported.chip', { name: provider.name })}
-                        onClick={tap(() => onUnsupportedInfo(provider.key))}
+                        aria-label={t(provider.notYet ? 'dock.notYet.chip' : 'dock.unsupported.chip', { name: provider.name })}
+                        onClick={tap(() => onUnsupportedInfo({ provider: provider.key, name: provider.name, notYet: provider.notYet }))}
                       >
                         <span className="provider-symbol">{provider.initial}</span>
                         <span className="provider-copy">
                           <span>{provider.name}</span>
-                          <span className="provider-note">{t('filter.unsupported')}</span>
+                          <span className="provider-note">{t(provider.notYet ? 'filter.notYet' : 'filter.unsupported')}</span>
                         </span>
                         <Icon name="info" size={18} className="chip-info" />
                       </button>

@@ -146,6 +146,13 @@
 "ScootRadar no longer shows %@ here." = "ScootRadar viser ikke lenger %@ her.";
 "ScootRadar no longer shows %1$@ and %2$@ here." = "ScootRadar viser ikke lenger %1$@ og %2$@ her.";
 "ScootRadar no longer shows some providers here." = "ScootRadar viser ikke lenger enkelte operatører her.";
+"%@: not on ScootRadar yet" = "%@: ikke på ScootRadar ennå";
+"Not on ScootRadar yet" = "Ikke på ScootRadar ennå";
+"%@ isn’t on ScootRadar yet" = "%@ er ikke på ScootRadar ennå";
+"%1$@ rents scooters in this area, but ScootRadar can’t show them yet. You can find them in the %2$@ app." = "%1$@ leier ut elsparkesykler i dette området, men ScootRadar kan ikke vise dem ennå. Du finner dem i %2$@-appen.";
+"ScootRadar doesn’t show %@ here yet." = "ScootRadar viser ikke %@ her ennå.";
+"ScootRadar doesn’t show %1$@ or %2$@ here yet." = "ScootRadar viser ikke %1$@ og %2$@ her ennå.";
+"ScootRadar doesn’t show some providers here yet." = "ScootRadar viser ikke enkelte operatører her ennå.";
 "OK" = "OK";
 "Showing %1$@ of %2$@ — zoom in to see all" = "Viser %1$@ av %2$@ – zoom inn for å se alle";
 "Parking bays unavailable right now" = "Parkeringsplassene kan ikke vises akkurat nå";

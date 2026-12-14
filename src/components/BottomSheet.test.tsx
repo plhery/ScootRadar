@@ -767,7 +767,7 @@ describe('BottomSheet', () => {
       expect(screen.queryByText('ScootRadar no longer shows Ryde here.')).not.toBeInTheDocument();
 
       fireEvent.click(ryde);
-      expect(onUnsupportedInfo).toHaveBeenCalledWith('ryde');
+      expect(onUnsupportedInfo).toHaveBeenCalledWith({ provider: 'ryde', name: 'Ryde', notYet: false });
       expect(props.onProviderToggle).not.toHaveBeenCalled();
     });
 
@@ -790,7 +790,45 @@ describe('BottomSheet', () => {
       expect(ryde).toHaveTextContent('RydeNo longer shown here');
       expect(ryde.querySelector('.legend-check')).not.toBeInTheDocument();
       fireEvent.click(ryde);
-      expect(onUnsupportedInfo).toHaveBeenCalledWith('ryde');
+      expect(onUnsupportedInfo).toHaveBeenCalledWith({ provider: 'ryde', name: 'Ryde', notYet: false });
+    });
+  });
+
+  describe('a brand ScootRadar doesn’t show yet', () => {
+    const trott = { id: 'trott', name: 'Trott’' };
+
+    it('greys its chip after those no longer shown, by its own name, and explains it when tapped', () => {
+      const onUnsupportedInfo = vi.fn();
+      const props = renderSheet({ dock: dock({ unsupportedProviders: ['ryde'], notYetBrands: [trott] }), onUnsupportedInfo });
+
+      expect(chipNames().slice(-2)).toEqual(['Ryde: no longer shown here', 'Trott’: not on ScootRadar yet']);
+      const chip = screen.getByRole('button', { name: 'Trott’: not on ScootRadar yet' });
+      expect(chip).toHaveClass('chip-unsupported');
+      expect(chip).toHaveAttribute('aria-haspopup', 'dialog');
+      expect(chip.querySelector('.chip-count')).not.toBeInTheDocument();
+      expect(screen.queryByText('ScootRadar doesn’t show Trott’ here yet.')).not.toBeInTheDocument();
+
+      fireEvent.click(chip);
+      expect(onUnsupportedInfo).toHaveBeenCalledWith({ provider: 'trott', name: 'Trott’', notYet: true });
+      expect(props.onProviderToggle).not.toHaveBeenCalled();
+    });
+
+    it('says why the map is empty where it alone runs, with no card of a place outside coverage', () => {
+      renderSheet({ dock: dock({ count: 0, representedCount: 0, unfilteredCount: 0, viewportProviders: [], providerCounts: {},
+        providersInView: new Set<string>(), notYetBrands: [trott], viewportCenter: [46.6193, 7.0569] }) });
+
+      expect(count()).toHaveTextContent(/^0\s*scooters on this map$/);
+      expect(screen.getByText('ScootRadar doesn’t show Trott’ here yet.').closest('.dock-note')).toHaveClass('dock-note-calm');
+      expect(document.querySelector('.dock-card')).not.toBeInTheDocument();
+      expect(chipNames()).toEqual(['All providers, 0. Show all.', 'Trott’: not on ScootRadar yet']);
+    });
+
+    it('lists it in the desktop legend with its note', () => {
+      renderSheet({ desktop: true, dock: dock({ notYetBrands: [trott] }) });
+
+      const chip = screen.getByRole('button', { name: 'Trott’: not on ScootRadar yet' });
+      expect(chip).toHaveClass('legend-unsupported');
+      expect(chip).toHaveTextContent('Trott’Not on ScootRadar yet');
     });
   });
 });

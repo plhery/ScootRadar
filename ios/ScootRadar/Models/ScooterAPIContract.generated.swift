@@ -144,6 +144,11 @@ struct ScooterClusterPayload: Decodable, Sendable {
     }
 }
 
+struct ScooterNotYetBrandPayload: Decodable, Sendable {
+    let id: String
+    let name: String
+}
+
 struct ScooterResponseMetadataPayload: Decodable, Sendable {
     let expiresAt: String?
     let parkingExpiresAt: String?
@@ -164,6 +169,7 @@ struct ScooterResponseMetadataPayload: Decodable, Sendable {
     let availableProviders: [String]?
     let seasonOver: [String]?
     let unsupported: [String]?
+    let notYet: [ScooterNotYetBrandPayload]?
     let truncated: Bool
     let totalVehicles: Int
     let mode: ScooterResponseModePayload

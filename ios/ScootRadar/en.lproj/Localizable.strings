@@ -146,6 +146,13 @@
 "ScootRadar no longer shows %@ here." = "ScootRadar no longer shows %@ here.";
 "ScootRadar no longer shows %1$@ and %2$@ here." = "ScootRadar no longer shows %1$@ and %2$@ here.";
 "ScootRadar no longer shows some providers here." = "ScootRadar no longer shows some providers here.";
+"%@: not on ScootRadar yet" = "%@: not on ScootRadar yet";
+"Not on ScootRadar yet" = "Not on ScootRadar yet";
+"%@ isn’t on ScootRadar yet" = "%@ isn’t on ScootRadar yet";
+"%1$@ rents scooters in this area, but ScootRadar can’t show them yet. You can find them in the %2$@ app." = "%1$@ rents scooters in this area, but ScootRadar can’t show them yet. You can find them in the %2$@ app.";
+"ScootRadar doesn’t show %@ here yet." = "ScootRadar doesn’t show %@ here yet.";
+"ScootRadar doesn’t show %1$@ or %2$@ here yet." = "ScootRadar doesn’t show %1$@ or %2$@ here yet.";
+"ScootRadar doesn’t show some providers here yet." = "ScootRadar doesn’t show some providers here yet.";
 "OK" = "OK";
 "Showing %1$@ of %2$@ — zoom in to see all" = "Showing %1$@ of %2$@ — zoom in to see all";
 "Parking bays unavailable right now" = "Parking bays unavailable right now";

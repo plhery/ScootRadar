@@ -371,6 +371,64 @@
           "rawSql": "WITH ev AS (\n  SELECT CASE e.website_id WHEN '6e60b4ab-b4ee-4785-9699-a7f32127b358' THEN 'Web' WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS client,\n         e.session_id, e.event_name\n  FROM website_event e\n  WHERE e.website_id IN ('6e60b4ab-b4ee-4785-9699-a7f32127b358', '72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85')\n    AND e.event_name IN ('unsupported_view', 'unsupported_open')\n    AND e.created_at >= $__timeFrom()::timestamptz AND e.created_at < $__timeTo()::timestamptz)\nSELECT c.client AS \"Client\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'unsupported_view') AS \"Sessions shown a greyed provider\",\n       count(*) FILTER (WHERE ev.event_name = 'unsupported_open') AS \"Taps for why\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'unsupported_open') AS \"Sessions that tapped\",\n       round(100.0 * count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'unsupported_open')\n             / nullif(count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'unsupported_view'), 0), 1) AS \"Tapped, of sessions shown (%)\"\nFROM (VALUES ('Web', 1), ('iOS', 2), ('Android', 3)) AS c(client, ord) LEFT JOIN ev ON ev.client = c.client\nGROUP BY c.client, c.ord ORDER BY c.ord"
         }
       ]
+    },
+    {
+      "id": 6,
+      "type": "table",
+      "title": "Brands not on ScootRadar yet: greyed chip seen and tapped, by brand",
+      "description": "Where a brand is known to rent scooters but ScootRadar shows none of its scooters there yet (data/not-yet-providers.json, each town with a first-party source), the dock and the Filters list it greyed as \"Not on ScootRadar yet\", and a tap says its scooters are in its own app. Shown: not_yet_view, sent once a visit for each brand when the dock first shows its greyed chip, as sessions. Used: not_yet_open, a tap on the chip (on the website, on its row in Filters too), which opens the explanation, as taps per client, as sessions and as a share of the sessions shown. One row a brand, the most tapped first: a measure of which brand riders look for most. The website from 14 December 2026, the iPhone and Android apps from their next releases. Over the dashboard's time range; riders whose analytics is off are not counted.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "unfollowmonkey-umami"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 36,
+        "w": 24,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Tapped, of sessions shown (%)"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "unfollowmonkey-umami"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH ev AS (\n  SELECT CASE e.website_id WHEN '6e60b4ab-b4ee-4785-9699-a7f32127b358' THEN 'Web' WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS client,\n         e.session_id, e.event_name, d.string_value AS brand\n  FROM website_event e JOIN event_data d ON d.website_event_id = e.event_id AND d.data_key = 'provider'\n  WHERE e.website_id IN ('6e60b4ab-b4ee-4785-9699-a7f32127b358', '72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85')\n    AND e.event_name IN ('not_yet_view', 'not_yet_open')\n    AND e.created_at >= $__timeFrom()::timestamptz AND e.created_at < $__timeTo()::timestamptz)\nSELECT ev.brand AS \"Brand\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'not_yet_view') AS \"Sessions shown its greyed chip\",\n       count(*) FILTER (WHERE ev.event_name = 'not_yet_open' AND ev.client = 'Web') AS \"Taps, web\",\n       count(*) FILTER (WHERE ev.event_name = 'not_yet_open' AND ev.client = 'iOS') AS \"Taps, iPhone\",\n       count(*) FILTER (WHERE ev.event_name = 'not_yet_open' AND ev.client = 'Android') AS \"Taps, Android\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'not_yet_open') AS \"Sessions that tapped\",\n       round(100.0 * count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'not_yet_open')\n             / nullif(count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'not_yet_view'), 0), 1) AS \"Tapped, of sessions shown (%)\"\nFROM ev GROUP BY ev.brand\nORDER BY count(*) FILTER (WHERE ev.event_name = 'not_yet_open') DESC, ev.brand"
+        }
+      ]
     }
   ]
 }

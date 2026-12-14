@@ -1,4 +1,5 @@
 import { PROVIDERS, PROVIDER_KEYS } from '@/generated/providers';
+import type { NotYetBrand } from '@/generated/scooterApi';
 import { COVERED_CITY_TOTAL, COVERED_COUNTRY_TOTAL, type NearbyCoveredCity } from '@/lib/coveredCities';
 import { deviceTime } from '@/lib/dataExpiry';
 import { providerHealth, providersDownNotice, type ProviderHealth } from '@/lib/dataHealth';
@@ -44,10 +45,22 @@ export interface DockChip {
    */
   unsupported: boolean;
   /**
+   * A brand known to rent scooters here that ScootRadar doesn't show yet (data/not-yet-providers.json), which need not
+   * be a provider of the catalog: greyed as an unsupported one, after those, and a tap says its scooters are in its app.
+   */
+  notYet: boolean;
+  /**
    * Its scooters drawn faded in the viewport where they were last seen, counted apart: how many, when,
    * and whether new positions are on their way (a spinner). Null without any.
    */
   faded: { count: number; seenAt: number; updating: boolean } | null;
+}
+
+/** A greyed chip or row that was tapped: whose, by name, and whether no longer shown here or not shown yet. */
+export interface UnshownProvider {
+  provider: string;
+  name: string;
+  notYet: boolean;
 }
 
 export interface DockChips {
@@ -64,7 +77,7 @@ function catalogueIndex(provider: string): number {
 }
 
 export function dockChips({ viewportProviders, providerCounts, enabledProviders, allProvidersOn = true, down, fadedCounts = {},
-  lastSeenProviders = {}, unsupportedProviders = [] }: {
+  lastSeenProviders = {}, unsupportedProviders = [], notYetBrands = [] }: {
   viewportProviders: readonly string[];
   providerCounts: Readonly<Record<string, number>>;
   enabledProviders: ReadonlySet<string>;
@@ -76,6 +89,8 @@ export function dockChips({ viewportProviders, providerCounts, enabledProviders,
   lastSeenProviders?: Readonly<Record<string, LastSeenStatus>>;
   /** DockInput's: providers that run here but are no longer shown, as chips of their own after the others. */
   unsupportedProviders?: readonly string[];
+  /** DockInput's: brands that run here but are not shown yet, as chips of their own after those. */
+  notYetBrands?: readonly NotYetBrand[];
 }): DockChips {
   const keys = [...new Set(viewportProviders)]
     .filter(key => PROVIDERS[key])
@@ -95,12 +110,16 @@ export function dockChips({ viewportProviders, providerCounts, enabledProviders,
       selected: enabled && !allSelected && !isDown,
       down: isDown,
       unsupported: false,
+      notYet: false,
       faded: fadedCount > 0 && status ? { count: fadedCount, ...status } : null,
     };
   });
   const unsupported = PROVIDER_KEYS.filter(key => unsupportedProviders.includes(key) && !keys.includes(key))
     .map((provider): DockChip => ({ provider, name: PROVIDERS[provider].name, count: 0, enabled: false, selected: false,
-      down: false, unsupported: true, faded: null }));
+      down: false, unsupported: true, notYet: false, faded: null }));
+  const notYet = notYetBrands.filter(brand => !keys.includes(brand.id) && !unsupportedProviders.includes(brand.id))
+    .map((brand): DockChip => ({ provider: brand.id, name: brand.name, count: 0, enabled: false, selected: false,
+      down: false, unsupported: false, notYet: true, faded: null }));
   return {
     allCount: chips.reduce((total, chip) => total + chip.count, 0),
     allSelected,
@@ -109,6 +128,7 @@ export function dockChips({ viewportProviders, providerCounts, enabledProviders,
       ...chips.filter(chip => chip.down),
       ...chips.filter(chip => !chip.down).sort((a, b) => b.count - a.count),
       ...unsupported,
+      ...notYet,
     ],
   };
 }
@@ -131,7 +151,7 @@ export interface DockNotice {
    * A curfew is the city's night ban on renting, shown with a moon rather than a warning; a
    * season, the part of the year the city has no scooters, with a calendar.
    */
-  kind: 'curfew' | 'season' | 'providers' | 'unsupported' | 'truncated' | 'parking';
+  kind: 'curfew' | 'season' | 'providers' | 'unsupported' | 'notYet' | 'truncated' | 'parking';
   text: UiText;
 }
 
@@ -247,6 +267,11 @@ export interface DockInput {
    * (unsupportedProviders.ts, meta.unsupported). Greyed chips after the others; alone in the view, a notice too.
    */
   unsupportedProviders?: readonly string[];
+  /**
+   * Brands known to run in the viewport that ScootRadar doesn't show yet, by name (notYetBrandsForViewport,
+   * meta.notYet): greyed chips after those no longer shown; alone in the view, a notice too.
+   */
+  notYetBrands?: readonly NotYetBrand[];
   viewportCenter: [number, number] | null;
   /** The cities' night bans on renting, once the page has loaded them (useRuleCatalogs); none, and no notice, until then. */
   curfews?: readonly RentalCurfew[];
@@ -399,6 +424,19 @@ function unsupportedHere(input: Pick<DockInput, 'unsupportedProviders' | 'viewpo
   return PROVIDER_KEYS.filter(key => input.unsupportedProviders?.includes(key) && !input.viewportProviders.includes(key));
 }
 
+/** DockInput's notYetBrands, without those that run here after all or are no longer shown here, which says more. */
+function notYetHere(input: Pick<DockInput, 'notYetBrands' | 'unsupportedProviders' | 'viewportProviders'>): NotYetBrand[] {
+  const unsupported = unsupportedHere(input);
+  return (input.notYetBrands ?? []).filter(brand => !input.viewportProviders.includes(brand.id) && !unsupported.includes(brand.id));
+}
+
+/** "ScootRadar doesn't show Trott' here yet.", of one or two named, of more not; null of none. */
+export function notYetNotice(brands: readonly NotYetBrand[]): UiText | null {
+  if (brands.length === 1) return { key: 'dock.notYet.one', values: { name: brands[0].name } };
+  if (brands.length === 2) return { key: 'dock.notYet.two', values: { first: brands[0].name, second: brands[1].name } };
+  return brands.length > 2 ? { key: 'dock.notYet.some' } : null;
+}
+
 /** "ScootRadar no longer shows Ryde here.", of one or two named, of more not; null of none. */
 export function unsupportedNotice(providers: readonly string[]): UiText | null {
   const names = providers.map(key => PROVIDERS[key]?.name ?? key);
@@ -418,8 +456,9 @@ function dockNotices(input: DockInput, health: ProviderHealth): DockNotice[] {
   // Its operators may list nothing or stop answering: they are not named as down (scooterSnapshots.ts).
   // A pause until the streets are clear has no end to wait for: it gives way once scooters are in view.
   // So does a town whose operators have closed its season: they say when it opens again.
-  // Not while a provider ScootRadar no longer shows runs in the view: it may run through the season (Ryde in Jyväskylä).
-  const season = unsupportedHere(input).length > 0
+  // Not while a provider ScootRadar no longer shows, or doesn't show yet, runs in the view: it may run through the
+  // season (Ryde in Jyväskylä).
+  const season = unsupportedHere(input).length > 0 || notYetHere(input).length > 0
     ? null
     : input.seasonalPause?.(input.viewportCenter, input.now, new Set(meta?.seasonOver)) ?? null;
   if (season && 'month' in season) {
@@ -434,6 +473,8 @@ function dockNotices(input: DockInput, health: ProviderHealth): DockNotice[] {
   // Only they run here: the notice says why the map is empty. Beside others, their chips say it.
   const unsupported = input.viewportProviders.length === 0 ? unsupportedNotice(unsupportedHere(input)) : null;
   if (unsupported) notices.push({ kind: 'unsupported', text: unsupported });
+  const notYet = input.viewportProviders.length === 0 ? notYetNotice(notYetHere(input)) : null;
+  if (notYet) notices.push({ kind: 'notYet', text: notYet });
   if (meta?.truncated) {
     notices.push({
       kind: 'truncated',
@@ -550,7 +591,8 @@ function scooterDockModel(input: DockInput): DockModel {
     viewportProviders: input.viewportProviders,
     inView: input.providersInView,
   });
-  const providerChips = dockChips({ ...input, down: health.down, unsupportedProviders: unsupportedHere(input) });
+  const providerChips = dockChips({ ...input, down: health.down, unsupportedProviders: unsupportedHere(input),
+    notYetBrands: notYetHere(input) });
   // "All" on its own filters nothing, so there are chips only where providers operate.
   const chips = providerChips.providers.length > 0 ? providerChips : null;
   // A failure already explains an empty view, so it never reads "Finding scooters…".
@@ -565,7 +607,7 @@ function scooterDockModel(input: DockInput): DockModel {
   // Every provider here is down: the notice explains the empty map, which is then
   // neither live, of no scooters at all, nor empty for the want of any.
   const allDown = health.down.length > 0 && input.viewportProviders.every(provider => health.down.some(key => key === provider));
-  // Only providers ScootRadar no longer shows run here: their notice explains the empty map just as well.
+  // Only providers ScootRadar no longer shows, or doesn't show yet, run here: their notice explains the empty map.
   const onlyUnsupported = nothing?.kind === 'unsupported';
   const { status, retry } = dockStatus(input);
   return {

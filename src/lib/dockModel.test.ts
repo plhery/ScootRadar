@@ -508,7 +508,7 @@ describe('dock chips', () => {
     const { providers } = chips({ down: ['bird', 'publibike'], enabledProviders: new Set(['bird', 'lime']) });
     expect(providers.map(chip => chip.provider))
       .toEqual(['bird', 'publibike', 'voi', 'dott', 'lime', 'bolt', 'hopp']);
-    expect(providers[0]).toEqual({ provider: 'bird', name: 'Bird', count: 0, enabled: true, selected: false, down: true, unsupported: false, faded: null });
+    expect(providers[0]).toEqual({ provider: 'bird', name: 'Bird', count: 0, enabled: true, selected: false, down: true, unsupported: false, notYet: false, faded: null });
     expect(providers[1]).toMatchObject({ provider: 'publibike', enabled: false, selected: false, down: true });
   });
 
@@ -882,7 +882,7 @@ describe('providers ScootRadar no longer shows (data/unsupported-providers.json)
     expect(chips!.allSelected).toBe(true);
     expect(chips!.allCount).toBe(22);
     expect(chips!.providers.at(-1)).toEqual({ provider: 'ryde', name: 'Ryde', count: 0, enabled: false, selected: false,
-      down: false, unsupported: true, faded: null });
+      down: false, unsupported: true, notYet: false, faded: null });
     expect(chips!.providers.filter(chip => chip.unsupported)).toHaveLength(1);
     // Beside providers that are shown, the chip says it: no notice.
     expect(notices).toEqual([]);
@@ -926,6 +926,64 @@ describe('providers ScootRadar no longer shows (data/unsupported-providers.json)
       for (const key of ['dock.unsupported.chip', 'dock.unsupported.one', 'dock.unsupported.two', 'dock.unsupported.some',
         'unsupported.title', 'unsupported.body', 'unsupported.ok', 'filter.unsupported'] as TranslationKey[]) {
         expect(translate(locale, key, { name: 'Ryde', first: 'Voi', second: 'Ryde' })).not.toMatch(/\{|^$/);
+      }
+    }
+  });
+});
+
+describe('brands ScootRadar doesn’t show yet (data/not-yet-providers.json)', () => {
+  const trott = { id: 'trott', name: 'Trott’' };
+  const alone = { count: 0, representedCount: 0, unfilteredCount: 0, viewportProviders: [], providerCounts: {},
+    providersInView: new Set<string>(), viewportCenter: [46.6193, 7.0569] as [number, number] };
+
+  it('greys a brand the catalog doesn’t know after those no longer shown, by its own name', () => {
+    const { chips, notices } = summary({ unsupportedProviders: ['ryde'], notYetBrands: [trott] });
+    expect(chips!.allCount).toBe(22);
+    expect(chips!.providers.slice(-2).map(chip => [chip.provider, chip.unsupported, chip.notYet])).toEqual([
+      ['ryde', true, false], ['trott', false, true]]);
+    expect(chips!.providers.at(-1)).toEqual({ provider: 'trott', name: 'Trott’', count: 0, enabled: false, selected: false,
+      down: false, unsupported: false, notYet: true, faded: null });
+    // Beside providers that are shown, the chip says it: no notice.
+    expect(notices).toEqual([]);
+  });
+
+  it('leaves out a brand that runs here after all, and one no longer shown here, which says more', () => {
+    const { chips } = summary({ unsupportedProviders: ['ryde'], notYetBrands: [{ id: 'lime', name: 'Lime' }, { id: 'ryde', name: 'Ryde' }] });
+    expect(chips!.providers.some(chip => chip.notYet)).toBe(false);
+    expect(chips!.providers.filter(chip => chip.provider === 'ryde')).toHaveLength(1);
+  });
+
+  it('shows the count, the greyed chip and why where it alone runs, not the card of a place outside coverage', () => {
+    const model = summary({ ...alone, notYetBrands: [trott] });
+    expect(model.count.value).toBe(0);
+    expect(model.notices).toEqual([{ kind: 'notYet', text: { key: 'dock.notYet.one', values: { name: 'Trott’' } } }]);
+    expect(model.chips!.providers.map(chip => chip.provider)).toEqual(['trott']);
+    expect(model.status).toBeNull();
+    expect(model.hint).toBeNull();
+  });
+
+  it('names two, and of more says some, beside the notice of those no longer shown', () => {
+    expect(summary({ ...alone, notYetBrands: [trott, { id: 'zeus', name: 'Zeus' }] }).notices)
+      .toEqual([{ kind: 'notYet', text: { key: 'dock.notYet.two', values: { first: 'Trott’', second: 'Zeus' } } }]);
+    expect(summary({ ...alone, unsupportedProviders: ['ryde'], notYetBrands: [trott, { id: 'zeus', name: 'Zeus' }, { id: 'hive', name: 'Hive' }] })
+      .notices).toEqual([
+      { kind: 'unsupported', text: { key: 'dock.unsupported.one', values: { name: 'Ryde' } } },
+      { kind: 'notYet', text: { key: 'dock.notYet.some' } },
+    ]);
+  });
+
+  it('keeps the off season unsaid while a brand not shown yet, which may run through it, runs here', () => {
+    const winter = { ...alone, viewportProviders: ['voi'], viewportCenter: [62.2407, 25.7444] as [number, number],
+      seasonalPause: () => ({ city: 'Jyväskylä', from: '11-03' }) };
+    expect(summary(winter).notices.map(notice => notice.kind)).toEqual(['season']);
+    expect(summary({ ...winter, notYetBrands: [trott] }).notices).toEqual([]);
+  });
+
+  it('has its texts in every language', () => {
+    for (const locale of SUPPORTED_LOCALES) {
+      for (const key of ['dock.notYet.chip', 'dock.notYet.one', 'dock.notYet.two', 'dock.notYet.some',
+        'notYet.title', 'notYet.body', 'filter.notYet'] as TranslationKey[]) {
+        expect(translate(locale, key, { name: 'Trott’', first: 'Trott’', second: 'Zeus' })).not.toMatch(/\{|^$/);
       }
     }
   });

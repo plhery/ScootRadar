@@ -46,7 +46,7 @@ import {
 } from '@/lib/clientParams';
 import { nearestCoveredCities, type NearbyCoveredCity } from '@/lib/coveredCities';
 import { providerForFailedSource, providerHealth, providersInView } from '@/lib/dataHealth';
-import { dockIssue, dockModel, originInViewport, type DockInput } from '@/lib/dockModel';
+import { dockIssue, dockModel, originInViewport, type DockInput, type UnshownProvider } from '@/lib/dockModel';
 import { activeCurfew } from '@/lib/rentalCurfews';
 import { ruleInForce, ruleShape, ruleZonesInView, visibleRules } from '@/lib/ruleZones';
 import { useI18n } from '@/lib/i18n';
@@ -996,10 +996,17 @@ export default function Home() {
     : (coverage ? coverage.unsupportedProvidersForViewport(viewportBounds, modeKinds(vehicleMode)) : responseMeta?.unsupported ?? [])
       .filter(provider => !availableProviders.includes(provider)),
   [availableProviders, coverage, responseMeta?.unsupported, vehicleMode, viewportBounds]);
-  const [unsupportedInfo, setUnsupportedInfo] = useState<string | null>(null);
-  const openUnsupportedInfo = (provider: string) => {
-    track('unsupported_open', { provider });
-    setUnsupportedInfo(provider);
+  // The brands known to run in the view that ScootRadar doesn't show yet, as the dock and the Filters list them greyed
+  // after those: by the catalogs once they are in, and until then by the answer. Scooters' alone too.
+  const notYetBrands = useMemo(() => vehicleMode === 'bike' || !viewportBounds
+    ? []
+    : (coverage ? coverage.notYetBrandsForViewport(viewportBounds, modeKinds(vehicleMode)) : responseMeta?.notYet ?? [])
+      .filter(brand => !availableProviders.includes(brand.id) && !unsupportedProviders.includes(brand.id)),
+  [availableProviders, coverage, responseMeta?.notYet, unsupportedProviders, vehicleMode, viewportBounds]);
+  const [unsupportedInfo, setUnsupportedInfo] = useState<UnshownProvider | null>(null);
+  const openUnsupportedInfo = (info: UnshownProvider) => {
+    track(info.notYet ? 'not_yet_open' : 'unsupported_open', { provider: info.provider });
+    setUnsupportedInfo(info);
   };
   // Scooters chosen in a town of bikes alone, as Paris: the dock offers its bikes rather than saying there is no data.
   const bikesHere = useMemo(() => vehicleMode === 'scooter' && coverage !== null && viewportBounds !== null &&
@@ -1091,6 +1098,7 @@ export default function Home() {
     representedCount: representedVehicleCount,
     viewportProviders: availableProviders,
     unsupportedProviders,
+    notYetBrands,
     viewportCenter,
     bikesHere,
     parking: parkingOn,
@@ -1106,16 +1114,19 @@ export default function Home() {
     unfilteredCount,
   };
   const dock = dockModel(dockInput);
-  // Each greyed chip counted once a visit, when the dock first shows it.
+  // Each greyed chip counted once a visit, when the dock first shows it: unsupported_view of a provider no longer shown,
+  // not_yet_view of a brand not shown yet.
   const unsupportedShown = dock.kind === 'summary' && !searchExpanded
-    ? dock.chips?.providers.filter(chip => chip.unsupported).map(chip => chip.provider).join(',') ?? ''
+    ? dock.chips?.providers.filter(chip => chip.unsupported || chip.notYet)
+      .map(chip => `${chip.notYet ? 'not_yet_view' : 'unsupported_view'}:${chip.provider}`).join(',') ?? ''
     : '';
   const unsupportedCounted = useRef(new Set<string>());
   useEffect(() => {
-    for (const provider of unsupportedShown ? unsupportedShown.split(',') : []) {
-      if (unsupportedCounted.current.has(provider)) continue;
-      unsupportedCounted.current.add(provider);
-      track('unsupported_view', { provider });
+    for (const shown of unsupportedShown ? unsupportedShown.split(',') : []) {
+      if (unsupportedCounted.current.has(shown)) continue;
+      unsupportedCounted.current.add(shown);
+      const [event, provider] = shown.split(':') as ['not_yet_view' | 'unsupported_view', string];
+      track(event, { provider });
     }
   }, [unsupportedShown]);
 
@@ -1460,6 +1471,7 @@ export default function Home() {
           inView: loadedProviders,
         }).down}
         unsupportedProviders={unsupportedProviders}
+        notYetBrands={notYetBrands}
         onUnsupportedInfo={openUnsupportedInfo}
         hasActiveFilters={hasActiveFilters}
         // While the answer for a new view or minimum is on its way there is no count to promise.

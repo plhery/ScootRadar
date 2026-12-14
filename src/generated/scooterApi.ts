@@ -82,6 +82,11 @@ export interface ScooterCluster {
   bikeProviders?: Record<string, number>;
 }
 
+export interface NotYetBrand {
+  id: string;
+  name: string;
+}
+
 export interface ScooterResponseMeta {
   expiresAt?: string;
   parkingExpiresAt?: string;
@@ -102,6 +107,7 @@ export interface ScooterResponseMeta {
   availableProviders?: string[];
   seasonOver?: string[];
   unsupported?: string[];
+  notYet?: NotYetBrand[];
   truncated: boolean;
   totalVehicles: number;
   mode: ScooterResponseMode;
