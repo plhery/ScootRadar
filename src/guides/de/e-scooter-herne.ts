@@ -10,14 +10,14 @@ const guide: Guide = {
   headline: 'E-Scooter Herne: Anbieter, Preise, Parkzonen und was in Bus, U35 und zur Cranger Kirmes gilt',
   lede: 'Einen E-Scooter in Herne leihst du ab 18 und ohne Führerschein bei Dott, Voi, Lime oder Ryde. Bei Voi kosten zehn Minuten 1,80 € (Stand November 2026), bei den anderen zeigt die App den Preis. Abstellen darfst du fast überall, nur nicht in Parks, an Haltestellen und in den Verbotszonen der App; an sechs Knotenpunkten wie dem Bahnhof Herne gehört der Scooter in die grün markierte Fläche. In Bus, Strassenbahn und U35 fährt er nicht mit.',
   published: '2026-11-24',
-  updated: '2026-12-08',
+  updated: '2026-12-14',
   city: 'de:Herne',
   sections: [
     {
       heading: 'Welche E-Scooter-Anbieter gibt es in Herne?',
       blocks: [
         'Vier Anbieter vermieten E-Scooter in Herne: **Dott**, das früher Tier hiess, **Voi**, **Lime** und **Ryde** aus Norwegen. Tier, Lime und Voi nennt die Stadt auf ihrer Seite (Stand Juli 2025), dazu Bolt, das Herne aber nicht unter seinen Städten führt. Dott und Ryde führen Herne auf ihren Websites (Stand November 2026).',
-        'Am Dienstag, 24. November 2026, um 22:59 Uhr zeigte die [Karte von Herne](map:de:Herne) rund 320 Dott- und 230 Voi-Scooter, die zu diesem Zeitpunkt frei waren. Von Ryde zeigte sie am selben Abend um 20:34 Uhr rund 90 Scooter nach der letzten Zählung, von Lime am Montag, 23. November, um 20:59 Uhr rund 190. Sie standen in Herne-Mitte und Sodingen wie in Wanne-Eickel, am dichtesten um den Bahnhof Herne, die Bahnhofstrasse und den Hauptbahnhof Wanne-Eickel.',
+        'Am Dienstag, 24. November 2026, um 22:59 Uhr zeigte die [Karte von Herne](map:de:Herne) rund 320 Dott- und 230 Voi-Scooter, die zu diesem Zeitpunkt frei waren. Von Ryde zeigte sie am selben Abend um 20:34 Uhr rund 90 Scooter nach der letzten Zählung, von Lime am Montag, 23. November, um 20:59 Uhr rund 190. Sie standen in Herne-Mitte und Sodingen wie in Wanne-Eickel, am dichtesten um den Bahnhof Herne, die Bahnhofstrasse und den Hauptbahnhof Wanne-Eickel. Seit Dezember 2026 zeigt die Karte Ryde nicht mehr; seine Scooter findest du in der Ryde-App.',
         'Gemietet wird in der App: Scooter suchen, QR-Code scannen, losfahren. Schritt für Schritt: [So mietest du einen E-Scooter](guide:how-to-rent).',
       ],
     },

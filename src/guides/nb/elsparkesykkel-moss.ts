@@ -6,19 +6,19 @@ const guide: Guide = {
   topic: 'moss',
   name: 'Leie elsparkesykkel i Moss',
   title: 'Elsparkesykkel Moss 2026: Voi, soner, parkering og regler',
-  description: 'Elsparkesykkel i Moss og på Jeløy: Kartet viser både Ryde og Voi. Voi koster 2,50 kr per minutt, uten opplåsing. Parkering, stasjonen og reglene.',
+  description: 'Elsparkesykkel i Moss og på Jeløy: Voi på kartet, Ryde i Ryde-appen. Voi koster 2,50 kr per minutt, uten opplåsing. Parkering, stasjonen og reglene.',
   headline: 'Elsparkesykkel i Moss: Voi, pris, soner, parkering og regler i sentrum og på Jeløy',
-  lede: 'Vil du leie elsparkesykkel i Moss? Kartet viser både Ryde og Voi, de to firmaene kommunen nevner (mars 2025). Hos Voi er det ingen opplåsingsavgift og 2,50 kr per minutt (6. desember 2026), og kommunen har ingen nattestenging. Voi har egne parkeringsplasser, og kartet viser dem når du zoomer inn.',
+  lede: 'Vil du leie elsparkesykkel i Moss? Kommunen nevner to firmaer, Ryde og Voi (mars 2025). Kartet viser Voi, men ikke lenger Ryde (desember 2026), så Rydes sparkesykler finner du i Ryde-appen. Hos Voi er det ingen opplåsingsavgift og 2,50 kr per minutt (6. desember 2026), og kommunen har ingen nattestenging. Voi har egne parkeringsplasser, og kartet viser dem når du zoomer inn.',
   published: '2026-11-01',
-  updated: '2026-12-06',
+  updated: '2026-12-14',
   city: 'no:Moss',
   sections: [
     {
       heading: 'Leie elsparkesykkel i Moss: operatører og tillatelser',
       blocks: [
-        'I Moss finner du **Ryde** og **Voi** på kartet. Da Moss kommune sist endret siden sin om elsparkesykler, 28. mars 2025, nevnte den **Ryde** og **Voi** som firmaene som opererte i kommunen, og anbefalte å kontakte dem direkte ved spørsmål eller sparkesykler på avveie.',
+        'I Moss finner du **Voi** på kartet. Kartet viste også **Ryde** fram til desember 2026; nå finner du Rydes sparkesykler i Ryde-appen. Da Moss kommune sist endret siden sin om elsparkesykler, 28. mars 2025, nevnte den **Ryde** og **Voi** som firmaene som opererte i kommunen, og anbefalte å kontakte dem direkte ved spørsmål eller sparkesykler på avveie.',
         'Utleie på offentlig grunn krever tillatelse fra kommunen. Etter forskriften fra 2022 gir Moss kommune tillatelse til to utleiere, for to år om gangen, og til sammen kan de ha **400** små elektriske kjøretøy. Hver utleier kan ha høyst 30 prosent av sparkesyklene sine i det som i all hovedsak er bykjernen, og resten utenfor. Tillatelsene kommunen kunngjorde i 2023, skulle gjelde til våren 2025.',
-        '[Kartet over Moss](map:no:Moss) viser hvor sparkesyklene står. Hvor langt Vois og Rydes områder går, ser du i appene.',
+        '[Kartet over Moss](map:no:Moss) viser hvor Vois sparkesykler står. Hvor langt Vois og Rydes områder går, ser du i appene.',
         'Hva Ryde koster i Moss, ser du i Ryde-appen. Hvordan du registrerer deg, låser opp og avslutter turen, står i [guiden om å leie elsparkesykkel](guide:how-to-rent).',
       ],
     },
@@ -132,7 +132,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Hvilke elsparkesykler kan jeg leie i Moss?',
-      answer: 'Kartet viser både Ryde og Voi. Moss kommunes side nevnte begge i mars 2025, og Ryde-prisen finner du i Ryde-appen. Etter forskriften fra 2022 gir kommunen tillatelse til to utleiere og høyst 400 små elektriske kjøretøy til sammen.',
+      answer: 'Ryde og Voi: Moss kommunes side nevnte begge i mars 2025. Kartet viser Voi, men ikke lenger Ryde (desember 2026), så Rydes sparkesykler og pris finner du i Ryde-appen. Etter forskriften fra 2022 gir kommunen tillatelse til to utleiere og høyst 400 små elektriske kjøretøy til sammen.',
     },
     {
       question: 'Hva koster det å leie Voi i Moss?',

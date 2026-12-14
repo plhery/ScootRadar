@@ -10,13 +10,13 @@ const guide: Guide = {
   headline: 'E-scooters in Hanover: five apps, city-centre bays and the ÜSTRA ban',
   lede: 'To rent an e-scooter in Hanover, use the Bolt, Dott, Lime, Voi or Ryde app; you must be 18 but need no licence. Voi charges €0.22 a minute and nothing to unlock, so ten minutes cost €2.20 (as of 6 December 2026). In the city centre you end a ride on a marked bay, and never in a park. ÜSTRA has banned e-scooters from its trams and buses since April 2024, even folded, and a selection running until 11 January 2027 will leave at most three operators.',
   published: '2026-12-06',
-  updated: '2026-12-06',
+  updated: '2026-12-14',
   city: 'de:Hannover',
   sections: [
     {
       heading: 'Which e-scooter apps work in Hanover?',
       blocks: [
-        'The city says five operators rent out e-scooters in Hanover: **Bolt**, **Dott**, **Lime**, **Voi** and **Ryde**. The [Hanover map](map:de:Hannover) shows the scooters of all five. Dott’s area reaches beyond the city limits into Langenhagen, Laatzen and Garbsen.',
+        'The city says five operators rent out e-scooters in Hanover: **Bolt**, **Dott**, **Lime**, **Voi** and **Ryde**. The [Hanover map](map:de:Hannover) shows all but Ryde’s scooters, which it stopped showing in December 2026: look for them in the Ryde app. Dott’s area reaches beyond the city limits into Langenhagen, Laatzen and Garbsen.',
         'German law lets you ride your own e-scooter from 14, but the city sets a minimum age of **18** for rental scooters; you need no driving licence. Bolt limits new riders to **15 km/h** until they have finished five rides. First time? Read [how to rent an e-scooter](guide:how-to-rent).',
       ],
     },
@@ -139,7 +139,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Which e-scooter apps work in Hanover?',
-      answer: 'Bolt, Dott, Lime, Voi and Ryde: the city says all five rent scooters in Hanover, and the [Hanover map](map:de:Hannover) shows them. A selection running until 11 January 2027 will limit the city to at most three operators.',
+      answer: 'Bolt, Dott, Lime, Voi and Ryde: the city says all five rent scooters in Hanover, and the [Hanover map](map:de:Hannover) shows all but Ryde’s, which are in the Ryde app. A selection running until 11 January 2027 will limit the city to at most three operators.',
     },
     {
       question: 'How much does an e-scooter cost in Hanover?',

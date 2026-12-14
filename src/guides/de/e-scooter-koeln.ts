@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Köln: Anbieter, Preise, Parkzonen und was an Karneval gilt',
   lede: 'Einen E-Scooter in Köln leihst du ohne Führerschein bei Bolt, Dott, Lime, RideMovi, Ryde oder Voi; das Mindestalter legt jeder Anbieter selbst fest. Zehn Minuten kosten (Stand Dezember 2026) bei Voi und bei Dott 3 €; bei Bolt, Lime, RideMovi und Ryde zeigt die App den Preis. In der Altstadt beendest du die Fahrt nur an Stationen, am Rheinufer, auf Brücken und in Parks gar nicht, und an Karneval und den Weihnachtsmärkten sperrt die Stadt Ausleihe und Rückgabe in den Feierzonen. In Bahnen und Bussen der KVB sind E-Scooter verboten. Ab 1. April 2027 lässt die Stadt nur noch drei Anbieter mit zusammen 9999 Scootern zu.',
   published: '2026-10-13',
-  updated: '2026-12-08',
+  updated: '2026-12-14',
   city: 'de:Köln',
   sections: [
     {
@@ -18,7 +18,7 @@ const guide: Guide = {
       blocks: [
         'Laut Stadt vermieten sechs Anbieter in Köln E-Scooter: **Bolt**, **Dott**, **Lime**, **RideMovi**, **Ryde** und **Voi**, im Herbst 2026 zusammen fast 20 000 Scooter. Dott hiess früher Tier: Wer Tier fuhr, nutzt heute die Dott-App, und Vertragspartner ist laut Dotts deutschen AGB weiter die TIER Mobility SE.',
         'Du leihst den Scooter in der App des Anbieters. Das Gesetz erlaubt E-Scooter ab 14, das Mindestalter für Leih-Scooter überlässt die Stadt den Anbietern: Bolt, Dott und Ryde vermieten laut ihren Bedingungen nur ab 18, RideMovi auch an 16- und 17-Jährige, wenn ein Elternteil das Konto für sie registriert. Schritt für Schritt: [E-Scooter mieten](guide:how-to-rent).',
-        'Wo gerade ein Scooter frei ist, siehst du auf der [Karte rund um Köln](map:de:Köln); sie zeigt alle sechs Anbieter.',
+        'Wo gerade ein Scooter frei ist, siehst du auf der [Karte rund um Köln](map:de:Köln); sie zeigt Bolt, Dott, Lime, RideMovi und Voi. Seit Dezember 2026 zeigt sie Ryde nicht mehr; seine Scooter findest du in der Ryde-App.',
       ],
     },
     {

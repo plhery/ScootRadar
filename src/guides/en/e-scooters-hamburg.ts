@@ -10,14 +10,14 @@ const guide: Guide = {
   headline: 'E-scooters in Hamburg: apps, prices, where to park and what the hvv allows',
   lede: 'To rent an e-scooter in Hamburg, use the Bolt, Dott, Lime, Ryde or Voi app: you need a smartphone but no driving licence, and the operators rent only to over-18s. Voi charges €0.30 a minute and nothing to unlock (as of December 2026), so ten minutes cost €3.00. Ride on the cycle path, never the pavement. At the Jungfernstieg, the Reeperbahn, the Elbphilharmonie and in the parks you can’t end a ride: use the bays nearby. No e-scooter may go on the U-Bahn.',
   published: '2026-12-05',
-  updated: '2026-12-06',
+  updated: '2026-12-14',
   city: 'de:Hamburg',
   sections: [
     {
       heading: 'Which e-scooter apps work in Hamburg?',
       blocks: [
         'Hamburg’s transport authority, the Behörde für Verkehr und Mobilitätswende (BVM), names five sharing operators: **Bolt**, **Dott**, **Lime**, **Ryde** and **Voi**. Each needs a contract with the city to put scooters on the street, and the current contract runs until 31 December 2027. If you rode Tier here before, you now use the Dott app: Dott’s German terms name TIER Mobility SE as the company you rent from.',
-        'German law lets you ride an e-scooter from 14 without a licence, but the city says the sharing operators rent only from 18 under their terms. No law makes you wear a helmet; the city recommends one. The [Hamburg map](map:de:Hamburg) shows the scooters of all five. First time? Read [how to rent an e-scooter](guide:how-to-rent).',
+        'German law lets you ride an e-scooter from 14 without a licence, but the city says the sharing operators rent only from 18 under their terms. No law makes you wear a helmet; the city recommends one. The [Hamburg map](map:de:Hamburg) shows all but Ryde’s scooters, which it stopped showing in December 2026: look for them in the Ryde app. First time? Read [how to rent an e-scooter](guide:how-to-rent).',
       ],
     },
     {

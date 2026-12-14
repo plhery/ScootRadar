@@ -10,13 +10,13 @@ const guide: Guide = {
   headline: 'E-scooters in Cologne: apps, prices, where to park and the 2027 cut to three operators',
   lede: 'To rent an e-scooter in Cologne, use the Bolt, Dott, Lime, RideMovi, Ryde or Voi app: you need a smartphone but no driving licence. Dott charges €0.30 a minute and nothing to unlock (as of 5 December 2026). Ride on the cycle path, never the pavement. In the Altstadt you can end a ride only at a marked station, and never on the Rhine bank, a bridge or in a park. KVB bans e-scooters from its trams and buses. From 1 April 2027 the city will allow only three operators and 9,999 scooters.',
   published: '2026-12-05',
-  updated: '2026-12-08',
+  updated: '2026-12-14',
   city: 'de:Köln',
   sections: [
     {
       heading: 'Which e-scooter apps work in Cologne?',
       blocks: [
-        'The city names six operators renting out e-scooters in Cologne: **Bolt**, **Dott**, **Lime**, **RideMovi**, **Ryde** and **Voi**. The [Cologne map](map:de:Köln) shows the scooters of all six. If you rode Tier here before, you now use the Dott app: Dott’s German terms name TIER Mobility SE as the company you rent from.',
+        'The city names six operators renting out e-scooters in Cologne: **Bolt**, **Dott**, **Lime**, **RideMovi**, **Ryde** and **Voi**. The [Cologne map](map:de:Köln) shows all but Ryde’s scooters, which it stopped showing in December 2026: look for them in the Ryde app. If you rode Tier here before, you now use the Dott app: Dott’s German terms name TIER Mobility SE as the company you rent from.',
         'German law lets you ride an e-scooter from 14 without a licence, and the city leaves the rental age to each operator. Dott, Bolt and Ryde rent only to over-18s under their terms; RideMovi also takes 16- and 17-year-olds if a parent registers the account for them. No law makes you wear a helmet, though experts advise one, the city says. First time? Read [how to rent an e-scooter](guide:how-to-rent).',
         'Each operator draws its own service area, and none covers the whole city. You may ride anywhere in the city, but you can end your ride only inside your app’s area.',
       ],

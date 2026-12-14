@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Hannover: Anbieter, Preise, Parkzonen und was die neuen Regeln ändern',
   lede: 'Einen E-Scooter in Hannover leihst du ab 18 und ohne Führerschein bei Bolt, Dott (früher Tier), Lime, Voi oder Ryde. Zehn Minuten kosten im Standardtarif bei Voi 2,20 € und bei Dott 2,69 € (Stand Dezember 2026); verbindlich ist bei allen der Preis in der App. In der Innenstadt parkst du auf markierten Abstellflächen, in Parks wie der Eilenriede und am Maschsee gar nicht. In Stadtbahnen und Bussen der ÜSTRA sind E-Scooter seit dem 1. April 2024 verboten, auch zusammengeklappt.',
   published: '2026-10-13',
-  updated: '2026-12-06',
+  updated: '2026-12-14',
   city: 'de:Hannover',
   sections: [
     {
@@ -18,7 +18,7 @@ const guide: Guide = {
       blocks: [
         'Laut Stadt vermieten fünf Anbieter in Hannover E-Scooter: **Bolt**, **Dott**, **Lime**, **Voi** und **Ryde**. Dott hiess früher Tier; wer Tier fuhr, nutzt heute die Dott-App. Ryde aus Norwegen ist erst seit Mai 2026 in der Stadt.',
         'Du leihst den Scooter in der App des Anbieters, laut Stadt ab 18, obwohl das Gesetz eigene E-Scooter schon ab 14 erlaubt. Schritt für Schritt: [E-Scooter mieten](guide:how-to-rent).',
-        'Wo gerade ein Scooter steht, zeigt die [Karte rund um Hannover](map:de:Hannover) für alle fünf Anbieter.',
+        'Wo gerade ein Scooter steht, zeigt die [Karte rund um Hannover](map:de:Hannover) für Bolt, Dott, Lime und Voi. Seit Dezember 2026 zeigt sie Ryde nicht mehr; seine Scooter findest du in der Ryde-App.',
         'Dotts Gebiet reicht über die Stadtgrenze hinaus bis Langenhagen, Laatzen und Garbsen.',
       ],
     },

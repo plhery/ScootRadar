@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'Hvordan leie elsparkesykkel: fra appen til du avslutter turen',
   lede: 'Å leie elsparkesykkel går slik: Du laster ned appen til operatøren, registrerer deg med mobilnummer og betalingskort, skanner QR-koden på styret og kjører, og til slutt parkerer du lovlig, avslutter turen og tar bilde av parkeringen. Ryde og Bolt leier ut fra 16 år, og Voi fra 16 i Oslo. Du betaler for å låse opp og per minutt: I Oslo tar Voi og Bolt 10 kr pluss 2,50 kr per minutt (november 2026), så ti minutter koster 35 kr. Mange byer stenger utleien om natten, Oslo hver natt fra kl. 23 til 05.',
   published: '2026-10-12',
-  updated: '2026-10-24',
+  updated: '2026-12-14',
   sections: [
     {
       heading: 'Hvordan leie elsparkesykkel? Steg for steg',
@@ -149,7 +149,7 @@ const guide: Guide = {
             '**Apper du kan leie i.** I Ruter-appen kan du leie Bolt i Oslo, og Ryde og Voi også i Bærum, Asker, Lørenskog, Lillestrøm og Rælingen. Ruter sjekker alderen din før du kan leie, du betaler enkeltturer med kort til samme pris som i operatørens app, og passene dine hos operatøren gjelder ikke der.',
           ],
         },
-        'Den 30. oktober 2026 viste kartet Voi, Bolt og Ryde i Oslo, og Ryde, Voi eller Dott i blant annet [Trondheim](map:no:Trondheim), [Stavanger](map:no:Stavanger), Kristiansand og Tromsø. I [Bergen](map:no:Bergen) viser kartet Ryde og Lime, men ikke RideMovi. [Åpne kartet](/map) og se hvem som har en sparkesykkel nær deg.',
+        'Den 30. oktober 2026 viste kartet Voi, Bolt og Ryde i Oslo, og Ryde, Voi eller Dott i blant annet [Trondheim](map:no:Trondheim), [Stavanger](map:no:Stavanger), Kristiansand og Tromsø. I [Bergen](map:no:Bergen) viser kartet Ryde, Lime og RideMovi. I Drammen, Kristiansand og Moss viser kartet ikke lenger Ryde (desember 2026); der finner du Rydes sparkesykler i Ryde-appen. [Åpne kartet](/map) og se hvem som har en sparkesykkel nær deg.',
       ],
     },
   ],

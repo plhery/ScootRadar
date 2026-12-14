@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Wuppertal: Anbieter, Preise, Parkzonen, Schwebebahn und Nordbahntrasse',
   lede: 'Einen E-Scooter in Wuppertal leihst du ohne Führerschein bei Lime, Voi, Ridemovi oder Ryde, ab 18, bei Ridemovi ab 16, wenn ein Elternteil das Konto anlegt. Zehn Minuten kosten bei Ryde laut Presse vom Juli 2026 1,80 €. In Fussgängerzonen, Parks, auf Brücken und rund um die Schwebebahnhöfe beendest du keine Fahrt. In Bussen und in der Schwebebahn der WSW sind E-Scooter seit dem 18. März 2024 verboten.',
   published: '2026-10-16',
-  updated: '2026-12-08',
+  updated: '2026-12-14',
   city: 'de:Wuppertal',
   sections: [
     {
@@ -18,7 +18,7 @@ const guide: Guide = {
       blocks: [
         'Im Oktober 2026 vermieten vier Anbieter E-Scooter in Wuppertal: **Lime** seit Oktober 2023, **Voi** seit April 2024, **Ridemovi** aus Mailand seit dem 9. Juni 2026 und **Ryde** aus Oslo seit Juli 2026. Dott und Bolt haben laut Wuppertaler Rundschau 2025 aufgehört, Dott laut Presseamt der Stadt zum 31. August 2025; Dotts Standortliste führt Wuppertal aber noch (Stand 26. Oktober 2026).',
         'Gemietet wird in der App des Anbieters, ab 18 (bei Ridemovi ab 16, wenn ein Elternteil das Konto anlegt), obwohl das Gesetz E-Scooter schon ab 14 erlaubt. Schritt für Schritt: [So mietest du einen E-Scooter](guide:how-to-rent).',
-        'Auf der [Karte von Wuppertal](map:de:Wuppertal) zeigt ScootRadar die Scooter aller vier Anbieter. Am Samstag, 24. Oktober 2026, waren es kurz nach 15 Uhr rund 950 Lime- und 1000 Voi-Scooter, die zu diesem Zeitpunkt frei waren; von Ridemovi zeigte die Karte am 24. November 2026 um 19:25 Uhr rund 990 Scooter nach der letzten Zählung.',
+        'Auf der [Karte von Wuppertal](map:de:Wuppertal) zeigt ScootRadar die Scooter von Lime, Voi und Ridemovi. Am Samstag, 24. Oktober 2026, waren es kurz nach 15 Uhr rund 950 Lime- und 1000 Voi-Scooter, die zu diesem Zeitpunkt frei waren; von Ridemovi zeigte die Karte am 24. November 2026 um 19:25 Uhr rund 990 Scooter nach der letzten Zählung. Seit Dezember 2026 zeigt die Karte Ryde nicht mehr; seine Scooter findest du in der Ryde-App.',
       ],
     },
     {
@@ -139,7 +139,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Welche E-Scooter-Apps kann ich in Wuppertal nutzen?',
-      answer: 'Die von Lime, Voi, Ridemovi und Ryde, Stand November 2026. Du musst 18 sein, bei Ridemovi 16, wenn ein Elternteil das Konto anlegt; einen Führerschein brauchst du nicht. Freie Scooter aller vier zeigt auch die [Live-Karte von Wuppertal](map:de:Wuppertal).',
+      answer: 'Die von Lime, Voi, Ridemovi und Ryde, Stand November 2026. Du musst 18 sein, bei Ridemovi 16, wenn ein Elternteil das Konto anlegt; einen Führerschein brauchst du nicht. Freie Scooter von Lime, Voi und Ridemovi zeigt auch die [Live-Karte von Wuppertal](map:de:Wuppertal), die von Ryde die Ryde-App.',
     },
     {
       question: 'Was kosten zehn Minuten E-Scooter in Wuppertal?',

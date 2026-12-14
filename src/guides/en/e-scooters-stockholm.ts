@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Stockholm: Voi, Bolt, prices and where to ride and park',
   lede: 'E-scooters in Stockholm are rented from Voi and Bolt, the only two companies with permits since 1 July 2026. To rent one, download the Voi or Bolt app, create an account, find a scooter on the app’s map and scan its QR code to unlock it. As of November 2026 a Voi costs SEK 10 to unlock and SEK 3 a minute, SEK 40 for 10 minutes; Bolt’s app shows its price before you unlock, and Bolt rents only to riders aged 18 or over. Ride on cycle lanes or the road, never on the pavement, and end your ride in one of about 700 bays or a city cycle rack. You can’t take an e-scooter into the metro, even folded.',
   published: '2026-10-25',
-  updated: '2026-10-25',
+  updated: '2026-12-14',
   city: 'se:Stockholm',
   sections: [
     {
@@ -129,7 +129,7 @@ const guide: Guide = {
       heading: 'Solna, Sundbyberg, Nacka and the rest of Sweden',
       blocks: [
         'The cap, bays and no-parking areas above are the City of Stockholm’s; its neighbours set their own terms. **Solna** has one-year agreements with Voi and Bolt, whose scooters stand at 52 marked stations (2 July 2026). **Nacka** has an agreement with Voi, for western Sicklaön up to Nacka Forum and Kvarnholmen (10 July 2026), and decided in May 2022 to charge companies SEK 1,400 a scooter a year.',
-        'Elsewhere in Sweden the map shows, among other towns, Voi and Lime in [Uppsala](map:se:Uppsala) and [Gothenburg](map:se:Göteborg), Ryde, Voi, Bolt and Lime in [Malmö](map:se:Malmö), and Voi and Bolt in Lund. **Ryde** has the largest share of Malmö’s cap, 1,000 of 2,800 scooters from 1 October 2026 (8 September 2026), and also rents in Gothenburg, whose City lists it beside Voi and Lime (October 2026). Unlike Stockholm, [Oslo](guide:oslo) stops rentals every night and [Helsinki](guide:helsinki) on weekend nights.',
+        'Elsewhere in Sweden the map shows, among other towns, Voi and Lime in [Uppsala](map:se:Uppsala) and [Gothenburg](map:se:Göteborg), Voi, Bolt and Lime in [Malmö](map:se:Malmö), and Voi and Bolt in Lund. **Ryde** has the largest share of Malmö’s cap, 1,000 of 2,800 scooters from 1 October 2026 (8 September 2026), and also rents in Gothenburg, whose City lists it beside Voi and Lime (October 2026); the map stopped showing Ryde’s scooters in December 2026, so look for them in the Ryde app. Unlike Stockholm, [Oslo](guide:oslo) stops rentals every night and [Helsinki](guide:helsinki) on weekend nights.',
       ],
     },
     {

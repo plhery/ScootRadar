@@ -10,14 +10,14 @@ const guide: Guide = {
   headline: 'E-Scooter Laatzen: Bolt, Dott und Voi zwischen Leine-Center, Messebahnhof und Leinemasch',
   lede: 'Einen E-Scooter in Laatzen leihst du ohne Führerschein, vor allem bei Bolt und Dott, laut ihren Bedingungen ab 18. Zehn Minuten kosten bei Voi 2,20 € und bei Dott 2,69 € (Stand 25. November 2026). Feste Parkflächen gibt es nicht: Du stellst am Gehwegrand ab, lässt Haltestellen, Eingänge und Rettungswege frei und beachtest die Verbotszonen der App. Im Park der Sinne fährst du nicht, und in Stadtbahn und Bus darf kein E-Scooter mit.',
   published: '2026-11-24',
-  updated: '2026-12-06',
+  updated: '2026-12-14',
   city: 'de:Laatzen',
   sections: [
     {
       heading: 'Welche E-Scooter-Anbieter gibt es in Laatzen?',
       blocks: [
         'In Laatzen vermieten **Dott**, das früher Tier hiess, und **Bolt** E-Scooter; mit beiden hat die Stadt eine Nutzungsvereinbarung (Stand August 2026). Dazu kommen **Voi**, **Lime** und **Ryde**, die alle auch in Hannover vermieten. Eine Voi-Fahrt beendest du in Laatzen nur im Norden von Alt-Laatzen (Stand 25. November 2026).',
-        'Am Mittwoch, 25. November 2026, um 5:03 Uhr zeigte die [Karte von Laatzen](map:de:Laatzen) im Stadtgebiet rund 80 Bolt-, 50 Dott- und 25 Voi-Scooter, die zu diesem Zeitpunkt frei waren, dazu Scooter von Lime und Ryde. Die meisten standen in Alt-Laatzen und Laatzen-Mitte, die von Voi alle im Norden, die meisten rund um den Bahnhof Hannover Messe/Laatzen. In Rethen waren es gut 30, in Ingeln-Oesselse keiner.',
+        'Am Mittwoch, 25. November 2026, um 5:03 Uhr zeigte die [Karte von Laatzen](map:de:Laatzen) im Stadtgebiet rund 80 Bolt-, 50 Dott- und 25 Voi-Scooter, die zu diesem Zeitpunkt frei waren, dazu Scooter von Lime und Ryde. Die meisten standen in Alt-Laatzen und Laatzen-Mitte, die von Voi alle im Norden, die meisten rund um den Bahnhof Hannover Messe/Laatzen. In Rethen waren es gut 30, in Ingeln-Oesselse keiner. Seit Dezember 2026 zeigt die Karte Ryde nicht mehr; seine Scooter findest du in der Ryde-App.',
         'Gemietet wird in der App. Schritt für Schritt: [So mietest du einen E-Scooter](guide:how-to-rent).',
       ],
     },

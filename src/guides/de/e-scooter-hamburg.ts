@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Hamburg: Anbieter, Preise, Parkverbotszonen und was im hvv gilt',
   lede: 'Einen E-Scooter in Hamburg leihst du in der App von Bolt, Dott (früher Tier), Lime, Ryde oder Voi, Voi auch in hvv switch: freien Scooter suchen, per QR-Code entsperren und ohne Führerschein losfahren; Bolt, Dott, Ryde und Voi vermieten ab 18. Voi verlangt 0,30 € pro Minute und nichts fürs Entsperren, zehn Minuten kosten also 3,00 € (Stand November 2026); bei den anderen zeigt die App den Preis, bevor du entsperrst. Du fährst auf dem Radweg, nie auf dem Gehweg. Am Jungfernstieg, am Hauptbahnhof, an der Elbphilharmonie und in Parks beendest du keine Fahrt; nimm die markierten oder digitalen Abstellflächen in der Nähe. In die U-Bahn darf kein E-Scooter.',
   published: '2026-10-24',
-  updated: '2026-12-06',
+  updated: '2026-12-14',
   city: 'de:Hamburg',
   sections: [
     {
@@ -18,7 +18,7 @@ const guide: Guide = {
       blocks: [
         'Laut der Behörde für Verkehr und Mobilitätswende (BVM) vermieten fünf Anbieter in Hamburg E-Scooter: **Bolt**, **Dott**, **Lime**, **Ryde** und **Voi**. Dott hiess früher Tier; wer Tier fuhr, nutzt heute die Dott-App. Ryde ist neu: Im Februar 2025 nannte die Stadt erst vier Anbieter.',
         'Du leihst den Scooter in der App des Anbieters; Voi buchst du auch in **hvv switch**, der Mobilitäts-App der Hochbahn, in Hamburg und Pinneberg. Bolt, Dott und Ryde vermieten laut ihren Bedingungen ab 18, Voi laut hvv switch ebenso, obwohl das Gesetz eigene E-Scooter schon ab 14 erlaubt; Limes Mindestalter zeigt dir seine App. Schritt für Schritt: [E-Scooter mieten](guide:how-to-rent).',
-        'Auf der [Karte von Hamburg](map:de:Hamburg) siehst du die freien Scooter aller fünf Anbieter.',
+        'Auf der [Karte von Hamburg](map:de:Hamburg) siehst du die freien Scooter von Bolt, Dott, Lime und Voi. Seit Dezember 2026 zeigt die Karte Ryde nicht mehr; seine Scooter findest du in der Ryde-App.',
         'Laut Vertrag dürfen alle Anbieter zusammen innerhalb des Ring 2 höchstens 5000 E-Scooter und 5000 E-Bikes aufstellen. Die Stadt teilt sie gleichmässig auf: Bei vier Anbietern nennt der Vertrag je 1250, bei fünf wären es rechnerisch je 1000. Ausserhalb gibt es keine Obergrenze, und die Stadt wünscht sich ausdrücklich Scooter in Vierteln, in denen Bus und Bahn seltener fahren.',
       ],
     },
