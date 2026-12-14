@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Los Angeles: Lime and Veo, what a ride costs, the rules, and where you can’t ride',
   lede: 'LADOT, the city’s transportation department, still lists Bird, Lime, GCOO and Veo as scooter providers in Los Angeles, but Bird shut down its rentals on 30 November 2026; our map shows Lime and Veo. Veo charges $1.25 to unlock plus 55¢ or 60¢ a minute plus tax (as of 6 December 2026); Lime shows its prices in the app. LADOT requires you to be 18, state law asks for a driving licence, scooters top out at 15 mph, and LADOT puts the sidewalk fine at $197. You can’t ride on the Venice Beach boardwalk, inside Metro stations, or on LAX’s roads, sidewalks and terminals.',
   published: '2026-10-17',
-  updated: '2026-12-06',
+  updated: '2026-12-14',
   city: 'us:ca:Los Angeles',
   sections: [
     {
@@ -46,7 +46,7 @@ const guide: Guide = {
           },
         },
         '**Metro Bike**, the county’s bike share, has classic and electric bikes; an electric one costs $1 to unlock on a single ride. A 30-day pass costs $17 and a year $150, each with rides of up to 30 minutes free ([prices](https://bikeshare.metro.net/) as of December 2026).',
-        '**Low-income riders.** LADOT makes every operator offer unlimited trips under 30 minutes, with no deposit and a cash option, to riders with incomes at or below 200% of the federal poverty line, and a way to ride without a smartphone.',
+        '**Low-income riders.** LADOT’s permit rules make every operator offer a plan with unlimited trips under 30 minutes, no deposit and a cash option, to riders with incomes at or below 200% of the federal poverty line, and a way to ride without a smartphone. LADOT’s [flyer of low-income plans](https://ladot.lacity.gov/sites/default/files/documents/ladot-dockless-mobility-low-income-plans.pdf) lists Lime Access at $1.25 for trips up to 30 minutes, with proof that you’re enrolled in a government assistance programme (read 14 December 2026). A rider told us in December 2026 that Lime Access charged them an unlock fee plus a rate per minute instead, so check the price the app shows before you ride.',
       ],
     },
     {
@@ -168,6 +168,7 @@ const guide: Guide = {
   sources: [
     { title: 'LADOT: Micromobility', url: 'https://ladot.lacity.gov/projects/transportation-services/shared-mobility/micromobility' },
     { title: 'LADOT: On-Demand Mobility Rules and Guidelines (PDF)', url: 'https://ladot.lacity.gov/sites/default/files/2026-04/final-year-two-rules-and-guidelines-updated-sla.pdf' },
+    { title: 'LADOT: Dockless Mobility low-income plans (PDF)', url: 'https://ladot.lacity.gov/sites/default/files/documents/ladot-dockless-mobility-low-income-plans.pdf' },
     { title: 'TechCrunch: Uber rival Bolt to acquire Bird and Spin assets in North American expansion, 2 December 2026', url: 'https://techcrunch.com/2026/12/02/uber-rival-bolt-to-acquire-bird-and-spin-assets-in-north-america-expansion/' },
     { title: 'Daily Bruin: Bird Scooters discontinues rental operations throughout UCLA, 1 December 2026 (archived copy)', url: 'https://web.archive.org/web/20261203231840/https://dailybruin.com/2026/12/01/bird-scooters-discontinues-rental-operations-throughout-ucla' },
     { title: 'Santa Monica Daily Press: Spin scooters go into winter hibernation pending sale, 3 December 2026', url: 'https://www.smdp.com/spin-scooters-go-into-winter-hibernation-pending-sale/' },
