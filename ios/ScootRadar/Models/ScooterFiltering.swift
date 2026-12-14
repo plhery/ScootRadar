@@ -309,6 +309,10 @@ struct ScooterProviderEntry: Identifiable, Equatable, Sendable {
     let isDown: Bool
     /// Its scooters drawn faded in view where they were last seen, counted apart; nil without any.
     var faded: Faded? = nil
+    /// It rents scooters in view, but ScootRadar no longer shows them there (meta.unsupported), as Ryde in Umeå: last
+    /// in the dock, greyed, without a count and with an info symbol, never a filter nor selected, and a tap says why;
+    /// in the filter sheet a greyed row, "No longer shown here".
+    var isUnsupported = false
 
     var id: String { provider.id }
 
@@ -349,6 +353,41 @@ struct ScooterProviderEntry: Identifiable, Equatable, Sendable {
     /// "Bird: not sharing data right now", the accessibility label of a down chip.
     var downLabel: String {
         String(format: String(localized: "%@: not sharing data right now"), provider.name)
+    }
+
+    /// The entry of a provider ScootRadar no longer shows here: nothing counted, nothing to filter.
+    static func unsupported(_ provider: ScooterProvider) -> ScooterProviderEntry {
+        ScooterProviderEntry(
+            provider: provider, count: 0, isEnabled: false, isSelected: false, isDown: false, isUnsupported: true
+        )
+    }
+
+    /// "Ryde: no longer shown here", the accessibility label of the chip of a provider ScootRadar no longer shows here.
+    var unsupportedLabel: String {
+        String(format: String(localized: "%@: no longer shown here"), provider.name)
+    }
+}
+
+/// What a tap on the chip of a provider ScootRadar no longer shows here opens: why, in an alert with OK.
+struct ScooterUnsupportedExplanation: Identifiable, Equatable, Sendable {
+    let provider: ScooterProvider
+
+    var id: String { provider.id }
+
+    /// "Ryde isn’t shown here".
+    var title: String {
+        String(format: String(localized: "%@ isn’t shown here"), provider.name)
+    }
+
+    /// That ScootRadar can no longer show the provider's scooters here, and that its own app still does.
+    var message: String {
+        String(
+            format: String(
+                localized: "Unfortunately, ScootRadar can no longer show %1$@’s scooters in this area. You can still find them in the %2$@ app."
+            ),
+            provider.name,
+            provider.name
+        )
     }
 }
 

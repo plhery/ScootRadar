@@ -1307,6 +1307,10 @@ struct ScooterResponseMetadata: Sendable {
     /// The feeds in view whose operator says their season is over, as Whoosh
     /// for Astana each winter: "kazakhstan:whoosh_kz_nqz".
     let seasonOver: Set<String>
+    /// The providers that rent scooters in the answer's box but that ScootRadar no longer shows there, in catalogue
+    /// order, as Ryde in the 64 towns its bridge read until 14 December 2026: the dock lists each greyed out,
+    /// without a count, and a tap on it says why. Those this build does not know are left out.
+    let unsupported: [ScooterProvider]
 
     init(
         partial: Bool,
@@ -1329,7 +1333,8 @@ struct ScooterResponseMetadata: Sendable {
         parkingStatus: String? = nil,
         expiresAt: String? = nil,
         parkingExpiresAt: String? = nil,
-        seasonOver: Set<String> = []
+        seasonOver: Set<String> = [],
+        unsupported: [ScooterProvider] = []
     ) {
         self.partial = partial
         self.stale = stale
@@ -1352,6 +1357,7 @@ struct ScooterResponseMetadata: Sendable {
         self.expiresAt = expiresAt
         self.parkingExpiresAt = parkingExpiresAt
         self.seasonOver = seasonOver
+        self.unsupported = unsupported
     }
 }
 
@@ -1427,8 +1433,15 @@ extension ScooterResponseMetadataPayload {
             parkingStatus: parkingStatus?.rawValue,
             expiresAt: expiresAt,
             parkingExpiresAt: parkingExpiresAt,
-            seasonOver: Set(seasonOver ?? [])
+            seasonOver: Set(seasonOver ?? []),
+            unsupported: Self.knownProviders(unsupported)
         )
+    }
+
+    /// The providers of `keys` this build knows, in catalogue order.
+    private static func knownProviders(_ keys: [String]?) -> [ScooterProvider] {
+        let named = Set((keys ?? []).compactMap(ScooterProvider.init(rawValue:)))
+        return ScooterProvider.allCases.filter(named.contains)
     }
 }
 
@@ -2210,11 +2223,18 @@ struct ScooterProviderHealth: Equatable, Sendable {
 
     /// `inView` holds the providers with a scooter in view in the loaded data, before
     /// the rider's own filters. One failed city feed does not make a provider down
-    /// while its scooters from other feeds are on the map.
-    init(failedSources: [String], operating: [ScooterProvider], inView: Set<ScooterProvider>) {
+    /// while its scooters from other feeds are on the map. A provider ScootRadar no
+    /// longer shows here (`unsupported`) is never down, and the areas the server lists
+    /// for it as `unsupported:<area id>` are no failure at all.
+    init(
+        failedSources: [String],
+        operating: [ScooterProvider],
+        inView: Set<ScooterProvider>,
+        unsupported: Set<ScooterProvider> = []
+    ) {
         var failed = Set<ScooterProvider>()
         var hasUnknownFailures = false
-        for source in failedSources {
+        for source in failedSources where !Self.isUnsupportedArea(source) {
             if let provider = Self.provider(forSource: source) {
                 failed.insert(provider)
             } else {
@@ -2223,9 +2243,16 @@ struct ScooterProviderHealth: Equatable, Sendable {
         }
         let operating = Set(operating)
         downProviders = ScooterProvider.allCases.filter {
-            failed.contains($0) && operating.contains($0) && !inView.contains($0)
+            failed.contains($0) && operating.contains($0) && !inView.contains($0) && !unsupported.contains($0)
         }
         self.hasUnknownFailures = hasUnknownFailures
+    }
+
+    /// An entry of `failedSources` that names the area of a provider ScootRadar no longer shows, as
+    /// "unsupported:ryde_app_se_umea": the server lists them for the apps built before `meta.unsupported`, which then
+    /// show the provider as not sharing data. No feed of theirs failed.
+    static func isUnsupportedArea(_ source: String) -> Bool {
+        source.hasPrefix("unsupported:")
     }
 
     /// The provider behind an entry of `failedSources`. An id can carry its
@@ -2291,6 +2318,9 @@ struct ScooterDockSummary: Equatable, Sendable {
     /// Every provider in the viewport is down: the notice that says so explains the
     /// empty map, which is then neither live nor merely empty.
     var everyProviderDown = false
+    /// No provider operates in the viewport but those ScootRadar no longer shows here, as Ryde in Umeå: the notice
+    /// that says so explains the empty map, as where every provider is down.
+    var everyProviderUnsupported = false
     /// The apps whose scooters are drawn faded in view where they were last seen, in catalogue order:
     /// the status line says whose they are, and whether new positions are on their way.
     var fadedApps: [ScooterFadedApp] = []
@@ -2328,7 +2358,7 @@ struct ScooterDockSummary: Equatable, Sendable {
         // groups a wide view leaves idle: the line says so rather than "Live" over them.
         if let line = ScooterLastSeenLine(fadedApps) { return .lastSeen(line) }
         // "Live", or an age, would be of no scooters at all.
-        if everyProviderDown { return nil }
+        if everyProviderDown || everyProviderUnsupported { return nil }
 
         if age < ScooterDockStatus.liveWindow { return .live }
         if age < 3_600 { return .updatedMinutesAgo(Int(age / 60)) }
@@ -2577,6 +2607,8 @@ enum ScooterDockNotice: Hashable, Identifiable, Sendable {
     case season(ScooterSeasonalPause.Active)
     /// Named providers, in catalogue order; never empty.
     case providersDown([ScooterProvider])
+    /// The providers ScootRadar no longer shows here, where no other operates, in catalogue order; never empty.
+    case providersUnsupported([ScooterProvider])
     /// Only sources that belong to no known provider failed.
     case someProvidersDown
     case truncated(shown: Int, total: Int)
@@ -2589,6 +2621,7 @@ enum ScooterDockNotice: Hashable, Identifiable, Sendable {
         switch self {
         case .curfew: "moon.fill"
         case .season: "calendar"
+        case .providersUnsupported: "info.circle"
         default: "exclamationmark.triangle"
         }
     }
@@ -2644,6 +2677,16 @@ enum ScooterDockNotice: Hashable, Identifiable, Sendable {
             )
         case .someProvidersDown:
             String(localized: "Some providers aren’t sharing data right now.")
+        case let .providersUnsupported(providers) where providers.count == 1:
+            String(format: String(localized: "ScootRadar no longer shows %@ here."), providers[0].name)
+        case let .providersUnsupported(providers) where providers.count == 2:
+            String(
+                format: String(localized: "ScootRadar no longer shows %1$@ and %2$@ here."),
+                providers[0].name,
+                providers[1].name
+            )
+        case .providersUnsupported:
+            String(localized: "ScootRadar no longer shows some providers here.")
         case let .truncated(shown, total):
             String(
                 format: String(localized: "Showing %1$@ of %2$@ — zoom in to see all"),
@@ -2658,7 +2701,8 @@ enum ScooterDockNotice: Hashable, Identifiable, Sendable {
     }
 
     /// A night ban first, as some operators keep listing their scooters through
-    /// it, then the season, providers down, truncation and parking. A pause until
+    /// it, then the season, the providers no longer shown here where no other
+    /// operates (`unsupported`), providers down, truncation and parking. A pause until
     /// the streets are clear has no end to wait for: it gives way once
     /// `scootersInView`, whatever the filters hide. So does a season its
     /// operators have closed: they say when it opens again. With Parking spots
@@ -2668,6 +2712,7 @@ enum ScooterDockNotice: Hashable, Identifiable, Sendable {
         curfew: RentalCurfew.Active? = nil,
         season: ScooterSeasonalPause.Active? = nil,
         scootersInView: Bool = false,
+        unsupported: [ScooterProvider] = [],
         health: ScooterProviderHealth,
         metadata: ScooterResponseMetadata,
         shownCount: Int,
@@ -2682,6 +2727,9 @@ enum ScooterDockNotice: Hashable, Identifiable, Sendable {
             case .clear where scootersInView, .seasonOver where scootersInView: break
             default: notices.append(.season(season))
             }
+        }
+        if !unsupported.isEmpty {
+            notices.append(.providersUnsupported(unsupported))
         }
         if !health.downProviders.isEmpty {
             notices.append(.providersDown(health.downProviders))

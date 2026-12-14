@@ -7786,3 +7786,274 @@ extension ScooterMapModelTests {
                        ["platform": "ios", "result": "both"])
     }
 }
+
+/// The providers ScootRadar no longer shows in an area (meta.unsupported), as Ryde in the 64 towns read through its
+/// bridge until 14 December 2026: greyed in the dock and the Filters, never a filter, never down.
+extension ScooterMapModelTests {
+    /// Umeå, where Ryde was the only operator, read through the Mac's bridge: outside coverage since.
+    private var umeaRegion: MKCoordinateRegion {
+        MKCoordinateRegion(
+            center: CLLocationCoordinate2D(latitude: 63.8258, longitude: 20.263),
+            span: MKCoordinateSpan(latitudeDelta: 0.01, longitudeDelta: 0.01)
+        )
+    }
+
+    /// Göteborg, where Voi and Lime run besides Ryde.
+    private var goteborgRegion: MKCoordinateRegion {
+        MKCoordinateRegion(
+            center: CLLocationCoordinate2D(latitude: 57.70169, longitude: 11.98838),
+            span: MKCoordinateSpan(latitudeDelta: 0.01, longitudeDelta: 0.01)
+        )
+    }
+
+    /// The answer the server gives there: Ryde named, and its area in failedSources for the apps built before.
+    private func rydeUnsupportedResponse(_ vehicles: [Scooter] = [], area: String, failed: [String] = []) -> ScooterResponse {
+        ScooterResponse(vehicles: vehicles, meta: ScooterResponseMetadata(
+            partial: !failed.isEmpty, failedSources: failed + ["unsupported:\(area)"], unsupported: [.ryde]
+        ))
+    }
+
+    /// Where Ryde was the only operator the dock no longer offers the closest covered cities: it counts none, says
+    /// that ScootRadar no longer shows Ryde here, without "Live" or the hint to look elsewhere, and lists Ryde greyed.
+    /// Ryde is no filter there, and isn't down: its area in failedSources is no failure either.
+    func testWhereEveryProviderIsNoLongerShownTheDockSaysSoInsteadOfOutsideCoverage() async {
+        let api = StubScooterAPI(response: rydeUnsupportedResponse(area: "ryde_app_se_umea"))
+        let model = makeModel(api: api)
+        model.updateViewport(umeaRegion, zoom: 16)
+        let loaded = await waitUntil { await api.snapshot().calls == 1 && model.lastUpdated != nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+
+        XCTAssertEqual(model.availableProviders, [])
+        XCTAssertEqual(model.unsupportedProviders, [.ryde])
+        XCTAssertEqual(model.providerHealth, .healthy)
+        XCTAssertTrue(model.allProvidersSelected)
+        XCTAssertEqual(model.dockNotices, [.providersUnsupported([.ryde])])
+        guard case let .summary(summary) = model.dock else { return XCTFail("Expected the dock summary, not \(model.dock)") }
+        XCTAssertEqual(summary.count, 0)
+        XCTAssertEqual(summary.notices, [.providersUnsupported([.ryde])])
+        XCTAssertEqual(summary.chips, [.unsupported(.ryde)])
+        XCTAssertTrue(summary.everyProviderUnsupported)
+        XCTAssertFalse(summary.everyProviderDown)
+        XCTAssertNil(summary.hint)
+        XCTAssertNil(summary.status())
+        XCTAssertEqual(
+            ScooterDockNotice.providersUnsupported([.ryde]).text,
+            String(format: String(localized: "ScootRadar no longer shows %@ here."), "Ryde")
+        )
+
+        // The Filters list Ryde alone, greyed, with nothing to tick; the rider's filters leave it as it is.
+        XCTAssertEqual(model.filterProviderGroups, [ScooterProviderGroup(kind: .scooter, entries: [.unsupported(.ryde)],
+                                                                         showsHeading: false)])
+        model.showProviders([.voi])
+        XCTAssertEqual(model.dockChips, [.unsupported(.ryde)])
+        XCTAssertTrue(model.allProvidersSelected)
+        guard case .summary = model.dock else { return XCTFail("Expected the dock summary with a filter") }
+
+        // Bikes alone: no scooter of anyone's, so nothing to say of Ryde's.
+        model.chooseVehicles(.bikes)
+        XCTAssertEqual(model.unsupportedProviders, [])
+        XCTAssertFalse(model.dockNotices.contains(.providersUnsupported([.ryde])))
+    }
+
+    /// The same view in an answer that does not name Ryde, as before the server knew it, is outside coverage, and its
+    /// area in failedSources does not make "Some providers aren't sharing data" either.
+    func testAnAnswerThatNamesNoProviderNoLongerShownLeavesTheTownOutsideCoverage() async {
+        let api = StubScooterAPI(response: ScooterResponse(vehicles: [], meta: ScooterResponseMetadata(
+            partial: false, failedSources: ["unsupported:ryde_app_se_umea"]
+        )))
+        let model = makeModel(api: api)
+        model.updateViewport(umeaRegion, zoom: 16)
+        let loaded = await waitUntil { await api.snapshot().calls == 1 && model.lastUpdated != nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+
+        XCTAssertEqual(model.unsupportedProviders, [])
+        XCTAssertEqual(model.providerHealth, .healthy)
+        XCTAssertEqual(model.dockNotices, [])
+        guard case .outsideCoverage = model.dock else { return XCTFail("Expected outside coverage, not \(model.dock)") }
+    }
+
+    /// Where Voi and Lime run too, Ryde's greyed chip comes last, after the down ones and those counted, without a
+    /// notice. It is never selected, ticked or counted in All, and the Filters list it last among the scooters'.
+    func testAProviderNoLongerShownBesideOthersIsTheLastChipAndNoFilter() async {
+        let vehicles = [
+            scooter(id: "voi", provider: "voi", latitude: 57.7017, longitude: 11.9884),
+            scooter(id: "lime-one", provider: "lime", latitude: 57.7018, longitude: 11.9883),
+            scooter(id: "lime-two", provider: "lime", latitude: 57.7016, longitude: 11.9885),
+        ]
+        let api = StubScooterAPI(response: rydeUnsupportedResponse(vehicles, area: "ryde_app_se_goteborg"))
+        let model = makeModel(api: api)
+        model.updateViewport(goteborgRegion, zoom: 16)
+        let loaded = await waitUntil { await api.snapshot().calls == 1 && model.lastUpdated != nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+
+        XCTAssertEqual(model.unsupportedProviders, [.ryde])
+        XCTAssertFalse(model.availableProviders.contains(.ryde))
+        XCTAssertFalse(model.filterProviders.contains { $0.provider == .ryde })
+        XCTAssertEqual(model.providerHealth, .healthy)
+        XCTAssertEqual(model.dockNotices, [])
+
+        let chips = model.dockChips
+        XCTAssertEqual(chips.prefix(2).map(\.provider), [.lime, .voi])
+        XCTAssertEqual(chips.last, .unsupported(.ryde))
+        XCTAssertEqual(chips.filter(\.isUnsupported).map(\.provider), [.ryde])
+        guard case let .summary(summary) = model.dock else { return XCTFail("Expected the dock summary") }
+        XCTAssertEqual(summary.chips.last, .unsupported(.ryde))
+        XCTAssertFalse(summary.everyProviderUnsupported)
+        XCTAssertEqual(summary.notices, [])
+        XCTAssertNotNil(summary.status())
+
+        // A filter selects Voi alone: Ryde stays greyed, never selected nor counted in All.
+        model.showProviders([.voi])
+        XCTAssertFalse(model.allProvidersSelected)
+        XCTAssertEqual(model.dockChips.filter(\.isSelected).map(\.provider), [.voi])
+        XCTAssertEqual(model.dockChips.last, .unsupported(.ryde))
+        model.showAllProviders()
+        XCTAssertTrue(model.allProvidersSelected)
+
+        let groups = model.filterProviderGroups
+        XCTAssertEqual(groups.count, 1)
+        XCTAssertEqual(groups[0].entries.last, .unsupported(.ryde))
+        XCTAssertEqual(groups[0].entries.filter(\.isUnsupported).count, 1)
+
+        // With Both, the scooters' list ends with Ryde, and the bikes' has none of it.
+        model.chooseVehicles(.both)
+        let both = model.filterProviderGroups
+        XCTAssertEqual(both.first?.kind, .scooter)
+        XCTAssertEqual(both.first?.entries.last, .unsupported(.ryde))
+        XCTAssertFalse(both.dropFirst().contains { $0.entries.contains(where: \.isUnsupported) })
+        model.chooseVehicles(.scooters)
+
+        // Far from the answer's box, before the next answer, nothing is said of Ryde.
+        model.viewport = GeoBounds(south: 59.32, west: 18.05, north: 59.34, east: 18.08)
+        XCTAssertEqual(model.unsupportedProviders, [])
+        XCTAssertFalse(model.dockChips.contains(where: \.isUnsupported))
+    }
+
+    /// Down chips lead, those counted follow, and the greyed one is last.
+    func testTheGreyedChipComesAfterTheDownOnesAndThoseCounted() async {
+        let api = StubScooterAPI(response: ScooterResponse(
+            vehicles: [scooter(id: "lime", provider: "lime")],
+            meta: ScooterResponseMetadata(partial: true, failedSources: ["national:bird_zurich", "unsupported:ryde_app_x"],
+                                          unsupported: [.ryde])
+        ))
+        let model = makeModel(api: api)
+        model.updateViewport(zurichRegion, zoom: 16)
+        let loaded = await waitUntil { await api.snapshot().calls == 1 && model.lastUpdated != nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+
+        XCTAssertEqual(model.providerHealth, ScooterProviderHealth(downProviders: [.bird], hasUnknownFailures: false))
+        XCTAssertEqual(model.dockNotices, [.providersDown([.bird])])
+        let chips = model.dockChips
+        XCTAssertEqual(chips.prefix(2).map(\.provider), [.bird, .lime])
+        XCTAssertTrue(chips[0].isDown)
+        XCTAssertEqual(chips.last, .unsupported(.ryde))
+        XCTAssertFalse(chips.dropLast().contains(where: \.isUnsupported))
+    }
+
+    /// The list is the server's alone: a provider the catalog of this build lists in view that the server names as
+    /// no longer shown there is greyed, not counted, filtered or down, as an operator added to the list later would be.
+    func testAProviderTheServerNamesNoLongerShownIsGreyedWhereThisBuildsCatalogListsIt() async {
+        let api = StubScooterAPI(response: ScooterResponse(
+            vehicles: [scooter(id: "lime", provider: "lime")],
+            meta: ScooterResponseMetadata(partial: true, failedSources: ["unsupported:bird_zurich", "national:bird_zurich"],
+                                          unsupported: [.bird])
+        ))
+        let model = makeModel(api: api)
+        model.updateViewport(zurichRegion, zoom: 16)
+        let loaded = await waitUntil { await api.snapshot().calls == 1 && model.lastUpdated != nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+
+        XCTAssertTrue(ScooterProviderCoverage.providers(in: model.viewport).contains(.bird))
+        XCTAssertFalse(model.availableProviders.contains(.bird))
+        XCTAssertEqual(model.providerHealth, .healthy)
+        XCTAssertEqual(model.dockNotices, [])
+        XCTAssertEqual(model.dockChips.last, .unsupported(.bird))
+        XCTAssertEqual(model.dockChips.filter { $0.provider == .bird }.count, 1)
+    }
+
+    /// `unsupported_view` once an app start for each provider whose greyed chip the dock shows, and `unsupported_open`
+    /// at each tap, which opens the explanation.
+    func testTheGreyedChipIsCountedOnceShownAndAtEachTap() {
+        var events: [String: [[String: String]]] = [:]
+        ScooterAnalytics.shared.dataObserver = { name, data in
+            if let name, name.hasPrefix("unsupported_") { events[name, default: []].append(data) }
+        }
+        defer { ScooterAnalytics.shared.dataObserver = nil }
+        let model = makeModel(api: StubScooterAPI(response: ScooterResponse(vehicles: [])))
+
+        model.noteUnsupportedChipShown(.ryde)
+        model.noteUnsupportedChipShown(.ryde)
+        model.noteUnsupportedChipShown(.bird)
+        XCTAssertEqual(events["unsupported_view"], [
+            ["platform": "ios", "provider": "ryde"], ["platform": "ios", "provider": "bird"]
+        ])
+
+        XCTAssertNil(model.unsupportedExplanation)
+        model.explainUnsupported(.ryde)
+        XCTAssertEqual(model.unsupportedExplanation, ScooterUnsupportedExplanation(provider: .ryde))
+        model.unsupportedExplanation = nil
+        model.explainUnsupported(.ryde)
+        XCTAssertEqual(events["unsupported_open"], [
+            ["platform": "ios", "provider": "ryde"], ["platform": "ios", "provider": "ryde"]
+        ])
+
+        let explanation = ScooterUnsupportedExplanation(provider: .ryde)
+        XCTAssertEqual(explanation.title, String(format: String(localized: "%@ isn’t shown here"), "Ryde"))
+        XCTAssertEqual(explanation.message.components(separatedBy: "Ryde").count, 3)
+        XCTAssertEqual(ScooterProviderEntry.unsupported(.ryde).unsupportedLabel,
+                       String(format: String(localized: "%@: no longer shown here"), "Ryde"))
+    }
+
+    /// The dock draws its greyed chip, in the phone's row and the panel's list, with the notice, at every size, and
+    /// the Filters their greyed row, in a window as the sheet is: ImageRenderer draws no scroll view.
+    func testTheDockDrawsTheGreyedChipWhereEveryProviderIsNoLongerShown() async throws {
+        let api = StubScooterAPI(response: rydeUnsupportedResponse(area: "ryde_app_se_umea"))
+        let model = makeModel(api: api)
+        model.updateViewport(umeaRegion, zoom: 16)
+        let loaded = await waitUntil { await api.snapshot().calls == 1 && model.lastUpdated != nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+        assertRenders(ScooterControlDock(model: model), "every provider no longer shown")
+        assertRenders(ScooterControlDock(model: model, layout: .panel), "every provider no longer shown, panel")
+        let filters = try window(showing: ScooterFilterSheet(model: model))
+        defer { filters.isHidden = true }
+        try await Task.sleep(for: .milliseconds(300))
+        XCTAssertEqual(model.filterProviderGroups.last?.entries.last, .unsupported(.ryde))
+    }
+
+    /// Jyväskylä's season, Voi's from 3 November until the streets are clear, is not said while Ryde, no longer shown
+    /// there, runs in the view, as on the website: it may run through the winter. Ryde's chip still comes after Voi's.
+    func testNoSeasonIsSaidWhileAProviderNoLongerShownRunsInTheView() async throws {
+        let clock = TestClock()
+        clock.now = try XCTUnwrap(ISO8601DateFormatter().date(from: "2026-12-14T12:00:00Z"))
+        let formatter = ISO8601DateFormatter()
+        func response(unsupported: [ScooterProvider]) -> ScooterResponse {
+            ScooterResponse(vehicles: [], meta: ScooterResponseMetadata(
+                partial: false,
+                failedSources: unsupported.isEmpty ? [] : ["unsupported:ryde_app_fi_jyvaskyla"],
+                generatedAt: formatter.string(from: clock.now),
+                refreshAfterSeconds: 60,
+                expiresAt: formatter.string(from: clock.now.addingTimeInterval(300)),
+                unsupported: unsupported
+            ))
+        }
+        let api = StubScooterAPI(response: response(unsupported: []))
+        let model = makeModel(api: api, clock: clock)
+        model.updateViewport(MKCoordinateRegion(
+            center: CLLocationCoordinate2D(latitude: 62.24067, longitude: 25.7444),
+            span: MKCoordinateSpan(latitudeDelta: 0.01, longitudeDelta: 0.01)
+        ), zoom: 16)
+        let loaded = await waitUntil { await api.snapshot().calls == 1 && model.lastUpdated != nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+        XCTAssertEqual(
+            model.dockNotices, [.season(ScooterSeasonalPause.Active(city: "Jyväskylä", back: .clear(from: "11-03")))]
+        )
+
+        await api.setResponse(response(unsupported: [.ryde]))
+        model.refresh()
+        let named = await waitUntil { await api.snapshot().calls == 2 && !model.isLoading && model.unsupportedProviders == [.ryde] }
+        XCTAssertTrue(named)
+        XCTAssertEqual(model.dockNotices, [])
+        XCTAssertTrue(model.availableProviders.contains(.voi))
+        XCTAssertEqual(model.dockChips.last, .unsupported(.ryde))
+    }
+}

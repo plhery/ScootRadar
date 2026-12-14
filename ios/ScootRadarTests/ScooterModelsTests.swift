@@ -1034,6 +1034,93 @@ extension ScooterModelsTests {
         XCTAssertNil(ScooterProviderHealth.provider(forSource: "national"))
     }
 
+    /// The answer names the providers ScootRadar no longer shows in its box (meta.unsupported), as Ryde in Umeå since
+    /// 14 December 2026, and lists their areas in failedSources as `unsupported:<area id>` for the apps built before:
+    /// this one takes those this build knows, in catalogue order, and never counts them as down nor their areas as
+    /// failures.
+    func testProvidersNoLongerShownHereAreReadFromTheAnswerAndAreNeverDown() throws {
+        let payload = try JSONDecoder().decode(ScooterResponseMetadataPayload.self, from: Data(#"""
+        {"partial": false, "stale": false, "failedSources": ["unsupported:ryde_app_se_umea"], "sources": {},
+         "generatedAt": "2026-12-14T12:00:00.000Z", "unsupported": ["ryde", "an_operator_of_later", "lime"],
+         "truncated": false, "totalVehicles": 0, "mode": "vehicles"}
+        """#.utf8))
+        XCTAssertEqual(payload.model.unsupported, [.lime, .ryde])
+        let without = try JSONDecoder().decode(ScooterResponseMetadataPayload.self, from: Data(#"""
+        {"partial": false, "stale": false, "failedSources": [], "sources": {},
+         "generatedAt": "2026-12-14T12:00:00.000Z", "truncated": false, "totalVehicles": 0, "mode": "vehicles"}
+        """#.utf8))
+        XCTAssertEqual(without.model.unsupported, [])
+        XCTAssertEqual(ScooterResponseMetadata(partial: false, failedSources: []).unsupported, [])
+
+        // Its areas are no failure, not even of a provider nobody can name.
+        XCTAssertTrue(ScooterProviderHealth.isUnsupportedArea("unsupported:ryde_app_se_umea"))
+        XCTAssertFalse(ScooterProviderHealth.isUnsupportedArea("sweden:ryde_se_stockholm"))
+        XCTAssertEqual(
+            ScooterProviderHealth(failedSources: ["unsupported:ryde_app_se_umea"], operating: [.ryde], inView: []),
+            .healthy
+        )
+        XCTAssertEqual(
+            ScooterProviderHealth(
+                failedSources: ["unsupported:ryde_app_se_goteborg", "unsupported:an_area_of_later", "voi_se_app_5"],
+                operating: [.voi, .lime, .ryde],
+                inView: [.lime]
+            ),
+            ScooterProviderHealth(downProviders: [.voi], hasUnknownFailures: false)
+        )
+        // A provider no longer shown here isn't down, even where a feed of its failed.
+        XCTAssertEqual(
+            ScooterProviderHealth(
+                failedSources: ["ryde_no_oslo", "voi_no_oslo"], operating: [.voi, .ryde], inView: [], unsupported: [.ryde]
+            ),
+            ScooterProviderHealth(downProviders: [.voi], hasUnknownFailures: false)
+        )
+    }
+
+    /// Where no other operator runs, the dock says which providers ScootRadar no longer shows, with an info symbol,
+    /// before any that is down; the status line says nothing of an empty map then.
+    func testTheDockSaysWhichProvidersAreNoLongerShownWhereNoOtherOperates() {
+        let metadata = ScooterResponseMetadata(partial: false, failedSources: [], unsupported: [.ryde])
+        XCTAssertEqual(
+            ScooterDockNotice.notices(unsupported: [.ryde], health: .healthy, metadata: metadata, shownCount: 0),
+            [.providersUnsupported([.ryde])]
+        )
+        XCTAssertEqual(
+            ScooterDockNotice.notices(health: .healthy, metadata: metadata, shownCount: 0),
+            []
+        )
+        XCTAssertEqual(
+            ScooterDockNotice.notices(
+                unsupported: [.ryde],
+                health: ScooterProviderHealth(downProviders: [], hasUnknownFailures: true),
+                metadata: metadata,
+                shownCount: 0
+            ),
+            [.providersUnsupported([.ryde]), .someProvidersDown]
+        )
+
+        let one = ScooterDockNotice.providersUnsupported([.ryde]).text
+        let two = ScooterDockNotice.providersUnsupported([.lime, .ryde]).text
+        let some = ScooterDockNotice.providersUnsupported([.bird, .lime, .ryde]).text
+        XCTAssertEqual(one, String(format: String(localized: "ScootRadar no longer shows %@ here."), "Ryde"))
+        XCTAssertEqual(
+            two, String(format: String(localized: "ScootRadar no longer shows %1$@ and %2$@ here."), "Lime", "Ryde")
+        )
+        XCTAssertEqual(some, String(localized: "ScootRadar no longer shows some providers here."))
+        XCTAssertEqual(Set([one, two, some]).count, 3)
+        XCTAssertEqual(ScooterDockNotice.providersUnsupported([.ryde]).systemImage, "info.circle")
+
+        let summary = ScooterDockSummary(
+            count: 0, countContext: .onThisMap, lastUpdated: Date(), refreshFailure: nil, isOverview: false,
+            isDelayed: false, notices: [.providersUnsupported([.ryde])], hint: nil, chips: [.unsupported(.ryde)],
+            everyProviderUnsupported: true
+        )
+        XCTAssertNil(summary.status())
+        let entry = ScooterProviderEntry.unsupported(.ryde)
+        XCTAssertTrue(entry.isUnsupported)
+        XCTAssertFalse(entry.isDown || entry.isEnabled || entry.isSelected)
+        XCTAssertEqual(entry.count, 0)
+    }
+
     func testDockNoticesNameProvidersThenTruncationThenParking() {
         let metadata = ScooterResponseMetadata(
             partial: true, failedSources: ["bird_zurich"], truncated: true,
