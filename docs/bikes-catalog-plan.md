@@ -1162,8 +1162,10 @@ Heidenau (26 bikes), a town no rider asked for that week, are left out.
 The eight brands of release 1.5.10 (Desk [713], [716] and [721]: "Held for the next release" above), switched on in one
 push on 15 December 2026, once both apps' 1.5.10 were live: Android on Google Play on 14 December (version code 24),
 iPhone in the App Store from 18:52 UTC on 14 December. The entries are those planned on 13 December, each `bikesOnly`,
-in a scooter town already on the map; the cache took them with its first deploy after 17:15 UTC, when the measurement
-of its event-loop holds ended. Read at 05:10 UTC on the 15th through the cache's reader: 7,075 bikes.
+in a scooter town already on the map. The cache took them with the switch itself, at 04:28 UTC on the 15th, though its
+commit said `[skip cd]`: the deploy holds the cache back only when every commit since its last deploy says so, and two
+app commits since did not (DEPLOY.md). Read at 05:10 UTC through the cache's reader, before that deploy: 7,075 bikes; on
+the live cache at 04:32 UTC, all eight `ok`, HSL's paused.
 
 | Provider | Town | Read as | Bikes | Stations (renting) |
 | --- | --- | --- | ---: | ---: |
