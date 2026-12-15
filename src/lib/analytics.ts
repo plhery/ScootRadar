@@ -22,7 +22,8 @@ export type AnalyticsEvent =
   | 'invite_view' | 'invite_install' | 'invite_dismiss' | 'invite_never'
   // A provider ScootRadar no longer shows in the view (data/unsupported-providers.json): its greyed chip shown, once
   // a visit for each provider, and tapped for why, each time; with the provider.
-  | 'unsupported_view' | 'unsupported_open' | 'not_yet_view' | 'not_yet_open';
+  | 'unsupported_view' | 'unsupported_open' | 'not_yet_view' | 'not_yet_open'
+  | 'departed_view' | 'departed_open' | 'on_break_view' | 'on_break_open';
 export interface AnalyticsData {
   provider?: string; enabled?: boolean; source?: 'quick' | 'filters';
   value?: number; count?: number; result?: string; style?: string;

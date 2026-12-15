@@ -845,6 +845,15 @@ svg {
 .chip-info {
   color: var(--ink-3);
 }
+/* A provider gone from here (👋) or on a seasonal break (☃️): greyed as above, with the emoji in place of the info
+   icon, at about its size. */
+.chip-away {
+  font-size: 13px;
+  line-height: 1;
+}
+.provider-unsupported .chip-away {
+  font-size: 17px;
+}
 
 /* Cards take the place of the count and the chips: a selected scooter, or
    the reason there is nothing to show. */

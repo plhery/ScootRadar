@@ -46,7 +46,7 @@ import {
 } from '@/lib/clientParams';
 import { nearestCoveredCities, type NearbyCoveredCity } from '@/lib/coveredCities';
 import { providerForFailedSource, providerHealth, providersInView } from '@/lib/dataHealth';
-import { dockIssue, dockModel, originInViewport, type DockInput, type UnshownProvider } from '@/lib/dockModel';
+import { dockIssue, dockModel, originInViewport, providersAway, type DockInput, type UnshownProvider } from '@/lib/dockModel';
 import { activeCurfew } from '@/lib/rentalCurfews';
 import { ruleInForce, ruleShape, ruleZonesInView, visibleRules } from '@/lib/ruleZones';
 import { useI18n } from '@/lib/i18n';
@@ -986,14 +986,23 @@ export default function Home() {
     if (walkedBack) endWalk();
   }, [endWalk, walkedBack]);
 
-  // The apps that run in the view, by the catalogs once they are in, and until then by the answer for the view.
-  // Worked out again only when the view or the answer changes: the page renders far more often, and the catalogs
-  // hold hundreds of systems.
-  const availableProviders = useMemo(() => viewportBounds
-    ? [...new Set([...coverage ? coverage.providersForViewport(viewportBounds, modeKinds(vehicleMode)) : responseMeta?.availableProviders ?? [],
-      ...viewportData.presentProviders])]
-    : Object.keys(PROVIDERS),
-  [coverage, responseMeta?.availableProviders, vehicleMode, viewportBounds, viewportData.presentProviders]);
+  // The providers that left the view's town within about a month (👋, as Bird Zürich on 7 December 2026) or put their
+  // scooters away for the season there (☃️), by the answer (meta.departed, meta.onBreak): listed greyed with the emoji
+  // rather than with none, unless they have scooters in view after all. Scooters' alone, so none with bikes alone chosen.
+  const awayProviders = useMemo(() => vehicleMode === 'bike' || !viewportBounds
+    ? []
+    : providersAway({ departed: responseMeta?.departed, onBreak: responseMeta?.onBreak,
+      present: new Set([...viewportData.presentProviders, ...Object.keys(lastSeenData.byProvider)]) }),
+  [lastSeenData.byProvider, responseMeta?.departed, responseMeta?.onBreak, vehicleMode, viewportBounds, viewportData.presentProviders]);
+  // The apps that run in the view, by the catalogs once they are in, and until then by the answer for the view; less
+  // those away. Worked out again only when the view or the answer changes: the page renders far more often, and the
+  // catalogs hold hundreds of systems.
+  const availableProviders = useMemo(() => {
+    if (!viewportBounds) return Object.keys(PROVIDERS);
+    const away = new Set(awayProviders.map(entry => entry.provider));
+    return [...new Set([...coverage ? coverage.providersForViewport(viewportBounds, modeKinds(vehicleMode)) : responseMeta?.availableProviders ?? [],
+      ...viewportData.presentProviders])].filter(provider => !away.has(provider));
+  }, [awayProviders, coverage, responseMeta?.availableProviders, vehicleMode, viewportBounds, viewportData.presentProviders]);
   // The providers that run in the view but ScootRadar no longer shows there, as Ryde in Drammen: by the catalogs once
   // they are in, and until then by the answer. Scooters' alone, so none with bikes alone chosen.
   const unsupportedProviders = useMemo(() => vehicleMode === 'bike' || !viewportBounds
@@ -1010,7 +1019,8 @@ export default function Home() {
   [availableProviders, coverage, responseMeta?.notYet, unsupportedProviders, vehicleMode, viewportBounds]);
   const [unsupportedInfo, setUnsupportedInfo] = useState<UnshownProvider | null>(null);
   const openUnsupportedInfo = (info: UnshownProvider) => {
-    track(info.notYet ? 'not_yet_open' : 'unsupported_open', { provider: info.provider });
+    track(info.away ? (info.away.kind === 'departed' ? 'departed_open' : 'on_break_open')
+      : info.notYet ? 'not_yet_open' : 'unsupported_open', { provider: info.provider });
     setUnsupportedInfo(info);
   };
   // Scooters chosen in a town of bikes alone, as Paris: the dock offers its bikes rather than saying there is no data.
@@ -1027,9 +1037,10 @@ export default function Home() {
       return [{ kind: bikes ? 'bike' : 'scooter', providers: availableProviders,
         counts: bikes ? viewportData.bikeCounts : viewportData.scooterCounts, enabled: bikes ? enabledBikeProviders : enabledProviders }];
     }
+    const away = new Set(awayProviders.map(entry => entry.provider));
     const scooterProviders = viewportBounds
       ? [...new Set([...coverage ? coverage.providersForViewport(viewportBounds, modeKinds('scooter')) : responseMeta?.availableProviders ?? [],
-        ...Object.keys(viewportData.scooterCounts)])]
+        ...Object.keys(viewportData.scooterCounts)])].filter(provider => !away.has(provider))
       : Object.keys(PROVIDERS);
     const bikeProviders = viewportBounds
       ? [...new Set([...Object.keys(viewportData.bikeCounts), ...coverage ? coverage.bikeOnlyProvidersForViewport(viewportBounds) : []])]
@@ -1038,8 +1049,8 @@ export default function Home() {
       { kind: 'scooter', providers: scooterProviders, counts: viewportData.scooterCounts, enabled: enabledProviders },
       { kind: 'bike', providers: bikeProviders, counts: viewportData.bikeCounts, enabled: enabledBikeProviders },
     ];
-  }, [availableProviders, coverage, enabledBikeProviders, enabledProviders, responseMeta?.availableProviders, vehicleMode,
-    viewportBounds, viewportData.bikeCounts, viewportData.scooterCounts]);
+  }, [availableProviders, awayProviders, coverage, enabledBikeProviders, enabledProviders, responseMeta?.availableProviders,
+    vehicleMode, viewportBounds, viewportData.bikeCounts, viewportData.scooterCounts]);
   // A provider here turned off, of either type with Both chosen: the dock's "All" is then not selected.
   const providersHidden = providerGroups.some(group => group.providers.some(provider => !group.enabled.has(provider)));
   // Bikes, or both, count as a filter: Reset puts the map back to scooters.
@@ -1104,6 +1115,7 @@ export default function Home() {
     viewportProviders: availableProviders,
     unsupportedProviders,
     notYetBrands,
+    awayProviders,
     viewportCenter,
     bikesHere,
     parking: parkingOn,
@@ -1120,17 +1132,18 @@ export default function Home() {
   };
   const dock = dockModel(dockInput);
   // Each greyed chip counted once a visit, when the dock first shows it: unsupported_view of a provider no longer shown,
-  // not_yet_view of a brand not shown yet.
+  // not_yet_view of a brand not shown yet, departed_view of one gone from here (👋), on_break_view of one on a break (☃️).
   const unsupportedShown = dock.kind === 'summary' && !searchExpanded
-    ? dock.chips?.providers.filter(chip => chip.unsupported || chip.notYet)
-      .map(chip => `${chip.notYet ? 'not_yet_view' : 'unsupported_view'}:${chip.provider}`).join(',') ?? ''
+    ? dock.chips?.providers.filter(chip => chip.unsupported || chip.notYet || chip.away)
+      .map(chip => `${chip.away ? (chip.away.kind === 'departed' ? 'departed_view' : 'on_break_view')
+        : chip.notYet ? 'not_yet_view' : 'unsupported_view'}:${chip.provider}`).join(',') ?? ''
     : '';
   const unsupportedCounted = useRef(new Set<string>());
   useEffect(() => {
     for (const shown of unsupportedShown ? unsupportedShown.split(',') : []) {
       if (unsupportedCounted.current.has(shown)) continue;
       unsupportedCounted.current.add(shown);
-      const [event, provider] = shown.split(':') as ['not_yet_view' | 'unsupported_view', string];
+      const [event, provider] = shown.split(':') as ['not_yet_view' | 'unsupported_view' | 'departed_view' | 'on_break_view', string];
       track(event, { provider });
     }
   }, [unsupportedShown]);
@@ -1477,6 +1490,7 @@ export default function Home() {
         }).down}
         unsupportedProviders={unsupportedProviders}
         notYetBrands={notYetBrands}
+        awayProviders={awayProviders}
         onUnsupportedInfo={openUnsupportedInfo}
         hasActiveFilters={hasActiveFilters}
         // While the answer for a new view or minimum is on its way there is no count to promise.

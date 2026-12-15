@@ -1,0 +1,302 @@
+{
+  "about": "Operators that have left a town where the map showed their scooters: for about a month from the day each left (days), the map lists it there greyed with a waving hand, and a tap says it has left, rather than showing it with none. Each area names a source that says so, or the operator’s own feed that emptied, and the day it was read. An area’s id is the id of the feed that was read there. An operator whose scooters are counted in the view, or with another feed still read there, is not listed as gone. Take an area out once its month is over.",
+  "days": 30,
+  "checked": "2026-12-15",
+  "providers": [
+    {
+      "provider": "bird",
+      "areas": [
+        {
+          "id": "bird-zurich",
+          "city": "Zürich",
+          "country": "CH",
+          "bounds": {
+            "south": 47.27,
+            "west": 8.34,
+            "north": 47.49,
+            "east": 8.73
+          },
+          "left": "2026-12-07",
+          "source": "https://mds.bird.co/gbfs/v2/public/zurich",
+          "checked": "2026-12-15",
+          "note": "Bird’s own feed fell from 801 scooters at the end of November to one, unchanged from 21:41 UTC on 7 December 2026; Bird’s app tells riders in Zürich that its service is no longer available in this area (seen on 15 December 2026)."
+        },
+        {
+          "id": "bird-zurich-kloten",
+          "city": "Kloten",
+          "country": "CH",
+          "bounds": {
+            "south": 47.4287,
+            "west": 8.5477,
+            "north": 47.4829,
+            "east": 8.6213
+          },
+          "left": "2026-12-07",
+          "source": "https://mds.bird.co/gbfs/v2/public/zurich",
+          "checked": "2026-12-15",
+          "note": "Kloten’s Bird scooters were Zürich’s system’s, and left with them on 7 December 2026."
+        },
+        {
+          "id": "bird_us_dallas",
+          "city": "Dallas",
+          "country": "US",
+          "bounds": {
+            "south": 32.6108,
+            "west": -97.0038,
+            "north": 33.0209,
+            "east": -96.5463
+          },
+          "left": "2026-12-01",
+          "source": "https://techcrunch.com/2026/12/02/uber-rival-bolt-to-acquire-bird-and-spin-assets-in-north-america-expansion/",
+          "checked": "2026-12-15",
+          "note": "Bird left dozens of markets on 1 December 2026, Dallas, Los Angeles and New York among them."
+        },
+        {
+          "id": "bird_us_los_angeles",
+          "city": "Los Angeles",
+          "country": "US",
+          "bounds": {
+            "south": 33.6944,
+            "west": -118.6727,
+            "north": 34.3465,
+            "east": -118.1549
+          },
+          "left": "2026-12-01",
+          "source": "https://techcrunch.com/2026/12/02/uber-rival-bolt-to-acquire-bird-and-spin-assets-in-north-america-expansion/",
+          "checked": "2026-12-15",
+          "note": "Bird left dozens of markets on 1 December 2026, Los Angeles among them; its feed here fell from 6,321 scooters to 8."
+        },
+        {
+          "id": "bird_us_new_york",
+          "city": "New York",
+          "country": "US",
+          "bounds": {
+            "south": 40.658,
+            "west": -73.9149,
+            "north": 40.9224,
+            "east": -73.7337
+          },
+          "left": "2026-12-01",
+          "source": "https://techcrunch.com/2026/12/02/uber-rival-bolt-to-acquire-bird-and-spin-assets-in-north-america-expansion/",
+          "checked": "2026-12-15",
+          "note": "Bird left dozens of markets on 1 December 2026, New York (the Bronx and Queens) among them."
+        },
+        {
+          "id": "bird_it_rome",
+          "city": "Roma",
+          "country": "IT",
+          "bounds": {
+            "south": 41.6884,
+            "west": 12.2183,
+            "north": 42.0928,
+            "east": 12.7268
+          },
+          "left": "2026-12-01",
+          "source": "https://www.moto.it/news/bye-bye-bird-la-societa-lascia-roma-e-abbandona-l-italia.html",
+          "checked": "2026-12-15",
+          "note": "Bird leaves Rome and Italy: its 4,500 scooters off Rome’s streets by mid-December; its feed here fell from 3,472 scooters to 38."
+        },
+        {
+          "id": "bird_it_napoli",
+          "city": "Napoli",
+          "country": "IT",
+          "bounds": {
+            "south": 40.7844,
+            "west": 14.1066,
+            "north": 40.921,
+            "east": 14.3912
+          },
+          "left": "2026-12-01",
+          "source": "https://www.moto.it/news/bye-bye-bird-la-societa-lascia-roma-e-abbandona-l-italia.html",
+          "checked": "2026-12-15",
+          "note": "Bird leaves Italy, every town in it."
+        },
+        {
+          "id": "bird_it_palermo",
+          "city": "Palermo",
+          "country": "IT",
+          "bounds": {
+            "south": 38.0876,
+            "west": 13.3064,
+            "north": 38.2158,
+            "east": 13.388
+          },
+          "left": "2026-12-01",
+          "source": "https://www.moto.it/news/bye-bye-bird-la-societa-lascia-roma-e-abbandona-l-italia.html",
+          "checked": "2026-12-15",
+          "note": "Bird leaves Italy, every town in it; its feed here, up to 1,388 scooters, emptied from 28 November to 2 December 2026."
+        },
+        {
+          "id": "bird_es_gijon",
+          "city": "Gijón",
+          "country": "ES",
+          "bounds": {
+            "south": 43.5042,
+            "west": -5.7134,
+            "north": 43.5546,
+            "east": -5.5986
+          },
+          "left": "2026-12-15",
+          "source": "https://okdiario.com/okgreen/bird-quiere-desmantelar-red-5-000-patinetes-bicicletas-espana-sin-indemnizar-sus-trabajadores-21316029",
+          "checked": "2026-12-15",
+          "note": "Bird stops operating in Spain on 15 December 2026, company sources told OKDIARIO, which names Gijón, Oviedo and Getafe."
+        },
+        {
+          "id": "bird_es_app_oviedo",
+          "city": "Oviedo",
+          "country": "ES",
+          "bounds": {
+            "south": 43.34644,
+            "west": -5.89141,
+            "north": 43.39243,
+            "east": -5.81202
+          },
+          "left": "2026-12-15",
+          "source": "https://okdiario.com/okgreen/bird-quiere-desmantelar-red-5-000-patinetes-bicicletas-espana-sin-indemnizar-sus-trabajadores-21316029",
+          "checked": "2026-12-15",
+          "note": "Bird stops operating in Spain on 15 December 2026, company sources told OKDIARIO, which names Gijón, Oviedo and Getafe."
+        },
+        {
+          "id": "bird_es_app_getafe",
+          "city": "Getafe",
+          "country": "ES",
+          "bounds": {
+            "south": 40.26635,
+            "west": -3.76173,
+            "north": 40.33257,
+            "east": -3.637
+          },
+          "left": "2026-12-15",
+          "source": "https://okdiario.com/okgreen/bird-quiere-desmantelar-red-5-000-patinetes-bicicletas-espana-sin-indemnizar-sus-trabajadores-21316029",
+          "checked": "2026-12-15",
+          "note": "Bird stops operating in Spain on 15 December 2026, company sources told OKDIARIO, which names Gijón, Oviedo and Getafe."
+        },
+        {
+          "id": "bird_es_pajara",
+          "city": "Pájara",
+          "country": "ES",
+          "bounds": {
+            "south": 28.041,
+            "west": -14.3561,
+            "north": 28.1799,
+            "east": -14.2029
+          },
+          "left": "2026-12-15",
+          "source": "https://techcrunch.com/2026/12/02/uber-rival-bolt-to-acquire-bird-and-spin-assets-in-north-america-expansion/",
+          "checked": "2026-12-15",
+          "note": "Bird is leaving every town in Spain; it stops operating there on 15 December 2026 (OKDIARIO)."
+        },
+        {
+          "id": "bird_es_caleta_de_fuste",
+          "city": "Caleta de Fuste",
+          "country": "ES",
+          "bounds": {
+            "south": 28.3622,
+            "west": -13.8857,
+            "north": 28.4199,
+            "east": -13.8442
+          },
+          "left": "2026-12-15",
+          "source": "https://techcrunch.com/2026/12/02/uber-rival-bolt-to-acquire-bird-and-spin-assets-in-north-america-expansion/",
+          "checked": "2026-12-15",
+          "note": "Bird is leaving every town in Spain; it stops operating there on 15 December 2026 (OKDIARIO)."
+        },
+        {
+          "id": "bird_es_playa_de_las_americas",
+          "city": "Playa de las Américas",
+          "country": "ES",
+          "bounds": {
+            "south": 28.0407,
+            "west": -16.763,
+            "north": 28.115,
+            "east": -16.6956
+          },
+          "left": "2026-12-15",
+          "source": "https://techcrunch.com/2026/12/02/uber-rival-bolt-to-acquire-bird-and-spin-assets-in-north-america-expansion/",
+          "checked": "2026-12-15",
+          "note": "Bird is leaving every town in Spain; it stops operating there on 15 December 2026 (OKDIARIO)."
+        }
+      ]
+    },
+    {
+      "provider": "spin",
+      "areas": [
+        {
+          "id": "spin_us_san_francisco",
+          "city": "San Francisco",
+          "country": "US",
+          "bounds": {
+            "south": 37.6992,
+            "west": -122.5259,
+            "north": 37.8216,
+            "east": -122.3469
+          },
+          "left": "2026-12-01",
+          "source": "https://sfstandard.com/2026/12/01/spin-ends-san-francisco-scooter-operations-plans-exit-california/",
+          "checked": "2026-12-15",
+          "note": "Spin ends its San Francisco scooter operations and plans to leave California; its feed here fell from 2,799 scooters to none."
+        },
+        {
+          "id": "spin_us_app_santa_monica",
+          "city": "Santa Monica",
+          "country": "US",
+          "bounds": {
+            "south": 33.96423,
+            "west": -118.54425,
+            "north": 34.0504,
+            "east": -118.44368
+          },
+          "left": "2026-12-01",
+          "source": "https://sfstandard.com/2026/12/01/spin-ends-san-francisco-scooter-operations-plans-exit-california/",
+          "checked": "2026-12-15",
+          "note": "Spin plans to leave California; its feed here emptied from 28 November to 2 December 2026."
+        },
+        {
+          "id": "spin_us_app_sdsu",
+          "city": "San Diego",
+          "country": "US",
+          "bounds": {
+            "south": 32.76793,
+            "west": -117.08796,
+            "north": 32.7811,
+            "east": -117.05571
+          },
+          "left": "2026-12-01",
+          "source": "https://sfstandard.com/2026/12/01/spin-ends-san-francisco-scooter-operations-plans-exit-california/",
+          "checked": "2026-12-15",
+          "note": "Spin plans to leave California; its feed here emptied from 28 November to 2 December 2026."
+        },
+        {
+          "id": "spin_us_san_diego",
+          "city": "San Diego",
+          "country": "US",
+          "bounds": {
+            "south": 32.853,
+            "west": -117.2679,
+            "north": 32.9033,
+            "east": -117.2018
+          },
+          "left": "2026-12-01",
+          "source": "https://sfstandard.com/2026/12/01/spin-ends-san-francisco-scooter-operations-plans-exit-california/",
+          "checked": "2026-12-15",
+          "note": "Spin plans to leave California; its feed here emptied from 28 November to 2 December 2026, and Spin’s own San Diego feed listed none on 5 December."
+        },
+        {
+          "id": "spin_us_davis",
+          "city": "Davis",
+          "country": "US",
+          "bounds": {
+            "south": 38.5073,
+            "west": -121.8245,
+            "north": 38.5846,
+            "east": -121.6643
+          },
+          "left": "2026-12-01",
+          "source": "https://sfstandard.com/2026/12/01/spin-ends-san-francisco-scooter-operations-plans-exit-california/",
+          "checked": "2026-12-15",
+          "note": "Spin plans to leave California; its feed here emptied from 28 November to 2 December 2026."
+        }
+      ]
+    }
+  ]
+}

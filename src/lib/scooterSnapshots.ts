@@ -9,7 +9,7 @@ import { CITY_OVERVIEW_MAX_ZOOM } from '@/lib/mapCoverage';
 import { PARKING_MAX_AGE_MS, PARKING_MIN_ZOOM, type ParkingSnapshot } from '@/lib/parking';
 import { answerStations, type StationPlace } from '@/lib/bikeStations';
 import { scooterResponse } from '@/lib/scooterResponse';
-import { snapshotPaused } from '@/lib/seasonalPauses';
+import { providersOnBreak, snapshotPaused, type ProviderBreak } from '@/lib/seasonalPauses';
 import { withUnsupported } from '@/lib/unsupportedProviders';
 import { effectiveRange, passesMinimums, reportsBatteryOnly } from '@/lib/range';
 import { addBatteryRanges, batteryFullRange } from '@/lib/batteryFullRanges';
@@ -68,6 +68,12 @@ export interface FeedSnapshot {
    * which ends when it says the season is open again (seasonalPauses.ts).
    */
   seasonOver?: boolean;
+  /**
+   * When the cache first saw the operator close the feed's season (seasonOver), epoch ms: the map tells the break by a
+   * greyed chip for its first month (providersOnBreak). Absent for a season closed before 15 December 2026, whose
+   * start the cache didn't keep: not told.
+   */
+  seasonOverSince?: number;
   /**
    * The kinds its last successful collection asked for, when not every kind (SourceVehicles.kinds): a Lime group's
    * sweep of scooters alone, while nobody views it with bikes. A request that asks for a kind left out has the feed
@@ -823,7 +829,24 @@ export interface SnapshotQueryOptions {
  */
 export function querySnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom: number | null, now = Date.now(),
   options: SnapshotQueryOptions = {}): ScooterResponse {
-  return withUnsupported(answerSnapshot(snapshot, query, zoom, now, options), query.bounds, query.vehicleKinds);
+  const response = withUnsupported(answerSnapshot(snapshot, query, zoom, now, options), query.bounds, query.vehicleKinds, now);
+  const onBreak = onBreakIn(snapshot, query.bounds, query.vehicleKinds, now, response.meta.availableProviders);
+  return onBreak.length ? { ...response, meta: { ...response.meta, onBreak } } : response;
+}
+
+/**
+ * The providers of the view on a break in the town at its centre (providersOnBreak, meta.onBreak), in catalogue order:
+ * by the catalogs' pauses, and by the feeds whose operator has closed their season, with since when the cache has
+ * seen them closed. Of the providers that run in the view (the answer's availableProviders, when given), for scooters
+ * alone.
+ */
+export function onBreakIn(snapshot: MobilitySnapshot, bounds: MapBounds, kinds: ReadonlySet<VehicleKind> | undefined,
+  now: number, running: readonly string[] = providersForViewport(bounds, kinds)): ProviderBreak[] {
+  if (!(kinds ?? SCOOTERS_ONLY).has('scooter') || !running.length) return [];
+  const closed = new Map(snapshot.feeds.filter(feed => feed.seasonOver).map(feed => [feed.id, feed.seasonOverSince ?? null]));
+  return providersOnBreak(boundsCenter(bounds), now, closed)
+    .filter(entry => running.includes(entry.provider))
+    .sort((a, b) => running.indexOf(a.provider) - running.indexOf(b.provider));
 }
 
 function answerSnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom: number | null, now: number,

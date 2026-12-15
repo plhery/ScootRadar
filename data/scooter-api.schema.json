@@ -402,6 +402,36 @@
         "name": { "description": "The brand as riders know it, as \"Trott'\".", "type": "string" }
       }
     },
+    "DepartedProvider": {
+      "x-swift-name": "ScooterDepartedProviderPayload",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider", "city", "left"],
+      "properties": {
+        "provider": { "description": "The provider's key in the provider catalog, as \"bird\".", "type": "string" },
+        "city": { "description": "The town it has left, the nearest to the view's centre of those in view, as \"Zürich\".", "type": "string" },
+        "left": { "description": "The day it left, \"YYYY-MM-DD\".", "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+      }
+    },
+    "ProviderBreak": {
+      "x-swift-name": "ScooterProviderBreakPayload",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider", "city"],
+      "properties": {
+        "provider": { "description": "The provider's key in the provider catalog, as \"voi\".", "type": "string" },
+        "city": { "description": "The town at the view's centre whose scooters it has put away, as \"Jyväskylä\".", "type": "string" },
+        "back": {
+          "description": "The town's local day the scooters are back, \"YYYY-MM-DD\", when the break has a set end; the map says its month. Absent when it has none.",
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "untilClear": {
+          "description": "True when the break lasts until the streets are clear of snow and ice, on no set day, as in Skien.",
+          "type": "boolean"
+        }
+      }
+    },
     "ScooterResponseMeta": {
       "x-swift-name": "ScooterResponseMetadataPayload",
       "type": "object",
@@ -478,6 +508,16 @@
           "description": "Brands known to rent scooters in view that ScootRadar doesn't show yet, by name (data/not-yet-providers.json): the map lists each greyed out after those no longer shown, without a count, and a tap says their scooters are in the brand's own app. A brand need not be one the apps know, so each carries its name. A brand whose feeds the map reads in the view is not named. Absent when there is none. Nothing of them is in failedSources, so the apps built before this field show nothing of them.",
           "type": "array",
           "items": { "$ref": "#/$defs/NotYetBrand" }
+        },
+        "departed": {
+          "description": "Providers that have left the view's town within about a month (data/departed-providers.json), as Bird left Zürich on 7 December 2026: the map lists each greyed after the providers counted, with a waving hand in place of a count, and a tap says it has left, rather than showing it with none. Each in catalogue order, with the town and the day. A provider with another feed still read in the view is not named; one whose scooters are counted in the view is listed as any other by the apps, which leave it out of this list. Absent when there is none. The apps built before this field show such a provider as before.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/DepartedProvider" }
+        },
+        "onBreak": {
+          "description": "Providers whose every service area in the town at the view's centre is paused for the season (seasonalPauses.ts), or closed by the operator (seasonOver): the map lists each greyed after the providers counted, with a snowman in place of a count, and a tap says when the scooters are back. Named for the whole break when it has a set end (back), and for its first 30 days when it has none (untilClear, or an operator's closed season, from when the cache first saw it closed). One whose scooters are counted in the view is listed as any other by the apps. In catalogue order. Absent when there is none.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/ProviderBreak" }
         },
         "truncated": { "type": "boolean" },
         "totalVehicles": { "type": "integer", "minimum": 0 },

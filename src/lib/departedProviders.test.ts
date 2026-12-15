@@ -1,0 +1,75 @@
+import { describe, expect, it } from 'vitest';
+import { PROVIDER_KEYS } from '@/generated/providers';
+import { DEPARTED_AREAS, FAREWELL_DAYS, departedProvidersForViewport, farewellHolds, type DepartedArea } from '@/lib/departedProviders';
+import { withUnsupported } from '@/lib/unsupportedProviders';
+import type { ScooterResponse } from '@/lib/types';
+
+const ZURICH = { south: 47.36, north: 47.39, west: 8.52, east: 8.57 };
+const KLOTEN = { south: 47.445, north: 47.46, west: 8.57, east: 8.6 };
+const BASEL = { south: 47.55, north: 47.57, west: 7.58, east: 7.61 };
+const ROME = { south: 41.88, north: 41.91, west: 12.47, east: 12.51 };
+const DAY = 86_400_000;
+const at = (date: string) => Date.parse(`${date}T12:00:00Z`);
+
+const answer = (): Pick<ScooterResponse, 'meta'> => ({
+  meta: { generatedAt: '2026-12-15T12:00:00.000Z', partial: false, stale: false, failedSources: [], sources: {}, truncated: false,
+    totalVehicles: 0, mode: 'vehicles', zoom: 15 },
+});
+
+describe('the providers gone from a town', () => {
+  it('lists each town with its provider, the day it left, a source and bounds a view can meet', () => {
+    expect(FAREWELL_DAYS).toBe(30);
+    expect(new Set(DEPARTED_AREAS.map(area => area.id)).size).toBe(DEPARTED_AREAS.length);
+    for (const area of DEPARTED_AREAS) {
+      expect(PROVIDER_KEYS).toContain(area.provider);
+      expect(area.left).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(area.checked).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(area.source).toMatch(/^https:\/\//);
+      expect(area.city.trim()).not.toBe('');
+      expect(area.bounds.south).toBeLessThan(area.bounds.north);
+      expect(area.bounds.west).toBeLessThan(area.bounds.east);
+    }
+  });
+
+  it('names Bird in Zürich and Kloten for about a month from 7 December 2026, the day it left', () => {
+    expect(departedProvidersForViewport(ZURICH, at('2026-12-15'))).toEqual([{ provider: 'bird', city: 'Zürich', left: '2026-12-07' }]);
+    expect(departedProvidersForViewport(KLOTEN, at('2026-12-15'))).toEqual([{ provider: 'bird', city: 'Kloten', left: '2026-12-07' }]);
+    // Not before it left, nor after its month.
+    expect(departedProvidersForViewport(ZURICH, at('2026-12-06'))).toEqual([]);
+    expect(departedProvidersForViewport(ZURICH, Date.parse('2027-01-05T23:59:59Z'))).toHaveLength(1);
+    expect(departedProvidersForViewport(ZURICH, Date.parse('2027-01-06T00:00:00Z'))).toEqual([]);
+    // Scooters' alone.
+    expect(departedProvidersForViewport(ZURICH, at('2026-12-15'), new Set(['bike']))).toEqual([]);
+    expect(departedProvidersForViewport(ZURICH, at('2026-12-15'), new Set(['scooter', 'bike']))).toHaveLength(1);
+  });
+
+  it('names nobody where the provider still runs, as Bird in Basel', () => {
+    expect(departedProvidersForViewport(BASEL, at('2026-12-15'))).toEqual([]);
+    // Even with a departure of Bird's listed over Basel, where its feed is still read.
+    const area: DepartedArea = { id: 'bird-test', provider: 'bird', city: 'Basel', country: 'CH', bounds: BASEL, left: '2026-12-10',
+      source: 'https://example.com', checked: '2026-12-15' };
+    expect(departedProvidersForViewport(BASEL, at('2026-12-15'), undefined, [area])).toEqual([]);
+  });
+
+  it('names the town nearest the view\'s centre where a view meets two', () => {
+    const wide = { south: 47.3, north: 47.5, west: 8.45, east: 8.65 };
+    expect(departedProvidersForViewport(wide, at('2026-12-15'))).toEqual([{ provider: 'bird', city: 'Zürich', left: '2026-12-07' }]);
+    expect(departedProvidersForViewport(ROME, at('2026-12-15'))).toEqual([{ provider: 'bird', city: 'Roma', left: '2026-12-01' }]);
+  });
+
+  it('holds the window from the start of the day it left, in UTC', () => {
+    const area = { left: '2026-12-07' };
+    expect(farewellHolds(area, Date.parse('2026-12-06T23:59:59Z'))).toBe(false);
+    expect(farewellHolds(area, Date.parse('2026-12-07T00:00:00Z'))).toBe(true);
+    expect(farewellHolds(area, Date.parse('2026-12-07T00:00:00Z') + 30 * DAY - 1)).toBe(true);
+    expect(farewellHolds(area, Date.parse('2026-12-07T00:00:00Z') + 30 * DAY)).toBe(false);
+  });
+
+  it('adds them to an answer as meta.departed, with no failed source the apps built before would read as a provider down', () => {
+    const zurich = withUnsupported(answer(), ZURICH, undefined, at('2026-12-15'));
+    expect(zurich.meta.departed).toEqual([{ provider: 'bird', city: 'Zürich', left: '2026-12-07' }]);
+    expect(zurich.meta.failedSources).toEqual([]);
+    expect(zurich.meta.partial).toBe(false);
+    expect(withUnsupported(answer(), ZURICH, new Set(['bike']), at('2026-12-15')).meta).not.toHaveProperty('departed');
+  });
+});

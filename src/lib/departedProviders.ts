@@ -1,0 +1,80 @@
+import catalog from '../../data/departed-providers.json';
+import { PROVIDER_KEYS } from '@/generated/providers';
+import type { DepartedProvider } from '@/generated/scooterApi';
+import { swissProvidersForViewport } from '@/lib/catalogCoverage';
+import { boundsCenter, boundsIntersect } from '@/lib/geo';
+import { REGIONAL_SCOOTER_SYSTEMS, serviceAreas } from '@/lib/regionalScooterSystems';
+import type { MapBounds } from '@/lib/types';
+import { SCOOTERS_ONLY, type VehicleKind } from '@/lib/vehicleKinds';
+
+// Where an operator has left a town the map showed its scooters in (data/departed-providers.json), as Bird left Zürich
+// on 7 December 2026 and dozens of towns in Italy, Spain and the US from 1 December: for about a month the map lists it
+// there greyed, with a waving hand in place of a count, and a tap says it has left, rather than showing it with none
+// until its feed is retired. Each area names its source, and the day it was read.
+
+/** A town an operator has left, as data/departed-providers.json lists it. */
+export interface DepartedArea {
+  /** The id of the feed that was read there, as `bird_it_rome`, or the Swiss system's, as `bird-zurich`. */
+  id: string;
+  provider: string;
+  city: string;
+  country: string;
+  bounds: MapBounds;
+  /** The day it left, "YYYY-MM-DD". */
+  left: string;
+  source: string;
+  checked: string;
+  note?: string;
+}
+
+/** How many days from the day it left an operator is listed as gone: about a month (data/departed-providers.json). */
+export const FAREWELL_DAYS: number = catalog.days;
+
+const DAY_MS = 86_400_000;
+
+export const DEPARTED_AREAS: readonly DepartedArea[] = catalog.providers.flatMap(({ provider, areas }) =>
+  areas.map(area => ({ ...area, provider })));
+
+const DEPARTED_IDS = new Set(DEPARTED_AREAS.map(area => area.id));
+
+/** Whether the operator left the area less than FAREWELL_DAYS ago, counted from the start of that day in UTC. */
+export function farewellHolds(area: Pick<DepartedArea, 'left'>, now: number): boolean {
+  const left = Date.parse(`${area.left}T00:00:00Z`);
+  return now >= left && now < left + FAREWELL_DAYS * DAY_MS;
+}
+
+/** Whether the provider still has a feed that is read in the view: a Swiss town's own list, or a catalog system not gone. */
+function stillRunsIn(provider: string, bounds: MapBounds): boolean {
+  if (swissProvidersForViewport(bounds).includes(provider)) return true;
+  return REGIONAL_SCOOTER_SYSTEMS.some(system => system.provider === provider && !DEPARTED_IDS.has(system.id)
+    && serviceAreas(system).some(area => boundsIntersect(area.bounds, bounds)));
+}
+
+/**
+ * The providers that have left the view's town within FAREWELL_DAYS, in catalogue order, each with the town nearest
+ * the view's centre of those it left in view, and the day: those with an area of DEPARTED_AREAS meeting the view,
+ * unless another feed of theirs that is still read meets it too (Bird in a view reaching Basel from Zürich). Whether
+ * its scooters are counted in the view is the map's to judge. Scooters only: none for a view of bikes alone.
+ */
+export function departedProvidersForViewport(bounds: MapBounds, now: number, kinds?: ReadonlySet<VehicleKind>,
+  areas: readonly DepartedArea[] = DEPARTED_AREAS): DepartedProvider[] {
+  if (!(kinds ?? SCOOTERS_ONLY).has('scooter')) return [];
+  const here = areas.filter(area => farewellHolds(area, now) && boundsIntersect(area.bounds, bounds));
+  if (!here.length) return [];
+  const [lat, lng] = boundsCenter(bounds);
+  const scale = Math.cos(lat * Math.PI / 180);
+  const distance = (area: DepartedArea) => {
+    const [areaLat, areaLng] = boundsCenter(area.bounds);
+    return (areaLat - lat) ** 2 + ((areaLng - lng) * scale) ** 2;
+  };
+  const nearest = new Map<string, DepartedArea>();
+  for (const area of here) {
+    const best = nearest.get(area.provider);
+    if (!best || distance(area) < distance(best)) nearest.set(area.provider, area);
+  }
+  return PROVIDER_KEYS.filter(key => nearest.has(key) && !stillRunsIn(key, bounds))
+    .map(key => {
+      const { provider, city, left } = nearest.get(key)!;
+      return { provider, city, left };
+    });
+}

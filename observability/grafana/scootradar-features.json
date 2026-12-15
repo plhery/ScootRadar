@@ -429,6 +429,64 @@
           "rawSql": "WITH ev AS (\n  SELECT CASE e.website_id WHEN '6e60b4ab-b4ee-4785-9699-a7f32127b358' THEN 'Web' WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS client,\n         e.session_id, e.event_name, d.string_value AS brand\n  FROM website_event e JOIN event_data d ON d.website_event_id = e.event_id AND d.data_key = 'provider'\n  WHERE e.website_id IN ('6e60b4ab-b4ee-4785-9699-a7f32127b358', '72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85')\n    AND e.event_name IN ('not_yet_view', 'not_yet_open')\n    AND e.created_at >= $__timeFrom()::timestamptz AND e.created_at < $__timeTo()::timestamptz)\nSELECT ev.brand AS \"Brand\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'not_yet_view') AS \"Sessions shown its greyed chip\",\n       count(*) FILTER (WHERE ev.event_name = 'not_yet_open' AND ev.client = 'Web') AS \"Taps, web\",\n       count(*) FILTER (WHERE ev.event_name = 'not_yet_open' AND ev.client = 'iOS') AS \"Taps, iPhone\",\n       count(*) FILTER (WHERE ev.event_name = 'not_yet_open' AND ev.client = 'Android') AS \"Taps, Android\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'not_yet_open') AS \"Sessions that tapped\",\n       round(100.0 * count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'not_yet_open')\n             / nullif(count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'not_yet_view'), 0), 1) AS \"Tapped, of sessions shown (%)\"\nFROM ev GROUP BY ev.brand\nORDER BY count(*) FILTER (WHERE ev.event_name = 'not_yet_open') DESC, ev.brand"
         }
       ]
+    },
+    {
+      "id": 7,
+      "type": "table",
+      "title": "Providers gone or on a break: 👋 and ☃️ chips seen and tapped, by provider",
+      "description": "Where an operator left the view's town within about a month (data/departed-providers.json, as Bird Zürich on 7 December 2026), the dock and the Filters list it greyed as \"Left this area\" with a waving hand in place of a count, and a tap says the day it left; where it put its scooters away for the season (the catalogs' seasonal pauses, or a feed its operator closed for the season), greyed as \"On a seasonal break\" with a snowman, the whole break when the day they come back is known and the break's first month otherwise, and a tap says the month they come back, or that it is not known. Shown: departed_view and on_break_view, sent once a visit for each provider when the dock first shows its chip, as sessions. Used: departed_open and on_break_open, a tap on the chip (on the website, on its row in Filters too), as taps per client, as sessions and as a share of the sessions shown. One row a provider and kind, the most tapped first. The website from 15 December 2026, the iPhone and Android apps from their next releases. Over the dashboard's time range; riders whose analytics is off are not counted.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "unfollowmonkey-umami"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 44,
+        "w": 24,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Tapped, of sessions shown (%)"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "unfollowmonkey-umami"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH ev AS (\n  SELECT CASE e.website_id WHEN '6e60b4ab-b4ee-4785-9699-a7f32127b358' THEN 'Web' WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS client,\n         e.session_id, e.event_name, d.string_value AS provider,\n         CASE WHEN e.event_name LIKE 'departed%' THEN '👋 Left' ELSE '☃️ Seasonal break' END AS kind,\n         e.event_name LIKE '%_open' AS opened\n  FROM website_event e JOIN event_data d ON d.website_event_id = e.event_id AND d.data_key = 'provider'\n  WHERE e.website_id IN ('6e60b4ab-b4ee-4785-9699-a7f32127b358', '72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85')\n    AND e.event_name IN ('departed_view', 'departed_open', 'on_break_view', 'on_break_open')\n    AND e.created_at >= $__timeFrom()::timestamptz AND e.created_at < $__timeTo()::timestamptz)\nSELECT ev.provider AS \"Provider\", ev.kind AS \"Kind\",\n       count(DISTINCT ev.session_id) FILTER (WHERE NOT ev.opened) AS \"Sessions shown its chip\",\n       count(*) FILTER (WHERE ev.opened AND ev.client = 'Web') AS \"Taps, web\",\n       count(*) FILTER (WHERE ev.opened AND ev.client = 'iOS') AS \"Taps, iPhone\",\n       count(*) FILTER (WHERE ev.opened AND ev.client = 'Android') AS \"Taps, Android\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.opened) AS \"Sessions that tapped\",\n       round(100.0 * count(DISTINCT ev.session_id) FILTER (WHERE ev.opened)\n             / nullif(count(DISTINCT ev.session_id) FILTER (WHERE NOT ev.opened), 0), 1) AS \"Tapped, of sessions shown (%)\"\nFROM ev GROUP BY ev.provider, ev.kind\nORDER BY count(*) FILTER (WHERE ev.opened) DESC, ev.provider, ev.kind"
+        }
+      ]
     }
   ]
 }

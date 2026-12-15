@@ -1,0 +1,44 @@
+# Providers gone from a town, or on a seasonal break
+
+When an operator leaves a town, its chip would otherwise stay in the map's
+dock and Filters there with no scooters ("Bird 0" in Zürich after Bird left
+on 7 December 2026). Instead, for a while, the map lists it greyed with an
+emoji in place of a count, and a tap says why:
+
+- **👋 Left this area**: for 30 days from the day it left, counted from the
+  start of that day in UTC. The tap says "Bird stopped renting scooters in
+  Zürich on 7 December." The towns are in
+  [`data/departed-providers.json`](../data/departed-providers.json), each with
+  the day it left, its bounds, and a source: the operator's notice, the press,
+  or its own feed emptying. An area's id is the id of the feed read there.
+- **☃️ On a seasonal break**: an operator whose scooters are away for the
+  season in the town at the view's centre, from the catalogs' seasonal pauses
+  (`seasonal` in the `data/*-scooter-feeds.json` catalogs) or a feed its operator closed for
+  the season. When each of its areas has a day the scooters come back, the
+  chip stays the whole break and the tap gives the month. When the day isn't
+  known (a pause until the streets are clear, or an operator that closed its
+  season), the chip shows for the break's first 30 days only, and the tap
+  says so. The cache keeps the moment an operator closed a feed's season
+  (`FeedSnapshot.seasonOverSince`); a feed it saved closed before it kept that
+  has no known start, so it gets no chip.
+
+Neither is listed where the operator has scooters in view, or where another of
+its feeds is still read (Bird in Basel). Scooters only: bikes are not affected.
+
+## How it gets to riders
+
+The cache and the Worker add `meta.departed` and `meta.onBreak` to every map
+answer (`withUnsupported` in `src/lib/unsupportedProviders.ts`, `onBreakIn` in
+`src/lib/scooterSnapshots.ts`), and the clients turn them into chips
+(`providersAway` in `src/lib/dockModel.ts`). Neither adds a failed source, so
+app builds from before see no provider down: they still show the operator with
+none until riders update. The use counters are `departed_view`,
+`departed_open`, `on_break_view` and `on_break_open` ([analytics](analytics.md)).
+
+## Adding a town
+
+Add an area under its provider in `data/departed-providers.json` with `left`
+(the day the scooters went, `YYYY-MM-DD`), `checked`, a `source` (https), the
+town's `bounds` (the feed's service area), and a short `note`. Leave its feed
+in the catalogs until its month is over, then take both out (see
+[coverage gaps](coverage-gaps.md#dates-to-check-again)).

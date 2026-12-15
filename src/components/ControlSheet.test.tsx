@@ -309,6 +309,29 @@ describe('ControlSheet filters', () => {
     expect(props.onProviderToggle).not.toHaveBeenCalled();
   });
 
+  it('lists a provider gone from here or on a break before those, with its emoji, and explains it', () => {
+    const onUnsupportedInfo = vi.fn();
+    const bird = { kind: 'departed' as const, provider: 'bird', name: 'Bird', city: 'Zürich', left: '2026-12-07' };
+    // The page takes them out of the providers that run here.
+    const { props } = renderSheet({ unsupportedProviders: ['ryde'], onUnsupportedInfo,
+      providerGroups: [{ kind: 'scooter', providers: ['lime', 'dott', 'bolt'], counts: { bolt: 4, dott: 2, lime: 1200 }, enabled: new Set(['lime']) }],
+      awayProviders: [bird, { kind: 'onBreak', provider: 'spin', name: 'Spin', city: 'Zürich', back: '2027-03-15' }] });
+    const rows = providerRows();
+    expect(rows.map(row => row.getAttribute('aria-label') ?? row.textContent).slice(-3))
+      .toEqual(['Bird: left this area', 'Spin: on a seasonal break', 'Ryde: no longer shown here']);
+    const row = rows.at(-3)!;
+    expect(row).toHaveClass('provider-unsupported');
+    expect(row).toHaveTextContent('Left this area');
+    expect(row.querySelector('.chip-away')).toHaveTextContent('👋');
+    expect(row.querySelector('.chip-info')).toBeNull();
+    expect(row.querySelector('.provider-count')).toBeNull();
+    expect(rows.at(-2)!.querySelector('.chip-away')).toHaveTextContent('☃️');
+
+    fireEvent.click(row);
+    expect(onUnsupportedInfo).toHaveBeenCalledExactlyOnceWith({ provider: 'bird', name: 'Bird', notYet: false, away: bird });
+    expect(props.onProviderToggle).not.toHaveBeenCalled();
+  });
+
   it('lists a brand ScootRadar doesn’t show yet after those, by its own name, and explains it', () => {
     const onUnsupportedInfo = vi.fn();
     const { props } = renderSheet({ unsupportedProviders: ['ryde'],

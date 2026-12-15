@@ -10,7 +10,10 @@ import {
   type DockLead,
   type DockModel,
   type DockStatus,
+  awayEmoji,
   type UnshownProvider,
+  unshownLabel,
+  unshownNote,
 } from '@/lib/dockModel';
 import { selectionFeedback } from '@/lib/feedback';
 import { useI18n } from '@/lib/i18n';
@@ -146,7 +149,8 @@ function RetryButton({ className, busy, onRetry, children }: {
 
 /**
  * The chip of a provider ScootRadar no longer shows here, or of a brand it doesn't show yet: greyed, with an info icon
- * in place of a count, and no filter to toggle. It opens the explanation.
+ * in place of a count, and no filter to toggle. It opens the explanation. So is that of a provider gone from here or on
+ * a break (DockChip.away), with a waving hand or a snowman in place of the icon.
  */
 function UnsupportedChip({ chip, className, onInfo, children }: {
   chip: DockChip;
@@ -160,12 +164,15 @@ function UnsupportedChip({ chip, className, onInfo, children }: {
       type="button"
       className={className}
       aria-haspopup="dialog"
-      aria-label={t(chip.notYet ? 'dock.notYet.chip' : 'dock.unsupported.chip', { name: chip.name })}
-      onClick={tap(() => onInfo({ provider: chip.provider, name: chip.name, notYet: chip.notYet }))}
+      aria-label={t(unshownLabel(chip), { name: chip.name })}
+      onClick={tap(() => onInfo({ provider: chip.provider, name: chip.name, notYet: chip.notYet,
+        ...(chip.away ? { away: chip.away } : {}) }))}
     >
       <span className="chip-dot" aria-hidden="true" />
       {children ?? chip.name}
-      <Icon name="info" size={14} className="chip-info" />
+      {chip.away
+        ? <span className="chip-away" aria-hidden="true">{awayEmoji(chip.away)}</span>
+        : <Icon name="info" size={14} className="chip-info" />}
     </button>
   );
 }
@@ -194,7 +201,7 @@ function ProviderChips({ chips, vehicles, onShowAll, onToggle, onInfo }: {
         {t('providers.all')}
         <span className="chip-count">{formatNumber(chips.allCount)}</span>
       </button>
-      {chips.providers.map((chip) => chip.unsupported || chip.notYet ? (
+      {chips.providers.map((chip) => chip.unsupported || chip.notYet || chip.away ? (
         <UnsupportedChip key={chip.provider} chip={chip} className="chip chip-unsupported" onInfo={onInfo} />
       ) : (
         <button
@@ -279,11 +286,11 @@ function ProviderLegend({ chips, vehicles, onToggle, onInfo }: {
   const chipLabel = useChipLabel();
   return (
     <div className="legend" role="group" aria-label={t(vehicleWord('providers.filter', vehicles))}>
-      {chips.providers.map((chip) => chip.unsupported || chip.notYet ? (
+      {chips.providers.map((chip) => chip.unsupported || chip.notYet || chip.away ? (
         <UnsupportedChip key={chip.provider} chip={chip} className="legend-unsupported" onInfo={onInfo}>
           <span className="legend-name">
             {chip.name}
-            <small className="legend-faded">{t(chip.notYet ? 'filter.notYet' : 'filter.unsupported')}</small>
+            <small className="legend-faded">{t(unshownNote(chip))}</small>
           </span>
         </UnsupportedChip>
       ) : (
@@ -617,9 +624,9 @@ export default function BottomSheet({
         <div className="dock-notes" role="status">
           {dock.notices.map((notice) => (
             <p key={notice.kind} className={`dock-note${notice.kind === 'curfew' || notice.kind === 'season' || notice.kind === 'unsupported'
-              || notice.kind === 'notYet' ? ' dock-note-calm' : ''}`}>
+              || notice.kind === 'notYet' || notice.kind === 'departed' ? ' dock-note-calm' : ''}`}>
               <Icon name={notice.kind === 'curfew' ? 'moon' : notice.kind === 'season' ? 'calendar'
-                : notice.kind === 'unsupported' || notice.kind === 'notYet' ? 'info' : 'warning'}
+                : notice.kind === 'unsupported' || notice.kind === 'notYet' || notice.kind === 'departed' ? 'info' : 'warning'}
                 size={13} strokeWidth={2.2} />
               <span>{text(notice.text)}</span>
             </p>

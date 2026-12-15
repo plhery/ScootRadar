@@ -106,6 +106,11 @@ export interface NothingToShowInput extends FilterState {
   unsupportedProviders?: readonly string[];
   /** Brands known to run in the view that ScootRadar doesn't show yet (meta.notYet): as unsupportedProviders. */
   notYetBrands?: readonly { id: string }[];
+  /**
+   * Providers gone from the view's town or on a break there (meta.departed, meta.onBreak), none of viewportProviders:
+   * as unsupportedProviders, a town on its winter break not being outside coverage.
+   */
+  awayProviders?: readonly { provider: string }[];
 }
 
 export type NothingToShow =
@@ -114,8 +119,8 @@ export type NothingToShow =
   /** No scooter provider operates here, but bikes are shared: a town of bikes alone, with scooters chosen. */
   | { kind: 'bikesHere' }
   /**
-   * Only providers ScootRadar no longer shows operate here, as Ryde in Drammen since 14 December 2026, or brands it
-   * doesn't show yet.
+   * Only providers ScootRadar no longer shows operate here, as Ryde in Drammen since 14 December 2026, brands it
+   * doesn't show yet, or providers gone or on a break.
    */
   | { kind: 'unsupported' }
   /** hiddenCount is null when it is not known. */
@@ -132,7 +137,9 @@ export function nothingToShow(input: NothingToShowInput): NothingToShow | null {
   if (input.count > 0 || (input.lastSeenCount ?? 0) > 0 || input.loading === 'load' || input.failure || !input.hasData) return null;
   if (input.viewportProviders.length === 0) {
     if (input.bikesHere) return { kind: 'bikesHere' };
-    if ((input.unsupportedProviders?.length ?? 0) + (input.notYetBrands?.length ?? 0) > 0) return { kind: 'unsupported' };
+    if ((input.unsupportedProviders?.length ?? 0) + (input.notYetBrands?.length ?? 0) + (input.awayProviders?.length ?? 0) > 0) {
+      return { kind: 'unsupported' };
+    }
     return {
       kind: 'outsideCoverage',
       cities: input.viewportCenter ? nearestCoveredCities(input.viewportCenter, COVERAGE_CITY_COUNT) : [],

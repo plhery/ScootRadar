@@ -52,9 +52,9 @@ describe('the providers ScootRadar no longer shows', () => {
     expect(drammen.meta.unsupported).toEqual(['ryde']);
     expect(drammen.meta.failedSources).toEqual(['norway:voi_no_drammen', 'unsupported:ryde_app_no_drammen']);
     expect(drammen.meta.partial).toBe(false);
-    // Elsewhere the answer is the same one.
+    // Elsewhere the answer is the same one: in Zürich once Bird's month there is over (departedProviders.test.ts).
     const zurich = answer();
-    expect(withUnsupported(zurich, ZURICH)).toBe(zurich);
+    expect(withUnsupported(zurich, ZURICH, undefined, Date.parse('2027-02-01T12:00:00Z'))).toBe(zurich);
   });
 
   it('is not read as a provider down by the apps that know meta.unsupported', () => {

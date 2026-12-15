@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { providersForViewport } from './catalogCoverage';
+import { departedProvidersForViewport } from './departedProviders';
 import { forgetAnnouncement } from './maintenance';
 import { issueMapPass, MAP_PASS_COOKIE } from './mapPass';
 import { proxyScooterSnapshot, type LastGoodStore } from './scooterProxy';
@@ -7,6 +8,11 @@ import { proxyScooterSnapshot, type LastGoodStore } from './scooterProxy';
 const env = { SCOOTER_SNAPSHOT_API_TOKEN: 'test-service-token', SCOOTER_SNAPSHOT_API_URL: 'https://cache.example',
   SCOOTER_API_RATE_LIMITER: { limit: vi.fn(async () => ({ success: true })) } };
 // A browser's user agent, which the Worker answers wherever passes are signed (isBrowserUserAgent).
+// meta.departed as the crop adds it today: Bird's in Zürich until about 6 January 2027, nothing after.
+const departedIn = (box: { south: number; west: number; north: number; east: number }) => {
+  const departed = departedProvidersForViewport(box, Date.now());
+  return departed.length ? { departed } : {};
+};
 const SAFARI = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Safari/605.1.15';
 const request = () => new Request('https://map.example/api/scooters?south=45.72&west=4.79&north=45.8&east=4.9&zoom=13');
 
@@ -539,7 +545,9 @@ describe('the server down', () => {
           providers: { voi: { seenAt: '2026-11-18T21:50:00.000Z', updating: true } } },
         parking: [parking('Central', 47.3773, 8.5436)],
         meta: { truncated: false, generatedAt: '2026-11-18T22:00:00Z', stale: true, totalVehicles: 2,
-          lastSeenAt: '2026-11-18T21:50:00.000Z', availableProviders: providersForViewport({ south: 47.37, west: 8.53, north: 47.38, east: 8.55 }) },
+          lastSeenAt: '2026-11-18T21:50:00.000Z', availableProviders: providersForViewport({ south: 47.37, west: 8.53, north: 47.38, east: 8.55 }),
+          // Bird, gone from Zürich since 7 December 2026, for its month there, from today.
+          ...departedIn({ south: 47.37, west: 8.53, north: 47.38, east: 8.55 }) },
       });
       // Its centre a tile or so away, holding none of the scooters, faded or not: no lastSeen nor its time.
       const near = await proxyScooterSnapshot(scooters('south=47.365&west=8.52&north=47.375&east=8.54&zoom=15'), env, store);

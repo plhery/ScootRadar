@@ -2187,6 +2187,14 @@ The pauses are read again on 16 January and 16 March 2027, below.
   ([Startups, 2026](https://startups.com.br/negocios/mobilidade/os-patinetes-estao-vivos-no-brasil-e-a-jet-pode-provar/)).
   Its "feed empty" alert is silenced in Grafana until 15 January 2027, 08:00
   UTC (`50f1a480`). Then retire it if JET has left.
+- **15 January 2027:** the towns of
+  [`data/departed-providers.json`](../data/departed-providers.json), where the
+  map lists an operator gone from it greyed with a waving hand for 30 days
+  from the day it left ([departed providers](departed-providers.md)): Bird and
+  Spin's of 1 December 2026 are no longer shown from 31 December, Bird
+  Zürich's and Kloten's from 6 January, and Bird's six Spanish towns' from 14
+  January. Take them out of the file, and their feeds out of the catalogs
+  where they are still read.
 - **16 January 2027:** Spin Auburn and Tallahassee and Bird Jacksonville
   (`spin_us_app_auburn`, `spin_us_tallahassee`, `bird_us_app_jacksonville`),
   paused from 27, 25 and 24 November until 15 January, about when the spring

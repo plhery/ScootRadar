@@ -1,5 +1,6 @@
 import { sameBytes, utf8 } from '@/lib/bytes';
 import { providersForViewport } from '@/lib/catalogCoverage';
+import { departedProvidersForViewport } from '@/lib/departedProviders';
 import { notYetBrandsForViewport, unsupportedProvidersForViewport, withUnsupported } from '@/lib/unsupportedProviders';
 import { clientNetwork } from '@/lib/clientNetwork';
 import { boundsContainPoint } from '@/lib/geo';
@@ -228,6 +229,14 @@ function cropToBox(body: StoredBody, bounds: MapBounds, kinds?: ReadonlySet<Vehi
   const notYet = notYetBrandsForViewport(bounds, kinds);
   if (notYet.length) meta.notYet = notYet;
   else delete meta.notYet;
+  // Those that have left the box's town, as the cache names them; those on a break, of the providers that run in it.
+  const departed = departedProvidersForViewport(bounds, Date.now(), kinds);
+  if (departed.length) meta.departed = departed;
+  else delete meta.departed;
+  const onBreak = Array.isArray(meta.onBreak) ? (meta.onBreak as { provider?: unknown }[])
+    .filter(entry => typeof entry?.provider === 'string' && (meta.availableProviders as string[]).includes(entry.provider)) : [];
+  if (onBreak.length) meta.onBreak = onBreak;
+  else delete meta.onBreak;
   return body;
 }
 

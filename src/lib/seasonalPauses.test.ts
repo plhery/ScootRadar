@@ -18,6 +18,11 @@ const fixture = vi.hoisted(() => {
       { id: 'lime_quebec', provider: 'lime', country: 'CA' as const, ...montreal,
         areas: [{ ...montreal, seasonal: { from: '12-01', until: '04-01', timeZone: 'America/Toronto' } }, laval],
         discoveryUrl: 'https://data.lime.bike/api/partners/v2/gbfs/montreal/gbfs.json' },
+      // Spin in Québec until the streets are clear, as in East Lansing.
+      { id: 'spin_quebec', provider: 'spin', country: 'CA' as const, city: 'Québec', center: [46.81, -71.21] as [number, number],
+        bounds: { south: 46.74, west: -71.35, north: 46.89, east: -71.12 },
+        seasonal: { from: '11-27', until: 'clear' as const, timeZone: 'America/Toronto' },
+        discoveryUrl: 'https://gbfs.spin.pm/api/gbfs/v2_3/quebec/gbfs' },
       // Station bikes that stop for the winter too, as nextbike's in Frýdek-Místek.
       { id: 'bixi_laval', provider: 'nextbike', country: 'CA' as const, ...laval, bikesOnly: true as const, bikeStations: true as const,
         seasonal: { from: '11-16', until: '04-15', timeZone: 'America/Toronto' },
@@ -45,7 +50,7 @@ vi.mock('@/generated/countries', async importOriginal => {
 });
 
 const { REGIONAL_SCOOTER_CITIES } = await import('@/lib/regionalScooterSystems');
-const { activeSeasonalPause, feedPaused, pauseHolds, pausesReturn } = await import('@/lib/seasonalPauses');
+const { activeSeasonalPause, feedPaused, pauseHolds, pausesReturn, providersOnBreak } = await import('@/lib/seasonalPauses');
 const { feedCurfewEnds, feedCurfewed } = await import('@/lib/feedCurfews');
 const { querySnapshot } = await import('@/lib/scooterSnapshots');
 const { dockModel } = await import('@/lib/dockModel');
@@ -305,5 +310,55 @@ describe('a night ban', () => {
     expect(feedCurfewEnds('norway:voi_no_kristiansand_vennesla', Date.parse('2026-10-17T02:30:00Z'))).toBe(Date.parse('2026-10-17T03:00:00Z'));
     expect(feedCurfewEnds('norway:voi_no_kristiansand_vennesla', Date.parse('2026-10-13T22:30:00Z'))).toBe(Date.parse('2026-10-14T02:00:00Z'));
     expect(feedCurfewEnds('national:voiscooters.com', Date.parse('2026-10-16T22:30:00Z'))).toBeUndefined();
+  });
+});
+
+describe('a provider on a seasonal break', () => {
+  const QUEBEC: [number, number] = [46.81, -71.21];
+  const DAY = 86_400_000;
+
+  it('is told with the day its scooters are back, the whole break, when every area of it has one', () => {
+    // Bird from 16 November, Lime's Montréal area from 1 December; Lime runs in Laval all year.
+    expect(providersOnBreak(MONTREAL, NOVEMBER)).toEqual([{ provider: 'bird', city: 'Montréal', back: '2027-04-15' }]);
+    expect(providersOnBreak(MONTREAL, JANUARY)).toEqual(expect.arrayContaining([
+      { provider: 'bird', city: 'Montréal', back: '2027-04-15' }, { provider: 'lime', city: 'Montréal', back: '2027-04-01' }]));
+    expect(providersOnBreak(MONTREAL, Date.parse('2027-04-10T16:00:00Z'))).toEqual([{ provider: 'bird', city: 'Montréal', back: '2027-04-15' }]);
+    expect(providersOnBreak(MONTREAL, JULY)).toEqual([]);
+    // Where Laval's area reaches too, Lime has scooters: only Bird is away.
+    expect(providersOnBreak([45.65, -73.6], JANUARY).map(entry => entry.provider)).toEqual(['bird']);
+    expect(providersOnBreak(null, JANUARY)).toEqual([]);
+  });
+
+  it('is told for the first month of a break until the streets are clear, with no day', () => {
+    expect(providersOnBreak(QUEBEC, Date.parse('2026-12-15T17:00:00Z'))).toEqual([{ provider: 'spin', city: 'Québec', untilClear: true }]);
+    expect(providersOnBreak(QUEBEC, Date.parse('2026-12-26T17:00:00Z'))).toHaveLength(1);
+    expect(providersOnBreak(QUEBEC, Date.parse('2026-12-27T17:00:00Z'))).toEqual([]);
+    expect(providersOnBreak(QUEBEC, JANUARY)).toEqual([]);
+  });
+
+  it('is told for the first month after its operator closed the season, and not where that day is unknown', () => {
+    const closed = (since: number | null) => new Map([['canada:spin_quebec', since]]);
+    const july = Date.parse('2026-07-20T16:00:00Z');
+    // Closed by Spin itself, out of the catalog's pause: no day to give.
+    expect(providersOnBreak(QUEBEC, july, closed(july - 5 * DAY))).toEqual([{ provider: 'spin', city: 'Québec' }]);
+    expect(providersOnBreak(QUEBEC, july, closed(july - 31 * DAY))).toEqual([]);
+    // Saved closed before the cache kept the day.
+    expect(providersOnBreak(QUEBEC, july, closed(null))).toEqual([]);
+  });
+
+  it('is in the answers for a view, scooters only, of the providers that run in it', () => {
+    const feed = (id: string, provider: string): FeedSnapshot => ({
+      id, source: 'canada' as FeedSnapshot['source'], provider, coverage: [fixture.systems[0].bounds], vehicles: [],
+      observedAt: JANUARY - 60_000, attemptedAt: JANUARY - 60_000, stale: false, failed: false, skipped: true });
+    const snapshot = { version: 1 as const, updatedAt: JANUARY,
+      feeds: [feed('canada:bird_montreal', 'bird'), feed('canada:lime_quebec', 'lime')],
+      overview: { generatedAt: JANUARY, feedIds: [], cities: [] } };
+    const bounds = { south: 45.49, west: -73.58, north: 45.51, east: -73.56 };
+    const answer = querySnapshot(snapshot, { bounds, minBattery: 0 }, 16, JANUARY);
+    expect(answer.meta.onBreak?.map(entry => entry.provider).sort()).toEqual(['bird', 'lime']);
+    expect(answer.meta.onBreak).toContainEqual({ provider: 'bird', city: 'Montréal', back: '2027-04-15' });
+    expect(querySnapshot(snapshot, { bounds, minBattery: 0, vehicleKinds: new Set(['bike']) }, 16, JANUARY).meta)
+      .not.toHaveProperty('onBreak');
+    expect(querySnapshot(snapshot, { bounds, minBattery: 0 }, 16, JULY).meta).not.toHaveProperty('onBreak');
   });
 });

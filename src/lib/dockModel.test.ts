@@ -8,6 +8,7 @@ import {
   dockModel,
   formatCoverageCity,
   originInViewport,
+  providersAway,
   type DockInput,
   type DockModel,
 } from '@/lib/dockModel';
@@ -984,6 +985,69 @@ describe('brands ScootRadar doesn’t show yet (data/not-yet-providers.json)', (
       for (const key of ['dock.notYet.chip', 'dock.notYet.one', 'dock.notYet.two', 'dock.notYet.some',
         'notYet.title', 'notYet.body', 'filter.notYet'] as TranslationKey[]) {
         expect(translate(locale, key, { name: 'Trott’', first: 'Trott’', second: 'Zeus' })).not.toMatch(/\{|^$/);
+      }
+    }
+  });
+});
+
+describe('providers gone from here or on a seasonal break (meta.departed, meta.onBreak)', () => {
+  const left = { provider: 'bird', city: 'Zürich', left: '2026-12-07' };
+  const bird = providersAway({ departed: [left], present: new Set() });
+  const alone = { count: 0, representedCount: 0, unfilteredCount: 0, viewportProviders: [], providerCounts: {},
+    providersInView: new Set<string>() };
+
+  it('takes those gone first, then those on a break, each once, and none with scooters in view or unknown', () => {
+    expect(providersAway({
+      departed: [left, { provider: 'nobody', city: 'Zürich', left: '2026-12-07' }],
+      onBreak: [{ provider: 'bird', city: 'Zürich', back: '2027-03-15' }, { provider: 'spin', city: 'East Lansing, MI', untilClear: true },
+        { provider: 'lime', city: 'Zürich' }],
+      present: new Set(['lime']),
+    })).toEqual([
+      { kind: 'departed', provider: 'bird', name: 'Bird', city: 'Zürich', left: '2026-12-07' },
+      { kind: 'onBreak', provider: 'spin', name: 'Spin', city: 'East Lansing, MI', untilClear: true },
+    ]);
+    expect(providersAway({ present: new Set() })).toEqual([]);
+  });
+
+  it('greys Bird after the providers counted and before those no longer shown, with no count and nothing to toggle', () => {
+    const { chips, notices } = summary({ awayProviders: bird, unsupportedProviders: ['ryde'], notYetBrands: [{ id: 'trott', name: 'Trott’' }] });
+    expect(chips!.allSelected).toBe(true);
+    expect(chips!.allCount).toBe(22);
+    expect(chips!.providers.slice(-3).map(chip => chip.provider)).toEqual(['bird', 'ryde', 'trott']);
+    expect(chips!.providers.filter(chip => chip.provider === 'bird')).toEqual([{ provider: 'bird', name: 'Bird', count: 0, enabled: false,
+      selected: false, down: false, unsupported: false, notYet: false, away: bird[0], faded: null }]);
+    // Beside providers that are shown, the chip says it: no notice.
+    expect(notices).toEqual([]);
+  });
+
+  it('says it has left where it alone ran, with its town, not the card of a place outside coverage', () => {
+    const model = summary({ ...alone, awayProviders: bird });
+    expect(model.count.value).toBe(0);
+    expect(model.notices).toEqual([{ kind: 'departed', text: { key: 'dock.departed.one', values: { name: 'Bird', city: 'Zürich' } } }]);
+    expect(model.chips!.providers.map(chip => [chip.provider, chip.away?.kind])).toEqual([['bird', 'departed']]);
+    expect(model.status).toBeNull();
+    expect(model.hint).toBeNull();
+  });
+
+  it('names two, and of more says some; of those on a break the season\'s notice says it', () => {
+    const two = providersAway({ departed: [left, { provider: 'spin', city: 'Zürich', left: '2026-12-01' }], present: new Set() });
+    expect(summary({ ...alone, awayProviders: two }).notices)
+      .toEqual([{ kind: 'departed', text: { key: 'dock.departed.two', values: { first: 'Bird', second: 'Spin' } } }]);
+    const three = providersAway({ departed: ['bird', 'spin', 'lime'].map(provider => ({ ...left, provider })), present: new Set() });
+    expect(summary({ ...alone, awayProviders: three }).notices).toEqual([{ kind: 'departed', text: { key: 'dock.departed.some' } }]);
+    const resting = providersAway({ onBreak: [{ provider: 'bird', city: 'Bloomington, IN', back: '2027-03-15' }], present: new Set() });
+    expect(summary({ ...alone, awayProviders: resting }).notices).toEqual([]);
+    expect(summary({ ...alone, awayProviders: resting, viewportCenter: LUNGERN,
+      seasonalPause: () => ({ city: 'Bloomington, IN', month: 3 }) }).notices.map(notice => notice.kind)).toEqual(['season']);
+  });
+
+  it('has its texts in every language', () => {
+    for (const locale of SUPPORTED_LOCALES) {
+      for (const key of ['dock.departed.chip', 'dock.onBreak.chip', 'dock.departed.one', 'dock.departed.two', 'dock.departed.some',
+        'departed.title', 'departed.body', 'onBreak.title', 'onBreak.back', 'onBreak.untilClear', 'onBreak.unknown',
+        'filter.departed', 'filter.onBreak'] as TranslationKey[]) {
+        const text = translate(locale, key, { name: 'Bird', city: 'Zürich', date: '7 December', month: 'March', first: 'Bird', second: 'Spin' });
+        expect(text).not.toMatch(/\{|^$/);
       }
     }
   });

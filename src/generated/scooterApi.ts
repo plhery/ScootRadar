@@ -87,6 +87,19 @@ export interface NotYetBrand {
   name: string;
 }
 
+export interface DepartedProvider {
+  provider: string;
+  city: string;
+  left: string;
+}
+
+export interface ProviderBreak {
+  provider: string;
+  city: string;
+  back?: string;
+  untilClear?: boolean;
+}
+
 export interface ScooterResponseMeta {
   expiresAt?: string;
   parkingExpiresAt?: string;
@@ -108,6 +121,8 @@ export interface ScooterResponseMeta {
   seasonOver?: string[];
   unsupported?: string[];
   notYet?: NotYetBrand[];
+  departed?: DepartedProvider[];
+  onBreak?: ProviderBreak[];
   truncated: boolean;
   totalVehicles: number;
   mode: ScooterResponseMode;

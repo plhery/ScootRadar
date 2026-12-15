@@ -64,6 +64,32 @@ it('keeps a region closed for the season closed through a failed collection', as
   expect(published[2].seasonOver).toBeUndefined();
 });
 
+it('remembers since when a region has been closed for the season, and knows nothing of one closed before it was kept', async () => {
+  const bounds = { south: 51.0, west: 71.2, north: 51.3, east: 71.7 };
+  const definition = { id: 'kazakhstan:whoosh_kz_nqz', provider: 'whoosh' as const, source: 'kazakhstan' as const,
+    host: 'test', coverage: [bounds], collect: async () => ({ vehicles: [], observedAt: Date.now(), stale: false, seasonOver: true }) };
+  const published: FeedSnapshot[] = [];
+  const before = Date.now();
+  await collectSnapshotFeed(definition, undefined, record => published.push(record));
+  const since = published[0].seasonOverSince!;
+  expect(since).toBeGreaterThanOrEqual(before);
+  // The same day on through the next collections, a failed one too.
+  await collectSnapshotFeed(definition, { ...published[0], observedAt: since - 1 }, record => published.push(record));
+  await collectSnapshotFeed({ ...definition, collect: async () => { throw new Error('Whoosh map HTTP 502'); } },
+    published[1], record => published.push(record));
+  expect(published.map(record => record.seasonOverSince)).toEqual([since, since, since]);
+  // A feed saved closed before the cache kept the day stays without one: the break's first month can't be told.
+  const saved: FeedSnapshot = { ...published[0] };
+  delete saved.seasonOverSince;
+  await collectSnapshotFeed(definition, saved, record => published.push(record));
+  expect(published[3]).toMatchObject({ seasonOver: true });
+  expect(published[3]).not.toHaveProperty('seasonOverSince');
+  // Open again, the day goes.
+  await collectSnapshotFeed({ ...definition, collect: async () => ({ vehicles: [], observedAt: Date.now(), stale: false }) },
+    published[1], record => published.push(record));
+  expect(published[4]).not.toHaveProperty('seasonOverSince');
+});
+
 it('times its collections, smoothed, and keeps the time through a failure', async () => {
   expect(smoothedCollectionMs(undefined, 900)).toBe(900);
   expect(smoothedCollectionMs(900, 30_000)).toBe(10_600);

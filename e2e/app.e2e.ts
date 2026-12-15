@@ -595,6 +595,48 @@ test('a refresh that fails keeps the scooters, says so in the dock and recovers 
   await expect(page.locator('.sheet').getByRole('button', { name: 'Try again' })).toHaveCount(0);
 });
 
+test('a provider gone from the town is greyed with a waving hand, and says when it left', async ({ page }) => {
+  await page.route('**/api/scooters?**', async route => {
+    const zoom = Number(new URL(route.request().url()).searchParams.get('zoom'));
+    await route.fulfill({ contentType: 'application/json', body: JSON.stringify({
+      ...scooterResponse,
+      vehicles: scooterResponse.vehicles.filter(vehicle => vehicle.provider !== 'bird'),
+      providers: { lime: 1, bolt: 1 },
+      meta: { ...scooterResponse.meta, mode: 'vehicles', totalVehicles: 2, zoom,
+        departed: [{ provider: 'bird', city: 'Zürich', left: '2026-12-07' }] },
+    }) });
+  });
+  await page.goto('/map?origin=47.3769,8.5417');
+  await expect(page.locator('.scooter-marker')).toHaveCount(2);
+  const chips = page.getByRole('group', { name: 'Filter scooters by provider' }).getByRole('button');
+  const bird = chips.filter({ hasText: 'Bird' });
+  await expect(bird).toHaveAccessibleName('Bird: left this area');
+  await expect(bird).toContainText('👋');
+  await expect(bird).not.toHaveAttribute('aria-pressed');
+  // After the providers counted.
+  await expect(chips.last()).toHaveAccessibleName('Bird: left this area');
+  // Beside providers that are shown, the chip says it: no notice.
+  await expect(page.getByText('Bird has left Zürich.')).toHaveCount(0);
+  const accessibility = await new AxeBuilder({ page }).include('.sheet').withTags(['wcag2a', 'wcag2aa']).analyze();
+  expect(accessibility.violations).toEqual([]);
+
+  await bird.click();
+  const sheet = page.getByRole('dialog', { name: 'Bird has left Zürich' });
+  await expect(sheet).toBeVisible();
+  await expect(sheet).toContainText(/Bird stopped renting scooters in Zürich on (7 December|December 7)\./);
+  await sheet.getByRole('button', { name: 'OK' }).click();
+  await expect(sheet).toBeHidden();
+
+  // The filters list it greyed too, with no tick.
+  await page.getByRole('button', { name: 'Filters', exact: true }).click();
+  const filters = page.getByRole('dialog', { name: 'Filters', exact: true });
+  const row = filters.getByRole('button', { name: 'Bird: left this area' });
+  await expect(row).toContainText('Left this area');
+  await expect(row).toContainText('👋');
+  await expect(row.locator('.provider-count')).toHaveCount(0);
+  await expect(row).not.toHaveAttribute('aria-pressed');
+});
+
 test('a provider that is not sharing data comes first among the providers, dashed, with a calm notice', async ({ page }) => {
   await page.route('**/api/scooters?**', async route => {
     const zoom = Number(new URL(route.request().url()).searchParams.get('zoom'));

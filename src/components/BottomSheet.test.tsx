@@ -4,7 +4,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import BottomSheet from '@/components/BottomSheet';
 import { COVERED_CITY_TOTAL, COVERED_COUNTRY_TOTAL } from '@/lib/coveredCities';
-import { dockIssue, dockModel, type DockInput } from '@/lib/dockModel';
+import { dockIssue, dockModel, providersAway, type DockInput } from '@/lib/dockModel';
 import { formatLocale } from '@/lib/formatLocale';
 import { I18nProvider } from '@/lib/i18n';
 import { RENTAL_CURFEWS } from '@/lib/rentalCurfewCatalog';
@@ -829,6 +829,53 @@ describe('BottomSheet', () => {
       const chip = screen.getByRole('button', { name: 'Trott’: not on ScootRadar yet' });
       expect(chip).toHaveClass('legend-unsupported');
       expect(chip).toHaveTextContent('Trott’Not on ScootRadar yet');
+    });
+  });
+
+  describe('a provider gone from here or on a seasonal break', () => {
+    const away = providersAway({ departed: [{ provider: 'bird', city: 'Zürich', left: '2026-12-07' }],
+      onBreak: [{ provider: 'spin', city: 'Zürich', back: '2027-03-15' }], present: new Set() });
+
+    it('greys its chip with a waving hand or a snowman in place of a count, and explains it when tapped', () => {
+      const onUnsupportedInfo = vi.fn();
+      const props = renderSheet({ dock: dock({ awayProviders: away, unsupportedProviders: ['ryde'] }), onUnsupportedInfo });
+
+      expect(chipNames().slice(-3)).toEqual(['Bird: left this area', 'Spin: on a seasonal break', 'Ryde: no longer shown here']);
+      const bird = screen.getByRole('button', { name: 'Bird: left this area' });
+      expect(bird).toHaveClass('chip-unsupported');
+      expect(bird).toHaveAttribute('aria-haspopup', 'dialog');
+      expect(bird.querySelector('.chip-away')).toHaveTextContent('👋');
+      expect(bird.querySelector('.chip-info')).not.toBeInTheDocument();
+      expect(bird.querySelector('.chip-count')).not.toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Spin: on a seasonal break' }).querySelector('.chip-away')).toHaveTextContent('☃️');
+      // The chip says it: no notice beside providers that are shown.
+      expect(screen.queryByText('Bird has left Zürich.')).not.toBeInTheDocument();
+
+      fireEvent.click(bird);
+      expect(onUnsupportedInfo).toHaveBeenCalledWith({ provider: 'bird', name: 'Bird', notYet: false, away: away[0] });
+      expect(props.onProviderToggle).not.toHaveBeenCalled();
+    });
+
+    it('says it has left where it alone ran', () => {
+      renderSheet({ dock: dock({ count: 0, representedCount: 0, unfilteredCount: 0, viewportProviders: [], providerCounts: {},
+        providersInView: new Set<string>(), awayProviders: away.slice(0, 1) }) });
+
+      expect(count()).toHaveTextContent(/^0\s*scooters on this map$/);
+      expect(screen.getByText('Bird has left Zürich.').closest('.dock-note')).toHaveClass('dock-note-calm');
+      expect(document.querySelector('.dock-card')).not.toBeInTheDocument();
+      expect(chipNames()).toEqual(['All providers, 0. Show all.', 'Bird: left this area']);
+    });
+
+    it('lists it in the desktop legend with its note', () => {
+      const onUnsupportedInfo = vi.fn();
+      renderSheet({ desktop: true, dock: dock({ awayProviders: away }), onUnsupportedInfo });
+
+      const bird = screen.getByRole('button', { name: 'Bird: left this area' });
+      expect(bird).toHaveClass('legend-unsupported');
+      expect(bird).toHaveTextContent('BirdLeft this area👋');
+      expect(screen.getByRole('button', { name: 'Spin: on a seasonal break' })).toHaveTextContent('SpinOn a seasonal break☃️');
+      fireEvent.click(bird);
+      expect(onUnsupportedInfo).toHaveBeenCalledWith({ provider: 'bird', name: 'Bird', notYet: false, away: away[0] });
     });
   });
 });

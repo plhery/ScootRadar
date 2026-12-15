@@ -1,5 +1,5 @@
 import { PROVIDERS, PROVIDER_KEYS } from '@/generated/providers';
-import type { NotYetBrand } from '@/generated/scooterApi';
+import type { DepartedProvider, NotYetBrand, ProviderBreak } from '@/generated/scooterApi';
 import { COVERED_CITY_TOTAL, COVERED_COUNTRY_TOTAL, type NearbyCoveredCity } from '@/lib/coveredCities';
 import { deviceTime } from '@/lib/dataExpiry';
 import { providerHealth, providersDownNotice, type ProviderHealth } from '@/lib/dataHealth';
@@ -50,17 +50,77 @@ export interface DockChip {
    */
   notYet: boolean;
   /**
+   * Gone from the town for about a month, or on a seasonal break (providersAway): greyed after the providers counted,
+   * a waving hand or a snowman in place of a count, never selected; a tap says it has left, or when it is back.
+   */
+  away?: ProviderAway;
+  /**
    * Its scooters drawn faded in the viewport where they were last seen, counted apart: how many, when,
    * and whether new positions are on their way (a spinner). Null without any.
    */
   faded: { count: number; seenAt: number; updating: boolean } | null;
 }
 
-/** A greyed chip or row that was tapped: whose, by name, and whether no longer shown here or not shown yet. */
+/** A greyed chip or row that was tapped: whose, by name, and whether no longer shown here, not shown yet, or away. */
 export interface UnshownProvider {
   provider: string;
   name: string;
   notYet: boolean;
+  away?: ProviderAway;
+}
+
+/**
+ * A provider of the view listed greyed because it is away (meta.departed, meta.onBreak): gone from the town within
+ * about a month, as Bird from Zürich on 7 December 2026, with the town and the day; or on a seasonal break in it, with
+ * when its scooters are back if that is known.
+ */
+export type ProviderAway =
+  | { kind: 'departed'; provider: string; name: string; city: string; left: string }
+  | { kind: 'onBreak'; provider: string; name: string; city: string; back?: string; untilClear?: boolean };
+
+/** A waving hand for a provider gone from here, a snowman for one on a break: in place of a count. */
+export function awayEmoji(away: Pick<ProviderAway, 'kind'>): string {
+  return away.kind === 'departed' ? '👋' : '☃️';
+}
+
+/** The words a greyed chip or Filters row is read by: "Bird: left this area", "Voi: on a seasonal break", "Ryde: no longer shown here". */
+export function unshownLabel(shown: { notYet: boolean; away?: Pick<ProviderAway, 'kind'> }):
+  'dock.departed.chip' | 'dock.onBreak.chip' | 'dock.notYet.chip' | 'dock.unsupported.chip' {
+  if (shown.away) return shown.away.kind === 'departed' ? 'dock.departed.chip' : 'dock.onBreak.chip';
+  return shown.notYet ? 'dock.notYet.chip' : 'dock.unsupported.chip';
+}
+
+/** The note under a greyed provider's name in the legend and the Filters: "Left this area", "On a seasonal break". */
+export function unshownNote(shown: { notYet: boolean; away?: Pick<ProviderAway, 'kind'> }):
+  'filter.departed' | 'filter.onBreak' | 'filter.notYet' | 'filter.unsupported' {
+  if (shown.away) return shown.away.kind === 'departed' ? 'filter.departed' : 'filter.onBreak';
+  return shown.notYet ? 'filter.notYet' : 'filter.unsupported';
+}
+
+/**
+ * The providers of the answer that have left the view's town or are on a break there, for their greyed chips: those the
+ * catalog knows, but none with scooters in the view (`present`, faded ones too), which are counted as any other.
+ * Gone before on a break; each in the answer's order, which is the catalogue's.
+ */
+export function providersAway({ departed = [], onBreak = [], present }: {
+  departed?: readonly DepartedProvider[];
+  onBreak?: readonly ProviderBreak[];
+  present: ReadonlySet<string>;
+}): ProviderAway[] {
+  const away: ProviderAway[] = [];
+  const listed = new Set<string>();
+  for (const entry of departed) {
+    if (!PROVIDERS[entry.provider] || present.has(entry.provider) || listed.has(entry.provider)) continue;
+    listed.add(entry.provider);
+    away.push({ kind: 'departed', provider: entry.provider, name: PROVIDERS[entry.provider].name, city: entry.city, left: entry.left });
+  }
+  for (const entry of onBreak) {
+    if (!PROVIDERS[entry.provider] || present.has(entry.provider) || listed.has(entry.provider)) continue;
+    listed.add(entry.provider);
+    away.push({ kind: 'onBreak', provider: entry.provider, name: PROVIDERS[entry.provider].name, city: entry.city,
+      ...(entry.back ? { back: entry.back } : {}), ...(entry.untilClear ? { untilClear: true } : {}) });
+  }
+  return away;
 }
 
 export interface DockChips {
@@ -77,7 +137,7 @@ function catalogueIndex(provider: string): number {
 }
 
 export function dockChips({ viewportProviders, providerCounts, enabledProviders, allProvidersOn = true, down, fadedCounts = {},
-  lastSeenProviders = {}, unsupportedProviders = [], notYetBrands = [] }: {
+  lastSeenProviders = {}, unsupportedProviders = [], notYetBrands = [], awayProviders = [] }: {
   viewportProviders: readonly string[];
   providerCounts: Readonly<Record<string, number>>;
   enabledProviders: ReadonlySet<string>;
@@ -91,9 +151,12 @@ export function dockChips({ viewportProviders, providerCounts, enabledProviders,
   unsupportedProviders?: readonly string[];
   /** DockInput's: brands that run here but are not shown yet, as chips of their own after those. */
   notYetBrands?: readonly NotYetBrand[];
+  /** DockInput's: providers gone from here or on a break, as chips of their own after those counted. */
+  awayProviders?: readonly ProviderAway[];
 }): DockChips {
+  const awayKeys = new Set(awayProviders.map(entry => entry.provider));
   const keys = [...new Set(viewportProviders)]
-    .filter(key => PROVIDERS[key])
+    .filter(key => PROVIDERS[key] && !awayKeys.has(key))
     .sort((a, b) => catalogueIndex(a) - catalogueIndex(b));
   const allSelected = allProvidersOn && keys.every(key => enabledProviders.has(key));
   const chips = keys.map((provider): DockChip => {
@@ -114,10 +177,12 @@ export function dockChips({ viewportProviders, providerCounts, enabledProviders,
       faded: fadedCount > 0 && status ? { count: fadedCount, ...status } : null,
     };
   });
-  const unsupported = PROVIDER_KEYS.filter(key => unsupportedProviders.includes(key) && !keys.includes(key))
+  const away = awayProviders.map((entry): DockChip => ({ provider: entry.provider, name: entry.name, count: 0, enabled: false,
+    selected: false, down: false, unsupported: false, notYet: false, away: entry, faded: null }));
+  const unsupported = PROVIDER_KEYS.filter(key => unsupportedProviders.includes(key) && !keys.includes(key) && !awayKeys.has(key))
     .map((provider): DockChip => ({ provider, name: PROVIDERS[provider].name, count: 0, enabled: false, selected: false,
       down: false, unsupported: true, notYet: false, faded: null }));
-  const notYet = notYetBrands.filter(brand => !keys.includes(brand.id) && !unsupportedProviders.includes(brand.id))
+  const notYet = notYetBrands.filter(brand => !keys.includes(brand.id) && !unsupportedProviders.includes(brand.id) && !awayKeys.has(brand.id))
     .map((brand): DockChip => ({ provider: brand.id, name: brand.name, count: 0, enabled: false, selected: false,
       down: false, unsupported: false, notYet: true, faded: null }));
   return {
@@ -127,6 +192,7 @@ export function dockChips({ viewportProviders, providerCounts, enabledProviders,
     providers: [
       ...chips.filter(chip => chip.down),
       ...chips.filter(chip => !chip.down).sort((a, b) => b.count - a.count),
+      ...away,
       ...unsupported,
       ...notYet,
     ],
@@ -151,7 +217,7 @@ export interface DockNotice {
    * A curfew is the city's night ban on renting, shown with a moon rather than a warning; a
    * season, the part of the year the city has no scooters, with a calendar.
    */
-  kind: 'curfew' | 'season' | 'providers' | 'unsupported' | 'notYet' | 'truncated' | 'parking';
+  kind: 'curfew' | 'season' | 'providers' | 'unsupported' | 'notYet' | 'departed' | 'truncated' | 'parking';
   text: UiText;
 }
 
@@ -272,6 +338,11 @@ export interface DockInput {
    * meta.notYet): greyed chips after those no longer shown; alone in the view, a notice too.
    */
   notYetBrands?: readonly NotYetBrand[];
+  /**
+   * Providers gone from the viewport's town or on a break there, without scooters in view (providersAway), none of
+   * viewportProviders: greyed chips after those counted; alone in the view, a notice of those gone too.
+   */
+  awayProviders?: readonly ProviderAway[];
   viewportCenter: [number, number] | null;
   /** The cities' night bans on renting, once the page has loaded them (useRuleCatalogs); none, and no notice, until then. */
   curfews?: readonly RentalCurfew[];
@@ -437,6 +508,14 @@ export function notYetNotice(brands: readonly NotYetBrand[]): UiText | null {
   return brands.length > 2 ? { key: 'dock.notYet.some' } : null;
 }
 
+/** "Bird has left Zürich.", of one; of two named, "… have left this area."; of more not; null of none. */
+export function departedNotice(away: readonly ProviderAway[]): UiText | null {
+  const departed = away.filter(entry => entry.kind === 'departed');
+  if (departed.length === 1) return { key: 'dock.departed.one', values: { name: departed[0].name, city: departed[0].city } };
+  if (departed.length === 2) return { key: 'dock.departed.two', values: { first: departed[0].name, second: departed[1].name } };
+  return departed.length > 2 ? { key: 'dock.departed.some' } : null;
+}
+
 /** "ScootRadar no longer shows Ryde here.", of one or two named, of more not; null of none. */
 export function unsupportedNotice(providers: readonly string[]): UiText | null {
   const names = providers.map(key => PROVIDERS[key]?.name ?? key);
@@ -475,6 +554,9 @@ function dockNotices(input: DockInput, health: ProviderHealth): DockNotice[] {
   if (unsupported) notices.push({ kind: 'unsupported', text: unsupported });
   const notYet = input.viewportProviders.length === 0 ? notYetNotice(notYetHere(input)) : null;
   if (notYet) notices.push({ kind: 'notYet', text: notYet });
+  // Only providers gone from here ran here: the notice says why the map is empty (on a break, the season's says it).
+  const departed = input.viewportProviders.length === 0 ? departedNotice(input.awayProviders ?? []) : null;
+  if (departed) notices.push({ kind: 'departed', text: departed });
   if (meta?.truncated) {
     notices.push({
       kind: 'truncated',

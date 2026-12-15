@@ -3,6 +3,7 @@ import notYetCatalog from '../../data/not-yet-providers.json';
 import { PROVIDER_KEYS } from '@/generated/providers';
 import type { NotYetBrand } from '@/generated/scooterApi';
 import { providersForViewport } from '@/lib/catalogCoverage';
+import { departedProvidersForViewport } from '@/lib/departedProviders';
 import { boundsIntersect } from '@/lib/geo';
 import type { MapBounds, ScooterResponse } from '@/lib/types';
 import { SCOOTERS_ONLY, type VehicleKind } from '@/lib/vehicleKinds';
@@ -87,13 +88,15 @@ export function notYetBrandsForViewport(bounds: MapBounds, kinds?: ReadonlySet<V
  * The answer with the providers ScootRadar no longer shows in the view (meta.unsupported), and their areas in
  * meta.failedSources as `unsupported:<area id>`: the apps built before meta.unsupported then show the provider as not
  * sharing data, greyed out as before, rather than with none of its scooters (docs/ryde-bridge.md). They are no failure
- * of the answer's own, so meta.partial is left as it was. With the brands not shown yet too (meta.notYet).
+ * of the answer's own, so meta.partial is left as it was. With the brands not shown yet too (meta.notYet), and the
+ * providers that have left the view's town within about a month (meta.departed, departedProviders.ts).
  */
 export function withUnsupported<T extends Pick<ScooterResponse, 'meta'>>(response: T, bounds: MapBounds,
-  kinds?: ReadonlySet<VehicleKind>): T {
+  kinds?: ReadonlySet<VehicleKind>, now = Date.now()): T {
   const unsupported = unsupportedProvidersForViewport(bounds, kinds);
   const notYet = notYetBrandsForViewport(bounds, kinds);
-  if (!unsupported.length && !notYet.length) return response;
+  const departed = departedProvidersForViewport(bounds, now, kinds);
+  if (!unsupported.length && !notYet.length && !departed.length) return response;
   const meta = { ...response.meta };
   if (unsupported.length) {
     const areas = UNSUPPORTED_AREAS
@@ -104,5 +107,7 @@ export function withUnsupported<T extends Pick<ScooterResponse, 'meta'>>(respons
   }
   // The brands not shown yet are not in failedSources: the apps built before meta.notYet say nothing of them.
   if (notYet.length) meta.notYet = notYet;
+  // Nor are those that have left the view's town: the apps built before meta.departed show them as before.
+  if (departed.length) meta.departed = departed;
   return { ...response, meta };
 }

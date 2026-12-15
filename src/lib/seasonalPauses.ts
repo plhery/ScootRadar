@@ -1,3 +1,4 @@
+import type { ProviderBreak } from '@/generated/scooterApi';
 import { SWISS_SCOOTER_AREAS } from '@/lib/feedCoverage';
 import { boundsContainPoint } from '@/lib/geo';
 import {
@@ -131,8 +132,22 @@ export function snapshotPaused(feed: { id: string; seasonOver?: boolean }, now: 
   return !!feed.seasonOver || feedPaused(feed.id, now, systems);
 }
 
-// The feed and pause of each service area, by city id.
-let cityAreas: Map<string, { feed: string; pause: SeasonalPause | undefined }[]> | undefined;
+// The feed, provider and pause of each service area, by city id.
+let cityAreas: Map<string, { feed: string; provider: string; pause: SeasonalPause | undefined }[]> | undefined;
+
+function areasByCity(): NonNullable<typeof cityAreas> {
+  if (!cityAreas) {
+    cityAreas = new Map();
+    for (const system of REGIONAL_SCOOTER_SYSTEMS) {
+      for (const area of serviceAreas(system)) {
+        const id = regionalCityId(system, area);
+        cityAreas.set(id, [...cityAreas.get(id) ?? [],
+          { feed: `${regionalSource(system)}:${system.id}`, provider: system.provider, pause: area.seasonal ?? system.seasonal }]);
+      }
+    }
+  }
+  return cityAreas;
+}
 
 /**
  * Whether the city's operators have all closed its season, or are in their own pause, and one
@@ -140,17 +155,7 @@ let cityAreas: Map<string, { feed: string; pause: SeasonalPause | undefined }[]>
  */
 function closedForSeason(cityId: string, now: number, seasonOver: ReadonlySet<string>): boolean {
   if (!seasonOver.size) return false;
-  if (!cityAreas) {
-    cityAreas = new Map();
-    for (const system of REGIONAL_SCOOTER_SYSTEMS) {
-      for (const area of serviceAreas(system)) {
-        const id = regionalCityId(system, area);
-        cityAreas.set(id, [...cityAreas.get(id) ?? [],
-          { feed: `${regionalSource(system)}:${system.id}`, pause: area.seasonal ?? system.seasonal }]);
-      }
-    }
-  }
-  const areas = cityAreas.get(cityId) ?? [];
+  const areas = areasByCity().get(cityId) ?? [];
   return areas.some(area => seasonOver.has(area.feed))
     && areas.every(area => seasonOver.has(area.feed) || (area.pause !== undefined && pauseHolds(area.pause, now)));
 }
@@ -174,3 +179,74 @@ export function activeSeasonalPause(point: [number, number] | null, now: number,
   }
   return found;
 }
+
+/**
+ * How many days a break with no set end is told by a greyed chip (providersOnBreak): its first month. One with a set
+ * end is told the whole break, with the month the scooters are back.
+ */
+export const BREAK_CHIP_DAYS = 30;
+
+const DAY_MS = 86_400_000;
+
+/** A provider's break in a town, as the answer gives it (meta.onBreak): when the scooters are back, if it is known. */
+export type { ProviderBreak };
+
+/** The local year in the zone at that instant. */
+function localYear(time: number, timeZone: string): number {
+  return Number(new Intl.DateTimeFormat('en-GB', { timeZone, year: 'numeric' }).format(time));
+}
+
+/** The next local day "MM-DD" falls on, today excluded, as "YYYY-MM-DD". */
+function nextDay(date: string, now: number, timeZone: string): string {
+  const year = localYear(now, timeZone) + (date <= localDate(now, timeZone) ? 1 : 0);
+  return `${year}-${date}`;
+}
+
+/**
+ * The providers on a break in the town at the point, in catalogue order of the cities: those whose every service area
+ * in the cities around the point is in its seasonal pause, or of a feed whose operator has closed its season
+ * (`seasonOver`, by feed id, with when the cache first saw it closed, or null if it doesn't know). Each is named for
+ * the whole break when every pause of its has a set day to end (`back`, the soonest), and else for the break's first
+ * BREAK_CHIP_DAYS: from the day its last area paused, a pause until the streets are clear from its first day, a
+ * closed season from when it was first seen; one whose start is not known is not named. Swiss towns have no pauses.
+ */
+export function providersOnBreak(point: [number, number] | null, now: number,
+  seasonOver: ReadonlyMap<string, number | null> = new Map(),
+  cities: readonly RegionalScooterCity[] = REGIONAL_SCOOTER_CITIES): ProviderBreak[] {
+  if (!point || SWISS_SCOOTER_AREAS.some(area => boundsContainPoint(area.bounds, point[0], point[1]))) return [];
+  const byProvider = new Map<string, { city: string; areas: { feed: string; pause: SeasonalPause | undefined }[] }>();
+  for (const city of cities) {
+    if (!boundsContainPoint(city.bounds, point[0], point[1])) continue;
+    for (const area of areasByCity().get(city.id) ?? []) {
+      const entry = byProvider.get(area.provider) ?? { city: city.city, areas: [] };
+      entry.areas.push(area);
+      byProvider.set(area.provider, entry);
+    }
+  }
+  const breaks: ProviderBreak[] = [];
+  for (const [provider, { city, areas }] of byProvider) {
+    const closed = (feed: string) => seasonOver.has(feed);
+    if (!areas.every(area => closed(area.feed) || (area.pause !== undefined && pauseHolds(area.pause, now)))) continue;
+    // Every area paused to a set day, none closed by its operator: the whole break, back on the soonest of their ends.
+    if (areas.every(area => !closed(area.feed) && area.pause!.until !== 'clear')) {
+      const back = areas.map(area => nextDay(area.pause!.until, now, area.pause!.timeZone)).sort()[0];
+      breaks.push({ provider, city, back });
+      continue;
+    }
+    // Days since each area closed; the break began with the last of them.
+    const days = areas.map(area => {
+      if (closed(area.feed)) {
+        const since = seasonOver.get(area.feed);
+        return since == null ? null : (now - since) / DAY_MS;
+      }
+      return daysUntil(area.pause!.from, localDate(now, area.pause!.timeZone));
+    });
+    if (days.some(day => day === null)) continue;
+    if (Math.min(...(days as number[])) >= BREAK_CHIP_DAYS) continue;
+    breaks.push({ provider, city,
+      ...(areas.some(area => !closed(area.feed) && area.pause!.until === 'clear') && !areas.some(area => closed(area.feed))
+        ? { untilClear: true } : {}) });
+  }
+  return breaks;
+}
+

@@ -24,6 +24,16 @@ function keptBikes(old: FeedSnapshot | undefined): FeedSnapshot['keptBikes'] {
 }
 
 /**
+ * Since when the operator has said the feed's season is over (FeedSnapshot.seasonOverSince), for a collection that says
+ * it is: kept from the record before while it said so too, from now when it did not; unknown, and left out, for a season
+ * already closed before the cache kept it.
+ */
+function seasonOverSince(old: FeedSnapshot | undefined): Pick<FeedSnapshot, 'seasonOverSince'> {
+  if (!old?.seasonOver) return { seasonOverSince: Date.now() };
+  return old.seasonOverSince !== undefined ? { seasonOverSince: old.seasonOverSince } : {};
+}
+
+/**
  * How long a feed's collections take, smoothed over the last few so that one slow answer does not
  * make a quick feed slow (collectsSlowly in scooterSnapshots.ts).
  */
@@ -53,7 +63,7 @@ export async function collectSnapshotFeed(
     record = { ...base, ...(result.reads ? { reads: result.reads } : {}), vehicles: result.vehicles, observedAt: result.observedAt ?? Date.now(),
       attemptedAt: Date.now(), collectedAt: Date.now(), stale: result.stale, failed: false, skipped: result.skipped ?? false,
       collectionMs: smoothedCollectionMs(old?.collectionMs, performance.now() - started),
-      ...(result.seasonOver ? { seasonOver: true } : {}), ...(kinds ? { kinds } : {}), ...(kept ? { keptBikes: kept } : {}),
+      ...(result.seasonOver ? { seasonOver: true, ...seasonOverSince(old) } : {}), ...(kinds ? { kinds } : {}), ...(kept ? { keptBikes: kept } : {}),
       // Stations not read this time keep the last read's, as parking does; a paused feed's are none.
       ...(!result.skipped && (result.stations ?? old?.stations) ? { stations: result.stations ?? old!.stations } : {}),
       parking: result.skipped ? undefined : old?.parking };
@@ -63,7 +73,8 @@ export async function collectSnapshotFeed(
       ...(old?.collectionMs !== undefined ? { collectionMs: old.collectionMs } : {}),
       // A failure says nothing of the season: a region closed for it stays closed. Its scooters, kept, are still of
       // the kinds the last success asked for.
-      ...(old?.seasonOver ? { seasonOver: true } : {}), ...(old?.kinds ? { kinds: old.kinds } : {}),
+      ...(old?.seasonOver ? { seasonOver: true, ...(old.seasonOverSince !== undefined ? { seasonOverSince: old.seasonOverSince } : {}) } : {}),
+      ...(old?.kinds ? { kinds: old.kinds } : {}),
       ...(old?.keptBikes ? { keptBikes: old.keptBikes } : {}), ...(old?.stations ? { stations: old.stations } : {}),
       parking: old?.parking };
     if (!paused || !old?.failed) console.warn(JSON.stringify({ event: 'snapshot_feed_failed', feed: definition.id,
