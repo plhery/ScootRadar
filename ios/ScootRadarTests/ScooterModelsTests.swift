@@ -2679,7 +2679,10 @@ extension ScooterModelsTests {
         // clear, Tromsø from 2 November until 1 May, Lillestrøm and Lørenskog from 1 December until
         // 1 March, Bodø from 1 December until 1 April, Dalvík from 21 October, Leduc from 22 October
         // and Ólafsvík with Hellissandur from 23 October and Stykkishólmur from 26 October until 1 May,
-        // Winona from 16 November until 15 March, South Lake Tahoe from 1 November until 1 May, Ottawa
+        // Winona from 16 November until 15 March, Bloomington from 24 November until 15 March, East Lansing
+        // from 27 November until the streets are clear, Tallahassee from 25 November and Auburn from
+        // 27 November until 15 January (Bird's Jacksonville too, but Lime runs on there), South Lake
+        // Tahoe from 1 November until 1 May, Ottawa
         // from 16 November until 30 April, Vaughan from 1 November until 1 May, Medicine Hat, Penticton,
         // Pickering, Waterloo Region and Windsor from 1 November, Cochrane, Cranbrook, Okotoks and
         // Oshawa from 2 November and Brampton from 7 November until 1 April, Spruce Grove from 29 October until 1 May, Moncton from
@@ -2691,7 +2694,8 @@ extension ScooterModelsTests {
         XCTAssertEqual(ScooterCityCatalog.cities.filter { !$0.pauses.isEmpty }.map(\.id),
                        ["fr:Tignes", "no:Stjørdal", "no:Trondheim", "no:Bodø", "no:Lillestrøm", "no:Lørenskog", "no:Porsgrunn", "no:Skien", "no:Tromsø",
                         "is:Dalvík", "is:Ólafsvík", "is:Hellissandur", "is:Stykkishólmur", "fi:Pietarsaari", "fi:Jyväskylä",
-                        "us:mn:Winona", "us:ca:South Lake Tahoe",
+                        "us:in:Bloomington", "us:mn:Winona", "us:mi:East Lansing", "us:fl:Tallahassee", "us:al:Auburn",
+                        "us:ca:South Lake Tahoe",
                         "ca:ab:Leduc", "ca:on:Ottawa", "ca:on:Vaughan", "ca:on:Windsor", "ca:on:Brampton", "ca:ab:Cochrane",
                         "ca:bc:Cranbrook",
                         "ca:ab:Medicine Hat", "ca:ab:Okotoks", "ca:on:Oshawa", "ca:bc:Penticton", "ca:on:Pickering",
