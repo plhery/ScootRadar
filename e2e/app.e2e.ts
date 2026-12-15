@@ -861,17 +861,32 @@ test('scooters being collected again stand faded where they were last seen until
   const seenLine = /^Lime updating · faded ones seen at (?:[A-Z][a-z]{2} )?\d\d:\d\d$/;
   await expect(page.locator('.sheet .sheet-sub')).toHaveText(seenLine);
   await expect(page.getByText('No scooters here right now. Zoom out or move the map.')).toHaveCount(0);
-  // A press goes through them to the map, which says whose the one pressed is and when it was seen.
+  // A press goes through them to the map, which says whose the one pressed is and when it was seen. It presses the
+  // highest light the dock's panels and the map's controls leave clear: which they cover depends on the panel's rows
+  // and the fonts (the zones' legend covered the highest in 1214ac974, and something else on Linux's Chrome from the
+  // evening of 15 December 2026, never on a Mac). What covered a light is logged.
   await expect(page.locator('.last-seen-wrap').first()).toHaveCSS('pointer-events', 'none');
-  const lights = await Promise.all((await page.locator('.last-seen-light').all()).map(light => light.boundingBox()));
-  const highest = lights.filter((box): box is NonNullable<typeof box> => box !== null).sort((a, b) => a.y - b.y)[0];
-  await page.mouse.click(highest.x + highest.width / 2, highest.y + highest.height / 2);
+  const clear = await page.evaluate(() => {
+    const centres = [...document.querySelectorAll('.last-seen-light')].map(light => {
+      const box = light.getBoundingClientRect();
+      return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    }).sort((a, b) => a.y - b.y);
+    const covered: string[] = [];
+    for (const centre of centres) {
+      const top = document.elementFromPoint(centre.x, centre.y);
+      if (top?.closest('.leaflet-container') && !top.closest('.leaflet-control-container')) return { ...centre, covered };
+      covered.push(top ? `${top.tagName.toLowerCase()}.${[...top.classList].join('.')} in ${top.parentElement?.className ?? ''}` : 'nothing');
+    }
+    return { ...centres[0], covered };
+  });
+  if (clear.covered.length) console.log(`faded lights covered: ${clear.covered.join('; ')}`);
+  await page.mouse.click(clear.x, clear.y);
   const fadedTip = page.locator('.last-seen-tip');
   await expect(fadedTip.locator('strong')).toHaveText(/^Lime · last seen (?:[A-Z][a-z]{2} )?\d\d:\d\d$/);
   await expect(fadedTip.locator('span')).toHaveText('May have moved · new positions on the way');
   const detail = page.getByRole('button', { name: /Lime · last seen/ }).first();
   for (const key of ['Enter', 'Space']) {
-    await page.mouse.click(highest.x + highest.width / 2, highest.y + highest.height / 2);
+    await page.mouse.click(clear.x, clear.y);
     await detail.focus();
     await detail.press(key);
     await expect(fadedTip).toBeVisible();
