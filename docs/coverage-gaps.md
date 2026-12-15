@@ -56,6 +56,7 @@ were added.
 | **Boulder's parking corrals** (Colorado) | The City of Boulder publishes its Lime Groves (parking corrals) and Lime zones in the `trans/LimeScooterLocations` map service on gis.bouldercolorado.gov, which holds proposed Groves beside the active ones. Since at least 29 October 2026 the server has answered scripts with HTTP 403 and a Cloudflare challenge, from Switzerland and from Germany, and no copy of the layer is on ArcGIS Online. The zones are drawn from Lime's public zone file instead, since 29 October 2026, with the user's leave (`DATA_SOURCES.md`); the corrals are not in that file, so the Mandatory Parking Zone, most of central Boulder, where a ride ends at one, is not drawn either. The City's 2023 PDF maps of Downtown and University Hill are pictures only |
 | **Metro Bike Share** (Los Angeles) | Los Angeles's docked bike share, on BCycle's system as Indego, publishes GBFS 1.1 with no licence (`gbfs.bcycle.com/bcycle_lametro`): 1,528 bikes at 225 stations on 13 December 2026, from Santa Monica to downtown and North Hollywood. Los Angeles was asked for 231 times in the week to 13 December, and Santa Monica, where 4 of its stations held 58 bikes, 67 times; Culver City has none. The user said yes on 13 December 2026 (Desk [713]): its brand is in the provider catalog from that day, and its feed is on the map since 15 December 2026, once both apps' 1.5.10 carried the brand ([switched on](bikes-catalog-plan.md#then-the-eight-docked-shares-of-1510)) |
 | **Docked bike shares whose brands the apps don't know** | Public and live on 13 December 2026, in towns asked for 10 times or more in the week to 13 December, with the requests: Malmö by Bike (Malmö, 85), 812 bikes at 95 of its 98 stations, read only through Urban Sharing's public GraphQL (`core.urbansharing.com`, system `bmo-malmo`), with no GBFS, so it needs a reader; Lundahoj (Lund, 37), JCDecaux's GBFS 3.0 under its open licence (`api.cyclocity.fr/contracts/lund`), 326 bikes at 25 stations; Le Vélo par TBM (Bordeaux, 36), 1,602 bikes, 602 of them electric, at 220 stations, from Bordeaux Métropole's keyless `ci_vcub_p` dataset under the Licence Ouverte, since its GBFS asks for a key, so it needs a reader too; Tugo (Tucson, 40), GBFS 3.0 at `tucson.publicbikesystem.net`, 240 bikes at 40 stations; Bublr (Milwaukee, 23), BCycle's GBFS 1.1 (`gbfs.bcycle.com/bcycle_bublr`), 749 bikes at 165 stations; and Careem BIKE (Dubai, 11), GBFS 3.0 at `careem.publicbikesystem.net`, 1,709 e-bikes at 227 stations, in Dubai only. Helsinki's city bikes (110; Fifteen's GBFS, ODbL) are closed from 1 November to 1 April, and Trondheim Bysykkel (12) listed no bike at its 75 stations, closed for the winter. The user said yes to all seven on 13 December 2026 (Desk [716]): their brands are in the provider catalog from that day, with readers for Malmö's and Bordeaux's station lists, and their feeds, with Metro Bike Share's, are on the map since 15 December 2026, once both apps' 1.5.10 carried the brands ([switched on](bikes-catalog-plan.md#then-the-eight-docked-shares-of-1510)) |
+| **Ryde's rider app** (64 towns in Sweden, Finland, Germany and Norway) | Ryde blocked the account and the address the Mac's [bridge](ryde-bridge.md) read its map with on 14 December 2026, and the user decided on 15 December to leave Ryde off (Desk [726]). Since then the map lists Ryde greyed in those towns, without a count, as no longer shown there ([`unsupported-providers.json`](../data/unsupported-providers.json)), and the towns where it ran alone, from Drammen and Umeå to Oulu, are no longer covered. Its public feeds (Entur's in Norway) and Skyss's map in Bergen are still read. It comes back only if the user signs the bridge in again, which needs a new Ryde account, and the steps of [Stopped since 14 December 2026](ryde-bridge.md#stopped-since-14-december-2026) are taken in reverse. The 1 May 2027 entries for Ryde's rider-map towns below were dropped: their feeds left the catalogs on 14 December, and their silences (`e7c2c394`, and the group silences of 1 December) match nothing until they end. |
 | **NRW.Mobidrom** in North Rhine-Westphalia | Voi's 12 systems are on the map since 24 October 2026, read with the shared client login the datasets publish (see [the audit](german-italian-scooter-feeds.md#voi-in-north-rhine-westphalia-october-2026)). Lime's two systems (Essen, Dortmund; dl-de/by-2-0) answer, but NRW.Mobidrom updates them, with Bolt's four (Köln-Bonn, Düsseldorf-Mönchengladbach, Essen-Duisburg, Dortmund-Bochum; CC BY 4.0), about once an hour: at 13:52, 13:55, 14:12, 14:54 and 15:54 that day, while the map shows no position older than 15 minutes. Both operators' scooters there come from their rider maps since 25 October 2026, [Bolt's](bolt-app-map.md) and [Lime's](lime-app-map.md), so their NRW.Mobidrom feeds are not needed |
 
 It was decided on 13 October 2026 not to ask Lime, Bird or Hopp for a written
@@ -671,8 +672,10 @@ banned shared scooters, and feeds that were empty when checked.
   - Duisburg: Bolt's scooters there are on the map since 25 October 2026,
     from its rider map. Ryde's and Lime's Duisburg feeds are only on the
     closed NRW hub (Ryde's answers 401), and Lime's own `duisburg` answers
-    404; Lime's scooters there come from its rider map since 25 October 2026,
-    and Ryde's from the [Ryde bridge](ryde-bridge.md) since 4 November.
+    404; Lime's scooters there come from its rider map since 25 October 2026.
+    Ryde's came from the [Ryde bridge](ryde-bridge.md) from 4 November to 14
+    December 2026; the map now lists Ryde there as no longer shown (see
+    [Waiting on a decision](#waiting-on-a-decision)).
   - Zeus is moving its towns to ATOM Mobility. Rüsselsheim, Straubing,
     Kempten, Pforzheim, Göppingen, Schwäbisch Gmünd, Tübingen, Hagen,
     Hattingen and Heilbronn list only disabled scooters on `zeus.city`, and
@@ -780,8 +783,11 @@ banned shared scooters, and feeds that were empty when checked.
     layers of the city's map, which state no licence: since 28 October 2026
     such city layers are drawn, credited to the city (DATA_SOURCES.md).
   - Ryde's fleets in Drammen, Kristiansand, Moss and Sola are missing from
-    Entur, and come from Ryde's rider app, read through a Mac (the
-    [Ryde bridge](ryde-bridge.md)), since 4 November 2026. Its fleets in
+    Entur. They came from Ryde's rider app, read through a Mac (the
+    [Ryde bridge](ryde-bridge.md)), from 4 November to 14 December 2026; the
+    map now lists Ryde there as no longer shown, Drammen, where it ran alone,
+    is no longer covered, and Entur's Stavanger feed still brings Ryde to
+    central Sola (see [Waiting on a decision](#waiting-on-a-decision)). Its fleets in
     Asker, Bærum, Bodø, Lillestrøm and Lørenskog are on the map from Entur
     since 22 October 2026. Dott publishes nothing for Bodø.
   - Lime Oslo is empty, and seven Bolt systems in Entur are empty.
@@ -883,10 +889,11 @@ banned shared scooters, and feeds that were empty when checked.
     Sundsvall, Luleå, Varberg, Falun, Borlänge, Höganäs, Kristianstad and Åhus
     ([locations page](https://www.ryde-technology.com/Locations), 29 October
     2026). Malmö gave it the largest share of its cap, 1,000 of 2,800
-    scooters from 1 October 2026. All 25 are on the map since 4 November
-    2026, from Ryde's rider app read through a Mac (the
-    [Ryde bridge](ryde-bridge.md)), which stopped for 20 hours on 20 and 21
-    November.
+    scooters from 1 October 2026. All 25 were on the map from 4 November to
+    14 December 2026, from Ryde's rider app read through a Mac (the
+    [Ryde bridge](ryde-bridge.md)). The map now lists Ryde in them as no
+    longer shown, and those where it ran alone, from Umeå and Luleå to Åhus,
+    are no longer covered (see [Waiting on a decision](#waiting-on-a-decision)).
   - Dott's 12 Swedish regions in the registry (Göteborg, Eskilstuna,
     Helsingborg and others) answer 404, and its Swedish listing is empty.
   - Lime Stockholm, Göteborg and Malmö answer 404. Lime's Göteborg and
@@ -1051,9 +1058,10 @@ banned shared scooters, and feeds that were empty when checked.
     Helsinki, Espoo, Vantaa and Tampere, and Voi's from its rider map, in
     Helsinki, Turku, Tampere and Jyväskylä ([Dott](dott-app-map.md),
     [Voi](voi-app-map.md)). Ryde has no feed; its scooters in 15
-    towns, from Helsinki, Espoo and Vantaa to Oulu and Vaasa, come from its
-    rider app through the [Ryde bridge](ryde-bridge.md) since 4 November
-    2026. Bolt publishes none,
+    towns, from Helsinki, Espoo and Vantaa to Oulu and Vaasa, came from its
+    rider app through the [Ryde bridge](ryde-bridge.md) from 4 November to 14
+    December 2026, and the map now lists Ryde in them as no longer shown (see
+    [Waiting on a decision](#waiting-on-a-decision)). Bolt publishes none,
     and its Helsinki market had no scooter on 25 October 2026. Dott's 40 Finnish regions in the registry don't answer: 34
     answer 404, and 6 (Ekenäs, Hamina, Hanko, Imatra, Kalajoki, Kotka) are
     paused, probably for the winter. Bird Helsinki's feed is empty and stamped
@@ -1740,8 +1748,20 @@ of the 15 December entries, `bf07113d` (Spin Auburn), `ed3a58b2` (Bird
 Bloomington and Jacksonville, Spin Tallahassee and East Lansing), `2900cd22`
 (Beam Pyeongtaek, Bird Caleta de Fuste, JET's three towns) and `f0129e33` (GCOO
 Los Angeles), were extended to 29 December 2026, 08:00 UTC: each feed was still
-empty, and pausing or retiring them is the user's call. Each has its entry
-under its date below.
+empty, and pausing or retiring them was the user's call. On 15 December, by the
+user's answer (Desk [728]), five were paused, Spin Auburn, Tallahassee and East
+Lansing and Bird Bloomington and Jacksonville
+([guide](american-scooter-feeds.md#bird-supplement--28-october-2026)), and
+five retired, Beam Pyeongtaek
+([Korea](south-korean-scooter-feeds.md#beam)), JET's Sorocaba, Matinhos and
+Novo Hamburgo ([Go Jet](gojet-app-map.md)) and GCOO Los Angeles
+([GCOO](american-scooter-feeds.md#gcoo)), none of their operators having
+said that the scooters come back. Bird Caleta de Fuste is not paused: Bird
+leaves Spain on 15 December, and it goes with Bird's other Spanish towns
+(16 December, below). `bf07113d`, `ed3a58b2` and `f0129e33` can end once the
+cache carries the change and `scootradar_feed_paused` reads 1 for the five
+paused feeds; `2900cd22` then holds Caleta de Fuste alone until it is retired.
+The pauses are read again on 16 January and 16 March 2027, below.
 
 - **Tuesday 1 December 2026:** Zeus's move to ATOM Mobility. Nothing had
   changed on 20 October 2026, nor on 10 November: the 26 ids still answered
@@ -1939,39 +1959,6 @@ under its date below.
   in `selwyn`, had 10 and one ride, perhaps two, as on the morning of 2
   December (13 and one). Both were added that day. Napier, empty in October,
   had 29 scooters and 6 rides on 2 December and was added.
-- **15 December 2026:** Spin Auburn, Alabama (`spin_us_app_auburn`, Bird's
-  rider map). It held 110 to 122 scooters until the sweep of Saturday 7
-  November 2026, a college football day, and none on 7 or 8 November, then
-  came back (up to 121) and emptied again about 15:00 UTC on 27 November,
-  Thanksgiving week. Its "feed empty" alert is silenced in Grafana until 15
-  December, 08:00 UTC, and the feed stays polled. If it is still empty then,
-  look for a notice and for the university's winter break, and pause it until
-  the spring term if Spin stores its scooters over the break.
-- **15 December 2026:** four more college towns that emptied in Thanksgiving
-  week, as Auburn: Bird Bloomington and Bird Jacksonville
-  (`bird_us_app_bloomington`, `bird_us_app_jacksonville`), from 112 and 38
-  scooters, about 19:00 and 18:00 UTC on 24 November 2026, Spin Tallahassee
-  (`spin_us_tallahassee`), from 25, on the 25th, and Spin East Lansing
-  (`spin_us_east_lansing`), thinning from 105 on the 21st to none on the 27th.
-  Their "feed empty" alerts are silenced in Grafana until 15 December, 08:00
-  UTC. Read them again as Auburn: one still empty is paused for the winter
-  break, or for the winter where its city sets a season.
-- **15 December 2026:** five feeds that emptied in November 2026 with no winter
-  to explain it and no notice found: Beam Pyeongtaek (`beam_kr_pyeongtaek`),
-  thinning from 344 scooters on 16 November to none from about 09:30 UTC on
-  the 27th; Bird Caleta de Fuste on Fuerteventura (`bird_es_caleta_de_fuste`),
-  from 128 to none from about 09:00 UTC on the 27th; and JET's Sorocaba,
-  Matinhos and Novo Hamburgo (`jet_br_sorocaba`, `jet_br_matinhos`,
-  `jet_br_novo-hamburgo`), from 54 and 32 to none from the evenings of 24 and
-  25 November, and none since 13 November. Their "feed empty" alerts are
-  silenced in Grafana until 15 December, 08:00 UTC. Then see whether the
-  operator still lists each region (Beam's regions, Bird's rider map, JET's
-  city list), look for a notice from the operator or the city, and retire
-  those it has left.
-- **15 December 2026:** GCOO Los Angeles (`gcoo_us_los_angeles`), which listed
-  3 scooters at most in the fortnight before and none since 30 November 2026.
-  Its "feed empty" alert is silenced in Grafana until 15 December, 08:00 UTC.
-  Then look for a notice and retire it if GCOO has left.
 - **17 December 2026:** Leoben (`dott_at_leoben`). Its council banned
   e-scooters from the town centre on 24 September 2026, then suspended the
   ban once the ministry held, under the 36th StVO-Novelle, that a pedestrian
@@ -2200,6 +2187,14 @@ under its date below.
   ([Startups, 2026](https://startups.com.br/negocios/mobilidade/os-patinetes-estao-vivos-no-brasil-e-a-jet-pode-provar/)).
   Its "feed empty" alert is silenced in Grafana until 15 January 2027, 08:00
   UTC (`50f1a480`). Then retire it if JET has left.
+- **16 January 2027:** Spin Auburn and Tallahassee and Bird Jacksonville
+  (`spin_us_app_auburn`, `spin_us_tallahassee`, `bird_us_app_jacksonville`),
+  paused from 27, 25 and 24 November until 15 January, about when the spring
+  term starts ([guide](american-scooter-feeds.md#bird-supplement--28-october-2026)).
+  A feed still empty then fires its "feed empty" alert again: look for a
+  notice, Bolt's purchase of Bird's and Spin's markets included, and retire it
+  if the operator has left. If its scooters came back, keep the window for
+  next winter, moved to the days they were away; it recurs every year.
 - **January 2027:** Ballarat, whose Neuron scheme ended on 31 March 2026,
   chooses a new operator, and Rio de Janeiro accredits its operators under
   edital CCPAR 01/2026: see whether either publishes a feed.
@@ -2273,6 +2268,13 @@ under its date below.
   "feed empty" alerts are silenced in Grafana until 15 March 2027, 08:00 UTC.
   Then read them again: those still empty, with their public region gone or
   no notice of a return, are retired.
+- **16 March 2027:** Bird Bloomington (`bird_us_app_bloomington`), paused from
+  24 November until 15 March as last winter, and Spin East Lansing
+  (`spin_us_east_lansing`), paused from 27 November until the streets are
+  clear ([guide](american-scooter-feeds.md#bird-supplement--28-october-2026)).
+  Bloomington's alert fires again if it is still empty; East Lansing's would
+  not before 1 May, so read its feed: give it a dated window from the days
+  its scooters were away, or retire it if Spin has left.
 - **16 March 2027:** Dott Trondheim and Stjørdal (`dott_no_trondheim`,
   `dott_no_stjordal`), paused from 14 November to 15 March after Entur stopped
   serving both on 13 November 2026, with 840 and 61 scooters out
@@ -2349,7 +2351,8 @@ under its date below.
   JET Almaty (`jet_kz_almaty`, up to 3,345); Ride Mobility Riga
   (`ride_mobility_lv_riga`); Lime Deva (`lime_ro_app_deva`); Hopp Knurów
   (`hopp_pl_knurow`); Hoppy Rijeka (`hoppy_hr_rijeka`); Ryde Herne
-  (`ryde_app_de_herne`, 2 scooters at most); and Voi Borås (`voi_se_app_282`,
+  (`ryde_app_de_herne`, 2 scooters at most, out of the catalog since 14
+  December 2026); and Voi Borås (`voi_se_app_282`,
   up to 614), as Voi Gävle. Their "feed empty" alerts are silenced in Grafana
   until 1 April 2027, 08:00 UTC, and are read again then as the entry above.
 - **1 April 2027:** winter pauses with no season published, which emptied from
@@ -2558,7 +2561,8 @@ under its date below.
   November, see December above) and Lime Edmonton (`lime_ca_edmonton`, up to
   724); Dott Nokia and Porvoo (`dott_fi_nokia`, `dott_fi_porvoo`); and Ryde
   Borås, Falun, Karlstad and Oulu (`ryde_app_se_boras`, `ryde_app_se_falun`,
-  `ryde_app_se_karlstad`, `ryde_app_fi_oulu`). Their "feed empty" alerts are
+  `ryde_app_se_karlstad`, `ryde_app_fi_oulu`, out of the catalogs since 14
+  December 2026). Their "feed empty" alerts are
   silenced in Grafana until 1 May 2027, 08:00 UTC, as the other northern towns.
 - **1 May 2027:** Hopp Vestmannaeyjar and Húsavík
   (`hopp_is_vestmannaeyjar`, 14 scooters on 26 November 2026,
@@ -2575,16 +2579,6 @@ under its date below.
   taken for a northern winter pause with no season published. Its "feed
   empty" alert is silenced in Grafana until 1 May 2027, 08:00 UTC
   (`a2ce9fb3`).
-- **1 May 2027:** Ryde Tampere (`ryde_app_fi_tampere_000` to `_060`), from
-  1,413 scooters on the morning of 9 December 2026 to 451 by 14:00 UTC and to
-  none by 16:00 UTC on 10 December, in two steps a day apart, as Voi Tampere
-  above; Ryde Helsinki (4,170 on 8 December), Espoo and Vantaa emptied from 9
-  to 13 December the same way, while Ryde Turku still had 675. Not Ryde's
-  bridge: on 13 December Tampere's 61 tiles were all in state ok, 30 of them
-  read in the six hours before, each empty, while the same bridge carried
-  50,279 Ryde scooters elsewhere. Its "feed empty" alert, firing from 14:11
-  UTC on 13 December, is silenced in Grafana until 1 May 2027, 08:00 UTC
-  (`e7c2c394`).
 - **1 May 2027:** Lime Blackfalds and Lime Lacombe (`lime_ca_app_blackfalds`,
   `lime_ca_app_lacombe`), empty since 28 October 2026. They held 12 and 11
   scooters on 27 October and none in the collection of 28 October about 16:30
@@ -2607,18 +2601,6 @@ under its date below.
   none of the three is paused in the catalog; their "feed empty" alerts are silenced in Grafana until 1 May
   2027, 08:00 UTC. If a town publishes its season by then, add it to the
   catalog; if one lists scooters again, nothing needs doing.
-- **1 May 2027:** Ryde's rider-map feeds in Jyväskylä, Kuopio, Joensuu,
-  Vaasa and Seinäjoki and in Luleå, Umeå, Sundsvall, Östersund, Borlänge
-  and Varberg (`ryde_app_fi_*`, `ryde_app_se_*`). Their last scooters went
-  from 11 November 2026 (Kuopio, Östersund) to 21 November (Sundsvall, 194
-  that morning, then 59, then none); Luleå, Umeå and Varberg listed none in
-  Prometheus's 15 days. The bridge read their groups on time throughout.
-  `scripts/generate-ryde-app-feeds.mjs` passes no `seasonal` window, so
-  their 298 group alerts are silenced in Grafana until 1 May 2027, 08:00
-  UTC. If Ryde publishes its seasons, give the generator a window per area.
-  Hämeenlinna and Pori (none from 26 November) and Lahti (none from 28
-  November) followed; their 77 group alerts are silenced the same way from
-  1 December.
 - **1 May 2027:** Dott Hyvinkää, Kokkola, Vaasa, Nurmijärvi, Järvenpää,
   Rauma, Tampere, Kirkkonummi, Lappeenranta, Kouvola, Riihimäki and Lahti.
   Vaasa emptied on 11 November 2026, Hyvinkää and Kokkola (about 210 each)

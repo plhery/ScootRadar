@@ -3,7 +3,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fetchGcooZones, gcooTownZones, type GcooZoneSource } from './gcooZones';
 import { independentCollectableFeeds } from './scooterFeeds';
 
-// Three towns as the catalog has them: Arlington's and Alexandria's boxes overlap around Four Mile Run.
+// Three towns as the catalog had them until 15 December 2026, when Los Angeles left it: Arlington's and Alexandria's
+// boxes overlap around Four Mile Run.
 const LOS_ANGELES = { feedId: 'us:gcoo_us_los_angeles', center: [34.0522, -118.2437] as [number, number],
   bounds: { south: 33.9755, north: 34.1245, west: -118.3866, east: -118.2067 } };
 const ARLINGTON = { feedId: 'us:gcoo_us_arlington', center: [38.8816, -77.091] as [number, number],
@@ -11,6 +12,7 @@ const ARLINGTON = { feedId: 'us:gcoo_us_arlington', center: [38.8816, -77.091] a
 const ALEXANDRIA = { feedId: 'us:gcoo_us_alexandria', center: [38.8048, -77.0469] as [number, number],
   bounds: { south: 38.7789, north: 38.8564, west: -77.1578, east: -77.0213 } };
 const TOWNS = [LOS_ANGELES, ARLINGTON, ALEXANDRIA];
+const CATALOG_TOWNS = [ARLINGTON, ALEXANDRIA];
 
 /** A square about 100 m across south-west of [lat, lng], as GCOO's [lng, lat] points, closed. */
 const square = (lat: number, lng: number, size = 0.001) =>
@@ -103,10 +105,10 @@ describe('GCOO\'s zones', () => {
   it('is the zone source of GCOO\'s American towns, and of no Korean one', () => {
     const feeds = independentCollectableFeeds().filter(feed => feed.provider === 'gcoo');
     const american = feeds.filter(feed => feed.zoneSource);
-    expect(american.map(feed => feed.id).sort()).toEqual(TOWNS.map(town => town.feedId).sort());
+    expect(american.map(feed => feed.id).sort()).toEqual(CATALOG_TOWNS.map(town => town.feedId).sort());
     const source = american[0].zoneSource as GcooZoneSource;
     expect(source.gcooAreasUrl).toBe('https://region.gbike.io/us/all_polygons.json.gz');
-    expect(source.towns).toEqual(expect.arrayContaining(TOWNS));
+    expect(source.towns).toEqual(expect.arrayContaining(CATALOG_TOWNS));
     expect(american.every(feed => feed.zoneSource === source)).toBe(true);
     expect(feeds.length).toBeGreaterThan(20);
   });

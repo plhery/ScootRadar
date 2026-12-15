@@ -7187,28 +7187,6 @@
       ]
     },
     {
-      "id": "beam_kr_pyeongtaek",
-      "country": "KR",
-      "provider": "beam",
-      "city": "Pyeongtaek",
-      "timeZone": "Asia/Seoul",
-      "center": [
-        37.039253,
-        127.06916
-      ],
-      "bounds": {
-        "south": 36.996046,
-        "north": 37.080891,
-        "west": 127.01791300000001,
-        "east": 127.119524
-      },
-      "discoveryUrl": "https://gateway.ridebeam.com/query",
-      "beamAppCity": 4607,
-      "aliases": [
-        "평택"
-      ]
-    },
-    {
       "id": "beam_kr_seongnam_suwon",
       "country": "KR",
       "provider": "beam",

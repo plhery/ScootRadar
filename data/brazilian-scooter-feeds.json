@@ -578,24 +578,6 @@
       ]
     },
     {
-      "id": "jet_br_matinhos",
-      "provider": "jet",
-      "city": "Matinhos",
-      "center": [
-        -25.831209,
-        -48.539125
-      ],
-      "bounds": {
-        "south": -25.850742,
-        "north": -25.813225,
-        "west": -48.550056,
-        "east": -48.528326
-      },
-      "timeZone": "America/Sao_Paulo",
-      "discoveryUrl": "https://api.gojet.app/api/v1/geo/transports",
-      "jetAppMap": true
-    },
-    {
       "id": "jet_br_natal",
       "provider": "jet",
       "city": "Natal",
@@ -610,24 +592,6 @@
         "east": -35.161687
       },
       "timeZone": "America/Fortaleza",
-      "discoveryUrl": "https://api.gojet.app/api/v1/geo/transports",
-      "jetAppMap": true
-    },
-    {
-      "id": "jet_br_novo-hamburgo",
-      "provider": "jet",
-      "city": "Novo Hamburgo",
-      "center": [
-        -29.689448,
-        -51.12657
-      ],
-      "bounds": {
-        "south": -29.703312,
-        "north": -29.677942,
-        "west": -51.137771,
-        "east": -51.113943
-      },
-      "timeZone": "America/Sao_Paulo",
       "discoveryUrl": "https://api.gojet.app/api/v1/geo/transports",
       "jetAppMap": true
     },
@@ -791,24 +755,6 @@
         "north": -20.11835,
         "west": -40.270367,
         "east": -40.172515
-      },
-      "timeZone": "America/Sao_Paulo",
-      "discoveryUrl": "https://api.gojet.app/api/v1/geo/transports",
-      "jetAppMap": true
-    },
-    {
-      "id": "jet_br_sorocaba",
-      "provider": "jet",
-      "city": "Sorocaba",
-      "center": [
-        -23.49639,
-        -47.448656
-      ],
-      "bounds": {
-        "south": -23.540498,
-        "north": -23.465076,
-        "west": -47.476888,
-        "east": -47.400918
       },
       "timeZone": "America/Sao_Paulo",
       "discoveryUrl": "https://api.gojet.app/api/v1/geo/transports",

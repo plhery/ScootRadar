@@ -94,7 +94,7 @@ The follow-up established that bodyless GET requests sign the full URL and
 millisecond timestamp with base64 HMAC-SHA256. With the app's signing string,
 `geo/cities`, `geo/zones` and the zoom-18 vehicle map all return data without a
 rider token or App Check. Linux Node needs TLS 1.2 to pass Cloudflare. The
-[Go Jet collector](gojet-app-map.md) now covers 54 reviewed regions in six
+[Go Jet collector](gojet-app-map.md) now covers 51 reviewed regions in six
 countries; the private signing configuration is kept outside Git.
 
 ### JET in Central Asia: authenticated rider map
@@ -172,7 +172,7 @@ but has no Play Integrity, SafetyNet, App Check or request signing.
 ## Beam
 
 **Signed-in follow-up:** the user completed Google sign-in. The integrated
-[54-region collector](beam-app-map.md) covers Australia, Malaysia, South Korea
+[52-region collector](beam-app-map.md) covers Australia, Malaysia, South Korea
 and Türkiye; map reads and session renewal work from Netcup without the fraud
 header. The current Android phone path logs in existing accounts only and
 sends no SMS for an unregistered number. The signed-out findings below remain
@@ -311,7 +311,7 @@ privately. All four integrations now have separate operational notes:
 | --- | --- | --- |
 | JET (Central Asia) | Phone/SMS login and signed renewal verified 22 November 2026 | [Nine Uzbek cities and Tbilisi](jet-rider-app-map.md); Go Jet retains Almaty, Batumi and Baku. The Mongolian maps were empty |
 | Whoosh | Kazakhstan phone login verified; Google or Apple in Latin America | Chile (8,000+), São Paulo, Curitiba, Florianópolis, Medellín (about 400), Monterrey and San Pedro Garza García, Mexico City, Almaty |
-| Beam | Integrated; Google sign-in and renewal verified | [54 reviewed regions](beam-app-map.md) in Australia, Malaysia, South Korea and Türkiye; sampled other markets were empty |
+| Beam | Integrated; Google sign-in and renewal verified | [52 reviewed regions](beam-app-map.md) in Australia, Malaysia, South Korea and Türkiye; sampled other markets were empty |
 | LUUP | Phone and SMS code | Japan's ports, with counts of scooters, e-bikes and seated scooters |
 
 Go Jet's signed-out integration reproduces its app signature and has verified

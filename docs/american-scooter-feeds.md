@@ -7,8 +7,8 @@ and from the addresses the operators use for their other towns: Bird
 (`cluster-prod.veoride.com`), Lyft (`gbfs.lyft.com`) and Bolt
 (`mds.bolt.eu`). 215 systems were surveyed. Every feed URL is https, on the
 discovery's origin and under its directory. Two rider apps' maps add the
-towns that publish nothing: GCOO's, signed out, in three towns since 24
-October 2026 (see [GCOO](#gcoo)), Lime's, signed in, in more since 26
+towns that publish nothing: GCOO's, signed out, in two towns since 24
+October 2026 (three until 15 December; see [GCOO](#gcoo)), Lime's, signed in, in more since 26
 October 2026 (see [Lime supplement](#lime-supplement--26-october-2026)), and
 Bird's, signed in, in eight since 28 October 2026 (see
 [Bird supplement](#bird-supplement--28-october-2026)). No other account
@@ -19,8 +19,8 @@ left out, and when to look again, is in [Coverage gaps](coverage-gaps.md).
 The map covers 136 towns in 34 states and the District: Washington, DC
 (Hopp, Veo and Lime), 33 towns of Bird's (9 from its rider map), 75 of
 Lime's (58 from its rider map), 39 more of Veo's, 29 of Spin's, Lyft's
-Chicago and Portland, and GCOO's Los Angeles, Arlington and Alexandria,
-Virginia. In 39 of them, from Tempe and
+Chicago and Portland, and GCOO's Arlington and Alexandria, Virginia
+(Los Angeles too until 15 December 2026). In 39 of them, from Tempe and
 the Bronx to Chicago and Columbus, two or three operators run, and the map
 counts their scooters as one town's. Fourteen of the towns ban renting at
 night; see [Night bans](#night-bans). South Lake Tahoe's fleet goes away for
@@ -218,7 +218,10 @@ scooters in from 24 November 2025 to 18 March 2026 by its own choice
 18 July 2026), and Mankato's have been stored each November, so either
 area may empty this winter: pause it then, as Leduc's was
 ([Canada](canadian-scooter-feeds.md#winter)). Bloomington's night hours
-are under [Night bans](#night-bans).
+are under [Night bans](#night-bans). Bloomington's emptied again about 19:00
+UTC on 24 November 2026, and since 15 December the map pauses it from 24
+November until 15 March, Indiana time, as last winter: the dock says its
+scooters are back in March, and the cache's alerts stay quiet meanwhile.
 
 Winona's does. Its code licenses scooters for "a period of use commencing
 March 15 and expiring November 15 of each year", which the city manager may
@@ -230,6 +233,24 @@ Winona from 16 November until 15 March, Central time, as it does South Lake
 Tahoe. None of the other new
 towns sets a season, and their night hours are under
 [Night bans](#night-bans).
+
+Four college towns emptied in Thanksgiving week of 2026 and were still empty
+on 15 December, with no notice from the operator: Bird's Jacksonville (from 38
+scooters, about 18:00 UTC on 24 November), Spin's Auburn (Bird's rider map,
+from about 120, about 15:00 UTC on 27 November) and Spin's public feeds of
+Tallahassee (from 25, on the 25th) and East Lansing (Michigan State's campus,
+from 105 on the 21st to none on the 27th). Since 15 December the map pauses
+Jacksonville from 24 November, Tallahassee from 25 November and Auburn from 27
+November until 15 January, about when the spring term starts, in each town's
+time. Jacksonville keeps Lime's scooters downtown, so the dock says nothing of
+Bird's pause there. Michigan State says Spin's scooters run on campus "during
+the non-winter months" ([LiveOn](https://liveon.msu.edu/GettingAround),
+[MSU Parking](https://parking.msu.edu/about/alternative-transportation)) and
+names no date, so East Lansing pauses from 27 November until the streets are
+clear, as Skien does: the dock gives way once Spin's scooters are back, and
+the alerts are back on 1 May at the latest. Where Lime's Lansing reaches the
+campus, the dock says nothing of Spin's pause either. The windows recur every
+year; [Coverage gaps](coverage-gaps.md) has the days to read them again.
 
 ## Washington, DC
 
@@ -827,7 +848,12 @@ GCOO publishes its service areas in
 USC), one each in Arlington and Alexandria, and four in Memphis. A town's
 bounds are the envelope of the scooters standing in its areas, 1.5 km wider.
 Memphis, with 10 scooters in its four areas that day, is left out (see
-[Coverage gaps](coverage-gaps.md)). GCOO has no area in Washington, and none
+[Coverage gaps](coverage-gaps.md)). Los Angeles (`gcoo_us_los_angeles`) left
+the map on 15 December 2026: its feed listed 3 scooters at most in the
+fortnight before 30 November and none from then, and was still empty on 15
+December. GCOO's file still listed its seven Los Angeles areas on 14 December,
+and LADOT's micromobility page still names GCOO, but no notice says when its
+scooters come back. Its zones left with it; its entry is in Git if they do. GCOO has no area in Washington, and none
 of its scooters stood there. The map keeps GCOO's scooter models only, with
 their battery and range; none of the three towns bans renting at night.
 
@@ -836,7 +862,7 @@ zones and 272 no-parking areas around Arlington and Alexandria, 47 no-ride and
 4 slow zones and 39 no-parking areas in Los Angeles. Since that day the map
 draws them, with the zones turned on, as it draws a GBFS feed's
 ([`gcooZones.ts`](../src/lib/gcooZones.ts)): the file is read once an hour for
-the three towns, and each zone goes to the town whose box it reaches into whose
+GCOO's towns on the map, and each zone goes to the town whose box it reaches into whose
 centre is nearest, so that one in both Virginia boxes is drawn once. That day
 Arlington had 71 no-ride zones and 243 no-parking areas, Alexandria 17 no-ride
 and 8 slow zones and 28 no-parking areas, and Los Angeles 12 no-ride zones and

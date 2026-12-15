@@ -8,7 +8,7 @@ const systems = REGIONAL_SCOOTER_SYSTEMS.filter(system => system.jetAppMap);
 describe('reviewed Go Jet coverage', () => {
   it('registers only the six verified markets and gives every collection a bounded, disjoint envelope', () => {
     expect([...new Set(systems.map(system => system.country))].sort()).toEqual(['AZ', 'BR', 'CL', 'GE', 'KZ', 'MX']);
-    expect(systems).toHaveLength(54);
+    expect(systems).toHaveLength(51);
     for (const system of systems) {
       expect(system.id).toMatch(/^jet_[a-z]{2}_[a-z0-9-]+$/);
       expect(system.provider).toBe('jet');

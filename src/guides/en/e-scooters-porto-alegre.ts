@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Porto Alegre: JET and Whoosh, how to rent, where to ride and where to park',
   lede: 'You can rent an e-scooter in Porto Alegre from Whoosh or from JET, whose app in Brazil is Go Jet: sign up in the app, scan the scooter’s QR code and end the ride at a parking spot the app shows, the only places you may leave it. Both charge a fee to start plus a rate per minute that changes with demand, and each app shows the price before you ride. You must be 18. Since July 2026 a city decree lets you ride on cycle lanes at 20 km/h, on the Orla do Guaíba at 10 km/h and on pavements at walking pace.',
   published: '2026-10-25',
-  updated: '2026-11-07',
+  updated: '2026-12-15',
   city: 'br:Porto Alegre',
   sections: [
     {
@@ -122,7 +122,7 @@ const guide: Guide = {
       blocks: [
         'At 12:51 local time on Sunday 25 October 2026 the [map of Porto Alegre](map:br:Porto Alegre) showed about 3,100 standing scooters: 1,700 JET and 1,400 Whoosh. That is a snapshot, not the size of either fleet.',
         'They stood in 33 of the city’s 94 bairros (districts). More than two in five stood in the Centro Histórico (about 700) and Praia de Belas (610); then came Cidade Baixa (180), Moinhos de Vento and Cristal (150 each), Rio Branco (140) and Menino Deus (130). Whoosh reached further north-east: about 130 of its scooters in Boa Vista, Jardim Europa, Três Figueiras, Cristo Redentor and Passo da Areia, against four of JET’s.',
-        'At the end of the Trensurb line, the map also shows JET in [Novo Hamburgo](map:br:Novo Hamburgo). Both operators run in São Paulo too: see [e-scooters in São Paulo](guide:sao-paulo).',
+        'Both operators run in São Paulo too: see [e-scooters in São Paulo](guide:sao-paulo).',
       ],
     },
     {

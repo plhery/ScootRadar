@@ -22,9 +22,9 @@ Memphis, with 10 scooters in four areas, is left out.
 
 ## Catalog
 
-`data/south-korean-scooter-feeds.json` lists 272 systems in 121 towns: GCOO
+`data/south-korean-scooter-feeds.json` lists 271 systems in 121 towns: GCOO
 in 76, Swing in 66, Xingxing in 32, Deer in 31, Alpaca in 29, Kickgoing in 9,
-DART's one system in 6 (see [DART](#dart)) and Beam's 28 regions in 36 (see [Beam](#beam)). A town is a municipality:
+DART's one system in 6 (see [DART](#dart)) and Beam's 27 regions in 35 (see [Beam](#beam)). A town is a municipality:
 Seoul, the six metropolitan cities, Sejong, and the cities and counties of the
 provinces. Each has its usual romanized name and its official Korean name as
 an alias, so a search finds 서울 as well as Seoul. Gyeonggi's Gwangju is
@@ -362,6 +362,13 @@ in all the same. "Gyeonggi 1" is in North Chungcheong: Chungju, Geumwang in
 Eumseong and the Innovation City of Jincheon and Eumseong. "Yecheon" is the
 provincial government's new town, across Yecheon and Andong. Gwangyang,
 Yeoju and Yecheon are Beam's alone; they have their outlines too.
+
+Update, 15 December 2026: Pyeongtaek's region (`beam_kr_pyeongtaek`) is
+retired, and the catalog reads 27 regions. It thinned from 344 scooters on 16
+November 2026 to none from about 09:30 UTC on the 27th, and was still empty on
+15 December, with no notice from Beam or the city found. Pyeongtaek stays on
+the map with GCOO's, Deer's and Alpaca's scooters. The table above keeps the
+samples of October.
 
 Only standing scooters belonging to the reviewed city and envelope are
 published, with stable ids, coordinates and percentage charge, and since

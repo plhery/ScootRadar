@@ -27,6 +27,17 @@ Monterrey–San Pedro (491), Almaty (4,552), Baku (3,004) and Batumi (1,422).
 São Luís and Mexico City were listed but empty across their complete
 envelopes and are not registered. Russia is not included.
 
+Update, 15 December 2026: Sorocaba, Matinhos and Novo Hamburgo
+(`jet_br_sorocaba`, `jet_br_matinhos`, `jet_br_novo-hamburgo`) are retired,
+and the catalogs read 51 regions, 45 of them in Brazil. Sorocaba went from 54
+scooters to none on the evening of 24 November 2026, Matinhos from 32 to none
+the next evening, and Novo Hamburgo listed none from 13 November. All three
+were still empty on 15 December, and neither JET nor the three cities had
+said why or that the scooters would come back. Torres, empty since 10
+December, is read again on 15 January 2027 ([Coverage gaps](coverage-gaps.md)).
+The guides for Curitiba and Porto Alegre no longer point to Matinhos and
+Novo Hamburgo. The table above keeps the sweep of 24 October.
+
 The catalogs are `data/{brazilian,chilean,mexican,kazakh,azerbaijani,georgian}-scooter-feeds.json`.
 Their bounds enclose the app's rental polygons with a small margin. Polygons
 were assigned to their nearest advertised city; overlapping collection

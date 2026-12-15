@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Curitiba: JET and Whoosh, where to ride, where to park and the rules',
   lede: 'E-scooters in Curitiba are rented from the two operators accredited by Urbs, the city company that runs the scheme: JET, whose app in Brazil is Go Jet, and Whoosh, in 16 central bairros (districts). Download the app, sign up with a phone number, an e-mail address and a card or Pix, and unlock a scooter in the app, which shows its price before you start. You must be 18; no licence is needed, and a helmet is recommended but not compulsory. Ride on cycle lanes at up to 20 km/h or on streets with a limit of 40 km/h or less, never on the pavement or the Rua XV de Novembro, and end the ride at a parking point your app shows, with a photo.',
   published: '2026-10-25',
-  updated: '2026-10-25',
+  updated: '2026-12-15',
   city: 'br:Curitiba',
   sections: [
     {
@@ -113,7 +113,7 @@ const guide: Guide = {
       blocks: [
         'At 16:40 local time on Sunday 25 October 2026 the [map of Curitiba](map:br:Curitiba) showed about 1,700 standing scooters: 1,300 JET and 400 Whoosh. That is a snapshot, not the size of either fleet.',
         'A few minutes later every scooter on the map stood inside Curitiba, in 22 of its 75 bairros. The three where the scheme began, the Centro (572), Batel (215) and the Centro Cívico (158), held more than half. Of the 13 added in September, Bigorrilho had the most (173), ahead of Rebouças (121), Água Verde (117), São Francisco (107) and Mercês (89). JET had most of the scooters from Batel to Bigorrilho and Mercês; Whoosh had most of its own in the Centro, Água Verde and Rebouças.',
-        'On Paraná’s coast JET also rents in [Guaratuba](map:br:Guaratuba) and [Matinhos](map:br:Matinhos). Both operators run in Porto Alegre too: see [e-scooters in Porto Alegre](guide:porto-alegre).',
+        'On Paraná’s coast JET also rents in [Guaratuba](map:br:Guaratuba). Both operators run in Porto Alegre too: see [e-scooters in Porto Alegre](guide:porto-alegre).',
       ],
     },
     {

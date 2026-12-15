@@ -843,7 +843,12 @@
         "east": -86.47113
       },
       "discoveryUrl": "https://api-bird.prod.birdapp.com/bird/nearby",
-      "birdAppArea": "7ca35935-1f12-4f67-a83d-e1579da3652b"
+      "birdAppArea": "7ca35935-1f12-4f67-a83d-e1579da3652b",
+      "seasonal": {
+        "from": "11-24",
+        "until": "03-15",
+        "timeZone": "America/Indiana/Indianapolis"
+      }
     },
     {
       "id": "bird_us_app_charlotte",
@@ -923,7 +928,12 @@
         "east": -81.61913
       },
       "discoveryUrl": "https://api-bird.prod.birdapp.com/bird/nearby",
-      "birdAppArea": "cd24d948-382f-43de-9edd-5612db43d207"
+      "birdAppArea": "cd24d948-382f-43de-9edd-5612db43d207",
+      "seasonal": {
+        "from": "11-24",
+        "until": "01-15",
+        "timeZone": "America/New_York"
+      }
     },
     {
       "id": "bird_us_app_knoxville",
@@ -2221,7 +2231,12 @@
       "aliases": [
         "Michigan State University",
         "MSU"
-      ]
+      ],
+      "seasonal": {
+        "from": "11-27",
+        "until": "clear",
+        "timeZone": "America/Detroit"
+      }
     },
     {
       "id": "spin_us_minneapolis",
@@ -2550,7 +2565,12 @@
         "west": -84.3722,
         "east": -84.2118
       },
-      "discoveryUrl": "https://gbfs.spin.pm/api/gbfs/v2_3/tallahassee/gbfs"
+      "discoveryUrl": "https://gbfs.spin.pm/api/gbfs/v2_3/tallahassee/gbfs",
+      "seasonal": {
+        "from": "11-25",
+        "until": "01-15",
+        "timeZone": "America/New_York"
+      }
     },
     {
       "id": "spin_us_saint_paul",
@@ -2639,7 +2659,12 @@
       "birdAppArea": "499ad6b6-58c6-4b4f-b5f7-09893be85a07",
       "aliases": [
         "Auburn University"
-      ]
+      ],
+      "seasonal": {
+        "from": "11-27",
+        "until": "01-15",
+        "timeZone": "America/Chicago"
+      }
     },
     {
       "id": "spin_us_app_baton_rouge",
@@ -3820,26 +3845,6 @@
       },
       "discoveryUrl": "https://cluster-prod.veoride.com/api/shares/name/bnd/gbfs",
       "bikesOnly": true
-    },
-    {
-      "id": "gcoo_us_los_angeles",
-      "country": "US",
-      "provider": "gcoo",
-      "city": "Los Angeles",
-      "region": "CA",
-      "timeZone": "America/Los_Angeles",
-      "center": [
-        34.0522,
-        -118.2437
-      ],
-      "bounds": {
-        "south": 33.9755,
-        "north": 34.1245,
-        "west": -118.3866,
-        "east": -118.2067
-      },
-      "discoveryUrl": "https://live.api.gbike-api.com/api/v1/locations/markers",
-      "gcooAppMap": true
     },
     {
       "id": "gcoo_us_arlington",
