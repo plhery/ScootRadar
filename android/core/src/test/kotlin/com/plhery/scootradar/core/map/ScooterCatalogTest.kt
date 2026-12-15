@@ -49,7 +49,7 @@ class ScooterCatalogTest {
         assertSame(CityRuleZone.onMap, generated.ruleZonesIfRead)
         // Each of the service areas, Swiss and abroad, as the coverage reads them; and none in the middle of the Atlantic.
         val data = CatalogData.value
-        for (area in data.swissAreas + data.regionalSystems.map { it.second }) {
+        for (area in data.swissAreas.map { it.bounds } + data.regionalSystems.map { it.second }) {
             assertEquals(ScooterProviderCoverage.providers(area), generated.providers(area))
             assertTrue(generated.contains(area.center))
         }
@@ -98,6 +98,56 @@ class ScooterCatalogTest {
         assertFalse(ScooterCityCatalog.cities.single { it.id == "gb:London" }.bounds.contains(borehamwood))
         assertFalse(catalog.contains(borehamwood))
         assertTrue(catalog.contains(borehamwood, bikes = true))
+    }
+
+    private fun swissView(latitude: Double, longitude: Double, half: Double = 0.01) = GeoBounds(
+        south = latitude - half, west = longitude - half * 1.5, north = latitude + half, east = longitude + half * 1.5,
+    )
+
+    /**
+     * As swissProvidersForViewport on the web since 15 December 2026: a Swiss view lists the operators of the town in
+     * it, not all seven Swiss ones. Bird left Zürich on 7 December 2026; Bern and Winterthur have Voi alone, St. Gallen
+     * Dott.
+     */
+    @Test
+    fun aSwissViewListsTheOperatorsOfTheTownInIt() {
+        assertEquals(
+            listOf(ScooterProvider.Bolt, ScooterProvider.Dott, ScooterProvider.Hopp, Lime, Voi, ScooterProvider.Publibike),
+            ScooterProviderCoverage.swissProviders(swissView(47.3769, 8.5417)),
+        )
+        assertEquals(listOf(Voi), ScooterProviderCoverage.swissProviders(swissView(46.948, 7.4474)))
+        assertEquals(listOf(Voi), ScooterProviderCoverage.swissProviders(swissView(47.4997, 8.7241)))
+        assertEquals(listOf(ScooterProvider.Dott), ScooterProviderCoverage.swissProviders(swissView(47.4239, 9.3748)))
+        assertTrue(Bird in ScooterProviderCoverage.swissProviders(swissView(47.5596, 7.5886)))
+        // The filters' list follows: no Bird in Zürich or Bern.
+        assertFalse(Bird in ScooterCatalog.Generated.providers(swissView(47.3769, 8.5417)))
+        assertEquals(listOf(Voi), ScooterCatalog.Generated.providers(swissView(46.948, 7.4474)))
+    }
+
+    /**
+     * Central Winterthur, 2 km from its centre: Zürich's and Frauenfeld's padded boxes meet the view too, and
+     * Winterthur's holds Kloten's and Opfikon's.
+     */
+    @Test
+    fun aSwissViewHoldingNoTownCentreTakesTheNearestTownMeetingIt() {
+        assertEquals(listOf(Voi), ScooterProviderCoverage.swissProviders(swissView(47.49, 8.735, half = 0.004)))
+    }
+
+    @Test
+    fun aWideSwissViewJoinsTheTownsInItAndNoneIsListedAbroad() {
+        val switzerland = GeoBounds(south = 45.8, west = 5.9, north = 47.8, east = 10.5)
+        assertEquals(ScooterProviderCoverage.swissProviders, ScooterProviderCoverage.swissProviders(switzerland))
+        assertEquals(emptyList<ScooterProvider>(), ScooterProviderCoverage.swissProviders(swissView(48.8566, 2.3522)))
+    }
+
+    @Test
+    fun eachSwissTownHasAKnownSwissOperatorAtLeast() {
+        val areas = CatalogData.value.swissAreas
+        assertTrue(areas.isNotEmpty())
+        for (area in areas) {
+            assertTrue(area.providers.isNotEmpty())
+            assertTrue(area.providers.all { it in ScooterProviderCoverage.swissProviders })
+        }
     }
 
     @Test

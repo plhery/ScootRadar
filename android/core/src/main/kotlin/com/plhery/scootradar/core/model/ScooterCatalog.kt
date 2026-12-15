@@ -265,13 +265,38 @@ object ScooterProviderCoverage {
     val swissProviders: List<ScooterProvider> get() = ScooterProvider.swissProviders
 
     /**
+     * The Swiss operators in the viewport, in catalogue order, as swissProvidersForViewport on the web: those of the
+     * towns whose centre is in the view, or, in a view holding none, of the town meeting it whose centre is nearest the
+     * view's. The towns' boxes are padded and overlap, Winterthur's holding Kloten's and Opfikon's, so a box meeting the
+     * view says little. Until 15 December 2026 every Swiss view listed all seven, so Bird with none in Zürich, which it
+     * left on 7 December, and in Bern, where it never ran. An operator with scooters in view is listed anyway, by the
+     * controller (availableProviders).
+     */
+    fun swissProviders(viewport: GeoBounds): List<ScooterProvider> {
+        val meeting = CatalogData.value.swissAreas.filter { it.bounds.intersects(viewport) }
+        if (meeting.isEmpty()) return emptyList()
+        val towns = meeting.filter { viewport.contains(it.center.latitude, it.center.longitude) }.ifEmpty {
+            val center = viewport.center
+            val scale = cos(center.latitude * PI / 180)
+            fun distance(area: SwissArea): Double {
+                val latitude = area.center.latitude - center.latitude
+                val longitude = (area.center.longitude - center.longitude) * scale
+                return latitude * latitude + longitude * longitude
+            }
+            // The first of the nearest, as on the web.
+            listOf(meeting.minBy(::distance))
+        }
+        val here = towns.flatMapTo(HashSet()) { it.providers }
+        return swissProviders.filter { it in here }
+    }
+
+    /**
      * The providers operating in the viewport, in catalogue order: those of scooters, and with [bikes] those of bikes
      * alone too, as Dott and Voi in Paris (providersForViewport on the web).
      */
     fun providers(viewport: GeoBounds, bikes: Boolean = false): List<ScooterProvider> {
         val data = CatalogData.value
-        val available = mutableSetOf<ScooterProvider>()
-        if (data.swissAreas.any { it.intersects(viewport) }) available += swissProviders
+        val available = swissProviders(viewport).toMutableSet()
         for ((provider, bounds) in data.regionalSystems) {
             if (bounds.intersects(viewport)) available += provider
         }
@@ -292,7 +317,7 @@ object ScooterProviderCoverage {
     /** Whether a provider operates at the point: one of scooters, and with [bikes] one of bikes alone too. */
     fun contains(latitude: Double, longitude: Double, bikes: Boolean = false): Boolean {
         val data = CatalogData.value
-        return data.swissAreas.any { it.contains(latitude, longitude) } ||
+        return data.swissAreas.any { it.bounds.contains(latitude, longitude) } ||
             data.regionalSystems.any { it.second.contains(latitude, longitude) } ||
             (bikes && data.bikeAreas.any { it.second.contains(latitude, longitude) })
     }

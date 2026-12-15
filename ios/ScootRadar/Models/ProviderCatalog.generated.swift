@@ -857,29 +857,36 @@ extension ScooterRentalLinkPolicy {
 }
 
 enum ScooterProviderCoverage {
-    private static let swissAreas: [GeoBounds] = [
-        GeoBounds(south: 47.513, west: 9.234, north: 47.5773, east: 9.3262),
-        GeoBounds(south: 47.42, west: 7.38, north: 47.7, east: 7.82),
-        GeoBounds(south: 46.82, west: 7.2, north: 47.08, east: 7.7),
-        GeoBounds(south: 47.03, west: 7.05, north: 47.27, east: 7.45),
-        GeoBounds(south: 47.3753, west: 9.1561, north: 47.4376, east: 9.2125),
-        GeoBounds(south: 47.45, west: 8.72, north: 47.68, east: 9.1),
-        GeoBounds(south: 47.3868, west: 9.2125, north: 47.4639, east: 9.2915),
-        GeoBounds(south: 47.33, west: 8.58, north: 47.55, east: 8.88),
-        GeoBounds(south: 47.4287, west: 8.5477, north: 47.4829, east: 8.6213),
-        GeoBounds(south: 46.1, west: 8.67, north: 46.25, east: 8.9),
-        GeoBounds(south: 47.4156, west: 8.5533, north: 47.4568, east: 8.6208),
-        GeoBounds(south: 47.45, west: 9.2, north: 47.66, east: 9.58),
-        GeoBounds(south: 47.36, west: 9.3, north: 47.58, east: 9.68),
-        GeoBounds(south: 47.6, west: 8.42, north: 47.83, east: 8.88),
-        GeoBounds(south: 46.1601, west: 7.2794, north: 46.2738, east: 7.4512),
-        GeoBounds(south: 47.28, west: 9.1, north: 47.6, east: 9.65),
-        GeoBounds(south: 47.25, west: 8.58, north: 47.43, east: 8.86),
-        GeoBounds(south: 47.4149, west: 9.0528, north: 47.4735, east: 9.1565),
-        GeoBounds(south: 47.168, west: 8.62, north: 47.258, east: 8.72),
-        GeoBounds(south: 47.441, west: 9, north: 47.5, east: 9.103),
-        GeoBounds(south: 47.38, west: 8.53, north: 47.64, east: 8.97),
-        GeoBounds(south: 47.27, west: 8.34, north: 47.49, east: 8.73),
+    /// A Swiss town: its centre, its box, padded, and the operators renting scooters in the town itself.
+    private struct SwissArea {
+        let center: GeoPoint
+        let bounds: GeoBounds
+        let providers: [ScooterProvider]
+    }
+
+    private static let swissAreas: [SwissArea] = [
+        SwissArea(center: GeoPoint(latitude: 47.547, longitude: 9.2959), bounds: GeoBounds(south: 47.513, west: 9.234, north: 47.5773, east: 9.3262), providers: [.dott]),
+        SwissArea(center: GeoPoint(latitude: 47.5596, longitude: 7.5886), bounds: GeoBounds(south: 47.42, west: 7.38, north: 47.7, east: 7.82), providers: [.bolt, .bird, .dott, .hopp, .lime, .voi]),
+        SwissArea(center: GeoPoint(latitude: 46.948, longitude: 7.4474), bounds: GeoBounds(south: 46.82, west: 7.2, north: 47.08, east: 7.7), providers: [.voi]),
+        SwissArea(center: GeoPoint(latitude: 47.1368, longitude: 7.2468), bounds: GeoBounds(south: 47.03, west: 7.05, north: 47.27, east: 7.45), providers: [.voi, .publibike]),
+        SwissArea(center: GeoPoint(latitude: 47.413, longitude: 9.1832), bounds: GeoBounds(south: 47.3753, west: 9.1561, north: 47.4376, east: 9.2125), providers: [.dott]),
+        SwissArea(center: GeoPoint(latitude: 47.565, longitude: 8.91), bounds: GeoBounds(south: 47.45, west: 8.72, north: 47.68, east: 9.1), providers: [.voi]),
+        SwissArea(center: GeoPoint(latitude: 47.4155, longitude: 9.2548), bounds: GeoBounds(south: 47.3868, west: 9.2125, north: 47.4639, east: 9.2915), providers: [.dott]),
+        SwissArea(center: GeoPoint(latitude: 47.44, longitude: 8.73), bounds: GeoBounds(south: 47.33, west: 8.58, north: 47.55, east: 8.88), providers: [.voi]),
+        SwissArea(center: GeoPoint(latitude: 47.4515, longitude: 8.5849), bounds: GeoBounds(south: 47.4287, west: 8.5477, north: 47.4829, east: 8.6213), providers: [.bolt, .dott, .hopp, .lime, .voi, .publibike]),
+        SwissArea(center: GeoPoint(latitude: 46.169, longitude: 8.799), bounds: GeoBounds(south: 46.1, west: 8.67, north: 46.25, east: 8.9), providers: [.publibike]),
+        SwissArea(center: GeoPoint(latitude: 47.4317, longitude: 8.5759), bounds: GeoBounds(south: 47.4156, west: 8.5533, north: 47.4568, east: 8.6208), providers: [.bolt, .dott, .hopp, .lime, .voi, .publibike]),
+        SwissArea(center: GeoPoint(latitude: 47.555, longitude: 9.39), bounds: GeoBounds(south: 47.45, west: 9.2, north: 47.66, east: 9.58), providers: [.dott]),
+        SwissArea(center: GeoPoint(latitude: 47.478, longitude: 9.493), bounds: GeoBounds(south: 47.36, west: 9.3, north: 47.58, east: 9.68), providers: [.dott]),
+        SwissArea(center: GeoPoint(latitude: 47.715, longitude: 8.65), bounds: GeoBounds(south: 47.6, west: 8.42, north: 47.83, east: 8.88), providers: [.voi]),
+        SwissArea(center: GeoPoint(latitude: 46.2274, longitude: 7.3556), bounds: GeoBounds(south: 46.1601, west: 7.2794, north: 46.2738, east: 7.4512), providers: [.lime]),
+        SwissArea(center: GeoPoint(latitude: 47.4245, longitude: 9.3767), bounds: GeoBounds(south: 47.28, west: 9.1, north: 47.6, east: 9.65), providers: [.dott]),
+        SwissArea(center: GeoPoint(latitude: 47.34, longitude: 8.719999999999999), bounds: GeoBounds(south: 47.25, west: 8.58, north: 47.43, east: 8.86), providers: [.lime]),
+        SwissArea(center: GeoPoint(latitude: 47.4365, longitude: 9.1342), bounds: GeoBounds(south: 47.4149, west: 9.0528, north: 47.4735, east: 9.1565), providers: [.dott]),
+        SwissArea(center: GeoPoint(latitude: 47.2297, longitude: 8.6722), bounds: GeoBounds(south: 47.168, west: 8.62, north: 47.258, east: 8.72), providers: [.bolt]),
+        SwissArea(center: GeoPoint(latitude: 47.4625, longitude: 9.045), bounds: GeoBounds(south: 47.441, west: 9, north: 47.5, east: 9.103), providers: [.dott]),
+        SwissArea(center: GeoPoint(latitude: 47.499, longitude: 8.7241), bounds: GeoBounds(south: 47.38, west: 8.53, north: 47.64, east: 8.97), providers: [.voi]),
+        SwissArea(center: GeoPoint(latitude: 47.3769, longitude: 8.5417), bounds: GeoBounds(south: 47.27, west: 8.34, north: 47.49, east: 8.73), providers: [.bolt, .dott, .hopp, .lime, .voi, .publibike]),
     ]
     private static let regionalSystems: [(ScooterProvider, GeoBounds)] = makeRegionalSystems()
 
@@ -5640,13 +5647,35 @@ enum ScooterProviderCoverage {
     /// The providers the Swiss open data names; the others run scooters only abroad.
     static let swissProviders: [ScooterProvider] = [.bolt, .bird, .dott, .hopp, .lime, .voi, .publibike]
 
+    /// The Swiss operators in the viewport, in catalogue order, as swissProvidersForViewport on the web: those of the
+    /// towns whose centre is in the view, or, in a view holding none, of the town meeting it whose centre is nearest
+    /// the view's. The towns' boxes are padded and overlap, Winterthur's holding Kloten's and Opfikon's, so a box
+    /// meeting the view says little. Until 15 December 2026 every Swiss view listed all seven, so Bird with none in
+    /// Zürich, which it left on 7 December, and in Bern, where it never ran. An operator with scooters in view is
+    /// listed anyway, by the model (availableProviders).
+    static func swissProviders(in viewport: GeoBounds) -> [ScooterProvider] {
+        let meeting = swissAreas.filter { $0.bounds.intersects(viewport) }
+        guard !meeting.isEmpty else { return [] }
+        var towns = meeting.filter { viewport.contains(latitude: $0.center.latitude, longitude: $0.center.longitude) }
+        if towns.isEmpty {
+            let center = viewport.center
+            let scale = cos(center.latitude * .pi / 180)
+            func distance(_ area: SwissArea) -> Double {
+                let latitude = area.center.latitude - center.latitude
+                let longitude = (area.center.longitude - center.longitude) * scale
+                return latitude * latitude + longitude * longitude
+            }
+            // The first of the nearest, as on the web.
+            if let nearest = meeting.min(by: { distance($0) < distance($1) }) { towns = [nearest] }
+        }
+        let here = Set(towns.flatMap { $0.providers })
+        return swissProviders.filter { here.contains($0) }
+    }
+
     /// The providers operating in the viewport, in catalogue order: those of scooters, and with bikes those of
     /// bikes alone too, as providersForViewport on the web.
     static func providers(in viewport: GeoBounds, bikes: Bool = false) -> [ScooterProvider] {
-        var available = Set<ScooterProvider>()
-        if swissAreas.contains(where: { $0.intersects(viewport) }) {
-            available.formUnion(swissProviders)
-        }
+        var available = Set(swissProviders(in: viewport))
         for (provider, bounds) in regionalSystems where bounds.intersects(viewport) {
             available.insert(provider)
         }
@@ -5661,7 +5690,7 @@ enum ScooterProviderCoverage {
     /// Whether a provider operates at the point: one of scooters, and with bikes one of bikes alone too, as
     /// isPointCovered on the web.
     static func contains(latitude: Double, longitude: Double, bikes: Bool = false) -> Bool {
-        swissAreas.contains { $0.contains(latitude: latitude, longitude: longitude) } ||
+        swissAreas.contains { $0.bounds.contains(latitude: latitude, longitude: longitude) } ||
             regionalSystems.contains { $0.1.contains(latitude: latitude, longitude: longitude) } ||
             (bikes && bikeAreas.contains { $0.1.contains(latitude: latitude, longitude: longitude) })
     }

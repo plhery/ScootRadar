@@ -107,8 +107,12 @@ class CatalogParityTest {
     @Test
     fun coverageAreasAreTheSwiftOnes() {
         assertEquals(
-            section("    private static let swissAreas: [GeoBounds] = ["),
-            data.swissAreas.map { "        ${bounds(it)}," },
+            section("    private static let swissAreas: [SwissArea] = ["),
+            data.swissAreas.map { area ->
+                "        SwissArea(center: GeoPoint(latitude: ${number(area.center.latitude)}, " +
+                    "longitude: ${number(area.center.longitude)}), bounds: ${bounds(area.bounds)}, " +
+                    "providers: [${area.providers.joinToString(", ") { "." + it.rawValue }}]),"
+            },
         )
         assertEquals(
             swift.filter { it.startsWith("        systems.append(") },

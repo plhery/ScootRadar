@@ -200,12 +200,14 @@ private val ScooterMapController.scooterCounts: Map<ScooterProvider, Int>
 /**
  * The providers operating in the viewport, or with vehicles in view: with bikes chosen, those of bikes alone too, as
  * Dott and Voi in Paris (providersForViewport on the web). Not those ScootRadar no longer shows here
- * ([unsupportedProviders]), whatever this build's catalog says of them.
+ * ([unsupportedProviders]), whatever this build's catalog says of them. One with vehicles in view is listed whatever
+ * the range minimum hides, at 0 then, as on the website: the catalog names no longer every Swiss operator in every
+ * Swiss town, so Bird's last scooters in Zürich would otherwise take it off the list.
  */
 val ScooterMapController.availableProviders: List<ScooterProvider>
     get() {
         val providers = catalog.providers(viewport.value, bikes = vehicleKinds.value.includesBikes).toSet() +
-            visibleProviderCounts.value.keys
+            visibleProviderCounts.value.keys + unfilteredVisibleProviders
         val unsupported = unsupportedProviders.toSet()
         return ScooterProvider.entries.filter { it in providers && it !in unsupported }
     }

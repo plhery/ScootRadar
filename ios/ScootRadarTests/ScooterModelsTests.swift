@@ -2056,6 +2056,36 @@ extension ScooterModelsTests {
         XCTAssertTrue(ScooterProviderCoverage.contains(latitude: borehamwood.latitude, longitude: borehamwood.longitude, bikes: true))
     }
 
+    private func swissView(_ latitude: Double, _ longitude: Double, half: Double = 0.01) -> GeoBounds {
+        GeoBounds(south: latitude - half, west: longitude - half * 1.5, north: latitude + half, east: longitude + half * 1.5)
+    }
+
+    // As swissProvidersForViewport on the web since 15 December 2026: a Swiss view lists the operators of the town in
+    // it, not all seven Swiss ones. Bird left Zürich on 7 December 2026; Bern and Winterthur have Voi alone, St. Gallen
+    // Dott.
+    func testASwissViewListsTheOperatorsOfTheTownInIt() {
+        XCTAssertEqual(ScooterProviderCoverage.swissProviders(in: swissView(47.3769, 8.5417)), [.bolt, .dott, .hopp, .lime, .voi, .publibike])
+        XCTAssertEqual(ScooterProviderCoverage.swissProviders(in: swissView(46.948, 7.4474)), [.voi])
+        XCTAssertEqual(ScooterProviderCoverage.swissProviders(in: swissView(47.4997, 8.7241)), [.voi])
+        XCTAssertEqual(ScooterProviderCoverage.swissProviders(in: swissView(47.4239, 9.3748)), [.dott])
+        XCTAssertTrue(ScooterProviderCoverage.swissProviders(in: swissView(47.5596, 7.5886)).contains(.bird))
+        // The filters' list follows: no Bird in Zürich or Bern.
+        XCTAssertFalse(ScooterProviderCoverage.providers(in: swissView(47.3769, 8.5417)).contains(.bird))
+        XCTAssertEqual(ScooterProviderCoverage.providers(in: swissView(46.948, 7.4474)), [.voi])
+    }
+
+    // Central Winterthur, 2 km from its centre: Zürich's and Frauenfeld's padded boxes meet the view too, and
+    // Winterthur's holds Kloten's and Opfikon's.
+    func testASwissViewHoldingNoTownCentreTakesTheNearestTownMeetingIt() {
+        XCTAssertEqual(ScooterProviderCoverage.swissProviders(in: swissView(47.49, 8.735, half: 0.004)), [.voi])
+    }
+
+    func testAWideSwissViewJoinsTheTownsInItAndNoneIsListedAbroad() {
+        let switzerland = GeoBounds(south: 45.8, west: 5.9, north: 47.8, east: 10.5)
+        XCTAssertEqual(ScooterProviderCoverage.swissProviders(in: switzerland), ScooterProviderCoverage.swissProviders)
+        XCTAssertEqual(ScooterProviderCoverage.swissProviders(in: swissView(48.8566, 2.3522)), [])
+    }
+
     func testClosestCityLabelsShowWholeKilometres() throws {
         let lungern = GeoPoint(latitude: 46.7741, longitude: 8.1558)
         let closest = ScooterCityCatalog.nearest(to: lungern, count: 3)

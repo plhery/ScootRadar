@@ -12,7 +12,8 @@ import kotlinx.serialization.json.jsonPrimitive
 
 /** The bulk of the catalog, read from the catalog.json scripts/generate-provider-catalog.mjs writes. */
 internal class CatalogData(
-    val swissAreas: List<GeoBounds>,
+    /** The Swiss towns, each with the operators renting scooters in the town itself. */
+    val swissAreas: List<SwissArea>,
     val regionalSystems: List<Pair<ScooterProvider, GeoBounds>>,
     /** The areas of the feeds of bikes alone (bikesOnly), which count with bikes chosen. */
     val bikeAreas: List<Pair<ScooterProvider, GeoBounds>>,
@@ -41,7 +42,13 @@ internal class CatalogData(
             val stream = checkNotNull(CatalogData::class.java.getResourceAsStream(RESOURCE)) { "$RESOURCE is missing" }
             val file = stream.use { Json.decodeFromStream(File.serializer(), it) }
             return CatalogData(
-                swissAreas = file.swissAreas.map(::bounds),
+                swissAreas = file.swissAreas.map { area ->
+                    SwissArea(
+                        center = GeoPoint(area.center[0], area.center[1]),
+                        bounds = bounds(area.bounds),
+                        providers = area.providers.map { key -> checkNotNull(ScooterProvider.fromRawValue(key)) { "Unknown provider $key" } },
+                    )
+                },
                 regionalSystems = file.regionalSystems.map(::providerArea),
                 bikeAreas = file.bikeAreas.map(::providerArea),
                 bikeCities = file.bikeCities.map { city ->
@@ -140,7 +147,7 @@ internal class CatalogData(
 
     @Serializable
     private class File(
-        val swissAreas: List<DoubleArray>,
+        val swissAreas: List<SwissAreaEntry>,
         val regionalSystems: List<JsonArray>,
         val bikeAreas: List<JsonArray>,
         val cities: List<CityEntry>,
@@ -151,6 +158,10 @@ internal class CatalogData(
         val zoneCities: List<String>,
         val countries: CountriesEntry,
     )
+
+    /** A Swiss town: its centre, its box south, west, north, east, and the keys of its operators. */
+    @Serializable
+    private class SwissAreaEntry(val center: DoubleArray, val bounds: DoubleArray, val providers: List<String>)
 
     @Serializable
     private class CityEntry(
@@ -231,6 +242,9 @@ internal class CatalogData(
         val longitude: Double,
     )
 }
+
+/** A Swiss town: its centre, its box, padded, and the operators renting scooters in the town itself. */
+internal class SwissArea(val center: GeoPoint, val bounds: GeoBounds, val providers: List<ScooterProvider>)
 
 /**
  * The cities' zones built into the app, read from the city-zones.json scripts/generate-provider-catalog.mjs writes beside

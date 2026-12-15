@@ -196,6 +196,35 @@ class ScooterMapControllerTest {
         assertTrue(Publibike in model.availableProviders)
     }
 
+    /**
+     * A provider with scooters in view is listed though the catalog names it nowhere there, at 0 too where the rider's
+     * range minimum hides them all, as on the website: Bird's last scooter in Zürich, which it left on 7 December 2026,
+     * since the catalog lists each Swiss town's own operators. Here Lime in Lyon, where the test catalog has Dott alone.
+     */
+    @Test
+    fun aProviderWhoseScootersInViewTheRangeMinimumHidesIsListedAtZero() = runTest {
+        val lyon = MapRegion(GeoPoint(45.7578, 4.832), latitudeDelta = 0.01, longitudeDelta = 0.01)
+        // At 40% of a full battery's 10 km: 4 km.
+        val api = StubScooterAPI(
+            ScooterResponse(
+                vehicles = listOf(
+                    scooter(id = "dott", provider = "dott", latitude = 45.7578, longitude = 4.832, battery = null, rangeMeters = 20_000),
+                    scooter(id = "lime", provider = "lime", latitude = 45.758, longitude = 4.833, battery = 40),
+                ),
+            ),
+        )
+        val model = makeController(api)
+        model.updateViewport(lyon, zoom = 16)
+        assertTrue(waitUntil { api.calls == 1 && model.lastUpdated.value != null && !model.isLoading.value })
+        assertEquals(listOf(Dott, Lime), model.availableProviders)
+
+        // 3 mi, as the US writes lengths.
+        model.setMinimumRange(4_828)
+        assertTrue(waitUntil { model.visibleProviderCounts.value == mapOf(Dott to 1) && !model.isLoading.value })
+        assertEquals(listOf(Dott, Lime), model.availableProviders)
+        assertEquals(listOf(Dott, Lime), model.filterProviders.map { it.provider })
+    }
+
     @Test
     fun providerCountsRemainAvailableWhenAProviderIsHidden() = runTest {
         val api = StubScooterAPI(

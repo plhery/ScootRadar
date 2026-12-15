@@ -392,6 +392,8 @@ function writeZoneDownloads() {
 }
 
 const swiftBounds = b => `GeoBounds(south: ${b.south}, west: ${b.west}, north: ${b.north}, east: ${b.east})`;
+const swiftSwissArea = area => `SwissArea(center: GeoPoint(latitude: ${area.center[0]}, longitude: ${area.center[1]}), ` +
+  `bounds: ${swiftBounds(area.bounds)}, providers: [${area.providers.map(key => `.${key}`).join(', ')}])`;
 
 // Unoptimised (Debug) Swift gives every statement's temporaries a stack slot of their own, so one function of a
 // thousand appends needs more than the 1 MB an iPhone gives its main thread, and a Debug build closed at launch.
@@ -420,8 +422,15 @@ function swiftCoverage() {
     coverageAreas(bikeSystems).map(area => `        areas.append((.${area.provider}, ${swiftBounds(area.bounds)}))`));
   return `
 enum ScooterProviderCoverage {
-    private static let swissAreas: [GeoBounds] = [
-${swissAreas.map(area => `        ${swiftBounds(area.bounds)},`).join('\n')}
+    /// A Swiss town: its centre, its box, padded, and the operators renting scooters in the town itself.
+    private struct SwissArea {
+        let center: GeoPoint
+        let bounds: GeoBounds
+        let providers: [ScooterProvider]
+    }
+
+    private static let swissAreas: [SwissArea] = [
+${swissAreas.map(area => `        ${swiftSwissArea(area)},`).join('\n')}
     ]
     private static let regionalSystems: [(ScooterProvider, GeoBounds)] = makeRegionalSystems()
 
@@ -447,13 +456,35 @@ ${bikes.functions}
     /// The providers the Swiss open data names; the others run scooters only abroad.
     static let swissProviders: [ScooterProvider] = [${providers.filter(provider => provider.switzerland).map(provider => `.${provider.key}`).join(', ')}]
 
+    /// The Swiss operators in the viewport, in catalogue order, as swissProvidersForViewport on the web: those of the
+    /// towns whose centre is in the view, or, in a view holding none, of the town meeting it whose centre is nearest
+    /// the view's. The towns' boxes are padded and overlap, Winterthur's holding Kloten's and Opfikon's, so a box
+    /// meeting the view says little. Until 15 December 2026 every Swiss view listed all seven, so Bird with none in
+    /// Zürich, which it left on 7 December, and in Bern, where it never ran. An operator with scooters in view is
+    /// listed anyway, by the model (availableProviders).
+    static func swissProviders(in viewport: GeoBounds) -> [ScooterProvider] {
+        let meeting = swissAreas.filter { $0.bounds.intersects(viewport) }
+        guard !meeting.isEmpty else { return [] }
+        var towns = meeting.filter { viewport.contains(latitude: $0.center.latitude, longitude: $0.center.longitude) }
+        if towns.isEmpty {
+            let center = viewport.center
+            let scale = cos(center.latitude * .pi / 180)
+            func distance(_ area: SwissArea) -> Double {
+                let latitude = area.center.latitude - center.latitude
+                let longitude = (area.center.longitude - center.longitude) * scale
+                return latitude * latitude + longitude * longitude
+            }
+            // The first of the nearest, as on the web.
+            if let nearest = meeting.min(by: { distance($0) < distance($1) }) { towns = [nearest] }
+        }
+        let here = Set(towns.flatMap { $0.providers })
+        return swissProviders.filter { here.contains($0) }
+    }
+
     /// The providers operating in the viewport, in catalogue order: those of scooters, and with bikes those of
     /// bikes alone too, as providersForViewport on the web.
     static func providers(in viewport: GeoBounds, bikes: Bool = false) -> [ScooterProvider] {
-        var available = Set<ScooterProvider>()
-        if swissAreas.contains(where: { $0.intersects(viewport) }) {
-            available.formUnion(swissProviders)
-        }
+        var available = Set(swissProviders(in: viewport))
         for (provider, bounds) in regionalSystems where bounds.intersects(viewport) {
             available.insert(provider)
         }
@@ -468,7 +499,7 @@ ${bikes.functions}
     /// Whether a provider operates at the point: one of scooters, and with bikes one of bikes alone too, as
     /// isPointCovered on the web.
     static func contains(latitude: Double, longitude: Double, bikes: Bool = false) -> Bool {
-        swissAreas.contains { $0.contains(latitude: latitude, longitude: longitude) } ||
+        swissAreas.contains { $0.bounds.contains(latitude: latitude, longitude: longitude) } ||
             regionalSystems.contains { $0.1.contains(latitude: latitude, longitude: longitude) } ||
             (bikes && bikeAreas.contains { $0.1.contains(latitude: latitude, longitude: longitude) })
     }
@@ -891,7 +922,8 @@ function kotlinCatalogData() {
     ...(city.feeds?.length ? { feeds: city.feeds.map(feed => ({ id: feed.id, ...(feed.pause ? { pause: pause(feed.pause) } : {}) })) } : {}),
   }));
   const sections = {
-    swissAreas: list(swissAreas.map(area => bounds(area.bounds))),
+    // Each Swiss town's centre, box and operators, as the iPhone's SwissArea.
+    swissAreas: list(swissAreas.map(area => ({ center: area.center, bounds: bounds(area.bounds), providers: area.providers }))),
     regionalSystems: list(coverageAreas(regionalSystems).map(area => [area.provider, ...bounds(area.bounds)])),
     // The areas and the towns of bikes alone, which count with bikes chosen, as the iPhone's bikeAreas and bikeCities.
     bikeAreas: list(coverageAreas(bikeSystems).map(area => [area.provider, ...bounds(area.bounds)])),
@@ -980,6 +1012,14 @@ const birdProblem = birdAreasProblem(regionalSystems, readJson('data/bird-app-ar
 if (birdProblem) throw new Error(birdProblem);
 const swissProblem = swissCatalogProblem(regionalSystems, swissAreas);
 if (swissProblem) throw new Error(swissProblem);
+// The operators each Swiss town lists in the apps, as swissProvidersForViewport on the web: one at least, each Swiss.
+const swissKeys = new Set(providers.filter(provider => provider.switzerland).map(provider => provider.key));
+for (const area of swissAreas) {
+  if (!area.providers?.length || !area.center?.every(Number.isFinite)) throw new Error(`${area.id}: a Swiss town needs its centre and its providers`);
+  const unknown = area.providers.find(key => !swissKeys.has(key));
+  if (unknown) throw new Error(`${area.id}: ${unknown} is not a Swiss provider`);
+  if (new Set(area.providers).size !== area.providers.length) throw new Error(`${area.id}: a provider is listed twice`);
+}
 const bikesProblem = bikesOnlyProblem(catalogEntries, scooterCities(swissAreas, regionalSystems, countries));
 if (bikesProblem) throw new Error(bikesProblem);
 validateCityZones();

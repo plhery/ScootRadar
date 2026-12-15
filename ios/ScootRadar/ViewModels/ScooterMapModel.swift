@@ -1043,11 +1043,14 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
 
     /// The providers operating in the viewport, or with vehicles in view: with bikes chosen, those of bikes alone
     /// too, as Dott and Voi in Paris (providersForViewport on the web). Not those ScootRadar no longer shows here
-    /// (unsupportedProviders), which the dock lists apart.
+    /// (unsupportedProviders), which the dock lists apart. One with vehicles in view is listed whatever the range
+    /// minimum hides, at 0 then, as on the website: the catalog names no longer every Swiss operator in every Swiss
+    /// town, so Bird's last scooters in Zürich would otherwise take it off the list.
     var availableProviders: [ScooterProvider] {
         let providers = Set(ScooterProviderCoverage.providers(in: viewport, bikes: vehicleChoice.includesBikes))
             .subtracting(unsupportedProviders)
             .union(visibleProviderCounts.keys)
+            .union(unfilteredVisibleProviders)
         return ScooterProvider.allCases.filter { providers.contains($0) }
     }
 

@@ -1843,11 +1843,12 @@ class ScooterMapController(
                 }
             }
         }
+        // Before the counts, whose collectors read them (availableProviders).
+        unfilteredVisibleCount = unfilteredCount
+        unfilteredVisibleProviders = unfilteredProviders
         _visibleScooterCount.value = count
         _visibleProviderCounts.value = providers
         _visibleBikeProviderCounts.value = bikes
-        unfilteredVisibleCount = unfilteredCount
-        unfilteredVisibleProviders = unfilteredProviders
 
         val lastSeen = ScooterFiltering.visibleSummary(
             vehicles = lastSeenVehicles.value,

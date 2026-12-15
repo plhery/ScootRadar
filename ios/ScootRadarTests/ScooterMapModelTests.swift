@@ -2020,7 +2020,7 @@ extension ScooterMapModelTests {
             ],
             meta: ScooterResponseMetadata(
                 partial: true,
-                failedSources: ["bird_zurich", "pony_fr_angers", "city-overview"]
+                failedSources: ["dott_zurich", "pony_fr_angers", "city-overview"]
             )
         ))
         let model = makeModel(api: api)
@@ -2030,27 +2030,27 @@ extension ScooterMapModelTests {
 
         XCTAssertEqual(
             model.providerHealth,
-            ScooterProviderHealth(downProviders: [.bird], hasUnknownFailures: true)
+            ScooterProviderHealth(downProviders: [.dott], hasUnknownFailures: true)
         )
-        XCTAssertEqual(model.dockNotices, [.providersDown([.bird])])
+        XCTAssertEqual(model.dockNotices, [.providersDown([.dott])])
 
         let chips = model.dockChips
-        XCTAssertEqual(chips.prefix(3).map(\.provider), [.bird, .lime, .voi])
-        XCTAssertEqual(chips.dropFirst(3).map(\.provider), [.bolt, .dott, .hopp, .publibike])
-        XCTAssertEqual(chips.filter(\.isDown).map(\.provider), [.bird])
+        XCTAssertEqual(chips.prefix(3).map(\.provider), [.dott, .lime, .voi])
+        XCTAssertEqual(chips.dropFirst(3).map(\.provider), [.bolt, .hopp, .publibike])
+        XCTAssertEqual(chips.filter(\.isDown).map(\.provider), [.dott])
         XCTAssertEqual(chips[0].count, 0)
         XCTAssertFalse(chips[0].downLabel.isEmpty)
         XCTAssertEqual(chips[1].count, 2)
 
         // A chip that is down is never drawn as selected.
-        model.showProviders([.bird, .lime])
+        model.showProviders([.dott, .lime])
         XCTAssertEqual(model.dockChips.filter(\.isSelected).map(\.provider), [.lime])
-        XCTAssertEqual(model.dockChips.filter(\.isEnabled).map(\.provider), [.bird, .lime])
+        XCTAssertEqual(model.dockChips.filter(\.isEnabled).map(\.provider), [.dott, .lime])
 
         // The filter sheet lists the same providers in catalogue order.
         XCTAssertEqual(model.filterProviders.map(\.provider), model.availableProviders)
-        XCTAssertEqual(model.filterProviders.filter(\.isDown).map(\.provider), [.bird])
-        XCTAssertEqual(model.filterProviders.filter(\.isEnabled).map(\.provider), [.bird, .lime])
+        XCTAssertEqual(model.filterProviders.filter(\.isDown).map(\.provider), [.dott])
+        XCTAssertEqual(model.filterProviders.filter(\.isEnabled).map(\.provider), [.dott, .lime])
     }
 
     /// Where one provider is the only one, the server answers its outage with an
@@ -2137,17 +2137,17 @@ extension ScooterMapModelTests {
     func testProvidersAreNotReportedAsDownWhereTheDataHasNotLoadedYet() async {
         let api = StubScooterAPI(response: ScooterResponse(
             vehicles: [scooter(id: "lime", provider: "lime")],
-            meta: ScooterResponseMetadata(partial: true, failedSources: ["national:bird_zurich"])
+            meta: ScooterResponseMetadata(partial: true, failedSources: ["national:voi_zurich"])
         ))
         let model = makeModel(api: api)
         model.updateViewport(zurichRegion, zoom: 16)
         let loaded = await waitUntil { await api.snapshot().calls == 1 && model.lastUpdated != nil && !model.isLoading }
         XCTAssertTrue(loaded)
-        XCTAssertEqual(model.providerHealth.downProviders, [.bird])
+        XCTAssertEqual(model.providerHealth.downProviders, [.voi])
 
         // Bern is covered too, but what failed around Zürich says nothing about it.
         model.viewport = GeoBounds(south: 46.94, west: 7.43, north: 46.96, east: 7.46)
-        XCTAssertTrue(model.availableProviders.contains(.bird))
+        XCTAssertTrue(model.availableProviders.contains(.voi))
         XCTAssertEqual(model.providerHealth, .healthy)
         XCTAssertTrue(model.dockChips.allSatisfy { !$0.isDown })
     }
@@ -2158,16 +2158,16 @@ extension ScooterMapModelTests {
             clusters: [ScooterCluster(id: "13:4290:2868", latitude: 47.3769, longitude: 8.5417,
                 count: 40, providers: ["lime": 40])],
             meta: ScooterResponseMetadata(partial: true,
-                failedSources: ["national:bird_zurich", "city-overview"], mode: "clusters", zoom: 13)
+                failedSources: ["national:dott_zurich", "city-overview"], mode: "clusters", zoom: 13)
         ))
         let model = makeModel(api: api)
         model.updateViewport(zurichRegion, zoom: 13)
         var loaded = await waitUntil { await api.snapshot().calls == 1 && model.lastUpdated != nil && !model.isLoading }
         XCTAssertTrue(loaded)
-        // Clusters count every scooter: Bird has none here, so it is down.
+        // Clusters count every scooter: Dott has none here, so it is down.
         XCTAssertEqual(
             model.providerHealth,
-            ScooterProviderHealth(downProviders: [.bird], hasUnknownFailures: true)
+            ScooterProviderHealth(downProviders: [.dott], hasUnknownFailures: true)
         )
 
         // With a minimum, the server leaves the scooters under it out of the clusters,
@@ -2189,7 +2189,7 @@ extension ScooterMapModelTests {
         // At street level the app applies the minimum itself, so it knows again.
         await api.setResponse(ScooterResponse(
             vehicles: [scooter(id: "lime", provider: "lime", battery: 40)],
-            meta: ScooterResponseMetadata(partial: true, failedSources: ["national:bird_zurich"])
+            meta: ScooterResponseMetadata(partial: true, failedSources: ["national:dott_zurich"])
         ))
         model.updateViewport(zurichRegion, zoom: 16)
         loaded = await waitUntil {
@@ -2200,8 +2200,8 @@ extension ScooterMapModelTests {
         let street = await api.snapshot()
         XCTAssertEqual(street.lastMinimumRange, 0)
         XCTAssertEqual(model.count(for: .lime), 0)
-        XCTAssertEqual(model.providerHealth.downProviders, [.bird])
-        XCTAssertEqual(model.dockChips.filter(\.isDown).map(\.provider), [.bird])
+        XCTAssertEqual(model.providerHealth.downProviders, [.dott])
+        XCTAssertEqual(model.dockChips.filter(\.isDown).map(\.provider), [.dott])
     }
 
     func testDockCountsScootersNearbyWhileTheOriginIsOnScreen() async throws {
@@ -3092,7 +3092,7 @@ extension ScooterMapModelTests {
         let api = StubScooterAPI(response: fillingResponse(
             vehicles: [scooter(id: "found", provider: "lime")],
             lastSeen: [
-                scooter(id: "seen-bird", provider: "bird", battery: 80),
+                scooter(id: "seen-dott", provider: "dott", battery: 80),
                 scooter(id: "seen-low", provider: "lime", battery: 20),
                 // Drawn as the others are wherever they are, but not in view to count.
                 scooter(id: "seen-far", provider: "voi", latitude: 47.5, longitude: 8.7)
@@ -3106,21 +3106,21 @@ extension ScooterMapModelTests {
         XCTAssertTrue(loaded)
 
         XCTAssertEqual(model.mapScooters.map(\.id), ["lime:found"])
-        XCTAssertEqual(Set(model.mapLastSeenScooters.map(\.id)), ["bird:seen-bird", "lime:seen-low", "voi:seen-far"])
+        XCTAssertEqual(Set(model.mapLastSeenScooters.map(\.id)), ["dott:seen-dott", "lime:seen-low", "voi:seen-far"])
         // From a server that does not say each app's: the oldest time for every app, updating while it refreshes.
         let status = ScooterLastSeenStatus(seenAt: seenAt, updating: true)
-        XCTAssertEqual(model.lastSeenStatuses, [.bird: status, .lime: status, .voi: status])
+        XCTAssertEqual(model.lastSeenStatuses, [.dott: status, .lime: status, .voi: status])
         XCTAssertEqual(model.visibleCount, 1, "The faded ones are counted nowhere")
-        XCTAssertEqual(model.count(for: .bird), 0)
+        XCTAssertEqual(model.count(for: .dott), 0)
         XCTAssertEqual(model.visibleLastSeenCount, 2)
 
         // Apart: each app's faded ones in view, before the provider filter, for its chip.
-        XCTAssertEqual(model.visibleLastSeenProviderCounts, [.bird: 1, .lime: 1])
-        XCTAssertEqual(model.fadedApps.map(\.provider), [.bird, .lime])
-        let birdChip = try XCTUnwrap(model.filterProviders.first { $0.provider == .bird })
-        XCTAssertEqual(birdChip.count, 0)
-        XCTAssertEqual(birdChip.faded, ScooterProviderEntry.Faded(count: 1, seenAt: seenAt, updating: true))
-        XCTAssertEqual(ScooterProviderEntry.Faded.shown(count: birdChip.count, faded: birdChip.faded)?.count, 1)
+        XCTAssertEqual(model.visibleLastSeenProviderCounts, [.dott: 1, .lime: 1])
+        XCTAssertEqual(model.fadedApps.map(\.provider), [.dott, .lime])
+        let dottChip = try XCTUnwrap(model.filterProviders.first { $0.provider == .dott })
+        XCTAssertEqual(dottChip.count, 0)
+        XCTAssertEqual(dottChip.faded, ScooterProviderEntry.Faded(count: 1, seenAt: seenAt, updating: true))
+        XCTAssertEqual(ScooterProviderEntry.Faded.shown(count: dottChip.count, faded: dottChip.faded)?.count, 1)
         let limeChip = try XCTUnwrap(model.filterProviders.first { $0.provider == .lime })
         XCTAssertEqual(limeChip.count, 1)
         XCTAssertNil(ScooterProviderEntry.Faded.shown(count: limeChip.count, faded: limeChip.faded), "Its own count first")
@@ -3132,7 +3132,7 @@ extension ScooterMapModelTests {
         XCTAssertGreaterThan(model.mapLastSeenRevision, revision)
         // The app the filter hides is named nowhere, though its chip still counts its faded ones.
         XCTAssertEqual(model.fadedApps.map(\.provider), [.lime])
-        XCTAssertEqual(model.filterProviders.first { $0.provider == .bird }?.faded?.count, 1)
+        XCTAssertEqual(model.filterProviders.first { $0.provider == .dott }?.faded?.count, 1)
         // 20% of a full battery's 10 km does not reach the first steps.
         model.setMinimumRange(5_000)
         XCTAssertTrue(model.mapLastSeenScooters.isEmpty)
@@ -3162,7 +3162,7 @@ extension ScooterMapModelTests {
         let seenAt = clock.now.addingTimeInterval(-600)
         let api = StubScooterAPI(response: fillingResponse(
             vehicles: [scooter(id: "found", provider: "lime")],
-            lastSeen: [scooter(id: "seen", provider: "bird")],
+            lastSeen: [scooter(id: "seen", provider: "dott")],
             seenAt: seenAt,
             generatedAt: clock.now
         ))
@@ -3170,14 +3170,14 @@ extension ScooterMapModelTests {
         model.updateViewport(zurichRegion, zoom: 16)
         let loaded = await waitUntil { await api.snapshot().calls == 1 && model.lastUpdated != nil && !model.isLoading }
         XCTAssertTrue(loaded)
-        XCTAssertEqual(model.lastSeenStatuses[.bird]?.updating, true)
+        XCTAssertEqual(model.lastSeenStatuses[.dott]?.updating, true)
 
         clock.advance(31 * 60)
         model.autoRefreshIfNeeded()
         await settle()
         XCTAssertTrue(model.isPausedForIdle)
-        XCTAssertEqual(model.lastSeenStatuses, [.bird: ScooterLastSeenStatus(seenAt: seenAt, updating: false)])
-        XCTAssertEqual(model.filterProviders.first { $0.provider == .bird }?.faded?.updating, false)
+        XCTAssertEqual(model.lastSeenStatuses, [.dott: ScooterLastSeenStatus(seenAt: seenAt, updating: false)])
+        XCTAssertEqual(model.filterProviders.first { $0.provider == .dott }?.faded?.updating, false)
         guard case let .summary(summary) = model.dock else { return XCTFail("Expected the dock summary") }
         let status = try XCTUnwrap(summary.status(at: clock.now))
         XCTAssertTrue(status.isLastSeen, "\(status)")
@@ -3185,12 +3185,12 @@ extension ScooterMapModelTests {
 
         await api.setResponse(fillingResponse(
             vehicles: [scooter(id: "found", provider: "lime")],
-            lastSeen: [scooter(id: "seen", provider: "bird")],
+            lastSeen: [scooter(id: "seen", provider: "dott")],
             seenAt: seenAt,
             generatedAt: clock.now
         ))
         model.noteInteraction()
-        XCTAssertEqual(model.lastSeenStatuses[.bird]?.updating, true)
+        XCTAssertEqual(model.lastSeenStatuses[.dott]?.updating, true)
         let refreshed = await waitUntil { await api.snapshot().calls == 2 && !model.isLoading }
         XCTAssertTrue(refreshed)
     }
@@ -4280,12 +4280,15 @@ extension ScooterMapModelTests {
     func testPassesListProvidersHereOrWithAPassAndEveryProviderOtherwise() {
         let model = makeModel(api: StubScooterAPI(response: ScooterResponse(vehicles: [])))
         model.viewport = GeoBounds(region: zurichRegion)
-        XCTAssertEqual(model.passProviders, ScooterProviderCoverage.swissProviders)
+        // Zürich's operators, not Bird, which left it on 7 December 2026.
+        let zurich = ScooterProviderCoverage.swissProviders(in: model.viewport)
+        XCTAssertFalse(zurich.contains(.bird))
+        XCTAssertEqual(model.passProviders, zurich)
 
         model.setRidePass(ProviderRidePass(enabled: true, freeMinutes: 10), for: .pony)
         XCTAssertEqual(
             model.passProviders,
-            ScooterProvider.allCases.filter { ScooterProviderCoverage.swissProviders.contains($0) || $0 == .pony }
+            ScooterProvider.allCases.filter { zurich.contains($0) || $0 == .pony }
         )
 
         // Nobody operates here and no pass is set: every provider is offered.
@@ -6877,6 +6880,33 @@ extension ScooterMapModelTests {
         XCTAssertEqual(model.mapScooters.count, 5)
     }
 
+    /// A provider with scooters in view is listed though the catalog no longer names it there, at 0 too where the
+    /// rider's range minimum hides them all, as on the website: Bird's last scooter in Zürich, which it left on
+    /// 7 December 2026, since the catalog lists each Swiss town's own operators.
+    func testAProviderWhoseScootersInViewTheRangeMinimumHidesIsListedAtZero() async throws {
+        defer { ScooterUnits.current = .automatic }
+        let defaults = isolatedDefaults()
+        defaults.set("metric", forKey: "units")
+        // Bird's at 40% of a full battery's 10 km: 4 km.
+        let api = StubScooterAPI(response: ScooterResponse(vehicles: [
+            scooter(id: "lime-far", provider: "lime", battery: nil, rangeMeters: 20_000),
+            scooter(id: "bird-near", provider: "bird", battery: 40)
+        ]))
+        let model = ScooterMapModel(api: api, locationManager: CLLocationManager(), defaults: defaults, builtInZones: [])
+        model.updateViewport(zurichRegion, zoom: 16)
+        let loaded = await waitUntil { await api.snapshot().calls == 1 && model.lastUpdated != nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+        XCTAssertFalse(ScooterProviderCoverage.providers(in: model.viewport).contains(.bird))
+        XCTAssertTrue(model.availableProviders.contains(.bird))
+
+        model.setMinimumRange(5_000)
+        XCTAssertEqual(model.mapScooters.map(\.id), ["lime:lime-far"])
+        XCTAssertEqual(model.count(for: .bird), 0)
+        XCTAssertTrue(model.availableProviders.contains(.bird))
+        let bird = try XCTUnwrap(model.filterProviders.first { $0.provider == .bird })
+        XCTAssertEqual(bird.count, 0)
+    }
+
     /// The paragraph under the slider: what each app switched on in the latest answer's batteryRanges needs, in
     /// the language and the units shown, and nothing at Any.
     func testRangeHelpReadsTheLatestAnswerTheAppsSwitchedOnAndTheUnits() async {
@@ -7933,7 +7963,7 @@ extension ScooterMapModelTests {
     func testTheGreyedChipComesAfterTheDownOnesAndThoseCounted() async {
         let api = StubScooterAPI(response: ScooterResponse(
             vehicles: [scooter(id: "lime", provider: "lime")],
-            meta: ScooterResponseMetadata(partial: true, failedSources: ["national:bird_zurich", "unsupported:ryde_app_x"],
+            meta: ScooterResponseMetadata(partial: true, failedSources: ["national:dott_zurich", "unsupported:ryde_app_x"],
                                           unsupported: [.ryde])
         ))
         let model = makeModel(api: api)
@@ -7941,10 +7971,10 @@ extension ScooterMapModelTests {
         let loaded = await waitUntil { await api.snapshot().calls == 1 && model.lastUpdated != nil && !model.isLoading }
         XCTAssertTrue(loaded)
 
-        XCTAssertEqual(model.providerHealth, ScooterProviderHealth(downProviders: [.bird], hasUnknownFailures: false))
-        XCTAssertEqual(model.dockNotices, [.providersDown([.bird])])
+        XCTAssertEqual(model.providerHealth, ScooterProviderHealth(downProviders: [.dott], hasUnknownFailures: false))
+        XCTAssertEqual(model.dockNotices, [.providersDown([.dott])])
         let chips = model.dockChips
-        XCTAssertEqual(chips.prefix(2).map(\.provider), [.bird, .lime])
+        XCTAssertEqual(chips.prefix(2).map(\.provider), [.dott, .lime])
         XCTAssertTrue(chips[0].isDown)
         XCTAssertEqual(chips.last, .unsupported(.ryde))
         XCTAssertFalse(chips.dropLast().contains(where: \.isUnsupported))
@@ -7955,20 +7985,20 @@ extension ScooterMapModelTests {
     func testAProviderTheServerNamesNoLongerShownIsGreyedWhereThisBuildsCatalogListsIt() async {
         let api = StubScooterAPI(response: ScooterResponse(
             vehicles: [scooter(id: "lime", provider: "lime")],
-            meta: ScooterResponseMetadata(partial: true, failedSources: ["unsupported:bird_zurich", "national:bird_zurich"],
-                                          unsupported: [.bird])
+            meta: ScooterResponseMetadata(partial: true, failedSources: ["unsupported:dott_zurich", "national:dott_zurich"],
+                                          unsupported: [.dott])
         ))
         let model = makeModel(api: api)
         model.updateViewport(zurichRegion, zoom: 16)
         let loaded = await waitUntil { await api.snapshot().calls == 1 && model.lastUpdated != nil && !model.isLoading }
         XCTAssertTrue(loaded)
 
-        XCTAssertTrue(ScooterProviderCoverage.providers(in: model.viewport).contains(.bird))
-        XCTAssertFalse(model.availableProviders.contains(.bird))
+        XCTAssertTrue(ScooterProviderCoverage.providers(in: model.viewport).contains(.dott))
+        XCTAssertFalse(model.availableProviders.contains(.dott))
         XCTAssertEqual(model.providerHealth, .healthy)
         XCTAssertEqual(model.dockNotices, [])
-        XCTAssertEqual(model.dockChips.last, .unsupported(.bird))
-        XCTAssertEqual(model.dockChips.filter { $0.provider == .bird }.count, 1)
+        XCTAssertEqual(model.dockChips.last, .unsupported(.dott))
+        XCTAssertEqual(model.dockChips.filter { $0.provider == .dott }.count, 1)
     }
 
     /// `unsupported_view` once an app start for each provider whose greyed chip the dock shows, and `unsupported_open`
@@ -8211,22 +8241,22 @@ extension ScooterMapModelTests {
         XCTAssertEqual(model.notYetBrands, [])
     }
 
-    /// A brand of a provider this build knows is left out where that provider is among the dock's chips, as Bird, whose
+    /// A brand of a provider this build knows is left out where that provider is among the dock's chips, as Dott, whose
     /// area this build's catalog lists in Zürich, with none of its scooters in view: as the website leaves out a brand
     /// whose feed it reads in the view, and Android a brand among the dock's chips. Where it isn't, as Lime in Lungern,
     /// it is greyed by the answer's name, with its provider's initials.
     func testABrandNotYetOfAProviderAmongTheChipsIsLeftOut() async {
-        let bird = ScooterNotYetBrand(id: "bird", name: "Bird")
-        let api = StubScooterAPI(response: notYetResponse([scooter(id: "lime", provider: "lime")], notYet: [bird, trott]))
+        let dott = ScooterNotYetBrand(id: "dott", name: "Dott")
+        let api = StubScooterAPI(response: notYetResponse([scooter(id: "lime", provider: "lime")], notYet: [dott, trott]))
         let model = makeModel(api: api)
         model.updateViewport(zurichRegion, zoom: 16)
         let loaded = await waitUntil { await api.snapshot().calls == 1 && model.lastUpdated != nil && !model.isLoading }
         XCTAssertTrue(loaded)
 
-        XCTAssertTrue(ScooterProviderCoverage.providers(in: model.viewport).contains(.bird))
-        XCTAssertEqual(model.count(for: .bird), 0)
-        XCTAssertTrue(model.availableProviders.contains(.bird))
-        XCTAssertTrue(model.dockChips.contains { $0.provider == .bird })
+        XCTAssertTrue(ScooterProviderCoverage.providers(in: model.viewport).contains(.dott))
+        XCTAssertEqual(model.count(for: .dott), 0)
+        XCTAssertTrue(model.availableProviders.contains(.dott))
+        XCTAssertTrue(model.dockChips.contains { $0.provider == .dott })
         XCTAssertEqual(model.notYetBrands, [trott])
         XCTAssertEqual(model.providerHealth, .healthy)
         XCTAssertEqual(model.dockNotices, [])
