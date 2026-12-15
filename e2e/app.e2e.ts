@@ -849,7 +849,9 @@ test('scooters being collected again stand faded where they were last seen until
       meta: { ...scooterResponse.meta, ...sweeping, mode: 'vehicles', zoom },
     } : { ...scooterResponse, meta: { ...scooterResponse.meta, mode: 'vehicles', zoom } } });
   });
-  await page.goto('/map?origin=47.3769,8.5417');
+  // Without the zones, whose legend can stand over a faded scooter the test presses (Zürich's, once its dock lost
+  // Bird's row in 1214ac974).
+  await page.goto('/map?origin=47.3769,8.5417&zones=0');
   await expect(page.locator('.last-seen-light')).toHaveCount(2);
   // A server that does not say whose are on their way says all of them while it is refreshing: they breathe.
   await expect(page.locator('.last-seen-light.last-seen-updating')).toHaveCount(2);
