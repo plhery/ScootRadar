@@ -528,11 +528,19 @@ describe('German and Italian scooter coverage', () => {
     expect(feedPaused('norway:ryde_no_bodo', Date.UTC(2027, 0, 15, 12))).toBe(true);
     expect(feedPaused('norway:ryde_no_bodo', Date.UTC(2026, 9, 22, 12))).toBe(false);
   });
-  it('shows Ryde in Asker and Bærum beside Voi, all year until their winter dates are known', () => {
+  it('shows Ryde in Asker and Bærum beside Voi, Ryde\'s Asker paused from 2 December until the streets are clear', () => {
     const winter = Date.UTC(2027, 0, 15, 12);
-    for (const feed of ['ryde_no_asker', 'ryde_no_baerum', 'voi_no_baerum_asker']) {
+    for (const feed of ['ryde_no_baerum', 'voi_no_baerum_asker']) {
       expect(feedPaused(`norway:${feed}`, winter), feed).toBe(false);
     }
+    // Asker set no date: Ryde held at most one scooter there from 2 December 2026. 23:30 on 1 December in Asker is
+    // still in season; 00:30 on the 2nd is not; the pause holds to 1 May at the latest.
+    expect(feedPaused('norway:ryde_no_asker', Date.UTC(2026, 11, 1, 22, 30))).toBe(false);
+    expect(feedPaused('norway:ryde_no_asker', Date.UTC(2026, 11, 1, 23, 30))).toBe(true);
+    expect(feedPaused('norway:ryde_no_asker', winter)).toBe(true);
+    expect(feedPaused('norway:ryde_no_asker', Date.UTC(2027, 4, 1, 12))).toBe(false);
+    // Voi runs in Asker too, with no pause, so the dock does not call the town off season: Ryde's chip says it.
+    expect(activeSeasonalPause([59.8337, 10.4349], winter)).toBeNull();
     const system = (id: string) => REGIONAL_SCOOTER_SYSTEMS.find(entry => entry.id === id)!;
     expect(system('ryde_no_asker')).toMatchObject({ provider: 'ryde', city: 'Asker' });
     expect(system('ryde_no_baerum')).toMatchObject({ provider: 'ryde', city: 'Bærum' });
@@ -579,6 +587,15 @@ describe('German and Italian scooter coverage', () => {
     // Dott's Kokkola, 27 km north-east, still runs.
     expect(activeSeasonalPause([63.8374, 23.1319], winter)).toBeNull();
     expect(feedPaused('finland:dott_fi_kokkola', winter)).toBe(false);
+  });
+  it('takes Dott Salo\'s scooters off from 11 December until 20 April, when Salo starts the season at the latest', () => {
+    const salo: [number, number] = [60.3888, 23.1277];
+    // Finland is two hours ahead of UTC in December: 23:30 on 10 December is still in season; 00:30 on the 11th is not.
+    expect(activeSeasonalPause(salo, Date.UTC(2026, 11, 10, 21, 30))).toBeNull();
+    expect(activeSeasonalPause(salo, Date.UTC(2026, 11, 10, 22, 30))).toEqual({ city: 'Salo', month: 4 });
+    expect(activeSeasonalPause(salo, Date.UTC(2027, 3, 19, 12))).toEqual({ city: 'Salo', month: 4 });
+    expect(activeSeasonalPause(salo, Date.UTC(2027, 3, 20, 12))).toBeNull();
+    expect(feedPaused('finland:dott_fi_salo', Date.UTC(2027, 0, 15, 12))).toBe(true);
   });
   it('pauses Hopp\'s Faliraki feed from 31 October until 1 April, while Hoppy\'s scooters there run on', () => {
     const faliraki: [number, number] = [36.3403, 28.202];

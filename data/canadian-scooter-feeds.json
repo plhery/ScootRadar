@@ -516,7 +516,12 @@
         "east": -119.23704
       },
       "discoveryUrl": "https://api-bird.prod.birdapp.com/bird/nearby",
-      "birdAppArea": "5216c16c-0827-4185-bf9f-799774656928"
+      "birdAppArea": "5216c16c-0827-4185-bf9f-799774656928",
+      "seasonal": {
+        "from": "11-19",
+        "until": "03-15",
+        "timeZone": "America/Vancouver"
+      }
     },
     {
       "id": "lime_ca_calgary",

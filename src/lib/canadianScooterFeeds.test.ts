@@ -262,7 +262,7 @@ describe('Canada', () => {
     expect(feedPaused('canada:bird_ca_app_brampton', winter)).toBe(true);
   });
 
-  it('says Ottawa\'s scooters are away from 16 November until 30 April, Laval\'s until 15 April, Leduc\'s from 22 October and Spruce Grove\'s from 29 October until 1 May, Penticton\'s, Pickering\'s, Medicine Hat\'s and Waterloo Region\'s from 1 November and Cochrane\'s, Cranbrook\'s and Okotoks\'s from 2 November until 1 April, and Red Deer\'s and Saskatoon\'s from 1 November, by each town\'s clock', () => {
+  it('says Ottawa\'s scooters are away from 16 November until 30 April, Laval\'s until 15 April, Leduc\'s from 22 October and Spruce Grove\'s from 29 October until 1 May, Penticton\'s, Pickering\'s, Medicine Hat\'s and Waterloo Region\'s from 1 November and Cochrane\'s, Cranbrook\'s and Okotoks\'s from 2 November until 1 April, Red Deer\'s and Saskatoon\'s from 1 November, and Vernon\'s from 19 November until 15 March, by each town\'s clock', () => {
     const ottawa: [number, number] = [45.4215, -75.6972];
     // 23:30 on 15 November in Ottawa is still in season; 00:30 on the 16th is not.
     expect(activeSeasonalPause(ottawa, Date.UTC(2026, 10, 16, 4, 30))).toBeNull();
@@ -351,6 +351,14 @@ describe('Canada', () => {
     expect(activeSeasonalPause(saskatoon, Date.UTC(2027, 3, 14, 18))).toEqual({ city: 'Saskatoon, SK', month: 4 });
     expect(activeSeasonalPause(saskatoon, Date.UTC(2027, 3, 15, 18))).toBeNull();
     expect(feedPaused('canada:lime_ca_app_saskatoon_000', winter)).toBe(true);
+    // Bird took Vernon's scooters in from 114 on 17 November 2026 to 2 on the 19th; the city's contract starts the season
+    // "as early as March 3". 23:30 on 18 November in Vernon (UTC-7, as Penticton) is still in season; 00:30 on the 19th is not.
+    const vernon: [number, number] = [50.2671, -119.272];
+    expect(activeSeasonalPause(vernon, Date.UTC(2026, 10, 19, 6, 30))).toBeNull();
+    expect(activeSeasonalPause(vernon, Date.UTC(2026, 10, 19, 7, 30))).toEqual({ city: 'Vernon, BC', month: 3 });
+    expect(activeSeasonalPause(vernon, Date.UTC(2027, 2, 14, 18))).toEqual({ city: 'Vernon, BC', month: 3 });
+    expect(activeSeasonalPause(vernon, Date.UTC(2027, 2, 15, 18))).toBeNull();
+    expect(feedPaused('canada:bird_ca_app_vernon', winter)).toBe(true);
     // The other towns' winters are announced each year, or are the operator's own.
     for (const [id, point] of [['ca:on:Mississauga', [43.589, -79.6441]], ['ca:ab:Calgary', [51.0447, -114.0719]],
       ['ca:ns:Halifax', [44.6488, -63.5752]], ['ca:qc:Montréal', [45.5146, -73.534]],
@@ -360,7 +368,7 @@ describe('Canada', () => {
     }
     expect(REGIONAL_SCOOTER_CITIES.filter(entry => entry.country === 'CA' && entry.pauses).map(entry => entry.id))
       .toEqual(['ca:ab:Leduc', 'ca:on:Ottawa', 'ca:on:Vaughan', 'ca:on:Windsor', 'ca:on:Brampton', 'ca:ab:Cochrane', 'ca:bc:Cranbrook',
-        'ca:ab:Medicine Hat', 'ca:ab:Okotoks', 'ca:on:Oshawa', 'ca:bc:Penticton', 'ca:on:Pickering', 'ca:ab:Spruce Grove', 'ca:nb:Moncton', 'ca:qc:Laval', 'ca:on:Waterloo Region', 'ca:ab:Red Deer', 'ca:sk:Saskatoon']);
+        'ca:ab:Medicine Hat', 'ca:ab:Okotoks', 'ca:on:Oshawa', 'ca:bc:Penticton', 'ca:on:Pickering', 'ca:ab:Spruce Grove', 'ca:bc:Vernon', 'ca:nb:Moncton', 'ca:qc:Laval', 'ca:on:Waterloo Region', 'ca:ab:Red Deer', 'ca:sk:Saskatoon']);
   });
 
   it('says Moncton\'s scooters are away from 15 November until 16 April at the latest, while Fredericton\'s and Saint John\'s run on', () => {

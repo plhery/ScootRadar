@@ -340,7 +340,12 @@
         "east": 23.1946
       },
       "discoveryUrl": "https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles",
-      "dottAppRegion": "UudUoH5O7Vak1jI1AIPv"
+      "dottAppRegion": "UudUoH5O7Vak1jI1AIPv",
+      "seasonal": {
+        "from": "12-11",
+        "until": "04-20",
+        "timeZone": "Europe/Helsinki"
+      }
     },
     {
       "id": "dott_fi_tampere",

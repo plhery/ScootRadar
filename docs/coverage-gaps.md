@@ -1991,7 +1991,15 @@ The pauses are read again on 16 January and 16 March 2027, below.
   2,200 to about 720, and `voi_no_baerum_asker` still held about 615 on 21
   November. Once the towns set dates, give the three feeds a `seasonal`
   window, as Lillestrøm's; if they set none, pause each from the day it
-  empties until spring.
+  empties until spring. Read on 15 December: Asker had set none, and
+  `ryde_no_asker` had held at most one scooter from 2 December, so it is
+  paused from that day until the streets are clear (Desk [738]), its alerts
+  quiet until 1 May 2027. `ryde_no_baerum` fell from about 610 on 8 December
+  to 4 or fewer from the 13th, and `voi_no_baerum_asker` from 571 on 30
+  November to 13 on 15 December (Bærum's season ended on 10 December in
+  2025): once each is empty, the same pause needs a Desk card, and Voi's
+  would let the dock say Asker is off season, where Ryde's alone shows only
+  its chip.
 - **Early December 2026:** Ryde Bodø, paused from 1 December to 1 April by
   the season Bodø kommune gave for 2025. If its scooters are still ridden
   after 1 December, the 2026 terms changed: drop the pause.
@@ -2276,6 +2284,13 @@ The pauses are read again on 16 January and 16 March 2027, below.
   "feed empty" alerts are silenced in Grafana until 15 March 2027, 08:00 UTC.
   Then read them again: those still empty, with their public region gone or
   no notice of a return, are retired.
+- **15 March 2027:** Bird Vernon (`bird_ca_app_vernon`), paused from 19
+  November 2026 until 15 March, Vancouver time (Desk [738]): Bird's daily
+  sweep found 114 scooters on 17 November, 2 on the 19th and one or none
+  since. The city's contract starts the season "as early as March 3,
+  subject to weather" ([City of Vernon](https://www.vernon.ca/node/872321)),
+  and it ran from March to October in 2025. If the scooters are back earlier, move
+  `until` to that day; if not, the alert reports it from 15 March.
 - **16 March 2027:** Bird Bloomington (`bird_us_app_bloomington`), paused from
   24 November until 15 March as last winter, and Spin East Lansing
   (`spin_us_east_lansing`), paused from 27 November until the streets are
@@ -2497,6 +2512,14 @@ The pauses are read again on 16 January and 16 March 2027, below.
   ([Finnish feeds](finnish-scooter-feeds.md)). The pause holds the alerts
   quiet to 1 May; if Voi is not back by then, they report it. If the
   scooters come back much later or earlier in autumn 2027, move `from`.
+- **20 April 2027:** Dott Salo (`dott_fi_salo`), paused from 11 December 2026
+  until 20 April, Helsinki time (Desk [738]): Dott took its scooters in from
+  about 100 on 9 December to none from 12:50 local time on the 11th. Salo's
+  permit terms allow scooters on snow-free ground only, the city telling the
+  operators when to take them in, and start the season by 20 April at the
+  latest (technical board, 9 December 2025, § 57,
+  [minutes](https://salo10.oncloudos.com/cgi/DREQUEST.PHP?page=meetingitem&id=2025901-5)).
+  If the scooters are back earlier, move `until` to that day.
 - **Late April 2027:** Ottawa's 2027 season. The catalog pauses Ottawa from
   16 November until 30 April, from council's "approximately April 30 to
   November 15"; if the city announces another start, change `until` for Bird

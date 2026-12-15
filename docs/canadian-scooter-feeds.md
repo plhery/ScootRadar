@@ -427,7 +427,10 @@ above):
   2026 (paused, above).
 - **Cochrane** runs "through the warmer months, weather permitting" (paused
   from 2 November 2026, above);
-  **Vernon** ran from March to October in 2025; **Lethbridge**'s pilot had an
+  **Vernon** ran from March to October in 2025, and its contract starts the
+  season "as early as March 3"
+  ([City of Vernon](https://www.vernon.ca/node/872321)): paused from 19
+  November 2026, when Bird took its scooters in, until 15 March; **Lethbridge**'s pilot had an
   "Option for year-round operation"; **Spruce Grove** and **Stony Plain**
   publish no season (paused from 29 October 2026, above).
 - **Calgary** offers scooters "year-round"

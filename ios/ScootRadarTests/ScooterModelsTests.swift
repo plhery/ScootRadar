@@ -2848,19 +2848,20 @@ extension ScooterModelsTests {
         // Pickering, Waterloo Region and Windsor from 1 November, Cochrane, Cranbrook, Okotoks and
         // Oshawa from 2 November and Brampton from 7 November until 1 April, Spruce Grove from 29 October until 1 May, Moncton from
         // 15 November until 16 April, Laval from 16 November until 15 April, Red Deer from 1 November until 16 March, Saskatoon from 1 November until 15 April,
-        // Târgoviște from 30 October until 1 April, Pietarsaari from 31 October until 1 April, and
-        // Jyväskylä from 3 November until the streets are clear (Voi's, since the catalogs no longer list
+        // Vernon from 19 November until 15 March, Târgoviște from 30 October until 1 April, Pietarsaari from 31 October until 1 April, Salo from
+        // 11 December until 20 April, and Jyväskylä from 3 November until the streets are clear (Voi's, since the catalogs no longer list
         // the Ryde it had all year), each by its own clock. Hopp's Faliraki pauses from 31 October too,
-        // but Hoppy runs on there.
+        // but Hoppy runs on there, and Ryde's Asker from 2 December until the streets are clear, but Voi's
+        // feed for Asker has no pause.
         XCTAssertEqual(ScooterCityCatalog.cities.filter { !$0.pauses.isEmpty }.map(\.id),
                        ["fr:Tignes", "no:Stjørdal", "no:Trondheim", "no:Bodø", "no:Lillestrøm", "no:Lørenskog", "no:Porsgrunn", "no:Skien", "no:Tromsø",
-                        "is:Dalvík", "is:Ólafsvík", "is:Hellissandur", "is:Stykkishólmur", "fi:Pietarsaari", "fi:Jyväskylä",
+                        "is:Dalvík", "is:Ólafsvík", "is:Hellissandur", "is:Stykkishólmur", "fi:Pietarsaari", "fi:Salo", "fi:Jyväskylä",
                         "us:in:Bloomington", "us:mn:Winona", "us:mi:East Lansing", "us:fl:Tallahassee", "us:al:Auburn",
                         "us:ca:South Lake Tahoe",
                         "ca:ab:Leduc", "ca:on:Ottawa", "ca:on:Vaughan", "ca:on:Windsor", "ca:on:Brampton", "ca:ab:Cochrane",
                         "ca:bc:Cranbrook",
                         "ca:ab:Medicine Hat", "ca:ab:Okotoks", "ca:on:Oshawa", "ca:bc:Penticton", "ca:on:Pickering",
-                        "ca:ab:Spruce Grove",
+                        "ca:ab:Spruce Grove", "ca:bc:Vernon",
                         "ca:nb:Moncton", "ca:qc:Laval", "ca:on:Waterloo Region", "ca:ab:Red Deer", "ca:sk:Saskatoon",
                         "ro:Târgoviște"])
         let tignes = GeoPoint(latitude: 45.4687, longitude: 6.9063)
