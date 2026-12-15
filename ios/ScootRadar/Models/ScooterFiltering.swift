@@ -313,6 +313,11 @@ struct ScooterProviderEntry: Identifiable, Equatable, Sendable {
     /// in the dock, greyed, without a count and with an info symbol, never a filter nor selected, and a tap says why;
     /// in the filter sheet a greyed row, "No longer shown here".
     var isUnsupported = false
+    /// It left the town in view within about a month, or its scooters are away for the season there (meta.departed,
+    /// meta.onBreak): after those counted in the dock, greyed, without a count and with 👋 or ☃️ in its place, never
+    /// a filter nor selected, and a tap says when it left or when it is back; in the filter sheet a greyed row, "Left
+    /// this area" or "On a seasonal break".
+    var away: ScooterProviderAway? = nil
 
     var id: String { provider.id }
 
@@ -366,6 +371,13 @@ struct ScooterProviderEntry: Identifiable, Equatable, Sendable {
     var unsupportedLabel: String {
         String(format: String(localized: "%@: no longer shown here"), provider.name)
     }
+
+    /// The entry of a provider gone from here or on a break: nothing counted, nothing to filter.
+    static func away(_ away: ScooterProviderAway) -> ScooterProviderEntry {
+        ScooterProviderEntry(
+            provider: away.provider, count: 0, isEnabled: false, isSelected: false, isDown: false, away: away
+        )
+    }
 }
 
 /// What a tap on the chip of a provider ScootRadar no longer shows here opens: why, in an alert with OK.
@@ -412,6 +424,67 @@ struct ScooterNotYetExplanation: Identifiable, Equatable, Sendable {
             brand.name,
             brand.name
         )
+    }
+}
+
+/// What a tap on the chip of a provider gone from here, or on a seasonal break, opens: the day it left, or when its
+/// scooters are back, in an alert with OK.
+struct ScooterAwayExplanation: Identifiable, Equatable, Sendable {
+    let away: ScooterProviderAway
+
+    var id: String { away.id }
+
+    /// "Bird has left Zürich", "Bird is on a seasonal break".
+    var title: String {
+        switch away.reason {
+        case .departed:
+            String(format: String(localized: "%1$@ has left %2$@"), away.provider.name, away.city)
+        case .onBreak:
+            String(format: String(localized: "%@ is on a seasonal break"), away.provider.name)
+        }
+    }
+
+    /// The day it left, by day and month in the app's language and the iPhone's region ("7 December", "December 7"):
+    /// a month ago at most, so no year. Or the month its scooters are back, where it is known; else that they are back
+    /// once the streets are clear, or that the operator hasn't said when.
+    var message: String {
+        let name = away.provider.name
+        switch away.reason {
+        case let .departed(left):
+            return String(
+                format: String(
+                    localized: "%1$@ stopped renting scooters in %2$@ on %3$@. Its scooters are no longer on the streets here."
+                ),
+                name,
+                away.city,
+                ScooterSeasonalPause.dayName(String(left.dropFirst(5)))
+            )
+        case let .onBreak(back, untilClear):
+            if let month = back.flatMap({ Int($0.dropFirst(5).prefix(2)) }), (1...12).contains(month) {
+                return String(
+                    format: String(localized: "%1$@ has put its scooters away for the season in %2$@. They’re back in %3$@."),
+                    name,
+                    away.city,
+                    ScooterSeasonalPause.monthName(month)
+                )
+            }
+            if untilClear {
+                return String(
+                    format: String(
+                        localized: "%1$@ has put its scooters away for the season in %2$@. They’re back once the streets are clear of snow and ice."
+                    ),
+                    name,
+                    away.city
+                )
+            }
+            return String(
+                format: String(
+                    localized: "%1$@ has put its scooters away for the season in %2$@ and hasn’t said when they’ll be back."
+                ),
+                name,
+                away.city
+            )
+        }
     }
 }
 

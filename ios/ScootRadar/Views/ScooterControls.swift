@@ -230,13 +230,19 @@ struct ScooterControlDock: View {
         .sensoryFeedback(.selection, trigger: model.providerSelection)
         // A greyed chip tapped: the same tick as a chip that filters, when the explanation opens.
         .sensoryFeedback(.selection, trigger: unshownExplanation) { _, explanation in explanation != nil }
-        // One alert for both kinds of greyed chips, of a provider no longer shown here and of a brand not shown yet:
-        // a view holds one alert at a time.
+        // One alert for every kind of greyed chip, of a provider no longer shown here, of a brand not shown yet and of a
+        // provider gone from here or on a break: a view holds one alert at a time.
         .alert(
             unshownExplanation?.title ?? "",
             isPresented: Binding(
                 get: { unshownExplanation != nil },
-                set: { if !$0 { model.unsupportedExplanation = nil; model.notYetExplanation = nil } }
+                set: {
+                    if !$0 {
+                        model.unsupportedExplanation = nil
+                        model.notYetExplanation = nil
+                        model.awayExplanation = nil
+                    }
+                }
             ),
             presenting: unshownExplanation
         ) { _ in
@@ -246,13 +252,16 @@ struct ScooterControlDock: View {
         }
     }
 
-    /// Why a greyed chip's provider or brand isn't shown here, once its chip is tapped.
+    /// Why a greyed chip's provider or brand isn't shown here, or has none here, once its chip is tapped.
     private var unshownExplanation: UnshownExplanation? {
         if let explanation = model.unsupportedExplanation {
             return UnshownExplanation(id: "unsupported:\(explanation.id)", title: explanation.title, message: explanation.message)
         }
         if let explanation = model.notYetExplanation {
             return UnshownExplanation(id: "notYet:\(explanation.id)", title: explanation.title, message: explanation.message)
+        }
+        if let explanation = model.awayExplanation {
+            return UnshownExplanation(id: "away:\(explanation.id)", title: explanation.title, message: explanation.message)
         }
         return nil
     }
@@ -565,7 +574,12 @@ struct ScooterControlDock: View {
 
     @ViewBuilder
     private func providerChip(_ entry: ScooterProviderEntry) -> some View {
-        if entry.isUnsupported {
+        if let away = entry.away {
+            UnshownProviderChip(name: entry.provider.name, accessibilityLabel: away.accessibilityLabel, emoji: away.emoji) {
+                model.explainAway(away)
+            }
+            .onAppear { model.noteAwayChipShown(away) }
+        } else if entry.isUnsupported {
             UnshownProviderChip(name: entry.provider.name, accessibilityLabel: entry.unsupportedLabel) {
                 model.explainUnsupported(entry.provider)
             }
@@ -610,7 +624,16 @@ struct ScooterControlDock: View {
             )
 
             ForEach(chips) { entry in
-                if entry.isUnsupported {
+                if let away = entry.away {
+                    UnshownProviderListRow(
+                        name: entry.provider.name,
+                        accessibilityLabel: away.accessibilityLabel,
+                        emoji: away.emoji
+                    ) {
+                        model.explainAway(away)
+                    }
+                    .onAppear { model.noteAwayChipShown(away) }
+                } else if entry.isUnsupported {
                     UnshownProviderListRow(name: entry.provider.name, accessibilityLabel: entry.unsupportedLabel) {
                         model.explainUnsupported(entry.provider)
                     }
@@ -1341,9 +1364,12 @@ struct QuickProviderFilterChip: View {
 /// A provider that rents scooters in view but that ScootRadar no longer shows there, or a brand it doesn't show yet,
 /// last in the dock's row: greyed, with a quiet fill and a plain outline rather than the dashed one of a provider not
 /// sharing data, no count but an info symbol, and never selected. It filters nothing: a tap says why it isn't shown.
+/// So is a provider gone from here or on a seasonal break, after those counted, with its `emoji`, 👋 or ☃️, in place
+/// of the symbol.
 struct UnshownProviderChip: View {
     let name: String
     let accessibilityLabel: String
+    var emoji: String? = nil
     let action: () -> Void
 
     private static let shape = RoundedRectangle(cornerRadius: 14, style: .continuous)
@@ -1360,8 +1386,13 @@ struct UnshownProviderChip: View {
                     .designFont(13, .semibold, relativeTo: .footnote)
                     .lineLimit(1)
 
-                Image(systemName: "info.circle")
-                    .font(.caption.weight(.semibold))
+                if let emoji {
+                    Text(verbatim: emoji)
+                        .font(.footnote)
+                } else {
+                    Image(systemName: "info.circle")
+                        .font(.caption.weight(.semibold))
+                }
             }
             .foregroundStyle(ScooterPalette.dockQuiet)
             .padding(.horizontal, 12)
@@ -1380,11 +1411,12 @@ struct UnshownProviderChip: View {
     }
 }
 
-/// The same provider or brand in the panel's list: its dot and name greyed, an info symbol where the count is, and no
-/// check.
+/// The same provider or brand in the panel's list: its dot and name greyed, an info symbol where the count is, or the
+/// emoji of a provider gone from here or on a break, and no check.
 private struct UnshownProviderListRow: View {
     let name: String
     let accessibilityLabel: String
+    var emoji: String? = nil
     let action: () -> Void
     @ScaledMetric(relativeTo: .subheadline) private var checkSize: CGFloat = 20
 
@@ -1401,8 +1433,13 @@ private struct UnshownProviderListRow: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
 
-                Image(systemName: "info.circle")
-                    .font(.caption.weight(.semibold))
+                if let emoji {
+                    Text(verbatim: emoji)
+                        .font(.subheadline)
+                } else {
+                    Image(systemName: "info.circle")
+                        .font(.caption.weight(.semibold))
+                }
 
                 // The check's room, empty, so that the symbol lines up with the counts above it.
                 Color.clear
@@ -2715,7 +2752,15 @@ struct ScooterFilterSheet: View {
 
             VStack(alignment: .leading, spacing: 0) {
                 ForEach(group.entries) { entry in
-                    if entry.isUnsupported {
+                    if let away = entry.away {
+                        unshownProviderRow(
+                            initials: entry.provider.shortName,
+                            name: entry.provider.name,
+                            note: away.note,
+                            accessibilityLabel: away.accessibilityLabel,
+                            emoji: away.emoji
+                        )
+                    } else if entry.isUnsupported {
                         unshownProviderRow(
                             initials: entry.provider.shortName,
                             name: entry.provider.name,
@@ -2816,7 +2861,15 @@ struct ScooterFilterSheet: View {
 
     /// A provider ScootRadar no longer shows here, or a brand it doesn't show yet, after the others: its initials and
     /// name greyed over "No longer shown here" or "Not on ScootRadar yet", no count and no check, and nothing to tick.
-    private func unshownProviderRow(initials: String, name: String, note: String, accessibilityLabel: String) -> some View {
+    /// Before those, a provider gone from here or on a break, over "Left this area" or "On a seasonal break", with its
+    /// `emoji`, 👋 or ☃️, where the check would be.
+    private func unshownProviderRow(
+        initials: String,
+        name: String,
+        note: String,
+        accessibilityLabel: String,
+        emoji: String? = nil
+    ) -> some View {
         HStack(spacing: 12) {
             Text(verbatim: initials)
                 .font(.footnote.weight(.bold))
@@ -2837,6 +2890,12 @@ struct ScooterFilterSheet: View {
             .fixedSize(horizontal: false, vertical: true)
 
             Spacer(minLength: 8)
+
+            if let emoji {
+                Text(verbatim: emoji)
+                    .font(.body)
+                    .frame(width: checkFrame, height: checkFrame)
+            }
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 8)

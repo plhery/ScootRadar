@@ -1316,6 +1316,11 @@ struct ScooterResponseMetadata: Sendable {
     /// longer shown, without a count, and a tap on it says that their scooters are in their own app. A brand need not
     /// be a provider this build knows, so each is kept, with its name.
     let notYet: [ScooterNotYetBrand]
+    /// The providers gone from the town of the answer's box within about a month (meta.departed), then those whose
+    /// scooters are away for the season in the town at its centre (meta.onBreak), as the answer lists them: the dock
+    /// lists each greyed out after those counted, with 👋 or ☃️ in place of a count, unless it has scooters in view
+    /// after all. Those this build does not know are left out (docs/departed-providers.md).
+    let away: [ScooterProviderAway]
 
     init(
         partial: Bool,
@@ -1340,7 +1345,8 @@ struct ScooterResponseMetadata: Sendable {
         parkingExpiresAt: String? = nil,
         seasonOver: Set<String> = [],
         unsupported: [ScooterProvider] = [],
-        notYet: [ScooterNotYetBrand] = []
+        notYet: [ScooterNotYetBrand] = [],
+        away: [ScooterProviderAway] = []
     ) {
         self.partial = partial
         self.stale = stale
@@ -1365,6 +1371,7 @@ struct ScooterResponseMetadata: Sendable {
         self.seasonOver = seasonOver
         self.unsupported = unsupported
         self.notYet = notYet
+        self.away = away
     }
 }
 
@@ -1396,6 +1403,80 @@ struct ScooterNotYetBrand: Identifiable, Hashable, Sendable {
         return brands
             .filter { !$0.id.isEmpty && !$0.name.trimmingCharacters(in: .whitespaces).isEmpty && seen.insert($0.id).inserted }
             .sorted { $0.name.compare($1.name, locale: Locale(identifier: "en")) == .orderedAscending }
+    }
+}
+
+/// A provider of the view that has none there for a reason the rider can be told (docs/departed-providers.md): it left
+/// the town within about a month (meta.departed), as Bird left Zürich on 7 December 2026, or its scooters are away for
+/// the season there (meta.onBreak), as Bird's in Bloomington until 15 March. Rather than with none, the dock lists it
+/// greyed after those counted, with a waving hand or a snowman in place of a count, never a filter nor selected, and a
+/// tap says the day it left, or when its scooters are back; the Filters list it greyed, "Left this area" or "On a
+/// seasonal break".
+struct ScooterProviderAway: Identifiable, Hashable, Sendable {
+    enum Reason: Hashable, Sendable {
+        /// Gone from the town since that day, "2026-12-07".
+        case departed(left: String)
+        /// On a seasonal break: back on that day, "2027-03-15", where it is known; else, `untilClear`, once the
+        /// streets are clear of snow and ice, or whenever the operator says.
+        case onBreak(back: String?, untilClear: Bool)
+    }
+
+    let provider: ScooterProvider
+    /// The town, as the answer names it: "Zürich", "Bloomington, IN".
+    let city: String
+    let reason: Reason
+
+    var id: String { provider.id }
+
+    /// Gone from the town, rather than on a break there.
+    var hasDeparted: Bool {
+        if case .departed = reason { return true }
+        return false
+    }
+
+    /// A waving hand for a provider gone from here, a snowman for one on a break: in place of a count.
+    var emoji: String { hasDeparted ? "👋" : "☃️" }
+
+    /// "Bird: left this area", "Spin: on a seasonal break": what VoiceOver reads its chip and its Filters row by.
+    var accessibilityLabel: String {
+        hasDeparted
+            ? String(format: String(localized: "%@: left this area"), provider.name)
+            : String(format: String(localized: "%@: on a seasonal break"), provider.name)
+    }
+
+    /// Under its name in the Filters: "Left this area", "On a seasonal break".
+    var note: String {
+        hasDeparted ? String(localized: "Left this area") : String(localized: "On a seasonal break")
+    }
+
+    /// The use counter of its chip shown: `departed_view` or `on_break_view` (docs/analytics.md, "Feature use").
+    var viewEvent: String { hasDeparted ? "departed_view" : "on_break_view" }
+
+    /// The use counter of a tap on its chip: `departed_open` or `on_break_open`.
+    var openEvent: String { hasDeparted ? "departed_open" : "on_break_open" }
+
+    /// The providers of the answer gone from its town, then those on a break there, each in the answer's order, which
+    /// is the catalogue's: each once, gone before on a break, and none this build does not know (providersAway on
+    /// the website).
+    static func listed(
+        departed: [ScooterDepartedProviderPayload],
+        onBreak: [ScooterProviderBreakPayload]
+    ) -> [ScooterProviderAway] {
+        var listed = Set<ScooterProvider>()
+        var away: [ScooterProviderAway] = []
+        for entry in departed {
+            guard let provider = ScooterProvider(rawValue: entry.provider), listed.insert(provider).inserted else { continue }
+            away.append(ScooterProviderAway(provider: provider, city: entry.city, reason: .departed(left: entry.left)))
+        }
+        for entry in onBreak {
+            guard let provider = ScooterProvider(rawValue: entry.provider), listed.insert(provider).inserted else { continue }
+            away.append(ScooterProviderAway(
+                provider: provider,
+                city: entry.city,
+                reason: .onBreak(back: entry.back, untilClear: entry.untilClear == true)
+            ))
+        }
+        return away
     }
 }
 
@@ -1473,7 +1554,8 @@ extension ScooterResponseMetadataPayload {
             parkingExpiresAt: parkingExpiresAt,
             seasonOver: Set(seasonOver ?? []),
             unsupported: Self.knownProviders(unsupported),
-            notYet: ScooterNotYetBrand.sorted((notYet ?? []).map { ScooterNotYetBrand(id: $0.id, name: $0.name) })
+            notYet: ScooterNotYetBrand.sorted((notYet ?? []).map { ScooterNotYetBrand(id: $0.id, name: $0.name) }),
+            away: ScooterProviderAway.listed(departed: departed ?? [], onBreak: onBreak ?? [])
         )
     }
 
@@ -2264,12 +2346,15 @@ struct ScooterProviderHealth: Equatable, Sendable {
     /// the rider's own filters. One failed city feed does not make a provider down
     /// while its scooters from other feeds are on the map. A provider ScootRadar no
     /// longer shows here (`unsupported`) is never down, and the areas the server lists
-    /// for it as `unsupported:<area id>` are no failure at all.
+    /// for it as `unsupported:<area id>` are no failure at all. Nor is one gone from
+    /// here or on a seasonal break (`away`), which the dock greys with its emoji: the
+    /// website names only those that operate in the view, which it is not one of.
     init(
         failedSources: [String],
         operating: [ScooterProvider],
         inView: Set<ScooterProvider>,
-        unsupported: Set<ScooterProvider> = []
+        unsupported: Set<ScooterProvider> = [],
+        away: Set<ScooterProvider> = []
     ) {
         var failed = Set<ScooterProvider>()
         var hasUnknownFailures = false
@@ -2283,6 +2368,7 @@ struct ScooterProviderHealth: Equatable, Sendable {
         let operating = Set(operating)
         downProviders = ScooterProvider.allCases.filter {
             failed.contains($0) && operating.contains($0) && !inView.contains($0) && !unsupported.contains($0)
+                && !away.contains($0)
         }
         self.hasUnknownFailures = hasUnknownFailures
     }
@@ -2364,8 +2450,9 @@ struct ScooterDockSummary: Equatable, Sendable {
     /// Every provider in the viewport is down: the notice that says so explains the
     /// empty map, which is then neither live nor merely empty.
     var everyProviderDown = false
-    /// No provider operates in the viewport but those ScootRadar no longer shows here, as Ryde in Umeå, or doesn't
-    /// show yet: the notice that says so explains the empty map, as where every provider is down.
+    /// No provider operates in the viewport but those ScootRadar no longer shows here, as Ryde in Umeå, doesn't
+    /// show yet, or that have left or are on a break: the notice that says so explains the empty map, as where every
+    /// provider is down.
     var everyProviderUnshown = false
     /// The apps whose scooters are drawn faded in view where they were last seen, in catalogue order:
     /// the status line says whose they are, and whether new positions are on their way.
@@ -2657,6 +2744,9 @@ enum ScooterDockNotice: Hashable, Identifiable, Sendable {
     case providersUnsupported([ScooterProvider])
     /// The brands ScootRadar doesn't show here yet, where no other operates, by name; never empty.
     case brandsNotYet([ScooterNotYetBrand])
+    /// The providers gone from here within about a month, where no other operates, in the answer's order; never
+    /// empty. Of those on a seasonal break, the season's notice says it.
+    case providersDeparted([ScooterProviderAway])
     /// Only sources that belong to no known provider failed.
     case someProvidersDown
     case truncated(shown: Int, total: Int)
@@ -2669,7 +2759,7 @@ enum ScooterDockNotice: Hashable, Identifiable, Sendable {
         switch self {
         case .curfew: "moon.fill"
         case .season: "calendar"
-        case .providersUnsupported, .brandsNotYet: "info.circle"
+        case .providersUnsupported, .brandsNotYet, .providersDeparted: "info.circle"
         default: "exclamationmark.triangle"
         }
     }
@@ -2745,6 +2835,16 @@ enum ScooterDockNotice: Hashable, Identifiable, Sendable {
             )
         case .brandsNotYet:
             String(localized: "ScootRadar doesn’t show some providers here yet.")
+        case let .providersDeparted(away) where away.count == 1:
+            String(format: String(localized: "%1$@ has left %2$@."), away[0].provider.name, away[0].city)
+        case let .providersDeparted(away) where away.count == 2:
+            String(
+                format: String(localized: "%1$@ and %2$@ have left this area."),
+                away[0].provider.name,
+                away[1].provider.name
+            )
+        case .providersDeparted:
+            String(localized: "Some providers have left this area.")
         case let .truncated(shown, total):
             String(
                 format: String(localized: "Showing %1$@ of %2$@ — zoom in to see all"),
@@ -2760,8 +2860,9 @@ enum ScooterDockNotice: Hashable, Identifiable, Sendable {
 
     /// A night ban first, as some operators keep listing their scooters through
     /// it, then the season, the providers no longer shown here where no other
-    /// operates (`unsupported`), the brands not shown yet there (`notYet`),
-    /// providers down, truncation and parking. A pause until
+    /// operates (`unsupported`), the brands not shown yet there (`notYet`), the
+    /// providers gone from there (of `away`, those departed; of those on a
+    /// break the season says it), providers down, truncation and parking. A pause until
     /// the streets are clear has no end to wait for: it gives way once
     /// `scootersInView`, whatever the filters hide. So does a season its
     /// operators have closed: they say when it opens again. With Parking spots
@@ -2773,6 +2874,7 @@ enum ScooterDockNotice: Hashable, Identifiable, Sendable {
         scootersInView: Bool = false,
         unsupported: [ScooterProvider] = [],
         notYet: [ScooterNotYetBrand] = [],
+        away: [ScooterProviderAway] = [],
         health: ScooterProviderHealth,
         metadata: ScooterResponseMetadata,
         shownCount: Int,
@@ -2793,6 +2895,10 @@ enum ScooterDockNotice: Hashable, Identifiable, Sendable {
         }
         if !notYet.isEmpty {
             notices.append(.brandsNotYet(notYet))
+        }
+        let departed = away.filter(\.hasDeparted)
+        if !departed.isEmpty {
+            notices.append(.providersDeparted(departed))
         }
         if !health.downProviders.isEmpty {
             notices.append(.providersDown(health.downProviders))

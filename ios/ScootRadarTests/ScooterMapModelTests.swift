@@ -8376,3 +8376,272 @@ extension ScooterMapModelTests {
         XCTAssertFalse(summary.everyProviderUnshown)
     }
 }
+
+/// The providers gone from the view's town within about a month (meta.departed) and those whose scooters are away for
+/// the season there (meta.onBreak): greyed in the dock and the Filters after those counted, with 👋 or ☃️ in place of
+/// a count, before the providers no longer shown; never a filter, never down.
+extension ScooterMapModelTests {
+    private func awayResponse(
+        _ vehicles: [Scooter] = [],
+        away: [ScooterProviderAway],
+        unsupported: [ScooterProvider] = [],
+        notYet: [ScooterNotYetBrand] = [],
+        failed: [String] = []
+    ) -> ScooterResponse {
+        ScooterResponse(vehicles: vehicles, meta: ScooterResponseMetadata(
+            partial: !failed.isEmpty, failedSources: failed, unsupported: unsupported, notYet: notYet, away: away
+        ))
+    }
+
+    /// Where the provider gone from here was the only one, as Bird would be in Lungern, the dock keeps its summary
+    /// rather than offering the closest covered cities: it counts none, says that Bird has left Lungern, without "Live"
+    /// or the hint to look elsewhere, and lists Bird greyed with its waving hand. Bird is no filter there, nor down,
+    /// and with bikes alone nothing is said of it.
+    func testWhereOnlyAProviderGoneFromHereRanTheDockSaysSoInsteadOfOutsideCoverage() async {
+        let left = ScooterProviderAway(provider: .bird, city: "Lungern", reason: .departed(left: "2026-12-07"))
+        let api = StubScooterAPI(response: awayResponse(away: [left]))
+        let model = makeModel(api: api)
+        model.updateViewport(lungernRegion, zoom: 16)
+        let loaded = await waitUntil { await api.snapshot().calls == 1 && model.lastUpdated != nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+
+        XCTAssertEqual(model.availableProviders, [])
+        XCTAssertEqual(model.awayProviders, [left])
+        XCTAssertEqual(model.unsupportedProviders, [])
+        XCTAssertEqual(model.notYetBrands, [])
+        XCTAssertEqual(model.providerHealth, .healthy)
+        XCTAssertTrue(model.allProvidersSelected)
+        XCTAssertEqual(model.allProviderCount, 0)
+        XCTAssertEqual(model.dockNotices, [.providersDeparted([left])])
+        XCTAssertEqual(
+            ScooterDockNotice.providersDeparted([left]).text,
+            String(format: String(localized: "%1$@ has left %2$@."), "Bird", "Lungern")
+        )
+        guard case let .summary(summary) = model.dock else { return XCTFail("Expected the dock summary, not \(model.dock)") }
+        XCTAssertEqual(summary.count, 0)
+        XCTAssertEqual(summary.notices, [.providersDeparted([left])])
+        XCTAssertEqual(summary.chips, [.away(left)])
+        XCTAssertTrue(summary.everyProviderUnshown)
+        XCTAssertFalse(summary.everyProviderDown)
+        XCTAssertNil(summary.hint)
+        XCTAssertNil(summary.status())
+
+        // The Filters list Bird alone, greyed, with nothing to tick; the rider's filters leave it as it is.
+        XCTAssertEqual(model.filterProviderGroups, [ScooterProviderGroup(kind: .scooter, entries: [.away(left)],
+                                                                         showsHeading: false)])
+        model.showProviders([.voi])
+        XCTAssertEqual(model.dockChips, [.away(left)])
+        XCTAssertTrue(model.allProvidersSelected)
+        guard case .summary = model.dock else { return XCTFail("Expected the dock summary with a filter") }
+
+        // With Both, the scooters' group lists it, and no bikes' group does.
+        model.chooseVehicles(.both)
+        let both = model.filterProviderGroups
+        XCTAssertEqual(both.first?.kind, .scooter)
+        XCTAssertEqual(both.first?.entries, [.away(left)])
+        XCTAssertFalse(both.dropFirst().contains { $0.entries.contains { $0.away != nil } })
+
+        // Bikes alone: no scooter of anyone's, so nothing to say of Bird's.
+        model.chooseVehicles(.bikes)
+        XCTAssertEqual(model.awayProviders, [])
+        XCTAssertFalse(model.dockNotices.contains(.providersDeparted([left])))
+    }
+
+    /// Bloomington, where Bird alone runs, from 24 November until 15 March: before the answer named its break, Bird was
+    /// listed with none; now the dock lists it greyed with its snowman, not counted nor a filter, and the season says
+    /// when its scooters are back, with no notice of a provider gone. A town on its break is not outside coverage.
+    func testAProviderOnABreakIsGreyedAndTheSeasonSaysWhenItIsBack() async throws {
+        let clock = TestClock()
+        clock.now = try XCTUnwrap(ISO8601DateFormatter().date(from: "2026-12-15T17:00:00Z"))
+        let formatter = ISO8601DateFormatter()
+        let resting = ScooterProviderAway(
+            provider: .bird, city: "Bloomington, IN", reason: .onBreak(back: "2027-03-15", untilClear: false)
+        )
+        func response(away: [ScooterProviderAway]) -> ScooterResponse {
+            ScooterResponse(vehicles: [], meta: ScooterResponseMetadata(
+                partial: false,
+                failedSources: [],
+                generatedAt: formatter.string(from: clock.now),
+                refreshAfterSeconds: 60,
+                expiresAt: formatter.string(from: clock.now.addingTimeInterval(300)),
+                away: away
+            ))
+        }
+        let season = ScooterDockNotice.season(ScooterSeasonalPause.Active(city: "Bloomington, IN", back: .month(3)))
+        let api = StubScooterAPI(response: response(away: []))
+        let model = makeModel(api: api, clock: clock)
+        model.updateViewport(MKCoordinateRegion(
+            center: CLLocationCoordinate2D(latitude: 39.16708, longitude: -86.53424),
+            span: MKCoordinateSpan(latitudeDelta: 0.01, longitudeDelta: 0.01)
+        ), zoom: 16)
+        let loaded = await waitUntil { await api.snapshot().calls == 1 && model.lastUpdated != nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+        XCTAssertEqual(model.availableProviders, [.bird])
+        XCTAssertEqual(model.dockNotices, [season])
+
+        await api.setResponse(response(away: [resting]))
+        model.refresh()
+        let named = await waitUntil { await api.snapshot().calls == 2 && !model.isLoading && model.awayProviders == [resting] }
+        XCTAssertTrue(named)
+        XCTAssertEqual(model.availableProviders, [])
+        XCTAssertEqual(model.providerHealth, .healthy)
+        XCTAssertEqual(model.dockNotices, [season])
+        XCTAssertEqual(model.dockChips, [.away(resting)])
+        guard case let .summary(summary) = model.dock else { return XCTFail("Expected the dock summary, not \(model.dock)") }
+        XCTAssertEqual(summary.chips, [.away(resting)])
+        XCTAssertTrue(summary.everyProviderUnshown)
+        XCTAssertNil(summary.hint)
+        XCTAssertEqual(model.filterProviderGroups.first?.entries, [.away(resting)])
+    }
+
+    /// Beside providers that are shown, the greyed chip of the one gone from here follows those counted and comes
+    /// before those no longer shown, without a notice. It is never down, though a feed of its failed, never selected,
+    /// ticked or counted in All, and taken out of the providers listed for the view though this build's catalog lists
+    /// it there. A provider whose scooters are counted in view is listed as any other.
+    func testAProviderGoneFromHereBesideOthersFollowsThoseCountedAndIsNoFilter() async {
+        let dottLeft = ScooterProviderAway(provider: .dott, city: "Zürich", reason: .departed(left: "2026-12-07"))
+        let limeLeft = ScooterProviderAway(provider: .lime, city: "Zürich", reason: .departed(left: "2026-12-07"))
+        let trott = ScooterNotYetBrand(id: "trott", name: "Trott'")
+        let vehicles = [
+            scooter(id: "lime-one", provider: "lime"),
+            scooter(id: "lime-two", provider: "lime", latitude: 47.3770, longitude: 8.5418),
+        ]
+        let api = StubScooterAPI(response: awayResponse(
+            vehicles, away: [dottLeft, limeLeft], unsupported: [.ryde], notYet: [trott, ScooterNotYetBrand(id: "dott", name: "Dott")],
+            failed: ["national:dott_zurich", "unsupported:ryde_app_x"]
+        ))
+        let model = makeModel(api: api)
+        model.updateViewport(zurichRegion, zoom: 16)
+        let loaded = await waitUntil { await api.snapshot().calls == 1 && model.lastUpdated != nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+
+        XCTAssertTrue(ScooterProviderCoverage.providers(in: model.viewport).contains(.dott))
+        XCTAssertEqual(model.awayProviders, [dottLeft])
+        XCTAssertFalse(model.availableProviders.contains(.dott))
+        XCTAssertTrue(model.availableProviders.contains(.lime))
+        XCTAssertFalse(model.filterProviders.contains { $0.provider == .dott })
+        XCTAssertEqual(model.unsupportedProviders, [.ryde])
+        XCTAssertEqual(model.notYetBrands, [trott])
+        XCTAssertEqual(model.providerHealth, .healthy)
+        XCTAssertEqual(model.dockNotices, [])
+
+        let chips = model.dockChips
+        XCTAssertEqual(chips.first?.provider, .lime)
+        XCTAssertEqual(Array(chips.suffix(2)), [.away(dottLeft), .unsupported(.ryde)])
+        XCTAssertEqual(chips.filter { $0.provider == .dott }, [.away(dottLeft)])
+        XCTAssertFalse(chips.contains(where: \.isDown))
+        guard case let .summary(summary) = model.dock else { return XCTFail("Expected the dock summary") }
+        XCTAssertEqual(Array(summary.chips.suffix(2)), [.away(dottLeft), .unsupported(.ryde)])
+        XCTAssertEqual(summary.notYet, [trott])
+        XCTAssertFalse(summary.everyProviderUnshown)
+        XCTAssertEqual(summary.notices, [])
+        XCTAssertNotNil(summary.status())
+
+        // A filter selects Lime alone: Dott stays greyed, never selected nor counted in All.
+        model.showProviders([.lime])
+        XCTAssertFalse(model.allProvidersSelected)
+        XCTAssertEqual(model.allProviderCount, 2)
+        XCTAssertEqual(model.dockChips.filter(\.isSelected).map(\.provider), [.lime])
+        XCTAssertEqual(Array(model.dockChips.suffix(2)), [.away(dottLeft), .unsupported(.ryde)])
+        model.showAllProviders()
+        XCTAssertTrue(model.allProvidersSelected)
+
+        let groups = model.filterProviderGroups
+        XCTAssertEqual(groups.count, 1)
+        XCTAssertEqual(Array(groups[0].entries.suffix(2)), [.away(dottLeft), .unsupported(.ryde)])
+        XCTAssertEqual(groups[0].notYet, [trott])
+
+        // With Both, the scooters' list ends with them, and the bikes' has none of them.
+        model.chooseVehicles(.both)
+        let both = model.filterProviderGroups
+        XCTAssertEqual(both.first?.kind, .scooter)
+        XCTAssertEqual(both.first.map { Array($0.entries.suffix(2)) }, [.away(dottLeft), .unsupported(.ryde)])
+        XCTAssertFalse(both.dropFirst().contains { $0.entries.contains { $0.away != nil } })
+        model.chooseVehicles(.scooters)
+
+        // Far from the answer's box, before the next answer, nothing is said of Dott.
+        model.viewport = GeoBounds(south: 59.32, west: 18.05, north: 59.34, east: 18.08)
+        XCTAssertEqual(model.awayProviders, [])
+        XCTAssertFalse(model.dockChips.contains { $0.away != nil })
+    }
+
+    /// `departed_view` or `on_break_view` once an app start for each provider whose greyed chip the dock shows, and
+    /// `departed_open` or `on_break_open` at each tap, which opens the explanation; one explanation is open at a time.
+    func testTheGreyedChipOfAProviderAwayIsCountedOnceShownAndAtEachTap() {
+        var events: [String: [[String: String]]] = [:]
+        ScooterAnalytics.shared.dataObserver = { name, data in
+            if let name, name.hasPrefix("departed_") || name.hasPrefix("on_break_") {
+                events[name, default: []].append(data)
+            }
+        }
+        defer { ScooterAnalytics.shared.dataObserver = nil }
+        let model = makeModel(api: StubScooterAPI(response: ScooterResponse(vehicles: [])))
+        let birdLeft = ScooterProviderAway(provider: .bird, city: "Zürich", reason: .departed(left: "2026-12-07"))
+        let spinLeft = ScooterProviderAway(provider: .spin, city: "San Diego, CA", reason: .departed(left: "2026-12-01"))
+        let birdResting = ScooterProviderAway(
+            provider: .bird, city: "Bloomington, IN", reason: .onBreak(back: "2027-03-15", untilClear: false)
+        )
+
+        model.noteAwayChipShown(birdLeft)
+        model.noteAwayChipShown(birdLeft)
+        model.noteAwayChipShown(spinLeft)
+        model.noteAwayChipShown(birdResting)
+        model.noteAwayChipShown(birdResting)
+        XCTAssertEqual(events["departed_view"], [
+            ["platform": "ios", "provider": "bird"], ["platform": "ios", "provider": "spin"]
+        ])
+        XCTAssertEqual(events["on_break_view"], [["platform": "ios", "provider": "bird"]])
+
+        XCTAssertNil(model.awayExplanation)
+        model.explainAway(birdLeft)
+        XCTAssertEqual(model.awayExplanation, ScooterAwayExplanation(away: birdLeft))
+        model.awayExplanation = nil
+        model.explainAway(birdLeft)
+        model.explainAway(birdResting)
+        XCTAssertEqual(model.awayExplanation, ScooterAwayExplanation(away: birdResting))
+        XCTAssertEqual(events["departed_open"], [
+            ["platform": "ios", "provider": "bird"], ["platform": "ios", "provider": "bird"]
+        ])
+        XCTAssertEqual(events["on_break_open"], [["platform": "ios", "provider": "bird"]])
+
+        model.explainUnsupported(.ryde)
+        XCTAssertNil(model.awayExplanation)
+        model.explainAway(birdLeft)
+        XCTAssertNil(model.unsupportedExplanation)
+        model.explainNotYet(ScooterNotYetBrand(id: "trott", name: "Trott'"))
+        XCTAssertNil(model.awayExplanation)
+        model.explainAway(birdLeft)
+        XCTAssertNil(model.notYetExplanation)
+        XCTAssertEqual(model.awayExplanation, ScooterAwayExplanation(away: birdLeft))
+    }
+
+    /// The dock draws the greyed chips of providers gone from here and on a break, in the phone's row and the panel's
+    /// list, with the notice where they alone ran and beside others, at every size, and the Filters their greyed rows,
+    /// in a window as the sheet is: ImageRenderer draws no scroll view.
+    func testTheDockDrawsTheGreyedChipsOfProvidersAway() async throws {
+        let left = ScooterProviderAway(provider: .bird, city: "Lungern", reason: .departed(left: "2026-12-07"))
+        let resting = ScooterProviderAway(provider: .spin, city: "Lungern", reason: .onBreak(back: nil, untilClear: true))
+        let api = StubScooterAPI(response: awayResponse(away: [left, resting]))
+        let model = makeModel(api: api)
+        model.updateViewport(lungernRegion, zoom: 16)
+        let loaded = await waitUntil { await api.snapshot().calls == 1 && model.lastUpdated != nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+        XCTAssertEqual(model.dockChips, [.away(left), .away(resting)])
+        XCTAssertEqual(model.dockNotices, [.providersDeparted([left])])
+        assertRenders(ScooterControlDock(model: model), "only providers away")
+        assertRenders(ScooterControlDock(model: model, layout: .panel), "only providers away, panel")
+        let filters = try window(showing: ScooterFilterSheet(model: model))
+        defer { filters.isHidden = true }
+        try await Task.sleep(for: .milliseconds(300))
+        XCTAssertEqual(model.filterProviderGroups.last?.entries, [.away(left), .away(resting)])
+
+        let dottLeft = ScooterProviderAway(provider: .dott, city: "Zürich", reason: .departed(left: "2026-12-07"))
+        await api.setResponse(awayResponse([scooter(id: "lime", provider: "lime")], away: [dottLeft]))
+        model.updateViewport(zurichRegion, zoom: 16)
+        let beside = await waitUntil { await api.snapshot().calls == 2 && !model.isLoading && model.visibleCount == 1 }
+        XCTAssertTrue(beside)
+        XCTAssertEqual(model.dockChips.last, .away(dottLeft))
+        assertRenders(ScooterControlDock(model: model), "a provider gone beside others")
+        assertRenders(ScooterControlDock(model: model, layout: .panel), "a provider gone beside others, panel")
+    }
+}

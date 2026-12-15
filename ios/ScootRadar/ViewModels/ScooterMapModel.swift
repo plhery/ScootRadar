@@ -1043,12 +1043,14 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
 
     /// The providers operating in the viewport, or with vehicles in view: with bikes chosen, those of bikes alone
     /// too, as Dott and Voi in Paris (providersForViewport on the web). Not those ScootRadar no longer shows here
-    /// (unsupportedProviders), which the dock lists apart. One with vehicles in view is listed whatever the range
-    /// minimum hides, at 0 then, as on the website: the catalog names no longer every Swiss operator in every Swiss
-    /// town, so Bird's last scooters in Zürich would otherwise take it off the list.
+    /// (unsupportedProviders), nor those gone from here or on a break (awayProviders), which the dock lists apart.
+    /// One with vehicles in view is listed whatever the range minimum hides, at 0 then, as on the website: the catalog
+    /// names no longer every Swiss operator in every Swiss town, so Bird's last scooters in Zürich would otherwise take
+    /// it off the list.
     var availableProviders: [ScooterProvider] {
         let providers = Set(ScooterProviderCoverage.providers(in: viewport, bikes: vehicleChoice.includesBikes))
             .subtracting(unsupportedProviders)
+            .subtracting(awayProviders.map(\.provider))
             .union(visibleProviderCounts.keys)
             .union(unfilteredVisibleProviders)
         return ScooterProvider.allCases.filter { providers.contains($0) }
@@ -1058,12 +1060,29 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     /// (meta.unsupported), in catalogue order: Ryde in the 64 towns its bridge read until 14 December 2026,
     /// when Ryde blocked the account the Mac's bridge read its map with. They are no filter: never counted, never
     /// ticked, never down, and never in "All". Of an answer whose box meets the view, so that they stay while the
-    /// answer for a view moved a little is on its way; none with bikes alone, and none with vehicles in view, which
-    /// would be shown.
+    /// answer for a view moved a little is on its way; none with bikes alone, none with vehicles in view, which
+    /// would be shown, and none gone from here or on a break, which its emoji says.
     var unsupportedProviders: [ScooterProvider] {
         guard let named = responseMetadata?.unsupported, !named.isEmpty, vehicleChoice.includesScooters,
               queryVehicleChoice?.includesScooters == true, queryBounds?.intersects(viewport) == true else { return [] }
-        return named.filter { visibleProviderCounts[$0] == nil }
+        let away = Set(awayProviders.map(\.provider))
+        return named.filter { visibleProviderCounts[$0] == nil && !away.contains($0) }
+    }
+
+    /// The providers gone from the view's town within about a month (meta.departed), as Bird from Zürich on 7 December
+    /// 2026, then those whose scooters are away for the season there (meta.onBreak), as Bird's in Bloomington until
+    /// 15 March, as the answer lists them (docs/departed-providers.md): rather than with none, the dock lists them
+    /// greyed after those counted, with 👋 or ☃️ in place of a count. Like those no longer shown, they are no filter:
+    /// never counted, never ticked, never down, and never in "All". Of an answer whose box meets the view; none with
+    /// bikes alone, and none with vehicles in view, counted or faded, which are listed as any other (providersAway on
+    /// the website).
+    var awayProviders: [ScooterProviderAway] {
+        guard let named = responseMetadata?.away, !named.isEmpty, vehicleChoice.includesScooters,
+              queryVehicleChoice?.includesScooters == true, queryBounds?.intersects(viewport) == true else { return [] }
+        return named.filter { away in
+            visibleProviderCounts[away.provider] == nil && !unfilteredVisibleProviders.contains(away.provider)
+                && visibleLastSeenProviderCounts[away.provider, default: 0] == 0
+        }
     }
 
     /// The brands known to rent scooters in view whose scooters ScootRadar doesn't show there yet, as the answer names
@@ -1071,18 +1090,19 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     /// shown, they are no filter: never counted, never ticked, never down, and never in "All". Of an answer whose box
     /// meets the view; none with bikes alone, none of a provider among the dock's chips, operating in view or with
     /// vehicles there, which is shown (a feed read in the view, on the website), and none that ScootRadar no longer
-    /// shows here, which says more.
+    /// shows here, or that has left or is on a break, which says more.
     var notYetBrands: [ScooterNotYetBrand] {
         guard let named = responseMetadata?.notYet, !named.isEmpty, vehicleChoice.includesScooters,
               queryVehicleChoice?.includesScooters == true, queryBounds?.intersects(viewport) == true else { return [] }
-        let shown = Set(availableProviders).union(unsupportedProviders)
+        let shown = Set(availableProviders).union(unsupportedProviders).union(awayProviders.map(\.provider))
         return named.filter { brand in brand.provider.map { !shown.contains($0) } ?? true }
     }
 
-    /// No provider operates in view but those ScootRadar no longer shows here, as Ryde in Umeå, or doesn't show yet:
-    /// the dock says so rather than offering the closest covered cities.
+    /// No provider operates in view but those ScootRadar no longer shows here, as Ryde in Umeå, doesn't show yet, or
+    /// that have left or are on a break, as Bird in Bloomington: the dock says so rather than offering the closest
+    /// covered cities, a town on its winter break not being outside coverage.
     private var everyProviderUnshown: Bool {
-        (!unsupportedProviders.isEmpty || !notYetBrands.isEmpty) && availableProviders.isEmpty
+        (!unsupportedProviders.isEmpty || !notYetBrands.isEmpty || !awayProviders.isEmpty) && availableProviders.isEmpty
     }
 
     /// The providers a group of the Filters lists, in catalogue order (Desk [552]). With Scooters or Bikes chosen, those
@@ -1095,7 +1115,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         var listed: Set<ScooterProvider>
         switch kind {
         case .scooter:
-            listed = scooterProviders.subtracting(unsupportedProviders)
+            listed = scooterProviders.subtracting(unsupportedProviders).subtracting(awayProviders.map(\.provider))
             for (provider, count) in visibleProviderCounts where count - visibleBikeProviderCounts[provider, default: 0] > 0 {
                 listed.insert(provider)
             }
@@ -1131,12 +1151,14 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
             failedSources: responseMetadata.failedSources,
             operating: ScooterProviderCoverage.providers(in: viewport, bikes: vehicleChoice.includesBikes),
             inView: unfilteredVisibleProviders,
-            unsupported: Set(responseMetadata.unsupported)
+            unsupported: Set(responseMetadata.unsupported),
+            away: Set(awayProviders.map(\.provider))
         )
     }
 
-    /// The calm lines under the dock status: a night ban, the season, the providers no longer shown here and the
-    /// brands not shown yet where no other operates, providers down, truncation, parking (none with Parking spots off).
+    /// The calm lines under the dock status: a night ban, the season, the providers no longer shown here, the brands
+    /// not shown yet and the providers gone from here where no other operates, providers down, truncation, parking
+    /// (none with Parking spots off). Of those on a seasonal break, the season says it.
     var dockNotices: [ScooterDockNotice] {
         guard let responseMetadata else { return [] }
         // Night bans and seasons are rules for scooters: with bikes alone they are not said.
@@ -1154,6 +1176,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
             scootersInView: unfilteredVisibleCount > 0,
             unsupported: everyProviderUnshown ? unsupported : [],
             notYet: everyProviderUnshown ? notYet : [],
+            away: everyProviderUnshown ? awayProviders : [],
             health: providerHealth,
             metadata: responseMetadata,
             shownCount: representedVehicleCount,
@@ -1197,11 +1220,12 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     /// The providers in the Filters sheet (Desk [552]): with Both chosen a group for scooters and one for bikes, each
     /// left out without a provider; otherwise the one of the vehicles chosen, without a heading, empty where no
     /// provider operates. Each row counts its kind in view and is ticked by its kind's set. The scooters' list ends
-    /// with the providers ScootRadar no longer shows here, then the brands it doesn't show yet, greyed, which no tick
-    /// changes.
+    /// with the providers gone from here or on a break, those ScootRadar no longer shows here, then the brands it
+    /// doesn't show yet, greyed, which no tick changes.
     var filterProviderGroups: [ScooterProviderGroup] {
         let down = Set(providerHealth.downProviders)
-        let unsupported = unsupportedProviders.map(ScooterProviderEntry.unsupported)
+        let unsupported = awayProviders.map(ScooterProviderEntry.away)
+            + unsupportedProviders.map(ScooterProviderEntry.unsupported)
         let notYet = notYetBrands
         func group(_ kind: ScooterFilterKind, showsHeading: Bool) -> ScooterProviderGroup {
             let enabled = enabledProviders(of: kind)
@@ -1246,8 +1270,8 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     }
 
     /// The chips after "All": providers that are down first, then by count,
-    /// largest first, and last those ScootRadar no longer shows here, greyed.
-    /// Ties keep the catalogue order.
+    /// largest first, then those gone from here or on a break, and last those
+    /// ScootRadar no longer shows here, greyed. Ties keep the catalogue order.
     var dockChips: [ScooterProviderEntry] {
         let entries = filterProviders
         let sharing = entries.enumerated()
@@ -1258,7 +1282,8 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
                     : lhs.offset < rhs.offset
             }
             .map(\.element)
-        return entries.filter(\.isDown) + sharing + unsupportedProviders.map(ScooterProviderEntry.unsupported)
+        return entries.filter(\.isDown) + sharing + awayProviders.map(ScooterProviderEntry.away)
+            + unsupportedProviders.map(ScooterProviderEntry.unsupported)
     }
 
     /// The explanation open over the map, after a tap on the chip of a provider ScootRadar no longer shows here.
@@ -1277,6 +1302,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     func explainUnsupported(_ provider: ScooterProvider) {
         ScooterAnalytics.shared.track("unsupported_open", provider: provider.rawValue)
         notYetExplanation = nil
+        awayExplanation = nil
         unsupportedExplanation = ScooterUnsupportedExplanation(provider: provider)
     }
 
@@ -1297,7 +1323,30 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     func explainNotYet(_ brand: ScooterNotYetBrand) {
         ScooterAnalytics.shared.track("not_yet_open", provider: brand.id)
         unsupportedExplanation = nil
+        awayExplanation = nil
         notYetExplanation = ScooterNotYetExplanation(brand: brand)
+    }
+
+    /// The explanation open over the map, after a tap on the chip of a provider gone from here or on a break.
+    var awayExplanation: ScooterAwayExplanation?
+    /// The use counters of the away chips the dock has shown since the app started, "departed_view:bird", each
+    /// counted once.
+    @ObservationIgnored private var awayChipsCounted: Set<String> = []
+
+    /// The greyed chip of a provider gone from here, or on a break, is in the dock: counted as `departed_view` or
+    /// `on_break_view` with the provider, once an app start for each (docs/analytics.md, "Feature use").
+    func noteAwayChipShown(_ away: ScooterProviderAway) {
+        guard awayChipsCounted.insert("\(away.viewEvent):\(away.provider.rawValue)").inserted else { return }
+        ScooterAnalytics.shared.track(away.viewEvent, provider: away.provider.rawValue)
+    }
+
+    /// A tap on its greyed chip: the day it left, or when its scooters are back, counted as `departed_open` or
+    /// `on_break_open` at each tap.
+    func explainAway(_ away: ScooterProviderAway) {
+        ScooterAnalytics.shared.track(away.openEvent, provider: away.provider.rawValue)
+        unsupportedExplanation = nil
+        notYetExplanation = nil
+        awayExplanation = ScooterAwayExplanation(away: away)
     }
 
     /// What the filter sheet's "Show n scooters" button promises: filters apply
@@ -1335,8 +1384,9 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         // Faded scooters on screen: the map is not empty, and the status line says whose they are.
         let showsFaded = visibleLastSeenCount > 0
         let fadedApps = fadedApps
-        // No provider operates here but those ScootRadar no longer shows, as Ryde in Umeå, or doesn't show yet: the
-        // summary, its notice and their greyed chips say so, rather than the closest covered cities.
+        // No provider operates here but those ScootRadar no longer shows, as Ryde in Umeå, doesn't show yet, or that
+        // have left or are on a break: the summary, its notice and their greyed chips say so, rather than the closest
+        // covered cities.
         let everyProviderUnshown = everyProviderUnshown
         if isEmpty {
             // No provider operates here, whatever the pending request answers. With scooters chosen in a town of

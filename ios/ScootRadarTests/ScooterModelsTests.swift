@@ -1202,6 +1202,137 @@ extension ScooterModelsTests {
         XCTAssertEqual(explanation.message.components(separatedBy: "Trott'").count, 3)
     }
 
+    /// The answer names the providers gone from the town of its box (meta.departed), with the day, and those on a
+    /// seasonal break in the town at its centre (meta.onBreak), with the day they are back where it is known: those gone
+    /// first, then those on a break, each once, in the answer's order, and none this build does not know, as
+    /// providersAway on the website. No failure comes with them, and none from an answer that does not say.
+    func testProvidersGoneOrOnABreakAreReadFromTheAnswer() throws {
+        let payload = try JSONDecoder().decode(ScooterResponseMetadataPayload.self, from: Data(#"""
+        {"partial": false, "stale": false, "failedSources": [], "sources": {},
+         "generatedAt": "2026-12-15T12:00:00.000Z",
+         "departed": [{"provider": "bird", "city": "Zürich", "left": "2026-12-07"},
+                      {"provider": "an_operator_of_later", "city": "Zürich", "left": "2026-12-07"},
+                      {"provider": "bird", "city": "Kloten", "left": "2026-12-07"}],
+         "onBreak": [{"provider": "bird", "city": "Zürich", "back": "2027-03-15"},
+                     {"provider": "spin", "city": "East Lansing, MI", "untilClear": true},
+                     {"provider": "lime", "city": "Zürich"}],
+         "truncated": false, "totalVehicles": 0, "mode": "vehicles"}
+        """#.utf8))
+        let bird = ScooterProviderAway(provider: .bird, city: "Zürich", reason: .departed(left: "2026-12-07"))
+        let spin = ScooterProviderAway(provider: .spin, city: "East Lansing, MI", reason: .onBreak(back: nil, untilClear: true))
+        let lime = ScooterProviderAway(provider: .lime, city: "Zürich", reason: .onBreak(back: nil, untilClear: false))
+        XCTAssertEqual(payload.model.away, [bird, spin, lime])
+        XCTAssertEqual(payload.model.failedSources, [])
+        let without = try JSONDecoder().decode(ScooterResponseMetadataPayload.self, from: Data(#"""
+        {"partial": false, "stale": false, "failedSources": [], "sources": {},
+         "generatedAt": "2026-12-15T12:00:00.000Z", "truncated": false, "totalVehicles": 0, "mode": "vehicles"}
+        """#.utf8))
+        XCTAssertEqual(without.model.away, [])
+        XCTAssertEqual(ScooterResponseMetadata(partial: false, failedSources: []).away, [])
+
+        // A waving hand for one gone, a snowman for one on a break, in place of a count; read and noted by why.
+        XCTAssertTrue(bird.hasDeparted)
+        XCTAssertFalse(spin.hasDeparted)
+        XCTAssertEqual(bird.emoji, "👋")
+        XCTAssertEqual(spin.emoji, "☃️")
+        XCTAssertEqual(bird.accessibilityLabel, String(format: String(localized: "%@: left this area"), "Bird"))
+        XCTAssertEqual(spin.accessibilityLabel, String(format: String(localized: "%@: on a seasonal break"), "Spin"))
+        XCTAssertEqual(bird.note, String(localized: "Left this area"))
+        XCTAssertEqual(spin.note, String(localized: "On a seasonal break"))
+        XCTAssertEqual([bird.viewEvent, bird.openEvent, spin.viewEvent, spin.openEvent],
+                       ["departed_view", "departed_open", "on_break_view", "on_break_open"])
+
+        // Its entry is greyed: nothing counted, nothing to filter, never selected nor down.
+        let entry = ScooterProviderEntry.away(bird)
+        XCTAssertEqual(entry.provider, .bird)
+        XCTAssertEqual(entry.away, bird)
+        XCTAssertEqual(entry.count, 0)
+        XCTAssertFalse(entry.isEnabled || entry.isSelected || entry.isDown || entry.isUnsupported)
+    }
+
+    /// Where no other operator runs, the dock says which providers have left, with an info symbol, after those no
+    /// longer shown and the brands not shown yet, and before any that is down. Of one on a break it says nothing: the
+    /// season's notice does, as on the website.
+    func testTheDockSaysWhichProvidersHaveLeftWhereNoOtherOperates() {
+        let bird = ScooterProviderAway(provider: .bird, city: "Zürich", reason: .departed(left: "2026-12-07"))
+        let spin = ScooterProviderAway(provider: .spin, city: "Zürich", reason: .departed(left: "2026-12-01"))
+        let lime = ScooterProviderAway(provider: .lime, city: "Zürich", reason: .departed(left: "2026-12-01"))
+        let resting = ScooterProviderAway(provider: .bird, city: "Bloomington, IN", reason: .onBreak(back: "2027-03-15", untilClear: false))
+        let metadata = ScooterResponseMetadata(partial: false, failedSources: [], away: [bird])
+        XCTAssertEqual(
+            ScooterDockNotice.notices(away: [bird], health: .healthy, metadata: metadata, shownCount: 0),
+            [.providersDeparted([bird])]
+        )
+        XCTAssertEqual(ScooterDockNotice.notices(away: [resting], health: .healthy, metadata: metadata, shownCount: 0), [])
+        XCTAssertEqual(ScooterDockNotice.notices(health: .healthy, metadata: metadata, shownCount: 0), [])
+        let trott = ScooterNotYetBrand(id: "trott", name: "Trott'")
+        XCTAssertEqual(
+            ScooterDockNotice.notices(
+                unsupported: [.ryde],
+                notYet: [trott],
+                away: [resting, spin],
+                health: ScooterProviderHealth(downProviders: [], hasUnknownFailures: true),
+                metadata: metadata,
+                shownCount: 0
+            ),
+            [.providersUnsupported([.ryde]), .brandsNotYet([trott]), .providersDeparted([spin]), .someProvidersDown]
+        )
+
+        let one = ScooterDockNotice.providersDeparted([bird]).text
+        let two = ScooterDockNotice.providersDeparted([bird, spin]).text
+        let some = ScooterDockNotice.providersDeparted([bird, spin, lime]).text
+        XCTAssertEqual(one, String(format: String(localized: "%1$@ has left %2$@."), "Bird", "Zürich"))
+        XCTAssertEqual(two, String(format: String(localized: "%1$@ and %2$@ have left this area."), "Bird", "Spin"))
+        XCTAssertEqual(some, String(localized: "Some providers have left this area."))
+        XCTAssertTrue(one.contains("Zürich") && two.contains("Spin") && !some.contains("Bird"))
+        XCTAssertEqual(ScooterDockNotice.providersDeparted([bird]).systemImage, "info.circle")
+        XCTAssertFalse(ScooterDockNotice.providersDeparted([bird]).isCalm)
+
+        // Never down, whatever its feeds say: the dock greys it with its emoji.
+        XCTAssertEqual(
+            ScooterProviderHealth(failedSources: ["national:bird_zurich"], operating: [.bird, .lime], inView: [.lime])
+                .downProviders,
+            [.bird]
+        )
+        XCTAssertEqual(
+            ScooterProviderHealth(failedSources: ["national:bird_zurich"], operating: [.bird, .lime], inView: [.lime],
+                                  away: [.bird]),
+            .healthy
+        )
+    }
+
+    /// A tap on the chip says the day the provider left, in the app's language and the iPhone's region with no year,
+    /// or when its scooters are back: in a month, once the streets are clear, or when the operator says.
+    func testTheExplanationSaysTheDayAProviderLeftOrWhenItsScootersAreBack() {
+        defer { ScooterLanguage.current = .atLaunch }
+        ScooterLanguage.current = .en
+        let left = ScooterAwayExplanation(away: ScooterProviderAway(provider: .bird, city: "Zürich", reason: .departed(left: "2026-12-07")))
+        XCTAssertEqual(left.id, "bird")
+        XCTAssertEqual(left.title, "Bird has left Zürich")
+        let day = ScooterSeasonalPause.dayName("12-07", locale: ScooterLanguage.en.locale)
+        XCTAssertTrue(day == "7 December" || day == "December 7", day)
+        XCTAssertEqual(left.message, "Bird stopped renting scooters in Zürich on \(day). Its scooters are no longer on the streets here.")
+
+        func onBreak(back: String?, untilClear: Bool) -> ScooterAwayExplanation {
+            ScooterAwayExplanation(away: ScooterProviderAway(
+                provider: .bird, city: "Bloomington, IN", reason: .onBreak(back: back, untilClear: untilClear)
+            ))
+        }
+        XCTAssertEqual(onBreak(back: "2027-03-15", untilClear: false).title, "Bird is on a seasonal break")
+        XCTAssertEqual(onBreak(back: "2027-03-15", untilClear: false).message,
+                       "Bird has put its scooters away for the season in Bloomington, IN. They’re back in March.")
+        XCTAssertEqual(onBreak(back: nil, untilClear: true).message,
+                       "Bird has put its scooters away for the season in Bloomington, IN. They’re back once the streets are clear of snow and ice.")
+        XCTAssertEqual(onBreak(back: nil, untilClear: false).message,
+                       "Bird has put its scooters away for the season in Bloomington, IN and hasn’t said when they’ll be back.")
+
+        // In French, as the strings have it.
+        ScooterLanguage.current = .fr
+        XCTAssertEqual(left.title, "Bird a quitté Zürich")
+        XCTAssertEqual(onBreak(back: "2027-03-15", untilClear: false).message,
+                       "Les trottinettes Bird sont en pause saisonnière à Bloomington, IN. Elles reviennent en mars.")
+    }
+
     func testDockNoticesNameProvidersThenTruncationThenParking() {
         let metadata = ScooterResponseMetadata(
             partial: true, failedSources: ["bird_zurich"], truncated: true,
