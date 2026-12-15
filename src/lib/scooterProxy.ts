@@ -1,6 +1,6 @@
 import { sameBytes, utf8 } from '@/lib/bytes';
 import { providersForViewport } from '@/lib/catalogCoverage';
-import { notYetBrandsForViewport, unsupportedProvidersForViewport } from '@/lib/unsupportedProviders';
+import { notYetBrandsForViewport, unsupportedProvidersForViewport, withUnsupported } from '@/lib/unsupportedProviders';
 import { clientNetwork } from '@/lib/clientNetwork';
 import { boundsContainPoint } from '@/lib/geo';
 import { holdsMapPass, MAP_PASS_HEADER, validMapPass } from '@/lib/mapPass';
@@ -337,16 +337,19 @@ export async function proxyScooterSnapshot(request: Request, env: SnapshotProxyE
     if (env.MAP_PASS_SECRET && !ours && (scripted || (!zones && asker === 'other'))) {
       return Response.json({ error: NOT_OURS_MESSAGE }, { status: 403, headers });
     }
+    // Outside coverage, with the providers no longer shown there and the brands not shown yet, as the cache would name
+    // them (withUnsupported): Ryde's 16 towns where it ran alone, as Drammen, are outside coverage since 14 December
+    // 2026, and the apps take meta.unsupported only from the answer.
     if (parsed.query.outsideCoverage) return Response.json(zones ? {
       zones: [], meta: { generatedAt: new Date().toISOString(), pending: false, unavailable: false, truncated: false },
-    } : {
+    } : withUnsupported({
       vehicles: [], clusters: [], providers: {},
       meta: { partial: false, stale: false, failedSources: [],
         sources: skippedSources(),
         generatedAt: new Date().toISOString(), truncated: false, totalVehicles: 0,
         mode: parsed.zoom !== null && parsed.zoom <= 15 ? 'clusters' : 'vehicles',
         zoom: parsed.zoom, availableProviders: [] },
-    }, { headers: { ...headers, 'Cache-Control': 'public, max-age=300' } });
+    }, parsed.query.bounds, parsed.query.vehicleKinds), { headers: { ...headers, 'Cache-Control': 'public, max-age=300' } });
     // The apps ask in different orders.
     const search = new URLSearchParams(url.search);
     search.sort();

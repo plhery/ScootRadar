@@ -28,6 +28,26 @@ describe('edge snapshot proxy', () => {
     expect(body.meta.totalVehicles).toBe(0);
     expect(fetcher).not.toHaveBeenCalled();
   });
+  it('names the providers no longer shown and the brands not shown yet where it answers outside coverage itself', async () => {
+    const fetcher = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('offline'));
+    type Meta = { unsupported?: string[]; notYet?: { id: string; name: string }[]; failedSources: string[]; partial: boolean };
+    const answer = async (search: string) => (await (await proxyScooterSnapshot(new Request(`https://map.example/api/scooters?${search}`), env)).json() as { meta: Meta }).meta;
+    // Drammen, where Ryde ran alone: outside coverage since 14 December 2026, and Ryde named as in Umeå.
+    const drammen = await answer('south=59.72&west=10.15&north=59.76&east=10.25&zoom=13');
+    expect(drammen.unsupported).toEqual(['ryde']);
+    expect(drammen.failedSources).toEqual(['unsupported:ryde_app_no_drammen']);
+    expect(drammen.partial).toBe(false);
+    expect(drammen.notYet).toBeUndefined();
+    // Pisa, where BIT runs alone, not shown yet.
+    const pisa = await answer('south=43.69&west=10.37&north=43.73&east=10.43&zoom=13');
+    expect(pisa.notYet).toEqual([{ id: 'bit', name: 'BIT' }]);
+    expect(pisa.unsupported).toBeUndefined();
+    expect(pisa.failedSources).toEqual([]);
+    // As the apps built before the bikes ask: scooters alone. With bikes alone, neither.
+    const bikes = await answer('south=59.72&west=10.15&north=59.76&east=10.25&zoom=13&vehicles=bike');
+    expect(bikes.unsupported).toBeUndefined();
+    expect(fetcher).not.toHaveBeenCalled();
+  });
   it('uses one cache request and preserves freshness headers', async () => {
     const fetcher = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ vehicles: [] }, { headers: { 'Cache-Control': 'private, no-store', 'X-Scooter-Public-Cache-Control': 'public, max-age=30', 'Server-Timing': 'read;dur=0.3, filter;dur=1.2, serialise;dur=0.8' } }));
     const response = await proxyScooterSnapshot(request(), env);
