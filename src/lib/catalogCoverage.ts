@@ -1,7 +1,7 @@
 import { PROVIDER_KEYS, SWISS_PROVIDER_KEYS } from '@/generated/providers';
 import type { CoveredCity } from '@/lib/coveredCities';
 import { SWISS_SCOOTER_AREAS } from '@/lib/feedCoverage';
-import { boundsContainPoint, boundsIntersect } from '@/lib/geo';
+import { boundsCenter, boundsContainPoint, boundsIntersect } from '@/lib/geo';
 import { REGIONAL_BIKE_CITIES, REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_CITIES, REGIONAL_SCOOTER_SYSTEMS, serviceAreas } from '@/lib/regionalScooterSystems';
 import type { MapBounds } from '@/lib/types';
 import { wantsBikes, type VehicleKind } from '@/lib/vehicleKinds';
@@ -40,14 +40,33 @@ export function townAt(lat: number, lng: number): string | undefined {
   return townBoxes.find(town => boundsContainPoint(town.bounds, lat, lng))?.id;
 }
 
+/**
+ * The Swiss operators in the view, from each town's own list (`providers` in data/swiss-scooter-areas.json): those of
+ * the towns whose centre is in the view, or, in a view holding none, of the town meeting it whose centre is nearest
+ * the view's. The towns' boxes are padded and overlap, Winterthur's holding Kloten's and Opfikon's, so a box meeting
+ * the view says little: Winterthur, where Voi alone rents scooters, would list Zürich's operators. Until 15 December
+ * 2026 every Swiss view listed all seven, so Bird with none in Zürich, which it left on 7 December, and in Bern,
+ * where it never ran. An operator with scooters in the view is listed anyway, by the dock, whatever the towns say.
+ */
+export function swissProvidersForViewport(bounds: MapBounds): string[] {
+  const meeting = SWISS_SCOOTER_AREAS.filter(area => boundsIntersect(area.bounds, bounds));
+  if (!meeting.length) return [];
+  let towns = meeting.filter(area => boundsContainPoint(bounds, area.center[0], area.center[1]));
+  if (!towns.length) {
+    const [lat, lng] = boundsCenter(bounds);
+    const scale = Math.cos(lat * Math.PI / 180);
+    const distance = (area: (typeof meeting)[number]) => (area.center[0] - lat) ** 2 + ((area.center[1] - lng) * scale) ** 2;
+    towns = [meeting.reduce((nearest, area) => distance(area) < distance(nearest) ? area : nearest)];
+  }
+  const here = new Set(towns.flatMap(area => area.providers));
+  return SWISS_PROVIDER_KEYS.filter(key => here.has(key));
+}
+
 // Independent of counts and saved filters: empty batteries or a temporary
 // outage must not make a provider switch disappear. With bikes asked for (`kinds`), the providers of the
 // feeds of bikes alone too (bikesOnly), as Dott and Voi in Paris; by default, as the apps, scooters alone.
 export function providersForViewport(bounds: MapBounds, kinds?: ReadonlySet<VehicleKind>): string[] {
-  const providers = new Set<string>();
-  if (SWISS_SCOOTER_AREAS.some(area => boundsIntersect(area.bounds, bounds))) {
-    for (const key of SWISS_PROVIDER_KEYS) providers.add(key);
-  }
+  const providers = new Set<string>(swissProvidersForViewport(bounds));
   for (const system of wantsBikes(kinds) ? [...REGIONAL_SCOOTER_SYSTEMS, ...REGIONAL_BIKE_SYSTEMS] : REGIONAL_SCOOTER_SYSTEMS) {
     if (serviceAreas(system).some(area => boundsIntersect(area.bounds, bounds))) providers.add(system.provider);
   }

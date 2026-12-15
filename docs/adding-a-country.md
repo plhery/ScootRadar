@@ -102,4 +102,8 @@ and preserves any public GBFS systems in those catalogs. See
 [Lime collection](lime-app-map.md) before registering new groups.
 Switzerland's catalog, `data/swiss-scooter-feeds.json`, holds only such app
 maps: its towns are the areas of `data/swiss-scooter-areas.json`, and each
-of its markets names one of them (`swissCatalogProblem`).
+of its markets names one of them (`swissCatalogProblem`). Each area lists the
+Swiss operators renting scooters in the town itself (`providers`, read from the
+live map around the town's centre on 15 December 2026): the map lists those in
+a view of it (`swissProvidersForViewport` in `src/lib/catalogCoverage.ts`), so
+an operator starting or leaving a Swiss town is added or taken out there.

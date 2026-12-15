@@ -646,11 +646,15 @@ export default function Home() {
     const bikeCounts: Record<string, number> = {};
     const visibleVehicles: Vehicle[] = [];
     const visibleClusters: ScooterCluster[] = [];
-    if (!viewportBounds) return { providerCounts, scooterCounts, bikeCounts, visibleVehicles, visibleClusters, totalCount: 0 };
+    // The providers with a vehicle in view whatever the range minimum hides: listed, even at 0, where the catalogs
+    // don't name them (Bird's last scooters in a Swiss town it isn't listed in).
+    const presentProviders = new Set<string>();
+    if (!viewportBounds) return { providerCounts, scooterCounts, bikeCounts, visibleVehicles, visibleClusters, totalCount: 0, presentProviders };
 
     for (const vehicle of vehicles) {
       if (!showsVehicle(vehicleMode, vehicle)) continue;
       if (!viewportContainsPoint(viewportBounds, vehicle.lat, vehicle.lng)) continue;
+      presentProviders.add(vehicle.provider);
       if (!reachesMinimum(vehicle)) continue;
 
       providerCounts[vehicle.provider] = (providerCounts[vehicle.provider] ?? 0) + 1;
@@ -664,6 +668,7 @@ export default function Home() {
         if (!viewportContainsPoint(viewportBounds, cluster.lat, cluster.lng)) continue;
         for (const [provider, count] of Object.entries(cluster.providers)) {
           providerCounts[provider] = (providerCounts[provider] ?? 0) + count;
+          presentProviders.add(provider);
         }
         countClusterKinds(cluster, vehicleMode, scooterCounts, bikeCounts);
         const ticked = tickedCluster(cluster, vehicleMode, ticks);
@@ -675,7 +680,7 @@ export default function Home() {
       (total, cluster) => total + cluster.count,
       0
     );
-    return { providerCounts, scooterCounts, bikeCounts, visibleVehicles, visibleClusters, totalCount };
+    return { providerCounts, scooterCounts, bikeCounts, visibleVehicles, visibleClusters, totalCount, presentProviders };
   }, [
     clusters,
     reachesMinimum,
@@ -986,9 +991,9 @@ export default function Home() {
   // hold hundreds of systems.
   const availableProviders = useMemo(() => viewportBounds
     ? [...new Set([...coverage ? coverage.providersForViewport(viewportBounds, modeKinds(vehicleMode)) : responseMeta?.availableProviders ?? [],
-      ...Object.keys(viewportData.providerCounts)])]
+      ...viewportData.presentProviders])]
     : Object.keys(PROVIDERS),
-  [coverage, responseMeta?.availableProviders, vehicleMode, viewportBounds, viewportData.providerCounts]);
+  [coverage, responseMeta?.availableProviders, vehicleMode, viewportBounds, viewportData.presentProviders]);
   // The providers that run in the view but ScootRadar no longer shows there, as Ryde in Drammen: by the catalogs once
   // they are in, and until then by the answer. Scooters' alone, so none with bikes alone chosen.
   const unsupportedProviders = useMemo(() => vehicleMode === 'bike' || !viewportBounds

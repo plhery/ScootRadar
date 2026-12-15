@@ -602,19 +602,19 @@ test('a provider that is not sharing data comes first among the providers, dashe
       ...scooterResponse,
       vehicles: scooterResponse.vehicles.filter(vehicle => vehicle.provider !== 'bird'),
       providers: { lime: 1, bolt: 1 },
-      meta: { ...scooterResponse.meta, partial: true, failedSources: ['national:bird_zurich'],
+      meta: { ...scooterResponse.meta, partial: true, failedSources: ['national:dott_zurich'],
         mode: 'vehicles', totalVehicles: 2, zoom },
     }) });
   });
   await page.goto('/map?origin=47.3769,8.5417');
   await expect(page.locator('.scooter-marker')).toHaveCount(2);
-  await expect(page.getByText('Bird isn’t sharing data right now.')).toBeVisible();
+  await expect(page.getByText('Dott isn’t sharing data right now.')).toBeVisible();
   const desktop = await desktopLayout(page);
   // The chips of a phone start with "All"; the legend of a desktop has a row for each provider only.
   const chips = page.getByRole('group', { name: 'Filter scooters by provider' }).getByRole('button');
   const first = desktop ? 0 : 1;
   if (!desktop) await expect(chips.nth(0)).toHaveAccessibleName('All providers, 2. Show all.');
-  await expect(chips.nth(first)).toHaveAccessibleName('Bird: not sharing data right now');
+  await expect(chips.nth(first)).toHaveAccessibleName('Dott: not sharing data right now');
   // Dashed: the outline of the chip, or the circle where the row of the legend would have its check.
   const dashed = desktop ? chips.nth(first).locator('.legend-check') : chips.nth(first);
   expect(await dashed.evaluate(element => getComputedStyle(element).borderTopStyle)).toBe('dashed');
@@ -631,18 +631,18 @@ test('a provider that is not sharing data comes first among the providers, dashe
   // The filters say the same instead of a count, and keep the provider a choice.
   await page.getByRole('button', { name: 'Filters', exact: true }).click();
   const filters = page.getByRole('dialog', { name: 'Filters', exact: true });
-  const bird = filters.getByRole('button', { name: 'Bird: not sharing data right now' });
-  await expect(bird).toContainText('Not sharing data right now');
-  await expect(bird.locator('.provider-count')).toHaveCount(0);
-  await expect(bird).toHaveAttribute('aria-pressed', 'true');
-  const circle = () => bird.locator('.provider-check').evaluate(element => getComputedStyle(element).borderTopStyle);
+  const dott = filters.getByRole('button', { name: 'Dott: not sharing data right now' });
+  await expect(dott).toContainText('Not sharing data right now');
+  await expect(dott.locator('.provider-count')).toHaveCount(0);
+  await expect(dott).toHaveAttribute('aria-pressed', 'true');
+  const circle = () => dott.locator('.provider-check').evaluate(element => getComputedStyle(element).borderTopStyle);
   expect(await circle()).toBe('dashed');
-  await expect(bird.locator('.provider-check svg')).toHaveCount(0);
+  await expect(dott.locator('.provider-check svg')).toHaveCount(0);
   await expect(filters.getByRole('button', { name: 'Bolt, 1. Shown.' }).locator('.provider-check svg')).toHaveCount(1);
   const sheetAccessibility = await new AxeBuilder({ page }).include('.control-sheet').withTags(['wcag2a', 'wcag2aa']).analyze();
   expect(sheetAccessibility.violations).toEqual([]);
-  await bird.click();
-  await expect(bird).toHaveAttribute('aria-pressed', 'false');
+  await dott.click();
+  await expect(dott).toHaveAttribute('aria-pressed', 'false');
   expect(await circle()).toBe('solid');
 });
 

@@ -1670,24 +1670,24 @@ it('says how many scooters the filters hide and brings them back', async () => {
 it('tells the filters what the map will show, what each provider has in view and who is not sharing data', async () => {
   const body = response();
   body.vehicles.push({ ...body.vehicles[0], provider: 'voi', vehicle_id: 'two', battery: 40 });
-  // Bird shows nothing here. A feed of Voi failed too, but another one has a scooter on screen.
-  body.meta.failedSources = ['national:bird_zurich', 'national:voi_winterthur'];
+  // Dott shows nothing here. A feed of Voi failed too, but another one has a scooter on screen.
+  body.meta.failedSources = ['national:dott_zurich', 'national:voi_winterthur'];
   vi.stubGlobal('fetch', vi.fn(async () => Response.json(body)));
   mount();
   const filters = () => JSON.parse(screen.getByTestId('filters').textContent!);
   // Nothing has answered yet: there is no count to promise.
   expect(filters()).toEqual({ show: null, counts: {}, down: [], active: false });
   await act(async () => vi.advanceTimersByTimeAsync(180));
-  expect(filters()).toEqual({ show: 2, counts: { lime: 1, voi: 1 }, down: ['bird'], active: false });
-  expect(screen.getByText('Bird isn’t sharing data right now.')).toBeVisible();
+  expect(filters()).toEqual({ show: 2, counts: { lime: 1, voi: 1 }, down: ['dott'], active: false });
+  expect(screen.getByText('Dott isn’t sharing data right now.')).toBeVisible();
 
   // Counts follow the range minimum and ignore the provider choice, so each row says what it would add.
   // Voi's only scooter, at 40% of the 10 km of an app the answer gives no figure for, is now hidden by the
   // rider's own choice: that does not make Voi down.
   fireEvent.click(screen.getByRole('button', { name: 'At least 5 km in the filters' }));
-  expect(filters()).toEqual({ show: 1, counts: { lime: 1 }, down: ['bird'], active: true });
+  expect(filters()).toEqual({ show: 1, counts: { lime: 1 }, down: ['dott'], active: true });
   fireEvent.click(screen.getByRole('button', { name: 'Lime in the filters' }));
-  expect(filters()).toEqual({ show: 0, counts: { lime: 1 }, down: ['bird'], active: true });
+  expect(filters()).toEqual({ show: 0, counts: { lime: 1 }, down: ['dott'], active: true });
   expect(screen.queryByRole('button', { name: 'Voi: not sharing data right now' })).not.toBeInTheDocument();
 });
 
@@ -1759,31 +1759,31 @@ it('names no provider as not sharing data while city totals are shown', async ()
 
 it('names no provider as not sharing data from what was loaded for another view', async () => {
   const body = response();
-  body.meta.failedSources = ['national:bird_zurich'];
+  body.meta.failedSources = ['national:dott_zurich'];
   const fetcher = vi.fn<() => Promise<Response>>(async () => Response.json(body));
   vi.stubGlobal('fetch', fetcher);
   mount();
   const down = () => JSON.parse(screen.getByTestId('filters').textContent!).down;
   await act(async () => vi.advanceTimersByTimeAsync(180));
-  expect(down()).toEqual(['bird']);
+  expect(down()).toEqual(['dott']);
   // A refresh of the same view that fails leaves what is on screen as it was.
   fetcher.mockRejectedValue(new Error('offline'));
   await act(async () => vi.advanceTimersByTimeAsync(60_000));
   expect(document.querySelector('.dock-retry, .sheet')).toHaveTextContent('Try again');
-  expect(down()).toEqual(['bird']);
+  expect(down()).toEqual(['dott']);
 
   // Another view is asked for and its answer does not come: nothing on screen speaks for it.
   fireEvent.click(screen.getByRole('button', { name: 'Zoom to 15' }));
   expect(down()).toEqual([]);
   await act(async () => vi.advanceTimersByTimeAsync(180));
   expect(down()).toEqual([]);
-  expect(screen.queryByText('Bird isn’t sharing data right now.')).not.toBeInTheDocument();
+  expect(screen.queryByText('Dott isn’t sharing data right now.')).not.toBeInTheDocument();
   expect(document.querySelector('.chip-down')).toBeNull();
 });
 
 it('keeps naming a provider that is not sharing data while a move within the same area loads', async () => {
   const body = response();
-  body.meta.failedSources = ['national:bird_zurich'];
+  body.meta.failedSources = ['national:dott_zurich'];
   let answer: (response: Response) => void = () => {};
   const fetcher = vi.fn<() => Promise<Response>>(async () => Response.json(body));
   vi.stubGlobal('fetch', fetcher);
@@ -1794,48 +1794,48 @@ it('keeps naming a provider that is not sharing data while a move within the sam
     fireEvent.click(screen.getByRole('button', { name: 'Zoom to 16' }));
   };
   await act(async () => vi.advanceTimersByTimeAsync(180));
-  expect(down()).toEqual(['bird']);
-  const notice = screen.getByText('Bird isn’t sharing data right now.');
+  expect(down()).toEqual(['dott']);
+  const notice = screen.getByText('Dott isn’t sharing data right now.');
   const chip = document.querySelector('.chip-down');
-  expect(chip).toHaveAccessibleName('Bird: not sharing data right now');
+  expect(chip).toHaveAccessibleName('Dott: not sharing data right now');
 
   // Dragged north by half a screen: past what was loaded, so a load starts, and its answer takes a while.
   fetcher.mockImplementation(() => new Promise<Response>(resolve => { answer = resolve; }));
   moveTo({ south: 47.375, west: 8.52, north: 47.405, east: 8.57 });
   expect(fetcher).toHaveBeenCalledTimes(1);
   // Nothing in the dock moved: the same line and the same dashed chip, not new ones.
-  expect(down()).toEqual(['bird']);
-  expect(screen.getByText('Bird isn’t sharing data right now.')).toBe(notice);
+  expect(down()).toEqual(['dott']);
+  expect(screen.getByText('Dott isn’t sharing data right now.')).toBe(notice);
   expect(document.querySelector('.chip-down')).toBe(chip);
   await act(async () => vi.advanceTimersByTimeAsync(180));
   expect(fetcher).toHaveBeenCalledTimes(2);
-  expect(down()).toEqual(['bird']);
-  expect(screen.getByText('Bird isn’t sharing data right now.')).toBe(notice);
-  // The answer decides: here Bird is sharing again.
+  expect(down()).toEqual(['dott']);
+  expect(screen.getByText('Dott isn’t sharing data right now.')).toBe(notice);
+  // The answer decides: here Dott is sharing again.
   await act(async () => { answer(Response.json(response())); await vi.advanceTimersByTimeAsync(0); });
   expect(down()).toEqual([]);
-  expect(screen.queryByText('Bird isn’t sharing data right now.')).toBeNull();
+  expect(screen.queryByText('Dott isn’t sharing data right now.')).toBeNull();
   expect(document.querySelector('.chip-down')).toBeNull();
 });
 
 it('names no provider as not sharing data during the load that follows a jump to another area', async () => {
   const body = response();
-  body.meta.failedSources = ['national:bird_zurich'];
+  body.meta.failedSources = ['national:voiscooters.com'];
   const fetcher = vi.fn<() => Promise<Response>>(async () => Response.json(body));
   vi.stubGlobal('fetch', fetcher);
   mount();
   const down = () => JSON.parse(screen.getByTestId('filters').textContent!).down;
   await act(async () => vi.advanceTimersByTimeAsync(180));
-  expect(down()).toEqual(['bird']);
+  expect(down()).toEqual(['voi']);
 
-  // Winterthur, where Bird operates too: what Zürich showed says nothing about it.
+  // Winterthur, where Voi operates too: what Zürich showed says nothing about it.
   fetcher.mockImplementation(() => new Promise<Response>(() => {}));
   viewport.bounds = { south: 47.48, west: 8.70, north: 47.51, east: 8.75 };
   fireEvent.click(screen.getByRole('button', { name: 'Zoom to 16' }));
   expect(down()).toEqual([]);
   await act(async () => vi.advanceTimersByTimeAsync(180));
   expect(down()).toEqual([]);
-  expect(screen.queryByText('Bird isn’t sharing data right now.')).toBeNull();
+  expect(screen.queryByText('Voi isn’t sharing data right now.')).toBeNull();
   expect(document.querySelector('.chip-down')).toBeNull();
 });
 

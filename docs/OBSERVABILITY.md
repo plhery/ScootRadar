@@ -719,8 +719,9 @@ When it fires, check the operator's app or site and the town's pages, then add a
 the feed and record it in [coverage gaps](coverage-gaps.md), or silence it in Grafana
 while waiting. A Swiss system comes from sharedmobility.ch or `OPERATOR_SWISS_SYSTEMS`,
 not a catalog: add its id to `LEFT_OUT_SWISS_SYSTEMS` in `src/lib/feedCoverage.ts`, and
-remove it from `OPERATOR_SWISS_SYSTEMS` if it is there, and its town from
-`data/swiss-scooter-areas.json` if no other operator serves it.
+remove it from `OPERATOR_SWISS_SYSTEMS` if it is there, take its operator out of its
+town's `providers` in `data/swiss-scooter-areas.json`, and the town itself if no other
+operator serves it.
 
 ## Scraping
 

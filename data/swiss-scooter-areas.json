@@ -11,7 +11,10 @@
       "west": 9.234,
       "north": 47.5773,
       "east": 9.3262
-    }
+    },
+    "providers": [
+      "dott"
+    ]
   },
   {
     "id": "ch:basel",
@@ -25,7 +28,15 @@
       "west": 7.38,
       "north": 47.7,
       "east": 7.82
-    }
+    },
+    "providers": [
+      "bolt",
+      "bird",
+      "dott",
+      "hopp",
+      "lime",
+      "voi"
+    ]
   },
   {
     "id": "ch:bern",
@@ -39,7 +50,10 @@
       "west": 7.2,
       "north": 47.08,
       "east": 7.7
-    }
+    },
+    "providers": [
+      "voi"
+    ]
   },
   {
     "id": "ch:biel",
@@ -53,7 +67,11 @@
       "west": 7.05,
       "north": 47.27,
       "east": 7.45
-    }
+    },
+    "providers": [
+      "voi",
+      "publibike"
+    ]
   },
   {
     "id": "ch:flawil",
@@ -67,7 +85,10 @@
       "west": 9.1561,
       "north": 47.4376,
       "east": 9.2125
-    }
+    },
+    "providers": [
+      "dott"
+    ]
   },
   {
     "id": "ch:frauenfeld",
@@ -81,7 +102,10 @@
       "west": 8.72,
       "north": 47.68,
       "east": 9.1
-    }
+    },
+    "providers": [
+      "voi"
+    ]
   },
   {
     "id": "ch:gossau",
@@ -95,7 +119,10 @@
       "west": 9.2125,
       "north": 47.4639,
       "east": 9.2915
-    }
+    },
+    "providers": [
+      "dott"
+    ]
   },
   {
     "id": "ch:illnau-effretikon",
@@ -109,7 +136,10 @@
       "west": 8.58,
       "north": 47.55,
       "east": 8.88
-    }
+    },
+    "providers": [
+      "voi"
+    ]
   },
   {
     "id": "ch:kloten",
@@ -123,7 +153,15 @@
       "west": 8.5477,
       "north": 47.4829,
       "east": 8.6213
-    }
+    },
+    "providers": [
+      "bolt",
+      "dott",
+      "hopp",
+      "lime",
+      "voi",
+      "publibike"
+    ]
   },
   {
     "id": "ch:locarno",
@@ -137,7 +175,10 @@
       "west": 8.67,
       "north": 46.25,
       "east": 8.9
-    }
+    },
+    "providers": [
+      "publibike"
+    ]
   },
   {
     "id": "ch:opfikon",
@@ -151,7 +192,15 @@
       "west": 8.5533,
       "north": 47.4568,
       "east": 8.6208
-    }
+    },
+    "providers": [
+      "bolt",
+      "dott",
+      "hopp",
+      "lime",
+      "voi",
+      "publibike"
+    ]
   },
   {
     "id": "ch:romanshorn",
@@ -165,7 +214,10 @@
       "west": 9.2,
       "north": 47.66,
       "east": 9.58
-    }
+    },
+    "providers": [
+      "dott"
+    ]
   },
   {
     "id": "ch:rorschach",
@@ -179,7 +231,10 @@
       "west": 9.3,
       "north": 47.58,
       "east": 9.68
-    }
+    },
+    "providers": [
+      "dott"
+    ]
   },
   {
     "id": "ch:schaffhausen",
@@ -193,7 +248,10 @@
       "west": 8.42,
       "north": 47.83,
       "east": 8.88
-    }
+    },
+    "providers": [
+      "voi"
+    ]
   },
   {
     "id": "ch:sion",
@@ -207,7 +265,10 @@
       "west": 7.2794,
       "north": 46.2738,
       "east": 7.4512
-    }
+    },
+    "providers": [
+      "lime"
+    ]
   },
   {
     "id": "ch:st-gallen",
@@ -221,7 +282,10 @@
       "west": 9.1,
       "north": 47.6,
       "east": 9.65
-    }
+    },
+    "providers": [
+      "dott"
+    ]
   },
   {
     "id": "ch:uster",
@@ -235,7 +299,10 @@
       "west": 8.58,
       "north": 47.43,
       "east": 8.86
-    }
+    },
+    "providers": [
+      "lime"
+    ]
   },
   {
     "id": "ch:uzwil",
@@ -249,7 +316,10 @@
       "west": 9.0528,
       "north": 47.4735,
       "east": 9.1565
-    }
+    },
+    "providers": [
+      "dott"
+    ]
   },
   {
     "id": "ch:wadenswil",
@@ -263,7 +333,10 @@
       "west": 8.62,
       "north": 47.258,
       "east": 8.72
-    }
+    },
+    "providers": [
+      "bolt"
+    ]
   },
   {
     "id": "ch:wil",
@@ -277,7 +350,10 @@
       "west": 9,
       "north": 47.5,
       "east": 9.103
-    }
+    },
+    "providers": [
+      "dott"
+    ]
   },
   {
     "id": "ch:winterthur",
@@ -291,7 +367,10 @@
       "west": 8.53,
       "north": 47.64,
       "east": 8.97
-    }
+    },
+    "providers": [
+      "voi"
+    ]
   },
   {
     "id": "ch:zurich",
@@ -305,6 +384,14 @@
       "west": 8.34,
       "north": 47.49,
       "east": 8.73
-    }
+    },
+    "providers": [
+      "bolt",
+      "dott",
+      "hopp",
+      "lime",
+      "voi",
+      "publibike"
+    ]
   }
 ]
