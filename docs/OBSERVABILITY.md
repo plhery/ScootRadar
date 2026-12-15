@@ -391,7 +391,13 @@ those not from sharedmobility.ch (see [Empty feeds](#empty-feeds)):
   status documents, kept parsed for 15 minutes to be served stale on an error (`fetchFresh` in
   src/lib/upstreamJsonCache.ts). Since then the heap may grow to 2304 MiB (server/Dockerfile,
   DEPLOY.md), and a status document is kept as its text, one object the collector does not trace,
-  parsed again if it is asked for again.
+  parsed again if it is asked for again. In the 48.1 hours from 17:11 UTC on 13 December to 17:15
+  UTC on the 15th, over seven containers, the loop was held 89 times, 3 of them at a start, 2 for
+  2 seconds or more and the longest for 2.4 seconds: 1.9 holds an hour, against 1,146, 165 and
+  5.35 seconds in the 99.5 hours from 12:12 UTC on 9 December, 11.5 an hour. The holds did not
+  grow over a container's life as before: the one started at 09:14 UTC on the 14th held it 22
+  times in 10.6 hours. The afternoon of the 15th had more, 47 from 09:00 UTC: Hello Cycling's
+  collection ended in three of the four longest, and docomo's in two.
   Each start holds the loop once, 1.0 to 1.7 seconds, from the volume's claim until the
   server listens, so no request waits behind it; `event_loop_held` says so two seconds
   later, as it always waits that long. `startup_steps` splits it: at 22:08 UTC on 1
