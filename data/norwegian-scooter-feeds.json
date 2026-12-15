@@ -134,7 +134,12 @@
       "aliases": [
         "Baerum",
         "Barum"
-      ]
+      ],
+      "seasonal": {
+        "from": "12-12",
+        "until": "clear",
+        "timeZone": "Europe/Oslo"
+      }
     },
     {
       "id": "ryde_no_bodo",

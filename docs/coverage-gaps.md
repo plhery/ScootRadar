@@ -1997,9 +1997,13 @@ The pauses are read again on 16 January and 16 March 2027, below.
   quiet until 1 May 2027. `ryde_no_baerum` fell from about 610 on 8 December
   to 4 or fewer from the 13th, and `voi_no_baerum_asker` from 571 on 30
   November to 13 on 15 December (Bærum's season ended on 10 December in
-  2025): once each is empty, the same pause needs a Desk card, and Voi's
-  would let the dock say Asker is off season, where Ryde's alone shows only
-  its chip.
+  2025). By the user's answer on Desk [743] ("Ryde now, Voi when empty"),
+  `ryde_no_baerum`, at 44 on 11 December and 2 by 09:00 UTC on the 12th, is
+  paused from 12 December until the streets are clear, as Asker's, and
+  `voi_no_baerum_asker` is paused, without another card, once it has shown
+  no scooters for three days in a row: a scheduled read checks it each
+  morning from 19 December. Its pause lets the dock say Bærum and Asker are
+  off season, where Ryde's alone shows only its chip.
 - **Early December 2026:** Ryde Bodø, paused from 1 December to 1 April by
   the season Bodø kommune gave for 2025. If its scooters are still ridden
   after 1 December, the 2026 terms changed: drop the pause.
