@@ -254,10 +254,15 @@ does not imply endorsement.
 
 The app also reads 32 reviewed public GBFS feeds of scooters from Dott, Bird,
 Lime, Voi, Pony and Naolib Micromob' across 58 French towns or operating areas.
-The same catalog holds 22 entries of bikes alone, which add 19 towns: 17 GBFS
+The same catalog holds 23 entries of bikes alone, which add 19 towns: 17 GBFS
 feeds (Vélib', Vélo'v, VélôToulouse, V'lille, nextbike's three, and ten of
-Dott's, Lime's, Pony's and Voi's read for their bikes alone) and 5 areas of
-Lime's rider map ([the bikes plan](docs/bikes-catalog-plan.md)). The catalog is
+Dott's, Lime's, Pony's and Voi's read for their bikes alone), 5 areas of
+Lime's rider map ([the bikes plan](docs/bikes-catalog-plan.md)) and Le Vélo
+par TBM's stations in Bordeaux. Le Vélo has no GBFS feed readable without a
+key: since 15 December 2026 it is read from Bordeaux Métropole's open dataset
+[`ci_vcub_p`](https://opendata.bordeaux-metropole.fr/explore/dataset/ci_vcub_p/),
+under the Licence Ouverte, which the map's credits name
+(`src/lib/bordeauxVcub.ts`). The catalog is
 checked into
 [`data/french-scooter-feeds.json`](data/french-scooter-feeds.json), using the
 [MobilityData registry](https://github.com/MobilityData/gbfs/blob/master/systems.csv)
@@ -2580,6 +2585,13 @@ Hopp Kiruna is not, and answers at the address Hopp uses for its other towns.
 Sweden's national access point, [trafficdata.se](https://trafficdata.se),
 lists no shared-mobility data.
 
+Two docked bike shares of bikes alone are on the map since 15 December 2026:
+Lundahoj in Lund, from JCDecaux's public GBFS 3.0 feed at `api.cyclocity.fr`
+under JCDecaux's open licence, as dublinbikes'; and Malmö by bike, which has no
+GBFS feed, read from Urban Sharing's rider API at `rider.api.urbansharing.com`,
+the list the share's own map reads, which states no licence
+(`src/lib/urbanSharingDockGroups.ts`). See [the bikes plan](docs/bikes-catalog-plan.md), "Then: the eight docked shares of 1.5.10".
+
 Lime's [GBFS terms](https://www.li.me/legal/public-gbfs-terms) allow public
 display only where local law requires it and data no older than ten minutes,
 as in France, Germany and Portugal. Hopp links its privacy policy, not a
@@ -2691,6 +2703,11 @@ access point, [finap.fi](https://finap.fi/), lists Voi's NeTEx files for
 Helsinki, Turku, Tampere and Jyväskylä, with zones, prices and hours and no
 vehicles, so the map doesn't use them.
 
+HSL city bikes, the docked share of Helsinki and Espoo, is on the map since 15
+December 2026, from Fifteen's public GBFS 2.2 feed at `gbfs.theta.fifteen.eu`
+under the ODbL, which the map's credits name. Its season runs from 1 April to
+31 October, and its catalog entry pauses it in between. See [the bikes plan](docs/bikes-catalog-plan.md), "Then: the eight docked shares of 1.5.10".
+
 Hopp links its privacy policy, not a licence. The map's credits name it under
 the GBFS line. See the [coverage audit](docs/finnish-scooter-feeds.md) for the
 system, the town name, the gaps and the recheck command.
@@ -2745,6 +2762,12 @@ Bird's at `mds.bird.co`, Lime's at `data.lime.bike`, Spin's at `gbfs.spin.pm`
 and Lyft's at `gbfs.lyft.com`. All were found through
 [MobilityData's GBFS registry](https://github.com/MobilityData/gbfs/blob/master/systems.csv)
 and the addresses the operators use for their other towns.
+
+Three docked bike shares of bikes alone are on the map since 15 December 2026:
+Metro Bike Share in Los Angeles and Bublr Bikes in Milwaukee, from BCycle's
+public GBFS 1.1 feeds at `gbfs.bcycle.com`, as Indego's, and Tugo in Tucson,
+from PBSC's public GBFS 3.0 feed at `tucson.publicbikesystem.net`. None states
+a licence. See [the bikes plan](docs/bikes-catalog-plan.md), "Then: the eight docked shares of 1.5.10".
 
 Bolt's [GBFS licence](https://bolt.eu/en/legal/micromobility/security-gbfs-license/)
 allows showing its vehicles, with data no older than fifteen minutes, as in
@@ -2813,6 +2836,10 @@ Dhabi. All three are Dott's own public GBFS 2.3 feeds at
 `gbfs.api.ridedott.com`, in
 [MobilityData's GBFS registry](https://github.com/MobilityData/gbfs/blob/master/systems.csv)
 and [Dott's Emirati listing](https://gbfs.api.ridedott.com/public/v2/countries/ae/gbfs.json).
+
+Careem BIKE, Dubai's docked e-bikes, is on the map since 15 December 2026, from
+PBSC's public GBFS 3.0 feed at `careem.publicbikesystem.net`, which states no
+licence. See [the bikes plan](docs/bikes-catalog-plan.md), "Then: the eight docked shares of 1.5.10".
 
 Dott publishes no licence in these feeds; its
 [API terms](https://ridedott.com/api-licence/) restrict distribution, as

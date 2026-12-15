@@ -653,6 +653,9 @@ then, after the Netherlands', with data/luxembourgish-scooter-feeds.json:
 
 ### Held for the next release: Metro Bike Share (Desk [713])
 
+Switched on on 15 December 2026, with both apps' 1.5.10 live ("Then: the eight docked shares of 1.5.10" below, with
+the counts of that day). What follows is the hold as written on 13 December.
+
 The user said yes to Desk [713] on 13 December 2026: Los Angeles's docked bike share, a brand the apps don't know,
 goes in the Indego way. Its entry in data/providers.json (`metro_bike_share`, `bikesOnly`, initials Mt, green
 #40851e, App Store 1121738367, `com.bicycletransit.MetroBikeShare`) is in from that day; its feed is held until both
@@ -673,6 +676,9 @@ apps' release with it is live, then goes in data/american-scooter-feeds.json in 
   release and the feed.
 
 ### Held for the next release: the seven docked shares of Desk [716]
+
+Switched on on 15 December 2026, with both apps' 1.5.10 live ("Then: the eight docked shares of 1.5.10" below, with
+the counts of that day). What follows is the hold as written on 13 December.
 
 The user answered Desk [716] "All seven" on 13 December 2026: seven docked bike shares in towns asked for 10 times or
 more, brands the apps don't know, go in as Metro Bike Share does. Their entries in data/providers.json are in from that
@@ -1150,6 +1156,42 @@ elsewhere, a provider the apps know. Its box is its stations' spread plus about 
 strays: that rule would have cut 86 places with 92 bikes in Dresden's own outer districts, all of which nextbike names
 Dresden, and the box is about the one Dresden's other feeds use. Its 13 stations in
 Heidenau (26 bikes), a town no rider asked for that week, are left out.
+
+### Then: the eight docked shares of 1.5.10
+
+The eight brands of release 1.5.10 (Desk [713], [716] and [721]: "Held for the next release" above), switched on in one
+push on 15 December 2026, once both apps' 1.5.10 were live: Android on Google Play on 14 December (version code 24),
+iPhone in the App Store from 18:52 UTC on 14 December. The entries are those planned on 13 December, each `bikesOnly`,
+in a scooter town already on the map; the cache took them with its first deploy after 17:15 UTC, when the measurement
+of its event-loop holds ended. Read at 05:10 UTC on the 15th through the cache's reader: 7,075 bikes.
+
+| Provider | Town | Read as | Bikes | Stations (renting) |
+| --- | --- | --- | ---: | ---: |
+| Metro Bike Share | Los Angeles | `dockedBikes`, BCycle's GBFS 1.1 | 1,433 | 220 (218) |
+| Tugo | Tucson | `dockedBikes`, PBSC's GBFS 3.0 | 243 | 40 (40) |
+| Bublr Bikes | Milwaukee | `dockedBikes`, BCycle's GBFS 1.1 | 755 | 165 (165) |
+| Lundahoj | Lund | `dockedBikes`, JCDecaux's GBFS 3.0 | 326 | 24 (24) |
+| Malmö by bike | Malmö | `urbanSharingDockGroups` | 853 | 95 (95) |
+| Careem BIKE | Dubai | `dockedBikes`, PBSC's GBFS 3.0 | 1,817 e-bikes | 227 (227) |
+| HSL city bikes | Helsinki | `bikeStations` and `stationedBikesOnly`, Fifteen's GBFS 2.2 | 0 | 456 (0) |
+| Le Vélo par TBM | Bordeaux | `bordeauxVcub` | 1,648 (642 e-bikes) | 220 (217) |
+
+- **HSL city bikes** is out of season: its 456 stations are installed and none rents. Its feed still lists 1,101
+  bikes at those stations, which the reader leaves out at a station that doesn't rent, and 405 at one point with no
+  station, at about 60.248, 24.842 in Pitäjänmäki, its depot. A city bike is rented and returned at a station alone, so
+  `stationedBikesOnly` (new, src/lib/regionalScooterSystems.ts) leaves out every bike listed at no station, there and in
+  season. `dockedBikes` would not do: its vehicle feed lists the docked bikes too, which it would count twice. Its
+  entry pauses it from 1 November to 1 April (`seasonal`), so the empty feed raises no alert in winter, as nextbike's
+  winter towns in Czechia.
+- **Malmö by bike** and **Le Vélo par TBM** come through the two readers built for them (urbanSharingDockGroups.ts,
+  bordeauxVcub.ts). An answer either can't read counts in `scootradar_source_shape_errors_total{reader}`, which the
+  alert "ScootRadar source changed shape" reports (docs/OBSERVABILITY.md). Bordeaux's dataset is refreshed about every
+  minute, and the reader fails, rather than show old bikes, when its newest station is over 15 minutes old.
+- **Credits.** DATA_SOURCES.md names each source; data/countries.json credits the two whose licences ask for it,
+  Fifteen's ODbL for HSL's feed and the Licence Ouverte for Bordeaux Métropole's dataset.
+- **What a rider sees.** With Bikes chosen, on the website and in both apps' 1.5.10, which know the eight brands. Open
+  in opens the app each is rented in (Careem's at its station); how often is on Grafana, "Rental taps by bike brand"
+  (scootradar-features, panel 4). The eight areas are in the apps' coverage from their next builds.
 
 ## Decisions for the user
 

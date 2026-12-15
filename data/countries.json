@@ -29,10 +29,11 @@
       "anchor": [46.6, 2.4],
       "featuredCities": ["fr:Lyon", "fr:Marseille", "fr:Bordeaux", "fr:Lille Métropole", "fr:Grenoble", "fr:Angers"],
       "credits": {
-        "attribution": "France: Dott, Bird, Lime, Voi, Pony, Naolib Micromob GBFS (transport.data.gouv.fr); Lime authenticated rider map",
+        "attribution": "France: Dott, Bird, Lime, Voi, Pony, Naolib Micromob GBFS (transport.data.gouv.fr); Lime authenticated rider map; Le Vélo par TBM's stations from Bordeaux Métropole's open data, Licence Ouverte",
         "links": [
           { "label": "FR: OpenStreetMap boundaries · ODbL", "href": "https://opendatacommons.org/licenses/odbl/" },
-          { "label": "FR: Lime map", "href": "https://www.li.me/" }
+          { "label": "FR: Lime map", "href": "https://www.li.me/" },
+          { "label": "FR: Bordeaux Métropole open data · Licence Ouverte", "href": "https://opendata.bordeaux-metropole.fr/explore/dataset/ci_vcub_p/" }
         ]
       }
     },
@@ -443,8 +444,8 @@
       "anchorNote": "Inland in the south-west, between Turku and Tampere: on the mainland, so it isn't read as Stockholm's, and near the largest Dott fleets in Helsinki and Tampere.",
       "featuredCities": ["fi:Mariehamn"],
       "credits": {
-        "attribution": "Finland: Hopp GBFS; Dott anonymous app map; Voi authenticated rider map; Ryde rider map",
-        "gbfs": ["Hopp"],
+        "attribution": "Finland: Hopp, HSL city bikes GBFS (HSL's by Fifteen, ODbL); Dott anonymous app map; Voi authenticated rider map; Ryde rider map",
+        "gbfs": ["Hopp", "HSL city bikes"],
         "links": [{ "label": "FI: Dott map", "href": "https://ridedott.com/" }, { "label": "FI: OpenStreetMap boundaries · ODbL", "href": "https://opendatacommons.org/licenses/odbl/" },
           { "label": "FI: Voi map", "href": "https://www.voi.com/" },
           { "label": "FI: Ryde map", "href": "https://www.ryde-technology.com/" }

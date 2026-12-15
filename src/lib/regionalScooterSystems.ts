@@ -155,6 +155,11 @@ export interface RegionalScooterSystem extends ScooterServiceArea {
    */
   bikeStations?: true;
   /**
+   * A bike the feed lists at no station is not to rent: HSL's city bikes are rented and returned at a station alone, and
+   * its feed lists the bikes in its depot, 405 at one point on 15 December 2026, with no station. Those are left out.
+   */
+  stationedBikesOnly?: true;
+  /**
    * The feed is a docked bike share's, whose station status counts the bikes docked at each station and whose vehicle
    * status, if it has one, lists none of them, as Citi Bike's and Vélib's (src/lib/dockedBikes.ts): each is a bike at
    * its station, counted on its sign, which the map draws as bikeStations'. Its stations are its data: a feed whose

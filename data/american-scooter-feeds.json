@@ -3904,6 +3904,71 @@
       "dockedBikes": true
     },
     {
+      "id": "metro_bike_share_us_los_angeles",
+      "country": "US",
+      "provider": "metro_bike_share",
+      "city": "Los Angeles",
+      "region": "CA",
+      "timeZone": "America/Los_Angeles",
+      "center": [
+        34.0522,
+        -118.2437
+      ],
+      "bounds": {
+        "south": 33.924,
+        "north": 34.1822,
+        "west": -118.4968,
+        "east": -118.22
+      },
+      "discoveryUrl": "https://gbfs.bcycle.com/bcycle_lametro/gbfs.json",
+      "feedBaseUrl": "https://gbfs.bcycle.com/1/bcycle_lametro/",
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
+      "id": "tugo_us_tucson",
+      "country": "US",
+      "provider": "tugo",
+      "city": "Tucson",
+      "region": "AZ",
+      "timeZone": "America/Phoenix",
+      "center": [
+        32.22174,
+        -110.92648
+      ],
+      "bounds": {
+        "south": 32.1982,
+        "north": 32.2481,
+        "west": -111.0118,
+        "east": -110.9133
+      },
+      "discoveryUrl": "https://tucson.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json",
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
+      "id": "bublr_us_milwaukee",
+      "country": "US",
+      "provider": "bublr",
+      "city": "Milwaukee",
+      "region": "WI",
+      "timeZone": "America/Chicago",
+      "center": [
+        43.0389,
+        -87.90647
+      ],
+      "bounds": {
+        "south": 42.9837,
+        "north": 43.1046,
+        "west": -88.0496,
+        "east": -87.866
+      },
+      "discoveryUrl": "https://gbfs.bcycle.com/bcycle_bublr/gbfs.json",
+      "feedBaseUrl": "https://gbfs.bcycle.com/1/bcycle_bublr/",
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
       "id": "lime_us_app_cincinnati",
       "provider": "lime",
       "city": "Cincinnati",

@@ -91,8 +91,9 @@ describe('the countries of data/countries.json', () => {
     expect(swift).toContain('        // In Ontario, between Toronto and Winnipeg.\n        "ca": (50, -85),');
     // North America's feeds are credited on a line of their own, after Europe's.
     expect(countryCreditLinks([...europe.countries, canada]).map(link => link.label)).toEqual([
-      'DE/IT/BE/UK/PT/ES/IS/DK/SE/LV/PL/HU/GR/CY/FI/HR/UA: Dott, Bolt, Hopp, Lime, Voi, Zeus, Yoio, Bird, Elerent, Hoppy, Ride Mobility, 3electra',
+      'DE/IT/BE/UK/PT/ES/IS/DK/SE/LV/PL/HU/GR/CY/FI/HR/UA: Dott, Bolt, Hopp, Lime, Voi, Zeus, Yoio, Bird, Elerent, Hoppy, Ride Mobility, HSL city bikes, 3electra',
       'CA: Bird, Neuron',
+      'FR: Bordeaux Métropole open data · Licence Ouverte',
       'DE: MobiData BW e-scooter data', 'DE: MobiData BW · dl-de/by-2-0, modified', 'Voi Technology Germany GmbH via NRW.Mobidrom, CC BY-SA 4.0, modified', 'BE: Pony · transportdata.be', 'NO: Entur AS · NLOD', 'NO: Kartverket boundaries · CC BY 4.0', 'NO: Skyss map',
       'UK: Beryl · CDLA-Permissive-2.0',
       'UK: Santander Cycles · Powered by TfL Open Data', 'UK: Contains OS data © Crown copyright and database rights 2016 and Geomni UK Map data © and database rights [2019]',

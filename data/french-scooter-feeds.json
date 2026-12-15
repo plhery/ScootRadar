@@ -1500,6 +1500,27 @@
       "bikesOnly": true
     },
     {
+      "id": "le_velo_tbm_fr_bordeaux",
+      "country": "FR",
+      "provider": "le_velo_tbm",
+      "city": "Bordeaux",
+      "timeZone": "Europe/Paris",
+      "center": [
+        44.8378,
+        -0.5792
+      ],
+      "bounds": {
+        "south": 44.7772,
+        "north": 44.9023,
+        "west": -0.6661,
+        "east": -0.5042
+      },
+      "discoveryUrl": "https://datahub.bordeaux-metropole.fr/api/explore/v2.1/catalog/datasets/ci_vcub_p/exports/json?select=ident,nom,etat,nbplaces,nbvelos,nbelec,nbclassiq,mdate,geo_point_2d",
+      "bordeauxVcub": true,
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
       "id": "lime_fr_app_sophia_antipolis",
       "provider": "lime",
       "city": "Sophia Antipolis",

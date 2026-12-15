@@ -68,6 +68,26 @@
       ]
     },
     {
+      "id": "careem_bike_ae_dubai",
+      "country": "AE",
+      "provider": "careem_bike",
+      "city": "Dubai",
+      "timeZone": "Asia/Dubai",
+      "center": [
+        25.2048,
+        55.2708
+      ],
+      "bounds": {
+        "south": 24.8446,
+        "north": 25.3124,
+        "west": 55.1225,
+        "east": 55.482
+      },
+      "discoveryUrl": "https://careem.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json",
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
       "id": "lime_ae_app_abu_dhabi",
       "provider": "lime",
       "city": "Abu Dhabi",

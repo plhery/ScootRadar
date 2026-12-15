@@ -541,6 +541,47 @@
       "bikeStations": true
     },
     {
+      "id": "lundahoj_se_lund",
+      "country": "SE",
+      "provider": "lundahoj",
+      "city": "Lund",
+      "timeZone": "Europe/Stockholm",
+      "center": [
+        55.71252,
+        13.19599
+      ],
+      "bounds": {
+        "south": 55.6859,
+        "north": 55.7213,
+        "west": 13.1644,
+        "east": 13.2257
+      },
+      "discoveryUrl": "https://api.cyclocity.fr/contracts/lund/gbfs/v3/gbfs.json",
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
+      "id": "malmo_by_bike_se_malmo",
+      "country": "SE",
+      "provider": "malmo_by_bike",
+      "city": "Malmö",
+      "timeZone": "Europe/Stockholm",
+      "center": [
+        55.605,
+        13.0038
+      ],
+      "bounds": {
+        "south": 55.5444,
+        "north": 55.6212,
+        "west": 12.9065,
+        "east": 13.06
+      },
+      "discoveryUrl": "https://rider.api.urbansharing.com/systems/bmo-malmo/dock-groups",
+      "urbanSharingDockGroups": true,
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
       "id": "lime_se_app_goteborg",
       "provider": "lime",
       "city": "Göteborg",

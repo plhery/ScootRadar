@@ -584,7 +584,7 @@ export const LANDING_COUNTRY_ORDER: readonly CountryCode[] = ["CH", "DE", "FR", 
  */
 export const COUNTRY_ATTRIBUTIONS: Record<CountryCode, string> = {
   CH: "Open data platform mobility Switzerland; Hopp GBFS; PubliBike Velospot public app feed; Lime authenticated rider map; GeoNames city coordinates, CC BY 4.0",
-  FR: "France: Dott, Bird, Lime, Voi, Pony, Naolib Micromob GBFS (transport.data.gouv.fr); Lime authenticated rider map",
+  FR: "France: Dott, Bird, Lime, Voi, Pony, Naolib Micromob GBFS (transport.data.gouv.fr); Lime authenticated rider map; Le Velo par TBM's stations from Bordeaux Metropole's open data, Licence Ouverte",
   DE: "Germany: Dott, Bolt, Hopp, Lime, Voi, Zeus, Yoio GBFS; MobiData BW, https://mobidata-bw.de/dataset/escootch, dl-de/by-2-0 (https://www.govdata.de/dl-de/by-2-0), modified; Voi Technology Germany GmbH via NRW.Mobidrom, CC BY-SA 4.0, modified; Dott anonymous app map; Voi authenticated rider map; Qick authenticated ATOM rider map; Bolt authenticated rider map; city centres from GeoNames; Lime authenticated rider map; Ryde rider map; RideMovi authenticated rider map",
   AT: "Austria: Dott anonymous app map; Voi authenticated rider map; Lime authenticated rider map; Bird authenticated rider map; GeoNames city coordinates, CC BY 4.0",
   IT: "Italy: Bird, Elerent GBFS; Dott anonymous app map; Voi authenticated rider map; Lime authenticated rider map; RideMovi authenticated rider map; GeoNames city coordinates, CC BY 4.0",
@@ -601,7 +601,7 @@ export const COUNTRY_ATTRIBUTIONS: Record<CountryCode, string> = {
   HU: "Hungary: Hopp GBFS; Dott anonymous app map; Lime authenticated rider map; GeoNames city coordinates, CC BY 4.0",
   GR: "Greece: Hopp, Hoppy GBFS; Dott anonymous app map; Lime authenticated rider map; RideMovi authenticated rider map; GeoNames city coordinates, CC BY 4.0",
   CY: "Cyprus: Hopp GBFS; Bolt authenticated rider map; city centres from GeoNames",
-  FI: "Finland: Hopp GBFS; Dott anonymous app map; Voi authenticated rider map; Ryde rider map",
+  FI: "Finland: Hopp, HSL city bikes GBFS (HSL's by Fifteen, ODbL); Dott anonymous app map; Voi authenticated rider map; Ryde rider map",
   HR: "Croatia: Hoppy GBFS",
   UA: "Ukraine: 3electra GBFS; Bolt authenticated rider map; city centres from GeoNames",
   US: "United States: Bird, Bolt, Lime, Veo, Spin, Lyft GBFS; GCOO anonymous app map and its zones; Lime authenticated rider map; Bird authenticated rider map; Arlington National Cemetery's outline from OpenStreetMap, ODbL; Chicago's no-ride trails and Tampa's no-ride streets traced on OpenStreetMap, ODbL; GeoNames city coordinates, CC BY 4.0",
@@ -648,10 +648,11 @@ export const COUNTRY_ATTRIBUTIONS: Record<CountryCode, string> = {
 
 /** The countries' own credits, after Switzerland's and France's: their GBFS feeds, then their licences. */
 export const COUNTRY_CREDIT_LINKS: readonly { label: string; href: string }[] = [
-  { label: "DE/IT/BE/UK/PT/ES/IS/DK/SE/LV/PL/HU/GR/CY/FI/HR/UA: Dott, Bolt, Hopp, Lime, Voi, Zeus, Yoio, Bird, Elerent, Hoppy, Ride Mobility, 3electra", href: "https://github.com/MobilityData/gbfs" },
+  { label: "DE/IT/BE/UK/PT/ES/IS/DK/SE/LV/PL/HU/GR/CY/FI/HR/UA: Dott, Bolt, Hopp, Lime, Voi, Zeus, Yoio, Bird, Elerent, Hoppy, Ride Mobility, HSL city bikes, 3electra", href: "https://github.com/MobilityData/gbfs" },
   { label: "US/CA/CR/BQ/DO: Bird, Bolt, Lime, Veo, Spin, Lyft, Hopp", href: "https://github.com/MobilityData/gbfs" },
   { label: "AE/SA/IL/BH: Dott, SAHAM, Bird, Lime, Hopp", href: "https://github.com/MobilityData/gbfs" },
   { label: "NZ: Flamingo, JOLT", href: "https://github.com/MobilityData/gbfs" },
+  { label: "FR: Bordeaux Métropole open data · Licence Ouverte", href: "https://opendata.bordeaux-metropole.fr/explore/dataset/ci_vcub_p/" },
   { label: "DE: MobiData BW e-scooter data", href: "https://mobidata-bw.de/dataset/escootch" },
   { label: "DE: MobiData BW · dl-de/by-2-0, modified", href: "https://www.govdata.de/dl-de/by-2-0" },
   { label: "Voi Technology Germany GmbH via NRW.Mobidrom, CC BY-SA 4.0, modified", href: "https://creativecommons.org/licenses/by-sa/4.0/" },

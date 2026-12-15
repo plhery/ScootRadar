@@ -216,13 +216,11 @@ read-only data source as the returning riders', and shows counts only.
 - **Rental taps by bike brand** (Desk [621]: felyx, Cooltra, Check, dublinbikes, vel'OH!,
   Lovélo, Verona Bike and Oslo Bysykkel, in the apps from 1.5.8 and on the map since their
   feeds were switched on, on 8 December 2026; docs/bikes-catalog-plan.md, "Then: the seven
-  brands of 1.5.8"), and Metro Bike Share (Desk [713], Los Angeles), in the catalog from
-  13 December 2026, its row 0 until the release that carries it and its feed switched on
-  after it (docs/bikes-catalog-plan.md, "Held for the next release: Metro Bike Share"), and
-  the seven docked shares of Desk [716] (Tugo, Lundahoj, Bublr Bikes, Careem BIKE, HSL city
-  bikes, Malmö by bike and Le Vélo par TBM), in the catalog from the same day, theirs 0 too
-  until the release and their feeds (docs/bikes-catalog-plan.md, "Held for the next release:
-  the seven docked shares of Desk [716]"). Shown: the brand's bike and station cards opened (`vehicle_select`,
+  brands of 1.5.8"), and Metro Bike Share (Desk [713], Los Angeles) and the seven docked
+  shares of Desk [716] (Tugo, Lundahoj, Bublr Bikes, Careem BIKE, HSL city bikes, Malmö by
+  bike and Le Vélo par TBM), in the apps from 1.5.10 and on the map since their feeds were
+  switched on, on 15 December 2026 (docs/bikes-catalog-plan.md, "Then: the eight docked
+  shares of 1.5.10"). Shown: the brand's bike and station cards opened (`vehicle_select`,
   `station_select`). Used: `rental_open` with the brand, a tap on Open in, per client
   (web, iPhone, Android), the sessions that tapped and the taps per card opened. The last
   row is every brand, scooters too, for scale: 672 taps and 5,934 cards in the 30 days to

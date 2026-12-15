@@ -1534,7 +1534,8 @@ async function fetchRegionalSystemFeeds(
     return { vehicles: [], stale: discovery.stale || types.stale || status.stale, skipped: true };
   }
 
-  const listed = status ? rawVehicles(status.data) : [];
+  // HSL's depot bikes, listed at no station, are not to rent (stationedBikesOnly).
+  const listed = (status ? rawVehicles(status.data) : []).filter(raw => !system.stationedBikesOnly || raw.station_id);
   const raw = docked ? [...listed, ...docked.vehicles] : listed;
   const strayIds = strayVehicleIds(system, raw);
   const places = docked?.places ?? stations;

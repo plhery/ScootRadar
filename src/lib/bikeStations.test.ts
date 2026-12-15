@@ -140,3 +140,39 @@ describe('a feed that docks its bikes at stations', () => {
     expect(querySnapshot(cached, { ...bikes, providers: new Set(['lime']) }, 17, now).stations).toBeUndefined();
   });
 });
+
+describe('a docked share whose feed lists its depot\'s bikes at no station', () => {
+  const helsinki = REGIONAL_BIKE_SYSTEMS.find(system => system.id === 'hsl_city_bikes_fi_helsinki')!;
+  const base = 'https://gbfs.theta.fifteen.eu/gbfs/2.2/helsinki/en/';
+  const bike = { lat: 60.17, lon: 24.94, is_reserved: false, is_disabled: false, vehicle_type_id: 'bike' };
+
+  it('shows the bikes at its stations that rent, and none of its depot\'s', async () => {
+    expect(helsinki).toMatchObject({ bikeStations: true, stationedBikesOnly: true });
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      if (url === helsinki.discoveryUrl) return response({ version: '2.2', last_updated: Date.now() / 1000, data: { en: { feeds:
+        ['vehicle_types', 'free_bike_status', 'station_information', 'station_status'].map(name => ({ name, url: `${base}${name}.json` })) } } });
+      if (url === `${base}vehicle_types.json`) return response({ version: '2.2', data: { vehicle_types: [
+        { vehicle_type_id: 'bike', form_factor: 'bicycle', propulsion_type: 'human' },
+      ] } });
+      if (url === `${base}free_bike_status.json`) return response({ version: '2.2', last_updated: Date.now() / 1000, data: { bikes: [
+        { ...bike, bike_id: 'docked', station_id: 'kauppatori' },
+        { ...bike, bike_id: 'closed', station_id: 'rautatientori' },
+        // The depot, at Pitäjänmäki.
+        { ...bike, bike_id: 'depot', lat: 60.248, lon: 24.842 },
+      ] } });
+      if (url === `${base}station_information.json`) return response({ version: '2.2', data: { stations: [
+        { station_id: 'kauppatori', name: 'Kauppatori', lat: 60.1675, lon: 24.9525 },
+        { station_id: 'rautatientori', name: 'Rautatientori', lat: 60.171, lon: 24.9435 },
+      ] } });
+      if (url === `${base}station_status.json`) return response({ version: '2.2', last_updated: Date.now() / 1000, data: { stations: [
+        { station_id: 'kauppatori', is_installed: true, is_renting: true, is_returning: true, num_docks_available: 4 },
+        { station_id: 'rautatientori', is_installed: true, is_renting: false, is_returning: false, num_docks_available: 9 },
+      ] } });
+      throw new Error(`Unexpected upstream ${url}`);
+    }));
+    const feed = independentCollectableFeeds().find(definition => definition.id === `${regionalSource(helsinki)}:${helsinki.id}`)!;
+    const collected = await feed.collect();
+    expect(collected.vehicles.map(vehicle => [vehicle.vehicle_id, vehicle.station_id])).toEqual([
+      ['hsl_city_bikes_fi_helsinki:docked', 'hsl_city_bikes_fi_helsinki:kauppatori']]);
+  });
+});

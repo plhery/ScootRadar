@@ -515,6 +515,32 @@
       "discoveryUrl": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_turku/gbfs.json",
       "bikesOnly": true,
       "bikeStations": true
+    },
+    {
+      "id": "hsl_city_bikes_fi_helsinki",
+      "country": "FI",
+      "provider": "hsl_city_bikes",
+      "city": "Helsinki",
+      "timeZone": "Europe/Helsinki",
+      "center": [
+        60.1801,
+        24.9385
+      ],
+      "bounds": {
+        "south": 60.143,
+        "north": 60.2853,
+        "west": 24.7123,
+        "east": 25.1684
+      },
+      "discoveryUrl": "https://gbfs.theta.fifteen.eu/gbfs/2.2/helsinki/en/gbfs.json",
+      "seasonal": {
+        "from": "11-01",
+        "until": "04-01",
+        "timeZone": "Europe/Helsinki"
+      },
+      "bikesOnly": true,
+      "bikeStations": true,
+      "stationedBikesOnly": true
     }
   ]
 }
