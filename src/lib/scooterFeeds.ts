@@ -33,6 +33,7 @@ import { bikePointStations, bikePointTime, validateBikePoints } from '@/lib/tflB
 import { dockGroupStations, validateDockGroups } from '@/lib/urbanSharingDockGroups';
 import { validateVcubStations, vcubStations, vcubTime } from '@/lib/bordeauxVcub';
 import { validateVelospotStations, velospotStations } from '@/lib/velospotStations';
+import { NsOvFietsClient, NsOvFietsEmptyError, type NsOvFietsReading } from '@/lib/nsOvFiets';
 import { systemServesPoint } from '@/lib/townOutlines';
 import type { MapBounds, Vehicle } from '@/lib/types';
 import { legacyRentalLink, normalizeRentalUris } from '@/lib/rentalLinks';
@@ -1482,6 +1483,9 @@ async function fetchRegionalSystemFeeds(
   query: FeedQuery,
   bounds: MapBounds
 ): Promise<SourceVehicles> {
+  // OV-fiets: NS's own list while it lists locations, openOV's copy when it doesn't (nsOvFiets).
+  const fromNs = system.nsOvFiets ? await fetchNsOvFietsBikes(system, query, bounds) : undefined;
+  if (fromNs) return fromNs;
   if (system.tflBikePoint) return fetchBikePointVehicles(system, query, bounds);
   if (system.velospotStations) return fetchVelospotStationBikes(system, query, bounds);
   if (system.urbanSharingDockGroups) return fetchDockGroupBikes(system, query, bounds);
@@ -1725,6 +1729,44 @@ async function fetchVelospotStationBikes(
     vehicles: filterVehicles(system.id, vehicles, DOCKED_TYPES_BY_ID, { ...query, bounds }, NO_PLANS, undefined, undefined, places)
       .filter(vehicle => systemServesPoint(system, vehicle.lat, vehicle.lng) && isBike(vehicle)),
     stale: result.stale,
+    stations: [...places.values()],
+  };
+}
+
+/** NS's list of OV-fiets' locations (src/lib/nsOvFiets.ts), with the key the cache alone has. */
+export const nsOvFietsClient = new NsOvFietsClient({ key: () => process.env.NS_API_KEY });
+
+/**
+ * OV-fiets' bikes from NS's own list (nsOvFiets), as of when NS answered, which it asks for at most once a minute; or
+ * undefined, for openOV's copy to be read, where there is no key, or NS lists no location in the system, or can't be
+ * read. Both sources having nothing is then openOV's failure, as before NS was read: the map says OV-fiets isn't sharing
+ * data, never that its stations are empty. Each change of what NS gives is logged once.
+ */
+async function fetchNsOvFietsBikes(
+  system: RegionalScooterSystem,
+  query: FeedQuery,
+  bounds: MapBounds
+): Promise<SourceVehicles | undefined> {
+  if (!nsOvFietsClient.keyed) return undefined;
+  let reading: NsOvFietsReading;
+  try {
+    reading = await nsOvFietsClient.read();
+  } catch (error) {
+    if (error instanceof NsOvFietsEmptyError) nsOvFietsClient.note('empty');
+    else nsOvFietsClient.note('failed', { error: error instanceof Error ? error.message : String(error) });
+    return undefined;
+  }
+  const { vehicles, places } = dockedShare(system, reading.information, reading.status, new Set(), DOCKED_TYPES_BY_ID);
+  if (!places.size) {
+    nsOvFietsClient.note('empty', { listed: reading.information.data.stations.length });
+    return undefined;
+  }
+  nsOvFietsClient.note('listing', { stations: places.size });
+  return {
+    observedAt: reading.readAt,
+    vehicles: filterVehicles(system.id, vehicles, DOCKED_TYPES_BY_ID, { ...query, bounds }, NO_PLANS, undefined, undefined, places)
+      .filter(vehicle => systemServesPoint(system, vehicle.lat, vehicle.lng) && isBike(vehicle)),
+    stale: false,
     stations: [...places.values()],
   };
 }

@@ -19,6 +19,7 @@
         "east": 6.8972
       },
       "discoveryUrl": "https://gbfs.openov.nl/ovfiets/gbfs.json",
+      "nsOvFiets": true,
       "areas": [
         {
           "city": "Amsterdam",

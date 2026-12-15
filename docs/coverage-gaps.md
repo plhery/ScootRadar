@@ -1558,8 +1558,17 @@ banned shared scooters, and feeds that were empty when checked.
     `fiets.openov.nl/locaties.json`, is live (on 8 December 288 of its 310
     places had been read within the minute, with 14,086 bikes), but it names
     no licence, and openOV's list of datasets leaves it out. MobilityData's
-    registry lists only openOV's feed, and NS's own API (apiportal.ns.nl)
-    answers only with a subscription key.
+    registry lists only openOV's feed.
+  - openOV's documents came back, and have stood still since 11:21 UTC on
+    14 December 2026 (`fiets.openov.nl/locaties.json` too), so the feed is
+    refused for its time. On 15 December the user took a subscription key on
+    NS's API portal (Desk [741], "account"), and from 16 December the cache
+    reads NS's own list first, openOV's copy when NS lists nothing
+    (DATA_SOURCES.md, "Netherlands"). NS's list was empty too, HTTP 200 with
+    no location, for the country and for Utrecht Centraal, on the evening of
+    15 December and at 23:44 UTC. A daily read of both, scheduled outside the
+    repository, compares NS's locations with openOV's 294 of 14 December once
+    either lists any.
 
 ## Countries not covered yet
 
@@ -1778,10 +1787,9 @@ The pauses are read again on 16 January and 16 March 2027, below.
   few weeks until the move is done, at one request a second on
   `zeus.rideatom.com`; id 189 is a warehouse.
 - **Tuesday 15 December 2026:** OV-fiets (`ns_ov_fiets`), empty since
-  6 December (Netherlands, above). If openOV's station documents are still
-  empty, the choice is the user's: read its `locaties.json` instead, which
-  names no licence, or take the entry and its 76 towns of bikes alone out of
-  the catalog.
+  6 December (Netherlands, above). Done: the user chose NS's own API
+  (Desk [741]), read first from 16 December; a daily read of NS's list and
+  openOV's copy follows it until either lists locations.
 - **Wednesday 16 December 2026:** Bird's nine Italian and Spanish entries
   (`bird_it_rome`, `bird_it_napoli`, `bird_it_palermo`, `bird_es_gijon`,
   `bird_es_app_oviedo`, `bird_es_app_getafe`, `bird_es_pajara`,

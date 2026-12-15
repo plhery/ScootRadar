@@ -3069,8 +3069,21 @@ OV-fiets' station counts, GBFS 1.0, in
 as `ovfiets`, listed there over http; it is read over https from the same
 host. It counts the bikes at about 290 railway stations and stops, of which
 the 168 with their neighbours' 20 bikes or more make 76 towns of bikes alone.
-openOV has served its station documents empty since 6 December 2026, so
-OV-fiets is down ([coverage gaps](docs/coverage-gaps.md)).
+From 16 December 2026 the cache reads NS's own list first: the Places API's
+`/ovfiets` on NS's API portal (`gateway.apiportal.ns.nl`, product Ns-App,
+300 requests in 5 minutes), with the subscription key the user took on
+15 December (`NS_API_KEY`, a runtime secret of the cache alone), at most once
+a minute (`nsOvFiets` in the catalog, `src/lib/nsOvFiets.ts`). It is the same
+data, location by location, which openOV's copy is made from, read as openOV
+writes it, so a station keeps its id whichever source gave it; it gives no
+time and no empty docks. An answer that lists no location is NS having no
+data, and openOV's copy is read instead; with both empty the feed fails as it
+did before, and the map says OV-fiets isn't sharing data. The portal's terms
+ask for NS's servers to be spared, for no NS logo, and for its data not to be
+made false; nothing in them is against a commercial site. openOV's copy has
+stood still since 11:21 UTC on 14 December 2026, and NS's list was empty on
+15 and 16 December, so OV-fiets is down
+([coverage gaps](docs/coverage-gaps.md)).
 
 openOV licenses it CC BY-SA 3.0 NL. The map's credits name it on a line of its
 own, "NL: OV-fiets · openOV · CC BY-SA 3.0". See

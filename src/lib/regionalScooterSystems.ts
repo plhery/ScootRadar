@@ -197,6 +197,12 @@ export interface RegionalScooterSystem extends ScooterServiceArea {
    */
   bordeauxVcub?: true;
   /**
+   * The docked share is read first from NS's own list of OV-fiets' locations, with the cache's key (NS_API_KEY;
+   * src/lib/nsOvFiets.ts), and from its discoveryUrl, openOV's GBFS copy of NS's data, while NS lists none, can't be read,
+   * or there is no key, as on the website. One request a minute at most lists every location with its bikes.
+   */
+  nsOvFiets?: true;
+  /**
    * Where the discovery's feeds may be, when not under the discovery's own directory: Nantes
    * Métropole's Naolib feed lists them on another host of Ecovelo's, its vehicle types at the root.
    */
