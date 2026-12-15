@@ -151,6 +151,17 @@ data class ScooterResponseMetadata(
      * the brand elsewhere, so they are told by their names. Nothing of them is in `failedSources`.
      */
     val notYet: List<ScooterNotYetBrand> = emptyList(),
+    /**
+     * The providers that have left the view's town within about a month (data/departed-providers.json), as Bird left
+     * Zürich on 7 December 2026, with the town and the day, in catalogue order; of the providers this build knows.
+     * Nothing of them is in `failedSources`: the builds before this field show such a provider with none.
+     */
+    val departed: List<ScooterProviderAway.Departed> = emptyList(),
+    /**
+     * The providers whose scooters are away for the season in the town at the view's centre, with when they are back
+     * where that is known, in catalogue order; of the providers this build knows.
+     */
+    val onBreak: List<ScooterProviderAway.OnBreak> = emptyList(),
 )
 
 /** A day as the price lists give it, "2026-10-18", in digits of any script, as Swift's \d reads them. */
@@ -249,6 +260,14 @@ val ScooterResponseMetadataPayload.model: ScooterResponseMetadata
         seasonOver = seasonOver.orEmpty().toSet(),
         unsupported = unsupported.orEmpty(),
         notYet = ScooterNotYetBrand.of(notYet.orEmpty().map { ScooterNotYetBrand(id = it.id, name = it.name) }),
+        departed = departed.orEmpty().mapNotNull { entry ->
+            ScooterProvider.fromRawValue(entry.provider)?.let { ScooterProviderAway.Departed(it, city = entry.city, left = entry.left) }
+        },
+        onBreak = onBreak.orEmpty().mapNotNull { entry ->
+            ScooterProvider.fromRawValue(entry.provider)?.let {
+                ScooterProviderAway.OnBreak(it, city = entry.city, back = entry.back, untilClear = entry.untilClear == true)
+            }
+        },
     )
 
 val ScooterAPIResponsePayload.model: ScooterResponse

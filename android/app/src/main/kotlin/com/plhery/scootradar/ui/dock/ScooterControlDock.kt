@@ -204,13 +204,17 @@ fun ScooterControlDock(
     controller.notYetExplanation.collectAsState().value?.let { explanation ->
         ExplanationDialog(explanation.title, explanation.body, explanation.dismiss, controller::dismissNotYetExplanation)
     }
+    controller.awayExplanation.collectAsState().value?.let { explanation ->
+        ExplanationDialog(explanation.title, explanation.body, explanation.dismiss, controller::dismissAwayExplanation)
+    }
 }
 
 /**
  * Why a grey chip's provider isn't shown here, from a tap on the chip: "Ryde isn't shown here", that ScootRadar can no
  * longer show its scooters in this area and that its app still does, and OK; or, of a brand ScootRadar doesn't show
- * here yet, "Trott' isn't on ScootRadar yet", that its scooters are in its own app, and OK. The controller holds it, so
- * it stays open as the screen turns.
+ * here yet, "Trott' isn't on ScootRadar yet", that its scooters are in its own app, and OK; or, of a provider gone from
+ * here or on a break, "Bird has left Zürich" and the day it left, or "Spin is on a seasonal break" and when its
+ * scooters are back, and OK. The controller holds it, so it stays open as the screen turns.
  */
 @Composable
 private fun ExplanationDialog(title: String, body: String, dismiss: String, onDismiss: () -> Unit) {
@@ -396,8 +400,9 @@ private fun DockContent(controller: ScooterMapController, content: ScooterDockCo
 
 /**
  * The providers: chips side by side in a phone's dock, and in the panel of a large window a list. The grey ones of
- * providers no longer shown here, and of the brands of [notYet] not shown here yet, are counted as they come, each once
- * an app start (`unsupported_view`, `not_yet_view`).
+ * providers no longer shown here, of the brands of [notYet] not shown here yet, and of providers gone from here or on a
+ * break, are counted as they come, each once an app start (`unsupported_view`, `not_yet_view`, `departed_view`,
+ * `on_break_view`).
  */
 @Composable
 private fun ProviderFilters(
@@ -412,6 +417,10 @@ private fun ProviderFilters(
     }
     LaunchedEffect(controller, notYet) {
         if (notYet.isNotEmpty()) controller.notYetChipsShown(notYet)
+    }
+    val away = chips.mapNotNull { it.away }
+    LaunchedEffect(controller, away) {
+        if (away.isNotEmpty()) controller.awayChipsShown(away)
     }
     when (layout) {
         ScooterChromeLayout.Dock -> ProviderChips(controller, chips, notYet)

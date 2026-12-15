@@ -275,8 +275,18 @@ data class ScooterProviderEntry(
      * "No longer shown here".
      */
     val isUnsupported: Boolean = false,
+    /**
+     * It has left the town within about a month, or put its scooters away for the season there (meta.departed,
+     * meta.onBreak): greyed out after the providers counted and before those no longer shown, a waving hand or a
+     * snowman in place of a count, never enabled, selected or down. Its chip is no filter, and a tap on it says why
+     * ([ScooterAwayExplanation]); its row in the Filters has no tick. Null for any other provider.
+     */
+    val away: ScooterProviderAway? = null,
 ) {
     val id: String get() = provider.id
+
+    /** Greyed and no filter, of a provider no longer shown here or away: nothing to count, choose or call down. */
+    val isUnshown: Boolean get() = isUnsupported || away != null
 
     /** "Bird: not sharing data right now", the accessibility label of a down chip. */
     val downLabel: String get() = stringFormat(localized("%@: not sharing data right now"), provider.displayName)
@@ -296,6 +306,16 @@ data class ScooterProviderEntry(
             isSelected = false,
             isDown = false,
             isUnsupported = true,
+        )
+
+        /** The chip and the row of a provider gone from here or on a break ([away]). */
+        fun away(away: ScooterProviderAway): ScooterProviderEntry = ScooterProviderEntry(
+            provider = away.provider,
+            count = 0,
+            isEnabled = false,
+            isSelected = false,
+            isDown = false,
+            away = away,
         )
     }
 }
@@ -377,6 +397,120 @@ data class ScooterNotYetExplanation(val brand: ScooterNotYetBrand) {
         /** Under the brand's name, in its row in the Filters. */
         val note: String get() = localized("Not on ScootRadar yet")
     }
+}
+
+/**
+ * A provider of the view listed greyed because it is away (meta.departed, meta.onBreak), as on the website since
+ * 25431165a: [Departed] from the town within about a month, as Bird from Zürich on 7 December 2026, with the town and
+ * the day; or [OnBreak] there, its scooters put away for the season, with when they are back if that is known. Greyed
+ * after the providers counted, a waving hand or a snowman in place of a count, never enabled, selected or down. Its
+ * chip is no filter, and a tap on it says it has left, or when it is back ([ScooterAwayExplanation]); its row in the
+ * Filters has no tick, and says "Left this area" or "On a seasonal break" (docs/departed-providers.md).
+ */
+sealed interface ScooterProviderAway {
+    val provider: ScooterProvider
+
+    /** The town it has left, or whose scooters it has put away, as "Zürich". */
+    val city: String
+
+    /** Gone from [city] since [left], a day "YYYY-MM-DD", for about a month (data/departed-providers.json). */
+    data class Departed(override val provider: ScooterProvider, override val city: String, val left: String) : ScooterProviderAway
+
+    /**
+     * Its scooters away for the season in [city]: back on [back], a local day "YYYY-MM-DD", where the break has a set
+     * end; else once the streets are clear of snow and ice where [untilClear]; else on a day it hasn't said.
+     */
+    data class OnBreak(
+        override val provider: ScooterProvider,
+        override val city: String,
+        val back: String? = null,
+        val untilClear: Boolean = false,
+    ) : ScooterProviderAway
+
+    /** A waving hand for a provider gone from here, a snowman for one on a break: in place of a count. */
+    val emoji: String get() = if (this is Departed) "👋" else "☃️"
+
+    /** "Bird: left this area", "Spin: on a seasonal break": the accessibility label of its chip or its row in the dock. */
+    val label: String
+        get() = stringFormat(
+            if (this is Departed) localized("%@: left this area") else localized("%@: on a seasonal break"),
+            provider.displayName,
+        )
+
+    /** Under its name, in its row in the Filters. */
+    val note: String get() = if (this is Departed) localized("Left this area") else localized("On a seasonal break")
+
+    /** The use counter of its greyed chip shown, once an app start: departed_view or on_break_view. */
+    val viewEvent: String get() = if (this is Departed) "departed_view" else "on_break_view"
+
+    /** The use counter of a tap on its greyed chip, which opens the explanation: departed_open or on_break_open. */
+    val openEvent: String get() = if (this is Departed) "departed_open" else "on_break_open"
+
+    companion object {
+        /**
+         * The providers an answer names gone from the view's town ([departed]) or on a break there ([onBreak]), for
+         * their greyed chips, as providersAway in dockModel.ts: those gone first, then those on a break, each provider
+         * once, in the answer's order, which is the catalogue's. None with scooters in view ([present], faded ones too),
+         * which are counted as any other.
+         */
+        fun listed(departed: List<Departed>, onBreak: List<OnBreak>, present: Set<ScooterProvider>): List<ScooterProviderAway> {
+            val listed = mutableSetOf<ScooterProvider>()
+            return (departed + onBreak).filter { it.provider !in present && listed.add(it.provider) }
+        }
+    }
+}
+
+/**
+ * A provider gone from here, or on a seasonal break: what a tap on its greyed chip opens, as on the website. "Bird has
+ * left Zürich" and the day it left, or "Spin is on a seasonal break" and when its scooters are back, and OK.
+ */
+data class ScooterAwayExplanation(val away: ScooterProviderAway) {
+    val title: String
+        get() = when (away) {
+            is ScooterProviderAway.Departed -> stringFormat(localized("%1\$@ has left %2\$@"), away.provider.displayName, away.city)
+            is ScooterProviderAway.OnBreak -> stringFormat(localized("%@ is on a seasonal break"), away.provider.displayName)
+        }
+
+    /**
+     * The day it left, as day and month in the app's language and the phone's region with no year ("7 December",
+     * "December 7" in the US); or the month its scooters are back ("March"), else that they are back once the streets
+     * are clear, else that it hasn't said when.
+     */
+    val body: String
+        get() {
+            val name = away.provider.displayName
+            return when (away) {
+                is ScooterProviderAway.Departed -> stringFormat(
+                    localized("%1\$@ stopped renting scooters in %2\$@ on %3\$@. Its scooters are no longer on the streets here."),
+                    name,
+                    away.city,
+                    ScooterSeasonalPause.dayName(away.left.drop(5)),
+                )
+                is ScooterProviderAway.OnBreak -> {
+                    val month = away.back?.takeIf { it.length >= 7 }?.substring(5, 7)?.toIntOrNull()?.takeIf { it in 1..12 }
+                    when {
+                        month != null -> stringFormat(
+                            localized("%1\$@ has put its scooters away for the season in %2\$@. They’re back in %3\$@."),
+                            name,
+                            away.city,
+                            ScooterSeasonalPause.monthName(month),
+                        )
+                        away.untilClear -> stringFormat(
+                            localized("%1\$@ has put its scooters away for the season in %2\$@. They’re back once the streets are clear of snow and ice."),
+                            name,
+                            away.city,
+                        )
+                        else -> stringFormat(
+                            localized("%1\$@ has put its scooters away for the season in %2\$@ and hasn’t said when they’ll be back."),
+                            name,
+                            away.city,
+                        )
+                    }
+                }
+            }
+        }
+
+    val dismiss: String get() = localized("OK")
 }
 
 /**

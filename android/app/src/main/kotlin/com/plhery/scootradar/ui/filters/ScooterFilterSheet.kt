@@ -532,7 +532,10 @@ private fun ProviderList(
         }
         val last = entries.size + notYet.size - 1
         entries.forEachIndexed { index, entry ->
-            if (entry.isUnsupported) {
+            val away = entry.away
+            if (away != null) {
+                UnshownProviderRow(entry.provider.displayName, entry.provider.shortName, away.note, emoji = away.emoji)
+            } else if (entry.isUnsupported) {
                 UnshownProviderRow(entry.provider.displayName, entry.provider.shortName, ScooterUnsupportedExplanation.note)
             } else {
                 ProviderRow(entry, kinds, onClick = { onToggle(entry) })
@@ -615,10 +618,11 @@ private fun ProviderRow(entry: ScooterProviderEntry, kinds: ScooterVehicleKinds,
 /**
  * A provider ScootRadar no longer shows here, after the others, or a brand it doesn't show here yet, after those: its
  * initials and name greyed, "No longer shown here" or "Not on ScootRadar yet" under the name, and no count or check,
- * as there is nothing to choose. TalkBack reads it as text.
+ * as there is nothing to choose. TalkBack reads it as text. So is one gone from here or on a break, before those, with
+ * "Left this area" or "On a seasonal break" and its [emoji], a waving hand or a snowman, where the others' count is.
  */
 @Composable
-private fun UnshownProviderRow(title: String, initials: String, note: String) {
+private fun UnshownProviderRow(title: String, initials: String, note: String, emoji: String? = null) {
     val colors = scootColors
     Row(
         Modifier
@@ -647,6 +651,7 @@ private fun UnshownProviderRow(title: String, initials: String, note: String) {
             Text(title, style = ScootType.body.weight(IosWeight.medium), color = colors.secondaryText)
             Text(note, style = ScootType.caption, color = colors.secondaryText)
         }
+        if (emoji != null) Text(emoji, style = ScootType.subheadline, maxLines = 1)
     }
 }
 

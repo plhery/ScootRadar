@@ -10,6 +10,7 @@ import com.plhery.scootradar.core.generated.ScooterProvider
 import com.plhery.scootradar.core.model.ScooterFiltering
 import com.plhery.scootradar.core.model.ScooterLanguage
 import com.plhery.scootradar.core.model.ScooterNotYetBrand
+import com.plhery.scootradar.core.model.ScooterProviderAway
 import com.plhery.scootradar.core.model.ScooterProviderEntry
 import com.plhery.scootradar.core.model.ScooterRangeFilter
 import com.plhery.scootradar.core.model.ScooterUnits
@@ -100,7 +101,7 @@ class FiltersScreenshotTest(private val state: FiltersState, private val look: L
 
 /**
  * The sheet's states: at the medium height a phone opens it at, at the large one a short phone does, with filters
- * chosen, with a provider not sharing data, with one no longer shown here, and a brand not shown here yet, where no provider operates, while the scooters are being found, and with
+ * chosen, with a provider not sharing data, with one no longer shown here, and a brand not shown here yet, with ones gone from here or on a break, where no provider operates, while the scooters are being found, and with
  * a minimum range in kilometres and in miles (issue #12), where every app in view gives a range, where three
  * have scooters that only report their battery, and with the parking bays switched off.
  */
@@ -147,6 +148,21 @@ enum class FiltersState(
         entries = listOf(entry(ScooterProvider.Voi, 3), ScooterProviderEntry.unsupported(ScooterProvider.Ryde)),
         shown = 3,
         notYet = listOf(ScooterNotYetBrand(id = "trott", name = "Trott")),
+    ),
+
+    /**
+     * As [Unsupported], with before Ryde a provider gone from here and one on a break, made up: greyed, with a waving
+     * hand or a snowman and no count or check.
+     */
+    Away(
+        detents = listOf(SheetDetent.Large),
+        entries = listOf(
+            entry(ScooterProvider.Voi, 3),
+            ScooterProviderEntry.away(ScooterProviderAway.Departed(ScooterProvider.Bird, city = "Umeå", left = "2026-12-07")),
+            ScooterProviderEntry.away(ScooterProviderAway.OnBreak(ScooterProvider.Spin, city = "Umeå", untilClear = true)),
+            ScooterProviderEntry.unsupported(ScooterProvider.Ryde),
+        ),
+        shown = 3,
     ),
     NoProviders(entries = emptyList(), shown = 0),
     Finding(shown = null),

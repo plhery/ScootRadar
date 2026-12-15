@@ -90,6 +90,7 @@ internal fun ProviderList(
     val kinds = controller.vehicleKinds.collectAsState().value
     val explain = rememberUnsupportedExplainer(controller)
     val explainNotYet = rememberNotYetExplainer(controller)
+    val explainAway = rememberAwayExplainer(controller)
     // The counts roll only in the animation of a new order, as `.numericText()` inside `.animation(value: order)`.
     val order = chips.map { it.provider }
     val lastOrder = remember { arrayOf(order) }
@@ -115,7 +116,16 @@ internal fun ProviderList(
         )
         chips.forEach { entry ->
             key(entry.provider.id) {
-                if (entry.isUnsupported) {
+                val away = entry.away
+                if (away != null) {
+                    UnsupportedProviderListRow(
+                        title = entry.provider.displayName,
+                        accessibilityLabel = away.label,
+                        onClick = { explainAway(away) },
+                        modifier = Modifier.slidesToItsPlace(motion?.animation()),
+                        emoji = away.emoji,
+                    )
+                } else if (entry.isUnsupported) {
                     UnsupportedProviderListRow(
                         title = entry.provider.displayName,
                         accessibilityLabel = entry.unsupportedLabel,
@@ -259,10 +269,17 @@ internal fun ProviderListRow(
 /**
  * The row of a provider ScootRadar no longer shows here, after the others, or of a brand it doesn't show here yet,
  * after those, as its chip in the dock: its dot and name grey, an info symbol in place of its count, and no check, as
- * it is never shown. A tap says why.
+ * it is never shown. A tap says why. So is that of a provider gone from here or on a break, before those, with its
+ * [emoji], a waving hand or a snowman, in place of the symbol.
  */
 @Composable
-internal fun UnsupportedProviderListRow(title: String, accessibilityLabel: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+internal fun UnsupportedProviderListRow(
+    title: String,
+    accessibilityLabel: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    emoji: String? = null,
+) {
     val colors = scootColors
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
@@ -285,7 +302,11 @@ internal fun UnsupportedProviderListRow(title: String, accessibilityLabel: Strin
     ) {
         Box(Modifier.size(10.dp).clip(CircleShape).background(colors.dockQuiet))
         Text(title, Modifier.weight(1f), style = designFont(14.5f, FontWeight.SemiBold), color = colors.dockQuiet)
-        SymbolIcon(Symbols.info, textSymbolSize(13f), colors.dockQuiet)
+        if (emoji != null) {
+            Text(emoji, style = designFont(13f, FontWeight.Normal), maxLines = 1)
+        } else {
+            SymbolIcon(Symbols.info, textSymbolSize(13f), colors.dockQuiet)
+        }
         // Where the others' check is, so that the symbol stands over their counts.
         Box(Modifier.size(scaledMetric(20f, 15f)))
     }

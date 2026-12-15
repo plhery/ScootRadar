@@ -61,6 +61,7 @@ import com.plhery.scootradar.core.model.ScooterFadedCount
 import com.plhery.scootradar.core.model.ScooterLanguage
 import com.plhery.scootradar.core.model.ScooterNotYetBrand
 import com.plhery.scootradar.core.model.ScooterNumberFormat
+import com.plhery.scootradar.core.model.ScooterProviderAway
 import com.plhery.scootradar.core.model.ScooterProviderEntry
 import com.plhery.scootradar.core.model.ScooterVehicleKinds
 import com.plhery.scootradar.core.model.localized
@@ -79,8 +80,8 @@ import com.plhery.scootradar.ui.theme.scootColors
 
 /**
  * "All", then a chip for each provider in view, side by side in a row that scrolls and runs to the edges of the
- * dock, then a grey one for each that ScootRadar no longer shows here, and last a grey one for each brand of [notYet],
- * which it doesn't show here yet. A chip is 40 points to look at in a row that is 44 to touch. When the order changes
+ * dock, then a grey one for each gone from here or on a break, then one for each that ScootRadar no longer shows here,
+ * and last a grey one for each brand of [notYet], which it doesn't show here yet. A chip is 40 points to look at in a row that is 44 to touch. When the order changes
  * the chips slide to their new places.
  */
 @Composable
@@ -98,6 +99,7 @@ internal fun ProviderChips(
     val kinds = controller.vehicleKinds.collectAsState().value
     val explain = rememberUnsupportedExplainer(controller)
     val explainNotYet = rememberNotYetExplainer(controller)
+    val explainAway = rememberAwayExplainer(controller)
     // The counts roll only in the animation of a new order, as `.numericText()` inside `.animation(value: order)`.
     val order = chips.map { it.provider }
     val lastOrder = remember { arrayOf(order) }
@@ -134,7 +136,16 @@ internal fun ProviderChips(
         }
         items(chips, key = { it.provider.id }) { entry ->
             val placement = placement()
-            if (entry.isUnsupported) {
+            val away = entry.away
+            if (away != null) {
+                UnsupportedProviderChip(
+                    title = entry.provider.displayName,
+                    accessibilityLabel = away.label,
+                    onClick = { explainAway(away) },
+                    modifier = placement,
+                    emoji = away.emoji,
+                )
+            } else if (entry.isUnsupported) {
                 UnsupportedProviderChip(
                     title = entry.provider.displayName,
                     accessibilityLabel = entry.unsupportedLabel,
@@ -213,12 +224,35 @@ internal fun rememberNotYetExplainer(controller: ScooterMapController): (Scooter
 }
 
 /**
- * The chip of a provider ScootRadar no longer shows here, after the others, or of a brand it doesn't show here yet,
- * after those: its dot and name grey, an info symbol in place of its count, under a plain grey line where a provider
- * not sharing data has a dashed one. Never chosen and not a filter: a tap says why it isn't shown.
+ * A tap on a provider gone from here or on a seasonal break: the chips' tick, then when it left or when its scooters
+ * are back, in a dialog, as for a provider no longer shown here.
  */
 @Composable
-internal fun UnsupportedProviderChip(title: String, accessibilityLabel: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+internal fun rememberAwayExplainer(controller: ScooterMapController): (ScooterProviderAway) -> Unit {
+    val haptics = LocalHapticFeedback.current
+    return remember(controller, haptics) {
+        { away ->
+            haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+            controller.explainAway(away)
+        }
+    }
+}
+
+/**
+ * The chip of a provider ScootRadar no longer shows here, after the others, or of a brand it doesn't show here yet,
+ * after those: its dot and name grey, an info symbol in place of its count, under a plain grey line where a provider
+ * not sharing data has a dashed one. Never chosen and not a filter: a tap says why it isn't shown. So is that of a
+ * provider gone from here or on a break, before those, with its [emoji], a waving hand or a snowman, in place of the
+ * symbol.
+ */
+@Composable
+internal fun UnsupportedProviderChip(
+    title: String,
+    accessibilityLabel: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    emoji: String? = null,
+) {
     val colors = scootColors
     val shape = SquircleShape(14.dp)
     val interaction = remember { MutableInteractionSource() }
@@ -243,7 +277,11 @@ internal fun UnsupportedProviderChip(title: String, accessibilityLabel: String, 
     ) {
         androidx.compose.foundation.layout.Box(Modifier.size(8.dp).clip(CircleShape).background(colors.dockQuiet))
         Text(title, style = designFont(13f, FontWeight.SemiBold), color = colors.dockQuiet, maxLines = 1)
-        SymbolIcon(Symbols.info, textSymbolSize(12f), colors.dockQuiet)
+        if (emoji != null) {
+            Text(emoji, style = designFont(12f, FontWeight.Normal), maxLines = 1)
+        } else {
+            SymbolIcon(Symbols.info, textSymbolSize(12f), colors.dockQuiet)
+        }
     }
 }
 

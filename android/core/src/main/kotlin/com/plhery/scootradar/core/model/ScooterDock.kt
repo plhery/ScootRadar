@@ -102,6 +102,11 @@ data class ScooterDockSummary(
      */
     val everyProviderNotYet: Boolean = false,
     /**
+     * Only providers gone from here or on a seasonal break run in view, as Bird in Zürich after 7 December 2026: the
+     * notice of those gone, or the season's, explains the empty map, as [everyProviderUnsupported]'s does.
+     */
+    val everyProviderAway: Boolean = false,
+    /**
      * The apps whose scooters are drawn faded in view where they were last seen, in catalogue order: whether new
      * positions of theirs are on their way, and since when they stand there.
      */
@@ -143,7 +148,7 @@ data class ScooterDockSummary(
         // wide view leaves idle: the line says so rather than "Live" over them.
         ScooterDockStatus.LastSeen.of(fadedApps)?.let { return it }
         // "Live", or an age, would be of no scooters at all.
-        if (everyProviderDown || everyProviderUnsupported || everyProviderNotYet) return null
+        if (everyProviderDown || everyProviderUnsupported || everyProviderNotYet || everyProviderAway) return null
 
         if (age < ScooterDockStatus.liveWindow) return ScooterDockStatus.Live
         if (age < 3_600) return ScooterDockStatus.UpdatedMinutesAgo((age / 60).toInt())
@@ -390,6 +395,13 @@ sealed interface ScooterDockNotice {
      */
     data class NotYet(val brands: List<ScooterNotYetBrand>) : ScooterDockNotice
 
+    /**
+     * Only providers gone from here run in view, perhaps beside others on a break (meta.departed): named, with the town
+     * of one; never empty. Of those on a break the season's notice speaks, and where a provider ScootRadar shows
+     * operates in view, their greyed chips alone say it, as on the website (departedNotice in dockModel.ts).
+     */
+    data class Departed(val providers: List<ScooterProviderAway.Departed>) : ScooterDockNotice
+
     data class Truncated(val shown: Int, val total: Int) : ScooterDockNotice
 
     data object ParkingUnavailable : ScooterDockNotice
@@ -404,7 +416,7 @@ sealed interface ScooterDockNotice {
             is Curfew -> "moon.fill"
             is Season -> "calendar"
             // Not trouble with the data: ScootRadar's own choice, which the chip's tap explains.
-            is Unsupported, is NotYet -> "info.circle"
+            is Unsupported, is NotYet, is Departed -> "info.circle"
             else -> "exclamationmark.triangle"
         }
 
@@ -458,6 +470,15 @@ sealed interface ScooterDockNotice {
                 2 -> stringFormat(localized("ScootRadar doesn’t show %1\$@ or %2\$@ here yet."), brands[0].name, brands[1].name)
                 else -> localized("ScootRadar doesn’t show some providers here yet.")
             }
+            is Departed -> when (providers.size) {
+                1 -> stringFormat(localized("%1\$@ has left %2\$@."), providers[0].provider.displayName, providers[0].city)
+                2 -> stringFormat(
+                    localized("%1\$@ and %2\$@ have left this area."),
+                    providers[0].provider.displayName,
+                    providers[1].provider.displayName,
+                )
+                else -> localized("Some providers have left this area.")
+            }
             is Truncated -> stringFormat(
                 localized("Showing %1\$@ of %2\$@ — zoom in to see all"),
                 shown.formatted(ScooterLanguage.current.locale),
@@ -475,7 +496,8 @@ sealed interface ScooterDockNotice {
          * closed: they say when it opens again. With Parking spots off in the Filters, the map shows no bays, and
          * nothing is said of them, as on the website (dockModel.ts). [everyUnsupported] are the providers ScootRadar no
          * longer shows here where no other operates in view, named after those down, and [everyNotYet] the brands it
-         * doesn't show here yet where no provider it shows operates in view, named after them.
+         * doesn't show here yet where no provider it shows operates in view, named after them, then [everyDeparted] the
+         * providers gone from here where no provider it shows operates in view.
          */
         fun notices(
             curfew: RentalCurfew.Active? = null,
@@ -487,6 +509,7 @@ sealed interface ScooterDockNotice {
             parking: Boolean = true,
             everyUnsupported: List<ScooterProvider> = emptyList(),
             everyNotYet: List<ScooterNotYetBrand> = emptyList(),
+            everyDeparted: List<ScooterProviderAway.Departed> = emptyList(),
         ): List<ScooterDockNotice> {
             val notices = mutableListOf<ScooterDockNotice>()
             if (curfew != null) notices += Curfew(curfew)
@@ -502,6 +525,7 @@ sealed interface ScooterDockNotice {
             }
             if (everyUnsupported.isNotEmpty()) notices += Unsupported(everyUnsupported)
             if (everyNotYet.isNotEmpty()) notices += NotYet(everyNotYet)
+            if (everyDeparted.isNotEmpty()) notices += Departed(everyDeparted)
             if (metadata.truncated) {
                 notices += Truncated(shown = shownCount, total = metadata.totalVehicles ?: shownCount)
             }

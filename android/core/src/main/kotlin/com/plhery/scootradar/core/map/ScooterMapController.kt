@@ -22,6 +22,7 @@ import com.plhery.scootradar.core.model.RidePriceEstimator
 import com.plhery.scootradar.core.model.RidePriceQuote
 import com.plhery.scootradar.core.model.Scooter
 import com.plhery.scootradar.core.model.ScooterAppearance
+import com.plhery.scootradar.core.model.ScooterAwayExplanation
 import com.plhery.scootradar.core.model.ScooterBikeStation
 import com.plhery.scootradar.core.model.ScooterCatalog
 import com.plhery.scootradar.core.model.ScooterCity
@@ -44,6 +45,7 @@ import com.plhery.scootradar.core.model.ScooterMapLook
 import com.plhery.scootradar.core.model.ScooterMapStart
 import com.plhery.scootradar.core.model.ScooterNotYetBrand
 import com.plhery.scootradar.core.model.ScooterNotYetExplanation
+import com.plhery.scootradar.core.model.ScooterProviderAway
 import com.plhery.scootradar.core.model.ScooterParking
 import com.plhery.scootradar.core.model.ScooterRangeFilter
 import com.plhery.scootradar.core.model.ScooterRefreshPolicy
@@ -315,6 +317,19 @@ class ScooterMapController(
 
     /** The ids of the brands whose greyed chip this launch has counted as shown (not_yet_view, once each). */
     private val notYetChipsCounted = mutableSetOf<String>()
+
+    /**
+     * Why a provider gone from here, or on a seasonal break, has no scooters here, as a tap on its greyed chip asks
+     * ([explainAway]), until it is dismissed; null while none is asked.
+     */
+    private val _awayExplanation = MutableStateFlow<ScooterAwayExplanation?>(null)
+    val awayExplanation: StateFlow<ScooterAwayExplanation?> = _awayExplanation.asStateFlow()
+
+    /**
+     * The greyed chips of providers away this launch has counted as shown, by their counter and provider
+     * (departed_view or on_break_view, once each).
+     */
+    private val awayChipsCounted = mutableSetOf<Pair<String, ScooterProvider>>()
 
     /**
      * How far a full battery takes, at the least, each app's scooters in view that report a battery and no range, in
@@ -1485,6 +1500,33 @@ class ScooterMapController(
     /** That explanation's OK, or its window dismissed. */
     fun dismissNotYetExplanation() {
         _notYetExplanation.value = null
+    }
+
+    /**
+     * The dock shows the greyed chips of these providers, gone from here or on a break ([awayProviders]): each is counted
+     * the first time this launch shows it so (departed_view or on_break_view, with the provider), as the website counts
+     * them.
+     */
+    fun awayChipsShown(away: List<ScooterProviderAway>) {
+        for (entry in away) {
+            if (!awayChipsCounted.add(entry.viewEvent to entry.provider)) continue
+            analytics?.track(entry.viewEvent, provider = entry.provider.rawValue)
+        }
+    }
+
+    /**
+     * A tap on the greyed chip of a provider gone from here or on a break: what it changes is nothing on the map, but the
+     * explanation, which says when it left or when its scooters are back (departed_open or on_break_open, with the
+     * provider, at each tap).
+     */
+    fun explainAway(away: ScooterProviderAway) {
+        analytics?.track(away.openEvent, provider = away.provider.rawValue)
+        _awayExplanation.value = ScooterAwayExplanation(away)
+    }
+
+    /** That explanation's OK, or its window dismissed. */
+    fun dismissAwayExplanation() {
+        _awayExplanation.value = null
     }
 
     fun resetFilters() {

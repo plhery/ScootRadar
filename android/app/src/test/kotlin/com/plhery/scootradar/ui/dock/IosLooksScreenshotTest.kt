@@ -50,8 +50,8 @@ import java.util.TimeZone
 
 /**
  * The phone's screen with Increase Contrast on (UI-186), with a glass control half-way into its swell under a finger
- * (UI-211), with the card's price menu open (UI-404), and with the explanation of a provider no longer shown here, and
- * of a brand not shown here yet: light and dark, at font scale 1.0 and 2.0, as DockScreenshotTest takes the dock.
+ * (UI-211), with the card's price menu open (UI-404), and with the explanation of a provider no longer shown here, of
+ * a brand not shown here yet, and of a provider gone from here: light and dark, at font scale 1.0 and 2.0, as DockScreenshotTest takes the dock.
  */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -174,6 +174,17 @@ enum class IosLook(val state: DockState, val increasedContrast: Boolean = false)
         @OptIn(ExperimentalRoborazziApi::class)
         override fun take(compose: ComposeContentTestRule, name: String) {
             compose.onNode(hasContentDescription("Trott: not on ScootRadar yet") and hasClickAction()).performClick()
+            compose.waitForIdle()
+            compose.putFramesOnSurfaces()
+            captureScreenRoboImage("src/test/screenshots/$name.png", roborazziOptions = screenshotOptions)
+        }
+    },
+
+    /** A gone provider's greyed chip tapped: the day it left, over the screen, and OK. */
+    DepartedExplanation(DockState.EveryProviderDeparted) {
+        @OptIn(ExperimentalRoborazziApi::class)
+        override fun take(compose: ComposeContentTestRule, name: String) {
+            compose.onNode(hasContentDescription("Bird: left this area") and hasClickAction()).performClick()
             compose.waitForIdle()
             compose.putFramesOnSurfaces()
             captureScreenRoboImage("src/test/screenshots/$name.png", roborazziOptions = screenshotOptions)

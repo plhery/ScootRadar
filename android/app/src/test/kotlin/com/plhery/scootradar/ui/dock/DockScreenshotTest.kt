@@ -23,6 +23,7 @@ import com.plhery.scootradar.core.model.ScooterLanguage
 import com.plhery.scootradar.core.model.ScooterLoadIssue
 import com.plhery.scootradar.core.model.ScooterNotYetBrand
 import com.plhery.scootradar.core.model.ScooterParking
+import com.plhery.scootradar.core.model.ScooterProviderAway
 import com.plhery.scootradar.core.model.ScooterResponse
 import com.plhery.scootradar.core.model.ScooterRentalURIs
 import com.plhery.scootradar.core.model.ScooterResponseMetadata
@@ -260,6 +261,33 @@ enum class DockState {
             notYet = listOf(TROTT),
         )
     },
+
+    /**
+     * Umeå where Bird has left (made up, as Bird left Zürich on 7 December 2026) and no provider ScootRadar shows runs:
+     * no scooters, the notice that says so, and its greyed chip with a waving hand, rather than the closest cities.
+     */
+    EveryProviderDeparted {
+        override fun make(controllers: TestControllers, clock: TestClock): ScooterMapController =
+            umea(controllers, clock, vehicles = emptyList(), unsupported = emptyList(), departed = listOf(BIRD_LEFT))
+    },
+
+    /**
+     * Voi's scooters in Umeå, then Bird's greyed chip, gone, with a waving hand, Spin's, on a break, with a snowman
+     * (both made up), then Ryde's grey chip, with no notice.
+     */
+    AwayBesideOthers {
+        override fun make(controllers: TestControllers, clock: TestClock): ScooterMapController = umea(
+            controllers,
+            clock,
+            vehicles = listOf(
+                scooter(id = "a", provider = "voi", latitude = 63.8260, longitude = 20.2635),
+                scooter(id = "b", provider = "voi", latitude = 63.8252, longitude = 20.2622),
+                scooter(id = "c", provider = "voi", latitude = 63.8264, longitude = 20.2618),
+            ),
+            departed = listOf(BIRD_LEFT),
+            onBreak = listOf(SPIN_BREAK),
+        )
+    },
     ;
 
     val fileName: String get() = name.replaceFirstChar { it.lowercase() }
@@ -277,7 +305,8 @@ enum class DockState {
 
     /**
      * A controller loaded over Umeå's centre with [vehicles], whose answer says Ryde is no longer shown there, unless
-     * [unsupported] says otherwise, and names the brands of [notYet] as not shown there yet.
+     * [unsupported] says otherwise, names the brands of [notYet] as not shown there yet, and the providers of
+     * [departed] and [onBreak] as gone from there or on a break.
      */
     protected fun umea(
         controllers: TestControllers,
@@ -285,6 +314,8 @@ enum class DockState {
         vehicles: List<Scooter>,
         unsupported: List<String> = listOf("ryde"),
         notYet: List<ScooterNotYetBrand> = emptyList(),
+        departed: List<ScooterProviderAway.Departed> = emptyList(),
+        onBreak: List<ScooterProviderAway.OnBreak> = emptyList(),
     ): ScooterMapController {
         val api = StubScooterAPI(
             ScooterResponse(
@@ -296,6 +327,8 @@ enum class DockState {
                     expiresAt = iso(clock.now.addingTimeInterval(300.0)),
                     unsupported = unsupported,
                     notYet = notYet,
+                    departed = departed,
+                    onBreak = onBreak,
                 ),
             ),
         )
@@ -310,7 +343,7 @@ enum class DockState {
         get() = when (this) {
             Finding -> "finding"
             Summary, Nearest, ProviderChosen, RefreshFailed, EveryProviderUnsupported, UnsupportedBesideOthers,
-            EveryProviderNotYet, NotYetBesideOthers,
+            EveryProviderNotYet, NotYetBesideOthers, EveryProviderDeparted, AwayBesideOthers,
             -> "summary"
             FiltersHideEverything -> "filtersHideEverything"
             OutOfDate -> "outOfDate"
@@ -323,6 +356,10 @@ enum class DockState {
 
 /** A brand no build of the app knows, which ScootRadar doesn't show yet: made up for the pictures. */
 private val TROTT = ScooterNotYetBrand(id = "trott", name = "Trott")
+
+/** Bird gone from Umeå, and Spin on a break there until the streets are clear: made up for the pictures. */
+private val BIRD_LEFT = ScooterProviderAway.Departed(ScooterProvider.Bird, city = "Umeå", left = "2026-12-07")
+private val SPIN_BREAK = ScooterProviderAway.OnBreak(ScooterProvider.Spin, city = "Umeå", untilClear = true)
 
 /** The first load over Zürich's centre at a street's zoom. */
 private fun load(model: ScooterMapController, api: StubScooterAPI, controllers: TestControllers) {
