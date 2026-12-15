@@ -1059,8 +1059,13 @@ cache's reader at 00:22 UTC on 7 December: 1,749 bikes at 642 stations in 36 are
   The Czech breaks are those of each town's page on nextbikeczech.com ("Provoz: 1. 3. – 30. 11. 2026"), read on 7
   December 2026; `until` is the day the 2026 season began, the 2027 one not being published. Frýdek-Místek 1
   December to 1 March; Dvůr Králové nad Labem 21 December to 20 March; Hranice 16 December to 15 April; Lipník nad
-  Bečvou 16 December to 15 March; Uničov and Litovel 16 December to 15 May; and from 1 January Jičín, Přerov and
-  Kladno to 1 March, Otrokovice to 2 March, Zlín to 1 April and Kyjov to 30 April. The 22 Czech systems whose period
+  Bečvou 16 December to 15 March; Uničov and Litovel 16 December to 15 May; and from 1 January Jičín and Přerov to
+  1 March, Otrokovice to 2 March, Zlín to 1 April and Kyjov to 30 April. Kladno's break is 14 December to 1 March:
+  its page still says "1. 3. – 31. 12. 2026", but nextbike took its bikes in on 14 December 2026 (its feed answers
+  404 from 20:30 UTC, and on 15 December nextbike's map lists no town for it, the nightly catalog check naming it
+  gone), as it did about 17 December 2025 by Kladno's news of 3 December 2025 ("Sdílená kola si na Kladně dají před
+  Vánocemi pauzu", vasekladno.cz: back on 1 March 2026). The others of 1 January were all on nextbike's map on 15
+  December. The 22 Czech systems whose period
   had ended by 7 December list no town on nextbike's map that day, and Kolín no bike. All year by their pages: Praha,
   Brno, Ostrava, Hradec Králové, Mladá Boleslav, Beroun, Krnov, Uherské Hradiště, Třebíč, Hodonín. Piešťany
   (`nextbike_sk_zu`): nextbike Slovakia ends the Trnava region's season on 15 December and names no day for the
