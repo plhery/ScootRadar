@@ -39,6 +39,12 @@ none until riders update. The use counters are `departed_view`,
 
 Add an area under its provider in `data/departed-providers.json` with `left`
 (the day the scooters went, `YYYY-MM-DD`), `checked`, a `source` (https), the
-town's `bounds` (the feed's service area), and a short `note`. Leave its feed
-in the catalogs until its month is over, then take both out (see
+town's `bounds` (the feed's service area), and a short `note`. Its feed can
+leave the catalogs at once, as Bird's seven empty Italian and Spanish feeds
+did on 16 December 2026: the waving hand and `meta.departed` come from this
+file, not from the catalogs. Where the town then leaves the map's towns, as
+Getafe did, the answer for a view outside coverage carries `meta.departed`
+too, and the website and the apps list the operator as gone there rather
+than sending the rider to the closest towns. Take the area out of the file
+once its month is over (see
 [coverage gaps](coverage-gaps.md#dates-to-check-again)).
