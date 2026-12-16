@@ -38,17 +38,26 @@ struct ScooterLiveCatalogStore: Sendable {
         try? FileManager.default.removeItem(at: file)
     }
 
-    /// When the app last asked for the file, whatever came of it.
-    func lastAttempt() -> Date? {
-        (try? Data(contentsOf: attemptFile))
-            .flatMap { String(data: $0, encoding: .utf8) }
-            .flatMap(Double.init)
-            .map(Date.init(timeIntervalSince1970:))
+    /// An ask the website answered, and the build that asked.
+    struct Attempt: Equatable, Sendable {
+        let date: Date
+        let build: String
     }
 
-    func noteAttempt(at date: Date) {
+    /// When the website last answered an ask (a 304, or a file, one that failed the checks included), and from which
+    /// build.
+    func lastAttempt() -> Attempt? {
+        guard let text = (try? Data(contentsOf: attemptFile)).flatMap({ String(data: $0, encoding: .utf8) }) else {
+            return nil
+        }
+        let parts = text.split(separator: " ", maxSplits: 1)
+        guard let first = parts.first, let seconds = Double(first) else { return nil }
+        return Attempt(date: Date(timeIntervalSince1970: seconds), build: parts.count > 1 ? String(parts[1]) : "")
+    }
+
+    func noteAttempt(_ attempt: Attempt) {
         try? makeDirectory()
-        try? Data(String(date.timeIntervalSince1970).utf8).write(to: attemptFile, options: .atomic)
+        try? Data("\(attempt.date.timeIntervalSince1970) \(attempt.build)".utf8).write(to: attemptFile, options: .atomic)
     }
 
     /// The directory, out of backups: what is in it is too.
@@ -63,7 +72,8 @@ struct ScooterLiveCatalogStore: Sendable {
 
 /// Asks the website for the live catalog, at most once every 6 hours, with the ETag of the copy kept, and keeps a new
 /// one that passes the checks for the next launch: the catalog in use (ScooterCatalog.current) never changes while
-/// the app runs. A failure is silent.
+/// the app runs. A failure is silent, and the next launch asks again; a new build asks at once (as Android's
+/// LiveCatalogUpdater).
 actor ScooterLiveCatalogUpdater {
     static let interval: TimeInterval = 6 * 60 * 60
 
@@ -86,46 +96,63 @@ actor ScooterLiveCatalogUpdater {
 
     private let api: any ScooterAPIClient
     private let store: ScooterLiveCatalogStore?
+    private let build: String
     private let now: @Sendable () -> Date
     private var asking = false
+    /// When this process last asked, whatever came of it.
+    private var askedAt: Date?
 
-    /// The app's: the website, the copy in Application Support and the clock. Tests give their own.
+    /// The app's: the website, the copy in Application Support, the build number and the clock. Tests give their own.
     init(
         api: any ScooterAPIClient = ScooterAPI(),
         store: ScooterLiveCatalogStore? = .standard,
+        build: String = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "",
         now: @escaping @Sendable () -> Date = { Date() }
     ) {
         self.api = api
         self.store = store
+        self.build = build
         self.now = now
     }
 
-    /// Asks for the file if the last ask was 6 hours ago or more, or is in the future of a clock set back.
+    /// Asks for the file unless this process asked less than 6 hours ago, or the website answered this build less than
+    /// 6 hours ago. A clock set back before either asks again.
     func refreshIfDue() async -> Outcome {
         guard let store, !asking else { return .notDue }
         let time = now()
-        if let last = store.lastAttempt(), last <= time, time.timeIntervalSince(last) < Self.interval { return .notDue }
-        // Noted before asking: an ask that never ends, or the app closed meanwhile, waits 6 hours as one that fails.
-        store.noteAttempt(at: time)
+        // This process waits 6 hours after any ask, whatever came of it.
+        if let askedAt, askedAt <= time, time.timeIntervalSince(askedAt) < Self.interval { return .notDue }
+        // Across launches only an answer counts: after a failure the next launch asks again, and a new build at once.
+        if let last = store.lastAttempt(), last.build == build, last.date <= time,
+           time.timeIntervalSince(last.date) < Self.interval {
+            return .notDue
+        }
+        askedAt = time
         asking = true
         defer { asking = false }
+        let answered = ScooterLiveCatalogStore.Attempt(date: time, build: build)
 
         let saved = store.read()
         let download: ScooterLiveCatalogDownload
         do {
-            guard let served = try await api.liveCatalog(ifNoneMatch: saved?.etag) else { return .notModified }
+            guard let served = try await api.liveCatalog(ifNoneMatch: saved?.etag) else {
+                store.noteAttempt(answered)
+                return .notModified
+            }
             download = served
         } catch {
             return .failed
         }
         if download.data == saved?.data {
             try? store.save(download.data, etag: download.etag)
+            store.noteAttempt(answered)
             return .unchanged
         }
         let snapshot: ScooterCatalogSnapshot
         do {
             snapshot = try ScooterLiveCatalog.snapshot(from: download.data)
         } catch {
+            store.noteAttempt(answered)
             return .invalid
         }
         do {
@@ -133,6 +160,7 @@ actor ScooterLiveCatalogUpdater {
         } catch {
             return .failed
         }
+        store.noteAttempt(answered)
         return .saved(brands: snapshot.liveProviders.count)
     }
 

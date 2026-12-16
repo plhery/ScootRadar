@@ -431,18 +431,19 @@ final class ScooterLiveCatalogTests: XCTestCase {
         XCTAssertNil(store.read()?.etag)
         let excluded = try store.directory.resourceValues(forKeys: [.isExcludedFromBackupKey]).isExcludedFromBackup
         XCTAssertEqual(excluded, true)
-        let time = Date(timeIntervalSince1970: 1_797_000_000.5)
-        store.noteAttempt(at: time)
-        XCTAssertEqual(store.lastAttempt(), time)
+        let attempt = ScooterLiveCatalogStore.Attempt(date: Date(timeIntervalSince1970: 1_797_000_000.5), build: "4012")
+        store.noteAttempt(attempt)
+        XCTAssertEqual(store.lastAttempt(), attempt)
         store.discard()
         XCTAssertNil(store.read())
-        XCTAssertEqual(store.lastAttempt(), time)
+        XCTAssertEqual(store.lastAttempt(), attempt)
         XCTAssertTrue(ScooterLiveCatalogStore.standard?.directory.path.contains("Application Support") == true)
     }
 
     // MARK: - The fetch
 
-    /// At most once every 6 hours, whatever came of the last ask, with the ETag of the copy kept; a 304 keeps it.
+    /// At most once every 6 hours in a process, whatever came of its last ask, and across launches once every 6 hours
+    /// the website answered this build; with the ETag of the copy kept, and a 304 keeps it.
     func testTheFileIsAskedForAtMostEvery6HoursWithItsETag() async throws {
         let clock = CatalogTestClock(Date(timeIntervalSince1970: 1_797_000_000))
         let store = temporaryStore()
@@ -469,7 +470,7 @@ final class ScooterLiveCatalogTests: XCTestCase {
         XCTAssertEqual(store.read()?.data, data)
         XCTAssertEqual(store.read()?.etag, "\"one\"")
 
-        // A failure counts as an ask.
+        // A failure makes this process wait, but not the next launch.
         clock.advance(by: 6 * 60 * 60)
         await api.answer(.failure)
         let failed = await updater.refreshIfDue()
@@ -477,15 +478,25 @@ final class ScooterLiveCatalogTests: XCTestCase {
         let afterFailure = await updater.refreshIfDue()
         XCTAssertEqual(afterFailure, .notDue)
         XCTAssertEqual(store.read()?.data, data)
+        let relaunched = ScooterLiveCatalogUpdater(api: api, store: store, now: { clock.now })
+        await api.answer(.served(data, etag: "\"two\""))
+        let afterRelaunch = await relaunched.refreshIfDue()
+        XCTAssertEqual(afterRelaunch, .unchanged)
+        XCTAssertEqual(store.read()?.etag, "\"two\"")
+        let relaunchedAgain = await ScooterLiveCatalogUpdater(api: api, store: store, now: { clock.now }).refreshIfDue()
+        XCTAssertEqual(relaunchedAgain, .notDue)
 
         // A clock set back before the last ask asks again.
         clock.advance(by: -60)
-        await api.answer(.served(data, etag: "\"two\""))
-        let setBack = await updater.refreshIfDue()
-        XCTAssertEqual(setBack, .unchanged)
-        XCTAssertEqual(store.read()?.etag, "\"two\"")
+        await api.answer(.notModified)
+        let setBack = await relaunched.refreshIfDue()
+        XCTAssertEqual(setBack, .notModified)
+
+        // A new build asks at once.
+        let updated = await ScooterLiveCatalogUpdater(api: api, store: store, build: "next", now: { clock.now }).refreshIfDue()
+        XCTAssertEqual(updated, .notModified)
         asked = await api.etagsAsked()
-        XCTAssertEqual(asked, [nil, "\"one\"", "\"one\"", "\"one\""])
+        XCTAssertEqual(asked, [nil, "\"one\"", "\"one\"", "\"one\"", "\"two\"", "\"two\""])
     }
 
     /// A file that fails the checks is not kept: the copy kept stays.
