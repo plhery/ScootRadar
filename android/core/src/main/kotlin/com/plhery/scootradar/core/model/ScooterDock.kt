@@ -179,10 +179,11 @@ sealed interface ScooterDockStatus {
                 if (apps == null) {
                     return Delayed(showing = showing).takeIf { at.timeIntervalSince(showing) >= ScooterDockStatus.delayedAfter }
                 }
+                val catalogue = ScooterProvider.entries
                 val late = apps.map { (provider, seenAt) -> provider to minOf(seenAt, at) }
                     .filter { (_, seenAt) -> at.timeIntervalSince(seenAt) >= ScooterDockStatus.delayedAfter }
                     // Oldest first, then in catalogue order.
-                    .sortedWith(compareBy<Pair<ScooterProvider, Instant>> { it.second }.thenBy { it.first.ordinal })
+                    .sortedWith(compareBy<Pair<ScooterProvider, Instant>> { it.second }.thenBy { catalogue.indexOf(it.first) })
                 val (provider, oldest) = late.firstOrNull() ?: return null
                 return Delayed(showing = oldest, provider = provider.takeIf { late.size == 1 })
             }

@@ -819,15 +819,19 @@ function swiftCityZonesData() {
 const kotlinCase = key => key.replace(/(?:^|_)([a-z0-9])/g, (_, letter) => letter.toUpperCase());
 const kotlinString = value => JSON.stringify(value).replace(/\$/g, '\\$');
 
+// From release 1.5.12 the provider is a class, not an enum: the live catalog adds the brands of keys the app was not
+// built with (docs/live-catalog.md, android/core's LiveCatalog.kt), so entries, fromRawValue, forSystemID and
+// swissProviders read the catalog the app runs with, which LiveCatalog installs once as the app starts.
 function kotlinCatalog() {
   const names = new Set(providers.map(provider => kotlinCase(provider.key)));
   if (names.size !== providers.length) throw new Error('Two providers share a Kotlin name');
   const list = values => values.map(kotlinString).join(', ');
   const entries = providers.map(provider => (
-    `    ${kotlinCase(provider.key)}(${kotlinString(provider.key)}, ${kotlinString(provider.name)}, ` +
+    `        val ${kotlinCase(provider.key)}: ScooterProvider = ScooterProvider(${kotlinString(provider.key)}, ${kotlinString(provider.name)}, ` +
     `${kotlinString(provider.initial)}, 0xFF${provider.color.slice(1).toUpperCase()}, ` +
-    `${provider.app ? `OperatorApp(${[provider.app.link, provider.app.googlePlayId].filter(value => value !== undefined).map(kotlinString).join(', ')})` : 'null'}),`
+    `${provider.app ? `OperatorApp(${[provider.app.link, provider.app.googlePlayId].filter(value => value !== undefined).map(kotlinString).join(', ')})` : 'null'})`
   )).join('\n');
+  const bundled = providers.map(provider => `            ${kotlinCase(provider.key)},`).join('\n');
   const matchers = matcherOrder.map(provider => (
     `            SystemIDMatcher(${kotlinCase(provider.key)}, listOf(${list(provider.systemIds?.exact ?? [])}), ` +
     `listOf(${list(provider.systemIds?.prefixes ?? [])})),`
@@ -838,18 +842,31 @@ function kotlinCatalog() {
 
 package com.plhery.scootradar.core.generated
 
-enum class ScooterProvider(
+import com.plhery.scootradar.core.model.LiveCatalog
+
+/**
+ * An operator: one the app was built with, a value of the companion under the iPhone's name in Kotlin's casing
+ * (BoltHopp), or one the live catalog added since (docs/live-catalog.md), which [fromRawValue] and [entries] give.
+ * Two are the same operator when their keys are. A key the app was built with keeps its bundled name, initials,
+ * colour and app whatever the live catalog says.
+ */
+class ScooterProvider private constructor(
     val rawValue: String,
     val displayName: String,
     val shortName: String,
     /** 0xAARRGGBB. */
     val color: Long,
     val app: OperatorApp?,
+    /** Whether the live catalog added it: a brand of a key the app was not built with. */
+    val isLive: Boolean = false,
 ) {
-${entries}
-    ;
-
     val id: String get() = rawValue
+
+    override fun equals(other: Any?): Boolean = this === other || (other is ScooterProvider && other.rawValue == rawValue)
+
+    override fun hashCode(): Int = rawValue.hashCode()
+
+    override fun toString(): String = rawValue
 
     /**
      * The operator's app, for scooters whose feed gives no link: a link to a site's root that its app
@@ -858,27 +875,45 @@ ${entries}
      */
     data class OperatorApp(val link: String, val googlePlayId: String? = null)
 
-    private class SystemIDMatcher(val provider: ScooterProvider, val exact: List<String>, val prefixes: List<String>)
+    /** The feed or system IDs of a provider: exactly these, or any starting with one of the prefixes. */
+    internal class SystemIDMatcher(val provider: ScooterProvider, val exact: List<String>, val prefixes: List<String>) {
+        fun matches(normalized: String): Boolean = normalized in exact || prefixes.any { normalized.startsWith(it) }
+    }
 
     companion object {
-        /** The providers the Swiss open data names; the others run scooters only abroad. */
-        val swissProviders: List<ScooterProvider> = listOf(${swiss})
+${entries}
 
-        private val systemIDMatchers: List<SystemIDMatcher> by lazy {
+        /** The providers the app was built with, in data/providers.json's order. */
+        internal val bundled: List<ScooterProvider> = listOf(
+${bundled}
+        )
+
+        /** The providers the app was built with that the Swiss open data names. */
+        internal val bundledSwiss: List<ScooterProvider> = listOf(${swiss})
+
+        /** The feed IDs of the providers the app was built with, the longest prefix first. */
+        internal val bundledMatchers: List<SystemIDMatcher> by lazy {
             listOf(
 ${matchers}
             )
         }
 
-        fun fromRawValue(rawValue: String): ScooterProvider? = entries.firstOrNull { it.rawValue == rawValue }
+        /** A brand the live catalog adds, of a key the app was not built with (LiveCatalog). */
+        internal fun live(rawValue: String, displayName: String, shortName: String, color: Long, app: OperatorApp?): ScooterProvider {
+            require(bundled.none { it.rawValue == rawValue }) { "$rawValue is built in" }
+            return ScooterProvider(rawValue, displayName, shortName, color, app, isLive = true)
+        }
+
+        /** Every provider: those the app was built with, in their order, then those the live catalog added, in its. */
+        val entries: List<ScooterProvider> get() = LiveCatalog.session.providers
+
+        /** The providers the Swiss open data names; the others run scooters only abroad. */
+        val swissProviders: List<ScooterProvider> get() = LiveCatalog.session.swissProviders
+
+        fun fromRawValue(rawValue: String): ScooterProvider? = LiveCatalog.session.provider(rawValue)
 
         /** The provider behind a feed or system ID such as "lime_zurich", like providerKeyForSystemId on the web. */
-        fun forSystemID(systemID: String): ScooterProvider? {
-            val normalized = systemID.lowercase()
-            return systemIDMatchers.firstOrNull { matcher ->
-                normalized in matcher.exact || matcher.prefixes.any { normalized.startsWith(it) }
-            }?.provider
-        }
+        fun forSystemID(systemID: String): ScooterProvider? = LiveCatalog.session.forSystemID(systemID)
     }
 }
 `;

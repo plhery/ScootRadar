@@ -119,6 +119,9 @@ tasks.test {
         iosModels.resolve("TimeZones.generated.swift"),
         iosModels.resolve("ScooterModels.swift"),
     ).withPropertyName("iosModels")
+    // LiveCatalogTest reads the website's live catalog and checks its rental-link rules against the website's.
+    inputs.files(repo.resolve("public/catalog/v1.json"), repo.resolve("scripts/rental-links.mjs"))
+        .withPropertyName("liveCatalog")
     // SourceCharactersTest reads every module's sources.
     inputs.files(fileTree(rootDir) { include("*.kts", "gradle/*.toml", "*/*.kts", "*/src/**") })
         .withPropertyName("androidSources")

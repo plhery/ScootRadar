@@ -2,6 +2,8 @@ package com.plhery.scootradar.core.api
 
 import com.plhery.scootradar.core.generated.ScooterAPIResponsePayload
 import com.plhery.scootradar.core.model.GeoBounds
+import com.plhery.scootradar.core.model.LiveCatalog
+import com.plhery.scootradar.core.model.LiveCatalogDownload
 import com.plhery.scootradar.core.model.ScooterResponse
 import com.plhery.scootradar.core.model.ScooterVehicleKinds
 import com.plhery.scootradar.core.model.ScooterZoneArea
@@ -69,6 +71,12 @@ interface ScooterAPIClient {
      * (docs/city-zone-downloads.md). A client that knows none has no city's to download.
      */
     suspend fun cityZoneFile(name: String): ByteArray = throw ScooterAPIError.HttpStatus(404)
+
+    /**
+     * The live catalog, /catalog/v1.json (docs/live-catalog.md), asked for with the ETag of the copy the app has: null
+     * when the server says it is that copy still (304). A client that knows none has none to give.
+     */
+    suspend fun liveCatalog(etag: String?): LiveCatalogDownload? = throw ScooterAPIError.HttpStatus(404)
 }
 
 class ScooterAPI(
@@ -172,6 +180,24 @@ class ScooterAPI(
 
     /** A static file of the website: the same for everyone, it asks with no coordinates. */
     override suspend fun cityZoneFile(name: String): ByteArray = get("zones/v1/$name", emptyList()).body
+
+    /**
+     * A static file of the website too, asked for with no coordinates, and with the ETag of the copy the app has: the
+     * website answers 304, with nothing, while it is the same (Cache-Control: max-age=0, must-revalidate).
+     */
+    override suspend fun liveCatalog(etag: String?): LiveCatalogDownload? {
+        val request = Request.Builder()
+            .url(baseURL.newBuilder().addPathSegments(LiveCatalog.path).build())
+            .header("Accept", "application/json")
+            .apply {
+                // OkHttp refuses a value with a line break or beyond ASCII: the file is then asked for whole.
+                if (etag != null) runCatching { header("If-None-Match", etag) }
+            }
+            .build()
+        val response = exchange(request)
+        if (response.code == 304) return null
+        return LiveCatalogDownload(checked(response).body, etag = response.headers["ETag"])
+    }
 
     /**
      * The server's challenge for a pass (ScooterPasses), good for 5 minutes from this network. The app names itself: the

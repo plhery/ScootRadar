@@ -1,10 +1,10 @@
 package com.plhery.scootradar.core.map
 
 import com.plhery.scootradar.core.api.ScooterAPIError
-import com.plhery.scootradar.core.generated.ScooterProvider.Bird
-import com.plhery.scootradar.core.generated.ScooterProvider.Dott
-import com.plhery.scootradar.core.generated.ScooterProvider.Lime
-import com.plhery.scootradar.core.generated.ScooterProvider.Voi
+import com.plhery.scootradar.core.generated.ScooterProvider.Companion.Bird
+import com.plhery.scootradar.core.generated.ScooterProvider.Companion.Dott
+import com.plhery.scootradar.core.generated.ScooterProvider.Companion.Lime
+import com.plhery.scootradar.core.generated.ScooterProvider.Companion.Voi
 import com.plhery.scootradar.core.model.AppleMapStyle
 import com.plhery.scootradar.core.model.GeoPoint
 import com.plhery.scootradar.core.model.MapDestination

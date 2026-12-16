@@ -1,9 +1,9 @@
 package com.plhery.scootradar.core.model
 
 import com.plhery.scootradar.core.generated.ScooterProvider
-import com.plhery.scootradar.core.generated.ScooterProvider.Bolt
-import com.plhery.scootradar.core.generated.ScooterProvider.Lime
-import com.plhery.scootradar.core.generated.ScooterProvider.Publibike
+import com.plhery.scootradar.core.generated.ScooterProvider.Companion.Bolt
+import com.plhery.scootradar.core.generated.ScooterProvider.Companion.Lime
+import com.plhery.scootradar.core.generated.ScooterProvider.Companion.Publibike
 import com.plhery.scootradar.core.model.ScooterVehicleKinds.Bikes
 import com.plhery.scootradar.core.model.ScooterVehicleKinds.Both
 import com.plhery.scootradar.core.model.ScooterVehicleKinds.Scooters
