@@ -13,6 +13,7 @@ import com.plhery.scootradar.core.map.ScooterLocationError
 import com.plhery.scootradar.core.map.ScooterLocationFix
 import com.plhery.scootradar.core.map.ScooterMapController
 import com.plhery.scootradar.core.model.CityZoneCache
+import com.plhery.scootradar.core.model.LiveCatalogUpdater
 import com.plhery.scootradar.core.model.RecentPlaceStore
 import com.plhery.scootradar.core.model.ScooterDefaults
 import com.plhery.scootradar.core.model.ScooterLanguageChoice
@@ -48,11 +49,13 @@ class ScooterMapViewModel(
     /** The app's analytics, which the map also tracks with: a tap on a bay or a cluster. */
     val analytics: ScooterAnalytics = container.analytics,
     /** Where the map's scooters come from: the server, or a test's own answers. */
-    api: ScooterAPIClient = container.api,
+    private val api: ScooterAPIClient = container.api,
     /** The clock the map reads: the phone's, or a test's. */
     now: () -> Instant = Instant::now,
     /** Where the cities' zones the app downloads are kept. */
     cityZoneCache: CityZoneCache? = container.cityZoneCache,
+    /** What asks for the live catalog, from [api], as the screen starts and comes back: none in a JVM test's app. */
+    private val liveCatalog: LiveCatalogUpdater? = container.liveCatalog,
     /** What the screen keeps through the end of the process: `@SceneStorage("panelCollapsed")`. */
     savedState: SavedStateHandle,
 ) : ViewModel(), DefaultLifecycleObserver {
@@ -145,12 +148,14 @@ class ScooterMapViewModel(
             // its changes, and a rider who chose Bikes keeps them (Desk [552], as the website's vehicles_start).
             analytics.track("vehicles_start", result = (launchVehicleKinds ?: controller.vehicleKinds.value).analyticsResult)
             controller.start()
+            liveCatalog?.refreshIfDue(api)
         } else if (recreating) {
             recreating = false
         } else {
             location.cameToForeground()
             analytics.track("app_foreground")
             controller.becameActive()
+            liveCatalog?.refreshIfDue(api)
         }
     }
 

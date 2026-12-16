@@ -1,5 +1,6 @@
 package com.plhery.scootradar.core.api
 
+import com.plhery.scootradar.core.generated.ScooterProvider
 import com.plhery.scootradar.core.model.ScooterDefaults
 import com.plhery.scootradar.core.model.ScooterLanguage
 import com.plhery.scootradar.core.model.ScooterUnits
@@ -143,6 +144,14 @@ class ScooterAnalytics(
         val endpoint: HttpUrl = "https://u.plhery.com/api/send".toHttpUrl()
 
         private val allowedValue = Regex("[a-zA-Z0-9_-]{1,40}")
+
+        /**
+         * The kind of `vehicle_select`, `station_select` and `rental_open` of the provider: "live" for a brand the app
+         * learned from the live catalog rather than was built with, null for the others (docs/live-catalog.md, "Use
+         * counter").
+         */
+        fun providerKind(provider: String?): String? =
+            if (provider != null && ScooterProvider.fromRawValue(provider)?.isLive == true) "live" else null
 
         fun payload(
             name: String?,

@@ -22,6 +22,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.plhery.scootradar.core.api.ScooterAnalytics
 import com.plhery.scootradar.core.map.ScooterMapController
 import com.plhery.scootradar.core.map.cardStatus
 import com.plhery.scootradar.core.map.directionsControl
@@ -151,6 +152,7 @@ private fun StationOpenInButton(station: ScooterBikeStation) {
                 provider = station.provider,
                 result = if (station.rentalURLs.isEmpty()) "app" else null,
                 target = "station",
+                kind = ScooterAnalytics.providerKind(station.provider),
             )
             scope.launch {
                 val opened = station.openRental(
