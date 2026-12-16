@@ -1,0 +1,101 @@
+# The live catalog: brands and towns without an app update
+
+From release 1.5.12, the iPhone and Android apps learn the brands and towns added after their
+release from the website, so that a brand whose feeds go on (MOIN, on 16 December 2026) shows
+in its colour, with its name, chip, counts, filters and app, without waiting for the next release.
+Until 1.5.12, a vehicle of a brand an app doesn't know is drawn as a marker in no colour, in no
+chip, group or count, with no app to open (docs/german-italian-scooter-feeds.md, "MOIN, December
+2026"), and the outside-coverage state lists only the towns it was built with.
+
+## The file
+
+`https://scootradar.com/catalog/v1.json`, written by `scripts/generate-provider-catalog.mjs` with
+the website's files (`npm run generate:providers`) and checked by `npm run check:providers`, so it
+changes with data/providers.json, the countries' catalogs and data/swiss-scooter-areas.json and
+deploys with the website. It is served with the static assets' ETag and
+`Cache-Control: public, max-age=0, must-revalidate`: an app asking again with `If-None-Match`
+gets a 304. About 714 KB, 164 KB compressed.
+
+```jsonc
+{
+  "revision": "5d87fdabc198f49e",  // the first 16 hex digits of the SHA-256 of the rest
+  "schema": 1,                     // this file's format; one an app of today could not read is v2.json
+  "providers": [                   // every brand, in data/providers.json's order
+    {"key": "moin", "name": "MOIN", "initials": "Mn", "color": "#055169",
+     "app": {"link": "https://ridemoin.app.link/", "appStoreId": 1523833058, "googlePlayId": "moin.app"},  // optional; googlePlayId optional
+     "systemIds": {"exact": [], "prefixes": ["moin"]},
+     "rental": {"schemes": [], "hosts": ["ridemoin.app.link", "moin-sharing.app"]},  // optional: the apps' part, without the website's
+     "switzerland": true}          // only on the Swiss operators
+  ],
+  "matcherOrder": ["bolt_hopp", "…"],  // every key, in the order feed IDs are matched: the longest prefix first
+  "swissAreas": [{"center": [lat, lng], "bounds": [s, w, n, e], "providers": ["bolt", "…"]}],
+  "regionalSystems": [["moin", s, w, n, e]],
+  "bikeAreas": [["nextbike", s, w, n, e]],
+  "cities": [{"id": "de-mv-stralsund", "name": "Stralsund", "countryCode": "de",
+              "center": [lat, lng], "bounds": [s, w, n, e],
+              "pauses": [{"from": "…", "until": "…", "timeZone": "…"}],              // optional
+              "feeds": [{"id": "…", "pause": {"from": "…", "until": "…", "timeZone": "…"}}]}],  // optional; pause optional
+  "bikeCities": [{"id": "…", "name": "…", "countryCode": "…", "center": [lat, lng], "bounds": [s, w, n, e]}],
+  "countries": {"anchors": {"de": [lat, lng]}, "credits": [{"title": "…", "url": "…"}],
+                "regionTotals": {"us": {"ca": {"name": "California", "names": {"fr": "Californie"}, "latitude": 0, "longitude": 0}}}}
+}
+```
+
+The sections after `matcherOrder` are those of the Android app's bundled catalog.json, in the same
+shapes, which its parser reads (CatalogData.kt); the iPhone app has them as Swift literals in
+ProviderCatalog.generated.swift.
+
+Not in it: the night bans (data/rental-curfews.json), the rule zones and the city zones. A brand's
+town with a night ban added after a release gets it with the next release.
+
+## What the apps do with it
+
+- **At launch**, before the map is drawn, an app reads the copy it saved, checks it (below) and
+  uses it in place of the bundled catalog for what follows. Nothing changes while it runs: a
+  catalog fetched during a session is saved for the next launch.
+- **Then**, at most once every 6 hours, it asks for the file again in the background, with the
+  ETag of the copy it has, and saves a new one that passes the checks. A failure is silent; the
+  next launch asks again.
+- **Brands**: a key the app was built with keeps its bundled name, initials, colour, app and
+  rental links; the file adds the keys it doesn't know, which are shown, counted and filtered like
+  the others and on in the filters (as a brand new to an update is).
+- **Feed IDs**: the file's matchers, in `matcherOrder`, replace the bundled ones, so a new prefix of
+  a known brand works too.
+- **Areas, towns and countries**: the file's replace the bundled ones whole, so a town added or
+  gone since the release is listed or not in the outside-coverage state, the search's "Cities with
+  scooters" and the zoomed-out totals. An area or town that names a brand the app doesn't know
+  after the merge is dropped.
+- **Rental links of a new brand**: its schemes and hosts are kept only if each passes the checks
+  scripts/rental-links.mjs makes on data/providers.json (a lower-case scheme of the operator's app,
+  none of `NOT_APP_SCHEMES`; a lower-case host name of two labels at least, none of
+  `LINK_SERVICES`); a brand with none that pass opens its app's store page, as a brand without a
+  rental link does.
+
+## Checks
+
+An app uses a file only if all of these hold, and otherwise keeps the bundled catalog (and the copy
+it had, if that one passed):
+
+- `schema` is 1 and `revision` is a string;
+- every provider has a key matching `^[a-z][a-z0-9_]*$`, used once, a name and initials, a colour
+  `#rrggbb`, and a matcher (an exact ID or a prefix); an `app` has an `https://` link on a host
+  name and a positive App Store id;
+- `matcherOrder` lists each provider once;
+- every coordinate is a finite number, every box has south ≤ north and west ≤ east, and every town
+  has an id, a name and a two-letter country code;
+- there are at least as many towns as the bundled catalog has, less a tenth: a file that lost
+  most of its towns is a mistake, not news.
+
+## Use counter
+
+`vehicle_select` and `rental_open` carry `kind: live` when the brand is one the app learned from the
+file (not one it was built with): the cards of such brands opened, and the taps on Open in. A
+catalog saved sends `catalog_update` with `result: saved` and the number of brands learned as
+`value`; a file that failed the checks sends `result: invalid`. Grafana's "ScootRadar — Feature
+use" dashboard has the panel "Brands from the live catalog" (docs/analytics.md, "Feature use").
+
+## Changing the format
+
+A change an app of today can read (a field added, which the apps ignore) stays in v1.json. One it
+could not read raises `LIVE_CATALOG_SCHEMA` in the generator: the file goes to v2.json, and v1.json
+must keep being written as it is, for the apps that read it, until they are gone.
