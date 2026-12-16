@@ -487,6 +487,47 @@
           "rawSql": "WITH ev AS (\n  SELECT CASE e.website_id WHEN '6e60b4ab-b4ee-4785-9699-a7f32127b358' THEN 'Web' WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS client,\n         e.session_id, e.event_name, d.string_value AS provider,\n         CASE WHEN e.event_name LIKE 'departed%' THEN '👋 Left' ELSE '☃️ Seasonal break' END AS kind,\n         e.event_name LIKE '%_open' AS opened\n  FROM website_event e JOIN event_data d ON d.website_event_id = e.event_id AND d.data_key = 'provider'\n  WHERE e.website_id IN ('6e60b4ab-b4ee-4785-9699-a7f32127b358', '72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85')\n    AND e.event_name IN ('departed_view', 'departed_open', 'on_break_view', 'on_break_open')\n    AND e.created_at >= $__timeFrom()::timestamptz AND e.created_at < $__timeTo()::timestamptz)\nSELECT ev.provider AS \"Provider\", ev.kind AS \"Kind\",\n       count(DISTINCT ev.session_id) FILTER (WHERE NOT ev.opened) AS \"Sessions shown its chip\",\n       count(*) FILTER (WHERE ev.opened AND ev.client = 'Web') AS \"Taps, web\",\n       count(*) FILTER (WHERE ev.opened AND ev.client = 'iOS') AS \"Taps, iPhone\",\n       count(*) FILTER (WHERE ev.opened AND ev.client = 'Android') AS \"Taps, Android\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.opened) AS \"Sessions that tapped\",\n       round(100.0 * count(DISTINCT ev.session_id) FILTER (WHERE ev.opened)\n             / nullif(count(DISTINCT ev.session_id) FILTER (WHERE NOT ev.opened), 0), 1) AS \"Tapped, of sessions shown (%)\"\nFROM ev GROUP BY ev.provider, ev.kind\nORDER BY count(*) FILTER (WHERE ev.opened) DESC, ev.provider, ev.kind"
         }
       ]
+    },
+    {
+      "id": 8,
+      "type": "table",
+      "title": "Brands from the live catalog: cards opened and rental taps, by brand",
+      "description": "The brands the iPhone and Android apps learned from scootradar.com/catalog/v1.json rather than were built with (docs/live-catalog.md), from release 1.5.12: a brand added after an app's release shows in its colour, chips, counts and filters without an update. Shown: vehicle_select and station_select with kind live, a card of such a brand opened. Used: rental_open with kind live, a tap on Open in, per app, and the sessions that tapped. A brand an app was built with never carries kind live: MOIN is built into 1.5.12, so the brand rows start with the first brand added after it. The last rows: every such brand, then the catalogs saved (catalog_update with result saved, a new copy for the next launch) per app and the files an app's checks refused (result invalid), which should stay 0. Over the dashboard's time range; riders whose analytics is off are not counted.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "unfollowmonkey-umami"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 52,
+        "w": 24,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "unfollowmonkey-umami"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH ev AS (\n  SELECT CASE e.website_id WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS client,\n         e.event_id, e.session_id, e.event_name,\n         max(d.string_value) FILTER (WHERE d.data_key = 'provider') AS provider,\n         max(d.string_value) FILTER (WHERE d.data_key = 'kind') AS kind,\n         max(d.string_value) FILTER (WHERE d.data_key = 'result') AS result\n  FROM website_event e JOIN event_data d ON d.website_event_id = e.event_id\n  WHERE e.website_id IN ('72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85')\n    AND e.event_name IN ('vehicle_select', 'station_select', 'rental_open', 'catalog_update')\n    AND e.created_at >= $__timeFrom()::timestamptz AND e.created_at < $__timeTo()::timestamptz\n  GROUP BY e.event_id, e.website_id, e.session_id, e.event_name),\nlive AS (SELECT * FROM ev WHERE kind = 'live' AND event_name <> 'catalog_update')\nSELECT \"Brand\", \"Cards opened\", \"Rental taps, iPhone\", \"Rental taps, Android\", \"Sessions that tapped\",\n       \"Catalogs saved, iPhone\", \"Catalogs saved, Android\", \"Files refused\"\nFROM (\n  SELECT coalesce(provider, 'Every brand from the live catalog') AS \"Brand\", CASE WHEN provider IS NULL THEN 1 ELSE 0 END AS ord,\n         count(*) FILTER (WHERE event_name <> 'rental_open') AS \"Cards opened\",\n         count(*) FILTER (WHERE event_name = 'rental_open' AND client = 'iOS') AS \"Rental taps, iPhone\",\n         count(*) FILTER (WHERE event_name = 'rental_open' AND client = 'Android') AS \"Rental taps, Android\",\n         count(*) FILTER (WHERE event_name = 'rental_open') AS taps,\n         count(DISTINCT session_id) FILTER (WHERE event_name = 'rental_open') AS \"Sessions that tapped\",\n         NULL::bigint AS \"Catalogs saved, iPhone\", NULL::bigint AS \"Catalogs saved, Android\", NULL::bigint AS \"Files refused\"\n  FROM live GROUP BY GROUPING SETS ((provider), ())\n  UNION ALL\n  SELECT 'Catalog updates', 2, NULL, NULL, NULL, NULL, NULL,\n         count(*) FILTER (WHERE event_name = 'catalog_update' AND result = 'saved' AND client = 'iOS'),\n         count(*) FILTER (WHERE event_name = 'catalog_update' AND result = 'saved' AND client = 'Android'),\n         count(*) FILTER (WHERE event_name = 'catalog_update' AND result = 'invalid')\n  FROM ev) AS rows\nORDER BY ord, taps DESC NULLS LAST, \"Brand\""
+        }
+      ]
     }
   ]
 }

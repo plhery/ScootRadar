@@ -57,6 +57,7 @@ iPhone's map model, and `zones_error`, which the iPhone doesn't: where a row say
 | Conversion intent | `directions_open`, `rental_open` | provider, vehicle/parking target; for directions on the web, `result`: `route` (drawn on the map) or `maps` (Google Maps); iOS sends it for Directions and for Open in Maps alike, without `result`; for a rental, `result` `app` when the button opens the operator's app rather than the scooter (Lime, Bird and PubliBike, whose feeds link no scooter, and Voi, Dott and Bolt from their rider maps), never whether the app is installed or opened |
 | Walking routes | `route_result`, `route_arrived` | web: `success`/`no_route`/`busy`/`failed`/`too_far`; iOS: `success`/`error`/`too_far`, with provider and vehicle/parking target |
 | Reliability | `refresh`, `refresh_result` (web), `data_error`, `data_expired` (web), `zones_error` (web, Android) | generic outcome only (`success`/`error`; `timeout`/`request_failed`; for `zones_error`, `status_` and the HTTP status, or `request_failed`) |
+| Live catalog (iOS, Android, from 1.5.12) | `catalog_update`; `kind: live` on `vehicle_select`, `station_select` and `rental_open` | `catalog_update`: `result` `saved` (a new copy of scootradar.com/catalog/v1.json kept for the next launch, the brands it adds as `value`) or `invalid` (a file the app's checks refused); `kind: live`: the brand is one the app learned from that file rather than was built with (docs/live-catalog.md) |
 | Price tools (iOS, Android) | `ride_duration`, `ride_pass_change` | duration, provider; never pass expiry or financial details |
 | Android test (web) | `invite_view`, `invite_open`, `invite_group`, `invite_optin`, `invite_install`, `invite_dismiss`, `invite_never` | `place`: where the invitation to test the Android app on Google Play was: `map` (the chip under the map's search bar), `guide` (the card under a guide's headline), `landing` (the landing page's Android app button) or `settings` (the map's Settings › About › Android app, which sends `invite_open` only) |
 | Providers no longer shown | `unsupported_view`, `unsupported_open` | `provider`: an operator that still runs in the view but ScootRadar no longer shows there (data/unsupported-providers.json, Ryde's 64 towns read through the Mac's bridge until Ryde blocked it on 14 December 2026), listed greyed in the dock and in Filters. `unsupported_view`: its greyed chip shown, once a visit (on the website, a page load; in the apps, an app start) for each provider; `unsupported_open`: a tap on the chip, or on the website on its row in Filters too, which opens why. On the website from 14 December 2026, in the iPhone and Android apps from their next releases |
@@ -254,6 +255,16 @@ read-only data source as the returning riders', and shows counts only.
   the chip (on the website, on its row in Filters too), which says when it left or when its
   scooters come back, as taps per client (web, iPhone, Android), as sessions and as a share of
   the sessions shown; the apps' rows are 0 until their next releases.
+
+- **Brands from the live catalog** (docs/live-catalog.md: the brands the iPhone and Android
+  apps learn from scootradar.com/catalog/v1.json rather than were built with, from release
+  1.5.12), one row a brand, the most tapped first. Shown: `vehicle_select` and `station_select`
+  with `kind: live`, a card of such a brand opened. Used: `rental_open` with `kind: live`, a tap
+  on Open in, per app, and the sessions that tapped. A brand an app was built with never carries
+  `kind: live` (MOIN is built into 1.5.12), so the rows start with the first brand added after
+  that release. The last rows: every such brand, then `catalog_update` (`result: saved`, a new
+  copy of the file kept for the next launch, with the brands learned as `value`; `result: invalid`,
+  a file the app's checks refused, which should stay 0) per app.
 
 ## Retention
 

@@ -1,4 +1,4 @@
-import { defineConfig } from 'vitest/config';
+import { configDefaults, defineConfig } from 'vitest/config';
 import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { SITE_SETTINGS } from './scripts/site-module.mjs';
@@ -20,6 +20,8 @@ export default defineConfig({
       jsdom: { url: 'http://localhost/' },
     },
     setupFiles: ['./src/test/setup.ts'],
+    // The agents' worktrees under .claude/worktrees are other checkouts of this repo, with their own tests.
+    exclude: [...configDefaults.exclude, '.claude/**'],
     clearMocks: true,
     restoreMocks: true,
   },

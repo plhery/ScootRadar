@@ -88,11 +88,12 @@ it had, if that one passed):
 
 ## Use counter
 
-`vehicle_select` and `rental_open` carry `kind: live` when the brand is one the app learned from the
-file (not one it was built with): the cards of such brands opened, and the taps on Open in. A
-catalog saved sends `catalog_update` with `result: saved` and the number of brands learned as
-`value`; a file that failed the checks sends `result: invalid`. Grafana's "ScootRadar — Feature
-use" dashboard has the panel "Brands from the live catalog" (docs/analytics.md, "Feature use").
+`vehicle_select`, `station_select` and `rental_open` carry `kind: live` when the brand is one the
+app learned from the file (not one it was built with): the cards of such brands opened, and the
+taps on Open in. A catalog saved sends `catalog_update` with `result: saved` and the number of
+brands learned as `value`; a file that failed the checks sends `result: invalid`. Grafana's
+"ScootRadar — Feature use" dashboard has the panel "Brands from the live catalog: cards opened and
+rental taps, by brand" (docs/analytics.md, "Feature use").
 
 ## Changing the format
 
