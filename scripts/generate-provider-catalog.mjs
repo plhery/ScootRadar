@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import {
@@ -15,6 +16,9 @@ const swiftPath = resolve(root, 'ios/ScootRadar/Models/ProviderCatalog.generated
 // The cities' zones the iPhone app has as built, which it reads once from its bundle (CityZoneFile.builtIn):
 // as Swift literals, their numbers took most of the iOS job's ten minutes of compiling the catalog.
 const swiftCityZonesPath = resolve(root, 'ios/ScootRadar/Models/CityZones.generated.json');
+// The catalog the apps fetch (docs/live-catalog.md), and its format: a file an app of today could not read is v2.
+const LIVE_CATALOG_SCHEMA = 1;
+const liveCatalogPath = resolve(root, `public/catalog/v${LIVE_CATALOG_SCHEMA}.json`);
 // The Android app's build runs this with --android=<directory> (android/core/build.gradle.kts): it then
 // checks the catalog as ever but writes only the Android app's files, into its build directory, so
 // they are never stale and the website's checks never see them.
@@ -904,33 +908,90 @@ ${entries}
 `;
 }
 
+const boundsList = b => [b.south, b.west, b.north, b.east];
+const pauseData = p => ({ from: p.from, until: p.until, timeZone: p.timeZone });
+// One entry a line, to read when a test fails.
+const jsonList = items => (items.length ? `[\n${items.map(item => JSON.stringify(item)).join(',\n')}\n]` : '[]');
+
+// Where each operator runs and the towns, as Android's catalog.json and the live catalog have them.
+function coverageData() {
+  const scooterTowns = scooterCities(swissAreas, regionalSystems, countries);
+  return {
+    // Each Swiss town's centre, box and operators, as the iPhone's SwissArea.
+    swissAreas: swissAreas.map(area => ({ center: area.center, bounds: boundsList(area.bounds), providers: area.providers })),
+    regionalSystems: coverageAreas(regionalSystems).map(area => [area.provider, ...boundsList(area.bounds)]),
+    // The areas and the towns of bikes alone, which count with bikes chosen, as the iPhone's bikeAreas and bikeCities.
+    bikeAreas: coverageAreas(bikeSystems).map(area => [area.provider, ...boundsList(area.bounds)]),
+    cities: scooterTowns.map(city => ({
+      id: city.id,
+      name: city.name,
+      countryCode: city.country,
+      center: city.center,
+      bounds: boundsList(city.bounds),
+      ...(city.pauses ? { pauses: city.pauses.map(pauseData) } : {}),
+      ...(city.feeds?.length ? { feeds: city.feeds.map(feed => ({ id: feed.id, ...(feed.pause ? { pause: pauseData(feed.pause) } : {}) })) } : {}),
+    })),
+    bikeCities: bikeCities(scooterTowns, bikeSystems, countries).map(city => ({
+      id: city.id, name: city.name, countryCode: city.country, center: city.center, bounds: boundsList(city.bounds),
+    })),
+  };
+}
+
+// The catalog the apps fetch from the website, from release 1.5.12, to show a brand or a town added after their
+// release without an update (docs/live-catalog.md): each provider's name, initials, colour, app, feed IDs and rental
+// links, and coverageData's areas and towns. A file an app of today could not read goes to /catalog/v2.json, and
+// v1.json stays as it is for the apps that read it.
+function liveCatalog() {
+  const coverage = coverageData();
+  const body = {
+    schema: LIVE_CATALOG_SCHEMA,
+    providers: providers.map(provider => ({
+      key: provider.key,
+      name: provider.name,
+      initials: provider.initial,
+      color: provider.color,
+      ...(provider.app ? {
+        app: {
+          link: provider.app.link,
+          appStoreId: provider.app.appStoreId,
+          ...(provider.app.googlePlayId ? { googlePlayId: provider.app.googlePlayId } : {}),
+        },
+      } : {}),
+      systemIds: { exact: provider.systemIds?.exact ?? [], prefixes: provider.systemIds?.prefixes ?? [] },
+      // The apps' part of rental, as their bundled policies have it: without the website's.
+      ...(provider.rental ? { rental: { schemes: provider.rental.schemes, hosts: provider.rental.hosts } } : {}),
+      ...(provider.switzerland ? { switzerland: true } : {}),
+    })),
+    // The order the feed IDs are matched in: the longest prefix first, so "bolt_hopp" before "bolt".
+    matcherOrder: matcherOrder.map(provider => provider.key),
+    ...coverage,
+    countries: kotlinCountries(countries),
+  };
+  const sections = Object.entries(body).map(([key, value]) => {
+    if (key === 'schema') return `${JSON.stringify(key)}: ${value}`;
+    if (key === 'countries') return `${JSON.stringify(key)}: ${JSON.stringify(value, null, 1)}`;
+    return `${JSON.stringify(key)}: ${Array.isArray(value) && typeof value[0] !== 'string' ? jsonList(value) : JSON.stringify(value)}`;
+  });
+  // What the apps compare to tell a catalog they have from a new one: the hash of the rest.
+  const revision = createHash('sha256').update(sections.join(',\n')).digest('hex').slice(0, 16);
+  const data = `{\n${[`"revision": ${JSON.stringify(revision)}`, ...sections].join(',\n')}\n}\n`;
+  JSON.parse(data);
+  return data;
+}
+
 function kotlinCatalogData() {
-  const bounds = b => [b.south, b.west, b.north, b.east];
-  const pause = p => ({ from: p.from, until: p.until, timeZone: p.timeZone });
+  const bounds = boundsList;
   // The times and days were checked as the Swift catalog was written.
   const minute = value => value.split(':').map(Number).reduce((hours, minutes) => hours * 60 + minutes);
   const weekdays = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
-  // One entry a line, to read when a test fails.
-  const list = items => (items.length ? `[\n${items.map(item => JSON.stringify(item)).join(',\n')}\n]` : '[]');
-  const cities = scooterCities(swissAreas, regionalSystems, countries).map(city => ({
-    id: city.id,
-    name: city.name,
-    countryCode: city.country,
-    center: city.center,
-    bounds: bounds(city.bounds),
-    ...(city.pauses ? { pauses: city.pauses.map(pause) } : {}),
-    ...(city.feeds?.length ? { feeds: city.feeds.map(feed => ({ id: feed.id, ...(feed.pause ? { pause: pause(feed.pause) } : {}) })) } : {}),
-  }));
+  const list = jsonList;
+  const coverage = coverageData();
   const sections = {
-    // Each Swiss town's centre, box and operators, as the iPhone's SwissArea.
-    swissAreas: list(swissAreas.map(area => ({ center: area.center, bounds: bounds(area.bounds), providers: area.providers }))),
-    regionalSystems: list(coverageAreas(regionalSystems).map(area => [area.provider, ...bounds(area.bounds)])),
-    // The areas and the towns of bikes alone, which count with bikes chosen, as the iPhone's bikeAreas and bikeCities.
-    bikeAreas: list(coverageAreas(bikeSystems).map(area => [area.provider, ...bounds(area.bounds)])),
-    cities: list(cities),
-    bikeCities: list(bikeCities(scooterCities(swissAreas, regionalSystems, countries), bikeSystems, countries).map(city => ({
-      id: city.id, name: city.name, countryCode: city.country, center: city.center, bounds: bounds(city.bounds),
-    }))),
+    swissAreas: list(coverage.swissAreas),
+    regionalSystems: list(coverage.regionalSystems),
+    bikeAreas: list(coverage.bikeAreas),
+    cities: list(coverage.cities),
+    bikeCities: list(coverage.bikeCities),
     curfews: list(curfews.map(curfew => ({
       city: curfew.city,
       timeZone: curfew.timeZone,
@@ -1055,5 +1116,6 @@ if (androidDirectory) {
   writeOrCheck(swiftPath, swift);
   writeOrCheck(swiftCityZonesPath, swiftCityZonesData());
   writeOrCheck(limeGridPath, limeGrid);
+  writeOrCheck(liveCatalogPath, liveCatalog());
   writeZoneDownloads();
 }
