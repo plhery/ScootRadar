@@ -2251,7 +2251,10 @@ struct ScooterMapView: UIViewRepresentable {
             let stationID = annotation.station.id
             guard appliedStationID != stationID else { return }
             appliedStationID = stationID
-            ScooterAnalytics.shared.track("station_select", provider: annotation.station.provider)
+            ScooterAnalytics.shared.track(
+                "station_select", provider: annotation.station.provider,
+                kind: ScooterCatalog.analyticsKind(of: annotation.station.provider)
+            )
             parent.onStationSelectionChange(stationID)
             updateStationLooks(on: mapView)
         }

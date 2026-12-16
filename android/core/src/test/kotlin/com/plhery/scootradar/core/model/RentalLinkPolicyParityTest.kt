@@ -27,7 +27,7 @@ class RentalLinkPolicyParityTest {
 
     @Test
     fun everyProviderTrustsTheSchemesAndHostsTheIPhoneTrusts() {
-        val table = declaration("ProviderCatalog.generated.swift", "static let policies: [String: ProviderPolicy] = [")
+        val table = declaration("ProviderCatalog.generated.swift", "static let bundledPolicies: [String: ProviderPolicy] = [")
         val entries = Regex("\"([a-z0-9_]+)\": ProviderPolicy\\(\\s*schemes: \\[([^\\]]*)\\],\\s*httpsHosts: \\[([^\\]]*)\\]\\s*\\)")
             .findAll(table).associate { it.groupValues[1] to (strings(it.groupValues[2]) to strings(it.groupValues[3])) }
         assertEquals("entries read from the Swift table", Regex("ProviderPolicy\\(").findAll(table).count(), entries.size)

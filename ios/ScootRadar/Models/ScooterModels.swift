@@ -372,8 +372,9 @@ enum RidePriceEstimator {
 
 enum ScooterRentalLinkPolicy {
     /// The URL schemes an operator's app claims and the https hosts its links are on, and their subdomains:
-    /// data/providers.json's rental, in `policies` (ProviderCatalog.generated.swift).
-    struct ProviderPolicy {
+    /// data/providers.json's rental, in `bundledPolicies` (ProviderCatalog.generated.swift), and a live catalog's of the
+    /// brands it adds (ScooterLiveCatalog.rentalPolicy): ScooterCatalog.current.rentalPolicies.
+    struct ProviderPolicy: Equatable, Sendable {
         let schemes: Set<String>
         let httpsHosts: Set<String>
     }
@@ -411,7 +412,7 @@ enum ScooterRentalLinkPolicy {
         guard !candidate.isEmpty,
               candidate.utf8.count <= 2_048,
               !candidate.unicodeScalars.contains(where: CharacterSet.controlCharacters.contains),
-              let policy = policies[provider],
+              let policy = ScooterCatalog.current.rentalPolicies[provider],
               let components = URLComponents(string: candidate),
               components.user == nil,
               components.password == nil,
@@ -515,7 +516,8 @@ enum ScooterCityGrouping {
     /// Named in a group's label; the rest are left to zooming in.
     static let namedCities = 3
     /// Where a country's total stands: inland and about the middle of the country, from data/countries.json.
-    static let countryAnchors = ScooterCountryCatalog.anchors
+    /// The catalog in use's (ScooterCatalog.current), read each time: a stored static would keep whichever was read first.
+    static var countryAnchors: [String: (latitude: Double, longitude: Double)] { ScooterCountryCatalog.anchors }
 
     /// Zoomed out to a continent, one total per country, never two countries in one, or per state or
     /// province where the country's totals are its regions'; closer, one per city or cluster of

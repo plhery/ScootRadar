@@ -9,6 +9,15 @@ protocol ScooterAPIClient: Sendable {
     /// A file of the cities' zones the app downloads, under /zones/v1/: the index, or a city's
     /// (docs/city-zone-downloads.md).
     func cityZoneFile(_ name: String) async throws -> Data
+    /// The live catalog, /catalog/v1.json (docs/live-catalog.md), asked for with the ETag of the copy saved: nil when
+    /// that copy is still the one served (304).
+    func liveCatalog(ifNoneMatch etag: String?) async throws -> ScooterLiveCatalogDownload?
+}
+
+/// The live catalog as served, with the ETag to ask for it again with.
+struct ScooterLiveCatalogDownload: Equatable, Sendable {
+    let data: Data
+    let etag: String?
 }
 
 extension ScooterAPIClient {
@@ -19,6 +28,11 @@ extension ScooterAPIClient {
 
     /// Nor any city's to download.
     func cityZoneFile(_ name: String) async throws -> Data {
+        throw ScooterAPIError.httpStatus(404)
+    }
+
+    /// Nor a live catalog.
+    func liveCatalog(ifNoneMatch etag: String?) async throws -> ScooterLiveCatalogDownload? {
         throw ScooterAPIError.httpStatus(404)
     }
 }
@@ -120,6 +134,13 @@ actor ScooterAPI: ScooterAPIClient {
         try await get("zones/v1/\(name)", query: []).0
     }
 
+    /// A static file too, the same for everyone: asked for with no coordinates, no view and no pass.
+    func liveCatalog(ifNoneMatch etag: String?) async throws -> ScooterLiveCatalogDownload? {
+        let (data, response) = try await get(ScooterLiveCatalog.path, query: [], ifNoneMatch: etag)
+        if response.statusCode == 304 { return nil }
+        return ScooterLiveCatalogDownload(data: data, etag: response.value(forHTTPHeaderField: "ETag"))
+    }
+
     /// A connection lost on the way (networkConnectionLost) is most often one kept alive that the server or a change
     /// of network closed, under a phone still online: it is asked again at once, on a new one, as Android's client does
     /// (OkHttp's retryOnConnectionFailure). Lost twice, the phone is taken to be offline, as it is with no network.
@@ -132,9 +153,10 @@ actor ScooterAPI: ScooterAPIClient {
     }
 
     /// A GET to the app's server, with what went wrong told apart as the dock reports it. Only the scooters go
-    /// `withPass`: zones and the cities' files are the same for everyone.
+    /// `withPass`: zones and the cities' files are the same for everyone. Asked `ifNoneMatch` an ETag, a 304 is an
+    /// answer, the copy with that ETag being still the one served.
     private func get(
-        _ path: String, query: [URLQueryItem], view: String? = nil, withPass: Bool = false
+        _ path: String, query: [URLQueryItem], view: String? = nil, withPass: Bool = false, ifNoneMatch: String? = nil
     ) async throws -> (Data, HTTPURLResponse) {
         var components = URLComponents(
             url: baseURL.appending(path: path),
@@ -150,6 +172,7 @@ actor ScooterAPI: ScooterAPIClient {
         request.timeoutInterval = 20
         request.setValue("application/json", forHTTPHeaderField: "Accept")
         if let view { request.setValue(view, forHTTPHeaderField: "X-Scooter-View") }
+        if let ifNoneMatch { request.setValue(ifNoneMatch, forHTTPHeaderField: "If-None-Match") }
         let pass = withPass ? pass : nil
         if let held = await pass?.current() { request.setValue(held, forHTTPHeaderField: "X-Scooter-Pass") }
 
@@ -184,6 +207,7 @@ actor ScooterAPI: ScooterAPIClient {
         if let pass, httpResponse.value(forHTTPHeaderField: "X-Scooter-Pass")?.lowercased() == "none" {
             await pass.askIfDue()
         }
+        if ifNoneMatch != nil, httpResponse.statusCode == 304 { return (data, httpResponse) }
         guard (200 ... 299).contains(httpResponse.statusCode) else {
             if (500 ... 599).contains(httpResponse.statusCode), let maintenance = ScooterMaintenance(httpResponse) {
                 throw ScooterAPIError.serverDown(maintenance)

@@ -1,0 +1,274 @@
+import Foundation
+import Synchronization
+import SwiftUI
+import UIKit
+
+/// A brand the app shows: an operator, by its key in data/providers.json. Those the app is built with are static
+/// members (ProviderCatalog.generated.swift), as they were the cases of an enum until 1.5.12; from 1.5.12 the live
+/// catalog installed at launch may add others (docs/live-catalog.md), so it is a struct over its key, equal and hashed
+/// by the key alone. Its name, initials, colour and app are read once, as it is made: the catalog in use never changes
+/// while the app runs.
+struct ScooterProvider: RawRepresentable, Hashable, Identifiable, Sendable, CaseIterable {
+    let rawValue: String
+    let details: ScooterProviderDetails
+
+    /// A brand of the catalog in use: one the app was built with, or one the live catalog installed at launch adds.
+    init?(rawValue: String) {
+        guard let details = ScooterCatalog.current.details[rawValue] else { return nil }
+        self.init(details)
+    }
+
+    init(_ details: ScooterProviderDetails) {
+        rawValue = details.key
+        self.details = details
+    }
+
+    /// One of data/providers.json's, as the static members are made.
+    init(bundled key: String) {
+        guard let details = Self.bundledDetailsByKey[key] else { preconditionFailure("No provider \(key) in the app's build") }
+        self.init(details)
+    }
+
+    private static let bundledDetailsByKey = Dictionary(uniqueKeysWithValues: bundledDetails.map { ($0.key, $0) })
+
+    static func == (lhs: ScooterProvider, rhs: ScooterProvider) -> Bool {
+        lhs.rawValue == rhs.rawValue
+    }
+
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(rawValue)
+    }
+
+    /// The brands the app was built with, in data/providers.json's order, then those the live catalog adds, in its order.
+    static var allCases: [ScooterProvider] { ScooterCatalog.current.providers }
+
+    var id: String { rawValue }
+
+    var name: String { details.name }
+
+    var shortName: String { details.initials }
+
+    /// The operator's app, for scooters whose feed gives no link: a universal link the app claims
+    /// and its App Store page. Spin's site is the one link no app claims, so its App Store page opens.
+    struct OperatorApp: Equatable, Sendable {
+        let link: URL
+        let appStore: URL
+    }
+
+    var app: OperatorApp? { details.app }
+
+    var color: Color { details.color }
+
+    var uiColor: UIColor { details.uiColor }
+
+    /// A brand the live catalog added: one the app was not built with. Its cards and rental taps say so to the use
+    /// counter (`kind: live`).
+    var isLive: Bool { details.isLive }
+
+    /// The provider behind a feed or system ID such as "lime_zurich", like providerKeyForSystemId on the web.
+    static func provider(forSystemID systemID: String) -> ScooterProvider? {
+        ScooterCatalog.current.provider(forSystemID: systemID)
+    }
+}
+
+/// What the app shows of a brand: its name, initials, colour and operator's app.
+final class ScooterProviderDetails: Sendable {
+    let key: String
+    let name: String
+    let initials: String
+    /// 0xRRGGBB.
+    let rgb: UInt32
+    let uiColor: UIColor
+    let color: Color
+    let app: ScooterProvider.OperatorApp?
+    /// Added by the live catalog: a brand the app was not built with.
+    let isLive: Bool
+
+    init(key: String, name: String, initials: String, rgb: UInt32, app: ScooterProvider.OperatorApp?, isLive: Bool) {
+        self.key = key
+        self.name = name
+        self.initials = initials
+        self.rgb = rgb
+        uiColor = UIColor(
+            red: CGFloat((rgb >> 16) & 0xFF) / 255, green: CGFloat((rgb >> 8) & 0xFF) / 255, blue: CGFloat(rgb & 0xFF) / 255,
+            alpha: 1
+        )
+        color = Color(uiColor: uiColor)
+        self.app = app
+        self.isLive = isLive
+    }
+
+    /// One of data/providers.json's, as ProviderCatalog.generated.swift lists them: its app, where it has one, by its
+    /// universal link and its App Store id, both checked by the generator.
+    convenience init(key: String, name: String, initials: String, color: UInt32, app: String? = nil, appStoreID: Int? = nil) {
+        let operatorApp = app.flatMap { link in
+            appStoreID.map { ScooterProvider.OperatorApp(link: URL(string: link)!, appStore: Self.appStorePage($0)) }
+        }
+        self.init(key: key, name: name, initials: initials, rgb: color, app: operatorApp, isLive: false)
+    }
+
+    /// An app's page on the App Store, by its id.
+    static func appStorePage(_ id: Int) -> URL {
+        URL(string: "https://apps.apple.com/app/id\(id)")!
+    }
+}
+
+/// A catalog the app shows: the brands, their feed IDs and rental links, where they run, the towns and the countries.
+/// The one the app is built with (`bundled`), or that one with a live catalog merged in (ScooterLiveCatalog). Made
+/// once and never changed: ScooterCatalog.current is the one in use.
+final class ScooterCatalogSnapshot: Sendable {
+    typealias SystemIDMatcher = (provider: ScooterProvider, exact: [String], prefixes: [String])
+
+    /// The live catalog's revision; nil for the build's own.
+    let revision: String?
+    /// Every brand: the build's, in data/providers.json's order, then those a live catalog adds, in its order.
+    let providers: [ScooterProvider]
+    let details: [String: ScooterProviderDetails]
+    /// Each brand's feed IDs, in the order they are matched.
+    let matchers: [SystemIDMatcher]
+    /// The links each brand's "Open in" may open (ScooterRentalLinkPolicy), by its key.
+    let rentalPolicies: [String: ScooterRentalLinkPolicy.ProviderPolicy]
+    let swissAreas: [ScooterProviderCoverage.SwissArea]
+    let regionalSystems: [(ScooterProvider, GeoBounds)]
+    let bikeAreas: [(ScooterProvider, GeoBounds)]
+    let swissProviders: [ScooterProvider]
+    let cities: [ScooterCity]
+    let bikeCities: [ScooterCity]
+    let cityCount: Int
+    let countryCount: Int
+    let countryAnchors: [String: (latitude: Double, longitude: Double)]
+    let countryCredits: [(title: String, url: String)]
+    let regionTotals: [String: [String: ScooterRegion]]
+
+    init(
+        revision: String?,
+        providers: [ScooterProvider],
+        matchers: [SystemIDMatcher],
+        rentalPolicies: [String: ScooterRentalLinkPolicy.ProviderPolicy],
+        swissAreas: [ScooterProviderCoverage.SwissArea],
+        regionalSystems: [(ScooterProvider, GeoBounds)],
+        bikeAreas: [(ScooterProvider, GeoBounds)],
+        swissProviders: [ScooterProvider],
+        cities: [ScooterCity],
+        bikeCities: [ScooterCity],
+        cityCount: Int,
+        countryCount: Int,
+        countryAnchors: [String: (latitude: Double, longitude: Double)],
+        countryCredits: [(title: String, url: String)],
+        regionTotals: [String: [String: ScooterRegion]]
+    ) {
+        self.revision = revision
+        self.providers = providers
+        details = Dictionary(providers.map { ($0.rawValue, $0.details) }, uniquingKeysWith: { first, _ in first })
+        self.matchers = matchers
+        self.rentalPolicies = rentalPolicies
+        self.swissAreas = swissAreas
+        self.regionalSystems = regionalSystems
+        self.bikeAreas = bikeAreas
+        self.swissProviders = swissProviders
+        self.cities = cities
+        self.bikeCities = bikeCities
+        self.cityCount = cityCount
+        self.countryCount = countryCount
+        self.countryAnchors = countryAnchors
+        self.countryCredits = countryCredits
+        self.regionTotals = regionTotals
+    }
+
+    /// The catalog the app is built with (ProviderCatalog.generated.swift), made the first time it is used: not at
+    /// all in a launch that installs a live catalog.
+    static let bundled = ScooterCatalogSnapshot(
+        revision: nil,
+        providers: ScooterProvider.bundledDetails.map(ScooterProvider.init),
+        matchers: ScooterProvider.bundledMatchers,
+        rentalPolicies: ScooterRentalLinkPolicy.bundledPolicies,
+        swissAreas: ScooterBundledCoverage.swissAreas,
+        regionalSystems: ScooterBundledCoverage.regionalSystems(),
+        bikeAreas: ScooterBundledCoverage.bikeAreas(),
+        swissProviders: ScooterBundledCoverage.swissProviders,
+        cities: ScooterBundledCities.cities(),
+        bikeCities: ScooterBundledCities.bikeCities(),
+        cityCount: ScooterBundledCities.cityCount,
+        countryCount: ScooterBundledCities.countryCount,
+        countryAnchors: ScooterBundledCountries.anchors,
+        countryCredits: ScooterBundledCountries.credits,
+        regionTotals: ScooterBundledCountries.regionTotals
+    )
+
+    /// The brands a live catalog added, in its order.
+    var liveProviders: [ScooterProvider] { providers.filter(\.isLive) }
+
+    /// The provider behind a feed or system ID such as "lime_zurich", like providerKeyForSystemId on the web.
+    func provider(forSystemID systemID: String) -> ScooterProvider? {
+        let normalized = systemID.lowercased()
+        return matchers.first { matcher in
+            matcher.exact.contains(normalized) || matcher.prefixes.contains { normalized.hasPrefix($0) }
+        }?.provider
+    }
+}
+
+/// The catalog in use (docs/live-catalog.md). The first read installs it, as the app starts (ScootRadarApp), before
+/// anything else reads it: the live catalog an earlier launch saved, if it passes the checks against this build, or
+/// else the build's own. It never changes after that while the app runs: a catalog fetched meanwhile
+/// (ScooterLiveCatalogUpdater) is for the next launch.
+enum ScooterCatalog {
+    private struct State {
+        var installed: ScooterCatalogSnapshot?
+        /// The tests' catalog, in place of the installed one.
+        var replaced: ScooterCatalogSnapshot?
+    }
+
+    private static let state = Mutex(State())
+
+    static var current: ScooterCatalogSnapshot {
+        if let snapshot = state.withLock({ $0.replaced ?? $0.installed }) { return snapshot }
+        // Read and checked outside the lock, so that nothing waits on it but the first reads. Two first reads at once
+        // both read the saved copy, and the first to finish is installed for both.
+        let launch = launchSnapshot()
+        return state.withLock { state in
+            let installed = state.installed ?? launch
+            state.installed = installed
+            return state.replaced ?? installed
+        }
+    }
+
+    /// Installs the catalog of this launch, which reading `current` does the first time: at the app's start, so that
+    /// the saved copy is read and checked once, there.
+    @discardableResult
+    static func installAtLaunch() -> ScooterCatalogSnapshot {
+        current
+    }
+
+    /// The catalog to install: the saved copy, if it passes the checks against this build, merged into it; or the
+    /// build's. A copy that fails is deleted, so that the next fetch asks for the file without its ETag. In tests
+    /// the build's, whatever a run of the app saved on the Simulator.
+    static func launchSnapshot(
+        store: ScooterLiveCatalogStore? = .standard,
+        runningTests: Bool = ScooterCatalog.runningTests
+    ) -> ScooterCatalogSnapshot {
+        guard !runningTests, let store, let saved = store.read() else { return .bundled }
+        do {
+            return try ScooterLiveCatalog.snapshot(from: saved.data)
+        } catch {
+            store.discard()
+            return .bundled
+        }
+    }
+
+    /// The tests run in the app, whose catalog is the build's (launchSnapshot), and never ask for the live one.
+    static var runningTests: Bool {
+        ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+    }
+
+    /// `kind: live` for the use counter where the brand is one the live catalog added (docs/live-catalog.md).
+    static func analyticsKind(of providerKey: String?) -> String? {
+        providerKey.flatMap(ScooterProvider.init(rawValue:))?.isLive == true ? "live" : nil
+    }
+
+    #if DEBUG
+    /// For the tests: the catalog `current` gives in place of the installed one, until set back with nil.
+    static func replaceForTesting(with snapshot: ScooterCatalogSnapshot?) {
+        state.withLock { $0.replaced = snapshot }
+    }
+    #endif
+}

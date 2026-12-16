@@ -289,6 +289,16 @@ local or preview backend is needed.
 The API covers Switzerland and the towns of the catalogs of the other countries
 of `data/countries.json`, which `ScooterCityCatalog` lists and counts for the card
 shown where there is no scooter data.
+
+From 1.5.12 the brands, feed IDs, areas, towns and countries are those of the live
+catalog, `https://scootradar.com/catalog/v1.json` ([docs/live-catalog.md](../docs/live-catalog.md)),
+where a copy kept passes its checks: a brand or town added after the release shows
+without an update. The copy is read and checked once, as the app starts
+(`ScooterCatalog.current`), and never changes while it runs; the map asks for the
+file aside as it opens and comes to the front, at most every 6 hours and with the
+ETag of the copy kept, and keeps a new one that passes for the next launch
+(`Services/ScooterLiveCatalogUpdater.swift`). A brand the app is built with keeps
+its own name, colour, app and rental links; one the file adds is on in the filters.
 Prices are in the currency of the feed's tariff, where it supplies one. The backend loads
 feeds for the visible map area only.
 
@@ -341,8 +351,12 @@ number of days with a fresh feed, the last day something went wrong, the
 version and day of the last ask (up to 1.4.0 also the time of the last **Open in**,
 which later versions delete). The last
 place chosen in the search is kept in its own file in Application Support, left
-out of backups, until another is chosen or it is forgotten with its ✕. Your
-location, the other places you searched and the text you typed are never stored.
+out of backups, until another is chosen or it is forgotten with its ✕. The live
+catalog, its ETag and the time it was last asked for are kept in Application
+Support's `LiveCatalog/`, out of backups: not in Caches, which iOS empties when space
+runs short, as a launch without the copy would lose the brands it adds and a rider's
+filter on them. Your location, the other places you searched and the text you typed
+are never stored.
 
 ## Usage analytics
 
@@ -363,13 +377,15 @@ update it.
   scooter of the dock and the figures of the card. `WalkRoute.swift` holds the
   walking route: how far is left, where the rider is along it, when they left it
   or arrived, and the walk's states.
-  `ProviderCatalog.generated.swift` (providers, service areas, covered
-  cities), `CityZones.generated.json` (the cities' zones built in, read by
+  `ScooterCatalog.swift` holds `ScooterProvider`, a struct over the brand's key, and
+  the catalog in use; `ScooterLiveCatalog.swift` reads, checks and merges the live
+  catalog. `ProviderCatalog.generated.swift` (the build's providers as data,
+  service areas, covered cities), `CityZones.generated.json` (the cities' zones built in, read by
   `CityZoneFile.builtIn`) and `ScooterAPIContract.generated.swift` (the API's shape) are written
   by `npm run generate:providers` and `npm run generate:api-contract` from the
   repository's shared data; do not edit them by hand.
-- `Services/` — the scooter API and its pass, the address search, MapKit's
-  walking directions and analytics.
+- `Services/` — the scooter API and its pass, the live catalog's fetch, the address
+  search, MapKit's walking directions and analytics.
 - `ViewModels/ScooterMapModel.swift` — the state of the screen: loading and
   refreshing, location, the selection, filters, passes, and what the dock shows.
 - `Views/` — `ScooterMapScreen.swift` lays the screen out; `ScooterMapView.swift`

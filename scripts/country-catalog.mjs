@@ -764,19 +764,30 @@ export function kotlinCountries(countries) {
 
 export function swiftCountries(countries) {
   return `
-/// The countries of data/countries.json, as src/generated/countries.ts has them on the web.
+/// The countries of data/countries.json, as src/generated/countries.ts has them on the web: the app's build's
+/// (ScooterBundledCountries) or a live catalog's, whichever ScooterCatalog.current is (docs/live-catalog.md).
 enum ScooterCountryCatalog {
     /// Where a country's total stands, zoomed out: inland and about the middle of the country.
+    static var anchors: [String: (latitude: Double, longitude: Double)] { ScooterCatalog.current.countryAnchors }
+
+    /// The countries' own credits, after Switzerland's and France's: their GBFS feeds, then their licences.
+    static var credits: [(title: String, url: String)] { ScooterCatalog.current.countryCredits }
+
+    /// The countries whose totals, zoomed out, are their states' or provinces', and those by code.
+    static var regionTotals: [String: [String: ScooterRegion]] { ScooterCatalog.current.regionTotals }
+}
+
+/// The countries as the app is built with them, read once into ScooterCatalogSnapshot.bundled: read them through
+/// ScooterCountryCatalog, which a live catalog's replace.
+enum ScooterBundledCountries {
     static let anchors: [String: (latitude: Double, longitude: Double)] = [
 ${countries.map(country => `${comment(country.anchorNote, '        ')}        "${lower(country)}": (${country.anchor.join(', ')}),`).join('\n')}
     ]
 
-    /// The countries' own credits, after Switzerland's and France's: their GBFS feeds, then their licences.
     static let credits: [(title: String, url: String)] = [
 ${countryCreditLinks(countries).map(link => `        (${JSON.stringify(link.label)}, ${JSON.stringify(link.href)}),`).join('\n')}
     ]
 
-    /// The countries whose totals, zoomed out, are their states' or provinces', and those by code.
     static let regionTotals: [String: [String: ScooterRegion]] = [${swiftRegionTotals(countries)}]
 }
 

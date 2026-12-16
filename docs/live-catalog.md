@@ -31,7 +31,7 @@ gets a 304. About 714 KB, 164 KB compressed.
   "swissAreas": [{"center": [lat, lng], "bounds": [s, w, n, e], "providers": ["bolt", "…"]}],
   "regionalSystems": [["moin", s, w, n, e]],
   "bikeAreas": [["nextbike", s, w, n, e]],
-  "cities": [{"id": "de-mv-stralsund", "name": "Stralsund", "countryCode": "de",
+  "cities": [{"id": "de:Stralsund", "name": "Stralsund", "countryCode": "DE",  // the country upper-case; anchors' keys lower-case
               "center": [lat, lng], "bounds": [s, w, n, e],
               "pauses": [{"from": "…", "until": "…", "timeZone": "…"}],              // optional
               "feeds": [{"id": "…", "pause": {"from": "…", "until": "…", "timeZone": "…"}}]}],  // optional; pause optional

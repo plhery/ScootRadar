@@ -47,41 +47,24 @@ class CatalogParityTest {
         return swift.subList(from + 1, swift.subList(from + 1, swift.size).indexOf(end) + from + 1)
     }
 
-    /** The cases of the switch that opens after the line [start], each its provider's key and what it gives, in order. */
-    private fun cases(start: String): List<Pair<String, String>> {
-        val from = swift.indexOf(start)
-        assertTrue("No line \"$start\"", from >= 0 && swift[from + 1] == "        switch self {")
-        val case = Regex("""^        case \.([a-z0-9_]+): (.+)$""")
-        return swift.drop(from + 2).takeWhile { it != "        }" }.map { line ->
-            val (key, value) = checkNotNull(case.matchEntire(line)) { line }.destructured
-            key to value
-        }
-    }
-
     @Test
     fun providersAreTheSwiftOnesInTheirOrder() {
+        // The iPhone's brands are data since 1.5.12 (ScooterCatalog.swift): a static member each, then a row each.
         assertEquals(
-            swift.filter { Regex("^    case [a-z0-9_]+$").matches(it) }.map { it.removePrefix("    case ") },
+            swift.mapNotNull { Regex("""^    static let ([a-z0-9_]+) = ScooterProvider\(bundled: "\1"\)$""").matchEntire(it)?.groupValues?.get(1) },
             ScooterProvider.entries.map { it.rawValue },
         )
-        // Each in its own switch, provider by provider: a name and a short name swapped, or two providers' swapped,
-        // are each still a line of the file.
-        val entries = ScooterProvider.entries
-        assertEquals(entries.map { it.rawValue to string(it.displayName) }, cases("    var name: String {"))
-        assertEquals(entries.map { it.rawValue to string(it.shortName) }, cases("    var shortName: String {"))
-        assertEquals(entries.map { provider ->
-            val (alpha, red, green, blue) = listOf(24, 16, 8, 0).map { (provider.color shr it) and 0xFF }
-                .map { String.format(Locale.ROOT, "%.6f", it / 255.0) }
-            // The Swift generator writes every colour opaque.
-            provider.rawValue to "UIColor(red: $red, green: $green, blue: $blue, alpha: ${if (alpha == "1.000000") "1" else alpha})"
-        }, cases("    var uiColor: UIColor {"))
-        for (provider in entries) {
-            val key = provider.rawValue
-            val app = swift.filter { it.startsWith("        case .$key: OperatorApp(link: ") }
-            assertEquals(key, listOfNotNull(provider.app?.let { "URL(string: ${string(it.link)})!" }), app.map {
-                it.removePrefix("        case .$key: OperatorApp(link: ").substringBefore(", appStore:")
-            })
-        }
+        // Row by row, so a name and a short name swapped, or two providers' swapped, differ. The App Store id is the
+        // iPhone's alone.
+        val rows = swift.filter { it.startsWith("        ScooterProviderDetails(key: ") }
+            .map { it.replace(Regex(""", appStoreID: [0-9]+\),$"""), "),") }
+        assertEquals(ScooterProvider.entries.map { provider ->
+            // The Swift generator writes every colour opaque, as 0xRRGGBB.
+            assertEquals(provider.rawValue, 0xFFL, (provider.color shr 24) and 0xFF)
+            "        ScooterProviderDetails(key: ${string(provider.rawValue)}, name: ${string(provider.displayName)}, " +
+                "initials: ${string(provider.shortName)}, color: 0x${String.format(Locale.ROOT, "%06X", provider.color and 0xFFFFFF)}" +
+                (provider.app?.let { ", app: ${string(it.link)}" } ?: "") + "),"
+        }, rows)
         val swiss = swift.single { it.startsWith("    static let swissProviders: [ScooterProvider] = [") }
         assertEquals(swiss.substringAfter("= [").removeSuffix("]").split(", ").map { it.removePrefix(".") },
             ScooterProvider.swissProviders.map { it.rawValue })
@@ -107,7 +90,7 @@ class CatalogParityTest {
     @Test
     fun coverageAreasAreTheSwiftOnes() {
         assertEquals(
-            section("    private static let swissAreas: [SwissArea] = ["),
+            section("    static let swissAreas: [SwissArea] = ["),
             data.swissAreas.map { area ->
                 "        SwissArea(center: GeoPoint(latitude: ${number(area.center.latitude)}, " +
                     "longitude: ${number(area.center.longitude)}), bounds: ${bounds(area.bounds)}, " +

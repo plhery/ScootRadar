@@ -14,6 +14,10 @@
 		A00000000000000000000016 /* ScooterUserLocationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000001E /* ScooterUserLocationView.swift */; };
 		A00000000000000000000001 /* ScootRadarApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000001 /* ScootRadarApp.swift */; };
 		A00000000000000000000002 /* ScooterModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000002 /* ScooterModels.swift */; };
+		A00000000000000000006004 /* ScooterLiveCatalogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000006004 /* ScooterLiveCatalogTests.swift */; };
+		A00000000000000000006003 /* ScooterLiveCatalogUpdater.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000006003 /* ScooterLiveCatalogUpdater.swift */; };
+		A00000000000000000006002 /* ScooterLiveCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000006002 /* ScooterLiveCatalog.swift */; };
+		A00000000000000000006001 /* ScooterCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000006001 /* ScooterCatalog.swift */; };
 		A00000000000000000000003 /* ScooterAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000003 /* ScooterAPI.swift */; };
 		A00000000000000000005F01 /* ScooterPass.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000005F01 /* ScooterPass.swift */; };
 		A00000000000000000005F02 /* ScooterPassTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000005F02 /* ScooterPassTests.swift */; };
@@ -78,6 +82,10 @@
 		B0000000000000000000001E /* ScooterUserLocationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScooterUserLocationView.swift; sourceTree = "<group>"; };
 		B00000000000000000000001 /* ScootRadarApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScootRadarApp.swift; sourceTree = "<group>"; };
 		B00000000000000000000002 /* ScooterModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScooterModels.swift; sourceTree = "<group>"; };
+		B00000000000000000006004 /* ScooterLiveCatalogTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScooterLiveCatalogTests.swift; sourceTree = "<group>"; };
+		B00000000000000000006003 /* ScooterLiveCatalogUpdater.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScooterLiveCatalogUpdater.swift; sourceTree = "<group>"; };
+		B00000000000000000006002 /* ScooterLiveCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScooterLiveCatalog.swift; sourceTree = "<group>"; };
+		B00000000000000000006001 /* ScooterCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScooterCatalog.swift; sourceTree = "<group>"; };
 		B00000000000000000000003 /* ScooterAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScooterAPI.swift; sourceTree = "<group>"; };
 		B00000000000000000005F01 /* ScooterPass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScooterPass.swift; sourceTree = "<group>"; };
 		B00000000000000000005F02 /* ScooterPassTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScooterPassTests.swift; sourceTree = "<group>"; };
@@ -209,6 +217,8 @@
 			isa = PBXGroup;
 			children = (
 				B00000000000000000000002 /* ScooterModels.swift */,
+				B00000000000000000006002 /* ScooterLiveCatalog.swift */,
+				B00000000000000000006001 /* ScooterCatalog.swift */,
 				B0000000000000000000000A /* ScooterFiltering.swift */,
 				B00000000000000000000020 /* ScooterMapLook.swift */,
 				B00000000000000000000023 /* ScooterLanguage.swift */,
@@ -231,6 +241,7 @@
 			isa = PBXGroup;
 			children = (
 				B00000000000000000000003 /* ScooterAPI.swift */,
+				B00000000000000000006003 /* ScooterLiveCatalogUpdater.swift */,
 				B00000000000000000005F01 /* ScooterPass.swift */,
 				B0000000000000000000001B /* AddressSearchAPI.swift */,
 				B0000000000000000000001F /* ScooterAnalytics.swift */,
@@ -276,6 +287,7 @@
 				B00000000000000000000029 /* ScooterWalkTests.swift */,
 				B00000000000000000000010 /* ScooterMapModelTests.swift */,
 				B00000000000000000000011 /* ScooterAPITests.swift */,
+				B00000000000000000006004 /* ScooterLiveCatalogTests.swift */,
 				B00000000000000000005F02 /* ScooterPassTests.swift */,
 				B0000000000000000000002B /* ScooterMapLinkTests.swift */,
 				B00000000000000000005B02 /* ScooterReviewPromptTests.swift */,
@@ -456,6 +468,9 @@
 			files = (
 				A00000000000000000000001 /* ScootRadarApp.swift in Sources */,
 				A00000000000000000000002 /* ScooterModels.swift in Sources */,
+				A00000000000000000006003 /* ScooterLiveCatalogUpdater.swift in Sources */,
+				A00000000000000000006002 /* ScooterLiveCatalog.swift in Sources */,
+				A00000000000000000006001 /* ScooterCatalog.swift in Sources */,
 				A00000000000000000000003 /* ScooterAPI.swift in Sources */,
 				A00000000000000000005F01 /* ScooterPass.swift in Sources */,
 				A00000000000000000000004 /* ScooterMapModel.swift in Sources */,
@@ -501,6 +516,7 @@
 				A00000000000000000000021 /* ScooterWalkTests.swift in Sources */,
 				A0000000000000000000000E /* ScooterMapModelTests.swift in Sources */,
 				A0000000000000000000000F /* ScooterAPITests.swift in Sources */,
+				A00000000000000000006004 /* ScooterLiveCatalogTests.swift in Sources */,
 				A00000000000000000005F02 /* ScooterPassTests.swift in Sources */,
 				A00000000000000000000023 /* ScooterMapLinkTests.swift in Sources */,
 				A00000000000000000005B02 /* ScooterReviewPromptTests.swift in Sources */,

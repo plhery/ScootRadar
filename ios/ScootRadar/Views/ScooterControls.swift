@@ -1895,7 +1895,8 @@ private struct ScooterCard: View {
                         ScooterAnalytics.shared.track(
                             "rental_open",
                             provider: scooter.provider,
-                            result: scooter.rentalURL == nil ? "app" : nil
+                            result: scooter.rentalURL == nil ? "app" : nil,
+                            kind: ScooterCatalog.analyticsKind(of: scooter.provider)
                         )
                         Task {
                             if await scooter.openRental() == nil { failedOpens += 1 }
@@ -2366,7 +2367,8 @@ private struct StationCard: View {
                             "rental_open",
                             provider: station.provider,
                             result: station.rentalURLs.isEmpty ? "app" : nil,
-                            target: "station"
+                            target: "station",
+                            kind: ScooterCatalog.analyticsKind(of: station.provider)
                         )
                         Task {
                             if await station.openRental() == nil { failedOpens += 1 }
@@ -3352,7 +3354,10 @@ struct ScooterCreditsList: View {
     /// operators are not translated.
     static var sources: [Source] {
         // Each country's own, from data/countries.json.
-        let countries = ScooterCountryCatalog.credits.map { Source(title: $0.title, url: URL(string: $0.url)!) }
+        // A live catalog's too (docs/live-catalog.md): one whose address doesn't read is left out, not a crash.
+        let countries = ScooterCountryCatalog.credits.compactMap { credit in
+            URL(string: credit.url).map { Source(title: credit.title, url: $0) }
+        }
         return [
             Source(
                 title: String(localized: "Mobility data sources"),

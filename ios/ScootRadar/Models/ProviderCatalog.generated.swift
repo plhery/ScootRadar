@@ -3,456 +3,194 @@
 import SwiftUI
 import UIKit
 
-enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
-    case bolt
-    case bird
-    case dott
-    case hopp
-    case lime
-    case voi
-    case pony
-    case publibike
-    case zeus
-    case beryl
-    case ryde
-    case hoppy
-    case ride_mobility
-    case yoio
-    case naolib
-    case elerent
-    case zelectra
-    case spin
-    case veo
-    case lyft
-    case bolt_hopp
-    case saham
-    case flamingo
-    case jolt
-    case qick
-    case luup
-    case jet
-    case whoosh
-    case move
-    case zippy
-    case binbin
-    case beam
-    case gcoo
-    case kickgoing
-    case xingxing
-    case swing
-    case deer
-    case alpaca
-    case dart
-    case ridemovi
-    case mevo
-    case donkey
-    case swabi
-    case velib
-    case bike_share_toronto
-    case nextbike
-    case callabike
-    case bicing
-    case bicimad
-    case villo
-    case velov
-    case hellocycling
-    case docomo
-    case ecobici
-    case bikemi
-    case velo_antwerpen
-    case bike_itau
-    case tembici
-    case ba_ecobici
-    case mibici
-    case molbubi
-    case velotoulouse
-    case sevici
-    case valenbisi
-    case vlille
-    case bixi
-    case indego
-    case metro_bike_share
-    case mobi
-    case ovfiets
-    case bluebike
-    case santander_cycles
-    case felyx
-    case cooltra
-    case check
-    case dublinbikes
-    case veloh
-    case lovelo
-    case verona_bike
-    case oslo_bysykkel
-    case tugo
-    case lundahoj
-    case bublr
-    case careem_bike
-    case hsl_city_bikes
-    case malmo_by_bike
-    case le_velo_tbm
-    case moin
+/// The brands of data/providers.json, as the app is built with them. ScooterProvider and the catalog in use, which the
+/// live catalog may add brands to, are in ScooterCatalog.swift (docs/live-catalog.md).
+extension ScooterProvider {
+    static let bolt = ScooterProvider(bundled: "bolt")
+    static let bird = ScooterProvider(bundled: "bird")
+    static let dott = ScooterProvider(bundled: "dott")
+    static let hopp = ScooterProvider(bundled: "hopp")
+    static let lime = ScooterProvider(bundled: "lime")
+    static let voi = ScooterProvider(bundled: "voi")
+    static let pony = ScooterProvider(bundled: "pony")
+    static let publibike = ScooterProvider(bundled: "publibike")
+    static let zeus = ScooterProvider(bundled: "zeus")
+    static let beryl = ScooterProvider(bundled: "beryl")
+    static let ryde = ScooterProvider(bundled: "ryde")
+    static let hoppy = ScooterProvider(bundled: "hoppy")
+    static let ride_mobility = ScooterProvider(bundled: "ride_mobility")
+    static let yoio = ScooterProvider(bundled: "yoio")
+    static let naolib = ScooterProvider(bundled: "naolib")
+    static let elerent = ScooterProvider(bundled: "elerent")
+    static let zelectra = ScooterProvider(bundled: "zelectra")
+    static let spin = ScooterProvider(bundled: "spin")
+    static let veo = ScooterProvider(bundled: "veo")
+    static let lyft = ScooterProvider(bundled: "lyft")
+    static let bolt_hopp = ScooterProvider(bundled: "bolt_hopp")
+    static let saham = ScooterProvider(bundled: "saham")
+    static let flamingo = ScooterProvider(bundled: "flamingo")
+    static let jolt = ScooterProvider(bundled: "jolt")
+    static let qick = ScooterProvider(bundled: "qick")
+    static let luup = ScooterProvider(bundled: "luup")
+    static let jet = ScooterProvider(bundled: "jet")
+    static let whoosh = ScooterProvider(bundled: "whoosh")
+    static let move = ScooterProvider(bundled: "move")
+    static let zippy = ScooterProvider(bundled: "zippy")
+    static let binbin = ScooterProvider(bundled: "binbin")
+    static let beam = ScooterProvider(bundled: "beam")
+    static let gcoo = ScooterProvider(bundled: "gcoo")
+    static let kickgoing = ScooterProvider(bundled: "kickgoing")
+    static let xingxing = ScooterProvider(bundled: "xingxing")
+    static let swing = ScooterProvider(bundled: "swing")
+    static let deer = ScooterProvider(bundled: "deer")
+    static let alpaca = ScooterProvider(bundled: "alpaca")
+    static let dart = ScooterProvider(bundled: "dart")
+    static let ridemovi = ScooterProvider(bundled: "ridemovi")
+    static let mevo = ScooterProvider(bundled: "mevo")
+    static let donkey = ScooterProvider(bundled: "donkey")
+    static let swabi = ScooterProvider(bundled: "swabi")
+    static let velib = ScooterProvider(bundled: "velib")
+    static let bike_share_toronto = ScooterProvider(bundled: "bike_share_toronto")
+    static let nextbike = ScooterProvider(bundled: "nextbike")
+    static let callabike = ScooterProvider(bundled: "callabike")
+    static let bicing = ScooterProvider(bundled: "bicing")
+    static let bicimad = ScooterProvider(bundled: "bicimad")
+    static let villo = ScooterProvider(bundled: "villo")
+    static let velov = ScooterProvider(bundled: "velov")
+    static let hellocycling = ScooterProvider(bundled: "hellocycling")
+    static let docomo = ScooterProvider(bundled: "docomo")
+    static let ecobici = ScooterProvider(bundled: "ecobici")
+    static let bikemi = ScooterProvider(bundled: "bikemi")
+    static let velo_antwerpen = ScooterProvider(bundled: "velo_antwerpen")
+    static let bike_itau = ScooterProvider(bundled: "bike_itau")
+    static let tembici = ScooterProvider(bundled: "tembici")
+    static let ba_ecobici = ScooterProvider(bundled: "ba_ecobici")
+    static let mibici = ScooterProvider(bundled: "mibici")
+    static let molbubi = ScooterProvider(bundled: "molbubi")
+    static let velotoulouse = ScooterProvider(bundled: "velotoulouse")
+    static let sevici = ScooterProvider(bundled: "sevici")
+    static let valenbisi = ScooterProvider(bundled: "valenbisi")
+    static let vlille = ScooterProvider(bundled: "vlille")
+    static let bixi = ScooterProvider(bundled: "bixi")
+    static let indego = ScooterProvider(bundled: "indego")
+    static let metro_bike_share = ScooterProvider(bundled: "metro_bike_share")
+    static let mobi = ScooterProvider(bundled: "mobi")
+    static let ovfiets = ScooterProvider(bundled: "ovfiets")
+    static let bluebike = ScooterProvider(bundled: "bluebike")
+    static let santander_cycles = ScooterProvider(bundled: "santander_cycles")
+    static let felyx = ScooterProvider(bundled: "felyx")
+    static let cooltra = ScooterProvider(bundled: "cooltra")
+    static let check = ScooterProvider(bundled: "check")
+    static let dublinbikes = ScooterProvider(bundled: "dublinbikes")
+    static let veloh = ScooterProvider(bundled: "veloh")
+    static let lovelo = ScooterProvider(bundled: "lovelo")
+    static let verona_bike = ScooterProvider(bundled: "verona_bike")
+    static let oslo_bysykkel = ScooterProvider(bundled: "oslo_bysykkel")
+    static let tugo = ScooterProvider(bundled: "tugo")
+    static let lundahoj = ScooterProvider(bundled: "lundahoj")
+    static let bublr = ScooterProvider(bundled: "bublr")
+    static let careem_bike = ScooterProvider(bundled: "careem_bike")
+    static let hsl_city_bikes = ScooterProvider(bundled: "hsl_city_bikes")
+    static let malmo_by_bike = ScooterProvider(bundled: "malmo_by_bike")
+    static let le_velo_tbm = ScooterProvider(bundled: "le_velo_tbm")
+    static let moin = ScooterProvider(bundled: "moin")
 
-    var id: String { rawValue }
+    /// Each brand's name, initials, colour (0xRRGGBB) and operator's app (a universal link it claims and its App Store
+    /// id), in data/providers.json's order. A live catalog keeps them for these keys.
+    static let bundledDetails: [ScooterProviderDetails] = [
+        ScooterProviderDetails(key: "bolt", name: "Bolt", initials: "B", color: 0x0B6E4F, app: "https://bolt.sng.link/Epy3j/o9sr", appStoreID: 675033630),
+        ScooterProviderDetails(key: "bird", name: "Bird", initials: "Bi", color: 0x222222, app: "https://ride.bird.co/", appStoreID: 1260842311),
+        ScooterProviderDetails(key: "dott", name: "Dott", initials: "D", color: 0xFF6600, app: "https://v.ridedott.com/", appStoreID: 1440301673),
+        ScooterProviderDetails(key: "hopp", name: "Hopp", initials: "H", color: 0x00BCD4),
+        ScooterProviderDetails(key: "lime", name: "Lime", initials: "L", color: 0x32CD32, app: "https://lime.bike/", appStoreID: 1199780189),
+        ScooterProviderDetails(key: "voi", name: "Voi", initials: "V", color: 0xFF1493, app: "https://lqfa.adj.st/closest_vehicle?adj_t=b2hnabv&adj_deep_link=voiapp%3A%2F%2Fnearest", appStoreID: 1395921017),
+        ScooterProviderDetails(key: "pony", name: "Pony", initials: "P", color: 0x00A7A0),
+        ScooterProviderDetails(key: "publibike", name: "PubliBike / Velospot", initials: "PB", color: 0x9B59B6, app: "https://app.publibike.ch/", appStoreID: 6739938966),
+        ScooterProviderDetails(key: "zeus", name: "Zeus", initials: "Z", color: 0xF82519),
+        ScooterProviderDetails(key: "beryl", name: "Beryl", initials: "Be", color: 0x00C896),
+        ScooterProviderDetails(key: "ryde", name: "Ryde", initials: "R", color: 0x2F8413),
+        ScooterProviderDetails(key: "hoppy", name: "Hoppy", initials: "Ho", color: 0x22C5AA),
+        ScooterProviderDetails(key: "ride_mobility", name: "Ride Mobility", initials: "RM", color: 0xB21F5A),
+        ScooterProviderDetails(key: "yoio", name: "Yoio", initials: "Y", color: 0x0D5E4A),
+        ScooterProviderDetails(key: "naolib", name: "Naolib Micromob’", initials: "NM", color: 0x60A400),
+        ScooterProviderDetails(key: "elerent", name: "Elerent", initials: "E", color: 0x6E7D18),
+        ScooterProviderDetails(key: "zelectra", name: "3electra", initials: "3e", color: 0x0F6F86),
+        ScooterProviderDetails(key: "spin", name: "Spin", initials: "Sp", color: 0xFF5436, app: "https://www.spin.app/", appStoreID: 1241808993),
+        ScooterProviderDetails(key: "veo", name: "Veo", initials: "Ve", color: 0x059A8E),
+        ScooterProviderDetails(key: "lyft", name: "Lyft", initials: "Ly", color: 0xFF00BF),
+        ScooterProviderDetails(key: "bolt_hopp", name: "Hopp", initials: "H", color: 0x2A9C64),
+        ScooterProviderDetails(key: "saham", name: "SAHAM", initials: "Sa", color: 0x1EA9E1),
+        ScooterProviderDetails(key: "flamingo", name: "Flamingo", initials: "Fl", color: 0xFF206E),
+        ScooterProviderDetails(key: "jolt", name: "JOLT", initials: "J", color: 0x1A1A1A),
+        ScooterProviderDetails(key: "qick", name: "Qick", initials: "Q", color: 0x1CA1A7, app: "https://qickscooters.app.link/", appStoreID: 1480390337),
+        ScooterProviderDetails(key: "luup", name: "LUUP", initials: "L", color: 0x00BDA5),
+        ScooterProviderDetails(key: "jet", name: "JET", initials: "J", color: 0x7B2CFF),
+        ScooterProviderDetails(key: "whoosh", name: "Whoosh", initials: "W", color: 0xFF6548, app: "https://wsh.bike/", appStoreID: 1418412616),
+        ScooterProviderDetails(key: "move", name: "MoVe", initials: "M", color: 0x8A7400, app: "https://move-mobility.app.link/", appStoreID: 1632973735),
+        ScooterProviderDetails(key: "zippy", name: "Zippy", initials: "Z", color: 0xDA1212, app: "https://zippyride.app.link/", appStoreID: 6752651073),
+        ScooterProviderDetails(key: "binbin", name: "BinBin", initials: "Bb", color: 0x00C4D7, app: "https://binbin.tech/", appStoreID: 1483635924),
+        ScooterProviderDetails(key: "beam", name: "Beam", initials: "B", color: 0x7441FF),
+        ScooterProviderDetails(key: "gcoo", name: "GCOO", initials: "G", color: 0x00A843, app: "https://open.gbike.io/", appStoreID: 1501264071),
+        ScooterProviderDetails(key: "kickgoing", name: "Kickgoing", initials: "K", color: 0x00C2AB),
+        ScooterProviderDetails(key: "xingxing", name: "Xingxing", initials: "X", color: 0xD99A00),
+        ScooterProviderDetails(key: "swing", name: "Swing", initials: "Sw", color: 0x111111, app: "https://tswm.link/", appStoreID: 1459344011),
+        ScooterProviderDetails(key: "deer", name: "Deer", initials: "De", color: 0xC7B000, app: "https://deer.tswm.link/", appStoreID: 1455718957),
+        ScooterProviderDetails(key: "alpaca", name: "Alpaca", initials: "A", color: 0xFF6E35, app: "https://alpaca.kr/", appStoreID: 1328860619),
+        ScooterProviderDetails(key: "dart", name: "DART", initials: "Da", color: 0x0A84FF),
+        ScooterProviderDetails(key: "ridemovi", name: "RideMovi", initials: "RM", color: 0xF36B21, app: "https://ridemovi.app.link/ZduGyMtOD6", appStoreID: 1503536800),
+        ScooterProviderDetails(key: "mevo", name: "MEVO", initials: "Me", color: 0x3B5BDB, app: "https://rowermevo.pl/", appStoreID: 6452801246),
+        ScooterProviderDetails(key: "donkey", name: "Donkey Republic", initials: "Do", color: 0xC2410C),
+        ScooterProviderDetails(key: "swabi", name: "Swabi", initials: "Sb", color: 0x5B6B80),
+        ScooterProviderDetails(key: "velib", name: "Vélib’", initials: "Vé", color: 0x1A6FB8, app: "https://www.velib-metropole.fr/", appStoreID: 577807727),
+        ScooterProviderDetails(key: "bike_share_toronto", name: "Bike Share Toronto", initials: "BT", color: 0x00843D, app: "https://bikesharetoronto.com/", appStoreID: 6499236069),
+        ScooterProviderDetails(key: "nextbike", name: "nextbike", initials: "Nb", color: 0x0040D0, app: "https://www.nextbike.net/", appStoreID: 504288371),
+        ScooterProviderDetails(key: "callabike", name: "Call a Bike", initials: "CB", color: 0xC50014, app: "https://www.callabike.de/", appStoreID: 420360589),
+        ScooterProviderDetails(key: "bicing", name: "Bicing", initials: "Bc", color: 0xD8191B, app: "https://www.bicing.barcelona/", appStoreID: 1439898721),
+        ScooterProviderDetails(key: "bicimad", name: "BiciMAD", initials: "BM", color: 0x0070C8, app: "https://www.bicimad.com/", appStoreID: 1263402487),
+        ScooterProviderDetails(key: "villo", name: "Villo!", initials: "Vi", color: 0x1F2A7A, app: "https://www.villo.be/", appStoreID: 1461467617),
+        ScooterProviderDetails(key: "velov", name: "Vélo’v", initials: "Vv", color: 0xE00028, app: "https://velov.grandlyon.com/", appStoreID: 1356108037),
+        ScooterProviderDetails(key: "hellocycling", name: "HELLO CYCLING", initials: "HC", color: 0x9C6600, app: "https://www.hellocycling.jp/", appStoreID: 1216653677),
+        ScooterProviderDetails(key: "docomo", name: "docomo bike share", initials: "Dc", color: 0xCC0033, app: "https://docomo-cycle.jp/", appStoreID: 1475196715),
+        ScooterProviderDetails(key: "ecobici", name: "Ecobici", initials: "Ec", color: 0x01873D, app: "https://ecobici.cdmx.gob.mx/", appStoreID: 1608397837),
+        ScooterProviderDetails(key: "bikemi", name: "BikeMi", initials: "bM", color: 0x8E7100, app: "https://bikemi.com/", appStoreID: 1534843228),
+        ScooterProviderDetails(key: "velo_antwerpen", name: "Velo Antwerpen", initials: "VA", color: 0xD31346, app: "https://www.velo-antwerpen.be/", appStoreID: 534476508),
+        ScooterProviderDetails(key: "bike_itau", name: "Bike Itaú", initials: "BI", color: 0xC84E01, app: "https://bikeitau.com.br/", appStoreID: 1270864475),
+        ScooterProviderDetails(key: "tembici", name: "Tembici", initials: "Tb", color: 0xE40077, app: "https://tembici.com.co/", appStoreID: 1298652619),
+        ScooterProviderDetails(key: "ba_ecobici", name: "BA Ecobici", initials: "BA", color: 0x203AE9, app: "https://www.baecobici.com.ar/", appStoreID: 1452339584),
+        ScooterProviderDetails(key: "mibici", name: "MiBici", initials: "MB", color: 0x178555, app: "https://www.mibici.net/", appStoreID: 6760352055),
+        ScooterProviderDetails(key: "molbubi", name: "MOL Bubi", initials: "Bu", color: 0x57802A, app: "https://molbubi.hu/", appStoreID: 916249357),
+        ScooterProviderDetails(key: "velotoulouse", name: "VélôToulouse", initials: "VT", color: 0xDB334C, app: "https://velotoulouse.tisseo.fr/", appStoreID: 6478927758),
+        ScooterProviderDetails(key: "sevici", name: "Sevici", initials: "Se", color: 0xAC1542, app: "https://www.sevici.es/", appStoreID: 1539146596),
+        ScooterProviderDetails(key: "valenbisi", name: "Valenbisi", initials: "Vb", color: 0x253E6D, app: "https://www.valenbisi.es/", appStoreID: 1608332826),
+        ScooterProviderDetails(key: "vlille", name: "V’lille", initials: "VL", color: 0xDA381B, app: "https://www.ilevia.fr/v-lille", appStoreID: 429143032),
+        ScooterProviderDetails(key: "bixi", name: "BIXI", initials: "BX", color: 0xE91101, app: "https://bixi.com/", appStoreID: 628543321),
+        ScooterProviderDetails(key: "indego", name: "Indego", initials: "In", color: 0x1F7AB9, app: "https://www.rideindego.com/", appStoreID: 1071466134),
+        ScooterProviderDetails(key: "metro_bike_share", name: "Metro Bike Share", initials: "Mt", color: 0x40851E, app: "https://bikeshare.metro.net/", appStoreID: 1121738367),
+        ScooterProviderDetails(key: "mobi", name: "Mobi by Rogers", initials: "Mo", color: 0xDA281C, app: "https://www.mobibikes.ca/", appStoreID: 1076524221),
+        ScooterProviderDetails(key: "ovfiets", name: "OV-fiets", initials: "OV", color: 0x937000, app: "https://www.ns.nl/ov-fiets", appStoreID: 370362301),
+        ScooterProviderDetails(key: "bluebike", name: "Blue-bike", initials: "BB", color: 0x007DAB, app: "https://blue-bike.be/", appStoreID: 6448990220),
+        ScooterProviderDetails(key: "santander_cycles", name: "Santander Cycles", initials: "SC", color: 0xD92B24, app: "https://tfl.gov.uk/modes/cycling/santander-cycles", appStoreID: 6748404131),
+        ScooterProviderDetails(key: "felyx", name: "felyx", initials: "Fx", color: 0x005029, app: "https://www.felyx.com/", appStoreID: 1250107307),
+        ScooterProviderDetails(key: "cooltra", name: "Cooltra", initials: "Co", color: 0x0075D9, app: "https://cooltra.com/", appStoreID: 1083424977),
+        ScooterProviderDetails(key: "check", name: "Check", initials: "Ch", color: 0x111111, app: "https://ridecheck.app/", appStoreID: 1484477681),
+        ScooterProviderDetails(key: "dublinbikes", name: "dublinbikes", initials: "Db", color: 0xC21A17, app: "https://www.dublinbikes.ie/", appStoreID: 1539150180),
+        ScooterProviderDetails(key: "veloh", name: "vel'OH!", initials: "VO", color: 0x027BB3, app: "https://myveloh.lu/", appStoreID: 1414204999),
+        ScooterProviderDetails(key: "lovelo", name: "Lovélo", initials: "Lo", color: 0xA10D59, app: "https://lovelolibreservice.fr/", appStoreID: 6448919282),
+        ScooterProviderDetails(key: "verona_bike", name: "Verona Bike", initials: "VB", color: 0x004C92, app: "https://bikeverona.it/", appStoreID: 1495050516),
+        ScooterProviderDetails(key: "oslo_bysykkel", name: "Oslo Bysykkel", initials: "OB", color: 0x0072E4, app: "https://oslobysykkel.no/", appStoreID: 1092618048),
+        ScooterProviderDetails(key: "tugo", name: "Tugo", initials: "Tg", color: 0x216093, app: "https://tugobikeshare.com/", appStoreID: 557237724),
+        ScooterProviderDetails(key: "lundahoj", name: "Lundahoj", initials: "Lu", color: 0xBC591F, app: "https://www.lundahoj.se/", appStoreID: 1614408734),
+        ScooterProviderDetails(key: "bublr", name: "Bublr Bikes", initials: "Bl", color: 0x127FA3, app: "https://bublrbikes.org/", appStoreID: 371185597),
+        ScooterProviderDetails(key: "careem_bike", name: "Careem BIKE", initials: "Ca", color: 0x00493E, app: "https://www.careem.com/en-AE/bike/", appStoreID: 592978487),
+        ScooterProviderDetails(key: "hsl_city_bikes", name: "HSL city bikes", initials: "HS", color: 0x0179C8, app: "https://www.hsl.fi/en/citybikes", appStoreID: 1340229182),
+        ScooterProviderDetails(key: "malmo_by_bike", name: "Malmö by bike", initials: "Ma", color: 0x003F24, app: "https://www.malmobybike.se/", appStoreID: 1087062544),
+        ScooterProviderDetails(key: "le_velo_tbm", name: "Le Vélo par TBM", initials: "LV", color: 0xE2007A, app: "https://www.infotbm.com/fr/le-velo-conseils-utilisation", appStoreID: 1492096341),
+        ScooterProviderDetails(key: "moin", name: "MOIN", initials: "Mn", color: 0x055169, app: "https://ridemoin.app.link/", appStoreID: 1523833058),
+    ]
 
-    var name: String {
-        switch self {
-        case .bolt: "Bolt"
-        case .bird: "Bird"
-        case .dott: "Dott"
-        case .hopp: "Hopp"
-        case .lime: "Lime"
-        case .voi: "Voi"
-        case .pony: "Pony"
-        case .publibike: "PubliBike / Velospot"
-        case .zeus: "Zeus"
-        case .beryl: "Beryl"
-        case .ryde: "Ryde"
-        case .hoppy: "Hoppy"
-        case .ride_mobility: "Ride Mobility"
-        case .yoio: "Yoio"
-        case .naolib: "Naolib Micromob’"
-        case .elerent: "Elerent"
-        case .zelectra: "3electra"
-        case .spin: "Spin"
-        case .veo: "Veo"
-        case .lyft: "Lyft"
-        case .bolt_hopp: "Hopp"
-        case .saham: "SAHAM"
-        case .flamingo: "Flamingo"
-        case .jolt: "JOLT"
-        case .qick: "Qick"
-        case .luup: "LUUP"
-        case .jet: "JET"
-        case .whoosh: "Whoosh"
-        case .move: "MoVe"
-        case .zippy: "Zippy"
-        case .binbin: "BinBin"
-        case .beam: "Beam"
-        case .gcoo: "GCOO"
-        case .kickgoing: "Kickgoing"
-        case .xingxing: "Xingxing"
-        case .swing: "Swing"
-        case .deer: "Deer"
-        case .alpaca: "Alpaca"
-        case .dart: "DART"
-        case .ridemovi: "RideMovi"
-        case .mevo: "MEVO"
-        case .donkey: "Donkey Republic"
-        case .swabi: "Swabi"
-        case .velib: "Vélib’"
-        case .bike_share_toronto: "Bike Share Toronto"
-        case .nextbike: "nextbike"
-        case .callabike: "Call a Bike"
-        case .bicing: "Bicing"
-        case .bicimad: "BiciMAD"
-        case .villo: "Villo!"
-        case .velov: "Vélo’v"
-        case .hellocycling: "HELLO CYCLING"
-        case .docomo: "docomo bike share"
-        case .ecobici: "Ecobici"
-        case .bikemi: "BikeMi"
-        case .velo_antwerpen: "Velo Antwerpen"
-        case .bike_itau: "Bike Itaú"
-        case .tembici: "Tembici"
-        case .ba_ecobici: "BA Ecobici"
-        case .mibici: "MiBici"
-        case .molbubi: "MOL Bubi"
-        case .velotoulouse: "VélôToulouse"
-        case .sevici: "Sevici"
-        case .valenbisi: "Valenbisi"
-        case .vlille: "V’lille"
-        case .bixi: "BIXI"
-        case .indego: "Indego"
-        case .metro_bike_share: "Metro Bike Share"
-        case .mobi: "Mobi by Rogers"
-        case .ovfiets: "OV-fiets"
-        case .bluebike: "Blue-bike"
-        case .santander_cycles: "Santander Cycles"
-        case .felyx: "felyx"
-        case .cooltra: "Cooltra"
-        case .check: "Check"
-        case .dublinbikes: "dublinbikes"
-        case .veloh: "vel'OH!"
-        case .lovelo: "Lovélo"
-        case .verona_bike: "Verona Bike"
-        case .oslo_bysykkel: "Oslo Bysykkel"
-        case .tugo: "Tugo"
-        case .lundahoj: "Lundahoj"
-        case .bublr: "Bublr Bikes"
-        case .careem_bike: "Careem BIKE"
-        case .hsl_city_bikes: "HSL city bikes"
-        case .malmo_by_bike: "Malmö by bike"
-        case .le_velo_tbm: "Le Vélo par TBM"
-        case .moin: "MOIN"
-        }
-    }
-
-    var shortName: String {
-        switch self {
-        case .bolt: "B"
-        case .bird: "Bi"
-        case .dott: "D"
-        case .hopp: "H"
-        case .lime: "L"
-        case .voi: "V"
-        case .pony: "P"
-        case .publibike: "PB"
-        case .zeus: "Z"
-        case .beryl: "Be"
-        case .ryde: "R"
-        case .hoppy: "Ho"
-        case .ride_mobility: "RM"
-        case .yoio: "Y"
-        case .naolib: "NM"
-        case .elerent: "E"
-        case .zelectra: "3e"
-        case .spin: "Sp"
-        case .veo: "Ve"
-        case .lyft: "Ly"
-        case .bolt_hopp: "H"
-        case .saham: "Sa"
-        case .flamingo: "Fl"
-        case .jolt: "J"
-        case .qick: "Q"
-        case .luup: "L"
-        case .jet: "J"
-        case .whoosh: "W"
-        case .move: "M"
-        case .zippy: "Z"
-        case .binbin: "Bb"
-        case .beam: "B"
-        case .gcoo: "G"
-        case .kickgoing: "K"
-        case .xingxing: "X"
-        case .swing: "Sw"
-        case .deer: "De"
-        case .alpaca: "A"
-        case .dart: "Da"
-        case .ridemovi: "RM"
-        case .mevo: "Me"
-        case .donkey: "Do"
-        case .swabi: "Sb"
-        case .velib: "Vé"
-        case .bike_share_toronto: "BT"
-        case .nextbike: "Nb"
-        case .callabike: "CB"
-        case .bicing: "Bc"
-        case .bicimad: "BM"
-        case .villo: "Vi"
-        case .velov: "Vv"
-        case .hellocycling: "HC"
-        case .docomo: "Dc"
-        case .ecobici: "Ec"
-        case .bikemi: "bM"
-        case .velo_antwerpen: "VA"
-        case .bike_itau: "BI"
-        case .tembici: "Tb"
-        case .ba_ecobici: "BA"
-        case .mibici: "MB"
-        case .molbubi: "Bu"
-        case .velotoulouse: "VT"
-        case .sevici: "Se"
-        case .valenbisi: "Vb"
-        case .vlille: "VL"
-        case .bixi: "BX"
-        case .indego: "In"
-        case .metro_bike_share: "Mt"
-        case .mobi: "Mo"
-        case .ovfiets: "OV"
-        case .bluebike: "BB"
-        case .santander_cycles: "SC"
-        case .felyx: "Fx"
-        case .cooltra: "Co"
-        case .check: "Ch"
-        case .dublinbikes: "Db"
-        case .veloh: "VO"
-        case .lovelo: "Lo"
-        case .verona_bike: "VB"
-        case .oslo_bysykkel: "OB"
-        case .tugo: "Tg"
-        case .lundahoj: "Lu"
-        case .bublr: "Bl"
-        case .careem_bike: "Ca"
-        case .hsl_city_bikes: "HS"
-        case .malmo_by_bike: "Ma"
-        case .le_velo_tbm: "LV"
-        case .moin: "Mn"
-        }
-    }
-
-    /// The operator's app, for scooters whose feed gives no link: a universal link the app claims
-    /// and its App Store page. Spin's site is the one link no app claims, so its App Store page opens.
-    struct OperatorApp: Equatable, Sendable {
-        let link: URL
-        let appStore: URL
-    }
-
-    var app: OperatorApp? {
-        switch self {
-        case .bolt: OperatorApp(link: URL(string: "https://bolt.sng.link/Epy3j/o9sr")!, appStore: URL(string: "https://apps.apple.com/app/id675033630")!)
-        case .bird: OperatorApp(link: URL(string: "https://ride.bird.co/")!, appStore: URL(string: "https://apps.apple.com/app/id1260842311")!)
-        case .dott: OperatorApp(link: URL(string: "https://v.ridedott.com/")!, appStore: URL(string: "https://apps.apple.com/app/id1440301673")!)
-        case .lime: OperatorApp(link: URL(string: "https://lime.bike/")!, appStore: URL(string: "https://apps.apple.com/app/id1199780189")!)
-        case .voi: OperatorApp(link: URL(string: "https://lqfa.adj.st/closest_vehicle?adj_t=b2hnabv&adj_deep_link=voiapp%3A%2F%2Fnearest")!, appStore: URL(string: "https://apps.apple.com/app/id1395921017")!)
-        case .publibike: OperatorApp(link: URL(string: "https://app.publibike.ch/")!, appStore: URL(string: "https://apps.apple.com/app/id6739938966")!)
-        case .spin: OperatorApp(link: URL(string: "https://www.spin.app/")!, appStore: URL(string: "https://apps.apple.com/app/id1241808993")!)
-        case .qick: OperatorApp(link: URL(string: "https://qickscooters.app.link/")!, appStore: URL(string: "https://apps.apple.com/app/id1480390337")!)
-        case .whoosh: OperatorApp(link: URL(string: "https://wsh.bike/")!, appStore: URL(string: "https://apps.apple.com/app/id1418412616")!)
-        case .move: OperatorApp(link: URL(string: "https://move-mobility.app.link/")!, appStore: URL(string: "https://apps.apple.com/app/id1632973735")!)
-        case .zippy: OperatorApp(link: URL(string: "https://zippyride.app.link/")!, appStore: URL(string: "https://apps.apple.com/app/id6752651073")!)
-        case .binbin: OperatorApp(link: URL(string: "https://binbin.tech/")!, appStore: URL(string: "https://apps.apple.com/app/id1483635924")!)
-        case .gcoo: OperatorApp(link: URL(string: "https://open.gbike.io/")!, appStore: URL(string: "https://apps.apple.com/app/id1501264071")!)
-        case .swing: OperatorApp(link: URL(string: "https://tswm.link/")!, appStore: URL(string: "https://apps.apple.com/app/id1459344011")!)
-        case .deer: OperatorApp(link: URL(string: "https://deer.tswm.link/")!, appStore: URL(string: "https://apps.apple.com/app/id1455718957")!)
-        case .alpaca: OperatorApp(link: URL(string: "https://alpaca.kr/")!, appStore: URL(string: "https://apps.apple.com/app/id1328860619")!)
-        case .ridemovi: OperatorApp(link: URL(string: "https://ridemovi.app.link/ZduGyMtOD6")!, appStore: URL(string: "https://apps.apple.com/app/id1503536800")!)
-        case .mevo: OperatorApp(link: URL(string: "https://rowermevo.pl/")!, appStore: URL(string: "https://apps.apple.com/app/id6452801246")!)
-        case .velib: OperatorApp(link: URL(string: "https://www.velib-metropole.fr/")!, appStore: URL(string: "https://apps.apple.com/app/id577807727")!)
-        case .bike_share_toronto: OperatorApp(link: URL(string: "https://bikesharetoronto.com/")!, appStore: URL(string: "https://apps.apple.com/app/id6499236069")!)
-        case .nextbike: OperatorApp(link: URL(string: "https://www.nextbike.net/")!, appStore: URL(string: "https://apps.apple.com/app/id504288371")!)
-        case .callabike: OperatorApp(link: URL(string: "https://www.callabike.de/")!, appStore: URL(string: "https://apps.apple.com/app/id420360589")!)
-        case .bicing: OperatorApp(link: URL(string: "https://www.bicing.barcelona/")!, appStore: URL(string: "https://apps.apple.com/app/id1439898721")!)
-        case .bicimad: OperatorApp(link: URL(string: "https://www.bicimad.com/")!, appStore: URL(string: "https://apps.apple.com/app/id1263402487")!)
-        case .villo: OperatorApp(link: URL(string: "https://www.villo.be/")!, appStore: URL(string: "https://apps.apple.com/app/id1461467617")!)
-        case .velov: OperatorApp(link: URL(string: "https://velov.grandlyon.com/")!, appStore: URL(string: "https://apps.apple.com/app/id1356108037")!)
-        case .hellocycling: OperatorApp(link: URL(string: "https://www.hellocycling.jp/")!, appStore: URL(string: "https://apps.apple.com/app/id1216653677")!)
-        case .docomo: OperatorApp(link: URL(string: "https://docomo-cycle.jp/")!, appStore: URL(string: "https://apps.apple.com/app/id1475196715")!)
-        case .ecobici: OperatorApp(link: URL(string: "https://ecobici.cdmx.gob.mx/")!, appStore: URL(string: "https://apps.apple.com/app/id1608397837")!)
-        case .bikemi: OperatorApp(link: URL(string: "https://bikemi.com/")!, appStore: URL(string: "https://apps.apple.com/app/id1534843228")!)
-        case .velo_antwerpen: OperatorApp(link: URL(string: "https://www.velo-antwerpen.be/")!, appStore: URL(string: "https://apps.apple.com/app/id534476508")!)
-        case .bike_itau: OperatorApp(link: URL(string: "https://bikeitau.com.br/")!, appStore: URL(string: "https://apps.apple.com/app/id1270864475")!)
-        case .tembici: OperatorApp(link: URL(string: "https://tembici.com.co/")!, appStore: URL(string: "https://apps.apple.com/app/id1298652619")!)
-        case .ba_ecobici: OperatorApp(link: URL(string: "https://www.baecobici.com.ar/")!, appStore: URL(string: "https://apps.apple.com/app/id1452339584")!)
-        case .mibici: OperatorApp(link: URL(string: "https://www.mibici.net/")!, appStore: URL(string: "https://apps.apple.com/app/id6760352055")!)
-        case .molbubi: OperatorApp(link: URL(string: "https://molbubi.hu/")!, appStore: URL(string: "https://apps.apple.com/app/id916249357")!)
-        case .velotoulouse: OperatorApp(link: URL(string: "https://velotoulouse.tisseo.fr/")!, appStore: URL(string: "https://apps.apple.com/app/id6478927758")!)
-        case .sevici: OperatorApp(link: URL(string: "https://www.sevici.es/")!, appStore: URL(string: "https://apps.apple.com/app/id1539146596")!)
-        case .valenbisi: OperatorApp(link: URL(string: "https://www.valenbisi.es/")!, appStore: URL(string: "https://apps.apple.com/app/id1608332826")!)
-        case .vlille: OperatorApp(link: URL(string: "https://www.ilevia.fr/v-lille")!, appStore: URL(string: "https://apps.apple.com/app/id429143032")!)
-        case .bixi: OperatorApp(link: URL(string: "https://bixi.com/")!, appStore: URL(string: "https://apps.apple.com/app/id628543321")!)
-        case .indego: OperatorApp(link: URL(string: "https://www.rideindego.com/")!, appStore: URL(string: "https://apps.apple.com/app/id1071466134")!)
-        case .metro_bike_share: OperatorApp(link: URL(string: "https://bikeshare.metro.net/")!, appStore: URL(string: "https://apps.apple.com/app/id1121738367")!)
-        case .mobi: OperatorApp(link: URL(string: "https://www.mobibikes.ca/")!, appStore: URL(string: "https://apps.apple.com/app/id1076524221")!)
-        case .ovfiets: OperatorApp(link: URL(string: "https://www.ns.nl/ov-fiets")!, appStore: URL(string: "https://apps.apple.com/app/id370362301")!)
-        case .bluebike: OperatorApp(link: URL(string: "https://blue-bike.be/")!, appStore: URL(string: "https://apps.apple.com/app/id6448990220")!)
-        case .santander_cycles: OperatorApp(link: URL(string: "https://tfl.gov.uk/modes/cycling/santander-cycles")!, appStore: URL(string: "https://apps.apple.com/app/id6748404131")!)
-        case .felyx: OperatorApp(link: URL(string: "https://www.felyx.com/")!, appStore: URL(string: "https://apps.apple.com/app/id1250107307")!)
-        case .cooltra: OperatorApp(link: URL(string: "https://cooltra.com/")!, appStore: URL(string: "https://apps.apple.com/app/id1083424977")!)
-        case .check: OperatorApp(link: URL(string: "https://ridecheck.app/")!, appStore: URL(string: "https://apps.apple.com/app/id1484477681")!)
-        case .dublinbikes: OperatorApp(link: URL(string: "https://www.dublinbikes.ie/")!, appStore: URL(string: "https://apps.apple.com/app/id1539150180")!)
-        case .veloh: OperatorApp(link: URL(string: "https://myveloh.lu/")!, appStore: URL(string: "https://apps.apple.com/app/id1414204999")!)
-        case .lovelo: OperatorApp(link: URL(string: "https://lovelolibreservice.fr/")!, appStore: URL(string: "https://apps.apple.com/app/id6448919282")!)
-        case .verona_bike: OperatorApp(link: URL(string: "https://bikeverona.it/")!, appStore: URL(string: "https://apps.apple.com/app/id1495050516")!)
-        case .oslo_bysykkel: OperatorApp(link: URL(string: "https://oslobysykkel.no/")!, appStore: URL(string: "https://apps.apple.com/app/id1092618048")!)
-        case .tugo: OperatorApp(link: URL(string: "https://tugobikeshare.com/")!, appStore: URL(string: "https://apps.apple.com/app/id557237724")!)
-        case .lundahoj: OperatorApp(link: URL(string: "https://www.lundahoj.se/")!, appStore: URL(string: "https://apps.apple.com/app/id1614408734")!)
-        case .bublr: OperatorApp(link: URL(string: "https://bublrbikes.org/")!, appStore: URL(string: "https://apps.apple.com/app/id371185597")!)
-        case .careem_bike: OperatorApp(link: URL(string: "https://www.careem.com/en-AE/bike/")!, appStore: URL(string: "https://apps.apple.com/app/id592978487")!)
-        case .hsl_city_bikes: OperatorApp(link: URL(string: "https://www.hsl.fi/en/citybikes")!, appStore: URL(string: "https://apps.apple.com/app/id1340229182")!)
-        case .malmo_by_bike: OperatorApp(link: URL(string: "https://www.malmobybike.se/")!, appStore: URL(string: "https://apps.apple.com/app/id1087062544")!)
-        case .le_velo_tbm: OperatorApp(link: URL(string: "https://www.infotbm.com/fr/le-velo-conseils-utilisation")!, appStore: URL(string: "https://apps.apple.com/app/id1492096341")!)
-        case .moin: OperatorApp(link: URL(string: "https://ridemoin.app.link/")!, appStore: URL(string: "https://apps.apple.com/app/id1523833058")!)
-        default: nil
-        }
-    }
-
-    var color: Color { Color(uiColor: uiColor) }
-
-    var uiColor: UIColor {
-        switch self {
-        case .bolt: UIColor(red: 0.043137, green: 0.431373, blue: 0.309804, alpha: 1)
-        case .bird: UIColor(red: 0.133333, green: 0.133333, blue: 0.133333, alpha: 1)
-        case .dott: UIColor(red: 1.000000, green: 0.400000, blue: 0.000000, alpha: 1)
-        case .hopp: UIColor(red: 0.000000, green: 0.737255, blue: 0.831373, alpha: 1)
-        case .lime: UIColor(red: 0.196078, green: 0.803922, blue: 0.196078, alpha: 1)
-        case .voi: UIColor(red: 1.000000, green: 0.078431, blue: 0.576471, alpha: 1)
-        case .pony: UIColor(red: 0.000000, green: 0.654902, blue: 0.627451, alpha: 1)
-        case .publibike: UIColor(red: 0.607843, green: 0.349020, blue: 0.713725, alpha: 1)
-        case .zeus: UIColor(red: 0.972549, green: 0.145098, blue: 0.098039, alpha: 1)
-        case .beryl: UIColor(red: 0.000000, green: 0.784314, blue: 0.588235, alpha: 1)
-        case .ryde: UIColor(red: 0.184314, green: 0.517647, blue: 0.074510, alpha: 1)
-        case .hoppy: UIColor(red: 0.133333, green: 0.772549, blue: 0.666667, alpha: 1)
-        case .ride_mobility: UIColor(red: 0.698039, green: 0.121569, blue: 0.352941, alpha: 1)
-        case .yoio: UIColor(red: 0.050980, green: 0.368627, blue: 0.290196, alpha: 1)
-        case .naolib: UIColor(red: 0.376471, green: 0.643137, blue: 0.000000, alpha: 1)
-        case .elerent: UIColor(red: 0.431373, green: 0.490196, blue: 0.094118, alpha: 1)
-        case .zelectra: UIColor(red: 0.058824, green: 0.435294, blue: 0.525490, alpha: 1)
-        case .spin: UIColor(red: 1.000000, green: 0.329412, blue: 0.211765, alpha: 1)
-        case .veo: UIColor(red: 0.019608, green: 0.603922, blue: 0.556863, alpha: 1)
-        case .lyft: UIColor(red: 1.000000, green: 0.000000, blue: 0.749020, alpha: 1)
-        case .bolt_hopp: UIColor(red: 0.164706, green: 0.611765, blue: 0.392157, alpha: 1)
-        case .saham: UIColor(red: 0.117647, green: 0.662745, blue: 0.882353, alpha: 1)
-        case .flamingo: UIColor(red: 1.000000, green: 0.125490, blue: 0.431373, alpha: 1)
-        case .jolt: UIColor(red: 0.101961, green: 0.101961, blue: 0.101961, alpha: 1)
-        case .qick: UIColor(red: 0.109804, green: 0.631373, blue: 0.654902, alpha: 1)
-        case .luup: UIColor(red: 0.000000, green: 0.741176, blue: 0.647059, alpha: 1)
-        case .jet: UIColor(red: 0.482353, green: 0.172549, blue: 1.000000, alpha: 1)
-        case .whoosh: UIColor(red: 1.000000, green: 0.396078, blue: 0.282353, alpha: 1)
-        case .move: UIColor(red: 0.541176, green: 0.454902, blue: 0.000000, alpha: 1)
-        case .zippy: UIColor(red: 0.854902, green: 0.070588, blue: 0.070588, alpha: 1)
-        case .binbin: UIColor(red: 0.000000, green: 0.768627, blue: 0.843137, alpha: 1)
-        case .beam: UIColor(red: 0.454902, green: 0.254902, blue: 1.000000, alpha: 1)
-        case .gcoo: UIColor(red: 0.000000, green: 0.658824, blue: 0.262745, alpha: 1)
-        case .kickgoing: UIColor(red: 0.000000, green: 0.760784, blue: 0.670588, alpha: 1)
-        case .xingxing: UIColor(red: 0.850980, green: 0.603922, blue: 0.000000, alpha: 1)
-        case .swing: UIColor(red: 0.066667, green: 0.066667, blue: 0.066667, alpha: 1)
-        case .deer: UIColor(red: 0.780392, green: 0.690196, blue: 0.000000, alpha: 1)
-        case .alpaca: UIColor(red: 1.000000, green: 0.431373, blue: 0.207843, alpha: 1)
-        case .dart: UIColor(red: 0.039216, green: 0.517647, blue: 1.000000, alpha: 1)
-        case .ridemovi: UIColor(red: 0.952941, green: 0.419608, blue: 0.129412, alpha: 1)
-        case .mevo: UIColor(red: 0.231373, green: 0.356863, blue: 0.858824, alpha: 1)
-        case .donkey: UIColor(red: 0.760784, green: 0.254902, blue: 0.047059, alpha: 1)
-        case .swabi: UIColor(red: 0.356863, green: 0.419608, blue: 0.501961, alpha: 1)
-        case .velib: UIColor(red: 0.101961, green: 0.435294, blue: 0.721569, alpha: 1)
-        case .bike_share_toronto: UIColor(red: 0.000000, green: 0.517647, blue: 0.239216, alpha: 1)
-        case .nextbike: UIColor(red: 0.000000, green: 0.250980, blue: 0.815686, alpha: 1)
-        case .callabike: UIColor(red: 0.772549, green: 0.000000, blue: 0.078431, alpha: 1)
-        case .bicing: UIColor(red: 0.847059, green: 0.098039, blue: 0.105882, alpha: 1)
-        case .bicimad: UIColor(red: 0.000000, green: 0.439216, blue: 0.784314, alpha: 1)
-        case .villo: UIColor(red: 0.121569, green: 0.164706, blue: 0.478431, alpha: 1)
-        case .velov: UIColor(red: 0.878431, green: 0.000000, blue: 0.156863, alpha: 1)
-        case .hellocycling: UIColor(red: 0.611765, green: 0.400000, blue: 0.000000, alpha: 1)
-        case .docomo: UIColor(red: 0.800000, green: 0.000000, blue: 0.200000, alpha: 1)
-        case .ecobici: UIColor(red: 0.003922, green: 0.529412, blue: 0.239216, alpha: 1)
-        case .bikemi: UIColor(red: 0.556863, green: 0.443137, blue: 0.000000, alpha: 1)
-        case .velo_antwerpen: UIColor(red: 0.827451, green: 0.074510, blue: 0.274510, alpha: 1)
-        case .bike_itau: UIColor(red: 0.784314, green: 0.305882, blue: 0.003922, alpha: 1)
-        case .tembici: UIColor(red: 0.894118, green: 0.000000, blue: 0.466667, alpha: 1)
-        case .ba_ecobici: UIColor(red: 0.125490, green: 0.227451, blue: 0.913725, alpha: 1)
-        case .mibici: UIColor(red: 0.090196, green: 0.521569, blue: 0.333333, alpha: 1)
-        case .molbubi: UIColor(red: 0.341176, green: 0.501961, blue: 0.164706, alpha: 1)
-        case .velotoulouse: UIColor(red: 0.858824, green: 0.200000, blue: 0.298039, alpha: 1)
-        case .sevici: UIColor(red: 0.674510, green: 0.082353, blue: 0.258824, alpha: 1)
-        case .valenbisi: UIColor(red: 0.145098, green: 0.243137, blue: 0.427451, alpha: 1)
-        case .vlille: UIColor(red: 0.854902, green: 0.219608, blue: 0.105882, alpha: 1)
-        case .bixi: UIColor(red: 0.913725, green: 0.066667, blue: 0.003922, alpha: 1)
-        case .indego: UIColor(red: 0.121569, green: 0.478431, blue: 0.725490, alpha: 1)
-        case .metro_bike_share: UIColor(red: 0.250980, green: 0.521569, blue: 0.117647, alpha: 1)
-        case .mobi: UIColor(red: 0.854902, green: 0.156863, blue: 0.109804, alpha: 1)
-        case .ovfiets: UIColor(red: 0.576471, green: 0.439216, blue: 0.000000, alpha: 1)
-        case .bluebike: UIColor(red: 0.000000, green: 0.490196, blue: 0.670588, alpha: 1)
-        case .santander_cycles: UIColor(red: 0.850980, green: 0.168627, blue: 0.141176, alpha: 1)
-        case .felyx: UIColor(red: 0.000000, green: 0.313725, blue: 0.160784, alpha: 1)
-        case .cooltra: UIColor(red: 0.000000, green: 0.458824, blue: 0.850980, alpha: 1)
-        case .check: UIColor(red: 0.066667, green: 0.066667, blue: 0.066667, alpha: 1)
-        case .dublinbikes: UIColor(red: 0.760784, green: 0.101961, blue: 0.090196, alpha: 1)
-        case .veloh: UIColor(red: 0.007843, green: 0.482353, blue: 0.701961, alpha: 1)
-        case .lovelo: UIColor(red: 0.631373, green: 0.050980, blue: 0.349020, alpha: 1)
-        case .verona_bike: UIColor(red: 0.000000, green: 0.298039, blue: 0.572549, alpha: 1)
-        case .oslo_bysykkel: UIColor(red: 0.000000, green: 0.447059, blue: 0.894118, alpha: 1)
-        case .tugo: UIColor(red: 0.129412, green: 0.376471, blue: 0.576471, alpha: 1)
-        case .lundahoj: UIColor(red: 0.737255, green: 0.349020, blue: 0.121569, alpha: 1)
-        case .bublr: UIColor(red: 0.070588, green: 0.498039, blue: 0.639216, alpha: 1)
-        case .careem_bike: UIColor(red: 0.000000, green: 0.286275, blue: 0.243137, alpha: 1)
-        case .hsl_city_bikes: UIColor(red: 0.003922, green: 0.474510, blue: 0.784314, alpha: 1)
-        case .malmo_by_bike: UIColor(red: 0.000000, green: 0.247059, blue: 0.141176, alpha: 1)
-        case .le_velo_tbm: UIColor(red: 0.886275, green: 0.000000, blue: 0.478431, alpha: 1)
-        case .moin: UIColor(red: 0.019608, green: 0.317647, blue: 0.411765, alpha: 1)
-        }
-    }
-
-    private static let systemIDMatchers: [(provider: ScooterProvider, exact: [String], prefixes: [String])] = [
+    /// Each brand's feed IDs, in the order they are matched: the longest prefix first, so that "hoppy_be_kortrijk" is
+    /// Hoppy's and not Hopp's. A live catalog's replace them.
+    static let bundledMatchers: [(provider: ScooterProvider, exact: [String], prefixes: [String])] = [
         (.bike_share_toronto, [], ["bike_share_toronto"]),
         (.metro_bike_share, [], ["metro_bike_share"]),
         (.santander_cycles, [], ["santander_cycles"]),
@@ -542,20 +280,13 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         (.voi, [], ["voi"]),
         (.veo, [], ["veo"]),
     ]
-
-    /// The provider behind a feed or system ID such as "lime_zurich", like providerKeyForSystemId on the web.
-    static func provider(forSystemID systemID: String) -> ScooterProvider? {
-        let normalized = systemID.lowercased()
-        return systemIDMatchers.first { matcher in
-            matcher.exact.contains(normalized) || matcher.prefixes.contains { normalized.hasPrefix($0) }
-        }?.provider
-    }
 }
 
 extension ScooterRentalLinkPolicy {
     /// data/providers.json's rental: the URL schemes each operator's app claims and the https hosts its links are
-    /// on, without what only the website takes (its website part).
-    static let policies: [String: ProviderPolicy] = [
+    /// on, without what only the website takes (its website part), as the app is built with them. A live catalog
+    /// keeps them and adds those of the brands it adds (ScooterCatalog.current.rentalPolicies).
+    static let bundledPolicies: [String: ProviderPolicy] = [
         // bolt.sng.link carries the store link Bolt's feeds publish, which its app claims (a20df3a7). Only the
         // website's rules take it on a scooter; the apps' never have.
         "bolt": ProviderPolicy(schemes: ["bolt"], httpsHosts: ["bolt.eu","bolt.com"]),
@@ -868,15 +599,12 @@ extension ScooterRentalLinkPolicy {
     ]
 }
 
-enum ScooterProviderCoverage {
-    /// A Swiss town: its centre, its box, padded, and the operators renting scooters in the town itself.
-    private struct SwissArea {
-        let center: GeoPoint
-        let bounds: GeoBounds
-        let providers: [ScooterProvider]
-    }
+/// The areas each operator runs in, as the app is built with them, read once into ScooterCatalogSnapshot.bundled:
+/// read them through ScooterProviderCoverage, which a live catalog's replace.
+enum ScooterBundledCoverage {
+    typealias SwissArea = ScooterProviderCoverage.SwissArea
 
-    private static let swissAreas: [SwissArea] = [
+    static let swissAreas: [SwissArea] = [
         SwissArea(center: GeoPoint(latitude: 47.547, longitude: 9.2959), bounds: GeoBounds(south: 47.513, west: 9.234, north: 47.5773, east: 9.3262), providers: [.dott]),
         SwissArea(center: GeoPoint(latitude: 47.5596, longitude: 7.5886), bounds: GeoBounds(south: 47.42, west: 7.38, north: 47.7, east: 7.82), providers: [.bolt, .bird, .dott, .hopp, .lime, .voi]),
         SwissArea(center: GeoPoint(latitude: 46.948, longitude: 7.4474), bounds: GeoBounds(south: 46.82, west: 7.2, north: 47.08, east: 7.7), providers: [.voi]),
@@ -900,10 +628,9 @@ enum ScooterProviderCoverage {
         SwissArea(center: GeoPoint(latitude: 47.499, longitude: 8.7241), bounds: GeoBounds(south: 47.38, west: 8.53, north: 47.64, east: 8.97), providers: [.voi]),
         SwissArea(center: GeoPoint(latitude: 47.3769, longitude: 8.5417), bounds: GeoBounds(south: 47.27, west: 8.34, north: 47.49, east: 8.73), providers: [.bolt, .dott, .hopp, .lime, .voi, .publibike]),
     ]
-    private static let regionalSystems: [(ScooterProvider, GeoBounds)] = makeRegionalSystems()
 
-    // A statement an area, as ScooterCityCatalog's cities: one literal of them all is costly to type-check.
-    private static func makeRegionalSystems() -> [(ScooterProvider, GeoBounds)] {
+    // A statement an area, as ScooterBundledCities' cities: one literal of them all is costly to type-check.
+    static func regionalSystems() -> [(ScooterProvider, GeoBounds)] {
         var systems: [(ScooterProvider, GeoBounds)] = []
         appendRegionalSystems0(&systems)
         appendRegionalSystems1(&systems)
@@ -4653,9 +4380,7 @@ enum ScooterProviderCoverage {
 
     /// The areas of the feeds of bikes alone (bikesOnly): Dott's and Voi's in Paris, a town of bikes alone, and
     /// Lime's e-bike zones past London's scooter zone. They count with bikes chosen, as on the website.
-    private static let bikeAreas: [(ScooterProvider, GeoBounds)] = makeBikeAreas()
-
-    private static func makeBikeAreas() -> [(ScooterProvider, GeoBounds)] {
+    static func bikeAreas() -> [(ScooterProvider, GeoBounds)] {
         var areas: [(ScooterProvider, GeoBounds)] = []
         appendBikeAreas0(&areas)
         appendBikeAreas1(&areas)
@@ -5649,8 +5374,21 @@ enum ScooterProviderCoverage {
         areas.append((.veloh, GeoBounds(south: 49.561, west: 5.9754, north: 49.666, east: 6.2625)))
     }
 
-    /// The providers the Swiss open data names; the others run scooters only abroad.
     static let swissProviders: [ScooterProvider] = [.bolt, .bird, .dott, .hopp, .lime, .voi, .publibike]
+}
+
+/// Where each operator runs: the app's build's (ScooterBundledCoverage) or a live catalog's, whichever
+/// ScooterCatalog.current is (docs/live-catalog.md).
+enum ScooterProviderCoverage {
+    /// A Swiss town: its centre, its box, padded, and the operators renting scooters in the town itself.
+    struct SwissArea: Equatable, Sendable {
+        let center: GeoPoint
+        let bounds: GeoBounds
+        let providers: [ScooterProvider]
+    }
+
+    /// The providers the Swiss open data names; the others run scooters only abroad.
+    static var swissProviders: [ScooterProvider] { ScooterCatalog.current.swissProviders }
 
     /// The Swiss operators in the viewport, in catalogue order, as swissProvidersForViewport on the web: those of the
     /// towns whose centre is in the view, or, in a view holding none, of the town meeting it whose centre is nearest
@@ -5659,7 +5397,8 @@ enum ScooterProviderCoverage {
     /// Zürich, which it left on 7 December, and in Bern, where it never ran. An operator with scooters in view is
     /// listed anyway, by the model (availableProviders).
     static func swissProviders(in viewport: GeoBounds) -> [ScooterProvider] {
-        let meeting = swissAreas.filter { $0.bounds.intersects(viewport) }
+        let catalog = ScooterCatalog.current
+        let meeting = catalog.swissAreas.filter { $0.bounds.intersects(viewport) }
         guard !meeting.isEmpty else { return [] }
         var towns = meeting.filter { viewport.contains(latitude: $0.center.latitude, longitude: $0.center.longitude) }
         if towns.isEmpty {
@@ -5674,30 +5413,32 @@ enum ScooterProviderCoverage {
             if let nearest = meeting.min(by: { distance($0) < distance($1) }) { towns = [nearest] }
         }
         let here = Set(towns.flatMap { $0.providers })
-        return swissProviders.filter { here.contains($0) }
+        return catalog.swissProviders.filter { here.contains($0) }
     }
 
     /// The providers operating in the viewport, in catalogue order: those of scooters, and with bikes those of
     /// bikes alone too, as providersForViewport on the web.
     static func providers(in viewport: GeoBounds, bikes: Bool = false) -> [ScooterProvider] {
+        let catalog = ScooterCatalog.current
         var available = Set(swissProviders(in: viewport))
-        for (provider, bounds) in regionalSystems where bounds.intersects(viewport) {
+        for (provider, bounds) in catalog.regionalSystems where bounds.intersects(viewport) {
             available.insert(provider)
         }
         if bikes {
-            for (provider, bounds) in bikeAreas where bounds.intersects(viewport) {
+            for (provider, bounds) in catalog.bikeAreas where bounds.intersects(viewport) {
                 available.insert(provider)
             }
         }
-        return ScooterProvider.allCases.filter { available.contains($0) }
+        return catalog.providers.filter { available.contains($0) }
     }
 
     /// Whether a provider operates at the point: one of scooters, and with bikes one of bikes alone too, as
     /// isPointCovered on the web.
     static func contains(latitude: Double, longitude: Double, bikes: Bool = false) -> Bool {
-        swissAreas.contains { $0.bounds.contains(latitude: latitude, longitude: longitude) } ||
-            regionalSystems.contains { $0.1.contains(latitude: latitude, longitude: longitude) } ||
-            (bikes && bikeAreas.contains { $0.1.contains(latitude: latitude, longitude: longitude) })
+        let catalog = ScooterCatalog.current
+        return catalog.swissAreas.contains { $0.bounds.contains(latitude: latitude, longitude: longitude) } ||
+            catalog.regionalSystems.contains { $0.1.contains(latitude: latitude, longitude: longitude) } ||
+            (bikes && catalog.bikeAreas.contains { $0.1.contains(latitude: latitude, longitude: longitude) })
     }
 }
 
@@ -5730,15 +5471,62 @@ struct ScooterCityDistance: Identifiable, Equatable, Sendable {
     var id: String { city.id }
 }
 
-/// Every city with scooter data, one entry per city, like COVERED_CITIES on the web.
+/// Every city with scooter data, one entry per city, like COVERED_CITIES on the web: the app's build's
+/// (ScooterBundledCities) or a live catalog's, whichever ScooterCatalog.current is (docs/live-catalog.md).
 enum ScooterCityCatalog {
-    static let cities: [ScooterCity] = makeCities()
+    static var cities: [ScooterCity] { ScooterCatalog.current.cities }
+
+    /// The towns of bikes alone, as Paris, which no scooter provider serves (REGIONAL_BIKE_CITIES on the web): a
+    /// search finds them, and one found or linked to is shown whole. In none of the scooter lists:
+    /// not the start city, the nearest cities, the counts below, nor a season's, as on the web.
+    static var bikeCities: [ScooterCity] { ScooterCatalog.current.bikeCities }
+
+    /// How many cities the app covers, and in how many countries, for the card outside coverage:
+    /// the cities above and their countries, as COVERED_CITY_TOTAL and COVERED_COUNTRY_TOTAL count them on the web.
+    static var cityCount: Int { ScooterCatalog.current.cityCount }
+    static var countryCount: Int { ScooterCatalog.current.countryCount }
+
+    /// Cities by distance from the point to their centre, nearest first.
+    static func nearest(to point: GeoPoint, count: Int) -> [ScooterCityDistance] {
+        let distances = cities.map { city in
+            ScooterCityDistance(city: city, distanceMeters: distanceMeters(from: point, to: city.center))
+        }
+        return Array(distances.sorted { $0.distanceMeters < $1.distanceMeters }.prefix(max(0, count)))
+    }
+
+    /// Whether the point is inside an operator's service area, like isPointCovered on the web: with bikes, a
+    /// service area of bikes alone too.
+    static func contains(latitude: Double, longitude: Double, bikes: Bool = false) -> Bool {
+        ScooterProviderCoverage.contains(latitude: latitude, longitude: longitude, bikes: bikes)
+    }
+
+    static func contains(_ point: GeoPoint, bikes: Bool = false) -> Bool {
+        contains(latitude: point.latitude, longitude: point.longitude, bikes: bikes)
+    }
+
+    // haversineM from src/lib/geo.ts, so both apps show the same distances.
+    private static func distanceMeters(from origin: GeoPoint, to destination: GeoPoint) -> Double {
+        let radians = Double.pi / 180
+        let latitudeDelta = (destination.latitude - origin.latitude) * radians
+        let longitudeDelta = (destination.longitude - origin.longitude) * radians
+        let a = pow(sin(latitudeDelta / 2), 2) +
+            cos(origin.latitude * radians) * cos(destination.latitude * radians) * pow(sin(longitudeDelta / 2), 2)
+        return 2 * 6_371_000 * asin(min(1, a.squareRoot()))
+    }
+}
+
+/// The cities as the app is built with them, read once into ScooterCatalogSnapshot.bundled: read them through
+/// ScooterCityCatalog, which a live catalog's replace.
+enum ScooterBundledCities {
+    /// A live catalog with fewer than nine tenths of these cities is not used.
+    static let cityCount = 1110
+    static let countryCount = 59
 
     // A statement a city: as one array literal, the cities with their feeds took Swift's type
     // checker over 30 GB, and CI's Macs, which have 7, killed the compiler (24 Oct 2026).
-    private static func makeCities() -> [ScooterCity] {
+    static func cities() -> [ScooterCity] {
         var cities: [ScooterCity] = []
-        cities.reserveCapacity(1110)
+        cities.reserveCapacity(cityCount)
         appendCities0(&cities)
         appendCities1(&cities)
         appendCities2(&cities)
@@ -6900,12 +6688,7 @@ enum ScooterCityCatalog {
         cities.append(ScooterCity(id: "do:Punta Cana", name: "Punta Cana", countryCode: "DO", center: GeoPoint(latitude: 18.5044, longitude: -68.383), bounds: GeoBounds(south: 18.4362, west: -68.454, north: 18.5303, east: -68.366), feeds: [ScooterCityFeed(id: "dominicanrepublic:hopp_do_punta_cana")]))
     }
 
-    /// The towns of bikes alone, as Paris, which no scooter provider serves (REGIONAL_BIKE_CITIES on the web): a
-    /// search finds them, and one found or linked to is shown whole. In none of the scooter lists:
-    /// not the start city, the nearest cities, the counts below, nor a season's, as on the web.
-    static let bikeCities: [ScooterCity] = makeBikeCities()
-
-    private static func makeBikeCities() -> [ScooterCity] {
+    static func bikeCities() -> [ScooterCity] {
         var bikeCities: [ScooterCity] = []
         appendBikeCities0(&bikeCities)
         appendBikeCities1(&bikeCities)
@@ -7416,39 +7199,6 @@ enum ScooterCityCatalog {
         bikeCities.append(ScooterCity(id: "nl:Waddinxveen", name: "Waddinxveen", countryCode: "NL", center: GeoPoint(latitude: 52.0419, longitude: 4.6509), bounds: GeoBounds(south: 52.0161, west: 4.6111, north: 52.0618, east: 4.6691)))
         bikeCities.append(ScooterCity(id: "nl:Diemen", name: "Diemen", countryCode: "NL", center: GeoPoint(latitude: 52.3452, longitude: 4.9668), bounds: GeoBounds(south: 52.3257, west: 4.9467, north: 52.3501, east: 4.9745)))
         bikeCities.append(ScooterCity(id: "lu:Luxembourg", name: "Luxembourg", countryCode: "LU", center: GeoPoint(latitude: 49.6116, longitude: 6.1319), bounds: GeoBounds(south: 49.561, west: 5.9754, north: 49.666, east: 6.2625)))
-    }
-
-    /// How many cities the app covers, and in how many countries, for the card outside coverage:
-    /// the entries above and their countries, as COVERED_CITY_TOTAL and COVERED_COUNTRY_TOTAL count them on the web.
-    static let cityCount = 1110
-    static let countryCount = 59
-
-    /// Cities by distance from the point to their centre, nearest first.
-    static func nearest(to point: GeoPoint, count: Int) -> [ScooterCityDistance] {
-        let distances = cities.map { city in
-            ScooterCityDistance(city: city, distanceMeters: distanceMeters(from: point, to: city.center))
-        }
-        return Array(distances.sorted { $0.distanceMeters < $1.distanceMeters }.prefix(max(0, count)))
-    }
-
-    /// Whether the point is inside an operator's service area, like isPointCovered on the web: with bikes, a
-    /// service area of bikes alone too.
-    static func contains(latitude: Double, longitude: Double, bikes: Bool = false) -> Bool {
-        ScooterProviderCoverage.contains(latitude: latitude, longitude: longitude, bikes: bikes)
-    }
-
-    static func contains(_ point: GeoPoint, bikes: Bool = false) -> Bool {
-        contains(latitude: point.latitude, longitude: point.longitude, bikes: bikes)
-    }
-
-    // haversineM from src/lib/geo.ts, so both apps show the same distances.
-    private static func distanceMeters(from origin: GeoPoint, to destination: GeoPoint) -> Double {
-        let radians = Double.pi / 180
-        let latitudeDelta = (destination.latitude - origin.latitude) * radians
-        let longitudeDelta = (destination.longitude - origin.longitude) * radians
-        let a = pow(sin(latitudeDelta / 2), 2) +
-            cos(origin.latitude * radians) * cos(destination.latitude * radians) * pow(sin(longitudeDelta / 2), 2)
-        return 2 * 6_371_000 * asin(min(1, a.squareRoot()))
     }
 }
 
@@ -8178,9 +7928,22 @@ extension CityZoneDownloads {
     static let builtInCities: Set<String> = ["aachen", "alexandria", "antwerpen", "arlington", "arlingtoncemetery", "atlanta", "augsburg", "austin", "baltimore", "basel", "bergen", "boise", "bordeaux", "boulder", "braunschweig", "budapest", "cityoflondon", "cleveland", "columbus", "denver", "dusseldorf", "halmstad", "helsinki", "jarvenpaa", "kassel", "krakow", "lambeth", "lechesnayrocquencourt", "leeds", "lisboa", "longbeach", "milwaukee", "minneapolis", "mulheim", "munchen", "munster", "namur", "nashville", "newyork", "norfolk", "norrkoping", "omaha", "orlando", "oslo", "ottawa", "oygarden", "phoenix", "plymouth", "porto", "poznan", "raleigh", "reykjavik", "riga", "roma", "rostock", "sacramento", "saltlakecity", "sanantonio", "sanfrancisco", "santamonica", "seattle", "stalbert", "stavanger", "stockholm", "stuttgart", "tampa", "taupo", "trondheim", "turku", "universityofflorida", "vaasa", "vancouver", "vantaa", "vasteras", "vilnius", "washington", "wien", "zurich"]
 }
 
-/// The countries of data/countries.json, as src/generated/countries.ts has them on the web.
+/// The countries of data/countries.json, as src/generated/countries.ts has them on the web: the app's build's
+/// (ScooterBundledCountries) or a live catalog's, whichever ScooterCatalog.current is (docs/live-catalog.md).
 enum ScooterCountryCatalog {
     /// Where a country's total stands, zoomed out: inland and about the middle of the country.
+    static var anchors: [String: (latitude: Double, longitude: Double)] { ScooterCatalog.current.countryAnchors }
+
+    /// The countries' own credits, after Switzerland's and France's: their GBFS feeds, then their licences.
+    static var credits: [(title: String, url: String)] { ScooterCatalog.current.countryCredits }
+
+    /// The countries whose totals, zoomed out, are their states' or provinces', and those by code.
+    static var regionTotals: [String: [String: ScooterRegion]] { ScooterCatalog.current.regionTotals }
+}
+
+/// The countries as the app is built with them, read once into ScooterCatalogSnapshot.bundled: read them through
+/// ScooterCountryCatalog, which a live catalog's replace.
+enum ScooterBundledCountries {
     static let anchors: [String: (latitude: Double, longitude: Double)] = [
         "ch": (46.8, 8.2),
         "fr": (46.6, 2.4),
@@ -8301,7 +8064,6 @@ enum ScooterCountryCatalog {
         "lu": (49.61, 6.13),
     ]
 
-    /// The countries' own credits, after Switzerland's and France's: their GBFS feeds, then their licences.
     static let credits: [(title: String, url: String)] = [
         ("DE/IT/BE/UK/PT/ES/IS/DK/SE/LV/PL/HU/GR/CY/FI/HR/UA: Dott, Bolt, Hopp, Lime, Voi, Zeus, Yoio, Bird, Elerent, Hoppy, Ride Mobility, HSL city bikes, 3electra", "https://github.com/MobilityData/gbfs"),
         ("US/CA/CR/BQ/DO: Bird, Bolt, Lime, Veo, Spin, Lyft, Hopp", "https://github.com/MobilityData/gbfs"),
@@ -8347,7 +8109,6 @@ enum ScooterCountryCatalog {
         ("NL: OV-fiets · openOV · CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/nl/"),
     ]
 
-    /// The countries whose totals, zoomed out, are their states' or provinces', and those by code.
     static let regionTotals: [String: [String: ScooterRegion]] = [
         "us": [
             "al": ScooterRegion(name: "Alabama", latitude: 33.02, longitude: -86.75),
