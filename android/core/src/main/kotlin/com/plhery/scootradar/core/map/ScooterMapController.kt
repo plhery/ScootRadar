@@ -1739,7 +1739,9 @@ class ScooterMapController(
 
     fun selectScooter(id: String?) {
         if (id == selectedScooterID.value) return
-        analytics?.track(if (id == null) "vehicle_dismiss" else "vehicle_select", provider = id?.let { vehiclesByID[it]?.provider })
+        val provider = id?.let { vehiclesByID[it]?.provider }
+        // Of a brand the live catalog added, kind live (docs/live-catalog.md, "Use counter").
+        analytics?.track(if (id == null) "vehicle_dismiss" else "vehicle_select", provider = provider, kind = ScooterAnalytics.providerKind(provider))
         setSelectedScooterID(id)
         // Its card opens in the panel, which unfolds to show it.
         if (id != null) _isPanelCollapsed.value = false

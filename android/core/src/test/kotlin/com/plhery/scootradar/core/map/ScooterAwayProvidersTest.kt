@@ -2,13 +2,13 @@ package com.plhery.scootradar.core.map
 
 import com.plhery.scootradar.core.api.ScooterAPIJson
 import com.plhery.scootradar.core.generated.ScooterAPIResponsePayload
-import com.plhery.scootradar.core.generated.ScooterProvider.Bird
-import com.plhery.scootradar.core.generated.ScooterProvider.Bolt
-import com.plhery.scootradar.core.generated.ScooterProvider.Dott
-import com.plhery.scootradar.core.generated.ScooterProvider.Lime
-import com.plhery.scootradar.core.generated.ScooterProvider.Ryde
-import com.plhery.scootradar.core.generated.ScooterProvider.Spin
-import com.plhery.scootradar.core.generated.ScooterProvider.Voi
+import com.plhery.scootradar.core.generated.ScooterProvider.Companion.Bird
+import com.plhery.scootradar.core.generated.ScooterProvider.Companion.Bolt
+import com.plhery.scootradar.core.generated.ScooterProvider.Companion.Dott
+import com.plhery.scootradar.core.generated.ScooterProvider.Companion.Lime
+import com.plhery.scootradar.core.generated.ScooterProvider.Companion.Ryde
+import com.plhery.scootradar.core.generated.ScooterProvider.Companion.Spin
+import com.plhery.scootradar.core.generated.ScooterProvider.Companion.Voi
 import com.plhery.scootradar.core.model.GeoPoint
 import com.plhery.scootradar.core.model.MapRegion
 import com.plhery.scootradar.core.model.ScooterAwayExplanation

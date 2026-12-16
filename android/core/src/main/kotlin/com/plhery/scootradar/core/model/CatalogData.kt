@@ -31,46 +31,52 @@ internal class CatalogData(
     val credits: List<Pair<String, String>>,
     val regionTotals: Map<String, Map<String, ScooterRegion>>,
 ) {
+    /**
+     * This catalog with the live catalog's areas, towns and countries in place of its own, whole (docs/live-catalog.md):
+     * the night bans, the cities' rules and zones and the cities whose zones are downloaded stay the build's.
+     */
+    fun replacing(coverage: CatalogCoverage): CatalogData = CatalogData(
+        swissAreas = coverage.swissAreas,
+        regionalSystems = coverage.regionalSystems,
+        bikeAreas = coverage.bikeAreas,
+        cities = coverage.cities,
+        bikeCities = coverage.bikeCities,
+        countryCount = coverage.cities.mapTo(HashSet()) { it.countryCode }.size,
+        curfews = curfews,
+        ruleZones = ruleZones,
+        zoneDownloads = zoneDownloads,
+        zoneCities = zoneCities,
+        anchors = coverage.anchors,
+        credits = coverage.credits,
+        regionTotals = coverage.regionTotals,
+    )
+
     companion object {
         private const val RESOURCE = "/com/plhery/scootradar/core/generated/catalog.json"
 
-        /** Read the first time it is used; the app touches it off the main thread at launch. */
-        val value: CatalogData by lazy { load() }
+        /** The catalog the app was built with, read the first time it is used. */
+        val bundled: CatalogData by lazy { load() }
+
+        /**
+         * The catalog the app runs with: the one it was built with, with the areas, towns and countries of the live
+         * catalog it saved, if it installed one as it started (LiveCatalog). Read the first time it is used, and the
+         * same for the rest of the process; the app touches it off the main thread at launch.
+         */
+        val value: CatalogData get() = LiveCatalog.session.catalogData
 
         @OptIn(ExperimentalSerializationApi::class)
         private fun load(): CatalogData {
             val stream = checkNotNull(CatalogData::class.java.getResourceAsStream(RESOURCE)) { "$RESOURCE is missing" }
             val file = stream.use { Json.decodeFromStream(File.serializer(), it) }
+            // The build's own providers: the live catalog, read after this one, adds its own.
+            val bundled = ScooterProvider.bundled.associateBy { it.rawValue }
+            val provider = { key: String -> checkNotNull(bundled[key]) { "Unknown provider $key" } }
             return CatalogData(
-                swissAreas = file.swissAreas.map { area ->
-                    SwissArea(
-                        center = GeoPoint(area.center[0], area.center[1]),
-                        bounds = bounds(area.bounds),
-                        providers = area.providers.map { key -> checkNotNull(ScooterProvider.fromRawValue(key)) { "Unknown provider $key" } },
-                    )
-                },
-                regionalSystems = file.regionalSystems.map(::providerArea),
-                bikeAreas = file.bikeAreas.map(::providerArea),
-                bikeCities = file.bikeCities.map { city ->
-                    ScooterCity(
-                        id = city.id,
-                        name = city.name,
-                        countryCode = city.countryCode,
-                        center = GeoPoint(city.center[0], city.center[1]),
-                        bounds = bounds(city.bounds),
-                    )
-                },
-                cities = file.cities.map { city ->
-                    ScooterCity(
-                        id = city.id,
-                        name = city.name,
-                        countryCode = city.countryCode,
-                        center = GeoPoint(city.center[0], city.center[1]),
-                        bounds = bounds(city.bounds),
-                        pauses = city.pauses.map(PauseEntry::pause),
-                        feeds = city.feeds.map { ScooterCityFeed(it.id, it.pause?.pause()) },
-                    )
-                },
+                swissAreas = file.swissAreas.map { area -> area.swissArea(area.providers.map(provider)) },
+                regionalSystems = file.regionalSystems.map { providerArea(it, provider) },
+                bikeAreas = file.bikeAreas.map { providerArea(it, provider) },
+                bikeCities = file.bikeCities.map(CityEntry::city),
+                cities = file.cities.map(CityEntry::city),
                 countryCount = file.cities.mapTo(HashSet()) { it.countryCode }.size,
                 curfews = file.curfews.map { curfew ->
                     RentalCurfew(
@@ -118,22 +124,20 @@ internal class CatalogData(
                     )
                 },
                 zoneCities = file.zoneCities.toSet(),
-                anchors = file.countries.anchors.mapValues { (_, anchor) -> GeoPoint(anchor[0], anchor[1]) },
-                credits = file.countries.credits.map { it.title to it.url },
-                regionTotals = file.countries.regionTotals.mapValues { (_, regions) ->
-                    regions.mapValues { (_, region) -> ScooterRegion(region.name, region.names, region.latitude, region.longitude) }
-                },
+                anchors = file.countries.anchors(),
+                credits = file.countries.credits(),
+                regionTotals = file.countries.regionTotals(),
             )
         }
 
         /** A provider's key, then its area's south, west, north and east. */
-        private fun providerArea(system: JsonArray): Pair<ScooterProvider, GeoBounds> {
-            val key = system[0].jsonPrimitive.content
-            val provider = checkNotNull(ScooterProvider.fromRawValue(key)) { "Unknown provider $key" }
-            return provider to bounds(DoubleArray(4) { system[it + 1].jsonPrimitive.double })
-        }
+        internal fun providerArea(system: JsonArray, provider: (String) -> ScooterProvider): Pair<ScooterProvider, GeoBounds> =
+            provider(system[0].jsonPrimitive.content) to bounds(areaBounds(system))
 
-        private fun bounds(values: DoubleArray): GeoBounds {
+        /** The south, west, north and east of a provider's area, after its key. */
+        internal fun areaBounds(system: JsonArray): DoubleArray = DoubleArray(4) { system[it + 1].jsonPrimitive.double }
+
+        internal fun bounds(values: DoubleArray): GeoBounds {
             check(values.size == 4) { "A box needs south, west, north and east" }
             return GeoBounds(values[0], values[1], values[2], values[3])
         }
@@ -159,12 +163,17 @@ internal class CatalogData(
         val countries: CountriesEntry,
     )
 
+    // The sections the live catalog has too, in the same shapes (docs/live-catalog.md), which LiveCatalog reads with these.
+
     /** A Swiss town: its centre, its box south, west, north, east, and the keys of its operators. */
     @Serializable
-    private class SwissAreaEntry(val center: DoubleArray, val bounds: DoubleArray, val providers: List<String>)
+    internal class SwissAreaEntry(val center: DoubleArray, val bounds: DoubleArray, val providers: List<String>) {
+        fun swissArea(providers: List<ScooterProvider>) = SwissArea(GeoPoint(center[0], center[1]), bounds(bounds), providers)
+    }
 
+    /** A town: its centre, latitude and longitude, and its box south, west, north, east. */
     @Serializable
-    private class CityEntry(
+    internal class CityEntry(
         val id: String,
         val name: String,
         val countryCode: String,
@@ -172,15 +181,25 @@ internal class CatalogData(
         val bounds: DoubleArray,
         val pauses: List<PauseEntry> = emptyList(),
         val feeds: List<FeedEntry> = emptyList(),
-    )
+    ) {
+        fun city() = ScooterCity(
+            id = id,
+            name = name,
+            countryCode = countryCode,
+            center = GeoPoint(center[0], center[1]),
+            bounds = bounds(bounds),
+            pauses = pauses.map(PauseEntry::pause),
+            feeds = feeds.map { ScooterCityFeed(it.id, it.pause?.pause()) },
+        )
+    }
 
     @Serializable
-    private class PauseEntry(val from: String, val until: String, val timeZone: String) {
+    internal class PauseEntry(val from: String, val until: String, val timeZone: String) {
         fun pause() = ScooterSeasonalPause(from, until, timeZone)
     }
 
     @Serializable
-    private class FeedEntry(val id: String, val pause: PauseEntry? = null)
+    internal class FeedEntry(val id: String, val pause: PauseEntry? = null)
 
     @Serializable
     private class CurfewEntry(val city: String, val timeZone: String, val nights: List<NightEntry>, val areas: List<DoubleArray>)
@@ -224,18 +243,27 @@ internal class CatalogData(
         val bounds: DoubleArray,
     )
 
+    /** Where each country's total stands zoomed out, latitude and longitude, the countries' credits, and their regions'. */
     @Serializable
-    private class CountriesEntry(
+    internal class CountriesEntry(
         val anchors: Map<String, DoubleArray>,
         val credits: List<CreditEntry>,
         val regionTotals: Map<String, Map<String, RegionEntry>>,
-    )
+    ) {
+        fun anchors(): Map<String, GeoPoint> = anchors.mapValues { (_, anchor) -> GeoPoint(anchor[0], anchor[1]) }
+
+        fun credits(): List<Pair<String, String>> = credits.map { it.title to it.url }
+
+        fun regionTotals(): Map<String, Map<String, ScooterRegion>> = regionTotals.mapValues { (_, regions) ->
+            regions.mapValues { (_, region) -> ScooterRegion(region.name, region.names, region.latitude, region.longitude) }
+        }
+    }
 
     @Serializable
-    private class CreditEntry(val title: String, val url: String)
+    internal class CreditEntry(val title: String, val url: String)
 
     @Serializable
-    private class RegionEntry(
+    internal class RegionEntry(
         val name: String,
         val names: Map<String, String> = emptyMap(),
         val latitude: Double,
@@ -245,6 +273,18 @@ internal class CatalogData(
 
 /** A Swiss town: its centre, its box, padded, and the operators renting scooters in the town itself. */
 internal class SwissArea(val center: GeoPoint, val bounds: GeoBounds, val providers: List<ScooterProvider>)
+
+/** The sections of the catalog the live catalog replaces whole: where each provider operates, the towns and the countries. */
+internal class CatalogCoverage(
+    val swissAreas: List<SwissArea>,
+    val regionalSystems: List<Pair<ScooterProvider, GeoBounds>>,
+    val bikeAreas: List<Pair<ScooterProvider, GeoBounds>>,
+    val cities: List<ScooterCity>,
+    val bikeCities: List<ScooterCity>,
+    val anchors: Map<String, GeoPoint>,
+    val credits: List<Pair<String, String>>,
+    val regionTotals: Map<String, Map<String, ScooterRegion>>,
+)
 
 /**
  * The cities' zones built into the app, read from the city-zones.json scripts/generate-provider-catalog.mjs writes beside

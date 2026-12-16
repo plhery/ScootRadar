@@ -1,9 +1,9 @@
 package com.plhery.scootradar.core.map
 
 import com.plhery.scootradar.core.generated.ScooterProvider
-import com.plhery.scootradar.core.generated.ScooterProvider.Bird
-import com.plhery.scootradar.core.generated.ScooterProvider.Lime
-import com.plhery.scootradar.core.generated.ScooterProvider.Voi
+import com.plhery.scootradar.core.generated.ScooterProvider.Companion.Bird
+import com.plhery.scootradar.core.generated.ScooterProvider.Companion.Lime
+import com.plhery.scootradar.core.generated.ScooterProvider.Companion.Voi
 import com.plhery.scootradar.core.model.CatalogData
 import com.plhery.scootradar.core.model.CityRuleZone
 import com.plhery.scootradar.core.model.GeoBounds

@@ -18,6 +18,8 @@ import com.plhery.scootradar.core.api.ScooterAnalytics
 import com.plhery.scootradar.core.api.ScootRadarWalkingDirections
 import com.plhery.scootradar.core.api.mapsURL
 import com.plhery.scootradar.core.model.CityZoneCache
+import com.plhery.scootradar.core.model.LiveCatalogStore
+import com.plhery.scootradar.core.model.LiveCatalogUpdater
 import com.plhery.scootradar.core.model.RecentPlaceStore
 import com.plhery.scootradar.core.model.ScooterDateFormat
 import com.plhery.scootradar.core.model.ScooterDefaults
@@ -37,7 +39,11 @@ import kotlinx.coroutines.SupervisorJob
  * What the app's screens share for as long as the app runs: its defaults, the server, the formats :core asks
  * the platform for, and the phone's languages. The Application makes one as it starts.
  */
-class AppContainer(private val context: Context) {
+class AppContainer(
+    private val context: Context,
+    /** Whether the app asks the website for the live catalog: not in a JVM test's app (TestScooterApplication). */
+    asksForLiveCatalog: Boolean = true,
+) {
     val defaults: ScooterDefaults =
         SharedPreferencesScooterDefaults(context.getSharedPreferences("ScooterDefaults", Context.MODE_PRIVATE))
 
@@ -69,6 +75,22 @@ class AppContainer(private val context: Context) {
 
     /** The server, with the pass that proves the app genuine where the store's build has one (StorePass). */
     val api = ScooterAPI(isOffline = ::isOffline, pass = storePassSource(context, scope))
+
+    /**
+     * Asks the website for the live catalog as the map shows, at most every 6 hours, and keeps a new copy in
+     * filesDir/LiveCatalog for the next launch, which the Application installs as it starts (docs/live-catalog.md). By
+     * the build's version code: an update asks at once.
+     */
+    val liveCatalog: LiveCatalogUpdater? = if (asksForLiveCatalog) {
+        LiveCatalogUpdater(
+            store = LiveCatalogStore.standard(context.filesDir),
+            build = BuildConfig.VERSION_CODE.toString(),
+            scope = scope,
+            analytics = { analytics },
+        )
+    } else {
+        null
+    }
 
     val directions = ScootRadarWalkingDirections()
 

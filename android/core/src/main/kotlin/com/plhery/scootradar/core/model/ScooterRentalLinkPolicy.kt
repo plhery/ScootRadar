@@ -1,6 +1,5 @@
 package com.plhery.scootradar.core.model
 
-import com.plhery.scootradar.core.generated.rentalLinkPolicies
 import java.net.IDN
 import java.net.URI
 import java.net.URISyntaxException
@@ -14,7 +13,45 @@ object ScooterRentalLinkPolicy {
      */
     internal class ProviderPolicy(val schemes: Set<String>, val httpsHosts: Set<String>)
 
-    internal val policies: Map<String, ProviderPolicy> get() = rentalLinkPolicies
+    /** The build's, and those of the brands the live catalog added (LiveCatalog). */
+    internal val policies: Map<String, ProviderPolicy> get() = LiveCatalog.session.rentalPolicies
+
+    /**
+     * Schemes no operator's app claims, which a browser or the phone itself runs: scripts/rental-links.mjs's
+     * NOT_APP_SCHEMES, which a brand the live catalog adds is checked against (RentalLinkRulesParityTest).
+     */
+    internal val notAppSchemes: Set<String> = setOf(
+        "http", "https", "javascript", "vbscript", "data", "file", "blob", "about", "content", "intent",
+        "tel", "telprompt", "sms", "smsto", "mms", "mailto", "facetime", "facetime-audio", "facetime-group",
+        "itms", "itms-apps", "itms-appss", "itms-services", "market", "android-app", "shortcuts", "prefs", "app-prefs",
+        "ftp", "sftp", "ssh", "smb", "afp", "vnc", "ws", "wss",
+    )
+
+    /**
+     * The deep-link services operators' links go through, each serving every app that signs up under a name of its
+     * own: scripts/rental-links.mjs's LINK_SERVICES. An operator's host is a name under one, never one itself.
+     */
+    internal val linkServices: Set<String> = setOf(
+        "app.link", "test-app.link", "bnc.lt", "adj.st", "go.link", "onelink.me", "sng.link", "page.link", "smart.link",
+    )
+
+    private val schemeRule = Regex("[a-z][a-z0-9+.-]*")
+    private val hostRule = Regex("[a-z0-9-]+(\\.[a-z0-9-]+)+")
+
+    /**
+     * Whether a brand the live catalog adds may have its rental links on the scheme: a lower-case scheme of the
+     * operator's app, none of [notAppSchemes], as scripts/rental-links.mjs checks data/providers.json.
+     */
+    internal fun isAppScheme(scheme: String): Boolean = schemeRule.matches(scheme) && scheme !in notAppSchemes
+
+    /**
+     * Whether a brand the live catalog adds may have its rental links on the host and its subdomains: a lower-case host
+     * name, as scripts/rental-links.mjs checks data/providers.json, of two labels at least, the last one letters, and
+     * not a deep-link service's own name. The website's check against the Public Suffix List has no copy on the phone:
+     * the file was checked with it before it was published.
+     */
+    internal fun isOperatorHost(host: String): Boolean =
+        hostRule.matches(host) && host.substringAfterLast('.').all { it in 'a'..'z' } && host !in linkServices
 
     /** Links that open an operator's app elsewhere than on a scooter, as rentalLinks.ts has them. */
     internal val notRentalLinks: List<Pair<String, String>> = listOf("bird" to "charger-onboarding")

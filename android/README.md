@@ -20,6 +20,18 @@ visit, in the Filters or in Settings, ends the link's and is saved, and so is Re
 as `zones=off` or `vehicles=tram`, changes nothing. The appearance and map style of a link are the website's own and
 are left out, and so is the old links' `minBattery`.
 
+## Live catalog
+
+The brands and towns the build has come from the website's data (`scripts/generate-provider-catalog.mjs`, run by
+`:core`'s build): `ScooterProvider` is a class, with a `val` for each brand of the build. From 1.5.12 the app also
+reads the website's live catalog, `public/catalog/v1.json` (docs/live-catalog.md), so that a brand or town added since
+shows without an update. `core`'s `LiveCatalog` installs the copy saved on the device at the first read of the
+catalog, once per process, if it passes the checks: its brands follow the build's in `ScooterProvider.entries`, and
+its feed IDs, areas, towns and countries take the build's place. `LiveCatalogUpdater` asks for the file again in the
+background as the map opens or comes back, with the copy's ETag, at most once every 6 hours once the website has
+answered and at once after an update, and saves a new copy in `filesDir/LiveCatalog` for the next launch. A failure
+leaves the build's catalog, or the copy, as it was. The JVM tests run `TestScooterApplication`, which asks nothing.
+
 ## Rating
 
 The build for Google Play asks for a rating as the iPhone's does (ios/README.md, "Rating"): with Google Play's card

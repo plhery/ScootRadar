@@ -60,6 +60,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.plhery.scootradar.core.IosMotion
 import com.plhery.scootradar.core.SpringSpec
+import com.plhery.scootradar.core.api.ScooterAnalytics
 import com.plhery.scootradar.core.generated.ScooterProvider
 import com.plhery.scootradar.core.map.ScooterMapController
 import com.plhery.scootradar.core.map.cardContent
@@ -528,7 +529,13 @@ private fun OpenInButton(scooter: Scooter) {
         prominent = true,
         onClick = {
             // The tap, whatever opens: rental_open never says whether the operator's app is installed.
-            analytics?.track("rental_open", provider = scooter.provider, result = if (scooter.rentalURL == null) "app" else null)
+            // Of a brand the live catalog added, kind live (docs/live-catalog.md, "Use counter").
+            analytics?.track(
+                "rental_open",
+                provider = scooter.provider,
+                result = if (scooter.rentalURL == null) "app" else null,
+                kind = ScooterAnalytics.providerKind(scooter.provider),
+            )
             scope.launch {
                 val opened = scooter.openRental(
                     openRentalLink = { context.openRentalLink(it) },
