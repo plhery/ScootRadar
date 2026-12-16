@@ -515,7 +515,8 @@ export const RENTAL_LINK_POLICIES: Record<string, RentalLinkPolicy> = {
   le_velo_tbm: { schemes: [], httpsHosts: [] },
   // MOIN (MIR Solutions GmbH, Rostock) is on ATOM Mobility, as Yoio is: its links, on ridemoin.app.link, which its apps
   // claim on both platforms, name each scooter by the number it carries, and open the App Store page without the app.
-  // Its teal is its logo's (8.8 to 1 with white), and its initials are Mn, as Mo is Mobi's. Its feeds are held until
-  // both apps carry the brand (docs/german-italian-scooter-feeds.md, "MOIN, December 2026").
+  // Its teal is its logo's (8.8 to 1 with white), and its initials are Mn, as Mo is Mobi's. Its feeds went on with the
+  // website on 16 December 2026, ahead of the apps, which show it from the release after 1.5.11
+  // (docs/german-italian-scooter-feeds.md, "MOIN, December 2026").
   moin: { schemes: [], httpsHosts: ["ridemoin.app.link","moin-sharing.app"] },
 };

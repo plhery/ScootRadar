@@ -2392,7 +2392,7 @@ its source and the date it was read.
 
 Reviewed catalogs live in `data/german-scooter-feeds.json` and
 `data/italian-scooter-feeds.json`. Germany has 53 verified GBFS feeds across 60 cities:
-Dott, Bolt, Hopp, Lime, Voi, Zeus and Yoio. Dott made its GBFS private in September 2026; the
+Dott, Bolt, Hopp, Lime, Voi, Zeus, Yoio and MOIN. Dott made its GBFS private in September 2026; the
 catalog keeps the 16 German regions its public listing still names. Italy has 4
 feeds: Bird in Roma, Palermo and Napoli, and Elerent in Catania; the other
 tested Italian scooter feeds were empty, stale or unavailable. See the [coverage audit](docs/german-italian-scooter-feeds.md).
@@ -2443,8 +2443,12 @@ others, which it licenses under the
 Yoio's own feeds on `yoio.rideatom.com` supply Göttingen and Erfurt; they
 publish no licence, as Hoppy and Ride Mobility don't. Elerent, added on
 14 October 2026, publishes its Catania scooters on `elerent.rideatom.com`,
-with no licence either. ATOM refuses bursts of requests, so the scooter cache
-paces each `rideatom.com` host to about two requests a second.
+with no licence either. MOIN, added on 16 December 2026, publishes its
+Rostock, Schwerin, Stralsund, Greifswald and Neubrandenburg scooters on
+`moin.rideatom.com`, with no licence either; see the
+[audit](docs/german-italian-scooter-feeds.md#moin-december-2026). ATOM refuses
+bursts of requests, so the scooter cache paces each `rideatom.com` host to
+about two requests a second.
 
 Multi-city feeds are fetched once and routed through separate city envelopes.
 City totals remain country-specific, with one count per vehicle. Published

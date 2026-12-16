@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Rostock: drei Anbieter, Sperrzonen am Wasser und was in Warnemünde gilt',
   lede: 'E-Scooter in Rostock leihst du ohne Führerschein in der App von Voi, Dott oder MOIN; Dott und MOIN vermieten ab 18. Bei Voi kostet die Fahrt 0,49 € fürs Entsperren und 0,24 € pro Minute, zehn Minuten also 2,89 € (Stand November 2026); bei Dott und MOIN zeigt die App den Preis vor dem Entsperren. Du fährst auf dem Radweg, nicht auf dem Gehweg und nicht durch die Fussgängerzonen der Innenstadt. In Parks, am Warnowufer und in Fussgängerzonen lässt sich die Fahrt laut Stadt nicht beenden; durch städtische Parks und den IGA Park schiebst du, am Strand ist Fahren verboten. Zusammengeklappt fährt dein eigener Scooter in Strassenbahn, Bus, S-Bahn und Fähre kostenlos mit.',
   published: '2026-10-25',
-  updated: '2026-12-08',
+  updated: '2026-12-16',
   city: 'de:Rostock',
   sections: [
     {
@@ -19,7 +19,7 @@ const guide: Guide = {
         'In Rostock verleihen drei Anbieter E-Scooter: **Voi**, **Dott** und **MOIN**. Die Stadt schliesst mit ihnen freiwillige Vereinbarungen, etwa über Parkverbotszonen und höchstens fünf Scooter je Standort.',
         '**MOIN** ist ein Angebot der MIR Solutions GmbH aus Rostock. Laut einem Bericht der Stadt vom Mai 2022 startete es 2020; laut eigener Seite (Stand November 2026) fährt es auch in [Schwerin](guide:schwerin), Greifswald, Stralsund und Neubrandenburg. **Dott** führt Rostock auf seiner Standortliste; Vertragspartner ist laut AGB die TIER Mobility SE, und TIER kam laut demselben Bericht 2021. **Voi** fährt seit Mai 2022 in Rostock und zählte laut eigener Mitteilung bis Mai 2025 rund eine Million Fahrten.',
         'Wie du per App leihst, zeigt Schritt für Schritt [E-Scooter mieten](guide:how-to-rent).',
-        'Am Samstag, 24. Oktober 2026, kurz vor 16 Uhr zeigte die [Karte von Rostock](map:de:Rostock) rund 450 Voi- und 340 Dott-Scooter, die zu diesem Zeitpunkt frei waren.',
+        'Am Samstag, 24. Oktober 2026, kurz vor 16 Uhr zeigte die [Karte von Rostock](map:de:Rostock) rund 450 Voi- und 340 Dott-Scooter, die zu diesem Zeitpunkt frei waren. Seit dem 16. Dezember 2026 zeigt sie auch MOIN: an jenem Abend rund 950 freie MOIN-Scooter, von Warnemünde bis in den Süden der Stadt.',
       ],
     },
     {
@@ -36,7 +36,7 @@ const guide: Guide = {
             ],
           },
         },
-        'Eine nicht beendete MOIN-Fahrt deckelt die Gebührenordnung auf «Max. 29,00€». Bei einem Schaden trägst du eine Selbstbeteiligung von «Max. 300,00€» und dazu 100 € Bearbeitungsgebühr.',
+        'MOINs Datenfeed nannte für Rostock am 16. Dezember 2026 0,49 € fürs Entsperren und 0,23 € pro Minute, zehn Minuten also 2,79 €; verbindlich ist, was die App vor dem Entsperren zeigt. Eine nicht beendete MOIN-Fahrt deckelt die Gebührenordnung auf «Max. 29,00€». Bei einem Schaden trägst du eine Selbstbeteiligung von «Max. 300,00€» und dazu 100 € Bearbeitungsgebühr.',
       ],
     },
     {
@@ -175,6 +175,7 @@ const guide: Guide = {
     { title: 'Weisse Flotte: Fahrpreise Warnow-Fähre', url: 'https://www.frs-weisse-flotte.de/fahrpreise/warnow-faehre' },
     { title: 'Deutsche Bahn: Mitnahme von E-Tretrollern und E-Scootern', url: 'https://www.bahn.de/faq/15was-muss-ich-bei-der-mitnahme-meines-e-tretrollers-oder-e-scooter-beachten' },
     { title: 'MOIN. Scooters & Cars', url: 'https://moin-sharing.app/' },
+    { title: 'MOIN: Preise im Datenfeed für Rostock (GBFS)', url: 'https://moin.rideatom.com/gbfs/31/v3.0/system_pricing_plans' },
     { title: 'MOIN. Scooters: Gebührenordnung, AGB und Datenschutz', url: 'https://moin-sharing.app/gebuehrenordnung-agb-moin-scooters' },
     { title: 'Dott: Unsere Standorte', url: 'https://ridedott.com/de/unsere-standorte/' },
     { title: 'Dott: Allgemeine Geschäftsbedingungen Deutschland', url: 'https://ridedott.com/de/allgemeine/deutschland/' },

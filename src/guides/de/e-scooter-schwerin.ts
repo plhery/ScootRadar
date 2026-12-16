@@ -8,24 +8,24 @@ const guide: Guide = {
   title: 'E-Scooter Schwerin 2026: Voi, Parken, Strassenbahn, Regeln',
   description: 'E-Scooter in Schwerin leihen: Voi und MOIN, wo du fährst und parkst, Altstadt, Promenaden am Wasser, Strassenbahn und Bus der NVS, Zug und die Regeln.',
   headline: 'E-Scooter Schwerin: Voi, die Promenaden am Wasser, Strassenbahn und Bus und die Regeln der Stadt',
-  lede: 'Einen E-Scooter in Schwerin leihst du ab 18 und ohne Führerschein bei Voi; MOIN aus Rostock führt Schwerin auf seiner Seite (Stand November 2025), fehlt aber auf unserer Karte. Den Preis zeigt dir die App, bevor du entsperrst. Du fährst auf dem Radweg oder der Fahrbahn, nicht auf dem Gehweg und nicht durch die Fussgängerzone. Auf öffentlichen Grünflächen, auch auf der Schlosspromenade und den Promenaden am Pfaffenteich und am Strand Zippendorf, verbietet die Satzung der Stadt, mit Kraftfahrzeugen zu fahren oder sie abzustellen, und ein E-Scooter ist eines. In Strassenbahn und Bus der NVS fährt ein eigener «E-Roller» mit ermässigtem Fahrschein mit, zusammengeklappt und bis 15 kg kostenlos.',
+  lede: 'Einen E-Scooter in Schwerin leihst du ab 18 und ohne Führerschein bei Voi oder bei MOIN aus Rostock; unsere Karte zeigt beide. Den Preis zeigt dir die App, bevor du entsperrst. Du fährst auf dem Radweg oder der Fahrbahn, nicht auf dem Gehweg und nicht durch die Fussgängerzone. Auf öffentlichen Grünflächen, auch auf der Schlosspromenade und den Promenaden am Pfaffenteich und am Strand Zippendorf, verbietet die Satzung der Stadt, mit Kraftfahrzeugen zu fahren oder sie abzustellen, und ein E-Scooter ist eines. In Strassenbahn und Bus der NVS fährt ein eigener «E-Roller» mit ermässigtem Fahrschein mit, zusammengeklappt und bis 15 kg kostenlos.',
   published: '2026-11-02',
-  updated: '2026-12-06',
+  updated: '2026-12-16',
   city: 'de:Schwerin',
   sections: [
     {
       heading: 'Welche E-Scooter-Anbieter gibt es in Schwerin?',
       blocks: [
-        'In Schwerin vermietet **Voi** E-Scooter.',
-        '**MOIN** ist ein Anbieter aus [Rostock](guide:rostock). Laut seiner eigenen Seite (Stand November 2025) stehen MOIN-Scooter in Rostock, Schwerin, Greifswald, Stralsund und Neubrandenburg. **MOIN fehlt auf unserer Karte**; seine Scooter zeigt nur die MOIN-App. **Dott**, das früher Tier hiess, führt Schwerin nicht unter seinen Standorten, und Bolt nennt Schwerin in der Städteliste seiner Website nicht (Stand 1. November 2026).',
-        'Voi vermietet erst ab 18, obwohl das Gesetz eigene E-Scooter schon ab 14 erlaubt; einen Führerschein brauchst du nicht. Schritt für Schritt: [E-Scooter mieten](guide:how-to-rent).',
-        'ScootRadar zeigt auf der [Karte von Schwerin](map:de:Schwerin) Voi: am Sonntag, 1. November 2026, um 19:48 Uhr rund 240 Voi-Scooter, die zu diesem Zeitpunkt frei waren. Die Zahl gilt für Vois ganzes Gebiet in Schwerin, nicht nur für die Innenstadt: Um 19:25 Uhr standen 235 freie Scooter über die Stadt verteilt, von Lankow im Nordwesten und Lewenberg im Norden über Weststadt, Paulsstadt und Altstadt bis zum Grossen Dreesch, nach Neu Zippendorf, Muesser Holz und Muess im Südosten, einzelne auch in Görries und Krebsförden. Bei Voi zeigt die Karte Standort und Akkustand; Preise und Sperrzonen zeigt nur die App.',
+        'In Schwerin vermieten **Voi** und **MOIN** E-Scooter.',
+        '**MOIN** ist ein Anbieter aus [Rostock](guide:rostock). Laut seiner eigenen Seite (Stand Dezember 2026) stehen MOIN-Scooter in Rostock, Schwerin, Greifswald, Stralsund und Neubrandenburg. **Dott**, das früher Tier hiess, führt Schwerin nicht unter seinen Standorten, und Bolt nennt Schwerin in der Städteliste seiner Website nicht (Stand 1. November 2026).',
+        'Voi und MOIN vermieten erst ab 18, obwohl das Gesetz eigene E-Scooter schon ab 14 erlaubt; einen Führerschein brauchst du nicht. Schritt für Schritt: [E-Scooter mieten](guide:how-to-rent).',
+        'ScootRadar zeigt auf der [Karte von Schwerin](map:de:Schwerin) Voi: am Sonntag, 1. November 2026, um 19:48 Uhr rund 240 Voi-Scooter, die zu diesem Zeitpunkt frei waren. Die Zahl gilt für Vois ganzes Gebiet in Schwerin, nicht nur für die Innenstadt: Um 19:25 Uhr standen 235 freie Scooter über die Stadt verteilt, von Lankow im Nordwesten und Lewenberg im Norden über Weststadt, Paulsstadt und Altstadt bis zum Grossen Dreesch, nach Neu Zippendorf, Muesser Holz und Muess im Südosten, einzelne auch in Görries und Krebsförden. Bei Voi zeigt die Karte Standort und Akkustand; Preise und Sperrzonen zeigt nur die App. Seit dem 16. Dezember 2026 zeigt die Karte auch MOIN: an jenem Abend rund 140 freie MOIN-Scooter, mit ihrer Reichweite statt eines Akkustands.',
       ],
     },
     {
       heading: 'Was kostet ein E-Scooter in Schwerin?',
       blocks: [
-        'Voi nennt seinen Preis in der App, bevor du entsperrst; verbindlich ist, was sie dir dann zeigt. Bei MOIN zeigt ihn die MOIN-App.',
+        'Voi nennt seinen Preis in der App, bevor du entsperrst; verbindlich ist, was sie dir dann zeigt. Bei MOIN zeigt ihn die MOIN-App; sein Datenfeed nannte für Schwerin am 16. Dezember 2026 0,49 € fürs Entsperren und 0,23 € pro Minute.',
         'Für die Fläche zahlt der Anbieter: Die Strassen- und Grünflächensatzung, die die Stadtvertretung am 29. September 2025 beschlossen hat, verlangt für die «Bereitstellung von öffentlichen Flächen als Mietstation für E-Scooter» 1 € pro Scooter und Monat, abgerechnet pro Halbjahr.',
       ],
     },
@@ -102,7 +102,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Welche E-Scooter kann ich in Schwerin leihen?',
-      answer: 'Die von Voi, in der Voi-App, ab 18 und ohne Führerschein; freie Voi-Scooter zeigt auch die [Live-Karte von Schwerin](map:de:Schwerin). MOIN aus Rostock führt Schwerin auf seiner Seite (Stand November 2025), erscheint aber nicht auf der Karte. Dott und Bolt nennen Schwerin nicht unter ihren Städten.',
+      answer: 'Die von Voi und von MOIN aus Rostock, jeweils in der eigenen App, ab 18 und ohne Führerschein; freie Scooter beider zeigt auch die [Live-Karte von Schwerin](map:de:Schwerin). Dott und Bolt nennen Schwerin nicht unter ihren Städten.',
     },
     {
       question: 'Darf ich auf der Schlosspromenade oder der Promenade am Pfaffenteich fahren?',
@@ -125,6 +125,7 @@ const guide: Guide = {
     { title: 'Stadt Schwerin: Strassen- und Grünflächensatzung, beschlossen am 29. September 2025 (PDF)', url: 'https://www.schwerin.de/export/sites/default/.galleries/Dokumente/Bekanntmachungen/Bekanntmachungen-2025/Strassen-und-Gruenflaechensatzung-2025.pdf' },
     { title: 'Nahverkehr Schwerin: Tarifheft, Stand 1. Februar 2026 (PDF)', url: 'https://www.nahverkehr-schwerin.de/_Resources/Persistent/3/6/6/2/3662b69b3ff503ffd01ab4275d1d62ac582ecfe7/Tarifheft%202026-02-01_K_GFA_17.10.AS_Inhalt_V3.pdf' },
     { title: 'MOIN. Scooters & Cars', url: 'https://moin-sharing.app/' },
+    { title: 'MOIN: Preise im Datenfeed für Schwerin (GBFS)', url: 'https://moin.rideatom.com/gbfs/244/v3.0/system_pricing_plans' },
     { title: 'Dott: Unsere Standorte', url: 'https://ridedott.com/de/unsere-standorte/' },
     { title: 'Bolt: Städte', url: 'https://bolt.eu/de-de/cities/' },
     { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV)', url: 'https://www.gesetze-im-internet.de/ekfv/BJNR075610019.html' },

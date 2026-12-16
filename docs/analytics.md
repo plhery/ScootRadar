@@ -222,8 +222,9 @@ read-only data source as the returning riders', and shows counts only.
   bike and Le Vélo par TBM), in the apps from 1.5.10 and on the map since their feeds were
   switched on, on 15 December 2026 (docs/bikes-catalog-plan.md, "Then: the eight docked
   shares of 1.5.10"), and MOIN's scooters in Rostock, Schwerin, Stralsund, Greifswald and
-  Neubrandenburg, in the apps from the release after 1.5.11 and on the map once its feeds
-  are switched on after it (docs/german-italian-scooter-feeds.md, "MOIN, December 2026").
+  Neubrandenburg, on the website since its feeds were switched on, on 16 December 2026, and in
+  the apps from the release after 1.5.11 (docs/german-italian-scooter-feeds.md, "MOIN,
+  December 2026").
   The panel was "Rental taps by bike brand" until MOIN, its first scooter brand, on
   16 December 2026. Shown: the brand's scooter, bike and station cards opened
   (`vehicle_select`, `station_select`). Used: `rental_open` with the brand, a tap on Open in, per client

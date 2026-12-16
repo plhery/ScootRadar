@@ -212,6 +212,9 @@ export const COVERED_CITY_ROWS: readonly CoveredCityRow[] = [
   ["de:Halle (Saale)","Halle (Saale)","DE",51.48158,11.97947],
   ["de:Merseburg","Merseburg","DE",51.35478,11.98923],
   ["de:Laatzen","Laatzen","DE",52.31506,9.79739],
+  ["de:Stralsund","Stralsund","DE",54.3049,13.0703],
+  ["de:Greifswald","Greifswald","DE",54.0859,13.4026],
+  ["de:Neubrandenburg","Neubrandenburg","DE",53.5567,13.2527],
   ["de:Dachau","Dachau","DE",48.26,11.43402],
   ["de:Elmshorn","Elmshorn","DE",53.74912,9.66176],
   ["de:Frechen","Frechen","DE",50.91485,6.8118],
@@ -1116,4 +1119,4 @@ export const COVERED_CITY_ROWS: readonly CoveredCityRow[] = [
 ];
 
 /** How many providers run their scooters, by the name riders see (COVERED_PROVIDER_TOTAL). */
-export const COVERED_PROVIDER_TOTAL = 39;
+export const COVERED_PROVIDER_TOTAL = 40;

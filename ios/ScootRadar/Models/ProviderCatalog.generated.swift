@@ -862,7 +862,8 @@ extension ScooterRentalLinkPolicy {
         // MOIN (MIR Solutions GmbH, Rostock) is on ATOM Mobility, as Yoio is: its links, on ridemoin.app.link, which
         // its apps claim on both platforms, name each scooter by the number it carries, and open the App Store page
         // without the app. Its teal is its logo's (8.8 to 1 with white), and its initials are Mn, as Mo is Mobi's. Its
-        // feeds are held until both apps carry the brand (docs/german-italian-scooter-feeds.md, "MOIN, December 2026").
+        // feeds went on with the website on 16 December 2026, ahead of the apps, which show it from the release after
+        // 1.5.11 (docs/german-italian-scooter-feeds.md, "MOIN, December 2026").
         "moin": ProviderPolicy(schemes: [], httpsHosts: ["ridemoin.app.link","moin-sharing.app"]),
     ]
 }
@@ -1278,6 +1279,11 @@ enum ScooterProviderCoverage {
         systems.append((.ridemovi, GeoBounds(south: 50.83503, west: 6.80953, north: 51.04505, east: 7.12144)))
         systems.append((.ridemovi, GeoBounds(south: 48.06162, west: 11.36077, north: 48.24812, east: 11.72291)))
         systems.append((.ridemovi, GeoBounds(south: 51.21947, west: 7.04575, north: 51.30761, east: 7.27101)))
+        systems.append((.moin, GeoBounds(south: 54.0519, west: 12.0325, north: 54.1867, east: 12.1914)))
+        systems.append((.moin, GeoBounds(south: 53.5743, west: 11.339, north: 53.6677, east: 11.4861)))
+        systems.append((.moin, GeoBounds(south: 54.264, west: 13.0178, north: 54.3458, east: 13.1229)))
+        systems.append((.moin, GeoBounds(south: 54.0634, west: 13.3346, north: 54.1084, east: 13.4706)))
+        systems.append((.moin, GeoBounds(south: 53.5122, west: 13.185, north: 53.6011, east: 13.3205)))
         systems.append((.lime, GeoBounds(south: 48.30784, west: 10.87133751, north: 48.32131467, east: 10.93211377)))
         systems.append((.lime, GeoBounds(south: 48.32131467, west: 10.85107875, north: 48.33478934, east: 10.93211377)))
         systems.append((.lime, GeoBounds(south: 48.33478934, west: 10.85107875, north: 48.348264, east: 10.95397)))
@@ -1348,14 +1354,14 @@ enum ScooterProviderCoverage {
         systems.append((.lime, GeoBounds(south: 53.05379467, west: 8.76540983, north: 53.06726934, east: 8.91373)))
         systems.append((.lime, GeoBounds(south: 53.06726934, west: 8.74299885, north: 53.080744, east: 8.91373)))
         systems.append((.lime, GeoBounds(south: 53.080744, west: 8.72058786, north: 53.09421867, east: 8.91373)))
+    }
+
+    private static func appendRegionalSystems4(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.lime, GeoBounds(south: 53.09421867, west: 8.72058786, north: 53.10769334, east: 8.89987573)))
         systems.append((.lime, GeoBounds(south: 53.10769334, west: 8.72058786, north: 53.12116801, east: 8.89987573)))
         systems.append((.lime, GeoBounds(south: 53.12116801, west: 8.72058786, north: 53.13464267, east: 8.78782081)))
         systems.append((.lime, GeoBounds(south: 53.13464267, west: 8.72058786, north: 53.14811734, east: 8.76540983)))
         systems.append((.lime, GeoBounds(south: 53.14811734, west: 8.69817688, north: 53.16159201, east: 8.72058786)))
-    }
-
-    private static func appendRegionalSystems4(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.lime, GeoBounds(south: 53.16159201, west: 8.58612197, north: 53.17506668, east: 8.74299885)))
         systems.append((.lime, GeoBounds(south: 53.17506668, west: 8.5413, north: 53.18854134, east: 8.74299885)))
         systems.append((.lime, GeoBounds(south: 53.18854134, west: 8.5413, north: 53.19801, east: 8.58612197)))
@@ -1451,14 +1457,14 @@ enum ScooterProviderCoverage {
         systems.append((.lime, GeoBounds(south: 48.15535, west: 11.21904, north: 48.16882467, east: 11.23923847)))
         systems.append((.lime, GeoBounds(south: 48.16882467, west: 11.21904, north: 48.18229934, east: 11.26968)))
         systems.append((.lime, GeoBounds(south: 48.18229934, west: 11.21904, north: 48.195774, east: 11.26968)))
+    }
+
+    private static func appendRegionalSystems5(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.lime, GeoBounds(south: 48.195774, west: 11.23923847, north: 48.20034, east: 11.25943694)))
         systems.append((.lime, GeoBounds(south: 48.09231, west: 11.34025, north: 48.10578467, east: 11.3805974)))
         systems.append((.lime, GeoBounds(south: 48.10578467, west: 11.34025, north: 48.11925934, east: 11.3805974)))
         systems.append((.lime, GeoBounds(south: 48.11925934, west: 11.34025, north: 48.132734, east: 11.39178)))
         systems.append((.lime, GeoBounds(south: 48.132734, west: 11.34025, north: 48.1455, east: 11.39178)))
-    }
-
-    private static func appendRegionalSystems5(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.lime, GeoBounds(south: 51.50682, west: 9.85913, north: 51.52029467, east: 9.90242757)))
         systems.append((.lime, GeoBounds(south: 51.50682, west: 9.92407635, north: 51.52029467, east: 9.98855)))
         systems.append((.lime, GeoBounds(south: 51.52029467, west: 9.85913, north: 51.53376934, east: 9.98855)))
@@ -1554,14 +1560,14 @@ enum ScooterProviderCoverage {
         systems.append((.lime, GeoBounds(south: 53.862264, west: 10.59615, north: 53.87573867, east: 10.75593822)))
         systems.append((.lime, GeoBounds(south: 53.87573867, west: 10.61897689, north: 53.88921334, east: 10.73311133)))
         systems.append((.lime, GeoBounds(south: 53.87573867, west: 10.75593822, north: 53.88921334, east: 10.82441889)))
+    }
+
+    private static func appendRegionalSystems6(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.lime, GeoBounds(south: 53.88921334, west: 10.64180378, north: 53.90268801, east: 10.75593822)))
         systems.append((.lime, GeoBounds(south: 53.88921334, west: 10.77876511, north: 53.90268801, east: 10.82441889)))
         systems.append((.lime, GeoBounds(south: 53.90268801, west: 10.73311133, north: 53.91616267, east: 10.84724578)))
         systems.append((.lime, GeoBounds(south: 53.91616267, west: 10.801592, north: 53.92963734, east: 10.84724578)))
         systems.append((.lime, GeoBounds(south: 53.94311201, west: 10.82441889, north: 53.95658668, east: 10.87007267)))
-    }
-
-    private static func appendRegionalSystems6(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.lime, GeoBounds(south: 53.95658668, west: 10.82441889, north: 53.97006134, east: 10.88426)))
         systems.append((.lime, GeoBounds(south: 53.97006134, west: 10.84724578, north: 53.97731, east: 10.88426)))
         systems.append((.lime, GeoBounds(south: 49.95633, west: 8.21989384, north: 49.96980467, east: 8.30366922)))
@@ -1657,14 +1663,14 @@ enum ScooterProviderCoverage {
         systems.append((.lime, GeoBounds(south: 48.28524934, west: 11.54954, north: 48.29486, east: 11.59001823)))
         systems.append((.lime, GeoBounds(south: 48.81567, west: 9.28777, north: 48.82914467, east: 9.35644)))
         systems.append((.lime, GeoBounds(south: 48.82914467, west: 9.28777, north: 48.84261934, east: 9.34915953)))
+    }
+
+    private static func appendRegionalSystems7(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.lime, GeoBounds(south: 48.84261934, west: 9.28777, north: 48.856094, east: 9.34915953)))
         systems.append((.lime, GeoBounds(south: 48.856094, west: 9.28777, north: 48.86956867, east: 9.34915953)))
         systems.append((.lime, GeoBounds(south: 48.86956867, west: 9.30823318, north: 48.88304334, east: 9.32869635)))
         systems.append((.lime, GeoBounds(south: 48.88304334, west: 9.28777, north: 48.89651801, east: 9.32869635)))
         systems.append((.lime, GeoBounds(south: 48.89651801, west: 9.30823318, north: 48.89663, east: 9.32869635)))
-    }
-
-    private static func appendRegionalSystems7(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.lime, GeoBounds(south: 51.41277, west: 7.26992, north: 51.42624467, east: 7.35633687)))
         systems.append((.lime, GeoBounds(south: 51.42624467, west: 7.26992, north: 51.43971934, east: 7.39954531)))
         systems.append((.lime, GeoBounds(south: 51.43971934, west: 7.26992, north: 51.453194, east: 7.41804)))
@@ -1760,14 +1766,14 @@ enum ScooterProviderCoverage {
         systems.append((.dott, GeoBounds(south: 44.954, west: 7.5672, north: 45.0202, east: 7.6757)))
         systems.append((.dott, GeoBounds(south: 45.0301, west: 7.4693, north: 45.1049, east: 7.5926)))
         systems.append((.dott, GeoBounds(south: 45.0247, west: 7.542, north: 45.0801, east: 7.638)))
+    }
+
+    private static func appendRegionalSystems8(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.dott, GeoBounds(south: 45.1156, west: 7.6245, north: 45.1736, east: 7.7066)))
         systems.append((.dott, GeoBounds(south: 45.3847, west: 9.0389, north: 45.5588, east: 9.3113)))
         systems.append((.dott, GeoBounds(south: 44.5609, west: 10.7799, north: 44.7283, east: 11.0137)))
         systems.append((.dott, GeoBounds(south: 45.5513, west: 9.2262, north: 45.6342, east: 9.3269)))
         systems.append((.dott, GeoBounds(south: 45.2723, west: 11.7037, north: 45.517, east: 12.029)))
-    }
-
-    private static func appendRegionalSystems8(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.dott, GeoBounds(south: 38.0935, west: 13.26, north: 38.2183, east: 13.3791)))
         systems.append((.dott, GeoBounds(south: 44.6393, west: 10.5755, north: 44.7301, east: 10.6878)))
         systems.append((.dott, GeoBounds(south: 41.7032, west: 12.2499, north: 42.0224, east: 12.7145)))
@@ -1863,14 +1869,14 @@ enum ScooterProviderCoverage {
         systems.append((.lime, GeoBounds(south: 41.78696801, west: 12.31012651, north: 41.80044267, east: 12.4545172)))
         systems.append((.lime, GeoBounds(south: 41.80044267, west: 12.40037069, north: 41.81391734, east: 12.4545172)))
         systems.append((.lime, GeoBounds(south: 41.80044267, west: 12.47256603, north: 41.81391734, east: 12.50866371)))
+    }
+
+    private static func appendRegionalSystems9(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.lime, GeoBounds(south: 41.80044267, west: 12.54476138, north: 41.81391734, east: 12.56281021)))
         systems.append((.lime, GeoBounds(south: 41.81391734, west: 12.38232185, north: 41.82739201, east: 12.50866371)))
         systems.append((.lime, GeoBounds(south: 41.81391734, west: 12.54476138, north: 41.82739201, east: 12.63500556)))
         systems.append((.lime, GeoBounds(south: 41.82739201, west: 12.40037069, north: 41.84086668, east: 12.50866371)))
         systems.append((.lime, GeoBounds(south: 41.82739201, west: 12.54476138, north: 41.84086668, east: 12.65305439)))
-    }
-
-    private static func appendRegionalSystems9(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.lime, GeoBounds(south: 41.84086668, west: 12.40037069, north: 41.85434134, east: 12.65317)))
         systems.append((.lime, GeoBounds(south: 41.85434134, west: 12.40037069, north: 41.86781601, east: 12.65305439)))
         systems.append((.lime, GeoBounds(south: 41.86781601, west: 12.36427302, north: 41.88129068, east: 12.61695672)))
@@ -1966,14 +1972,14 @@ enum ScooterProviderCoverage {
         systems.append((.voi, GeoBounds(south: 58.4301, west: 8.6955, north: 58.4883, east: 8.8325)))
         systems.append((.voi, GeoBounds(south: 59.8794, west: 10.4669, north: 59.9558, east: 10.6494)))
         systems.append((.voi, GeoBounds(south: 59.8079, west: 10.3717, north: 59.8793, east: 10.5109)))
+    }
+
+    private static func appendRegionalSystems10(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.voi, GeoBounds(south: 59.1759, west: 10.872, north: 59.275, east: 11.0299)))
         systems.append((.voi, GeoBounds(south: 59.2598, west: 11.03, north: 59.3076, east: 11.1427)))
         systems.append((.voi, GeoBounds(south: 58.0678, west: 7.754, north: 58.1969, east: 8.1385)))
         systems.append((.voi, GeoBounds(south: 58.2505, west: 7.9539, north: 58.2926, east: 7.9974)))
         systems.append((.voi, GeoBounds(south: 59.8947, west: 11, north: 60.0214, east: 11.106)))
-    }
-
-    private static func appendRegionalSystems10(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.voi, GeoBounds(south: 59.9032, west: 10.9151, north: 59.9916, east: 10.9999)))
         systems.append((.voi, GeoBounds(south: 59.4038, west: 10.6092, north: 59.4596, east: 10.7152)))
         systems.append((.voi, GeoBounds(south: 59.8219, west: 10.6158, north: 59.9871, east: 10.9574)))
@@ -2069,14 +2075,14 @@ enum ScooterProviderCoverage {
         systems.append((.lime, GeoBounds(south: 51.54006134, west: -0.41939, north: 51.55353601, east: -0.289824)))
         systems.append((.lime, GeoBounds(south: 51.54006134, west: -0.225041, north: 51.55353601, east: -0.11706933)))
         systems.append((.lime, GeoBounds(south: 51.54006134, west: -0.05228633, north: 51.55353601, east: -0.00909766)))
+    }
+
+    private static func appendRegionalSystems11(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.lime, GeoBounds(south: 51.55353601, west: -0.39779567, north: 51.56701068, east: -0.31141833)))
         systems.append((.lime, GeoBounds(south: 51.55353601, west: -0.225041, north: 51.56701068, east: -0.11706933)))
         systems.append((.lime, GeoBounds(south: 51.56701068, west: -0.20344666, north: 51.57296, east: -0.13866366)))
         systems.append((.lime, GeoBounds(south: 51.96982, west: -0.77193302, north: 51.98329467, east: -0.70631778)))
         systems.append((.lime, GeoBounds(south: 51.98329467, west: -0.81567651, north: 51.99676934, east: -0.68444604)))
-    }
-
-    private static func appendRegionalSystems11(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.lime, GeoBounds(south: 51.99676934, west: -0.81567651, north: 52.010244, east: -0.66257429)))
         systems.append((.lime, GeoBounds(south: 52.010244, west: -0.83754825, north: 52.02371867, east: -0.65217)))
         systems.append((.lime, GeoBounds(south: 52.02371867, west: -0.85942, north: 52.03719334, east: -0.65217)))
@@ -2172,14 +2178,14 @@ enum ScooterProviderCoverage {
         systems.append((.lime, GeoBounds(south: 55.68248334, west: 12.44933, north: 55.69595801, east: 12.64979)))
         systems.append((.lime, GeoBounds(south: 55.69595801, west: 12.44933, north: 55.70943267, east: 12.64020642)))
         systems.append((.lime, GeoBounds(south: 55.70943267, west: 12.44933, north: 55.72290734, east: 12.64020642)))
+    }
+
+    private static func appendRegionalSystems12(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.lime, GeoBounds(south: 55.72290734, west: 12.44933, north: 55.73638201, east: 12.64020642)))
         systems.append((.lime, GeoBounds(south: 55.73638201, west: 12.56862776, north: 55.74985668, east: 12.59248732)))
         systems.append((.lime, GeoBounds(south: 55.74985668, west: 12.56862776, north: 55.75021, east: 12.59248732)))
         systems.append((.lime, GeoBounds(south: 55.35614, west: 10.31138, north: 55.36961467, east: 10.45359943)))
         systems.append((.lime, GeoBounds(south: 55.36961467, west: 10.31138, north: 55.38308934, east: 10.45359943)))
-    }
-
-    private static func appendRegionalSystems12(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.lime, GeoBounds(south: 55.38308934, west: 10.31138, north: 55.396564, east: 10.45359943)))
         systems.append((.lime, GeoBounds(south: 55.396564, west: 10.31138, north: 55.41003867, east: 10.46076)))
         systems.append((.lime, GeoBounds(south: 55.41003867, west: 10.31138, north: 55.42351334, east: 10.45359943)))
@@ -2275,14 +2281,14 @@ enum ScooterProviderCoverage {
         systems.append((.dott, GeoBounds(south: 51.1933, west: 17.3591, north: 51.232, east: 17.419)))
         systems.append((.dott, GeoBounds(south: 52.5131, west: 19.6491, north: 52.5889, east: 19.7893)))
         systems.append((.dott, GeoBounds(south: 52.317, west: 16.7855, north: 52.4824, east: 17.0168)))
+    }
+
+    private static func appendRegionalSystems13(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.dott, GeoBounds(south: 54.2368, west: 18.5911, north: 54.3004, east: 18.6878)))
         systems.append((.dott, GeoBounds(south: 50.3156, west: 18.8317, north: 50.4151, east: 18.9512)))
         systems.append((.dott, GeoBounds(south: 54.0474, west: 14.9014, north: 54.1034, east: 15.1019)))
         systems.append((.dott, GeoBounds(south: 49.9513, west: 19.8048, north: 49.9968, east: 19.8609)))
         systems.append((.dott, GeoBounds(south: 53.9326, west: 18.4822, north: 53.9999, east: 18.5511)))
-    }
-
-    private static func appendRegionalSystems13(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.dott, GeoBounds(south: 50.8232, west: 16.4564, north: 50.8666, east: 16.5274)))
         systems.append((.dott, GeoBounds(south: 53.8991, west: 14.2168, north: 53.9278, east: 14.2808)))
         systems.append((.dott, GeoBounds(south: 53.389, west: 14.4537, north: 53.4647, east: 14.5795)))
@@ -2378,14 +2384,14 @@ enum ScooterProviderCoverage {
         systems.append((.lime, GeoBounds(south: 52.16899201, west: 20.79848985, north: 52.18246668, east: 21.23071)))
         systems.append((.lime, GeoBounds(south: 52.18246668, west: 20.8203997, north: 52.19594134, east: 21.21477705)))
         systems.append((.lime, GeoBounds(south: 52.19594134, west: 20.84230956, north: 52.20941601, east: 21.19286719)))
+    }
+
+    private static func appendRegionalSystems14(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.lime, GeoBounds(south: 52.20941601, west: 20.84230956, north: 52.22289068, east: 21.19286719)))
         systems.append((.lime, GeoBounds(south: 52.22289068, west: 20.88612926, north: 52.23636535, east: 21.17095734)))
         systems.append((.lime, GeoBounds(south: 52.23636535, west: 20.8203997, north: 52.24984001, east: 21.17095734)))
         systems.append((.lime, GeoBounds(south: 52.24984001, west: 20.8203997, north: 52.26331468, east: 21.10522778)))
         systems.append((.lime, GeoBounds(south: 52.26331468, west: 20.90803911, north: 52.27678935, east: 21.14904749)))
-    }
-
-    private static func appendRegionalSystems14(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.lime, GeoBounds(south: 52.27678935, west: 20.90803911, north: 52.29026402, east: 21.14904749)))
         systems.append((.lime, GeoBounds(south: 52.29026402, west: 20.90803911, north: 52.30373868, east: 20.95185882)))
         systems.append((.lime, GeoBounds(south: 52.29026402, west: 20.97376867, north: 52.30373868, east: 21.14904749)))
@@ -2481,14 +2487,14 @@ enum ScooterProviderCoverage {
         systems.append((.lime, GeoBounds(south: 46.24309934, west: 20.08006376, north: 46.256574, east: 20.21526)))
         systems.append((.lime, GeoBounds(south: 46.256574, west: 20.08006376, north: 46.27004867, east: 20.21526)))
         systems.append((.lime, GeoBounds(south: 46.27004867, west: 20.06059, north: 46.28352334, east: 20.19690632)))
+    }
+
+    private static func appendRegionalSystems15(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.lime, GeoBounds(south: 46.28352334, west: 20.13848504, north: 46.29484, east: 20.19690632)))
         systems.append((.lime, GeoBounds(south: 47.13317, west: 18.39765114, north: 47.14664467, east: 18.43726523)))
         systems.append((.lime, GeoBounds(south: 47.14664467, west: 18.37784409, north: 47.16011934, east: 18.45707228)))
         systems.append((.lime, GeoBounds(south: 47.16011934, west: 18.37784409, north: 47.173594, east: 18.45707228)))
         systems.append((.lime, GeoBounds(south: 47.173594, west: 18.37784409, north: 47.18706867, east: 18.49668637)))
-    }
-
-    private static func appendRegionalSystems15(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.lime, GeoBounds(south: 47.18706867, west: 18.33823, north: 47.20054334, east: 18.49668637)))
         systems.append((.lime, GeoBounds(south: 47.20054334, west: 18.33823, north: 47.21401801, east: 18.50065)))
         systems.append((.lime, GeoBounds(south: 47.21401801, west: 18.33823, north: 47.22035, east: 18.37784409)))
@@ -2584,14 +2590,14 @@ enum ScooterProviderCoverage {
         systems.append((.dott, GeoBounds(south: 63.6536, west: 22.6697, north: 63.7204, east: 22.7709)))
         systems.append((.dott, GeoBounds(south: 60.13, west: 24.5696, north: 60.2579, east: 24.8505)))
         systems.append((.dott, GeoBounds(south: 60.368, west: 25.0462, north: 60.4487, east: 25.1548)))
+    }
+
+    private static func appendRegionalSystems16(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.dott, GeoBounds(south: 60.1006, west: 24.4087, north: 60.1425, east: 24.4854)))
         systems.append((.dott, GeoBounds(south: 63.8083, west: 22.9845, north: 63.869, east: 23.1959)))
         systems.append((.dott, GeoBounds(south: 60.8436, west: 26.6004, north: 60.9126, east: 26.8024)))
         systems.append((.dott, GeoBounds(south: 60.9309, west: 25.4995, north: 61.0259, east: 25.8)))
         systems.append((.dott, GeoBounds(south: 61.0276, west: 28.0774, north: 61.0883, east: 28.2747)))
-    }
-
-    private static func appendRegionalSystems16(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.dott, GeoBounds(south: 61.4476, west: 23.4438, north: 61.506, east: 23.5892)))
         systems.append((.dott, GeoBounds(south: 60.3613, west: 24.6676, north: 60.4088, east: 24.7946)))
         systems.append((.dott, GeoBounds(south: 60.362, west: 25.6151, north: 60.4165, east: 25.7197)))
@@ -2687,14 +2693,14 @@ enum ScooterProviderCoverage {
         systems.append((.lime, GeoBounds(south: 40.7828, west: -96.7279, north: 40.8458, east: -96.6416)))
         systems.append((.lime, GeoBounds(south: 40.7968, west: -73.8969, north: 40.9158, east: -73.7899)))
         systems.append((.lime, GeoBounds(south: 40.6575, west: -73.848, north: 40.7742, east: -73.7345)))
+    }
+
+    private static func appendRegionalSystems17(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.lime, GeoBounds(south: 38.8232, west: -77.1736, north: 38.9375, east: -77.0277)))
         systems.append((.lime, GeoBounds(south: 36.8133, west: -76.3305, north: 36.9771, east: -76.1662)))
         systems.append((.lime, GeoBounds(south: 47.4887, west: -122.4475, north: 47.7457, east: -122.2291)))
         systems.append((.lyft, GeoBounds(south: 41.7482, west: -87.7999, north: 42.0313, east: -87.5437)))
         systems.append((.lyft, GeoBounds(south: 45.4331, west: -122.764, north: 45.6023, east: -122.4778)))
-    }
-
-    private static func appendRegionalSystems17(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.spin, GeoBounds(south: 41.0098, west: -81.6218, north: 41.1781, east: -81.4094)))
         systems.append((.spin, GeoBounds(south: 42.2155, west: -83.889, north: 42.3342, east: -83.6496)))
         systems.append((.spin, GeoBounds(south: 39.1886, west: -76.723, north: 39.3803, east: -76.5124)))
@@ -2790,14 +2796,14 @@ enum ScooterProviderCoverage {
         systems.append((.lime, GeoBounds(south: 39.18791201, west: -84.59496991, north: 39.20138668, east: -84.33464468)))
         systems.append((.lime, GeoBounds(south: 39.20138668, west: -84.57761489, north: 39.21486134, east: -84.3519997)))
         systems.append((.lime, GeoBounds(south: 39.21486134, west: -84.56025988, north: 39.22593, east: -84.38670973)))
+    }
+
+    private static func appendRegionalSystems18(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.lime, GeoBounds(south: 38.82377, west: -77.3351, north: 38.83724467, east: -77.28321302)))
         systems.append((.lime, GeoBounds(south: 38.83724467, west: -77.3351, north: 38.85071934, east: -77.26764)))
         systems.append((.lime, GeoBounds(south: 38.85071934, west: -77.3351, north: 38.864194, east: -77.26764)))
         systems.append((.lime, GeoBounds(south: 38.864194, west: -77.3351, north: 38.87181, east: -77.26764)))
         systems.append((.lime, GeoBounds(south: 39.6322, west: -86.32635, north: 39.64567467, east: -85.94143692)))
-    }
-
-    private static func appendRegionalSystems18(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.lime, GeoBounds(south: 39.64567467, west: -86.32635, north: 39.65914934, east: -85.94143692)))
         systems.append((.lime, GeoBounds(south: 39.65914934, west: -86.32635, north: 39.672624, east: -85.94143692)))
         systems.append((.lime, GeoBounds(south: 39.672624, west: -86.32635, north: 39.68609867, east: -85.94143692)))
@@ -2893,14 +2899,14 @@ enum ScooterProviderCoverage {
         systems.append((.lime, GeoBounds(south: 34.41703467, west: -119.88128, north: 34.42429, east: -119.83707)))
         systems.append((.lime, GeoBounds(south: 38.87572, west: -120.02054341, north: 38.88919467, east: -119.96861852)))
         systems.append((.lime, GeoBounds(south: 38.88919467, west: -120.0378517, north: 38.90266934, east: -119.95131022)))
+    }
+
+    private static func appendRegionalSystems19(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.lime, GeoBounds(south: 38.90266934, west: -120.0378517, north: 38.916144, east: -119.93400193)))
         systems.append((.lime, GeoBounds(south: 38.916144, west: -120.05516, north: 38.92961867, east: -119.91669363)))
         systems.append((.lime, GeoBounds(south: 38.92961867, west: -120.05516, north: 38.94309334, east: -119.89938533)))
         systems.append((.lime, GeoBounds(south: 38.94309334, west: -120.00323511, north: 38.95656801, east: -119.88341)))
         systems.append((.lime, GeoBounds(south: 38.95656801, west: -119.96861852, north: 38.97004267, east: -119.88341)))
-    }
-
-    private static func appendRegionalSystems19(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.lime, GeoBounds(south: 38.97004267, west: -119.96861852, north: 38.98351734, east: -119.88341)))
         systems.append((.lime, GeoBounds(south: 38.98351734, west: -119.96861852, north: 38.99318, east: -119.91669363)))
         systems.append((.lime, GeoBounds(south: 33.92971, west: -118.45577048, north: 33.94318467, east: -118.35833072)))
@@ -2996,14 +3002,14 @@ enum ScooterProviderCoverage {
         systems.append((.lime, GeoBounds(south: 47.64840001, west: -117.48667347, north: 47.66187468, east: -117.3073516)))
         systems.append((.lime, GeoBounds(south: 47.66187468, west: -117.48667347, north: 47.67534935, east: -117.32727625)))
         systems.append((.lime, GeoBounds(south: 47.67534935, west: -117.48667347, north: 47.68882402, east: -117.3073516)))
+    }
+
+    private static func appendRegionalSystems20(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.lime, GeoBounds(south: 47.68882402, west: -117.50659812, north: 47.70229868, east: -117.3073516)))
         systems.append((.lime, GeoBounds(south: 47.70229868, west: -117.52652278, north: 47.71577335, east: -117.32727625)))
         systems.append((.lime, GeoBounds(south: 47.71577335, west: -117.52652278, north: 47.72924802, east: -117.32727625)))
         systems.append((.lime, GeoBounds(south: 47.72924802, west: -117.54644743, north: 47.74272269, east: -117.32727625)))
         systems.append((.lime, GeoBounds(south: 47.74272269, west: -117.54644743, north: 47.75619736, east: -117.32727625)))
-    }
-
-    private static func appendRegionalSystems20(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.lime, GeoBounds(south: 47.75619736, west: -117.54644743, north: 47.76967202, east: -117.32727625)))
         systems.append((.lime, GeoBounds(south: 47.76967202, west: -117.46674882, north: 47.78314669, east: -117.32727625)))
         systems.append((.lime, GeoBounds(south: 47.78314669, west: -117.42689951, north: 47.78859, east: -117.3472009)))
@@ -3099,14 +3105,14 @@ enum ScooterProviderCoverage {
         systems.append((.lime, GeoBounds(south: 33.45003467, west: -111.97845, north: 33.46350934, east: -111.83312642)))
         systems.append((.lime, GeoBounds(south: 33.46350934, west: -111.97845, north: 33.476984, east: -111.81697936)))
         systems.append((.lime, GeoBounds(south: 33.476984, west: -111.97845, north: 33.49045867, east: -111.80083229)))
+    }
+
+    private static func appendRegionalSystems21(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.lime, GeoBounds(south: 33.49045867, west: -111.97845, north: 33.50393334, east: -111.70394991)))
         systems.append((.lime, GeoBounds(south: 33.50393334, west: -111.94615587, north: 33.51740801, east: -111.70394991)))
         systems.append((.lime, GeoBounds(south: 33.51740801, west: -111.93000881, north: 33.53088267, east: -111.70394991)))
         systems.append((.lime, GeoBounds(south: 33.53088267, west: -111.93000881, north: 33.54435734, east: -111.70394991)))
         systems.append((.lime, GeoBounds(south: 33.54435734, west: -111.93000881, north: 33.55783201, east: -111.70394991)))
-    }
-
-    private static func appendRegionalSystems21(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.lime, GeoBounds(south: 33.55783201, west: -111.93000881, north: 33.57130668, east: -111.70394991)))
         systems.append((.lime, GeoBounds(south: 33.57130668, west: -111.94615587, north: 33.58478134, east: -111.68780284)))
         systems.append((.lime, GeoBounds(south: 33.58478134, west: -111.94615587, north: 33.59825601, east: -111.68780284)))
@@ -3202,14 +3208,14 @@ enum ScooterProviderCoverage {
         systems.append((.lime, GeoBounds(south: 36.16130801, west: -86.86993, north: 36.17478267, east: -86.67904)))
         systems.append((.lime, GeoBounds(south: 36.17478267, west: -86.86993, north: 36.18825734, east: -86.67904)))
         systems.append((.lime, GeoBounds(south: 36.18825734, west: -86.86993, north: 36.20173201, east: -86.67904)))
+    }
+
+    private static func appendRegionalSystems22(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.lime, GeoBounds(south: 36.20173201, west: -86.86993, north: 36.21520668, east: -86.68653104)))
         systems.append((.lime, GeoBounds(south: 36.21520668, west: -86.83658474, north: 36.22738, east: -86.68653104)))
         systems.append((.lime, GeoBounds(south: 41.19043, west: -96.21398217, north: 41.20390467, east: -95.90958116)))
         systems.append((.lime, GeoBounds(south: 41.20390467, west: -96.23188812, north: 41.21737934, east: -95.90958116)))
         systems.append((.lime, GeoBounds(south: 41.21737934, west: -96.23188812, north: 41.230854, east: -95.90958116)))
-    }
-
-    private static func appendRegionalSystems22(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.lime, GeoBounds(south: 41.230854, west: -96.23188812, north: 41.24432867, east: -95.82005145)))
         systems.append((.lime, GeoBounds(south: 41.24432867, west: -96.2677, north: 41.25780334, east: -95.8021455)))
         systems.append((.lime, GeoBounds(south: 41.25780334, west: -96.2677, north: 41.27127801, east: -95.78423956)))
@@ -3305,14 +3311,14 @@ enum ScooterProviderCoverage {
         systems.append((.lime, GeoBounds(south: 27.68380201, west: -97.47006362, north: 27.69727668, east: -97.07487034)))
         systems.append((.lime, GeoBounds(south: 27.69727668, west: -97.48526336, north: 27.71075134, east: -97.07487034)))
         systems.append((.lime, GeoBounds(south: 27.71075134, west: -97.47006362, north: 27.72422601, east: -97.0596706)))
+    }
+
+    private static func appendRegionalSystems23(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.lime, GeoBounds(south: 27.72422601, west: -97.5004631, north: 27.73770068, east: -97.04447086)))
         systems.append((.lime, GeoBounds(south: 27.73770068, west: -97.51566284, north: 27.75117535, east: -97.04447086)))
         systems.append((.lime, GeoBounds(south: 27.75117535, west: -97.54606233, north: 27.76465001, east: -97.02927112)))
         systems.append((.lime, GeoBounds(south: 27.76465001, west: -97.54606233, north: 27.77812468, east: -97.01407138)))
         systems.append((.lime, GeoBounds(south: 27.77812468, west: -97.56126207, north: 27.79159935, east: -96.99887164)))
-    }
-
-    private static func appendRegionalSystems23(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.lime, GeoBounds(south: 27.79159935, west: -97.57646181, north: 27.80507402, east: -96.98429)))
         systems.append((.lime, GeoBounds(south: 27.80507402, west: -97.60686129, north: 27.81854868, east: -97.09007009)))
         systems.append((.lime, GeoBounds(south: 27.80507402, west: -97.07487034, north: 27.81854868, east: -96.98429)))
@@ -3408,14 +3414,14 @@ enum ScooterProviderCoverage {
         systems.append((.lime, GeoBounds(south: 43.93844867, west: -92.51709305, north: 43.95192334, east: -92.42361479)))
         systems.append((.lime, GeoBounds(south: 43.95192334, west: -92.5357887, north: 43.96539801, east: -92.42361479)))
         systems.append((.lime, GeoBounds(south: 43.96539801, west: -92.51709305, north: 43.97887267, east: -92.389)))
+    }
+
+    private static func appendRegionalSystems24(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.lime, GeoBounds(south: 43.97887267, west: -92.51709305, north: 43.99234734, east: -92.389)))
         systems.append((.lime, GeoBounds(south: 43.99234734, west: -92.5357887, north: 44.00582201, east: -92.389)))
         systems.append((.lime, GeoBounds(south: 44.00582201, west: -92.5357887, north: 44.01929668, east: -92.389)))
         systems.append((.lime, GeoBounds(south: 44.01929668, west: -92.55448435, north: 44.03277134, east: -92.389)))
         systems.append((.lime, GeoBounds(south: 44.03277134, west: -92.55448435, north: 44.04624601, east: -92.40491914)))
-    }
-
-    private static func appendRegionalSystems24(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.lime, GeoBounds(south: 44.04624601, west: -92.57318, north: 44.05972068, east: -92.40491914)))
         systems.append((.lime, GeoBounds(south: 44.05972068, west: -92.57318, north: 44.07319535, east: -92.42361479)))
         systems.append((.lime, GeoBounds(south: 44.07319535, west: -92.57318, north: 44.08667001, east: -92.42361479)))
@@ -3511,14 +3517,14 @@ enum ScooterProviderCoverage {
         systems.append((.lime, GeoBounds(south: 33.85271134, west: -118.20752922, north: 33.86618601, east: -118.14274021)))
         systems.append((.lime, GeoBounds(south: 33.86618601, west: -118.20752922, north: 33.87966068, east: -118.14274021)))
         systems.append((.lime, GeoBounds(south: 33.87966068, west: -118.20752922, north: 33.88545, east: -118.14274021)))
+    }
+
+    private static func appendRegionalSystems25(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.lime, GeoBounds(south: 40.82278, west: -111.96349, north: 40.83625467, east: -111.87445841)))
         systems.append((.lime, GeoBounds(south: 40.83625467, west: -111.96349, north: 40.84972934, east: -111.86033)))
         systems.append((.lime, GeoBounds(south: 40.84972934, west: -111.96349, north: 40.863204, east: -111.86033)))
         systems.append((.lime, GeoBounds(south: 40.863204, west: -111.96349, north: 40.86667, east: -111.87445841)))
         systems.append((.lime, GeoBounds(south: 38.78617, west: -77.14424, north: 38.79964467, east: -77.12695346)))
-    }
-
-    private static func appendRegionalSystems25(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.lime, GeoBounds(south: 38.78617, west: -77.07509386, north: 38.79964467, east: -77.03787)))
         systems.append((.lime, GeoBounds(south: 38.79964467, west: -77.14424, north: 38.81311934, east: -77.03787)))
         systems.append((.lime, GeoBounds(south: 38.81311934, west: -77.14424, north: 38.826594, east: -77.03787)))
@@ -3614,14 +3620,14 @@ enum ScooterProviderCoverage {
         systems.append((.bird, GeoBounds(south: 42.225, west: -83.1112, north: 42.3527, east: -82.8324)))
         systems.append((.bird, GeoBounds(south: 43.61752, west: -79.86607, north: 43.82161, east: -79.65081)))
         systems.append((.bird, GeoBounds(south: 51.15385, west: -114.51991, north: 51.22063, east: -114.41933)))
+    }
+
+    private static func appendRegionalSystems26(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.bird, GeoBounds(south: 49.48504, west: -115.78931, north: 49.54757, east: -115.72808)))
         systems.append((.bird, GeoBounds(south: 50.63093, west: -120.4318, north: 50.7818, east: -120.22117)))
         systems.append((.bird, GeoBounds(south: 49.64774, west: -112.9258, north: 49.7434, east: -112.77001)))
         systems.append((.bird, GeoBounds(south: 49.97395, west: -110.73035, north: 50.06958, east: -110.62192)))
         systems.append((.bird, GeoBounds(south: 43.48067, west: -79.80674, north: 43.73715, east: -79.53569)))
-    }
-
-    private static func appendRegionalSystems26(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.bird, GeoBounds(south: 50.703, west: -114.00214, north: 50.7445, east: -113.92864)))
         systems.append((.bird, GeoBounds(south: 43.85042, west: -78.91829, north: 43.96663, east: -78.79867)))
         systems.append((.bird, GeoBounds(south: 49.45096, west: -119.61634, north: 49.50655, east: -119.53717)))
@@ -3717,14 +3723,14 @@ enum ScooterProviderCoverage {
         systems.append((.lime, GeoBounds(south: 50.39703, west: -104.56168449, north: 50.41050467, east: -104.5028)))
         systems.append((.lime, GeoBounds(south: 50.41050467, west: -104.66737414, north: 50.42397934, east: -104.5028)))
         systems.append((.lime, GeoBounds(south: 50.42397934, west: -104.64623621, north: 50.437454, east: -104.5028)))
+    }
+
+    private static func appendRegionalSystems27(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.lime, GeoBounds(south: 50.437454, west: -104.66737414, north: 50.45092867, east: -104.51940863)))
         systems.append((.lime, GeoBounds(south: 50.45092867, west: -104.68851207, north: 50.46440334, east: -104.51940863)))
         systems.append((.lime, GeoBounds(south: 50.46440334, west: -104.70965, north: 50.47787801, east: -104.51940863)))
         systems.append((.lime, GeoBounds(south: 50.47787801, west: -104.70965, north: 50.49135267, east: -104.58282242)))
         systems.append((.lime, GeoBounds(south: 50.49135267, west: -104.68851207, north: 50.50482734, east: -104.58282242)))
-    }
-
-    private static func appendRegionalSystems27(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.lime, GeoBounds(south: 50.50482734, west: -104.68851207, north: 50.50865, east: -104.62509828)))
         systems.append((.lime, GeoBounds(south: 52.07225, west: -106.65521056, north: 52.08572467, east: -106.5894449)))
         systems.append((.lime, GeoBounds(south: 52.08572467, west: -106.69905434, north: 52.09919934, east: -106.52686)))
@@ -3820,14 +3826,14 @@ enum ScooterProviderCoverage {
         systems.append((.dott, GeoBounds(south: 31.9853, west: 34.7451, north: 32.0474, east: 34.8207)))
         systems.append((.dott, GeoBounds(south: 31.991, west: 34.723, north: 32.0427, east: 34.7721)))
         systems.append((.dott, GeoBounds(south: 32.0498, west: 34.7877, north: 32.0907, east: 34.8313)))
+    }
+
+    private static func appendRegionalSystems28(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.dott, GeoBounds(south: 32.1354, west: 34.7866, north: 32.1879, east: 34.8622)))
         systems.append((.dott, GeoBounds(south: 32.0624, west: 34.8112, north: 32.1164, east: 34.858)))
         systems.append((.lime, GeoBounds(south: 32.0251, west: 34.7391, north: 32.1489, east: 34.8491)))
         systems.append((.lime, GeoBounds(south: 32.0329, west: 34.7943, north: 32.1069, east: 34.8577)))
         systems.append((.lime, GeoBounds(south: 32.0624, west: 34.8414, north: 32.1172, east: 34.9241)))
-    }
-
-    private static func appendRegionalSystems28(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.lime, GeoBounds(south: 31.9889, west: 34.7515, north: 32.0411, east: 34.8133)))
         systems.append((.lime, GeoBounds(south: 32.0547, west: 34.7928, north: 32.0863, east: 34.826)))
         systems.append((.lime, GeoBounds(south: 32.1425, west: 34.7942, north: 32.1816, east: 34.8566)))
@@ -3923,14 +3929,14 @@ enum ScooterProviderCoverage {
         systems.append((.luup, GeoBounds(south: 35.448648, west: 139.445924, north: 35.644652, east: 139.835001)))
         systems.append((.luup, GeoBounds(south: 35.352222, west: 139.474385, north: 35.574119, east: 139.732105)))
         systems.append((.luup, GeoBounds(south: 38.207057, west: 140.808699, north: 38.311792, east: 140.945118)))
+    }
+
+    private static func appendRegionalSystems29(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.luup, GeoBounds(south: 33.490234, west: 130.238019, north: 33.744721, east: 130.541539)))
         systems.append((.luup, GeoBounds(south: 34.339447, west: 132.383955, north: 34.456412, east: 132.53805)))
         systems.append((.luup, GeoBounds(south: 34.63793, west: 135.117492, north: 34.749767, east: 135.261687)))
         systems.append((.luup, GeoBounds(south: 36.461935, west: 139.74053, north: 36.7289, east: 139.97321)))
         systems.append((.luup, GeoBounds(south: 34.2494, west: 133.950413, north: 34.403953, east: 134.179118)))
-    }
-
-    private static func appendRegionalSystems29(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.luup, GeoBounds(south: 34.64347, west: 137.670973, north: 34.778709, east: 137.804896)))
         systems.append((.luup, GeoBounds(south: 42.974023, west: 141.234508, north: 43.155372, east: 141.510427)))
         systems.append((.luup, GeoBounds(south: 33.816174, west: 130.817259, north: 33.91838, east: 130.912412)))
@@ -4026,14 +4032,14 @@ enum ScooterProviderCoverage {
         systems.append((.jet, GeoBounds(south: -9.686505, west: -35.760168, north: -9.606097, east: -35.684825)))
         systems.append((.jet, GeoBounds(south: -5.895927, west: -35.214735, north: -5.758028, east: -35.161687)))
         systems.append((.jet, GeoBounds(south: -27.681937, west: -48.707164, north: -27.616051, east: -48.637159)))
+    }
+
+    private static func appendRegionalSystems30(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.jet, GeoBounds(south: -7.956795, west: -34.904784, north: -7.878679, east: -34.819158)))
         systems.append((.jet, GeoBounds(south: -24.331899, west: -47.005426, north: -24.268912, east: -46.929831)))
         systems.append((.jet, GeoBounds(south: -30.096349, west: -51.251672, north: -30.013725, east: -51.178965)))
         systems.append((.jet, GeoBounds(south: -24.099362, west: -46.626644, north: -23.990364, east: -46.392123)))
         systems.append((.jet, GeoBounds(south: -8.157131, west: -34.921892, north: -8.024373, east: -34.857121)))
-    }
-
-    private static func appendRegionalSystems30(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.jet, GeoBounds(south: -23.723048, west: -46.427204, north: -23.702558, east: -46.396294)))
         systems.append((.jet, GeoBounds(south: -13.021698, west: -38.540352, north: -12.907894, east: -38.309914)))
         systems.append((.jet, GeoBounds(south: -20.208172, west: -40.270367, north: -20.11835, east: -40.172515)))
@@ -4129,14 +4135,14 @@ enum ScooterProviderCoverage {
         systems.append((.bolt, GeoBounds(south: 46.5145, west: 24.523, north: 46.5714, east: 24.6024)))
         systems.append((.bolt, GeoBounds(south: 47.7254, west: 26.619, north: 47.7626, east: 26.6867)))
         systems.append((.lime, GeoBounds(south: 45.85633, west: 22.89478, north: 45.86980467, east: 22.92735)))
+    }
+
+    private static func appendRegionalSystems31(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.lime, GeoBounds(south: 45.86980467, west: 22.89478, north: 45.88327934, east: 22.92735)))
         systems.append((.lime, GeoBounds(south: 45.88327934, west: 22.89478, north: 45.89326, east: 22.91412737)))
         systems.append((.lime, GeoBounds(south: 46.05359, west: 23.54251, north: 46.06706467, east: 23.59534)))
         systems.append((.lime, GeoBounds(south: 46.06706467, west: 23.54251, north: 46.08053934, east: 23.59534)))
         systems.append((.lime, GeoBounds(south: 46.08053934, west: 23.54251, north: 46.094014, east: 23.59534)))
-    }
-
-    private static func appendRegionalSystems31(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.lime, GeoBounds(south: 46.094014, west: 23.54251, north: 46.10522, east: 23.56192636)))
         systems.append((.lime, GeoBounds(south: 44.35719, west: 26.1081807, north: 44.37066467, east: 26.18356396)))
         systems.append((.lime, GeoBounds(south: 44.37066467, west: 26.08933488, north: 44.38413934, east: 26.18356396)))
@@ -4232,14 +4238,14 @@ enum ScooterProviderCoverage {
         systems.append((.beam, GeoBounds(south: -31.914666, west: 115.74886400000001, north: -31.843548000000002, east: 115.823606)))
         systems.append((.beam, GeoBounds(south: -16.545178, west: 145.456089, north: -16.477207, east: 145.47833300000002)))
         systems.append((.lime, GeoBounds(south: -27.53263, west: 153.00391287, north: -27.51915533, east: 153.07972004)))
+    }
+
+    private static func appendRegionalSystems32(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.lime, GeoBounds(south: -27.51915533, west: 152.97359, north: -27.50568066, east: 153.07972004)))
         systems.append((.lime, GeoBounds(south: -27.50568066, west: 152.97359, north: -27.492206, east: 153.07972004)))
         systems.append((.lime, GeoBounds(south: -27.492206, west: 152.97359, north: -27.47873133, east: 153.07972004)))
         systems.append((.lime, GeoBounds(south: -27.47873133, west: 152.97359, north: -27.46525666, east: 153.07972004)))
         systems.append((.lime, GeoBounds(south: -27.47873133, west: 153.17068865, north: -27.46525666, east: 153.19579)))
-    }
-
-    private static func appendRegionalSystems32(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.lime, GeoBounds(south: -27.46525666, west: 152.97359, north: -27.45178199, east: 153.07972004)))
         systems.append((.lime, GeoBounds(south: -27.46525666, west: 153.17068865, north: -27.45178199, east: 153.19579)))
         systems.append((.lime, GeoBounds(south: -27.45178199, west: 152.98875143, north: -27.43830733, east: 153.09488147)))
@@ -4335,14 +4341,14 @@ enum ScooterProviderCoverage {
         systems.append((.deer, GeoBounds(south: 37.4004, west: 126.4499, north: 37.6373, east: 126.7764)))
         systems.append((.gcoo, GeoBounds(south: 36.5829, west: 127.293, north: 36.7571, east: 127.5409)))
         systems.append((.xingxing, GeoBounds(south: 36.5928, west: 127.2843, north: 36.6551, east: 127.3858)))
+    }
+
+    private static func appendRegionalSystems33(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.deer, GeoBounds(south: 36.5807, west: 127.2843, north: 36.7569, east: 127.5744)))
         systems.append((.alpaca, GeoBounds(south: 36.5851, west: 127.2855, north: 36.7571, east: 127.5384)))
         systems.append((.gcoo, GeoBounds(south: 37.139, west: 126.7879, north: 37.2965, east: 127.1641)))
         systems.append((.xingxing, GeoBounds(south: 37.1795, west: 126.7912, north: 37.2965, east: 127.0352)))
         systems.append((.swing, GeoBounds(south: 37.0632, west: 126.773, north: 37.2965, east: 127.1516)))
-    }
-
-    private static func appendRegionalSystems33(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.alpaca, GeoBounds(south: 37.0606, west: 126.7194, north: 37.3041, east: 127.0193)))
         systems.append((.gcoo, GeoBounds(south: 35.0702, west: 126.738, north: 35.2475, east: 126.9605)))
         systems.append((.gcoo, GeoBounds(south: 37.3307, west: 127.0401, north: 37.4775, east: 127.1963)))
@@ -4438,14 +4444,14 @@ enum ScooterProviderCoverage {
         systems.append((.deer, GeoBounds(south: 36.9788, west: 127.1959, north: 37.0809, east: 127.3891)))
         systems.append((.alpaca, GeoBounds(south: 36.975, west: 127.1189, north: 37.0346, east: 127.2901)))
         systems.append((.gcoo, GeoBounds(south: 35.9145, west: 126.912, north: 35.9908, east: 127.0165)))
+    }
+
+    private static func appendRegionalSystems34(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.swing, GeoBounds(south: 35.9136, west: 126.9149, north: 35.993, east: 127.0215)))
         systems.append((.deer, GeoBounds(south: 35.9136, west: 126.9149, north: 35.993, east: 127.0215)))
         systems.append((.gcoo, GeoBounds(south: 37.7694, west: 127.0242, north: 37.8626, east: 127.1237)))
         systems.append((.swing, GeoBounds(south: 37.7688, west: 127.0163, north: 37.8741, east: 127.1256)))
         systems.append((.alpaca, GeoBounds(south: 37.7702, west: 126.9387, north: 37.9043, east: 127.1243)))
-    }
-
-    private static func appendRegionalSystems34(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.swing, GeoBounds(south: 37.5562, west: 127.0975, north: 37.6488, east: 127.174)))
         systems.append((.alpaca, GeoBounds(south: 37.5691, west: 127.0975, north: 37.6488, east: 127.1701)))
         systems.append((.gcoo, GeoBounds(south: 35.2874, west: 128.9682, north: 35.3759, east: 129.0691)))
@@ -4541,14 +4547,14 @@ enum ScooterProviderCoverage {
         systems.append((.gcoo, GeoBounds(south: 36.32, west: 126.569, north: 36.3786, east: 126.6395)))
         systems.append((.xingxing, GeoBounds(south: 35.2428, west: 128.3816, north: 35.3067, east: 128.5394)))
         systems.append((.swing, GeoBounds(south: 36.2729, west: 127.535, north: 36.3336, east: 127.6066)))
+    }
+
+    private static func appendRegionalSystems35(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.alpaca, GeoBounds(south: 36.2684, west: 127.5386, north: 36.3361, east: 127.6072)))
         systems.append((.deer, GeoBounds(south: 35.5917, west: 127.2525, north: 35.6525, east: 127.3126)))
         systems.append((.gcoo, GeoBounds(south: 36.255, west: 126.837, north: 36.3149, east: 126.9516)))
         systems.append((.gcoo, GeoBounds(south: 35.2801, west: 126.7578, north: 35.3199, east: 126.8063)))
         systems.append((.swing, GeoBounds(south: 36.1714, west: 127.4265, north: 36.2137, east: 127.4906)))
-    }
-
-    private static func appendRegionalSystems35(_ systems: inout [(ScooterProvider, GeoBounds)]) {
         systems.append((.alpaca, GeoBounds(south: 36.0792, west: 127.4475, north: 36.1277, east: 127.5215)))
         systems.append((.deer, GeoBounds(south: 34.2909, west: 126.7166, north: 34.3399, east: 126.784)))
         systems.append((.gcoo, GeoBounds(south: 34.5515, west: 126.5747, north: 34.5927, east: 126.6264)))
@@ -5732,7 +5738,7 @@ enum ScooterCityCatalog {
     // checker over 30 GB, and CI's Macs, which have 7, killed the compiler (24 Oct 2026).
     private static func makeCities() -> [ScooterCity] {
         var cities: [ScooterCity] = []
-        cities.reserveCapacity(1107)
+        cities.reserveCapacity(1110)
         appendCities0(&cities)
         appendCities1(&cities)
         appendCities2(&cities)
@@ -5892,7 +5898,7 @@ enum ScooterCityCatalog {
         cities.append(ScooterCity(id: "de:Cottbus", name: "Cottbus", countryCode: "DE", center: GeoPoint(latitude: 51.7565, longitude: 14.3316), bounds: GeoBounds(south: 51.7152, west: 14.2875, north: 51.7946, east: 14.3962), feeds: [ScooterCityFeed(id: "germany:dott_de_cottbus")]))
         cities.append(ScooterCity(id: "de:Darmstadt", name: "Darmstadt", countryCode: "DE", center: GeoPoint(latitude: 49.8719, longitude: 8.6468), bounds: GeoBounds(south: 49.7244748082939, west: 8.45072655515728, north: 49.9877, east: 8.8767), feeds: [ScooterCityFeed(id: "germany:dott_de_darmstadt"), ScooterCityFeed(id: "germany:voi_de_app_306"), ScooterCityFeed(id: "germany:bolt_de_app_714"), ScooterCityFeed(id: "germany:lime_de_app_darmstadt_000"), ScooterCityFeed(id: "germany:lime_de_app_darmstadt_001"), ScooterCityFeed(id: "germany:lime_de_app_darmstadt_002"), ScooterCityFeed(id: "germany:lime_de_app_darmstadt_003"), ScooterCityFeed(id: "germany:lime_de_app_darmstadt_004"), ScooterCityFeed(id: "germany:lime_de_app_darmstadt_005"), ScooterCityFeed(id: "germany:lime_de_app_darmstadt_006"), ScooterCityFeed(id: "germany:lime_de_app_darmstadt_007")]))
         cities.append(ScooterCity(id: "de:Detmold", name: "Detmold", countryCode: "DE", center: GeoPoint(latitude: 51.9442, longitude: 8.8749), bounds: GeoBounds(south: 51.9152, west: 8.8186, north: 51.9615, east: 8.9235), feeds: [ScooterCityFeed(id: "germany:dott_de_detmold")]))
-        cities.append(ScooterCity(id: "de:Rostock", name: "Rostock", countryCode: "DE", center: GeoPoint(latitude: 54.1379, longitude: 12.0695), bounds: GeoBounds(south: 53.9528531996685, west: 11.7869567871094, north: 54.2812619308271, east: 12.3802185058594), feeds: [ScooterCityFeed(id: "germany:dott_de_rostock"), ScooterCityFeed(id: "germany:voi_de_app_182")]))
+        cities.append(ScooterCity(id: "de:Rostock", name: "Rostock", countryCode: "DE", center: GeoPoint(latitude: 54.1379, longitude: 12.0695), bounds: GeoBounds(south: 53.9528531996685, west: 11.7869567871094, north: 54.2812619308271, east: 12.3802185058594), feeds: [ScooterCityFeed(id: "germany:dott_de_rostock"), ScooterCityFeed(id: "germany:voi_de_app_182"), ScooterCityFeed(id: "germany:moin_de_rostock")]))
         cities.append(ScooterCity(id: "de:Dortmund", name: "Dortmund", countryCode: "DE", center: GeoPoint(latitude: 51.5129, longitude: 7.4649), bounds: GeoBounds(south: 51.4067, west: 7.2884, north: 51.609, east: 7.6522), feeds: [ScooterCityFeed(id: "germany:dott_de_dortmund"), ScooterCityFeed(id: "germany:voi_de_dortmund"), ScooterCityFeed(id: "germany:bolt_de_app_713"), ScooterCityFeed(id: "germany:ridemovi_de_dortmund"), ScooterCityFeed(id: "germany:lime_de_app_dortmund_000"), ScooterCityFeed(id: "germany:lime_de_app_dortmund_001"), ScooterCityFeed(id: "germany:lime_de_app_dortmund_002"), ScooterCityFeed(id: "germany:lime_de_app_dortmund_003"), ScooterCityFeed(id: "germany:lime_de_app_dortmund_004"), ScooterCityFeed(id: "germany:lime_de_app_dortmund_005"), ScooterCityFeed(id: "germany:lime_de_app_dortmund_006"), ScooterCityFeed(id: "germany:lime_de_app_dortmund_007"), ScooterCityFeed(id: "germany:lime_de_app_dortmund_008"), ScooterCityFeed(id: "germany:lime_de_app_dortmund_009"), ScooterCityFeed(id: "germany:lime_de_app_dortmund_010"), ScooterCityFeed(id: "germany:lime_de_app_dortmund_011"), ScooterCityFeed(id: "germany:lime_de_app_dortmund_012"), ScooterCityFeed(id: "germany:lime_de_app_dortmund_013"), ScooterCityFeed(id: "germany:lime_de_app_dortmund_014"), ScooterCityFeed(id: "germany:lime_de_app_dortmund_015"), ScooterCityFeed(id: "germany:lime_de_app_dortmund_016"), ScooterCityFeed(id: "germany:lime_de_app_dortmund_017")]))
         cities.append(ScooterCity(id: "de:Salzgitter", name: "Salzgitter", countryCode: "DE", center: GeoPoint(latitude: 52.1519, longitude: 10.3332), bounds: GeoBounds(south: 52.0317, west: 10.2792, north: 52.1779, east: 10.4017), feeds: [ScooterCityFeed(id: "germany:dott_de_salzgitter")]))
         cities.append(ScooterCity(id: "de:Erlangen", name: "Erlangen", countryCode: "DE", center: GeoPoint(latitude: 49.5917, longitude: 11.012), bounds: GeoBounds(south: 49.5347, west: 10.9411, north: 49.6192, east: 11.0567), feeds: [ScooterCityFeed(id: "germany:dott_de_erlangen"), ScooterCityFeed(id: "germany:bolt_de_app_746")]))
@@ -5939,7 +5945,7 @@ enum ScooterCityCatalog {
         cities.append(ScooterCity(id: "de:Zwickau", name: "Zwickau", countryCode: "DE", center: GeoPoint(latitude: 50.7334, longitude: 12.4792), bounds: GeoBounds(south: 50.7018, west: 12.4519, north: 50.7432, east: 12.524), feeds: [ScooterCityFeed(id: "germany:dott_de_zwickau")]))
         cities.append(ScooterCity(id: "de:Siegburg", name: "Siegburg", countryCode: "DE", center: GeoPoint(latitude: 50.7928, longitude: 7.2071), bounds: GeoBounds(south: 50.7708, west: 7.1602, north: 50.837, east: 7.3245), feeds: [ScooterCityFeed(id: "germany:voi_de_bonn")]))
         cities.append(ScooterCity(id: "de:Witten", name: "Witten", countryCode: "DE", center: GeoPoint(latitude: 51.437, longitude: 7.3351), bounds: GeoBounds(south: 51.3611, west: 7.2321, north: 51.4933, east: 7.4375), feeds: [ScooterCityFeed(id: "germany:voi_de_bochum"), ScooterCityFeed(id: "germany:lime_de_app_witten_000"), ScooterCityFeed(id: "germany:lime_de_app_witten_001"), ScooterCityFeed(id: "germany:lime_de_app_witten_002"), ScooterCityFeed(id: "germany:lime_de_app_witten_003"), ScooterCityFeed(id: "germany:lime_de_app_witten_004"), ScooterCityFeed(id: "germany:lime_de_app_witten_005")]))
-        cities.append(ScooterCity(id: "de:Schwerin", name: "Schwerin", countryCode: "DE", center: GeoPoint(latitude: 53.61888, longitude: 11.40799), bounds: GeoBounds(south: 53.50118693001041, west: 11.180565993281183, north: 53.73805436614699, east: 11.62999014469931), feeds: [ScooterCityFeed(id: "germany:voi_de_app_361")]))
+        cities.append(ScooterCity(id: "de:Schwerin", name: "Schwerin", countryCode: "DE", center: GeoPoint(latitude: 53.61888, longitude: 11.40799), bounds: GeoBounds(south: 53.50118693001041, west: 11.180565993281183, north: 53.73805436614699, east: 11.62999014469931), feeds: [ScooterCityFeed(id: "germany:voi_de_app_361"), ScooterCityFeed(id: "germany:moin_de_schwerin")]))
         cities.append(ScooterCity(id: "de:Magdeburg", name: "Magdeburg", countryCode: "DE", center: GeoPoint(latitude: 52.15753, longitude: 11.65951), bounds: GeoBounds(south: 51.91202302178859, west: 11.210910807618658, north: 52.42622268230737, east: 12.15325949173283), feeds: [ScooterCityFeed(id: "germany:voi_de_app_382")]))
         cities.append(ScooterCity(id: "de:Mainz", name: "Mainz", countryCode: "DE", center: GeoPoint(latitude: 50, longitude: 8.27), bounds: GeoBounds(south: 49.8629916997857, west: 7.94021781950754, north: 50.0345, east: 8.393), feeds: [ScooterCityFeed(id: "germany:voi_de_app_305"), ScooterCityFeed(id: "germany:bolt_de_app_748"), ScooterCityFeed(id: "germany:lime_de_app_mainz_000"), ScooterCityFeed(id: "germany:lime_de_app_mainz_001"), ScooterCityFeed(id: "germany:lime_de_app_mainz_002"), ScooterCityFeed(id: "germany:lime_de_app_mainz_003"), ScooterCityFeed(id: "germany:lime_de_app_mainz_004"), ScooterCityFeed(id: "germany:lime_de_app_mainz_005")]))
         cities.append(ScooterCity(id: "de:Augsburg", name: "Augsburg", countryCode: "DE", center: GeoPoint(latitude: 48.37796, longitude: 10.89844), bounds: GeoBounds(south: 48.2411382384804, west: 10.65673828125, north: 48.5147849720974, east: 11.14013671875), feeds: [ScooterCityFeed(id: "germany:voi_de_app_162"), ScooterCityFeed(id: "germany:bolt_de_app_1311"), ScooterCityFeed(id: "germany:lime_de_app_augsburg_000"), ScooterCityFeed(id: "germany:lime_de_app_augsburg_001"), ScooterCityFeed(id: "germany:lime_de_app_augsburg_002"), ScooterCityFeed(id: "germany:lime_de_app_augsburg_003"), ScooterCityFeed(id: "germany:lime_de_app_augsburg_004"), ScooterCityFeed(id: "germany:lime_de_app_augsburg_005"), ScooterCityFeed(id: "germany:lime_de_app_augsburg_006"), ScooterCityFeed(id: "germany:lime_de_app_augsburg_007"), ScooterCityFeed(id: "germany:lime_de_app_augsburg_008"), ScooterCityFeed(id: "germany:lime_de_app_augsburg_009")]))
@@ -5961,6 +5967,9 @@ enum ScooterCityCatalog {
         cities.append(ScooterCity(id: "de:Halle (Saale)", name: "Halle (Saale)", countryCode: "DE", center: GeoPoint(latitude: 51.48158, longitude: 11.97947), bounds: GeoBounds(south: 51.4409, west: 11.897, north: 51.5329, east: 12.0388), feeds: [ScooterCityFeed(id: "germany:bolt_de_app_1234")]))
         cities.append(ScooterCity(id: "de:Merseburg", name: "Merseburg", countryCode: "DE", center: GeoPoint(latitude: 51.35478, longitude: 11.98923), bounds: GeoBounds(south: 51.3169, west: 11.9556, north: 51.3867, east: 12.025), feeds: [ScooterCityFeed(id: "germany:bolt_de_app_1234")]))
         cities.append(ScooterCity(id: "de:Laatzen", name: "Laatzen", countryCode: "DE", center: GeoPoint(latitude: 52.31506, longitude: 9.79739), bounds: GeoBounds(south: 52.2901, west: 9.7574, north: 52.3401, east: 9.8374), feeds: [ScooterCityFeed(id: "germany:bolt_de_app_1235")]))
+        cities.append(ScooterCity(id: "de:Stralsund", name: "Stralsund", countryCode: "DE", center: GeoPoint(latitude: 54.3049, longitude: 13.0703), bounds: GeoBounds(south: 54.264, west: 13.0178, north: 54.3458, east: 13.1229), feeds: [ScooterCityFeed(id: "germany:moin_de_stralsund")]))
+        cities.append(ScooterCity(id: "de:Greifswald", name: "Greifswald", countryCode: "DE", center: GeoPoint(latitude: 54.0859, longitude: 13.4026), bounds: GeoBounds(south: 54.0634, west: 13.3346, north: 54.1084, east: 13.4706), feeds: [ScooterCityFeed(id: "germany:moin_de_greifswald")]))
+        cities.append(ScooterCity(id: "de:Neubrandenburg", name: "Neubrandenburg", countryCode: "DE", center: GeoPoint(latitude: 53.5567, longitude: 13.2527), bounds: GeoBounds(south: 53.5122, west: 13.185, north: 53.6011, east: 13.3205), feeds: [ScooterCityFeed(id: "germany:moin_de_neubrandenburg")]))
         cities.append(ScooterCity(id: "de:Dachau", name: "Dachau", countryCode: "DE", center: GeoPoint(latitude: 48.26, longitude: 11.43402), bounds: GeoBounds(south: 48.23652, west: 11.41346, north: 48.2781, east: 11.47761), feeds: [ScooterCityFeed(id: "germany:lime_de_app_dachau_000"), ScooterCityFeed(id: "germany:lime_de_app_dachau_001"), ScooterCityFeed(id: "germany:lime_de_app_dachau_002")]))
         cities.append(ScooterCity(id: "de:Elmshorn", name: "Elmshorn", countryCode: "DE", center: GeoPoint(latitude: 53.74912, longitude: 9.66176), bounds: GeoBounds(south: 53.72975, west: 9.63305, north: 53.7796, east: 9.71265), feeds: [ScooterCityFeed(id: "germany:lime_de_app_elmshorn_000"), ScooterCityFeed(id: "germany:lime_de_app_elmshorn_001"), ScooterCityFeed(id: "germany:lime_de_app_elmshorn_002"), ScooterCityFeed(id: "germany:lime_de_app_elmshorn_003")]))
         cities.append(ScooterCity(id: "de:Frechen", name: "Frechen", countryCode: "DE", center: GeoPoint(latitude: 50.91485, longitude: 6.8118), bounds: GeoBounds(south: 50.88969, west: 6.73942, north: 50.95129, east: 6.8473), feeds: [ScooterCityFeed(id: "germany:lime_de_app_frechen_000"), ScooterCityFeed(id: "germany:lime_de_app_frechen_001"), ScooterCityFeed(id: "germany:lime_de_app_frechen_002"), ScooterCityFeed(id: "germany:lime_de_app_frechen_003"), ScooterCityFeed(id: "germany:lime_de_app_frechen_004"), ScooterCityFeed(id: "germany:lime_de_app_frechen_005")]))
@@ -6052,12 +6061,12 @@ enum ScooterCityCatalog {
         cities.append(ScooterCity(id: "no:Sandnes", name: "Sandnes", countryCode: "NO", center: GeoPoint(latitude: 58.8523, longitude: 5.7366), bounds: GeoBounds(south: 58.765, west: 5.6738, north: 58.896, east: 5.7891), feeds: [ScooterCityFeed(id: "norway:ryde_no_stavanger"), ScooterCityFeed(id: "norway:voi_no_stavanger_sandnes")]))
         cities.append(ScooterCity(id: "no:Tønsberg", name: "Tønsberg", countryCode: "NO", center: GeoPoint(latitude: 59.2677, longitude: 10.4081), bounds: GeoBounds(south: 59.2303, west: 10.3765, north: 59.3091, east: 10.4904), feeds: [ScooterCityFeed(id: "norway:ryde_no_tonsberg")]))
         cities.append(ScooterCity(id: "no:Tromsø", name: "Tromsø", countryCode: "NO", center: GeoPoint(latitude: 69.6514, longitude: 18.9586), bounds: GeoBounds(south: 69.5976, west: 18.8764, north: 69.7169, east: 19.0959), pauses: [ScooterSeasonalPause(from: "11-02", until: "05-01", timeZone: "Europe/Oslo")], feeds: [ScooterCityFeed(id: "norway:ryde_no_tromso", pause: ScooterSeasonalPause(from: "11-02", until: "05-01", timeZone: "Europe/Oslo"))]))
-        cities.append(ScooterCity(id: "no:Arendal", name: "Arendal", countryCode: "NO", center: GeoPoint(latitude: 58.4615, longitude: 8.7663), bounds: GeoBounds(south: 58.4301, west: 8.6955, north: 58.4883, east: 8.8325), feeds: [ScooterCityFeed(id: "norway:voi_no_arendal")]))
-        cities.append(ScooterCity(id: "no:Kristiansand", name: "Kristiansand", countryCode: "NO", center: GeoPoint(latitude: 58.1463, longitude: 7.996), bounds: GeoBounds(south: 58.0678, west: 7.754, north: 58.1969, east: 8.1385), feeds: [ScooterCityFeed(id: "norway:voi_no_kristiansand_vennesla")]))
-        cities.append(ScooterCity(id: "no:Vennesla", name: "Vennesla", countryCode: "NO", center: GeoPoint(latitude: 58.2688, longitude: 7.9724), bounds: GeoBounds(south: 58.2505, west: 7.9539, north: 58.2926, east: 7.9974), feeds: [ScooterCityFeed(id: "norway:voi_no_kristiansand_vennesla")]))
     }
 
     private static func appendCities3(_ cities: inout [ScooterCity]) {
+        cities.append(ScooterCity(id: "no:Arendal", name: "Arendal", countryCode: "NO", center: GeoPoint(latitude: 58.4615, longitude: 8.7663), bounds: GeoBounds(south: 58.4301, west: 8.6955, north: 58.4883, east: 8.8325), feeds: [ScooterCityFeed(id: "norway:voi_no_arendal")]))
+        cities.append(ScooterCity(id: "no:Kristiansand", name: "Kristiansand", countryCode: "NO", center: GeoPoint(latitude: 58.1463, longitude: 7.996), bounds: GeoBounds(south: 58.0678, west: 7.754, north: 58.1969, east: 8.1385), feeds: [ScooterCityFeed(id: "norway:voi_no_kristiansand_vennesla")]))
+        cities.append(ScooterCity(id: "no:Vennesla", name: "Vennesla", countryCode: "NO", center: GeoPoint(latitude: 58.2688, longitude: 7.9724), bounds: GeoBounds(south: 58.2505, west: 7.9539, north: 58.2926, east: 7.9974), feeds: [ScooterCityFeed(id: "norway:voi_no_kristiansand_vennesla")]))
         cities.append(ScooterCity(id: "no:Moss", name: "Moss", countryCode: "NO", center: GeoPoint(latitude: 59.432, longitude: 10.6573), bounds: GeoBounds(south: 59.4038, west: 10.6092, north: 59.4596, east: 10.7152), feeds: [ScooterCityFeed(id: "norway:voi_no_moss")]))
         cities.append(ScooterCity(id: "no:Grimstad", name: "Grimstad", countryCode: "NO", center: GeoPoint(latitude: 58.34812, longitude: 8.55545), bounds: GeoBounds(south: 58.230132386860056, west: 8.353023308105405, north: 58.45957412949791, east: 8.761492197536528), feeds: [ScooterCityFeed(id: "norway:voi_no_app_408")]))
         cities.append(ScooterCity(id: "no:Lillesand", name: "Lillesand", countryCode: "NO", center: GeoPoint(latitude: 58.25724, longitude: 8.36125), bounds: GeoBounds(south: 58.162260423993764, west: 8.20978524035672, north: 58.349742838363994, east: 8.509530083720346), feeds: [ScooterCityFeed(id: "norway:voi_no_app_409")]))
@@ -6155,12 +6164,12 @@ enum ScooterCityCatalog {
         cities.append(ScooterCity(id: "is:Vestmannaeyjar", name: "Vestmannaeyjar", countryCode: "IS", center: GeoPoint(latitude: 63.4401, longitude: -20.2786), bounds: GeoBounds(south: 63.4233, west: -20.3143, north: 63.454, east: -20.2472), feeds: [ScooterCityFeed(id: "iceland:hopp_is_vestmannaeyjar")]))
         cities.append(ScooterCity(id: "is:Vík", name: "Vík", countryCode: "IS", center: GeoPoint(latitude: 63.4188, longitude: -19.0055), bounds: GeoBounds(south: 63.4101, west: -19.029, north: 63.4284, east: -18.9801), feeds: [ScooterCityFeed(id: "iceland:hopp_is_vik")]))
         cities.append(ScooterCity(id: "dk:Aarhus", name: "Aarhus", countryCode: "DK", center: GeoPoint(latitude: 56.15119, longitude: 10.19325), bounds: GeoBounds(south: 56.0639863543046, west: 10.0751495361328, north: 56.2383895039888, east: 10.3113555908203), feeds: [ScooterCityFeed(id: "denmark:voi_dk_app_59")]))
-        cities.append(ScooterCity(id: "dk:Odense", name: "Odense", countryCode: "DK", center: GeoPoint(latitude: 55.39032, longitude: 10.38345), bounds: GeoBounds(south: 55.3010107944959, west: 10.2351379394531, north: 55.4796317138773, east: 10.5317687988281), feeds: [ScooterCityFeed(id: "denmark:voi_dk_app_146"), ScooterCityFeed(id: "denmark:lime_dk_app_odense_000"), ScooterCityFeed(id: "denmark:lime_dk_app_odense_001"), ScooterCityFeed(id: "denmark:lime_dk_app_odense_002"), ScooterCityFeed(id: "denmark:lime_dk_app_odense_003"), ScooterCityFeed(id: "denmark:lime_dk_app_odense_004"), ScooterCityFeed(id: "denmark:lime_dk_app_odense_005"), ScooterCityFeed(id: "denmark:lime_dk_app_odense_006"), ScooterCityFeed(id: "denmark:lime_dk_app_odense_007"), ScooterCityFeed(id: "denmark:lime_dk_app_odense_008"), ScooterCityFeed(id: "denmark:lime_dk_app_odense_009")]))
-        cities.append(ScooterCity(id: "dk:Aalborg", name: "Aalborg", countryCode: "DK", center: GeoPoint(latitude: 57.05741, longitude: 9.90555), bounds: GeoBounds(south: 56.9610753568483, west: 9.678955078125, north: 57.15374754486, east: 10.1321411132812), feeds: [ScooterCityFeed(id: "denmark:voi_dk_app_187")]))
-        cities.append(ScooterCity(id: "dk:København", name: "København", countryCode: "DK", center: GeoPoint(latitude: 55.67594, longitude: 12.56553), bounds: GeoBounds(south: 55.61511, west: 12.44933, north: 55.75021, east: 12.64979), feeds: [ScooterCityFeed(id: "denmark:lime_dk_app_k_benhavn_000"), ScooterCityFeed(id: "denmark:lime_dk_app_k_benhavn_001"), ScooterCityFeed(id: "denmark:lime_dk_app_k_benhavn_002"), ScooterCityFeed(id: "denmark:lime_dk_app_k_benhavn_003"), ScooterCityFeed(id: "denmark:lime_dk_app_k_benhavn_004"), ScooterCityFeed(id: "denmark:lime_dk_app_k_benhavn_005"), ScooterCityFeed(id: "denmark:lime_dk_app_k_benhavn_006"), ScooterCityFeed(id: "denmark:lime_dk_app_k_benhavn_007"), ScooterCityFeed(id: "denmark:lime_dk_app_k_benhavn_008"), ScooterCityFeed(id: "denmark:lime_dk_app_k_benhavn_009"), ScooterCityFeed(id: "denmark:lime_dk_app_k_benhavn_010"), ScooterCityFeed(id: "denmark:lime_dk_app_k_benhavn_011"), ScooterCityFeed(id: "denmark:lime_dk_app_k_benhavn_012"), ScooterCityFeed(id: "denmark:lime_dk_app_k_benhavn_013"), ScooterCityFeed(id: "denmark:lime_dk_app_k_benhavn_014"), ScooterCityFeed(id: "denmark:lime_dk_app_k_benhavn_015"), ScooterCityFeed(id: "denmark:lime_dk_app_k_benhavn_016"), ScooterCityFeed(id: "denmark:lime_dk_app_k_benhavn_017")]))
     }
 
     private static func appendCities4(_ cities: inout [ScooterCity]) {
+        cities.append(ScooterCity(id: "dk:Odense", name: "Odense", countryCode: "DK", center: GeoPoint(latitude: 55.39032, longitude: 10.38345), bounds: GeoBounds(south: 55.3010107944959, west: 10.2351379394531, north: 55.4796317138773, east: 10.5317687988281), feeds: [ScooterCityFeed(id: "denmark:voi_dk_app_146"), ScooterCityFeed(id: "denmark:lime_dk_app_odense_000"), ScooterCityFeed(id: "denmark:lime_dk_app_odense_001"), ScooterCityFeed(id: "denmark:lime_dk_app_odense_002"), ScooterCityFeed(id: "denmark:lime_dk_app_odense_003"), ScooterCityFeed(id: "denmark:lime_dk_app_odense_004"), ScooterCityFeed(id: "denmark:lime_dk_app_odense_005"), ScooterCityFeed(id: "denmark:lime_dk_app_odense_006"), ScooterCityFeed(id: "denmark:lime_dk_app_odense_007"), ScooterCityFeed(id: "denmark:lime_dk_app_odense_008"), ScooterCityFeed(id: "denmark:lime_dk_app_odense_009")]))
+        cities.append(ScooterCity(id: "dk:Aalborg", name: "Aalborg", countryCode: "DK", center: GeoPoint(latitude: 57.05741, longitude: 9.90555), bounds: GeoBounds(south: 56.9610753568483, west: 9.678955078125, north: 57.15374754486, east: 10.1321411132812), feeds: [ScooterCityFeed(id: "denmark:voi_dk_app_187")]))
+        cities.append(ScooterCity(id: "dk:København", name: "København", countryCode: "DK", center: GeoPoint(latitude: 55.67594, longitude: 12.56553), bounds: GeoBounds(south: 55.61511, west: 12.44933, north: 55.75021, east: 12.64979), feeds: [ScooterCityFeed(id: "denmark:lime_dk_app_k_benhavn_000"), ScooterCityFeed(id: "denmark:lime_dk_app_k_benhavn_001"), ScooterCityFeed(id: "denmark:lime_dk_app_k_benhavn_002"), ScooterCityFeed(id: "denmark:lime_dk_app_k_benhavn_003"), ScooterCityFeed(id: "denmark:lime_dk_app_k_benhavn_004"), ScooterCityFeed(id: "denmark:lime_dk_app_k_benhavn_005"), ScooterCityFeed(id: "denmark:lime_dk_app_k_benhavn_006"), ScooterCityFeed(id: "denmark:lime_dk_app_k_benhavn_007"), ScooterCityFeed(id: "denmark:lime_dk_app_k_benhavn_008"), ScooterCityFeed(id: "denmark:lime_dk_app_k_benhavn_009"), ScooterCityFeed(id: "denmark:lime_dk_app_k_benhavn_010"), ScooterCityFeed(id: "denmark:lime_dk_app_k_benhavn_011"), ScooterCityFeed(id: "denmark:lime_dk_app_k_benhavn_012"), ScooterCityFeed(id: "denmark:lime_dk_app_k_benhavn_013"), ScooterCityFeed(id: "denmark:lime_dk_app_k_benhavn_014"), ScooterCityFeed(id: "denmark:lime_dk_app_k_benhavn_015"), ScooterCityFeed(id: "denmark:lime_dk_app_k_benhavn_016"), ScooterCityFeed(id: "denmark:lime_dk_app_k_benhavn_017")]))
         cities.append(ScooterCity(id: "se:Kiruna", name: "Kiruna", countryCode: "SE", center: GeoPoint(latitude: 67.8496, longitude: 20.3063), bounds: GeoBounds(south: 67.8205, west: 20.1797, north: 67.8801, east: 20.3641), feeds: [ScooterCityFeed(id: "sweden:hopp_se_kiruna")]))
         cities.append(ScooterCity(id: "se:Uppsala", name: "Uppsala", countryCode: "SE", center: GeoPoint(latitude: 59.8586, longitude: 17.6387), bounds: GeoBounds(south: 59.8037426244997, west: 17.5266265869141, north: 59.9049511141442, east: 17.7975082397461), feeds: [ScooterCityFeed(id: "sweden:lime_se_uppsala"), ScooterCityFeed(id: "sweden:voi_se_app_48")]))
         cities.append(ScooterCity(id: "se:Trollhättan", name: "Trollhättan", countryCode: "SE", center: GeoPoint(latitude: 58.28631, longitude: 12.30538), bounds: GeoBounds(south: 58.22198604038249, west: 12.178586968862646, north: 58.350640965615526, east: 12.432170960613973), feeds: [ScooterCityFeed(id: "sweden:voi_se_app_425")]))
@@ -6258,12 +6267,12 @@ enum ScooterCityCatalog {
         cities.append(ScooterCity(id: "hu:Gyömrő", name: "Gyömrő", countryCode: "HU", center: GeoPoint(latitude: 47.42733, longitude: 19.40133), bounds: GeoBounds(south: 47.40568, west: 19.37525, north: 47.44028, east: 19.4197), feeds: [ScooterCityFeed(id: "hungary:lime_hu_app_gyomro_000"), ScooterCityFeed(id: "hungary:lime_hu_app_gyomro_001")]))
         cities.append(ScooterCity(id: "hu:Hódmezővásárhely", name: "Hódmezővásárhely", countryCode: "HU", center: GeoPoint(latitude: 46.41667, longitude: 20.33333), bounds: GeoBounds(south: 46.38326, west: 20.27489, north: 46.43737, east: 20.36903), feeds: [ScooterCityFeed(id: "hungary:lime_hu_app_hodmezovasarhely_000"), ScooterCityFeed(id: "hungary:lime_hu_app_hodmezovasarhely_001"), ScooterCityFeed(id: "hungary:lime_hu_app_hodmezovasarhely_002"), ScooterCityFeed(id: "hungary:lime_hu_app_hodmezovasarhely_003"), ScooterCityFeed(id: "hungary:lime_hu_app_hodmezovasarhely_004")]))
         cities.append(ScooterCity(id: "hu:Miskolc", name: "Miskolc", countryCode: "HU", center: GeoPoint(latitude: 48.10327, longitude: 20.77806), bounds: GeoBounds(south: 48.04983, west: 20.64911, north: 48.14813, east: 20.83871), feeds: [ScooterCityFeed(id: "hungary:lime_hu_app_miskolc_000"), ScooterCityFeed(id: "hungary:lime_hu_app_miskolc_001"), ScooterCityFeed(id: "hungary:lime_hu_app_miskolc_002"), ScooterCityFeed(id: "hungary:lime_hu_app_miskolc_003"), ScooterCityFeed(id: "hungary:lime_hu_app_miskolc_004"), ScooterCityFeed(id: "hungary:lime_hu_app_miskolc_005"), ScooterCityFeed(id: "hungary:lime_hu_app_miskolc_006"), ScooterCityFeed(id: "hungary:lime_hu_app_miskolc_007"), ScooterCityFeed(id: "hungary:lime_hu_app_miskolc_008"), ScooterCityFeed(id: "hungary:lime_hu_app_miskolc_009"), ScooterCityFeed(id: "hungary:lime_hu_app_miskolc_010"), ScooterCityFeed(id: "hungary:lime_hu_app_miskolc_011")]))
-        cities.append(ScooterCity(id: "hu:Nyíregyháza", name: "Nyíregyháza", countryCode: "HU", center: GeoPoint(latitude: 47.95539, longitude: 21.71671), bounds: GeoBounds(south: 47.94019, west: 21.67338, north: 48.02178, east: 21.78273), feeds: [ScooterCityFeed(id: "hungary:lime_hu_app_nyiregyhaza_000"), ScooterCityFeed(id: "hungary:lime_hu_app_nyiregyhaza_001"), ScooterCityFeed(id: "hungary:lime_hu_app_nyiregyhaza_002"), ScooterCityFeed(id: "hungary:lime_hu_app_nyiregyhaza_003"), ScooterCityFeed(id: "hungary:lime_hu_app_nyiregyhaza_004"), ScooterCityFeed(id: "hungary:lime_hu_app_nyiregyhaza_005"), ScooterCityFeed(id: "hungary:lime_hu_app_nyiregyhaza_006"), ScooterCityFeed(id: "hungary:lime_hu_app_nyiregyhaza_007")]))
-        cities.append(ScooterCity(id: "hu:Sopron", name: "Sopron", countryCode: "HU", center: GeoPoint(latitude: 47.68501, longitude: 16.59049), bounds: GeoBounds(south: 47.65901, west: 16.52966, north: 47.71543, east: 16.62579), feeds: [ScooterCityFeed(id: "hungary:lime_hu_app_sopron_000"), ScooterCityFeed(id: "hungary:lime_hu_app_sopron_001"), ScooterCityFeed(id: "hungary:lime_hu_app_sopron_002"), ScooterCityFeed(id: "hungary:lime_hu_app_sopron_003"), ScooterCityFeed(id: "hungary:lime_hu_app_sopron_004")]))
-        cities.append(ScooterCity(id: "hu:Szeged", name: "Szeged", countryCode: "HU", center: GeoPoint(latitude: 46.253, longitude: 20.14824), bounds: GeoBounds(south: 46.21615, west: 20.06059, north: 46.29484, east: 20.21526), feeds: [ScooterCityFeed(id: "hungary:lime_hu_app_szeged_000"), ScooterCityFeed(id: "hungary:lime_hu_app_szeged_001"), ScooterCityFeed(id: "hungary:lime_hu_app_szeged_002"), ScooterCityFeed(id: "hungary:lime_hu_app_szeged_003"), ScooterCityFeed(id: "hungary:lime_hu_app_szeged_004"), ScooterCityFeed(id: "hungary:lime_hu_app_szeged_005"), ScooterCityFeed(id: "hungary:lime_hu_app_szeged_006"), ScooterCityFeed(id: "hungary:lime_hu_app_szeged_007"), ScooterCityFeed(id: "hungary:lime_hu_app_szeged_008")]))
     }
 
     private static func appendCities5(_ cities: inout [ScooterCity]) {
+        cities.append(ScooterCity(id: "hu:Nyíregyháza", name: "Nyíregyháza", countryCode: "HU", center: GeoPoint(latitude: 47.95539, longitude: 21.71671), bounds: GeoBounds(south: 47.94019, west: 21.67338, north: 48.02178, east: 21.78273), feeds: [ScooterCityFeed(id: "hungary:lime_hu_app_nyiregyhaza_000"), ScooterCityFeed(id: "hungary:lime_hu_app_nyiregyhaza_001"), ScooterCityFeed(id: "hungary:lime_hu_app_nyiregyhaza_002"), ScooterCityFeed(id: "hungary:lime_hu_app_nyiregyhaza_003"), ScooterCityFeed(id: "hungary:lime_hu_app_nyiregyhaza_004"), ScooterCityFeed(id: "hungary:lime_hu_app_nyiregyhaza_005"), ScooterCityFeed(id: "hungary:lime_hu_app_nyiregyhaza_006"), ScooterCityFeed(id: "hungary:lime_hu_app_nyiregyhaza_007")]))
+        cities.append(ScooterCity(id: "hu:Sopron", name: "Sopron", countryCode: "HU", center: GeoPoint(latitude: 47.68501, longitude: 16.59049), bounds: GeoBounds(south: 47.65901, west: 16.52966, north: 47.71543, east: 16.62579), feeds: [ScooterCityFeed(id: "hungary:lime_hu_app_sopron_000"), ScooterCityFeed(id: "hungary:lime_hu_app_sopron_001"), ScooterCityFeed(id: "hungary:lime_hu_app_sopron_002"), ScooterCityFeed(id: "hungary:lime_hu_app_sopron_003"), ScooterCityFeed(id: "hungary:lime_hu_app_sopron_004")]))
+        cities.append(ScooterCity(id: "hu:Szeged", name: "Szeged", countryCode: "HU", center: GeoPoint(latitude: 46.253, longitude: 20.14824), bounds: GeoBounds(south: 46.21615, west: 20.06059, north: 46.29484, east: 20.21526), feeds: [ScooterCityFeed(id: "hungary:lime_hu_app_szeged_000"), ScooterCityFeed(id: "hungary:lime_hu_app_szeged_001"), ScooterCityFeed(id: "hungary:lime_hu_app_szeged_002"), ScooterCityFeed(id: "hungary:lime_hu_app_szeged_003"), ScooterCityFeed(id: "hungary:lime_hu_app_szeged_004"), ScooterCityFeed(id: "hungary:lime_hu_app_szeged_005"), ScooterCityFeed(id: "hungary:lime_hu_app_szeged_006"), ScooterCityFeed(id: "hungary:lime_hu_app_szeged_007"), ScooterCityFeed(id: "hungary:lime_hu_app_szeged_008")]))
         cities.append(ScooterCity(id: "hu:Székesfehérvár", name: "Székesfehérvár", countryCode: "HU", center: GeoPoint(latitude: 47.18995, longitude: 18.41034), bounds: GeoBounds(south: 47.13317, west: 18.33823, north: 47.22035, east: 18.50065), feeds: [ScooterCityFeed(id: "hungary:lime_hu_app_szekesfehervar_000"), ScooterCityFeed(id: "hungary:lime_hu_app_szekesfehervar_001"), ScooterCityFeed(id: "hungary:lime_hu_app_szekesfehervar_002"), ScooterCityFeed(id: "hungary:lime_hu_app_szekesfehervar_003"), ScooterCityFeed(id: "hungary:lime_hu_app_szekesfehervar_004"), ScooterCityFeed(id: "hungary:lime_hu_app_szekesfehervar_005"), ScooterCityFeed(id: "hungary:lime_hu_app_szekesfehervar_006"), ScooterCityFeed(id: "hungary:lime_hu_app_szekesfehervar_007"), ScooterCityFeed(id: "hungary:lime_hu_app_szekesfehervar_008"), ScooterCityFeed(id: "hungary:lime_hu_app_szekesfehervar_009")]))
         cities.append(ScooterCity(id: "hu:Szigetszentmiklós", name: "Szigetszentmiklós", countryCode: "HU", center: GeoPoint(latitude: 47.34382, longitude: 19.04335), bounds: GeoBounds(south: 47.31292, west: 18.98141, north: 47.38449, east: 19.09795), feeds: [ScooterCityFeed(id: "hungary:lime_hu_app_szigetszentmiklos_000"), ScooterCityFeed(id: "hungary:lime_hu_app_szigetszentmiklos_001"), ScooterCityFeed(id: "hungary:lime_hu_app_szigetszentmiklos_002"), ScooterCityFeed(id: "hungary:lime_hu_app_szigetszentmiklos_003"), ScooterCityFeed(id: "hungary:lime_hu_app_szigetszentmiklos_004"), ScooterCityFeed(id: "hungary:lime_hu_app_szigetszentmiklos_005"), ScooterCityFeed(id: "hungary:lime_hu_app_szigetszentmiklos_006")]))
         cities.append(ScooterCity(id: "hu:Szolnok", name: "Szolnok", countryCode: "HU", center: GeoPoint(latitude: 47.18066, longitude: 20.19835), bounds: GeoBounds(south: 47.15211, west: 20.16507, north: 47.20799, east: 20.22588), feeds: [ScooterCityFeed(id: "hungary:lime_hu_app_szolnok_000"), ScooterCityFeed(id: "hungary:lime_hu_app_szolnok_001"), ScooterCityFeed(id: "hungary:lime_hu_app_szolnok_002"), ScooterCityFeed(id: "hungary:lime_hu_app_szolnok_003")]))
@@ -6361,12 +6370,12 @@ enum ScooterCityCatalog {
         cities.append(ScooterCity(id: "us:wi:Eau Claire", name: "Eau Claire, WI", countryCode: "US", center: GeoPoint(latitude: 44.8113, longitude: -91.4985), bounds: GeoBounds(south: 44.785, west: -91.5415, north: 44.8311, east: -91.462), feeds: [ScooterCityFeed(id: "us:bird_us_eau_claire")]))
         cities.append(ScooterCity(id: "us:tx:Austin", name: "Austin, TX", countryCode: "US", center: GeoPoint(latitude: 30.26715, longitude: -97.74306), bounds: GeoBounds(south: 30.14821, west: -97.884, north: 30.42154, east: -97.6447), feeds: [ScooterCityFeed(id: "us:bird_us_app_austin"), ScooterCityFeed(id: "us:lime_us_app_austin_000"), ScooterCityFeed(id: "us:lime_us_app_austin_001"), ScooterCityFeed(id: "us:lime_us_app_austin_002"), ScooterCityFeed(id: "us:lime_us_app_austin_003"), ScooterCityFeed(id: "us:lime_us_app_austin_004"), ScooterCityFeed(id: "us:lime_us_app_austin_005"), ScooterCityFeed(id: "us:lime_us_app_austin_006"), ScooterCityFeed(id: "us:lime_us_app_austin_007"), ScooterCityFeed(id: "us:lime_us_app_austin_008"), ScooterCityFeed(id: "us:lime_us_app_austin_009"), ScooterCityFeed(id: "us:lime_us_app_austin_010"), ScooterCityFeed(id: "us:lime_us_app_austin_011"), ScooterCityFeed(id: "us:lime_us_app_austin_012"), ScooterCityFeed(id: "us:lime_us_app_austin_013"), ScooterCityFeed(id: "us:lime_us_app_austin_014"), ScooterCityFeed(id: "us:lime_us_app_austin_015"), ScooterCityFeed(id: "us:lime_us_app_austin_016"), ScooterCityFeed(id: "us:lime_us_app_austin_017"), ScooterCityFeed(id: "us:lime_us_app_austin_018"), ScooterCityFeed(id: "us:lime_us_app_austin_019"), ScooterCityFeed(id: "us:lime_us_app_austin_020"), ScooterCityFeed(id: "us:lime_us_app_austin_021"), ScooterCityFeed(id: "us:lime_us_app_austin_022"), ScooterCityFeed(id: "us:lime_us_app_austin_023"), ScooterCityFeed(id: "us:lime_us_app_austin_024"), ScooterCityFeed(id: "us:lime_us_app_austin_025"), ScooterCityFeed(id: "us:lime_us_app_austin_026"), ScooterCityFeed(id: "us:lime_us_app_austin_027"), ScooterCityFeed(id: "us:lime_us_app_austin_028"), ScooterCityFeed(id: "us:lime_us_app_austin_029"), ScooterCityFeed(id: "us:lime_us_app_austin_030"), ScooterCityFeed(id: "us:lime_us_app_austin_031"), ScooterCityFeed(id: "us:lime_us_app_austin_032"), ScooterCityFeed(id: "us:lime_us_app_austin_033"), ScooterCityFeed(id: "us:lime_us_app_austin_034"), ScooterCityFeed(id: "us:lime_us_app_austin_035"), ScooterCityFeed(id: "us:lime_us_app_austin_036"), ScooterCityFeed(id: "us:lime_us_app_austin_037"), ScooterCityFeed(id: "us:lime_us_app_austin_038")]))
         cities.append(ScooterCity(id: "us:in:Bloomington", name: "Bloomington, IN", countryCode: "US", center: GeoPoint(latitude: 39.16708, longitude: -86.53424), bounds: GeoBounds(south: 39.1213, west: -86.59189, north: 39.22136, east: -86.47113), pauses: [ScooterSeasonalPause(from: "11-24", until: "03-15", timeZone: "America/Indiana/Indianapolis")], feeds: [ScooterCityFeed(id: "us:bird_us_app_bloomington", pause: ScooterSeasonalPause(from: "11-24", until: "03-15", timeZone: "America/Indiana/Indianapolis"))]))
-        cities.append(ScooterCity(id: "us:nc:Charlotte", name: "Charlotte, NC", countryCode: "US", center: GeoPoint(latitude: 35.22709, longitude: -80.84313), bounds: GeoBounds(south: 35.13535, west: -80.94911, north: 35.35406, east: -80.67144), feeds: [ScooterCityFeed(id: "us:bird_us_app_charlotte"), ScooterCityFeed(id: "us:lime_us_app_charlotte_000"), ScooterCityFeed(id: "us:lime_us_app_charlotte_001"), ScooterCityFeed(id: "us:lime_us_app_charlotte_002"), ScooterCityFeed(id: "us:lime_us_app_charlotte_003"), ScooterCityFeed(id: "us:lime_us_app_charlotte_004"), ScooterCityFeed(id: "us:lime_us_app_charlotte_005"), ScooterCityFeed(id: "us:lime_us_app_charlotte_006"), ScooterCityFeed(id: "us:lime_us_app_charlotte_007"), ScooterCityFeed(id: "us:lime_us_app_charlotte_008"), ScooterCityFeed(id: "us:lime_us_app_charlotte_009"), ScooterCityFeed(id: "us:lime_us_app_charlotte_010"), ScooterCityFeed(id: "us:lime_us_app_charlotte_011"), ScooterCityFeed(id: "us:lime_us_app_charlotte_012"), ScooterCityFeed(id: "us:lime_us_app_charlotte_013"), ScooterCityFeed(id: "us:lime_us_app_charlotte_014"), ScooterCityFeed(id: "us:lime_us_app_charlotte_015"), ScooterCityFeed(id: "us:lime_us_app_charlotte_016"), ScooterCityFeed(id: "us:lime_us_app_charlotte_017"), ScooterCityFeed(id: "us:lime_us_app_charlotte_018"), ScooterCityFeed(id: "us:lime_us_app_charlotte_019"), ScooterCityFeed(id: "us:lime_us_app_charlotte_020"), ScooterCityFeed(id: "us:lime_us_app_charlotte_021"), ScooterCityFeed(id: "us:lime_us_app_charlotte_022"), ScooterCityFeed(id: "us:lime_us_app_charlotte_023"), ScooterCityFeed(id: "us:lime_us_app_charlotte_024"), ScooterCityFeed(id: "us:lime_us_app_charlotte_025"), ScooterCityFeed(id: "us:lime_us_app_charlotte_026"), ScooterCityFeed(id: "us:lime_us_app_charlotte_027"), ScooterCityFeed(id: "us:lime_us_app_charlotte_028"), ScooterCityFeed(id: "us:lime_us_app_charlotte_029"), ScooterCityFeed(id: "us:lime_us_app_charlotte_030"), ScooterCityFeed(id: "us:lime_us_app_charlotte_031"), ScooterCityFeed(id: "us:lime_us_app_charlotte_032"), ScooterCityFeed(id: "us:lime_us_app_charlotte_033"), ScooterCityFeed(id: "us:lime_us_app_charlotte_034"), ScooterCityFeed(id: "us:lime_us_app_charlotte_035")]))
-        cities.append(ScooterCity(id: "us:fl:Coral Gables", name: "Coral Gables, FL", countryCode: "US", center: GeoPoint(latitude: 25.74651, longitude: -80.25849), bounds: GeoBounds(south: 25.62063, west: -80.3013, north: 25.77191, east: -80.19393), feeds: [ScooterCityFeed(id: "us:bird_us_app_coral_gables")]))
-        cities.append(ScooterCity(id: "us:va:Harrisonburg", name: "Harrisonburg, VA", countryCode: "US", center: GeoPoint(latitude: 38.43681, longitude: -78.87257), bounds: GeoBounds(south: 38.4014, west: -78.92703, north: 38.4857, east: -78.82064), feeds: [ScooterCityFeed(id: "us:bird_us_app_harrisonburg")]))
     }
 
     private static func appendCities6(_ cities: inout [ScooterCity]) {
+        cities.append(ScooterCity(id: "us:nc:Charlotte", name: "Charlotte, NC", countryCode: "US", center: GeoPoint(latitude: 35.22709, longitude: -80.84313), bounds: GeoBounds(south: 35.13535, west: -80.94911, north: 35.35406, east: -80.67144), feeds: [ScooterCityFeed(id: "us:bird_us_app_charlotte"), ScooterCityFeed(id: "us:lime_us_app_charlotte_000"), ScooterCityFeed(id: "us:lime_us_app_charlotte_001"), ScooterCityFeed(id: "us:lime_us_app_charlotte_002"), ScooterCityFeed(id: "us:lime_us_app_charlotte_003"), ScooterCityFeed(id: "us:lime_us_app_charlotte_004"), ScooterCityFeed(id: "us:lime_us_app_charlotte_005"), ScooterCityFeed(id: "us:lime_us_app_charlotte_006"), ScooterCityFeed(id: "us:lime_us_app_charlotte_007"), ScooterCityFeed(id: "us:lime_us_app_charlotte_008"), ScooterCityFeed(id: "us:lime_us_app_charlotte_009"), ScooterCityFeed(id: "us:lime_us_app_charlotte_010"), ScooterCityFeed(id: "us:lime_us_app_charlotte_011"), ScooterCityFeed(id: "us:lime_us_app_charlotte_012"), ScooterCityFeed(id: "us:lime_us_app_charlotte_013"), ScooterCityFeed(id: "us:lime_us_app_charlotte_014"), ScooterCityFeed(id: "us:lime_us_app_charlotte_015"), ScooterCityFeed(id: "us:lime_us_app_charlotte_016"), ScooterCityFeed(id: "us:lime_us_app_charlotte_017"), ScooterCityFeed(id: "us:lime_us_app_charlotte_018"), ScooterCityFeed(id: "us:lime_us_app_charlotte_019"), ScooterCityFeed(id: "us:lime_us_app_charlotte_020"), ScooterCityFeed(id: "us:lime_us_app_charlotte_021"), ScooterCityFeed(id: "us:lime_us_app_charlotte_022"), ScooterCityFeed(id: "us:lime_us_app_charlotte_023"), ScooterCityFeed(id: "us:lime_us_app_charlotte_024"), ScooterCityFeed(id: "us:lime_us_app_charlotte_025"), ScooterCityFeed(id: "us:lime_us_app_charlotte_026"), ScooterCityFeed(id: "us:lime_us_app_charlotte_027"), ScooterCityFeed(id: "us:lime_us_app_charlotte_028"), ScooterCityFeed(id: "us:lime_us_app_charlotte_029"), ScooterCityFeed(id: "us:lime_us_app_charlotte_030"), ScooterCityFeed(id: "us:lime_us_app_charlotte_031"), ScooterCityFeed(id: "us:lime_us_app_charlotte_032"), ScooterCityFeed(id: "us:lime_us_app_charlotte_033"), ScooterCityFeed(id: "us:lime_us_app_charlotte_034"), ScooterCityFeed(id: "us:lime_us_app_charlotte_035")]))
+        cities.append(ScooterCity(id: "us:fl:Coral Gables", name: "Coral Gables, FL", countryCode: "US", center: GeoPoint(latitude: 25.74651, longitude: -80.25849), bounds: GeoBounds(south: 25.62063, west: -80.3013, north: 25.77191, east: -80.19393), feeds: [ScooterCityFeed(id: "us:bird_us_app_coral_gables")]))
+        cities.append(ScooterCity(id: "us:va:Harrisonburg", name: "Harrisonburg, VA", countryCode: "US", center: GeoPoint(latitude: 38.43681, longitude: -78.87257), bounds: GeoBounds(south: 38.4014, west: -78.92703, north: 38.4857, east: -78.82064), feeds: [ScooterCityFeed(id: "us:bird_us_app_harrisonburg")]))
         cities.append(ScooterCity(id: "us:fl:Jacksonville", name: "Jacksonville, FL", countryCode: "US", center: GeoPoint(latitude: 30.33218, longitude: -81.65565), bounds: GeoBounds(south: 30.31092, west: -81.6832, north: 30.3397, east: -81.61913), feeds: [ScooterCityFeed(id: "us:bird_us_app_jacksonville", pause: ScooterSeasonalPause(from: "11-24", until: "01-15", timeZone: "America/New_York")), ScooterCityFeed(id: "us:lime_us_app_jacksonville_000"), ScooterCityFeed(id: "us:lime_us_app_jacksonville_001"), ScooterCityFeed(id: "us:lime_us_app_jacksonville_002")]))
         cities.append(ScooterCity(id: "us:tn:Knoxville", name: "Knoxville, TN", countryCode: "US", center: GeoPoint(latitude: 35.95607, longitude: -83.92894), bounds: GeoBounds(south: 35.94176, west: -83.95538, north: 35.99483, east: -83.87826), feeds: [ScooterCityFeed(id: "us:bird_us_app_knoxville"), ScooterCityFeed(id: "us:lime_us_app_knoxville_000"), ScooterCityFeed(id: "us:lime_us_app_knoxville_001"), ScooterCityFeed(id: "us:lime_us_app_knoxville_002"), ScooterCityFeed(id: "us:lime_us_app_knoxville_003"), ScooterCityFeed(id: "us:lime_us_app_knoxville_004")]))
         cities.append(ScooterCity(id: "us:mn:Mankato", name: "Mankato, MN", countryCode: "US", center: GeoPoint(latitude: 44.14563, longitude: -93.99913), bounds: GeoBounds(south: 44.13575, west: -94.0047, north: 44.15462, east: -93.97434), feeds: [ScooterCityFeed(id: "us:bird_us_app_mankato")]))
@@ -6464,12 +6473,12 @@ enum ScooterCityCatalog {
         cities.append(ScooterCity(id: "us:ne:Omaha", name: "Omaha, NE", countryCode: "US", center: GeoPoint(latitude: 41.25626, longitude: -95.94043), bounds: GeoBounds(south: 41.19043, west: -96.2677, north: 41.39292, east: -95.77974), feeds: [ScooterCityFeed(id: "us:lime_us_app_omaha_000"), ScooterCityFeed(id: "us:lime_us_app_omaha_001"), ScooterCityFeed(id: "us:lime_us_app_omaha_002"), ScooterCityFeed(id: "us:lime_us_app_omaha_003"), ScooterCityFeed(id: "us:lime_us_app_omaha_004"), ScooterCityFeed(id: "us:lime_us_app_omaha_005"), ScooterCityFeed(id: "us:lime_us_app_omaha_006"), ScooterCityFeed(id: "us:lime_us_app_omaha_007"), ScooterCityFeed(id: "us:lime_us_app_omaha_008"), ScooterCityFeed(id: "us:lime_us_app_omaha_009"), ScooterCityFeed(id: "us:lime_us_app_omaha_010"), ScooterCityFeed(id: "us:lime_us_app_omaha_011"), ScooterCityFeed(id: "us:lime_us_app_omaha_012"), ScooterCityFeed(id: "us:lime_us_app_omaha_013"), ScooterCityFeed(id: "us:lime_us_app_omaha_014"), ScooterCityFeed(id: "us:lime_us_app_omaha_015"), ScooterCityFeed(id: "us:lime_us_app_omaha_016"), ScooterCityFeed(id: "us:lime_us_app_omaha_017"), ScooterCityFeed(id: "us:lime_us_app_omaha_018"), ScooterCityFeed(id: "us:lime_us_app_omaha_019"), ScooterCityFeed(id: "us:lime_us_app_omaha_020"), ScooterCityFeed(id: "us:lime_us_app_omaha_021"), ScooterCityFeed(id: "us:lime_us_app_omaha_022"), ScooterCityFeed(id: "us:lime_us_app_omaha_023"), ScooterCityFeed(id: "us:lime_us_app_omaha_024"), ScooterCityFeed(id: "us:lime_us_app_omaha_025"), ScooterCityFeed(id: "us:lime_us_app_omaha_026"), ScooterCityFeed(id: "us:lime_us_app_omaha_027"), ScooterCityFeed(id: "us:lime_us_app_omaha_028"), ScooterCityFeed(id: "us:lime_us_app_omaha_029"), ScooterCityFeed(id: "us:lime_us_app_omaha_030"), ScooterCityFeed(id: "us:lime_us_app_omaha_031"), ScooterCityFeed(id: "us:lime_us_app_omaha_032"), ScooterCityFeed(id: "us:lime_us_app_omaha_033"), ScooterCityFeed(id: "us:lime_us_app_omaha_034"), ScooterCityFeed(id: "us:lime_us_app_omaha_035"), ScooterCityFeed(id: "us:lime_us_app_omaha_036"), ScooterCityFeed(id: "us:lime_us_app_omaha_037"), ScooterCityFeed(id: "us:lime_us_app_omaha_038"), ScooterCityFeed(id: "us:lime_us_app_omaha_039"), ScooterCityFeed(id: "us:lime_us_app_omaha_040"), ScooterCityFeed(id: "us:lime_us_app_omaha_041"), ScooterCityFeed(id: "us:lime_us_app_omaha_042"), ScooterCityFeed(id: "us:lime_us_app_omaha_043"), ScooterCityFeed(id: "us:lime_us_app_omaha_044"), ScooterCityFeed(id: "us:lime_us_app_omaha_045"), ScooterCityFeed(id: "us:lime_us_app_omaha_046"), ScooterCityFeed(id: "us:lime_us_app_omaha_047"), ScooterCityFeed(id: "us:lime_us_app_omaha_048"), ScooterCityFeed(id: "us:lime_us_app_omaha_049"), ScooterCityFeed(id: "us:lime_us_app_omaha_050"), ScooterCityFeed(id: "us:lime_us_app_omaha_051"), ScooterCityFeed(id: "us:lime_us_app_omaha_052"), ScooterCityFeed(id: "us:lime_us_app_omaha_053"), ScooterCityFeed(id: "us:lime_us_app_omaha_054"), ScooterCityFeed(id: "us:lime_us_app_omaha_055"), ScooterCityFeed(id: "us:lime_us_app_omaha_056"), ScooterCityFeed(id: "us:lime_us_app_omaha_057"), ScooterCityFeed(id: "us:lime_us_app_omaha_058"), ScooterCityFeed(id: "us:lime_us_app_omaha_059"), ScooterCityFeed(id: "us:lime_us_app_omaha_060"), ScooterCityFeed(id: "us:lime_us_app_omaha_061"), ScooterCityFeed(id: "us:lime_us_app_omaha_062")]))
         cities.append(ScooterCity(id: "us:ia:Council Bluffs", name: "Council Bluffs, IA", countryCode: "US", center: GeoPoint(latitude: 41.2361, longitude: -95.8534), bounds: GeoBounds(south: 41.19043, west: -95.9281, north: 41.2908, east: -95.77974), feeds: [ScooterCityFeed(id: "us:lime_us_app_omaha_003"), ScooterCityFeed(id: "us:lime_us_app_omaha_004"), ScooterCityFeed(id: "us:lime_us_app_omaha_008"), ScooterCityFeed(id: "us:lime_us_app_omaha_012"), ScooterCityFeed(id: "us:lime_us_app_omaha_013"), ScooterCityFeed(id: "us:lime_us_app_omaha_017"), ScooterCityFeed(id: "us:lime_us_app_omaha_018"), ScooterCityFeed(id: "us:lime_us_app_omaha_023"), ScooterCityFeed(id: "us:lime_us_app_omaha_024"), ScooterCityFeed(id: "us:lime_us_app_omaha_025"), ScooterCityFeed(id: "us:lime_us_app_omaha_030"), ScooterCityFeed(id: "us:lime_us_app_omaha_031"), ScooterCityFeed(id: "us:lime_us_app_omaha_032"), ScooterCityFeed(id: "us:lime_us_app_omaha_036"), ScooterCityFeed(id: "us:lime_us_app_omaha_037"), ScooterCityFeed(id: "us:lime_us_app_omaha_038"), ScooterCityFeed(id: "us:lime_us_app_omaha_039"), ScooterCityFeed(id: "us:lime_us_app_omaha_043"), ScooterCityFeed(id: "us:lime_us_app_omaha_044"), ScooterCityFeed(id: "us:lime_us_app_omaha_045"), ScooterCityFeed(id: "us:lime_us_app_omaha_046")]))
         cities.append(ScooterCity(id: "us:ia:Carter Lake", name: "Carter Lake, IA", countryCode: "US", center: GeoPoint(latitude: 41.2885, longitude: -95.9169), bounds: GeoBounds(south: 41.2724, west: -95.9297, north: 41.3013, east: -95.9028), feeds: [ScooterCityFeed(id: "us:lime_us_app_omaha_036"), ScooterCityFeed(id: "us:lime_us_app_omaha_037"), ScooterCityFeed(id: "us:lime_us_app_omaha_043"), ScooterCityFeed(id: "us:lime_us_app_omaha_044"), ScooterCityFeed(id: "us:lime_us_app_omaha_049"), ScooterCityFeed(id: "us:lime_us_app_omaha_050")]))
-        cities.append(ScooterCity(id: "us:mn:St. Louis Park", name: "St. Louis Park, MN", countryCode: "US", center: GeoPoint(latitude: 44.9483, longitude: -93.34801), bounds: GeoBounds(south: 44.90612, west: -93.42953, north: 44.97862, east: -93.32895), feeds: [ScooterCityFeed(id: "us:lime_us_app_st_louis_park_000"), ScooterCityFeed(id: "us:lime_us_app_st_louis_park_001"), ScooterCityFeed(id: "us:lime_us_app_st_louis_park_002"), ScooterCityFeed(id: "us:lime_us_app_st_louis_park_003"), ScooterCityFeed(id: "us:lime_us_app_st_louis_park_004"), ScooterCityFeed(id: "us:lime_us_app_st_louis_park_005"), ScooterCityFeed(id: "us:lime_us_app_st_louis_park_006")]))
-        cities.append(ScooterCity(id: "us:tx:Corpus Christi", name: "Corpus Christi, TX", countryCode: "US", center: GeoPoint(latitude: 27.80058, longitude: -97.39638), bounds: GeoBounds(south: 27.56253, west: -97.68286, north: 27.89569, east: -96.98429), feeds: [ScooterCityFeed(id: "us:lime_us_app_corpus_christi_000"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_001"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_002"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_003"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_004"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_005"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_006"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_007"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_008"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_009"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_010"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_011"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_012"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_013"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_014"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_015"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_016"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_017"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_018"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_019"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_020"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_021"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_022"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_023"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_024"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_025"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_026"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_027"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_028"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_029"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_030"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_031"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_032"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_033"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_034"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_035"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_036"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_037"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_038"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_039"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_040"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_041"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_042"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_043"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_044"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_045"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_046"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_047"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_048"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_049"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_050"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_051"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_052"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_053"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_054"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_055"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_056"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_057"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_058"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_059"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_060"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_061"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_062"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_063"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_064"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_065"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_066"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_067"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_068"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_069"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_070"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_071"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_072"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_073"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_074"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_075"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_076"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_077"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_078"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_079"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_080"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_081"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_082"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_083"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_084"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_085"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_086"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_087"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_088"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_089"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_090"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_091"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_092"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_093"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_094"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_095"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_096"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_097"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_098"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_099"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_100"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_101"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_102"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_103"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_104"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_105"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_106"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_107"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_108"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_109"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_110"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_111"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_112"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_113"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_114"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_115"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_116"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_117"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_118"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_119"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_120"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_121"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_122"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_123"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_124"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_125"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_126"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_127"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_128"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_129"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_130"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_131"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_132"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_133"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_134"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_135"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_136"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_137"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_138"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_139"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_140"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_141"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_142"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_143"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_144"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_145"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_146"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_147"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_148"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_149"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_150"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_151"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_152"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_153"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_154"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_155")]))
-        cities.append(ScooterCity(id: "us:ok:Edmond", name: "Edmond, OK", countryCode: "US", center: GeoPoint(latitude: 35.65283, longitude: -97.4781), bounds: GeoBounds(south: 35.60276, west: -97.51491, north: 35.66944, east: -97.44194), feeds: [ScooterCityFeed(id: "us:lime_us_app_edmond_000"), ScooterCityFeed(id: "us:lime_us_app_edmond_001"), ScooterCityFeed(id: "us:lime_us_app_edmond_002"), ScooterCityFeed(id: "us:lime_us_app_edmond_003"), ScooterCityFeed(id: "us:lime_us_app_edmond_004"), ScooterCityFeed(id: "us:lime_us_app_edmond_005"), ScooterCityFeed(id: "us:lime_us_app_edmond_006")]))
     }
 
     private static func appendCities7(_ cities: inout [ScooterCity]) {
+        cities.append(ScooterCity(id: "us:mn:St. Louis Park", name: "St. Louis Park, MN", countryCode: "US", center: GeoPoint(latitude: 44.9483, longitude: -93.34801), bounds: GeoBounds(south: 44.90612, west: -93.42953, north: 44.97862, east: -93.32895), feeds: [ScooterCityFeed(id: "us:lime_us_app_st_louis_park_000"), ScooterCityFeed(id: "us:lime_us_app_st_louis_park_001"), ScooterCityFeed(id: "us:lime_us_app_st_louis_park_002"), ScooterCityFeed(id: "us:lime_us_app_st_louis_park_003"), ScooterCityFeed(id: "us:lime_us_app_st_louis_park_004"), ScooterCityFeed(id: "us:lime_us_app_st_louis_park_005"), ScooterCityFeed(id: "us:lime_us_app_st_louis_park_006")]))
+        cities.append(ScooterCity(id: "us:tx:Corpus Christi", name: "Corpus Christi, TX", countryCode: "US", center: GeoPoint(latitude: 27.80058, longitude: -97.39638), bounds: GeoBounds(south: 27.56253, west: -97.68286, north: 27.89569, east: -96.98429), feeds: [ScooterCityFeed(id: "us:lime_us_app_corpus_christi_000"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_001"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_002"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_003"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_004"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_005"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_006"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_007"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_008"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_009"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_010"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_011"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_012"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_013"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_014"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_015"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_016"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_017"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_018"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_019"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_020"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_021"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_022"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_023"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_024"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_025"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_026"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_027"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_028"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_029"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_030"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_031"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_032"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_033"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_034"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_035"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_036"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_037"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_038"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_039"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_040"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_041"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_042"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_043"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_044"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_045"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_046"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_047"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_048"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_049"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_050"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_051"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_052"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_053"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_054"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_055"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_056"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_057"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_058"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_059"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_060"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_061"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_062"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_063"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_064"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_065"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_066"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_067"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_068"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_069"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_070"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_071"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_072"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_073"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_074"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_075"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_076"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_077"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_078"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_079"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_080"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_081"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_082"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_083"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_084"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_085"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_086"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_087"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_088"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_089"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_090"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_091"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_092"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_093"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_094"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_095"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_096"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_097"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_098"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_099"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_100"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_101"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_102"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_103"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_104"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_105"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_106"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_107"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_108"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_109"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_110"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_111"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_112"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_113"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_114"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_115"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_116"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_117"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_118"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_119"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_120"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_121"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_122"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_123"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_124"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_125"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_126"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_127"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_128"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_129"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_130"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_131"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_132"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_133"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_134"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_135"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_136"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_137"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_138"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_139"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_140"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_141"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_142"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_143"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_144"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_145"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_146"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_147"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_148"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_149"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_150"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_151"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_152"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_153"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_154"), ScooterCityFeed(id: "us:lime_us_app_corpus_christi_155")]))
+        cities.append(ScooterCity(id: "us:ok:Edmond", name: "Edmond, OK", countryCode: "US", center: GeoPoint(latitude: 35.65283, longitude: -97.4781), bounds: GeoBounds(south: 35.60276, west: -97.51491, north: 35.66944, east: -97.44194), feeds: [ScooterCityFeed(id: "us:lime_us_app_edmond_000"), ScooterCityFeed(id: "us:lime_us_app_edmond_001"), ScooterCityFeed(id: "us:lime_us_app_edmond_002"), ScooterCityFeed(id: "us:lime_us_app_edmond_003"), ScooterCityFeed(id: "us:lime_us_app_edmond_004"), ScooterCityFeed(id: "us:lime_us_app_edmond_005"), ScooterCityFeed(id: "us:lime_us_app_edmond_006")]))
         cities.append(ScooterCity(id: "us:ok:Jenks", name: "Jenks, OK", countryCode: "US", center: GeoPoint(latitude: 36.02287, longitude: -95.96833), bounds: GeoBounds(south: 35.98885, west: -95.99402, north: 36.03899, east: -95.94827), feeds: [ScooterCityFeed(id: "us:lime_us_app_jenks_000"), ScooterCityFeed(id: "us:lime_us_app_jenks_001"), ScooterCityFeed(id: "us:lime_us_app_jenks_002")]))
         cities.append(ScooterCity(id: "us:ar:Little Rock", name: "Little Rock, AR", countryCode: "US", center: GeoPoint(latitude: 34.74648, longitude: -92.28959), bounds: GeoBounds(south: 34.70762, west: -92.40229, north: 34.7955, east: -92.23895), feeds: [ScooterCityFeed(id: "us:lime_us_app_little_rock_000"), ScooterCityFeed(id: "us:lime_us_app_little_rock_001"), ScooterCityFeed(id: "us:lime_us_app_little_rock_002"), ScooterCityFeed(id: "us:lime_us_app_little_rock_003"), ScooterCityFeed(id: "us:lime_us_app_little_rock_004"), ScooterCityFeed(id: "us:lime_us_app_little_rock_005"), ScooterCityFeed(id: "us:lime_us_app_little_rock_006"), ScooterCityFeed(id: "us:lime_us_app_little_rock_007"), ScooterCityFeed(id: "us:lime_us_app_little_rock_008"), ScooterCityFeed(id: "us:lime_us_app_little_rock_009"), ScooterCityFeed(id: "us:lime_us_app_little_rock_010"), ScooterCityFeed(id: "us:lime_us_app_little_rock_011"), ScooterCityFeed(id: "us:lime_us_app_little_rock_012"), ScooterCityFeed(id: "us:lime_us_app_little_rock_013"), ScooterCityFeed(id: "us:lime_us_app_little_rock_014")]))
         cities.append(ScooterCity(id: "us:tx:Lubbock", name: "Lubbock, TX", countryCode: "US", center: GeoPoint(latitude: 33.57786, longitude: -101.85517), bounds: GeoBounds(south: 33.47381, west: -102.07866, north: 33.69404, east: -101.68178), feeds: [ScooterCityFeed(id: "us:lime_us_app_lubbock_000"), ScooterCityFeed(id: "us:lime_us_app_lubbock_001"), ScooterCityFeed(id: "us:lime_us_app_lubbock_002"), ScooterCityFeed(id: "us:lime_us_app_lubbock_003"), ScooterCityFeed(id: "us:lime_us_app_lubbock_004"), ScooterCityFeed(id: "us:lime_us_app_lubbock_005"), ScooterCityFeed(id: "us:lime_us_app_lubbock_006"), ScooterCityFeed(id: "us:lime_us_app_lubbock_007"), ScooterCityFeed(id: "us:lime_us_app_lubbock_008"), ScooterCityFeed(id: "us:lime_us_app_lubbock_009"), ScooterCityFeed(id: "us:lime_us_app_lubbock_010"), ScooterCityFeed(id: "us:lime_us_app_lubbock_011"), ScooterCityFeed(id: "us:lime_us_app_lubbock_012"), ScooterCityFeed(id: "us:lime_us_app_lubbock_013"), ScooterCityFeed(id: "us:lime_us_app_lubbock_014"), ScooterCityFeed(id: "us:lime_us_app_lubbock_015"), ScooterCityFeed(id: "us:lime_us_app_lubbock_016"), ScooterCityFeed(id: "us:lime_us_app_lubbock_017"), ScooterCityFeed(id: "us:lime_us_app_lubbock_018"), ScooterCityFeed(id: "us:lime_us_app_lubbock_019"), ScooterCityFeed(id: "us:lime_us_app_lubbock_020"), ScooterCityFeed(id: "us:lime_us_app_lubbock_021"), ScooterCityFeed(id: "us:lime_us_app_lubbock_022"), ScooterCityFeed(id: "us:lime_us_app_lubbock_023"), ScooterCityFeed(id: "us:lime_us_app_lubbock_024"), ScooterCityFeed(id: "us:lime_us_app_lubbock_025"), ScooterCityFeed(id: "us:lime_us_app_lubbock_026"), ScooterCityFeed(id: "us:lime_us_app_lubbock_027"), ScooterCityFeed(id: "us:lime_us_app_lubbock_028"), ScooterCityFeed(id: "us:lime_us_app_lubbock_029"), ScooterCityFeed(id: "us:lime_us_app_lubbock_030"), ScooterCityFeed(id: "us:lime_us_app_lubbock_031"), ScooterCityFeed(id: "us:lime_us_app_lubbock_032"), ScooterCityFeed(id: "us:lime_us_app_lubbock_033"), ScooterCityFeed(id: "us:lime_us_app_lubbock_034"), ScooterCityFeed(id: "us:lime_us_app_lubbock_035"), ScooterCityFeed(id: "us:lime_us_app_lubbock_036"), ScooterCityFeed(id: "us:lime_us_app_lubbock_037"), ScooterCityFeed(id: "us:lime_us_app_lubbock_038"), ScooterCityFeed(id: "us:lime_us_app_lubbock_039"), ScooterCityFeed(id: "us:lime_us_app_lubbock_040"), ScooterCityFeed(id: "us:lime_us_app_lubbock_041"), ScooterCityFeed(id: "us:lime_us_app_lubbock_042"), ScooterCityFeed(id: "us:lime_us_app_lubbock_043"), ScooterCityFeed(id: "us:lime_us_app_lubbock_044"), ScooterCityFeed(id: "us:lime_us_app_lubbock_045"), ScooterCityFeed(id: "us:lime_us_app_lubbock_046"), ScooterCityFeed(id: "us:lime_us_app_lubbock_047"), ScooterCityFeed(id: "us:lime_us_app_lubbock_048"), ScooterCityFeed(id: "us:lime_us_app_lubbock_049"), ScooterCityFeed(id: "us:lime_us_app_lubbock_050"), ScooterCityFeed(id: "us:lime_us_app_lubbock_051"), ScooterCityFeed(id: "us:lime_us_app_lubbock_052"), ScooterCityFeed(id: "us:lime_us_app_lubbock_053"), ScooterCityFeed(id: "us:lime_us_app_lubbock_054"), ScooterCityFeed(id: "us:lime_us_app_lubbock_055"), ScooterCityFeed(id: "us:lime_us_app_lubbock_056"), ScooterCityFeed(id: "us:lime_us_app_lubbock_057"), ScooterCityFeed(id: "us:lime_us_app_lubbock_058"), ScooterCityFeed(id: "us:lime_us_app_lubbock_059"), ScooterCityFeed(id: "us:lime_us_app_lubbock_060"), ScooterCityFeed(id: "us:lime_us_app_lubbock_061"), ScooterCityFeed(id: "us:lime_us_app_lubbock_062"), ScooterCityFeed(id: "us:lime_us_app_lubbock_063"), ScooterCityFeed(id: "us:lime_us_app_lubbock_064"), ScooterCityFeed(id: "us:lime_us_app_lubbock_065"), ScooterCityFeed(id: "us:lime_us_app_lubbock_066"), ScooterCityFeed(id: "us:lime_us_app_lubbock_067"), ScooterCityFeed(id: "us:lime_us_app_lubbock_068"), ScooterCityFeed(id: "us:lime_us_app_lubbock_069"), ScooterCityFeed(id: "us:lime_us_app_lubbock_070"), ScooterCityFeed(id: "us:lime_us_app_lubbock_071"), ScooterCityFeed(id: "us:lime_us_app_lubbock_072"), ScooterCityFeed(id: "us:lime_us_app_lubbock_073"), ScooterCityFeed(id: "us:lime_us_app_lubbock_074"), ScooterCityFeed(id: "us:lime_us_app_lubbock_075"), ScooterCityFeed(id: "us:lime_us_app_lubbock_076"), ScooterCityFeed(id: "us:lime_us_app_lubbock_077"), ScooterCityFeed(id: "us:lime_us_app_lubbock_078"), ScooterCityFeed(id: "us:lime_us_app_lubbock_079"), ScooterCityFeed(id: "us:lime_us_app_lubbock_080"), ScooterCityFeed(id: "us:lime_us_app_lubbock_081"), ScooterCityFeed(id: "us:lime_us_app_lubbock_082"), ScooterCityFeed(id: "us:lime_us_app_lubbock_083"), ScooterCityFeed(id: "us:lime_us_app_lubbock_084"), ScooterCityFeed(id: "us:lime_us_app_lubbock_085"), ScooterCityFeed(id: "us:lime_us_app_lubbock_086"), ScooterCityFeed(id: "us:lime_us_app_lubbock_087"), ScooterCityFeed(id: "us:lime_us_app_lubbock_088"), ScooterCityFeed(id: "us:lime_us_app_lubbock_089"), ScooterCityFeed(id: "us:lime_us_app_lubbock_090"), ScooterCityFeed(id: "us:lime_us_app_lubbock_091"), ScooterCityFeed(id: "us:lime_us_app_lubbock_092"), ScooterCityFeed(id: "us:lime_us_app_lubbock_093"), ScooterCityFeed(id: "us:lime_us_app_lubbock_094"), ScooterCityFeed(id: "us:lime_us_app_lubbock_095"), ScooterCityFeed(id: "us:lime_us_app_lubbock_096"), ScooterCityFeed(id: "us:lime_us_app_lubbock_097"), ScooterCityFeed(id: "us:lime_us_app_lubbock_098"), ScooterCityFeed(id: "us:lime_us_app_lubbock_099"), ScooterCityFeed(id: "us:lime_us_app_lubbock_100"), ScooterCityFeed(id: "us:lime_us_app_lubbock_101"), ScooterCityFeed(id: "us:lime_us_app_lubbock_102"), ScooterCityFeed(id: "us:lime_us_app_lubbock_103"), ScooterCityFeed(id: "us:lime_us_app_lubbock_104"), ScooterCityFeed(id: "us:lime_us_app_lubbock_105")]))
@@ -6567,12 +6576,12 @@ enum ScooterCityCatalog {
         cities.append(ScooterCity(id: "nz:hkb:Napier", name: "Napier", countryCode: "NZ", center: GeoPoint(latitude: -39.4926, longitude: 176.9142), bounds: GeoBounds(south: -39.5533, west: 176.8315, north: -39.4522, east: 176.9306), feeds: [ScooterCityFeed(id: "newzealand:jolt_nz_napier")]))
         cities.append(ScooterCity(id: "nz:wgn:Lower Hutt", name: "Lower Hutt", countryCode: "NZ", center: GeoPoint(latitude: -41.2092, longitude: 174.9081), bounds: GeoBounds(south: -41.3077, west: 174.8485, north: -41.1552, east: 174.9827), feeds: [ScooterCityFeed(id: "newzealand:jolt_nz_hutt_valley")]))
         cities.append(ScooterCity(id: "nz:wgn:Upper Hutt", name: "Upper Hutt", countryCode: "NZ", center: GeoPoint(latitude: -41.1244, longitude: 175.0708), bounds: GeoBounds(south: -41.1713, west: 174.9963, north: -41.0789, east: 175.1276), feeds: [ScooterCityFeed(id: "newzealand:jolt_nz_hutt_valley")]))
-        cities.append(ScooterCity(id: "nz:wko:Hamilton", name: "Hamilton", countryCode: "NZ", center: GeoPoint(latitude: -37.78333, longitude: 175.28333), bounds: GeoBounds(south: -37.82606, west: 175.21779, north: -37.71538, east: 175.33373), feeds: [ScooterCityFeed(id: "newzealand:lime_nz_app_hamilton_000"), ScooterCityFeed(id: "newzealand:lime_nz_app_hamilton_001"), ScooterCityFeed(id: "newzealand:lime_nz_app_hamilton_002"), ScooterCityFeed(id: "newzealand:lime_nz_app_hamilton_003"), ScooterCityFeed(id: "newzealand:lime_nz_app_hamilton_004"), ScooterCityFeed(id: "newzealand:lime_nz_app_hamilton_005"), ScooterCityFeed(id: "newzealand:lime_nz_app_hamilton_006"), ScooterCityFeed(id: "newzealand:lime_nz_app_hamilton_007"), ScooterCityFeed(id: "newzealand:lime_nz_app_hamilton_008"), ScooterCityFeed(id: "newzealand:lime_nz_app_hamilton_009"), ScooterCityFeed(id: "newzealand:lime_nz_app_hamilton_010"), ScooterCityFeed(id: "newzealand:lime_nz_app_hamilton_011")]))
-        cities.append(ScooterCity(id: "cr:Tamarindo", name: "Tamarindo", countryCode: "CR", center: GeoPoint(latitude: 10.2984, longitude: -85.84), bounds: GeoBounds(south: 10.2754, west: -85.8619, north: 10.3161, east: -85.8241), feeds: [ScooterCityFeed(id: "costarica:hopp_cr_tamarindo")]))
-        cities.append(ScooterCity(id: "bq:Kralendijk", name: "Kralendijk", countryCode: "BQ", center: GeoPoint(latitude: 12.1473, longitude: -68.274), bounds: GeoBounds(south: 12.0102, west: -68.368, north: 12.2527, east: -68.2127), feeds: [ScooterCityFeed(id: "caribbeannetherlands:hopp_bq_bonaire")]))
     }
 
     private static func appendCities8(_ cities: inout [ScooterCity]) {
+        cities.append(ScooterCity(id: "nz:wko:Hamilton", name: "Hamilton", countryCode: "NZ", center: GeoPoint(latitude: -37.78333, longitude: 175.28333), bounds: GeoBounds(south: -37.82606, west: 175.21779, north: -37.71538, east: 175.33373), feeds: [ScooterCityFeed(id: "newzealand:lime_nz_app_hamilton_000"), ScooterCityFeed(id: "newzealand:lime_nz_app_hamilton_001"), ScooterCityFeed(id: "newzealand:lime_nz_app_hamilton_002"), ScooterCityFeed(id: "newzealand:lime_nz_app_hamilton_003"), ScooterCityFeed(id: "newzealand:lime_nz_app_hamilton_004"), ScooterCityFeed(id: "newzealand:lime_nz_app_hamilton_005"), ScooterCityFeed(id: "newzealand:lime_nz_app_hamilton_006"), ScooterCityFeed(id: "newzealand:lime_nz_app_hamilton_007"), ScooterCityFeed(id: "newzealand:lime_nz_app_hamilton_008"), ScooterCityFeed(id: "newzealand:lime_nz_app_hamilton_009"), ScooterCityFeed(id: "newzealand:lime_nz_app_hamilton_010"), ScooterCityFeed(id: "newzealand:lime_nz_app_hamilton_011")]))
+        cities.append(ScooterCity(id: "cr:Tamarindo", name: "Tamarindo", countryCode: "CR", center: GeoPoint(latitude: 10.2984, longitude: -85.84), bounds: GeoBounds(south: 10.2754, west: -85.8619, north: 10.3161, east: -85.8241), feeds: [ScooterCityFeed(id: "costarica:hopp_cr_tamarindo")]))
+        cities.append(ScooterCity(id: "bq:Kralendijk", name: "Kralendijk", countryCode: "BQ", center: GeoPoint(latitude: 12.1473, longitude: -68.274), bounds: GeoBounds(south: 12.0102, west: -68.368, north: 12.2527, east: -68.2127), feeds: [ScooterCityFeed(id: "caribbeannetherlands:hopp_bq_bonaire")]))
         cities.append(ScooterCity(id: "jp:Tokyo", name: "Tokyo", countryCode: "JP", center: GeoPoint(latitude: 35.704335, longitude: 139.67753), bounds: GeoBounds(south: 35.518323, west: 139.349154, north: 35.890346, east: 140.005906), feeds: [ScooterCityFeed(id: "japan:luup_jp_shibuya"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_000"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_001"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_002"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_003"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_004"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_005"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_006"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_007"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_008"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_009"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_010"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_011"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_012"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_013"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_014"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_015"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_016"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_017"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_018"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_019"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_020"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_021"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_022"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_023"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_024"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_025"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_026"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_027"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_028"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_029"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_030"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_031"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_032"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_033"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_034"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_035"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_036"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_037"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_038"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_039"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_040"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_041"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_042"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_043"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_044"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_045"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_046"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_047"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_048"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_049"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_050"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_051"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_052"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_053"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_054"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_055"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_056"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_057"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_058"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_059"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_060"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_061"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_062"), ScooterCityFeed(id: "japan:lime_jp_app_tokyo_063")]))
         cities.append(ScooterCity(id: "jp:Osaka", name: "Osaka", countryCode: "JP", center: GeoPoint(latitude: 34.673977, longitude: 135.488957), bounds: GeoBounds(south: 34.538111, west: 135.365909, north: 34.809842, east: 135.612006), feeds: [ScooterCityFeed(id: "japan:luup_jp_osaka")]))
         cities.append(ScooterCity(id: "jp:Kyoto", name: "Kyoto", countryCode: "JP", center: GeoPoint(latitude: 34.995491, longitude: 135.750024), bounds: GeoBounds(south: 34.888411, west: 135.647448, north: 35.10257, east: 135.852601), feeds: [ScooterCityFeed(id: "japan:luup_jp_kyoto")]))
@@ -6670,12 +6679,12 @@ enum ScooterCityCatalog {
         cities.append(ScooterCity(id: "by:Soligorsk", name: "Soligorsk", countryCode: "BY", center: GeoPoint(latitude: 52.790668, longitude: 27.530463), bounds: GeoBounds(south: 52.76991, west: 27.48468, north: 52.80366, east: 27.55641), feeds: [ScooterCityFeed(id: "belarus:whoosh_by_slg")]))
         cities.append(ScooterCity(id: "za:Langebaan", name: "Langebaan", countryCode: "ZA", center: GeoPoint(latitude: -33.04695, longitude: 18.0427), bounds: GeoBounds(south: -33.05338, west: 18.03341, north: -33.04052, east: 18.04983), feeds: [ScooterCityFeed(id: "southafrica:zippy_za_langebaan")]))
         cities.append(ScooterCity(id: "ro:Cluj-Napoca", name: "Cluj-Napoca", countryCode: "RO", center: GeoPoint(latitude: 46.76667, longitude: 23.6), bounds: GeoBounds(south: 46.7386, west: 23.5368, north: 46.8046, east: 23.6513), feeds: [ScooterCityFeed(id: "romania:bolt_ro_app_297"), ScooterCityFeed(id: "romania:lime_ro_app_cluj_napoca_000"), ScooterCityFeed(id: "romania:lime_ro_app_cluj_napoca_001"), ScooterCityFeed(id: "romania:lime_ro_app_cluj_napoca_002"), ScooterCityFeed(id: "romania:lime_ro_app_cluj_napoca_003"), ScooterCityFeed(id: "romania:lime_ro_app_cluj_napoca_004"), ScooterCityFeed(id: "romania:lime_ro_app_cluj_napoca_005")]))
-        cities.append(ScooterCity(id: "ro:București", name: "București", countryCode: "RO", center: GeoPoint(latitude: 44.43225, longitude: 26.10626), bounds: GeoBounds(south: 44.3454, west: 25.9667, north: 44.5192, east: 26.23233), feeds: [ScooterCityFeed(id: "romania:bolt_ro_app_325"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_000"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_001"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_002"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_003"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_004"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_005"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_006"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_007"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_008"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_009"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_010"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_011"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_012"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_013"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_014"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_015"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_016"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_017"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_018"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_019"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_020"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_021"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_022")]))
-        cities.append(ScooterCity(id: "ro:Iași", name: "Iași", countryCode: "RO", center: GeoPoint(latitude: 47.16667, longitude: 27.6), bounds: GeoBounds(south: 47.1181, west: 27.52514, north: 47.2001, east: 27.6419), feeds: [ScooterCityFeed(id: "romania:bolt_ro_app_463"), ScooterCityFeed(id: "romania:lime_ro_app_iasi_000"), ScooterCityFeed(id: "romania:lime_ro_app_iasi_001"), ScooterCityFeed(id: "romania:lime_ro_app_iasi_002"), ScooterCityFeed(id: "romania:lime_ro_app_iasi_003"), ScooterCityFeed(id: "romania:lime_ro_app_iasi_004")]))
-        cities.append(ScooterCity(id: "ro:Sibiu", name: "Sibiu", countryCode: "RO", center: GeoPoint(latitude: 45.8, longitude: 24.15), bounds: GeoBounds(south: 45.7496, west: 24.1095, north: 45.8206, east: 24.1922), feeds: [ScooterCityFeed(id: "romania:bolt_ro_app_803"), ScooterCityFeed(id: "romania:lime_ro_app_sibiu_000"), ScooterCityFeed(id: "romania:lime_ro_app_sibiu_001"), ScooterCityFeed(id: "romania:lime_ro_app_sibiu_002"), ScooterCityFeed(id: "romania:lime_ro_app_sibiu_003"), ScooterCityFeed(id: "romania:lime_ro_app_sibiu_004")]))
     }
 
     private static func appendCities9(_ cities: inout [ScooterCity]) {
+        cities.append(ScooterCity(id: "ro:București", name: "București", countryCode: "RO", center: GeoPoint(latitude: 44.43225, longitude: 26.10626), bounds: GeoBounds(south: 44.3454, west: 25.9667, north: 44.5192, east: 26.23233), feeds: [ScooterCityFeed(id: "romania:bolt_ro_app_325"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_000"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_001"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_002"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_003"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_004"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_005"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_006"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_007"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_008"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_009"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_010"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_011"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_012"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_013"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_014"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_015"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_016"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_017"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_018"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_019"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_020"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_021"), ScooterCityFeed(id: "romania:lime_ro_app_bucuresti_022")]))
+        cities.append(ScooterCity(id: "ro:Iași", name: "Iași", countryCode: "RO", center: GeoPoint(latitude: 47.16667, longitude: 27.6), bounds: GeoBounds(south: 47.1181, west: 27.52514, north: 47.2001, east: 27.6419), feeds: [ScooterCityFeed(id: "romania:bolt_ro_app_463"), ScooterCityFeed(id: "romania:lime_ro_app_iasi_000"), ScooterCityFeed(id: "romania:lime_ro_app_iasi_001"), ScooterCityFeed(id: "romania:lime_ro_app_iasi_002"), ScooterCityFeed(id: "romania:lime_ro_app_iasi_003"), ScooterCityFeed(id: "romania:lime_ro_app_iasi_004")]))
+        cities.append(ScooterCity(id: "ro:Sibiu", name: "Sibiu", countryCode: "RO", center: GeoPoint(latitude: 45.8, longitude: 24.15), bounds: GeoBounds(south: 45.7496, west: 24.1095, north: 45.8206, east: 24.1922), feeds: [ScooterCityFeed(id: "romania:bolt_ro_app_803"), ScooterCityFeed(id: "romania:lime_ro_app_sibiu_000"), ScooterCityFeed(id: "romania:lime_ro_app_sibiu_001"), ScooterCityFeed(id: "romania:lime_ro_app_sibiu_002"), ScooterCityFeed(id: "romania:lime_ro_app_sibiu_003"), ScooterCityFeed(id: "romania:lime_ro_app_sibiu_004")]))
         cities.append(ScooterCity(id: "ro:Arad", name: "Arad", countryCode: "RO", center: GeoPoint(latitude: 46.18333, longitude: 21.31667), bounds: GeoBounds(south: 46.1395, west: 21.2601, north: 46.2185, east: 21.3747), feeds: [ScooterCityFeed(id: "romania:bolt_ro_app_1048")]))
         cities.append(ScooterCity(id: "ro:Oradea", name: "Oradea", countryCode: "RO", center: GeoPoint(latitude: 47.0458, longitude: 21.91833), bounds: GeoBounds(south: 47.0228, west: 21.8823, north: 47.088, east: 21.9685), feeds: [ScooterCityFeed(id: "romania:bolt_ro_app_1049")]))
         cities.append(ScooterCity(id: "ro:Târgu Mureș", name: "Târgu Mureș", countryCode: "RO", center: GeoPoint(latitude: 46.54245, longitude: 24.55747), bounds: GeoBounds(south: 46.5145, west: 24.523, north: 46.57316, east: 24.6024), feeds: [ScooterCityFeed(id: "romania:bolt_ro_app_1053"), ScooterCityFeed(id: "romania:lime_ro_app_targu_mures_000"), ScooterCityFeed(id: "romania:lime_ro_app_targu_mures_001"), ScooterCityFeed(id: "romania:lime_ro_app_targu_mures_002"), ScooterCityFeed(id: "romania:lime_ro_app_targu_mures_003")]))
@@ -6773,12 +6782,12 @@ enum ScooterCityCatalog {
         cities.append(ScooterCity(id: "kr:Iksan", name: "Iksan", countryCode: "KR", center: GeoPoint(latitude: 35.9645, longitude: 126.9577), bounds: GeoBounds(south: 35.9136, west: 126.912, north: 35.993, east: 127.02280383674638), feeds: [ScooterCityFeed(id: "korea:gcoo_kr_iksan"), ScooterCityFeed(id: "korea:swing_kr_iksan"), ScooterCityFeed(id: "korea:deer_kr_iksan"), ScooterCityFeed(id: "korea:beam_kr_iksan")]))
         cities.append(ScooterCity(id: "kr:Yangju", name: "Yangju", countryCode: "KR", center: GeoPoint(latitude: 37.8179, longitude: 127.0873), bounds: GeoBounds(south: 37.7688, west: 126.9387, north: 37.93857, east: 127.1256), feeds: [ScooterCityFeed(id: "korea:gcoo_kr_yangju"), ScooterCityFeed(id: "korea:swing_kr_yangju"), ScooterCityFeed(id: "korea:alpaca_kr_yangju"), ScooterCityFeed(id: "korea:beam_kr_dongducheon")]))
         cities.append(ScooterCity(id: "kr:Guri", name: "Guri", countryCode: "KR", center: GeoPoint(latitude: 37.6024, longitude: 127.1356), bounds: GeoBounds(south: 37.5562, west: 127.0975, north: 37.6488, east: 127.174), feeds: [ScooterCityFeed(id: "korea:swing_kr_guri"), ScooterCityFeed(id: "korea:alpaca_kr_guri"), ScooterCityFeed(id: "korea:beam_kr_namyangju")]))
-        cities.append(ScooterCity(id: "kr:Yangsan", name: "Yangsan", countryCode: "KR", center: GeoPoint(latitude: 35.3294, longitude: 129.0143), bounds: GeoBounds(south: 35.2792, west: 128.968, north: 35.4359, east: 129.1994), feeds: [ScooterCityFeed(id: "korea:gcoo_kr_yangsan"), ScooterCityFeed(id: "korea:swing_kr_yangsan"), ScooterCityFeed(id: "korea:deer_kr_yangsan"), ScooterCityFeed(id: "korea:alpaca_kr_yangsan")]))
-        cities.append(ScooterCity(id: "kr:Geoje", name: "Geoje", countryCode: "KR", center: GeoPoint(latitude: 34.8901, longitude: 128.6294), bounds: GeoBounds(south: 34.8418, west: 128.5804, north: 34.9203, east: 128.7213), feeds: [ScooterCityFeed(id: "korea:xingxing_kr_geoje"), ScooterCityFeed(id: "korea:swing_kr_geoje")]))
-        cities.append(ScooterCity(id: "kr:Gwangmyeong", name: "Gwangmyeong", countryCode: "KR", center: GeoPoint(latitude: 37.469, longitude: 126.8688), bounds: GeoBounds(south: 37.3988, west: 126.8227, north: 37.4975, east: 126.9031), feeds: [ScooterCityFeed(id: "korea:swing_kr_gwangmyeong")]))
     }
 
     private static func appendCities10(_ cities: inout [ScooterCity]) {
+        cities.append(ScooterCity(id: "kr:Yangsan", name: "Yangsan", countryCode: "KR", center: GeoPoint(latitude: 35.3294, longitude: 129.0143), bounds: GeoBounds(south: 35.2792, west: 128.968, north: 35.4359, east: 129.1994), feeds: [ScooterCityFeed(id: "korea:gcoo_kr_yangsan"), ScooterCityFeed(id: "korea:swing_kr_yangsan"), ScooterCityFeed(id: "korea:deer_kr_yangsan"), ScooterCityFeed(id: "korea:alpaca_kr_yangsan")]))
+        cities.append(ScooterCity(id: "kr:Geoje", name: "Geoje", countryCode: "KR", center: GeoPoint(latitude: 34.8901, longitude: 128.6294), bounds: GeoBounds(south: 34.8418, west: 128.5804, north: 34.9203, east: 128.7213), feeds: [ScooterCityFeed(id: "korea:xingxing_kr_geoje"), ScooterCityFeed(id: "korea:swing_kr_geoje")]))
+        cities.append(ScooterCity(id: "kr:Gwangmyeong", name: "Gwangmyeong", countryCode: "KR", center: GeoPoint(latitude: 37.469, longitude: 126.8688), bounds: GeoBounds(south: 37.3988, west: 126.8227, north: 37.4975, east: 126.9031), feeds: [ScooterCityFeed(id: "korea:swing_kr_gwangmyeong")]))
         cities.append(ScooterCity(id: "kr:Gyeongju", name: "Gyeongju", countryCode: "KR", center: GeoPoint(latitude: 35.8528, longitude: 129.2117), bounds: GeoBounds(south: 35.8066, west: 129.148, north: 35.9041, east: 129.2602), feeds: [ScooterCityFeed(id: "korea:gcoo_kr_gyeongju"), ScooterCityFeed(id: "korea:swing_kr_gyeongju"), ScooterCityFeed(id: "korea:deer_kr_gyeongju")]))
         cities.append(ScooterCity(id: "kr:Chungju", name: "Chungju", countryCode: "KR", center: GeoPoint(latitude: 36.9706, longitude: 127.9302), bounds: GeoBounds(south: 36.891587, west: 127.65085, north: 37.0324, east: 127.9696), feeds: [ScooterCityFeed(id: "korea:xingxing_kr_chungju"), ScooterCityFeed(id: "korea:swing_kr_chungju"), ScooterCityFeed(id: "korea:beam_kr_gyeonggi_1")]))
         cities.append(ScooterCity(id: "kr:Mokpo", name: "Mokpo", countryCode: "KR", center: GeoPoint(latitude: 34.8055, longitude: 126.4188), bounds: GeoBounds(south: 34.7668, west: 126.3416, north: 34.8461, east: 126.4627), feeds: [ScooterCityFeed(id: "korea:gcoo_kr_mokpo")]))
@@ -6876,12 +6885,12 @@ enum ScooterCityCatalog {
         cities.append(ScooterCity(id: "bg:Sofia", name: "Sofia", countryCode: "BG", center: GeoPoint(latitude: 42.69751, longitude: 23.32415), bounds: GeoBounds(south: 42.6144, west: 23.2607, north: 42.7339, east: 23.3921), feeds: [ScooterCityFeed(id: "bulgaria:bolt_bg_app_328")]))
         cities.append(ScooterCity(id: "bg:Varna", name: "Varna", countryCode: "BG", center: GeoPoint(latitude: 43.21912, longitude: 27.91024), bounds: GeoBounds(south: 43.1903, west: 27.8827, north: 43.2327, east: 27.9664), feeds: [ScooterCityFeed(id: "bulgaria:bolt_bg_app_2098")]))
         cities.append(ScooterCity(id: "bg:Burgas", name: "Burgas", countryCode: "BG", center: GeoPoint(latitude: 42.50651, longitude: 27.46886), bounds: GeoBounds(south: 42.4837, west: 27.4407, north: 42.5372, east: 27.4894), feeds: [ScooterCityFeed(id: "bulgaria:bolt_bg_app_2127")]))
-        cities.append(ScooterCity(id: "md:Chișinău", name: "Chișinău", countryCode: "MD", center: GeoPoint(latitude: 47.00902, longitude: 28.85938), bounds: GeoBounds(south: 46.9663, west: 28.7537, north: 47.0692, east: 28.9047), feeds: [ScooterCityFeed(id: "moldova:bolt_md_app_331")]))
-        cities.append(ScooterCity(id: "si:Ljubljana", name: "Ljubljana", countryCode: "SI", center: GeoPoint(latitude: 46.05108, longitude: 14.50513), bounds: GeoBounds(south: 46.0203, west: 14.4499, north: 46.1037, east: 14.5664), feeds: [ScooterCityFeed(id: "slovenia:bolt_si_app_359")]))
-        cities.append(ScooterCity(id: "ie:Wexford", name: "Wexford", countryCode: "IE", center: GeoPoint(latitude: 52.33417, longitude: -6.4575), bounds: GeoBounds(south: 52.294, west: -6.5239, north: 52.362, east: -6.4371), feeds: [ScooterCityFeed(id: "ireland:bolt_ie_app_1561")]))
     }
 
     private static func appendCities11(_ cities: inout [ScooterCity]) {
+        cities.append(ScooterCity(id: "md:Chișinău", name: "Chișinău", countryCode: "MD", center: GeoPoint(latitude: 47.00902, longitude: 28.85938), bounds: GeoBounds(south: 46.9663, west: 28.7537, north: 47.0692, east: 28.9047), feeds: [ScooterCityFeed(id: "moldova:bolt_md_app_331")]))
+        cities.append(ScooterCity(id: "si:Ljubljana", name: "Ljubljana", countryCode: "SI", center: GeoPoint(latitude: 46.05108, longitude: 14.50513), bounds: GeoBounds(south: 46.0203, west: 14.4499, north: 46.1037, east: 14.5664), feeds: [ScooterCityFeed(id: "slovenia:bolt_si_app_359")]))
+        cities.append(ScooterCity(id: "ie:Wexford", name: "Wexford", countryCode: "IE", center: GeoPoint(latitude: 52.33417, longitude: -6.4575), bounds: GeoBounds(south: 52.294, west: -6.5239, north: 52.362, east: -6.4371), feeds: [ScooterCityFeed(id: "ireland:bolt_ie_app_1561")]))
         cities.append(ScooterCity(id: "mk:Skopje", name: "Skopje", countryCode: "MK", center: GeoPoint(latitude: 41.99646, longitude: 21.43141), bounds: GeoBounds(south: 41.96769, west: 21.35828, north: 42.0227, east: 21.48485), feeds: [ScooterCityFeed(id: "northmacedonia:binbin_mk_skopje")]))
         cities.append(ScooterCity(id: "ba:Sarajevo", name: "Sarajevo", countryCode: "BA", center: GeoPoint(latitude: 43.84864, longitude: 18.35644), bounds: GeoBounds(south: 43.8064, west: 18.27265, north: 43.8825, east: 18.43433), feeds: [ScooterCityFeed(id: "bosnia:binbin_ba_sarajevo")]))
         cities.append(ScooterCity(id: "xk:Pristina", name: "Pristina", countryCode: "XK", center: GeoPoint(latitude: 42.67272, longitude: 21.16688), bounds: GeoBounds(south: 42.62866, west: 21.10128, north: 42.68756, east: 21.22488), feeds: [ScooterCityFeed(id: "kosovo:binbin_xk_pristina")]))
@@ -6996,7 +7005,6 @@ enum ScooterCityCatalog {
         bikeCities.append(ScooterCity(id: "de:Bad Sassendorf", name: "Bad Sassendorf", countryCode: "DE", center: GeoPoint(latitude: 51.5837, longitude: 8.1744), bounds: GeoBounds(south: 51.5632, west: 8.1546, north: 51.5955, east: 8.191)))
         bikeCities.append(ScooterCity(id: "de:Gießen", name: "Gießen", countryCode: "DE", center: GeoPoint(latitude: 50.5814, longitude: 8.6793), bounds: GeoBounds(south: 50.5507, west: 8.6405, north: 50.6104, east: 8.7349)))
         bikeCities.append(ScooterCity(id: "de:Marburg", name: "Marburg", countryCode: "DE", center: GeoPoint(latitude: 50.8091, longitude: 8.7684), bounds: GeoBounds(south: 50.7739, west: 8.7435, north: 50.8482, east: 8.7899)))
-        bikeCities.append(ScooterCity(id: "de:Greifswald", name: "Greifswald", countryCode: "DE", center: GeoPoint(latitude: 54.091, longitude: 13.3981), bounds: GeoBounds(south: 54.0686, west: 13.3418, north: 54.1241, east: 13.4615)))
         bikeCities.append(ScooterCity(id: "de:Achim", name: "Achim", countryCode: "DE", center: GeoPoint(latitude: 53.0128, longitude: 9.0381), bounds: GeoBounds(south: 52.9939, west: 8.9584, north: 53.0345, east: 9.0978)))
         bikeCities.append(ScooterCity(id: "de:Ottersberg", name: "Ottersberg", countryCode: "DE", center: GeoPoint(latitude: 53.1165, longitude: 9.1198), bounds: GeoBounds(south: 53.087, west: 9.0298, north: 53.1558, east: 9.1832)))
         bikeCities.append(ScooterCity(id: "de:Friedrichsdorf", name: "Friedrichsdorf", countryCode: "DE", center: GeoPoint(latitude: 50.2578, longitude: 8.6463), bounds: GeoBounds(south: 50.2394, west: 8.6276, north: 50.2797, east: 8.683)))
@@ -7007,10 +7015,10 @@ enum ScooterCityCatalog {
         bikeCities.append(ScooterCity(id: "de:Torgelow", name: "Torgelow", countryCode: "DE", center: GeoPoint(latitude: 53.6343, longitude: 14.016), bounds: GeoBounds(south: 53.6245, west: 14.0015, north: 53.6477, east: 14.0522)))
         bikeCities.append(ScooterCity(id: "de:Mirow", name: "Mirow", countryCode: "DE", center: GeoPoint(latitude: 53.2783, longitude: 12.8161), bounds: GeoBounds(south: 53.266, west: 12.7877, north: 53.2945, east: 12.8314)))
         bikeCities.append(ScooterCity(id: "de:Lubmin", name: "Lubmin", countryCode: "DE", center: GeoPoint(latitude: 54.1371, longitude: 13.6273), bounds: GeoBounds(south: 54.1271, west: 13.6055, north: 54.1554, east: 13.6559)))
+        bikeCities.append(ScooterCity(id: "de:Kröslin", name: "Kröslin", countryCode: "DE", center: GeoPoint(latitude: 54.1332, longitude: 13.7325), bounds: GeoBounds(south: 54.117, west: 13.7098, north: 54.144, east: 13.7613)))
     }
 
     private static func appendBikeCities1(_ bikeCities: inout [ScooterCity]) {
-        bikeCities.append(ScooterCity(id: "de:Kröslin", name: "Kröslin", countryCode: "DE", center: GeoPoint(latitude: 54.1332, longitude: 13.7325), bounds: GeoBounds(south: 54.117, west: 13.7098, north: 54.144, east: 13.7613)))
         bikeCities.append(ScooterCity(id: "de:Geilenkirchen", name: "Geilenkirchen", countryCode: "DE", center: GeoPoint(latitude: 50.9641, longitude: 6.1236), bounds: GeoBounds(south: 50.9562, west: 6.1018, north: 50.9776, east: 6.153)))
         bikeCities.append(ScooterCity(id: "de:Heinsberg", name: "Heinsberg", countryCode: "DE", center: GeoPoint(latitude: 51.0616, longitude: 6.0965), bounds: GeoBounds(south: 51.0542, west: 6.0845, north: 51.0674, east: 6.1152)))
         bikeCities.append(ScooterCity(id: "de:Hückelhoven", name: "Hückelhoven", countryCode: "DE", center: GeoPoint(latitude: 51.0551, longitude: 6.2259), bounds: GeoBounds(south: 51.0289, west: 6.2115, north: 51.0638, east: 6.2806)))
@@ -7110,10 +7118,10 @@ enum ScooterCityCatalog {
         bikeCities.append(ScooterCity(id: "pl:Ruda Śląska", name: "Ruda Śląska", countryCode: "PL", center: GeoPoint(latitude: 50.2811, longitude: 18.8652), bounds: GeoBounds(south: 50.2282, west: 18.8178, north: 50.3327, east: 18.918)))
         bikeCities.append(ScooterCity(id: "pl:Dąbrowa Górnicza", name: "Dąbrowa Górnicza", countryCode: "PL", center: GeoPoint(latitude: 50.3323, longitude: 19.2053), bounds: GeoBounds(south: 50.3125, west: 19.1626, north: 50.3819, east: 19.2695)))
         bikeCities.append(ScooterCity(id: "pl:Będzin", name: "Będzin", countryCode: "PL", center: GeoPoint(latitude: 50.3295, longitude: 19.123), bounds: GeoBounds(south: 50.3078, west: 19.0739, north: 50.3576, east: 19.1686)))
+        bikeCities.append(ScooterCity(id: "pl:Piekary Śląskie", name: "Piekary Śląskie", countryCode: "PL", center: GeoPoint(latitude: 50.376, longitude: 18.9675), bounds: GeoBounds(south: 50.3356, west: 18.9313, north: 50.4176, east: 19.0164)))
     }
 
     private static func appendBikeCities2(_ bikeCities: inout [ScooterCity]) {
-        bikeCities.append(ScooterCity(id: "pl:Piekary Śląskie", name: "Piekary Śląskie", countryCode: "PL", center: GeoPoint(latitude: 50.376, longitude: 18.9675), bounds: GeoBounds(south: 50.3356, west: 18.9313, north: 50.4176, east: 19.0164)))
         bikeCities.append(ScooterCity(id: "pl:Mysłowice", name: "Mysłowice", countryCode: "PL", center: GeoPoint(latitude: 50.2227, longitude: 19.1368), bounds: GeoBounds(south: 50.1763, west: 19.0959, north: 50.2518, east: 19.1673)))
         bikeCities.append(ScooterCity(id: "pl:Czeladź", name: "Czeladź", countryCode: "PL", center: GeoPoint(latitude: 50.3142, longitude: 19.0818), bounds: GeoBounds(south: 50.2974, west: 19.0543, north: 50.337, east: 19.1114)))
         bikeCities.append(ScooterCity(id: "pl:Pyskowice", name: "Pyskowice", countryCode: "PL", center: GeoPoint(latitude: 50.3954, longitude: 18.6209), bounds: GeoBounds(south: 50.3724, west: 18.5763, north: 50.4141, east: 18.6411)))
@@ -7213,10 +7221,10 @@ enum ScooterCityCatalog {
         bikeCities.append(ScooterCity(id: "jp:Izunokuni", name: "Izunokuni", countryCode: "JP", center: GeoPoint(latitude: 35.0346, longitude: 138.9409), bounds: GeoBounds(south: 34.9901, west: 138.9221, north: 35.0602, east: 138.9669)))
         bikeCities.append(ScooterCity(id: "jp:Kawanishi", name: "Kawanishi", countryCode: "JP", center: GeoPoint(latitude: 34.8274, longitude: 135.4132), bounds: GeoBounds(south: 34.8109, west: 135.3942, north: 34.8396, east: 135.429)))
         bikeCities.append(ScooterCity(id: "jp:Mishima", name: "Mishima", countryCode: "JP", center: GeoPoint(latitude: 35.1201, longitude: 138.9159), bounds: GeoBounds(south: 35.1057, west: 138.9026, north: 35.1326, east: 138.9265)))
+        bikeCities.append(ScooterCity(id: "jp:Hayama", name: "Hayama", countryCode: "JP", center: GeoPoint(latitude: 35.2721, longitude: 139.5784), bounds: GeoBounds(south: 35.253, west: 139.5651, north: 35.285, east: 139.6153)))
     }
 
     private static func appendBikeCities3(_ bikeCities: inout [ScooterCity]) {
-        bikeCities.append(ScooterCity(id: "jp:Hayama", name: "Hayama", countryCode: "JP", center: GeoPoint(latitude: 35.2721, longitude: 139.5784), bounds: GeoBounds(south: 35.253, west: 139.5651, north: 35.285, east: 139.6153)))
         bikeCities.append(ScooterCity(id: "jp:Wakayama", name: "Wakayama", countryCode: "JP", center: GeoPoint(latitude: 34.2321, longitude: 135.1788), bounds: GeoBounds(south: 34.1897, west: 135.1442, north: 34.2483, east: 135.2177)))
         bikeCities.append(ScooterCity(id: "jp:Miyakojima", name: "Miyakojima", countryCode: "JP", center: GeoPoint(latitude: 24.8012, longitude: 125.2814), bounds: GeoBounds(south: 24.7744, west: 125.2562, north: 24.8186, east: 125.3027)))
         bikeCities.append(ScooterCity(id: "jp:Numazu", name: "Numazu", countryCode: "JP", center: GeoPoint(latitude: 35.1006, longitude: 138.8615), bounds: GeoBounds(south: 35.0687, west: 138.836, north: 35.1249, east: 138.8861)))
@@ -7316,10 +7324,10 @@ enum ScooterCityCatalog {
         bikeCities.append(ScooterCity(id: "ba:Zenica", name: "Zenica", countryCode: "BA", center: GeoPoint(latitude: 44.2013, longitude: 17.9119), bounds: GeoBounds(south: 44.188, west: 17.8935, north: 44.2152, east: 17.9485)))
         bikeCities.append(ScooterCity(id: "ba:Banja Luka", name: "Banja Luka", countryCode: "BA", center: GeoPoint(latitude: 44.7724, longitude: 17.2), bounds: GeoBounds(south: 44.7532, west: 17.1847, north: 44.7853, east: 17.2134)))
         bikeCities.append(ScooterCity(id: "nl:Amsterdam", name: "Amsterdam", countryCode: "NL", center: GeoPoint(latitude: 52.3785, longitude: 4.8977), bounds: GeoBounds(south: 52.3074, west: 4.8208, north: 52.4069, east: 4.9754)))
+        bikeCities.append(ScooterCity(id: "nl:Utrecht", name: "Utrecht", countryCode: "NL", center: GeoPoint(latitude: 52.0907, longitude: 5.1107), bounds: GeoBounds(south: 52.053, west: 5.0368, north: 52.1145, east: 5.1805)))
     }
 
     private static func appendBikeCities4(_ bikeCities: inout [ScooterCity]) {
-        bikeCities.append(ScooterCity(id: "nl:Utrecht", name: "Utrecht", countryCode: "NL", center: GeoPoint(latitude: 52.0907, longitude: 5.1107), bounds: GeoBounds(south: 52.053, west: 5.0368, north: 52.1145, east: 5.1805)))
         bikeCities.append(ScooterCity(id: "nl:Den Haag", name: "Den Haag", countryCode: "NL", center: GeoPoint(latitude: 52.0813, longitude: 4.323), bounds: GeoBounds(south: 52.0153, west: 4.2072, north: 52.1255, east: 4.4092)))
         bikeCities.append(ScooterCity(id: "nl:Rotterdam", name: "Rotterdam", countryCode: "NL", center: GeoPoint(latitude: 51.9234, longitude: 4.4697), bounds: GeoBounds(south: 51.8653, west: 4.4066, north: 51.9845, east: 4.5935)))
         bikeCities.append(ScooterCity(id: "nl:Leiden", name: "Leiden", countryCode: "NL", center: GeoPoint(latitude: 52.1656, longitude: 4.4816), bounds: GeoBounds(south: 52.1366, west: 4.4426, north: 52.1837, east: 4.517)))
@@ -7412,7 +7420,7 @@ enum ScooterCityCatalog {
 
     /// How many cities the app covers, and in how many countries, for the card outside coverage:
     /// the entries above and their countries, as COVERED_CITY_TOTAL and COVERED_COUNTRY_TOTAL count them on the web.
-    static let cityCount = 1107
+    static let cityCount = 1110
     static let countryCount = 59
 
     /// Cities by distance from the point to their centre, nearest first.

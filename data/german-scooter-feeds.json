@@ -6435,6 +6435,91 @@
       "bikeStations": true
     },
     {
+      "id": "moin_de_rostock",
+      "country": "DE",
+      "provider": "moin",
+      "city": "Rostock",
+      "center": [
+        54.1193,
+        12.1119
+      ],
+      "bounds": {
+        "south": 54.0519,
+        "north": 54.1867,
+        "west": 12.0325,
+        "east": 12.1914
+      },
+      "discoveryUrl": "https://moin.rideatom.com/gbfs/31/v3.0/gbfs"
+    },
+    {
+      "id": "moin_de_schwerin",
+      "country": "DE",
+      "provider": "moin",
+      "city": "Schwerin",
+      "center": [
+        53.621,
+        11.4125
+      ],
+      "bounds": {
+        "south": 53.5743,
+        "north": 53.6677,
+        "west": 11.339,
+        "east": 11.4861
+      },
+      "discoveryUrl": "https://moin.rideatom.com/gbfs/244/v3.0/gbfs"
+    },
+    {
+      "id": "moin_de_stralsund",
+      "country": "DE",
+      "provider": "moin",
+      "city": "Stralsund",
+      "center": [
+        54.3049,
+        13.0703
+      ],
+      "bounds": {
+        "south": 54.264,
+        "north": 54.3458,
+        "west": 13.0178,
+        "east": 13.1229
+      },
+      "discoveryUrl": "https://moin.rideatom.com/gbfs/251/v3.0/gbfs"
+    },
+    {
+      "id": "moin_de_greifswald",
+      "country": "DE",
+      "provider": "moin",
+      "city": "Greifswald",
+      "center": [
+        54.0859,
+        13.4026
+      ],
+      "bounds": {
+        "south": 54.0634,
+        "north": 54.1084,
+        "west": 13.3346,
+        "east": 13.4706
+      },
+      "discoveryUrl": "https://moin.rideatom.com/gbfs/254/v3.0/gbfs"
+    },
+    {
+      "id": "moin_de_neubrandenburg",
+      "country": "DE",
+      "provider": "moin",
+      "city": "Neubrandenburg",
+      "center": [
+        53.5567,
+        13.2527
+      ],
+      "bounds": {
+        "south": 53.5122,
+        "north": 53.6011,
+        "west": 13.185,
+        "east": 13.3205
+      },
+      "discoveryUrl": "https://moin.rideatom.com/gbfs/413/v3.0/gbfs"
+    },
+    {
       "id": "lime_de_app_augsburg",
       "provider": "lime",
       "city": "Augsburg",
