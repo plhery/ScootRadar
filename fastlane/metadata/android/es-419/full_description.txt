@@ -15,7 +15,7 @@ La app correcta, con un toque
 “Abrir en” te lleva a la app del propio operador, donde desbloqueas y pagas como siempre. ScootRadar no renta ni reserva scooters.
 
 Dónde funciona
-Los scooters de 39 operadores, en más de 1,000 ciudades y pueblos de 59 países: México, Brasil y Chile; Estados Unidos y Canadá; España, Francia, Suiza, Alemania, Italia, el Reino Unido, Polonia, Noruega, Suecia, Finlandia y otros países de Europa; Japón y Corea del Sur; Israel, Turquía, Nueva Zelanda y otros. Entre ellas están Monterrey, Santiago de Chile, São Paulo, Chicago, Berlín, Oslo, Tokio, Roma y Seúl. Donde ningún operador publica sus datos, el mapa te lo dice y te muestra las ciudades más cercanas que sí los tienen.
+Los scooters de 40 operadores, en más de 1,000 ciudades y pueblos de 59 países: México, Brasil y Chile; Estados Unidos y Canadá; España, Francia, Suiza, Alemania, Italia, el Reino Unido, Polonia, Noruega, Suecia, Finlandia y otros países de Europa; Japón y Corea del Sur; Israel, Turquía, Nueva Zelanda y otros. Entre ellas están Monterrey, Santiago de Chile, São Paulo, Chicago, Berlín, Oslo, Tokio, Roma y Seúl. Donde ningún operador publica sus datos, el mapa te lo dice y te muestra las ciudades más cercanas que sí los tienen.
 
 Privacidad desde el diseño
 Sin cuenta y sin anuncios. Tu ubicación se usa en tu celular, para centrar el mapa y calcular los tiempos a pie. Al consultar el mapa, el servidor recibe el área visible. Si pides una ruta a pie, la aplicación también envía al servidor las coordenadas de tu punto de partida y de tu destino. Las estadísticas de uso se pueden desactivar en Ajustes.
@@ -26,6 +26,6 @@ Además
 • Texto grande, TalkBack y Quitar animaciones
 • Español, inglés, alemán, francés, italiano, neerlandés, noruego, portugués e islandés
 
-Las posiciones vienen de los operadores y las autoridades, y pueden tener unos minutos de retraso. En el mapa están Lime, Bolt, Bird, Voi, Dott, Hopp, Beam, Whoosh y otros 31 operadores, según la ciudad.
+Las posiciones vienen de los operadores y las autoridades, y pueden tener unos minutos de retraso. En el mapa están Lime, Bolt, Bird, Voi, Dott, Hopp, Beam, Whoosh y otros 32 operadores, según la ciudad.
 
 ScootRadar es independiente y no está vinculado a los operadores; sus nombres son marcas de sus respectivos titulares. ScootRadar es de código abierto.

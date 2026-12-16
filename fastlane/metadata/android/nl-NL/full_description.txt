@@ -15,7 +15,7 @@ Eén tik naar de juiste app
 ‘Openen in’ brengt je naar de eigen app van de aanbieder, waar je zoals gewoonlijk ontgrendelt en betaalt. ScootRadar verhuurt en reserveert geen deelsteps.
 
 Waar het werkt
-De steps van 39 aanbieders, in meer dan 1.000 steden en gemeenten in 59 landen: Zwitserland, Frankrijk, Duitsland, België, Italië, het Verenigd Koninkrijk, Spanje, Polen, Noorwegen, Zweden, Finland en elders in Europa; de Verenigde Staten en Canada; Brazilië, Chili en Mexico; Japan en Zuid-Korea; Israël, Turkije, Nieuw-Zeeland en meer. Daaronder zijn Berlijn, Brussel, Oslo, Tokio, Chicago, Santiago, Rome, São Paulo, Stockholm, Seoul en Zürich. Waar geen enkele aanbieder zijn data publiceert, zegt de kaart dat en krijg je de dichtstbijzijnde steden die wel data hebben.
+De steps van 40 aanbieders, in meer dan 1.000 steden en gemeenten in 59 landen: Zwitserland, Frankrijk, Duitsland, België, Italië, het Verenigd Koninkrijk, Spanje, Polen, Noorwegen, Zweden, Finland en elders in Europa; de Verenigde Staten en Canada; Brazilië, Chili en Mexico; Japan en Zuid-Korea; Israël, Turkije, Nieuw-Zeeland en meer. Daaronder zijn Berlijn, Brussel, Oslo, Tokio, Chicago, Santiago, Rome, São Paulo, Stockholm, Seoul en Zürich. Waar geen enkele aanbieder zijn data publiceert, zegt de kaart dat en krijg je de dichtstbijzijnde steden die wel data hebben.
 
 Privacy ingebouwd
 Geen account en geen reclame. Je locatie wordt op je telefoon gebruikt, om de kaart te centreren en de tijd te voet te berekenen. Bij het bekijken van de kaart ontvangt de server het zichtbare kaartgebied. Als je een wandelroute opvraagt, stuurt de app ook de coördinaten van je vertrekpunt en bestemming naar de server. Gebruiksstatistieken kun je uitzetten in Instellingen.
@@ -26,6 +26,6 @@ Ook
 • Grote tekst, TalkBack en Animaties verwijderen
 • Nederlands, Engels, Duits, Frans, Italiaans, Noors, Portugees, Spaans en IJslands
 
-De posities komen van de aanbieders en overheden, en kunnen een paar minuten oud zijn. Op de kaart staan Lime, Bolt, Bird, Voi, Dott, Hopp, Beam, Whoosh en 31 andere aanbieders, afhankelijk van de stad.
+De posities komen van de aanbieders en overheden, en kunnen een paar minuten oud zijn. Op de kaart staan Lime, Bolt, Bird, Voi, Dott, Hopp, Beam, Whoosh en 32 andere aanbieders, afhankelijk van de stad.
 
 ScootRadar is onafhankelijk en niet verbonden aan de aanbieders; hun namen zijn handelsmerken van hun eigenaars. ScootRadar is open source.
