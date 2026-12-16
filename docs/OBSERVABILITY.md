@@ -270,12 +270,15 @@ those not from sharedmobility.ch (see [Empty feeds](#empty-feeds)):
   it ([RideMovi](ridemovi-app-map.md)). Until 30 November 2026 such a vehicle failed
   its town's whole sweep. Since 30 November 2026.
 - `scootradar_source_shape_errors_total{reader}`: answers of a docked share's own station
-  list, where it has no GBFS feed we read, whose shape its reader does not know: its list
-  gone, or a field renamed so that no station reads (`src/lib/sourceShape.ts`). Readers
+  list, where it has no GBFS feed we read or is read ahead of it, whose shape its reader
+  does not know: its list gone, or a field renamed so that no station reads
+  (`src/lib/sourceShape.ts`). Readers, each at 0 from the start:
   `urbansharing-dock-groups` (Malmö by bike, Urban Sharing's rider API) and
-  `bordeaux-vcub` (Le Vélo par TBM, Bordeaux Métropole's dataset `ci_vcub_p`), each at 0
-  from the start. Both feeds are held until both apps carry their brands (Desk [716];
-  docs/bikes-catalog-plan.md), so it stays at 0 until then. Since 13 December 2026.
+  `bordeaux-vcub` (Le Vélo par TBM, Bordeaux Métropole's dataset `ci_vcub_p`), both held
+  until both apps carry their brands (Desk [716]; docs/bikes-catalog-plan.md), so at 0
+  until then; since 16 December 2026 `ns-ovfiets` (OV-fiets, NS's Places API, read ahead
+  of openOV's GBFS copy while the cache has `NS_API_KEY`), where an empty list is NS
+  having no data and is not counted. Since 13 December 2026.
 - `scootradar_pricing_plan_refreshes_total{outcome="listed|unlisted"}`: a feed's
   pricing plans fetched again because a scooter named a plan they did not list, as
   Lime's do when its rate changes; `unlisted` if one is still missing afterwards or the
@@ -593,7 +596,7 @@ The alert rules:
 | ScootRadar feed stopped | a feed served more than half of the last 7 days has been expired for 10 minutes (15 for Voi Switzerland, as Sentry), by its cadence's rule; one alert per feed. Not in its seasonal pause, whose days count as served, so a feed that does not come back after its season is reported; nor under a night ban at all its service areas, until 30 minutes after it, as Sentry (the ban holds the feed out for 20 minutes after it ends, then the rule waits its 10). |
 | ScootRadar feed empty | a feed, or a town read in groups, has listed no available scooter for 3 days, outside its seasonal pause (see [Empty feeds](#empty-feeds)); a warning, grouped by provider |
 | ScootRadar feed discovery stale | no successful discovery for 2 hours |
-| ScootRadar source changed shape | a reader of a docked share's own station list (Malmö by bike's, Le Vélo par TBM's) did not know the shape of its answer twice or more in an hour, for 10 minutes (`scootradar_source_shape_errors_total`); one alert per reader, a warning in Grafana only. The source changed without a word: read it by hand, mend the reader and its saved sample, deploy the cache |
+| ScootRadar source changed shape | a reader of a docked share's own station list that is not a GBFS feed (Malmö by bike's, Le Vélo par TBM's, NS's list of OV-fiets' locations) did not know the shape of its answer twice or more in an hour, for 10 minutes (`scootradar_source_shape_errors_total`); one alert per reader, a warning in Grafana only. The source changed without a word: read it by hand, mend the reader and its saved sample, deploy the cache |
 | ScootRadar cache restarting | one build has restarted more than three times in an hour (a deploy is not counted) |
 | ScootRadar cache memory high | over 2.7 GB, or a V8 heap over 2.1 GB, for 15 minutes (the container's limit is 3072 MiB, of which the cache gives the heap 2304 MiB, and the heap runs out first) |
 | ScootRadar Geoapify near its daily limit | address searches sent Geoapify over 2,400 requests in 24 hours (its free plan allows 3,000 a day); a rolling day, so it fires no later than the calendar day does |
