@@ -40,10 +40,16 @@ them against, and was added once a fourth found 5 and one to check. See
 ## Found, not added yet
 
 These feeds are public and were live when checked. Nothing blocks them except
-the work.
+the work, or an app release that knows their brand.
 
-None on 25 October 2026, since BinBin's areas in Skopje, Sarajevo and Pristina
-were added.
+- **MOIN** (Rostock, Schwerin, Stralsund, Greifswald and Neubrandenburg):
+  five keyless GBFS 3.0 feeds on ATOM Mobility, about 1,600 available scooters
+  on 16 December 2026, found after a rider asked for the brand. MOIN is in the
+  provider catalog from that day, for the release after 1.5.11; its feeds wait
+  until both apps' release with it is live, and the entries to add are ready
+  ([MOIN, December 2026](german-italian-scooter-feeds.md#moin-december-2026)).
+  Stralsund and Neubrandenburg would be new towns, and Greifswald a scooter
+  town.
 
 ## Waiting on a decision
 

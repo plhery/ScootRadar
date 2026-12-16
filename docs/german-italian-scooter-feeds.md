@@ -68,6 +68,12 @@ Rome's feed still listed a few scooters. Elerent's
 scooters in Catania followed on 14 October 2026; see
 [Elerent in Catania, October 2026](#elerent-in-catania-october-2026).
 
+MOIN's feeds in Rostock, Schwerin, Stralsund, Greifswald and Neubrandenburg,
+about 1,600 available scooters on ATOM Mobility, were found on 16 December
+2026, after a rider asked for the brand. MOIN is in the provider catalog from
+that day, for the release after 1.5.11, and its feeds wait until both apps'
+release with it is live; see [MOIN, December 2026](#moin-december-2026).
+
 | Country | Operator | Enabled feeds | Coverage |
 | --- | --- | ---: | --- |
 | Germany | Dott | 15 | Aachen, Berlin, Düsseldorf, Essen, Hannover, Köln, Langenfeld, Leipzig, München, Münster and Potsdam; Heidelberg, Heilbronn, Kaiserslautern and Stuttgart (MobiData BW) |
@@ -615,6 +621,100 @@ The token's long-term lifetime is unknown; rejected sessions require an
 operator login and replacement of the cache's private file. No login, ride
 or payment action runs in the collector.
 
+## MOIN, December 2026
+
+MOIN is the scooter and car share of MIR Solutions GmbH of Rostock
+([moin-sharing.app](https://moin-sharing.app/)), whose site names its scooters
+in Rostock, Schwerin, Greifswald, Stralsund and Neubrandenburg (read on
+16 December 2026). It is on ATOM Mobility, as Yoio and Hoppy are: its iPhone
+app is `moin.rideatom.live` (App Store 1523833058, MIR Solutions GmbH), its
+Android app `moin.app`, and `moin.rideatom.com` sends a browser to its site.
+ATOM publishes its feeds as keyless GBFS 3.0 at
+`https://moin.rideatom.com/gbfs/<id>/v3.0/gbfs`. Every feed URL is on the
+discovery's origin and under its directory, and no feed gives a
+`license_url`, as Yoio's don't.
+
+**Held for the release after 1.5.11.** MOIN entered `data/providers.json` on
+16 December 2026 (`moin`, initials Mn, #055169), after both apps' 1.5.11
+were numbered for the stores (9f93ae447, ec6b0bf03). Its feeds are in no catalog until both apps'
+release with it is live: the apps before draw a vehicle of a provider they
+don't know as a marker in no colour, in no chip or group, with no app to open
+([Docked bike shares, for scale](bikes-catalog-plan.md#docked-bike-shares-for-scale)).
+
+| ATOM id | ATOM's name | Town | Available | Unlock and minute |
+| ---: | --- | --- | ---: | --- |
+| 31 | 2-Rostock | Rostock | 940 to 950 | €0.49 and €0.23 |
+| 244 | 1-Schwerin | Schwerin | 139 or 140 | €0.49 and €0.23 |
+| 251 | 3-Stralsund | Stralsund | 126 or 127 | €0.99 and €0.35 |
+| 254 | 4-Greifswald | Greifswald | 202 to 205 | €0.99 and €0.35 |
+| 413 | 5-Neubrandenburg | Neubrandenburg | 186 to 189 | €0.99 and €0.35 |
+
+- **The ids.** ATOM's ids are one sequence across its operators, and each
+  operator's host answers only its own: `moin.rideatom.com` answers
+  "Incorrect data." or "Incorrect id." for another operator's id, and
+  "GBFS disabled", with no name, for MOIN's own ids 88, 182, 303, 554 and
+  1344. Ids 1 to 416, 451 to 677, 1134 to 1360 and 1817 to 2040 were read on
+  16 December 2026; the five towns of MOIN's site were all found, so the rest
+  was left.
+- **ATOM's burst limit.** Four readers at once, about 1,050 requests in eight
+  minutes, had this Mac's address refused (HTTP 403) for a few minutes, as the
+  burst of about 900 noted under [Zeus](#zeuss-move-to-atom-mobility-october-2026)
+  would have it. Read ids one at a time, no faster than one a second, and stop
+  well short of 900.
+- **Liveness.** Each feed was polled six times, five minutes apart, between
+  19:05 and 19:40 CET on Wednesday 16 December 2026, each scooter followed by
+  the number in its link, and every town had rides. Rostock listed 940 to 950
+  available scooters, with 32 leaving and 32 coming back between polls and 9
+  moving, 7 of them by more than 300 m; Schwerin 139 or 140 (3 and 3, 2
+  moving), Stralsund 126 or 127 (4 and 4), Greifswald 202 to 205 (5 and 8, 1
+  moving) and Neubrandenburg 186 to 189 (none leaving, 3 coming back, 3
+  moving, one by more than 300 m). As Yoio's, the feeds stamp `last_updated`
+  with the time of the request and give no `last_reported`.
+- **Scooters:** every type is `scooter_standing`, `electric`: OKAI ES400A,
+  ES400B and ES410, by the plans' names. The vehicles give range alone
+  (`current_range_meters`, up to 25 km, 30 km for the ES400A and 50 km for the
+  ES410), as Yoio's, so the map will show range and no percentage. Rostock's
+  vehicles are all ES410s, though its plans also price the two others. No
+  feed has stations or bikes.
+- **Prices:** each plan's unlock price and minute rate, as in the table;
+  each plan's description caps a ride at €29.
+- **Bounds:** the zones where a ride may start (15 in Rostock, one in each
+  other town), plus 0.005° of latitude and 0.01° of longitude, as Yoio's.
+  Every scooter seen stood inside them. Rostock's run from Warnemünde to the
+  city's south.
+- **Rental links** (`https://ridemoin.app.link/<number>`) name each scooter
+  by the number it carries, the same in every poll. MOIN's apps claim the
+  host on both platforms (`moin.app`'s asset links, `moin.rideatom.live`'s
+  app site association), and a phone without the app goes to the App Store
+  page.
+- **Colour:** its logo's teal, #055169, 8.8 to 1 with white initials; the
+  nearest provider colour, 3electra's #0f6f86, is ΔE2000 10.3 away. Its
+  initials are Mn, as Mo is Mobi's.
+- **Night rules:** not checked yet. `data/rental-curfews.json` has none for
+  Rostock and Schwerin, where Voi and Dott run; check Stralsund, Greifswald and
+  Neubrandenburg before the feeds go on.
+- **Load:** five feeds without stations cost one `vehicle_status` a
+  collection each, plus five metadata documents an hour: about 40 requests an
+  hour on `moin.rideatom.com` while nobody looks, under the cache's pacing of
+  one request every 500 ms per `rideatom.com` host.
+
+To switch them on, once both apps' release with MOIN is live: add the entries
+below to `data/german-scooter-feeds.json`, run `npm run generate:providers`,
+and update [ATOM's request rate](#atoms-request-rate-october-2026), the table
+above it, `DATA_SOURCES.md`, the landing page's counts and the Rostock and
+Schwerin guides, which say MOIN is not on the map. Greifswald is a town of
+nextbike's bikes alone until then; Stralsund and Neubrandenburg are new.
+
+```json
+{ "id": "moin_de_rostock", "country": "DE", "provider": "moin", "city": "Rostock", "center": [54.1193, 12.1119], "bounds": { "south": 54.0519, "north": 54.1867, "west": 12.0325, "east": 12.1914 }, "discoveryUrl": "https://moin.rideatom.com/gbfs/31/v3.0/gbfs" },
+{ "id": "moin_de_schwerin", "country": "DE", "provider": "moin", "city": "Schwerin", "center": [53.621, 11.4125], "bounds": { "south": 53.5743, "north": 53.6677, "west": 11.339, "east": 11.4861 }, "discoveryUrl": "https://moin.rideatom.com/gbfs/244/v3.0/gbfs" },
+{ "id": "moin_de_stralsund", "country": "DE", "provider": "moin", "city": "Stralsund", "center": [54.3049, 13.0703], "bounds": { "south": 54.264, "north": 54.3458, "west": 13.0178, "east": 13.1229 }, "discoveryUrl": "https://moin.rideatom.com/gbfs/251/v3.0/gbfs" },
+{ "id": "moin_de_greifswald", "country": "DE", "provider": "moin", "city": "Greifswald", "center": [54.0859, 13.4026], "bounds": { "south": 54.0634, "north": 54.1084, "west": 13.3346, "east": 13.4706 }, "discoveryUrl": "https://moin.rideatom.com/gbfs/254/v3.0/gbfs" },
+{ "id": "moin_de_neubrandenburg", "country": "DE", "provider": "moin", "city": "Neubrandenburg", "center": [53.5567, 13.2527], "bounds": { "south": 53.5122, "north": 53.6011, "west": 13.185, "east": 13.3205 }, "discoveryUrl": "https://moin.rideatom.com/gbfs/413/v3.0/gbfs" }
+```
+
+The centres are the middles of the zones where a ride may start.
+
 ## Known gaps
 
 - Dott no longer publishes most German regions, among them Hamburg, Bremen,
@@ -690,6 +790,8 @@ Zeus publishes its own city feeds at `https://zeus.city/api/v1/mds/gbfs/<city>/g
 and on ATOM Mobility at `https://zeus.rideatom.com/gbfs/<id>/v3.0/gbfs`.
 Yoio publishes its own feeds on ATOM Mobility, at `https://yoio.rideatom.com/gbfs/<id>/v3.0/gbfs`,
 and Elerent its Catania feed, at `https://elerent.rideatom.com/gbfs/2166/v3.0/gbfs`.
+MOIN publishes its five, held for now, at `https://moin.rideatom.com/gbfs/<id>/v3.0/gbfs`
+([MOIN, December 2026](#moin-december-2026)).
 [Dott Germany discovery](https://gbfs.api.ridedott.com/public/v2/countries/de/gbfs.json)
 contains repeated feed names for separate cities, so each reviewed city is collected
 independently. Bird's own feeds for

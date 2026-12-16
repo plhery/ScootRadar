@@ -98,6 +98,7 @@ const PROVIDER_DEFINITIONS = {
   hsl_city_bikes: { name: "HSL city bikes", color: "#0179c8", initial: "HS", app: { link: "https://www.hsl.fi/en/citybikes", appStoreId: 1340229182 }, bikesOnly: true },
   malmo_by_bike: { name: "Malmö by bike", color: "#003f24", initial: "Ma", app: { link: "https://www.malmobybike.se/", appStoreId: 1087062544 }, bikesOnly: true },
   le_velo_tbm: { name: "Le Vélo par TBM", color: "#e2007a", initial: "LV", app: { link: "https://www.infotbm.com/fr/le-velo-conseils-utilisation", appStoreId: 1492096341 }, bikesOnly: true },
+  moin: { name: "MOIN", color: "#055169", initial: "Mn", app: { link: "https://ridemoin.app.link/", appStoreId: 1523833058 } },
 } as const;
 
 export type ProviderKey = keyof typeof PROVIDER_DEFINITIONS;
@@ -195,6 +196,7 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   jet: {"prefixes":["jet_"]},
   bixi: {"prefixes":["bixi"]},
   tugo: {"prefixes":["tugo"]},
+  moin: {"prefixes":["moin"]},
   voi: {"prefixes":["voi"]},
   veo: {"prefixes":["veo"]},
 };
@@ -511,4 +513,9 @@ export const RENTAL_LINK_POLICIES: Record<string, RentalLinkPolicy> = {
   // the one infotbm.com gives Le Vélo's pages (4.6 to 1), and its initials are LV. Its feed is held until both apps
   // carry the brand (Desk [716], 13 December 2026).
   le_velo_tbm: { schemes: [], httpsHosts: [] },
+  // MOIN (MIR Solutions GmbH, Rostock) is on ATOM Mobility, as Yoio is: its links, on ridemoin.app.link, which its apps
+  // claim on both platforms, name each scooter by the number it carries, and open the App Store page without the app.
+  // Its teal is its logo's (8.8 to 1 with white), and its initials are Mn, as Mo is Mobi's. Its feeds are held until
+  // both apps carry the brand (docs/german-italian-scooter-feeds.md, "MOIN, December 2026").
+  moin: { schemes: [], httpsHosts: ["ridemoin.app.link","moin-sharing.app"] },
 };

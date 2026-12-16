@@ -91,6 +91,7 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
     case hsl_city_bikes
     case malmo_by_bike
     case le_velo_tbm
+    case moin
 
     var id: String { rawValue }
 
@@ -183,6 +184,7 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         case .hsl_city_bikes: "HSL city bikes"
         case .malmo_by_bike: "Malmö by bike"
         case .le_velo_tbm: "Le Vélo par TBM"
+        case .moin: "MOIN"
         }
     }
 
@@ -275,6 +277,7 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         case .hsl_city_bikes: "HS"
         case .malmo_by_bike: "Ma"
         case .le_velo_tbm: "LV"
+        case .moin: "Mn"
         }
     }
 
@@ -349,6 +352,7 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         case .hsl_city_bikes: OperatorApp(link: URL(string: "https://www.hsl.fi/en/citybikes")!, appStore: URL(string: "https://apps.apple.com/app/id1340229182")!)
         case .malmo_by_bike: OperatorApp(link: URL(string: "https://www.malmobybike.se/")!, appStore: URL(string: "https://apps.apple.com/app/id1087062544")!)
         case .le_velo_tbm: OperatorApp(link: URL(string: "https://www.infotbm.com/fr/le-velo-conseils-utilisation")!, appStore: URL(string: "https://apps.apple.com/app/id1492096341")!)
+        case .moin: OperatorApp(link: URL(string: "https://ridemoin.app.link/")!, appStore: URL(string: "https://apps.apple.com/app/id1523833058")!)
         default: nil
         }
     }
@@ -444,6 +448,7 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         case .hsl_city_bikes: UIColor(red: 0.003922, green: 0.474510, blue: 0.784314, alpha: 1)
         case .malmo_by_bike: UIColor(red: 0.000000, green: 0.247059, blue: 0.141176, alpha: 1)
         case .le_velo_tbm: UIColor(red: 0.886275, green: 0.000000, blue: 0.478431, alpha: 1)
+        case .moin: UIColor(red: 0.019608, green: 0.317647, blue: 0.411765, alpha: 1)
         }
     }
 
@@ -533,6 +538,7 @@ enum ScooterProvider: String, CaseIterable, Identifiable, Sendable {
         (.jet, [], ["jet_"]),
         (.bixi, [], ["bixi"]),
         (.tugo, [], ["tugo"]),
+        (.moin, [], ["moin"]),
         (.voi, [], ["voi"]),
         (.veo, [], ["veo"]),
     ]
@@ -853,6 +859,11 @@ extension ScooterRentalLinkPolicy {
         // Its magenta is the one infotbm.com gives Le Vélo's pages (4.6 to 1), and its initials are LV. Its feed is
         // held until both apps carry the brand (Desk [716], 13 December 2026).
         "le_velo_tbm": ProviderPolicy(schemes: [], httpsHosts: []),
+        // MOIN (MIR Solutions GmbH, Rostock) is on ATOM Mobility, as Yoio is: its links, on ridemoin.app.link, which
+        // its apps claim on both platforms, name each scooter by the number it carries, and open the App Store page
+        // without the app. Its teal is its logo's (8.8 to 1 with white), and its initials are Mn, as Mo is Mobi's. Its
+        // feeds are held until both apps carry the brand (docs/german-italian-scooter-feeds.md, "MOIN, December 2026").
+        "moin": ProviderPolicy(schemes: [], httpsHosts: ["ridemoin.app.link","moin-sharing.app"]),
     ]
 }
 

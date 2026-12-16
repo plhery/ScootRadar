@@ -214,15 +214,19 @@ read-only data source as the returning riders', and shows counts only.
   `review_link_open`, as taps, as sessions and as a share of the Settings sessions, per app,
   with the taps per week. Beside them, the times an app asked for the store's rating card
   (`review_ask`), which is not the row.
-- **Rental taps by bike brand** (Desk [621]: felyx, Cooltra, Check, dublinbikes, vel'OH!,
+- **Rental taps by new brand** (Desk [621]: felyx, Cooltra, Check, dublinbikes, vel'OH!,
   Lovélo, Verona Bike and Oslo Bysykkel, in the apps from 1.5.8 and on the map since their
   feeds were switched on, on 8 December 2026; docs/bikes-catalog-plan.md, "Then: the seven
   brands of 1.5.8"), and Metro Bike Share (Desk [713], Los Angeles) and the seven docked
   shares of Desk [716] (Tugo, Lundahoj, Bublr Bikes, Careem BIKE, HSL city bikes, Malmö by
   bike and Le Vélo par TBM), in the apps from 1.5.10 and on the map since their feeds were
   switched on, on 15 December 2026 (docs/bikes-catalog-plan.md, "Then: the eight docked
-  shares of 1.5.10"). Shown: the brand's bike and station cards opened (`vehicle_select`,
-  `station_select`). Used: `rental_open` with the brand, a tap on Open in, per client
+  shares of 1.5.10"), and MOIN's scooters in Rostock, Schwerin, Stralsund, Greifswald and
+  Neubrandenburg, in the apps from the release after 1.5.11 and on the map once its feeds
+  are switched on after it (docs/german-italian-scooter-feeds.md, "MOIN, December 2026").
+  The panel was "Rental taps by bike brand" until MOIN, its first scooter brand, on
+  16 December 2026. Shown: the brand's scooter, bike and station cards opened
+  (`vehicle_select`, `station_select`). Used: `rental_open` with the brand, a tap on Open in, per client
   (web, iPhone, Android), the sessions that tapped and the taps per card opened. The last
   row is every brand, scooters too, for scale: 672 taps and 5,934 cards in the 30 days to
   7 December 2026.

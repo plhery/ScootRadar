@@ -672,7 +672,7 @@ apps' release with it is live, then goes in data/american-scooter-feeds.json in 
   500 m: south 33.924, north 34.1822, west -118.4968, east -118.22. Its 4 stations in Santa Monica (58 bikes that day)
   fall in that town's box too; Culver City has none.
 - **Asked for:** Los Angeles 231 times and Santa Monica 67 in the week to 13 December 2026.
-- **Use counter:** its row is in "Rental taps by bike brand" (Feature use, panel 4) from the same day, 0 until the
+- **Use counter:** its row is in "Rental taps by new brand" (Feature use, panel 4) from the same day, 0 until the
   release and the feed.
 
 ### Held for the next release: the seven docked shares of Desk [716]
@@ -684,7 +684,7 @@ The user answered Desk [716] "All seven" on 13 December 2026: seven docked bike 
 more, brands the apps don't know, go in as Metro Bike Share does. Their entries in data/providers.json are in from that
 day; their feeds are held until both apps' release with them is live, then go in their countries' catalogs in one push,
 with Metro Bike Share's. Each is `bikesOnly` and `dockedBikes` (HSL's `bikeStations` instead, below), and its row is in
-"Rental taps by bike brand" (Feature use, panel 4), 0 until then. Read at about 20:15 UTC on 13 December 2026; asked
+"Rental taps by new brand" (Feature use, panel 4), 0 until then. Read at about 20:15 UTC on 13 December 2026; asked
 for in the week to 13 December, from docs/coverage-gaps.md.
 
 | Brand (key, initials, colour) | App (App Store, Google Play) | Feed | That evening | Planned entry and box (stations' spread plus about 500 m) |
@@ -1150,7 +1150,7 @@ Store from 06:21 UTC. Twelve systems, each `bikesOnly`, read at 08:44 UTC throug
 - **What a rider sees.** On the website now, with Bikes chosen. Both apps' 1.5.8 know the eight providers and ask
   the API wherever the map is, so these bikes reach their maps; Dublin, Luxembourg and Rouen are in neither app's
   search or coverage until the next build of each. How often each brand's cards are opened and its Open in tapped is
-  on Grafana, "Rental taps by bike brand" (scootradar-features, panel 4).
+  on Grafana, "Rental taps by new brand" (scootradar-features, panel 4).
 
 ### Then: MOBIbike in Dresden
 
@@ -1197,7 +1197,7 @@ the live cache at 04:32 UTC, all eight `ok`, HSL's paused.
 - **Credits.** DATA_SOURCES.md names each source; data/countries.json credits the two whose licences ask for it,
   Fifteen's ODbL for HSL's feed and the Licence Ouverte for Bordeaux Métropole's dataset.
 - **What a rider sees.** With Bikes chosen, on the website and in both apps' 1.5.10, which know the eight brands. Open
-  in opens the app each is rented in (Careem's at its station); how often is on Grafana, "Rental taps by bike brand"
+  in opens the app each is rented in (Careem's at its station); how often is on Grafana, "Rental taps by new brand"
   (scootradar-features, panel 4). The eight areas are in the apps' coverage from their next builds.
 
 ## Decisions for the user
