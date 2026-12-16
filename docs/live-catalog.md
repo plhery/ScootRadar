@@ -53,9 +53,14 @@ town with a night ban added after a release gets it with the next release.
 - **At launch**, before the map is drawn, an app reads the copy it saved, checks it (below) and
   uses it in place of the bundled catalog for what follows. Nothing changes while it runs: a
   catalog fetched during a session is saved for the next launch.
-- **Then**, at most once every 6 hours, it asks for the file again in the background, with the
-  ETag of the copy it has, and saves a new one that passes the checks. A failure is silent; the
-  next launch asks again.
+- **Then**, as the map shows and comes back to the front, at most once every 6 hours, it asks for
+  the file again in the background, with the ETag of the copy it has, and saves a new one that
+  passes the checks. Only an answer counts toward the 6 hours (a 304, or a file, one that fails the
+  checks included): a failure is silent, the same session waits 6 hours, and the next launch asks
+  again. An update of the app asks at once (by build number on the iPhone, version code on
+  Android), and so does a clock set back before the last answer. The copy and the time of the last
+  answer are kept with the app's files (Application Support, filesDir), out of backups and of the
+  caches the system empties.
 - **Brands**: a key the app was built with keeps its bundled name, initials, colour, app and
   rental links; the file adds the keys it doesn't know, which are shown, counted and filtered like
   the others and on in the filters (as a brand new to an update is).
