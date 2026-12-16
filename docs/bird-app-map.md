@@ -2,7 +2,7 @@
 
 Since 28 October 2026 the Node cache reads Bird's rider map, signed in, where
 Bird or Spin publishes no feed ([`server/birdApp.ts`](../server/birdApp.ts)),
-44 areas since 5 November. Bird's scooters in the United States: Austin,
+44 areas from 5 November and 42 since 16 December 2026. Bird's scooters in the United States: Austin,
 Bloomington, IN, Charlotte, Coral Gables, Harrisonburg, Jacksonville,
 Knoxville, Long Beach, Mankato, Mesa, Ogden, Sacramento, Scottsdale, Wilmington, NC,
 Winona and Yonkers. Spin's: Auburn, AL, Baton Rouge, Canton, OH, Greeley,
@@ -10,16 +10,18 @@ Greenwood Village, CO, Kent, OH, Moscow, ID, Pullman, San Diego State and
 Santa Monica. Bird's in Canada:
 Brampton, Cochrane, Cranbrook, Kamloops, Lethbridge, Medicine Hat,
 Mississauga, Okotoks, Oshawa, Penticton, Pickering, Spruce Grove (with
-Stony Plain), St. Albert and Vernon. Bird's in Spain: Getafe and Oviedo.
-Bird's in Portugal: Covilhã. Bird's in Austria: Innsbruck. Each of these
-countries' credits names the map and links Bird's site; Austria's, Spain's
-and Portugal's did not until 24 November 2026.
+Stony Plain), St. Albert and Vernon. Bird's in Portugal: Covilhã. Bird's in Austria:
+Innsbruck. Each of these countries' credits names the map and links Bird's
+site; Austria's and Portugal's did not until 24 November 2026. Bird's in
+Spain, Getafe and Oviedo, were retired on 16 December 2026, once Bird had
+left Spain and both read empty ([Europe](#europe-november-2026)), and
+Spain's credits no longer name the map.
 The user asked for it on 27
 October 2026, after [the research reader](../scripts/bird-app-map.mjs) had
 shown the map's decoys could be told from real replies. Everything Bird
 and Spin publish stays read from their public feeds at `mds.bird.co` and
-`gbfs.spin.pm`, but for Getafe, whose feed lists fewer than half of its
-scooters ([Europe](#europe-november-2026)). Rome's feed leaves out more than
+`gbfs.spin.pm`, but for Getafe until 16 December 2026, whose feed listed
+fewer than half of its scooters ([Europe](#europe-november-2026)). Rome's feed leaves out more than
 a quarter of them in the centre, which its map adds
 ([below](#rome-adds-the-scooters-its-feed-leaves-out)).
 
@@ -434,6 +436,14 @@ candidates were swept whole twice, from 08:30 and 14:55 UTC on 4 November
   arrivals were not in the feed. Of the feed's 81 at 15:10 UTC, 14 were not
   on the map, 5 of them on one spot, as at a depot. `bird_es_app_getafe`
   reads the area whole, in place of the feed.
+- **Update, 16 December 2026:** Bird stopped operating in Spain on
+  15 December (OKDIARIO, 1 December), and Getafe's and Oviedo's areas
+  listed no scooter over the three days before 16 December, so
+  `bird_es_app_getafe` and `bird_es_app_oviedo` and their two areas in
+  [`data/bird-app-areas.json`](../data/bird-app-areas.json) were retired that
+  day. Neither town has another operator, so both left the map's towns;
+  the map still lists Bird there with a waving hand until 13 January 2027
+  ([departed providers](departed-providers.md)).
 - **Covilhã:** Bird's area holds the town, 183 scooters on 4 November,
   none in a feed of ours, and Bird publishes no feed for it. It just cleared
   the bar: 28 left and 6 turned up far from any earlier one. We found no

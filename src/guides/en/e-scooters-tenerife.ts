@@ -8,9 +8,9 @@ const guide: Guide = {
   title: 'Tenerife e-scooters 2026: Hoppy and Hopp prices, Dott',
   description: 'E-scooters in south Tenerife: 10 min cost €4.60–4.70 on Hoppy, €3.45 on Hopp; Dott and RideMovi show prices in-app. Helmet compulsory, promenades banned.',
   headline: 'E-scooters in Tenerife: Hoppy, Dott, Hopp and RideMovi in the south, what a ride costs, and the promenades you can’t ride',
-  lede: 'You can rent an e-scooter in Tenerife from Hoppy, Dott, Hopp or RideMovi in the south of the island: along the coast from Los Cristianos through Playa de las Américas to Costa Adeje and La Caleta, and with Hopp also in Golf del Sur; Bird is leaving Spain. As of December 2026, ten minutes cost €4.60–4.70 on a Hoppy and €3.45 on a Hopp; Dott and RideMovi show their prices in the app before you unlock. You must be 18 to rent (16 on RideMovi if a parent registers the account), and since 1 October 2026 a helmet is compulsory in Spain: bring your own. Stay off the seafront promenade between Los Cristianos and Las Américas, where scooters are banned and the police check.',
+  lede: 'You can rent an e-scooter in Tenerife from Hoppy, Dott, Hopp or RideMovi in the south of the island: along the coast from Los Cristianos through Playa de las Américas to Costa Adeje and La Caleta, and with Hopp also in Golf del Sur; Bird left Spain in December 2026. As of December 2026, ten minutes cost €4.60–4.70 on a Hoppy and €3.45 on a Hopp; Dott and RideMovi show their prices in the app before you unlock. You must be 18 to rent (16 on RideMovi if a parent registers the account), and since 1 October 2026 a helmet is compulsory in Spain: bring your own. Stay off the seafront promenade between Los Cristianos and Las Américas, where scooters are banned and the police check.',
   published: '2026-10-13',
-  updated: '2026-12-06',
+  updated: '2026-12-16',
   city: 'es:Playa de las Américas',
   sections: [
     {
@@ -22,7 +22,7 @@ const guide: Guide = {
           list: [
             '**Hoppy**, a Belgian brand, from Los Cristianos to Costa Adeje. In Spain your contract is with Hoppylectrico S.L. of Elche.',
             '**Dott**, which lists South Tenerife among its locations, between Los Cristianos and Costa Adeje.',
-            '**Bird**, between Los Cristianos and Costa Adeje, is leaving: its website no longer lists any city in Spain (TechCrunch, 2 December 2026), and it has told its staff in Spain that it will stop operating on 15 December, OKDIARIO reported.',
+            '**Bird**, which rented between Los Cristianos and Costa Adeje, left Spain in December 2026: its website no longer lists any city in Spain (TechCrunch, 2 December 2026), and it told its staff in Spain that it would stop operating on 15 December, OKDIARIO reported.',
             '**Hopp**, an Icelandic brand run here by a local franchise, on almost the same strip, plus a small separate area in [Golf del Sur](map:es:Golf del Sur), further east in San Miguel de Abona.',
             '**RideMovi**, an Italian operator, on the coast of Arona and Adeje from Los Cristianos to La Caleta.',
           ],
@@ -132,7 +132,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'What is the best e-scooter app in Tenerife?',
-      answer: 'There isn’t one app for all: Hoppy, Dott, Hopp and RideMovi each have their own, and Bird is leaving Spain. Hopp’s published price is the lowest, and it lets you park anywhere sensible in its areas; Hoppy’s rides end only in its parking zones. [Our map](map:es:Playa de las Américas) shows them all, and a button opens the right app. In Santa Cruz, it’s Dott.',
+      answer: 'There isn’t one app for all: Hoppy, Dott, Hopp and RideMovi each have their own, and Bird left Spain in December 2026. Hopp’s published price is the lowest, and it lets you park anywhere sensible in its areas; Hoppy’s rides end only in its parking zones. [Our map](map:es:Playa de las Américas) shows them all, and a button opens the right app. In Santa Cruz, it’s Dott.',
     },
     {
       question: 'How much does an e-scooter cost in Tenerife?',

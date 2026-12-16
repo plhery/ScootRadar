@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'Normativa del patinete eléctrico en España (2026): casco, edad, seguro, registro y multas',
   lede: 'La normativa del patinete eléctrico ha cambiado mucho en 2026: desde el 1 de octubre, el casco es obligatorio en toda España, la edad mínima es de 15 años y, de noche, tienes que llevar un elemento reflectante o luminoso homologado. Desde enero, además, tu patinete tiene que estar inscrito en la DGT y asegurado. No hace falta carné, por la acera no puedes ir nunca y la mayoría de las multas son de 200 €.',
   published: '2026-10-13',
-  updated: '2026-12-08',
+  updated: '2026-12-16',
   sections: [
     {
       heading: 'Normativa del patinete eléctrico en 2026: lo esencial',
@@ -146,7 +146,6 @@ const guide: Guide = {
             head: ['Zona', 'Operador', 'Tarifa (desbloqueo y minuto)'],
             rows: [
               ['[Gijón](map:es:Gijón)', 'Bird, hasta el 15 de diciembre de 2026', 'En la app'],
-              ['[Getafe](map:es:Getafe)', 'Bird, hasta el 15 de diciembre de 2026', 'En la app'],
               ['Sur de Tenerife: [Playa de las Américas](map:es:Playa de las Américas) y Golf del Sur', 'Hoppy, Dott y Hopp', 'Hoppy: 1 € y de 0,35 a 0,37 € por minuto; Hopp: 0,95 € y 0,25 €; Dott: en la app'],
               ['[Santa Cruz de Tenerife](map:es:Santa Cruz de Tenerife)', 'Dott', 'En la app'],
               ['Fuerteventura: [Caleta de Fuste](map:es:Caleta de Fuste) y [Corralejo](map:es:Corralejo)', 'Hoppy', 'Hoppy: 1 € y de 0,32 a 0,37 € por minuto en Caleta de Fuste; 1,20 € y de 0,35 a 0,37 € en Corralejo'],
@@ -159,7 +158,7 @@ const guide: Guide = {
           },
         },
         'Diez minutos cuestan 3,45 € en un Hopp de Jávea o Tenerife, 4,29 € en uno de Torrevieja y de 3,80 a 4,90 € en un Hoppy, según el lugar y el patinete. La tarifa de Dott la ves en su app antes de desbloquear, y con cualquier operador el precio final te lo da la app.',
-        'Bird, que el 24 de octubre también estaba en el sur de Tenerife y en Fuerteventura, se va de España: su web ya no lista ninguna ciudad de España (TechCrunch, 2 de diciembre de 2026), y dejará de operar el 15 de diciembre de 2026, según fuentes de la empresa que cita OKDIARIO.',
+        'Bird, que el 24 de octubre también estaba en Getafe, en el sur de Tenerife y en Fuerteventura, dejó España en diciembre de 2026: su web ya no lista ninguna ciudad de España (TechCrunch, 2 de diciembre de 2026), y dejaba de operar el 15 de diciembre, según fuentes de la empresa que cita OKDIARIO.',
         'Para alquilar necesitas 18 años como mínimo y solo puede ir una persona. El casco y, de noche, el elemento reflectante o luminoso tienes que llevarlos tú: la multa es para quien conduce. Para encontrar el más cercano de Hoppy, Dott o Hopp, abre [el mapa](/map): un botón te lleva a la app del operador, donde lo desbloqueas y pagas. Paso a paso, en nuestra guía para [alquilar un patinete eléctrico](guide:how-to-rent).',
       ],
     },

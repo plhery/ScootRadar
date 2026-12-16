@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Fuerteventura: Hoppy in Caleta de Fuste and Corralejo, what a ride costs, and where you can’t ride',
   lede: 'You can rent an e-scooter in Fuerteventura from Hoppy in two resorts, Caleta de Fuste and Corralejo. As of December 2026, ten minutes cost €4.20–4.90. Hoppy rents only to over-18s, and since 1 October 2026 Spanish law requires a helmet on every e-scooter, rentals included, so bring your own. You can’t ride on the promenades or on the FV-1 and FV-2 between resorts and to the airport, and the island’s buses take no e-scooters.',
   published: '2026-10-14',
-  updated: '2026-12-06',
+  updated: '2026-12-16',
   city: 'es:Caleta de Fuste',
   sections: [
     {
@@ -27,7 +27,7 @@ const guide: Guide = {
             ],
           },
         },
-        'Bird’s scooters no longer appear on our maps here, and on 1 December 2026 OKDIARIO reported that Bird is winding down in Spain, with staff paid only until 15 December.',
+        'Bird left Fuerteventura in December 2026: its scooters no longer appear on our maps here, and on 1 December OKDIARIO reported that Bird was winding down in Spain, with staff paid only until 15 December.',
       ],
     },
     {
@@ -139,7 +139,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Which app do I need for e-scooters in Fuerteventura?',
-      answer: 'Hoppy, in Caleta de Fuste and Corralejo. The maps of [Caleta de Fuste](map:es:Caleta de Fuste) and [Corralejo](map:es:Corralejo) show where its scooters are; you unlock and pay in Hoppy’s app, which shows the price first. Bird’s scooters no longer appear on our maps, and Bird is reported to be winding down in Spain.',
+      answer: 'Hoppy, in Caleta de Fuste and Corralejo. The maps of [Caleta de Fuste](map:es:Caleta de Fuste) and [Corralejo](map:es:Corralejo) show where its scooters are; you unlock and pay in Hoppy’s app, which shows the price first. Bird’s scooters no longer appear on our maps: Bird left Spain in December 2026.',
     },
     {
       question: 'How much is a Hoppy scooter in Fuerteventura?',

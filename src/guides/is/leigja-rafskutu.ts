@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'Hvernig á að leigja rafskútu (rafhlaupahjól): frá appinu þar til ferðinni lýkur',
   lede: 'Til að leigja rafskútu sækirðu Hopp-appið, skráir þig með símanúmeri, Apple ID eða Google og bætir við greiðslukorti. Svo skannarðu QR-kóðann á stýrinu og ferð af stað, og í lok ferðar leggurðu skútunni þar sem appið leyfir og tekur mynd af henni. Hopp leigir aðeins þeim sem eru orðnir 18 ára, þótt lögin leyfi 13 ára börnum að keyra rafskútu. Ferðin kostar 115 kr. í upphafsgjald og 45 kr. á mínútu (verð í nóvember 2026), svo tíu mínútur kosta 565 kr.',
   published: '2026-10-13',
-  updated: '2026-12-08',
+  updated: '2026-12-16',
   sections: [
     {
       heading: 'Hvernig leigi ég rafskútu? Skref fyrir skref',
@@ -155,7 +155,7 @@ const guide: Guide = {
             'Á Spáni hefur hjálmur verið skylda á rafskútu frá 1. október 2026 (sekt 200 evrur), svo taktu þinn með. Í myrkri eða slæmu skyggni þarftu líka vottaðan endurskins- eða ljósabúnað, til dæmis vesti, og á gangstétt má aldrei keyra, öfugt við Ísland.',
           ],
         },
-        'Á [kortinu](map:es:Playa de las Américas) sérðu Hopp á suðurhluta Tenerife. Bird er á förum frá Spáni og hættir rekstri 15. desember 2026, að sögn spænska miðilsins OKDIARIO. Annars staðar í Evrópu leigirðu oftast hjá öðrum fyrirtækjum, hverju með sitt app, svo skráðu þig áður en þú ferð, ekki á gangstéttinni.',
+        'Á [kortinu](map:es:Playa de las Américas) sérðu Hopp á suðurhluta Tenerife. Bird hætti rekstri á Spáni í desember 2026, að sögn spænska miðilsins OKDIARIO. Annars staðar í Evrópu leigirðu oftast hjá öðrum fyrirtækjum, hverju með sitt app, svo skráðu þig áður en þú ferð, ekki á gangstéttinni.',
       ],
     },
     {

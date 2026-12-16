@@ -99,7 +99,7 @@ describe('the countries of data/countries.json', () => {
       'UK: Santander Cycles · Powered by TfL Open Data', 'UK: Contains OS data © Crown copyright and database rights 2016 and Geomni UK Map data © and database rights [2019]',
       'UK: ONS boundaries · OGL v3.0', 'PT: DGT boundaries · CC BY 4.0',
       // OpenStreetMap's boundaries, which several countries give, are credited once.
-      'AT/PT/ES: Bird map',
+      'AT/PT: Bird map',
       'DE/SE: Qick map',
       'DE/IT/NO/ES/GR: RideMovi map',
       'DE/AT/IT/ES/PL/HU/GR/FI: Dott map',

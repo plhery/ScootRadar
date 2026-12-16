@@ -62,7 +62,9 @@ calls Dott "currently not available (25.09.2026)", though the four feeds update.
 other German regions are not on MobiData BW, so they stay on Dott's feeds.
 
 Italy grew from Rome to three cities on 13 October 2026, with Bird Palermo and
-Bird Napoli; see [Italy, October 2026](#italy-october-2026). Elerent's
+Bird Napoli; see [Italy, October 2026](#italy-october-2026). Both were
+retired on 16 December 2026, empty since Bird left Italy on 30 November;
+Rome's feed still listed a few scooters. Elerent's
 scooters in Catania followed on 14 October 2026; see
 [Elerent in Catania, October 2026](#elerent-in-catania-october-2026).
 
@@ -75,7 +77,7 @@ scooters in Catania followed on 14 October 2026; see
 | Germany | Voi | 13 | Karlsruhe, Pforzheim, Mannheim, Ludwigshafen am Rhein, Stuttgart, Böblingen, Sindelfingen, Tübingen and Reutlingen (MobiData BW); Köln, Düsseldorf / Neuss, Essen, Dortmund, Bochum / Herne / Witten, Bonn / Siegburg / Sankt Augustin, Duisburg / Oberhausen, Münster, Wuppertal, Mönchengladbach, Aachen and Paderborn (NRW.Mobidrom) |
 | Germany | Zeus | 14 | Bamberg, Donaueschingen, Freiburg im Breisgau, Leimen / Walldorf / Wiesloch, Konstanz, Ludwigsburg, Neustadt an der Weinstraße, Regensburg, Renningen, Schweinfurt, Singen, Tuttlingen, Villingen-Schwenningen and Würzburg |
 | Germany | Yoio | 3 | Erfurt, Freiburg im Breisgau and Göttingen |
-| Italy | Bird | 3 | Roma, Palermo and Napoli |
+| Italy | Bird | 1 | Roma |
 | Italy | Elerent | 1 | Catania |
 
 German GBFS coverage contains 60 distinct cities (106 with Dott's anonymous
@@ -370,6 +372,14 @@ scooters, 1,214 to 1,219 of them available, and Napoli 542 or 543, with 508 or
 Palermo's positions changed and about 40 of Napoli's, and Bird rotated every
 vehicle id, as it does elsewhere. Every feed URL is https, on the discovery's
 origin and under its directory.
+
+Update, 16 December 2026: Bird stopped renting in Italy on 30 November 2026
+(RomaToday), and `bird_it_napoli` and `bird_it_palermo` listed no scooter
+over the three days before 16 December, so both were retired that day.
+Naples and Palermo stay on the map with their other operators, and the map
+lists Bird there with a waving hand until 30 December
+([departed providers](departed-providers.md)). `bird_it_rome` still listed
+up to 5 and stays until it reads empty.
 
 - **Bounds** enclose every zone where Bird's geofencing allows riding, plus
   0.005° of padding. Palermo publishes 33 zones and Napoli 97, most of them

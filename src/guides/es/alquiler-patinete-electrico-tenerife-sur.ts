@@ -8,9 +8,9 @@ const guide: Guide = {
   title: 'Alquiler patinete eléctrico Tenerife sur: Hoppy, Dott y Hopp',
   description: 'Alquiler patinete eléctrico Tenerife sur: 10 min, 3,45 € (Hopp), 4,60-4,70 € (Hoppy); Dott y RideMovi, en su app. Casco obligatorio, paseos prohibidos.',
   headline: 'Alquiler de patinete eléctrico en Tenerife sur: Hoppy, Dott, Hopp y RideMovi, precios, casco y paseos prohibidos',
-  lede: 'Para el alquiler de patinete eléctrico en Tenerife sur tienes Hoppy, Dott, Hopp y RideMovi, en la costa que va de Los Cristianos a La Caleta, pasando por Playa de las Américas y Costa Adeje; Hopp tiene además una pequeña zona en Golf del Sur. Bird se va de España. Descargas la app del operador, desbloqueas el patinete con ella y pagas por minuto. En diciembre de 2026, diez minutos cuestan 3,45 € con Hopp y de 4,60 a 4,70 € con Hoppy; Dott y RideMovi te muestran su precio en la app antes de desbloquear. Con Hoppy, el viaje solo termina en una de sus zonas de aparcamiento. Necesitas 18 años para alquilar (16 con RideMovi si un progenitor registra la cuenta) y, desde el 1 de octubre de 2026, casco: lleva el tuyo. Y no vayas por el paseo marítimo entre Los Cristianos y Las Américas: Arona prohíbe allí los patinetes y la policía lo vigila.',
+  lede: 'Para el alquiler de patinete eléctrico en Tenerife sur tienes Hoppy, Dott, Hopp y RideMovi, en la costa que va de Los Cristianos a La Caleta, pasando por Playa de las Américas y Costa Adeje; Hopp tiene además una pequeña zona en Golf del Sur. Bird dejó España en diciembre de 2026. Descargas la app del operador, desbloqueas el patinete con ella y pagas por minuto. En diciembre de 2026, diez minutos cuestan 3,45 € con Hopp y de 4,60 a 4,70 € con Hoppy; Dott y RideMovi te muestran su precio en la app antes de desbloquear. Con Hoppy, el viaje solo termina en una de sus zonas de aparcamiento. Necesitas 18 años para alquilar (16 con RideMovi si un progenitor registra la cuenta) y, desde el 1 de octubre de 2026, casco: lleva el tuyo. Y no vayas por el paseo marítimo entre Los Cristianos y Las Américas: Arona prohíbe allí los patinetes y la policía lo vigila.',
   published: '2026-10-13',
-  updated: '2026-12-06',
+  updated: '2026-12-16',
   city: 'es:Playa de las Américas',
   sections: [
     {
@@ -22,7 +22,7 @@ const guide: Guide = {
           list: [
             '**Hoppy**, una marca belga, de Los Cristianos a Costa Adeje. En España contratas con Hoppylectrico S.L., de Elche.',
             '**Dott**, de Los Cristianos a Costa Adeje, con Tenerife Sur en su lista de ciudades.',
-            '**Bird**, entre Los Cristianos y Costa Adeje, se va: su web ya no lista ninguna ciudad de España (TechCrunch, 2 de diciembre de 2026), y ha dicho a su plantilla en España que dejará de operar el 15 de diciembre, según OKDIARIO.',
+            '**Bird**, que alquilaba entre Los Cristianos y Costa Adeje, dejó España en diciembre de 2026: su web ya no lista ninguna ciudad de España (TechCrunch, 2 de diciembre de 2026), y dijo a su plantilla en España que dejaba de operar el 15 de diciembre, según OKDIARIO.',
             '**Hopp**, una marca islandesa que aquí gestiona una franquicia local, en casi la misma franja y en una pequeña zona aparte en [Golf del Sur](map:es:Golf del Sur), en San Miguel de Abona.',
             '**RideMovi**, un operador italiano, en la costa de Arona y Adeje, de Los Cristianos a La Caleta.',
           ],
@@ -134,7 +134,7 @@ const guide: Guide = {
     },
     {
       question: '¿Qué app de patinetes eléctricos funciona en Tenerife?',
-      answer: 'En el sur, Hoppy, Dott, Hopp y RideMovi, cada uno con la suya: necesitas la del patinete que vas a coger. Bird se va de España. [Nuestro mapa](map:es:Playa de las Américas) los muestra y te lleva a la app de cada uno. En Santa Cruz, Dott.',
+      answer: 'En el sur, Hoppy, Dott, Hopp y RideMovi, cada uno con la suya: necesitas la del patinete que vas a coger. Bird dejó España en diciembre de 2026. [Nuestro mapa](map:es:Playa de las Américas) los muestra y te lleva a la app de cada uno. En Santa Cruz, Dott.',
     },
     {
       question: '¿Es obligatorio el casco en patinete en Tenerife?',

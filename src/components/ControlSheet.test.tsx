@@ -817,7 +817,7 @@ describe('ControlSheet settings', () => {
       'DE/NO/SE/FI: Ryde map',
       'US: GCOO map and zones',
       'CA: MoVe rider map',
-      'AT/PT/ES/US/CA: Bird map',
+      'AT/PT/US/CA: Bird map',
       'NZ: Flamingo · CC BY 4.0',
       'JP: LUUP map',
       'BR: IBGE boundaries',

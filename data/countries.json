@@ -238,14 +238,13 @@
       "names": { "en": "Spain", "de": "Spanien", "fr": "Espagne", "it": "Spagna", "nl": "Spanje", "nb": "Spania", "pt": "Espanha", "es": "España", "is": "Spánn" },
       "searchWords": ["spain", "spanien", "espagne", "spagna", "spanje", "spania", "espanha", "espana", "spann"],
       "anchor": [40.4, -2.5],
-      "featuredCities": ["es:Gijón", "es:Getafe", "es:Torrevieja", "es:Playa de las Américas", "es:Jávea", "es:Pilar de la Horadada"],
+      "featuredCities": ["es:Gijón", "es:Santa Cruz de Tenerife", "es:Torrevieja", "es:Playa de las Américas", "es:Jávea", "es:Pilar de la Horadada"],
       "credits": {
-        "attribution": "Spain: Bird, Hopp, Hoppy GBFS; Dott anonymous app map; Bird authenticated rider map; RideMovi authenticated rider map; Lime authenticated rider map",
+        "attribution": "Spain: Bird, Hopp, Hoppy GBFS; Dott anonymous app map; RideMovi authenticated rider map; Lime authenticated rider map",
         "gbfs": ["Bird", "Hopp", "Hoppy"],
         "links": [
           { "label": "ES: OpenStreetMap boundaries · ODbL", "href": "https://opendatacommons.org/licenses/odbl/" },
           { "label": "ES: Dott map", "href": "https://ridedott.com/" },
-          { "label": "ES: Bird map", "href": "https://www.bird.co/" },
           { "label": "ES: RideMovi map", "href": "https://www.ridemovi.com/" },
           { "label": "ES: Lime map", "href": "https://www.li.me/" }
         ]

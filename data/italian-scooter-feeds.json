@@ -3,49 +3,6 @@
   "catalogSource": "https://github.com/MobilityData/gbfs/blob/master/systems.csv",
   "systems": [
     {
-      "id": "bird_it_napoli",
-      "country": "IT",
-      "provider": "bird",
-      "city": "Napoli",
-      "center": [
-        40.8518,
-        14.2681
-      ],
-      "bounds": {
-        "south": 40.7844,
-        "north": 40.921,
-        "west": 14.1066,
-        "east": 14.3912
-      },
-      "discoveryUrl": "https://mds.bird.co/gbfs/v2/public/napoli-italy/gbfs.json",
-      "aliases": [
-        "Naples",
-        "Neapel",
-        "Napels",
-        "Nápoles"
-      ]
-    },
-    {
-      "id": "bird_it_palermo",
-      "country": "IT",
-      "provider": "bird",
-      "city": "Palermo",
-      "center": [
-        38.1157,
-        13.3613
-      ],
-      "bounds": {
-        "south": 38.0876,
-        "north": 38.2158,
-        "west": 13.3064,
-        "east": 13.388
-      },
-      "discoveryUrl": "https://mds.bird.co/gbfs/v2/public/palermo-italy/gbfs.json",
-      "aliases": [
-        "Palerme"
-      ]
-    },
-    {
       "id": "bird_it_rome",
       "country": "IT",
       "provider": "bird",
@@ -404,6 +361,9 @@
         "west": 13.26,
         "east": 13.3791
       },
+      "aliases": [
+        "Palerme"
+      ],
       "discoveryUrl": "https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles",
       "dottAppRegion": "VoG7feE0rUKTMWjcWzQC"
     },
@@ -518,7 +478,10 @@
       "discoveryUrl": "https://api.voiapp.io/v2/rides/vehicles?zone_id=322&include_suggestion=false",
       "voiAppZone": "322",
       "aliases": [
-        "Naples"
+        "Naples",
+        "Neapel",
+        "Napels",
+        "Nápoles"
       ]
     },
     {

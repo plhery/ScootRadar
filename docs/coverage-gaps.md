@@ -1765,11 +1765,12 @@ five retired, Beam Pyeongtaek
 ([Korea](south-korean-scooter-feeds.md#beam)), JET's Sorocaba, Matinhos and
 Novo Hamburgo ([Go Jet](gojet-app-map.md)) and GCOO Los Angeles
 ([GCOO](american-scooter-feeds.md#gcoo)), none of their operators having
-said that the scooters come back. Bird Caleta de Fuste is not paused: Bird
-leaves Spain on 15 December, and it goes with Bird's other Spanish towns
-(16 December, below). `bf07113d`, `ed3a58b2` and `f0129e33` can end once the
-cache carries the change and `scootradar_feed_paused` reads 1 for the five
-paused feeds; `2900cd22` then holds Caleta de Fuste alone until it is retired.
+said that the scooters come back. Bird Caleta de Fuste was not paused: Bird
+left Spain on 15 December, and it was retired with Bird's other empty Spanish
+feeds on 16 December (below). `bf07113d`, `ed3a58b2` and `f0129e33` can end
+once the cache carries the change and `scootradar_feed_paused` reads 1 for the
+five paused feeds, and `2900cd22`, which held Caleta de Fuste last, once the
+cache carries its retirement.
 The pauses are read again on 16 January and 16 March 2027, below.
 
 - **Tuesday 1 December 2026:** Zeus's move to ATOM Mobility. Nothing had
@@ -1806,6 +1807,30 @@ The pauses are read again on 16 January and 16 March 2027, below.
   next largest still served, and take the `city` and the `map:` links to
   those towns, and Bird's tables, out of the Spanish guides (Gijón, how to
   rent, the rules), whose pages stay.
+  Done on 16 December for the seven whose feeds listed no scooter over the
+  three days before: Naples, Palermo, Getafe, Oviedo, Pájara, Caleta de Fuste
+  and Playa de las Américas (Playa de las Américas had 12 on 8 December).
+  Getafe, Oviedo and Pájara's Costa Calma and Morro Jable left the map's
+  towns; Naples, Palermo, Caleta de Fuste and Playa de las Américas keep
+  their other operators. Santa Cruz de Tenerife (Dott) took Getafe's place
+  among Spain's featured towns, Spain's credits no longer name Bird's rider
+  map, and the guides that named Bird there say it left in December 2026
+  (Tenerife and Fuerteventura in Spanish and English, how to rent and the
+  rules in Spanish, renting abroad in Icelandic). The map lists Bird in
+  those towns with a waving hand until its month is over
+  ([departed providers](departed-providers.md)). Rome's feed still listed up
+  to 5 scooters and Gijón's up to 14: read again on 23 December (below).
+- **Wednesday 23 December 2026:** Bird Rome and Gijón (`bird_it_rome`,
+  `bird_es_gijon`), the last two of Bird's nine Italian and Spanish entries,
+  which listed up to 5 and 14 scooters over the three days before 16
+  December, after Bird left Italy on 30 November and Spain on 15 December.
+  Retire each once its feed reads empty over three days. When Gijón goes it
+  leaves the map's towns: take `es:Gijón` out of Spain's featured towns for
+  the next largest still served, and the Gijón guide's `city`, the `map:`
+  links to Gijón and Bird's tables, rows and sources out of the Spanish
+  guides (Gijón, how to rent, the rules), whose pages stay. Rome keeps Dott
+  and Lime. Whatever they read, both come out with their waving hands by 15
+  January (below).
 - **Mid-December 2026:** Rome's operator selection. Bids closed at 15:00 on
   Monday 2 November 2026
   ([Roma Servizi per la Mobilità](https://romamobilita.it/eventi-e-news/selezione-operatori-servizi-di-micromobilita-sharing/),
@@ -2064,7 +2089,8 @@ The pauses are read again on 16 January and 16 March 2027, below.
   Their "feed empty" alerts are silenced in Grafana until 4 January 2027,
   08:00 UTC. Then retire those still empty, check that Bolt's town is on the
   map where it took the permit, and update the guides that name Bird or Spin
-  there (Long Beach, San Diego, Santa Monica, Palermo, Coimbra).
+  there (Long Beach, San Diego, Santa Monica, Palermo, Coimbra). Bird Palermo,
+  Getafe, Oviedo and Pájara were retired on 16 December (above).
 - **4 January 2027:** Bird's and Spin's departures, the towns that emptied
   from 3 to 8 December 2026. Bird's public feeds listed 32,038 scooters a
   fortnight before 8 December and 10,562 that day, Spin's 12,452 and 5,737:
@@ -2088,6 +2114,8 @@ The pauses are read again on 16 January and 16 March 2027, below.
   ([TechCrunch, 2 December 2026](https://techcrunch.com/2026/12/02/uber-rival-bolt-to-acquire-bird-and-spin-assets-in-north-america-expansion/));
   Rome's 4,500 scooters are to be off its streets by mid-December
   ([moto.it, 1 December 2026](https://www.moto.it/news/bye-bye-bird-la-societa-lascia-roma-e-abbandona-l-italia.html)).
+  Naples and Playa de las Américas were retired on 16 December, and Rome and
+  Gijón are read again on 23 December (above).
   No notice found names Portugal, France or Switzerland, where Zürich's
   feed fell from 801 to 33 and Basel's from 203 to 30 (`bird-zurich`,
   `bird-basel`, Bird's own feeds on `mds.bird.co`). Zürich's then stopped
@@ -2214,7 +2242,9 @@ The pauses are read again on 16 January and 16 March 2027, below.
   Spin's of 1 December 2026 are no longer shown from 31 December, Bird
   Zürich's and Kloten's from 6 January, and Bird's six Spanish towns' from 14
   January. Take them out of the file, and their feeds out of the catalogs
-  where they are still read.
+  where they are still read: seven of Bird's nine Italian and Spanish feeds
+  were retired on 16 December, and Rome's and Gijón's are read on 23
+  December (above).
 - **16 January 2027:** Spin Auburn and Tallahassee and Bird Jacksonville
   (`spin_us_app_auburn`, `spin_us_tallahassee`, `bird_us_app_jacksonville`),
   paused from 27, 25 and 24 November until 15 January, about when the spring

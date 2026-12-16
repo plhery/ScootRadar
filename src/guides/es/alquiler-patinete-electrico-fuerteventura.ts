@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'Alquiler de patinete eléctrico en Fuerteventura: Hoppy en Caleta de Fuste y Corralejo, precios, casco y ordenanzas',
   lede: 'Para el alquiler de patinete eléctrico en Fuerteventura tienes Hoppy, en Caleta de Fuste y en Corralejo. Descarga la app, añade una tarjeta y escanea el código QR del patinete; con Hoppy, el viaje empieza y acaba en uno de sus puntos. En diciembre de 2026, un Hoppy cuesta 1 € por desbloquear en Caleta de Fuste y 1,20 € en Corralejo, más 0,32 a 0,37 € por minuto, así que diez minutos salen por 4,20 a 4,90 €. Necesitas 18 años y, desde el 1 de octubre de 2026, casco, también en los de alquiler, así que llévate uno. Y cada municipio tiene sus normas: Antigua prohíbe los patinetes en paseos y zonas peatonales, y La Oliva solo ha aprobado inicialmente la suya, en febrero de 2026.',
   published: '2026-10-14',
-  updated: '2026-12-06',
+  updated: '2026-12-16',
   city: 'es:Caleta de Fuste',
   sections: [
     {
@@ -27,7 +27,7 @@ const guide: Guide = {
             ],
           },
         },
-        'Los patinetes de Bird ya no aparecen en nuestro mapa de la isla, y el 1 de diciembre de 2026 OKDIARIO informó de que Bird deja España: solo paga a su plantilla hasta el 15 de diciembre.',
+        'Bird dejó Fuerteventura en diciembre de 2026: sus patinetes ya no aparecen en nuestro mapa de la isla, y el 1 de diciembre OKDIARIO informó de que Bird dejaba España y solo pagaba a su plantilla hasta el 15 de diciembre.',
       ],
     },
     {
@@ -147,7 +147,7 @@ const guide: Guide = {
   faq: [
     {
       question: '¿Qué app necesito para alquilar un patinete en Fuerteventura?',
-      answer: 'Hoppy, en Caleta de Fuste y Corralejo. Los mapas de [Caleta de Fuste](map:es:Caleta de Fuste) y [Corralejo](map:es:Corralejo) muestran dónde están sus patinetes; desbloqueas y pagas en su app. Bird ya no aparece en nuestro mapa y, según OKDIARIO, deja España.',
+      answer: 'Hoppy, en Caleta de Fuste y Corralejo. Los mapas de [Caleta de Fuste](map:es:Caleta de Fuste) y [Corralejo](map:es:Corralejo) muestran dónde están sus patinetes; desbloqueas y pagas en su app. Bird ya no aparece en nuestro mapa: dejó España en diciembre de 2026.',
     },
     {
       question: '¿Cuánto cuesta un patinete Hoppy en Corralejo o Caleta de Fuste?',

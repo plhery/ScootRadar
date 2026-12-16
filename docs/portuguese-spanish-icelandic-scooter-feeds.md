@@ -18,9 +18,10 @@ Lime's scooters in Porto, Faro and Oeiras, about 430, 280 and 180, were added
 on 25 October 2026 from its authenticated rider map, each market whole after
 a clean full-area audit; see
 [the Lime guide](lime-app-map.md#every-market-the-map-lists-october-2026).
-Bird's scooters in Oviedo and Getafe, about 360 and 190, come from its
-rider map since 4 November 2026: Oviedo has no public feed, and Bird's
-public Getafe feed listed fewer than half of Getafe's. Bird's in Covilhã,
+Bird's scooters in Oviedo and Getafe, about 360 and 190, came from its
+rider map from 4 November 2026 until both were retired on 16 December:
+Oviedo has no public feed, and Bird's public Getafe feed listed fewer than
+half of Getafe's. Bird's in Covilhã,
 about 180, come from it since 5 November, as Bird publishes no feed there;
 see [Bird's rider map](bird-app-map.md#europe-november-2026).
 RideMovi's at Playa de las Américas, on Tenerife, come from its authenticated
@@ -31,7 +32,7 @@ The table lists the public feeds.
 | --- | --- | ---: | --- | ---: |
 | Portugal | Bird | 10 | Lisboa, Porto, Cascais, Oeiras, Almada (with Costa da Caparica), Coimbra, Maia, Matosinhos, Portimão, Olhão | 4,350 |
 | Portugal | Lime | 2 | Lisboa, Almada (with Costa da Caparica) | 2,300 |
-| Spain | Bird | 4 | Gijón, Playa de las Américas (Tenerife), Caleta de Fuste and Pájara (Fuerteventura) | 1,150 |
+| Spain | Bird | 1 | Gijón | 10 |
 | Spain | Hopp | 3 | Torrevieja and Pilar de la Horadada, Jávea, Playa de las Américas and Golf del Sur (Tenerife) | 550 |
 | Spain | Hoppy | 6 | Puerto del Carmen (Lanzarote), Playa de las Américas (Tenerife), Corralejo and Caleta de Fuste (Fuerteventura), Altea, L'Albir, L'Alfàs del Pi and La Nucía (Marina Baixa), Torrevieja | 2,350 |
 | Iceland | Hopp | 15 | Reykjavík and its capital area, Reykjanesbær (with Sandgerði, Garður and Vogar), Akureyri, Selfoss, Akranes, Vestmannaeyjar and nine smaller towns | 2,750 |
@@ -230,6 +231,17 @@ pauses Stykkishólmur from 26 October until 1 May; check in late April 2027.
 
 ## Data handling
 
+- **Bird left Spain in December 2026.** It stopped operating there on
+  15 December (OKDIARIO, 1 December), and on 16 December its feeds for
+  Playa de las Américas, Caleta de Fuste and Pájara and its rider-map areas
+  for Getafe and Oviedo, none of which listed a scooter over the three days
+  before, were retired (`bird_es_playa_de_las_americas`,
+  `bird_es_caleta_de_fuste`, `bird_es_pajara`, `bird_es_app_getafe`,
+  `bird_es_app_oviedo`). Getafe, Oviedo and Pájara's Costa Calma and Morro
+  Jable had no other operator and left the map's towns; the map lists Bird
+  there with a waving hand until 13 January 2027
+  ([departed providers](departed-providers.md)). Gijón's feed still listed
+  up to 14 scooters and stays until it reads empty.
 - **Bird's "madrid" feed was Getafe's.** Its scooters stand in Getafe's
   industrial estates, where Bird has run with the council since June 2025, so
   the catalog named it Getafe. On 4 November 2026 it listed 80 scooters,
