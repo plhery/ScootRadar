@@ -131,11 +131,13 @@ struct ScooterMapScreen: View {
             ScooterAnalytics.shared.track()
             ScooterAnalytics.shared.track("app_open")
             model.start()
+            ScooterLiveCatalogUpdater.refreshInBackground()
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
                 ScooterAnalytics.shared.track("app_foreground")
                 model.becameActive()
+                ScooterLiveCatalogUpdater.refreshInBackground()
             } else {
                 model.becameInactive()
             }

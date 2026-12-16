@@ -1,0 +1,744 @@
+import CoreLocation
+import Foundation
+import Synchronization
+import XCTest
+@testable import ScootRadar
+
+/// The live catalog (docs/live-catalog.md): the website's file read as the app reads it, the checks that keep a bad
+/// one out, the merge with this build's catalog, the copy installed at launch, the fetch every 6 hours with its ETag,
+/// the filters' rule for a brand it adds, and its use counter. Nothing here asks the network.
+@MainActor
+final class ScooterLiveCatalogTests: XCTestCase {
+    override func tearDown() async throws {
+        ScooterCatalog.replaceForTesting(with: nil)
+        ScooterAnalytics.shared.dataObserver = nil
+    }
+
+    // MARK: - The website's file
+
+    /// public/catalog/v1.json is written with ProviderCatalog.generated.swift by the same script, from the same files:
+    /// read as the app reads it, it is this build's catalog, to the last town.
+    func testTheWebsitesFileIsThisBuildsCatalog() throws {
+        let data = try Self.websiteFile()
+        let file = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        let snapshot = try ScooterLiveCatalog.snapshot(from: data)
+        let bundled = ScooterCatalogSnapshot.bundled
+
+        XCTAssertEqual(snapshot.revision, file["revision"] as? String)
+        XCTAssertNil(bundled.revision)
+        XCTAssertEqual(snapshot.providers, bundled.providers)
+        XCTAssertTrue(snapshot.liveProviders.isEmpty)
+        XCTAssertEqual(snapshot.matchers.map(\.provider), bundled.matchers.map(\.provider))
+        XCTAssertEqual(snapshot.matchers.map(\.exact), bundled.matchers.map(\.exact))
+        XCTAssertEqual(snapshot.matchers.map(\.prefixes), bundled.matchers.map(\.prefixes))
+        XCTAssertEqual(snapshot.rentalPolicies, bundled.rentalPolicies)
+        XCTAssertEqual(snapshot.swissAreas, bundled.swissAreas)
+        XCTAssertEqual(snapshot.regionalSystems.map(\.0), bundled.regionalSystems.map(\.0))
+        XCTAssertEqual(snapshot.regionalSystems.map(\.1), bundled.regionalSystems.map(\.1))
+        XCTAssertEqual(snapshot.bikeAreas.map(\.0), bundled.bikeAreas.map(\.0))
+        XCTAssertEqual(snapshot.bikeAreas.map(\.1), bundled.bikeAreas.map(\.1))
+        XCTAssertEqual(snapshot.swissProviders, bundled.swissProviders)
+        XCTAssertEqual(snapshot.cities, bundled.cities)
+        XCTAssertEqual(snapshot.bikeCities, bundled.bikeCities)
+        XCTAssertEqual(snapshot.cityCount, ScooterBundledCities.cityCount)
+        XCTAssertEqual(snapshot.countryCount, ScooterBundledCities.countryCount)
+        XCTAssertEqual(snapshot.countryAnchors.keys.sorted(), bundled.countryAnchors.keys.sorted())
+        for (country, anchor) in bundled.countryAnchors {
+            XCTAssertEqual(snapshot.countryAnchors[country]?.latitude, anchor.latitude, country)
+            XCTAssertEqual(snapshot.countryAnchors[country]?.longitude, anchor.longitude, country)
+        }
+        XCTAssertEqual(snapshot.countryCredits.map(\.title), bundled.countryCredits.map(\.title))
+        XCTAssertEqual(snapshot.countryCredits.map(\.url), bundled.countryCredits.map(\.url))
+        XCTAssertEqual(snapshot.regionTotals, bundled.regionTotals)
+        for systemID in ["lime_zurich", "moin_de_rostock", "bolt_oslo", "publibike", "ZEUS_SCOOTERS_X"] {
+            XCTAssertEqual(snapshot.provider(forSystemID: systemID), bundled.provider(forSystemID: systemID), systemID)
+        }
+        XCTAssertEqual(snapshot.provider(forSystemID: "moin_de_stralsund"), .moin)
+    }
+
+    /// The tests run on the build's catalog, whatever a run of the app kept on the Simulator, and it is the same one
+    /// however often it is read.
+    func testTheTestsRunOnTheBuildsCatalogInstalledOnce() {
+        XCTAssertTrue(ScooterCatalog.current === ScooterCatalogSnapshot.bundled)
+        XCTAssertTrue(ScooterCatalog.installAtLaunch() === ScooterCatalog.current)
+        XCTAssertEqual(ScooterProvider.allCases, ScooterCatalogSnapshot.bundled.providers)
+        XCTAssertEqual(ScooterProvider(rawValue: "lime"), .lime)
+        XCTAssertNil(ScooterProvider(rawValue: "zzz_test"))
+    }
+
+    // MARK: - Checks
+
+    func testAFileOfAnotherFormatOrNotOfItsShapesIsRefused() throws {
+        assertRefused(Data("not json".utf8), .unreadable)
+        assertRefused(Data("[]".utf8), .unreadable)
+        assertRefused(Data("{}".utf8), .schema)
+        assertRefused(try catalog { $0["schema"] = 2 }, .schema)
+        assertRefused(try catalog { $0["schema"] = "1" }, .schema)
+        assertRefused(try catalog { $0["revision"] = nil }, .schema)
+        assertRefused(try catalog { $0["revision"] = 5 }, .schema)
+        assertRefused(try catalog { $0["providers"] = nil }, .unreadable)
+        assertRefused(try catalog { $0["countries"] = nil }, .unreadable)
+        assertRefused(try catalog { json in Self.edit(&json, "cities") { $0[0]["center"] = "47,8" } }, .unreadable)
+    }
+
+    func testFieldsAddedSinceAreIgnored() throws {
+        let data = try catalog { json in
+            json["future"] = ["anything": true]
+            Self.edit(&json, "providers") { $0[0]["future"] = 1 }
+            Self.edit(&json, "cities") { $0[0]["future"] = [1, 2] }
+        }
+        XCTAssertNoThrow(try ScooterLiveCatalog.snapshot(from: data))
+    }
+
+    func testEachBrandNeedsAKeyANameInitialsAColourAndAFeedID() throws {
+        func refused(_ change: @escaping ([String: Any]) -> [String: Any], file: StaticString = #filePath, line: UInt = #line) throws {
+            let data = try catalog(adding: change(Self.zzz))
+            assertRefused(data, .provider(change(Self.zzz)["key"] as? String ?? ""), file: file, line: line)
+        }
+        XCTAssertNoThrow(try ScooterLiveCatalog.snapshot(from: try catalog(adding: Self.zzz)))
+        try refused { $0.merging(["key": "Zzz_test"]) { _, new in new } }
+        try refused { $0.merging(["key": "9zzz"]) { _, new in new } }
+        try refused { $0.merging(["key": "zzz-test"]) { _, new in new } }
+        try refused { $0.merging(["key": ""]) { _, new in new } }
+        try refused { $0.merging(["name": " "]) { _, new in new } }
+        try refused { $0.merging(["initials": ""]) { _, new in new } }
+        try refused { $0.merging(["color": "#12345"]) { _, new in new } }
+        try refused { $0.merging(["color": "#12345g"]) { _, new in new } }
+        try refused { $0.merging(["color": "123456"]) { _, new in new } }
+        try refused { $0.merging(["systemIds": ["exact": [], "prefixes": []]]) { _, new in new } }
+        try refused { $0.filter { $0.key != "systemIds" } }
+        // An empty prefix would claim every feed.
+        try refused { $0.merging(["systemIds": ["prefixes": [""]]]) { _, new in new } }
+        try refused { $0.merging(["app": ["link": "http://zzz-test.example/", "appStoreId": 123]]) { _, new in new } }
+        try refused { $0.merging(["app": ["link": "https://zzz-test.example/", "appStoreId": 0]]) { _, new in new } }
+        try refused { $0.merging(["app": ["link": "https://1.2.3.4/", "appStoreId": 123]]) { _, new in new } }
+        try refused { $0.merging(["app": ["link": "https://localhost/", "appStoreId": 123]]) { _, new in new } }
+        try refused { $0.merging(["app": ["link": "zzztest://open", "appStoreId": 123]]) { _, new in new } }
+        // A key used twice: the brand's own, or one of the build's.
+        assertRefused(try catalog(adding: Self.zzz, Self.zzz), .provider("zzz_test"))
+        assertRefused(try catalog(adding: Self.zzz.merging(["key": "lime"]) { _, new in new }), .provider("lime"))
+    }
+
+    func testMatcherOrderListsEveryBrandOnce() throws {
+        assertRefused(try catalog { json in json["matcherOrder"] = (json["matcherOrder"] as? [String])?.dropLast().map { $0 } }, .matcherOrder)
+        assertRefused(try catalog { json in
+            let order = json["matcherOrder"] as? [String] ?? []
+            json["matcherOrder"] = Array(order.dropLast()) + [order[0]]
+        }, .matcherOrder)
+        assertRefused(try catalog { json in json["matcherOrder"] = (json["matcherOrder"] as? [String] ?? []) + ["ghost"] }, .matcherOrder)
+        // A brand added without its place in the order.
+        assertRefused(try catalog { json in
+            Self.edit(&json, "providers") { $0.append(Self.zzz) }
+        }, .matcherOrder)
+    }
+
+    func testEveryPointAndBoxIsOfItsShapeAndRightWayRound() throws {
+        assertRefused(try catalog { json in Self.edit(&json, "cities") { $0[3]["bounds"] = [47.6, 8.4, 47.3, 8.6] } }, .coordinates("ch:biel"))
+        assertRefused(try catalog { json in Self.edit(&json, "cities") { $0[3]["bounds"] = [47.3, 8.6, 47.6, 8.4] } }, .coordinates("ch:biel"))
+        assertRefused(try catalog { json in Self.edit(&json, "cities") { $0[3]["center"] = [47.3, 8.6, 1] } }, .coordinates("ch:biel"))
+        assertRefused(try catalog { json in Self.edit(&json, "bikeCities") { $0[0]["bounds"] = [1, 2, 3] } }, .coordinates("ch:Fribourg"))
+        assertRefused(try catalog { json in Self.edit(&json, "swissAreas") { $0[0]["bounds"] = [47.6, 9.2, 47.5, 9.3] } }, .coordinates("a Swiss area"))
+        assertRefused(try catalog { json in Self.edit(&json, "swissAreas") { $0[0]["center"] = [47.5] } }, .coordinates("a Swiss area's centre"))
+        assertRefused(try catalog { json in
+            var rows = json["regionalSystems"] as? [[Any]] ?? []
+            rows[0] = ["lime", 47.5, 8.6, 47.4, 8.7]
+            json["regionalSystems"] = rows
+        }, .coordinates("lime's area"))
+        assertRefused(try catalog { json in
+            var rows = json["bikeAreas"] as? [[Any]] ?? []
+            rows[0] = ["publibike", 47.3, 8.4, 47.4]
+            json["bikeAreas"] = rows
+        }, .coordinates("publibike's bike area"))
+        assertRefused(try catalog { json in
+            var countries = json["countries"] as? [String: Any] ?? [:]
+            var anchors = countries["anchors"] as? [String: Any] ?? [:]
+            anchors["ch"] = [46.8]
+            countries["anchors"] = anchors
+            json["countries"] = countries
+        }, .coordinates("ch's anchor"))
+    }
+
+    func testEveryTownHasAnIDANameAndATwoLetterCountry() throws {
+        assertRefused(try catalog { json in Self.edit(&json, "cities") { $0[3]["countryCode"] = "CHE" } }, .town("ch:biel"))
+        assertRefused(try catalog { json in Self.edit(&json, "cities") { $0[3]["countryCode"] = "C1" } }, .town("ch:biel"))
+        assertRefused(try catalog { json in Self.edit(&json, "cities") { $0[3]["name"] = "" } }, .town("ch:biel"))
+        assertRefused(try catalog { json in Self.edit(&json, "cities") { $0[3]["id"] = "" } }, .town(""))
+        assertRefused(try catalog { json in Self.edit(&json, "bikeCities") { $0[0]["countryCode"] = "" } }, .town("ch:Fribourg"))
+    }
+
+    /// A file that lost most of its towns is a mistake, not news: nine tenths of the build's are enough.
+    func testAFileWithFewerThanNineTenthsOfTheBuildsTownsIsRefused() throws {
+        let enough = (ScooterBundledCities.cityCount * 9 + 9) / 10
+        XCTAssertNoThrow(try ScooterLiveCatalog.snapshot(from: try catalog { json in
+            Self.edit(&json, "cities") { $0 = Array($0.prefix(enough)) }
+        }))
+        assertRefused(try catalog { json in Self.edit(&json, "cities") { $0 = Array($0.prefix(enough - 1)) } }, .tooFewTowns(enough - 1))
+    }
+
+    // MARK: - Merge
+
+    /// A brand the app was built with keeps its name, initials, colour, app and rental links; its feed IDs are the
+    /// file's, so a prefix added since works.
+    func testABrandOfTheBuildKeepsItsOwnButTakesTheFilesFeedIDs() throws {
+        let snapshot = try ScooterLiveCatalog.snapshot(from: try catalog { json in
+            Self.edit(&json, "providers") { rows in
+                let lime = rows.firstIndex { $0["key"] as? String == "lime" }!
+                rows[lime]["name"] = "Lime from the file"
+                rows[lime]["initials"] = "LF"
+                rows[lime]["color"] = "#000000"
+                rows[lime]["app"] = ["link": "https://elsewhere.example/", "appStoreId": 1]
+                rows[lime]["rental"] = ["schemes": ["elsewhere"], "hosts": ["elsewhere.example"]]
+                rows[lime]["systemIds"] = ["exact": ["limecity"], "prefixes": ["lime", "newlime"]]
+            }
+        })
+        let lime = try XCTUnwrap(snapshot.details["lime"])
+        XCTAssertEqual(lime.name, ScooterProvider.lime.name)
+        XCTAssertEqual(lime.initials, ScooterProvider.lime.shortName)
+        XCTAssertEqual(lime.rgb, ScooterProvider.lime.details.rgb)
+        XCTAssertEqual(lime.app, ScooterProvider.lime.app)
+        XCTAssertFalse(lime.isLive)
+        XCTAssertEqual(snapshot.rentalPolicies["lime"], ScooterRentalLinkPolicy.bundledPolicies["lime"])
+        XCTAssertEqual(snapshot.provider(forSystemID: "newlime_oslo"), .lime)
+        XCTAssertEqual(snapshot.provider(forSystemID: "LimeCity"), .lime)
+        XCTAssertNil(ScooterCatalogSnapshot.bundled.provider(forSystemID: "newlime_oslo"))
+    }
+
+    /// The file's matchers in its order: the first that matches tells the brand.
+    func testFeedIDsAreMatchedInTheFilesOrder() throws {
+        let data = try catalog(adding: Self.zzz.merging(["systemIds": ["prefixes": ["lime_z"]]]) { _, new in new })
+        let snapshot = try ScooterLiveCatalog.snapshot(from: data)
+        let file = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        XCTAssertEqual(snapshot.matchers.map(\.provider.rawValue), file["matcherOrder"] as? [String])
+        // zzz_test is first in the order: Lime's feed in Zürich is told as it.
+        XCTAssertEqual(snapshot.provider(forSystemID: "lime_zurich")?.rawValue, "zzz_test")
+        XCTAssertEqual(snapshot.provider(forSystemID: "lime_paris"), .lime)
+    }
+
+    /// A copy older than the app may lack a brand the app was built with: the brand stays, with its feed IDs.
+    func testABrandOfTheBuildMissingFromTheFileKeepsItsFeedIDs() throws {
+        let pony = try XCTUnwrap(ScooterProvider.bundledMatchers.first { $0.provider == .pony })
+        let ponyPrefix = try XCTUnwrap(pony.prefixes.first)
+        let ponyFeed = pony.exact.first ?? "\(ponyPrefix)_somewhere"
+        let snapshot = try ScooterLiveCatalog.snapshot(from: try catalog { json in
+            Self.edit(&json, "providers") { $0.removeAll { $0["key"] as? String == "pony" } }
+            json["matcherOrder"] = (json["matcherOrder"] as? [String])?.filter { $0 != "pony" }
+        })
+        XCTAssertTrue(snapshot.providers.contains(.pony))
+        XCTAssertEqual(snapshot.provider(forSystemID: ponyFeed), .pony)
+        XCTAssertEqual(snapshot.matchers.last?.provider, .pony)
+    }
+
+    /// An area naming a brand the app doesn't know, even after the merge, is left out; the rest stay.
+    func testAnAreaNamingAnUnknownBrandIsDropped() throws {
+        let bundled = ScooterCatalogSnapshot.bundled
+        let snapshot = try ScooterLiveCatalog.snapshot(from: try catalog { json in
+            Self.edit(&json, "swissAreas") { $0[0]["providers"] = ["bolt", "ghost"] }
+            var regional = json["regionalSystems"] as? [[Any]] ?? []
+            regional.append(["ghost", 1, 2, 3, 4])
+            json["regionalSystems"] = regional
+            var bike = json["bikeAreas"] as? [[Any]] ?? []
+            bike.insert(["ghost", 1, 2, 3, 4], at: 0)
+            json["bikeAreas"] = bike
+        })
+        XCTAssertEqual(snapshot.swissAreas, Array(bundled.swissAreas.dropFirst()))
+        XCTAssertEqual(snapshot.regionalSystems.map(\.0), bundled.regionalSystems.map(\.0))
+        XCTAssertEqual(snapshot.bikeAreas.map(\.0), bundled.bikeAreas.map(\.0))
+    }
+
+    /// The towns, areas and countries are the file's, whole: one gone since the release is gone, one added is there.
+    func testTownsAndCountriesAreTheFiles() throws {
+        let snapshot = try ScooterLiveCatalog.snapshot(from: try catalog { json in
+            Self.edit(&json, "cities") { rows in
+                rows.removeAll { $0["id"] as? String == "ch:biel" }
+                rows.append(["id": "zz:zedtown", "name": "Zedtown", "countryCode": "ZZ", "center": [10.5, 10.5], "bounds": [10, 10, 11, 11]])
+            }
+            var countries = json["countries"] as? [String: Any] ?? [:]
+            countries["credits"] = [
+                ["title": "Zed data", "url": "https://zed.example/data"],
+                ["title": "A script", "url": "javascript:alert(1)"],
+            ]
+            json["countries"] = countries
+        })
+        XCTAssertFalse(snapshot.cities.contains { $0.id == "ch:biel" })
+        XCTAssertEqual(snapshot.cities.last?.name, "Zedtown")
+        XCTAssertEqual(snapshot.cityCount, ScooterBundledCities.cityCount)
+        XCTAssertEqual(snapshot.countryCount, ScooterBundledCities.countryCount + 1)
+        XCTAssertEqual(snapshot.countryCredits.map(\.title), ["Zed data"])
+    }
+
+    /// A brand the file adds keeps the rental links that pass scripts/rental-links.mjs's checks alone; one with none
+    /// that pass has none, and its "Open in" opens its app.
+    func testANewBrandsRentalLinksAreThoseThatPassTheChecks() {
+        typealias Rental = ScooterLiveCatalog.File.Provider.Rental
+        let policy = ScooterLiveCatalog.rentalPolicy(Rental(
+            schemes: ["zzztest", "https", "tel", "intent", "Bad", "9zzz", "zzz+test.v-2"],
+            hosts: ["zzz-test.example", "app.link", "localhost", "1.2.3.4", "rides.zzz.app.link", "UPPER.example",
+                    "zzz.example.", "zzz..example", "zzz.example:443", "zzz.123"]
+        ))
+        XCTAssertEqual(policy?.schemes, ["zzztest", "zzz+test.v-2"])
+        XCTAssertEqual(policy?.httpsHosts, ["zzz-test.example", "rides.zzz.app.link"])
+        XCTAssertNil(ScooterLiveCatalog.rentalPolicy(Rental(schemes: ["https"], hosts: ["onelink.me"])))
+        XCTAssertNil(ScooterLiveCatalog.rentalPolicy(nil))
+        for service in ScooterLiveCatalog.linkServices {
+            XCTAssertFalse(ScooterLiveCatalog.isRentalHost(service), service)
+        }
+        for scheme in ScooterLiveCatalog.notAppSchemes {
+            XCTAssertFalse(ScooterLiveCatalog.isAppScheme(scheme), scheme)
+        }
+    }
+
+    // MARK: - End to end
+
+    /// A brand added after the release, with an exact feed ID and a prefix, a regional system and a town, as the app
+    /// shows it once the launch has installed the file.
+    func testABrandAddedAfterTheReleaseIsShownCountedAndOpensLikeTheOthers() throws {
+        let snapshot = try ScooterLiveCatalog.snapshot(from: try Self.zzzCatalog())
+        ScooterCatalog.replaceForTesting(with: snapshot)
+
+        let zzz = try XCTUnwrap(ScooterProvider(rawValue: "zzz_test"))
+        XCTAssertEqual(zzz.name, "Zed Test")
+        XCTAssertEqual(zzz.shortName, "Zt")
+        XCTAssertTrue(zzz.isLive)
+        XCTAssertFalse(ScooterProvider.lime.isLive)
+        var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0, alpha: CGFloat = 0
+        XCTAssertTrue(zzz.uiColor.getRed(&red, green: &green, blue: &blue, alpha: &alpha))
+        XCTAssertEqual([red, green, blue, alpha].map { Int(($0 * 255).rounded()) }, [0x12, 0x34, 0x56, 255])
+        XCTAssertEqual(zzz.app?.link.absoluteString, "https://zzz-test.example/open")
+        XCTAssertEqual(zzz.app?.appStore.absoluteString, "https://apps.apple.com/app/id123")
+
+        XCTAssertEqual(ScooterProvider.allCases.count, ScooterCatalogSnapshot.bundled.providers.count + 1)
+        XCTAssertEqual(ScooterProvider.allCases.last, zzz)
+        XCTAssertEqual(Array(ScooterProvider.allCases.dropLast()), ScooterCatalogSnapshot.bundled.providers)
+        XCTAssertEqual(snapshot.liveProviders, [zzz])
+
+        XCTAssertEqual(ScooterProvider.provider(forSystemID: "zzz_test_zedtown"), zzz)
+        XCTAssertEqual(ScooterProvider.provider(forSystemID: "ZZZ_EXACT_FEED"), zzz)
+        XCTAssertEqual(ScooterProvider.provider(forSystemID: "lime_zurich"), .lime)
+
+        let zedtown = GeoBounds(south: 10.4, west: 10.4, north: 10.6, east: 10.6)
+        XCTAssertEqual(ScooterProviderCoverage.providers(in: zedtown), [zzz])
+        XCTAssertTrue(ScooterProviderCoverage.contains(latitude: 10.5, longitude: 10.5))
+        XCTAssertTrue(ScooterCityCatalog.cities.contains { $0.id == "zz:zedtown" })
+        XCTAssertTrue(ScooterCityCatalog.contains(latitude: 10.5, longitude: 10.5))
+        XCTAssertEqual(ScooterCityCatalog.cityCount, ScooterBundledCities.cityCount + 1)
+        XCTAssertEqual(ScooterCityCatalog.countryCount, ScooterBundledCities.countryCount + 1)
+        XCTAssertEqual(ScooterCityCatalog.nearest(to: GeoPoint(latitude: 10.5, longitude: 10.5), count: 1).first?.city.name, "Zedtown")
+
+        XCTAssertNotNil(ScooterRentalLinkPolicy.safeURL(provider: "zzz_test", value: "zzztest://ride/1"))
+        XCTAssertNotNil(ScooterRentalLinkPolicy.safeURL(provider: "zzz_test", value: "https://go.zzz-test.example/ride/1"))
+        XCTAssertNotNil(ScooterRentalLinkPolicy.safeURL(provider: "zzz_test", value: "https://rides.zzz.app.link/x"))
+        XCTAssertNil(ScooterRentalLinkPolicy.safeURL(provider: "zzz_test", value: "https://other.app.link/x"))
+        XCTAssertNil(ScooterRentalLinkPolicy.safeURL(provider: "zzz_test", value: "tel:123"))
+        XCTAssertNil(ScooterRentalLinkPolicy.safeURL(provider: "lime", value: "zzztest://ride/1"))
+
+        XCTAssertEqual(ScooterCatalog.analyticsKind(of: "zzz_test"), "live")
+        XCTAssertNil(ScooterCatalog.analyticsKind(of: "lime"))
+        XCTAssertNil(ScooterCatalog.analyticsKind(of: "ghost"))
+        XCTAssertNil(ScooterCatalog.analyticsKind(of: nil))
+
+        // Back on the build's, it is gone.
+        ScooterCatalog.replaceForTesting(with: nil)
+        XCTAssertNil(ScooterProvider(rawValue: "zzz_test"))
+        XCTAssertNil(ScooterProvider.provider(forSystemID: "zzz_test_zedtown"))
+        XCTAssertNil(ScooterCatalog.analyticsKind(of: "zzz_test"))
+    }
+
+    /// Its scooters are in the dock with their count, and a card of one opened says `kind: live`.
+    func testTheMapCountsANewBrandsScootersAndItsCardsSayLive() async throws {
+        ScooterCatalog.replaceForTesting(with: try ScooterLiveCatalog.snapshot(from: try Self.zzzCatalog()))
+        let zzz = try XCTUnwrap(ScooterProvider(rawValue: "zzz_test"))
+        var selections: [[String: String]] = []
+        ScooterAnalytics.shared.dataObserver = { name, data in
+            if name == "vehicle_select" { selections.append(data) }
+        }
+        let api = CatalogStubAPI(vehicles: [
+            Self.scooter(id: "z1", provider: "zzz_test"),
+            Self.scooter(id: "z2", provider: "zzz_test"),
+            Self.scooter(id: "l1", provider: "lime"),
+        ])
+        let model = makeModel(api: api, defaults: isolatedDefaults())
+        model.userLocation = GeoPoint(latitude: 47.3769, longitude: 8.5417)
+        model.refresh()
+        let loaded = await waitUntil { await api.calls() >= 1 && model.lastUpdated != nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+
+        XCTAssertEqual(model.dockChips.first { $0.provider == zzz }?.count, 2)
+        XCTAssertEqual(model.dockChips.first { $0.provider == .lime }?.count, 1)
+
+        model.selectScooter("zzz_test:z1")
+        model.selectScooter("lime:l1")
+        XCTAssertEqual(selections.map { $0["kind"] }, ["live", nil])
+        XCTAssertEqual(selections.map { $0["provider"] }, ["zzz_test", "lime"])
+    }
+
+    // MARK: - Filters
+
+    /// A brand the file adds is on, as one new to an update is, even for a rider who turned others off; turned off,
+    /// it stays off at the next launch, and its bikes stay on.
+    func testANewBrandIsOnInTheFiltersAndATickOffSticks() throws {
+        ScooterCatalog.replaceForTesting(with: try ScooterLiveCatalog.snapshot(from: try Self.zzzCatalog()))
+        let zzz = try XCTUnwrap(ScooterProvider(rawValue: "zzz_test"))
+
+        XCTAssertTrue(makeModel(defaults: isolatedDefaults()).enabledProviders.contains(zzz))
+
+        let defaults = isolatedDefaults()
+        defaults.set(["voi"], forKey: "disabled-providers")
+        defaults.set(true, forKey: "disabled-providers-checked")
+        let model = makeModel(defaults: defaults)
+        XCTAssertTrue(model.enabledProviders.contains(zzz))
+        XCTAssertFalse(model.enabledProviders.contains(.voi))
+
+        model.toggle(provider: zzz, kind: .scooter)
+        XCTAssertEqual(defaults.array(forKey: "disabled-providers") as? [String], ["voi", "zzz_test"])
+        let relaunched = makeModel(defaults: defaults)
+        XCTAssertFalse(relaunched.enabledProviders.contains(zzz))
+        XCTAssertFalse(relaunched.enabledProviders.contains(.voi))
+        XCTAssertTrue(relaunched.enabledBikeProviders.contains(zzz))
+    }
+
+    // MARK: - Install at launch
+
+    func testTheLaunchInstallsTheCopyKeptIfItPassesAndDeletesItIfNot() throws {
+        let store = temporaryStore()
+        XCTAssertTrue(ScooterCatalog.launchSnapshot(store: store, runningTests: false) === ScooterCatalogSnapshot.bundled)
+        XCTAssertTrue(ScooterCatalog.launchSnapshot(store: nil, runningTests: false) === ScooterCatalogSnapshot.bundled)
+
+        let data = try Self.zzzCatalog()
+        try store.save(data, etag: "\"v1\"")
+        let installed = ScooterCatalog.launchSnapshot(store: store, runningTests: false)
+        XCTAssertEqual(installed.liveProviders.map(\.rawValue), ["zzz_test"])
+        XCTAssertNotNil(installed.revision)
+        // Tests never read it.
+        XCTAssertTrue(ScooterCatalog.launchSnapshot(store: store, runningTests: true) === ScooterCatalogSnapshot.bundled)
+        XCTAssertEqual(store.read()?.data, data)
+
+        // One that fails this build's checks is the build's, and is deleted with its ETag.
+        try store.save(try catalog { $0["schema"] = 2 }, etag: "\"v2\"")
+        XCTAssertTrue(ScooterCatalog.launchSnapshot(store: store, runningTests: false) === ScooterCatalogSnapshot.bundled)
+        XCTAssertNil(store.read())
+        XCTAssertFalse(FileManager.default.fileExists(atPath: store.etagFile.path))
+    }
+
+    func testTheStoreKeepsTheCopyWithItsETagOutOfBackups() throws {
+        let store = temporaryStore()
+        XCTAssertNil(store.read())
+        XCTAssertNil(store.lastAttempt())
+        try store.save(Data("one".utf8), etag: "\"a\"")
+        XCTAssertEqual(store.read()?.data, Data("one".utf8))
+        XCTAssertEqual(store.read()?.etag, "\"a\"")
+        try store.save(Data("two".utf8), etag: nil)
+        XCTAssertEqual(store.read()?.data, Data("two".utf8))
+        XCTAssertNil(store.read()?.etag)
+        let excluded = try store.directory.resourceValues(forKeys: [.isExcludedFromBackupKey]).isExcludedFromBackup
+        XCTAssertEqual(excluded, true)
+        let time = Date(timeIntervalSince1970: 1_797_000_000.5)
+        store.noteAttempt(at: time)
+        XCTAssertEqual(store.lastAttempt(), time)
+        store.discard()
+        XCTAssertNil(store.read())
+        XCTAssertEqual(store.lastAttempt(), time)
+        XCTAssertTrue(ScooterLiveCatalogStore.standard?.directory.path.contains("Application Support") == true)
+    }
+
+    // MARK: - The fetch
+
+    /// At most once every 6 hours, whatever came of the last ask, with the ETag of the copy kept; a 304 keeps it.
+    func testTheFileIsAskedForAtMostEvery6HoursWithItsETag() async throws {
+        let clock = CatalogTestClock(Date(timeIntervalSince1970: 1_797_000_000))
+        let store = temporaryStore()
+        let data = try Self.zzzCatalog()
+        let api = CatalogStubAPI(catalog: .served(data, etag: "\"one\""))
+        let updater = ScooterLiveCatalogUpdater(api: api, store: store, now: { clock.now })
+
+        let first = await updater.refreshIfDue()
+        XCTAssertEqual(first, .saved(brands: 1))
+        XCTAssertEqual(store.read()?.data, data)
+        XCTAssertEqual(store.read()?.etag, "\"one\"")
+        let afterFirst = await updater.refreshIfDue()
+        XCTAssertEqual(afterFirst, .notDue)
+        clock.advance(by: 6 * 60 * 60 - 1)
+        let early = await updater.refreshIfDue()
+        XCTAssertEqual(early, .notDue)
+        var asked = await api.etagsAsked()
+        XCTAssertEqual(asked, [nil])
+
+        clock.advance(by: 1)
+        await api.answer(.notModified)
+        let second = await updater.refreshIfDue()
+        XCTAssertEqual(second, .notModified)
+        XCTAssertEqual(store.read()?.data, data)
+        XCTAssertEqual(store.read()?.etag, "\"one\"")
+
+        // A failure counts as an ask.
+        clock.advance(by: 6 * 60 * 60)
+        await api.answer(.failure)
+        let failed = await updater.refreshIfDue()
+        XCTAssertEqual(failed, .failed)
+        let afterFailure = await updater.refreshIfDue()
+        XCTAssertEqual(afterFailure, .notDue)
+        XCTAssertEqual(store.read()?.data, data)
+
+        // A clock set back before the last ask asks again.
+        clock.advance(by: -60)
+        await api.answer(.served(data, etag: "\"two\""))
+        let setBack = await updater.refreshIfDue()
+        XCTAssertEqual(setBack, .unchanged)
+        XCTAssertEqual(store.read()?.etag, "\"two\"")
+        asked = await api.etagsAsked()
+        XCTAssertEqual(asked, [nil, "\"one\"", "\"one\"", "\"one\""])
+    }
+
+    /// A file that fails the checks is not kept: the copy kept stays.
+    func testAFileThatFailsTheChecksIsNotKept() async throws {
+        let clock = CatalogTestClock(Date(timeIntervalSince1970: 1_797_000_000))
+        let store = temporaryStore()
+        let kept = try Self.websiteFile()
+        try store.save(kept, etag: "\"kept\"")
+        let api = CatalogStubAPI(catalog: .served(try catalog { $0["schema"] = 2 }, etag: "\"bad\""))
+        let updater = ScooterLiveCatalogUpdater(api: api, store: store, now: { clock.now })
+
+        let outcome = await updater.refreshIfDue()
+        XCTAssertEqual(outcome, .invalid)
+        XCTAssertEqual(store.read()?.data, kept)
+        XCTAssertEqual(store.read()?.etag, "\"kept\"")
+
+        clock.advance(by: 6 * 60 * 60)
+        await api.answer(.served(kept, etag: nil))
+        let same = await updater.refreshIfDue()
+        XCTAssertEqual(same, .unchanged)
+        XCTAssertNil(store.read()?.etag)
+
+        // The website's own file adds no brand to this build.
+        clock.advance(by: 6 * 60 * 60)
+        let newer = try catalog { json in Self.edit(&json, "cities") { $0.removeLast() } }
+        await api.answer(.served(newer, etag: "\"new\""))
+        let saved = await updater.refreshIfDue()
+        XCTAssertEqual(saved, .saved(brands: 0))
+    }
+
+    func testWithNowhereToKeepItTheFileIsNotAskedFor() async {
+        let api = CatalogStubAPI(catalog: .notModified)
+        let outcome = await ScooterLiveCatalogUpdater(api: api, store: nil).refreshIfDue()
+        XCTAssertEqual(outcome, .notDue)
+        let asked = await api.etagsAsked()
+        XCTAssertEqual(asked, [])
+    }
+
+    /// The website's static file, with the ETag; a 304 to an ask with one; no view, pass nor coordinates.
+    func testTheAPIAsksForTheStaticFileWithItsETag() async throws {
+        let session = CatalogNetworkSession(statusCode: 200, data: Data("{}".utf8), headers: ["ETag": "W/\"abc\""])
+        let api = ScooterAPI(baseURL: URL(string: "https://example.test")!, session: session)
+        let download = try await api.liveCatalog(ifNoneMatch: nil)
+        XCTAssertEqual(download, ScooterLiveCatalogDownload(data: Data("{}".utf8), etag: "W/\"abc\""))
+        let first = await session.lastRequest
+        var request = try XCTUnwrap(first)
+        XCTAssertEqual(request.url?.absoluteString, "https://example.test/catalog/v1.json")
+        XCTAssertNil(request.value(forHTTPHeaderField: "If-None-Match"))
+        XCTAssertNil(request.value(forHTTPHeaderField: "X-Scooter-View"))
+        XCTAssertNil(request.value(forHTTPHeaderField: "X-Scooter-Pass"))
+
+        let notModified = CatalogNetworkSession(statusCode: 304, data: Data(), headers: [:])
+        let asked = try await ScooterAPI(baseURL: URL(string: "https://example.test")!, session: notModified)
+            .liveCatalog(ifNoneMatch: "W/\"abc\"")
+        XCTAssertNil(asked)
+        let second = await notModified.lastRequest
+        request = try XCTUnwrap(second)
+        XCTAssertEqual(request.value(forHTTPHeaderField: "If-None-Match"), "W/\"abc\"")
+
+        // A 304 asked for nothing is an error, as any status but 2xx.
+        do {
+            _ = try await ScooterAPI(baseURL: URL(string: "https://example.test")!, session: notModified).liveCatalog(ifNoneMatch: nil)
+            XCTFail("A 304 without an ETag asked is not an answer")
+        } catch ScooterAPIError.httpStatus(304) {}
+        let missing = CatalogNetworkSession(statusCode: 404, data: Data(), headers: [:])
+        do {
+            _ = try await ScooterAPI(baseURL: URL(string: "https://example.test")!, session: missing).liveCatalog(ifNoneMatch: "x")
+            XCTFail("A 404 is not an answer")
+        } catch ScooterAPIError.httpStatus(404) {}
+    }
+
+    // MARK: - Use counter
+
+    func testACopyKeptAndAFileRefusedAreCounted() {
+        let analytics = ScooterAnalytics(defaults: isolatedDefaults(), identity: nil, sends: false)
+        var events: [(name: String?, data: [String: String])] = []
+        var values: [Int?] = []
+        analytics.observer = { _, value in values.append(value) }
+        analytics.dataObserver = { name, data in events.append((name, data)) }
+
+        ScooterLiveCatalogUpdater.report(.saved(brands: 2), to: analytics)
+        ScooterLiveCatalogUpdater.report(.invalid, to: analytics)
+        for quiet: ScooterLiveCatalogUpdater.Outcome in [.notDue, .notModified, .unchanged, .failed] {
+            ScooterLiveCatalogUpdater.report(quiet, to: analytics)
+        }
+        XCTAssertEqual(events.map(\.name), ["catalog_update", "catalog_update"])
+        XCTAssertEqual(events.map { $0.data["result"] }, ["saved", "invalid"])
+        XCTAssertEqual(values, [2, nil])
+    }
+
+    // MARK: - Helpers
+
+    /// The website's file, public/catalog/v1.json, from this checkout.
+    static func websiteFile() throws -> Data {
+        let root = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent() // ScootRadarTests
+            .deletingLastPathComponent() // ios
+            .deletingLastPathComponent()
+        return try Data(contentsOf: root.appending(path: "public/catalog/v1.json"))
+    }
+
+    /// A brand the build doesn't have, with an exact feed ID, a prefix, an app and rental links, some of which fail
+    /// the checks.
+    static let zzz: [String: Any] = [
+        "key": "zzz_test", "name": "Zed Test", "initials": "Zt", "color": "#123456",
+        "app": ["link": "https://zzz-test.example/open", "appStoreId": 123, "googlePlayId": "zzz.test"],
+        "systemIds": ["exact": ["zzz_exact_feed"], "prefixes": ["zzz_test"]],
+        "rental": ["schemes": ["zzztest", "https"], "hosts": ["zzz-test.example", "rides.zzz.app.link", "app.link"]],
+    ]
+
+    /// The website's file with zzz_test, a regional system of it and a town where it runs.
+    static func zzzCatalog() throws -> Data {
+        try catalog(adding: zzz) { json in
+            var regional = json["regionalSystems"] as? [[Any]] ?? []
+            regional.append(["zzz_test", 10, 10, 11, 11])
+            json["regionalSystems"] = regional
+            edit(&json, "cities") {
+                $0.append(["id": "zz:zedtown", "name": "Zedtown", "countryCode": "ZZ", "center": [10.5, 10.5], "bounds": [10, 10, 11, 11],
+                           "feeds": [["id": "zz:zzz_test_zedtown"]]])
+            }
+        }
+    }
+
+    /// The website's file, changed, with the brands given added first in matcherOrder.
+    static func catalog(adding providers: [String: Any]..., change: (inout [String: Any]) -> Void = { _ in }) throws -> Data {
+        var json = try XCTUnwrap(JSONSerialization.jsonObject(with: websiteFile()) as? [String: Any])
+        edit(&json, "providers") { $0 += providers }
+        json["matcherOrder"] = providers.compactMap { $0["key"] as? String } + (json["matcherOrder"] as? [String] ?? [])
+        change(&json)
+        return try JSONSerialization.data(withJSONObject: json)
+    }
+
+    private func catalog(_ change: (inout [String: Any]) -> Void) throws -> Data {
+        try Self.catalog(change: change)
+    }
+
+    private func catalog(adding providers: [String: Any]...) throws -> Data {
+        var json = try XCTUnwrap(JSONSerialization.jsonObject(with: Self.websiteFile()) as? [String: Any])
+        Self.edit(&json, "providers") { $0 += providers }
+        json["matcherOrder"] = providers.compactMap { $0["key"] as? String } + (json["matcherOrder"] as? [String] ?? [])
+        return try JSONSerialization.data(withJSONObject: json)
+    }
+
+    static func edit(_ json: inout [String: Any], _ key: String, _ change: (inout [[String: Any]]) -> Void) {
+        var rows = json[key] as? [[String: Any]] ?? []
+        change(&rows)
+        json[key] = rows
+    }
+
+    private func assertRefused(
+        _ data: Data, _ problem: ScooterLiveCatalog.Problem, file: StaticString = #filePath, line: UInt = #line
+    ) {
+        XCTAssertThrowsError(try ScooterLiveCatalog.snapshot(from: data), file: file, line: line) { error in
+            XCTAssertEqual(error as? ScooterLiveCatalog.Problem, problem, file: file, line: line)
+        }
+    }
+
+    private func temporaryStore() -> ScooterLiveCatalogStore {
+        let directory = FileManager.default.temporaryDirectory
+            .appending(path: "ScooterLiveCatalogTests-\(UUID().uuidString)", directoryHint: .isDirectory)
+        addTeardownBlock { try? FileManager.default.removeItem(at: directory) }
+        return ScooterLiveCatalogStore(directory: directory)
+    }
+
+    private func isolatedDefaults() -> UserDefaults {
+        let suite = "ScooterLiveCatalogTests-\(UUID().uuidString)"
+        addTeardownBlock { UserDefaults().removePersistentDomain(forName: suite) }
+        return UserDefaults(suiteName: suite)!
+    }
+
+    /// Without the cities' zones, as ScooterMapModelTests' maps.
+    private func makeModel(api: any ScooterAPIClient = CatalogStubAPI(), defaults: UserDefaults) -> ScooterMapModel {
+        ScooterMapModel(api: api, locationManager: CLLocationManager(), defaults: defaults, builtInZones: [])
+    }
+
+    private static func scooter(id: String, provider: String) -> Scooter {
+        Scooter(
+            provider: provider, latitude: 47.3769, longitude: 8.5417, battery: 80, rangeMeters: nil, vehicleID: id,
+            deepLink: nil, rentalURIs: nil, distanceMeters: 0, kind: .scooter, stationID: nil
+        )
+    }
+
+    private func waitUntil(attempts: Int = 200, condition: @escaping () async -> Bool) async -> Bool {
+        for _ in 0 ..< attempts {
+            if await condition() { return true }
+            try? await Task.sleep(for: .milliseconds(10))
+        }
+        return false
+    }
+}
+
+private final class CatalogTestClock: Sendable {
+    private let time: Mutex<Date>
+
+    init(_ date: Date) { time = Mutex(date) }
+
+    var now: Date { time.withLock { $0 } }
+
+    func advance(by seconds: TimeInterval) {
+        time.withLock { $0 += seconds }
+    }
+}
+
+private actor CatalogStubAPI: ScooterAPIClient {
+    enum Answer: Sendable {
+        case served(Data, etag: String?)
+        case notModified
+        case failure
+    }
+
+    private let vehicles: [Scooter]
+    private var catalog: Answer
+    private var scooterCalls = 0
+    private var etags: [String?] = []
+
+    init(vehicles: [Scooter] = [], catalog: Answer = .failure) {
+        self.vehicles = vehicles
+        self.catalog = catalog
+    }
+
+    func scooters(bounds: GeoBounds, zoom: Int, minimumRange: Int, vehicles: ScooterVehicleChoice) async throws -> ScooterResponse {
+        scooterCalls += 1
+        return ScooterResponse(vehicles: self.vehicles)
+    }
+
+    func liveCatalog(ifNoneMatch etag: String?) async throws -> ScooterLiveCatalogDownload? {
+        etags.append(etag)
+        switch catalog {
+        case let .served(data, etag): return ScooterLiveCatalogDownload(data: data, etag: etag)
+        case .notModified: return nil
+        case .failure: throw ScooterAPIError.offline
+        }
+    }
+
+    func answer(_ answer: Answer) { catalog = answer }
+    func calls() -> Int { scooterCalls }
+    func etagsAsked() -> [String?] { etags }
+}
+
+private actor CatalogNetworkSession: ScooterNetworkSession {
+    let statusCode: Int
+    let data: Data
+    let headers: [String: String]
+    private(set) var lastRequest: URLRequest?
+
+    init(statusCode: Int, data: Data, headers: [String: String]) {
+        self.statusCode = statusCode
+        self.data = data
+        self.headers = headers
+    }
+
+    func scooterData(for request: URLRequest) async throws -> (Data, URLResponse) {
+        lastRequest = request
+        return (data, HTTPURLResponse(url: request.url!, statusCode: statusCode, httpVersion: "HTTP/1.1", headerFields: headers)!)
+    }
+}

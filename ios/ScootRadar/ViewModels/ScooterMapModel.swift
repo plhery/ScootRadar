@@ -2312,7 +2312,12 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
 
     func selectScooter(_ id: String?) {
         guard id != selectedScooterID else { return }
-        ScooterAnalytics.shared.track(id == nil ? "vehicle_dismiss" : "vehicle_select", provider: id.flatMap { vehiclesByID[$0]?.provider })
+        let provider = id.flatMap { vehiclesByID[$0]?.provider }
+        // A card of a brand the live catalog added says so (docs/live-catalog.md, "Use counter").
+        ScooterAnalytics.shared.track(
+            id == nil ? "vehicle_dismiss" : "vehicle_select", provider: provider,
+            kind: id == nil ? nil : ScooterCatalog.analyticsKind(of: provider)
+        )
         selectedScooterID = id
         // Its card opens in the panel, which unfolds to show it.
         if id != nil { isPanelCollapsed = false }
