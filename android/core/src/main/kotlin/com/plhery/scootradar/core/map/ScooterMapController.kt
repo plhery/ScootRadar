@@ -1739,9 +1739,15 @@ class ScooterMapController(
 
     fun selectScooter(id: String?) {
         if (id == selectedScooterID.value) return
-        val provider = id?.let { vehiclesByID[it]?.provider }
-        // Of a brand the live catalog added, kind live (docs/live-catalog.md, "Use counter").
-        analytics?.track(if (id == null) "vehicle_dismiss" else "vehicle_select", provider = provider, kind = ScooterAnalytics.providerKind(provider))
+        val vehicle = id?.let { vehiclesByID[it] }
+        val provider = vehicle?.provider
+        // Of a brand the live catalog added, kind live (docs/live-catalog.md, "Use counter"); of a cargo bike, cargo.
+        analytics?.track(
+            if (id == null) "vehicle_dismiss" else "vehicle_select",
+            provider = provider,
+            kind = ScooterAnalytics.providerKind(provider),
+            cargo = vehicle?.isCargoBike == true,
+        )
         setSelectedScooterID(id)
         // Its card opens in the panel, which unfolds to show it.
         if (id != null) _isPanelCollapsed.value = false

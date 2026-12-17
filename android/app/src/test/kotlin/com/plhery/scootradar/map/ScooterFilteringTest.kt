@@ -69,7 +69,7 @@ class ScooterFilteringTest {
         art,
         onSelectionChange = { selections += it },
         onParkingSelectionChange = { parkingSelections += it },
-        track = { name, provider -> events += name to provider },
+        track = { name, provider, _ -> events += name to provider },
         now = { 100.0 },
         animates = { true },
     )

@@ -638,9 +638,13 @@ data class ScooterCardFigure(
         Battery,
         Range,
 
-        /** A bike station's: its bikes to rent, how many of them are electric, and its places to return one. */
+        /**
+         * A bike station's: its bikes to rent, how many of them are electric and how many cargo bikes, and its places
+         * to return one.
+         */
         Bikes,
         Electric,
+        Cargo,
         Docks,
     }
 

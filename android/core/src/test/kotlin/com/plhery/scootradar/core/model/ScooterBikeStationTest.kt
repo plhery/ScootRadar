@@ -1,5 +1,7 @@
 package com.plhery.scootradar.core.model
 
+import com.plhery.scootradar.core.api.ScooterAPIJson
+import com.plhery.scootradar.core.generated.ScooterBikeStationPayload
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -32,9 +34,10 @@ class ScooterBikeStationTest {
         ebikes: Int = 0,
         docks: Int? = 6,
         provider: String = "lime",
+        cargo: Int = 0,
     ) = ScooterBikeStation(
         id = "feed:1", provider = provider, name = name, latitude = 51.5257, longitude = -0.0877,
-        isVirtual = isVirtual, isRenting = isRenting, bikes = bikes, ebikes = ebikes, docks = docks,
+        isVirtual = isVirtual, isRenting = isRenting, bikes = bikes, ebikes = ebikes, docks = docks, cargo = cargo,
     )
 
     private fun ScooterBikeStation.shown(): List<Triple<ScooterCardFigure.Kind, String, String>> =
@@ -70,6 +73,51 @@ class ScooterBikeStationTest {
         assertEquals(listOf(Triple(ScooterCardFigure.Kind.Bikes, "0", "bikes to rent")), station(bikes = 0, docks = null).shown())
         // Closed: none, the card's notice says why.
         assertTrue(station(isRenting = false).figures.isEmpty())
+    }
+
+    /** The website's StationCard: its cargo bikes, as nextbike's CARGObikes, after the electric ones and before the docks. */
+    @Test
+    fun aStationCountsItsCargoBikesAmongItsBikes() {
+        assertEquals(
+            listOf(
+                Triple(ScooterCardFigure.Kind.Bikes, "4", "bikes to rent"),
+                Triple(ScooterCardFigure.Kind.Electric, "2", "of them electric"),
+                Triple(ScooterCardFigure.Kind.Cargo, "1", "cargo bike among them"),
+                Triple(ScooterCardFigure.Kind.Docks, "6", "places to return"),
+            ),
+            station(ebikes = 2, cargo = 1).shown(),
+        )
+        assertEquals(
+            listOf(
+                Triple(ScooterCardFigure.Kind.Bikes, "3", "bikes to rent"),
+                Triple(ScooterCardFigure.Kind.Cargo, "3", "cargo bikes among them"),
+                Triple(ScooterCardFigure.Kind.Docks, "No dock", "leave it at the spot"),
+            ),
+            station(name = "", isVirtual = true, bikes = 3, docks = null, cargo = 3).shown(),
+        )
+        // None: no figure of them.
+        assertEquals(listOf(ScooterCardFigure.Kind.Bikes, ScooterCardFigure.Kind.Docks), station(cargo = 0).figures.map { it.kind })
+        // Closed: no figures at all.
+        assertTrue(station(isRenting = false, cargo = 2).figures.isEmpty())
+
+        ScooterLanguage.current = ScooterLanguage.De
+        assertEquals("Lastenräder darunter", station(cargo = 2).figures.single { it.kind == ScooterCardFigure.Kind.Cargo }.label)
+        assertEquals("Lastenrad darunter", station(cargo = 1).figures.single { it.kind == ScooterCardFigure.Kind.Cargo }.label)
+    }
+
+    /** BikeStation.cargo is absent for none, as from the cache before 17 December 2026. */
+    @Test
+    fun aStationsCargoBikesAreReadFromTheAnswer() {
+        fun decoded(cargo: String): ScooterBikeStation = ScooterAPIJson.decodeFromString<ScooterBikeStationPayload>(
+            """
+            {
+              "id": "nextbike_de:1", "provider": "nextbike", "name": "Hauptbahnhof", "lat": 52.52, "lng": 13.37,
+              "virtual": false, "renting": true, "bikes": 5, "ebikes": 1$cargo
+            }
+            """,
+        ).model
+        assertEquals(2, decoded(", \"cargo\": 2").cargo)
+        assertEquals(0, decoded("").cargo)
     }
 
     @Test

@@ -57,12 +57,16 @@ class BikeStationSignsTest {
         stationSelections: MutableList<String?> = mutableListOf(),
         parkingSelections: MutableList<String?> = mutableListOf(),
         events: MutableList<Pair<String, String?>> = mutableListOf(),
+        cargo: MutableList<Boolean> = mutableListOf(),
     ) = ScooterMarkerScene(
         art,
         onSelectionChange = { selections += it },
         onParkingSelectionChange = { parkingSelections += it },
         onStationSelectionChange = { stationSelections += it },
-        track = { name, provider -> events += name to provider },
+        track = { name, provider, holdsCargo ->
+            events += name to provider
+            cargo += holdsCargo
+        },
         now = { 100.0 },
         animates = { true },
     )
@@ -167,6 +171,23 @@ class BikeStationSignsTest {
         assertEquals(listOf<String?>(station.id), stations)
         assertEquals(listOf("station_select" to "lime"), events)
         assertEquals(station.id, scene.appliedStationID)
+    }
+
+    /** A station holding cargo bikes is counted as one, for the use counter (docs/analytics.md, "Feature use"). */
+    @Test
+    fun aTapOnAStationWithCargoBikesSaysSo() {
+        for ((held, expected) in listOf(2 to true, 0 to false)) {
+            val events = mutableListOf<Pair<String, String?>>()
+            val cargo = mutableListOf<Boolean>()
+            val scene = scene(events = events, cargo = cargo)
+            val map = FlatMarkerMap(centre = centre)
+            val holding = station.copy(cargo = held)
+            scene.reconcileStations(listOf(holding))
+            val sign = scene.stationFrame(holding, map)
+            scene.tap(ScreenPoint(sign.midX, sign.midY), map)
+            assertEquals(listOf("station_select" to "lime"), events)
+            assertEquals(listOf(expected), cargo)
+        }
     }
 
     @Test

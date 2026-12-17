@@ -86,6 +86,61 @@ class ScooterVehicleKindsTest {
         assertEquals("Lime bike", vehicleName(cargo))
     }
 
+    /**
+     * A cargo bike, as nextbike's CARGObikes: its vehicle_type stays ebike or bike, and its card and name say it is a
+     * cargo bike (the website's ScooterCard and vehicleWords).
+     */
+    @Test
+    fun aCargoBikeSaysItIsOne() {
+        fun decoded(type: String?, cargo: Boolean?): Scooter = ScooterAPIJson.decodeFromString<ScooterVehiclePayload>(
+            """
+            {
+              "provider": "lime", "lat": 47.3769, "lng": 8.5417, "battery": null, "range_m": null,
+              "vehicle_id": "one", "deep_link": null, "distance_m": null
+              ${type?.let { ", \"vehicle_type\": \"$it\"" } ?: ""}
+              ${cargo?.let { ", \"cargo\": $it" } ?: ""}
+            }
+            """,
+        ).model
+
+        val cargoEbike = decoded("ebike", cargo = true)
+        assertTrue(cargoEbike.isCargo)
+        assertTrue(cargoEbike.isCargoBike)
+        assertFalse(cargoEbike.isPedalBike)
+        assertEquals("Cargo e-bike", cargoEbike.kindTitle)
+        assertEquals("Lime cargo e-bike", vehicleName(cargoEbike))
+
+        // A pedalled one is still a pedal bike: "Pedal bike" takes its battery's place, as any pedal bike's.
+        val cargoBike = decoded("bike", cargo = true)
+        assertTrue(cargoBike.isCargoBike)
+        assertTrue(cargoBike.isPedalBike)
+        assertEquals("Cargo bike", cargoBike.kindTitle)
+        assertEquals("Lime cargo bike", vehicleName(cargoBike))
+        assertEquals("Pedal bike", ScooterCardContent(scooter = cargoBike, metres = 400.0, quote = null, locale = metric).facts)
+
+        // Absent or false, it is the bike it was.
+        for (cargo in listOf(null, false)) {
+            val ebike = decoded("ebike", cargo)
+            assertFalse(ebike.isCargo)
+            assertEquals("E-bike", ebike.kindTitle)
+            assertEquals("Lime e-bike", vehicleName(ebike))
+            assertEquals("Bike", decoded("bike", cargo).kindTitle)
+        }
+
+        // A scooter is never one, whatever its feed says.
+        val scooter = decoded(null, cargo = true)
+        assertFalse(scooter.isCargoBike)
+        assertNull(scooter.kindTitle)
+        assertEquals("Lime scooter", vehicleName(scooter))
+
+        // In the rider's language.
+        ScooterLanguage.current = ScooterLanguage.De
+        assertEquals("E-Lastenrad", cargoEbike.kindTitle)
+        assertEquals("Lime-Lastenrad", vehicleName(cargoBike))
+        ScooterLanguage.current = ScooterLanguage.Fr
+        assertEquals("Vélo cargo", cargoBike.kindTitle)
+    }
+
     /** A bike rides with a flat battery, and a pedal bike has none: every one passes, whatever the minimum. */
     @Test
     fun theRangeJudgesScootersAlone() {

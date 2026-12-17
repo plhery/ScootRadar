@@ -402,6 +402,31 @@ class ScooterMapEventsTest {
         assertNull(model.selectedScooterID.value)
     }
 
+    /** A cargo bike's card says cargo, as the website's (docs/analytics.md, "Feature use"); any other's nothing more. */
+    @Test
+    fun choosingACargoBikeSaysSo() = runTest {
+        val analytics = RecordingAnalytics()
+        val cargo = scooter(id = "nextbike-1", provider = "nextbike").copy(vehicleType = "bike", isCargo = true)
+        val bike = scooter(id = "nextbike-2", provider = "nextbike", latitude = 47.3772).copy(vehicleType = "ebike")
+        val api = StubScooterAPI(ScooterResponse(vehicles = listOf(cargo, bike)))
+        val model = makeController(api, analytics = analytics)
+        model.setVehicleKinds(ScooterVehicleKinds.Bikes)
+        model.setUserLocation(GeoPoint(latitude = 47.3769, longitude = 8.5417))
+        model.refresh()
+        assertTrue(waitUntil { api.calls >= 1 && model.lastUpdated.value != null && !model.isLoading.value })
+
+        model.selectScooter(cargo.id)
+        model.selectScooter(bike.id)
+
+        assertEquals(
+            listOf(
+                TrackedEvent("vehicle_select", provider = "nextbike", cargo = true),
+                TrackedEvent("vehicle_select", provider = "nextbike"),
+            ),
+            analytics.events.filter { it.name == "vehicle_select" },
+        )
+    }
+
     @Test
     fun aFailureIsReportedOnceWhenFailuresStartAndACancellationNever() = runTest {
         val analytics = RecordingAnalytics()

@@ -1021,6 +1021,19 @@ class ScooterAPITest {
         assertNull(data?.get("target"))
     }
 
+    /** A cargo bike's card, or a station's holding one, says cargo: true, the website's key; any other says nothing of it. */
+    @Test
+    fun aCargoBikeIsSentAsABoolean() {
+        for (name in listOf("vehicle_select", "station_select", "rental_open")) {
+            val data = ScooterAnalytics.payload(name, provider = "nextbike", cargo = true, website = testWebsite)["data"] as JsonObject
+            val cargo = data["cargo"] as JsonPrimitive
+            assertFalse(cargo.isString)
+            assertEquals("true", cargo.content)
+            val other = ScooterAnalytics.payload(name, provider = "nextbike", website = testWebsite)["data"] as JsonObject
+            assertNull(other["cargo"])
+        }
+    }
+
     @Test
     fun aPayloadSaysTheSiteTheAppAndTheLanguageShownInTheRegionOfThePhone() {
         ScooterLanguage.launchLocale = { Locale.forLanguageTag("de-CH") }

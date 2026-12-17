@@ -295,7 +295,10 @@ internal fun ProviderTile(provider: ScooterProvider?, modifier: Modifier = Modif
 internal fun TitleBlock(
     name: String,
     modifier: Modifier = Modifier,
-    /** A bike's kind beside the name, "E-bike" or "Bike"; null for a scooter, whose name stands alone. */
+    /**
+     * A bike's kind beside the name, "E-bike" or "Bike", "Cargo e-bike" or "Cargo bike"; null for a scooter, whose
+     * name stands alone.
+     */
     kind: String? = null,
     subtitle: @Composable () -> Unit,
 ) {
@@ -318,7 +321,7 @@ internal fun TitleBlock(
     }
 }
 
-/** "E-bike" or "Bike" beside a bike's name: small and quiet, in a capsule of the chips' fill. */
+/** "E-bike", "Bike", "Cargo e-bike" or "Cargo bike" beside a bike's name: small and quiet, in a capsule of the chips' fill. */
 @Composable
 private fun KindTag(kind: String) {
     val colors = scootColors
@@ -354,18 +357,27 @@ private fun CardFigures(controller: ScooterMapController, scooter: Scooter, figu
     }
 }
 
-/** When the card's figures go two over one (CardFigureRow.wraps). */
+/** When the card's figures go two over one, or two over two (CardFigureRow.wraps). */
 internal object CardFigures {
     val spacing: Dp = 8.dp
 
-    /** Whether three cells across [width] go two over one. A 375-point phone's card gives them 321. */
-    fun wraps(count: Int, width: Dp?): Boolean = count == 3 && width != null && width < 300.dp
+    /**
+     * Whether three cells across [width] go two over one, or four two over two, as a station's with cargo bikes among
+     * its bikes, as on the iPhone. A 375-point phone's card gives them 321; a 440-point one's, about 386.
+     */
+    fun wraps(count: Int, width: Dp?): Boolean = when {
+        width == null -> false
+        count == 3 -> width < 300.dp
+        count == 4 -> width < 440.dp
+        else -> false
+    }
 }
 
 /**
  * The card's figures side by side in equal cells as tall as the tallest, as on every phone. In a window narrower
  * than any phone's, three would cut what each measures short ("CHF, 10…"), so the third goes under the other two,
- * at their width.
+ * at their width. Four, as a station's with electric and cargo bikes among its bikes, go two over two on any phone: a
+ * quarter of its card leaves "bicis de carga entre ellas" no room.
  */
 @Composable
 internal fun CardFigureRow(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
@@ -377,7 +389,11 @@ internal fun CardFigureRow(modifier: Modifier = Modifier, content: @Composable (
         } else {
             measurables.sumOf { it.maxIntrinsicWidth(Constraints.Infinity) } + gaps
         }
-        val rows = if (CardFigures.wraps(measurables.size, width.toDp())) listOf(0..1, 2..2) else listOf(measurables.indices)
+        val rows = if (CardFigures.wraps(measurables.size, width.toDp())) {
+            listOf(0..1, 2..measurables.lastIndex)
+        } else {
+            listOf(measurables.indices)
+        }
         val placed = mutableListOf<Triple<Placeable, Int, Int>>()
         var y = 0
         rows.forEachIndexed { index, cells ->
@@ -535,6 +551,7 @@ private fun OpenInButton(scooter: Scooter) {
                 provider = scooter.provider,
                 result = if (scooter.rentalURL == null) "app" else null,
                 kind = ScooterAnalytics.providerKind(scooter.provider),
+                cargo = scooter.isCargoBike,
             )
             scope.launch {
                 val opened = scooter.openRental(

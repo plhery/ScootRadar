@@ -899,13 +899,16 @@ private val ScooterMapController.hiddenByFilters: ScooterFilterSummary?
     }
 
 /**
- * "Lime scooter", or "Lime e-bike" or "Lime bike": what TalkBack names a vehicle by, on the map and as its card opens.
+ * "Lime scooter", or "Lime e-bike" or "Lime bike", "nextbike cargo e-bike" or "nextbike cargo bike" for a cargo bike:
+ * what TalkBack names a vehicle by, on the map and as its card opens.
  */
 fun vehicleName(scooter: Scooter): String {
     val provider = scooter.providerInfo?.displayName ?: scooter.provider.capitalized
+    val ebike = scooter.vehicleType == "ebike"
     return when {
         !scooter.isBike -> stringFormat(localized("%@ scooter"), provider)
-        scooter.vehicleType == "ebike" -> stringFormat(localized("%@ e-bike"), provider)
+        scooter.isCargo -> stringFormat(localized(if (ebike) "%@ cargo e-bike" else "%@ cargo bike"), provider)
+        ebike -> stringFormat(localized("%@ e-bike"), provider)
         else -> stringFormat(localized("%@ bike"), provider)
     }
 }
