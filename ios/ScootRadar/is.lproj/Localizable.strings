@@ -392,6 +392,11 @@
 "Pedal bike" = "Án rafmagns";
 "%@ e-bike" = "%@-rafhjól";
 "%@ bike" = "%@-hjól";
+/* A cargo bike (docs/bikes-beta.md, "Cargo bikes"; the website's card.kind.cargo* and marker.cargo* strings): the card's kind beside the app's name, in place of "E-bike" or "Bike", and its marker's name (%@ the app's name). */
+"Cargo e-bike" = "Rafflutningahjól";
+"Cargo bike" = "Flutningahjól";
+"%@ cargo e-bike" = "%@-rafflutningahjól";
+"%@ cargo bike" = "%@-flutningahjól";
 "Shows bike details" = "Sýnir upplýsingar um hjólið";
 "Close bike details" = "Loka upplýsingum um hjól";
 "Centers this bike on the map" = "Færir hjólið á mitt kortið";
@@ -431,6 +436,9 @@
 "e-bike to rent" = "rafhjól til leigu";
 "e-bikes to rent" = "rafhjól til leigu";
 "of them electric" = "þar af rafhjól";
+/* Of a station's bikes to rent, the cargo bikes, after "of them electric" (the website's station.figure.cargo.*; singular and plural chosen in code). */
+"cargo bike among them" = "þar af flutningahjól";
+"cargo bikes among them" = "þar af flutningahjól";
 "place to return" = "laust stæði til að skila";
 "places to return" = "laus stæði til að skila";
 "No dock" = "Engin festing";

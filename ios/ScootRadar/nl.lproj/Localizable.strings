@@ -392,6 +392,11 @@
 "Pedal bike" = "Zonder motor";
 "%@ e-bike" = "E-bike van %@";
 "%@ bike" = "Deelfiets van %@";
+/* A cargo bike (docs/bikes-beta.md, "Cargo bikes"; the website's card.kind.cargo* and marker.cargo* strings): the card's kind beside the app's name, in place of "E-bike" or "Bike", and its marker's name (%@ the app's name). */
+"Cargo e-bike" = "Elektrische bakfiets";
+"Cargo bike" = "Bakfiets";
+"%@ cargo e-bike" = "Elektrische bakfiets van %@";
+"%@ cargo bike" = "Bakfiets van %@";
 "Shows bike details" = "Toont de details van de deelfiets";
 "Close bike details" = "Details van de deelfiets sluiten";
 "Centers this bike on the map" = "Zet deze deelfiets in het midden van de kaart";
@@ -431,6 +436,9 @@
 "e-bike to rent" = "e-bike te huur";
 "e-bikes to rent" = "e-bikes te huur";
 "of them electric" = "daarvan elektrisch";
+/* Of a station's bikes to rent, the cargo bikes, after "of them electric" (the website's station.figure.cargo.*; singular and plural chosen in code). */
+"cargo bike among them" = "bakfiets daaronder";
+"cargo bikes among them" = "bakfietsen daaronder";
 "place to return" = "plek om terug te brengen";
 "places to return" = "plekken om terug te brengen";
 "No dock" = "Geen dock";

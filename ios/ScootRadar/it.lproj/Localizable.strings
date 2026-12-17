@@ -392,6 +392,11 @@
 "Pedal bike" = "Senza motore";
 "%@ e-bike" = "Bici elettrica %@";
 "%@ bike" = "Bici %@";
+/* A cargo bike (docs/bikes-beta.md, "Cargo bikes"; the website's card.kind.cargo* and marker.cargo* strings): the card's kind beside the app's name, in place of "E-bike" or "Bike", and its marker's name (%@ the app's name). */
+"Cargo e-bike" = "Bici cargo elettrica";
+"Cargo bike" = "Bici cargo";
+"%@ cargo e-bike" = "Bici cargo elettrica %@";
+"%@ cargo bike" = "Bici cargo %@";
 "Shows bike details" = "Mostra i dettagli della bici";
 "Close bike details" = "Chiudi i dettagli";
 "Centers this bike on the map" = "Centra la mappa su questa bici";
@@ -431,6 +436,9 @@
 "e-bike to rent" = "bici elettrica da noleggiare";
 "e-bikes to rent" = "bici elettriche da noleggiare";
 "of them electric" = "di cui elettriche";
+/* Of a station's bikes to rent, the cargo bikes, after "of them electric" (the website's station.figure.cargo.*; singular and plural chosen in code). */
+"cargo bike among them" = "bici cargo tra queste";
+"cargo bikes among them" = "bici cargo tra queste";
 "place to return" = "posto per riconsegnare";
 "places to return" = "posti per riconsegnare";
 "No dock" = "Senza stallo";
