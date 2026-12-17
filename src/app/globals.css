@@ -1014,6 +1014,12 @@ svg {
   gap: 8px;
   margin-top: 14px;
 }
+/* Four, as a station's with electric and cargo bikes among its bikes and docks, go two over two, as on the iPhone:
+   a quarter of a phone's card leaves "bicis de carga entre ellas" no room in two lines. */
+.card-figures:has(> .card-figure:nth-child(4)) {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
 .card-figure {
   position: relative;
   display: grid;
