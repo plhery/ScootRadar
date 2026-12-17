@@ -153,6 +153,7 @@ private fun StationOpenInButton(station: ScooterBikeStation) {
                 result = if (station.rentalURLs.isEmpty()) "app" else null,
                 target = "station",
                 kind = ScooterAnalytics.providerKind(station.provider),
+                cargo = station.cargo > 0,
             )
             scope.launch {
                 val opened = station.openRental(

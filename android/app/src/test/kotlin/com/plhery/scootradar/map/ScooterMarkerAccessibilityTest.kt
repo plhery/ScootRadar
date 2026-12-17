@@ -55,7 +55,7 @@ class ScooterMarkerAccessibilityTest {
         art,
         onSelectionChange = { selections += it },
         onParkingSelectionChange = { parkingSelections += it },
-        track = { name, _ -> events += name },
+        track = { name, _, _ -> events += name },
         move = { moves += it },
         now = { 100.0 },
         animates = { true },

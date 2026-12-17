@@ -74,6 +74,11 @@ class ScooterAnalytics(
         screen: String = "/",
         /** Of a provider's tick in the Filters, whose it is: "scooter" or "bike" (Desk [552]). */
         kind: String? = null,
+        /**
+         * Of `vehicle_select` and `rental_open`, a cargo bike's card; of `station_select` and a station's `rental_open`,
+         * a station holding one: sent as `cargo: true`, and not at all otherwise (docs/analytics.md, "Feature use").
+         */
+        cargo: Boolean = false,
     ) {
         val website = website
         if (website == null || !enabled) return
@@ -82,7 +87,7 @@ class ScooterAnalytics(
             // The install's id is made here, with the first event that goes while usage is shared, never before.
             val payload = payload(
                 name, provider = provider, value = value, result = result, target = target, screen = screen,
-                website = website, kind = kind, id = identity.current(),
+                website = website, kind = kind, cargo = cargo, id = identity.current(),
             )
             val body = buildJsonObject {
                 put("type", "event")
@@ -162,6 +167,8 @@ class ScooterAnalytics(
             screen: String = "/",
             website: String,
             kind: String? = null,
+            /** A cargo bike's, or a station's holding one: `cargo: true`, the website's key; nothing when false. */
+            cargo: Boolean = false,
             /** The install's id ([AnalyticsIdentityStore]), which Umami keeps as the session's distinct id. */
             id: String? = null,
         ): JsonObject = buildJsonObject {
@@ -184,6 +191,7 @@ class ScooterAnalytics(
                             if (entry != null && allowedValue.matches(entry)) put(key, entry)
                         }
                         if (value != null) put("value", value)
+                        if (cargo) put("cargo", true)
                     },
                 )
             }

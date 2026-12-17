@@ -278,6 +278,8 @@ internal data class TrackedEvent(
     val result: String? = null,
     val target: String? = null,
     val kind: String? = null,
+    /** Sent as true for a cargo bike or a station holding one, and not at all otherwise. */
+    val cargo: Boolean? = null,
 )
 
 /**
@@ -314,6 +316,7 @@ internal class RecordingAnalytics(
                 result = string("result"),
                 target = string("target"),
                 kind = string("kind"),
+                cargo = (data?.get("cargo") as? JsonPrimitive)?.takeUnless { it.isString }?.content?.toBooleanStrictOrNull(),
             )
         }
 

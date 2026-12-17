@@ -295,7 +295,10 @@ internal fun ProviderTile(provider: ScooterProvider?, modifier: Modifier = Modif
 internal fun TitleBlock(
     name: String,
     modifier: Modifier = Modifier,
-    /** A bike's kind beside the name, "E-bike" or "Bike"; null for a scooter, whose name stands alone. */
+    /**
+     * A bike's kind beside the name, "E-bike" or "Bike", "Cargo e-bike" or "Cargo bike"; null for a scooter, whose
+     * name stands alone.
+     */
     kind: String? = null,
     subtitle: @Composable () -> Unit,
 ) {
@@ -318,7 +321,7 @@ internal fun TitleBlock(
     }
 }
 
-/** "E-bike" or "Bike" beside a bike's name: small and quiet, in a capsule of the chips' fill. */
+/** "E-bike", "Bike", "Cargo e-bike" or "Cargo bike" beside a bike's name: small and quiet, in a capsule of the chips' fill. */
 @Composable
 private fun KindTag(kind: String) {
     val colors = scootColors
@@ -535,6 +538,7 @@ private fun OpenInButton(scooter: Scooter) {
                 provider = scooter.provider,
                 result = if (scooter.rentalURL == null) "app" else null,
                 kind = ScooterAnalytics.providerKind(scooter.provider),
+                cargo = scooter.isCargoBike,
             )
             scope.launch {
                 val opened = scooter.openRental(

@@ -365,8 +365,8 @@ class ScooterMarkerScene(
     private val onParkingSelectionChange: (String?) -> Unit = {},
     /** The controller's selectStation: a bike station's card opens or closes. */
     private val onStationSelectionChange: (String?) -> Unit = {},
-    /** The app's analytics: an event's name, and its provider. */
-    private val track: (name: String, provider: String?) -> Unit = { _, _ -> },
+    /** The app's analytics: an event's name, its provider, and whether its station holds cargo bikes. */
+    private val track: (name: String, provider: String?, cargo: Boolean) -> Unit = { _, _, _ -> },
     /** The camera's move to what a cluster holds. */
     private val move: (CameraMove) -> Unit = {},
     /** The uptime clock, in seconds. */
@@ -1422,7 +1422,7 @@ class ScooterMarkerScene(
         // Selected in MapKit as any marker is, it deselects the pin.
         showsCallout = false
         fadedTipID = null
-        track("cluster_select", null)
+        track("cluster_select", null, false)
         val members = cluster.members
         if (members != null) {
             move(CameraMove.Fit(members.map { it.coordinate }))
@@ -1528,7 +1528,7 @@ class ScooterMarkerScene(
         if (appliedParkingID == bay.id) return
         appliedParkingID = bay.id
         markersVersion += 1
-        track("parking_select", bay.provider)
+        track("parking_select", bay.provider, false)
         onParkingSelectionChange(bay.id)
     }
 
@@ -1537,7 +1537,7 @@ class ScooterMarkerScene(
         appliedStationID = station.id
         stationWalk = null
         markersVersion += 1
-        track("station_select", station.provider)
+        track("station_select", station.provider, station.cargo > 0)
         onStationSelectionChange(station.id)
     }
 

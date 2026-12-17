@@ -92,9 +92,15 @@ class ScooterMarkers(
         onSelectionChange = controller::selectScooter,
         onParkingSelectionChange = controller::selectParking,
         onStationSelectionChange = controller::selectStation,
-        // A station's card of a brand the live catalog added opened: kind live (docs/live-catalog.md, "Use counter").
-        track = { name, provider ->
-            analytics?.track(name, provider = provider, kind = if (name == "station_select") ScooterAnalytics.providerKind(provider) else null)
+        // A station's card of a brand the live catalog added opened: kind live (docs/live-catalog.md, "Use counter");
+        // of a station holding cargo bikes, cargo.
+        track = { name, provider, cargo ->
+            analytics?.track(
+                name,
+                provider = provider,
+                kind = if (name == "station_select") ScooterAnalytics.providerKind(provider) else null,
+                cargo = cargo,
+            )
         },
         move = move,
         animates = animates,

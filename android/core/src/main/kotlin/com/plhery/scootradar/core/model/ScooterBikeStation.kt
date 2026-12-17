@@ -35,6 +35,8 @@ data class ScooterBikeStation(
      * dots. False for a parking spot, as Lime's, drawn close up.
      */
     val isDockedShare: Boolean = false,
+    /** How many of its [bikes] are cargo bikes, electric or not ([Scooter.isCargo]); 0 for none. */
+    val cargo: Int = 0,
 ) {
     val coordinate: GeoPoint get() = GeoPoint(latitude, longitude)
 
@@ -96,7 +98,8 @@ data class ScooterBikeStation(
 
     /**
      * The card's figures, none while it is closed: the bikes to rent, "e-bikes" when all are electric; how many of
-     * them are electric when some but not all are; and the places to return one, or "No dock" for a virtual station.
+     * them are electric when some but not all are; how many of them are cargo bikes, where any are; and the places to
+     * return one, or "No dock" for a virtual station.
      */
     val figures: List<ScooterCardFigure>
         get() {
@@ -118,6 +121,14 @@ data class ScooterBikeStation(
                     ebikes.formatted(locale),
                     unit = null,
                     label = localized("of them electric (bike station)"),
+                )
+            }
+            if (cargo > 0) {
+                figures += ScooterCardFigure(
+                    ScooterCardFigure.Kind.Cargo,
+                    cargo.formatted(locale),
+                    unit = null,
+                    label = localized(if (ScooterPlural.isSingular(cargo)) "cargo bike among them" else "cargo bikes among them"),
                 )
             }
             if (isVirtual) {

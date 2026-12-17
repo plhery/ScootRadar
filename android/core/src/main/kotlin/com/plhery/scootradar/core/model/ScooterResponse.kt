@@ -205,6 +205,7 @@ val ScooterVehiclePayload.model: Scooter
         },
         vehicleType = vehicleType,
         stationID = stationID,
+        isCargo = cargo == true,
     )
 
 val ScooterBikeStationPayload.model: ScooterBikeStation
@@ -222,6 +223,7 @@ val ScooterBikeStationPayload.model: ScooterBikeStation
         rentalURIs = rentalURIs?.let { ScooterRentalURIs(ios = it.ios, android = it.android, web = it.web) },
         distanceMeters = distanceMeters,
         isDockedShare = isDockedShare == true,
+        cargo = cargo?.saturated?.coerceAtLeast(0) ?: 0,
     )
 
 val ScooterClusterPayload.model: ScooterCluster

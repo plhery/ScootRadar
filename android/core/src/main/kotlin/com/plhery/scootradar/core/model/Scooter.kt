@@ -29,6 +29,12 @@ data class Scooter(
      * counted on the station's sign while the sign is drawn (docs/bikes-beta.md, "Stations").
      */
     val stationID: String? = null,
+    /**
+     * A cargo bike, made to carry loads or children, electric or not (GBFS form_factor cargo_bicycle, as nextbike's
+     * CARGObikes; docs/bikes-beta.md, "Cargo bikes"): its [vehicleType] stays "ebike" or "bike", and its card and name
+     * say "Cargo e-bike" or "Cargo bike". False for any other vehicle.
+     */
+    val isCargo: Boolean = false,
 ) {
     /** A bike, with a motor or not: drawn square, and judged by no range minimum (docs/bikes-beta.md). */
     val isBike: Boolean get() = vehicleType != null
@@ -36,12 +42,18 @@ data class Scooter(
     /** A bike pedalled, without a motor or a battery: "Pedal bike" takes the battery's place on its card. */
     val isPedalBike: Boolean get() = vehicleType == "bike"
 
-    /** The card's word for it beside its app's name: "E-bike" or "Bike"; null for a scooter. */
+    /** A cargo bike ([isCargo]); never a scooter, whatever its feed says. */
+    val isCargoBike: Boolean get() = isBike && isCargo
+
+    /**
+     * The card's word for it beside its app's name: "E-bike" or "Bike", "Cargo e-bike" or "Cargo bike" for a cargo
+     * bike; null for a scooter.
+     */
     val kindTitle: String?
         get() = when {
             vehicleType == null -> null
-            vehicleType == "ebike" -> localized("E-bike")
-            else -> localized("Bike")
+            vehicleType == "ebike" -> localized(if (isCargo) "Cargo e-bike" else "E-bike")
+            else -> localized(if (isCargo) "Cargo bike" else "Bike")
         }
 
     val id: String
