@@ -155,6 +155,18 @@ final class ScooterAPITests: XCTestCase {
         XCTAssertEqual(response.clusters.first?.count, 5)
     }
 
+    /// A cargo bike says so in `cargo`, beside its kind, as nextbike's CARGObikes (docs/bikes-beta.md, "Cargo bikes"),
+    /// and a station how many of its bikes are; a bike without it, an answer from before it, and a scooter are none.
+    func testCargoBikesAndAStationsCargoBikesAreDecoded() async throws {
+        let data = Data(#"{"vehicles":[{"provider":"nextbike","lat":52.52,"lng":13.405,"battery":70,"vehicle_id":"c1","vehicle_type":"ebike","cargo":true,"station_id":"nextbike_bn:7"},{"provider":"nextbike","lat":52.52,"lng":13.405,"vehicle_id":"c2","vehicle_type":"bike","cargo":true},{"provider":"nextbike","lat":52.52,"lng":13.405,"vehicle_id":"b1","vehicle_type":"bike"},{"provider":"lime","lat":52.52,"lng":13.405,"battery":53,"vehicle_id":"s1","cargo":true}],"clusters":[],"providers":{"nextbike":3,"lime":1},"stations":[{"id":"nextbike_bn:7","provider":"nextbike","name":"Markt","lat":52.52,"lng":13.405,"virtual":false,"renting":true,"bikes":4,"ebikes":1,"cargo":2,"docks":6},{"id":"nextbike_bn:8","provider":"nextbike","name":"Hafen","lat":52.521,"lng":13.406,"virtual":false,"renting":true,"bikes":3,"ebikes":0,"docks":2}],"meta":{"partial":false,"stale":false,"failedSources":[],"sources":{},"generatedAt":"2026-12-17T12:00:00Z","truncated":false,"totalVehicles":4,"mode":"vehicles","zoom":18}}"#.utf8)
+        let response = try await makeAPI(responseStatus: 200, data: data).scooters(bounds: bounds, zoom: 18)
+        XCTAssertEqual(response.vehicles.map(\.kind), [.ebike, .bike, .bike, .scooter])
+        XCTAssertEqual(response.vehicles.map(\.isCargo), [true, true, false, false])
+        XCTAssertEqual(response.stations.map(\.cargo), [2, 0])
+        XCTAssertEqual(response.stations.map(\.hasCargo), [true, false])
+        XCTAssertEqual(response.stations.first?.bikes, 4)
+    }
+
     /// A group's bikes by app (Desk [552]) are kept beside its providers; a group without them, of scooters alone or
     /// from an answer before the field, has none.
     func testAGroupsBikesByAppAreDecoded() async throws {
@@ -1076,6 +1088,26 @@ final class ScooterAnalyticsTests: XCTestCase {
         XCTAssertEqual(data?["platform"] as? String, "ios")
         XCTAssertNil(data?["result"])
         XCTAssertNil(data?["target"])
+        XCTAssertNil(data?["cargo"])
+    }
+
+    /// A cargo bike's card, or a station holding one, says `cargo: true`, a boolean as the website's; nothing else
+    /// says cargo (docs/analytics.md, "Feature use", "Cargo bikes").
+    func testACargoBikeSaysCargoTrueAndNothingElseSaysCargo() {
+        let cargo = ScooterAnalytics.payload("rental_open", provider: "nextbike", target: "station", cargo: true)["data"] as? [String: Any]
+        XCTAssertEqual(cargo?["cargo"] as? Bool, true)
+        XCTAssertEqual(cargo?["target"] as? String, "station")
+        let plain = ScooterAnalytics.payload("vehicle_select", provider: "nextbike")["data"] as? [String: Any]
+        XCTAssertNil(plain?["cargo"])
+        XCTAssertNil((ScooterAnalytics.payload("station_select", provider: "nextbike", cargo: false)["data"] as? [String: Any])?["cargo"])
+        XCTAssertNil(ScooterAnalytics.payload(nil, cargo: true)["data"])
+
+        let analytics = ScooterAnalytics(defaults: UserDefaults(suiteName: "cargo-\(UUID().uuidString)")!, identity: nil, sends: false)
+        var events: [[String: String]] = []
+        analytics.dataObserver = { _, data in events.append(data) }
+        analytics.track("station_select", provider: "nextbike", cargo: true)
+        analytics.track("station_select", provider: "nextbike")
+        XCTAssertEqual(events.map { $0["cargo"] }, ["true", nil])
     }
 
     func testScreenViewDoesNotBecomeNamedEvent() {

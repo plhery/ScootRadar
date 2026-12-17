@@ -23,7 +23,8 @@ final class ScooterAnalytics {
     /// Each event with its value as it is asked for, before the checks that keep tests, previews and the Simulator
     /// from sending it: the tests watch the events with it.
     var observer: ((_ name: String?, _ value: Int?) -> Void)?
-    /// The same with the event's text data as it is sent (provider, result, target, kind), for the tests that check it.
+    /// The same with the event's text data as it is sent (provider, result, target, kind), for the tests that check it;
+    /// `cargo`, a boolean sent, says "true" here.
     var dataObserver: ((_ name: String?, _ data: [String: String]) -> Void)?
 
     /// The app's: UserDefaults' switch, the id in Application Support, and this build's way of sending. Tests give
@@ -58,9 +59,10 @@ final class ScooterAnalytics {
         sends && !defaults.bool(forKey: Self.disabledKey) && !disabledByServer
     }
 
-    /// `id` is the install's (AnalyticsIdentityStore), which Umami keeps as the session's distinct id.
+    /// `id` is the install's (AnalyticsIdentityStore), which Umami keeps as the session's distinct id. `cargo` sends
+    /// `cargo: true`, and nothing while false (docs/analytics.md, "Feature use", "Cargo bikes").
     static func payload(_ name: String?, provider: String? = nil, value: Int? = nil,
-                        result: String? = nil, target: String? = nil, kind: String? = nil,
+                        result: String? = nil, target: String? = nil, kind: String? = nil, cargo: Bool = false,
                         screen: String = "/", id: String? = nil) -> [String: Any] {
         var payload: [String: Any] = [
             "website": website, "hostname": "scootradar.com",
@@ -80,6 +82,7 @@ final class ScooterAnalytics {
                 }
             }
             if let value { data["value"] = value }
+            if cargo { data["cargo"] = true }
             payload["name"] = name
             payload["data"] = data
         }
@@ -93,18 +96,20 @@ final class ScooterAnalytics {
         return "Mozilla/5.0 (iPhone; CPU iPhone OS \(os) like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148"
     }
 
-    /// `kind`, scooter or bike, is the set a tick in the Filters changed (`provider_filter`, Desk [552]).
+    /// `kind`, scooter or bike, is the set a tick in the Filters changed (`provider_filter`, Desk [552]). `cargo`
+    /// is a cargo bike's card, or a station holding one, of vehicle_select, station_select and rental_open.
     func track(_ name: String? = nil, provider: String? = nil, value: Int? = nil,
-               result: String? = nil, target: String? = nil, kind: String? = nil, screen: String = "/") {
+               result: String? = nil, target: String? = nil, kind: String? = nil, cargo: Bool = false,
+               screen: String = "/") {
         observer?(name, value)
         if let dataObserver {
-            let data = Self.payload(name, provider: provider, result: result, target: target, kind: kind)["data"]
-            dataObserver(name, (data as? [String: Any] ?? [:]).compactMapValues { $0 as? String })
+            let data = Self.payload(name, provider: provider, result: result, target: target, kind: kind, cargo: cargo)["data"]
+            dataObserver(name, (data as? [String: Any] ?? [:]).compactMapValues { $0 as? String ?? ($0 as? Bool).map(String.init) })
         }
         guard enabled, pending < 30 else { return }
         // The install's id is made here, with the first event that goes while usage is shared, never before.
         let payload = Self.payload(
-            name, provider: provider, value: value, result: result, target: target, kind: kind, screen: screen,
+            name, provider: provider, value: value, result: result, target: target, kind: kind, cargo: cargo, screen: screen,
             id: identity?.current()
         )
         guard let body = try? JSONSerialization.data(withJSONObject: ["type": "event", "payload": payload]) else { return }

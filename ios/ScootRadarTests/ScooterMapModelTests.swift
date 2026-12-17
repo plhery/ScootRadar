@@ -2726,6 +2726,33 @@ extension ScooterMapModelTests {
         XCTAssertEqual(model.mapScooters.map(\.id), [docked.id])
     }
 
+    /// A cargo bike's card opened says `cargo: true` with vehicle_select; another bike's and a scooter's say nothing
+    /// of it (docs/analytics.md, "Cargo bikes").
+    func testSelectingACargoBikeSaysCargo() async {
+        var selections: [[String: String]] = []
+        ScooterAnalytics.shared.dataObserver = { name, data in
+            if name == "vehicle_select" { selections.append(data) }
+        }
+        defer { ScooterAnalytics.shared.dataObserver = nil }
+        let cargo = Scooter(
+            provider: "nextbike", latitude: 47.3769, longitude: 8.5417, battery: nil, rangeMeters: nil, vehicleID: "c1",
+            deepLink: nil, rentalURIs: nil, distanceMeters: 0, kind: .bike, isCargo: true
+        )
+        let bike = scooter(id: "b1", provider: "nextbike", kind: .ebike)
+        let api = StubScooterAPI(response: ScooterResponse(vehicles: [cargo, bike]))
+        let model = makeModel(api: api)
+        model.vehicleChoice = .bikes
+        model.updateViewport(zurichRegion, zoom: 18, zoomLevel: 18)
+        let loaded = await waitUntil { await api.snapshot().calls >= 1 && model.lastUpdated != nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+
+        model.selectScooter(cargo.id)
+        model.selectScooter(bike.id)
+        model.selectScooter(nil)
+        XCTAssertEqual(selections.map { $0["cargo"] }, ["true", nil])
+        XCTAssertEqual(selections.map { $0["provider"] }, ["nextbike", "nextbike"])
+    }
+
     /// A scooter, a bay or a station: one at a time. The station's card closes as a bay's does: below its zoom, its
     /// app switched off, Scooters chosen.
     func testSelectingAStationABayAndAScooterAreMutuallyExclusive() async throws {
@@ -6374,6 +6401,10 @@ extension ScooterMapModelTests {
         XCTAssertTrue(CardFigureRow.wraps(3, across: 266))
         XCTAssertFalse(CardFigureRow.wraps(2, across: 266))
         XCTAssertFalse(CardFigureRow.wraps(3, across: nil))
+        // A station's four, with cargo bikes among its bikes, go two over two on a phone.
+        XCTAssertTrue(CardFigureRow.wraps(4, across: 321))
+        XCTAssertTrue(CardFigureRow.wraps(4, across: 386))
+        XCTAssertFalse(CardFigureRow.wraps(4, across: 600))
 
         func size(across width: CGFloat) -> CGSize {
             ImageRenderer(content: CardFigureRow {

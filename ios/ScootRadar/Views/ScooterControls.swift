@@ -1896,7 +1896,8 @@ private struct ScooterCard: View {
                             "rental_open",
                             provider: scooter.provider,
                             result: scooter.rentalURL == nil ? "app" : nil,
-                            kind: ScooterCatalog.analyticsKind(of: scooter.provider)
+                            kind: ScooterCatalog.analyticsKind(of: scooter.provider),
+                            cargo: scooter.isCargo
                         )
                         Task {
                             if await scooter.openRental() == nil { failedOpens += 1 }
@@ -2002,12 +2003,12 @@ private struct ScooterCard: View {
 
     private func titleBlock(@ViewBuilder subtitle: () -> some View) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            // A bike's says what it is beside the app's name: "E-bike" or "Bike".
+            // A bike's says what it is beside the app's name: "E-bike" or "Bike", "Cargo e-bike" or "Cargo bike".
             HStack(alignment: .firstTextBaseline, spacing: 7) {
                 Text(providerName)
                     .designFont(19, .heavy, relativeTo: .headline)
                     .tracking(-0.38)
-                if let tag = scooter.kind.tag {
+                if let tag = scooter.kindTag {
                     QuietTag(text: tag, foreground: ScooterPalette.dockQuiet, border: ScooterPalette.dockHairline)
                 }
             }
@@ -2112,11 +2113,16 @@ private struct ScooterCard: View {
 struct CardFigureRow: Layout {
     private static let spacing: CGFloat = 8
 
-    /// Whether three cells across `width` go two over one. A 375 pt iPhone's
-    /// card gives them 321 pt.
+    /// Whether three cells across `width` go two over one, or four two over
+    /// two, as a station's with cargo bikes among its bikes. A 375 pt
+    /// iPhone's card gives them 321 pt; a 440 pt one's, about 386.
     static func wraps(_ count: Int, across width: CGFloat?) -> Bool {
-        guard count == 3, let width else { return false }
-        return width < 300
+        guard let width else { return false }
+        switch count {
+        case 3: return width < 300
+        case 4: return width < 440
+        default: return false
+        }
     }
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
@@ -2147,7 +2153,7 @@ struct CardFigureRow: Layout {
     }
 
     private func rows(of subviews: Subviews, across width: CGFloat) -> [Row] {
-        let ranges = Self.wraps(subviews.count, across: width) ? [0..<2, 2..<3] : [0..<subviews.count]
+        let ranges = Self.wraps(subviews.count, across: width) ? [0..<2, 2..<subviews.count] : [0..<subviews.count]
         return ranges.map { cells in
             let cellWidth = (width - Self.spacing * CGFloat(max(cells.count - 1, 0))) / CGFloat(max(cells.count, 1))
             let height = cells.map { subviews[$0].sizeThatFits(ProposedViewSize(width: cellWidth, height: nil)).height }.max() ?? 0
@@ -2368,7 +2374,8 @@ private struct StationCard: View {
                             provider: station.provider,
                             result: station.rentalURLs.isEmpty ? "app" : nil,
                             target: "station",
-                            kind: ScooterCatalog.analyticsKind(of: station.provider)
+                            kind: ScooterCatalog.analyticsKind(of: station.provider),
+                            cargo: station.hasCargo
                         )
                         Task {
                             if await station.openRental() == nil { failedOpens += 1 }
