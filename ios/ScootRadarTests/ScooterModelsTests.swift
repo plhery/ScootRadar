@@ -2262,12 +2262,14 @@ extension ScooterModelsTests {
         isRenting: Bool = true,
         bikes: Int,
         ebikes: Int = 0,
+        cargo: Int = 0,
         docks: Int? = nil,
         rentalURIs: ScooterRentalURIs? = nil
     ) -> ScooterBikeStation {
         ScooterBikeStation(
             id: "\(provider)_feed:42", provider: provider, name: name, latitude: 50.8225, longitude: -0.1372,
-            isVirtual: isVirtual, isRenting: isRenting, bikes: bikes, ebikes: ebikes, docks: docks, rentalURIs: rentalURIs
+            isVirtual: isVirtual, isRenting: isRenting, bikes: bikes, ebikes: ebikes, cargo: cargo, docks: docks,
+            rentalURIs: rentalURIs
         )
     }
 
@@ -2415,6 +2417,35 @@ extension ScooterModelsTests {
         )
         XCTAssertTrue(station(isRenting: false, bikes: 3, docks: 2).figures().isEmpty)
         XCTAssertEqual(ScooterBikeStation.closedNotice, "Closed: no bike can be taken or returned here now.")
+    }
+
+    /// A station's cargo bikes, as nextbike's CARGObikes, are counted among its bikes after the electric ones and
+    /// before the places to return one, as the website's StationCard; one as one, and none says nothing.
+    func testBikeStationCardFiguresCountTheCargoBikesAmongThem() {
+        func cells(_ station: ScooterBikeStation, language: String = "en") -> [String] {
+            station.figures(language: language).map { "\($0.value) \($0.label)" }
+        }
+        XCTAssertEqual(
+            cells(station(provider: "nextbike", bikes: 5, ebikes: 2, cargo: 2, docks: 9)),
+            ["5 bikes to rent", "2 of them electric", "2 cargo bikes among them", "9 places to return"]
+        )
+        XCTAssertEqual(
+            station(provider: "nextbike", bikes: 5, ebikes: 2, cargo: 2, docks: 9).figures().map(\.kind),
+            [.bikes, .electric, .cargo, .docks]
+        )
+        XCTAssertEqual(
+            cells(station(provider: "nextbike", bikes: 1, cargo: 1, docks: 9)),
+            ["1 bike to rent", "1 cargo bike among them", "9 places to return"]
+        )
+        XCTAssertEqual(cells(station(provider: "nextbike", bikes: 3, cargo: 0, docks: 9)), ["3 bikes to rent", "9 places to return"])
+        // French counts 0 and 1 in the singular, as the other figures.
+        XCTAssertEqual(
+            cells(station(provider: "nextbike", bikes: 4, cargo: 1, docks: 2), language: "fr"),
+            ["4 bikes to rent", "1 cargo bike among them", "2 places to return"]
+        )
+        XCTAssertTrue(station(provider: "nextbike", isRenting: false, bikes: 3, cargo: 1, docks: 2).figures().isEmpty)
+        XCTAssertFalse(station(bikes: 3).hasCargo)
+        XCTAssertTrue(station(bikes: 3, cargo: 1).hasCargo)
     }
 
     /// "Open in" opens the station in its app, its iOS link first, or else its app as a scooter's card does; never
@@ -3261,6 +3292,32 @@ extension ScooterModelsTests {
         XCTAssertEqual(kinds.map(\.detailsHint), ["Shows scooter details", "Shows bike details", "Shows bike details"])
         XCTAssertEqual(kinds.map(\.symbol), ["scooter", "bicycle", "bicycle"])
         XCTAssertEqual(ScooterVehicleChoice.allCases.map(\.symbol), ["scooter", "bicycle", "scooter"])
+    }
+
+    /// A cargo bike, as nextbike's CARGObikes, is named one beside its kind, "Cargo e-bike" or "Cargo bike", and is
+    /// still an e-bike or a bike; a scooter is never one, whatever the answer says.
+    func testACargoBikeIsNamedOneBesideItsKind() {
+        func vehicle(_ kind: ScooterVehicleKind, cargo: Bool) -> Scooter {
+            Scooter(
+                provider: "nextbike", latitude: 50.7374, longitude: 7.0982, battery: nil, rangeMeters: nil,
+                vehicleID: "\(kind)-\(cargo)", deepLink: nil, rentalURIs: nil, distanceMeters: 0, kind: kind, isCargo: cargo
+            )
+        }
+        let kinds: [ScooterVehicleKind] = [.scooter, .ebike, .bike]
+        let cargo = kinds.map { vehicle($0, cargo: true) }
+        XCTAssertEqual(cargo.map(\.isCargo), [false, true, true])
+        XCTAssertEqual(cargo.map(\.kind), kinds)
+        XCTAssertEqual(cargo.map(\.kindTag), [nil, "Cargo e-bike", "Cargo bike"])
+        XCTAssertEqual(
+            cargo.map { String(format: $0.named, "nextbike") },
+            ["nextbike scooter", "nextbike cargo e-bike", "nextbike cargo bike"]
+        )
+        let plain = kinds.map { vehicle($0, cargo: false) }
+        XCTAssertEqual(plain.map(\.kindTag), [nil, "E-bike", "Bike"])
+        XCTAssertEqual(plain.map { String(format: $0.named, "nextbike") }, ["nextbike scooter", "nextbike e-bike", "nextbike bike"])
+        // Not the same vehicle to the map, which draws it again when it changes.
+        XCTAssertNotEqual(vehicle(.bike, cargo: true), vehicle(.bike, cargo: false))
+        XCTAssertTrue(ScooterVehicleChoice.bikes.shows(cargo[2]))
     }
 
     /// Bikes alone say bike and bikes, both say vehicle and vehicles, and scooters every word they said before.

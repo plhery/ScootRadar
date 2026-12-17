@@ -17,6 +17,9 @@ struct Scooter: Identifiable, Hashable, Sendable {
     let pricing: ScooterRidePricing?
     /// A scooter, as every vehicle was before bikes, or a bike: an e-bike or one pedalled (docs/bikes-beta.md).
     let kind: ScooterVehicleKind
+    /// A cargo bike, electric or not, as nextbike's CARGObikes (the answer's `cargo`; docs/bikes-beta.md, "Cargo
+    /// bikes"): its card and its name say so beside its kind. Never a scooter.
+    let isCargo: Bool
     /// The bike station it is docked at, or parked at for a virtual one: its `id` (docs/bikes-beta.md, "Stations").
     /// While the station's sign is drawn, the bike is counted on it rather than drawn itself.
     let stationID: String?
@@ -33,6 +36,7 @@ struct Scooter: Identifiable, Hashable, Sendable {
         distanceMeters: Double?,
         pricing: ScooterRidePricing? = nil,
         kind: ScooterVehicleKind = .scooter,
+        isCargo: Bool = false,
         stationID: String? = nil
     ) {
         self.provider = provider
@@ -46,11 +50,26 @@ struct Scooter: Identifiable, Hashable, Sendable {
         self.distanceMeters = distanceMeters
         self.pricing = pricing
         self.kind = kind
+        self.isCargo = isCargo && kind.isBike
         self.stationID = stationID
     }
 
     /// An e-bike or a bike pedalled, which the map draws square and the range minimum lets through.
     var isBike: Bool { kind.isBike }
+
+    /// "E-bike" or "Bike" beside the app's name on the card, "Cargo e-bike" or "Cargo bike" for a cargo bike; nil
+    /// for a scooter.
+    var kindTag: String? {
+        guard isCargo else { return kind.tag }
+        return kind == .ebike ? String(localized: "Cargo e-bike") : String(localized: "Cargo bike")
+    }
+
+    /// Its name's format, the app's name the argument: "%@ scooter", "%@ e-bike", "%@ bike", and "%@ cargo e-bike"
+    /// or "%@ cargo bike" for a cargo bike.
+    var named: String {
+        guard isCargo else { return kind.named }
+        return kind == .ebike ? String(localized: "%@ cargo e-bike") : String(localized: "%@ cargo bike")
+    }
 
     var id: String {
         if let vehicleID {
@@ -736,6 +755,8 @@ struct ScooterBikeStation: Identifiable, Equatable, Sendable {
     let isRenting: Bool
     let bikes: Int
     let ebikes: Int
+    /// How many of its `bikes` are cargo bikes, electric or not (the answer's `cargo`): 0 for none.
+    let cargo: Int
     /// The places to return a bike: never for a virtual station, 0 while it takes none back.
     let docks: Int?
     let rentalURIs: ScooterRentalURIs?
@@ -754,6 +775,7 @@ struct ScooterBikeStation: Identifiable, Equatable, Sendable {
         isRenting: Bool = true,
         bikes: Int,
         ebikes: Int = 0,
+        cargo: Int = 0,
         docks: Int? = nil,
         rentalURIs: ScooterRentalURIs? = nil,
         distanceMeters: Double? = nil,
@@ -768,6 +790,7 @@ struct ScooterBikeStation: Identifiable, Equatable, Sendable {
         self.isRenting = isRenting
         self.bikes = bikes
         self.ebikes = ebikes
+        self.cargo = cargo
         self.docks = docks
         self.rentalURIs = rentalURIs
         self.distanceMeters = distanceMeters
@@ -815,6 +838,9 @@ struct ScooterBikeStation: Identifiable, Equatable, Sendable {
 
     var isClosed: Bool { !isRenting }
 
+    /// Whether a cargo bike is among its bikes: its select and its "Open in" say `cargo: true` (docs/analytics.md).
+    var hasCargo: Bool { cargo > 0 }
+
     var signState: SignState {
         isClosed ? .closed : bikes == 0 ? .empty : .renting
     }
@@ -847,8 +873,9 @@ struct ScooterBikeStation: Identifiable, Equatable, Sendable {
     }
 
     /// What the card measures, as the scooter card's figures: the bikes to rent ("e-bikes" when all are electric),
-    /// how many of them are electric when only some are, and the places to return one, or, at a virtual station,
-    /// that it has no dock. None while it is closed: the card says so instead.
+    /// how many of them are electric when only some are, how many of them are cargo bikes when any is, and the
+    /// places to return one, or, at a virtual station, that it has no dock. None while it is closed: the card says
+    /// so instead.
     func figures(language: String = ScooterPlural.language) -> [ScooterCardFigure] {
         guard !isClosed else { return [] }
         let one = { ScooterPlural.isSingular($0, language: language) }
@@ -863,6 +890,15 @@ struct ScooterBikeStation: Identifiable, Equatable, Sendable {
                 value: "\(ebikes)",
                 unit: nil,
                 label: String(localized: "of them electric")
+            ))
+        }
+        // Its cargo bikes, as nextbike's CARGObikes, counted among its bikes, electric or not.
+        if cargo > 0 {
+            figures.append(ScooterCardFigure(
+                kind: .cargo,
+                value: "\(cargo)",
+                unit: nil,
+                label: one(cargo) ? String(localized: "cargo bike among them") : String(localized: "cargo bikes among them")
             ))
         }
         if isVirtual {
@@ -930,6 +966,7 @@ extension ScooterBikeStationPayload {
             isRenting: isRenting,
             bikes: max(0, bikes),
             ebikes: max(0, ebikes),
+            cargo: max(0, cargo ?? 0),
             docks: isVirtual ? nil : docks.map { max(0, $0) },
             rentalURIs: rentalURIs.map { ScooterRentalURIs(ios: $0.ios, android: $0.android, web: $0.web) },
             distanceMeters: distanceMeters,
@@ -1512,6 +1549,7 @@ extension ScooterVehiclePayload {
                 )
             },
             kind: ScooterVehicleKind(vehicleType: vehicleType),
+            isCargo: cargo == true,
             stationID: stationID
         )
     }

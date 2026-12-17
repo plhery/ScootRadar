@@ -1003,6 +1003,19 @@ extension ScooterMapLookTests {
         XCTAssertNil(ScooterCardContent(scooter: scooter(battery: 80), metres: 400, quote: nil).kindTag)
     }
 
+    /// A cargo bike's card says "Cargo e-bike" or "Cargo bike" beside the app's name, as the website's, and nothing
+    /// else on it changes: the battery, and "Pedal bike" for one pedalled.
+    func testACargoBikesCardSaysCargoEbikeOrCargoBike() {
+        let ebike = ScooterCardContent(scooter: bike(.ebike, battery: 60, cargo: true), metres: 400, quote: nil, locale: Self.swiss)
+        XCTAssertEqual(ebike.kindTag, "Cargo e-bike")
+        XCTAssertEqual(ebike.figures.map(\.kind), [.walk, .distance, .battery])
+        let pedalled = ScooterCardContent(scooter: bike(.bike, cargo: true), metres: 400, quote: nil, locale: Self.swiss)
+        XCTAssertEqual(pedalled.kindTag, "Cargo bike")
+        XCTAssertEqual(pedalled.figures.map(\.kind), [.walk, .distance, .pedal])
+        XCTAssertEqual(pedalled.figures[2].label, "Pedal bike")
+        XCTAssertEqual(ScooterCardContent(scooter: bike(.bike), metres: 400, quote: nil).kindTag, "Bike")
+    }
+
     /// Night bans are rules for scooters: a bike's card says none, a scooter's beside it does.
     func testABikesCardSaysNoNightBan() throws {
         let night = try XCTUnwrap(ISO8601DateFormatter().date(from: "2026-10-12T21:30:00Z"))
@@ -1107,12 +1120,13 @@ extension ScooterMapLookTests {
         longitude: Double = 8.5417,
         battery: Int? = nil,
         rangeMeters: Int? = nil,
-        pricing: ScooterRidePricing? = nil
+        pricing: ScooterRidePricing? = nil,
+        cargo: Bool = false
     ) -> Scooter {
         Scooter(
             provider: "publibike", latitude: latitude, longitude: longitude, battery: battery,
             rangeMeters: rangeMeters, vehicleID: "bike", deepLink: nil, rentalURIs: nil, distanceMeters: 0,
-            pricing: pricing, kind: kind
+            pricing: pricing, kind: kind, isCargo: cargo
         )
     }
 }

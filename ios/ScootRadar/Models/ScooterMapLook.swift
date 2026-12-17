@@ -641,9 +641,10 @@ struct ScooterCardFigure: Equatable, Identifiable, Sendable {
         /// A bike with no motor, where a battery would be: a bicycle over "Pedal bike".
         case pedal
         /// A bike station's card (ScooterBikeStation.figures): its bikes to rent, how many of them are electric,
-        /// its places to return one, or that a virtual one has no dock.
+        /// how many are cargo bikes, its places to return one, or that a virtual one has no dock.
         case bikes
         case electric
+        case cargo
         case docks
         case noDock
     }
@@ -659,7 +660,7 @@ struct ScooterCardFigure: Equatable, Identifiable, Sendable {
 /// What the scooter card says under its name: up to three figures, the facts
 /// the figures leave out, and how the price is made up.
 struct ScooterCardContent: Equatable, Sendable {
-    /// "E-bike" or "Bike" beside the app's name; nil for a scooter.
+    /// "E-bike" or "Bike" beside the app's name, "Cargo e-bike" or "Cargo bike" for a cargo bike; nil for a scooter.
     let kindTag: String?
     let figures: [ScooterCardFigure]
     /// "80% battery, 50 km range": what is known and not among the figures.
@@ -686,7 +687,7 @@ struct ScooterCardContent: Equatable, Sendable {
         curfew: RentalCurfew.Active? = nil,
         locale: Locale = ScooterLanguage.current.locale
     ) {
-        kindTag = scooter.kind.tag
+        kindTag = scooter.kindTag
         self.curfew = (scooter.isBike ? nil : curfew).map { curfew in
             String(
                 format: String(localized: "Night ban in %1$@: you can rent it from %2$@"),

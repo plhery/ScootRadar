@@ -2253,7 +2253,8 @@ struct ScooterMapView: UIViewRepresentable {
             appliedStationID = stationID
             ScooterAnalytics.shared.track(
                 "station_select", provider: annotation.station.provider,
-                kind: ScooterCatalog.analyticsKind(of: annotation.station.provider)
+                kind: ScooterCatalog.analyticsKind(of: annotation.station.provider),
+                cargo: annotation.station.hasCargo
             )
             parent.onStationSelectionChange(stationID)
             updateStationLooks(on: mapView)
@@ -2926,7 +2927,7 @@ final class ScooterAnnotationView: MKAnnotationView {
         let scooter = scooterAnnotation.scooter
         let provider = scooter.providerInfo
         accessibilityLabel = String(
-            format: scooter.kind.named,
+            format: scooter.named,
             provider?.name ?? scooter.provider.capitalized
         )
         var accessibilityDetails: [String] = []

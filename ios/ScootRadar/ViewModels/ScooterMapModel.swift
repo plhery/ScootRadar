@@ -1505,7 +1505,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         switch dock {
         case let .scooter(scooter):
             let name = String(
-                format: scooter.kind.named,
+                format: scooter.named,
                 scooter.providerInfo?.name ?? scooter.provider.capitalized
             )
             return [name, walkingSummary(for: scooter)].compactMap { $0 }.joined(separator: ", ")
@@ -2312,11 +2312,14 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
 
     func selectScooter(_ id: String?) {
         guard id != selectedScooterID else { return }
-        let provider = id.flatMap { vehiclesByID[$0]?.provider }
-        // A card of a brand the live catalog added says so (docs/live-catalog.md, "Use counter").
+        let vehicle = id.flatMap { vehiclesByID[$0] }
+        let provider = vehicle?.provider
+        // A card of a brand the live catalog added says so (docs/live-catalog.md, "Use counter"), and a cargo bike's
+        // that it is one (docs/analytics.md, "Cargo bikes").
         ScooterAnalytics.shared.track(
             id == nil ? "vehicle_dismiss" : "vehicle_select", provider: provider,
-            kind: id == nil ? nil : ScooterCatalog.analyticsKind(of: provider)
+            kind: id == nil ? nil : ScooterCatalog.analyticsKind(of: provider),
+            cargo: id != nil && vehicle?.isCargo == true
         )
         selectedScooterID = id
         // Its card opens in the panel, which unfolds to show it.
