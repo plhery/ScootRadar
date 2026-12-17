@@ -87,7 +87,7 @@ import { PLAY_TEST_ON } from '@/lib/playTest';
 import { MAP_PATH } from '@/lib/mapAddress';
 import SmartAppBanner from '@/components/SmartAppBanner';
 import { isBike } from '@/lib/vehicleKinds';
-import { appliedMinimumRange, modeKinds, reachesMinimumRange, showsVehicle, type VehicleMode } from '@/lib/vehicleMode';
+import { appliedMinimumRange, isCargoBike, modeKinds, reachesMinimumRange, showsVehicle, type VehicleMode } from '@/lib/vehicleMode';
 import { vehicleNameKey } from '@/lib/vehicleWords';
 
 // Where the map opens for a time zone that has no covered city near: all of Switzerland.
@@ -890,7 +890,7 @@ export default function Home() {
 
   // Another scooter or bay is another walk; the same one again keeps its way.
   const selectVehicle = (vehicle: Vehicle) => {
-    track('vehicle_select', { provider: vehicle.provider });
+    track('vehicle_select', { provider: vehicle.provider, ...(isCargoBike(vehicle) && { cargo: true }) });
     selectionFeedback();
     const key = vehicleKey(vehicle);
     if (key !== selectedVehicleKey) {
@@ -912,7 +912,7 @@ export default function Home() {
   };
 
   const selectStation = (station: BikeStation) => {
-    track('station_select', { provider: station.provider });
+    track('station_select', { provider: station.provider, ...(station.cargo && { cargo: true }) });
     selectionFeedback();
     if (station.id !== selectedStationId) endWalk();
     setSelectedVehicleKey(null);

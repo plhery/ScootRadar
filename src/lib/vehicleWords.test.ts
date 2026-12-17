@@ -41,6 +41,12 @@ describe('the words of what the map shows', () => {
     expect(vehicleNameKey({ vehicle_type: 'ebike' }, true)).toBe('marker.ebikeAway');
     expect(vehicleNameKey({ vehicle_type: 'bike' })).toBe('marker.bike');
     expect(vehicleNameKey({ vehicle_type: 'cargo' }, true)).toBe('marker.bikeAway');
+    // A cargo bike, electric or not; a scooter is never one, whatever it says.
+    expect(vehicleNameKey({ vehicle_type: 'ebike', cargo: true })).toBe('marker.cargoEbike');
+    expect(vehicleNameKey({ vehicle_type: 'ebike', cargo: true }, true)).toBe('marker.cargoEbikeAway');
+    expect(vehicleNameKey({ vehicle_type: 'bike', cargo: true })).toBe('marker.cargoBike');
+    expect(vehicleNameKey({ vehicle_type: 'bike', cargo: true }, true)).toBe('marker.cargoBikeAway');
+    expect(vehicleNameKey({ cargo: true })).toBe('marker.scooter');
   });
 
   it('come in pairs, for bikes and for both, of a sentence that is there, in every language with its placeholders', () => {

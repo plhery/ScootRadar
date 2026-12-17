@@ -13,7 +13,7 @@ import { PROVIDERS, type Vehicle } from '@/lib/types';
 import { formatUiText } from '@/lib/uiText';
 import { useRideDuration } from '@/lib/useRideDuration';
 import { isBike } from '@/lib/vehicleKinds';
-import { bikeKind, isPedalBike } from '@/lib/vehicleMode';
+import { bikeKind, isCargoBike, isPedalBike } from '@/lib/vehicleMode';
 import { distanceParts, formatDistance, walkingMinutes, type WalkEstimate } from '@/lib/walking';
 import Icon from './Icon';
 import { WalkButton, WalkStatus, type CardWalk } from './WalkAction';
@@ -103,6 +103,7 @@ export default function ScooterCard({ selection, onClose, onLocate, locating = f
   const { battery, range_m: range } = vehicle;
   const bike = isBike(vehicle);
   const bikeType = bikeKind(vehicle);
+  const cargo = isCargoBike(vehicle);
   const pedal = isPedalBike(vehicle);
   const figures = cardFigures({ walk: walk !== null, battery: battery !== null, range: range !== null, price: quote !== null, pedal });
 
@@ -238,8 +239,11 @@ export default function ScooterCard({ selection, onClose, onLocate, locating = f
         <div className="card-title">
           <h2>
             {name}
-            {/* "E-bike" or "Bike" beside the app's name; a scooter's card says nothing more, as before bikes. */}
-            {bikeType && <>{' '}<span className="card-kind">{t(bikeType === 'ebike' ? 'card.kind.ebike' : 'card.kind.bike')}</span></>}
+            {/* "E-bike" or "Bike" beside the app's name, "Cargo e-bike" or "Cargo bike" for a cargo bike; a scooter's card
+                says nothing more, as before bikes. */}
+            {bikeType && <>{' '}<span className="card-kind">{t(bikeType === 'ebike'
+              ? cargo ? 'card.kind.cargoEbike' : 'card.kind.ebike'
+              : cargo ? 'card.kind.cargoBike' : 'card.kind.bike')}</span></>}
           </h2>
           {walk ? (
             facts && <p className={tone && batteryFact !== null ? `card-facts-${tone}` : undefined}>{facts}</p>
@@ -293,7 +297,7 @@ export default function ScooterCard({ selection, onClose, onLocate, locating = f
               href={rentalLink}
               target="_blank"
               rel="noreferrer"
-              onClick={() => { track('rental_open', { provider: vehicle.provider, ...(appLink && { result: 'app' }) }); selectionFeedback(); }}
+              onClick={() => { track('rental_open', { provider: vehicle.provider, ...(appLink && { result: 'app' }), ...(cargo && { cargo: true }) }); selectionFeedback(); }}
             >
               <Icon name={bike ? 'bike' : 'scooter'} size={18} />
               {t('card.openIn', { name })}

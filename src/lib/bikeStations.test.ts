@@ -56,6 +56,18 @@ describe('a feed\'s stations', () => {
     expect(stations.map(({ id, bikes, ebikes, distance_m }) => [id, bikes, ebikes, distance_m])).toEqual([
       ['beryl_gb_leeds:bay', 1, 1, 1375.2], ['beryl_gb_leeds:dock', 2, 1, 0], ['beryl_gb_leeds:closed', 0, 0, 1375.1]]);
     expect(answerStations(places, vehicles, () => true, null).every(station => station.distance_m === undefined)).toBe(true);
+    // None of them is a cargo bike: no station says it has one.
+    expect(stations.some(station => 'cargo' in station)).toBe(false);
+  });
+
+  it('count the cargo bikes docked at each among its bikes, electric or not', () => {
+    const places = [...stationPlaces('nextbike_de_nn', 'nextbike', information, status, serves, 'en').values()];
+    const bike = (id: string, type: Vehicle['vehicle_type'], cargo = false): Vehicle => ({ provider: 'nextbike', lat: 43.31,
+      lng: 5.38, battery: null, range_m: null, vehicle_id: id, deep_link: null, distance_m: null, vehicle_type: type,
+      station_id: 'nextbike_de_nn:dock', ...(cargo ? { cargo: true } : {}) });
+    const [dock] = answerStations(places, [bike('a', 'bike'), bike('b', 'bike', true), bike('c', 'ebike', true), bike('d', 'ebike')],
+      station => station.id === 'nextbike_de_nn:dock');
+    expect(dock).toMatchObject({ bikes: 4, ebikes: 2, cargo: 2 });
   });
 });
 

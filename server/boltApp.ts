@@ -215,7 +215,8 @@ export class BoltClient {
 type BoltScooter = Vehicle & { vehicle_id: string };
 /**
  * What a Bolt vehicle type is: scooter_<category> a standing scooter, ebike_<category> and cargo_ebike_<category>
- * a bike with a motor, mechanical_bike_<category> a pedal one (docs/bolt-app-map.md). Any other is left out.
+ * a bike with a motor (the second a cargo bike, Vehicle.cargo), mechanical_bike_<category> a pedal one
+ * (docs/bolt-app-map.md). Any other is left out.
  */
 export function boltVehicleKind(type: string): 'scooter' | BikeType | undefined {
   if (/^scooter_\d+$/.test(type)) return 'scooter';
@@ -272,7 +273,8 @@ export function parseBoltVehicles(payload: unknown, system: RegionalScooterSyste
       // Bolt's id is the vehicle's, whatever its type, which is a field of the same record: a bike's never is a scooter's.
       const vehicleId = `${system.id}:${id}`;
       vehicles.set(vehicleId, { provider: 'bolt', vehicle_id: vehicleId, lat: location.lat, lng: location.lng,
-        battery, range_m: null, deep_link: null, distance_m: null, ...kind !== 'scooter' && { vehicle_type: kind } });
+        battery, range_m: null, deep_link: null, distance_m: null, ...kind !== 'scooter' && { vehicle_type: kind },
+        ...vehicle.vehicle_type.startsWith('cargo_') && { cargo: true } });
     }
   }
   if (!market) throw new Error('Bolt map returned another market');

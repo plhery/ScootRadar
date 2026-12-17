@@ -75,6 +75,11 @@ export function bikeKind(vehicle: Pick<Vehicle, 'vehicle_type'>): 'ebike' | 'bik
   return vehicle.vehicle_type === 'ebike' ? 'ebike' : 'bike';
 }
 
+/** A cargo bike (Vehicle.cargo), as nextbike's CARGObikes: its card and its marker's name say so, beside its kind. */
+export function isCargoBike(vehicle: Pick<Vehicle, 'vehicle_type' | 'cargo'>): boolean {
+  return isBike(vehicle) && vehicle.cargo === true;
+}
+
 /** A bike that says no battery and is not an e-bike: pedalled, as its card says where the battery would be. */
 export function isPedalBike(vehicle: Pick<Vehicle, 'vehicle_type' | 'battery'>): boolean {
   return bikeKind(vehicle) === 'bike' && vehicle.battery === null;

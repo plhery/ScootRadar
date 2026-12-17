@@ -33,7 +33,7 @@ export function stationLabelKey(station: BikeStation) {
 
 /**
  * What the dock shows for the selected bike station (docs/bikes-beta.md, "Stations"): whose it is, the bikes to
- * rent there and how many of them are electric, the places to return one, the walk, and its app.
+ * rent there and how many of them are electric or cargo bikes, the places to return one, the walk, and its app.
  */
 export default function StationCard({ selection, onClose, walk: cardWalk }: StationCardProps) {
   const { t, formatNumber, locale } = useI18n();
@@ -50,6 +50,8 @@ export default function StationCard({ selection, onClose, walk: cardWalk }: Stat
   // All electric, as Lime's: "e-bikes to rent"; some, as Beryl's: how many, beside.
   const allElectric = station.bikes > 0 && station.ebikes === station.bikes;
   const mixed = station.ebikes > 0 && station.ebikes < station.bikes;
+  // Its cargo bikes, as nextbike's CARGObikes, counted among its bikes, electric or not.
+  const cargo = station.cargo ?? 0;
   const one = (count: number) => isSingular(count, locale);
   const bikesLabel = allElectric
     ? t(one(station.bikes) ? 'station.figure.ebikes.one' : 'station.figure.ebikes.other')
@@ -108,6 +110,13 @@ export default function StationCard({ selection, onClose, walk: cardWalk }: Stat
               spoken={`${formatNumber(station.ebikes)} ${t('station.figure.electric')}`}
             />
           )}
+          {cargo > 0 && (
+            <Figure
+              value={formatNumber(cargo)}
+              label={t(one(cargo) ? 'station.figure.cargo.one' : 'station.figure.cargo.other')}
+              spoken={`${formatNumber(cargo)} ${t(one(cargo) ? 'station.figure.cargo.one' : 'station.figure.cargo.other')}`}
+            />
+          )}
           {station.virtual ? (
             <Figure value={t('station.noDock')} label={t('station.figure.noDock')} spoken={`${t('station.noDock')}, ${t('station.figure.noDock')}`} />
           ) : station.docks !== undefined && (
@@ -127,7 +136,7 @@ export default function StationCard({ selection, onClose, walk: cardWalk }: Stat
             href={rentalLink}
             target="_blank"
             rel="noreferrer"
-            onClick={() => { track('rental_open', { provider: station.provider, target: 'station', ...(appLink && { result: 'app' }) }); selectionFeedback(); }}
+            onClick={() => { track('rental_open', { provider: station.provider, target: 'station', ...(appLink && { result: 'app' }), ...(cargo > 0 && { cargo: true }) }); selectionFeedback(); }}
           >
             <Icon name="bike" size={18} />
             {t('card.openIn', { name })}

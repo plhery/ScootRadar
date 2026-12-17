@@ -1,7 +1,7 @@
 import { isTranslationKey, type TranslationKey } from '@/lib/i18n';
 import type { Vehicle } from '@/lib/types';
 import type { UiText } from '@/lib/uiText';
-import { bikeKind, vehicleNoun, type VehicleMode } from '@/lib/vehicleMode';
+import { bikeKind, isCargoBike, vehicleNoun, type VehicleMode } from '@/lib/vehicleMode';
 
 // The map's words for what it shows (docs/bikes-beta.md, "Words"): a sentence that says scooters has the same
 // sentence for bikes under its key with ".bike", and for both under ".vehicle" ("dock.empty.bike"). Scooters keeps
@@ -27,9 +27,16 @@ export function vehicleText(text: UiText, mode: VehicleMode = 'scooter'): UiText
   };
 }
 
-/** What names a vehicle, its marker and its card, by what it is, whatever is shown: "Lime scooter", "Lime e-bike". */
-export function vehicleNameKey(vehicle: Pick<Vehicle, 'vehicle_type'>, away = false): TranslationKey {
+/**
+ * What names a vehicle, its marker and its card, by what it is, whatever is shown: "Lime scooter", "Lime e-bike",
+ * "nextbike cargo bike".
+ */
+export function vehicleNameKey(vehicle: Pick<Vehicle, 'vehicle_type' | 'cargo'>, away = false): TranslationKey {
   const kind = bikeKind(vehicle);
+  if (isCargoBike(vehicle)) {
+    if (kind === 'ebike') return away ? 'marker.cargoEbikeAway' : 'marker.cargoEbike';
+    return away ? 'marker.cargoBikeAway' : 'marker.cargoBike';
+  }
   if (kind === 'ebike') return away ? 'marker.ebikeAway' : 'marker.ebike';
   if (kind === 'bike') return away ? 'marker.bikeAway' : 'marker.bike';
   return away ? 'marker.scooterAway' : 'marker.scooter';

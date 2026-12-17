@@ -22,6 +22,7 @@ struct ScooterBikeStationPayload: Decodable, Sendable {
     let isRenting: Bool
     let bikes: Int
     let ebikes: Int
+    let cargo: Int?
     let docks: Int?
     let rentalURIs: ScooterRentalURIsPayload?
     let distanceMeters: Double?
@@ -37,6 +38,7 @@ struct ScooterBikeStationPayload: Decodable, Sendable {
         case isRenting = "renting"
         case bikes
         case ebikes
+        case cargo
         case docks
         case rentalURIs = "rental_uris"
         case distanceMeters = "distance_m"
@@ -93,6 +95,7 @@ struct ScooterVehiclePayload: Decodable, Sendable {
     let pricing: ScooterRidePricingPayload?
     let distanceMeters: Double?
     let vehicleType: String?
+    let cargo: Bool?
     let stationID: String?
 
     private enum CodingKeys: String, CodingKey {
@@ -107,6 +110,7 @@ struct ScooterVehiclePayload: Decodable, Sendable {
         case pricing
         case distanceMeters = "distance_m"
         case vehicleType = "vehicle_type"
+        case cargo
         case stationID = "station_id"
     }
 }

@@ -180,7 +180,7 @@ describe('Bolt map data', () => {
     }), system);
     expect(bikes).toEqual([scooter('1'), scooter('7', { battery: 64 }), scooter('8', { battery: null }),
       scooter('6', { battery: null }), scooter('9', { battery: 88 })].map((vehicle, index) =>
-      index ? { ...vehicle, vehicle_type: index === 3 ? 'bike' : 'ebike' } : vehicle));
+      index ? { ...vehicle, vehicle_type: index === 3 ? 'bike' : 'ebike', ...index === 4 && { cargo: true } } : vehicle));
     // Bolt prices and ranges neither: a bike has none, nor a scooter's.
     for (const bike of bikes) expect(bike).not.toHaveProperty('pricing');
     expect(bikes.every(bike => bike.range_m === null)).toBe(true);

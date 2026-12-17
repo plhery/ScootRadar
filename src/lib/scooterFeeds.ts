@@ -615,6 +615,8 @@ function toVehicle(
     distance_m: distance,
     ...(pricing ? { pricing } : {}),
     ...(bike ? { vehicle_type: kind } : {}),
+    // A cargo bike, as nextbike's CARGObikes, keeps its kind, e-bike or bike, and says it carries loads.
+    ...(bike && type?.form_factor === 'cargo_bicycle' ? { cargo: true } : {}),
   };
 }
 

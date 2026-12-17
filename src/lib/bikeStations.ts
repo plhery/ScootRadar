@@ -87,19 +87,20 @@ export function answerStations(
   inView: (station: StationPlace) => boolean,
   origin?: readonly [number, number] | null
 ): BikeStation[] {
-  const counts = new Map<string, { bikes: number; ebikes: number }>();
+  const counts = new Map<string, { bikes: number; ebikes: number; cargo: number }>();
   for (const vehicle of vehicles) {
     if (!vehicle.station_id) continue;
-    const count = counts.get(vehicle.station_id) ?? { bikes: 0, ebikes: 0 };
+    const count = counts.get(vehicle.station_id) ?? { bikes: 0, ebikes: 0, cargo: 0 };
     count.bikes++;
     if (vehicle.vehicle_type === 'ebike') count.ebikes++;
+    if (vehicle.cargo) count.cargo++;
     counts.set(vehicle.station_id, count);
   }
   const stations: BikeStation[] = [];
   for (const place of places) {
     if (!inView(place)) continue;
-    const { bikes, ebikes } = counts.get(place.id) ?? { bikes: 0, ebikes: 0 };
-    stations.push({ ...place, bikes, ebikes,
+    const { bikes, ebikes, cargo } = counts.get(place.id) ?? { bikes: 0, ebikes: 0, cargo: 0 };
+    stations.push({ ...place, bikes, ebikes, ...(cargo > 0 ? { cargo } : {}),
       ...(origin ? { distance_m: Math.round(haversineM(origin[0], origin[1], place.lat, place.lng) * 10) / 10 } : {}) });
   }
   return stations;

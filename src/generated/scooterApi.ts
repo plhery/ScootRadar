@@ -20,6 +20,7 @@ export interface BikeStation {
   renting: boolean;
   bikes: number;
   ebikes: number;
+  cargo?: number;
   docks?: number;
   rental_uris?: RentalUris;
   distance_m?: number;
@@ -57,6 +58,7 @@ export interface Vehicle {
   pricing?: RidePricing;
   distance_m: number | null;
   vehicle_type?: string;
+  cargo?: boolean;
   station_id?: string;
 }
 

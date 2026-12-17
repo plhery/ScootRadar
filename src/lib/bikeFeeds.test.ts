@@ -76,10 +76,12 @@ describe('a feed of bikes alone', () => {
         { vehicle_type_id: '1', form_factor: 'bicycle', propulsion_type: 'human' },
         { vehicle_type_id: '2', form_factor: 'bicycle', propulsion_type: 'electric_assist', max_range_meters: 60_000 },
         { vehicle_type_id: '3', form_factor: 'scooter', propulsion_type: 'electric', max_range_meters: 40_000 },
+        { vehicle_type_id: '4', form_factor: 'cargo_bicycle', propulsion_type: 'electric_assist' },
       ] } });
       if (url === `${base}free_bike_status.json`) return response({ version: '2.3', last_updated: Date.now() / 1000, data: { bikes: [
         bike, { ...bike, bike_id: 'docked', station_id: '42' }, { ...bike, bike_id: 'scooter', vehicle_type_id: '3' },
         { ...bike, bike_id: 'classic', vehicle_type_id: '1', current_range_meters: undefined },
+        { ...bike, bike_id: 'cargo', vehicle_type_id: '4', current_range_meters: undefined },
         // Oakland is one of its areas, a town of Lime's scooters; Palo Alto, between them, is in none.
         { ...bike, bike_id: 'oakland', lat: 37.8044, lon: -122.2712 }, { ...bike, bike_id: 'palo-alto', lat: 37.4419, lon: -122.143 },
       ] } });
@@ -87,8 +89,12 @@ describe('a feed of bikes alone', () => {
     }));
     const collected = await independentCollectableFeeds().find(definition => definition.id === bikeFeedId)!.collect();
     expect(collected.vehicles.map(vehicle => [vehicle.vehicle_id, vehicle.vehicle_type, vehicle.station_id]).sort()).toEqual([
-      ['lyft_us_san_francisco:classic', 'bike', undefined], ['lyft_us_san_francisco:docked', 'ebike', undefined],
-      ['lyft_us_san_francisco:free', 'ebike', undefined], ['lyft_us_san_francisco:oakland', 'ebike', undefined]]);
+      ['lyft_us_san_francisco:cargo', 'ebike', undefined], ['lyft_us_san_francisco:classic', 'bike', undefined],
+      ['lyft_us_san_francisco:docked', 'ebike', undefined], ['lyft_us_san_francisco:free', 'ebike', undefined],
+      ['lyft_us_san_francisco:oakland', 'ebike', undefined]]);
+    // A cargo bike keeps its kind, an e-bike here, and says it is one; no other does.
+    expect(collected.vehicles.filter(vehicle => 'cargo' in vehicle).map(vehicle => [vehicle.vehicle_id, vehicle.cargo]))
+      .toEqual([['lyft_us_san_francisco:cargo', true]]);
     expect(collected.stations).toEqual([]);
   });
 

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import StationCard, { type SelectedStation } from '@/components/StationCard';
 import { I18nProvider } from '@/lib/i18n';
@@ -34,6 +34,16 @@ describe('a bike station\'s card', () => {
     expect(props.walk.onStart).toHaveBeenCalled();
     fireEvent.click(screen.getByRole('button', { name: 'Close station details' }));
     expect(props.onClose).toHaveBeenCalled();
+  });
+
+  it('counts the cargo bikes among them, as nextbike\'s CARGObikes, one as one', () => {
+    renderCard({ cargo: 2 });
+    expect(figures()).toEqual(['5 bikes to rent5bikes to rent', '2 of them electric2of them electric',
+      '2 cargo bikes among them2cargo bikes among them', '9 places to return9places to return']);
+    cleanup();
+    renderCard({ bikes: 1, ebikes: 0, cargo: 1 });
+    expect(figures()).toEqual(['1 bike to rent1bike to rent', '1 cargo bike among them1cargo bike among them',
+      '9 places to return9places to return']);
   });
 
   it('says a parking spot of its app has no dock, and one bike as one', () => {

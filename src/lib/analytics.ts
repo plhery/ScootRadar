@@ -31,8 +31,13 @@ export interface AnalyticsData {
   place?: 'map' | 'guide' | 'landing' | 'settings';
   /** Of provider_filter from the Filters sheet, the type whose tick it is (Desk [552]). */
   kind?: 'scooter' | 'bike';
+  /**
+   * Of vehicle_select and rental_open, a cargo bike's card; of station_select and a station's rental_open, a station
+   * holding one (docs/analytics.md, "Feature use", "Cargo bikes").
+   */
+  cargo?: boolean;
 }
-const keys = new Set(['provider', 'enabled', 'source', 'value', 'count', 'result', 'style', 'language', 'target', 'direction', 'place', 'kind']);
+const keys = new Set(['provider', 'enabled', 'source', 'value', 'count', 'result', 'style', 'language', 'target', 'direction', 'place', 'kind', 'cargo']);
 
 export function safeAnalyticsData(data: AnalyticsData): Record<string, string | number | boolean> {
   return Object.fromEntries(Object.entries(data).filter(([key, value]) => keys.has(key) && (

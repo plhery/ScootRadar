@@ -140,6 +140,11 @@
           "type": "integer",
           "minimum": 0
         },
+        "cargo": {
+          "description": "Of bikes, the cargo bikes (Vehicle.cargo), electric or not; absent where there are none. Since 17 December 2026: the clients before it do not read it.",
+          "type": "integer",
+          "minimum": 1
+        },
         "docks": {
           "description": "Of a station with docks, the places free to return a bike to, where its feed says; absent for a virtual station.",
           "type": "integer",
@@ -309,6 +314,10 @@
           "x-swift-name": "vehicleType",
           "type": "string",
           "minLength": 1
+        },
+        "cargo": {
+          "description": "True for a cargo bike, one made to carry loads or children in a box or on a platform (GBFS form_factor cargo_bicycle, as nextbike's CARGObikes), electric or not: its vehicle_type stays \"ebike\" or \"bike\", so that the clients before it, which do not read it, show it as the bike it is. Absent for any other vehicle. Since 17 December 2026.",
+          "type": "boolean"
         },
         "station_id": {
           "description": "Of a bike docked at a station drawn on the map, that station's id (BikeStation.id): a client that draws the stations counts the bike on its station's sign and does not draw it alone. Absent for a vehicle that is not at such a station.",

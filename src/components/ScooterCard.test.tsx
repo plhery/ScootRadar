@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import ScooterCard, { type SelectedVehicle } from '@/components/ScooterCard';
 import type { CardWalk } from '@/components/WalkAction';
@@ -444,6 +444,16 @@ describe('ScooterCard', () => {
         { value: '24km', label: 'range', spoken: 'Range 24 km' },
         { value: '4.50', label: 'CHF, 10 min', spoken: '≈ CHF 4.50 for 10 min' },
       ]);
+    });
+
+    it('says Cargo e-bike or Cargo bike for a cargo bike, as nextbike\'s CARGObikes', () => {
+      renderCard({ walk: null }, { provider: 'nextbike', vehicle_type: 'ebike', cargo: true });
+      expect(screen.getByRole('heading', { name: 'nextbike Cargo e-bike' })).toBeVisible();
+      expect(kindTag()).toHaveTextContent(/^Cargo e-bike$/);
+      cleanup();
+      renderCard({ walk: null }, { provider: 'nextbike', vehicle_type: 'bike', cargo: true, battery: null, range_m: null });
+      expect(kindTag()).toHaveTextContent(/^Cargo bike$/);
+      expect(figures()[0]).toEqual({ value: '', label: 'pedal bike', spoken: 'Pedal bike' });
     });
 
     it('says Pedal bike where the battery would be, for a bike with none', () => {
