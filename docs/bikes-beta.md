@@ -135,7 +135,7 @@ them. `scootradar_lime_account_bike_requests_total` counts the calls that asked 
 toVehicle), and for Bolt's `cargo_ebike_<category>` (server/boltApp.ts). Its `vehicle_type` stays "ebike" or "bike",
 so the apps of before show it as the e-bike or bike it is. A station counts them among its bikes (`BikeStation.cargo`,
 electric or not; absent for none). On 17 December 2026 nextbike typed cargo bikes in 28 of the 118 systems in the
-catalogs (Hamburg, Dresden, Nürnberg, Usedom, Wrocław, Konstanz's Konrad, Marburg's and Friedrichsdorf's e-Cargo
+catalogs (Norderstedt, Dresden, Nürnberg, Usedom, Wrocław, Konstanz's Konrad, Marburg's and Friedrichsdorf's e-Cargo
 and e-Dolly stations among them); its other types, as its children's bikes, its trailers (Radanhänger, `other`) and
 its hand bikes, are not cargo bikes, and an `other` type stays off the map as before. Not yet: PubliBike's cargo
 e-bikes (type 4 of its station list, read as Vélib's two kinds, src/lib/velospotStations.ts), the docked shares
