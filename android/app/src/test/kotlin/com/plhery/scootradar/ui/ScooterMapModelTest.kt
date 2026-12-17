@@ -304,6 +304,11 @@ class ScooterMapModelTest {
         assertTrue(CardFigures.wraps(3, 266.dp))
         assertFalse(CardFigures.wraps(2, 266.dp))
         assertFalse(CardFigures.wraps(3, null))
+        // A station's four, with cargo bikes among its bikes: two over two on any phone, side by side on a tablet.
+        assertTrue(CardFigures.wraps(4, 321.dp))
+        assertTrue(CardFigures.wraps(4, 386.dp))
+        assertFalse(CardFigures.wraps(4, 520.dp))
+        assertFalse(CardFigures.wraps(4, null))
 
         val renderer = Renderer(compose)
         fun size(width: Dp): IntSize {
