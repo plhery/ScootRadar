@@ -130,6 +130,17 @@ now" (the apps from release 1.5.5, docs/bikes-catalog-plan.md). A group never sw
 bikes shows them as its sweep finds them. The city totals count Lime's e-bikes only where its last sweep asked for
 them. `scootradar_lime_account_bike_requests_total` counts the calls that asked for e-bikes.
 
+**Cargo bikes.** Since 17 December 2026, at a rider's request for nextbike's, a cargo bike says it is one:
+`Vehicle.cargo` is true for a bike whose GBFS type has `form_factor` `cargo_bicycle` (src/lib/scooterFeeds.ts,
+toVehicle), and for Bolt's `cargo_ebike_<category>` (server/boltApp.ts). Its `vehicle_type` stays "ebike" or "bike",
+so the apps of before show it as the e-bike or bike it is. A station counts them among its bikes (`BikeStation.cargo`,
+electric or not; absent for none). On 17 December 2026 nextbike typed cargo bikes in 28 of the 118 systems in the
+catalogs (Hamburg, Dresden, Nürnberg, Usedom, Wrocław, Konstanz's Konrad, Marburg's and Friedrichsdorf's e-Cargo
+and e-Dolly stations among them); its other types, as its children's bikes, its trailers (Radanhänger, `other`) and
+its hand bikes, are not cargo bikes, and an `other` type stays off the map as before. Not yet: PubliBike's cargo
+e-bikes (type 4 of its station list, read as Vélib's two kinds, src/lib/velospotStations.ts), the docked shares
+counted by kind without types, and the app maps that name no cargo type, or leave it out (Voi's `cargo_bike`).
+
 ## The apps
 
 The same on the web, the iPhone and Android:
@@ -173,6 +184,11 @@ The same on the web, the iPhone and Android:
    Zones and parking bays follow the chosen type's ticks, or either's with Both; bike stations follow the bikes'.
    The chips on the map and the desktop legend act on the chosen type's ticks, or on both with Both. The groups'
    counts come from `ScooterCluster.bikeProviders` (The API).
+10. **Cargo bikes** (the website from 17 December 2026, the apps from the release after 1.5.12): a cargo bike's card
+    says "Cargo e-bike" or "Cargo bike" beside the app's name, in place of "E-bike" or "Bike", and its marker's name
+    says so too ("nextbike cargo bike"); its battery, range and "Pedal bike" are as any bike's. A station's card counts
+    them after the electric ones: "2 cargo bikes among them". Markers look as any bike's, and no filter picks them.
+    `vehicle_select`, `station_select` and `rental_open` carry `cargo` (docs/analytics.md, "Feature use").
 
 ### The strings both native apps share
 
@@ -188,6 +204,7 @@ Android app reads too (`android/core/build.gradle.kts`), have these keys, the En
 | Town of bikes alone | `No scooters here, but bikes`, `This town has shared bikes and no scooters.`, `Show bikes` |
 | Empty and filtered | `No bikes here right now. Zoom out or move the map.`, `No vehicles here right now. Zoom out or move the map.`, `No bike data here yet`, `No vehicle data here yet`, `No bikes match your filters here`, `No vehicles match your filters here`, `1 bike hidden by your filters`, `%lld bikes hidden by your filters`, `1 vehicle hidden by your filters`, `%lld vehicles hidden by your filters`, `Finding bikes…`, `Finding vehicles…` |
 | Card and markers | `E-bike`, `Bike`, `Pedal bike`, `%@ e-bike`, `%@ bike`, `Shows bike details`, `Close bike details`, `Centers this bike on the map` |
+| Cargo bikes | `Cargo e-bike`, `Cargo bike`, `%@ cargo e-bike`, `%@ cargo bike`, `cargo bike among them`, `cargo bikes among them` |
 | Groups | `%@, %lld vehicles`, `%@, one vehicle`, `Zooms in to show individual vehicles` |
 
 Android's own wording, where it has any, goes in `android/strings/*.strings`.

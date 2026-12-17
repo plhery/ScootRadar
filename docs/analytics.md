@@ -266,6 +266,16 @@ read-only data source as the returning riders', and shows counts only.
   copy of the file kept for the next launch, with the brands learned as `value`; `result: invalid`,
   a file the app's checks refused, which should stay 0) per app.
 
+- **Cargo bikes** (docs/bikes-beta.md, "Cargo bikes": a cargo bike's card says Cargo e-bike or
+  Cargo bike, and a station's card how many cargo bikes are among its bikes; asked by a rider for
+  nextbike's), on the website from 17 December 2026 and in the apps from the release after 1.5.12,
+  one row a client (web, iPhone, Android) and one for all. Shown: `vehicle_select` with `cargo`, a
+  cargo bike's card opened, and `station_select` with `cargo`, the card of a station holding one, and
+  the sessions that opened either. Used: `rental_open` with `cargo`, a tap on Open in from such a
+  card, the sessions that tapped and the taps per card opened. `cargo` is sent only when true, as a
+  boolean (Umami keeps it as the string "true").
+  https://grafana.plhery.com/d/scootradar-features?viewPanel=panel-9
+
 ## Retention
 
 ScootRadar has no consent banner (Desk [586], 6 December 2026); instead Umami keeps
