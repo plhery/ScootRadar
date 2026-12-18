@@ -150,6 +150,13 @@ expired at 20:16 UTC on 1 December (SCOOTRADAR-CACHE-65 again). Its north bound
 went from 25.68824 to 25.70604; the west bound stays, so a ride area that comes
 back west is still reviewed.
 
+Between 18:01 UTC on 15 December 2026 and 15:21 UTC the next day, Whoosh moved
+its São Paulo region's (`whoosh_br_gru`) ride area east to -46.55148, 59 m past
+its reviewed coverage; its other sides stayed inside. The sweep failed on it
+from 15:21 UTC on 16 December, and the feed expired at 20:01 UTC. Its east bound
+went from -46.55206 to -46.55048, the area's edge and the 0.001 degrees its
+other sides have.
+
 Positions are `state.position.point.{lat,lng}`. Battery is `battery.power`;
 `battery.distanceToCharge.amount` defaults to kilometres in the app's
 amount-unit mapper. The search, though asked for `type: ["scooter"]`, lists

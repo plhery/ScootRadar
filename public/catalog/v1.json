@@ -1,5 +1,5 @@
 {
-"revision": "67c5e497deaaaa8c",
+"revision": "a54c2d3be39f2775",
 "schema": 1,
 "providers": [
 {"key":"bolt","name":"Bolt","initials":"B","color":"#0b6e4f","app":{"link":"https://bolt.sng.link/Epy3j/o9sr","appStoreId":675033630,"googlePlayId":"ee.mtakso.client"},"systemIds":{"exact":[],"prefixes":["bolt"]},"rental":{"schemes":["bolt"],"hosts":["bolt.eu","bolt.com"]},"switzerland":true},
@@ -3133,7 +3133,7 @@
 ["whoosh",-27.71901,-48.70573,-26.87967,-48.37478],
 ["whoosh",-30.09712,-51.25218,-30.00374,-51.14004],
 ["whoosh",-22.99029,-43.40592,-22.89094,-43.16321],
-["whoosh",-23.6305,-46.75008,-23.49574,-46.55206],
+["whoosh",-23.6305,-46.75008,-23.49574,-46.55048],
 ["whoosh",-26.45213,-49.20084,-26.07424,-48.72326],
 ["whoosh",-20.47173,-54.67169,-20.42416,-54.54795],
 ["whoosh",-22.76292,-45.61556,-22.69277,-45.53982],
