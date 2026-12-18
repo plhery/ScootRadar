@@ -172,8 +172,10 @@ those in the strip beyond are missing until the bound is moved. The cache
 gives how far the area reaches, in metres, as
 `scootradar_whoosh_ride_area_overshoot_meters{feed}`, and Grafana's warning
 "ScootRadar Whoosh ride area past its bounds" fires on any overshoot, with or
-without a failed sweep: read the envelope from `whoosh_area_crosses_coverage`
-and move the bound as above. Further than 1 km, as Monterrey's 1.9 km, Campo
+without a failed sweep, and holds across a restart of the cache (it reads the
+last value within 36 hours, as a region nobody opens is swept once a day) until
+a sweep finds the area within the bounds: read the envelope from
+`whoosh_area_crosses_coverage` and move the bound as above. Further than 1 km, as Monterrey's 1.9 km, Campo
 Grande's 5 km and Florianópolis's 9 km, the expansion is unreviewed and the
 sweep still fails, and so does a wrong or global area; the feed then stops, as
 before.

@@ -99,13 +99,13 @@
     {
       "uid": "scootradar-whoosh-ride-area",
       "title": "ScootRadar Whoosh ride area past its bounds",
-      "expr": "max by (feed) (scootradar_whoosh_ride_area_overshoot_meters{job=\"scootradar-cache\"}) > bool 0",
+      "expr": "max by (feed) (last_over_time(scootradar_whoosh_ride_area_overshoot_meters{job=\"scootradar-cache\"}[36h])) > bool 0",
       "for": "10m",
       "severity": "warning",
       "noDataState": "KeepLast",
       "perSeries": true,
       "summary": "Whoosh's ride area for {{ $labels.feed }} reaches past its reviewed bounds.",
-      "description": "Each Whoosh region (server/whooshApp.ts) is swept over the bounds its catalog entry gives, reviewed against the region's ride area. When Whoosh redraws that area past them, the cache measures how far at each sweep (scootradar_whoosh_ride_area_overshoot_meters, by feed, 0 within them) and logs whoosh_area_crosses_coverage once with the area's envelope. Up to 1 km the region is still swept over its bounds, so the feed keeps serving, but scooters in the strip beyond are missing; further, or a wrong or global area, fails the sweep, and the feed stops (\"ScootRadar feed stopped\" and Sentry follow). Read the envelope from the log line, move the bound in the feed's catalog (data/*-scooter-feeds.json) to the area's edge plus 0.001 degrees, as for São Paulo on 18 December 2026, regenerate the catalogs and deploy the cache; note it in docs/whoosh-app-map.md. After a restart the gauge comes back with each feed's first sweep: until then the alert may end, and the region's next sweep raises it again if its area is still past."
+      "description": "Each Whoosh region (server/whooshApp.ts) is swept over the bounds its catalog entry gives, reviewed against the region's ride area. When Whoosh redraws that area past them, the cache measures how far at each sweep (scootradar_whoosh_ride_area_overshoot_meters, by feed, 0 within them) and logs whoosh_area_crosses_coverage once with the area's envelope. Up to 1 km the region is still swept over its bounds, so the feed keeps serving, but scooters in the strip beyond are missing; further, or a wrong or global area, fails the sweep, and the feed stops (\"ScootRadar feed stopped\" and Sentry follow). Read the envelope from the log line, move the bound in the feed's catalog (data/*-scooter-feeds.json) to the area's edge plus 0.001 degrees, as for São Paulo on 18 December 2026, regenerate the catalogs and deploy the cache; note it in docs/whoosh-app-map.md. The rule reads each feed's last value within 36 hours, since a region nobody opens is swept once a day in its daytime and a restart, at each deploy of the cache, clears the gauge until its next sweep: the alert holds across a restart and ends at the first sweep that finds the area within the bounds, up to a day after the fix is deployed, or 36 hours after a region's last sweep if it is paused or dropped."
     },
     {
       "uid": "scootradar-cache-restarting",

@@ -282,7 +282,8 @@ those not from sharedmobility.ch (see [Empty feeds](#empty-feeds)):
 - `scootradar_whoosh_ride_area_overshoot_meters{feed}`: how far a Whoosh region's ride
   area reached past its reviewed coverage (its catalog bounds) at its last sweep, in
   metres, 0 within it; a gauge, in the scrape by name only, each feed from its first
-  sweep after a start. Up to 1 km the region is still swept over its coverage alone,
+  sweep after a start, which for a region nobody opens can be a day later (its idle
+  sweep is daily). Up to 1 km the region is still swept over its coverage alone,
   without the strip beyond; further fails the sweep, and the feed stops. Over 0, move
   the bound to the area's edge plus 0.001 degrees ([Whoosh](whoosh-app-map.md)). Since
   18 December 2026.
@@ -604,7 +605,7 @@ The alert rules:
 | ScootRadar feed empty | a feed, or a town read in groups, has listed no available scooter for 3 days, outside its seasonal pause (see [Empty feeds](#empty-feeds)); a warning, grouped by provider |
 | ScootRadar feed discovery stale | no successful discovery for 2 hours |
 | ScootRadar source changed shape | a reader of a docked share's own station list that is not a GBFS feed (Malmö by bike's, Le Vélo par TBM's, NS's list of OV-fiets' locations) did not know the shape of its answer twice or more in an hour, for 10 minutes (`scootradar_source_shape_errors_total`); one alert per reader, a warning in Grafana only. The source changed without a word: read it by hand, mend the reader and its saved sample, deploy the cache |
-| ScootRadar Whoosh ride area past its bounds | a Whoosh region's ride area reaches past its reviewed bounds, for 10 minutes (`scootradar_whoosh_ride_area_overshoot_meters` over 0); one alert per feed, a warning in Grafana only. Up to 1 km the feed still serves, without the strip beyond; further, the sweep fails and "feed stopped" follows. Read the envelope from `whoosh_area_crosses_coverage`, move the bound in the feed's catalog, deploy the cache ([Whoosh](whoosh-app-map.md)) |
+| ScootRadar Whoosh ride area past its bounds | a Whoosh region's ride area reaches past its reviewed bounds, for 10 minutes (the last `scootradar_whoosh_ride_area_overshoot_meters` within 36 hours over 0, so that a restart, which clears the gauge until the region's next daily sweep, does not end it); one alert per feed, a warning in Grafana only. It ends at the first sweep within the bounds, up to a day after the fix. Up to 1 km the feed still serves, without the strip beyond; further, the sweep fails and "feed stopped" follows. Read the envelope from `whoosh_area_crosses_coverage`, move the bound in the feed's catalog, deploy the cache ([Whoosh](whoosh-app-map.md)) |
 | ScootRadar cache restarting | one build has restarted more than three times in an hour (a deploy is not counted) |
 | ScootRadar cache memory high | over 2.7 GB, or a V8 heap over 2.1 GB, for 15 minutes (the container's limit is 3072 MiB, of which the cache gives the heap 2304 MiB, and the heap runs out first) |
 | ScootRadar Geoapify near its daily limit | address searches sent Geoapify over 2,400 requests in 24 hours (its free plan allows 3,000 a day); a rolling day, so it fires no later than the calendar day does |
