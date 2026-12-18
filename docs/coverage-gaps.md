@@ -1819,7 +1819,7 @@ The pauses are read again on 16 January and 16 March 2027, below.
   rules in Spanish, renting abroad in Icelandic). The map lists Bird in
   those towns with a waving hand until its month is over
   ([departed providers](departed-providers.md)). Rome's feed still listed up
-  to 5 scooters and Gijón's up to 14: read again on 23 December (below).
+  to 5 scooters and Gijón's up to 14: read again on 18 December (below).
 - **Wednesday 23 December 2026:** Bird Rome and Gijón (`bird_it_rome`,
   `bird_es_gijon`), the last two of Bird's nine Italian and Spanish entries,
   which listed up to 5 and 14 scooters over the three days before 16
@@ -1831,6 +1831,10 @@ The pauses are read again on 16 January and 16 March 2027, below.
   guides (Gijón, how to rent, the rules), whose pages stay. Rome keeps Dott
   and Lime. Whatever they read, both come out with their waving hands by 15
   January (below).
+  Read early, on 18 December: over the three days before, Rome's feed listed
+  up to 4 scooters (3 that night) and Gijón's up to 12 (5), both read
+  without a failure, so both stay and nothing more is planned for them: they
+  come out on 15 January with the other departed towns.
 - **Mid-December 2026:** Rome's operator selection. Bids closed at 15:00 on
   Monday 2 November 2026
   ([Roma Servizi per la Mobilità](https://romamobilita.it/eventi-e-news/selezione-operatori-servizi-di-micromobilita-sharing/),
@@ -2114,8 +2118,9 @@ The pauses are read again on 16 January and 16 March 2027, below.
   ([TechCrunch, 2 December 2026](https://techcrunch.com/2026/12/02/uber-rival-bolt-to-acquire-bird-and-spin-assets-in-north-america-expansion/));
   Rome's 4,500 scooters are to be off its streets by mid-December
   ([moto.it, 1 December 2026](https://www.moto.it/news/bye-bye-bird-la-societa-lascia-roma-e-abbandona-l-italia.html)).
-  Naples and Playa de las Américas were retired on 16 December, and Rome and
-  Gijón are read again on 23 December (above).
+  Naples and Playa de las Américas were retired on 16 December; Rome and
+  Gijón still listed a few scooters on 18 December and come out on 15
+  January (above).
   No notice found names Portugal, France or Switzerland, where Zürich's
   feed fell from 801 to 33 and Basel's from 203 to 30 (`bird-zurich`,
   `bird-basel`, Bird's own feeds on `mds.bird.co`). Zürich's then stopped
@@ -2130,8 +2135,21 @@ The pauses are read again on 16 January and 16 March 2027, below.
   scooters left, 7 of them available. Since then the cache's state for it has
   gone back and forth between ok, expired and skipped, so its "feed stopped"
   alert is silenced until 4 January too (`4e56145c`). It retires then with the
-  others; it is the fixture of two tests in
-  `src/lib/scooterSnapshots.overview.test.ts`.
+  others: on 18 December it still read 0 scooters. The waving hand in Los
+  Angeles comes from `data/departed-providers.json`, not from the catalog, Los
+  Angeles keeps Lime and Veo, and the two tests in
+  `src/lib/scooterSnapshots.overview.test.ts` that used it use Lime's
+  Washington feed in Arlington since 18 December. One thing still needs the
+  entry: as the town's first, it gives Los Angeles its centre downtown
+  (34.0522, −118.2437). Without it the town would take the centre of Veo
+  Santa Monica's Los Angeles area, in Venice, 23 km west, and its guide's map
+  link, a search for it and the landing page would open there. So when it goes,
+  give that Veo area and Lime's Los Angeles market (`data/lime-app-regions.json`)
+  downtown's centre, which Lime's zone holds; Bird's own feeds counted in
+  `server/cadence.test.ts` go down by one, and the comment on
+  `systemServesPoint` in `src/lib/townOutlines.ts`, which names it, changes.
+  Tried on 18 December: the town keeps its centre, its box loses only the
+  harbour south of 33.92° N, where no operator is left, and every test passes.
 - **4 January 2027:** Hopp Bahrain (`hopp_bh_bahrain`), which listed 12 or 13
   scooters until 4 December 2026 and none since, its feed answering on time.
   No notice found. Its "feed empty" alert is silenced in Grafana until
@@ -2243,8 +2261,9 @@ The pauses are read again on 16 January and 16 March 2027, below.
   Zürich's and Kloten's from 6 January, and Bird's six Spanish towns' from 14
   January. Take them out of the file, and their feeds out of the catalogs
   where they are still read: seven of Bird's nine Italian and Spanish feeds
-  were retired on 16 December, and Rome's and Gijón's are read on 23
-  December (above).
+  were retired on 16 December, and Rome's and Gijón's, which still listed a
+  few scooters on 18 December, come out now, whatever they read (23
+  December, above).
 - **16 January 2027:** Spin Auburn and Tallahassee and Bird Jacksonville
   (`spin_us_app_auburn`, `spin_us_tallahassee`, `bird_us_app_jacksonville`),
   paused from 27, 25 and 24 November until 15 January, about when the spring

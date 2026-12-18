@@ -75,7 +75,8 @@ describe('the town a scooter counts under', () => {
     ['Almada, not Costa da Caparica', 'lime_pt_almada', [38.67084, -9.23683], 'pt:Almada'],
     ['La Nucía, not L’Alfàs del Pi', 'hoppy_es_marina_baixa', [38.57631, -0.12035], 'es:La Nucía'],
     ['Los Angeles in Venice, not Santa Monica', 'veo_us_santa_monica', [34.02931, -118.44279], 'us:ca:Los Angeles'],
-    ['Santa Monica, not Los Angeles, though Bird’s Los Angeles feed has it', 'bird_us_los_angeles', [34.02194, -118.44807], 'us:ca:Santa Monica'],
+    // Clarendon, inside Washington's bounds and Arlington's outline, where Lime runs its own Arlington feed.
+    ['Arlington, not Washington, though Lime’s Washington feed has it', 'lime_us_washington', [38.8867, -77.0952], 'us:va:Arlington'],
     ['College Park, not University Park', 'veo_us_college_park', [38.97843, -76.92885], 'us:md:College Park'],
     ['New Brunswick, not Highland Park', 'veo_us_new_brunswick', [40.48273, -74.42509], 'us:nj:New Brunswick'],
     ['Berkeley, not Emeryville', 'veo_us_berkeley', [37.8511, -122.29251], 'us:ca:Berkeley'],
@@ -142,10 +143,10 @@ describe('the scooters a feed keeps', () => {
   const system = (id: string) => REGIONAL_SCOOTER_SYSTEMS.find(candidate => candidate.id === id)!;
 
   it('are those in its areas and in no outlined town where its operator has none', () => {
-    // Bird's Los Angeles feed keeps its scooters in Santa Monica, a town of Bird's own Santa Monica feed,
+    // Lime's Washington feed keeps its scooters in Arlington, a town of Lime's own Arlington feed,
     // Ryde Stavanger's those over the line in Sandnes, at Forus, where it has an area, and Bird Cleveland's
     // those in Cleveland Heights, where its zones let rides end.
-    expect(systemServesPoint(system('bird_us_los_angeles'), 34.02194, -118.44807)).toBe(true);
+    expect(systemServesPoint(system('lime_us_washington'), 38.8867, -77.0952)).toBe(true);
     expect(systemServesPoint(system('ryde_no_stavanger'), 58.8879, 5.7091)).toBe(true);
     expect(systemServesPoint(system('bird_us_cleveland'), 41.50636, -81.58994)).toBe(true);
     // Positions of 15 October 2026 inside the feeds' boxes, in towns where their operator has no area.
