@@ -26,6 +26,16 @@ const MAX_ASSET_ENTRIES = 80;
 // Worker writes in the one each page was asked for (src/lib/appStore.ts).
 const BANNER_ARGUMENT = /(<meta name="apple-itunes-app" content="[^"]*?app-argument=)[^,"]*/;
 
+// A release comes at most every few minutes. A map that differs again within a
+// minute of the last change is not one, as where something on the way rewrites
+// the page at every answer: it is kept without telling the page, which would
+// otherwise reload at every launch (src/lib/serviceWorkerUpdates.ts). On 17
+// December 2026 one iPad loaded the map about four times a second for an hour
+// and a half, each load asking for the map and its manifest and hardly any
+// scooters, which a release told of at every launch would do.
+const RELEASE_GAP_MS = 60_000;
+let lastShellChangeAt = -Infinity;
+
 let shellRefreshPromise = null;
 // The pages the kept shell opened. It can be of an older release than the
 // server's, whose files are gone from there.
@@ -241,7 +251,7 @@ function refreshAppShell() {
 
       await cache.put(APP_SHELL_URL, fresh.clone());
 
-      if (changed) {
+      if (changed && isRelease()) {
         await cache.put(UPDATE_MARKER_URL, new Response("pending"));
         await broadcastUpdate();
       }
@@ -255,6 +265,14 @@ function refreshAppShell() {
   });
 
   return shellRefreshPromise;
+}
+
+// Whether a change of the map, seen now, is a release: the first in a minute.
+function isRelease() {
+  const now = Date.now();
+  const release = now - lastShellChangeAt >= RELEASE_GAP_MS;
+  lastShellChangeAt = now;
+  return release;
 }
 
 // The kept map, asked for without a link: its banner is given the link it

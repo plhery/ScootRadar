@@ -25,7 +25,7 @@ const shell = (release: string) => new Response(`<script src="/_next/static/chun
   headers: { 'Content-Security-Policy': `script-src 'nonce-${release}'` },
 });
 
-function appWorker(server: Record<string, (request: Request) => Response>) {
+function appWorker(server: Record<string, (request: Request) => Response>, now = () => Date.now()) {
   const listeners = new Map<string, (event: Record<string, unknown>) => void>();
   const caches = new Map<string, MemoryCache>();
   const pages = new Map<string, { url: string; navigate: ReturnType<typeof vi.fn> }>();
@@ -35,8 +35,11 @@ function appWorker(server: Record<string, (request: Request) => Response>) {
     return caches.get(name)!;
   };
   const navigationPreload = { enable: vi.fn().mockResolvedValue(undefined), disable: vi.fn().mockResolvedValue(undefined) };
+  // The worker's clock, which a test may move.
+  const clock = class extends Date {};
+  clock.now = now;
   runInNewContext(script, {
-    URL, Request, Response, Headers, fetch,
+    URL, Request, Response, Headers, fetch, Date: clock,
     caches: {
       open: async (name: string) => cache(name),
       keys: async () => [...caches.keys()],
@@ -53,6 +56,18 @@ function appWorker(server: Record<string, (request: Request) => Response>) {
   });
   return {
     fetch, pages, navigationPreload,
+    /** What the worker answers a page that asks whether a release is waiting. */
+    async check() {
+      const told: unknown[] = [];
+      const promises: Promise<unknown>[] = [];
+      listeners.get('message')?.({
+        data: { type: 'CHECK_FOR_UPDATE' },
+        source: { postMessage: (message: unknown) => told.push(message) },
+        waitUntil: (promise: Promise<unknown>) => promises.push(promise),
+      });
+      await Promise.all(promises);
+      return told;
+    },
     async activate() {
       const promises: Promise<unknown>[] = [];
       listeners.get('activate')?.({ waitUntil: (promise: Promise<unknown>) => promises.push(promise) });
@@ -193,4 +208,39 @@ it.each([200, 503])('keeps the shared origin local on a %i uncached shell', asyn
   const response = await launch(worker, 'fresh', shellUrl + '?origin=1,2');
   expect(response?.status).toBe(status);
   expect(worker.fetch.mock.calls.map(([request]) => request.url)).toEqual([shellUrl]);
+});
+
+it('tells of a release once, and not of a map that differs again within a minute, as one rewritten at every answer', async () => {
+  let clock = 1_000_000;
+  let answers = 0;
+  // The same release, given something new at every answer that the worker does not set aside.
+  const rewritten = () => new Response(`<script src="/_next/static/chunks/same.js"></script><!-- ${++answers} -->`, {
+    headers: { 'Content-Security-Policy': "script-src 'nonce-same'" },
+  });
+  const worker = appWorker({ '/map': rewritten }, () => clock);
+  const marker = () => worker.appCache().match(`${origin}/__pwa-update-pending__`);
+  await worker.appCache().put(shellUrl, shell('old'));
+
+  // A release: the page is told, and reloads.
+  await launch(worker, 'first');
+  expect(await marker()).toBeDefined();
+  expect(await worker.check()).toEqual([{ type: 'APP_UPDATED' }]);
+
+  // Its reload is answered with the new map, which the server gives again, different once more: no release.
+  clock += 1_000;
+  await launch(worker, 'reloaded');
+  expect(await marker()).toBeUndefined();
+  clock += 1_000;
+  expect(await worker.check()).toEqual([]);
+  clock += 50_000;
+  await launch(worker, 'again');
+  expect(await worker.check()).toEqual([]);
+  // The newest is kept all the same, for the next launch.
+  expect(await (await worker.appCache().match(shellUrl))!.text()).toContain(`<!-- ${answers} -->`);
+
+  // A minute after the last change, a change is a release again.
+  clock += 61_000;
+  expect(await worker.check()).toEqual([]);
+  expect(await marker()).toBeDefined();
+  expect(await worker.check()).toEqual([{ type: 'APP_UPDATED' }]);
 });

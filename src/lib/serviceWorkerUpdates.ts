@@ -78,7 +78,10 @@ export function createServiceWorkerReloader({
       if (currentTime - lastReloadAt < SERVICE_WORKER_RELOAD_GUARD_MS) return false;
       storage.setItem(SERVICE_WORKER_LAST_RELOAD_KEY, String(currentTime));
     } catch {
-      // Private browsing modes may deny storage while reload still works.
+      // Where storage is denied, as in some private modes, the guard cannot outlive the reload, and a page told of
+      // an update at every load would reload without end. The new release opens at the next launch instead: the
+      // service worker has kept it.
+      return false;
     }
 
     reloading = true;

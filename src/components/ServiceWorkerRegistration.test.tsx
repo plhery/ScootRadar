@@ -32,13 +32,16 @@ afterEach(() => {
   Reflect.deleteProperty(window, 'sessionStorage');
 });
 
-it('leaves the page standing where the browser denies storage, and still reloads into an update once', () => {
+it('leaves the page standing where the browser denies storage, and does not reload into an update it cannot guard', () => {
   render(<><ServiceWorkerRegistration /><p>The map</p></>);
   expect(screen.getByText('The map')).toBeInTheDocument();
 
+  // Without storage, the guard against reloading at every load would not outlive the reload: the update opens at
+  // the next launch.
   act(() => {
     serviceWorker.dispatchEvent(new Event('controllerchange'));
     serviceWorker.dispatchEvent(new Event('controllerchange'));
   });
-  expect(reload).toHaveBeenCalledTimes(1);
+  expect(reload).not.toHaveBeenCalled();
+  expect(screen.getByText('The map')).toBeInTheDocument();
 });

@@ -47,6 +47,20 @@ describe('service-worker updates', () => {
     expect(reload).not.toHaveBeenCalled();
   });
 
+  it('does not reload where storage is denied, as its guard could not outlive the reload', () => {
+    const reload = vi.fn();
+    const denied = () => { throw new DOMException('The operation is insecure.', 'SecurityError'); };
+    const reloadForUpdate = createServiceWorkerReloader({
+      storage: { getItem: denied, setItem: denied },
+      reload,
+      now: () => 20_000,
+    });
+
+    expect(reloadForUpdate()).toBe(false);
+    expect(reloadForUpdate()).toBe(false);
+    expect(reload).not.toHaveBeenCalled();
+  });
+
   it('waits while a walk, a card or the search holds the page, then reloads once all are closed', () => {
     const reload = vi.fn();
     const hold = createUpdateHold();
