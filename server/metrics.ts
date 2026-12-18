@@ -56,6 +56,8 @@ interface MetricsSources {
   ridemoviUnknownTypes?: () => ReadonlyMap<string, number>;
   /** Answers of a docked share's own station list whose shape its reader does not know, by reader (src/lib/sourceShape.ts). */
   sourceShapeErrors?: () => ReadonlyMap<string, number>;
+  /** How far each swept Whoosh feed's ride area reached past its reviewed coverage, in metres (whooshRideAreaOvershoots). */
+  whooshRideAreaOvershoots?: () => ReadonlyMap<string, number>;
   /** Pricing plans fetched again for scooters naming plans they did not list, by outcome. */
   planRefreshes?: () => Record<string, number>;
   /** How full the cache of operators' documents is, and how many it dropped to make room. */
@@ -405,6 +407,11 @@ export function createSnapshotMetrics(version = 'local', sources: MetricsSources
         metric('scootradar_source_shape_errors_total', 'counter',
           'Answers of a docked share\'s own station list, where it has no GBFS feed we read (Malmö by bike\'s, Le Vélo par TBM\'s), whose shape its reader does not know, by reader: its owner changed it, and the reader needs looking at (src/lib/sourceShape.ts).',
           [...sources.sourceShapeErrors()].map(([reader, count]): [Labels, number] => [{ reader }, count]));
+      }
+      if (sources.whooshRideAreaOvershoots && !countersOnly) {
+        metric('scootradar_whoosh_ride_area_overshoot_meters', 'gauge',
+          'How far a Whoosh region\'s ride area reached past its reviewed coverage at its last sweep, in metres, by feed: 0 within it. Up to 1 km the region is still swept over its coverage, without the strip beyond; further fails the sweep. Over 0, its bounds need reviewing (docs/whoosh-app-map.md).',
+          [...sources.whooshRideAreaOvershoots()].map(([feed, meters]): [Labels, number] => [{ feed }, meters]));
       }
       if (sources.planRefreshes) {
         metric('scootradar_pricing_plan_refreshes_total', 'counter',

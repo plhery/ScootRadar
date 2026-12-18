@@ -10,7 +10,9 @@ import { activeSeasonalPause, snapshotPaused } from '../src/lib/seasonalPauses';
 import { formatUiText } from '../src/lib/uiText';
 import { collectSnapshotFeed } from './collectFeed';
 import { createSnapshotMetrics } from './metrics';
-import { WhooshClient, collectWhooshRegion, parseWhooshRideAreas, parseWhooshVehicles, whooshMapViews } from './whooshApp';
+import {
+  WhooshClient, collectWhooshRegion, parseWhooshRideAreas, parseWhooshVehicles, rideAreaOvershootMeters, whooshMapViews, whooshRideAreaOvershoots,
+} from './whooshApp';
 
 const REGION = '11111111-1111-1111-1111-111111111111';
 const coverage = { south: 1.001, north: 1.019, west: 2.001, east: 2.019 };
@@ -96,7 +98,15 @@ describe('Whoosh map contract', () => {
     expect(views.length).toBeLessThan(8);
     expect(views.every(v => v.north - v.south < 0.040001 && v.east - v.west < 0.040001)).toBe(true);
     expect(views.some(v => v.south > 1.08 && v.north < 1.16)).toBe(false);
+    // 1.2 km past the coverage's north edge is an unreviewed expansion, and so is a global area.
     expect(() => whooshMapViews(ride, { ...coverage, north: 1.005 })).toThrow('exceeds reviewed');
+    expect(() => whooshMapViews([{ south: -80, north: 80, west: -179, east: 179 }], coverage)).toThrow('exceeds reviewed');
+    // 445 m is swept, over the coverage alone.
+    const narrow = { ...coverage, north: 1.012 };
+    const within = whooshMapViews(ride, narrow);
+    expect(within.length).toBeGreaterThan(0);
+    expect(within.every(view => view.south >= narrow.south && view.north <= narrow.north &&
+      view.west >= narrow.west && view.east <= narrow.east)).toBe(true);
     // The nearest region's polygons, as Curitiba's in Joinville's list, are left to that region.
     const neighbour = { south: 3, north: 3.01, west: 4, east: 4.01 };
     expect(whooshMapViews([...ride, neighbour], coverage)).toEqual(whooshMapViews(ride, coverage));
@@ -104,20 +114,80 @@ describe('Whoosh map contract', () => {
     expect(() => parseWhooshRideAreas({ areas: [{ enabled: true, type: 'LIMITED', borders: { coordinates: [] } }] })).toThrow();
   });
 
-  it('says once how far a ride area that grew past the reviewed coverage reaches, and collects nothing of it', async () => {
+  it('measures in metres how far a ride area reaches past the coverage, east and west at its latitude', () => {
+    expect(rideAreaOvershootMeters({ south: 1.004, north: 1.016, west: 2.004, east: 2.016 }, coverage)).toBe(0);
+    expect(rideAreaOvershootMeters({ south: 1.004, north: 1.016, west: 2.004, east: 2.016 }, { ...coverage, north: 1.012 }))
+      .toBeCloseTo(445.3, 0);
+    // São Paulo on 16 December 2026: its ride area 0.00058 degrees past the reviewed east bound, at 23.6° south.
+    const saoPaulo = { south: -23.6305, north: -23.49574, west: -46.75008, east: -46.55206 };
+    expect(Math.round(rideAreaOvershootMeters({ south: -23.62913, north: -23.49849, west: -46.74913, east: -46.55148 }, saoPaulo)))
+      .toBe(59);
+  });
+
+  it('sweeps a region whose ride area reaches less than a kilometre past its coverage over the coverage, and says how far', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    try {
+      const searched: { south: number; north: number }[] = [];
+      // Each view lists one scooter, inside the coverage: the strip past its north edge is not asked for.
+      const { client } = await fixture({ map: body => {
+        const area = body.clientSearchDevicesParams as { visibleArea: { upperLeft: { lat: number }; bottomRight: { lat: number } } };
+        searched.push({ south: area.visibleArea.upperLeft.lat, north: area.visibleArea.bottomRight.lat });
+        return json({ devices: [device(1, 1.01, 2.01)] });
+      } });
+      const narrow = { ...coverage, north: 1.012 };
+      const said: number[] = [];
+      const vehicles = await client.vehicles(REGION, narrow, { found: new Map(), done: () => undefined, overshoot: meters => said.push(meters) });
+      expect(vehicles.map(vehicle => vehicle.id)).toEqual([id(1)]);
+      expect(said).toEqual([446]);
+      // No view leaves the reviewed coverage.
+      expect(searched.length).toBeGreaterThan(0);
+      expect(searched.every(view => view.north <= narrow.north)).toBe(true);
+      await client.vehicles(REGION, narrow);
+      const lines = warn.mock.calls.map(([line]) => JSON.parse(String(line))).filter(line => line.event === 'whoosh_area_crosses_coverage');
+      expect(lines).toEqual([{ event: 'whoosh_area_crosses_coverage', region: REGION, coverage: narrow,
+        areas: [{ south: 1.004, north: 1.016, west: 2.004, east: 2.016 }], meters: 446 }]);
+      // Within it, 0.
+      await client.vehicles(REGION, coverage, { found: new Map(), done: () => undefined, overshoot: meters => said.push(meters) });
+      expect(said).toEqual([446, 0]);
+    } finally { warn.mockRestore(); }
+  });
+
+  it('says once how far a ride area that grew more than a kilometre past the reviewed coverage reaches, and collects nothing of it', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     try {
       const { client, counts } = await fixture();
-      const narrow = { ...coverage, north: 1.012 };
+      const narrow = { ...coverage, north: 1.005 };
+      const said: number[] = [];
+      const sweep = { found: new Map(), done: () => undefined, overshoot: (meters: number) => said.push(meters) };
+      await expect(client.vehicles(REGION, narrow, sweep)).rejects.toThrow('exceeds reviewed coverage');
       await expect(client.vehicles(REGION, narrow)).rejects.toThrow('exceeds reviewed coverage');
-      await expect(client.vehicles(REGION, narrow)).rejects.toThrow('exceeds reviewed coverage');
-      const said = warn.mock.calls.map(([line]) => JSON.parse(String(line))).filter(line => line.event === 'whoosh_area_crosses_coverage');
-      expect(said).toEqual([{ event: 'whoosh_area_crosses_coverage', region: REGION, coverage: narrow,
-        areas: [{ south: 1.004, north: 1.016, west: 2.004, east: 2.016 }] }]);
+      // Said before the sweep fails, so the metrics tell it too.
+      expect(said).toEqual([1225]);
+      const lines = warn.mock.calls.map(([line]) => JSON.parse(String(line))).filter(line => line.event === 'whoosh_area_crosses_coverage');
+      expect(lines).toEqual([{ event: 'whoosh_area_crosses_coverage', region: REGION, coverage: narrow,
+        areas: [{ south: 1.004, north: 1.016, west: 2.004, east: 2.016 }], meters: 1225 }]);
       expect(counts().maps).toBe(0);
       await client.vehicles(REGION, coverage);
       await expect(client.vehicles(REGION, narrow)).rejects.toThrow('exceeds reviewed coverage');
       expect(warn.mock.calls.filter(([line]) => String(line).includes('whoosh_area_crosses_coverage'))).toHaveLength(2);
+    } finally { warn.mockRestore(); }
+  });
+
+  it('gives each swept feed\'s overshoot to the metrics by feed, as its last sweep found it', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    try {
+      const { client } = await fixture();
+      const system = { ...REGIONAL_SCOOTER_SYSTEMS.find(entry => entry.provider === 'whoosh' && entry.whooshAppRegion)!,
+        whooshAppRegion: REGION, bounds: { ...coverage, north: 1.012 } };
+      await collectWhooshRegion(system, client, 'brazil:whoosh_test');
+      expect(whooshRideAreaOvershoots().get('brazil:whoosh_test')).toBe(446);
+      const text = createSnapshotMetrics('test', { whooshRideAreaOvershoots }).render(undefined, Date.now());
+      expect(text).toContain('scootradar_whoosh_ride_area_overshoot_meters{feed="brazil:whoosh_test"} 446');
+      // The scrape of counters alone leaves the gauge to the scrape by name.
+      expect(createSnapshotMetrics('test', { whooshRideAreaOvershoots }).render(undefined, Date.now(), true))
+        .not.toContain('scootradar_whoosh_ride_area_overshoot_meters');
+      await collectWhooshRegion({ ...system, bounds: coverage }, client, 'brazil:whoosh_test');
+      expect(whooshRideAreaOvershoots().get('brazil:whoosh_test')).toBe(0);
     } finally { warn.mockRestore(); }
   });
 

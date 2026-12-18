@@ -44,7 +44,7 @@ import { atomMapRequests, withAtomAppCollectors } from './atomApp';
 import { luupMapRequests, withLuupAppCollectors } from './luupApp';
 import { jetMapRequests, withJetAppCollectors } from './jetApp';
 import { jetRiderMapRequests, withJetRiderAppCollectors } from './jetRiderApp';
-import { whooshMapRequests, withWhooshAppCollectors } from './whooshApp';
+import { whooshMapRequests, whooshRideAreaOvershoots, withWhooshAppCollectors } from './whooshApp';
 import { beamMapRequests, withBeamAppCollectors } from './beamApp';
 import { limeAccountRequests, limeAddressHeld, limeBikeViews, limeMapRequests, limePlans, withLimeAppCollectors } from './limeApp';
 import { binbinMapRequests, withBinbinAppCollectors } from './binbinApp';
@@ -258,7 +258,7 @@ const metrics = createSnapshotMetrics(process.env.SOURCE_COMMIT, { cadence, visi
       boltMapRequests.metadata + birdMapRequests.metadata + jetRiderMapRequests.metadata,
   }),
   planRefreshes: () => planRefreshCounts,
-  limeAccountRequests, limeAddressHeld, ridemoviUnknownTypes: () => ridemoviUnknownTypes, sourceShapeErrors,
+  limeAccountRequests, limeAddressHeld, ridemoviUnknownTypes: () => ridemoviUnknownTypes, sourceShapeErrors, whooshRideAreaOvershoots,
   upstreamCache: () => ({ entries: upstreamJsonCache.size, capacity: upstreamJsonCache.capacity,
     evictions: upstreamJsonCache.evictions }) });
 const server = createSnapshotServer({ rydeBridge, rydeViews, snapshot: () => snapshot,

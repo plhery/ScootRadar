@@ -33,8 +33,11 @@ interface Lease { idToken: string; accessToken: string; expiresAt: number; crede
 interface Options { sessionPath?: string; fetch?: typeof fetch; now?: () => number; intervalMs?: number; timeoutMs?: number }
 interface Metadata { closed: boolean; areas: MapBounds[]; expiresAt: number }
 interface WhooshScooter { id: string; lat: number; lng: number; battery: number | null; range: number | null; vehicle_type?: BikeType }
-/** A sweep's scooters as it finds them, and a call for each view it finishes. */
-interface WhooshSweep { found: Map<string, WhooshScooter>; done(view: MapBounds): void }
+/**
+ * A sweep's scooters as it finds them, a call for each view it finishes, and how far the region's ride area reaches
+ * past its reviewed coverage, in metres, said before the sweep starts.
+ */
+interface WhooshSweep { found: Map<string, WhooshScooter>; done(view: MapBounds): void; overshoot?(meters: number): void }
 
 async function jsonBody(response: Response, maxBytes: number): Promise<unknown> {
   const reader = response.body?.getReader();
@@ -96,15 +99,37 @@ export function parseWhooshRideAreas(payload: unknown): MapBounds[] {
 export const outsideCoverage = (area: MapBounds, coverage: MapBounds) => area.north < coverage.south ||
   area.south > coverage.north || area.east < coverage.west || area.west > coverage.east;
 
+const METERS_PER_DEGREE = 111_320;
+/**
+ * How far, in metres, a ride area reaches past the reviewed coverage on its furthest side; 0 if it lies within it. East
+ * and west are measured at the coverage's middle latitude.
+ */
+export function rideAreaOvershootMeters(area: MapBounds, coverage: MapBounds): number {
+  const across = METERS_PER_DEGREE * Math.cos((coverage.south + coverage.north) / 2 * Math.PI / 180);
+  return Math.max(0, (coverage.south - area.south) * METERS_PER_DEGREE, (area.north - coverage.north) * METERS_PER_DEGREE,
+    (coverage.west - area.west) * across, (area.east - coverage.east) * across);
+}
+
+/**
+ * The most a ride area may reach past the reviewed coverage and its region still be swept, over the coverage alone:
+ * Whoosh redraws an edge by tens of metres to kilometres (Recife 445 m on 4 November 2026, Viña del Mar 40 m on 23
+ * November, São Paulo 59 m on 16 December; Monterrey 1.9 km on 1 December, Campo Grande 5 km and Florianópolis 9 km in
+ * November), and each time the region went dark until its bound was moved, for a day or more. Within this,
+ * its scooters in the coverage are served, those in the strip beyond it are not, and
+ * scootradar_whoosh_ride_area_overshoot_meters says by how much, for its bounds to be reviewed. Further, or a wrong or
+ * global area, still fails the sweep, as an unreviewed expansion. Requests never leave the coverage either way.
+ */
+export const RIDE_AREA_TOLERANCE_METERS = 1000;
+
 export function whooshMapViews(areas: readonly MapBounds[], coverage: MapBounds): MapBounds[] {
   if (!validBounds(coverage) || !areas.length) throw new Error('Whoosh region has no reviewed ride coverage');
   const views = new Map<string, MapBounds>();
   for (const area of areas) {
     if (!validBounds(area)) throw new Error('Invalid Whoosh ride bounds');
     if (outsideCoverage(area, coverage)) continue;
-    if (area.south < coverage.south || area.north > coverage.north ||
-      area.west < coverage.west || area.east > coverage.east) throw new Error('Whoosh ride area exceeds reviewed coverage');
-    // A small margin includes scooters on a ride-area boundary. Do not bridge disjoint polygons.
+    if (rideAreaOvershootMeters(area, coverage) > RIDE_AREA_TOLERANCE_METERS) throw new Error('Whoosh ride area exceeds reviewed coverage');
+    // A small margin includes scooters on a ride-area boundary. Do not bridge disjoint polygons. An area past the
+    // coverage, within the tolerance, is swept over the coverage alone.
     const south = Math.max(coverage.south, area.south - 0.0001), north = Math.min(coverage.north, area.north + 0.0001);
     const west = Math.max(coverage.west, area.west - 0.0001), east = Math.min(coverage.east, area.east + 0.0001);
     for (let row = Math.floor(south / VIEW_SPAN); row <= Math.floor(north / VIEW_SPAN); row++) {
@@ -332,13 +357,17 @@ export class WhooshClient {
       console.warn(JSON.stringify({ event: 'whoosh_areas_outside_coverage', region, outside, areas: metadata.areas.length }));
     }
     this.outside.set(region, outside);
-    // An expansion fails every sweep (whooshMapViews), so its envelope is said once, to review the coverage by:
-    // from 13 November 2026 at 09:42 UTC Campo Grande's failed so, and nothing told how far its area had grown.
+    // An expansion past the tolerance fails every sweep (whooshMapViews), and a smaller one leaves the strip beyond the
+    // coverage unswept, so its envelope is said once, to review the coverage by: from 13 November 2026 at 09:42 UTC
+    // Campo Grande's failed so, and nothing told how far its area had grown. How far, in metres, goes to the metrics.
     const crossing = metadata.areas.filter(area => !outsideCoverage(area, coverage) && (area.south < coverage.south ||
       area.north > coverage.north || area.west < coverage.west || area.east > coverage.east));
+    // Rounded up, so that an area past the coverage by less than a metre is not said to be within it.
+    const meters = Math.ceil(Math.max(0, ...crossing.map(area => rideAreaOvershootMeters(area, coverage))));
+    sweep?.overshoot?.(meters);
     const said = JSON.stringify(crossing);
     if (crossing.length && this.crossing.get(region) !== said) {
-      console.warn(JSON.stringify({ event: 'whoosh_area_crosses_coverage', region, coverage, areas: crossing }));
+      console.warn(JSON.stringify({ event: 'whoosh_area_crosses_coverage', region, coverage, areas: crossing, meters }));
     }
     this.crossing.set(region, said);
     const targets = nearestFirst(whooshMapViews(areas, coverage), view => view);
@@ -384,8 +413,13 @@ export class WhooshClient {
 }
 
 const client = new WhooshClient();
+// How far each feed's ride area reached past its reviewed coverage, in metres, at its last sweep: 0 within it.
+const overshoots = new Map<string, number>();
+/** Each swept Whoosh feed's ride area past its reviewed coverage, in metres, as its last sweep found it. */
+export const whooshRideAreaOvershoots = (): ReadonlyMap<string, number> => overshoots;
+
 export async function collectWhooshRegion(system: RegionalScooterSystem,
-  api: Pick<WhooshClient, 'seasonOver' | 'vehicles'> = client): Promise<SourceVehicles> {
+  api: Pick<WhooshClient, 'seasonOver' | 'vehicles'> = client, feed = system.id): Promise<SourceVehicles> {
   if (system.provider !== 'whoosh' || !system.whooshAppRegion) throw new Error('Not a Whoosh app map region');
   // A region closed for the season, as Almaty each winter, is paused by its operator until it
   // says the season is open again, on no day it announces (seasonalPauses.ts).
@@ -395,7 +429,8 @@ export async function collectWhooshRegion(system: RegionalScooterSystem,
     range_m: vehicle.range, deep_link: null, distance_m: null, ...vehicle.vehicle_type && { vehicle_type: vehicle.vehicle_type } });
   const found = new Map<string, WhooshScooter>();
   const progress = new SweepProgress(() => [...found.values()].map(published));
-  const vehicles = await api.vehicles(system.whooshAppRegion, system.bounds, { found, done: view => progress.done(view) });
+  const vehicles = await api.vehicles(system.whooshAppRegion, system.bounds, { found, done: view => progress.done(view),
+    overshoot: meters => overshoots.set(feed, meters) });
   return { observedAt: Date.now(), stale: false, vehicles: vehicles.map(published) };
 }
 
@@ -404,6 +439,6 @@ export function withWhooshAppCollectors(feeds: CollectableScooterFeed[], systems
   return feeds.map(feed => {
     const region = regions.get(feed.id.slice(feed.id.indexOf(':') + 1));
     // Its client paces every request, and sweeps take up to three minutes.
-    return region ? { ...feed, paced: true, collect: () => collectWhooshRegion(region) } : feed;
+    return region ? { ...feed, paced: true, collect: () => collectWhooshRegion(region, client, feed.id) } : feed;
   });
 }

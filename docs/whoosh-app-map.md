@@ -50,12 +50,17 @@ The Node-only adapter is [server/whooshApp.ts](../server/whooshApp.ts).
   Villarrica's are the same three, and Joinville's, while its season was over on 24 October 2026,
   only Curitiba's. The collector skips a polygon wholly outside the region's
   coverage, which is the other region's to collect, and logs
-  `whoosh_areas_outside_coverage` once, and again when that count changes; one
-  that crosses the coverage's edge still fails the sweep, and so does a region
-  with no polygon inside its coverage. Such a polygon's envelope is logged as
-  `whoosh_area_crosses_coverage` (region, coverage, areas) once, and again when it
-  changes, to review the coverage by: from 13 November 2026 at 09:42 UTC Campo
-  Grande's sweeps failed so, and no line said how far its area had grown.
+  `whoosh_areas_outside_coverage` once, and again when that count changes. One
+  that crosses the coverage's edge by up to 1 km is swept over the coverage
+  alone, without the strip beyond it; one that crosses it further, or a wrong
+  or global area, fails the sweep, and so does a region with no polygon inside
+  its coverage (since 18 December 2026; below). Such a polygon's envelope is
+  logged as `whoosh_area_crosses_coverage` (region, coverage, areas, metres)
+  once, and again when it changes, to review the coverage by: from 13 November
+  2026 at 09:42 UTC Campo Grande's sweeps failed so, and no line said how far
+  its area had grown. How far it reaches, in metres, is the gauge
+  `scootradar_whoosh_ride_area_overshoot_meters{feed}` at each sweep, 0 within
+  it, which Grafana's "ScootRadar Whoosh ride area past its bounds" watches.
 
   The catalog first took each region's bounds from that list, so Joinville
   had Curitiba's and Temuco and Villarrica the box around all three towns.
@@ -156,6 +161,22 @@ its reviewed coverage; its other sides stayed inside. The sweep failed on it
 from 15:21 UTC on 16 December, and the feed expired at 20:01 UTC. Its east bound
 went from -46.55206 to -46.55048, the area's edge and the 0.001 degrees its
 other sides have.
+
+Since 18 December 2026 a ride area that crosses the reviewed coverage by up to
+1 km no longer fails the sweep. Of the six redraws above, three were that
+small and each took its region off the map for a day or more: Recife's 445 m
+past its bound (4 November), Viña del Mar's 40 m (23 November) and São Paulo's
+59 m (16 December). Such a region is swept over its reviewed coverage alone:
+no request leaves it, as before, and its scooters in it are served, while
+those in the strip beyond are missing until the bound is moved. The cache
+gives how far the area reaches, in metres, as
+`scootradar_whoosh_ride_area_overshoot_meters{feed}`, and Grafana's warning
+"ScootRadar Whoosh ride area past its bounds" fires on any overshoot, with or
+without a failed sweep: read the envelope from `whoosh_area_crosses_coverage`
+and move the bound as above. Further than 1 km, as Monterrey's 1.9 km, Campo
+Grande's 5 km and Florianópolis's 9 km, the expansion is unreviewed and the
+sweep still fails, and so does a wrong or global area; the feed then stops, as
+before.
 
 Positions are `state.position.point.{lat,lng}`. Battery is `battery.power`;
 `battery.distanceToCharge.amount` defaults to kilometres in the app's

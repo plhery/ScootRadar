@@ -97,6 +97,17 @@
       "description": "Some docked shares are read from a station list that is not a GBFS feed, each by its own reader (watchSourceShape, src/lib/sourceShape.ts): where we read no GBFS feed, Malmö by bike's from Urban Sharing's rider API (urbansharing-dock-groups, src/lib/urbanSharingDockGroups.ts) and Le Vélo par TBM's from Bordeaux Métropole's dataset ci_vcub_p (bordeaux-vcub, src/lib/bordeauxVcub.ts); and ahead of its GBFS feed, OV-fiets' from NS's Places API (ns-ovfiets, src/lib/nsOvFiets.ts). Each counts an answer it cannot read, its list gone or a field renamed so that no station reads (scootradar_source_shape_errors_total, by reader): the owner has changed the source without a word, as a GBFS feed's would not, and its bikes are off the map, or old, until the reader follows; OV-fiets' fall back to openOV's GBFS copy while that is fresh. An empty list from NS is NS having no data, not a changed shape, and is not counted. Read the source again by hand, mend the reader and its saved sample, and deploy the cache. One error alone, a half-written answer, is not reported; a changed shape fails every collection, every 20 minutes or every minute while watched, so two in an hour is one. The counter starts at 0 for each reader with the cache, so the rule answers 0 when all is well, and increase() reads over a restart. Malmö's and Bordeaux's feeds are held until both apps carry their brands (docs/bikes-catalog-plan.md), so their readers stay at 0 until they are switched on; NS's is read whenever the cache has NS_API_KEY."
     },
     {
+      "uid": "scootradar-whoosh-ride-area",
+      "title": "ScootRadar Whoosh ride area past its bounds",
+      "expr": "max by (feed) (scootradar_whoosh_ride_area_overshoot_meters{job=\"scootradar-cache\"}) > bool 0",
+      "for": "10m",
+      "severity": "warning",
+      "noDataState": "KeepLast",
+      "perSeries": true,
+      "summary": "Whoosh's ride area for {{ $labels.feed }} reaches past its reviewed bounds.",
+      "description": "Each Whoosh region (server/whooshApp.ts) is swept over the bounds its catalog entry gives, reviewed against the region's ride area. When Whoosh redraws that area past them, the cache measures how far at each sweep (scootradar_whoosh_ride_area_overshoot_meters, by feed, 0 within them) and logs whoosh_area_crosses_coverage once with the area's envelope. Up to 1 km the region is still swept over its bounds, so the feed keeps serving, but scooters in the strip beyond are missing; further, or a wrong or global area, fails the sweep, and the feed stops (\"ScootRadar feed stopped\" and Sentry follow). Read the envelope from the log line, move the bound in the feed's catalog (data/*-scooter-feeds.json) to the area's edge plus 0.001 degrees, as for São Paulo on 18 December 2026, regenerate the catalogs and deploy the cache; note it in docs/whoosh-app-map.md. After a restart the gauge comes back with each feed's first sweep: until then the alert may end, and the region's next sweep raises it again if its area is still past."
+    },
+    {
       "uid": "scootradar-cache-restarting",
       "title": "ScootRadar cache restarting",
       "expr": "max(changes((process_start_time_seconds{job=\"scootradar-cache\"} * on (instance) group_left (version) scootradar_build_info{job=\"scootradar-cache\"})[1h:30s])) > bool 3",
