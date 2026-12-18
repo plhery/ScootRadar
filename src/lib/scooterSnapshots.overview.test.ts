@@ -43,9 +43,9 @@ describe('the town a scooter counts under', () => {
   });
 
   it('is the town of the scooter’s own feed where two towns’ bounds hold it', () => {
-    // In Carcavelos, inside both Cascais's and Oeiras's bounds and nearer Oeiras's centre,
-    // where 293 of Bird Cascais's scooters stood on 15 October 2026.
-    expect(countsOf([regional('bird_pt_cascais', [[38.685843, -9.350383]])])).toEqual({ 'pt:Cascais': { bird: 1 } });
+    // In Miraflores, inside both Oeiras's and Lisbon's bounds and nearer Lisbon's centre,
+    // where Lime's scooters stood on 18 December 2026.
+    expect(countsOf([regional('lime_pt_app_oeiras_004', [[38.715053, -9.225089]])])).toEqual({ 'pt:Oeiras': { lime: 1 } });
   });
 
   it('is the town whose outline holds it, whichever feed it comes from', () => {
@@ -107,8 +107,9 @@ describe('the town a scooter counts under', () => {
   it('is Lisbon for scooters in west Lisbon, nearer Almada’s centre across the river', () => {
     expect(countsOf([
       regional('lime_pt_lisboa', [[38.712425, -9.201434], [38.704111, -9.174261]]),
-      regional('bird_pt_lisboa', [[38.70144483333333, -9.174908666666665], [38.713893883333334, -9.19763565]]),
-    ])).toEqual({ 'pt:Lisboa': { lime: 2, bird: 2 } });
+      // Where Bolt's scooters stood on 18 December 2026.
+      regional('bolt_pt_app_386', [[38.70143127441406, -9.174880981445312], [38.70195007324219, -9.197595596313477]]),
+    ])).toEqual({ 'pt:Lisboa': { lime: 2, bolt: 2 } });
   });
 
   it.each([
@@ -118,8 +119,9 @@ describe('the town a scooter counts under', () => {
     ['Lille Métropole in Halluin, not Tourcoing', 'lime_fr_lille', [50.778681, 3.113715], 'fr:Lille Métropole'],
     ['Bristol, not Yate', 'dott_gb_bristol', [51.527599, -2.538522], 'gb:Bristol'],
     ['Stuttgart, not Ludwigsburg', 'voi_de_bw', [48.842752, 9.217511], 'de:Stuttgart'],
-    ['Porto, not Matosinhos', 'bird_pt_porto', [41.14945216666667, -8.6759515], 'pt:Porto'],
-    ['Oeiras, not Costa da Caparica', 'bird_pt_oeiras', [38.702788166666664, -9.2349365], 'pt:Oeiras'],
+    // Positions of 18 December 2026: Bolt's Porto feed has Matosinhos too.
+    ['Porto, not Matosinhos', 'bolt_pt_app_437', [41.153913, -8.679013], 'pt:Porto'],
+    ['Oeiras, not Costa da Caparica', 'lime_pt_app_oeiras_003', [38.707857, -9.232409], 'pt:Oeiras'],
   ] as const)('is %s', (_case, systemId, [lat, lng], town) => {
     const feed = regional(systemId, [[lat, lng]]);
     expect(countsOf([feed])).toEqual({ [town]: { [feed.provider]: 1 } });

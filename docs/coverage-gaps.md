@@ -2150,6 +2150,28 @@ The pauses are read again on 16 January and 16 March 2027, below.
   `systemServesPoint` in `src/lib/townOutlines.ts`, which names it, changes.
   Tried on 18 December: the town keeps its centre, its box loses only the
   harbour south of 33.92° N, where no operator is left, and every test passes.
+  Bird's eleven Portuguese entries, with Coimbra, Maia and Covilhã from the
+  entry above, were tried out the same way on 18 December. Lisboa, Porto,
+  Oeiras, Matosinhos, Almada and Costa da Caparica keep their centres, which
+  Lime's or Bolt's entries share; Coimbra's moves 0.9 km, to Bolt's (40.20686,
+  −8.41996), and keeps Bird's (40.2112, −8.4291) if `bolt_pt_app_687`, whose
+  bounds hold it, is given it; Cascais, Covilhã, Maia, Olhão and Portimão,
+  where only Bird runs, leave the map. Other things still need their
+  entries: Bird's alone carry the search names Oporto (Porto), Leça da
+  Palmeira (Matosinhos), and Paço de Arcos, Algés and Carnaxide (Oeiras),
+  which can go to the Porto, Matosinhos and Oeiras areas of Bolt's entries
+  (`bolt_pt_app_437`, `bolt_pt_app_386`); Cascais is one of Portugal's
+  featured towns in `data/countries.json`, and Covilhã's area is in
+  `data/bird-app-areas.json`, and the catalog won't build with either left
+  once the entries go; and the guides open the map in towns that leave
+  (`src/guides/pt/trotinetes-cascais.ts` and `trotinetes-portimao.ts`, which
+  also links Olhão, and Maia from `trotinetes-porto.ts` and
+  `trotinetes-matosinhos.ts`). `server/cadence.test.ts` counts ten fewer of
+  Bird's own feeds. The tests that used Bird's Portuguese feeds as fixtures,
+  four in `src/lib/scooterSnapshots.overview.test.ts` and Portimão's beach in
+  `src/app/api/geocode/cities.test.ts`, use Lime's and Bolt's feeds, and
+  Thessaloniki, since 18 December. In the trial only the cadence count and
+  the guides' links failed; every other test passed.
 - **4 January 2027:** Hopp Bahrain (`hopp_bh_bahrain`), which listed 12 or 13
   scooters until 4 December 2026 and none since, its feed answering on time.
   No notice found. Its "feed empty" alert is silenced in Grafana until
@@ -2184,8 +2206,10 @@ The pauses are read again on 16 January and 16 March 2027, below.
   ([RTP](https://www.rtp.pt/noticias/pais/nao-prevemos-regresso-camara-espera-ja-nao-ter-trotinetas-em-lisboa-em-janeiro-de-2027_n1772050)):
   if the feeds still list scooters, look again in February. "Feed empty"
   reports each feed 3 days after it empties: that is the ban, not an outage.
-  Then take both out of the catalog and Lisboa out of the map's towns, and
-  update the Lisbon guides (`src/guides/pt/trotinetes-lisboa.ts`,
+  Then take both out of the catalog, and the Lisboa area out of Bolt's
+  (`bolt_pt_app_386`, which keeps Oeiras's), and Lisboa out of the map's
+  towns with the Lisbon case of `src/lib/scooterSnapshots.overview.test.ts`,
+  and update the Lisbon guides (`src/guides/pt/trotinetes-lisboa.ts`,
   `src/guides/en/e-scooters-lisbon.ts`) and the Portuguese guide. If a feed
   still lists scooters just outside the municipality, narrow its bounds
   instead.

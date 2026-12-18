@@ -40,15 +40,15 @@ describe('searchCoveredCities', () => {
   it('lists the cities a few letters could become, a city typed in full first and the others by name', () => {
     expect(names('Ber')).toEqual(['Bergamo, Italy', 'Bergen, Norway', 'Berkeley, CA, United States', 'Berlin, Germany', 'Bern, Switzerland']);
     // Baton Rouge, La Roche-sur-Yon, Le Chesnay-Rocquencourt, Little Rock and Marly-le-Roi by a later word; five at
-    // most, so New Rochelle, Roanoke, Rochester, Roma and Romanshorn wait for a third letter, and Portimão, found by its
-    // beach, Praia da Rocha, and Rhodes, by its Greek name, Rodos, come after the cities found by their own names.
+    // most, so New Rochelle, Roanoke, Rochester, Roma and Romanshorn wait for a third letter, and Rhodes, found by its
+    // Greek name, Rodos, and Thessaloniki, by its old name, Salonica, come after the cities found by their own names.
     expect(names('Ro')).toEqual([
       'Baton Rouge, LA, United States', 'La Roche-sur-Yon, France', 'Le Chesnay-Rocquencourt, France',
       'Little Rock, AR, United States', 'Marly-le-Roi, France',
     ]);
     expect(names('Rochester')).toEqual(['Rochester, MN, United States', 'Rochester, NY, United States']);
     expect(names('Rod')).toEqual(['Rhodes, Greece']);
-    expect(names('Praia')).toEqual(['Praia Grande, Brazil', 'Portimão, Portugal']);
+    expect(names('Salo')).toEqual(['Salo, Finland', 'Thessaloniki, Greece']);
     expect(names('Rom')).toEqual(['Roma, Italy', 'Romanshorn, Switzerland']);
     expect(names('Roma')).toEqual(['Roma, Italy', 'Romanshorn, Switzerland']);
     // Saint-Herblain, by a later word, and Vestmannaeyjar, by its island, Heimaey, wait for a third letter.
