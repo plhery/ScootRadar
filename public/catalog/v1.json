@@ -1,5 +1,5 @@
 {
-"revision": "5d87fdabc198f49e",
+"revision": "67c5e497deaaaa8c",
 "schema": 1,
 "providers": [
 {"key":"bolt","name":"Bolt","initials":"B","color":"#0b6e4f","app":{"link":"https://bolt.sng.link/Epy3j/o9sr","appStoreId":675033630,"googlePlayId":"ee.mtakso.client"},"systemIds":{"exact":[],"prefixes":["bolt"]},"rental":{"schemes":["bolt"],"hosts":["bolt.eu","bolt.com"]},"switzerland":true},
@@ -6683,7 +6683,11 @@
    "url": "https://www.geonames.org/about.html"
   },
   {
-   "title": "NL: OV-fiets · openOV · CC BY-SA 3.0",
+   "title": "NL: OV-fiets · NS",
+   "url": "https://apiportal.ns.nl/"
+  },
+  {
+   "title": "NL: OV-fiets fallback · openOV · CC BY-SA 3.0",
    "url": "https://creativecommons.org/licenses/by-sa/3.0/nl/"
   }
  ],

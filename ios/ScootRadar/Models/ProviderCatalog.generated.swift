@@ -8106,7 +8106,8 @@ enum ScooterBundledCountries {
         ("CH/FR/DE/AT/IT/BE/NO/UK/PT/ES/DK/SE/PL/HU/GR/US/CA/AE/IL/NZ/JP/CL/MX/RO/CZ/QA/AU/IE: Lime map", "https://www.li.me/"),
         ("TR/MK/BA/XK: BinBin map", "https://www.binbin.tech/"),
         ("CH/DE/AT/IT/BE/NO/UK/PT/DK/LV/PL/HU/GR/CY/UA/US/CA/AE/IL/NZ/JP/CL/MX/RO/CZ/QA/AU/EE/LT/SK/BG/MD/SI/IE/MK/BA/XK: GeoNames · CC BY 4.0", "https://www.geonames.org/about.html"),
-        ("NL: OV-fiets · openOV · CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/nl/"),
+        ("NL: OV-fiets · NS", "https://apiportal.ns.nl/"),
+        ("NL: OV-fiets fallback · openOV · CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/nl/"),
     ]
 
     static let regionTotals: [String: [String: ScooterRegion]] = [

@@ -3084,13 +3084,16 @@ time and no empty docks. An answer that lists no location is NS having no
 data, and openOV's copy is read instead; with both empty the feed fails as it
 did before, and the map says OV-fiets isn't sharing data. The portal's terms
 ask for NS's servers to be spared, for no NS logo, and for its data not to be
-made false; nothing in them is against a commercial site. openOV's copy has
-stood still since 11:21 UTC on 14 December 2026, and NS's list was empty on
-15 and 16 December, so OV-fiets is down
-([coverage gaps](docs/coverage-gaps.md)).
+made false; nothing in them is against a commercial site. openOV's copy
+stood still from 11:21 UTC on 14 December 2026, and NS's list was empty on
+15 and 16 December, so OV-fiets was down until NS listed its locations again at
+13:27 UTC on 17 December, 292 of them on the 18th, with openOV's copy fresh
+again ([coverage gaps](docs/coverage-gaps.md)).
 
-openOV licenses it CC BY-SA 3.0 NL. The map's credits name it on a line of its
-own, "NL: OV-fiets · openOV · CC BY-SA 3.0". See
+openOV licenses its copy CC BY-SA 3.0 NL. Since 18 December 2026 the map's
+credits name NS as the source, in text and with no NS logo, "NL: OV-fiets · NS",
+linking to NS's API portal, and openOV on a line of its own as the fallback,
+"NL: OV-fiets fallback · openOV · CC BY-SA 3.0". See
 [the bikes plan](docs/bikes-catalog-plan.md), "Then: OV-fiets", for the feed,
 the towns and what is left out.
 

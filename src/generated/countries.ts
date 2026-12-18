@@ -642,7 +642,7 @@ export const COUNTRY_ATTRIBUTIONS: Record<CountryCode, string> = {
   XK: "Kosovo: BinBin anonymous app map; city centres from GeoNames",
   BH: "Bahrain: Hopp GBFS",
   DO: "Dominican Republic: Hopp GBFS",
-  NL: "Netherlands: NS OV-fiets GBFS (openOV), CC BY-SA 3.0 NL; Donkey Republic GBFS; felyx GBFS (Cooltra); Check GBFS",
+  NL: "Netherlands: OV-fiets from NS (NS API portal), with openOV's GBFS copy as the fallback, CC BY-SA 3.0 NL; Donkey Republic GBFS; felyx GBFS (Cooltra); Check GBFS",
   LU: "Luxembourg: vel'OH! GBFS (JCDecaux)",
 };
 
@@ -689,5 +689,6 @@ export const COUNTRY_CREDIT_LINKS: readonly { label: string; href: string }[] = 
   { label: "CH/FR/DE/AT/IT/BE/NO/UK/PT/ES/DK/SE/PL/HU/GR/US/CA/AE/IL/NZ/JP/CL/MX/RO/CZ/QA/AU/IE: Lime map", href: "https://www.li.me/" },
   { label: "TR/MK/BA/XK: BinBin map", href: "https://www.binbin.tech/" },
   { label: "CH/DE/AT/IT/BE/NO/UK/PT/DK/LV/PL/HU/GR/CY/UA/US/CA/AE/IL/NZ/JP/CL/MX/RO/CZ/QA/AU/EE/LT/SK/BG/MD/SI/IE/MK/BA/XK: GeoNames · CC BY 4.0", href: "https://www.geonames.org/about.html" },
-  { label: "NL: OV-fiets · openOV · CC BY-SA 3.0", href: "https://creativecommons.org/licenses/by-sa/3.0/nl/" },
+  { label: "NL: OV-fiets · NS", href: "https://apiportal.ns.nl/" },
+  { label: "NL: OV-fiets fallback · openOV · CC BY-SA 3.0", href: "https://creativecommons.org/licenses/by-sa/3.0/nl/" },
 ];

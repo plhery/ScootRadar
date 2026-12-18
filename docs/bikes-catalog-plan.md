@@ -922,7 +922,8 @@ stations, all installed and renting, 287 of them reported within the hour.
   offers them, as in Paris; elsewhere in the Netherlands, it says there is no scooter data and names the nearest
   towns. The landing page lists the countries with scooter towns only, so not the Netherlands, and the counts of
   towns and countries in its title and the map's coverage card are the scooter towns' as before. Its credit is a line
-  of its own, "NL: OV-fiets · openOV · CC BY-SA 3.0". The apps know the country from the version after 1.5.5.
+  of its own, "NL: OV-fiets · openOV · CC BY-SA 3.0"; since NS's own list is read first, "NL: OV-fiets · NS" and
+  "NL: OV-fiets fallback · openOV · CC BY-SA 3.0" (18 December 2026). The apps know the country from the version after 1.5.5.
 
 With a Dutch catalog, Cooltra's (felyx's) and Check's e-bikes, and Lime's Dutch towns (docs/lime-app-map.md), are each
 an entry in it; felyx and Check, held for the release after 1.5.7, are in it since 8 December 2026 ("Then: the seven

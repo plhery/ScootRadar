@@ -1569,6 +1569,13 @@ banned shared scooters, and feeds that were empty when checked.
     15 December and at 23:44 UTC. A daily read of both, scheduled outside the
     repository, compares NS's locations with openOV's 294 of 14 December once
     either lists any.
+  - Back on 17 December 2026: NS listed its locations again from 13:27 UTC
+    (148, then 292 on the 18th, 290 with a place and a count) and openOV's
+    copy was fresh again. On the 18th NS had 290 of openOV's 293 stations by
+    code (99%), none moved more than 200 m; the three missing, Delft Zuid,
+    Duivendrecht and Eindhoven Centraal noordzijde, held no bikes on
+    14 December. The map's credits name NS as the source and openOV as the
+    fallback.
 
 ## Countries not covered yet
 

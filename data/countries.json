@@ -1868,9 +1868,10 @@
       "anchor": [52.16, 5.39],
       "anchorNote": "At Amersfoort, in the middle of the country: the Netherlands has bikes alone on the map, NS's OV-fiets at its railway stations from Groningen to Maastricht, and no scooters.",
       "credits": {
-        "attribution": "Netherlands: NS OV-fiets GBFS (openOV), CC BY-SA 3.0 NL; Donkey Republic GBFS; felyx GBFS (Cooltra); Check GBFS",
+        "attribution": "Netherlands: OV-fiets from NS (NS API portal), with openOV's GBFS copy as the fallback, CC BY-SA 3.0 NL; Donkey Republic GBFS; felyx GBFS (Cooltra); Check GBFS",
         "links": [
-          { "label": "NL: OV-fiets · openOV · CC BY-SA 3.0", "href": "https://creativecommons.org/licenses/by-sa/3.0/nl/" }
+          { "label": "NL: OV-fiets · NS", "href": "https://apiportal.ns.nl/" },
+          { "label": "NL: OV-fiets fallback · openOV · CC BY-SA 3.0", "href": "https://creativecommons.org/licenses/by-sa/3.0/nl/" }
         ]
       }
     },
