@@ -8,9 +8,9 @@ const guide: Guide = {
   title: 'Alugar trotinete elétrica: passo a passo e preços (2026)',
   description: 'Como alugar uma trotinete elétrica em Portugal: Bolt, Lime ou Bird em cada cidade, a app, os 18 anos, a Bolt desde 0,15 €/min, onde andar e estacionar, Lisboa.',
   headline: 'Alugar trotinete elétrica: como funcionam as trotinetes partilhadas, da app ao fim da viagem',
-  lede: 'Para alugar uma trotinete elétrica partilhada em Portugal, descarregue a app do operador, adicione um cartão, leia o código QR do guiador e, no fim, estacione onde a app deixar e tire uma fotografia. Em Lisboa e Oeiras há Bolt, Lime e Bird; no Porto e em Almada, Bird e Lime; em Matosinhos e Coimbra, Bird e Bolt; em Faro, Lime e Bolt; em Santarém, Bolt; e na Maia, em Portimão, Olhão e na Covilhã, Bird. Em Cascais, a Bird está suspensa desde 1 de dezembro de 2026. A Bird e a Bolt só alugam a maiores de 18 anos, e a lei não exige carta de condução, seguro nem capacete. Paga um valor pelo desbloqueio e um preço por minuto, que a app mostra antes de desbloquear: em novembro de 2026, a Bolt anuncia minutos a partir de 0,15 € em Portugal. Ande na ciclovia ou na estrada, pela direita, nunca no passeio. Em Lisboa, o passe Navegante dá minutos grátis, mas a Câmara aprovou a 21 de outubro de 2026 suspender as trotinetes partilhadas: os operadores terão 60 dias para as retirar depois da notificação formal, e a Câmara conta já não as ter no fim de janeiro de 2027.',
+  lede: 'Para alugar uma trotinete elétrica partilhada em Portugal, descarregue a app do operador, adicione um cartão, leia o código QR do guiador e, no fim, estacione onde a app deixar e tire uma fotografia. Em Lisboa, em Oeiras e no Porto há Bolt, Lime e Bird; em Almada, Bird e Lime; em Matosinhos e Coimbra, Bird e Bolt; em Faro, Lime e Bolt; em Santarém, Bolt; e na Maia, em Portimão, Olhão e na Covilhã, Bird. Em Cascais, a Bird está suspensa desde 1 de dezembro de 2026. A Bird e a Bolt só alugam a maiores de 18 anos, e a lei não exige carta de condução, seguro nem capacete. Paga um valor pelo desbloqueio e um preço por minuto, que a app mostra antes de desbloquear: em novembro de 2026, a Bolt anuncia minutos a partir de 0,15 € em Portugal. Ande na ciclovia ou na estrada, pela direita, nunca no passeio. Em Lisboa, o passe Navegante dá minutos grátis, mas a Câmara aprovou a 21 de outubro de 2026 suspender as trotinetes partilhadas: os operadores terão 60 dias para as retirar depois da notificação formal, e a Câmara conta já não as ter no fim de janeiro de 2027.',
   published: '2026-10-13',
-  updated: '2026-12-06',
+  updated: '2026-12-18',
   sections: [
     {
       heading: 'Como alugar uma trotinete elétrica, passo a passo',
@@ -60,7 +60,7 @@ const guide: Guide = {
             head: ['Onde', 'Operadores', 'O que saber'],
             rows: [
               ['Lisboa', 'Bolt, Lime e Bird', 'A viagem só termina num hotspot; 20 km/h no máximo; minutos grátis com o Navegante; a Câmara aprovou a 21 de outubro de 2026 suspendê-las e conta que saiam até ao fim de janeiro de 2027'],
-              ['Porto', 'Bird e Lime', 'A viagem só termina num ponto de partilha, marcado a azul no chão'],
+              ['Porto', 'Bolt, Lime e Bird', 'A viagem só termina num ponto de partilha, marcado a azul no chão'],
               ['Matosinhos', 'Bird e Bolt', 'As duas têm licença da Câmara desde 2024; o regulamento municipal de 2022 só permite alugar das 6h00 às 22h00'],
               ['Oeiras', 'Bird, Lime e Bolt', 'A viagem só começa e acaba num ponto move sinalizado'],
               ['Almada e Costa da Caparica', 'Bird e Lime', 'Siga as zonas do mapa da app'],
@@ -162,7 +162,7 @@ const guide: Guide = {
     },
     {
       question: 'Qual é a melhor app para alugar trotinetes?',
-      answer: 'A que tiver uma trotinete perto de si: em Lisboa há três operadores, no Porto dois e, nas outras cidades, sobretudo a Bird. Ter duas apps instaladas, com cartão, poupa caminhadas.',
+      answer: 'A que tiver uma trotinete perto de si: em Lisboa e no Porto há três operadores e, nas outras cidades, sobretudo a Bird. Ter duas apps instaladas, com cartão, poupa caminhadas.',
     },
     {
       question: 'Posso andar de trotinete partilhada no passeio?',

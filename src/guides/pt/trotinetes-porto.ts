@@ -5,30 +5,31 @@ const guide: Guide = {
   slug: 'trotinetes-porto',
   topic: 'porto',
   name: 'Trotinetes no Porto',
-  title: 'Trotinetes partilhadas no Porto 2026: Bird, Lime e regras',
-  description: 'Bird e Lime no Porto: a viagem acaba sempre num ponto de partilha azul; proibido andar em passeios, ruas pedonais e no tabuleiro superior da Ponte Luís I.',
-  headline: 'Trotinetes no Porto: Bird e Lime, onde pode andar e onde estacionar',
-  lede: 'Pode alugar trotinetes no Porto à Bird e à Lime, as duas empresas licenciadas pela Câmara em 2025; ambas têm também bicicletas elétricas na mesma app. A app mostra o preço antes de desbloquear. A viagem termina sempre num ponto de partilha, marcado a azul no chão, e é proibido andar em passeios, praças, ruas pedonais, corredores BUS e no tabuleiro superior da Ponte Luís I. Desde novembro de 2025, o serviço pode funcionar 24 horas por dia.',
+  title: 'Trotinetes partilhadas no Porto 2026: Bird, Bolt e Lime',
+  description: 'Bird, Bolt e Lime no Porto: a viagem acaba sempre num ponto de partilha azul; proibido andar em passeios, ruas pedonais e no tabuleiro superior da Ponte Luís I.',
+  headline: 'Trotinetes no Porto: Bird, Bolt e Lime, onde pode andar e onde estacionar',
+  lede: 'Pode alugar trotinetes no Porto à Bird e à Lime, as duas empresas licenciadas pela Câmara em 2025, e à Bolt, com licença própria desde 2022; a Bird e a Lime têm também bicicletas elétricas na mesma app. A app mostra o preço antes de desbloquear. A viagem termina sempre num ponto de partilha, marcado a azul no chão, e é proibido andar em passeios, praças, ruas pedonais, corredores BUS e no tabuleiro superior da Ponte Luís I. Desde novembro de 2025, o serviço pode funcionar 24 horas por dia.',
   published: '2026-10-13',
-  updated: '2026-10-26',
+  updated: '2026-12-18',
   city: 'pt:Porto',
   sections: [
     {
       heading: 'Que empresas têm trotinetes partilhadas no Porto?',
       blocks: [
         'Na hasta pública de maio de 2025 havia duas licenças e só duas concorrentes, a **Bird** e a **Lime**. Cada licença é válida por cinco anos, não é renovável e dá direito a 700 veículos (até 900 com acordo escrito do Município), pelo menos 40% deles bicicletas elétricas.',
-        'A Bird está no Porto desde o arranque do serviço, em 2020; a Lime começou em setembro de 2025, com 700 trotinetes e bicicletas. A Bolt teve trotinetes no Porto a partir de 2022; a 13 de outubro de 2026 não as incluía na página do Porto, mas a 25 o nosso mapa mostrava cerca de 550.',
+        'A Bird está no Porto desde o arranque do serviço, em 2020; a Lime começou em setembro de 2025, com 700 trotinetes e bicicletas. A **Bolt** não concorreu em 2025: tem uma licença própria de cinco anos, ganha numa hasta pública em 2022, e trotinetes no Porto desde o verão desse ano.',
         {
           table: {
             caption: 'Trotinetes partilhadas no Porto: operadores e preços (13 de outubro de 2026)',
             head: ['Operador', 'Desbloqueio', 'Por minuto', '10 / 20 minutos', 'No nosso mapa'],
             rows: [
               ['Bird', 'Não publicado', 'Não publicado', 'Preço na app', 'Sim: cerca de 480 trotinetes'],
+              ['Bolt', 'Não publicado', 'Não publicado', 'Preço na app', 'Sim'],
               ['Lime', 'Não publicado', 'Não publicado', 'Preço na app', 'Sim, desde 26 de outubro de 2026'],
             ],
           },
         },
-        'O ScootRadar mostra as trotinetes da Bird, com a bateria de cada uma: cerca de 480 no [mapa do Porto](map:pt:Porto) a 13 de outubro de 2026, livres naquele momento, numa área que entra por Matosinhos. Desde 26 de outubro, o mapa mostra também as da Lime, com a bateria: cerca de 430 na última contagem, às 22h27 de 25 de outubro, que não se somam às da Bird. Se ampliar o mapa, vê também os 230 pontos de partilha da Câmara Municipal do Porto. Nunca alugou uma trotinete? Veja [como alugar uma trotinete elétrica](guide:how-to-rent).',
+        'O ScootRadar mostra as trotinetes da Bird, com a bateria de cada uma: cerca de 480 no [mapa do Porto](map:pt:Porto) a 13 de outubro de 2026, livres naquele momento, numa área que entra por Matosinhos. Desde 26 de outubro, o mapa mostra também as da Lime, com a bateria: cerca de 430 na última contagem, às 22h27 de 25 de outubro, que não se somam às da Bird. O mapa mostra também as da Bolt, com a bateria, numa área que entra por Matosinhos. Se ampliar o mapa, vê também os 230 pontos de partilha da Câmara Municipal do Porto. Nunca alugou uma trotinete? Veja [como alugar uma trotinete elétrica](guide:how-to-rent).',
       ],
     },
     {
@@ -164,6 +165,9 @@ const guide: Guide = {
     { title: 'Câmara do Porto: arranque do serviço (maio de 2020)', url: 'https://www.porto.pt/pt/noticia/regime-de-partilha-de-trotinetas-e-bicicletas-entra-amanha-em-funcionamento' },
     { title: 'Echo Boomer: as licenças da Bird e da Lime (agosto de 2025)', url: 'https://echoboomer.pt/?p=265398' },
     { title: 'Echo Boomer: a Lime estreia-se no Porto (setembro de 2025)', url: 'https://echoboomer.pt/lime-estreia-porto-700-trotinetes-bicicletas/' },
+    { title: 'Câmara do Porto: a Bolt ganha uma licença de cinco anos para 700 veículos (13 de maio de 2022, em inglês)', url: 'https://porto.pt/en/news/bolt-invests-in-a-700-vehicles-fleet-in-the-city-for-the-next-five-years' },
+    { title: 'Marketeer: as trotinetes da Bolt já circulam no Porto (agosto de 2022)', url: 'https://marketeer.sapo.pt/trotinetes-da-bolt-ja-circulam-no-porto/' },
+    { title: 'ECO/Lusa: a Bird e a Lime, únicas concorrentes; os 700 veículos da Bolt fora da hasta (26 de maio de 2025)', url: 'https://eco.sapo.pt/2025/05/26/bird-e-lime-vao-disponibilizar-pelo-menos-1-400-bicicletas-e-trotinetes-no-porto/' },
     { title: 'Observador/Lusa: Pedro Duarte e as trotinetes (4 de setembro de 2026)', url: 'https://observador.pt/2026/09/04/trotinetes-sao-um-problema-e-pedro-duarte-prefere-promover-bicicletas-no-porto/' },
     { title: 'Notícias ao Minuto/Lusa: o estudo da Câmara (abril de 2026)', url: 'https://www.noticiasaominuto.com/pais/2976749/camara-do-porto-vai-fazer-estudo-sobre-utilizacao-e-acidentes-com-trotinetes' },
     { title: 'Sábado/Lusa: Gaia e outros municípios sem trotinetes (agosto de 2026)', url: 'https://www.sabado.pt/portugal/detalhe/municipios-acabam-com-trotinetes-mas-empresas-defendem-que-se-tem-adaptado-as-regras' },
