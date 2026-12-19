@@ -500,7 +500,13 @@ Bolt and Lime publish no Italian feed; Lime's Catania scooters come from its
   58 manifests answered 503 ("Required Feed 'source-voi-koeln' is missing")
   or 500. The cache changed nothing in how it reads them; Sentry groups
   these stops as SCOOTRADAR-CACHE-5V. All twelve expired together again on
-  8 November from about 21:42 UTC, for 54 minutes. Voi publishes no public feed of its own for
+  8 November from about 21:42 UTC, for 54 minutes. In the week of
+  14 December 2026 the platform failed three times, and its token server
+  with it: on the 15th from about 13:54 to 15:09 UTC and on the 17th from
+  10:24 to 12:54 its feeds answered 404, and on the 17th its token server 503
+  too; on Saturday the 19th its token server answered 503 from 04:04 UTC and
+  its feeds 404 from 04:41, eleven of the twelve expired, and all were back
+  between 06:03 and 06:16, at the same addresses each time. Voi publishes no public feed of its own for
   these towns to fall back on: on 9 November 2026 MobilityData's registry
   listed Voi's own GBFS in Belgium and France only, and in Germany MobiData
   BW's eight Baden-Württemberg towns; Mobidrom's combined bundle stops with
