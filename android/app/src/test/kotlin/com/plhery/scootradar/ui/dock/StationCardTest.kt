@@ -1,11 +1,16 @@
 package com.plhery.scootradar.ui.dock
 
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.Density
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.scootradar.FakeLocationManager
 import com.plhery.scootradar.RecordingAnalytics
@@ -17,6 +22,7 @@ import com.plhery.scootradar.core.model.GeoPoint
 import com.plhery.scootradar.core.model.MapRegion
 import com.plhery.scootradar.core.model.ScooterBikeStation
 import com.plhery.scootradar.core.model.ScooterLanguage
+import com.plhery.scootradar.core.model.ScooterLanguageChoice
 import com.plhery.scootradar.core.model.ScooterResponse
 import com.plhery.scootradar.core.model.ScooterVehicleKinds
 import com.plhery.scootradar.core.model.localized
@@ -32,6 +38,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.util.Locale
 
@@ -112,8 +119,70 @@ class StationCardTest {
         compose.onNodeWithContentDescription(localized("Directions")).assertExists()
     }
 
-    /** The screen with the station's card open, close up, the rider located 100 m from it. */
-    private fun showCard(target: ScooterBikeStation): ScooterMapController {
+    /**
+     * On a 360 dp phone, the smallest Android draws for, a third of the card left "cargo bikes among them" no room on
+     * one line even at 0.8 of its size: "cargo bikes am…". In every language each label of the station's three figures
+     * now shows whole, on two lines at most, broken between words, and no taller than its cell; one that fits on one
+     * line stays on one.
+     */
+    @Test
+    @Config(qualifiers = "w360dp-h640dp-xhdpi")
+    fun eachLabelOfThreeFiguresShowsWholeOnTheSmallestPhone() {
+        val lines = labelLines(fontScale = 1f)
+        // In English the cargo bikes' label takes two lines, the other two one.
+        assertEquals(2, lines["en cargo bikes among them"])
+        assertEquals(1, lines["en bikes to rent (bike station)"])
+        assertEquals(1, lines["en places to return (bike station)"])
+    }
+
+    /**
+     * With text 1.3 times larger, the largest before the figures go one under the other (TextSize.isAccessibility), two
+     * lines left "bicicletas de carga entr…": each label shows whole on three at most.
+     */
+    @Test
+    @Config(qualifiers = "w360dp-h640dp-xhdpi")
+    fun eachLabelOfThreeFiguresShowsWholeWithLargerText() {
+        labelLines(fontScale = 1.3f)
+    }
+
+    /**
+     * The lines of each label of a station's three figures, its bikes to rent, its cargo bikes and its places, by
+     * language and key, once none in any language is cut short, broken mid-word or taller than its cell.
+     */
+    private fun labelLines(fontScale: Float): Map<String, Int> {
+        val model = showCard(station.copy(ebikes = 0, cargo = 2, docks = 6), fontScale)
+        val keys = listOf("bikes to rent (bike station)", "cargo bikes among them", "places to return (bike station)")
+        val lines = mutableMapOf<String, Int>()
+        val cut = mutableListOf<String>()
+        for (language in ScooterLanguage.entries) {
+            compose.runOnIdle { model.setLanguageChoice(ScooterLanguageChoice.Language(language)) }
+            compose.waitForIdle()
+            for (key in keys) {
+                val label = localized(key)
+                val results = mutableListOf<TextLayoutResult>()
+                compose.onNodeWithText(label, useUnmergedTree = true).fetchSemanticsNode()
+                    .config[SemanticsActions.GetTextLayoutResult].action?.invoke(results)
+                val layout = results.single()
+                val text = layout.layoutInput.text.text
+                val broken = (0 until layout.lineCount - 1).any { line ->
+                    val end = layout.getLineEnd(line)
+                    end in 1 until text.length && text[end - 1].isLetterOrDigit() && text[end].isLetterOrDigit()
+                }
+                val short = layout.multiParagraph.didExceedMaxLines || (0 until layout.lineCount).any { layout.isLineEllipsized(it) }
+                val clipped = layout.multiParagraph.height > layout.size.height + 1
+                if (short || clipped || broken) {
+                    val how = listOfNotNull("with …".takeIf { short }, "at the bottom".takeIf { clipped }, "mid-word".takeIf { broken })
+                    cut += "${language.rawValue}: \"$label\" cut ${how.joinToString(" and ")}"
+                }
+                lines["${language.rawValue} $key"] = layout.lineCount
+            }
+        }
+        assertEquals(emptyList<String>(), cut)
+        return lines
+    }
+
+    /** The screen with the station's card open, close up, the rider located 100 m from it, its text [fontScale] times larger. */
+    private fun showCard(target: ScooterBikeStation, fontScale: Float = 1f): ScooterMapController {
         val docked = scooter(id = "b1", provider = "lime", latitude = target.latitude, longitude = target.longitude)
             .copy(vehicleType = "ebike", stationID = target.id)
         val model = controllers.make(
@@ -126,7 +195,12 @@ class StationCardTest {
         assertTrue(controllers.waitUntil { model.lastUpdated.value != null && !model.isLoading.value })
         model.selectStation(target.id)
         assertEquals(target.id, model.selectedStationID.value)
-        compose.setContent { ScooterMapScreen(controller = model, map = {}, analytics = analytics.analytics) }
+        compose.setContent {
+            val density = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(density.density, density.fontScale * fontScale)) {
+                ScooterMapScreen(controller = model, map = {}, analytics = analytics.analytics)
+            }
+        }
         compose.waitForIdle()
         return model
     }

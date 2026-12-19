@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.text.modifiers.TextAutoSizeLayoutScope
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -35,7 +36,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.layout.IntrinsicMeasurable
+import androidx.compose.ui.layout.IntrinsicMeasureScope
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.Measurable
+import androidx.compose.ui.layout.MeasurePolicy
+import androidx.compose.ui.layout.MeasureResult
+import androidx.compose.ui.layout.MeasureScope
 import androidx.compose.ui.layout.Placeable
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
@@ -51,11 +58,15 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.plhery.scootradar.core.IosMotion
@@ -101,7 +112,9 @@ import com.plhery.scootradar.ui.theme.oneLineShrinkingTo
 import com.plhery.scootradar.ui.theme.scootColors
 import com.plhery.scootradar.ui.theme.weight
 import kotlinx.coroutines.launch
+import kotlin.math.ceil
 import kotlin.math.max
+import kotlin.math.min
 import kotlin.math.roundToInt
 
 // ScooterCard, CardFigureRow, CardFigureCell, CardStatusLine, DirectionsButton and WalkNoteRow in
@@ -452,16 +465,7 @@ internal fun CardFigureCell(
         }
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
             symbol?.let { SymbolIcon(it, textSymbolSize(11.5f), tint ?: colors.dockQuiet) }
-            // With text larger than standard, two lines rather than "de dista…"; at the standard size it shrinks a little.
-            Text(
-                figure.label,
-                style = label,
-                color = colors.dockQuiet,
-                maxLines = if (TextSize.isAboveLarge) 2 else 1,
-                overflow = TextOverflow.Ellipsis,
-                autoSize = shrinking(label, 0.8f),
-                modifier = Modifier.weight(1f, fill = false),
-            )
+            FigureLabel(figure.label, label, colors.dockQuiet, Modifier.weight(1f, fill = false))
             if (opensMenu) {
                 // `.imageScale(.small)`.
                 SymbolIcon(Symbols.unfold, textSymbolSize(11.5f) * 0.8f, colors.dockQuiet)
@@ -473,6 +477,129 @@ internal fun CardFigureCell(
 /** `.minimumScaleFactor(_:)`: the style's size, or down to `factor` of it where the line would not fit. */
 private fun shrinking(style: TextStyle, factor: Float): TextAutoSize =
     TextAutoSize.StepBased(minFontSize = style.fontSize * factor, maxFontSize = style.fontSize, stepSize = 0.25.sp)
+
+/**
+ * What a figure measures, under it. At the standard text size it keeps to one line, a little smaller where it would
+ * not fit, as on the iPhone; where even that would cut it short, as "cargo bikes among them" in a third of a 360 dp
+ * phone's card ("cargo bikes am…"), it goes on two lines, broken between words. With text larger than standard, up
+ * to three lines first rather than "de dista…", then smaller: at 1.3 times the text, Android's largest before the
+ * figures go one under the other, two left "bicicletas de carga entr…". Asked ahead how tall it is, as the row asks to
+ * make its cells as tall as the tallest, it answers with the lines and size it is drawn at, not those of its full size.
+ */
+@Composable
+private fun FigureLabel(text: String, style: TextStyle, color: Color, modifier: Modifier = Modifier) {
+    val larger = TextSize.isAboveLarge
+    val sizing = FigureLabelSizing(style.fontSize, oneLineFirst = !larger, lines = if (larger) 3 else 2)
+    val measurer = rememberTextMeasurer(cacheSize = 16)
+    val measurePolicy = remember(text, style, sizing, measurer) { FigureLabelMeasure(AnnotatedString(text), style, sizing, measurer) }
+    Layout(
+        content = {
+            Text(
+                text,
+                style = style,
+                color = color,
+                maxLines = sizing.lines,
+                overflow = TextOverflow.Ellipsis,
+                autoSize = sizing,
+            )
+        },
+        modifier = modifier,
+        measurePolicy = measurePolicy,
+    )
+}
+
+/**
+ * The size a figure's label is drawn at (FigureLabel): its own, or down to 0.8 of it, in steps of a quarter point, the
+ * largest at which, in order, it fits on one line (at the standard text size only), on its [lines] broken between
+ * words, on them at all; the smallest, cut short, where none does.
+ */
+private data class FigureLabelSizing(val largest: TextUnit, val oneLineFirst: Boolean, val lines: Int) : TextAutoSize {
+    override fun TextAutoSizeLayoutScope.getFontSize(constraints: Constraints, text: AnnotatedString): TextUnit =
+        size { performLayout(constraints, text, it) }
+
+    /** The size, [layout] laying the label out at a size given. */
+    fun size(layout: (TextUnit) -> TextLayoutResult): TextUnit {
+        if (oneLineFirst) largestFitting(layout) { it.lineCount == 1 && it.whole() }?.let { return it }
+        largestFitting(layout) { it.whole() && it.betweenWords() }?.let { return it }
+        largestFitting(layout) { it.whole() }?.let { return it }
+        return largest * SHRINK
+    }
+
+    private fun largestFitting(layout: (TextUnit) -> TextLayoutResult, fits: (TextLayoutResult) -> Boolean): TextUnit? {
+        val smallest = largest.value * SHRINK
+        // The last step is the label's own size.
+        val steps = ceil((largest.value - smallest) / STEP).toInt()
+        fun at(step: Int): TextUnit = min(smallest + step * STEP, largest.value).sp
+        if (fits(layout(at(steps)))) return at(steps)
+        if (!fits(layout(at(0)))) return null
+        var low = 0
+        var high = steps
+        while (high - low > 1) {
+            val middle = (low + high) / 2
+            if (fits(layout(at(middle)))) low = middle else high = middle
+        }
+        return at(low)
+    }
+
+    /** Not cut short with "…". */
+    private fun TextLayoutResult.whole(): Boolean = lineCount == 0 || !isLineEllipsized(lineCount - 1)
+
+    /** No word broken across two lines: none ends between two letters or digits. */
+    private fun TextLayoutResult.betweenWords(): Boolean {
+        val text = layoutInput.text.text
+        return (0 until lineCount - 1).none { line ->
+            val end = getLineEnd(line)
+            end in 1 until text.length && text[end - 1].isLetterOrDigit() && text[end].isLetterOrDigit()
+        }
+    }
+
+    companion object {
+        private const val SHRINK = 0.8f
+        private const val STEP = 0.25f
+    }
+}
+
+/**
+ * FigureLabel's measure: its text as laid out, and its height, asked ahead, that of the size and lines FigureLabelSizing
+ * gives it at that width. Text's own answers with its full size, so a label that fits on one line only a little smaller
+ * would make the row a line taller than what it draws.
+ */
+private class FigureLabelMeasure(
+    private val text: AnnotatedString,
+    private val style: TextStyle,
+    private val sizing: FigureLabelSizing,
+    private val measurer: TextMeasurer,
+) : MeasurePolicy {
+    override fun MeasureScope.measure(measurables: List<Measurable>, constraints: Constraints): MeasureResult {
+        val placeable = measurables.single().measure(constraints)
+        return layout(placeable.width, placeable.height) { placeable.place(0, 0) }
+    }
+
+    override fun IntrinsicMeasureScope.minIntrinsicWidth(measurables: List<IntrinsicMeasurable>, height: Int): Int =
+        measurables.single().minIntrinsicWidth(height)
+
+    override fun IntrinsicMeasureScope.maxIntrinsicWidth(measurables: List<IntrinsicMeasurable>, height: Int): Int =
+        measurables.single().maxIntrinsicWidth(height)
+
+    override fun IntrinsicMeasureScope.minIntrinsicHeight(measurables: List<IntrinsicMeasurable>, width: Int): Int = height(width)
+
+    override fun IntrinsicMeasureScope.maxIntrinsicHeight(measurables: List<IntrinsicMeasurable>, width: Int): Int = height(width)
+
+    private fun IntrinsicMeasureScope.height(width: Int): Int {
+        val layout = { size: TextUnit ->
+            measurer.measure(
+                text,
+                style.copy(fontSize = size),
+                overflow = TextOverflow.Ellipsis,
+                maxLines = sizing.lines,
+                constraints = Constraints(maxWidth = width),
+                layoutDirection = layoutDirection,
+                density = this,
+            )
+        }
+        return layout(sizing.size(layout)).size.height
+    }
+}
 
 /** The price of a ride of the chosen length. The cell is the menu that changes the length. */
 @Composable
