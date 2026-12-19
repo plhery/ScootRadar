@@ -2171,7 +2171,6 @@ private struct CardFigureCell: View {
     var symbol: String? = nil
     /// The cell opens a menu: its label says so with a small mark.
     var opensMenu = false
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private static let shape = RoundedRectangle(cornerRadius: 16, style: .continuous)
 
@@ -2204,12 +2203,7 @@ private struct CardFigureCell: View {
                         .foregroundStyle(tint ?? ScooterPalette.dockQuiet)
                         .accessibilityHidden(true)
                 }
-                // With text larger than standard, two lines rather than
-                // "de dista…"; at the standard size it shrinks a little.
-                Text(figure.label)
-                    .monospacedDigit()
-                    .lineLimit(dynamicTypeSize > .large ? 2 : 1)
-                    .minimumScaleFactor(0.8)
+                CardFigureLabel(text: figure.label)
                 if opensMenu {
                     Image(systemName: "chevron.up.chevron.down")
                         .imageScale(.small)
@@ -2225,6 +2219,111 @@ private struct CardFigureCell: View {
         .overlay {
             Self.shape.strokeBorder(ScooterPalette.dockHairline, lineWidth: 1)
         }
+    }
+}
+
+/// What a figure measures, under it (the Android app's FigureLabel). At the
+/// standard text size it keeps to one line, a little smaller where it would not
+/// fit, down to 0.8 of its size in quarter-point steps; where even that would
+/// cut it short, as "cargo bikes among them" in a third of a station's card
+/// ("cargo bikes among t…" on the widest phone), it goes on two lines, broken
+/// between words, at the largest of those sizes at which they hold it. With
+/// text larger than standard, up to three lines first, then smaller: two left
+/// "bicicletas de carga entre…". Where nothing holds it, as a word wider than
+/// the cell, it is drawn at 0.8 of its size on as many lines as it takes, never
+/// cut short. Its height is that of the lines drawn, at the size drawn, and the
+/// row's cells are as tall as the tallest (CardFigureRow).
+struct CardFigureLabel: View {
+    let text: String
+    /// The size of the dock's caption (designFont(11.5, relativeTo: .caption2)).
+    @ScaledMetric(relativeTo: .caption2) private var ownSize: CGFloat = 11.5
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    /// One way to draw the label: on up to `lines` lines at `size`.
+    private struct Way: Hashable {
+        let lines: Int
+        let size: CGFloat
+    }
+
+    /// The ways tried, in order: at the standard text size, on one line, then
+    /// on two; with larger text, on three. Each at the label's own size, then
+    /// down a quarter point at a time to 0.8 of it.
+    private static func ways(from size: CGFloat, larger: Bool) -> [Way] {
+        let smallest = size * 0.8
+        let sizes = Array(stride(from: size, to: smallest, by: -0.25)) + [smallest]
+        return (larger ? [3] : [1, 2]).flatMap { lines in sizes.map { Way(lines: lines, size: $0) } }
+    }
+
+    var body: some View {
+        // ViewThatFits draws the first whose ideal width fits: a line's is its
+        // length, and FigureLabelLines's the narrowest that holds it.
+        ViewThatFits(in: .horizontal) {
+            ForEach(Self.ways(from: ownSize, larger: dynamicTypeSize > .large), id: \.self) { way in
+                if way.lines == 1 {
+                    label(way.size).lineLimit(1)
+                } else {
+                    FigureLabelLines(lines: way.lines) {
+                        label(way.size).lineLimit(nil)
+                        // Its words one a line: as wide as the longest.
+                        Text(text.split(separator: " ").joined(separator: "\n"))
+                            .font(.system(size: way.size, weight: .medium))
+                            .monospacedDigit()
+                            .lineLimit(nil)
+                            .hidden()
+                            .accessibilityHidden(true)
+                    }
+                }
+            }
+            label(ownSize * 0.8).lineLimit(nil)
+        }
+    }
+
+    private func label(_ size: CGFloat) -> Text {
+        Text(text)
+            .font(.system(size: size, weight: .medium))
+            .monospacedDigit()
+    }
+}
+
+/// A figure's label at one size on up to `lines` lines, broken between words
+/// (CardFigureLabel): its first subview, with its words one a line, hidden,
+/// after it. Its ideal width, which ViewThatFits holds against the room it has,
+/// is the narrowest at which the label takes no more lines, and no narrower
+/// than its longest word, so that none is broken; at any width from it the
+/// label wraps on as many lines or fewer.
+struct FigureLabelLines: Layout {
+    let lines: Int
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard proposal.width == nil, subviews.count == 2 else {
+            return subviews.first?.sizeThatFits(proposal) ?? .zero
+        }
+        return subviews[0].sizeThatFits(ProposedViewSize(width: narrowestWidth(subviews), height: nil))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        for subview in subviews {
+            subview.place(at: bounds.origin, proposal: ProposedViewSize(bounds.size))
+        }
+    }
+
+    /// Within a quarter point, found by halving between the longest word and
+    /// the whole label on one line.
+    private func narrowestWidth(_ subviews: Subviews) -> CGFloat {
+        let label = subviews[0]
+        let line = label.sizeThatFits(.unspecified)
+        let longestWord = subviews[1].sizeThatFits(.unspecified).width
+        func holds(_ width: CGFloat) -> Bool {
+            label.sizeThatFits(ProposedViewSize(width: width, height: nil)).height < line.height * (CGFloat(lines) + 0.5)
+        }
+        guard longestWord < line.width, !holds(longestWord) else { return longestWord }
+        var narrow = longestWord
+        var wide = line.width
+        while wide - narrow > 0.25 {
+            let middle = (narrow + wide) / 2
+            if holds(middle) { wide = middle } else { narrow = middle }
+        }
+        return wide
     }
 }
 

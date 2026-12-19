@@ -6417,6 +6417,75 @@ extension ScooterMapModelTests {
         XCTAssertEqual(size(across: 266), CGSize(width: 266, height: 60 + 8 + 40))
     }
 
+    /// A figure's label in a third of a 375 pt phone's card, as the Android app's at 360 dp: on one line, a little
+    /// smaller where it must, wherever 0.8 of its size fits; on two, broken between words, where that would still cut
+    /// it short, as "cargo bikes among them" ("cargo bikes among t…" even on the widest phone) and "bicicletas de
+    /// carga entre elas"; with text larger than standard, on up to three, then on as many as it takes rather than
+    /// "bicicletas de carga entre…". A row of them is as tall as the lines drawn. Every language's labels follow.
+    func testACardsFigureLabelGoesOnTwoLinesOnlyWhereOneLineWouldCutIt() throws {
+        // A 375 pt phone's card gives its figures 321 pt: a third of that, less the cell's 22 pt of padding.
+        let width: CGFloat = (321 - 2 * 8) / 3 - 22
+        func size(_ view: some View, _ textSize: DynamicTypeSize = .large) -> CGSize {
+            let renderer = ImageRenderer(content: view.environment(\.dynamicTypeSize, textSize))
+            renderer.scale = 3
+            return renderer.uiImage?.size ?? .zero
+        }
+        func height(_ label: String, _ textSize: DynamicTypeSize = .large) -> CGFloat {
+            size(CardFigureLabel(text: label).frame(width: width), textSize).height
+        }
+        // A line at the label's own size, the dock's caption (11.5 pt scaled as a caption2), and at 0.8 of it.
+        let line = height("away")
+        let largestLine = height("away", .xxxLarge)
+        XCTAssertGreaterThan(largestLine, line * 1.4)
+        let smallest = 0.8 * UIFontMetrics(forTextStyle: .caption2).scaledValue(
+            for: 11.5,
+            compatibleWith: UITraitCollection(preferredContentSizeCategory: .large)
+        )
+        let smallestLine = size(Text("away").font(.system(size: smallest, weight: .medium)).fixedSize()).height
+
+        let cargo = "cargo bikes among them"
+        let portuguese = try XCTUnwrap(Bundle.main.path(forResource: "pt", ofType: "lproj").flatMap(Bundle.init(path:)))
+        let carga = portuguese.localizedString(forKey: cargo, value: nil, table: nil)
+        XCTAssertEqual(carga, "bicicletas de carga entre elas")
+        for label in [cargo, carga] {
+            XCTAssertGreaterThan(height(label), smallestLine * 1.5, label)
+            XCTAssertLessThanOrEqual(height(label), line * 2 + 1, label)
+            XCTAssertGreaterThan(height(label, .xxxLarge), largestLine * 2.2, label)
+        }
+        // One line at its own size, and one a little smaller, as tall as that line.
+        XCTAssertEqual(height("bikes to rent"), line, accuracy: 0.5)
+        XCTAssertLessThan(height("places to return"), line - 0.5)
+        XCTAssertGreaterThanOrEqual(height("places to return"), smallestLine - 0.5)
+
+        // A station's row of three, each with a cell's padding.
+        let row = size(CardFigureRow {
+            ForEach(["bikes to rent", cargo, "places to return"], id: \.self) { label in
+                CardFigureLabel(text: label).padding(EdgeInsets(top: 0, leading: 12, bottom: 0, trailing: 10))
+            }
+        }.frame(width: 321))
+        XCTAssertEqual(row.height, height(cargo), accuracy: 0.5)
+
+        let keys = [
+            "bike to rent", "bikes to rent", "e-bike to rent", "e-bikes to rent", "of them electric",
+            "cargo bike among them", "cargo bikes among them", "place to return", "places to return",
+            "leave it at the spot", "battery", "range", "away", "on foot", "Pedal bike",
+        ]
+        for language in ScooterLanguage.allCases {
+            let strings = try XCTUnwrap(
+                Bundle.main.path(forResource: language.rawValue, ofType: "lproj").flatMap(Bundle.init(path:))
+            )
+            for key in keys {
+                let label = strings.localizedString(forKey: key, value: nil, table: nil)
+                let length = size(Text(label).font(.system(size: smallest, weight: .medium)).monospacedDigit().fixedSize()).width
+                if length <= width {
+                    XCTAssertLessThanOrEqual(height(label), line + 0.5, "\(language.rawValue): \(label)")
+                } else {
+                    XCTAssertGreaterThan(height(label), smallestLine * 1.5, "\(language.rawValue): \(label)")
+                }
+            }
+        }
+    }
+
     /// The keyboard's frame, turned into the window's coordinates, limits the
     /// search only when it covers the window's bottom.
     func testTheSearchEndsAboveOnlyAKeyboardThatCoversTheWindowsBottom() {
