@@ -1548,13 +1548,17 @@ banned shared scooters, and feeds that were empty when checked.
     hosts no longer resolve.
 
 - **Netherlands** ([bikes plan](bikes-catalog-plan.md#then-ov-fiets)):
-  OV-fiets is down. openOV, whose copy of NS's station counts is its only
-  public feed, has served its station documents empty (HTTP 200, 0 bytes)
-  since 6 December 2026. Its discovery still names the same files, which it
-  rewrites every few minutes, empty. The entry stays: the map says OV-fiets
-  is not sharing data, and its bikes come back on their own when openOV's
-  documents do. Donkey Republic's four feeds are not affected.
-  - Nothing else replaces it yet. The file openOV's GBFS is made from,
+  OV-fiets is back since 13:27 UTC on 17 December 2026, read from NS's own
+  list first and openOV's copy as the fallback (last point). The map showed
+  none of its bikes from about 12:00 UTC on 14 December until then: the feed
+  expired for 73 hours, while NS listed no location and openOV's copy stood
+  still, both on their side. The entry stays until NS's list has been read
+  for a week, to 24 December, then goes. Before, openOV, whose copy of NS's
+  station counts was its only public feed, served its station documents
+  empty (HTTP 200, 0 bytes) from 6 December 2026, while its discovery still
+  named the same files, rewritten every few minutes, empty. Donkey
+  Republic's four feeds were not affected.
+  - Nothing else replaced it at first. The file openOV's GBFS is made from,
     `fiets.openov.nl/locaties.json`, is live (on 8 December 288 of its 310
     places had been read within the minute, with 14,086 bikes), but it names
     no licence, and openOV's list of datasets leaves it out. MobilityData's
