@@ -2629,7 +2629,10 @@ enum RidePriceFormatter {
 }
 
 /// The small, quiet tag beside a heading or a name: "Beta" beside Vehicles in the filters, "E-bike" or "Bike"
-/// beside a bike's app on its card.
+/// beside a bike's app on its card. It is never cut short: what stands beside it gives way, as the name does on
+/// Android's card. A stack offers the less flexible of two texts half its width first, and the card lays its title
+/// out at the width it asks for, so a tag wider than the name beside it was cut by what it lacked of that half:
+/// a Lyft e-bike's card in New York read "Lyft E-b…" with room beside it (20 December 2026).
 struct QuietTag: View {
     let text: String
     let foreground: Color
@@ -2643,6 +2646,7 @@ struct QuietTag: View {
             .padding(.horizontal, 6)
             .padding(.vertical, 1)
             .overlay(Capsule().strokeBorder(border, lineWidth: 1))
+            .fixedSize()
     }
 }
 

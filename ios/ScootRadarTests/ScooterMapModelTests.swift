@@ -6486,6 +6486,53 @@ extension ScooterMapModelTests {
         }
     }
 
+    /// A bike's kind beside the app's name on its card is never cut short, however short the name. The card lays its
+    /// title out at the width it asks for, and a stack offers the less flexible of two texts half of it first: a tag
+    /// wider than the name beside it was cut by what it lacked, and a Lyft e-bike's card in New York read
+    /// "Lyft E-b…" with room beside it (20 December 2026).
+    func testABikesKindTagIsNeverCutShortBesideTheAppsName() throws {
+        final class Width { var value: CGFloat = 0 }
+        func tag(_ text: String, _ width: Width) -> some View {
+            QuietTag(text: text, foreground: .secondary, border: .secondary)
+                .background(GeometryReader { proxy in
+                    let _ = (width.value = proxy.size.width)
+                    Color.clear
+                })
+        }
+        func render(_ view: some View) -> CGSize {
+            let renderer = ImageRenderer(content: view)
+            renderer.scale = 3
+            return renderer.uiImage?.size ?? .zero
+        }
+        // As the card's title: the name, then the tag.
+        func title(_ name: String, _ text: String, _ width: Width) -> some View {
+            HStack(alignment: .firstTextBaseline, spacing: 7) {
+                Text(name)
+                    .designFont(19, .heavy, relativeTo: .headline)
+                    .tracking(-0.38)
+                tag(text, width)
+            }
+        }
+        for language in ScooterLanguage.allCases {
+            let strings = try XCTUnwrap(
+                Bundle.main.path(forResource: language.rawValue, ofType: "lproj").flatMap(Bundle.init(path:))
+            )
+            for key in ["E-bike", "Bike", "Cargo e-bike", "Cargo bike"] {
+                let text = strings.localizedString(forKey: key, value: nil, table: nil)
+                let alone = Width()
+                _ = render(tag(text, alone))
+                XCTAssertGreaterThan(alone.value, 20, "\(language.rawValue): \(text)")
+                for name in ["Voi", "Lyft", "Bolt", "Dott", "Lime", "Citi Bike"] {
+                    // Laid out at the width it asks for, as the card places it.
+                    let asked = render(title(name, text, Width()).fixedSize()).width
+                    let beside = Width()
+                    _ = render(title(name, text, beside).frame(width: asked))
+                    XCTAssertEqual(beside.value, alone.value, accuracy: 0.5, "\(language.rawValue): \(name) \(text)")
+                }
+            }
+        }
+    }
+
     /// The keyboard's frame, turned into the window's coordinates, limits the
     /// search only when it covers the window's bottom.
     func testTheSearchEndsAboveOnlyAKeyboardThatCoversTheWindowsBottom() {
