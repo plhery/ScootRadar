@@ -510,8 +510,11 @@ Bolt and Lime publish no Italian feed; Lime's Catania scooters come from its
   these towns to fall back on: on 9 November 2026 MobilityData's registry
   listed Voi's own GBFS in Belgium and France only, and in Germany MobiData
   BW's eight Baden-Württemberg towns; Mobidrom's combined bundle stops with
-  it. So Sentry hears of such a stall only after 3 hours
-  ([OBSERVABILITY.md](OBSERVABILITY.md)); Grafana shows it as it happens.
+  it. Read again on 20 December 2026, the registry was the same, and MobiData
+  BW's `voi_de` held 3,375 vehicles, none north of 49.57° (Mannheim). So Sentry hears of such a stall only after 3 hours
+  ([OBSERVABILITY.md](OBSERVABILITY.md)); Grafana shows it as it happens, since
+  20 December 2026 as one "feed stopped" alert for the twelve, `germany:voi_de_nrw`, whose value
+  is how many of them are expired, rather than one per town.
 - **Scooters:** through the cache's own code at 14:12, Voi had 16,455
   available scooters: Köln 4,074, Düsseldorf / Neuss 2,192, Bonn / Siegburg /
   Sankt Augustin 1,803, Dortmund 1,393, Duisburg / Oberhausen 1,293, Essen
