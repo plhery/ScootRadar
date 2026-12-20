@@ -2351,6 +2351,15 @@ Kristiansand / Vennesla, Sotra, Moss and Grimstad, until 1 April 2027; and
   Australia if New South Wales approves operators and Flamingo's feed lists
   scooters that move; Australia then needs a list of its states, so
   addresses read "Sydney NSW 2000".
+- **1 March 2027:** Voi's feed 814, "Voi Lyon" in MobilityData's registry
+  since 30 November 2026
+  (`api.voiapp.io/gbfs/fr/6bb6b5dc-1cda-4da7-9216-d3023a0bc54a/v2/814/gbfs.json`).
+  Read from the host on 20 December, its vehicles, stations, regions and zones
+  were all empty, with fresh times, and its system information answered 400.
+  Lyon's own scooters are Dott's, with Tier's, under the city's contract; Voi
+  was chosen by Charly, Irigny, Saint-Genis-Laval and Vernaison, west of Lyon,
+  for 150 e-bikes from the first half of 2026, which this may be. Add it, with
+  the bikes in beta, if it lists vehicles.
 - **1 March 2027:** Spin Roanoke, Virginia (`spin_us_roanoke`, its public
   feed). It held 74 to 85 scooters until early November 2026, about 25 on 6
   November and none from that afternoon. Read again on 1 December, Spin's

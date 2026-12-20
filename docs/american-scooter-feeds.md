@@ -831,10 +831,18 @@ a fleet put away leaves its feed, and the map, empty.
 
 ## GCOO
 
-GCOO, Gbike's scooter brand from South Korea, runs four American towns and
-publishes no GBFS feed. Since 24 October 2026 three of them come from its
-app's signed-out map, with no credential, read by South Korea's collector on
-its request queue (see [the Korean catalog](south-korean-scooter-feeds.md#gcoo)):
+GCOO, Gbike's scooter brand from South Korea, runs four American towns. Since
+24 October 2026 three of them come from its app's signed-out map, with no
+credential, read by South Korea's collector on its request queue (see
+[the Korean catalog](south-korean-scooter-feeds.md#gcoo)). It has since
+published GBFS 3.0 for Alexandria and Arlington
+(`https://us.gbfs.gbike.io/<town>/v3.0/gbfs.json`, made on 18 November 2026,
+in MobilityData's registry from the 23rd), with `vehicle_status` and
+`vehicle_types` only: no pricing, zones or stations. At 16:43 UTC on 20
+December it listed 363 and 281 available scooters, each once, where the app
+map's two feeds held 407 and 383, their boxes overlapping (the map shows a
+scooter in both once). The map keeps the app map, which also reads GCOO's
+e-bikes:
 
 | Town | Feed | Scooters in the feed | Polled |
 | --- | --- | ---: | --- |
