@@ -1782,7 +1782,12 @@ feeds on 16 December (below). `bf07113d`, `ed3a58b2` and `f0129e33` can end
 once the cache carries the change and `scootradar_feed_paused` reads 1 for the
 five paused feeds, and `2900cd22`, which held Caleta de Fuste last, once the
 cache carries its retirement.
-The pauses are read again on 16 January and 16 March 2027, below.
+The pauses are read again on 16 January and 16 March 2027, below. Five more
+were made on 20 December: `3e2b3b0d`, Spin Pawtucket, until 16 January 2027;
+`54425c45`, JET Fergana and Urgench, until 15 March 2027; `218cd895`, Voi
+Kristiansand / Vennesla, Sotra, Moss and Grimstad, until 1 April 2027; and
+`fa284698`, Hopp Egilsstaðir, and `d78aca88`, Lime Mississauga, until 1 May
+2027.
 
 - **Tuesday 1 December 2026:** Zeus's move to ATOM Mobility. Nothing had
   changed on 20 October 2026, nor on 10 November: the 26 ids still answered
@@ -2224,15 +2229,6 @@ The pauses are read again on 16 January and 16 March 2027, below.
   `src/guides/en/e-scooters-lisbon.ts`) and the Portuguese guide. If a feed
   still lists scooters just outside the municipality, narrow its bounds
   instead.
-- **January 2027:** Spin Pawtucket. The pilot was extended to the end of
-  2025 "with the potential for a one-year renewal through 2026", and its
-  2023 rules ban renting from 23:00 to 05:00, but its scooters were ridden
-  after 23:00 on 14 and 21 October 2026 and no newer rule is published (see
-  the guide's [Night bans](american-scooter-feeds.md#night-bans)). Check
-  that the city publishes terms for 2027, add their hours if they set any,
-  and take the feed out if the program ends. UC San Diego's fleet, ridden
-  after midnight on 21 October despite the city code's ban from midnight to
-  02:30, needs no recheck.
 - **15 January 2027:** Dott Jeddah (`dott_sa_jeddah`). Dott took its
   scooters off on 27 October 2026, 89 at 15:49 to none at 00:49 Jeddah time,
   and its own feed has listed none since. Read again on 1 December: the
@@ -2307,6 +2303,22 @@ The pauses are read again on 16 January and 16 March 2027, below.
   notice, Bolt's purchase of Bird's and Spin's markets included, and retire it
   if the operator has left. If its scooters came back, keep the window for
   next winter, moved to the days they were away; it recurs every year.
+- **16 January 2027:** Spin Pawtucket (`spin_us_pawtucket`) and Providence
+  (`spin_us_providence`). Spin took in its Rhode Island scooters from 13
+  December 2026, a few each half day, their feeds answering on time:
+  Pawtucket from 12 to none on 18 December, Providence from 206 on 12
+  December to 3 from the 18th. No notice was found. Pawtucket's pilot was
+  extended to the end of 2025 "with the potential for a one-year renewal
+  through 2026", and its 2023 rules ban renting from 23:00 to 05:00, but its
+  scooters were ridden after 23:00 on 14 and 21 October 2026 and no newer
+  rule is published (see the guide's
+  [Night bans](american-scooter-feeds.md#night-bans)). Pawtucket's "feed
+  empty" alert, firing from 20 December, is silenced in Grafana until 16
+  January 2027, 08:00 UTC (`3e2b3b0d`). Check that the city publishes terms
+  for 2027, add their hours if they set any, and take the feed out if the
+  program ends; if both towns are still empty, pausing or retiring them is
+  the user's call. UC San Diego's fleet, ridden after midnight on 21 October
+  despite the city code's ban from midnight to 02:30, needs no recheck.
 - **January 2027:** Ballarat, whose Neuron scheme ended on 31 March 2026,
   chooses a new operator, and Rio de Janeiro accredits its operators under
   edital CCPAR 01/2026: see whether either publishes a feed.
@@ -2387,6 +2399,16 @@ The pauses are read again on 16 January and 16 March 2027, below.
   subject to weather" ([City of Vernon](https://www.vernon.ca/node/872321)),
   and it ran from March to October in 2025. If the scooters are back earlier, move
   `until` to that day; if not, the alert reports it from 15 March.
+- **15 March 2027:** JET Fergana and Urgench (`jet_uz_fergana`,
+  `jet_uz_urgench`, from the [rider map](jet-rider-app-map.md)). Fergana went
+  from 215 scooters on 6 December 2026 to 92 on the 12th, 39 on the 16th and
+  none from the 17th; Urgench from 19 to none on 18 December. JET Tashkent
+  (2,876 on 20 December), Bukhara (242) and its six other Uzbek towns still
+  serve, so the map works. No notice was found, so they are taken for winter
+  pauses with no season published. Their "feed empty" alerts, Fergana's
+  firing from 19 December, are silenced in Grafana until 15 March 2027, 08:00
+  UTC (`54425c45`). Those back by then give their dates, for a `seasonal`
+  window the next winter.
 - **16 March 2027:** Bird Bloomington (`bird_us_app_bloomington`), paused from
   24 November until 15 March as last winter, and Spin East Lansing
   (`spin_us_east_lansing`), paused from 27 November until the streets are
@@ -2531,6 +2553,20 @@ The pauses are read again on 16 January and 16 March 2027, below.
   Their feeds answer; no notice was found. Their "feed empty" alerts,
   Viljandi's firing on 13 December, are silenced in Grafana until 1 April
   2027, 08:00 UTC (`6eddd409`), and are read again then as the entries above.
+- **1 April 2027:** Voi's towns on Norway's south coast and around Bergen,
+  which Voi took in a few scooters at a time from 13 December 2026:
+  Kristiansand / Vennesla (`voi_no_kristiansand_vennesla`, from Entur; 1,320
+  scooters on 6 December, 564 on the 14th), Sotra (`voi_no_app_354`; 99 on 6
+  December) and Moss (`voi_no_moss`; 215 on 6 December, 84 on the 15th)
+  emptied from 15 to 17 December, and Grimstad (`voi_no_app_408`; 89 on 12
+  December) on the 20th, while Lillesand (`voi_no_app_409`, 14) and Arendal
+  (`voi_no_arendal`, 1) follow. Voi Oslo (4,162 on 20 December) and Stavanger
+  / Sandnes (2,769) still serve, so Entur's feed and the rider map work. No
+  notice from Voi or the towns was found, so they are taken for winter pauses
+  with no season published, as Voi Trondheim and Lillestrøm, paused until 15
+  and 1 March. The four "feed empty" alerts are silenced in Grafana until 1
+  April 2027, 08:00 UTC (`218cd895`). Those back by then give their dates, for
+  a `seasonal` window the next winter; those still empty are read again.
 - **1 April 2027:** Hoppy Zakynthos (`hoppy_gr_zakynthos`, ATOM 2198). It
   fell from 33 scooters on 24 October 2026 to none by 27 October, 18:00 UTC,
   as its season ended ([Greek feeds](greek-scooter-feeds.md)), with Kos and
@@ -2699,6 +2735,13 @@ The pauses are read again on 16 January and 16 March 2027, below.
   empty" alerts are silenced in Grafana until 1 May 2027, 08:00 UTC
   (`94468526`). Those back by then give their dates, for a `seasonal` window
   the next winter.
+- **1 May 2027:** Hopp Egilsstaðir (`hopp_is_egilsstadir`), from 23
+  scooters on 6 December 2026 to one from the 9th and none from the 15th, as
+  Vestmannaeyjar and Húsavík above. Its feed answers on time, empty; no notice
+  found, so it is taken for a winter pause with no season published. Its
+  "feed empty" alert is silenced in Grafana until 1 May 2027, 08:00 UTC
+  (`fa284698`). If it is back by then, its dates give a `seasonal` window the
+  next winter.
 - **1 May 2027:** Voi Tampere (`voi_fi_app_136`), from 1,730 scooters on 29
   November 2026 to 847 on 9 December and none from 11 December, as Dott
   Tampere in November and Ryde Tampere from 10 December, while Voi Helsinki
@@ -2728,6 +2771,15 @@ The pauses are read again on 16 January and 16 March 2027, below.
   none of the three is paused in the catalog; their "feed empty" alerts are silenced in Grafana until 1 May
   2027, 08:00 UTC. If a town publishes its season by then, add it to the
   catalog; if one lists scooters again, nothing needs doing.
+- **1 May 2027:** Lime Mississauga (`lime_ca_mississauga`). The city's
+  e-scooters "retire for the winter months and return in the spring", with no
+  dates, and came back on 22 April 2026
+  ([guide](canadian-scooter-feeds.md#winter)). Its feed listed at most 2
+  scooters from 30 November 2026 and none from 14 December, its e-bikes still
+  out, so the catalog, which sets no window there, showed an empty town, and
+  "feed empty" fired on 16 December. It is silenced in Grafana until 1 May
+  2027, 08:00 UTC (`d78aca88`). The day the scooters return gives the next
+  winter's `until`.
 - **1 May 2027:** Dott Hyvinkää, Kokkola, Vaasa, Nurmijärvi, Järvenpää,
   Rauma, Tampere, Kirkkonummi, Lappeenranta, Kouvola, Riihimäki and Lahti.
   Vaasa emptied on 11 November 2026, Hyvinkää and Kokkola (about 210 each)

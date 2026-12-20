@@ -203,8 +203,9 @@ command below lists an empty Bird feed as failed, its time being out of date;
 the weekly catalog check fails only on feeds that are gone. Lime's feeds
 keep their time when empty, so an empty Lime town is simply empty. In
 Mississauga, Lime keeps e-bikes out over the winter and takes the scooters in,
-so its feed then lists e-bikes only and the map shows no scooter there, with
-no alert either.
+so its feed then lists e-bikes only and the map shows no scooter there. The
+"feed empty" alert counts scooters, so it fires three days later: on 16
+December 2026, silenced until 1 May 2027 (docs/coverage-gaps.md).
 
 ## Winter
 
