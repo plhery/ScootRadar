@@ -275,6 +275,15 @@ read-only data source as the returning riders', and shows counts only.
   card, the sessions that tapped and the taps per card opened. `cargo` is sent only when true, as a
   boolean (Umami keeps it as the string "true").
   https://grafana.plhery.com/d/scootradar-features?viewPanel=panel-9
+- **Voi in North Rhine-Westphalia** (docs/voi-app-map.md, "North Rhine-Westphalia"; Desk [777]),
+  in the cache from 21 December 2026, so on the website and in both apps at once, read from
+  Prometheus rather than Umami. Riders see Voi's scooters in the twelve towns while NRW.Mobidrom's
+  feeds are stale; the panel counts, by feed, the stops the rider map stood in for
+  (`scootradar_voi_fallback_stops_total`), the rider-map calls made in them
+  (`scootradar_voi_fallback_calls_total`), the calls per stop, and whether one stands in now
+  (`scootradar_voi_fallback_active`). Its scooters are counted as served by the map's own
+  counters, as any feed's.
+  https://grafana.plhery.com/d/scootradar-features?viewPanel=panel-10
 
 ## Retention
 

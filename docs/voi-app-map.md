@@ -106,6 +106,26 @@ e-bikes, all of category `ebike`, and no scooter: `scootradar_feed_bikes`
 689, no `scootradar_feed_vehicles`, its state ok. The website, asked for
 bikes in central Dresden, showed 73 of them beside Lime's 160.
 
+## North Rhine-Westphalia, standing in for NRW.Mobidrom
+
+Voi's twelve towns of North Rhine-Westphalia come from NRW.Mobidrom's official feeds, which stopped serving them on 15
+December 2026 from about 13:54 to 15:09 UTC and on the 17th from 10:24 to 12:54. Since 21 December
+(`server/nrwVoiFallback.ts`, Desk [777]) each town's zone of the rider map stands in while its feed is stale: the feed is
+asked first at every collection; once it has given no fresh positions for 10 minutes, the zone is read, at most every 2
+minutes, through the same session and pace as the other zones, until the feed gives fresh positions again. A fresh feed
+costs no call to Voi. Twelve feeds standing in at once make at most 6 calls a minute. The stops and their calls are
+counted by feed (`scootradar_voi_fallback_*`) on Grafana's "ScootRadar — Feature use", and the cache logs
+`nrw_voi_fallback_on` and `nrw_voi_fallback_off`. While a zone stands in, the feed counts as served, so its own stop shows
+there and in the log rather than as a stopped feed; Bolt's and Lime's NRW feeds, from the same host, still report it.
+
+The zones, read once through the cache's session on 21 December 2026 at about 17:50 UTC, against the feeds' scooters
+then: Aachen 176 (454 against 463), Bochum / Herne / Witten 301 (464, 463), Bonn / Siegburg / Sankt Augustin 279 (912,
+913), Dortmund 186 (1,030, 1,036), Düsseldorf / Neuss 174 (2,288, 2,274), Duisburg / Oberhausen 383 (1,099, 1,096), Essen
+302 (1,100, 1,098), Köln 240 (4,123, 4,102), Mönchengladbach 363 (754, 758), Münster 290 (972, 971), Paderborn 362 (391,
+391) and Wuppertal 330 (727, 725). Each zone's scooters stand inside its feed's bounds, but for a few west of Bonn's,
+which the bounds leave out as they do the feed's. The zone's scooters carry no price or rental link of their own; the
+card's Open in Voi opens Voi's app, as in its other app zones.
+
 ## Torino and København, December 2026
 
 Riders asked for Torino 13 times and Moncalieri 10 in the week to 13 December 2026, and København 25 times; the

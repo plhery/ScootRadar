@@ -58,6 +58,8 @@ interface MetricsSources {
   sourceShapeErrors?: () => ReadonlyMap<string, number>;
   /** How far each swept Whoosh feed's ride area reached past its reviewed coverage, in metres (whooshRideAreaOvershoots). */
   whooshRideAreaOvershoots?: () => ReadonlyMap<string, number>;
+  /** Voi's NRW.Mobidrom feeds: whether each one's rider-map zone stands in now, its stops and their calls (nrwVoiFallback.ts). */
+  voiFallback?: () => readonly { feed: string; active: boolean; stops: number; calls: number }[];
   /** Pricing plans fetched again for scooters naming plans they did not list, by outcome. */
   planRefreshes?: () => Record<string, number>;
   /** How full the cache of operators' documents is, and how many it dropped to make room. */
@@ -412,6 +414,19 @@ export function createSnapshotMetrics(version = 'local', sources: MetricsSources
         metric('scootradar_whoosh_ride_area_overshoot_meters', 'gauge',
           'How far a Whoosh region\'s ride area reached past its reviewed coverage at its last sweep, in metres, by feed: 0 within it. Up to 1 km the region is still swept over its coverage, without the strip beyond; further fails the sweep. Over 0, its bounds need reviewing (docs/whoosh-app-map.md).',
           [...sources.whooshRideAreaOvershoots()].map(([feed, meters]): [Labels, number] => [{ feed }, meters]));
+      }
+      if (sources.voiFallback) {
+        const fallbacks = sources.voiFallback();
+        metric('scootradar_voi_fallback_stops_total', 'counter',
+          'Stops of a Voi NRW.Mobidrom feed its rider-map zone stood in for, by feed: from the zone\'s first read, once the feed had given no fresh positions for 10 minutes, to the feed serving again (nrwVoiFallback.ts).',
+          fallbacks.map(({ feed, stops }): [Labels, number] => [{ feed }, stops]));
+        metric('scootradar_voi_fallback_calls_total', 'counter',
+          'Calls to Voi\'s rider map made in those stops, by feed: at most one every 2 minutes a feed.',
+          fallbacks.map(({ feed, calls }): [Labels, number] => [{ feed }, calls]));
+        if (!countersOnly) {
+          metric('scootradar_voi_fallback_active', 'gauge', 'Whether the feed\'s rider-map zone stands in for it now: 1 in a stop.',
+            fallbacks.map(({ feed, active }): [Labels, number] => [{ feed }, active ? 1 : 0]));
+        }
       }
       if (sources.planRefreshes) {
         metric('scootradar_pricing_plan_refreshes_total', 'counter',

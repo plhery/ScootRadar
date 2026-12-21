@@ -569,6 +569,116 @@
           "rawSql": "WITH ev AS (\n  SELECT CASE e.website_id WHEN '6e60b4ab-b4ee-4785-9699-a7f32127b358' THEN 'Web' WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS client,\n         e.session_id, e.event_name\n  FROM website_event e JOIN event_data d ON d.website_event_id = e.event_id AND d.data_key = 'cargo' AND d.string_value = 'true'\n  WHERE e.website_id IN ('6e60b4ab-b4ee-4785-9699-a7f32127b358', '72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85')\n    AND e.event_name IN ('vehicle_select', 'station_select', 'rental_open')\n    AND e.created_at >= $__timeFrom()::timestamptz AND e.created_at < $__timeTo()::timestamptz),\nclients(client, label, ord) AS (VALUES ('Web', 'Website', 1), ('iOS', 'iPhone', 2), ('Android', 'Android', 3))\nSELECT c.label AS \"Client\",\n       count(ev.event_name) FILTER (WHERE ev.event_name = 'vehicle_select') AS \"Cargo bike cards opened\",\n       count(ev.event_name) FILTER (WHERE ev.event_name = 'station_select') AS \"Station cards with cargo bikes opened\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name <> 'rental_open') AS \"Sessions shown\",\n       count(ev.event_name) FILTER (WHERE ev.event_name = 'rental_open') AS \"Rental taps\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'rental_open') AS \"Sessions that tapped\",\n       round(100.0 * count(ev.event_name) FILTER (WHERE ev.event_name = 'rental_open')\n             / nullif(count(ev.event_name) FILTER (WHERE ev.event_name <> 'rental_open'), 0), 1) AS \"Taps per card opened (%)\"\nFROM (SELECT client, label, ord FROM clients UNION ALL SELECT NULL, 'Every client', 4) AS c\nLEFT JOIN ev ON ev.client = c.client OR c.client IS NULL\nGROUP BY c.label, c.ord ORDER BY c.ord"
         }
       ]
+    },
+    {
+      "id": 10,
+      "type": "table",
+      "title": "Voi in North Rhine-Westphalia: stops its rider map stood in for, and calls per stop, by feed",
+      "description": "Voi's twelve NRW.Mobidrom feeds (server/nrwVoiFallback.ts, Desk [777]; cache only, from 21 December 2026). Once a feed has given no fresh positions for 10 minutes, its town's zone of Voi's rider map stands in, read at most every 2 minutes through the cache's Voi session, until the feed serves again. Stops: those that began in the range. Calls: the rider-map calls made, and per stop. Now: 1 while the zone stands in. No calls while the feeds are fresh.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "cf70hdhgchxj4c"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 67,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cf70hdhgchxj4c"
+          },
+          "editorMode": "code",
+          "expr": "sum by (feed) (round(increase(scootradar_voi_fallback_stops_total{job=\"scootradar-cache\"}[$__range])))",
+          "legendFormat": "__auto",
+          "range": false,
+          "instant": true,
+          "format": "table"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cf70hdhgchxj4c"
+          },
+          "editorMode": "code",
+          "expr": "sum by (feed) (round(increase(scootradar_voi_fallback_calls_total{job=\"scootradar-cache\"}[$__range])))",
+          "legendFormat": "__auto",
+          "range": false,
+          "instant": true,
+          "format": "table"
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cf70hdhgchxj4c"
+          },
+          "editorMode": "code",
+          "expr": "sum by (feed) (round(increase(scootradar_voi_fallback_calls_total{job=\"scootradar-cache\"}[$__range]))) / (sum by (feed) (round(increase(scootradar_voi_fallback_stops_total{job=\"scootradar-cache\"}[$__range]))) > 0)",
+          "legendFormat": "__auto",
+          "range": false,
+          "instant": true,
+          "format": "table"
+        },
+        {
+          "refId": "D",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cf70hdhgchxj4c"
+          },
+          "editorMode": "code",
+          "expr": "max by (feed) (scootradar_voi_fallback_active{job=\"scootradar-cache\"})",
+          "legendFormat": "__auto",
+          "range": false,
+          "instant": true,
+          "format": "table"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 1,
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "sortBy": [
+          {
+            "displayName": "Stops",
+            "desc": true
+          }
+        ]
+      },
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "renameByName": {
+              "feed": "Feed",
+              "Value #A": "Stops",
+              "Value #B": "Calls",
+              "Value #C": "Calls per stop",
+              "Value #D": "Standing in now"
+            }
+          }
+        }
+      ]
     }
   ]
 }

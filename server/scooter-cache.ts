@@ -59,6 +59,7 @@ import { dartMapRequests, withDartAppCollectors } from './dartApp';
 import { skyssMapRequests, withSkyssAppCollectors } from './skyssApp';
 import { ridemoviMapRequests, ridemoviUnknownTypes, withRidemoviAppCollectors } from './ridemoviApp';
 import { readsSwissAppMap, standingDown, withLimeStandby, withSwissAppMaps } from './swissAppMaps';
+import { nrwVoiFallback, withNrwVoiFallback } from './nrwVoiFallback';
 
 // Ryde blocked the bridge's account and address on 14 December 2026 (docs/ryde-bridge.md): its towns are no longer
 // read, and the map lists Ryde there as not supported (data/unsupported-providers.json). The bridge is not started,
@@ -101,6 +102,8 @@ const withAppCollectors = (feeds: CollectableScooterFeed[]) => [
   // Every app map whose collector set no interval of its own, once a day while nobody looks, of bikes alone too (Voi's in Dresden).
   (current: CollectableScooterFeed[], systems: typeof REGIONAL_SCOOTER_SYSTEMS) => withDailySweeps(current, [...systems, ...REGIONAL_BIKE_SYSTEMS]),
   (current: CollectableScooterFeed[]) => withLimeStandby(current, id => records.get(id)),
+  // Voi's twelve NRW.Mobidrom feeds, each with its rider-map zone standing in while it is stale (nrwVoiFallback.ts).
+  (current: CollectableScooterFeed[], systems: typeof REGIONAL_SCOOTER_SYSTEMS) => withNrwVoiFallback(current, systems, id => records.get(id)),
 ].reduce((current, wrap) => wrap(current, REGIONAL_SCOOTER_SYSTEMS), feeds);
 
 initErrorReporting();
@@ -249,6 +252,7 @@ if (!visitors.countsNetworks) {
     ? 'VISITOR_COUNT_SECRET has fewer than 32 characters' : 'VISITOR_COUNT_SECRET is not set' }));
 }
 const metrics = createSnapshotMetrics(process.env.SOURCE_COMMIT, { cadence, visitors: now => visitors.counts(now),
+  voiFallback: () => nrwVoiFallback.counts(),
   paused: (feedId, now) => feedPaused(feedId, now) || workerSilent(feedId, now),
   cadenceModes: now => scheduler.modes(now), upstreamRequests: () => ({
     status: upstreamJsonCache.requests.status + dottMapRequests.status + voiMapRequests.status + atomMapRequests.status + luupMapRequests.status + jetMapRequests.status + whooshMapRequests.status + limeMapRequests.status +

@@ -309,6 +309,20 @@ it('counts the scooters with a price, and the plans fetched again for plans scoo
   expect(sample(text, 'scootradar_pricing_plan_refreshes_total{outcome="unlisted"}')).toBe('1');
 });
 
+it('counts the stops of Voi\'s NRW feeds its rider map stood in for and their calls, and whether one stands in now', () => {
+  const metrics = createSnapshotMetrics('abc123', { voiFallback: () => [
+    { feed: 'germany:voi_de_koeln', active: true, stops: 2, calls: 7 }, { feed: 'germany:voi_de_essen', active: false, stops: 0, calls: 0 }] });
+  const text = metrics.render(snapshot([]), now);
+  expect(sample(text, 'scootradar_voi_fallback_stops_total{feed="germany:voi_de_koeln"}')).toBe('2');
+  expect(sample(text, 'scootradar_voi_fallback_calls_total{feed="germany:voi_de_koeln"}')).toBe('7');
+  expect(sample(text, 'scootradar_voi_fallback_active{feed="germany:voi_de_koeln"}')).toBe('1');
+  expect(sample(text, 'scootradar_voi_fallback_stops_total{feed="germany:voi_de_essen"}')).toBe('0');
+  // The scrape of each container keeps the counters alone.
+  const counters = metrics.render(snapshot([]), now, true);
+  expect(sample(counters, 'scootradar_voi_fallback_calls_total{feed="germany:voi_de_koeln"}')).toBe('7');
+  expect(counters).not.toContain('scootradar_voi_fallback_active');
+});
+
 it('counts the bikes beside the scooters apart, out of the scooters the feed-empty alert counts', () => {
   const vehicle: FeedSnapshot['vehicles'][number] = { provider: 'lime', lat: 47.37, lng: 8.54, battery: null, range_m: null,
     vehicle_id: null, deep_link: null, distance_m: null };
