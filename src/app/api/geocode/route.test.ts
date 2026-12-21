@@ -845,6 +845,28 @@ describe('Geoapify', () => {
     expect((await search([zurichHb])).asked.map(([request]) => request)).toEqual(['towns', 'nearby']);
   });
 
+  it('asks for places within 5 km when only squares farther away bear the name typed: "Piazza Duomo" from Milan\'s', async () => {
+    const square = (name: string, city: string, lat: number, lng: number): GeoapifyRow =>
+      [{ result_type: 'street', name, city, country_code: 'it' }, lat, lng];
+    const farther = [square('Piazza Duomo', 'Bergamo', 45.7036, 9.6627), square('Piazza Duomo', 'Pavia', 45.1848, 9.1537)];
+    const search = async (query: string, nearby: GeoapifyRow[]) => {
+      const fetchMock = stubUpstreams({ geoapify: { towns: [], nearby, close: [square('Piazza del Duomo', 'Milano', 45.4641, 9.1896)] } });
+      const response = await POST(postRequest(query, 'it', [45.464, 9.19]));
+      return { asked: asked(fetchMock, GEOAPIFY_HOST).map(geoapifyRequest), towns: (await shownRows(response)).map(([, subtitle]) => subtitle) };
+    };
+
+    expect(await search('Piazza Duomo', farther)).toEqual({ asked: ['towns', 'nearby', 'close'], towns: ['Milano', 'Bergamo', 'Pavia'] });
+    // Nor does one close by that is named otherwise do.
+    const gallery = square('Galleria Piazza Duomo', 'Milano', 45.465, 9.1905);
+    expect((await search('Piazza Duomo', [gallery, ...farther])).asked).toEqual(['towns', 'nearby', 'close']);
+    // One close by of the name does, and so does a name typed only in part, or a town's or a station's.
+    expect((await search('Piazza Duomo', [square('Piazza Duomo', 'Milano', 45.4641, 9.1896), ...farther])).asked).toEqual(['towns', 'nearby']);
+    expect((await search('Piazza Duo', [gallery, ...farther])).asked).toEqual(['towns', 'nearby']);
+    expect((await search('Crema', [[{ result_type: 'city', name: 'Crema', country_code: 'it' }, 45.3626, 9.6872]])).asked).toEqual(['towns', 'nearby']);
+    expect((await search('Bergamo FS', [[{ result_type: 'amenity', name: 'Bergamo FS', city: 'Bergamo', country_code: 'it' }, 45.6907, 9.6752]])).asked)
+      .toEqual(['towns', 'nearby']);
+  });
+
   it('asks for places within 5 km of the map centre when the twenty within 50 km are all farther: "Bahnhof" over Zürich HB', async () => {
     // Twenty houses of Lottstetten's Bahnhofstraße, 28 km away, as Geoapify answered "Bahnhof" within 50 km.
     const lottstetten: GeoapifyRow[] = Array.from({ length: 20 }, (_, index) =>

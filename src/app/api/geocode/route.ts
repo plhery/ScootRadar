@@ -775,10 +775,16 @@ async function geoapifyPlaces(search: Search, key: string): Promise<Upstream<Fou
     // Over Zürich HB, it found Lottstetten's Bahnhofstraße, 28 km away, for "Bahnhof",
     // and nothing in Zürich, whose Bahnhofstrasse, Bahnhofplatz and Bahnhofquai it
     // finds for "Bahnhofs", "Bahnhofp" and "Bahnhofq". Those close by come first, as they rank.
-    if (search.address || !nearby.value.full || found.some(({ remoteness }) => remoteness === 0)) return folded(nearby.value.candidates);
-    const close = await searchGeoapify(search, key, { withinM: CLOSE_M, timeoutMs: GEOAPIFY_TIMEOUT_MS });
-    if (!close.ok) return folded(nearby.value.candidates);
-    return folded([...close.value.candidates, ...nearby.value.candidates]);
+    // So too when a street or a square, of which each town may have one, bears the name typed only farther away:
+    // from Madrid's Plaza Mayor, "Plaza Mayor" was the tunnel under it and the squares of towns 45 km away, and from
+    // Milan's cathedral "Piazza Duomo" was those of Bergamo, Pavia and Crema. Not a station nor an airport.
+    const close = found.filter(({ remoteness }) => remoteness === 0);
+    const crowdedOut = (!close.length && nearby.value.full)
+      || (!close.some(({ named }) => named) && found.some(({ named, street }) => named && street?.itself));
+    if (search.address || !crowdedOut) return folded(nearby.value.candidates);
+    const closer = await searchGeoapify(search, key, { withinM: CLOSE_M, timeoutMs: GEOAPIFY_TIMEOUT_MS });
+    if (!closer.ok) return folded(nearby.value.candidates);
+    return folded([...closer.value.candidates, ...nearby.value.candidates]);
   }
   const farther = await anywhere();
   if (!farther.ok) return farther;
