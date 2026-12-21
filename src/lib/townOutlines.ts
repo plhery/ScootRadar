@@ -141,10 +141,13 @@ function nearbyOutlines(system: RegionalScooterSystem): { outline: TownOutline; 
  * Whether a system's feed keeps a scooter standing there: inside one of its service areas, and
  * not in a town of its country where its operator runs no service, by the town's outline. Bird's
  * Los Angeles feed keeps its scooters in Santa Monica, a town of Bird's own Santa Monica feed;
- * Dott's Tel Aviv feed drops its few in Givat Shmuel, where Dott runs none.
+ * Dott's Tel Aviv feed drops its few in Givat Shmuel, where Dott runs none. A docked bike share
+ * runs a service wherever it has a station, so its areas alone count: V'lille's 49 in Tourcoing,
+ * Villeneuve-d'Ascq, Croix, Wasquehal and Hem, towns of other operators' scooters, were left out.
  */
 export function systemServesPoint(system: RegionalScooterSystem, lat: number, lng: number): boolean {
   if (!serviceAreas(system).some(area => boundsContainPoint(area.bounds, lat, lng))) return false;
+  if (system.bikesOnly && system.dockedBikes) return true;
   const outlines = nearbyOutlines(system);
   if (!outlines.length) return true;
   return outlines.find(({ outline }) => holds(outline, lat, lng))?.served ?? true;

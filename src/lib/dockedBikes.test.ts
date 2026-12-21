@@ -150,6 +150,23 @@ describe('a docked bike share', () => {
     }
   });
 
+  it('keeps its stations in a town inside its areas that has an outline and only other operators\' scooters', () => {
+    const share = (id: string) => REGIONAL_BIKE_SYSTEMS.find(system => system.id === id)!;
+    // V'lille's in Villeneuve-d'Ascq, Tourcoing, Croix, Wasquehal and Hem; Metro Bike Share's in Santa Monica.
+    for (const [id, lat, lng, town] of [
+      ['vlille_fr_lille', 50.619602, 3.13197, "fr:Villeneuve-d'Ascq"], ['vlille_fr_lille', 50.716907, 3.167436, 'fr:Tourcoing'],
+      ['vlille_fr_lille', 50.679123, 3.155906, 'fr:Croix'], ['vlille_fr_lille', 50.669917, 3.13075, 'fr:Wasquehal'],
+      ['vlille_fr_lille', 50.670865, 3.198875, 'fr:Hem'],
+      ['metro_bike_share_us_los_angeles', 34.0141, -118.4914, 'us:ca:Santa Monica'],
+    ] as const) {
+      const country = share(id).country;
+      expect(outlinedTown(REGIONAL_SCOOTER_CITIES.filter(city => city.country === country), lat, lng)?.id).toBe(town);
+      expect(systemServesPoint(share(id), lat, lng), town).toBe(true);
+    }
+    // Outside its areas a station is still another place's: a depot, or 0° 0°.
+    expect(systemServesPoint(share('vlille_fr_lille'), 0, 0)).toBe(false);
+  });
+
   it('is collected as a bike at its station for each its station status counts, with its stations', async () => {
     stub('lyft');
     const collected = await collect();
