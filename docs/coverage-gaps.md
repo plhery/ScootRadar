@@ -756,8 +756,12 @@ banned shared scooters, and feeds that were empty when checked.
   - Bikes in Milano (13 December 2026): BikeMi is on the map; Bolt's and
     RideMovi's e-bikes there publish no feed.
 - **Belgium** ([guide](belgian-norwegian-british-scooter-feeds.md#known-gaps)):
-  - Brussels bans shared scooters from 1 January 2027, so Bolt's and Dott's
-    feeds there should empty.
+  - Brussels bans shared scooters from 1 January 2027. Dott took its
+    scooters out early: its feed fell from 764 on 7 December 2026 to none
+    from 18 December, and lists its e-bikes alone since (1,956 on 21
+    December), which stay on the map. The map lists Dott as gone from
+    Bruxelles until 16 January ([departed providers](departed-providers.md)).
+    Bolt's feed still held 2,412 scooters and 2,178 e-bikes on 21 December.
   - Pony publishes nothing for Brussels; its Brussels region, read with the
     key published for La Roche-sur-Yon, listed 4 scooters, all disabled.
   - Lime Kortrijk, Dott Ghent and Mons and Bolt Ghent list
@@ -1787,7 +1791,8 @@ were made on 20 December: `3e2b3b0d`, Spin Pawtucket, until 16 January 2027;
 `54425c45`, JET Fergana and Urgench, until 15 March 2027; `218cd895`, Voi
 Kristiansand / Vennesla, Sotra, Moss and Grimstad, until 1 April 2027; and
 `fa284698`, Hopp Egilsstaðir, and `d78aca88`, Lime Mississauga, until 1 May
-2027.
+2027. One was made on 21 December: `7221c871`, Dott Bruxelles, until 18
+January 2027.
 
 - **Tuesday 1 December 2026:** Zeus's move to ATOM Mobility. Nothing had
   changed on 20 October 2026, nor on 10 November: the 26 ids still answered
@@ -2067,8 +2072,13 @@ Kristiansand / Vennesla, Sotra, Moss and Grimstad, until 1 April 2027; and
   mid-December. None has a fixed date, so the catalog pauses none. Check that
   the feeds empty when the fleets go; if one keeps listing available scooters
   through the winter, look for the city's dates and add a `seasonal` window.
-- **1 January 2027:** Brussels's ban starts; Bolt and Dott Bruxelles should
-  empty.
+- **1 January 2027:** Brussels's ban starts; Bolt Bruxelles
+  (`bolt_be_bruxelles`) should empty of scooters (2,412 on 21 December 2026,
+  beside 2,178 e-bikes). Once it has, add it to
+  [`data/departed-providers.json`](../data/departed-providers.json) with the
+  day its scooters went, and silence its "feed empty" alert, which fires three
+  days later, until its month there ends; then do as for Dott (17 January,
+  below). Dott's scooters went on 18 December.
 - **2 January 2027:** Ludwigsburg. The city's contracts with Dott and Zeus end
   with 2026, and Lime and Voi replace them from 1 January 2027, at most 200
   scooters each
@@ -2289,8 +2299,8 @@ Kristiansand / Vennesla, Sotra, Moss and Grimstad, until 1 April 2027; and
   map lists an operator gone from it greyed with a waving hand for 30 days
   from the day it left ([departed providers](departed-providers.md)): Bird and
   Spin's of 1 December 2026 are no longer shown from 31 December, Bird
-  Zürich's and Kloten's from 6 January, and Bird's six Spanish towns' from 14
-  January. Take them out of the file, and their feeds out of the catalogs
+  Zürich's and Kloten's from 6 January, Bird's six Spanish towns' from 14
+  January, and Dott Bruxelles's from 17 January (below). Take them out of the file, and their feeds out of the catalogs
   where they are still read: seven of Bird's nine Italian and Spanish feeds
   were retired on 16 December, and Rome's and Gijón's, which still listed a
   few scooters on 18 December, come out now, whatever they read (23
@@ -2319,6 +2329,18 @@ Kristiansand / Vennesla, Sotra, Moss and Grimstad, until 1 April 2027; and
   program ends; if both towns are still empty, pausing or retiring them is
   the user's call. UC San Diego's fleet, ridden after midnight on 21 October
   despite the city code's ban from midnight to 02:30, needs no recheck.
+- **17 January 2027:** Dott Bruxelles (`dott_be_bruxelles`). Dott took its
+  scooters out of Brussels ahead of the Region's ban on shared scooters from
+  1 January 2027: its feed, answering on time, fell from 764 scooters on 7
+  December 2026 to 243 on the 14th, 20 on the 17th and none from 14:00 UTC
+  on the 18th, while it still lists its e-bikes (1,956 on 21 December). The
+  map lists Dott as gone from Bruxelles until 16 January
+  ([departed providers](departed-providers.md)), and its "feed empty" alert,
+  due on 21 December, is silenced in Grafana until 18 January 2027, 08:00 UTC
+  (`7221c871`). Then take its area out of the file and mark the feed
+  `bikesOnly`, so its e-bikes stay on the map and Dott leaves Bruxelles's
+  scooter operators rather than showing none there. If its scooters are back
+  (the ban lifted), end the silence instead.
 - **January 2027:** Ballarat, whose Neuron scheme ended on 31 March 2026,
   chooses a new operator, and Rio de Janeiro accredits its operators under
   edital CCPAR 01/2026: see whether either publishes a feed.

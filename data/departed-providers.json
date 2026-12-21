@@ -297,6 +297,26 @@
           "note": "Spin plans to leave California; its feed here emptied from 28 November to 2 December 2026."
         }
       ]
+    },
+    {
+      "provider": "dott",
+      "areas": [
+        {
+          "id": "dott_be_bruxelles",
+          "city": "Bruxelles",
+          "country": "BE",
+          "bounds": {
+            "south": 50.7755,
+            "west": 4.2508,
+            "north": 50.9224,
+            "east": 4.4816
+          },
+          "left": "2026-12-18",
+          "source": "https://gbfs.api.ridedott.com/public/v2/brussels/free_bike_status.json",
+          "checked": "2026-12-21",
+          "note": "Dott took its scooters out of Brussels ahead of the Region’s ban on shared scooters from 1 January 2027: its own feed fell from 764 (7 December 2026) to 243 (14 December), 20 (17 December) and none from 14:00 UTC on 18 December, while it still lists its e-bikes (1,945 on 21 December), which stay on the map."
+        }
+      ]
     }
   ]
 }

@@ -8,6 +8,7 @@ const ZURICH = { south: 47.36, north: 47.39, west: 8.52, east: 8.57 };
 const KLOTEN = { south: 47.445, north: 47.46, west: 8.57, east: 8.6 };
 const BASEL = { south: 47.55, north: 47.57, west: 7.58, east: 7.61 };
 const ROME = { south: 41.88, north: 41.91, west: 12.47, east: 12.51 };
+const BRUXELLES = { south: 50.835, north: 50.86, west: 4.33, east: 4.38 };
 const DAY = 86_400_000;
 const at = (date: string) => Date.parse(`${date}T12:00:00Z`);
 
@@ -49,6 +50,14 @@ describe('the providers gone from a town', () => {
     const area: DepartedArea = { id: 'bird-test', provider: 'bird', city: 'Basel', country: 'CH', bounds: BASEL, left: '2026-12-10',
       source: 'https://example.com', checked: '2026-12-15' };
     expect(departedProvidersForViewport(BASEL, at('2026-12-15'), undefined, [area])).toEqual([]);
+  });
+
+  it('names Dott in Bruxelles, whose feed is still read for its e-bikes, from 18 December 2026, the day its scooters went', () => {
+    expect(departedProvidersForViewport(BRUXELLES, at('2026-12-21'))).toEqual([{ provider: 'dott', city: 'Bruxelles', left: '2026-12-18' }]);
+    expect(departedProvidersForViewport(BRUXELLES, at('2026-12-17'))).toEqual([]);
+    expect(departedProvidersForViewport(BRUXELLES, Date.parse('2027-01-17T00:00:00Z'))).toEqual([]);
+    // Its e-bikes stay: a view of bikes alone names nobody gone.
+    expect(departedProvidersForViewport(BRUXELLES, at('2026-12-21'), new Set(['bike']))).toEqual([]);
   });
 
   it('names the town nearest the view\'s centre where a view meets two', () => {
