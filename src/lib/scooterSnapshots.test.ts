@@ -983,6 +983,36 @@ describe('feeds collected on demand', () => {
     const back = { ...group, observedAt: at - minutes(5), collectedAt: at - minutes(5) };
     expect(redDeer([back], at).batteries.lime?.reduce((a, b) => a + b, 0)).toBe(2);
   });
+
+  it('keeps the bikes of a feed whose scooters are paused, and names its failure to a request for bikes alone', () => {
+    // Lime's Mississauga feed lists e-bikes alone all winter; its scooters' pause, from 14 December 2026, silenced them too.
+    const system = REGIONAL_SCOOTER_SYSTEMS.find(item => item.id === 'lime_ca_mississauga')!;
+    const id = `${regionalSource(system)}:${system.id}`;
+    const at = Date.parse('2026-12-21T17:00:00Z');
+    const there = { lat: 43.589, lng: -79.6441, provider: 'lime' };
+    const lime = (age: number, more: Partial<FeedSnapshot> = {}) => feed({ id, source: 'canada', provider: 'lime',
+      coverage: serviceAreas(system).map(area => area.bounds), observedAt: at - minutes(age), attemptedAt: at - minutes(1), collectedAt: at - minutes(age),
+      vehicles: [{ ...vehicle('scooter'), ...there }, { ...vehicle('ebike'), ...there, vehicle_type: 'ebike' }], ...more });
+    const box = { south: 43.58, west: -79.66, north: 43.60, east: -79.63 };
+    const around = { south: 43, west: -80.5, north: 44.5, east: -79 };
+    const failures = (kind: 'scooter' | 'bike', record: FeedSnapshot, zoom: number) => querySnapshot(
+      { ...snapshot([record]), overview: buildCityOverview([record], at, () => true) },
+      { ...query, bounds: zoom > 10 ? box : around, vehicleKinds: new Set([kind]) }, zoom, at).meta.failedSources;
+    // Collected 16 minutes ago, on time for an idle feed: its e-bikes count in the town totals, the scooter it last listed doesn't.
+    const totals = buildCityOverview([lime(16)], at, () => true).cities;
+    expect(totals.reduce((sum, city) => sum + (city.bikes?.lime ?? 0), 0)).toBe(1);
+    expect(totals.every(city => !city.batteries.lime)).toBe(true);
+    // Were it slow to collect, its e-bikes would stand faded meanwhile, without the scooters.
+    const coming = querySnapshot(snapshot([lime(16, { collectionMs: 60_000 })]), { ...query, bounds: box, vehicleKinds: new Set(['scooter', 'bike'] as const) }, 16, at,
+      { refreshing: new Set([id]) });
+    expect([coming.meta.refreshing, coming.lastSeen?.vehicles.map(item => item.vehicle_id)]).toEqual([true, ['ebike']]);
+    // Failing, it is named to a request for bikes, up close and over the towns.
+    const failing = lime(40, { failed: true, stale: true });
+    expect(failures('bike', failing, 16)).toEqual([id]);
+    expect(failures('scooter', failing, 16)).toEqual([]);
+    expect(failures('bike', failing, 8)).toEqual([id]);
+    expect(failures('scooter', failing, 8)).toEqual([]);
+  });
 });
 
 describe('a map across the 180° line', () => {

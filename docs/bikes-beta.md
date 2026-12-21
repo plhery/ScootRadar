@@ -36,7 +36,9 @@ is refused (400, "Unknown vehicle type").
   never with the operator's listed scooter price (`data/listed-prices.json`), nor a plan the cache takes to be
   the scooters'.
 - Night bans and seasonal pauses (`data/rental-curfews.json`, `seasonalPauses.ts`) are scooter rules: the apps
-  say nothing of them to a reader asking for bikes alone. Zones and parking stay as they are, the operator's.
+  say nothing of them to a reader asking for bikes alone. The cache reads, awaits, counts and names as failed the
+  bikes a feed rents on through its scooters' pause, as Lime's in Mississauga (`bikesRunInPause`); a feed of bikes
+  alone has its own pause. Zones and parking stay as they are, the operator's.
 - A bike docked at a station is counted at its station where the feed's stations are drawn (`bikeStations` in the
   catalogs, "Stations" below), and shown as a free bike at its spot everywhere else; one at a station that is not
   renting is left out.

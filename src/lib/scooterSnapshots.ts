@@ -273,9 +273,16 @@ const failedAtOperator = (feed: FeedSnapshot) => feed.failed && feed.attemptedAt
  * "refreshing" over the faded scooters it last listed, which in Red Deer on 2 November 2026 were
  * Lime's of 31 October, the evening before its pause.
  */
-function quietInPause(feed: FeedSnapshot, now: number, usable: (feed: FeedSnapshot) => boolean): boolean {
-  return !usable(feed) && snapshotPaused(feed, now);
+function quietInPause(feed: FeedSnapshot, now: number, usable: (feed: FeedSnapshot) => boolean, kinds?: ReadonlySet<VehicleKind>): boolean {
+  return !usable(feed) && snapshotPaused(feed, now) && !(wantsBikes(kinds) && bikesRunInPause(feed));
 }
+
+/**
+ * Whether the feed rents bikes on through its scooters' pause, as Lime's in Mississauga, which lists e-bikes alone all
+ * winter: it listed some when last read. A pause is its scooters' (docs/bikes-beta.md), so to a request for bikes the feed
+ * is read, awaited, shown and named as any other. A feed of bikes alone is quiet in its own pause, as nextbike's in Žilina.
+ */
+export const bikesRunInPause = (feed: FeedSnapshot): boolean => !isBikesOnlyFeed(feed) && feed.vehicles.some(isBike);
 
 /**
  * The feeds in view whose operator says their season is over, whichever providers are shown: the
@@ -295,10 +302,10 @@ function seasonOverIn(snapshot: MobilitySnapshot, bounds: MapBounds): Pick<Scoot
  * which it lists there too: idle and too old even to stand faded.
  */
 function healthFor(feeds: FeedSnapshot[], now: number, usable: (feed: FeedSnapshot) => boolean = feed => showsPositions(feed, now),
-  refreshing?: ReadonlySet<string>): ScooterFetchMetadata {
+  refreshing?: ReadonlySet<string>, kinds?: ReadonlySet<VehicleKind>): ScooterFetchMetadata {
   const meta = emptyHealth();
   for (const source of Object.keys(meta.sources) as Array<keyof typeof meta.sources>) {
-    const relevant = feeds.filter(feed => feed.source === source && !feed.skipped && !quietInPause(feed, now, usable));
+    const relevant = feeds.filter(feed => feed.source === source && !feed.skipped && !quietInPause(feed, now, usable, kinds));
     if (!relevant.length) continue;
     const served = relevant.filter(usable);
     const coming = relevant.filter(feed => !usable(feed) && !failedAtOperator(feed) && refreshing?.has(feed.id));
@@ -313,6 +320,8 @@ function healthFor(feeds: FeedSnapshot[], now: number, usable: (feed: FeedSnapsh
   meta.partial = meta.failedSources.length > 0;
   return meta;
 }
+
+const BIKES_ALONE: ReadonlySet<VehicleKind> = new Set(['bike']);
 
 // The towns of bikes alone too, as Paris (REGIONAL_BIKE_CITIES), which count bikes and never a scooter.
 const regionalCities = [...REGIONAL_SCOOTER_CITIES, ...REGIONAL_BIKE_CITIES];
@@ -469,11 +478,14 @@ export function buildCityOverview(feeds: FeedSnapshot[], now: number,
  * its scooters back early, as one until the streets are clear may, is counted. Its older ones are not,
  * though `counts` takes them: Lime's groups nobody looks at are swept every three days (limeAreas.ts),
  * and Red Deer's, paused from 1 November 2026, still counted 151 scooters read on 31 October the
- * next morning. Not counted, it is quiet in the town's health (quietInPause), neither failed nor stale.
+ * next morning. Not counted, it is quiet in the town's health (quietInPause), neither failed nor stale. The bikes
+ * of one that rents them on (bikesRunInPause) count as any other's, and its failure is named to a request for bikes.
  */
 export function* cityOverviewSteps(feeds: FeedSnapshot[], now: number, countsUnpaused: (feed: FeedSnapshot) => boolean,
   retention?: (feedId: string) => number | undefined): Generator<void, MobilitySnapshot['overview']> {
+  const pausedBikes = (feed: FeedSnapshot) => !showsPositions(feed, now) && snapshotPaused(feed, now) && bikesRunInPause(feed);
   const counts = (feed: FeedSnapshot) => countsUnpaused(feed) && (showsPositions(feed, now) || !snapshotPaused(feed, now));
+  const countsBikes = (feed: FeedSnapshot) => counts(feed) || (countsUnpaused(feed) && pausedBikes(feed));
   // A feed not yet collected since the cache registered it, as one the catalog added before a restart, is on its
   // way, not failed: its source is stale in its towns' health, until a build after its first collection
   // (overviewNeedsRefresh). Named failed, it showed as down in the town totals for the first minutes.
@@ -488,8 +500,9 @@ export function* cityOverviewSteps(feeds: FeedSnapshot[], now: number, countsUnp
     const near = (bounds: MapBounds) => feeds.filter(feed => (countrySource ? feed.source === countrySource : isSwissSource(feed.source)) &&
       coverageIntersects(feed.coverage, bounds));
     const health = healthFor(near(city.bounds).filter(feed => !isBikesOnlyFeed(feed)), now, counts, waiting);
-    const bikeFeeds = near(SCOOTER_TOWN_BIKE_BOUNDS.get(city.id) ?? city.bounds).filter(isBikesOnlyFeed);
-    const bikeFailedSources = bikeFeeds.length ? healthFor(bikeFeeds, now, counts, waiting).failedSources : [];
+    const bikeFeeds = near(SCOOTER_TOWN_BIKE_BOUNDS.get(city.id) ?? city.bounds)
+      .filter(feed => isBikesOnlyFeed(feed) || pausedBikes(feed));
+    const bikeFailedSources = bikeFeeds.length ? healthFor(bikeFeeds, now, countsBikes, waiting, BIKES_ALONE).failedSources : [];
     totals.set(city.id, { id: city.id, city: city.city, lat: city.center[0], lng: city.center[1],
       batteries: {}, reaches: {}, joint: {}, batteryOnly: [], bikes: {}, sources: health.sources, failedSources: health.failedSources,
       ...(bikeFailedSources.length ? { bikeFailedSources } : {}) });
@@ -498,7 +511,8 @@ export function* cityOverviewSteps(feeds: FeedSnapshot[], now: number, countsUnp
   const seen = new Set<string>();
   let keepUntil = Infinity;
   for (const feed of feeds) {
-    if (feed.skipped || !counts(feed)) continue;
+    if (feed.skipped || !countsBikes(feed)) continue;
+    const scootersCount = counts(feed);
     const swiss = isSwissSource(feed.source);
     const cities = swiss ? SWISS_BIKE_TOWNS : townsOfSource(feed.source, true);
     const scooterCities = swiss ? SWISS_SCOOTER_AREAS : townsOfSource(feed.source, false);
@@ -512,7 +526,7 @@ export function* cityOverviewSteps(feeds: FeedSnapshot[], now: number, countsUnp
       seen.add(key);
       // Assign each scooter once, including where neighbouring service areas overlap.
       const bike = isBike(vehicle);
-      if (!bike && !scooterCities.length) continue;
+      if (!bike && (!scootersCount || !scooterCities.length)) continue;
       const total = totals.get(townOf(vehicle, bike ? cities : scooterCities, own,
         bike && swiss ? SWISS_SCOOTER_AREAS : undefined).id)!;
       if (bike) {
@@ -856,8 +870,9 @@ function answerSnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom: numb
   const candidates = [...feedsForQuery(snapshot, { ...query, providers: undefined }, zoom), ...(options.observations ?? [])];
   const relevant = candidates.filter(feed => !query.providers || query.providers.has(feed.provider));
   const counted = relevant.filter(feed => !options.idleInView?.has(feed.id) || showsPositions(feed, now));
-  const meta = healthFor(counted, now, undefined, options.refreshing);
+  const meta = healthFor(counted, now, undefined, options.refreshing, query.vehicleKinds);
   const showing = (feed: FeedSnapshot) => showsPositions(feed, now);
+  const quiet = (feed: FeedSnapshot) => quietInPause(feed, now, showing, query.vehicleKinds);
   // Collected again for this request, but quiet in its pause: it is not said to be on its way. Nor is a slow
   // feed whose positions still show: the next request at the usual pace finds its sweep ended, or a Bird
   // area's under way beside them (shownSweep). Watched, it is collected again every minute, so said to be on
@@ -866,11 +881,11 @@ function answerSnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom: numb
   // A slow feed whose last collection left out a kind asked for (lacksKinds), as a Lime group swept for scooters alone
   // asked for bikes, is on its way all the same: what it would show of that kind comes with its sweep.
   const lacking = (feed: FeedSnapshot) => lacksKinds(feed, query.vehicleKinds);
-  const coming = relevant.filter(feed => !feed.skipped && options.refreshing?.has(feed.id) && !quietInPause(feed, now, showing) &&
+  const coming = relevant.filter(feed => !feed.skipped && options.refreshing?.has(feed.id) && !quiet(feed) &&
     !(collectsSlowly(feed) && showsPositions(feed, now) && !options.awaitingView?.has(feed.id) && !lacking(feed)));
   const refreshing = coming.length > 0;
   // A city whose every feed is in its seasonal pause has nothing to show, which is no failure.
-  const asked = counted.filter(feed => !feed.skipped && !quietInPause(feed, now, showing));
+  const asked = counted.filter(feed => !feed.skipped && !quiet(feed));
   // Nothing to show is unavailable only while the cache is behind or starting. When an operator's
   // feed fails, the answer names it, and the map says who is not sharing data rather than
   // that it could not refresh.
@@ -939,7 +954,7 @@ function answerSnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom: numb
     const sweep = shownSweep(feed, now), again = beside.get(feed);
     const last = showsPositions(feed, now);
     if (!query.providers || query.providers.has(feed.provider)) {
-      if (!last && !observations.has(feed) && !quietInPause(feed, now, showing)) unread.add(feed.provider);
+      if (!last && !observations.has(feed) && !quiet(feed)) unread.add(feed.provider);
       if (last) shownSince.push(oldestShown(feed, now, again));
       else if (sweep) shownSince.push(sweep.vehicles.reduce((oldest, vehicle) => {
         const at = sweepReadAt(sweep, vehicle);
@@ -980,14 +995,16 @@ function answerSnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom: numb
     // collects it: they are its last, and a scooter a walk heads for does not leave the map as its part grows old.
     const firstParts = !feed.skipped && feed.reads !== undefined && showsPositions(feed, now);
     const maxAgeMs = options.lastSeenMaxAgeMs?.(feed.id);
-    if (!(firstParts || showsLastSeen(feed, now, fading, maxAgeMs)) || quietInPause(feed, now, showing)) continue;
+    // Of a feed in its pause that rents its bikes on (bikesRunInPause), the scooters it last listed are away.
+    const bikesAlone = !showing(feed) && snapshotPaused(feed, now);
+    if (!(firstParts || showsLastSeen(feed, now, fading, maxAgeMs)) || quiet(feed)) continue;
     // Where the sweep under way has looked; beside the last positions, what it has read again (sweptAgain).
     const swept = shownSweep(feed, now)?.swept ?? [], again = beside.get(feed);
     const readAgain = (vehicle: Vehicle) => again ? again.last(vehicle) : swept.some(part => boundsContainPoint(part, vehicle.lat, vehicle.lng));
     let seenAt = Infinity;
     pick(lastSeen, feed.vehicles, (vehicle, key) => {
       const at = readAt(feed, vehicle);
-      if (now - at <= VEHICLE_MAX_AGE_MS || now - at > (maxAgeMs ?? LAST_SEEN_MAX_AGE_MS) || unique.has(key) || newest.has(key) ||
+      if ((bikesAlone && !isBike(vehicle)) || now - at <= VEHICLE_MAX_AGE_MS || now - at > (maxAgeMs ?? LAST_SEEN_MAX_AGE_MS) || unique.has(key) || newest.has(key) ||
         readAgain(vehicle) || gone(feed, at, vehicle)) return true;
       if (requested(vehicle)) seenAt = Math.min(seenAt, at);
       return false;
@@ -1007,7 +1024,7 @@ function answerSnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom: numb
   // over a Lime town until its sweep for bikes ended.
   for (const feed of candidates) {
     const kept = feed.keptBikes;
-    if (!kept || feed.skipped || !lacking(feed) || quietInPause(feed, now, showing) ||
+    if (!kept || feed.skipped || !lacking(feed) || quiet(feed) ||
       now - kept.observedAt > (options.lastSeenMaxAgeMs?.(feed.id) ?? LAST_SEEN_MAX_AGE_MS)) continue;
     let seen = false;
     pick(lastSeen, kept.vehicles, (vehicle, key) => {
@@ -1045,7 +1062,7 @@ function answerSnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom: numb
   // The apps that make the answer stale (healthFor) and have positions shown, with the oldest's time:
   // the map names the one late app, where in Augsburg on 7 November 2026 it said "Data delayed" without
   // saying whose positions were 14 minutes old.
-  const staleApps = new Set(counted.filter(feed => !feed.skipped && !quietInPause(feed, now, showing) &&
+  const staleApps = new Set(counted.filter(feed => !feed.skipped && !quiet(feed) &&
     (showsPositions(feed, now) ? feed.stale || feed.failed : !failedAtOperator(feed) && options.refreshing?.has(feed.id) === true))
     .map(feed => feed.provider));
   // An app the answer holds nothing of but idle feeds whose positions are too old to show, and too old to stand faded, is
@@ -1057,13 +1074,13 @@ function answerSnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom: numb
   // 7 November 2026 say as "Ryde data delayed · showing 09:00"; one whose operator failed is named failed, as when asked
   // for. An app with anything else in the answer, positions shown, faded or swept, a read of the view, a collection on
   // its way or a feed counted, as the Lime groups a wide view collects beside those it leaves idle, is left as it was.
-  const heard = new Set([...counted.filter(feed => !feed.skipped && !quietInPause(feed, now, showing)).map(feed => feed.provider),
+  const heard = new Set([...counted.filter(feed => !feed.skipped && !quiet(feed)).map(feed => feed.provider),
     ...oldestShownByProvider.keys(), ...lastSeenProviders.keys()]);
   const late = relevant.filter(feed => options.idleInView?.has(feed.id) === true && !feed.skipped && !heard.has(feed.provider) &&
-    (feed.observedAt > 0 || failedAtOperator(feed)) && !showsPositions(feed, now) && !quietInPause(feed, now, showing) &&
+    (feed.observedAt > 0 || failedAtOperator(feed)) && !showsPositions(feed, now) && !quiet(feed) &&
     now - feed.observedAt > (options.lastSeenMaxAgeMs?.(feed.id) ?? LAST_SEEN_MAX_AGE_MS));
   const health = late.length ? healthFor([...counted, ...late], now, undefined,
-    new Set([...options.refreshing ?? [], ...late.map(feed => feed.id)])) : meta;
+    new Set([...options.refreshing ?? [], ...late.map(feed => feed.id)]), query.vehicleKinds) : meta;
   const lateSince = new Map<string, number>();
   for (const feed of late) if (!failedAtOperator(feed)) earliest(lateSince, feed.provider, feed.observedAt);
   const staleProviders = { ...byApp(oldestShownByProvider, staleApps), ...byApp(lateSince) };

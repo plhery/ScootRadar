@@ -6,7 +6,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { discoverCollectableFeeds, independentCollectableFeeds, listedNationalFeeds, planRefreshCounts,
   type CollectableScooterFeed } from '../src/lib/scooterFeeds';
-import { buildCityOverview, cityOverviewSteps, joinCityOverviews, LAST_SEEN_MAX_AGE_MS, overviewDue, refreshedOverview, showsPositions, VEHICLE_MAX_AGE_MS, type FeedSnapshot,
+import { bikesRunInPause, buildCityOverview, cityOverviewSteps, joinCityOverviews, LAST_SEEN_MAX_AGE_MS, overviewDue, refreshedOverview, showsPositions, VEHICLE_MAX_AGE_MS, type FeedSnapshot,
   type MobilitySnapshot } from '../src/lib/scooterSnapshots';
 import { REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_SYSTEMS, isAppMapFeed, isAppMapSystem, regionalSource } from '../src/lib/regionalScooterSystems';
 import { APP_MAP_WIDE_INTERVAL_MS, withDailySweeps } from './appMapCadence';
@@ -673,13 +673,15 @@ const logFeedStates = createFeedStateLog(console.log, undefined, cadence, { afte
   report: (change, feed) => {
     // In its seasonal pause, closed by its operator for the season, or collected through a worker that
     // has stopped asking for jobs, whose one report stands for its feeds (reportRydeWorkerSilent), a feed
-    // is expected to stop; the log still says it did.
+    // is expected to stop; the log still says it did. One that rents bikes through its scooters' pause
+    // (bikesRunInPause) is not.
     const now = Date.now();
-    if (pausedNow(feed, now)) return;
+    const expected = (stopped: FeedSnapshot) => pausedNow(stopped, now) && (workerSilent(stopped.id, now) || !bikesRunInPause(stopped));
+    if (expected(feed)) return;
     // Without one, the feed is out of the catalog, and so are the others listed with it.
     const host = hostOf.get(feed.id);
     const alsoExpired = (snapshot?.feeds ?? []).filter(other => other.id !== feed.id && hostOf.get(other.id) === host &&
-      !pausedNow(other, now) && expiredBeside(other, now, cadence)).map(other => other.id).sort();
+      !expected(other) && expiredBeside(other, now, cadence)).map(other => other.id).sort();
     reportFeedExpired(change, feed, lastErrors.get(feed.id)?.message, host, alsoExpired);
   } }, restoredFeedStates, id => lastErrors.get(id));
 const persistenceTimer = setInterval(() => {

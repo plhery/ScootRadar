@@ -352,7 +352,7 @@ describe('collection on demand', () => {
       await new Promise(resolve => setTimeout(resolve, delay));
       const now = Date.now();
       snapshot = { ...snapshot, updatedAt: now, feeds: snapshot.feeds.map(candidate => candidate.id === definition.id
-        ? { ...candidate, vehicles: [vehicle(`${candidate.id}-new`)], observedAt: now, attemptedAt: now, collectedAt: now }
+        ? { ...candidate, vehicles: [{ ...vehicle(`${candidate.id}-new`), vehicle_type: candidate.vehicles[0]?.vehicle_type }], observedAt: now, attemptedAt: now, collectedAt: now }
         : candidate) };
     }, { lastCollectedAt: definition => feeds.find(candidate => candidate.id === definition.id)?.collectedAt });
     scheduler.setFeeds(feeds.map(candidate => ({ id: candidate.id, host: candidate.id })));
@@ -752,6 +752,23 @@ describe('collection on demand', () => {
     expect(body.meta).toMatchObject({ failedSources: [], partial: false, stale: false, refreshAfterSeconds: 60, seasonOver: ['france:dott_fr_lyon'] });
     expect(body.meta.refreshing).toBeUndefined();
     expect(body.meta.sources.france).toBe('skipped');
+  });
+
+  it('waits for the bikes a feed rents on through its scooters\' pause, for a request for bikes alone', async () => {
+    // As Lime's in Mississauga, whose e-bikes stay out all winter: the first answer said "no bikes" and nothing of their coming.
+    const paused = () => feed('france:dott_fr_lyon', lyon, Date.now() - minutes(20), { seasonOver: true,
+      vehicles: [{ ...vehicle('last'), vehicle_type: 'ebike' }] });
+    const first = async (kinds: string) => {
+      const { scheduler, snapshot } = cache([paused()], 50);
+      stops.push(() => scheduler.stop());
+      const { port } = await start(undefined, { snapshot, refresher: scheduler });
+      return await (await fetch(lyonUrl(port, `&zoom=16&vehicles=${kinds}`), { headers })).json() as ScooterResponse;
+    };
+    expect((await first('bike')).vehicles.map(item => item.vehicle_id)).toEqual(['france:dott_fr_lyon-new']);
+    const scooters = await first('scooter');
+    expect(scooters.vehicles).toEqual([]);
+    expect(scooters.meta).toMatchObject({ failedSources: [], stale: false });
+    expect(scooters.meta.refreshing).toBeUndefined();
   });
 
   it('does not wait for a feed whose last collection failed', async () => {
