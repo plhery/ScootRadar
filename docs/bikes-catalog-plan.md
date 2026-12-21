@@ -829,8 +829,9 @@ Japan's two docked shares, one feed each on ODPT, read live at 20:00 and 20:02 U
 | docomo bike share | 1 | Tokyo, Kyoto, Kawasaki, Hiroshima and Kobe; Osaka, Nagoya, Yokohama, Sendai, Naha and Takamatsu past their boxes; 6 new (Kanazawa, Okayama, Miyazaki, Himeji, Oita, Kagoshima) | 20,770 | 5,800 |
 | **All** | **2** | **52 areas, 29 new towns of bikes alone** | **71,261** | **20,157** |
 
-- **E-bikes.** HELLO CYCLING's are all e-bikes, its one type. docomo's feed names no type, so its bikes count as
-  bikes.
+- **E-bikes.** HELLO CYCLING's are all e-bikes, its one type. docomo's feed names no type, and its bikes
+  counted as pedal bikes until 21 December 2026; it rents e-bikes alone (docomo-cycle.jp, NOLL's guide and prices), so
+  its entry says `untypedEbikes`.
 - **Generated catalogs.** 253 towns of bikes alone where there were 224, and 664 bike area boxes where there were 612.
 - **Left out by the boxes:** HELLO CYCLING's 1,570 ports (3,750 bikes) beyond its 35 areas, in some 80 places across
   Japan (Ikeda, Yao, Shōdoshima, Okinawa beyond Naha, Sagamihara, Azumino, Yamaguchi, Mito and others), and docomo's

@@ -167,6 +167,11 @@ export interface RegionalScooterSystem extends ScooterServiceArea {
    */
   dockedBikes?: true;
   /**
+   * The docked share's feed names no type and its operator rents e-bikes alone, so its bikes are e-bikes: docomo's
+   * (NOLL) in Japan, 21,749 on 21 December 2026.
+   */
+  untypedEbikes?: true;
+  /**
    * The docked share is read from TfL's open BikePoint API, its discoveryUrl (https://api.tfl.gov.uk/BikePoint), and not
    * from a GBFS discovery: Santander Cycles in London, which has no GBFS feed (src/lib/tflBikePoint.ts). One request a
    * collection lists every docking station with its bikes, e-bikes and empty docks, read as a docked share's station

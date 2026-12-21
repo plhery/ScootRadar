@@ -2412,7 +2412,8 @@
         }
       ],
       "bikesOnly": true,
-      "dockedBikes": true
+      "dockedBikes": true,
+      "untypedEbikes": true
     },
     {
       "id": "lime_jp_app_naha",

@@ -154,6 +154,23 @@ describe('a docked bike share', () => {
     }
   });
 
+  it('is docomo\'s, whose feed names no type, with its bikes as the e-bikes they all are', async () => {
+    const docomo = REGIONAL_BIKE_SYSTEMS.find(system => system.id === 'docomo_jp_japan')!;
+    const root = 'https://api-public.odpt.org/api/v4/gbfs/docomo-cycle/';
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      if (url === docomo.discoveryUrl) return response({ version: '2.3', data: { ja: { feeds: ['station_information', 'station_status']
+        .map(name => ({ name, url: `${root}${name}.json` })) } } });
+      if (url === `${root}station_information.json`) return response({ version: '2.3', last_updated: seconds(), data: { stations: [
+        { station_id: '00010001', name: 'A1-01', lat: 35.6834, lon: 139.7347 }] } });
+      if (url === `${root}station_status.json`) return response({ version: '2.3', last_updated: seconds(), data: { stations: [
+        { station_id: '00010001', is_installed: true, is_renting: true, is_returning: true, num_bikes_available: 2, num_docks_available: 6 }] } });
+      throw new Error(`Unexpected upstream ${url}`);
+    }));
+    const collected = await independentCollectableFeeds().find(definition => definition.id === `${regionalSource(docomo)}:${docomo.id}`)!.collect();
+    expect(collected.vehicles.map(vehicle => [vehicle.vehicle_id, vehicle.vehicle_type])).toEqual([
+      ['docomo_jp_japan:station:00010001:ebike:1', 'ebike'], ['docomo_jp_japan:station:00010001:ebike:2', 'ebike']]);
+  });
+
   it('keeps its stations in a town inside its areas that has an outline and only other operators\' scooters', () => {
     const share = (id: string) => REGIONAL_BIKE_SYSTEMS.find(system => system.id === id)!;
     // V'lille's in Villeneuve-d'Ascq, Tourcoing, Croix, Wasquehal and Hem; Metro Bike Share's in Santa Monica.

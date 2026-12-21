@@ -1510,7 +1510,8 @@ async function fetchRegionalSystemFeeds(
     : { byId: new Map<string, VehicleType>(), shows: true, stale: false };
   const feedTypes = new Set(types.byId.keys());
   const typesById = system.dockedBikes
-    ? new Map([...types.byId, ...DOCKED_BIKE_TYPES.map(type => [type.vehicle_type_id, type] as const)])
+    ? new Map([...types.byId, ...DOCKED_BIKE_TYPES.map(type => [type.vehicle_type_id,
+      system.untypedEbikes ? { ...type, propulsion_type: 'electric_assist' } : type] as const)])
     : types.byId;
   if (!types.shows && !system.dockedBikes) {
     return { vehicles: [], stale: discovery.stale || types.stale, skipped: true };
