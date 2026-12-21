@@ -1500,6 +1500,18 @@ test('the operators\' zones are drawn unless turned off, for the providers shown
   // Bolt's slow zone's limit; Zürich's zones have none of their own.
   await expect(kinds).toHaveText(['No riding', 'No parking', 'Slow: 10 km/h', 'Parking']);
   await expect(legend.locator('.zone-legend-credit')).toHaveText('Stadt Zürich');
+  // On a desktop it is in the corner beside the credits; in a narrower window above them, clear of the keys. It rode
+  // up by the height of the providers' list, to the middle of the map.
+  if (await desktopLayout(page)) {
+    const size = page.viewportSize()!;
+    const from = async (other: string) => centre((await page.locator(other).boundingBox())!).y - centre((await legend.boundingBox())!).y;
+    await expect.poll(async () => Math.abs(await from('.map-attribution'))).toBeLessThan(2);
+    await page.setViewportSize({ width: 1024, height: size.height });
+    await expect.poll(() => from('.map-attribution')).toBeGreaterThan(30);
+    expect(await from('.map-attribution')).toBeLessThan(90);
+    expect(overlap((await legend.boundingBox())!, (await page.locator('.key-hints').boundingBox())!)).toBe(false);
+    await page.setViewportSize(size);
+  }
   // One shape and one edge for each kind, the operators' zones and the city's merged, under the scooters.
   await expect(edges).toHaveCount(4);
   expect(asked.length).toBeGreaterThan(0);

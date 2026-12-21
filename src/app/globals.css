@@ -3087,20 +3087,24 @@ svg {
   .location-card {
     max-width: 380px;
   }
-  /* The credits and the locate button share the bottom right corner, whatever the width of the button. */
+  /* The credits and the locate button share the bottom right corner, whatever the width of the button. So does the
+     zones' legend, on a line of its own above them where it would reach the keys in the other corner. */
   .map-corner {
     position: fixed;
     right: 24px;
     bottom: max(24px, var(--sab));
     z-index: var(--z-map-actions);
     display: flex;
-    flex-direction: row-reverse;
+    flex-flow: row-reverse wrap-reverse;
     align-items: center;
     gap: 12px;
+    max-width: calc(100vw - 464px);
     pointer-events: none;
   }
+  /* The dock is not under them: nothing to ride above. */
   .map-corner > * {
     position: static;
+    translate: none;
     pointer-events: auto;
   }
   .map-credits {
