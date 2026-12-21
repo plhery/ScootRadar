@@ -1070,7 +1070,11 @@ cache's reader at 00:22 UTC on 7 December: 1,749 bikes at 642 stations in 36 are
   had ended by 7 December list no town on nextbike's map that day, and Kolín no bike. All year by their pages: Praha,
   Brno, Ostrava, Hradec Králové, Mladá Boleslav, Beroun, Krnov, Uherské Hradiště, Třebíč, Hodonín. Piešťany
   (`nextbike_sk_zu`): nextbike Slovakia ends the Trnava region's season on 15 December and names no day for the
-  spring, so its break is from 16 December until `clear`, 1 May at the latest.
+  spring, so its break is from 16 December until `clear`, 1 May at the latest. Žilina's BikeKIA
+  (`nextbike_sk_ak`, the city's with Arriva) took its bikes in at 08:00 UTC on 17 December 2026 (24 the hour
+  before), and its feed answers 404 from 11:40 UTC on the 21st, nextbike's map listing no town for it; its break is
+  17 December to 9 March, the day its 2026 season began after the winter break
+  ([Arriva, 6 March 2026](https://arriva.sk/press/2026_03_06_ARRIVA_TS_BikeKIA%20v%20%C5%BDiline%20za%C4%8D%C3%ADna%20sez%C3%B3nu.pdf)).
   No season: Vsetín and Valašské Meziříčí (`nextbike_cz_vm`), whose page ends the period on 31 October 2026 and which
   had 184 bikes out on 7 December; Říčany and Dobruška, whose pages end on 31 December, are areas of Praha's and
   Hradec Králové's feeds, which run all year, so a break of theirs would change nothing. No break is published for
