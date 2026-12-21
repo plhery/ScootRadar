@@ -3029,6 +3029,13 @@ enum ScooterSearchBarState: Equatable, Sendable {
         }
     }
 
+    /// Whether the vehicles chosen are shared at the place: with Scooters chosen, not in a town of bikes alone, as
+    /// Paris, where the dock says there are none.
+    private static func hasData(at destination: MapDestination, kinds: ScooterVehicleChoice) -> Bool {
+        guard destination.isCovered, kinds == .scooters else { return destination.isCovered }
+        return ScooterCityCatalog.contains(destination.point) || !ScooterCityCatalog.contains(destination.point, bikes: true)
+    }
+
     /// The second line; nil when there is only one.
     var subtitle: String? { subtitle(kinds: .scooters) }
 
@@ -3039,7 +3046,7 @@ enum ScooterSearchBarState: Equatable, Sendable {
         switch self {
         case let .place(destination):
             // "Scooters near this place" would be untrue where there is no scooter data.
-            destination.isCovered
+            Self.hasData(at: destination, kinds: kinds)
                 ? kinds.words(
                     scooters: String(localized: "Scooters near this place"),
                     bikes: String(localized: "Bikes near this place"),
@@ -3053,7 +3060,7 @@ enum ScooterSearchBarState: Equatable, Sendable {
 
     func accessibilityLabel(kinds: ScooterVehicleChoice) -> String {
         switch self {
-        case let .place(destination) where destination.isCovered:
+        case let .place(destination) where Self.hasData(at: destination, kinds: kinds):
             String(
                 format: kinds.words(
                     scooters: String(localized: "Showing scooters near %@"),

@@ -84,7 +84,17 @@ sealed interface ScooterSearchBarState {
     data class Place(
         val destination: MapDestination,
         val kinds: ScooterVehicleKinds = ScooterVehicleKinds.Scooters,
-    ) : ScooterSearchBarState
+    ) : ScooterSearchBarState {
+        /**
+         * Whether the vehicles chosen are shared at the place: with Scooters chosen, not in a town of bikes alone, as
+         * Paris, where the dock says there are none.
+         */
+        internal val hasData: Boolean
+            get() = destination.isCovered && (
+                kinds != ScooterVehicleKinds.Scooters || ScooterCityCatalog.contains(destination.point) ||
+                    !ScooterCityCatalog.contains(destination.point, bikes = true)
+                )
+    }
 
     /** A spinner and "Finding your location…". */
     data object Locating : ScooterSearchBarState
@@ -100,7 +110,7 @@ sealed interface ScooterSearchBarState {
     val subtitle: String?
         get() = when (this) {
             // "Scooters near this place" would be untrue where there is no scooter data.
-            is Place -> if (destination.isCovered) {
+            is Place -> if (hasData) {
                 when (kinds) {
                     ScooterVehicleKinds.Scooters -> localized("Scooters near this place")
                     ScooterVehicleKinds.Bikes -> localized("Bikes near this place")
@@ -114,7 +124,7 @@ sealed interface ScooterSearchBarState {
 
     val accessibilityLabel: String
         get() = when (this) {
-            is Place -> if (destination.isCovered) {
+            is Place -> if (hasData) {
                 val format = when (kinds) {
                     ScooterVehicleKinds.Scooters -> localized("Showing scooters near %@")
                     ScooterVehicleKinds.Bikes -> localized("Showing bikes near %@")

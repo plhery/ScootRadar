@@ -83,12 +83,13 @@ class ScooterCatalogTest {
         // Only scooters count the scooter towns and their countries.
         assertEquals(ScooterCityCatalog.cities.size, ScooterCityCatalog.cityCount)
 
-        // A place there is covered, as the website's search answers: with scooters chosen the dock offers its bikes.
+        // A place there is covered, as the website's search answers: with scooters chosen the dock offers its bikes, and
+        // the search bar names no scooters.
         val place = paris.destination
         assertTrue(place.isCovered)
         assertTrue(MapDestination(title = "Paris", point = paris.center).isCovered)
         assertEquals(
-            localized("Scooters near this place"),
+            localized("Tap to search a city or address"),
             ScooterSearchBarState.Place(place, kinds = ScooterVehicleKinds.Scooters).subtitle,
         )
         assertEquals(localized("Bikes near this place"), ScooterSearchBarState.Place(place, kinds = ScooterVehicleKinds.Bikes).subtitle)

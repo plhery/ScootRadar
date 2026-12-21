@@ -315,6 +315,15 @@ class ScooterVehicleKindsControllerTest {
         assertEquals("Vehicles near this place", bar(Both).subtitle)
         assertEquals("Showing vehicles near Bahnhofstrasse", bar(Both).accessibilityLabel)
 
+        // A town of bikes alone: the dock says there are no scooters there, and the bar promises none.
+        val paris = MapDestination(title = "Châtelet", point = GeoPoint(latitude = 48.8584, longitude = 2.3470))
+        assertTrue(paris.isCovered)
+        val scooters = ScooterSearchBarState.Place(paris, kinds = Scooters)
+        assertEquals("Tap to search a city or address", scooters.subtitle)
+        assertEquals("Châtelet", scooters.accessibilityLabel)
+        assertEquals("Bikes near this place", ScooterSearchBarState.Place(paris, kinds = Bikes).subtitle)
+        assertEquals("Vehicles near this place", ScooterSearchBarState.Place(paris, kinds = Both).subtitle)
+
         model.setVehicleKinds(Both)
         model.setSearchedDestination(place)
         assertEquals(bar(Both), model.searchBarState)

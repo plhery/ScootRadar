@@ -2172,11 +2172,12 @@ extension ScooterModelsTests {
         // Only scooters count the scooter towns and their countries.
         XCTAssertEqual(ScooterCityCatalog.cityCount, ScooterCityCatalog.cities.count)
 
-        // A place there is covered, as the website's search answers: with scooters chosen the dock offers its bikes.
+        // A place there is covered, as the website's search answers: with scooters chosen the dock offers its bikes, and
+        // the search bar names no scooters.
         let place = paris.destination
         XCTAssertTrue(place.isCovered)
         XCTAssertTrue(MapDestination(title: "Paris", point: paris.center).isCovered)
-        XCTAssertEqual(ScooterSearchBarState.place(place).subtitle(kinds: .scooters), "Scooters near this place")
+        XCTAssertEqual(ScooterSearchBarState.place(place).subtitle(kinds: .scooters), "Tap to search a city or address")
         XCTAssertEqual(ScooterSearchBarState.place(place).subtitle(kinds: .bikes), "Bikes near this place")
 
         // Lime's e-bikes past London's scooter zone, by Borehamwood.
@@ -3366,6 +3367,14 @@ extension ScooterModelsTests {
         XCTAssertEqual(served.accessibilityLabel(kinds: .bikes), "Showing bikes near \("Zürich HB".isolated)")
         XCTAssertEqual(served.accessibilityLabel(kinds: .both), "Showing vehicles near \("Zürich HB".isolated)")
         XCTAssertEqual(served.accessibilityLabel, "Showing scooters near \("Zürich HB".isolated)")
+        // A town of bikes alone: the dock says there are no scooters there, and the bar promises none.
+        let bikesAlone = ScooterSearchBarState.place(
+            MapDestination(title: "Châtelet", point: GeoPoint(latitude: 48.8584, longitude: 2.3470))
+        )
+        XCTAssertEqual(bikesAlone.subtitle, String(localized: "Tap to search a city or address"))
+        XCTAssertEqual(bikesAlone.accessibilityLabel, "Châtelet")
+        XCTAssertEqual(bikesAlone.subtitle(kinds: .bikes), "Bikes near this place")
+        XCTAssertEqual(bikesAlone.subtitle(kinds: .both), "Vehicles near this place")
         // Where no operator shares data, the place alone, in every mode.
         let unserved = ScooterSearchBarState.place(
             MapDestination(title: "Paradeplatz", point: GeoPoint(latitude: 46.7741, longitude: 8.1558))
