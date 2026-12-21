@@ -7,6 +7,7 @@ import com.plhery.scootradar.core.model.ScooterDirectionsControl
 import com.plhery.scootradar.core.model.ScooterMapLook
 import com.plhery.scootradar.core.model.ScooterProviderHealth
 import com.plhery.scootradar.core.model.ScooterResponseMetadata
+import com.plhery.scootradar.core.model.ScooterVehicleKinds
 import com.plhery.scootradar.core.model.ScooterWalk
 import com.plhery.scootradar.core.model.ScooterWalkAnnouncement
 import com.plhery.scootradar.core.model.ScooterWalkFailure
@@ -305,6 +306,7 @@ internal fun ScooterMapController.followWalkTarget(
     meta: ScooterResponseMetadata?,
     loadedFor: GeoBounds,
     previousIDs: Set<String>,
+    kinds: ScooterVehicleKinds,
 ) {
     var walk = walk.value ?: return
     val scooter = (walk.target as? ScooterWalkTarget.Scooter)?.scooter ?: return
@@ -335,9 +337,11 @@ internal fun ScooterMapController.followWalkTarget(
         return
     }
     val point = scooter.coordinate
-    if (!listsEveryScooter(scooter.provider, at = point, meta = meta, loadedFor = loadedFor)) {
-        val pending = newlyListed.filter { it.provider == scooter.provider && it.distance(from = point) <= WalkRoute.rebindDistance }
-            .mapTo(mutableSetOf()) { it.id }
+    // An answer without its kind, once Bikes is chosen on the way to a scooter, says nothing of it.
+    if (!kinds.includes(scooter) || !listsEveryScooter(scooter.provider, at = point, meta = meta, loadedFor = loadedFor)) {
+        val pending = newlyListed.filter {
+            it.provider == scooter.provider && it.isBike == scooter.isBike && it.distance(from = point) <= WalkRoute.rebindDistance
+        }.mapTo(mutableSetOf()) { it.id }
         if (pending != pendingIDs) setWalk(walk.copy(pendingReplacementIDs = pending))
         return
     }
@@ -408,13 +412,14 @@ internal fun ScooterMapController.followCardScooter(scooter: Scooter, previousID
 }
 
 /**
- * The nearest scooter of the same provider within a few metres of where [scooter][of] stood, and nearer to there than
- * to where any of its neighbours was seen ([ScooterNeighbours]): a neighbour under a new id is not it.
+ * The nearest vehicle of the same provider and kind within a few metres of where [scooter][of] stood, and nearer to
+ * there than to where any of its neighbours was seen ([ScooterNeighbours]): a neighbour under a new id is not it, nor
+ * a bike beside a scooter.
  */
 private fun ScooterMapController.successor(of: Scooter, among: List<Scooter> = vehicles.value): Scooter? {
     val point = of.coordinate
     return among
-        .filter { it.provider == of.provider }
+        .filter { it.provider == of.provider && it.isBike == of.isBike }
         .map { it to it.distance(from = point) }
         .filter { it.second <= WalkRoute.rebindDistance && neighbours.mayBe(of, candidate = it.first) }
         .minByOrNull { it.second }

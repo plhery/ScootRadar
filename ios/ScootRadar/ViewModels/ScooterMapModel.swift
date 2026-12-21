@@ -3318,9 +3318,12 @@ extension ScooterMapModel {
         }
         let point = GeoPoint(scooter.coordinate)
         let knownIDs = previousIDs.subtracting(walk.pendingReplacementIDs)
-        guard Self.listsEveryScooter(of: scooter.provider, at: point, in: meta, loadedFor: bounds) else {
+        guard Self.listsEveryScooter(of: scooter.provider, at: point, in: meta, loadedFor: bounds),
+              // An answer without its kind, once Bikes is chosen on the way to a scooter, says nothing of it.
+              queryVehicleChoice?.shows(scooter) != false else {
             let pending = Set(vehicles.lazy.filter {
-                !knownIDs.contains($0.id) && $0.provider == scooter.provider && $0.distance(from: point) <= WalkRoute.rebindDistance
+                !knownIDs.contains($0.id) && $0.provider == scooter.provider && $0.isBike == scooter.isBike &&
+                    $0.distance(from: point) <= WalkRoute.rebindDistance
             }.map(\.id))
             if pending != walk.pendingReplacementIDs {
                 walk.pendingReplacementIDs = pending
@@ -3392,11 +3395,12 @@ extension ScooterMapModel {
         })
     }
 
-    /// The nearest scooter of the same provider within a few metres of where `scooter` stood.
+    /// The nearest vehicle of the same provider and kind within a few metres of where `scooter` stood: a bike beside a
+    /// scooter is not that scooter under a new id.
     private static func nearest(ofTheProviderOf scooter: Scooter, among candidates: [Scooter]) -> Scooter? {
         let point = GeoPoint(scooter.coordinate)
         return candidates
-            .filter { $0.provider == scooter.provider }
+            .filter { $0.provider == scooter.provider && $0.isBike == scooter.isBike }
             .map { (scooter: $0, metres: $0.distance(from: point)) }
             .filter { $0.metres <= WalkRoute.rebindDistance }
             .min { $0.metres < $1.metres }?

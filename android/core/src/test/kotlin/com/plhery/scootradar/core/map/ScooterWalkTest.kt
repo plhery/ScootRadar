@@ -1213,6 +1213,60 @@ class ScooterWalkTest {
     }
 
     /**
+     * The app stops asking for scooters once Bikes is chosen: an answer of bikes alone said the scooter was taken, or
+     * handed the walk to a bike of its app beside it.
+     */
+    @Test
+    fun aWalkToAScooterGoesOnOnceBikesIsChosenBesideABikeOfItsApp() = runTest {
+        val target = scooter("s1", at = point(east = 300, north = 0))
+        val bike = scooter("b1", at = point(east = 305, north = 0)).copy(vehicleType = "ebike")
+        val h = shownWalk(to = target)
+        h.api.setResponse(ScooterResponse(vehicles = listOf(bike)))
+        h.model.setVehicleKinds(ScooterVehicleKinds.Bikes)
+        assertTrue(waitUntil { h.api.calls == 2 && !h.model.isLoading.value })
+        for (call in 3..4) {
+            h.clock.advance(60.0)
+            load(h, ScooterResponse(vehicles = listOf(bike)), call = call)
+            assertEquals("call $call", ScooterWalkPhase.Shown, h.model.walk.value?.phase)
+            assertEquals("call $call", ScooterWalkTarget.Scooter(target), h.model.walk.value?.target)
+            assertEquals("call $call", target.id, h.model.selectedScooterID.value)
+        }
+
+        // With Both, an answer lists the scooters again: gone from two of them, it is taken.
+        h.clock.advance(60.0)
+        h.model.setVehicleKinds(ScooterVehicleKinds.Both)
+        assertTrue(waitUntil { h.api.calls == 5 && !h.model.isLoading.value })
+        assertEquals(ScooterWalkPhase.Shown, h.model.walk.value?.phase)
+        h.clock.advance(60.0)
+        load(h, ScooterResponse(vehicles = listOf(bike)), call = 6)
+        assertEquals(ScooterWalkPhase.Gone, h.model.walk.value?.phase)
+        assertEquals(ScooterWalkTarget.Scooter(target), h.model.walk.value?.target)
+    }
+
+    /** A bike newly listed beside a scooter just taken is not that scooter under a new id. */
+    @Test
+    fun neitherACardNorAWalkMovesToABikeOfItsAppParkedBesideItsScooter() = runTest {
+        val target = scooter("s1", at = point(east = 300, north = 0))
+        val bike = scooter("b1", at = point(east = 305, north = 0)).copy(vehicleType = "ebike")
+        val card = harness(vehicles = listOf(target), rider = rider)
+        card.model.setVehicleKinds(ScooterVehicleKinds.Both)
+        assertTrue(waitUntil { card.api.calls == 2 && !card.model.isLoading.value })
+        card.model.selectScooter(target.id)
+        load(card, ScooterResponse(vehicles = listOf(bike)), call = 3)
+        assertNull(card.model.selectedScooter)
+
+        val walk = harness(vehicles = listOf(target), rider = rider)
+        walk.model.setVehicleKinds(ScooterVehicleKinds.Both)
+        assertTrue(waitUntil { walk.api.calls == 2 && !walk.model.isLoading.value })
+        walk.model.selectScooter(target.id)
+        walk.model.showWalkingRoute(ScooterWalkTarget.Scooter(target))
+        assertTrue(waitUntil { walk.model.walk.value?.phase == ScooterWalkPhase.Shown })
+        load(walk, ScooterResponse(vehicles = listOf(bike)), call = 3)
+        assertEquals(ScooterWalkTarget.Scooter(target), walk.model.walk.value?.target)
+        assertEquals(target.id, walk.model.selectedScooterID.value)
+    }
+
+    /**
      * The data's own time is the oldest of every app's positions shown, which a late feed in view, or a sweep under way,
      * holds back for minutes: two reads of the walked scooter's app are told apart by its own time, meta.shownSince
      * (week review, finding 1.1).

@@ -629,6 +629,59 @@ final class ScooterWalkTests: XCTestCase {
         }
     }
 
+    /// The app stops asking for scooters once Bikes is chosen: an answer of bikes alone said the scooter was taken, or
+    /// handed the walk to a bike of its app beside it.
+    func testAWalkToAScooterGoesOnOnceBikesIsChosenBesideABikeOfItsApp() async throws {
+        let target = scooter("s1", at: point(east: 300, north: 0))
+        let bike = scooter("b1", at: point(east: 305, north: 0), kind: .ebike)
+        let h = try await shownWalk(to: target)
+        await h.api.setResponse(ScooterResponse(vehicles: [bike]))
+        h.model.vehicleChoice = .bikes
+        let bikes = await waitUntil { await h.api.calls == 2 && !h.model.isLoading }
+        XCTAssertTrue(bikes)
+        for call in 3 ... 4 {
+            h.clock.advance(60)
+            try await load(h, ScooterResponse(vehicles: [bike]), call: call)
+            XCTAssertEqual(h.model.walk?.phase, .shown, "call \(call)")
+            XCTAssertEqual(h.model.walk?.target, .scooter(target), "call \(call)")
+            XCTAssertEqual(h.model.selectedScooterID, target.id, "call \(call)")
+        }
+
+        // With Both, an answer lists the scooters again: gone from two of them, it is taken.
+        h.model.vehicleChoice = .both
+        let both = await waitUntil { await h.api.calls == 5 && !h.model.isLoading }
+        XCTAssertTrue(both)
+        XCTAssertEqual(h.model.walk?.phase, .shown)
+        h.clock.advance(60)
+        try await load(h, ScooterResponse(vehicles: [bike]), call: 6)
+        XCTAssertEqual(h.model.walk?.phase, .gone)
+        XCTAssertEqual(h.model.walk?.target, .scooter(target))
+    }
+
+    func testNeitherACardNorAWalkMovesToABikeOfItsAppParkedBesideItsScooter() async throws {
+        let target = scooter("s1", at: point(east: 300, north: 0))
+        let bike = scooter("b1", at: point(east: 305, north: 0), kind: .ebike)
+        let card = try await harness(vehicles: [target], rider: rider)
+        card.model.vehicleChoice = .both
+        let both = await waitUntil { await card.api.calls == 2 && !card.model.isLoading }
+        XCTAssertTrue(both)
+        card.model.selectScooter(target.id)
+        try await load(card, ScooterResponse(vehicles: [bike]), call: 3)
+        XCTAssertNil(card.model.selectedScooter, "The scooter is taken: its card closes")
+
+        let walk = try await harness(vehicles: [target], rider: rider)
+        walk.model.vehicleChoice = .both
+        let listed = await waitUntil { await walk.api.calls == 2 && !walk.model.isLoading }
+        XCTAssertTrue(listed)
+        walk.model.selectScooter(target.id)
+        walk.model.showWalkingRoute(to: .scooter(target))
+        let shown = await waitUntil { walk.model.walk?.phase == .shown }
+        XCTAssertTrue(shown)
+        try await load(walk, ScooterResponse(vehicles: [bike]), call: 3)
+        XCTAssertEqual(walk.model.walk?.target, .scooter(target))
+        XCTAssertEqual(walk.model.selectedScooterID, target.id)
+    }
+
     func testAScooterStandingFadedWhileItsAppIsCollectedAgainIsNotTaken() async throws {
         let target = scooter("s1", at: point(east: 300, north: 0))
         let other = scooter("s2", at: point(east: -200, north: 0))
@@ -1227,10 +1280,12 @@ final class ScooterWalkTests: XCTestCase {
         return h
     }
 
-    private func scooter(_ id: String, provider: String = "lime", battery: Int = 80, at point: GeoPoint) -> Scooter {
+    private func scooter(
+        _ id: String, provider: String = "lime", battery: Int = 80, at point: GeoPoint, kind: ScooterVehicleKind = .scooter
+    ) -> Scooter {
         Scooter(
             provider: provider, latitude: point.latitude, longitude: point.longitude, battery: battery,
-            rangeMeters: nil, vehicleID: id, deepLink: nil, rentalURIs: nil, distanceMeters: 0
+            rangeMeters: nil, vehicleID: id, deepLink: nil, rentalURIs: nil, distanceMeters: 0, kind: kind
         )
     }
 
