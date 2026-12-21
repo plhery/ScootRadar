@@ -422,9 +422,11 @@ is a docked share whose feed links no station or bike, unless said:
 - **BIXI** (`bixi`, Montréal): `https://gbfs.velobixi.com/gbfs/2-2/gbfs.json` (GBFS 2.2), 2,273 bikes at 263
   stations; its app is Lyft's (App Store 628543321, `com.eightd.biximobile`). Its red is darkened from #fe2d1e.
 - **Indego** (`indego`, Philadelphia): `https://gbfs.bcycle.com/bcycle_indego/gbfs.json` (GBFS 1.1), BCycle's system,
-  2,020 bikes at 327 stations, no types. Its feed names the BCycle app and links each station on
-  www.bcycle.com/applink, which now redirects to revolutionbts.com, so none is let through; rideindego.com links the
-  Indego app (App Store 1071466134, `com.bicycletransit.indego`), the catalog's. Its blue is darkened a little.
+  2,020 bikes at 327 stations, no `vehicle_types`: each station counts its e-bikes in `num_bikes_available_types`, an
+  object (`classic`, `smart`, `electric`), read since 21 December 2026, when 1,718 of 2,231 were e-bikes. Its feed names
+  the BCycle app and links each station on www.bcycle.com/applink, which now redirects to revolutionbts.com, so none is
+  let through; rideindego.com links the Indego app (App Store 1071466134, `com.bicycletransit.indego`), the catalog's.
+  Its blue is darkened a little.
 - **Mobi by Rogers** (`mobi`, Vancouver): `https://gbfs.kappa.fifteen.eu/gbfs/2.2/mobi/en/gbfs.json` (GBFS 2.2),
   Fifteen's, 2,008 bikes (378 e-bikes) at 262 stations. Not a docked share: its `free_bike_status` lists 2,178 bikes,
   2,169 of them at a station, as nextbike's does. Its links are placeholders (`todo://app?sid=…`). Its red is its

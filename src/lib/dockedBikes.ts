@@ -88,7 +88,8 @@ const count = (value: unknown) => typeof value === 'number' && Number.isInteger(
 /**
  * A station's vehicles to rent, by type: by the feed's types where it counts them so (vehicle_types_available, as
  * Lyft's), else by Vélib's two kinds ("mechanical" and "ebike" in num_bikes_available_types), else its e-bikes among its
- * bikes (num_ebikes_available), else its bikes, or GBFS 3's vehicles, as pedal bikes.
+ * bikes (num_ebikes_available, or BCycle's "electric" in num_bikes_available_types, an object there), else its bikes, or
+ * GBFS 3's vehicles, as pedal bikes.
  */
 export function stationCounts(
   state: NonNullable<NonNullable<DockedStationStatus['data']>['stations']>[number],
@@ -103,7 +104,8 @@ export function stationCounts(
     return pairs([DOCKED_BIKE_TYPE, count(kinds.mechanical)], [DOCKED_EBIKE_TYPE, count(kinds.ebike)]);
   }
   const bikes = count(state.num_bikes_available ?? state.num_vehicles_available);
-  const ebikes = Math.min(count(state.num_ebikes_available), bikes);
+  const electric = (state.num_bikes_available_types as { electric?: unknown } | null | undefined)?.electric;
+  const ebikes = Math.min(count(electric ?? state.num_ebikes_available), bikes);
   return pairs([DOCKED_BIKE_TYPE, bikes - ebikes], [DOCKED_EBIKE_TYPE, ebikes]);
 }
 

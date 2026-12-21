@@ -21,6 +21,10 @@ describe('a docked share\'s counts', () => {
     // Vélib's, whose feed has no types.
     expect(stationCounts({ num_bikes_available: 18, num_bikes_available_types: [{ mechanical: 12 }, { ebike: 6 }] }, new Set()))
       .toEqual([[DOCKED_BIKE_TYPE, 12], [DOCKED_EBIKE_TYPE, 6]]);
+    // BCycle's, as Indego's and Metro Bike Share's, an object: most of Indego's are e-bikes (21 December 2026).
+    expect(stationCounts({ num_bikes_available: 11, num_bikes_available_types: { classic: 2, smart: 1, electric: 8 } }, new Set()))
+      .toEqual([[DOCKED_BIKE_TYPE, 3], [DOCKED_EBIKE_TYPE, 8]]);
+    expect(stationCounts({ num_bikes_available: 0, num_bikes_available_types: { classic: 0, smart: 0, electric: 0 } }, new Set())).toEqual([]);
     expect(stationCounts({ num_bikes_available: 7, num_ebikes_available: 3 }, new Set())).toEqual([[DOCKED_BIKE_TYPE, 4], [DOCKED_EBIKE_TYPE, 3]]);
     expect(stationCounts({ num_vehicles_available: 5 }, new Set())).toEqual([[DOCKED_BIKE_TYPE, 5]]);
     expect(stationCounts({ num_bikes_available: -1, num_ebikes_available: 2.5 }, new Set())).toEqual([]);
