@@ -3019,6 +3019,9 @@ extension ScooterModelsTests {
         // The day as the language and the region write it.
         XCTAssertEqual(ScooterSeasonalPause.dayName("12-15", locale: Locale(identifier: "en_GB")), "15 December")
         XCTAssertEqual(ScooterSeasonalPause.dayName("12-15", locale: Locale(identifier: "en_US")), "December 15")
+        XCTAssertEqual(ScooterSeasonalPause.dayName("12-01", locale: Locale(identifier: "fr_FR")), "1er décembre")
+        XCTAssertEqual(ScooterSeasonalPause.dayName("12-11", locale: Locale(identifier: "fr_FR")), "11 décembre")
+        XCTAssertEqual(ScooterSeasonalPause.dayName("12-01", locale: Locale(identifier: "de_CH")), "1. Dezember")
         let english = ScooterSeasonalPause.dayName("12-15", locale: ScooterLanguage.en.locale)
         let sentences: [ScooterLanguage: String] = [
             .en: "Off season in Skien: from \(english) until the streets are clear",

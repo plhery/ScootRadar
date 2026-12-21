@@ -99,10 +99,14 @@ export function formatMonth(month: number, locale: AppLocale, region?: string): 
     .format(Date.UTC(2001, month - 1, 15));
 }
 
-/** A day of the year, "MM-DD", as the language and region write it: "15 December", "December 15" in the US. */
+/**
+ * A day of the year, "MM-DD", as the language and region write it: "15 December", "December 15" in the US. French
+ * writes the first of a month "1er décembre", which Intl gives as "1 décembre".
+ */
 export function formatDayOfYear(date: string, locale: AppLocale, region?: string): string {
-  return new Intl.DateTimeFormat(formatLocale(locale, region), { day: 'numeric', month: 'long', timeZone: 'UTC' })
+  const day = new Intl.DateTimeFormat(formatLocale(locale, region), { day: 'numeric', month: 'long', timeZone: 'UTC' })
     .format(Date.UTC(2001, Number(date.slice(0, 2)) - 1, Number(date.slice(3, 5))));
+  return locale === 'fr' ? day.replace(/^1(?=\s)/, '1er') : day;
 }
 
 export function formatUiText(text: UiText, formatter: UiTextFormatter): string {

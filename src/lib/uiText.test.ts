@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { translate, type AppLocale, type TranslationKey } from '@/lib/i18n';
-import { formatClockTime, formatUiText, formatWallTime, isSingular, type UiTextFormatter } from '@/lib/uiText';
+import { formatClockTime, formatDayOfYear, formatUiText, formatWallTime, isSingular, type UiTextFormatter } from '@/lib/uiText';
 
 // Echoes the key and its values, so the test shows what reaches the dictionary.
 const i18n: UiTextFormatter = {
@@ -12,6 +12,17 @@ const i18n: UiTextFormatter = {
 
 // Built in local time, so the expectations hold in any time zone.
 const AT = new Date(2026, 9, 3, 14, 2).getTime();
+
+describe('formatDayOfYear', () => {
+  it('writes the first of a month as French does', () => {
+    for (const region of ['CH', 'FR', 'BE', undefined]) {
+      expect(formatDayOfYear('12-01', 'fr', region)).toBe('1er décembre');
+      expect(formatDayOfYear('12-11', 'fr', region)).toBe('11 décembre');
+    }
+    expect(formatDayOfYear('12-01', 'de', 'CH')).toBe('1. Dezember');
+    expect(formatDayOfYear('12-01', 'en', 'US')).toBe('December 1');
+  });
+});
 
 describe('formatClockTime', () => {
   it('shows hours and minutes on the 24-hour clock in every app language', () => {

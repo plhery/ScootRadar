@@ -2040,7 +2040,11 @@ struct ScooterSeasonalPause: Equatable, Sendable {
         formatter.timeZone = calendar.timeZone
         formatter.locale = locale
         formatter.setLocalizedDateFormatFromTemplate("dMMMM")
-        return formatter.string(from: instant)
+        let written = formatter.string(from: instant)
+        // French writes the first of a month "1er décembre", which the formatter gives as "1 décembre".
+        guard locale.language.languageCode == .french, written.hasPrefix("1"), written.dropFirst().first?.isWhitespace == true
+        else { return written }
+        return "1er" + written.dropFirst()
     }
 }
 

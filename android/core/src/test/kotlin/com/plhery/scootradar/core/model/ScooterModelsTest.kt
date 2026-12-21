@@ -2713,6 +2713,9 @@ class ScooterModelsTest {
         // The day as the language and the region write it.
         assertEquals("15 December", ScooterSeasonalPause.dayName("12-15", locale = Locale.forLanguageTag("en-GB")))
         assertEquals("December 15", ScooterSeasonalPause.dayName("12-15", locale = Locale.forLanguageTag("en-US")))
+        assertEquals("1er décembre", ScooterSeasonalPause.dayName("12-01", locale = Locale.forLanguageTag("fr-FR")))
+        assertEquals("11 décembre", ScooterSeasonalPause.dayName("12-11", locale = Locale.forLanguageTag("fr-FR")))
+        assertEquals("1. Dezember", ScooterSeasonalPause.dayName("12-01", locale = Locale.forLanguageTag("de-CH")))
         val english = ScooterSeasonalPause.dayName("12-15", locale = ScooterLanguage.En.locale)
         val sentences = mapOf(
             ScooterLanguage.En to "Off season in Skien: from $english until the streets are clear",

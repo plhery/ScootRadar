@@ -182,7 +182,9 @@ data class ScooterSeasonalPause(
             val day = date.takeLast(2).toIntOrNull() ?: return date
             val instant = LocalDate.of(2001, 1, 1).plusMonths(month - 1L).plusDays(day - 1L)
                 .atStartOfDay(ZoneOffset.UTC).toInstant()
-            return ScooterDateFormat.skeleton("MMMMd", instant, ZoneOffset.UTC, locale)
+            val written = ScooterDateFormat.skeleton("MMMMd", instant, ZoneOffset.UTC, locale)
+            // French writes the first of a month "1er décembre", which the format gives as "1 décembre".
+            return if (locale.language == "fr" && written.startsWith("1") && written[1].isWhitespace()) "1er" + written.drop(1) else written
         }
     }
 }
