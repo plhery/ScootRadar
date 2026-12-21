@@ -168,12 +168,12 @@ interface Kept {
 }
 
 /** A kept answer as read: of scooters, as the cache gives them (ScooterResponse), or of zones. */
-type StoredBody = { meta?: Record<string, unknown> } & Partial<Pick<ScooterResponse, 'vehicles' | 'clusters' | 'lastSeen' | 'parking' | 'providers' | 'bikeProviders'>>;
+type StoredBody = { meta?: Record<string, unknown> } & Partial<Pick<ScooterResponse, 'vehicles' | 'clusters' | 'lastSeen' | 'parking' | 'stations' | 'providers' | 'bikeProviders'>>;
 type Stored = { age: number; body: StoredBody; source: string | null };
 
 /**
  * A neighbour's answer cut down to the box asked for, `bounds`, as the cache would have answered it: the scooters,
- * the faded ones (lastSeen) and the parking inside it, the count of each app's scooters and of all (providers,
+ * the faded ones (lastSeen), the parking and the bike stations inside it, the count of each app's scooters and of all (providers,
  * totalVehicles) from those, and of each app's bikes (bikeProviders), the apps whose faded ones are left and the oldest time of theirs (lastSeenAt), and the
  * apps that run in the box (availableProviders). Until 24 November 2026 it was given whole: during an outage a phone's view of Zürich was
  * given the scooters of a desktop's wider one, and its counts (Codex's review of 14 to 20 November 2026; week review
@@ -187,10 +187,10 @@ type Stored = { age: number; body: StoredBody; source: string | null };
  * not of the cache's shape: the box is then given only its own.
  */
 function cropToBox(body: StoredBody, bounds: MapBounds, kinds?: ReadonlySet<VehicleKind>): StoredBody | null {
-  const { meta, vehicles, clusters, lastSeen, parking } = body;
+  const { meta, vehicles, clusters, lastSeen, parking, stations } = body;
   if (!meta || !Array.isArray(vehicles) || (clusters !== undefined && (!Array.isArray(clusters) || clusters.length > 0))
     || (lastSeen !== undefined && (!Array.isArray(lastSeen?.vehicles) || (lastSeen.clusters?.length ?? 0) > 0))
-    || (parking !== undefined && !Array.isArray(parking))) return null;
+    || (parking !== undefined && !Array.isArray(parking)) || (stations !== undefined && !Array.isArray(stations))) return null;
   const inside = (point: { lat: number; lng: number }) => boundsContainPoint(bounds, point.lat, point.lng);
   const kept = vehicles.filter(inside);
   const providers: Record<string, number> = {};
@@ -220,6 +220,10 @@ function cropToBox(body: StoredBody, bounds: MapBounds, kinds?: ReadonlySet<Vehi
     }
   }
   if (parking) body.parking = parking.filter(inside);
+  // As the cache gives them: no stations where there are none.
+  const docks = stations?.filter(inside);
+  if (docks?.length) body.stations = docks;
+  else delete body.stations;
   meta.availableProviders = providersForViewport(bounds, kinds);
   // Those no longer shown, as the cache names them for a box (withUnsupported); the wider box's areas stay in failedSources.
   const unsupported = unsupportedProvidersForViewport(bounds, kinds);
