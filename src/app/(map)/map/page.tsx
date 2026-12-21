@@ -1301,7 +1301,7 @@ export default function Home() {
         break;
       }
       case 'close':
-        if ((selectedVehicle || selectedParking) && !creditsOpen()) closeCard();
+        if ((selectedVehicle || selectedParking || selectedStation) && !creditsOpen()) closeCard();
         break;
     }
   });

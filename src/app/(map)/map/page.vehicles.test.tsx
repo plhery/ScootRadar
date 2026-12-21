@@ -154,3 +154,30 @@ it('says the filters hide them with Bikes alone', async () => {
   expect(drawn()).toBe('');
   expect(document.querySelector('.sheet')!.textContent).toMatch(/2 bikes hidden by your filters/);
 });
+
+const station: BikeStation = { id: 'velospot:1', provider: 'publibike', name: 'Bahnhof', lat: 47.377, lng: 8.542, virtual: false, renting: true,
+  bikes: 3, ebikes: 1, docks: 4 };
+
+it('closes the card of a bike station on Escape on a desktop', async () => {
+  stubDesktop();
+  viewport.zoom = 18;
+  localStorage.setItem('scooters-params', JSON.stringify({ vehicles: 'bike' }));
+  serve(() => data([bike('publibike', 'pb-1')], { stations: [station] } as Partial<ScooterResponse>, { zoom: 18 }));
+  await open();
+  await press('Station velospot:1');
+  expect(screen.getByRole('dialog')).toBeVisible();
+  await act(async () => { fireEvent.keyDown(document.body, { key: 'Escape' }); });
+  expect(screen.queryByRole('dialog')).toBeNull();
+});
+
+it('closes the card of a bike on Escape on a desktop', async () => {
+  stubDesktop();
+  viewport.zoom = 18;
+  localStorage.setItem('scooters-params', JSON.stringify({ vehicles: 'bike' }));
+  serve(() => data([bike('publibike', 'pb-1')], {}, { zoom: 18 }));
+  await open();
+  await press('Marker pb-1');
+  expect(screen.getByRole('dialog')).toBeVisible();
+  await act(async () => { fireEvent.keyDown(document.body, { key: 'Escape' }); });
+  expect(screen.queryByRole('dialog')).toBeNull();
+});
