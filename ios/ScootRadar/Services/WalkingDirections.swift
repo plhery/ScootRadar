@@ -15,6 +15,22 @@ protocol WalkingDirectionsClient: AnyObject {
 enum WalkingDirectionsError: Error, Equatable {
     /// MapKit answered without a route.
     case noRoute
+    /// Nothing answered: the phone offline, or Apple's server out of reach.
+    case unanswered
+
+    /// `error` of MapKit's directions, as `unanswered` when no answer came. A route that isn't there and too many
+    /// requests are answers.
+    static func from(_ error: Error) -> Error {
+        var next: NSError? = error as NSError
+        while let current = next {
+            if current.domain == NSURLErrorDomain { return unanswered }
+            next = current.userInfo[NSUnderlyingErrorKey] as? NSError
+        }
+        return switch (error as? MKError)?.code {
+        case .serverFailure, .unknown: unanswered
+        default: error
+        }
+    }
 }
 
 /// Apple's walking directions, the ones Apple Maps gives: no other service is asked.
@@ -61,7 +77,7 @@ private final class DirectionsCalculation {
                                                        polyline.pointCount > 0 {
                 .success(polyline.geoPoints)
             } else {
-                .failure(error ?? WalkingDirectionsError.noRoute)
+                .failure(error.map(WalkingDirectionsError.from) ?? WalkingDirectionsError.noRoute)
             }
             MainActor.assumeIsolated { finish(result) }
         }

@@ -3152,10 +3152,22 @@ extension ScooterMapModel {
         walk.lastRequestAt = clock()
         self.walk = walk
         routeTask = Task { [weak self, directions = self.directions] in
-            let path = try? await directions.walkingPath(from: origin, to: target.point)
+            var path: [GeoPoint]?
+            var unanswered = false
+            do {
+                path = try await directions.walkingPath(from: origin, to: target.point)
+            } catch {
+                unanswered = error as? WalkingDirectionsError == .unanswered
+            }
             // A request that was replaced or cancelled answers nothing.
             guard let self, !Task.isCancelled, request == routeRequests else { return }
             routeTask = nil
+            if unanswered, !reveals {
+                // A route asked for again on the way that nothing answered, the phone offline, is not one of the walk's
+                // ten: a rider who left the route without signal gets a new one once back online, every fifteen seconds
+                // as before, rather than none for the rest of the walk.
+                self.walk?.reroutes = max(0, (self.walk?.reroutes ?? 0) - 1)
+            }
             routeFound(path, from: origin, to: target, reveals: reveals, reports: reports)
         }
     }

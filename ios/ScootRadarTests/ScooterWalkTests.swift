@@ -218,6 +218,41 @@ final class ScooterWalkTests: XCTestCase {
         XCTAssertEqual(h.model.walk?.reroutes, WalkRoute.maximumReroutes)
     }
 
+    /// Ten asks lost without signal took all the walk's ten, and back online the rider off the route got none.
+    func testNewRoutesNothingAnsweredAreNotAmongTheTen() async throws {
+        let target = scooter("s1", at: point(east: 300, north: 0))
+        let h = try await shownWalk(to: target)
+        let revision = try XCTUnwrap(h.model.walkTrail?.revision)
+        h.directions.result = .failure(WalkingDirectionsError.unanswered)
+        for index in 1 ... WalkRoute.maximumReroutes + 2 {
+            h.clock.advance(16)
+            h.model.userLocation = point(east: -100, north: index.isMultiple(of: 2) ? 200 : -200)
+            let lost = await waitUntil { h.directions.requests.count == index + 1 && h.model.walk?.reroutes == 0 }
+            XCTAssertTrue(lost, "Request \(index)")
+        }
+        XCTAssertEqual(h.model.walkTrail?.revision, revision, "The route on the map stays")
+
+        // Back online.
+        h.directions.result = nil
+        h.clock.advance(16)
+        h.model.userLocation = point(east: -100, north: -210)
+        let found = await waitUntil { h.model.walkTrail.map { $0.revision != revision } == true }
+        XCTAssertTrue(found)
+        XCTAssertEqual(h.model.walk?.reroutes, 1)
+    }
+
+    func testMapKitsErrorsAreTellingAnAnswerFromNone() {
+        let offline = NSError(domain: NSURLErrorDomain, code: NSURLErrorNotConnectedToInternet)
+        let wrapped = NSError(domain: MKError.errorDomain, code: Int(MKError.Code.directionsNotFound.rawValue),
+                              userInfo: [NSUnderlyingErrorKey: offline])
+        for error in [offline, wrapped, MKError(.serverFailure) as Error, MKError(.unknown) as Error] {
+            XCTAssertEqual(WalkingDirectionsError.from(error) as? WalkingDirectionsError, .unanswered, "\(error)")
+        }
+        for error in [MKError(.directionsNotFound), MKError(.loadingThrottled), MKError(.placemarkNotFound)] {
+            XCTAssertNil(WalkingDirectionsError.from(error) as? WalkingDirectionsError, "\(error)")
+        }
+    }
+
     func testAScooterThatMovedGetsANewRoute() async throws {
         let target = scooter("s1", at: point(east: 300, north: 0))
         let h = try await shownWalk(to: target)
