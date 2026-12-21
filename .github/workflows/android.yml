@@ -116,6 +116,24 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6 # v6.4.0
 
+      # Robolectric fetches each Android the JVM tests run on (android-all-instrumented, one jar per SDK) from Maven
+      # Central into ~/.m2, outside Gradle's caches, the first time a test needs it. On 21 December 2026 one fetch
+      # failed (MavenArtifactFetcher, an IOException) and turned fd9549375's run red until a re-run. The jars are kept
+      # between runs under Robolectric's version (gradle/libs.versions.toml), restored from the newest set for it, and
+      # saved again only when a run fetched a jar the set lacked (a new SDK in a test's @Config).
+      - id: robolectric
+        run: |
+          version=$(sed -n 's/^robolectric *= *"\(.*\)"$/\1/p' gradle/libs.versions.toml)
+          [ -n "$version" ] || { echo "::error::no robolectric version in gradle/libs.versions.toml"; exit 1; }
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - id: robolectric-restore
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ runner.os }}-${{ steps.robolectric.outputs.version }}
+          restore-keys: robolectric-${{ runner.os }}-${{ steps.robolectric.outputs.version }}-
+
       # verifyRoborazziPlayDebug has the JVM tests compare their screenshots with the baselines recorded on the
       # Mac (android/app/src/test/screenshots). All their text is the bundled Inter, so Linux's fonts don't enter.
       # assemblePlayRelease runs R8 and the resource shrinker over the release build, unsigned (X-AD30).
@@ -125,6 +143,21 @@ jobs:
           ./gradlew --console=plain :core:test :core:animalsnifferMain
           :app:testPlayDebugUnitTest :app:verifyRoborazziPlayDebug :app:lintPlayDebug :app:assemblePlayDebug :app:assemblePlayRelease
           :app:testFdroidDebugUnitTest --tests com.plhery.scootradar.MainActivityStoreReviewTest :app:assembleFdroidRelease
+
+      # The jars held now, by name, so a set is saved once (nothing when a run's tests came from Gradle's cache and
+      # fetched none) and a run that fetched one more saves the larger set under a new key.
+      - id: robolectric-held
+        run: |
+          jars=$(find "$HOME/.m2/repository/org/robolectric" -name '*.jar' -printf '%P\n' 2>/dev/null | sort)
+          [ -n "$jars" ] || exit 0
+          echo "$jars"
+          echo "key=robolectric-${{ runner.os }}-${{ steps.robolectric.outputs.version }}-$(echo "$jars" | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
+
+      - if: steps.robolectric-held.outputs.key != '' && steps.robolectric-held.outputs.key != steps.robolectric-restore.outputs.cache-matched-key
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: ${{ steps.robolectric-held.outputs.key }}
 
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
