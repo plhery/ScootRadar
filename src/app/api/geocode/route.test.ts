@@ -1018,6 +1018,19 @@ describe('Geoapify', () => {
     await expect(response.json()).resolves.toEqual([]);
   });
 
+  it('looks for an address typed with a town of bikes alone in the town, for the website and the apps that show it', async () => {
+    const luzern: GeoapifyRow = [{ result_type: 'building', housenumber: '10', street: 'Pilatusstrasse', postcode: '6003', city: 'Luzern', country_code: 'ch', rank: { confidence: 1 } }, 47.0493, 8.3073];
+    const centres = async (bikes: boolean) => {
+      const fetchMock = stubUpstreams({ geoapify: { nearby: [luzern] } });
+      await POST(new NextRequest('http://localhost/api/geocode', { method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ q: 'Pilatusstrasse 10, Luzern', lang: 'de', near: ZURICH, bikes }) }));
+      return asked(fetchMock, GEOAPIFY_HOST).map(url => [url.searchParams.get('text'), url.searchParams.get('filter')]);
+    };
+
+    expect(await centres(true)).toEqual([['Pilatusstrasse 10', expect.stringMatching(/^circle:8\.3\d*,47\.0\d*,15000$/)]]);
+    expect(await centres(false)).toEqual([['Pilatusstrasse 10, Luzern', 'circle:8.54,47.37,50000']]);
+  });
+
   it('puts the quarter of Zürich named Seefeld before the towns of its name far from Zürich, in their order', async () => {
     stubRecordedAnswer('Seefeld');
 

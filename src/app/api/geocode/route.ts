@@ -859,7 +859,7 @@ async function geocode(input: GeocodeInput) {
   // The cities with scooter data the text names, found without a service.
   const listed = namedCities(typedText, language, input.bikes === true);
   // An address typed with its city is looked for in the city, wherever the map is.
-  const inCity = listed.length ? null : cityOfAddress(typedText);
+  const inCity = listed.length ? null : cityOfAddress(typedText, input.bikes === true);
   const search: Search = {
     query: typedText,
     language,

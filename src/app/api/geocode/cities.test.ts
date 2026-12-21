@@ -293,4 +293,21 @@ describe('cityOfAddress', () => {
   ])('leaves "%s" to the search everywhere', query => {
     expect(cityOfAddress(query)).toBeNull();
   });
+
+  it('knows the towns of bikes alone where they are asked for', () => {
+    const at = (query: string) => {
+      const found = cityOfAddress(query, true);
+      return found && [found.address, ...found.center.map(Math.round)];
+    };
+    expect(at('Pilatusstrasse 10, Luzern')).toEqual(['Pilatusstrasse 10', 47, 8]);
+    expect(at('Place du Châtelet, Paris')).toEqual(['Place du Châtelet', 49, 2]);
+    expect(at('Damrak 1 Amsterdam')).toEqual(['Damrak 1', 52, 5]);
+    // Everett in Massachusetts has bikes, and the one in Washington scooters: a state says which.
+    expect(at('10 Main Street, Everett')).toBeNull();
+    expect(at('10 Main Street, Everett, MA')).toEqual(['10 Main Street', 42, -71]);
+    expect(at('10 Main Street, Everett, WA')).toEqual(['10 Main Street', 48, -122]);
+    // Streets named after a town, wherever they are; and nothing for a build that knows no bikes.
+    for (const query of ['Rue de Paris', '10 Rue de Paris', 'Amsterdam']) expect(at(query)).toBeNull();
+    expect(cityOfAddress('Damrak 1 Amsterdam')).toBeNull();
+  });
 });

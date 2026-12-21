@@ -301,7 +301,7 @@ interface AddressCityName {
 // may follow it ("Portland" for "Portland, OR"), and its other names. Not a short
 // name of its own that other towns also have: "Freiburg" is Freiburg im Breisgau's,
 // and Fribourg's in German.
-const ADDRESS_NAMES: AddressCityName[] = CITIES.flatMap(city => {
+const addressNames = (cities: typeof CITIES): AddressCityName[] => cities.flatMap(city => {
   const own = searchWords(townName(city));
   const shortened = (name: string[]) => name.length < own.length && name.every((part, index) => part === own[index]);
   const regional = (REGIONAL_ALIASES.get(city.id) ?? []).map(alias => searchWords(alias)).filter(name => !shortened(name));
@@ -315,18 +315,27 @@ function ownNames(names: readonly AddressCityName[]): AddressCityName[] {
   for (const { id, parts } of names) cities.set(parts.join(' '), (cities.get(parts.join(' ')) ?? new Set()).add(id));
   return names.filter(({ parts }) => cities.get(parts.join(' '))?.size === 1);
 }
-const ADDRESS_CITY_NAMES = ownNames(ADDRESS_NAMES);
+
+/** The names an address is read by: every one, for a state typed after it to choose from, and those of one city alone. */
+const addressCities = (cities: typeof CITIES) => {
+  const all = addressNames(cities);
+  return { all, own: ownNames(all) };
+};
+const ADDRESS_CITIES = addressCities(CITIES);
+// With the towns of bikes alone, for the website and the apps that show them: "Pilatusstrasse 10, Luzern" over Zürich.
+const ADDRESS_CITIES_WITH_BIKE_TOWNS = addressCities(CITIES_WITH_BIKE_TOWNS);
 
 /**
  * An address typed with the city it is in, and the centre of that city:
  * "Bahnhofstrasse 10, Biel" is "Bahnhofstrasse 10" in Biel. The city is a city
- * with scooter data, written after a comma or after a house number, or first
- * and followed by a comma; its state or country may follow it, and say which of
+ * with scooter data, or with `bikes` a town of bikes alone too, written after a
+ * comma or after a house number, or first and followed by a comma; its state or country may follow it, and say which of
  * two towns of a name it is, and a postcode written after the town
  * (addressFormats.ts). Not "Via Roma" nor "Bristol Road": streets named after a
  * city, wherever they are.
  */
-export function cityOfAddress(typed: string): { address: string; center: [number, number] } | null {
+export function cityOfAddress(typed: string, bikes = false): { address: string; center: [number, number] } | null {
+  const cities = bikes ? ADDRESS_CITIES_WITH_BIKE_TOWNS : ADDRESS_CITIES;
   const query = plainQuery(typed);
   // "1100 Congress Ave, Austin, TX 78701", "George St, Sydney NSW 2000" and "10 Queen Street, Auckland 1010":
   // the city before its state and postcode.
@@ -334,13 +343,13 @@ export function cityOfAddress(typed: string): { address: string; center: [number
   const words = queryWords(withoutPostcode);
   const { count, qualifiers } = qualifiersAtEnd(words);
   if (qualifiers.length) {
-    const names = ownNames(ADDRESS_NAMES.filter(name => inQualified(qualifiers, name)));
+    const names = ownNames(cities.all.filter(name => inQualified(qualifiers, name)));
     const inCity = addressIn(withoutPostcode.slice(0, words[count].start), names, true);
     if (inCity) return inCity;
   }
   // Only a city the postcode follows: in "Zürich, Langstrasse 1200", 1200 is the house number.
-  const beforePostcode = withoutPostcode === query ? null : addressIn(withoutPostcode, ADDRESS_CITY_NAMES, false, false);
-  return beforePostcode ?? addressIn(query, ADDRESS_CITY_NAMES, false);
+  const beforePostcode = withoutPostcode === query ? null : addressIn(withoutPostcode, cities.own, false, false);
+  return beforePostcode ?? addressIn(query, cities.own, false);
 }
 
 /** An address typed with one of these cities; with a state or a country after it, when qualified; after the address only, unless cityFirst. */
