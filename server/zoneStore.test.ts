@@ -124,6 +124,25 @@ describe('zones answer', () => {
     expect(answer).toMatchObject({ zones: [{ id: 'dott:0' }], meta: { pending: false, unavailable: true } });
   });
 
+  it('says nothing of the zones of a feed its operator takes down for its seasonal pause', async () => {
+    const load = vi.fn(async (id: string, provider: string) => {
+      if (id === 'norway:dott_no_trondheim') throw new Error('HTTP 404');
+      return [zone(`${id}:0`, provider)];
+    });
+    const answer = (day: string) => {
+      vi.setSystemTime(new Date(`${day}T12:00:00Z`));
+      return answerZones(createZoneStore({ onError: () => {} }), [feed('norway:dott_no_trondheim', 'dott'), feed('ryde', 'ryde')], query, 1000, load);
+    };
+    vi.useFakeTimers({ toFake: ['Date'] });
+    try {
+      expect(await answer('2026-12-21')).toMatchObject({ zones: [{ id: 'ryde:0' }], meta: { pending: false, unavailable: false } });
+      // Not read out of its pause either, its rules are unknown.
+      expect((await answer('2026-10-21')).meta.unavailable).toBe(true);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('says it is pending while a feed it waited for is still being read', async () => {
     const slow = later<StoredZone[]>();
     const store = createZoneStore();

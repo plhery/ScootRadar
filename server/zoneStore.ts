@@ -1,5 +1,6 @@
 import { coverageIntersects } from '../src/lib/feedCoverage';
 import type { CollectableScooterFeed, FeedQuery } from '../src/lib/scooterFeeds';
+import { feedPaused } from '../src/lib/seasonalPauses';
 import { fetchFeedZones } from '../src/lib/zoneFeeds';
 import { zoneResponse, type StoredZone, type ZoneResponse } from '../src/lib/zones';
 
@@ -95,15 +96,19 @@ export type ZoneStore = ReturnType<typeof createZoneStore>;
  * The zones of the feeds whose areas reach into the query's, waiting up to
  * waitMs for those not read yet; an answer without them says it is pending,
  * and one without those that failed with none read before says they are
- * unavailable.
+ * unavailable, but for a feed in its seasonal pause (`paused`): its operator
+ * may take it down, as Dott Trondheim's until March, where the map said the
+ * zones were unavailable all winter beside the city's own.
  */
 export async function answerZones(store: ZoneStore, definitions: readonly CollectableScooterFeed[], query: FeedQuery,
-  waitMs: number, load = fetchFeedZones): Promise<ZoneResponse> {
+  waitMs: number, load = fetchFeedZones,
+  paused: (feedId: string) => boolean = id => feedPaused(id, Date.now())): Promise<ZoneResponse> {
   const feeds = definitions.filter(feed => feed.zoneSource && (!query.providers || query.providers.has(feed.provider)) &&
     coverageIntersects(feed.coverage, query.bounds))
     .map(feed => ({ id: feed.id, load: () => load(feed.id, feed.provider, feed.zoneSource!) }));
   const ids = feeds.map(feed => feed.id);
   store.demand(feeds);
   await store.wait(ids, waitMs);
-  return zoneResponse(store.zones(ids), query.bounds, { pending: store.pending(ids), unavailable: store.unavailable(ids) });
+  return zoneResponse(store.zones(ids), query.bounds,
+    { pending: store.pending(ids), unavailable: store.unavailable(ids.filter(id => !paused(id))) });
 }

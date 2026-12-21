@@ -1119,9 +1119,13 @@ function answerSnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom: numb
     if (stations.length) response.stations = stations;
   }
   if (zoom !== null && zoom >= PARKING_MIN_ZOOM) {
-    // The app maps' feeds collect no parking, so none of theirs is missing.
-    const systems = relevant.filter(collectsParking);
-    const available = systems.filter(feed => feed.parking && now - feed.parking.observedAt <= PARKING_MAX_AGE_MS);
+    const shown = (feed: FeedSnapshot) => !!feed.parking && now - feed.parking.observedAt <= PARKING_MAX_AGE_MS;
+    // The app maps' feeds collect no parking, so none of theirs is missing. Nor is that of a feed whose operator lists
+    // nothing (skipped), as Dott's in Düsseldorf or Bird's in Lisbon and New York, nor of one taken down for its seasonal
+    // pause, as Dott's in Trondheim until March: the dock said there "Parking data unavailable right now", whatever the
+    // other operators' bays, until December 2026.
+    const systems = relevant.filter(feed => collectsParking(feed) && (shown(feed) || (!feed.skipped && !quiet(feed))));
+    const available = systems.filter(shown);
     response.meta.parkingExpiresAt = new Date(Math.min(now, ...available.map(feed => feed.parking!.observedAt)) + PARKING_MAX_AGE_MS).toISOString();
     response.parking = available.flatMap(feed => feed.parking!.locations)
       .filter(location => boundsContainPoint(query.bounds, location.lat, location.lng));

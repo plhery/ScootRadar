@@ -377,6 +377,35 @@ it('expects no parking from an app map, which collects none', () => {
   expect(querySnapshot(snapshot([beside, binbin]), query, 16, now).meta.parkingStatus).toBe('fresh');
 });
 
+it('misses no parking of a feed whose operator lists nothing', () => {
+  // Dott's Düsseldorf, a region it has paused: skipped, its parking is never collected (collectFeed.ts).
+  const dott = feed({ id: 'germany:dott_de_dusseldorf', source: 'germany', vehicles: [], skipped: true });
+  const location = { id: 'voi:bay', name: 'Bay', provider: 'voi', lat: 45.75, lng: 4.85, mandatory: true };
+  const beside = feed({ parking: { locations: [location], observedAt: now, stale: false } });
+  expect(querySnapshot(snapshot([dott, beside]), query, 16, now).meta.parkingStatus).toBe('fresh');
+  expect(querySnapshot(snapshot([dott]), query, 16, now).meta.parkingStatus).toBe('skipped');
+  expect(querySnapshot(snapshot([{ ...dott, skipped: false }, beside]), query, 16, now).meta.parkingStatus).toBe('partial');
+});
+
+it('misses no parking of a feed its operator takes down for its seasonal pause', () => {
+  // Dott's feed for Trondheim answers nothing from 14 November to 15 March: its bays, last read then, are not shown.
+  const at = Date.parse('2026-12-21T12:00:00Z');
+  const location = { id: 'ryde:bay', name: 'Bay', provider: 'ryde', lat: 45.75, lng: 4.85, mandatory: true };
+  const dott = feed({ id: 'norway:dott_no_trondheim', source: 'norway', observedAt: at - 32 * 86_400_000, failed: true, stale: true,
+    parking: { locations: [{ ...location, id: 'dott:bay', provider: 'dott' }], observedAt: at - 32 * 86_400_000, stale: true } });
+  const ryde = feed({ id: 'norway:ryde_no_trondheim', source: 'norway', provider: 'ryde', observedAt: at, vehicles: [],
+    parking: { locations: [location], observedAt: at, stale: false } });
+  const status = (feeds: FeedSnapshot[], now = at) => querySnapshot(snapshot(feeds), query, 16, now).meta.parkingStatus;
+  expect(status([dott, ryde])).toBe('fresh');
+  expect(status([dott])).toBe('skipped');
+  // The bays of a paused operator that still lists them are shown.
+  expect(querySnapshot(snapshot([dott, ryde]), query, 16, at).parking).toEqual([location]);
+  // Out of its pause, they are missing.
+  const october = Date.parse('2026-10-21T12:00:00Z');
+  expect(status([{ ...dott, observedAt: october - 86_400_000, parking: { ...dott.parking!, observedAt: october - 86_400_000 } },
+    { ...ryde, observedAt: october, parking: { ...ryde.parking!, observedAt: october } }], october)).toBe('partial');
+});
+
 describe('feeds collected on demand', () => {
   const minutes = (count: number) => count * 60_000;
 
