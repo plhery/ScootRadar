@@ -1,5 +1,6 @@
 package com.plhery.scootradar.core.map
 
+import com.plhery.scootradar.core.generated.ScooterProvider
 import com.plhery.scootradar.core.generated.ScooterProvider.Companion.Dott
 import com.plhery.scootradar.core.generated.ScooterProvider.Companion.Voi
 import com.plhery.scootradar.core.model.GeoPoint
@@ -184,6 +185,25 @@ class ScooterVehicleKindsControllerTest {
         assertEquals(0, model.minimumRange.value)
         assertFalse(model.hasActiveFilters)
         assertTrue(waitUntil { !model.isLoading.value && api.lastKinds == Scooters })
+    }
+
+    // The dock's "Show all" shows the bikes the filters hide: it went back to scooters, so that they stayed hidden, and
+    // turned the parking spots back on.
+    @Test
+    fun showAllKeepsTheVehiclesChosenAndTheParkingSpots() = runTest {
+        val api = StubScooterAPI(ScooterResponse(vehicles = listOf(bike(id = "b1"), bike(id = "b2"))))
+        val model = makeController(api)
+        model.setVehicleKinds(Bikes)
+        model.chooseShowsParking(false)
+        model.updateViewport(zurich, zoom = 16)
+        assertTrue(waitUntil { model.lastUpdated.value != null && !model.isLoading.value })
+        model.toggle(ScooterProvider.Lime)
+        assertEquals(emptySet<String>(), shown(model))
+
+        model.resetFilters(keepsVehicles = true)
+        assertEquals(Bikes, model.vehicleKinds.value)
+        assertFalse(model.showsParking.value)
+        assertEquals(setOf("b1", "b2"), shown(model))
     }
 
     // Scooters chosen in a town of bikes alone, as Paris: the dock offers its bikes rather than the closest cities, as

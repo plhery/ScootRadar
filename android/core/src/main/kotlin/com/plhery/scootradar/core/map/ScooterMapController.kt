@@ -1529,7 +1529,12 @@ class ScooterMapController(
         _awayExplanation.value = null
     }
 
-    fun resetFilters() {
+    /**
+     * Reset in the filters, back to scooters and with the parking spots; or, [keepsVehicles], the dock's "Show all": it
+     * shows what the filters hide of the vehicles chosen, and leaves the spots as they are, which hide no vehicle, as
+     * the iPhone's does.
+     */
+    fun resetFilters(keepsVehicles: Boolean = false) {
         analytics?.track("filters_reset")
         // A range the slider had not rested on was never chosen.
         rangeTrackingTask?.cancel()
@@ -1537,10 +1542,12 @@ class ScooterMapController(
         val minimumChanged = minimumRange.value != 0
         assignMinimumRange(0)
         setEnabledProviders(ScooterProvider.entries.toSet(), bikes = ScooterProvider.entries.toSet())
-        // Each ends a link's for the visit, as the minimum does, also where the link's was already the reset one.
-        setShowsParking(true)
-        val kindsChanged = vehicleKinds.value != ScooterVehicleKinds.Scooters
-        setVehicleKinds(ScooterVehicleKinds.Scooters)
+        val kindsChanged = !keepsVehicles && vehicleKinds.value != ScooterVehicleKinds.Scooters
+        if (!keepsVehicles) {
+            // Each ends a link's for the visit, as the minimum does, also where the link's was already the reset one.
+            setShowsParking(true)
+            setVehicleKinds(ScooterVehicleKinds.Scooters)
+        }
         if (!kindsChanged && minimumChanged) refetchFilteredClusters()
     }
 

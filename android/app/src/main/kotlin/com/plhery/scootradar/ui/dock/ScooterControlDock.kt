@@ -713,7 +713,7 @@ private fun HiddenByFiltersCard(controller: ScooterMapController, summary: Scoot
         DockCardHeader(Symbols.filter, colors.actionText, summary.title, summary.body)
         DockActionRow {
             // "Show all 1" reads badly; one hidden scooter gets the plain label.
-            DockActionButton(prominent = true, onClick = controller::resetFilters) {
+            DockActionButton(prominent = true, onClick = { controller.resetFilters(keepsVehicles = true) }) {
                 DockActionLabel(if (summary.hiddenCount == 1) localized("Show all") else summary.showAllTitle)
             }
             DockActionButton(prominent = false, onClick = onEditFilters) {
