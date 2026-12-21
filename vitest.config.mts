@@ -13,6 +13,9 @@ export default defineConfig({
   },
   test: {
     environment: 'node',
+    // Agents run several projects' suites at once on one shared machine, and without a cap a run
+    // starts a worker for all but one core. Four matches the other repos and a CI runner.
+    maxWorkers: 4,
     // The settings the build is given (next.config.ts): the tests check the site as it is deployed. Those of a
     // site without them set them back (src/lib/siteSettings.test.ts).
     env: SITE_SETTINGS,
