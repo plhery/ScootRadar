@@ -2883,10 +2883,12 @@ extension ScooterModelsTests {
         // 11 December until 20 April, and Jyväskylä from 3 November until the streets are clear (Voi's, since the catalogs no longer list
         // the Ryde it had all year), each by its own clock. Hopp's Faliraki pauses from 31 October too,
         // but Hoppy runs on there, and Ryde's Asker from 2 December until the streets are clear, but Voi's
-        // feed for Asker has no pause.
+        // feed for Asker has no pause. Voi's Kristiansand, Vennesla, Moss, Grimstad and Sotra and JET's Fergana and Urgench pause
+        // from 15 to 20 December until the streets are clear, and Hopp's Egilsstaðir from 15 December until 1 May (Desk [778]).
         XCTAssertEqual(ScooterCityCatalog.cities.filter { !$0.pauses.isEmpty }.map(\.id),
                        ["fr:Tignes", "no:Stjørdal", "no:Trondheim", "no:Bodø", "no:Lillestrøm", "no:Lørenskog", "no:Porsgrunn", "no:Skien", "no:Tromsø",
-                        "is:Dalvík", "is:Ólafsvík", "is:Hellissandur", "is:Stykkishólmur", "fi:Pietarsaari", "fi:Salo", "fi:Jyväskylä",
+                        "no:Kristiansand", "no:Vennesla", "no:Moss", "no:Grimstad", "no:Sotra",
+                        "is:Dalvík", "is:Egilsstaðir", "is:Ólafsvík", "is:Hellissandur", "is:Stykkishólmur", "fi:Pietarsaari", "fi:Salo", "fi:Jyväskylä",
                         "us:in:Bloomington", "us:mn:Winona", "us:mi:East Lansing", "us:fl:Tallahassee", "us:al:Auburn",
                         "us:ca:South Lake Tahoe",
                         "ca:ab:Leduc", "ca:on:Ottawa", "ca:on:Vaughan", "ca:on:Windsor", "ca:on:Brampton", "ca:ab:Cochrane",
@@ -2894,7 +2896,7 @@ extension ScooterModelsTests {
                         "ca:ab:Medicine Hat", "ca:ab:Okotoks", "ca:on:Oshawa", "ca:bc:Penticton", "ca:on:Pickering",
                         "ca:ab:Spruce Grove", "ca:bc:Vernon",
                         "ca:nb:Moncton", "ca:qc:Laval", "ca:on:Waterloo Region", "ca:ab:Red Deer", "ca:sk:Saskatoon",
-                        "ro:Târgoviște"])
+                        "uz:Fergana", "uz:Urgench", "ro:Târgoviște"])
         let tignes = GeoPoint(latitude: 45.4687, longitude: 6.9063)
         XCTAssertEqual(ScooterSeasonalPause.active(at: tignes, on: january), ScooterSeasonalPause.Active(city: "Tignes", back: .month(6)))
         XCTAssertNil(ScooterSeasonalPause.active(at: tignes, on: try at("2026-09-07T21:30:00Z")))
