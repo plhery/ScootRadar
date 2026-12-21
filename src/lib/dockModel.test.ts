@@ -1041,6 +1041,18 @@ describe('providers gone from here or on a seasonal break (meta.departed, meta.o
       seasonalPause: () => ({ city: 'Bloomington, IN', month: 3 }) }).notices.map(notice => notice.kind)).toEqual(['season']);
   });
 
+  it('tells a town of bikes whose scooters are on their winter break, as Moss, the break rather than offering its bikes, as the apps', () => {
+    const voi = providersAway({ onBreak: [{ provider: 'voi', city: 'Moss', untilClear: true }], present: new Set() });
+    const model = dockModel(input({ ...alone, awayProviders: voi, bikesHere: true, viewportCenter: [59.4344, 10.6574],
+      seasonalPause: () => ({ city: 'Moss', from: '12-17' }) }));
+    expect(model.kind).toBe('summary');
+    const moss = model as Extract<typeof model, { kind: 'summary' }>;
+    expect(moss.chips!.providers.map(chip => [chip.provider, chip.away?.kind])).toEqual([['voi', 'onBreak']]);
+    expect(moss.notices).toEqual([{ kind: 'season', text: { key: 'dock.seasonUntilClear', values: { city: 'Moss' }, date: '12-17' } }]);
+    // With none away, the town's bikes are offered, as in Paris.
+    expect(dockModel(input({ ...alone, bikesHere: true })).kind).toBe('bikesHere');
+  });
+
   it('has its texts in every language', () => {
     for (const locale of SUPPORTED_LOCALES) {
       for (const key of ['dock.departed.chip', 'dock.onBreak.chip', 'dock.departed.one', 'dock.departed.two', 'dock.departed.some',

@@ -136,10 +136,12 @@ export type NothingToShow =
 export function nothingToShow(input: NothingToShowInput): NothingToShow | null {
   if (input.count > 0 || (input.lastSeenCount ?? 0) > 0 || input.loading === 'load' || input.failure || !input.hasData) return null;
   if (input.viewportProviders.length === 0) {
-    if (input.bikesHere) return { kind: 'bikesHere' };
+    // Scooters no longer shown, not shown yet, gone or on a break come before the town's bikes, as in the apps: a town
+    // whose Voi is on its winter break, as Moss, has scooters, and its dock says whose and until when.
     if ((input.unsupportedProviders?.length ?? 0) + (input.notYetBrands?.length ?? 0) + (input.awayProviders?.length ?? 0) > 0) {
       return { kind: 'unsupported' };
     }
+    if (input.bikesHere) return { kind: 'bikesHere' };
     return {
       kind: 'outsideCoverage',
       cities: input.viewportCenter ? nearestCoveredCities(input.viewportCenter, COVERAGE_CITY_COUNT) : [],
