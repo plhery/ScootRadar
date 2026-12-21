@@ -3348,8 +3348,9 @@ extension ScooterMapModelTests {
             builtInZones: []
         )
         var events: [String] = []
+        // Only the filters' own: the app the tests run in counts its dock's away chips meanwhile, as Bird's in Zürich.
         ScooterAnalytics.shared.observer = { name, _ in
-            if let name { events.append(name) }
+            if let name, name.contains("filter") { events.append(name) }
         }
         defer { ScooterAnalytics.shared.observer = nil }
 
@@ -3375,8 +3376,9 @@ extension ScooterMapModelTests {
             builtInZones: []
         )
         var events: [String] = []
+        // Only the filters' own: the app the tests run in counts its dock's away chips meanwhile, as Bird's in Zürich.
         ScooterAnalytics.shared.observer = { name, value in
-            if let name { events.append(value.map { "\(name) \($0)" } ?? name) }
+            if let name, name.contains("filter") { events.append(value.map { "\(name) \($0)" } ?? name) }
         }
         defer { ScooterAnalytics.shared.observer = nil }
         func metres(_ steps: Int) -> Int { ScooterRangeFilter.metres(steps: steps, unit: model.rangeUnit) }
