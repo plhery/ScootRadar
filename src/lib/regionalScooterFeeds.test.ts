@@ -678,6 +678,18 @@ describe('German and Italian scooter coverage', () => {
       .toEqual([{ provider: 'lime', city: 'Mississauga, ON', untilClear: true }]);
   });
 
+  it('takes Bolt\'s Iași feed off from 19 December 2026, its first day without scooters, until the streets are clear, beside Lime\'s scooters', () => {
+    // Midnight in Bucharest on 19 December is 22:00 UTC on the 18th.
+    const start = Date.UTC(2026, 11, 18, 22);
+    expect(feedPaused('romania:bolt_ro_app_463', start - 1_800_000)).toBe(false);
+    expect(feedPaused('romania:bolt_ro_app_463', start + 1_800_000)).toBe(true);
+    expect(feedPaused('romania:bolt_ro_app_463', Date.UTC(2027, 4, 2, 12))).toBe(false);
+    // Lime runs on in Iași, so the town is not away; Bolt's chip says it is, its first month.
+    expect(activeSeasonalPause([47.16667, 27.6], Date.UTC(2027, 0, 15, 12))).toBeNull();
+    expect(providersOnBreak([47.16667, 27.6], Date.UTC(2026, 11, 22, 12)))
+      .toEqual([{ provider: 'bolt', city: 'Iași', untilClear: true }]);
+  });
+
   it('takes Tromsø\'s scooters off from 2 November to 1 May, and Trondheim\'s from 2 December to 15 March, as their rules set the season', () => {
     const tromso: [number, number] = [69.6492, 18.9553];
     const trondheim: [number, number] = [63.4305, 10.3951];

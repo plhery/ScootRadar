@@ -69,6 +69,11 @@
         "east": 27.6419
       },
       "discoveryUrl": "https://user.live.boltsvc.net/micromobility/search/getVehicles/v2",
+      "seasonal": {
+        "from": "12-19",
+        "until": "clear",
+        "timeZone": "Europe/Bucharest"
+      },
       "boltAppCity": "463",
       "boltAppCategories": [
         "348",

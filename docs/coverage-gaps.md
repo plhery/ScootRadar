@@ -2610,6 +2610,15 @@ for them.
   Vennesla listed 6 scooters again from 13:00 UTC on 21 December. Those back
   by then give their dates, for a `seasonal` window the next winter; those
   still empty are read again.
+- **1 April 2027:** Bolt Iași (`bolt_ro_app_463`), from 175 scooters on 6
+  December 2026 to 39 on 18 December and none from 08:10 UTC that day, while
+  Lime Iași still lists about 420. No notice from Bolt or the city was found,
+  so it is taken for a winter pause with no season published, as Bolt's
+  Botoșani, Arad and Sibiu above. Its "feed empty" alert fired on 21
+  December; the catalog pauses it from 19 December, its first day without
+  scooters, until the streets are clear, so the map gives Bolt's break chip
+  beside Lime's scooters and the alert stays quiet until 1 May at the latest.
+  Read again then, as the entries above.
 - **1 April 2027:** Hoppy Zakynthos (`hoppy_gr_zakynthos`, ATOM 2198). It
   fell from 33 scooters on 24 October 2026 to none by 27 October, 18:00 UTC,
   as its season ended ([Greek feeds](greek-scooter-feeds.md)), with Kos and
