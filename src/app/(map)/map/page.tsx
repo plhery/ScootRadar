@@ -58,7 +58,7 @@ import { useDesktopLayout } from '@/lib/useDesktopLayout';
 import { useRecentPlace } from '@/lib/useRecentPlace';
 import { useCityZones } from '@/lib/useCityZones';
 import { useRuleCatalogs } from '@/lib/useRuleCatalogs';
-import { useCatalogCoverage } from '@/lib/useCatalogCoverage';
+import { useCatalogCoverage, useCatalogCoverageFailed } from '@/lib/useCatalogCoverage';
 import { viewportFetchBounds } from '@/lib/scooterDataState';
 import { useScooterData, type ScooterDataQuery } from '@/lib/useScooterData';
 import { askFirstScooters, startQuery } from '@/lib/useFirstScooters';
@@ -517,6 +517,7 @@ export default function Home() {
   // Where the operators run, loaded once the map is up and its first answer is in, or a load has failed: the apps
   // in view, the towns' seasons, and whether the map has data at the place remembered (useCatalogCoverage.ts).
   const coverage = useCatalogCoverage(mapQuery && (lastUpdated ?? failure));
+  const coverageFailed = useCatalogCoverageFailed();
   const recent = useMemo(
     // Covered for bikes too: a town of bikes alone, as Paris, has data, whatever is chosen.
     () => storedRecent && coverage ? withCoverage(storedRecent, (lat, lng) => coverage.isPointCovered(lat, lng, modeKinds('both'))) : storedRecent,
@@ -774,8 +775,8 @@ export default function Home() {
   const pinnedStation = walkHolds && walkPin && 'station' in walkPin ? walkPin.station : null;
   const pinnedProvider = pinnedVehicle?.provider ?? null;
   const pinnedBattery = pinnedVehicle?.battery ?? null;
-  const [walkLat, walkLng] = walk.state?.target.point ?? [null, null];
   const pinnedType = pinnedVehicle?.vehicle_type;
+  const [walkLat, walkLng] = walk.state?.target.point ?? [null, null];
   // The answer before this one, until this one has been looked at.
   const [listedVehicles, setListedVehicles] = useState(vehicles);
   // The scooters of its app seen beside the scooter of the card, live or faded, in every answer since it was chosen,
@@ -1125,6 +1126,8 @@ export default function Home() {
     awayProviders,
     viewportCenter,
     bikesHere,
+    // Until the catalogs are in, a town of bikes alone, as Paris, can't be told from one without data.
+    catalogsComing: vehicleMode === 'scooter' && coverage === null && !coverageFailed,
     parking: parkingOn,
     // Night bans and off seasons are the scooters': with bikes alone the dock says neither.
     curfews: vehicleMode === 'bike' ? [] : rules.curfews,
@@ -1365,7 +1368,9 @@ export default function Home() {
       <SearchIsland
         place={searchedPlace}
         // Decided by the place, as in the iOS app: the map may since have been moved elsewhere.
-        placeHasData={searchedPlace?.covered !== false}
+        // With Scooters chosen, a town of bikes alone, as Paris, is told no scooters near it.
+        placeHasData={searchedPlace?.covered !== false && (vehicleMode !== 'scooter' || !searchedPlace || !coverage ||
+          coverage.isPointCovered(searchedPlace.lat, searchedPlace.lng, modeKinds(vehicleMode)))}
         locating={locating}
         expanded={searchExpanded}
         hasActiveFilters={hasActiveFilters}

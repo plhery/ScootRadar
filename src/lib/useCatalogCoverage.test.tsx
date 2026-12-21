@@ -47,7 +47,7 @@ it('loads the catalogs once an answer is in: the apps in view, the places with d
   expect(result.current).toBe(loaded);
 });
 
-it('asks again at the next answer for catalogs that failed to load', async () => {
+it('tells of catalogs that failed to load, and asks for them again at the next answer', async () => {
   vi.resetModules();
   let fail = true;
   vi.doMock('@/lib/catalogCoverage', async importOriginal => {
@@ -56,7 +56,9 @@ it('asks again at the next answer for catalogs that failed to load', async () =>
   });
   const hooks = await import('@/lib/useCatalogCoverage');
   const { result, rerender } = renderHook(({ answer }: { answer: unknown }) => hooks.useCatalogCoverage(answer), { initialProps: { answer: JANUARY as unknown } });
-  await new Promise(resolve => setTimeout(resolve, 20));
+  const failed = renderHook(() => hooks.useCatalogCoverageFailed());
+  expect(failed.result.current).toBe(false);
+  await waitFor(() => expect(failed.result.current).toBe(true));
   expect(result.current).toBeNull();
   fail = false;
   vi.resetModules();

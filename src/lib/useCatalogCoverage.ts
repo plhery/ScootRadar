@@ -27,6 +27,7 @@ export interface CatalogCoverage {
 }
 
 let coverage: CatalogCoverage | null = null;
+let failed = false;
 let loading: Promise<void> | null = null;
 const listeners = new Set<() => void>();
 
@@ -52,7 +53,11 @@ export function loadCatalogCoverage(): Promise<void> {
       };
       for (const listener of listeners) listener();
     },
-    () => { loading = null; },
+    () => {
+      loading = null;
+      failed = true;
+      for (const listener of listeners) listener();
+    },
   );
   return loading;
 }
@@ -60,6 +65,7 @@ export function loadCatalogCoverage(): Promise<void> {
 /** Forgets the catalogs loaded: for the tests. */
 export function resetCatalogCoverage(): void {
   coverage = null;
+  failed = false;
   loading = null;
 }
 
@@ -69,4 +75,12 @@ export function useCatalogCoverage(answer: unknown): CatalogCoverage | null {
     if (answer !== null) void loadCatalogCoverage();
   }, [answer]);
   return useSyncExternalStore(subscribe, get, getServer);
+}
+
+const getFailed = () => failed;
+const getServerFailed = () => false;
+
+/** Whether the catalogs failed to load, so that the map no longer waits for them; they are asked for again all the same. */
+export function useCatalogCoverageFailed(): boolean {
+  return useSyncExternalStore(subscribe, getFailed, getServerFailed);
 }

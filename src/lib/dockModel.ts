@@ -371,6 +371,11 @@ export interface DockInput {
   unfilteredCount: number | null;
   /** Scooters chosen in a town of bikes alone, as Paris (nothingToShow.ts): the card offers its bikes. */
   bikesHere?: boolean;
+  /**
+   * With Scooters chosen, while the catalogs that would say so are still loading: the map is not yet said to have no
+   * data here, with cities elsewhere, over a town of bikes alone.
+   */
+  catalogsComing?: boolean;
   /** False with Parking spots turned off in the filters: the bays are not shown, nor any notice of them. */
   parking?: boolean;
   /**
@@ -639,6 +644,7 @@ function scooterDockModel(input: DockInput): DockModel {
 
   const nothing = nothingToShow(input);
   if (nothing?.kind === 'outsideCoverage') {
+    if (input.catalogsComing) return pending('finding', null);
     return {
       kind: 'outsideCoverage',
       title: { key: 'coverage.title' },
