@@ -160,9 +160,9 @@
 "%1$@ has left %2$@" = "%1$@ hefur yfirgefið %2$@";
 "%1$@ stopped renting scooters in %2$@ on %3$@. Its scooters are no longer on the streets here." = "%1$@ hætti að leigja út rafskútur í %2$@ þann %3$@. Rafskútur %1$@ eru ekki lengur á götunum hér.";
 "%@ is on a seasonal break" = "%@ er í árstíðabundnu hléi";
-"%1$@ has put its scooters away for the season in %2$@. They’re back in %3$@." = "Rafskútur %1$@ eru í árstíðabundnu hléi í %2$@. Þær koma aftur í %3$@.";
-"%1$@ has put its scooters away for the season in %2$@. They’re back once the streets are clear of snow and ice." = "Rafskútur %1$@ eru í árstíðabundnu hléi í %2$@. Þær koma aftur þegar göturnar verða auðar.";
-"%1$@ has put its scooters away for the season in %2$@ and hasn’t said when they’ll be back." = "Rafskútur %1$@ eru í árstíðabundnu hléi í %2$@. %1$@ hefur ekki sagt hvenær þær koma aftur.";
+"%1$@ has put its scooters away for the season in %2$@. They’re back in %3$@." = "%2$@: rafskútur %1$@ eru í árstíðabundnu hléi. Þær koma aftur í %3$@.";
+"%1$@ has put its scooters away for the season in %2$@. They’re back once the streets are clear of snow and ice." = "%2$@: rafskútur %1$@ eru í árstíðabundnu hléi. Þær koma aftur þegar göturnar verða auðar.";
+"%1$@ has put its scooters away for the season in %2$@ and hasn’t said when they’ll be back." = "%2$@: rafskútur %1$@ eru í árstíðabundnu hléi. %1$@ hefur ekki sagt hvenær þær koma aftur.";
 "%1$@ has left %2$@." = "%1$@ hefur yfirgefið %2$@.";
 "%1$@ and %2$@ have left this area." = "%1$@ og %2$@ hafa yfirgefið þetta svæði.";
 "Some providers have left this area." = "Sum fyrirtæki hafa yfirgefið þetta svæði.";
@@ -430,7 +430,7 @@
 "%@ parking spot" = "%@-stæði";
 "%1$@: %2$lld bike to rent" = "%1$@: %2$lld hjól til leigu";
 "%1$@: %2$lld bikes to rent" = "%1$@: %2$lld hjól til leigu";
-"%@: closed" = "%@: lokuð";
+"%@: closed" = "%@: lokað";
 "bike to rent" = "hjól til leigu";
 "bikes to rent" = "hjól til leigu";
 "e-bike to rent" = "rafhjól til leigu";
@@ -443,6 +443,6 @@
 "places to return" = "laus stæði til að skila";
 "No dock" = "Engin festing";
 "leave it at the spot" = "skildu það eftir í stæðinu";
-"Closed: no bike can be taken or returned here now." = "Lokuð: ekki er hægt að taka eða skila hjóli hér núna.";
+"Closed: no bike can be taken or returned here now." = "Lokað: ekki er hægt að taka hjól eða skila því hér núna.";
 "Close station details" = "Loka upplýsingum um stöð";
 "Shows station details" = "Sýnir upplýsingar um stöðina";

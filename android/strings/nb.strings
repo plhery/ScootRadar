@@ -58,9 +58,9 @@
 "bikes to rent (bike station)" = "sykler å leie";
 "e-bike to rent (bike station)" = "elsykkel å leie";
 "e-bikes to rent (bike station)" = "elsykler å leie";
-"of them electric (bike station)" = "av dem elektriske";
-"place to return (bike station)" = "ledig plass å levere";
-"places to return (bike station)" = "ledige plasser å levere";
+"of them electric (bike station)" = "av dem med motor";
+"place to return (bike station)" = "ledig plass å levere på";
+"places to return (bike station)" = "ledige plasser å levere på";
 "No dock (bike station)" = "Ingen lås";
 "leave it at the spot (bike station)" = "parker på plassen";
 "Bike station closed notice" = "Stengt: ingen sykkel kan hentes eller leveres her nå.";

@@ -26,10 +26,10 @@
 "search for another place" = "Suchen eines anderen Orts";
 /* Bikes beside scooters, in beta (docs/bikes-beta.md): the same hints for a bike, and for a group with Bikes
    or Both chosen in the filters. */
-"show bike details" = "Anzeigen der Velo-Details";
-"zoom in to show individual bikes" = "Vergrössern der Karte bis zu den einzelnen Velos";
+"show bike details" = "Anzeigen der Bike-Details";
+"zoom in to show individual bikes" = "Vergrössern der Karte bis zu den einzelnen Bikes";
 "zoom in to show individual vehicles" = "Vergrössern der Karte bis zu den einzelnen Fahrzeugen";
-"center this bike on the map" = "Zentrieren dieses Velos auf der Karte";
+"center this bike on the map" = "Zentrieren dieses Bikes auf der Karte";
 /* The compass MapKit adds to the map, which VoiceOver reads by MapKit's own word (map.md MAP-225). */
 "Compass" = "Kompass";
 /* The rider's dot on the map, read by TalkBack by MapKit's own words for VoiceOver's element (map.md MAP-224). */

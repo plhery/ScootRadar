@@ -53,7 +53,7 @@
 "%@ parking spot (bike station)" = "%@-stæði";
 "%1$@: %2$lld bike to rent (bike station)" = "%1$@: %2$lld hjól til leigu";
 "%1$@: %2$lld bikes to rent (bike station)" = "%1$@: %2$lld hjól til leigu";
-"%@: closed (bike station)" = "%@: lokuð";
+"%@: closed (bike station)" = "%@: lokað";
 "bike to rent (bike station)" = "hjól til leigu";
 "bikes to rent (bike station)" = "hjól til leigu";
 "e-bike to rent (bike station)" = "rafhjól til leigu";
@@ -63,6 +63,6 @@
 "places to return (bike station)" = "laus stæði til að skila";
 "No dock (bike station)" = "Engin festing";
 "leave it at the spot (bike station)" = "skildu það eftir í stæðinu";
-"Bike station closed notice" = "Lokuð: ekki er hægt að taka eða skila hjóli hér núna.";
+"Bike station closed notice" = "Lokað: ekki er hægt að taka hjól eða skila því hér núna.";
 "Close station details (bike station)" = "Loka upplýsingum um stöð";
 "show station details (bike station)" = "sýna upplýsingar um stöðina";

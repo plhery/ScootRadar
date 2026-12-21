@@ -160,9 +160,9 @@
 "%1$@ has left %2$@" = "%1$@ har forlatt %2$@";
 "%1$@ stopped renting scooters in %2$@ on %3$@. Its scooters are no longer on the streets here." = "%1$@ sluttet å leie ut elsparkesykler i %2$@ den %3$@. Elsparkesyklene til %1$@ står ikke lenger i gatene her.";
 "%@ is on a seasonal break" = "%@ har sesongpause";
-"%1$@ has put its scooters away for the season in %2$@. They’re back in %3$@." = "Elsparkesyklene til %1$@ har sesongpause i %2$@. De er tilbake i %3$@.";
-"%1$@ has put its scooters away for the season in %2$@. They’re back once the streets are clear of snow and ice." = "Elsparkesyklene til %1$@ har sesongpause i %2$@. De er tilbake når det er snø- og isfritt.";
-"%1$@ has put its scooters away for the season in %2$@ and hasn’t said when they’ll be back." = "Elsparkesyklene til %1$@ har sesongpause i %2$@. %1$@ har ikke sagt når de kommer tilbake.";
+"%1$@ has put its scooters away for the season in %2$@. They’re back in %3$@." = "%2$@: elsparkesyklene til %1$@ har sesongpause. De er tilbake i %3$@.";
+"%1$@ has put its scooters away for the season in %2$@. They’re back once the streets are clear of snow and ice." = "%2$@: elsparkesyklene til %1$@ har sesongpause. De er tilbake når det er snø- og isfritt.";
+"%1$@ has put its scooters away for the season in %2$@ and hasn’t said when they’ll be back." = "%2$@: elsparkesyklene til %1$@ har sesongpause. %1$@ har ikke sagt når de kommer tilbake.";
 "%1$@ has left %2$@." = "%1$@ har forlatt %2$@.";
 "%1$@ and %2$@ have left this area." = "%1$@ og %2$@ har forlatt dette området.";
 "Some providers have left this area." = "Enkelte operatører har forlatt dette området.";
@@ -171,9 +171,9 @@
 "Parking bays unavailable right now" = "Parkeringsplassene kan ikke vises akkurat nå";
 "Parking bays may be out of date" = "Parkeringsplassene kan være utdaterte";
 "Night ban in %1$@: no scooter rentals until %2$@" = "Nattforbud i %1$@: ingen utleie før kl. %2$@";
-"Off season in %1$@: scooters are back in %2$@" = "Sesongpause i %1$@: elsparkesykler igjen i %2$@";
-"Off season in %1$@: from %2$@ until the streets are clear" = "Sesongpause i %1$@: fra %2$@ til det er snø- og isfritt";
-"Off season in %@: scooters are back when the operator reopens" = "Sesongpause i %@: elsparkesykler igjen når operatøren åpner";
+"Off season in %1$@: scooters are back in %2$@" = "%1$@: sesongpause, elsparkesykler igjen i %2$@";
+"Off season in %1$@: from %2$@ until the streets are clear" = "%1$@: sesongpause fra %2$@ til det er snø- og isfritt";
+"Off season in %@: scooters are back when the operator reopens" = "%@: sesongpause, elsparkesykler igjen når operatøren åpner";
 "Night ban in %1$@: you can rent it from %2$@" = "Nattforbud i %1$@: kan leies fra kl. %2$@";
 "No scooters here right now. Zoom out or move the map." = "Ingen elsparkesykler her akkurat nå. Zoom ut eller flytt kartet.";
 
@@ -435,12 +435,12 @@
 "bikes to rent" = "sykler å leie";
 "e-bike to rent" = "elsykkel å leie";
 "e-bikes to rent" = "elsykler å leie";
-"of them electric" = "av dem elektriske";
+"of them electric" = "av dem med motor";
 /* Of a station's bikes to rent, the cargo bikes, after "of them electric" (the website's station.figure.cargo.*; singular and plural chosen in code). */
 "cargo bike among them" = "lastesykkel blant dem";
 "cargo bikes among them" = "lastesykler blant dem";
-"place to return" = "ledig plass å levere";
-"places to return" = "ledige plasser å levere";
+"place to return" = "ledig plass å levere på";
+"places to return" = "ledige plasser å levere på";
 "No dock" = "Ingen lås";
 "leave it at the spot" = "parker på plassen";
 "Closed: no bike can be taken or returned here now." = "Stengt: ingen sykkel kan hentes eller leveres her nå.";

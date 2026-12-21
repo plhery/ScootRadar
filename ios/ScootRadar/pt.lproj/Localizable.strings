@@ -430,12 +430,12 @@
 "%@ parking spot" = "Lugar %@";
 "%1$@: %2$lld bike to rent" = "%1$@: %2$lld bicicleta para alugar";
 "%1$@: %2$lld bikes to rent" = "%1$@: %2$lld bicicletas para alugar";
-"%@: closed" = "%@: fechada";
+"%@: closed" = "%@: fora de serviço";
 "bike to rent" = "bicicleta para alugar";
 "bikes to rent" = "bicicletas para alugar";
 "e-bike to rent" = "bicicleta elétrica para alugar";
 "e-bikes to rent" = "bicicletas elétricas para alugar";
-"of them electric" = "das quais elétricas";
+"of them electric" = "das quais com motor";
 /* Of a station's bikes to rent, the cargo bikes, after "of them electric" (the website's station.figure.cargo.*; singular and plural chosen in code). */
 "cargo bike among them" = "bicicleta de carga entre elas";
 "cargo bikes among them" = "bicicletas de carga entre elas";
@@ -443,6 +443,6 @@
 "places to return" = "lugares para devolver";
 "No dock" = "Sem doca";
 "leave it at the spot" = "deixe-a no lugar";
-"Closed: no bike can be taken or returned here now." = "Fechada: agora não é possível levantar nem devolver bicicletas aqui.";
+"Closed: no bike can be taken or returned here now." = "Fora de serviço: agora não é possível levantar nem devolver bicicletas aqui.";
 "Close station details" = "Fechar detalhes da estação";
 "Shows station details" = "Mostra os detalhes da estação";
