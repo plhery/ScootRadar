@@ -375,7 +375,7 @@ function ownTowns(feed: FeedSnapshot): Set<string> {
   return new Set(feed.coverage.flatMap(bounds => [...TOWNS_OF_AREA.get(areaKey(bounds)) ?? []]));
 }
 
-function nearestTown<T extends OverviewTown>(vehicle: Vehicle, towns: T[]): T {
+function nearestTown<T extends OverviewTown>(vehicle: Pick<Vehicle, 'lat' | 'lng'>, towns: T[]): T {
   return towns.reduce((nearest, candidate) => (
     haversineM(vehicle.lat, vehicle.lng, candidate.center[0], candidate.center[1]) <
     haversineM(vehicle.lat, vehicle.lng, nearest.center[0], nearest.center[1]) ? candidate : nearest
@@ -454,6 +454,18 @@ function townOf<T extends OverviewTown>(vehicle: Vehicle, towns: T[], own: Set<s
   const holding = townsHolding(towns, vehicle.lat, vehicle.lng);
   const owned = holding.filter(town => own.has(town.id));
   return nearestTown(vehicle, owned.length ? owned : holding.length ? holding : nearest);
+}
+
+/**
+ * The regional town of scooters at the point: the one whose outline holds it, else the nearest centre of those whose
+ * box does, as boxes overlap. Judged by every box around, a break in Brampton was not told in its centre, which
+ * Mississauga's box holds too, and Lime's break in Mississauga was, where Lime never ran; Detroit was told Windsor's,
+ * across the river (21 December 2026). None in Switzerland, whose towns have no pauses.
+ */
+function townAround([lat, lng]: [number, number]): (typeof REGIONAL_SCOOTER_CITIES)[number] | undefined {
+  if (SWISS_SCOOTER_AREAS.some(area => boundsContainPoint(area.bounds, lat, lng))) return undefined;
+  const holding = townsHolding(REGIONAL_SCOOTER_CITIES, lat, lng);
+  return holding.find(town => outlinedTown([town], lat, lng)) ?? (holding.length > 1 ? nearestTown({ lat, lng }, holding) : holding[0]);
 }
 
 /**
@@ -857,8 +869,10 @@ export function querySnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom
 export function onBreakIn(snapshot: MobilitySnapshot, bounds: MapBounds, kinds: ReadonlySet<VehicleKind> | undefined,
   now: number, running: readonly string[] = providersForViewport(bounds, kinds)): ProviderBreak[] {
   if (!(kinds ?? SCOOTERS_ONLY).has('scooter') || !running.length) return [];
+  const town = townAround(boundsCenter(bounds));
+  if (!town) return [];
   const closed = new Map(snapshot.feeds.filter(feed => feed.seasonOver).map(feed => [feed.id, feed.seasonOverSince ?? null]));
-  return providersOnBreak(boundsCenter(bounds), now, closed)
+  return providersOnBreak(town, now, closed)
     .filter(entry => running.includes(entry.provider))
     .sort((a, b) => running.indexOf(a.provider) - running.indexOf(b.provider));
 }

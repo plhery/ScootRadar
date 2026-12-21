@@ -203,28 +203,20 @@ function nextDay(date: string, now: number, timeZone: string): string {
 }
 
 /**
- * The providers on a break in the town at the point, in catalogue order of the cities: those whose every service area
- * in the cities around the point is in its seasonal pause, or of a feed whose operator has closed its season
+ * The providers on a break in the town, in catalogue order: those whose every service area in it is in its seasonal
+ * pause, or of a feed whose operator has closed its season
  * (`seasonOver`, by feed id, with when the cache first saw it closed, or null if it doesn't know). Each is named for
  * the whole break when every pause of its has a set day to end (`back`, the soonest), and else for the break's first
  * BREAK_CHIP_DAYS: from the day its last area paused, a pause until the streets are clear from its first day, a
- * closed season from when it was first seen; one whose start is not known is not named. Swiss towns have no pauses.
+ * closed season from when it was first seen; one whose start is not known is not named.
  */
-export function providersOnBreak(point: [number, number] | null, now: number,
-  seasonOver: ReadonlyMap<string, number | null> = new Map(),
-  cities: readonly RegionalScooterCity[] = REGIONAL_SCOOTER_CITIES): ProviderBreak[] {
-  if (!point || SWISS_SCOOTER_AREAS.some(area => boundsContainPoint(area.bounds, point[0], point[1]))) return [];
-  const byProvider = new Map<string, { city: string; areas: { feed: string; pause: SeasonalPause | undefined }[] }>();
-  for (const city of cities) {
-    if (!boundsContainPoint(city.bounds, point[0], point[1])) continue;
-    for (const area of areasByCity().get(city.id) ?? []) {
-      const entry = byProvider.get(area.provider) ?? { city: city.city, areas: [] };
-      entry.areas.push(area);
-      byProvider.set(area.provider, entry);
-    }
-  }
+export function providersOnBreak(town: Pick<RegionalScooterCity, 'id' | 'city'>, now: number,
+  seasonOver: ReadonlyMap<string, number | null> = new Map()): ProviderBreak[] {
+  const { city } = town;
+  const byProvider = new Map<string, { feed: string; pause: SeasonalPause | undefined }[]>();
+  for (const area of areasByCity().get(town.id) ?? []) byProvider.set(area.provider, [...byProvider.get(area.provider) ?? [], area]);
   const breaks: ProviderBreak[] = [];
-  for (const [provider, { city, areas }] of byProvider) {
+  for (const [provider, areas] of byProvider) {
     const closed = (feed: string) => seasonOver.has(feed);
     if (!areas.every(area => closed(area.feed) || (area.pause !== undefined && pauseHolds(area.pause, now)))) continue;
     // Every area paused to a set day, none closed by its operator: the whole break, back on the soonest of their ends.

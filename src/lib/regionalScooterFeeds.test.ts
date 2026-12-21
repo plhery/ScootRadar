@@ -16,6 +16,8 @@ const response = (data: unknown) => new Response(JSON.stringify(data));
 beforeEach(() => upstreamJsonCache.clear());
 afterEach(() => { upstreamJsonCache.clear(); vi.unstubAllGlobals(); });
 
+const town = (name: string) => REGIONAL_SCOOTER_CITIES.find(city => city.city === name)!;
+
 describe('German and Italian scooter coverage', () => {
   it.each([['Munich', 'München, Germany'], ['Muenchen Deutschland', 'München, Germany'],
     ['Koln', 'Köln, Germany'], ['Rome', 'Roma, Italy'], ['Roma Italia', 'Roma, Italy'], ['Naples', 'Napoli, Italy'],
@@ -674,7 +676,7 @@ describe('German and Italian scooter coverage', () => {
     expect(activeSeasonalPause([58.34812, 8.55545], winter)).toEqual({ city: 'Grimstad', from: '12-20' });
     // Bird sets no season in Mississauga, so the town is not away; Lime's chip says it is, its first month.
     expect(activeSeasonalPause([43.589, -79.6441], winter)).toBeNull();
-    expect(providersOnBreak([43.589, -79.6441], Date.UTC(2026, 11, 22, 17)))
+    expect(providersOnBreak(town('Mississauga, ON'), Date.UTC(2026, 11, 22, 17)))
       .toEqual([{ provider: 'lime', city: 'Mississauga, ON', untilClear: true }]);
   });
 
@@ -686,7 +688,7 @@ describe('German and Italian scooter coverage', () => {
     expect(feedPaused('romania:bolt_ro_app_463', Date.UTC(2027, 4, 2, 12))).toBe(false);
     // Lime runs on in Iași, so the town is not away; Bolt's chip says it is, its first month.
     expect(activeSeasonalPause([47.16667, 27.6], Date.UTC(2027, 0, 15, 12))).toBeNull();
-    expect(providersOnBreak([47.16667, 27.6], Date.UTC(2026, 11, 22, 12)))
+    expect(providersOnBreak(town('Iași'), Date.UTC(2026, 11, 22, 12)))
       .toEqual([{ provider: 'bolt', city: 'Iași', untilClear: true }]);
   });
 

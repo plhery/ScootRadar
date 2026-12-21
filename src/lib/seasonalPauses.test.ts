@@ -52,7 +52,7 @@ vi.mock('@/generated/countries', async importOriginal => {
 const { REGIONAL_SCOOTER_CITIES } = await import('@/lib/regionalScooterSystems');
 const { activeSeasonalPause, feedPaused, pauseHolds, pausesReturn, providersOnBreak } = await import('@/lib/seasonalPauses');
 const { feedCurfewEnds, feedCurfewed } = await import('@/lib/feedCurfews');
-const { querySnapshot } = await import('@/lib/scooterSnapshots');
+const { onBreakIn, querySnapshot } = await import('@/lib/scooterSnapshots');
 const { dockModel } = await import('@/lib/dockModel');
 const { translate } = await import('@/lib/i18n');
 const { formatUiText } = await import('@/lib/uiText');
@@ -314,19 +314,19 @@ describe('a night ban', () => {
 });
 
 describe('a provider on a seasonal break', () => {
-  const QUEBEC: [number, number] = [46.81, -71.21];
+  const town = (name: string) => REGIONAL_SCOOTER_CITIES.find(city => city.city === name)!;
+  const QUEBEC = town('Québec');
   const DAY = 86_400_000;
 
   it('is told with the day its scooters are back, the whole break, when every area of it has one', () => {
     // Bird from 16 November, Lime's Montréal area from 1 December; Lime runs in Laval all year.
-    expect(providersOnBreak(MONTREAL, NOVEMBER)).toEqual([{ provider: 'bird', city: 'Montréal', back: '2027-04-15' }]);
-    expect(providersOnBreak(MONTREAL, JANUARY)).toEqual(expect.arrayContaining([
+    expect(providersOnBreak(town('Montréal'), NOVEMBER)).toEqual([{ provider: 'bird', city: 'Montréal', back: '2027-04-15' }]);
+    expect(providersOnBreak(town('Montréal'), JANUARY)).toEqual(expect.arrayContaining([
       { provider: 'bird', city: 'Montréal', back: '2027-04-15' }, { provider: 'lime', city: 'Montréal', back: '2027-04-01' }]));
-    expect(providersOnBreak(MONTREAL, Date.parse('2027-04-10T16:00:00Z'))).toEqual([{ provider: 'bird', city: 'Montréal', back: '2027-04-15' }]);
-    expect(providersOnBreak(MONTREAL, JULY)).toEqual([]);
-    // Where Laval's area reaches too, Lime has scooters: only Bird is away.
-    expect(providersOnBreak([45.65, -73.6], JANUARY).map(entry => entry.provider)).toEqual(['bird']);
-    expect(providersOnBreak(null, JANUARY)).toEqual([]);
+    expect(providersOnBreak(town('Montréal'), Date.parse('2027-04-10T16:00:00Z'))).toEqual([{ provider: 'bird', city: 'Montréal', back: '2027-04-15' }]);
+    expect(providersOnBreak(town('Montréal'), JULY)).toEqual([]);
+    // Lime, on the same feed, has scooters in Laval, where Bird never ran.
+    expect(providersOnBreak(town('Laval'), JANUARY)).toEqual([]);
   });
 
   it('is told for the first month of a break until the streets are clear, with no day', () => {
@@ -360,5 +360,21 @@ describe('a provider on a seasonal break', () => {
     expect(querySnapshot(snapshot, { bounds, minBattery: 0, vehicleKinds: new Set(['bike']) }, 16, JANUARY).meta)
       .not.toHaveProperty('onBreak');
     expect(querySnapshot(snapshot, { bounds, minBattery: 0 }, 16, JULY).meta).not.toHaveProperty('onBreak');
+  });
+
+  it('is judged by the town at the view\'s centre, whichever boxes of its neighbours hold it too', () => {
+    // The box of Bird's Mississauga area, out all winter, holds Brampton's centre, and Windsor's holds Detroit's.
+    const at = Date.parse('2026-12-21T17:00:00Z');
+    const onBreak = ([lat, lng]: [number, number]) => onBreakIn({ version: 1, updatedAt: at, feeds: [], overview: { generatedAt: at, feedIds: [], cities: [] } },
+      { south: lat - 0.008, west: lng - 0.005, north: lat + 0.008, east: lng + 0.005 }, undefined, at, ['bird', 'lime', 'voi']);
+    const birdInBrampton = [{ provider: 'bird', city: 'Brampton, ON', back: '2027-04-01' }];
+    expect(onBreak([43.755, -79.78])).toEqual(birdInBrampton);
+    expect(onBreak([43.6866, -79.7599])).toEqual(birdInBrampton);
+    expect(onBreak([43.7155, -79.7220])).toEqual(birdInBrampton);
+    expect(onBreak(town('Mississauga, ON').center)).toEqual([{ provider: 'lime', city: 'Mississauga, ON', untilClear: true }]);
+    expect(onBreak(town('Detroit, MI').center)).toEqual([]);
+    // Zürich's, and the open sea's: no town whose operators pause.
+    expect(onBreak([47.3769, 8.5417])).toEqual([]);
+    expect(onBreak([30, -40])).toEqual([]);
   });
 });
