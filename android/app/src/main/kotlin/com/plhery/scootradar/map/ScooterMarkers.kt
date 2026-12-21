@@ -711,7 +711,7 @@ class ScooterMarkers(
             if (feature.image !in images && feature.image !in needed) needed[feature.image] = feature.picture()
         }
         if (needed.isNotEmpty()) {
-            style.addImages(needed)
+            addToStyle(style, needed)
             images += needed.keys
             picturesAdded += needed.size
         }
@@ -727,6 +727,19 @@ class ScooterMarkers(
                 for (name in grownNames) style.removeImage(name)
                 grownNames.clear()
             }
+        }
+    }
+
+    /**
+     * Puts [pictures] in the style a few at a time. MapLibre copies each picture's pixels into a new array on the Java
+     * heap before it hands them to the map, and a call's all at once: the dark look coming on over Paris, zoomed out,
+     * drew 249 new pictures in one, 36 MB at twice the pixels of a point, and at a phone's 2.625 a heap of 64 MB ran
+     * out in it, as two phones' did. Each call's arrays are let go before the next; the source is written after the
+     * last, as it was after the one.
+     */
+    private fun addToStyle(style: Style, pictures: Map<String, Bitmap>) {
+        for (batch in batches(pictures.entries, MOST_PICTURE_BYTES) { it.value.byteCount }) {
+            style.addImages(HashMap<String, Bitmap>(batch.size * 2).apply { for ((name, bitmap) in batch) put(name, bitmap) })
         }
     }
 
@@ -849,7 +862,7 @@ class ScooterMarkers(
             drawn[name] = bitmap
         }
         if (drawn.isEmpty()) return
-        style.addImages(drawn)
+        addToStyle(style, drawn)
         images += drawn.keys
         groupBreathsDrawn += drawn.size
     }
@@ -1129,7 +1142,7 @@ class ScooterMarkers(
                     }
                 }
             }
-            style.addImages(drawn)
+            addToStyle(style, drawn)
             for (bitmap in lent) spare.getOrPut(bitmap.width to bitmap.height) { ArrayDeque() }.addLast(bitmap)
             picturesGrown += drawn.size
             grownNames += drawn.keys
@@ -1149,6 +1162,30 @@ class ScooterMarkers(
     companion object {
         /** The pictures the style keeps before those no layer draws are taken out. */
         private const val MOST_IMAGES = 600
+
+        /** The most bytes of pictures given to the style in one call ([addToStyle]). */
+        internal const val MOST_PICTURE_BYTES = 1 shl 20
+
+        /**
+         * [items] in order, in batches of at most [most] bytes by their [size]: one larger than that alone in its own.
+         */
+        internal fun <T> batches(items: Collection<T>, most: Int, size: (T) -> Int): List<List<T>> {
+            val batches = ArrayList<List<T>>()
+            var batch = ArrayList<T>()
+            var bytes = 0L
+            for (item in items) {
+                val bytesOfItem = size(item)
+                if (batch.isNotEmpty() && bytes + bytesOfItem > most) {
+                    batches += batch
+                    batch = ArrayList()
+                    bytes = 0
+                }
+                batch += item
+                bytes += bytesOfItem
+            }
+            if (batch.isNotEmpty()) batches += batch
+            return batches
+        }
 
         /** The longest the light-up waits for its scooters to be drawn, in seconds. */
         internal const val MOST_HELD = 1.5
