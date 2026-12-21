@@ -22,7 +22,8 @@ emoji in place of a count, and a tap says why:
   (`FeedSnapshot.seasonOverSince`); a feed it saved closed before it kept that
   has no known start, so it gets no chip.
 
-Neither is listed where the operator has scooters in view, or where another of
+Neither is listed where the operator has scooters in view, in a view of another
+town (one holding that town’s centre and not the departed one’s), or where another of
 its feeds is still read (Bird in Basel). Scooters only: bikes are not affected.
 
 ## How it gets to riders

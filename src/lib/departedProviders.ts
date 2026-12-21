@@ -1,8 +1,8 @@
 import catalog from '../../data/departed-providers.json';
 import { PROVIDER_KEYS } from '@/generated/providers';
 import type { DepartedProvider } from '@/generated/scooterApi';
-import { swissProvidersForViewport } from '@/lib/catalogCoverage';
-import { boundsCenter, boundsIntersect } from '@/lib/geo';
+import { CATALOG_CITIES, swissProvidersForViewport } from '@/lib/catalogCoverage';
+import { boundsCenter, boundsContainPoint, boundsIntersect } from '@/lib/geo';
 import { REGIONAL_SCOOTER_SYSTEMS, serviceAreas } from '@/lib/regionalScooterSystems';
 import type { MapBounds } from '@/lib/types';
 import { SCOOTERS_ONLY, type VehicleKind } from '@/lib/vehicleKinds';
@@ -51,15 +51,30 @@ function stillRunsIn(provider: string, bounds: MapBounds): boolean {
 }
 
 /**
+ * Whether the view is of another town than the area's: it holds the centre of a town of the catalogs, and not that of the
+ * area's own. The boxes overlap: Zürich's reaches Winterthur, Uster and Wädenswil, where Bird never ran, and they were
+ * told that Bird had left Zürich. A view of streets, with no town's centre in it, is taken for the area's, and so is any
+ * view of an area whose town the catalogs don't have, as New York for Bird's Bronx and Queens.
+ */
+function ofAnotherTown(area: DepartedArea, bounds: MapBounds): boolean {
+  const centred = (city: (typeof CATALOG_CITIES)[number]) => boundsContainPoint(bounds, city.center[0], city.center[1]);
+  // The catalogs name a town of the US or Canada with its state, as "Dallas, TX".
+  const own = CATALOG_CITIES.filter(city => city.country === area.country && city.city.split(', ')[0] === area.city);
+  return own.length > 0 && !own.some(centred) && CATALOG_CITIES.some(centred);
+}
+
+/**
  * The providers that have left the view's town within FAREWELL_DAYS, in catalogue order, each with the town nearest
  * the view's centre of those it left in view, and the day: those with an area of DEPARTED_AREAS meeting the view,
- * unless another feed of theirs that is still read meets it too (Bird in a view reaching Basel from Zürich). Whether
- * its scooters are counted in the view is the map's to judge. Scooters only: none for a view of bikes alone.
+ * unless the view is of another town (ofAnotherTown), or another feed of theirs that is still read meets it too (Bird in
+ * a view reaching Basel from Zürich). Whether its scooters are counted in the view is the map's to judge. Scooters only:
+ * none for a view of bikes alone.
  */
 export function departedProvidersForViewport(bounds: MapBounds, now: number, kinds?: ReadonlySet<VehicleKind>,
   areas: readonly DepartedArea[] = DEPARTED_AREAS): DepartedProvider[] {
   if (!(kinds ?? SCOOTERS_ONLY).has('scooter')) return [];
-  const here = areas.filter(area => farewellHolds(area, now) && boundsIntersect(area.bounds, bounds));
+  const here = areas.filter(area => farewellHolds(area, now) && boundsIntersect(area.bounds, bounds)
+    && !ofAnotherTown(area, bounds));
   if (!here.length) return [];
   const [lat, lng] = boundsCenter(bounds);
   const scale = Math.cos(lat * Math.PI / 180);

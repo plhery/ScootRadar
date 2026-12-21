@@ -66,6 +66,19 @@ describe('the providers gone from a town', () => {
     expect(departedProvidersForViewport(ROME, at('2026-12-15'))).toEqual([{ provider: 'bird', city: 'Roma', left: '2026-12-01' }]);
   });
 
+  it('names nobody in a view of a neighbour\'s town the area\'s box reaches, where the provider never ran', () => {
+    // A phone's view on a town's centre, at the zoom a chosen town opens at.
+    const phone = (lat: number, lng: number) => ({ south: lat - 0.05, north: lat + 0.05, west: lng - 0.0335, east: lng + 0.0335 });
+    const day = at('2026-12-21');
+    for (const [lat, lng] of [[47.499, 8.7241], [47.34, 8.72], [47.2297, 8.6722]]) {
+      expect(departedProvidersForViewport(phone(lat, lng), day)).toEqual([]);
+    }
+    expect(departedProvidersForViewport(phone(47.3769, 8.5417), day)).toEqual([{ provider: 'bird', city: 'Zürich', left: '2026-12-07' }]);
+    // Streets of Zürich with no town's centre in view, and the Bronx, which the area names New York.
+    expect(departedProvidersForViewport({ south: 47.385, north: 47.395, west: 8.51, east: 8.52 }, day)).toHaveLength(1);
+    expect(departedProvidersForViewport(phone(40.84, -73.87), day)).toEqual([{ provider: 'bird', city: 'New York', left: '2026-12-01' }]);
+  });
+
   it('holds the window from the start of the day it left, in UTC', () => {
     const area = { left: '2026-12-07' };
     expect(farewellHolds(area, Date.parse('2026-12-06T23:59:59Z'))).toBe(false);
