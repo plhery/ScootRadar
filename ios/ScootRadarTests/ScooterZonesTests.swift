@@ -405,6 +405,37 @@ final class ScooterZonesModelTests: XCTestCase {
         XCTAssertEqual(areas.count, 2)
     }
 
+    /// Each failed load asks again for the zones that failed with it: half a minute without signal used up the three
+    /// asks, and back online the scooters came without the zones until the map left the area (Android b99681f1f).
+    func testZonesLostOfflineLongerThanThreeRefreshesComeBackWithTheScooters() async throws {
+        let api = ZoneStubAPI()
+        await api.setFailure(.offline)
+        await api.setScooterFailure(.offline)
+        let model = makeModel(api: api)
+        model.showsZones = true
+        model.updateViewport(zurich, zoom: 16)
+        let failed = await waitUntil { await api.zoneAreas().count == 1 && model.zoneState == .failed && model.loadIssue != nil }
+        XCTAssertTrue(failed)
+        for _ in 1 ... 5 {
+            let asked = await api.scootersAsked()
+            model.refresh()
+            let loaded = await waitUntil { await api.scootersAsked() == asked + 1 && !model.isLoading }
+            XCTAssertTrue(loaded)
+            try await Task.sleep(for: .milliseconds(100))
+            XCTAssertEqual(model.zoneState, .failed)
+        }
+        let offline = await api.zoneAreas()
+        XCTAssertEqual(offline.count, 4, "Three times more while offline")
+
+        await api.setFailure(nil)
+        await api.setScooterFailure(nil)
+        model.refresh()
+        let shown = await waitUntil { await api.zoneAreas().count == 5 && model.zoneState == .shown }
+        XCTAssertTrue(shown, "Back online, the zones come with the scooters")
+        XCTAssertNil(model.loadIssue)
+        XCTAssertEqual(operatorZones(model).count, 2)
+    }
+
     func testACitysRulesAreDrawnFromZoom14WithTheZonesOffAndDimmerOutsideTheirHours() {
         let hongdae = MKCoordinateRegion(
             center: CLLocationCoordinate2D(latitude: 37.5545, longitude: 126.9245),
@@ -925,6 +956,8 @@ final class ScooterZonesModelTests: XCTestCase {
 /// Lime's no riding and Bird's no parking, and `more` after them.
 private actor ZoneStubAPI: ScooterAPIClient {
     private var failure: ScooterAPIError?
+    /// What the scooters fail with, as the zones with `failure`: offline, both.
+    private var scooterFailure: ScooterAPIError?
     private var areas: [ScooterZoneArea] = []
     private var more: [ScooterZone]
     /// What the answers say besides their zones: some still on their way, unreadable, or left out.
@@ -944,6 +977,7 @@ private actor ZoneStubAPI: ScooterAPIClient {
 
     func scooters(bounds: GeoBounds, zoom: Int, minimumRange: Int, vehicles: ScooterVehicleChoice) async throws -> ScooterResponse {
         scooterRequests += 1
+        if let scooterFailure { throw scooterFailure }
         return ScooterResponse(vehicles: [])
     }
 
@@ -956,6 +990,8 @@ private actor ZoneStubAPI: ScooterAPIClient {
     }
 
     func scootersAsked() -> Int { scooterRequests }
+
+    func setScooterFailure(_ failure: ScooterAPIError?) { scooterFailure = failure }
 
     func zones(in area: ScooterZoneArea) async throws -> ScooterZoneResponse {
         areas.append(area)

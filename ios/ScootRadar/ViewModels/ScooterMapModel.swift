@@ -2658,7 +2658,14 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
                 followUpGap = response.maintenance.map(refreshPolicy.maintenanceGap) ?? refreshPolicy.askedFollowUp(response.meta)
                     ?? (refreshing && (filling || followedUpQuery != query) ? refreshPolicy.followUpGap : nil)
                 followedUpQuery = refreshing ? query : nil
+                let recovered = loadIssue != nil
                 loadIssue = nil
+                if recovered {
+                    // Each failed load asked again for the zones that failed with it, which may have used up their
+                    // asks: online again, they are asked for with the scooters.
+                    failedZoneAsksMade = 0
+                    askAgainForFailedZones()
+                }
                 scheduleDataExpiry(response.meta, receivedAt: receivedAt, clockOffset: response.clockOffset)
                 expireParkingIfNeeded()
                 clearSelectionIfHidden()
