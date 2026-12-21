@@ -1792,7 +1792,10 @@ were made on 20 December: `3e2b3b0d`, Spin Pawtucket, until 16 January 2027;
 Kristiansand / Vennesla, Sotra, Moss and Grimstad, until 1 April 2027; and
 `fa284698`, Hopp Egilsstaðir, and `d78aca88`, Lime Mississauga, until 1 May
 2027. One was made on 21 December: `7221c871`, Dott Bruxelles, until 18
-January 2027.
+January 2027. On 21 December the eight towns of `54425c45`, `218cd895`,
+`fa284698` and `d78aca88` were paused in the catalog instead (Desk [778],
+below), so those four silences can end once `scootradar_feed_paused` reads 1
+for them.
 
 - **Tuesday 1 December 2026:** Zeus's move to ATOM Mobility. Nothing had
   changed on 20 October 2026, nor on 10 November: the 26 ids still answered
@@ -2438,7 +2441,10 @@ January 2027.
   serve, so the map works. No notice was found, so they are taken for winter
   pauses with no season published. Their "feed empty" alerts, Fergana's
   firing from 19 December, are silenced in Grafana until 15 March 2027, 08:00
-  UTC (`54425c45`). Those back by then give their dates, for a `seasonal`
+  UTC (`54425c45`). Since 21 December (Desk [778]) the catalog pauses Fergana
+  from 17 December and Urgench from 19 December until the streets are clear,
+  so the map tells their winter break and their alerts stay quiet until 1 May
+  at the latest. Those back by then give their dates, for a `seasonal`
   window the next winter.
 - **16 March 2027:** Bird Bloomington (`bird_us_app_bloomington`), paused from
   24 November until 15 March as last winter, and Spin East Lansing
@@ -2596,8 +2602,14 @@ January 2027.
   notice from Voi or the towns was found, so they are taken for winter pauses
   with no season published, as Voi Trondheim and Lillestrøm, paused until 15
   and 1 March. The four "feed empty" alerts are silenced in Grafana until 1
-  April 2027, 08:00 UTC (`218cd895`). Those back by then give their dates, for
-  a `seasonal` window the next winter; those still empty are read again.
+  April 2027, 08:00 UTC (`218cd895`). Since 21 December (Desk [778]) the
+  catalog pauses the four until the streets are clear, from the first day each
+  listed none: Kristiansand / Vennesla and Sotra from 15 December, Moss from
+  17 December and Grimstad from 20 December, so the map tells their winter
+  break and their alerts stay quiet until 1 May at the latest. Kristiansand /
+  Vennesla listed 6 scooters again from 13:00 UTC on 21 December. Those back
+  by then give their dates, for a `seasonal` window the next winter; those
+  still empty are read again.
 - **1 April 2027:** Hoppy Zakynthos (`hoppy_gr_zakynthos`, ATOM 2198). It
   fell from 33 scooters on 24 October 2026 to none by 27 October, 18:00 UTC,
   as its season ended ([Greek feeds](greek-scooter-feeds.md)), with Kos and
@@ -2771,8 +2783,10 @@ January 2027.
   Vestmannaeyjar and Húsavík above. Its feed answers on time, empty; no notice
   found, so it is taken for a winter pause with no season published. Its
   "feed empty" alert is silenced in Grafana until 1 May 2027, 08:00 UTC
-  (`fa284698`). If it is back by then, its dates give a `seasonal` window the
-  next winter.
+  (`fa284698`). Since 21 December (Desk [778]) the catalog pauses it from 15
+  December until 1 May, as Dalvík, so the map tells its winter break. If it is
+  back earlier, move `until` to that day; its dates give the next winter's
+  window.
 - **1 May 2027:** Voi Tampere (`voi_fi_app_136`), from 1,730 scooters on 29
   November 2026 to 847 on 9 December and none from 11 December, as Dott
   Tampere in November and Ryde Tampere from 10 December, while Voi Helsinki
@@ -2809,7 +2823,10 @@ January 2027.
   scooters from 30 November 2026 and none from 14 December, its e-bikes still
   out, so the catalog, which sets no window there, showed an empty town, and
   "feed empty" fired on 16 December. It is silenced in Grafana until 1 May
-  2027, 08:00 UTC (`d78aca88`). The day the scooters return gives the next
+  2027, 08:00 UTC (`d78aca88`). Since 21 December (Desk [778]) the catalog
+  pauses Lime there from 14 December until the streets are clear: Bird sets no
+  season in Mississauga, so the town is not shown away, but Lime's chip tells
+  its break for the first month. The day the scooters return gives the next
   winter's `until`.
 - **1 May 2027:** Dott Hyvinkää, Kokkola, Vaasa, Nurmijärvi, Järvenpää,
   Rauma, Tampere, Kirkkonummi, Lappeenranta, Kouvola, Riihimäki and Lahti.

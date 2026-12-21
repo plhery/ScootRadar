@@ -94,6 +94,11 @@
         "east": -14.3682
       },
       "discoveryUrl": "https://api.hopp.bike/gbfs/is-egilstadir/gbfs.json",
+      "seasonal": {
+        "from": "12-15",
+        "until": "05-01",
+        "timeZone": "Atlantic/Reykjavik"
+      },
       "aliases": [
         "Egilsstadir",
         "Egilstadir",

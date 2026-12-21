@@ -117,6 +117,11 @@
       },
       "timeZone": "Asia/Tashkent",
       "discoveryUrl": "https://service.jetscooters.fun/gatewayclient/api/v6/transports",
+      "seasonal": {
+        "from": "12-17",
+        "until": "clear",
+        "timeZone": "Asia/Tashkent"
+      },
       "jetRiderAppCity": "648c7e30910e4af6e4c557de",
       "aliases": [
         "Ferghana",
@@ -206,6 +211,11 @@
       },
       "timeZone": "Asia/Samarkand",
       "discoveryUrl": "https://service.jetscooters.fun/gatewayclient/api/v6/transports",
+      "seasonal": {
+        "from": "12-19",
+        "until": "clear",
+        "timeZone": "Asia/Samarkand"
+      },
       "jetRiderAppCity": "64f9d018ad11005bb9b3affb",
       "aliases": [
         "Urganch",

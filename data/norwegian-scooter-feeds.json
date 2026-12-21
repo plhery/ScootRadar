@@ -622,6 +622,11 @@
         "east": 8.1385
       },
       "discoveryUrl": "https://api.entur.io/mobility/v2/gbfs/v3/voikristiansand/gbfs",
+      "seasonal": {
+        "from": "12-15",
+        "until": "clear",
+        "timeZone": "Europe/Oslo"
+      },
       "areas": [
         {
           "city": "Kristiansand",
@@ -724,7 +729,12 @@
         "west": 10.6092,
         "east": 10.7152
       },
-      "discoveryUrl": "https://api.entur.io/mobility/v2/gbfs/v3/voimoss/gbfs"
+      "discoveryUrl": "https://api.entur.io/mobility/v2/gbfs/v3/voimoss/gbfs",
+      "seasonal": {
+        "from": "12-17",
+        "until": "clear",
+        "timeZone": "Europe/Oslo"
+      }
     },
     {
       "id": "voi_no_oslo",
@@ -830,6 +840,11 @@
       },
       "timeZone": "Europe/Oslo",
       "discoveryUrl": "https://api.voiapp.io/v2/rides/vehicles?zone_id=408&include_suggestion=false",
+      "seasonal": {
+        "from": "12-20",
+        "until": "clear",
+        "timeZone": "Europe/Oslo"
+      },
       "voiAppZone": "408"
     },
     {
@@ -923,6 +938,11 @@
       },
       "timeZone": "Europe/Oslo",
       "discoveryUrl": "https://api.voiapp.io/v2/rides/vehicles?zone_id=354&include_suggestion=false",
+      "seasonal": {
+        "from": "12-15",
+        "until": "clear",
+        "timeZone": "Europe/Oslo"
+      },
       "voiAppZone": "354"
     },
     {

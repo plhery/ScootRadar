@@ -670,6 +670,11 @@
         "east": -79.5394
       },
       "discoveryUrl": "https://data.lime.bike/api/partners/v2/gbfs/mississauga/gbfs.json",
+      "seasonal": {
+        "from": "12-14",
+        "until": "clear",
+        "timeZone": "America/Toronto"
+      },
       "bikeStations": true
     },
     {

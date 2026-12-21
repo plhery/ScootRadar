@@ -7,7 +7,7 @@ import { providersForViewport } from './catalogCoverage';
 import { normalizeParkingLocations } from './parking';
 import { buildCityOverview, querySnapshot, type FeedSnapshot } from './scooterSnapshots';
 import { boundsContainPoint } from './geo';
-import { activeSeasonalPause, feedPaused } from './seasonalPauses';
+import { activeSeasonalPause, feedPaused, providersOnBreak } from './seasonalPauses';
 import { systemServesPoint } from './townOutlines';
 
 const berlin = { south: 52.49, north: 52.55, west: 13.37, east: 13.44 };
@@ -649,6 +649,33 @@ describe('German and Italian scooter coverage', () => {
     // Borgarnes's scooters, still out on 28 October, set no season.
     expect(activeSeasonalPause([64.5383, -21.9202], winter)).toBeNull();
     expect(feedPaused('iceland:hopp_is_borgarnes', winter)).toBe(false);
+  });
+  it('takes eight feeds off for the winter from the first day they listed no scooter in December 2026: Lime\'s in Mississauga, Voi\'s in Kristiansand and Vennesla, Sotra, Moss and Grimstad and JET\'s in Fergana and Urgench until the streets are clear, Hopp\'s in Egilsstaðir until 1 May', () => {
+    // Each feed, and the UTC instant its first day without scooters began in its town.
+    const pauses: [string, number][] = [
+      ['canada:lime_ca_mississauga', Date.UTC(2026, 11, 14, 5)],
+      ['norway:voi_no_kristiansand_vennesla', Date.UTC(2026, 11, 14, 23)],
+      ['norway:voi_no_app_354', Date.UTC(2026, 11, 14, 23)],
+      ['norway:voi_no_moss', Date.UTC(2026, 11, 16, 23)],
+      ['norway:voi_no_app_408', Date.UTC(2026, 11, 19, 23)],
+      ['iceland:hopp_is_egilsstadir', Date.UTC(2026, 11, 15)],
+      ['uzbekistan:jet_uz_fergana', Date.UTC(2026, 11, 16, 19)],
+      ['uzbekistan:jet_uz_urgench', Date.UTC(2026, 11, 18, 19)],
+    ];
+    const HALF_HOUR = 1_800_000;
+    for (const [feed, start] of pauses) {
+      expect(feedPaused(feed, start - HALF_HOUR), feed).toBe(false);
+      expect(feedPaused(feed, start + HALF_HOUR), feed).toBe(true);
+      expect(feedPaused(feed, Date.UTC(2027, 3, 29, 12)), feed).toBe(true);
+      expect(feedPaused(feed, Date.UTC(2027, 4, 2, 12)), feed).toBe(false);
+    }
+    const winter = Date.UTC(2027, 0, 15, 12);
+    expect(activeSeasonalPause([65.262, -14.4035], winter)).toEqual({ city: 'Egilsstaðir', month: 5 });
+    expect(activeSeasonalPause([58.34812, 8.55545], winter)).toEqual({ city: 'Grimstad', from: '12-20' });
+    // Bird sets no season in Mississauga, so the town is not away; Lime's chip says it is, its first month.
+    expect(activeSeasonalPause([43.589, -79.6441], winter)).toBeNull();
+    expect(providersOnBreak([43.589, -79.6441], Date.UTC(2026, 11, 22, 17)))
+      .toEqual([{ provider: 'lime', city: 'Mississauga, ON', untilClear: true }]);
   });
 
   it('takes Tromsø\'s scooters off from 2 November to 1 May, and Trondheim\'s from 2 December to 15 March, as their rules set the season', () => {
