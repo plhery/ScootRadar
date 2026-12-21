@@ -236,11 +236,12 @@ class ScooterVehicleKindsTest {
         assertEquals("Pedal bike", pedal.facts)
         assertEquals("Price shown in the Lime app", pedal.note)
 
-        // Without an origin the range takes a cell, and the line under the name still says it is pedalled.
+        // Without an origin the line under the name asks for the rider's location: a figure says it is pedalled.
         val ranged = vehicle(id = "r", type = "bike", rangeMeters = 39_000)
         val alone = ScooterCardContent(scooter = ranged, metres = null, quote = null, locale = metric)
-        assertEquals(listOf(ScooterCardFigure.Kind.Range), alone.figures.map { it.kind })
-        assertEquals("Pedal bike", alone.facts)
+        assertEquals(listOf(ScooterCardFigure.Kind.Pedal, ScooterCardFigure.Kind.Range), alone.figures.map { it.kind })
+        assertEquals("Pedal bike", alone.figures.first().label)
+        assertNull(alone.facts)
 
         // Where the walk and the distance take the first cells, and a price the third, the range joins the line.
         val pricing = ScooterRidePricing(currency = "CHF", unlockFeeMinorUnits = 100, minuteFeeMinorUnits = 30)

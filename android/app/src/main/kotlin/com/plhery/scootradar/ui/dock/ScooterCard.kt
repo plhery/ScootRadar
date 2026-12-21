@@ -451,6 +451,14 @@ internal fun CardFigureCell(
         verticalArrangement = Arrangement.spacedBy(5.dp),
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+            if (figure.kind == ScooterCardFigure.Kind.Pedal) {
+                // A bike with no motor has no battery to give: a bicycle stands where its figure would, as tall as one.
+                Box(contentAlignment = Alignment.CenterStart) {
+                    Text("0", style = number, maxLines = 1, modifier = Modifier.alpha(0f).clearAndSetSemantics {})
+                    SymbolIcon(Symbols.bicycle, textSymbolSize(22f), tint ?: colors.dockText)
+                }
+                return@Row
+            }
             Text(
                 figure.value,
                 style = number,

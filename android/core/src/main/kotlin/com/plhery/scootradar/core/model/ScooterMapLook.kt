@@ -638,6 +638,9 @@ data class ScooterCardFigure(
         Battery,
         Range,
 
+        /** A bike with no motor, without the rider's location: a bicycle over "Pedal bike" where a battery would be. */
+        Pedal,
+
         /**
          * A bike station's: its bikes to rent, how many of them are electric and how many cargo bikes, and its places
          * to return one.
@@ -668,7 +671,8 @@ data class ScooterCardContent private constructor(
          * and price. Lengths are written as the locale's region measures them.
          *
          * A bike's range and price are only those its own feed gives (docs/bikes-beta.md): a pedal bike says so where
-         * the battery would be, "Pedal bike", and a night ban, a scooter rule, is never on a bike's card.
+         * the battery would be, "Pedal bike": among the facts, or without an origin, when the card asks for the rider's
+         * location in their place, among the figures. A night ban, a scooter rule, is never on a bike's card.
          */
         operator fun invoke(
             scooter: Scooter,
@@ -701,6 +705,7 @@ data class ScooterCardContent private constructor(
                 val (value, unit) = Scooter.lengthParts(it.toDouble(), locale)
                 ScooterCardFigure(ScooterCardFigure.Kind.Range, value, unit, label = localized("range"))
             }
+            val pedal = if (scooter.isPedalBike && scooter.battery == null) localized("Pedal bike") else null
 
             val figures = if (metres != null && metres.isFinite()) {
                 val (value, unit) = Scooter.lengthParts(metres, locale)
@@ -715,7 +720,7 @@ data class ScooterCardContent private constructor(
                     price ?: battery ?: range,
                 )
             } else {
-                listOfNotNull(battery, range, price)
+                listOfNotNull(battery ?: pedal?.let { ScooterCardFigure(ScooterCardFigure.Kind.Pedal, value = "", unit = null, label = it) }, range, price)
             }
 
             val shown = figures.map { it.kind }.toSet()
@@ -725,11 +730,11 @@ data class ScooterCardContent private constructor(
             } else {
                 scooter.rangeMeters?.let { Scooter.formattedLength(it.toDouble(), locale) }
             }
-            val pedal = if (scooter.isPedalBike && scooter.battery == null) localized("Pedal bike") else null
+            val leftPedal = if (ScooterCardFigure.Kind.Pedal in shown) null else pedal
             val facts = when {
-                pedal != null && leftRange != null ->
-                    stringFormat(localized("%1\$@ · %2\$@"), pedal, stringFormat(localized("%@ range"), leftRange))
-                pedal != null -> pedal
+                leftPedal != null && leftRange != null ->
+                    stringFormat(localized("%1\$@ · %2\$@"), leftPedal, stringFormat(localized("%@ range"), leftRange))
+                leftPedal != null -> leftPedal
                 leftBattery != null && leftRange != null ->
                     stringFormat(localized("%1\$lld%% battery, %2\$@ range"), leftBattery.toLong(), leftRange)
                 leftBattery != null -> stringFormat(localized("%lld%% battery"), leftBattery.toLong())
