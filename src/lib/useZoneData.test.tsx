@@ -130,6 +130,21 @@ it('asks again a minute later for zones whose request got no answer, three times
   expect(vi.mocked(track).mock.calls).toEqual([['zones_error', { result: 'request_failed' }]]);
 });
 
+it('asks at once for zones whose request got no answer when the browser is back online, and for no others', async () => {
+  const fetcher = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new TypeError('Failed to fetch'));
+  const { result } = renderHook(() => useZoneData(view, true));
+  // Long enough offline for the three tries to be over.
+  await act(() => vi.advanceTimersByTimeAsync(10 * 60_000));
+  expect(fetcher).toHaveBeenCalledTimes(4);
+  fetcher.mockResolvedValue(answer(false));
+  window.dispatchEvent(new Event('online'));
+  await act(() => vi.advanceTimersByTimeAsync(0));
+  expect(result.current).toEqual({ zones: [zone], state: 'shown' });
+  window.dispatchEvent(new Event('online'));
+  await act(() => vi.advanceTimersByTimeAsync(10 * 60_000));
+  expect(fetcher).toHaveBeenCalledTimes(5);
+});
+
 it('draws the zones when a failed request asked again is answered', async () => {
   const fetcher = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(Response.json({ error: 'busy' }, { status: 503 }))
     .mockResolvedValue(answer(false));

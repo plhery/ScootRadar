@@ -147,8 +147,8 @@ export function offRoute(position: WalkPosition, accuracyM: number | null): bool
   return position.offM > Math.max(OFF_ROUTE_M, (accuracyM ?? 0) * 1.5);
 }
 
-/** Why no way was found: too far to ask for, none on foot, the server busy, or any other trouble. */
-export type WalkRouteFailure = 'too_far' | 'no_route' | 'busy' | 'failed';
+/** Why no way was found: too far to ask for, none on foot, the server busy, nothing answering, as offline, or any other trouble. */
+export type WalkRouteFailure = 'too_far' | 'no_route' | 'busy' | 'unanswered' | 'failed';
 
 export class WalkRouteError extends Error {
   constructor(readonly reason: WalkRouteFailure) {
@@ -183,7 +183,7 @@ export async function fetchWalkRoute(from: Point, to: Point, signal: AbortSignal
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ from, to }),
       signal: deadline.signal,
-    });
+    }).catch((error: unknown) => { throw signal.aborted ? error : new WalkRouteError('unanswered'); });
     if (!response.ok) {
       const body = await response.json().catch(() => null) as { reason?: unknown } | null;
       const reason = body?.reason;

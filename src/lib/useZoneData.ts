@@ -71,8 +71,11 @@ export function useZoneData(query: { bounds: MapBounds; zoom: number } | null, e
     const controller = new AbortController();
     let timer = 0;
     let reported = false;
+    // The last request got no answer, as offline: asked again as soon as the browser is back online.
+    let lost = false;
     const load = async (retries: number) => {
       let status = 0;
+      lost = false;
       try {
         // Counted with the scooter requests, which share the Worker's limit and keep under it (requestPace.ts).
         const now = Date.now();
@@ -108,11 +111,18 @@ export function useZoneData(query: { bounds: MapBounds; zoom: number } | null, e
         }
         // Asked again a minute later while tries are left, as the apps ask with their next scooter refreshes:
         // a request lost to the network would otherwise leave the area without zones until the map leaves it.
+        lost = status === 0;
         if (retries > 0) timer = window.setTimeout(() => void load(retries - 1), UNAVAILABLE_RETRY_MS);
       }
     };
+    const backOnline = () => {
+      if (!lost) return;
+      window.clearTimeout(timer);
+      void load(PENDING_RETRIES);
+    };
+    window.addEventListener('online', backOnline);
     timer = window.setTimeout(() => void load(PENDING_RETRIES), QUERY_DEBOUNCE_MS);
-    return () => { controller.abort(); window.clearTimeout(timer); };
+    return () => { controller.abort(); window.clearTimeout(timer); window.removeEventListener('online', backOnline); };
   }, [key]);
 
   if (!enabled) return { zones: NO_ZONES, state: 'off' };

@@ -183,7 +183,7 @@ describe('walkReducer', () => {
 
     expect(kept).toMatchObject({ phase: 'shown', failure: null, request: null });
     expect(kept.route).toBe(shown.route);
-    for (const reason of ['busy', 'failed', 'no_route'] as const) {
+    for (const reason of ['busy', 'unanswered', 'failed', 'no_route'] as const) {
       const keptAnyway = step(again, { type: 'routeFailed', request: again.request!.id, reason });
       expect(keptAnyway).toMatchObject({ phase: 'shown', failure: null, request: null });
       expect(keptAnyway.route).toBe(shown.route);
@@ -201,6 +201,18 @@ describe('walkReducer', () => {
     const tired = step(state, { type: 'origin', from: here(off), now: (MAX_REROUTES + 1) * REROUTE_INTERVAL_MS });
     expect(tired.request).toBeNull();
     expect(tired.reroutes).toBe(MAX_REROUTES);
+  });
+
+  it('counts none of the ten for a way nothing answered, as without signal', () => {
+    let state = shownFromHere();
+    for (let i = 1; i <= MAX_REROUTES; i++) {
+      state = step(state, { type: 'origin', from: here(off), now: i * REROUTE_INTERVAL_MS });
+      state = step(state, { type: 'routeFailed', request: state.request!.id, reason: 'unanswered' });
+    }
+
+    const backOnline = step(state, { type: 'origin', from: here(off), now: (MAX_REROUTES + 1) * REROUTE_INTERVAL_MS });
+    expect(backOnline.request).toMatchObject({ again: true });
+    expect(backOnline.reroutes).toBe(1);
   });
 
   it('keeps the view for a way found again, and frames a new one from another start', () => {

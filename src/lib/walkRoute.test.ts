@@ -267,13 +267,13 @@ describe('fetchWalkRoute', () => {
     expect(error).toMatchObject({ reason: 'failed' });
   });
 
-  it('fails when the network does', async () => {
+  it('is unanswered when the network fails', async () => {
     stubFetch(async () => { throw new TypeError('Failed to fetch'); });
 
     const error = await failure(fetchWalkRoute(FROM, TO, new AbortController().signal));
 
     expect(error).toBeInstanceOf(WalkRouteError);
-    expect(error).toMatchObject({ reason: 'failed' });
+    expect(error).toMatchObject({ reason: 'unanswered' });
   });
 
   it('passes on a cancellation as it is', async () => {
@@ -293,7 +293,7 @@ describe('fetchWalkRoute', () => {
     expect(error).toBe(controller.signal.reason);
   });
 
-  it('gives up as failed after twelve seconds', async () => {
+  it('gives up as unanswered after twelve seconds', async () => {
     vi.useFakeTimers();
     vi.stubGlobal('fetch', vi.fn((input: RequestInfo | URL, init?: RequestInit) => {
       void input;
@@ -312,7 +312,7 @@ describe('fetchWalkRoute', () => {
     const error = await walk;
 
     expect(error).toBeInstanceOf(WalkRouteError);
-    expect(error).toMatchObject({ reason: 'failed' });
+    expect(error).toMatchObject({ reason: 'unanswered' });
   });
 
   it('does not ask for a way further than a walk', async () => {

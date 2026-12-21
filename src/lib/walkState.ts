@@ -231,9 +231,12 @@ export function walkReducer(state: WalkState, event: WalkEvent): WalkState | nul
     case 'routeFailed': {
       const { request } = state;
       if (!request || request.id !== event.request) return state;
-      // Found again or not, the way on screen still leads there.
-      if (request.again && state.route) return { ...state, request: null };
-      const failure = event.reason === 'busy' || event.reason === 'failed' ? 'unavailable' : 'route';
+      // Found again or not, the way on screen still leads there. One nothing answered, as without signal, is not one
+      // of the walk's ten (MAX_REROUTES): back online there are some left.
+      if (request.again && state.route) {
+        return { ...state, request: null, reroutes: event.reason === 'unanswered' ? Math.max(0, state.reroutes - 1) : state.reroutes };
+      }
+      const failure = event.reason === 'too_far' || event.reason === 'no_route' || !event.reason ? 'route' : 'unavailable';
       return { ...state, phase: 'failed', failure, route: null, position: null, request: null };
     }
     case 'gone':

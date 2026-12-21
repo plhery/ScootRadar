@@ -78,7 +78,7 @@ function createWalkController() {
         if (request !== current) return;
         request = null;
         const reason = error instanceof WalkRouteError ? error.reason : 'failed';
-        if (!wanted.again) track('route_result', { result: reason });
+        if (!wanted.again) track('route_result', { result: reason === 'unanswered' ? 'failed' : reason });
         apply({ type: 'routeFailed', request: current.id, reason });
       }
     );
