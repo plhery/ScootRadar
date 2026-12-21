@@ -86,7 +86,7 @@ import { deviceTimeZone, startCity } from '@/lib/startPlace';
 import { PLAY_TEST_ON } from '@/lib/playTest';
 import { MAP_PATH } from '@/lib/mapAddress';
 import SmartAppBanner from '@/components/SmartAppBanner';
-import { isBike } from '@/lib/vehicleKinds';
+import { isBike, wantsKind } from '@/lib/vehicleKinds';
 import { appliedMinimumRange, isCargoBike, modeKinds, reachesMinimumRange, showsVehicle, type VehicleMode } from '@/lib/vehicleMode';
 import { vehicleNameKey } from '@/lib/vehicleWords';
 
@@ -168,12 +168,13 @@ function mayBeRenamed(candidate: Vehicle, scooter: Pick<Vehicle, 'lat' | 'lng' |
   return true;
 }
 
-/** The nearest of `candidates` of the scooter's app within SAME_SCOOTER_M of where it stood that may be it, if any. */
-function nearestOfItsApp(scooter: Pick<Vehicle, 'provider' | 'lat' | 'lng' | 'battery'>, candidates: readonly Vehicle[], beside: Beside): Vehicle | null {
+/** The nearest of `candidates` of the scooter's app and type within SAME_SCOOTER_M of where it stood that may be it, if any. */
+function nearestOfItsApp(scooter: Pick<Vehicle, 'provider' | 'lat' | 'lng' | 'battery' | 'vehicle_type'>, candidates: readonly Vehicle[], beside: Beside): Vehicle | null {
   let nearest: Vehicle | null = null;
   let nearestM = SAME_SCOOTER_M;
   for (const candidate of candidates) {
-    if (candidate.provider !== scooter.provider) continue;
+    // A bike beside a scooter is not that scooter under a new id: with Bikes chosen, a walk to a scooter went on to it.
+    if (candidate.provider !== scooter.provider || isBike(candidate) !== isBike(scooter)) continue;
     const distanceM = haversineM(scooter.lat, scooter.lng, candidate.lat, candidate.lng);
     if (distanceM <= nearestM && mayBeRenamed(candidate, scooter, beside)) {
       nearest = candidate;
@@ -774,6 +775,7 @@ export default function Home() {
   const pinnedProvider = pinnedVehicle?.provider ?? null;
   const pinnedBattery = pinnedVehicle?.battery ?? null;
   const [walkLat, walkLng] = walk.state?.target.point ?? [null, null];
+  const pinnedType = pinnedVehicle?.vehicle_type;
   // The answer before this one, until this one has been looked at.
   const [listedVehicles, setListedVehicles] = useState(vehicles);
   // The scooters of its app seen beside the scooter of the card, live or faded, in every answer since it was chosen,
@@ -790,15 +792,16 @@ export default function Home() {
     // Only a new answer can rename it.
     if (listedVehicles === vehicles) return null;
     const listedKeys = new Set(listedVehicles.map(vehicleKey));
-    return nearestOfItsApp({ provider: pinnedProvider, lat: walkLat, lng: walkLng, battery: pinnedBattery },
+    return nearestOfItsApp({ provider: pinnedProvider, lat: walkLat, lng: walkLng, battery: pinnedBattery, vehicle_type: pinnedType },
       vehicles.filter(vehicle => !listedKeys.has(vehicleKey(vehicle))), beside);
-  }, [beside, listedVehicles, pinnedBattery, pinnedProvider, selectedVehicleKey, vehicles, walkLat, walkLng]);
+  }, [beside, listedVehicles, pinnedBattery, pinnedProvider, pinnedType, selectedVehicleKey, vehicles, walkLat, walkLng]);
   // Faded where it was last seen while its app is collected again: neither seen nor taken until the
   // app's new positions say which.
   const walkedFaded = useMemo(() => pinnedProvider !== null && walkLat !== null && walkLng !== null &&
     (lastSeenVehicles.some(vehicle => vehicleKey(vehicle) === selectedVehicleKey) ||
-      nearestOfItsApp({ provider: pinnedProvider, lat: walkLat, lng: walkLng, battery: pinnedBattery }, lastSeenVehicles, beside) !== null),
-  [beside, lastSeenVehicles, pinnedBattery, pinnedProvider, selectedVehicleKey, walkLat, walkLng]);
+      nearestOfItsApp({ provider: pinnedProvider, lat: walkLat, lng: walkLng, battery: pinnedBattery, vehicle_type: pinnedType },
+        lastSeenVehicles, beside) !== null),
+  [beside, lastSeenVehicles, pinnedBattery, pinnedProvider, pinnedType, selectedVehicleKey, walkLat, walkLng]);
   const liveWalkedParking = useMemo(
     () => pinnedParking && (parking.find(location => location.id === pinnedParking.id) ?? null),
     [parking, pinnedParking]
@@ -952,7 +955,7 @@ export default function Home() {
     if (walkPhase === 'locating' && !locating && locationError) walkLocationFailed();
   }, [locating, locationError, walkLocationFailed, walkPhase]);
 
-  // Taken while you walked to it: no longer in data that would have it, where
+  // Taken while you walked to it: no longer in data that would have it, asked for its type, where
   // single scooters are sent whatever their range and battery and its app's feed answered,
   // nor standing faded where it was last seen.
   // Twice, from two reads of its app: a scooter missing from one comes back. A read is told by the time of its
@@ -965,7 +968,7 @@ export default function Home() {
   // newest read is judged by the app's own time. Without that time the answer cannot confirm a miss.
   const walkedCovered = pinnedVehicle !== null && walkLat !== null && walkLng !== null && lastUpdated !== null &&
     answersQuery && mapQuery !== null && responseMeta?.mode === 'vehicles' && !responseMeta.truncated &&
-    (scooterQuery?.minRange ?? 0) === 0 &&
+    (scooterQuery?.minRange ?? 0) === 0 && wantsKind(modeKinds(vehicleMode), pinnedVehicle) &&
     boundsContainPoint(mapQuery.bounds, walkLat, walkLng) &&
     !responseMeta.failedSources.some(source => providerForFailedSource(source) === pinnedVehicle.provider);
   const walkedSeen = liveWalkedVehicle ? true : walkedCovered && !walkedFaded ? false : null;

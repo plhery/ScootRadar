@@ -181,3 +181,70 @@ it('closes the card of a bike on Escape on a desktop', async () => {
   await act(async () => { fireEvent.keyDown(document.body, { key: 'Escape' }); });
   expect(screen.queryByRole('dialog')).toBeNull();
 });
+
+const TAKEN = 'No longer on the map. Someone may have taken it.';
+const HERE = { coords: { latitude: 47.3769, longitude: 8.5417, accuracy: 5 }, timestamp: 0 } as GeolocationPosition;
+async function walkToTheScooter() {
+  Object.defineProperty(navigator, 'geolocation', { configurable: true, value: {
+    getCurrentPosition: (success: PositionCallback) => success(HERE), watchPosition: vi.fn(() => 1), clearWatch: vi.fn() } });
+  localStorage.setItem('scooters-params', JSON.stringify({ vehicles: 'scooter,bike' }));
+  serve(() => {
+    const read = new Date().toISOString();
+    return data([at('dott', 'walked', { lat: 47.379, lng: 8.545 }), bike('dott', 'dott-bike', { lat: 47.375, lng: 8.539 })], {},
+      { shownSince: { dott: read }, readThrough: { dott: read } });
+  });
+  await open();
+  await press('Near me');
+  await press('Marker walked');
+  await press('Directions');
+  expect(screen.getByTestId('route')).toHaveTextContent('shown');
+}
+
+it('does not say a scooter walked to is taken once Bikes is chosen', async () => {
+  await walkToTheScooter();
+  await press('Choose bike');
+  // The scooter is still where it was: two refreshes a minute apart.
+  await settle(61_000);
+  await settle(61_000);
+  expect(screen.queryByText(TAKEN)).toBeNull();
+  expect(screen.getByTestId('route')).toHaveTextContent('shown');
+});
+
+it('goes on with the walk with Both chosen', async () => {
+  await walkToTheScooter();
+  await settle(61_000);
+  await settle(61_000);
+  expect(screen.queryByText(TAKEN)).toBeNull();
+  expect(screen.getByTestId('route')).toHaveTextContent('shown');
+  expect(within(document.body).getAllByText(/Dott/).length).toBeGreaterThan(0);
+});
+
+/** A walk to a scooter, a bike of the same app parked about 5 m from it. */
+async function walkBesideABike() {
+  Object.defineProperty(navigator, 'geolocation', { configurable: true, value: {
+    getCurrentPosition: (success: PositionCallback) => success(HERE), watchPosition: vi.fn(() => 1), clearWatch: vi.fn() } });
+  serve(() => {
+    const read = new Date().toISOString();
+    return data([at('dott', 'walked', { lat: 47.379, lng: 8.545, battery: 61 }), bike('dott', 'neighbour', { lat: 47.37904, lng: 8.54503, battery: 40 })], {},
+      { shownSince: { dott: read }, readThrough: { dott: read } });
+  });
+  await open();
+  await press('Near me');
+  await press('Marker walked');
+  await press('Directions');
+  expect(screen.getByTestId('route')).toHaveTextContent('shown');
+}
+const card = () => document.querySelector('.dock-selection h2')!.textContent;
+
+it('does not hand a walk to a scooter on to the bike beside it once Bikes is chosen', async () => {
+  await walkBesideABike();
+  expect(card()).toBe('Dott');
+  await press('Choose bike');
+  expect(card()).toBe('Dott');
+});
+
+it('keeps the walk the scooter\'s once Both is chosen', async () => {
+  await walkBesideABike();
+  await press('Choose both');
+  expect(card()).toBe('Dott');
+});
