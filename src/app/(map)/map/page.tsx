@@ -618,14 +618,18 @@ export default function Home() {
     void refresh().then(succeeded => track('refresh_result', { result: succeeded ? 'success' : 'error' }));
   }, [loading, refresh]);
 
-  const resetFilters = useCallback(() => {
+  // The sheet's Reset, back to scooters and to the parking spots too; the dock's "Show all", which shows what the
+  // filters hide of the vehicles chosen (`keepsVehicles`), and leaves the spots as they are, which hide no vehicle.
+  const resetFilters = useCallback((keepsVehicles = false) => {
     track('filters_reset');
     chooseSetting('minRange');
     setMinRange(0);
-    chooseSetting('vehicles');
-    setVehicleMode('scooter');
-    chooseSetting('parking');
-    setParkingOn(true);
+    if (!keepsVehicles) {
+      chooseSetting('vehicles');
+      setVehicleMode('scooter');
+      chooseSetting('parking');
+      setParkingOn(true);
+    }
     setEnabledProviders(new Set(Object.keys(PROVIDERS)));
     setEnabledBikeProviders(new Set(Object.keys(PROVIDERS)));
   }, [chooseSetting, setParkingOn, setVehicleMode]);
@@ -1309,20 +1313,22 @@ export default function Home() {
   }, [desktop]);
 
   // A chip of the dock or a row of the desktop legend: the chosen mode's ticks, or with Both both types' together,
-  // judged by the providers on in either (Desk [552]).
+  // judged by the providers on in either (Desk [552]): alone or with all the others, or itself off in both, or on in
+  // both, the others left as each type has them.
   const handleQuickProviderToggle = (provider: string) => {
     track('provider_filter', { provider, source: 'quick' });
     const current = shownProviders;
-    let next: Set<string>;
-    if (current.size === 1 && current.has(provider)) next = new Set(Object.keys(PROVIDERS));
-    else if (!providersHidden && availableProviders.every(key => current.has(key))) next = new Set([provider]);
-    else {
-      next = new Set(current);
-      if (next.has(provider)) next.delete(provider);
-      else next.add(provider);
-    }
-    if (vehicleMode !== 'bike') setEnabledProviders(next);
-    if (vehicleMode !== 'scooter') setEnabledBikeProviders(new Set(next));
+    const turnsOff = current.has(provider);
+    const next = (ticked: ReadonlySet<string>) => {
+      if (current.size === 1 && turnsOff) return new Set(Object.keys(PROVIDERS));
+      if (!providersHidden && availableProviders.every(key => current.has(key))) return new Set([provider]);
+      const toggled = new Set(ticked);
+      if (turnsOff) toggled.delete(provider);
+      else toggled.add(provider);
+      return toggled;
+    };
+    if (vehicleMode !== 'bike') setEnabledProviders(next(enabledProviders));
+    if (vehicleMode !== 'scooter') setEnabledBikeProviders(next(enabledBikeProviders));
   };
 
   return (
@@ -1406,7 +1412,7 @@ export default function Home() {
         onUnsupportedInfo={openUnsupportedInfo}
         onClearSelection={closeCard}
         // "Show all" and a closest city leave with their card.
-        onResetFilters={() => { resetFilters(); focusSearchBar(); }}
+        onResetFilters={() => { resetFilters(true); focusSearchBar(); }}
         onEditFilters={() => openPanel('filters')}
         onRetry={retryLoad}
         onCitySelect={city => { handleCitySelect(city); focusSearchBar(); }}
@@ -1502,7 +1508,7 @@ export default function Home() {
         onMinRangeChange={next => { chooseSetting('minRange'); setMinRange(next); }}
         onVehiclesChange={next => { track('vehicles_filter', { result: next }); chooseSetting('vehicles'); setVehicleMode(next); }}
         onProviderToggle={handleProviderToggle}
-        onResetFilters={resetFilters}
+        onResetFilters={() => resetFilters()}
         onThemeChange={next => { track('map_style', { style: next }); chooseSetting('theme'); setTheme(next); }}
         onMapStyleChange={next => { track('map_style', { style: next }); chooseSetting('map'); setMapStyle(next); }}
         onZonesChange={next => { track('zones_toggle', { enabled: next }); chooseSetting('zones'); setZonesOn(next); }}

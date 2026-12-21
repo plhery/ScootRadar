@@ -1,0 +1,156 @@
+// @vitest-environment jsdom
+// The map with bikes beside scooters: the filters per type, a station's card and a walk, whatever vehicles are chosen.
+import { useEffect } from 'react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import type { BikeStation, MapBounds, ParkingLocation, ScooterResponse, Vehicle } from '@/lib/types';
+import { PROVIDERS } from '@/lib/types';
+import Home from './page';
+import { I18nProvider } from '@/lib/i18n';
+import { recentPlace } from '@/lib/places';
+
+vi.mock('@/lib/analytics', () => ({ track: vi.fn() }));
+const viewport = vi.hoisted(() => ({ bounds: { south: 47.36, west: 8.52, north: 47.39, east: 8.57 }, zoom: 16 }));
+vi.mock('@/lib/startPlace', async importOriginal => ({
+  ...await importOriginal<typeof import('@/lib/startPlace')>(), deviceTimeZone: () => 'UTC',
+}));
+vi.mock('@/components/MapWrapper', () => ({ default: function MapStub({
+  onViewportChange, onVehicleSelect, vehicles, popover, walk, stations = [], selectedStationId, onStationSelect, markerLookupRef,
+}: {
+  markerLookupRef: { current: ((vehicleKey: string | null, parkingId: string | null, stationId?: string | null) => HTMLElement | null) | null };
+  stations?: BikeStation[]; selectedStationId?: string | null; onStationSelect?: (station: BikeStation) => void;
+  popover: { label: string; content: React.ReactNode } | null;
+  onViewportChange: (bounds: MapBounds, zoom: number) => void; onVehicleSelect: (vehicle: Vehicle) => void;
+  vehicles: Vehicle[]; parking: ParkingLocation[];
+  walk: { phase: string } | null;
+}) {
+  useEffect(() => onViewportChange(viewport.bounds, viewport.zoom), [onViewportChange]);
+  useEffect(() => { markerLookupRef.current = () => null; }, [markerLookupRef]);
+  return <><span data-testid="drawn">{vehicles.map(vehicle => vehicle.vehicle_id).sort().join(' ')}</span>
+    <span data-testid="route">{walk ? walk.phase : 'none'}</span>
+    {popover && <div role="dialog" aria-label={popover.label}>{popover.content}</div>}
+    {vehicles.map(vehicle => <button key={vehicle.vehicle_id} onClick={() => onVehicleSelect(vehicle)}>Marker {vehicle.vehicle_id}</button>)}
+    {stations.map(station => <button key={station.id} aria-pressed={station.id === selectedStationId} onClick={() => onStationSelect?.(station)}>Station {station.id}</button>)}</>;
+} }));
+vi.mock('@/components/SearchIsland', () => ({ default: () => null }));
+vi.mock('@/components/ControlSheet', () => ({ default: ({ onVehiclesChange, onProviderToggle }: {
+  onVehiclesChange: (mode: string) => void; onProviderToggle: (provider: string, kind: 'scooter' | 'bike') => void;
+}) => <>
+  {['scooter', 'bike', 'both'].map(mode => <button key={mode} onClick={() => onVehiclesChange(mode)}>Choose {mode}</button>)}
+  <button onClick={() => onProviderToggle('publibike', 'bike')}>PubliBike bikes in the filters</button>
+  <button onClick={() => onProviderToggle('voi', 'scooter')}>Voi scooters in the filters</button></> }));
+vi.mock('@/components/MapCredits', () => ({ default: () => null }));
+
+const at = (provider: string, id: string, more: Partial<Vehicle> = {}): Vehicle => ({ provider, vehicle_id: id, lat: 47.377, lng: 8.542,
+  battery: 80, range_m: null, distance_m: null, deep_link: null, ...more });
+const bike = (provider: string, id: string, more: Partial<Vehicle> = {}) => at(provider, id, { vehicle_type: 'ebike', ...more });
+function data(vehicles: Vehicle[], more: Partial<ScooterResponse> = {}, meta: Partial<ScooterResponse['meta']> = {}): ScooterResponse {
+  const generatedAt = new Date().toISOString();
+  return { vehicles, clusters: [], providers: {}, parking: [], ...more,
+    meta: { generatedAt, expiresAt: new Date(Date.now() + 120_000).toISOString(), parkingExpiresAt: new Date(Date.now() + 60_000).toISOString(),
+      mode: 'vehicles', zoom: 16, partial: false, stale: false, failedSources: [], sources: {}, totalVehicles: vehicles.length, truncated: false,
+      ...meta } };
+}
+/** The server: the kinds asked for, as the cache answers `vehicles=`. */
+function serve(answer: () => ScooterResponse) {
+  vi.stubGlobal('fetch', vi.fn(async (input: string, init?: RequestInit) => {
+    if (input === '/api/walk') {
+      const { from, to } = JSON.parse(String(init?.body));
+      return Response.json({ path: [from, [to[0], from[1]], to], distanceM: 400 });
+    }
+    const kinds = (new URL(input, 'https://scootradar.test').searchParams.get('vehicles') ?? 'scooter').split(',');
+    const body = answer();
+    return Response.json({ ...body, vehicles: body.vehicles.filter(vehicle => kinds.includes(vehicle.vehicle_type ? 'bike' : 'scooter')) });
+  }));
+}
+const settle = (ms = 400) => act(async () => { await vi.advanceTimersByTimeAsync(ms); });
+const open = async () => { render(<I18nProvider><Home /></I18nProvider>); await settle(); };
+const press = async (name: string | RegExp) => { await act(async () => { fireEvent.click(screen.getByRole('button', { name })); }); await settle(); };
+const drawn = () => screen.getByTestId('drawn').textContent;
+const saved = (key: string) => JSON.parse(localStorage.getItem(key) ?? 'null');
+function stubDesktop() {
+  vi.stubGlobal('matchMedia', (query: string) => ({ matches: query === '(min-width: 900px) and (pointer: fine)',
+    addEventListener() {}, removeEventListener() {} }));
+}
+
+beforeEach(() => {
+  vi.useFakeTimers();
+  recentPlace.forget();
+  localStorage.clear();
+  viewport.zoom = 16;
+  window.history.replaceState(null, '', '/map');
+  vi.spyOn(console, 'error').mockImplementation(() => {});
+  vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
+  vi.spyOn(navigator, 'languages', 'get').mockReturnValue(['en-CH']);
+});
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+  Reflect.deleteProperty(navigator, 'geolocation');
+});
+
+const allOffBut = (...on: string[]) => JSON.stringify(Object.keys(PROVIDERS).filter(provider => !on.includes(provider)).sort());
+
+it('shows the hidden bikes on "Show all" with Bikes chosen', async () => {
+  localStorage.setItem('scooters-params', JSON.stringify({ vehicles: 'bike' }));
+  localStorage.setItem('scooters-bike-providers-off', allOffBut('hopp'));
+  serve(() => data([bike('publibike', 'pb-1'), bike('publibike', 'pb-2'), at('lime', 'scooter-1')]));
+  await open();
+  expect(screen.getByRole('heading', { name: '2 bikes hidden by your filters' })).toBeVisible();
+  await press(/^Show all/);
+  expect(drawn()).toBe('pb-1 pb-2');
+});
+
+it('shows the hidden scooters on "Show all" with Scooters chosen', async () => {
+  localStorage.setItem('scooters-providers-off', allOffBut('hopp'));
+  serve(() => data([bike('publibike', 'pb-1'), at('lime', 'scooter-1')]));
+  await open();
+  expect(screen.getByRole('heading', { name: '1 scooter hidden by your filters' })).toBeVisible();
+  await press(/^Show all/);
+  expect(drawn()).toBe('scooter-1');
+});
+
+const swiss = () => data([at('publibike', 'pb-scooter'), bike('publibike', 'pb-bike'), at('voi', 'voi-1'), at('lime', 'lime-1')]);
+
+it('leaves another provider\'s bikes off when a chip is tapped with Both', async () => {
+  localStorage.setItem('scooters-params', JSON.stringify({ vehicles: 'scooter,bike' }));
+  serve(swiss);
+  await open();
+  await press('PubliBike bikes in the filters');
+  expect(drawn()).toBe('lime-1 pb-scooter voi-1');
+  expect(saved('scooters-bike-providers-off')).toEqual(['publibike']);
+  // Voi off, by its chip in the dock.
+  await press(/^Voi, /);
+  expect(drawn()).toBe('lime-1 pb-scooter');
+  expect(saved('scooters-bike-providers-off')).toEqual(['publibike', 'voi']);
+});
+
+it('turns off a chip\'s own provider alone when scooters and bikes have the same ticks', async () => {
+  localStorage.setItem('scooters-params', JSON.stringify({ vehicles: 'scooter,bike' }));
+  localStorage.setItem('scooters-providers-off', JSON.stringify(['lime']));
+  localStorage.setItem('scooters-bike-providers-off', JSON.stringify(['lime']));
+  serve(swiss);
+  await open();
+  expect(drawn()).toBe('pb-bike pb-scooter voi-1');
+  await press(/^Voi, /);
+  expect(drawn()).toBe('pb-bike pb-scooter');
+});
+
+it('says the filters hide a town\'s bikes that are ticked off, with Both', async () => {
+  localStorage.setItem('scooters-params', JSON.stringify({ vehicles: 'scooter,bike' }));
+  localStorage.setItem('scooters-bike-providers-off', JSON.stringify(['publibike']));
+  serve(() => data([bike('publibike', 'pb-1'), bike('publibike', 'pb-2')]));
+  await open();
+  expect(drawn()).toBe('');
+  expect(document.querySelector('.sheet')!.textContent).toMatch(/hidden by your filters/);
+});
+
+it('says the filters hide them with Bikes alone', async () => {
+  localStorage.setItem('scooters-params', JSON.stringify({ vehicles: 'bike' }));
+  localStorage.setItem('scooters-bike-providers-off', JSON.stringify(['publibike']));
+  serve(() => data([bike('publibike', 'pb-1'), bike('publibike', 'pb-2')]));
+  await open();
+  expect(drawn()).toBe('');
+  expect(document.querySelector('.sheet')!.textContent).toMatch(/2 bikes hidden by your filters/);
+});

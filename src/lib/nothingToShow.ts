@@ -17,11 +17,16 @@ export interface FilterState {
   enabledProviders: ReadonlySet<string>;
   /** Providers that operate in the viewport. */
   viewportProviders: readonly string[];
+  /**
+   * False with Both chosen while a provider here has one type off, though it is in enabledProviders for the other
+   * (dockModel.ts): a town whose bikes are ticked off is hidden by the filters, not empty.
+   */
+  allProvidersOn?: boolean;
 }
 
 /** A filter is active when it can hide something here; providers elsewhere do not count. */
-export function filtersActive({ minRange = 0, enabledProviders, viewportProviders }: FilterState): boolean {
-  return minRange > 0 || viewportProviders.some(provider => !enabledProviders.has(provider));
+export function filtersActive({ minRange = 0, enabledProviders, viewportProviders, allProvidersOn = true }: FilterState): boolean {
+  return minRange > 0 || !allProvidersOn || viewportProviders.some(provider => !enabledProviders.has(provider));
 }
 
 export type FilterSummaryPart =
