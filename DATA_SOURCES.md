@@ -566,7 +566,9 @@ Geoapify finds nothing there, as for "دبي مول" (the Dubai Mall in Arabic) 
 from Dubai or "Bahnhofstrase 10", Photon is asked anywhere, still near the map
 centre, with what is left of the search's ten seconds; not when a city of the
 catalog starts with the text, which is shown at once, nor after Geoapify's near
-misses. Its use is free within reasonable limits and may be throttled;
+misses. If Photon cannot answer then, the search has failed, which the app says
+and offers to try again, and the Worker logs `photon_failure`: it does not say
+that there is no such place. Its use is free within reasonable limits and may be throttled;
 `PHOTON_API_URL` points the search at a Photon of our own, with the public one
 standing in when ours fails (see DEPLOY.md). The `X-Geocoding-Data-Source`
 response header names where the answer came from: `Verified scooter city

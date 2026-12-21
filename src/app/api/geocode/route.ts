@@ -801,12 +801,15 @@ async function searchPlaces(search: Search, settings: Record<string, unknown>, k
   }
   // Nothing in the parts of the world the app covers: Geoapify finds "دبي مول", the
   // Dubai Mall in Arabic, only over Dubai, and nothing for "Bahnhofstrase 10". Photon
-  // is asked anywhere, as Geoapify was, with what is left of the search's time; if it
-  // cannot answer, nothing was found. Not after near misses, which are shown as fast
-  // as before: "Alexanderpltz" is Alexanderplatz to Geoapify.
+  // is asked anywhere, as Geoapify was, with what is left of the search's time. If it
+  // cannot answer, the search has failed: on 21 December 2026 it could not every other
+  // time, and "Place du Châtelet Paris" was said to be no place. Not after near misses,
+  // which are shown as fast as before: "Alexanderpltz" is Alexanderplatz to Geoapify.
   if (found.value.candidates.length || cityOnItsWay) return found;
   const more = await searchPhoton(search, photon, deadline, true);
-  return more.ok ? { ok: true, value: { sources: ['Geoapify', 'Photon'], candidates: more.value.candidates } } : found;
+  if (more.ok) return { ok: true, value: { sources: ['Geoapify', 'Photon'], candidates: more.value.candidates } };
+  console.warn(JSON.stringify({ event: 'photon_failure', failure: more.failure }));
+  return more;
 }
 
 /** What a promise comes to within some time, or null. */

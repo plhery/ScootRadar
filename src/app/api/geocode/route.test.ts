@@ -1007,15 +1007,22 @@ describe('Geoapify', () => {
     expect((await shownRows(response)).slice(0, 3).map(([title]) => title)).toEqual(['Alexander Plaza', 'Alexanderplatz', 'Alexanderplatz']);
   });
 
-  it('answers with nothing, not an error, when Geoapify finds nothing and Photon cannot answer', async () => {
-    const fetchMock = stubUpstreams({ geoapify: { nearby: [], anywhere: [] }, photon: 503 });
+  it('says the search failed, not that there is no such place, when Geoapify finds nothing and Photon cannot answer', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const fetchMock = stubUpstreams({ geoapify: { towns: [], nearby: [], anywhere: [] }, photon: 503 });
 
-    const response = await POST(postRequest('Bahnhofstrase 10', 'de', ZURICH));
+    const response = await POST(postRequest('Place du Châtelet Paris', 'fr', ZURICH));
 
     expect(asked(fetchMock, PHOTON_HOST)).toHaveLength(1);
-    expect(response.status).toBe(200);
-    expect(response.headers.get('x-geocoding-data-source')).toBe('Geoapify, OpenStreetMap');
-    await expect(response.json()).resolves.toEqual([]);
+    expect(response.status).toBe(502);
+    expect(response.headers.get('retry-after')).toBe('30');
+    expect(warn).toHaveBeenCalledWith(JSON.stringify({ event: 'photon_failure', failure: 'unavailable' }));
+
+    // Nothing, where both say so.
+    stubUpstreams({ geoapify: { towns: [], nearby: [], anywhere: [] }, photon: [] });
+    const none = await POST(postRequest('Place du Châtelet Paris', 'fr', ZURICH));
+    expect(none.status).toBe(200);
+    await expect(none.json()).resolves.toEqual([]);
   });
 
   it('looks for an address typed with a town of bikes alone in the town, for the website and the apps that show it', async () => {
