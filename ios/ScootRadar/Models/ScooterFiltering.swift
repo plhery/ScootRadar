@@ -334,7 +334,7 @@ struct ScooterProviderEntry: Identifiable, Equatable, Sendable {
         }
 
         /// Under the provider's name in the panel's list: "updating…", or "last seen 14:02". Where the faded ones'
-        /// number stands for the count (`shown`), the line takes the form that number takes, "1" then "vue à 14:02"
+        /// number stands for the count (`shown`), the line takes the form that number takes, "1" then "position de 14:02"
         /// in French. Beside a count of live scooters it stays plural, so it is never read as theirs (the website's
         /// 73a272e3).
         func note(counted: Bool, now: Date = .now) -> String {
@@ -347,7 +347,7 @@ struct ScooterProviderEntry: Identifiable, Equatable, Sendable {
         }
 
         /// What VoiceOver adds to the chip: "44 faded, last seen at 14:02, updating.", its words in the form the count
-        /// takes in the language ("1 sbiadito, visto…", "2 sbiaditi, visti…").
+        /// takes in the language ("1 blek, sist sett…", "2 bleke, sist sett…").
         var accessibilityText: String {
             ScooterDockStatus.seenSentence(seenAt) { time in
                 updating

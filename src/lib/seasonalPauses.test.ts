@@ -240,10 +240,10 @@ describe('a city with a winter pause', () => {
       t: (key, values) => translate(locale, key, values, region), formatNumber: String });
     expect(say('en')).toBe('Off season in Montréal: scooters are back in April');
     expect(say('de')).toBe('Saisonpause in Montréal: Scooter wieder im April');
-    expect(say('fr')).toBe('Pause saisonnière à Montréal : retour des trottinettes en avril');
+    expect(say('fr')).toBe('Pause saisonnière à Montréal\u00a0: retour des trottinettes en avril');
     expect(say('it')).toBe('Pausa stagionale a Montréal: monopattini di nuovo in aprile');
     expect(say('nb')).toBe('Montréal: sesongpause, elsparkesykler igjen i april');
-    expect(say('nl')).toBe('Seizoenspauze in Montréal: deelsteps weer in april');
+    expect(say('nl')).toBe('Seizoenspauze in Montréal: deelsteps terug in april');
     expect(say('pt')).toBe('Pausa sazonal em Montréal: trotinetes de volta em abril');
     expect(say('es')).toBe('Pausa de temporada en Montréal: los patinetes vuelven en abril');
     expect(say('es', 'MX')).toBe('Pausa de temporada en Montréal: los scooters vuelven en abril');
@@ -285,7 +285,7 @@ describe('a city with a winter pause', () => {
     expect(say('en')).toBe('Off season in Skien: from 15 December until the streets are clear');
     expect(say('en', 'US')).toBe('Off season in Skien: from December 15 until the streets are clear');
     expect(say('de')).toBe('Saisonpause in Skien: ab 15. Dezember, bis die Strassen schnee- und eisfrei sind');
-    expect(say('fr')).toBe('Pause saisonnière à Skien : dès le 15 décembre, jusqu’à ce que les rues soient dégagées');
+    expect(say('fr')).toBe('Pause saisonnière à Skien\u00a0: dès le 15 décembre, jusqu’à ce que les rues soient dégagées');
     expect(say('it')).toBe('Pausa stagionale a Skien: dal 15 dicembre finché le strade non saranno libere da neve e ghiaccio');
     expect(say('nb')).toBe('Skien: sesongpause fra 15. desember til det er snø- og isfritt');
     expect(say('nl')).toBe('Seizoenspauze in Skien: vanaf 15 december tot de straten sneeuw- en ijsvrij zijn');

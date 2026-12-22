@@ -191,7 +191,7 @@ export const COUNTRY_NAMES: Record<CountryCode, Readonly<Record<CountryNameLangu
   CO: { en: "Colombia", de: "Kolumbien", fr: "Colombie", it: "Colombia", nl: "Colombia", nb: "Colombia", pt: "Colômbia", es: "Colombia", is: "Kólumbía" },
   BY: { en: "Belarus", de: "Belarus", fr: "Biélorussie", it: "Bielorussia", nl: "Belarus", nb: "Belarus", pt: "Bielorrússia", es: "Bielorrusia", is: "Hvíta-Rússland" },
   ZA: { en: "South Africa", de: "Südafrika", fr: "Afrique du Sud", it: "Sudafrica", nl: "Zuid-Afrika", nb: "Sør-Afrika", pt: "África do Sul", es: "Sudáfrica", is: "Suður-Afríka" },
-  RO: { en: "Romania", de: "Rumänien", fr: "Roumanie", it: "Romania", nl: "Roemenië", nb: "Romania", pt: "Romênia", es: "Rumanía", is: "Rúmenía" },
+  RO: { en: "Romania", de: "Rumänien", fr: "Roumanie", it: "Romania", nl: "Roemenië", nb: "Romania", pt: "Roménia", es: "Rumanía", is: "Rúmenía" },
   CZ: { en: "Czechia", de: "Tschechien", fr: "Tchéquie", it: "Cechia", nl: "Tsjechië", nb: "Tsjekkia", pt: "Chéquia", es: "Chequia", is: "Tékkland" },
   QA: { en: "Qatar", de: "Katar", fr: "Qatar", it: "Qatar", nl: "Qatar", nb: "Qatar", pt: "Catar", es: "Catar", is: "Katar" },
   AU: { en: "Australia", de: "Australien", fr: "Australie", it: "Australia", nl: "Australië", nb: "Australia", pt: "Austrália", es: "Australia", is: "Ástralía" },

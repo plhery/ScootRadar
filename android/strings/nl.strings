@@ -5,7 +5,7 @@
 "Follows your phone’s language, if you change it there." = "Volgt de taal van je telefoon, ook als je die daar wijzigt.";
 "Open-source licences" = "Opensourcelicenties";
 "Back" = "Terug";
-"Sheet Grabber" = "Handgreep voor werkblad";
+"Sheet Grabber" = "Handgreep voor slepen";
 "Sheet at half screen" = "Half scherm";
 "Sheet expanded" = "Uitgevouwen";
 "Selected" = "Geselecteerd";
@@ -41,7 +41,7 @@
 "Fix the map" = "De kaart corrigeren";
 /* Settings › Send feedback on a phone with no mail app (X.md X-AD39): the toast saying the address is copied, in two
    lines at most on a phone, as Android 12 and later cut a toast; the address itself is in the clipboard. */
-"No mail app. Address copied." = "Geen mail-app. Adres gekopieerd.";
+"No mail app. Address copied." = "Geen mailapp. Adres gekopieerd.";
 /* What TalkBack reads for the tile in Settings › Appearance and the segment in Settings › Units that show "Auto"
    (the key "Automatic"): the whole word, as "Auto" alone also means a car in German, Dutch, Norwegian and Italian. One
    word for both, the choice's, where the Language row's Automatic agrees with the language (review choice 16). */

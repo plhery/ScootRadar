@@ -130,9 +130,9 @@ function formatWeekday(time: number, locale: AppLocale, region?: string): string
 }
 
 /**
- * The sentences about a time say their word before it, "vues à 14:02", and a time of another day holds the same word
- * after its day (`otherDay`, "{day} à {time}"), so the sentence's goes: "vues dim. à 14:02", where it read
- * "vues à dim. 14:02". As in the apps (ScooterDockStatus.seenSentence).
+ * The sentences about a time say their word before it, "last seen at 14:02", and a time of another day holds the same
+ * word after its day (`otherDay`, "{day} at {time}"), so the sentence's goes: "last seen Sun at 14:02", where it read
+ * "last seen at Sun 14:02". As in the apps (ScooterDockStatus.seenSentence).
  */
 function sayOnce(sentence: string, time: string, otherDay: string): string {
   const at = sentence.indexOf(time);

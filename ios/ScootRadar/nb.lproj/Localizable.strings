@@ -177,11 +177,11 @@
 "Showing %1$@ of %2$@ — zoom in to see all" = "Viser %1$@ av %2$@ – zoom inn for å se alle";
 "Parking bays unavailable right now" = "Parkeringsplassene kan ikke vises akkurat nå";
 "Parking bays may be out of date" = "Parkeringsplassene kan være utdaterte";
-"Night ban in %1$@: no scooter rentals until %2$@" = "Nattforbud i %1$@: ingen utleie før kl. %2$@";
+"Night ban in %1$@: no scooter rentals until %2$@" = "%1$@: nattforbud, ingen utleie før kl. %2$@";
 "Off season in %1$@: scooters are back in %2$@" = "%1$@: sesongpause, elsparkesykler igjen i %2$@";
 "Off season in %1$@: from %2$@ until the streets are clear" = "%1$@: sesongpause fra %2$@ til det er snø- og isfritt";
-"Off season in %@: scooters are back when the operator reopens" = "%@: sesongpause, elsparkesykler igjen når operatøren åpner";
-"Night ban in %1$@: you can rent it from %2$@" = "Nattforbud i %1$@: kan leies fra kl. %2$@";
+"Off season in %@: scooters are back when the operator reopens" = "%@: sesongpause, elsparkesyklene er tilbake når operatøren åpner igjen";
+"Night ban in %1$@: you can rent it from %2$@" = "%1$@: nattforbud, kan leies fra kl. %2$@";
 "No scooters here right now. Zoom out or move the map." = "Ingen elsparkesykler her akkurat nå. Zoom ut eller flytt kartet.";
 
 /* UX alignment: refresh and load failures */
@@ -234,7 +234,7 @@
 "Near me" = "Nær meg";
 "Location is off" = "Posisjon er slått av";
 "Turn it on in Settings, or search a place instead." = "Slå den på i Innstillinger, eller søk heller etter et sted.";
-"Location is restricted on this device. Search a place instead." = "Posisjon er begrenset på denne enheten. Søk heller etter et sted.";
+"Location is restricted on this device. Search a place instead." = "Tilgangen til posisjon er begrenset på denne enheten. Søk heller etter et sted.";
 "Open Settings" = "Åpne Innstillinger";
 "Search a place" = "Søk etter et sted";
 "Couldn’t find your location." = "Fant ikke posisjonen din.";
@@ -254,7 +254,7 @@
 "Rate ScootRadar" = "Vurder ScootRadar";
 "Send feedback" = "Send tilbakemelding";
 "Version %@" = "Versjon %@";
-"Availability refreshes automatically. Opening a provider app doesn’t reserve a scooter." = "Tilgjengeligheten oppdateres automatisk. Å åpne en operatørs app reserverer ikke en elsparkesykkel.";
+"Availability refreshes automatically. Opening a provider app doesn’t reserve a scooter." = "Tilgjengeligheten oppdateres automatisk. Elsparkesykkelen blir ikke reservert av at du åpner operatørens app.";
 
 /* Settings › Language. "Automatic" has its own key here: Italian writes it in the feminine of "lingua", Automatica. */
 "Automatic (language)" = "Automatisk";
@@ -308,7 +308,7 @@
 
 /* Ride and parking zones: the switch in Settings, and the legend on the map */
 "Ride and parking zones" = "Kjøre- og parkeringssoner";
-"A preview: where operators forbid riding or parking, or slow scooters down, as their feeds publish it. Each operator’s app has the final word." = "Forhåndsvisning: der operatørene forbyr kjøring eller parkering, eller senker farten, slik dataene deres viser. Operatørens app har siste ord.";
+"A preview: where operators forbid riding or parking, or slow scooters down, as their feeds publish it. Each operator’s app has the final word." = "Prøveversjon: viser hvor operatørene forbyr kjøring eller parkering eller senker farten, ifølge dataene deres. Operatørens app har siste ord.";
 "Zones" = "Soner";
 "No riding" = "Kjøreforbud";
 "No parking" = "Parkeringsforbud";
@@ -319,7 +319,7 @@
 "No zones published here" = "Ingen soner publisert her";
 "not now" = "ikke nå";
 "Zones unavailable right now" = "Sonene er ikke tilgjengelige nå";
-"Loading %@’s zones…" = "Laster inn sonene i %@ …";
+"Loading %@’s zones…" = "Laster inn sonene i %@…";
 "%@’s zones unavailable right now" = "Sonene i %@ er ikke tilgjengelige nå";
 
 /* Filters › Range and Settings › Units (issues #12 and #14) */
@@ -448,7 +448,7 @@
 "cargo bikes among them" = "lastesykler blant dem";
 "place to return" = "ledig plass å levere på";
 "places to return" = "ledige plasser å levere på";
-"No dock" = "Ingen lås";
+"No dock" = "Uten stativ";
 "leave it at the spot" = "parker på plassen";
 "Closed: no bike can be taken or returned here now." = "Stengt: ingen sykkel kan hentes eller leveres her nå.";
 "Close station details" = "Lukk detaljer om stasjonen";

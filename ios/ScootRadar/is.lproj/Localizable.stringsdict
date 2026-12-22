@@ -40,9 +40,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>%lld dauf, sást síðast kl.</string>
+			<string>%lld dauft tákn, staðan kl.</string>
 			<key>other</key>
-			<string>%lld daufar, sáust síðast kl.</string>
+			<string>%lld dauf tákn, staðan kl.</string>
 		</dict>
 	</dict>
 	<key>%lld faded, last seen at %@, updating.</key>
@@ -56,9 +56,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>%lld dauf, sást síðast kl.</string>
+			<string>%lld dauft tákn, staðan kl.</string>
 			<key>other</key>
-			<string>%lld daufar, sáust síðast kl.</string>
+			<string>%lld dauf tákn, staðan kl.</string>
 		</dict>
 	</dict>
 	<key>%lld faded: last seen %@</key>

@@ -34,7 +34,7 @@ import org.robolectric.annotation.GraphicsMode
 /**
  * Settings, open, speaks the language chosen in it at once: what TalkBack reads of the sheet itself, the dimmed map's
  * Close, the drag indicator's name and height, and the pane's title, as of the form beside a panel. They kept the
- * language the sheet opened in until it closed (after French, English read "Fermer" and "Poignée de feuille"), as the
+ * language the sheet opened in until it closed (after French, English read "Fermer" and "Poignée de la fiche"), as the
  * sheet stays open through the change and only its content is laid out again (app-bf).
  */
 @RunWith(AndroidJUnit4::class)
@@ -65,10 +65,10 @@ class OpenSheetLanguageTest {
 
         choose(model, ScooterLanguage.Fr)
         assertSpoken(close = "Fermer", title = "Réglages", gone = listOf("Close", "Sheet Grabber"))
-        assertGrabber("Poignée de feuille", "Fiche sur la moitié de l’écran")
+        assertGrabber("Poignée de la fiche", "Fiche sur la moitié de l’écran")
 
         choose(model, ScooterLanguage.En)
-        assertSpoken(close = "Close", title = "Settings", gone = listOf("Fermer", "Poignée de feuille"))
+        assertSpoken(close = "Close", title = "Settings", gone = listOf("Fermer", "Poignée de la fiche"))
         assertGrabber("Sheet Grabber", "Half screen")
     }
 

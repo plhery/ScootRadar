@@ -101,7 +101,7 @@
 /* UX alignment: search panel */
 "Cancel" = "Annuleren";
 "Recent" = "Recent";
-"Forget this place" = "Deze plek vergeten";
+"Forget this place" = "Deze plaats vergeten";
 "Cities with scooters" = "Steden met deelsteps";
 "No data" = "Geen data";
 "Searching…" = "Zoeken…";
@@ -178,9 +178,9 @@
 "Parking bays unavailable right now" = "Parkeerplekken nu niet beschikbaar";
 "Parking bays may be out of date" = "Parkeerplekken zijn mogelijk niet actueel";
 "Night ban in %1$@: no scooter rentals until %2$@" = "Nachtverbod in %1$@: geen verhuur tot %2$@";
-"Off season in %1$@: scooters are back in %2$@" = "Seizoenspauze in %1$@: deelsteps weer in %2$@";
+"Off season in %1$@: scooters are back in %2$@" = "Seizoenspauze in %1$@: deelsteps terug in %2$@";
 "Off season in %1$@: from %2$@ until the streets are clear" = "Seizoenspauze in %1$@: vanaf %2$@ tot de straten sneeuw- en ijsvrij zijn";
-"Off season in %@: scooters are back when the operator reopens" = "Seizoenspauze in %@: deelsteps weer zodra de aanbieder heropent";
+"Off season in %@: scooters are back when the operator reopens" = "Seizoenspauze in %@: deelsteps terug zodra de aanbieder weer opent";
 "Night ban in %1$@: you can rent it from %2$@" = "Nachtverbod in %1$@: te huur vanaf %2$@";
 "No scooters here right now. Zoom out or move the map." = "Hier staan nu geen deelsteps. Zoom uit of verschuif de kaart.";
 
@@ -234,7 +234,7 @@
 "Near me" = "In mijn buurt";
 "Location is off" = "Locatie staat uit";
 "Turn it on in Settings, or search a place instead." = "Zet je locatie aan in Instellingen, of zoek een plaats.";
-"Location is restricted on this device. Search a place instead." = "Locatie is beperkt op dit apparaat. Zoek dan een plaats.";
+"Location is restricted on this device. Search a place instead." = "Toegang tot je locatie is op dit apparaat beperkt. Zoek een plaats.";
 "Open Settings" = "Instellingen openen";
 "Search a place" = "Plaats zoeken";
 "Couldn’t find your location." = "Je locatie kon niet worden bepaald.";
@@ -254,7 +254,7 @@
 "Rate ScootRadar" = "ScootRadar beoordelen";
 "Send feedback" = "Feedback sturen";
 "Version %@" = "Versie %@";
-"Availability refreshes automatically. Opening a provider app doesn’t reserve a scooter." = "De beschikbaarheid wordt automatisch bijgewerkt. Een app van een aanbieder openen reserveert geen deelstep.";
+"Availability refreshes automatically. Opening a provider app doesn’t reserve a scooter." = "De beschikbaarheid wordt automatisch bijgewerkt. Als je de app van een aanbieder opent, is er nog geen deelstep gereserveerd.";
 
 /* Settings › Language. "Automatic" has its own key here: Italian writes it in the feminine of "lingua", Automatica. */
 "Automatic (language)" = "Automatisch";
@@ -308,7 +308,7 @@
 
 /* Ride and parking zones: the switch in Settings, and the legend on the map */
 "Ride and parking zones" = "Rij- en parkeerzones";
-"A preview: where operators forbid riding or parking, or slow scooters down, as their feeds publish it. Each operator’s app has the final word." = "Voorproefje: waar aanbieders rijden of parkeren verbieden of de steps afremmen, zoals hun data het melden. De app van elke aanbieder heeft het laatste woord.";
+"A preview: where operators forbid riding or parking, or slow scooters down, as their feeds publish it. Each operator’s app has the final word." = "Proefversie: waar aanbieders volgens hun data rijden of parkeren verbieden of deelsteps afremmen. De app van elke aanbieder heeft het laatste woord.";
 "Zones" = "Zones";
 "No riding" = "Rijverbod";
 "No parking" = "Parkeerverbod";

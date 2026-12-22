@@ -30,7 +30,7 @@
 "Done" = "OK";
 "Filters" = "Filtros";
 "Providers" = "Operadores";
-"Show all" = "Mostrar todos";
+"Show all" = "Mostrar todo";
 "%@, %lld scooters" = "%@, %lld patinetes";
 "Shown" = "Visible";
 "Hidden" = "Oculto";
@@ -123,15 +123,15 @@
 "You’re offline · showing %@" = "Sin conexión · datos de las %@";
 "Data delayed · showing %@" = "Datos con retraso · actualizados a las %@";
 "%1$@ data delayed · showing %2$@" = "Datos de %1$@ con retraso · actualizados a las %2$@";
-"%1$@ updating · faded ones seen at %2$@" = "%1$@ actualizando · los tenues, vistos a las %2$@";
-"%1$@ and %2$@ updating · faded ones seen at %3$@" = "%1$@ y %2$@ actualizando · los tenues, vistos a las %3$@";
-"Updating · faded ones seen at %@" = "Actualizando · los tenues, vistos a las %@";
-"%1$@: faded ones last seen at %2$@" = "%1$@: los tenues, vistos por última vez a las %2$@";
-"%1$@ and %2$@: faded ones last seen at %3$@" = "%1$@ y %2$@: los tenues, vistos por última vez a las %3$@";
-"Faded ones last seen at %@" = "Los tenues, vistos por última vez a las %@";
+"%1$@ updating · faded ones seen at %2$@" = "%1$@ actualizando · posiciones tenues registradas a las %2$@";
+"%1$@ and %2$@ updating · faded ones seen at %3$@" = "%1$@ y %2$@ actualizando · posiciones tenues registradas a las %3$@";
+"Updating · faded ones seen at %@" = "Actualizando · posiciones tenues registradas a las %@";
+"%1$@: faded ones last seen at %2$@" = "%1$@: posiciones tenues registradas a las %2$@";
+"%1$@ and %2$@: faded ones last seen at %3$@" = "%1$@ y %2$@: posiciones tenues registradas a las %3$@";
+"Faded ones last seen at %@" = "Posiciones tenues registradas a las %@";
 "updating…" = "actualizando…";
-"last seen %@" = "vistos a las %@";
-"%1$@ · last seen %2$@" = "%1$@ · visto a las %2$@";
+"last seen %@" = "posiciones a las %@";
+"%1$@ · last seen %2$@" = "%1$@ · última posición a las %2$@";
 "%1$@ at %2$@" = "el %1$@ a las %2$@";
 "May have moved since" = "Puede haberse movido";
 "May have moved · new positions on the way" = "Puede haberse movido · nuevas posiciones en camino";
@@ -174,7 +174,7 @@
 "%1$@ and %2$@ no longer rent scooters here." = "%1$@ y %2$@ ya no alquilan patinetes aquí.";
 "Some providers no longer rent scooters here." = "Algunos operadores ya no alquilan patinetes aquí.";
 "OK" = "OK";
-"Showing %1$@ of %2$@ — zoom in to see all" = "Se muestran %1$@ de %2$@: acerca el mapa para verlos todos";
+"Showing %1$@ of %2$@ — zoom in to see all" = "Se muestran %1$@ de %2$@: acerca el mapa para ver el resto";
 "Parking bays unavailable right now" = "Zonas de aparcamiento no disponibles ahora mismo";
 "Parking bays may be out of date" = "Puede que las zonas de aparcamiento no estén actualizadas";
 "Night ban in %1$@: no scooter rentals until %2$@" = "Prohibición nocturna en %1$@: no se alquilan patinetes hasta las %2$@";
@@ -204,7 +204,7 @@
 "1 scooter hidden by your filters" = "1 patinete oculto por tus filtros";
 "%lld scooters hidden by your filters" = "%lld patinetes ocultos por tus filtros";
 "No scooters match your filters here" = "Aquí no hay patinetes que coincidan con tus filtros";
-"Show all %lld" = "Mostrar todos (%lld)";
+"Show all %lld" = "Mostrar todo (%lld)";
 "Edit filters" = "Editar filtros";
 "%@ only" = "Solo %@";
 
@@ -290,7 +290,7 @@
 "Open in Maps" = "Abrir en Mapas";
 "You’re there." = "Ya has llegado.";
 "Route shown: ≈%1$lld min walk · %2$@" = "Ruta mostrada: ≈%1$lld min a pie · %2$@";
-"No longer on the map. Someone may have taken it." = "Ya no está en el mapa. Puede que alguien se lo haya llevado.";
+"No longer on the map. Someone may have taken it." = "Ya no está en el mapa. Puede que alguien se te haya adelantado.";
 
 /* The panel of a large window: the grabber that folds it, and its folded line */
 "Collapse panel" = "Contraer el panel";
@@ -355,7 +355,7 @@
 "Bikes" = "Bicis";
 "Both" = "Ambos";
 "Beta" = "Beta";
-"Bikes are new: not every app’s bikes are on the map yet." = "Las bicis son nuevas: aún faltan en el mapa las de algunas apps.";
+"Bikes are new: not every app’s bikes are on the map yet." = "Las bicis son una novedad: aún faltan en el mapa las de algunas apps.";
 "The range applies to scooters only." = "La autonomía solo se aplica a los patinetes.";
 /* Bikes beta: the Filters sheet's button with Bikes or Both chosen. French counts 0 in the singular, as "Afficher 0 trottinette". */
 "Show 0 bikes" = "Mostrar 0 bicis";

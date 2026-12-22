@@ -5,7 +5,7 @@
 "Follows your phone’s language, if you change it there." = "Suit la langue de votre téléphone, même si vous la changez.";
 "Open-source licences" = "Licences open source";
 "Back" = "Retour";
-"Sheet Grabber" = "Poignée de feuille";
+"Sheet Grabber" = "Poignée de la fiche";
 "Sheet at half screen" = "Fiche sur la moitié de l’écran";
 "Sheet expanded" = "Étendue";
 "Selected" = "Sélectionné";
@@ -51,9 +51,9 @@
    its notice while closed, its close button, and what a double tap on a sign does. Keys of Android's own. */
 "%@ station (bike station)" = "Station %@";
 "%@ parking spot (bike station)" = "Place de stationnement %@";
-"%1$@: %2$lld bike to rent (bike station)" = "%1$@ : %2$lld vélo à louer";
-"%1$@: %2$lld bikes to rent (bike station)" = "%1$@ : %2$lld vélos à louer";
-"%@: closed (bike station)" = "%@ : fermée";
+"%1$@: %2$lld bike to rent (bike station)" = "%1$@ : %2$lld vélo à louer";
+"%1$@: %2$lld bikes to rent (bike station)" = "%1$@ : %2$lld vélos à louer";
+"%@: closed (bike station)" = "%@ : fermée";
 "bike to rent (bike station)" = "vélo à louer";
 "bikes to rent (bike station)" = "vélos à louer";
 "e-bike to rent (bike station)" = "vélo électrique à louer";
@@ -63,7 +63,7 @@
 "places to return (bike station)" = "places pour les rendre";
 "No dock (bike station)" = "Sans borne";
 "leave it at the spot (bike station)" = "à garer à cet endroit";
-"Bike station closed notice" = "Fermée : aucun vélo ne peut y être pris ni rendu pour le moment.";
+"Bike station closed notice" = "Fermée : aucun vélo ne peut y être pris ni rendu pour le moment.";
 "Close station details (bike station)" = "Fermer les détails de la station";
 "show station details (bike station)" = "afficher les détails de la station";
 /* The walk's button, which opens Google Maps here and Apple's own map app on the iPhone, and the phone's settings,

@@ -317,9 +317,9 @@ sealed interface ScooterDockStatus {
 
         /**
          * A sentence about when faded scooters were seen, [sentence] made with their [seenTime]. The sentences say
-         * their word before the time, "vues à 14:02", and a time on another day holds the same word after its day,
-         * "dim. à 14:02", so the sentence's goes: "vues dim. à 14:02", where it read "vues à dim. 14:02". As on the
-         * web (sayOnce in src/lib/uiText.ts).
+         * their word before the time, "last seen at 14:02", and a time on another day holds the same word after its
+         * day, "Sun at 14:02", so the sentence's goes: "last seen Sun at 14:02", where it read "last seen at Sun
+         * 14:02". As on the web (sayOnce in src/lib/uiText.ts).
          */
         fun seenSentence(seenAt: Instant, now: Instant = Instant.now(), sentence: (time: String) -> String): String {
             val time = seenTime(seenAt, now)

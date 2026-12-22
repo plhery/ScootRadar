@@ -567,7 +567,7 @@ data class ScooterFadedCount(
     /**
      * "last seen 14:02", or "last seen Fri 14:02" on another day: under the provider's name in the list. Where the
      * faded ones' number stands for the count ([counted], the row's count of none), the line takes the form that number
-     * takes, "1" then "vue à 14:02" in French; beside a count of live scooters it stays plural, so it is never read as
+     * takes, "1" then "position de 14:02" in French; beside a count of live scooters it stays plural, so it is never read as
      * theirs (the website's 73a272e3, the iPhone's `Faded.note(counted:)`).
      */
     fun seenLine(counted: Boolean = false, now: Instant = Instant.now()): String =
@@ -578,7 +578,7 @@ data class ScooterFadedCount(
 
     /**
      * What TalkBack reads after the chip's or row's own label: "44 faded, last seen at 14:02, updating.", its words in
-     * the form the count takes in the language shown, "1 sbiadito, visto l’ultima volta alle 14:02." in Italian, where
+     * the form the count takes in the language shown, "1 blek, sist sett kl. 14:02." in Norwegian, where
      * one faded scooter was read in the plural (fresh-eyes review of 14 November 2026, S8; the iPhone's 89c1a12f).
      */
     fun accessibilityLabel(now: Instant = Instant.now()): String = ScooterDockStatus.seenSentence(seenAt, now) { time ->

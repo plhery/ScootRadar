@@ -436,7 +436,7 @@ final class ScooterFilteringTests: XCTestCase {
     }
 
     /// The note under a provider's name takes the form of the faded ones' number where it stands for the count, "1"
-    /// then "vue à 14:02" in French, as the website writes it (73a272e3), and stays plural beside a count of live
+    /// then "position de 14:02" in French, as the website writes it (73a272e3), and stays plural beside a count of live
     /// scooters, so it is never read as theirs.
     @MainActor
     func testTheFadedNoteTakesTheFormOfTheNumberItStandsBeside() {
@@ -448,11 +448,11 @@ final class ScooterFilteringTests: XCTestCase {
         }
         ScooterLanguage.current = .fr
         let time = ScooterDockStatus.seenTime(seenAt)
-        XCTAssertEqual(note(.fr, 1, counted: true), "vue à \(time)")
-        XCTAssertEqual(note(.fr, 1, counted: false), "vues à \(time)")
-        XCTAssertEqual(note(.fr, 2, counted: true), "vues à \(time)")
+        XCTAssertEqual(note(.fr, 1, counted: true), "position de \(time)")
+        XCTAssertEqual(note(.fr, 1, counted: false), "positions de \(time)")
+        XCTAssertEqual(note(.fr, 2, counted: true), "positions de \(time)")
         ScooterLanguage.current = .it
-        XCTAssertEqual(note(.it, 1, counted: true), "visto alle \(ScooterDockStatus.seenTime(seenAt))")
+        XCTAssertEqual(note(.it, 1, counted: true), "posizione alle \(ScooterDockStatus.seenTime(seenAt))")
         ScooterLanguage.current = .is
         let icelandicTime = ScooterDockStatus.seenTime(seenAt)
         XCTAssertEqual(note(.is, 21, counted: true), "sást síðast kl. \(icelandicTime)")
@@ -477,13 +477,13 @@ final class ScooterFilteringTests: XCTestCase {
         let sentences: [(ScooterLanguage, one: String, other: String, updating: String)] = [
             (.en, "faded, last seen at", "faded, last seen at", ", updating"),
             (.de, "blass, Stand", "blass, Stand", ", wird aktualisiert"),
-            (.fr, "en pâle, vue à", "en pâle, vues à", ", mise à jour en cours"),
-            (.it, "sbiadito, visto l’ultima volta alle", "sbiaditi, visti l’ultima volta alle", ", in aggiornamento"),
+            (.fr, "en pâle, position de", "en pâle, positions de", ", mise à jour en cours"),
+            (.it, "con posizione sbiadita, rilevata alle", "con posizione sbiadita, rilevata alle", ", in aggiornamento"),
             (.nl, "vervaagd, laatst gezien om", "vervaagd, laatst gezien om", ", wordt bijgewerkt"),
             (.nb, "blek, sist sett kl.", "bleke, sist sett kl.", ", oppdateres"),
             (.pt, "esbatida, vista pela última vez às", "esbatidas, vistas pela última vez às", ", a atualizar"),
-            (.es, "tenue, visto por última vez a las", "tenues, vistos por última vez a las", ", actualizando"),
-            (.is, "dauf, sást síðast kl.", "daufar, sáust síðast kl.", ", uppfærist")
+            (.es, "con posición tenue, registrada a las", "con posición tenue, registrada a las", ", actualizando"),
+            (.is, "dauft tákn, staðan kl.", "dauf tákn, staðan kl.", ", uppfærist")
         ]
         XCTAssertEqual(Set(sentences.map(\.0)), Set(ScooterLanguage.allCases))
         for (language, one, other, updating) in sentences {

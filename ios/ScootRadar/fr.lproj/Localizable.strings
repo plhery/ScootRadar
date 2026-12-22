@@ -70,12 +70,12 @@
 "Your pass details stay on this iPhone." = "Les détails de votre pass restent sur cet iPhone.";
 "Pass benefits" = "Avantages du pass";
 "Free minutes available" = "Minutes gratuites disponibles";
-"Has expiry date" = "Possède une date d’expiration";
+"Has expiry date" = "Avec date d’expiration";
 "Valid through" = "Valide jusqu’au";
 "This pass has expired" = "Ce pass a expiré";
 "Expiry" = "Expiration";
 "Benefits remain active through the end of the selected day." = "Les avantages restent actifs jusqu’à la fin du jour sélectionné.";
-"Pricing can vary. Confirm the final price and pass eligibility in the provider app before riding." = "Les prix peuvent varier. Confirmez le prix final et l’éligibilité du pass dans l’app de l’opérateur avant le trajet.";
+"Pricing can vary. Confirm the final price and pass eligibility in the provider app before riding." = "Les prix peuvent varier. Vérifiez le prix final et la validité du pass dans l’app de l’opérateur avant le trajet.";
 "%@ pass" = "Pass %@";
 "French mobility data" = "Données de mobilité françaises";
 
@@ -94,8 +94,8 @@
 "Tap to search a city or address" = "Touchez pour rechercher un lieu";
 "Scooters near this place" = "Trottinettes près de ce lieu";
 "Clear place" = "Effacer le lieu";
-"Showing scooters near %@. Search another place." = "Lieu : %@. Affichage des trottinettes à proximité. Rechercher un autre lieu.";
-"Showing scooters near %@" = "Lieu : %@. Affichage des trottinettes à proximité";
+"Showing scooters near %@. Search another place." = "Lieu : %@. Affichage des trottinettes à proximité. Rechercher un autre lieu.";
+"Showing scooters near %@" = "Lieu : %@. Affichage des trottinettes à proximité";
 "Searches for another place" = "Recherche un autre lieu";
 
 /* UX alignment: search panel */
@@ -123,40 +123,40 @@
 "You’re offline · showing %@" = "Hors ligne · données de %@";
 "Data delayed · showing %@" = "Données retardées · actualisées à %@";
 "%1$@ data delayed · showing %2$@" = "Données %1$@ retardées · actualisées à %2$@";
-"%1$@ updating · faded ones seen at %2$@" = "%1$@ en mise à jour · en pâle, vues à %2$@";
-"%1$@ and %2$@ updating · faded ones seen at %3$@" = "%1$@ et %2$@ en mise à jour · en pâle, vues à %3$@";
-"Updating · faded ones seen at %@" = "Mise à jour · en pâle, vues à %@";
-"%1$@: faded ones last seen at %2$@" = "%1$@ : en pâle, vues à %2$@";
-"%1$@ and %2$@: faded ones last seen at %3$@" = "%1$@ et %2$@ : en pâle, vues à %3$@";
-"Faded ones last seen at %@" = "En pâle, vues à %@";
+"%1$@ updating · faded ones seen at %2$@" = "%1$@ en mise à jour · en pâle : positions de %2$@";
+"%1$@ and %2$@ updating · faded ones seen at %3$@" = "%1$@ et %2$@ en mise à jour · en pâle : positions de %3$@";
+"Updating · faded ones seen at %@" = "Mise à jour · en pâle : positions de %@";
+"%1$@: faded ones last seen at %2$@" = "%1$@ : en pâle, positions de %2$@";
+"%1$@ and %2$@: faded ones last seen at %3$@" = "%1$@ et %2$@ : en pâle, positions de %3$@";
+"Faded ones last seen at %@" = "En pâle, positions de %@";
 "updating…" = "mise à jour…";
-"last seen %@" = "vues à %@";
-"%1$@ · last seen %2$@" = "%1$@ · vue à %2$@";
+"last seen %@" = "positions de %@";
+"%1$@ · last seen %2$@" = "%1$@ · position de %2$@";
 "%1$@ at %2$@" = "%1$@ à %2$@";
-"May have moved since" = "Peut-être déplacée depuis";
-"May have moved · new positions on the way" = "Peut-être déplacée · nouvelles positions en route";
+"May have moved since" = "A peut-être bougé depuis";
+"May have moved · new positions on the way" = "A peut-être bougé · nouvelles positions en route";
 "No data from %@ right now." = "Pas de données %@ pour le moment.";
 "No data from %1$@ or %2$@ right now." = "Pas de données %1$@ ni %2$@ pour le moment.";
 "No data from %lld providers right now." = "Pas de données de %lld opérateurs pour le moment.";
 "No data from some providers right now." = "Pas de données de certains opérateurs pour le moment.";
-"%@: no data right now" = "%@ : pas de données pour le moment";
-"%@: no longer shown here" = "%@ : n’est plus affiché ici";
+"%@: no data right now" = "%@ : pas de données pour le moment";
+"%@: no longer shown here" = "%@ : n’est plus affiché ici";
 "No longer shown here" = "N’est plus affiché ici";
 "%@ isn’t shown here" = "%@ n’est pas affiché ici";
 "Unfortunately, ScootRadar can no longer show %1$@’s scooters in this area. You can still find them in the %2$@ app." = "Malheureusement, ScootRadar ne peut plus afficher les trottinettes %1$@ dans cette zone. Vous les trouverez toujours dans l’app %2$@.";
 "ScootRadar no longer shows %@ here." = "ScootRadar n’affiche plus %@ ici.";
 "ScootRadar no longer shows %1$@ and %2$@ here." = "ScootRadar n’affiche plus %1$@ ni %2$@ ici.";
 "ScootRadar no longer shows some providers here." = "ScootRadar n’affiche plus certains opérateurs ici.";
-"%@: not on ScootRadar yet" = "%@ : pas encore sur ScootRadar";
+"%@: not on ScootRadar yet" = "%@ : pas encore sur ScootRadar";
 "Not on ScootRadar yet" = "Pas encore sur ScootRadar";
 "%@ isn’t on ScootRadar yet" = "%@ n’est pas encore sur ScootRadar";
 "%1$@ rents scooters in this area, but ScootRadar can’t show them yet. You can find them in the %2$@ app." = "%1$@ loue des trottinettes dans cette zone, mais ScootRadar ne peut pas encore les afficher. Vous les trouverez dans l’app %2$@.";
 "ScootRadar doesn’t show %@ here yet." = "ScootRadar n’affiche pas encore %@ ici.";
 "ScootRadar doesn’t show %1$@ or %2$@ here yet." = "ScootRadar n’affiche pas encore %1$@ ni %2$@ ici.";
 "ScootRadar doesn’t show some providers here yet." = "ScootRadar n’affiche pas encore certains opérateurs ici.";
-"%@: left this area" = "%@ : a quitté cette zone";
-"%@: no longer rents scooters here" = "%@ : ne loue plus de trottinettes ici";
-"%@: on a seasonal break" = "%@ : en pause saisonnière";
+"%@: left this area" = "%@ : a quitté cette zone";
+"%@: no longer rents scooters here" = "%@ : ne loue plus de trottinettes ici";
+"%@: on a seasonal break" = "%@ : en pause saisonnière";
 "Left this area" = "A quitté cette zone";
 "No longer rents scooters here" = "Ne loue plus de trottinettes ici";
 "On a seasonal break" = "En pause saisonnière";
@@ -174,14 +174,14 @@
 "%1$@ and %2$@ no longer rent scooters here." = "%1$@ et %2$@ ne louent plus de trottinettes ici.";
 "Some providers no longer rent scooters here." = "Certains opérateurs ne louent plus de trottinettes ici.";
 "OK" = "OK";
-"Showing %1$@ of %2$@ — zoom in to see all" = "%1$@ sur %2$@ affichées — zoomez pour tout voir";
+"Showing %1$@ of %2$@ — zoom in to see all" = "Affichage de %1$@ sur %2$@ — zoomez pour tout voir";
 "Parking bays unavailable right now" = "Données de stationnement indisponibles pour le moment";
 "Parking bays may be out of date" = "Les données de stationnement peuvent être anciennes";
-"Night ban in %1$@: no scooter rentals until %2$@" = "Interdiction de nuit à %1$@ : aucune location avant %2$@";
-"Off season in %1$@: scooters are back in %2$@" = "Pause saisonnière à %1$@ : retour des trottinettes en %2$@";
-"Off season in %1$@: from %2$@ until the streets are clear" = "Pause saisonnière à %1$@ : dès le %2$@, jusqu’à ce que les rues soient dégagées";
-"Off season in %@: scooters are back when the operator reopens" = "Pause saisonnière à %@ : retour des trottinettes à la réouverture par l’opérateur";
-"Night ban in %1$@: you can rent it from %2$@" = "Interdiction de nuit à %1$@ : louable à partir de %2$@";
+"Night ban in %1$@: no scooter rentals until %2$@" = "Interdiction de nuit à %1$@ : aucune location avant %2$@";
+"Off season in %1$@: scooters are back in %2$@" = "Pause saisonnière à %1$@ : retour des trottinettes en %2$@";
+"Off season in %1$@: from %2$@ until the streets are clear" = "Pause saisonnière à %1$@ : dès le %2$@, jusqu’à ce que les rues soient dégagées";
+"Off season in %@: scooters are back when the operator reopens" = "Pause saisonnière à %@ : retour des trottinettes à la réouverture par l’opérateur";
+"Night ban in %1$@: you can rent it from %2$@" = "Interdiction de nuit à %1$@ : louable à partir de %2$@";
 "No scooters here right now. Zoom out or move the map." = "Aucune trottinette ici pour le moment. Dézoomez ou déplacez la carte.";
 
 /* UX alignment: refresh and load failures */
@@ -234,7 +234,7 @@
 "Near me" = "Près de moi";
 "Location is off" = "Position désactivée";
 "Turn it on in Settings, or search a place instead." = "Activez-la dans Réglages ou recherchez plutôt un lieu.";
-"Location is restricted on this device. Search a place instead." = "La position est limitée sur cet appareil. Recherchez plutôt un lieu.";
+"Location is restricted on this device. Search a place instead." = "L’accès à la position est restreint sur cet appareil. Recherchez plutôt un lieu.";
 "Open Settings" = "Ouvrir Réglages";
 "Search a place" = "Rechercher un lieu";
 "Couldn’t find your location." = "Impossible de trouver votre position.";
@@ -264,8 +264,8 @@
 /* Map look: the nearest scooter in the dock, and the figures of the scooter card */
 "to the nearest scooter" = "Trottinette la plus proche";
 "%1$@, %2$lld min on foot" = "%1$@, %2$lld min à pied";
-"Nearest scooter: %1$@, %2$@ away, %3$lld min on foot. Show details." = "Trottinette la plus proche : %1$@, à %2$@, %3$lld min à pied. Afficher les détails.";
-"Nearest scooter: %1$@, %2$@ away, %3$lld min on foot" = "Trottinette la plus proche : %1$@, à %2$@, %3$lld min à pied";
+"Nearest scooter: %1$@, %2$@ away, %3$lld min on foot. Show details." = "Trottinette la plus proche : %1$@, à %2$@, %3$lld min à pied. Afficher les détails.";
+"Nearest scooter: %1$@, %2$@ away, %3$lld min on foot" = "Trottinette la plus proche : %1$@, à %2$@, %3$lld min à pied";
 "min" = "min";
 "on foot" = "à pied";
 "from %@" = "depuis %@";
@@ -289,8 +289,8 @@
 "Couldn’t find a walking route." = "Aucun itinéraire à pied trouvé.";
 "Open in Maps" = "Ouvrir dans Plans";
 "You’re there." = "Vous y êtes.";
-"Route shown: ≈%1$lld min walk · %2$@" = "Itinéraire affiché : ≈%1$lld min à pied · %2$@";
-"No longer on the map. Someone may have taken it." = "N’est plus sur la carte. Quelqu’un l’a peut-être prise.";
+"Route shown: ≈%1$lld min walk · %2$@" = "Itinéraire affiché : ≈%1$lld min à pied · %2$@";
+"No longer on the map. Someone may have taken it." = "N’est plus sur la carte. Quelqu’un l’utilise peut-être.";
 
 /* The panel of a large window: the grabber that folds it, and its folded line */
 "Collapse panel" = "Réduire le panneau";
@@ -308,19 +308,19 @@
 
 /* Ride and parking zones: the switch in Settings, and the legend on the map */
 "Ride and parking zones" = "Zones de circulation et de stationnement";
-"A preview: where operators forbid riding or parking, or slow scooters down, as their feeds publish it. Each operator’s app has the final word." = "Aperçu : là où les opérateurs interdisent de rouler ou de se garer, ou brident les trottinettes, selon leurs données. L’app de chaque opérateur fait foi.";
+"A preview: where operators forbid riding or parking, or slow scooters down, as their feeds publish it. Each operator’s app has the final word." = "Aperçu : là où les opérateurs interdisent de rouler ou de se garer, ou brident les trottinettes, selon leurs données. L’app de chaque opérateur fait foi.";
 "Zones" = "Zones";
 "No riding" = "Circulation interdite";
 "No parking" = "Stationnement interdit";
 "Slow" = "Vitesse réduite";
 /* Slow with the limit of the slow zones it counts, "6 km/h" or "6–15 km/h" */
-"Slow: %@" = "Vitesse réduite : %@";
+"Slow: %@" = "Vitesse réduite : %@";
 "Zoom in to see the zones" = "Zoomez pour voir les zones";
 "No zones published here" = "Aucune zone publiée ici";
 "not now" = "pas en ce moment";
 "Zones unavailable right now" = "Zones indisponibles pour le moment";
-"Loading %@’s zones…" = "Chargement des zones de %@…";
-"%@’s zones unavailable right now" = "Zones de %@ indisponibles pour le moment";
+"Loading %@’s zones…" = "Chargement des zones : %@…";
+"%@’s zones unavailable right now" = "Zones indisponibles pour le moment : %@";
 
 /* Filters › Range and Settings › Units (issues #12 and #14) */
 /* Filters: the heading of the minimum range, a slider that is the filters' only minimum. Range is how far a scooter can go on its charge, as on its card ("Estimated range"). */
@@ -355,7 +355,7 @@
 "Bikes" = "Vélos";
 "Both" = "Les deux";
 "Beta" = "Bêta";
-"Bikes are new: not every app’s bikes are on the map yet." = "Les vélos sont nouveaux : ceux de certaines apps ne sont pas encore sur la carte.";
+"Bikes are new: not every app’s bikes are on the map yet." = "Les vélos sont nouveaux : ceux de certaines apps ne sont pas encore sur la carte.";
 "The range applies to scooters only." = "L’autonomie ne concerne que les trottinettes.";
 /* Bikes beta: the Filters sheet's button with Bikes or Both chosen. French counts 0 in the singular, as "Afficher 0 trottinette". */
 "Show 0 bikes" = "Afficher 0 vélo";
@@ -376,10 +376,10 @@
 /* Bikes beta: the nearest one in the dock, under its distance, and what VoiceOver reads of it. */
 "to the nearest bike" = "Vélo le plus proche";
 "to the nearest vehicle" = "Véhicule le plus proche";
-"Nearest bike: %1$@, %2$@ away, %3$lld min on foot. Show details." = "Vélo le plus proche : %1$@, à %2$@, %3$lld min à pied. Afficher les détails.";
-"Nearest bike: %1$@, %2$@ away, %3$lld min on foot" = "Vélo le plus proche : %1$@, à %2$@, %3$lld min à pied";
-"Nearest vehicle: %1$@, %2$@ away, %3$lld min on foot. Show details." = "Véhicule le plus proche : %1$@, à %2$@, %3$lld min à pied. Afficher les détails.";
-"Nearest vehicle: %1$@, %2$@ away, %3$lld min on foot" = "Véhicule le plus proche : %1$@, à %2$@, %3$lld min à pied";
+"Nearest bike: %1$@, %2$@ away, %3$lld min on foot. Show details." = "Vélo le plus proche : %1$@, à %2$@, %3$lld min à pied. Afficher les détails.";
+"Nearest bike: %1$@, %2$@ away, %3$lld min on foot" = "Vélo le plus proche : %1$@, à %2$@, %3$lld min à pied";
+"Nearest vehicle: %1$@, %2$@ away, %3$lld min on foot. Show details." = "Véhicule le plus proche : %1$@, à %2$@, %3$lld min à pied. Afficher les détails.";
+"Nearest vehicle: %1$@, %2$@ away, %3$lld min on foot" = "Véhicule le plus proche : %1$@, à %2$@, %3$lld min à pied";
 /* Bikes beta: the dock and the filters with nothing to show. */
 "No bikes here right now. Zoom out or move the map." = "Aucun vélo ici pour le moment. Dézoomez ou déplacez la carte.";
 "No vehicles here right now. Zoom out or move the map." = "Aucun véhicule ici pour le moment. Dézoomez ou déplacez la carte.";
@@ -425,8 +425,8 @@
 "Tap a city to see its vehicles." = "Touchez une ville pour voir ses véhicules.";
 "Bikes near this place" = "Vélos près de ce lieu";
 "Vehicles near this place" = "Véhicules près de ce lieu";
-"Showing bikes near %@" = "Lieu : %@. Affichage des vélos à proximité";
-"Showing vehicles near %@" = "Lieu : %@. Affichage des véhicules à proximité";
+"Showing bikes near %@" = "Lieu : %@. Affichage des vélos à proximité";
+"Showing vehicles near %@" = "Lieu : %@. Affichage des véhicules à proximité";
 "Waiting for bike data" = "En attente des données de vélos";
 "Waiting for vehicle data" = "En attente des données de véhicules";
 "No scooters here, but bikes" = "Pas de trottinettes ici, mais des vélos";
@@ -435,9 +435,9 @@
 /* Bike stations (docs/bikes-beta.md, "Stations"; the website's station.* strings): the card's title ("Beryl station", or "Lime parking spot" for a virtual one, %@ the app's name), what VoiceOver reads at a sign (%1$@ the title with the station's name, %2$lld its bikes to rent; singular and plural chosen in code), the card's figures, its notice while closed, its close button and the sign's hint. */
 "%@ station" = "Station %@";
 "%@ parking spot" = "Place de stationnement %@";
-"%1$@: %2$lld bike to rent" = "%1$@ : %2$lld vélo à louer";
-"%1$@: %2$lld bikes to rent" = "%1$@ : %2$lld vélos à louer";
-"%@: closed" = "%@ : fermée";
+"%1$@: %2$lld bike to rent" = "%1$@ : %2$lld vélo à louer";
+"%1$@: %2$lld bikes to rent" = "%1$@ : %2$lld vélos à louer";
+"%@: closed" = "%@ : fermée";
 "bike to rent" = "vélo à louer";
 "bikes to rent" = "vélos à louer";
 "e-bike to rent" = "vélo électrique à louer";
@@ -450,6 +450,6 @@
 "places to return" = "places pour les rendre";
 "No dock" = "Sans borne";
 "leave it at the spot" = "à garer à cet endroit";
-"Closed: no bike can be taken or returned here now." = "Fermée : aucun vélo ne peut y être pris ni rendu pour le moment.";
+"Closed: no bike can be taken or returned here now." = "Fermée : aucun vélo ne peut y être pris ni rendu pour le moment.";
 "Close station details" = "Fermer les détails de la station";
 "Shows station details" = "Affiche les détails de la station";

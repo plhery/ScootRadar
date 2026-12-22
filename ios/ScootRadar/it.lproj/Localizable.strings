@@ -30,7 +30,7 @@
 "Done" = "Fine";
 "Filters" = "Filtri";
 "Providers" = "Operatori";
-"Show all" = "Mostra tutti";
+"Show all" = "Mostra tutto";
 "%@, %lld scooters" = "%@, %lld monopattini";
 "Shown" = "Visibile";
 "Hidden" = "Nascosto";
@@ -75,7 +75,7 @@
 "This pass has expired" = "Questo pass è scaduto";
 "Expiry" = "Scadenza";
 "Benefits remain active through the end of the selected day." = "I vantaggi restano attivi fino alla fine del giorno selezionato.";
-"Pricing can vary. Confirm the final price and pass eligibility in the provider app before riding." = "I prezzi possono variare. Conferma il prezzo finale e l’idoneità del pass nell’app dell’operatore prima della corsa.";
+"Pricing can vary. Confirm the final price and pass eligibility in the provider app before riding." = "I prezzi possono variare. Prima della corsa controlla nell’app dell’operatore il prezzo finale e se il pass è valido.";
 "%@ pass" = "Pass %@";
 "French mobility data" = "Dati sulla mobilità in Francia";
 
@@ -123,18 +123,18 @@
 "You’re offline · showing %@" = "Sei offline · dati delle %@";
 "Data delayed · showing %@" = "Dati in ritardo · aggiornati alle %@";
 "%1$@ data delayed · showing %2$@" = "Dati %1$@ in ritardo · aggiornati alle %2$@";
-"%1$@ updating · faded ones seen at %2$@" = "%1$@ in aggiornamento · quelli sbiaditi visti alle %2$@";
-"%1$@ and %2$@ updating · faded ones seen at %3$@" = "%1$@ e %2$@ in aggiornamento · quelli sbiaditi visti alle %3$@";
-"Updating · faded ones seen at %@" = "Aggiornamento · quelli sbiaditi visti alle %@";
-"%1$@: faded ones last seen at %2$@" = "%1$@: quelli sbiaditi visti l’ultima volta alle %2$@";
-"%1$@ and %2$@: faded ones last seen at %3$@" = "%1$@ e %2$@: quelli sbiaditi visti l’ultima volta alle %3$@";
-"Faded ones last seen at %@" = "Quelli sbiaditi visti l’ultima volta alle %@";
+"%1$@ updating · faded ones seen at %2$@" = "%1$@ in aggiornamento · posizioni sbiadite rilevate alle %2$@";
+"%1$@ and %2$@ updating · faded ones seen at %3$@" = "%1$@ e %2$@ in aggiornamento · posizioni sbiadite rilevate alle %3$@";
+"Updating · faded ones seen at %@" = "In aggiornamento · posizioni sbiadite rilevate alle %@";
+"%1$@: faded ones last seen at %2$@" = "%1$@: posizioni sbiadite rilevate alle %2$@";
+"%1$@ and %2$@: faded ones last seen at %3$@" = "%1$@ e %2$@: posizioni sbiadite rilevate alle %3$@";
+"Faded ones last seen at %@" = "Posizioni sbiadite rilevate alle %@";
 "updating…" = "aggiornamento…";
-"last seen %@" = "visti alle %@";
-"%1$@ · last seen %2$@" = "%1$@ · visto alle %2$@";
+"last seen %@" = "posizioni alle %@";
+"%1$@ · last seen %2$@" = "%1$@ · ultima posizione alle %2$@";
 "%1$@ at %2$@" = "%1$@ alle %2$@";
-"May have moved since" = "Potrebbe essersi spostato";
-"May have moved · new positions on the way" = "Potrebbe essersi spostato · nuove posizioni in arrivo";
+"May have moved since" = "Potrebbe aver cambiato posto";
+"May have moved · new positions on the way" = "Potrebbe aver cambiato posto · nuove posizioni in arrivo";
 "No data from %@ right now." = "Nessun dato da %@ al momento.";
 "No data from %1$@ or %2$@ right now." = "Nessun dato da %1$@ e %2$@ al momento.";
 "No data from %lld providers right now." = "Nessun dato da %lld operatori al momento.";
@@ -174,7 +174,7 @@
 "%1$@ and %2$@ no longer rent scooters here." = "%1$@ e %2$@ non noleggiano più monopattini qui.";
 "Some providers no longer rent scooters here." = "Alcuni operatori non noleggiano più monopattini qui.";
 "OK" = "OK";
-"Showing %1$@ of %2$@ — zoom in to see all" = "%1$@ su %2$@ mostrati — ingrandisci per vederli tutti";
+"Showing %1$@ of %2$@ — zoom in to see all" = "Ne vedi %1$@ su %2$@ — ingrandisci per vedere il resto";
 "Parking bays unavailable right now" = "Dati sui parcheggi non disponibili al momento";
 "Parking bays may be out of date" = "I dati sui parcheggi potrebbero non essere aggiornati";
 "Night ban in %1$@: no scooter rentals until %2$@" = "Divieto notturno a %1$@: nessun noleggio fino alle %2$@";
@@ -204,7 +204,7 @@
 "1 scooter hidden by your filters" = "1 monopattino nascosto dai tuoi filtri";
 "%lld scooters hidden by your filters" = "%lld monopattini nascosti dai tuoi filtri";
 "No scooters match your filters here" = "Nessun monopattino corrisponde ai tuoi filtri qui";
-"Show all %lld" = "Mostra tutti (%lld)";
+"Show all %lld" = "Mostra tutto (%lld)";
 "Edit filters" = "Modifica filtri";
 "%@ only" = "Solo %@";
 
@@ -254,7 +254,7 @@
 "Rate ScootRadar" = "Valuta ScootRadar";
 "Send feedback" = "Invia un commento";
 "Version %@" = "Versione %@";
-"Availability refreshes automatically. Opening a provider app doesn’t reserve a scooter." = "La disponibilità viene aggiornata automaticamente. Aprire l’app di un operatore non riserva un monopattino.";
+"Availability refreshes automatically. Opening a provider app doesn’t reserve a scooter." = "La disponibilità viene aggiornata automaticamente. Aprire l’app di un operatore non prenota il monopattino.";
 
 /* Settings › Language. "Automatic" has its own key here: Italian writes it in the feminine of "lingua", Automatica. */
 "Automatic (language)" = "Automatica";
@@ -290,7 +290,7 @@
 "Open in Maps" = "Apri in Mappe";
 "You’re there." = "Ci sei.";
 "Route shown: ≈%1$lld min walk · %2$@" = "Percorso mostrato: ≈%1$lld min a piedi · %2$@";
-"No longer on the map. Someone may have taken it." = "Non è più sulla mappa. Forse qualcuno l’ha preso.";
+"No longer on the map. Someone may have taken it." = "Non è più sulla mappa. Forse qualcuno è arrivato prima di te.";
 
 /* The panel of a large window: the grabber that folds it, and its folded line */
 "Collapse panel" = "Comprimi il pannello";
@@ -307,10 +307,10 @@
 "Close" = "Chiudi";
 
 /* Ride and parking zones: the switch in Settings, and the legend on the map */
-"Ride and parking zones" = "Zone di guida e di parcheggio";
+"Ride and parking zones" = "Zone di circolazione e di parcheggio";
 "A preview: where operators forbid riding or parking, or slow scooters down, as their feeds publish it. Each operator’s app has the final word." = "Anteprima: dove gli operatori vietano di guidare o di parcheggiare, o rallentano i monopattini, secondo i loro dati. Fa fede l’app di ogni operatore.";
 "Zones" = "Zone";
-"No riding" = "Divieto di guida";
+"No riding" = "Divieto di circolazione";
 "No parking" = "Divieto di sosta";
 "Slow" = "Velocità ridotta";
 /* Slow with the limit of the slow zones it counts, "6 km/h" or "6–15 km/h" */

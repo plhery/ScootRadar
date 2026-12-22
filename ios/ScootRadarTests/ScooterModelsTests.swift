@@ -1753,8 +1753,8 @@ extension ScooterModelsTests {
         )
     }
 
-    /// A time on another day stands with its day before the sentence's word, "vues dim. à 14:02", where it read
-    /// "vues à dim. 14:02", in every sentence and language, as on the web and on Android.
+    /// A time on another day stands with its day before the sentence's word, "last seen Sun at 14:02", where it read
+    /// "last seen at Sun 14:02", in every sentence and language, as on the web and on Android.
     @MainActor
     func testATimeOnAnotherDayPutsTheDayBeforeTheSentencesWord() throws {
         defer { ScooterLanguage.current = .atLaunch }
@@ -1763,14 +1763,14 @@ extension ScooterModelsTests {
         // What stands before the day, and the word between it and the time.
         let sentences: [(ScooterLanguage, before: String, word: String)] = [
             (.en, "Faded ones last seen", " at"),
-            (.de, "Blasse Scooter: Stand", ","),
-            (.fr, "En pâle, vues", " à"),
-            (.it, "Quelli sbiaditi visti l’ultima volta", " alle"),
+            (.de, "Blasse Fahrzeuge: Stand", ","),
+            (.fr, "En pâle, positions de", " à"),
+            (.it, "Posizioni sbiadite rilevate", " alle"),
             (.nl, "Vervaagd: laatst gezien", " om"),
             (.nb, "Bleke sist sett", " kl."),
             (.pt, "Esbatidas: vistas pela última vez", " às"),
-            (.es, "Los tenues, vistos por última vez el", " a las"),
-            (.is, "Daufar sáust síðast", " kl.")
+            (.es, "Posiciones tenues registradas el", " a las"),
+            (.is, "Dauf tákn: staðan", " kl.")
         ]
         XCTAssertEqual(Set(sentences.map(\.0)), Set(ScooterLanguage.allCases))
         for (language, before, word) in sentences {
@@ -1785,11 +1785,11 @@ extension ScooterModelsTests {
         let day = seenAt.formatted(Date.FormatStyle(locale: ScooterLanguage.fr.locale).weekday(.abbreviated))
         let time = ScooterDockStatus.clockTime(seenAt)
         let one = ScooterProviderEntry.Faded(count: 1, seenAt: seenAt, updating: true)
-        XCTAssertEqual(one.accessibilityText, "1 en pâle, vue \(day) à \(time), mise à jour en cours.")
-        XCTAssertEqual(ScooterProviderEntry.Faded(count: 1, seenAt: seenAt, updating: false).note(counted: true), "vue \(day) à \(time)")
+        XCTAssertEqual(one.accessibilityText, "1 en pâle, position de \(day) à \(time), mise à jour en cours.")
+        XCTAssertEqual(ScooterProviderEntry.Faded(count: 1, seenAt: seenAt, updating: false).note(counted: true), "position de \(day) à \(time)")
         XCTAssertEqual(
             ScooterLastSeenTip(provider: .lime, status: ScooterLastSeenStatus(seenAt: seenAt, updating: false), now: now).title,
-            "Lime · vue \(day) à \(time)"
+            "Lime · position de \(day) à \(time)"
         )
     }
 
@@ -3036,9 +3036,9 @@ extension ScooterModelsTests {
         let sentences: [ScooterLanguage: String] = [
             .en: "Off season in Montréal: scooters are back in April",
             .de: "Saisonpause in Montréal: Scooter wieder im April",
-            .fr: "Pause saisonnière à Montréal : retour des trottinettes en avril",
+            .fr: "Pause saisonnière à Montréal\u{a0}: retour des trottinettes en avril",
             .it: "Pausa stagionale a Montréal: monopattini di nuovo in aprile",
-            .nl: "Seizoenspauze in Montréal: deelsteps weer in april",
+            .nl: "Seizoenspauze in Montréal: deelsteps terug in april",
             .nb: "Montréal: sesongpause, elsparkesykler igjen i april",
             .pt: "Pausa sazonal em Montréal: trotinetes de volta em abril",
             .es: "Pausa de temporada en Montréal: los patinetes vuelven en abril",
@@ -3120,7 +3120,7 @@ extension ScooterModelsTests {
         let sentences: [ScooterLanguage: String] = [
             .en: "Off season in Skien: from \(english) until the streets are clear",
             .de: "Saisonpause in Skien: ab 15. Dezember, bis die Strassen schnee- und eisfrei sind",
-            .fr: "Pause saisonnière à Skien : dès le 15 décembre, jusqu’à ce que les rues soient dégagées",
+            .fr: "Pause saisonnière à Skien\u{a0}: dès le 15 décembre, jusqu’à ce que les rues soient dégagées",
             .it: "Pausa stagionale a Skien: dal 15 dicembre finché le strade non saranno libere da neve e ghiaccio",
             .nl: "Seizoenspauze in Skien: vanaf 15 december tot de straten sneeuw- en ijsvrij zijn",
             .nb: "Skien: sesongpause fra 15. desember til det er snø- og isfritt",
@@ -3207,13 +3207,13 @@ extension ScooterModelsTests {
         let sentences: [ScooterLanguage: String] = [
             .en: "Off season in Zapopan: scooters are back when the operator reopens",
             .de: "Saisonpause in Zapopan: Scooter wieder, sobald der Anbieter die Saison eröffnet",
-            .fr: "Pause saisonnière à Zapopan : retour des trottinettes à la réouverture par l’opérateur",
+            .fr: "Pause saisonnière à Zapopan\u{a0}: retour des trottinettes à la réouverture par l’opérateur",
             .it: "Pausa stagionale a Zapopan: monopattini di nuovo alla riapertura dell’operatore",
-            .nl: "Seizoenspauze in Zapopan: deelsteps weer zodra de aanbieder heropent",
-            .nb: "Zapopan: sesongpause, elsparkesykler igjen når operatøren åpner",
+            .nl: "Seizoenspauze in Zapopan: deelsteps terug zodra de aanbieder weer opent",
+            .nb: "Zapopan: sesongpause, elsparkesyklene er tilbake når operatøren åpner igjen",
             .pt: "Pausa sazonal em Zapopan: trotinetes de volta quando o operador reabrir",
             .es: "Pausa de temporada en Zapopan: los patinetes vuelven cuando el operador reabra",
-            .is: "Zapopan: árstíðabundið hlé, rafskúturnar koma aftur þegar rekstraraðilinn opnar",
+            .is: "Zapopan: árstíðabundið hlé, rafskúturnar koma aftur þegar fyrirtækið opnar á ný",
         ]
         XCTAssertEqual(Set(sentences.keys), Set(ScooterLanguage.allCases))
         for (language, sentence) in sentences {

@@ -244,7 +244,7 @@ function ChipCount({ chip, className }: { chip: DockChip; className: string }) {
 
 /**
  * "02:46", or "Wed 02:46" when the faded ones were seen on another day. A sentence counting one of them is singular,
- * and so is the legend's line under its count when that is the count of the faded ones, "1 · vue à 02:46"; beside the
+ * and so is the legend's line under its count when that is the count of the faded ones, "1 · position de 02:46"; beside the
  * count of an app's scooters shown (counted false), where a singular would seem to say how many those are, it stays
  * plural.
  */

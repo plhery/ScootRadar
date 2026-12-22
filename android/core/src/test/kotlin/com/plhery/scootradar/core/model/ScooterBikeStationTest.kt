@@ -166,8 +166,8 @@ class ScooterBikeStationTest {
         assertEquals("Lime station · Old Street: closed", station(isRenting = false).markerLabel)
 
         ScooterLanguage.current = ScooterLanguage.Fr
-        assertEquals("Station Lime · Old Street : 1 vélo à louer", station(bikes = 1).markerLabel)
-        assertEquals("Place de stationnement Lime : fermée", station(name = "", isVirtual = true, isRenting = false, docks = null).markerLabel)
+        assertEquals("Station Lime · Old Street\u00a0: 1 vélo à louer", station(bikes = 1).markerLabel)
+        assertEquals("Place de stationnement Lime\u00a0: fermée", station(name = "", isVirtual = true, isRenting = false, docks = null).markerLabel)
     }
 
     @Test

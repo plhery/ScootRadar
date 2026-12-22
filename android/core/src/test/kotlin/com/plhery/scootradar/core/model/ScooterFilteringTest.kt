@@ -54,13 +54,13 @@ class ScooterFilteringTest {
             val sentences = listOf(
                 Triple(ScooterLanguage.En, "faded, last seen at" to "faded, last seen at", ", updating"),
                 Triple(ScooterLanguage.De, "blass, Stand" to "blass, Stand", ", wird aktualisiert"),
-                Triple(ScooterLanguage.Fr, "en pâle, vue à" to "en pâle, vues à", ", mise à jour en cours"),
-                Triple(ScooterLanguage.It, "sbiadito, visto l’ultima volta alle" to "sbiaditi, visti l’ultima volta alle", ", in aggiornamento"),
+                Triple(ScooterLanguage.Fr, "en pâle, position de" to "en pâle, positions de", ", mise à jour en cours"),
+                Triple(ScooterLanguage.It, "con posizione sbiadita, rilevata alle" to "con posizione sbiadita, rilevata alle", ", in aggiornamento"),
                 Triple(ScooterLanguage.Nl, "vervaagd, laatst gezien om" to "vervaagd, laatst gezien om", ", wordt bijgewerkt"),
                 Triple(ScooterLanguage.Nb, "blek, sist sett kl." to "bleke, sist sett kl.", ", oppdateres"),
                 Triple(ScooterLanguage.Pt, "esbatida, vista pela última vez às" to "esbatidas, vistas pela última vez às", ", a atualizar"),
-                Triple(ScooterLanguage.Es, "tenue, visto por última vez a las" to "tenues, vistos por última vez a las", ", actualizando"),
-                Triple(ScooterLanguage.Is, "dauf, sást síðast kl." to "daufar, sáust síðast kl.", ", uppfærist"),
+                Triple(ScooterLanguage.Es, "con posición tenue, registrada a las" to "con posición tenue, registrada a las", ", actualizando"),
+                Triple(ScooterLanguage.Is, "dauft tákn, staðan kl." to "dauf tákn, staðan kl.", ", uppfærist"),
             )
             assertEquals(ScooterLanguage.entries.toSet(), sentences.map { it.first }.toSet())
             for ((language, words, updating) in sentences) {
@@ -84,7 +84,7 @@ class ScooterFilteringTest {
 
     /**
      * The note under a provider's name takes the form of the faded ones' number where it stands for the count, "1"
-     * then "vue à 14:02" in French, as the website writes it (73a272e3) and the iPhone, and stays plural beside a count
+     * then "position de 14:02" in French, as the website writes it (73a272e3) and the iPhone, and stays plural beside a count
      * of live scooters, so it is never read as theirs.
      */
     @Test
@@ -98,10 +98,10 @@ class ScooterFilteringTest {
             ScooterLanguage.current = language
             return ScooterDockStatus.seenTime(now, now)
         }
-        assertEquals("vue à ${time(ScooterLanguage.Fr)}", note(ScooterLanguage.Fr, 1, counted = true))
-        assertEquals("vues à ${time(ScooterLanguage.Fr)}", note(ScooterLanguage.Fr, 1, counted = false))
-        assertEquals("vues à ${time(ScooterLanguage.Fr)}", note(ScooterLanguage.Fr, 2, counted = true))
-        assertEquals("visto alle ${time(ScooterLanguage.It)}", note(ScooterLanguage.It, 1, counted = true))
+        assertEquals("position de ${time(ScooterLanguage.Fr)}", note(ScooterLanguage.Fr, 1, counted = true))
+        assertEquals("positions de ${time(ScooterLanguage.Fr)}", note(ScooterLanguage.Fr, 1, counted = false))
+        assertEquals("positions de ${time(ScooterLanguage.Fr)}", note(ScooterLanguage.Fr, 2, counted = true))
+        assertEquals("posizione alle ${time(ScooterLanguage.It)}", note(ScooterLanguage.It, 1, counted = true))
         assertEquals("sást síðast kl. ${time(ScooterLanguage.Is)}", note(ScooterLanguage.Is, 21, counted = true))
         assertEquals("sáust síðast kl. ${time(ScooterLanguage.Is)}", note(ScooterLanguage.Is, 11, counted = true))
         // More than one reads as the plural note in every language; English and German have one form.
@@ -113,9 +113,9 @@ class ScooterFilteringTest {
     }
 
     /**
-     * A time on another day stands with its day before the sentence's word, "vues dim. à 14:02", where it read "vues à
-     * dim. 14:02", in every sentence and language, as on the web and the iPhone; Norwegian's "kl." is said once. A
-     * time today reads as written, "vues à 14:02".
+     * A time on another day stands with its day before the sentence's word, "last seen Sun at 14:02", where it read "last
+     * seen at Sun 14:02", in every sentence and language, as on the web and the iPhone; Norwegian's "kl." is said once. A
+     * time today reads as written, "last seen at 14:02".
      */
     @Test
     fun aTimeOnAnotherDayPutsTheDayBeforeTheSentencesWord() {
@@ -130,14 +130,14 @@ class ScooterFilteringTest {
             // What stands before the day, and the word between it and the time.
             val sentences = listOf(
                 Triple(ScooterLanguage.En, "Faded ones last seen", " at"),
-                Triple(ScooterLanguage.De, "Blasse Scooter: Stand", ","),
-                Triple(ScooterLanguage.Fr, "En pâle, vues", " à"),
-                Triple(ScooterLanguage.It, "Quelli sbiaditi visti l’ultima volta", " alle"),
+                Triple(ScooterLanguage.De, "Blasse Fahrzeuge: Stand", ","),
+                Triple(ScooterLanguage.Fr, "En pâle, positions de", " à"),
+                Triple(ScooterLanguage.It, "Posizioni sbiadite rilevate", " alle"),
                 Triple(ScooterLanguage.Nl, "Vervaagd: laatst gezien", " om"),
                 Triple(ScooterLanguage.Nb, "Bleke sist sett", " kl."),
                 Triple(ScooterLanguage.Pt, "Esbatidas: vistas pela última vez", " às"),
-                Triple(ScooterLanguage.Es, "Los tenues, vistos por última vez el", " a las"),
-                Triple(ScooterLanguage.Is, "Daufar sáust síðast", " kl."),
+                Triple(ScooterLanguage.Es, "Posiciones tenues registradas el", " a las"),
+                Triple(ScooterLanguage.Is, "Dauf tákn: staðan", " kl."),
             )
             assertEquals(ScooterLanguage.entries.toSet(), sentences.map { it.first }.toSet())
             for ((language, before, word) in sentences) {

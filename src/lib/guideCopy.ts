@@ -85,7 +85,7 @@ export const GUIDE_COPY: Record<LandingLocale, GuideCopy> = {
     all: 'Tous les guides',
     map: {
       title: 'Trouvez la trottinette la plus proche.',
-      text: 'Tous les opérateurs sur une seule carte en temps réel, avec la batterie, la marche et une estimation du prix. Gratuit, sans compte.',
+      text: 'Tous les opérateurs sur une seule carte en temps réel, avec la batterie, le temps de marche et une estimation du prix. Gratuit, sans compte.',
     },
     disclaimer: 'Ce guide reflète ce que nous savions à la date indiquée plus haut. Ce n’est pas un conseil juridique : la loi, ainsi que les conditions et l’app de l’opérateur, font foi.',
   },
@@ -97,7 +97,7 @@ export const GUIDE_COPY: Record<LandingLocale, GuideCopy> = {
       lede: 'Cosa sapere prima di salire su un monopattino elettrico in sharing: le regole della strada, quanto costa una corsa e come funziona nella tua città.',
     },
     trail: 'Sei qui',
-    updated: date => `Aggiornato il ${date}`,
+    updated: date => `Ultimo aggiornamento: ${date}`,
     reading: minutes => `${minutes} min di lettura`,
     contents: 'In questa guida',
     faq: 'Domande frequenti',
@@ -211,7 +211,7 @@ export const GUIDE_COPY: Record<LandingLocale, GuideCopy> = {
     all: 'Allir leiðarvísar',
     map: {
       title: 'Finndu næstu rafskútu.',
-      text: 'Öll fyrirtækin á einu korti í rauntíma, með rafhlöðu, göngutíma og áætluðu verði. Ókeypis og án skráningar.',
+      text: 'Öll fyrirtækin á einu korti í rauntíma, með hleðslu, göngutíma og áætluðu verði. Ókeypis og án skráningar.',
     },
     disclaimer: 'Þessi leiðarvísir lýsir því sem við vissum á dagsetningunni hér að ofan. Hann er ekki lögfræðiráðgjöf: lögin, skilmálar fyrirtækisins og app þess gilda.',
   },

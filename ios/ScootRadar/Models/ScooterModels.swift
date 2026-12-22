@@ -2770,9 +2770,9 @@ enum ScooterDockStatus: Equatable, Sendable {
     }
 
     /// A sentence about when faded scooters were seen, made with their `seenTime`. The sentences say
-    /// their word before the time, "vues à 14:02", and a time on another day holds the same word after
-    /// its day, "dim. à 14:02", so the sentence's goes: "vues dim. à 14:02", where it read
-    /// "vues à dim. 14:02". As on the web (sayOnce in src/lib/uiText.ts).
+    /// their word before the time, "last seen at 14:02", and a time on another day holds the same word after
+    /// its day, "Sun at 14:02", so the sentence's goes: "last seen Sun at 14:02", where it read
+    /// "last seen at Sun 14:02". As on the web (sayOnce in src/lib/uiText.ts).
     static func seenSentence(_ seenAt: Date, now: Date = .now, _ sentence: (_ time: String) -> String) -> String {
         let time = seenTime(seenAt, now: now)
         let text = sentence(time)

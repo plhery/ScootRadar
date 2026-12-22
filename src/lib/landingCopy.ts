@@ -352,7 +352,7 @@ export const LANDING_COPY: Record<LandingLocale, LandingCopy> = {
       walk: minutes => `≈${minutes} Min. zu Fuss`,
       range: distance => `${distance} Reichweite`,
       price: (price, minutes) => `≈ ${price} für ${minutes} Min.`,
-      bike: 'Zur Abwechslung ein Velo',
+      bike: 'Zur Abwechslung ein Bike',
     },
     know: {
       title: 'Alles, was du wissen willst, bevor du losläufst.',
@@ -779,7 +779,7 @@ export const LANDING_COPY: Record<LandingLocale, LandingCopy> = {
       },
       unlock: {
         title: 'Ett trykk til riktig app.',
-        text: 'Den åpner operatørens egen app, der du låser opp og betaler som vanlig. Å åpne den reserverer ikke elsparkesykkelen.',
+        text: 'Knappen åpner operatørens egen app, der du låser opp og betaler som vanlig. Elsparkesykkelen blir ikke reservert av at du åpner appen.',
         directions: 'Veibeskrivelse',
         openIn: name => `Åpne i ${name}`,
         control: (directions, openIn) => `De to knappene for en elsparkesykkel: ${directions} og ${openIn}`,
@@ -794,7 +794,7 @@ export const LANDING_COPY: Record<LandingLocale, LandingCopy> = {
     cities: {
       title: cities => `${counted('nb', cities, 'by', 'byer')}.`,
       lede: (providers, countries) =>
-        `Elsparkesykler til leie fra ${counted('nb', providers, 'operatør', 'operatører')} i ${counted('nb', countries, 'land', 'land')}. Der ingen operatør publiserer data, sier kartet ifra og peker deg til de nærmeste byene som har det. Velg en by for å åpne kartet der.`,
+        `Elsparkesykler til leie fra ${counted('nb', providers, 'operatør', 'operatører')} i ${counted('nb', countries, 'land', 'land')}. Der ingen operatør publiserer data, sier kartet ifra og viser deg de nærmeste byene som har det. Velg en by for å åpne kartet der.`,
       countries: countryNames('nb'),
       more: count => (count === 1 ? 'og én til' : `og ${count} til`),
       alt: 'Kartet om natten, zoomet ut over Europa, med antall elsparkesykler i hver by.',
@@ -1191,7 +1191,7 @@ export const LANDING_COPY: Record<LandingLocale, LandingCopy> = {
         `Patinetes eléctricos compartidos de ${counted('es', providers, 'operador', 'operadores')} en ${counted('es', countries, 'país', 'países')}. Donde ningún operador publica sus datos, el mapa te lo dice y te indica las ciudades más cercanas que sí los tienen. Elige una ciudad para abrir allí el mapa.`,
       countries: countryNames('es'),
       more: count => (count === 1 ? 'y otra más' : `y ${count} más`),
-      alt: 'El mapa de noche, alejado sobre Europa, con el número de patinetes de cada ciudad.',
+      alt: 'El mapa de noche, con toda Europa a la vista y el número de patinetes de cada ciudad.',
     },
     faq: {
       title: 'Antes de que lo preguntes.',

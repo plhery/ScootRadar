@@ -3,12 +3,12 @@
 "Your pass details stay on this phone." = "Opplysningene om passet ditt blir på denne telefonen.";
 "%@, the language of your phone" = "%@, språket på telefonen din";
 "Follows your phone’s language, if you change it there." = "Følger språket på telefonen din, også hvis du endrer det der.";
-"Open-source licences" = "Åpen kildekode-lisenser";
+"Open-source licences" = "Lisenser for åpen kildekode";
 "Back" = "Tilbake";
-"Sheet Grabber" = "Arkhåndtak";
+"Sheet Grabber" = "Håndtak";
 "Sheet at half screen" = "Halv skjerm";
 "Sheet expanded" = "Utvidet";
-"Selected" = "Markert";
+"Selected" = "Valgt";
 /* The iPad menu bar's View menu, which iPadOS names: a group of Android's keyboard shortcut helper (ui.md UI-102). */
 "View" = "Vis";
 /* What a double tap does, where the iPhone has an accessibility hint (ui.md UI-327): TalkBack reads it in
@@ -61,7 +61,7 @@
 "of them electric (bike station)" = "av dem med motor";
 "place to return (bike station)" = "ledig plass å levere på";
 "places to return (bike station)" = "ledige plasser å levere på";
-"No dock (bike station)" = "Ingen lås";
+"No dock (bike station)" = "Uten stativ";
 "leave it at the spot (bike station)" = "parker på plassen";
 "Bike station closed notice" = "Stengt: ingen sykkel kan hentes eller leveres her nå.";
 "Close station details (bike station)" = "Lukk detaljer om stasjonen";

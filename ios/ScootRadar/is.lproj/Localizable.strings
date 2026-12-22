@@ -6,7 +6,7 @@
 "Battery" = "Hleðsla";
 "Estimated range" = "Áætluð drægni";
 "Any" = "Allar";
-"Address data © OpenStreetMap contributors" = "Heimilisföng © OpenStreetMap-framlagsaðilar";
+"Address data © OpenStreetMap contributors" = "Heimilisföng © þátttakendur í OpenStreetMap";
 "Address search by Geoapify" = "Heimilisfangaleit frá Geoapify";
 "Privacy" = "Persónuvernd";
 "Go to my location" = "Fara á staðsetningu mína";
@@ -30,7 +30,7 @@
 "Done" = "Lokið";
 "Filters" = "Síur";
 "Providers" = "Fyrirtæki";
-"Show all" = "Sýna allar";
+"Show all" = "Sýna allt";
 "%@, %lld scooters" = "%@, rafskútur: %lld";
 "Shown" = "Sýnt";
 "Hidden" = "Falið";
@@ -75,7 +75,7 @@
 "This pass has expired" = "Þessi passi er útrunninn";
 "Expiry" = "Gildistími";
 "Benefits remain active through the end of the selected day." = "Fríðindin gilda út valinn dag.";
-"Pricing can vary. Confirm the final price and pass eligibility in the provider app before riding." = "Verð getur breyst. Staðfestu endanlegt verð og hvort passinn gildi í appi fyrirtækisins áður en þú leggur af stað.";
+"Pricing can vary. Confirm the final price and pass eligibility in the provider app before riding." = "Verð getur breyst. Athugaðu endanlegt verð og hvort passinn gildi í appi fyrirtækisins áður en þú leggur af stað.";
 "%@ pass" = "%@-passi";
 "French mobility data" = "Frönsk samgöngugögn";
 
@@ -123,12 +123,12 @@
 "You’re offline · showing %@" = "Engin nettenging · staðan kl. %@";
 "Data delayed · showing %@" = "Seinkun á gögnum · staðan kl. %@";
 "%1$@ data delayed · showing %2$@" = "Seinkun á gögnum frá %1$@ · staðan kl. %2$@";
-"%1$@ updating · faded ones seen at %2$@" = "%1$@ uppfærist · daufar sáust kl. %2$@";
-"%1$@ and %2$@ updating · faded ones seen at %3$@" = "%1$@ og %2$@ uppfærast · daufar sáust kl. %3$@";
-"Updating · faded ones seen at %@" = "Uppfærist · daufar sáust kl. %@";
-"%1$@: faded ones last seen at %2$@" = "%1$@: daufar sáust síðast kl. %2$@";
-"%1$@ and %2$@: faded ones last seen at %3$@" = "%1$@ og %2$@: daufar sáust síðast kl. %3$@";
-"Faded ones last seen at %@" = "Daufar sáust síðast kl. %@";
+"%1$@ updating · faded ones seen at %2$@" = "%1$@ uppfærist · dauf tákn: staðan kl. %2$@";
+"%1$@ and %2$@ updating · faded ones seen at %3$@" = "%1$@ og %2$@ uppfærast · dauf tákn: staðan kl. %3$@";
+"Updating · faded ones seen at %@" = "Uppfærist · dauf tákn: staðan kl. %@";
+"%1$@: faded ones last seen at %2$@" = "%1$@: dauf tákn, staðan kl. %2$@";
+"%1$@ and %2$@: faded ones last seen at %3$@" = "%1$@ og %2$@: dauf tákn, staðan kl. %3$@";
+"Faded ones last seen at %@" = "Dauf tákn: staðan kl. %@";
 "updating…" = "uppfærist…";
 "last seen %@" = "sáust síðast kl. %@";
 "%1$@ · last seen %2$@" = "%1$@ · sást síðast kl. %2$@";
@@ -174,13 +174,13 @@
 "%1$@ and %2$@ no longer rent scooters here." = "%1$@ og %2$@ leigja ekki lengur út rafskútur hér.";
 "Some providers no longer rent scooters here." = "Sum fyrirtæki leigja ekki lengur út rafskútur hér.";
 "OK" = "OK";
-"Showing %1$@ of %2$@ — zoom in to see all" = "Sýnir %1$@ af %2$@ – þysjaðu inn til að sjá allar";
+"Showing %1$@ of %2$@ — zoom in to see all" = "Sýnir %1$@ af %2$@ – þysjaðu inn til að sjá allt";
 "Parking bays unavailable right now" = "Ekki hægt að sýna stæði eins og er";
 "Parking bays may be out of date" = "Upplýsingar um stæði gætu verið úreltar";
 "Night ban in %1$@: no scooter rentals until %2$@" = "%1$@: næturbann, engin útleiga fyrr en kl. %2$@";
 "Off season in %1$@: scooters are back in %2$@" = "%1$@: árstíðabundið hlé, rafskúturnar koma aftur í %2$@";
 "Off season in %1$@: from %2$@ until the streets are clear" = "%1$@: árstíðabundið hlé frá %2$@ þar til göturnar verða auðar";
-"Off season in %@: scooters are back when the operator reopens" = "%@: árstíðabundið hlé, rafskúturnar koma aftur þegar rekstraraðilinn opnar";
+"Off season in %@: scooters are back when the operator reopens" = "%@: árstíðabundið hlé, rafskúturnar koma aftur þegar fyrirtækið opnar á ný";
 "Night ban in %1$@: you can rent it from %2$@" = "%1$@: næturbann, þú getur leigt hana frá kl. %2$@";
 "No scooters here right now. Zoom out or move the map." = "Engar rafskútur hér eins og er. Þysjaðu út eða færðu kortið.";
 
@@ -204,7 +204,7 @@
 "1 scooter hidden by your filters" = "Síurnar þínar fela einu rafskútuna hér";
 "%lld scooters hidden by your filters" = "Síurnar þínar fela allar rafskútur hér (%lld)";
 "No scooters match your filters here" = "Engar rafskútur hér passa við síurnar þínar";
-"Show all %lld" = "Sýna allar (%lld)";
+"Show all %lld" = "Sýna allt (%lld)";
 "Edit filters" = "Breyta síum";
 "%@ only" = "Aðeins %@";
 
@@ -234,7 +234,7 @@
 "Near me" = "Nálægt mér";
 "Location is off" = "Slökkt er á staðsetningu";
 "Turn it on in Settings, or search a place instead." = "Kveiktu á henni í stillingum, eða leitaðu frekar að stað.";
-"Location is restricted on this device. Search a place instead." = "Staðsetning er takmörkuð á þessu tæki. Leitaðu frekar að stað.";
+"Location is restricted on this device. Search a place instead." = "Aðgangur að staðsetningu er takmarkaður á þessu tæki. Leitaðu frekar að stað.";
 "Open Settings" = "Opna stillingar";
 "Search a place" = "Leita að stað";
 "Couldn’t find your location." = "Ekki tókst að finna staðsetninguna þína.";
@@ -285,12 +285,12 @@
 
 /* Walking route: Directions on a card draws the way on the map */
 "Hide route" = "Fela leiðina";
-"Finding the way…" = "Leita að leið…";
+"Finding the way…" = "Leitar að leið…";
 "Couldn’t find a walking route." = "Engin gönguleið fannst.";
-"Open in Maps" = "Opna í Kortum";
+"Open in Maps" = "Opna í Maps";
 "You’re there." = "Þú ert á staðnum.";
 "Route shown: ≈%1$lld min walk · %2$@" = "Leið sýnd: ≈%1$lld mín. gangur · %2$@";
-"No longer on the map. Someone may have taken it." = "Ekki lengur á kortinu. Kannski hefur einhver tekið hana.";
+"No longer on the map. Someone may have taken it." = "Ekki lengur á kortinu. Kannski varð einhver á undan þér.";
 
 /* The panel of a large window: the grabber that folds it, and its folded line */
 "Collapse panel" = "Fella spjaldið saman";
@@ -302,13 +302,13 @@
 
 /* The keyboard's shortcuts on the map: ⌘F, ⌘+, ⌘− and Esc */
 "Search" = "Leita";
-"Zoom in" = "Auka aðdrátt";
-"Zoom out" = "Minnka aðdrátt";
+"Zoom in" = "Þysja inn";
+"Zoom out" = "Þysja út";
 "Close" = "Loka";
 
 /* Ride and parking zones: the switch in Settings, and the legend on the map */
 "Ride and parking zones" = "Aksturs- og stæðasvæði";
-"A preview: where operators forbid riding or parking, or slow scooters down, as their feeds publish it. Each operator’s app has the final word." = "Forskoðun: þar sem rekstraraðilar banna akstur eða að leggja, eða hægja á hlaupahjólum, eins og gögn þeirra sýna. App rekstraraðilans ræður.";
+"A preview: where operators forbid riding or parking, or slow scooters down, as their feeds publish it. Each operator’s app has the final word." = "Prufuútgáfa: sýnir hvar fyrirtækin banna að aka eða leggja, eða hægja á rafskútum, samkvæmt gögnum þeirra. App hvers fyrirtækis hefur síðasta orðið.";
 "Zones" = "Svæði";
 "No riding" = "Akstur bannaður";
 "No parking" = "Bannað að leggja";
@@ -319,7 +319,7 @@
 "No zones published here" = "Engin svæði birt hér";
 "not now" = "ekki núna";
 "Zones unavailable right now" = "Svæðin eru ekki tiltæk núna";
-"Loading %@’s zones…" = "Sæki svæðin í %@…";
+"Loading %@’s zones…" = "Sækir svæðin í %@…";
 "%@’s zones unavailable right now" = "Svæðin í %@ eru ekki tiltæk núna";
 
 /* Filters › Range and Settings › Units (issues #12 and #14) */
@@ -355,7 +355,7 @@
 "Bikes" = "Hjól";
 "Both" = "Bæði";
 "Beta" = "Beta";
-"Bikes are new: not every app’s bikes are on the map yet." = "Hjólin eru ný: hjól sumra appa eru ekki enn komin á kortið.";
+"Bikes are new: not every app’s bikes are on the map yet." = "Hjól eru ný hér: hjól sumra appa eru ekki enn komin á kortið.";
 "The range applies to scooters only." = "Drægnin á aðeins við um rafskútur.";
 /* Bikes beta: the Filters sheet's button with Bikes or Both chosen. French counts 0 in the singular, as "Afficher 0 trottinette". */
 "Show 0 bikes" = "Sýna hjól (0)";
@@ -429,7 +429,7 @@
 "Showing vehicles near %@" = "Valinn staður: %@. Sýnir farartæki í nágrenninu";
 "Waiting for bike data" = "Bíður eftir gögnum um hjól";
 "Waiting for vehicle data" = "Bíður eftir gögnum um farartæki";
-"No scooters here, but bikes" = "Engar rafskútur hér, en hjól";
+"No scooters here, but bikes" = "Engar rafskútur hér, bara hjól";
 "This town has shared bikes and no scooters." = "Í þessum bæ eru deilihjól en engar rafskútur.";
 "Show bikes" = "Sýna hjól";
 /* Bike stations (docs/bikes-beta.md, "Stations"; the website's station.* strings): the card's title ("Beryl station", or "Lime parking spot" for a virtual one, %@ the app's name), what VoiceOver reads at a sign (%1$@ the title with the station's name, %2$lld its bikes to rent; singular and plural chosen in code), the card's figures, its notice while closed, its close button and the sign's hint. */

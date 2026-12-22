@@ -50,7 +50,7 @@
    the title with the station's name, %2$lld its bikes to rent; singular and plural chosen in code), the card's figures,
    its notice while closed, its close button, and what a double tap on a sign does. Keys of Android's own. */
 "%@ station (bike station)" = "Estação %@";
-"%@ parking spot (bike station)" = "Lugar %@";
+"%@ parking spot (bike station)" = "Ponto %@";
 "%1$@: %2$lld bike to rent (bike station)" = "%1$@: %2$lld bicicleta para alugar";
 "%1$@: %2$lld bikes to rent (bike station)" = "%1$@: %2$lld bicicletas para alugar";
 "%@: closed (bike station)" = "%@: fora de serviço";
@@ -62,7 +62,7 @@
 "place to return (bike station)" = "lugar para devolver";
 "places to return (bike station)" = "lugares para devolver";
 "No dock (bike station)" = "Sem doca";
-"leave it at the spot (bike station)" = "deixe-a no lugar";
+"leave it at the spot (bike station)" = "deixe-a neste ponto";
 "Bike station closed notice" = "Fora de serviço: agora não é possível levantar nem devolver bicicletas aqui.";
 "Close station details (bike station)" = "Fechar detalhes da estação";
 "show station details (bike station)" = "mostrar os detalhes da estação";

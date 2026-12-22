@@ -30,7 +30,7 @@
 "Done" = "OK";
 "Filters" = "Filtros";
 "Providers" = "Operadores";
-"Show all" = "Mostrar todas";
+"Show all" = "Mostrar tudo";
 "%@, %lld scooters" = "%@, %lld trotinetes";
 "Shown" = "Visível";
 "Hidden" = "Oculto";
@@ -143,7 +143,7 @@
 "%@: no longer shown here" = "%@: deixou de ser mostrado aqui";
 "No longer shown here" = "Deixou de ser mostrado aqui";
 "%@ isn’t shown here" = "%@ não é mostrado aqui";
-"Unfortunately, ScootRadar can no longer show %1$@’s scooters in this area. You can still find them in the %2$@ app." = "Infelizmente, o ScootRadar já não pode mostrar as trotinetes da %1$@ nesta zona. Pode continuar a encontrá-las na app %2$@.";
+"Unfortunately, ScootRadar can no longer show %1$@’s scooters in this area. You can still find them in the %2$@ app." = "Infelizmente, o ScootRadar já não pode mostrar as trotinetes %1$@ nesta zona. Pode continuar a encontrá-las na app %2$@.";
 "ScootRadar no longer shows %@ here." = "O ScootRadar já não mostra %@ aqui.";
 "ScootRadar no longer shows %1$@ and %2$@ here." = "O ScootRadar já não mostra %1$@ nem %2$@ aqui.";
 "ScootRadar no longer shows some providers here." = "O ScootRadar já não mostra alguns operadores aqui.";
@@ -174,7 +174,7 @@
 "%1$@ and %2$@ no longer rent scooters here." = "%1$@ e %2$@ já não alugam trotinetes aqui.";
 "Some providers no longer rent scooters here." = "Alguns operadores já não alugam trotinetes aqui.";
 "OK" = "OK";
-"Showing %1$@ of %2$@ — zoom in to see all" = "A mostrar %1$@ de %2$@ — amplie para ver todas";
+"Showing %1$@ of %2$@ — zoom in to see all" = "A mostrar %1$@ de %2$@ — amplie para ver o resto";
 "Parking bays unavailable right now" = "Locais de estacionamento indisponíveis de momento";
 "Parking bays may be out of date" = "Os locais de estacionamento podem estar desatualizados";
 "Night ban in %1$@: no scooter rentals until %2$@" = "Proibição noturna em %1$@: sem aluguer de trotinetes até às %2$@";
@@ -193,7 +193,7 @@
 "ScootRadar is having trouble. Try again in a moment." = "O ScootRadar está com problemas. Tente novamente daqui a pouco.";
 "Scooter data is paused for a few minutes of maintenance. Showing scooters from %@." = "Os dados das trotinetes estão em pausa durante alguns minutos de manutenção. A mostrar as trotinetes das %@.";
 "ScootRadar is down for a few minutes of maintenance. Scooters will be back shortly." = "O ScootRadar está em manutenção durante alguns minutos. As trotinetes voltam em breve.";
-"Scheduled maintenance, back around %@." = "Manutenção programada, de volta por volta das %@.";
+"Scheduled maintenance, back around %@." = "Manutenção programada, regresso por volta das %@.";
 "Scheduled maintenance is taking longer than planned." = "A manutenção programada está a demorar mais do que o previsto.";
 "Couldn’t load scooters." = "Não foi possível carregar as trotinetes.";
 
@@ -204,7 +204,7 @@
 "1 scooter hidden by your filters" = "1 trotinete oculta pelos seus filtros";
 "%lld scooters hidden by your filters" = "%lld trotinetes ocultas pelos seus filtros";
 "No scooters match your filters here" = "Nenhuma trotinete nesta zona corresponde aos seus filtros";
-"Show all %lld" = "Mostrar todas as %lld";
+"Show all %lld" = "Mostrar tudo (%lld)";
 "Edit filters" = "Editar filtros";
 "%@ only" = "Apenas %@";
 
@@ -315,7 +315,7 @@
 "Slow" = "Velocidade reduzida";
 /* Slow with the limit of the slow zones it counts, "6 km/h" or "6–15 km/h" */
 "Slow: %@" = "Velocidade reduzida: %@";
-"Zoom in to see the zones" = "Aproxime para ver as zonas";
+"Zoom in to see the zones" = "Amplie para ver as zonas";
 "No zones published here" = "Sem zonas publicadas aqui";
 "not now" = "agora não";
 "Zones unavailable right now" = "Zonas indisponíveis de momento";
@@ -434,7 +434,7 @@
 "Show bikes" = "Mostrar bicicletas";
 /* Bike stations (docs/bikes-beta.md, "Stations"; the website's station.* strings): the card's title ("Beryl station", or "Lime parking spot" for a virtual one, %@ the app's name), what VoiceOver reads at a sign (%1$@ the title with the station's name, %2$lld its bikes to rent; singular and plural chosen in code), the card's figures, its notice while closed, its close button and the sign's hint. */
 "%@ station" = "Estação %@";
-"%@ parking spot" = "Lugar %@";
+"%@ parking spot" = "Ponto %@";
 "%1$@: %2$lld bike to rent" = "%1$@: %2$lld bicicleta para alugar";
 "%1$@: %2$lld bikes to rent" = "%1$@: %2$lld bicicletas para alugar";
 "%@: closed" = "%@: fora de serviço";
@@ -449,7 +449,7 @@
 "place to return" = "lugar para devolver";
 "places to return" = "lugares para devolver";
 "No dock" = "Sem doca";
-"leave it at the spot" = "deixe-a no lugar";
+"leave it at the spot" = "deixe-a neste ponto";
 "Closed: no bike can be taken or returned here now." = "Fora de serviço: agora não é possível levantar nem devolver bicicletas aqui.";
 "Close station details" = "Fechar detalhes da estação";
 "Shows station details" = "Mostra os detalhes da estação";

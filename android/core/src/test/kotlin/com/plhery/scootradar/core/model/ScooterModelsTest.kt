@@ -2036,7 +2036,7 @@ class ScooterModelsTest {
 
         // In each language, with its own words.
         ScooterLanguage.current = ScooterLanguage.Fr
-        assertEquals("Bird et Lime en mise à jour · en pâle, vues ${time(12)}", two.text)
+        assertEquals("Bird et Lime en mise à jour · en pâle\u00a0: positions de ${time(12)}", two.text)
     }
 
     @Test
@@ -2636,9 +2636,9 @@ class ScooterModelsTest {
         val sentences = mapOf(
             ScooterLanguage.En to "Off season in Montréal: scooters are back in April",
             ScooterLanguage.De to "Saisonpause in Montréal: Scooter wieder im April",
-            ScooterLanguage.Fr to "Pause saisonnière à Montréal : retour des trottinettes en avril",
+            ScooterLanguage.Fr to "Pause saisonnière à Montréal\u00a0: retour des trottinettes en avril",
             ScooterLanguage.It to "Pausa stagionale a Montréal: monopattini di nuovo in aprile",
-            ScooterLanguage.Nl to "Seizoenspauze in Montréal: deelsteps weer in april",
+            ScooterLanguage.Nl to "Seizoenspauze in Montréal: deelsteps terug in april",
             ScooterLanguage.Nb to "Montréal: sesongpause, elsparkesykler igjen i april",
             ScooterLanguage.Pt to "Pausa sazonal em Montréal: trotinetes de volta em abril",
             ScooterLanguage.Es to "Pausa de temporada en Montréal: los patinetes vuelven en abril",
@@ -2738,7 +2738,7 @@ class ScooterModelsTest {
         val sentences = mapOf(
             ScooterLanguage.En to "Off season in Skien: from $english until the streets are clear",
             ScooterLanguage.De to "Saisonpause in Skien: ab 15. Dezember, bis die Strassen schnee- und eisfrei sind",
-            ScooterLanguage.Fr to "Pause saisonnière à Skien : dès le 15 décembre, jusqu’à ce que les rues soient dégagées",
+            ScooterLanguage.Fr to "Pause saisonnière à Skien\u00a0: dès le 15 décembre, jusqu’à ce que les rues soient dégagées",
             ScooterLanguage.It to "Pausa stagionale a Skien: dal 15 dicembre finché le strade non saranno libere da neve e ghiaccio",
             ScooterLanguage.Nl to "Seizoenspauze in Skien: vanaf 15 december tot de straten sneeuw- en ijsvrij zijn",
             ScooterLanguage.Nb to "Skien: sesongpause fra 15. desember til det er snø- og isfritt",
@@ -2854,13 +2854,13 @@ class ScooterModelsTest {
         val sentences = mapOf(
             ScooterLanguage.En to "Off season in Zapopan: scooters are back when the operator reopens",
             ScooterLanguage.De to "Saisonpause in Zapopan: Scooter wieder, sobald der Anbieter die Saison eröffnet",
-            ScooterLanguage.Fr to "Pause saisonnière à Zapopan : retour des trottinettes à la réouverture par l’opérateur",
+            ScooterLanguage.Fr to "Pause saisonnière à Zapopan\u00a0: retour des trottinettes à la réouverture par l’opérateur",
             ScooterLanguage.It to "Pausa stagionale a Zapopan: monopattini di nuovo alla riapertura dell’operatore",
-            ScooterLanguage.Nl to "Seizoenspauze in Zapopan: deelsteps weer zodra de aanbieder heropent",
-            ScooterLanguage.Nb to "Zapopan: sesongpause, elsparkesykler igjen når operatøren åpner",
+            ScooterLanguage.Nl to "Seizoenspauze in Zapopan: deelsteps terug zodra de aanbieder weer opent",
+            ScooterLanguage.Nb to "Zapopan: sesongpause, elsparkesyklene er tilbake når operatøren åpner igjen",
             ScooterLanguage.Pt to "Pausa sazonal em Zapopan: trotinetes de volta quando o operador reabrir",
             ScooterLanguage.Es to "Pausa de temporada en Zapopan: los patinetes vuelven cuando el operador reabra",
-            ScooterLanguage.Is to "Zapopan: árstíðabundið hlé, rafskúturnar koma aftur þegar rekstraraðilinn opnar",
+            ScooterLanguage.Is to "Zapopan: árstíðabundið hlé, rafskúturnar koma aftur þegar fyrirtækið opnar á ný",
         )
         assertEquals(ScooterLanguage.entries.toSet(), sentences.keys)
         for ((language, sentence) in sentences) {
