@@ -6,7 +6,7 @@ Wissen, wie weit es ist
 Distanz und Gehzeit von deinem Standort oder einer gesuchten Adresse aus. «Route» zeichnet den Weg dorthin auf der Karte ein und folgt dir beim Gehen.
 
 Leere Akkus ausblenden
-Akkustand und Reichweite, sofern der Anbieter sie veröffentlicht. Lege einen Mindestladestand fest, und die Karte zeigt nur noch Scooter, die ihn erreichen.
+Akkustand und Reichweite, sofern der Anbieter sie veröffentlicht. Lege eine Mindestreichweite fest, und die Karte zeigt nur noch Scooter, die sie erreichen.
 
 Den Preis kennen, bevor du fährst
 Eine Schätzung nach den veröffentlichten Tarifen des Anbieters, für eine Fahrt von 5 bis 30 Minuten. Kostenlose Entsperrungen und Freiminuten deiner Pässe sind eingerechnet. Den Endpreis zeigt die App des Anbieters.
@@ -18,12 +18,12 @@ Wo es funktioniert
 Die Scooter von 40 Anbietern, in über 1.000 Städten und Gemeinden in 59 Ländern: in der Schweiz, in Deutschland, Frankreich, Italien, Belgien, Spanien, Polen, Norwegen, Schweden und Finnland, im Vereinigten Königreich und in weiteren Ländern Europas; in den Vereinigten Staaten und Kanada; in Brasilien, Chile und Mexiko; in Japan und Südkorea; in Israel, in der Türkei, in Neuseeland und anderswo. Darunter sind Berlin, Oslo, Tokio, Chicago, Santiago de Chile, Rom, São Paulo, Stockholm, Seoul und Zürich. Wo kein Anbieter Daten veröffentlicht, sagt die Karte das und nennt die nächsten Städte mit Daten.
 
 Privat von Grund auf
-Kein Konto, keine Werbung. Dein Standort wird auf deinem Smartphone genutzt, um die Karte zu zentrieren und die Gehzeiten zu berechnen. Beim Ansehen der Karte erhält der Server den sichtbaren Kartenausschnitt. Wenn du eine Fußroute anforderst, sendet die App auch die Koordinaten deines Startpunkts und Ziels an den Server. Nutzungsstatistiken lassen sich in den Einstellungen ausschalten.
+Kein Konto, keine Werbung. Dein Standort wird auf deinem Smartphone genutzt, um die Karte zu zentrieren und die Gehzeiten zu berechnen. Beim Ansehen der Karte erhält der Server den sichtbaren Kartenausschnitt. Wenn du eine Fussroute anforderst, sendet die App auch die Koordinaten deines Startpunkts und Ziels an den Server. Nutzungsstatistiken lassen sich in den Einstellungen ausschalten.
 
-Außerdem
+Ausserdem
 • Helle und dunkle Darstellung sowie die Kartenstile Standard und Ruhig
 • Ausgewiesene Parkplätze, wo ein Anbieter sie vorschreibt
-• Große Schrift, TalkBack und Animationen entfernen
+• Grosse Schrift, TalkBack und Animationen entfernen
 • Deutsch, Englisch, Französisch, Italienisch, Niederländisch, Norwegisch, Portugiesisch, Spanisch und Isländisch
 
 Die Positionen stammen von den Anbietern und Behörden und können einige Minuten alt sein. Auf der Karte sind je nach Stadt Lime, Bolt, Bird, Voi, Dott, Hopp, Beam, Whoosh und 32 weitere Anbieter.

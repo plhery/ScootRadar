@@ -20,7 +20,7 @@ Sparkesyklene til 40 operatører, i over 1000 byer og tettsteder i 59 land: Norg
 Innebygd personvern
 Ingen konto og ingen reklame. Posisjonen din brukes på telefonen din, for å sentrere kartet og regne ut gangtider. Når du ser på kartet, mottar serveren det synlige kartområdet. Ber du om en gangrute, sender appen også koordinatene til startpunktet og målet ditt til serveren. Bruksstatistikk kan slås av i Innstillinger.
 
-Også
+I tillegg
 • Lyst og mørkt utseende, og kartene Standard og Rolig
 • Parkeringsplasser der en operatør krever det
 • Stor tekst, TalkBack og Fjern animasjoner

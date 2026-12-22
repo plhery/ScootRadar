@@ -6,7 +6,7 @@ SAIBA QUANTO TEM DE ANDAR
 A distância e o tempo a pé a partir de onde está, ou de uma morada que pesquise. “Itinerário” traça o caminho a pé no mapa e acompanha-o enquanto anda.
 
 ESQUEÇA AS DESCARREGADAS
-A bateria e a autonomia restante, quando o operador as publica. Defina um mínimo e o mapa só mostra as trotinetes que o atingem.
+A bateria e a autonomia restante, quando o operador as publica. Defina uma autonomia mínima e o mapa só mostra as trotinetes que a atingem.
 
 O PREÇO, ANTES DE SE DECIDIR
 Uma estimativa com base nas tarifas publicadas pelo operador, para uma viagem de 5 a 30 minutos, que tem em conta os desbloqueios grátis e os minutos grátis dos seus passes. O preço final é o que aparece na app do operador.

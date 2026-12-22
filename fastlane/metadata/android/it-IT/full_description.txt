@@ -6,7 +6,7 @@ Sai quanto c’è da camminare
 La distanza e il tempo a piedi da dove ti trovi, o da un indirizzo che hai cercato. «Indicazioni» traccia il percorso a piedi sulla mappa e ti segue mentre cammini.
 
 Salta quelli scarichi
-Batteria e autonomia residua, quando l’operatore le pubblica. Imposta un minimo e la mappa mostra solo i monopattini che lo raggiungono.
+Batteria e autonomia residua, quando l’operatore le pubblica. Imposta un’autonomia minima e la mappa mostra solo i monopattini che la raggiungono.
 
 Il prezzo, prima di decidere
 Una stima calcolata sulle tariffe pubblicate dall’operatore, per una corsa da 5 a 30 minuti, che tiene conto degli sblocchi gratuiti e dei minuti gratuiti dei tuoi pass. Il prezzo finale è quello dell’app dell’operatore.

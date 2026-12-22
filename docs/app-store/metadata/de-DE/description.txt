@@ -6,7 +6,7 @@ WISSEN, WIE WEIT ES IST
 Distanz und Gehzeit von deinem Standort oder einer gesuchten Adresse aus. «Route» zeichnet den Weg dorthin auf der Karte ein und folgt dir beim Gehen.
 
 LEERE AKKUS AUSBLENDEN
-Akkustand und Reichweite, sofern der Anbieter sie veröffentlicht. Lege einen Mindestladestand fest, und die Karte zeigt nur noch Scooter, die ihn erreichen.
+Akkustand und Reichweite, sofern der Anbieter sie veröffentlicht. Lege eine Mindestreichweite fest, und die Karte zeigt nur noch Scooter, die sie erreichen.
 
 DEN PREIS KENNEN, BEVOR DU FÄHRST
 Eine Schätzung nach den veröffentlichten Tarifen des Anbieters, für eine Fahrt von 5 bis 30 Minuten. Kostenlose Entsperrungen und Freiminuten deiner Pässe sind eingerechnet. Den Endpreis zeigt die App des Anbieters.

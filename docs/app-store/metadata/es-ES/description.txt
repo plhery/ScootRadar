@@ -6,7 +6,7 @@ CUÁNTO HAY QUE ANDAR
 La distancia y el tiempo a pie desde donde estás, o desde una dirección que busques. «Cómo llegar» dibuja el camino a pie en el mapa y te sigue mientras andas.
 
 SÁLTATE LOS DESCARGADOS
-La batería y la autonomía que le queda, si el operador las publica. Fija un mínimo y el mapa solo deja los patinetes que llegan a él.
+La batería y la autonomía que le quedan a cada patinete, si el operador las publica. Fija una autonomía mínima y el mapa solo deja los patinetes que llegan a ella.
 
 EL PRECIO, ANTES DE DECIDIRTE
 Una estimación según las tarifas que publica el operador, para un trayecto de 5 a 30 minutos, contando los desbloqueos gratis y los minutos gratis de tus bonos. El precio final lo muestra la app del operador.

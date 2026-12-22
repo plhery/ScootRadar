@@ -20,7 +20,7 @@ Sparkesyklene til 40 operatører, i over 1000 byer og tettsteder i 59 land: Norg
 INNEBYGD PERSONVERN
 Ingen konto og ingen reklame. Posisjonen din brukes på iPhonen din, for å sentrere kartet og regne ut gangtider; serveren får bare den delen av kartet du ser på. Bruksstatistikk kan slås av i Innstillinger.
 
-OGSÅ
+I TILLEGG
 • Lyst og mørkt utseende, og kartene Standard, Rolig og Satellitt
 • Parkeringsplasser der en operatør krever det
 • Reduser bevegelse

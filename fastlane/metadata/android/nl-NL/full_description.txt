@@ -20,7 +20,7 @@ De steps van 40 aanbieders, in meer dan 1.000 steden en gemeenten in 59 landen: 
 Privacy ingebouwd
 Geen account en geen reclame. Je locatie wordt op je telefoon gebruikt, om de kaart te centreren en de tijd te voet te berekenen. Bij het bekijken van de kaart ontvangt de server het zichtbare kaartgebied. Als je een wandelroute opvraagt, stuurt de app ook de coördinaten van je vertrekpunt en bestemming naar de server. Gebruiksstatistieken kun je uitzetten in Instellingen.
 
-Ook
+Verder
 • Lichte en donkere weergave, en de kaarten Standaard en Rustig
 • Parkeerplekken waar een aanbieder die verplicht stelt
 • Grote tekst, TalkBack en Animaties verwijderen

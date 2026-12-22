@@ -20,7 +20,7 @@ De steps van 40 aanbieders, in meer dan 1.000 steden en gemeenten in 59 landen: 
 PRIVACY INGEBOUWD
 Geen account en geen reclame. Je locatie wordt op je iPhone gebruikt, om de kaart te centreren en de tijd te voet te berekenen; de server krijgt alleen het deel van de kaart waar je naar kijkt. Gebruiksstatistieken kun je uitzetten in Instellingen.
 
-OOK
+VERDER
 • Lichte en donkere weergave, en de kaarten Standaard, Rustig en Satelliet
 • Parkeerplekken waar een aanbieder die verplicht stelt
 • Verminder beweging
