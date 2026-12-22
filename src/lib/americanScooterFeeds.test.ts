@@ -4,7 +4,7 @@ import { fetchScooters, unlinkedPlans } from './scooterFeeds';
 import { upstreamJsonCache } from './upstreamJsonCache';
 import { REGIONAL_SCOOTER_CITIES, REGIONAL_SCOOTER_SYSTEMS, searchRegionalScooterCities, serviceAreas } from './regionalScooterSystems';
 import { activeSeasonalPause } from './seasonalPauses';
-import { outlinedTown, systemServesPoint } from './townOutlines';
+import { systemServesPoint } from './townOutlines';
 import { buildCityOverview, type FeedSnapshot } from './scooterSnapshots';
 import { boundsContainPoint } from './geo';
 import { namedCities } from '@/app/api/geocode/cities';
@@ -104,18 +104,6 @@ describe('the United States', () => {
     expect(activeSeasonalPause(winona, Date.UTC(2026, 10, 16, 6, 30))).toEqual({ city: 'Winona, MN', month: 3 });
     expect(activeSeasonalPause(winona, Date.UTC(2027, 2, 14, 12))).toEqual({ city: 'Winona, MN', month: 3 });
     expect(activeSeasonalPause(winona, Date.UTC(2027, 2, 15, 5, 30))).toBeNull();
-  });
-
-  it('keeps Spin\'s University of Utah scooters, on the campus inside Salt Lake City\'s outline, under Salt Lake City', () => {
-    const spin = system('spin_us_salt_lake_city');
-    expect(spin.discoveryUrl).toBe('https://gbfs.spin.pm/api/gbfs/v2_3/university_of_utah/gbfs');
-    const american = REGIONAL_SCOOTER_CITIES.filter(city => city.country === 'US');
-    expect(american.filter(city => city.id === 'us:ut:Salt Lake City')).toHaveLength(1);
-    // Its northernmost, southernmost, westernmost and easternmost available scooters at 17:47 MDT on 21 October 2026.
-    for (const [lat, lng] of [[40.7722, -111.8405], [40.75191, -111.83224], [40.76079, -111.85211], [40.76479, -111.82378]]) {
-      expect(outlinedTown(american, lat, lng)?.id).toBe('us:ut:Salt Lake City');
-      expect(systemServesPoint(spin, lat, lng), `${lat}, ${lng}`).toBe(true);
-    }
   });
 
   it('counts Lime\'s Boise scooters in Garden City under Garden City, by both towns\' census outlines', () => {

@@ -74,6 +74,10 @@ about 1,600 available scooters on ATOM Mobility, were found on 16 December
 evening: the website shows MOIN at once, and the apps from their release after
 1.5.11; see [MOIN, December 2026](#moin-december-2026).
 
+Zeus stopped renting in Neustadt an der Weinstraße on 16 November 2026 ([the
+town](https://www.neustadt.eu/E-Scooter)), and `zeus_de_neustadt`, empty from
+13 November, was retired on 22 December.
+
 | Country | Operator | Enabled feeds | Coverage |
 | --- | --- | ---: | --- |
 | Germany | Dott | 15 | Aachen, Berlin, Düsseldorf, Essen, Hannover, Köln, Langenfeld, Leipzig, München, Münster and Potsdam; Heidelberg, Heilbronn, Kaiserslautern and Stuttgart (MobiData BW) |
@@ -81,12 +85,12 @@ evening: the website shows MOIN at once, and the apps from their release after
 | Germany | Hopp | 1 | Konstanz |
 | Germany | Lime | 3 | Frankfurt, Wuppertal, Stuttgart / Konstanz |
 | Germany | Voi | 13 | Karlsruhe, Pforzheim, Mannheim, Ludwigshafen am Rhein, Stuttgart, Böblingen, Sindelfingen, Tübingen and Reutlingen (MobiData BW); Köln, Düsseldorf / Neuss, Essen, Dortmund, Bochum / Herne / Witten, Bonn / Siegburg / Sankt Augustin, Duisburg / Oberhausen, Münster, Wuppertal, Mönchengladbach, Aachen and Paderborn (NRW.Mobidrom) |
-| Germany | Zeus | 14 | Bamberg, Donaueschingen, Freiburg im Breisgau, Leimen / Walldorf / Wiesloch, Konstanz, Ludwigsburg, Neustadt an der Weinstraße, Regensburg, Renningen, Schweinfurt, Singen, Tuttlingen, Villingen-Schwenningen and Würzburg |
+| Germany | Zeus | 13 | Bamberg, Donaueschingen, Freiburg im Breisgau, Leimen / Walldorf / Wiesloch, Konstanz, Ludwigsburg, Regensburg, Renningen, Schweinfurt, Singen, Tuttlingen, Villingen-Schwenningen and Würzburg |
 | Germany | Yoio | 3 | Erfurt, Freiburg im Breisgau and Göttingen |
 | Italy | Bird | 1 | Roma |
 | Italy | Elerent | 1 | Catania |
 
-German GBFS coverage contains 60 distinct cities (106 with Dott's anonymous
+German GBFS coverage contains 59 distinct cities (105 with Dott's anonymous
 app map), Italian coverage 4.
 The complete reviewed city bounds, public discovery URLs and aliases are in
 [`german-scooter-feeds.json`](../data/german-scooter-feeds.json) and

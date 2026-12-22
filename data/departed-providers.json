@@ -1,7 +1,7 @@
 {
   "about": "Operators that have left a town where the map showed their scooters: for about a month from the day each left (days), the map lists it there greyed with a waving hand, and a tap says it has left, rather than showing it with none. Each area names a source that says so, or the operator’s own feed that emptied, and the day it was read. An area’s id is the id of the feed that was read there. One whose operator took its scooters away but still rents bikes there says so (bikesStay): the map then says that it no longer rents scooters there, not that it has left the town. An operator whose scooters are counted in the view, or with another feed still read there, is not listed as gone. Take an area out once its month is over.",
   "days": 30,
-  "checked": "2026-12-15",
+  "checked": "2026-12-22",
   "providers": [
     {
       "provider": "bird",
@@ -295,6 +295,66 @@
           "source": "https://sfstandard.com/2026/12/01/spin-ends-san-francisco-scooter-operations-plans-exit-california/",
           "checked": "2026-12-15",
           "note": "Spin plans to leave California; its feed here emptied from 28 November to 2 December 2026."
+        },
+        {
+          "id": "spin_us_minneapolis",
+          "city": "Minneapolis",
+          "country": "US",
+          "bounds": {
+            "south": 44.8835,
+            "west": -93.3417,
+            "north": 45.0603,
+            "east": -93.189
+          },
+          "left": "2026-11-30",
+          "source": "https://www.startribune.com/spin-bird-e-scooters-rental-removed-pulled-from-minneapolis-lime-bikes-and-scooters-available/601933775",
+          "checked": "2026-12-22",
+          "note": "Spin’s last day in Minneapolis was 30 November 2026, a City spokesman told the Star Tribune; its feed here emptied on 24 November."
+        },
+        {
+          "id": "spin_us_saint_paul",
+          "city": "St. Paul",
+          "country": "US",
+          "bounds": {
+            "south": 44.8784,
+            "west": -93.2213,
+            "north": 45.001,
+            "east": -92.9918
+          },
+          "left": "2026-11-30",
+          "source": "https://techcrunch.com/2026/12/02/uber-rival-bolt-to-acquire-bird-and-spin-assets-in-north-america-expansion/",
+          "checked": "2026-12-22",
+          "note": "Spin left Minneapolis and St. Paul together, TechCrunch reported on 2 December 2026; the last day in the Twin Cities was 30 November (Star Tribune), and its feed here emptied on 28 November."
+        },
+        {
+          "id": "spin_us_st_george",
+          "city": "St. George",
+          "country": "US",
+          "bounds": {
+            "south": 36.9905,
+            "west": -113.6861,
+            "north": 37.2257,
+            "east": -113.4632
+          },
+          "left": "2026-11-30",
+          "source": "https://www.stgeorgeutah.com/news/end-of-the-ride-spin-pulls-electric-scooters-from-st-george/article_57946179-e7aa-44db-b080-62e982e9c106.html",
+          "checked": "2026-12-22",
+          "note": "Spin ended its service in St. George on 30 November 2026."
+        },
+        {
+          "id": "spin_us_salt_lake_city",
+          "city": "Salt Lake City",
+          "country": "US",
+          "bounds": {
+            "south": 40.7418,
+            "west": -111.8643,
+            "north": 40.7834,
+            "east": -111.8051
+          },
+          "left": "2026-12-01",
+          "source": "https://gbfs.spin.pm/api/gbfs/v2_3/university_of_utah/gbfs",
+          "checked": "2026-12-22",
+          "note": "Spin’s own feed for the University of Utah’s campus, about 290 scooters on 26 October 2026, emptied on 1 December. The City had replaced Spin with Veo in July 2026 (KDXU)."
         }
       ]
     },
@@ -316,6 +376,26 @@
           "source": "https://gbfs.api.ridedott.com/public/v2/brussels/free_bike_status.json",
           "checked": "2026-12-21",
           "note": "Dott took its scooters out of Brussels ahead of the Region’s ban on shared scooters from 1 January 2027: its own feed fell from 764 (7 December 2026) to 243 (14 December), 20 (17 December) and none from 14:00 UTC on 18 December, while it still lists its e-bikes (1,945 on 21 December), which stay on the map."
+        }
+      ]
+    },
+    {
+      "provider": "voi",
+      "areas": [
+        {
+          "id": "voi_se_app_296",
+          "city": "Gävle",
+          "country": "SE",
+          "bounds": {
+            "south": 60.552,
+            "west": 16.8214,
+            "north": 60.7924,
+            "east": 17.4077
+          },
+          "left": "2026-11-29",
+          "source": "https://www.gd.se/gavle/voi-avtalet-slut-nu-vantar-ny-upphandling",
+          "checked": "2026-12-22",
+          "note": "Voi’s contract with Gävle has run out, and the municipality chooses the operator for 2027 by a new tender (Gefle Dagblad, 25 November 2026); Voi’s rider map there emptied on 29 November."
         }
       ]
     }

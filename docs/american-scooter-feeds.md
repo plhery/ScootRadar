@@ -18,7 +18,7 @@ left out, and when to look again, is in [Coverage gaps](coverage-gaps.md).
 
 The map covers 136 towns in 34 states and the District: Washington, DC
 (Hopp, Veo and Lime), 33 towns of Bird's (9 from its rider map), 75 of
-Lime's (58 from its rider map), 39 more of Veo's, 29 of Spin's, Lyft's
+Lime's (58 from its rider map), 39 more of Veo's, 29 of Spin's (25 since 22 December 2026), Lyft's
 Chicago and Portland, and GCOO's Arlington and Alexandria, Virginia
 (Los Angeles too until 15 December 2026). In 39 of them, from Tempe and
 the Bronx to Chicago and Columbus, two or three operators run, and the map
@@ -589,6 +589,14 @@ Columbus (OH), Fayetteville (AR) and Salt Lake City, and with Bird in
 Gainesville (FL).
 Spin's Raleigh and NC State feeds are both Raleigh's.
 
+Update, 22 December 2026: Spin's Minneapolis, St. Paul, St. George and
+University of Utah (Salt Lake City) feeds are retired, empty since the end of
+November, when Spin left these towns ([coverage
+gaps](coverage-gaps.md#dates-to-check-again)). St. George had no other operator
+and leaves the map's towns; Lime's entries for St. Paul and Salt Lake City
+took over the names the search finds them by. What follows describes the
+feeds as they were.
+
 Spin's feeds are at `gbfs.spin.pm/api/gbfs/v2_3/<town>/gbfs`, GBFS 2.3;
 Veo's at `cluster-prod.veoride.com/api/shares/name/<code>/gbfs`, GBFS 2.2;
 Lyft's at `gbfs.lyft.com/gbfs/2.3/<city>/gbfs.json`. Veo's scooters cost $1
@@ -689,7 +697,7 @@ University of Utah, U of U and UofU, UC San Diego and UCSD, University of Arkans
 Oklahoma State University, Purdue, Kansas State University and K-State,
 Southern Illinois University and SIU, University of Oklahoma, UVA, Rutgers,
 University of Maryland and UMD, UC Berkeley, Yale, UAB and John Carroll
-University. It finds St. Paul as Saint Paul, St. George as Saint George and
+University. It finds St. Paul as Saint Paul and
 Salt Lake City as SLC, and Veo's Bronx and Queens with Bird's and Lime's, as
 New York and NYC.
 

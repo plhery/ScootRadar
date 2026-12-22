@@ -3560,6 +3560,12 @@
       ],
       "region": "UT",
       "timeZone": "America/Denver",
+      "aliases": [
+        "SLC",
+        "University of Utah",
+        "U of U",
+        "UofU"
+      ],
       "towns": [
         {
           "city": "South Salt Lake",
@@ -4020,6 +4026,9 @@
       ],
       "region": "MN",
       "timeZone": "America/Chicago",
+      "aliases": [
+        "Saint Paul"
+      ],
       "regionToken": "RWCCMYTDD3ZVN",
       "serviceAreas": [
         {

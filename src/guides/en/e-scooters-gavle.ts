@@ -5,40 +5,39 @@ const guide: Guide = {
   slug: 'e-scooters-gavle',
   topic: 'gavle',
   name: 'E-scooters in Gävle, Sweden',
-  title: 'E-scooters Gävle 2026: Voi prices, the season and rules',
-  description: 'E-scooters in Gävle: Voi alone, at SEK 10 + SEK 3 a minute (November 2026), its usual May–October season, slow zones, where to ride and park, the fines.',
-  headline: 'E-scooters in Gävle: Voi’s season, and where to ride and park',
-  lede: 'E-scooters in Gävle are rented from Voi alone: it won the municipality’s procurement and is the only company allowed to put out hire scooters. To rent one, download the Voi app and find a scooter in it or on the [map of Gävle](map:se:Gävle). As of November 2026 a Voi costs SEK 10 to unlock and SEK 3 a minute, so 10 minutes cost SEK 40. The scooters are normally out from May to October, Gävle kommun says; in 2026 they were still on the streets on 29 October, so check the Voi app. Ride on the cycle lane or the road, never on the pavement; under-15s must wear a helmet; end your ride at an approved parking place, such as a cycle rack.',
+  title: 'E-scooters Gävle: Voi has left, a new tender for 2027',
+  description: 'E-scooters in Gävle: Voi’s contract has run out and none are for hire until a new tender for 2027. The usual May–October season, slow zones, parking and fines.',
+  headline: 'E-scooters in Gävle: none to rent until the 2027 tender, and where to ride and park',
+  lede: 'There are no e-scooters to rent in Gävle this winter. Voi, the only company the municipality allowed, took its scooters away at the end of November 2026, when its contract had run out, and Gävle kommun will choose the operator for 2027 by a new tender, Gefle Dagblad reported on 25 November. Hire scooters are normally out from May to October, the municipality says. In 2026 a Voi cost SEK 10 to unlock and SEK 3 a minute, so 10 minutes cost SEK 40. The rules stay the same for your own scooter and for the next company’s: ride on the cycle lane or the road, never on the pavement; under-15s must wear a helmet; park a hire scooter in an approved place, such as a cycle rack.',
   published: '2026-10-29',
-  updated: '2026-11-03',
-  city: 'se:Gävle',
+  updated: '2026-12-22',
   sections: [
     {
-      heading: 'Electric scooter rental in Gävle: Voi alone',
+      heading: 'Electric scooter rental in Gävle: Voi has left, and a new tender decides 2027',
       blocks: [
-        'Gävle chose its e-scooter company by public procurement. Voi won it, and Gävle kommun (the Municipality of Gävle) says Voi is the only provider allowed to put out hire e-scooters and e-bikes in the town (page updated 11 September 2026):',
+        'Gävle chooses its e-scooter company by public procurement, and only the winner may put out hire e-scooters and e-bikes in the town. Voi won the last one, and ran the service from spring 2023. Its contract has run out, and the municipality will procure the operator for 2027 as it did for the last four seasons, Gefle Dagblad reported on 25 November 2026. Voi’s scooters were gone from the streets on 29 November. Until then, Gävle kommun (the Municipality of Gävle) allowed (page updated 11 September 2026):',
         {
           table: {
-            caption: 'E-scooter companies in Gävle, as of November 2026',
+            caption: 'E-scooter companies in Gävle in the 2026 season',
             head: ['Company', 'Allowed in Gävle, as the municipality says'],
             rows: [
-              ['Voi', 'Yes, the only one, under the agreement it won'],
+              ['Voi', 'Yes, the only one, under the agreement it won, which has run out'],
               ['Bolt, Lime, Qick, Ryde and others', 'No'],
             ],
           },
         },
-        'At 15:55 on Thursday 29 October 2026 the [map of Gävle](map:se:Gävle) showed about 940 Voi scooters as they stood at that moment: a snapshot, not the fleet size.',
+        'At 15:55 on Thursday 29 October 2026 our map showed about 940 Voi scooters in Gävle as they stood at that moment: a snapshot, not the fleet size.',
       ],
     },
     {
-      heading: 'How much does a Voi scooter cost in Gävle?',
+      heading: 'How much did a Voi scooter cost in Gävle?',
       blocks: [
-        'As of November 2026 Voi’s open data gives SEK 10 to unlock and SEK 3 a minute in Gävle, so 10 minutes cost SEK 40 and 20 minutes SEK 70.',
-        'Check the Voi app for its age limit and other fees. New to hire scooters? See [how to rent an e-scooter](guide:how-to-rent).',
+        'In November 2026 Voi’s open data gave SEK 10 to unlock and SEK 3 a minute in Gävle, so 10 minutes cost SEK 40 and 20 minutes SEK 70. The next company sets its own prices, and shows them in its app before you unlock.',
+        'New to hire scooters? See [how to rent an e-scooter](guide:how-to-rent).',
       ],
     },
     {
-      heading: 'Gävle kommun’s agreement with Voi: the season, slow zones and removals',
+      heading: 'Gävle kommun’s terms under Voi: the season, slow zones and removals',
       blocks: [
         'A Gävle kommun traffic planner told a Swedish cycling conference (Cykelkonferensen) in 2023 that the municipality had tendered the service as a concession in September and October 2022, signed the contract in December 2022 and started it in spring 2023, for two years with two optional one-year extensions (“2+1+1”). The municipality’s own page (updated 11 September 2026) says:',
         {
@@ -49,9 +48,8 @@ const guide: Guide = {
             '**Removals:** Voi’s operations team watches the fleet every day and moves scooters and e-bikes that are badly parked, outside the operating area or bunched together, most of them in the mornings and evenings.',
           ],
         },
-        'Our [Gävle map](map:se:Gävle) draws Drottninggatan’s pedestrian street, from Vågskrivargatan to Centralplan, and Centralplan as slow zones from zoom 14, credited to the municipality, on OpenStreetMap’s streets.',
-        'On 5 May 2026 the municipality said the scooters were back for the season. They were still out on 29 October 2026, so check the Voi app.',
-        'On those 2+1+1 terms, 2026 is the last season the agreement can cover, so check the municipality’s page before next spring.',
+        'Our map draws Drottninggatan’s pedestrian street, from Vågskrivargatan to Centralplan, and Centralplan as slow zones from zoom 14, credited to the municipality, on OpenStreetMap’s streets.',
+        'On 5 May 2026 the municipality said the scooters were back for the season; they were still out on 29 October. On those 2+1+1 terms, 2026 was the last season the agreement could cover, so check the municipality’s page before spring for the new operator.',
       ],
     },
     {
@@ -83,7 +81,7 @@ const guide: Guide = {
       blocks: [
         'Since 1 September 2022 Swedish law has banned leaving an e-scooter on a footway or cycle lane except in a marked parking place or a cycle rack. Gävle kommun says you may not park on a pavement, footway or cycle path, nor leave a scooter where it blocks one, and that riders who park wrongly risk a parking fine.',
         'In autumn 2025 the municipality tried out new racks for Voi’s scooters and e-bikes in central Gävle; it says they made free scooters easier to find and the streets tidier and safer, so they came back at the start of the 2026 season, mainly near Stortorget, Gävle central station, the town hall (Rådhuset) and Kungsbäck (5 May 2026). The municipality also plans to mark parking places on the ground.',
-        'To report a badly parked scooter, tell Voi through the QR code on it or Voi’s website, the municipality says. It holds regular follow-up meetings with Voi on zones, parking limits, reports and fines.',
+        'To report a badly parked scooter, tell the company through the QR code on it or its website, as the municipality said of Voi’s.',
         {
           note: 'In Gävle a hire scooter belongs in an approved parking place, such as a cycle rack, never on the pavement or a foot-and-cycle path. The app shows where ending a ride is allowed.',
         },
@@ -114,19 +112,13 @@ const guide: Guide = {
       ],
     },
     {
-      heading: 'Finding a Voi scooter in Gävle on the map',
-      blocks: [
-        'To see what is standing near you now, open the [Gävle map](map:se:Gävle).',
-      ],
-    },
-    {
       heading: 'Did you know?',
       blocks: [
         {
           list: [
             '**Over half a million rides.** In 2025, 27,214 people made 587,872 e-scooter trips in Gävle, the municipality said on 5 May 2026.',
             '**Picked by tender.** Gävle chose one company for its hire scooters through a concession tender in 2022, and Voi’s service under the contract began in spring 2023, a municipal traffic planner said in 2023.',
-            '**40 to 80 moves a day.** Voi’s team usually moves 40 to 80 scooters and e-bikes a day in Gävle, most in the mornings and evenings, the municipality says.',
+            '**40 to 80 moves a day.** Voi’s team usually moved 40 to 80 scooters and e-bikes a day in Gävle, most in the mornings and evenings, the municipality says.',
             '**A park from 1865.** Boulognerskogen was added to the town park in 1865 and, together with Stadsträdgården (the town garden), is one of Sweden’s largest town parks, the municipality says.',
           ],
         },
@@ -136,11 +128,11 @@ const guide: Guide = {
   faq: [
     {
       question: 'Which e-scooter companies operate in Gävle?',
-      answer: 'Voi alone: it won the municipality’s procurement and is the only company allowed to put out hire e-scooters and e-bikes, Gävle kommun says (September 2026). Bolt, Lime, Qick and Ryde aren’t allowed there.',
+      answer: 'None now. Voi was the only one allowed; its contract has run out and its scooters left at the end of November 2026. Gävle kommun will choose the operator for 2027 by a new tender, Gefle Dagblad reported on 25 November.',
     },
     {
       question: 'Can you rent an e-scooter in Gävle in winter?',
-      answer: 'Normally not: the municipality says hire scooters are out in the snow-free season, May to October. They were still out on 29 October 2026, so check the Voi app.',
+      answer: 'No. The municipality says hire scooters are normally out in the snow-free season, May to October, and Voi, the last company, left at the end of November 2026.',
     },
     {
       question: 'Where can I park a hire scooter in Gävle?',
@@ -148,7 +140,7 @@ const guide: Guide = {
     },
     {
       question: 'How old do you have to be to ride a hire scooter in Gävle?',
-      answer: 'Swedish law sets no minimum age, but under-15s must wear a helmet. Check the Voi app for its own age limit.',
+      answer: 'Swedish law sets no minimum age, but under-15s must wear a helmet. A hire company may set its own age limit.',
     },
     {
       question: 'Can I take an e-scooter on an X-trafik bus in Gävle?',
@@ -163,6 +155,7 @@ const guide: Guide = {
     { title: 'Transportstyrelsen: Elsparkcykel (updated 14 August 2026)', url: 'https://www.transportstyrelsen.se/sv/vagtrafik/fordon/fordonsregler/regler-for-olika-fordonsslag/elsparkcykel/' },
     { title: 'Riksdagen: Trafikförordningen (1998:1276)', url: 'https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/trafikforordning-19981276_sfs-1998-1276/' },
     { title: 'Åklagarmyndigheten: Fixed fines, annex 1A (1 November 2025)', url: 'https://www.aklagare.se/globalassets/dokument/ordningsbotskatalog/bilaga-1a.pdf' },
+    { title: 'Gefle Dagblad: Voi-avtalet har löpt ut, Voi’s contract has run out, 25 November 2026', url: 'https://www.gd.se/gavle/voi-avtalet-slut-nu-vantar-ny-upphandling' },
     { title: 'Voi: Open data for Gävle, zone 296 (NeTEx, published 6 November 2026)', url: 'https://api.voiapp.io/gbfs/open/v1/296/netex.xml' },
     { title: 'X-trafik: Cykel i kollektivtrafiken, bikes and e-scooters on board (read 6 November 2026)', url: 'https://xtrafik.se/cykel-i-kollektivtrafiken' },
     { title: 'SJ: Luggage rules', url: 'https://www.sj.se/en/about-sj/terms-and-conditions/luggage-rules' },

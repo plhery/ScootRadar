@@ -2244,25 +2244,6 @@
       }
     },
     {
-      "id": "spin_us_minneapolis",
-      "country": "US",
-      "provider": "spin",
-      "city": "Minneapolis",
-      "region": "MN",
-      "timeZone": "America/Chicago",
-      "center": [
-        44.9778,
-        -93.265
-      ],
-      "bounds": {
-        "south": 44.8835,
-        "north": 45.0603,
-        "west": -93.3417,
-        "east": -93.189
-      },
-      "discoveryUrl": "https://gbfs.spin.pm/api/gbfs/v2_3/minneapolis/gbfs"
-    },
-    {
       "id": "spin_us_nashville",
       "country": "US",
       "provider": "spin",
@@ -2446,28 +2427,6 @@
       ]
     },
     {
-      "id": "spin_us_st_george",
-      "country": "US",
-      "provider": "spin",
-      "city": "St. George",
-      "region": "UT",
-      "timeZone": "America/Denver",
-      "center": [
-        37.0965,
-        -113.5684
-      ],
-      "bounds": {
-        "south": 36.9905,
-        "north": 37.2257,
-        "west": -113.6861,
-        "east": -113.4632
-      },
-      "discoveryUrl": "https://gbfs.spin.pm/api/gbfs/v2_3/st_george/gbfs",
-      "aliases": [
-        "Saint George"
-      ]
-    },
-    {
       "id": "spin_us_tampa",
       "country": "US",
       "provider": "spin",
@@ -2578,28 +2537,6 @@
       }
     },
     {
-      "id": "spin_us_saint_paul",
-      "country": "US",
-      "provider": "spin",
-      "city": "St. Paul",
-      "region": "MN",
-      "timeZone": "America/Chicago",
-      "center": [
-        44.9537,
-        -93.09
-      ],
-      "bounds": {
-        "south": 44.8784,
-        "north": 45.001,
-        "west": -93.2213,
-        "east": -92.9918
-      },
-      "discoveryUrl": "https://gbfs.spin.pm/api/gbfs/v2_3/st_paul/gbfs",
-      "aliases": [
-        "Saint Paul"
-      ]
-    },
-    {
       "id": "spin_us_roanoke",
       "country": "US",
       "provider": "spin",
@@ -2617,31 +2554,6 @@
         "east": -79.8652
       },
       "discoveryUrl": "https://gbfs.spin.pm/api/gbfs/v2_3/roanoke_va/gbfs"
-    },
-    {
-      "id": "spin_us_salt_lake_city",
-      "country": "US",
-      "provider": "spin",
-      "city": "Salt Lake City",
-      "region": "UT",
-      "timeZone": "America/Denver",
-      "center": [
-        40.7608,
-        -111.891
-      ],
-      "bounds": {
-        "south": 40.7418,
-        "north": 40.7834,
-        "west": -111.8643,
-        "east": -111.8051
-      },
-      "discoveryUrl": "https://gbfs.spin.pm/api/gbfs/v2_3/university_of_utah/gbfs",
-      "aliases": [
-        "SLC",
-        "University of Utah",
-        "U of U",
-        "UofU"
-      ]
     },
     {
       "id": "spin_us_app_auburn",
@@ -4521,6 +4433,12 @@
         40.7608,
         -111.891
       ],
+      "aliases": [
+        "SLC",
+        "University of Utah",
+        "U of U",
+        "UofU"
+      ],
       "towns": [
         {
           "city": "South Salt Lake",
@@ -4808,6 +4726,9 @@
       "center": [
         44.9537,
         -93.09
+      ],
+      "aliases": [
+        "Saint Paul"
       ],
       "timeZone": "America/Chicago",
       "discoveryUrl": "https://web-production.lime.bike/api/rider/v2/map/bike_pins",

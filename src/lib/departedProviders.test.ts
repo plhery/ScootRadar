@@ -61,6 +61,20 @@ describe('the providers gone from a town', () => {
     expect(departedProvidersForViewport(BRUXELLES, at('2026-12-21'), new Set(['bike']))).toEqual([]);
   });
 
+  it('names Spin and Voi, whose feeds were retired on 22 December 2026, for the rest of their month, and not Zeus in Neustadt, whose month was over', () => {
+    const about = (lat: number, lng: number) => ({ south: lat - 0.01, north: lat + 0.01, west: lng - 0.01, east: lng + 0.01 });
+    const day = at('2026-12-22');
+    for (const [provider, city, left, box] of [
+      ['spin', 'Minneapolis', '2026-11-30', about(44.9778, -93.265)], ['spin', 'St. Paul', '2026-11-30', about(44.9537, -93.09)],
+      ['spin', 'St. George', '2026-11-30', about(37.0965, -113.5684)], ['spin', 'Salt Lake City', '2026-12-01', about(40.7646, -111.8421)],
+      ['voi', 'Gävle', '2026-11-29', about(60.67245, 17.11683)],
+    ] as const) {
+      expect(departedProvidersForViewport(box, day), city).toEqual([{ provider, city, left }]);
+      expect(departedProvidersForViewport(box, at('2027-01-01')), city).toEqual([]);
+    }
+    expect(departedProvidersForViewport(about(49.3501, 8.1389), day)).toEqual([]);
+  });
+
   it('says that Dott still rents bikes in Bruxelles, as Bolt will, and of no operator that left its town', () => {
     expect(DEPARTED_AREAS.filter(area => area.bikesStay).map(area => area.id)).toEqual(['dott_be_bruxelles']);
     expect(withUnsupported(answer(), BRUXELLES, undefined, at('2026-12-21')).meta.departed).toMatchObject([{ provider: 'dott', bikesStay: true }]);

@@ -2285,21 +2285,27 @@ hold none but paused feeds, and can end the same way.
   Dott has left, so it tells nothing. Its "feed empty" alert is silenced in
   Grafana until 15 January 2027, 08:00 UTC. Then read it again and look for
   a notice, or for the town's permit.
-- **15 January 2027:** towns an operator has left, by what was read on 22
-  December 2026, to retire if the user agrees: Spin Minneapolis and St. Paul
-  (`spin_us_minneapolis`, `spin_us_saint_paul`), whose last day was 30
-  November ([Star
+- **22 December 2026, done:** six towns an operator had left, retired by the
+  user's answer on Desk [801], each feed empty for the 15 days before: Spin
+  Minneapolis and St. Paul (`spin_us_minneapolis`, `spin_us_saint_paul`),
+  whose last day was 30 November ([Star
   Tribune](https://www.startribune.com/spin-bird-e-scooters-rental-removed-pulled-from-minneapolis-lime-bikes-and-scooters-available/601933775));
   Spin St. George (`spin_us_st_george`), ended the same day, and Spin Salt
-  Lake City (`spin_us_salt_lake_city`), where the city replaced Spin with Veo
-  in July ([KDXU](https://890kdxu.com/spin-scooters-halt-service-in-stg/));
+  Lake City (`spin_us_salt_lake_city`), the University of Utah's campus,
+  emptied on 1 December, where the city had replaced Spin with Veo in July
+  ([KDXU](https://890kdxu.com/spin-scooters-halt-service-in-stg/));
   Voi Gävle (`voi_se_app_296`), whose contract has run out, the town choosing
   its operator for 2027 by a new tender ([Gefle Dagblad, 25 November
-  2026](https://www.gd.se/gavle/voi-avtalet-slut-nu-vantar-ny-upphandling));
+  2026](https://www.gd.se/gavle/voi-avtalet-slut-nu-vantar-ny-upphandling)):
+  look for the winner in April;
   and Zeus Neustadt an der Weinstraße (`zeus_de_neustadt`), which Zeus stopped
-  on 16 November ([the town](https://www.neustadt.eu/E-Scooter)). Their "feed
-  empty" alerts are silenced in Grafana until 15 January (`4d4a31c0`,
-  `4f291bbb`) and 1 April 2027 (`1e56082b`, `3595b637`).
+  on 16 November ([the town](https://www.neustadt.eu/E-Scooter)). St. George
+  and Gävle leave the map's towns, and Neustadt keeps its bikes alone;
+  Minneapolis, St. Paul and Salt Lake City keep Lime (and Veo), whose entries
+  took over the search's other names for them. The map lists Spin and Voi
+  there with a waving hand until 29 December (Gävle), 30 December (Minneapolis,
+  St. Paul, St. George) and 31 December (Salt Lake City); Zeus had left
+  Neustadt over a month before.
 - **15 January 2027:** Bird Orlando and Bird University of Central Florida,
   live but unridden on 14 and 16 October 2026. Poll each on a weekday
   afternoon beside a Bird feed on the map, matching scooters by place, and
@@ -2338,7 +2344,9 @@ hold none but paused feeds, and can end the same way.
   [`data/departed-providers.json`](../data/departed-providers.json), where the
   map lists an operator gone from it greyed with a waving hand for 30 days
   from the day it left ([departed providers](departed-providers.md)): Bird and
-  Spin's of 1 December 2026 are no longer shown from 31 December, Bird
+  Spin's of 1 December 2026 are no longer shown from 31 December, nor from
+  29 to 31 December the four Spin towns and Voi's Gävle retired on 22 December
+  (their feeds are out already), Bird
   Zürich's and Kloten's from 6 January, Bird's six Spanish towns' from 14
   January, and Dott Bruxelles's from 17 January (below). Take them out of the file, and their feeds out of the catalogs
   where they are still read: seven of Bird's nine Italian and Spanish feeds

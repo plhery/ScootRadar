@@ -16,7 +16,14 @@ Göteborg, Malmö, Uppsala and eleven others) come from its
 [app map](voi-app-map.md) since 24 October, and Bolt's in Stockholm, Malmö
 and Lund from its [app map](bolt-app-map.md) since 25 October.
 
-Voi's Gävle region (`voi_se_app_296`) is a box about 27 km by 32 km, and not
+Update, 22 December 2026: Voi's Gävle region (`voi_se_app_296`) is retired.
+Voi's contract there has run out and the kommun chooses the operator for 2027
+by a new tender ([Gefle Dagblad, 25 November
+2026](https://www.gd.se/gavle/voi-avtalet-slut-nu-vantar-ny-upphandling)); its
+scooters were gone on 29 November. Gävle leaves the map's towns until an
+operator returns; if Voi wins, its region can come back as it was, below.
+
+Voi's Gävle region was a box about 27 km by 32 km, and not
 all of it is Gävle kommun. By OpenStreetMap's municipal borders, it takes in
 51 km² of Sandvikens kommun in the west, 39 km² of Älvkarleby kommun in the
 south-east, reaching the western edge of Skutskär, and 9 km² of Ockelbo kommun

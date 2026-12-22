@@ -952,26 +952,6 @@
       "discoveryUrl": "https://zeus.city/api/v1/mds/gbfs/ludwigsburg/gbfs.json"
     },
     {
-      "id": "zeus_de_neustadt",
-      "country": "DE",
-      "provider": "zeus",
-      "city": "Neustadt an der Weinstraße",
-      "center": [
-        49.3501,
-        8.1389
-      ],
-      "bounds": {
-        "south": 49.2999,
-        "north": 49.3882,
-        "west": 8.0802,
-        "east": 8.2034
-      },
-      "discoveryUrl": "https://api.mobidata-bw.de/sharing/gbfs/v3/zeus_neustadt/gbfs",
-      "aliases": [
-        "Neustadt"
-      ]
-    },
-    {
       "id": "zeus_de_regensburg",
       "country": "DE",
       "provider": "zeus",

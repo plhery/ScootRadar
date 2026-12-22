@@ -107,24 +107,6 @@
       "voiAppZone": "127"
     },
     {
-      "id": "voi_se_app_296",
-      "provider": "voi",
-      "city": "Gävle",
-      "center": [
-        60.67245,
-        17.11683
-      ],
-      "bounds": {
-        "south": 60.55196567741403,
-        "north": 60.7924380425801,
-        "west": 16.821384148535337,
-        "east": 17.407666443488193
-      },
-      "timeZone": "Europe/Stockholm",
-      "discoveryUrl": "https://api.voiapp.io/v2/rides/vehicles?zone_id=296&include_suggestion=false",
-      "voiAppZone": "296"
-    },
-    {
       "id": "voi_se_app_281",
       "provider": "voi",
       "city": "Lund",
