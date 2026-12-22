@@ -437,6 +437,12 @@ class ScooterAwayProvidersTest {
         )
         val before = analytics.events.size
 
+        // Zoomed out to the city totals, the dock lists a whole country's: none is counted.
+        model.updateViewport(dallas, zoom = 10)
+        model.awayChipsShown(listOf(birdDallas, spinBreak))
+        assertTrue(analytics.events.drop(before).none { it.name?.endsWith("_view") == true })
+        model.updateViewport(dallas, zoom = 16)
+
         model.awayChipsShown(listOf(birdDallas, spinBreak))
         model.awayChipsShown(listOf(spinBreak))
         model.awayChipsShown(listOf(birdDallas, spinBreak))
@@ -467,6 +473,7 @@ class ScooterAwayProvidersTest {
         // A new app start counts them again.
         val again = RecordingAnalytics()
         val restarted = makeController(StubScooterAPI(ScooterResponse(vehicles = emptyList())), analytics = again)
+        restarted.updateViewport(dallas, zoom = 16)
         restarted.awayChipsShown(listOf(birdDallas))
         assertEquals(listOf("bird"), again.events.filter { it.name == "departed_view" }.map { it.provider })
     }

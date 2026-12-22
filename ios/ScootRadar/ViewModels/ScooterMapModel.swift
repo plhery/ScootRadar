@@ -1290,6 +1290,12 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
             + unsupportedProviders.map(ScooterProviderEntry.unsupported)
     }
 
+    /// Whether the dock's greyed chips are counted as shown: not over the city totals, where it lists those of a whole
+    /// country, which nobody there looked for, as on the website (greyedChipViews, src/lib/dockModel.ts).
+    var countsGreyedChips: Bool {
+        viewportZoom > ScooterClusteringPolicy.maximumOverviewZoom
+    }
+
     /// The explanation open over the map, after a tap on the chip of a provider ScootRadar no longer shows here.
     var unsupportedExplanation: ScooterUnsupportedExplanation?
     /// The providers whose greyed chip the dock has shown since the app started, each counted once.
@@ -1298,7 +1304,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     /// The greyed chip of a provider ScootRadar no longer shows here is in the dock: counted as `unsupported_view`,
     /// once an app start for each provider (docs/analytics.md, "Feature use").
     func noteUnsupportedChipShown(_ provider: ScooterProvider) {
-        guard unsupportedChipsCounted.insert(provider).inserted else { return }
+        guard countsGreyedChips, unsupportedChipsCounted.insert(provider).inserted else { return }
         ScooterAnalytics.shared.track("unsupported_view", provider: provider.rawValue)
     }
 
@@ -1318,7 +1324,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     /// The greyed chip of a brand ScootRadar doesn't show here yet is in the dock: counted as `not_yet_view` with the
     /// brand's id, once an app start for each brand (docs/analytics.md, "Feature use").
     func noteNotYetChipShown(_ brand: ScooterNotYetBrand) {
-        guard notYetChipsCounted.insert(brand.id).inserted else { return }
+        guard countsGreyedChips, notYetChipsCounted.insert(brand.id).inserted else { return }
         ScooterAnalytics.shared.track("not_yet_view", provider: brand.id)
     }
 
@@ -1340,7 +1346,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     /// The greyed chip of a provider gone from here, or on a break, is in the dock: counted as `departed_view` or
     /// `on_break_view` with the provider, once an app start for each (docs/analytics.md, "Feature use").
     func noteAwayChipShown(_ away: ScooterProviderAway) {
-        guard awayChipsCounted.insert("\(away.viewEvent):\(away.provider.rawValue)").inserted else { return }
+        guard countsGreyedChips, awayChipsCounted.insert("\(away.viewEvent):\(away.provider.rawValue)").inserted else { return }
         ScooterAnalytics.shared.track(away.viewEvent, provider: away.provider.rawValue)
     }
 

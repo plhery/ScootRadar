@@ -54,7 +54,7 @@ vi.mock('@/components/MapWrapper', () => ({ default: function MapStub({
     {vehicles.map(vehicle => <button key={vehicle.vehicle_id} data-marker={`${vehicle.provider}:${vehicle.vehicle_id}`} onClick={() => onVehicleSelect(vehicle)}>Marker {vehicle.vehicle_id}</button>)}
     {parking.map(location => <button key={location.id} data-marker={location.id} aria-pressed={location.id === selectedParkingId} onClick={() => onParkingSelect(location)}>Parking {location.id}</button>)}
     {stations.map(station => <button key={station.id} data-marker={station.id} aria-pressed={station.id === selectedStationId} onClick={() => onStationSelect?.(station)}>Station {station.id}</button>)}
-    {[15, 16, 18].map(zoom => <button key={zoom} onClick={() => onViewportChange(viewport.bounds, zoom)}>Zoom to {zoom}</button>)}</>;
+    {[8, 15, 16, 18].map(zoom => <button key={zoom} onClick={() => onViewportChange(viewport.bounds, zoom)}>Zoom to {zoom}</button>)}</>;
 } }));
 vi.mock('@/components/SearchIsland', () => ({ default: ({
   place, placeHasData, locating, recentPlace, nearbyCities, onExpandedChange, onSelect, onSelectRecent, onForgetRecent, onClear,
@@ -742,6 +742,26 @@ it('closes the card of a scooter or a bay with a tap on the map', async () => {
   track.mockClear();
   fireEvent.click(screen.getByRole('button', { name: 'Tap the map' }));
   expect(track).not.toHaveBeenCalled();
+});
+
+it('counts a greyed chip as shown once a visit, and not while the map is zoomed out to the city totals', async () => {
+  const answer = response();
+  answer.meta.onBreak = [{ provider: 'bird', city: 'Zürich', back: '2027-03-15' }];
+  vi.stubGlobal('fetch', vi.fn(async () => Response.json(answer)));
+  mount();
+  fireEvent.click(screen.getByRole('button', { name: 'Zoom to 8' }));
+  await act(async () => vi.advanceTimersByTimeAsync(180));
+  const views = () => track.mock.calls.filter(([event]) => event === 'on_break_view');
+  expect(screen.getByRole('button', { name: /^Bird/ })).toBeVisible();
+  expect(views()).toEqual([]);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Zoom to 16' }));
+  await act(async () => vi.advanceTimersByTimeAsync(180));
+  expect(views()).toEqual([['on_break_view', { provider: 'bird' }]]);
+  fireEvent.click(screen.getByRole('button', { name: 'Zoom to 8' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Zoom to 16' }));
+  await act(async () => vi.advanceTimersByTimeAsync(180));
+  expect(views()).toHaveLength(1);
 });
 
 // Some 340 m north-east of `position` in a straight line, some 480 m along the streets.

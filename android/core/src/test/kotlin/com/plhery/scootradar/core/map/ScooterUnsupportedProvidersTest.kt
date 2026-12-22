@@ -313,6 +313,12 @@ class ScooterUnsupportedProvidersTest {
         )
         val before = analytics.events.size
 
+        // Zoomed out to the city totals, the dock lists a whole country's: none is counted.
+        model.updateViewport(umea, zoom = 10)
+        model.unsupportedChipsShown(listOf(Lime, Ryde))
+        assertTrue(analytics.events.drop(before).none { it.name?.endsWith("_view") == true })
+        model.updateViewport(umea, zoom = 16)
+
         model.unsupportedChipsShown(listOf(Lime, Ryde))
         model.unsupportedChipsShown(listOf(Ryde))
         model.unsupportedChipsShown(listOf(Lime, Ryde))
@@ -336,6 +342,7 @@ class ScooterUnsupportedProvidersTest {
         // A new app start counts them again.
         val again = RecordingAnalytics()
         val restarted = makeController(StubScooterAPI(ScooterResponse(vehicles = emptyList())), analytics = again)
+        restarted.updateViewport(umea, zoom = 16)
         restarted.unsupportedChipsShown(listOf(Ryde))
         assertEquals(listOf("ryde"), again.events.filter { it.name == "unsupported_view" }.map { it.provider })
     }

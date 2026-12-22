@@ -322,6 +322,12 @@ class ScooterNotYetBrandsTest {
         val model = loaded(ScooterResponse(vehicles = emptyList(), meta = meta(notYet = listOf(lime, trott))), umea, analytics)
         val before = analytics.events.size
 
+        // Zoomed out to the city totals, the dock lists a whole country's: none is counted.
+        model.updateViewport(umea, zoom = 10)
+        model.notYetChipsShown(listOf(lime, trott))
+        assertTrue(analytics.events.drop(before).none { it.name?.endsWith("_view") == true })
+        model.updateViewport(umea, zoom = 16)
+
         model.notYetChipsShown(listOf(lime, trott))
         model.notYetChipsShown(listOf(trott))
         model.notYetChipsShown(listOf(lime, trott))
@@ -348,6 +354,7 @@ class ScooterNotYetBrandsTest {
         // A new app start counts them again.
         val again = RecordingAnalytics()
         val restarted = makeController(StubScooterAPI(ScooterResponse(vehicles = emptyList())), analytics = again)
+        restarted.updateViewport(umea, zoom = 16)
         restarted.notYetChipsShown(listOf(trott))
         assertEquals(listOf("trott"), again.events.filter { it.name == "not_yet_view" }.map { it.provider })
     }

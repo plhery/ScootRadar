@@ -256,6 +256,12 @@ read-only data source as the returning riders', and shows counts only.
   scooters come back, as taps per client (web, iPhone, Android), as sessions and as a share of
   the sessions shown; the apps' rows are 0 until their next releases.
 
+  From 22 December 2026 on the website, and in the apps from their next releases, the `*_view`
+  of these three rows counts a chip only over a town or a street, not over the city totals
+  (zoom 10 and further out, where the map draws a count per city): a view of half a country
+  showed the chips of all its towns to someone who had yet to pick one. The figures shown
+  before that day are higher for the same visits, and the shares tapped lower.
+
 - **Brands from the live catalog** (docs/live-catalog.md: the brands the iPhone and Android
   apps learn from scootradar.com/catalog/v1.json rather than were built with, from release
   1.5.12), one row a brand, the most tapped first. Shown: `vehicle_select` and `station_select`

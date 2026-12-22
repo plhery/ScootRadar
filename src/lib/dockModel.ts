@@ -5,6 +5,7 @@ import { deviceTime } from '@/lib/dataExpiry';
 import { providerHealth, providersDownNotice, type ProviderHealth } from '@/lib/dataHealth';
 import { viewportContainsPoint, type MapViewport } from '@/lib/geo';
 import { failureReasonKey, type LoadFailure, type MapMaintenance } from '@/lib/loadFailure';
+import { CITY_OVERVIEW_MAX_ZOOM } from '@/lib/mapCoverage';
 import {
   nothingToShow,
   type FilterSummaryPart,
@@ -207,6 +208,19 @@ export function dockChips({ viewportProviders, providerCounts, enabledProviders,
       ...notYet,
     ],
   };
+}
+
+/**
+ * The use counters of the greyed chips the dock shows, as "event:provider", each counted once a visit: departed_view of a
+ * provider gone from here (👋), on_break_view of one on a break (☃️), not_yet_view of a brand not shown yet and
+ * unsupported_view of a provider no longer shown. None over the city totals, where the dock lists those of a whole
+ * country, which nobody there looked for: with those, the counters said how often the map was zoomed out.
+ */
+export function greyedChipViews(chips: DockChips | null, zoom: number): string[] {
+  if (!chips || zoom <= CITY_OVERVIEW_MAX_ZOOM) return [];
+  return chips.providers.filter(chip => chip.away || chip.notYet || chip.unsupported)
+    .map(chip => `${chip.away ? (chip.away.kind === 'departed' ? 'departed_view' : 'on_break_view')
+      : chip.notYet ? 'not_yet_view' : 'unsupported_view'}:${chip.provider}`);
 }
 
 export type DockStatus =

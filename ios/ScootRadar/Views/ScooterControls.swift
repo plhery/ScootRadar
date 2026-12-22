@@ -556,7 +556,7 @@ struct ScooterControlDock: View {
                     UnshownProviderChip(name: brand.name, accessibilityLabel: brand.accessibilityLabel) {
                         model.explainNotYet(brand)
                     }
-                    .onAppear { model.noteNotYetChipShown(brand) }
+                    .onChange(of: model.countsGreyedChips, initial: true) { model.noteNotYetChipShown(brand) }
                 }
             }
             .animation(
@@ -578,12 +578,12 @@ struct ScooterControlDock: View {
             UnshownProviderChip(name: entry.provider.name, accessibilityLabel: away.accessibilityLabel, emoji: away.emoji) {
                 model.explainAway(away)
             }
-            .onAppear { model.noteAwayChipShown(away) }
+            .onChange(of: model.countsGreyedChips, initial: true) { model.noteAwayChipShown(away) }
         } else if entry.isUnsupported {
             UnshownProviderChip(name: entry.provider.name, accessibilityLabel: entry.unsupportedLabel) {
                 model.explainUnsupported(entry.provider)
             }
-            .onAppear { model.noteUnsupportedChipShown(entry.provider) }
+            .onChange(of: model.countsGreyedChips, initial: true) { model.noteUnsupportedChipShown(entry.provider) }
         } else {
             sharingProviderChip(entry)
         }
@@ -632,12 +632,12 @@ struct ScooterControlDock: View {
                     ) {
                         model.explainAway(away)
                     }
-                    .onAppear { model.noteAwayChipShown(away) }
+                    .onChange(of: model.countsGreyedChips, initial: true) { model.noteAwayChipShown(away) }
                 } else if entry.isUnsupported {
                     UnshownProviderListRow(name: entry.provider.name, accessibilityLabel: entry.unsupportedLabel) {
                         model.explainUnsupported(entry.provider)
                     }
-                    .onAppear { model.noteUnsupportedChipShown(entry.provider) }
+                    .onChange(of: model.countsGreyedChips, initial: true) { model.noteUnsupportedChipShown(entry.provider) }
                 } else {
                     providerListRow(entry)
                 }
@@ -647,7 +647,7 @@ struct ScooterControlDock: View {
                 UnshownProviderListRow(name: brand.name, accessibilityLabel: brand.accessibilityLabel) {
                     model.explainNotYet(brand)
                 }
-                .onAppear { model.noteNotYetChipShown(brand) }
+                .onChange(of: model.countsGreyedChips, initial: true) { model.noteNotYetChipShown(brand) }
             }
         }
         .animation(

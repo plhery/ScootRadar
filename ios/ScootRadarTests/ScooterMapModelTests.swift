@@ -8217,6 +8217,14 @@ extension ScooterMapModelTests {
         defer { ScooterAnalytics.shared.dataObserver = nil }
         let model = makeModel(api: StubScooterAPI(response: ScooterResponse(vehicles: [])))
 
+        // Zoomed out to the city totals, the dock lists a whole country's: none is counted.
+        model.updateViewport(zurichRegion, zoom: 10)
+        model.noteUnsupportedChipShown(.ryde)
+        XCTAssertFalse(model.countsGreyedChips)
+        XCTAssertTrue(events.isEmpty)
+
+        model.updateViewport(zurichRegion, zoom: 16)
+        XCTAssertTrue(model.countsGreyedChips)
         model.noteUnsupportedChipShown(.ryde)
         model.noteUnsupportedChipShown(.ryde)
         model.noteUnsupportedChipShown(.bird)
@@ -8494,6 +8502,11 @@ extension ScooterMapModelTests {
         defer { ScooterAnalytics.shared.dataObserver = nil }
         let model = makeModel(api: StubScooterAPI(response: ScooterResponse(vehicles: [])))
 
+        model.updateViewport(zurichRegion, zoom: 10)
+        model.noteNotYetChipShown(trott)
+        XCTAssertTrue(events.isEmpty)
+
+        model.updateViewport(zurichRegion, zoom: 16)
         model.noteNotYetChipShown(trott)
         model.noteNotYetChipShown(trott)
         model.noteNotYetChipShown(ScooterNotYetBrand(id: "lime", name: "Lime"))
@@ -8788,6 +8801,11 @@ extension ScooterMapModelTests {
             provider: .bird, city: "Bloomington, IN", reason: .onBreak(back: "2027-03-15", untilClear: false)
         )
 
+        model.updateViewport(zurichRegion, zoom: 10)
+        model.noteAwayChipShown(birdLeft)
+        XCTAssertTrue(events.isEmpty)
+
+        model.updateViewport(zurichRegion, zoom: 16)
         model.noteAwayChipShown(birdLeft)
         model.noteAwayChipShown(birdLeft)
         model.noteAwayChipShown(spinLeft)

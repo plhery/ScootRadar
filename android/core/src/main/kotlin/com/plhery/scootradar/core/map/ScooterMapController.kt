@@ -1481,11 +1481,18 @@ class ScooterMapController(
     }
 
     /**
+     * Whether the dock's greyed chips are counted as shown at this zoom: not over the city totals, where it lists those of
+     * a whole country, which nobody there looked for, as on the iPhone and the website.
+     */
+    fun countsGreyedChips(zoom: Int = viewportZoom.value): Boolean = zoom > ScooterClusteringPolicy.maximumOverviewZoom
+
+    /**
      * The dock shows the greyed chips of these providers, which ScootRadar no longer shows here
      * ([unsupportedProviders]): each is counted the first time this launch shows it (unsupported_view, with the
      * provider), as the iPhone and the website count theirs.
      */
     fun unsupportedChipsShown(providers: List<ScooterProvider>) {
+        if (!countsGreyedChips()) return
         for (provider in providers) {
             if (unsupportedChipsCounted.add(provider)) analytics?.track("unsupported_view", provider = provider.rawValue)
         }
@@ -1511,6 +1518,7 @@ class ScooterMapController(
      * them.
      */
     fun notYetChipsShown(brands: List<ScooterNotYetBrand>) {
+        if (!countsGreyedChips()) return
         for (brand in brands) {
             if (notYetChipsCounted.add(brand.id)) analytics?.track("not_yet_view", provider = brand.id)
         }
@@ -1536,6 +1544,7 @@ class ScooterMapController(
      * them.
      */
     fun awayChipsShown(away: List<ScooterProviderAway>) {
+        if (!countsGreyedChips()) return
         for (entry in away) {
             if (!awayChipsCounted.add(entry.viewEvent to entry.provider)) continue
             analytics?.track(entry.viewEvent, provider = entry.provider.rawValue)

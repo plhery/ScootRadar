@@ -402,7 +402,7 @@ private fun DockContent(controller: ScooterMapController, content: ScooterDockCo
  * The providers: chips side by side in a phone's dock, and in the panel of a large window a list. The grey ones of
  * providers no longer shown here, of the brands of [notYet] not shown here yet, and of providers gone from here or on a
  * break, are counted as they come, each once an app start (`unsupported_view`, `not_yet_view`, `departed_view`,
- * `on_break_view`).
+ * `on_break_view`), over the city totals none.
  */
 @Composable
 private fun ProviderFilters(
@@ -412,14 +412,16 @@ private fun ProviderFilters(
     layout: ScooterChromeLayout,
 ) {
     val unsupported = chips.mapNotNull { entry -> entry.provider.takeIf { entry.isUnsupported } }
-    LaunchedEffect(controller, unsupported) {
+    // Asked again as the map passes the city totals, over which none is counted.
+    val counts = controller.countsGreyedChips(controller.viewportZoom.collectAsState().value)
+    LaunchedEffect(controller, unsupported, counts) {
         if (unsupported.isNotEmpty()) controller.unsupportedChipsShown(unsupported)
     }
-    LaunchedEffect(controller, notYet) {
+    LaunchedEffect(controller, notYet, counts) {
         if (notYet.isNotEmpty()) controller.notYetChipsShown(notYet)
     }
     val away = chips.mapNotNull { it.away }
-    LaunchedEffect(controller, away) {
+    LaunchedEffect(controller, away, counts) {
         if (away.isNotEmpty()) controller.awayChipsShown(away)
     }
     when (layout) {

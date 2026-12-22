@@ -46,7 +46,7 @@ import {
 } from '@/lib/clientParams';
 import { nearestCoveredCities, type NearbyCoveredCity } from '@/lib/coveredCities';
 import { providerForFailedSource, providerHealth, providersInView } from '@/lib/dataHealth';
-import { dockIssue, dockModel, originInViewport, providersAway, type DockInput, type UnshownProvider } from '@/lib/dockModel';
+import { dockIssue, dockModel, greyedChipViews, originInViewport, providersAway, type DockInput, type UnshownProvider } from '@/lib/dockModel';
 import { activeCurfew } from '@/lib/rentalCurfews';
 import { ruleInForce, ruleShape, ruleZonesInView, visibleRules } from '@/lib/ruleZones';
 import { useI18n } from '@/lib/i18n';
@@ -1141,13 +1141,8 @@ export default function Home() {
     unfilteredCount,
   };
   const dock = dockModel(dockInput);
-  // Each greyed chip counted once a visit, when the dock first shows it: unsupported_view of a provider no longer shown,
-  // not_yet_view of a brand not shown yet, departed_view of one gone from here (👋), on_break_view of one on a break (☃️).
-  const unsupportedShown = dock.kind === 'summary' && !searchExpanded
-    ? dock.chips?.providers.filter(chip => chip.unsupported || chip.notYet || chip.away)
-      .map(chip => `${chip.away ? (chip.away.kind === 'departed' ? 'departed_view' : 'on_break_view')
-        : chip.notYet ? 'not_yet_view' : 'unsupported_view'}:${chip.provider}`).join(',') ?? ''
-    : '';
+  // Each greyed chip counted once a visit, when the dock first shows it past the city totals.
+  const unsupportedShown = dock.kind === 'summary' && !searchExpanded ? greyedChipViews(dock.chips, viewportZoom).join(',') : '';
   const unsupportedCounted = useRef(new Set<string>());
   useEffect(() => {
     for (const shown of unsupportedShown ? unsupportedShown.split(',') : []) {

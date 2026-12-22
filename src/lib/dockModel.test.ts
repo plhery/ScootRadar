@@ -7,6 +7,7 @@ import {
   dockIssue,
   dockModel,
   formatCoverageCity,
+  greyedChipViews,
   originInViewport,
   providersAway,
   unshownLabel,
@@ -1029,6 +1030,16 @@ describe('providers gone from here or on a seasonal break (meta.departed, meta.o
       selected: false, down: false, unsupported: false, notYet: false, away: bird[0], faded: null }]);
     // Beside providers that are shown, the chip says it: no notice.
     expect(notices).toEqual([]);
+  });
+
+  it('counts each greyed chip as shown by what it says, past the city totals only, and none of the providers shown', () => {
+    const resting = providersAway({ departed: [left], onBreak: [{ provider: 'spin', city: 'Zürich', back: '2027-03-15' }], present: new Set() });
+    const { chips } = summary({ awayProviders: resting, unsupportedProviders: ['ryde'], notYetBrands: [{ id: 'trott', name: 'Trott’' }] });
+    expect(greyedChipViews(chips, 11)).toEqual(['departed_view:bird', 'on_break_view:spin', 'unsupported_view:ryde', 'not_yet_view:trott']);
+    expect(greyedChipViews(chips, 10)).toEqual([]);
+    expect(greyedChipViews(chips, 5)).toEqual([]);
+    expect(greyedChipViews(summary().chips, 16)).toEqual([]);
+    expect(greyedChipViews(null, 16)).toEqual([]);
   });
 
   it('says it has left where it alone ran, with its town, not the card of a place outside coverage', () => {
