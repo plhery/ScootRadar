@@ -6,7 +6,7 @@ Weet hoe ver het is
 De afstand en hoeveel minuten het te voet is, vanaf waar je staat of vanaf een adres dat je opzoekt. ‘Route’ tekent de weg te voet op de kaart en volgt je terwijl je loopt.
 
 Sla de lege over
-Het batterijniveau en het resterende bereik, als de aanbieder die publiceert. Stel een minimum in en de kaart houdt alleen de deelsteps over die het halen.
+Het batterijniveau en het resterende bereik, als de aanbieder die publiceert. Stel een minimumbereik in en de kaart houdt alleen de deelsteps over die het halen.
 
 De prijs, voor je opstapt
 Een schatting op basis van de gepubliceerde tarieven van de aanbieder, voor een rit van 5 tot 30 minuten, met het gratis ontgrendelen en de gratis minuten van je passes meegerekend. De eindprijs zie je in de app van de aanbieder.

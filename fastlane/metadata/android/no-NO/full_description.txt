@@ -6,7 +6,7 @@ Vit hvor langt det er
 Avstand og gangtid fra der du står, eller fra en adresse du søker opp. «Veibeskrivelse» tegner ruten til fots på kartet og følger deg mens du går.
 
 Styr unna tomme batterier
-Batteri og gjenværende rekkevidde, der operatøren publiserer dem. Velg et minimum, så viser kartet bare elsparkesyklene som når det.
+Batteri og gjenværende rekkevidde, der operatøren publiserer dem. Velg en minste rekkevidde, så viser kartet bare elsparkesyklene som når det.
 
 Prisen, før du bestemmer deg
 Et anslag ut fra operatørens publiserte priser for en tur på 5 til 30 minutter, med gratis opplåsing og gratisminutter fra passene dine regnet med. Operatørens app viser endelig pris.

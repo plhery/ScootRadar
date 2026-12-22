@@ -6,7 +6,7 @@ Know the walk
 Distance and walking time from where you stand, or from an address you look up. Directions draws the way on foot on the map and follows you as you walk.
 
 Skip the flat ones
-Battery and remaining range, where the operator publishes them. Set a minimum and the map keeps only the scooters that reach it.
+Battery and remaining range, where the operator publishes them. Set a minimum range and the map keeps only the scooters that reach it.
 
 Price before you commit
 An estimate from the operator's published rates for a ride of 5 to 30 minutes, with the free unlocks and free minutes of your passes taken into account. The operator's app shows the final price.

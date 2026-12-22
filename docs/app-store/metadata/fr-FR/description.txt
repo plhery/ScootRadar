@@ -6,7 +6,7 @@ SACHEZ JUSQU’OÙ MARCHER
 La distance et le temps de marche depuis votre position, ou depuis une adresse que vous avez cherchée. « Itinéraire » trace le chemin à pied sur la carte et vous suit pendant que vous marchez.
 
 ÉCARTEZ LES BATTERIES À PLAT
-La batterie et l’autonomie restante, quand l’opérateur les publie. Fixez un minimum et la carte ne garde que les trottinettes qui l’atteignent.
+La batterie et l’autonomie restante, quand l’opérateur les publie. Fixez une autonomie minimale et la carte ne garde que les trottinettes qui l’atteignent.
 
 LE PRIX, AVANT DE VOUS DÉCIDER
 Une estimation d’après les tarifs publiés par l’opérateur, pour un trajet de 5 à 30 minutes, qui tient compte des déverrouillages gratuits et des minutes gratuites de vos pass. Le prix final est celui qu’affiche l’app de l’opérateur.
