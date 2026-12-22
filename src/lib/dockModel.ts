@@ -395,9 +395,11 @@ export interface DockInput {
   unfilteredCount: number | null;
   /** Scooters chosen in a town of bikes alone, as Paris (nothingToShow.ts): the card offers its bikes. */
   bikesHere?: boolean;
+  /** Bikes alone chosen in a town of scooters where no app rents bikes (nothingToShow.ts): it has no bikes, not no data. */
+  scootersHere?: boolean;
   /**
-   * With Scooters chosen, while the catalogs that would say so are still loading: the map is not yet said to have no
-   * data here, with cities elsewhere, over a town of bikes alone.
+   * With Scooters or Bikes alone chosen, while the catalogs that would say so are still loading: the map is not yet said
+   * to have no data here, with cities elsewhere, over a town of bikes alone or one of scooters alone.
    */
   catalogsComing?: boolean;
   /** False with Parking spots turned off in the filters: the bays are not shown, nor any notice of them. */

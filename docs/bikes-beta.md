@@ -39,7 +39,9 @@ is refused (400, "Unknown vehicle type").
 - Night bans and seasonal pauses (`data/rental-curfews.json`, `seasonalPauses.ts`) are scooter rules: the apps
   say nothing of them to a reader asking for bikes alone. The cache reads, awaits, counts and names as failed the
   bikes a feed rents on through its scooters' pause, as Lime's in Mississauga (`bikesRunInPause`); a feed of bikes
-  alone has its own pause. Zones and parking stay as they are, the operator's.
+  alone has its own pause. Zones and parking stay as they are in the answer, the operator's; with bikes alone the
+  maps leave out the bays of the apps that rent none ("Bikes alone" below).
+- With bikes alone asked for, `meta.availableProviders` names the apps that rent bikes in the view ("Bikes alone").
 - A bike docked at a station is counted at its station where the feed's stations are drawn (`bikeStations` in the
   catalogs, "Stations" below), and shown as a free bike at its spot everywhere else; one at a station that is not
   renting is left out.
@@ -184,7 +186,8 @@ The same on the web, the iPhone and Android:
    `disabled-providers`); a device that kept one list before starts with its providers off for bikes too, and the
    apps save the bikes' list from the first change of either. The dock's All chip is selected only while every
    provider in view is on for both types.
-   Zones and parking bays follow the chosen type's ticks, or either's with Both; bike stations follow the bikes'.
+   Zones and parking bays follow the chosen type's ticks, or either's with Both, and with Bikes alone the bays are only
+   those of the apps that rent bikes in the town ("Bikes alone" below); bike stations follow the bikes'.
    The chips on the map and the desktop legend act on the chosen type's ticks, or on both with Both. The groups'
    counts come from `ScooterCluster.bikeProviders` (The API).
 10. **Cargo bikes** (the website from 17 December 2026, the apps from the release after 1.5.12): a cargo bike's card
@@ -192,6 +195,52 @@ The same on the web, the iPhone and Android:
     says so too ("nextbike cargo bike"); its battery, range and "Pedal bike" are as any bike's. A station's card counts
     them after the electric ones: "2 cargo bikes among them". Markers look as any bike's, and no filter picks them.
     `vehicle_select`, `station_select` and `rental_open` carry `cargo` (docs/analytics.md, "Feature use").
+
+### Bikes alone
+
+With Bikes alone chosen, the dock, the Filters and the map's parking bays leave out the apps that rent no bikes in the
+town (Desk [796], chosen on 22 December 2026): Oslo listed "Oslo Bysykkel 39, Bolt 0, Voi 0, Ryde 0" with Voi's and
+Ryde's parking bays all over it, and now lists Oslo Bysykkel alone. An app that rents both stays, with its bays. With
+Scooters or Both nothing changes, and the no-riding and slow zones are the same in every case. On the website from that
+day, in the iPhone and Android apps from their next releases.
+
+**Which apps rent bikes where** is `data/app-bikes.json`, never what a feed lists at the moment, so that an app whose
+bikes are all away for an hour, or whose feed is empty, stays:
+
+- `with`: the feeds of scooters whose app has listed bikes of its own in the town: at least 3 at once, and at least one
+  for a hundred of its scooters. Fewer are strays: Ryde's 12 in Oslo beside 4,680 scooters were Bærum's, over the border.
+  An app once in `with` stays in it: all of Ryde's 326 in Bærum on 7 December were put away for the winter by the 15th.
+- `without`: those with scooters and no bikes in all that time. Only these are left out.
+- A feed in neither is not known, and its app is listed: one that listed nothing at all, one added since, LUUP's and
+  BinBin's, whose readers see no kind.
+- `swissWithout`: for each Swiss town, whose feeds are the operators' for the whole country, those of its operators
+  without bikes in it.
+
+A Lime market goes by its own id, without the number of its refresh groups. An app with a bike in view, a faded one too,
+is listed whatever the file says, and the feeds of bikes alone (`bikesOnly`) always are. Where no app of the town rents
+bikes, as in Bergen, the dock says "No bikes here right now", not that ScootRadar has no data there. The website reads
+the lists from `src/generated/appBikes.ts` (`appRentsBikes`, src/lib/catalogCoverage.ts), so does the cache for
+`meta.availableProviders`.
+
+The file was made on 22 December 2026 from the most bikes and the most scooters each feed listed in the 16 days that
+Prometheus keeps (`scootradar_feed_bikes`, `scootradar_feed_vehicles`), and from three things those can't tell. Lime's
+e-bikes are read only where somebody looks for them, so its 107 towns that showed fewer than three were asked for them at
+their centre that evening, and those where a part of the answer was missing once more. The Swiss
+towns were counted from the cache's own answers. And JET's reader keeps scooters alone, while its map lists e-bikes in
+eleven towns: those are in `with`.
+
+**Bring it up to date** when towns were added, and in spring, when the operators bring bikes back: save Prometheus's
+answers to `max_over_time(scootradar_feed_bikes{job="scootradar-cache"}[15d])` and the same of
+`scootradar_feed_vehicles`, then
+
+```sh
+node scripts/update-app-bikes.mjs bikes.json scooters.json          # what would change
+node scripts/update-app-bikes.mjs bikes.json scooters.json --write
+npm run generate:providers
+```
+
+It never puts a Lime market among those without: ask its map for bikes first, then write it in by hand. A feed gone from
+the catalogs leaves the file with the same command; `npm run check:providers` names one left behind.
 
 ### The strings both native apps share
 

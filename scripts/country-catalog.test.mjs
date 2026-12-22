@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
-  bikesOnlyProblem, binbinAreasProblem, birdAreasProblem, catalogSystems, cityKm, coverageAreas, countryCreditLinks, curfewZoneProblem, headerText, scooterCities, seasonalProblem, swissCatalogProblem, swiftCityFeeds, swiftCityPauses,
-  swiftCountries, timeZoneProblem, townOutlinesProblem, typescriptCatalogs, typescriptCountries, validateCityWidths, validateCountries,
+  appBikesProblem, bikesOnlyProblem, binbinAreasProblem, birdAreasProblem, catalogSystems, cityKm, coverageAreas, countryCreditLinks, curfewZoneProblem, headerText, scooterCities, seasonalProblem, swissCatalogProblem, swiftCityFeeds, swiftCityPauses,
+  swiftCountries, systemsWithBikes, timeZoneProblem, townOutlinesProblem, typescriptCatalogs, typescriptCountries, validateCityWidths, validateCountries,
 } from './country-catalog.mjs';
 import { limeGridGroups } from '../src/lib/limeGrid';
 import { isAppMapSystem } from '../src/lib/regionalScooterSystems';
@@ -590,6 +590,25 @@ describe('the countries of data/countries.json', () => {
       { provider: 'lime', bounds: tile(1, 3) },
       { provider: 'lime', bounds: tile(1, 4) },
     ]);
+  });
+});
+
+describe('data/app-bikes.json', () => {
+  const systems = [{ id: 'voi_no_oslo' }, { id: 'ryde_no_baerum' }, { id: 'new_no_town' },
+    { id: 'lime_no_app_bergen_000', limeMapTiles: [] }, { id: 'lime_no_app_bergen_001', limeMapTiles: [] }];
+  const towns = [{ id: 'ch:zurich', providers: ['bolt', 'lime'] }];
+  const file = { with: ['ryde_no_baerum'], without: ['voi_no_oslo', 'lime_no_app_bergen'], swissWithout: { 'ch:zurich': ['bolt'] } };
+
+  it('leaves out of the feeds with bikes those known to list none, a Lime market whole, and keeps those not known', () => {
+    expect(systemsWithBikes(systems, file).map(system => system.id)).toEqual(['ryde_no_baerum', 'new_no_town']);
+  });
+
+  it('names feeds and Swiss towns that exist, once each', () => {
+    expect(appBikesProblem(file, systems, towns)).toBeNull();
+    expect(appBikesProblem({ ...file, without: ['voi_no_gone'] }, systems, towns)).toMatch(/voi_no_gone is no feed of scooters/);
+    expect(appBikesProblem({ ...file, without: ['ryde_no_baerum'] }, systems, towns)).toMatch(/ryde_no_baerum is listed twice/);
+    expect(appBikesProblem({ ...file, swissWithout: { 'ch:chur': [] } }, systems, towns)).toMatch(/ch:chur is no Swiss town/);
+    expect(appBikesProblem({ ...file, swissWithout: { 'ch:zurich': ['voi'] } }, systems, towns)).toMatch(/voi is not in ch:zurich/);
   });
 });
 

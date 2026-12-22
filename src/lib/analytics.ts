@@ -23,7 +23,10 @@ export type AnalyticsEvent =
   // A provider ScootRadar no longer shows in the view (data/unsupported-providers.json): its greyed chip shown, once
   // a visit for each provider, and tapped for why, each time; with the provider.
   | 'unsupported_view' | 'unsupported_open' | 'not_yet_view' | 'not_yet_open'
-  | 'departed_view' | 'departed_open' | 'on_break_view' | 'on_break_open';
+  | 'departed_view' | 'departed_open' | 'on_break_view' | 'on_break_open'
+  // The map showing bikes alone over a town, once each time they are chosen or it opens with them, with how many of the
+  // town's apps that hides, those renting no bikes there (docs/bikes-beta.md, "Bikes alone"): `count`.
+  | 'bikes_only_view';
 export interface AnalyticsData {
   provider?: string; enabled?: boolean; source?: 'quick' | 'filters';
   value?: number; count?: number; result?: string; style?: string;

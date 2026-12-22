@@ -262,6 +262,35 @@ export function coverageAreas(systems) {
   return areas.map(({ provider, bounds }) => ({ provider, bounds }));
 }
 
+/** The id data/app-bikes.json has a feed of scooters by: a Lime market's refresh groups by the market, any other its own. */
+const appBikesId = system => (system.limeMapTiles ? system.id.replace(/_\d+$/, '') : system.id);
+
+/**
+ * The feeds of scooters whose app is listed with bikes alone chosen, by data/app-bikes.json (docs/bikes-beta.md, "Bikes
+ * alone"): all but those known to list none, as appRentsBikes on the web.
+ */
+export function systemsWithBikes(systems, appBikes) {
+  const without = new Set(appBikes.without);
+  return systems.filter(system => !without.has(appBikesId(system)));
+}
+
+/** Why data/app-bikes.json does not fit the catalogs, or null: a feed or a Swiss town it names must be there, once. */
+export function appBikesProblem(appBikes, systems, swissAreas) {
+  const ids = new Set(systems.map(appBikesId)), seen = new Set();
+  for (const id of [...appBikes.with, ...appBikes.without]) {
+    if (!ids.has(id)) return `data/app-bikes.json: ${id} is no feed of scooters`;
+    if (seen.has(id)) return `data/app-bikes.json: ${id} is listed twice`;
+    seen.add(id);
+  }
+  const towns = new Map(swissAreas.map(area => [area.id, area.providers]));
+  for (const [town, providers] of Object.entries(appBikes.swissWithout)) {
+    if (!towns.has(town)) return `data/app-bikes.json: ${town} is no Swiss town`;
+    const other = providers.find(provider => !towns.get(town).includes(provider));
+    if (other) return `data/app-bikes.json: ${other} is not in ${town}`;
+  }
+  return null;
+}
+
 /** The feeds argument of a city's ScooterCity in Swift, after its pauses; none for a Swiss one. */
 export function swiftCityFeeds(city) {
   if (!city.feeds?.length) return '';

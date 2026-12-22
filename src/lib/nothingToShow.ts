@@ -105,6 +105,11 @@ export interface NothingToShowInput extends FilterState {
    */
   bikesHere?: boolean;
   /**
+   * Bikes alone chosen where scooter providers run but none that rents bikes, so that viewportProviders names none: the
+   * view is covered, and only has no bikes.
+   */
+  scootersHere?: boolean;
+  /**
    * Providers that run in the view but ScootRadar no longer shows there (unsupportedProviders.ts): with none other
    * the view is not outside coverage, its riders are told why it is empty.
    */
@@ -130,7 +135,7 @@ export type NothingToShow =
   | { kind: 'unsupported' }
   /** hiddenCount is null when it is not known. */
   | { kind: 'filtersHideAll'; hiddenCount: number | null; summary: FilterSummaryPart[] }
-  /** A covered area that has no scooters at the moment. */
+  /** A covered area that has no scooters at the moment, or with bikes alone chosen no bikes. */
   | { kind: 'empty' };
 
 /**
@@ -147,6 +152,7 @@ export function nothingToShow(input: NothingToShowInput): NothingToShow | null {
       return { kind: 'unsupported' };
     }
     if (input.bikesHere) return { kind: 'bikesHere' };
+    if (input.scootersHere) return { kind: 'empty' };
     return {
       kind: 'outsideCoverage',
       cities: input.viewportCenter ? nearestCoveredCities(input.viewportCenter, COVERAGE_CITY_COUNT) : [],

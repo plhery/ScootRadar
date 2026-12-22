@@ -183,6 +183,11 @@ describe('nothingToShow', () => {
       .toEqual({ kind: 'outsideCoverage', cities: [] });
   });
 
+  it('is covered without bikes where scooters alone run, with Bikes alone chosen', () => {
+    expect(nothingToShow(input({ viewportProviders: [], scootersHere: true }))).toEqual({ kind: 'empty' });
+    expect(nothingToShow(input({ viewportProviders: [], scootersHere: true, loading: 'load' }))).toBeNull();
+  });
+
   it('blames the filters with the number they hide', () => {
     expect(nothingToShow(input({ enabledProviders: new Set(['lime']), minRange: 6000, unfilteredCount: 26 }))).toEqual({
       kind: 'filtersHideAll',

@@ -622,6 +622,12 @@ describe('dock cards', () => {
     expect(model).toEqual({ kind: 'bikesHere', title: { key: 'bikesHere.title' }, body: { key: 'bikesHere.body' }, action: { key: 'bikesHere.action' } });
   });
 
+  it('says a town of scooters alone has no bikes, with Bikes alone chosen, rather than no data', () => {
+    const alone = { count: 0, providerCounts: {}, viewportProviders: [], unfilteredCount: 0, viewportCenter: [60.392, 5.323] as [number, number] };
+    expect(dockModel(input({ ...alone, scootersHere: true }))).toMatchObject({ kind: 'summary', hint: { kind: 'empty' }, notices: [] });
+    expect(dockModel(input(alone)).kind).toBe('outsideCoverage');
+  });
+
   it('shows the closest cities outside coverage, with whole kilometres', () => {
     const model = dockModel(input({ count: 0, providerCounts: {}, viewportProviders: [], viewportCenter: LUNGERN, unfilteredCount: 0 }));
     expect(model).toMatchObject({

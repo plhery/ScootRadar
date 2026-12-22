@@ -2267,6 +2267,11 @@ hold none but paused feeds, and can end the same way.
   `src/guides/en/e-scooters-lisbon.ts`) and the Portuguese guide. If a feed
   still lists scooters just outside the municipality, narrow its bounds
   instead.
+- **15 January 2027, and again in April:** which apps rent bikes where
+  (`data/app-bikes.json`, docs/bikes-beta.md, "Bikes alone"). Run
+  `scripts/update-app-bikes.mjs` on two weeks of the metrics, so that the
+  towns added since, and those whose bikes come back in spring, are listed
+  with Bikes chosen as they should be.
 - **15 January 2027:** Dott Jeddah (`dott_sa_jeddah`). Dott took its
   scooters off on 27 October 2026, 89 at 15:49 to none at 00:49 Jeddah time,
   and its own feed has listed none since. Read again on 1 December: the

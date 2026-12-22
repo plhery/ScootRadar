@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { SWISS_PROVIDER_KEYS } from '@/generated/providers';
 import { SWISS_SCOOTER_AREAS } from '@/lib/feedCoverage';
-import { swissProvidersForViewport, townAt } from './catalogCoverage';
+import { SWISS_WITHOUT_BIKES, SYSTEMS_WITHOUT_BIKES } from '@/generated/appBikes';
+import { REGIONAL_SCOOTER_SYSTEMS } from '@/lib/regionalScooterSystems';
+import type { VehicleKind } from '@/lib/vehicleKinds';
+import { appRentsBikes, providersForViewport, swissProvidersForViewport, townAt } from './catalogCoverage';
 
 describe('townAt', () => {
   it('names the town whose box holds the point, the smallest where boxes overlap, towns of bikes alone too', () => {
@@ -41,6 +44,52 @@ describe('swissProvidersForViewport', () => {
     for (const area of SWISS_SCOOTER_AREAS) {
       expect(area.providers.length, area.id).toBeGreaterThan(0);
       for (const provider of area.providers) expect(SWISS_PROVIDER_KEYS, area.id).toContain(provider);
+    }
+  });
+});
+
+// Desk [796]: with Bikes alone chosen the map lists the apps that rent bikes in the town (data/app-bikes.json).
+describe('providersForViewport with bikes alone', () => {
+  const view = (lat: number, lng: number, half = 0.01) => ({ south: lat - half, west: lng - half * 1.5, north: lat + half, east: lng + half * 1.5 });
+  const kinds = (...of: VehicleKind[]) => new Set<VehicleKind>(of);
+  const bikes = kinds('bike'), both = kinds('scooter', 'bike');
+  const OSLO = view(59.913, 10.752), BERLIN = view(52.52, 13.405), BERGEN = view(60.392, 5.323);
+
+  it('leaves out the apps that rent scooters alone in the town', () => {
+    expect(providersForViewport(OSLO, bikes)).toEqual(['oslo_bysykkel']);
+    // Dott's scooters stand in Berlin beside Lime's and Voi's scooters and bikes.
+    expect(providersForViewport(BERLIN, bikes)).toEqual(expect.arrayContaining(['lime', 'voi', 'nextbike']));
+    expect(providersForViewport(BERLIN, bikes)).not.toContain('dott');
+    expect(providersForViewport(BERGEN, bikes)).toEqual([]);
+  });
+
+  it('changes nothing with scooters, or both', () => {
+    expect(providersForViewport(OSLO)).toEqual(['bolt', 'voi', 'ryde']);
+    expect(providersForViewport(OSLO, kinds('scooter'))).toEqual(['bolt', 'voi', 'ryde']);
+    expect(providersForViewport(OSLO, both)).toEqual(['bolt', 'voi', 'ryde', 'oslo_bysykkel']);
+    expect(providersForViewport(BERLIN, both)).toContain('dott');
+    expect(swissProvidersForViewport(view(47.3769, 8.5417), both)).toEqual(['bolt', 'dott', 'hopp', 'lime', 'voi', 'publibike']);
+  });
+
+  it('goes by the town in Switzerland too', () => {
+    expect(swissProvidersForViewport(view(47.3769, 8.5417), bikes)).toEqual(['lime', 'voi', 'publibike']);
+    expect(swissProvidersForViewport(view(47.4997, 8.7241), bikes)).toEqual(['voi']);
+    // St. Gallen has Dott alone, with scooters.
+    expect(swissProvidersForViewport(view(47.4239, 9.3748), bikes)).toEqual([]);
+  });
+
+  it('keeps an app nothing is known of, and takes a Lime market\'s refresh groups as one', () => {
+    expect(appRentsBikes({ id: 'a_new_feed' })).toBe(true);
+    const bergen = REGIONAL_SCOOTER_SYSTEMS.filter(system => system.id.startsWith('lime_no_app_bergen'));
+    expect(bergen.length).toBeGreaterThan(0);
+    expect(bergen.some(appRentsBikes)).toBe(false);
+  });
+
+  it('names feeds and Swiss towns of the catalogs only', () => {
+    const ids = new Set(REGIONAL_SCOOTER_SYSTEMS.map(system => system.limeMapTiles ? system.id.replace(/_\d+$/, '') : system.id));
+    expect(SYSTEMS_WITHOUT_BIKES.filter(id => !ids.has(id))).toEqual([]);
+    for (const [town, providers] of Object.entries(SWISS_WITHOUT_BIKES)) {
+      expect(SWISS_SCOOTER_AREAS.find(area => area.id === town)?.providers, town).toEqual(expect.arrayContaining([...providers]));
     }
   });
 });

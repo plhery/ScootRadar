@@ -679,6 +679,48 @@
           }
         }
       ]
+    },
+    {
+      "id": 11,
+      "type": "table",
+      "title": "Bikes alone: how often chosen, and how many apps it hid, by client",
+      "description": "With only Bikes chosen, the map leaves out the apps that rent no bikes in the town, and their parking bays (docs/bikes-beta.md, \"Bikes alone\"; Desk [796]): in Oslo Voi, Bolt and Ryde, so that Oslo Bysykkel stands alone. On the website from 22 December 2026, in the iPhone and Android apps from their next releases. Shown: vehicles_start with result bike, a map opened with Bikes chosen before, and bikes_only_view, a town shown with Bikes alone, once each time it is chosen or the map opens with it, past the city totals. Used: vehicles_filter with result bike, Bikes chosen in Filters or with Show bikes. Apps hidden: how many of the town's apps each such town view left out (bikes_only_view's count, value in the apps), added up, and per town view; 0 where every app rents bikes. The first three columns also count the days before, as Bikes has been in the filters since 29 November 2026. Over the dashboard's time range; riders whose analytics is off are not counted.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "unfollowmonkey-umami"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 75,
+        "w": 24,
+        "h": 7
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          },
+          "decimals": 1
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "unfollowmonkey-umami"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH ev AS (\n  SELECT CASE e.website_id WHEN '6e60b4ab-b4ee-4785-9699-a7f32127b358' THEN 'Web' WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS client,\n         e.event_id, e.session_id, e.event_name,\n         max(d.string_value) FILTER (WHERE d.data_key = 'result') AS result,\n         max(d.number_value) FILTER (WHERE d.data_key IN ('count', 'value')) AS hidden\n  FROM website_event e JOIN event_data d ON d.website_event_id = e.event_id\n  WHERE e.website_id IN ('6e60b4ab-b4ee-4785-9699-a7f32127b358', '72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85')\n    AND e.event_name IN ('vehicles_filter', 'vehicles_start', 'bikes_only_view')\n    AND e.created_at >= $__timeFrom()::timestamptz AND e.created_at < $__timeTo()::timestamptz\n  GROUP BY 1, 2, 3, 4),\nalone AS (SELECT * FROM ev WHERE event_name = 'bikes_only_view' OR result = 'bike'),\nclients(client, label, ord) AS (VALUES ('Web', 'Website', 1), ('iOS', 'iPhone', 2), ('Android', 'Android', 3))\nSELECT c.label AS \"Client\",\n       count(alone.event_id) FILTER (WHERE alone.event_name = 'vehicles_filter') AS \"Bikes alone chosen\",\n       count(alone.event_id) FILTER (WHERE alone.event_name = 'vehicles_start') AS \"Maps opened on Bikes alone\",\n       count(DISTINCT alone.session_id) AS \"Sessions\",\n       count(alone.event_id) FILTER (WHERE alone.event_name = 'bikes_only_view') AS \"Town views with Bikes alone\",\n       coalesce(sum(alone.hidden) FILTER (WHERE alone.event_name = 'bikes_only_view'), 0)::int AS \"Apps hidden\",\n       round(avg(alone.hidden) FILTER (WHERE alone.event_name = 'bikes_only_view'), 1) AS \"Apps hidden per town view\"\nFROM (SELECT client, label, ord FROM clients UNION ALL SELECT NULL, 'Every client', 4) AS c\nLEFT JOIN alone ON alone.client = c.client OR c.client IS NULL\nGROUP BY c.label, c.ord ORDER BY c.ord"
+        }
+      ]
     }
   ]
 }

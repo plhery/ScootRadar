@@ -65,7 +65,7 @@ import { useScooterData, type ScooterDataQuery } from '@/lib/useScooterData';
 import { askFirstScooters, startQuery } from '@/lib/useFirstScooters';
 import { useZoneData, zoneArea, zoneAreaKey } from '@/lib/useZoneData';
 import { groupCityTotals } from '@/lib/clustering';
-import { mapRepresentationsMatch } from '@/lib/mapCoverage';
+import { CITY_OVERVIEW_MAX_ZOOM, mapRepresentationsMatch } from '@/lib/mapCoverage';
 import {
   boundsCenter,
   boundsContainBounds,
@@ -743,13 +743,22 @@ export default function Home() {
     display_name: [searchedPlace.title, searchedPlace.subtitle].filter(Boolean).join(', '),
   }, [searchedPlace]);
 
+  // With Bikes alone chosen, the apps of the view that rent bikes there (Desk [796]): by the catalogs once they are in,
+  // whatever the feeds list at the moment (appRentsBikes), and until then by the answer for the view; and any with a
+  // bike in view, faded ones too. Null with Scooters or Both, where every app of the view is listed.
+  const bikeApps = useMemo<ReadonlySet<string> | null>(() => vehicleMode === 'bike' && viewportBounds
+    ? new Set([...coverage ? coverage.providersForViewport(viewportBounds, modeKinds('bike')) : responseMeta?.availableProviders ?? [],
+      ...viewportData.presentProviders, ...Object.keys(lastSeenData.byProvider)])
+    : null,
+  [coverage, lastSeenData.byProvider, responseMeta?.availableProviders, vehicleMode, viewportBounds, viewportData.presentProviders]);
+
   // Like the scooters: only the bays of the providers switched on, inside the exact viewport, and none with Parking
-  // spots turned off in the filters.
+  // spots turned off in the filters. With Bikes alone chosen, none of an app that rents no bikes here either.
   const visibleParking = useMemo<ParkingLocation[]>(() => {
     if (!parkingOn || !viewportBounds || viewportZoom < PARKING_MIN_ZOOM) return [];
-    return parking.filter(location => shownProviders.has(location.provider) &&
+    return parking.filter(location => shownProviders.has(location.provider) && (!bikeApps || bikeApps.has(location.provider)) &&
       viewportContainsPoint(viewportBounds, location.lat, location.lng));
-  }, [parking, parkingOn, shownProviders, viewportBounds, viewportZoom]);
+  }, [bikeApps, parking, parkingOn, shownProviders, viewportBounds, viewportZoom]);
 
   // A bike station's sign from the zoom where bikes get their initials, as bays, and a docked share's from zoom 16: only
   // of the providers switched on, in view, never with scooters alone (docs/bikes-beta.md, "Stations"), and no app's
@@ -1004,14 +1013,15 @@ export default function Home() {
       present: new Set([...viewportData.presentProviders, ...Object.keys(lastSeenData.byProvider)]) }),
   [lastSeenData.byProvider, responseMeta?.departed, responseMeta?.onBreak, vehicleMode, viewportBounds, viewportData.presentProviders]);
   // The apps that run in the view, by the catalogs once they are in, and until then by the answer for the view; less
-  // those away. Worked out again only when the view or the answer changes: the page renders far more often, and the
-  // catalogs hold hundreds of systems.
+  // those away; with Bikes alone chosen, those that rent bikes there (bikeApps). Worked out again only when the view or
+  // the answer changes: the page renders far more often, and the catalogs hold hundreds of systems.
   const availableProviders = useMemo(() => {
     if (!viewportBounds) return Object.keys(PROVIDERS);
+    if (bikeApps) return [...bikeApps];
     const away = new Set(awayProviders.map(entry => entry.provider));
     return [...new Set([...coverage ? coverage.providersForViewport(viewportBounds, modeKinds(vehicleMode)) : responseMeta?.availableProviders ?? [],
       ...viewportData.presentProviders])].filter(provider => !away.has(provider));
-  }, [awayProviders, coverage, responseMeta?.availableProviders, vehicleMode, viewportBounds, viewportData.presentProviders]);
+  }, [awayProviders, bikeApps, coverage, responseMeta?.availableProviders, vehicleMode, viewportBounds, viewportData.presentProviders]);
   // The providers that run in the view but ScootRadar no longer shows there, as Ryde in Drammen: by the catalogs once
   // they are in, and until then by the answer. Scooters' alone, so none with bikes alone chosen.
   const unsupportedProviders = useMemo(() => vehicleMode === 'bike' || !viewportBounds
@@ -1036,6 +1046,13 @@ export default function Home() {
   const bikesHere = useMemo(() => vehicleMode === 'scooter' && coverage !== null && viewportBounds !== null &&
     coverage.providersForViewport(viewportBounds, modeKinds('bike')).length > 0,
   [coverage, vehicleMode, viewportBounds]);
+  // How many apps of the view Bikes alone leaves out, once the catalogs are in; null with Scooters or Both, and where no
+  // app runs. Where it leaves out all of them, the town has no bikes rather than no data.
+  const appsWithoutBikes = useMemo(() => {
+    if (!bikeApps || !coverage || !viewportBounds) return null;
+    const here = coverage.providersForViewport(viewportBounds, modeKinds('both'));
+    return here.length ? here.filter(provider => !bikeApps.has(provider)).length : null;
+  }, [bikeApps, coverage, viewportBounds]);
   const showBikes = () => { track('vehicles_filter', { result: 'bike' }); chooseSetting('vehicles'); setVehicleMode('bike'); };
   // The Filters sheet's lists of providers: with Scooters or Bikes chosen one, that type's ticks; with Both a group of
   // each (Desk [552], design A), the scooters' as with Scooters chosen, the bikes' of the apps with bikes in view, their
@@ -1127,8 +1144,10 @@ export default function Home() {
     awayProviders,
     viewportCenter,
     bikesHere,
-    // Until the catalogs are in, a town of bikes alone, as Paris, can't be told from one without data.
-    catalogsComing: vehicleMode === 'scooter' && coverage === null && !coverageFailed,
+    scootersHere: (appsWithoutBikes ?? 0) > 0,
+    // Until the catalogs are in, a town of bikes alone, as Paris, can't be told from one without data, nor with Bikes
+    // chosen one whose apps rent scooters alone.
+    catalogsComing: vehicleMode !== 'both' && coverage === null && !coverageFailed,
     parking: parkingOn,
     // Night bans and off seasons are the scooters': with bikes alone the dock says neither.
     curfews: vehicleMode === 'bike' ? [] : rules.curfews,
@@ -1153,6 +1172,18 @@ export default function Home() {
       track(event, { provider });
     }
   }, [unsupportedShown]);
+
+  // Each time the map shows bikes alone over a town, chosen or as it opens, with how many of the town's apps that hides:
+  // once the answer is in, past the city totals.
+  const bikesAloneHides = answersQuery && viewportZoom > CITY_OVERVIEW_MAX_ZOOM ? appsWithoutBikes : null;
+  const bikesAloneCounted = useRef(false);
+  useEffect(() => {
+    if (vehicleMode !== 'bike') bikesAloneCounted.current = false;
+    else if (bikesAloneHides !== null && !bikesAloneCounted.current) {
+      bikesAloneCounted.current = true;
+      track('bikes_only_view', { count: bikesAloneHides });
+    }
+  }, [bikesAloneHides, vehicleMode]);
 
   const openPanel = (panel: 'filters' | 'settings') => {
     track(panel === 'filters' ? 'filters_open' : 'settings_open');

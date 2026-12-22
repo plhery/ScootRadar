@@ -14,7 +14,7 @@ the website's files (`npm run generate:providers`) and checked by `npm run check
 changes with data/providers.json, the countries' catalogs and data/swiss-scooter-areas.json and
 deploys with the website. It is served with the static assets' ETag and
 `Cache-Control: public, max-age=0, must-revalidate`: an app asking again with `If-None-Match`
-gets a 304. About 714 KB, 164 KB compressed.
+gets a 304. About 746 KB, 174 KB compressed.
 
 ```jsonc
 {
@@ -28,8 +28,10 @@ gets a 304. About 714 KB, 164 KB compressed.
      "switzerland": true}          // only on the Swiss operators
   ],
   "matcherOrder": ["bolt_hopp", "…"],  // every key, in the order feed IDs are matched: the longest prefix first
-  "swissAreas": [{"center": [lat, lng], "bounds": [s, w, n, e], "providers": ["bolt", "…"]}],
+  "swissAreas": [{"center": [lat, lng], "bounds": [s, w, n, e], "providers": ["bolt", "lime", "…"],
+                  "bikes": ["lime"]}],                     // since 22 December 2026: those of them that rent bikes there
   "regionalSystems": [["moin", s, w, n, e]],
+  "systemsWithBikes": [0, 3, "…"],  // since 22 December 2026: the rows of regionalSystems, from 0, whose app rents bikes there too
   "bikeAreas": [["nextbike", s, w, n, e]],
   "cities": [{"id": "de:Stralsund", "name": "Stralsund", "countryCode": "DE",  // the country upper-case; anchors' keys lower-case
               "center": [lat, lng], "bounds": [s, w, n, e],
@@ -44,6 +46,11 @@ gets a 304. About 714 KB, 164 KB compressed.
 The sections after `matcherOrder` are those of the Android app's bundled catalog.json, in the same
 shapes, which its parser reads (CatalogData.kt); the iPhone app has them as Swift literals in
 ProviderCatalog.generated.swift.
+
+`bikes` and `systemsWithBikes` say which apps the maps list with Bikes alone chosen
+(docs/bikes-beta.md, "Bikes alone"). Both are optional to an app: one of a file without them lists
+every app of the view, as the apps released before do, which pass over them. A position is counted
+in the file's rows, before the app leaves out those of brands it doesn't know.
 
 Not in it: the night bans (data/rental-curfews.json), the rule zones and the city zones. A brand's
 town with a night ban added after a release gets it with the next release.
@@ -88,6 +95,7 @@ it had, if that one passed):
 - `matcherOrder` lists each provider once;
 - every coordinate is a finite number, every box has south ≤ north and west ≤ east, and every town
   has an id, a name and a two-letter country code;
+- every position in `systemsWithBikes`, where there is one, is a row of `regionalSystems`;
 - there are at least as many towns as the bundled catalog has, less a tenth: a file that lost
   most of its towns is a mistake, not news.
 
