@@ -663,6 +663,13 @@ class ScooterMapController(
     /** The gap before the next request when the data on screen asked for a quick follow-up. */
     private var followUpGap: Double? = null
 
+    /**
+     * Until when a 429 holds the map's requests, for scooters and zones alike, which share the Worker's limit
+     * ([noteRefusal]), and how many came in a row.
+     */
+    private var refusedUntil: Instant? = null
+    private var refusals = 0
+
     /** The last response was refreshing, for this query; its follow-up was already granted. */
     private var followedUpQuery: ScooterFollowUpQuery? = null
     private var vehiclesExpireAt: Instant? = null
@@ -1293,7 +1300,7 @@ class ScooterMapController(
                 attemptGap = followUpGap,
             )
         }
-        if (clock() >= due) {
+        if (clock() >= maxOf(due, refusedUntil ?: due)) {
             // Nobody has touched the map for a while: it stops asking until someone does.
             if (clock().timeIntervalSince(lastInteractionAt) >= refreshPolicy.idlePause) {
                 _isPausedForIdle.value = true
@@ -1349,7 +1356,7 @@ class ScooterMapController(
             lastAttempt = lastAttemptAt,
             attemptGap = followUpGap,
         )
-        val wait = max(0.0, nextAttempt.timeIntervalSince(clock()))
+        val wait = max(0.0, maxOf(nextAttempt, refusedUntil ?: nextAttempt).timeIntervalSince(clock()))
         refreshTimerTask = scope.launch {
             delay(wait.seconds)
             refreshTimerTask = null
@@ -1386,11 +1393,32 @@ class ScooterMapController(
         askAgainForFailedZones()
     }
 
-    /** "Try again" and "Refresh": a manual refresh, fetched at once. */
+    /** "Try again" and "Refresh": a manual refresh, fetched at once, after a refusal too. */
     fun retryLoad() {
         analytics?.track("refresh")
+        refusedUntil = null
         refresh()
     }
+
+    /**
+     * A 429 says this network asked too often: the map asks for nothing more until the wait it names is over, neither by
+     * itself nor as it moves, or the refused minute would go on being asked for.
+     */
+    internal fun noteRefusal(error: Throwable) {
+        if (error !is ScooterAPIError.Refused) return
+        val now = clock()
+        // The scooters' and the zones' of the same moment are one refusal.
+        if (now >= (refusedUntil ?: now)) refusals += 1
+        val until = now.addingTimeInterval(refreshPolicy.refusedGap(error.retryAfter, refusals))
+        refusedUntil = maxOf(until, refusedUntil ?: until)
+    }
+
+    /** What is left of that wait, never more than the longest one, should this device's clock be set back meanwhile. */
+    internal val refusalWait: Duration
+        get() {
+            val left = refusedUntil?.timeIntervalSince(clock()) ?: return Duration.ZERO
+            return left.coerceIn(0.0, refreshPolicy.maximumRetryAfter).seconds
+        }
 
     /** Every provider's scooters and bikes, "All" and Show all. */
     fun showAllProviders() {
@@ -1987,9 +2015,10 @@ class ScooterMapController(
         pendingQueryZoom = zoom
         pendingQueryMinimumRange = requestMinimumRange
         pendingQueryKinds = requestKinds
+        val wait = maxOf(if (debounce) 180.milliseconds else Duration.ZERO, refusalWait)
         fetchTask = scope.launch {
             try {
-                if (debounce) delay(180.milliseconds)
+                if (wait > Duration.ZERO) delay(wait)
                 if (!isActive) return@launch
                 _isLoading.value = true
 
@@ -2009,6 +2038,7 @@ class ScooterMapController(
                         analytics?.track("data_error", result = "request_failed")
                     }
                     lastAttemptAt = clock()
+                    noteRefusal(error)
                     // Asked again quietly while the server is down, when the Worker says.
                     val maintenance = (error as? ScooterAPIError)?.maintenance
                     _maintenance.value = maintenance
@@ -2059,6 +2089,7 @@ class ScooterMapController(
                 _lastSeenProviders.value = lastSeenStatuses(response, receivedAt = receivedAt)
                 lastSuccessAt = receivedAt
                 lastAttemptAt = receivedAt
+                refusals = 0
                 // The server is collecting feeds of this answer again: ask again when it says (followUpMs), at
                 // once while a quick feed is on its way. A server that does not say is asked once more soon, but
                 // only once in a row, unless scooters stand where they were last seen, which its sweeps replace.

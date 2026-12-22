@@ -982,7 +982,11 @@ nothing, and a refused map asked again every 10 seconds and at each pan, so the 
 refused minute went on being asked for: on 16 and 17 November 2026 a home connection
 in Munich was refused 85 and 74 times in bursts of 80 to 100 requests a minute, a map
 loaded 14 times in a row. The iPhone and Android
-apps ask as before. A browser still limited after that date is either two or more
+apps don't count their requests, but builds from 22 December 2026 on wait out a 429 as
+the web map does, for scooters and zones together: as long as its `Retry-After`, 5
+minutes at most, or where it names none, 20 seconds, then twice as long with each
+refusal in a row; "Try again" still asks at once. The builds before ask again every 10
+seconds and at each pan. A browser still limited after that date is either two or more
 devices behind one address or a client that is not our map.
 
 ### Daily check

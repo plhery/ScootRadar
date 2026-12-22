@@ -405,6 +405,39 @@ final class ScooterZonesModelTests: XCTestCase {
         XCTAssertEqual(areas.count, 2)
     }
 
+    /// The Worker counts the scooters and the zones together: one refused, neither is asked for until the wait is over.
+    func testARefusalHoldsTheZonesAndTheScootersAlike() async throws {
+        let api = ZoneStubAPI()
+        await api.setScooterFailure(.refused(retryAfter: 60))
+        let model = makeModel(api: api)
+        model.showsZones = false
+        model.updateViewport(zurich, zoom: 16)
+        let refused = await waitUntil { await api.scootersAsked() == 1 && model.loadIssue != nil && !model.isLoading }
+        XCTAssertTrue(refused)
+        model.showsZones = true
+        try await Task.sleep(for: .milliseconds(500))
+        let areas = await api.zoneAreas()
+        XCTAssertTrue(areas.isEmpty)
+
+        let other = ZoneStubAPI()
+        await other.setFailure(.refused(retryAfter: 60))
+        let moving = makeModel(api: other)
+        moving.showsZones = true
+        moving.updateViewport(zurich, zoom: 16)
+        let zonesRefused = await waitUntil {
+            await other.scootersAsked() == 1 && other.zoneAreas().count == 1 && moving.zoneState == .failed && !moving.isLoading
+        }
+        XCTAssertTrue(zonesRefused)
+        moving.updateViewport(
+            MKCoordinateRegion(center: CLLocationCoordinate2D(latitude: 46.948, longitude: 7.4474), span: zurich.span), zoom: 16
+        )
+        try await Task.sleep(for: .milliseconds(500))
+        let scooters = await other.scootersAsked()
+        XCTAssertEqual(scooters, 1)
+        let zones = await other.zoneAreas()
+        XCTAssertEqual(zones.count, 1)
+    }
+
     /// Each failed load asks again for the zones that failed with it: half a minute without signal used up the three
     /// asks, and back online the scooters came without the zones until the map left the area (Android b99681f1f).
     func testZonesLostOfflineLongerThanThreeRefreshesComeBackWithTheScooters() async throws {

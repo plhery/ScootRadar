@@ -212,6 +212,7 @@ actor ScooterAPI: ScooterAPIClient {
             if (500 ... 599).contains(httpResponse.statusCode), let maintenance = ScooterMaintenance(httpResponse) {
                 throw ScooterAPIError.serverDown(maintenance)
             }
+            if httpResponse.statusCode == 429 { throw ScooterAPIError.refused(retryAfter: httpResponse.retryAfter) }
             throw ScooterAPIError.httpStatus(httpResponse.statusCode)
         }
         return (data, httpResponse)
@@ -269,6 +270,9 @@ enum ScooterAPIError: Error {
     case timedOut
     case invalidResponse
     case httpStatus(Int)
+    /// HTTP 429: more requests from this network in a minute than the Worker answers, scooters and zones together.
+    /// `retryAfter` is how long it asks to be left alone, nil when it doesn't say (ScooterRefreshPolicy.refusedGap).
+    case refused(retryAfter: TimeInterval?)
     /// A 5xx the Worker marked: the server behind it is down.
     case serverDown(ScooterMaintenance)
     case invalidData(Error)
@@ -283,7 +287,7 @@ enum ScooterAPIError: Error {
         switch self {
         case .offline: .offline
         case .timedOut: .timeout
-        case .httpStatus(429): .busy
+        case .refused: .busy
         case .serverDown: .maintenance
         case let .httpStatus(statusCode) where (500 ... 599).contains(statusCode): .unavailable
         default: .failed
@@ -313,8 +317,14 @@ struct ScooterMaintenance: Equatable, Sendable {
         let clockOffset = ScooterAPI.clockOffset(dateHeader: response.value(forHTTPHeaderField: "Date"), receivedAt: receivedAt)
         backAround = response.value(forHTTPHeaderField: "X-Scooter-Back-Around")
             .flatMap(ScooterServerTime.date)?.addingTimeInterval(clockOffset)
-        // Seconds only: the Worker never sends a date.
-        retryAfter = response.value(forHTTPHeaderField: "Retry-After")
+        retryAfter = response.retryAfter
+    }
+}
+
+private extension HTTPURLResponse {
+    /// How long the server asks to be left alone (`Retry-After`), in seconds only: the Worker never sends a date.
+    var retryAfter: TimeInterval? {
+        value(forHTTPHeaderField: "Retry-After")
             .flatMap { $0.allSatisfy(\.isASCII) && $0.allSatisfy(\.isNumber) ? TimeInterval($0) : nil }
     }
 }

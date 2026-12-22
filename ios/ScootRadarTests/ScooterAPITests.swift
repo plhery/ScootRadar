@@ -305,7 +305,7 @@ final class ScooterAPITests: XCTestCase {
         let expectations: [(ScooterAPIError, ScooterLoadFailure)] = [
             (.offline, .offline),
             (.timedOut, .timeout),
-            (.httpStatus(429), .busy),
+            (.refused(retryAfter: nil), .busy),
             (.httpStatus(500), .unavailable),
             (.httpStatus(503), .unavailable),
             (.httpStatus(599), .unavailable),
@@ -337,6 +337,31 @@ final class ScooterAPITests: XCTestCase {
                 XCTFail("Expected a \(failure) failure")
             } catch {
                 XCTAssertEqual(ScooterLoadFailure(error), failure)
+            }
+        }
+    }
+
+    func testARefusalSaysHowLongToWait() async throws {
+        let area = try XCTUnwrap(ScooterZoneArea(covering: bounds))
+        let expectations: [([String: String], TimeInterval?)] = [
+            (["Retry-After": "60"], 60),
+            // Seconds only, as the Worker sends: anything else says nothing.
+            (["Retry-After": "Wed, 21 Oct 2026 07:28:00 GMT"], nil),
+            ([:], nil)
+        ]
+        for (headers, expected) in expectations {
+            let api = ScooterAPI(session: StubNetworkSession(mode: .response(statusCode: 429, data: Data()), headers: headers))
+            do {
+                _ = try await api.scooters(bounds: bounds, zoom: 16)
+                XCTFail("Expected a refusal")
+            } catch let ScooterAPIError.refused(retryAfter) {
+                XCTAssertEqual(retryAfter, expected, "\(headers)")
+            }
+            do {
+                _ = try await api.zones(in: area)
+                XCTFail("Expected a refusal")
+            } catch let ScooterAPIError.refused(retryAfter) {
+                XCTAssertEqual(retryAfter, expected, "\(headers)")
             }
         }
     }

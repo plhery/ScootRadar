@@ -291,6 +291,7 @@ class ScooterAPI(
     private fun checked(response: ScooterHTTPResponse): ScooterHTTPResponse {
         if (response.code !in 200..299) {
             if (response.code in 500..599) ScooterMaintenance.of(response.headers)?.let { throw ScooterAPIError.ServerDown(it, response.code) }
+            if (response.code == 429) throw ScooterAPIError.Refused(retryAfter = response.headers.retryAfter)
             throw ScooterAPIError.HttpStatus(response.code)
         }
         return response
@@ -457,6 +458,13 @@ sealed class ScooterAPIError(message: String, cause: Throwable? = null) : Except
 
     class HttpStatus(val statusCode: Int) : ScooterAPIError("httpStatus($statusCode)")
 
+    /**
+     * HTTP 429: more requests from this network in a minute than the Worker answers, scooters and zones together.
+     * [retryAfter] is how long it asks to be left alone, in seconds, null when it doesn't say
+     * (ScooterRefreshPolicy.refusedGap).
+     */
+    class Refused(val retryAfter: Double? = null) : ScooterAPIError("refused(retryAfter: $retryAfter)")
+
     /** A 5xx the Worker marked, [statusCode]: the server behind it is down. */
     class ServerDown(override val maintenance: ScooterMaintenance, val statusCode: Int = 503) : ScooterAPIError("serverDown")
 
@@ -468,7 +476,7 @@ sealed class ScooterAPIError(message: String, cause: Throwable? = null) : Except
         get() = when {
             this is Offline -> ScooterLoadFailure.Offline
             this is TimedOut -> ScooterLoadFailure.Timeout
-            this is HttpStatus && statusCode == 429 -> ScooterLoadFailure.Busy
+            this is Refused -> ScooterLoadFailure.Busy
             this is ServerDown -> ScooterLoadFailure.Maintenance
             this is HttpStatus && statusCode in 500..599 -> ScooterLoadFailure.Unavailable
             else -> ScooterLoadFailure.Failed
@@ -498,8 +506,6 @@ data class ScooterMaintenance(
     val retryAfter: Double? = null,
 ) {
     companion object {
-        private val seconds = Regex("[0-9]+")
-
         /**
          * Null unless the response says the server is down. Its back-around time is on this device's clock, moved by
          * how far that is from the server's (the response's Date), as the web's: a phone a few minutes wrong neither
@@ -516,12 +522,17 @@ data class ScooterMaintenance(
                         null
                     }
                 },
-                // Seconds only: the Worker never sends a date.
-                retryAfter = headers["Retry-After"]?.takeIf(seconds::matches)?.toDoubleOrNull(),
+                retryAfter = headers.retryAfter,
             )
         }
     }
 }
+
+private val seconds = Regex("[0-9]+")
+
+/** How long the server asks to be left alone (`Retry-After`), in seconds only: the Worker never sends a date. */
+private val Headers.retryAfter: Double?
+    get() = this["Retry-After"]?.takeIf(seconds::matches)?.toDoubleOrNull()
 
 internal class ScooterHTTPResponse(val code: Int, val headers: Headers, val body: ByteArray)
 

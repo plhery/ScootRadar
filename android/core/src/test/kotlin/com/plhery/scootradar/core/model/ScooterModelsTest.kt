@@ -1629,6 +1629,18 @@ class ScooterModelsTest {
     }
 
     @Test
+    fun aRefusalIsWaitedOutAsLongAsItSaysAndLongerEachTimeWhereItDoesNot() {
+        val policy = ScooterRefreshPolicy.standard
+        // As long as the Worker says, however many came before, within the usual gap and five minutes.
+        assertEquals(60.0, policy.refusedGap(retryAfter = 60.0, refusals = 1), 0.0)
+        assertEquals(60.0, policy.refusedGap(retryAfter = 60.0, refusals = 4), 0.0)
+        assertEquals(10.0, policy.refusedGap(retryAfter = 0.0, refusals = 1), 0.0)
+        assertEquals(300.0, policy.refusedGap(retryAfter = 86_400.0, refusals = 1), 0.0)
+        assertEquals(listOf(20.0, 40.0, 80.0, 160.0, 300.0, 300.0), (1..6).map { policy.refusedGap(retryAfter = null, refusals = it) })
+        assertEquals(300.0, policy.refusedGap(retryAfter = null, refusals = 1_000), 0.0)
+    }
+
+    @Test
     fun aRefreshingResponseGetsAQuickFollowUp() {
         val loaded = Instant.ofEpochSecond(1_790_000_000)
         val policy = ScooterRefreshPolicy.standard

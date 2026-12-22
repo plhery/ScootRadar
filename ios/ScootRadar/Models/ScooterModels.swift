@@ -2313,7 +2313,7 @@ struct ScooterRefreshPolicy: Equatable, Sendable {
     /// While the refreshes are paused, the cities' rules over the map are looked at this often, and redrawn when one
     /// has started or ended with its hours. Nothing is fetched.
     var pausedRulesCheck: TimeInterval = 60
-    /// The longest wait a `Retry-After` gets while the server is down.
+    /// The longest wait a `Retry-After` gets, while the server is down or once it refused a request.
     var maximumRetryAfter: TimeInterval = 5 * 60
 
     static let standard = ScooterRefreshPolicy()
@@ -2323,6 +2323,14 @@ struct ScooterRefreshPolicy: Equatable, Sendable {
     /// interval of the kept answer, so the scooters come back soon after the server does.
     func maintenanceGap(_ maintenance: ScooterMaintenance) -> TimeInterval {
         min(maximumRetryAfter, max(minimumAttemptGap, maintenance.retryAfter ?? 0))
+    }
+
+    /// After a 429, the pause before anything more is asked: as long as it says (`Retry-After`), and where it doesn't,
+    /// twice as long with each refusal in a row (`refusals`), from twice the usual gap; never shorter than that gap,
+    /// nor longer than `maximumRetryAfter`. The website waits likewise (src/lib/requestPace.ts).
+    func refusedGap(retryAfter: TimeInterval?, refusals: Int) -> TimeInterval {
+        let gap = retryAfter ?? minimumAttemptGap * pow(2, Double(min(max(refusals, 1), 10)))
+        return min(maximumRetryAfter, max(minimumAttemptGap, gap))
     }
 
     /// The gap before the follow-up a refreshing response asks for with `followUpMs`, which also

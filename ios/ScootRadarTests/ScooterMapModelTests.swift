@@ -1629,10 +1629,10 @@ extension ScooterMapModelTests {
     func testAutomaticRetriesKeepTenSecondsBetweenAttempts() async {
         let clock = TestClock()
         let api = StubScooterAPI(response: ScooterResponse(vehicles: []))
-        await api.setFailure(.httpStatus(429))
+        await api.setFailure(.httpStatus(503))
         let model = makeModel(api: api, clock: clock)
         model.refresh()
-        let failed = await waitUntil { await api.snapshot().calls == 1 && model.loadIssue == .firstLoadFailed(.busy) && !model.isLoading }
+        let failed = await waitUntil { await api.snapshot().calls == 1 && model.loadIssue == .firstLoadFailed(.unavailable) && !model.isLoading }
         XCTAssertTrue(failed)
 
         clock.advance(9)
@@ -1645,6 +1645,63 @@ extension ScooterMapModelTests {
         model.autoRefreshIfNeeded()
         let retried = await waitUntil { await api.snapshot().calls == 2 && !model.isLoading }
         XCTAssertTrue(retried)
+    }
+
+    /// A 429 asks for a minute: the map asked again every ten seconds and at every move, so the minute went on being
+    /// refused.
+    func testARefusalIsWaitedOutByTheMapItselfAndAsItMoves() async {
+        let clock = TestClock()
+        let api = StubScooterAPI(response: ScooterResponse(vehicles: []))
+        await api.setFailure(.refused(retryAfter: 60))
+        let model = makeModel(api: api, clock: clock)
+        model.refresh()
+        let refused = await waitUntil { await api.snapshot().calls == 1 && model.loadIssue == .firstLoadFailed(.busy) && !model.isLoading }
+        XCTAssertTrue(refused)
+
+        clock.advance(59)
+        model.autoRefreshIfNeeded()
+        await settle()
+        var calls = await api.snapshot().calls
+        XCTAssertEqual(calls, 1, "Not by itself")
+        clock.advance(1)
+        model.autoRefreshIfNeeded()
+        let askedAgain = await waitUntil { await api.snapshot().calls == 2 && !model.isLoading }
+        XCTAssertTrue(askedAgain)
+
+        // Refused again, and moved: nothing is asked for in the new view.
+        model.updateViewport(zurichRegion, zoom: 16)
+        try? await Task.sleep(for: .milliseconds(400))
+        calls = await api.snapshot().calls
+        XCTAssertEqual(calls, 2, "Nor as the map moves")
+
+        // The rider's own ask is made at once.
+        await api.setFailure(nil)
+        model.retryLoad()
+        let answered = await waitUntil { await api.snapshot().calls == 3 && model.loadIssue == nil && !model.isLoading }
+        XCTAssertTrue(answered)
+    }
+
+    func testTheViewTheMapMovedToIsAskedForOnceTheRefusalIsOver() async {
+        let api = StubScooterAPI(response: ScooterResponse(vehicles: []))
+        await api.setFailure(.refused(retryAfter: 1))
+        let model = ScooterMapModel(
+            api: api,
+            locationManager: CLLocationManager(),
+            defaults: isolatedDefaults(),
+            refreshPolicy: ScooterRefreshPolicy(minimumAttemptGap: 0.05)
+        )
+        model.refresh()
+        let refused = await waitUntil { await api.snapshot().calls == 1 && model.loadIssue == .firstLoadFailed(.busy) }
+        XCTAssertTrue(refused)
+        await api.setFailure(nil)
+        model.updateViewport(zurichRegion, zoom: 16)
+        try? await Task.sleep(for: .milliseconds(400))
+        let held = await api.snapshot().calls
+        XCTAssertEqual(held, 1)
+        let answered = await waitUntil { await api.snapshot().calls == 2 && model.loadIssue == nil && !model.isLoading }
+        XCTAssertTrue(answered)
+        let asked = await api.askedBounds()
+        XCTAssertEqual(asked.last?.contains(latitude: 47.3769, longitude: 8.5417), true)
     }
 
     func testReturningToTheForegroundRefreshesAtOnceWhenARefreshIsDue() async {

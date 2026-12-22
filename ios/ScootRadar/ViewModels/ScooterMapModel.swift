@@ -643,6 +643,10 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     @ObservationIgnored private var lastSuccessAt: Date?
     /// The gap before the next request when the data on screen asked for a quick follow-up.
     @ObservationIgnored private var followUpGap: TimeInterval?
+    /// Until when a 429 holds the map's requests, for scooters and zones alike, which share the Worker's limit
+    /// (noteRefusal), and how many came in a row.
+    @ObservationIgnored private var refusedUntil: Date?
+    @ObservationIgnored private var refusals = 0
     /// The last response was refreshing, for this query; its follow-up was already granted.
     @ObservationIgnored private var followedUpQuery: ScooterFollowUpQuery?
     @ObservationIgnored private var vehiclesExpireAt: Date?
@@ -1919,7 +1923,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
                 expiresAt: vehiclesExpireAt,
                 attemptGap: followUpGap
             )
-        if clock() >= due {
+        if clock() >= max(due, refusedUntil ?? due) {
             // Nobody has touched the map for a while: it stops asking until someone does.
             if clock().timeIntervalSince(lastInteractionAt) >= refreshPolicy.idlePause {
                 isPausedForIdle = true
@@ -1975,7 +1979,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
             lastAttempt: lastAttemptAt,
             attemptGap: followUpGap
         )
-        let delay = max(0, nextAttempt.timeIntervalSince(clock()))
+        let delay = max(0, max(nextAttempt, refusedUntil ?? nextAttempt).timeIntervalSince(clock()))
         refreshTimerTask = Task { [weak self] in
             do { try await Task.sleep(for: .seconds(delay)) } catch { return }
             guard let self else { return }
@@ -2012,10 +2016,28 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         askAgainForFailedZones()
     }
 
-    /// "Try again" and "Refresh": a manual refresh, fetched at once.
+    /// "Try again" and "Refresh": a manual refresh, fetched at once, after a refusal too.
     func retryLoad() {
         ScooterAnalytics.shared.track("refresh")
+        refusedUntil = nil
         refresh()
+    }
+
+    /// A 429 says this network asked too often: the map asks for nothing more until the wait it names is over, neither
+    /// by itself nor as it moves, or the refused minute would go on being asked for.
+    private func noteRefusal(_ error: any Error) {
+        guard case let .refused(retryAfter)? = error as? ScooterAPIError else { return }
+        let now = clock()
+        // The scooters' and the zones' of the same moment are one refusal.
+        if now >= refusedUntil ?? now { refusals += 1 }
+        let until = now.addingTimeInterval(refreshPolicy.refusedGap(retryAfter: retryAfter, refusals: refusals))
+        refusedUntil = max(until, refusedUntil ?? until)
+    }
+
+    /// What is left of that wait, never more than the longest one, should this device's clock be set back meanwhile.
+    private var refusalWait: TimeInterval {
+        guard let refusedUntil else { return 0 }
+        return min(refreshPolicy.maximumRetryAfter, max(0, refusedUntil.timeIntervalSince(clock())))
     }
 
     /// The rider's choice in the Filters sheet's Vehicles, or Show bikes in the dock of a town of bikes alone,
@@ -2580,15 +2602,16 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         pendingQueryZoom = zoom
         pendingQueryMinimumRange = requestMinimumRange
         pendingQueryVehicleChoice = requestVehicles
+        let wait = max(debounce ? 0.18 : 0, refusalWait)
         fetchTask = Task { [weak self] in
             guard let self else { return }
 
             defer {
                 if activeRequestID == requestID { clearPendingFetch() }
             }
-            if debounce {
+            if wait > 0 {
                 do {
-                    try await Task.sleep(for: .milliseconds(180))
+                    try await Task.sleep(for: .seconds(wait))
                 } catch {
                     return
                 }
@@ -2645,6 +2668,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
                 staleReports = response.staleProviderTimes(receivedAt: receivedAt)
                 lastSuccessAt = receivedAt
                 lastAttemptAt = receivedAt
+                refusals = 0
                 // The server is collecting feeds of this answer again: ask again when it says (followUpMs), at
                 // once while a quick feed is on its way. A server that does not say is asked once more soon, but
                 // only once in a row, unless scooters stand where they were last seen, which its sweeps replace.
@@ -2679,6 +2703,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
                     ScooterAnalytics.shared.track("data_error", result: "request_failed")
                 }
                 lastAttemptAt = clock()
+                noteRefusal(error)
                 // Asked again quietly while the server is down, when the Worker says.
                 maintenance = (error as? ScooterAPIError)?.maintenance
                 followUpGap = maintenance.map(refreshPolicy.maintenanceGap)
@@ -3626,6 +3651,7 @@ extension ScooterMapModel {
         zoneTask?.cancel()
         zoneTaskArea = area
         if zoneAnswer?.area != area { setZones(state: .loading) }
+        let delay = max(delay, .seconds(refusalWait))
         zoneTask = Task { [weak self] in
             do { try await Task.sleep(for: delay) } catch { return }
             guard let self else { return }
@@ -3643,6 +3669,7 @@ extension ScooterMapModel {
                 )
             } catch {
                 guard !Task.isCancelled, zoneTaskArea == area, !(error is CancellationError) else { return }
+                noteRefusal(error)
                 // The area's zones stay drawn if they were; another area's go.
                 let kept = zoneAnswer?.area == area ? zoneAnswer?.zones ?? [] : []
                 answer = ScooterZoneAnswer(area: area, zones: kept, failed: true, pending: false, receivedAt: clock())

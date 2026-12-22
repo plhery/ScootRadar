@@ -115,8 +115,9 @@ private fun ScooterMapController.requestZones(area: ScooterZoneArea, after: Dura
     zoneTask?.cancel()
     zoneTaskArea = area
     if (zoneAnswer?.area != area) setZones(ScooterZoneState.Loading)
+    val wait = maxOf(after, refusalWait)
     zoneTask = scope.launch {
-        delay(after)
+        delay(wait)
         val answer = try {
             val response = api.zonesIn(area)
             if (!isActive || zoneTaskArea != area) return@launch
@@ -132,6 +133,7 @@ private fun ScooterMapController.requestZones(area: ScooterZoneArea, after: Dura
             return@launch
         } catch (error: Exception) {
             if (!isActive || zoneTaskArea != area) return@launch
+            noteRefusal(error)
             // Once each time an area is asked for, its asks again with the scooters included, by the kind of failure
             // alone, neither the area nor anything of the rider, as the web's zones_error (useZoneData.ts).
             if (!zoneFailureTracked) {
@@ -168,6 +170,7 @@ private fun ScooterMapController.requestZones(area: ScooterZoneArea, after: Dura
  */
 internal fun zonesErrorResult(error: Throwable): String = when (error) {
     is ScooterAPIError.HttpStatus -> "status_${error.statusCode}"
+    is ScooterAPIError.Refused -> "status_429"
     is ScooterAPIError.ServerDown -> "status_${error.statusCode}"
     else -> "request_failed"
 }

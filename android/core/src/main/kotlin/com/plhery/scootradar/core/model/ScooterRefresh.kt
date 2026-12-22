@@ -43,7 +43,7 @@ data class ScooterRefreshPolicy(
      * started or ended with its hours. Nothing is fetched.
      */
     val pausedRulesCheck: Double = 60.0,
-    /** The longest wait a `Retry-After` gets while the server is down. */
+    /** The longest wait a `Retry-After` gets, while the server is down or once it refused a request. */
     val maximumRetryAfter: Double = 5 * 60.0,
 ) {
     /**
@@ -53,6 +53,16 @@ data class ScooterRefreshPolicy(
      */
     fun maintenanceGap(maintenance: ScooterMaintenance): Double =
         minOf(maximumRetryAfter, maxOf(minimumAttemptGap, maintenance.retryAfter ?: 0.0))
+
+    /**
+     * After a 429, the pause before anything more is asked: as long as it says (`Retry-After`), and where it doesn't,
+     * twice as long with each refusal in a row ([refusals]), from twice the usual gap; never shorter than that gap, nor
+     * longer than [maximumRetryAfter]. The website waits likewise (src/lib/requestPace.ts).
+     */
+    fun refusedGap(retryAfter: Double?, refusals: Int): Double {
+        val gap = retryAfter ?: (minimumAttemptGap * (1 shl refusals.coerceIn(1, 10)))
+        return minOf(maximumRetryAfter, maxOf(minimumAttemptGap, gap))
+    }
 
     /**
      * The gap before the follow-up a refreshing response asks for with `followUpMs`, which also takes the

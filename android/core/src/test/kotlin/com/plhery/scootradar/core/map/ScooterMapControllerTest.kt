@@ -1779,11 +1779,11 @@ class ScooterMapControllerTest {
     fun automaticRetriesKeepTenSecondsBetweenAttempts() = runTest {
         val clock = TestClock()
         val api = StubScooterAPI(ScooterResponse(vehicles = emptyList()))
-        api.setFailure(ScooterAPIError.HttpStatus(429))
+        api.setFailure(ScooterAPIError.HttpStatus(503))
         val model = makeController(api, clock = clock)
         model.refresh()
         val failed = waitUntil {
-            api.calls == 1 && model.loadIssue.value == ScooterLoadIssue.FirstLoadFailed(ScooterLoadFailure.Busy) && !model.isLoading.value
+            api.calls == 1 && model.loadIssue.value == ScooterLoadIssue.FirstLoadFailed(ScooterLoadFailure.Unavailable) && !model.isLoading.value
         }
         assertTrue(failed)
 
@@ -1796,6 +1796,79 @@ class ScooterMapControllerTest {
         model.autoRefreshIfNeeded()
         val retried = waitUntil { api.calls == 2 && !model.isLoading.value }
         assertTrue(retried)
+    }
+
+    /** A 429 asks for a minute: the map asked again every ten seconds and at every move, so the minute went on being refused. */
+    @Test
+    fun aRefusalIsWaitedOutByTheMapItselfAndAsItMoves() = runTest {
+        val api = StubScooterAPI(ScooterResponse(vehicles = emptyList()))
+        api.setFailure(ScooterAPIError.Refused(retryAfter = 60.0))
+        val model = makeController(api)
+        model.updateViewport(zurichRegion, zoom = 16)
+        assertTrue(waitUntil { api.calls == 1 && model.loadIssue.value == ScooterLoadIssue.FirstLoadFailed(ScooterLoadFailure.Busy) })
+
+        advanceTimeBy(30_000)
+        runCurrent()
+        assertEquals("not by itself", 1, api.calls)
+        val bern = zurichRegion.copy(center = GeoPoint(latitude = 46.948, longitude = 7.4474))
+        model.updateViewport(bern, zoom = 16)
+        advanceTimeBy(29_000)
+        runCurrent()
+        assertEquals("nor as the map moves", 1, api.calls)
+
+        // The minute over, the view the map moved to is asked for.
+        api.setFailure(null)
+        assertTrue(waitUntil { api.calls == 2 && model.loadIssue.value == null && model.lastUpdated.value != null })
+        assertTrue(api.askedBounds.last().contains(latitude = 46.948, longitude = 7.4474))
+    }
+
+    @Test
+    fun tryAgainAsksAtOnceAfterARefusal() = runTest {
+        val api = StubScooterAPI(ScooterResponse(vehicles = emptyList()))
+        api.setFailure(ScooterAPIError.Refused(retryAfter = 60.0))
+        val model = makeController(api)
+        model.refresh()
+        assertTrue(waitUntil { api.calls == 1 && model.loadIssue.value != null && !model.isLoading.value })
+
+        model.retryLoad()
+        settle()
+        assertEquals("the rider's own ask is made at once", 2, api.calls)
+        // Refused again, it starts a wait of its own.
+        advanceTimeBy(55_000)
+        runCurrent()
+        assertEquals(2, api.calls)
+        advanceTimeBy(6_000)
+        runCurrent()
+        assertEquals(3, api.calls)
+    }
+
+    @Test
+    fun refusalsThatNameNoWaitAreWaitedOutLongerEachTime() = runTest {
+        val api = StubScooterAPI(ScooterResponse(vehicles = emptyList()))
+        api.setFailure(ScooterAPIError.Refused())
+        val model = makeController(api)
+        model.refresh()
+        assertTrue(waitUntil { api.calls == 1 && model.loadIssue.value != null })
+        for ((seconds, calls) in listOf(19 to 1, 2 to 2, 37 to 2, 4 to 3, 75 to 3, 7 to 4)) {
+            advanceTimeBy(seconds * 1_000L)
+            runCurrent()
+            assertEquals(calls, api.calls)
+        }
+
+        // An answer starts the count over: a move refused after it waits twenty seconds again, not five minutes.
+        api.setFailure(null)
+        model.retryLoad()
+        assertTrue(waitUntil { api.calls == 5 && model.loadIssue.value == null })
+        api.setFailure(ScooterAPIError.Refused())
+        model.updateViewport(zurichRegion, zoom = 16)
+        assertTrue(waitUntil { api.calls == 6 && model.loadIssue.value != null })
+        model.updateViewport(zurichRegion.copy(center = GeoPoint(latitude = 46.948, longitude = 7.4474)), zoom = 16)
+        advanceTimeBy(19_000)
+        runCurrent()
+        assertEquals(6, api.calls)
+        advanceTimeBy(2_000)
+        runCurrent()
+        assertEquals(7, api.calls)
     }
 
     @Test

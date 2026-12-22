@@ -952,6 +952,17 @@ extension ScooterModelsTests {
         XCTAssertEqual(policy.maintenanceGap(ScooterMaintenance(retryAfter: 86_400)), 300)
     }
 
+    func testARefusalIsWaitedOutAsLongAsItSaysAndLongerEachTimeWhereItDoesNot() {
+        let policy = ScooterRefreshPolicy.standard
+        // As long as the Worker says, however many came before, within the usual gap and five minutes.
+        XCTAssertEqual(policy.refusedGap(retryAfter: 60, refusals: 1), 60)
+        XCTAssertEqual(policy.refusedGap(retryAfter: 60, refusals: 4), 60)
+        XCTAssertEqual(policy.refusedGap(retryAfter: 0, refusals: 1), 10)
+        XCTAssertEqual(policy.refusedGap(retryAfter: 86_400, refusals: 1), 300)
+        XCTAssertEqual((1 ... 6).map { policy.refusedGap(retryAfter: nil, refusals: $0) }, [20, 40, 80, 160, 300, 300])
+        XCTAssertEqual(policy.refusedGap(retryAfter: nil, refusals: 1_000), 300)
+    }
+
     func testARefreshingResponseGetsAQuickFollowUp() {
         let loaded = Date(timeIntervalSince1970: 1_790_000_000)
         let policy = ScooterRefreshPolicy.standard

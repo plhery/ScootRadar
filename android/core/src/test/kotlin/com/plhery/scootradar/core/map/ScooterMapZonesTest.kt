@@ -168,7 +168,7 @@ class ScooterMapZonesTest {
     fun aFailureSendsZonesErrorOnceForTheAreaByItsStatusAlone() = runTest {
         val analytics = RecordingAnalytics()
         val api = ZoneStubAPI()
-        api.setFailure(ScooterAPIError.HttpStatus(429))
+        api.setFailure(ScooterAPIError.HttpStatus(500))
         val model = makeController(api, analytics = analytics)
         model.setShowsZones(true)
         model.updateViewport(zurich, zoom = 16)
@@ -181,13 +181,13 @@ class ScooterMapZonesTest {
             runCurrent()
         }
         assertEquals(4, api.zoneAreas.size)
-        assertEquals(listOf(TrackedEvent("zones_error", result = "status_429")), analytics.zoneEvents())
+        assertEquals(listOf(TrackedEvent("zones_error", result = "status_500")), analytics.zoneEvents())
 
         // Another area asked for: its failure is an event of its own.
         model.updateViewport(bern, zoom = 16)
         assertTrue(waitUntil { api.zoneAreas.size == 5 && model.zoneState.value == ScooterZoneState.Failed })
         assertEquals(
-            listOf(TrackedEvent("zones_error", result = "status_429"), TrackedEvent("zones_error", result = "request_failed")),
+            listOf(TrackedEvent("zones_error", result = "status_500"), TrackedEvent("zones_error", result = "request_failed")),
             analytics.zoneEvents(),
         )
 
@@ -202,8 +202,41 @@ class ScooterMapZonesTest {
         assertEquals(2, analytics.zoneEvents().size)
     }
 
+    /** The Worker counts the scooters and the zones together: one refused, neither is asked for until the wait is over. */
+    @Test
+    fun aRefusalHoldsTheZonesAndTheScootersAlike() = runTest {
+        val api = ZoneStubAPI()
+        val model = makeController(api)
+        model.setShowsZones(false)
+        api.scooterFailure = ScooterAPIError.Refused(retryAfter = 60.0)
+        model.updateViewport(zurich, zoom = 16)
+        assertTrue(waitUntil { api.scootersAsked == 1 && model.loadIssue.value != null })
+        model.setShowsZones(true)
+        advanceTimeBy(55_000)
+        runCurrent()
+        assertEquals(0, api.zoneAreas.size)
+        assertEquals(1, api.scootersAsked)
+        api.scooterFailure = null
+        assertTrue(waitUntil(attempts = 700) { api.zoneAreas.size == 1 && api.scootersAsked == 2 && model.zoneState.value == ScooterZoneState.Shown })
+
+        api.setFailure(ScooterAPIError.Refused(retryAfter = 60.0))
+        api.hold()
+        model.updateViewport(bern, zoom = 16)
+        assertTrue(waitUntil { api.zoneAreas.size == 2 && api.scootersAsked == 3 })
+        api.release()
+        assertTrue(waitUntil { model.zoneState.value == ScooterZoneState.Failed })
+        model.updateViewport(porto, zoom = 16)
+        advanceTimeBy(55_000)
+        runCurrent()
+        assertEquals(3, api.scootersAsked)
+        assertEquals(2, api.zoneAreas.size)
+        api.setFailure(null)
+        assertTrue(waitUntil(attempts = 700) { api.scootersAsked == 4 && api.zoneAreas.size == 3 && model.zoneState.value == ScooterZoneState.Shown })
+    }
+
     @Test
     fun zonesErrorSaysTheStatusOrThatNoneCame() {
+        assertEquals("status_429", zonesErrorResult(ScooterAPIError.Refused(retryAfter = 60.0)))
         assertEquals("status_503", zonesErrorResult(ScooterAPIError.HttpStatus(503)))
         assertEquals("status_502", zonesErrorResult(ScooterAPIError.ServerDown(ScooterMaintenance(), 502)))
         assertEquals("request_failed", zonesErrorResult(ScooterAPIError.TimedOut()))

@@ -593,7 +593,7 @@ class ScooterAPITest {
         val expectations: List<Pair<ScooterAPIError, ScooterLoadFailure>> = listOf(
             ScooterAPIError.Offline() to ScooterLoadFailure.Offline,
             ScooterAPIError.TimedOut() to ScooterLoadFailure.Timeout,
-            ScooterAPIError.HttpStatus(429) to ScooterLoadFailure.Busy,
+            ScooterAPIError.Refused() to ScooterLoadFailure.Busy,
             ScooterAPIError.HttpStatus(500) to ScooterLoadFailure.Unavailable,
             ScooterAPIError.HttpStatus(503) to ScooterLoadFailure.Unavailable,
             ScooterAPIError.HttpStatus(599) to ScooterLoadFailure.Unavailable,
@@ -626,6 +626,23 @@ class ScooterAPITest {
         )) {
             val error = failure { api.scooters(bounds = bounds, zoom = 16) }
             if (error == null) fail("Expected a $expected failure") else assertEquals(expected, ScooterLoadFailure(error))
+        }
+    }
+
+    @Test
+    fun aRefusalSaysHowLongToWait() = runBlocking<Unit> {
+        for ((headers, expected) in listOf(
+            mapOf("Retry-After" to "60") to 60.0,
+            // Seconds only, as the Worker sends: anything else says nothing.
+            mapOf("Retry-After" to "Wed, 21 Oct 2026 07:28:00 GMT") to null,
+            emptyMap<String, String>() to null,
+        )) {
+            for (error in listOf(
+                failure { makeAPI(responseStatus = 429, headers = headers).scooters(bounds = bounds, zoom = 16) },
+                failure { makeAPI(responseStatus = 429, headers = headers).zonesIn(ScooterZoneArea(covering = bounds)!!) },
+            )) {
+                if (error !is ScooterAPIError.Refused) fail("$headers: expected a refusal, got $error") else assertEquals("$headers", expected, error.retryAfter)
+            }
         }
     }
 
