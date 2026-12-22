@@ -200,11 +200,15 @@ provider is not sharing data. Scooters and bikes have a set of ticks each: with
 Scooters or Bikes chosen in Vehicles the list is that kind's, and with Both it
 is two groups, Scooters and Bikes, so that PubliBike's bikes can be hidden and
 its scooters kept (Desk [552]). The Bikes group lists the providers with bikes
-in view and those of bikes alone operating there. A provider's scooters and
-bikes are shown by their own set, its bike stations by the bike set, and its
-zones and parking spots by the set of the vehicles chosen, either with Both;
-until one is changed, the bike set is the scooter set as it was (kept as
-`disabled-bike-providers` from the first change). The dock's chips, All and
+in view and those of bikes alone operating there. With Bikes alone the dock and
+the list leave out the providers that rent no bikes in the town, whatever their
+feeds hold at the moment, and the map their parking bays
+(`ScooterProviderCoverage.bikeProviders`; docs/bikes-beta.md, "Bikes alone"). A
+provider's scooters and bikes are shown by their own set, its bike stations by
+the bike set, and its zones and parking spots by the set of the vehicles chosen,
+either with Both; until one is changed, the bike set is the scooter set as it
+was (kept as `disabled-bike-providers` from the first change).
+The dock's chips, All and
 Reset act on both sets with Both. A scooter whose feed gives a range needs that far.
 One that reports only its battery is judged pessimistically, by its battery
 times how far a full battery takes its app's scooters at the least, from the

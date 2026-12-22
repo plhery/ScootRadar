@@ -7073,7 +7073,7 @@ extension ScooterMapModelTests {
         model.setMinimumRange(7_000)
         XCTAssertEqual(Set(model.mapScooters.map(\.id)), ["lime:lime-far", "bolt:bolt-full", "dott:dott-battery"])
 
-        model.setMinimumRange(40_000)
+        model.setMinimumRange(5_000)
         XCTAssertEqual(model.minimumRange, 30_000, "No further than the slider's last step")
         model.showProviders([.voi])
         XCTAssertEqual(model.dock, .filtersHideEverything(ScooterFilterSummary(
@@ -7799,12 +7799,12 @@ extension ScooterMapModelTests {
         XCTAssertTrue(model.allProvidersSelected)
         XCTAssertFalse(model.hasActiveFilters)
 
-        // Bikes: one list, of the bike set, the providers it listed before, Bolt too.
+        // Bikes: one list, of the bike set, without Bolt, which rents scooters alone in Zürich (Desk [796]).
         model.chooseVehicles(.bikes)
         let bikeList = model.filterProviderGroups
         XCTAssertEqual(bikeList.map(\.kind), [.bike])
         XCTAssertEqual(entry(bikeList[0], .publibike)?.isEnabled, false)
-        XCTAssertNotNil(entry(bikeList[0], .bolt))
+        XCTAssertNil(entry(bikeList[0], .bolt))
         XCTAssertFalse(model.allProvidersSelected)
         XCTAssertEqual(model.mapScooters.map(\.id), ["lime:lime-b"])
         // A tick there is the bike set's.
@@ -8867,5 +8867,166 @@ extension ScooterMapModelTests {
         XCTAssertEqual(model.dockChips.last, .away(dottLeft))
         assertRenders(ScooterControlDock(model: model), "a provider gone beside others")
         assertRenders(ScooterControlDock(model: model, layout: .panel), "a provider gone beside others, panel")
+    }
+}
+
+/// With Bikes alone chosen, the apps that rent no bikes in the town leave the dock and the Filters, and their parking
+/// bays the map (docs/bikes-beta.md, "Bikes alone", Desk [796]). What the app rents there says it, never what its feed
+/// lists at the moment.
+extension ScooterMapModelTests {
+    private func region(_ latitude: Double, _ longitude: Double) -> MKCoordinateRegion {
+        MKCoordinateRegion(
+            center: CLLocationCoordinate2D(latitude: latitude, longitude: longitude),
+            span: MKCoordinateSpan(latitudeDelta: 0.01, longitudeDelta: 0.01)
+        )
+    }
+
+    private func bay(_ provider: String, _ latitude: Double, _ longitude: Double) -> ScooterParking {
+        ScooterParking(id: "\(provider):bay", provider: provider, name: "Bay", latitude: latitude, longitude: longitude,
+                       mandatory: false)
+    }
+
+    /// Oslo: Bolt, Ryde and Voi rent scooters alone there, Oslo Bysykkel bikes.
+    func testWithBikesAloneOsloListsItsBikesAppAndDrawsNoBayOfTheOthers() async {
+        let bays = [bay("voi", 59.9139, 10.7522), bay("ryde", 59.9141, 10.7524)]
+        let dock = ScooterBikeStation(id: "oslo_bysykkel:1", provider: "oslo_bysykkel", name: "Dock", latitude: 59.9137,
+            longitude: 10.752, isVirtual: false, bikes: 0, ebikes: 0, docks: 12)
+        let api = StubScooterAPI(response: ScooterResponse(vehicles: [], parking: bays, stations: [dock]))
+        let model = makeModel(api: api)
+        model.chooseVehicles(.bikes)
+        model.updateViewport(region(59.9139, 10.7522), zoom: 18, zoomLevel: 18)
+        let loaded = await waitUntil { await api.snapshot().calls >= 1 && model.lastUpdated != nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+
+        XCTAssertEqual(model.availableProviders, [.oslo_bysykkel])
+        XCTAssertEqual(model.dockChips.map(\.provider), [.oslo_bysykkel])
+        XCTAssertEqual(model.filterProviderGroups.flatMap(\.entries).map(\.provider), [.oslo_bysykkel])
+        XCTAssertEqual(model.mapParking, [])
+        XCTAssertEqual(model.mapStations, [dock])
+        XCTAssertEqual(model.providerHealth, .healthy)
+        // A pass is no matter of what the map shows.
+        XCTAssertTrue(Set(model.passProviders).isSuperset(of: [.voi, .ryde, .bolt]))
+
+        // Scooters, and both: as before.
+        model.chooseVehicles(.scooters)
+        XCTAssertEqual(Set(model.availableProviders), [.voi, .ryde, .bolt])
+        XCTAssertEqual(model.mapParking, bays)
+        model.chooseVehicles(.both)
+        XCTAssertEqual(Set(model.availableProviders), [.voi, .ryde, .bolt, .oslo_bysykkel])
+        XCTAssertEqual(model.mapParking, bays)
+    }
+
+    /// Berlin, where Bolt, Lime and Voi rent both and Dott scooters alone: with their feeds empty for a moment they stay
+    /// listed, and so do their bays. Dott and its bays go.
+    func testAnAppWithBikesStaysListedWithItsBaysWhileItsFeedIsEmpty() async {
+        let lime = bay("lime", 52.5201, 13.4051)
+        let api = StubScooterAPI(response: ScooterResponse(vehicles: [], parking: [bay("dott", 52.52, 13.405), lime]))
+        let model = makeModel(api: api)
+        model.chooseVehicles(.bikes)
+        model.updateViewport(region(52.52, 13.405), zoom: 17)
+        let loaded = await waitUntil { await api.snapshot().calls >= 1 && model.lastUpdated != nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+
+        XCTAssertEqual(model.visibleCount, 0)
+        XCTAssertEqual(Set(model.availableProviders), [.bolt, .lime, .voi, .nextbike, .callabike])
+        XCTAssertEqual(model.count(for: .lime), 0)
+        XCTAssertEqual(model.mapParking, [lime])
+        model.chooseVehicles(.both)
+        XCTAssertTrue(model.availableProviders.contains(.dott))
+        XCTAssertEqual(model.mapParking.count, 2)
+    }
+
+    /// A bike in view, faded or not, lists its app and its bays, whatever the catalog says of the town.
+    func testABikeInViewListsAnAppTheCatalogHoldsForOneOfScootersAlone() async {
+        let voi = bay("voi", 59.9139, 10.7522)
+        let bike = scooter(id: "bike", provider: "voi", latitude: 59.914, longitude: 10.7523, kind: .bike)
+        let api = StubScooterAPI(response: ScooterResponse(vehicles: [bike], parking: [voi, bay("ryde", 59.9141, 10.7524)]))
+        let model = makeModel(api: api)
+        model.chooseVehicles(.bikes)
+        model.updateViewport(region(59.9139, 10.7522), zoom: 17)
+        let loaded = await waitUntil { await api.snapshot().calls >= 1 && model.lastUpdated != nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+        XCTAssertEqual(Set(model.availableProviders), [.voi, .oslo_bysykkel])
+        XCTAssertEqual(model.mapParking, [voi])
+
+        // Turned off in the Filters: still listed, to turn on again.
+        model.toggle(provider: .voi)
+        XCTAssertEqual(model.visibleCount, 0)
+        XCTAssertTrue(model.availableProviders.contains(.voi))
+
+        let clock = TestClock()
+        let fadedAPI = StubScooterAPI(response: fillingResponse(
+            vehicles: [], lastSeen: [bike], seenAt: clock.now.addingTimeInterval(-600), generatedAt: clock.now
+        ))
+        let faded = makeModel(api: fadedAPI, clock: clock)
+        faded.chooseVehicles(.bikes)
+        faded.updateViewport(region(59.9139, 10.7522), zoom: 17)
+        let seen = await waitUntil { await fadedAPI.snapshot().calls >= 1 && faded.lastUpdated != nil && !faded.isLoading }
+        XCTAssertTrue(seen)
+        XCTAssertEqual(Set(faded.availableProviders), [.voi, .oslo_bysykkel])
+    }
+
+    /// Bergen rents scooters alone: with Bikes the dock says there are none here right now, not that ScootRadar has no
+    /// data here.
+    func testATownOfScootersAloneSaysThereAreNoBikesAndNotThatThereIsNoData() async {
+        let api = StubScooterAPI(response: ScooterResponse(vehicles: []))
+        let model = makeModel(api: api)
+        model.chooseVehicles(.bikes)
+        model.updateViewport(region(60.3925, 5.3233), zoom: 16)
+        let loaded = await waitUntil { await api.snapshot().calls >= 1 && model.lastUpdated != nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+
+        XCTAssertEqual(model.availableProviders, [])
+        XCTAssertEqual(model.dockChips, [])
+        guard case let .summary(summary) = model.dock else { return XCTFail("Expected the dock summary, not \(model.dock)") }
+        XCTAssertEqual(summary.count, 0)
+        XCTAssertEqual(summary.hint, .emptyArea)
+        XCTAssertFalse(summary.everyProviderDown)
+        // Where nothing runs at all, the closest cities still.
+        model.updateViewport(lungernRegion, zoom: 14)
+        guard case .outsideCoverage = model.dock else { return XCTFail("Expected outside coverage, not \(model.dock)") }
+    }
+
+    /// `bikes_only_view` says how many of the town's apps are left out, once each time Bikes is chosen: not at each
+    /// answer, nor over the city totals, nor with Scooters or both.
+    func testBikesAloneIsCountedOnceEachTimeItIsChosenWithTheAppsItHides() async {
+        var counted: [Int?] = []
+        ScooterAnalytics.shared.observer = { name, value in if name == "bikes_only_view" { counted.append(value) } }
+        defer { ScooterAnalytics.shared.observer = nil }
+        let api = StubScooterAPI(response: ScooterResponse(vehicles: []))
+        let model = makeModel(api: api)
+        func answered(_ calls: Int) async {
+            let loaded = await waitUntil { await api.snapshot().calls >= calls && model.lastUpdated != nil && !model.isLoading }
+            XCTAssertTrue(loaded)
+        }
+        model.updateViewport(region(59.9139, 10.7522), zoom: 16, zoomLevel: 16)
+        await answered(1)
+        XCTAssertEqual(counted, [])
+
+        model.chooseVehicles(.bikes)
+        await answered(2)
+        XCTAssertEqual(counted, [3], "Bolt, Ryde and Voi")
+        model.updateViewport(region(52.52, 13.405), zoom: 16, zoomLevel: 16)
+        await answered(3)
+        XCTAssertEqual(counted, [3])
+
+        model.chooseVehicles(.both)
+        await answered(4)
+        model.chooseVehicles(.bikes)
+        await answered(5)
+        XCTAssertEqual(counted, [3, 1], "Dott in Berlin")
+    }
+
+    func testBikesAloneIsNotCountedOverTheCityTotals() async {
+        var counted: [Int?] = []
+        ScooterAnalytics.shared.observer = { name, value in if name == "bikes_only_view" { counted.append(value) } }
+        defer { ScooterAnalytics.shared.observer = nil }
+        let api = StubScooterAPI(response: ScooterResponse(vehicles: []))
+        let model = makeModel(api: api)
+        model.chooseVehicles(.bikes)
+        model.updateViewport(region(59.9139, 10.7522), zoom: 6, zoomLevel: 6)
+        let loaded = await waitUntil { await api.snapshot().calls >= 1 && model.lastUpdated != nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+        XCTAssertEqual(counted, [])
     }
 }

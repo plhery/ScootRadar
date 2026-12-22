@@ -126,10 +126,12 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     private(set) var parking: [ScooterParking] = []
     /// The bays drawn on the map: zoom 16 and closer, for the providers that
     /// are shown, and the bay walked to wherever the map is; none with Parking
-    /// spots off in the Filters, which the rider asked for.
+    /// spots off in the Filters, which the rider asked for, and with Bikes alone
+    /// none of an app that rents no bikes here (docs/bikes-beta.md, "Bikes alone").
     var mapParking: [ScooterParking] {
         guard showsParking else { return [] }
-        let providers = providersShown
+        let providers = vehicleChoice == .bikes && viewportZoom >= 16 && !parking.isEmpty
+            ? providersShown.intersection(availableProviders) : providersShown
         var shown = viewportZoom < 16 ? [] : parking.filter { location in
             guard let provider = ScooterProvider(rawValue: location.provider) else { return false }
             return providers.contains(provider) && viewport.contains(latitude: location.latitude, longitude: location.longitude)
@@ -373,6 +375,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         // Zones and parking spots follow the set, or sets, of the vehicles chosen.
         rebuildMapZones()
         clearSelectionIfHidden()
+        if vehicleChoice != .bikes { bikesAloneCounted = false }
         scheduleFetch(for: viewport.expanded(by: 0.25), zoom: viewportZoom, debounce: true)
     }
 
@@ -1045,18 +1048,34 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         vehicleChoice == .scooters && !ScooterProviderCoverage.providers(in: viewport, bikes: true).isEmpty
     }
 
+    /// With Bikes alone chosen, scooters are rented here and no bikes, as in Bergen: the dock says there are no bikes,
+    /// not that ScootRadar has no data here (scootersHere on the website).
+    private var scootersHere: Bool {
+        vehicleChoice == .bikes && !ScooterProviderCoverage.providers(in: viewport).isEmpty
+    }
+
+    /// The providers of the vehicles chosen that run in the viewport, whatever their feeds hold: with Bikes alone, those
+    /// that rent bikes here (Desk [796]).
+    private var operatingProviders: [ScooterProvider] {
+        vehicleChoice == .bikes
+            ? ScooterProviderCoverage.bikeProviders(in: viewport)
+            : ScooterProviderCoverage.providers(in: viewport, bikes: vehicleChoice.includesBikes)
+    }
+
     /// The providers operating in the viewport, or with vehicles in view: with bikes chosen, those of bikes alone
-    /// too, as Dott and Voi in Paris (providersForViewport on the web). Not those ScootRadar no longer shows here
+    /// too, as Dott and Voi in Paris (providersForViewport on the web), and with Bikes alone not those that rent
+    /// scooters alone here, as Voi in Oslo, unless a bike of theirs is in view, faded or not. Not those ScootRadar no longer shows here
     /// (unsupportedProviders), nor those gone from here or on a break (awayProviders), which the dock lists apart.
     /// One with vehicles in view is listed whatever the range minimum hides, at 0 then, as on the website: the catalog
     /// names no longer every Swiss operator in every Swiss town, so Bird's last scooters in Zürich would otherwise take
     /// it off the list.
     var availableProviders: [ScooterProvider] {
-        let providers = Set(ScooterProviderCoverage.providers(in: viewport, bikes: vehicleChoice.includesBikes))
+        let providers = Set(operatingProviders)
             .subtracting(unsupportedProviders)
             .subtracting(awayProviders.map(\.provider))
             .union(visibleProviderCounts.keys)
             .union(unfilteredVisibleProviders)
+            .union(vehicleChoice == .bikes ? Set(visibleLastSeenProviderCounts.keys) : [])
         return ScooterProvider.allCases.filter { providers.contains($0) }
     }
 
@@ -1153,7 +1172,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
               (queryMinimumRange ?? 0) == 0 else { return .healthy }
         return ScooterProviderHealth(
             failedSources: responseMetadata.failedSources,
-            operating: ScooterProviderCoverage.providers(in: viewport, bikes: vehicleChoice.includesBikes),
+            operating: operatingProviders,
             inView: unfilteredVisibleProviders,
             unsupported: Set(responseMetadata.unsupported),
             away: Set(awayProviders.map(\.provider))
@@ -1296,6 +1315,20 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         viewportZoom > ScooterClusteringPolicy.maximumOverviewZoom
     }
 
+    /// Whether the town shown with Bikes alone was counted since they were chosen, or the map opened with them.
+    @ObservationIgnored private var bikesAloneCounted = false
+
+    /// An answer for the view with Bikes alone chosen: counted as `bikes_only_view` with how many of the apps running
+    /// here the map leaves out, those that rent no bikes here, once each time Bikes is chosen or the app starts with it,
+    /// not over the city totals nor where no app runs (docs/analytics.md, "Feature use").
+    private func noteBikesAlone() {
+        guard vehicleChoice == .bikes, !bikesAloneCounted, countsGreyedChips, viewportIsLoaded else { return }
+        let here = ScooterProviderCoverage.providers(in: viewport, bikes: true)
+        guard !here.isEmpty else { return }
+        bikesAloneCounted = true
+        ScooterAnalytics.shared.track("bikes_only_view", value: Set(here).subtracting(availableProviders).count)
+    }
+
     /// The explanation open over the map, after a tap on the chip of a provider ScootRadar no longer shows here.
     var unsupportedExplanation: ScooterUnsupportedExplanation?
     /// The providers whose greyed chip the dock has shown since the app started, each counted once.
@@ -1366,9 +1399,10 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     }
 
     /// The providers listed under Passes: those operating in the viewport or
-    /// with a pass, and every provider when that leaves none.
+    /// with a pass, and every provider when that leaves none. Those of scooters
+    /// too with Bikes alone chosen: a pass is no matter of what the map shows.
     var passProviders: [ScooterProvider] {
-        let operating = Set(availableProviders)
+        let operating = Set(availableProviders).union(vehicleChoice == .bikes ? ScooterProviderCoverage.providers(in: viewport) : [])
         let listed = ScooterProvider.allCases.filter {
             operating.contains($0) || ridePass(for: $0).enabled
         }
@@ -1401,7 +1435,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         if isEmpty {
             // No provider operates here, whatever the pending request answers. With scooters chosen in a town of
             // bikes alone, as Paris, the dock offers its bikes rather than saying there is no data (the website's).
-            if availableProviders.isEmpty, !everyProviderUnshown, !showsFaded {
+            if availableProviders.isEmpty, !everyProviderUnshown, !showsFaded, !scootersHere {
                 return bikesHere ? .bikesHere : .outsideCoverage(closestCities)
             }
             // The data on the map is for another area: no count to show yet.
@@ -2699,6 +2733,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
                 scheduleDataExpiry(response.meta, receivedAt: receivedAt, clockOffset: response.clockOffset)
                 expireParkingIfNeeded()
                 clearSelectionIfHidden()
+                noteBikesAlone()
                 reviewAfterLoad()
             } catch is CancellationError {
                 return

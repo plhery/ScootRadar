@@ -35,6 +35,9 @@ final class ScooterLiveCatalogTests: XCTestCase {
         XCTAssertEqual(snapshot.swissAreas, bundled.swissAreas)
         XCTAssertEqual(snapshot.regionalSystems.map(\.0), bundled.regionalSystems.map(\.0))
         XCTAssertEqual(snapshot.regionalSystems.map(\.1), bundled.regionalSystems.map(\.1))
+        XCTAssertEqual(snapshot.systemsWithBikes?.map(\.0), bundled.systemsWithBikes?.map(\.0))
+        XCTAssertEqual(snapshot.systemsWithBikes?.map(\.1), bundled.systemsWithBikes?.map(\.1))
+        XCTAssertGreaterThan(bundled.systemsWithBikes?.count ?? 0, 1_000)
         XCTAssertEqual(snapshot.bikeAreas.map(\.0), bundled.bikeAreas.map(\.0))
         XCTAssertEqual(snapshot.bikeAreas.map(\.1), bundled.bikeAreas.map(\.1))
         XCTAssertEqual(snapshot.swissProviders, bundled.swissProviders)
@@ -158,6 +161,15 @@ final class ScooterLiveCatalogTests: XCTestCase {
         }, .coordinates("ch's anchor"))
     }
 
+    /// The rows of regionalSystems whose app rents bikes there too are named by position.
+    func testASystemWithBikesIsARowOfTheRegionalSystems() throws {
+        let rows = ScooterCatalogSnapshot.bundled.regionalSystems.count
+        XCTAssertNoThrow(try ScooterLiveCatalog.snapshot(from: try catalog { $0["systemsWithBikes"] = [0, rows - 1] }))
+        assertRefused(try catalog { $0["systemsWithBikes"] = [0, rows] }, .systemsWithBikes(rows))
+        assertRefused(try catalog { $0["systemsWithBikes"] = [-1] }, .systemsWithBikes(-1))
+        assertRefused(try catalog { $0["systemsWithBikes"] = ["0"] }, .unreadable)
+    }
+
     func testEveryTownHasAnIDANameAndATwoLetterCountry() throws {
         assertRefused(try catalog { json in Self.edit(&json, "cities") { $0[3]["countryCode"] = "CHE" } }, .town("ch:biel"))
         assertRefused(try catalog { json in Self.edit(&json, "cities") { $0[3]["countryCode"] = "C1" } }, .town("ch:biel"))
@@ -243,6 +255,35 @@ final class ScooterLiveCatalogTests: XCTestCase {
         XCTAssertEqual(snapshot.swissAreas, Array(bundled.swissAreas.dropFirst()))
         XCTAssertEqual(snapshot.regionalSystems.map(\.0), bundled.regionalSystems.map(\.0))
         XCTAssertEqual(snapshot.bikeAreas.map(\.0), bundled.bikeAreas.map(\.0))
+    }
+
+    /// Which systems rent bikes is read before a row naming an unknown brand is dropped, so the positions still mean
+    /// the file's rows. A file that doesn't say, as one kept from before 22 December 2026, lists every app with Bikes
+    /// alone, as the app did then.
+    func testTheSystemsWithBikesAreTheFilesRowsAndAFileWithoutThemListsEveryApp() throws {
+        let oslo = GeoBounds(south: 59.9, west: 10.72, north: 59.92, east: 10.78)
+        XCTAssertEqual(ScooterProviderCoverage.bikeProviders(in: oslo), [.oslo_bysykkel])
+
+        let ghost = try ScooterLiveCatalog.snapshot(from: try catalog { json in
+            var regional = json["regionalSystems"] as? [[Any]] ?? []
+            regional.insert(["ghost", 59.8, 10.6, 60, 10.9], at: 0)
+            regional.insert(["voi", 59.8, 10.6, 60, 10.9], at: 1)
+            json["regionalSystems"] = regional
+            json["systemsWithBikes"] = [0, 1]
+        })
+        XCTAssertEqual(ghost.systemsWithBikes?.map(\.0), [.voi])
+        ScooterCatalog.replaceForTesting(with: ghost)
+        XCTAssertEqual(ScooterProviderCoverage.bikeProviders(in: oslo), [.voi, .oslo_bysykkel])
+
+        let older = try ScooterLiveCatalog.snapshot(from: try catalog { json in
+            json["systemsWithBikes"] = nil
+            Self.edit(&json, "swissAreas") { rows in for index in rows.indices { rows[index]["bikes"] = nil } }
+        })
+        XCTAssertNil(older.systemsWithBikes)
+        ScooterCatalog.replaceForTesting(with: older)
+        XCTAssertEqual(ScooterProviderCoverage.bikeProviders(in: oslo), ScooterProviderCoverage.providers(in: oslo, bikes: true))
+        let zurich = GeoBounds(south: 47.37, west: 8.53, north: 47.385, east: 8.55)
+        XCTAssertEqual(ScooterProviderCoverage.bikeProviders(in: zurich), ScooterProviderCoverage.providers(in: zurich, bikes: true))
     }
 
     /// The towns, areas and countries are the file's, whole: one gone since the release is gone, one added is there.

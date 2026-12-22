@@ -306,6 +306,12 @@ final class ScooterZonesModelTests: XCTestCase {
         XCTAssertEqual(asked, [ScooterZoneArea(covering: GeoBounds(south: 47.361, west: 8.521, north: 47.399, east: 8.559))])
         XCTAssertEqual(operatorZones(model).map(\.id), ["lime:0", "bird:0"])
 
+        // With Bikes alone the zones stay as they are, those of an app that rents no bikes here too (Desk [796]).
+        model.chooseVehicles(.bikes)
+        XCTAssertFalse(model.availableProviders.contains(.bird))
+        XCTAssertEqual(operatorZones(model).map(\.id), ["lime:0", "bird:0"])
+        model.chooseVehicles(.scooters)
+
         model.showProviders([.lime])
         XCTAssertEqual(operatorZones(model).map(\.id), ["lime:0"])
     }

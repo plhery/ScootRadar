@@ -2297,6 +2297,22 @@ extension ScooterModelsTests {
         XCTAssertEqual(ScooterProviderCoverage.swissProviders(in: swissView(48.8566, 2.3522)), [])
     }
 
+    // With Bikes alone, the apps that rent bikes in the town, whatever their feeds list at the moment (Desk [796]), as
+    // providersForViewport on the web.
+    func testWithBikesAloneAViewListsTheAppsThatRentBikesThere() {
+        func bikes(_ latitude: Double, _ longitude: Double) -> [ScooterProvider] {
+            ScooterProviderCoverage.bikeProviders(in: swissView(latitude, longitude))
+        }
+        XCTAssertEqual(bikes(59.9139, 10.7522), [.oslo_bysykkel])
+        XCTAssertEqual(Set(bikes(52.52, 13.405)), [.bolt, .lime, .voi, .nextbike, .callabike])
+        XCTAssertEqual(bikes(60.3925, 5.3233), [])
+        XCTAssertEqual(Set(bikes(47.3769, 8.5417)), [.lime, .voi, .publibike])
+        XCTAssertEqual(bikes(46.948, 7.4474), [.publibike])
+        XCTAssertEqual(bikes(47.4997, 8.7241), [.voi])
+        // A town of bikes alone is as it was.
+        XCTAssertEqual(bikes(48.8566, 2.3522), ScooterProviderCoverage.providers(in: swissView(48.8566, 2.3522), bikes: true))
+    }
+
     func testClosestCityLabelsShowWholeKilometres() throws {
         let lungern = GeoPoint(latitude: 46.7741, longitude: 8.1558)
         let closest = ScooterCityCatalog.nearest(to: lungern, count: 3)

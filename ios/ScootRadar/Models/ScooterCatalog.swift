@@ -130,6 +130,9 @@ final class ScooterCatalogSnapshot: Sendable {
     let rentalPolicies: [String: ScooterRentalLinkPolicy.ProviderPolicy]
     let swissAreas: [ScooterProviderCoverage.SwissArea]
     let regionalSystems: [(ScooterProvider, GeoBounds)]
+    /// Those of regionalSystems whose app rents bikes there too, listed with Bikes alone chosen (docs/bikes-beta.md,
+    /// "Bikes alone"); nil for a live catalog that doesn't say.
+    let systemsWithBikes: [(ScooterProvider, GeoBounds)]?
     let bikeAreas: [(ScooterProvider, GeoBounds)]
     let swissProviders: [ScooterProvider]
     let cities: [ScooterCity]
@@ -147,6 +150,7 @@ final class ScooterCatalogSnapshot: Sendable {
         rentalPolicies: [String: ScooterRentalLinkPolicy.ProviderPolicy],
         swissAreas: [ScooterProviderCoverage.SwissArea],
         regionalSystems: [(ScooterProvider, GeoBounds)],
+        systemsWithBikes: [(ScooterProvider, GeoBounds)]?,
         bikeAreas: [(ScooterProvider, GeoBounds)],
         swissProviders: [ScooterProvider],
         cities: [ScooterCity],
@@ -164,6 +168,7 @@ final class ScooterCatalogSnapshot: Sendable {
         self.rentalPolicies = rentalPolicies
         self.swissAreas = swissAreas
         self.regionalSystems = regionalSystems
+        self.systemsWithBikes = systemsWithBikes
         self.bikeAreas = bikeAreas
         self.swissProviders = swissProviders
         self.cities = cities
@@ -177,23 +182,31 @@ final class ScooterCatalogSnapshot: Sendable {
 
     /// The catalog the app is built with (ProviderCatalog.generated.swift), made the first time it is used: not at
     /// all in a launch that installs a live catalog.
-    static let bundled = ScooterCatalogSnapshot(
-        revision: nil,
-        providers: ScooterProvider.bundledDetails.map(ScooterProvider.init),
-        matchers: ScooterProvider.bundledMatchers,
-        rentalPolicies: ScooterRentalLinkPolicy.bundledPolicies,
-        swissAreas: ScooterBundledCoverage.swissAreas,
-        regionalSystems: ScooterBundledCoverage.regionalSystems(),
-        bikeAreas: ScooterBundledCoverage.bikeAreas(),
-        swissProviders: ScooterBundledCoverage.swissProviders,
-        cities: ScooterBundledCities.cities(),
-        bikeCities: ScooterBundledCities.bikeCities(),
-        cityCount: ScooterBundledCities.cityCount,
-        countryCount: ScooterBundledCities.countryCount,
-        countryAnchors: ScooterBundledCountries.anchors,
-        countryCredits: ScooterBundledCountries.credits,
-        regionTotals: ScooterBundledCountries.regionTotals
-    )
+    static let bundled: ScooterCatalogSnapshot = {
+        let regionalSystems = ScooterBundledCoverage.regionalSystems()
+        return ScooterCatalogSnapshot(
+            revision: nil,
+            providers: ScooterProvider.bundledDetails.map(ScooterProvider.init),
+            matchers: ScooterProvider.bundledMatchers,
+            rentalPolicies: ScooterRentalLinkPolicy.bundledPolicies,
+            swissAreas: zip(ScooterBundledCoverage.swissAreas, ScooterBundledCoverage.swissBikes).map { area, bikes in
+                var area = area
+                area.bikes = bikes
+                return area
+            },
+            regionalSystems: regionalSystems,
+            systemsWithBikes: ScooterBundledCoverage.systemsWithBikes.map { regionalSystems[$0] },
+            bikeAreas: ScooterBundledCoverage.bikeAreas(),
+            swissProviders: ScooterBundledCoverage.swissProviders,
+            cities: ScooterBundledCities.cities(),
+            bikeCities: ScooterBundledCities.bikeCities(),
+            cityCount: ScooterBundledCities.cityCount,
+            countryCount: ScooterBundledCities.countryCount,
+            countryAnchors: ScooterBundledCountries.anchors,
+            countryCredits: ScooterBundledCountries.credits,
+            regionTotals: ScooterBundledCountries.regionTotals
+        )
+    }()
 
     /// The brands a live catalog added, in its order.
     var liveProviders: [ScooterProvider] { providers.filter(\.isLive) }

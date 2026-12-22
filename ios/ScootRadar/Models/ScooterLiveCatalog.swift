@@ -23,6 +23,8 @@ enum ScooterLiveCatalog {
         case matcherOrder
         /// A coordinate that is not a number, or a box whose south is north of its north or west east of its east.
         case coordinates(String)
+        /// A position in systemsWithBikes that is no row of regionalSystems.
+        case systemsWithBikes(Int)
         /// A town without an id, a name or a two-letter country code.
         case town(String)
         /// Fewer than nine tenths of the build's towns: a mistake, not news.
@@ -83,6 +85,8 @@ enum ScooterLiveCatalog {
             let center: [Double]
             let bounds: [Double]
             let providers: [String]
+            /// Those of them that rent bikes there: since 22 December 2026.
+            var bikes: [String]?
         }
 
         /// ["moin", south, west, north, east].
@@ -144,13 +148,16 @@ enum ScooterLiveCatalog {
         let matcherOrder: [String]
         let swissAreas: [SwissArea]
         let regionalSystems: [Area]
+        /// The rows of regionalSystems, from 0, whose app rents bikes there too: since 22 December 2026.
+        let systemsWithBikes: [Int]?
         let bikeAreas: [Area]
         let cities: [City]
         let bikeCities: [City]
         let countries: Countries
 
         private enum CodingKeys: String, CodingKey {
-            case revision, schema, providers, matcherOrder, swissAreas, regionalSystems, bikeAreas, cities, bikeCities, countries
+            case revision, schema, providers, matcherOrder, swissAreas, regionalSystems, systemsWithBikes, bikeAreas, cities, bikeCities,
+                countries
         }
 
         /// The format first: a file of another one is told apart from one this app cannot read.
@@ -164,6 +171,7 @@ enum ScooterLiveCatalog {
             matcherOrder = try container.decode([String].self, forKey: .matcherOrder)
             swissAreas = try container.decode([SwissArea].self, forKey: .swissAreas)
             regionalSystems = try container.decode([Area].self, forKey: .regionalSystems)
+            systemsWithBikes = try container.decodeIfPresent([Int].self, forKey: .systemsWithBikes)
             bikeAreas = try container.decode([Area].self, forKey: .bikeAreas)
             cities = try container.decode([City].self, forKey: .cities)
             bikeCities = try container.decode([City].self, forKey: .bikeCities)
@@ -197,6 +205,9 @@ enum ScooterLiveCatalog {
             try checkBox(area.bounds, "a Swiss area")
         }
         for area in file.regionalSystems { try checkBox(area.bounds, "\(area.provider)'s area") }
+        if let position = file.systemsWithBikes?.first(where: { !file.regionalSystems.indices.contains($0) }) {
+            throw Problem.systemsWithBikes(position)
+        }
         for area in file.bikeAreas { try checkBox(area.bounds, "\(area.provider)'s bike area") }
         for town in file.cities + file.bikeCities {
             guard !town.id.isEmpty, !town.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
@@ -335,7 +346,9 @@ enum ScooterLiveCatalog {
         let swissAreas = file.swissAreas.compactMap { area -> ScooterProviderCoverage.SwissArea? in
             let named = area.providers.compactMap { known[$0] }
             guard named.count == area.providers.count else { return nil }
-            return ScooterProviderCoverage.SwissArea(center: point(area.center), bounds: box(area.bounds), providers: named)
+            return ScooterProviderCoverage.SwissArea(
+                center: point(area.center), bounds: box(area.bounds), providers: named, bikes: area.bikes?.compactMap { known[$0] }
+            )
         }
         let areas = { (rows: [File.Area]) in rows.compactMap { row in known[row.provider].map { ($0, box(row.bounds)) } } }
         let cities = file.cities.map(city)
@@ -347,6 +360,7 @@ enum ScooterLiveCatalog {
             rentalPolicies: policies,
             swissAreas: swissAreas,
             regionalSystems: areas(file.regionalSystems),
+            systemsWithBikes: file.systemsWithBikes.map { positions in areas(positions.map { file.regionalSystems[$0] }) },
             bikeAreas: areas(file.bikeAreas),
             swissProviders: file.providers.filter { $0.switzerland == true }.compactMap { known[$0.key] },
             cities: cities,
