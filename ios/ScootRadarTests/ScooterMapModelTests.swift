@@ -7073,7 +7073,7 @@ extension ScooterMapModelTests {
         model.setMinimumRange(7_000)
         XCTAssertEqual(Set(model.mapScooters.map(\.id)), ["lime:lime-far", "bolt:bolt-full", "dott:dott-battery"])
 
-        model.setMinimumRange(5_000)
+        model.setMinimumRange(40_000)
         XCTAssertEqual(model.minimumRange, 30_000, "No further than the slider's last step")
         model.showProviders([.voi])
         XCTAssertEqual(model.dock, .filtersHideEverything(ScooterFilterSummary(
