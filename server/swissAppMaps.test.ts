@@ -107,6 +107,20 @@ describe('collectFromAppMap', () => {
       { current, graceMs: 10 });
     expect(late.vehicles[0].deep_link).toBe('https://bolt.eu/n1');
   });
+
+  it('gives the scooters their listed price while the national feed has not answered since the cache started, and its own once it has', async () => {
+    const current = fresh();
+    const now = () => Date.parse('2026-12-22T12:00:00Z');
+    const rider = async () => app([scooter('a', 47.37, 8.54), scooter('bike', 47.38, 8.54, { vehicle_type: 'ebike' })]);
+    const prices = async (feed: () => Promise<SourceVehicles>) =>
+      (await collectFromAppMap('national:bolt_zurich', feed, rider, { current, now })).vehicles.map(vehicle => vehicle.pricing);
+    const listed = { ...chf(42), minute_fee_from: true, listed_on: '2026-12-22' };
+    // A bike never gets the scooters'.
+    expect(await prices(async () => { throw new Error('HTTP 502'); })).toEqual([listed, undefined]);
+    expect(await prices(async () => national([]))).toEqual([listed, undefined]);
+    expect(await prices(async () => national([official('n1', 47.37, 8.54, 48)]))).toEqual([chf(48), undefined]);
+    expect(await prices(async () => { throw new Error('HTTP 502'); })).toEqual([chf(48), undefined]);
+  });
 });
 
 describe('withSwissAppMaps', () => {

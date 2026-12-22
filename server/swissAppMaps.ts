@@ -2,6 +2,7 @@ import type { ProviderKey } from '../src/generated/providers';
 import { VEHICLE_MAX_AGE_MS } from '../src/lib/dataFreshness';
 import { standbyNationalFeed } from '../src/lib/feedCoverage';
 import { boundsCenter, haversineM, pairWithin } from '../src/lib/geo';
+import { withListedPricing } from '../src/lib/listedPrices';
 import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
 import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterFeeds';
 import type { FeedSnapshot } from '../src/lib/scooterSnapshots';
@@ -24,8 +25,10 @@ import { collectVoiRegion } from './voiApp';
  * The national feeds keep their ids, towns, zones and alerts. Each collection reads both: a scooter
  * of the rider map takes the price, range and rental links of the national one standing on it, and
  * its battery when the rider map has none (Dott's). One the national feed has yet to see where it
- * stands takes the price of the nearest that it has. The national feed alone stands while a rider
- * map fails.
+ * stands takes the price of the nearest that it has. Until the national feed has answered since the
+ * cache started, and it is refused while its time is over 15 minutes old, a scooter takes the price
+ * listed for its system (data/listed-prices.json). The national feed alone stands while a rider map
+ * fails.
  */
 interface SwissAppMap {
   provider: Extract<ProviderKey, 'bolt' | 'voi' | 'dott'>;
@@ -164,7 +167,10 @@ export async function collectFromAppMap(id: string, national: () => Promise<Sour
   let timer: NodeJS.Timeout | undefined;
   await Promise.race([official.catch(() => undefined), new Promise(resolve => { timer = setTimeout(resolve, graceMs); })]);
   clearTimeout(timer);
-  return { ...own, vehicles: mergeAppMap(own.vehicles, current.national.get(id) ?? []) };
+  // The national feed's attributes are kept in memory alone: after a restart, none has a price until
+  // that feed answers with scooters again, but the one listed for its system, if any.
+  const vehicles = mergeAppMap(own.vehicles, current.national.get(id) ?? []);
+  return { ...own, vehicles: withListedPricing({ id: id.slice(id.indexOf(':') + 1) }, vehicles, now()) };
 }
 
 async function readAppMap(id: string, map: SwissAppMap, current: SwissAppMapState): Promise<SourceVehicles> {

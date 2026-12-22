@@ -120,6 +120,17 @@ describe('withListedPricing', () => {
     expect(withListedPricing(system('voi_gb_app_348'), bikes, now).map(vehicle => vehicle.pricing?.minute_fee_minor_units)).toEqual([undefined, 22]);
   });
 
+  it("gives Bolt's Swiss scooters the price its feed lists, \"from\" in Zürich, which has two, where they came without one", () => {
+    const price = (id: string, lat: number, lng: number, pricing?: Vehicle['pricing']) =>
+      withListedPricing({ id }, [scooter(lat, lng, pricing)], at('2026-12-22T12:00:00Z'))[0].pricing;
+    expect(price('bolt_zurich', 47.377, 8.542)).toEqual({
+      currency: 'CHF', unlock_fee_minor_units: 100, minute_fee_minor_units: 42, minute_fee_from: true, listed_on: '2026-12-22' });
+    expect(price('bolt_basel', 47.56, 7.589)).toEqual({
+      currency: 'CHF', unlock_fee_minor_units: 100, minute_fee_minor_units: 45, listed_on: '2026-12-22' });
+    const lake = { currency: 'CHF', unlock_fee_minor_units: 100, minute_fee_minor_units: 48 };
+    expect(price('bolt_zurich', 47.26, 8.6, lake)).toBe(lake);
+  });
+
   it('leaves a price the scooter has, and a system with none listed', () => {
     const own = { currency: 'GBP', unlock_fee_minor_units: 0, minute_fee_minor_units: 25 };
     expect(withListedPricing(system('voi_gb_app_348'), [scooter(51.51, -0.59, own)], now)[0].pricing).toBe(own);
@@ -159,8 +170,8 @@ describe('data/listed-prices.json', () => {
         // Tax comes on top where the country's prices are given before it.
         expect(entry.plus_tax, id).toBe(PRICES_BEFORE_TAX.has(system.country));
       } else {
-        // Not in a country catalog: a Swiss system from sharedmobility.ch, such as bird-zurich.
-        expect(id, `${id} is in no catalog`).toMatch(/^[a-z]+-[a-z-]+$/);
+        // Not in a country catalog: a Swiss system from sharedmobility.ch, such as bird-zurich or bolt_zurich.
+        expect(id, `${id} is in no catalog`).toMatch(/^[a-z]+[-_][a-z-]+$/);
         expect(entry.currency).toBe('CHF');
         expect(entry.plus_tax).toBe(false);
       }

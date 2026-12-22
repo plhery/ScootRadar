@@ -49,6 +49,27 @@ after the old one, and `increase()` and `rate()` took each drop for a restart an
 again. Since 20 October 2026 at 16:52 UTC each container's counters are series of
 their own, so a query adds them up with `sum`.
 
+`increase()` leaves out the value a series starts with. A counter that is there from the
+container's start, at 0, loses nothing; one whose labels first appear with the event they
+count, as a town's or a feed's, loses that first event in every container, so after every
+deploy. How much depends on the labels and the deploys, 19 containers from 12 to 18 December
+2026 and 24 from 15 to 21 December:
+
+| Counter | `increase()` over the week, against the samples themselves |
+| --- | --- |
+| `scootradar_town_requests_total` | 12.2% low (22,002 for 25,048), then 16.9% (20,335 for 24,459); 21.4% on 21 December alone, with 8 containers |
+| `scootradar_feed_collections_total`, Lime's app maps | 23.6% low from 15 to 21 December: a few collections a feed, so little for a busy one |
+| `scootradar_refreshes_total` and `scootradar_refresh_seconds`, cold | 2.8% and 2.6% low from 15 to 21 December |
+| The clients', Lime accounts', held calls' and wakes' counters | nothing lost |
+
+Add the first values back, those of the series that were not there when the window began,
+with `x` the counter and its labels:
+
+`sum by (town)(increase(x[7d]) + (min_over_time(x[7d]) unless x offset 7d) or increase(x[7d]))`
+
+The town counter then reads 1.7% and 1.2% low on the same two weeks: what remains comes
+from containers that took an earlier one's address, whose series they carry on.
+
 Labels hold feed ids, sources, providers, countries, routes and status codes only. The
 feed series follow the snapshot at each scrape, with the states of the
 `snapshot_feed_state` log line; feeds never attempted are left out, and so are skipped
@@ -79,9 +100,14 @@ those not from sharedmobility.ch (see [Empty feeds](#empty-feeds)):
 - `scootradar_feed_vehicles`: available standing scooters held, 0 once expired, or while
   the operator lists none, or for Bird's, Spin's and Bolt's own feeds once their data is
   fifteen minutes old and dropped (which "feed empty", over 3 days, ignores).
-- `scootradar_feed_priced_vehicles`: of those, the scooters with a price. The others
-  name no plan (Bird, PubliBike), a plan the feed's plans don't list, or one the app
-  cannot show as an unlock fee and a minute price.
+- `scootradar_feed_priced_vehicles`: of those, the scooters with a price, their feed's or
+  the one listed by hand in data/listed-prices.json, as PubliBike's in Zürich and
+  Biel/Bienne. The others have none listed and name no plan (Bird's, or PubliBike's in
+  Ticino, where it rents no e-scooter by the ride), a plan the feed's plans don't list,
+  or one the app cannot show as an unlock fee and a minute price. Bolt's, Voi's and Dott's
+  Swiss scooters take theirs from sharedmobility.ch's feed, kept in memory alone: after a
+  restart Voi's and Dott's count here only once that feed gives positions under 15 minutes
+  old, while Bolt's have their listed one.
 - `scootradar_feed_bikes`: the bikes and e-bikes held beside the scooters, in beta since
   29 November 2026 (docs/bikes-beta.md), 0 once expired. Neither of the two above counts
   them, so "feed empty" and the panels still count scooters. A feed of bikes alone
@@ -223,10 +249,12 @@ those not from sharedmobility.ch (see [Empty feeds](#empty-feeds)):
   its map was looked at; a held request, the city totals and a view outside every
   town are not counted. It is counted from the request alone, linked to no visitor.
   It answers which towns are looked at and whether a town's audience follows its
-  coverage, e.g. the towns of one go-live week:
-  `sum by (town)(increase(scootradar_town_requests_total{town=~"nz:.*"}[7d]))`; the
-  weekly review's queries are in `~/lane-notes/scootradar/metrics.md`. Since
-  5 December 2026.
+  coverage, e.g. the towns of one go-live week, with the first request each container
+  counted, which `increase()` alone leaves out (see [Metrics](#metrics)):
+  `sum by (town)(increase(scootradar_town_requests_total{town=~"nz:.*"}[7d]) + (min_over_time(scootradar_town_requests_total{town=~"nz:.*"}[7d]) unless scootradar_town_requests_total{town=~"nz:.*"} offset 7d) or increase(scootradar_town_requests_total{town=~"nz:.*"}[7d]))`.
+  Without it a small town loses most: 270 of the 607 towns looked at from 15 to
+  21 December 2026 read 0, and Berlin 2% less. The weekly review's queries are in
+  `~/lane-notes/scootradar/metrics.md`. Since 5 December 2026.
 - `scootradar_unwatched_requests_total`: requests for scooters answered from what the
   cache holds without collecting their view: their visitor had already asked for 32
   other areas that quarter hour.

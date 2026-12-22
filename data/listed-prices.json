@@ -1,5 +1,5 @@
 {
-  "about": "Prices for the systems whose feeds publish none, copied by hand from the operator's public price list, or from the city's (on a campus, the university's) where the operator publishes none. An entry is for the system's scooters, or with `vehicle_type` (\"ebike\", \"bike\") for its bikes of that kind. An entry with `days` (\"sat\", \"sun\", told by the clock of `timeZone`) is the price on those days only, and goes before the feed's own price then, for an operator that charges differently on them while its feed gives one price all week. Where the operator gives a range a minute, `minute_fee_minor_units` is its lowest and `minute_fee_from` is true, and the card says \"from\". A fee charged on every ride, such as San Francisco's permit fee, goes with the unlock fee. `checked` is the day the price was last read at `url`, and `quote` is what the page said. The map shows an entry's price until it is `staleAfterDays` old; the weekly catalog check fails from `recheckAfterDays`, so that someone reads the page again and updates the price and the day.",
+  "about": "Prices for the systems whose feeds publish none, copied by hand from the operator's public price list, or from the city's (on a campus, the university's) where the operator publishes none. An entry is for the system's scooters, or with `vehicle_type` (\"ebike\", \"bike\") for its bikes of that kind. An entry with `days` (\"sat\", \"sun\", told by the clock of `timeZone`) is the price on those days only, and goes before the feed's own price then, for an operator that charges differently on them while its feed gives one price all week. Where the operator gives a range a minute, `minute_fee_minor_units` is its lowest and `minute_fee_from` is true, and the card says \"from\". A system whose feed gives a price can have an entry too, as Bolt's Swiss ones, for when that feed is late or empty: the feed's own price goes first. A fee charged on every ride, such as San Francisco's permit fee, goes with the unlock fee. `checked` is the day the price was last read at `url`, and `quote` is what the page said. The map shows an entry's price until it is `staleAfterDays` old; the weekly catalog check fails from `recheckAfterDays`, so that someone reads the page again and updates the price and the day.",
   "recheckAfterDays": 90,
   "staleAfterDays": 180,
   "prices": [
@@ -34,6 +34,33 @@
       "url": "https://www.publibike.ch/de/abos",
       "quote": "E-Scooter Zürich & Biel/Bienne Freischaltgebühr: CHF 1 Pro Minute: CHF 0.20/min",
       "checked": "2026-10-18"
+    },
+    {
+      "systems": [
+        "bolt_zurich"
+      ],
+      "currency": "CHF",
+      "unlock_fee_minor_units": 100,
+      "minute_fee_minor_units": 42,
+      "minute_fee_from": true,
+      "plus_tax": false,
+      "source": "operator",
+      "url": "https://api.mobidata-bw.de/sharing/gbfs/v3/bolt_zurich/system_pricing_plans",
+      "quote": "Unlock 1.00 CHF, 0.42 CHF/MIN. … Unlock 1.00 CHF, 0.48 CHF/MIN.",
+      "checked": "2026-12-22"
+    },
+    {
+      "systems": [
+        "bolt_basel"
+      ],
+      "currency": "CHF",
+      "unlock_fee_minor_units": 100,
+      "minute_fee_minor_units": 45,
+      "plus_tax": false,
+      "source": "operator",
+      "url": "https://api.mobidata-bw.de/sharing/gbfs/v3/bolt_basel/system_pricing_plans",
+      "quote": "Unlock 1.00 CHF, 0.45 CHF/MIN.",
+      "checked": "2026-12-22"
     },
     {
       "systems": [

@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Yokohama: LUUP and Lime, prices, rides to Tokyo, Japan’s 20 km/h rules and parking',
   lede: 'To rent an e-scooter in Yokohama, use LUUP or Lime. As of December 2026 LUUP charges ¥50 to unlock and ¥15 a minute, tax included (¥200 for ten minutes), ¥10 a minute less than in Tokyo, for every vehicle it rents; Lime rents only its seated Lime Rakumo, from ports around the bay. You must be 16 or over and need no licence. The law asks you to wear a helmet but sets no fine for going without. Ride on the left edge of the road or in the cycle lane, on a pavement only where a sign allows it and at 6 km/h, and don’t ride into a city park.',
   published: '2026-12-06',
-  updated: '2026-12-06',
+  updated: '2026-12-22',
   city: 'jp:Yokohama',
   sections: [
     {
@@ -23,7 +23,7 @@ const guide: Guide = {
             '**Lime** arrived in September 2025 with eBoard, a Yokohama partner, and rents only the seated **Lime Rakumo**. It opened with ports at Yokohama Red Brick Warehouse, the Osanbashi passenger terminal, the Nippon Maru and Port Museum, Marine Tower and Hammerhead, among others. You may end a ride at any Lime port, and a beacon at each one stops you parking anywhere else. Before your first ride you must answer every question of Lime’s test in the app correctly.',
           ],
         },
-        '**baybike**, docomo’s docked bike share (now called NOLL), rents e-assist bikes for ¥165 per 30 minutes; a ¥1,650 pass from a convenience store lasts until 23:59, and a ¥3,300 month includes every ride up to 30 minutes. Its bikes can’t be returned in docomo’s Tokyo or Kawasaki areas.',
+        '**baybike**, docomo’s docked bike share (now called NOLL), rents e-assist bikes, and changes its prices on **5 January 2027 at 10:00**. A ride started before then costs ¥165 per 30 minutes; one started later costs ¥99 per 10 minutes, on the new bikes that arrive that day too, until a launch offer ends and those cost ¥120. The pass from a convenience store goes from ¥1,650 until 23:59 to ¥2,500 for 12 hours, on the older bikes only, and passes of 3 hours (¥900) and 6 hours (¥1,500) are added. A month stays at ¥3,300 and includes every ride up to 30 minutes, but only 30 rides once the offer ends; docomo hasn’t said when that is. Its bikes can’t be returned in docomo’s Tokyo or Kawasaki areas.',
         'For the steps of a first rental, read [how to rent an e-scooter](guide:how-to-rent).',
       ],
     },
@@ -158,6 +158,8 @@ const guide: Guide = {
     { title: 'Lime Japan: Keikyu partnership and helmet-selfie discount (22 January 2026, Japanese)', url: 'https://prtimes.jp/main/html/rd/p/000000038.000147507.html' },
     { title: 'Business Insider Japan: Lime’s Japan launch, both vehicles specified small motorised bicycles, ID age check (August 2024, Japanese)', url: 'https://www.businessinsider.jp/post-292248' },
     { title: 'docomo bike share: baybike Yokohama fares (Japanese)', url: 'https://docomo-cycle.jp/yokohama/' },
+    { title: 'docomo bike share: new bikes and fares in Yokohama from 5 January 2027 (17 December 2026, Japanese)', url: 'https://docomo-cycle.jp/yokohama/information/2026-12-17/' },
+    { title: 'docomo bike share: fares before and after 5 January 2027, by area (17 December 2026, PDF, Japanese)', url: 'https://docomo-cycle.jp/assets/pdf/price/noll_new_price_tokyo_sendai_yokohama_kawasaki.pdf' },
     { title: 'City of Yokohama: e-scooter rules and helmets (1 April 2026, Japanese)', url: 'https://www.city.yokohama.lg.jp/kurashi/machizukuri-kankyo/kotsu/anzen/sonota/kickboard.html' },
     { title: 'City of Yokohama: bicycle-parking ordinance, removal fees (art. 16, Japanese)', url: 'https://cgi.city.yokohama.lg.jp/somu/reiki/reiki_honbun/g202RG00000834.html' },
     { title: 'City of Yokohama: removed bicycles and motorbikes, FAQ (27 November 2026, Japanese)', url: 'https://www.city.yokohama.lg.jp/kurashi/machizukuri-kankyo/kotsu/bycycle/ido-hokan-henkan/houchi-faq.html' },

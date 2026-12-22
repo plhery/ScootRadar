@@ -832,6 +832,11 @@ Japan's two docked shares, one feed each on ODPT, read live at 20:00 and 20:02 U
 - **E-bikes.** HELLO CYCLING's are all e-bikes, its one type. docomo's feed names no type, and its bikes
   counted as pedal bikes until 21 December 2026; it rents e-bikes alone (docomo-cycle.jp, NOLL's guide and prices), so
   its entry says `untypedEbikes`.
+- **docomo's prices** aren't on the map: its feed lists no plan (`system_pricing_plans` answers 404 on 22 December
+  2026), and it charges by blocks, ¥165 per 30 minutes or ¥99 per 10, which a card can't show as an unlock fee and a
+  minute price. So nothing on the map changes on 5 January 2027 at 10:00 Japan time, when Tokyo, Yokohama, Kawasaki
+  and Sendai take the ride fares Hiroshima (24 November 2026) and Osaka (1 December) already have
+  ([docomo, 17 December 2026](https://docomo-cycle.jp/tokyo/information/2026-12-17/)); the Yokohama guide gives both.
 - **Generated catalogs.** 253 towns of bikes alone where there were 224, and 664 bike area boxes where there were 612.
 - **Left out by the boxes:** HELLO CYCLING's 1,570 ports (3,750 bikes) beyond its 35 areas, in some 80 places across
   Japan (Ikeda, Yao, Shōdoshima, Okinawa beyond Naha, Sagamihara, Azumino, Yamaguchi, Mito and others), and docomo's
