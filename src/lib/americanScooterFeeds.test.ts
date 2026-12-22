@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { fetchScooters, unlinkedScooterPlan } from './scooterFeeds';
+import { fetchScooters, unlinkedPlans } from './scooterFeeds';
 import { upstreamJsonCache } from './upstreamJsonCache';
 import { REGIONAL_SCOOTER_CITIES, REGIONAL_SCOOTER_SYSTEMS, searchRegionalScooterCities, serviceAreas } from './regionalScooterSystems';
 import { activeSeasonalPause } from './seasonalPauses';
@@ -331,11 +331,11 @@ describe('the United States', () => {
       const typesById = new Map(types.map(type => [type.vehicle_type_id, type]));
       const plans = { pricing: new Map([['SCOOTER_SINGLE_RIDE', { currency: 'USD', unlock_fee_minor_units: 100, minute_fee_minor_units: 44 }]]),
         names: new Map() };
-      expect(unlinkedScooterPlan('lyft', typesById, plans)).toBe('SCOOTER_SINGLE_RIDE');
-      expect(unlinkedScooterPlan('lyft', typesById, { pricing: new Map(), names: new Map() })).toBeUndefined();
-      expect(unlinkedScooterPlan('lyft', new Map([...typesById, ['4', { ...types[2], vehicle_type_id: '4' }]]), plans)).toBeUndefined();
-      expect(unlinkedScooterPlan('lyft', new Map([['3', { ...types[2], default_pricing_plan_id: 'OTHER' }]]), plans)).toBeUndefined();
-      expect(unlinkedScooterPlan('bird', typesById, plans)).toBeUndefined();
+      expect([...unlinkedPlans('lyft', typesById, plans)]).toEqual([['3', 'SCOOTER_SINGLE_RIDE']]);
+      expect(unlinkedPlans('lyft', typesById, { pricing: new Map(), names: new Map() }).size).toBe(0);
+      expect(unlinkedPlans('lyft', new Map([...typesById, ['4', { ...types[2], vehicle_type_id: '4' }]]), plans).size).toBe(0);
+      expect(unlinkedPlans('lyft', new Map([['3', { ...types[2], default_pricing_plan_id: 'OTHER' }]]), plans).size).toBe(0);
+      expect(unlinkedPlans('bird', typesById, plans).size).toBe(0);
     });
 
     it('shows the scooters docked at Divvy\'s stations, which only their count by type lists, each at its station', async () => {

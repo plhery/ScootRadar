@@ -32,9 +32,10 @@ is refused (400, "Unknown vehicle type").
   battery, and a pedal bike has none. Every bike asked for is given, whatever the minimum.
 - `batteryRanges` are the scooters' only: a bike's range is never estimated from its app's scooter battery
   figure. A bike has a `range_m` only where its feed reports one, and a battery only where it reports one.
-- A bike is priced only where its own feed prices it (a GBFS plan of its own type, an app map's price for it):
-  never with the operator's listed scooter price (`data/listed-prices.json`), nor a plan the cache takes to be
-  the scooters'.
+- A bike is priced only where its own feed prices it (a GBFS plan of its own type, or the one of the feed's plans
+  that can only be its kind's, as Beryl's, `unlinkedPlans`; an app map's price for it) or where a listed price is for
+  its kind (`vehicle_type` in `data/listed-prices.json`: Beryl's weekend prices in Brighton): never with the scooters'
+  listed price or plan.
 - Night bans and seasonal pauses (`data/rental-curfews.json`, `seasonalPauses.ts`) are scooter rules: the apps
   say nothing of them to a reader asking for bikes alone. The cache reads, awaits, counts and names as failed the
   bikes a feed rents on through its scooters' pause, as Lime's in Mississauga (`bikesRunInPause`); a feed of bikes

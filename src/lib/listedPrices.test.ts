@@ -83,6 +83,12 @@ describe('listedPriceLookup', () => {
     expect(weekends('beryl_gb_brighton', 50.82, -0.14, at('2027-04-24T12:00:00Z'), feed)).toBe(feed);
   });
 
+  it('gives a price listed for a kind of bike to that kind alone, and never the scooters\' to a bike', () => {
+    const kinds = listedPriceLookup([CHICAGO, { ...CHICAGO, vehicle_type: 'ebike', minute_fee_minor_units: 30 }], 180);
+    const rate = (kind?: string) => kinds('lime_us_chicago', 41.88, -87.63, at('2026-10-18T12:00:00Z'), undefined, kind)?.minute_fee_minor_units;
+    expect([rate(), rate('scooter'), rate('ebike'), rate('bike')]).toEqual([39, 39, 30, undefined]);
+  });
+
   it('counts whole days since the check', () => {
     expect(listedPriceAge(CHICAGO, at('2026-10-18T23:00:00Z'))).toBe(0);
     expect(listedPriceAge(CHICAGO, at('2027-01-16T00:00:00Z'))).toBe(90);
@@ -136,6 +142,7 @@ describe('data/listed-prices.json', () => {
     expect(Number.isInteger(entry.unlock_fee_minor_units) && entry.unlock_fee_minor_units >= 0).toBe(true);
     expect(Number.isInteger(entry.minute_fee_minor_units) && entry.minute_fee_minor_units > 0).toBe(true);
     expect(entry.minute_fee_from ?? true).toBe(true);
+    expect([undefined, 'ebike', 'bike']).toContain(entry.vehicle_type);
     expect(['operator', 'city']).toContain(entry.source);
     expect(entry.url).toMatch(/^https:\/\//);
     expect(entry.quote.trim()).not.toBe('');
@@ -160,8 +167,9 @@ describe('data/listed-prices.json', () => {
     }
   });
 
-  it('gives each system at most one price for the whole of it', () => {
-    const whole = LISTED_PRICES.filter(entry => !entry.bounds && !entry.days).flatMap(entry => entry.systems);
+  it('gives each system at most one price for the whole of it, for each kind of vehicle', () => {
+    const whole = LISTED_PRICES.filter(entry => !entry.bounds && !entry.days)
+      .flatMap(entry => entry.systems.map(system => `${system} ${entry.vehicle_type ?? 'scooter'}`));
     expect(whole.length).toBe(new Set(whole).size);
   });
 });

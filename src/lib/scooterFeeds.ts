@@ -574,7 +574,7 @@ function toVehicle(
   query: Pick<FeedQuery, 'origin'>,
   plans: PlanPrices,
   type?: VehicleType,
-  scooterPlanId?: string,
+  unlinked?: ReadonlyMap<string, string>,
   unlisted?: Set<string>,
   kind: 'scooter' | 'ebike' | 'bike' = 'scooter',
   stationLinks?: Map<object, RentalUris>
@@ -593,13 +593,14 @@ function toVehicle(
     ? Math.round(haversineM(query.origin[0], query.origin[1], lat, lng) * 10) / 10
     : null;
   const bike = kind !== 'scooter';
-  // A bike only by a plan of its own, never by the one the cache takes to be the scooters'.
-  const planId = raw.pricing_plan_id ?? type?.default_pricing_plan_id ?? (bike ? undefined : scooterPlanId);
+  // The plan it names, or its type, or else the one that can only be its type's (unlinkedPlans): never another kind's.
+  const planId = raw.pricing_plan_id ?? type?.default_pricing_plan_id ?? (type && unlinked?.get(type.vehicle_type_id));
   const feedPricing = planId ? plans.pricing.get(planId) : undefined;
   // Where the feed prices none, as Lime's, Bird's and Spin's, the operator's listed price; and on
-  // the days the operator charges what its feed doesn't say, as Beryl in Brighton at weekends. Listed
-  // prices are the scooters': a bike has its feed's or none (docs/bikes-beta.md).
-  const pricing = bike ? feedPricing : listedPricing(systemId, lat, lng, Date.now(), feedPricing);
+  // the days the operator charges what its feed doesn't say, as Beryl in Brighton at weekends. A bike
+  // has its feed's or one listed for its own kind, never the scooters' (docs/bikes-beta.md).
+  const cargo = bike && type?.form_factor === 'cargo_bicycle';
+  const pricing = listedPricing(systemId, lat, lng, Date.now(), feedPricing, cargo ? `cargo_${kind}` : kind);
   // A bike's plan missing from the list does not have the list read again: the scooters' alone do, as before bikes.
   if (planId && !bike && !plans.listed.has(planId)) unlisted?.add(planId);
 
@@ -616,7 +617,7 @@ function toVehicle(
     ...(pricing ? { pricing } : {}),
     ...(bike ? { vehicle_type: kind } : {}),
     // A cargo bike, as nextbike's CARGObikes, keeps its kind, e-bike or bike, and says it carries loads.
-    ...(bike && type?.form_factor === 'cargo_bicycle' ? { cargo: true } : {}),
+    ...(cargo ? { cargo: true } : {}),
   };
 }
 
@@ -626,7 +627,7 @@ function filterVehicles(
   types: Map<string, VehicleType>,
   query: FeedQuery,
   plans: PlanPrices = NO_PLANS,
-  scooterPlanId?: string,
+  unlinked?: ReadonlyMap<string, string>,
   unlisted?: Set<string>,
   stations?: ReadonlyMap<string, StationPlace>
 ): Vehicle[] {
@@ -653,7 +654,7 @@ function filterVehicles(
       !boundsContainPoint(query.bounds, lat, lng)
     ) continue;
 
-    const vehicle = toVehicle(systemId, provider, raw, query, plans, types.get(raw.vehicle_type_id!), scooterPlanId, unlisted, kind,
+    const vehicle = toVehicle(systemId, provider, raw, query, plans, types.get(raw.vehicle_type_id!), unlinked, unlisted, kind,
       stationLinks);
     if (!vehicle) continue;
     filtered.push(station ? { ...vehicle, station_id: station.id } : vehicle);
@@ -661,33 +662,52 @@ function filterVehicles(
   return filtered;
 }
 
-/**
- * The plans some operators publish for their scooters without linking them from the scooters or
- * their type. Lyft lists bike and scooter plans side by side in Chicago and Portland, and names
- * none on its vehicles; its scooters' is SCOOTER_SINGLE_RIDE, "SCOOTER SINGLE RIDE". Beryl lists
- * a "Pay As You Ride" plan for its bikes, e-bikes and scooters in each town, beside bundles and
- * passes, and numbers them by town: its scooters' is 59-escooter in Norwich, 1150-escooter in
- * Leeds. Its scooters' type is "scooter", which the plans' minute prices call "escooter".
- */
-const UNLINKED_SCOOTER_PLANS: Partial<Record<ProviderKey, (planId: string, name?: string) => boolean>> = {
-  lyft: planId => planId === 'SCOOTER_SINGLE_RIDE',
-  beryl: (planId, name) => planId.endsWith('-escooter') && name === 'Pay As You Ride',
+/** A kind of vehicle that a plan can be for: what the map calls it (gbfsVehicleKind), with the bikes that carry loads apart. */
+type PricedKind = 'scooter' | 'ebike' | 'bike' | 'cargo_ebike' | 'cargo_bike';
+
+function pricedKind(type: VehicleType, provider: ProviderKey): PricedKind | null {
+  const kind = gbfsVehicleKind(type, provider);
+  return kind && kind !== 'scooter' && type.form_factor === 'cargo_bicycle' ? `cargo_${kind}` : kind;
+}
+
+/** What Beryl's plan ids call each kind: 59-bike, 59-ebike, 59-escooter and, in Bournemouth and Hereford, 28-cargo_ebike. */
+const BERYL_PLAN_KINDS: Partial<Record<string, PricedKind>> = {
+  escooter: 'scooter', ebike: 'ebike', bike: 'bike', cargo_ebike: 'cargo_ebike',
 };
 
 /**
- * That plan, where it can only be the scooters': the feed prices one such plan, and has one type
- * of standing scooter that names no plan of its own. With two scooter types, it could be either's.
+ * The plans some operators publish without linking them from their vehicles or their types, by the
+ * kind each is for. Lyft lists bike and scooter plans side by side in Chicago and Portland, and
+ * names none on its vehicles; its scooters' is SCOOTER_SINGLE_RIDE, "SCOOTER SINGLE RIDE". Beryl
+ * lists a "Pay As You Ride" plan for its bikes, e-bikes and scooters in each town ("Pay as You
+ * Ride" in Canterbury), beside bundles and passes, and numbers them by town: its scooters' is
+ * 59-escooter in Norwich, 1150-escooter in Leeds. Its types are "beryl_bike", "bbe" and "scooter",
+ * which the plans' minute prices call "bike", "ebike" and "escooter".
  */
-export function unlinkedScooterPlan(
+const UNLINKED_PLAN_KINDS: Partial<Record<ProviderKey, (planId: string, name?: string) => PricedKind | undefined>> = {
+  lyft: planId => planId === 'SCOOTER_SINGLE_RIDE' ? 'scooter' : undefined,
+  beryl: (planId, name) => name?.toLowerCase() === 'pay as you ride' ? BERYL_PLAN_KINDS[planId.slice(planId.indexOf('-') + 1)] : undefined,
+};
+
+/**
+ * Those plans by vehicle type, where each can only be that type's: the feed prices one such plan
+ * for its kind, and has one type of that kind, which names no plan of its own. With two scooter
+ * types, it could be either's.
+ */
+export function unlinkedPlans(
   provider: ProviderKey,
   types: ReadonlyMap<string, VehicleType>,
   plans: Pick<PlanPrices, 'pricing' | 'names'>
-): string | undefined {
-  const isScooterPlan = UNLINKED_SCOOTER_PLANS[provider];
-  const scooters = [...types.values()].filter(type => isElectricScooter(type, provider));
-  if (!isScooterPlan || scooters.length !== 1 || scooters[0].default_pricing_plan_id) return undefined;
-  const planIds = [...plans.pricing.keys()].filter(planId => isScooterPlan(planId, plans.names.get(planId)));
-  return planIds.length === 1 ? planIds[0] : undefined;
+): ReadonlyMap<string, string> {
+  const planKind = UNLINKED_PLAN_KINDS[provider];
+  if (!planKind) return new Map();
+  const planIds = [...plans.pricing.keys()].map(planId => [planId, planKind(planId, plans.names.get(planId))] as const);
+  const kinds = [...types].map(([typeId, type]) => [typeId, pricedKind(type, provider)] as const);
+  return new Map(kinds.flatMap(([typeId, kind]) => {
+    const own = kind ? planIds.filter(plan => plan[1] === kind) : [];
+    const alone = own.length === 1 && kinds.filter(other => other[1] === kind).length === 1;
+    return alone && !types.get(typeId)!.default_pricing_plan_id ? [[typeId, own[0][0]] as const] : [];
+  }));
 }
 
 /**
@@ -1551,7 +1571,7 @@ async function fetchRegionalSystemFeeds(
     vehicles: (await pricedScooters(plans, (prices, unlisted) => filterVehicles(system.id, raw, typesById, {
       ...query,
       bounds,
-    }, prices, unlinkedScooterPlan(system.provider, typesById, prices), unlisted, places)))
+    }, prices, unlinkedPlans(system.provider, typesById, prices), unlisted, places)))
       // A bike feed's few scooters, as the three Voi lists at one spot in Brussels, are not its own to show.
       .filter(vehicle => systemServesPoint(system, vehicle.lat, vehicle.lng) && (!system.bikesOnly || isBike(vehicle))),
     stale: discovery.stale || types.stale || Boolean(status?.stale) || Boolean(docked?.stale),

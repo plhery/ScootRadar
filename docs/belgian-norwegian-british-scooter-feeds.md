@@ -291,10 +291,13 @@ window. On 16 November it still reported them as gone, and failed. The
   about three minutes before the fifteen-minute cut-off. Its vehicles carry
   range but no battery level, rental link or pricing plan.
 - **Prices** show for every operator. Beryl links no plan to its vehicles, so
-  its scooters take the "Pay As You Ride" scooter plan each town's feed lists
-  (`unlinkedScooterPlan`). Brighton's feed gives the weekday 20p every day, but
-  Beryl charges 22p at weekends there, so a listed price
-  (`data/listed-prices.json`) gives 22p on Saturdays and Sundays. Ryde and Dott start their per-minute band at minute 1, while their
+  its scooters, and since 22 December 2026 its bikes and e-bikes, each take the
+  "Pay As You Ride" plan of their kind that the town's feed lists
+  (`unlinkedPlans`). All sixteen feeds' plans were those of Beryl's price guide
+  for the town that day (help-bikes.beryl.cc). Brighton's feed gives the weekday
+  prices every day, but Beryl charges more at weekends there, so listed prices
+  (`data/listed-prices.json`), one for each kind, give 22p, 18p and 8p on
+  Saturdays and Sundays. Ryde and Dott start their per-minute band at minute 1, while their
   descriptions charge every minute; the parser reads it that way, so a ride
   estimate is at most one minute's fee above the letter of the band.
 - **Bolt's Liverpool bays:** 1,499 virtual stations on 30 October 2026, each

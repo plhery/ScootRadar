@@ -229,7 +229,10 @@ charges differently on them and its feed gives one price all week: on those
 days it goes before the feed's price. Beryl charges £1 and 22p a minute for its
 scooters in Brighton and Hove on Saturdays and Sundays, by its Brighton pricing
 guide and the council's trial page, and 20p on weekdays, which is all its feed
-gives; so at weekends the card shows 22p, "published price, checked 23 Oct".
+gives; so at weekends the card shows 22p, "published price, checked 22 Dec".
+Its e-bikes and bikes there, 14p and 6p on weekdays, are 18p and 8p at weekends,
+each with a listed price of its own kind (`vehicle_type`): a bike never gets a
+scooter's.
 
 The rider maps of Voi, Lime, Dott and Bolt carry no price either, and since 28
 October 2026 their scooters get a listed price in the same way, where there is

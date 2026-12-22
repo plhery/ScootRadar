@@ -5,7 +5,8 @@ import type { MapBounds, RidePricing, Vehicle } from '@/lib/types';
 
 // Prices for the systems whose feeds publish none, such as Lime's, Bird's and
 // Spin's, copied by hand from each operator's public price list into
-// data/listed-prices.json. Their scooters get their town's price with the day
+// data/listed-prices.json. Their scooters (and bikes, where an entry is for
+// their kind: its vehicle_type) get their town's price with the day
 // it was checked, which the card shows. An entry is dropped once it is
 // staleAfterDays old; the weekly catalog check (scripts/check-listed-prices.mjs)
 // asks for a recheck well before. An entry for some days of the week goes before
@@ -14,6 +15,8 @@ import type { MapBounds, RidePricing, Vehicle } from '@/lib/types';
 export interface ListedPrice {
   /** The systems this price is for, by catalog id: "lime_us_chicago". */
   systems: string[];
+  /** The kind of bike this price is for; none for the scooters', which a bike never gets. */
+  vehicle_type?: 'ebike' | 'bike';
   /** Where a system's towns charge differently: the part of it this price is for. */
   bounds?: MapBounds;
   /**
@@ -51,12 +54,13 @@ export function listedPriceAge(entry: Pick<ListedPrice, 'checked'>, now: number)
 }
 
 type ListedPriceLookup = (
-  systemId: string, lat: number, lng: number, now: number, feedPricing?: RidePricing
+  systemId: string, lat: number, lng: number, now: number, feedPricing?: RidePricing, kind?: string
 ) => RidePricing | undefined;
 
 /**
- * Looks up a scooter's price among those entries, leaving out any older than staleAfterDays: its
- * listed price for the day, else the feed's, else its listed price for every day.
+ * Looks up a vehicle's price among those entries, leaving out any older than staleAfterDays: its
+ * listed price for the day, else the feed's, else its listed price for every day. Of its own kind
+ * alone, "scooter" when not given.
  */
 export function listedPriceLookup(entries: ListedPrice[], staleAfterDays: number): ListedPriceLookup {
   const bySystem = new Map<string, { entry: ListedPrice; pricing: RidePricing }[]>();
@@ -76,8 +80,9 @@ export function listedPriceLookup(entries: ListedPrice[], staleAfterDays: number
       bySystem.set(system, prices);
     }
   }
-  return (systemId, lat, lng, now, feedPricing) => {
-    const here = bySystem.get(systemId)?.filter(({ entry }) => !entry.bounds || boundsContainPoint(entry.bounds, lat, lng)) ?? [];
+  return (systemId, lat, lng, now, feedPricing, kind = 'scooter') => {
+    const here = bySystem.get(systemId)?.filter(({ entry }) => (entry.vehicle_type ?? 'scooter') === kind &&
+      (!entry.bounds || boundsContainPoint(entry.bounds, lat, lng))) ?? [];
     const today = here.find(({ entry }) => entry.days?.includes(WEEKDAYS[localClock(now, entry.timeZone ?? 'UTC').weekday]));
     const match = today ?? (feedPricing ? undefined : here.find(({ entry }) => !entry.days));
     if (!match) return feedPricing;
@@ -85,7 +90,7 @@ export function listedPriceLookup(entries: ListedPrice[], staleAfterDays: number
   };
 }
 
-/** The price for a scooter of that system at that point, given the feed's, as listedPriceLookup says. */
+/** The price for a vehicle of that system at that point, given the feed's, as listedPriceLookup says. */
 export const listedPricing = listedPriceLookup(LISTED_PRICES, STALE_AFTER_DAYS);
 
 /**
@@ -107,9 +112,9 @@ export function withListedPricing(system: { id: string; limeMapTiles?: unknown }
   const id = listedPriceSystem(system);
   if (!LISTED_SYSTEMS.has(id)) return vehicles;
   return vehicles.map(vehicle => {
-    // A listed price is the scooters': a bike is priced only by its own feed (docs/bikes-beta.md).
-    if (vehicle.pricing || vehicle.vehicle_type !== undefined) return vehicle;
-    const pricing = listedPricing(id, vehicle.lat, vehicle.lng, now);
+    if (vehicle.pricing) return vehicle;
+    // A bike never gets the scooters' (docs/bikes-beta.md).
+    const pricing = listedPricing(id, vehicle.lat, vehicle.lng, now, undefined, vehicle.vehicle_type);
     return pricing ? { ...vehicle, pricing } : vehicle;
   });
 }

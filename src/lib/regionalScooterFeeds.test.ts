@@ -282,7 +282,7 @@ describe('German and Italian scooter coverage', () => {
       'hopp_fi_mariehamn:two': { currency: 'EUR', unlock_fee_minor_units: 170, minute_fee_minor_units: 42 },
     });
   });
-  it('prices Beryl\'s Norwich scooters from its pay-as-you-ride scooter plan, which no scooter or type names', async () => {
+  it('prices Beryl\'s scooters, e-bikes and bikes in Norwich each from its own pay-as-you-ride plan, which no vehicle or type names', async () => {
     const system = REGIONAL_SCOOTER_SYSTEMS.find(system => system.id === 'beryl_gb_norwich')!;
     expect(system).toMatchObject({ country: 'GB', city: 'Norwich' });
     const base = new URL('.', system.discoveryUrl).toString();
@@ -301,9 +301,11 @@ describe('German and Italian scooter coverage', () => {
       if (url === `${base}vehicle_types.json`) return response({ data: { vehicle_types: [
         { vehicle_type_id: 'beryl_bike', form_factor: 'bicycle', propulsion_type: 'human', name: 'Beryl Bike' },
         { vehicle_type_id: 'bbe', form_factor: 'bicycle', propulsion_type: 'electric_assist', name: 'Beryl e-Bike' },
-        { vehicle_type_id: 'scooter', form_factor: 'scooter', propulsion_type: 'electric', max_range_meters: 30000, name: 'Beryl e-Scooter' }] } });
+        { vehicle_type_id: 'scooter', form_factor: 'scooter', propulsion_type: 'electric', max_range_meters: 30000, name: 'Beryl e-Scooter' },
+        { vehicle_type_id: 'e_cargo_bike', form_factor: 'cargo_bicycle', propulsion_type: 'electric_assist', name: 'Beryl e-Cargo Bike' }] } });
       if (url === `${base}free_bike_status.json`) return response({ last_updated: Math.floor(Date.now() / 1000), data: { bikes: [scooter,
-        { ...scooter, bike_id: 'ebike', vehicle_type_id: 'bbe' }] } });
+        { ...scooter, bike_id: 'ebike', vehicle_type_id: 'bbe' }, { ...scooter, bike_id: 'bike', vehicle_type_id: 'beryl_bike' },
+        { ...scooter, bike_id: 'cargo', vehicle_type_id: 'e_cargo_bike' }] } });
       if (url === `${base}system_pricing_plans.json`) return response({ data: { plans } });
       throw new Error(`Unexpected upstream ${url}`);
     });
@@ -313,6 +315,17 @@ describe('German and Italian scooter coverage', () => {
     expect(result.vehicles).toEqual([expect.objectContaining({ vehicle_id: `beryl_gb_norwich:${scooter.bike_id}`, range_m: 5000,
       pricing: { currency: 'GBP', unlock_fee_minor_units: 100, minute_fee_minor_units: 22 } })]);
 
+    // The plan of each kind of bike, and none for a cargo bike, whose plan this town doesn't list.
+    const rates = async () => {
+      const { vehicles } = await fetchScooters({ bounds: system.bounds, minBattery: 0, providers: new Set(['beryl']), vehicleKinds: new Set(['bike']) });
+      return Object.fromEntries(vehicles.map(vehicle => [vehicle.vehicle_id?.split(':')[1], vehicle.pricing?.minute_fee_minor_units]));
+    };
+    expect(await rates()).toEqual({ ebike: 20, bike: 10, cargo: undefined });
+    // Hereford and Bournemouth list one; Canterbury writes the name "Pay as You Ride".
+    upstreamJsonCache.clear();
+    plans.push(plan('59-cargo_ebike', 'Pay as You Ride', 1.5, 0.25, 'cargo_ebike'));
+    expect(await rates()).toEqual({ ebike: 20, bike: 10, cargo: 25 });
+
     // Two such plans and the price could be either's: none is shown.
     upstreamJsonCache.clear();
     plans.push(plan('60-escooter', 'Pay As You Ride', 1.5, 0.25, 'escooter'));
@@ -320,7 +333,7 @@ describe('German and Italian scooter coverage', () => {
     expect(unsure.vehicles).toHaveLength(1);
     expect(unsure.vehicles[0].pricing).toBeUndefined();
   });
-  it('prices Beryl\'s Brighton scooters at 22p a minute at weekends, which its feed gives as its weekday 20p', async () => {
+  it('prices Beryl\'s Brighton scooters, e-bikes and bikes at their weekend price at weekends, where its feed gives the weekday\'s', async () => {
     const system = REGIONAL_SCOOTER_SYSTEMS.find(system => system.id === 'beryl_gb_brighton')!;
     const base = new URL('.', system.discoveryUrl).toString();
     const scooter = { bike_id: 'one', is_reserved: false, is_disabled: false, vehicle_type_id: 'scooter', lat: 50.8243, lon: -0.1427 };
@@ -328,11 +341,15 @@ describe('German and Italian scooter coverage', () => {
       if (url === system.discoveryUrl) return response({ data: { en: { feeds: ['vehicle_types', 'free_bike_status', 'system_pricing_plans']
         .map(name => ({ name, url: `${base}${name}.json` })) } } });
       if (url === `${base}vehicle_types.json`) return response({ data: { vehicle_types: [
+        { vehicle_type_id: 'beryl_bike', form_factor: 'bicycle', propulsion_type: 'human', name: 'Beryl Bike' },
+        { vehicle_type_id: 'bbe', form_factor: 'bicycle', propulsion_type: 'electric_assist', name: 'Beryl e-Bike' },
         { vehicle_type_id: 'scooter', form_factor: 'scooter', propulsion_type: 'electric', name: 'Beryl e-Scooter' }] } });
-      if (url === `${base}free_bike_status.json`) return response({ last_updated: Math.floor(Date.now() / 1000), data: { bikes: [scooter] } });
+      if (url === `${base}free_bike_status.json`) return response({ last_updated: Math.floor(Date.now() / 1000), data: { bikes: [scooter,
+        { ...scooter, bike_id: 'two', vehicle_type_id: 'bbe' }, { ...scooter, bike_id: 'three', vehicle_type_id: 'beryl_bike' }] } });
       // As Beryl's Brighton feed gives it every day.
-      if (url === `${base}system_pricing_plans.json`) return response({ data: { plans: [{ plan_id: '1147-escooter', name: 'Pay As You Ride',
-        currency: 'GBP', price: 1, is_taxable: false, per_min_pricing: [{ start: 0, rate: 0.2, interval: 1, vehicle_type_id: 'escooter' }] }] } });
+      if (url === `${base}system_pricing_plans.json`) return response({ data: {
+        plans: ([['escooter', 0.2], ['ebike', 0.14], ['bike', 0.06]] as const).map(([kind, rate]) => ({ plan_id: `1147-${kind}`, name: 'Pay As You Ride',
+          currency: 'GBP', price: 1, is_taxable: false, per_min_pricing: [{ start: 0, rate, interval: 1, vehicle_type_id: kind }] })) } });
       throw new Error(`Unexpected upstream ${url}`);
     }));
     vi.useFakeTimers({ toFake: ['Date'] });
@@ -340,12 +357,15 @@ describe('German and Italian scooter coverage', () => {
       const priced = async (iso: string) => {
         vi.setSystemTime(new Date(iso));
         upstreamJsonCache.clear();
-        const result = await fetchScooters({ bounds: system.bounds, minBattery: 0, providers: new Set(['beryl']) });
-        return result.vehicles[0]?.pricing;
+        const result = await fetchScooters({ bounds: system.bounds, minBattery: 0, providers: new Set(['beryl']),
+          vehicleKinds: new Set(['scooter', 'bike']) });
+        return Object.fromEntries(result.vehicles.map(vehicle => [vehicle.vehicle_type ?? 'scooter', vehicle.pricing]));
       };
-      expect(await priced('2026-10-23T12:00:00Z')).toEqual({ currency: 'GBP', unlock_fee_minor_units: 100, minute_fee_minor_units: 20 });
-      expect(await priced('2026-10-24T12:00:00Z')).toEqual({ currency: 'GBP', unlock_fee_minor_units: 100, minute_fee_minor_units: 22,
-        listed_on: '2026-10-23' });
+      const price = (rate: number, listed_on?: string) => ({ currency: 'GBP', unlock_fee_minor_units: 100, minute_fee_minor_units: rate,
+        ...(listed_on ? { listed_on } : {}) });
+      expect(await priced('2026-12-25T12:00:00Z')).toEqual({ scooter: price(20), ebike: price(14), bike: price(6) });
+      expect(await priced('2026-12-26T12:00:00Z')).toEqual({
+        scooter: price(22, '2026-12-22'), ebike: price(18, '2026-12-22'), bike: price(8, '2026-12-22') });
     } finally {
       vi.useRealTimers();
     }
