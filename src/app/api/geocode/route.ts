@@ -624,12 +624,6 @@ async function searchPhoton(search: Search, own: PhotonService | null, deadline:
     console.warn(JSON.stringify({ event: 'photon_fallback', failure: answer.failure }));
     answer = await ask(PUBLIC_PHOTON_URL, {}, timeLeft());
   }
-  // The public one could not be reached: one more try. On 22 December 2026, within two minutes, two of ten calls from
-  // the Worker got no answer and the others one in 0.1 to 0.4 s; eighteen calls from a server of ours all had one.
-  if (!answer.ok && answer.failure === 'unavailable' && timeLeft() > 0) {
-    console.warn(JSON.stringify({ event: 'photon_retry', reason: answer.reason }));
-    answer = await ask(PUBLIC_PHOTON_URL, {}, timeLeft());
-  }
   if (!answer.ok) return answer;
   const features = (answer.value as PhotonResponse | null)?.features;
   if (!Array.isArray(features)) return { ok: false, failure: 'invalid' };
@@ -817,8 +811,10 @@ async function searchPlaces(search: Search, settings: Record<string, unknown>, k
   // Dubai Mall in Arabic, only over Dubai, and nothing for "Bahnhofstrase 10". Photon
   // is asked anywhere, as Geoapify was, with what is left of the search's time. If it
   // cannot answer, the search has failed: on 21 December 2026 it could not every other
-  // time, and "Place du Châtelet Paris" was said to be no place. Not after near misses,
-  // which are shown as fast as before: "Alexanderpltz" is Alexanderplatz to Geoapify.
+  // time, and "Place du Châtelet Paris" was said to be no place. Its server refuses the
+  // connection, which fetch gives as HTTP 521, most likely from some of the addresses
+  // Cloudflare's customers share, and asking again at once gets the same (22 December). Not after near misses, which are
+  // shown as fast as before: "Alexanderpltz" is Alexanderplatz to Geoapify.
   if (found.value.candidates.length || cityOnItsWay) return found;
   const more = await searchPhoton(search, photon, deadline, true);
   if (more.ok) return { ok: true, value: { sources: ['Geoapify', 'Photon'], candidates: more.value.candidates } };
