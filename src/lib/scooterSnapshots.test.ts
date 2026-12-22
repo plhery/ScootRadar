@@ -1149,6 +1149,28 @@ describe('bikes beside scooters (docs/bikes-beta.md)', () => {
     expect(wide({ ...failing, vehicles: listed }, bikes).failedSources).toEqual([voi.id]);
   });
 
+  it('gives a request for bikes alone the bays of the apps that rent bikes in the town, whatever their feeds list now', () => {
+    const bays = (provider: string) => ({ locations: [{ id: `${provider}:bay`, name: 'Bay', provider, lat: 45.75, lng: 4.85, mandatory: true }],
+      observedAt: now, stale: false });
+    const town = (id: string, provider: string, vehicles: Vehicle[]) =>
+      feed({ id: `norway:${id}`, source: 'norway', provider, vehicles: vehicles.map(item => ({ ...item, provider })), parking: bays(provider) });
+    const ask = (feeds: FeedSnapshot[], vehicleKinds: ReadonlySet<'scooter' | 'bike'>) => {
+      const answer = querySnapshot(snapshot(feeds), { ...query, vehicleKinds }, 16, now);
+      return [answer.parking!.map(bay => bay.provider), answer.meta.parkingStatus];
+    };
+    // Ryde rents bikes in Bærum, all of them put away for the winter; Voi in Oslo rents none.
+    const oslo = town('voi_no_oslo', 'voi', [vehicle('one')]);
+    for (const listed of [[vehicle('two')], [vehicle('two'), ebike('three')], []]) {
+      const baerum = town('ryde_no_baerum', 'ryde', listed);
+      expect(ask([oslo, baerum], bikes)).toEqual([['ryde'], 'fresh']);
+      expect(ask([oslo, baerum], both)).toEqual([['voi', 'ryde'], 'fresh']);
+      expect(ask([oslo, baerum], scooters)).toEqual([['voi', 'ryde'], 'fresh']);
+    }
+    // One that rents none is not missed either, empty or without its parking, and one with a bike there after all counts.
+    expect(ask([{ ...oslo, vehicles: [], parking: undefined }], bikes)).toEqual([[], 'skipped']);
+    expect(ask([{ ...oslo, vehicles: [{ ...ebike('four'), provider: 'voi' }] }], bikes)).toEqual([['voi'], 'fresh']);
+  });
+
   it('judges scooters alone by the range and battery minimums, and gives no bike a battery range', () => {
     const cached = snapshot([mixed]);
     // Dott's scooters reporting only a battery are judged by Dott's full battery range; every bike passes.

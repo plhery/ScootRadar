@@ -39,8 +39,9 @@ is refused (400, "Unknown vehicle type").
 - Night bans and seasonal pauses (`data/rental-curfews.json`, `seasonalPauses.ts`) are scooter rules: the apps
   say nothing of them to a reader asking for bikes alone. The cache reads, awaits, counts and names as failed the
   bikes a feed rents on through its scooters' pause, as Lime's in Mississauga (`bikesRunInPause`); a feed of bikes
-  alone has its own pause. Zones and parking stay as they are in the answer, the operator's; with bikes alone the
-  maps leave out the bays of the apps that rent none ("Bikes alone" below).
+  alone has its own pause. Zones stay as they are in the answer, the operator's, and so do parking bays, but with
+  bikes alone asked for only those of the apps that rent bikes in the town, whatever their feeds list at the moment, or
+  that list one ("Bikes alone" below).
 - With bikes alone asked for, `meta.availableProviders` names the apps that rent bikes in the view ("Bikes alone").
 - A bike docked at a station is counted at its station where the feed's stations are drawn (`bikeStations` in the
   catalogs, "Stations" below), and shown as a free bike at its spot everywhere else; one at a station that is not

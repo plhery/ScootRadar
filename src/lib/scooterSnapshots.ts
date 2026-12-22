@@ -4,7 +4,7 @@ import {
   isLimeGroupFeed, isRydeGroupFeed, isRegionalSource, regionalCityId, serviceAreas,
 } from '@/lib/regionalScooterSystems';
 import { boundsCenter, boundsContainPoint, crossesDateLine, haversineM } from '@/lib/geo';
-import { providersForViewport } from '@/lib/catalogCoverage';
+import { appRentsBikes, providersForViewport } from '@/lib/catalogCoverage';
 import { CITY_OVERVIEW_MAX_ZOOM } from '@/lib/mapCoverage';
 import { PARKING_MAX_AGE_MS, PARKING_MIN_ZOOM, type ParkingSnapshot } from '@/lib/parking';
 import { answerStations, type StationPlace } from '@/lib/bikeStations';
@@ -1154,7 +1154,12 @@ function answerSnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom: numb
     // nothing (skipped), as Dott's in Düsseldorf or Bird's in Lisbon and New York, nor of one taken down for its seasonal
     // pause, as Dott's in Trondheim until March: the dock said there "Parking data unavailable right now", whatever the
     // other operators' bays, until December 2026.
-    const systems = relevant.filter(feed => collectsParking(feed) && (shown(feed) || (!feed.skipped && !quiet(feed))));
+    // With bikes alone, the bays of the apps that rent bikes in the town, by the catalogs (Desk [796]), or list one: not by
+    // the feeds that count above, which left out Ryde's bays in Bærum, whose bikes were away for the winter.
+    const parks = wantsBikes(query.vehicleKinds) && !query.vehicleKinds!.has('scooter')
+      ? feedsForQuery(snapshot, query, zoom).filter(feed => appRentsBikes({ id: feed.id.slice(feed.id.indexOf(':') + 1) }) || hasBike(feed.vehicles))
+      : relevant;
+    const systems = parks.filter(feed => collectsParking(feed) && (shown(feed) || (!feed.skipped && !quiet(feed))));
     const available = systems.filter(shown);
     response.meta.parkingExpiresAt = new Date(Math.min(now, ...available.map(feed => feed.parking!.observedAt)) + PARKING_MAX_AGE_MS).toISOString();
     response.parking = available.flatMap(feed => feed.parking!.locations)
