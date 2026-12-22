@@ -300,13 +300,13 @@ export const LANDING_COPY: Record<LandingLocale, LandingCopy> = {
         },
         {
           question: `Does ${SITE_NAME} know where I am?`,
-          answer: 'Your location is used on your device, to centre the map and work out walking times. The server only receives the part of the map you are looking at, and does not store it.',
+          answer: 'Your location is used on your device, to centre the map and work out walking times. The server receives the part of the map you are looking at, which stays in its log for a few weeks. If you ask for directions, it passes your start and your destination on to a routing service, which logs them. Your IP address is in neither log.',
         },
       ],
     },
     closing: {
       title: 'Go and find yours.',
-      note: 'Your location is used on your device and is not stored. The code is <source>open source</source>.',
+      note: 'Your location leaves your device only if you ask for directions. The code is <source>open source</source>.',
     },
     footer: {
       text: `${SITE_NAME} is independent and not affiliated with the providers; their names are trademarks of their owners. Positions come from the providers’ public data feeds and can be a few minutes old. Prices are estimates; the provider’s app shows the final price.`,
@@ -432,13 +432,13 @@ export const LANDING_COPY: Record<LandingLocale, LandingCopy> = {
         },
         {
           question: `Weiss ${SITE_NAME}, wo ich bin?`,
-          answer: 'Dein Standort wird auf deinem Gerät genutzt, um die Karte zu zentrieren und die Gehzeiten zu berechnen. Der Server erhält nur den Kartenausschnitt, den du gerade ansiehst, und speichert ihn nicht.',
+          answer: 'Dein Standort wird auf deinem Gerät genutzt, um die Karte zu zentrieren und die Gehzeiten zu berechnen. Der Server erhält den Kartenausschnitt, den du gerade ansiehst; er bleibt einige Wochen im Serverprotokoll. Wenn du eine Route anforderst, gibt der Server Start und Ziel an einen Routendienst weiter, der sie ebenfalls protokolliert. Deine IP-Adresse steht in keinem der beiden Protokolle.',
         },
       ],
     },
     closing: {
       title: 'Finde deinen Scooter.',
-      note: 'Dein Standort wird auf deinem Gerät genutzt und nicht gespeichert. Der Code ist <source>Open Source</source>.',
+      note: 'Dein Standort verlässt dein Gerät nur, wenn du eine Route anforderst. Der Code ist <source>Open Source</source>.',
     },
     footer: {
       text: `${SITE_NAME} ist unabhängig und steht in keiner Verbindung zu den Anbietern; deren Namen sind Marken ihrer jeweiligen Inhaber. Die Positionen stammen aus den öffentlichen Datenfeeds der Anbieter und können einige Minuten alt sein. Preise sind Schätzungen; den Endpreis zeigt die App des Anbieters.`,
@@ -564,13 +564,13 @@ export const LANDING_COPY: Record<LandingLocale, LandingCopy> = {
         },
         {
           question: `${SITE_NAME} sait-il où je suis ?`,
-          answer: 'Votre position est utilisée sur votre appareil, pour centrer la carte et calculer les temps de marche. Le serveur ne reçoit que la partie de la carte que vous regardez, et ne la conserve pas.',
+          answer: 'Votre position est utilisée sur votre appareil, pour centrer la carte et calculer les temps de marche. Le serveur reçoit la partie de la carte que vous regardez, qui reste quelques semaines dans son journal. Si vous demandez un itinéraire, il transmet le départ et l’arrivée à un service d’itinéraires, qui les enregistre aussi dans le sien. Votre adresse IP ne figure dans aucun des deux.',
         },
       ],
     },
     closing: {
       title: 'Trouvez votre trottinette.',
-      note: 'Votre position est utilisée sur votre appareil et n’est pas enregistrée. Le code est <source>open source</source>.',
+      note: 'Votre position ne quitte votre appareil que si vous demandez un itinéraire. Le code est <source>open source</source>.',
     },
     footer: {
       text: `${SITE_NAME} est indépendant et n’est pas affilié aux opérateurs ; leurs noms sont des marques de leurs propriétaires respectifs. Les positions proviennent des flux de données publics des opérateurs et peuvent dater de quelques minutes. Les prix sont des estimations ; le prix final est celui qu’affiche l’app de l’opérateur.`,
@@ -696,13 +696,13 @@ export const LANDING_COPY: Record<LandingLocale, LandingCopy> = {
         },
         {
           question: `${SITE_NAME} sa dove mi trovo?`,
-          answer: 'La tua posizione viene usata sul tuo dispositivo, per centrare la mappa e calcolare i tempi a piedi. Il server riceve solo la parte di mappa che stai guardando, e non la salva.',
+          answer: 'La tua posizione viene usata sul tuo dispositivo, per centrare la mappa e calcolare i tempi a piedi. Il server riceve la parte di mappa che stai guardando, che resta per qualche settimana nel suo log. Se chiedi le indicazioni, trasmette la partenza e la destinazione a un servizio di navigazione, che le registra anch’esso nel proprio. Il tuo indirizzo IP non compare in nessuno dei due.',
         },
       ],
     },
     closing: {
       title: 'Trova il tuo.',
-      note: 'La tua posizione viene usata sul tuo dispositivo e non viene salvata. Il codice è <source>open source</source>.',
+      note: 'La tua posizione lascia il dispositivo solo se chiedi le indicazioni. Il codice è <source>open source</source>.',
     },
     footer: {
       text: `${SITE_NAME} è un’app indipendente, non affiliata agli operatori; i loro nomi sono marchi dei rispettivi titolari. Le posizioni provengono dai feed di dati pubblici degli operatori e possono risalire a qualche minuto fa. I prezzi sono stime; il prezzo finale è quello dell’app dell’operatore.`,
@@ -828,13 +828,13 @@ export const LANDING_COPY: Record<LandingLocale, LandingCopy> = {
         },
         {
           question: `Vet ${SITE_NAME} hvor jeg er?`,
-          answer: 'Posisjonen din brukes på enheten din, for å sentrere kartet og regne ut gangtider. Serveren får bare den delen av kartet du ser på, og lagrer den ikke.',
+          answer: 'Posisjonen din brukes på enheten din, for å sentrere kartet og regne ut gangtider. Serveren får den delen av kartet du ser på, og den blir liggende i serverloggen i noen uker. Ber du om veibeskrivelse, sender serveren start og mål videre til en rutetjeneste, som også logger dem. IP-adressen din står ikke i noen av loggene.',
         },
       ],
     },
     closing: {
       title: 'Gå og finn din.',
-      note: 'Posisjonen din brukes på enheten din og lagres ikke. Kildekoden er <source>åpen</source>.',
+      note: 'Posisjonen din forlater enheten bare hvis du ber om veibeskrivelse. Kildekoden er <source>åpen</source>.',
     },
     footer: {
       text: `${SITE_NAME} er uavhengig og ikke tilknyttet operatørene; navnene deres er varemerker som tilhører eierne. Posisjonene kommer fra operatørenes offentlige datastrømmer og kan være noen minutter gamle. Prisene er anslag; operatørens app viser endelig pris.`,
@@ -960,13 +960,13 @@ export const LANDING_COPY: Record<LandingLocale, LandingCopy> = {
         },
         {
           question: `Weet ${SITE_NAME} waar ik ben?`,
-          answer: 'Je locatie wordt op je apparaat gebruikt, om de kaart te centreren en de tijd te voet te berekenen. De server krijgt alleen het deel van de kaart waar je naar kijkt, en bewaart dat niet.',
+          answer: 'Je locatie wordt op je apparaat gebruikt, om de kaart te centreren en de tijd te voet te berekenen. De server krijgt het deel van de kaart waar je naar kijkt, en dat blijft een paar weken in het serverlogboek staan. Vraag je een route op, dan stuurt de server je vertrekpunt en je bestemming door naar een routedienst, die ze ook logt. Je IP-adres staat in geen van beide logboeken.',
         },
       ],
     },
     closing: {
       title: 'Ga de jouwe zoeken.',
-      note: 'Je locatie wordt op je apparaat gebruikt en niet bewaard. De code is <source>open source</source>.',
+      note: 'Je locatie verlaat je apparaat alleen als je een route opvraagt. De code is <source>open source</source>.',
     },
     footer: {
       text: `${SITE_NAME} is onafhankelijk en niet verbonden aan de aanbieders; hun namen zijn handelsmerken van hun eigenaars. De posities komen uit de openbare datafeeds van de aanbieders en kunnen een paar minuten oud zijn. Prijzen zijn schattingen; de eindprijs zie je in de app van de aanbieder.`,
@@ -1091,13 +1091,13 @@ export const LANDING_COPY: Record<LandingLocale, LandingCopy> = {
         },
         {
           question: `O ${SITE_NAME} sabe onde estou?`,
-          answer: 'A sua localização é usada no seu dispositivo, para centrar o mapa e calcular os tempos a pé. O servidor só recebe a parte do mapa que está a ver, e não a guarda.',
+          answer: 'A sua localização é usada no seu dispositivo, para centrar o mapa e calcular os tempos a pé. O servidor recebe a parte do mapa que está a ver, que fica algumas semanas no registo do servidor. Se pedir um itinerário, o servidor envia o ponto de partida e o destino a um serviço de itinerários, que também os regista. O seu endereço IP não consta de nenhum dos dois registos.',
         },
       ],
     },
     closing: {
       title: 'Encontre a sua.',
-      note: `A sua localização é usada no seu dispositivo e não é guardada. O ${SITE_NAME} é de <source>código aberto</source>.`,
+      note: `A sua localização só sai do seu dispositivo se pedir um itinerário. O ${SITE_NAME} é de <source>código aberto</source>.`,
     },
     footer: {
       text: `O ${SITE_NAME} é independente e não tem qualquer ligação aos operadores; os nomes destes são marcas dos respetivos titulares. As posições vêm dos dados abertos dos operadores e podem ter alguns minutos de atraso. Os preços são estimativas; o preço final é o que aparece na app do operador.`,
@@ -1222,13 +1222,13 @@ export const LANDING_COPY: Record<LandingLocale, LandingCopy> = {
         },
         {
           question: `¿Sabe ${SITE_NAME} dónde estoy?`,
-          answer: 'Tu ubicación se usa en tu dispositivo, para centrar el mapa y calcular los tiempos a pie. El servidor solo recibe la parte del mapa que estás mirando, y no la guarda.',
+          answer: 'Tu ubicación se usa en tu dispositivo, para centrar el mapa y calcular los tiempos a pie. El servidor recibe la parte del mapa que estás mirando, que queda unas semanas en su registro. Si pides cómo llegar, envía el punto de salida y el destino a un servicio de rutas, que también los registra. Tu dirección IP no aparece en ninguno de los dos registros.',
         },
       ],
     },
     closing: {
       title: 'Ve a por el tuyo.',
-      note: 'Tu ubicación se usa en tu dispositivo y no se guarda. Es <source>código abierto</source>.',
+      note: 'Tu ubicación solo sale de tu dispositivo si pides cómo llegar. Es <source>código abierto</source>.',
     },
     footer: {
       text: `${SITE_NAME} es independiente y no está vinculado a los operadores; sus nombres son marcas de sus respectivos titulares. Las posiciones proceden de los datos abiertos de los operadores y pueden tener unos minutos de retraso. Los precios son estimaciones; el precio final lo muestra la app del operador.`,
@@ -1356,13 +1356,13 @@ export const LANDING_COPY: Record<LandingLocale, LandingCopy> = {
         },
         {
           question: `Veit ${SITE_NAME} hvar ég er?`,
-          answer: 'Staðsetningin þín er notuð í tækinu þínu, til að miðja kortið og reikna út göngutíma. Netþjónninn fær aðeins þann hluta kortsins sem þú ert að skoða og geymir hann ekki.',
+          answer: 'Staðsetningin þín er notuð í tækinu þínu, til að miðja kortið og reikna út göngutíma. Netþjónninn fær þann hluta kortsins sem þú ert að skoða og hann er geymdur í atburðaskrá netþjónsins í nokkrar vikur. Ef þú biður um leiðarlýsingu sendir netþjónninn upphafsstað og áfangastað áfram til leiðaþjónustu, sem skráir þá líka hjá sér. IP-talan þín kemur ekki fram í hvorugri skránni.',
         },
       ],
     },
     closing: {
       title: 'Farðu og finndu þína.',
-      note: 'Staðsetningin þín er notuð í tækinu þínu og er ekki geymd. Kóðinn er <source>opinn</source>.',
+      note: 'Staðsetningin þín fer aðeins úr tækinu ef þú biður um leiðarlýsingu. Kóðinn er <source>opinn</source>.',
     },
     footer: {
       text: `${SITE_NAME} er óháð þjónusta, ótengd fyrirtækjunum; nöfn þeirra eru vörumerki eigenda sinna. Staðsetningar koma úr opnum gagnastraumum fyrirtækjanna og geta verið nokkurra mínútna gamlar. Verð eru áætluð; endanlegt verð sérðu í appi fyrirtækisins.`,

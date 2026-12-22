@@ -58,9 +58,9 @@ export default function PrivacyPage() {
           app. Your position is used on the device to focus the map and calculate distances, and in
           the iOS and Android apps to tell day from night for their Automatic appearance. The
           {' '}{SITE_NAME} API receives the visible map bounds needed to find vehicles, but no
-          separate user-location coordinate, except for a walking route (see below). These
-          values are not stored by the application, except in an error report when a request
-          fails (see below).
+          separate user-location coordinate, except for a walking route (see below). The map
+          bounds stay for a few weeks in our server&apos;s request log, without your IP address (see
+          Infrastructure logs below), and in an error report when a request fails.
         </p>
         <p>
           On the website and in the Android app, the map is drawn on your device from OpenStreetMap
@@ -192,6 +192,12 @@ export default function PrivacyPage() {
           in the application&apos;s log stream. Cloudflare may still process limited network and security
           metadata under its own policies. Application error logs contain event names and error
           messages, not precise locations or search text.
+        </p>
+        <p>
+          Our own server in Germany, which holds the scooter data, logs each request it gets from the
+          website: the time, a country and the URL, which holds the visible map bounds, zoom level and
+          filters, but not your IP address or anything that names you. The oldest lines go as new ones
+          come, after a few weeks.
         </p>
 
         <h2>Protection against scraping</h2>

@@ -7,7 +7,8 @@ searches, except the last place chosen in the search, which stays on the device 
 
 - With permission, the app uses location coordinates on the device to focus the
   map and calculate distance. Its API receives the visible map bounds needed to
-  find vehicles, not a separate user-location coordinate.
+  find vehicles, not a separate user-location coordinate, except for a walking
+  route (below).
 - Walking routes on the web and in the Android app: when Directions is pressed, the start (the user's
   location, or the searched place) and the scooter or bay are proxied in a
   non-cacheable request body to the Valhalla routing service run by FOSSGIS e.V.
@@ -53,6 +54,10 @@ searches, except the last place chosen in the search, which stays on the device 
 - Cloudflare hosts and protects the service. Persisted Worker invocation logs
   are disabled so full coordinate-bearing request URLs are not retained in the
   application's log stream.
+- ScootRadar's own server in Germany, which holds the scooter data, logs each
+  request it gets from the website: the time, a country and the URL, which holds
+  the visible map bounds, zoom level and filters, but not the user's IP address or
+  anything that names them. The oldest lines go as new ones come, after a few weeks.
 - On the website, whenever the map holds no pass, a few seconds after it shows its scooters,
   Cloudflare Turnstile checks in the background that the browser is not a script: on the first
   visit, once the pass has expired after 24 hours, from another network, after cookies are
