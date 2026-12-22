@@ -1120,6 +1120,35 @@ describe('bikes beside scooters (docs/bikes-beta.md)', () => {
     expect(grouped.clusters.map(group => [group.count, group.bikes])).toEqual([[5, 3]]);
   });
 
+  it('is not made late, nor said to miss an app, by a feed that lists scooters alone, to a request for bikes alone', () => {
+    // Voi's here lists scooters, read 12 minutes ago, or failing.
+    const minutes = (count: number) => count * 60_000;
+    const late = { ...voi, observedAt: now - minutes(12), collectedAt: now - minutes(12), attemptedAt: now, stale: true };
+    const failing = { ...voi, observedAt: now - minutes(40), collectedAt: now - minutes(40), attemptedAt: now, stale: true, failed: true };
+    const ask = (record: FeedSnapshot, vehicleKinds: ReadonlySet<'scooter' | 'bike'>, options = {}) =>
+      querySnapshot(snapshot([mixed, record]), { ...query, vehicleKinds }, 17, now, options).meta;
+    expect(ask(late, bikes)).toMatchObject({ stale: false, failedSources: [], generatedAt: new Date(now).toISOString() });
+    expect(ask(late, bikes).staleProviders).toBeUndefined();
+    expect(ask(failing, bikes)).toMatchObject({ stale: false, partial: false, failedSources: [] });
+    // With scooters asked for too, it is said as before.
+    expect(ask(late, both)).toMatchObject({ stale: true, staleProviders: { voi: new Date(now - minutes(12)).toISOString() } });
+    expect(ask(failing, both).failedSources).toEqual([voi.id]);
+    // One that listed a bike, that listed nothing, or that was read for scooters alone, may have bikes: it is said.
+    const listed = [...voi.vehicles, { ...ebike('far'), provider: 'voi' }];
+    expect(ask({ ...late, vehicles: listed }, bikes).stale).toBe(true);
+    expect(ask({ ...failing, vehicles: [] }, bikes).failedSources).toEqual([voi.id]);
+    expect(ask({ ...failing, kinds: ['scooter'] }, bikes).failedSources).toEqual([voi.id]);
+    // Old and being collected again, it may bring some: the answer still says more is coming.
+    const old = { ...voi, observedAt: now - minutes(40), collectedAt: now - minutes(40) };
+    expect(ask(old, bikes, { refreshing: new Set([voi.id]) }).refreshing).toBe(true);
+    // Over the towns too.
+    const wide = (record: FeedSnapshot, vehicleKinds: ReadonlySet<'scooter' | 'bike'>) =>
+      querySnapshot(snapshot([mixed, record]), { ...query, bounds: { south: 45, west: 4, north: 46.5, east: 6 }, vehicleKinds }, 8, now).meta;
+    expect(wide(failing, bikes)).toMatchObject({ partial: false, failedSources: [] });
+    expect(wide(failing, both).failedSources).toEqual([voi.id]);
+    expect(wide({ ...failing, vehicles: listed }, bikes).failedSources).toEqual([voi.id]);
+  });
+
   it('judges scooters alone by the range and battery minimums, and gives no bike a battery range', () => {
     const cached = snapshot([mixed]);
     // Dott's scooters reporting only a battery are judged by Dott's full battery range; every bike passes.

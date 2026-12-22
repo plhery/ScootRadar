@@ -284,6 +284,26 @@ function quietInPause(feed: FeedSnapshot, now: number, usable: (feed: FeedSnapsh
  */
 export const bikesRunInPause = (feed: FeedSnapshot): boolean => !isBikesOnlyFeed(feed) && feed.vehicles.some(isBike);
 
+// By a collection's own list, which is replaced and never changed: a request need not go through a town's scooters again.
+const listsBike = new WeakMap<Vehicle[], boolean>();
+const hasBike = (vehicles: Vehicle[]): boolean => {
+  const known = listsBike.get(vehicles);
+  if (known !== undefined) return known;
+  const found = vehicles.some(isBike);
+  listsBike.set(vehicles, found);
+  return found;
+};
+
+/**
+ * Whether the feed has nothing to say to this request, one for bikes alone: when last read for every kind it listed
+ * scooters and no bike, as Bolt's in most towns. Late or failed, it made an answer of fresh bikes late, or named its app
+ * as giving no data, over a map none of its vehicles stand on. One that listed nothing, or was never read, or was read
+ * for scooters alone (lacksKinds), may have bikes, and counts as any other.
+ */
+const scootersAlone = (feed: FeedSnapshot, kinds: ReadonlySet<VehicleKind> | undefined): boolean =>
+  wantsBikes(kinds) && !kinds!.has('scooter') && feed.vehicles.length > 0 && !hasBike(feed.vehicles) &&
+  !feed.keptBikes && !(feed.sweep && hasBike(feed.sweep.vehicles)) && !lacksKinds(feed, kinds);
+
 /**
  * The feeds in view whose operator says their season is over, whichever providers are shown: the
  * dock shows their town paused for the season (seasonalPauses.ts).
@@ -714,6 +734,11 @@ function overviewResponse(snapshot: MobilitySnapshot, query: FeedQuery, zoom: nu
   if (attempted.length > 0 && attempted.every(source => source === 'failed') && !meta.failedSources.some(id => failing.has(id))) {
     throw new ScooterFeedsUnavailableError(meta.failedSources);
   }
+  if (bikes && !scooters && meta.failedSources.length) {
+    const silent = new Set(snapshot.feeds.filter(feed => failing.has(feed.id) && scootersAlone(feed, query.vehicleKinds)).map(feed => feed.id));
+    meta.failedSources = meta.failedSources.filter(id => !silent.has(id));
+    meta.partial = meta.failedSources.length > 0;
+  }
   return {
     vehicles: [], clusters, providers,
     ...(Object.keys(bikeProviders).length ? { bikeProviders } : {}),
@@ -881,7 +906,10 @@ function answerSnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom: numb
   options: SnapshotQueryOptions): ScooterResponse {
   if (query.outsideCoverage) return scooterResponse({ vehicles: [], meta: emptyHealth() }, zoom, { availableProviders: [] });
   if (zoom !== null && zoom <= CITY_OVERVIEW_MAX_ZOOM) return overviewResponse(snapshot, query, zoom, now);
-  const candidates = [...feedsForQuery(snapshot, { ...query, providers: undefined }, zoom), ...(options.observations ?? [])];
+  // A feed of scooters alone still counts while its collection is on its way and it has nothing to show: it may bring bikes.
+  const candidates = [...feedsForQuery(snapshot, { ...query, providers: undefined }, zoom)
+    .filter(feed => !scootersAlone(feed, query.vehicleKinds) || (options.refreshing?.has(feed.id) === true && !showsPositions(feed, now))),
+  ...(options.observations ?? [])];
   const relevant = candidates.filter(feed => !query.providers || query.providers.has(feed.provider));
   const counted = relevant.filter(feed => !options.idleInView?.has(feed.id) || showsPositions(feed, now));
   const meta = healthFor(counted, now, undefined, options.refreshing, query.vehicleKinds);
