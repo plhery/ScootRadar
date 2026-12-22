@@ -4,6 +4,7 @@ import { formatLocale } from '@/lib/formatLocale';
 import { GUIDE_COPY } from '@/lib/guideCopy';
 import {
   guideCity,
+  guideLinks,
   guideParts,
   guidePath,
   guidesIn,
@@ -22,6 +23,7 @@ import { PLAY_TEST_ON } from '@/lib/playTest';
 import { PLAY_TEST_COPY } from '@/lib/playTestCopy';
 import { OPEN_GRAPH_LOCALES, SITE_NAME, SITE_URL, guideOpenGraphLocale, shareImage } from '@/lib/site';
 import { AppLink, SiteBar, SiteFooter } from './chrome';
+import { GuideIndexData, GuideList, StructuredData } from './guideLists';
 import { PlayTestCard } from './playTest';
 
 // The guides, src/lib/guides.ts: one page each, and the list of a language's
@@ -177,43 +179,18 @@ function guideStructuredData(guide: Guide) {
   };
 }
 
-function indexStructuredData(locale: LandingLocale) {
-  const { index } = GUIDE_COPY[locale];
+/** The page that lists the guides, for a search engine; GuideIndexData adds the guides it lists. */
+function collectionPage(locale: LandingLocale) {
+  const url = absolute(guidesPath(locale));
   return {
-    '@context': 'https://schema.org',
-    '@graph': [
-      organization(),
-      {
-        '@type': 'CollectionPage',
-        '@id': `${absolute(guidesPath(locale))}#guides`,
-        name: LANDING_COPY[locale].footer.guides,
-        description: index.description,
-        inLanguage: locale,
-        url: absolute(guidesPath(locale)),
-        publisher: { '@id': `${SITE_URL}/#organization` },
-        mainEntity: {
-          '@type': 'ItemList',
-          itemListElement: guidesIn(locale).map((guide, position) => ({
-            '@type': 'ListItem',
-            position: position + 1,
-            url: absolute(guidePath(guide)),
-            name: guide.name,
-          })),
-        },
-      },
-      breadcrumbs(locale),
-    ],
+    '@type': 'CollectionPage',
+    '@id': `${url}#guides`,
+    name: LANDING_COPY[locale].footer.guides,
+    description: GUIDE_COPY[locale].index.description,
+    inLanguage: locale,
+    url,
+    publisher: { '@id': `${SITE_URL}/#organization` },
   };
-}
-
-/** Structured data in its tag. Nothing in it can close the tag: "<" is written as its escape. */
-function StructuredData({ data }: { data: object }) {
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }}
-    />
-  );
 }
 
 /** Words of a guide with their links and strong words. */
@@ -279,7 +256,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
   const copy = GUIDE_COPY[locale];
   const landing = LANDING_COPY[locale];
   const city = guide.city ? guideCity(guide.city) : undefined;
-  const others = guidesIn(locale).filter(other => other !== guide);
+  const guides = guideLinks(locale);
   const updated = formatDay(guide.updated, locale);
   const languages = translationsOf(guide).map(translation => ({ locale: translation.locale, href: guidePath(translation) }));
 
@@ -356,10 +333,10 @@ export function GuidePage({ guide }: { guide: Guide }) {
           </footer>
         </article>
 
-        {others.length > 0 && (
+        {guides.length > 1 && (
           <nav className="more" aria-labelledby="more">
             <h2 id="more">{copy.more}</h2>
-            <GuideList guides={others} />
+            <GuideList guides={guides} descriptions={descriptions(locale)} except={guidePath(guide)} />
           </nav>
         )}
       </main>
@@ -369,19 +346,9 @@ export function GuidePage({ guide }: { guide: Guide }) {
   );
 }
 
-function GuideList({ guides }: { guides: readonly Guide[] }) {
-  return (
-    <ul className="guide-list">
-      {guides.map(guide => (
-        <li key={guide.slug}>
-          <a href={guidePath(guide)}>
-            <span className="guide-list-name">{guide.name}</span>
-            <span className="guide-list-text">{guide.description}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  );
+/** What each guide of a language is about, in the order of guideLinks. */
+function descriptions(locale: LandingLocale): string[] {
+  return guidesIn(locale).map(guide => guide.description);
 }
 
 export function GuideIndex({ locale }: { locale: LandingLocale }) {
@@ -390,7 +357,12 @@ export function GuideIndex({ locale }: { locale: LandingLocale }) {
   const languages = indexLanguages().map(language => ({ locale: language, href: guidesPath(language) }));
   return (
     <>
-      <StructuredData data={indexStructuredData(locale)} />
+      <GuideIndexData
+        before={organization()}
+        page={collectionPage(locale)}
+        guides={guideLinks(locale)}
+        after={breadcrumbs(locale)}
+      />
       <SiteBar
         locale={locale}
         home={landingPath(locale)}
@@ -404,7 +376,7 @@ export function GuideIndex({ locale }: { locale: LandingLocale }) {
           <h1 className="title">{landing.footer.guides}</h1>
           <p className="lede">{copy.index.lede}</p>
         </header>
-        <GuideList guides={guidesIn(locale)} />
+        <GuideList guides={guideLinks(locale)} descriptions={descriptions(locale)} />
       </main>
 
       <SiteFooter locale={locale} languages={languages} />

@@ -4,12 +4,12 @@ import { GUIDE_COPY } from '@/lib/guideCopy';
 import {
   GUIDES_SEGMENT,
   guideCity,
+  guideLinks,
   guideParts,
   guidePath,
   guideTexts,
   guidesIn,
   guidesPath,
-  landingGuides,
   plainText,
   readingMinutes,
   sectionId,
@@ -308,16 +308,12 @@ describe('the pages of the site', () => {
     }
   });
 
-  it('lists the guides of a language in its footer, the list of all of them last', () => {
+  it('links to the guides of a language in the order they are listed', () => {
     for (const locale of LANDING_LOCALES) {
-      const listed = landingGuides(locale, GUIDE_COPY[locale].all);
-      const guides = guidesIn(locale);
-      if (guides.length === 0) {
-        expect(listed).toEqual([]);
-        continue;
-      }
-      expect(listed.map(guide => guide.href)).toEqual([...guides.map(guidePath), guidesPath(locale)]);
-      expect(listed.at(-1)?.title).toBe(GUIDE_COPY[locale].all);
+      const listed = guideLinks(locale);
+      expect(listed).toEqual(guidesIn(locale).map(guide => [guidePath(guide), guide.name]));
+      // The same array each time: a page's data holds it once for all its lists.
+      expect(guideLinks(locale)).toBe(listed);
     }
   });
 });

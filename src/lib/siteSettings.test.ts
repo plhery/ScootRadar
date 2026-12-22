@@ -81,13 +81,13 @@ describe('without the settings', () => {
 
   it('publishes no guide: none listed, none found, none in the sitemap', async () => {
     await neutral();
-    const { GUIDES, GUIDES_SEGMENT, landingGuides, guidesPath } = await import('@/lib/guides');
+    const { GUIDES, GUIDES_SEGMENT, guideLinks, guidesPath } = await import('@/lib/guides');
     const { GUIDES: WRITTEN } = await import('@/guides');
     const { sitePageOf, sitePaths } = await import('@/lib/sitePages');
     const { default: sitemap } = await import('@/app/sitemap');
     expect(WRITTEN.length).toBeGreaterThan(0);
     expect(GUIDES).toEqual([]);
-    expect(landingGuides('en', 'All guides')).toEqual([]);
+    expect(guideLinks('en')).toEqual([]);
     expect(sitePageOf(['guides'])).toBeNull();
     expect(sitePageOf(['guides', WRITTEN[0].slug])).toBeNull();
     expect(sitePageOf(['de', 'ratgeber'])).toBeNull();

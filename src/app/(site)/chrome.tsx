@@ -1,13 +1,14 @@
 import type { ComponentProps } from 'react';
 import Icon from '@/components/Icon';
 import { GUIDE_COPY } from '@/lib/guideCopy';
-import { landingGuides } from '@/lib/guides';
+import { guideLinks, guidesPath } from '@/lib/guides';
 import {
   LANDING_COPY, LANDING_LOCALES, LANGUAGE_NAMES, SOURCE_URL, landingPath, linkedParts, makerLinks, type LandingLocale,
 } from '@/lib/landingCopy';
 import { guessLanguage } from '@/lib/languageGuess';
 import { MAP_PATH } from '@/lib/mapAddress';
 import { SITE, SITE_NAME } from '@/lib/site';
+import { FooterGuides } from './guideLists';
 
 // What every page of the site has around it, the landing page and the guides:
 // the bar at the top and the footer.
@@ -181,7 +182,7 @@ function languageNameIn(locale: LandingLocale, language: LandingLocale): string 
  */
 export function SiteFooter({ locale, languages }: { locale: LandingLocale; languages: readonly PageLanguage[] }) {
   const copy = LANDING_COPY[locale];
-  const guides = landingGuides(locale, GUIDE_COPY[locale].all);
+  const guides = guideLinks(locale);
   const everyLanguage = LANDING_LOCALES
     .map(language => languages.find(page => page.locale === language) ?? { locale: language, href: landingPath(language) })
     .sort(byName(locale));
@@ -191,9 +192,8 @@ export function SiteFooter({ locale, languages }: { locale: LandingLocale; langu
         <nav className="guides" aria-labelledby="guides">
           <h2 id="guides">{copy.footer.guides}</h2>
           <ul>
-            {guides.map(guide => (
-              <li key={guide.href}><a href={guide.href}>{guide.title}</a></li>
-            ))}
+            <FooterGuides guides={guides} />
+            <li><a href={guidesPath(locale)}>{GUIDE_COPY[locale].all}</a></li>
           </ul>
         </nav>
       )}

@@ -196,21 +196,16 @@ export function sectionId(heading: string): string {
     .replace(/^-|-$/g, '');
 }
 
-/** A guide as the footer of the landing page links to it. */
-export interface LandingGuide {
-  title: string;
-  href: string;
-}
+/** A guide as the lists of its language link to it. */
+export type GuideLink = readonly [href: string, name: string];
+
+const LINKS = new Map<LandingLocale, readonly GuideLink[]>(LANDING_LOCALES.map(locale =>
+  [locale, guidesIn(locale).map(guide => [guidePath(guide), guide.name] as const)]));
 
 /**
- * The guides each language's footer lists, the ones to read first at the top,
- * and the list of all of them last, under the name the footer gives it.
+ * The guides of a language as the lists of its pages link to them, the ones to read first at the top.
+ * Always the same array, so that a page holds it once for all its lists (src/app/(site)/guideLists.tsx).
  */
-export function landingGuides(locale: LandingLocale, all: string): LandingGuide[] {
-  const guides = guidesIn(locale);
-  if (guides.length === 0) return [];
-  return [
-    ...guides.map(guide => ({ title: guide.name, href: guidePath(guide) })),
-    { title: all, href: guidesPath(locale) },
-  ];
+export function guideLinks(locale: LandingLocale): readonly GuideLink[] {
+  return LINKS.get(locale) ?? [];
 }

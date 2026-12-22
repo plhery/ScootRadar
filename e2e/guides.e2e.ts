@@ -125,6 +125,16 @@ test('each language that has guides lists them, and its footer too', async ({ pa
   }
 });
 
+test('a page holds each guide it lists once beside its markup', async ({ request }) => {
+  const guide = '/guides/e-scooters-zurich';
+  // On the page, the footer links to it, and the list of guides; that list names it to search engines too, by its
+  // whole address. The data React takes the page over with adds its address once, whatever the number of lists.
+  for (const [address, times] of [['/guides', 4], ['/guides/e-scooters-basel', 3], ['/', 2]] as const) {
+    const html = await (await request.get(address)).text();
+    expect(html.split(new RegExp(`${guide}(?=[\\\\"])`)).length - 1, address).toBe(times);
+  }
+});
+
 test('there is no guide where none is written', async ({ request }) => {
   for (const address of ['/en/guides', '/de/guides', '/guides/nowhere', '/fr/guides/e-scooters-zurich']) {
     expect((await request.get(address)).status(), address).toBe(404);
