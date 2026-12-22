@@ -268,9 +268,11 @@ describe('iOS city catalogue', () => {
     }
 
     expect(generated).toEqual(expected);
-    // Jet and Bolt run in Almaty besides Whoosh.
+    // Jet and Bolt run in Almaty besides Whoosh, and took their scooters in for the winter of 2026, each on its own day.
     expect(generated.get('kz:Almaty')).toEqual([
-      { id: 'kazakhstan:jet_kz_almaty' }, { id: 'kazakhstan:whoosh_kz_ala' }, { id: 'kazakhstan:bolt_kz_app_122' },
+      { id: 'kazakhstan:jet_kz_almaty', pause: { from: '12-02', until: 'clear', timeZone: 'Asia/Almaty' } },
+      { id: 'kazakhstan:whoosh_kz_ala' },
+      { id: 'kazakhstan:bolt_kz_app_122', pause: { from: '11-30', until: 'clear', timeZone: 'Asia/Almaty' } },
     ]);
   });
 

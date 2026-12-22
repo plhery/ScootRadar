@@ -18,6 +18,11 @@
         "east": 19.2617
       },
       "discoveryUrl": "https://gbfs.api.ridedott.com/public/v2/oswiecim/gbfs.json",
+      "seasonal": {
+        "from": "11-24",
+        "until": "clear",
+        "timeZone": "Europe/Warsaw"
+      },
       "aliases": [
         "Oswiecim"
       ]
@@ -38,6 +43,11 @@
         "east": 18.6968
       },
       "discoveryUrl": "https://api.hopp.bike/gbfs/pl-knurow/gbfs.json",
+      "seasonal": {
+        "from": "11-30",
+        "until": "clear",
+        "timeZone": "Europe/Warsaw"
+      },
       "aliases": [
         "Knurow"
       ]
@@ -58,6 +68,11 @@
         "east": 17.6078
       },
       "discoveryUrl": "https://api.hopp.bike/gbfs/pl-wrzesnia/gbfs.json",
+      "seasonal": {
+        "from": "12-10",
+        "until": "clear",
+        "timeZone": "Europe/Warsaw"
+      },
       "aliases": [
         "Wrzesnia"
       ]
@@ -78,6 +93,11 @@
         "east": 17.4904
       },
       "discoveryUrl": "https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles",
+      "seasonal": {
+        "from": "11-06",
+        "until": "clear",
+        "timeZone": "Europe/Warsaw"
+      },
       "dottAppRegion": "ufnAlEKfprhsuqxLhkAj"
     },
     {
@@ -119,6 +139,11 @@
         "east": 19.0642
       },
       "discoveryUrl": "https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles",
+      "seasonal": {
+        "from": "11-03",
+        "until": "clear",
+        "timeZone": "Europe/Warsaw"
+      },
       "dottAppRegion": "HQgqyzmeQSS8CYzibPa5",
       "aliases": [
         "Katowice",
@@ -142,6 +167,11 @@
         "east": 19.4852
       },
       "discoveryUrl": "https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles",
+      "seasonal": {
+        "from": "11-25",
+        "until": "clear",
+        "timeZone": "Europe/Warsaw"
+      },
       "dottAppRegion": "y3ZW5KjcwUvTHtbsfUYn"
     },
     {
@@ -185,6 +215,11 @@
         "east": 19.1564
       },
       "discoveryUrl": "https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles",
+      "seasonal": {
+        "from": "11-03",
+        "until": "clear",
+        "timeZone": "Europe/Warsaw"
+      },
       "dottAppRegion": "1XNmoH2aXG9nRsdgZBDI"
     },
     {
@@ -275,6 +310,11 @@
         "east": 20.0422
       },
       "discoveryUrl": "https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles",
+      "seasonal": {
+        "from": "11-24",
+        "until": "clear",
+        "timeZone": "Europe/Warsaw"
+      },
       "dottAppRegion": "pAsVTaPcUw2JLSF2KLDZ"
     },
     {
@@ -311,6 +351,11 @@
         "east": 16.6109
       },
       "discoveryUrl": "https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles",
+      "seasonal": {
+        "from": "11-04",
+        "until": "clear",
+        "timeZone": "Europe/Warsaw"
+      },
       "dottAppRegion": "4POOb7yO2FRMZjKc2h32"
     },
     {
@@ -329,6 +374,11 @@
         "east": 18.7105
       },
       "discoveryUrl": "https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles",
+      "seasonal": {
+        "from": "10-30",
+        "until": "clear",
+        "timeZone": "Europe/Warsaw"
+      },
       "dottAppRegion": "SNNsERFk8bNjtXxWpHBp"
     },
     {
@@ -455,6 +505,11 @@
         "east": 20.0695
       },
       "discoveryUrl": "https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles",
+      "seasonal": {
+        "from": "11-03",
+        "until": "clear",
+        "timeZone": "Europe/Warsaw"
+      },
       "dottAppRegion": "eQowH02WurHRgD419Th0"
     },
     {
@@ -473,6 +528,11 @@
         "east": 17.419
       },
       "discoveryUrl": "https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles",
+      "seasonal": {
+        "from": "11-12",
+        "until": "clear",
+        "timeZone": "Europe/Warsaw"
+      },
       "dottAppRegion": "bfiuzRbidfSwYJGVYigK"
     },
     {
@@ -491,6 +551,11 @@
         "east": 19.7893
       },
       "discoveryUrl": "https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles",
+      "seasonal": {
+        "from": "11-29",
+        "until": "clear",
+        "timeZone": "Europe/Warsaw"
+      },
       "dottAppRegion": "CQiJD0uedInWKojJyLwL"
     },
     {
@@ -545,6 +610,11 @@
         "east": 18.9512
       },
       "discoveryUrl": "https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles",
+      "seasonal": {
+        "from": "11-03",
+        "until": "clear",
+        "timeZone": "Europe/Warsaw"
+      },
       "dottAppRegion": "2Ae3azCSW6YwtgL7mvXU"
     },
     {
@@ -581,6 +651,11 @@
         "east": 19.8609
       },
       "discoveryUrl": "https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles",
+      "seasonal": {
+        "from": "11-11",
+        "until": "clear",
+        "timeZone": "Europe/Warsaw"
+      },
       "dottAppRegion": "jhQCTam1LGj0kdnEFv6f"
     },
     {
@@ -617,6 +692,11 @@
         "east": 16.5274
       },
       "discoveryUrl": "https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles",
+      "seasonal": {
+        "from": "11-11",
+        "until": "clear",
+        "timeZone": "Europe/Warsaw"
+      },
       "dottAppRegion": "Pg1KicIIt5TJIewiz8Zn"
     },
     {
@@ -635,6 +715,11 @@
         "east": 14.2808
       },
       "discoveryUrl": "https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles",
+      "seasonal": {
+        "from": "12-01",
+        "until": "clear",
+        "timeZone": "Europe/Warsaw"
+      },
       "dottAppRegion": "owxaoCoUZ4WEXU7gH8bJ"
     },
     {
@@ -689,6 +774,11 @@
         "east": 18.8886
       },
       "discoveryUrl": "https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles",
+      "seasonal": {
+        "from": "10-29",
+        "until": "clear",
+        "timeZone": "Europe/Warsaw"
+      },
       "dottAppRegion": "LATXe965LtW30v2CXUfd"
     },
     {
@@ -743,6 +833,11 @@
         "east": 19.4743
       },
       "discoveryUrl": "https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles",
+      "seasonal": {
+        "from": "11-03",
+        "until": "clear",
+        "timeZone": "Europe/Warsaw"
+      },
       "dottAppRegion": "aBWLXbg1SjZagOrrw2vJ"
     },
     {
@@ -1195,6 +1290,11 @@
         "east": 19.0872
       },
       "discoveryUrl": "https://user.live.boltsvc.net/micromobility/search/getVehicles/v2",
+      "seasonal": {
+        "from": "11-23",
+        "until": "clear",
+        "timeZone": "Europe/Warsaw"
+      },
       "boltAppCity": "561",
       "boltAppCategories": [
         "681"
@@ -1290,6 +1390,11 @@
         "east": 21.0277
       },
       "discoveryUrl": "https://user.live.boltsvc.net/micromobility/search/getVehicles/v2",
+      "seasonal": {
+        "from": "11-26",
+        "until": "clear",
+        "timeZone": "Europe/Warsaw"
+      },
       "boltAppCity": "569",
       "boltAppCategories": [
         "732"

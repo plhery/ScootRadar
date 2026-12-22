@@ -18,6 +18,11 @@
         "east": 30.663
       },
       "discoveryUrl": "https://zelectra.rideatom.com/gbfs/66/v3.0/gbfs",
+      "seasonal": {
+        "from": "11-25",
+        "until": "clear",
+        "timeZone": "Europe/Kyiv"
+      },
       "aliases": [
         "Kiev",
         "Kyjiw",
@@ -115,6 +120,11 @@
         "east": 35.195
       },
       "discoveryUrl": "https://user.live.boltsvc.net/micromobility/search/getVehicles/v2",
+      "seasonal": {
+        "from": "12-13",
+        "until": "clear",
+        "timeZone": "Europe/Kyiv"
+      },
       "boltAppCity": "500",
       "boltAppCategories": [
         "1055"
@@ -189,6 +199,11 @@
         "east": 30.1941
       },
       "discoveryUrl": "https://user.live.boltsvc.net/micromobility/search/getVehicles/v2",
+      "seasonal": {
+        "from": "12-02",
+        "until": "clear",
+        "timeZone": "Europe/Kyiv"
+      },
       "boltAppCity": "1079",
       "boltAppCategories": [
         "1153"
@@ -237,6 +252,11 @@
         "east": 28.7334
       },
       "discoveryUrl": "https://user.live.boltsvc.net/micromobility/search/getVehicles/v2",
+      "seasonal": {
+        "from": "12-05",
+        "until": "clear",
+        "timeZone": "Europe/Kyiv"
+      },
       "boltAppCity": "1083",
       "boltAppCategories": [
         "1042"
@@ -287,6 +307,11 @@
         "east": 26.3039
       },
       "discoveryUrl": "https://user.live.boltsvc.net/micromobility/search/getVehicles/v2",
+      "seasonal": {
+        "from": "12-06",
+        "until": "clear",
+        "timeZone": "Europe/Kyiv"
+      },
       "boltAppCity": "1086",
       "boltAppCategories": [
         "910"
@@ -311,6 +336,11 @@
         "east": 32.1137
       },
       "discoveryUrl": "https://user.live.boltsvc.net/micromobility/search/getVehicles/v2",
+      "seasonal": {
+        "from": "12-02",
+        "until": "clear",
+        "timeZone": "Europe/Kyiv"
+      },
       "boltAppCity": "1087",
       "boltAppCategories": [
         "1043"
@@ -336,6 +366,11 @@
         "east": 22.323
       },
       "discoveryUrl": "https://user.live.boltsvc.net/micromobility/search/getVehicles/v2",
+      "seasonal": {
+        "from": "12-03",
+        "until": "clear",
+        "timeZone": "Europe/Kyiv"
+      },
       "boltAppCity": "1131",
       "boltAppCategories": [
         "927"

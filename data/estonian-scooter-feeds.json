@@ -48,6 +48,11 @@
         "east": 26.8201
       },
       "discoveryUrl": "https://user.live.boltsvc.net/micromobility/search/getVehicles/v2",
+      "seasonal": {
+        "from": "12-19",
+        "until": "clear",
+        "timeZone": "Europe/Tallinn"
+      },
       "boltAppCity": "2",
       "boltAppCategories": [
         "75",
@@ -72,6 +77,11 @@
         "east": 24.6635
       },
       "discoveryUrl": "https://user.live.boltsvc.net/micromobility/search/getVehicles/v2",
+      "seasonal": {
+        "from": "12-12",
+        "until": "clear",
+        "timeZone": "Europe/Tallinn"
+      },
       "boltAppCity": "6",
       "boltAppCategories": [
         "28"
@@ -117,6 +127,11 @@
         "east": 23.6494
       },
       "discoveryUrl": "https://user.live.boltsvc.net/micromobility/search/getVehicles/v2",
+      "seasonal": {
+        "from": "12-12",
+        "until": "clear",
+        "timeZone": "Europe/Tallinn"
+      },
       "boltAppCity": "27",
       "boltAppCategories": [
         "81"
@@ -138,6 +153,11 @@
         "east": 25.6815
       },
       "discoveryUrl": "https://user.live.boltsvc.net/micromobility/search/getVehicles/v2",
+      "seasonal": {
+        "from": "12-11",
+        "until": "clear",
+        "timeZone": "Europe/Tallinn"
+      },
       "boltAppCity": "28",
       "boltAppCategories": [
         "78"
@@ -180,6 +200,11 @@
         "east": 26.4446
       },
       "discoveryUrl": "https://user.live.boltsvc.net/micromobility/search/getVehicles/v2",
+      "seasonal": {
+        "from": "12-04",
+        "until": "clear",
+        "timeZone": "Europe/Tallinn"
+      },
       "boltAppCity": "273",
       "boltAppCategories": [
         "84"
@@ -256,6 +281,11 @@
         "east": 27.0563
       },
       "discoveryUrl": "https://user.live.boltsvc.net/micromobility/search/getVehicles/v2",
+      "seasonal": {
+        "from": "11-28",
+        "until": "clear",
+        "timeZone": "Europe/Tallinn"
+      },
       "boltAppCity": "530",
       "boltAppCategories": [
         "543"

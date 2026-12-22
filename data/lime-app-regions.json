@@ -2492,7 +2492,12 @@
       ],
       "sourceDocuments": [
         "https://assets.lime.bike/zones_attributes/Targu_Mures_87_exclude_new_type.json"
-      ]
+      ],
+      "seasonal": {
+        "from": "11-14",
+        "until": "clear",
+        "timeZone": "Europe/Bucharest"
+      }
     },
     {
       "country": "GR",
@@ -2915,7 +2920,12 @@
       ],
       "sourceDocuments": [
         "https://assets.lime.bike/zones_attributes/Ajax,_ON_13_exclude_new_type.json"
-      ]
+      ],
+      "seasonal": {
+        "from": "11-15",
+        "until": "clear",
+        "timeZone": "America/Toronto"
+      }
     },
     {
       "country": "CA",
@@ -2989,7 +2999,12 @@
         "Parc Jean-Drapeau",
         "Île Sainte-Hélène",
         "Île Notre-Dame"
-      ]
+      ],
+      "seasonal": {
+        "from": "11-17",
+        "until": "04-15",
+        "timeZone": "America/Toronto"
+      }
     },
     {
       "country": "CA",
@@ -3989,7 +4004,12 @@
       ],
       "aliases": [
         "Saint Louis Park"
-      ]
+      ],
+      "seasonal": {
+        "from": "12-09",
+        "until": "clear",
+        "timeZone": "America/Chicago"
+      }
     },
     {
       "country": "US",
@@ -4229,7 +4249,12 @@
       ],
       "sourceDocuments": [
         "https://assets.lime.bike/zones_attributes/Rochester_1233_exclude_new_type.json"
-      ]
+      ],
+      "seasonal": {
+        "from": "12-03",
+        "until": "clear",
+        "timeZone": "America/Chicago"
+      }
     },
     {
       "country": "US",
@@ -4572,7 +4597,12 @@
       ],
       "sourceDocuments": [
         "https://assets.lime.bike/zones_attributes/Red_Deer_94_exclude_new_type.json"
-      ]
+      ],
+      "seasonal": {
+        "from": "10-29",
+        "until": "clear",
+        "timeZone": "America/Edmonton"
+      }
     },
     {
       "country": "CA",
@@ -4623,7 +4653,12 @@
       ],
       "sourceDocuments": [
         "https://assets.lime.bike/zones_attributes/Red_Deer_94_exclude_new_type.json"
-      ]
+      ],
+      "seasonal": {
+        "from": "10-29",
+        "until": "clear",
+        "timeZone": "America/Edmonton"
+      }
     },
     {
       "country": "CA",
@@ -4668,7 +4703,12 @@
       ],
       "sourceDocuments": [
         "https://assets.lime.bike/zones_attributes/Regina_110_exclude_new_type.json"
-      ]
+      ],
+      "seasonal": {
+        "from": "11-16",
+        "until": "clear",
+        "timeZone": "America/Regina"
+      }
     },
     {
       "country": "CA",

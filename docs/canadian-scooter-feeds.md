@@ -324,8 +324,9 @@ Deer market from 1 November until 16 March, Edmonton time, so the map says
 the scooters are back in March. Lime only took over in October 2026: the
 city's [program page](https://www.reddeer.ca/escooter), changed 21 October,
 says it "has finalized an agreement with Lime e-mobility". Lacombe and
-Blackfalds, in the same Lime region, publish no season, so their markets are
-not paused.
+Blackfalds, in the same Lime region, publish no season: their markets are
+paused from 29 October 2026, their first day without a scooter, until the
+streets are clear.
 
 Saskatoon's Traffic Bylaw 7200 sets each permit's fee by the scooters "able
 to operate within the City between April 15 and October 31" (Schedule 19,
@@ -363,18 +364,24 @@ of 6 November. The city sets the season each year (1 April to 16 November in
 it from 7 November until 1 April, Toronto time, the day the 2026 season
 opened: check in late March 2027 for the city's 2027 dates.
 
-Elsewhere the winter stop is announced each year, or is the operator's own,
-so the catalog sets no window, and an empty feed shows as an empty town (see
-above):
+Elsewhere the winter stop is announced each year, or is the operator's own.
+Since 22 December 2026 the catalog pauses those feeds too, from the first day
+each listed no scooter until the streets are clear: Bird's Lethbridge,
+Hamilton, St. Albert, Edmonton, Kamloops and Mississauga, and Lime's Blackfalds,
+Lacombe, Ajax, Regina, Mississauga and Edmonton (with St. Albert and Beaumont),
+and Montréal's Parc Jean-Drapeau until 15 April (each day in [coverage
+gaps](coverage-gaps.md#dates-to-check-again), Winter breaks of 2026). Halifax
+is not paused, as its council has yet to decide whether scooters come back.
+What each town says of its season:
 
 - **Mississauga:** "e-scooters retire for the winter months and return in the
   spring", with no dates; they returned on 22 April 2026
   ([city news, 22 April 2026](https://www.mississauga.ca/city-of-mississauga-news/news/city-e-scooters-program-relaunch-for-the-2026-season/)).
 - **Halifax:** paused on 15 December 2025, "weather dependent"
   ([city news, 5 December 2025](https://www.halifax.ca/home/news/winter-pause-shared-micromobility-e-scooter-e-bike-pilot-program)),
-  back on 16 March 2026. The pilot runs to 30 November 2026 by the council
-  report of 9 July 2024, or two years from 15 May 2025 by the
-  [project page](https://www.halifax.ca/transportation/cycling-walking/shared-micromobility-project-bike-e-scooter-share).
+  back on 16 March 2026. The pilot ended on 30 November 2026, and the council
+  decides early in 2027 whether shared scooters come back ([The
+  Laker](https://thelaker.ca/shared-micromobility-pilot-project-concludes-as-shared-e-scooters-and-e-bikes-removed-for-winter/)).
 - **Vaughan:** rentals paused from 1 November 2025 "until Spring 2026" and
   were back on 1 May 2026, by the city's pilot page; the pilot runs from June
   2025 to June 2027, with Bird and Lime. Paused from 1 November 2026

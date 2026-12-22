@@ -18,6 +18,11 @@
         "east": 24.3426
       },
       "discoveryUrl": "https://rideride.rideatom.com/gbfs/27/v3.0/gbfs",
+      "seasonal": {
+        "from": "12-02",
+        "until": "clear",
+        "timeZone": "Europe/Riga"
+      },
       "aliases": [
         "Riga"
       ]

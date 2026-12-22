@@ -84,14 +84,17 @@ const dayOfYear = (date: string) => DAYS_BEFORE_MONTH[Number(date.slice(0, 2)) -
 const daysUntil = (from: string, to: string) => (dayOfYear(to) - dayOfYear(from) + 365) % 365;
 
 /**
- * When the scooters come back, when every one of the pauses holds: the soonest of their ends, and
- * a pause until the streets are clear may end any day. Null when one of them does not hold, or
- * there are none.
+ * When the scooters come back, when every one of the pauses holds: the soonest of their ends. One
+ * until the streets are clear may end any day, so the answer is then the day the last of the
+ * operators took its scooters in: Tampere's are away since Voi's of 11 December 2026, not Dott's of
+ * the 2nd. Null when one of them does not hold, or there are none.
  */
 export function pausesReturn(pauses: readonly SeasonalPause[] | undefined, now: number): SeasonalReturn | null {
   if (!pauses?.length || !pauses.every(pause => pauseHolds(pause, now))) return null;
-  const clear = pauses.find(pause => pause.until === 'clear');
-  if (clear) return { from: clear.from };
+  if (pauses.some(pause => pause.until === 'clear')) {
+    const daysAway = (pause: SeasonalPause) => daysUntil(pause.from, localDate(now, pause.timeZone));
+    return { from: pauses.reduce((last, pause) => daysAway(pause) < daysAway(last) ? pause : last).from };
+  }
   const soonest = pauses.reduce((best, pause) =>
     daysUntil(localDate(now, pause.timeZone), pause.until) < daysUntil(localDate(now, best.timeZone), best.until) ? pause : best);
   return { month: Number(soonest.until.slice(0, 2)) };

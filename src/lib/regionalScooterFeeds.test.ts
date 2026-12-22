@@ -611,9 +611,10 @@ describe('German and Italian scooter coverage', () => {
     expect(activeSeasonalPause(pietarsaari, Date.UTC(2027, 3, 1, 12))).toBeNull();
     const winter = Date.UTC(2027, 0, 15, 12);
     expect(feedPaused('finland:dott_fi_pietarsaari', winter)).toBe(true);
-    // Dott's Kokkola, 27 km north-east, still runs.
-    expect(activeSeasonalPause([63.8374, 23.1319], winter)).toBeNull();
-    expect(feedPaused('finland:dott_fi_kokkola', winter)).toBe(false);
+    // Dott's Kokkola, 27 km north-east, ran on until 21 November.
+    const november = Date.UTC(2026, 10, 10, 12);
+    expect(activeSeasonalPause([63.8374, 23.1319], november)).toBeNull();
+    expect(feedPaused('finland:dott_fi_kokkola', november)).toBe(false);
   });
   it('takes Dott Salo\'s scooters off from 11 December until 20 April, when Salo starts the season at the latest', () => {
     const salo: [number, number] = [60.3888, 23.1277];
@@ -694,10 +695,10 @@ describe('German and Italian scooter coverage', () => {
     const winter = Date.UTC(2027, 0, 15, 12);
     expect(activeSeasonalPause([65.262, -14.4035], winter)).toEqual({ city: 'Egilsstaðir', month: 5 });
     expect(activeSeasonalPause([58.34812, 8.55545], winter)).toEqual({ city: 'Grimstad', from: '12-20' });
-    // Bird sets no season in Mississauga, so the town is not away; Lime's chip says it is, its first month.
-    expect(activeSeasonalPause([43.589, -79.6441], winter)).toBeNull();
+    // Bird's is away in Mississauga too, from 2 December, so the town is, since Lime's followed; each chip says so, its first month.
+    expect(activeSeasonalPause([43.589, -79.6441], winter)).toEqual({ city: 'Mississauga, ON', from: '12-14' });
     expect(providersOnBreak(town('Mississauga, ON'), Date.UTC(2026, 11, 22, 17)))
-      .toEqual([{ provider: 'lime', city: 'Mississauga, ON', untilClear: true }]);
+      .toEqual(['bird', 'lime'].map(provider => ({ provider, city: 'Mississauga, ON', untilClear: true })));
   });
 
   it('takes Bolt\'s Iași feed off from 19 December 2026, its first day without scooters, until the streets are clear, beside Lime\'s scooters', () => {
@@ -710,6 +711,115 @@ describe('German and Italian scooter coverage', () => {
     expect(activeSeasonalPause([47.16667, 27.6], Date.UTC(2027, 0, 15, 12))).toBeNull();
     expect(providersOnBreak(town('Iași'), Date.UTC(2026, 11, 22, 12)))
       .toEqual([{ provider: 'bolt', city: 'Iași', untilClear: true }]);
+  });
+
+  it('takes 80 feeds off for the winter from the first day each listed no scooter in autumn 2026, until the streets are clear', () => {
+    // The UTC instant that first day began in the towns, and the feeds.
+    const pauses: [number, string[]][] = [
+      [Date.UTC(2026, 9, 28, 23), ['poland:dott_pl_tarnowskie_gory']],
+      [Date.UTC(2026, 9, 29, 23), ['poland:dott_pl_lubliniec']],
+      [Date.UTC(2026, 10, 2, 23), ['poland:dott_pl_czestochowa', 'poland:dott_pl_katowice_chorzow', 'poland:dott_pl_nowy_targ',
+        'poland:dott_pl_radzionkow', 'poland:dott_pl_zawiercie']],
+      [Date.UTC(2026, 10, 3, 23), ['poland:dott_pl_leszno']],
+      [Date.UTC(2026, 10, 5, 23), ['poland:dott_pl_brzeg']],
+      [Date.UTC(2026, 10, 10, 23), ['poland:dott_pl_skawina', 'poland:dott_pl_swidnica', 'sweden:hopp_se_kiruna']],
+      [Date.UTC(2026, 10, 11, 22), ['finland:dott_fi_vaasa']],
+      [Date.UTC(2026, 10, 11, 23), ['poland:dott_pl_olesnica']],
+      [Date.UTC(2026, 10, 12), ['iceland:hopp_is_saudarkrokur', 'iceland:hopp_is_vik']],
+      [Date.UTC(2026, 10, 13, 6), ['canada:bird_ca_app_lethbridge', 'us:bird_us_app_mankato']],
+      [Date.UTC(2026, 10, 15, 15), ['japan:luup_jp_sapporo']],
+      [Date.UTC(2026, 10, 15, 23), ['sweden:qick_se_borlange']],
+      [Date.UTC(2026, 10, 17, 5), ['canada:bird_ca_hamilton']],
+      [Date.UTC(2026, 10, 20, 6), ['canada:bird_ca_app_st_albert']],
+      [Date.UTC(2026, 10, 21, 22), ['finland:dott_fi_hyvinkaa', 'finland:dott_fi_kokkola', 'lithuania:bolt_lt_app_340']],
+      [Date.UTC(2026, 10, 22, 23), ['poland:bolt_pl_app_561']],
+      [Date.UTC(2026, 10, 23, 6), ['canada:bird_ca_edmonton']],
+      [Date.UTC(2026, 10, 23, 22), ['finland:dott_fi_jarvenpaa', 'finland:dott_fi_kouvola', 'finland:dott_fi_lahti', 'finland:dott_fi_lappeenranta',
+        'finland:dott_fi_nurmijarvi', 'finland:dott_fi_rauma', 'finland:dott_fi_riihimaki']],
+      [Date.UTC(2026, 10, 23, 23), ['poland:dott_pl_krakow', 'poland:dott_pl_oswiecim']],
+      [Date.UTC(2026, 10, 24, 22), ['lithuania:bolt_lt_app_665', 'ukraine:zelectra_ua_kyiv']],
+      [Date.UTC(2026, 10, 24, 23), ['poland:dott_pl_chrzanow']],
+      [Date.UTC(2026, 10, 25, 7), ['canada:bird_ca_app_kamloops']],
+      [Date.UTC(2026, 10, 25, 23), ['poland:bolt_pl_app_569', 'sweden:qick_se_falun']],
+      [Date.UTC(2026, 10, 27, 22), ['estonia:bolt_ee_app_530', 'finland:dott_fi_kirkkonummi', 'finland:hopp_fi_mariehamn',
+        'romania:bolt_ro_app_1049', 'romania:bolt_ro_app_1053']],
+      [Date.UTC(2026, 10, 28, 22), ['finland:dott_fi_porvoo']],
+      [Date.UTC(2026, 10, 28, 23), ['poland:dott_pl_plock']],
+      [Date.UTC(2026, 10, 29, 19), ['kazakhstan:bolt_kz_app_122']],
+      [Date.UTC(2026, 10, 29, 23), ['poland:hopp_pl_knurow']],
+      [Date.UTC(2026, 10, 30, 23), ['poland:dott_pl_swinoujscie']],
+      [Date.UTC(2026, 11, 1, 19), ['kazakhstan:jet_kz_almaty']],
+      [Date.UTC(2026, 11, 1, 22), ['finland:dott_fi_nokia', 'finland:dott_fi_tampere', 'latvia:ride_mobility_lv_riga', 'ukraine:bolt_ua_app_1079',
+        'ukraine:bolt_ua_app_1087']],
+      [Date.UTC(2026, 11, 1, 23), ['sweden:voi_se_app_282']],
+      [Date.UTC(2026, 11, 2, 5), ['canada:bird_ca_app_mississauga']],
+      [Date.UTC(2026, 11, 2, 6), ['canada:lime_ca_edmonton']],
+      [Date.UTC(2026, 11, 2, 22), ['ukraine:bolt_ua_app_1131']],
+      [Date.UTC(2026, 11, 3, 22), ['estonia:bolt_ee_app_273', 'lithuania:bolt_lt_app_252']],
+      [Date.UTC(2026, 11, 4, 22), ['ukraine:bolt_ua_app_1083']],
+      [Date.UTC(2026, 11, 5, 22), ['ukraine:bolt_ua_app_1086']],
+      [Date.UTC(2026, 11, 6), ['iceland:hopp_is_husavik', 'iceland:hopp_is_vestmannaeyjar']],
+      [Date.UTC(2026, 11, 9, 22), ['finland:dott_fi_espoo']],
+      [Date.UTC(2026, 11, 9, 23), ['poland:hopp_pl_wrzesnia']],
+      [Date.UTC(2026, 11, 10, 22), ['estonia:bolt_ee_app_28', 'finland:voi_fi_app_136', 'romania:bolt_ro_app_803']],
+      [Date.UTC(2026, 11, 11, 22), ['estonia:bolt_ee_app_27', 'estonia:bolt_ee_app_6', 'finland:dott_fi_helsinki', 'finland:dott_fi_kerava',
+        'finland:dott_fi_vantaa']],
+      [Date.UTC(2026, 11, 12, 22), ['ukraine:bolt_ua_app_500']],
+      [Date.UTC(2026, 11, 18, 22), ['estonia:bolt_ee_app_2']],
+    ];
+    expect(pauses.flatMap(([, feeds]) => feeds)).toHaveLength(80);
+    const HALF_HOUR = 1_800_000;
+    for (const [start, feeds] of pauses) {
+      for (const feed of feeds) {
+        expect(feedPaused(feed, start - HALF_HOUR), feed).toBe(false);
+        expect(feedPaused(feed, start + HALF_HOUR), feed).toBe(true);
+        expect(feedPaused(feed, Date.UTC(2027, 3, 29, 12)), feed).toBe(true);
+        expect(feedPaused(feed, Date.UTC(2027, 4, 2, 12)), feed).toBe(false);
+      }
+    }
+    const winter = Date.UTC(2027, 0, 15, 12);
+    expect(activeSeasonalPause(town('Tartu').center, winter)).toEqual({ city: 'Tartu', from: '12-19' });
+    // Voi runs on in Helsinki and Lime in Kraków, so neither town is away; Dott's chip says it is, its first month.
+    expect(activeSeasonalPause(town('Helsinki').center, winter)).toBeNull();
+    expect(activeSeasonalPause(town('Kraków').center, winter)).toBeNull();
+    expect(providersOnBreak(town('Kraków'), Date.UTC(2026, 11, 22, 12))).toEqual([{ provider: 'dott', city: 'Kraków', untilClear: true }]);
+    // Dott's Międzyzdroje and Rewal, on the beach, wait for a wording of their own (docs/coverage-gaps.md).
+    expect(feedPaused('poland:dott_pl_miedzyzdroje', winter)).toBe(false);
+    expect(feedPaused('poland:dott_pl_rewal', winter)).toBe(false);
+  });
+
+  it('takes Turku\'s city bikes off from 11 December 2026, their first day without a bike, until spring, and not Donkey\'s Helsinki, of which nothing is known', () => {
+    expect(feedPaused('finland:donkey_fi_turku', Date.UTC(2026, 11, 10, 21))).toBe(false);
+    expect(feedPaused('finland:donkey_fi_turku', Date.UTC(2026, 11, 10, 23))).toBe(true);
+    expect(feedPaused('finland:donkey_fi_turku', Date.UTC(2027, 4, 2, 12))).toBe(false);
+    expect(feedPaused('finland:donkey_fi_helsinki', Date.UTC(2027, 0, 15, 12))).toBe(false);
+  });
+
+  it('takes 8 of Lime\'s app markets off from the first day each listed no scooter, until the streets are clear, or the day the park gives', () => {
+    const pauses: [number, string[]][] = [
+      [Date.UTC(2026, 9, 29, 6), ['canada:lime_ca_app_blackfalds_000', 'canada:lime_ca_app_lacombe_000']],
+      [Date.UTC(2026, 10, 13, 22), ['romania:lime_ro_app_targu_mures_000']],
+      [Date.UTC(2026, 10, 15, 5), ['canada:lime_ca_app_ajax_000']],
+      [Date.UTC(2026, 10, 16, 6), ['canada:lime_ca_app_regina_000']],
+      [Date.UTC(2026, 10, 17, 5), ['canada:lime_ca_app_montreal_000']],
+      [Date.UTC(2026, 11, 3, 6), ['us:lime_us_app_rochester_000']],
+      [Date.UTC(2026, 11, 9, 6), ['us:lime_us_app_st_louis_park_000']],
+    ];
+    expect(pauses.flatMap(([, feeds]) => feeds)).toHaveLength(8);
+    const HALF_HOUR = 1_800_000;
+    for (const [start, feeds] of pauses) {
+      for (const feed of feeds) {
+        expect(feedPaused(feed, start - HALF_HOUR), feed).toBe(false);
+        expect(feedPaused(feed, start + HALF_HOUR), feed).toBe(true);
+        // Parc Jean-Drapeau's season began on 15 April in 2026.
+        expect(feedPaused(feed, Date.UTC(2027, 3, 29, 12)), feed).toBe(!feed.includes('montreal'));
+        expect(feedPaused(feed, Date.UTC(2027, 4, 2, 12)), feed).toBe(false);
+      }
+    }
+    const winter = Date.UTC(2027, 0, 15, 12);
+    expect(activeSeasonalPause(town('Regina, SK').center, winter)).toEqual({ city: 'Regina, SK', from: '11-16' });
+    // Nothing says that Lime's Ostrava comes back, while its Brno runs on: no break is told of it.
+    expect(activeSeasonalPause(town('Ostrava').center, winter)).toBeNull();
   });
 
   it('takes Tromsø\'s scooters off from 2 November to 1 May, and Trondheim\'s from 2 December to 15 March, as their rules set the season', () => {

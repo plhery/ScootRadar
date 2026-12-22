@@ -115,6 +115,16 @@ describe('a pause until the streets are clear', () => {
     expect(pausesReturn([trondheim, clear], Date.parse('2027-01-20T12:00:00Z'))).toEqual({ from: '12-15' });
     expect(pausesReturn([trondheim, clear], Date.parse('2026-12-10T12:00:00Z'))).toBeNull();
   });
+
+  it('says it since the day the last of the operators stopped, in whatever order they are listed', () => {
+    const january = Date.parse('2027-01-20T12:00:00Z');
+    const earlier = { ...clear, from: '11-24' };
+    expect(pausesReturn([earlier, clear], january)).toEqual({ from: '12-15' });
+    expect(pausesReturn([clear, earlier], january)).toEqual({ from: '12-15' });
+    // Across the new year, and beside one whose return is known.
+    expect(pausesReturn([clear, { ...clear, from: '01-04' }], january)).toEqual({ from: '01-04' });
+    expect(pausesReturn([clear, { from: '01-10', until: '03-15', timeZone: 'Europe/Oslo' }], january)).toEqual({ from: '01-10' });
+  });
 });
 
 describe('a city with a winter pause', () => {
@@ -371,7 +381,9 @@ describe('a provider on a seasonal break', () => {
     expect(onBreak([43.755, -79.78])).toEqual(birdInBrampton);
     expect(onBreak([43.6866, -79.7599])).toEqual(birdInBrampton);
     expect(onBreak([43.7155, -79.7220])).toEqual(birdInBrampton);
-    expect(onBreak(town('Mississauga, ON').center)).toEqual([{ provider: 'lime', city: 'Mississauga, ON', untilClear: true }]);
+    expect(onBreak(town('Mississauga, ON').center)).toEqual([
+      { provider: 'bird', city: 'Mississauga, ON', untilClear: true }, { provider: 'lime', city: 'Mississauga, ON', untilClear: true },
+    ]);
     expect(onBreak(town('Detroit, MI').center)).toEqual([]);
     // Zürich's, and the open sea's: no town whose operators pause.
     expect(onBreak([47.3769, 8.5417])).toEqual([]);

@@ -13,7 +13,10 @@ const system = (id: string) => REGIONAL_SCOOTER_SYSTEMS.find(entry => entry.id =
 const city = (id: string) => REGIONAL_SCOOTER_CITIES.find(entry => entry.id === id)!;
 const collector = (id: string) => independentCollectableFeeds().find(feed => feed.id === `canada:${id}`)!;
 beforeEach(() => upstreamJsonCache.clear());
-afterEach(() => { upstreamJsonCache.clear(); vi.unstubAllGlobals(); });
+afterEach(() => { upstreamJsonCache.clear(); vi.unstubAllGlobals(); vi.useRealTimers(); });
+
+/** Sets the clock to July: a paused feed's failures do not count (seasonalPauses.ts), and Bird takes most of its towns in for the winter. */
+const inSummer = () => vi.useFakeTimers({ toFake: ['Date'], now: Date.UTC(2026, 6, 15, 18) });
 
 // Bird's two vehicle types in every Canadian town, as its feeds list them.
 const BIRD_SCOOTER = 'bae2102b-56ba-42ba-9097-720e5990b4b2';
@@ -130,7 +133,7 @@ describe('Canada', () => {
   });
 
   it('still fails a Bird feed with a time of 0 that lists scooters, or an empty one that is out of date', async () => {
-    // Edmonton's feed: Calgary's is paused while Bird's scooters are in (seasonalPauses.ts), so its failures do not count.
+    inSummer();
     const bird = system('bird_ca_edmonton');
     const scooter = { bike_id: 'a', lat: 53.54, lon: -113.49, is_disabled: false, is_reserved: false, vehicle_type_id: BIRD_SCOOTER };
     const statuses = [
@@ -152,6 +155,7 @@ describe('Canada', () => {
   it('shows a town Bird has left with a few scooters still listed as empty, and still fails one whose scooters stopped calling in today', async () => {
     // Bird's time is its newest scooter's report. Santa Monica on 30 November 2026: a flat scooter called in that
     // evening, the one with charge last on 25 November.
+    inSummer();
     const now = Math.floor(Date.now() / 1000);
     const scooter = (id: string, ageS: number, rest: object = {}) => ({ bike_id: id, lat: 53.54, lon: -113.49, is_disabled: false,
       is_reserved: false, vehicle_type_id: BIRD_SCOOTER, last_reported: now - ageS, current_fuel_percent: 0.5, ...rest });
@@ -360,15 +364,15 @@ describe('Canada', () => {
     expect(activeSeasonalPause(vernon, Date.UTC(2027, 2, 15, 18))).toBeNull();
     expect(feedPaused('canada:bird_ca_app_vernon', winter)).toBe(true);
     // The other towns' winters are announced each year, or are the operator's own.
-    for (const [id, point] of [['ca:on:Mississauga', [43.589, -79.6441]], ['ca:ab:Calgary', [51.0447, -114.0719]],
-      ['ca:ns:Halifax', [44.6488, -63.5752]], ['ca:qc:Montréal', [45.5146, -73.534]],
-      ['ca:on:Ajax', [43.85012, -79.03288]], ['ca:sk:Regina', [50.45008, -104.6178]],
-      ['ca:ab:Lacombe', [52.46681, -113.7353]], ['ca:ab:Blackfalds', [52.38342, -113.7853]]] as const) {
+    for (const [id, point] of [['ca:ab:Calgary', [51.0447, -114.0719]], ['ca:ns:Halifax', [44.6488, -63.5752]]] as const) {
       expect(activeSeasonalPause([...point], winter), id).toBeNull();
     }
     expect(REGIONAL_SCOOTER_CITIES.filter(entry => entry.country === 'CA' && entry.pauses).map(entry => entry.id))
-      .toEqual(['ca:ab:Leduc', 'ca:on:Ottawa', 'ca:on:Vaughan', 'ca:on:Windsor', 'ca:on:Brampton', 'ca:ab:Cochrane', 'ca:bc:Cranbrook',
-        'ca:ab:Medicine Hat', 'ca:ab:Okotoks', 'ca:on:Oshawa', 'ca:bc:Penticton', 'ca:on:Pickering', 'ca:ab:Spruce Grove', 'ca:bc:Vernon', 'ca:nb:Moncton', 'ca:qc:Laval', 'ca:on:Waterloo Region', 'ca:ab:Red Deer', 'ca:sk:Saskatoon']);
+      .toEqual(['ca:ab:Edmonton', 'ca:on:Hamilton', 'ca:ab:Leduc', 'ca:on:Ottawa', 'ca:on:Vaughan', 'ca:on:Windsor', 'ca:on:Brampton',
+        'ca:ab:Cochrane', 'ca:bc:Cranbrook', 'ca:bc:Kamloops', 'ca:ab:Lethbridge', 'ca:ab:Medicine Hat', 'ca:on:Mississauga',
+        'ca:ab:Okotoks', 'ca:on:Oshawa', 'ca:bc:Penticton', 'ca:on:Pickering', 'ca:ab:Spruce Grove', 'ca:ab:St. Albert', 'ca:bc:Vernon',
+        'ca:ab:Beaumont', 'ca:nb:Moncton', 'ca:on:Ajax', 'ca:qc:Laval', 'ca:qc:Montréal', 'ca:ab:Blackfalds', 'ca:on:Waterloo Region',
+        'ca:ab:Lacombe', 'ca:ab:Red Deer', 'ca:sk:Regina', 'ca:sk:Saskatoon']);
   });
 
   it('says Moncton\'s scooters are away from 15 November until 16 April at the latest, while Fredericton\'s and Saint John\'s run on', () => {

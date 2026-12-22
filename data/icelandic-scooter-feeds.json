@@ -124,6 +124,11 @@
         "east": -17.316
       },
       "discoveryUrl": "https://api.hopp.bike/gbfs/is-husavik/gbfs.json",
+      "seasonal": {
+        "from": "12-06",
+        "until": "clear",
+        "timeZone": "Atlantic/Reykjavik"
+      },
       "aliases": [
         "Husavik"
       ]
@@ -337,6 +342,11 @@
         "east": -19.6194
       },
       "discoveryUrl": "https://api.hopp.bike/gbfs/is-saudarkrokur/gbfs.json",
+      "seasonal": {
+        "from": "11-12",
+        "until": "clear",
+        "timeZone": "Atlantic/Reykjavik"
+      },
       "aliases": [
         "Saudarkrokur",
         "Skagafjörður",
@@ -405,6 +415,11 @@
         "east": -20.2472
       },
       "discoveryUrl": "https://api.hopp.bike/gbfs/is-vestmannaeyjar/gbfs.json",
+      "seasonal": {
+        "from": "12-06",
+        "until": "clear",
+        "timeZone": "Atlantic/Reykjavik"
+      },
       "aliases": [
         "Heimaey",
         "Westman Islands",
@@ -432,6 +447,11 @@
         "east": -18.9801
       },
       "discoveryUrl": "https://api.hopp.bike/gbfs/is-vik/gbfs.json",
+      "seasonal": {
+        "from": "11-12",
+        "until": "clear",
+        "timeZone": "Atlantic/Reykjavik"
+      },
       "aliases": [
         "Vik",
         "Vík í Mýrdal",

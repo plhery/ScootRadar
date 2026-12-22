@@ -18,6 +18,11 @@
       },
       "timeZone": "Asia/Almaty",
       "discoveryUrl": "https://api.gojet.app/api/v1/geo/transports",
+      "seasonal": {
+        "from": "12-02",
+        "until": "clear",
+        "timeZone": "Asia/Almaty"
+      },
       "jetAppMap": true,
       "aliases": [
         "Алматы"
@@ -85,6 +90,11 @@
         "east": 76.9769
       },
       "discoveryUrl": "https://user.live.boltsvc.net/micromobility/search/getVehicles/v2",
+      "seasonal": {
+        "from": "11-30",
+        "until": "clear",
+        "timeZone": "Asia/Almaty"
+      },
       "boltAppCity": "122",
       "boltAppCategories": [
         "1151"

@@ -2671,6 +2671,11 @@ class ScooterModelsTest {
         assertEquals(ScooterSeasonalPause.Return.Clear(from = "12-15"), ScooterSeasonalPause.back(listOf(clear), on = january))
         assertEquals(ScooterSeasonalPause.Return.Clear(from = "12-15"), ScooterSeasonalPause.back(listOf(trondheim, clear), on = january))
         assertNull(ScooterSeasonalPause.back(listOf(trondheim, clear), on = at("2026-12-10T12:00:00Z")))
+        // Since the day the last of the operators stopped, in whatever order, across the new year too.
+        val earlier = clear.copy(from = "11-24")
+        assertEquals(ScooterSeasonalPause.Return.Clear(from = "12-15"), ScooterSeasonalPause.back(listOf(earlier, clear), on = january))
+        assertEquals(ScooterSeasonalPause.Return.Clear(from = "12-15"), ScooterSeasonalPause.back(listOf(clear, earlier), on = january))
+        assertEquals(ScooterSeasonalPause.Return.Clear(from = "01-04"), ScooterSeasonalPause.back(listOf(clear, clear.copy(from = "01-04")), on = january))
 
         // Porsgrunn and Skien, whose bounds take in Porsgrunn, as data/ had them on 28 October 2026 (LOG-370).
         val skien = GeoPoint(latitude = 59.2075, longitude = 9.6107)

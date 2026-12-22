@@ -1795,7 +1795,10 @@ Kristiansand / Vennesla, Sotra, Moss and Grimstad, until 1 April 2027; and
 January 2027. On 21 December the eight towns of `54425c45`, `218cd895`,
 `fa284698` and `d78aca88` were paused in the catalog instead (Desk [778],
 below), so those four silences can end once `scootradar_feed_paused` reads 1
-for them.
+for them. On 22 December 88 more feeds were paused (Winter breaks of 2026,
+below): `9af808ac`, `94468526`, `b59dc6c5`, `a2ce9fb3`, `d2170136`,
+`a20ca1cf`, `9e7687f7`, `c64c0737`, `6e53e053`, `eb610409` and `cc167d5c`
+hold none but paused feeds, and can end the same way.
 
 - **Tuesday 1 December 2026:** Zeus's move to ATOM Mobility. Nothing had
   changed on 20 October 2026, nor on 10 November: the 26 ids still answered
@@ -1919,7 +1922,8 @@ for them.
   remove its area from `lime_ca_edmonton` if it doesn't. Check again in April
   2027. On 1 November 2026 the feed still held 60 scooters in Beaumont, and
   the town's page named no plan for 2027; last year the scooters left on 15
-  November. That evening it held 16 there.
+  November. That evening it held 16 there. Edmonton's feed, Beaumont with it,
+  is paused from 2 December (Winter breaks of 2026, below).
 - **November 2026:** Lime's Regina, Waterloo Region, Lacombe and Blackfalds
   markets, from its rider map since 27 October 2026. None of the four
   publishes a season ([Canada's winter section](canadian-scooter-feeds.md#winter)):
@@ -1952,7 +1956,8 @@ for them.
   program "paused for the cold, snowy months" as of 2 November, and is paused
   from that day until 1 April (below). Brampton held 7 on 5 November and
   none from the evening of 6 November, and is paused from 7 November until 1
-  April; its city gave the 2026 season no end.
+  April; its city gave the 2026 season no end. Kamloops and Mankato are paused
+  from their first empty day (Winter breaks of 2026, below).
 - **November 2026:** Holon, Israel. The city decided to ban shared scooters
   from 17 September 2026
   ([ice, 9 August 2026](https://www.ice.co.il/local-news/news/article/1124736));
@@ -1982,10 +1987,14 @@ for them.
 - **Late November 2026:** Dott Sharjah, at University City: 93 to 96
   scooters and about 7 rides in 11 hours on 15 October 2026. Add it if it is
   ridden more as the weather cools.
-- **December 2026:** Halifax's pilot runs to 30 November 2026 by the council
-  report of 9 July 2024, with a possible extension into 2027, or for two years
-  from 15 May 2025 by the project page. Check whether Bird's Halifax feed and
-  the pilot go on; last winter Halifax paused from 15 December to 16 March.
+- **Early 2027:** Bird Halifax (`bird_ca_halifax`), empty since 2 December
+  2026. The pilot ended on 30 November, the scooters and e-bikes were taken
+  in, and the council decides early in 2027 whether shared scooters come back
+  ([The
+  Laker](https://thelaker.ca/shared-micromobility-pilot-project-concludes-as-shared-e-scooters-and-e-bikes-removed-for-winter/),
+  read on 22 December), so it is not paused as a winter break. Its "feed
+  empty" alert is silenced in Grafana until 1 May 2027 (`fb3a3258`). Retire it
+  if the council ends the scheme or chooses another operator.
 - **December 2026:** Al Ain, in Dott's Abu Dhabi feed (16 to 18 scooters), and
   Dott Ras Al Khaimah (32 to 34): about 2 rides each on 15 October 2026. Add
   each if it holds about ten scooters that are ridden.
@@ -2204,8 +2213,9 @@ for them.
   the guides' links failed; every other test passed.
 - **4 January 2027:** Hopp Bahrain (`hopp_bh_bahrain`), which listed 12 or 13
   scooters until 4 December 2026 and none since, its feed answering on time.
-  No notice found. Its "feed empty" alert is silenced in Grafana until
-  4 January 2027, 08:00 UTC: retire it if it is still empty then.
+  No notice found, and Hopp's locations page still named Manama on 22
+  December. Its "feed empty" alert is silenced in Grafana until 4 January
+  2027, 08:00 UTC: retire it if it is still empty then.
 - **4 January 2027:** Dott Düsseldorf (`dott_de_dusseldorf`). The city gave its
   three e-scooter and pedelec concessions to Lime, Bolt and Voi from 1
   December 2026, for three years
@@ -2256,16 +2266,26 @@ for them.
 - **15 January 2027:** Dott Zwickau (`dott_de_zwickau`), read from Dott's
   rider map. It has listed none since 10 or 11 November 2026, the days Dott's
   Skawina, Świdnica and Oleśnica emptied, and none on 1 December, while
-  Dott's other German regions run on; Dott's locations page still names
-  Zwickau and no notice was found. Its "feed empty" alert is silenced in
+  Dott's other German regions run on; no notice was found. Dott's locations
+  page still names Zwickau, but on 22 December it named Düsseldorf too, which
+  Dott has left, so it tells nothing. Its "feed empty" alert is silenced in
   Grafana until 15 January 2027, 08:00 UTC. Then read it again and look for
   a notice, or for the town's permit.
-- **15 January 2027:** Zeus Neustadt an der Weinstraße (`zeus_de_neustadt`,
-  MobiData BW's `zeus_neustadt`, ATOM id 190). It held 140 scooters on 13
-  October 2026 and has listed none since about 12 November, in MobiData BW's
-  copy and in Zeus's ATOM feed alike; no notice was found. Its "feed empty"
-  alert is silenced in Grafana until 15 January 2027, 08:00 UTC. Then read it
-  again, with Zeus's list of cities, and retire it if Zeus has left.
+- **15 January 2027:** towns an operator has left, by what was read on 22
+  December 2026, to retire if the user agrees: Spin Minneapolis and St. Paul
+  (`spin_us_minneapolis`, `spin_us_saint_paul`), whose last day was 30
+  November ([Star
+  Tribune](https://www.startribune.com/spin-bird-e-scooters-rental-removed-pulled-from-minneapolis-lime-bikes-and-scooters-available/601933775));
+  Spin St. George (`spin_us_st_george`), ended the same day, and Spin Salt
+  Lake City (`spin_us_salt_lake_city`), where the city replaced Spin with Veo
+  in July ([KDXU](https://890kdxu.com/spin-scooters-halt-service-in-stg/));
+  Voi Gävle (`voi_se_app_296`), whose contract has run out, the town choosing
+  its operator for 2027 by a new tender ([Gefle Dagblad, 25 November
+  2026](https://www.gd.se/gavle/voi-avtalet-slut-nu-vantar-ny-upphandling));
+  and Zeus Neustadt an der Weinstraße (`zeus_de_neustadt`), which Zeus stopped
+  on 16 November ([the town](https://www.neustadt.eu/E-Scooter)). Their "feed
+  empty" alerts are silenced in Grafana until 15 January (`4d4a31c0`,
+  `4f291bbb`) and 1 April 2027 (`1e56082b`, `3595b637`).
 - **15 January 2027:** Bird Orlando and Bird University of Central Florida,
   live but unridden on 14 and 16 October 2026. Poll each on a weekday
   afternoon beside a Bird feed on the map, matching scooters by place, and
@@ -2284,20 +2304,22 @@ for them.
   available, on 15 October 2026. Add it if it holds about ten available
   scooters that are ridden. Hopp Accra
   (`gh-accra`) too, whose 13 scooters were all disabled on 18 October.
-- **15 January 2027:** four college towns that emptied after Thanksgiving, with
-  the winter break next: Spin Stillwater, Fayetteville, Moscow and St. George
-  (`spin_us_stillwater`, `spin_us_fayetteville`, `spin_us_app_moscow`,
-  `spin_us_st_george`), from 29 November to 2 December 2026. Their "feed
-  empty" alerts are silenced in Grafana until 15 January 2027, 08:00 UTC. Read
+- **15 January 2027:** three college towns that emptied after Thanksgiving,
+  with the winter break next: Spin Stillwater, Fayetteville and Moscow
+  (`spin_us_stillwater`, `spin_us_fayetteville`, `spin_us_app_moscow`), from
+  29 November to 2 December 2026, as St. George, which Spin has left. Their
+  "feed empty" alerts are silenced in Grafana until 15 January 2027, 08:00 UTC. Read
   them again as Auburn; Spin's sale to Bolt may end them too.
 - **15 January 2027:** JET Torres (`jet_br_torres`), in Rio Grande do Sul,
   from 133 scooters on 29 November 2026 to 7 on 1 December and none from 10
-  December, as Brazil's beach season starts. Its feed answers, empty; no
-  notice found. JET opened Torres among its first, small towns and has since
-  turned to the state capitals
-  ([Startups, 2026](https://startups.com.br/negocios/mobilidade/os-patinetes-estao-vivos-no-brasil-e-a-jet-pode-provar/)).
+  December. The city took irregular scooters off its streets at the end of
+  November ([Prefeitura de Torres, 30 November
+  2026](https://torres.rs.gov.br/2026/11/30/ordem-nos-espacos-publicos-prefeitura-de-torres-realiza-operacao-de-recolhimento-de-patinetes-irregulares/))
+  and chooses its operators by tender, for up to 540 scooters in the high
+  season ([A Folha
+  Torres](https://afolhatorres.com.br/edital-preve-ate-540-patinetes-eletricos-operando-na-alta-temporada-em-torres/)).
   Its "feed empty" alert is silenced in Grafana until 15 January 2027, 08:00
-  UTC (`50f1a480`). Then retire it if JET has left.
+  UTC (`50f1a480`). Then retire it unless JET is chosen.
 - **15 January 2027:** the towns of
   [`data/departed-providers.json`](../data/departed-providers.json), where the
   map lists an operator gone from it greyed with a waving hand for 30 days
@@ -2391,10 +2413,11 @@ for them.
   November and none from that afternoon. Read again on 1 December, Spin's
   `roanoke_va` feed answers and lists no vehicle; neither the city nor Spin
   publishes a season, and no notice was found from Spin, the city or its
-  papers on 9 November or 1 December. Read as Spin storing its scooters for
-  the winter, with no set end; the feed stays polled and its "feed empty"
-  alert is silenced in Grafana until 1 March 2027, 08:00 UTC. If it is
-  still empty then, retire it.
+  papers on 9 November or 1 December. Bird's list of towns, which has Spin's,
+  named Roanoke on 18 November and no longer on 4 December, by the Internet
+  Archive's copies, so Spin has probably left. The feed stays polled and its
+  "feed empty" alert is silenced in Grafana until 1 March 2027, 08:00 UTC. If
+  it is still empty then, retire it.
 - **1 March 2027:** Veturilo, Warsaw's nextbike system (`nextbike_vw`),
   closed for the winter: its season ran from 1 March to 30 November in 2026,
   with 3,460 bikes at 344 stations, and its feed answered 404 on 13 December,
@@ -2402,31 +2425,19 @@ for them.
   Grodzisk Mazowiecki, Józefów and Marki, and Poland's other nextbike systems
   closed for the winter. Add those that answer as the other nextbike systems
   are; Warsaw was asked for 81 times in the week to 13 December.
-- **15 March 2027:** Dott's Polish towns that emptied from late October:
-  Tarnowskie Góry and Lubliniec (27 to 29 October 2026), Katowice and
-  Chorzów, Częstochowa, Nowy Targ, Radzionków and Zawiercie (2 November),
-  Leszno and Brzeg (3 and 5 November), Skawina, Świdnica and Oleśnica (10 and
-  11 November), Międzyzdroje and Rewal (17 November), Kraków, Oświęcim and
-  Chrzanów (23 and 24 November), Płock (28 November) and Świnoujście (30
-  November) (`dott_pl_tarnowskie_gory`, `dott_pl_lubliniec`,
-  `dott_pl_katowice_chorzow`, `dott_pl_czestochowa`, `dott_pl_nowy_targ`,
-  `dott_pl_radzionkow`, `dott_pl_zawiercie`, `dott_pl_leszno`,
-  `dott_pl_brzeg`, `dott_pl_skawina`, `dott_pl_swidnica`,
-  `dott_pl_olesnica`, `dott_pl_miedzyzdroje`, `dott_pl_rewal`,
-  `dott_pl_krakow`, `dott_pl_oswiecim`, `dott_pl_chrzanow`, `dott_pl_plock`,
-  `dott_pl_swinoujscie`). All listed none when read on 1 December, and their
-  rider-map regions still answer. Dott's public regions for Kraków,
-  Katowice, Oświęcim, Chrzanów, Skawina and Nowy Targ answer 403
-  (`ERR_REGION_OFFLINE`), a region Dott has paused, where Sosnowiec and
-  Wołomin answered 404 within days of Dott leaving them (though Budapest,
-  which Dott has left, answers 403 too). Dott runs on in Warsaw (5,378),
-  the Tricity, Poznań, Wrocław, Szczecin and the smaller towns of the north
-  and around Warsaw, and Lime in Kraków (about 1,000 that day). No notice
-  or season was found, so they read as a winter pause with no set end, and
-  no `seasonal` window is set. The feeds stay and are still polled; their
-  "feed empty" alerts are silenced in Grafana until 15 March 2027, 08:00 UTC.
-  Then read them again: those still empty, with their public region gone or
-  no notice of a return, are retired.
+- **15 March 2027:** five seaside towns out of season, which stay empty towns
+  on the map: Dott Międzyzdroje and Rewal (`dott_pl_miedzyzdroje`,
+  `dott_pl_rewal`, none from 18 November 2026), Hoppy Rijeka
+  (`hoppy_hr_rijeka`, none from 30 November, opened that September), Hoppy Kos
+  (`hoppy_gr_kos`, from about 316 scooters on 27 October to none on 3
+  November) and Hoppy Zakynthos (`hoppy_gr_zakynthos`, none from 27 October).
+  None publishes a season, and "until the streets are clear" would not be true
+  of a beach town, so no window is set until the map can say "until spring",
+  or a date is published. Their "feed empty" alerts are silenced in Grafana
+  until 15 March (`6dc3aa51`) and 1 April 2027 (`3595b637`, `deaa9cfc`,
+  `c6d4c9a8`), 08:00 UTC. Their first day with scooters gives the window's
+  end; look for a notice from those still empty in May, and retire them if the
+  operator has left.
 - **15 March 2027:** Bird Vernon (`bird_ca_app_vernon`), paused from 19
   November 2026 until 15 March, Vancouver time (Desk [738]): Bird's daily
   sweep found 114 scooters on 17 November, 2 on the 19th and one or none
@@ -2508,89 +2519,118 @@ for them.
   on 3 November), so the map does not show the town as off season. If Hopp's
   scooters are back earlier, move `until` to that day; if its page drops
   Rhodes, take the feed off the map.
-- **1 April 2027:** winter pauses with no season published, which emptied from
-  10 to 28 November 2026: Bolt's Jonava and Kėdainiai (`bolt_lt_app_340`,
-  `bolt_lt_app_665`), Bielsko-Biała and Tarnów (`bolt_pl_app_561`,
-  `bolt_pl_app_569`), Võru (`bolt_ee_app_530`), Oradea and Târgu Mureș
-  (`bolt_ro_app_1049`, `bolt_ro_app_1053`); Spin Minneapolis, St. Paul and
-  Canton (`spin_us_minneapolis`, `spin_us_saint_paul`, `spin_us_app_canton`);
-  Bird Mankato (`bird_us_app_mankato`); Voi Gävle (`voi_se_app_296`, from 571
-  scooters on 24 November); and zelectra Kyiv (`zelectra_ua_kyiv`, from 1,000
-  on 16 November to none from the 25th). Their "feed empty" alerts are
-  silenced in Grafana until 1 April 2027, 08:00 UTC. Those still empty then
-  are read again, and retired if their operator has left; those back give
-  their dates, for a `seasonal` window the next winter.
-- **1 April 2027:** winter pauses with no season published, which emptied from
-  28 November to 2 December 2026: Bird Innsbruck (`bird_at_app_innsbruck`);
-  Bird Ogden and Spin Salt Lake City, Meridian and Greenwood Village
-  (`bird_us_app_ogden`, `spin_us_salt_lake_city`, `spin_us_meridian`,
-  `spin_us_app_greenwood_village`); Bolt's Lviv, Bila Tserkva, Cherkasy and
-  Uzhhorod (`bolt_ua_app_496`, `bolt_ua_app_1079`, `bolt_ua_app_1087`,
-  `bolt_ua_app_1131`) and Almaty (`bolt_kz_app_122`, up to 1,027 scooters), with
-  JET Almaty (`jet_kz_almaty`, up to 3,345); Ride Mobility Riga
-  (`ride_mobility_lv_riga`); Lime Deva (`lime_ro_app_deva`); Hopp Knurów
-  (`hopp_pl_knurow`); Hoppy Rijeka (`hoppy_hr_rijeka`); Ryde Herne
-  (`ryde_app_de_herne`, 2 scooters at most, out of the catalog since 14
-  December 2026); and Voi Borås (`voi_se_app_282`,
-  up to 614), as Voi Gävle. Their "feed empty" alerts are silenced in Grafana
-  until 1 April 2027, 08:00 UTC, and are read again then as the entry above.
-- **1 April 2027:** winter pauses with no season published, which emptied from
-  30 November to 5 December 2026: Bolt's Rakvere (`bolt_ee_app_273`, from 139
-  scooters on 25 November), Alytus (`bolt_lt_app_252`), Botoșani
-  (`bolt_ro_app_1059`), Vinnytsia, Khmelnytskyi and Zhytomyr
-  (`bolt_ua_app_501`, `bolt_ua_app_1081`, from 428, `bolt_ua_app_1083`), and
-  Lime Rochester, Minnesota (`lime_us_app_rochester`, from 149). Their "feed
-  empty" alerts are silenced in Grafana until 1 April 2027, 08:00 UTC, and are
-  read again then as the entries above.
-- **1 April 2027:** Lime Ostrava and České Budějovice
-  (`lime_cz_app_ostrava`, from 279 scooters, `lime_cz_app_ceske_budejovice`,
-  from 263), which emptied from 3 to 6 December 2026 while Brno kept its 470
-  to 530, and Bolt Rivne (`bolt_ua_app_1086`, from 171), which emptied from 4
-  to 7 December as Bolt's Ukrainian towns went from 2,865 scooters to 778 in
-  eight days. Their feeds answer, empty; no notice found, so they are taken
-  for winter pauses with no season published. Their "feed empty" alerts,
-  České Budějovice's firing on 8 December, are silenced in Grafana until
-  1 April 2027, 08:00 UTC, and are read again then as the entries above. Lime
-  Sibiu (`lime_ro_app_sibiu`), which went from 179 to none on 7 December and
-  was left unsilenced, listed 160 scooters again from about 14:00 UTC on 9
-  December: nothing to do there.
-- **1 April 2027:** winter pauses with no season published, which emptied from
-  30 November to 11 December 2026: Bolt's Chernivtsi (`bolt_ua_app_1084`,
-  from 222 scooters on 29 November), Chișinău (`bolt_md_app_331`, from 342
-  on 3 December), Arad (`bolt_ro_app_1048`, from 94), Sibiu
-  (`bolt_ro_app_803`, from 74; Lime Sibiu still serves) and Panevėžys
-  (`bolt_lt_app_455`, 2); Hopp Września (`hopp_pl_wrzesnia`, 9); Lime St.
-  Louis Park, Minnesota (`lime_us_app_st_louis_park`, 6), as Rochester, and
-  Farmington, Utah (`lime_us_app_farmington`, 3), as Ogden and Salt Lake City;
-  and Dott Espoo (`dott_fi_espoo`, from 368, empty from 10 December), whose
-  2026 season began on 18 March
-  ([Espoo, April 2026](https://www.espoo.fi/en/news/2026/04/electric-scooter-season-has-begun-espoo)),
-  while Dott Helsinki and Vantaa served until 11 and 12 December (below).
-  Their feeds answer, empty.
-  Their "feed empty" alerts are silenced in Grafana until 1 April 2027, 08:00
-  UTC (`d264e59f`), and are read again then as the entries above.
-- **1 April 2027:** Dott Helsinki (`dott_fi_helsinki`, from 631 scooters on
-  30 November 2026 and 397 on 9 December), Kerava (`dott_fi_kerava`, 165 on 10
-  December) and Vantaa (`dott_fi_vantaa`, 209 on 10 December), which emptied
-  on 11 and 12 December, as Espoo above. Helsinki licenses its scooters from
-  1 April to 30 November, a season that may run longer at either end
-  ([Helsinki's questions and answers](https://www.hel.fi/fi/kaupunkiymparisto-ja-liikenne/sahkopotkulaudat-usein-kysytyt-kysymykset)).
-  Lime Clearfield, Utah (`lime_us_app_clearfield_000` to `_014`, 84 to 98
-  scooters until 8 December, 21 on 11 December, none since), is empty as
-  Farmington above, while Salt Lake City still lists about 2,000. Their feeds
-  answer, empty. Their "feed empty" alerts are silenced in Grafana until 1
-  April 2027, 08:00 UTC (`925e1dbb`); Vantaa's was silenced before it was due.
-  They are read again then as the entries above.
-- **1 April 2027:** Bolt's Estonian towns but Tallinn and Kuressaare, which
-  emptied from 10 to 13 December 2026: Viljandi (`bolt_ee_app_28`, from 144
-  scooters on 9 December), Haapsalu (`bolt_ee_app_27`, from 130), Pärnu
-  (`bolt_ee_app_6`, from 207), Tartu (`bolt_ee_app_2`, from 1,314 on 29
-  November to 1), Narva (`bolt_ee_app_16`, from 255 to 2) and Kohtla-Järve /
-  Jõhvi (`bolt_ee_app_477`, from 288 to 1), as Rakvere and Võru before them.
-  Tallinn (1,109, from 4,058 on 29 November) and Kuressaare (98) still serve.
-  Their feeds answer; no notice was found. Their "feed empty" alerts,
-  Viljandi's firing on 13 December, are silenced in Grafana until 1 April
-  2027, 08:00 UTC (`6eddd409`), and are read again then as the entries above.
+- **1 April 2027, Winter breaks of 2026:** the 80 feeds the catalog pauses
+  since 22 December 2026, each from its first local day without a scooter
+  until the streets are clear, by the user's rule of 21 December (Desk [778],
+  "always"). They emptied from 29 October to 19 December, their feeds
+  answering on time:
+  - Bolt: Jonava (22 November); Bielsko-Biała (23 November); Kėdainiai (25
+    November); Tarnów (26 November); Oradea, Târgu Mureș and Võru (28
+    November); Almaty (30 November); Bila Tserkva and Cherkasy (2 December);
+    Uzhhorod (3 December); Alytus and Rakvere (4 December); Zhytomyr (5
+    December); Rivne (6 December); Sibiu and Viljandi (11 December); Haapsalu
+    and Pärnu (12 December); Zaporizhzhia (13 December); Tartu (19 December).
+  - Dott in Finland: Vaasa (12 November); Hyvinkää and Kokkola (22 November);
+    Järvenpää, Kouvola, Lahti, Lappeenranta, Nurmijärvi, Rauma and Riihimäki
+    (24 November); Kirkkonummi (28 November); Porvoo (29 November); Nokia and
+    Tampere (2 December); Espoo (10 December); Helsinki, Kerava and Vantaa (12
+    December).
+  - Dott in Poland: Tarnowskie Góry (29 October); Lubliniec (30 October);
+    Częstochowa, Katowice and Chorzów, Nowy Targ, Radzionków and Zawiercie (3
+    November); Leszno (4 November); Brzeg (6 November); Skawina and Świdnica
+    (11 November); Oleśnica (12 November); Kraków and Oświęcim (24 November);
+    Chrzanów (25 November); Płock (29 November); Świnoujście (1 December).
+  - Hopp: Kiruna (11 November); Sauðárkrókur and Vík (12 November); Mariehamn
+    (28 November); Knurów (30 November); Húsavík and Vestmannaeyjar (6
+    December); Września (10 December).
+  - Bird: Lethbridge and Mankato (13 November); Hamilton (17 November); St.
+    Albert (20 November); Edmonton (23 November); Kamloops (25 November);
+    Mississauga (2 December).
+  - Voi: Borås (2 December); Tampere (11 December).
+  - Others: Luup Sapporo and Qick Borlänge (16 November), zelectra Kyiv (25
+    November), Qick Falun (26 November), and JET Almaty, Ride Mobility Riga
+    and Lime Edmonton, with St. Albert and Beaumont (2 December).
+
+  Signs that they come back, read on 22 December: Helsinki licenses its
+  scooters from 1 April to 30 November, a season that may run longer at either
+  end ([Helsinki's questions and
+  answers](https://www.hel.fi/fi/kaupunkiymparisto-ja-liikenne/sahkopotkulaudat-usein-kysytyt-kysymykset)),
+  and Espoo's began on 18 March 2026
+  ([Espoo](https://www.espoo.fi/en/news/2026/04/electric-scooter-season-has-begun-espoo));
+  Dott was back in Nowy Targ "po zimowej przerwie" in March 2026 ([Nowy Targ
+  24](https://nowytarg24.tv/elektryczne-hulajnogi-wrocily-do-nowego-targu/));
+  Bolt opened Pärnu, Alytus and twelve Ukrainian towns in March 2026 ([The
+  Village](https://www.village.com.ua/village/business/news/371901-bolt-vidkriv-sezon-elektrosamokativ-u-kievi-ta-sche-11-mistah));
+  Almaty stops shared scooters from 1 December to 1 March ([Central Media
+  24](https://centralmedia24.kz/elektrosamokaty-zapretili-zimoj-v-almaty/));
+  Voi was back in Borås on 1 March 2026 ([Borås
+  Tidning](https://www.bt.se/boras/elsparkcyklarna-har-atervant-efter-vinteruppehallet));
+  and Luup Sapporo closes after 15 November and reopened on 15 April 2026
+  ([Luup](https://luup.sc/news/2026-03-30-sapporo/)). Nothing of their own was
+  found for Haapsalu, Rakvere, Oradea, Sibiu, Bolt's Târgu Mureș, Mankato,
+  Hopp's towns but Kiruna, Riga or, for 2026, zelectra: the season and the way
+  they emptied say it. Bird's list of towns
+  ([bird.co](https://www.bird.co/map/)) still names its Canadian ones but
+  Kamloops, dropped between 18 November and 4 December with Brampton,
+  Penticton, Pickering, Vaughan and Windsor, paused earlier: look for a notice
+  there first.
+
+  Their alerts stay quiet until 1 May at the latest, and the windows recur
+  each year. Read them from March: the day a feed is back gives its `until`,
+  one still empty in May is retired if its operator has left, and in autumn
+  2027 `from` moves if the feed empties on another day. Voi Helsinki
+  (`voi_fi_app_49`), from 34 scooters on 21 December to 1 the next day, is
+  paused as these once it has listed none for three days; Dott's pause and its
+  own then show Helsinki as off season.
+- **1 April 2027:** eight of Lime's rider-map markets, paused in the catalog
+  since 22 December 2026 as the 80 feeds above, by their entries in
+  `data/lime-app-regions.json`: Blackfalds and Lacombe (29 October); Târgu
+  Mureș (14 November); Ajax (15 November); Regina (16 November); Montréal's
+  Parc Jean-Drapeau (17 November); Rochester (3 December); St. Louis Park (9
+  December). The park's pause ends on 15 April, when its 2026 season began
+  ([Canada's winter section](canadian-scooter-feeds.md#winter)): set the 2027
+  day once its page gives it. Rochester's page says Lime "will return in
+  spring 2027" ([the
+  city](https://www.rochestermn.gov/news/posts/lime-services-paused-over-the-winter)),
+  and Ajax's that it "will reopen in Spring 2027" ([the
+  town](https://ajax.ca/life-in-ajax/town-services/ajax-e-mobility/)). Read
+  them with the 80.
+- **1 April 2027:** Turku's city bikes, Donkey Republic's (`donkey_fi_turku`),
+  from 459 on 10 December 2026 to none from the 11th: Föli's page says the
+  season ended on 18 December and the bikes come back "keväällä 2027"
+  ([Föli](https://www.foli.fi/fi/f%C3%B6ll%C3%A4rit)). Paused from 11 December
+  until the streets are clear. Donkey's Helsinki (`donkey_fi_helsinki`), from
+  58 on 8 December to none from the 10th, is not: it began in July 2026 and no
+  season was found. Read it again on 15 January.
+- **15 January 2027:** five more of Lime's rider-map markets that emptied
+  while its cities around them ran on, and where nothing tells a winter break
+  from an end: Deva (29 November 2026); Ostrava and České Budějovice (6
+  December); Farmington (8 December); Clearfield (11 December). Their "feed
+  empty" alerts are silenced in Grafana until 1 April 2027 (`3595b637`,
+  `ca1073e9`, `d264e59f`, `925e1dbb`). Read them again, with their towns'
+  pages: pause those whose town or operator speaks of a season, retire those
+  Lime has left.
+- **1 April 2027:** towns that emptied from 10 November to 9 December 2026
+  where nothing tells a winter break from an end: Spin Canton
+  (`spin_us_app_canton`); Bird Innsbruck and Ogden (`bird_at_app_innsbruck`,
+  `bird_us_app_ogden`), empty from 2 December, as Bird left dozens of towns;
+  and Bolt Chernivtsi (`bolt_ua_app_1084`), whose council ended its agreements
+  with the operators in August 2026
+  ([Hmarochos](https://hmarochos.kiev.ua/2026/08/11/u-chernivczyah-zaboronyly-prokat-elektrosamokativ/)),
+  though Bolt's scooters stayed until 8 December. Their "feed empty" alerts
+  are silenced in Grafana until 1 April 2027, 08:00 UTC (`1e56082b`,
+  `3595b637`, `d264e59f`). Read Innsbruck and Ogden on 4 January with Bird's
+  others, and Chernivtsi when Bolt opens its Ukrainian season, in March: pause
+  those that come back, retire the others.
+- **1 April 2027:** towns silenced as winter breaks which list scooters again,
+  so none is paused: Bolt's Lviv (247 on 22 December 2026), Chișinău (230) and
+  Khmelnytskyi (93), Spin Meridian (60) and Greenwood Village (50), Ryde
+  Sandefjord (18), and Bolt's Arad, Botoșani, Panevėžys, Narva and
+  Kohtla-Järve / Jõhvi, with one or two each. Bolt Vinnytsia listed one on 20
+  and 21 December and none since. Their silences (`d264e59f`, `31666eff`,
+  `3595b637`, `6eddd409` until 1 April 2027, `c334aad1` until 1 May) hide a
+  second emptying: pause each from its first day without a scooter, once it
+  has listed none for three days.
 - **1 April 2027:** Voi's towns on Norway's south coast and around Bergen,
   which Voi took in a few scooters at a time from 13 December 2026:
   Kristiansand / Vennesla (`voi_no_kristiansand_vennesla`, from Entur; 1,320
@@ -2615,27 +2655,11 @@ for them.
   December 2026 to 39 on 18 December and none from 08:10 UTC that day, while
   Lime Iași still lists about 420. No notice from Bolt or the city was found,
   so it is taken for a winter pause with no season published, as Bolt's
-  Botoșani, Arad and Sibiu above. Its "feed empty" alert fired on 21
+  Oradea and Sibiu above. Its "feed empty" alert fired on 21
   December; the catalog pauses it from 19 December, its first day without
   scooters, until the streets are clear, so the map gives Bolt's break chip
   beside Lime's scooters and the alert stays quiet until 1 May at the latest.
   Read again then, as the entries above.
-- **1 April 2027:** Hoppy Zakynthos (`hoppy_gr_zakynthos`, ATOM 2198). It
-  fell from 33 scooters on 24 October 2026 to none by 27 October, 18:00 UTC,
-  as its season ended ([Greek feeds](greek-scooter-feeds.md)), with Kos and
-  Rhodes falling and no dates published, so the feed has no `seasonal` window.
-  It is still polled. If it holds scooters by then, nothing needs doing;
-  otherwise look for a notice and decide whether it stays.
-- **1 April 2027:** Hoppy Kos (`hoppy_gr_kos`), from about 316 scooters on
-  27 October 2026 to none from 12:12 UTC on 3 November, as Zakynthos's a week
-  earlier. Kos publishes no season (its scooter regulation was annulled on 24
-  August 2026), so the feed has no `seasonal` window: its "feed empty" alert
-  is silenced until 1 April 2027 08:00 UTC. If it holds scooters by then,
-  nothing needs doing; otherwise look for a notice and decide whether it stays.
-- **1 April 2027:** Lime Târgu Mureș (`lime_ro_app_targu_mures`), empty
-  since 13 November 2026 (29 scooters that day), as Târgoviște. No season
-  was published; its "feed empty" alerts are silenced in Grafana until 1
-  April 2027, 08:00 UTC.
 - **1 April 2027:** Hopp Bucharest (`ro-bucharest`), empty on 18 October
   2026, in case Hopp starts a season there.
 - **1 April 2027:** Lichtensteig, out of the map's towns since 18 October
@@ -2756,38 +2780,6 @@ for them.
   former Neuron towns (Red Deer, Saskatoon, Regina, Waterloo Region): probe
   the slugs again, as a public feed would replace Lime's rider map there. Windsor's one-year contract with Bird, from May 2026, ends
   then too: check that `windsor-on` still answers.
-  Bird Lethbridge, Hamilton, St. Albert, Edmonton and Kamloops
-  (`bird_ca_app_lethbridge`, `bird_ca_hamilton`, `bird_ca_app_st_albert`,
-  `bird_ca_edmonton`, `bird_ca_app_kamloops`), which emptied from 12 to 25
-  November 2026 (Edmonton from 579 scooters on 16 November), have their "feed
-  empty" alerts silenced in Grafana until 1 May 2027, 08:00 UTC.
-- **1 May 2027:** northern winter pauses with no season published, which
-  emptied from 10 to 28 November 2026: Hopp Kiruna (`hopp_se_kiruna`), Vík
-  and Sauðárkrókur (`hopp_is_vik`, `hopp_is_saudarkrokur`) and Mariehamn
-  (`hopp_fi_mariehamn`, from 34 scooters on 25 November); Qick Borlänge and
-  Falun (`qick_se_borlange`, `qick_se_falun`, from 149 on 25 November); Ryde
-  Sandefjord (`ryde_no_sandefjord`, 1 to 3 scooters through November); and
-  Luup Sapporo (`luup_jp_sapporo`). Their "feed empty" alerts are silenced in
-  Grafana until 1 May 2027, 08:00 UTC, as Ryde's and Dott's northern towns.
-  Those back by then give their dates, for a `seasonal` window the next
-  winter.
-- **1 May 2027:** northern winter pauses with no season published, which
-  emptied from 28 November to 2 December 2026: Bird Mississauga and Halifax
-  (`bird_ca_app_mississauga`, `bird_ca_halifax`; Halifax's pilot ran to 30
-  November, see December above) and Lime Edmonton (`lime_ca_edmonton`, up to
-  724); Dott Nokia and Porvoo (`dott_fi_nokia`, `dott_fi_porvoo`); and Ryde
-  Borås, Falun, Karlstad and Oulu (`ryde_app_se_boras`, `ryde_app_se_falun`,
-  `ryde_app_se_karlstad`, `ryde_app_fi_oulu`, out of the catalogs since 14
-  December 2026). Their "feed empty" alerts are
-  silenced in Grafana until 1 May 2027, 08:00 UTC, as the other northern towns.
-- **1 May 2027:** Hopp Vestmannaeyjar and Húsavík
-  (`hopp_is_vestmannaeyjar`, 14 scooters on 26 November 2026,
-  `hopp_is_husavik`, 2), empty by 7 and 6 December 2026, as Vík and
-  Sauðárkrókur above. Their feeds answer on time, empty; no notice found, so
-  they are taken for winter pauses with no season published. Their "feed
-  empty" alerts are silenced in Grafana until 1 May 2027, 08:00 UTC
-  (`94468526`). Those back by then give their dates, for a `seasonal` window
-  the next winter.
 - **1 May 2027:** Hopp Egilsstaðir (`hopp_is_egilsstadir`), from 23
   scooters on 6 December 2026 to one from the 9th and none from the 15th, as
   Vestmannaeyjar and Húsavík above. Its feed answers on time, empty; no notice
@@ -2797,35 +2789,6 @@ for them.
   December until 1 May, as Dalvík, so the map tells its winter break. If it is
   back earlier, move `until` to that day; its dates give the next winter's
   window.
-- **1 May 2027:** Voi Tampere (`voi_fi_app_136`), from 1,730 scooters on 29
-  November 2026 to 847 on 9 December and none from 11 December, as Dott
-  Tampere in November and Ryde Tampere from 10 December, while Voi Helsinki
-  and Turku still serve. Its feed answers, empty; no notice found, so it is
-  taken for a northern winter pause with no season published. Its "feed
-  empty" alert is silenced in Grafana until 1 May 2027, 08:00 UTC
-  (`a2ce9fb3`).
-- **1 May 2027:** Lime Blackfalds and Lime Lacombe (`lime_ca_app_blackfalds`,
-  `lime_ca_app_lacombe`), empty since 28 October 2026. They held 12 and 11
-  scooters on 27 October and none in the collection of 28 October about 16:30
-  UTC, or on 30 October, or at 17:31 UTC on 31 October. It isn't the town
-  filter of 31 October: the zeros of 28 and 30 October came from reads before
-  it, and it drops nothing here, as no Canadian town has an outline. It reads
-  as Lime taking in both towns for the winter, but that is inferred: neither
-  town publishes a season. Blackfalds's e-scooter page gives none, Neuron began
-  in Lacombe on 28 April 2023, and the nights of 28 and 29 October fell to
-  −3.8 °C and −5.2 °C. Lime Red Deer, in the same Lime region, still held 235
-  on 31 October, the end of its season by bylaw. The catalog pauses neither
-  town, so their five feeds stay in Grafana's "ScootRadar feed empty", which
-  fired at 16:59 UTC on 31 October, three days after they emptied. If they list
-  scooters again, add the dates of their season to the catalog.
-- **1 May 2027:** Lime Ajax, Regina and Montréal's Parc Jean-Drapeau
-  (`lime_ca_app_ajax`, `lime_ca_app_regina`, `lime_ca_app_montreal`), which
-  listed their last scooters on 14, 15 and 16 November 2026 (the park 151 on
-  the 16th), as Lacombe and Blackfalds before them. Ajax's by-law sets no
-  season and Regina's page says only "usually between May and October", so
-  none of the three is paused in the catalog; their "feed empty" alerts are silenced in Grafana until 1 May
-  2027, 08:00 UTC. If a town publishes its season by then, add it to the
-  catalog; if one lists scooters again, nothing needs doing.
 - **1 May 2027:** Lime Mississauga (`lime_ca_mississauga`). The city's
   e-scooters "retire for the winter months and return in the spring", with no
   dates, and came back on 22 April 2026
@@ -2834,19 +2797,9 @@ for them.
   out, so the catalog, which sets no window there, showed an empty town, and
   "feed empty" fired on 16 December. It is silenced in Grafana until 1 May
   2027, 08:00 UTC (`d78aca88`). Since 21 December (Desk [778]) the catalog
-  pauses Lime there from 14 December until the streets are clear: Bird sets no
-  season in Mississauga, so the town is not shown away, but Lime's chip tells
-  its break for the first month. The day the scooters return gives the next
-  winter's `until`.
-- **1 May 2027:** Dott Hyvinkää, Kokkola, Vaasa, Nurmijärvi, Järvenpää,
-  Rauma, Tampere, Kirkkonummi, Lappeenranta, Kouvola, Riihimäki and Lahti.
-  Vaasa emptied on 11 November 2026, Hyvinkää and Kokkola (about 210 each)
-  at one read on 21 November, the other nine one by one by day on 23
-  November, while Helsinki, Espoo, Vantaa, Kerava, Porvoo, Nokia and Salo
-  ran on (745 in Helsinki on the 25th). No season was published; their
-  "feed empty" alerts are silenced in Grafana until 1 May 2027, 08:00 UTC,
-  the nine before they were due. Check them with Dott's six paused Finnish
-  towns below.
+  pauses Lime there from 14 December until the streets are clear, and since
+  22 December Bird from 2 December, so the map shows the town off season. The
+  day the scooters return gives the next winter's `until`.
 - **Spring 2027:** Dott's six paused Finnish towns (Ekenäs, Hamina, Hanko,
   Imatra, Kalajoki, Kotka), Joe Scooter in Rauma, Hoppy in Crikvenica and Hopp
   in Omiš, Hopp's Greek island towns (Chania, Kardamena, Kalymnos and others),

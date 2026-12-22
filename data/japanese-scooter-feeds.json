@@ -322,6 +322,11 @@
         "east": 141.510427
       },
       "discoveryUrl": "https://asia-northeast1-luup-prod.cloudfunctions.net/mobileApiDBReader-ports/by-location",
+      "seasonal": {
+        "from": "11-16",
+        "until": "clear",
+        "timeZone": "Asia/Tokyo"
+      },
       "luupAppCities": [
         "sapporo"
       ]

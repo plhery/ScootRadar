@@ -18,6 +18,11 @@
         "east": 20.3641
       },
       "discoveryUrl": "https://api.hopp.bike/gbfs/se-kiruna/gbfs.json",
+      "seasonal": {
+        "from": "11-11",
+        "until": "clear",
+        "timeZone": "Europe/Stockholm"
+      },
       "aliases": [
         "Giron",
         "Kiiruna"
@@ -267,6 +272,11 @@
       },
       "timeZone": "Europe/Stockholm",
       "discoveryUrl": "https://api.voiapp.io/v2/rides/vehicles?zone_id=282&include_suggestion=false",
+      "seasonal": {
+        "from": "12-02",
+        "until": "clear",
+        "timeZone": "Europe/Stockholm"
+      },
       "voiAppZone": "282"
     },
     {
@@ -432,6 +442,11 @@
         "east": 15.707035
       },
       "discoveryUrl": "https://app.rideatom.com/api/v1/user/vehicles",
+      "seasonal": {
+        "from": "11-26",
+        "until": "clear",
+        "timeZone": "Europe/Stockholm"
+      },
       "atomAppAccount": "qick-se"
     },
     {
@@ -450,6 +465,11 @@
         "east": 15.486713
       },
       "discoveryUrl": "https://app.rideatom.com/api/v1/user/vehicles",
+      "seasonal": {
+        "from": "11-16",
+        "until": "clear",
+        "timeZone": "Europe/Stockholm"
+      },
       "atomAppAccount": "qick-se"
     },
     {

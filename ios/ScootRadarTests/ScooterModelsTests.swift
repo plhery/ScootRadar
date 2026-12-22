@@ -2965,18 +2965,27 @@ extension ScooterModelsTests {
         // but Hoppy runs on there, and Ryde's Asker from 2 December until the streets are clear, but Voi's
         // feed for Asker has no pause. Voi's Kristiansand, Vennesla, Moss, Grimstad and Sotra and JET's Fergana and Urgench pause
         // from 15 to 20 December until the streets are clear, and Hopp's Egilsstaðir from 15 December until 1 May (Desk [778]).
+        // The towns whose feeds emptied from 29 October to 19 December 2026 pause from that day until the streets are
+        // clear, where no other operator runs on (docs/coverage-gaps.md, "Winter breaks of 2026").
         XCTAssertEqual(ScooterCityCatalog.cities.filter { !$0.pauses.isEmpty }.map(\.id),
-                       ["fr:Tignes", "no:Stjørdal", "no:Trondheim", "no:Bodø", "no:Lillestrøm", "no:Lørenskog", "no:Porsgrunn", "no:Skien", "no:Tromsø",
-                        "no:Kristiansand", "no:Vennesla", "no:Moss", "no:Grimstad", "no:Sotra",
-                        "is:Dalvík", "is:Egilsstaðir", "is:Ólafsvík", "is:Hellissandur", "is:Stykkishólmur", "fi:Pietarsaari", "fi:Salo", "fi:Jyväskylä",
-                        "us:in:Bloomington", "us:mn:Winona", "us:mi:East Lansing", "us:fl:Tallahassee", "us:al:Auburn",
-                        "us:ca:South Lake Tahoe",
-                        "ca:ab:Leduc", "ca:on:Ottawa", "ca:on:Vaughan", "ca:on:Windsor", "ca:on:Brampton", "ca:ab:Cochrane",
-                        "ca:bc:Cranbrook",
-                        "ca:ab:Medicine Hat", "ca:ab:Okotoks", "ca:on:Oshawa", "ca:bc:Penticton", "ca:on:Pickering",
-                        "ca:ab:Spruce Grove", "ca:bc:Vernon",
-                        "ca:nb:Moncton", "ca:qc:Laval", "ca:on:Waterloo Region", "ca:ab:Red Deer", "ca:sk:Saskatoon",
-                        "uz:Fergana", "uz:Urgench", "ro:Târgoviște"])
+                       ["fr:Tignes", "no:Stjørdal", "no:Trondheim", "no:Bodø", "no:Lillestrøm", "no:Lørenskog", "no:Porsgrunn", "no:Skien",
+                        "no:Tromsø", "no:Kristiansand", "no:Vennesla", "no:Moss", "no:Grimstad", "no:Sotra", "is:Dalvík", "is:Egilsstaðir",
+                        "is:Húsavík", "is:Ólafsvík", "is:Hellissandur", "is:Sauðárkrókur", "is:Stykkishólmur", "is:Vestmannaeyjar", "is:Vík",
+                        "se:Kiruna", "se:Borås", "se:Falun", "se:Borlänge", "pl:Oświęcim", "pl:Knurów", "pl:Września", "pl:Brzeg", "pl:Chrzanów",
+                        "pl:Leszno", "pl:Lubliniec", "pl:Nowy Targ", "pl:Oleśnica", "pl:Płock", "pl:Radzionków", "pl:Skawina", "pl:Świdnica",
+                        "pl:Świnoujście", "pl:Tarnowskie Góry", "pl:Zawiercie", "pl:Bielsko-Biała", "pl:Tarnów", "fi:Mariehamn", "fi:Hyvinkää",
+                        "fi:Järvenpää", "fi:Pietarsaari", "fi:Espoo", "fi:Kerava", "fi:Kirkkonummi", "fi:Kokkola", "fi:Kouvola", "fi:Lahti",
+                        "fi:Lappeenranta", "fi:Nokia", "fi:Nurmijärvi", "fi:Porvoo", "fi:Rauma", "fi:Riihimäki", "fi:Salo", "fi:Tampere", "fi:Vaasa",
+                        "fi:Vantaa", "fi:Jyväskylä", "ua:Zaporizhzhia", "ua:Bila Tserkva", "ua:Zhytomyr", "ua:Rivne", "ua:Cherkasy", "ua:Uzhhorod",
+                        "us:in:Bloomington", "us:mn:Mankato", "us:mn:Winona", "us:mi:East Lansing", "us:fl:Tallahassee", "us:al:Auburn",
+                        "us:ca:South Lake Tahoe", "us:mn:St. Louis Park", "us:mn:Rochester",
+                        "ca:ab:Edmonton", "ca:on:Hamilton", "ca:ab:Leduc", "ca:on:Ottawa", "ca:on:Vaughan", "ca:on:Windsor", "ca:on:Brampton",
+                        "ca:ab:Cochrane", "ca:bc:Cranbrook", "ca:bc:Kamloops", "ca:ab:Lethbridge", "ca:ab:Medicine Hat", "ca:on:Mississauga",
+                        "ca:ab:Okotoks", "ca:on:Oshawa", "ca:bc:Penticton", "ca:on:Pickering", "ca:ab:Spruce Grove", "ca:ab:St. Albert",
+                        "ca:bc:Vernon", "ca:ab:Beaumont", "ca:nb:Moncton", "ca:on:Ajax", "ca:qc:Laval", "ca:qc:Montréal", "ca:ab:Blackfalds",
+                        "ca:on:Waterloo Region", "ca:ab:Lacombe", "ca:ab:Red Deer", "ca:sk:Regina", "ca:sk:Saskatoon", "jp:Sapporo", "uz:Fergana",
+                        "uz:Urgench", "ro:Oradea", "ro:Târgu Mureș", "ro:Târgoviște", "ee:Tartu",
+                        "ee:Pärnu", "ee:Haapsalu", "ee:Viljandi", "ee:Rakvere", "ee:Võru", "lt:Alytus", "lt:Jonava", "lt:Kėdainiai"])
         let tignes = GeoPoint(latitude: 45.4687, longitude: 6.9063)
         XCTAssertEqual(ScooterSeasonalPause.active(at: tignes, on: january), ScooterSeasonalPause.Active(city: "Tignes", back: .month(6)))
         XCTAssertNil(ScooterSeasonalPause.active(at: tignes, on: try at("2026-09-07T21:30:00Z")))
@@ -3063,6 +3072,12 @@ extension ScooterModelsTests {
         XCTAssertEqual(ScooterSeasonalPause.back([clear], on: january), .clear(from: "12-15"))
         XCTAssertEqual(ScooterSeasonalPause.back([trondheim, clear], on: january), .clear(from: "12-15"))
         XCTAssertNil(ScooterSeasonalPause.back([trondheim, clear], on: try at("2026-12-10T12:00:00Z")))
+        // Since the day the last of the operators stopped, in whatever order, across the new year too.
+        let earlier = ScooterSeasonalPause(from: "11-24", until: "clear", timeZone: "Europe/Oslo")
+        let newYear = ScooterSeasonalPause(from: "01-04", until: "clear", timeZone: "Europe/Oslo")
+        XCTAssertEqual(ScooterSeasonalPause.back([earlier, clear], on: january), .clear(from: "12-15"))
+        XCTAssertEqual(ScooterSeasonalPause.back([clear, earlier], on: january), .clear(from: "12-15"))
+        XCTAssertEqual(ScooterSeasonalPause.back([clear, newYear], on: january), .clear(from: "01-04"))
 
         // Skien and Porsgrunn in the catalog, the latter reached by both of Ryde's feeds.
         let skien = GeoPoint(latitude: 59.2075, longitude: 9.6107)

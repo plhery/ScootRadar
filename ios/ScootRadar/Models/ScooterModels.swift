@@ -1996,12 +1996,20 @@ struct ScooterSeasonalPause: Equatable, Sendable {
         return (Self.dayOfYear(until) - Self.dayOfYear(today) + 365) % 365
     }
 
+    /// Days from the first day without scooters to that date.
+    private func daysAway(on date: Date) -> Int {
+        guard let today = localDate(date) else { return 365 }
+        return (Self.dayOfYear(today) - Self.dayOfYear(from) + 365) % 365
+    }
+
     /// When the scooters come back when every one of the pauses holds: the
-    /// soonest of their ends, and a pause until the streets are clear may end
-    /// any day. Nil when one does not hold, or there are none.
+    /// soonest of their ends. One until the streets are clear may end any day,
+    /// so the answer is then the day the last of the operators took its
+    /// scooters in. Nil when one does not hold, or there are none.
     static func back(_ pauses: [ScooterSeasonalPause], on date: Date) -> Return? {
         guard !pauses.isEmpty, pauses.allSatisfy({ $0.holds(on: date) }) else { return nil }
-        if let clear = pauses.first(where: { $0.until == "clear" }) { return .clear(from: clear.from) }
+        if pauses.contains(where: { $0.until == "clear" }),
+           let last = pauses.min(by: { $0.daysAway(on: date) < $1.daysAway(on: date) }) { return .clear(from: last.from) }
         guard let soonest = pauses.min(by: { $0.daysLeft(on: date) < $1.daysLeft(on: date) }),
               let month = Int(soonest.until.prefix(2)) else { return nil }
         return .month(month)

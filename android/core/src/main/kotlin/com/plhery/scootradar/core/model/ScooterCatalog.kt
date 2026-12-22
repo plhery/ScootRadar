@@ -112,6 +112,12 @@ data class ScooterSeasonalPause(
         return (dayOfYear(until) - dayOfYear(today) + 365) % 365
     }
 
+    /** Days from the first day without scooters to that date. */
+    private fun daysAway(on: Instant): Int {
+        val today = localDate(on) ?: return 365
+        return (dayOfYear(today) - dayOfYear(from) + 365) % 365
+    }
+
     companion object {
         /**
          * The first day a pause until the streets are clear no longer holds, like CLEAR_BY on the web: 1 May,
@@ -128,12 +134,13 @@ data class ScooterSeasonalPause(
         }
 
         /**
-         * When the scooters come back when every one of the pauses holds: the soonest of their ends, and a
-         * pause until the streets are clear may end any day. Null when one does not hold, or there are none.
+         * When the scooters come back when every one of the pauses holds: the soonest of their ends. One until
+         * the streets are clear may end any day, so the answer is then the day the last of the operators took
+         * its scooters in. Null when one does not hold, or there are none.
          */
         fun back(pauses: List<ScooterSeasonalPause>, on: Instant): Return? {
             if (pauses.isEmpty() || !pauses.all { it.holds(on) }) return null
-            pauses.firstOrNull { it.until == "clear" }?.let { return Return.Clear(from = it.from) }
+            if (pauses.any { it.until == "clear" }) return Return.Clear(from = pauses.minBy { it.daysAway(on) }.from)
             val soonest = pauses.minBy { it.daysLeft(on) }
             val month = soonest.until.take(2).toIntOrNull() ?: return null
             return Return.Month(month)

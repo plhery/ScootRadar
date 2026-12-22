@@ -18,6 +18,11 @@
         "east": 19.9972
       },
       "discoveryUrl": "https://api.hopp.bike/gbfs/fi-mariehamn/gbfs.json",
+      "seasonal": {
+        "from": "11-28",
+        "until": "clear",
+        "timeZone": "Europe/Helsinki"
+      },
       "aliases": [
         "Maarianhamina",
         "Åland",
@@ -40,6 +45,11 @@
         "east": 25.1316
       },
       "discoveryUrl": "https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles",
+      "seasonal": {
+        "from": "12-12",
+        "until": "clear",
+        "timeZone": "Europe/Helsinki"
+      },
       "dottAppRegion": "OSHRR7FGU9B7pgaVFsQ5"
     },
     {
@@ -58,6 +68,11 @@
         "east": 24.9088
       },
       "discoveryUrl": "https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles",
+      "seasonal": {
+        "from": "11-22",
+        "until": "clear",
+        "timeZone": "Europe/Helsinki"
+      },
       "dottAppRegion": "JZhDKDCVBylQpyLFjFpM"
     },
     {
@@ -76,6 +91,11 @@
         "east": 25.1493
       },
       "discoveryUrl": "https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles",
+      "seasonal": {
+        "from": "11-24",
+        "until": "clear",
+        "timeZone": "Europe/Helsinki"
+      },
       "dottAppRegion": "mwiEGy1eRmtHO1LTD8yL"
     },
     {
@@ -120,6 +140,11 @@
         "east": 24.8505
       },
       "discoveryUrl": "https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles",
+      "seasonal": {
+        "from": "12-10",
+        "until": "clear",
+        "timeZone": "Europe/Helsinki"
+      },
       "dottAppRegion": "0Uabg0Q4uO92bSAJvEk2",
       "aliases": [
         "Esbo",
@@ -142,6 +167,11 @@
         "east": 25.1548
       },
       "discoveryUrl": "https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles",
+      "seasonal": {
+        "from": "12-12",
+        "until": "clear",
+        "timeZone": "Europe/Helsinki"
+      },
       "dottAppRegion": "sHHLs8sWVOa5gvkixAUt"
     },
     {
@@ -160,6 +190,11 @@
         "east": 24.4854
       },
       "discoveryUrl": "https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles",
+      "seasonal": {
+        "from": "11-28",
+        "until": "clear",
+        "timeZone": "Europe/Helsinki"
+      },
       "dottAppRegion": "TXWd7XOomQFiZPrSqN0k"
     },
     {
@@ -178,6 +213,11 @@
         "east": 23.1959
       },
       "discoveryUrl": "https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles",
+      "seasonal": {
+        "from": "11-22",
+        "until": "clear",
+        "timeZone": "Europe/Helsinki"
+      },
       "dottAppRegion": "jRjFlf7ZOe7jL83BQJhU"
     },
     {
@@ -196,6 +236,11 @@
         "east": 26.8024
       },
       "discoveryUrl": "https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles",
+      "seasonal": {
+        "from": "11-24",
+        "until": "clear",
+        "timeZone": "Europe/Helsinki"
+      },
       "dottAppRegion": "pSF3k3Lh0NC8UJ32SIcX"
     },
     {
@@ -214,6 +259,11 @@
         "east": 25.8
       },
       "discoveryUrl": "https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles",
+      "seasonal": {
+        "from": "11-24",
+        "until": "clear",
+        "timeZone": "Europe/Helsinki"
+      },
       "dottAppRegion": "ebNYWBV7EDNxeKiH9Vyx"
     },
     {
@@ -232,6 +282,11 @@
         "east": 28.2747
       },
       "discoveryUrl": "https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles",
+      "seasonal": {
+        "from": "11-24",
+        "until": "clear",
+        "timeZone": "Europe/Helsinki"
+      },
       "dottAppRegion": "i0xKghIOVhKHcWSAygPQ"
     },
     {
@@ -250,6 +305,11 @@
         "east": 23.5892
       },
       "discoveryUrl": "https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles",
+      "seasonal": {
+        "from": "12-02",
+        "until": "clear",
+        "timeZone": "Europe/Helsinki"
+      },
       "dottAppRegion": "zcbWHfLMQw4eFp8jJNDt"
     },
     {
@@ -268,6 +328,11 @@
         "east": 24.7946
       },
       "discoveryUrl": "https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles",
+      "seasonal": {
+        "from": "11-24",
+        "until": "clear",
+        "timeZone": "Europe/Helsinki"
+      },
       "dottAppRegion": "AV9QDphLDKRbppSzBJSA"
     },
     {
@@ -286,6 +351,11 @@
         "east": 25.7197
       },
       "discoveryUrl": "https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles",
+      "seasonal": {
+        "from": "11-29",
+        "until": "clear",
+        "timeZone": "Europe/Helsinki"
+      },
       "dottAppRegion": "w4KADX9wwXSMQ9qu249j"
     },
     {
@@ -304,6 +374,11 @@
         "east": 21.6019
       },
       "discoveryUrl": "https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles",
+      "seasonal": {
+        "from": "11-24",
+        "until": "clear",
+        "timeZone": "Europe/Helsinki"
+      },
       "dottAppRegion": "Gp3OVGWjVyAU08RBRhBP"
     },
     {
@@ -322,6 +397,11 @@
         "east": 24.8407
       },
       "discoveryUrl": "https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles",
+      "seasonal": {
+        "from": "11-24",
+        "until": "clear",
+        "timeZone": "Europe/Helsinki"
+      },
       "dottAppRegion": "4jussfUvyBSNadjH8Frc"
     },
     {
@@ -363,6 +443,11 @@
         "east": 23.9504
       },
       "discoveryUrl": "https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles",
+      "seasonal": {
+        "from": "12-02",
+        "until": "clear",
+        "timeZone": "Europe/Helsinki"
+      },
       "dottAppRegion": "FE4UQxgfqKCE6Z5itRVh"
     },
     {
@@ -381,6 +466,11 @@
         "east": 21.7417
       },
       "discoveryUrl": "https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles",
+      "seasonal": {
+        "from": "11-12",
+        "until": "clear",
+        "timeZone": "Europe/Helsinki"
+      },
       "dottAppRegion": "T7l8xzdo2KM0fXEyaPqm"
     },
     {
@@ -399,6 +489,11 @@
         "east": 25.0849
       },
       "discoveryUrl": "https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles",
+      "seasonal": {
+        "from": "12-12",
+        "until": "clear",
+        "timeZone": "Europe/Helsinki"
+      },
       "dottAppRegion": "vs4u9bThlkYaxjqRy724"
     },
     {
@@ -417,6 +512,11 @@
       },
       "timeZone": "Europe/Helsinki",
       "discoveryUrl": "https://api.voiapp.io/v2/rides/vehicles?zone_id=136&include_suggestion=false",
+      "seasonal": {
+        "from": "12-11",
+        "until": "clear",
+        "timeZone": "Europe/Helsinki"
+      },
       "voiAppZone": "136"
     },
     {
@@ -518,6 +618,11 @@
         "east": 22.3718
       },
       "discoveryUrl": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_turku/gbfs.json",
+      "seasonal": {
+        "from": "12-11",
+        "until": "clear",
+        "timeZone": "Europe/Helsinki"
+      },
       "bikesOnly": true,
       "bikeStations": true
     },
