@@ -1996,16 +1996,17 @@ class ScooterModelsTest {
         val bird = app(ScooterProvider.Bird, minutesAgo = 5, updating = true)
         val lime = app(ScooterProvider.Lime, minutesAgo = 12, updating = true)
         val voi = app(ScooterProvider.Voi, minutesAgo = 30, updating = true)
+        // Of September: another day, which holds the sentence's "at" itself, "Mon at 14:02".
         val time = { minutesAgo: Long -> ScooterDockStatus.seenTime(now.minusSeconds(minutesAgo * 60)) }
 
         // One, two, then any number of them updating.
         val one = unwrap(ScooterDockStatus.Updating.of(listOf(bird)))
-        assertEquals("Bird updating · faded ones seen at ${time(5)}", one.text)
+        assertEquals("Bird updating · faded ones seen ${time(5)}", one.text)
         val two = unwrap(ScooterDockStatus.Updating.of(listOf(bird, lime)))
-        assertEquals("Bird and Lime updating · faded ones seen at ${time(12)}", two.text)
+        assertEquals("Bird and Lime updating · faded ones seen ${time(12)}", two.text)
         val three = unwrap(ScooterDockStatus.Updating.of(listOf(bird, lime, voi)))
         assertEquals(ScooterDockStatus.Updating(listOf(ScooterProvider.Bird, ScooterProvider.Lime, ScooterProvider.Voi), now.minusSeconds(30 * 60)), three)
-        assertEquals("Updating · faded ones seen at ${time(30)}", three.text)
+        assertEquals("Updating · faded ones seen ${time(30)}", three.text)
 
         // Those updating are named, at their own oldest time, not the others'.
         val idleVoi = voi.copy(status = voi.status.copy(updating = false))
@@ -2016,14 +2017,14 @@ class ScooterModelsTest {
         // None updating: whose they are and when they were seen.
         val idleBird = bird.copy(status = bird.status.copy(updating = false))
         val idleLime = lime.copy(status = lime.status.copy(updating = false))
-        assertEquals("Voi: faded ones last seen at ${time(30)}", unwrap(ScooterDockStatus.LastSeen.of(listOf(idleVoi))).text)
-        assertEquals("Bird and Lime: faded ones last seen at ${time(12)}", unwrap(ScooterDockStatus.LastSeen.of(listOf(idleBird, idleLime))).text)
-        assertEquals("Faded ones last seen at ${time(30)}", unwrap(ScooterDockStatus.LastSeen.of(listOf(idleBird, idleLime, idleVoi))).text)
+        assertEquals("Voi: faded ones last seen ${time(30)}", unwrap(ScooterDockStatus.LastSeen.of(listOf(idleVoi))).text)
+        assertEquals("Bird and Lime: faded ones last seen ${time(12)}", unwrap(ScooterDockStatus.LastSeen.of(listOf(idleBird, idleLime))).text)
+        assertEquals("Faded ones last seen ${time(30)}", unwrap(ScooterDockStatus.LastSeen.of(listOf(idleBird, idleLime, idleVoi))).text)
         assertNull(ScooterDockStatus.LastSeen.of(emptyList()))
 
         // In each language, with its own words.
         ScooterLanguage.current = ScooterLanguage.Fr
-        assertEquals("Bird et Lime en mise à jour · en pâle, vues à ${time(12)}", two.text)
+        assertEquals("Bird et Lime en mise à jour · en pâle, vues ${time(12)}", two.text)
     }
 
     @Test

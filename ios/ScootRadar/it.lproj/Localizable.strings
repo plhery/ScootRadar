@@ -132,6 +132,7 @@
 "updating…" = "aggiornamento…";
 "last seen %@" = "visti alle %@";
 "%1$@ · last seen %2$@" = "%1$@ · visto alle %2$@";
+"%1$@ at %2$@" = "%1$@ alle %2$@";
 "May have moved since" = "Potrebbe essersi spostato";
 "May have moved · new positions on the way" = "Potrebbe essersi spostato · nuove posizioni in arrivo";
 "%@ isn’t sharing data right now." = "%@ non condivide dati al momento.";

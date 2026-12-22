@@ -337,21 +337,23 @@ struct ScooterProviderEntry: Identifiable, Equatable, Sendable {
         /// number stands for the count (`shown`), the line takes the form that number takes, "1" then "vue à 14:02"
         /// in French. Beside a count of live scooters it stays plural, so it is never read as theirs (the website's
         /// 73a272e3).
-        func note(counted: Bool) -> String {
+        func note(counted: Bool, now: Date = .now) -> String {
             if updating { return String(localized: "updating…") }
-            let time = ScooterDockStatus.seenTime(seenAt)
-            return counted
-                ? String(localizedCounting: "\(count) faded: last seen \(time)")
-                : String(format: String(localized: "last seen %@"), time)
+            return ScooterDockStatus.seenSentence(seenAt, now: now) { time in
+                counted
+                    ? String(localizedCounting: "\(count) faded: last seen \(time)")
+                    : String(format: String(localized: "last seen %@"), time)
+            }
         }
 
         /// What VoiceOver adds to the chip: "44 faded, last seen at 14:02, updating.", its words in the form the count
         /// takes in the language ("1 sbiadito, visto…", "2 sbiaditi, visti…").
         var accessibilityText: String {
-            let time = ScooterDockStatus.seenTime(seenAt)
-            return updating
-                ? String(localizedCounting: "\(count) faded, last seen at \(time), updating.")
-                : String(localizedCounting: "\(count) faded, last seen at \(time).")
+            ScooterDockStatus.seenSentence(seenAt) { time in
+                updating
+                    ? String(localizedCounting: "\(count) faded, last seen at \(time), updating.")
+                    : String(localizedCounting: "\(count) faded, last seen at \(time).")
+            }
         }
     }
 

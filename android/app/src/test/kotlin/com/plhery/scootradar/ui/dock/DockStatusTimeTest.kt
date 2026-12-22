@@ -67,8 +67,8 @@ class DockStatusTimeTest {
 
     /**
      * Every language of the app, with its own countries' clocks and the 12-hour ones of the US, Canada, India and
-     * Australia, by the locale's clock and the phone's 12- and 24-hour settings: the time alone, with its weekday and
-     * with its zone. No line breaks between its hour and its minutes or day period, by ICU's own line breaking.
+     * Australia, by the locale's clock and the phone's 12- and 24-hour settings: the time alone and with its
+     * zone. No line breaks between its hour and its minutes or day period, by ICU's own line breaking.
      */
     private fun assertTimesWhole() {
         val countries = mapOf(
@@ -95,7 +95,7 @@ class DockStatusTimeTest {
                     for (instant in listOf(morning, evening)) {
                         val time = formats.skeleton("jm", instant, zurich, locale)
                         if (!time.any(Char::isDigit) || time.count(Char::isLetter) > 0) twelveHour++
-                        for (skeleton in listOf("jm", "Ejm", "jmz")) {
+                        for (skeleton in listOf("jm", "jmz")) {
                             val text = formats.skeleton(skeleton, instant, ZoneId.of("America/New_York").takeIf { skeleton == "jmz" } ?: zurich, locale)
                             val shown = if (skeleton == "jmz") formats.skeleton("jm", instant, ZoneId.of("America/New_York"), locale) else time
                             val at = text.indexOf(shown)

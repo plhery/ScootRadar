@@ -1648,9 +1648,9 @@ extension ScooterModelsTests {
         // Three or more, none named.
         let many = summary([app(.bird, late, updating: true), app(.lime, late, updating: true), app(.voi, early, updating: true)])
             .status(at: updated)
-        XCTAssertEqual(try XCTUnwrap(many).text, String(
-            format: String(localized: "Updating · faded ones seen at %@"), ScooterDockStatus.seenTime(early)
-        ))
+        XCTAssertEqual(try XCTUnwrap(many).text, ScooterDockStatus.seenSentence(early) {
+            String(format: String(localized: "Updating · faded ones seen at %@"), $0)
+        })
 
         // Only the apps updating are named, and only their time is given.
         let mixed = summary([app(.bird, early, updating: false), app(.lime, late, updating: true)]).status(at: updated)
@@ -1674,9 +1674,9 @@ extension ScooterModelsTests {
         XCTAssertTrue(try XCTUnwrap(idleTwo).text.contains("Bird"))
         let idleMany = summary([app(.bird, late, updating: false), app(.lime, late, updating: false),
                                 app(.voi, early, updating: false)]).status(at: updated)
-        XCTAssertEqual(try XCTUnwrap(idleMany).text, String(
-            format: String(localized: "Faded ones last seen at %@"), ScooterDockStatus.seenTime(early)
-        ))
+        XCTAssertEqual(try XCTUnwrap(idleMany).text, ScooterDockStatus.seenSentence(early) {
+            String(format: String(localized: "Faded ones last seen at %@"), $0)
+        })
         // A delay, once late, and city totals, come before it; an update before a delay.
         let later = updated.addingTimeInterval(ScooterDockStatus.delayedAfter)
         XCTAssertEqual(summary(idleApps, delayed: true).status(at: later), .delayed(showing: updated))
@@ -1711,6 +1711,46 @@ extension ScooterModelsTests {
         XCTAssertNotEqual(
             ScooterDockStatus.seenTime(now.addingTimeInterval(-50 * 3_600), now: now),
             ScooterDockStatus.clockTime(now.addingTimeInterval(-50 * 3_600))
+        )
+    }
+
+    /// A time on another day stands with its day before the sentence's word, "vues dim. à 14:02", where it read
+    /// "vues à dim. 14:02", in every sentence and language, as on the web and on Android.
+    @MainActor
+    func testATimeOnAnotherDayPutsTheDayBeforeTheSentencesWord() throws {
+        defer { ScooterLanguage.current = .atLaunch }
+        let now = Date()
+        let seenAt = now.addingTimeInterval(-3 * 86_400)
+        // What stands before the day, and the word between it and the time.
+        let sentences: [(ScooterLanguage, before: String, word: String)] = [
+            (.en, "Faded ones last seen", " at"),
+            (.de, "Blasse Scooter: Stand", ","),
+            (.fr, "En pâle, vues", " à"),
+            (.it, "Quelli sbiaditi visti l’ultima volta", " alle"),
+            (.nl, "Vervaagd: laatst gezien", " om"),
+            (.nb, "Bleke sist sett", " kl."),
+            (.pt, "Esbatidas: vistas pela última vez", " às"),
+            (.es, "Los tenues, vistos por última vez el", " a las"),
+            (.is, "Daufar sáust síðast", " kl.")
+        ]
+        XCTAssertEqual(Set(sentences.map(\.0)), Set(ScooterLanguage.allCases))
+        for (language, before, word) in sentences {
+            ScooterLanguage.current = language
+            let day = seenAt.formatted(Date.FormatStyle(locale: language.locale).weekday(.abbreviated))
+            let line = try XCTUnwrap(ScooterLastSeenLine([ScooterProvider.lime, .bird, .dott].map {
+                ScooterFadedApp(provider: $0, status: ScooterLastSeenStatus(seenAt: seenAt, updating: false))
+            }))
+            XCTAssertEqual(line.text(updating: false, now: now), "\(before) \(day)\(word) \(ScooterDockStatus.clockTime(seenAt))")
+        }
+        ScooterLanguage.current = .fr
+        let day = seenAt.formatted(Date.FormatStyle(locale: ScooterLanguage.fr.locale).weekday(.abbreviated))
+        let time = ScooterDockStatus.clockTime(seenAt)
+        let one = ScooterProviderEntry.Faded(count: 1, seenAt: seenAt, updating: true)
+        XCTAssertEqual(one.accessibilityText, "1 en pâle, vue \(day) à \(time), mise à jour en cours.")
+        XCTAssertEqual(ScooterProviderEntry.Faded(count: 1, seenAt: seenAt, updating: false).note(counted: true), "vue \(day) à \(time)")
+        XCTAssertEqual(
+            ScooterLastSeenTip(provider: .lime, status: ScooterLastSeenStatus(seenAt: seenAt, updating: false), now: now).title,
+            "Lime · vue \(day) à \(time)"
         )
     }
 

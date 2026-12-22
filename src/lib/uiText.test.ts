@@ -32,25 +32,37 @@ describe('formatClockTime', () => {
     expect(formatClockTime(new Date(2026, 9, 3, 7, 5).getTime(), 'en')).toBe('07:05');
   });
 
-  it('puts the day of the week before a time of another day', () => {
+  it('puts the day of the week before a time of another day, and the sentence\'s word between the two', () => {
+    const say = (locale: AppLocale, region?: string): UiTextFormatter =>
+      ({ locale, region, t: (key, values) => translate(locale, key, values), formatNumber: value => String(value) });
+    const idle = (locale: AppLocale, weekday: boolean, region?: string) =>
+      formatUiText({ key: 'dock.lastSeen.idle.many', time: AT, ...(weekday ? { weekday } : {}) }, say(locale, region)).replaceAll('\u202f', ' ');
     // 3 October 2026 is a Saturday.
-    expect(formatClockTime(AT, 'en', 'CH', undefined, true)).toBe('Sat 14:02');
-    expect(formatUiText({ key: 'dock.lastSeen', time: AT, weekday: true }, i18n)).toBe('dock.lastSeen time=Sa., 14:02');
-  });
+    const sentences: Record<AppLocale, [today: string, anotherDay: string]> = {
+      en: ['Faded ones last seen at 14:02', 'Faded ones last seen Sat at 14:02'],
+      de: ['Blasse Scooter: Stand 14:02', 'Blasse Scooter: Stand Sa, 14:02'],
+      fr: ['En pâle, vues à 14:02', 'En pâle, vues sam. à 14:02'],
+      it: ['Quelli sbiaditi visti l’ultima volta alle 14:02', 'Quelli sbiaditi visti l’ultima volta sab alle 14:02'],
+      nb: ['Bleke sist sett kl. 14:02', 'Bleke sist sett lør. kl. 14:02'],
+      nl: ['Vervaagd: laatst gezien om 14:02', 'Vervaagd: laatst gezien za om 14:02'],
+      pt: ['Esbatidas: vistas pela última vez às 14:02', 'Esbatidas: vistas pela última vez sábado às 14:02'],
+      es: ['Los tenues, vistos por última vez a las 14:02', 'Los tenues, vistos por última vez el sáb a las 14:02'],
+      is: ['Daufar sáust síðast kl. 14:02', 'Daufar sáust síðast lau. kl. 14:02'],
+    };
+    for (const [locale, [today, anotherDay]] of Object.entries(sentences) as [AppLocale, [string, string]][]) {
+      expect(idle(locale, false)).toBe(today);
+      expect(idle(locale, true)).toBe(anotherDay);
+    }
+    expect(idle('en', true, 'US')).toBe('Faded ones last seen Sat at 2:02 PM');
 
-  it('says the word before a time of another day once where the time holds it, as Norwegian does', () => {
-    const say = (locale: AppLocale): UiTextFormatter =>
-      ({ locale, t: (key, values) => translate(locale, key, values), formatNumber: value => String(value) });
-    const faded = (count: number, weekday: boolean) => formatUiText({ key: 'providers.faded.label', numbers: { count }, time: AT,
-      ...(weekday ? { weekday } : {}), one: { key: 'providers.faded.label.one', count } }, say('nb'));
-    // 3 October 2026 is a Saturday: "lør. kl. 14:02".
-    expect(faded(1, true)).toBe('1 blek, sist sett lør. kl. 14:02.');
-    expect(faded(2, true)).toBe('2 bleke, sist sett lør. kl. 14:02.');
-    expect(faded(2, false)).toBe('2 bleke, sist sett kl. 14:02.');
-    expect(formatUiText({ key: 'lastSeen.tip', values: { name: 'Voi' }, time: AT, weekday: true }, say('nb'))).toBe('Voi · sist sett lør. kl. 14:02');
-    // A time without the word reads as written: Icelandic's has none.
-    const icelandic = formatUiText({ key: 'providers.faded.seen', time: AT, weekday: true }, say('is'));
-    expect(icelandic).toBe(`sáust síðast kl. ${formatClockTime(AT, 'is', undefined, undefined, true)}`);
+    // In the middle of a sentence, in the form its count takes, and where the sentence has no word of its own.
+    const faded = (locale: AppLocale, count: number) => formatUiText({ key: 'providers.faded.labelUpdating', numbers: { count }, time: AT,
+      weekday: true, one: { key: 'providers.faded.labelUpdating.one', count } }, say(locale));
+    expect(faded('nb', 1)).toBe('1 blek, sist sett lør. kl. 14:02, oppdateres.');
+    expect(faded('fr', 2)).toBe('2 en pâle, vues sam. à 14:02, mise à jour en cours.');
+    const tip = (locale: AppLocale) => formatUiText({ key: 'lastSeen.tip', values: { name: 'Voi' }, time: AT, weekday: true }, say(locale));
+    expect(tip('en')).toBe('Voi · last seen Sat at 14:02');
+    expect(tip('es')).toBe('Voi · visto el sáb a las 14:02');
   });
 
   it('tells the time of a place by its clock, and names its time zone where the device\'s clock reads otherwise', () => {

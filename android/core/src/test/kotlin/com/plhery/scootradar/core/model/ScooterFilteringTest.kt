@@ -113,70 +113,53 @@ class ScooterFilteringTest {
     }
 
     /**
-     * Norwegian says "kl." once before a time on another day, "sist sett fre. kl. 14:02", where it read "sist sett kl.
-     * fre. kl. 14:02": its sentences say "kl." before the time, and its time with the day holds its own. A time today
-     * reads as before, "sist sett kl. 14:02", and every other language as written (the lane's device notes of 14
-     * November 2026).
+     * A time on another day stands with its day before the sentence's word, "vues dim. à 14:02", where it read "vues à
+     * dim. 14:02", in every sentence and language, as on the web and the iPhone; Norwegian's "kl." is said once. A
+     * time today reads as written, "vues à 14:02".
      */
     @Test
-    fun norwegianSaysKlOnceBeforeATimeOnAnotherDay() {
+    fun aTimeOnAnotherDayPutsTheDayBeforeTheSentencesWord() {
         val zone = ScooterDateFormat.timeZone
         ScooterDateFormat.timeZone = { ZoneOffset.UTC }
-        // A phone in Norway: its region gives the 24-hour clock, and the time with the day "fre. kl. 14:02".
-        ScooterLanguage.launchLocale = { Locale.forLanguageTag("nb-NO") }
         try {
             val now = Instant.now()
             val daysAgo = now.minusSeconds(3 * 86_400)
             val lime = ScooterProvider.Lime
             val bird = ScooterProvider.Bird
             val dott = ScooterProvider.Dott
-            // Every sentence a seen time is said in, made as the app makes it and as written, without the helper.
-            fun sentences(seenAt: Instant): List<Pair<String, String>> {
-                val time = ScooterDockStatus.seenTime(seenAt, now)
-                val faded = { count: Int, updating: Boolean -> ScooterFadedCount(count, seenAt, updating) }
-                return listOf(
-                    faded(3, false).seenLine(now = now) to stringFormat(localized("last seen %@"), time),
-                    faded(1, false).seenLine(counted = true, now = now) to
-                        localizedCounting("%lld faded: last seen %@", 1L, time),
-                    faded(1, false).accessibilityLabel(now) to localizedCounting("%lld faded, last seen at %@.", 1L, time),
-                    faded(3, true).accessibilityLabel(now) to localizedCounting("%lld faded, last seen at %@, updating.", 3L, time),
-                    ScooterDockStatus.LastSeen(listOf(lime), seenAt).text to
-                        stringFormat(localized("%1\$@: faded ones last seen at %2\$@"), lime.displayName, time),
-                    ScooterDockStatus.LastSeen(listOf(lime, bird), seenAt).text to
-                        stringFormat(localized("%1\$@ and %2\$@: faded ones last seen at %3\$@"), lime.displayName, bird.displayName, time),
-                    ScooterDockStatus.LastSeen(listOf(lime, bird, dott), seenAt).text to
-                        stringFormat(localized("Faded ones last seen at %@"), time),
-                    ScooterDockStatus.Updating(listOf(lime), seenAt).text to
-                        stringFormat(localized("%1\$@ updating · faded ones seen at %2\$@"), lime.displayName, time),
-                    ScooterDockStatus.Updating(listOf(lime, bird), seenAt).text to
-                        stringFormat(localized("%1\$@ and %2\$@ updating · faded ones seen at %3\$@"), lime.displayName, bird.displayName, time),
-                    ScooterDockStatus.Updating(listOf(lime, bird, dott), seenAt).text to
-                        stringFormat(localized("Updating · faded ones seen at %@"), time),
+            // What stands before the day, and the word between it and the time.
+            val sentences = listOf(
+                Triple(ScooterLanguage.En, "Faded ones last seen", " at"),
+                Triple(ScooterLanguage.De, "Blasse Scooter: Stand", ","),
+                Triple(ScooterLanguage.Fr, "En pâle, vues", " à"),
+                Triple(ScooterLanguage.It, "Quelli sbiaditi visti l’ultima volta", " alle"),
+                Triple(ScooterLanguage.Nl, "Vervaagd: laatst gezien", " om"),
+                Triple(ScooterLanguage.Nb, "Bleke sist sett", " kl."),
+                Triple(ScooterLanguage.Pt, "Esbatidas: vistas pela última vez", " às"),
+                Triple(ScooterLanguage.Es, "Los tenues, vistos por última vez el", " a las"),
+                Triple(ScooterLanguage.Is, "Daufar sáust síðast", " kl."),
+            )
+            assertEquals(ScooterLanguage.entries.toSet(), sentences.map { it.first }.toSet())
+            for ((language, before, word) in sentences) {
+                ScooterLanguage.current = language
+                val day = ScooterDateFormat.skeleton("E", daysAgo, ZoneOffset.UTC, language.locale)
+                assertEquals(
+                    "$before $day$word ${ScooterDockStatus.clockTime(daysAgo)}",
+                    ScooterDockStatus.LastSeen(listOf(lime, bird, dott), daysAgo).text,
+                )
+                assertEquals(
+                    stringFormat(localized("Faded ones last seen at %@"), ScooterDockStatus.clockTime(now)),
+                    ScooterDockStatus.LastSeen(listOf(lime, bird, dott), now).text,
                 )
             }
 
             ScooterLanguage.current = ScooterLanguage.Nb
             val day = ScooterDockStatus.seenTime(daysAgo, now)
-            val today = ScooterDockStatus.seenTime(now, now)
-            assertTrue(day, day.contains(" kl. "))
             assertEquals("sist sett $day", ScooterFadedCount(3, daysAgo, updating = false).seenLine(now = now))
             assertEquals("1 blek, sist sett $day.", ScooterFadedCount(1, daysAgo, updating = false).accessibilityLabel(now))
             assertEquals("3 bleke, sist sett $day, oppdateres.", ScooterFadedCount(3, daysAgo, updating = true).accessibilityLabel(now))
-            assertEquals("Bleke sist sett $day", ScooterDockStatus.LastSeen(listOf(lime, bird, dott), daysAgo).text)
             assertEquals("Lime oppdateres · bleke: sett $day", ScooterDockStatus.Updating(listOf(lime), daysAgo).text)
-            for ((said, written) in sentences(daysAgo)) {
-                assertEquals(written.replace("kl. $day", day), said)
-                assertEquals(said, 1, Regex("""\bkl\.""").findAll(said).count())
-            }
-            assertEquals("sist sett kl. $today", ScooterFadedCount(3, now, updating = false).seenLine(now = now))
-            for ((said, written) in sentences(now)) assertEquals(written, said)
-
-            for (language in ScooterLanguage.entries - ScooterLanguage.Nb) {
-                ScooterLanguage.current = language
-                for (seenAt in listOf(now, daysAgo)) {
-                    for ((said, written) in sentences(seenAt)) assertEquals(language.rawValue, written, said)
-                }
-            }
+            assertEquals("Lime og Bird: bleke sist sett $day", ScooterDockStatus.LastSeen(listOf(lime, bird), daysAgo).text)
         } finally {
             ScooterDateFormat.timeZone = zone
         }

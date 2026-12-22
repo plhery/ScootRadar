@@ -441,7 +441,7 @@ final class ScooterFilteringTests: XCTestCase {
     @MainActor
     func testTheFadedNoteTakesTheFormOfTheNumberItStandsBeside() {
         defer { ScooterLanguage.current = .atLaunch }
-        let seenAt = Date(timeIntervalSince1970: 1_792_983_600)
+        let seenAt = Date()
         func note(_ language: ScooterLanguage, _ count: Int, counted: Bool) -> String {
             ScooterLanguage.current = language
             return ScooterProviderEntry.Faded(count: count, seenAt: seenAt, updating: false).note(counted: counted)
@@ -472,7 +472,7 @@ final class ScooterFilteringTests: XCTestCase {
     @MainActor
     func testFadedScootersAreReadInTheFormEachCountTakesInEveryLanguage() {
         defer { ScooterLanguage.current = .atLaunch }
-        let seenAt = Date(timeIntervalSince1970: 1_792_983_600)
+        let seenAt = Date()
         // The words before the time for one and for more, and what an update adds after it.
         let sentences: [(ScooterLanguage, one: String, other: String, updating: String)] = [
             (.en, "faded, last seen at", "faded, last seen at", ", updating"),

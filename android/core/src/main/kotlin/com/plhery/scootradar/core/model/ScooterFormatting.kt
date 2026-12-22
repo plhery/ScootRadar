@@ -100,7 +100,7 @@ object ScooterDateFormat {
 
     /**
      * The instant as Date.FormatStyle writes the fields it is given, by the locale's pattern for the ICU
-     * skeleton in the zone: "jm" for the time ("4:13 PM", "16:13"), "Ejm" with the weekday ("Mon 4:13 PM"),
+     * skeleton in the zone: "jm" for the time ("4:13 PM", "16:13"), "E" for the weekday ("Mon"),
      * "jmz" with the zone's short name ("4:13 PM GMT+2", "16:13 CEST"), "MMMd" for a day ("Oct 18"). The app
      * sets one that reads Android's ICU (DateFormat.getInstanceForSkeleton) and the phone's 12- or 24-hour
      * setting, as Foundation reads the iPhone's. This one reads the JDK's, which has no short names of

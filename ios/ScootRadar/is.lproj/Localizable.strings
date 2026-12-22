@@ -132,6 +132,7 @@
 "updating…" = "uppfærist…";
 "last seen %@" = "sáust síðast kl. %@";
 "%1$@ · last seen %2$@" = "%1$@ · sást síðast kl. %2$@";
+"%1$@ at %2$@" = "%1$@ kl. %2$@";
 "May have moved since" = "Gæti hafa færst síðan";
 "May have moved · new positions on the way" = "Gæti hafa færst · nýjar staðsetningar á leiðinni";
 "%@ isn’t sharing data right now." = "%@ deilir ekki gögnum eins og er.";

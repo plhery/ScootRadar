@@ -1258,8 +1258,11 @@ struct ScooterLastSeenLine: Equatable, Sendable {
 
     /// "Ryde updating · faded ones seen at 02:46", or of apps nothing is collecting, "Ryde: faded ones
     /// last seen at 02:46"; with three apps or more, none named. The day of the week when it was not today.
-    func text(updating: Bool) -> String {
-        let time = ScooterDockStatus.seenTime(seenAt)
+    func text(updating: Bool, now: Date = .now) -> String {
+        ScooterDockStatus.seenSentence(seenAt, now: now) { sentence(updating: updating, time: $0) }
+    }
+
+    private func sentence(updating: Bool, time: String) -> String {
         let names = providers.map(\.name)
         switch (names.count, updating) {
         case (1, true):
@@ -1289,11 +1292,9 @@ struct ScooterLastSeenTip: Equatable, Sendable {
     let body: String
 
     init(provider: ScooterProvider, status: ScooterLastSeenStatus, now: Date = .now) {
-        title = String(
-            format: String(localized: "%1$@ · last seen %2$@"),
-            provider.name,
-            ScooterDockStatus.seenTime(status.seenAt, now: now)
-        )
+        title = ScooterDockStatus.seenSentence(status.seenAt, now: now) { time in
+            String(format: String(localized: "%1$@ · last seen %2$@"), provider.name, time)
+        }
         body = status.updating
             ? String(localized: "May have moved · new positions on the way")
             : String(localized: "May have moved since")
@@ -2732,13 +2733,29 @@ enum ScooterDockStatus: Equatable, Sendable {
         )
     }
 
-    /// When faded scooters were seen: "14:02", or "Fri 14:02" on another day, as a slow feed
+    /// When faded scooters were seen: "14:02", or "Fri at 14:02" on another day, as a slow feed
     /// collected less often, as Lime's, may have been seen days ago (as on the web, dockModel.ts).
     static func seenTime(_ date: Date, now: Date = .now, calendar: Calendar = .current) -> String {
         guard !calendar.isDate(date, inSameDayAs: now) else { return clockTime(date) }
-        return date.formatted(
-            Date.FormatStyle(date: .omitted, time: .shortened, locale: ScooterLanguage.current.locale).weekday(.abbreviated)
-        )
+        let day = date.formatted(Date.FormatStyle(locale: ScooterLanguage.current.locale).weekday(.abbreviated))
+        return String(format: String(localized: "%1$@ at %2$@"), day, clockTime(date))
+    }
+
+    /// A sentence about when faded scooters were seen, made with their `seenTime`. The sentences say
+    /// their word before the time, "vues à 14:02", and a time on another day holds the same word after
+    /// its day, "dim. à 14:02", so the sentence's goes: "vues dim. à 14:02", where it read
+    /// "vues à dim. 14:02". As on the web (sayOnce in src/lib/uiText.ts).
+    static func seenSentence(_ seenAt: Date, now: Date = .now, _ sentence: (_ time: String) -> String) -> String {
+        let time = seenTime(seenAt, now: now)
+        let text = sentence(time)
+        guard time != clockTime(seenAt), let at = text.range(of: time) else { return text }
+        let otherDay = String(localized: "%1$@ at %2$@")
+        guard let day = otherDay.range(of: "%1$@"), let clock = otherDay.range(of: "%2$@"),
+              day.upperBound < clock.lowerBound else { return text }
+        let word = otherDay[day.upperBound..<clock.lowerBound].trimmingCharacters(in: .whitespaces)
+        let before = text[..<at.lowerBound].trimmingCharacters(in: .whitespaces)
+        guard !word.isEmpty, before.hasSuffix(" \(word)") else { return text }
+        return String(before.dropLast(word.count)) + text[at.lowerBound...]
     }
 
     /// The body of the out-of-date card: "Last update 14:02. You’re offline. Check your connection."

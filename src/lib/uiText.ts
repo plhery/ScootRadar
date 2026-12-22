@@ -13,7 +13,7 @@ export interface UiText {
   time?: number;
   /** The time zone of a place {time} is told for, by whose clock it is told: see formatClockTime. */
   timeZone?: string;
-  /** {time} is of another day: the day of the week stands before it, "Fri 14:05". */
+  /** {time} is of another day: the day of the week stands before it, "Fri at 14:05". */
   weekday?: boolean;
   /** 1 for January, substituted for {month} as the month's name: "April", "avril". */
   month?: number;
@@ -52,11 +52,10 @@ export interface UiTextFormatter {
  * the time by the place's clock, named after it where the device's clock reads
  * otherwise: Oslo's night ban ends at "05:00 GMT+2" seen from New York.
  */
-export function formatClockTime(time: number, locale: AppLocale, region?: string, timeZone?: string, weekday = false): string {
+export function formatClockTime(time: number, locale: AppLocale, region?: string, timeZone?: string): string {
   const tag = formatLocale(locale, region);
   const zone = timeZone && clockDiffers(time, timeZone) ? { timeZone, timeZoneName: 'short' as const } : {};
-  return new Date(time).toLocaleTimeString(tag, { hour: clockHour(tag), minute: '2-digit',
-    ...(weekday ? { weekday: 'short' as const } : {}), ...zone });
+  return new Date(time).toLocaleTimeString(tag, { hour: clockHour(tag), minute: '2-digit', ...zone });
 }
 
 /** A rule's local "HH:MM", as formatClockTime writes clock times, by no device's clock: "23:00", "11:00 PM". */
@@ -113,25 +112,32 @@ export function formatUiText(text: UiText, formatter: UiTextFormatter): string {
   const { locale, region, t, formatNumber } = formatter;
   const values: Record<string, string | number> = { ...text.values };
   for (const [name, value] of Object.entries(text.numbers ?? {})) values[name] = formatNumber(value);
-  if (text.time !== undefined) values.time = formatClockTime(text.time, locale, region, text.timeZone, text.weekday);
+  const clock = text.time === undefined ? undefined : formatClockTime(text.time, locale, region, text.timeZone);
+  if (clock !== undefined) values.time = clock;
+  if (text.weekday && text.time !== undefined && clock !== undefined) {
+    values.time = t('time.otherDay', { day: formatWeekday(text.time, locale, region), time: clock });
+  }
   if (text.month !== undefined) values.month = formatMonth(text.month, locale, region);
   if (text.date !== undefined) values.date = formatDayOfYear(text.date, locale, region);
   for (const [name, part] of Object.entries(text.parts ?? {})) values[name] = formatUiText(part, formatter);
   const sentence = t(text.one && isSingular(text.one.count, locale) ? text.one.key : text.key, values);
-  return text.weekday && typeof values.time === 'string' ? sayOnce(sentence, values.time) : sentence;
+  return text.weekday && typeof values.time === 'string' ? sayOnce(sentence, values.time, t('time.otherDay')) : sentence;
+}
+
+/** The day of the week, short, as the language and region write it: "Sun", "dim.". */
+function formatWeekday(time: number, locale: AppLocale, region?: string): string {
+  return new Intl.DateTimeFormat(formatLocale(locale, region), { weekday: 'short' }).format(time);
 }
 
 /**
- * A sentence with a time of another day says the word before the time once: Norwegian's sentences say "kl." before
- * it, "sist sett kl. 14:02", and its time on another day holds its own, "fre. kl. 14:02", so the sentence reads
- * "sist sett fre. kl. 14:02" where it read "sist sett kl. fre. kl. 14:02". Only a word the time itself holds goes,
- * as on Android (ScooterDockStatus.seenSentence): every other language reads as written.
+ * The sentences about a time say their word before it, "vues à 14:02", and a time of another day holds the same word
+ * after its day (`otherDay`, "{day} à {time}"), so the sentence's goes: "vues dim. à 14:02", where it read
+ * "vues à dim. 14:02". As in the apps (ScooterDockStatus.seenSentence).
  */
-function sayOnce(sentence: string, time: string): string {
+function sayOnce(sentence: string, time: string, otherDay: string): string {
   const at = sentence.indexOf(time);
-  if (at <= 0) return sentence;
+  const word = /\{day\}\s(.+)\s\{time\}/.exec(otherDay)?.[1];
   const before = sentence.slice(0, at).trimEnd();
-  const word = before.split(/[   ]/).pop() ?? '';
-  if (!word || !time.split(/[   ]/).includes(word)) return sentence;
+  if (at <= 0 || !word || !before.endsWith(` ${word}`)) return sentence;
   return before.slice(0, before.length - word.length) + sentence.slice(at);
 }

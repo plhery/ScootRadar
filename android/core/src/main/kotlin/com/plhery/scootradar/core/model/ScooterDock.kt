@@ -305,30 +305,30 @@ sealed interface ScooterDockStatus {
         }
 
         /**
-         * When faded scooters were seen: "14:02", or "Fri 14:02" on another day, as a slow feed collected less
+         * When faded scooters were seen: "14:02", or "Fri at 14:02" on another day, as a slow feed collected less
          * often, as Lime's, may have been seen days ago (as on the web, dockModel.ts). The day is the
          * calendar's, in its zone.
          */
         fun seenTime(date: Instant, now: Instant = Instant.now(), zone: ZoneId = ScooterDateFormat.timeZone()): String {
             if (date.atZone(zone).toLocalDate() == now.atZone(zone).toLocalDate()) return clockTime(date)
-            return ScooterDateFormat.skeleton("Ejm", date, ScooterDateFormat.timeZone(), ScooterLanguage.current.locale)
+            val day = ScooterDateFormat.skeleton("E", date, ScooterDateFormat.timeZone(), ScooterLanguage.current.locale)
+            return stringFormat(localized("%1\$@ at %2\$@"), day, clockTime(date))
         }
 
         /**
-         * A sentence about when faded scooters were seen, [sentence] made with their [seenTime], that says the word
-         * before the time once: Norwegian's sentences say "kl." before it, "sist sett kl. 14:02", and its time on
-         * another day holds its own, "fre. kl. 14:02", so the sentence reads "sist sett fre. kl. 14:02" where it read
-         * "sist sett kl. fre. kl. 14:02" (the lane's device notes of 14 November 2026). Only a word the time itself
-         * holds goes: every other language reads as written, Icelandic's "sást síðast kl. fös., 14:02" too.
+         * A sentence about when faded scooters were seen, [sentence] made with their [seenTime]. The sentences say
+         * their word before the time, "vues à 14:02", and a time on another day holds the same word after its day,
+         * "dim. à 14:02", so the sentence's goes: "vues dim. à 14:02", where it read "vues à dim. 14:02". As on the
+         * web (sayOnce in src/lib/uiText.ts).
          */
         fun seenSentence(seenAt: Instant, now: Instant = Instant.now(), sentence: (time: String) -> String): String {
             val time = seenTime(seenAt, now)
             val text = sentence(time)
             val at = text.indexOf(time)
-            if (at <= 0) return text
+            if (at <= 0 || time == clockTime(seenAt)) return text
+            val word = localized("%1\$@ at %2\$@").substringAfter("%1\$@").substringBefore("%2\$@").trim()
             val before = text.substring(0, at).trimEnd()
-            val word = before.substringAfterLast(' ')
-            if (word.isEmpty() || word !in time.split(' ', '\u00A0', '\u202F')) return text
+            if (word.isEmpty() || !before.endsWith(" $word")) return text
             return before.dropLast(word.length) + text.substring(at)
         }
 

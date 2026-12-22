@@ -858,7 +858,7 @@ test('scooters being collected again stand faded where they were last seen until
   // None counted yet: the dock is still finding them, says whose they are, and does not call the area empty.
   await expect(page.locator('.sheet-count')).toHaveText('Finding scooters…');
   // 40 minutes ago is yesterday just after midnight, and then names its day: "Tue 23:28".
-  const seenLine = /^Lime updating · faded ones seen at (?:[A-Z][a-z]{2} )?\d\d:\d\d$/;
+  const seenLine = /^Lime updating · faded ones seen (?:[A-Z][a-z]{2} )?at \d\d:\d\d$/;
   await expect(page.locator('.sheet .sheet-sub')).toHaveText(seenLine);
   await expect(page.getByText('No scooters here right now. Zoom out or move the map.')).toHaveCount(0);
   // A press goes through them to the map, which says whose the one pressed is and when it was seen. It presses the
@@ -882,7 +882,7 @@ test('scooters being collected again stand faded where they were last seen until
   if (clear.covered.length) console.log(`faded lights covered: ${clear.covered.join('; ')}`);
   await page.mouse.click(clear.x, clear.y);
   const fadedTip = page.locator('.last-seen-tip');
-  await expect(fadedTip.locator('strong')).toHaveText(/^Lime · last seen (?:[A-Z][a-z]{2} )?\d\d:\d\d$/);
+  await expect(fadedTip.locator('strong')).toHaveText(/^Lime · last seen (?:[A-Z][a-z]{2} at )?\d\d:\d\d$/);
   await expect(fadedTip.locator('span')).toHaveText('May have moved · new positions on the way');
   const detail = page.getByRole('button', { name: /Lime · last seen/ }).first();
   for (const key of ['Enter', 'Space']) {
