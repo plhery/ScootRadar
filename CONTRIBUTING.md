@@ -33,12 +33,8 @@ Thanks for helping improve ScootRadar.
 
 The dependency check fails on moderate or higher npm advisories. Its only
 exception is [GHSA-vfj7-8cjw-p6xm](https://github.com/advisories/GHSA-vfj7-8cjw-p6xm)
-in the development-only `eslint-config-next → @next/eslint-plugin-next →
-fast-glob → micromatch → braces@3.0.3` chain: upstream has no patched release,
-and these tools read repository-controlled glob patterns during linting. The
-exception also covers npm's inherited findings along that chain, but rejects
-other advisories and any production dependency affected by this advisory.
-Remove the exception when a patched upstream release is available.
+in `braces`, which only the linting tools use and which has no patched release;
+remove it from `scripts/check-dependency-audit.mjs` once there is one.
 
 Provider names, colors, marker labels, and upstream system-ID matches live in
 `data/providers.json`. After editing that catalog, run `npm run

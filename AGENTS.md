@@ -10,18 +10,18 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # Committing
 
-When a change is done and the checks pass, commit it and push straight to `main`; no branch or pull request is needed. It deploys once CI passes on it, about 15 minutes later, and not at all if CI fails (DEPLOY.md, "Deploys wait for CI"): fix a red run forward. CI runs one commit of `main` at a time: a commit pushed during a run waits for it, up to 15 minutes more, and a later push cancels that waiting run and carries the commit, which is not a failure.
+When a change is done and the checks pass, commit it and push straight to `main`; no branch or pull request is needed. It goes live about 15 minutes later, once CI passes on it, and not at all if CI fails (DEPLOY.md, "Deploys wait for CI"): fix a red run forward. CI runs one commit of `main` at a time: a commit pushed during a run waits for the next, and a later push may cancel that waiting run and carry the commit, which is not a failure.
 
-The scooter cache deploys at any hour, in Norway's night bans (23:00–05:00) too: it keeps the feed states Sentry waits on across a restart, so a feed its operator takes down for the ban (Dott in Trondheim) is still reported if it doesn't come back (docs/OBSERVABILITY.md). To hold back a change to the cache (a path matched by `server/deploy-watch-paths.txt`; see DEPLOY.md), put `[skip cd]` in its commit message: the next commit that passes without it carries the change. The website's own changes are not affected.
+The scooter cache deploys at any hour when a file listed in `server/deploy-watch-paths.txt` changed. `[skip cd]` in a commit message holds it back, but only while **every** commit since `production-cache` says so, docs-only ones included: the first one without it that passes CI releases them all. So before any push run `git fetch && git log origin/production-cache..HEAD --format='%h %s' | grep -v '\[skip c[di]\]'`: any commit it prints means the push releases the held changes. The website deploys either way.
 
 # iOS tests
 
-Run the simulator tests with `-parallel-testing-enabled NO`, or `-parallel-testing-worker-count 2` at most (the command is in ios/README.md, "Tests"). The scheme otherwise tests on clones of the shared simulator, each downloading about 1.9 GB of Siri and Apple Intelligence assets: on 26 October 2026 one run made five, 9 GB in ten minutes, and left the Mac 256 MB.
+Run the simulator tests with `-parallel-testing-enabled NO`, or `-parallel-testing-worker-count 2` at most (ios/README.md, "Tests"): the scheme otherwise clones the shared simulator, and five clones once filled the Mac's disk in ten minutes.
 
 # Map layers
 
-Draw shapes on the map with SVG (`L.svg`), not `L.canvas`. leaflet-rotate 0.2.4 patches `L.Renderer.prototype.onAdd` to read the map it is handed, and Leaflet 1.9.4's canvas calls it without one, so adding a canvas layer throws. The walk's route and the zones are SVG for this reason.
+Draw shapes on the map with SVG (`L.svg`), not `L.canvas`. leaflet-rotate 0.2.4 patches `L.Renderer.prototype.onAdd` to read the map it is handed, and Leaflet 1.9.4's canvas calls it without one, so adding a canvas layer throws.
 
 # Use counters
 
-Nothing reaches riders without its use counter: a change that adds something riders see or use counts, in the same change, how often it is shown and how often it is used, on the website and in each app, with a panel on Grafana's "ScootRadar — Feature use" dashboard (docs/analytics.md, "Feature use"), and its report links the panel. Bug, translation and speed fixes need none.
+A change that adds something riders see or use counts, in the same change, how often it is shown and how often it is used, on the website and in each app, with a panel on Grafana's "ScootRadar — Feature use" dashboard (docs/analytics.md, "Feature use"); its report links the panel. Bug, translation and speed fixes need none.

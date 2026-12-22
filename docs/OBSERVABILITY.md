@@ -1171,10 +1171,7 @@ Tracing is off, and no trace headers go to the operators' feeds.
   `server/snapshotFile.ts`): after a longer outage, feeds that were fine have expired for
   the outage alone, and each not collected again within minutes would be reported. Then,
   or when the file is missing or unreadable, each feed's state at the restart is its
-  baseline, as before the restore, and a feed already expired then is not reported. This
-  gap is why the cache is not deployed during the ban hours (AGENTS.md); the restore
-  closes it, but the hold stays until the restore has shipped and been checked in
-  production. A feed not collected yet, as one a deploy adds, is warming up:
+  baseline, and a feed already expired then is not reported. A feed not collected yet, as one a deploy adds, is warming up:
   the state its first collections leave is a change (`previous: "warming"`), so one that
   never loads is reported. A shorter blip, as Voi
   Switzerland's 105 seconds on 16 October 2026, is only in the logs. One
