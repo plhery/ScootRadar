@@ -5,6 +5,11 @@ import staticAssetsIncrementalCache from "@opennextjs/cloudflare/overrides/incre
 // renders it again for each request and shares that render between requests
 // that arrive together, so what one visitor received depended on who else was
 // asking. This read-only cache serves the pages as they were built.
+// Interception serves them before Next's server is loaded, which cost the first page of a Worker that
+// had just started some 160 ms of CPU, against 10 ms without (22 December 2026): Workers Free allows 10
+// a request, and stopped 14 pages in the week before (error 1102). src/lib/builtPage.ts answers a
+// browser that has the page already.
 export default defineCloudflareConfig({
   incrementalCache: staticAssetsIncrementalCache,
+  enableCacheInterception: true,
 });

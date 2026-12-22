@@ -166,7 +166,9 @@ and delegates other requests to
 that generated Worker. Every page is prerendered at build
 time and served as built, from the Worker's static assets
 (`open-next.config.ts`): after a deploy, `curl -sI https://scootradar.com/`
-must show `x-nextjs-cache: HIT`. The Worker also drops the parameters of the
+must show `x-nextjs-cache: HIT`. OpenNext serves them before Next's server is
+loaded (`enableCacheInterception`), and `src/lib/builtPage.ts` answers a browser
+that still has the page with a 304. The Worker also drops the parameters of the
 link before a page is looked up (the browser reads them), so every link gets
 the same page and no link's coordinates are written into it. Wrangler
 uploads the bundle and static assets, creates the `scootradar.com` and
