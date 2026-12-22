@@ -155,11 +155,14 @@
 "ScootRadar doesn’t show %1$@ or %2$@ here yet." = "ScootRadar non mostra ancora %1$@ e %2$@ qui.";
 "ScootRadar doesn’t show some providers here yet." = "ScootRadar non mostra ancora alcuni operatori qui.";
 "%@: left this area" = "%@: ha lasciato questa zona";
+"%@: no longer rents scooters here" = "%@: non noleggia più monopattini qui";
 "%@: on a seasonal break" = "%@: in pausa stagionale";
 "Left this area" = "Ha lasciato questa zona";
+"No longer rents scooters here" = "Non noleggia più monopattini qui";
 "On a seasonal break" = "In pausa stagionale";
 "%1$@ has left %2$@" = "%1$@ ha lasciato %2$@";
-"%1$@ stopped renting scooters in %2$@ on %3$@. Its scooters are no longer on the streets here." = "%1$@ ha smesso di noleggiare monopattini a %2$@ il %3$@. I suoi monopattini non sono più in strada qui.";
+"%1$@ no longer rents scooters in %2$@" = "%1$@ non noleggia più monopattini a %2$@";
+"%1$@ stopped renting scooters in %2$@ on %3$@. Its scooters are no longer on the streets here." = "%1$@ ha smesso di noleggiare monopattini a %2$@ (%3$@). I suoi monopattini non sono più in strada qui.";
 "%@ is on a seasonal break" = "%@ è in pausa stagionale";
 "%1$@ has put its scooters away for the season in %2$@. They’re back in %3$@." = "I monopattini %1$@ sono in pausa stagionale a %2$@. Tornano nel mese di %3$@.";
 "%1$@ has put its scooters away for the season in %2$@. They’re back once the streets are clear of snow and ice." = "I monopattini %1$@ sono in pausa stagionale a %2$@. Tornano quando le strade saranno libere da neve e ghiaccio.";
@@ -167,6 +170,9 @@
 "%1$@ has left %2$@." = "%1$@ ha lasciato %2$@.";
 "%1$@ and %2$@ have left this area." = "%1$@ e %2$@ hanno lasciato questa zona.";
 "Some providers have left this area." = "Alcuni operatori hanno lasciato questa zona.";
+"%1$@ no longer rents scooters in %2$@." = "%1$@ non noleggia più monopattini a %2$@.";
+"%1$@ and %2$@ no longer rent scooters here." = "%1$@ e %2$@ non noleggiano più monopattini qui.";
+"Some providers no longer rent scooters here." = "Alcuni operatori non noleggiano più monopattini qui.";
 "OK" = "OK";
 "Showing %1$@ of %2$@ — zoom in to see all" = "%1$@ su %2$@ mostrati — ingrandisci per vederli tutti";
 "Parking bays unavailable right now" = "Dati sui parcheggi non disponibili al momento";

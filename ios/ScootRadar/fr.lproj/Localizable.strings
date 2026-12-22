@@ -155,10 +155,13 @@
 "ScootRadar doesn’t show %1$@ or %2$@ here yet." = "ScootRadar n’affiche pas encore %1$@ ni %2$@ ici.";
 "ScootRadar doesn’t show some providers here yet." = "ScootRadar n’affiche pas encore certains opérateurs ici.";
 "%@: left this area" = "%@ : a quitté cette zone";
+"%@: no longer rents scooters here" = "%@ : ne loue plus de trottinettes ici";
 "%@: on a seasonal break" = "%@ : en pause saisonnière";
 "Left this area" = "A quitté cette zone";
+"No longer rents scooters here" = "Ne loue plus de trottinettes ici";
 "On a seasonal break" = "En pause saisonnière";
 "%1$@ has left %2$@" = "%1$@ a quitté %2$@";
+"%1$@ no longer rents scooters in %2$@" = "%1$@ ne loue plus de trottinettes à %2$@";
 "%1$@ stopped renting scooters in %2$@ on %3$@. Its scooters are no longer on the streets here." = "%1$@ a cessé de louer des trottinettes à %2$@ le %3$@. Ses trottinettes ne sont plus dans les rues ici.";
 "%@ is on a seasonal break" = "%@ est en pause saisonnière";
 "%1$@ has put its scooters away for the season in %2$@. They’re back in %3$@." = "Les trottinettes %1$@ sont en pause saisonnière à %2$@. Elles reviennent en %3$@.";
@@ -167,6 +170,9 @@
 "%1$@ has left %2$@." = "%1$@ a quitté %2$@.";
 "%1$@ and %2$@ have left this area." = "%1$@ et %2$@ ont quitté cette zone.";
 "Some providers have left this area." = "Certains opérateurs ont quitté cette zone.";
+"%1$@ no longer rents scooters in %2$@." = "%1$@ ne loue plus de trottinettes à %2$@.";
+"%1$@ and %2$@ no longer rent scooters here." = "%1$@ et %2$@ ne louent plus de trottinettes ici.";
+"Some providers no longer rent scooters here." = "Certains opérateurs ne louent plus de trottinettes ici.";
 "OK" = "OK";
 "Showing %1$@ of %2$@ — zoom in to see all" = "%1$@ sur %2$@ affichées — zoomez pour tout voir";
 "Parking bays unavailable right now" = "Données de stationnement indisponibles pour le moment";

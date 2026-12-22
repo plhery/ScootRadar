@@ -413,8 +413,16 @@ sealed interface ScooterProviderAway {
     /** The town it has left, or whose scooters it has put away, as "Zürich". */
     val city: String
 
-    /** Gone from [city] since [left], a day "YYYY-MM-DD", for about a month (data/departed-providers.json). */
-    data class Departed(override val provider: ScooterProvider, override val city: String, val left: String) : ScooterProviderAway
+    /**
+     * Gone from [city] since [left], a day "YYYY-MM-DD", for about a month (data/departed-providers.json); or its
+     * scooters alone, where it still rents bikes there ([bikesStay]), as Dott in Bruxelles.
+     */
+    data class Departed(
+        override val provider: ScooterProvider,
+        override val city: String,
+        val left: String,
+        val bikesStay: Boolean = false,
+    ) : ScooterProviderAway
 
     /**
      * Its scooters away for the season in [city]: back on [back], a local day "YYYY-MM-DD", where the break has a set
@@ -430,15 +438,25 @@ sealed interface ScooterProviderAway {
     /** A waving hand for a provider gone from here, a snowman for one on a break: in place of a count. */
     val emoji: String get() = if (this is Departed) "👋" else "☃️"
 
-    /** "Bird: left this area", "Spin: on a seasonal break": the accessibility label of its chip or its row in the dock. */
+    /**
+     * "Bird: left this area", "Dott: no longer rents scooters here", "Spin: on a seasonal break": the accessibility
+     * label of its chip or its row in the dock.
+     */
     val label: String
         get() = stringFormat(
-            if (this is Departed) localized("%@: left this area") else localized("%@: on a seasonal break"),
+            when (this) {
+                is Departed -> if (bikesStay) localized("%@: no longer rents scooters here") else localized("%@: left this area")
+                is OnBreak -> localized("%@: on a seasonal break")
+            },
             provider.displayName,
         )
 
     /** Under its name, in its row in the Filters. */
-    val note: String get() = if (this is Departed) localized("Left this area") else localized("On a seasonal break")
+    val note: String
+        get() = when (this) {
+            is Departed -> if (bikesStay) localized("No longer rents scooters here") else localized("Left this area")
+            is OnBreak -> localized("On a seasonal break")
+        }
 
     /** The use counter of its greyed chip shown, once an app start: departed_view or on_break_view. */
     val viewEvent: String get() = if (this is Departed) "departed_view" else "on_break_view"
@@ -462,12 +480,17 @@ sealed interface ScooterProviderAway {
 
 /**
  * A provider gone from here, or on a seasonal break: what a tap on its greyed chip opens, as on the website. "Bird has
- * left Zürich" and the day it left, or "Spin is on a seasonal break" and when its scooters are back, and OK.
+ * left Zürich", or "Dott no longer rents scooters in Bruxelles", and the day it left, or "Spin is on a seasonal break"
+ * and when its scooters are back, and OK.
  */
 data class ScooterAwayExplanation(val away: ScooterProviderAway) {
     val title: String
         get() = when (away) {
-            is ScooterProviderAway.Departed -> stringFormat(localized("%1\$@ has left %2\$@"), away.provider.displayName, away.city)
+            is ScooterProviderAway.Departed -> stringFormat(
+                if (away.bikesStay) localized("%1\$@ no longer rents scooters in %2\$@") else localized("%1\$@ has left %2\$@"),
+                away.provider.displayName,
+                away.city,
+            )
             is ScooterProviderAway.OnBreak -> stringFormat(localized("%@ is on a seasonal break"), away.provider.displayName)
         }
 

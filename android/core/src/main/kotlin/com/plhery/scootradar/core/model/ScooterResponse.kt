@@ -263,7 +263,9 @@ val ScooterResponseMetadataPayload.model: ScooterResponseMetadata
         unsupported = unsupported.orEmpty(),
         notYet = ScooterNotYetBrand.of(notYet.orEmpty().map { ScooterNotYetBrand(id = it.id, name = it.name) }),
         departed = departed.orEmpty().mapNotNull { entry ->
-            ScooterProvider.fromRawValue(entry.provider)?.let { ScooterProviderAway.Departed(it, city = entry.city, left = entry.left) }
+            ScooterProvider.fromRawValue(entry.provider)?.let {
+                ScooterProviderAway.Departed(it, city = entry.city, left = entry.left, bikesStay = entry.bikesStay == true)
+            }
         },
         onBreak = onBreak.orEmpty().mapNotNull { entry ->
             ScooterProvider.fromRawValue(entry.provider)?.let {

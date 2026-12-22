@@ -55,6 +55,16 @@ describe('UnsupportedProviderSheet', () => {
       .toBeVisible();
   });
 
+  it('says that a provider whose bikes stay in the town no longer rents scooters there, not that it has left', () => {
+    render(<I18nProvider>
+      <UnsupportedProviderSheet provider={{ provider: 'dott', name: 'Dott', notYet: false,
+        away: { kind: 'departed', provider: 'dott', name: 'Dott', city: 'Bruxelles', left: '2026-12-18', bikesStay: true } }} onClose={() => {}} />
+    </I18nProvider>);
+
+    expect(screen.getByRole('dialog', { name: 'Dott no longer rents scooters in Bruxelles' })).toBeVisible();
+    expect(screen.getByText(/^Dott stopped renting scooters in Bruxelles on (18 December|December 18)\. /)).toBeVisible();
+  });
+
   it('says that a provider is on a seasonal break, with the month its scooters are back when it is known', () => {
     const away = { kind: 'onBreak' as const, provider: 'bird', name: 'Bird', city: 'Bloomington, IN' };
     const view = render(<I18nProvider>

@@ -73,6 +73,7 @@ class ScooterAwayProvidersTest {
     private val skien = MapRegion(GeoPoint(59.2075, 9.6107), latitudeDelta = 0.01, longitudeDelta = 0.01)
 
     private val birdZurich = Departed(Bird, city = "Zürich", left = "2026-12-07")
+    private val dottBruxelles = Departed(Dott, city = "Bruxelles", left = "2026-12-18", bikesStay = true)
     private val birdDallas = Departed(Bird, city = "Dallas", left = "2026-12-01")
     private val spinDallas = Departed(Spin, city = "Dallas", left = "2026-12-01")
     private val limeDallas = Departed(Lime, city = "Dallas", left = "2026-12-01")
@@ -113,6 +114,7 @@ class ScooterAwayProvidersTest {
              "failedSources": [], "sources": {}, "generatedAt": "2026-12-15T09:00:00.000Z",
              "truncated": false, "totalVehicles": 0, "mode": "vehicles",
              "departed": [{"provider": "bird", "city": "Zürich", "left": "2026-12-07"},
+                          {"provider": "dott", "city": "Bruxelles", "left": "2026-12-18", "bikesStay": true},
                           {"provider": "trott", "city": "Zürich", "left": "2026-12-07"}],
              "onBreak": [{"provider": "bird", "city": "Bloomington", "back": "2027-03-15"},
                          {"provider": "spin", "city": "East Lansing", "untilClear": true},
@@ -121,7 +123,7 @@ class ScooterAwayProvidersTest {
             """,
         ).model
         // A provider this build doesn't know is left out: it would have no chip to grey.
-        assertEquals(listOf(birdZurich), payload.meta?.departed)
+        assertEquals(listOf(birdZurich, dottBruxelles), payload.meta?.departed)
         assertEquals(
             listOf(
                 OnBreak(Bird, city = "Bloomington", back = "2027-03-15"),
@@ -287,6 +289,26 @@ class ScooterAwayProvidersTest {
         assertEquals(
             "Some providers have left this area.",
             ScooterDockNotice.Departed(listOf(birdDallas, spinDallas, limeDallas)).text,
+        )
+    }
+
+    // Dott took its scooters out of Bruxelles on 18 December 2026 and still rents its e-bikes there, as Bolt from
+    // January: it has not left the town.
+    @Test
+    fun aProviderWhoseBikesStayIsSaidToRentNoScootersRatherThanToHaveLeft() {
+        val boltBruxelles = Departed(Bolt, city = "Bruxelles", left = "2027-01-01", bikesStay = true)
+        assertEquals("👋", dottBruxelles.emoji)
+        assertEquals("departed_view", dottBruxelles.viewEvent)
+        assertEquals("Dott: no longer rents scooters here", dottBruxelles.label)
+        assertEquals("No longer rents scooters here", dottBruxelles.note)
+        assertEquals("Dott no longer rents scooters in Bruxelles", ScooterAwayExplanation(dottBruxelles).title)
+        assertTrue(ScooterAwayExplanation(dottBruxelles).body.startsWith("Dott stopped renting scooters in Bruxelles on "))
+        assertEquals("Dott no longer rents scooters in Bruxelles.", ScooterDockNotice.Departed(listOf(dottBruxelles)).text)
+        assertEquals("Bolt and Dott no longer rent scooters here.", ScooterDockNotice.Departed(listOf(boltBruxelles, dottBruxelles)).text)
+        assertEquals("Bird and Dott no longer rent scooters here.", ScooterDockNotice.Departed(listOf(birdZurich, dottBruxelles)).text)
+        assertEquals(
+            "Some providers no longer rent scooters here.",
+            ScooterDockNotice.Departed(listOf(birdZurich, boltBruxelles, dottBruxelles)).text,
         )
     }
 

@@ -1454,8 +1454,9 @@ struct ScooterNotYetBrand: Identifiable, Hashable, Sendable {
 /// seasonal break".
 struct ScooterProviderAway: Identifiable, Hashable, Sendable {
     enum Reason: Hashable, Sendable {
-        /// Gone from the town since that day, "2026-12-07".
-        case departed(left: String)
+        /// Gone from the town since that day, "2026-12-07"; or, `bikesStay`, its scooters alone, where it still rents
+        /// bikes there, as Dott in Bruxelles.
+        case departed(left: String, bikesStay: Bool = false)
         /// On a seasonal break: back on that day, "2027-03-15", where it is known; else, `untilClear`, once the
         /// streets are clear of snow and ice, or whenever the operator says.
         case onBreak(back: String?, untilClear: Bool)
@@ -1474,19 +1475,28 @@ struct ScooterProviderAway: Identifiable, Hashable, Sendable {
         return false
     }
 
+    /// Its scooters gone from the town, where it still rents bikes: it has not left.
+    var bikesStay: Bool {
+        if case .departed(_, bikesStay: true) = reason { return true }
+        return false
+    }
+
     /// A waving hand for a provider gone from here, a snowman for one on a break: in place of a count.
     var emoji: String { hasDeparted ? "👋" : "☃️" }
 
-    /// "Bird: left this area", "Spin: on a seasonal break": what VoiceOver reads its chip and its Filters row by.
+    /// "Bird: left this area", "Dott: no longer rents scooters here", "Spin: on a seasonal break": what VoiceOver
+    /// reads its chip and its Filters row by.
     var accessibilityLabel: String {
-        hasDeparted
+        if bikesStay { return String(format: String(localized: "%@: no longer rents scooters here"), provider.name) }
+        return hasDeparted
             ? String(format: String(localized: "%@: left this area"), provider.name)
             : String(format: String(localized: "%@: on a seasonal break"), provider.name)
     }
 
-    /// Under its name in the Filters: "Left this area", "On a seasonal break".
+    /// Under its name in the Filters: "Left this area", "No longer rents scooters here", "On a seasonal break".
     var note: String {
-        hasDeparted ? String(localized: "Left this area") : String(localized: "On a seasonal break")
+        if bikesStay { return String(localized: "No longer rents scooters here") }
+        return hasDeparted ? String(localized: "Left this area") : String(localized: "On a seasonal break")
     }
 
     /// The use counter of its chip shown: `departed_view` or `on_break_view` (docs/analytics.md, "Feature use").
@@ -1506,7 +1516,9 @@ struct ScooterProviderAway: Identifiable, Hashable, Sendable {
         var away: [ScooterProviderAway] = []
         for entry in departed {
             guard let provider = ScooterProvider(rawValue: entry.provider), listed.insert(provider).inserted else { continue }
-            away.append(ScooterProviderAway(provider: provider, city: entry.city, reason: .departed(left: entry.left)))
+            away.append(ScooterProviderAway(provider: provider, city: entry.city, reason: .departed(
+                left: entry.left, bikesStay: entry.bikesStay == true
+            )))
         }
         for entry in onBreak {
             guard let provider = ScooterProvider(rawValue: entry.provider), listed.insert(provider).inserted else { continue }
@@ -2896,6 +2908,20 @@ enum ScooterDockNotice: Hashable, Identifiable, Sendable {
             )
         case .brandsNotYet:
             String(localized: "ScootRadar doesn’t show some providers here yet.")
+        case let .providersDeparted(away) where away.contains(where: \.bikesStay):
+            // One of them still rents bikes here: that they no longer rent scooters is true of them all.
+            switch away.count {
+            case 1:
+                String(format: String(localized: "%1$@ no longer rents scooters in %2$@."), away[0].provider.name, away[0].city)
+            case 2:
+                String(
+                    format: String(localized: "%1$@ and %2$@ no longer rent scooters here."),
+                    away[0].provider.name,
+                    away[1].provider.name
+                )
+            default:
+                String(localized: "Some providers no longer rent scooters here.")
+            }
         case let .providersDeparted(away) where away.count == 1:
             String(format: String(localized: "%1$@ has left %2$@."), away[0].provider.name, away[0].city)
         case let .providersDeparted(away) where away.count == 2:

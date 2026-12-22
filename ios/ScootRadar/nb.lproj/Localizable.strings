@@ -155,10 +155,13 @@
 "ScootRadar doesn’t show %1$@ or %2$@ here yet." = "ScootRadar viser ikke %1$@ og %2$@ her ennå.";
 "ScootRadar doesn’t show some providers here yet." = "ScootRadar viser ikke enkelte operatører her ennå.";
 "%@: left this area" = "%@: har forlatt dette området";
+"%@: no longer rents scooters here" = "%@: leier ikke lenger ut elsparkesykler her";
 "%@: on a seasonal break" = "%@: sesongpause";
 "Left this area" = "Har forlatt dette området";
+"No longer rents scooters here" = "Leier ikke lenger ut elsparkesykler her";
 "On a seasonal break" = "Sesongpause";
 "%1$@ has left %2$@" = "%1$@ har forlatt %2$@";
+"%1$@ no longer rents scooters in %2$@" = "%1$@ leier ikke lenger ut elsparkesykler i %2$@";
 "%1$@ stopped renting scooters in %2$@ on %3$@. Its scooters are no longer on the streets here." = "%1$@ sluttet å leie ut elsparkesykler i %2$@ den %3$@. Elsparkesyklene til %1$@ står ikke lenger i gatene her.";
 "%@ is on a seasonal break" = "%@ har sesongpause";
 "%1$@ has put its scooters away for the season in %2$@. They’re back in %3$@." = "%2$@: elsparkesyklene til %1$@ har sesongpause. De er tilbake i %3$@.";
@@ -167,6 +170,9 @@
 "%1$@ has left %2$@." = "%1$@ har forlatt %2$@.";
 "%1$@ and %2$@ have left this area." = "%1$@ og %2$@ har forlatt dette området.";
 "Some providers have left this area." = "Enkelte operatører har forlatt dette området.";
+"%1$@ no longer rents scooters in %2$@." = "%1$@ leier ikke lenger ut elsparkesykler i %2$@.";
+"%1$@ and %2$@ no longer rent scooters here." = "%1$@ og %2$@ leier ikke lenger ut elsparkesykler her.";
+"Some providers no longer rent scooters here." = "Enkelte operatører leier ikke lenger ut elsparkesykler her.";
 "OK" = "OK";
 "Showing %1$@ of %2$@ — zoom in to see all" = "Viser %1$@ av %2$@ – zoom inn for å se alle";
 "Parking bays unavailable right now" = "Parkeringsplassene kan ikke vises akkurat nå";

@@ -1212,7 +1212,8 @@ extension ScooterModelsTests {
          "generatedAt": "2026-12-15T12:00:00.000Z",
          "departed": [{"provider": "bird", "city": "Zürich", "left": "2026-12-07"},
                       {"provider": "an_operator_of_later", "city": "Zürich", "left": "2026-12-07"},
-                      {"provider": "bird", "city": "Kloten", "left": "2026-12-07"}],
+                      {"provider": "bird", "city": "Kloten", "left": "2026-12-07"},
+                      {"provider": "dott", "city": "Bruxelles", "left": "2026-12-18", "bikesStay": true}],
          "onBreak": [{"provider": "bird", "city": "Zürich", "back": "2027-03-15"},
                      {"provider": "spin", "city": "East Lansing, MI", "untilClear": true},
                      {"provider": "lime", "city": "Zürich"}],
@@ -1221,7 +1222,8 @@ extension ScooterModelsTests {
         let bird = ScooterProviderAway(provider: .bird, city: "Zürich", reason: .departed(left: "2026-12-07"))
         let spin = ScooterProviderAway(provider: .spin, city: "East Lansing, MI", reason: .onBreak(back: nil, untilClear: true))
         let lime = ScooterProviderAway(provider: .lime, city: "Zürich", reason: .onBreak(back: nil, untilClear: false))
-        XCTAssertEqual(payload.model.away, [bird, spin, lime])
+        let dott = ScooterProviderAway(provider: .dott, city: "Bruxelles", reason: .departed(left: "2026-12-18", bikesStay: true))
+        XCTAssertEqual(payload.model.away, [bird, dott, spin, lime])
         XCTAssertEqual(payload.model.failedSources, [])
         let without = try JSONDecoder().decode(ScooterResponseMetadataPayload.self, from: Data(#"""
         {"partial": false, "stale": false, "failedSources": [], "sources": {},
@@ -1299,6 +1301,32 @@ extension ScooterModelsTests {
                                   away: [.bird]),
             .healthy
         )
+    }
+
+    /// A provider that still rents bikes in the town has not left it, as Dott in Bruxelles, whose scooters went on 18
+    /// December 2026: that it no longer rents scooters is said instead, of its chip, its row, its explanation and the
+    /// dock, and of those named beside it.
+    func testAProviderWhoseBikesStayIsSaidToRentNoScootersRatherThanToHaveLeft() {
+        defer { ScooterLanguage.current = .atLaunch }
+        ScooterLanguage.current = .en
+        let dott = ScooterProviderAway(provider: .dott, city: "Bruxelles", reason: .departed(left: "2026-12-18", bikesStay: true))
+        let bolt = ScooterProviderAway(provider: .bolt, city: "Bruxelles", reason: .departed(left: "2027-01-01", bikesStay: true))
+        let bird = ScooterProviderAway(provider: .bird, city: "Zürich", reason: .departed(left: "2026-12-07"))
+        XCTAssertTrue(dott.hasDeparted && dott.bikesStay && !bird.bikesStay)
+        XCTAssertEqual([dott.emoji, dott.viewEvent, dott.openEvent], ["👋", "departed_view", "departed_open"])
+        XCTAssertEqual(dott.accessibilityLabel, "Dott: no longer rents scooters here")
+        XCTAssertEqual(dott.note, "No longer rents scooters here")
+        XCTAssertEqual(ScooterAwayExplanation(away: dott).title, "Dott no longer rents scooters in Bruxelles")
+        XCTAssertTrue(ScooterAwayExplanation(away: dott).message.hasPrefix("Dott stopped renting scooters in Bruxelles on "))
+        XCTAssertEqual(ScooterDockNotice.providersDeparted([dott]).text, "Dott no longer rents scooters in Bruxelles.")
+        XCTAssertEqual(ScooterDockNotice.providersDeparted([bolt, dott]).text, "Bolt and Dott no longer rent scooters here.")
+        XCTAssertEqual(ScooterDockNotice.providersDeparted([bird, dott]).text, "Bird and Dott no longer rent scooters here.")
+        XCTAssertEqual(ScooterDockNotice.providersDeparted([bird, bolt, dott]).text, "Some providers no longer rent scooters here.")
+
+        XCTAssertEqual(bird.accessibilityLabel, "Bird: left this area")
+        XCTAssertEqual(bird.note, "Left this area")
+        XCTAssertEqual(ScooterAwayExplanation(away: bird).title, "Bird has left Zürich")
+        XCTAssertEqual(ScooterDockNotice.providersDeparted([bird]).text, "Bird has left Zürich.")
     }
 
     /// A tap on the chip says the day the provider left, in the app's language and the iPhone's region with no year,

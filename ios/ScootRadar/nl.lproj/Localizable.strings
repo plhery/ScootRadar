@@ -155,10 +155,13 @@
 "ScootRadar doesn’t show %1$@ or %2$@ here yet." = "ScootRadar toont %1$@ en %2$@ hier nog niet.";
 "ScootRadar doesn’t show some providers here yet." = "ScootRadar toont sommige aanbieders hier nog niet.";
 "%@: left this area" = "%@: is uit dit gebied vertrokken";
+"%@: no longer rents scooters here" = "%@: verhuurt hier geen deelsteps meer";
 "%@: on a seasonal break" = "%@: seizoenspauze";
 "Left this area" = "Uit dit gebied vertrokken";
+"No longer rents scooters here" = "Verhuurt hier geen deelsteps meer";
 "On a seasonal break" = "Seizoenspauze";
 "%1$@ has left %2$@" = "%1$@ is uit %2$@ vertrokken";
+"%1$@ no longer rents scooters in %2$@" = "%1$@ verhuurt geen deelsteps meer in %2$@";
 "%1$@ stopped renting scooters in %2$@ on %3$@. Its scooters are no longer on the streets here." = "%1$@ verhuurt sinds %3$@ geen deelsteps meer in %2$@. De deelsteps van %1$@ staan hier niet meer op straat.";
 "%@ is on a seasonal break" = "%@ heeft seizoenspauze";
 "%1$@ has put its scooters away for the season in %2$@. They’re back in %3$@." = "De deelsteps van %1$@ hebben seizoenspauze in %2$@. Ze zijn terug in %3$@.";
@@ -167,6 +170,9 @@
 "%1$@ has left %2$@." = "%1$@ is uit %2$@ vertrokken.";
 "%1$@ and %2$@ have left this area." = "%1$@ en %2$@ zijn uit dit gebied vertrokken.";
 "Some providers have left this area." = "Sommige aanbieders zijn uit dit gebied vertrokken.";
+"%1$@ no longer rents scooters in %2$@." = "%1$@ verhuurt geen deelsteps meer in %2$@.";
+"%1$@ and %2$@ no longer rent scooters here." = "%1$@ en %2$@ verhuren hier geen deelsteps meer.";
+"Some providers no longer rent scooters here." = "Sommige aanbieders verhuren hier geen deelsteps meer.";
 "OK" = "OK";
 "Showing %1$@ of %2$@ — zoom in to see all" = "%1$@ van %2$@ getoond — zoom in om alles te zien";
 "Parking bays unavailable right now" = "Parkeerplekken nu niet beschikbaar";

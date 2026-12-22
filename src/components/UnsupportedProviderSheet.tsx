@@ -48,12 +48,12 @@ interface SheetText {
   values: Record<string, string>;
 }
 
-/** "Bird has left Zürich" and the day it left, or "Voi is on a seasonal break" and the month its scooters are back. */
+/** "Bird has left Zürich", or "Dott no longer rents scooters in Bruxelles", and the day it left, or "Voi is on a seasonal break" and the month its scooters are back. */
 function awayTexts(away: ProviderAway, locale: AppLocale, region: string): [SheetText, SheetText] {
   const { name, city } = away;
   if (away.kind === 'departed') {
     return [
-      { key: 'departed.title', values: { name, city } },
+      { key: away.bikesStay ? 'departedScooters.title' : 'departed.title', values: { name, city } },
       { key: 'departed.body', values: { name, city, date: formatDayOfYear(away.left.slice(5), locale, region) } },
     ];
   }

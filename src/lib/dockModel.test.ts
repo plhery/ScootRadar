@@ -9,6 +9,8 @@ import {
   formatCoverageCity,
   originInViewport,
   providersAway,
+  unshownLabel,
+  unshownNote,
   type DockInput,
   type DockModel,
 } from '@/lib/dockModel';
@@ -1041,6 +1043,28 @@ describe('providers gone from here or on a seasonal break (meta.departed, meta.o
       seasonalPause: () => ({ city: 'Bloomington, IN', month: 3 }) }).notices.map(notice => notice.kind)).toEqual(['season']);
   });
 
+  it('says that Dott no longer rents scooters in Bruxelles, where its e-bikes stay, not that it has left', () => {
+    const inBrussels = { city: 'Bruxelles', left: '2026-12-18', bikesStay: true };
+    const dott = providersAway({ departed: [{ provider: 'dott', ...inBrussels }], present: new Set() });
+    expect(dott).toEqual([{ kind: 'departed', provider: 'dott', name: 'Dott', ...inBrussels }]);
+    const says = (away: typeof dott) => summary({ ...alone, awayProviders: away }).notices.map(notice => {
+      const text = notice.text as { key: TranslationKey; values?: Record<string, string> };
+      return translate('en', text.key, text.values);
+    });
+    expect(says(dott)).toEqual(['Dott no longer rents scooters in Bruxelles.']);
+    expect(translate('en', unshownLabel({ notYet: false, away: dott[0] }), { name: 'Dott' })).toBe('Dott: no longer rents scooters here');
+    expect(translate('en', unshownNote({ notYet: false, away: dott[0] }))).toBe('No longer rents scooters here');
+    // Bird left its town.
+    expect(says(bird)).toEqual(['Bird has left Zürich.']);
+    expect(translate('en', unshownLabel({ notYet: false, away: bird[0] }), { name: 'Bird' })).toBe('Bird: left this area');
+    expect(translate('en', unshownNote({ notYet: false, away: bird[0] }))).toBe('Left this area');
+    // Bolt beside it from January; and one that left beside one whose bikes stay.
+    const bolt = providersAway({ departed: [{ provider: 'bolt', ...inBrussels }], present: new Set() });
+    expect(says([...bolt, ...dott])).toEqual(['Bolt and Dott no longer rent scooters here.']);
+    expect(says([...bird, ...dott])).toEqual(['Bird and Dott no longer rent scooters here.']);
+    expect(says([...bird, ...bolt, ...dott])).toEqual(['Some providers no longer rent scooters here.']);
+  });
+
   it('tells a town of bikes whose scooters are on their winter break, as Moss, the break rather than offering its bikes, as the apps', () => {
     const voi = providersAway({ onBreak: [{ provider: 'voi', city: 'Moss', untilClear: true }], present: new Set() });
     const model = dockModel(input({ ...alone, awayProviders: voi, bikesHere: true, viewportCenter: [59.4344, 10.6574],
@@ -1056,7 +1080,8 @@ describe('providers gone from here or on a seasonal break (meta.departed, meta.o
   it('has its texts in every language', () => {
     for (const locale of SUPPORTED_LOCALES) {
       for (const key of ['dock.departed.chip', 'dock.onBreak.chip', 'dock.departed.one', 'dock.departed.two', 'dock.departed.some',
-        'departed.title', 'departed.body', 'onBreak.title', 'onBreak.back', 'onBreak.untilClear', 'onBreak.unknown',
+        'dock.departedScooters.chip', 'dock.departedScooters.one', 'dock.departedScooters.two', 'dock.departedScooters.some',
+        'departedScooters.title', 'filter.departedScooters', 'departed.title', 'departed.body', 'onBreak.title', 'onBreak.back', 'onBreak.untilClear', 'onBreak.unknown',
         'filter.departed', 'filter.onBreak'] as TranslationKey[]) {
         const text = translate(locale, key, { name: 'Bird', city: 'Zürich', date: '7 December', month: 'March', first: 'Bird', second: 'Spin' });
         expect(text).not.toMatch(/\{|^$/);

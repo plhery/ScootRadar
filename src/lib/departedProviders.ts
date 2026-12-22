@@ -22,6 +22,8 @@ export interface DepartedArea {
   bounds: MapBounds;
   /** The day it left, "YYYY-MM-DD". */
   left: string;
+  /** Its scooters alone went: it still rents bikes there, as Dott in Bruxelles, so the map doesn't say it has left. */
+  bikesStay?: boolean;
   source: string;
   checked: string;
   note?: string;
@@ -35,18 +37,16 @@ const DAY_MS = 86_400_000;
 export const DEPARTED_AREAS: readonly DepartedArea[] = catalog.providers.flatMap(({ provider, areas }) =>
   areas.map(area => ({ ...area, provider })));
 
-const DEPARTED_IDS = new Set(DEPARTED_AREAS.map(area => area.id));
-
 /** Whether the operator left the area less than FAREWELL_DAYS ago, counted from the start of that day in UTC. */
 export function farewellHolds(area: Pick<DepartedArea, 'left'>, now: number): boolean {
   const left = Date.parse(`${area.left}T00:00:00Z`);
   return now >= left && now < left + FAREWELL_DAYS * DAY_MS;
 }
 
-/** Whether the provider still has a feed that is read in the view: a Swiss town's own list, or a catalog system not gone. */
-function stillRunsIn(provider: string, bounds: MapBounds): boolean {
+/** Whether the provider still has a feed that is read in the view: a Swiss town's own list, or a catalog system not of `areas`. */
+function stillRunsIn(provider: string, bounds: MapBounds, areas: readonly DepartedArea[]): boolean {
   if (swissProvidersForViewport(bounds).includes(provider)) return true;
-  return REGIONAL_SCOOTER_SYSTEMS.some(system => system.provider === provider && !DEPARTED_IDS.has(system.id)
+  return REGIONAL_SCOOTER_SYSTEMS.some(system => system.provider === provider && !areas.some(area => area.id === system.id)
     && serviceAreas(system).some(area => boundsIntersect(area.bounds, bounds)));
 }
 
@@ -87,9 +87,9 @@ export function departedProvidersForViewport(bounds: MapBounds, now: number, kin
     const best = nearest.get(area.provider);
     if (!best || distance(area) < distance(best)) nearest.set(area.provider, area);
   }
-  return PROVIDER_KEYS.filter(key => nearest.has(key) && !stillRunsIn(key, bounds))
+  return PROVIDER_KEYS.filter(key => nearest.has(key) && !stillRunsIn(key, bounds, areas))
     .map(key => {
-      const { provider, city, left } = nearest.get(key)!;
-      return { provider, city, left };
+      const { provider, city, left, bikesStay } = nearest.get(key)!;
+      return { provider, city, left, ...(bikesStay ? { bikesStay } : {}) };
     });
 }

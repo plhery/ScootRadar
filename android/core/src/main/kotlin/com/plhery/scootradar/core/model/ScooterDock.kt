@@ -471,14 +471,31 @@ sealed interface ScooterDockNotice {
                 2 -> stringFormat(localized("ScootRadar doesn’t show %1\$@ or %2\$@ here yet."), brands[0].name, brands[1].name)
                 else -> localized("ScootRadar doesn’t show some providers here yet.")
             }
-            is Departed -> when (providers.size) {
-                1 -> stringFormat(localized("%1\$@ has left %2\$@."), providers[0].provider.displayName, providers[0].city)
-                2 -> stringFormat(
-                    localized("%1\$@ and %2\$@ have left this area."),
-                    providers[0].provider.displayName,
-                    providers[1].provider.displayName,
-                )
-                else -> localized("Some providers have left this area.")
+            is Departed -> {
+                // Where one of them still rents bikes, that they no longer rent scooters is true of them all.
+                val bikesStay = providers.any { it.bikesStay }
+                when (providers.size) {
+                    1 -> stringFormat(
+                        if (bikesStay) localized("%1\$@ no longer rents scooters in %2\$@.") else localized("%1\$@ has left %2\$@."),
+                        providers[0].provider.displayName,
+                        providers[0].city,
+                    )
+                    2 -> stringFormat(
+                        if (bikesStay) {
+                            localized("%1\$@ and %2\$@ no longer rent scooters here.")
+                        } else {
+                            localized("%1\$@ and %2\$@ have left this area.")
+                        },
+                        providers[0].provider.displayName,
+                        providers[1].provider.displayName,
+                    )
+                    else ->
+                        if (bikesStay) {
+                            localized("Some providers no longer rent scooters here.")
+                        } else {
+                            localized("Some providers have left this area.")
+                        }
+                }
             }
             is Truncated -> stringFormat(
                 localized("Showing %1\$@ of %2\$@ — zoom in to see all"),

@@ -93,6 +93,7 @@ export interface DepartedProvider {
   provider: string;
   city: string;
   left: string;
+  bikesStay?: boolean;
 }
 
 export interface ProviderBreak {

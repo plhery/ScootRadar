@@ -155,10 +155,13 @@
 "ScootRadar doesn’t show %1$@ or %2$@ here yet." = "ScootRadar sýnir %1$@ og %2$@ ekki enn hér.";
 "ScootRadar doesn’t show some providers here yet." = "ScootRadar sýnir sum fyrirtæki ekki enn hér.";
 "%@: left this area" = "%@: hefur yfirgefið þetta svæði";
+"%@: no longer rents scooters here" = "%@: leigir ekki lengur út rafskútur hér";
 "%@: on a seasonal break" = "%@: í árstíðabundnu hléi";
 "Left this area" = "Hefur yfirgefið þetta svæði";
+"No longer rents scooters here" = "Leigir ekki lengur út rafskútur hér";
 "On a seasonal break" = "Í árstíðabundnu hléi";
 "%1$@ has left %2$@" = "%1$@ hefur yfirgefið %2$@";
+"%1$@ no longer rents scooters in %2$@" = "%1$@ leigir ekki lengur út rafskútur í %2$@";
 "%1$@ stopped renting scooters in %2$@ on %3$@. Its scooters are no longer on the streets here." = "%1$@ hætti að leigja út rafskútur í %2$@ þann %3$@. Rafskútur %1$@ eru ekki lengur á götunum hér.";
 "%@ is on a seasonal break" = "%@ er í árstíðabundnu hléi";
 "%1$@ has put its scooters away for the season in %2$@. They’re back in %3$@." = "%2$@: rafskútur %1$@ eru í árstíðabundnu hléi. Þær koma aftur í %3$@.";
@@ -167,6 +170,9 @@
 "%1$@ has left %2$@." = "%1$@ hefur yfirgefið %2$@.";
 "%1$@ and %2$@ have left this area." = "%1$@ og %2$@ hafa yfirgefið þetta svæði.";
 "Some providers have left this area." = "Sum fyrirtæki hafa yfirgefið þetta svæði.";
+"%1$@ no longer rents scooters in %2$@." = "%1$@ leigir ekki lengur út rafskútur í %2$@.";
+"%1$@ and %2$@ no longer rent scooters here." = "%1$@ og %2$@ leigja ekki lengur út rafskútur hér.";
+"Some providers no longer rent scooters here." = "Sum fyrirtæki leigja ekki lengur út rafskútur hér.";
 "OK" = "OK";
 "Showing %1$@ of %2$@ — zoom in to see all" = "Sýnir %1$@ af %2$@ – þysjaðu inn til að sjá allar";
 "Parking bays unavailable right now" = "Ekki hægt að sýna stæði eins og er";

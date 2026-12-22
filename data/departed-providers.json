@@ -1,5 +1,5 @@
 {
-  "about": "Operators that have left a town where the map showed their scooters: for about a month from the day each left (days), the map lists it there greyed with a waving hand, and a tap says it has left, rather than showing it with none. Each area names a source that says so, or the operator’s own feed that emptied, and the day it was read. An area’s id is the id of the feed that was read there. An operator whose scooters are counted in the view, or with another feed still read there, is not listed as gone. Take an area out once its month is over.",
+  "about": "Operators that have left a town where the map showed their scooters: for about a month from the day each left (days), the map lists it there greyed with a waving hand, and a tap says it has left, rather than showing it with none. Each area names a source that says so, or the operator’s own feed that emptied, and the day it was read. An area’s id is the id of the feed that was read there. One whose operator took its scooters away but still rents bikes there says so (bikesStay): the map then says that it no longer rents scooters there, not that it has left the town. An operator whose scooters are counted in the view, or with another feed still read there, is not listed as gone. Take an area out once its month is over.",
   "days": 30,
   "checked": "2026-12-15",
   "providers": [
@@ -312,6 +312,7 @@
             "east": 4.4816
           },
           "left": "2026-12-18",
+          "bikesStay": true,
           "source": "https://gbfs.api.ridedott.com/public/v2/brussels/free_bike_status.json",
           "checked": "2026-12-21",
           "note": "Dott took its scooters out of Brussels ahead of the Region’s ban on shared scooters from 1 January 2027: its own feed fell from 764 (7 December 2026) to 243 (14 December), 20 (17 December) and none from 14:00 UTC on 18 December, while it still lists its e-bikes (1,945 on 21 December), which stay on the map."

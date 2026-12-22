@@ -71,29 +71,38 @@ export interface UnshownProvider {
 
 /**
  * A provider of the view listed greyed because it is away (meta.departed, meta.onBreak): gone from the town within
- * about a month, as Bird from Zürich on 7 December 2026, with the town and the day; or on a seasonal break in it, with
- * when its scooters are back if that is known.
+ * about a month, as Bird from Zürich on 7 December 2026, with the town and the day, or its scooters alone, where it
+ * still rents bikes (bikesStay), as Dott in Bruxelles; or on a seasonal break in it, with when its scooters are back if
+ * that is known.
  */
 export type ProviderAway =
-  | { kind: 'departed'; provider: string; name: string; city: string; left: string }
+  | { kind: 'departed'; provider: string; name: string; city: string; left: string; bikesStay?: boolean }
   | { kind: 'onBreak'; provider: string; name: string; city: string; back?: string; untilClear?: boolean };
+
+/** Why a provider is away, for its chip's words. */
+type AwayReason = { kind: ProviderAway['kind']; bikesStay?: boolean };
 
 /** A waving hand for a provider gone from here, a snowman for one on a break: in place of a count. */
 export function awayEmoji(away: Pick<ProviderAway, 'kind'>): string {
   return away.kind === 'departed' ? '👋' : '☃️';
 }
 
-/** The words a greyed chip or Filters row is read by: "Bird: left this area", "Voi: on a seasonal break", "Ryde: no longer shown here". */
-export function unshownLabel(shown: { notYet: boolean; away?: Pick<ProviderAway, 'kind'> }):
-  'dock.departed.chip' | 'dock.onBreak.chip' | 'dock.notYet.chip' | 'dock.unsupported.chip' {
-  if (shown.away) return shown.away.kind === 'departed' ? 'dock.departed.chip' : 'dock.onBreak.chip';
+/**
+ * The words a greyed chip or Filters row is read by: "Bird: left this area", "Dott: no longer rents scooters here",
+ * "Voi: on a seasonal break", "Ryde: no longer shown here".
+ */
+export function unshownLabel(shown: { notYet: boolean; away?: AwayReason }):
+  'dock.departed.chip' | 'dock.departedScooters.chip' | 'dock.onBreak.chip' | 'dock.notYet.chip' | 'dock.unsupported.chip' {
+  if (shown.away?.kind === 'departed') return shown.away.bikesStay ? 'dock.departedScooters.chip' : 'dock.departed.chip';
+  if (shown.away) return 'dock.onBreak.chip';
   return shown.notYet ? 'dock.notYet.chip' : 'dock.unsupported.chip';
 }
 
 /** The note under a greyed provider's name in the legend and the Filters: "Left this area", "On a seasonal break". */
-export function unshownNote(shown: { notYet: boolean; away?: Pick<ProviderAway, 'kind'> }):
-  'filter.departed' | 'filter.onBreak' | 'filter.notYet' | 'filter.unsupported' {
-  if (shown.away) return shown.away.kind === 'departed' ? 'filter.departed' : 'filter.onBreak';
+export function unshownNote(shown: { notYet: boolean; away?: AwayReason }):
+  'filter.departed' | 'filter.departedScooters' | 'filter.onBreak' | 'filter.notYet' | 'filter.unsupported' {
+  if (shown.away?.kind === 'departed') return shown.away.bikesStay ? 'filter.departedScooters' : 'filter.departed';
+  if (shown.away) return 'filter.onBreak';
   return shown.notYet ? 'filter.notYet' : 'filter.unsupported';
 }
 
@@ -112,7 +121,8 @@ export function providersAway({ departed = [], onBreak = [], present }: {
   for (const entry of departed) {
     if (!PROVIDERS[entry.provider] || present.has(entry.provider) || listed.has(entry.provider)) continue;
     listed.add(entry.provider);
-    away.push({ kind: 'departed', provider: entry.provider, name: PROVIDERS[entry.provider].name, city: entry.city, left: entry.left });
+    away.push({ kind: 'departed', provider: entry.provider, name: PROVIDERS[entry.provider].name, city: entry.city, left: entry.left,
+      ...(entry.bikesStay ? { bikesStay: true } : {}) });
   }
   for (const entry of onBreak) {
     if (!PROVIDERS[entry.provider] || present.has(entry.provider) || listed.has(entry.provider)) continue;
@@ -513,12 +523,16 @@ export function notYetNotice(brands: readonly NotYetBrand[]): UiText | null {
   return brands.length > 2 ? { key: 'dock.notYet.some' } : null;
 }
 
-/** "Bird has left Zürich.", of one; of two named, "… have left this area."; of more not; null of none. */
+/**
+ * "Bird has left Zürich.", of one; of two named, "… have left this area."; of more not; null of none. Where one of them
+ * still rents bikes, as Dott in Bruxelles, "… no longer rents scooters in Bruxelles.", which is true of them all.
+ */
 export function departedNotice(away: readonly ProviderAway[]): UiText | null {
   const departed = away.filter(entry => entry.kind === 'departed');
-  if (departed.length === 1) return { key: 'dock.departed.one', values: { name: departed[0].name, city: departed[0].city } };
-  if (departed.length === 2) return { key: 'dock.departed.two', values: { first: departed[0].name, second: departed[1].name } };
-  return departed.length > 2 ? { key: 'dock.departed.some' } : null;
+  const gone = departed.some(entry => entry.bikesStay) ? 'dock.departedScooters' : 'dock.departed';
+  if (departed.length === 1) return { key: `${gone}.one`, values: { name: departed[0].name, city: departed[0].city } };
+  if (departed.length === 2) return { key: `${gone}.two`, values: { first: departed[0].name, second: departed[1].name } };
+  return departed.length > 2 ? { key: `${gone}.some` } : null;
 }
 
 /** "ScootRadar no longer shows Ryde here.", of one or two named, of more not; null of none. */

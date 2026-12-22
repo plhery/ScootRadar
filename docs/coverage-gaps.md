@@ -2079,7 +2079,8 @@ for them.
   (`bolt_be_bruxelles`) should empty of scooters (2,412 on 21 December 2026,
   beside 2,178 e-bikes). Once it has, add it to
   [`data/departed-providers.json`](../data/departed-providers.json) with the
-  day its scooters went, and silence its "feed empty" alert, which fires three
+  day its scooters went and, as its e-bikes stay, `"bikesStay": true`, and
+  silence its "feed empty" alert, which fires three
   days later, until its month there ends; then do as for Dott (17 January,
   below). Dott's scooters went on 18 December.
 - **2 January 2027:** Ludwigsburg. The city's contracts with Dott and Zeus end

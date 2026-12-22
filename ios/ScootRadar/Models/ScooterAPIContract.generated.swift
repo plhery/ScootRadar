@@ -157,6 +157,7 @@ struct ScooterDepartedProviderPayload: Decodable, Sendable {
     let provider: String
     let city: String
     let left: String
+    let bikesStay: Bool?
 }
 
 struct ScooterProviderBreakPayload: Decodable, Sendable {

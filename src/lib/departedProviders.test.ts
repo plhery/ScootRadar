@@ -53,11 +53,27 @@ describe('the providers gone from a town', () => {
   });
 
   it('names Dott in Bruxelles, whose feed is still read for its e-bikes, from 18 December 2026, the day its scooters went', () => {
-    expect(departedProvidersForViewport(BRUXELLES, at('2026-12-21'))).toEqual([{ provider: 'dott', city: 'Bruxelles', left: '2026-12-18' }]);
+    expect(departedProvidersForViewport(BRUXELLES, at('2026-12-21')))
+      .toEqual([{ provider: 'dott', city: 'Bruxelles', left: '2026-12-18', bikesStay: true }]);
     expect(departedProvidersForViewport(BRUXELLES, at('2026-12-17'))).toEqual([]);
     expect(departedProvidersForViewport(BRUXELLES, Date.parse('2027-01-17T00:00:00Z'))).toEqual([]);
     // Its e-bikes stay: a view of bikes alone names nobody gone.
     expect(departedProvidersForViewport(BRUXELLES, at('2026-12-21'), new Set(['bike']))).toEqual([]);
+  });
+
+  it('says that Dott still rents bikes in Bruxelles, as Bolt will, and of no operator that left its town', () => {
+    expect(DEPARTED_AREAS.filter(area => area.bikesStay).map(area => area.id)).toEqual(['dott_be_bruxelles']);
+    expect(withUnsupported(answer(), BRUXELLES, undefined, at('2026-12-21')).meta.departed).toMatchObject([{ provider: 'dott', bikesStay: true }]);
+    for (const box of [ZURICH, ROME]) {
+      expect(withUnsupported(answer(), box, undefined, at('2026-12-15')).meta.departed![0]).not.toHaveProperty('bikesStay');
+    }
+    // Bolt from the ban on shared scooters of 1 January 2027, once its scooters are gone and listed so.
+    const bolt: DepartedArea = { ...DEPARTED_AREAS.find(area => area.id === 'dott_be_bruxelles')!, id: 'bolt_be_bruxelles', provider: 'bolt',
+      left: '2027-01-01' };
+    expect(departedProvidersForViewport(BRUXELLES, at('2027-01-02'), undefined, [...DEPARTED_AREAS, bolt])).toEqual([
+      { provider: 'bolt', city: 'Bruxelles', left: '2027-01-01', bikesStay: true },
+      { provider: 'dott', city: 'Bruxelles', left: '2026-12-18', bikesStay: true },
+    ]);
   });
 
   it('names the town nearest the view\'s centre where a view meets two', () => {

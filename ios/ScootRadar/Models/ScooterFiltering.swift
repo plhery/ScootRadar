@@ -436,9 +436,11 @@ struct ScooterAwayExplanation: Identifiable, Equatable, Sendable {
 
     var id: String { away.id }
 
-    /// "Bird has left Zürich", "Bird is on a seasonal break".
+    /// "Bird has left Zürich", "Dott no longer rents scooters in Bruxelles", "Bird is on a seasonal break".
     var title: String {
         switch away.reason {
+        case .departed(_, bikesStay: true):
+            String(format: String(localized: "%1$@ no longer rents scooters in %2$@"), away.provider.name, away.city)
         case .departed:
             String(format: String(localized: "%1$@ has left %2$@"), away.provider.name, away.city)
         case .onBreak:
@@ -452,7 +454,7 @@ struct ScooterAwayExplanation: Identifiable, Equatable, Sendable {
     var message: String {
         let name = away.provider.name
         switch away.reason {
-        case let .departed(left):
+        case let .departed(left, _):
             return String(
                 format: String(
                     localized: "%1$@ stopped renting scooters in %2$@ on %3$@. Its scooters are no longer on the streets here."

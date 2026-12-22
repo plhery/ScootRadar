@@ -11,6 +11,11 @@ emoji in place of a count, and a tap says why:
   [`data/departed-providers.json`](../data/departed-providers.json), each with
   the day it left, its bounds, and a source: the operator's notice, the press,
   or its own feed emptying. An area's id is the id of the feed read there.
+  An operator that took its scooters away but still rents bikes in the town,
+  as Dott in Brussels, has not left it: its area says `"bikesStay": true`, the
+  answer carries it, and the map says "Dott no longer rents scooters in
+  Bruxelles" and "No longer rents scooters here" instead. The apps say so from
+  the first builds after 22 December 2026; those before say it has left.
 - **☃️ On a seasonal break**: an operator whose scooters are away for the
   season in the town at the view's centre, from the catalogs' seasonal pauses
   (`seasonal` in the `data/*-scooter-feeds.json` catalogs) or a feed its operator closed for
@@ -40,7 +45,8 @@ none until riders update. The use counters are `departed_view`,
 
 Add an area under its provider in `data/departed-providers.json` with `left`
 (the day the scooters went, `YYYY-MM-DD`), `checked`, a `source` (https), the
-town's `bounds` (the feed's service area), and a short `note`. Its feed can
+town's `bounds` (the feed's service area), and a short `note`; and
+`"bikesStay": true` where the operator still rents bikes there. Its feed can
 leave the catalogs at once, as Bird's seven empty Italian and Spanish feeds
 did on 16 December 2026: the waving hand and `meta.departed` come from this
 file, not from the catalogs. Where the town then leaves the map's towns, as
