@@ -635,6 +635,7 @@ The alert rules:
 | ScootRadar collector stalled | no collection has finished for 5 minutes (Swiss feeds alone finish one every few seconds) |
 | ScootRadar feed stopped | a feed served more than half of the last 7 days has been expired for 10 minutes (15 for Voi Switzerland, as Sentry), by its cadence's rule; one alert per feed, but one for Voi's twelve feeds through NRW.Mobidrom, `germany:voi_de_nrw`, whose value is how many of them are expired: the platform stalls them together, three times in the week of 14 December 2026, when they fired up to 12 alerts at once (silence it on that feed label). Not in its seasonal pause, whose days count as served, so a feed that does not come back after its season is reported; nor under a night ban at all its service areas, until 30 minutes after it, as Sentry (the ban holds the feed out for 20 minutes after it ends, then the rule waits its 10). |
 | ScootRadar feed empty | a feed, or a town read in groups, has listed no available scooter for 3 days, outside its seasonal pause (see [Empty feeds](#empty-feeds)); a warning, grouped by provider |
+| ScootRadar fleet dropped | of the feeds that answered an hour ago and still do, a provider lists at least 40% fewer scooters than an hour before, from 500 or more, for 25 minutes; one alert per provider, a warning in Grafana only. Several at once is a failure of the mobile networks, not ours (see [Fleets that fall together](#fleets-that-fall-together)) |
 | ScootRadar feed discovery stale | no successful discovery for 2 hours |
 | ScootRadar source changed shape | a reader of a docked share's own station list that is not a GBFS feed (Malmö by bike's, Le Vélo par TBM's, NS's list of OV-fiets' locations) did not know the shape of its answer twice or more in an hour, for 10 minutes (`scootradar_source_shape_errors_total`); one alert per reader, a warning in Grafana only. The source changed without a word: read it by hand, mend the reader and its saved sample, deploy the cache |
 | ScootRadar Whoosh ride area past its bounds | a Whoosh region's ride area reaches past its reviewed bounds, for 10 minutes (the last `scootradar_whoosh_ride_area_overshoot_meters` within 36 hours over 0, so that a restart, which clears the gauge until the region's next daily sweep, does not end it); one alert per feed, a warning in Grafana only. It ends at the first sweep within the bounds, up to a day after the fix. Up to 1 km the feed still serves, without the strip beyond; further, the sweep fails and "feed stopped" follows. Read the envelope from `whoosh_area_crosses_coverage`, move the bound in the feed's catalog, deploy the cache ([Whoosh](whoosh-app-map.md)) |
@@ -798,6 +799,19 @@ account hold, and the scooters return gradually. A sweep that misses a part fail
 keeps the last one, so a part never stands for the whole. A group of Lime's map that
 nobody looks at is read once in 72 hours, so it may show the outage's count for days:
 Athens and Bergen did until someone looked, the next morning.
+
+"Fleet dropped" (since 22 December 2026) reports a provider that lists 40% fewer
+scooters than an hour before, one alert each, so such a failure shows as several at once.
+It compares the same feeds at both times, those that answered at both: a feed that
+expires is the feed-stopped alert's, and a retired or new one is no fall. Feeds in their
+seasonal pause or their night ban are left out. It waits 25 minutes, longer than the 20
+between two collections of an idle feed, so one odd answer does not fire it. Replayed
+over the 15 days to 22 December, it fires four times, all on the 21st: Luup, Ryde, Pony
+and Moin, while Veo's and Yoio's falls came back above 60% within 20 minutes. In every
+other hour of those days no provider of 500 scooters lost more than 11%, and leaving the
+paused and banned feeds in changed nothing. It does not see a slower fall, as Bolt's in
+Zürich that day, nor one town's among many, and it ends about an hour after the fall,
+whether or not the scooters are back: look in the alert's history in Grafana.
 
 ## Scraping
 
