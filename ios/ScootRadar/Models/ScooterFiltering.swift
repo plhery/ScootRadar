@@ -305,7 +305,7 @@ struct ScooterProviderEntry: Identifiable, Equatable, Sendable {
     let isSelected: Bool
     /// A feed of the provider failed and the map holds none of its scooters in view:
     /// dashed and never selected, with a warning icon in the dock and
-    /// "Not sharing data right now" in the filter sheet.
+    /// "No data right now" in the filter sheet.
     let isDown: Bool
     /// Its scooters drawn faded in view where they were last seen, counted apart; nil without any.
     var faded: Faded? = nil
@@ -357,9 +357,9 @@ struct ScooterProviderEntry: Identifiable, Equatable, Sendable {
         }
     }
 
-    /// "Bird: not sharing data right now", the accessibility label of a down chip.
+    /// "Bird: no data right now", the accessibility label of a down chip.
     var downLabel: String {
-        String(format: String(localized: "%@: not sharing data right now"), provider.name)
+        String(format: String(localized: "%@: no data right now"), provider.name)
     }
 
     /// The entry of a provider ScootRadar no longer shows here: nothing counted, nothing to filter.

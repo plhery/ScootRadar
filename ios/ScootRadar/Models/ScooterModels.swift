@@ -2874,20 +2874,20 @@ enum ScooterDockNotice: Hashable, Identifiable, Sendable {
                 )
             }
         case let .providersDown(providers) where providers.count == 1:
-            String(format: String(localized: "%@ isn’t sharing data right now."), providers[0].name)
+            String(format: String(localized: "No data from %@ right now."), providers[0].name)
         case let .providersDown(providers) where providers.count == 2:
             String(
-                format: String(localized: "%1$@ and %2$@ aren’t sharing data right now."),
+                format: String(localized: "No data from %1$@ or %2$@ right now."),
                 providers[0].name,
                 providers[1].name
             )
         case let .providersDown(providers):
             String(
-                format: String(localized: "%lld providers aren’t sharing data right now."),
+                format: String(localized: "No data from %lld providers right now."),
                 Int64(providers.count)
             )
         case .someProvidersDown:
-            String(localized: "Some providers aren’t sharing data right now.")
+            String(localized: "No data from some providers right now.")
         case let .providersUnsupported(providers) where providers.count == 1:
             String(format: String(localized: "ScootRadar no longer shows %@ here."), providers[0].name)
         case let .providersUnsupported(providers) where providers.count == 2:

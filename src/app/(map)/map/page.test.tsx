@@ -1679,7 +1679,7 @@ it('tells the filters what the map will show, what each provider has in view and
   expect(filters()).toEqual({ show: null, counts: {}, down: [], active: false });
   await act(async () => vi.advanceTimersByTimeAsync(180));
   expect(filters()).toEqual({ show: 2, counts: { lime: 1, voi: 1 }, down: ['dott'], active: false });
-  expect(screen.getByText('Dott isn’t sharing data right now.')).toBeVisible();
+  expect(screen.getByText('No data from Dott right now.')).toBeVisible();
 
   // Counts follow the range minimum and ignore the provider choice, so each row says what it would add.
   // Voi's only scooter, at 40% of the 10 km of an app the answer gives no figure for, is now hidden by the
@@ -1688,7 +1688,7 @@ it('tells the filters what the map will show, what each provider has in view and
   expect(filters()).toEqual({ show: 1, counts: { lime: 1 }, down: ['dott'], active: true });
   fireEvent.click(screen.getByRole('button', { name: 'Lime in the filters' }));
   expect(filters()).toEqual({ show: 0, counts: { lime: 1 }, down: ['dott'], active: true });
-  expect(screen.queryByRole('button', { name: 'Voi: not sharing data right now' })).not.toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'Voi: no data right now' })).not.toBeInTheDocument();
 });
 
 it('lists the providers of each type apart with Both chosen, and hides one app\'s bikes and keeps its scooters (Desk [552])', async () => {
@@ -1753,7 +1753,7 @@ it('names no provider as not sharing data while city totals are shown', async ()
   await act(async () => vi.advanceTimersByTimeAsync(180));
   expect(screen.getByText('City totals · refreshed hourly')).toBeVisible();
   expect(JSON.parse(screen.getByTestId('filters').textContent!)).toMatchObject({ counts: { lime: 100 }, down: [] });
-  expect(screen.queryByText(/sharing data right now/)).not.toBeInTheDocument();
+  expect(screen.queryByText(/No data from/)).not.toBeInTheDocument();
   expect(document.querySelector('.chip-down')).toBeNull();
 });
 
@@ -1777,7 +1777,7 @@ it('names no provider as not sharing data from what was loaded for another view'
   expect(down()).toEqual([]);
   await act(async () => vi.advanceTimersByTimeAsync(180));
   expect(down()).toEqual([]);
-  expect(screen.queryByText('Dott isn’t sharing data right now.')).not.toBeInTheDocument();
+  expect(screen.queryByText('No data from Dott right now.')).not.toBeInTheDocument();
   expect(document.querySelector('.chip-down')).toBeNull();
 });
 
@@ -1795,9 +1795,9 @@ it('keeps naming a provider that is not sharing data while a move within the sam
   };
   await act(async () => vi.advanceTimersByTimeAsync(180));
   expect(down()).toEqual(['dott']);
-  const notice = screen.getByText('Dott isn’t sharing data right now.');
+  const notice = screen.getByText('No data from Dott right now.');
   const chip = document.querySelector('.chip-down');
-  expect(chip).toHaveAccessibleName('Dott: not sharing data right now');
+  expect(chip).toHaveAccessibleName('Dott: no data right now');
 
   // Dragged north by half a screen: past what was loaded, so a load starts, and its answer takes a while.
   fetcher.mockImplementation(() => new Promise<Response>(resolve => { answer = resolve; }));
@@ -1805,16 +1805,16 @@ it('keeps naming a provider that is not sharing data while a move within the sam
   expect(fetcher).toHaveBeenCalledTimes(1);
   // Nothing in the dock moved: the same line and the same dashed chip, not new ones.
   expect(down()).toEqual(['dott']);
-  expect(screen.getByText('Dott isn’t sharing data right now.')).toBe(notice);
+  expect(screen.getByText('No data from Dott right now.')).toBe(notice);
   expect(document.querySelector('.chip-down')).toBe(chip);
   await act(async () => vi.advanceTimersByTimeAsync(180));
   expect(fetcher).toHaveBeenCalledTimes(2);
   expect(down()).toEqual(['dott']);
-  expect(screen.getByText('Dott isn’t sharing data right now.')).toBe(notice);
+  expect(screen.getByText('No data from Dott right now.')).toBe(notice);
   // The answer decides: here Dott is sharing again.
   await act(async () => { answer(Response.json(response())); await vi.advanceTimersByTimeAsync(0); });
   expect(down()).toEqual([]);
-  expect(screen.queryByText('Dott isn’t sharing data right now.')).toBeNull();
+  expect(screen.queryByText('No data from Dott right now.')).toBeNull();
   expect(document.querySelector('.chip-down')).toBeNull();
 });
 
@@ -1835,7 +1835,7 @@ it('names no provider as not sharing data during the load that follows a jump to
   expect(down()).toEqual([]);
   await act(async () => vi.advanceTimersByTimeAsync(180));
   expect(down()).toEqual([]);
-  expect(screen.queryByText('Voi isn’t sharing data right now.')).toBeNull();
+  expect(screen.queryByText('No data from Voi right now.')).toBeNull();
   expect(document.querySelector('.chip-down')).toBeNull();
 });
 

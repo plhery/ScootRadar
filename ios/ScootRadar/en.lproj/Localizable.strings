@@ -135,11 +135,11 @@
 "%1$@ at %2$@" = "%1$@ at %2$@";
 "May have moved since" = "May have moved since";
 "May have moved · new positions on the way" = "May have moved · new positions on the way";
-"%@ isn’t sharing data right now." = "%@ isn’t sharing data right now.";
-"%1$@ and %2$@ aren’t sharing data right now." = "%1$@ and %2$@ aren’t sharing data right now.";
-"%lld providers aren’t sharing data right now." = "%lld providers aren’t sharing data right now.";
-"Some providers aren’t sharing data right now." = "Some providers aren’t sharing data right now.";
-"%@: not sharing data right now" = "%@: not sharing data right now";
+"No data from %@ right now." = "No data from %@ right now.";
+"No data from %1$@ or %2$@ right now." = "No data from %1$@ or %2$@ right now.";
+"No data from %lld providers right now." = "No data from %lld providers right now.";
+"No data from some providers right now." = "No data from some providers right now.";
+"%@: no data right now" = "%@: no data right now";
 "%@: no longer shown here" = "%@: no longer shown here";
 "No longer shown here" = "No longer shown here";
 "%@ isn’t shown here" = "%@ isn’t shown here";
@@ -242,7 +242,7 @@
 
 /* UX alignment: filters sheet */
 "Reset" = "Reset";
-"Not sharing data right now" = "Not sharing data right now";
+"No data right now" = "No data right now";
 "Show 0 scooters" = "Show 0 scooters";
 "Show 1 scooter" = "Show 1 scooter";
 "Show %lld scooters" = "Show %lld scooters";

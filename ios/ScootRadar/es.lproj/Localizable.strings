@@ -135,11 +135,11 @@
 "%1$@ at %2$@" = "el %1$@ a las %2$@";
 "May have moved since" = "Puede haberse movido";
 "May have moved · new positions on the way" = "Puede haberse movido · nuevas posiciones en camino";
-"%@ isn’t sharing data right now." = "%@ no comparte datos ahora mismo.";
-"%1$@ and %2$@ aren’t sharing data right now." = "%1$@ y %2$@ no comparten datos ahora mismo.";
-"%lld providers aren’t sharing data right now." = "%lld operadores no comparten datos ahora mismo.";
-"Some providers aren’t sharing data right now." = "Algunos operadores no comparten datos ahora mismo.";
-"%@: not sharing data right now" = "%@: no comparte datos ahora mismo";
+"No data from %@ right now." = "Sin datos de %@ ahora mismo.";
+"No data from %1$@ or %2$@ right now." = "Sin datos de %1$@ y %2$@ ahora mismo.";
+"No data from %lld providers right now." = "Sin datos de %lld operadores ahora mismo.";
+"No data from some providers right now." = "Sin datos de algunos operadores ahora mismo.";
+"%@: no data right now" = "%@: sin datos ahora mismo";
 "%@: no longer shown here" = "%@: ya no se muestra aquí";
 "No longer shown here" = "Ya no se muestra aquí";
 "%@ isn’t shown here" = "%@ no se muestra aquí";
@@ -242,7 +242,7 @@
 
 /* UX alignment: filters sheet */
 "Reset" = "Restablecer";
-"Not sharing data right now" = "No comparte datos ahora mismo";
+"No data right now" = "Sin datos ahora mismo";
 "Show 0 scooters" = "Mostrar 0 patinetes";
 "Show 1 scooter" = "Mostrar 1 patinete";
 "Show %lld scooters" = "Mostrar %lld patinetes";

@@ -170,7 +170,7 @@ class FiltersAccessibilityTest {
         for ((label, state) in listOf(
             "Lime, 12 scooters" to "Shown",
             "Bolt, one scooter" to "Hidden",
-            "Dott: not sharing data right now" to "Shown",
+            "Dott: no data right now" to "Shown",
         )) {
             // As TalkBack is given it: the row merged, and what it clears gone.
             val row = compose.onNodeWithContentDescription(label).fetchSemanticsNode()
@@ -409,6 +409,6 @@ class FiltersAccessibilityTest {
         }
         assertEquals(null, row("All providers, 0 scooters").config[SemanticsActions.OnClick].label)
         assertEquals("show only this provider", row("Lime, 12 scooters").config[SemanticsActions.OnClick].label)
-        assertEquals("show only this provider", row("Dott: not sharing data right now").config.getOrNull(SemanticsActions.OnClick)?.label)
+        assertEquals("show only this provider", row("Dott: no data right now").config.getOrNull(SemanticsActions.OnClick)?.label)
     }
 }

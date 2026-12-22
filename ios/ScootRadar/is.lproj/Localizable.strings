@@ -135,11 +135,11 @@
 "%1$@ at %2$@" = "%1$@ kl. %2$@";
 "May have moved since" = "Gæti hafa færst síðan";
 "May have moved · new positions on the way" = "Gæti hafa færst · nýjar staðsetningar á leiðinni";
-"%@ isn’t sharing data right now." = "%@ deilir ekki gögnum eins og er.";
-"%1$@ and %2$@ aren’t sharing data right now." = "%1$@ og %2$@ deila ekki gögnum eins og er.";
-"%lld providers aren’t sharing data right now." = "%lld fyrirtæki deila ekki gögnum eins og er.";
-"Some providers aren’t sharing data right now." = "Sum fyrirtæki deila ekki gögnum eins og er.";
-"%@: not sharing data right now" = "%@: deilir ekki gögnum eins og er";
+"No data from %@ right now." = "Engin gögn frá %@ eins og er.";
+"No data from %1$@ or %2$@ right now." = "Engin gögn frá %1$@ og %2$@ eins og er.";
+"No data from %lld providers right now." = "Engin gögn frá %lld fyrirtækjum eins og er.";
+"No data from some providers right now." = "Engin gögn frá sumum fyrirtækjum eins og er.";
+"%@: no data right now" = "%@: engin gögn eins og er";
 "%@: no longer shown here" = "%@: ekki lengur sýnt hér";
 "No longer shown here" = "Ekki lengur sýnt hér";
 "%@ isn’t shown here" = "%@ er ekki sýnt hér";
@@ -242,7 +242,7 @@
 
 /* UX alignment: filters sheet */
 "Reset" = "Endurstilla";
-"Not sharing data right now" = "Deilir ekki gögnum eins og er";
+"No data right now" = "Engin gögn eins og er";
 "Show 0 scooters" = "Sýna rafskútur (0)";
 "Show 1 scooter" = "Sýna rafskútu (1)";
 "Show %lld scooters" = "Sýna rafskútur (%lld)";

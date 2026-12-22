@@ -95,7 +95,11 @@ export function providerHealth({ meta, viewportProviders, inView }: {
   };
 }
 
-/** The dock notice for providers that are not sharing data; null when all of them are. */
+/**
+ * The dock notice for providers whose data is missing; null when none's is. "No data from Lime right now.", and not that
+ * Lime isn't sharing it, as it said until 22 December 2026: a feed fails as often because the operator limits how much
+ * we may ask (Lime's and Voi's HTTP 429), and the answer names the feed, not the cause.
+ */
 export function providersDownNotice({ down, unknown }: ProviderHealth): UiText | null {
   const names = down.map(key => PROVIDERS[key].name);
   if (names.length === 1) return { key: 'dock.down.one', values: { name: names[0] } };

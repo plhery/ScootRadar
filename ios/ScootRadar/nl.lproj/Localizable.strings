@@ -135,11 +135,11 @@
 "%1$@ at %2$@" = "%1$@ om %2$@";
 "May have moved since" = "Kan sindsdien verplaatst zijn";
 "May have moved · new positions on the way" = "Kan verplaatst zijn · nieuwe posities onderweg";
-"%@ isn’t sharing data right now." = "%@ deelt nu geen data.";
-"%1$@ and %2$@ aren’t sharing data right now." = "%1$@ en %2$@ delen nu geen data.";
-"%lld providers aren’t sharing data right now." = "%lld aanbieders delen nu geen data.";
-"Some providers aren’t sharing data right now." = "Sommige aanbieders delen nu geen data.";
-"%@: not sharing data right now" = "%@: deelt nu geen data";
+"No data from %@ right now." = "Op dit moment geen data van %@.";
+"No data from %1$@ or %2$@ right now." = "Op dit moment geen data van %1$@ en %2$@.";
+"No data from %lld providers right now." = "Op dit moment geen data van %lld aanbieders.";
+"No data from some providers right now." = "Op dit moment geen data van sommige aanbieders.";
+"%@: no data right now" = "%@: op dit moment geen data";
 "%@: no longer shown here" = "%@: hier niet meer getoond";
 "No longer shown here" = "Hier niet meer getoond";
 "%@ isn’t shown here" = "%@ wordt hier niet getoond";
@@ -242,7 +242,7 @@
 
 /* UX alignment: filters sheet */
 "Reset" = "Wissen";
-"Not sharing data right now" = "Deelt nu geen data";
+"No data right now" = "Op dit moment geen data";
 "Show 0 scooters" = "0 deelsteps tonen";
 "Show 1 scooter" = "1 deelstep tonen";
 "Show %lld scooters" = "%lld deelsteps tonen";

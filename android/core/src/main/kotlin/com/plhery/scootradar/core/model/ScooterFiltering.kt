@@ -260,7 +260,7 @@ data class ScooterProviderEntry(
     val isSelected: Boolean,
     /**
      * A feed of the provider failed and the map holds none of its scooters in view: dashed and never
-     * selected, with a warning icon in the dock and "Not sharing data right now" in the filter sheet.
+     * selected, with a warning icon in the dock and "No data right now" in the filter sheet.
      */
     val isDown: Boolean,
     /**
@@ -288,8 +288,8 @@ data class ScooterProviderEntry(
     /** Greyed and no filter, of a provider no longer shown here or away: nothing to count, choose or call down. */
     val isUnshown: Boolean get() = isUnsupported || away != null
 
-    /** "Bird: not sharing data right now", the accessibility label of a down chip. */
-    val downLabel: String get() = stringFormat(localized("%@: not sharing data right now"), provider.displayName)
+    /** "Bird: no data right now", the accessibility label of a down chip. */
+    val downLabel: String get() = stringFormat(localized("%@: no data right now"), provider.displayName)
 
     /** "Ryde: no longer shown here", the accessibility label of the chip or the row of a provider no longer shown here. */
     val unsupportedLabel: String get() = stringFormat(localized("%@: no longer shown here"), provider.displayName)

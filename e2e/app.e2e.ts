@@ -650,13 +650,13 @@ test('a provider that is not sharing data comes first among the providers, dashe
   });
   await page.goto('/map?origin=47.3769,8.5417');
   await expect(page.locator('.scooter-marker')).toHaveCount(2);
-  await expect(page.getByText('Dott isn’t sharing data right now.')).toBeVisible();
+  await expect(page.getByText('No data from Dott right now.')).toBeVisible();
   const desktop = await desktopLayout(page);
   // The chips of a phone start with "All"; the legend of a desktop has a row for each provider only.
   const chips = page.getByRole('group', { name: 'Filter scooters by provider' }).getByRole('button');
   const first = desktop ? 0 : 1;
   if (!desktop) await expect(chips.nth(0)).toHaveAccessibleName('All providers, 2. Show all.');
-  await expect(chips.nth(first)).toHaveAccessibleName('Dott: not sharing data right now');
+  await expect(chips.nth(first)).toHaveAccessibleName('Dott: no data right now');
   // Dashed: the outline of the chip, or the circle where the row of the legend would have its check.
   const dashed = desktop ? chips.nth(first).locator('.legend-check') : chips.nth(first);
   expect(await dashed.evaluate(element => getComputedStyle(element).borderTopStyle)).toBe('dashed');
@@ -673,8 +673,8 @@ test('a provider that is not sharing data comes first among the providers, dashe
   // The filters say the same instead of a count, and keep the provider a choice.
   await page.getByRole('button', { name: 'Filters', exact: true }).click();
   const filters = page.getByRole('dialog', { name: 'Filters', exact: true });
-  const dott = filters.getByRole('button', { name: 'Dott: not sharing data right now' });
-  await expect(dott).toContainText('Not sharing data right now');
+  const dott = filters.getByRole('button', { name: 'Dott: no data right now' });
+  await expect(dott).toContainText('No data right now');
   await expect(dott.locator('.provider-count')).toHaveCount(0);
   await expect(dott).toHaveAttribute('aria-pressed', 'true');
   const circle = () => dott.locator('.provider-check').evaluate(element => getComputedStyle(element).borderTopStyle);
@@ -708,18 +708,18 @@ test('one failed feed does not make a provider look down beside its scooters, an
   await page.goto('/map');
   await expect(page.getByText('City totals · refreshed hourly')).toBeVisible();
   await expect(providers.getByRole('button', { name: 'Voi, 0. Shown.' })).toBeVisible();
-  await expect(page.getByText(/sharing data right now/)).toHaveCount(0);
+  await expect(page.getByText(/No data from/)).toHaveCount(0);
   await expect(page.locator('.chip-down, .legend-down')).toHaveCount(0);
   await page.getByRole('button', { name: 'Filters', exact: true }).click();
   await expect(filters.getByRole('button', { name: 'Voi, 0. Shown.' })).toBeVisible();
   await expect(filters.locator('.provider-down')).toHaveCount(0);
-  await expect(filters.getByText('Not sharing data right now')).toHaveCount(0);
+  await expect(filters.getByText('No data right now')).toHaveCount(0);
 
   // In the street: Voi shows nothing and is named; Bird is counted like the others.
   await page.goto('/map?origin=47.3769,8.5417');
   await expect(page.locator('.scooter-marker')).toHaveCount(3);
-  await expect(page.getByText('Voi isn’t sharing data right now.')).toBeVisible();
-  await expect(providers.getByRole('button', { name: 'Voi: not sharing data right now' })).toBeVisible();
+  await expect(page.getByText('No data from Voi right now.')).toBeVisible();
+  await expect(providers.getByRole('button', { name: 'Voi: no data right now' })).toBeVisible();
   await expect(providers.getByRole('button', { name: 'Bird, 1. Shown.' })).toBeVisible();
   await expect(page.locator('.chip-down, .legend-down')).toHaveCount(1);
   await page.getByRole('button', { name: 'Filters', exact: true }).click();

@@ -60,8 +60,8 @@ or [F-Droid](#android-app) for Android.
   before ending a ride.
 - **Then what?** One tap opens the provider's own app, where you unlock and pay
   as usual. Opening it doesn't reserve the scooter.
-- **What if something's off?** The map says so in plain words: a provider that
-  isn't sharing data, positions that are out of date, a town whose scooters are
+- **What if something's off?** The map says so in plain words: a provider we have
+  no data from, positions that are out of date, a town whose scooters are
   away for the winter, or an area with no data and the closest cities that have
   it.
 

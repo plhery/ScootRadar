@@ -276,8 +276,8 @@ describe('ControlSheet filters', () => {
   it('says that a provider is not sharing data instead of counting it, and keeps it a choice', () => {
     const { props } = renderSheet({ downProviders: ['bird'] });
     const [bolt, bird, dott, lime] = providerRows();
-    expect(bird).toHaveAccessibleName('Bird: not sharing data right now');
-    expect(bird).toHaveTextContent('Not sharing data right now');
+    expect(bird).toHaveAccessibleName('Bird: no data right now');
+    expect(bird).toHaveTextContent('No data right now');
     expect(bird.querySelector('.provider-count')).toBeNull();
     // Chosen, but nothing to promise: the circle is dashed and has no check.
     expect(bird).toHaveClass('provider-down');

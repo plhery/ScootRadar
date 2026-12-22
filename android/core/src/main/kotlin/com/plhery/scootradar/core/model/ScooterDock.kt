@@ -448,15 +448,15 @@ sealed interface ScooterDockNotice {
                 )
             }
             is ProvidersDown -> when (providers.size) {
-                1 -> stringFormat(localized("%@ isn’t sharing data right now."), providers[0].displayName)
+                1 -> stringFormat(localized("No data from %@ right now."), providers[0].displayName)
                 2 -> stringFormat(
-                    localized("%1\$@ and %2\$@ aren’t sharing data right now."),
+                    localized("No data from %1\$@ or %2\$@ right now."),
                     providers[0].displayName,
                     providers[1].displayName,
                 )
-                else -> stringFormat(localized("%lld providers aren’t sharing data right now."), providers.size.toLong())
+                else -> stringFormat(localized("No data from %lld providers right now."), providers.size.toLong())
             }
-            SomeProvidersDown -> localized("Some providers aren’t sharing data right now.")
+            SomeProvidersDown -> localized("No data from some providers right now.")
             is Unsupported -> when (providers.size) {
                 1 -> stringFormat(localized("ScootRadar no longer shows %@ here."), providers[0].displayName)
                 2 -> stringFormat(

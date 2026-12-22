@@ -2942,7 +2942,7 @@ struct ScooterFilterSheet: View {
                         .font(.body.weight(.medium))
                         .foregroundStyle(entry.isDown ? ScooterPalette.secondaryText : Color.primary)
                     if entry.isDown {
-                        Text("Not sharing data right now")
+                        Text("No data right now")
                             .font(.caption)
                             .foregroundStyle(ScooterPalette.warning)
                     } else if countUnderName {

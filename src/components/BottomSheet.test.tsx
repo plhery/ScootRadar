@@ -274,14 +274,14 @@ describe('BottomSheet', () => {
   it('names a provider that is not sharing data, calmly, and draws its chip dashed after All', () => {
     renderSheet({ dock: dock({ meta: meta({ partial: true, failedSources: ['national:bird_zurich'] }) }) });
 
-    const notice = screen.getByText('Bird isn’t sharing data right now.');
+    const notice = screen.getByText('No data from Bird right now.');
     expect(notice.closest('[role="status"]')).toHaveClass('dock-notes');
-    const chip = screen.getByRole('button', { name: 'Bird: not sharing data right now' });
+    const chip = screen.getByRole('button', { name: 'Bird: no data right now' });
     expect(chip).toHaveClass('chip-down');
     expect(chip).not.toHaveClass('chip-selected');
     expect(chip.querySelector('.chip-warning')).toBeInTheDocument();
     expect(chip.querySelector('.chip-count')).not.toBeInTheDocument();
-    expect(chipNames().slice(0, 2)).toEqual(['All providers, 5. Show all.', 'Bird: not sharing data right now']);
+    expect(chipNames().slice(0, 2)).toEqual(['All providers, 5. Show all.', 'Bird: no data right now']);
   });
 
   it('lists the other notices one line each', () => {
@@ -292,7 +292,7 @@ describe('BottomSheet', () => {
 
     const notes = [...document.querySelectorAll('.dock-notes .dock-note')].map(note => note.textContent);
     expect(notes).toEqual([
-      'Bird and Hopp aren’t sharing data right now.',
+      'No data from Bird or Hopp right now.',
       expect.stringMatching(/^Showing 2[’']000 of 5[’']412 — zoom in to see all$/),
       'Parking bays may be out of date',
     ]);
@@ -393,7 +393,7 @@ describe('BottomSheet', () => {
     sheet.update({ dock: dock({ failure: 'timeout', meta: meta({ failedSources: ['national:bird_zurich'] }) }) });
     expect(screen.getAllByRole('status')).toEqual([status, notes, hint]);
     expect(status).toHaveTextContent(`Couldn’t refresh · showing ${SHOWING}`);
-    expect(notes).toHaveTextContent('Bird isn’t sharing data right now.');
+    expect(notes).toHaveTextContent('No data from Bird right now.');
     expect(hint).toBeEmptyDOMElement();
 
     // The area turns out to be empty.
@@ -706,9 +706,9 @@ describe('BottomSheet', () => {
     it('puts a provider that is not sharing data first, with a warning in place of its count and no check', () => {
       renderSheet({ desktop: true, dock: dock({ meta: meta({ partial: true, failedSources: ['national:bird_zurich'] }) }) });
 
-      expect(screen.getByText('Bird isn’t sharing data right now.')).toBeVisible();
-      expect(chipNames()[0]).toBe('Bird: not sharing data right now');
-      const bird = screen.getByRole('button', { name: 'Bird: not sharing data right now' });
+      expect(screen.getByText('No data from Bird right now.')).toBeVisible();
+      expect(chipNames()[0]).toBe('Bird: no data right now');
+      const bird = screen.getByRole('button', { name: 'Bird: no data right now' });
       expect(bird).toHaveClass('legend-down');
       expect(bird.querySelector('.chip-warning')).toBeInTheDocument();
       expect(bird.querySelector('.legend-count')).not.toBeInTheDocument();

@@ -135,11 +135,11 @@
 "%1$@ at %2$@" = "%1$@ kl. %2$@";
 "May have moved since" = "Kan ha flyttet seg siden";
 "May have moved · new positions on the way" = "Kan ha flyttet seg · nye posisjoner er på vei";
-"%@ isn’t sharing data right now." = "%@ deler ikke data akkurat nå.";
-"%1$@ and %2$@ aren’t sharing data right now." = "%1$@ og %2$@ deler ikke data akkurat nå.";
-"%lld providers aren’t sharing data right now." = "%lld operatører deler ikke data akkurat nå.";
-"Some providers aren’t sharing data right now." = "Noen operatører deler ikke data akkurat nå.";
-"%@: not sharing data right now" = "%@: deler ikke data akkurat nå";
+"No data from %@ right now." = "Ingen data fra %@ akkurat nå.";
+"No data from %1$@ or %2$@ right now." = "Ingen data fra %1$@ og %2$@ akkurat nå.";
+"No data from %lld providers right now." = "Ingen data fra %lld operatører akkurat nå.";
+"No data from some providers right now." = "Ingen data fra enkelte operatører akkurat nå.";
+"%@: no data right now" = "%@: ingen data akkurat nå";
 "%@: no longer shown here" = "%@: vises ikke lenger her";
 "No longer shown here" = "Vises ikke lenger her";
 "%@ isn’t shown here" = "%@ vises ikke her";
@@ -242,7 +242,7 @@
 
 /* UX alignment: filters sheet */
 "Reset" = "Tilbakestill";
-"Not sharing data right now" = "Deler ikke data akkurat nå";
+"No data right now" = "Ingen data akkurat nå";
 "Show 0 scooters" = "Vis 0 elsparkesykler";
 "Show 1 scooter" = "Vis 1 elsparkesykkel";
 "Show %lld scooters" = "Vis %lld elsparkesykler";

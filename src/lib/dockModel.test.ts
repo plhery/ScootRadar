@@ -362,6 +362,15 @@ describe('dock notices', () => {
     expect(summary({ viewportCenter: oslo, curfews: [], now: night, lastUpdated: night - 30_000 }).notices).toEqual([]);
   });
 
+  it('says that there is no data from a provider, in no language that it doesn\'t share it: the reason may be our own limit', () => {
+    const says = Object.fromEntries(SUPPORTED_LOCALES.map(locale => [locale, translate(locale, 'dock.down.one', { name: 'Lime' })]));
+    expect(says).toEqual({
+      en: 'No data from Lime right now.', de: 'Zurzeit keine Daten von Lime.', fr: 'Pas de données Lime pour le moment.',
+      it: 'Nessun dato da Lime al momento.', nb: 'Ingen data fra Lime akkurat nå.', nl: 'Op dit moment geen data van Lime.',
+      pt: 'Sem dados de Lime de momento.', es: 'Sin datos de Lime ahora mismo.', is: 'Engin gögn frá Lime eins og er.',
+    });
+  });
+
   it('names providers that are not sharing data and have nothing in view', () => {
     const failed = (...failedSources: string[]) => summary({
       meta: meta({ partial: true, failedSources }),

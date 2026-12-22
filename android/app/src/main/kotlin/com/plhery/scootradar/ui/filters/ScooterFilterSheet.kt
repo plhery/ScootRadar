@@ -603,7 +603,7 @@ private fun ProviderRow(entry: ScooterProviderEntry, kinds: ScooterVehicleKinds,
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
             Text(title, style = ScootType.body.weight(IosWeight.medium), color = if (entry.isDown) colors.secondaryText else colors.label)
             if (entry.isDown) {
-                Text(localized("Not sharing data right now"), style = ScootType.caption, color = colors.warning)
+                Text(localized("No data right now"), style = ScootType.caption, color = colors.warning)
             } else if (countUnderName) {
                 ProviderCount(entry)
             }
