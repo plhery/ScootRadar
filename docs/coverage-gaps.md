@@ -2447,12 +2447,11 @@ hold none but paused feeds, and can end the same way.
   (`hoppy_gr_zakynthos`, none from 27 October). None publishes a season; the
   end follows from the visitors'. Hoppy Rijeka (`hoppy_hr_rijeka`, none from
   30 November) stays an empty town: it opened in September 2026 with 300
-  scooters, after the summer, and no source gives it a season. The "feed
-  empty" alerts were silenced in Grafana before the pause, until 15 March
-  (`6dc3aa51`) and 1 April 2027 (`3595b637`, `deaa9cfc`, `c6d4c9a8`), 08:00
-  UTC; Rijeka's alone is still needed. Their first day with scooters gives the
-  window's end; look for a notice from those still empty in May, and retire
-  them if the operator has left.
+  scooters, after the summer, and no source gives it a season; its "feed
+  empty" alert is silenced in Grafana until 1 April 2027 (`3595b637`), 08:00
+  UTC. The other four's silences ended with the pause. Their first day with
+  scooters gives the window's end; look for a notice from those still empty in
+  May, and retire them if the operator has left.
 - **15 March 2027:** Bird Vernon (`bird_ca_app_vernon`), paused from 19
   November 2026 until 15 March, Vancouver time (Desk [738]): Bird's daily
   sweep found 114 scooters on 17 November, 2 on the 19th and one or none
