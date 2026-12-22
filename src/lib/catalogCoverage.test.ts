@@ -4,7 +4,7 @@ import { SWISS_SCOOTER_AREAS } from '@/lib/feedCoverage';
 import { SWISS_WITHOUT_BIKES, SYSTEMS_WITHOUT_BIKES } from '@/generated/appBikes';
 import { REGIONAL_SCOOTER_SYSTEMS } from '@/lib/regionalScooterSystems';
 import type { VehicleKind } from '@/lib/vehicleKinds';
-import { appRentsBikes, providersForViewport, swissProvidersForViewport, townAt } from './catalogCoverage';
+import { appRentsBikes, feedRentsBikes, providersForViewport, swissProvidersForViewport, townAt } from './catalogCoverage';
 
 describe('townAt', () => {
   it('names the town whose box holds the point, the smallest where boxes overlap, towns of bikes alone too', () => {
@@ -83,6 +83,10 @@ describe('providersForViewport with bikes alone', () => {
     const bergen = REGIONAL_SCOOTER_SYSTEMS.filter(system => system.id.startsWith('lime_no_app_bergen'));
     expect(bergen.length).toBeGreaterThan(0);
     expect(bergen.some(appRentsBikes)).toBe(false);
+    // As the cache names them.
+    expect(bergen.some(system => feedRentsBikes({ id: `norway:${system.id}` }))).toBe(false);
+    expect(feedRentsBikes({ id: 'norway:voi_no_oslo' })).toBe(false);
+    expect(feedRentsBikes({ id: 'norway:ryde_no_baerum' })).toBe(true);
   });
 
   it('names feeds and Swiss towns of the catalogs only', () => {

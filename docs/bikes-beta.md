@@ -221,7 +221,9 @@ A Lime market goes by its own id, without the number of its refresh groups. An a
 is listed whatever the file says, and the feeds of bikes alone (`bikesOnly`) always are. Where no app of the town rents
 bikes, as in Bergen, the dock says "No bikes here right now", not that ScootRadar has no data there. The website reads
 the lists from `src/generated/appBikes.ts` (`appRentsBikes`, src/lib/catalogCoverage.ts), so does the cache for
-`meta.availableProviders`.
+`meta.availableProviders`. Nor does an answer for bikes alone wait for the feed of an app without bikes, or name it as
+failing (`withoutBikes`, src/lib/scooterSnapshots.ts): until 23 December 2026 Bergen said "Finding bikes…" and asked
+again every 3 seconds for as long as RideMovi's scooters were being read, 15 to 33 minutes at a time.
 
 The file was made on 22 December 2026 from the most bikes and the most scooters each feed listed in the 16 days that
 Prometheus keeps (`scootradar_feed_bikes`, `scootradar_feed_vehicles`), and from three things those can't tell. Lime's

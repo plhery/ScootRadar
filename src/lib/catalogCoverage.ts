@@ -3,8 +3,8 @@ import { PROVIDER_KEYS, SWISS_PROVIDER_KEYS } from '@/generated/providers';
 import type { CoveredCity } from '@/lib/coveredCities';
 import { SWISS_SCOOTER_AREAS } from '@/lib/feedCoverage';
 import { boundsCenter, boundsContainPoint, boundsIntersect } from '@/lib/geo';
-import { REGIONAL_BIKE_CITIES, REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_CITIES, REGIONAL_SCOOTER_SYSTEMS, serviceAreas,
-  type RegionalScooterSystem } from '@/lib/regionalScooterSystems';
+import { REGIONAL_BIKE_CITIES, REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_CITIES, REGIONAL_SCOOTER_SYSTEMS, isLimeGroupFeed,
+  serviceAreas, type RegionalScooterSystem } from '@/lib/regionalScooterSystems';
 import type { MapBounds } from '@/lib/types';
 import { wantsBikes, type VehicleKind } from '@/lib/vehicleKinds';
 
@@ -43,7 +43,7 @@ export function townAt(lat: number, lng: number): string | undefined {
 }
 
 /** Bikes chosen without scooters. */
-const bikesAlone = (kinds?: ReadonlySet<VehicleKind>) => wantsBikes(kinds) && !kinds!.has('scooter');
+export const bikesAlone = (kinds?: ReadonlySet<VehicleKind>) => wantsBikes(kinds) && !kinds!.has('scooter');
 
 /**
  * The Swiss operators in the view, from each town's own list (`providers` in data/swiss-scooter-areas.json): those of
@@ -80,6 +80,11 @@ const WITHOUT_BIKES: ReadonlySet<string> = new Set(SYSTEMS_WITHOUT_BIKES);
  */
 export const appRentsBikes = (system: Pick<RegionalScooterSystem, 'id' | 'limeMapTiles'>) =>
   !WITHOUT_BIKES.has(system.limeMapTiles ? system.id.replace(/_\d+$/, '') : system.id);
+/** The same of a feed as the cache names it, "norway:lime_no_app_bergen_012". True for Switzerland's national ones. */
+export const feedRentsBikes = (feed: { id: string }) => {
+  const id = feed.id.slice(feed.id.indexOf(':') + 1);
+  return !WITHOUT_BIKES.has(isLimeGroupFeed(feed) ? id.replace(/_\d+$/, '') : id);
+};
 const SCOOTER_SYSTEMS_WITH_BIKES = REGIONAL_SCOOTER_SYSTEMS.filter(appRentsBikes);
 
 // Independent of counts and saved filters: empty batteries or a temporary

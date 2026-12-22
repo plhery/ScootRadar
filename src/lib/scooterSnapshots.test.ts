@@ -1149,6 +1149,29 @@ describe('bikes beside scooters (docs/bikes-beta.md)', () => {
     expect(wide({ ...failing, vehicles: listed }, bikes).failedSources).toEqual([voi.id]);
   });
 
+  it('waits for no app that rents no bikes in the town, for a request for bikes alone, nor names it as failing', () => {
+    const minutes = (count: number) => count * 60_000;
+    const ask = (record: FeedSnapshot, vehicleKinds: ReadonlySet<'scooter' | 'bike'>, options = {}, zoom = 17) =>
+      querySnapshot(snapshot([mixed, record]), zoom === 17 ? { ...query, vehicleKinds }
+        : { ...query, bounds: { south: 45, west: 4, north: 46.5, east: 6 }, vehicleKinds }, zoom, now, options).meta;
+    // RideMovi's scooters in Bergen, 40 minutes old and being collected again, for 15 to 33 minutes; and a Lime group there.
+    for (const [id, provider] of [['norway:ridemovi_no_bergen', 'ridemovi'], ['norway:lime_no_app_bergen_012', 'lime']]) {
+      const old = feed({ id, source: 'norway', provider, vehicles: [{ ...vehicle('four'), provider }],
+        observedAt: now - minutes(40), collectedAt: now - minutes(40) });
+      const refreshing = { refreshing: new Set([id]) };
+      for (const record of [old, { ...old, vehicles: [] }, { ...old, kinds: ['scooter'] as const }] as FeedSnapshot[]) {
+        expect(ask(record, bikes, refreshing).refreshing).toBeUndefined();
+        expect(ask(record, both, refreshing).refreshing).toBe(true);
+        const failing = { ...record, failed: true, stale: true, attemptedAt: now };
+        expect(ask(failing, bikes)).toMatchObject({ partial: false, failedSources: [] });
+        expect(ask(failing, both).failedSources).toEqual([id]);
+        expect(ask(failing, bikes, {}, 8).failedSources).toEqual([]);
+      }
+      // One of its bikes there after all: it counts as any other.
+      expect(ask({ ...old, vehicles: [{ ...ebike('five'), provider }] }, bikes, refreshing).refreshing).toBe(true);
+    }
+  });
+
   it('gives a request for bikes alone the bays of the apps that rent bikes in the town, whatever their feeds list now', () => {
     const bays = (provider: string) => ({ locations: [{ id: `${provider}:bay`, name: 'Bay', provider, lat: 45.75, lng: 4.85, mandatory: true }],
       observedAt: now, stale: false });

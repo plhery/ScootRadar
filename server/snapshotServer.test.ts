@@ -399,7 +399,8 @@ describe('collection on demand', () => {
 
   it('has a view of bikes sweep its feeds for them, and at once those last swept for scooters alone', async () => {
     const now = Date.now();
-    const feeds = [feed('france:dott_fr_lyon', lyon, now, { kinds: ['scooter'], collectionMs: 500 }), feed('france:dott_fr_paris', paris, now)];
+    // An app that rents bikes in its town (data/app-bikes.json), as Dott doesn't in Lyon.
+    const feeds = [feed('france:dott_fr_bordeaux', lyon, now, { kinds: ['scooter'], collectionMs: 500 }), feed('france:dott_fr_paris', paris, now)];
     const demanded: { ids: string[]; lacking?: ReadonlySet<string> }[] = [];
     const wanted: string[][] = [];
     const { port } = await start({ version: 1, updatedAt: now, feeds, overview: buildCityOverview(feeds, now) }, {
@@ -407,14 +408,14 @@ describe('collection on demand', () => {
       refresher: { demand: (ids, _now, _focus, _wide, lacking) => { demanded.push({ ids, lacking }); return []; }, refreshing: () => true,
         wait: async () => true } });
     const scooters = await (await fetch(lyonUrl(port), { headers })).json() as ScooterResponse;
-    expect(scooters.vehicles.map(v => v.vehicle_id)).toEqual(['france:dott_fr_lyon-old']);
+    expect(scooters.vehicles.map(v => v.vehicle_id)).toEqual(['france:dott_fr_bordeaux-old']);
     const bikes = await (await fetch(lyonUrl(port, '&zoom=16&vehicles=bike'), { headers })).json() as ScooterResponse;
     await (await fetch(lyonUrl(port, '&zoom=16&vehicles=scooter,bike'), { headers })).text();
-    expect(wanted).toEqual([['france:dott_fr_lyon'], ['france:dott_fr_lyon']]);
+    expect(wanted).toEqual([['france:dott_fr_bordeaux'], ['france:dott_fr_bordeaux']]);
     expect(demanded.map(({ ids, lacking }) => [ids, [...lacking ?? []]])).toEqual([
-      [['france:dott_fr_lyon'], []],
-      [['france:dott_fr_lyon'], ['france:dott_fr_lyon']],
-      [['france:dott_fr_lyon'], ['france:dott_fr_lyon']],
+      [['france:dott_fr_bordeaux'], []],
+      [['france:dott_fr_bordeaux'], ['france:dott_fr_bordeaux']],
+      [['france:dott_fr_bordeaux'], ['france:dott_fr_bordeaux']],
     ]);
     // Its scooters show, but not its bikes, which are on their way: the answer is asked again at once.
     expect(bikes.vehicles).toEqual([]);

@@ -4,7 +4,7 @@ import {
   isLimeGroupFeed, isRydeGroupFeed, isRegionalSource, regionalCityId, serviceAreas,
 } from '@/lib/regionalScooterSystems';
 import { boundsCenter, boundsContainPoint, crossesDateLine, haversineM } from '@/lib/geo';
-import { appRentsBikes, providersForViewport } from '@/lib/catalogCoverage';
+import { bikesAlone, feedRentsBikes, providersForViewport } from '@/lib/catalogCoverage';
 import { CITY_OVERVIEW_MAX_ZOOM } from '@/lib/mapCoverage';
 import { PARKING_MAX_AGE_MS, PARKING_MIN_ZOOM, type ParkingSnapshot } from '@/lib/parking';
 import { answerStations, type StationPlace } from '@/lib/bikeStations';
@@ -294,6 +294,9 @@ const hasBike = (vehicles: Vehicle[]): boolean => {
   return found;
 };
 
+const holdsBike = (feed: FeedSnapshot): boolean =>
+  hasBike(feed.vehicles) || !!feed.keptBikes || (!!feed.sweep && hasBike(feed.sweep.vehicles));
+
 /**
  * Whether the feed has nothing to say to this request, one for bikes alone: when last read for every kind it listed
  * scooters and no bike, as Bolt's in most towns. Late or failed, it made an answer of fresh bikes late, or named its app
@@ -301,8 +304,15 @@ const hasBike = (vehicles: Vehicle[]): boolean => {
  * for scooters alone (lacksKinds), may have bikes, and counts as any other.
  */
 const scootersAlone = (feed: FeedSnapshot, kinds: ReadonlySet<VehicleKind> | undefined): boolean =>
-  wantsBikes(kinds) && !kinds!.has('scooter') && feed.vehicles.length > 0 && !hasBike(feed.vehicles) &&
-  !feed.keptBikes && !(feed.sweep && hasBike(feed.sweep.vehicles)) && !lacksKinds(feed, kinds);
+  bikesAlone(kinds) && feed.vehicles.length > 0 && !holdsBike(feed) && !lacksKinds(feed, kinds);
+
+/**
+ * Whether a request for bikes alone has nothing to wait for from the feed: its app rents none in the town (feedRentsBikes),
+ * and it holds none. Empty, old or on its way, it may bring scooters, and no bike: RideMovi's in Bergen, whose collection
+ * takes 15 to 33 minutes, had the map say "Finding bikes…" for as long, and ask again every 3 seconds.
+ */
+const withoutBikes = (feed: FeedSnapshot, kinds: ReadonlySet<VehicleKind> | undefined): boolean =>
+  bikesAlone(kinds) && !feedRentsBikes(feed) && !holdsBike(feed);
 
 /**
  * The feeds in view whose operator says their season is over, whichever providers are shown: the
@@ -737,7 +747,8 @@ function overviewResponse(snapshot: MobilitySnapshot, query: FeedQuery, zoom: nu
     throw new ScooterFeedsUnavailableError(meta.failedSources);
   }
   if (bikes && !scooters && meta.failedSources.length) {
-    const silent = new Set(snapshot.feeds.filter(feed => failing.has(feed.id) && scootersAlone(feed, query.vehicleKinds)).map(feed => feed.id));
+    const silent = new Set(snapshot.feeds.filter(feed => failing.has(feed.id) &&
+      (scootersAlone(feed, query.vehicleKinds) || withoutBikes(feed, query.vehicleKinds))).map(feed => feed.id));
     meta.failedSources = meta.failedSources.filter(id => !silent.has(id));
     meta.partial = meta.failedSources.length > 0;
   }
@@ -908,9 +919,11 @@ function answerSnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom: numb
   options: SnapshotQueryOptions): ScooterResponse {
   if (query.outsideCoverage) return scooterResponse({ vehicles: [], meta: emptyHealth() }, zoom, { availableProviders: [] });
   if (zoom !== null && zoom <= CITY_OVERVIEW_MAX_ZOOM) return overviewResponse(snapshot, query, zoom, now);
-  // A feed of scooters alone still counts while its collection is on its way and it has nothing to show: it may bring bikes.
+  // A feed that listed scooters alone still counts while its collection is on its way and it has nothing to show: it may
+  // bring bikes, unless its app rents none in the town.
   const candidates = [...feedsForQuery(snapshot, { ...query, providers: undefined }, zoom)
-    .filter(feed => !scootersAlone(feed, query.vehicleKinds) || (options.refreshing?.has(feed.id) === true && !showsPositions(feed, now))),
+    .filter(feed => !withoutBikes(feed, query.vehicleKinds) && (!scootersAlone(feed, query.vehicleKinds) ||
+      (options.refreshing?.has(feed.id) === true && !showsPositions(feed, now)))),
   ...(options.observations ?? [])];
   const relevant = candidates.filter(feed => !query.providers || query.providers.has(feed.provider));
   const counted = relevant.filter(feed => !options.idleInView?.has(feed.id) || showsPositions(feed, now));
@@ -1156,9 +1169,8 @@ function answerSnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom: numb
     // other operators' bays, until December 2026.
     // With bikes alone, the bays of the apps that rent bikes in the town, by the catalogs (Desk [796]), or list one: not by
     // the feeds that count above, which left out Ryde's bays in Bærum, whose bikes were away for the winter.
-    const parks = wantsBikes(query.vehicleKinds) && !query.vehicleKinds!.has('scooter')
-      ? feedsForQuery(snapshot, query, zoom).filter(feed => appRentsBikes({ id: feed.id.slice(feed.id.indexOf(':') + 1) }) || hasBike(feed.vehicles))
-      : relevant;
+    const parks = bikesAlone(query.vehicleKinds)
+      ? feedsForQuery(snapshot, query, zoom).filter(feed => feedRentsBikes(feed) || hasBike(feed.vehicles)) : relevant;
     const systems = parks.filter(feed => collectsParking(feed) && (shown(feed) || (!feed.skipped && !quiet(feed))));
     const available = systems.filter(shown);
     response.meta.parkingExpiresAt = new Date(Math.min(now, ...available.map(feed => feed.parking!.observedAt)) + PARKING_MAX_AGE_MS).toISOString();
