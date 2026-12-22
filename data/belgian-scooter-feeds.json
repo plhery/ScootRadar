@@ -556,7 +556,7 @@
             "south": 50.9899,
             "north": 51.1181,
             "west": 3.6414,
-            "east": 3.81
+            "east": 3.8203
           }
         },
         {
@@ -991,9 +991,9 @@
       ],
       "bounds": {
         "south": 50.9755,
-        "north": 51.3644,
-        "west": 3.9632,
-        "east": 4.5963
+        "north": 51.3741,
+        "west": 3.9512,
+        "east": 4.6311
       },
       "discoveryUrl": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_antwerp/gbfs.json",
       "areas": [
@@ -1005,9 +1005,9 @@
           ],
           "bounds": {
             "south": 51.0887,
-            "north": 51.3644,
+            "north": 51.3741,
             "west": 4.2099,
-            "east": 4.5936
+            "east": 4.6311
           }
         },
         {
@@ -1019,8 +1019,8 @@
           "bounds": {
             "south": 50.9755,
             "north": 51.1026,
-            "west": 4.3529,
-            "east": 4.5963
+            "west": 4.3395,
+            "east": 4.6135
           }
         },
         {
@@ -1044,8 +1044,8 @@
           ],
           "bounds": {
             "south": 51.0604,
-            "north": 51.1144,
-            "west": 3.9632,
+            "north": 51.13,
+            "west": 3.9512,
             "east": 4.0633
           }
         }
@@ -1105,9 +1105,9 @@
       ],
       "bounds": {
         "south": 50.7693,
-        "north": 50.9404,
+        "north": 50.9536,
         "west": 4.1993,
-        "east": 4.4603
+        "east": 4.5152
       },
       "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_hf/gbfs.json",
       "bikesOnly": true,

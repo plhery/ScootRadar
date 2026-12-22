@@ -432,7 +432,7 @@
             8.366
           ],
           "bounds": {
-            "south": 46.8881,
+            "south": 46.8741,
             "north": 47.0076,
             "west": 8.3,
             "east": 8.4203
@@ -637,7 +637,7 @@
         "south": 46.756,
         "north": 46.7959,
         "west": 6.6094,
-        "east": 6.6649
+        "east": 6.6728
       },
       "discoveryUrl": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_yverdon-les-bains/gbfs.json",
       "bikesOnly": true,
@@ -653,7 +653,7 @@
         9.1783
       ],
       "bounds": {
-        "south": 47.6217,
+        "south": 47.612,
         "north": 47.6641,
         "west": 9.126,
         "east": 9.2529

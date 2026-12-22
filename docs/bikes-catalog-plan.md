@@ -1208,6 +1208,33 @@ the live cache at 04:32 UTC, all eight `ok`, HSL's paused.
   in opens the app each is rented in (Careem's at its station); how often is on Grafana, "Rental taps by new brand"
   (scootradar-features, panel 4). The eight areas are in the apps' coverage from their next builds.
 
+### Then: the stations past the boxes
+
+On the night of 21 to 22 December 2026 the feeds of the 241 bike schemes that answered (nextbike's, Donkey's, Beryl's,
+the docked shares, the mixed feeds with bikes; Lime's and Voi's rider maps apart, and the shares read from a source of
+their own) were each read once and counted against their boxes. Boxes drawn around the stations of one evening, or
+around a town's scooters, had cut 2,072 stations in use. 1,000 of them, and 2,782 bikes with those standing free, were in
+the same town or its suburbs, and are now inside:
+
+| Scheme | Stations | Bikes | Where |
+| --- | ---: | ---: | --- |
+| Divvy | 448 | 982 | Chicago's South and Far South Sides, its north-west, Evanston: the box was Lyft's scooters' |
+| Capital Bikeshare | 116 | 562 | Reston, Vienna, Tysons, Falls Church, Annandale, Springfield, Mount Vernon, Greenbelt, Largo |
+| HELLO CYCLING | 199 | 339 | Kanmaki and around Koryo, Yamatokoriyama, Oiso, Yonabaru, Hamura and others |
+| Freiburg, Ljubljana, Strasbourg | 47 | 216 | Denzlingen and Bad Krozingen's neighbours, Dobrova, Mengeš and Komenda, Illkirch and Hoenheim |
+| Pony Limoges, Pays Basque, Nice; Voi Nantes; Dott Region Hovedstaden | | 124 | free bikes at the edges |
+| Dott Dubai | | 40 | Expo City, every e-bike of its feed |
+| 34 others | 190 | 519 | Brighton's universities and Rottingdean, Barcelona's coast, Dresden's Heidenau, Malton in Mississauga and others |
+
+- **How.** An area's box reaches each station within 2 km of one it already holds, and on from there, plus about 500 m on
+  the sides that moved; farther (3 to 7 km) for Capital Bikeshare, Divvy, Mississauga, Brighton, Strasbourg, Zagreb,
+  Ljubljana, Freiburg and Barcelona, whose missing stations are the town's own suburbs. A scheme without stations
+  has a side moved where ten bikes or more stood past it. No bike is in two schemes' boxes of one provider.
+- **Names.** Capital Bikeshare's own region for Reston, Tysons and Vienna is "Fairfax, VA", so they are Fairfax's.
+- **Still left out:** 1,072 stations (3,195 bikes): Blue-bike's 148 in other towns (991), and the outlying villages and
+  towns above, each a town of its own to draw (Donkey Antwerp's 87, UsedomRad's 46 on the mainland, HELLO CYCLING's 163,
+  docomo's 85), Lime Paris West's 52 in communes with e-bikes only, workshops and test stations.
+
 ## Decisions for the user
 
 1. **Bike towns with Scooters chosen:** found by search, with a dock that offers bikes. Answered: the user approved

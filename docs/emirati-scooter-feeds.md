@@ -86,7 +86,9 @@ zoom 3.
 - **Bounds:** Dubai's ride zones are no guide: one of them spans the whole
   emirate, Hatta included. So Dubai's bounds are its scooters' extent, without
   Hatta, widened by about 1 km: from 25.0536° to 25.2925° N and from 55.1151°
-  to 55.5142° E. Every scooter of the last 16 polls in Dubai, Hatta's apart,
+  to 55.5142° E. A second area holds Expo City (24.9505° to 24.9695° N,
+  55.1405° to 55.1635° E) since 22 December 2026, where all 40 e-bikes of the
+  feed stood. Every scooter of the last 16 polls in Dubai, Hatta's apart,
   stood inside them, between 25.0625° and 25.2835° N and 55.1252° and
   55.5042° E. Dubai Hills' are its one ride zone plus 1 km, from 25.0797° to
   25.1268° N and 55.2242° to 55.2674° E. Abu Dhabi's 14 small ride zones
@@ -100,8 +102,9 @@ zoom 3.
   15 minutes. Each vehicle's `last_reported` is a heartbeat, a median 8
   minutes old.
 - **Vehicle types:** Dott's standing scooters (`dott_scooter`, 30 km of
-  range), which the map shows. Dubai's feed also lists about 40 e-bikes, and
-  Dubai Hills' has e-bike and bicycle types; the map leaves them out. Abu
+  range), which the map shows. Dubai's feed also lists about 40 e-bikes, at
+  Expo City, and Dubai Hills' has e-bike and bicycle types, shown with Bikes
+  chosen. Abu
   Dhabi lists scooters only. No vehicle of the last 16 polls was reserved or
   disabled.
 - **Prices:** from the pricing feeds, in dirhams: AED 3.50 to unlock and AED
@@ -120,7 +123,7 @@ zoom 3.
 - **Parking:** Dott publishes virtual stations: 307 in Dubai's bounds, 7 in
   Dubai Hills and 1,358 in Abu Dhabi's. In Dubai, three zones require a
   station: two along Jumeirah Street, with the 40 Jumeirah Street and JNCT
-  stations, and one at Expo City, outside the bounds. The map shows those 40
+  stations, and one at Expo City. The map shows those 40
   as places a ride must end, and Dubai's other stations, and Dubai Hills', as
   suggested places. In Abu Dhabi one zone, "Abu Dhabi", which spans the
   emirate, requires a station, so a ride there ends at one of Dott's stations,

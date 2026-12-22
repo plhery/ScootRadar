@@ -5180,8 +5180,8 @@
       ],
       "bounds": {
         "south": 50.5876,
-        "north": 50.8728,
-        "west": 6.916,
+        "north": 50.8796,
+        "west": 6.8734,
         "east": 7.3529
       },
       "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_wa/gbfs.json",
@@ -5261,8 +5261,8 @@
       "bounds": {
         "south": 47.8678,
         "north": 48.14,
-        "west": 7.6639,
-        "east": 7.9221
+        "west": 7.6164,
+        "east": 7.998
       },
       "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_df/gbfs.json",
       "areas": [
@@ -5274,9 +5274,9 @@
           ],
           "bounds": {
             "south": 47.9518,
-            "north": 48.0692,
+            "north": 48.0872,
             "west": 7.689,
-            "east": 7.9221
+            "east": 7.998
           }
         },
         {
@@ -5286,9 +5286,9 @@
             7.6899
           ],
           "bounds": {
-            "south": 47.8992,
+            "south": 47.8754,
             "north": 47.9599,
-            "west": 7.6639,
+            "west": 7.6164,
             "east": 7.7113
           }
         },
@@ -5299,10 +5299,10 @@
             7.8579
           ],
           "bounds": {
-            "south": 48.0939,
+            "south": 48.0891,
             "north": 48.14,
             "west": 7.8193,
-            "east": 7.8929
+            "east": 7.9139
           }
         },
         {
@@ -5333,7 +5333,7 @@
         14.0285
       ],
       "bounds": {
-        "south": 53.8696,
+        "south": 53.8644,
         "north": 54.1318,
         "west": 13.8032,
         "east": 14.2746
@@ -6425,10 +6425,10 @@
         13.7492
       ],
       "bounds": {
-        "south": 50.9806,
+        "south": 50.9568,
         "north": 51.1912,
         "west": 13.5974,
-        "east": 13.8836
+        "east": 13.9014
       },
       "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_dx/gbfs.json",
       "bikesOnly": true,

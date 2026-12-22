@@ -13,12 +13,40 @@
         55.2708
       ],
       "bounds": {
-        "south": 25.0536,
+        "south": 24.9505,
         "north": 25.2925,
         "west": 55.1151,
         "east": 55.5142
       },
       "discoveryUrl": "https://gbfs.api.ridedott.com/public/v2/dubai/gbfs.json",
+      "areas": [
+        {
+          "city": "Dubai",
+          "center": [
+            25.2048,
+            55.2708
+          ],
+          "bounds": {
+            "south": 25.0536,
+            "north": 25.2925,
+            "west": 55.1151,
+            "east": 55.5142
+          }
+        },
+        {
+          "city": "Dubai",
+          "center": [
+            24.9605,
+            55.152
+          ],
+          "bounds": {
+            "south": 24.9505,
+            "north": 24.9695,
+            "west": 55.1405,
+            "east": 55.1635
+          }
+        }
+      ],
       "aliases": [
         "دبي"
       ]

@@ -1341,7 +1341,8 @@ May 2026 request to make that permanent was undecided as far as found on
   operator's; so were Capital Bikeshare's in Arlington, Alexandria and College
   Park, its own areas, its free e-bikes as well (5,564 docked in its areas at
   18:35, where 4,287 were counted). Its 583 bikes beyond its areas, in Reston
-  and Tysons, are not shown. Citi Bike's 41 stations that say they are not installed, last heard
+  and Tysons, are on the map since 22 December 2026, as Divvy's in the rest of
+  Chicago and in Evanston (bikes-catalog-plan.md, "The stations past the boxes"). Citi Bike's 41 stations that say they are not installed, last heard
   from in 1970, are left out. CoGo in Columbus (`cmh`) had no bike out.
   Bluebikes (`lyft_us_boston`, feed `bos`, bikes alone) came at 18:30 UTC:
   4,956 bikes (1,318 e-bikes) at 579 stations renting, in thirteen towns, by

@@ -266,8 +266,8 @@
       "bounds": {
         "south": 49.317,
         "north": 49.5066,
-        "west": 17.942,
-        "east": 18.0379
+        "west": 17.9327,
+        "east": 18.051
       },
       "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_vm/gbfs.json",
       "areas": [
@@ -293,8 +293,8 @@
           "bounds": {
             "south": 49.4508,
             "north": 49.5066,
-            "west": 17.942,
-            "east": 18.0137
+            "west": 17.9327,
+            "east": 18.051
           }
         }
       ],

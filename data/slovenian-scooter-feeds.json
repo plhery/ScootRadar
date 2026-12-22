@@ -36,7 +36,7 @@
       "bounds": {
         "south": 46.2022,
         "north": 46.3823,
-        "west": 15.1127,
+        "west": 15.0865,
         "east": 15.4865
       },
       "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_cn/gbfs.json",
@@ -76,7 +76,7 @@
           "bounds": {
             "south": 46.2271,
             "north": 46.2699,
-            "west": 15.1127,
+            "west": 15.0865,
             "east": 15.2271
           }
         },
@@ -121,8 +121,8 @@
         14.5115
       ],
       "bounds": {
-        "south": 46.0161,
-        "north": 46.1558,
+        "south": 45.9809,
+        "north": 46.215,
         "west": 14.3694,
         "east": 14.6202
       },
@@ -135,9 +135,9 @@
             14.5115
           ],
           "bounds": {
-            "south": 46.0161,
-            "north": 46.123,
-            "west": 14.4411,
+            "south": 45.9809,
+            "north": 46.215,
+            "west": 14.4136,
             "east": 14.6202
           }
         },
@@ -169,7 +169,7 @@
         13.6458
       ],
       "bounds": {
-        "south": 45.9373,
+        "south": 45.9239,
         "north": 45.9793,
         "west": 13.6284,
         "east": 13.6946

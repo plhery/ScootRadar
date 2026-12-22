@@ -459,7 +459,7 @@
       "bounds": {
         "south": 40.328,
         "north": 40.5202,
-        "west": -3.8223,
+        "west": -3.8409,
         "east": -3.5426
       },
       "discoveryUrl": "https://madrid.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json",
@@ -579,7 +579,7 @@
             "south": 41.2609,
             "north": 41.2939,
             "west": 1.9379,
-            "east": 1.9987
+            "east": 2.026
           }
         },
         {
@@ -615,7 +615,7 @@
             2.0948
           ],
           "bounds": {
-            "south": 41.3129,
+            "south": 41.2835,
             "north": 41.3355,
             "west": 2.0776,
             "east": 2.1095
@@ -654,10 +654,10 @@
             2.0003
           ],
           "bounds": {
-            "south": 41.291,
+            "south": 41.266,
             "north": 41.3173,
             "west": 1.9845,
-            "east": 2.0167
+            "east": 2.0389
           }
         },
         {

@@ -1057,7 +1057,7 @@
         "south": 48.78,
         "west": 2.22,
         "north": 48.935,
-        "east": 2.49
+        "east": 2.5007
       },
       "discoveryUrl": "https://data.lime.bike/api/partners/v2/gbfs/paris/gbfs.json",
       "bikesOnly": true,
@@ -1107,7 +1107,7 @@
       "bounds": {
         "south": 47.1165,
         "north": 47.3145,
-        "west": -1.7268,
+        "west": -1.7615,
         "east": -1.4251
       },
       "discoveryUrl": "https://api.voiapp.io/gbfs/fr/6bb6b5dc-1cda-4da7-9216-d3023a0bc54a/v2/421/gbfs.json",
@@ -1142,10 +1142,10 @@
         7.2663
       ],
       "bounds": {
-        "south": 43.5579,
+        "south": 43.545,
         "north": 43.8021,
-        "west": 7.0514,
-        "east": 7.5172
+        "west": 7.034,
+        "east": 7.5297
       },
       "discoveryUrl": "https://proxy.transport.data.gouv.fr/resource/pony-nice-gbfs/gbfs.json",
       "bikesOnly": true,
@@ -1161,7 +1161,7 @@
       ],
       "bounds": {
         "south": 43.5579,
-        "north": 43.8021,
+        "north": 43.8072,
         "west": 7.0514,
         "east": 7.5172
       },
@@ -1178,10 +1178,10 @@
         -1.4748
       ],
       "bounds": {
-        "south": 43.3575,
-        "north": 43.5322,
-        "west": -1.7793,
-        "east": -1.4587
+        "south": 43.3489,
+        "north": 43.5571,
+        "west": -1.7875,
+        "east": -1.4462
       },
       "discoveryUrl": "https://proxy.transport.data.gouv.fr/resource/pony-pays-basque-gbfs/gbfs.json",
       "aliases": [
@@ -1201,9 +1201,9 @@
         1.2611
       ],
       "bounds": {
-        "south": 45.815,
-        "north": 45.8751,
-        "west": 1.2274,
+        "south": 45.8017,
+        "north": 45.8923,
+        "west": 1.1871,
         "east": 1.316
       },
       "discoveryUrl": "https://proxy.transport.data.gouv.fr/resource/pony-limoges-gbfs/gbfs.json",
@@ -1325,7 +1325,7 @@
       ],
       "bounds": {
         "south": 47.7129,
-        "north": 47.7948,
+        "north": 47.8205,
         "west": 7.2902,
         "east": 7.4151
       },
@@ -1365,8 +1365,8 @@
           ],
           "bounds": {
             "south": 47.7426,
-            "north": 47.7685,
-            "west": 7.3744,
+            "north": 47.7941,
+            "west": 7.3641,
             "east": 7.4151
           }
         },
@@ -1377,10 +1377,10 @@
             7.3256
           ],
           "bounds": {
-            "south": 47.7843,
-            "north": 47.7948,
+            "south": 47.7767,
+            "north": 47.8205,
             "west": 7.3089,
-            "east": 7.3423
+            "east": 7.3542
           }
         },
         {
@@ -1410,9 +1410,9 @@
         7.7505
       ],
       "bounds": {
-        "south": 48.5573,
-        "north": 48.6045,
-        "west": 7.6848,
+        "south": 48.5167,
+        "north": 48.6701,
+        "west": 7.6212,
         "east": 7.7888
       },
       "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ae/gbfs.json",
@@ -1430,9 +1430,9 @@
       ],
       "bounds": {
         "south": 49.01,
-        "north": 49.0684,
-        "west": 2.0047,
-        "east": 2.1174
+        "north": 49.079,
+        "west": 1.9962,
+        "east": 2.1347
       },
       "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ah/gbfs.json",
       "areas": [
@@ -1443,9 +1443,9 @@
             2.0515
           ],
           "bounds": {
-            "south": 49.0263,
-            "north": 49.0573,
-            "west": 2.0047,
+            "south": 49.0193,
+            "north": 49.0674,
+            "west": 1.9962,
             "east": 2.0904
           }
         },
@@ -1457,9 +1457,9 @@
           ],
           "bounds": {
             "south": 49.0287,
-            "north": 49.0684,
-            "west": 2.0786,
-            "east": 2.1056
+            "north": 49.079,
+            "west": 2.0681,
+            "east": 2.1138
           }
         },
         {
@@ -1471,8 +1471,8 @@
           "bounds": {
             "south": 49.01,
             "north": 49.0368,
-            "west": 2.0435,
-            "east": 2.1174
+            "west": 2.035,
+            "east": 2.1347
           }
         }
       ],

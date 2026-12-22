@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DOCKED_BIKE_TYPE, DOCKED_EBIKE_TYPE, dockedStatusTime, dockedVehicles, stationCounts, validateDockedStations, withStringIds } from './dockedBikes';
-import { REGIONAL_BIKE_CITIES, REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_CITIES, SCOOTER_TOWN_BIKE_BOUNDS, regionalCityId, regionalSource, serviceAreas } from './regionalScooterSystems';
+import { REGIONAL_BIKE_CITIES, REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_CITIES, REGIONAL_SCOOTER_SYSTEMS, SCOOTER_TOWN_BIKE_BOUNDS, regionalCityId, regionalSource, serviceAreas } from './regionalScooterSystems';
 import { independentCollectableFeeds } from './scooterFeeds';
 import { outlinedTown, systemServesPoint } from './townOutlines';
 import { buildCityOverview, querySnapshot, type FeedSnapshot, type MobilitySnapshot } from './scooterSnapshots';
@@ -186,6 +186,24 @@ describe('a docked bike share', () => {
     }
     // Outside its areas a station is still another place's: a depot, or 0° 0°.
     expect(systemServesPoint(share('vlille_fr_lille'), 0, 0)).toBe(false);
+  });
+
+  it('keeps the stations its operator has in the town\'s other districts and suburbs', () => {
+    const systems = [...REGIONAL_BIKE_SYSTEMS, ...REGIONAL_SCOOTER_SYSTEMS];
+    // Each stood past its town's box until 22 December 2026, in its own feed that night, and was not on the map.
+    for (const [id, lat, lng, place] of [
+      ['lyft_us_chicago', 41.7415, -87.6584, 'Loomis Blvd & 84th St'], ['lyft_us_chicago', 41.6485, -87.5461, 'Hegewisch'],
+      ['lyft_us_chicago', 41.9489, -87.8068, 'Harlem Ave & Grace St'], ['lyft_us_chicago', 42.0483, -87.6982, 'Evanston'],
+      ['lyft_us_washington', 38.9523, -77.3615, 'Reston'], ['lyft_us_washington', 38.9013, -77.2614, 'Vienna'],
+      ['lyft_us_washington', 38.8997, -77.1888, 'West Falls Church'], ['lyft_us_washington', 39.0003, -76.878, 'Greenbelt'],
+      ['lime_ca_mississauga', 43.7155, -79.6498, 'Malton'], ['dott_ae_dubai', 24.961, 55.15, 'Expo City'],
+      ['beryl_gb_brighton', 50.8676, -0.0879, 'University of Sussex'], ['beryl_gb_plymouth', 50.4274, -4.1122, 'George Park and Ride'],
+      ['nextbike_fr_ae', 48.5289, 7.7328, "Campus d'Illkirch"], ['nextbike_de_df', 48.0693, 7.8828, 'Denzlingen'],
+      ['nextbike_de_dx', 50.9698, 13.8628, 'Heidenau'], ['nextbike_si_cc', 46.0526, 14.4201, 'Dobrova'],
+      ['nextbike_es_bs', 41.2673, 2.0199, 'La Vela'], ['hellocycling_jp_japan', 34.5627, 135.7163, 'Kanmaki'],
+    ] as const) {
+      expect(systemServesPoint(systems.find(system => system.id === id)!, lat, lng), `${id}, ${place}`).toBe(true);
+    }
   });
 
   it('is collected as a bike at its station for each its station status counts, with its stations', async () => {

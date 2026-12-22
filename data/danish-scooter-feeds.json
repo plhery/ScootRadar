@@ -107,8 +107,8 @@
       ],
       "bounds": {
         "south": 55.6019,
-        "north": 55.9191,
-        "west": 12.3262,
+        "north": 55.9272,
+        "west": 12.312,
         "east": 12.6059
       },
       "discoveryUrl": "https://gbfs.api.ridedott.com/public/v2/region-h/gbfs.json",

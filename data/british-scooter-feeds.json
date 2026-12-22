@@ -14,7 +14,7 @@
       "bounds": {
         "south": 50.6776,
         "north": 50.7942,
-        "west": -2.0378,
+        "west": -2.054,
         "east": -1.6868
       },
       "discoveryUrl": "https://beryl-gbfs-production.web.app/v2_2/BCP/gbfs.json",
@@ -61,7 +61,7 @@
           "bounds": {
             "south": 50.6776,
             "north": 50.7942,
-            "west": -2.0378,
+            "west": -2.054,
             "east": -1.9151
           }
         }
@@ -78,10 +78,10 @@
         -0.1427
       ],
       "bounds": {
-        "south": 50.8081,
+        "south": 50.7974,
         "north": 50.8724,
-        "west": -0.2167,
-        "east": -0.0935
+        "west": -0.2339,
+        "east": -0.0346
       },
       "discoveryUrl": "https://beryl-gbfs-production.web.app/v2_2/Brighton/gbfs.json",
       "aliases": [
@@ -102,7 +102,7 @@
       ],
       "bounds": {
         "south": 50.0795,
-        "north": 50.4283,
+        "north": 50.4343,
         "west": -5.5629,
         "east": -5.0141
       },
@@ -132,7 +132,7 @@
           ],
           "bounds": {
             "south": 50.3955,
-            "north": 50.4283,
+            "north": 50.4343,
             "west": -5.1244,
             "east": -5.0188
           }
@@ -161,7 +161,7 @@
           ],
           "bounds": {
             "south": 50.2396,
-            "north": 50.2715,
+            "north": 50.2761,
             "west": -5.1299,
             "east": -5.0141
           },
@@ -247,7 +247,7 @@
       ],
       "bounds": {
         "south": 50.3576,
-        "north": 50.4207,
+        "north": 50.432,
         "west": -4.1953,
         "east": -4.0967
       },

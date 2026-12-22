@@ -36,7 +36,7 @@
         "south": 45.7285,
         "north": 45.8654,
         "west": 15.8289,
-        "east": 16.1162
+        "east": 16.1905
       },
       "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_hd/gbfs.json",
       "bikesOnly": true,
