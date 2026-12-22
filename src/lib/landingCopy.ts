@@ -300,7 +300,7 @@ export const LANDING_COPY: Record<LandingLocale, LandingCopy> = {
         },
         {
           question: `Does ${SITE_NAME} know where I am?`,
-          answer: 'Your location is used on your device, to centre the map and work out walking times. The server receives the part of the map you are looking at, which stays in its log for a few weeks. If you ask for directions, it passes your start and your destination on to a routing service, which logs them. Your IP address is in neither log.',
+          answer: 'Your location is used on your device, to centre the map and work out walking times. The server receives the part of the map you are looking at, which stays in its log for a few weeks. If you ask for directions, it passes your start and destination on to an outside routing service, which logs them. Your IP address is in neither log.',
         },
       ],
     },
@@ -432,7 +432,7 @@ export const LANDING_COPY: Record<LandingLocale, LandingCopy> = {
         },
         {
           question: `Weiss ${SITE_NAME}, wo ich bin?`,
-          answer: 'Dein Standort wird auf deinem Gerät genutzt, um die Karte zu zentrieren und die Gehzeiten zu berechnen. Der Server erhält den Kartenausschnitt, den du gerade ansiehst; er bleibt einige Wochen im Serverprotokoll. Wenn du eine Route anforderst, gibt der Server Start und Ziel an einen Routendienst weiter, der sie ebenfalls protokolliert. Deine IP-Adresse steht in keinem der beiden Protokolle.',
+          answer: 'Dein Standort wird auf deinem Gerät genutzt, um die Karte zu zentrieren und die Gehzeiten zu berechnen. Der Server erhält den Kartenausschnitt, den du gerade ansiehst; dieser bleibt einige Wochen im Serverprotokoll. Wenn du eine Route anforderst, gibt der Server Start und Ziel an einen externen Routendienst weiter, der sie protokolliert. Deine IP-Adresse steht in keinem der beiden Protokolle.',
         },
       ],
     },
@@ -564,7 +564,7 @@ export const LANDING_COPY: Record<LandingLocale, LandingCopy> = {
         },
         {
           question: `${SITE_NAME} sait-il où je suis ?`,
-          answer: 'Votre position est utilisée sur votre appareil, pour centrer la carte et calculer les temps de marche. Le serveur reçoit la partie de la carte que vous regardez, qui reste quelques semaines dans son journal. Si vous demandez un itinéraire, il transmet le départ et l’arrivée à un service d’itinéraires, qui les enregistre aussi dans le sien. Votre adresse IP ne figure dans aucun des deux.',
+          answer: 'Votre position est utilisée sur votre appareil, pour centrer la carte et calculer les temps de marche. Le serveur reçoit la partie de la carte que vous regardez, qui reste quelques semaines dans son journal. Si vous demandez un itinéraire, il transmet le départ et l’arrivée à un service d’itinéraires externe, qui les enregistre dans son propre journal. Votre adresse IP ne figure dans aucun des deux journaux.',
         },
       ],
     },
@@ -696,7 +696,7 @@ export const LANDING_COPY: Record<LandingLocale, LandingCopy> = {
         },
         {
           question: `${SITE_NAME} sa dove mi trovo?`,
-          answer: 'La tua posizione viene usata sul tuo dispositivo, per centrare la mappa e calcolare i tempi a piedi. Il server riceve la parte di mappa che stai guardando, che resta per qualche settimana nel suo log. Se chiedi le indicazioni, trasmette la partenza e la destinazione a un servizio di navigazione, che le registra anch’esso nel proprio. Il tuo indirizzo IP non compare in nessuno dei due.',
+          answer: 'La tua posizione viene usata sul tuo dispositivo, per centrare la mappa e calcolare i tempi a piedi. Il server riceve la parte di mappa che stai guardando, che resta per qualche settimana nel suo log. Se chiedi le indicazioni, il server trasmette partenza e destinazione a un servizio di navigazione esterno, che le registra nel proprio log. Il tuo indirizzo IP non compare in nessuno dei due log.',
         },
       ],
     },
@@ -828,7 +828,7 @@ export const LANDING_COPY: Record<LandingLocale, LandingCopy> = {
         },
         {
           question: `Vet ${SITE_NAME} hvor jeg er?`,
-          answer: 'Posisjonen din brukes på enheten din, for å sentrere kartet og regne ut gangtider. Serveren får den delen av kartet du ser på, og den blir liggende i serverloggen i noen uker. Ber du om veibeskrivelse, sender serveren start og mål videre til en rutetjeneste, som også logger dem. IP-adressen din står ikke i noen av loggene.',
+          answer: 'Posisjonen din brukes på enheten din, for å sentrere kartet og regne ut gangtider. Serveren får den delen av kartet du ser på, og den blir liggende i serverloggen i noen uker. Ber du om veibeskrivelse, sender serveren start og mål videre til en ekstern rutetjeneste, som logger dem. IP-adressen din står ikke i noen av loggene.',
         },
       ],
     },
@@ -960,7 +960,7 @@ export const LANDING_COPY: Record<LandingLocale, LandingCopy> = {
         },
         {
           question: `Weet ${SITE_NAME} waar ik ben?`,
-          answer: 'Je locatie wordt op je apparaat gebruikt, om de kaart te centreren en de tijd te voet te berekenen. De server krijgt het deel van de kaart waar je naar kijkt, en dat blijft een paar weken in het serverlogboek staan. Vraag je een route op, dan stuurt de server je vertrekpunt en je bestemming door naar een routedienst, die ze ook logt. Je IP-adres staat in geen van beide logboeken.',
+          answer: 'Je locatie wordt op je apparaat gebruikt, om de kaart te centreren en de tijd te voet te berekenen. De server krijgt het deel van de kaart waar je naar kijkt, en dat blijft een paar weken in het serverlogboek staan. Vraag je een route op, dan stuurt de server je vertrekpunt en je bestemming door naar een externe routedienst, die ze logt. Je IP-adres staat in geen van beide logboeken.',
         },
       ],
     },
@@ -1091,7 +1091,7 @@ export const LANDING_COPY: Record<LandingLocale, LandingCopy> = {
         },
         {
           question: `O ${SITE_NAME} sabe onde estou?`,
-          answer: 'A sua localização é usada no seu dispositivo, para centrar o mapa e calcular os tempos a pé. O servidor recebe a parte do mapa que está a ver, que fica algumas semanas no registo do servidor. Se pedir um itinerário, o servidor envia o ponto de partida e o destino a um serviço de itinerários, que também os regista. O seu endereço IP não consta de nenhum dos dois registos.',
+          answer: 'A sua localização é usada no seu dispositivo, para centrar o mapa e calcular os tempos a pé. O servidor recebe a parte do mapa que está a ver, que fica algumas semanas no registo do servidor. Se pedir um itinerário, o servidor envia o ponto de partida e o destino a um serviço de itinerários externo, que os regista. O seu endereço IP não consta de nenhum dos dois registos.',
         },
       ],
     },
@@ -1222,13 +1222,13 @@ export const LANDING_COPY: Record<LandingLocale, LandingCopy> = {
         },
         {
           question: `¿Sabe ${SITE_NAME} dónde estoy?`,
-          answer: 'Tu ubicación se usa en tu dispositivo, para centrar el mapa y calcular los tiempos a pie. El servidor recibe la parte del mapa que estás mirando, que queda unas semanas en su registro. Si pides cómo llegar, envía el punto de salida y el destino a un servicio de rutas, que también los registra. Tu dirección IP no aparece en ninguno de los dos registros.',
+          answer: 'Tu ubicación se usa en tu dispositivo, para centrar el mapa y calcular los tiempos a pie. El servidor recibe la parte del mapa que estás mirando, que queda unas semanas en su registro. Si tocas «Cómo llegar», el servidor envía el punto de salida y el destino a un servicio de rutas externo, que los registra. Tu dirección IP no aparece en ninguno de los dos registros.',
         },
       ],
     },
     closing: {
       title: 'Ve a por el tuyo.',
-      note: 'Tu ubicación solo sale de tu dispositivo si pides cómo llegar. Es <source>código abierto</source>.',
+      note: 'Tu ubicación solo sale de tu dispositivo si tocas «Cómo llegar». Es <source>código abierto</source>.',
     },
     footer: {
       text: `${SITE_NAME} es independiente y no está vinculado a los operadores; sus nombres son marcas de sus respectivos titulares. Las posiciones proceden de los datos abiertos de los operadores y pueden tener unos minutos de retraso. Los precios son estimaciones; el precio final lo muestra la app del operador.`,
@@ -1356,7 +1356,7 @@ export const LANDING_COPY: Record<LandingLocale, LandingCopy> = {
         },
         {
           question: `Veit ${SITE_NAME} hvar ég er?`,
-          answer: 'Staðsetningin þín er notuð í tækinu þínu, til að miðja kortið og reikna út göngutíma. Netþjónninn fær þann hluta kortsins sem þú ert að skoða og hann er geymdur í atburðaskrá netþjónsins í nokkrar vikur. Ef þú biður um leiðarlýsingu sendir netþjónninn upphafsstað og áfangastað áfram til leiðaþjónustu, sem skráir þá líka hjá sér. IP-talan þín kemur ekki fram í hvorugri skránni.',
+          answer: 'Staðsetningin þín er notuð í tækinu þínu, til að miðja kortið og reikna út göngutíma. Netþjónninn fær þann hluta kortsins sem þú ert að skoða og hann er geymdur í atburðaskrá netþjónsins í nokkrar vikur. Ef þú biður um leiðarlýsingu sendir netþjónninn upphafsstað og áfangastað áfram til utanaðkomandi leiðaþjónustu, sem skráir þá hjá sér. IP-talan þín kemur fram í hvorugri skránni.',
         },
       ],
     },
