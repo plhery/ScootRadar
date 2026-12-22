@@ -1414,10 +1414,10 @@
         18.5554
       ],
       "bounds": {
-        "south": 54.0559,
+        "south": 54.0467,
         "north": 54.838,
         "west": 18.1229,
-        "east": 18.8517
+        "east": 18.9416
       },
       "discoveryUrl": "https://gbfs.urbansharing.com/rowermevo.pl/gbfs.json",
       "areas": [
@@ -1431,7 +1431,7 @@
             "south": 54.2798,
             "north": 54.6365,
             "west": 18.2181,
-            "east": 18.8517
+            "east": 18.9416
           }
         },
         {
@@ -1454,8 +1454,8 @@
             18.7827
           ],
           "bounds": {
-            "south": 54.0559,
-            "north": 54.1077,
+            "south": 54.0467,
+            "north": 54.1166,
             "west": 18.7267,
             "east": 18.814
           }
@@ -1485,6 +1485,32 @@
             "west": 18.2949,
             "east": 18.4241
           }
+        },
+        {
+          "city": "Puck",
+          "center": [
+            54.7207,
+            18.4115
+          ],
+          "bounds": {
+            "south": 54.6924,
+            "north": 54.729,
+            "west": 18.3881,
+            "east": 18.4398
+          }
+        },
+        {
+          "city": "Kolbudy",
+          "center": [
+            54.2713,
+            18.4683
+          ],
+          "bounds": {
+            "south": 54.256,
+            "north": 54.3217,
+            "west": 18.4606,
+            "east": 18.5858
+          }
         }
       ],
       "bikesOnly": true,
@@ -1503,7 +1529,7 @@
       "bounds": {
         "south": 50.0838,
         "north": 50.4994,
-        "west": 18.5522,
+        "west": 18.5319,
         "east": 19.2778
       },
       "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_zz/gbfs.json",
@@ -1556,7 +1582,7 @@
           "bounds": {
             "south": 50.2434,
             "north": 50.3689,
-            "west": 18.5522,
+            "west": 18.5319,
             "east": 18.74
           }
         },
@@ -1633,8 +1659,8 @@
           ],
           "bounds": {
             "south": 50.3356,
-            "north": 50.4176,
-            "west": 18.9313,
+            "north": 50.428,
+            "west": 18.9174,
             "east": 19.0244
           }
         },
@@ -1661,7 +1687,7 @@
             "south": 50.1763,
             "north": 50.2518,
             "west": 19.0959,
-            "east": 19.1673
+            "east": 19.2241
           }
         },
         {
@@ -1673,7 +1699,7 @@
           "bounds": {
             "south": 50.1841,
             "north": 50.2414,
-            "west": 18.615,
+            "west": 18.6018,
             "east": 18.6875
           }
         },
@@ -1771,7 +1797,7 @@
       ],
       "bounds": {
         "south": 51.0209,
-        "north": 51.2155,
+        "north": 51.2493,
         "west": 16.8585,
         "east": 17.2839
       },
@@ -1798,8 +1824,8 @@
           ],
           "bounds": {
             "south": 51.1696,
-            "north": 51.2155,
-            "west": 17.0117,
+            "north": 51.2493,
+            "west": 16.9469,
             "east": 17.0561
           }
         },
@@ -1810,7 +1836,7 @@
             17.2149
           ],
           "bounds": {
-            "south": 51.0688,
+            "south": 51.0443,
             "north": 51.099,
             "west": 17.1664,
             "east": 17.2839

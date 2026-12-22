@@ -4758,6 +4758,58 @@
             "west": 13.1719,
             "east": 13.196
           }
+        },
+        {
+          "city": "Halle (Saale)",
+          "center": [
+            51.4816,
+            11.9795
+          ],
+          "bounds": {
+            "south": 51.4723,
+            "north": 51.4822,
+            "west": 11.971,
+            "east": 11.9931
+          }
+        },
+        {
+          "city": "Magdeburg",
+          "center": [
+            52.1575,
+            11.6595
+          ],
+          "bounds": {
+            "south": 52.1257,
+            "north": 52.1347,
+            "west": 11.6175,
+            "east": 11.6322
+          }
+        },
+        {
+          "city": "Mainz",
+          "center": [
+            50,
+            8.27
+          ],
+          "bounds": {
+            "south": 49.9904,
+            "north": 50.0052,
+            "west": 8.2529,
+            "east": 8.2877
+          }
+        },
+        {
+          "city": "Wiesbaden",
+          "center": [
+            50.077,
+            8.2347
+          ],
+          "bounds": {
+            "south": 50.0666,
+            "north": 50.0756,
+            "west": 8.2375,
+            "east": 8.2515
+          }
         }
       ],
       "bikesOnly": true,
@@ -4810,7 +4862,7 @@
           "bounds": {
             "south": 47.8422,
             "north": 48.337,
-            "west": 11.1613,
+            "west": 11.146,
             "east": 11.7703
           }
         },
@@ -5180,7 +5232,7 @@
       ],
       "bounds": {
         "south": 50.5876,
-        "north": 50.8796,
+        "north": 50.8911,
         "west": 6.8734,
         "east": 7.3529
       },
@@ -5334,13 +5386,41 @@
       ],
       "bounds": {
         "south": 53.8644,
-        "north": 54.1318,
-        "west": 13.8032,
+        "north": 54.1433,
+        "west": 13.762,
         "east": 14.2746
       },
       "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ur/gbfs.json",
       "bikesOnly": true,
-      "bikeStations": true
+      "bikeStations": true,
+      "areas": [
+        {
+          "city": "Usedom",
+          "center": [
+            54,
+            14.0285
+          ],
+          "bounds": {
+            "south": 53.8644,
+            "north": 54.1318,
+            "west": 13.8032,
+            "east": 14.2746
+          }
+        },
+        {
+          "city": "Usedom",
+          "center": [
+            54,
+            14.0285
+          ],
+          "bounds": {
+            "south": 54.1335,
+            "north": 54.1433,
+            "west": 13.762,
+            "east": 13.7818
+          }
+        }
+      ]
     },
     {
       "id": "nextbike_de_dn",
@@ -5375,7 +5455,7 @@
       "bounds": {
         "south": 48.7418,
         "north": 49.132,
-        "west": 8.184,
+        "west": 8.1277,
         "east": 8.6059
       },
       "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_fg/gbfs.json",
@@ -5414,8 +5494,8 @@
           ],
           "bounds": {
             "south": 48.8396,
-            "north": 48.8784,
-            "west": 8.1892,
+            "north": 48.8876,
+            "west": 8.1277,
             "east": 8.2415
           }
         },
@@ -5520,7 +5600,7 @@
         6.7302
       ],
       "bounds": {
-        "south": 50.7771,
+        "south": 50.7493,
         "north": 51.0459,
         "west": 6.5438,
         "east": 7.0319
@@ -5560,10 +5640,23 @@
             6.7849
           ],
           "bounds": {
-            "south": 50.7771,
+            "south": 50.7493,
             "north": 50.8514,
             "west": 6.7188,
             "east": 6.8399
+          }
+        },
+        {
+          "city": "Kerpen",
+          "center": [
+            50.8732,
+            6.6922
+          ],
+          "bounds": {
+            "south": 50.8424,
+            "north": 50.9205,
+            "west": 6.6589,
+            "east": 6.7863
           }
         }
       ],
@@ -5631,7 +5724,7 @@
             "south": 48.304,
             "north": 48.3645,
             "west": 7.7909,
-            "east": 7.9293
+            "east": 7.9471
           }
         },
         {
@@ -5657,7 +5750,7 @@
             "south": 48.5579,
             "north": 48.5806,
             "west": 7.8002,
-            "east": 7.8397
+            "east": 7.8818
           }
         },
         {
@@ -5724,7 +5817,7 @@
           "bounds": {
             "south": 51.5288,
             "north": 51.5934,
-            "west": 8.044,
+            "west": 7.9962,
             "east": 8.162
           }
         },
@@ -5737,7 +5830,7 @@
           "bounds": {
             "south": 51.6493,
             "north": 51.7179,
-            "west": 8.2944,
+            "west": 8.2399,
             "east": 8.4178
           }
         },
@@ -5762,9 +5855,22 @@
           ],
           "bounds": {
             "south": 51.5632,
-            "north": 51.5955,
+            "north": 51.6383,
             "west": 8.1546,
             "east": 8.191
+          }
+        },
+        {
+          "city": "Lippetal",
+          "center": [
+            51.6653,
+            8.0381
+          ],
+          "bounds": {
+            "south": 51.6286,
+            "north": 51.6698,
+            "west": 8.0308,
+            "east": 8.1522
           }
         }
       ],
@@ -5943,13 +6049,41 @@
       ],
       "bounds": {
         "south": 50.8912,
-        "north": 51.1221,
+        "north": 51.1522,
         "west": 7.0353,
         "east": 7.3322
       },
       "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ac/gbfs.json",
       "bikesOnly": true,
-      "bikeStations": true
+      "bikeStations": true,
+      "areas": [
+        {
+          "city": "Köln",
+          "center": [
+            50.9893,
+            7.1393
+          ],
+          "bounds": {
+            "south": 50.8912,
+            "north": 51.1221,
+            "west": 7.0353,
+            "east": 7.3322
+          }
+        },
+        {
+          "city": "Wermelskirchen",
+          "center": [
+            51.144,
+            7.2194
+          ],
+          "bounds": {
+            "south": 51.0884,
+            "north": 51.1522,
+            "west": 7.1787,
+            "east": 7.2641
+          }
+        }
+      ]
     },
     {
       "id": "nextbike_de_nn",
@@ -6049,7 +6183,7 @@
             9.1198
           ],
           "bounds": {
-            "south": 53.087,
+            "south": 53.0545,
             "north": 53.1558,
             "west": 9.0298,
             "east": 9.1832
@@ -6218,9 +6352,9 @@
         13.5691
       ],
       "bounds": {
-        "south": 53.266,
+        "south": 53.1799,
         "north": 54.4558,
-        "west": 12.7877,
+        "west": 12.0505,
         "east": 14.0522
       },
       "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_um/gbfs.json",
@@ -6271,10 +6405,10 @@
             12.8161
           ],
           "bounds": {
-            "south": 53.266,
-            "north": 53.2945,
+            "south": 53.2027,
+            "north": 53.3519,
             "west": 12.7877,
-            "east": 12.8314
+            "east": 12.8689
           }
         },
         {
@@ -6301,6 +6435,58 @@
             "north": 54.144,
             "west": 13.7098,
             "east": 13.7613
+          }
+        },
+        {
+          "city": "Wesenberg",
+          "center": [
+            53.2865,
+            12.9628
+          ],
+          "bounds": {
+            "south": 53.1799,
+            "north": 53.3089,
+            "west": 12.9553,
+            "east": 13.059
+          }
+        },
+        {
+          "city": "Binz",
+          "center": [
+            54.4039,
+            13.6103
+          ],
+          "bounds": {
+            "south": 54.3994,
+            "north": 54.4084,
+            "west": 13.6026,
+            "east": 13.6181
+          }
+        },
+        {
+          "city": "Rostock",
+          "center": [
+            54.1379,
+            12.0695
+          ],
+          "bounds": {
+            "south": 54.1711,
+            "north": 54.1801,
+            "west": 12.0505,
+            "east": 12.0659
+          }
+        },
+        {
+          "city": "Stralsund",
+          "center": [
+            54.3049,
+            13.0703
+          ],
+          "bounds": {
+            "south": 54.2632,
+            "north": 54.2722,
+            "west": 13.1355,
+            "east": 13.1509
           }
         }
       ],
@@ -6406,7 +6592,7 @@
       ],
       "bounds": {
         "south": 50.6,
-        "north": 50.6733,
+        "north": 50.6981,
         "west": 6.7496,
         "east": 6.8548
       },

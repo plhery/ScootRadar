@@ -1237,10 +1237,10 @@
         4.4723
       ],
       "bounds": {
-        "south": 51.982,
+        "south": 51.8905,
         "north": 52.2523,
         "west": 4.3784,
-        "east": 4.7526
+        "east": 4.8663
       },
       "discoveryUrl": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_katwijk/gbfs.json",
       "areas": [
@@ -1308,6 +1308,32 @@
             "west": 4.6111,
             "east": 4.6691
           }
+        },
+        {
+          "city": "Krimpenerwaard",
+          "center": [
+            51.9314,
+            4.7855
+          ],
+          "bounds": {
+            "south": 51.8905,
+            "north": 52.0051,
+            "west": 4.6286,
+            "east": 4.8663
+          }
+        },
+        {
+          "city": "Alphen aan den Rijn",
+          "center": [
+            52.1249,
+            4.6579
+          ],
+          "bounds": {
+            "south": 52.1209,
+            "north": 52.1575,
+            "west": 4.6498,
+            "east": 4.6825
+          }
         }
       ],
       "bikesOnly": true,
@@ -1324,9 +1350,9 @@
         4.8729
       ],
       "bounds": {
-        "south": 52.3187,
-        "north": 52.3975,
-        "west": 4.8208,
+        "south": 52.2547,
+        "north": 52.4736,
+        "west": 4.6377,
         "east": 4.9745
       },
       "discoveryUrl": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_am/gbfs.json",
@@ -1355,6 +1381,32 @@
             "north": 52.3501,
             "west": 4.929,
             "east": 4.9745
+          }
+        },
+        {
+          "city": "Hoofddorp",
+          "center": [
+            52.2933,
+            4.6982
+          ],
+          "bounds": {
+            "south": 52.2547,
+            "north": 52.2967,
+            "west": 4.6377,
+            "east": 4.7066
+          }
+        },
+        {
+          "city": "Zaandam",
+          "center": [
+            52.4388,
+            4.8159
+          ],
+          "bounds": {
+            "south": 52.4523,
+            "north": 52.4736,
+            "west": 4.7974,
+            "east": 4.8267
           }
         }
       ],

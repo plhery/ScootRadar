@@ -54,9 +54,9 @@
       ],
       "bounds": {
         "south": 43.479,
-        "north": 43.6064,
+        "north": 43.6308,
         "west": 16.2377,
-        "east": 16.6024
+        "east": 16.6585
       },
       "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_gt/gbfs.json",
       "areas": [
@@ -119,10 +119,10 @@
             16.5748
           ],
           "bounds": {
-            "south": 43.5775,
+            "south": 43.5594,
             "north": 43.6064,
             "west": 16.5417,
-            "east": 16.6024
+            "east": 16.6585
           }
         },
         {
@@ -136,6 +136,19 @@
             "north": 43.508,
             "west": 16.5268,
             "east": 16.5609
+          }
+        },
+        {
+          "city": "Klis",
+          "center": [
+            43.5605,
+            16.5224
+          ],
+          "bounds": {
+            "south": 43.556,
+            "north": 43.6308,
+            "west": 16.4811,
+            "east": 16.5286
           }
         }
       ],

@@ -291,7 +291,7 @@
       "bounds": {
         "south": 47.8044,
         "north": 48.4272,
-        "west": 14.8323,
+        "west": 14.798,
         "east": 16.6217
       },
       "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_la/gbfs.json",
@@ -394,10 +394,23 @@
             14.8726
           ],
           "bounds": {
-            "south": 48.1039,
+            "south": 48.0703,
             "north": 48.1319,
-            "west": 14.8323,
+            "west": 14.798,
             "east": 14.8903
+          }
+        },
+        {
+          "city": "Baden",
+          "center": [
+            48.004,
+            16.2423
+          ],
+          "bounds": {
+            "south": 47.9998,
+            "north": 48.0229,
+            "west": 16.2243,
+            "east": 16.2656
           }
         }
       ],

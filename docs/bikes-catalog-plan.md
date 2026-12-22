@@ -1236,9 +1236,61 @@ the same town or its suburbs, and are now inside:
   Ljubljana, Freiburg and Barcelona, whose missing stations are the town's own suburbs. A scheme without stations
   has a side moved where ten bikes or more stood past it. No bike is in two schemes' boxes of one provider.
 - **Names.** Capital Bikeshare's own region for Reston, Tysons and Vienna is "Fairfax, VA", so they are Fairfax's.
-- **Still left out:** 1,072 stations (3,195 bikes): Blue-bike's 148 in other towns (991), and the outlying villages and
-  towns above, each a town of its own to draw (Donkey Antwerp's 87, UsedomRad's 46 on the mainland, HELLO CYCLING's 163,
-  docomo's 85), Lime Paris West's 52 in communes with e-bikes only, workshops and test stations.
+- **Still left out:** 1,072 stations (3,195 bikes): other towns and outlying villages, each a town of its own to draw,
+  Lime Paris West's 52 in communes with e-bikes only, workshops and test stations. The next section draws those towns.
+
+### Then: the towns past the boxes
+
+The stations the section above left out, read again on 22 December 2026 between 05:26 and 05:33 UTC, each feed once:
+1,155 stations with 3,572 bikes were outside their schemes' boxes. 304 of them, 1,134 bikes and 48 more standing free,
+are in the catalogs since. A municipality where a scheme has 20 bikes or 15 stations is a town, as Donkey's Dutch towns
+and Japan's were: 33 new towns of bikes alone. A town the map had gets its own stations.
+
+| Scheme | Stations | Bikes | New towns | Towns the map had |
+| --- | ---: | ---: | --- | --- |
+| Blue-bike | 53 | 397 | Evergem, Melle, Lievegem, Diepenbeek, Knokke-Heist, Scherpenheuvel-Zichem, De Pinte, Lochristi, Waregem, Zulte | Zeebrugge (Brugge), Nevele, Landegem and Hansbeke (Deinze), Aalter's villages, Harelbeke (Kortrijk), Temse (Sint-Niklaas), Asse and Tervuren (Bruxelles), others |
+| Donkey Antwerp | 52 | 181 | Beveren, Sint-Gillis-Waas, Zandhoven, Puurs-Sint-Amands, Kalmthout, Lokeren, Putte, Zoersel, Brecht | Berlaar's station (Antwerpen) |
+| HELLO CYCLING | 34 | 105 | Sakaide, Utazu, Imabari | Ogori (Yamaguchi), Sendai, the edges of Kyoto, Nara, Hachioji, Nagoya and Naha |
+| Mevo | 19 | 57 | Puck, Kolbudy | Tczew, Gdańsk's east |
+| docomo bike share | 23 | 56 | Onna | Ishigaki, Oita, Nara, Fujikawaguchiko, Fujiyoshida |
+| nextbike in Germany | 41 | 168 | Wesenberg, Binz, Lippetal, Kerpen, Wermelskirchen | Peenemünde (Usedom), Mirow, Rostock, Stralsund, Soest, Lippstadt, Bad Sassendorf, Kehl, Lahr, Ottersberg, Rastatt, Erftstadt, Euskirchen, Bonn, München |
+| nextbike in Slovenia, Croatia | 15 | 65 | Laško, Klis | Šentjur, Celje, Medvode, Dugopolje |
+| nextbike in Poland, Belgium | 18 | 75 | | Wisznia Mała, Czernica, Knurów, Gliwice, Mysłowice, Piekary Śląskie; Halle, Beersel, Merchtem and Eppegem (Bruxelles) |
+| Donkey Leiden, Amsterdam | 34 | 45 | Krimpenerwaard | Alphen aan den Rijn, Hoofddorp with Nieuw-Vennep, Zaandam |
+| nextbike in Austria, Cyprus, France; Call a Bike | 15 | 33 | | Amstetten, Baden; Larnaca's airport, Protaras; Menucourt (Cergy); Halle (Saale), Magdeburg, Mainz, Wiesbaden |
+
+- **How.** Each station's municipality is Eurostat's (LAU 2024) or, in Japan, the Geospatial Information Authority's. A
+  new town's box is its stations' spread plus about 500 m, without those more than 8 km from its middle. A town's own
+  stations widen its box up to 8 km from its middle, or make a second box of its name where 10 bikes stand together
+  farther out (Zeebrugge, Nevele, Peenemünde, Ogori, Imabari's islands). A station within 1 km of a box joins it. A
+  station in a town the map has through another provider is in that town whatever its bikes, as Blue-bike's were. No
+  station is in two boxes of one provider that wasn't before.
+- **Neighbours.** Gent's, Antwerpen's, Sint-Niklaas' and Zele's boxes held several of these towns' middles already; a
+  bike counts once, in the nearest town, so 25 of Gent's at Langerbrugge count in Evergem, and Lokeren's no longer in
+  Zele.
+- **Read by the cache's reader** from the saved feeds, by town: Beveren 85 with Donkey and 13 with Blue-bike,
+  Evergem 67, Melle 43, Kalmthout 38 and 12, Sint-Gillis-Waas 38, Zandhoven 36, Puurs-Sint-Amands 34, Wesenberg 31,
+  Diepenbeek and Lievegem 30, Sakaide 29, Knokke-Heist 28, Utazu 27, Scherpenheuvel-Zichem 26, Kolbudy 25, Lokeren 24
+  and 17, Brecht, Wermelskirchen and Zoersel 23, De Pinte, Krimpenerwaard and Putte 22, Klis, Lochristi, Onna, Puck and
+  Waregem 21, Imabari, Laško, Lippetal and Zulte 20, Kerpen 16 and Binz 15 (its municipality has Prora's 52 too).
+- **Sizes.** The generated catalogs have 521 towns of bikes alone where they had 488, and 1,006 bike area boxes where
+  they had 949; public/catalog/v1.json is 0.9% larger (1.2% gzipped).
+- **What a rider sees.** With Bikes chosen, the stations are on the website's map and in both apps, which ask the API
+  wherever the map is; the new towns are in the website's search, and in the apps' search and coverage with the live
+  catalog or their next build. How often each town's map is opened is on Grafana, "Map requests by town, last 7 days"
+  (scootradar-cache, panel 48).
+- **Still left out:** 851 stations, 2,438 bikes:
+  - 694 (1,994 bikes) in municipalities under 20 bikes and 15 stations of the scheme, or more than 8 km from the middle
+    of theirs: HELLO CYCLING 130, Blue-bike 95 (Gavere, Haacht and Laarne 18 bikes, Lommel, Landen, Oudenaarde and
+    Kortenberg 16), docomo 60, nextbike's Lower Austria 39, Metropolia GZM 38, Donkey Leiden 36 and Antwerp 35
+    (Heist-op-den-Berg 19 bikes), Eifel e-Bike 35, MV-Rad 32, and others.
+  - 80 that rent no bike this winter, 74 of them HELLO CYCLING's (Hokkaido, Shiojiri, Higashikagawa and others).
+  - 52 (18 bikes) of Lime Paris West, in Bezons, Louveciennes, Chatou, Carrières-sur-Seine and others: a feed of
+    scooters and bikes, so a box there would promise scooters the communes don't have. For the user to decide.
+  - 19 (29 bikes) in the box of another scheme of the same provider, all nextbike's: Lassan, Leichlingen, Lohmar and
+    others.
+  - 6 that are no town's: Santiago's two depots (396 bikes, placed in São Paulo and Madrid), Seville's workshop, a test
+    pin in Atlanta, a marathon's station in Philadelphia and a developer's in Freiburg.
 
 ## Decisions for the user
 

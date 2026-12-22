@@ -206,6 +206,62 @@ describe('a docked bike share', () => {
     }
   });
 
+  it('keeps the stations past the boxes of the 22nd, in towns of their own or in the town they are of', () => {
+    const systems = [...REGIONAL_BIKE_SYSTEMS, ...REGIONAL_SCOOTER_SYSTEMS];
+    const town = (id: string, name: string) => {
+      const system = systems.find(each => each.id === id)!;
+      return { system, areas: serviceAreas(system).filter(area => area.city === name) };
+    };
+    // Each in its own feed on the morning of 22 December 2026, and past every box of its scheme before.
+    for (const [id, name, lat, lng, place] of [
+      ['bluebike_be_belgium', 'Evergem', 51.1755, 3.7888, 'Ertvelde'], ['bluebike_be_belgium', 'Knokke-Heist', 51.3402, 3.2845, 'Knokke Station'],
+      ['bluebike_be_belgium', 'Brugge', 51.3298, 3.1839, 'Zeebrugge-Strand'], ['bluebike_be_belgium', 'Deinze', 51.0642, 3.5756, 'Landegem'],
+      ['bluebike_be_belgium', 'Aalter', 51.0838, 3.488, 'Bellem'], ['donkey_be_antwerp', 'Beveren', 51.2881, 4.1867, 'Kieldrecht'],
+      ['donkey_be_antwerp', 'Puurs-Sint-Amands', 51.077, 4.2836, 'Puurs Station'], ['donkey_nl_leiden', 'Krimpenerwaard', 51.9505, 4.8493, 'Schoonhoven'],
+      ['donkey_nl_leiden', 'Alphen aan den Rijn', 52.1254, 4.6571, 'the station'], ['donkey_nl_amsterdam', 'Zaandam', 52.4576, 4.8053, 'Koog aan de Zaan'],
+      ['nextbike_de_um', 'Wesenberg', 53.2865, 12.9628, 'Bahnhof'], ['nextbike_at_la', 'Baden', 48.0046, 16.2429, 'Bahnhof'],
+      ['nextbike_be_hf', 'Halle', 50.7508, 4.2582, 'Buizingen'], ['mevo_pl_gdansk', 'Puck', 54.7207, 18.4115, 'PUC003'],
+      ['nextbike_de_ur', 'Usedom', 54.1388, 13.7741, 'Peenemünde'], ['callabike_de_germany', 'Magdeburg', 52.1302, 11.6248, 'Hauptbahnhof'],
+      ['hellocycling_jp_japan', 'Sakaide', 34.3168, 133.8601, '坂出市役所'], ['hellocycling_jp_japan', 'Yamaguchi', 34.1025, 131.3927, '小郡'],
+      ['docomo_jp_japan', 'Onna', 26.5119, 127.8689, '瀬良垣'],
+    ] as const) {
+      const { system, areas } = town(id, name);
+      expect(systemServesPoint(system, lat, lng), `${id}, ${place}`).toBe(true);
+      expect(areas.some(({ bounds }) => lat >= bounds.south && lat <= bounds.north && lng >= bounds.west && lng <= bounds.east),
+        `${place} in ${name}`).toBe(true);
+    }
+  });
+
+  it('counts the bikes at the stations of three towns new on the 22nd in those towns', async () => {
+    // Blue-bike's and docomo's stations count their bikes; nextbike lists each, docked at its station.
+    for (const [id, city, lat, lng, listed] of [['bluebike_be_belgium', 'be:Evergem', 51.1106, 3.6992, false],
+      ['docomo_jp_japan', 'jp:Onna', 26.5119, 127.8689, false], ['nextbike_hr_gt', 'hr:Klis', 43.5605, 16.5224, true]] as const) {
+      const system = REGIONAL_BIKE_SYSTEMS.find(each => each.id === id)!;
+      const root = new URL('.', system.discoveryUrl).href;
+      const files = ['station_information', 'station_status', ...(listed ? ['free_bike_status', 'vehicle_types'] : [])];
+      const data: Record<string, unknown> = {
+        station_information: { stations: [{ station_id: '1', name: 'The station', lat, lon: lng }] },
+        station_status: { stations: [{ station_id: '1', is_installed: true, is_renting: true, is_returning: true, num_bikes_available: 3 }] },
+        vehicle_types: { vehicle_types: [{ vehicle_type_id: '150', form_factor: 'bicycle', propulsion_type: 'human' }] },
+        free_bike_status: { bikes: ['a', 'b', 'c'].map(bike => ({ bike_id: bike, lat, lon: lng, is_reserved: false, is_disabled: false,
+          vehicle_type_id: '150', station_id: '1' })) },
+      };
+      vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+        if (url === system.discoveryUrl) return response({ version: '2.3', data: { en: { feeds: files.map(name => ({ name, url: `${root}${name}.json` })) } } });
+        const name = files.find(file => url === `${root}${file}.json`);
+        if (!name) throw new Error(`Unexpected upstream ${url}`);
+        return response({ version: '2.3', last_updated: seconds(), data: data[name] });
+      }));
+      const source = `${regionalSource(system)}:${system.id}`;
+      const collected = await independentCollectableFeeds().find(definition => definition.id === source)!.collect();
+      const record: FeedSnapshot = { id: source, source: regionalSource(system), provider: system.provider,
+        coverage: serviceAreas(system).map(area => area.bounds), vehicles: collected.vehicles, stations: collected.stations,
+        observedAt: collected.observedAt!, attemptedAt: Date.now(), stale: false, failed: false, skipped: false };
+      const towns = buildCityOverview([record], Date.now()).cities.filter(each => Object.keys(each.bikes ?? {}).length);
+      expect(towns.map(each => [each.id, each.bikes]), id).toEqual([[city, { [system.provider]: 3 }]]);
+    }
+  });
+
   it('is collected as a bike at its station for each its station status counts, with its stations', async () => {
     stub('lyft');
     const collected = await collect();

@@ -540,7 +540,7 @@
       ],
       "bounds": {
         "south": 50.4501,
-        "north": 51.3164,
+        "north": 51.3954,
         "west": 2.5945,
         "east": 5.573
       },
@@ -555,7 +555,7 @@
           "bounds": {
             "south": 50.9899,
             "north": 51.1181,
-            "west": 3.6414,
+            "west": 3.6006,
             "east": 3.8203
           }
         },
@@ -566,10 +566,10 @@
             4.7159
           ],
           "bounds": {
-            "south": 50.8423,
+            "south": 50.8309,
             "north": 50.9604,
-            "west": 4.6632,
-            "east": 4.7643
+            "west": 4.6462,
+            "east": 4.7771
           }
         },
         {
@@ -579,7 +579,7 @@
             4.3997
           ],
           "bounds": {
-            "south": 51.1588,
+            "south": 51.1297,
             "north": 51.286,
             "west": 4.3426,
             "east": 4.5024
@@ -593,7 +593,7 @@
           ],
           "bounds": {
             "south": 50.9975,
-            "north": 51.0396,
+            "north": 51.057,
             "west": 4.4638,
             "east": 4.4969
           }
@@ -631,10 +631,10 @@
             4.3525
           ],
           "bounds": {
-            "south": 50.8311,
+            "south": 50.8254,
             "north": 50.9138,
-            "west": 4.3266,
-            "east": 4.4929
+            "west": 4.2007,
+            "east": 4.5206
           }
         },
         {
@@ -684,9 +684,9 @@
           ],
           "bounds": {
             "south": 50.8192,
-            "north": 50.829,
+            "north": 50.8602,
             "west": 3.2558,
-            "east": 3.2725
+            "east": 3.3209
           }
         },
         {
@@ -709,10 +709,10 @@
             4.823
           ],
           "bounds": {
-            "south": 50.9793,
+            "south": 50.97,
             "north": 51.0101,
             "west": 4.8158,
-            "east": 4.8719
+            "east": 4.9009
           }
         },
         {
@@ -800,10 +800,10 @@
             4.1395
           ],
           "bounds": {
-            "south": 51.1669,
+            "south": 51.1218,
             "north": 51.1759,
             "west": 4.1364,
-            "east": 4.1507
+            "east": 4.2286
           }
         },
         {
@@ -840,8 +840,8 @@
           ],
           "bounds": {
             "south": 51.1765,
-            "north": 51.1889,
-            "west": 3.5584,
+            "north": 51.2037,
+            "west": 3.5213,
             "east": 3.5819
           }
         },
@@ -891,10 +891,10 @@
             3.4486
           ],
           "bounds": {
-            "south": 51.0814,
-            "north": 51.0971,
-            "west": 3.4414,
-            "east": 3.4561
+            "south": 51.0425,
+            "north": 51.1438,
+            "west": 3.3801,
+            "east": 3.4952
           }
         },
         {
@@ -974,6 +974,221 @@
             "west": 2.5945,
             "east": 2.6088
           }
+        },
+        {
+          "city": "Evergem",
+          "center": [
+            51.1106,
+            3.6992
+          ],
+          "bounds": {
+            "south": 51.1029,
+            "north": 51.1824,
+            "west": 3.6605,
+            "east": 3.7959
+          }
+        },
+        {
+          "city": "Melle",
+          "center": [
+            51.0029,
+            3.7973
+          ],
+          "bounds": {
+            "south": 50.9753,
+            "north": 51.0244,
+            "west": 3.7576,
+            "east": 3.8364
+          }
+        },
+        {
+          "city": "Lievegem",
+          "center": [
+            51.1073,
+            3.6192
+          ],
+          "bounds": {
+            "south": 51.0859,
+            "north": 51.1592,
+            "west": 3.5526,
+            "east": 3.6595
+          }
+        },
+        {
+          "city": "Diepenbeek",
+          "center": [
+            50.9109,
+            5.4185
+          ],
+          "bounds": {
+            "south": 50.9064,
+            "north": 50.9312,
+            "west": 5.3837,
+            "east": 5.4266
+          }
+        },
+        {
+          "city": "Knokke-Heist",
+          "center": [
+            51.3402,
+            3.2845
+          ],
+          "bounds": {
+            "south": 51.3297,
+            "north": 51.3447,
+            "west": 3.2325,
+            "east": 3.2917
+          },
+          "aliases": [
+            "Knokke",
+            "Knocke-Heist"
+          ]
+        },
+        {
+          "city": "Scherpenheuvel-Zichem",
+          "center": [
+            51.0061,
+            4.989
+          ],
+          "bounds": {
+            "south": 50.9748,
+            "north": 51.0317,
+            "west": 4.9407,
+            "east": 4.9962
+          },
+          "aliases": [
+            "Montaigu-Zichem"
+          ]
+        },
+        {
+          "city": "De Pinte",
+          "center": [
+            50.9961,
+            3.6486
+          ],
+          "bounds": {
+            "south": 50.9745,
+            "north": 51.0006,
+            "west": 3.6414,
+            "east": 3.7033
+          }
+        },
+        {
+          "city": "Lochristi",
+          "center": [
+            51.0963,
+            3.8334
+          ],
+          "bounds": {
+            "south": 51.0825,
+            "north": 51.1008,
+            "west": 3.8184,
+            "east": 3.8869
+          }
+        },
+        {
+          "city": "Waregem",
+          "center": [
+            50.8919,
+            3.4249
+          ],
+          "bounds": {
+            "south": 50.8777,
+            "north": 50.8964,
+            "west": 3.4178,
+            "east": 3.4339
+          }
+        },
+        {
+          "city": "Zulte",
+          "center": [
+            50.9358,
+            3.4651
+          ],
+          "bounds": {
+            "south": 50.9159,
+            "north": 50.9595,
+            "west": 3.4349,
+            "east": 3.5007
+          }
+        },
+        {
+          "city": "Brugge",
+          "center": [
+            51.197,
+            3.2187
+          ],
+          "bounds": {
+            "south": 51.322,
+            "north": 51.3343,
+            "west": 3.1767,
+            "east": 3.2027
+          }
+        },
+        {
+          "city": "Deinze",
+          "center": [
+            50.9782,
+            3.5338
+          ],
+          "bounds": {
+            "south": 51.0102,
+            "north": 51.0779,
+            "west": 3.5282,
+            "east": 3.594
+          }
+        },
+        {
+          "city": "Beveren",
+          "center": [
+            51.2131,
+            4.2562
+          ],
+          "bounds": {
+            "south": 51.2041,
+            "north": 51.2131,
+            "west": 4.2532,
+            "east": 4.2676
+          }
+        },
+        {
+          "city": "Lokeren",
+          "center": [
+            51.1057,
+            3.9886
+          ],
+          "bounds": {
+            "south": 51.1029,
+            "north": 51.1119,
+            "west": 3.9796,
+            "east": 3.9939
+          }
+        },
+        {
+          "city": "Kalmthout",
+          "center": [
+            51.3909,
+            4.4668
+          ],
+          "bounds": {
+            "south": 51.3606,
+            "north": 51.3954,
+            "west": 4.4533,
+            "east": 4.474
+          }
+        },
+        {
+          "city": "Brecht",
+          "center": [
+            51.3503,
+            4.6391
+          ],
+          "bounds": {
+            "south": 51.3525,
+            "north": 51.3615,
+            "west": 4.6251,
+            "east": 4.6395
+          }
         }
       ],
       "bikesOnly": true,
@@ -991,9 +1206,9 @@
       ],
       "bounds": {
         "south": 50.9755,
-        "north": 51.3741,
-        "west": 3.9512,
-        "east": 4.6311
+        "north": 51.4375,
+        "west": 3.9188,
+        "east": 4.7205
       },
       "discoveryUrl": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_antwerp/gbfs.json",
       "areas": [
@@ -1007,7 +1222,7 @@
             "south": 51.0887,
             "north": 51.3741,
             "west": 4.2099,
-            "east": 4.6311
+            "east": 4.6465
           }
         },
         {
@@ -1047,6 +1262,123 @@
             "north": 51.13,
             "west": 3.9512,
             "east": 4.0633
+          }
+        },
+        {
+          "city": "Beveren",
+          "center": [
+            51.2131,
+            4.2562
+          ],
+          "bounds": {
+            "south": 51.1768,
+            "north": 51.3005,
+            "west": 4.1685,
+            "east": 4.3167
+          }
+        },
+        {
+          "city": "Sint-Gillis-Waas",
+          "center": [
+            51.2171,
+            4.1292
+          ],
+          "bounds": {
+            "south": 51.1895,
+            "north": 51.2676,
+            "west": 4.0736,
+            "east": 4.1556
+          }
+        },
+        {
+          "city": "Zandhoven",
+          "center": [
+            51.2135,
+            4.6567
+          ],
+          "bounds": {
+            "south": 51.1838,
+            "north": 51.2288,
+            "west": 4.6346,
+            "east": 4.7192
+          }
+        },
+        {
+          "city": "Puurs-Sint-Amands",
+          "center": [
+            51.077,
+            4.2836
+          ],
+          "bounds": {
+            "south": 51.04,
+            "north": 51.0862,
+            "west": 4.1995,
+            "east": 4.333
+          }
+        },
+        {
+          "city": "Kalmthout",
+          "center": [
+            51.3909,
+            4.4668
+          ],
+          "bounds": {
+            "south": 51.3606,
+            "north": 51.4375,
+            "west": 4.4532,
+            "east": 4.5252
+          }
+        },
+        {
+          "city": "Lokeren",
+          "center": [
+            51.1057,
+            3.9886
+          ],
+          "bounds": {
+            "south": 51.072,
+            "north": 51.1516,
+            "west": 3.9188,
+            "east": 4.0277
+          }
+        },
+        {
+          "city": "Putte",
+          "center": [
+            51.0551,
+            4.6294
+          ],
+          "bounds": {
+            "south": 51.0237,
+            "north": 51.0653,
+            "west": 4.582,
+            "east": 4.6785
+          }
+        },
+        {
+          "city": "Zoersel",
+          "center": [
+            51.241,
+            4.6395
+          ],
+          "bounds": {
+            "south": 51.2352,
+            "north": 51.274,
+            "west": 4.6103,
+            "east": 4.7205
+          }
+        },
+        {
+          "city": "Brecht",
+          "center": [
+            51.3503,
+            4.6391
+          ],
+          "bounds": {
+            "south": 51.2878,
+            "north": 51.3616,
+            "west": 4.5507,
+            "east": 4.6865
           }
         }
       ],
@@ -1104,14 +1436,42 @@
         4.3341
       ],
       "bounds": {
-        "south": 50.7693,
-        "north": 50.9536,
+        "south": 50.7103,
+        "north": 50.9634,
         "west": 4.1993,
         "east": 4.5152
       },
       "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_hf/gbfs.json",
       "bikesOnly": true,
-      "bikeStations": true
+      "bikeStations": true,
+      "areas": [
+        {
+          "city": "Bruxelles",
+          "center": [
+            50.8771,
+            4.3341
+          ],
+          "bounds": {
+            "south": 50.7612,
+            "north": 50.9634,
+            "west": 4.1993,
+            "east": 4.5152
+          }
+        },
+        {
+          "city": "Halle",
+          "center": [
+            50.7338,
+            4.2405
+          ],
+          "bounds": {
+            "south": 50.7103,
+            "north": 50.7553,
+            "west": 4.2139,
+            "east": 4.274
+          }
+        }
+      ]
     },
     {
       "id": "lime_be_app_antwerpen",

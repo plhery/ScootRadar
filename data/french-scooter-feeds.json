@@ -1431,7 +1431,7 @@
       "bounds": {
         "south": 49.01,
         "north": 49.079,
-        "west": 1.9962,
+        "west": 1.9751,
         "east": 2.1347
       },
       "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ah/gbfs.json",
@@ -1445,7 +1445,7 @@
           "bounds": {
             "south": 49.0193,
             "north": 49.0674,
-            "west": 1.9962,
+            "west": 1.9751,
             "east": 2.0904
           }
         },

@@ -56,13 +56,16 @@ describe('the live catalog check\'s seasonal pauses', () => {
     const seasonal = systems.filter(system => system.seasonal || system.areas?.some(area => area.seasonal));
     expect(seasonal.map(system => system.id)).toContain('bird_ca_leduc');
     const byFeed = new Map(seasonal.map(system => [`${system.country}:${system.id}`, system]));
+    // One expect at the end: one for each of these 240,000 answers took 4.4 of the test's 5 seconds on CI.
+    const apart = [];
     for (let day = Date.parse('2026-12-31T00:00:00Z'); day < Date.parse('2028-01-01T00:00:00Z'); day += DAY) {
       for (const hour of [0, 6, 12, 18]) {
         const now = day + hour * 3_600_000;
         for (const system of seasonal) {
-          expect(!!heldPauses(system, now), `${system.id} at ${new Date(now).toISOString()}`).toBe(feedPaused(`${system.country}:${system.id}`, now, byFeed));
+          if (!!heldPauses(system, now) !== feedPaused(`${system.country}:${system.id}`, now, byFeed)) apart.push(`${system.id} at ${new Date(now).toISOString()}`);
         }
       }
     }
+    expect(apart).toEqual([]);
   });
 });

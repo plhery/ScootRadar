@@ -457,9 +457,9 @@
       ],
       "bounds": {
         "south": 24.7744,
-        "north": 36.7657,
+        "north": 38.2708,
         "west": 125.2562,
-        "east": 140.505
+        "east": 140.9181
       },
       "discoveryUrl": "https://api-public.odpt.org/api/v4/gbfs/hellocycling/gbfs.json",
       "areas": [
@@ -602,7 +602,7 @@
             135.7394
           ],
           "bounds": {
-            "south": 34.8888,
+            "south": 34.8799,
             "north": 35.0786,
             "west": 135.6508,
             "east": 135.8248
@@ -631,7 +631,7 @@
             136.9006
           ],
           "bounds": {
-            "south": 35.0847,
+            "south": 35.0663,
             "north": 35.2247,
             "west": 136.7644,
             "east": 137.0105
@@ -660,7 +660,7 @@
             127.6924
           ],
           "bounds": {
-            "south": 26.1725,
+            "south": 26.1647,
             "north": 26.2744,
             "west": 127.6472,
             "east": 127.7503
@@ -814,7 +814,7 @@
             139.314
           ],
           "bounds": {
-            "south": 35.6193,
+            "south": 35.6075,
             "north": 35.7052,
             "west": 139.241,
             "east": 139.3544
@@ -1235,7 +1235,7 @@
           ],
           "bounds": {
             "south": 34.6155,
-            "north": 34.7387,
+            "north": 34.7508,
             "west": 135.7114,
             "east": 135.8454
           },
@@ -1914,6 +1914,93 @@
           "aliases": [
             "桜井"
           ]
+        },
+        {
+          "city": "Sakaide",
+          "center": [
+            34.3168,
+            133.8601
+          ],
+          "bounds": {
+            "south": 34.3088,
+            "north": 34.3545,
+            "west": 133.82,
+            "east": 133.8913
+          },
+          "aliases": [
+            "坂出"
+          ]
+        },
+        {
+          "city": "Utazu",
+          "center": [
+            34.3104,
+            133.8251
+          ],
+          "bounds": {
+            "south": 34.2931,
+            "north": 34.3167,
+            "west": 133.8028,
+            "east": 133.8425
+          },
+          "aliases": [
+            "宇多津"
+          ]
+        },
+        {
+          "city": "Imabari",
+          "center": [
+            34.0624,
+            132.9925
+          ],
+          "bounds": {
+            "south": 34.0402,
+            "north": 34.0669,
+            "west": 132.9573,
+            "east": 132.998
+          },
+          "aliases": [
+            "今治"
+          ]
+        },
+        {
+          "city": "Imabari",
+          "center": [
+            34.0624,
+            132.9925
+          ],
+          "bounds": {
+            "south": 34.1281,
+            "north": 34.2972,
+            "west": 132.9381,
+            "east": 133.1239
+          }
+        },
+        {
+          "city": "Yamaguchi",
+          "center": [
+            34.1689,
+            131.4653
+          ],
+          "bounds": {
+            "south": 34.0825,
+            "north": 34.107,
+            "west": 131.3858,
+            "east": 131.4071
+          }
+        },
+        {
+          "city": "Sendai",
+          "center": [
+            38.2594,
+            140.8769
+          ],
+          "bounds": {
+            "south": 38.2618,
+            "north": 38.2708,
+            "west": 140.9066,
+            "east": 140.9181
+          }
         }
       ],
       "bikesOnly": true,
@@ -1929,9 +2016,9 @@
         139.7347
       ],
       "bounds": {
-        "south": 26.1499,
+        "south": 24.3314,
         "north": 38.2874,
-        "west": 127.6352,
+        "west": 124.1101,
         "east": 140.9834
       },
       "discoveryUrl": "https://api-public.odpt.org/api/v4/gbfs/docomo-cycle/gbfs.json",
@@ -2112,8 +2199,8 @@
           ],
           "bounds": {
             "south": 33.208,
-            "north": 33.2527,
-            "west": 131.5739,
+            "north": 33.2634,
+            "west": 131.5289,
             "east": 131.6607
           },
           "aliases": [
@@ -2198,7 +2285,7 @@
             135.8123
           ],
           "bounds": {
-            "south": 34.663,
+            "south": 34.6433,
             "north": 34.7034,
             "west": 135.7767,
             "east": 135.8519
@@ -2414,6 +2501,61 @@
           "aliases": [
             "大津"
           ]
+        },
+        {
+          "city": "Onna",
+          "center": [
+            26.5119,
+            127.8689
+          ],
+          "bounds": {
+            "south": 26.5074,
+            "north": 26.5407,
+            "west": 127.8638,
+            "east": 127.9504
+          },
+          "aliases": [
+            "恩納"
+          ]
+        },
+        {
+          "city": "Ishigaki",
+          "center": [
+            24.3448,
+            124.1572
+          ],
+          "bounds": {
+            "south": 24.3314,
+            "north": 24.3739,
+            "west": 124.1101,
+            "east": 124.1914
+          }
+        },
+        {
+          "city": "Fujikawaguchiko",
+          "center": [
+            35.4979,
+            138.7628
+          ],
+          "bounds": {
+            "south": 35.4939,
+            "north": 35.5029,
+            "west": 138.7638,
+            "east": 138.7749
+          }
+        },
+        {
+          "city": "Fujiyoshida",
+          "center": [
+            35.4844,
+            138.7974
+          ],
+          "bounds": {
+            "south": 35.4934,
+            "north": 35.5024,
+            "west": 138.7982,
+            "east": 138.8092
+          }
         }
       ],
       "bikesOnly": true,
