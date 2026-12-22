@@ -506,15 +506,21 @@ Bolt and Lime publish no Italian feed; Lime's Catania scooters come from its
   10:24 to 12:54 its feeds answered 404, and on the 17th its token server 503
   too; on Saturday the 19th its token server answered 503 from 04:04 UTC and
   its feeds 404 from 04:41, eleven of the twelve expired, and all were back
-  between 06:03 and 06:16, at the same addresses each time. Voi publishes no public feed of its own for
+  between 06:03 and 06:16, at the same addresses each time. The 404s of the
+  twelve feeds' parking, 24 to 60 a week for each, are such stops and nothing
+  else: from 25 November to 22 December 2026 the cache's log has them on those
+  three days and on 26 November from 13:00 to 15:00 UTC alone, while the
+  scooters' reads failed too. Voi publishes no public feed of its own for
   these towns to fall back on: on 9 November 2026 MobilityData's registry
   listed Voi's own GBFS in Belgium and France only, and in Germany MobiData
   BW's eight Baden-Württemberg towns; Mobidrom's combined bundle stops with
   it. Read again on 20 December 2026, the registry was the same, and MobiData
-  BW's `voi_de` held 3,375 vehicles, none north of 49.57° (Mannheim). So Sentry hears of such a stall only after 3 hours
-  ([OBSERVABILITY.md](OBSERVABILITY.md)); Grafana shows it as it happens, since
-  20 December 2026 as one "feed stopped" alert for the twelve, `germany:voi_de_nrw`, whose value
-  is how many of them are expired, rather than one per town.
+  BW's `voi_de` held 3,375 vehicles, none north of 49.57° (Mannheim). So
+  Sentry hears of such a stall only after 3 hours
+  ([OBSERVABILITY.md](OBSERVABILITY.md)); Grafana shows it as it happens,
+  since 20 December 2026 as one "feed stopped" alert for the twelve,
+  `germany:voi_de_nrw`, whose value is how many of them are expired, rather
+  than one per town.
 - **Scooters:** through the cache's own code at 14:12, Voi had 16,455
   available scooters: Köln 4,074, Düsseldorf / Neuss 2,192, Bonn / Siegburg /
   Sankt Augustin 1,803, Dortmund 1,393, Duisburg / Oberhausen 1,293, Essen

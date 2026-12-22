@@ -342,7 +342,8 @@ function errorResponse(message: string, status: number, retryAfter?: string, tim
   );
 }
 
-type Upstream<T> = { ok: true; value: T } | { ok: false; failure: UpstreamFailure };
+/** `reason`, for the log: the status, or the error where no answer came. */
+type Upstream<T> = { ok: true; value: T } | { ok: false; failure: UpstreamFailure; reason?: string };
 
 function validCoordinate(lat: number, lng: number): boolean {
   return Number.isFinite(lat) && lat >= -90 && lat <= 90 && Number.isFinite(lng) && lng >= -180 && lng <= 180;
@@ -355,11 +356,12 @@ async function fetchJson(url: URL, headers: Record<string, string>, timeoutMs: n
       signal: AbortSignal.timeout(Math.max(0, timeoutMs)),
     });
     if (response.status === 429) return { ok: false, failure: 'rateLimited' };
-    if (!response.ok) return { ok: false, failure: 'unavailable' };
+    if (!response.ok) return { ok: false, failure: 'unavailable', reason: `HTTP ${response.status}` };
     return { ok: true, value: await response.json() };
   } catch (error) {
-    const timedOut = error instanceof DOMException && error.name === 'TimeoutError';
-    return { ok: false, failure: timedOut ? 'timedOut' : 'unavailable' };
+    if (error instanceof DOMException && error.name === 'TimeoutError') return { ok: false, failure: 'timedOut' };
+    // Not what JSON.parse says, which quotes the answer: it may hold the address asked for.
+    return { ok: false, failure: 'unavailable', reason: error instanceof SyntaxError ? 'not JSON' : String(error) };
   }
 }
 
@@ -622,6 +624,12 @@ async function searchPhoton(search: Search, own: PhotonService | null, deadline:
     console.warn(JSON.stringify({ event: 'photon_fallback', failure: answer.failure }));
     answer = await ask(PUBLIC_PHOTON_URL, {}, timeLeft());
   }
+  // The public one could not be reached: one more try. On 22 December 2026, within two minutes, two of ten calls from
+  // the Worker got no answer and the others one in 0.1 to 0.4 s; eighteen calls from a server of ours all had one.
+  if (!answer.ok && answer.failure === 'unavailable' && timeLeft() > 0) {
+    console.warn(JSON.stringify({ event: 'photon_retry', reason: answer.reason }));
+    answer = await ask(PUBLIC_PHOTON_URL, {}, timeLeft());
+  }
   if (!answer.ok) return answer;
   const features = (answer.value as PhotonResponse | null)?.features;
   if (!Array.isArray(features)) return { ok: false, failure: 'invalid' };
@@ -814,7 +822,7 @@ async function searchPlaces(search: Search, settings: Record<string, unknown>, k
   if (found.value.candidates.length || cityOnItsWay) return found;
   const more = await searchPhoton(search, photon, deadline, true);
   if (more.ok) return { ok: true, value: { sources: ['Geoapify', 'Photon'], candidates: more.value.candidates } };
-  console.warn(JSON.stringify({ event: 'photon_failure', failure: more.failure }));
+  console.warn(JSON.stringify({ event: 'photon_failure', failure: more.failure, reason: more.reason }));
   return more;
 }
 

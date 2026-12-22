@@ -1035,16 +1035,39 @@ describe('Geoapify', () => {
 
     const response = await POST(postRequest('Place du Châtelet Paris', 'fr', ZURICH));
 
-    expect(asked(fetchMock, PHOTON_HOST)).toHaveLength(1);
+    expect(asked(fetchMock, PHOTON_HOST)).toHaveLength(2);
     expect(response.status).toBe(502);
     expect(response.headers.get('retry-after')).toBe('30');
-    expect(warn).toHaveBeenCalledWith(JSON.stringify({ event: 'photon_failure', failure: 'unavailable' }));
+    expect(warn).toHaveBeenCalledWith(JSON.stringify({ event: 'photon_failure', failure: 'unavailable', reason: 'HTTP 503' }));
 
     // Nothing, where both say so.
     stubUpstreams({ geoapify: { towns: [], nearby: [], anywhere: [] }, photon: [] });
     const none = await POST(postRequest('Place du Châtelet Paris', 'fr', ZURICH));
     expect(none.status).toBe(200);
     await expect(none.json()).resolves.toEqual([]);
+  });
+
+  it('asks Photon once more when it could not be reached, not when it is slow or has had too many', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const search = async (first: Error | number) => {
+      const answers = stubUpstreams({ geoapify: { towns: [], nearby: [], anywhere: [] }, photon: [RIVOLI] });
+      let failed = false;
+      const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+        if (new URL(String(input)).hostname !== PHOTON_HOST || failed) return answers(input);
+        failed = true;
+        if (typeof first === 'number') return new Response('', { status: first });
+        throw first;
+      });
+      vi.stubGlobal('fetch', fetchMock);
+      const response = await POST(postRequest('Rue de Rivoli 10', 'fr', ZURICH));
+      return { status: response.status, asked: asked(fetchMock, PHOTON_HOST).length };
+    };
+
+    expect(await search(new TypeError('Network connection lost.'))).toEqual({ status: 200, asked: 2 });
+    expect(warn).toHaveBeenLastCalledWith(JSON.stringify({ event: 'photon_retry', reason: 'TypeError: Network connection lost.' }));
+    expect(await search(403)).toEqual({ status: 200, asked: 2 });
+    expect(await search(429)).toEqual({ status: 503, asked: 1 });
+    expect(await search(new DOMException('The operation timed out.', 'TimeoutError'))).toEqual({ status: 504, asked: 1 });
   });
 
   it('looks for an address typed with a town of bikes alone in the town, for the website and the apps that show it', async () => {

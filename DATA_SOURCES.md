@@ -571,7 +571,10 @@ centre, with what is left of the search's ten seconds; not when a city of the
 catalog starts with the text, which is shown at once, nor after Geoapify's near
 misses. If Photon cannot answer then, the search has failed, which the app says
 and offers to try again, and the Worker logs `photon_failure`: it does not say
-that there is no such place. Its use is free within reasonable limits and may be throttled;
+that there is no such place. A Photon that can't be reached is asked once more
+first (`photon_retry` in the log, with the reason): on 22 December 2026 two of
+ten calls from the Worker got no answer, and eighteen from a server of ours all
+did. Its use is free within reasonable limits and may be throttled;
 `PHOTON_API_URL` points the search at a Photon of our own, with the public one
 standing in when ours fails (see DEPLOY.md). The `X-Geocoding-Data-Source`
 response header names where the answer came from: `Verified scooter city
