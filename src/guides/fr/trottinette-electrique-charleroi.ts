@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'Trottinette électrique à Charleroi : Dott, Pony et Bolt, prix, stationnement, zones lentes et aéroport en 2026',
   lede: 'Pour louer une trottinette électrique à Charleroi, vous avez **Dott**, **Pony** et **Bolt**, tous trois cités par la Ville et la Région. Le 17 octobre 2026, Dott affichait 1 € au déverrouillage et 0,35 € la minute, Pony 0,50 € et 0,26 €. Chez Dott, la location se termine sur un de ses emplacements ; dans plusieurs rues de la Ville Basse, les apps brident les trottinettes à 7 ou 8 km/h, et Dott interdit de rouler autour de la gare de Charleroi-Central et des terminaux de l’aéroport.',
   published: '2026-10-17',
-  updated: '2026-10-25',
+  updated: '2026-12-22',
   city: 'be:Charleroi',
   sections: [
     {
@@ -45,7 +45,7 @@ const guide: Guide = {
             ],
           },
         },
-        'Ces prix excluent pass et promotions ; seul compte le prix affiché dans l’app avant le déverrouillage. Chez Bolt, l’app affiche le prix avant le déverrouillage. À [Bruxelles](guide:brussels), où les trottinettes partagées disparaîtront le 1er janvier 2027, Dott facture 0,37 € la minute.',
+        'Ces prix excluent pass et promotions ; seul compte le prix affiché dans l’app avant le déverrouillage. Chez Bolt, l’app affiche le prix avant le déverrouillage. À [Bruxelles](guide:brussels), les trottinettes partagées disparaissent le 1er janvier 2027, et Dott a déjà retiré les siennes.',
         'La loi autorise la trottinette dès 16 ans, mais Dott et Bolt ne louent qu’à partir de **18 ans** en Belgique. Pony, selon ses conditions belges du 21 août 2025, loue dès **16 ans**.',
       ],
     },

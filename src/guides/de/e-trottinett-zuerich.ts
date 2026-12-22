@@ -6,17 +6,17 @@ const guide: Guide = {
   topic: 'zurich',
   name: 'E-Trottinett Zürich: Anbieter, Preise, Zonen',
   title: 'E-Trottinett Zürich mieten 2026: Apps, Preise, Sperrzonen',
-  description: 'E-Trottinett in Zürich mieten: sieben Apps, was 10 und 20 Minuten kosten, welcher Anbieter am günstigsten ist und wo du nicht fahren oder parkieren darfst.',
+  description: 'E-Trottinett in Zürich mieten: sechs Apps, was 10 und 20 Minuten kosten, welcher Anbieter am günstigsten ist und wo du nicht fahren oder parkieren darfst.',
   headline: 'E-Trottinett Zürich: Anbieter, Preise, Sperrzonen und wo du parkierst',
-  lede: 'Ein E-Trottinett in Zürich mietest du in der App von Lime, Bolt, Bird, Voi, Dott, Hopp oder PubliBike: QR-Code scannen, entsperren und auf dem Velostreifen losfahren, mit höchstens 20 km/h. Am günstigsten ist PubliBike mit CHF 1.– plus 20 Rappen pro Minute: Zehn Minuten kosten dort CHF 3.–, bei Hopp CHF 5.–, bei Bolt und Voi CHF 5.20 (CHF 1.– plus 42 Rappen), Stand November 2026. In der Altstadt und auf dem Bahnhofplatz kannst du die Fahrt nicht beenden: Parkiere in einer Parkierzone der App oder ausserhalb der Parkverbotszone.',
+  lede: 'Ein E-Trottinett in Zürich mietest du in der App von Lime, Bolt, Voi, Dott, Hopp oder PubliBike: QR-Code scannen, entsperren und auf dem Velostreifen losfahren, mit höchstens 20 km/h. Am günstigsten ist PubliBike mit CHF 1.– plus 20 Rappen pro Minute: Zehn Minuten kosten dort CHF 3.–, bei Hopp CHF 5.–, bei Bolt und Voi CHF 5.20 (CHF 1.– plus 42 Rappen), Stand November 2026. In der Altstadt und auf dem Bahnhofplatz kannst du die Fahrt nicht beenden: Parkiere in einer Parkierzone der App oder ausserhalb der Parkverbotszone.',
   published: '2026-10-12',
-  updated: '2026-10-23',
+  updated: '2026-12-22',
   city: 'ch:zurich',
   sections: [
     {
       heading: 'Welche E-Scooter kannst du in Zürich mieten?',
       blocks: [
-        'In Zürich mietest du E-Trottinette von sieben Marken: Bird, Bolt, Dott, Hopp, Lime, Voi und PubliBike. Die Stadt zählte im März 2025 sieben Anbieter mit Bewilligung, E-Trottinette, E-Bikes und E-Mopeds zusammengenommen. Gut zu wissen bei vier von ihnen:',
+        'In Zürich mietest du E-Trottinette von sechs Marken: Bolt, Dott, Hopp, Lime, Voi und PubliBike. Die siebte, Bird, hat Zürich im Dezember 2026 verlassen; auf ihrer Website steht keine Schweizer Stadt mehr. Die Stadt zählte im März 2025 sieben Anbieter mit Bewilligung, E-Trottinette, E-Bikes und E-Mopeds zusammengenommen. Gut zu wissen bei vier von ihnen:',
         {
           list: [
             '**Lime**: In Zürich kannst du Lime auch über die Uber-App mieten.',
@@ -25,11 +25,11 @@ const guide: Guide = {
             '**PubliBike**, die Schweizer Firma hinter Züri Velo: seit dem 26. Februar 2026 mit E-Trottinetten unterwegs, bewilligt sind bis zu 400. An Züri-Velo-Stationen darfst du sie nicht abstellen.',
           ],
         },
-        'Am 12. Oktober 2026 zeigte die [Karte rund um Zürich](map:ch:zurich) etwa 5200 Fahrzeuge dieser sieben Marken, die Agglomeration eingerechnet. So kommst du zu deinem Trotti:',
+        'Am 12. Oktober 2026 zeigte die [Karte rund um Zürich](map:ch:zurich) etwa 5200 Fahrzeuge dieser Marken und von Bird, die Agglomeration eingerechnet. So kommst du zu deinem Trotti:',
         {
           steps: [
             'Das nächste Trotti, egal von welchem Anbieter, auf der [Live-Karte von Zürich](map:ch:zurich) suchen.',
-            'Antippen, die App des Anbieters öffnen, dich registrieren und eine Kredit- oder Debitkarte hinterlegen. Lime, Bolt, Bird, Voi, Dott und PubliBike verlangen laut ihren Schweizer Bedingungen, dass du mindestens 18 bist.',
+            'Antippen, die App des Anbieters öffnen, dich registrieren und eine Kredit- oder Debitkarte hinterlegen. Lime, Bolt, Voi, Dott und PubliBike verlangen laut ihren Schweizer Bedingungen, dass du mindestens 18 bist.',
             'QR-Code scannen, entsperren und auf dem Velostreifen oder der Strasse losfahren.',
             'Die Fahrt dort beenden, wo die App es zulässt, und das verlangte Foto machen.',
           ],
@@ -39,7 +39,7 @@ const guide: Guide = {
     {
       heading: 'Was kostet ein E-Trottinett in Zürich?',
       blocks: [
-        'Du zahlst eine Gebühr fürs Entsperren und einen Minutenpreis. Die Tabelle zeigt die veröffentlichten Tarife, Stand November 2026; je nach Zone können sie abweichen. Den Endpreis zeigt dir jede App vor dem Entsperren, auch die von Bird.',
+        'Du zahlst eine Gebühr fürs Entsperren und einen Minutenpreis. Die Tabelle zeigt die veröffentlichten Tarife, Stand November 2026; je nach Zone können sie abweichen. Den Endpreis zeigt dir jede App vor dem Entsperren.',
         {
           table: {
             caption: 'Veröffentlichte Tarife für E-Trottinette in Zürich, Stand November 2026',
@@ -120,7 +120,7 @@ const guide: Guide = {
       blocks: [
         {
           list: [
-            '**Ab 18** bei Lime, Bolt, Bird, Voi, Dott und PubliBike, laut ihren Schweizer Bedingungen. Das Gesetz selbst: ab 16 ohne Führerausweis, ab 14 mit Führerausweis der Kategorie M.',
+            '**Ab 18** bei Lime, Bolt, Voi, Dott und PubliBike, laut ihren Schweizer Bedingungen. Das Gesetz selbst: ab 16 ohne Führerausweis, ab 14 mit Führerausweis der Kategorie M.',
             '**Velostreifen oder Veloweg**, wo es einen gibt, sonst die Strasse. **Nie aufs Trottoir**: CHF 40.– Busse.',
             '**Nur eine Person**, niemand fährt mit.',
             '**Licht an**, auch am Tag: Ohne kostet es tagsüber CHF 20.–.',
@@ -136,7 +136,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Welche App brauche ich für ein E-Trottinett in Zürich?',
-      answer: 'Die App des Anbieters, dessen Trotti du nimmst: Lime, Bolt, Bird, Voi, Dott, Hopp oder PubliBike. Lime kannst du in Zürich auch über die Uber-App mieten. Die [Live-Karte von Zürich](map:ch:zurich) zeigt die Trottis aller sieben Marken, und ein Tippen öffnet die passende App.',
+      answer: 'Die App des Anbieters, dessen Trotti du nimmst: Lime, Bolt, Voi, Dott, Hopp oder PubliBike. Lime kannst du in Zürich auch über die Uber-App mieten. Die [Live-Karte von Zürich](map:ch:zurich) zeigt die Trottis aller sechs Marken, und ein Tippen öffnet die passende App.',
     },
     {
       question: 'Können Touristen in Zürich ein E-Trottinett mieten?',
@@ -144,7 +144,7 @@ const guide: Guide = {
     },
     {
       question: 'Bin ich auf einem Miet-Trotti versichert?',
-      answer: 'Lime, Bolt, Voi und Dott haben eine Haftpflichtversicherung im Preis, sie zahlt aber erst nach deiner eigenen Privathaftpflicht. Bird schreibt in seinen Bedingungen, die Trottis seien haftpflichtversichert. PubliBike versichert nichts: Laut AGB ist die Versicherung Sache der Kundschaft. Mitfahrende sind nie gedeckt.',
+      answer: 'Lime, Bolt, Voi und Dott haben eine Haftpflichtversicherung im Preis, sie zahlt aber erst nach deiner eigenen Privathaftpflicht. PubliBike versichert nichts: Laut AGB ist die Versicherung Sache der Kundschaft. Mitfahrende sind nie gedeckt.',
     },
     {
       question: 'Gilt in Zürich eine Helmpflicht für E-Trottinette?',
@@ -168,6 +168,7 @@ const guide: Guide = {
     { title: 'Stadt Zürich: Elektro-Trendfahrzeuge, was gilt', url: 'https://www.stadt-zuerich.ch/de/mobilitaet/verkehrssicherheit/sicher-auf-dem-velo/elektro-trendfahrzeuge.html' },
     { title: 'Stadtratsbeschluss Nr. 1828/2026 zu den E-Trottinetten von PubliBike (PDF)', url: 'https://www.stadt-zuerich.ch/content/dam/web/de/politik-verwaltung/politik-recht/stadtratsbeschluesse/2026/05/stzh-strb-2026-1828.pdf' },
     { title: 'PubliBike: Preise & Abos', url: 'https://www.publibike.ch/de/abos' },
+    { title: 'Bird: Orte, an denen Bird vermietet, keiner davon in der Schweiz (22. Dezember 2026)', url: 'https://bird.co/' },
     { title: 'Stadt Zürich, Kampagne Street Smart: E-Trottinett', url: 'https://www.stadt-zuerich.ch/artikel/de/kampagne/street-smart/e-trottinett.html' },
     { title: 'TCS Zürich: Interview mit dem Chef der städtischen Verkehrssicherheit, September 2026', url: 'https://www.tcs.ch/de/der-tcs/sektionen/zuerich/news/verkehrssicherheit-10-26.php' },
     { title: 'Ordnungsbussenverordnung (OBV), Bussenliste', url: 'https://www.fedlex.admin.ch/eli/cc/2019/93/de' },

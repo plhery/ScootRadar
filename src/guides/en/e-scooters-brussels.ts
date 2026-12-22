@@ -5,24 +5,24 @@ const guide: Guide = {
   slug: 'e-scooters-brussels',
   topic: 'brussels',
   name: 'Renting an e-scooter in Brussels',
-  title: 'E-scooter Brussels 2026: Bolt and Dott prices, 2027 ban',
-  description: 'Rent a Bolt or Dott e-scooter in Brussels until 31 December 2026: €0.31 a minute on Bolt, €0.37 on Dott. 18+ with an ID scan; end rides in a drop zone.',
-  headline: 'E-scooters in Brussels: renting until 31 December 2026, prices, drop zones and the 2027 ban',
-  lede: 'You can still rent an e-scooter in Brussels until 31 December 2026, from Bolt (€0.99 to unlock, then €0.31 a minute) or Dott (€1, then €0.37 a minute), under a transitional arrangement (rates published on 30 October 2026). You must be 18, scan an ID document in the app and end every ride in a drop zone. The Brussels government has decided there will be no shared e-scooters from 1 January 2027, only shared bikes; your own e-scooter stays legal.',
+  title: 'E-scooter Brussels 2026: Bolt’s prices, 2027 ban',
+  description: 'Rent an e-scooter in Brussels from Bolt until 30 December 2026: €0.99 to unlock, then €0.31 a minute. 18+ with an ID scan; end rides in a drop zone.',
+  headline: 'E-scooters in Brussels: renting until 30 December 2026, prices, drop zones and the 2027 ban',
+  lede: 'You can still rent an e-scooter in Brussels for a few days, and only from Bolt (€0.99 to unlock, then €0.31 a minute, published on 30 October 2026): Bolt takes its scooters away on 30 December 2026, and Dott has had none for rent since 18 December. You must be 18, scan an ID document in the app and end every ride in a drop zone. The Brussels government has decided there will be no shared e-scooters from 1 January 2027, only shared bikes; your own e-scooter stays legal.',
   published: '2026-10-13',
-  updated: '2026-12-08',
+  updated: '2026-12-22',
   city: 'be:Bruxelles',
   sections: [
     {
       heading: 'Can you still rent an e-scooter in Brussels?',
       blocks: [
-        'Yes, until 31 December 2026, from **Bolt** and **Dott**, the two operators the region chose at the end of 2023, under a transitional arrangement announced on 21 August 2026.',
-        { note: 'The last day is 31 December 2026: the Brussels government has decided there will be no shared e-scooters in the Brussels-Capital Region from 1 January 2027.' },
-        'The [map around Brussels](map:be:Bruxelles) shows Dott’s and Bolt’s scooters free to rent. To rent one:',
+        'Yes, but only from **Bolt**, and only for a few days. Bolt and **Dott**, the two operators the region chose at the end of 2023, ran under a transitional arrangement announced on 21 August 2026. Both said they would take their scooters away on 30 December 2026, BRUZZ reported on 15 December; Dott’s open data has listed none since 18 December, only its e-bikes.',
+        { note: 'It ends with 2026: the Brussels government has decided there will be no shared e-scooters in the Brussels-Capital Region from 1 January 2027.' },
+        'The [map around Brussels](map:be:Bruxelles) shows Bolt’s scooters free to rent. To rent one:',
         {
           steps: [
-            'Find the nearest scooter on the map: ScootRadar shows Bolt and Dott together.',
-            'Open the operator’s app, create an account and scan your ID document.',
+            'Find the nearest scooter on the map.',
+            'Open Bolt’s app, create an account and scan your ID document.',
             'Scan the QR code on the scooter and ride on the cycle lane or the road.',
             'Park it upright in a drop zone and end the ride.',
           ],
@@ -40,7 +40,7 @@ const guide: Guide = {
       ],
     },
     {
-      heading: 'Bolt or Dott: e-scooter prices in Brussels',
+      heading: 'Bolt’s e-scooter prices in Brussels',
       blocks: [
         'You pay to unlock, then by the minute; the app shows the final price.',
         {
@@ -49,7 +49,6 @@ const guide: Guide = {
             head: ['Operator', 'Unlock', 'Per minute', '10 minutes', '20 minutes'],
             rows: [
               ['Bolt, e-scooter', '€0.99', '€0.31', '€4.09', '€7.19'],
-              ['Dott, e-scooter', '€1.00', '€0.37', '€4.70', '€8.40'],
               ['Bolt, e-bike', 'Free', '€0.25', '€2.50', '€5.00'],
               ['Dott, e-bike', '€1.00', '€0.32', '€4.20', '€7.40'],
             ],
@@ -73,7 +72,7 @@ const guide: Guide = {
         'A drop zone is either a box painted on the ground or an area that exists only in the app. The City of Brussels alone lists **400**, 226 of them in the Pentagon, the old centre inside the inner ring. Find the nearest in the app before you arrive, and leave the scooter upright. On protest days the Region can have the Pentagon cleared: from 22 to 24 October 2026 you couldn’t end a ride there.',
         {
           list: [
-            '**Uccle** has no drop zones on its own municipal streets, only on regional roads, and in the south of the commune you can neither ride nor park a Dott.',
+            '**Uccle** has no drop zones on its own municipal streets, only on regional roads.',
             '**Brussels Airport** is in Zaventem, outside the region: you can’t end a ride there.',
           ],
         },
@@ -105,9 +104,7 @@ const guide: Guide = {
               ['Gare du Midi (Brussels-Midi), the Eurostar and TGV station', 'No riding and no ending rides around the station'],
               ['Central Station (Gare Centrale)', 'Ride through, no parking'],
               ['Gare du Nord (Brussels-North)', 'No ending rides on Bolt'],
-              ['Brussels Park (Parc de Bruxelles), by the Royal Palace', 'No riding on Dott'],
-              ['Parc Léopold, in the European Quarter', 'No riding on Dott; slow, no parking on Bolt'],
-              ['Parc du Cinquantenaire', 'Ride through, no parking on Dott'],
+              ['Parc Léopold, in the European Quarter', 'Slow, no parking on Bolt'],
               ['Bois de la Cambre', 'Slow; no parking on Bolt'],
               ['Parks in Saint-Gilles and Forest', 'Mostly no riding'],
             ],
@@ -137,8 +134,8 @@ const guide: Guide = {
             ],
           },
         },
-        'Between the lower town (the Bourse, the Grand-Place) and the upper town (Mont des Arts, the Sablon), the streets climb steeply, often over cobblestones, and the scooter can stop dead in the Galeries Royales or Brussels Park. Cross tram rails as close to a right angle as you can. In the metro, STIB asks you not to ride in corridors or on platforms, and to leave shared scooters at street level.',
-        '**New Year’s Eve.** From noon on 31 December 2025 to 9:00 on 1 January 2026, every e-scooter, private ones included, was banned across the region. By 30 October 2026 no ban had been announced for 31 December 2026, the last day of shared scooters.',
+        'Between the lower town (the Bourse, the Grand-Place) and the upper town (Mont des Arts, the Sablon), the streets climb steeply, often over cobblestones, and the scooter can stop dead in the Galeries Royales. Cross tram rails as close to a right angle as you can. In the metro, STIB asks you not to ride in corridors or on platforms, and to leave shared scooters at street level.',
+        '**New Year’s Eve.** From noon on 31 December 2025 to 9:00 on 1 January 2026, every e-scooter, private ones included, was banned across the region. By 30 October 2026 no ban had been announced for 31 December 2026.',
       ],
     },
     {
@@ -146,7 +143,7 @@ const guide: Guide = {
       blocks: [
         'Bolt’s and Dott’s **shared e-bikes** stay after 31 December 2026; Bolt added 500 on 6 October 2026, La Libre reported. Voi rents shared bikes too. You park them in drop zones.',
         '**Villo!**, JCDecaux’s docked bike network, has 360 stations (30 October 2026) and runs until September 2028, before a new station-based e-bike network. It works by subscription; prices are on [villo.be](https://www.villo.be).',
-        'One last scooter ride before 1 January? Find the nearest Bolt or Dott on the [map of Brussels](map:be:Bruxelles).',
+        'One last scooter ride before 30 December? Find the nearest Bolt on the [map of Brussels](map:be:Bruxelles).',
       ],
     },
     {
@@ -165,7 +162,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Are shared e-scooters banned in Brussels?',
-      answer: 'Not yet: Bolt and Dott rent them until 31 December 2026. The Brussels government has decided they go from 1 January 2027; shared e-bikes and Villo! stay.',
+      answer: 'From 1 January 2027, yes: the Brussels government decided it and Parliament confirmed it. Until then only Bolt still rents them, until 30 December 2026; Dott has had none since 18 December. Shared e-bikes and Villo! stay.',
     },
     {
       question: 'Can I still ride my own e-scooter in Brussels after 2027?',
@@ -177,21 +174,22 @@ const guide: Guide = {
     },
     {
       question: 'Can tourists rent an e-scooter in Brussels?',
-      answer: 'Yes, from 18, in the Bolt or Dott app. You scan an ID document before the first ride: Dott accepts a passport, Bolt a driving licence or another official ID.',
+      answer: 'Yes, from 18, in the Bolt app, until 30 December 2026. You scan a driving licence or another official ID before the first ride.',
     },
     {
       question: 'Which is cheaper in Brussels, Bolt or Dott?',
-      answer: 'Bolt, on the rates published on 30 October 2026: a 15-minute scooter ride costs about €5.64, against €6.55 with Dott. Bolt’s e-bike is cheaper still, with no unlock fee and €0.25 a minute. The app shows the final price.',
+      answer: 'Bolt, on the rates published on 30 October 2026: 15 minutes on an e-bike cost €3.75, against €5.80 with Dott. Only Bolt still rents scooters, at about €5.64 for 15 minutes. The app shows the final price.',
     },
     {
       question: 'Can I take a shared e-scooter to Brussels Airport?',
-      answer: 'No. The airport is in Zaventem, outside the Brussels-Capital Region, where Bolt’s and Dott’s areas stop.',
+      answer: 'No. The airport is in Zaventem, outside the Brussels-Capital Region, where Bolt’s area stops.',
     },
   ],
   sources: [
     { title: 'VRT NWS: Brussels bans shared e-scooters from 2027 (11 June 2026, Dutch)', url: 'https://www.vrt.be/vrtnws/nl/2026/06/11/brussel-verbiedt-deelsteps-vanaf-2027/' },
     { title: 'BRUZZ: Brussels’ transitional arrangement for shared bikes and scooters (21 August 2026, Dutch)', url: 'https://www.bruzz.be/actua/mobiliteit/deelfietsen-blijven-beschikbaar-na-1-september-brussel-heeft-overgangsregeling-klaar-2026-08-21' },
     { title: 'Nieuwsfiets: Brussels sets a new framework for shared bikes (24 November 2026, Dutch)', url: 'https://nieuwsfiets.nu/2026/11/24/brussel-legt-nieuw-kader-voor-deelfietsen-vast/' },
+    { title: 'BRUZZ: Dott and Bolt take their shared scooters out of Brussels on 30 December (15 December 2026, Dutch)', url: 'https://www.bruzz.be/actua/mobiliteit/dott-haalt-op-30-december-deelsteps-weg-uit-brussel-2026-12-15' },
     { title: 'democratie.brussels: petition to keep shared e-scooters in Brussels (French)', url: 'https://democratie.brussels/initiatives/i-271?locale=fr' },
     { title: 'BRUZZ: shared scooters barred from the city centre again ahead of a pupils’ protest (22 October 2026, Dutch)', url: 'https://www.bruzz.be/actua/mobiliteit/opnieuw-stepverbod-stadscentrum-vanwege-aangekondigd-scholierenprotest-2026-10-22' },
     { title: 'La DH: no date yet for the ban on bikes and scooters in the piétonnier (16 October 2026, French)', url: 'https://www.dhnet.be/regions/bruxelles/bruxelles-mobilite/2026/10/16/a-quand-linterdiction-des-velos-sur-le-pietonnier-de-bruxelles-la-mesure-annoncee-pour-janvier-dernier-peine-a-se-concretiser-STP4637UTZH6TOTYP2RYNI7V5Y/' },

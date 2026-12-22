@@ -8,9 +8,9 @@ const guide: Guide = {
   title: 'E-scooter prices in Switzerland 2026: what a ride costs',
   description: 'E-scooter prices in Switzerland as of November 2026: unlock fee and rate per minute by operator and city, ten minutes from CHF 3, passes and extra fees.',
   headline: 'E-scooter prices in Switzerland: what a shared e-scooter costs, city by city',
-  lede: 'A shared e-scooter in Switzerland usually costs CHF 1 to unlock plus CHF 0.39 to CHF 0.48 a minute, as of November 2026, so ten minutes cost CHF 4.90 to CHF 5.80. PubliBike is the cheapest, in Zürich and Biel: CHF 1 plus CHF 0.20 a minute, or CHF 3 for ten minutes. In Basel, Dott and Voi are the cheapest at CHF 4.90 for ten minutes; in Zürich, among the other operators, Hopp at CHF 5. Dott charges CHF 1.00 to CHF 1.50 to unlock, depending on the town, Lime quotes its prices plus VAT, and every operator’s app, Bird’s included, shows the final price before you unlock.',
+  lede: 'A shared e-scooter in Switzerland usually costs CHF 1 to unlock plus CHF 0.39 to CHF 0.48 a minute, as of November 2026, so ten minutes cost CHF 4.90 to CHF 5.80. PubliBike is the cheapest, in Zürich and Biel: CHF 1 plus CHF 0.20 a minute, or CHF 3 for ten minutes. In Basel, Dott and Voi are the cheapest at CHF 4.90 for ten minutes; in Zürich, among the other operators, Hopp at CHF 5. Dott charges CHF 1.00 to CHF 1.50 to unlock, depending on the town, Lime quotes its prices plus VAT, and every operator’s app shows the final price before you unlock.',
   published: '2026-10-12',
-  updated: '2026-10-23',
+  updated: '2026-12-22',
   sections: [
     {
       heading: 'How much does an e-scooter cost in Switzerland?',
@@ -106,13 +106,12 @@ const guide: Guide = {
             rows: [
               ['Bolt', 'Pick-up fee up to CHF 100', 'Passed on, plus up to CHF 30'],
               ['Dott', 'Up to EUR 300 to recover it if you ignore parking or locking instructions; a fee for leaving the area', 'Passed on, plus EUR 50'],
-              ['Bird', 'Relocation costs passed on', 'Passed on'],
               ['PubliBike', 'CHF 30, then CHF 50 from the second time', '–'],
             ],
           },
         },
         'The police can also fine you directly. Leaving a scooter on the pavement with less than 1.50 m free for pedestrians, or where parking is banned, costs CHF 20; riding on the pavement costs CHF 40. The other fines are in [the Swiss e-scooter rules](guide:swiss-rules).',
-        'Expect a hold on your card too: Bolt and Bird may place an authorisation hold. A PubliBike rental lasts 24 hours at most.',
+        'Expect a hold on your card too: Bolt may place an authorisation hold. A PubliBike rental lasts 24 hours at most.',
       ],
     },
     {

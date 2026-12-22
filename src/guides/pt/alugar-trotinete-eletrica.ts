@@ -6,11 +6,11 @@ const guide: Guide = {
   topic: 'how-to-rent',
   name: 'Como alugar uma trotinete elétrica',
   title: 'Alugar trotinete elétrica: passo a passo e preços (2026)',
-  description: 'Como alugar uma trotinete elétrica em Portugal: Bolt, Lime ou Bird em cada cidade, a app, os 18 anos, a Bolt desde 0,15 €/min, onde andar e estacionar, Lisboa.',
+  description: 'Como alugar uma trotinete elétrica em Portugal: Bolt ou Lime em cada cidade, a app, os 18 anos, a Bolt desde 0,15 €/min, onde andar e estacionar, Lisboa.',
   headline: 'Alugar trotinete elétrica: como funcionam as trotinetes partilhadas, da app ao fim da viagem',
-  lede: 'Para alugar uma trotinete elétrica partilhada em Portugal, descarregue a app do operador, adicione um cartão, leia o código QR do guiador e, no fim, estacione onde a app deixar e tire uma fotografia. Em Lisboa, em Oeiras e no Porto há Bolt, Lime e Bird; em Almada, Bird e Lime; em Matosinhos e Coimbra, Bird e Bolt; em Faro, Lime e Bolt; em Santarém, Bolt; e na Maia, em Portimão, Olhão e na Covilhã, Bird. Em Cascais, a Bird está suspensa desde 1 de dezembro de 2026. A Bird e a Bolt só alugam a maiores de 18 anos, e a lei não exige carta de condução, seguro nem capacete. Paga um valor pelo desbloqueio e um preço por minuto, que a app mostra antes de desbloquear: em novembro de 2026, a Bolt anuncia minutos a partir de 0,15 € em Portugal. Ande na ciclovia ou na estrada, pela direita, nunca no passeio. Em Lisboa, o passe Navegante dá minutos grátis, mas a Câmara aprovou a 21 de outubro de 2026 suspender as trotinetes partilhadas: os operadores terão 60 dias para as retirar depois da notificação formal, e a Câmara conta já não as ter no fim de janeiro de 2027.',
+  lede: 'Para alugar uma trotinete elétrica partilhada em Portugal, descarregue a app do operador, adicione um cartão, leia o código QR do guiador e, no fim, estacione onde a app deixar e tire uma fotografia. Em Lisboa, em Oeiras, no Porto e em Faro há Bolt e Lime; em Almada, Lime; em Matosinhos, Coimbra e Santarém, Bolt. Não conte com a Bird: o seu site já não lista nenhuma cidade portuguesa, e a 22 de dezembro de 2026 os seus dados abertos não tinham nenhuma trotinete em Portugal. A Bolt só aluga a maiores de 18 anos, e a lei não exige carta de condução, seguro nem capacete. Paga um valor pelo desbloqueio e um preço por minuto, que a app mostra antes de desbloquear: em novembro de 2026, a Bolt anuncia minutos a partir de 0,15 € em Portugal. Ande na ciclovia ou na estrada, pela direita, nunca no passeio. Em Lisboa, o passe Navegante dá minutos grátis, mas a Câmara aprovou a 21 de outubro de 2026 suspender as trotinetes partilhadas: os operadores terão 60 dias para as retirar depois da notificação formal, e a Câmara conta já não as ter no fim de janeiro de 2027.',
   published: '2026-10-13',
-  updated: '2026-12-18',
+  updated: '2026-12-22',
   sections: [
     {
       heading: 'Como alugar uma trotinete elétrica, passo a passo',
@@ -18,7 +18,7 @@ const guide: Guide = {
         'Este guia trata das trotinetes partilhadas que se alugam ao minuto numa app, e não do aluguer ao dia numa loja. Os passos quase não mudam:',
         {
           steps: [
-            '**Descarregue a app** da Lime, da Bird ou da Bolt e crie uma conta.',
+            '**Descarregue a app** da Lime ou da Bolt e crie uma conta.',
             '**Adicione um cartão** de crédito ou de débito.',
             '**Confirme a idade ou a identidade,** se a app o pedir.',
             '**Veja o preço:** toque na trotinete no mapa da app antes de desbloquear.',
@@ -38,10 +38,9 @@ const guide: Guide = {
         'Um telemóvel com dados móveis, uma conta e um meio de pagamento. A lei não exige carta de condução nem seguro, nem fixa idade mínima: os 18 anos são regra dos operadores.',
         {
           table: {
-            caption: 'O que pedem a Bird e a Bolt em Portugal (termos, em novembro de 2026)',
+            caption: 'O que pede a Bolt em Portugal (termos, em novembro de 2026)',
             head: ['Operador', 'Idade mínima', 'Pagamento'],
             rows: [
-              ['Bird', '18 anos, que declara ao aceitar o contrato', 'Cartão de crédito ou de débito; retém 5 € antes de cada viagem e devolve-os em até 30 dias'],
               ['Bolt', '18 anos, também para os convidados de uma viagem em grupo', 'Cartão ou outro método aceite na app; pode cobrar uma taxa de serviço nos cartões Visa e Mastercard'],
             ],
           },
@@ -53,20 +52,20 @@ const guide: Guide = {
     {
       heading: 'Trotinetes partilhadas em Portugal: que app funciona em cada cidade',
       blocks: [
-        'Em Portugal, as trotinetes partilhadas são da Lime, da Bird e da Bolt.',
+        'Em Portugal, as trotinetes partilhadas são da Lime e da Bolt. A **Bird**, que tinha trotinetes em 11 localidades no fim de outubro de 2026, já não lista nenhuma cidade portuguesa no seu site, e a 22 de dezembro de 2026 os seus dados abertos não tinham nenhuma no país.',
         {
           table: {
-            caption: 'Operadores de trotinetes partilhadas por cidade (novembro de 2026)',
+            caption: 'Operadores de trotinetes partilhadas por cidade (dezembro de 2026)',
             head: ['Onde', 'Operadores', 'O que saber'],
             rows: [
-              ['Lisboa', 'Bolt, Lime e Bird', 'A viagem só termina num hotspot; 20 km/h no máximo; minutos grátis com o Navegante; a Câmara aprovou a 21 de outubro de 2026 suspendê-las e conta que saiam até ao fim de janeiro de 2027'],
-              ['Porto', 'Bolt, Lime e Bird', 'A viagem só termina num ponto de partilha, marcado a azul no chão'],
-              ['Matosinhos', 'Bird e Bolt', 'As duas têm licença da Câmara desde 2024; o regulamento municipal de 2022 só permite alugar das 6h00 às 22h00'],
-              ['Oeiras', 'Bird, Lime e Bolt', 'A viagem só começa e acaba num ponto move sinalizado'],
-              ['Almada e Costa da Caparica', 'Bird e Lime', 'Siga as zonas do mapa da app'],
-              ['Maia, Portimão, Olhão e Covilhã', 'Bird', '–'],
+              ['Lisboa', 'Bolt e Lime', 'A viagem só termina num hotspot; 20 km/h no máximo; minutos grátis com o Navegante; a Câmara aprovou a 21 de outubro de 2026 suspendê-las e conta que saiam até ao fim de janeiro de 2027'],
+              ['Porto', 'Bolt e Lime', 'A viagem só termina num ponto de partilha, marcado a azul no chão'],
+              ['Matosinhos', 'Bolt', 'Tem licença da Câmara desde 2024; o regulamento municipal de 2022 só permite alugar das 6h00 às 22h00'],
+              ['Oeiras', 'Lime e Bolt', 'A viagem só começa e acaba num ponto move sinalizado'],
+              ['Almada e Costa da Caparica', 'Lime', 'Siga as zonas do mapa da app'],
+              ['Maia, Portimão, Olhão e Covilhã', 'Nenhum no nosso mapa', 'A Bird era a única, e já não tem lá trotinetes'],
               ['Cascais', 'Nenhum', 'O serviço da Bird está suspenso desde 1 de dezembro de 2026, segundo a MobiCascais; os quiosques MobiCascais alugam trotinetes ao balcão'],
-              ['Coimbra', 'Bird e Bolt', 'Em agosto de 2026, a presidente da Câmara disse que a cidade «não tem condições» para elas e que prepara uma concessão e um regulamento'],
+              ['Coimbra', 'Bolt', 'Em agosto de 2026, a presidente da Câmara disse que a cidade «não tem condições» para elas e que prepara uma concessão e um regulamento'],
               ['Santarém', 'Bolt', 'A Câmara renovou o acordo com a Bolt em 2024: 20 km/h no máximo, 15 km/h em zonas do centro histórico'],
               ['Faro', 'Lime e Bolt', 'Só elas têm licença da Câmara, desde abril de 2025, com 350 trotinetes cada; a Lime tem também bicicletas'],
               ['Braga, Vila Nova de Gaia e Espinho', 'Nenhum', 'Braga votou em junho de 2026 o fim das trotinetes; Gaia cancelou o concurso em abril, e Espinho acabou com elas no fim de julho'],
@@ -81,17 +80,16 @@ const guide: Guide = {
       blocks: [
         'Paga um valor pelo desbloqueio e cada minuto em que a trotinete está desbloqueada, a andar ou parada, até a app confirmar o fim da viagem.',
         'Em novembro de 2026, a Bolt anuncia «um pequeno valor pelo desbloqueio» e minutos «a partir de 0,15 €», um valor nacional que pode variar com o local; tem também desbloqueios ilimitados a partir de 0,99 € por mês e passes semanais e mensais.',
-        '**Cada minuto iniciado conta** na Bird: 9 minutos e 20 segundos pagam-se como 10. Os minutos à procura de um lugar onde terminar também se pagam: à tarifa mais baixa que a Bolt anuncia, 0,15 € por minuto, 3 minutos somam 0,45 €.',
-        '**A cativação.** A Bird retém 5 € no cartão antes de cada viagem e devolve-os em até 30 dias; a Bolt cativa um valor quando reserva a trotinete, para confirmar o pagamento.',
+        '**Os minutos à procura de um lugar** onde terminar também se pagam: à tarifa mais baixa que a Bolt anuncia, 0,15 € por minuto, 3 minutos somam 0,45 €.',
+        '**A cativação.** A Bolt cativa um valor quando reserva a trotinete, para confirmar o pagamento.',
       ],
     },
     {
       heading: 'Trotinetes grátis em Lisboa com o passe Navegante',
       blocks: [
-        'Quem tem mais de 18 anos, morada fiscal em Lisboa e um passe Navegante válido recebe 200 minutos grátis por mês, 66 em cada operador: a Bird, a Bolt e a Lime. Só contam os primeiros 10 minutos de cada viagem: o resto paga-se ao preço do operador. Ative o benefício em cada app:',
+        'Quem tem mais de 18 anos, morada fiscal em Lisboa e um passe Navegante válido recebe 66 minutos grátis por mês em cada operador: a Bolt e a Lime. Só contam os primeiros 10 minutos de cada viagem: o resto paga-se ao preço do operador. Ative o benefício em cada app:',
         {
           list: [
-            '**Bird:** toque no aviso «Viagens Grátis com Navegante» e indique o número do cartão Navegante e o NIF.',
             '**Bolt:** em «2 rodas», abra «Ferramentas de Segurança» e depois «Passe Navegante».',
             '**Lime:** registe-se em [navegante.li.me](https://navegante.li.me/).',
           ],
@@ -103,7 +101,7 @@ const guide: Guide = {
       heading: 'Reservar e andar em grupo',
       blocks: [
         'Na app da Bolt, pode reservar a trotinete mais próxima para que esteja à sua espera quando lá chegar.',
-        'Nunca se afaste sem terminar a viagem: na Bird e na Bolt, uma trotinete abandonada continua a contar até ser recuperada, e a Bolt pode somar uma taxa de procura de até 120 €.',
+        'Nunca se afaste sem terminar a viagem: na Bolt, uma trotinete abandonada continua a contar até ser recuperada, e pode somar-se uma taxa de procura de até 120 €.',
         '**Em grupo,** a Bolt deixa, nalgumas zonas, desbloquear várias trotinetes com a mesma conta. Quem desbloqueia paga todas, e cada pessoa tem de ter 18 anos.',
       ],
     },
@@ -115,11 +113,10 @@ const guide: Guide = {
         'Deixe-a de pé, no descanso, sem tapar o passeio, entradas ou passadeiras, e tire a fotografia que a app pede, bem nítida.',
         {
           table: {
-            caption: 'O que a Bolt e a Bird podem cobrar, segundo os seus termos em Portugal (em novembro de 2026)',
+            caption: 'O que a Bolt pode cobrar, segundo os seus termos em Portugal (em novembro de 2026)',
             head: ['Operador', 'Mau estacionamento', 'Outras penalizações'],
             rows: [
               ['Bolt (termos de 15 de setembro de 2024)', 'Até 680 € por estacionar contra as regras; até 20 € sem fotografia clara', 'Recolha até 100 €, busca até 120 €, até 500 € se a trotinete não voltar em 48 horas; taxa de até 30 € quando lhe passa uma coima'],
-              ['Bird (contrato de 8 de dezembro de 2021)', 'Passa-lhe as coimas e as taxas de apreensão; recolha até 120 € se pedir que a recolham de uma área proibida', 'Até 500 € se a trotinete não voltar em 48 horas; uma taxa de administração quando lhe passa uma coima'],
             ],
           },
         },
@@ -132,7 +129,6 @@ const guide: Guide = {
         'O seguro não é obrigatório, esclareceu a ANSR a 19 de junho de 2025. A cobertura muda de operador para operador:',
         {
           list: [
-            '**Bird:** seguro de responsabilidade civil para a trotinete e de acidentes pessoais para quem a conduz; os danos na trotinete não estão cobertos.',
             '**Bolt:** os termos exigem que tenha um seguro de responsabilidade civil pessoal válido, e a Bolt só se reserva o direito de oferecer cobertura. O seguro de casa pode já o incluir: pergunte à seguradora.',
             '**Porto:** o regulamento obriga os operadores a ter seguro de responsabilidade civil e um seguro que cubra os utilizadores.',
           ],
@@ -142,8 +138,8 @@ const guide: Guide = {
           steps: [
             'Ponha-se em segurança e ligue **112** se houver feridos.',
             'Fotografe o local, os danos e o número da trotinete, e troque contactos com quem estiver envolvido.',
-            'Se alguém ficou ferido, participe à polícia: os termos da Bird e da Bolt pedem-no em 24 horas.',
-            'Avise o operador: Bolt, +351 300 528 370; Bird, +351 308 802 352 ou ola@bird.co; Lime, pela app.',
+            'Se alguém ficou ferido, participe à polícia: os termos da Bolt pedem-no em 24 horas.',
+            'Avise o operador: Bolt, +351 300 528 370; Lime, pela app.',
           ],
         },
       ],
@@ -162,7 +158,7 @@ const guide: Guide = {
     },
     {
       question: 'Qual é a melhor app para alugar trotinetes?',
-      answer: 'A que tiver uma trotinete perto de si: em Lisboa e no Porto há três operadores e, nas outras cidades, sobretudo a Bird. Ter duas apps instaladas, com cartão, poupa caminhadas.',
+      answer: 'A que tiver uma trotinete perto de si: em Lisboa, no Porto, em Oeiras e em Faro há Bolt e Lime e, nas outras cidades, só uma das duas. Ter ambas as apps instaladas, com cartão, poupa caminhadas.',
     },
     {
       question: 'Posso andar de trotinete partilhada no passeio?',
@@ -186,7 +182,8 @@ const guide: Guide = {
     { title: 'Câmara de Matosinhos: regulamento dos serviços de partilha (Edital n.º 1608/2022)', url: 'https://www.cm-matosinhos.pt/cmmatosinhos/uploads/writer_file/document/33006/regulamento_municipal_de_servicos_de_partilha_em_modos_suaves_de_transporte.pdf' },
     { title: 'O Mirante: trotinetas e bicicletas de uso partilhado vão continuar em Santarém (3 de fevereiro de 2024)', url: 'https://omirante.pt/sociedade/2024-02-03-Trotinetas-e-bicicletas-de-uso-partilhado-vao-continuar-em-Santarem-be2bd037' },
     { title: 'barlavento: Faro tem novos operadores licenciados para trotinetes e bicicletas partilhadas (15 de abril de 2025)', url: 'https://www.barlavento.pt/faro-tem-novos-operadores-licenciados-para-trotinetes-e-bicicletas-partilhadas/' },
-    { title: 'Bird: contrato de aluguer em Portugal (8 de dezembro de 2021)', url: 'https://bird.co/rental-agreements/portugal-pt/' },
+    { title: 'Bird: lista de cidades no site, sem nenhuma portuguesa (22 de dezembro de 2026)', url: 'https://bird.co/' },
+    { title: 'Zag Daily: a Bird sai dos mercados europeus (7 de dezembro de 2026, em inglês)', url: 'https://zagdaily.com/micromobility/bird-set-for-global-shutdown-on-15-december/' },
     { title: 'Lime: minutos grátis para titulares do Navegante mensal', url: 'https://navegante.li.me/' },
     { title: 'Câmara Municipal de Lisboa: Acordo de Colaboração com os operadores de trotinetes, 9 de janeiro de 2023 (PDF)', url: 'https://www.lisboa.pt/fileadmin/atualidade/noticias/user_upload/Acordo_de_Colaborac__a__o_OperdoresTrot_09_01_23.pdf' },
     { title: 'Lisboa para Pessoas: viagens gratuitas de trotinete com o Navegante, 26 de novembro de 2025', url: 'https://lisboaparapessoas.pt/2025/11/26/lisboa-trotinetas-navegante-viagens-gratuitas/' },

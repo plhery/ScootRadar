@@ -6,17 +6,17 @@ const guide: Guide = {
   topic: 'lisbon',
   name: 'Trotinetes partilhadas em Lisboa',
   title: 'Trotinetes em Lisboa 2026: preços, Navegante e suspensão',
-  description: 'Trotinetes em Lisboa: Bolt, Lime e Bird, a Bolt desde 0,15 €/min, 200 minutos grátis por mês para residentes com Navegante, 20 km/h, hotspots e a suspensão.',
+  description: 'Trotinetes em Lisboa: Bolt e Lime, a Bolt desde 0,15 €/min, 66 minutos grátis por mês em cada uma com o Navegante, 20 km/h, hotspots e a suspensão.',
   headline: 'Trotinetes em Lisboa: operadores, preços, minutos grátis com o Navegante, zonas proibidas, hotspots e o fim anunciado',
-  lede: 'As trotinetes em Lisboa alugam-se nas apps da Bolt, da Lime e da Bird. Em novembro de 2026, a Bolt cobra a partir de 0,15 € por minuto em Portugal, mais um pequeno valor pelo desbloqueio; a Lime e a Bird mostram o preço na app antes de desbloquear. Quem vive em Lisboa e tem o passe Navegante tem até 200 minutos grátis por mês, no máximo 10 por viagem. As regras vêm de um acordo entre a Câmara e os operadores: 20 km/h no máximo, nada de passeios, vias BUS, jardins ou praças, e a viagem só termina num hotspot, um local de estacionamento autorizado. A 21 de outubro de 2026, a Câmara aprovou o fim das trotinetes partilhadas: depois da notificação definitiva, os operadores terão 60 dias para as retirar, e a Câmara conta já não as ter no fim de janeiro de 2027.',
+  lede: 'As trotinetes em Lisboa alugam-se nas apps da Bolt e da Lime; a Bird já não tem trotinetes na cidade. Em novembro de 2026, a Bolt cobra a partir de 0,15 € por minuto em Portugal, mais um pequeno valor pelo desbloqueio; a Lime mostra o preço na app antes de desbloquear. Quem vive em Lisboa e tem o passe Navegante tem até 66 minutos grátis por mês em cada operador, no máximo 10 por viagem. As regras vêm de um acordo entre a Câmara e os operadores: 20 km/h no máximo, nada de passeios, vias BUS, jardins ou praças, e a viagem só termina num hotspot, um local de estacionamento autorizado. A 21 de outubro de 2026, a Câmara aprovou o fim das trotinetes partilhadas: depois da notificação definitiva, os operadores terão 60 dias para as retirar, e a Câmara conta já não as ter no fim de janeiro de 2027.',
   published: '2026-10-13',
-  updated: '2026-12-06',
+  updated: '2026-12-22',
   city: 'pt:Lisboa',
   sections: [
     {
-      heading: 'Trotinetes partilhadas em Lisboa: Bolt, Lime e Bird',
+      heading: 'Trotinetes partilhadas em Lisboa: Bolt e Lime',
       blocks: [
-        'Em novembro de 2026, há três operadores de trotinetes partilhadas em Lisboa: a **Bolt**, a **Lime** e a **Bird**.',
+        'Em dezembro de 2026, há dois operadores de trotinetes partilhadas em Lisboa: a **Bolt** e a **Lime**. A **Bird**, a terceira, já não lista nenhuma cidade portuguesa no seu site, e os seus dados abertos não têm nenhuma trotinete em Lisboa desde 8 de dezembro.',
         'Lisboa não tem um regulamento para as trotinetes partilhadas: as regras vêm de um acordo de colaboração entre a Câmara e os operadores, de 9 de janeiro de 2023, reforçado em 2025 com novas restrições de circulação e estacionamento. O acordo fixa também um limite sazonal por operador: até 1750 veículos de 1 de abril a 31 de outubro e até 1500 de 1 de novembro a 31 de março, números que a Câmara pode rever.',
         'Segundo o vice-presidente da Câmara, Gonçalo Reis, a cidade chegou a ter 15 mil trotinetes partilhadas, reduzidas para cerca de cinco mil (abril de 2026). O [mapa de Lisboa](map:pt:Lisboa) mostra as trotinetes livres agora, de todos os operadores.',
       ],
@@ -32,7 +32,6 @@ const guide: Guide = {
             rows: [
               ['Bolt', 'Um pequeno valor, indicado na app', 'A partir de 0,15 € (tarifa da Bolt para Portugal, que pode variar com o local)', 'Desbloqueios ilimitados a partir de 0,99 € por mês; passes semanais e mensais'],
               ['Lime', 'Na app', 'Na app', 'Na app'],
-              ['Bird', 'Na app', 'Na app; conta cada minuto iniciado', 'Na app'],
             ],
           },
         },
@@ -42,11 +41,10 @@ const guide: Guide = {
     {
       heading: 'Trotinetes grátis com o passe Navegante: como funciona',
       blocks: [
-        'Desde novembro de 2025, quem tem mais de 18 anos, residência fiscal em Lisboa e um passe Navegante válido tem até 66 minutos grátis por mês em cada operador, 200 no total. Só contam os primeiros 10 minutos de cada viagem: o resto paga-se ao preço do operador.',
+        'Desde novembro de 2025, quem tem mais de 18 anos, residência fiscal em Lisboa e um passe Navegante válido tem até 66 minutos grátis por mês em cada operador. Só contam os primeiros 10 minutos de cada viagem: o resto paga-se ao preço do operador.',
         'O benefício ativa-se em cada app:',
         {
           list: [
-            '**Bird:** toque no aviso «Viagens Grátis com Navegante», no fundo da página inicial, e indique o número do cartão Navegante e o NIF.',
             '**Bolt:** em «2 rodas», abra «Ferramentas de Segurança» e depois «Passe Navegante».',
             '**Lime:** registe-se em [navegante.li.me](https://navegante.li.me/).',
           ],
@@ -75,13 +73,13 @@ const guide: Guide = {
       heading: 'Onde estacionar a trotinete em Lisboa: só nos hotspots',
       blocks: [
         'A viagem só pode terminar num hotspot, um local de estacionamento identificado e georreferenciado: fora destes pontos, não é possível terminar a viagem. O acordo proíbe estacionar nas placas centrais das praças, junto às entradas de monumentos nacionais, nos passeios, nas passadeiras, nos acessos ao Metro, nas paragens de transportes públicos e nas praças de táxis.',
-        'A Polícia Municipal e a EMEL podem remover as trotinetes mal estacionadas, e a remoção é paga pelo operador. Mas a Bird e a Bolt passam ao utilizador as coimas e as taxas de apreensão, e o acordo obriga os operadores a prever penalizações nos seus termos.',
+        'A Polícia Municipal e a EMEL podem remover as trotinetes mal estacionadas, e a remoção é paga pelo operador. Mas a Bolt passa ao utilizador as coimas e as taxas de apreensão, e o acordo obriga os operadores a prever penalizações nos seus termos.',
       ],
     },
     {
       heading: 'Código da Estrada: as regras essenciais para trotinetes',
       blocks: [
-        'A lei trata uma trotinete elétrica até 0,25 kW e 25 km/h como uma bicicleta: não é necessária carta de condução, a lei não fixa idade mínima (a Bird e a Bolt exigem 18 anos) e o seguro não é obrigatório.',
+        'A lei trata uma trotinete elétrica até 0,25 kW e 25 km/h como uma bicicleta: não é necessária carta de condução, a lei não fixa idade mínima (a Bolt exige 18 anos) e o seguro não é obrigatório.',
         {
           table: {
             caption: 'Regras e coimas para trotinetes elétricas em Portugal (Código da Estrada, outubro de 2026)',
@@ -107,8 +105,8 @@ const guide: Guide = {
           list: [
             '**Colinas e calçada.** A 20 km/h, as subidas fazem-se devagar, e a calçada portuguesa escorrega com a chuva: abrande nas ruas empedradas da Baixa e dos bairros históricos.',
             '**Carris do elétrico.** Atravesse os carris do 28 e das outras linhas o mais perpendicularmente possível: as rodas pequenas prendem-se na calha.',
-            '**Aeroporto.** A 3 de novembro de 2026, a Bird tinha hotspots junto ao Terminal 1, na Alameda das Comunidades Portuguesas e na Rua Interior ao Aeroporto da Portela, e nenhum junto ao Terminal 2.',
-            '**Barco para Cacilhas.** Nos barcos da TTSL só embarcam trotinetes que possam ir como bagagem de mão: uma partilhada não pode. Termine a viagem perto do Cais do Sodré, atravesse até Cacilhas e procure uma Lime ou uma Bird no [mapa de Almada](map:pt:Almada). As pontes 25 de Abril e Vasco da Gama são autoestradas e estão vedadas às trotinetes.',
+            '**Aeroporto.** Antes de seguir de trotinete para lá, veja na app da Bolt ou da Lime se há um hotspot junto ao seu terminal: sem ele, a viagem não termina.',
+            '**Barco para Cacilhas.** Nos barcos da TTSL só embarcam trotinetes que possam ir como bagagem de mão: uma partilhada não pode. Termine a viagem perto do Cais do Sodré, atravesse até Cacilhas e procure uma Lime no [mapa de Almada](map:pt:Almada). As pontes 25 de Abril e Vasco da Gama são autoestradas e estão vedadas às trotinetes.',
             '**Metro e comboio.** O Metro e os comboios urbanos da CP levam trotinetes a bordo, mas a viagem numa trotinete partilhada só pode terminar num hotspot: termine-a perto da estação e entre a pé.',
             '**Fora de Lisboa.** A Bolt e a Lime (desde 2024) operam também em [Oeiras](guide:oeiras), onde o acordo de Lisboa e os minutos do Navegante não se aplicam. Em [Cascais](guide:cascais), as trotinetes partilhadas da Bird estão suspensas desde 1 de dezembro de 2026. Para o Porto, veja o guia das [trotinetes no Porto](guide:porto).',
           ],
@@ -147,7 +145,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Até quando há trotinetes partilhadas em Lisboa?',
-      answer: 'Previsivelmente até ao fim de janeiro de 2027. A Câmara aprovou a 21 de outubro de 2026 a suspensão das trotinetes partilhadas; depois da notificação definitiva, os operadores terão 60 dias para as retirar. Até lá, alugam-se nas apps da Bolt, da Lime e da Bird, como antes.',
+      answer: 'Previsivelmente até ao fim de janeiro de 2027. A Câmara aprovou a 21 de outubro de 2026 a suspensão das trotinetes partilhadas; depois da notificação definitiva, os operadores terão 60 dias para as retirar. Até lá, alugam-se nas apps da Bolt e da Lime, como antes; a Bird já não tem trotinetes em Lisboa.',
     },
     {
       question: 'Porque é que a app não me deixa terminar a viagem?',
@@ -163,7 +161,7 @@ const guide: Guide = {
     },
     {
       question: 'Quanto custa andar de trotinete em Lisboa?',
-      answer: 'Em novembro de 2026, a Bolt anuncia minutos a partir de 0,15 € em Portugal, mais um pequeno valor pelo desbloqueio; o preço por minuto pode variar com o local. A Lime e a Bird mostram o seu preço na app antes de desbloquear. A Bolt tem também desbloqueios ilimitados a partir de 0,99 € por mês. Quem reside em Lisboa e tem o passe Navegante não paga os primeiros 10 minutos de cada viagem, até 200 minutos por mês.',
+      answer: 'Em novembro de 2026, a Bolt anuncia minutos a partir de 0,15 € em Portugal, mais um pequeno valor pelo desbloqueio; o preço por minuto pode variar com o local. A Lime mostra o seu preço na app antes de desbloquear. A Bolt tem também desbloqueios ilimitados a partir de 0,99 € por mês. Quem reside em Lisboa e tem o passe Navegante não paga os primeiros 10 minutos de cada viagem, até 66 minutos por mês em cada operador.',
     },
   ],
   sources: [
@@ -172,8 +170,8 @@ const guide: Guide = {
     { title: 'Lime: minutos grátis para titulares do Navegante mensal', url: 'https://navegante.li.me/' },
     { title: 'Bolt: aluguer de trotinetes em Portugal', url: 'https://bolt.eu/pt-pt/scooters/' },
     { title: 'Bolt: termos dos veículos elétricos em Portugal (15 de setembro de 2024)', url: 'https://bolt.eu/pt-pt/legal/micromobility/new-terms-for-e-vehicles/' },
-    { title: 'Bird: contrato de aluguer em Portugal (8 de dezembro de 2021)', url: 'https://bird.co/rental-agreements/portugal-pt/' },
-    { title: 'Bird: hotspots de Lisboa (dados abertos GBFS)', url: 'https://mds.bird.co/gbfs/v2/public/lisbon/station_information.json' },
+    { title: 'Bird: lista de cidades no site, sem nenhuma portuguesa (22 de dezembro de 2026)', url: 'https://bird.co/' },
+    { title: 'Bird: dados abertos de Lisboa, sem trotinetes (GBFS, 22 de dezembro de 2026)', url: 'https://mds.bird.co/gbfs/v2/public/lisbon/free_bike_status.json' },
     { title: 'Echo Boomer: a Lime chega a Oeiras (6 de junho de 2024)', url: 'https://echoboomer.pt/trotinetes-lime-em-oeiras/' },
     { title: 'Gira: passes e tarifários', url: 'https://www.gira-bicicletasdelisboa.pt/passes-e-tarifarios/' },
     { title: 'Gira: perguntas frequentes', url: 'https://www.gira-bicicletasdelisboa.pt/perguntas-frequentes/' },

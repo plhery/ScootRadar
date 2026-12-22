@@ -8,9 +8,9 @@ const guide: Guide = {
   title: 'E-Trottinett Flughafen Zürich 2026: Kloten, Opfikon, Zonen',
   description: 'E-Trottinett Flughafen Zürich: warum Miet-Trottis dort gesperrt sind, wer in Kloten und Opfikon fährt, was zehn Minuten kosten und wo du parkierst.',
   headline: 'E-Trottinett am Flughafen Zürich, in Kloten und Opfikon: Sperrzone, Anbieter, Preise und Parkieren',
-  lede: 'Mit einem gemieteten E-Trottinett kommst du nicht bis an den Flughafen Zürich: Auf Verlangen der Flughafen Zürich AG ist er für Sharing-Trottis gesperrt, vom Bahnhof über Airport Center und Check-in bis The Circle. Rundherum fährst du: Am Mittag des 28. Oktober 2026 zeigte die Karte in Kloten rund 220 Trottis von Bolt, Lime, Bird, Hopp, Dott und Voi, in Opfikon-Glattbrugg rund 150 von Dott, Bolt, Voi und Lime. Gemietet wird in der App des Anbieters, bei den meisten ab 18: Trotti auf der Karte suchen, QR-Code scannen, losfahren. Meist zahlst du CHF 1.– fürs Entsperren und 41 oder 42 Rappen pro Minute (Stand November 2026); am günstigsten ist Dott mit CHF 5.10 für zehn Minuten, Bolt, Voi und Hopp kosten CHF 5.20.',
+  lede: 'Mit einem gemieteten E-Trottinett kommst du nicht bis an den Flughafen Zürich: Auf Verlangen der Flughafen Zürich AG ist er für Sharing-Trottis gesperrt, vom Bahnhof über Airport Center und Check-in bis The Circle. Rundherum fährst du: Am Mittag des 28. Oktober 2026 zeigte die Karte in Kloten Trottis von Bolt, Lime, Hopp, Dott und Voi, in Opfikon-Glattbrugg rund 150 von Dott, Bolt, Voi und Lime. Gemietet wird in der App des Anbieters, bei den meisten ab 18: Trotti auf der Karte suchen, QR-Code scannen, losfahren. Meist zahlst du CHF 1.– fürs Entsperren und 41 oder 42 Rappen pro Minute (Stand November 2026); am günstigsten ist Dott mit CHF 5.10 für zehn Minuten, Bolt, Voi und Hopp kosten CHF 5.20.',
   published: '2026-10-23',
-  updated: '2026-10-28',
+  updated: '2026-12-22',
   city: 'ch:kloten',
   sections: [
     {
@@ -31,13 +31,13 @@ const guide: Guide = {
             caption: 'Wer in Kloten und Opfikon fährt und was die Städte vorschreiben (Karte vom Mittag des 28. Oktober 2026)',
             head: ['Stadt', 'Auf der Karte', 'Regeln der Stadt'],
             rows: [
-              ['Kloten', 'Rund 220 Trottis: Bolt und Lime je rund 50, Bird, Hopp und Dott je rund 40, Voi 8', 'Betriebsbewilligung der Stadt (im März 2025 für CHF 300.–), höchstens 50 Trottis pro Anbieter, seit dem 1. September 2025 eine Gebühr von 20 Rappen pro Trotti und Tag'],
+              ['Kloten', 'Bolt und Lime je rund 50 Trottis, Hopp und Dott je rund 40, Voi 8', 'Betriebsbewilligung der Stadt (im März 2025 für CHF 300.–), höchstens 50 Trottis pro Anbieter, seit dem 1. September 2025 eine Gebühr von 20 Rappen pro Trotti und Tag'],
               ['Opfikon mit Glattbrugg und Glattpark', 'Rund 150 Trottis: Dott rund 45, Bolt, Voi und Lime je rund 35, dazu ein E-Trottinett aus dem Zürcher Angebot von PubliBike', 'Seit dem 1. Januar 2025 eine Vereinbarung mit der Stadt für drei Jahre, höchstens vier Anbieter und 160 Trottis insgesamt, keine Gebühr für den öffentlichen Grund'],
             ],
           },
         },
         'Opfikon hat alle vier Plätze vergeben. Opfikons Zonen stehen in den Daten von Dott, Voi, Bolt und Lime.',
-        'In Kloten nannte die Stadt im März 2025 Voi, Bird, Bolt, Lime und Dott. Bolt, Bird, Dott, Lime und Voi vermieten ab 18; gemietet wird in der App des Anbieters, jeden Schritt erklärt der Ratgeber [E-Scooter mieten](guide:how-to-rent).',
+        'In Kloten nannte die Stadt im März 2025 Voi, Bird, Bolt, Lime und Dott. Bird ist inzwischen weg: Auf seiner Website steht keine Schweizer Stadt mehr. Bolt, Dott, Lime und Voi vermieten ab 18; gemietet wird in der App des Anbieters, jeden Schritt erklärt der Ratgeber [E-Scooter mieten](guide:how-to-rent).',
       ],
     },
     {
@@ -69,14 +69,14 @@ const guide: Guide = {
             caption: 'Zonen rund um den Flughafen Zürich, Stand 22. Oktober 2026',
             head: ['Ort', 'Was gilt', 'Quelle'],
             rows: [
-              ['Flughafen: Bahnhof, Airport Center, Check-in 1 und 2, The Circle, P6, Butzenbüel', 'Fahrverbot, Fahrt beenden nicht möglich', 'Stadt Kloten, Daten von Bird, Bolt, Voi, Lime und Hopp'],
+              ['Flughafen: Bahnhof, Airport Center, Check-in 1 und 2, The Circle, P6, Butzenbüel', 'Fahrverbot, Fahrt beenden nicht möglich', 'Stadt Kloten, Daten von Bolt, Voi, Lime und Hopp'],
               ['Bahnhof Kloten', 'Fahrverbot auf dem Perron; Parkverbot bei Dott und Hopp, bei Voi nur auf Voi-Plätzen; Bolt drosselt im Bahnhof auf 1 km/h', 'Daten der Anbieter'],
               ['Kloten Zentrum: Stadtplatz und Schluefweg', 'Parkverbot auf dem Stadtplatz und vor dem Eingang des Schluefwegs; am Stadtplatz 10 km/h', 'Stadt Kloten, Daten von Bolt, Dott, Lime und Voi'],
               ['Schulhäuser in Kloten, etwa Dorf, Feld und Nägelimoos', 'Bolt drosselt auf 5 km/h', 'Daten von Bolt'],
               ['Die Glatt durch ganz Opfikon', 'Fahrverbot', 'Karte der Stadt Opfikon'],
               ['Wald östlich von Opfikon', 'Fahrverbot', 'Karte der Stadt Opfikon'],
               ['Glattpark und Opfikerpark', 'Langsamfahrzone; im Opfikerpark 10 km/h bei Bolt, Dott und Lime, 5 km/h bei Voi', 'Karte der Stadt Opfikon, Daten der Anbieter'],
-              ['Bahnhof Zürich Oerlikon', 'Parkverbot', 'Daten von Bird, Bolt, Dott, Hopp und Voi'],
+              ['Bahnhof Zürich Oerlikon', 'Parkverbot', 'Daten von Bolt, Dott, Hopp und Voi'],
             ],
           },
         },
@@ -111,7 +111,7 @@ const guide: Guide = {
             '**Glattbrugg und Glattpark:** Das Tram 10 und das Tram 12 der Glattalbahn verbinden beide in 5 bis 9 Minuten mit dem Flughafen. Am Lindbergh-Platz und am Sirius-Platz parkierst du nur in der Zone.',
             '**Nach Oerlikon:** Bolt und Dott führen Kloten, Opfikon und die Stadt Zürich als ein Gebiet. Du kannst also von Glattbrugg (Luftlinie 2,4 km) oder vom Glattpark (1,4 km) nach Oerlikon fahren und die Fahrt dort beenden, nur nicht am Bahnhof Oerlikon: Dort gilt ein Parkverbot.',
             '**Weiter nach Zürich:** In der Stadt gelten Zürichs eigene Zonen; die stehen unter [E-Trottinett in Zürich](guide:zurich), die Trottis zeigt die [Karte von Zürich](map:ch:zurich). Vom Bahnhof Kloten bis Oerlikon sind es Luftlinie rund 5 km, die S7 braucht 7 Minuten.',
-            '**Bird und Hopp** führen in ihren Daten nur Kloten als Gebiet: Mit ihnen beendest du die Fahrt wieder in Kloten.',
+            '**Hopp** führt in seinen Daten nur Kloten als Gebiet: Mit Hopp beendest du die Fahrt wieder in Kloten.',
             '**Lime** führt Kloten und Opfikon in seinen Daten als getrennte Zonen: Prüfe in der App, bevor du über die Stadtgrenze fährst.',
           ],
         },
@@ -123,7 +123,7 @@ const guide: Guide = {
         'Auf der Strasse gilt in Kloten und Opfikon das Schweizer Recht: Ein Trotti fährt wie ein Velo.',
         {
           list: [
-            '**Ab 18** bei Bolt, Bird, Dott, Lime und Voi. Das Gesetz: ab 16 ohne Führerausweis, mit 14 und 15 nur mit dem Ausweis der Kategorie M.',
+            '**Ab 18** bei Bolt, Dott, Lime und Voi. Das Gesetz: ab 16 ohne Führerausweis, mit 14 und 15 nur mit dem Ausweis der Kategorie M.',
             '**Bis 20 km/h** unterstützt der Motor; in Langsamfahrzonen drosselt ihn der Anbieter.',
             '**Velostreifen oder Veloweg**, sonst die Strasse. **Nie aufs Trottoir**: CHF 40.–.',
             '**Fussgängerzone** nur mit Zusatztafel für Velos und im Schritttempo, sonst CHF 30.–.',
@@ -158,7 +158,7 @@ const guide: Guide = {
     },
     {
       question: 'Welche E-Scooter gibt es in Kloten?',
-      answer: 'Am Mittag des 28. Oktober 2026 zeigte die Karte in Kloten Trottis von Bolt, Lime, Bird, Hopp, Dott und Voi. Jeder Anbieter braucht eine Bewilligung der Stadt und darf höchstens 50 Trottis aufstellen.',
+      answer: 'Am Mittag des 28. Oktober 2026 zeigte die Karte in Kloten Trottis von Bolt, Lime, Hopp, Dott und Voi; auch Bird war damals da, ist seither aber weg. Jeder Anbieter braucht eine Bewilligung der Stadt und darf höchstens 50 Trottis aufstellen.',
     },
     {
       question: 'Welche Anbieter dürfen in Opfikon und Glattbrugg vermieten?',
@@ -170,7 +170,7 @@ const guide: Guide = {
     },
     {
       question: 'Warum lässt mich die App die Fahrt nicht beenden?',
-      answer: 'Du stehst in einer Park- oder Fahrverbotszone oder ausserhalb des Gebiets deines Anbieters: etwa am Flughafen, an den Bahnhöfen Glattbrugg und Opfikon neben den Parkierungszonen oder mit Bird und Hopp ausserhalb von Kloten. Die Minuten laufen weiter, bis du einen erlaubten Platz erreichst; die App zeigt dir die Zonen.',
+      answer: 'Du stehst in einer Park- oder Fahrverbotszone oder ausserhalb des Gebiets deines Anbieters: etwa am Flughafen, an den Bahnhöfen Glattbrugg und Opfikon neben den Parkierungszonen oder mit Hopp ausserhalb von Kloten. Die Minuten laufen weiter, bis du einen erlaubten Platz erreichst; die App zeigt dir die Zonen.',
     },
   ],
   sources: [
@@ -186,6 +186,7 @@ const guide: Guide = {
     { title: 'MobiData BW: offene Daten von Bolt Zürich (GBFS, Datenlizenz Deutschland – Namensnennung – Version 2.0)', url: 'https://api.mobidata-bw.de/sharing/gbfs/v3/bolt_zurich/gbfs' },
     { title: 'MobiData BW: offene Daten von Lime Zürich (GBFS, Datenlizenz Deutschland – Namensnennung – Version 2.0)', url: 'https://api.mobidata-bw.de/sharing/gbfs/v3/lime_zurich/gbfs' },
     { title: 'Dott: offener Datenfeed für Zürich (GBFS)', url: 'https://gbfs.api.ridedott.com/public/v2/zurich/gbfs.json' },
+    { title: 'Bird: Orte, an denen Bird vermietet, keiner davon in der Schweiz (22. Dezember 2026)', url: 'https://bird.co/' },
     { title: 'Hopp: Tarife in Kloten (GBFS)', url: 'https://api.hopp.bike/gbfs/ch-kloten/gbfs.json' },
     { title: 'Flughafen Zürich: Mit dem Velo an den Flughafen', url: 'https://www.flughafen-zuerich.ch/de/zrh-staff/arbeitsweg-und-sicherheit/arbeitsweg/velo' },
     { title: 'Flughafen Zürich AG: Parkingordnung Fahrradabstellplätze (PDF)', url: 'https://www.flughafen-zuerich.ch/-/jssmedia/airport/portal/dokumente/passagiere/praktisches/parkieren-und-transport/parkingordnung_fahrradabstellpltze-fzag-2018_de.pdf?vs=1' },

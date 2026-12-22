@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'Noleggio monopattino elettrico: come noleggiare un monopattino in sharing',
   lede: 'Per noleggiare un monopattino elettrico in sharing in Italia scarichi l’app dell’operatore, ti iscrivi con numero di telefono e carta, carichi un documento d’identità se l’app lo chiede (a Roma e a Torino lo chiedono tutti), inquadri il QR code sul manubrio e parti; a fine corsa parcheggi dove l’app lo consente e scatti la foto, obbligatoria per legge. A Roma, a Palermo, a Milano e a Verona trovi Dott e Lime; a Torino, in proroga, Dott, Lime e Voi; a Napoli Voi (Bird ha lasciato l’Italia il 30 novembre 2026); a Bari Bit Mobility, Dott e Lime; a Catania Elerent e Lime; a Reggio Emilia Dott e Voi; a Padova, Bergamo e Ferrara Dott; a Rimini Lime. Paghi uno sblocco più una tariffa al minuto, che l’app ti mostra prima di sbloccare: a novembre 2026 Voi chiede 1 euro più 0,28 al minuto a Napoli e 1 euro più 0,27 a Reggio Emilia, Elerent 1 euro più 0,23-0,25 a Catania. Quasi tutti gli operatori chiedono 18 anni, anche se la legge permette di guidare dai 14, e nessuno la patente. Il casco è obbligatorio per tutti dal 14 dicembre 2024 e lo porti tu; contrassegno (dal 17 maggio 2026) e assicurazione (dal 16 luglio 2026) spettano all’operatore. Si guida solo su strade urbane con limite fino a 50 km/h e sulle piste ciclabili, a 20 km/h al massimo (6 nelle aree pedonali), mai sul marciapiede.',
   published: '2026-10-12',
-  updated: '2026-12-06',
+  updated: '2026-12-22',
   sections: [
     {
       heading: 'Noleggio monopattino elettrico: come funziona, passo per passo',
@@ -43,7 +43,7 @@ const guide: Guide = {
             head: ['Paese', 'Età minima', 'Documento o patente', 'Pagamento da sapere'],
             rows: [
               ['Italia', '18 anni da Dott','Patente no. Documento d’identità con tutti gli operatori a Roma, all’iscrizione, e a Torino, prima del primo noleggio; Dott lo chiede anche a Milano, Monza, Varese, Verona, Jesolo, Arezzo e Modena', 'Satispay da Dott'],
-              ['Svizzera, Ticino compreso', '18 anni da Bolt, Voi, Dott, Bird e PubliBike', 'Licenza di condurre no; un documento solo se l’app lo chiede', 'TWINT da Dott'],
+              ['Svizzera, Ticino compreso', '18 anni da Bolt, Voi, Dott e PubliBike', 'Licenza di condurre no; un documento solo se l’app lo chiede', 'TWINT da Dott'],
             ],
           },
         },

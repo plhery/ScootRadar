@@ -6,23 +6,23 @@ const guide: Guide = {
   topic: 'basel',
   name: 'Renting an e-scooter in Basel',
   title: 'E-scooter Basel 2026: prices, no-go zones, Rhine parking',
-  description: 'Rent an e-scooter in Basel: six apps, which is cheapest, where the old town stops your scooter, why you can’t park on the Rhine, and the border rules.',
-  headline: 'E-scooters in Basel: six apps, prices, no-go zones and parking by the Rhine',
-  lede: 'To rent an e-scooter in Basel, open the app of Lime, Voi, Dott, Bird, Bolt or Hopp, scan the QR code and ride on the bike lane at up to 20 km/h. Dott and Voi are the cheapest, at CHF 1 to unlock plus CHF 0.39 a minute: ten minutes cost CHF 4.90 there and CHF 5.50 at Bolt and Hopp (as of November 2026). In the old town the scooter brakes to a halt, you can’t end a ride on the Rhine bridges, and rental scooters can’t cross into Germany or France or reach EuroAirport.',
+  description: 'Rent an e-scooter in Basel: five apps, which is cheapest, where the old town stops your scooter, why you can’t park on the Rhine, and the border rules.',
+  headline: 'E-scooters in Basel: five apps, prices, no-go zones and parking by the Rhine',
+  lede: 'To rent an e-scooter in Basel, open the app of Lime, Voi, Dott, Bolt or Hopp, scan the QR code and ride on the bike lane at up to 20 km/h. Dott and Voi are the cheapest, at CHF 1 to unlock plus CHF 0.39 a minute: ten minutes cost CHF 4.90 there and CHF 5.50 at Bolt and Hopp (as of November 2026). In the old town the scooter brakes to a halt, you can’t end a ride on the Rhine bridges, and rental scooters can’t cross into Germany or France or reach EuroAirport.',
   published: '2026-10-12',
-  updated: '2026-10-23',
+  updated: '2026-12-22',
   city: 'ch:basel',
   sections: [
     {
       heading: 'Which e-scooter apps work in Basel?',
       blocks: [
-        'Six brands rent out e-scooters in Basel: Lime, Voi, Dott (formerly Tier), Bird, Bolt and Hopp, which arrived on 17 March 2026. Check Hopp’s age limit and insurance in its app.',
+        'Five brands rent out e-scooters in Basel: Lime, Voi, Dott (formerly Tier), Bolt and Hopp, which arrived on 17 March 2026. A sixth, Bird, is pulling out: its website no longer lists any Swiss town, and on 22 December 2026 its open data had two scooters left in Basel. Check Hopp’s age limit and insurance in its app.',
         'Basel issues no permits and charges no fees. Instead, since October 2025 every operator must follow the canton’s usage rules: at most **200 scooters or bikes per operator** on public ground in the city (a monthly average), and a photo of the parked scooter at the end of every ride. An operator that keeps breaking them risks a ban on its whole fleet.',
         'On the morning of 12 October 2026 the [map around Basel](map:ch:basel) showed about 1,300 vehicles from the other five brands, suburbs included, and Hopp’s feed listed about 220 more. Renting one takes three steps:',
         {
           steps: [
             'Find the nearest scooter on the [live map of Basel](map:ch:basel) and tap through to its operator’s app.',
-            'Sign up and add a credit or debit card. Lime, Voi, Dott, Bird and Bolt require you to be 18 under their Swiss terms.',
+            'Sign up and add a credit or debit card. Lime, Voi, Dott and Bolt require you to be 18 under their Swiss terms.',
             'Scan the QR code and ride. To finish, park where the app allows it and take the photo. Each step in detail: [how to rent an e-scooter](guide:how-to-rent).',
           ],
         },
@@ -115,7 +115,7 @@ const guide: Guide = {
       blocks: [
         {
           list: [
-            '**18+** at Lime, Voi, Dott, Bird and Bolt; check Hopp in its app. By law: 16 without a licence, 14 with a category M licence.',
+            '**18+** at Lime, Voi, Dott and Bolt; check Hopp in its app. By law: 16 without a licence, 14 with a category M licence.',
             '**Bike lane or path** if there is one, otherwise the road. **Never the pavement**: CHF 40.',
             '**One rider**, no passengers.',
             '**Lights on**, by day too: CHF 20 without them in daylight.',
@@ -155,7 +155,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Which app do I need for an e-scooter in Basel?',
-      answer: 'The app of the operator whose scooter you take: Lime, Voi, Dott, Bird, Bolt or Hopp. Dott and Voi are the cheapest, at CHF 4.90 for ten minutes (as of November 2026). The [live map of Basel](map:ch:basel) shows where the scooters are.',
+      answer: 'The app of the operator whose scooter you take: Lime, Voi, Dott, Bolt or Hopp. Dott and Voi are the cheapest, at CHF 4.90 for ten minutes (as of November 2026). The [live map of Basel](map:ch:basel) shows where the scooters are.',
     },
     {
       question: 'Can tourists rent an e-scooter in Basel?',

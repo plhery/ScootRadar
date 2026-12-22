@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'Hvordan leie elsparkesykkel: fra appen til du avslutter turen',
   lede: 'Å leie elsparkesykkel går slik: Du laster ned appen til operatøren, registrerer deg med mobilnummer og betalingskort, skanner QR-koden på styret og kjører, og til slutt parkerer du lovlig, avslutter turen og tar bilde av parkeringen. Ryde og Bolt leier ut fra 16 år, og Voi fra 16 i Oslo. Du betaler for å låse opp og per minutt: I Oslo tar Voi og Bolt 10 kr pluss 2,50 kr per minutt (november 2026), så ti minutter koster 35 kr. Mange byer stenger utleien om natten, Oslo hver natt fra kl. 23 til 05.',
   published: '2026-10-12',
-  updated: '2026-12-14',
+  updated: '2026-12-22',
   sections: [
     {
       heading: 'Hvordan leie elsparkesykkel? Steg for steg',
@@ -133,7 +133,7 @@ const guide: Guide = {
             '**Pass gjelder i ett land.** Dotts pass virker bare i landet du kjøpte det i, og Bolts og Rydes pass bare i byen.',
             '**Saldo gjelder i én valuta.** I et land med euro eller en annen valuta må du åpne en ny saldo hos Dott og Bird, og Bolt Balance kan bare brukes i valutaen den ble kjøpt i.',
             '**Aldersgrensen er 18 år nesten overalt ellers.** Er du 15, 16 eller 17, kan du som regel ikke leie i utlandet. Unntak er blant annet Voi i Antwerpen, Hoppy i Kortrijk og Pony i Frankrike og Belgia, som leier ut fra 16.',
-            '**Reglene endrer seg ved grensen.** I Storbritannia trenger du førerkort, og i Italia må du ha med egen hjelm og ta bilde av parkeringen. I Brussel skanner du legitimasjon før første tur, og myndighetene der har bestemt at utleien av elsparkesykler stanser etter 31. desember 2026. I Paris har det ikke vært delte elsparkesykler siden 1. september 2023.',
+            '**Reglene endrer seg ved grensen.** I Storbritannia trenger du førerkort, og i Italia må du ha med egen hjelm og ta bilde av parkeringen. I Brussel skanner du legitimasjon før første tur, og myndighetene der har bestemt at delte elsparkesykler er forbudt fra 1. januar 2027. I Paris har det ikke vært delte elsparkesykler siden 1. september 2023.',
           ],
         },
         'Ta med et betalingskort, og registrer deg før du reiser, ikke på fortauet ved siden av sparkesykkelen.',

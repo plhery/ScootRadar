@@ -5,27 +5,27 @@ const guide: Guide = {
   slug: 'e-scooters-dallas',
   topic: 'dallas',
   name: 'E-scooters in Dallas',
-  title: 'E-scooters in Dallas 2026: Lime, Bird, hours and rules',
-  description: 'E-scooters in Dallas: Lime and Bird, rides start 5 a.m. to 8:45 p.m. and end by 9 p.m., no sidewalks, Deep Ellum’s slow zone, parking, trails and DART.',
-  headline: 'E-scooters in Dallas: Lime and Bird, the rules, the night ban and where to park',
-  lede: 'Electric scooter rental in Dallas means Lime or Bird, the two companies the City selected for its 2026–27 permits. As of November 2026 rides may start from 5 a.m. to 8:45 p.m. and must end by 9 p.m., every day, and no one under 16 may rent (Bird says 18). The City Code bans riding on any sidewalk, downtown and in Deep Ellum included, and parks, plazas and trails are off limits, the Ronald Kirk Pedestrian Bridge apart.',
+  title: 'E-scooters in Dallas 2026: Lime, hours and rules',
+  description: 'E-scooters in Dallas: Lime, now that Bird has left; rides start 5 a.m. to 8:45 p.m. and end by 9 p.m., no sidewalks, Deep Ellum’s slow zone, parking and DART.',
+  headline: 'E-scooters in Dallas: Lime, the rules, the night ban and where to park',
+  lede: 'Electric scooter rental in Dallas means Lime: Bird, the other company the City selected for its 2026–27 permits, ceased operations on 30 November 2026. As of December 2026 rides may start from 5 a.m. to 8:45 p.m. and must end by 9 p.m., every day, and no one under 16 may rent. The City Code bans riding on any sidewalk, downtown and in Deep Ellum included, and parks, plazas and trails are off limits, the Ronald Kirk Pedestrian Bridge apart.',
   published: '2026-10-26',
-  updated: '2026-10-26',
+  updated: '2026-12-22',
   city: 'us:tx:Dallas',
   sections: [
     {
       heading: 'Which e-scooters can you rent in Dallas?',
       blocks: [
-        'Electric scooter rental in Dallas runs on one-year City permits and on the City’s Shared Dockless Vehicle Program Rules, posted on 17 April 2026 and in force since 28 April. The City selected two companies for the 2026–27 permit cycle: **Lime** (green and white vehicles) and **Bird** (silver and blue). Spin, permitted in 2025–26, “temporarily exited the market as of March 2026”, City staff said in April 2026.',
-        'As of November 2026 the City allows up to 3,150 vehicles: up to 650 Bird scooters and up to 2,500 Lime vehicles, of which 1,550 standing scooters, 200 seated scooters, 650 “Glider” seated scooters and 100 e-bikes.',
-        'At 3:13 p.m. on Monday 26 October 2026 the [Dallas map](map:us:tx:Dallas) counted about 2,000 scooters, roughly 1,670 Lime and 330 Bird: the map’s figures at that moment, not the fleets.',
-        '**To rent one**, the City says, scan the QR code or barcode on the scooter with your phone’s camera and follow the instructions. For other ways to rent, call Lime on 1-888-546-3345 or Bird on 1-866-205-2442. **First ride?** See [how to rent an e-scooter](guide:how-to-rent).',
+        'Electric scooter rental in Dallas runs on one-year City permits and on the City’s Shared Dockless Vehicle Program Rules, posted on 17 April 2026 and in force since 28 April. The City selected two companies for the 2026–27 permit cycle, and one is left: **Lime** (green and white vehicles). **Bird** (silver and blue) “ceased operations as of November 30, 2026”, the City’s page says; it asks you to report any Bird scooter still on the street to 311. Spin, permitted in 2025–26, “temporarily exited the market as of March 2026”, City staff said in April 2026.',
+        'As of December 2026 the City allows up to 2,500 vehicles, all Lime’s: 1,550 standing scooters, 200 seated scooters, 650 “Glider” seated scooters and 100 e-bikes.',
+        'At 3:13 p.m. on Monday 26 October 2026 the [Dallas map](map:us:tx:Dallas) counted about 1,670 Lime scooters: the map’s figure at that moment, not the fleet.',
+        '**To rent one**, the City says, scan the QR code or barcode on the scooter with your phone’s camera and follow the instructions. For other ways to rent, call Lime on 1-888-546-3345. **First ride?** See [how to rent an e-scooter](guide:how-to-rent).',
       ],
     },
     {
-      heading: 'How much does a Lime or Bird scooter cost in Dallas?',
+      heading: 'How much does a Lime scooter cost in Dallas?',
       blocks: [
-        'Lime and Bird set their own Dallas prices and show them in the app before you unlock.',
+        'Lime sets its own Dallas prices and shows them in the app before you unlock.',
         'The Program Rules add one charge: the company fines you **$20** each time you park badly or skip the end-of-trip photo, and suspends your account for 30 days after your fifth parking offence. Breaking the City Code’s scooter rules can cost up to $200.',
       ],
     },
@@ -35,11 +35,11 @@ const guide: Guide = {
         'Texas’s Transportation Code, Chapter 551, lets a “motor-assisted scooter” use streets posted at 35 mph or less, sidewalks and bike paths, under the bicycle rules, and lets cities ban it from streets and sidewalks. The Dallas City Code, § 28-41.1.1 (Ordinance 32235, June 2022), binds riders; the Program Rules bind the companies.',
         {
           table: {
-            caption: 'E-scooter rules in Dallas, and who sets them, as of November 2026',
+            caption: 'E-scooter rules in Dallas, and who sets them, as of December 2026',
             head: ['Rule', 'What applies', 'Set by'],
             rows: [
               ['Hours', 'Rides may start from 5 a.m. to 8:45 p.m. and must end by 9 p.m., every day', 'Program Rules § 6.A; City page'],
-              ['Age', 'No rentals under 16, checked with a government ID; Bird says you must be 18. Texas sets no age', 'Program Rules § 6.E; Bird'],
+              ['Age', 'No rentals under 16, checked with a government ID. Texas sets no age', 'Program Rules § 6.E'],
               ['Helmet', 'Required for riders under 17; Texas’s scooter law requires none', 'City Code § 28-41.1.1(g)(6)'],
               ['Sidewalks', 'Banned everywhere in the city. Texas would allow them, but lets cities say no', 'City Code § 28-41.1.1(g)(1); Texas Transportation Code § 551.352(b) and (d)'],
               ['Where to ride', 'With the traffic, in the bike lane if there is one; not on roads posted over 35 mph, though you may cross them at intersections', 'Texas Transportation Code § 551.352(a); Program Rules § 6.D; City page'],
@@ -75,12 +75,11 @@ const guide: Guide = {
           ],
         },
         'The West End lost its slow zone in April 2026: City staff said slow limits on busy downtown roads were pushing riders onto the sidewalk. The City’s zone map still showed it on 26 October 2026, though the rules no longer list it.',
-        'In Deep Ellum the rules send riders to the designated parking areas: the City’s map lists corrals at 2908 Elm Street, 2511 Commerce Street and 2626 and 2701 Main Street, with six more downtown. On 26 October 2026 Bird’s open data, which the map draws, marked a strip along Elm and Main streets as no-parking, three of those corrals included, so end a Bird ride where its app allows.',
-        'At 3:41 p.m. that day the map showed about 20 Bird scooters in and around Deep Ellum; Lime’s stood there too.',
+        'In Deep Ellum the rules send riders to the designated parking areas: the City’s map lists corrals at 2908 Elm Street, 2511 Commerce Street and 2626 and 2701 Main Street, with six more downtown. End the ride where Lime’s app allows.',
       ],
     },
     {
-      heading: 'Parking a Lime or Bird scooter in Dallas',
+      heading: 'Parking a Lime scooter in Dallas',
       blocks: [
         'The City’s page says where to park:',
         {
@@ -91,7 +90,7 @@ const guide: Guide = {
           ],
         },
         'The City Code adds: on a hard surface, never in the street unless a space is marked, nor in car parking or loading spaces, nor blocking doors, driveways or fire hydrants. Along a trail, the Program Rules add, park only at a trailhead.',
-        'Before the ride ends the app asks for a photo of the scooter, parked, and of its number. On 26 October 2026 Bird’s open data held about 1,500 no-parking zones and one no-ride zone, at City Hall Plaza; the map draws them at street zoom. Lime’s zones are in its app. To report a scooter in the way, call 311 on 214-670-3111, or the company.',
+        'Before the ride ends the app asks for a photo of the scooter, parked, and of its number. Lime’s no-parking and no-ride zones are in its app. To report a scooter in the way, call 311 on 214-670-3111, or Lime.',
       ],
     },
     {
@@ -99,11 +98,11 @@ const guide: Guide = {
       blocks: [
         {
           list: [
-            '**Klyde Warren Park.** Its rules ban “Riding bikes, scooters, motorized vehicles, skateboards, etc., through the Park”: walk the scooter across. Bird’s open data marks the park as no-parking.',
-            '**The Katy Trail.** Friends of the Katy Trail say “No motorized vehicles permitted” on the 3.5-mile trail: ride the streets instead. White Rock Lake’s park and trail are City no-ride zones too, and Bird’s open data marks both trails no-parking.',
-            '**Fair Park.** The Program Rules keep scooters off the State Fair grounds all year, and Bird’s data marks Fair Park as no-parking.',
+            '**Klyde Warren Park.** Its rules ban “Riding bikes, scooters, motorized vehicles, skateboards, etc., through the Park”: walk the scooter across.',
+            '**The Katy Trail.** Friends of the Katy Trail say “No motorized vehicles permitted” on the 3.5-mile trail: ride the streets instead. White Rock Lake’s park and trail are City no-ride zones too.',
+            '**Fair Park.** The Program Rules keep scooters off the State Fair grounds all year.',
             '**SMU.** Its policy, revised on 4 February 2026, says: “The use of shared-use Electric Scooters on the SMU campus is prohibited.”',
-            '**University Park and Highland Park** are towns of their own. On 26 October 2026 Bird’s open data let you ride through both but not park. SMU’s guidelines say scooters may use only designated University Park streets and sidewalks, and University Park police may fine you $136 elsewhere.',
+            '**University Park and Highland Park** are towns of their own. SMU’s guidelines say scooters may use only designated University Park streets and sidewalks, and University Park police may fine you $136 elsewhere.',
           ],
         },
       ],
@@ -114,8 +113,8 @@ const guide: Guide = {
         {
           list: [
             '**DART trains.** “Bikes and scooters share the space inside DART and TRE cars with persons using wheelchairs and strollers”, DART says. End a shared ride and park it properly before you board.',
-            '**Dallas Love Field.** DART’s Love Link bus runs to it from Inwood/Love Field Station, on the Green and Orange lines. Love Field lies inside Bird’s area.',
-            '**DFW Airport.** DART’s Orange Line runs to Terminal A and its Silver Line to Terminal B. The airport lies outside Bird’s area.',
+            '**Dallas Love Field.** DART’s Love Link bus runs to it from Inwood/Love Field Station, on the Green and Orange lines.',
+            '**DFW Airport.** DART’s Orange Line runs to Terminal A and its Silver Line to Terminal B.',
           ],
         },
         'Elsewhere in Texas, see [e-scooters in San Antonio](guide:san-antonio), where Bird and Veo run; the [San Antonio map](map:us:tx:San Antonio) shows both.',
@@ -137,10 +136,10 @@ const guide: Guide = {
   faq: [
     {
       question: 'Which scooter companies operate in Dallas?',
-      answer: 'Lime and Bird, the two the City selected for its 2026–27 permits. As of November 2026 the City allows Lime up to 2,500 vehicles, standing and seated scooters and e-bikes, and Bird up to 650 scooters. Spin, permitted the year before, stopped renting in March 2026, City staff said.',
+      answer: 'Lime alone. The City selected Lime and Bird for its 2026–27 permits, but Bird ceased operations on 30 November 2026, the City says. As of December 2026 the City allows Lime up to 2,500 vehicles, standing and seated scooters and e-bikes. Spin, permitted the year before, left the market in March 2026, City staff said.',
     },
     {
-      question: 'Can you ride a Lime or Bird scooter at night in Dallas?',
+      question: 'Can you ride a Lime scooter at night in Dallas?',
       answer: 'Only until 9 p.m. Rides may start from 5 a.m. to 8:45 p.m. and must end by 9 p.m., every day, under the City’s Program Rules; the City allowed rides to 10 p.m. only for a World Cup pilot, from 15 June to 15 July 2026.',
     },
     {
@@ -149,7 +148,7 @@ const guide: Guide = {
     },
     {
       question: 'How old do you have to be to rent a scooter in Dallas?',
-      answer: 'The City’s rules bar the companies from renting to anyone under 16 and make them check a government ID; Bird says you must be 18. Under the City Code, riders under 17 must wear a helmet.',
+      answer: 'At least 16: the City’s rules bar the companies from renting to anyone younger and make them check a government ID. Under the City Code, riders under 17 must wear a helmet.',
     },
     {
       question: 'Where can you park a scooter in Deep Ellum?',
@@ -166,14 +165,12 @@ const guide: Guide = {
     { title: 'Dallas Ordinance 32235, amending City Code § 28-41.1.1, 22 June 2022 (PDF)', url: 'https://citysecretary2.dallascityhall.com/resolutions/2022/06-22-22/22-0969.PDF' },
     { title: 'City of Dallas: Shared Dockless Vehicle Program map', url: 'https://dallasgis.maps.arcgis.com/apps/webappviewer/index.html?id=19ba664de1f741c4876dec2fd56b3477' },
     { title: 'Texas Transportation Code, Chapter 551', url: 'https://statutes.capitol.texas.gov/Docs/TN/htm/TN.551.htm' },
-    { title: 'Bird: Dallas open data (GBFS)', url: 'https://mds.bird.co/gbfs/v2/public/dallas/gbfs.json' },
     { title: 'Klyde Warren Park: park rules', url: 'https://www.klydewarrenpark.org/klyde-warren-park-rules' },
     { title: 'Friends of the Katy Trail: trail info', url: 'https://katytraildallas.org/trail-info/' },
     { title: 'SMU Policy 9.14: Electric Scooters', url: 'https://www.smu.edu/policy/9-police-and-public-safety/9-14-electric-scooters' },
     { title: 'SMU: Electric scooter guidelines and parking', url: 'https://www.smu.edu/businessfinance/campusservices/parkingandidcardservices/transportation/parkingalternatives/electric-scooter-guidelines-and-parking' },
     { title: 'DART: Bikes on DART rail and TRE', url: 'https://www.dart.org/guide/supporting-services/bike-to-work/bikes-on-dart-rail-and-tre' },
     { title: 'DART: DART to the airports', url: 'https://www.dart.org/trip/trip-planner/dart-to-airports' },
-    { title: 'Bird: Safety', url: 'https://bird.co/safety/' },
   ],
 };
 

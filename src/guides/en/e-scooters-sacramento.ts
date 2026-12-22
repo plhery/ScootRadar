@@ -5,28 +5,28 @@ const guide: Guide = {
   slug: 'e-scooters-sacramento',
   topic: 'sacramento',
   name: 'E-scooters in Sacramento, California',
-  title: 'E-scooters in Sacramento 2026: Lime, Bird, rules, parking',
-  description: 'E-scooters in Sacramento: Lime and Bird under City permits, prices in the app, California rules, sidewalk fines up to $207, Sac State and the Parkway.',
-  headline: 'E-scooters in Sacramento: Lime and Bird, the rules, where to ride and where to park',
-  lede: 'You can rent e-scooters in Sacramento from Lime and Bird, the two companies the City lists as active under its shared-rideable permits, and both are on the map. Their Sacramento prices show in the app before you unlock. California law asks for a driving licence or instruction permit and a helmet under 18, caps scooters at 15 mph and bans sidewalk riding, which can cost up to $207 in the city. Park upright at a bike rack or a drop zone.',
+  title: 'E-scooters in Sacramento 2026: Lime, rules, parking',
+  description: 'E-scooters in Sacramento: Lime under a City permit, now that Bird has gone, prices in the app, California rules, sidewalk fines up to $207 and Sac State.',
+  headline: 'E-scooters in Sacramento: Lime, the rules, where to ride and where to park',
+  lede: 'You can rent e-scooters in Sacramento from Lime, which works under a City shared-rideable permit. Bird, the other operator, no longer lists Sacramento on its website and has no scooter left on the map. Lime’s price shows in the app before you unlock. California law asks for a driving licence or instruction permit and a helmet under 18, caps scooters at 15 mph and bans sidewalk riding, which can cost up to $207 in the city. Park upright at a bike rack or a drop zone.',
   published: '2026-10-29',
-  updated: '2026-10-29',
+  updated: '2026-12-22',
   city: 'us:ca:Sacramento',
   sections: [
     {
       heading: 'Which e-scooters can you rent in Sacramento?',
       blocks: [
         'Electric scooter rental in Sacramento needs a City permit: under City Code chapter 5.18 each company holds a shared-rideable business permit, renewed each year, and the City sets the details in administrative procedures approved on 17 August 2021. Permits are open, not awarded by competition, a review for the City noted in March 2026. A permit covers the city only, not the parts of Sacramento County outside it.',
-        'Two companies run under these permits in 2026: **Lime** and **Bird**. The City’s micromobility dashboard listed them as its active operators on 29 October 2026, and the City’s consultants interviewed them as the existing operators in October and November 2025.',
+        'One company rents scooters under these permits now: **Lime**. The City’s micromobility dashboard still listed **Bird** beside it on 29 October 2026, but by 4 December Bird’s website had dropped Sacramento from its cities, with Los Angeles, San Francisco and San Diego, and on 22 December the map showed no Bird scooter there.',
         'A company must keep at least 250 vehicles and may put out up to 1,000 in its first permit year; after that it asks the City to grow, and the City can cut a fleet that is often badly parked or little used. Each company pays $4,440 for its first permit and $2,220 to renew, plus $104 a scooter a year and 10 cents a trip. It must also place 20% of its fleet each morning in the City’s Opportunity Areas, which the City calls disadvantaged communities; the companies missed that share in 2025, the City’s consultants found.',
-        'At 10:51 p.m. on Wednesday 28 October 2026 the [Sacramento map](map:us:ca:Sacramento) showed about 1,480 scooters: roughly 1,400 Lime and 80 Bird, both as last counted, so some may have moved since. That is the map’s count, not the fleets. The map has no outline for Sacramento, so its total takes in both companies’ whole Sacramento areas. Bird’s takes in the central city, downtown, Midtown and Old Sacramento included, almost wholly inside the city limits. Lime’s lies more than nine-tenths inside the city limits, Sacramento State included; the rest is unincorporated county land, such as Arden-Arcade and Lemon Hill, where the City’s permit doesn’t apply. [West Sacramento](map:us:ca:West Sacramento), a separate city across the river, has its own total: about 115 Lime scooters at the same time.',
-        'For Bird the map shows each scooter’s position, charge and range; for Lime, position and charge. Scooters on a ride aren’t shown. Zoomed in, the map also draws the City’s 45 drop zones, the spots it marks for parking shared bikes and scooters; the companies’ own zones are in their apps, which have the final word. **First ride?** See [how to rent an e-scooter](guide:how-to-rent).',
+        'At 10:51 p.m. on Wednesday 28 October 2026 the [Sacramento map](map:us:ca:Sacramento) showed roughly 1,400 Lime scooters as last counted, so some may have moved since. That is the map’s count, not the fleet. The map has no outline for Sacramento, so its total takes in Lime’s whole Sacramento area, which lies more than nine-tenths inside the city limits, Sacramento State included; the rest is unincorporated county land, such as Arden-Arcade and Lemon Hill, where the City’s permit doesn’t apply. [West Sacramento](map:us:ca:West Sacramento), a separate city across the river, has its own total: about 115 Lime scooters at the same time.',
+        'The map shows each Lime scooter’s position and charge. Scooters on a ride aren’t shown. Zoomed in, the map also draws the City’s 45 drop zones, the spots it marks for parking shared bikes and scooters; Lime’s own zones are in its app, which has the final word. **First ride?** See [how to rent an e-scooter](guide:how-to-rent).',
       ],
     },
     {
-      heading: 'How much does a Lime or Bird scooter cost in Sacramento?',
+      heading: 'How much does a Lime scooter cost in Sacramento?',
       blocks: [
-        'Lime’s and Bird’s Sacramento rates show in the app before you unlock. The City Code makes each company price by the hour or in smaller steps, clearly shown, rent seven days a week and run a 24-hour customer service line.',
+        'Lime’s Sacramento rates show in the app before you unlock. The City Code makes each company price by the hour or in smaller steps, clearly shown, rent seven days a week and run a 24-hour customer service line.',
         '**Riders on low incomes** can get a discount: the code makes every company offer a reduced-fare plan to anyone who lives in housing managed by the Sacramento Housing and Redevelopment Agency (SHRA) or gets an SHRA rent subsidy, or who qualifies for CalFresh, PG&E’s CARE programme, SMUD’s low-income programme or WIC.',
       ],
     },
@@ -77,8 +77,8 @@ const guide: Guide = {
       blocks: [
         {
           list: [
-            '**Sacramento State.** Lime’s area on the map takes in the campus; Bird’s doesn’t reach it. The university bans riding bikes, scooters and boards on its sidewalks, in its Pedestrian Zone and inside buildings: ride only on the bike paths marked with green lines, at low speed near people. Park at the bike compounds; a scooter locked to a lamp post or handrail can be impounded. A ticket in the Pedestrian Zone, or for reckless riding, can cost up to $238.',
-            '**Old Sacramento.** The Gold Rush district by the river is inside both companies’ areas. Old Sacramento State Historic Park names no scooter rule; the City’s sidewalk ban and parking rules apply as everywhere.',
+            '**Sacramento State.** Lime’s area on the map takes in the campus. The university bans riding bikes, scooters and boards on its sidewalks, in its Pedestrian Zone and inside buildings: ride only on the bike paths marked with green lines, at low speed near people. Park at the bike compounds; a scooter locked to a lamp post or handrail can be impounded. A ticket in the Pedestrian Zone, or for reckless riding, can cost up to $238.',
+            '**Old Sacramento.** The Gold Rush district by the river is inside Lime’s area. Old Sacramento State Historic Park names no scooter rule; the City’s sidewalk ban and parking rules apply as everywhere.',
             '**The American River Parkway.** “No motorized traffic is permitted” on the 32-mile Jedediah Smith Memorial Multi-use Trail, Sacramento County Regional Parks says, and in August 2026 the County listed class 3 e-bikes “and other motorized vehicles” as banned from all its trails. Neither page names e-scooters, but keep one, rented or owned, off the trail.',
           ],
         },
@@ -91,7 +91,7 @@ const guide: Guide = {
           list: [
             '**SacRT buses and light rail.** End a rental before you board, clear of the stop.',
             '**Sacramento Valley Station.** The City owns the station and its 17-acre site, served by Amtrak’s long-distance trains and the state’s intercity trains. On the Capitol Corridor to the Bay Area you may bring your own electric scooter, with tyres no wider than 2.5 inches, or a folding scooter of up to 50 lb, the Capitol Corridor says. A shared scooter stays in Sacramento.',
-            '**Sacramento International Airport.** It lies outside both companies’ areas on the map. SacRT’s Route 142 express bus runs to downtown, and with Yolobus routes 42A and 42B a bus leaves every 20 to 30 minutes, seven days a week, the airport says.',
+            '**Sacramento International Airport.** It lies outside Lime’s area on the map. SacRT’s Route 142 express bus runs to downtown, and with Yolobus routes 42A and 42B a bus leaves every 20 to 30 minutes, seven days a week, the airport says.',
           ],
         },
       ],
@@ -113,11 +113,11 @@ const guide: Guide = {
   faq: [
     {
       question: 'How much does an electric scooter rental cost in Sacramento?',
-      answer: 'Lime’s and Bird’s Sacramento rates show in the app before you unlock. The City Code makes both show their prices clearly and offer a reduced fare to riders on low incomes, such as those on CalFresh or WIC.',
+      answer: 'Lime’s Sacramento rates show in the app before you unlock. The City Code makes every company show its prices clearly and offer a reduced fare to riders on low incomes, such as those on CalFresh or WIC.',
     },
     {
       question: 'Which scooter companies operate in Sacramento?',
-      answer: 'Lime and Bird, under the City’s shared-rideable permits: the City’s dashboard listed them as its active operators on 29 October 2026. Both are on the map. West Sacramento, across the river, is a separate city with its own Lime scooters.',
+      answer: 'Lime, under the City’s shared-rideable permits. Bird was the other one until late 2026: its website no longer lists Sacramento, and on 22 December 2026 the map showed no Bird scooter there. West Sacramento, across the river, is a separate city with its own Lime scooters.',
     },
     {
       question: 'Can you ride an e-scooter on the sidewalk in Sacramento?',
@@ -132,8 +132,8 @@ const guide: Guide = {
       answer: 'No. Sacramento County Regional Parks says no motorized traffic is permitted on the Jedediah Smith Memorial Multi-use Trail. It doesn’t name e-scooters, but keep one, rented or owned, off the trail.',
     },
     {
-      question: 'Can you ride Lime or Bird scooters at Sacramento State?',
-      answer: 'Only on the campus bike paths marked with green lines: the university bans scooters from its sidewalks, its Pedestrian Zone and its buildings, with fines up to $238. Lime’s area on the map covers the campus; Bird’s doesn’t.',
+      question: 'Can you ride Lime scooters at Sacramento State?',
+      answer: 'Only on the campus bike paths marked with green lines: the university bans scooters from its sidewalks, its Pedestrian Zone and its buildings, with fines up to $238. Lime’s area on the map covers the campus.',
     },
   ],
   sources: [
@@ -145,6 +145,7 @@ const guide: Guide = {
     { title: 'City of Sacramento (Steer): Shared-Rideables Industry Assessment 2025, June 2026 (PDF)', url: 'https://www.cityofsacramento.gov/content/dam/portal/pw/mas/mobility,-parking,---curb-management/shared-mobility/Industry%20Interview_Published_June_2026%20(1).pdf' },
     { title: 'City of Sacramento: Law and Legislation Committee, file 2026-01811, 20 October 2026 (PDF)', url: 'https://sacramento.legistar1.com/sacramento/attachments/3c9f224f-5140-4aaa-bafe-9ffa830b60ec.pdf' },
     { title: 'City of Sacramento: Micromobility Dashboard (Ride Report)', url: 'https://public.ridereport.com/sacramento' },
+    { title: 'Bird: locations', url: 'https://www.bird.co/' },
     { title: 'Sacramento City Express: Sacramento ranks second only to Paris, 7 February 2020', url: 'https://sacramentocityexpress.com/2020/02/07/sacramento-ranks-second-only-to-paris-in-this-category-and-its-not-about-trees/' },
     { title: 'Sacramento City Express: Bird, Spin bring 500 more e-scooters to Sacramento, 27 February 2020', url: 'https://sacramentocityexpress.com/2020/02/27/bird-spin-bring-500-more-e-scooters-to-sacramento/' },
     { title: 'UCLA Transportation: California e-scooter laws', url: 'https://transportation.ucla.edu/micromobility/safety' },

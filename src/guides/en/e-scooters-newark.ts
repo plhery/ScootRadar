@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Newark, New Jersey: Bird and Veo, what a ride costs, and where to ride and park',
   lede: 'You can rent an e-scooter in Newark from Bird or Veo, the two companies holding the City’s NewarkGo permits: get the app and scan the QR code on the handlebars, with no driving licence needed. As of November 2026 Veo charges $1 to unlock and $0.45 a minute, plus tax, about $5.50 for 10 minutes before tax, and $0.50 a minute on its e-bikes; Bird’s app shows the price before you unlock. City rules keep shared scooters off the sidewalk unless the street beside it has a speed limit over 35 mph, Bird rents only to riders 18 or over, and under-17s must wear a helmet. Shared scooters can’t go into stations or onto NJ Transit or PATH trains.',
   published: '2026-10-25',
-  updated: '2026-10-25',
+  updated: '2026-12-22',
   city: 'us:nj:Newark',
   sections: [
     {
@@ -105,7 +105,7 @@ const guide: Guide = {
             '**PATH**, to Jersey City and Manhattan: the Port Authority counts the lithium-ion batteries of e-scooters among the hazardous materials barred from the system, so leave your own scooter at home too.',
           ],
         },
-        'To find the Bird or Veo scooter nearest the station and the walk to it, open the [Newark map](map:us:nj:Newark). The map also shows Veo in [New Brunswick](map:us:nj:New Brunswick), and Bird, Lime and Veo in New York City’s [Bronx](map:us:ny:Bronx): see [e-scooters in New York City](guide:new-york).',
+        'To find the Bird or Veo scooter nearest the station and the walk to it, open the [Newark map](map:us:nj:Newark). The map also shows Veo in [New Brunswick](map:us:nj:New Brunswick), and Lime and Veo in New York City’s [Bronx](map:us:ny:Bronx): see [e-scooters in New York City](guide:new-york).',
       ],
     },
     {

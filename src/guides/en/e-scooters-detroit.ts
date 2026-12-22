@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Detroit: Lime and Spin, the rules, the RiverWalk and where you can’t ride',
   lede: 'You can rent e-scooters in Detroit from Lime, in the Lime app, and from Spin, whose scooters Bird runs through the Bird app; on 6 November 2026 both companies’ open data listed scooters for rent. Download the app, find a scooter and scan its QR code to unlock; the app shows the price before you unlock. Michigan law lets you ride on the sidewalk if you yield to people on foot, and riders under 19 must wear a helmet. Spin’s data bars riding in the middle of Campus Martius Park, and the RiverWalk’s rules bar e-scooters going over 7 mph.',
   published: '2026-10-18',
-  updated: '2026-10-23',
+  updated: '2026-12-22',
   city: 'us:mi:Detroit',
   sections: [
     {
@@ -24,7 +24,7 @@ const guide: Guide = {
             '**Bird**: the City’s page, written before the 2026 permit round, names “Lime, Bird, and Spin”; in November 2026 the Bird-run scooters for rent in Detroit were Spin’s.',
           ],
         },
-        'At 15:25 on 17 October 2026 the [Detroit map](map:us:mi:Detroit) showed about 1,960 Lime and 295 Spin scooters: what was on the map at that moment, not the fleets. The Bird scooters you may see across the river are in [Windsor, Ontario](map:ca:on:Windsor): another country, with its own scheme.',
+        'At 15:25 on 17 October 2026 the [Detroit map](map:us:mi:Detroit) showed about 1,960 Lime and 295 Spin scooters: what was on the map at that moment, not the fleets. Across the river, [Windsor, Ontario](map:ca:on:Windsor) is another country, with its own scheme.',
         '**Cheaper rides**: all three companies offer cheaper rides to residents on low incomes, OMI says, each with its own programme.',
         '**Visiting?** Get the Lime or Bird app before you set out; Bird’s terms say riders must be “over the age of 18”. With that slow-season minimum, scooters stay out through the winter. New to this? See [how to rent an e-scooter](guide:how-to-rent).',
       ],
@@ -93,7 +93,7 @@ const guide: Guide = {
       blocks: [
         {
           list: [
-            '**Windsor**, across the river, is in Canada, with Bird scooters under its own scheme. The Ambassador Bridge’s sidewalk closed after the 9/11 attacks. Since 5 August 2026 the new Gordie Howe International Bridge has had a path for walking and cycling, which opened with summer hours of 8 am to 8 pm (last entry 7 pm). Bring a passport or other border documents. E-bikes were barred for its first weeks.',
+            '**Windsor**, across the river, is in Canada, with its own scooter scheme, which the City of Windsor says runs between April and October. The Ambassador Bridge’s sidewalk closed after the 9/11 attacks. Since 5 August 2026 the new Gordie Howe International Bridge has had a path for walking and cycling, which opened with summer hours of 8 am to 8 pm (last entry 7 pm). Bring a passport or other border documents. E-bikes were barred for its first weeks.',
             '**Ann Arbor** has its own scheme and rules. At 15:25 on 17 October 2026 the [Ann Arbor map](map:us:mi:Ann Arbor) showed about 290 Spin scooters. The D2A2 express bus links downtown Detroit and Ann Arbor.',
           ],
         },

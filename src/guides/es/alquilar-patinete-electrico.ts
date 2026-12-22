@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'Cómo alquilar un patinete eléctrico con app en España: paso a paso, precios y dónde quedan',
   lede: 'Para alquilar un patinete eléctrico en España, descarga la app del operador, regístrate con tu móvil y una tarjeta, escanea el código QR del manillar y, al acabar, aparca donde te deje la app y haz la foto. En Madrid, Barcelona, Valencia, Sevilla y Málaga no hay patinetes compartidos; quedan sobre todo en Canarias y la Costa Blanca. En el sur de Tenerife hay Hoppy, Hopp y Dott; en Santa Cruz de Tenerife, Dott; en Fuerteventura, Hoppy; en Puerto del Carmen (Lanzarote) y la Marina Baixa, Hoppy; en Torrevieja, Hoppy y Hopp; en Pilar de la Horadada y Jávea, Hopp, y en Orihuela Costa, Vamoz. En el resto de España, Dott está en Estepona. Bird, que operaba en Gijón, Oviedo y Getafe, dejó España en diciembre de 2026: su web ya no lista ninguna ciudad de España (TechCrunch, 2 de diciembre de 2026), y dejaba de operar el 15 de diciembre, según fuentes de la empresa que cita OKDIARIO. Pagas un desbloqueo más cada minuto: en noviembre de 2026, diez minutos cuestan 3,45 € con Hopp en el sur de Tenerife y en Jávea, 4,29 € con Hopp en Torrevieja y de 3,80 a 4,50 € con Hoppy en Torrevieja, según el patinete; Dott te muestra su precio en la app antes de desbloquear. Necesitas 18 años y, desde el 1 de octubre de 2026, tu propio casco. Ve por la calzada o por el carril bici donde se permita, nunca por la acera.',
   published: '2026-10-13',
-  updated: '2026-12-16',
+  updated: '2026-12-22',
   sections: [
     {
       heading: '¿Hay patinetes de alquiler en Madrid? Dónde quedan en España',
@@ -20,7 +20,7 @@ const guide: Guide = {
         {
           list: [
             '**Hoppy:** el sur de Tenerife, de Los Cristianos a Costa Adeje; Fuerteventura (Caleta de Fuste y Corralejo); Lanzarote (Puerto del Carmen); y, en la Costa Blanca, Torrevieja y la Marina Baixa (Altea, L’Albir, L’Alfàs del Pi y La Nucía).',
-            '**Bird** dejó España en diciembre de 2026: su web ya no lista ninguna ciudad de España (TechCrunch, 2 de diciembre de 2026), y dejaba de operar el 15 de diciembre, según fuentes de la empresa que cita OKDIARIO. Operaba en [Gijón](map:es:Gijón), Oviedo y Getafe, entre otras ciudades, según ese diario: no cuentes con él.',
+            '**Bird** dejó España en diciembre de 2026: su web ya no lista ninguna ciudad de España (TechCrunch, 2 de diciembre de 2026), y dejaba de operar el 15 de diciembre, según fuentes de la empresa que cita OKDIARIO. Operaba en [Gijón](map:es:Gijón), Oviedo y Getafe, entre otras ciudades, según ese diario: no cuentes con él. En Gijón lo relevará Hoppy, con unos 300 patinetes, según miGijón (18 de diciembre de 2026).',
             '**Hopp:** [Torrevieja](map:es:Torrevieja) y Pilar de la Horadada, en la Costa Blanca; Jávea (y Dénia, según su web), en la Marina Alta; y el sur de Tenerife, en [Playa de las Américas](map:es:Playa de las Américas) y Golf del Sur.',
             '**Dott:** el sur de Tenerife, Santa Cruz de Tenerife (desde 2024, según el Ayuntamiento) y [Estepona](map:es:Estepona), en la Costa del Sol. Tiene condiciones y seguro para España y Canarias.',
             '**Vamoz:** Orihuela Costa, en la Costa Blanca, donde el Ayuntamiento de Orihuela adjudicó en 2026 a la empresa de la app un contrato de cuatro años con 190 puntos de aparcamiento (The Leader, 11 de octubre de 2026).',
@@ -52,8 +52,8 @@ const guide: Guide = {
     {
       heading: 'Qué piden para alquilar un patinete eléctrico: edad, casco y pago',
       blocks: [
-        '**18 años** en Bird, Dott, Hopp y Hoppy, aunque la ley permite conducir un patinete desde los 15.',
-        '**Ni carné ni DNI escaneado**, en principio: en los contratos de Bird y Hoppy, declaras tú que tienes 18 años. Dott avisa en sus condiciones de que puede pedirte que verifiques tu identidad.',
+        '**18 años** en Dott, Hopp y Hoppy, aunque la ley permite conducir un patinete desde los 15.',
+        '**Ni carné ni DNI escaneado**, en principio: en el contrato de Hoppy, declaras tú que tienes 18 años. Dott avisa en sus condiciones de que puede pedirte que verifiques tu identidad.',
         '**Tu casco y, de noche, tu elemento reflectante o luminoso.** Los dos los llevas tú, porque la multa (200 €) es para quien conduce. Si alquilas en vacaciones, mételos en la maleta.',
         {
           table: {
@@ -61,7 +61,6 @@ const guide: Guide = {
             head: ['Operador', 'Formas de pago', 'Retención o recarga'],
             rows: [
               ['Hopp', 'Tarjeta de crédito o débito, o su tarjeta de recarga', 'Al empezar retiene, normalmente, de 5 a 8 €, y la libera al acabar'],
-              ['Bird', 'Tarjeta de crédito o débito, u otra forma de pago acordada', 'Hace una retención para verificar tu forma de pago, que no te cobra'],
               ['Dott', 'Tarjeta de crédito o débito, u otra que admita la app', 'Al empezar retiene 3 €; al acabar te cobra el resto o te devuelve la diferencia'],
               ['Hoppy', 'Tarjeta de crédito o débito', 'Tu saldo se recarga solo desde la tarjeta cuando baja, salvo que lo desactives'],
             ],
@@ -105,14 +104,13 @@ const guide: Guide = {
           ],
         },
         {
-          note: 'Mientras no termines el viaje, sigues pagando. Si dejas un Bird sin bloquear, según su contrato se te sigue cobrando hasta que finalices el viaje en la app, con un cargo máximo de 100 € por 24 horas. Si la app no te deja terminar, sal unos metros de la zona prohibida o escribe al soporte.',
+          note: 'Mientras no termines el viaje, sigues pagando. Si la app no te deja terminar, sal unos metros de la zona prohibida o escribe al soporte.',
         },
         {
           table: {
             caption: 'Lo que cobran los operadores en España por aparcar mal y otros incumplimientos (sus condiciones, noviembre de 2026)',
             head: ['Operador', 'Aparcar mal o saltarse las normas', 'Otros cargos'],
             rows: [
-              ['Bird', 'La primera vez, un aviso; la segunda, 5 €; la tercera, 20 €; a la cuarta puede rescindir tu contrato', 'Hasta 120 € si no puedes devolverlo a una zona válida y Bird tiene que recogerlo'],
               ['Dott', '50 € por cada incumplimiento de sus condiciones', 'Hasta 300 € por recuperar el patinete; 50 € de gestión si paga por ti una multa'],
               ['Hopp', '30 € si no haces la foto final', '50 € por recogerlo fuera de la zona, a menos de 20 km; hasta 500 € más lejos o en un terreno privado'],
               ['Hoppy', 'Hasta 50 € si lo usas en una zona prohibida, y 100 € por recogerlo si lo dejas en ella', 'Hasta 100 € si no pueden recogerlo; 150 € si lo abandonas sin avisar'],
@@ -147,7 +145,7 @@ const guide: Guide = {
             'Ponte a salvo y llama al **112** si hay heridos.',
             'Intercambia datos y haz fotos del lugar, del número del patinete y de los daños.',
             'Si hay heridos o daños, avisa a la policía, como piden Hopp y Hoppy (esta, en 24 horas).',
-            'Avisa enseguida al operador. Hopp: Costa Blanca, +34 722 143 627; Marina Alta, +34 634 451 453; Tenerife, tenerife@hopp.bike. Hoppy: desde el chat de la app o en support@behoppy.eu. Bird: desde la app o en hello@bird.co. Dott: desde la app o en claims-support@ridedott.com.',
+            'Avisa enseguida al operador. Hopp: Costa Blanca, +34 722 143 627; Marina Alta, +34 634 451 453; Tenerife, tenerife@hopp.bike. Hoppy: desde el chat de la app o en support@behoppy.eu. Dott: desde la app o en claims-support@ridedott.com.',
           ],
         },
         'Lo que cubre el seguro depende del operador. Dott incluye en España y Canarias responsabilidad civil y un seguro de accidentes para ti (invalidez permanente o fallecimiento) sin coste extra, aunque, según sus condiciones, no cubre lesiones en la cabeza si vas sin casco. Hoppy asegura los daños a terceros, pero puede cobrarte la franquicia: hasta 1000 € por siniestro.',
@@ -161,7 +159,7 @@ const guide: Guide = {
         {
           list: [
             '**Hopp es islandés** y aquí funciona con franquicias: la misma app vale en Reikiavik o en Tenerife, pero contratas con la franquicia local y pagas en euros.',
-            '**Lisboa, Roma y París:** en Lisboa hay Lime, Bird y Bolt, y solo puedes acabar el viaje en un punto de aparcamiento marcado en la app; en Italia el casco es obligatorio (llévalo tú) y la ley exige la foto al aparcar; en París no hay patinetes compartidos desde septiembre de 2023.',
+            '**Lisboa, Roma y París:** en Lisboa hay Lime y Bolt, y solo puedes acabar el viaje en un punto de aparcamiento marcado en la app; en Italia el casco es obligatorio (llévalo tú) y la ley exige la foto al aparcar; en París no hay patinetes compartidos desde septiembre de 2023.',
           ],
         },
         'Regístrate y añade la forma de pago antes de salir de viaje, no en la acera.',
@@ -175,7 +173,7 @@ const guide: Guide = {
     },
     {
       question: '¿Se puede alquilar un patinete eléctrico con 16 años?',
-      answer: 'No. Bird, Dott, Hopp y Hoppy exigen 18 años en España, aunque desde el 1 de octubre de 2026 la ley permite conducir un patinete propio a partir de los 15. En los viajes en grupo de Dott, cada persona tiene que tener también 18.',
+      answer: 'No. Dott, Hopp y Hoppy exigen 18 años en España, aunque desde el 1 de octubre de 2026 la ley permite conducir un patinete propio a partir de los 15. En los viajes en grupo de Dott, cada persona tiene que tener también 18.',
     },
     {
       question: '¿Pueden ir dos personas en un patinete de alquiler?',
@@ -190,9 +188,9 @@ const guide: Guide = {
     { title: 'DGT: reforma del Reglamento General de Circulación (30 de septiembre de 2026)', url: 'https://www.dgt.es/comunicacion/notas-de-prensa/20260930-reforma-del-reglamento-de-circulacion-usuarios-vulnerables/' },
     { title: 'elDiario.es: Almeida prohíbe los patinetes de alquiler en Madrid (5 de septiembre de 2024)', url: 'https://www.eldiario.es/madrid/somos/almeida-prohibe-patinetes-alquiler-madrid_1_11630578.html' },
     { title: 'Última Hora (Europa Press): las empresas de alquiler de patinetes eléctricos dejan de operar en Madrid (4 de febrero de 2025)', url: 'https://www.ultimahora.es/noticias/comunidades/2025/02/04/2319299/empresas-alquiler-patinetes-electricos-dejan-operar-madrid.html' },
-    { title: 'Bird: contrato de alquiler para España', url: 'https://bird.co/rental-agreements/spain-es/' },
     { title: 'OKDIARIO: Bird quiere desmantelar su red de 5.000 patinetes y bicicletas en España (1 de diciembre de 2026)', url: 'https://okdiario.com/okgreen/bird-quiere-desmantelar-red-5-000-patinetes-bicicletas-espana-sin-indemnizar-sus-trabajadores-21316029' },
     { title: 'TechCrunch: Bolt comprará activos de Bird y Spin en Norteamérica (2 de diciembre de 2026, en inglés)', url: 'https://techcrunch.com/2026/12/02/uber-rival-bolt-to-acquire-bird-and-spin-assets-in-north-america-expansion/' },
+    { title: 'miGijón: Hoppy sustituirá a Bird en Gijón (18 de diciembre de 2026)', url: 'https://migijon.com/hoppy-patinetes-electricos-gijon-sustituye-bird/' },
     { title: 'Hoppy: condiciones generales, con las de España', url: 'https://behoppy.eu/es/terminos-y-condiciones/' },
     { title: 'Hoppy: cómo funciona y dónde terminar el viaje', url: 'https://behoppy.eu/es/antes-del-viaje/' },
     { title: 'Hoppy: tarifas del sur de Tenerife (GBFS)', url: 'https://hoppy.rideatom.com/gbfs/1193/v3.0/system_pricing_plans' },

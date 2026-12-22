@@ -5,18 +5,18 @@ const guide: Guide = {
   slug: 'e-scooters-zurich',
   topic: 'zurich',
   name: 'Renting an e-scooter in Zürich',
-  title: 'E-scooter rental Zürich 2026: 7 apps, prices, no-go zones',
-  description: 'Zürich e-scooters: Lime, Bolt, Bird, Voi, Dott, Hopp and PubliBike. 10 minutes cost CHF 3.00 on PubliBike, CHF 5.20 on Bolt or Voi. No riding in the Old Town.',
+  title: 'E-scooter rental Zürich 2026: 6 apps, prices, no-go zones',
+  description: 'Zürich e-scooters: Lime, Bolt, Voi, Dott, Hopp and PubliBike. 10 minutes cost CHF 3.00 on PubliBike, CHF 5.20 on Bolt or Voi. No riding in the Old Town.',
   headline: 'E-scooters in Zürich: operators, prices, no-go zones and parking',
-  lede: 'To rent an e-scooter in Zürich, open the app of Lime, Bolt, Bird, Voi, Dott, Hopp or PubliBike, scan a scooter and ride on the bike lane at up to 20 km/h. Ten minutes cost CHF 3.00 with PubliBike (CHF 1.00 plus CHF 0.20 a minute, November 2026) and CHF 5.20 with Bolt or Voi (CHF 1.00 plus CHF 0.42, published rates on 7 November 2026). You can’t end a ride in the Old Town or on the station forecourt, so park in a parking zone shown in the app or outside the no-parking area.',
+  lede: 'To rent an e-scooter in Zürich, open the app of Lime, Bolt, Voi, Dott, Hopp or PubliBike, scan a scooter and ride on the bike lane at up to 20 km/h. Ten minutes cost CHF 3.00 with PubliBike (CHF 1.00 plus CHF 0.20 a minute, November 2026) and CHF 5.20 with Bolt or Voi (CHF 1.00 plus CHF 0.42, published rates on 7 November 2026). You can’t end a ride in the Old Town or on the station forecourt, so park in a parking zone shown in the app or outside the no-parking area.',
   published: '2026-10-12',
-  updated: '2026-11-07',
+  updated: '2026-12-22',
   city: 'ch:zurich',
   sections: [
     {
       heading: 'Which e-scooters can you rent in Zürich?',
       blocks: [
-        'Seven brands rent out e-scooters in Zürich: Bird, Bolt, Dott, Hopp, Lime, Voi and PubliBike. In March 2025 the city counted seven operators with permits, for e-scooters, e-bikes and e-mopeds together. Worth knowing about four of them:',
+        'Six brands rent out e-scooters in Zürich: Bolt, Dott, Hopp, Lime, Voi and PubliBike. A seventh, Bird, left in December 2026, and its website no longer lists any Swiss town. In March 2025 the city counted seven operators with permits, for e-scooters, e-bikes and e-mopeds together. Worth knowing about four of them:',
         {
           list: [
             '**Lime**: in Zürich you can also rent one through the Uber app.',
@@ -25,11 +25,11 @@ const guide: Guide = {
             '**PubliBike**, the Swiss firm behind Züri Velo: e-scooters since 26 February 2026, with a permit for up to 400. They can’t be left at Züri Velo stations.',
           ],
         },
-        'On 12 October 2026 the [map around Zürich](map:ch:zurich) showed about 5,200 vehicles from these seven brands, suburbs included. Renting one takes four steps:',
+        'On 12 October 2026 the [map around Zürich](map:ch:zurich) showed about 5,200 vehicles from these brands and Bird, suburbs included. Renting one takes four steps:',
         {
           steps: [
             'Find the nearest scooter of any brand on the [live map of Zürich](map:ch:zurich).',
-            'Tap it to open the operator’s app, sign up and add a card. Lime, Bolt, Bird, Voi, Dott and PubliBike all require you to be 18 under their Swiss terms.',
+            'Tap it to open the operator’s app, sign up and add a card. Lime, Bolt, Voi, Dott and PubliBike all require you to be 18 under their Swiss terms.',
             'Scan the QR code to unlock, then ride on the bike lane or the road.',
             'End the ride where the app allows it, and take the photo it asks for.',
           ],
@@ -54,7 +54,7 @@ const guide: Guide = {
             ],
           },
         },
-        'Bird’s app shows its price before you unlock. PubliBike’s CHF 69 yearly subscription doesn’t lower its e-scooter rate. The average Zürich rental ride is about 1.5 km and 10 minutes long, says the city’s head of traffic safety. To compare with other Swiss cities, see [e-scooter prices in Switzerland](guide:swiss-prices).',
+        'PubliBike’s CHF 69 yearly subscription doesn’t lower its e-scooter rate. The average Zürich rental ride is about 1.5 km and 10 minutes long, says the city’s head of traffic safety. To compare with other Swiss cities, see [e-scooter prices in Switzerland](guide:swiss-prices).',
       ],
     },
     {
@@ -120,7 +120,7 @@ const guide: Guide = {
       blocks: [
         {
           list: [
-            '**18+** at Lime, Bolt, Bird, Voi, Dott and PubliBike; check Hopp in its app. The law itself: 16 without a licence, 14 with a category M licence.',
+            '**18+** at Lime, Bolt, Voi, Dott and PubliBike; check Hopp in its app. The law itself: 16 without a licence, 14 with a category M licence.',
             '**Bike lane or path** if there is one, otherwise the road. **Never the pavement**: CHF 40.',
             '**One rider**, no passengers.',
             '**Lights on**, by day too: CHF 20 without them in daylight.',
@@ -140,7 +140,7 @@ const guide: Guide = {
     },
     {
       question: 'Am I insured on a rental e-scooter?',
-      answer: 'Lime, Bolt, Voi and Dott include third-party liability insurance in the price, but it only pays after your own private liability insurance. Bird’s terms say its scooters carry liability insurance. PubliBike includes none: under its terms, insurance is the rider’s business. Passengers are never covered.',
+      answer: 'Lime, Bolt, Voi and Dott include third-party liability insurance in the price, but it only pays after your own private liability insurance. PubliBike includes none: under its terms, insurance is the rider’s business. Passengers are never covered.',
     },
     {
       question: 'Do you need a helmet on an e-scooter in Zürich?',
@@ -164,6 +164,7 @@ const guide: Guide = {
     { title: 'City of Zürich: rules for e-scooters and other electric vehicles', url: 'https://www.stadt-zuerich.ch/de/mobilitaet/verkehrssicherheit/sicher-auf-dem-velo/elektro-trendfahrzeuge.html' },
     { title: 'Zürich city council decision 1828/2026 on PubliBike e-scooters (PDF, German)', url: 'https://www.stadt-zuerich.ch/content/dam/web/de/politik-verwaltung/politik-recht/stadtratsbeschluesse/2026/05/stzh-strb-2026-1828.pdf' },
     { title: 'PubliBike: prices and subscriptions (German)', url: 'https://www.publibike.ch/de/abos' },
+    { title: 'Bird: the towns where it rents, none of them Swiss (22 December 2026)', url: 'https://bird.co/' },
     { title: 'City of Zürich, Street Smart campaign: e-scooter accidents', url: 'https://www.stadt-zuerich.ch/artikel/de/kampagne/street-smart/e-trottinett.html' },
     { title: 'TCS Zürich: interview with the city’s head of traffic safety, September 2026 (German)', url: 'https://www.tcs.ch/de/der-tcs/sektionen/zuerich/news/verkehrssicherheit-10-26.php' },
     { title: 'Swiss Ordinance on Fixed Penalties, list of fines (German)', url: 'https://www.fedlex.admin.ch/eli/cc/2019/93/de' },

@@ -5,36 +5,35 @@ const guide: Guide = {
   slug: 'e-scooters-san-diego',
   topic: 'san-diego',
   name: 'E-scooters in San Diego, California',
-  title: 'E-scooters in San Diego 2026: Spin, prices, where to ride',
-  description: 'E-scooters in San Diego: Spin at UC San Diego and SDSU, how to rent, prices as of November 2026, the boardwalk ban, sidewalks and parking.',
-  headline: 'E-scooters in San Diego: Spin on campus, what a ride costs, and where you can’t ride',
-  lede: 'In San Diego, Spin rents e-scooters on two campuses, UC San Diego and San Diego State; the City’s contractors had all pulled out by November 2023. Sign up in the Spin app, with your @ucsd.edu address at UC San Diego, scan the QR code to unlock and end the ride in a campus parking spot. As of November 2026 a ride costs $1 to unlock plus $0.40 a minute at UC San Diego for @ucsd.edu accounts, and from $0.50 to unlock plus $0.34 a minute at San Diego State; anyone else sees the price in the app before unlocking. State law asks for a driving licence and caps scooters at 15 mph, sidewalks are off limits, and the City bans every motorised scooter, rented or owned, from its beach boardwalks.',
+  title: 'E-scooters in San Diego 2026: Spin has gone, where to ride',
+  description: 'E-scooters in San Diego: Spin, the last company, has left California, so there are none to rent. The boardwalk ban, sidewalks, parking and campus rules.',
+  headline: 'E-scooters in San Diego: Spin has left, none to rent for now, and where you can’t ride your own',
+  lede: 'You can’t rent a shared e-scooter in San Diego now. The City’s contractors had all pulled out by November 2023, and Spin, which still rented scooters at UC San Diego and San Diego State, ended its operations in California around 1 December 2026. UC San Diego says it is working with a regional coalition to bring in a docked provider. On your own scooter, state law asks for a driving licence and caps scooters at 15 mph, sidewalks are off limits, and the City bans every motorised scooter, rented or owned, from its beach boardwalks.',
   published: '2026-10-24',
-  updated: '2026-11-07',
+  updated: '2026-12-22',
   city: 'us:ca:San Diego',
   sections: [
     {
       heading: 'Where can you rent e-scooters in San Diego?',
       blocks: [
         'Since 27 July 2022 the City’s code has required a scooter company to sign a contract with the City and pay an annual operator fee, a daily fee per scooter and a Climate Equity Fee. That July four companies were allowed to run up to 8,000 devices. On 8 November 2023 NBC 7 reported that Bird, the last of them, was pulling out, at least for a while; the City said its programme was “not concluding”.',
-        'A plan to soften the rules was withdrawn in January 2024, and in April 2026 the City’s Mobility Board was still urging the Council to waive operator fees and ease the geofencing and parking rules. The campus fleets carry on:',
+        'A plan to soften the rules was withdrawn in January 2024, and in April 2026 the City’s Mobility Board was still urging the Council to waive operator fees and ease the geofencing and parking rules. The two campus fleets, both Spin’s, have gone too:',
         {
           list: [
-            '**UC San Diego**: about 1,000 Spin e-scooters and e-bikes, meant for students, faculty and staff on campus. Take one off campus and bring it back the same day.',
-            '**San Diego State**: “Spin @ SDSU”, with its own prices and parking spots.',
+            '**UC San Diego**: Spin “has abruptly ended operations in California”, the university says; it had about 1,000 e-scooters and e-bikes there. It is working with a regional coalition to bring a docked, shared-micromobility provider to San Diego, and gives no date.',
+            '**San Diego State**: the “Spin @ SDSU” page, with its prices and parking spots, is gone from the university’s site.',
           ],
         },
-        'At 4:14 p.m. on Friday 23 October 2026 the [San Diego map](map:us:ca:San Diego) showed about 670 Spin scooters, all on and around the UC San Diego campus: what was on the map at that moment, not the fleet. Look for Spin’s SDSU scooters in the app.',
-        '**Which app?** Spin has belonged to Bird since September 2023. UC San Diego says to sign up in the Spin app with your @ucsd.edu address; SDSU points to the “Bird/Spin app”. New to this? See [how to rent an e-scooter](guide:how-to-rent).',
-        { note: '**No rental scooters downtown or at the beaches.** On 23 October 2026 Spin’s open data placed every scooter around UC San Diego and marked most of the city as an area you may ride through but not end a ride in. For the Gaslamp, Balboa Park or Pacific Beach, take the trolley, a bus or your own scooter.' },
+        'Spin, part of Bird since September 2023, stopped in San Francisco on 30 November 2026, and its sale to Bolt “includes an exit from the California market”, the San Francisco Standard reported on 1 December. On 22 December 2026 its open data listed no scooter in San Diego. Renting in another city? See [how to rent an e-scooter](guide:how-to-rent).',
+        { note: '**No rental scooters anywhere in the city.** For the Gaslamp, Balboa Park or Pacific Beach, take the trolley, a bus or your own scooter.' },
       ],
     },
     {
-      heading: 'How much does a Spin scooter cost in San Diego?',
+      heading: 'How much did a Spin scooter cost in San Diego?',
       blocks: [
         {
           table: {
-            caption: 'Spin prices on the campuses’ own pages as of November 2026',
+            caption: 'Spin’s last prices on the campuses’ own pages, before it left',
             head: ['Ride', 'UC San Diego (@ucsd.edu account)', 'San Diego State'],
             rows: [
               ['Unlock', '$1', 'From $0.50'],
@@ -42,23 +41,22 @@ const guide: Guide = {
               ['10 minutes', '$5', 'From $3.90'],
               ['20 minutes', '$9', 'From $7.30'],
               ['Unlock pass', '$3 for 30 days', '$5 a month'],
-              ['Spin Access (low income)', '$0.50 to unlock, $0.10 a minute', 'Discounted fares if you qualify'],
             ],
           },
         },
-        'UC San Diego’s rates are for @ucsd.edu accounts, e-bikes included; new students get $5 off with the code TRITON5. Spin Access covers Pell Grant and CalFresh recipients, among others, and lets you unlock without a smartphone. At SDSU, $0.25 comes off a ride when you park correctly and another $0.25 for a helmet selfie, and Admissions gives visitors ride credits.',
+        'UC San Diego’s rates were for @ucsd.edu accounts, e-bikes included.',
       ],
     },
     {
       heading: 'San Diego scooter rules: age, licence, helmet, speed and sidewalks',
       blocks: [
-        'The California Vehicle Code (CVC) sets the basics. The City’s code adds rules for riders and for its contractors, the Port rules its bayfront land, each university its campus, and Spin’s terms add the rest.',
+        'The California Vehicle Code (CVC) sets the basics. The City’s code adds rules for riders and for its contractors, the Port rules its bayfront land, and each university its campus.',
         {
           table: {
-            caption: 'E-scooter rules in San Diego in October 2026, and who sets them',
+            caption: 'E-scooter rules in San Diego in 2026, and who sets them',
             head: ['Rule', 'What applies', 'Set by'],
             rows: [
-              ['Age', '16 or over for any e-scooter, on Port land too; 18 to ride a Spin', 'City; Port (§ 8.07); Spin’s terms'],
+              ['Age', '16 or over for any e-scooter, on Port land too', 'City; Port (§ 8.07)'],
               ['Licence', 'A valid driving licence or instruction permit', 'CVC § 21235'],
               ['Helmet', 'Required under 18', 'CVC § 21235; Port'],
               ['Speed', '15 mph at most, even where the posted limit is higher', 'CVC § 22411'],
@@ -68,8 +66,7 @@ const guide: Guide = {
               ['Beach boardwalks', 'No motorised device of any kind, rented or owned', 'City (SDMC § 84.18)'],
               ['Passengers', 'One rider only', 'CVC § 21235; Port'],
               ['Hands and ears', 'Keep at least one hand on the handlebars; no earphones in both ears', 'CVC §§ 21235 and 27400'],
-              ['Phone', 'Don’t use a phone or music player while riding, even hands-free', 'Spin’s terms'],
-              ['Alcohol and drugs', 'Riding under the influence is illegal', 'CVC § 21221.5; Port; Spin’s terms'],
+              ['Alcohol and drugs', 'Riding under the influence is illegal', 'CVC § 21221.5; Port'],
               ['Night', 'The City’s contractors may not let scooters be reserved or started from midnight to 2:30 a.m.', 'City (SDMC § 83.0308)'],
             ],
           },
@@ -93,9 +90,9 @@ const guide: Guide = {
     {
       heading: 'Riding and parking at UC San Diego and San Diego State',
       blocks: [
-        '**UC San Diego.** End your ride in one of the 400 designated parking spots shown in the Spin app; every campus bike rack counts. End it elsewhere and Spin emails a warning, then may fine you. Campus police set 8 mph on shared-use paths, and their list of places closed to skateboards and scooters alike includes Library Walk and the Geisel Library Forum, Price Center Plaza, Warren Mall and building interiors.',
+        '**UC San Diego.** Campus police set 8 mph on shared-use paths, and their list of places closed to skateboards and scooters alike includes Library Walk and the Geisel Library Forum, Price Center Plaza, Warren Mall and building interiors.',
         '**Your own scooter at UCSD.** New for fall 2026, you must register it before riding or parking on campus: a safety quiz and a helmet selfie, free.',
-        '**San Diego State.** Scooters may ride only on designated bike paths and on Aztec Circle Drive, Hilltop Way, Scripps Terrace and the Avenue of Arts; elsewhere, get off and walk. The campus limit is 8 mph. End a Spin ride in a designated parking spot; scooters attached to railings can be impounded.',
+        '**San Diego State.** Scooters may ride only on designated bike paths and on Aztec Circle Drive, Hilltop Way, Scripps Terrace and the Avenue of Arts; elsewhere, get off and walk. The campus limit is 8 mph. Park only in designated racks and areas: scooters attached to railings can be impounded.',
       ],
     },
     {
@@ -129,11 +126,11 @@ const guide: Guide = {
   faq: [
     {
       question: 'Are there Bird or Lime scooters in San Diego?',
-      answer: 'Bird, the City’s last contractor, pulled out in November 2023. Spin, owned by Bird, runs scooters at UC San Diego and San Diego State.',
+      answer: 'No, neither. Bird, the City’s last contractor, pulled out in November 2023, and Spin, which rented scooters at UC San Diego and San Diego State, ended its operations in California around 1 December 2026.',
     },
     {
-      question: 'How much does a Spin scooter cost at UC San Diego?',
-      answer: '$1 to unlock and $0.40 a minute for @ucsd.edu accounts, as of November 2026 on UC San Diego’s page: 10 minutes cost $5. A 30-day unlock pass costs $3.',
+      question: 'Are there still Spin scooters at UC San Diego?',
+      answer: 'No. UC San Diego says Spin “has abruptly ended operations in California”. The university is working with a regional coalition to bring a docked, shared-micromobility provider to San Diego; its page gives no date.',
     },
     {
       question: 'Can you ride an e-scooter on the Pacific Beach or Mission Beach boardwalk?',
@@ -145,7 +142,7 @@ const guide: Guide = {
     },
     {
       question: 'Do you need a licence or a helmet to ride an e-scooter in San Diego?',
-      answer: 'A licence, yes: California asks for a valid driving licence or instruction permit. A helmet only under 18, and Spin rents only to riders 18 or over.',
+      answer: 'A licence, yes: California asks for a valid driving licence or instruction permit. A helmet only under 18.',
     },
   ],
   sources: [
@@ -155,10 +152,11 @@ const guide: Guide = {
     { title: 'San Diego Municipal Code, Ch. 6 Art. 3 Div. 1: Parks and beaches (PDF)', url: 'https://docs.sandiego.gov/municode/MuniCodeChapter06/Ch06Art03Division01.pdf' },
     { title: 'City of San Diego: Mobility Board letter on bike share, 9 April 2026 (PDF)', url: 'https://www.sandiego.gov/sites/default/files/2026-04/san-diego-mobility-board-letter-bike-share-04.09.26.pdf' },
     { title: 'UC San Diego Transportation: Shared Scooters and Bikes', url: 'https://transportation.ucsd.edu/campus/shared.html' },
+    { title: 'UC San Diego Transportation: Shared Scooters and Bikes, 9 November 2026 (archived)', url: 'https://web.archive.org/web/20261109182740/https://transportation.ucsd.edu/campus/shared.html' },
     { title: 'UC San Diego Police: Bicycle, Skateboard and Scooter Guidelines', url: 'https://police.ucsd.edu/resources/bike-skate.html' },
     { title: 'UC San Diego Transportation: E-Scooter Registration', url: 'https://transportation.ucsd.edu/micromobility/scooter-registration.html' },
     { title: 'UC San Diego Transportation: Transit', url: 'https://transportation.ucsd.edu/commute/transit/index.html' },
-    { title: 'SDSU Transportation Services: Micromobility On Campus', url: 'https://transportation.sdsu.edu/commuting/micromobility' },
+    { title: 'SDSU Transportation Services: Micromobility On Campus, 17 August 2026 (archived)', url: 'https://web.archive.org/web/20260817224336/https://transportation.sdsu.edu/commuting/micromobility' },
     { title: 'SDSU Transportation Services: Parking Rules & Regulations', url: 'https://transportation.sdsu.edu/permits/rules-and-regulations' },
     { title: 'SDSU Transportation Services: Metropolitan Transit System (MTS)', url: 'https://transportation.sdsu.edu/commuting/mts' },
     { title: 'Port of San Diego: Pedicabs and motorised mobility devices', url: 'https://www.portofsandiego.org/pedicabs' },
@@ -167,8 +165,8 @@ const guide: Guide = {
     { title: 'California DMV: Motorcycles, mopeds, and scooters', url: 'https://www.dmv.ca.gov/portal/vehicle-registration/new-registration/motorcycles-mopeds-and-scooters/' },
     { title: 'California Highway Patrol: Motorcycles and similar vehicles', url: 'https://www.chp.ca.gov/programs-services/programs/california-motorcyclist-safety/motorcycles-and-similar-vehicles/' },
     { title: 'UCLA Transportation: California e-scooter laws', url: 'https://transportation.ucla.edu/micromobility/safety' },
-    { title: 'Spin: Terms of use (US)', url: 'https://www.spin.app/policies/terms-us' },
     { title: 'Spin: Spin joins Bird, September 2023', url: 'https://www.spin.app/blog-posts/spin-joins-bird-will-continue-to-operate-as-independent-subsidiary-under-spin-brand' },
+    { title: 'The San Francisco Standard: Spin ends San Francisco scooter operations, plans to exit California, 1 December 2026', url: 'https://sfstandard.com/2026/12/01/spin-ends-san-francisco-scooter-operations-plans-exit-california/' },
     { title: 'Spin: San Diego open data (GBFS)', url: 'https://gbfs.spin.pm/api/gbfs/v2_3/san_diego/gbfs' },
     { title: 'NBC 7 San Diego: Bird, last operator of e-scooter fleet in San Diego, flies the coop, 8 November 2023', url: 'https://www.nbcsandiego.com/news/local/bird-last-operator-of-e-scooter-fleet-in-san-diego-flies-the-coop-but-return-flight-is-possible/3350166/' },
     { title: 'NBC 7 San Diego: Port of San Diego bans electric vehicles from Embarcadero, 16 November 2023', url: 'https://www.nbcsandiego.com/news/local/port-of-san-diego-bans-electric-vehicles-from-embarcadero/3357570/' },

@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'Trottinette électrique : ce que dit la loi suisse en 2026, de l’âge aux amendes',
   lede: 'En Suisse, la trottinette électrique est un cyclomoteur léger : son moteur l’assiste jusqu’à 20 km/h, avec 0,5 kW au plus, elle n’a ni plaque ni assurance obligatoire, et vous suivez les règles des cyclistes. Vous pouvez rouler dès 16 ans sans permis, ou dès 14 ans avec un permis de catégorie M, sur la piste ou la bande cyclable, sinon sur la chaussée, jamais sur le trottoir (CHF 40) ; pour louer en libre-service, les opérateurs exigent 18 ans. À novembre 2026, le casque n’est pas obligatoire, les feux restent allumés de jour comme de nuit, les passagers sont interdits et la limite d’alcool est de 0,5 ‰. Un feu rouge coûte CHF 60, le téléphone sans kit mains libres CHF 40.',
   published: '2026-10-12',
-  updated: '2026-10-12',
+  updated: '2026-12-22',
   sections: [
     {
       heading: 'Ce que dit la loi suisse sur la trottinette électrique',
@@ -119,7 +119,7 @@ const guide: Guide = {
     {
       heading: 'Libre-service, touristes et frontaliers',
       blocks: [
-        'Lime, Bolt, Voi, Dott, Bird et PubliBike exigent tous **18 ans** dans leurs conditions suisses, et une seule personne par trottinette.',
+        'Lime, Bolt, Voi, Dott et PubliBike exigent tous **18 ans** dans leurs conditions suisses, et une seule personne par trottinette.',
         'L’assurance responsabilité civile incluse passe **après la vôtre** : chez Lime, Bolt et Voi, elle est subsidiaire à votre RC privée et, selon la dernière attestation publiée par Dott (valable jusqu’au 30 juin 2026), son assurance ne payait qu’en complément de la vôtre. PubliBike n’en inclut aucune. Les passagers ne sont jamais couverts.',
         'L’app vous montre où terminer la course et où la trottinette ralentit ou s’arrête. Les frais de l’opérateur s’ajoutent aux amendes : Voi peut facturer CHF 25 pour un mauvais stationnement, après des avertissements, et Bolt jusqu’à CHF 100 pour récupérer une trottinette laissée hors zone.',
         'Pour trouver la plus proche, ouvrez [la carte](/map) ; un bouton ouvre ensuite l’app de l’opérateur, où vous déverrouillez et payez.',

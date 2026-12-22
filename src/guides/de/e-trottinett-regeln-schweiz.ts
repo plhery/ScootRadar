@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Trottinett-Regeln in der Schweiz: wer E-Scooter fahren darf, wo und was eine Busse kostet',
   lede: 'Die E-Trottinett-Regeln der Schweiz kurz gesagt: Ein E-Trottinett oder E-Scooter ist ein Leicht-Motorfahrrad, dessen Motor bis 20 km/h unterstützt, und braucht weder Kontrollschild noch Vignette noch eine obligatorische Versicherung; mieten kannst du es erst ab 18. Nach Gesetz gilt, Stand November 2026: **Alter:** ab 16 ohne Führerausweis, mit 14 und 15 nur mit dem Ausweis der Kategorie M. **Helm:** keine Pflicht, aber dringend empfohlen. **Wo fahren:** auf dem Velostreifen oder Radweg, sonst auf der Strasse, nie auf dem Trottoir; nie zu zweit und mit Licht auch am Tag. **Alkohol:** unter 0,5 Promille. **Bussen:** CHF 40.– fürs Trottoir oder das Handy ohne Freisprecheinrichtung, CHF 60.– fürs Rotlicht, CHF 20.– ohne Licht am Tag.',
   published: '2026-10-12',
-  updated: '2026-10-13',
+  updated: '2026-12-22',
   sections: [
     {
       heading: 'Ist das E-Trottinett in der Schweiz erlaubt? Die Regeln im Überblick',
@@ -145,7 +145,7 @@ const guide: Guide = {
     {
       heading: 'E-Scooter mieten: ab 18, Versicherung und Parkzonen',
       blocks: [
-        'Lime, Bolt, Voi, Dott, Bird und PubliBike setzen in ihren Schweizer Bedingungen dieselben Grundregeln:',
+        'Lime, Bolt, Voi, Dott und PubliBike setzen in ihren Schweizer Bedingungen dieselben Grundregeln:',
         {
           list: [
             '**Ab 18 Jahren**, obwohl das Gesetz dein eigenes E-Trottinett ab 16 erlaubt.',

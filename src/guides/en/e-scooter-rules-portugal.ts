@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooter rules in Portugal: the law, the fines, trains and the helmet bills',
   lede: 'In Portugal an e-scooter of up to 0.25 kW (250 W) and 25 km/h counts as a bicycle under the Highway Code, the Código da Estrada: no licence, no insurance and no minimum age in law. A helmet is not compulsory; two bills to require one passed a first vote on 30 September 2026 but are not law yet (December 2026). Ride in the cycle track or on the right of the road, never on the pavement if you are over 10, alone, and under the drivers’ 0.5 g/l alcohol limit. Lisbon has voted to end shared scooters.',
   published: '2026-12-05',
-  updated: '2026-12-05',
+  updated: '2026-12-22',
   sections: [
     {
       heading: 'How Portuguese law classifies e-scooters: 250 W and 25 km/h',
@@ -24,7 +24,7 @@ const guide: Guide = {
             rows: [
               ['Power and speed', 'Motor of up to 0.25 kW (250 W) continuous, top speed 25 km/h on the flat (Art. 112)'],
               ['Driving licence', 'Not needed (Art. 121(6))'],
-              ['Minimum age', 'None in the Code; Bird and Bolt rent only to riders aged 18 or over'],
+              ['Minimum age', 'None in the Code; Bolt rents only to riders aged 18 or over'],
               ['Insurance', 'Not compulsory (ANSR, June 2025)'],
               ['Helmet', 'Not compulsory; two bills to require one are in Parliament'],
               ['Where to ride', 'The cycle track where there is one, otherwise the right of the road; the pavement only up to age 10'],
@@ -40,7 +40,7 @@ const guide: Guide = {
     {
       heading: 'Licence, age, insurance and the helmet bills',
       blocks: [
-        '**Licence and age.** Riding a bicycle, or a vehicle equated to one, “does not require a licence” (Article 121(6)), and the Code sets no minimum age. Rental companies set their own: Bird’s and Bolt’s Portuguese terms require riders to be at least **18**.',
+        '**Licence and age.** Riding a bicycle, or a vehicle equated to one, “does not require a licence” (Article 121(6)), and the Code sets no minimum age. Rental companies set their own: Bolt’s Portuguese terms require riders to be at least **18**.',
         '**Insurance.** When the PSP police announced it would check e-scooter riders’ insurance under a new motor insurance decree, the ANSR clarified on **19 June 2025** that vehicles equated to bicycles are excluded: riding them needs neither third-party insurance nor a licence. Rental terms can still ask for cover: Bolt’s require you to hold personal liability insurance.',
         '**Helmets.** The Code required one on e-scooters, with a €60–300 fine, until January 2021, when Decreto-Lei 102-B/2020 repealed the rule. The GNR still strongly recommends one. On **30 September 2026** Parliament approved, in a first vote (na generalidade), two bills to make helmets compulsory again, from the PSD and the PS. The PSD’s would fine an e-scooter rider without one **€60–300**, and require reflective clothing or gear from dusk to dawn and in poor visibility (€30–150 without). Both are in committee, where the texts and fines can still change before a final vote, promulgation and publication.',
         {
@@ -117,7 +117,7 @@ const guide: Guide = {
     },
     {
       question: 'Do I need a licence or insurance to ride an e-scooter in Portugal?',
-      answer: 'Not for a scooter of up to 0.25 kW and 25 km/h: it counts as a bicycle, and the ANSR confirmed in June 2025 that compulsory motor insurance does not apply. Bird and Bolt rent only to over-18s, and Bolt asks you to hold personal liability insurance.',
+      answer: 'Not for a scooter of up to 0.25 kW and 25 km/h: it counts as a bicycle, and the ANSR confirmed in June 2025 that compulsory motor insurance does not apply. Bolt rents only to over-18s and asks you to hold personal liability insurance.',
     },
     {
       question: 'Can I ride an e-scooter on the pavement in Portugal?',
@@ -144,7 +144,6 @@ const guide: Guide = {
     { title: 'Diário de Aveiro/Lusa: helmets for e-scooter and e-bike riders approved at first reading (2 October 2026, Portuguese)', url: 'https://www.diarioaveiro.pt/2026/10/02/uso-de-capacete-para-quem-utiliza-trotinete-e-bicicleta-eletrica-aprovado-na-generalidade/' },
     { title: 'Prevenção Rodoviária Portuguesa: e-scooter crashes rise and new rules are under discussion (25 September 2026, Portuguese)', url: 'https://prp.pt/trotinetas-portugal-2026/' },
     { title: 'GNR: warning on the rise in e-scooter crashes (13 March 2026, Portuguese)', url: 'https://www.gnr.pt/comunicado.aspx?linha=9448' },
-    { title: 'Bird: rental agreement for Portugal (Portuguese)', url: 'https://bird.co/rental-agreements/portugal-pt/' },
     { title: 'Bolt: terms and conditions for e-scooters in Portugal (Portuguese)', url: 'https://bolt.eu/pt-pt/legal/micromobility/new-terms-for-e-vehicles/' },
     { title: 'CP – Comboios de Portugal: bikes and scooters on trains', url: 'https://www.cp.pt/info/w/transporte-bicicletas' },
     { title: 'Metropolitano de Lisboa: using the Metro (Portuguese)', url: 'https://www.metrolisboa.pt/viajar/como-utilizar-o-metro/' },

@@ -5,20 +5,20 @@ const guide: Guide = {
   slug: 'trotinetes-portimao',
   topic: 'portimao',
   name: 'Trotinetes em Portimão',
-  title: 'Trotinetes em Portimão 2026: Bird, Praia da Rocha e regras',
-  description: 'Trotinetes em Portimão: a Bird, onde não pode andar nem estacionar na Praia da Rocha, na Ribeirinha e em Alvor, os passadiços e as regras de 2026.',
-  headline: 'Trotinetes em Portimão: a Bird, a Praia da Rocha, Alvor e as regras que a Câmara prepara',
-  lede: 'As trotinetes partilhadas em Portimão são da Bird, em outubro de 2026, e a app mostra o preço antes de desbloquear. A zona da Bird vai do centro à Praia da Rocha e a Alvor, mas não se termina a viagem junto às praias da Rocha e do Vau, nem se anda nas zonas pedonais do centro, junto ao rio e em Alvor. Nos passadiços das praias, as trotinetes são proibidas, e a Câmara começou em agosto de 2026 a preparar regras próprias.',
+  title: 'Trotinetes em Portimão 2026: sem Bird, praias e regras',
+  description: 'Trotinetes em Portimão: a Bird, a única que as alugava, já não as tem lá. Onde pode andar com a sua: Praia da Rocha, Ribeirinha, Alvor e passadiços.',
+  headline: 'Trotinetes em Portimão: a Bird já não aluga, a Praia da Rocha, Alvor e as regras que a Câmara prepara',
+  lede: 'Em dezembro de 2026, não há trotinetes partilhadas para alugar em Portimão: a Bird, a única que as tinha, já não lista nenhuma cidade portuguesa no seu site, e o nosso mapa não mostra nenhuma desde 8 de dezembro. As mais próximas são as da Lime e da Bolt, em Faro. Com a sua trotinete, desmonte nas zonas pedonais do centro, junto ao rio e em Alvor. Nos passadiços das praias, as trotinetes são proibidas, e a Câmara começou em agosto de 2026 a preparar regras próprias.',
   published: '2026-10-18',
-  updated: '2026-10-26',
+  updated: '2026-12-22',
   city: 'pt:Portimão',
   sections: [
     {
       heading: 'Que trotinetes partilhadas há em Portimão?',
       blocks: [
-        'Em outubro de 2026, quem aluga trotinetes em Portimão é a **Bird**, que tem também bicicletas elétricas na mesma app.',
-        'O ScootRadar mostra as trotinetes da Bird, com a bateria de cada uma: cerca de 450 no [mapa de Portimão](map:pt:Portimão) às 18h25 de 17 de outubro de 2026, de Alvor à Praia da Rocha. São as que estavam paradas e livres, não a frota da Bird. Nos dados abertos da Bird da madrugada seguinte havia ainda cerca de 100 bicicletas elétricas.',
-        '**Preço.** A app da Bird mostra o preço no ecrã de desbloqueio. Pelo contrato da Bird para Portugal (versão de 8 de dezembro de 2021), o preço pode juntar uma taxa de início, um valor por minuto ou por distância e um mínimo, há passes, e o máximo por dia de calendário é de 100 €. É preciso ter 18 anos. Nunca alugou uma? Veja [como alugar uma trotinete elétrica](guide:how-to-rent).',
+        '**Nenhuma, em dezembro de 2026.** Quem as alugava era a **Bird**, que já não lista nenhuma cidade portuguesa no seu site; a 22 de dezembro, os seus dados abertos não tinham nenhuma trotinete em Portimão.',
+        'A 17 de outubro de 2026, o [mapa de Portimão](map:pt:Portimão) ainda mostrava cerca de 450 trotinetes da Bird, de Alvor à Praia da Rocha.',
+        'Para alugar uma noutra cidade, veja [como alugar uma trotinete elétrica](guide:how-to-rent).',
       ],
     },
     {
@@ -26,16 +26,16 @@ const guide: Guide = {
       blocks: [
         'A 19 de agosto de 2026, numa proposta do PSD, a Câmara aprovou o início do procedimento de regulamentação municipal da micromobilidade partilhada (Deliberação n.º 650/26). Segundo a imprensa, a proposta não cria já um regulamento nem prevê proibir as trotinetes. Antes, haverá um diagnóstico técnico do estacionamento, da circulação e dos conflitos com os passeios e os percursos acessíveis, ouvindo a EMARP, a polícia, os operadores e o comércio.',
         'Desde março de 2026, a Câmara põe sinais de proibição de bicicletas e trotinetes nas zonas pedonais mais movimentadas da cidade e de Alvor, como as da zona ribeirinha e do centro histórico, onde se andava «muitas vezes a velocidades elevadas». Aí, tem de desmontar e levar a trotinete pela mão.',
-        'Com a Bird, a Câmara aprovou a 18 de setembro de 2024 um projeto-piloto de **bicicletas** elétricas partilhadas, com uma segunda fase em agosto de 2025.',
+        'Com a Bird, a Câmara tinha aprovado a 18 de setembro de 2024 um projeto-piloto de **bicicletas** elétricas partilhadas, com uma segunda fase em agosto de 2025.',
       ],
     },
     {
       heading: 'Onde pode andar de trotinete em Portimão: Praia da Rocha, Ribeirinha e Alvor',
       blocks: [
-        'Nos dados abertos da Bird de 18 de outubro de 2026, a zona de circulação cobre a cidade, a Praia da Rocha, os Três Castelos, o Vau e Alvor; o Autódromo Internacional do Algarve fica de fora. Os sítios mais procurados ficam assim (a app tem sempre a última palavra):',
+        'A tabela mostra as zonas que a Bird aplicava às suas trotinetes nos sítios mais procurados. Com a sua, valem a sinalização, o regulamento das praias e o Código da Estrada.',
         {
           table: {
-            caption: 'De trotinete Bird em Portimão: onde andar e onde terminar a viagem (18 de outubro de 2026)',
+            caption: 'Onde uma Bird podia andar e terminar a viagem em Portimão (18 de outubro de 2026)',
             head: ['Sítio', 'Andar', 'Terminar a viagem'],
             rows: [
               ['Zona ribeirinha, junto ao Arade', 'Na ciclovia; nas praças pedonais, leve-a à mão', 'Não nas praças pedonais'],
@@ -49,17 +49,15 @@ const guide: Guide = {
             ],
           },
         },
-        '**Praia da Rocha.** À beira-mar, da Praia da Rocha aos Três Castelos e ao Vau, a app deixa atravessar, mas não terminar a viagem: termine-a na Avenida Tomás Cabreira ou junto à marina. Mais a oeste, na costa da Prainha e dos Três Irmãos, nem de passagem.',
+        '**Praia da Rocha.** Na Avenida Tomás Cabreira, ande na estrada ou na ciclovia.',
         '**Passadiços.** O Regulamento Municipal de Gestão de Praias Marítimas, em vigor desde fevereiro de 2024, diz que os passadiços de madeira dão «acesso exclusivamente pedonal às praias» e proíbe neles trotinetes, bicicletas, skates, hoverboards e veículos elétricos (artigos 20.º e 21.º). A coima prevista vai de 55 a 550 € (artigo 24.º).',
-        '**Ribeirinha, baixa e Alvor.** Junto ao Arade, ande na ciclovia: a app da Bird trava as trotinetes nas praças pedonais junto ao rio, nas ruas pedonais da baixa e no centro antigo de Alvor. Termine a viagem antes e siga a pé.',
+        '**Ribeirinha, baixa e Alvor.** Junto ao Arade, ande na ciclovia; nas praças pedonais junto ao rio, nas ruas pedonais da baixa e no centro antigo de Alvor, leve a trotinete à mão.',
       ],
     },
     {
       heading: 'Onde estacionar a trotinete em Portimão',
       blocks: [
-        'Fora das zonas acima, a app da Bird deixa terminar a viagem na maior parte da cidade, sem estações fixas. A Bird pede que pare numa zona de estacionamento permitida, baixe o descanso, deixe livres passeios, rampas e entradas, e tire a fotografia na app.',
-        { note: 'A app não deixa terminar a viagem à beira-mar? Siga até à Avenida Tomás Cabreira ou à Estrada do Vau e pare fora do passeio: enquanto a viagem não acaba, continua a pagar.' },
-        'Uma trotinete própria estacionada no passeio ou na ciclovia dá coima de 15 a 75 €, ou de 30 a 150 € se impedir a passagem de peões. Numa partilhada, o contrato da Bird passa as coimas e as despesas a quem a conduzia, e uma trotinete que não seja devolvida em 48 horas pode custar até 500 €.',
+        'Uma trotinete própria estacionada no passeio ou na ciclovia dá coima de 15 a 75 €, ou de 30 a 150 € se impedir a passagem de peões.',
       ],
     },
     {
@@ -78,7 +76,7 @@ const guide: Guide = {
               ['Álcool', 'Menos de 0,5 g/l', '125 a 1250 €; crime a partir de 1,2 g/l'],
               ['Luzes', 'Acesas do anoitecer ao amanhecer', '30 a 150 €'],
               ['Capacete', 'Não é obrigatório, mas use-o', 'Nenhuma, por agora'],
-              ['Idade', 'A lei não fixa mínimo; a Bird pede 18 anos', '–'],
+              ['Idade', 'A lei não fixa mínimo', '–'],
             ],
           },
         },
@@ -91,19 +89,18 @@ const guide: Guide = {
         {
           list: [
             '**Comboio.** Desde 19 de julho de 2026, os comboios da Linha do Algarve são elétricos, e há comboios diretos de Lagos a Vila Real de Santo António, sem mudar em Faro. Entre Faro e Lagos, há um comboio a cada duas horas, com reforço nas horas de ponta; de Portimão a Faro são cerca de 1h15, e o último comboio sai por volta das 20h40, nos dois sentidos. Confirme no site da CP.',
-            '**Trotinete no comboio.** Uma trotinete própria por passageiro viaja de graça nos comboios regionais, se houver espaço: pergunte ao revisor antes de entrar, e não ande nela no comboio nem na estação. Uma partilhada não entra: termine a viagem antes. A estação de Portimão fica dentro da zona da Bird.',
+            '**Trotinete no comboio.** Uma trotinete própria por passageiro viaja de graça nos comboios regionais, se houver espaço: pergunte ao revisor antes de entrar, e não ande nela no comboio nem na estação.',
             '**Aeroporto de Faro.** Não tem ligação ferroviária. Para Portimão, apanhe o comboio na estação de Faro ou veja na Vamus, a rede de autocarros do Algarve, o AeroBus: o passe turístico da Vamus «inclui aerobus para o aeroporto».',
             '**Autocarros Vai e Vem.** Os autocarros urbanos de Portimão têm percursos, horários e carregamento do cartão na plataforma Vamus Algarve.',
           ],
         },
-        'Para encontrar a trotinete mais próxima, abra o [mapa de Portimão](map:pt:Portimão) e desbloqueie-a depois na app da Bird.',
       ],
     },
     {
       heading: 'E no resto do Algarve? Faro e Olhão',
       blocks: [
         '**Faro.** Em fevereiro de 2025, a Câmara de Faro atribuiu duas licenças em exclusividade, em vigor desde 15 de abril de 2025, por dois anos renováveis até quatro: uma à Lime, com 350 trotinetes e 100 bicicletas, e outra à Bolt, com 350 trotinetes. O [mapa de Faro](map:pt:Faro) mostra as trotinetes da Bolt desde 25 de outubro de 2026, e as da Lime desde 26.',
-        '**Olhão.** O [mapa de Olhão](map:pt:Olhão) mostrava cerca de 160 trotinetes da Bird às 18h25 de 17 de outubro de 2026.',
+        '**Olhão.** Também aí só havia trotinetes da Bird, cerca de 160 no [mapa de Olhão](map:pt:Olhão) a 17 de outubro de 2026; a 22 de dezembro, os seus dados abertos não tinham nenhuma.',
       ],
     },
     {
@@ -121,24 +118,24 @@ const guide: Guide = {
   ],
   faq: [
     {
-      question: 'Quanto custa andar de trotinete em Portimão?',
-      answer: 'A app da Bird mostra o preço no ecrã de desbloqueio, antes de começar. Pelo contrato da Bird, o máximo por dia de calendário é de 100 €.',
+      question: 'Ainda se pode alugar uma trotinete Bird em Portimão?',
+      answer: 'Não conte com isso: a Bird já não lista nenhuma cidade portuguesa no seu site, e a 22 de dezembro de 2026 os seus dados abertos não tinham nenhuma trotinete em Portimão. As mais próximas são as da Lime e da Bolt, em [Faro](guide:faro).',
     },
     {
       question: 'Posso andar de trotinete na Praia da Rocha?',
-      answer: 'Na Avenida Tomás Cabreira, sim, na estrada ou na ciclovia. Junto ao mar, da Praia da Rocha aos Três Castelos e ao Vau, a app da Bird deixa passar, mas não terminar a viagem, e nos passadiços das praias as trotinetes são proibidas, com coima de 55 a 550 €.',
+      answer: 'Na Avenida Tomás Cabreira, sim, na estrada ou na ciclovia. Nos passadiços das praias, as trotinetes são proibidas, com coima de 55 a 550 €.',
     },
     {
       question: 'Posso andar de trotinete na zona ribeirinha de Portimão?',
-      answer: 'Só na ciclovia. As praças pedonais junto ao rio e as ruas pedonais do centro histórico são zonas sem trotinetes na app da Bird, e a Câmara pôs sinais de proibição nas zonas pedonais em 2026.',
+      answer: 'Só na ciclovia. A Câmara pôs sinais de proibição nas zonas pedonais em 2026, como as praças junto ao rio e as ruas do centro histórico: aí, leve-a à mão.',
     },
     {
       question: 'Há trotinetes em Alvor?',
-      answer: 'Sim: a zona da Bird chega a Alvor, mas o centro antigo da vila, à beira-rio, é zona sem trotinetes, e no passadiço são proibidas.',
+      answer: 'Para alugar, já não: as da Bird, que chegavam a Alvor, desapareceram do nosso mapa em dezembro de 2026. Com a sua, desmonte nas zonas pedonais da vila; no passadiço, as trotinetes são proibidas.',
     },
     {
       question: 'Há trotinetes Bolt ou Lime em Portimão?',
-      answer: 'Em outubro de 2026, as trotinetes partilhadas em Portimão são da Bird. A Lime e a Bolt têm licenças em Faro desde 2025.',
+      answer: 'Não: o nosso mapa não mostra nenhuma em Portimão. A Lime e a Bolt têm licenças em Faro desde 2025.',
     },
     {
       question: 'A Câmara de Portimão vai proibir as trotinetes?',
@@ -146,9 +143,8 @@ const guide: Guide = {
     },
   ],
   sources: [
+    { title: 'Bird: lista de cidades no site, sem nenhuma portuguesa (22 de dezembro de 2026)', url: 'https://bird.co/' },
     { title: 'Bird: dados abertos (GBFS) de Portimão', url: 'https://mds.bird.co/gbfs/v2/public/provider/bird/portimao-portugal/gbfs.json' },
-    { title: 'Bird: contrato de aluguer em Portugal (8 de dezembro de 2021)', url: 'https://bird.co/rental-agreements/portugal-pt/' },
-    { title: 'Bird: como andar e estacionar', url: 'https://bird.co/pt/how/' },
     { title: 'Postal do Algarve: Portimão avança com regulamentação da micromobilidade partilhada (19 de agosto de 2026)', url: 'https://postal.pt/algarve/portimao-avanca-com-regulamentacao-municipal-da-micromobilidade-partilhada/' },
     { title: 'Barlavento: Portimão inicia processo de regras para trotinetes e bicicletas partilhadas (19 de agosto de 2026)', url: 'https://www.barlavento.pt/portimao-processo-regras-trotinetes-bicicletas-partilhadas/' },
     { title: 'Barlavento: Portimão sinaliza proibição de bicicletas e trotinetes nas zonas pedonais (14 de março de 2026)', url: 'https://www.barlavento.pt/portimao-proibe-bicicletas-trotinetes-zonas-pedonais/' },

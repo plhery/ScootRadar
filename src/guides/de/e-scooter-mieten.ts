@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter mieten: So funktioniert’s, von der App bis zum Ende der Fahrt',
   lede: 'E-Scooter mieten funktioniert in der Schweiz und in Deutschland fast überall gleich: App des Anbieters laden, mit Handynummer und Zahlungsmittel registrieren, QR-Code am Lenker scannen und losfahren, am Ziel in einer erlaubten Zone abstellen und die Fahrt mit einem Foto beenden. Die grossen Anbieter vermieten in beiden Ländern erst ab 18; einen Führerausweis oder Führerschein brauchst du nicht. Du zahlst eine Entsperrgebühr und einen Minutenpreis: Voi verlangt in Bern CHF 1.– plus 42 Rappen pro Minute (Stand November 2026) und in Stuttgart nichts fürs Entsperren und 0,24 € pro Minute (Stand Dezember 2026); zehn Minuten kosten also CHF 5.20 oder 2,40 €.',
   published: '2026-10-12',
-  updated: '2026-12-06',
+  updated: '2026-12-22',
   sections: [
     {
       heading: 'E-Scooter oder E-Trottinett mieten: Schritt für Schritt',
@@ -42,7 +42,6 @@ const guide: Guide = {
             rows: [
               ['Bolt', '18; kann ein Foto von Führerschein oder Ausweis verlangen', 'Visa, Mastercard, American Express nur in Euro-Ländern; in Deutschland auch PayPal und Klarna'],
               ['Dott', '18; Ausweis nur auf Anfrage', 'Karte, PayPal, Apple Pay, Revolut Pay; je nach Ort weitere, darunter TWINT'],
-              ['Bird', '18; Ausweis auf Anfrage', 'Karte; in manchen Städten Apple Pay, Google Pay, PayPal'],
               ['Zeus (Deutschland)', '18', 'PayPal, Visa, Mastercard, American Express; mindestens 3 € Guthaben'],
               ['PubliBike (Schweiz)', '18', 'Mieten per SwissPass geht nicht'],
             ],
@@ -94,7 +93,6 @@ const guide: Guide = {
         {
           list: [
             '**Dott:** 10 Minuten gratis reservieren, laut Dott (Mai 2025) in über 400 Städten; bis 30 Minuten pausieren, zum normalen Minutenpreis.',
-            '**Bird:** bis 30 Minuten reservieren und bis 75 Minuten sperren, beides pro Minute bezahlt.',
             '**Bolt:** Reservieren geht, Dauer und Preis zeigt die App; pausieren nur auf blauen Abstellplätzen, pro Minute bezahlt.',
           ],
         },
@@ -144,7 +142,7 @@ const guide: Guide = {
         {
           list: [
             '**Pässe gelten in einem Land:** die Pässe von Dott nur im Land, in dem du sie gekauft hast, ein Bolt-Pass nur in seiner Stadt.',
-            '**Guthaben gilt in einer Währung:** Bird, Dott und Bolt führen es pro Währung getrennt. Mit Franken-Guthaben zahlst du keine Fahrt in Euro.',
+            '**Guthaben gilt in einer Währung:** Dott und Bolt führen es pro Währung getrennt. Mit Franken-Guthaben zahlst du keine Fahrt in Euro.',
           ],
         },
         {
@@ -180,7 +178,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Kann man einen E-Scooter ohne Kreditkarte mieten?',
-      answer: 'Meist ja. Die meisten Anbieter nehmen auch Debitkarten, und Dott, Bird und Zeus bieten PayPal an, Bird nur an ausgewählten Orten. Bolt nimmt PayPal nur in Deutschland.',
+      answer: 'Meist ja. Die meisten Anbieter nehmen auch Debitkarten, und Dott und Zeus bieten PayPal an. Bolt nimmt PayPal nur in Deutschland.',
     },
     {
       question: 'Ab welchem Alter kann man einen E-Scooter ausleihen?',
@@ -192,7 +190,7 @@ const guide: Guide = {
     },
     {
       question: 'Kann ich mehrere E-Scooter mit einem Konto mieten?',
-      answer: 'Ja, mit einer Gruppenfahrt: bei Dott meist drei Scooter, bei Bird bis zu vier zusätzliche. Du zahlst für alle und trägst die Verantwortung, und alle müssen mindestens 18 sein.',
+      answer: 'Ja, mit einer Gruppenfahrt: bei Dott meist drei Scooter. Du zahlst für alle und trägst die Verantwortung, und alle müssen mindestens 18 sein.',
     },
     {
       question: 'Die Fahrt lässt sich nicht beenden oder das Handy ist leer: Was tun?',

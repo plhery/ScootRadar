@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Trottinett Winterthur: E-Scooter von Voi mieten, Preise, Zonen und Parkieren am HB',
   lede: 'Ein E-Trottinett in Winterthur mietest du in der Voi-App: registrieren, Trotti per QR-Code entsperren, losfahren. Seit 2026 ist Voi laut Stadt der einzige Anbieter, mit 450 E-Scootern und 100 E-Bikes und einem Vertrag bis Ende 2027; Tier, heute Dott, fuhr hier bis Ende 2025. Du musst mindestens 18 sein und zahlst CHF 1.– fürs Entsperren plus 42 Rappen pro Minute, zehn Minuten kosten also CHF 5.20 (Stand November 2026). Rund um den Hauptbahnhof parkierst du nur auf den roten Feldern, die für Voi markiert sind, und die Altstadt ist Fussgängerzone: Fahren darfst du dort nur, wo eine Zusatztafel Velos erlaubt. Auf Hügeln wie dem Goldenberg oder dem Eschenberg endet bei Voi die Fahrt nicht.',
   published: '2026-10-13',
-  updated: '2026-10-14',
+  updated: '2026-12-22',
   city: 'ch:winterthur',
   sections: [
     {
@@ -92,7 +92,7 @@ const guide: Guide = {
             '**Technorama und Oberwinterthur:** Beim Technorama gibt es einen Voi-Parkplatz gleichen Namens; am Bahnhof Oberwinterthur parkierst du nur auf den markierten Voi-Plätzen.',
             '**Eulachpark:** bei Voi normale Zone, mit dem Voi-Parkplatz «Eulachpark KM» nahe dem Bahnhof Hegi.',
             '**Zürich:** Direkte Züge brauchen 19 bis 28 Minuten bis Zürich HB (SBB-Fahrplan, Oktober 2026). In Zürich mietest du ein neues Trotti; welche Anbieter und Zonen dort gelten, steht unter [E-Trottinett in Zürich](guide:zurich).',
-            '**Flughafen Zürich:** Direkte Züge brauchen 13 bis 17 Minuten. Das Voi-Trotti taugt dafür nicht: Ausserhalb von Vois Gebiet endet die Fahrt nicht. Am Flughafen sperren Voi, Bird und Hopp den Bahnhof, Check-in 1 und 2 und The Circle fürs Fahren und Parkieren. Bei Lime gilt das auch, ausser im Nordteil von The Circle: Dort parkierst du nur auf Limes Plätzen.',
+            '**Flughafen Zürich:** Direkte Züge brauchen 13 bis 17 Minuten. Das Voi-Trotti taugt dafür nicht: Ausserhalb von Vois Gebiet endet die Fahrt nicht. Am Flughafen sperren Voi und Hopp den Bahnhof, Check-in 1 und 2 und The Circle fürs Fahren und Parkieren. Bei Lime gilt das auch, ausser im Nordteil von The Circle: Dort parkierst du nur auf Limes Plätzen.',
           ],
         },
       ],
@@ -176,7 +176,6 @@ const guide: Guide = {
     { title: 'Stadtbus Winterthur: Sicherheit, Kampagne «Hey E-Scooter» mit der Stadtpolizei', url: 'https://stadtbus.winterthur.ch/fahrerlebnis/sicherheit' },
     { title: 'Stadtpolizei Winterthur: Kurzmeldungen vom 30. September 2026', url: 'https://stadt.winterthur.ch/polizeimeldung/kurzmeldungen-vom-mittwoch-30-september-2026' },
     { title: 'Musikfestwochen Winterthur: Festivalinfos', url: 'https://musikfestwochen.ch/infos/festivalalinfos/' },
-    { title: 'Bird: offener Datenfeed für Kloten mit Zonen (GBFS)', url: 'https://mds.bird.co/gbfs/v2/public/kloten/gbfs.json' },
     { title: 'Hopp: offener Datenfeed für Kloten mit Zonen (GBFS)', url: 'https://api.hopp.bike/gbfs/ch-kloten/gbfs.json' },
     { title: 'Lime: Zonen für Kloten', url: 'https://assets.lime.bike/zones_attributes/Kloten_5536_exclude_new_type.json' },
     { title: 'Carvelo: Tarife', url: 'https://www.carvelo.ch/de/preise/' },

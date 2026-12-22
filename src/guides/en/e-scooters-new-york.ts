@@ -5,18 +5,18 @@ const guide: Guide = {
   slug: 'e-scooters-new-york',
   topic: 'new-york',
   name: 'E-scooters in New York City',
-  title: 'NYC e-scooters: Bird, Lime and Veo in the Bronx and Queens',
-  description: 'Shared e-scooters in NYC run only in the East Bronx and eastern Queens: Bird, Lime and Veo. Veo costs $1 + 42¢ or 45¢ a minute plus tax; riders must be 18.',
+  title: 'NYC e-scooters: Lime and Veo in the Bronx and Queens',
+  description: 'Shared e-scooters in NYC run only in the East Bronx and eastern Queens: Lime and Veo. Veo costs $1 + 42¢ or 45¢ a minute plus tax; riders must be 18.',
   headline: 'E-scooters in New York City: where to ride in the Bronx and Queens, what it costs, and the rules',
-  lede: 'E-scooters in New York City can be rented only in the East Bronx and eastern Queens, from Bird, Lime and Veo, under an NYC DOT programme that runs until 2029. Manhattan, Brooklyn and Staten Island have no shared scooters. Veo charges $1 to unlock plus $0.42 or $0.45 a minute plus tax (its published rates, 17 October 2026); for Bird and Lime, check the app before you unlock. DOT’s programme sets the minimum age at 18, and state law caps e-scooters at 15 mph and keeps them off the sidewalk.',
+  lede: 'E-scooters in New York City can be rented only in the East Bronx and eastern Queens, from Lime and Veo, under an NYC DOT programme that runs until 2029. Bird, the third operator, pulled its scooters out of New York by 1 December 2026. Manhattan, Brooklyn and Staten Island have no shared scooters. Veo charges $1 to unlock plus $0.42 or $0.45 a minute plus tax (its published rates, 17 October 2026); for Lime, check the app before you unlock. DOT’s programme sets the minimum age at 18, and state law caps e-scooters at 15 mph and keeps them off the sidewalk.',
   published: '2026-10-17',
-  updated: '2026-10-23',
+  updated: '2026-12-22',
   city: 'us:ny:Bronx',
   sections: [
     {
       heading: 'Where can you rent an e-scooter in New York City?',
       blocks: [
-        'NYC DOT’s E-Scooter Share programme has three operators, Bird, Lime and Veo, and all three serve the same two areas. DOT plans the zones and oversees the contracts; the companies run the scooters, set the prices and handle customer service.',
+        'NYC DOT’s E-Scooter Share programme has two operators left, Lime and Veo, and both serve the same two areas. The third, Bird, had pulled its scooters out of New York by 1 December 2026, TechCrunch reported, though DOT’s site still named it on 22 December. DOT plans the zones and oversees the contracts; the companies run the scooters, set the prices and handle customer service.',
         {
           list: [
             '**The East Bronx**: 22 square miles from Eastchester and Co-op City down to Throggs Neck and Soundview, home to 590,000 people. Scooters arrived here in August 2021 for a two-year pilot, which DOT then turned into a long-term programme running until 2029.',
@@ -24,14 +24,14 @@ const guide: Guide = {
           ],
         },
         '**Manhattan, Brooklyn and Staten Island have no shared e-scooters.** State law bars shared scooter systems from Manhattan, and DOT’s programme doesn’t cover Brooklyn or Staten Island. Elsewhere, shared rides mean Citi Bike, Lyft’s docked bike share; neither scooter zone overlaps its service area, Streetsblog reported in April 2026.',
-        'On the evening of 16 October 2026 the [Bronx map](map:us:ny:Bronx) showed about 3,300 Lime, 1,050 Bird and 55 Veo scooters, and the [Queens map](map:us:ny:Queens) about 1,950 Lime, 270 Bird and 260 Veo: what was on the map that evening, not the fleets. Most of Veo’s New York fleet is its seated Cosmo scooters, which Veo’s open data lists as e-bikes, so the map doesn’t show them. At the edge of the Bronx view you’ll also see Veo’s separate service in New Rochelle, in Westchester.',
-        '**Visiting?** Get the Bird, Lime or Veo app before you go. You need no driving licence, but DOT makes the operators check your age, and new riders take a short safety quiz in the app. Your first three rides are held to 10 mph and can’t start overnight. New to this? See [how to rent an e-scooter](guide:how-to-rent).',
+        'On the evening of 16 October 2026 the [Bronx map](map:us:ny:Bronx) showed about 3,300 Lime and 55 Veo scooters, and the [Queens map](map:us:ny:Queens) about 1,950 Lime and 260 Veo: what was on the map that evening, not the fleets. Most of Veo’s New York fleet is its seated Cosmo scooters, which Veo’s open data lists as e-bikes, so the map doesn’t show them. At the edge of the Bronx view you’ll also see Veo’s separate service in New Rochelle, in Westchester.',
+        '**Visiting?** Get the Lime or Veo app before you go. You need no driving licence, but DOT makes the operators check your age, and new riders take a short safety quiz in the app. Your first three rides are held to 10 mph and can’t start overnight. New to this? See [how to rent an e-scooter](guide:how-to-rent).',
       ],
     },
     {
       heading: 'How much does a scooter cost in NYC?',
       blocks: [
-        'DOT doesn’t set prices. Veo publishes its rates in its open data; Bird and Lime publish none there, so check their apps. Gothamist put a 30-minute Lime ride at $16 in May 2026.',
+        'DOT doesn’t set prices. Veo publishes its rates in its open data; Lime publishes none there, so check its app. Gothamist put a 30-minute Lime ride at $16 in May 2026.',
         {
           table: {
             caption: 'Veo’s published e-scooter prices in New York City, 17 October 2026 (plus tax)',
@@ -44,7 +44,7 @@ const guide: Guide = {
             ],
           },
         },
-        '**Discounts.** Bird, Lime and Veo each run a reduced-fare membership: if you get SNAP, live in NYCHA housing or are on Fair Fares, DOT says you may qualify for Bird Access, Lime Access or Veo Access, and you can join one, two or all three.',
+        '**Discounts.** Lime and Veo each run a reduced-fare membership: if you get SNAP, live in NYCHA housing or are on Fair Fares, DOT says you may qualify for Lime Access or Veo Access, and you can join one or both.',
         '**No card or no smartphone?** The operators must give riders without a bank account or a smartphone a way to ride, such as paying in cash or using the service by text message, DOT’s 2022 pilot report says. Ask the operator how.',
       ],
     },
@@ -79,8 +79,8 @@ const guide: Guide = {
         'A shared ride must start and end inside its zone: DOT’s maps make everything outside a no-ride, no-park zone. They also mark no-ride zones inside, and slow areas where scooters are held to 10 mph, all on Parks Department greenways.',
         {
           list: [
-            '**Parks**: in eastern Queens, DOT rules out riding or parking in parks, cemeteries and golf courses and on NYCHA campuses, and Flushing Meadows Corona Park lies outside the zone. In the Bronx, DOT’s pilot report puts the slow areas on greenways in public parks, and Bird’s zone data marks Pelham Bay Park as no-ride.',
-            '**Outside the zones** lie JFK, LaGuardia, Yankee Stadium and Citi Field, Bird’s zone data shows.',
+            '**Parks**: in eastern Queens, DOT rules out riding or parking in parks, cemeteries and golf courses and on NYCHA campuses, and Flushing Meadows Corona Park lies outside the zone. In the Bronx, DOT’s pilot report puts the slow areas on greenways in public parks, and Bird’s zone data, read in October 2026, marked Pelham Bay Park as no-ride.',
+            '**Outside the zones** lie JFK, LaGuardia, Yankee Stadium and Citi Field, the same data showed.',
             '**On your own scooter**: DOT allows park drives and greenways under a Parks-led pilot, and bridges only in their bike lanes.',
           ],
         },
@@ -121,7 +121,7 @@ const guide: Guide = {
             '**Expansion.** Lime wants to push the zones west, towards Fordham, Yankee Stadium and Citi Field, Streetsblog reported in April 2026; the Mamdani administration has no plans to cut the programme back but wouldn’t say whether it will grow. By 17 October 2026 DOT had announced no new areas.',
           ],
         },
-        'The [Bronx](map:us:ny:Bronx) and [Queens](map:us:ny:Queens) maps show the nearest Bird, Lime or Veo scooter and the walk to it.',
+        'The [Bronx](map:us:ny:Bronx) and [Queens](map:us:ny:Queens) maps show the nearest Lime or Veo scooter and the walk to it.',
       ],
     },
     {
@@ -132,7 +132,7 @@ const guide: Guide = {
             '**State law keeps shared scooters out of Manhattan by its population.** The VTL bars shared scooter systems from any county with a 2010 census population between 1,585,000 and 1,587,000. Manhattan, which is New York County, counted 1,585,873.',
             '**Riders have taken over 11 million trips** since the programme began in 2021, DOT says.',
             '**The operators can’t use gig workers**: DOT requires them to employ their staff.',
-            '**Wheelchair-accessible vehicles** are part of the programme: Bird Adaptive, Lime Assist and Veo Adaptive can be delivered to your home or a partner site.',
+            '**Wheelchair-accessible vehicles** are part of the programme: Lime Assist and Veo Adaptive can be delivered to your home or a partner site.',
           ],
         },
       ],
@@ -149,7 +149,7 @@ const guide: Guide = {
     },
     {
       question: 'How old do you have to be to ride a Lime scooter in New York?',
-      answer: 'You must be 18 to ride a shared Bird, Lime or Veo scooter, and the apps check your age. State law lets 16- and 17-year-olds ride their own e-scooters, with a helmet.',
+      answer: 'You must be 18 to ride a shared Lime or Veo scooter, and the apps check your age. State law lets 16- and 17-year-olds ride their own e-scooters, with a helmet.',
     },
     {
       question: 'How much is a Lime scooter in NYC?',
@@ -181,6 +181,7 @@ const guide: Guide = {
     { title: 'NYC Council: Local Law 14 of 2002, bicycles on sidewalks (Administrative Code § 19-176)', url: 'https://legistar.council.nyc.gov/LegislationDetail.aspx?ID=437558&GUID=0D753C13-0DAB-484D-8BF4-B117F633E7E7' },
     { title: 'Veo: Bronx open data (GBFS)', url: 'https://cluster-prod.veoride.com/api/shares/name/nyc/gbfs' },
     { title: 'Bird: New York open data (GBFS)', url: 'https://mds.bird.co/gbfs/v2/public/new-york/gbfs.json' },
+    { title: 'TechCrunch: Bird pulls out of New York and dozens of other markets, 2 December 2026', url: 'https://techcrunch.com/2026/12/02/uber-rival-bolt-to-acquire-bird-and-spin-assets-in-north-america-expansion/' },
     { title: 'JFK Airport: AirTrain', url: 'https://www.jfkairport.com/to-from-airport/air-train' },
     { title: 'LaGuardia Airport: public transportation', url: 'https://www.laguardiaairport.com/to-from-airport/public-transportation' },
     { title: 'NYC Open Data: population by borough', url: 'https://data.cityofnewyork.us/City-Government/New-York-City-Population-by-Borough-1950-2040/xywu-7bv9' },

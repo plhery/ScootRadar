@@ -6,18 +6,18 @@ const guide: Guide = {
   topic: 'brussels',
   name: 'Louer une trottinette électrique à Bruxelles',
   title: 'Trottinette électrique Bruxelles : prix, règles, fin 2026',
-  description: 'Trottinette électrique à Bruxelles : Bolt (0,99 € + 0,31 €/min) et Dott (1 € + 0,37 €/min) jusqu’au 31 décembre 2026, dès 18 ans, scan d’identité, dropzones.',
-  headline: 'Trottinette électrique à Bruxelles : louer jusqu’au 31 décembre 2026, tarifs, dropzones et fin en 2027',
-  lede: 'Louer une trottinette électrique à Bruxelles reste possible jusqu’au 31 décembre 2026 : Bolt et Dott roulent sous un régime transitoire. Bolt facture 0,99 € au déverrouillage et 0,31 € la minute, Dott 1 € et 0,37 € la minute : 10 minutes coûtent 4,09 € chez Bolt et 4,70 € chez Dott (tarifs en novembre 2026). Il faut avoir 18 ans, scanner une pièce d’identité et terminer la location dans une dropzone. Le gouvernement bruxellois a décidé de mettre fin aux trottinettes partagées le 1er janvier 2027, au profit des vélos partagés ; votre trottinette personnelle reste autorisée.',
+  description: 'Trottinette électrique à Bruxelles : il ne reste que Bolt (0,99 € + 0,31 €/min), jusqu’au 30 décembre 2026, dès 18 ans, scan d’identité, dropzones.',
+  headline: 'Trottinette électrique à Bruxelles : louer jusqu’au 30 décembre 2026, tarifs, dropzones et fin en 2027',
+  lede: 'Louer une trottinette électrique à Bruxelles reste possible pour quelques jours, chez Bolt seulement : Bolt retire ses trottinettes le 30 décembre 2026, et Dott n’en propose plus depuis le 18 décembre. Bolt facture 0,99 € au déverrouillage et 0,31 € la minute : 10 minutes coûtent 4,09 € (tarif en novembre 2026). Il faut avoir 18 ans, scanner une pièce d’identité et terminer la location dans une dropzone. Le gouvernement bruxellois a décidé de mettre fin aux trottinettes partagées le 1er janvier 2027, au profit des vélos partagés ; votre trottinette personnelle reste autorisée.',
   published: '2026-10-12',
-  updated: '2026-11-07',
+  updated: '2026-12-22',
   city: 'be:Bruxelles',
   sections: [
     {
       heading: 'Peut-on encore louer une trottinette électrique à Bruxelles ?',
       blocks: [
-        'Oui, jusqu’au 31 décembre 2026, chez **Bolt** et **Dott**, les deux opérateurs retenus par la Région fin 2023, sous un régime transitoire annoncé le 21 août 2026.',
-        { note: 'Le 31 décembre 2026 sera le dernier jour : le gouvernement bruxellois a décidé qu’il n’y aurait plus de trottinettes partagées en Région de Bruxelles-Capitale dès le 1er janvier 2027. Votre trottinette personnelle reste autorisée.' },
+        'Oui, mais plus que chez **Bolt**, et pour quelques jours. Bolt et **Dott**, les deux opérateurs retenus par la Région fin 2023, roulaient sous un régime transitoire annoncé le 21 août 2026. Les deux ont annoncé retirer leurs trottinettes le 30 décembre 2026 (BRUZZ, 15 décembre) ; les données ouvertes de Dott n’en listent déjà plus aucune depuis le 18 décembre, seulement ses vélos électriques.',
+        { note: 'Tout s’arrête avec l’année 2026 : le gouvernement bruxellois a décidé qu’il n’y aurait plus de trottinettes partagées en Région de Bruxelles-Capitale dès le 1er janvier 2027. Votre trottinette personnelle reste autorisée.' },
         'Le 12 octobre 2026, la [carte autour de Bruxelles](map:be:Bruxelles) en montrait environ 6 000 libres à ce moment-là, dont quelque 3 300 Dott et 2 700 Bolt. Pour en louer une :',
         {
           steps: [
@@ -35,12 +35,12 @@ const guide: Guide = {
       blocks: [
         'Le 11 juin 2026, le gouvernement bruxellois a décidé de ne plus accorder de licence aux trottinettes partagées après 2026. Il a invoqué 666 blessés lors d’accidents de trottinette dans la Région en 2025 (toutes trottinettes confondues, 26 % de plus que l’année précédente), les trottinettes mal garées et leur usage criminel : selon le gouvernement, des trottinettes partagées avaient servi lors de 25 fusillades l’année précédente.',
         'Le 29 juillet 2026, saisi par Lime, le Conseil d’État a annulé toutes les licences bruxelloises de trottinettes et de vélos partagés, dont celles de Bolt et de Dott. Bruxelles Mobilité a d’abord demandé de tout retirer des rues pour le 1er septembre, puis, le 21 août, le ministre-président Boris Dilliès et la ministre de la Mobilité Elke Van den Brandt ont annoncé un régime transitoire : les trottinettes partagées restent jusqu’au 31 décembre 2026, et leur arrêt au 1er janvier 2027 est confirmé.',
-        'Selon la presse, une ordonnance doit encore rendre l’interdiction définitive. Seules les **trottinettes partagées** disparaissent : votre **trottinette personnelle** reste autorisée, mais dès le 1er juin 2027, avec l’entrée en vigueur du nouveau code de la route, aucune trottinette ne pourra dépasser 20 km/h dans la Région.',
-        'Les **vélos partagés** prennent le relais : selon le régime transitoire, jusqu’à 2 500 vélos en free-floating par opérateur jusqu’en mai 2028 ; d’ici là, un appel d’offres doit attribuer deux licences de 4 800 vélos chacune.',
+        'Le Parlement bruxellois a confirmé cette fin dans l’ordonnance qu’il a votée le 20 novembre 2026. Seules les **trottinettes partagées** disparaissent : votre **trottinette personnelle** reste autorisée, mais dès le 1er juin 2027, avec l’entrée en vigueur du nouveau code de la route, aucune trottinette ne pourra dépasser 20 km/h dans la Région.',
+        'Les **vélos partagés** prennent le relais : selon l’ordonnance, jusqu’à 2 500 vélos en free-floating par opérateur jusqu’au 1er mai 2028, puis des licences attribuées par appel d’offres à deux ou trois opérateurs, pour 4 000 à 8 000 vélos chacune.',
       ],
     },
     {
-      heading: 'Trottinette Bolt ou Dott : combien coûte une location à Bruxelles ?',
+      heading: 'Trottinette Bolt : combien coûte une location à Bruxelles ?',
       blocks: [
         'Vous payez le déverrouillage puis la minute ; le prix final est celui qu’affiche l’app.',
         {
@@ -49,15 +49,13 @@ const guide: Guide = {
             head: ['Opérateur', 'Déverrouillage', 'Par minute', '10 minutes', '20 minutes'],
             rows: [
               ['Bolt, trottinette', '0,99 €', '0,31 €', '4,09 €', '7,19 €'],
-              ['Dott, trottinette', '1,00 €', '0,37 €', '4,70 €', '8,40 €'],
               ['Bolt, vélo électrique', 'Gratuit', '0,25 €', '2,50 €', '5,00 €'],
               ['Dott, vélo électrique', '1,00 €', '0,32 €', '4,20 €', '7,40 €'],
             ],
           },
         },
         'Le 7 novembre 2026, toutes les trottinettes Bolt de Bruxelles étaient à ce tarif de 0,99 € plus 0,31 € la minute ; les données ouvertes de Bolt listent aussi un tarif à 0,75 € plus 0,22 €, qui ne s’appliquait à aucune.',
-        '**Quelle trottinette est la moins chère ?** Celle de Bolt : 10 minutes coûtent 4,09 €, contre 4,70 € chez Dott, et 20 minutes 7,19 €, contre 8,40 €.',
-        'Selon leurs conditions, Bolt et Dott peuvent aussi vendre des pass prépayés, dont l’app affiche le prix. À noter : le vélo électrique de Bolt coûte moins cher que n’importe quelle trottinette.',
+        'Selon leurs conditions, Bolt et Dott peuvent aussi vendre des pass prépayés, dont l’app affiche le prix. À noter : le vélo électrique de Bolt coûte moins cher que sa trottinette.',
       ],
     },
     {
@@ -74,7 +72,6 @@ const guide: Guide = {
         'Une dropzone est un emplacement peint au sol ou une zone qui n’existe que dans l’app. Sur son seul territoire, la Ville de Bruxelles en publie 400, dont 226 dans le Pentagone. Repérez la plus proche dans l’app et garez la trottinette debout : elle ne peut pas rester couchée.',
         {
           list: [
-            '**Uccle** : dans le sud de la commune, on ne peut ni rouler ni se garer avec une trottinette Dott.',
             '**Brussels Airport** est à Zaventem, hors de la Région et hors des zones de Bolt et de Dott : impossible d’y terminer une location.',
           ],
         },
@@ -133,7 +130,7 @@ const guide: Guide = {
             ],
           },
         },
-        'Entre le bas de la ville (Bourse, Grand-Place) et le haut (Mont des Arts, place Royale, Sablon), les rues grimpent fort, souvent sur des pavés, et la trottinette peut s’arrêter net dans les Galeries Royales ou, chez Dott, dans le parc de Bruxelles. Traversez les rails de tram à angle droit. Dans le métro, la STIB demande de ne pas rouler dans les couloirs ni sur les quais, et de laisser les trottinettes partagées en surface.',
+        'Entre le bas de la ville (Bourse, Grand-Place) et le haut (Mont des Arts, place Royale, Sablon), les rues grimpent fort, souvent sur des pavés, et la trottinette peut s’arrêter net dans les Galeries Royales. Traversez les rails de tram à angle droit. Dans le métro, la STIB demande de ne pas rouler dans les couloirs ni sur les quais, et de laisser les trottinettes partagées en surface.',
         '**Nouvel An.** Du 31 décembre 2025 à midi au 1er janvier 2026 à 9 h, toutes les trottinettes, même personnelles, étaient interdites dans toute la Région.',
       ],
     },
@@ -162,15 +159,15 @@ const guide: Guide = {
   faq: [
     {
       question: 'Les trottinettes partagées sont-elles interdites à Bruxelles ?',
-      answer: 'Pas encore : Bolt et Dott en louent jusqu’au 31 décembre 2026. Le gouvernement bruxellois a décidé qu’elles disparaîtront à partir du 1er janvier 2027 ; les vélos électriques partagés et Villo! restent.',
+      answer: 'À partir du 1er janvier 2027, oui : le gouvernement bruxellois l’a décidé et le Parlement l’a confirmé. D’ici là, seul Bolt en loue encore, jusqu’au 30 décembre 2026 ; Dott n’en propose plus depuis le 18 décembre ; les vélos électriques partagés et Villo! restent.',
     },
     {
       question: 'Combien coûte une trottinette électrique à Bruxelles ?',
-      answer: 'En novembre 2026, Bolt facture 0,99 € pour déverrouiller et 0,31 € la minute, Dott 1 € et 0,37 € la minute. Une course de 10 minutes coûte donc 4,09 € chez Bolt et 4,70 € chez Dott, une de 20 minutes 7,19 € et 8,40 €. Le vélo électrique de Bolt, sans frais de déverrouillage et à 0,25 € la minute, revient moins cher.',
+      answer: 'En novembre 2026, Bolt facture 0,99 € pour déverrouiller et 0,31 € la minute. Une course de 10 minutes coûte donc 4,09 €, une de 20 minutes 7,19 €. Le vélo électrique de Bolt, sans frais de déverrouillage et à 0,25 € la minute, revient moins cher.',
     },
     {
       question: 'Comment louer une trottinette électrique à Bruxelles ?',
-      answer: 'Téléchargez l’app de Bolt ou de Dott, créez un compte et scannez une fois votre pièce d’identité : il faut avoir 18 ans. Scannez ensuite le QR code de la trottinette, roulez sur la piste cyclable ou la chaussée et terminez la location dans une dropzone. C’est possible jusqu’au 31 décembre 2026.',
+      answer: 'Téléchargez l’app de Bolt, créez un compte et scannez une fois votre pièce d’identité : il faut avoir 18 ans. Scannez ensuite le QR code de la trottinette, roulez sur la piste cyclable ou la chaussée et terminez la location dans une dropzone. C’est possible jusqu’au 30 décembre 2026, quand Bolt retire ses trottinettes.',
     },
     {
       question: 'Pourrai-je rouler avec ma propre trottinette à Bruxelles en 2027 ?',
@@ -182,11 +179,11 @@ const guide: Guide = {
     },
     {
       question: 'Un touriste peut-il louer une trottinette à Bruxelles ?',
-      answer: 'Oui, dès 18 ans, avec l’app de Bolt ou de Dott. Il faut scanner une pièce d’identité : Dott accepte notamment le passeport, Bolt un permis de conduire ou une pièce d’identité officielle. Créez votre compte avant de partir.',
+      answer: 'Oui, dès 18 ans, avec l’app de Bolt, jusqu’au 30 décembre 2026. Il faut scanner un permis de conduire ou une pièce d’identité officielle. Créez votre compte avant de partir.',
     },
     {
       question: 'Peut-on aller à l’aéroport de Bruxelles en trottinette partagée ?',
-      answer: 'Non. Brussels Airport se trouve à Zaventem, hors de la Région bruxelloise et hors des zones de Bolt et de Dott : vous ne pourriez pas y terminer la location.',
+      answer: 'Non. Brussels Airport se trouve à Zaventem, hors de la Région bruxelloise et hors de la zone de Bolt : vous ne pourriez pas y terminer la location.',
     },
   ],
   sources: [
@@ -196,6 +193,9 @@ const guide: Guide = {
     { title: 'The Brussels Times : Everything you need to know about the upcoming e-scooter ban in Brussels (6 août 2026, en anglais)', url: 'https://www.brusselstimes.com/brussels/2259560/what-is-happening-with-e-scooters-in-brussels' },
     { title: 'The Brussels Times : E-scooters allowed to remain on Brussels’ streets until end of 2026 after all (21 août 2026, en anglais)', url: 'https://www.brusselstimes.com/brussels/2282477/e-scooters-to-remain-on-brussels-streets-until-end-of-2026-after-all-tbtb' },
     { title: 'L’Avenir : les trottinettes finalement autorisées le 1er septembre 2026, mais pas pour longtemps (24 août 2026)', url: 'https://www.lavenir.net/regions/bruxelles/2026/08/24/licences-de-cyclopartage-annulees-a-bruxelles-les-trottinettes-finalement-autorisees-le-1er-septembre-2026-mais-pas-pour-longtemps-SQ74DO25VFHYFLJ6P5PD37N23Y/' },
+    { title: 'BRUZZ : le Parlement bruxellois approuve le nouveau cadre de la mobilité partagée (20 novembre 2026, en néerlandais)', url: 'https://www.bruzz.be/actua/mobiliteit/brussels-parlement-keurt-nieuw-kader-voor-deelmobiliteit-goed-2026-11-20' },
+    { title: 'Nieuwsfiets : le nouveau cadre bruxellois des vélos partagés (24 novembre 2026, en néerlandais)', url: 'https://nieuwsfiets.nu/2026/11/24/brussel-legt-nieuw-kader-voor-deelfietsen-vast/' },
+    { title: 'BRUZZ : Dott et Bolt retirent leurs trottinettes de Bruxelles le 30 décembre (15 décembre 2026, en néerlandais)', url: 'https://www.bruzz.be/actua/mobiliteit/dott-haalt-op-30-december-deelsteps-weg-uit-brussel-2026-12-15' },
     { title: 'La Libre : Bolt prépare déjà l’après-trottinette à Bruxelles (6 octobre 2026)', url: 'https://www.lalibre.be/economie/entreprises-startup/2026/10/06/bolt-prepare-deja-lapres-trottinette-a-bruxelles-F2OGCLOIUBHITDRHIAMV5W5A6U/' },
     { title: 'The Brussels Times : Mandatory ID checks for e-scooter users in Brussels from now on (4 décembre 2025, en anglais)', url: 'https://www.brusselstimes.com/1865985/mandatory-id-checks-for-e-scooter-users-in-brussels-from-now-on' },
     { title: 'The Brussels Times : Helmet requirement for e-scooters in Belgium takes effect (1er septembre 2026, en anglais)', url: 'https://www.brusselstimes.com/belgium/2296512/helmet-requirement-for-e-scooters-in-belgium-takes-effect' },

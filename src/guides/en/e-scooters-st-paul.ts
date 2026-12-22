@@ -5,29 +5,29 @@ const guide: Guide = {
   slug: 'e-scooters-st-paul',
   topic: 'st-paul',
   name: 'E-scooters in St. Paul, Minnesota',
-  title: 'E-scooters in St. Paul 2026: Lime, Spin, rules, season',
-  description: 'E-scooters in St. Paul, MN: Lime and Spin, the season to mid-November, no sidewalks, boulevard parking, Spin’s no-parking zones, parks and light rail.',
-  headline: 'E-scooters in St. Paul: Lime and Spin, the rules, the season and where to park',
-  lede: 'E-scooters in St. Paul come from Lime and Spin, the two companies the City Council approved for the 2026 season. To rent one, find it on the [St. Paul map](map:us:mn:St. Paul) or in the Lime or Spin app, sign up with a card and scan the QR code on the handlebar; the app shows the price before you unlock, and Spin rents only to riders 18 or over. The 2026 season ends on or around 15 November, the City’s agreements say, though the City may let a company with a winter plan run to 31 December. Minnesota law keeps scooters off sidewalks, and you park in the boulevard, the strip between the sidewalk and the curb.',
+  title: 'E-scooters in St. Paul 2026: Lime, rules, season',
+  description: 'E-scooters in St. Paul, MN: Lime alone now that Spin has gone, the season to mid-November, no sidewalks, boulevard parking, the parks and light rail.',
+  headline: 'E-scooters in St. Paul: Lime, the rules, the season and where to park',
+  lede: 'E-scooters in St. Paul come from Lime. Spin, the other company the City Council approved for the 2026 season, had left by 1 December. To rent one, find it on the [St. Paul map](map:us:mn:St. Paul) or in the Lime app, sign up with a card and scan the QR code on the handlebar; the app shows the price before you unlock. The 2026 season ends on or around 15 November, the City’s agreements say, though the City may let a company with a winter plan run to 31 December. Minnesota law keeps scooters off sidewalks, and you park in the boulevard, the strip between the sidewalk and the curb.',
   published: '2026-10-27',
-  updated: '2026-10-27',
+  updated: '2026-12-22',
   city: 'us:mn:St. Paul',
   sections: [
     {
       heading: 'Which e-scooters can you rent in St. Paul?',
       blocks: [
-        'Electric scooter rental in St. Paul runs on yearly agreements with the City, which its Legislative Code requires (§ 141.02). On 6 May 2026 the City Council approved agreements with **Lime** and **Spin** for e-scooters and e-bikes for the 2026 season, with two optional one-year renewals. Spin’s open data names Bird Rides, Inc. as its operator.',
+        'Electric scooter rental in St. Paul runs on yearly agreements with the City, which its Legislative Code requires (§ 141.02). On 6 May 2026 the City Council approved agreements with **Lime** and **Spin** for e-scooters and e-bikes for the 2026 season, with two optional one-year renewals. Spin has since gone: by 1 December 2026 its owner Bird had pulled its scooters from dozens of markets, Minneapolis and St. Paul among them, TechCrunch reported. On 22 December the City’s page still named both.',
         'The agreements set a floor and a ceiling for each company in the city: 500 to 1,100 scooters for Lime, 300 to 1,000 for Spin, and 200 to 600 e-bikes each. At least 30% of each fleet must be spread through lower-income census tracts.',
-        'At 4:13 p.m. on Monday 26 October 2026 the [St. Paul map](map:us:mn:St. Paul) showed about 940 scooters: roughly 40 Spin as they stood at that moment, and 900 Lime as last counted. That is a snapshot, not the fleets.',
+        'At 4:13 p.m. on Monday 26 October 2026 the [St. Paul map](map:us:mn:St. Paul) showed about 900 Lime scooters as last counted. That is a snapshot, not the fleet.',
         '**First ride?** See [how to rent an e-scooter](guide:how-to-rent).',
-        'Besides 39 scooters for hire and 5 out of service, Spin’s open data listed 2 e-bikes that afternoon; Lime runs e-bikes too, under its agreement.',
+        'Lime runs e-bikes too, under its agreement.',
       ],
     },
     {
-      heading: 'How much does a Lime or Spin scooter cost in St. Paul?',
+      heading: 'How much does a Lime scooter cost in St. Paul?',
       blocks: [
         '“The city does not regulate rental rates,” the City says, and “if the scooter or bike trip starts or ends in a park there could be an additional fee.” Under the 2026 agreements each company pays the City $0.15 for every trip that starts or ends in the city, and $0.27 more when a trip starts or ends on parkland.',
-        'Riders with limited incomes may get cheaper rides through each company’s Access programme, the City says. **Spin Access** gives discounted fares once you send documents showing your status, and approved riders without a smartphone can unlock by text message.',
+        'Riders with limited incomes may get cheaper rides through the company’s Access programme, the City says: Lime’s is Lime Access.',
       ],
     },
     {
@@ -44,9 +44,9 @@ const guide: Guide = {
               ['Where to ride', 'On the street as close to the right-hand curb as is practicable, or on a bike lane, path or trail unless it is reserved for nonmotorized traffic; local authorities may set stricter rules', 'Minnesota law; City page'],
               ['Left turns', 'Stop and get off at the right-hand curb, then cross the road on foot', 'Minnesota law, as the Mankato Free Press quoted it'],
               ['Speed in parks', '10 mph at most in the parkland areas the City designates, held by the companies’ geofencing', 'City agreements 2026, § 6.C'],
-              ['Age', 'At least 12, with no driver’s licence needed, under state law; Spin says you must be 18, and the City says the companies generally require 18 and a licence or ID', 'Minnesota law; Spin; City page'],
+              ['Age', 'At least 12, with no driver’s licence needed, under state law; the City says the companies generally require 18 and a licence or ID', 'Minnesota law; City page'],
               ['Helmet', 'Required under 18', 'Minnesota law'],
-              ['Passengers', 'None', 'Minnesota law; Spin'],
+              ['Passengers', 'None', 'Minnesota law'],
               ['Lights', 'A headlight and a taillight whenever the law requires vehicle lights', 'Minnesota law'],
             ],
           },
@@ -63,7 +63,7 @@ const guide: Guide = {
       ],
     },
     {
-      heading: 'Parking a Lime or Spin scooter in St. Paul',
+      heading: 'Parking a Lime scooter in St. Paul',
       blocks: [
         'End your ride in the **boulevard**, the City’s strip between the sidewalk and the curb, paved or grass. The City’s page and its 2026 agreements add:',
         {
@@ -74,28 +74,13 @@ const guide: Guide = {
           ],
         },
         'You may start or end a trip anywhere in the city, the City says, except where it has marked no riding or no parking: check the app. Its agreements expect riders to bring scooters over from Minneapolis and the University and leave them in St. Paul.',
-        'To report a scooter in the way, contact the company first: Lime on 888-LIME-345, Spin on 888-249-9698. The companies must deal with a badly parked scooter within 24 hours, the City says. Once you have told the company, if the scooter blocks a sidewalk, a building’s entrance or traffic, you may also call Public Works on 651-266-6100 in business hours.',
-      ],
-    },
-    {
-      heading: 'Spin’s no-parking zones: river bridges, Como Park and the Transitway',
-      blocks: [
-        'On 26 October 2026 Spin’s open data for St. Paul held seven no-parking zones, which the map draws at street zoom. You may ride through them, but not end a ride there:',
-        {
-          list: [
-            '**the Ford Parkway Bridge** and **the Lake Street–Marshall Avenue Bridge**, over the Mississippi to Minneapolis;',
-            '**the Wabasha Street Bridge**, where it crosses Raspberry Island;',
-            '**a block of East Exchange Street** downtown, between Wabasha and Cedar streets;',
-            '**part of Como Regional Park** around Como Avenue and Beulah Lane, the Como Regional Park Pool included;',
-            '**a strip along the Intercampus Transitway**, from the Minneapolis line to Como Avenue, and an area on University Avenue at the Minneapolis line.',
-          ],
-        },
-        'Spin’s St. Paul riding area covers the city and reaches over the city line into Minneapolis and a sliver of Falcon Heights. The 10 mph park areas and Lime’s zones are in the apps.',
+        'To report a scooter in the way, contact the company first: Lime on 888-LIME-345. The companies must deal with a badly parked scooter within 24 hours, the City says. Once you have told the company, if the scooter blocks a sidewalk, a building’s entrance or traffic, you may also call Public Works on 651-266-6100 in business hours.',
       ],
     },
     {
       heading: 'Parks, downtown, the Capitol and the University',
       blocks: [
+        'The 10 mph park areas and Lime’s own zones are in its app.',
         {
           list: [
             '**City parks.** Under the 2026 agreements, on park land you park at signed scooter parking or, if there is none, near bike parking, a parking lot or a transit stop, but never in the stop, its shelter or its waiting area. Each company may place at most 75 scooters in Harriet Island Regional Park and on Raspberry Island.',
@@ -125,7 +110,7 @@ const guide: Guide = {
   ],
   faq: [
     {
-      question: 'Can you ride a Lime or Spin scooter in St. Paul in winter?',
+      question: 'Can you ride a Lime scooter in St. Paul in winter?',
       answer: 'Only until the season ends. The City’s 2026 agreements estimate the end on or around 15 November, and the City may let a company that sent it a winter plan by 1 November run to 31 December.',
     },
     {
@@ -133,12 +118,12 @@ const guide: Guide = {
       answer: 'No. Minnesota law bans it, except to reach the property beside the sidewalk, and the City says the same. Ride on the street, close to the right-hand curb, or in a bike lane or on a bike trail.',
     },
     {
-      question: 'How old do you have to be to ride a Lime or Spin scooter in St. Paul?',
-      answer: 'Minnesota law sets 12 as the minimum age and requires a helmet under 18. Spin says you must be 18 to ride, and the City says the companies generally require 18 and a driver’s licence or ID.',
+      question: 'How old do you have to be to ride a shared scooter in St. Paul?',
+      answer: 'Minnesota law sets 12 as the minimum age and requires a helmet under 18. The City says the companies generally require 18 and a driver’s licence or ID.',
     },
     {
       question: 'Where do you park a scooter in St. Paul?',
-      answer: 'In the boulevard between the sidewalk and the curb, upright, leaving a 5-foot walkway, and not by curb ramps, hydrants, driveways or bus stops; never in Spin’s no-parking zones, such as the river bridges.',
+      answer: 'In the boulevard between the sidewalk and the curb, upright, leaving a 5-foot walkway, and not by curb ramps, hydrants, driveways or bus stops.',
     },
   ],
   sources: [
@@ -153,9 +138,7 @@ const guide: Guide = {
     { title: 'Mankato Free Press: Ask Us, rules for motorized scooters, 15 September 2024', url: 'https://www.mankatofreepress.com/news/local_news/ask-us-rules-for-motorized-scooters-mostly-but-not-entirely-mirror-those-for-bikes/article_863055e8-71ee-11ef-b92e-f783c4e7a1c0.html' },
     { title: 'Metro Transit: bicycles and transit, Mobility Device Policy', url: 'https://www.metrotransit.org/bicycles-transit/bicycle/' },
     { title: 'Metro Transit: METRO Green Line', url: 'https://www.metrotransit.org/green-line' },
-    { title: 'Spin: St. Paul open data (GBFS)', url: 'https://gbfs.spin.pm/api/gbfs/v2_3/st_paul/gbfs' },
-    { title: 'Spin: safety', url: 'https://www.spin.app/safety' },
-    { title: 'Spin: Spin Access', url: 'https://www.spin.app/spin-access' },
+    { title: 'TechCrunch: Uber rival Bolt to acquire Bird and Spin assets, 2 December 2026', url: 'https://techcrunch.com/2026/12/02/uber-rival-bolt-to-acquire-bird-and-spin-assets-in-north-america-expansion/' },
     { title: 'City of Saint Paul (ArcGIS): City Parks layer', url: 'https://services1.arcgis.com/9meaaHE3uiba0zr8/arcgis/rest/services/CityParks/FeatureServer/0' },
   ],
 };

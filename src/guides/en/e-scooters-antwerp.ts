@@ -10,13 +10,13 @@ const guide: Guide = {
   headline: 'E-scooters in Antwerp: Voi, Lime and Bolt, dropzones inside the Leien and crossing the Scheldt',
   lede: 'To rent an e-scooter in Antwerp, use the Voi, Lime or Bolt app. Each charges €0.99 to unlock, then Voi €0.25 and Lime €0.27 a minute, Bolt €1.13 a kilometre. Inside the Leien you can end a ride only in a marked dropzone, and on the Meir and the Grote Markt scooters slow to 8 km/h from 11:00 to 19:00. You must be 16 (18 on Bolt) and ride on the cycle path or the road, never the pavement. The city’s shared scooters are limited to 20 km/h, so the helmet rule of September 2026 doesn’t apply to them.',
   published: '2026-12-06',
-  updated: '2026-12-06',
+  updated: '2026-12-22',
   city: 'be:Antwerpen',
   sections: [
     {
       heading: 'Which e-scooter apps work in Antwerp?',
       blocks: [
-        'The city names three operators: **Voi**, **Lime** and **Bolt**. The [Antwerp map](map:be:Antwerpen) shows the scooters of all three, on Linkeroever across the Scheldt too. The city’s rules, in force since 1 October 2026, limit shared e-scooters to 20 km/h, below the 25 km/h Belgian law allows. A permit granted under them runs for at most five years and can’t be renewed; operators licensed under the earlier rules have three months to meet the new ones. In [Brussels](guide:brussels), by contrast, shared e-scooters end on 31 December 2026.',
+        'The city names three operators: **Voi**, **Lime** and **Bolt**. The [Antwerp map](map:be:Antwerpen) shows the scooters of all three, on Linkeroever across the Scheldt too. The city’s rules, in force since 1 October 2026, limit shared e-scooters to 20 km/h, below the 25 km/h Belgian law allows. A permit granted under them runs for at most five years and can’t be renewed; operators licensed under the earlier rules have three months to meet the new ones. In [Brussels](guide:brussels), by contrast, shared e-scooters are banned from 1 January 2027.',
         'You must be at least 16 to ride a shared scooter, the city says; Bolt’s Belgian terms ask for 18. Bolt keeps you at 15 km/h for your first five rides, detects two people riding one scooter and, at peak hours, makes you pass a short reaction test before you unlock, which it brought in against riding under the influence. First time? Read [how to rent an e-scooter](guide:how-to-rent).',
       ],
     },

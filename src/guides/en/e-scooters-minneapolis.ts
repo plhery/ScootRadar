@@ -5,36 +5,36 @@ const guide: Guide = {
   slug: 'e-scooters-minneapolis',
   topic: 'minneapolis',
   name: 'E-scooters in Minneapolis, Minnesota',
-  title: 'E-scooters in Minneapolis 2026: Lime, Spin, hours and rules',
-  description: 'E-scooters in Minneapolis: Lime and Spin, how to rent one, the 4 a.m. to midnight hours, winter, no sidewalks, where to park, the lakes and light rail.',
-  headline: 'E-scooters in Minneapolis: Lime and Spin, how to rent, the hours, the rules and where to park',
-  lede: 'You can rent e-scooters in Minneapolis from Lime and Spin, the two apps the City’s scooter page points riders to as of November 2026. To rent one, the City says, you must be 18 or older, with a valid driver’s licence and a credit, debit or prepaid card; the app shows the price before you unlock. Scooters run from 4 a.m. to midnight, Minnesota law keeps them off sidewalks, and at the end of a ride you lock the scooter to a bike rack, a meter hitch or a street sign.',
+  title: 'E-scooters in Minneapolis 2026: Lime, hours and rules',
+  description: 'E-scooters in Minneapolis: Lime alone since Spin left on 30 November 2026, how to rent, the hours, winter, no sidewalks, where to park and light rail.',
+  headline: 'E-scooters in Minneapolis: Lime, how to rent, the hours, the rules and where to park',
+  lede: 'You can rent e-scooters in Minneapolis from Lime, the only company left since Spin’s last day, 30 November 2026. To rent one, the City says, you must be 18 or older, with a valid driver’s licence and a credit, debit or prepaid card; the app shows the price before you unlock. Scooters run from 4 a.m. to midnight, Minnesota law keeps them off sidewalks, and at the end of a ride you lock the scooter to a bike rack, a meter hitch or a street sign.',
   published: '2026-10-27',
-  updated: '2026-10-27',
+  updated: '2026-12-22',
   city: 'us:mn:Minneapolis',
   sections: [
     {
       heading: 'Which e-scooters can you rent in Minneapolis?',
       blocks: [
-        'As of November 2026 the City’s scooter pages send riders to two apps, **Lime** and **Spin**, and on 6 November Spin’s open data listed scooters for rent. Electric scooter rental in Minneapolis runs on City licences: for the 2025 season the City licensed the same two companies, Fox 9 reported on 8 April 2025, and Park Board records confirm it. Their licences ran to 1 March 2026 (31 March, in the Park Board’s memo), with options to renew. The City rules below are the 2025 licence’s. Spin’s open data names Bird Rides, Inc. as its operator. The City’s page caps the fleet at 3,000 scooters.',
-        'At 4:13 p.m. on Monday 26 October 2026 the [Minneapolis map](map:us:mn:Minneapolis) showed about 1,775 scooters: roughly 290 Spin as they stood at that moment, and 1,480 Lime as last counted. That is a snapshot, not the fleets.',
+        'Only **Lime** rents scooters in Minneapolis now. **Spin**’s last day was 30 November 2026, a City spokesman told the Star Tribune, when the owner of Spin and Bird pulled its fleet; Lime’s bikes and scooters remain in all parts of the city. On 22 December the City’s scooter pages still named both apps. Electric scooter rental in Minneapolis runs on City licences: for the 2025 season the City licensed Lime and Spin, Fox 9 reported on 8 April 2025, and Park Board records confirm it. Their licences ran to 1 March 2026 (31 March, in the Park Board’s memo), with options to renew. The City rules below are the 2025 licence’s. The City’s page caps the fleet at 3,000 scooters.',
+        'At 4:13 p.m. on Monday 26 October 2026 the [Minneapolis map](map:us:mn:Minneapolis) showed about 1,480 Lime scooters as last counted. That is a snapshot, not the fleet.',
         '**How to rent one**, as the City’s page sets it out:',
         {
           steps: [
-            'Download the Lime or Spin app and accept its rental agreement: the companies ask for a photo of your driver’s licence, a card and your contact details.',
+            'Download the Lime app and accept its rental agreement: the companies ask for a photo of your driver’s licence, a card and your contact details.',
             'Find a scooter in the app, tap “Ride” and scan the QR code between the handlebars.',
             'To finish, park as the rules below say, tap “End” and take a photo of where you left the scooter.',
           ],
         },
         '**First ride?** See [how to rent an e-scooter](guide:how-to-rent).',
-        'Spin and Lime rent e-bikes too. Nice Ride, the docked bike share, no longer runs in Minneapolis, the Park Board said in 2023.',
+        'Lime rents e-bikes too. Nice Ride, the docked bike share, no longer runs in Minneapolis, the Park Board said in 2023.',
       ],
     },
     {
-      heading: 'How much does a Lime or Spin scooter cost in Minneapolis?',
+      heading: 'How much does a Lime scooter cost in Minneapolis?',
       blocks: [
-        'Each company sets its own unlock fee and rate per minute.',
-        'The City’s 2025 licence makes each company offer cheaper rides to lower-income riders, with eligibility checked through Metro Transit’s Transit Assistance Program (TAP). Spin’s is **Spin Access**: discounted fares once you send proof of your status, and approved riders without a smartphone can unlock by text message. Lime’s is Lime Access, Lime said in April 2025.',
+        'Lime sets its own unlock fee and rate per minute, which its app shows.',
+        'The City’s 2025 licence makes each company offer cheaper rides to lower-income riders, with eligibility checked through Metro Transit’s Transit Assistance Program (TAP). Lime’s is Lime Access, Lime said in April 2025.',
       ],
     },
     {
@@ -66,11 +66,11 @@ const guide: Guide = {
       heading: 'Scooter hours in Minneapolis: can you ride at night?',
       blocks: [
         'Not after midnight. As of November 2026 the City’s page sets rental hours of 4 a.m. to midnight: by ordinance the companies switch the scooters off at midnight and turn them back on at 4 a.m. Under the City’s 2025 licence a ride under way at midnight may finish. From midnight the map marks the night ban in Minneapolis and says when renting starts again.',
-        'The ban is the City’s, so it stops at the city line. St. Paul next door has its own rules: see [e-scooters in St. Paul](guide:st-paul), and the [St. Paul map](map:us:mn:St. Paul) for its Lime and Spin scooters. End a ride outside Minneapolis and, the City says, you can’t start another until you bring the scooter back into the city.',
+        'The ban is the City’s, so it stops at the city line. St. Paul next door has its own rules: see [e-scooters in St. Paul](guide:st-paul), and the [St. Paul map](map:us:mn:St. Paul) for its Lime scooters. End a ride outside Minneapolis and, the City says, you can’t start another until you bring the scooter back into the city.',
       ],
     },
     {
-      heading: 'Parking a Lime or Spin scooter in Minneapolis',
+      heading: 'Parking a Lime scooter in Minneapolis',
       blocks: [
         'The City’s 2025 licence says how to park: **upright on the kickstand**, and **locked** to one of these:',
         {
@@ -87,9 +87,9 @@ const guide: Guide = {
       ],
     },
     {
-      heading: 'Spin and Lime zones, and the August 2026 takeover',
+      heading: 'The City’s and Lime’s zones, and the August 2026 takeover',
       blocks: [
-        'On 26 October 2026 Spin’s open data held 195 no-parking zones and 12 no-ride zones in the city, which the map draws at street zoom, with the City of Minneapolis’s own: 206 zones where a ride may not end, 21 no-riding areas and 8 slow zones. Spin’s three largest no-ride zones cover **Gold Medal Park** downtown, much of **Columbia** Park and its golf course, and the golf course at **Lake Hiawatha**; the other nine are small patches downtown and by the river. The Stone Arch Bridge, Minnehaha Falls and Bde Maka Ska lay inside Spin’s riding area that day. Lime’s zones are in its app.',
+        'On 26 October 2026 the City of Minneapolis’s open data held 206 zones where a ride may not end, 21 no-riding areas and 8 slow zones, which the map draws at street zoom. Lime’s zones are in its app.',
         'Zones can change at short notice. After hundreds of riders took over downtown streets in a “scooter takeover” on Saturday 8 August 2026, some of them riding onto I-35W, Lime banned the riders who went onto the freeway, added slow and no-ride zones and took highways out of its scooters’ area, CBS Minnesota reported. It told MPR News it was working with the City “to implement geofencing as-needed for anticipated events”.',
       ],
     },
@@ -111,7 +111,7 @@ const guide: Guide = {
         {
           list: [
             '**Light rail: yes. Buses: no.** Metro Transit’s Mobility Device Policy lets shared e-scooters (“Lime, Spin, Veo”) ride inside METRO light rail and Northstar trains, but not on any bus, on its rack or inside. It warns you to check that your destination is in the company’s area, or face its penalty. Your own electric scooter may ride inside a bus if it folds.',
-            '**MSP Airport.** Both terminals lie outside Minneapolis, in Fort Snelling Unorganized Territory, and outside Spin’s riding area. The METRO Blue Line stops at Terminal 1 and Terminal 2 and reaches the Warehouse District downtown in about 25 minutes, the airport says.',
+            '**MSP Airport.** Both terminals lie outside Minneapolis, in Fort Snelling Unorganized Territory. The METRO Blue Line stops at Terminal 1 and Terminal 2 and reaches the Warehouse District downtown in about 25 minutes, the airport says.',
           ],
         },
       ],
@@ -120,7 +120,7 @@ const guide: Guide = {
       heading: 'Does scooter season end in Minneapolis? Riding in winter',
       blocks: [
         'Only when snow and ice stop it. The programme used to stop at the end of November and restart in April, but since 2025 it runs year-round, MPR News reported: a City project manager said the companies could keep their vehicles out “as long as there’s not an excessive amount of snow and ice buildup”, and the licence let them shrink their fleets from 15 November.',
-        'As of November 2026 the City’s page says that if it becomes snowy and icy, the City may suspend operations for a while or through the end of the year. On 6 November 2026 Spin’s open data listed scooters for rent. Check the app or the [Minneapolis map](map:us:mn:Minneapolis) to see who is out.',
+        'As of November 2026 the City’s page says that if it becomes snowy and icy, the City may suspend operations for a while or through the end of the year. Check the app or the [Minneapolis map](map:us:mn:Minneapolis) to see who is out.',
       ],
     },
     {
@@ -139,11 +139,11 @@ const guide: Guide = {
   faq: [
     {
       question: 'Which e-scooter companies operate in Minneapolis?',
-      answer: 'Lime and Spin. As of November 2026 the City’s scooter page tells riders to download the Lime or Spin app, and Spin’s open data names Bird Rides, Inc. as its operator.',
+      answer: 'Only Lime. Spin’s last day in Minneapolis was 30 November 2026, a City spokesman told the Star Tribune, when the owner of Spin and Bird pulled its fleet.',
     },
     {
       question: 'How much does an electric scooter rental cost in Minneapolis?',
-      answer: 'Lime and Spin set their own prices, which each app shows before you unlock. The City’s 2025 licence makes both companies offer lower prices to riders on low incomes, checked through Metro Transit’s TAP.',
+      answer: 'Lime sets its own price, which the app shows before you unlock. The City’s 2025 licence makes it offer lower prices to riders on low incomes, checked through Metro Transit’s TAP.',
     },
     {
       question: 'What are the e-scooter rental hours in Minneapolis?',
@@ -162,7 +162,7 @@ const guide: Guide = {
       answer: 'To rent one you must be 18 or older, with a valid driver’s licence, the City says. Minnesota law itself sets 12 as the minimum age, with no licence needed, and requires a helmet under 18.',
     },
     {
-      question: 'Can you take a Lime or Spin scooter on the light rail?',
+      question: 'Can you take a Lime scooter on the light rail?',
       answer: 'Yes, inside METRO light rail and Northstar trains, under Metro Transit’s Mobility Device Policy. Shared scooters aren’t allowed on buses, on the rack or inside.',
     },
     {
@@ -181,8 +181,7 @@ const guide: Guide = {
     { title: 'Metro Transit: bicycles and transit, Mobility Device Policy', url: 'https://www.metrotransit.org/bicycles-transit/bicycle/' },
     { title: 'MSP Airport: light rail transit', url: 'https://www.mspairport.com/directions/ground-transportation/light-rail-transit' },
     { title: 'City of Minneapolis: SBSP Operations and Geofence Data, its scooter zones (ArcGIS)', url: 'https://www.arcgis.com/home/item.html?id=dae79ddcc012456db9f1c825375bd7e4' },
-    { title: 'Spin: Minneapolis open data (GBFS)', url: 'https://gbfs.spin.pm/api/gbfs/v2_3/minneapolis/gbfs' },
-    { title: 'Spin: Spin Access', url: 'https://www.spin.app/spin-access' },
+    { title: 'Minnesota Star Tribune: Spin, Bird have pulled scooters from Minneapolis, other U.S. cities, December 2026', url: 'https://www.startribune.com/spin-bird-e-scooters-rental-removed-pulled-from-minneapolis-lime-bikes-and-scooters-available/601933775' },
     { title: 'Fox 9: Lime and Spin return for 2025, 8 April 2025', url: 'https://www.fox9.com/news/lime-scooter-ebikes-minneapolis-2025' },
     { title: 'MPR News: year-round e-bike and scooter program, 12 April 2025', url: 'https://www.mprnews.org/story/2025/04/12/minneapolis-launches-yearround-shared-ebike-and-scooter-program' },
     { title: 'CBS Minnesota: scooter takeover and I-35W, 9 August 2026', url: 'https://www.cbsnews.com/minnesota/news/minneapolis-scooter-takeover-interstate-35w/' },

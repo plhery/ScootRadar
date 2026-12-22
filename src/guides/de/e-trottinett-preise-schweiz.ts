@@ -8,9 +8,9 @@ const guide: Guide = {
   title: 'E-Trottinett-Preise Schweiz 2026: Was eine Fahrt kostet',
   description: 'E-Trottinett-Preise in der Schweiz, Stand November 2026: Entsperren und Minutenpreis je Anbieter und Stadt, zehn Minuten ab CHF 3.–, Abos und Zusatzgebühren.',
   headline: 'E-Trottinett-Preise in der Schweiz: So viel kostet ein Sharing-Trottinett, Stadt für Stadt',
-  lede: 'Ein Sharing-E-Trottinett kostet in der Schweiz meist CHF 1.– fürs Entsperren plus 39 bis 48 Rappen pro Minute, Stand November 2026; zehn Minuten kosten damit CHF 4.90 bis CHF 5.80. Am günstigsten fährst du mit PubliBike in Zürich und Biel: CHF 1.– plus 20 Rappen pro Minute, für zehn Minuten also CHF 3.–. In Basel sind Dott und Voi mit CHF 4.90 für zehn Minuten am günstigsten, in Zürich unter den übrigen Anbietern Hopp mit CHF 5.–. Dott verlangt je nach Ort CHF 1.– bis CHF 1.50 fürs Entsperren, Lime nennt seine Preise zzgl. MWST, und bei allen Anbietern, auch bei Bird, zeigt die App den Endpreis, bevor du entsperrst.',
+  lede: 'Ein Sharing-E-Trottinett kostet in der Schweiz meist CHF 1.– fürs Entsperren plus 39 bis 48 Rappen pro Minute, Stand November 2026; zehn Minuten kosten damit CHF 4.90 bis CHF 5.80. Am günstigsten fährst du mit PubliBike in Zürich und Biel: CHF 1.– plus 20 Rappen pro Minute, für zehn Minuten also CHF 3.–. In Basel sind Dott und Voi mit CHF 4.90 für zehn Minuten am günstigsten, in Zürich unter den übrigen Anbietern Hopp mit CHF 5.–. Dott verlangt je nach Ort CHF 1.– bis CHF 1.50 fürs Entsperren, Lime nennt seine Preise zzgl. MWST, und bei allen Anbietern zeigt die App den Endpreis, bevor du entsperrst.',
   published: '2026-10-12',
-  updated: '2026-10-24',
+  updated: '2026-12-22',
   sections: [
     {
       heading: 'Was kostet es, ein E-Trottinett zu mieten?',
@@ -106,13 +106,12 @@ const guide: Guide = {
             rows: [
               ['Bolt', 'Abholgebühr bis CHF 100.–', 'weiterverrechnet, plus bis CHF 30.–'],
               ['Dott', 'bis 300 Euro fürs Zurückholen, wenn du Park- oder Sperranweisungen missachtest; Gebühr fürs Verlassen des Gebiets', 'weiterverrechnet, plus 50 Euro'],
-              ['Bird', 'Kosten fürs Umstellen weiterverrechnet', 'weiterverrechnet'],
               ['PubliBike', 'CHF 30.–, ab dem zweiten Mal CHF 50.–', '–'],
             ],
           },
         },
         'Die Polizei kann dich auch direkt büssen. Wer ein Trottinett auf dem Trottoir abstellt und weniger als 1,50 m für Fussgänger frei lässt oder es dort parkiert, wo Parkieren verboten ist, zahlt CHF 20.–; Fahren auf dem Trottoir kostet CHF 40.–. Die übrigen Bussen stehen in den [Regeln für E-Trottinette in der Schweiz](guide:swiss-rules).',
-        'Rechne auch mit einer Reservation auf deiner Karte: Bolt und Bird können vorübergehend einen Betrag blockieren. Bei PubliBike dauert eine Miete höchstens 24 Stunden.',
+        'Rechne auch mit einer Reservation auf deiner Karte: Bolt kann vorübergehend einen Betrag blockieren. Bei PubliBike dauert eine Miete höchstens 24 Stunden.',
       ],
     },
     {

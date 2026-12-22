@@ -8,9 +8,9 @@ const guide: Guide = {
   title: 'E-scooter Zurich Airport 2026: no-ride zone, Kloten, prices',
   description: 'E-scooter at Zurich Airport: why you can’t ride or park one at the terminals, where the nearest ones wait in Kloten and Glattbrugg, prices and rules.',
   headline: 'E-scooters at Zurich Airport: the no-ride zone, the nearest scooters in Kloten and Glattbrugg, prices and rules',
-  lede: 'You can’t ride a rental e-scooter at Zurich Airport, or end a ride there: at the airport company’s request, the station, the Airport Center, Check-in 1 and 2 and The Circle are a no-ride and no-parking zone. The nearest scooters, from Bolt, Bird, Dott, Voi, Lime and Hopp, are a short bus ride away in Kloten or a short tram ride away in Glattbrugg and Glattpark, both part of Opfikon. Most cost CHF 1.00 to unlock plus CHF 0.41 or 0.42 a minute (published rates, as of November 2026), and into Zürich itself the train is quicker and cheaper.',
+  lede: 'You can’t ride a rental e-scooter at Zurich Airport, or end a ride there: at the airport company’s request, the station, the Airport Center, Check-in 1 and 2 and The Circle are a no-ride and no-parking zone. The nearest scooters, from Bolt, Dott, Voi, Lime and Hopp, are a short bus ride away in Kloten or a short tram ride away in Glattbrugg and Glattpark, both part of Opfikon. Most cost CHF 1.00 to unlock plus CHF 0.41 or 0.42 a minute (published rates, as of November 2026), and into Zürich itself the train is quicker and cheaper.',
   published: '2026-10-23',
-  updated: '2026-10-28',
+  updated: '2026-12-22',
   city: 'ch:kloten',
   sections: [
     {
@@ -39,7 +39,7 @@ const guide: Guide = {
             caption: 'From the airport to the nearest e-scooters (timetable for 23 October 2026; map at midday on 28 October 2026)',
             head: ['Where', 'From the airport', 'On the map'],
             rows: [
-              ['Kloten station', 'Bus, about 6 minutes; 1.6 km as the crow flies', 'About 220 in Kloten: Bolt and Lime about 50 each, Bird, Hopp and Dott about 40 each, Voi 8'],
+              ['Kloten station', 'Bus, about 6 minutes; 1.6 km as the crow flies', 'In Kloten, Bolt and Lime about 50 each, Hopp and Dott about 40 each, Voi 8'],
               ['Glattbrugg station, Opfikon', 'Tram 10 or 12, 5 to 6 minutes; 2.2 km as the crow flies', 'About 150 in Opfikon: Dott about 45, Bolt, Voi and Lime about 35 each, plus 1 PubliBike e-scooter'],
               ['Glattpark, Opfikon', 'Tram 10 or 12, 8 to 9 minutes', 'Counted with Opfikon'],
             ],
@@ -54,11 +54,11 @@ const guide: Guide = {
         'Each town decides who may rent out scooters, so the apps differ on either side of the airport:',
         {
           list: [
-            '**Kloten** licenses its operators, and in March 2025 it named Voi, Bird, Bolt, Lime and Dott.',
+            '**Kloten** licenses its operators, and in March 2025 it named Voi, Bird, Bolt, Lime and Dott. Bird has left since: its website no longer lists any Swiss town.',
             '**Opfikon** has allowed at most four operators and 160 scooters in all since 1 January 2025. The town says all four places are taken; Dott, Voi, Bolt and Lime carry Opfikon’s zones in their data.',
           ],
         },
-        'Bolt, Bird, Dott, Lime and Voi rent from 18; check Hopp’s age limit in its app. Install an app and add a card before you set off; every step is in [how to rent an e-scooter](guide:how-to-rent).',
+        'Bolt, Dott, Lime and Voi rent from 18; check Hopp’s age limit in its app. Install an app and add a card before you set off; every step is in [how to rent an e-scooter](guide:how-to-rent).',
       ],
     },
     {
@@ -118,9 +118,9 @@ const guide: Guide = {
           list: [
             '**Bolt and Dott:** Kloten, Opfikon and the city of Zürich form one area.',
             '**Voi:** check the app before you cross a town line.',
-            '**Bird and Hopp:** their area here is Kloten alone, so you end the ride in Kloten.',
+            '**Hopp:** its area here is Kloten alone, so you end the ride in Kloten.',
             '**Lime:** Kloten and Opfikon are separate zones in its data, so check the app before you cross the town line.',
-            '**Rümlang, Bassersdorf and Wallisellen** lie outside the areas of Bird, Bolt, Dott and Hopp. Voi marks all three as no-parking, and Lime marks Bassersdorf and Wallisellen as no-ride.',
+            '**Rümlang, Bassersdorf and Wallisellen** lie outside the areas of Bolt, Dott and Hopp. Voi marks all three as no-parking, and Lime marks Bassersdorf and Wallisellen as no-ride.',
           ],
         },
         'Outside its area the app won’t end the ride, and the minutes keep counting. Abandon a scooter there and Bolt, for one, charges up to CHF 100 to collect it.',
@@ -132,7 +132,7 @@ const guide: Guide = {
         'The towns add zones, but on the road Swiss law applies, and an e-scooter is ridden like a bike:',
         {
           list: [
-            '**18+** to rent from Bolt, Bird, Dott, Lime and Voi. The law itself lets you ride from 16 without a licence, whatever your nationality.',
+            '**18+** to rent from Bolt, Dott, Lime and Voi. The law itself lets you ride from 16 without a licence, whatever your nationality.',
             '**20 km/h** is as fast as the motor helps; slow zones go lower.',
             '**Bike lane or bike path** if there is one, otherwise the road. **Not on the pavement** unless a sign allows bikes: CHF 40.',
             '**Pedestrian zones** only where a plate allows bikes, at walking pace; otherwise CHF 30.',
@@ -165,11 +165,11 @@ const guide: Guide = {
     },
     {
       question: 'Do tourists need a licence to rent an e-scooter in Switzerland?',
-      answer: 'No. From 16 no licence is needed, whatever your nationality, and Bolt, Bird, Dott, Lime and Voi rent from 18 without asking for Swiss residence. If the police fine you and you don’t live in Switzerland, you pay on the spot or leave a deposit.',
+      answer: 'No. From 16 no licence is needed, whatever your nationality, and Bolt, Dott, Lime and Voi rent from 18 without asking for Swiss residence. If the police fine you and you don’t live in Switzerland, you pay on the spot or leave a deposit.',
     },
     {
       question: 'Why won’t the app let me end my ride?',
-      answer: 'You are in a no-ride or no-parking zone, or outside your operator’s area: at the airport, next to a parking zone at Glattbrugg or Opfikon station, or with Bird or Hopp outside Kloten. The minutes keep counting until you reach a place where the app lets you stop.',
+      answer: 'You are in a no-ride or no-parking zone, or outside your operator’s area: at the airport, next to a parking zone at Glattbrugg or Opfikon station, or with Hopp outside Kloten. The minutes keep counting until you reach a place where the app lets you stop.',
     },
   ],
   sources: [
@@ -186,6 +186,7 @@ const guide: Guide = {
     { title: 'MobiData BW: Voi Switzerland open data (GBFS: prices and zones; Data licence Germany – attribution – version 2.0)', url: 'https://api.mobidata-bw.de/sharing/gbfs/v3/voi_ch/gbfs' },
     { title: 'MobiData BW: Bolt Zürich open data (GBFS: prices and zones; Data licence Germany – attribution – version 2.0)', url: 'https://api.mobidata-bw.de/sharing/gbfs/v3/bolt_zurich/gbfs' },
     { title: 'MobiData BW: Bird Kloten open data (GBFS: zones; Data licence Germany – attribution – version 2.0)', url: 'https://api.mobidata-bw.de/sharing/gbfs/v3/bird-kloten/gbfs' },
+    { title: 'Bird: the towns where it rents, none of them Swiss (22 December 2026)', url: 'https://bird.co/' },
     { title: 'MobiData BW: Lime Zürich open data (GBFS: zones; Data licence Germany – attribution – version 2.0)', url: 'https://api.mobidata-bw.de/sharing/gbfs/v3/lime_zurich/gbfs' },
     { title: 'Hopp: Kloten open data (GBFS: prices and zones)', url: 'https://api.hopp.bike/gbfs/ch-kloten/gbfs.json' },
     { title: 'Dott: Zürich open data (GBFS: prices and zones)', url: 'https://gbfs.api.ridedott.com/public/v2/zurich/gbfs.json' },

@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'Monopattino elettrico in Svizzera: le regole del 2026, dall’età alle multe',
   lede: 'In Svizzera il monopattino elettrico è un ciclomotore leggero: il motore lo spinge fino a 20 km/h, con 0,5 kW al massimo, non ha targa né assicurazione obbligatoria, e su strada segui le regole dei ciclisti. Puoi guidarlo da 16 anni senza licenza, o da 14 con la licenza di condurre categoria M, sulla pista o corsia ciclabile, altrimenti sulla carreggiata, mai sul marciapiede (40 franchi); per noleggiarlo in sharing gli operatori chiedono 18 anni. A novembre 2026 il casco non è obbligatorio, le luci vanno accese anche di giorno, i passeggeri sono vietati e il limite di alcol è 0,5‰. Passare con il rosso costa 60 franchi, usare il telefono senza vivavoce 40.',
   published: '2026-10-12',
-  updated: '2026-10-12',
+  updated: '2026-12-22',
   sections: [
     {
       heading: 'Monopattino elettrico in Svizzera: le regole di base',
@@ -118,7 +118,7 @@ const guide: Guide = {
     {
       heading: 'Monopattini in sharing e turisti',
       blocks: [
-        'Lime, Bolt, Voi, Dott, Bird e PubliBike chiedono tutti **18 anni** nelle loro condizioni svizzere, e una sola persona per monopattino.',
+        'Lime, Bolt, Voi, Dott e PubliBike chiedono tutti **18 anni** nelle loro condizioni svizzere, e una sola persona per monopattino.',
         'L’assicurazione di responsabilità civile inclusa viene **dopo la tua**: con Lime, Bolt e Voi è sussidiaria alla tua RC privata e, secondo l’ultimo certificato pubblicato da Dott (valido fino al 30 giugno 2026), la sua copertura pagava solo a complemento della tua. PubliBike non include nessuna assicurazione. I passeggeri non sono mai coperti.',
         'L’app ti mostra dove puoi chiudere la corsa e dove il monopattino rallenta o si spegne. Le spese dell’operatore si aggiungono alle multe: Voi può addebitare 25 franchi per un parcheggio sbagliato, dopo alcuni avvisi, e Bolt fino a 100 franchi per recuperare un monopattino lasciato fuori zona.',
         'Per trovare il più vicino, di qualunque operatore, apri [la mappa](/map): un pulsante apre poi l’app dell’operatore, dove sblocchi e paghi.',

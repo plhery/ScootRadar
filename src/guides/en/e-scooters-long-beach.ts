@@ -5,28 +5,28 @@ const guide: Guide = {
   slug: 'e-scooters-long-beach',
   topic: 'long-beach',
   name: 'E-scooters in Long Beach, California',
-  title: 'E-scooters in Long Beach 2026: Lime, Bird, rules, parking',
-  description: 'E-scooters in Long Beach: Lime and Bird under City permits, how to rent, California rules, the beach bike path, CSULB, parking and no-ride areas.',
-  headline: 'E-scooters in Long Beach: Lime and Bird, the rules, the beach path and where to park',
-  lede: 'You can rent e-scooters in Long Beach from Lime and Bird, the two companies the City names as its permitted operators: find one in the Lime or Bird app, scan its QR code to unlock it, and end the ride in a marked drop zone where there is one. Each app shows its price before you unlock, and both offer reduced fares to riders on low incomes. California law asks for a driving licence or instruction permit and caps scooters at 15 mph; the City adds a minimum age of 18, bans riding on every sidewalk and keeps shared scooters out of parks, the Port and the airport.',
+  title: 'E-scooters in Long Beach 2026: Lime, rules, parking',
+  description: 'E-scooters in Long Beach: Lime alone since Bird left in November 2026, how to rent, California rules, the beach bike path, CSULB, parking and no-ride areas.',
+  headline: 'E-scooters in Long Beach: Lime, the rules, the beach path and where to park',
+  lede: 'You can rent e-scooters in Long Beach from Lime, the only company left since Bird ended its service in November 2026: find one in the Lime app, scan its QR code to unlock it, and end the ride in a marked drop zone where there is one. The app shows the price before you unlock, and riders on low incomes can get reduced fares. California law asks for a driving licence or instruction permit and caps scooters at 15 mph; the City adds a minimum age of 18, bans riding on every sidewalk and keeps shared scooters out of parks, the Port and the airport.',
   published: '2026-10-29',
-  updated: '2026-11-07',
+  updated: '2026-12-22',
   city: 'us:ca:Long Beach',
   sections: [
     {
       heading: 'Which e-scooters can you rent in Long Beach?',
       blocks: [
         'Electric scooter rental in Long Beach runs under the City’s Shared Micromobility Program, in place since August 2020. The City may permit up to four e-scooter companies, for a year from each 1 October, under regulations last updated in August 2026.',
-        'Two companies run under them: **Lime** and **Bird**. A Public Works memo of 5 March 2026 called them the City’s permitted operators, and as of November 2026 the City’s programme page lists both.',
+        'One company rents scooters under them now: **Lime**. **Bird**, the City’s other permitted operator, told the City on 25 November 2026 that it was ending its service, as it pulled out of California. The City is looking at other companies and aims to permit one before September 2027.',
         'The City caps the programme at 3,000 e-scooters, shared out among the companies as it decides. Each company pays $25,000 a year for its permit, $75 a scooter a year and 25 cents a trip, and must keep at least 20% of its fleet in each of three areas of the city. A permit covers the city only: companies may not place scooters in Lakewood, Seal Beach or Signal Hill.',
-        'At 11:51 p.m. on Wednesday 28 October 2026 the [Long Beach map](map:us:ca:Long Beach) showed about 1,480 Lime scooters as last counted, so some may have moved since: the map’s count, not Lime’s fleet. Bird’s scooters are on the map too: about 970 on the afternoon of 4 November. **First ride?** See [how to rent an e-scooter](guide:how-to-rent).',
+        'At 11:51 p.m. on Wednesday 28 October 2026 the [Long Beach map](map:us:ca:Long Beach) showed about 1,480 Lime scooters as last counted, so some may have moved since: the map’s count, not Lime’s fleet. **First ride?** See [how to rent an e-scooter](guide:how-to-rent).',
       ],
     },
     {
-      heading: 'How much does a Lime or Bird scooter cost in Long Beach?',
+      heading: 'How much does a Lime scooter cost in Long Beach?',
       blocks: [
         'Each company sets its own price, usually a fee to start plus a charge per minute, the City says.',
-        '**Riders on low incomes** can ride for less: the City makes every company run a reduced-rate plan, and lists Lime Access and Bird Community Pricing. Companies must also reward riders who park in a marked drop zone.',
+        '**Riders on low incomes** can ride for less: the City makes every company run a reduced-rate plan; Lime’s is Lime Access. Companies must also reward riders who park in a marked drop zone.',
         '**Prefer a bike?** Long Beach Bike Share rents bikes from hubs across the city; in October 2026 the City Council was choosing its next operator.',
       ],
     },
@@ -112,7 +112,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Which scooter companies operate in Long Beach?',
-      answer: 'Lime and Bird, under City permits: the City named them as its permitted operators in March 2026 and, as of November 2026, still lists both.',
+      answer: 'Lime, under a City permit. Bird, the other permitted operator, ended its service in November 2026 as it pulled out of California, the City says.',
     },
     {
       question: 'Can you ride an e-scooter on the sidewalk in Long Beach?',
@@ -127,12 +127,15 @@ const guide: Guide = {
       answer: 'At least 18, under the City’s rules, and you need a valid driving licence or instruction permit under California law. A helmet is required only under 18.',
     },
     {
-      question: 'Can you ride Lime or Bird scooters at CSULB?',
+      question: 'Can you ride Lime scooters at CSULB?',
       answer: 'Only to the campus edge: CSULB is a dismount zone, and rented scooters must be left at the drop-off zones on its perimeter. Personal e-scooters aren’t allowed on campus at all.',
     },
   ],
   sources: [
     { title: 'City of Long Beach: Micro-Mobility Program (E-Scooters/E-Bikes)', url: 'https://longbeach.gov/goactivelb/programs/micro-mobility-program/' },
+    { title: 'City of Long Beach: memo on the end of Bird’s service, 11 December 2026 (PDF)', url: 'https://longbeach.gov/globalassets/city-manager/media-library/documents/memos-to-the-mayor-tabbed-file-list-folders/2026/december-11--2026---discontinuation-of-bird-shared-e-scooter-operations' },
+    { title: 'Long Beach Post: Monday Morning Coffee, December 2026 (Bird’s exit)', url: 'https://lbpost.com/newsletter/space-beach-aerospace-advanced-manufacturing-mayor-state-of-business/' },
+    { title: 'Bird: locations', url: 'https://www.bird.co/' },
     { title: 'City of Long Beach: Shared Micromobility Program Regulations, updated August 2026 (PDF)', url: 'https://longbeach.gov/globalassets/go-active-lb/media-library/documents/programs/micro-mobility-program-e-scooterse-bikes/2026-august-shared-micromobility-program' },
     { title: 'City of Long Beach: geofence map (Populus)', url: 'https://maps.populus.ai/long_beach/policies' },
     { title: 'City of Long Beach: Laws for Pedestrians, Bikes, E-Bikes and E-Scooters', url: 'https://longbeach.gov/goactivelb/resources/laws-for-pedestrians-bikes-e-bikes-and-e-scooters/' },

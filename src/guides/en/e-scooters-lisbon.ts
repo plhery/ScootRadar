@@ -5,18 +5,18 @@ const guide: Guide = {
   slug: 'e-scooters-lisbon',
   topic: 'lisbon',
   name: 'Renting an e-scooter in Lisbon',
-  title: 'Lisbon e-scooters 2026: Lime, Bolt, Bird, rules and the ban',
-  description: 'Lisbon voted on 21 October 2026 to ban shared e-scooters, likely gone by the end of January 2027. Until then: Lime, Bolt or Bird, no-go zones, hotspot parking.',
-  headline: 'E-scooters in Lisbon: Lime, Bolt and Bird, the no-go zones, and why your ride ends only at a hotspot',
-  lede: 'You can rent an e-scooter in Lisbon from Lime, Bolt or Bird in their apps, which show the price before you unlock. Shared scooters are capped at 20 km/h, banned from pavements, bus lanes, parks and big squares such as Praça do Comércio and Rossio, and a ride can only end at a designated parking spot, a “hotspot”. Free minutes with the Navegante pass are for Lisbon residents only; visitors pay the app price, or ride Gira bikes for €2 a day. On 21 October 2026 the city council voted to end shared e-scooters, which it expects gone by the end of January 2027.',
+  title: 'Lisbon e-scooters 2026: Lime, Bolt, rules and the ban',
+  description: 'Lisbon voted on 21 October 2026 to ban shared e-scooters, likely gone by the end of January 2027. Until then: Lime or Bolt, no-go zones, hotspot parking.',
+  headline: 'E-scooters in Lisbon: Lime and Bolt, the no-go zones, and why your ride ends only at a hotspot',
+  lede: 'You can rent an e-scooter in Lisbon from Lime or Bolt in their apps, which show the price before you unlock. Shared scooters are capped at 20 km/h, banned from pavements, bus lanes, parks and big squares such as Praça do Comércio and Rossio, and a ride can only end at a designated parking spot, a “hotspot”. Free minutes with the Navegante pass are for Lisbon residents only; visitors pay the app price, or ride Gira bikes for €2 a day. On 21 October 2026 the city council voted to end shared e-scooters, which it expects gone by the end of January 2027.',
   published: '2026-10-13',
-  updated: '2026-12-06',
+  updated: '2026-12-22',
   city: 'pt:Lisboa',
   sections: [
     {
       heading: 'Which e-scooters can you rent in Lisbon?',
       blocks: [
-        'As of October 2026, three operators run shared e-scooters in Lisbon: **Lime**, **Bolt** and **Bird**. Lime also rents e-bikes. LINK, still listed in older guides, has left Portugal.',
+        'As of December 2026, two operators run shared e-scooters in Lisbon: **Lime** and **Bolt**. Lime also rents e-bikes. **Bird** no longer lists any Portuguese city on its website, and its open data has shown no scooters in Lisbon since 8 December. LINK, still listed in older guides, has left Portugal.',
         'Lisbon has no bylaw for them. Since 9 January 2023 the rules have come from a collaboration agreement between the city council and the operators, amended in June 2025, which the council voted on 21 October 2026 to end. The agreement also caps each operator’s fleet by season: up to 1,750 vehicles from 1 April to 31 October and 1,500 from 1 November to 31 March.',
         'The [map of Lisbon](map:pt:Lisboa) shows the scooters free to rent now, from every operator, with each one’s battery or range.',
       ],
@@ -32,12 +32,11 @@ const guide: Guide = {
             rows: [
               ['Bolt', 'A small fee', 'From €0.15 (Bolt’s rate for Portugal)', 'Unlimited unlocks from €0.99 a month; weekly and monthly passes'],
               ['Lime', 'In the app', 'In the app', '–'],
-              ['Bird', 'In the app', 'In the app', '–'],
             ],
           },
         },
         'At certain hours Bolt may ask you to pass a reaction test before you unlock. New to shared scooters? See [how to rent an e-scooter](guide:how-to-rent).',
-        '**Free minutes for residents.** If you live in Lisbon and hold a monthly Navegante transport pass, the scooters are free for up to 200 minutes a month, and only the first 10 minutes of a ride are free. Lime gives 66 of those minutes a month: you sign up at [navegante.li.me](https://navegante.li.me/) with your pass and Portuguese tax number. Visitors can’t use it.',
+        '**Free minutes for residents.** If you live in Lisbon and hold a monthly Navegante transport pass, the scooters are free for up to 66 minutes a month with each operator, and only the first 10 minutes of a ride are free. Lime gives 66 minutes a month: you sign up at [navegante.li.me](https://navegante.li.me/) with your pass and Portuguese tax number. Visitors can’t use it.',
       ],
     },
     {
@@ -54,7 +53,7 @@ const guide: Guide = {
             'tunnels, viaducts and road bridges.',
           ],
         },
-        'Geofencing enforces this: in these zones the app stops you riding or ending your ride. Each app shows the zones on its map, and the [map of Lisbon](map:pt:Lisboa) draws Bird’s no-parking zones when you zoom in.',
+        'Geofencing enforces this: in these zones the app stops you riding or ending your ride. Each app shows the zones on its map.',
       ],
     },
     {
@@ -62,7 +61,7 @@ const guide: Guide = {
       blocks: [
         'A ride can only end at a hotspot, a designated parking spot marked in the app. Parking is banned at Metro entrances, bus and tram stops, crossings, taxi ranks and monument entrances.',
         { note: 'If the app won’t let you end your ride, you are outside a hotspot or in a no-parking zone. Move to the nearest spot the app shows: since the ride can only end there, you keep paying by the minute until you get there.' },
-        'The municipal police and EMEL, the city’s parking company, can remove badly parked scooters: in 2025 the police removed 5,505 scooters and bicycles, about 15 a day. The operator pays, but the agreement requires operators to set penalties for bad parking and riding in their terms, and Bird passes fines and pound fees on to the rider.',
+        'The municipal police and EMEL, the city’s parking company, can remove badly parked scooters: in 2025 the police removed 5,505 scooters and bicycles, about 15 a day. The operator pays, but the agreement requires operators to set penalties for bad parking and riding in their terms, and Bolt passes fines and impound fees on to the rider.',
         'At the big stations, end the ride at a hotspot outside the station area and walk in.',
       ],
     },
@@ -95,8 +94,8 @@ const guide: Guide = {
           list: [
             '**Hills and calçada.** Lisbon is steep and climbs are slow at 20 km/h. The black-and-white stone paving of the old town, the calçada portuguesa, is slippery when wet: slow down in the rain.',
             '**Tram rails.** Cross the rails of the 28 and the other tram lines as close to a right angle as you can: small wheels catch in the groove.',
-            '**Airport.** Bird has hotspots by Terminal 1, on Rua Interior ao Aeroporto da Portela; on 13 October 2026 it had none near Terminal 2.',
-            '**Ferries to Cacilhas.** The TTSL ferries take scooters only as hand luggage, so a shared one can’t board. End your ride near Cais do Sodré, cross to Cacilhas and look for Lime or Bird on the [map of Almada](map:pt:Almada). The 25 de Abril and Vasco da Gama bridges carry motorways and are off limits.',
+            '**Airport.** Before you ride there, check in Lime’s or Bolt’s app that there is a hotspot by your terminal: without one, you can’t end the ride.',
+            '**Ferries to Cacilhas.** The TTSL ferries take scooters only as hand luggage, so a shared one can’t board. End your ride near Cais do Sodré, cross to Cacilhas and look for Lime on the [map of Almada](map:pt:Almada). The 25 de Abril and Vasco da Gama bridges carry motorways and are off limits.',
             '**Metro and trains.** The Metro and CP’s urban trains take scooters on board, but a shared one’s ride can only end at a hotspot: end it near the station and walk in.',
             '**Beyond the city.** Bolt and Lime (since 2024) also run in neighbouring [Oeiras](map:pt:Oeiras), where Lisbon’s agreement and its free minutes don’t apply. Cascais has had no shared scooters since Bird’s service there was suspended on 1 December 2026. Heading north? See [e-scooters in Porto](guide:porto).',
           ],
@@ -151,11 +150,11 @@ const guide: Guide = {
     },
     {
       question: 'How much does a Lime scooter cost in Lisbon?',
-      answer: 'Lime’s and Bird’s apps show the unlock fee and price per minute before you unlock. Bolt advertises minutes from €0.15 across Portugal, plus a small unlock fee.',
+      answer: 'Lime’s app shows the unlock fee and price per minute before you unlock. Bolt advertises minutes from €0.15 across Portugal, plus a small unlock fee.',
     },
     {
       question: 'Can I ride an e-scooter from Lisbon airport?',
-      answer: 'Yes, from Terminal 1, where Bird has hotspots. There was no Bird hotspot near Terminal 2, and with a suitcase the Metro red line is easier.',
+      answer: 'Only if Lime’s or Bolt’s app shows a scooter near your terminal; Bird, which had hotspots by Terminal 1, no longer has scooters in Lisbon. With a suitcase the Metro red line is easier.',
     },
     {
       question: 'Why won’t the app let me end my ride?',
@@ -181,8 +180,9 @@ const guide: Guide = {
     { title: 'Lisboa para Pessoas: free e-scooter rides with the Navegante pass and the 2025 no-go zones, 26 November 2025 (Portuguese)', url: 'https://lisboaparapessoas.pt/2025/11/26/lisboa-trotinetas-navegante-viagens-gratuitas/' },
     { title: 'Correio da Manhã: Lisbon council clears “obsolete bicycles” from public space, 2 February 2026 (Portuguese)', url: 'https://www.cmjornal.pt/sociedade/detalhe/camara-de-lisboa-promove-retirada-de-bicicletas-obsoletas-do-espaco-publico' },
     { title: 'Echo Boomer: the Navegante pass gives 200 minutes of e-scooter riding a month, 26 June 2025 (Portuguese)', url: 'https://echoboomer.pt/passe-navegante-200-minutos-trotinete-mes-lisboa/' },
-    { title: 'Bird: rental agreement for Portugal (8 December 2021, Portuguese)', url: 'https://bird.co/rental-agreements/portugal-pt/' },
-    { title: 'Bird: Lisbon hotspots (GBFS open data, read on 4 November 2026)', url: 'https://mds.bird.co/gbfs/v2/public/lisbon/station_information.json' },
+    { title: 'Bird: city list on its website, with none in Portugal (22 December 2026)', url: 'https://bird.co/' },
+    { title: 'Bird: Lisbon open data, with no scooters (GBFS, 22 December 2026)', url: 'https://mds.bird.co/gbfs/v2/public/lisbon/free_bike_status.json' },
+    { title: 'Bolt: terms for e-vehicles in Portugal (15 September 2024, Portuguese)', url: 'https://bolt.eu/pt-pt/legal/micromobility/new-terms-for-e-vehicles/' },
     { title: 'Bolt: scooter rentals in Portugal (Portuguese)', url: 'https://bolt.eu/pt-pt/scooters/' },
     { title: 'Gira: passes and prices (Portuguese)', url: 'https://www.gira-bicicletasdelisboa.pt/passes-e-tarifarios/' },
     { title: 'TTSL: bikes and scooters on the Lisbon ferries (Portuguese)', url: 'https://ttsl.pt/passageiros/utilizacao-do-transporte-fluvial/' },

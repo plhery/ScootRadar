@@ -5,12 +5,12 @@ const guide: Guide = {
   slug: 'e-scooters-fayetteville',
   topic: 'fayetteville',
   name: 'E-scooters in Fayetteville, Arkansas',
-  title: 'E-scooters in Fayetteville, AR: Veo, Spin, prices, rules',
-  description: 'E-scooters in Fayetteville, AR: Veo at $1 + $0.38 a minute (November 2026) and Spin, how to rent, the sidewalk and trail rules, parking on campus.',
-  headline: 'E-scooters in Fayetteville, Arkansas: Veo and Spin, what a ride costs, and where to ride and park',
-  lede: 'E-scooters in Fayetteville are rented from Veo and Spin, the two operators the University of Arkansas names for the city and its campus: get the Veo or Spin app and scan the scooter’s QR code to unlock it. As of November 2026 Veo charges $1 to unlock plus $0.38 a minute, plus tax, so 10 minutes cost $4.80; Spin’s app shows its price before you unlock. Arkansas law holds e-scooters to 15 mph and riders to 16 or over, Spin requires 18, and no one may ride on a sidewalk that abuts a building. On the University of Arkansas campus, leave a scooter only near a bike rack or in a marked corral.',
+  title: 'E-scooters in Fayetteville, AR 2026: Veo, prices, rules',
+  description: 'E-scooters in Fayetteville, AR: Veo at $1 + $0.38 a minute (November 2026), Spin’s fleet empty, how to rent, the sidewalk and trail rules, campus parking.',
+  headline: 'E-scooters in Fayetteville, Arkansas: Veo, what a ride costs, and where to ride and park',
+  lede: 'E-scooters in Fayetteville are rented from Veo: get the Veo app and scan the scooter’s QR code to unlock it. Spin, the other operator the University of Arkansas names for the city and its campus, listed no scooter here on 22 December 2026. As of November 2026 Veo charges $1 to unlock plus $0.38 a minute, plus tax, so 10 minutes cost $4.80. Arkansas law holds e-scooters to 15 mph and riders to 16 or over, and no one may ride on a sidewalk that abuts a building. On the University of Arkansas campus, leave a scooter only near a bike rack or in a marked corral.',
   published: '2026-10-26',
-  updated: '2026-11-07',
+  updated: '2026-12-22',
   city: 'us:ar:Fayetteville',
   sections: [
     {
@@ -19,18 +19,18 @@ const guide: Guide = {
         'Fayetteville has allowed shared e-scooters since November 2019, under Chapter 75 of the City Code, passed on 16 July 2019. Each operator needs a City permit, which runs for six months. A City permit doesn’t cover the University of Arkansas campus, where the University’s approval is needed too.',
         {
           list: [
-            '**Spin** started in November 2019 with 250 scooters, and has belonged to Bird since September 2023. It still trades as Spin, though its open data names Bird Rides as the operator and links the Bird app.',
+            '**Spin** started in November 2019 with 250 scooters, and has belonged to Bird since September 2023. Its fleet emptied around 1 December 2026, and its open data listed no scooter on 22 December: don’t count on it. The University’s page still names it, but Spin has left other cities as its owner sells its North American markets to Bolt.',
             '**Veo** ran 440 bikes from autumn 2018 and added 250 e-scooters in March 2020, University news reported.',
             '**Fleet size.** The City first allowed 500 shared scooters. By December 2020 the two operators had 1,000 between them, City staff told the Council, and since January 2021 the City may let an operator add up to 250 at each renewal.',
           ],
         },
-        'On the evening of Sunday 25 October 2026 the [Fayetteville map](map:us:ar:Fayetteville) showed about 860 scooters, roughly 650 Veo and 210 Spin: what stood there at that moment, not the fleets. An hour later about 240 stood on the University of Arkansas campus.',
+        'On the evening of Sunday 25 October 2026 the [Fayetteville map](map:us:ar:Fayetteville) showed roughly 650 Veo scooters: what stood there at that moment, not the fleet.',
         '**Veo rents more than stand-up scooters.** On 26 October Veo’s open data listed about 220 vehicles it classes as electric bikes, besides about 660 stand-up scooters: open the Veo app to find one.',
-        '**First ride?** Get the Veo or Spin app and scan the scooter’s QR code. See [how to rent an e-scooter](guide:how-to-rent).',
+        '**First ride?** Get the Veo app and scan the scooter’s QR code. See [how to rent an e-scooter](guide:how-to-rent).',
       ],
     },
     {
-      heading: 'How much does a Veo or Spin scooter cost in Fayetteville?',
+      heading: 'How much does a Veo scooter cost in Fayetteville?',
       blocks: [
         'Since January 2021 the City Code has required every price an operator charges, promotions included, to be approved by the City. Veo’s open data gives its rates, the same for its scooters and e-bikes.',
         {
@@ -57,7 +57,7 @@ const guide: Guide = {
             caption: 'E-scooter rules in Fayetteville, and who sets them (as published by 26 October 2026)',
             head: ['Rule', 'What applies', 'Set by'],
             rows: [
-              ['Age', '16 or over; Spin requires 18. Check Veo’s terms in its app', 'Ark. Code § 27-51-1903; Spin'],
+              ['Age', '16 or over. Check Veo’s terms in its app', 'Ark. Code § 27-51-1903'],
               ['Insurance', 'The operators must carry it', 'Ark. Code § 27-51-1904'],
               ['Helmet', 'Not required by the state’s scooter law, but the University strongly recommends one', 'Act 1015 of 2019; University'],
               ['Speed', '15 mph at most; shared scooters slow to 6 mph in slow zones, such as the campus core', 'Ark. Code § 27-51-1903; University'],
@@ -66,7 +66,6 @@ const guide: Guide = {
               ['Crosswalks', 'Yield to cars and people walking; to have a pedestrian’s rights, get off and walk', 'City rule as the University sets it out'],
               ['Phone and headphones', 'No phone, headphones or earbuds while riding', 'University'],
               ['Hands', 'Carry nothing that stops you keeping one hand on the handlebars', 'City rule as the University sets it out'],
-              ['Passengers and alcohol', 'Only the renter may ride, and never while impaired', 'Spin’s terms'],
             ],
           },
         },
@@ -76,7 +75,7 @@ const guide: Guide = {
     {
       heading: 'Where you can ride a shared scooter in Fayetteville',
       blocks: [
-        'Each app draws its own service area. Spin’s open data also marks 18 no-ride zones, most of them small and seven on the campus, where its terms say a scooter can be slowed to 0 mph. Zoomed in to the streets, the map draws Spin’s no-ride and no-parking zones; Veo’s zones are in its app, so check it before you set off.',
+        'Veo’s service area and zones are in its app, so check it before you set off.',
         {
           list: [
             '**Streets and bike lanes.** Keep to the right-hand lane, as far right as is safe; you may move out to pass, turn left or avoid a hazard. Where a bike lane runs, you may ride in it.',
@@ -89,7 +88,7 @@ const guide: Guide = {
       ],
     },
     {
-      heading: 'Parking a Veo or Spin scooter in Fayetteville',
+      heading: 'Parking a Veo scooter in Fayetteville',
       blocks: [
         'The University’s regulations set out the parking rules, which match the City’s:',
         {
@@ -106,10 +105,10 @@ const guide: Guide = {
     {
       heading: 'Scooters at the University of Arkansas, on the buses and beyond',
       blocks: [
-        'Spin and Veo both run on the campus, under the University’s own rules: leave a scooter only near a bike rack or in a designated area, such as the marked corrals the apps show, and never on a street or in a parking lot without the University’s permission. This forced parking began as a pilot in spring 2022. Spin’s open data marks most of the central campus, about 0.6 square miles, as a zone you may ride through but not park in.',
+        'Veo runs on the campus too, under the University’s own rules: leave a scooter only near a bike rack or in a designated area, such as the marked corrals the apps show, and never on a street or in a parking lot without the University’s permission. This forced parking began as a pilot in spring 2022.',
         { note: '**Don’t take a shared scooter onto a bus.** Ozark Regional Transit’s conduct policy of April 2026 bars “the boarding, operating, riding or other use of any wheeled transportation device” in its buses and facilities, mobility devices aside. Razorback Transit’s rider guide bars any object too large to fit between the seats or that blocks the aisle. End your ride before you board.' },
         'Both bus networks are fare-free: ORT’s fixed routes cost “$0 Fare for now”, and anyone may ride Razorback Transit, on the campus and around town, free. The [Fayetteville map](map:us:ar:Fayetteville) shows the scooters nearest your stop.',
-        'Farther afield, the map shows Veo in [Norman](map:us:ok:Norman) and Spin in [Stillwater](map:us:ok:Stillwater), Oklahoma. Columbus, Ohio, has both operators too: see [e-scooters in Columbus](guide:columbus).',
+        'Farther afield, the map shows Veo in [Norman](map:us:ok:Norman), Oklahoma. Columbus, Ohio, has Veo and Spin: see [e-scooters in Columbus](guide:columbus).',
       ],
     },
     {
@@ -137,7 +136,7 @@ const guide: Guide = {
     },
     {
       question: 'How old do you have to be to ride an e-scooter in Fayetteville?',
-      answer: '16, under Arkansas law. Spin requires riders to be 18; check Veo’s terms in its app. The state’s scooter law doesn’t require a helmet, but the University strongly recommends one.',
+      answer: '16, under Arkansas law; check Veo’s terms in its app. The state’s scooter law doesn’t require a helmet, but the University strongly recommends one.',
     },
     {
       question: 'Can you ride a scooter on the Razorback Greenway?',
@@ -169,7 +168,6 @@ const guide: Guide = {
     { title: 'Razorback Greenway: about the trail', url: 'https://razorbackgreenway.org/about/' },
     { title: 'Veo: Fayetteville open data (GBFS)', url: 'https://cluster-prod.veoride.com/api/shares/name/fay/gbfs' },
     { title: 'Spin: Fayetteville open data (GBFS)', url: 'https://gbfs.spin.pm/api/gbfs/v2_3/fayetteville/gbfs' },
-    { title: 'Spin: US terms of use, updated 23 March 2024', url: 'https://www.spin.app/policies/terms-us' },
     { title: 'Spin: Spin joins Bird, September 2023', url: 'https://www.spin.app/blog-posts/spin-joins-bird-will-continue-to-operate-as-independent-subsidiary-under-spin-brand' },
   ],
 };

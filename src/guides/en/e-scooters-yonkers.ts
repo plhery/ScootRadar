@@ -5,28 +5,27 @@ const guide: Guide = {
   slug: 'e-scooters-yonkers',
   topic: 'yonkers',
   name: 'E-scooters in Yonkers, New York',
-  title: 'E-scooters in Yonkers 2026: Bird scooters and NY rules',
-  description: 'E-scooters in Yonkers: renting Bird, the City’s own 2025 scooter code and New York’s rules on age, helmets, 15 mph, sidewalks, trails and parking.',
-  headline: 'E-scooters in Yonkers: renting a Bird scooter, New York’s rules, and where you can ride',
-  lede: 'E-scooters in Yonkers come from Bird, which began New York State’s first shared e-scooter pilot here in August 2020 and still rents in October 2026. The Bird app shows the price before you unlock. State law and the City’s own code, adopted in February 2025, set the rules: 16 or older (18 for Bird, the City said in 2020), a helmet at 16 and 17, 15 mph at most, bike lanes and streets posted at 30 mph or less, and never the sidewalk.',
+  title: 'E-scooters in Yonkers 2026: Bird’s end and NY rules',
+  description: 'E-scooters in Yonkers: Bird’s have all but gone and no one else rents here. The City’s 2025 scooter code and New York’s rules on age, helmets and trails.',
+  headline: 'E-scooters in Yonkers: Bird’s have all but gone, New York’s rules, and where you can ride',
+  lede: 'Don’t count on renting an e-scooter in Yonkers now. Bird, which began New York State’s first shared e-scooter pilot here in August 2020, has all but gone: the map showed one of its scooters on 22 December 2026, against about 780 on 29 October, and no other company rents here. On your own scooter, state law and the City’s own code, adopted in February 2025, set the rules: 16 or older, a helmet at 16 and 17, 15 mph at most, bike lanes and streets posted at 30 mph or less, and never the sidewalk.',
   published: '2026-10-29',
-  updated: '2026-10-29',
+  updated: '2026-12-22',
   city: 'us:ny:Yonkers',
   sections: [
     {
       heading: 'Electric scooter rental in Yonkers: who runs it?',
       blocks: [
         '**Bird** has rented scooters in Yonkers since August 2020. On 31 July 2020 Mayor Mike Spano named it the City’s partner for a one-year pilot, the first in New York State: Bird would start with up to 200 scooters in southwest Yonkers, the Downtown-Waterfront area included, with room for up to 500 if riders wanted them. In June 2023 the Yonkers Times, reporting on the City’s Climate Action Plan, wrote that Yonkers “currently hosts” the state’s first dockless shared e-scooter programme.',
-        'Bird was still renting here in October 2026, across almost the whole city rather than just the southwest.',
-        'At 1:05 p.m. on Thursday 29 October 2026 the [Yonkers map](map:us:ny:Yonkers) showed about 780 Bird scooters as last counted, so some may have moved since: the map’s count, not Bird’s fleet.',
-        'The map also shows 11 or 12 Lime scooters standing in Yonkers just north of the Bronx line. **First ride?** See [how to rent an e-scooter](guide:how-to-rent).',
+        'Bird was still renting here in October 2026, across almost the whole city: on 29 October the [Yonkers map](map:us:ny:Yonkers) showed about 780 of its scooters. Early in December Bird pulled out of dozens of markets, New York City among them, TechCrunch reported, and in Yonkers the map showed four of its scooters from the 7th and one on the 22nd.',
+        'On 29 October the map also showed 11 or 12 Lime scooters standing in Yonkers just north of the Bronx line. **Renting elsewhere?** See [how to rent an e-scooter](guide:how-to-rent).',
       ],
     },
     {
-      heading: 'How much does a Bird scooter cost in Yonkers?',
+      heading: 'How much did a Bird scooter cost in Yonkers?',
       blocks: [
-        'The Bird app shows your price before you unlock. When the pilot was announced in July 2020, the City gave Bird’s price as $1 to start and 30 cents a minute; the Yonkers Times repeated it in August 2021.',
-        '**Low-income plan.** In 2020 Bird offered unlimited 30-minute rides for $5 a month to anyone enrolled in, or eligible for, a state or federal assistance programme, the City said. Check in the app whether it still does.',
+        'When the pilot was announced in July 2020, the City gave Bird’s price as $1 to start and 30 cents a minute; the Yonkers Times repeated it in August 2021.',
+        '**Low-income plan.** In 2020 Bird offered unlimited 30-minute rides for $5 a month to anyone enrolled in, or eligible for, a state or federal assistance programme, the City said.',
         '**Age.** In 2020 the City set the minimum age for Bird riders in Yonkers at 18, above the state’s 16.',
       ],
     },
@@ -39,7 +38,7 @@ const guide: Guide = {
             caption: 'E-scooter rules in Yonkers on 29 October 2026, and who sets them',
             head: ['Rule', 'What applies', 'Set by'],
             rows: [
-              ['Age', '16 for any e-scooter; 18 for Bird, the City said in 2020', 'VTL § 1282; City of Yonkers'],
+              ['Age', '16 for any e-scooter', 'VTL § 1282'],
               ['Helmet', 'Required at 16 and 17, with a civil fine of up to $50; recommended for everyone', 'VTL § 1286; Governor’s Traffic Safety Committee'],
               ['Speed', '15 mph at most, and no faster than is safe for the conditions', 'VTL § 1282; City Code § 109-71'],
               ['Where to ride', 'Bike lanes and streets posted at 30 mph or less; on a faster road, only its marked bike lane. Use the bike lane where there is one, otherwise keep near the right-hand curb, in single file, and with the traffic unless a bike lane is marked otherwise', 'VTL §§ 1282 and 1284; City Code § 109-71'],
@@ -64,23 +63,22 @@ const guide: Guide = {
         '**Parks, greenways and trails: only where posted.** State law keeps e-scooters off public land other than streets, greenways included, unless a state agency, or the city, town or village in charge, has designated it for them and posted it. Yonkers’ code adds that you may ride a multiuse path only where it is posted for that, and never on public landscaping.',
         {
           list: [
-            '**Untermyer Gardens**, 945 North Broadway: free and open daily from 9 a.m. Its rules say no bicycles or recreational scooters; you may chain a bike to the rack at the entrance. End your Bird ride on the street outside.',
+            '**Untermyer Gardens**, 945 North Broadway: free and open daily from 9 a.m. Its rules say no bicycles or recreational scooters; you may chain a bike to the rack at the entrance.',
             '**The South County Trailway**: motorized and battery-powered vehicles may not use the County’s paved bike paths and trailways, which are for cyclists, joggers and walkers, Westchester County Police said in August 2024 when they patrolled it (Yonkers Times).',
             '**The Old Croton Aqueduct trail**, a State Historic Park running from Van Cortlandt Park, on the Yonkers–Bronx line, north to the Croton Dam: ride it only where it is posted for e-scooters.',
-            '**The Hudson waterfront**: ride the streets, not the riverside paths, and park on the street.',
+            '**The Hudson waterfront**: ride the streets, not the riverside paths.',
           ],
         },
       ],
     },
     {
-      heading: 'Where to park a Bird scooter in Yonkers',
+      heading: 'Where to park a scooter in Yonkers',
       blocks: [
-        'Yonkers’ code lets you park in marked bike or scooter parking, in the sidewalk’s furnishings zone beside the curb, or anywhere no rule or sign forbids. In 2020 the City asked Bird riders to park along the side of a sidewalk or on the street next to an unmarked curb, and to photograph the scooter in the app.',
+        'Yonkers’ code lets you park in marked bike or scooter parking, in the sidewalk’s furnishings zone beside the curb, or anywhere no rule or sign forbids.',
         {
           list: [
             '**Never** leave it lying on its side on or beside a sidewalk or multiuse path, or park it on a multiuse path, in the walkway or on any part of a curb ramp.',
             '**Keep clear** of no-parking zones, bus and other transit stops (unless at a bike rack there), and loading, commercial and valet zones, and stay off private property without permission.',
-            '**Find one**: the [Yonkers map](map:us:ny:Yonkers) shows the nearest Bird scooter and the walk to it.',
           ],
         },
       ],
@@ -88,8 +86,8 @@ const guide: Guide = {
     {
       heading: 'Metro-North and riding into the Bronx',
       blocks: [
-        '**Metro-North.** The Hudson Line’s Yonkers and Ludlow stations are handy places to end a ride: leave the scooter on the street nearby, clear of the entrance. For your own scooter, check Metro-North’s rules before you board.',
-        '**The Bronx.** In January 2021 Mayor Spano wrote that, for the moment, shared e-scooters were permitted only within Yonkers’ city limits. Bird’s Yonkers area still stops at the Bronx line, so end your ride in Yonkers. Over the line, New York City’s own programme runs in the East Bronx and eastern Queens with Bird, Lime and Veo, under its own rules: see [e-scooters in New York City](guide:new-york) and the [Bronx map](map:us:ny:Bronx).',
+        '**Metro-North.** The Hudson Line stops at Yonkers and Ludlow. For your own scooter, check Metro-North’s rules before you board.',
+        '**The Bronx.** In January 2021 Mayor Spano wrote that, for the moment, shared e-scooters were permitted only within Yonkers’ city limits. Over the line, New York City’s own programme runs in the East Bronx and eastern Queens with Lime and Veo, under its own rules: see [e-scooters in New York City](guide:new-york) and the [Bronx map](map:us:ny:Bronx).',
       ],
     },
     {
@@ -109,11 +107,11 @@ const guide: Guide = {
   faq: [
     {
       question: 'Which scooter companies operate in Yonkers?',
-      answer: 'Bird, which the City chose for its pilot in 2020 and which still rents here in October 2026. Find one on the [Yonkers map](map:us:ny:Yonkers).',
+      answer: 'None you can count on now. Bird, which the City chose for its pilot in 2020, had about 780 scooters on the [Yonkers map](map:us:ny:Yonkers) on 29 October 2026 and one on 22 December, after leaving New York City early that month. No other company rents scooters here.',
     },
     {
-      question: 'How much does a Bird scooter cost in Yonkers?',
-      answer: 'The Bird app shows your price before you unlock. In 2020 the City gave it as $1 to start and 30 cents a minute, with a $5-a-month plan of unlimited 30-minute rides for anyone on state or federal assistance.',
+      question: 'How much did a Bird scooter cost in Yonkers?',
+      answer: 'In 2020 the City gave the price as $1 to start and 30 cents a minute, with a $5-a-month plan of unlimited 30-minute rides for anyone on state or federal assistance.',
     },
     {
       question: 'Can you ride an e-scooter on the sidewalk in Yonkers?',
@@ -121,11 +119,11 @@ const guide: Guide = {
     },
     {
       question: 'Do you need a helmet to ride a scooter in New York?',
-      answer: 'Only at 16 and 17, under state law, with a civil fine of up to $50; for everyone else it is recommended. Under-16s may not ride at all, and the City set 18 for Bird riders in 2020.',
+      answer: 'Only at 16 and 17, under state law, with a civil fine of up to $50; for everyone else it is recommended. Under-16s may not ride at all.',
     },
     {
-      question: 'Can I ride a Bird scooter from Yonkers into the Bronx?',
-      answer: 'End your ride in Yonkers: Bird’s Yonkers area stops at the city line. New York City runs its own programme in the East Bronx and eastern Queens, with its own rules and a minimum age of 18.',
+      question: 'Where can you rent an e-scooter near Yonkers?',
+      answer: 'Over the city line in the Bronx: New York City runs its own programme in the East Bronx and eastern Queens with Lime and Veo, with its own rules and a minimum age of 18.',
     },
   ],
   sources: [
@@ -136,6 +134,7 @@ const guide: Guide = {
     { title: 'Yonkers Times: City of Yonkers Climate Action Plan, 19 June 2023', url: 'https://yonkerstimes.com/mayor-spano-releases-city-of-yonkers-climate-action-plan-with-zero-emissions-goal-for-2050/' },
     { title: 'Yonkers Times: Westchester County Police on trailways, 18 August 2024', url: 'https://yonkerstimes.com/westchester-county-police-crack-down-on-illegal-scooters-and-mopeds/' },
     { title: 'Yonkers Times: E-bike complaints to Yorktown Police on the rise, 21 October 2026', url: 'https://yonkerstimes.com/e-bike-complaints-to-yorktown-police-on-the-rise/' },
+    { title: 'TechCrunch: Uber rival Bolt to acquire Bird and Spin assets, 2 December 2026', url: 'https://techcrunch.com/2026/12/02/uber-rival-bolt-to-acquire-bird-and-spin-assets-in-north-america-expansion/' },
     { title: 'New York State: 2020 budget law adding the VTL’s e-scooter rules, §§ 114-e and 1280–1289 (S7508-B, Part XX)', url: 'https://nyassembly.gov/leg/?default_fld=&leg_video=&bn=S07508&term=2019&Summary=Y&Text=Y' },
     { title: 'New York State DMV: Electric scooters and bicycles', url: 'https://dmv.ny.gov/registration/electric-scooters-and-bicycles-and-other-unregistered-vehicles' },
     { title: 'New York State Governor’s Traffic Safety Committee: Micromobility', url: 'https://trafficsafety.ny.gov/micromobility' },

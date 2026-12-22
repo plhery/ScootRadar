@@ -6,23 +6,23 @@ const guide: Guide = {
   topic: 'basel',
   name: 'E-Trottinett Basel: Anbieter, Preise, Zonen',
   title: 'E-Trottinett Basel mieten 2026: Apps, Preise, Sperrzonen',
-  description: 'E-Trottinett in Basel mieten: sechs Apps, wer am günstigsten ist, wo das Trotti in der Altstadt stoppt, warum du am Rhein nicht parkierst, was an Anlässen gilt.',
+  description: 'E-Trottinett in Basel mieten: fünf Apps, wer am günstigsten ist, wo das Trotti in der Altstadt stoppt, warum du am Rhein nicht parkierst, was an Anlässen gilt.',
   headline: 'E-Trottinett Basel: Anbieter, Preise, Sperrzonen und Parkieren am Rhein',
-  lede: 'Ein E-Trottinett in Basel mietest du in der App von Lime, Voi, Dott, Bird, Bolt oder Hopp: QR-Code scannen, entsperren und auf dem Velostreifen losfahren. Am günstigsten sind Dott und Voi mit CHF 1.– fürs Entsperren plus 39 Rappen pro Minute: Zehn Minuten kosten dort CHF 4.90, bei Bolt und Hopp CHF 5.50 (Stand November 2026). In der Altstadt, etwa auf dem Marktplatz oder in der Freien Strasse, bremst das Trotti bis zum Stillstand, und auf den Rheinbrücken kannst du die Fahrt nicht beenden. Nach Deutschland, nach Frankreich und an den EuroAirport kommst du damit nicht.',
+  lede: 'Ein E-Trottinett in Basel mietest du in der App von Lime, Voi, Dott, Bolt oder Hopp: QR-Code scannen, entsperren und auf dem Velostreifen losfahren. Am günstigsten sind Dott und Voi mit CHF 1.– fürs Entsperren plus 39 Rappen pro Minute: Zehn Minuten kosten dort CHF 4.90, bei Bolt und Hopp CHF 5.50 (Stand November 2026). In der Altstadt, etwa auf dem Marktplatz oder in der Freien Strasse, bremst das Trotti bis zum Stillstand, und auf den Rheinbrücken kannst du die Fahrt nicht beenden. Nach Deutschland, nach Frankreich und an den EuroAirport kommst du damit nicht.',
   published: '2026-10-12',
-  updated: '2026-10-23',
+  updated: '2026-12-22',
   city: 'ch:basel',
   sections: [
     {
       heading: 'Welche E-Trottinett-Anbieter gibt es in Basel?',
       blocks: [
-        'In Basel mietest du E-Trottinette von sechs Marken: Lime, Voi, Dott (früher Tier), Bird, Bolt und seit dem 17. März 2026 auch Hopp.',
+        'In Basel mietest du E-Trottinette von fünf Marken: Lime, Voi, Dott (früher Tier), Bolt und seit dem 17. März 2026 auch Hopp. Bird, die sechste, zieht sich zurück: Auf ihrer Website steht keine Schweizer Stadt mehr, und am 22. Dezember 2026 meldeten ihre offenen Daten in Basel noch zwei Trottis.',
         'Eine Bewilligung braucht in Basel kein Anbieter, und Gebühren zahlt keiner. Seit Oktober 2025 muss sich aber jeder an die Nutzungsordnung des Kantons halten: im Monatsmittel höchstens **200 Velos oder Trottis pro Anbieter** auf öffentlichem Grund der Stadt und ein Foto des parkierten Trottis am Ende jeder Fahrt. Wer die Regeln wiederholt bricht, riskiert, dass der Kanton die ganze Flotte vom öffentlichen Grund verbannt.',
         'Am Morgen des 12. Oktober 2026 zeigte die [Karte rund um Basel](map:ch:basel) etwa 1300 Fahrzeuge von Lime, Voi, Dott, Bird und Bolt, Riehen und die Vororte eingerechnet; dazu kamen rund 220 von Hopp. So kommst du zu deinem Trotti:',
         {
           steps: [
             'Das nächste Trotti auf der [Live-Karte von Basel](map:ch:basel) suchen und die App des Anbieters öffnen.',
-            'Registrieren und eine Kredit- oder Debitkarte hinterlegen. Lime, Voi, Dott, Bird und Bolt verlangen laut ihren Schweizer Bedingungen, dass du mindestens 18 bist.',
+            'Registrieren und eine Kredit- oder Debitkarte hinterlegen. Lime, Voi, Dott und Bolt verlangen laut ihren Schweizer Bedingungen, dass du mindestens 18 bist.',
             'QR-Code scannen und losfahren. Am Ziel dort parkieren, wo die App es zulässt, und das Foto machen: Ohne Foto endet in Basel keine Fahrt. Jeden Schritt im Detail erklärt der Ratgeber [E-Scooter mieten](guide:how-to-rent).',
           ],
         },
@@ -115,7 +115,7 @@ const guide: Guide = {
       blocks: [
         {
           list: [
-            '**Ab 18** bei Lime, Voi, Dott, Bird und Bolt; bei Hopp prüfst du es in der App. Gesetzlich gilt: ab 16 ohne Führerausweis, mit 14 und 15 mit Ausweis der Kategorie M.',
+            '**Ab 18** bei Lime, Voi, Dott und Bolt; bei Hopp prüfst du es in der App. Gesetzlich gilt: ab 16 ohne Führerausweis, mit 14 und 15 mit Ausweis der Kategorie M.',
             '**Velostreifen oder Veloweg**, wo es einen gibt, sonst die Strasse. **Nie aufs Trottoir**: CHF 40.– Busse.',
             '**In der Fussgängerzone schieben**, sonst CHF 30.–.',
             '**Nur eine Person**, niemand fährt mit.',
@@ -157,7 +157,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Welche App brauche ich für ein E-Trottinett in Basel?',
-      answer: 'Die App des Anbieters, dessen Trotti du nimmst: Lime, Voi, Dott, Bird, Bolt oder Hopp. Am günstigsten fährst du mit Dott und Voi, zehn Minuten kosten dort CHF 4.90 (Stand November 2026). Die [Live-Karte von Basel](map:ch:basel) zeigt die Trottis aller sechs Marken.',
+      answer: 'Die App des Anbieters, dessen Trotti du nimmst: Lime, Voi, Dott, Bolt oder Hopp. Am günstigsten fährst du mit Dott und Voi, zehn Minuten kosten dort CHF 4.90 (Stand November 2026). Die [Live-Karte von Basel](map:ch:basel) zeigt die Trottis aller fünf Marken.',
     },
     {
       question: 'Wo melde ich ein falsch parkiertes E-Trottinett in Basel?',

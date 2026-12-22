@@ -5,27 +5,27 @@ const guide: Guide = {
   slug: 'e-scooters-salt-lake-city',
   topic: 'salt-lake-city',
   name: 'E-scooters in Salt Lake City, Utah',
-  title: 'E-scooters in Salt Lake City: Lime, Veo, Spin and the rules',
-  description: 'E-scooters in Salt Lake City: Lime and Veo across town, Spin at the University of Utah, Veo’s price, Utah’s helmet rule, downtown sidewalks and parking.',
-  headline: 'E-scooters in Salt Lake City: Lime, Veo, Spin on campus, the rules and where to park',
-  lede: 'You can rent an e-scooter in Salt Lake City from Lime or Veo, the two companies the City names, and from Spin on the University of Utah’s campus; you unlock one in the company’s app. As of November 2026 Veo charges $1 to unlock and $0.45 a minute, plus tax, about $5.50 for 10 minutes before tax; Lime’s and Spin’s apps show the price before you unlock. Utah asks for no driver licence, and a rented scooter needs no helmet, even under 21. Keep to the street downtown, park between the sidewalk and the curb, and end a Spin ride on campus in a white box.',
+  title: 'E-scooters in Salt Lake City 2026: Lime, Veo and the rules',
+  description: 'E-scooters in Salt Lake City: Lime and Veo across town, Spin’s campus fleet empty, Veo’s price, Utah’s helmet rule, downtown sidewalks and parking.',
+  headline: 'E-scooters in Salt Lake City: Lime, Veo, the rules and where to park',
+  lede: 'You can rent an e-scooter in Salt Lake City from Lime or Veo, the two companies the City names; you unlock one in the company’s app. Spin, which ran on the University of Utah’s campus, listed no scooter there on 22 December 2026. As of November 2026 Veo charges $1 to unlock and $0.45 a minute, plus tax, about $5.50 for 10 minutes before tax; Lime’s app shows the price before you unlock. Utah asks for no driver licence, and a rented scooter needs no helmet, even under 21. Keep to the street downtown, and park between the sidewalk and the curb.',
   published: '2026-10-26',
-  updated: '2026-10-26',
+  updated: '2026-12-22',
   city: 'us:ut:Salt Lake City',
   sections: [
     {
       heading: 'Which e-scooter apps work in Salt Lake City?',
       blocks: [
-        'As of November 2026 the City’s Shared Mobility page names “e-scooters from two companies: Veo and Lime”, besides GREENbike bike share. A third company runs on the University of Utah’s campus:',
+        'As of November 2026 the City’s Shared Mobility page names “e-scooters from two companies: Veo and Lime”, besides GREENbike bike share. A third had only the University of Utah’s campus:',
         {
           list: [
             '**Lime**, in the Lime app, under contract with the City since 2021.',
             '**Veo**, in the Veo app. KSL reported that Veo began a five-year agreement with the City on 22 July 2026, replacing Spin and joining Lime.',
-            '**Spin**, in the Spin app, on the campus under a partnership with the University. Spin’s open data names Bird Rides, Inc. as its operator.',
+            '**Spin**, on the campus under a partnership with the University. Its open data listed no scooter there on 22 December 2026: don’t count on it. The University’s page still describes the service, but Spin left St. George, Utah, on 30 November, and other cities with it, as its owner sells its North American markets to Bolt.',
           ],
         },
-        'At 9:41 a.m. on Monday 26 October 2026 the [Salt Lake City map](map:us:ut:Salt Lake City) showed about 305 Spin and 275 Veo scooters free to rent at that moment, and some 1,770 Lime scooters as last counted. Ten minutes later 289 of the Spin scooters stood on the campus. The [South Salt Lake map](map:us:ut:South Salt Lake), a separate city, showed about 120 more, almost all Lime.',
-        'Veo also rents a seated scooter, which KSL called the Cosmo, and Spin rents e-bikes on campus as well as scooters, the University’s page says. First ride? See [how to rent an e-scooter](guide:how-to-rent).',
+        'At 9:41 a.m. on Monday 26 October 2026 the [Salt Lake City map](map:us:ut:Salt Lake City) showed about 275 Veo scooters free to rent at that moment, and some 1,770 Lime scooters as last counted. The [South Salt Lake map](map:us:ut:South Salt Lake), a separate city, showed about 120 more, almost all Lime.',
+        'Veo also rents a seated scooter, which KSL called the Cosmo. First ride? See [how to rent an e-scooter](guide:how-to-rent).',
       ],
     },
     {
@@ -44,7 +44,7 @@ const guide: Guide = {
             caption: 'E-scooter rules in Salt Lake City on 26 October 2026, and who sets them',
             head: ['Rule', 'What applies', 'Set by'],
             rows: [
-              ['Age', 'Spin rents only to people 18 or over. Under-8s may not ride with the motor running. From 5 May 2027 no one may rent a scooter to someone under 16 without a state safety certificate or adult supervision', 'Spin (terms); Utah Code 41-6a-1115 and 41-6a-1512'],
+              ['Age', 'Under-8s may not ride with the motor running. From 5 May 2027 no one may rent a scooter to someone under 16 without a state safety certificate or adult supervision', 'Utah Code 41-6a-1115 and 41-6a-1512'],
               ['Licence', 'None needed', 'Utah Code 41-6a-1115'],
               ['Helmet', 'Required under 21 on a public road, but not on a scooter rented from a business. The University strongly encourages one', 'Utah Code 41-6a-1505 (since 6 May 2026); University of Utah'],
               ['Speed', '15 mph at most; 10 mph on campus sidewalks', 'Utah Code 41-6a-1115; University of Utah'],
@@ -82,22 +82,21 @@ const guide: Guide = {
           ],
         },
         'Report a badly parked scooter in the MySLC app or at myslc.gov, as the District 5 bulletin suggests.',
-        'Zoomed in to the streets, the [Salt Lake City map](map:us:ut:Salt Lake City) draws the zones Spin publishes: no-ride areas on and around the campus, and the whole campus shaded no-parking. Spin rides there end only in the white boxes shown in the Spin app. Lime’s and Veo’s zones are in their apps.',
+        'Lime’s and Veo’s zones are in their apps.',
       ],
     },
     {
       heading: 'Scooters at the University of Utah',
       blocks: [
-        'The University’s Commuter Services page, updated on 5 October 2026, sets the rules for Spin on campus:',
+        'The University’s Commuter Services page, updated on 5 October 2026, sets the rules on campus, written for Spin’s scooters:',
         {
           list: [
-            '**Park in a white box** painted on the pavement and shown in the Spin app, “or you will continue to be charged for your ride”.',
             '**Never indoors:** no riding or parking in any University building.',
-            '**10 mph on campus sidewalks**, where Spin slows its scooters. Yield to people walking.',
+            '**10 mph on campus sidewalks**, under University Policy 3-232. Yield to people walking.',
             '**Fines** for breaking the safety and parking rules, and lost ride privileges for repeat offenders.',
           ],
         },
-        '**Can you leave campus on a Spin?** The same page says Spin’s scooters are “licensed to operate in Salt Lake City, allowing you to ride to and from campus”. But the City’s page names only Veo and Lime, and in July KSL reported, citing a City spokeswoman, that Veo was replacing Spin. On 26 October 2026 Spin’s open data drew a no-ride band all round the campus. Plan to start and end a Spin ride on campus.',
+        '**Is Spin still on campus?** The page, still online on 22 December 2026, says to park in the outdoor areas shown in the Spin app, but Spin’s open data listed no scooter that day, against about 290 on the campus on 26 October. Check the Spin app before you count on one.',
       ],
     },
     {
@@ -135,7 +134,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Which scooter companies operate in Salt Lake City?',
-      answer: 'Lime and Veo, the two the City names. Veo began a five-year agreement on 22 July 2026, replacing Spin, KSL reported. Spin runs on the University of Utah’s campus, under a partnership with the University.',
+      answer: 'Lime and Veo, the two the City names. Veo began a five-year agreement on 22 July 2026, replacing Spin, KSL reported. Spin kept a fleet on the University of Utah’s campus, but its open data listed no scooter there on 22 December 2026.',
     },
     {
       question: 'How much does a Veo scooter cost in Salt Lake City?',
@@ -143,15 +142,15 @@ const guide: Guide = {
     },
     {
       question: 'Do you need a helmet to ride a rented scooter in Utah?',
-      answer: 'No. Since 6 May 2026 Utah has required riders under 21 to wear a helmet on a public road, but the rule doesn’t apply to a scooter rented from a business. On your own scooter it does. The University of Utah strongly encourages a helmet on Spin’s scooters.',
+      answer: 'No. Since 6 May 2026 Utah has required riders under 21 to wear a helmet on a public road, but the rule doesn’t apply to a scooter rented from a business. On your own scooter it does. The University of Utah strongly encourages a helmet on campus.',
     },
     {
       question: 'Can you ride an e-scooter on the sidewalk in Salt Lake City?',
       answer: 'Not downtown: the City says stick to the street. Elsewhere the City’s bicycle laws page lets cyclists use the sidewalk, but a City Council District 5 bulletin says sidewalk riding is prohibited, so keep to the street or a bike lane. On any sidewalk, Utah law requires you to yield to people walking.',
     },
     {
-      question: 'Where can you ride a Spin scooter at the University of Utah?',
-      answer: 'On campus, at no more than 10 mph on sidewalks and never inside a building. End the ride in a white box shown in the Spin app, or you keep paying. The University says Spin may ride in the city too, but Spin’s open data rings the campus with a no-ride band.',
+      question: 'Are there Spin scooters at the University of Utah?',
+      answer: 'None on 22 December 2026, Spin’s open data shows, though the University’s page still describes the service. On campus, ride a scooter at no more than 10 mph on sidewalks and never inside a building.',
     },
     {
       question: 'Can you take a scooter on TRAX?',
@@ -175,7 +174,7 @@ const guide: Guide = {
     { title: 'Utah Code 76-3-301: Fines', url: 'https://le.utah.gov/xcode/Title76/Chapter3/76-3-S301.html' },
     { title: 'Utah Legislature: H.B. 381, Electric Mobility Device Amendments, enrolled copy (2026)', url: 'https://le.utah.gov/Session/2026/bills/enrolled/HB0381.pdf' },
     { title: 'University of Utah Commuter Services: Biking and rolling (updated 5 October 2026)', url: 'https://commuterservices.utah.edu/biking-rolling/' },
-    { title: 'Spin: Terms of use (US)', url: 'https://www.spin.app/policies/terms-us' },
+    { title: 'St. George News: End of the ride, Spin pulls electric scooters from St. George, December 2026', url: 'https://www.stgeorgeutah.com/news/end-of-the-ride-spin-pulls-electric-scooters-from-st-george/article_57946179-e7aa-44db-b080-62e982e9c106.html' },
     { title: 'Spin: University of Utah open data (GBFS)', url: 'https://gbfs.spin.pm/api/gbfs/v2_3/university_of_utah/gbfs' },
     { title: 'Veo: Salt Lake City open data (GBFS)', url: 'https://cluster-prod.veoride.com/api/shares/name/slc/gbfs' },
     { title: 'UTA: Rider rules', url: 'https://www.rideuta.com/Rider-Info/How-To-Ride/Rider-Rules' },

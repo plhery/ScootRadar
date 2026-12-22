@@ -6,18 +6,18 @@ const guide: Guide = {
   topic: 'brussels',
   name: 'Een deelstep huren in Brussel',
   title: 'Deelstep huren in Brussel 2026: prijzen, regels, verbod 2027',
-  description: 'Deelstep huren in Brussel: Bolt (€ 0,99 + € 0,31/min) en Dott (€ 1 + € 0,37/min) tot 31 december 2026, vanaf 18 jaar met id-scan, dropzones en 8 km/u-zones.',
+  description: 'Deelstep huren in Brussel: alleen nog bij Bolt (€ 0,99 + € 0,31/min), tot 30 december 2026, vanaf 18 jaar met id-scan, dropzones en 8 km/u-zones.',
   headline: 'Deelstep Brussel: huren tot eind 2026, prijzen, dropzones en het verbod vanaf 2027',
-  lede: 'Een deelstep huren in Brussel kan nog tot en met 31 december 2026: Bolt en Dott rijden er onder een overgangsregeling. Bolt vraagt € 0,99 om te ontgrendelen en € 0,31 per minuut, Dott € 1 en € 0,37 per minuut: 10 minuten kosten dus € 4,09 bij Bolt en € 4,70 bij Dott (tarieven in november 2026). Je moet 18 zijn, een identiteitsbewijs scannen en je rit in een dropzone beëindigen. De Brusselse regering heeft beslist dat de deelsteps op 1 januari 2027 verdwijnen en dat deelfietsen hun plaats innemen; je eigen elektrische step blijft toegelaten.',
+  lede: 'Een deelstep huren in Brussel kan nog enkele dagen, en alleen bij Bolt: Bolt haalt zijn steps op 30 december 2026 weg, en Dott verhuurt er sinds 18 december geen meer. Bolt vraagt € 0,99 om te ontgrendelen en € 0,31 per minuut: 10 minuten kosten dus € 4,09 (tarief in november 2026). Je moet 18 zijn, een identiteitsbewijs scannen en je rit in een dropzone beëindigen. De Brusselse regering heeft beslist dat de deelsteps op 1 januari 2027 verdwijnen en dat deelfietsen hun plaats innemen; je eigen elektrische step blijft toegelaten.',
   published: '2026-10-12',
-  updated: '2026-11-07',
+  updated: '2026-12-22',
   city: 'be:Bruxelles',
   sections: [
     {
       heading: 'Kan je nog een deelstep huren in Brussel?',
       blocks: [
-        'Ja, tot en met 31 december 2026, bij **Bolt** en **Dott**: de twee aanbieders die het gewest eind 2023 selecteerde. Hun steps rijden onder een overgangsregeling die de Brusselse regering op 21 augustus 2026 aankondigde.',
-        { note: 'Op 31 december 2026 kan je voor het laatst een deelstep huren: de Brusselse regering heeft beslist dat er vanaf 1 januari 2027 geen deelsteps meer rijden in het Brussels Hoofdstedelijk Gewest. Deelfietsen blijven, en je eigen elektrische step blijft toegelaten.' },
+        'Ja, maar alleen nog bij **Bolt**, en maar voor enkele dagen. Bolt en **Dott**, de twee aanbieders die het gewest eind 2023 selecteerde, reden onder een overgangsregeling die de Brusselse regering op 21 augustus 2026 aankondigde. Allebei halen ze hun steps op 30 december 2026 weg, meldde BRUZZ op 15 december; de open data van Dott tonen er sinds 18 december al geen meer, alleen nog zijn elektrische deelfietsen.',
+        { note: 'Met 2026 eindigt ook de deelstep: de Brusselse regering heeft beslist dat er vanaf 1 januari 2027 geen deelsteps meer rijden in het Brussels Hoofdstedelijk Gewest. Deelfietsen blijven, en je eigen elektrische step blijft toegelaten.' },
         'Op de [kaart rond Brussel](map:be:Bruxelles) stonden er op 12 oktober 2026 ongeveer 6000 die op dat moment vrij waren, zo’n 3300 van Dott en 2700 van Bolt. Zo huur je er een:',
         {
           steps: [
@@ -35,8 +35,8 @@ const guide: Guide = {
       blocks: [
         'Op 11 juni 2026 besliste de Brusselse regering dat er na 2026 geen vergunningen meer komen voor deelsteps. Ze wees op 666 gewonden bij stepongevallen in het gewest in 2025 (alle steps samen, 26% meer dan het jaar voordien), op slordig geparkeerde steps en op criminaliteit: volgens de Brusselse procureur des Konings waren deelsteps het voorbije jaar gebruikt bij 25 schietpartijen.',
         'Op 29 juli 2026 vernietigde de Raad van State, na een beroep van Lime, alle Brusselse vergunningen voor deelsteps en deelfietsen, ook die van Bolt en Dott. Brussel Mobiliteit vroeg eerst om alles tegen 1 september van straat te halen, maar op 21 augustus kondigden minister-president Boris Dilliès en mobiliteitsminister Elke Van den Brandt een overgangsregeling aan: de deelsteps mogen blijven tot 31 december 2026. ‘Volgend jaar is het gedaan met de deelsteps’, zei Dilliès.',
-        'Volgens de pers moet een ordonnantie het verbod nog definitief vastleggen. Alleen **deelsteps** verdwijnen: je **eigen step** blijft toegelaten, al mag vanaf 1 juni 2027, wanneer de nieuwe Code van de openbare weg in werking treedt, geen enkele step in het Brussels Gewest nog sneller dan 20 km/u.',
-        'In de plaats komen **deelfietsen**: volgens de overgangsregeling tot 2500 deelfietsen per aanbieder tot mei 2028, daarna twee vergunningen van elk 4800 fietsen via een aanbesteding.',
+        'Het Brussels Parlement bevestigde het verbod in de ordonnantie die het op 20 november 2026 goedkeurde. Alleen **deelsteps** verdwijnen: je **eigen step** blijft toegelaten, al mag vanaf 1 juni 2027, wanneer de nieuwe Code van de openbare weg in werking treedt, geen enkele step in het Brussels Gewest nog sneller dan 20 km/u.',
+        'In de plaats komen **deelfietsen**: volgens de ordonnantie tot 2500 deelfietsen per aanbieder tot 1 mei 2028, daarna via een aanbesteding vergunningen voor twee of drie aanbieders, met elk 4000 tot 8000 fietsen.',
       ],
     },
     {
@@ -49,15 +49,13 @@ const guide: Guide = {
             head: ['Aanbieder', 'Ontgrendelen', 'Per minuut', '10 minuten', '20 minuten'],
             rows: [
               ['Bolt, deelstep', '€ 0,99', '€ 0,31', '€ 4,09', '€ 7,19'],
-              ['Dott, deelstep', '€ 1,00', '€ 0,37', '€ 4,70', '€ 8,40'],
               ['Bolt, elektrische deelfiets', 'Gratis', '€ 0,25', '€ 2,50', '€ 5,00'],
               ['Dott, elektrische deelfiets', '€ 1,00', '€ 0,32', '€ 4,20', '€ 7,40'],
             ],
           },
         },
         'Op 7 november 2026 stonden alle deelsteps van Bolt in Brussel op dat tarief van € 0,99 plus € 0,31 per minuut; de open data van Bolt vermelden ook een tarief van € 0,75 plus € 0,22, maar dat gold voor geen enkele step.',
-        '**Welke deelstep is het goedkoopst?** Die van Bolt: 10 minuten kosten er € 4,09, tegen € 4,70 bij Dott, en 20 minuten € 7,19, tegen € 8,40.',
-        'Volgens hun voorwaarden kunnen Bolt en Dott ook voorafbetaalde pakketten of passen verkopen; de prijs daarvan toont de app. Opvallend: de elektrische deelfiets van Bolt is goedkoper dan elke deelstep.',
+        'Volgens hun voorwaarden kunnen Bolt en Dott ook voorafbetaalde pakketten of passen verkopen; de prijs daarvan toont de app. Opvallend: de elektrische deelfiets van Bolt is goedkoper dan zijn deelstep.',
       ],
     },
     {
@@ -75,7 +73,6 @@ const guide: Guide = {
         'Een dropzone is een geschilderd vak of een zone die alleen in de app bestaat. Op het grondgebied van de Stad Brussel zijn er 400, waarvan 226 in de Vijfhoek. Zoek de dichtstbijzijnde in de app en zet de step rechtop: hij mag niet op de grond liggen.',
         {
           list: [
-            '**Ukkel**: in het zuiden van de gemeente kan je met een step van Dott niet rijden of parkeren.',
             '**Brussels Airport** ligt in Zaventem, buiten het gewest en buiten de zones van Bolt en Dott: daar beëindig je geen rit.',
           ],
         },
@@ -120,7 +117,7 @@ const guide: Guide = {
     {
       heading: 'Rijden in Brussel: kasseien, tramsporen, oudejaarsnacht en de federale regels',
       blocks: [
-        'Tussen de benedenstad (Beurs, Grote Markt) en de bovenstad (Kunstberg, Koningsplein, Zavel) gaat het steil bergop, vaak over kasseien. Op die route kan je step stilvallen in de Sint-Hubertusgalerijen en, bij Dott, in het Warandepark. Tramsporen steek je zo haaks mogelijk over. In de metro rijd je niet: de MIVB vraagt om niet te steppen in de gangen en op de perrons en om deelsteps bovengronds te laten staan.',
+        'Tussen de benedenstad (Beurs, Grote Markt) en de bovenstad (Kunstberg, Koningsplein, Zavel) gaat het steil bergop, vaak over kasseien. Op die route kan je step stilvallen in de Sint-Hubertusgalerijen. Tramsporen steek je zo haaks mogelijk over. In de metro rijd je niet: de MIVB vraagt om niet te steppen in de gangen en op de perrons en om deelsteps bovengronds te laten staan.',
         '**Oudejaarsnacht**: van 31 december 2025 om 12 uur ’s middags tot 1 januari 2026 om 9 uur was elke elektrische step verboden in het hele gewest, ook je eigen.',
         'Verder gelden de federale regels voor elke step:',
         {
@@ -160,15 +157,15 @@ const guide: Guide = {
   faq: [
     {
       question: 'Zijn deelsteps verboden in Brussel?',
-      answer: 'Nog niet: Bolt en Dott verhuren ze tot en met 31 december 2026. De Brusselse regering heeft beslist dat ze vanaf 1 januari 2027 verdwijnen; deelfietsen en Villo! blijven.',
+      answer: 'Vanaf 1 januari 2027 wel: de Brusselse regering heeft het beslist en het parlement heeft het bevestigd. Tot dan verhuurt alleen Bolt ze nog, tot 30 december 2026; Dott heeft er sinds 18 december geen meer. Deelfietsen en Villo! blijven.',
     },
     {
       question: 'Wat kost een rit met een deelstep in Brussel?',
-      answer: 'In november 2026 vraagt Bolt € 0,99 om te ontgrendelen en € 0,31 per minuut, Dott € 1 en € 0,37 per minuut. Een rit van 10 minuten kost dus € 4,09 bij Bolt en € 4,70 bij Dott, een rit van 20 minuten € 7,19 en € 8,40. De elektrische deelfiets van Bolt, zonder ontgrendelprijs en aan € 0,25 per minuut, is goedkoper.',
+      answer: 'In november 2026 vraagt Bolt € 0,99 om te ontgrendelen en € 0,31 per minuut. Een rit van 10 minuten kost dus € 4,09, een rit van 20 minuten € 7,19. De elektrische deelfiets van Bolt, zonder ontgrendelprijs en aan € 0,25 per minuut, is goedkoper.',
     },
     {
       question: 'Hoe huur je een deelstep in Brussel?',
-      answer: 'Download de app van Bolt of Dott, maak een account aan en scan één keer je identiteitsbewijs: je moet 18 zijn. Scan daarna de QR-code op de step, rij op het fietspad of de rijbaan en beëindig je rit in een dropzone. Dat kan tot en met 31 december 2026.',
+      answer: 'Download de app van Bolt, maak een account aan en scan één keer je identiteitsbewijs: je moet 18 zijn. Scan daarna de QR-code op de step, rij op het fietspad of de rijbaan en beëindig je rit in een dropzone. Dat kan tot 30 december 2026, wanneer Bolt zijn steps weghaalt.',
     },
     {
       question: 'Mag ik na 2027 nog met mijn eigen elektrische step rijden in Brussel?',
@@ -180,11 +177,11 @@ const guide: Guide = {
     },
     {
       question: 'Kan je als toerist een deelstep huren in Brussel?',
-      answer: 'Ja, vanaf 18 jaar, via de app van Bolt of Dott. Je moet een identiteitsbewijs scannen: Dott aanvaardt onder meer een paspoort, Bolt een rijbewijs of een identiteitsbewijs van de overheid. Maak je account aan voor je vertrekt.',
+      answer: 'Ja, vanaf 18 jaar, via de app van Bolt, tot 30 december 2026. Je moet een rijbewijs of een identiteitsbewijs van de overheid scannen. Maak je account aan voor je vertrekt.',
     },
     {
       question: 'Kan ik met een deelstep naar Brussels Airport?',
-      answer: 'Nee. De luchthaven ligt in Zaventem, buiten het Brussels Gewest en buiten de zones van Bolt en Dott. Je kan er je rit dus niet beëindigen.',
+      answer: 'Nee. De luchthaven ligt in Zaventem, buiten het Brussels Gewest en buiten de zone van Bolt. Je kan er je rit dus niet beëindigen.',
     },
   ],
   sources: [
@@ -192,6 +189,9 @@ const guide: Guide = {
     { title: 'The Brussels Times: Brussels to ban shared e-scooters from 2027 (11 juni 2026, in het Engels)', url: 'https://www.brusselstimes.com/2185231/brussels-to-ban-shared-e-scooters-from-2027-tbtb' },
     { title: 'BRUZZ: Raad van State vernietigt vergunning voor alle deelsteps en deelfietsen in Brussel (29 juli 2026)', url: 'https://www.bruzz.be/actua/justitie/raad-van-state-vernietigt-vergunning-voor-alle-deelsteps-en-deelfietsen-brussel-2026-07-29' },
     { title: 'The Brussels Times: Everything you need to know about the upcoming e-scooter ban in Brussels (6 augustus 2026, in het Engels)', url: 'https://www.brusselstimes.com/brussels/2259560/what-is-happening-with-e-scooters-in-brussels' },
+    { title: 'BRUZZ: Brussels Parlement keurt nieuw kader voor deelmobiliteit goed (20 november 2026)', url: 'https://www.bruzz.be/actua/mobiliteit/brussels-parlement-keurt-nieuw-kader-voor-deelmobiliteit-goed-2026-11-20' },
+    { title: 'Nieuwsfiets: Brussel legt nieuw kader voor deelfietsen vast (24 november 2026)', url: 'https://nieuwsfiets.nu/2026/11/24/brussel-legt-nieuw-kader-voor-deelfietsen-vast/' },
+    { title: 'BRUZZ: Dott en Bolt halen op 30 december deelsteps weg uit Brussel (15 december 2026)', url: 'https://www.bruzz.be/actua/mobiliteit/dott-haalt-op-30-december-deelsteps-weg-uit-brussel-2026-12-15' },
     { title: 'BRUZZ: Deelfietsen blijven beschikbaar na 1 september, Brussel heeft overgangsregeling klaar (21 augustus 2026)', url: 'https://www.bruzz.be/actua/mobiliteit/deelfietsen-blijven-beschikbaar-na-1-september-brussel-heeft-overgangsregeling-klaar-2026-08-21' },
     { title: 'La Libre: Bolt bereidt in Brussel al de tijd na de deelstep voor (6 oktober 2026, in het Frans)', url: 'https://www.lalibre.be/economie/entreprises-startup/2026/10/06/bolt-prepare-deja-lapres-trottinette-a-bruxelles-F2OGCLOIUBHITDRHIAMV5W5A6U/' },
     { title: 'The Brussels Times: Mandatory ID checks for e-scooter users in Brussels from now on (4 december 2025, in het Engels)', url: 'https://www.brusselstimes.com/1865985/mandatory-id-checks-for-e-scooter-users-in-brussels-from-now-on' },

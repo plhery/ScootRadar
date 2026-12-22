@@ -5,31 +5,30 @@ const guide: Guide = {
   slug: 'trotinetes-porto',
   topic: 'porto',
   name: 'Trotinetes no Porto',
-  title: 'Trotinetes partilhadas no Porto 2026: Bird, Bolt e Lime',
-  description: 'Bird, Bolt e Lime no Porto: a viagem acaba sempre num ponto de partilha azul; proibido andar em passeios, ruas pedonais e no tabuleiro superior da Ponte Luís I.',
-  headline: 'Trotinetes no Porto: Bird, Bolt e Lime, onde pode andar e onde estacionar',
-  lede: 'Pode alugar trotinetes no Porto à Bird e à Lime, as duas empresas licenciadas pela Câmara em 2025, e à Bolt, com licença própria desde 2022; a Bird e a Lime têm também bicicletas elétricas na mesma app. A app mostra o preço antes de desbloquear. A viagem termina sempre num ponto de partilha, marcado a azul no chão, e é proibido andar em passeios, praças, ruas pedonais, corredores BUS e no tabuleiro superior da Ponte Luís I. Desde novembro de 2025, o serviço pode funcionar 24 horas por dia.',
+  title: 'Trotinetes partilhadas no Porto 2026: Bolt e Lime',
+  description: 'Bolt e Lime no Porto: a viagem acaba sempre num ponto de partilha azul; proibido andar em passeios, ruas pedonais e no tabuleiro superior da Ponte Luís I.',
+  headline: 'Trotinetes no Porto: Bolt e Lime, onde pode andar e onde estacionar',
+  lede: 'Pode alugar trotinetes no Porto à Lime, com licença da Câmara desde 2025, e à Bolt, com licença própria desde 2022; a Lime tem também bicicletas elétricas na mesma app. A app mostra o preço antes de desbloquear. A viagem termina sempre num ponto de partilha, marcado a azul no chão, e é proibido andar em passeios, praças, ruas pedonais, corredores BUS e no tabuleiro superior da Ponte Luís I. Desde novembro de 2025, o serviço pode funcionar 24 horas por dia.',
   published: '2026-10-13',
-  updated: '2026-12-18',
+  updated: '2026-12-22',
   city: 'pt:Porto',
   sections: [
     {
       heading: 'Que empresas têm trotinetes partilhadas no Porto?',
       blocks: [
         'Na hasta pública de maio de 2025 havia duas licenças e só duas concorrentes, a **Bird** e a **Lime**. Cada licença é válida por cinco anos, não é renovável e dá direito a 700 veículos (até 900 com acordo escrito do Município), pelo menos 40% deles bicicletas elétricas.',
-        'A Bird está no Porto desde o arranque do serviço, em 2020; a Lime começou em setembro de 2025, com 700 trotinetes e bicicletas. A **Bolt** não concorreu em 2025: tem uma licença própria de cinco anos, ganha numa hasta pública em 2022, e trotinetes no Porto desde o verão desse ano.',
+        'A Bird, no Porto desde 2020, já não lista nenhuma cidade portuguesa no seu site, e a 22 de dezembro de 2026 os seus dados abertos não tinham nenhuma trotinete no Porto: não conte com ela. A Lime começou em setembro de 2025, com 700 trotinetes e bicicletas. A **Bolt** não concorreu em 2025: tem uma licença própria de cinco anos, ganha numa hasta pública em 2022, e trotinetes no Porto desde o verão desse ano.',
         {
           table: {
-            caption: 'Trotinetes partilhadas no Porto: operadores e preços (13 de outubro de 2026)',
+            caption: 'Trotinetes partilhadas no Porto: operadores e preços (dezembro de 2026)',
             head: ['Operador', 'Desbloqueio', 'Por minuto', '10 / 20 minutos', 'No nosso mapa'],
             rows: [
-              ['Bird', 'Não publicado', 'Não publicado', 'Preço na app', 'Sim: cerca de 480 trotinetes'],
               ['Bolt', 'Não publicado', 'Não publicado', 'Preço na app', 'Sim'],
               ['Lime', 'Não publicado', 'Não publicado', 'Preço na app', 'Sim, desde 26 de outubro de 2026'],
             ],
           },
         },
-        'O ScootRadar mostra as trotinetes da Bird, com a bateria de cada uma: cerca de 480 no [mapa do Porto](map:pt:Porto) a 13 de outubro de 2026, livres naquele momento, numa área que entra por Matosinhos. Desde 26 de outubro, o mapa mostra também as da Lime, com a bateria: cerca de 430 na última contagem, às 22h27 de 25 de outubro, que não se somam às da Bird. O mapa mostra também as da Bolt, com a bateria, numa área que entra por Matosinhos. Se ampliar o mapa, vê também os 230 pontos de partilha da Câmara Municipal do Porto. Nunca alugou uma trotinete? Veja [como alugar uma trotinete elétrica](guide:how-to-rent).',
+        'O [mapa do Porto](map:pt:Porto) mostra as trotinetes livres da Lime, cerca de 430 às 22h27 de 25 de outubro de 2026, e as da Bolt, numa área que entra por Matosinhos, com a bateria de cada uma. Se ampliar o mapa, vê também os 230 pontos de partilha da Câmara Municipal do Porto. Nunca alugou uma trotinete? Veja [como alugar uma trotinete elétrica](guide:how-to-rent).',
       ],
     },
     {
@@ -51,7 +50,7 @@ const guide: Guide = {
             caption: 'De trotinete partilhada em alguns sítios do Porto: a nossa leitura das regras (outubro de 2026)',
             head: ['Sítio', 'O que se aplica'],
             rows: [
-              ['Ribeira', 'Nas ruas, até 10 km/h; no cais e na Praça da Ribeira, proibido. Ponto da Bird na Rua do Infante D. Henrique'],
+              ['Ribeira', 'Nas ruas, até 10 km/h; no cais e na Praça da Ribeira, proibido. Ponto de partilha na Rua do Infante D. Henrique'],
               ['Rua das Flores', '10 km/h onde passam carros; com tanta gente a pé, leve a trotinete à mão'],
               ['Rua de Santa Catarina', 'A parte comercial é rua pedonal: trotinete à mão'],
               ['Avenida dos Aliados', 'Na faixa de rodagem, sim, mas não nos corredores BUS, na placa central nem na Praça da Liberdade'],
@@ -68,16 +67,16 @@ const guide: Guide = {
       heading: 'Ponte Luís I e Gaia: atravessar o rio de trotinete',
       blocks: [
         'A Ponte Luís I tem dois tabuleiros e duas regras. O superior, do metro e dos peões, está vedado às trotinetes partilhadas. No inferior, pode passar: desde 14 de abril de 2023, só lá circulam transportes públicos, velocípedes, táxis e peões, e a trotinete conta como velocípede.',
-        'Em Vila Nova de Gaia, não conte com trotinetes: a Câmara cancelou o concurso em abril de 2026. A 13 de outubro de 2026, os dados públicos da Bird ainda mostravam um ponto no Cais de Gaia, na Avenida de Ramos Pinto: antes de atravessar, confirme na app se ainda pode terminar lá a viagem.',
+        'Em Vila Nova de Gaia, não conte com trotinetes: a Câmara cancelou o concurso em abril de 2026. Antes de atravessar, confirme na app onde pode terminar a viagem.',
       ],
     },
     {
       heading: 'Onde estacionar a trotinete no Porto: os pontos de partilha',
       blocks: [
-        'No Porto, a viagem só pode terminar num ponto de partilha com lugar disponível. Os pontos têm marcações azuis no pavimento e um sinal vertical, e aparecem na app; a da Bird nem deixa terminar a viagem fora deles, e a Lime também só aceita zonas marcadas.',
+        'No Porto, a viagem só pode terminar num ponto de partilha com lugar disponível. Os pontos têm marcações azuis no pavimento e um sinal vertical, e aparecem na app; a Lime só aceita zonas marcadas.',
         'Mesmo junto a um ponto, nunca a deixe no passeio, numa rampa ou passadeira, numa paragem de autocarro ou de elétrico, numa praça de táxis, nem em lugares pagos, reservados ou para pessoas com mobilidade reduzida.',
         { note: 'Ponto cheio? Siga para o seguinte. Desde novembro de 2025, o estacionamento «deve ser efetuado num ponto de partilha com lotação disponível».' },
-        '**Quem paga a coima?** A coima por mau estacionamento é aplicada ao operador, que paga também a remoção. Mas os termos da Bird em Portugal passam as coimas e as despesas de remoção para o utilizador, e os operadores pedem uma fotografia no fim da viagem.',
+        '**Quem paga a coima?** A coima por mau estacionamento é aplicada ao operador, que paga também a remoção. Mas os termos da Bolt em Portugal passam as coimas e as taxas de apreensão para o utilizador, com uma taxa de até 30 €, e os operadores pedem uma fotografia no fim da viagem.',
       ],
     },
     {
@@ -95,7 +94,7 @@ const guide: Guide = {
               ['Passageiro', 'Só uma pessoa por trotinete', '60 a 300 €'],
               ['Álcool', 'Menos de 0,5 g/l, o limite dos automobilistas', '125 a 1250 €; crime a partir de 1,2 g/l'],
               ['Capacete', 'Não é obrigatório, mas use-o', 'Nenhuma, por agora'],
-              ['Idade', 'A lei não fixa mínimo; a Bird exige 18 anos', '–'],
+              ['Idade', 'A lei não fixa mínimo; a Bolt exige 18 anos', '–'],
             ],
           },
         },
@@ -118,11 +117,11 @@ const guide: Guide = {
           list: [
             '**Subidas e granito.** Da Ribeira até à Sé, à Batalha, aos Clérigos e aos Aliados, as ruas sobem a pique, muitas vezes em paralelos de granito. Nas ruelas mais íngremes, leve a trotinete à mão. O Funicular dos Guindais (Ribeira–Batalha) e o Elevador da Lada também poupam a subida.',
             '**Carris do elétrico.** Atravesse os carris quase na perpendicular, nunca deixe a roda entrar no sulco e, com chuva, abrande: o granito molhado escorrega.',
-            '**Comboio.** Termine a viagem antes de entrar em São Bento ou em Campanhã: a Bird tem pontos de partilha perto das duas estações, e lá dentro não se anda de trotinete. Uma trotinete própria viaja de graça na CP, uma por passageiro; no Alfa Pendular e no Intercidades, vai dobrada, como bagagem de mão.',
+            '**Comboio.** Termine a viagem antes de entrar em São Bento ou em Campanhã: há pontos de partilha perto das duas estações, e lá dentro não se anda de trotinete. Uma trotinete própria viaja de graça na CP, uma por passageiro; no Alfa Pendular e no Intercidades, vai dobrada, como bagagem de mão.',
             '**Metro.** Uma trotinete partilhada nunca entra no metro, e as condições de transporte da Metro do Porto não falam de trotinetes: não conte com levar a sua.',
-            '**Aeroporto.** O Aeroporto Francisco Sá Carneiro fica na Maia, dentro da zona da Bird, mas na manhã de 13 de outubro de 2026 só havia quatro veículos da Bird a menos de 500 m do terminal. São cerca de 11 km até ao centro, onde a viagem tem de acabar num ponto de partilha: vá de metro.',
-            '**Matosinhos e Maia.** A Bird também opera nos dois concelhos, com frotas próprias: com pontos de estacionamento em [Matosinhos](map:pt:Matosinhos), como no Porto, e sem eles na [Maia](map:pt:Maia). Da Foz, siga a marginal para norte, pelo Castelo do Queijo, até à praia de Matosinhos, sem entrar no Parque da Cidade. Para terminar a viagem, volte a um ponto do Porto: os dados abertos da Bird do Porto não têm nenhum em Matosinhos. Mais nas [trotinetes em Matosinhos](guide:matosinhos).',
-            '**Bicicletas.** O Porto não tem uma rede municipal de bicicletas partilhadas com estações; a alternativa são as bicicletas elétricas da Bird e da Lime, na mesma app.',
+            '**Aeroporto.** O Aeroporto Francisco Sá Carneiro fica na Maia, fora do Porto. São cerca de 11 km até ao centro, onde a viagem tem de acabar num ponto de partilha: vá de metro.',
+            '**Matosinhos.** As trotinetes da Bolt circulam também em [Matosinhos](map:pt:Matosinhos). Da Foz, siga a marginal para norte, pelo Castelo do Queijo, até à praia de Matosinhos, sem entrar no Parque da Cidade. Veja na app onde pode terminar lá a viagem, ou volte a um ponto do Porto. Mais nas [trotinetes em Matosinhos](guide:matosinhos).',
+            '**Bicicletas.** O Porto não tem uma rede municipal de bicicletas partilhadas com estações; a alternativa são as bicicletas elétricas da Lime, na mesma app.',
           ],
         },
       ],
@@ -147,7 +146,7 @@ const guide: Guide = {
     },
     {
       question: 'Quem paga a coima se a trotinete ficar mal estacionada?',
-      answer: 'A coima e a remoção são cobradas ao operador, mas os termos da Bird passam-nas para o utilizador, e os operadores têm penalizações próprias. Termine sempre num ponto de partilha com lugar e tire a fotografia que a app pede.',
+      answer: 'A coima e a remoção são cobradas ao operador, mas os termos da Bolt passam-nas para o utilizador, e os operadores têm penalizações próprias. Termine sempre num ponto de partilha com lugar e tire a fotografia que a app pede.',
     },
     {
       question: 'É obrigatório usar capacete na trotinete?',
@@ -172,7 +171,9 @@ const guide: Guide = {
     { title: 'Notícias ao Minuto/Lusa: o estudo da Câmara (abril de 2026)', url: 'https://www.noticiasaominuto.com/pais/2976749/camara-do-porto-vai-fazer-estudo-sobre-utilizacao-e-acidentes-com-trotinetes' },
     { title: 'Sábado/Lusa: Gaia e outros municípios sem trotinetes (agosto de 2026)', url: 'https://www.sabado.pt/portugal/detalhe/municipios-acabam-com-trotinetes-mas-empresas-defendem-que-se-tem-adaptado-as-regras' },
     { title: 'Código da Estrada, versão consolidada (PGDL)', url: 'https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=349&tabela=leis' },
-    { title: 'Bird: contrato de aluguer em Portugal', url: 'https://bird.co/rental-agreements/portugal-pt/' },
+    { title: 'Bird: lista de cidades no site, sem nenhuma portuguesa (22 de dezembro de 2026)', url: 'https://bird.co/' },
+    { title: 'Bird: dados abertos do Porto, sem trotinetes (GBFS, 22 de dezembro de 2026)', url: 'https://mds.bird.co/gbfs/v2/public/porto/free_bike_status.json' },
+    { title: 'Bolt: termos dos veículos elétricos em Portugal (15 de setembro de 2024)', url: 'https://bolt.eu/pt-pt/legal/micromobility/new-terms-for-e-vehicles/' },
     { title: 'CP: transporte de bicicletas e trotinetas', url: 'https://cp.pt/info/pt/w/transporte-bicicletas' },
     { title: 'Diário de Aveiro/Lusa: uso de capacete para quem utiliza trotinete e bicicleta elétrica aprovado na generalidade, 2 de outubro de 2026', url: 'https://www.diarioaveiro.pt/2026/10/02/uso-de-capacete-para-quem-utiliza-trotinete-e-bicicleta-eletrica-aprovado-na-generalidade/' },
   ],
