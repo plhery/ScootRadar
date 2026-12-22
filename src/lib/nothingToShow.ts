@@ -1,6 +1,6 @@
 import { PROVIDERS, PROVIDER_KEYS } from '@/generated/providers';
 import { nearestCoveredCities, type NearbyCoveredCity } from '@/lib/coveredCities';
-import { formatLocale } from '@/lib/formatLocale';
+import { formatList } from '@/lib/formatLocale';
 import { viewportContainsPoint, type MapViewport } from '@/lib/geo';
 import type { LoadFailure } from '@/lib/loadFailure';
 import { formatMinimumRange } from '@/lib/rangeSlider';
@@ -55,7 +55,7 @@ export function formatFilterSummary(parts: readonly FilterSummaryPart[], formatt
     ? t('hidden.range', { distance: formatMinimumRange(part.meters, formatter) ?? '' })
     // "Lime and Voi", "Lime und Voi", "Lime et Voi", "Lime e Voi".
     : t('hidden.only', {
-        names: new Intl.ListFormat(formatLocale(locale, region), { style: 'long', type: 'conjunction' }).format(part.names),
+        names: formatList(part.names, locale, region),
       })
   ).join(' · ');
   // The range part starts in lower case because it usually follows the providers.

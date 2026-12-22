@@ -1,5 +1,5 @@
 import { PROVIDERS, PROVIDER_KEYS } from '@/generated/providers';
-import { formatLocale } from '@/lib/formatLocale';
+import { formatList } from '@/lib/formatLocale';
 import { batteryNeeded, DEFAULT_BATTERY_RANGE_M } from '@/lib/range';
 import type { UiTextFormatter } from '@/lib/uiText';
 import { formatterSystem, formatWholeLength, METERS_PER_MILE, type DistanceFormatter, type MeasurementSystem } from '@/lib/walking';
@@ -62,7 +62,7 @@ export function rangeFilterHelp(minRange: number, batteryRanges: Readonly<Record
   enabled: (provider: string) => boolean, formatter: UiTextFormatter): string | null {
   if (minRange <= 0) return null;
   const { t, formatNumber } = formatter;
-  const list = new Intl.ListFormat(formatLocale(formatter.locale, formatter.region), { style: 'long', type: 'conjunction' });
+  const list = (items: readonly string[]) => formatList(items, formatter.locale, formatter.region);
   const apps = PROVIDER_KEYS.filter(key => Object.hasOwn(batteryRanges, key) && enabled(key));
   const needed = new Map<number, string[]>();
   const hidden: string[] = [];
@@ -74,11 +74,11 @@ export function rangeFilterHelp(minRange: number, batteryRanges: Readonly<Record
   const sentences: string[] = [];
   if (needed.size) {
     const items = [...needed].sort(([a], [b]) => a - b)
-      .map(([percent, names]) => t('filter.batteryOnlyItem', { percent: formatNumber(percent), apps: list.format(names) }));
-    sentences.push(t('filter.batteryOnly', { items: list.format(items) }));
+      .map(([percent, names]) => t('filter.batteryOnlyItem', { percent: formatNumber(percent), apps: list(names) }));
+    sentences.push(t('filter.batteryOnly', { items: list(items) }));
   }
   if (hidden.length) {
-    sentences.push(t('filter.batteryOnlyHidden', { apps: list.format(hidden), length: formatMinimumRange(minRange, formatter) ?? '' }));
+    sentences.push(t('filter.batteryOnlyHidden', { apps: list(hidden), length: formatMinimumRange(minRange, formatter) ?? '' }));
   }
   sentences.push(t('filter.rangeHelp'));
   return sentences.join(' ');

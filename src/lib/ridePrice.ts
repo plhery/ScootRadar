@@ -1,4 +1,5 @@
 import { formatLocale } from '@/lib/formatLocale';
+import { icelandic, lacksIcelandic } from '@/lib/icelandic';
 import type { AppLocale } from '@/lib/i18n';
 import type { RidePricing } from '@/lib/types';
 
@@ -81,12 +82,13 @@ export function formatRidePrice(minorUnits: number, currency: string, locale: Ap
   const code = currency.toUpperCase();
   try {
     const digits = currencyFractionDigits(code);
-    return new Intl.NumberFormat(formatLocale(locale, region), {
+    const price = new Intl.NumberFormat(formatLocale(locale, region), {
       style: 'currency',
       currency: code,
       minimumFractionDigits: digits,
       maximumFractionDigits: digits,
     }).format(amount);
+    return lacksIcelandic(locale) ? price.replace('ISK', 'kr.') : price;
   } catch {
     // Not a currency code Intl accepts.
     return `${code} ${amount.toFixed(2)}`;
@@ -98,6 +100,10 @@ export function formatListedDay(day: string, locale: AppLocale, region?: string,
   const time = Date.parse(`${day}T00:00:00Z`);
   if (!Number.isFinite(time)) return day;
   const sameYear = new Date(time).getUTCFullYear() === new Date(now).getUTCFullYear();
+  if (lacksIcelandic(locale)) {
+    const date = new Date(time);
+    return icelandic.shortDay(date.getUTCMonth() + 1, date.getUTCDate(), sameYear ? undefined : date.getUTCFullYear());
+  }
   return new Intl.DateTimeFormat(formatLocale(locale, region), {
     day: 'numeric',
     month: 'short',

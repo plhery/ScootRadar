@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
 import { isolated } from '@/lib/bidi';
-import { formatLocale, formatRegion, placeNameLanguage } from '@/lib/formatLocale';
+import { formatLocale, formatRegion, pageLanguage, placeNameLanguage } from '@/lib/formatLocale';
 import { timeZoneUnitsRegion, type UnitsChoice } from '@/lib/walking';
 import { SITE_NAME } from '@/lib/site';
 
@@ -3550,7 +3550,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    document.documentElement.lang = formatLocale(locale, region);
+    document.documentElement.lang = pageLanguage(locale, region);
   }, [locale, region]);
 
   // Automatic keeps nothing, so the next visit follows the browser too.

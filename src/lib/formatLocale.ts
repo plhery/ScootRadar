@@ -1,4 +1,5 @@
 import type { AppLocale } from '@/lib/i18n';
+import { icelandic, lacksIcelandic } from '@/lib/icelandic';
 
 // Numbers, clock times, prices and lists are written in the UI language as the
 // visitor's region writes them: English as in the US ("11:05 PM", "$1.50") for
@@ -58,7 +59,35 @@ export function placeNameLanguage(language: AppLocale, requested: readonly strin
   return first && !APP_LANGUAGES.has(first.language) ? first.language : language;
 }
 
-/** The BCP 47 tag that formats for the UI language in the region: "en-US", "fr-CA", "de-CH". */
-export function formatLocale(language: AppLocale, region: string = DEFAULT_FORMAT_REGION): string {
+/** The BCP 47 tag of the UI language in the region, as the page says what it is written in: "en-US", "fr-CA", "is-IS". */
+export function pageLanguage(language: AppLocale, region: string = DEFAULT_FORMAT_REGION): string {
   return `${language}-${region}`;
+}
+
+/**
+ * The BCP 47 tag that formats for the UI language in the region: "en-US", "fr-CA", "de-CH". Germany's stands in for
+ * Icelandic in a browser without it (icelandic.ts): "1.234,5", "13,9 km" and "07:20" are written the same in both.
+ */
+export function formatLocale(language: AppLocale, region: string = DEFAULT_FORMAT_REGION): string {
+  return lacksIcelandic(language) ? 'de-DE' : pageLanguage(language, region);
+}
+
+/** "Bird, Dott and Lime", as the language writes a list. Danish writes one as Icelandic does: "Bird, Dott og Lime". */
+export function formatList(names: readonly string[], language: AppLocale, region?: string): string {
+  return new Intl.ListFormat(lacksIcelandic(language) ? 'da' : formatLocale(language, region), { style: 'long', type: 'conjunction' })
+    .format(names);
+}
+
+/** Names a country by its code as the UI language does, by the code itself where the browser has no name for it. */
+export function countryNamer(language: AppLocale, region?: string): (code: string) => string {
+  if (lacksIcelandic(language)) return code => icelandic.country(code) ?? code;
+  const names = new Intl.DisplayNames(pageLanguage(language, region), { type: 'region' });
+  return code => names.of(code) ?? code;
+}
+
+/** Names a language of the app as the UI language does: "German", "norsk". Norwegian is named without its written form. */
+export function languageNamer(language: AppLocale): (named: AppLocale) => string {
+  if (lacksIcelandic(language)) return icelandic.language;
+  const names = new Intl.DisplayNames([language], { type: 'language' });
+  return named => names.of(named === 'nb' ? 'no' : named) ?? '';
 }

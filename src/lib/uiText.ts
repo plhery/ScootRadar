@@ -1,5 +1,6 @@
 import { formatLocale } from '@/lib/formatLocale';
 import type { AppLocale, TranslationKey } from '@/lib/i18n';
+import { icelandic, lacksIcelandic } from '@/lib/icelandic';
 import type { UnitsChoice } from '@/lib/walking';
 
 /** A sentence and its raw values, so the logic that picks it stays free of React and locale. */
@@ -88,12 +89,14 @@ function clockDiffers(time: number, timeZone: string): boolean {
  * where the sentence is written.
  */
 export function isSingular(count: number, locale: AppLocale): boolean {
+  if (lacksIcelandic(locale)) return icelandic.isSingular(count);
   // Plain "pt" follows Brazil, where 0 is singular too; the app is written for Portugal.
   return new Intl.PluralRules(locale === 'pt' ? 'pt-PT' : locale).select(count) === 'one';
 }
 
 /** The month's name in the language, as it stands in a sentence: "April", "avril". 1 is January. */
 export function formatMonth(month: number, locale: AppLocale, region?: string): string {
+  if (lacksIcelandic(locale)) return icelandic.month(month);
   return new Intl.DateTimeFormat(formatLocale(locale, region), { month: 'long', timeZone: 'UTC' })
     .format(Date.UTC(2001, month - 1, 15));
 }
@@ -103,8 +106,10 @@ export function formatMonth(month: number, locale: AppLocale, region?: string): 
  * writes the first of a month "1er décembre", which Intl gives as "1 décembre".
  */
 export function formatDayOfYear(date: string, locale: AppLocale, region?: string): string {
+  const [month, dayOfMonth] = date.split('-').map(Number);
+  if (lacksIcelandic(locale)) return icelandic.dayOfYear(month, dayOfMonth);
   const day = new Intl.DateTimeFormat(formatLocale(locale, region), { day: 'numeric', month: 'long', timeZone: 'UTC' })
-    .format(Date.UTC(2001, Number(date.slice(0, 2)) - 1, Number(date.slice(3, 5))));
+    .format(Date.UTC(2001, month - 1, dayOfMonth));
   return locale === 'fr' ? day.replace(/^1(?=\s)/, '1er') : day;
 }
 
@@ -126,6 +131,7 @@ export function formatUiText(text: UiText, formatter: UiTextFormatter): string {
 
 /** The day of the week, short, as the language and region write it: "Sun", "dim.". */
 function formatWeekday(time: number, locale: AppLocale, region?: string): string {
+  if (lacksIcelandic(locale)) return icelandic.weekday(new Date(time).getDay());
   return new Intl.DateTimeFormat(formatLocale(locale, region), { weekday: 'short' }).format(time);
 }
 

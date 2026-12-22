@@ -670,6 +670,9 @@ export const PRICES_BEFORE_TAX: ReadonlySet<string> = new Set<CountryCode>(${lis
 export const COUNTRY_NAMES: Record<CountryCode, Readonly<Record<CountryNameLanguage, string>>> = ${record(country =>
     `{ ${LANGUAGES.map(language => `${language}: ${JSON.stringify(country.names[language])}`).join(', ')} }`)};
 
+/** The Icelandic names alone, for a browser that has none of its own (src/lib/icelandic.ts). */
+export const ICELANDIC_COUNTRY_NAMES: Record<CountryCode, string> = ${record(country => JSON.stringify(country.names.is))};
+
 /** Typed beside a city to say which one is meant: "Lindau Deutschland". */
 export const COUNTRY_SEARCH_WORDS: Record<CountryCode, readonly string[]> = ${record(country => list(country.searchWords))};
 

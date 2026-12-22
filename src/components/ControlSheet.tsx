@@ -7,6 +7,7 @@ import { flushSync } from 'react-dom';
 import type { NotYetBrand } from '@/generated/scooterApi';
 import type { MapStyleName, ThemeName } from '@/lib/clientParams';
 import { awayEmoji, unshownLabel, unshownNote, type ProviderAway, type UnshownProvider } from '@/lib/dockModel';
+import { languageNamer } from '@/lib/formatLocale';
 import { SUPPORTED_LOCALES, useI18n, type AppLocale, type LocaleChoice, type TranslationKey } from '@/lib/i18n';
 import { formatMinimumRange, rangeFilterHelp, rangeScale, rangeSteps, rangeStepsMeters } from '@/lib/rangeSlider';
 import { SITE } from '@/lib/site';
@@ -603,11 +604,11 @@ export default function ControlSheet({
 function LanguageList() {
   const { t, locale, localeChoice, browserLocale, setLocale } = useI18n();
   const helpId = useId();
-  const names = new Intl.DisplayNames([locale], { type: 'language' });
+  const nameOf = languageNamer(locale);
   // "German" beside "Deutsch", as the language on screen calls it, unless that is the same name.
   // Norwegian is "Norwegian" beside "Norsk", not "Norwegian Bokmål".
   const nameOnScreen = (language: AppLocale) => {
-    const name = names.of(language === 'nb' ? 'no' : language) ?? '';
+    const name = nameOf(language);
     const capitalised = name.charAt(0).toLocaleUpperCase(locale) + name.slice(1);
     return capitalised === LOCALE_LABELS[language] ? null : capitalised;
   };

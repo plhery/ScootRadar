@@ -5,6 +5,7 @@ import { Fragment } from 'react';
 import { formatLocale } from '@/lib/formatLocale';
 import { boundsContainPoint, boundsIntersect, polygonContainsPoint } from '@/lib/geo';
 import { useI18n, type AppLocale, type TranslationKey } from '@/lib/i18n';
+import { lacksIcelandic } from '@/lib/icelandic';
 import { usePlaced } from '@/lib/usePlaced';
 import type { RuleKind, RuleZoneShape } from '@/lib/ruleZones';
 import type { MapBounds } from '@/lib/types';
@@ -90,12 +91,14 @@ export function formatSpeedLimits(speedsKph: readonly (number | undefined)[], lo
   }
   if (!speedsKph.length) return null;
   const tag = formatLocale(locale, region);
-  const withUnit = new Intl.NumberFormat(tag, {
+  const speed = new Intl.NumberFormat(tag, {
     style: 'unit',
     unit: miles ? 'mile-per-hour' : 'kilometer-per-hour',
     unitDisplay: 'short',
     maximumFractionDigits: 0,
   }).format(greatest);
+  // Germany's units stand in for Icelandic in a browser without it: "20 km/klst." rather than "20 km/h".
+  const withUnit = lacksIcelandic(locale) ? speed.replace('/h', '/klst.') : speed;
   return least === greatest ? withUnit : `${new Intl.NumberFormat(tag, { maximumFractionDigits: 0 }).format(least)}–${withUnit}`;
 }
 

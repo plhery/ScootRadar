@@ -52,6 +52,7 @@ import { ruleInForce, ruleShape, ruleZonesInView, visibleRules } from '@/lib/rul
 import { useI18n } from '@/lib/i18n';
 import { failureSurface, maintenanceNotice } from '@/lib/loadFailure';
 import { unfilteredCountInView } from '@/lib/nothingToShow';
+import { countryNamer } from '@/lib/formatLocale';
 import { placeForCity, recentPlace, searchNear, withCoverage, type Place } from '@/lib/places';
 import { shortcutFor } from '@/lib/shortcuts';
 import { useDesktopLayout } from '@/lib/useDesktopLayout';
@@ -726,8 +727,8 @@ export default function Home() {
   // Zoomed out, a country, a state or province, or neighbouring cities are drawn as one total.
   const mapClusters = useMemo(() => {
     if (!responseMeta?.overview) return viewportData.visibleClusters;
-    const countries = new Intl.DisplayNames([locale], { type: 'region' });
-    return groupCityTotals(viewportData.visibleClusters, viewportZoom, code => countries.of(code.toUpperCase()) ?? code, locale);
+    const nameOf = countryNamer(locale);
+    return groupCityTotals(viewportData.visibleClusters, viewportZoom, code => nameOf(code.toUpperCase()), locale);
   }, [locale, responseMeta?.overview, viewportData.visibleClusters, viewportZoom]);
 
   const representedVehicleCount = vehicles.length + clusters.reduce(
