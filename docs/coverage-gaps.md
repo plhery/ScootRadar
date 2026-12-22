@@ -2084,6 +2084,20 @@ hold none but paused feeds, and can end the same way.
   mid-December. None has a fixed date, so the catalog pauses none. Check that
   the feeds empty when the fleets go; if one keeps listing available scooters
   through the winter, look for the city's dates and add a `seasonal` window.
+- **When Hoppy starts in Gijón, expected in late December 2026:** the Gijón
+  guide (`alquiler-patinete-electrico-gijon`), which says nobody rents there and
+  Hoppy is coming, and Gijón's row in `alquilar-patinete-electrico`: Hoppy's
+  price, its zone and its app, each from Hoppy's or the city's page. Look for
+  its start with Yonkers on 29 December, then with Brussels on the 31st.
+- **29 December 2026:** Yonkers (`e-scooters-yonkers`). Bird had one scooter
+  left there on 22 December, and its guide says not to count on it. If Bird's
+  feed is empty, say that nobody rents there; if the scooters are back, say so.
+  The guides of towns without an operator stay.
+- **31 December 2026:** the seven guides that say Bolt still rents in Brussels
+  until the 30th say that no shared scooter does: `trottinette-electrique-bruxelles`,
+  `deelstep-brussel`, `e-scooters-brussels`, `louer-trottinette-electrique`,
+  `deelstep-huren`, `elektrische-step-regels-belgie` and
+  `e-scooter-rules-belgium`. Read Bolt's feed first.
 - **1 January 2027:** Brussels's ban starts; Bolt Bruxelles
   (`bolt_be_bruxelles`) should empty of scooters (2,412 on 21 December 2026,
   beside 2,178 e-bikes). Once it has, add it to

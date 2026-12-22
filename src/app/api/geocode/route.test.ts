@@ -419,7 +419,7 @@ describe('the count of requests to Geoapify', () => {
 
   /** The counts sent to the cache, with the token they were sent with. */
   function counts(fetchMock: ReturnType<typeof vi.fn>) {
-    return fetchMock.mock.calls.filter(([input]) => new URL(String(input)).origin === CACHE)
+    return fetchMock.mock.calls.filter(([input]) => String(input).startsWith(`${CACHE}/api/geocode-usage`))
       .map(([input, init]) => [new URL(String(input)).pathname + new URL(String(input)).search,
         (init as RequestInit).method, ((init as RequestInit).headers as Record<string, string>).Authorization]);
   }
@@ -1374,7 +1374,8 @@ describe('our own Photon', () => {
 
     expect(photonsAsked(fetchMock)).toEqual([[OWN_PHOTON, 'id.access', 'secret'], [PUBLIC_PHOTON, null, null]]);
     expect(await titles(response)).toEqual(['10 Rue de Rivoli']);
-    expect(warn).toHaveBeenCalledWith(JSON.stringify({ event: 'photon_fallback', failure }));
+    expect(warn).toHaveBeenCalledTimes(1);
+    expect(JSON.parse(String(warn.mock.calls[0][0]))).toMatchObject({ event: 'photon_fallback', failure });
   });
 
   it('gives ours three seconds, and the public one the rest of the ten one search has', async () => {
@@ -1398,6 +1399,90 @@ describe('our own Photon', () => {
     expect(photonsAsked(fetchMock)).toEqual([[OWN_PHOTON, 'id.access', 'secret']]);
     expect(response.status).toBe(503);
     expect(response.headers.get('retry-after')).toBe('60');
+  });
+});
+
+// The scooter cache, which asks komoot's Photon from its server's address (server/photonRelay.ts).
+describe('Photon asked by the cache', () => {
+  const CACHE = 'https://cache.example';
+  const WORKER = { GEOAPIFY_API_KEY: 'test-key', SCOOTER_SNAPSHOT_API_URL: CACHE, SCOOTER_SNAPSHOT_API_TOKEN: 'test-service-token' };
+  const RIVOLI = JSON.stringify({ features: [{ properties: { type: 'house', housenumber: '10', street: 'Rue de Rivoli',
+    postcode: '75004', city: 'Paris', countrycode: 'FR' }, geometry: { coordinates: [2.3594, 48.8556] } }] });
+
+  /** Geoapify answering with a status or finding nothing, the cache with a status, an error or Rivoli, and Photon with Rivoli. */
+  function stubSearch({ geoapify = 200, cache = 200 }: { geoapify?: number; cache?: number | Error } = {}) {
+    const fetchMock = vi.fn(async (input: URL, init?: RequestInit) => {
+      if (input.hostname === GEOAPIFY_HOST) return new Response('{"results":[]}', { status: geoapify });
+      if (input.href.startsWith(`${CACHE}/api/geocode-usage`)) return new Response(null, { status: 204 });
+      if (input.origin !== CACHE) return new Response(RIVOLI);
+      if (cache instanceof Error) throw cache;
+      return new Response(cache === 200 && init?.method === 'POST' ? RIVOLI : '{}', { status: cache });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    return fetchMock;
+  }
+
+  /** Whom Photon's places were asked of, in order. */
+  const askedForPlaces = (fetchMock: ReturnType<typeof stubSearch>) => fetchMock.mock.calls
+    .map(([input]) => input.origin + input.pathname)
+    .filter(url => url === `${CACHE}/api/photon` || url === 'https://photon.komoot.io/api/');
+
+  it.each([['finds nothing', 200], ['fails', 503]])('asks the cache when Geoapify %s, with the text in no URL', async (_, geoapify) => {
+    inWorker(WORKER);
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const fetchMock = stubSearch({ geoapify });
+
+    const response = await POST(postRequest('Rue de Rivoli 10', 'fr', PARIS));
+
+    expect(await shownRows(response)).toEqual([['10 Rue de Rivoli', '75004 Paris', false]]);
+    expect(response.headers.get('x-geocoding-data-source')).toContain('Photon, OpenStreetMap');
+    expect(askedForPlaces(fetchMock)).toEqual([`${CACHE}/api/photon`]);
+    const [url, init] = fetchMock.mock.calls.find(([input]) => input.pathname === '/api/photon')!;
+    expect(url.search).toBe('');
+    expect(init).toMatchObject({ method: 'POST', redirect: 'manual', headers: { Authorization: 'Bearer test-service-token' } });
+    expect((init!.body as URLSearchParams).get('q')).toBe('Rue de Rivoli 10');
+    expect((init!.body as URLSearchParams).getAll('layer')).toContain('house');
+  });
+
+  it('asks neither when Geoapify finds places', async () => {
+    inWorker(WORKER);
+    const fetchMock = stubUpstreams({ geoapify: [[{ result_type: 'street', name: 'Bahnhofstrasse', city: 'Zürich', country_code: 'ch' }, 47.3726, 8.5389]] });
+    await POST(postRequest('Bahnhofstrasse', 'de', ZURICH));
+    expect(asked(fetchMock, new URL(CACHE).hostname).filter(url => url.pathname === '/api/photon')).toEqual([]);
+    expect(asked(fetchMock, PHOTON_HOST)).toEqual([]);
+  });
+
+  it.each<[cache: number | Error, reason: string | undefined]>([
+    [502, 'HTTP 502'],
+    // A cache from before it asked Photon, or one that no longer takes the token.
+    [405, 'HTTP 405'],
+    [401, 'HTTP 401'],
+    [new TypeError('Network connection lost.'), 'TypeError: Network connection lost.'],
+    [new DOMException('The operation timed out.', 'TimeoutError'), undefined],
+  ])('asks Photon itself when the cache answers %s, without the cache\'s token', async (cache, reason) => {
+    inWorker(WORKER);
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const fetchMock = stubSearch({ cache });
+
+    const response = await POST(postRequest('Rue de Rivoli 10', 'fr', PARIS));
+
+    expect(await shownRows(response)).toEqual([['10 Rue de Rivoli', '75004 Paris', false]]);
+    expect(askedForPlaces(fetchMock)).toEqual([`${CACHE}/api/photon`, 'https://photon.komoot.io/api/']);
+    const [, init] = fetchMock.mock.calls.find(([input]) => input.hostname === PHOTON_HOST)!;
+    expect(new Headers(init!.headers).get('authorization')).toBeNull();
+    expect(warn.mock.calls.map(([line]) => JSON.parse(String(line))))
+      .toContainEqual({ event: 'photon_fallback', failure: reason ? 'unavailable' : 'timedOut', ...(reason && { reason }) });
+  });
+
+  it('asks nobody again when Photon tells the cache there were too many searches', async () => {
+    inWorker(WORKER);
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const fetchMock = stubSearch({ cache: 429 });
+
+    const response = await POST(postRequest('Rue de Rivoli 10', 'fr', PARIS));
+
+    expect(response.status).toBe(503);
+    expect(askedForPlaces(fetchMock)).toEqual([`${CACHE}/api/photon`]);
   });
 });
 

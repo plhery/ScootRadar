@@ -15,11 +15,15 @@ const { initErrorReporting, reportDiscoveryFailing, reportedWorkerSilence, repor
 
 beforeEach(() => vi.clearAllMocks());
 
-it('omits Google authentication URLs containing a runtime API key from breadcrumbs', () => {
+it('omits Google authentication URLs containing a runtime API key, and searched addresses, from breadcrumbs', () => {
   initErrorReporting({ SENTRY_DSN: 'https://key@o1.ingest.sentry.io/1' });
   const options = vi.mocked(Sentry.init).mock.calls[0][0]!;
   expect(options.beforeBreadcrumb!({ category: 'fetch', data: {
     url: 'https://securetoken.googleapis.com/v1/token?key=private-test-key', status_code: 200,
+  } }, {})).toBeNull();
+  // What a rider typed in the address search (photonRelay.ts).
+  expect(options.beforeBreadcrumb!({ category: 'fetch', data: {
+    url: 'https://photon.komoot.io/api/?q=Rue+de+Rivoli+10', status_code: 200,
   } }, {})).toBeNull();
   const portRead = { category: 'fetch', data: { url: 'https://asia-northeast1-luup-prod.cloudfunctions.net/mobileApiDBReader-ports/by-location' } };
   expect(options.beforeBreadcrumb!(portRead, {})).toEqual(portRead);

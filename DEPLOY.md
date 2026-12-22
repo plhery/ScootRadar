@@ -214,8 +214,15 @@ unless a city of the catalog starts with the text. Without the key, the search
 asks Photon alone. The cache counts the requests sent to Geoapify, and Grafana
 warns past 2,400 in a day (docs/OBSERVABILITY.md).
 
-Photon is komoot's public one unless `PHOTON_API_URL` in `vars` names one of our
-own; only `https://` addresses are used. Ours sits behind Cloudflare Access:
+Photon is komoot's public one, which the scooter cache asks for the Worker
+(`POST /api/photon`, with `SCOOTER_SNAPSHOT_API_TOKEN`): it refuses connections
+from some of Cloudflare's addresses (DATA_SOURCES.md). When the cache fails or
+takes over three seconds, the Worker asks Photon itself and logs
+`photon_fallback`. The typed text goes to the cache in the body of the request:
+never put it in a URL there, as Traefik logs them.
+
+`PHOTON_API_URL` in `vars` names a Photon of our own, asked instead of the
+cache; only `https://` addresses are used. Ours would sit behind Cloudflare Access:
 store the two halves of an Access service token with
 `npx wrangler secret put PHOTON_ACCESS_CLIENT_ID` and
 `npx wrangler secret put PHOTON_ACCESS_CLIENT_SECRET`. Without both, no token is

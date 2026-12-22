@@ -44,7 +44,7 @@ export default function PrivacyPage() {
       <article className="legal-content">
         <Link className="legal-back" href="/map">← Back to {SITE_NAME}</Link>
         <h1>Privacy</h1>
-        <p>Last updated: 6 December 2026</p>
+        <p>Last updated: 22 December 2026</p>
 
         <h2>Overview</h2>
         <p>
@@ -94,7 +94,9 @@ export default function PrivacyPage() {
           first. Geoapify generally keeps the data of a successful request for no
           longer than 24 hours. When Geoapify cannot answer or finds nothing, the same is
           also sent to Photon, a search service on OpenStreetMap data run by komoot in
-          Germany. {SITE_NAME} does not send your IP address with them. Cities in the {SITE_NAME}{' '}
+          Germany, by way of our own server in Germany, the one that holds the scooter data. That
+          server passes it on, and neither logs nor stores it; when it does not answer, Photon is
+          asked without it. {SITE_NAME} does not send your IP address with them. Cities in the {SITE_NAME}{' '}
           catalogue are found without contacting either; their names are still sent to
           Geoapify, to find other towns of the same name. The current app sends search text in
           the request body, and instructs browsers and intermediary caches not to store the

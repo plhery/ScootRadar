@@ -2,6 +2,7 @@ import { isIP } from 'node:net';
 import * as Sentry from '@sentry/node';
 import type { FeedSnapshot } from '../src/lib/scooterSnapshots';
 import type { FeedStateChange } from './feedStateLog';
+import { PHOTON_ORIGIN } from './photonRelay';
 
 const REPORT_INTERVAL_MS = 3600_000;
 const DISCOVERY_REPORT_AFTER_MS = 15 * 60_000;
@@ -29,10 +30,11 @@ export function initErrorReporting(env: Record<string, string | undefined> = pro
     // and pauses the cache at every exception, caught ones included, while a worker reads them.
     includeLocalVariables: false,
     // Google's token endpoint carries its client API key in the URL. Keep authentication
-    // requests out of HTTP breadcrumbs; their status is reported by the collector itself.
+    // requests out of HTTP breadcrumbs; their status is reported by the collector itself. A call to
+    // Photon carries what a rider typed in the address search.
     beforeBreadcrumb(breadcrumb) {
       const url = breadcrumb.data?.url;
-      if (typeof url === 'string' && url.startsWith('https://securetoken.googleapis.com/')) return null;
+      if (typeof url === 'string' && ['https://securetoken.googleapis.com/', `${PHOTON_ORIGIN}/`].some(start => url.startsWith(start))) return null;
       return breadcrumb;
     },
     beforeSend(event) {

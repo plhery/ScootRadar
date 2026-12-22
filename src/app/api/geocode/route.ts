@@ -50,9 +50,9 @@ const GEOAPIFY_TYPES: Record<string, string> = {
   postcode: 'other',
   unknown: 'other',
 };
-// komoot's public Photon, unless PHOTON_API_URL names our own (photonService).
-const PUBLIC_PHOTON_URL = 'https://photon.komoot.io/api/';
-// Our own Photon answers in a fraction of a second: one that takes longer is
+// komoot's public Photon, asked after our own or the cache, where the Worker has either (photonService).
+const PUBLIC_PHOTON: PhotonService = { url: 'https://photon.komoot.io/api/', headers: {} };
+// Our own Photon, or the cache's call to the public one, answers in a fraction of a second: one that takes longer is
 // left for the public one.
 const OWN_PHOTON_TIMEOUT_MS = 3_000;
 const PHOTON_RESULT_LIMIT = 15;
@@ -349,9 +349,11 @@ function validCoordinate(lat: number, lng: number): boolean {
   return Number.isFinite(lat) && lat >= -90 && lat <= 90 && Number.isFinite(lng) && lng >= -180 && lng <= 180;
 }
 
-async function fetchJson(url: URL, headers: Record<string, string>, timeoutMs: number): Promise<Upstream<unknown>> {
+/** With a body it is posted, and its headers, the cache's token, go to no redirect target. */
+async function fetchJson(url: URL, headers: Record<string, string>, timeoutMs: number, body?: URLSearchParams): Promise<Upstream<unknown>> {
   try {
     const response = await fetch(url, {
+      ...(body && { method: 'POST', body, redirect: 'manual' as const }),
       headers: { Accept: 'application/json', 'User-Agent': SERVICE_USER_AGENT, ...headers },
       signal: AbortSignal.timeout(Math.max(0, timeoutMs)),
     });
@@ -471,15 +473,24 @@ function photonLines(properties: Record<string, unknown>, lat: number, lng: numb
 /** Where Photon is asked. */
 interface PhotonService {
   url: string;
-  /** Our own instance's Cloudflare Access service token; nothing for the public one. */
+  /** Our own instance's Cloudflare Access service token, or the cache's token; nothing for the public one. */
   headers: Record<string, string>;
+  /** Takes the search in the request's body: the cache, whose proxy logs each URL. */
+  inBody?: boolean;
 }
 
-/** Our own Photon where PHOTON_API_URL names one over HTTPS, with the Access
-    token where both of its halves are set; komoot's public instance otherwise. */
+/** Whom to ask before komoot's public Photon: our own where PHOTON_API_URL names one over HTTPS, with
+    the Access token where both of its halves are set, or else the scooter cache, which asks the public
+    one from its server's address (server/photonRelay.ts), where the Worker has its token. Nobody otherwise. */
 function photonService(settings: Record<string, unknown>): PhotonService | null {
   const url = settings.PHOTON_API_URL;
-  if (typeof url !== 'string' || !url.startsWith('https://')) return null;
+  if (typeof url !== 'string' || !url.startsWith('https://')) {
+    const cache = text(settings.SCOOTER_SNAPSHOT_API_URL);
+    const token = text(settings.SCOOTER_SNAPSHOT_API_TOKEN);
+    return cache && token
+      ? { url: new URL('/api/photon', cache).href, headers: { Authorization: `Bearer ${token}` }, inBody: true }
+      : null;
+  }
   const id = settings.PHOTON_ACCESS_CLIENT_ID;
   const secret = settings.PHOTON_ACCESS_CLIENT_SECRET;
   const headers: Record<string, string> = typeof id === 'string' && id && typeof secret === 'string' && secret
@@ -590,7 +601,7 @@ function streetsFolded(candidates: Candidate[], { near }: From): Candidate[] {
   });
 }
 
-async function searchPhoton(search: Search, own: PhotonService | null, deadline: number, anywhere = false): Promise<Upstream<Found>> {
+async function searchPhoton(search: Search, first: PhotonService | null, deadline: number, anywhere = false): Promise<Upstream<Found>> {
   const { query, language, near } = search;
   const params = new URLSearchParams({
     q: query,
@@ -608,21 +619,22 @@ async function searchPhoton(search: Search, own: PhotonService | null, deadline:
     params.set('lon', String(near[1]));
     params.set('location_bias_scale', PHOTON_BIAS_SCALE);
   }
-  const ask = (service: string, headers: Record<string, string>, timeoutMs: number) => {
-    const url = new URL(service);
+  const ask = (service: PhotonService, timeoutMs: number) => {
+    const url = new URL(service.url);
+    if (service.inBody) return fetchJson(url, service.headers, timeoutMs, params);
     url.search = params.toString();
-    return fetchJson(url, headers, timeoutMs);
+    return fetchJson(url, service.headers, timeoutMs);
   };
   const timeLeft = () => deadline - Date.now();
 
-  let answer = own
-    ? await ask(own.url, own.headers, Math.min(OWN_PHOTON_TIMEOUT_MS, timeLeft()))
-    : await ask(PUBLIC_PHOTON_URL, {}, timeLeft());
-  // Ours down, restarting on a new database, slow or refusing an expired
-  // token: the public one stands in. Not with what ours turned away as too many.
-  if (own && !answer.ok && answer.failure !== 'rateLimited') {
-    console.warn(JSON.stringify({ event: 'photon_fallback', failure: answer.failure }));
-    answer = await ask(PUBLIC_PHOTON_URL, {}, timeLeft());
+  let answer = first
+    ? await ask(first, Math.min(OWN_PHOTON_TIMEOUT_MS, timeLeft()))
+    : await ask(PUBLIC_PHOTON, timeLeft());
+  // Ours or the cache down, restarting, slow or refusing an expired token: the public
+  // one is asked from here. Not with what was turned away as too many.
+  if (first && !answer.ok && answer.failure !== 'rateLimited') {
+    console.warn(JSON.stringify({ event: 'photon_fallback', failure: answer.failure, reason: answer.reason }));
+    answer = await ask(PUBLIC_PHOTON, timeLeft());
   }
   if (!answer.ok) return answer;
   const features = (answer.value as PhotonResponse | null)?.features;
@@ -811,10 +823,9 @@ async function searchPlaces(search: Search, settings: Record<string, unknown>, k
   // Dubai Mall in Arabic, only over Dubai, and nothing for "Bahnhofstrase 10". Photon
   // is asked anywhere, as Geoapify was, with what is left of the search's time. If it
   // cannot answer, the search has failed: on 21 December 2026 it could not every other
-  // time, and "Place du Châtelet Paris" was said to be no place. Its server refuses the
-  // connection, which fetch gives as HTTP 521, most likely from some of the addresses
-  // Cloudflare's customers share, and asking again at once gets the same (22 December). Not after near misses, which are
-  // shown as fast as before: "Alexanderpltz" is Alexanderplatz to Geoapify.
+  // time, and "Place du Châtelet Paris" was said to be no place: hence the cache asks it
+  // first (photonService). Not after near misses, which are shown as fast as before:
+  // "Alexanderpltz" is Alexanderplatz to Geoapify.
   if (found.value.candidates.length || cityOnItsWay) return found;
   const more = await searchPhoton(search, photon, deadline, true);
   if (more.ok) return { ok: true, value: { sources: ['Geoapify', 'Photon'], candidates: more.value.candidates } };

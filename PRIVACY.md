@@ -1,6 +1,6 @@
 # Privacy
 
-Last updated: 6 December 2026
+Last updated: 22 December 2026
 
 ScootRadar has no accounts or advertising. It does not intentionally retain precise user locations or address
 searches, except the last place chosen in the search, which stays on the device (see below).
@@ -26,7 +26,10 @@ searches, except the last place chosen in the search, which stays on the device 
   device, goes with it so that places in that country come first. Geoapify
   generally keeps the data of a successful request for no longer than 24
   hours. When Geoapify cannot answer or finds nothing, the same also goes to
-  komoot's Photon service in Germany (OpenStreetMap data). Cities in the
+  komoot's Photon service in Germany (OpenStreetMap data), by way of ScootRadar's
+  own server in Germany, the one that holds the scooter data. That server passes
+  it on without the user's IP address and neither logs nor stores it; when it
+  does not answer, Photon is asked without it. Cities in the
   ScootRadar catalogue are found without contacting either; their names still
   go to Geoapify, to find other towns of the same name.
 - OpenFreeMap receives normal map tile requests from the user's device: from the website, with its origin as the referrer (no page path or query string), and from the Android app. The iOS app's map comes from Apple Maps. The tiles hold OpenStreetMap data and are drawn on the device.

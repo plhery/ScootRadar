@@ -326,6 +326,10 @@ those not from sharedmobility.ch (see [Empty feeds](#empty-feeds)):
   to the cache's `POST /api/geocode-usage?geoapify=N`, with the token the Worker reads
   scooters with; a failure is logged as `geoapify_count_failure` in Workers Logs and
   not retried. By build, as the old and new containers both answer during a deploy.
+- `scootradar_http_requests_total{route="/api/photon"}`: address searches the cache asked
+  komoot's Photon for the Worker, when Geoapify failed or found nothing. `200` is an answer,
+  places or none, `429` too many searches for Photon, and `502` no answer within three seconds,
+  after which the Worker asks Photon itself. What was typed is in no metric, log or error report.
 - `scootradar_feed_collections_total{outcome="ok|failed"}` and
   `scootradar_feed_collection_duration_seconds_sum/_count`, per feed.
 - `scootradar_http_requests_total{route, status}` and
@@ -782,6 +786,11 @@ about 12:50 UTC, by [Hologram](https://stspg.io/xxcdbmz647nk),
 scooters in an hour: Ryde fell from 11,800 to 614, Luup's Tokyo from 11,900 to 13, and
 Veo, Pony, Moin, Yoio, Spin, Bird, Lyft and some towns of Lime, Dott, Hopp and Bolt by a
 part of their fleets. They came back scooter by scooter, most by 14:30, Ryde's by 21:30.
+Bolt's in Zürich and Basel fell from 954 to 365 and from 170 to 73 over two hours and
+came back together at 18:20, as the scooters of one SIM provider would, while Bolt's other towns,
+read with the same account from the same address, held. In the same hours Dott lost 44%
+of its scooters in Basel and 36% in Zürich, and Voi a quarter of its Swiss ones, from
+other servers.
 
 To tell it from a fault of ours: feeds read as one document (Veo's, Spin's, Bird's) fall
 as well as swept maps, each town by its own share, other towns of the same operator and

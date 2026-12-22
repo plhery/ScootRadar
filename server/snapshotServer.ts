@@ -24,6 +24,7 @@ import { gaugedFeeds, type SnapshotMetrics } from './metrics';
 import type { VisitorLedger } from './visitorLedger';
 import type { PublicVehicleIds } from './publicVehicleIds';
 import { reportError } from './errorReporting';
+import { PHOTON_PATH, relayPhoton } from './photonRelay';
 import { ALWAYS_FAST, feedState, parkingUp, type FeedCadence } from './feedStateLog';
 
 /** Collects feeds on demand: the scheduler. */
@@ -115,13 +116,15 @@ interface ServerOptions {
    * on 5 December 2026, all for a body it throws away. 0, the default: judged at each request.
    */
   healthDetailMs?: number;
+  /** Asks Photon for the Worker's address searches (photonRelay.ts): fetch by default. */
+  askPhoton?: typeof fetch;
 }
 
 // The Worker's address searches report here how many requests they sent to Geoapify.
 const GEOCODE_USAGE_PATH = '/api/geocode-usage';
 const ZONES_PATH = '/api/zones';
 // The Ryde bridge's paths are listed too (rydeBridge.ts): until 7 November 2026 they counted as 'other'.
-const ROUTES = new Set(['/api/scooters', ZONES_PATH, GEOCODE_USAGE_PATH, '/health', '/ready', '/feeds', '/metrics',
+const ROUTES = new Set(['/api/scooters', ZONES_PATH, GEOCODE_USAGE_PATH, PHOTON_PATH, '/health', '/ready', '/feeds', '/metrics',
   '/internal/ryde/job', '/internal/ryde/result', '/internal/ryde/status']);
 
 export function createSnapshotServer(options: ServerOptions) {
@@ -160,7 +163,7 @@ export function createSnapshotServer(options: ServerOptions) {
       if (!options.rydeBridge) { response.writeHead(404); response.end('{}'); return; }
       await options.rydeBridge.handle(request, response); return;
     }
-    const method = url.pathname === GEOCODE_USAGE_PATH ? 'POST' : 'GET';
+    const method = url.pathname === GEOCODE_USAGE_PATH || url.pathname === PHOTON_PATH ? 'POST' : 'GET';
     if (request.method !== method) { response.writeHead(405, { Allow: method }); response.end('{}'); return; }
     if (url.pathname === GEOCODE_USAGE_PATH) {
       if (!fromWorker(request)) { response.writeHead(401); response.end('{}'); return; }
@@ -169,6 +172,11 @@ export function createSnapshotServer(options: ServerOptions) {
       if (!Number.isInteger(requests) || requests < 1 || requests > 10) { response.writeHead(400); response.end('{}'); return; }
       options.metrics?.recordGeoapifyRequests(requests);
       response.writeHead(204); response.end(); return;
+    }
+    if (url.pathname === PHOTON_PATH) {
+      if (!fromWorker(request)) { response.writeHead(401); response.end('{}'); return; }
+      await relayPhoton(request, response, options.askPhoton);
+      return;
     }
     let snapshot = options.snapshot();
     const now = Date.now();

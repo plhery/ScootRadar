@@ -232,8 +232,9 @@ Two other vars name services: `SCOOTER_SNAPSHOT_API_URL`, the scooter cache
   holds ([`.env.example`](.env.example)); without them, those providers are
   left out. The feeds see your `SITE_NAME` and `SITE_URL` in the user agent,
   and sharedmobility.ch your `CONTACT_EMAIL`.
-- **Address search:** komoot's public Photon, or Geoapify with the Worker secret
-  `GEOAPIFY_API_KEY` ([DEPLOY.md](DEPLOY.md)).
+- **Address search:** komoot's public Photon, asked through the scooter cache where
+  you run one, or Geoapify with the Worker secret `GEOAPIFY_API_KEY`
+  ([DEPLOY.md](DEPLOY.md)).
 - **Walking routes:** `WALK_ROUTE_API_URL`, FOSSGIS's public Valhalla in the
   repository's file. Its terms allow one request a second and no heavy use: a
   busy site runs its own.

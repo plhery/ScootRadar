@@ -571,13 +571,23 @@ centre, with what is left of the search's ten seconds; not when a city of the
 catalog starts with the text, which is shown at once, nor after Geoapify's near
 misses. If Photon cannot answer then, the search has failed, which the app says
 and offers to try again, and the Worker logs `photon_failure`: it does not say
-that there is no such place. The reason in that line was `HTTP 521` on
-22 December 2026: Photon's server refused the connection. It did so for three of
-the 18 searches that needed it, and for none of 22 calls from a server of ours,
-so most likely it refuses some of the addresses that all of Cloudflare's
-customers share; asked again at once, it refuses again. Its use is free within reasonable limits and may be throttled;
-`PHOTON_API_URL` points the search at a Photon of our own, with the public one
-standing in when ours fails (see DEPLOY.md). The `X-Geocoding-Data-Source`
+that there is no such place.
+
+The Worker has the scooter cache ask Photon, from our server's address
+(`POST /api/photon`, `server/photonRelay.ts`), with the token it reads scooters
+with, and asks Photon itself when the cache fails or takes over three seconds
+(`photon_fallback` in the log, with the reason), but not when Photon answers that
+there were too many searches. The typed text goes to the cache in the request's
+body, as our server's proxy logs URLs, and the cache neither logs nor keeps it.
+Until 22 December 2026 the Worker asked Photon itself, whose server refused the
+connection (`HTTP 521`) of some of the addresses that all of Cloudflare's
+customers share. That morning 16 of 27 searches that needed Photon failed, 16 of
+the 20 answered in Frankfurt and none of the 7 in Hamburg. It refused none of 22
+calls from our server, and asked again at once it refused again.
+
+Photon's use is free within reasonable limits and may be throttled;
+`PHOTON_API_URL` points the search at a Photon of our own instead of the cache,
+with the public one standing in when ours fails (see DEPLOY.md). The `X-Geocoding-Data-Source`
 response header names where the answer came from: `Verified scooter city
 catalog` when the catalog has a city of the name, then the services that
 answered (`Geoapify`, `Photon`), then `OpenStreetMap`, as in
