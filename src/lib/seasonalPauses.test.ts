@@ -295,6 +295,77 @@ describe('a city with a winter pause', () => {
   });
 });
 
+describe('a pause until spring', () => {
+  // Hoppy's in Kos, as the catalog has it: none from 3 November 2026, and no day set for their return.
+  const spring = { from: '11-03', until: 'spring', timeZone: 'Europe/Athens' };
+  const KOS: [number, number] = [36.8938, 27.2877];
+  const january = Date.parse('2027-01-20T12:00:00Z');
+
+  it('holds from its first day until 1 May at the latest, and is told only where no other end is known', () => {
+    expect(pauseHolds(spring, Date.parse('2026-11-02T21:59:00Z'))).toBe(false); // midnight in Athens is 22:00 UTC
+    expect(pauseHolds(spring, Date.parse('2026-11-02T22:00:00Z'))).toBe(true);
+    expect(pauseHolds(spring, Date.parse('2027-04-30T20:59:00Z'))).toBe(true);
+    expect(pauseHolds(spring, Date.parse('2027-04-30T21:00:00Z'))).toBe(false);
+    expect(pausesReturn([spring], january)).toEqual({ spring: true });
+    expect(pausesReturn([spring, { ...spring, until: '03-10' }], january)).toEqual({ month: 3 });
+    expect(pausesReturn([spring, { ...spring, from: '12-15', until: 'clear' }], january)).toEqual({ from: '12-15' });
+    expect(pausesReturn([spring], Date.parse('2027-07-01T12:00:00Z'))).toBeNull();
+  });
+
+  it('says in every language that the scooters of Kos are back in spring, while none is in view', () => {
+    const notices = (now: number, inView: number) => {
+      const model = dockModel({
+        count: inView, originInViewport: false, nearest: null, loading: null, failure: null, outOfDate: false, hasData: true,
+        meta: { generatedAt: new Date(now).toISOString(), partial: false, stale: false, failedSources: [], sources: {},
+          truncated: false, totalVehicles: inView, mode: 'vehicles', zoom: 14, seasonOver: inView ? [] : ['greece:hoppy_gr_kos'] },
+        lastUpdated: now - 30_000, now, representedCount: inView, viewportProviders: ['hoppy'], viewportCenter: KOS,
+        providerCounts: inView ? { hoppy: inView } : {}, providersInView: new Set(inView ? ['hoppy'] : []),
+        enabledProviders: new Set(['hoppy']), unfilteredCount: inView, seasonalPause,
+      });
+      if (model.kind !== 'summary') throw new Error(`Expected the summary, got ${model.kind}`);
+      return model.notices.filter(entry => entry.kind === 'season');
+    };
+    const [notice] = notices(january, 0);
+    expect(notice).toEqual({ kind: 'season', text: { key: 'dock.seasonUntilSpring', values: { city: 'Kos' } } });
+    // Hoppy back at Easter: its scooters on the map, and the notice gives way.
+    expect(notices(Date.parse('2027-03-28T12:00:00Z'), 40)).toEqual([]);
+    expect(notices(Date.parse('2027-05-02T12:00:00Z'), 0)).not.toContainEqual(notice);
+
+    const say = (locale: AppLocale) => formatUiText(notice!.text, { locale,
+      t: (key, values) => translate(locale, key, values), formatNumber: String });
+    expect(say('en')).toBe('Off season in Kos: scooters are back in spring');
+    expect(say('de')).toBe('Saisonpause in Kos: Scooter wieder im Frühling');
+    expect(say('fr')).toBe('Pause saisonnière à Kos\u00a0: retour des trottinettes au printemps');
+    expect(say('it')).toBe('Pausa stagionale a Kos: monopattini di nuovo in primavera');
+    expect(say('nb')).toBe('Kos: sesongpause, elsparkesyklene er tilbake til våren');
+    expect(say('nl')).toBe('Seizoenspauze in Kos: deelsteps terug in het voorjaar');
+    expect(say('pt')).toBe('Pausa sazonal em Kos: trotinetes de volta na primavera');
+    expect(say('es')).toBe('Pausa de temporada en Kos: los patinetes vuelven en primavera');
+    expect(say('is')).toBe('Kos: árstíðabundið hlé, rafskúturnar koma aftur í vor');
+  });
+
+  it('is named in the answers as a closed season while the feed lists nothing, for the apps that read no such end', () => {
+    const answer = (vehicles: FeedSnapshot['vehicles'], now = january) => querySnapshot({ version: 1, updatedAt: now,
+      feeds: [{ id: 'greece:hoppy_gr_kos', source: 'greece' as FeedSnapshot['source'], provider: 'hoppy',
+        coverage: [{ south: 36.8666, west: 27.174, north: 36.9192, east: 27.3618 }], vehicles,
+        observedAt: now - 60_000, attemptedAt: now - 60_000, stale: false, failed: false, skipped: false }],
+      overview: { generatedAt: now, feedIds: [], cities: [] } },
+    { bounds: { south: 36.88, west: 27.27, north: 36.91, east: 27.31 }, minBattery: 0 }, 16, now);
+    expect(answer([]).meta).toMatchObject({ seasonOver: ['greece:hoppy_gr_kos'], failedSources: [], partial: false });
+    const back = answer([{ vehicle_id: 'kos-1', lat: 36.8938, lng: 27.2877, provider: 'hoppy', battery: 80, range_m: null,
+      distance_m: null, deep_link: null }]);
+    expect(back.vehicles).toHaveLength(1);
+    expect(back.meta.seasonOver).toBeUndefined();
+    expect(answer([], Date.parse('2027-05-02T12:00:00Z')).meta.seasonOver).toBeUndefined();
+  });
+
+  it('is told by a chip for its first month, with no day or streets to wait for', () => {
+    const kos = REGIONAL_SCOOTER_CITIES.find(city => city.id === 'gr:Kos')!;
+    expect(providersOnBreak(kos, Date.parse('2026-11-10T12:00:00Z'))).toEqual([{ provider: 'hoppy', city: 'Kos' }]);
+    expect(providersOnBreak(kos, Date.parse('2026-12-22T12:00:00Z'))).toEqual([]);
+  });
+});
+
 describe('a night ban', () => {
   it('curfews a feed only while it holds at every area of it', () => {
     // Dott in Trondheim: Friday 16 October 2026 at 23:30, Saturday at 05:00, and Monday at 23:30.

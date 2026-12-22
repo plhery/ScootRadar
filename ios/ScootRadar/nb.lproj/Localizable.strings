@@ -181,6 +181,7 @@
 "Off season in %1$@: scooters are back in %2$@" = "%1$@: sesongpause, elsparkesykler igjen i %2$@";
 "Off season in %1$@: from %2$@ until the streets are clear" = "%1$@: sesongpause fra %2$@ til det er snø- og isfritt";
 "Off season in %@: scooters are back when the operator reopens" = "%@: sesongpause, elsparkesyklene er tilbake når operatøren åpner igjen";
+"Off season in %@: scooters are back in spring" = "%@: sesongpause, elsparkesyklene er tilbake til våren";
 "Night ban in %1$@: you can rent it from %2$@" = "%1$@: nattforbud, kan leies fra kl. %2$@";
 "No scooters here right now. Zoom out or move the map." = "Ingen elsparkesykler her akkurat nå. Zoom ut eller flytt kartet.";
 

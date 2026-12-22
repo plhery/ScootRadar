@@ -9,7 +9,7 @@ import { CITY_OVERVIEW_MAX_ZOOM } from '@/lib/mapCoverage';
 import { PARKING_MAX_AGE_MS, PARKING_MIN_ZOOM, type ParkingSnapshot } from '@/lib/parking';
 import { answerStations, type StationPlace } from '@/lib/bikeStations';
 import { scooterResponse } from '@/lib/scooterResponse';
-import { providersOnBreak, snapshotPaused, type ProviderBreak } from '@/lib/seasonalPauses';
+import { providersOnBreak, snapshotPaused, springPaused, type ProviderBreak } from '@/lib/seasonalPauses';
 import { withUnsupported } from '@/lib/unsupportedProviders';
 import { effectiveRange, passesMinimums, reportsBatteryOnly } from '@/lib/range';
 import { addBatteryRanges, batteryFullRange } from '@/lib/batteryFullRanges';
@@ -306,10 +306,12 @@ const scootersAlone = (feed: FeedSnapshot, kinds: ReadonlySet<VehicleKind> | und
 
 /**
  * The feeds in view whose operator says their season is over, whichever providers are shown: the
- * dock shows their town paused for the season (seasonalPauses.ts).
+ * dock shows their town paused for the season (seasonalPauses.ts). And those that list nothing in their catalog's
+ * pause until spring, an end the apps published before 22 December 2026 can't read.
  */
-function seasonOverIn(snapshot: MobilitySnapshot, bounds: MapBounds): Pick<ScooterResponseMeta, 'seasonOver'> {
-  const seasonOver = snapshot.feeds.filter(feed => feed.seasonOver && coverageIntersects(feed.coverage, bounds))
+function seasonOverIn(snapshot: MobilitySnapshot, bounds: MapBounds, now: number): Pick<ScooterResponseMeta, 'seasonOver'> {
+  const seasonOver = snapshot.feeds.filter(feed => (feed.seasonOver || (!feed.vehicles.length && springPaused(feed.id, now)))
+    && coverageIntersects(feed.coverage, bounds))
     .map(feed => feed.id).sort();
   return seasonOver.length ? { seasonOver } : {};
 }
@@ -747,7 +749,7 @@ function overviewResponse(snapshot: MobilitySnapshot, query: FeedQuery, zoom: nu
       expiresAt: new Date(snapshot.overview.generatedAt + OVERVIEW_MAX_AGE_MS).toISOString(),
       truncated: false, totalVehicles: Object.values(providers).reduce((a, b) => a + b, 0),
       mode: 'clusters', zoom, overview: true, refreshAfterSeconds: 3600,
-      availableProviders: providersForViewport(query.bounds, query.vehicleKinds), ...seasonOverIn(snapshot, query.bounds) },
+      availableProviders: providersForViewport(query.bounds, query.vehicleKinds), ...seasonOverIn(snapshot, query.bounds, now) },
   };
 }
 
@@ -1136,7 +1138,7 @@ function answerSnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom: numb
       ? 0 : REFRESHING_RETRY_SECONDS * 1000 } : {}),
     ...(lastSeenTimes.length ? { lastSeenAt: new Date(Math.min(...lastSeenTimes)).toISOString() } : {}),
     availableProviders: providersForViewport(query.bounds, query.vehicleKinds),
-    ...seasonOverIn(snapshot, query.bounds),
+    ...seasonOverIn(snapshot, query.bounds, now),
   }, previous, Object.fromEntries([...lastSeenProviders].map(([provider, { seenAt, updating }]) =>
     [provider, { seenAt: new Date(seenAt).toISOString(), updating }])));
   // The bike stations in view, where the bikes show one by one: those of the feeds whose positions show, with the bikes of

@@ -1938,14 +1938,15 @@ struct RentalCurfew: Sendable {
 struct ScooterSeasonalPause: Equatable, Sendable {
     /// Local "MM-DD": the first day without scooters.
     let from: String
-    /// Local "MM-DD": the first day they are back; or "clear", once the streets
-    /// are clear of snow and ice, on no set day, as in Skien.
+    /// Local "MM-DD": the first day they are back; or, on no set day, "clear",
+    /// once the streets are clear of snow and ice, as in Skien, or "spring", as
+    /// in Kos and other seaside towns.
     let until: String
     /// The IANA time zone the dates are in.
     let timeZone: String
 
-    /// The first day a pause until the streets are clear no longer holds, like
-    /// CLEAR_BY on the web: 1 May, when Tromsø, the northernmost town covered,
+    /// The first day a pause until the streets are clear, or until spring, no
+    /// longer holds, like CLEAR_BY on the web: 1 May, when Tromsø, the northernmost town covered,
     /// starts its season. The dock shows such a pause only while no scooter is
     /// in view, so it gives way as soon as the operator brings them back.
     static let clearBy = "05-01"
@@ -1956,6 +1957,8 @@ struct ScooterSeasonalPause: Equatable, Sendable {
         case month(Int)
         /// Once the streets are clear, on no set day, after a pause from that local "MM-DD".
         case clear(from: String)
+        /// In spring, on no set day.
+        case spring
         /// When its operators open its season again: they have closed it, and set no day.
         case seasonOver
     }
@@ -1964,6 +1967,9 @@ struct ScooterSeasonalPause: Equatable, Sendable {
         let city: String
         let back: Return
     }
+
+    /// Whether it ends on no set day.
+    private var openEnded: Bool { until == "clear" || until == "spring" }
 
     /// The local date in the pause's zone, "MM-DD".
     private func localDate(_ date: Date) -> String? {
@@ -1976,10 +1982,11 @@ struct ScooterSeasonalPause: Equatable, Sendable {
     }
 
     /// Whether it holds on that date. A window from "11-16" until "04-15" spans
-    /// the new year; one until the streets are clear holds until `clearBy`.
+    /// the new year; one until the streets are clear, or until spring, holds
+    /// until `clearBy`.
     func holds(on date: Date) -> Bool {
         guard let today = localDate(date) else { return false }
-        let until = until == "clear" ? Self.clearBy : until
+        let until = openEnded ? Self.clearBy : until
         return from < until ? today >= from && today < until : today >= from || today < until
     }
 
@@ -2005,12 +2012,15 @@ struct ScooterSeasonalPause: Equatable, Sendable {
     /// When the scooters come back when every one of the pauses holds: the
     /// soonest of their ends. One until the streets are clear may end any day,
     /// so the answer is then the day the last of the operators took its
-    /// scooters in. Nil when one does not hold, or there are none.
+    /// scooters in. One until spring is told only where no other has more to say.
+    /// Nil when one does not hold, or there are none.
     static func back(_ pauses: [ScooterSeasonalPause], on date: Date) -> Return? {
         guard !pauses.isEmpty, pauses.allSatisfy({ $0.holds(on: date) }) else { return nil }
         if pauses.contains(where: { $0.until == "clear" }),
            let last = pauses.min(by: { $0.daysAway(on: date) < $1.daysAway(on: date) }) { return .clear(from: last.from) }
-        guard let soonest = pauses.min(by: { $0.daysLeft(on: date) < $1.daysLeft(on: date) }),
+        let dated = pauses.filter { !$0.openEnded }
+        if dated.isEmpty { return .spring }
+        guard let soonest = dated.min(by: { $0.daysLeft(on: date) < $1.daysLeft(on: date) }),
               let month = Int(soonest.until.prefix(2)) else { return nil }
         return .month(month)
     }
@@ -2883,6 +2893,8 @@ enum ScooterDockNotice: Hashable, Identifiable, Sendable {
                     season.city,
                     ScooterSeasonalPause.dayName(from)
                 )
+            case .spring:
+                String(format: String(localized: "Off season in %@: scooters are back in spring"), season.city)
             case .seasonOver:
                 String(
                     format: String(localized: "Off season in %@: scooters are back when the operator reopens"),
@@ -2989,7 +3001,7 @@ enum ScooterDockNotice: Hashable, Identifiable, Sendable {
         }
         if let season {
             switch season.back {
-            case .clear where scootersInView, .seasonOver where scootersInView: break
+            case .clear where scootersInView, .spring where scootersInView, .seasonOver where scootersInView: break
             default: notices.append(.season(season))
             }
         }

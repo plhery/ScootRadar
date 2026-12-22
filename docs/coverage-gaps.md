@@ -2439,19 +2439,20 @@ hold none but paused feeds, and can end the same way.
   Grodzisk Mazowiecki, Józefów and Marki, and Poland's other nextbike systems
   closed for the winter. Add those that answer as the other nextbike systems
   are; Warsaw was asked for 81 times in the week to 13 December.
-- **15 March 2027:** five seaside towns out of season, which stay empty towns
-  on the map: Dott Międzyzdroje and Rewal (`dott_pl_miedzyzdroje`,
-  `dott_pl_rewal`, none from 18 November 2026), Hoppy Rijeka
-  (`hoppy_hr_rijeka`, none from 30 November, opened that September), Hoppy Kos
-  (`hoppy_gr_kos`, from about 316 scooters on 27 October to none on 3
-  November) and Hoppy Zakynthos (`hoppy_gr_zakynthos`, none from 27 October).
-  None publishes a season, and "until the streets are clear" would not be true
-  of a beach town, so no window is set until the map can say "until spring",
-  or a date is published. Their "feed empty" alerts are silenced in Grafana
-  until 15 March (`6dc3aa51`) and 1 April 2027 (`3595b637`, `deaa9cfc`,
-  `c6d4c9a8`), 08:00 UTC. Their first day with scooters gives the window's
-  end; look for a notice from those still empty in May, and retire them if the
-  operator has left.
+- **15 March 2027:** five seaside towns out of season. Four are paused until
+  spring since 22 December 2026 (`"until": "spring"`, 1 May at the latest):
+  Dott Międzyzdroje and Rewal (`dott_pl_miedzyzdroje`, `dott_pl_rewal`, none
+  from 18 November 2026), Hoppy Kos (`hoppy_gr_kos`, from about 316 scooters
+  on 27 October to none on 3 November) and Hoppy Zakynthos
+  (`hoppy_gr_zakynthos`, none from 27 October). None publishes a season; the
+  end follows from the visitors'. Hoppy Rijeka (`hoppy_hr_rijeka`, none from
+  30 November) stays an empty town: it opened in September 2026 with 300
+  scooters, after the summer, and no source gives it a season. The "feed
+  empty" alerts were silenced in Grafana before the pause, until 15 March
+  (`6dc3aa51`) and 1 April 2027 (`3595b637`, `deaa9cfc`, `c6d4c9a8`), 08:00
+  UTC; Rijeka's alone is still needed. Their first day with scooters gives the
+  window's end; look for a notice from those still empty in May, and retire
+  them if the operator has left.
 - **15 March 2027:** Bird Vernon (`bird_ca_app_vernon`), paused from 19
   November 2026 until 15 March, Vancouver time (Desk [738]): Bird's daily
   sweep found 114 scooters on 17 November, 2 on the 19th and one or none

@@ -71,8 +71,8 @@ data class ScooterSeasonalPause(
     /** Local "MM-DD": the first day without scooters. */
     val from: String,
     /**
-     * Local "MM-DD": the first day they are back; or "clear", once the streets are clear of snow and ice, on
-     * no set day, as in Skien.
+     * Local "MM-DD": the first day they are back; or, on no set day, "clear", once the streets are clear of
+     * snow and ice, as in Skien, or "spring", as in Kos and other seaside towns.
      */
     val until: String,
     /** The IANA time zone the dates are in. */
@@ -86,11 +86,17 @@ data class ScooterSeasonalPause(
         /** Once the streets are clear, on no set day, after a pause from that local "MM-DD". */
         data class Clear(val from: String) : Return
 
+        /** In spring, on no set day. */
+        data object Spring : Return
+
         /** When its operators open its season again: they have closed it, and set no day. */
         data object SeasonOver : Return
     }
 
     data class Active(val city: String, val back: Return)
+
+    /** Whether it ends on no set day. */
+    private val openEnded: Boolean get() = until == "clear" || until == "spring"
 
     /** The local date in the pause's zone, "MM-DD". */
     private fun localDate(date: Instant): String? {
@@ -99,10 +105,10 @@ data class ScooterSeasonalPause(
         return String.format(Locale.ROOT, "%02d-%02d", day.monthValue, day.dayOfMonth)
     }
 
-    /** Whether it holds on that date. A window from "11-16" until "04-15" spans the new year; one until the streets are clear holds until `clearBy`. */
+    /** Whether it holds on that date. A window from "11-16" until "04-15" spans the new year; one until the streets are clear, or until spring, holds until `clearBy`. */
     fun holds(on: Instant): Boolean {
         val today = localDate(on) ?: return false
-        val until = if (until == "clear") clearBy else until
+        val until = if (openEnded) clearBy else until
         return if (from < until) today >= from && today < until else today >= from || today < until
     }
 
@@ -120,8 +126,8 @@ data class ScooterSeasonalPause(
 
     companion object {
         /**
-         * The first day a pause until the streets are clear no longer holds, like CLEAR_BY on the web: 1 May,
-         * when Tromsø, the northernmost town covered, starts its season. The dock shows such a pause only
+         * The first day a pause until the streets are clear, or until spring, no longer holds, like CLEAR_BY on
+         * the web: 1 May, when Tromsø, the northernmost town covered, starts its season. The dock shows such a pause only
          * while no scooter is in view, so it gives way as soon as the operator brings them back.
          */
         const val clearBy: String = "05-01"
@@ -136,12 +142,13 @@ data class ScooterSeasonalPause(
         /**
          * When the scooters come back when every one of the pauses holds: the soonest of their ends. One until
          * the streets are clear may end any day, so the answer is then the day the last of the operators took
-         * its scooters in. Null when one does not hold, or there are none.
+         * its scooters in. One until spring is told only where no other has more to say. Null when one does not
+         * hold, or there are none.
          */
         fun back(pauses: List<ScooterSeasonalPause>, on: Instant): Return? {
             if (pauses.isEmpty() || !pauses.all { it.holds(on) }) return null
             if (pauses.any { it.until == "clear" }) return Return.Clear(from = pauses.minBy { it.daysAway(on) }.from)
-            val soonest = pauses.minBy { it.daysLeft(on) }
+            val soonest = pauses.filter { !it.openEnded }.minByOrNull { it.daysLeft(on) } ?: return Return.Spring
             val month = soonest.until.take(2).toIntOrNull() ?: return null
             return Return.Month(month)
         }

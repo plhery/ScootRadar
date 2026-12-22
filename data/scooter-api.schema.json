@@ -508,7 +508,7 @@
         },
         "availableProviders": { "type": "array", "items": { "type": "string" } },
         "seasonOver": {
-          "description": "Feeds in view whose operator says their season is over, as Whoosh for Astana each winter: the map shows their town paused for the season.",
+          "description": "Feeds in view whose operator says their season is over, as Whoosh for Astana each winter, or that list nothing in a pause until spring, as Hoppy's for Kos: the map shows their town paused for the season.",
           "type": "array",
           "items": { "type": "string" }
         },
@@ -528,7 +528,7 @@
           "items": { "$ref": "#/$defs/DepartedProvider" }
         },
         "onBreak": {
-          "description": "Providers whose every service area in the town at the view's centre is paused for the season (seasonalPauses.ts), or closed by the operator (seasonOver): the map lists each greyed after the providers counted, with a snowman in place of a count, and a tap says when the scooters are back. Named for the whole break when it has a set end (back), and for its first 30 days when it has none (untilClear, or an operator's closed season, from when the cache first saw it closed). One whose scooters are counted in the view is listed as any other by the apps. In catalogue order. Absent when there is none.",
+          "description": "Providers whose every service area in the town at the view's centre is paused for the season (seasonalPauses.ts), or closed by the operator (seasonOver): the map lists each greyed after the providers counted, with a snowman in place of a count, and a tap says when the scooters are back. Named for the whole break when it has a set end (back), and for its first 30 days when it has none (untilClear, a pause until spring, or an operator's closed season, from when the cache first saw it closed). One whose scooters are counted in the view is listed as any other by the apps. In catalogue order. Absent when there is none.",
           "type": "array",
           "items": { "$ref": "#/$defs/ProviderBreak" }
         },

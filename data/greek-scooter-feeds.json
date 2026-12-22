@@ -116,7 +116,12 @@
         "Psalidi",
         "Lambi",
         "Tigaki"
-      ]
+      ],
+      "seasonal": {
+        "from": "11-03",
+        "until": "spring",
+        "timeZone": "Europe/Athens"
+      }
     },
     {
       "id": "hoppy_gr_rethymno",
@@ -159,7 +164,12 @@
       "aliases": [
         "Zante",
         "Ζάκυνθος"
-      ]
+      ],
+      "seasonal": {
+        "from": "10-27",
+        "until": "spring",
+        "timeZone": "Europe/Athens"
+      }
     },
     {
       "id": "hoppy_gr_rhodes",

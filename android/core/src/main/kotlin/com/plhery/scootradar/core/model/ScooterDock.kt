@@ -442,6 +442,8 @@ sealed interface ScooterDockNotice {
                     season.city,
                     ScooterSeasonalPause.dayName(back.from),
                 )
+                ScooterSeasonalPause.Return.Spring ->
+                    stringFormat(localized("Off season in %@: scooters are back in spring"), season.city)
                 ScooterSeasonalPause.Return.SeasonOver -> stringFormat(
                     localized("Off season in %@: scooters are back when the operator reopens"),
                     season.city,
@@ -532,8 +534,7 @@ sealed interface ScooterDockNotice {
             val notices = mutableListOf<ScooterDockNotice>()
             if (curfew != null) notices += Curfew(curfew)
             if (season != null) {
-                val givesWay = scootersInView &&
-                    (season.back is ScooterSeasonalPause.Return.Clear || season.back == ScooterSeasonalPause.Return.SeasonOver)
+                val givesWay = scootersInView && season.back !is ScooterSeasonalPause.Return.Month
                 if (!givesWay) notices += Season(season)
             }
             if (health.downProviders.isNotEmpty()) {

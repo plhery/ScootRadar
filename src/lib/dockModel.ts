@@ -566,7 +566,7 @@ function dockNotices(input: DockInput, health: ProviderHealth): DockNotice[] {
     notices.push({ kind: 'curfew', text: { key: 'dock.curfew', values: { city: curfew.city }, time: curfew.until, timeZone: curfew.timeZone } });
   }
   // Its operators may list nothing or stop answering: they are not named as down (scooterSnapshots.ts).
-  // A pause until the streets are clear has no end to wait for: it gives way once scooters are in view.
+  // A pause until the streets are clear, or until spring, has no end to wait for: it gives way once scooters are in view.
   // So does a town whose operators have closed its season: they say when it opens again.
   // Not while a provider ScootRadar no longer shows, or doesn't show yet, runs in the view: it may run through the
   // season (Ryde in Jyväskylä).
@@ -578,7 +578,7 @@ function dockNotices(input: DockInput, health: ProviderHealth): DockNotice[] {
   } else if (season && (input.unfilteredCount ?? input.count) === 0) {
     notices.push({ kind: 'season', text: 'from' in season
       ? { key: 'dock.seasonUntilClear', values: { city: season.city }, date: season.from }
-      : { key: 'dock.seasonOver', values: { city: season.city } } });
+      : { key: 'spring' in season ? 'dock.seasonUntilSpring' : 'dock.seasonOver', values: { city: season.city } } });
   }
   const providers = providersDownNotice(health);
   if (providers) notices.push({ kind: 'providers', text: providers });

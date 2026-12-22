@@ -19,10 +19,12 @@ describe('the live catalog check\'s seasonal pauses', () => {
     expect(pauseHolds(edmonton, Date.parse('2027-05-01T06:00:00Z'))).toBe(false);
   });
 
-  it('holds a pause until the streets are clear until 1 May', () => {
-    const skien = { from: '12-15', until: 'clear', timeZone: 'Europe/Oslo' };
-    expect(pauseHolds(skien, Date.parse('2027-04-30T12:00:00Z'))).toBe(true);
-    expect(pauseHolds(skien, Date.parse('2027-05-01T12:00:00Z'))).toBe(false);
+  it('holds a pause until the streets are clear, or until spring, until 1 May', () => {
+    for (const until of ['clear', 'spring']) {
+      const skien = { from: '12-15', until, timeZone: 'Europe/Oslo' };
+      expect(pauseHolds(skien, Date.parse('2027-04-30T12:00:00Z'))).toBe(true);
+      expect(pauseHolds(skien, Date.parse('2027-05-01T12:00:00Z'))).toBe(false);
+    }
   });
 
   it('pauses a system only while every one of its service areas is paused', () => {

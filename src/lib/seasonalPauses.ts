@@ -19,6 +19,12 @@ import {
 // the dock shows it only while the map has no scooter in view (dockModel.ts), so it gives way as
 // soon as the operator brings them back, whichever day that is.
 //
+// Seaside towns empty with their visitors, and their operators name no day: Dott's Międzyzdroje and Rewal since
+// 18 November 2026, Hoppy's Kos and Zakynthos since their last ferries of the autumn. Their pause ends 'spring': it
+// holds and gives way as one until the streets are clear, but no snow keeps the scooters away. The apps published
+// before it read no end in it, so the answers also name such a feed, while it lists nothing, as one whose season is
+// over (`meta.seasonOver`, springPaused): those apps then say the scooters are back when the operator reopens.
+//
 // Some operators say themselves when a town's season is over: Whoosh closed Almaty, Astana and
 // Zapopan on 24 October 2026. The cache keeps it on the feed's snapshot (`seasonOver`), and it
 // pauses the feed as a catalog's window does, until the operator says the season is open again.
@@ -29,25 +35,28 @@ import {
 export interface SeasonalPause {
   /** Local "MM-DD": the first day without scooters. */
   from: string;
-  /** Local "MM-DD": the first day they are back; or 'clear', once the streets are clear, on no set day. */
+  /** Local "MM-DD": the first day they are back; or, on no set day, 'clear', once the streets are clear, or 'spring'. */
   until: string;
   /** The IANA time zone the dates are in: "America/Toronto". */
   timeZone: string;
 }
 
 /**
- * The first day a pause until the streets are clear no longer holds, local "MM-DD": 1 May, when
+ * The first day a pause until the streets are clear, or until spring, no longer holds, local "MM-DD": 1 May, when
  * Tromsø, the northernmost town covered, starts its season by its rule. Until then the cache's
  * alerts stay quiet for the feed even once its scooters are back, which may be weeks earlier;
  * from then on, a feed that has not come back is reported as any other.
  */
 export const CLEAR_BY = '05-01';
 
+/** Whether the pause ends on no set day: once the streets are clear, or in spring. */
+const openEnded = (pause: SeasonalPause) => pause.until === 'clear' || pause.until === 'spring';
+
 /**
- * When the scooters come back: in a month, 1 for January, or once the streets are clear, after a
- * pause from a local "MM-DD".
+ * When the scooters come back: in a month, 1 for January, once the streets are clear, after a
+ * pause from a local "MM-DD", or in spring.
  */
-export type SeasonalReturn = { month: number } | { from: string };
+export type SeasonalReturn = { month: number } | { from: string } | { spring: true };
 
 /** A city in its pause: when its scooters come back, or that its operators have closed its season. */
 export type ActiveSeasonalPause = { city: string } & (SeasonalReturn | { seasonOver: true });
@@ -68,11 +77,11 @@ function localDate(time: number, timeZone: string): string {
 
 /**
  * Whether the pause holds at that instant. A window from "11-16" until "04-15" spans the new year;
- * one until the streets are clear holds until CLEAR_BY.
+ * one until the streets are clear, or until spring, holds until CLEAR_BY.
  */
 export function pauseHolds(pause: SeasonalPause, now: number): boolean {
   const today = localDate(now, pause.timeZone);
-  const until = pause.until === 'clear' ? CLEAR_BY : pause.until;
+  const until = openEnded(pause) ? CLEAR_BY : pause.until;
   return pause.from < until
     ? today >= pause.from && today < until
     : today >= pause.from || today < until;
@@ -87,7 +96,8 @@ const daysUntil = (from: string, to: string) => (dayOfYear(to) - dayOfYear(from)
  * When the scooters come back, when every one of the pauses holds: the soonest of their ends. One
  * until the streets are clear may end any day, so the answer is then the day the last of the
  * operators took its scooters in: Tampere's are away since Voi's of 11 December 2026, not Dott's of
- * the 2nd. Null when one of them does not hold, or there are none.
+ * the 2nd. One until spring is told only where no other has more to say. Null when one of them does not hold, or there
+ * are none.
  */
 export function pausesReturn(pauses: readonly SeasonalPause[] | undefined, now: number): SeasonalReturn | null {
   if (!pauses?.length || !pauses.every(pause => pauseHolds(pause, now))) return null;
@@ -95,7 +105,9 @@ export function pausesReturn(pauses: readonly SeasonalPause[] | undefined, now: 
     const daysAway = (pause: SeasonalPause) => daysUntil(pause.from, localDate(now, pause.timeZone));
     return { from: pauses.reduce((last, pause) => daysAway(pause) < daysAway(last) ? pause : last).from };
   }
-  const soonest = pauses.reduce((best, pause) =>
+  const dated = pauses.filter(pause => !openEnded(pause));
+  if (!dated.length) return { spring: true };
+  const soonest = dated.reduce((best, pause) =>
     daysUntil(localDate(now, pause.timeZone), pause.until) < daysUntil(localDate(now, best.timeZone), best.until) ? pause : best);
   return { month: Number(soonest.until.slice(0, 2)) };
 }
@@ -133,6 +145,12 @@ export function feedPaused(feedId: string, now: number, systems: ReadonlyMap<str
 export function snapshotPaused(feed: { id: string; seasonOver?: boolean }, now: number,
   systems: ReadonlyMap<string, RegionalScooterSystem> = SYSTEMS_BY_FEED): boolean {
   return !!feed.seasonOver || feedPaused(feed.id, now, systems);
+}
+
+/** Whether the feed's every service area is in a pause until spring. */
+export function springPaused(feedId: string, now: number, systems: ReadonlyMap<string, RegionalScooterSystem> = SYSTEMS_BY_FEED): boolean {
+  const system = systems.get(feedId);
+  return !!system && systemPauses(system).every(pause => pause?.until === 'spring' && pauseHolds(pause, now));
 }
 
 // The feed, provider and pause of each service area, by city id.
@@ -210,7 +228,7 @@ function nextDay(date: string, now: number, timeZone: string): string {
  * pause, or of a feed whose operator has closed its season
  * (`seasonOver`, by feed id, with when the cache first saw it closed, or null if it doesn't know). Each is named for
  * the whole break when every pause of its has a set day to end (`back`, the soonest), and else for the break's first
- * BREAK_CHIP_DAYS: from the day its last area paused, a pause until the streets are clear from its first day, a
+ * BREAK_CHIP_DAYS: from the day its last area paused, a pause until the streets are clear or spring from its first day, a
  * closed season from when it was first seen; one whose start is not known is not named.
  */
 export function providersOnBreak(town: Pick<RegionalScooterCity, 'id' | 'city'>, now: number,
@@ -223,7 +241,7 @@ export function providersOnBreak(town: Pick<RegionalScooterCity, 'id' | 'city'>,
     const closed = (feed: string) => seasonOver.has(feed);
     if (!areas.every(area => closed(area.feed) || (area.pause !== undefined && pauseHolds(area.pause, now)))) continue;
     // Every area paused to a set day, none closed by its operator: the whole break, back on the soonest of their ends.
-    if (areas.every(area => !closed(area.feed) && area.pause!.until !== 'clear')) {
+    if (areas.every(area => !closed(area.feed) && !openEnded(area.pause!))) {
       const back = areas.map(area => nextDay(area.pause!.until, now, area.pause!.timeZone)).sort()[0];
       breaks.push({ provider, city, back });
       continue;

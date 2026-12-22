@@ -2705,6 +2705,39 @@ class ScooterModelsTest {
     }
 
     @Test
+    fun aPauseUntilSpringHoldsUntilMayAtTheLatestAndSaysSoWhileNoScooterIsInView() {
+        // Kos's: Hoppy takes its scooters in with the end of the season, and names no day for their return.
+        val spring = ScooterSeasonalPause(from = "11-03", until = "spring", timeZone = "Europe/Athens")
+        assertFalse(spring.holds(on = at("2026-11-02T21:59:00Z")))
+        assertTrue(spring.holds(on = at("2026-11-02T22:00:00Z")))
+        assertTrue(spring.holds(on = at("2027-04-30T20:59:00Z")))
+        assertFalse(spring.holds(on = at("2027-04-30T21:00:00Z")))
+
+        // Told only where no other operator has more to say.
+        val january = at("2027-01-20T12:00:00Z")
+        assertEquals(ScooterSeasonalPause.Return.Spring, ScooterSeasonalPause.back(listOf(spring), on = january))
+        assertEquals(ScooterSeasonalPause.Return.Month(3), ScooterSeasonalPause.back(listOf(spring, spring.copy(until = "03-10")), on = january))
+        assertEquals(
+            ScooterSeasonalPause.Return.Clear(from = "12-15"),
+            ScooterSeasonalPause.back(listOf(spring, spring.copy(from = "12-15", until = "clear")), on = january),
+        )
+
+        val season = ScooterSeasonalPause.Active(city = "Kos", back = ScooterSeasonalPause.Return.Spring)
+        val metadata = ScooterResponseMetadata(partial = false, failedSources = emptyList())
+        assertEquals(
+            listOf(ScooterDockNotice.Season(season)),
+            ScooterDockNotice.notices(season = season, health = ScooterProviderHealth.healthy, metadata = metadata, shownCount = 0),
+        )
+        assertEquals(
+            emptyList<ScooterDockNotice>(),
+            ScooterDockNotice.notices(
+                season = season, scootersInView = true, health = ScooterProviderHealth.healthy, metadata = metadata, shownCount = 12,
+            ),
+        )
+        assertEquals("Off season in Kos: scooters are back in spring", ScooterDockNotice.Season(season).text)
+    }
+
+    @Test
     fun thePauseUntilTheStreetsAreClearGivesWayOnceScootersAreInView() {
         val season = ScooterSeasonalPause.Active(city = "Skien", back = ScooterSeasonalPause.Return.Clear(from = "12-15"))
         val metadata = ScooterResponseMetadata(partial = false, failedSources = emptyList())

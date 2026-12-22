@@ -433,7 +433,12 @@
         "east": 14.4661
       },
       "discoveryUrl": "https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles",
-      "dottAppRegion": "2UDt8bBbAkJUL5L1arev"
+      "dottAppRegion": "2UDt8bBbAkJUL5L1arev",
+      "seasonal": {
+        "from": "11-18",
+        "until": "spring",
+        "timeZone": "Europe/Warsaw"
+      }
     },
     {
       "id": "dott_pl_milanowek",
@@ -633,7 +638,12 @@
         "east": 15.1019
       },
       "discoveryUrl": "https://rider.api.ridedott.com/ridedott.rider.v1.Vehicles/WatchAvailableVehicles",
-      "dottAppRegion": "eTI4b5qWJ66aVGbL733o"
+      "dottAppRegion": "eTI4b5qWJ66aVGbL733o",
+      "seasonal": {
+        "from": "11-18",
+        "until": "spring",
+        "timeZone": "Europe/Warsaw"
+      }
     },
     {
       "id": "dott_pl_skawina",

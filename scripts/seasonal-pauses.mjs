@@ -3,7 +3,7 @@
 // operator's feed may list nothing or stop answering, as Bird's Leduc feed has since 22 October
 // 2026. Its test holds the two to the same answers.
 
-/** As CLEAR_BY there: a pause until the streets are clear holds until 1 May at the latest. */
+/** As CLEAR_BY there: a pause until the streets are clear, or until spring, holds until 1 May at the latest. */
 export const CLEAR_BY = '05-01';
 
 const dates = new Map();
@@ -23,7 +23,7 @@ function localDate(time, timeZone) {
 /** Whether the pause holds at that instant; a window from "11-16" until "04-15" spans the new year. */
 export function pauseHolds(pause, now) {
   const today = localDate(now, pause.timeZone);
-  const until = pause.until === 'clear' ? CLEAR_BY : pause.until;
+  const until = ['clear', 'spring'].includes(pause.until) ? CLEAR_BY : pause.until;
   return pause.from < until
     ? today >= pause.from && today < until
     : today >= pause.from || today < until;

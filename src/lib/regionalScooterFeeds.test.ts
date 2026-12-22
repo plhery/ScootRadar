@@ -7,7 +7,7 @@ import { providersForViewport } from './catalogCoverage';
 import { normalizeParkingLocations } from './parking';
 import { buildCityOverview, querySnapshot, type FeedSnapshot } from './scooterSnapshots';
 import { boundsContainPoint } from './geo';
-import { activeSeasonalPause, feedPaused, providersOnBreak } from './seasonalPauses';
+import { activeSeasonalPause, feedPaused, providersOnBreak, springPaused } from './seasonalPauses';
 import { systemServesPoint } from './townOutlines';
 
 const berlin = { south: 52.49, north: 52.55, west: 13.37, east: 13.44 };
@@ -796,9 +796,13 @@ describe('German and Italian scooter coverage', () => {
     expect(activeSeasonalPause(town('Helsinki').center, winter)).toBeNull();
     expect(activeSeasonalPause(town('Kraków').center, winter)).toBeNull();
     expect(providersOnBreak(town('Kraków'), Date.UTC(2026, 11, 22, 12))).toEqual([{ provider: 'dott', city: 'Kraków', untilClear: true }]);
-    // Dott's Międzyzdroje and Rewal, on the beach, wait for a wording of their own (docs/coverage-gaps.md).
-    expect(feedPaused('poland:dott_pl_miedzyzdroje', winter)).toBe(false);
-    expect(feedPaused('poland:dott_pl_rewal', winter)).toBe(false);
+    // The seaside towns, empty with their visitors, wait for the spring, and no snow.
+    for (const feed of ['poland:dott_pl_miedzyzdroje', 'poland:dott_pl_rewal', 'greece:hoppy_gr_kos', 'greece:hoppy_gr_zakynthos']) {
+      expect(springPaused(feed, winter), feed).toBe(true);
+      expect(feedPaused(feed, Date.UTC(2027, 4, 2)), feed).toBe(false);
+    }
+    // Hoppy opened in Rijeka in September 2026, and no source gives it a season.
+    expect(feedPaused('croatia:hoppy_hr_rijeka', winter)).toBe(false);
   });
 
   it('takes Turku\'s city bikes off from 11 December 2026, their first day without a bike, until spring, and not Donkey\'s Helsinki, of which nothing is known', () => {

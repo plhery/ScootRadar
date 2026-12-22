@@ -7,7 +7,9 @@
    "11-16", "until": "04-15", "timeZone": "America/Toronto" }`, its first day
    without scooters and the first day they are back, local dates (on a
    system, for each of its areas that sets none); `"until": "clear"` where
-   they come back once the streets are clear, on no set day, as in Skien.
+   they come back once the streets are clear, on no set day, as in Skien,
+   and `"until": "spring"` in a seaside town that empties with its visitors,
+   as Kos, where the operator names no day. Both hold until 1 May at most.
    Outside Europe each service area gives its `timeZone`, `"America/Chicago"`, by its name today:
    the feeds' own are older names (`US/Central`, `Asia/Tel_Aviv`) or wrong
    (`Etc/UTC`), and are never read.

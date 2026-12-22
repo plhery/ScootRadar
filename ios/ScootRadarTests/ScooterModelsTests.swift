@@ -2967,13 +2967,14 @@ extension ScooterModelsTests {
         // from 15 to 20 December until the streets are clear, and Hopp's Egilsstaðir from 15 December until 1 May (Desk [778]).
         // The towns whose feeds emptied from 29 October to 19 December 2026 pause from that day until the streets are
         // clear, where no other operator runs on (docs/coverage-gaps.md, "Winter breaks of 2026").
+        // Międzyzdroje and Rewal from 18 November, Kos from the 3rd and Zakynthos from 27 October pause until spring.
         XCTAssertEqual(ScooterCityCatalog.cities.filter { !$0.pauses.isEmpty }.map(\.id),
                        ["fr:Tignes", "no:Stjørdal", "no:Trondheim", "no:Bodø", "no:Lillestrøm", "no:Lørenskog", "no:Porsgrunn", "no:Skien",
                         "no:Tromsø", "no:Kristiansand", "no:Vennesla", "no:Moss", "no:Grimstad", "no:Sotra", "is:Dalvík", "is:Egilsstaðir",
                         "is:Húsavík", "is:Ólafsvík", "is:Hellissandur", "is:Sauðárkrókur", "is:Stykkishólmur", "is:Vestmannaeyjar", "is:Vík",
                         "se:Kiruna", "se:Borås", "se:Falun", "se:Borlänge", "pl:Oświęcim", "pl:Knurów", "pl:Września", "pl:Brzeg", "pl:Chrzanów",
-                        "pl:Leszno", "pl:Lubliniec", "pl:Nowy Targ", "pl:Oleśnica", "pl:Płock", "pl:Radzionków", "pl:Skawina", "pl:Świdnica",
-                        "pl:Świnoujście", "pl:Tarnowskie Góry", "pl:Zawiercie", "pl:Bielsko-Biała", "pl:Tarnów", "fi:Mariehamn", "fi:Hyvinkää",
+                        "pl:Leszno", "pl:Lubliniec", "pl:Międzyzdroje", "pl:Nowy Targ", "pl:Oleśnica", "pl:Płock", "pl:Radzionków", "pl:Rewal", "pl:Skawina", "pl:Świdnica",
+                        "pl:Świnoujście", "pl:Tarnowskie Góry", "pl:Zawiercie", "pl:Bielsko-Biała", "pl:Tarnów", "gr:Kos", "gr:Zakynthos", "fi:Mariehamn", "fi:Hyvinkää",
                         "fi:Järvenpää", "fi:Pietarsaari", "fi:Espoo", "fi:Kerava", "fi:Kirkkonummi", "fi:Kokkola", "fi:Kouvola", "fi:Lahti",
                         "fi:Lappeenranta", "fi:Nokia", "fi:Nurmijärvi", "fi:Porvoo", "fi:Rauma", "fi:Riihimäki", "fi:Salo", "fi:Tampere", "fi:Vaasa",
                         "fi:Vantaa", "fi:Jyväskylä", "ua:Zaporizhzhia", "ua:Bila Tserkva", "ua:Zhytomyr", "ua:Rivne", "ua:Cherkasy", "ua:Uzhhorod",
@@ -3090,6 +3091,41 @@ extension ScooterModelsTests {
         XCTAssertNotNil(ScooterSeasonalPause.active(at: porsgrunn, on: try at("2027-04-30T21:30:00Z")))
         XCTAssertNil(ScooterSeasonalPause.active(at: porsgrunn, on: try at("2027-04-30T22:30:00Z")))
         XCTAssertNotNil(ScooterSeasonalPause.active(at: skien, on: try at("2027-12-15T12:00:00Z")))
+    }
+
+    func testAPauseUntilSpringHoldsUntilMayAtTheLatestAndSaysSoWhileNoScooterIsInView() throws {
+        defer { ScooterLanguage.current = .atLaunch }
+        let iso = ISO8601DateFormatter()
+        func at(_ string: String) throws -> Date { try XCTUnwrap(iso.date(from: string)) }
+        // Kos's: Hoppy takes its scooters in with the end of the season, and names no day for their return.
+        let spring = ScooterSeasonalPause(from: "11-03", until: "spring", timeZone: "Europe/Athens")
+        XCTAssertFalse(spring.holds(on: try at("2026-11-02T21:59:00Z")))
+        XCTAssertTrue(spring.holds(on: try at("2026-11-02T22:00:00Z")))
+        XCTAssertTrue(spring.holds(on: try at("2027-04-30T20:59:00Z")))
+        XCTAssertFalse(spring.holds(on: try at("2027-04-30T21:00:00Z")))
+
+        // Told only where no other operator has more to say.
+        let january = try at("2027-01-20T12:00:00Z")
+        let march = ScooterSeasonalPause(from: "11-03", until: "03-10", timeZone: "Europe/Athens")
+        let clear = ScooterSeasonalPause(from: "12-15", until: "clear", timeZone: "Europe/Athens")
+        XCTAssertEqual(ScooterSeasonalPause.back([spring], on: january), .spring)
+        XCTAssertEqual(ScooterSeasonalPause.back([spring, march], on: january), .month(3))
+        XCTAssertEqual(ScooterSeasonalPause.back([spring, clear], on: january), .clear(from: "12-15"))
+
+        let kos = GeoPoint(latitude: 36.8938, longitude: 27.2877)
+        let season = ScooterSeasonalPause.Active(city: "Kos", back: .spring)
+        // The answers name the feed as closed too, for the versions before this one.
+        XCTAssertEqual(ScooterSeasonalPause.active(at: kos, on: january, seasonOver: ["greece:hoppy_gr_kos"]), season)
+        XCTAssertNil(ScooterSeasonalPause.active(at: kos, on: try at("2027-05-02T12:00:00Z")))
+        let metadata = ScooterResponseMetadata(partial: false, failedSources: [])
+        XCTAssertEqual(ScooterDockNotice.notices(season: season, health: .healthy, metadata: metadata, shownCount: 0), [.season(season)])
+        XCTAssertEqual(
+            ScooterDockNotice.notices(season: season, scootersInView: true, health: .healthy, metadata: metadata, shownCount: 12), []
+        )
+        ScooterLanguage.current = .en
+        XCTAssertEqual(ScooterDockNotice.season(season).text, "Off season in Kos: scooters are back in spring")
+        ScooterLanguage.current = .de
+        XCTAssertEqual(ScooterDockNotice.season(season).text, "Saisonpause in Kos: Scooter wieder im Frühling")
     }
 
     func testThePauseUntilTheStreetsAreClearGivesWayOnceScootersAreInView() throws {
