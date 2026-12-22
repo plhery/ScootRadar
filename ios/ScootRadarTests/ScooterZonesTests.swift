@@ -425,7 +425,8 @@ final class ScooterZonesModelTests: XCTestCase {
         moving.showsZones = true
         moving.updateViewport(zurich, zoom: 16)
         let zonesRefused = await waitUntil {
-            await other.scootersAsked() == 1 && other.zoneAreas().count == 1 && moving.zoneState == .failed && !moving.isLoading
+            let asked = await (other.scootersAsked(), other.zoneAreas().count)
+            return asked == (1, 1) && moving.zoneState == .failed && !moving.isLoading
         }
         XCTAssertTrue(zonesRefused)
         moving.updateViewport(
