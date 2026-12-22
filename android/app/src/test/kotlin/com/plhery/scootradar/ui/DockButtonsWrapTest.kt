@@ -95,7 +95,7 @@ class DockButtonsWrapTest {
         }
         assertTrue(problems.joinToString("\n"), problems.isEmpty())
         // The labels that were cut, now on two lines.
-        for (label in listOf("Ouvrir dans Lime", "Opna Lime-appið", "Erneut versuchen", "Tentar novamente", "Openen in Kaarten")) {
+        for (label in listOf("Ouvrir dans Lime", "Opna Lime-appið", "Erneut versuchen", "Tentar novamente", "Openen in Google Maps")) {
             assertTrue("$label in $wrapped", label in wrapped)
         }
     }
@@ -127,7 +127,7 @@ class DockButtonsWrapTest {
     /** The labels of the dock's buttons, in the language shown. */
     private fun labels(): Set<String> = setOf(
         stringFormat(localized("Open in %@"), ScooterProvider.Lime.displayName),
-        localized("Open in Maps"),
+        localized("Open in Maps (Google Maps)"),
         localized("Directions"),
         localized("Try again"),
     )

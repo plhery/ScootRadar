@@ -159,7 +159,7 @@ class RiderLocationTest {
         waitFor(10_000) { controller.locationIssue.value == ScooterLocationIssue.Denied }
         assertEquals(ScooterAuthorizationStatus.Denied, location.authorizationStatus)
         compose.onNodeWithText(localized("Location is off")).assertExists()
-        compose.onNodeWithText(localized("Open Settings")).assertExists()
+        compose.onNodeWithText(localized("Open Settings (Android)")).assertExists()
         screenshot("rider-refused")
         compose.onNodeWithContentDescription(localized("Dismiss")).performClick()
         waitFor(5_000) { controller.locationIssue.value == null }
@@ -209,7 +209,7 @@ class RiderLocationTest {
         assertFalse("No dialog for a phone with location off", dialogShown())
         screenshot("rider-location-off")
 
-        compose.onNodeWithText(localized("Open Settings")).performClick()
+        compose.onNodeWithText(localized("Open Settings (Android)")).performClick()
         assertNotNull(device.wait(Until.findObject(By.text(Pattern.compile("Use location", Pattern.CASE_INSENSITIVE))), 10_000))
         screenshot("rider-location-settings")
         device.pressBack()

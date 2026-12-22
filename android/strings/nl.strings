@@ -67,3 +67,8 @@
 "Bike station closed notice" = "Gesloten: hier kun je nu geen fiets pakken of terugbrengen.";
 "Close station details (bike station)" = "Details van het station sluiten";
 "show station details (bike station)" = "kijken naar de details van het station";
+/* The walk's button, which opens Google Maps here and Apple's own map app on the iPhone, and the phone's settings,
+   which French calls Paramètres where the iPhone says Réglages. */
+"Open in Maps (Google Maps)" = "Openen in Google Maps";
+"Open Settings (Android)" = "Instellingen openen";
+"Turn it on in Settings (Android)" = "Zet je locatie aan in Instellingen, of zoek een plaats.";

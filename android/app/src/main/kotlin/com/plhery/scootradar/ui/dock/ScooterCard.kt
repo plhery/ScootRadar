@@ -777,7 +777,7 @@ private fun <S> CrossFaded(state: S, spring: SpringSpec, atOnce: Boolean, label:
 private fun directionsTitle(control: ScooterDirectionsControl): String = when (control) {
     ScooterDirectionsControl.Directions, ScooterDirectionsControl.Finding, ScooterDirectionsControl.None -> localized("Directions")
     ScooterDirectionsControl.HideRoute -> localized("Hide route")
-    ScooterDirectionsControl.OpenInMaps -> localized("Open in Maps")
+    ScooterDirectionsControl.OpenInMaps -> localized("Open in Maps (Google Maps)")
 }
 
 /** The button's symbol, in a dock action's bold (`.dockActionStyle`, UI-364). */

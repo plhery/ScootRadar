@@ -230,7 +230,7 @@ fun LocationIssueCard(
                     }
                 }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
-                    if (shown.canOpenSettings) IssueAction(localized("Open Settings"), onOpenSettings)
+                    if (shown.canOpenSettings) IssueAction(localized("Open Settings (Android)"), onOpenSettings)
                     if (shown.canSearchPlace) IssueAction(localized("Search a place"), onSearchPlace)
                     if (shown.canRetry) IssueAction(localized("Try again"), onRetry)
                 }

@@ -58,7 +58,7 @@ enum class ScooterLocationIssue {
 
     val message: String
         get() = when (this) {
-            Denied -> localized("Turn it on in Settings, or search a place instead.")
+            Denied -> localized("Turn it on in Settings (Android)")
             Restricted -> localized("Location is restricted on this device. Search a place instead.")
             NotFound -> localized("Couldn’t find your location.")
         }
