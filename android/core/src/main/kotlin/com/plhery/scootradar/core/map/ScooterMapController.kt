@@ -205,15 +205,20 @@ class ScooterMapController(
     /**
      * The bays drawn on the map: zoom 16 and closer, for the providers that are shown ([shownProviders]: of the kinds
      * shown, either with Both), and the bay walked to wherever the map is; none while Parking spots is off in the
-     * Filters, the bay walked to neither, as its card closes and the walk with it.
+     * Filters, the bay walked to neither, as its card closes and the walk with it. With Bikes alone, none of a provider
+     * that rents no bikes here (docs/bikes-beta.md, "Bikes alone").
      */
     val mapParking: List<ScooterParking>
         get() {
             if (!showsParking.value) return emptyList()
-            val shown = if (viewportZoom.value < 16) {
+            val shown = if (viewportZoom.value < 16 || parking.value.isEmpty()) {
                 mutableListOf()
             } else {
-                val providers = shownProviders
+                val providers = if (vehicleKinds.value == ScooterVehicleKinds.Bikes) {
+                    shownProviders intersect availableProviders.toSet()
+                } else {
+                    shownProviders
+                }
                 parking.value.filter { location ->
                     val provider = ScooterProvider.fromRawValue(location.provider) ?: return@filter false
                     provider in providers && viewport.value.contains(location.latitude, location.longitude)
@@ -1078,6 +1083,7 @@ class ScooterMapController(
         val value = linkVehicleKinds ?: chosenVehicleKinds
         if (value == _vehicleKinds.value) return false
         _vehicleKinds.value = value
+        if (value != ScooterVehicleKinds.Bikes) bikesAloneCounted = false
         // A group's vehicles of a kind no longer shown leave it, and the zones follow the providers of the kinds shown.
         rebuildMapClusters()
         rebuildMapZones()
@@ -1485,6 +1491,22 @@ class ScooterMapController(
      * a whole country, which nobody there looked for, as on the iPhone and the website.
      */
     fun countsGreyedChips(zoom: Int = viewportZoom.value): Boolean = zoom > ScooterClusteringPolicy.maximumOverviewZoom
+
+    /** Whether a town shown with Bikes alone was counted since they were chosen, or the app started with them. */
+    private var bikesAloneCounted = false
+
+    /**
+     * An answer for the view with Bikes alone chosen: counted as `bikes_only_view` with how many of the providers running
+     * here the map leaves out, those that rent no bikes here, once each time Bikes is chosen or the app starts with it,
+     * neither over the city totals nor where no provider runs (docs/analytics.md, "Feature use").
+     */
+    private fun noteBikesAlone() {
+        if (vehicleKinds.value != ScooterVehicleKinds.Bikes || bikesAloneCounted || !countsGreyedChips() || !viewportIsLoaded) return
+        val here = catalog.providers(viewport.value, bikes = true)
+        if (here.isEmpty()) return
+        bikesAloneCounted = true
+        analytics?.track("bikes_only_view", value = (here - availableProviders.toSet()).size)
+    }
 
     /**
      * The dock shows the greyed chips of these providers, which ScootRadar no longer shows here
@@ -2127,6 +2149,7 @@ class ScooterMapController(
                 scheduleDataExpiry(response.meta, receivedAt = receivedAt, clockOffset = response.clockOffset)
                 expireParkingIfNeeded()
                 clearSelectionIfHidden()
+                noteBikesAlone()
                 reviewAfterLoad()
             } finally {
                 if (activeRequestID == requestID) clearPendingFetch()

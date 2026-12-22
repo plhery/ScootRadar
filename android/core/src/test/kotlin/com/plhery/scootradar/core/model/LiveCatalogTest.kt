@@ -72,6 +72,9 @@ class LiveCatalogTest {
         assertEquals(bundled.regionalSystems, live.regionalSystems)
         assertEquals(bundled.bikeAreas, live.bikeAreas)
         assertEquals(bundled.swissAreas.map { Triple(it.center, it.bounds, it.providers) }, live.swissAreas.map { Triple(it.center, it.bounds, it.providers) })
+        assertEquals(bundled.swissAreas.map { checkNotNull(it.bikes) }, live.swissAreas.map { it.bikes })
+        assertEquals(bundled.systemsWithBikes, live.systemsWithBikes)
+        assertTrue(checkNotNull(bundled.systemsWithBikes).size > 1_000)
         assertEquals(bundled.anchors, live.anchors)
         assertEquals(bundled.credits, live.credits)
         assertEquals(bundled.regionTotals, live.regionTotals)
@@ -140,6 +143,10 @@ class LiveCatalogTest {
             "box" to file.first("cities") { town.with("bounds", numbers(listOf(48.0, 7.0, 47.0, 8.0))) },
             "box" to file.first("regionalSystems") { JsonArray(listOf(JsonPrimitive("bolt"), JsonPrimitive(1), JsonPrimitive(4), JsonPrimitive(3), JsonPrimitive(2))) },
             "box" to file.first("swissAreas") { swissArea("bolt").with("bounds", numbers(listOf(47.0, 9.0, 48.0, 8.0))) },
+            "systemsWithBikes ${file.array("regionalSystems").size}" to
+                file.with("systemsWithBikes", JsonArray(listOf(0, file.array("regionalSystems").size).map(::JsonPrimitive))),
+            "systemsWithBikes -1" to file.with("systemsWithBikes", JsonArray(listOf(JsonPrimitive(-1)))),
+            "unreadable" to file.with("systemsWithBikes", JsonArray(listOf(JsonPrimitive("first")))),
             "town " to file.first("cities") { town.with("id", JsonPrimitive("")) },
             "town ${town.string("id")}" to file.first("cities") { town.with("name", JsonPrimitive(" ")) },
             "town ${town.string("id")}" to file.first("cities") { town.with("countryCode", JsonPrimitive("CHE")) },
@@ -322,6 +329,40 @@ class LiveCatalogTest {
         assertEquals(real.array("swissAreas").size, data.swissAreas.size)
         assertTrue(data.regionalSystems.none { it.first.rawValue == "nobody" })
         assertEquals(ScooterProvider.fromRawValue(TEST_KEY), data.regionalSystems.last().first)
+    }
+
+    /**
+     * Which systems rent bikes is read before a row naming an unknown brand is dropped, so the positions still mean the
+     * file's rows.
+     */
+    @Test
+    fun theSystemsWithBikesAreTheFilesRows() {
+        val oslo = GeoBounds(south = 59.9, west = 10.72, north = 59.92, east = 10.78)
+        LiveCatalog.installForTesting(snapshot(real))
+        assertEquals(listOf(ScooterProvider.OsloBysykkel), ScooterProviderCoverage.providersWithBikes(oslo))
+
+        fun row(key: String) = JsonArray(listOf(JsonPrimitive(key)) + listOf(59.8, 10.6, 60.0, 10.9).map(::JsonPrimitive))
+        val file = real
+            .with("regionalSystems", JsonArray(listOf(row("nobody"), row("voi")) + real.array("regionalSystems")))
+            .with("systemsWithBikes", JsonArray(listOf(0, 1).map(::JsonPrimitive)))
+        LiveCatalog.installForTesting(snapshot(file))
+        assertEquals(listOf(ScooterProvider.Voi), CatalogData.value.systemsWithBikes?.map { it.first })
+        assertEquals(setOf(ScooterProvider.Voi, ScooterProvider.OsloBysykkel), ScooterProviderCoverage.providersWithBikes(oslo).toSet())
+    }
+
+    /** A file that doesn't say, as one kept from before 22 December 2026, lists every app with Bikes alone, as the app did then. */
+    @Test
+    fun aFileWithoutTheSystemsWithBikesListsEveryApp() {
+        val older = real.without("systemsWithBikes")
+            .with("swissAreas", JsonArray(real.array("swissAreas").map { it.jsonObject.without("bikes") }))
+        LiveCatalog.installForTesting(snapshot(older))
+        assertNull(CatalogData.value.systemsWithBikes)
+        val oslo = GeoBounds(south = 59.9, west = 10.72, north = 59.92, east = 10.78)
+        val zurich = GeoBounds(south = 47.37, west = 8.53, north = 47.385, east = 8.55)
+        for (view in listOf(oslo, zurich)) {
+            assertTrue(Bolt in ScooterProviderCoverage.providersWithBikes(view))
+            assertEquals(ScooterProviderCoverage.providers(view, bikes = true), ScooterProviderCoverage.providersWithBikes(view))
+        }
     }
 
     @Test

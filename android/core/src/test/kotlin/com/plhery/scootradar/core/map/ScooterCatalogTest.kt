@@ -134,6 +134,25 @@ class ScooterCatalogTest {
         assertEquals(listOf(Voi), ScooterProviderCoverage.swissProviders(swissView(47.49, 8.735, half = 0.004)))
     }
 
+    /**
+     * With Bikes alone, the apps that rent bikes in the town, whatever their feeds list at the moment (Desk [796]), as
+     * providersForViewport on the web.
+     */
+    @Test
+    fun withBikesAloneAViewListsTheAppsThatRentBikesThere() {
+        fun bikes(latitude: Double, longitude: Double) =
+            ScooterCatalog.Generated.providersWithBikes(swissView(latitude, longitude)).toSet()
+        assertEquals(setOf(ScooterProvider.OsloBysykkel), bikes(59.9139, 10.7522))
+        assertEquals(setOf(ScooterProvider.Bolt, Lime, Voi, ScooterProvider.Nextbike, ScooterProvider.Callabike), bikes(52.52, 13.405))
+        assertEquals(emptySet<ScooterProvider>(), bikes(60.3925, 5.3233))
+        assertEquals(setOf(Lime, Voi, ScooterProvider.Publibike), bikes(47.3769, 8.5417))
+        assertEquals(setOf(ScooterProvider.Publibike), bikes(46.948, 7.4474))
+        assertEquals(setOf(Voi), bikes(47.4997, 8.7241))
+        // A town of bikes alone is as it was.
+        val paris = swissView(48.8566, 2.3522)
+        assertEquals(ScooterCatalog.Generated.providers(paris, bikes = true), ScooterCatalog.Generated.providersWithBikes(paris))
+    }
+
     @Test
     fun aWideSwissViewJoinsTheTownsInItAndNoneIsListedAbroad() {
         val switzerland = GeoBounds(south = 45.8, west = 5.9, north = 47.8, east = 10.5)
@@ -148,6 +167,7 @@ class ScooterCatalogTest {
         for (area in areas) {
             assertTrue(area.providers.isNotEmpty())
             assertTrue(area.providers.all { it in ScooterProviderCoverage.swissProviders })
+            assertTrue(area.providers.containsAll(checkNotNull(area.bikes)))
         }
     }
 
@@ -170,5 +190,10 @@ class ScooterCatalogTest {
         assertTrue(catalog.contains(GeoPoint(latitude = 45.76, longitude = 4.83)))
         assertFalse(catalog.contains(GeoPoint(latitude = 46.7741, longitude = 8.1558)))
         assertEquals(emptyList<RentalCurfew>(), catalog.curfews)
+
+        // Those that rent bikes too, or every one where that isn't said.
+        val view = GeoBounds(south = 47.3, west = 8.4, north = 47.4, east = 8.5)
+        assertEquals(catalog.providers(view), catalog.providersWithBikes(view))
+        assertEquals(listOf(Voi), catalog.copy(areasWithBikes = listOf(Voi to zurich)).providersWithBikes(view))
     }
 }

@@ -199,8 +199,20 @@ private val ScooterMapController.scooterCounts: Map<ScooterProvider, Int>
     }
 
 /**
+ * The providers of the kinds of vehicle shown that run in the viewport, whatever their feeds hold: with Bikes alone,
+ * those that rent bikes here (Desk [796]).
+ */
+private val ScooterMapController.operatingProviders: List<ScooterProvider>
+    get() = when (vehicleKinds.value) {
+        ScooterVehicleKinds.Scooters -> catalog.providers(viewport.value)
+        ScooterVehicleKinds.Bikes -> catalog.providersWithBikes(viewport.value)
+        ScooterVehicleKinds.Both -> catalog.providers(viewport.value, bikes = true)
+    }
+
+/**
  * The providers operating in the viewport, or with vehicles in view: with bikes chosen, those of bikes alone too, as
- * Dott and Voi in Paris (providersForViewport on the web). Not those ScootRadar no longer shows here
+ * Dott and Voi in Paris (providersForViewport on the web), and with Bikes alone not those that rent scooters alone here,
+ * as Voi in Oslo, unless a bike of theirs is in view, faded or not. Not those ScootRadar no longer shows here
  * ([unsupportedProviders]), nor those gone from here or on a break ([awayProviders]), whatever this build's catalog
  * says of them. One with vehicles in view is listed whatever
  * the range minimum hides, at 0 then, as on the website: the catalog names no longer every Swiss operator in every
@@ -208,8 +220,13 @@ private val ScooterMapController.scooterCounts: Map<ScooterProvider, Int>
  */
 val ScooterMapController.availableProviders: List<ScooterProvider>
     get() {
-        val providers = catalog.providers(viewport.value, bikes = vehicleKinds.value.includesBikes).toSet() +
-            visibleProviderCounts.value.keys + unfilteredVisibleProviders
+        // With Bikes alone a count of 0 is a provider's whose scooters alone are in a group, until the bikes' answer.
+        val inView = if (vehicleKinds.value == ScooterVehicleKinds.Bikes) {
+            visibleLastSeenProviderCounts.value.filterValues { it > 0 }.keys
+        } else {
+            visibleProviderCounts.value.keys
+        }
+        val providers = operatingProviders.toSet() + inView + unfilteredVisibleProviders
         val unsupported = unsupportedProviders.toSet() + awayProviders.map { it.provider }
         return ScooterProvider.entries.filter { it in providers && it !in unsupported }
     }
@@ -271,6 +288,13 @@ val ScooterMapController.notYetBrands: List<ScooterNotYetBrand>
 val ScooterMapController.bikesHere: Boolean
     get() = vehicleKinds.value == ScooterVehicleKinds.Scooters && catalog.providers(viewport.value, bikes = true).isNotEmpty()
 
+/**
+ * Bikes alone chosen where scooters are rented, as in Bergen, whose providers rent no bikes: the dock says there are no
+ * bikes, not that ScootRadar has no data here.
+ */
+private val ScooterMapController.scootersHere: Boolean
+    get() = vehicleKinds.value == ScooterVehicleKinds.Bikes && catalog.providers(viewport.value).isNotEmpty()
+
 /** A range minimum, an app switched off, kinds of vehicle other than scooters alone, or the parking bays hidden. */
 val ScooterMapController.hasActiveFilters: Boolean
     get() = filtersVehicles || !showsParking.value
@@ -297,7 +321,7 @@ val ScooterMapController.providerHealth: ScooterProviderHealth
         }
         return ScooterProviderHealth(
             failedSources = responseMetadata.failedSources,
-            operating = catalog.providers(viewport.value, bikes = vehicleKinds.value.includesBikes),
+            operating = operatingProviders,
             inView = unfilteredVisibleProviders,
             unsupported = unsupportedProviders.toSet() + awayProviders.map { it.provider },
         )
@@ -552,10 +576,14 @@ fun noDataTitle(kinds: ScooterVehicleKinds): String = when (kinds) {
     ScooterVehicleKinds.Both -> localized("No vehicle data here yet")
 }
 
-/** The providers listed under Passes: those operating in the viewport or with a pass, and every provider when that leaves none. */
+/**
+ * The providers listed under Passes: those operating in the viewport or with a pass, and every provider when that leaves
+ * none. Those of scooters too with Bikes alone: a pass is no matter of what the map shows.
+ */
 val ScooterMapController.passProviders: List<ScooterProvider>
     get() {
-        val operating = availableProviders.toSet()
+        val scooters = if (vehicleKinds.value == ScooterVehicleKinds.Bikes) catalog.providers(viewport.value) else emptyList()
+        val operating = availableProviders.toSet() + scooters
         val listed = ScooterProvider.entries.filter { it in operating || ridePass(it).enabled }
         return listed.ifEmpty { ScooterProvider.entries }
     }
@@ -590,7 +618,7 @@ val ScooterMapController.dock: ScooterDockContent
             // No provider operates here, whatever the pending request answers. With scooters chosen in a town of
             // bikes alone, as Paris, the dock offers its bikes rather than saying there is no data (the website's).
             if (availableProviders.isEmpty() && !hasFaded && everyUnsupported.isEmpty() && everyNotYet.isEmpty() &&
-                everyAway.isEmpty()
+                everyAway.isEmpty() && !scootersHere
             ) {
                 return if (bikesHere) ScooterDockContent.BikesHere else ScooterDockContent.OutsideCoverage(closestCities)
             }
@@ -865,7 +893,7 @@ fun ScooterMapController.dockLine(at: Instant): ScooterDockLine = when (val dock
  * Whether the data on the map was loaded for the area on screen. Only then is an empty map a fact about
  * the area rather than a load in progress.
  */
-private val ScooterMapController.viewportIsLoaded: Boolean
+internal val ScooterMapController.viewportIsLoaded: Boolean
     get() = queryCovers(viewport.value, zoom = viewportZoom.value, pending = false)
 
 /** The filters and what they hide, when they are the reason the loaded area is empty. */

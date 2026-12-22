@@ -286,9 +286,9 @@ object ScooterProviderCoverage {
      * view's. The towns' boxes are padded and overlap, Winterthur's holding Kloten's and Opfikon's, so a box meeting the
      * view says little. Until 15 December 2026 every Swiss view listed all seven, so Bird with none in Zürich, which it
      * left on 7 December, and in Bern, where it never ran. An operator with scooters in view is listed anyway, by the
-     * controller (availableProviders).
+     * controller (availableProviders). With [bikesAlone], those of them that rent bikes in the town.
      */
-    fun swissProviders(viewport: GeoBounds): List<ScooterProvider> {
+    fun swissProviders(viewport: GeoBounds, bikesAlone: Boolean = false): List<ScooterProvider> {
         val meeting = CatalogData.value.swissAreas.filter { it.bounds.intersects(viewport) }
         if (meeting.isEmpty()) return emptyList()
         val towns = meeting.filter { viewport.contains(it.center.latitude, it.center.longitude) }.ifEmpty {
@@ -302,7 +302,7 @@ object ScooterProviderCoverage {
             // The first of the nearest, as on the web.
             listOf(meeting.minBy(::distance))
         }
-        val here = towns.flatMapTo(HashSet()) { it.providers }
+        val here = towns.flatMapTo(HashSet()) { town -> if (bikesAlone) town.bikes ?: town.providers else town.providers }
         return swissProviders.filter { it in here }
     }
 
@@ -320,6 +320,22 @@ object ScooterProviderCoverage {
             for ((provider, bounds) in data.bikeAreas) {
                 if (bounds.intersects(viewport)) available += provider
             }
+        }
+        return ScooterProvider.entries.filter { it in available }
+    }
+
+    /**
+     * The providers that rent bikes in the viewport, in catalogue order, as providersForViewport on the web with bikes
+     * alone: those of bikes alone, and of those of scooters the ones that rent bikes there too, whatever their feeds
+     * list at the moment (docs/bikes-beta.md, "Bikes alone"): in Oslo Oslo Bysykkel, not Voi, Bolt and Ryde. Every
+     * provider with a live catalog that doesn't say which.
+     */
+    fun providersWithBikes(viewport: GeoBounds): List<ScooterProvider> {
+        val data = CatalogData.value
+        val systems = data.systemsWithBikes ?: return providers(viewport, bikes = true)
+        val available = swissProviders(viewport, bikesAlone = true).toMutableSet()
+        for ((provider, bounds) in systems + data.bikeAreas) {
+            if (bounds.intersects(viewport)) available += provider
         }
         return ScooterProvider.entries.filter { it in available }
     }
@@ -382,6 +398,12 @@ interface ScooterCatalog {
      */
     fun bikeProviders(viewport: GeoBounds): List<ScooterProvider> = providers(viewport, bikes = true) - providers(viewport).toSet()
 
+    /**
+     * The providers that rent bikes in the viewport, in catalogue order: those [providers] lists with bikes, less those
+     * that rent scooters alone there, as Voi in Oslo, which Bikes alone leaves out (Desk [796]).
+     */
+    fun providersWithBikes(viewport: GeoBounds): List<ScooterProvider>
+
     /** Whether the point is inside an operator's service area: with [bikes], one of bikes alone too. */
     fun contains(point: GeoPoint, bikes: Boolean = false): Boolean
 
@@ -402,6 +424,9 @@ interface ScooterCatalog {
             ScooterProviderCoverage.providers(viewport, bikes)
 
         override fun bikeProviders(viewport: GeoBounds): List<ScooterProvider> = ScooterProviderCoverage.bikeProviders(viewport)
+
+        override fun providersWithBikes(viewport: GeoBounds): List<ScooterProvider> =
+            ScooterProviderCoverage.providersWithBikes(viewport)
 
         override fun contains(point: GeoPoint, bikes: Boolean): Boolean =
             ScooterProviderCoverage.contains(point.latitude, point.longitude, bikes)
@@ -430,6 +455,8 @@ interface ScooterCatalog {
         override val bikeCities: List<ScooterCity> = emptyList(),
         /** The service areas of bikes alone, which count with bikes chosen. */
         val bikeAreas: List<Pair<ScooterProvider, GeoBounds>> = emptyList(),
+        /** Those of [areas] whose provider rents bikes there too; null where that isn't said, and each may. */
+        val areasWithBikes: List<Pair<ScooterProvider, GeoBounds>>? = null,
     ) : ScooterCatalog {
         override fun providers(viewport: GeoBounds, bikes: Boolean): List<ScooterProvider> {
             val available = (if (bikes) areas + bikeAreas else areas).filter { it.second.intersects(viewport) }.mapTo(HashSet()) { it.first }
@@ -438,6 +465,11 @@ interface ScooterCatalog {
 
         override fun bikeProviders(viewport: GeoBounds): List<ScooterProvider> {
             val available = bikeAreas.filter { it.second.intersects(viewport) }.mapTo(HashSet()) { it.first }
+            return ScooterProvider.entries.filter { it in available }
+        }
+
+        override fun providersWithBikes(viewport: GeoBounds): List<ScooterProvider> {
+            val available = ((areasWithBikes ?: areas) + bikeAreas).filter { it.second.intersects(viewport) }.mapTo(HashSet()) { it.first }
             return ScooterProvider.entries.filter { it in available }
         }
 

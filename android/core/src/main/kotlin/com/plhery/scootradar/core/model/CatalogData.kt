@@ -15,6 +15,11 @@ internal class CatalogData(
     /** The Swiss towns, each with the operators renting scooters in the town itself. */
     val swissAreas: List<SwissArea>,
     val regionalSystems: List<Pair<ScooterProvider, GeoBounds>>,
+    /**
+     * Those of [regionalSystems] whose app rents bikes there too, which with Bikes alone chosen are listed without the
+     * others (docs/bikes-beta.md, "Bikes alone"); null with a live catalog that doesn't say.
+     */
+    val systemsWithBikes: List<Pair<ScooterProvider, GeoBounds>>?,
     /** The areas of the feeds of bikes alone (bikesOnly), which count with bikes chosen. */
     val bikeAreas: List<Pair<ScooterProvider, GeoBounds>>,
     val cities: List<ScooterCity>,
@@ -38,6 +43,7 @@ internal class CatalogData(
     fun replacing(coverage: CatalogCoverage): CatalogData = CatalogData(
         swissAreas = coverage.swissAreas,
         regionalSystems = coverage.regionalSystems,
+        systemsWithBikes = coverage.systemsWithBikes,
         bikeAreas = coverage.bikeAreas,
         cities = coverage.cities,
         bikeCities = coverage.bikeCities,
@@ -72,8 +78,9 @@ internal class CatalogData(
             val bundled = ScooterProvider.bundled.associateBy { it.rawValue }
             val provider = { key: String -> checkNotNull(bundled[key]) { "Unknown provider $key" } }
             return CatalogData(
-                swissAreas = file.swissAreas.map { area -> area.swissArea(area.providers.map(provider)) },
+                swissAreas = file.swissAreas.map { area -> area.swissArea(area.providers.map(provider), area.bikes?.map(provider)) },
                 regionalSystems = file.regionalSystems.map { providerArea(it, provider) },
+                systemsWithBikes = file.systemsWithBikes.map { providerArea(file.regionalSystems[it], provider) },
                 bikeAreas = file.bikeAreas.map { providerArea(it, provider) },
                 bikeCities = file.bikeCities.map(CityEntry::city),
                 cities = file.cities.map(CityEntry::city),
@@ -153,6 +160,8 @@ internal class CatalogData(
     private class File(
         val swissAreas: List<SwissAreaEntry>,
         val regionalSystems: List<JsonArray>,
+        /** Positions, from 0, in [regionalSystems]. */
+        val systemsWithBikes: List<Int>,
         val bikeAreas: List<JsonArray>,
         val cities: List<CityEntry>,
         val bikeCities: List<CityEntry>,
@@ -165,10 +174,19 @@ internal class CatalogData(
 
     // The sections the live catalog has too, in the same shapes (docs/live-catalog.md), which LiveCatalog reads with these.
 
-    /** A Swiss town: its centre, its box south, west, north, east, and the keys of its operators. */
+    /**
+     * A Swiss town: its centre, its box south, west, north, east, the keys of its operators, and of those that rent bikes
+     * there, since 22 December 2026.
+     */
     @Serializable
-    internal class SwissAreaEntry(val center: DoubleArray, val bounds: DoubleArray, val providers: List<String>) {
-        fun swissArea(providers: List<ScooterProvider>) = SwissArea(GeoPoint(center[0], center[1]), bounds(bounds), providers)
+    internal class SwissAreaEntry(
+        val center: DoubleArray,
+        val bounds: DoubleArray,
+        val providers: List<String>,
+        val bikes: List<String>? = null,
+    ) {
+        fun swissArea(providers: List<ScooterProvider>, bikes: List<ScooterProvider>?) =
+            SwissArea(GeoPoint(center[0], center[1]), bounds(bounds), providers, bikes)
     }
 
     /** A town: its centre, latitude and longitude, and its box south, west, north, east. */
@@ -271,13 +289,23 @@ internal class CatalogData(
     )
 }
 
-/** A Swiss town: its centre, its box, padded, and the operators renting scooters in the town itself. */
-internal class SwissArea(val center: GeoPoint, val bounds: GeoBounds, val providers: List<ScooterProvider>)
+/**
+ * A Swiss town: its centre, its box, padded, the operators renting scooters in the town itself, and those of them that
+ * rent bikes there, null with a live catalog that doesn't say.
+ */
+internal class SwissArea(
+    val center: GeoPoint,
+    val bounds: GeoBounds,
+    val providers: List<ScooterProvider>,
+    val bikes: List<ScooterProvider>?,
+)
 
 /** The sections of the catalog the live catalog replaces whole: where each provider operates, the towns and the countries. */
 internal class CatalogCoverage(
     val swissAreas: List<SwissArea>,
     val regionalSystems: List<Pair<ScooterProvider, GeoBounds>>,
+    /** Those of [regionalSystems] whose app rents bikes there too; null from a file that doesn't say. */
+    val systemsWithBikes: List<Pair<ScooterProvider, GeoBounds>>?,
     val bikeAreas: List<Pair<ScooterProvider, GeoBounds>>,
     val cities: List<ScooterCity>,
     val bikeCities: List<ScooterCity>,

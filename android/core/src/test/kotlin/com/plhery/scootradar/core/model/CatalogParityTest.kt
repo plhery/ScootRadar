@@ -101,6 +101,14 @@ class CatalogParityTest {
             swift.filter { it.startsWith("        systems.append(") },
             data.regionalSystems.map { (provider, area) -> "        systems.append((.${provider.rawValue}, ${bounds(area)}))" },
         )
+        // Whose app rents bikes there too: of each Swiss town, in the towns' order, then the rows of regionalSystems.
+        assertEquals(
+            section("    static let swissBikes: [[ScooterProvider]] = ["),
+            data.swissAreas.map { area -> "        [${checkNotNull(area.bikes).joinToString(", ") { "." + it.rawValue }}]," },
+        )
+        val positions = section("    static let systemsWithBikes: [Int] = [").flatMap { line -> Regex("[0-9]+").findAll(line).map { it.value.toInt() } }
+        assertTrue(positions.isNotEmpty())
+        assertEquals(positions.map(data.regionalSystems::get), data.systemsWithBikes)
         // The areas of bikes alone, which count with bikes chosen: the iPhone's bikeAreas.
         val bikeAreas = swift.filter { it.startsWith("        areas.append(") }
         assertTrue(bikeAreas.isNotEmpty())

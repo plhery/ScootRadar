@@ -15,6 +15,7 @@ import com.plhery.scootradar.core.model.ScooterCatalog
 import com.plhery.scootradar.core.model.ScooterClusteringPolicy
 import com.plhery.scootradar.core.model.ScooterRefreshPolicy
 import com.plhery.scootradar.core.model.ScooterResponse
+import com.plhery.scootradar.core.model.ScooterVehicleKinds
 import com.plhery.scootradar.core.model.ScooterZone
 import com.plhery.scootradar.core.model.ScooterZoneArea
 import com.plhery.scootradar.core.model.ScooterZoneKind
@@ -85,6 +86,27 @@ class ScooterMapZonesTest {
 
         model.showProviders(setOf(ScooterProvider.Lime))
         assertEquals(listOf("lime:0"), model.mapZones.value.map { it.id })
+    }
+
+    /** With Bikes alone the zones stay as they are, those of an app that rents no bikes here too (Desk [796]). */
+    @Test
+    fun theZonesOfAnAppWithoutBikesStayWithBikesAlone() = runTest {
+        val api = ZoneStubAPI()
+        val area = GeoBounds(south = 47.27, west = 8.34, north = 47.49, east = 8.73)
+        val model = makeController(
+            api,
+            catalog = ScooterCatalog.Listed(
+                areas = listOf(ScooterProvider.Lime to area, ScooterProvider.Bird to area),
+                areasWithBikes = listOf(ScooterProvider.Lime to area),
+            ),
+        )
+        model.setShowsZones(true)
+        model.updateViewport(zurich, zoom = 16)
+        assertTrue(waitUntil { api.zoneAreas.size == 1 && model.zoneState.value == ScooterZoneState.Shown })
+
+        model.setVehicleKinds(ScooterVehicleKinds.Bikes)
+        assertEquals(listOf(ScooterProvider.Lime), model.availableProviders)
+        assertEquals(listOf("lime:0", "bird:0"), model.mapZones.value.map { it.id })
     }
 
     @Test

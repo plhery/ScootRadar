@@ -1068,10 +1068,10 @@ function kotlinCatalogData() {
   const list = jsonList;
   const coverage = coverageData();
   const sections = {
-    // Without their bikes, nor systemsWithBikes, until the app hides the apps without them (docs/bikes-beta.md, "Bikes
-    // alone"): it refuses a key it does not know in its own catalog.
-    swissAreas: list(coverage.swissAreas.map(({ center, bounds, providers }) => ({ center, bounds, providers }))),
+    swissAreas: list(coverage.swissAreas),
     regionalSystems: list(coverage.regionalSystems),
+    // On one line, as in the live list: positions in the rows above.
+    systemsWithBikes: JSON.stringify(coverage.systemsWithBikes),
     bikeAreas: list(coverage.bikeAreas),
     cities: list(coverage.cities),
     bikeCities: list(coverage.bikeCities),

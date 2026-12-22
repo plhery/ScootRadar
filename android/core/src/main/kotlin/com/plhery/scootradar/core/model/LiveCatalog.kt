@@ -203,6 +203,7 @@ internal class LiveCatalogSnapshot(
                 box(area.bounds)
             }
             for (system in regionalSystems + bikeAreas) providerArea(system)
+            systemsWithBikes?.firstOrNull { it !in regionalSystems.indices }?.let { invalid("systemsWithBikes $it") }
             for (town in cities + bikeCities) {
                 if (town.id.isEmpty() || town.name.isBlank() || !countryCode.matches(town.countryCode)) invalid("town ${town.id}")
                 point(town.center)
@@ -246,9 +247,14 @@ internal class LiveCatalogSnapshot(
                 coverage = CatalogCoverage(
                     // An area that names a brand the app doesn't know after the merge is dropped.
                     swissAreas = swissAreas.mapNotNull { area ->
-                        area.swissArea(area.providers.map { byKey[it] ?: return@mapNotNull null })
+                        area.swissArea(
+                            providers = area.providers.map { byKey[it] ?: return@mapNotNull null },
+                            bikes = area.bikes?.mapNotNull(byKey::get),
+                        )
                     },
                     regionalSystems = regionalSystems.mapNotNull { known(it, byKey) },
+                    // The file's rows by their positions, read before those of unknown brands are dropped.
+                    systemsWithBikes = systemsWithBikes?.mapNotNull { known(regionalSystems[it], byKey) },
                     bikeAreas = bikeAreas.mapNotNull { known(it, byKey) },
                     cities = cities.map(CatalogData.CityEntry::city),
                     bikeCities = bikeCities.map(CatalogData.CityEntry::city),
@@ -332,6 +338,8 @@ internal class LiveCatalogSnapshot(
         val matcherOrder: List<String>,
         val swissAreas: List<CatalogData.SwissAreaEntry>,
         val regionalSystems: List<JsonArray>,
+        /** The rows of [regionalSystems], from 0, whose app rents bikes there too: since 22 December 2026. */
+        val systemsWithBikes: List<Int>? = null,
         val bikeAreas: List<JsonArray>,
         val cities: List<CatalogData.CityEntry>,
         val bikeCities: List<CatalogData.CityEntry>,
