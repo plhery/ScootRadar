@@ -1,5 +1,5 @@
 {
-"revision": "8087cb7abf570e9d",
+"revision": "089084caacde2a70",
 "schema": 1,
 "providers": [
 {"key":"bolt","name":"Bolt","initials":"B","color":"#0b6e4f","app":{"link":"https://bolt.sng.link/Epy3j/o9sr","appStoreId":675033630,"googlePlayId":"ee.mtakso.client"},"systemIds":{"exact":[],"prefixes":["bolt"]},"rental":{"schemes":["bolt"],"hosts":["bolt.eu","bolt.com"]},"switzerland":true},
@@ -5015,13 +5015,13 @@
 {"id":"no:Asker","name":"Asker","countryCode":"NO","center":[59.8335,10.4345],"bounds":[59.8079,10.3717,59.8829,10.5414],"feeds":[{"id":"norway:ryde_no_asker","pause":{"from":"12-02","until":"clear","timeZone":"Europe/Oslo"}},{"id":"norway:voi_no_baerum_asker"}]},
 {"id":"no:Bærum","name":"Bærum","countryCode":"NO","center":[59.8926,10.5245],"bounds":[59.8704,10.4612,59.9607,10.6494],"feeds":[{"id":"norway:ryde_no_baerum","pause":{"from":"12-12","until":"clear","timeZone":"Europe/Oslo"}},{"id":"norway:voi_no_baerum_asker"}]},
 {"id":"no:Bodø","name":"Bodø","countryCode":"NO","center":[67.2804,14.4049],"bounds":[67.2666,14.3304,67.3252,14.6166],"pauses":[{"from":"12-01","until":"04-01","timeZone":"Europe/Oslo"}],"feeds":[{"id":"norway:ryde_no_bodo","pause":{"from":"12-01","until":"04-01","timeZone":"Europe/Oslo"}}]},
-{"id":"no:Fredrikstad","name":"Fredrikstad","countryCode":"NO","center":[59.209,10.9503],"bounds":[59.1759,10.872,59.275,11.0299],"feeds":[{"id":"norway:ryde_no_fredrikstad"},{"id":"norway:voi_no_fredrikstad_sarpsborg"}]},
+{"id":"no:Fredrikstad","name":"Fredrikstad","countryCode":"NO","center":[59.209,10.9503],"bounds":[59.1759,10.872,59.275,11.0299],"feeds":[{"id":"norway:ryde_no_fredrikstad"},{"id":"norway:voi_no_fredrikstad_sarpsborg","pause":{"from":"12-22","until":"clear","timeZone":"Europe/Oslo"}}]},
 {"id":"no:Larvik","name":"Larvik","countryCode":"NO","center":[59.0533,10.0352],"bounds":[59.02,9.97,59.092,10.09],"feeds":[{"id":"norway:ryde_no_larvik"}]},
 {"id":"no:Lillestrøm","name":"Lillestrøm","countryCode":"NO","center":[59.9534,11.0452],"bounds":[59.8947,10.9712,60.0214,11.106],"pauses":[{"from":"12-01","until":"03-01","timeZone":"Europe/Oslo"}],"feeds":[{"id":"norway:ryde_no_lillestrom","pause":{"from":"12-01","until":"03-01","timeZone":"Europe/Oslo"}},{"id":"norway:voi_no_lillestrom_lorenskog","pause":{"from":"12-01","until":"03-01","timeZone":"Europe/Oslo"}}]},
 {"id":"no:Lørenskog","name":"Lørenskog","countryCode":"NO","center":[59.9277,10.9572],"bounds":[59.9032,10.9151,59.9916,11.0068],"pauses":[{"from":"12-01","until":"03-01","timeZone":"Europe/Oslo"}],"feeds":[{"id":"norway:ryde_no_lorenskog","pause":{"from":"12-01","until":"03-01","timeZone":"Europe/Oslo"}},{"id":"norway:voi_no_lillestrom_lorenskog","pause":{"from":"12-01","until":"03-01","timeZone":"Europe/Oslo"}}]},
 {"id":"no:Porsgrunn","name":"Porsgrunn","countryCode":"NO","center":[59.1411,9.6555],"bounds":[59.1153,9.6191,59.1616,9.6952],"pauses":[{"from":"12-15","until":"clear","timeZone":"Europe/Oslo"}],"feeds":[{"id":"norway:ryde_no_porsgrunn","pause":{"from":"12-15","until":"clear","timeZone":"Europe/Oslo"}},{"id":"norway:ryde_no_skien","pause":{"from":"12-15","until":"clear","timeZone":"Europe/Oslo"}}]},
 {"id":"no:Sandefjord","name":"Sandefjord","countryCode":"NO","center":[59.1301,10.2255],"bounds":[59.0932,10.164,59.1633,10.2922],"feeds":[{"id":"norway:ryde_no_sandefjord"}]},
-{"id":"no:Sarpsborg","name":"Sarpsborg","countryCode":"NO","center":[59.2842,11.1101],"bounds":[59.2598,11.021,59.3078,11.1466],"feeds":[{"id":"norway:ryde_no_sarpsborg"},{"id":"norway:voi_no_fredrikstad_sarpsborg"}]},
+{"id":"no:Sarpsborg","name":"Sarpsborg","countryCode":"NO","center":[59.2842,11.1101],"bounds":[59.2598,11.021,59.3078,11.1466],"feeds":[{"id":"norway:ryde_no_sarpsborg"},{"id":"norway:voi_no_fredrikstad_sarpsborg","pause":{"from":"12-22","until":"clear","timeZone":"Europe/Oslo"}}]},
 {"id":"no:Skien","name":"Skien","countryCode":"NO","center":[59.2075,9.6107],"bounds":[59.1385,9.52,59.2656,9.6801],"pauses":[{"from":"12-15","until":"clear","timeZone":"Europe/Oslo"}],"feeds":[{"id":"norway:ryde_no_skien","pause":{"from":"12-15","until":"clear","timeZone":"Europe/Oslo"}}]},
 {"id":"no:Stavanger","name":"Stavanger","countryCode":"NO","center":[58.9701,5.7315],"bounds":[58.868,5.5629,59.0144,5.777],"feeds":[{"id":"norway:ryde_no_stavanger"},{"id":"norway:voi_no_stavanger_sandnes"}]},
 {"id":"no:Sandnes","name":"Sandnes","countryCode":"NO","center":[58.8523,5.7366],"bounds":[58.765,5.6738,58.896,5.7891],"feeds":[{"id":"norway:ryde_no_stavanger"},{"id":"norway:voi_no_stavanger_sandnes"}]},

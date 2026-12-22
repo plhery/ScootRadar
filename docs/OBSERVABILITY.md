@@ -769,6 +769,27 @@ remove it from `OPERATOR_SWISS_SYSTEMS` if it is there, take its operator out of
 town's `providers` in `data/swiss-scooter-areas.json`, and the town itself if no other
 operator serves it.
 
+### Fleets that fall together
+
+Scooters report over mobile networks, on SIM cards of a few worldwide providers, and an
+operator takes one it no longer hears from off its map. When those providers fail, many
+fleets shrink at once while every feed answers on time and reads "ok". On 21 December
+2026 an exchange that carries roaming traffic between mobile networks (GRX) failed from
+about 12:50 UTC, by [Hologram](https://stspg.io/xxcdbmz647nk),
+[Onomondo](https://stspg.io/089hyk2qfyvq), [Particle](https://stspg.io/m6xznqdy1bzx),
+[Easee](https://stspg.io/5qs9mt412yb8), [emnify](https://stspg.io/stsxvn1wzpfz) and
+[Soracom](https://status.soracom.io/). From 12:52 the map lost 45,000 of 933,000
+scooters in an hour: Ryde fell from 11,800 to 614, Luup's Tokyo from 11,900 to 13, and
+Veo, Pony, Moin, Yoio, Spin, Bird, Lyft and some towns of Lime, Dott, Hopp and Bolt by a
+part of their fleets. They came back scooter by scooter, most by 14:30, Ryde's by 21:30.
+
+To tell it from a fault of ours: feeds read as one document (Veo's, Spin's, Bird's) fall
+as well as swept maps, each town by its own share, other towns of the same operator and
+account hold, and the scooters return gradually. A sweep that misses a part fails and
+keeps the last one, so a part never stands for the whole. A group of Lime's map that
+nobody looks at is read once in 72 hours, so it may show the outage's count for days:
+Athens and Bergen did until someone looked, the next morning.
+
 ## Scraping
 
 Every scooter position the map shows is public: a scraper is someone collecting them

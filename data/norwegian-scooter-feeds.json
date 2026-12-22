@@ -577,6 +577,11 @@
         "east": 11.1427
       },
       "discoveryUrl": "https://api.entur.io/mobility/v2/gbfs/v3/voifredrikstad/gbfs",
+      "seasonal": {
+        "from": "12-22",
+        "until": "clear",
+        "timeZone": "Europe/Oslo"
+      },
       "areas": [
         {
           "city": "Fredrikstad",

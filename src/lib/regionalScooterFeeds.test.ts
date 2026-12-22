@@ -701,6 +701,19 @@ describe('German and Italian scooter coverage', () => {
       .toEqual(['bird', 'lime'].map(provider => ({ provider, city: 'Mississauga, ON', untilClear: true })));
   });
 
+  it('takes Voi\'s Fredrikstad and Sarpsborg feed off from 22 December 2026, its first day without scooters, until the streets are clear, beside Ryde\'s scooters', () => {
+    // Midnight in Oslo on 22 December is 23:00 UTC on the 21st.
+    const start = Date.UTC(2026, 11, 21, 23);
+    expect(feedPaused('norway:voi_no_fredrikstad_sarpsborg', start - 1_800_000)).toBe(false);
+    expect(feedPaused('norway:voi_no_fredrikstad_sarpsborg', start + 1_800_000)).toBe(true);
+    expect(feedPaused('norway:voi_no_fredrikstad_sarpsborg', Date.UTC(2027, 4, 2, 12))).toBe(false);
+    // Ryde runs on in both, so neither town is away; Voi's chip says it is, its first month.
+    for (const [city, center] of [['Fredrikstad', [59.209, 10.9503]], ['Sarpsborg', [59.2842, 11.1101]]] as [string, [number, number]][]) {
+      expect(activeSeasonalPause(center, Date.UTC(2027, 0, 15, 12)), city).toBeNull();
+      expect(providersOnBreak(town(city), Date.UTC(2026, 11, 22, 12)), city).toEqual([{ provider: 'voi', city, untilClear: true }]);
+    }
+  });
+
   it('takes Bolt\'s Iași feed off from 19 December 2026, its first day without scooters, until the streets are clear, beside Lime\'s scooters', () => {
     // Midnight in Bucharest on 19 December is 22:00 UTC on the 18th.
     const start = Date.UTC(2026, 11, 18, 22);

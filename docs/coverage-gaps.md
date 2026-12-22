@@ -2651,6 +2651,18 @@ hold none but paused feeds, and can end the same way.
   Vennesla listed 6 scooters again from 13:00 UTC on 21 December. Those back
   by then give their dates, for a `seasonal` window the next winter; those
   still empty are read again.
+- **1 April 2027:** Voi Fredrikstad / Sarpsborg (`voi_no_fredrikstad_sarpsborg`,
+  from Entur), taken in over five days: 392 scooters on 17 December 2026, 102
+  on the evening of the 18th, 27 on the evening of the 20th, and none from
+  10:25 UTC on the 21st, while Ryde still lists about 325 in Fredrikstad and
+  145 in Sarpsborg. Voi has not left: its permit there, with Ryde's, runs to
+  31 March 2027
+  ([Sarpsborg kommune](https://www.sarpsborg.com/byggesak-og-teknisk/utleie-av-elsparkesykler-i-sarpsborg/)),
+  and its feed answers on time with an empty list. Neither Voi nor the towns
+  published a winter date, so the catalog pauses it from 22 December, its
+  first day without scooters, until the streets are clear: Voi's chip tells
+  its break beside Ryde's scooters, and its alert stays quiet until 1 May at
+  the latest. Read again then, with who holds the towns' permits from April.
 - **1 April 2027:** Bolt Iași (`bolt_ro_app_463`), from 175 scooters on 6
   December 2026 to 39 on 18 December and none from 08:10 UTC that day, while
   Lime Iași still lists about 420. No notice from Bolt or the city was found,
