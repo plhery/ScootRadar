@@ -1,7 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { GUIDES, guidePath, guidesIn, guidesPath, translationsOf } from '@/lib/guides';
 import { DEFAULT_LANDING_LOCALE, LANDING_LOCALES, landingPath } from '@/lib/landingCopy';
-import { LANDING_SNAPSHOT_DATE } from '@/lib/landingSnapshot';
 import { MAP_PATH } from '@/lib/mapAddress';
 import { SITE_URL as SITE } from '@/lib/site';
 
@@ -23,14 +22,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     new Date(guidesIn(locale).map(guide => guide.updated).sort().at(-1)!);
 
   return [
+    // The landing pages have no date: their texts change with no day of theirs, and their towns with the catalog. They
+    // said 12 October 2026, the day of their figures, after texts of 22 December.
     ...LANDING_LOCALES.map(locale => ({
       url: address(landingPath(locale)),
-      lastModified: new Date(LANDING_SNAPSHOT_DATE),
       changeFrequency: 'monthly' as const,
       priority: locale === DEFAULT_LANDING_LOCALE ? 1 : 0.8,
       alternates: { languages },
     })),
-    // The map has no date: what it shows is live.
+    // Neither has the map a date: what it shows is live.
     {
       url: `${SITE}${MAP_PATH}`,
       changeFrequency: 'weekly',

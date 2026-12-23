@@ -27,10 +27,10 @@ it('names, for every page in several languages, the one for a reader of none of 
   expect((at('/').alternates!.languages as Record<string, string>)['x-default']).toBe(`${SITE}/`);
 });
 
-it('dates the privacy notice by the day it says it was updated, and the live map not at all', () => {
+it('dates the privacy notice by the day it says it was updated, and the live map and the landing pages not at all', () => {
   const shown = /Last updated: ([^<]+)</.exec(renderToStaticMarkup(PrivacyPage()))![1];
   expect(at('/privacy').lastModified).toEqual(new Date(`${shown} UTC`));
-  expect(at(MAP_PATH)).not.toHaveProperty('lastModified');
+  for (const path of [MAP_PATH, '/', '/de']) expect(at(path)).not.toHaveProperty('lastModified');
 });
 
 it('dates the accessibility page by the day it says it was updated', () => {
