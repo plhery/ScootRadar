@@ -44,6 +44,7 @@ import kotlin.math.ceil
 import kotlin.math.cos
 import kotlin.math.exp
 import kotlin.math.floor
+import kotlin.math.hypot
 import kotlin.math.ln
 import kotlin.math.log10
 import kotlin.math.max
@@ -1238,14 +1239,18 @@ class ScooterMarkerScene(
     fun station(at: ScreenPoint, beside: Pair<ScooterMark, Double>?, map: MarkerMap): ScooterBikeStation? {
         val projection = map.projection
         val onDot = isOnDot(beside)
-        return stationsByID.values
-            .filter { station ->
-                val point = projection.point(station.coordinate)
-                val key = stationKey(station)
-                art.stationPlateFrame(key).offsetBy(point.x, point.y).contains(at) ||
-                    (!onDot && art.stationFrame(key).offsetBy(point.x, point.y).contains(at))
-            }
-            .maxByOrNull { if (it.id == appliedStationID) 1 else 0 }
+        class Touched(val station: ScooterBikeStation, val onPlate: Boolean, val distance: Double)
+        return stationsByID.values.mapNotNull { station ->
+            val point = projection.point(station.coordinate)
+            val key = stationKey(station)
+            val plate = art.stationPlateFrame(key).offsetBy(point.x, point.y)
+            val onPlate = plate.contains(at)
+            if (!onPlate && (onDot || !art.stationFrame(key).offsetBy(point.x, point.y).contains(at))) return@mapNotNull null
+            Touched(station, onPlate, hypot(plate.midX - at.x, plate.midY - at.y))
+        }.minWithOrNull(
+            // A plate under the finger before another sign's margin; the selected one's, drawn above; then the nearest.
+            compareBy<Touched>({ !it.onPlate }, { it.station.id != appliedStationID }, { it.distance }),
+        )?.station
     }
 
     /** A bike station chosen, by a tap or by TalkBack: its card opens, and the pin's callout closes. */

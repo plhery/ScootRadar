@@ -216,6 +216,33 @@ class BikeStationSignsTest {
         assertTrue(selections.isEmpty())
     }
 
+    /** The review of 23 December 2026: the unseen margin of the sign above took a tap on the plate under it. */
+    @Test
+    fun aTapOnAPlateOpensItsOwnStationWhateverMarginIsOverIt() {
+        val map = FlatMarkerMap(centre = centre)
+        val foot = map.point(centre)
+        val place = map.at(foot.x, foot.y - 28)
+        val above = station.copy(id = "lime_zurich:above", latitude = place.latitude, longitude = place.longitude)
+        val plate = art.stationPlateFrame(ScooterMarkerArt.StationKey.of(station, isSelected = false, isDark = false))
+        // The cards a tap at y from the lower station opens, with one of the signs selected or none.
+        fun opened(listed: List<ScooterBikeStation>, y: Double, selected: String? = null): List<String?> {
+            val stations = mutableListOf<String?>()
+            val scene = scene(stationSelections = stations)
+            scene.reconcileStations(listed)
+            scene.applyStationSelection(selected)
+            scene.tap(ScreenPoint(foot.x, foot.y + y), map)
+            return stations
+        }
+        for (listed in listOf(listOf(above, station), listOf(station, above))) {
+            // Near the top of the lower plate, 4 points over the foot of the sign above.
+            assertEquals(listOf<String?>(station.id), opened(listed, plate.minY + 4))
+            // The same, the sign above selected.
+            assertEquals(listOf<String?>(station.id), opened(listed, plate.minY + 4, selected = above.id))
+            // Near the bottom of the upper plate, in the margin over the lower one.
+            assertEquals(listOf<String?>(above.id), opened(listed, plate.maxY - 28 - 2))
+        }
+    }
+
     @Test
     fun theSelectedSignIsRaisedWithItsNameAndWalkBesideIt() {
         val stations = mutableListOf<String?>()
