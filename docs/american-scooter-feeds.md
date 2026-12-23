@@ -249,7 +249,8 @@ the non-winter months" ([LiveOn](https://liveon.msu.edu/GettingAround),
 names no date, so East Lansing pauses from 27 November until the streets are
 clear, as Skien does: the dock gives way once Spin's scooters are back, and
 the alerts are back on 1 May at the latest. Where Lime's Lansing reaches the
-campus, the dock says nothing of Spin's pause either. The windows recur every
+campus, the dock said nothing of Spin's pause either, until Lime took its own
+scooters in: it is paused from 20 December, until the streets are clear. The windows recur every
 year; [Coverage gaps](coverage-gaps.md) has the days to read them again.
 
 ## Washington, DC

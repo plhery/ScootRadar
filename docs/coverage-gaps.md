@@ -2616,12 +2616,14 @@ hold none but paused feeds, and can end the same way.
   (`voi_fi_app_49`), from 34 scooters on 21 December to 1 the next day, is
   paused as these once it has listed no more than that for three days; Dott's pause and its
   own then show Helsinki as off season.
-- **1 April 2027:** eight of Lime's rider-map markets, paused in the catalog
+- **1 April 2027:** nine of Lime's rider-map markets, paused in the catalog
   since 22 December 2026 as the 80 feeds above, by their entries in
   `data/lime-app-regions.json`: Blackfalds and Lacombe (29 October); Târgu
   Mureș (14 November); Ajax (15 November); Regina (16 November); Montréal's
   Parc Jean-Drapeau (17 November); Rochester (3 December); St. Louis Park (9
-  December). The park's pause ends on 15 April, when its 2026 season began
+  December); and, since 23 December, Lansing, Michigan (20 December: 74 scooters
+  on the 10th, taken in by steps from the 11th, 2 or fewer since the 20th). The
+  park's pause ends on 15 April, when its 2026 season began
   ([Canada's winter section](canadian-scooter-feeds.md#winter)): set the 2027
   day once its page gives it. Rochester's page says Lime "will return in
   spring 2027" ([the

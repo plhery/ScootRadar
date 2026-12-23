@@ -3173,7 +3173,12 @@
       ],
       "sourceDocuments": [
         "https://assets.lime.bike/zones_attributes/Lansing_157_exclude_new_type.json"
-      ]
+      ],
+      "seasonal": {
+        "from": "12-20",
+        "until": "clear",
+        "timeZone": "America/Detroit"
+      }
     },
     {
       "country": "US",

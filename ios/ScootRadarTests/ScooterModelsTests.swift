@@ -3106,7 +3106,7 @@ extension ScooterModelsTests {
                         "fi:Järvenpää", "fi:Pietarsaari", "fi:Espoo", "fi:Kerava", "fi:Kirkkonummi", "fi:Kokkola", "fi:Kouvola", "fi:Lahti",
                         "fi:Lappeenranta", "fi:Nokia", "fi:Nurmijärvi", "fi:Porvoo", "fi:Rauma", "fi:Riihimäki", "fi:Salo", "fi:Tampere", "fi:Vaasa",
                         "fi:Vantaa", "fi:Jyväskylä", "ua:Zaporizhzhia", "ua:Bila Tserkva", "ua:Zhytomyr", "ua:Rivne", "ua:Cherkasy", "ua:Uzhhorod",
-                        "us:in:Bloomington", "us:mn:Mankato", "us:mn:Winona", "us:mi:East Lansing", "us:fl:Tallahassee", "us:al:Auburn",
+                        "us:in:Bloomington", "us:mn:Mankato", "us:mn:Winona", "us:mi:East Lansing", "us:fl:Tallahassee", "us:al:Auburn", "us:mi:Lansing",
                         "us:ca:South Lake Tahoe", "us:mn:St. Louis Park", "us:mn:Rochester",
                         "ca:ab:Edmonton", "ca:on:Hamilton", "ca:ab:Leduc", "ca:on:Ottawa", "ca:on:Vaughan", "ca:on:Windsor", "ca:on:Brampton",
                         "ca:ab:Cochrane", "ca:bc:Cranbrook", "ca:bc:Kamloops", "ca:ab:Lethbridge", "ca:ab:Medicine Hat", "ca:on:Mississauga",
