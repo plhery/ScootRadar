@@ -65,6 +65,19 @@ class DockStatusTimeTest {
     @Test
     fun aTimeHasNoLineBreakInsideItInAnyLanguage() = assertTimesWhole()
 
+    /** The review of 23 December 2026: Icelandic wrote "GMT+1 – 05:00", which reads as a range. */
+    @Test
+    fun aTimeOnAnotherClockHasItsZoneAfterIt() {
+        val instant = Instant.parse("2026-12-24T04:00:00Z")
+        val oslo = ZoneId.of("Europe/Oslo")
+        for ((language, country) in listOf("en" to "GB", "de" to "DE", "fr" to "FR", "it" to "IT", "nl" to "NL", "nb" to "NO", "pt" to "PT", "pt" to "BR", "es" to "ES", "is" to "IS")) {
+            val locale = Locale(language, country)
+            val time = formats.skeleton("jm", instant, oslo, locale)
+            val text = formats.skeleton("jmz", instant, oslo, locale)
+            assertTrue("$locale: $text", text.startsWith("$time ") && text.length > time.length + 1 && '–' !in text)
+        }
+    }
+
     /**
      * Every language of the app, with its own countries' clocks and the 12-hour ones of the US, Canada, India and
      * Australia, by the locale's clock and the phone's 12- and 24-hour settings: the time alone and with its

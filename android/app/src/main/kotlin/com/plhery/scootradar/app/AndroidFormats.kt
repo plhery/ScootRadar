@@ -5,6 +5,7 @@ import android.icu.number.NumberFormatter
 import android.icu.number.Precision
 import android.icu.text.DateFormat
 import android.icu.text.ListFormatter
+import android.icu.text.SimpleDateFormat
 import android.icu.util.Currency
 import android.icu.util.MeasureUnit
 import android.icu.util.TimeZone
@@ -105,9 +106,14 @@ class AndroidFormats(private val context: Context) {
             "12" -> "h"
             else -> null
         }
-        val pattern = if (hour == null) skeleton else skeleton.replace("j", hour)
-        val format = DateFormat.getInstanceForSkeleton(pattern, locale).apply { timeZone = TimeZone.getTimeZone(zone.id) }
-        return withTimeOnOneLine(format, Date.from(instant))
+        // The zone after the time, whatever the language: Icelandic's own pattern, "GMT+1 – 05:00", reads as a range.
+        val withoutZone = skeleton.removeSuffix("z")
+        val pattern = if (hour == null) withoutZone else withoutZone.replace("j", hour)
+        val timeZone = TimeZone.getTimeZone(zone.id)
+        val date = Date.from(instant)
+        val time = withTimeOnOneLine(DateFormat.getInstanceForSkeleton(pattern, locale).apply { this.timeZone = timeZone }, date)
+        if (withoutZone == skeleton) return time
+        return time + " " + SimpleDateFormat("z", locale).apply { this.timeZone = timeZone }.format(date)
     }
 
     /**
