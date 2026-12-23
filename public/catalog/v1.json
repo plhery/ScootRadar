@@ -1,5 +1,5 @@
 {
-"revision": "1fe05c394bdf81d1",
+"revision": "f371c7fead085c8a",
 "schema": 1,
 "providers": [
 {"key":"bolt","name":"Bolt","initials":"B","color":"#0b6e4f","app":{"link":"https://bolt.sng.link/Epy3j/o9sr","appStoreId":675033630,"googlePlayId":"ee.mtakso.client"},"systemIds":{"exact":[],"prefixes":["bolt"]},"rental":{"schemes":["bolt"],"hosts":["bolt.eu","bolt.com"]},"switzerland":true},
@@ -105,9 +105,15 @@
 {"key":"bizi","name":"Bizi","initials":"Bz","color":"#517c78","app":{"link":"https://bizi.zaragoza.es/es","appStoreId":6738285943,"googlePlayId":"com.lyft.android.zaragozaapp"},"systemIds":{"exact":[],"prefixes":["bizi_es"]},"rental":{"schemes":[],"hosts":[]}},
 {"key":"aar_bike","name":"AAR Bike","initials":"AA","color":"#026634","app":{"link":"https://aarbike.com.tr/","appStoreId":1572371833,"googlePlayId":"com.linkago.mediaport.aos.aos"},"systemIds":{"exact":[],"prefixes":["aar_bike"]},"rental":{"schemes":[],"hosts":[]}},
 {"key":"bilbaobizi","name":"Bilbaobizi","initials":"Bo","color":"#df2a25","app":{"link":"https://apps.apple.com/es/app/id6740924588","appStoreId":6740924588,"googlePlayId":"com.lyft.android.bilbaoapp"},"systemIds":{"exact":[],"prefixes":["bilbaobizi"]},"rental":{"schemes":[],"hosts":[]}},
-{"key":"kolumbus","name":"Kolumbus Bysykkel","initials":"Ko","color":"#2c853e","app":{"link":"https://www.kolumbus.no/reise/sykkel-oversikt/bysykkelen/","appStoreId":565091833,"googlePlayId":"Kolumbus.Sanntid.Android"},"systemIds":{"exact":[],"prefixes":["kolumbus"]},"rental":{"schemes":[],"hosts":[]}}
+{"key":"kolumbus","name":"Kolumbus Bysykkel","initials":"Ko","color":"#2c853e","app":{"link":"https://www.kolumbus.no/reise/sykkel-oversikt/bysykkelen/","appStoreId":565091833,"googlePlayId":"Kolumbus.Sanntid.Android"},"systemIds":{"exact":[],"prefixes":["kolumbus"]},"rental":{"schemes":[],"hosts":[]}},
+{"key":"bicikelj","name":"BicikeLJ","initials":"LJ","color":"#30540e","app":{"link":"https://www.bicikelj.si/","appStoreId":1509893465,"googlePlayId":"com.jcdecaux.vls.ljubljana"},"systemIds":{"exact":[],"prefixes":["bicikelj"]},"rental":{"schemes":[],"hosts":[]}},
+{"key":"biki","name":"BIKI","initials":"Bk","color":"#c54f19","app":{"link":"https://www.auvasa.es/biki/","appStoreId":6444631358,"googlePlayId":"com.publicbikesystem.biki"},"systemIds":{"exact":[],"prefixes":["biki_es"]},"rental":{"schemes":[],"hosts":[]}},
+{"key":"avelo","name":"àVélo","initials":"àV","color":"#20836c","app":{"link":"https://aveloquebec.ca/","appStoreId":1568536819,"googlePlayId":"com.publicbikesystem.avelo"},"systemIds":{"exact":[],"prefixes":["avelo_"]},"rental":{"schemes":[],"hosts":[]}},
+{"key":"mibicitubici","name":"Mi bici tu bici","initials":"Mi","color":"#1f6fb5","app":{"link":"https://www.mibicitubici.gob.ar/","appStoreId":1061995533,"googlePlayId":"ar.gob.mbtb"},"systemIds":{"exact":[],"prefixes":["mibicitubici"]},"rental":{"schemes":[],"hosts":[]}},
+{"key":"vilvolt","name":"Vilvolt","initials":"Vo","color":"#af5c51","app":{"link":"https://vilvolt.fr/","appStoreId":1571674682,"googlePlayId":"io.birota.vilvolt"},"systemIds":{"exact":[],"prefixes":["vilvolt"]},"rental":{"schemes":["vilvolt"],"hosts":[]}},
+{"key":"velivert","name":"Vélivert","initials":"Vt","color":"#1c4314","app":{"link":"https://www.velivert.fr/fr/","appStoreId":6448992752,"googlePlayId":"io.birota.velivert"},"systemIds":{"exact":[],"prefixes":["velivert"]},"rental":{"schemes":[],"hosts":[]}}
 ],
-"matcherOrder": ["bike_share_toronto","trondheim_bysykkel","cyclocity_vilnius","metro_bike_share","santander_cycles","velo_antwerpen","hsl_city_bikes","ride_mobility","oslo_bysykkel","malmo_by_bike","hellocycling","velotoulouse","ovfiets","dublinbikes","verona_bike","careem_bike","le_velo_tbm","pick_e_bike","kickgoing","ecobici","ba_ecobici","lastenvelo","whitebikes","bilbaobizi","publibike","bolt_hopp","xingxing","nextbike","callabike","bike_itau","valenbisi","bluebike","zelectra","flamingo","ridemovi","stadtrad_hamburg","cooltra","lundahoj","aar_bike","kolumbus","elerent","whoosh","alpaca","donkey","bicimad","tembici","molbubi","carvelo","bleeper","esel","bizi","naolib","zippy","binbin","swing","swabi","velib","bicing","docomo","bikemi","mibici","sevici","vlille","indego","felyx","check","lovelo","bcycle","levelo","beryl","hoppy","saham","move","beam","gcoo","deer","dart","mevo","villo","velov","mobi","veloh","bublr","bolt","bird","dott","hopp","lime","pony","zeus","ryde","yoio","spin","lyft","jolt","qick","luup","jet","bixi","tugo","moin","moby","voi","veo"],
+"matcherOrder": ["bike_share_toronto","trondheim_bysykkel","cyclocity_vilnius","metro_bike_share","santander_cycles","velo_antwerpen","hsl_city_bikes","ride_mobility","oslo_bysykkel","malmo_by_bike","hellocycling","velotoulouse","mibicitubici","ovfiets","dublinbikes","verona_bike","careem_bike","le_velo_tbm","pick_e_bike","kickgoing","ecobici","ba_ecobici","lastenvelo","whitebikes","bilbaobizi","publibike","bolt_hopp","xingxing","nextbike","callabike","bike_itau","valenbisi","bluebike","zelectra","flamingo","ridemovi","stadtrad_hamburg","cooltra","lundahoj","aar_bike","kolumbus","bicikelj","velivert","elerent","whoosh","alpaca","donkey","bicimad","tembici","molbubi","carvelo","bleeper","esel","bizi","biki","vilvolt","naolib","zippy","binbin","swing","swabi","velib","bicing","docomo","bikemi","mibici","sevici","vlille","indego","felyx","check","lovelo","bcycle","levelo","avelo","beryl","hoppy","saham","move","beam","gcoo","deer","dart","mevo","villo","velov","mobi","veloh","bublr","bolt","bird","dott","hopp","lime","pony","zeus","ryde","yoio","spin","lyft","jolt","qick","luup","jet","bixi","tugo","moin","moby","voi","veo"],
 "swissAreas": [
 {"center":[47.547,9.2959],"bounds":[47.513,9.234,47.5773,9.3262],"providers":["dott"],"bikes":[]},
 {"center":[47.5596,7.5886],"bounds":[47.42,7.38,47.7,7.82],"providers":["bolt","bird","dott","hopp","lime","voi"],"bikes":["voi"]},
@@ -3831,6 +3837,13 @@
 ["lovelo",49.3877,1.0272,49.456,1.1705],
 ["le_velo_tbm",44.7772,-0.6661,44.9023,-0.5042],
 ["levelo",43.2211,5.3435,43.3459,5.49],
+["vilvolt",48.1363,6.3456,48.2564,6.5228],
+["vilvolt",48.2403,6.3716,48.2777,6.4436],
+["vilvolt",48.3576,6.2864,48.3829,6.3095],
+["velivert",45.3904,4.2898,45.5056,4.4567],
+["velivert",45.4535,4.4971,45.4905,4.5488],
+["velivert",45.38,4.2445,45.4137,4.2975],
+["velivert",45.5163,4.5919,45.537,4.6338],
 ["lime",43.53833,7.05048184,43.55180467,7.0690698],
 ["lime",43.53833,7.10624573,43.55180467,7.149],
 ["lime",43.55180467,7.03189388,43.56527934,7.08765776],
@@ -4299,6 +4312,7 @@
 ["cooltra",41.3467,2.0954,41.4474,2.2276],
 ["bizi",41.6037,-0.9683,41.6925,-0.8171],
 ["bilbaobizi",43.2359,-2.9802,43.2889,-2.8931],
+["biki",41.604,-4.7732,41.697,-4.6792],
 ["lime",41.35627,2.12311149,41.36974467,2.15901447],
 ["lime",41.35627,2.17696596,41.36974467,2.21286894],
 ["lime",41.36974467,2.10516,41.38321934,2.21286894],
@@ -4444,6 +4458,7 @@
 ["bike_share_toronto",43.5836,-79.6097,43.8171,-79.117],
 ["bixi",45.4316,-73.6736,45.633,-73.4931],
 ["mobi",49.2337,-123.2656,49.3071,-123.05],
+["avelo",46.743,-71.3751,46.8966,-71.1378],
 ["lime",49.20353,-123.02364,49.21700467,-122.93162],
 ["lime",49.21700467,-123.02364,49.23047934,-122.93162],
 ["lime",49.23047934,-123.02364,49.243954,-122.96177037],
@@ -4672,6 +4687,7 @@
 ["nextbike",46.0893,14.3694,46.1558,14.4392],
 ["nextbike",45.9239,13.6284,45.9793,13.6946],
 ["nextbike",46.1162,14.9227,46.1582,15.0123],
+["bicikelj",46.0155,14.4546,46.1069,14.6203],
 ["dublinbikes",53.3256,-6.3175,53.3645,-6.2233],
 ["bleeper",53.27,-6.44,53.48,-6.04],
 ["moby",53.24,-6.45,53.44,-6.1],
@@ -4795,7 +4811,8 @@
 ["check",51.5582,4.7215,51.6192,4.8224],
 ["check",51.9028,4.3635,51.9416,4.4232],
 ["veloh",49.561,5.9754,49.666,6.2625],
-["ba_ecobici",-34.6923,-58.5326,-34.5322,-58.3509]
+["ba_ecobici",-34.6923,-58.5326,-34.5322,-58.3509],
+["mibicitubici",-33.0124,-60.7184,-32.8691,-60.6182]
 ],
 "cities": [
 {"id":"ch:amriswil","name":"Amriswil","countryCode":"CH","center":[47.547,9.2959],"bounds":[47.513,9.234,47.5773,9.3262]},
@@ -5957,6 +5974,13 @@
 {"id":"fr:Cergy","name":"Cergy","countryCode":"FR","center":[49.042,2.0515],"bounds":[49.0193,1.9751,49.0674,2.0904]},
 {"id":"fr:Pontoise","name":"Pontoise","countryCode":"FR","center":[49.049,2.0913],"bounds":[49.0287,2.0681,49.079,2.1138]},
 {"id":"fr:Rouen","name":"Rouen","countryCode":"FR","center":[49.4431,1.0993],"bounds":[49.3877,1.0272,49.456,1.1705]},
+{"id":"fr:Épinal","name":"Épinal","countryCode":"FR","center":[48.1761,6.4513],"bounds":[48.1363,6.3456,48.2564,6.5228]},
+{"id":"fr:Thaon-les-Vosges","name":"Thaon-les-Vosges","countryCode":"FR","center":[48.2542,6.4116],"bounds":[48.2403,6.3716,48.2777,6.4436]},
+{"id":"fr:Charmes","name":"Charmes","countryCode":"FR","center":[48.3721,6.3013],"bounds":[48.3576,6.2864,48.3829,6.3095]},
+{"id":"fr:Saint-Étienne","name":"Saint-Étienne","countryCode":"FR","center":[45.4374,4.3923],"bounds":[45.3904,4.2898,45.5056,4.4567]},
+{"id":"fr:Saint-Chamond","name":"Saint-Chamond","countryCode":"FR","center":[45.4736,4.5136],"bounds":[45.4535,4.4971,45.4905,4.5488]},
+{"id":"fr:Firminy","name":"Firminy","countryCode":"FR","center":[45.3915,4.2859],"bounds":[45.38,4.2445,45.4137,4.2975]},
+{"id":"fr:Rive-de-Gier","name":"Rive-de-Gier","countryCode":"FR","center":[45.5263,4.6108],"bounds":[45.5163,4.5919,45.537,4.6338]},
 {"id":"fr:Sophia Antipolis","name":"Sophia Antipolis","countryCode":"FR","center":[43.6163,7.0552],"bounds":[43.53833,6.97613,43.67213,7.149]},
 {"id":"fr:Estérel Côte d'Azur","name":"Estérel Côte d'Azur","countryCode":"FR","center":[43.4253,6.7684],"bounds":[43.37103,6.64271,43.543,6.92745]},
 {"id":"fr:Paris-Saclay","name":"Paris-Saclay","countryCode":"FR","center":[48.7109,2.171],"bounds":[48.62265,2.09641,48.76625,2.35345]},
@@ -6125,6 +6149,7 @@
 {"id":"es:Torrent","name":"Torrent","countryCode":"ES","center":[39.4316,-0.4731],"bounds":[39.4141,-0.4951,39.4458,-0.4537]},
 {"id":"es:Mislata","name":"Mislata","countryCode":"ES","center":[39.475,-0.4153],"bounds":[39.4431,-0.4334,39.4925,-0.3409]},
 {"id":"es:Zaragoza","name":"Zaragoza","countryCode":"ES","center":[41.6485,-0.8904],"bounds":[41.6037,-0.9683,41.6925,-0.8171]},
+{"id":"es:Valladolid","name":"Valladolid","countryCode":"ES","center":[41.645,-4.729],"bounds":[41.604,-4.7732,41.697,-4.6792]},
 {"id":"dk:Region Hovedstaden","name":"Region Hovedstaden","countryCode":"DK","center":[55.7815,12.4746],"bounds":[55.6019,12.3026,55.9391,12.6059]},
 {"id":"dk:Roskilde","name":"Roskilde","countryCode":"DK","center":[55.6415,12.0803],"bounds":[55.6209,12.0236,55.6788,12.1528]},
 {"id":"dk:Store Heddinge","name":"Store Heddinge","countryCode":"DK","center":[55.3325,12.3965],"bounds":[55.2749,12.2821,55.4017,12.4576]},
@@ -6187,6 +6212,7 @@
 {"id":"us:or:Bend","name":"Bend, OR","countryCode":"US","center":[44.0582,-121.3153],"bounds":[44.0064,-121.3625,44.094,-121.2572]},
 {"id":"us:pa:Philadelphia","name":"Philadelphia, PA","countryCode":"US","center":[39.9599,-75.1747],"bounds":[39.8854,-75.2553,40.0426,-75.0953]},
 {"id":"ca:on:Toronto","name":"Toronto, ON","countryCode":"CA","center":[43.6826,-79.387],"bounds":[43.5836,-79.6097,43.8171,-79.117]},
+{"id":"ca:qc:Québec","name":"Québec, QC","countryCode":"CA","center":[46.8123,-71.2434],"bounds":[46.743,-71.3751,46.8966,-71.1378]},
 {"id":"ca:bc:Burnaby","name":"Burnaby, BC","countryCode":"CA","center":[49.2488,-122.9805],"bounds":[49.20353,-123.02364,49.25329,-122.93162]},
 {"id":"jp:Chiba","name":"Chiba","countryCode":"JP","center":[35.626,140.0995],"bounds":[35.5361,140.0196,35.7023,140.2251]},
 {"id":"jp:Saitama","name":"Saitama","countryCode":"JP","center":[35.9212,139.6395],"bounds":[35.8859,139.5498,36.0053,139.7498]},
@@ -6432,12 +6458,14 @@
 {"id":"nl:Krimpenerwaard","name":"Krimpenerwaard","countryCode":"NL","center":[51.9314,4.7855],"bounds":[51.8905,4.6286,52.0051,4.8663]},
 {"id":"nl:Diemen","name":"Diemen","countryCode":"NL","center":[52.3452,4.9668],"bounds":[52.3187,4.929,52.3501,4.9745]},
 {"id":"lu:Luxembourg","name":"Luxembourg","countryCode":"LU","center":[49.6116,6.1319],"bounds":[49.561,5.9754,49.666,6.2625]},
-{"id":"ar:Buenos Aires","name":"Buenos Aires","countryCode":"AR","center":[-34.602,-58.4418],"bounds":[-34.6923,-58.5326,-34.5322,-58.3509]}
+{"id":"ar:Buenos Aires","name":"Buenos Aires","countryCode":"AR","center":[-34.602,-58.4418],"bounds":[-34.6923,-58.5326,-34.5322,-58.3509]},
+{"id":"ar:Rosario","name":"Rosario","countryCode":"AR","center":[-32.9536,-60.6603],"bounds":[-33.0124,-60.7184,-32.8691,-60.6182]}
 ],
 "bikeSeasons": [
 {"id":"no:Trondheim","name":"Trondheim","countryCode":"NO","center":[63.4304,10.3953],"bounds":[63.3939,10.3474,63.4506,10.4694],"pauses":[{"from":"12-01","until":"spring","timeZone":"Europe/Oslo"}],"feeds":[{"id":"norway:dott_no_trondheim","pause":{"from":"11-14","until":"03-15","timeZone":"Europe/Oslo"}},{"id":"norway:ryde_no_trondheim","pause":{"from":"12-02","until":"03-15","timeZone":"Europe/Oslo"}},{"id":"norway:voi_no_trondheim","pause":{"from":"12-02","until":"03-15","timeZone":"Europe/Oslo"}}]},
 {"id":"fi:Helsinki","name":"Helsinki","countryCode":"FI","center":[60.1757,24.9426],"bounds":[60.143,24.7123,60.2853,25.1684],"pauses":[{"from":"12-10","until":"clear","timeZone":"Europe/Helsinki"},{"from":"11-01","until":"04-01","timeZone":"Europe/Helsinki"}]},
 {"id":"fi:Turku","name":"Turku","countryCode":"FI","center":[60.4498,22.2708],"bounds":[60.3899,22.086,60.4947,22.3718],"pauses":[{"from":"12-11","until":"clear","timeZone":"Europe/Helsinki"}]},
+{"id":"ca:qc:Québec","name":"Québec, QC","countryCode":"CA","center":[46.8123,-71.2434],"bounds":[46.743,-71.3751,46.8966,-71.1378],"pauses":[{"from":"11-16","until":"04-15","timeZone":"America/Toronto"}]},
 {"id":"cz:Přerov","name":"Přerov","countryCode":"CZ","center":[49.4564,17.4488],"bounds":[49.4221,17.3668,49.5189,17.5202],"pauses":[{"from":"01-01","until":"03-01","timeZone":"Europe/Prague"}]},
 {"id":"cz:Zlín","name":"Zlín","countryCode":"CZ","center":[49.2262,17.6654],"bounds":[49.1996,17.5625,49.2746,17.7533],"pauses":[{"from":"01-01","until":"04-01","timeZone":"Europe/Prague"}]},
 {"id":"cz:Kladno","name":"Kladno","countryCode":"CZ","center":[50.1416,14.0987],"bounds":[50.1136,14.0114,50.1875,14.1443],"pauses":[{"from":"12-14","until":"03-01","timeZone":"Europe/Prague"}]},
@@ -6735,6 +6763,14 @@
    "url": "https://transport.data.gouv.fr/datasets/velos-a-assistance-electrique-en-libre-service-levelo-sur-marseille"
   },
   {
+   "title": "FR: Vilvolt, Communauté d'agglomération d'Épinal · ODbL",
+   "url": "https://transport.data.gouv.fr/datasets/vls-vilvolt-agglomeration-depinal"
+  },
+  {
+   "title": "FR: Vélivert, Saint-Étienne Métropole (Régie Vélivert - Fifteen) · ODbL",
+   "url": "https://transport.data.gouv.fr/datasets/flux-temps-reel-velivert"
+  },
+  {
    "title": "DE: MobiData BW e-scooter data",
    "url": "https://mobidata-bw.de/dataset/escootch"
   },
@@ -6809,6 +6845,14 @@
   {
    "title": "PT: DGT boundaries · CC BY 4.0",
    "url": "https://www.dgterritorio.gov.pt/cartografia/cartografia-tematica/caop"
+  },
+  {
+   "title": "ES: BIKI, Fuente: AUVASA",
+   "url": "https://www.auvasa.es/empresa/datos-abiertos/"
+  },
+  {
+   "title": "ES: BIKI · CC BY 3.0 ES, modified",
+   "url": "https://creativecommons.org/licenses/by/3.0/es/"
   },
   {
    "title": "DE/SE: Qick map",
@@ -6897,6 +6941,10 @@
   {
    "title": "SK: WhiteBikes, Cyklokoalícia",
    "url": "https://whitebikes.info/"
+  },
+  {
+   "title": "SI: BicikeLJ, JCDecaux · Open Licence",
+   "url": "https://developer.jcdecaux.com/files/Open-Licence-fr.pdf"
   },
   {
    "title": "DE/BE/PT/IS/SE/LV/PL/CY/UA/KZ/RO/EE/LT/SK/BG/MD/SI/IE: Bolt map",

@@ -2674,6 +2674,10 @@ hold none but paused feeds, and can end the same way.
   58 on 8 December to none from the 10th, is paused from that day: the city's
   licence, with Voi's scooters above, takes shared bikes off its streets for the
   winter too.
+- **15 April 2027:** àVélo in Québec (`avelo_ca_quebec`) is due back, 15 April to
+  15 November by [its site](https://aveloquebec.ca/), with 280 stations against
+  the 225 its feed lists now: look at it on the map then, and widen its box to
+  the new ones. Paused since it went on the map, on 23 December 2026.
 - **15 January 2027:** six more of Lime's rider-map markets that emptied
   while its cities around them ran on, and where nothing tells a winter break
   from an end: Deva (29 November 2026); Ostrava and České Budějovice (6

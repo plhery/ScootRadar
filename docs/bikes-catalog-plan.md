@@ -1394,6 +1394,12 @@ groups. YouBike and the 121 smaller shares stay out. Only public feeds that need
 | AAR Bike, Konya (`aar_bike_tr_konya`) | 664 at 118 | `https://app.linkalock.com/api/gbfs/D2uRLGw8vBa2FJxa8/gbfs.json` | none stated |
 | Bilbaobizi, Bilbao (`bilbaobizi_es_bilbao`) | 1,109 e-bikes at 67 | PBSC's `bilbao` | none stated |
 | Kolumbus Bysykkel, Stavanger (`kolumbus_no_stavanger`) | 1,098 e-bikes at 252, 238 renting | `https://api.entur.io/mobility/v2/gbfs/v3/kolumbusbysykkel/gbfs` | NLOD |
+| BicikeLJ, Ljubljana (`bicikelj_si_ljubljana`) | 841 at 88 | `https://api.cyclocity.fr/contracts/ljubljana/gbfs/v3/gbfs.json` | Licence Ouverte 1.0 |
+| BIKI, Valladolid (`biki_es_valladolid`) | 860 (285 e-bikes) at 103 | PBSC's `valladolid` | CC BY 3.0 ES |
+| àVélo, Québec (`avelo_ca_quebec`) | closed until 15 April; 225 stations | PBSC's `quebec` | none named, offered on its open data page |
+| Mi bici tu bici, Rosario (`mibicitubici_ar_rosario`) | 766 at 103, 95 renting | `https://www.mibicitubici.gob.ar/opendata/gbfs.json` | none stated |
+| Vilvolt, Épinal (`vilvolt_fr_epinal`) | 580 e-bikes at 87 | `https://gbfs.partners.fifteen.eu/gbfs/3.0/epinal/en/gbfs.json` | ODbL |
+| Vélivert, Saint-Étienne (`velivert_fr_saint_etienne`) | 618 e-bikes at 97 | `https://api.saint-etienne-metropole.fr/velivert/api/gbfs/gbfs.json` | ODbL |
 
 - **The Brazilian four** (GBFS 3.0, `https://<feed>.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json`, PBSC, read on 23
   December about 15:14 UTC, every station renting) are beside JET's and Whoosh's scooters. Bike Itaú's pages of Recife
@@ -1412,6 +1418,16 @@ groups. YouBike and the 121 smaller shares stay out. Only public feeds that need
 - **Kolumbus Bysykkel** has areas around Stavanger, Sandnes, Bryne, Ålgård, Egersund and the municipality of Hå. Its
   stations in Sola and Randaberg count in Stavanger and Klepp's in Bryne, as the scooters there do. Left out: 10
   stations with 23 bikes in Haugesund and on Karmøy, 50 km north, where the map has no town.
+- **The six after them**, all new brands, were read on 23 December about 16:06 UTC. Vilvolt's and Vélivert's feeds list
+  each bike with its station (`bikeStations`, `stationedBikesOnly`), as levélo's; Vélivert's discovery stands in a
+  folder under its feeds (`feedBaseUrl`). The other four are read by their stations' counts.
+- **àVélo** is closed from 16 November to 14 April (its site: a reduced season from 15 to 30 April and from 1 to 15
+  November, the full one between), so the map says that its bikes are back in April (`seasonal`). Its feed counts 198
+  bikes at a test station far away, outside the box. It opens in 2027 with 280 stations, against 225 now: on 15 April,
+  read it again and widen its box to them.
+- **Areas around the towns.** Vilvolt's are Épinal, Thaon-les-Vosges and Charmes; 19 stations with 116 bikes in 16
+  villages up to 25 km away, one or two in each, are left out. Vélivert's are Saint-Étienne, Saint-Chamond, Firminy and
+  Rive-de-Gier; 7 stations with 10 bikes are left out, and so is BIKI's at Puente Duero (7 bikes, 11 km out).
 
 ## Decisions for the user
 

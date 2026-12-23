@@ -96,6 +96,8 @@ describe('the countries of data/countries.json', () => {
       'CH: MobiData BW shared bike data',
       'FR: Bordeaux Métropole open data · Licence Ouverte',
       "FR: levélo, Métropole d'Aix-Marseille-Provence · ODbL",
+      "FR: Vilvolt, Communauté d'agglomération d'Épinal · ODbL",
+      'FR: Vélivert, Saint-Étienne Métropole (Régie Vélivert - Fifteen) · ODbL',
       'DE: MobiData BW e-scooter data', 'CH/DE: MobiData BW · dl-de/by-2-0, modified', 'Voi Technology Germany GmbH via NRW.Mobidrom, CC BY-SA 4.0, modified',
       'DE: StadtRAD stations, Freie und Hansestadt Hamburg, Behörde für Verkehr und Mobilitätswende (BVM)', 'DE: StadtRAD stations · dl-de/by-2-0, modified',
       'CH/DE: MobiData BW cargo bike data', 'DE: esel.ac Bikesharing e. V.', 'DE: esel.ac Bikesharing e. V. · CC BY 4.0, modified',
@@ -106,6 +108,8 @@ describe('the countries of data/countries.json', () => {
       'UK: ONS boundaries · OGL v3.0', 'PT: DGT boundaries · CC BY 4.0',
       // OpenStreetMap's boundaries, which several countries give, are credited once.
       'AT/PT: Bird map',
+      'ES: BIKI, Fuente: AUVASA',
+      'ES: BIKI · CC BY 3.0 ES, modified',
       'DE/SE: Qick map',
       'DE/IT/NO/ES/GR: RideMovi map',
       'DE/AT/IT/ES/PL/HU/GR/FI: Dott map',
@@ -116,6 +120,7 @@ describe('the countries of data/countries.json', () => {
       'CH/FR/DE/IT/BE/UK/PT/ES/SE/PL/FI/UA/TR: OpenStreetMap boundaries · ODbL',
       // Ireland's, since Lime's e-bikes in Castlebar (30 November 2026).
       'LT: Cyclocity Vilnius, JCDecaux · Open Licence', 'SK: WhiteBikes, Cyklokoalícia',
+      'SI: BicikeLJ, JCDecaux · Open Licence',
       'DE/BE/PT/IS/SE/LV/PL/CY/UA/RO/EE/LT/SK/BG/MD/SI/IE: Bolt map', 'CH/FR/DE/AT/IT/BE/NO/UK/PT/ES/DK/SE/PL/HU/GR/RO/CZ/IE: Lime map',
       'IE: Bleeper, Dublin City Council (Smart Dublin)',
       'IE: Moby, Dublin City Council (Smart Dublin)',

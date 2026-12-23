@@ -18,8 +18,8 @@ Requests are map requests of the week to 23 December.
   switch-on, as Los Angeles has.
 - Known brands, in towns under ten requests a week, went on the map on 23 December 2026 too: Bike Itaú in Recife and
   Porto Alegre, Tembici in Curitiba and Brasília (docs/bikes-catalog-plan.md, "Then: the large shares of Desk [812]").
-- Of wave 2, on the map since the same day (the same section): levélo, BA Ecobici, Bizi, AAR Bike, Bilbaobizi and
-  Kolumbus Bysykkel.
+- Of wave 2, on the map since the same day (the same section): levélo, BA Ecobici, Bizi, AAR Bike, Bilbaobizi,
+  Kolumbus Bysykkel, BicikeLJ, BIKI, àVélo, Mi bici tu bici, Vilvolt and Vélivert.
 - To do for each at its switch-on: the note of its row, its stations' links (does one open the app?), a live read
   through our reader, its line in DATA_SOURCES.md, a credit where the licence asks for one, its row in the panel "Rental
   taps by new brand". The colours are the icons' or logos', darkened where white initials would not read (4.6 to 1).

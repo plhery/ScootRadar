@@ -887,6 +887,32 @@
       "bikeStations": true
     },
     {
+      "id": "avelo_ca_quebec",
+      "country": "CA",
+      "provider": "avelo",
+      "city": "Québec",
+      "region": "QC",
+      "timeZone": "America/Toronto",
+      "center": [
+        46.8123,
+        -71.2434
+      ],
+      "bounds": {
+        "south": 46.743,
+        "north": 46.8966,
+        "west": -71.3751,
+        "east": -71.1378
+      },
+      "discoveryUrl": "https://quebec.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json",
+      "bikesOnly": true,
+      "dockedBikes": true,
+      "seasonal": {
+        "from": "11-16",
+        "until": "04-15",
+        "timeZone": "America/Toronto"
+      }
+    },
+    {
       "id": "lime_ca_app_burnaby",
       "provider": "lime",
       "city": "Burnaby",

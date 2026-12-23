@@ -1542,6 +1542,144 @@
       "stationedBikesOnly": true
     },
     {
+      "id": "vilvolt_fr_epinal",
+      "country": "FR",
+      "provider": "vilvolt",
+      "city": "Épinal",
+      "timeZone": "Europe/Paris",
+      "center": [
+        48.1761,
+        6.4513
+      ],
+      "bounds": {
+        "south": 48.1363,
+        "north": 48.3829,
+        "west": 6.2864,
+        "east": 6.5228
+      },
+      "areas": [
+        {
+          "city": "Épinal",
+          "center": [
+            48.1761,
+            6.4513
+          ],
+          "bounds": {
+            "south": 48.1363,
+            "north": 48.2564,
+            "west": 6.3456,
+            "east": 6.5228
+          }
+        },
+        {
+          "city": "Thaon-les-Vosges",
+          "center": [
+            48.2542,
+            6.4116
+          ],
+          "bounds": {
+            "south": 48.2403,
+            "north": 48.2777,
+            "west": 6.3716,
+            "east": 6.4436
+          }
+        },
+        {
+          "city": "Charmes",
+          "center": [
+            48.3721,
+            6.3013
+          ],
+          "bounds": {
+            "south": 48.3576,
+            "north": 48.3829,
+            "west": 6.2864,
+            "east": 6.3095
+          }
+        }
+      ],
+      "discoveryUrl": "https://gbfs.partners.fifteen.eu/gbfs/3.0/epinal/en/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true,
+      "stationedBikesOnly": true
+    },
+    {
+      "id": "velivert_fr_saint_etienne",
+      "country": "FR",
+      "provider": "velivert",
+      "city": "Saint-Étienne",
+      "timeZone": "Europe/Paris",
+      "center": [
+        45.4374,
+        4.3923
+      ],
+      "bounds": {
+        "south": 45.38,
+        "north": 45.537,
+        "west": 4.2445,
+        "east": 4.6338
+      },
+      "areas": [
+        {
+          "city": "Saint-Étienne",
+          "center": [
+            45.4374,
+            4.3923
+          ],
+          "bounds": {
+            "south": 45.3904,
+            "north": 45.5056,
+            "west": 4.2898,
+            "east": 4.4567
+          }
+        },
+        {
+          "city": "Saint-Chamond",
+          "center": [
+            45.4736,
+            4.5136
+          ],
+          "bounds": {
+            "south": 45.4535,
+            "north": 45.4905,
+            "west": 4.4971,
+            "east": 4.5488
+          }
+        },
+        {
+          "city": "Firminy",
+          "center": [
+            45.3915,
+            4.2859
+          ],
+          "bounds": {
+            "south": 45.38,
+            "north": 45.4137,
+            "west": 4.2445,
+            "east": 4.2975
+          }
+        },
+        {
+          "city": "Rive-de-Gier",
+          "center": [
+            45.5263,
+            4.6108
+          ],
+          "bounds": {
+            "south": 45.5163,
+            "north": 45.537,
+            "west": 4.5919,
+            "east": 4.6338
+          }
+        }
+      ],
+      "discoveryUrl": "https://api.saint-etienne-metropole.fr/velivert/api/gbfs/gbfs.json",
+      "feedBaseUrl": "https://api.saint-etienne-metropole.fr/velivert/api/",
+      "bikesOnly": true,
+      "bikeStations": true,
+      "stationedBikesOnly": true
+    },
+    {
       "id": "lime_fr_app_sophia_antipolis",
       "provider": "lime",
       "city": "Sophia Antipolis",

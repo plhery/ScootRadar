@@ -1115,6 +1115,26 @@
       "dockedBikes": true
     },
     {
+      "id": "biki_es_valladolid",
+      "country": "ES",
+      "provider": "biki",
+      "city": "Valladolid",
+      "timeZone": "Europe/Madrid",
+      "center": [
+        41.645,
+        -4.729
+      ],
+      "bounds": {
+        "south": 41.604,
+        "north": 41.697,
+        "west": -4.7732,
+        "east": -4.6792
+      },
+      "discoveryUrl": "https://valladolid.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json",
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
       "id": "lime_es_app_barcelona",
       "provider": "lime",
       "city": "Barcelona",

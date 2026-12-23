@@ -288,8 +288,9 @@ does not imply endorsement.
 
 The app also reads 32 reviewed public GBFS feeds of scooters from Dott, Bird,
 Lime, Voi, Pony and Naolib Micromob' across 58 French towns or operating areas.
-The same catalog holds 24 entries of bikes alone, which add 19 towns: 18 GBFS
-feeds (Vélib', Vélo'v, VélôToulouse, V'lille, levélo, nextbike's three, and ten of
+The same catalog holds 27 entries of bikes alone, which add 27 towns: 21 GBFS
+feeds (Vélib', Vélo'v, VélôToulouse, V'lille, Lovélo, levélo, Vilvolt, Vélivert,
+nextbike's three, and ten of
 Dott's, Lime's, Pony's and Voi's read for their bikes alone), 5 areas of
 Lime's rider map ([the bikes plan](docs/bikes-catalog-plan.md)) and Le Vélo
 par TBM's stations in Bordeaux. Le Vélo has no GBFS feed readable without a
@@ -3222,10 +3223,11 @@ and the first wave of brands".
 
 ## Argentina
 
-The reviewed catalog lives in `data/argentine-scooter-feeds.json`: one feed of
+The reviewed catalog lives in `data/argentine-scooter-feeds.json`: two feeds of
 bikes alone, with no scooter, BA Ecobici's in Buenos Aires
-(`ba_ecobici_ar_buenos_aires`), on the map since 23 December 2026. See the next
-section for its feed and its licence.
+(`ba_ecobici_ar_buenos_aires`) and Mi bici tu bici's in Rosario
+(`mibicitubici_ar_rosario`), on the map since 23 December 2026. See the next
+section for their feeds and licences.
 
 ## The large bike shares of December 2026
 
@@ -3245,3 +3247,9 @@ named as the source, and its feed is taken out if it asks. See
 | AAR Bike, Konya | `app.linkalock.com` (Linka), GBFS 2.3 | None stated |
 | Bilbaobizi, Bilbao | `bilbao.publicbikesystem.net` (PBSC), GBFS 3.0 | None stated; the city is named |
 | Kolumbus Bysykkel, around Stavanger | Entur's `kolumbusbysykkel`, GBFS 3.0 | [NLOD 2.0](https://data.norge.no/nlod/en/2.0), as [Norway's other feeds](#belgium-norway-and-the-united-kingdom) |
+| BicikeLJ, Ljubljana | `api.cyclocity.fr` (JCDecaux), GBFS 3.0 | [Licence Ouverte 1.0](https://developer.jcdecaux.com/files/Open-Licence-fr.pdf), named by the feed; credited and linked |
+| BIKI, Valladolid | `valladolid.publicbikesystem.net` (PBSC), GBFS 3.0 | [CC BY 3.0 ES](https://creativecommons.org/licenses/by/3.0/es/), on the [open data page](https://www.auvasa.es/empresa/datos-abiertos/) of AUVASA, which runs it and asks for "Fuente: AUVASA"; credited and linked |
+| àVélo, Québec | `quebec.publicbikesystem.net` (PBSC), GBFS 3.0 | None named; the share's [open data page](https://aveloquebec.ca/donnees-ouvertes/) offers this feed to all. Its RTC is named |
+| Mi bici tu bici, Rosario | `www.mibicitubici.gob.ar/opendata`, GBFS 1.0 | None stated by the feed; the same agency gives its [list of stations](https://datosabiertos.rosario.gob.ar/dataset/estaciones-de-bicicletas-publicas) under the ODC-BY. It is named |
+| Vilvolt, Épinal | `gbfs.partners.fifteen.eu` (Fifteen), GBFS 3.0 | [ODbL](https://opendatacommons.org/licenses/odbl/) in the feed, Licence Ouverte 2.0 on [transport.data.gouv.fr](https://transport.data.gouv.fr/datasets/vls-vilvolt-agglomeration-depinal): the stricter is kept to; credited and linked |
+| Vélivert, Saint-Étienne | `api.saint-etienne-metropole.fr` (Fifteen), GBFS 2.2 | ODbL in the feed, Licence Ouverte 2.0 on [transport.data.gouv.fr](https://transport.data.gouv.fr/datasets/flux-temps-reel-velivert): the stricter is kept to; credited and linked |

@@ -466,7 +466,8 @@ export const COUNTRY_ANCHORS: Record<CountryCode, readonly [number, number]> = {
   // At the City of Luxembourg, in the country's south: all of vel'OH!'s stations are in and around
   // it, and Luxembourg has no scooters on the map.
   LU: [49.61, 6.13],
-  // At Buenos Aires: Argentina has bikes alone on the map, the city's Ecobici, and no scooters.
+  // At Buenos Aires: Argentina has bikes alone on the map, the city's Ecobici and Rosario's Mi bici
+  // tu bici, and no scooters.
   AR: [-34.6, -58.44],
 };
 
@@ -657,7 +658,7 @@ export const LANDING_COUNTRY_ORDER: readonly CountryCode[] = ["CH", "DE", "FR", 
  */
 export const COUNTRY_ATTRIBUTIONS: Record<CountryCode, string> = {
   CH: "Open data platform mobility Switzerland; Hopp GBFS; PubliBike Velospot public app feed; Lime authenticated rider map; carvelo and Pick-e-Bike by MobiData BW, dl-de/by-2-0 (https://www.govdata.de/dl-de/by-2-0), modified; GeoNames city coordinates, CC BY 4.0",
-  FR: "France: Dott, Bird, Lime, Voi, Pony, Naolib Micromob GBFS (transport.data.gouv.fr); Lime authenticated rider map; Le Velo par TBM's stations from Bordeaux Metropole's open data, Licence Ouverte; levelo GBFS by the Metropole d'Aix-Marseille-Provence, ODbL, modified",
+  FR: "France: Dott, Bird, Lime, Voi, Pony, Naolib Micromob GBFS (transport.data.gouv.fr); Lime authenticated rider map; Le Velo par TBM's stations from Bordeaux Metropole's open data, Licence Ouverte; levelo GBFS by the Metropole d'Aix-Marseille-Provence, Vilvolt GBFS by the Communaute d'agglomeration d'Epinal and Velivert GBFS by Saint-Etienne Metropole, ODbL, modified",
   DE: "Germany: Dott, Bolt, Hopp, Lime, Voi, Zeus, Yoio GBFS; MobiData BW, https://mobidata-bw.de/dataset/escootch, dl-de/by-2-0 (https://www.govdata.de/dl-de/by-2-0), modified; Voi Technology Germany GmbH via NRW.Mobidrom, CC BY-SA 4.0, modified; Dott anonymous app map; Voi authenticated rider map; Qick authenticated ATOM rider map; Bolt authenticated rider map; city centres from GeoNames; Lime authenticated rider map; Ryde rider map; RideMovi authenticated rider map; StadtRAD Hamburg's stations by the Freie und Hansestadt Hamburg, Behorde fur Verkehr und Mobilitatswende (BVM), https://registry.gdi-de.org/id/de.hh/08d1158c-2b5b-49cb-91c3-0ca9fe22a955, dl-de/by-2-0, modified; LastenVelo Freiburg by MobiData BW, https://mobidata-bw.de/dataset/cargobike, dl-de/by-2-0, modified; esel.ac Bikesharing e. V., https://esel.ac/, CC BY 4.0, modified",
   AT: "Austria: Dott anonymous app map; Voi authenticated rider map; Lime authenticated rider map; Bird authenticated rider map; GeoNames city coordinates, CC BY 4.0",
   IT: "Italy: Bird, Elerent GBFS; Dott anonymous app map; Voi authenticated rider map; Lime authenticated rider map; RideMovi authenticated rider map; GeoNames city coordinates, CC BY 4.0",
@@ -665,7 +666,7 @@ export const COUNTRY_ATTRIBUTIONS: Record<CountryCode, string> = {
   NO: "Norway: contains data under the Norwegian licence for Open Government data (NLOD) distributed by Entur AS (https://data.norge.no/nlod/en/2.0), and by Oslo Bysykkel and Trondheim Bysykkel; Voi authenticated rider map; Lime authenticated rider map; Skyss anonymous app map, Ryde's scooters in Bergen; GeoNames city coordinates, CC BY 4.0; Ryde rider map; RideMovi authenticated rider map",
   GB: "United Kingdom: Beryl GBFS, CDLA-Permissive-2.0 (https://cdla.dev/permissive-2-0/), Bolt, Dott GBFS; Voi authenticated rider map; Lime authenticated rider map; Brighton & Hove's no-ride streets and skate parks traced on OpenStreetMap, ODbL; GeoNames city coordinates, CC BY 4.0; Santander Cycles from TfL's BikePoint API: Powered by TfL Open Data. Contains OS data (c) Crown copyright and database rights 2016 and Geomni UK Map data (c) and database rights [2019]",
   PT: "Portugal: Bird, Lime GBFS; Bolt authenticated rider map; city centres from GeoNames; Lime authenticated rider map; Bird authenticated rider map",
-  ES: "Spain: Bird, Hopp, Hoppy GBFS; Dott anonymous app map; RideMovi authenticated rider map; Lime authenticated rider map; Bizi GBFS (Ayuntamiento de Zaragoza); Bilbaobizi GBFS (Ayuntamiento de Bilbao)",
+  ES: "Spain: Bird, Hopp, Hoppy GBFS; Dott anonymous app map; RideMovi authenticated rider map; Lime authenticated rider map; Bizi GBFS (Ayuntamiento de Zaragoza); Bilbaobizi GBFS (Ayuntamiento de Bilbao); BIKI GBFS, Fuente: AUVASA, CC BY 3.0 ES, modified",
   IS: "Iceland: Hopp GBFS; Bolt authenticated rider map",
   DK: "Denmark: Dott GBFS; Voi authenticated rider map; Lime authenticated rider map; GeoNames city coordinates, CC BY 4.0",
   SE: "Sweden: Lime, Hopp GBFS; Voi authenticated rider map; Qick authenticated ATOM rider map; Bolt authenticated rider map; Lime authenticated rider map; Linkoping's and Gavle's slow streets traced on OpenStreetMap, ODbL; Ryde rider map",
@@ -678,7 +679,7 @@ export const COUNTRY_ATTRIBUTIONS: Record<CountryCode, string> = {
   HR: "Croatia: Hoppy GBFS",
   UA: "Ukraine: 3electra GBFS; Bolt authenticated rider map; city centres from GeoNames",
   US: "United States: Bird, Bolt, Lime, Veo, Spin, Lyft GBFS; GCOO anonymous app map and its zones; Lime authenticated rider map; Bird authenticated rider map; Arlington National Cemetery's outline from OpenStreetMap, ODbL; Chicago's no-ride trails and Tampa's no-ride streets traced on OpenStreetMap, ODbL; GeoNames city coordinates, CC BY 4.0",
-  CA: "Canada: Bird, Lime GBFS; MoVe app; Lime authenticated rider map; Bird authenticated rider map; Pickering's and Parc Jean-Drapeau's night-ban outlines from OpenStreetMap, ODbL; Edmonton's no-ride stretch of Whyte Avenue and Calgary's slow streets and 7 Avenue transit corridor traced on OpenStreetMap, ODbL; GeoNames city coordinates, CC BY 4.0",
+  CA: "Canada: Bird, Lime GBFS; MoVe app; Lime authenticated rider map; Bird authenticated rider map; Pickering's and Parc Jean-Drapeau's night-ban outlines from OpenStreetMap, ODbL; Edmonton's no-ride stretch of Whyte Avenue and Calgary's slow streets and 7 Avenue transit corridor traced on OpenStreetMap, ODbL; GeoNames city coordinates, CC BY 4.0; aVelo GBFS (Reseau de transport de la Capitale)",
   AE: "United Arab Emirates: Dott GBFS; Lime authenticated rider map; GeoNames city coordinates, CC BY 4.0",
   SA: "Saudi Arabia: SAHAM, Dott GBFS",
   IL: "Israel: Bird, Dott, Lime GBFS; Lime authenticated rider map; GeoNames city coordinates, CC BY 4.0",
@@ -708,7 +709,7 @@ export const COUNTRY_ATTRIBUTIONS: Record<CountryCode, string> = {
   SK: "Slovakia: Bolt authenticated rider map; WhiteBikes GBFS by Cyklokoalicia, https://whitebikes.info/; city centres from GeoNames",
   BG: "Bulgaria: Bolt authenticated rider map; city centres from GeoNames",
   MD: "Moldova: Bolt authenticated rider map; city centres from GeoNames",
-  SI: "Slovenia: Bolt authenticated rider map; city centres from GeoNames",
+  SI: "Slovenia: Bolt authenticated rider map; city centres from GeoNames; BicikeLJ GBFS (JCDecaux), Open Licence 1.0",
   IE: "Ireland: Bolt authenticated rider map; Lime authenticated rider map; Bleeper and Moby GBFS by Dublin City Council (Smart Dublin), https://data.gov.ie/dataset/bleeperbike and https://data.gov.ie/dataset/moby-bikes, CC BY 4.0, modified; city centres from GeoNames",
   MK: "North Macedonia: BinBin anonymous app map; city centres from GeoNames",
   BA: "Bosnia and Herzegovina: BinBin anonymous app map; city centres from GeoNames",
@@ -717,7 +718,7 @@ export const COUNTRY_ATTRIBUTIONS: Record<CountryCode, string> = {
   DO: "Dominican Republic: Hopp GBFS",
   NL: "Netherlands: OV-fiets from NS (NS API portal), with openOV's GBFS copy as the fallback, CC BY-SA 3.0 NL; Donkey Republic GBFS; felyx GBFS (Cooltra); Check GBFS",
   LU: "Luxembourg: vel'OH! GBFS (JCDecaux)",
-  AR: "Argentina: BA Ecobici GBFS (Gobierno de la Ciudad de Buenos Aires, Secretaria de Transporte), CC BY 2.5 AR, modified",
+  AR: "Argentina: BA Ecobici GBFS (Gobierno de la Ciudad de Buenos Aires, Secretaria de Transporte), CC BY 2.5 AR, modified; Mi bici tu bici GBFS (Ente de la Movilidad de Rosario)",
 };
 
 /** The countries' own credits, after Switzerland's and France's: their GBFS feeds, then their licences. */
@@ -729,6 +730,8 @@ export const COUNTRY_CREDIT_LINKS: readonly { label: string; href: string }[] = 
   { label: "CH: MobiData BW shared bike data", href: "https://mobidata-bw.de/dataset/bikesh" },
   { label: "FR: Bordeaux Métropole open data · Licence Ouverte", href: "https://opendata.bordeaux-metropole.fr/explore/dataset/ci_vcub_p/" },
   { label: "FR: levélo, Métropole d'Aix-Marseille-Provence · ODbL", href: "https://transport.data.gouv.fr/datasets/velos-a-assistance-electrique-en-libre-service-levelo-sur-marseille" },
+  { label: "FR: Vilvolt, Communauté d'agglomération d'Épinal · ODbL", href: "https://transport.data.gouv.fr/datasets/vls-vilvolt-agglomeration-depinal" },
+  { label: "FR: Vélivert, Saint-Étienne Métropole (Régie Vélivert - Fifteen) · ODbL", href: "https://transport.data.gouv.fr/datasets/flux-temps-reel-velivert" },
   { label: "DE: MobiData BW e-scooter data", href: "https://mobidata-bw.de/dataset/escootch" },
   { label: "CH/DE: MobiData BW · dl-de/by-2-0, modified", href: "https://www.govdata.de/dl-de/by-2-0" },
   { label: "Voi Technology Germany GmbH via NRW.Mobidrom, CC BY-SA 4.0, modified", href: "https://creativecommons.org/licenses/by-sa/4.0/" },
@@ -748,6 +751,8 @@ export const COUNTRY_CREDIT_LINKS: readonly { label: string; href: string }[] = 
   { label: "UK: Contains OS data © Crown copyright and database rights 2016 and Geomni UK Map data © and database rights [2019]", href: "https://tfl.gov.uk/corporate/terms-and-conditions/transport-data-service" },
   { label: "UK: ONS boundaries · OGL v3.0", href: "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" },
   { label: "PT: DGT boundaries · CC BY 4.0", href: "https://www.dgterritorio.gov.pt/cartografia/cartografia-tematica/caop" },
+  { label: "ES: BIKI, Fuente: AUVASA", href: "https://www.auvasa.es/empresa/datos-abiertos/" },
+  { label: "ES: BIKI · CC BY 3.0 ES, modified", href: "https://creativecommons.org/licenses/by/3.0/es/" },
   { label: "DE/SE: Qick map", href: "https://www.qickscooters.com/" },
   { label: "DE/IT/NO/ES/GR: RideMovi map", href: "https://www.ridemovi.com/" },
   { label: "DE/AT/IT/ES/PL/HU/GR/FI: Dott map", href: "https://ridedott.com/" },
@@ -770,6 +775,7 @@ export const COUNTRY_CREDIT_LINKS: readonly { label: string; href: string }[] = 
   { label: "CH/FR/DE/IT/BE/UK/PT/ES/SE/PL/FI/UA/US/CA/IL/NZ/AU/TR/KR: OpenStreetMap boundaries · ODbL", href: "https://opendatacommons.org/licenses/odbl/" },
   { label: "LT: Cyclocity Vilnius, JCDecaux · Open Licence", href: "https://developer.jcdecaux.com/files/Open-Licence-fr.pdf" },
   { label: "SK: WhiteBikes, Cyklokoalícia", href: "https://whitebikes.info/" },
+  { label: "SI: BicikeLJ, JCDecaux · Open Licence", href: "https://developer.jcdecaux.com/files/Open-Licence-fr.pdf" },
   { label: "DE/BE/PT/IS/SE/LV/PL/CY/UA/KZ/RO/EE/LT/SK/BG/MD/SI/IE: Bolt map", href: "https://bolt.eu/" },
   { label: "CH/FR/DE/AT/IT/BE/NO/UK/PT/ES/DK/SE/PL/HU/GR/US/CA/AE/IL/NZ/JP/CL/MX/RO/CZ/QA/AU/IE: Lime map", href: "https://www.li.me/" },
   { label: "IE: Bleeper, Dublin City Council (Smart Dublin)", href: "https://data.gov.ie/dataset/bleeperbike" },

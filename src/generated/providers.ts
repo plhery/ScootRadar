@@ -117,6 +117,12 @@ const PROVIDER_DEFINITIONS = {
   aar_bike: { name: "AAR Bike", color: "#026634", initial: "AA", app: { link: "https://aarbike.com.tr/", appStoreId: 1572371833 }, bikesOnly: true },
   bilbaobizi: { name: "Bilbaobizi", color: "#df2a25", initial: "Bo", app: { link: "https://apps.apple.com/es/app/id6740924588", appStoreId: 6740924588 }, bikesOnly: true },
   kolumbus: { name: "Kolumbus Bysykkel", color: "#2c853e", initial: "Ko", app: { link: "https://www.kolumbus.no/reise/sykkel-oversikt/bysykkelen/", appStoreId: 565091833 }, bikesOnly: true },
+  bicikelj: { name: "BicikeLJ", color: "#30540e", initial: "LJ", app: { link: "https://www.bicikelj.si/", appStoreId: 1509893465 }, bikesOnly: true },
+  biki: { name: "BIKI", color: "#c54f19", initial: "Bk", app: { link: "https://www.auvasa.es/biki/", appStoreId: 6444631358 }, bikesOnly: true },
+  avelo: { name: "àVélo", color: "#20836c", initial: "àV", app: { link: "https://aveloquebec.ca/", appStoreId: 1568536819 }, bikesOnly: true },
+  mibicitubici: { name: "Mi bici tu bici", color: "#1f6fb5", initial: "Mi", app: { link: "https://www.mibicitubici.gob.ar/", appStoreId: 1061995533 }, bikesOnly: true },
+  vilvolt: { name: "Vilvolt", color: "#af5c51", initial: "Vo", app: { link: "https://vilvolt.fr/", appStoreId: 1571674682 }, bikesOnly: true },
+  velivert: { name: "Vélivert", color: "#1c4314", initial: "Vt", app: { link: "https://www.velivert.fr/fr/", appStoreId: 6448992752 }, bikesOnly: true },
 } as const;
 
 export type ProviderKey = keyof typeof PROVIDER_DEFINITIONS;
@@ -141,6 +147,7 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   malmo_by_bike: {"prefixes":["malmo_by_bike"]},
   hellocycling: {"prefixes":["hellocycling"]},
   velotoulouse: {"prefixes":["velotoulouse"]},
+  mibicitubici: {"prefixes":["mibicitubici"]},
   ovfiets: {"prefixes":["ns_ov_fiets"]},
   dublinbikes: {"prefixes":["dublinbikes"]},
   verona_bike: {"prefixes":["verona_bike"]},
@@ -169,6 +176,8 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   lundahoj: {"prefixes":["lundahoj"]},
   aar_bike: {"prefixes":["aar_bike"]},
   kolumbus: {"prefixes":["kolumbus"]},
+  bicikelj: {"prefixes":["bicikelj"]},
+  velivert: {"prefixes":["velivert"]},
   elerent: {"prefixes":["elerent"]},
   whoosh: {"prefixes":["whoosh_"]},
   alpaca: {"prefixes":["alpaca_"]},
@@ -180,6 +189,8 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   bleeper: {"prefixes":["bleeper"]},
   esel: {"prefixes":["esel_de"]},
   bizi: {"prefixes":["bizi_es"]},
+  biki: {"prefixes":["biki_es"]},
+  vilvolt: {"prefixes":["vilvolt"]},
   naolib: {"prefixes":["naolib"]},
   zippy: {"prefixes":["zippy_"]},
   binbin: {"prefixes":["binbin"]},
@@ -198,6 +209,7 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   lovelo: {"prefixes":["lovelo"]},
   bcycle: {"prefixes":["bcycle"]},
   levelo: {"prefixes":["levelo"]},
+  avelo: {"prefixes":["avelo_"]},
   beryl: {"prefixes":["beryl"]},
   hoppy: {"prefixes":["hoppy"]},
   saham: {"prefixes":["saham"]},
@@ -619,4 +631,31 @@ export const RENTAL_LINK_POLICIES: Record<string, RentalLinkPolicy> = {
   // Open in opens the app's store page. Its green, #3cb454 on its site, is darkened to read under white initials (4.6
   // to 1).
   kolumbus: { schemes: [], httpsHosts: [] },
+  // BicikeLJ is Ljubljana's docked bike share, JCDecaux's as dublinbikes, with an app of its own. Its feed (GBFS 3.0,
+  // api.cyclocity.fr/contracts/ljubljana) lists no bike and links no station, so Open in opens the app's store page.
+  // Its green is its icon's own (8.8 to 1).
+  bicikelj: { schemes: [], httpsHosts: [] },
+  // BIKI is Valladolid's docked bike share, run by AUVASA, the city's bus company, on PBSC's system with an app of its
+  // own. Its feed (GBFS 3.0, valladolid.publicbikesystem.net) lists no bike and links no station: Open in opens the
+  // app's store page. Its orange is its icon's own (4.6 to 1).
+  biki: { schemes: [], httpsHosts: [] },
+  // àVélo is the docked e-bike share of Québec's transit agency, the RTC, on PBSC's system with an app of its own, open
+  // from 15 April to 15 November. Its feed (GBFS 3.0, quebec.publicbikesystem.net) lists no bike and links no station,
+  // and its link to the app is a Firebase Dynamic Link, a service Google closed in 2025: Open in opens the app's store
+  // page. Its green is its icon's own (4.6 to 1).
+  avelo: { schemes: [], httpsHosts: [] },
+  // Mi bici tu bici is Rosario's docked bike share, run by the city's mobility agency (Ente de la Movilidad de Rosario)
+  // with an app of its own. Its feed (GBFS 1.0, on its site) lists no bike and links no station: Open in opens the
+  // app's store page. Its blue is its icon's, taken by eye (5.2 to 1).
+  mibicitubici: { schemes: [], httpsHosts: [] },
+  // Vilvolt is the docked e-bike share of the Communauté d'agglomération d'Épinal, on Fifteen's system with an app of
+  // its own. Its feed (GBFS 3.0, gbfs.partners.fifteen.eu, under the ODbL) lists each bike with its station and links
+  // both to the app, vilvolt://app and an id; without the app, its store page opens. A bike at no station is at a depot
+  // or lost, and is left out. Its red is its icon's own (4.7 to 1).
+  vilvolt: { schemes: ["vilvolt"], httpsHosts: [] },
+  // Vélivert is the docked e-bike share of Saint-Étienne Métropole, on Fifteen's system with an app of its own. Its
+  // feed (GBFS 2.2, api.saint-etienne-metropole.fr, under the ODbL) lists each bike with its station and links neither:
+  // Open in opens the app's store page. A bike at no station is at a depot or lost, and is left out. Its green is its
+  // icon's own (11.3 to 1).
+  velivert: { schemes: [], httpsHosts: [] },
 };

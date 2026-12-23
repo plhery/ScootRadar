@@ -210,6 +210,26 @@
       "discoveryUrl": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_cf/gbfs.json",
       "bikesOnly": true,
       "bikeStations": true
+    },
+    {
+      "id": "bicikelj_si_ljubljana",
+      "country": "SI",
+      "provider": "bicikelj",
+      "city": "Ljubljana",
+      "timeZone": "Europe/Ljubljana",
+      "center": [
+        46.0545,
+        14.5104
+      ],
+      "bounds": {
+        "south": 46.0155,
+        "north": 46.1069,
+        "west": 14.4546,
+        "east": 14.6203
+      },
+      "discoveryUrl": "https://api.cyclocity.fr/contracts/ljubljana/gbfs/v3/gbfs.json",
+      "bikesOnly": true,
+      "dockedBikes": true
     }
   ]
 }

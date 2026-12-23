@@ -21,6 +21,26 @@
       "discoveryUrl": "https://buenosaires.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json",
       "bikesOnly": true,
       "dockedBikes": true
+    },
+    {
+      "id": "mibicitubici_ar_rosario",
+      "country": "AR",
+      "provider": "mibicitubici",
+      "city": "Rosario",
+      "timeZone": "America/Argentina/Cordoba",
+      "center": [
+        -32.9536,
+        -60.6603
+      ],
+      "bounds": {
+        "south": -33.0124,
+        "north": -32.8691,
+        "west": -60.7184,
+        "east": -60.6182
+      },
+      "discoveryUrl": "https://www.mibicitubici.gob.ar/opendata/gbfs.json",
+      "bikesOnly": true,
+      "dockedBikes": true
     }
   ]
 }
