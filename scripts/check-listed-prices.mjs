@@ -7,6 +7,8 @@ import { holdOffMs, hostPacer } from './host-pacing.mjs';
 // staleAfterDays). A page that answers 404 or 410 is gone: find where the operator moved it.
 // Each page is also searched for the amounts of its quote; a page that no longer shows them, or
 // shows them only once a script has run, is listed to look at, without failing the run.
+// A page marked read_by_hand, which shows automated reads a security check, is never opened here:
+// its entry only goes stale, and then someone reads the page in their own browser.
 // --fail-on=stale, as the weekly workflow runs it, fails for a stale entry or a gone page;
 // --fail-on=gone for a gone page only.
 const failOn = process.argv.find(arg => arg.startsWith('--fail-on='))?.split('=')[1] ?? 'stale';
@@ -35,13 +37,18 @@ const amounts = quote => [...quote.matchAll(/\d+(?:[.,]\d+)?/g)].map(match => ma
 const plain = text => text.replace(/[  ]/g, ' ');
 
 const pages = new Map();
-for (const url of new Set(catalog.prices.map(entry => entry.url))) pages.set(url, await read(url));
+for (const url of new Set(catalog.prices.filter(entry => !entry.read_by_hand).map(entry => entry.url))) pages.set(url, await read(url));
 
 const report = { stale: 0, gone: 0, doubts: 0 };
 for (const entry of catalog.prices) {
   const age = Math.floor((now - Date.parse(`${entry.checked}T00:00:00Z`)) / DAY_MS);
-  const page = pages.get(entry.url);
   const stale = age > catalog.recheckAfterDays;
+  if (entry.read_by_hand) {
+    if (stale) report.stale += 1;
+    console.log(`${(stale ? 'STALE' : 'hand').padEnd(5)} ${String(age).padStart(4)} d  ${entry.systems.join(', ')}  ${entry.url}  (read it in your own browser)`);
+    continue;
+  }
+  const page = pages.get(entry.url);
   const gone = page.status === 404 || page.status === 410;
   const missing = page.status >= 200 && page.status < 300
     ? amounts(entry.quote).filter(amount => !plain(page.text).includes(amount))

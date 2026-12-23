@@ -41,6 +41,8 @@ export interface ListedPrice {
   quote: string;
   /** "YYYY-MM-DD", the day the price was last read at url. */
   checked: string;
+  /** The page shows automated reads a security check: the weekly check leaves it alone, and someone reads it when it is due. */
+  read_by_hand?: boolean;
 }
 
 export const LISTED_PRICES = catalog.prices as ListedPrice[];

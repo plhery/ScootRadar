@@ -234,6 +234,17 @@ still show none. Read again on 23 December 2026, Raleigh's page no longer has a
 price for Spin, which has some ten scooters left there, and UC Davis's says Spin
 ended its service on 30 November: both prices were taken out.
 
+Lime's pages for New York and San Francisco and Durham's show automated reads a
+security check (Cloudflare's "Performing security verification", with status
+403), in a browser too: each was opened once in one on 23 December 2026, and no
+further. A person read the three that day, and the prices still hold. They are
+marked `read_by_hand`: the weekly check never opens them, and asks for them to be
+read again 90 days later. Two prices they give for part of the day or town only
+are not on the cards, which say what every other ride costs: Lime's $0.40 a minute
+in San Francisco from Monday to Friday, 5:00 to 17:00, in an area its map shades
+outside downtown, and $0.50 and $0.10 a minute in Durham for rides that begin in
+an Equity Zone.
+
 Bolt's, Voi's and Dott's Swiss prices are listed too, from the plans of their own
 feeds, for when sharedmobility.ch's copy gives none: on 22 December 2026 it stood
 still for Voi from 17:20 UTC and for Dott in St. Gallen from 19:28, and some 2,900

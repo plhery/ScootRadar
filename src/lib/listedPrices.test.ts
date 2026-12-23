@@ -195,6 +195,7 @@ describe('data/listed-prices.json', () => {
     // A minute that costs nothing is a free ride, in the page's own words.
     if (entry.minute_fee_minor_units === 0) expect([entry.unlock_fee_minor_units, entry.quote]).toEqual([0, expect.stringMatching(/\bfree\b/i)]);
     expect(entry.minute_fee_from ?? true).toBe(true);
+    expect(entry.read_by_hand ?? true).toBe(true);
     expect([undefined, 'ebike', 'bike']).toContain(entry.vehicle_type);
     expect(['operator', 'city']).toContain(entry.source);
     expect(entry.url).toMatch(/^https:\/\//);
