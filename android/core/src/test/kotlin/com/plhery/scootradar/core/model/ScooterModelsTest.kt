@@ -1925,6 +1925,15 @@ class ScooterModelsTest {
                 shownCount = 12,
             ),
         )
+        // Not said where the season says the scooters are away, unless some are in view.
+        val season = ScooterSeasonalPause.Active(city = "Oslo", back = ScooterSeasonalPause.Return.Month(3))
+        val metadata = ScooterResponseMetadata(partial = false, failedSources = emptyList())
+        fun kinds(scootersInView: Boolean, shownCount: Int) = ScooterDockNotice.notices(
+            curfew = curfew, season = season, scootersInView = scootersInView,
+            health = ScooterProviderHealth.healthy, metadata = metadata, shownCount = shownCount,
+        )
+        assertEquals(listOf(ScooterDockNotice.Season(season)), kinds(scootersInView = false, shownCount = 0))
+        assertEquals(listOf(ScooterDockNotice.Curfew(curfew), ScooterDockNotice.Season(season)), kinds(scootersInView = true, shownCount = 2))
         assertEquals("moon.fill", ScooterDockNotice.Curfew(curfew).systemImage)
         assertTrue(ScooterDockNotice.Curfew(curfew).text.contains("Oslo"))
         assertTrue(ScooterDockNotice.Curfew(curfew).text.contains(ScooterDockStatus.clockTime(curfew.until, osloTime)))

@@ -356,6 +356,20 @@ describe('dock notices', () => {
     expect(summary({ viewportCenter: oslo, curfews: RENTAL_CURFEWS }).notices).toEqual([]);
   });
 
+  it('says nothing of a ban where the season says the scooters are away, unless some are in view', () => {
+    // Trondheim, Saturday 26 December 2026, 00:30: its three operators are away until March.
+    const trondheim: [number, number] = [63.4305, 10.3951];
+    const night = Date.parse('2026-12-25T23:30:00Z');
+    const here = { viewportCenter: trondheim, curfews: RENTAL_CURFEWS, now: night, lastUpdated: night - 30_000,
+      seasonalPause: () => ({ city: 'Trondheim', month: 3 }) };
+    const kinds = (over: Parameters<typeof summary>[0]) => summary({ ...here, ...over }).notices.map(notice => notice.kind);
+    expect(kinds({ count: 0, providerCounts: {}, unfilteredCount: 0 })).toEqual(['season']);
+    // With Both, the bikes in view say nothing of the scooters.
+    expect(kinds({ vehicles: 'both', providerCounts: { trondheim_bysykkel: 12 }, unfilteredCount: 12, bikesInView: 12 })).toEqual(['season']);
+    expect(kinds({ count: 2, providerCounts: { voi: 2 }, unfilteredCount: 2 })).toEqual(['curfew', 'season']);
+    expect(kinds({ count: 0, providerCounts: {}, unfilteredCount: 0, seasonalPause: () => null })).toEqual(['curfew']);
+  });
+
   it('says nothing of a ban while the page has yet to load the cities\' bans', () => {
     const oslo: [number, number] = [59.9139, 10.7522];
     const night = Date.parse('2026-10-12T22:30:00Z');

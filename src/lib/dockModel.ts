@@ -565,6 +565,10 @@ export function unsupportedNotice(providers: readonly string[]): UiText | null {
 const knownInView = (input: Pick<DockInput, 'unfilteredCount' | 'providerCounts'>): number =>
   input.unfilteredCount ?? Object.values(input.providerCounts).reduce((total, count) => total + count, 0);
 
+/** Those of them that are scooters: bikes in view, with Both, say nothing of the scooters. */
+const scootersKnownInView = (input: Pick<DockInput, 'unfilteredCount' | 'providerCounts' | 'bikesInView'>): number =>
+  Math.max(0, knownInView(input) - (input.bikesInView ?? 0));
+
 /**
  * The season the dock tells, of the town in the middle of the view; null where it tells none. A pause until the streets
  * are clear, or until spring, has no end to wait for: it gives way once scooters are in view. So does a town whose
@@ -578,19 +582,21 @@ function seasonHere(input: DockInput): ActiveSeasonalPause | null {
   const season = input.seasonalPause?.(input.viewportCenter, input.now, new Set(input.meta?.seasonOver)) ?? null;
   if (season?.bikes) return knownInView(input) > 0 ? null : season;
   if (!season || ('month' in season && !season.besideOpen)) return season;
-  return knownInView(input) > (input.bikesInView ?? 0) ? null : season;
+  return scootersKnownInView(input) > 0 ? null : season;
 }
 
 function dockNotices(input: DockInput, health: ProviderHealth): DockNotice[] {
   const { meta } = input;
   const notices: DockNotice[] = [];
-  // Some operators keep listing their scooters through the ban, so it comes first.
-  const curfew = activeCurfew(input.viewportCenter, input.now, input.curfews ?? []);
+  // Its operators may list nothing or stop answering: they are not named as down (scooterSnapshots.ts).
+  const season = seasonHere(input);
+  // Some operators keep listing their scooters through the ban, so it comes first. Not said where the season says the
+  // scooters are away and none is in view: "no scooter rentals until 05:00" would promise them for the morning, as in
+  // Trondheim each Friday and Saturday night of the winter.
+  const curfew = season && scootersKnownInView(input) === 0 ? null : activeCurfew(input.viewportCenter, input.now, input.curfews ?? []);
   if (curfew) {
     notices.push({ kind: 'curfew', text: { key: 'dock.curfew', values: { city: curfew.city }, time: curfew.until, timeZone: curfew.timeZone } });
   }
-  // Its operators may list nothing or stop answering: they are not named as down (scooterSnapshots.ts).
-  const season = seasonHere(input);
   if (season) {
     const text: UiText = 'month' in season
       ? { key: 'dock.season', values: { city: season.city }, month: season.month }

@@ -543,7 +543,9 @@ sealed interface ScooterDockNotice {
             everyDeparted: List<ScooterProviderAway.Departed> = emptyList(),
         ): List<ScooterDockNotice> {
             val notices = mutableListOf<ScooterDockNotice>()
-            if (curfew != null) notices += Curfew(curfew)
+            // Not said where the season says the scooters are away and none is in view: "no scooter rentals until 05:00"
+            // would promise them for the morning, as in Trondheim each Friday and Saturday night of the winter.
+            if (curfew != null && (season == null || scootersInView)) notices += Curfew(curfew)
             if (season != null && !(scootersInView && season.givesWayToScooters)) notices += Season(season)
             if (health.downProviders.isNotEmpty()) {
                 notices += ProvidersDown(health.downProviders)

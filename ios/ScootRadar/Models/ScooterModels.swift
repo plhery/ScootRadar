@@ -3119,7 +3119,9 @@ enum ScooterDockNotice: Hashable, Identifiable, Sendable {
         showsParking: Bool = true
     ) -> [ScooterDockNotice] {
         var notices: [ScooterDockNotice] = []
-        if let curfew {
+        // Not said where the season says the scooters are away and none is in view: "no scooter rentals until 05:00"
+        // would promise them for the morning, as in Trondheim each Friday and Saturday night of the winter.
+        if let curfew, season == nil || scootersInView {
             notices.append(.curfew(curfew))
         }
         if let season, !(scootersInView && season.givesWayToScooters) {

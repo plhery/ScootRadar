@@ -1513,6 +1513,17 @@ extension ScooterModelsTests {
             ),
             [.curfew(curfew), .providersDown([.bird])]
         )
+        // Not said where the season says the scooters are away, unless some are in view.
+        let season = ScooterSeasonalPause.Active(city: "Oslo", back: .month(3))
+        let metadata = ScooterResponseMetadata(partial: false, failedSources: [])
+        XCTAssertEqual(
+            ScooterDockNotice.notices(curfew: curfew, season: season, health: .healthy, metadata: metadata, shownCount: 0),
+            [.season(season)]
+        )
+        XCTAssertEqual(
+            ScooterDockNotice.notices(curfew: curfew, season: season, scootersInView: true, health: .healthy, metadata: metadata, shownCount: 2),
+            [.curfew(curfew), .season(season)]
+        )
         XCTAssertEqual(ScooterDockNotice.curfew(curfew).systemImage, "moon.fill")
         XCTAssertTrue(ScooterDockNotice.curfew(curfew).text.contains("Oslo"))
         XCTAssertTrue(ScooterDockNotice.curfew(curfew).text.contains(ScooterDockStatus.clockTime(curfew.until, in: osloTime)))
