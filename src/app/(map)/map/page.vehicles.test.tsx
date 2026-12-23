@@ -173,6 +173,41 @@ it('shows an app as off with Both once the one type it rents here is off', async
   expect(drawn()).toBe('bolt-1 lime-1 pb-bike pb-scooter voi-1');
 });
 
+/** The map zoomed out, with groups of what was asked for: 850 scooters and 40 bikes. */
+function serveGroups(online: () => boolean) {
+  viewport.zoom = 13;
+  vi.stubGlobal('fetch', vi.fn(async (input: string) => {
+    if (!online()) throw new TypeError('Failed to fetch');
+    const kinds = (new URL(input, 'https://scootradar.test').searchParams.get('vehicles') ?? 'scooter').split(',');
+    const providers = { ...(kinds.includes('scooter') ? { lime: 500, voi: 350 } : {}), ...(kinds.includes('bike') ? { publibike: 40 } : {}) };
+    const count = Object.values(providers).reduce((total, value) => total + value, 0);
+    return Response.json(data([], { clusters: [{ id: '13:1:1', lat: 47.377, lng: 8.542, count, providers,
+      ...(kinds.includes('bike') ? { bikes: 40, bikeProviders: { publibike: 40 } } : {}) }] }, { mode: 'clusters', zoom: 13, totalVehicles: count }));
+  }));
+}
+
+it('does not count the groups of scooters as bikes until the bikes are in', async () => {
+  let online = true;
+  serveGroups(() => online);
+  await open();
+  const dock = () => document.querySelector('.sheet')!.textContent;
+  expect(dock()).toMatch(/850\s*scooters/);
+  online = false;
+  await press('Choose bike');
+  await settle(60_000);
+  expect(dock()).not.toMatch(/850/);
+  online = true;
+  await settle(120_000);
+  expect(dock()).toMatch(/40\s*bikes/);
+  // Nor the bikes among those of both as scooters.
+  await press('Choose both');
+  expect(dock()).toMatch(/890\s*vehicles/);
+  online = false;
+  await press('Choose scooter');
+  await settle(5_000);
+  expect(dock()).not.toMatch(/890/);
+});
+
 const station: BikeStation = { id: 'velospot:1', provider: 'publibike', name: 'Bahnhof', lat: 47.377, lng: 8.542, virtual: false, renting: true,
   bikes: 3, ebikes: 1, docks: 4 };
 

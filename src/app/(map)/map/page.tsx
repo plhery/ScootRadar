@@ -111,6 +111,8 @@ const SAME_SCOOTER_M = 15;
 // While a card is open, the scooters of its app seen this close to its scooter are remembered, the nearest so many.
 const BESIDE_M = 30;
 const BESIDE_KEPT = 50;
+// One list for every render, so that the map redraws nothing for it.
+const NO_CLUSTERS: ScooterCluster[] = [];
 
 // The colour the browser gives its own bars in each appearance.
 const THEME_COLOR = { light: '#eef0f4', dark: '#0b0e14' };
@@ -494,9 +496,9 @@ export default function Home() {
   }, [endWalk]);
   const {
     vehicles,
-    clusters,
+    clusters: answeredClusters,
     lastSeenVehicles,
-    lastSeenClusters,
+    lastSeenClusters: answeredLastSeenClusters,
     lastSeenProviders,
     batteryRanges,
     parking,
@@ -507,12 +509,18 @@ export default function Home() {
     hasData,
     loading,
     answersQuery,
+    answeredMode,
     failure,
     outOfDate,
     paused,
     maintenance,
     refresh,
   } = useScooterData(scooterQuery, { onOutOfDate: clearSelection });
+  // The answer for another choice of vehicles stays until the new one is in, but without its groups, which count
+  // scooters and bikes alike: 850 scooters were said to be bikes until then, and without a connection for good. Its
+  // single vehicles are told apart (showsVehicle).
+  const clusters = answeredMode === vehicleMode ? answeredClusters : NO_CLUSTERS;
+  const lastSeenClusters = answeredMode === vehicleMode ? answeredLastSeenClusters : NO_CLUSTERS;
   // Where the operators run, loaded once the map is up and its first answer is in, or a load has failed: the apps
   // in view, the towns' seasons, and whether the map has data at the place remembered (useCatalogCoverage.ts).
   const coverage = useCatalogCoverage(mapQuery && (lastUpdated ?? failure));

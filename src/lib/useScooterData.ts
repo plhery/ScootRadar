@@ -31,6 +31,7 @@ import type {
   ScooterResponseMeta,
   Vehicle,
 } from '@/lib/types';
+import { parseVehicleMode, type VehicleMode } from '@/lib/vehicleMode';
 
 export type { ScooterDataQuery, ScooterLoading } from '@/lib/scooterDataState';
 
@@ -65,6 +66,8 @@ export interface ScooterData {
   loading: ScooterLoading | null;
   /** The response on screen answers the current query, not an earlier area, zoom level or filter. */
   answersQuery: boolean;
+  /** The choice of vehicles the response on screen was asked for; null without one. */
+  answeredMode: VehicleMode | null;
   /** Why the last request failed. Stays until a request succeeds, also while retrying. */
   failure: LoadFailure | null;
   /** The scooters were removed because they expired and could not be refreshed. */
@@ -363,6 +366,9 @@ export function useScooterData(query: ScooterDataQuery | null, options: ScooterD
   const queryKey = query ? scooterQueryKey(query) : null;
   const loading = scooterLoading(state, queryKey);
   const answersQuery = state.hasData && state.dataKey === queryKey;
+  const answeredMode = useMemo(() => state.dataKey === null
+    ? null
+    : parseVehicleMode(new URLSearchParams(state.dataKey).get('vehicles')) ?? 'scooter', [state.dataKey]);
 
   return useMemo(() => ({
     vehicles: state.vehicles,
@@ -379,10 +385,11 @@ export function useScooterData(query: ScooterDataQuery | null, options: ScooterD
     hasData: state.hasData,
     loading,
     answersQuery,
+    answeredMode,
     failure: state.failure,
     outOfDate: state.outOfDate,
     paused: state.paused,
     maintenance: state.maintenance,
     refresh: controller.refresh,
-  }), [answersQuery, controller, loading, state]);
+  }), [answeredMode, answersQuery, controller, loading, state]);
 }
