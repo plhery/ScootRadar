@@ -488,6 +488,7 @@ class ScooterMarkers(
                 controller.searchedDestination,
                 controller.language,
                 controller.vehicleKinds,
+                controller.brandsRevision,
             ).collect { update() }
         }
     }
@@ -593,6 +594,7 @@ class ScooterMarkers(
             foldFrame = chrome.fold,
             creditsFrame = credits,
         )
+        scene.applyBrands(controller.brandsRevision.value)
         scene.applyDestination(controller.searchedDestination.value)
         val level = MapZoom.level(on = projection)
         scene.updateClusteringMode(level, markerMap)

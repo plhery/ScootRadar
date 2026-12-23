@@ -10,13 +10,14 @@ import java.io.IOException
 import java.net.URI
 import java.net.URISyntaxException
 import java.time.Instant
-import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.coroutines.CoroutineContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -30,7 +31,8 @@ import kotlinx.serialization.json.intOrNull
  * The live catalog: the brands and towns added since the app was built, which it learns from scootradar.com's
  * /catalog/v1.json without an update (docs/live-catalog.md). As the app starts, before anything reads the catalog, it
  * reads the copy it saved, checks it and installs it ([session]); the file is asked for again in the background
- * ([LiveCatalogUpdater]) and a new copy is used from the next launch: nothing changes while the app runs.
+ * ([LiveCatalogUpdater]) and a new copy is used from the next launch. While the app runs only [add] changes the catalog,
+ * by a brand the map meets that it lacks.
  */
 object LiveCatalog {
     /** The format this app reads, that of /catalog/v1.json. */
@@ -59,15 +61,24 @@ object LiveCatalog {
 
     /**
      * The catalog this process runs with: the build's, with the live catalog the app saved if it passes the checks.
-     * Installed at its first read, from any thread, and the same from then on.
+     * Installed at its first read, from any thread, and the same from then on but for the brands [add] adds.
      */
     internal val session: LiveCatalogSession
         get() = installed ?: synchronized(lock) {
             installed ?: launchSession(store).also { installed = it }
         }
 
-    /** The revision of the live catalog this process runs with; null with the build's own. */
+    /** The revision of the live catalog this process started with; null with the build's own. */
     val installedRevision: String? get() = session.snapshot?.revision
+
+    /**
+     * Adds to the catalog in use those of the brands [keys] that it lacks and [fetched], the website's, has
+     * ([LiveCatalogSession.adding]): what the map meets of a brand put on it since this launch's catalog was saved then
+     * has its name, colour, chip and button at once.
+     */
+    internal fun add(keys: Set<String>, fetched: LiveCatalogSnapshot) {
+        synchronized(lock) { session.adding(keys, fetched)?.let { installed = it } }
+    }
 
     private fun launchSession(store: LiveCatalogStore?): LiveCatalogSession {
         val copy = store?.read() ?: return LiveCatalogSession(null)
@@ -97,32 +108,69 @@ object LiveCatalog {
 class LiveCatalogInvalid(val reason: String, cause: Throwable? = null) : Exception(reason, cause)
 
 /**
- * The catalog a process runs with: the providers the app was built with, then those the live catalog added; the feed
- * IDs and rental links each has; and the areas, towns and countries.
+ * The catalog a process runs with: the providers the app was built with, then those the live catalog added, then those
+ * met since; the feed IDs and rental links each has; and the areas, towns and countries.
  */
-internal class LiveCatalogSession(
-    /** The live catalog installed, or null for the build's own. */
+internal class LiveCatalogSession private constructor(
+    /** The live catalog installed at launch, or null for the build's own. */
     val snapshot: LiveCatalogSnapshot?,
     /** The ETag of the copy it was read from, which the next request asks with. */
-    val etag: String? = null,
+    val etag: String?,
+    val providers: List<ScooterProvider>,
+    private val swissKeys: Set<String>,
+    private val matchers: List<ScooterProvider.SystemIDMatcher>,
+    /** The build's rental links, and those of the brands the live catalog added. */
+    val rentalPolicies: Map<String, ProviderPolicy>,
+    catalogData: () -> CatalogData,
 ) {
-    val providers: List<ScooterProvider> = ScooterProvider.bundled + snapshot?.providers.orEmpty()
+    constructor(snapshot: LiveCatalogSnapshot?, etag: String? = null) : this(
+        snapshot = snapshot,
+        etag = etag,
+        providers = ScooterProvider.bundled + snapshot?.providers.orEmpty(),
+        swissKeys = ScooterProvider.bundledSwiss.mapTo(HashSet()) { it.rawValue } + snapshot?.swissKeys.orEmpty(),
+        matchers = snapshot?.matchers ?: ScooterProvider.bundledMatchers,
+        rentalPolicies = rentalLinkPolicies + snapshot?.rentalPolicies.orEmpty(),
+        catalogData = { snapshot?.let { CatalogData.bundled.replacing(it.coverage) } ?: CatalogData.bundled },
+    )
 
     private val byKey: Map<String, ScooterProvider> = providers.associateBy { it.rawValue }
 
     /** The build's Swiss operators and the file's, whose towns its swissAreas list, in [providers]' order. */
-    val swissProviders: List<ScooterProvider> = snapshot?.let { live ->
-        val bundledSwiss = ScooterProvider.bundledSwiss.toSet()
-        providers.filter { it in bundledSwiss || it.rawValue in live.swissKeys }
-    } ?: ScooterProvider.bundledSwiss
-
-    private val matchers: List<ScooterProvider.SystemIDMatcher> = snapshot?.matchers ?: ScooterProvider.bundledMatchers
-
-    /** The build's rental links, and those of the brands the live catalog added. */
-    val rentalPolicies: Map<String, ProviderPolicy> = snapshot?.let { rentalLinkPolicies + it.rentalPolicies } ?: rentalLinkPolicies
+    val swissProviders: List<ScooterProvider> = providers.filter { it.rawValue in swissKeys }
 
     /** The build's catalog, with the live catalog's areas, towns and countries in place of its own. */
-    val catalogData: CatalogData by lazy { snapshot?.let { CatalogData.bundled.replacing(it.coverage) } ?: CatalogData.bundled }
+    val catalogData: CatalogData by lazy(catalogData)
+
+    /**
+     * This catalog with those of the brands [keys] that it lacks and [fetched] has, each with its feed IDs, its rental
+     * links and its areas; null where there is none. Nothing else of [fetched] is taken: every brand here stays as it
+     * is, and the towns and the other news wait for the next launch.
+     */
+    fun adding(keys: Set<String>, fetched: LiveCatalogSnapshot): LiveCatalogSession? {
+        val added = fetched.providers.filterTo(LinkedHashSet()) { it.rawValue in keys && it.rawValue !in byKey }
+        if (added.isEmpty()) return null
+
+        // Its feed IDs are tried where the file tries them: before those of the next brand there that is here too.
+        val matchers = matchers.toMutableList()
+        for (index in fetched.matchers.indices.reversed()) {
+            val matcher = fetched.matchers[index]
+            if (matcher.provider !in added) continue
+            val next = fetched.matchers.drop(index + 1).firstNotNullOfOrNull { later ->
+                matchers.indexOfFirst { it.provider == later.provider }.takeIf { it >= 0 }
+            }
+            matchers.add(next ?: matchers.size, matcher)
+        }
+        val addedKeys = added.mapTo(HashSet()) { it.rawValue }
+        return LiveCatalogSession(
+            snapshot = snapshot,
+            etag = etag,
+            providers = providers + added,
+            swissKeys = swissKeys + (fetched.swissKeys intersect addedKeys),
+            matchers = matchers,
+            rentalPolicies = rentalPolicies + fetched.rentalPolicies.filterKeys { it in addedKeys },
+            catalogData = { catalogData.adding(added, fetched.coverage) },
+        )
+    }
 
     fun provider(rawValue: String): ScooterProvider? = byKey[rawValue]
 
@@ -471,7 +519,8 @@ class LiveCatalogStore(val directory: File) {
  * Asks for the live catalog again in the background, with the ETag of the copy the app has, and saves a new one that
  * passes the checks for the next launch (docs/live-catalog.md): at most once every 6 hours once the website has
  * answered, and at once after an update. A failure is silent and not counted against the 6 hours: the next launch asks
- * again, as does this process 6 hours on.
+ * again, as does this process 6 hours on. A brand the map meets that the catalog in use lacks doesn't wait for either:
+ * the website is asked for it at once, and it is added to the catalog in use ([learn]).
  */
 class LiveCatalogUpdater(
     private val store: LiveCatalogStore,
@@ -508,24 +557,58 @@ class LiveCatalogUpdater(
         Failed,
     }
 
-    private val asking = AtomicBoolean(false)
+    /** Held while the website is asked. */
+    private val asking = Mutex()
 
     /** When this process last asked, whatever came of it. */
     @Volatile private var askedAt: Instant? = null
 
+    /** Whether that ask had no file and no word that there is none newer. */
+    @Volatile private var askFailed = false
+
     /** The revision and ETag of a copy saved since the process started: what the next request asks about. */
     @Volatile private var saved: Pair<String, String?>? = null
 
+    /**
+     * The website's file as this process last read it, the copy kept since this launch installed the one before, while it
+     * has a brand the catalog in use lacks.
+     */
+    @Volatile private var fetched: LiveCatalogSnapshot? = null
+
     /** Asks for the file if it is due and not being asked for already, from [client]: the app's server. */
     fun refreshIfDue(client: ScooterAPIClient): Job? {
-        if (!asking.compareAndSet(false, true)) return null
+        if (!asking.tryLock()) return null
         return scope.launch {
             try {
                 refresh(client)
             } finally {
-                asking.set(false)
+                asking.unlock()
             }
         }
+    }
+
+    /**
+     * Adds to the catalog in use those of the brands [keys], which it lacks, that the website's has, asked for from
+     * [client] where this process hasn't read them yet.
+     */
+    suspend fun learn(keys: Set<String>, client: ScooterAPIClient) {
+        catalog(keys, client)?.let { LiveCatalog.add(keys, it) }
+    }
+
+    /**
+     * The website's catalog where it has one of the brands [keys]: the file this process has read, or the one on its way,
+     * if it has one; or else the website is asked now, however long ago it answered, but for [BRAND_INTERVAL].
+     */
+    internal suspend fun catalog(keys: Set<String>, client: ScooterAPIClient): LiveCatalogSnapshot? {
+        fun named(): LiveCatalogSnapshot? = fetched?.takeIf { file -> file.providers.any { it.rawValue in keys } }
+        asking.withLock {
+            named()?.let { return it }
+            val at = now()
+            val gap = if (askFailed) BRAND_RETRY else BRAND_INTERVAL
+            if (askedAt?.let { !at.isBefore(it) && at.timeIntervalSince(it) < gap } == true) return null
+            ask(client, at)
+        }
+        return named()
     }
 
     internal suspend fun refresh(client: ScooterAPIClient): Outcome {
@@ -537,7 +620,13 @@ class LiveCatalogUpdater(
             last == null || last.build != build || at.isBefore(last.at) || at.timeIntervalSince(last.at) >= LiveCatalog.refreshInterval
         }
         if (!due) return Outcome.NotDue
+        return ask(client, at)
+    }
+
+    private suspend fun ask(client: ScooterAPIClient, at: Instant): Outcome {
         askedAt = at
+        // Until it is answered: one cut short is asked again as one that failed.
+        askFailed = true
         val current = saved ?: withContext(files) { installed() }
         val download = try {
             client.liveCatalog(current?.second)
@@ -557,16 +646,29 @@ class LiveCatalogUpdater(
                 store.recordAttempt(LiveCatalogStore.Attempt(build, at))
                 return@withContext Outcome.Invalid to 0
             }
+            fetched = snapshot.takeIf { file -> file.providers.any { LiveCatalog.session.provider(it.rawValue) == null } }
             if (!store.write(LiveCatalogStore.Copy(download.data, download.etag))) return@withContext Outcome.Failed to 0
             store.recordAttempt(LiveCatalogStore.Attempt(build, at))
             saved = snapshot.revision to download.etag
             (if (snapshot.revision == current?.first) Outcome.Unchanged else Outcome.Saved) to snapshot.providers.size
         }
+        askFailed = outcome.first == Outcome.Failed
         when (outcome.first) {
             Outcome.Saved -> analytics()?.track("catalog_update", value = outcome.second, result = "saved")
             Outcome.Invalid -> analytics()?.track("catalog_update", result = "invalid")
             else -> Unit
         }
         return outcome.first
+    }
+
+    companion object {
+        /**
+         * For a brand the catalog in use lacks the website is asked again this long after its last answer, which didn't
+         * have it, in seconds: the file goes live with the website, which may be minutes after the brand's first vehicles.
+         */
+        internal const val BRAND_INTERVAL: Double = 10 * 60.0
+
+        /** And this long after an ask that failed. */
+        internal const val BRAND_RETRY: Double = 60.0
     }
 }

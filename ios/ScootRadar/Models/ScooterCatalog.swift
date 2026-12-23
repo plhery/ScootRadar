@@ -5,14 +5,14 @@ import UIKit
 
 /// A brand the app shows: an operator, by its key in data/providers.json. Those the app is built with are static
 /// members (ProviderCatalog.generated.swift), as they were the cases of an enum until 1.5.12; from 1.5.12 the live
-/// catalog installed at launch may add others (docs/live-catalog.md), so it is a struct over its key, equal and hashed
-/// by the key alone. Its name, initials, colour and app are read once, as it is made: the catalog in use never changes
-/// while the app runs.
+/// catalog may add others (docs/live-catalog.md), so it is a struct over its key, equal and hashed by the key alone. Its
+/// name, initials, colour and app are read once, as it is made: those of a brand in use never change while the app runs.
 struct ScooterProvider: RawRepresentable, Hashable, Identifiable, Sendable, CaseIterable {
     let rawValue: String
     let details: ScooterProviderDetails
 
-    /// A brand of the catalog in use: one the app was built with, or one the live catalog installed at launch adds.
+    /// A brand of the catalog in use: one the app was built with, or one the live catalog adds, at launch or as the map
+    /// meets it.
     init?(rawValue: String) {
         guard let details = ScooterCatalog.current.details[rawValue] else { return nil }
         self.init(details)
@@ -47,7 +47,7 @@ struct ScooterProvider: RawRepresentable, Hashable, Identifiable, Sendable, Case
     var name: String { details.name }
 
     /// The name of a brand this app doesn't know, out of its key: "Velo Star" for "velo_star". One put on the map since
-    /// the catalog in use was saved, until the next launch, which uses the one fetched meanwhile (docs/live-catalog.md).
+    /// the catalog in use was saved, until the website's comes, a moment later (docs/live-catalog.md).
     static func name(ofUnknown key: String) -> String {
         key.replacingOccurrences(of: "_", with: " ").capitalized
     }
@@ -135,8 +135,8 @@ final class ScooterProviderDetails: Sendable {
 }
 
 /// A catalog the app shows: the brands, their feed IDs and rental links, where they run, the towns and the countries.
-/// The one the app is built with (`bundled`), or that one with a live catalog merged in (ScooterLiveCatalog). Made
-/// once and never changed: ScooterCatalog.current is the one in use.
+/// The one the app is built with (`bundled`), that one with a live catalog merged in (ScooterLiveCatalog), or either with
+/// the brands met since (`adding`). Made once and never changed: ScooterCatalog.current is the one in use.
 final class ScooterCatalogSnapshot: Sendable {
     typealias SystemIDMatcher = (provider: ScooterProvider, exact: [String], prefixes: [String])
 
@@ -245,12 +245,57 @@ final class ScooterCatalogSnapshot: Sendable {
             matcher.exact.contains(normalized) || matcher.prefixes.contains { normalized.hasPrefix($0) }
         }?.provider
     }
+
+    /// This catalog with those of the brands `keys` that it lacks and `fetched` has, each with its feed IDs, its rental
+    /// links and its areas; nil where there is none. Nothing else of `fetched` is taken: every brand here stays as it
+    /// is, and the towns and the other news wait for the next launch.
+    func adding(_ keys: Set<String>, from fetched: ScooterCatalogSnapshot) -> ScooterCatalogSnapshot? {
+        let added = fetched.providers.filter { keys.contains($0.rawValue) && details[$0.rawValue] == nil }
+        guard !added.isEmpty else { return nil }
+        let isAdded = Set(added).contains
+        let areas = { (rows: [(ScooterProvider, GeoBounds)]) in rows.filter { isAdded($0.0) } }
+
+        // Its feed IDs are tried where `fetched` tries them: before those of the next brand there that is here too.
+        var matchers = matchers
+        for index in fetched.matchers.indices.reversed() where isAdded(fetched.matchers[index].provider) {
+            let next = fetched.matchers[(index + 1)...].lazy
+                .compactMap { later in matchers.firstIndex { $0.provider == later.provider } }
+                .first
+            matchers.insert(fetched.matchers[index], at: next ?? matchers.endIndex)
+        }
+
+        return ScooterCatalogSnapshot(
+            revision: revision,
+            providers: providers + added,
+            matchers: matchers,
+            rentalPolicies: rentalPolicies.merging(fetched.rentalPolicies.filter { key, _ in added.contains { $0.rawValue == key } }) { own, _ in own },
+            swissAreas: swissAreas.map { area in
+                guard let now = fetched.swissAreas.first(where: { $0.center == area.center }) else { return area }
+                return ScooterProviderCoverage.SwissArea(
+                    center: area.center, bounds: area.bounds, providers: area.providers + now.providers.filter(isAdded),
+                    bikes: area.bikes.map { $0 + (now.bikes ?? now.providers).filter(isAdded) }
+                )
+            },
+            regionalSystems: regionalSystems + areas(fetched.regionalSystems),
+            systemsWithBikes: systemsWithBikes.map { $0 + areas(fetched.systemsWithBikes ?? fetched.regionalSystems) },
+            bikeAreas: bikeAreas + areas(fetched.bikeAreas),
+            swissProviders: swissProviders + fetched.swissProviders.filter(isAdded),
+            cities: cities,
+            bikeCities: bikeCities,
+            bikeSeasons: bikeSeasons,
+            cityCount: cityCount,
+            countryCount: countryCount,
+            countryAnchors: countryAnchors,
+            countryCredits: countryCredits,
+            regionTotals: regionTotals
+        )
+    }
 }
 
 /// The catalog in use (docs/live-catalog.md). The first read installs it, as the app starts (ScootRadarApp), before
 /// anything else reads it: the live catalog an earlier launch saved, if it passes the checks against this build, or
-/// else the build's own. It never changes after that while the app runs: a catalog fetched meanwhile
-/// (ScooterLiveCatalogUpdater) is for the next launch.
+/// else the build's own. After that only `add` changes it while the app runs, by a brand the map meets that it lacks: the
+/// rest of a catalog fetched meanwhile (ScooterLiveCatalogUpdater) is for the next launch.
 enum ScooterCatalog {
     private struct State {
         var installed: ScooterCatalogSnapshot?
@@ -292,6 +337,19 @@ enum ScooterCatalog {
         } catch {
             store.discard()
             return .bundled
+        }
+    }
+
+    /// Adds to the catalog in use those of the brands `keys` that it lacks and `fetched`, the website's, has
+    /// (ScooterCatalogSnapshot.adding): what the map meets of a brand put on it since this launch's catalog was saved
+    /// then has its name, colour, chip and button at once.
+    static func add(_ keys: Set<String>, from fetched: ScooterCatalogSnapshot) {
+        state.withLock { state in
+            if let replaced = state.replaced {
+                state.replaced = replaced.adding(keys, from: fetched) ?? replaced
+            } else if let installed = state.installed {
+                state.installed = installed.adding(keys, from: fetched) ?? installed
+            }
         }
     }
 

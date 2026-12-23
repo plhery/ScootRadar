@@ -379,6 +379,8 @@ struct ScooterMapView: UIViewRepresentable {
     /// Of each app among them: when its were seen, and whether new positions are on their way, which
     /// they breathe for.
     var lastSeenStatuses: [ScooterProvider: ScooterLastSeenStatus] = [:]
+    /// Counts the times brands were learned while the map shows (ScooterMapModel.brandsRevision).
+    var brandsRevision = 0
 
     func makeCoordinator() -> Coordinator {
         Coordinator(parent: self)
@@ -462,6 +464,7 @@ struct ScooterMapView: UIViewRepresentable {
             mapView.showsUserLocation = showsUserLocation
         }
         context.coordinator.updateClusteringMode(on: mapView)
+        context.coordinator.redrawForBrands(on: mapView)
         context.coordinator.reconcile(scooters, revision: scooterRevision, on: mapView)
         context.coordinator.reconcile(clusters, revision: clusterRevision, on: mapView)
         context.coordinator.reconcileLastSeen(
@@ -517,6 +520,7 @@ struct ScooterMapView: UIViewRepresentable {
         private var appliedStationID: String?
         private var reconciledScooterRevision: Int?
         private var reconciledClusterRevision: Int?
+        private var reconciledBrandsRevision = 0
         private var clusteringEnabled: Bool?
         private var appliedDestination: MapDestination?
         private var destinationAnnotation: SearchedAddressAnnotation?
@@ -576,6 +580,8 @@ struct ScooterMapView: UIViewRepresentable {
         /// Everything the look of the dots depends on.
         private struct LookInputs: Equatable {
             let revision: Int?
+            /// The names beside the lights are those of the brands known.
+            let brandsRevision: Int
             let origin: GeoPoint?
             let selectedID: String?
             /// Along the route to the selected scooter, while one is shown.
@@ -734,6 +740,26 @@ struct ScooterMapView: UIViewRepresentable {
 
             if !additions.isEmpty {
                 mapView.addAnnotations(additions)
+            }
+        }
+
+        /// Brands were learned: their markers stand where they stood, for the same vehicles, and take their colours.
+        /// The lights' names, the faded markers and the stations' signs follow in the same update.
+        func redrawForBrands(on mapView: MKMapView) {
+            guard parent.brandsRevision != reconciledBrandsRevision else { return }
+            reconciledBrandsRevision = parent.brandsRevision
+            reconciledLastSeenRevision = nil
+            for annotation in mapView.annotations {
+                switch mapView.view(for: annotation) {
+                case let view as ScooterAnnotationView:
+                    view.refreshAppearance()
+                case let view as ScooterClusterAnnotationView:
+                    view.refreshAppearance()
+                case let view as MKMarkerAnnotationView:
+                    if let parking = annotation as? ScooterParkingAnnotation { Self.style(view, as: parking.parking) }
+                default:
+                    break
+                }
             }
         }
 
@@ -1552,6 +1578,7 @@ struct ScooterMapView: UIViewRepresentable {
             guard let metresPerPoint = Self.metresPerPoint(on: mapView) else { return }
             let inputs = LookInputs(
                 revision: reconciledScooterRevision,
+                brandsRevision: reconciledBrandsRevision,
                 origin: parent.origin,
                 selectedID: appliedSelectionID,
                 walkMinutes: parent.walkRemainingMetres.map(ScooterMapLook.walkingMinutes(metres:)),
@@ -1907,6 +1934,13 @@ struct ScooterMapView: UIViewRepresentable {
             view.selectedZPriority = .max
         }
 
+        /// A bay's marker in its provider's colour, its "P" in the ink that reads on it, as the provider's initials are.
+        private static func style(_ view: MKMarkerAnnotationView, as parking: ScooterParking) {
+            let tint = parking.providerInfo?.uiColor ?? .systemBlue
+            view.markerTintColor = tint
+            view.glyphTintColor = ScooterMapLook.ink(on: tint)
+        }
+
         func mapView(_ mapView: MKMapView, viewFor annotation: MKAnnotation) -> MKAnnotationView? {
             if annotation is MKUserLocation {
                 let view = mapView.dequeueReusableAnnotationView(
@@ -1921,11 +1955,8 @@ struct ScooterMapView: UIViewRepresentable {
                 let view = mapView.dequeueReusableAnnotationView(
                     withIdentifier: ScooterParkingAnnotation.reuseIdentifier, for: parking
                 ) as! MKMarkerAnnotationView
-                let tint = parking.parking.providerInfo?.uiColor ?? .systemBlue
-                view.markerTintColor = tint
+                Self.style(view, as: parking.parking)
                 view.glyphText = "P"
-                // In the ink that reads on the provider's colour, as its initials are.
-                view.glyphTintColor = ScooterMapLook.ink(on: tint)
                 view.glyphImage = nil
                 // The bay opens in the dock, like a scooter.
                 view.canShowCallout = false
@@ -3071,7 +3102,7 @@ final class ScooterClusterAnnotationView: MKAnnotationView {
 
     private let discLayer = CALayer()
     private let countLabel = UILabel()
-    private var art: ScooterDotArt.ClusterKey?
+    private(set) var art: ScooterDotArt.ClusterKey?
     private var renderedProviderCounts: [ScooterProvider: Int] = [:]
     private var renderedCount = 0
     private var renderedCity: String?

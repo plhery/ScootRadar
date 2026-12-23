@@ -60,6 +60,36 @@ internal class CatalogData(
         regionTotals = coverage.regionTotals,
     )
 
+    /** This catalog with the areas of [brands], which it lacks, out of [coverage], a later one's: nothing else of it. */
+    fun adding(brands: Set<ScooterProvider>, coverage: CatalogCoverage): CatalogData {
+        fun List<Pair<ScooterProvider, GeoBounds>>.ofBrands() = filter { it.first in brands }
+        return CatalogData(
+            swissAreas = swissAreas.map { area ->
+                val now = coverage.swissAreas.firstOrNull { it.center == area.center } ?: return@map area
+                SwissArea(
+                    center = area.center,
+                    bounds = area.bounds,
+                    providers = area.providers + now.providers.filter { it in brands },
+                    bikes = area.bikes?.let { bikes -> bikes + (now.bikes ?: now.providers).filter { it in brands } },
+                )
+            },
+            regionalSystems = regionalSystems + coverage.regionalSystems.ofBrands(),
+            systemsWithBikes = systemsWithBikes?.let { it + (coverage.systemsWithBikes ?: coverage.regionalSystems).ofBrands() },
+            bikeAreas = bikeAreas + coverage.bikeAreas.ofBrands(),
+            cities = cities,
+            bikeCities = bikeCities,
+            bikeSeasons = bikeSeasons,
+            countryCount = countryCount,
+            curfews = curfews,
+            ruleZones = ruleZones,
+            zoneDownloads = zoneDownloads,
+            zoneCities = zoneCities,
+            anchors = anchors,
+            credits = credits,
+            regionTotals = regionTotals,
+        )
+    }
+
     companion object {
         private const val RESOURCE = "/com/plhery/scootradar/core/generated/catalog.json"
 
@@ -69,7 +99,8 @@ internal class CatalogData(
         /**
          * The catalog the app runs with: the one it was built with, with the areas, towns and countries of the live
          * catalog it saved, if it installed one as it started (LiveCatalog). Read the first time it is used, and the
-         * same for the rest of the process; the app touches it off the main thread at launch.
+         * same for the rest of the process but for the areas of the brands met since (LiveCatalog.add); the app touches
+         * it off the main thread at launch.
          */
         val value: CatalogData get() = LiveCatalog.session.catalogData
 

@@ -3,12 +3,15 @@ package com.plhery.scootradar.core.model
 import com.plhery.scootradar.core.api.ScooterAPI
 import com.plhery.scootradar.core.api.ScooterAPIClient
 import com.plhery.scootradar.core.api.ScooterAPIError
+import com.plhery.scootradar.core.generated.ScooterProvider
 import com.plhery.scootradar.core.map.RecordingAnalytics
 import com.plhery.scootradar.core.map.TrackedEvent
+import com.plhery.scootradar.core.model.LiveCatalogFixtures.TEST_KEY
 import com.plhery.scootradar.core.model.LiveCatalogFixtures.bytes
 import com.plhery.scootradar.core.model.LiveCatalogFixtures.real
 import com.plhery.scootradar.core.model.LiveCatalogFixtures.realBytes
 import com.plhery.scootradar.core.model.LiveCatalogFixtures.string
+import com.plhery.scootradar.core.model.LiveCatalogFixtures.with
 import com.plhery.scootradar.core.model.LiveCatalogFixtures.withTestBrand
 import com.plhery.scootradar.core.model.LiveCatalogUpdater.Outcome
 import java.io.File
@@ -18,7 +21,9 @@ import java.time.Instant
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.serialization.json.JsonPrimitive
 import mockwebserver3.MockResponse
 import mockwebserver3.MockWebServer
 import okhttp3.OkHttpClient
@@ -228,6 +233,77 @@ class LiveCatalogUpdaterTest {
         // Done: the next is let through, and finds it not due.
         checkNotNull(updater.refreshIfDue(website)).join()
         assertEquals(1, website.asked)
+    }
+
+    /**
+     * For a brand the map meets, the website is asked whatever the 6 hours, at most every 10 minutes while its file lacks
+     * it and a minute after a failure; a file read before serves without another ask.
+     */
+    @Test
+    fun aBrandTheMapMeetsIsAskedForWhateverTheSixHours() = runBlocking {
+        val website = Website { LiveCatalogDownload(realBytes, etag = "\"a\"") }
+        val updater = updater()
+        assertEquals(Outcome.Saved, updater.refresh(website))
+
+        // The file just read lacks it.
+        val met = setOf(TEST_KEY)
+        assertNull(updater.catalog(met, website))
+        now += Duration.ofMinutes(10) - Duration.ofSeconds(1)
+        assertNull(updater.catalog(met, website))
+        assertEquals(1, website.asked.size)
+        now += Duration.ofSeconds(1)
+        website.answer = { null }
+        assertNull(updater.catalog(met, website))
+        assertEquals(listOf(null, "\"a\""), website.asked)
+
+        now += Duration.ofMinutes(10)
+        website.answer = { throw ScooterAPIError.Network(IOException("unreachable")) }
+        assertNull(updater.catalog(met, website))
+        assertEquals(3, website.asked.size)
+        website.answer = { LiveCatalogDownload(bytes(withTestBrand().with("revision", JsonPrimitive("newer"))), etag = "\"b\"") }
+        now += Duration.ofSeconds(59)
+        assertNull(updater.catalog(met, website))
+        assertEquals(3, website.asked.size)
+        now += Duration.ofSeconds(1)
+        assertEquals("Zed Test", updater.catalog(met, website)?.providers?.single()?.displayName)
+        assertEquals(listOf(null, "\"a\"", "\"a\"", "\"a\""), website.asked)
+        assertEquals("saved for the next launch", "\"b\"", store.read()?.etag)
+        assertEquals(TrackedEvent(name = "catalog_update", value = 1, result = "saved"), events().last())
+
+        // Read already, and the 6 hours start again from there.
+        assertEquals(TEST_KEY, updater.catalog(met + "ghost", website)?.providers?.single()?.rawValue)
+        now += Duration.ofHours(6) - Duration.ofSeconds(1)
+        assertEquals(Outcome.NotDue, updater.refresh(website))
+        assertEquals(4, website.asked.size)
+    }
+
+    /** As the app opens: the map's first answer comes while the file is on its way. */
+    @Test
+    fun aFileOnItsWayServesTheBrandTheMapMeets() = runBlocking {
+        LiveCatalog.installForTesting(null)
+        val answer = CompletableDeferred<LiveCatalogDownload?>()
+        val website = object : ScooterAPIClient {
+            var asked = 0
+
+            override suspend fun liveCatalog(etag: String?): LiveCatalogDownload? {
+                asked += 1
+                return answer.await()
+            }
+
+            override suspend fun scooters(bounds: GeoBounds, zoom: Int, minimumRange: Int): ScooterResponse = error("Not asked")
+        }
+        val updater = updater()
+        val opening = checkNotNull(updater.refreshIfDue(website))
+        val learned = launch(Dispatchers.Unconfined) { updater.learn(setOf(TEST_KEY), website) }
+        assertNull(ScooterProvider.fromRawValue(TEST_KEY))
+        answer.complete(LiveCatalogDownload(bytes(withTestBrand()), etag = null))
+        opening.join()
+        learned.join()
+        assertEquals("Zed Test", ScooterProvider.fromRawValue(TEST_KEY)?.displayName)
+        assertEquals(1, website.asked)
+        // Its town waits for the next launch, as the revision says.
+        assertNull(CatalogData.value.cities.firstOrNull { it.id == "de:zzzville" })
+        assertNull(LiveCatalog.installedRevision)
     }
 
     /** The request: the website's file, with the ETag; a 304 is no file. */

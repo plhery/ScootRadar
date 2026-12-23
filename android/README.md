@@ -29,7 +29,8 @@ shows without an update. `core`'s `LiveCatalog` installs the copy saved on the d
 catalog, once per process, if it passes the checks: its brands follow the build's in `ScooterProvider.entries`, and
 its feed IDs, areas, towns and countries take the build's place. `LiveCatalogUpdater` asks for the file again in the
 background as the map opens or comes back, with the copy's ETag, at most once every 6 hours once the website has
-answered and at once after an update, and saves a new copy in `filesDir/LiveCatalog` for the next launch. A failure
+answered and at once after an update, and saves a new copy in `filesDir/LiveCatalog` for the next launch. A brand the
+map meets that the app doesn't know is asked for at once and added to the catalog in use, alone (`learn`). A failure
 leaves the build's catalog, or the copy, as it was. The JVM tests run `TestScooterApplication`, which asks nothing.
 
 ## Rating

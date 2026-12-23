@@ -23,6 +23,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.plhery.scootradar.core.generated.ScooterProvider
 import com.plhery.scootradar.core.map.ScooterMapController
 import com.plhery.scootradar.core.map.cardStatus
 import com.plhery.scootradar.core.map.directionsControl
@@ -66,7 +67,7 @@ internal fun ParkingBayCard(controller: ScooterMapController, parking: ScooterPa
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                BayTile(parking)
+                BayTile(parking.providerInfo)
                 Column(Modifier.weight(1f, fill = false), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(parking.bayTitle, style = ScootType.headline, color = colors.dockText)
                     if (subtitle.isNotEmpty()) {
@@ -119,7 +120,7 @@ internal fun ParkingBayCard(controller: ScooterMapController, parking: ScooterPa
  * no Inter of its own, so the letter is Inter's.
  */
 @Composable
-private fun BayTile(parking: ScooterParking) {
+private fun BayTile(provider: ScooterProvider?) {
     val colors = scootColors
     val side = minOf(bodyMetric(48f), 64.dp)
     val shape = SquircleShape(side * 14f / 48f)
@@ -130,7 +131,7 @@ private fun BayTile(parking: ScooterParking) {
             .size(side)
             .clip(shape)
             .background(colors.systemBackground)
-            .border(3.dp, colors.providerAccent(parking.providerInfo), shape)
+            .border(3.dp, colors.providerAccent(provider), shape)
             .clearAndSetSemantics {},
         contentAlignment = Alignment.Center,
     ) {

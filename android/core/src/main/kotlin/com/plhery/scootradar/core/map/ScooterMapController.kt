@@ -162,6 +162,11 @@ class ScooterMapController(
     /** Where those files are read, checked and written: away from the main thread. */
     cityZoneFiles: CoroutineContext = Dispatchers.IO,
     /**
+     * Adds to the catalog in use those of the brands of these keys, which it lacks, that the website's has
+     * (LiveCatalogUpdater.learn); nothing in tests and previews.
+     */
+    private val learnBrands: suspend (Set<String>) -> Unit = {},
+    /**
      * The providers the builds before only-provider knew, which a list of those turned off that one of them kept is
      * read against, once: [PROVIDERS_TO_BUILD_10], or a test's own, which pretends a provider was added since.
      */
@@ -675,6 +680,7 @@ class ScooterMapController(
     private var rangeBeforeDrag: Int? = null
     private var refreshTimerTask: Job? = null
     private var parkingExpiryTask: Job? = null
+    private var brandsTask: Job? = null
 
     /** When the previous request finished, whatever its outcome. */
     private var lastAttemptAt: Instant? = null
@@ -1067,6 +1073,49 @@ class ScooterMapController(
         rebuildMapZones()
         rebuildVisibleCounts()
         clearSelectionIfHidden()
+    }
+
+    private val _brandsRevision = MutableStateFlow(0)
+
+    /**
+     * Counts the times brands were learned while the map shows ([learnBrandsOf]): the same vehicles then have another
+     * name and colour, which the map's markers and the cards are drawn again for.
+     */
+    val brandsRevision: StateFlow<Int> = _brandsRevision.asStateFlow()
+
+    /**
+     * The brands of the answer that the catalog in use lacks, as one put on the map since this launch's was saved, are
+     * taken from the website's at once (docs/live-catalog.md, "What the apps do with it"). Until it comes, and where it
+     * doesn't have them, their vehicles are drawn in no colour, under a name made of the key.
+     */
+    private fun learnBrandsOf(response: ScooterResponse, receivedAt: Instant) {
+        val unknown = response.unknownBrands
+        if (unknown.isEmpty() || brandsTask != null) return
+        brandsTask = scope.launch {
+            try {
+                learnBrands(unknown)
+            } finally {
+                brandsTask = null
+            }
+            val learned = unknown.mapNotNull(ScooterProvider::fromRawValue)
+            if (learned.isEmpty()) return@launch
+            // What the answer still shown says of when its apps' vehicles were seen left out the brand.
+            if (lastSuccessAt == receivedAt) {
+                _lastSeenProviders.value = lastSeenStatuses(response, receivedAt = receivedAt)
+                staleProviders = staleProviderTimes(response, receivedAt = receivedAt)
+            }
+            // The filters with the brand, as at a launch that knows it, but for one app alone, scooters or bikes, which
+            // stays alone.
+            fun Set<ScooterProvider>.withLearned(disabledKey: String): Set<ScooterProvider> {
+                val off = defaults.stringArray(forKey = disabledKey).orEmpty()
+                return if (size == 1) this else this + learned.filter { it.rawValue !in off }
+            }
+            setEnabledProviders(
+                enabledProviders.value.withLearned(DISABLED_PROVIDERS_KEY),
+                bikes = enabledBikeProviders.value.withLearned(DISABLED_BIKE_PROVIDERS_KEY),
+            )
+            _brandsRevision.value += 1
+        }
     }
 
     private fun assignMinimumRange(metres: Int) {
@@ -2192,6 +2241,7 @@ class ScooterMapController(
                 scheduleDataExpiry(response.meta, receivedAt = receivedAt, clockOffset = response.clockOffset)
                 expireParkingIfNeeded()
                 clearSelectionIfHidden()
+                learnBrandsOf(response, receivedAt = receivedAt)
                 noteBikesAlone()
                 reviewAfterLoad()
             } finally {

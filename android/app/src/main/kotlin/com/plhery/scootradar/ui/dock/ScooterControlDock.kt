@@ -284,12 +284,20 @@ private fun DockCards(
         },
     ) { state ->
         val content = state.content
+        // Read again as brands are learned: a card then takes the light of its own.
+        val brands = controller.brandsRevision.collectAsState().value
+        val provider = remember(content, brands) {
+            when (content) {
+                is ScooterDockContent.Scooter -> content.scooter.providerInfo
+                is ScooterDockContent.Station -> content.station.providerInfo
+                else -> null
+            }
+        }
         FitOrScroll(
             maximumContentHeight,
             when (content) {
-                is ScooterDockContent.Scooter -> Modifier.cardGlow(colors.providerAccent(content.scooter.providerInfo), shape)
                 // The website's station card is a scooter card too, in its app's light.
-                is ScooterDockContent.Station -> Modifier.cardGlow(colors.providerAccent(content.station.providerInfo), shape)
+                is ScooterDockContent.Scooter, is ScooterDockContent.Station -> Modifier.cardGlow(colors.providerAccent(provider), shape)
                 else -> Modifier
             }
                 .fillMaxWidth()

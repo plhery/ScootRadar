@@ -140,6 +140,31 @@ class ScooterMarkerLookWorkTest {
         }
     }
 
+    @Test
+    fun brandsLearnedWhileTheMapShowsWriteEveryMarkerAgainOnce() {
+        val faded = listOf(scooter("seen", "lime", at = map.at(300.0, 300.0)))
+        showScooters()
+        scene.reconcileLastSeen(faded, emptyList(), revision = 1)
+        scene.updateLook(map)
+        fun versions() = listOf(scene.markersVersion, scene.pillsVersion, scene.lastSeenVersion)
+        val before = versions()
+        val passes = scene.lookPasses
+
+        // The same scooters and the same revisions, whose brands have a name and a colour from now on.
+        scene.applyBrands(1)
+        scene.reconcileLastSeen(faded, emptyList(), revision = 1)
+        scene.updateLook(map)
+        val after = versions()
+        assertTrue("$before, then $after", before.zip(after).all { (then, now) -> now > then })
+        assertEquals(passes + 1, scene.lookPasses)
+
+        scene.applyBrands(1)
+        scene.reconcileLastSeen(faded, emptyList(), revision = 1)
+        scene.updateLook(map)
+        assertEquals(after, versions())
+        assertEquals(passes + 1, scene.lookPasses)
+    }
+
     /** The names of the pictures every layer draws now. */
     private fun images(): List<String> =
         (MarkerFeatures.markers(scene, art) + MarkerFeatures.pills(scene, art, at = 100.0) + MarkerFeatures.lastSeen(scene, art)).map { it.image }

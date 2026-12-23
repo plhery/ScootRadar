@@ -45,7 +45,7 @@ private fun ScooterMapController.chromeStates(): List<StateFlow<*>> = listOf(
     mapOperatorZoneCount, mapOperatorSlowSpeeds,
     appearance, languageChoice, language, units,
     rideEstimateMinutes, ridePasses,
-    mapScootersRevision, mapClustersRevision, mapLastSeenRevision,
+    mapScootersRevision, mapClustersRevision, mapLastSeenRevision, brandsRevision,
     visibleScooterCount, visibleLastSeenCount, visibleLastSeenProviderCounts, visibleProviderCounts,
     visibleBikeProviderCounts, visibleLastSeenBikeProviderCounts,
 )

@@ -79,7 +79,7 @@ class AppContainer(
     /**
      * Asks the website for the live catalog as the map shows, at most every 6 hours, and keeps a new copy in
      * filesDir/LiveCatalog for the next launch, which the Application installs as it starts (docs/live-catalog.md). By
-     * the build's version code: an update asks at once.
+     * the build's version code: an update asks at once, as the map does for a brand it meets that the app doesn't know.
      */
     val liveCatalog: LiveCatalogUpdater? = if (asksForLiveCatalog) {
         LiveCatalogUpdater(

@@ -1,5 +1,6 @@
 import CoreLocation
 import Foundation
+import MapKit
 import Synchronization
 import XCTest
 @testable import ScootRadar
@@ -446,6 +447,246 @@ final class ScooterLiveCatalogTests: XCTestCase {
         XCTAssertEqual(selections.map { $0["provider"] }, ["zzz_test", "lime"])
     }
 
+    // MARK: - A brand the map meets
+
+    /// Of a file fetched while the app runs, a brand the map meets is taken whole and nothing else: the other brand it
+    /// adds, its towns and its countries wait for the next launch.
+    func testOnlyTheBrandMetIsTakenFromAFileFetchedMeanwhile() throws {
+        let other = Self.zzz.merging(["key": "zzz_other", "name": "Other", "systemIds": ["prefixes": ["zzz_other"]]]) { _, new in new }
+        let longer = Self.zzz.merging(["systemIds": ["prefixes": ["lime_zed"]]]) { _, new in new }
+        let fetched = try ScooterLiveCatalog.snapshot(from: try Self.catalog(adding: longer, other) { json in
+            json["regionalSystems"] = (json["regionalSystems"] as? [[Any]] ?? []) + [["zzz_other", 20, 20, 21, 21], ["zzz_test", 10, 10, 11, 11]]
+            json["bikeAreas"] = (json["bikeAreas"] as? [[Any]] ?? []) + [["zzz_test", 12, 12, 13, 13], ["zzz_other", 22, 22, 23, 23]]
+            Self.edit(&json, "cities") {
+                $0.append(["id": "zz:zedtown", "name": "Zedtown", "countryCode": "ZZ", "center": [10.5, 10.5], "bounds": [10, 10, 11, 11]])
+            }
+        })
+        let bundled = ScooterCatalogSnapshot.bundled
+        let catalog = try XCTUnwrap(bundled.adding(["zzz_test", "lime", "ghost"], from: fetched))
+
+        let zzz = try XCTUnwrap(fetched.providers.first { $0.rawValue == "zzz_test" })
+        XCTAssertEqual(catalog.providers, bundled.providers + [zzz])
+        XCTAssertEqual(catalog.liveProviders, [zzz])
+        XCTAssertEqual(catalog.details["zzz_test"]?.name, "Zed Test")
+        XCTAssertNil(catalog.details["zzz_other"])
+        XCTAssertEqual(catalog.rentalPolicies["zzz_test"], fetched.rentalPolicies["zzz_test"])
+        XCTAssertEqual(catalog.rentalPolicies.count, bundled.rentalPolicies.count + 1)
+        XCTAssertEqual(catalog.regionalSystems.count, bundled.regionalSystems.count + 1)
+        XCTAssertEqual(catalog.regionalSystems.last?.0, zzz)
+        XCTAssertEqual(catalog.bikeAreas.count, bundled.bikeAreas.count + 1)
+        XCTAssertEqual(catalog.bikeAreas.last?.0, zzz)
+        XCTAssertEqual(catalog.swissAreas, bundled.swissAreas)
+        XCTAssertEqual(catalog.cities, bundled.cities)
+        XCTAssertEqual(catalog.cityCount, bundled.cityCount)
+        XCTAssertNil(catalog.revision)
+        // Its feed IDs are tried before Lime's, as the file has them.
+        XCTAssertEqual(catalog.provider(forSystemID: "lime_zed_town"), zzz)
+        XCTAssertEqual(catalog.provider(forSystemID: "lime_zurich"), .lime)
+        XCTAssertNil(catalog.provider(forSystemID: "zzz_other_town"))
+
+        // The second brand met is added to the first, before it as in the file or not.
+        let both = try XCTUnwrap(catalog.adding(["zzz_other"], from: fetched))
+        XCTAssertEqual(both.liveProviders.map(\.rawValue), ["zzz_test", "zzz_other"])
+        XCTAssertEqual(both.matchers.map(\.provider), fetched.matchers.map(\.provider))
+
+        XCTAssertNil(bundled.adding(["lime", "ghost"], from: fetched))
+        XCTAssertNil(catalog.adding(["zzz_test"], from: fetched))
+    }
+
+    /// A Swiss operator is added to its towns' lists, with its bikes.
+    func testASwissBrandMetIsAddedToItsTowns() throws {
+        let fetched = try ScooterLiveCatalog.snapshot(from: try Self.catalog(adding: Self.zzz.merging(["switzerland": true]) { _, new in new }) { json in
+            Self.edit(&json, "swissAreas") { areas in
+                areas[0]["providers"] = (areas[0]["providers"] as? [String] ?? []) + ["zzz_test"]
+                areas[0]["bikes"] = (areas[0]["bikes"] as? [String] ?? []) + ["zzz_test"]
+            }
+        })
+        let bundled = ScooterCatalogSnapshot.bundled
+        let catalog = try XCTUnwrap(bundled.adding(["zzz_test"], from: fetched))
+        XCTAssertEqual(catalog.swissProviders.map(\.rawValue), bundled.swissProviders.map(\.rawValue) + ["zzz_test"])
+        XCTAssertEqual(catalog.swissAreas, fetched.swissAreas)
+        XCTAssertNotEqual(catalog.swissAreas[0], bundled.swissAreas[0])
+        XCTAssertEqual(Array(catalog.swissAreas.dropFirst()), Array(bundled.swissAreas.dropFirst()))
+    }
+
+    /// Put on the map since the catalog in use was saved, a brand has its name, chip, button and links as soon as the
+    /// website's catalog comes, with the same vehicles on the map; the others stay as they are.
+    func testABrandTheMapMeetsIsTakenFromTheWebsiteAtOnce() async throws {
+        let fetched = try ScooterLiveCatalog.snapshot(from: try Self.zzzCatalog())
+        // Installs the build's, in place of which the brand is added.
+        ScooterCatalog.replaceForTesting(with: .bundled)
+        let station = ScooterBikeStation(
+            id: "zzz:1", provider: "zzz_test", name: "Central", latitude: 47.3769, longitude: 8.5417, bikes: 2, ebikes: 0, docks: 4
+        )
+        let api = CatalogStubAPI(vehicles: [
+            Self.scooter(id: "z1", provider: "zzz_test"), Self.scooter(id: "z2", provider: "zzz_test"), Self.scooter(id: "l1", provider: "lime"),
+        ], stations: [station])
+        let website = BrandWebsite()
+        let model = makeModel(api: api, defaults: isolatedDefaults(), brandCatalog: website.catalog)
+        model.refresh()
+        let asked = await waitUntil { website.asked == [["zzz_test"]] && !model.isLoading }
+        XCTAssertTrue(asked)
+        XCTAssertEqual(model.visibleCount, 3)
+        XCTAssertEqual(model.dockChips.first { $0.provider == .lime }?.count, 1)
+        XCTAssertFalse(model.dockChips.contains { $0.provider.rawValue == "zzz_test" })
+        let bike = try XCTUnwrap(model.mapScooters.first { $0.id == "zzz_test:z1" })
+        XCTAssertFalse(bike.opensRental)
+        XCTAssertFalse(station.opensInApp)
+        model.selectScooter(bike.id)
+
+        website.answer(fetched)
+        let learned = await waitUntil { model.brandsRevision == 1 }
+        XCTAssertTrue(learned)
+        let zzz = try XCTUnwrap(ScooterProvider(rawValue: "zzz_test"))
+        XCTAssertEqual(model.dockChips.first { $0.provider == zzz }?.count, 2)
+        XCTAssertEqual(model.dockChips.first { $0.provider == .lime }?.count, 1)
+        XCTAssertEqual(model.visibleCount, 3)
+        XCTAssertTrue(model.allProvidersSelected)
+        XCTAssertFalse(model.hasActiveFilters)
+        XCTAssertEqual(model.selectedScooterID, bike.id)
+        XCTAssertEqual(bike.providerInfo?.name, "Zed Test")
+        XCTAssertEqual(bike.operatorApp?.appStore.absoluteString, "https://apps.apple.com/app/id123")
+        XCTAssertEqual(station.providerName, "Zed Test")
+        XCTAssertTrue(station.opensInApp)
+        XCTAssertEqual(ScooterCatalog.analyticsKind(of: "zzz_test"), "live")
+        // The rest of the file waits for the next launch.
+        XCTAssertFalse(ScooterCityCatalog.cities.contains { $0.id == "zz:zedtown" })
+
+        // Known now, it is asked for no more.
+        model.refresh()
+        let loaded = await waitUntil { await api.calls() == 2 && !model.isLoading }
+        XCTAssertTrue(loaded)
+        XCTAssertEqual(website.asked, [["zzz_test"]])
+        XCTAssertEqual(model.brandsRevision, 1)
+    }
+
+    /// A website without the brand leaves the map as it is, and the next answer asks again.
+    func testABrandTheWebsiteLacksIsAskedForWithTheNextAnswer() async throws {
+        ScooterCatalog.replaceForTesting(with: .bundled)
+        let api = CatalogStubAPI(vehicles: [Self.scooter(id: "z1", provider: "zzz_test")])
+        let website = BrandWebsite()
+        website.answer(nil)
+        let model = makeModel(api: api, defaults: isolatedDefaults(), brandCatalog: website.catalog)
+        model.refresh()
+        let asked = await waitUntil { website.asked.count == 1 && !model.isLoading }
+        XCTAssertTrue(asked)
+        XCTAssertEqual(model.visibleCount, 1)
+        XCTAssertEqual(model.brandsRevision, 0)
+        let again = await waitUntil {
+            if !model.isLoading { model.refresh() }
+            return website.asked.count >= 2
+        }
+        XCTAssertTrue(again)
+        XCTAssertNil(ScooterProvider(rawValue: "zzz_test"))
+    }
+
+    /// In the filters it is on, as at a launch that knows it, beside those turned off; one app alone stays alone, and a
+    /// brand turned off at an earlier launch stays off.
+    func testABrandTheMapMeetsKeepsTheRidersFilters() async throws {
+        let fetched = try ScooterLiveCatalog.snapshot(from: try Self.zzzCatalog())
+        func model(_ keep: (UserDefaults) -> Void) async -> (model: ScooterMapModel, defaults: UserDefaults) {
+            ScooterCatalog.replaceForTesting(with: .bundled)
+            let defaults = isolatedDefaults()
+            defaults.set(true, forKey: "disabled-providers-checked")
+            keep(defaults)
+            let website = BrandWebsite()
+            website.answer(fetched)
+            let model = makeModel(
+                api: CatalogStubAPI(vehicles: [Self.scooter(id: "z1", provider: "zzz_test")]), defaults: defaults, brandCatalog: website.catalog
+            )
+            model.refresh()
+            let learned = await waitUntil { model.brandsRevision == 1 }
+            XCTAssertTrue(learned)
+            return (model, defaults)
+        }
+
+        let (filtered, defaults) = await model { $0.set(["voi"], forKey: "disabled-providers") }
+        let zzz = try XCTUnwrap(ScooterProvider(rawValue: "zzz_test"))
+        XCTAssertEqual(filtered.enabledProviders, Set(ScooterProvider.allCases).subtracting([.voi]))
+        XCTAssertEqual(filtered.enabledBikeProviders, Set(ScooterProvider.allCases).subtracting([.voi]))
+        XCTAssertEqual(filtered.visibleCount, 1)
+        XCTAssertEqual(defaults.array(forKey: "disabled-providers") as? [String], ["voi"])
+        XCTAssertEqual(defaults.array(forKey: "disabled-bike-providers") as? [String], ["voi"])
+
+        let (alone, aloneDefaults) = await model { $0.set("lime", forKey: "only-provider") }
+        XCTAssertEqual(alone.enabledProviders, [.lime])
+        XCTAssertEqual(alone.enabledBikeProviders, [.lime])
+        XCTAssertEqual(alone.visibleCount, 0)
+        XCTAssertEqual(aloneDefaults.string(forKey: "only-provider"), "lime")
+
+        let (off, offDefaults) = await model { $0.set(["zzz_test"], forKey: "disabled-providers") }
+        XCTAssertFalse(off.enabledProviders.contains(zzz))
+        XCTAssertEqual(off.visibleCount, 0)
+        XCTAssertEqual(offDefaults.array(forKey: "disabled-providers") as? [String], ["zzz_test"])
+    }
+
+    /// The markers on the map take the brand's name and colours where they stand.
+    func testTheMarkersOfABrandLearnedAreDrawnAgain() throws {
+        ScooterCatalog.replaceForTesting(with: .bundled)
+        let scooter = Self.scooter(id: "z1", provider: "zzz_test")
+        let group = ScooterCluster(id: "15:1:1", latitude: 47.3769, longitude: 8.5417, count: 12, providers: ["zzz_test": 12])
+        let station = ScooterBikeStation(
+            id: "zzz:1", provider: "zzz_test", name: "Central", latitude: 47.3769, longitude: 8.5417, bikes: 2, ebikes: 0, docks: 4
+        )
+        let bay = ScooterParking(
+            id: "bay", provider: "zzz_test", name: "Central", latitude: 47.3769, longitude: 8.5417, mandatory: false
+        )
+        func parent(_ brandsRevision: Int) -> ScooterMapView {
+            ScooterMapView(
+                scooters: [scooter], scooterRevision: 1, clusters: [group], clusterRevision: 1, usesServerClusters: false,
+                mapStyle: .quiet, showsUserLocation: false, focusRequest: nil, destination: nil, selectedScooterID: nil,
+                onRegionChange: { _, _, _ in }, onSelectionChange: { _ in }, brandsRevision: brandsRevision
+            )
+        }
+        let coordinator = ScooterMapView.Coordinator(parent: parent(0))
+        let map = MarkerMapView(frame: CGRect(x: 0, y: 0, width: 390, height: 844))
+        func update() {
+            coordinator.redrawForBrands(on: map)
+            coordinator.reconcile([scooter], revision: 1, on: map)
+            coordinator.reconcile([group], revision: 1, on: map)
+            coordinator.reconcileLastSeen([scooter], [group], revision: 1, on: map)
+            coordinator.reconcileParking([bay], on: map)
+            coordinator.reconcileStations([station], on: map)
+            coordinator.updateStationLooks(on: map)
+        }
+        update()
+        for annotation in map.annotations {
+            let view: MKAnnotationView = switch annotation {
+            case is ScooterMapAnnotation: ScooterAnnotationView(annotation: annotation, reuseIdentifier: nil)
+            case is ScooterServerClusterAnnotation: ScooterClusterAnnotationView(annotation: annotation, reuseIdentifier: nil)
+            case is ScooterStationAnnotation: ScooterStationSignView(annotation: annotation, reuseIdentifier: nil)
+            case is ScooterLastSeenAnnotation: ScooterLastSeenView(annotation: annotation, reuseIdentifier: nil)
+            default: MKMarkerAnnotationView(annotation: annotation, reuseIdentifier: nil)
+            }
+            map.views[ObjectIdentifier(annotation)] = view
+        }
+        update()
+        func view<View: MKAnnotationView>(_: View.Type) throws -> View {
+            try XCTUnwrap(map.views.values.compactMap { $0 as? View }.first)
+        }
+        let light = try view(ScooterAnnotationView.self)
+        XCTAssertNil(light.art?.provider)
+        XCTAssertEqual(light.accessibilityLabel, "Zzz Test scooter")
+        XCTAssertNil(try view(ScooterClusterAnnotationView.self).art?.provider)
+        XCTAssertNil(try view(ScooterStationSignView.self).look?.provider)
+
+        ScooterCatalog.add(["zzz_test"], from: try ScooterLiveCatalog.snapshot(from: try Self.zzzCatalog()))
+        let zzz = try XCTUnwrap(ScooterProvider(rawValue: "zzz_test"))
+        coordinator.parent = parent(1)
+        update()
+        XCTAssertEqual(light.art?.provider, zzz)
+        XCTAssertEqual(light.accessibilityLabel, "Zed Test scooter")
+        XCTAssertEqual(try view(ScooterClusterAnnotationView.self).art?.provider, zzz)
+        XCTAssertEqual(try view(ScooterStationSignView.self).look?.provider, zzz)
+        XCTAssertEqual(try view(MKMarkerAnnotationView.self).markerTintColor, zzz.uiColor)
+        for case let faded as ScooterLastSeenAnnotation in map.annotations {
+            switch faded.mark {
+            case let .scooter(provider, _, _): XCTAssertEqual(provider, zzz)
+            case let .group(_, provider, _): XCTAssertEqual(provider, zzz)
+            }
+        }
+    }
+
     // MARK: - Filters
 
     /// A brand the file adds is on, as one new to an update is, even for a rider who turned others off; turned off,
@@ -572,6 +813,67 @@ final class ScooterLiveCatalogTests: XCTestCase {
         XCTAssertEqual(updated, .notModified)
         asked = await api.etagsAsked()
         XCTAssertEqual(asked, [nil, "\"one\"", "\"one\"", "\"one\"", "\"two\"", "\"two\""])
+    }
+
+    /// For a brand the map meets, the website is asked whatever the 6 hours, at most every 10 minutes while its file
+    /// lacks it and a minute after a failure; a file on its way, or read before, serves without another ask.
+    func testABrandTheMapMeetsIsAskedForWhateverThe6Hours() async throws {
+        let clock = CatalogTestClock(Date(timeIntervalSince1970: 1_797_000_000))
+        let store = temporaryStore()
+        let api = CatalogStubAPI(catalog: .served(try Self.websiteFile(), etag: "\"one\""))
+        let updater = ScooterLiveCatalogUpdater(api: api, store: store, now: { clock.now })
+        _ = await updater.refreshIfDue()
+
+        // The file just read lacks it.
+        var answer = await updater.catalog(naming: ["zzz_test"])
+        XCTAssertNil(answer.catalog)
+        XCTAssertEqual(answer.outcome, .notDue)
+        clock.advance(by: 10 * 60 - 1)
+        answer = await updater.catalog(naming: ["zzz_test"])
+        XCTAssertEqual(answer.outcome, .notDue)
+        clock.advance(by: 1)
+        await api.answer(.notModified)
+        answer = await updater.catalog(naming: ["zzz_test"])
+        XCTAssertNil(answer.catalog)
+        XCTAssertEqual(answer.outcome, .notModified)
+
+        clock.advance(by: 10 * 60)
+        await api.answer(.failure)
+        answer = await updater.catalog(naming: ["zzz_test"])
+        XCTAssertEqual(answer.outcome, .failed)
+        clock.advance(by: 59)
+        await api.answer(.served(try Self.zzzCatalog(), etag: "\"two\""))
+        answer = await updater.catalog(naming: ["zzz_test"])
+        XCTAssertEqual(answer.outcome, .notDue)
+        clock.advance(by: 1)
+        answer = await updater.catalog(naming: ["zzz_test"])
+        XCTAssertEqual(answer.outcome, .saved(brands: 1))
+        XCTAssertNotNil(answer.catalog?.details["zzz_test"])
+        XCTAssertEqual(store.read()?.etag, "\"two\"")
+
+        // Read already, and the 6 hours start again from there.
+        answer = await updater.catalog(naming: ["zzz_test", "ghost"])
+        XCTAssertNotNil(answer.catalog?.details["zzz_test"])
+        XCTAssertEqual(answer.outcome, .notDue)
+        clock.advance(by: 6 * 60 * 60 - 1)
+        let early = await updater.refreshIfDue()
+        XCTAssertEqual(early, .notDue)
+        let asked = await api.etagsAsked()
+        XCTAssertEqual(asked, [nil, "\"one\"", "\"one\"", "\"one\""])
+
+        // As the app opens: the map's first answer comes while the file is on its way.
+        let slow = CatalogStubAPI(catalog: .served(try Self.zzzCatalog(), etag: nil), delay: .milliseconds(50))
+        let opening = ScooterLiveCatalogUpdater(api: slow, store: temporaryStore(), now: { clock.now })
+        async let refreshed = opening.refreshIfDue()
+        let onItsWay = await waitUntil { await slow.etagsAsked().count == 1 }
+        XCTAssertTrue(onItsWay)
+        answer = await opening.catalog(naming: ["zzz_test"])
+        XCTAssertNotNil(answer.catalog)
+        XCTAssertEqual(answer.outcome, .notDue)
+        let outcome = await refreshed
+        XCTAssertEqual(outcome, .saved(brands: 1))
+        let slowAsks = await slow.etagsAsked()
+        XCTAssertEqual(slowAsks, [nil])
     }
 
     /// A file that fails the checks is not kept: the copy kept stays.
@@ -748,8 +1050,14 @@ final class ScooterLiveCatalogTests: XCTestCase {
     }
 
     /// Without the cities' zones, as ScooterMapModelTests' maps.
-    private func makeModel(api: any ScooterAPIClient = CatalogStubAPI(), defaults: UserDefaults) -> ScooterMapModel {
-        ScooterMapModel(api: api, locationManager: CLLocationManager(), defaults: defaults, builtInZones: [])
+    private func makeModel(
+        api: any ScooterAPIClient = CatalogStubAPI(),
+        defaults: UserDefaults,
+        brandCatalog: @escaping @MainActor (Set<String>) async -> ScooterCatalogSnapshot? = { _ in nil }
+    ) -> ScooterMapModel {
+        ScooterMapModel(
+            api: api, locationManager: CLLocationManager(), defaults: defaults, brandCatalog: brandCatalog, builtInZones: []
+        )
     }
 
     private static func scooter(id: String, provider: String) -> Scooter {
@@ -780,6 +1088,35 @@ private final class CatalogTestClock: Sendable {
     }
 }
 
+/// The website's catalog as the map asks for a brand's: it answers once told what.
+@MainActor
+private final class BrandWebsite {
+    private(set) var asked: [Set<String>] = []
+    private var answered: ScooterCatalogSnapshot??
+    private var waiting: [CheckedContinuation<ScooterCatalogSnapshot?, Never>] = []
+
+    func catalog(naming keys: Set<String>) async -> ScooterCatalogSnapshot? {
+        asked.append(keys)
+        if let answered { return answered }
+        return await withCheckedContinuation { waiting.append($0) }
+    }
+
+    func answer(_ catalog: ScooterCatalogSnapshot?) {
+        answered = .some(catalog)
+        for continuation in waiting { continuation.resume(returning: catalog) }
+        waiting = []
+    }
+}
+
+/// A map whose markers are given, as MapKit makes none off the screen.
+private final class MarkerMapView: MKMapView {
+    var views: [ObjectIdentifier: MKAnnotationView] = [:]
+
+    override func view(for annotation: any MKAnnotation) -> MKAnnotationView? {
+        views[ObjectIdentifier(annotation)]
+    }
+}
+
 private actor CatalogStubAPI: ScooterAPIClient {
     enum Answer: Sendable {
         case served(Data, etag: String?)
@@ -788,22 +1125,27 @@ private actor CatalogStubAPI: ScooterAPIClient {
     }
 
     private let vehicles: [Scooter]
+    private let stations: [ScooterBikeStation]
+    private let delay: Duration?
     private var catalog: Answer
     private var scooterCalls = 0
     private var etags: [String?] = []
 
-    init(vehicles: [Scooter] = [], catalog: Answer = .failure) {
+    init(vehicles: [Scooter] = [], stations: [ScooterBikeStation] = [], catalog: Answer = .failure, delay: Duration? = nil) {
         self.vehicles = vehicles
+        self.stations = stations
         self.catalog = catalog
+        self.delay = delay
     }
 
     func scooters(bounds: GeoBounds, zoom: Int, minimumRange: Int, vehicles: ScooterVehicleChoice) async throws -> ScooterResponse {
         scooterCalls += 1
-        return ScooterResponse(vehicles: self.vehicles)
+        return ScooterResponse(vehicles: self.vehicles, stations: stations)
     }
 
     func liveCatalog(ifNoneMatch etag: String?) async throws -> ScooterLiveCatalogDownload? {
         etags.append(etag)
+        if let delay { try await Task.sleep(for: delay) }
         switch catalog {
         case let .served(data, etag): return ScooterLiveCatalogDownload(data: data, etag: etag)
         case .notModified: return nil

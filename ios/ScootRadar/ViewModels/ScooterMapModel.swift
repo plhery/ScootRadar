@@ -234,6 +234,43 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         providersDidChange()
     }
 
+    /// The brands of the answer that the catalog in use lacks, as one put on the map since this launch's was saved, are
+    /// taken from the website's at once (docs/live-catalog.md, "What the apps do with it"). Until it comes, and where it
+    /// doesn't have them, their vehicles are drawn in no colour, under a name made of the key.
+    private func learnBrands(of response: ScooterResponse, receivedAt: Date) {
+        let unknown = response.unknownBrands
+        guard !unknown.isEmpty, brandsTask == nil else { return }
+        brandsTask = Task { [weak self, brandCatalog] in
+            let catalog = await brandCatalog(unknown)
+            guard let self else { return }
+            brandsTask = nil
+            guard let catalog else { return }
+            ScooterCatalog.add(unknown, from: catalog)
+            let learned = Set(unknown.compactMap(ScooterProvider.init(rawValue:)))
+            guard !learned.isEmpty else { return }
+            // What the answer still shown says of when its apps' vehicles were seen left out the brand.
+            if lastSuccessAt == receivedAt {
+                lastSeenReports = response.lastSeenStatuses(receivedAt: receivedAt)
+                staleReports = response.staleProviderTimes(receivedAt: receivedAt)
+            }
+            setProviderSets(
+                scooters: enabledProviders(enabledProviders, adding: learned, disabledKey: Self.disabledProvidersKey),
+                bikes: enabledProviders(enabledBikeProviders, adding: learned, disabledKey: Self.disabledBikeProvidersKey)
+            )
+            brandsRevision += 1
+        }
+    }
+
+    /// A set of the filters with the brands learned, as at a launch that knows them, but for one app alone, scooters or
+    /// bikes, which stays alone; nil to leave it.
+    private func enabledProviders(
+        _ enabled: Set<ScooterProvider>, adding learned: Set<ScooterProvider>, disabledKey: String
+    ) -> Set<ScooterProvider>? {
+        let off = defaults.array(forKey: disabledKey) as? [String] ?? []
+        let added = learned.filter { !off.contains($0.rawValue) }
+        return enabled.count == 1 || added.isSubset(of: enabled) ? nil : enabled.union(added)
+    }
+
     private func providersDidChange() {
         rebuildMapStations()
         rebuildMapScooters()
@@ -654,6 +691,9 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     @ObservationIgnored private var rangeBeforeDrag: Int?
     @ObservationIgnored private var fetchTask: Task<Void, Never>?
     @ObservationIgnored private var refreshTimerTask: Task<Void, Never>?
+    @ObservationIgnored private var brandsTask: Task<Void, Never>?
+    /// The website's catalog where it has one of these brands (ScooterLiveCatalogUpdater.catalog(naming:)).
+    @ObservationIgnored private let brandCatalog: @MainActor (Set<String>) async -> ScooterCatalogSnapshot?
     @ObservationIgnored private var parkingExpiryTask: Task<Void, Never>?
     /// When the previous request finished, whatever its outcome.
     @ObservationIgnored private var lastAttemptAt: Date?
@@ -713,6 +753,9 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     private(set) var mapLastSeenScooters: [Scooter] = []
     private(set) var mapLastSeenClusters: [ScooterCluster] = []
     private(set) var mapLastSeenRevision = 0
+    /// Counts the times brands were learned while the map shows (learnBrands): the same vehicles then have another
+    /// name and colour, which the map's markers and the cards are drawn again for.
+    private(set) var brandsRevision = 0
     private(set) var visibleScooterCount = 0
     /// The faded scooters in view that pass the filters, counted apart from the others.
     private(set) var visibleLastSeenCount = 0
@@ -824,6 +867,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         start: ScooterMapStart = .switzerland,
         cityZoneCache: CityZoneCache? = nil,
         recentPlaceStore: RecentPlaceStore? = nil,
+        brandCatalog: @escaping @MainActor (Set<String>) async -> ScooterCatalogSnapshot? = ScooterLiveCatalogUpdater.catalog(naming:),
         builtInZones: @autoclosure @escaping () -> [CityRuleZone] = CityRuleZone.onMap
     ) {
         startCenter = start.center
@@ -834,6 +878,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         self.api = api
         cityZoneDownloads = CityZoneDownloads(api: api, cache: cityZoneCache, now: now)
         self.builtInZones = builtInZones
+        self.brandCatalog = brandCatalog
         self.directions = directions
         self.openInMaps = openInMaps
         self.iPhoneLanguages = iPhoneLanguages
@@ -2777,6 +2822,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
                 scheduleDataExpiry(response.meta, receivedAt: receivedAt, clockOffset: response.clockOffset)
                 expireParkingIfNeeded()
                 clearSelectionIfHidden()
+                learnBrands(of: response, receivedAt: receivedAt)
                 noteBikesAlone()
                 reviewAfterLoad()
             } catch is CancellationError {

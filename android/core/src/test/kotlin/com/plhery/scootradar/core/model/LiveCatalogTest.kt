@@ -4,9 +4,11 @@ import com.plhery.scootradar.core.api.ScooterAnalytics
 import com.plhery.scootradar.core.generated.ScooterProvider
 import com.plhery.scootradar.core.generated.ScooterProvider.Companion.Bolt
 import com.plhery.scootradar.core.generated.ScooterProvider.Companion.BoltHopp
+import com.plhery.scootradar.core.generated.ScooterProvider.Companion.Lime
 import com.plhery.scootradar.core.generated.ScooterProvider.Companion.Moin
 import com.plhery.scootradar.core.generated.rentalLinkPolicies
 import com.plhery.scootradar.core.model.LiveCatalogFixtures.TEST_KEY
+import com.plhery.scootradar.core.model.LiveCatalogFixtures.area
 import com.plhery.scootradar.core.model.LiveCatalogFixtures.array
 import com.plhery.scootradar.core.model.LiveCatalogFixtures.bundledTowns
 import com.plhery.scootradar.core.model.LiveCatalogFixtures.bytes
@@ -18,6 +20,7 @@ import com.plhery.scootradar.core.model.LiveCatalogFixtures.realBytes
 import com.plhery.scootradar.core.model.LiveCatalogFixtures.snapshot
 import com.plhery.scootradar.core.model.LiveCatalogFixtures.string
 import com.plhery.scootradar.core.model.LiveCatalogFixtures.swissArea
+import com.plhery.scootradar.core.model.LiveCatalogFixtures.testBox
 import com.plhery.scootradar.core.model.LiveCatalogFixtures.testBrand
 import com.plhery.scootradar.core.model.LiveCatalogFixtures.testViewport
 import com.plhery.scootradar.core.model.LiveCatalogFixtures.with
@@ -443,6 +446,78 @@ class LiveCatalogTest {
         val zzz = checkNotNull(ScooterProvider.fromRawValue(TEST_KEY))
         assertEquals(ScooterProvider.bundledSwiss + zzz, ScooterProvider.swissProviders)
         assertEquals(listOf(Bolt, zzz), ScooterProviderCoverage.swissProviders(testViewport))
+    }
+
+    // A brand the map meets
+
+    @Test
+    fun onlyTheBrandMetIsTakenFromAFileFetchedMeanwhile() {
+        val brand = testBrand.with("systemIds", obj("prefixes" to strings("lime_zed")))
+        val other = testBrand
+            .with("key", JsonPrimitive("zzz_other"))
+            .with("name", JsonPrimitive("Other"))
+            .with("systemIds", obj("prefixes" to strings("zzz_other")))
+        val file = withTestBrand(withTestBrand(brand = brand), other).let {
+            it.with("bikeAreas", JsonArray(it.array("bikeAreas") + listOf(area(TEST_KEY), area("zzz_other"))))
+                .with("matcherOrder", JsonArray(listOf(JsonPrimitive(TEST_KEY)) + (it.array("matcherOrder") - JsonPrimitive(TEST_KEY))))
+        }
+        val fetched = snapshot(file)
+        val testBounds = testBox.let { (south, west, north, east) -> GeoBounds(south = south, west = west, north = north, east = east) }
+        val bundled = LiveCatalogSession(null)
+        val session = checkNotNull(bundled.adding(setOf(TEST_KEY, "lime", "ghost"), fetched))
+
+        val zzz = checkNotNull(session.provider(TEST_KEY))
+        assertEquals("Zed Test", zzz.displayName)
+        assertEquals(bundled.providers + zzz, session.providers)
+        assertNull(session.provider("zzz_other"))
+        assertEquals(bundled.swissProviders, session.swissProviders)
+        assertEquals(bundled.rentalPolicies + (TEST_KEY to fetched.rentalPolicies[TEST_KEY]), session.rentalPolicies)
+        val before = bundled.catalogData
+        val data = session.catalogData
+        assertEquals(before.regionalSystems + (zzz to testBounds), data.regionalSystems)
+        assertEquals(before.bikeAreas + (zzz to testBounds), data.bikeAreas)
+        assertEquals(before.swissAreas.map(::operators), data.swissAreas.map(::operators))
+        assertSame("its town waits for the next launch", before.cities, data.cities)
+        assertEquals(before.countryCount, data.countryCount)
+        assertNull(session.snapshot)
+        // Its feed IDs are tried before Lime's, whose prefix they start with, as the file has them.
+        assertEquals(zzz, session.forSystemID("lime_zed_town"))
+        assertEquals(Lime, session.forSystemID("lime_zurich"))
+        assertNull(session.forSystemID("zzz_other_town"))
+
+        // The next brand met is added to the first.
+        val both = checkNotNull(session.adding(setOf("zzz_other"), fetched))
+        assertEquals(bundled.providers + zzz + both.provider("zzz_other"), both.providers)
+        assertEquals(zzz, both.forSystemID("lime_zed_town"))
+        assertEquals("zzz_other", both.forSystemID("zzz_other_town")?.rawValue)
+        assertEquals(before.regionalSystems.size + 2, both.catalogData.regionalSystems.size)
+
+        assertNull(bundled.adding(setOf("lime", "ghost"), fetched))
+        assertNull(session.adding(setOf(TEST_KEY), fetched))
+    }
+
+    private fun operators(area: SwissArea) = Triple(area.center, area.providers, area.bikes)
+
+    @Test
+    fun aSwissBrandMetIsAddedToItsTowns() {
+        val swiss = testBrand.with("switzerland", JsonPrimitive(true))
+        val file = withTestBrand(brand = swiss).first("swissAreas") { area ->
+            val town = area.jsonObject
+            val withBikes = town["bikes"]?.let { town.with("bikes", JsonArray(town.array("bikes") + JsonPrimitive(TEST_KEY))) } ?: town
+            withBikes.with("providers", JsonArray(town.array("providers") + JsonPrimitive(TEST_KEY)))
+        }
+        LiveCatalog.installForTesting(null)
+        val before = CatalogData.value
+        LiveCatalog.add(setOf(TEST_KEY), snapshot(file))
+
+        val zzz = checkNotNull(ScooterProvider.fromRawValue(TEST_KEY))
+        assertEquals(ScooterProvider.bundledSwiss + zzz, ScooterProvider.swissProviders)
+        val town = CatalogData.value.swissAreas.first()
+        assertEquals(before.swissAreas.first().providers + zzz, town.providers)
+        assertEquals(before.swissAreas.first().bikes?.plus(zzz), town.bikes)
+        assertEquals(before.swissAreas.drop(1).map(::operators), CatalogData.value.swissAreas.drop(1).map(::operators))
+        assertNull(LiveCatalog.installedRevision)
+        assertEquals("live", ScooterAnalytics.providerKind(TEST_KEY))
     }
 
     @Test

@@ -54,7 +54,10 @@ class ScooterMapViewModel(
     now: () -> Instant = Instant::now,
     /** Where the cities' zones the app downloads are kept. */
     cityZoneCache: CityZoneCache? = container.cityZoneCache,
-    /** What asks for the live catalog, from [api], as the screen starts and comes back: none in a JVM test's app. */
+    /**
+     * What asks for the live catalog, from [api], as the screen starts and comes back, and as the map meets a brand the
+     * app doesn't know: none in a JVM test's app.
+     */
     private val liveCatalog: LiveCatalogUpdater? = container.liveCatalog,
     /** What the screen keeps through the end of the process: `@SceneStorage("panelCollapsed")`. */
     savedState: SavedStateHandle,
@@ -101,6 +104,7 @@ class ScooterMapViewModel(
         start = container.start,
         debug = BuildConfig.DEBUG,
         cityZoneCache = cityZoneCache,
+        learnBrands = { keys -> liveCatalog?.learn(keys, api) },
         now = now,
     )
 

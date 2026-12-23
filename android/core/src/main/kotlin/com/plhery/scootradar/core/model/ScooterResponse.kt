@@ -73,7 +73,19 @@ data class ScooterResponse(
     val clockOffset: Double = 0.0,
     /** Set when these are scooters the Worker kept, given while the server behind it is down. */
     val maintenance: ScooterMaintenance? = null,
-)
+) {
+    /** The brands with something on the map in this answer that the catalog in use lacks, by key. */
+    val unknownBrands: Set<String>
+        get() {
+            val keys = LinkedHashSet<String>()
+            vehicles.mapTo(keys) { it.provider }
+            lastSeenVehicles.mapTo(keys) { it.provider }
+            for (cluster in clusters + lastSeenClusters) keys += cluster.providers.keys
+            stations.mapTo(keys) { it.provider }
+            parking.mapTo(keys) { it.provider }
+            return keys.filterTo(LinkedHashSet()) { ScooterProvider.fromRawValue(it) == null }
+        }
+}
 
 /** Of an app among the faded scooters, as the server says it (response.lastSeen.providers). */
 data class ScooterLastSeenProvider(
@@ -293,8 +305,8 @@ val ScooterAPIResponsePayload.model: ScooterResponse
 
 /**
  * The name of a brand this app doesn't know, out of its key, each word with its first letter in upper case and the rest
- * in lower case: "Velo Star" for "velo_star". One put on the map since the catalog in use was saved, until the next
- * launch, which uses the one fetched meanwhile (docs/live-catalog.md).
+ * in lower case: "Velo Star" for "velo_star". One put on the map since the catalog in use was saved, until the
+ * website's comes, a moment later (docs/live-catalog.md).
  */
 fun unknownBrandName(key: String): String = key.replace('_', ' ').capitalized
 

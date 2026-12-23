@@ -471,6 +471,22 @@ class ScooterMarkerScene(
     var destination: MapDestination? = null
         private set
 
+    /** How many times brands were learned while the map shows, as last drawn ([applyBrands]). */
+    private var appliedBrands = 0
+
+    /**
+     * Brands learned while the map shows, [revision] times (ScooterMapController.brandsRevision): the same scooters,
+     * groups, bays and stations have their colour, initials and name from now on, and are drawn again.
+     */
+    fun applyBrands(revision: Int) {
+        if (revision == appliedBrands) return
+        appliedBrands = revision
+        reconciledLastSeenRevision = null
+        markersVersion += 1
+        pillsVersion += 1
+        lastSeenVersion += 1
+    }
+
     fun applyDestination(destination: MapDestination?) {
         if (destination == this.destination) return
         this.destination = destination
@@ -597,6 +613,7 @@ class ScooterMarkerScene(
         val scaleStep: Int,
         val headingStep: Int,
         val language: ScooterLanguage,
+        val brands: Int,
     )
 
     /** The scooters of a revision: a mark kept for each scooter that stays, and a new one for each that comes. */
@@ -811,6 +828,7 @@ class ScooterMarkerScene(
             scaleStep = rounded(ln(metresPerPoint) / SCALE_STEP),
             headingStep = rounded(heading / 3),
             language = parent.language,
+            brands = appliedBrands,
         )
         if (inputs == appliedLook) return
         val previous = appliedLook

@@ -101,7 +101,8 @@ struct ScooterMapScreen: View {
                     lastSeenScooters: model.mapLastSeenScooters,
                     lastSeenClusters: model.mapLastSeenClusters,
                     lastSeenRevision: model.mapLastSeenRevision,
-                    lastSeenStatuses: model.lastSeenStatuses
+                    lastSeenStatuses: model.lastSeenStatuses,
+                    brandsRevision: model.brandsRevision
                 )
                 .ignoresSafeArea()
                 // The open search is over it: VoiceOver reads the search alone.

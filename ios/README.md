@@ -298,10 +298,12 @@ From 1.5.12 the brands, feed IDs, areas, towns and countries are those of the li
 catalog, `https://scootradar.com/catalog/v1.json` ([docs/live-catalog.md](../docs/live-catalog.md)),
 where a copy kept passes its checks: a brand or town added after the release shows
 without an update. The copy is read and checked once, as the app starts
-(`ScooterCatalog.current`), and never changes while it runs; the map asks for the
+(`ScooterCatalog.current`); the map asks for the
 file aside as it opens and comes to the front, at most every 6 hours and with the
 ETag of the copy kept, and keeps a new one that passes for the next launch
-(`Services/ScooterLiveCatalogUpdater.swift`). A brand the app is built with keeps
+(`Services/ScooterLiveCatalogUpdater.swift`). While the app runs, only a brand the
+map meets that it doesn't know is added (`ScooterCatalog.add`), from the file asked
+for at once. A brand the app is built with keeps
 its own name, colour, app and rental links; one the file adds is on in the filters.
 Prices are in the currency of the feed's tariff, where it supplies one. The backend loads
 feeds for the visible map area only.

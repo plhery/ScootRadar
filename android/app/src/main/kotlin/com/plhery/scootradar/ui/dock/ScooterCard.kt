@@ -139,7 +139,9 @@ internal fun ScooterCard(controller: ScooterMapController, scooter: Scooter) {
             CardStatusLine(controller, status, Modifier.padding(bottom = 10.dp))
         }
 
-        CardHeader(controller, scooter, content)
+        // The brand and what is said of it are given to the parts that show them: a brand learned while its card shows
+        // (ScooterMapController.brandsRevision) changes them, and the scooter not at all.
+        CardHeader(controller, scooter, scooter.providerInfo, content)
 
         if (content.figures.isNotEmpty()) {
             CardFigures(controller, scooter, content.figures, Modifier.padding(top = 14.dp))
@@ -174,7 +176,7 @@ internal fun ScooterCard(controller: ScooterMapController, scooter: Scooter) {
             // says so.
             val opens = scooter.opensRental
             DockActionRow(Modifier.padding(top = 12.dp), weights = if (opens) listOf(1.5f, 1f) else emptyList()) {
-                if (opens) OpenInButton(scooter)
+                if (opens) OpenInButton(scooter, openInTitle(scooter.operatorSite, scooter.providerName))
                 DirectionsButton(controller, target, directions, prominent = false)
             }
         }
@@ -186,7 +188,7 @@ internal fun ScooterCard(controller: ScooterMapController, scooter: Scooter) {
  * and the line under the name asks for the rider's location. The close button at the end.
  */
 @Composable
-private fun CardHeader(controller: ScooterMapController, scooter: Scooter, content: ScooterCardContent) {
+private fun CardHeader(controller: ScooterMapController, scooter: Scooter, provider: ScooterProvider?, content: ScooterCardContent) {
     val colors = scootColors
     val isLocating = controller.isLocating.collectAsState().value
     val hint = if (scooter.isBike) localized("center this bike on the map") else localized("center this scooter on the map")
@@ -199,13 +201,13 @@ private fun CardHeader(controller: ScooterMapController, scooter: Scooter, conte
                     horizontalArrangement = Arrangement.spacedBy(11.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    ProviderTile(scooter, Modifier.clearAndSetSemantics {})
+                    ProviderTile(provider, Modifier.clearAndSetSemantics {})
                     TitleBlock(scooter.providerName, Modifier.weight(1f, fill = false), kind = scooter.kindTitle) {
                         content.facts?.let { FactsLine(it) }
                     }
                 }
             } else {
-                ProviderTile(scooter, Modifier.plainButton(label = scooter.providerName, hint = hint, onClick = focus))
+                ProviderTile(provider, Modifier.plainButton(label = scooter.providerName, hint = hint, onClick = focus))
                 if (isLocating) {
                     TitleBlock(
                         scooter.providerName,
@@ -281,12 +283,8 @@ internal const val CARD_FACTS_TAG = "cardFacts"
 /**
  * The provider's colour with its initials, in the ink that reads on it: 40 points at the standard text size, growing
  * with the text as the body does up to 56, as the close button beside it does, its initials and corners in
- * proportion (ddd8e672).
+ * proportion (ddd8e672). A bike station's card shows it too.
  */
-@Composable
-private fun ProviderTile(scooter: Scooter, modifier: Modifier = Modifier) = ProviderTile(scooter.providerInfo, modifier)
-
-/** The provider's tile of a scooter's card, as a bike station's card shows it too. */
 @Composable
 internal fun ProviderTile(provider: ScooterProvider?, modifier: Modifier = Modifier) {
     val colors = scootColors
@@ -674,7 +672,7 @@ internal fun priceLabel(quote: RidePriceQuote): String {
  * app in the catalog to fall back on, is felt to fail rather than doing nothing.
  */
 @Composable
-private fun OpenInButton(scooter: Scooter) {
+private fun OpenInButton(scooter: Scooter, title: String) {
     val context = LocalContext.current
     val analytics = LocalAnalytics.current
     val haptics = LocalHapticFeedback.current
@@ -700,12 +698,13 @@ private fun OpenInButton(scooter: Scooter) {
             }
         },
     ) {
-        DockActionLabel(
-            stringFormat(localized(if (scooter.operatorSite == null) "Open in %@" else "Open %@’s website"), scooter.providerName),
-            if (scooter.isBike) Symbols.bicycleBold else Symbols.scooterBold,
-        )
+        DockActionLabel(title, if (scooter.isBike) Symbols.bicycleBold else Symbols.scooterBold)
     }
 }
+
+/** What the button of a scooter's or a station's card says: its app opens, or its [site] where it has no app. */
+internal fun openInTitle(site: String?, provider: String): String =
+    stringFormat(localized(if (site == null) "Open in %@" else "Open %@’s website"), provider)
 
 /**
  * Directions, Hide route or Open in Maps, as the walk stands ([control], which the card reads: given the same

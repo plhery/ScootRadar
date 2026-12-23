@@ -71,14 +71,20 @@ struct ScooterLiveCatalogStore: Sendable {
 }
 
 /// Asks the website for the live catalog, at most once every 6 hours, with the ETag of the copy kept, and keeps a new
-/// one that passes the checks for the next launch: the catalog in use (ScooterCatalog.current) never changes while
-/// the app runs. A failure is silent, and the next launch asks again; a new build asks at once (as Android's
-/// LiveCatalogUpdater).
+/// one that passes the checks for the next launch. A failure is silent, and the next launch asks again; a new build asks
+/// at once (as Android's LiveCatalogUpdater). A brand the map meets that the catalog in use lacks doesn't wait for
+/// either: the website is asked for it at once (`catalog(naming:)`), and the brand is added to the catalog in use
+/// (ScooterCatalog.add), which nothing else changes while the app runs.
 actor ScooterLiveCatalogUpdater {
     static let interval: TimeInterval = 6 * 60 * 60
+    /// For such a brand the website is asked again this long after its last answer, which didn't have it: the file goes
+    /// live with the website, which may be minutes after the brand's first vehicles.
+    static let brandInterval: TimeInterval = 10 * 60
+    /// And this long after an ask that failed.
+    static let brandRetry: TimeInterval = 60
 
     enum Outcome: Equatable, Sendable {
-        /// Asked less than 6 hours ago, or asking already.
+        /// Asked too short a while ago, or asking already.
         case notDue
         /// The copy kept is the one served (304).
         case notModified
@@ -98,9 +104,14 @@ actor ScooterLiveCatalogUpdater {
     private let store: ScooterLiveCatalogStore?
     private let build: String
     private let now: @Sendable () -> Date
-    private var asking = false
-    /// When this process last asked, whatever came of it.
+    /// The ask on its way, which those who want its file wait for.
+    private var underWay: Task<Outcome, Never>?
+    /// When this process last asked, whatever came of it, and whether that ask failed.
     private var askedAt: Date?
+    private var askFailed = false
+    /// The website's file as this process last read it, the copy kept since this launch installed the one before, while it
+    /// has a brand the catalog in use lacks.
+    private var fetched: ScooterCatalogSnapshot?
 
     /// The app's: the website, the copy in Application Support, the build number and the clock. Tests give their own.
     init(
@@ -118,7 +129,7 @@ actor ScooterLiveCatalogUpdater {
     /// Asks for the file unless this process asked less than 6 hours ago, or the website answered this build less than
     /// 6 hours ago. A clock set back before either asks again.
     func refreshIfDue() async -> Outcome {
-        guard let store, !asking else { return .notDue }
+        guard let store, underWay == nil else { return .notDue }
         let time = now()
         // This process waits 6 hours after any ask, whatever came of it.
         if let askedAt, askedAt <= time, time.timeIntervalSince(askedAt) < Self.interval { return .notDue }
@@ -127,9 +138,44 @@ actor ScooterLiveCatalogUpdater {
            time.timeIntervalSince(last.date) < Self.interval {
             return .notDue
         }
+        return await ask(at: time, store: store)
+    }
+
+    /// The website's catalog where it has one of the brands `keys`, which the catalog in use lacks, and what came of
+    /// asking for it: the file this process has read, or the one on its way, if it has one; or else the website is asked
+    /// now, however long ago it answered, but for `brandInterval`.
+    func catalog(naming keys: Set<String>) async -> (catalog: ScooterCatalogSnapshot?, outcome: Outcome) {
+        if let underWay { _ = await underWay.value }
+        if let catalog = fetched(naming: keys) { return (catalog, .notDue) }
+        let time = now()
+        guard let store, underWay == nil else { return (nil, .notDue) }
+        if let askedAt, askedAt <= time,
+           time.timeIntervalSince(askedAt) < (askFailed ? Self.brandRetry : Self.brandInterval) {
+            return (nil, .notDue)
+        }
+        let outcome = await ask(at: time, store: store)
+        return (fetched(naming: keys), outcome)
+    }
+
+    private func fetched(naming keys: Set<String>) -> ScooterCatalogSnapshot? {
+        fetched.flatMap { catalog in keys.contains { catalog.details[$0] != nil } ? catalog : nil }
+    }
+
+    private func ask(at time: Date, store: ScooterLiveCatalogStore) async -> Outcome {
         askedAt = time
-        asking = true
-        defer { asking = false }
+        let task = Task { await fetch(at: time, store: store) }
+        underWay = task
+        return await task.value
+    }
+
+    private func fetch(at time: Date, store: ScooterLiveCatalogStore) async -> Outcome {
+        let outcome = await download(at: time, store: store)
+        askFailed = outcome == .failed
+        underWay = nil
+        return outcome
+    }
+
+    private func download(at time: Date, store: ScooterLiveCatalogStore) async -> Outcome {
         let answered = ScooterLiveCatalogStore.Attempt(date: time, build: build)
 
         let saved = store.read()
@@ -155,6 +201,8 @@ actor ScooterLiveCatalogUpdater {
             store.noteAttempt(answered)
             return .invalid
         }
+        let known = ScooterCatalog.current.details
+        fetched = snapshot.liveProviders.contains { known[$0.rawValue] == nil } ? snapshot : nil
         do {
             try store.save(download.data, etag: download.etag)
         } catch {
@@ -178,14 +226,27 @@ actor ScooterLiveCatalogUpdater {
         }
     }
 
-    /// As the map opens and comes back to the front: aside, never in tests or previews.
+    /// Tests and previews never ask the website.
+    private static var asksTheWebsite: Bool {
+        !ScooterCatalog.runningTests && ProcessInfo.processInfo.environment["XCODE_RUNNING_FOR_PREVIEWS"] != "1"
+    }
+
+    /// As the map opens and comes back to the front: aside.
     @MainActor
     static func refreshInBackground() {
-        guard !ScooterCatalog.runningTests,
-              ProcessInfo.processInfo.environment["XCODE_RUNNING_FOR_PREVIEWS"] != "1" else { return }
+        guard asksTheWebsite else { return }
         Task.detached(priority: .utility) {
             let outcome = await shared.refreshIfDue()
             await report(outcome)
         }
+    }
+
+    /// As the map meets brands the catalog in use lacks (ScooterMapModel.learnBrands): the website's, where it has one.
+    @MainActor
+    static func catalog(naming keys: Set<String>) async -> ScooterCatalogSnapshot? {
+        guard asksTheWebsite else { return nil }
+        let answer = await shared.catalog(naming: keys)
+        report(answer.outcome)
+        return answer.catalog
     }
 }

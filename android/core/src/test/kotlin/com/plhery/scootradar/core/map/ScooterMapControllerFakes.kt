@@ -399,6 +399,7 @@ internal fun TestScope.makeController(
     catalog: ScooterCatalog = TestCatalog.catalog,
     debug: Boolean = false,
     cityZoneFiles: CoroutineContext = Dispatchers.IO,
+    learnBrands: suspend (Set<String>) -> Unit = {},
     providersOfEarlierBuilds: Set<String> = ScooterMapController.PROVIDERS_TO_BUILD_10,
 ): ScooterMapController {
     val scheduler = testScheduler
@@ -426,6 +427,7 @@ internal fun TestScope.makeController(
         catalog = catalog,
         debug = debug,
         cityZoneFiles = cityZoneFiles,
+        learnBrands = learnBrands,
         providersOfEarlierBuilds = providersOfEarlierBuilds,
     )
 }

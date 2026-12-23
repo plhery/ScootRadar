@@ -1840,6 +1840,8 @@ private struct ScooterCard: View {
     @State private var failedOpens = 0
 
     var body: some View {
+        // Its brand may be learned while the card is open: the same scooter, with another name, colour and button.
+        let _ = model.brandsRevision
         let content = model.cardContent(for: scooter)
 
         VStack(alignment: .leading, spacing: 0) {
@@ -2341,6 +2343,8 @@ private struct ParkingBayCard: View {
     @ScaledMetric(relativeTo: .body) private var badgeSide: CGFloat = 48
 
     var body: some View {
+        // As on the scooter's card.
+        let _ = model.brandsRevision
         VStack(alignment: .leading, spacing: 10) {
             CardStatusLine(model: model)
 
@@ -2436,6 +2440,9 @@ private struct StationCard: View {
     @State private var failedOpens = 0
 
     var body: some View {
+        // As on the scooter's card.
+        let _ = model.brandsRevision
+
         VStack(alignment: .leading, spacing: 0) {
             if model.cardStatus != nil {
                 CardStatusLine(model: model)

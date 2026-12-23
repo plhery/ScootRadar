@@ -32,7 +32,6 @@ import com.plhery.scootradar.core.model.ScooterBikeStation
 import com.plhery.scootradar.core.model.ScooterDirectionsControl
 import com.plhery.scootradar.core.model.ScooterWalkTarget
 import com.plhery.scootradar.core.model.localized
-import com.plhery.scootradar.core.model.stringFormat
 import com.plhery.scootradar.ui.LocalAnalytics
 import com.plhery.scootradar.ui.rememberControllerChanges
 import com.plhery.scootradar.ui.theme.SquircleShape
@@ -104,7 +103,7 @@ internal fun StationCard(controller: ScooterMapController, station: ScooterBikeS
         val walks = directions != ScooterDirectionsControl.None
         if (opens || walks) {
             DockActionRow(Modifier.padding(top = 12.dp), weights = if (opens && walks) listOf(1.5f, 1f) else emptyList()) {
-                if (opens) StationOpenInButton(station)
+                if (opens) StationOpenInButton(station, openInTitle(station.operatorSite, station.providerName))
                 if (walks) DirectionsButton(controller, target, directions, prominent = !opens)
             }
         }
@@ -139,7 +138,7 @@ private fun StationClosedNotice(modifier: Modifier = Modifier) {
  * operator's app, as a scooter's card falls back to it, or its site where it has no app, which the button says. A tap that opened nothing is felt to fail.
  */
 @Composable
-private fun StationOpenInButton(station: ScooterBikeStation) {
+private fun StationOpenInButton(station: ScooterBikeStation, title: String) {
     val context = LocalContext.current
     val analytics = LocalAnalytics.current
     val haptics = LocalHapticFeedback.current
@@ -164,9 +163,6 @@ private fun StationOpenInButton(station: ScooterBikeStation) {
             }
         },
     ) {
-        DockActionLabel(
-            stringFormat(localized(if (station.operatorSite == null) "Open in %@" else "Open %@’s website"), station.providerName),
-            Symbols.bicycleBold,
-        )
+        DockActionLabel(title, Symbols.bicycleBold)
     }
 }

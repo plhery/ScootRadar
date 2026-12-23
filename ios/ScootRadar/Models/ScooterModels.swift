@@ -1219,6 +1219,17 @@ struct ScooterResponse: Sendable {
         self.maintenance = maintenance
     }
 
+    /// The brands with something on the map in this answer that the catalog in use lacks, by key.
+    var unknownBrands: Set<String> {
+        var keys = Set(vehicles.map(\.provider))
+        keys.formUnion(lastSeenVehicles.map(\.provider))
+        for cluster in clusters + lastSeenClusters { keys.formUnion(cluster.providers.keys) }
+        keys.formUnion(stations.map(\.provider))
+        keys.formUnion(parking.map(\.provider))
+        let known = ScooterCatalog.current.details
+        return keys.filter { known[$0] == nil }
+    }
+
     /// Each app's among the faded scooters, on this device's clock and never later than `receivedAt`.
     /// A server that does not say gives the oldest time of them all (meta.lastSeenAt) to each app among
     /// them, the faded groups' included, updating while it is refreshing.

@@ -123,6 +123,8 @@ class TestControllers {
         catalog: ScooterCatalog = TestCatalog.catalog,
         /** Where the controller's events go; none unless a test reads them. */
         analytics: ScooterAnalytics? = null,
+        /** What a brand the app doesn't know is learned from; nothing unless a test has it. */
+        learnBrands: suspend (Set<String>) -> Unit = {},
     ): ScooterMapController = ScooterMapController(
         api = api,
         locationManager = locationManager,
@@ -137,6 +139,7 @@ class TestControllers {
         catalog = catalog,
         // The cities' zones are read on the scheduler too.
         cityZoneFiles = StandardTestDispatcher(scheduler),
+        learnBrands = learnBrands,
     )
 
     /** What the controllers made with `clock` read as the time: the clock, or the scheduler's. */
