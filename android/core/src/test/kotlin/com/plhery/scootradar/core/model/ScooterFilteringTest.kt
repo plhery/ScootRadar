@@ -860,6 +860,26 @@ class ScooterFilteringTest {
         assertEquals("5 km or more", plainSpaces(ScooterRangeFilter.spokenValue(5_000, swiss)))
     }
 
+    /**
+     * A language chosen in the app's settings writes its own digits: "Afficher 1 288 trottinettes", never the "1’288"
+     * of the English the app was opened in (review of 23 December 2026).
+     */
+    @Test
+    fun theCountsAreWrittenAsTheLanguageShownWritesThem() {
+        ScooterLanguage.launchLocale = { Locale.forLanguageTag("en-CH") }
+        ScooterLanguage.current = ScooterLanguage.Fr
+        val shown = stringFormat("%lld", 1_288L, locale = ScooterLanguage.current.locale)
+        assertNotEquals(stringFormat("%lld", 1_288L, locale = ScooterLanguage.launchLocale()), shown)
+
+        for (kinds in ScooterVehicleKinds.entries) {
+            val title = ScooterFiltering.showResultsTitle(1_288, kinds)
+            assertTrue(title, title.contains(shown))
+        }
+        val summary = ScooterFilterSummary(hiddenCount = 1_288, providers = emptyList())
+        assertTrue(summary.title, summary.title.contains(shown))
+        assertTrue(summary.showAllTitle, summary.showAllTitle.contains(shown))
+    }
+
     /** After the providers: "Lime only · range 5 km or more", and with a capital alone. */
     @Test
     fun filterSummaryDescribesAMinimumRange() {

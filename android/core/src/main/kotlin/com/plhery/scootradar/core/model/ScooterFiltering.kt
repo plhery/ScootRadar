@@ -113,7 +113,7 @@ object ScooterFiltering {
      * Nothing to show has its own sentence, because French counts it in the singular: "Afficher 0 trottinette".
      */
     fun showResultsTitle(count: Int, kinds: ScooterVehicleKinds = ScooterVehicleKinds.Scooters): String {
-        val locale = ScooterLanguage.launchLocale()
+        val locale = ScooterLanguage.current.locale
         return when (kinds) {
             ScooterVehicleKinds.Scooters -> when (count) {
                 1 -> localized("Show 1 scooter")
@@ -654,7 +654,7 @@ data class ScooterFilterSummary(
             val line = parts.joinToString(" · ")
             if (line.isEmpty()) return line
             // The range part starts in lower case because it usually follows the providers.
-            val locale = ScooterLanguage.launchLocale()
+            val locale = ScooterLanguage.current.locale
             val first = BreakIterator.getCharacterInstance(locale).apply { setText(line) }.next()
             return line.substring(0, first).uppercase(locale) + line.substring(first)
         }
@@ -663,6 +663,6 @@ data class ScooterFilterSummary(
     val showAllTitle: String
         get() {
             if (hiddenCount == null || hiddenCount <= 0) return localized("Show all")
-            return stringFormat(localized("Show all %lld"), hiddenCount.toLong(), locale = ScooterLanguage.launchLocale())
+            return stringFormat(localized("Show all %lld"), hiddenCount.toLong(), locale = ScooterLanguage.current.locale)
         }
 }
