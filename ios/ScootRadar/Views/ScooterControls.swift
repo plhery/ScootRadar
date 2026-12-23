@@ -2791,7 +2791,7 @@ struct ScooterFilterSheet: View {
 
             // Every bike passes, whatever the minimum.
             if model.vehicleChoice == .both {
-                Text("The range applies to scooters only.")
+                Text(String(localized: "The range applies to scooters only."))
                     .font(.footnote)
                     .foregroundStyle(ScooterPalette.secondaryText)
                     .fixedSize(horizontal: false, vertical: true)
