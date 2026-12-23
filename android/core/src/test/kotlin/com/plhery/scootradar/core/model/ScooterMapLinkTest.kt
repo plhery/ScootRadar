@@ -92,7 +92,7 @@ class ScooterMapLinkTest {
         )
         assertEquals(ScooterVehicleKinds.Scooters, link("https://scootradar.com/map?vehicles=scooter")?.vehicleKinds)
         // The comma as the site's address writes it or encoded, either order, any case, spaces and empty kinds left out.
-        for (value in listOf("scooter,bike", "scooter%2Cbike", "bike,scooter", "Bike%2C%20SCOOTER", "scooter,bike,", "bike,,bike,scooter")) {
+        for (value in listOf("scooter,bike", "scooter%2Cbike", "bike,scooter", "Bike%2C%20SCOOTER", "scooter,+bike", "scooter,bike,", "bike,,bike,scooter")) {
             assertEquals(value, ScooterVehicleKinds.Both, link("https://scootradar.com/map?vehicles=$value")?.vehicleKinds)
         }
         assertEquals(ScooterVehicleKinds.Both, ScooterMapLink("https://scootradar.com/map?vehicles=scooter, bike")?.vehicleKinds)

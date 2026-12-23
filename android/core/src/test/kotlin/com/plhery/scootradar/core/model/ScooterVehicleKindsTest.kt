@@ -116,7 +116,7 @@ class ScooterVehicleKindsTest {
         assertTrue(cargoBike.isPedalBike)
         assertEquals("Cargo bike", cargoBike.kindTitle)
         assertEquals("Lime cargo bike", vehicleName(cargoBike))
-        assertEquals("Pedal bike", ScooterCardContent(scooter = cargoBike, metres = 400.0, quote = null, locale = metric).facts)
+        assertEquals("Pedal bike", ScooterCardContent(scooter = cargoBike, metres = 400.0, quote = null, locale = metric).figures.last().label)
 
         // Absent or false, it is the bike it was.
         for (cargo in listOf(null, false)) {
@@ -232,12 +232,20 @@ class ScooterVehicleKindsTest {
     @Test
     fun aBikesCard() {
         val pedal = ScooterCardContent(scooter = vehicle(id = "p", type = "bike"), metres = 400.0, quote = null, locale = metric)
-        assertEquals(listOf(ScooterCardFigure.Kind.Walk, ScooterCardFigure.Kind.Distance), pedal.figures.map { it.kind })
-        assertEquals("Pedal bike", pedal.facts)
+        assertEquals(
+            listOf(ScooterCardFigure.Kind.Walk, ScooterCardFigure.Kind.Distance, ScooterCardFigure.Kind.Pedal),
+            pedal.figures.map { it.kind },
+        )
+        assertEquals("Pedal bike", pedal.figures.last().label)
+        assertNull(pedal.facts)
         assertEquals("Price shown in the Lime app", pedal.note)
 
-        // Without an origin the line under the name asks for the rider's location: a figure says it is pedalled.
+        // It takes the battery's cell, before a range, which joins the line under the name.
         val ranged = vehicle(id = "r", type = "bike", rangeMeters = 39_000)
+        val near = ScooterCardContent(scooter = ranged, metres = 400.0, quote = null, locale = metric)
+        assertEquals(ScooterCardFigure.Kind.Pedal, near.figures.last().kind)
+        assertEquals("${Scooter.formattedLength(39_000.0, metric)} range", near.facts)
+
         val alone = ScooterCardContent(scooter = ranged, metres = null, quote = null, locale = metric)
         assertEquals(listOf(ScooterCardFigure.Kind.Pedal, ScooterCardFigure.Kind.Range), alone.figures.map { it.kind })
         assertEquals("Pedal bike", alone.figures.first().label)

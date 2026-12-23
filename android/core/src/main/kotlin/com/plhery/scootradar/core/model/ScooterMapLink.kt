@@ -136,9 +136,10 @@ data class ScooterMapLink(
         /**
          * vehicles= as the web reads it (vehicleMode.ts, parseVehicleMode): scooter, bike or both, "scooter,bike" in
          * either order, each kind in any case and trimmed; null for a value that names no kind, or one it does not know.
+         * URLSearchParams reads a "+" as a space.
          */
         fun vehicleKinds(text: String): ScooterVehicleKinds? {
-            val kinds = text.split(",").map { it.trim().lowercase(Locale.ROOT) }.filter { it.isNotEmpty() }
+            val kinds = text.replace('+', ' ').split(",").map { it.trim().lowercase(Locale.ROOT) }.filter { it.isNotEmpty() }
             if (kinds.isEmpty() || kinds.any { it != "scooter" && it != "bike" }) return null
             return when {
                 "bike" !in kinds -> ScooterVehicleKinds.Scooters

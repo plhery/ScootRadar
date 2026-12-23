@@ -1968,6 +1968,16 @@ class ScooterMapController(
     internal val answerIsForKindsShown: Boolean
         get() = queryKinds?.let { it == vehicleKinds.value } ?: true
 
+    /**
+     * Whether what the answer on the map says of the apps not shown here (meta.unsupported, departed, onBreak, notYet)
+     * is said of the view: the answer was asked for with scooters, and its box meets the view, so that they stay while
+     * the answer for a view moved a little is on its way, and go once the map is in another town, as on the iPhone.
+     * Bird's 👋 of Zürich stood in Basel, where Bird rents scooters, until Basel's answer came, or for as long as the
+     * phone was offline.
+     */
+    internal val answerNamesAppsOfView: Boolean
+        get() = queryKinds?.includesScooters == true && queryBounds?.intersects(viewport.value) == true
+
     private val shownClusters: List<ScooterCluster> get() = if (answerIsForKindsShown) clusters.value else emptyList()
     private val shownLastSeenClusters: List<ScooterCluster>
         get() = if (answerIsForKindsShown) lastSeenClusters.value else emptyList()
@@ -2097,17 +2107,23 @@ class ScooterMapController(
     internal val representedVehicleCount: Int
         get() = vehicles.value.size + clusters.value.sumOf { it.count }
 
+    /**
+     * A station's card closes as a bay's does: out of view, further out than its sign, its provider switched off, or
+     * with scooters alone; the station walked to stays.
+     */
+    internal fun clearStationIfHidden() {
+        val selectedStationID = selectedStationID.value
+        if (selectedStationID != null && mapStations.none { it.id == selectedStationID }) {
+            setSelectedStationID(null)
+        }
+    }
+
     private fun clearSelectionIfHidden() {
         val selectedParkingID = selectedParkingID.value
         if (selectedParkingID != null && mapParking.none { it.id == selectedParkingID }) {
             setSelectedParkingID(null)
         }
-        // A station's card closes as a bay's does: out of view, further out than its sign, its provider switched off,
-        // or with scooters alone; the station walked to stays.
-        val selectedStationID = selectedStationID.value
-        if (selectedStationID != null && mapStations.none { it.id == selectedStationID }) {
-            setSelectedStationID(null)
-        }
+        clearStationIfHidden()
 
         // The scooter walked to stays selected wherever the map goes.
         val selectedScooter = selectedScooter ?: return

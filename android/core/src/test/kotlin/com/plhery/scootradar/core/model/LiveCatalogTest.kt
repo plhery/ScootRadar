@@ -99,6 +99,18 @@ class LiveCatalogTest {
         assertEquals(built, ids.associateWith { ScooterProvider.forSystemID(it) })
     }
 
+    /** Map & data credits closed the app: URI refuses the address as the page is drawn. */
+    @Test
+    fun aCreditWhoseAddressDoesNotReadIsLeftOutOfTheList() {
+        val countries = real.getValue("countries").jsonObject
+        val credit = JsonObject(mapOf("title" to JsonPrimitive("Zed Test"), "url" to JsonPrimitive("https://zzz.example/a b|c")))
+        val file = real.with("countries", countries.with("credits", JsonArray(listOf(credit) + countries.array("credits"))))
+        val sources = ScooterCreditsList.sources
+        LiveCatalog.installForTesting(snapshot(file))
+        assertTrue(ScooterCountryCatalog.credits.any { it.first == "Zed Test" })
+        assertEquals(sources, ScooterCreditsList.sources)
+    }
+
     @Test
     fun theRevisionIsTheFirstSixteenHexDigitsOfTheRestsDigest() {
         assertTrue(Regex("[0-9a-f]{16}").matches(real.string("revision")))

@@ -1,5 +1,6 @@
 package com.plhery.scootradar.core.map
 
+import com.plhery.scootradar.core.api.ScooterAPIError
 import com.plhery.scootradar.core.api.ScooterAPIJson
 import com.plhery.scootradar.core.generated.ScooterAPIResponsePayload
 import com.plhery.scootradar.core.generated.ScooterProvider.Companion.Bird
@@ -20,6 +21,7 @@ import com.plhery.scootradar.core.model.ScooterProviderAway
 import com.plhery.scootradar.core.model.ScooterProviderAway.Departed
 import com.plhery.scootradar.core.model.ScooterProviderAway.OnBreak
 import com.plhery.scootradar.core.model.ScooterProviderHealth
+import com.plhery.scootradar.core.model.ScooterNotYetBrand
 import com.plhery.scootradar.core.model.ScooterResponse
 import com.plhery.scootradar.core.model.ScooterResponseMetadata
 import com.plhery.scootradar.core.model.ScooterVehicleKinds
@@ -280,6 +282,55 @@ class ScooterAwayProvidersTest {
         // The same answer from a server before meta.departed: the town is outside the coverage, as before.
         val before = loaded(ScooterResponse(vehicles = emptyList(), meta = meta()), dallas)
         assertTrue(before.dock is ScooterDockContent.OutsideCoverage)
+    }
+
+    /**
+     * What the answer says of a town goes with the map to another: Bird's 👋 of Dallas stood in Zürich, where Bird rents
+     * scooters, until Zürich's answer came, and with the phone offline for as long as none did.
+     */
+    @Test
+    fun whatIsSaidOfATownIsNotSaidOfTheNextWhileItsAnswerIsOnItsWay() = runTest {
+        val answer = ScooterResponse(
+            vehicles = emptyList(),
+            meta = ScooterResponseMetadata(
+                partial = false,
+                failedSources = emptyList(),
+                unsupported = listOf("ryde"),
+                departed = listOf(birdDallas),
+                notYet = listOf(ScooterNotYetBrand(id = "trott", name = "Trott'")),
+            ),
+        )
+        val api = StubScooterAPI(answer)
+        val model = makeController(api)
+        model.updateViewport(dallas, zoom = 16)
+        assertTrue(waitUntil { api.calls == 1 && model.lastUpdated.value != null && !model.isLoading.value })
+
+        // The map moved a little: still said, while the answer for the view is on its way.
+        api.setFailure(ScooterAPIError.Offline())
+        model.updateViewport(dallas.copy(center = GeoPoint(32.7767 + 0.009, -96.7970)), zoom = 16)
+        assertFalse(model.viewportIsLoaded)
+        assertEquals(listOf(birdDallas), model.awayProviders)
+        assertEquals(listOf(Ryde), model.unsupportedProviders)
+        assertEquals(listOf("trott"), model.notYetBrands.map { it.id })
+
+        // In Zürich, Bird is one of the providers, with nothing said of the other town's.
+        fun saysNothingOfDallas() {
+            assertEquals(emptyList<ScooterProviderAway>(), model.awayProviders)
+            assertTrue(model.unsupportedProviders.isEmpty())
+            assertTrue(model.notYetBrands.isEmpty())
+            assertTrue(Bird in model.availableProviders)
+            assertTrue(model.dockChips.none { it.away != null || it.isUnsupported })
+            assertTrue(model.dockNotices.none { it is ScooterDockNotice.Departed || it is ScooterDockNotice.Unsupported })
+        }
+        model.updateViewport(zurich, zoom = 16)
+        saysNothingOfDallas()
+        assertTrue(waitUntil { model.loadIssue.value != null && !model.isLoading.value })
+        saysNothingOfDallas()
+
+        // Where no provider operates, the closest cities, at once.
+        model.updateViewport(MapRegion(GeoPoint(46.7741, 8.1558), latitudeDelta = 0.01, longitudeDelta = 0.01), zoom = 16)
+        assertTrue(model.dockChips.isEmpty())
+        assertTrue(model.dockNotices.none { it is ScooterDockNotice.Departed || it is ScooterDockNotice.Unsupported })
     }
 
     @Test

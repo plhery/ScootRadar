@@ -96,6 +96,23 @@ class ScooterBikesAloneTest {
         assertEquals(2, model.mapParking.size)
     }
 
+    /**
+     * Bikes chosen, with no range and every app on, are what was asked for, not a filter that hides vehicles: an answer
+     * cut short, which cannot say how many there are, with none in view is "No bikes here", not "No bikes match your
+     * filters", whose Show all changed nothing. The badge and Reset still count them.
+     */
+    @Test
+    fun theKindsChosenHideNothing() = runTest {
+        val cut = ScooterResponseMetadata(partial = false, failedSources = emptyList(), truncated = true, totalVehicles = 4_000)
+        for (kinds in listOf(Bikes, Both)) {
+            val model = opened(StubScooterAPI(ScooterResponse(vehicles = emptyList(), meta = cut)), berlin, zoom = 17, kinds = kinds)
+            assertEquals(0, (model.dock as ScooterDockContent.Summary).summary.count)
+            assertTrue(model.hasActiveFilters)
+            model.toggle(Lime)
+            assertTrue("${model.dock}", model.dock is ScooterDockContent.FiltersHideEverything)
+        }
+    }
+
     /** The card of a bay closes as its app leaves the map. */
     @Test
     fun theOpenCardOfABayThatLeavesTheMapCloses() = runTest {

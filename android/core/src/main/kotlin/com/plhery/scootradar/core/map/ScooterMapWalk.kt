@@ -474,6 +474,9 @@ private fun ScooterMapController.cancelRouteRequest() {
 internal fun ScooterMapController.walkDidChange(old: ScooterWalk?) {
     // A docked bike's station walked to stays drawn, and its bikes counted on it.
     if (old?.heldScooter != walk.value?.heldScooter || old?.heldStation != walk.value?.heldStation) rebuildMapScooters()
+    // The walk over, a station out of the signs drawn closes its card, as one that leaves them does: chosen on, out of
+    // sight, it took the first Back.
+    if (old?.heldStation?.id != walk.value?.heldStation?.id) clearStationIfHidden()
     val filter = if (walk.value?.isUnderway == true && walk.value?.origin == ScooterWalkOrigin.Rider) {
         ScooterMapController.WALKING_DISTANCE_FILTER
     } else {

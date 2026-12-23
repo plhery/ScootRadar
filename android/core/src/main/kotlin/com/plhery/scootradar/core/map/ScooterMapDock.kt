@@ -236,11 +236,11 @@ val ScooterMapController.availableProviders: List<ScooterProvider>
  * latest answer names (meta.unsupported), as Ryde in Umeå since 14 December 2026, of the providers this build knows.
  * They are none of the Filters' providers: never counted, toggled, enabled or down, and "All" is all without them. A
  * provider with a vehicle in view after all is shown as any other. None with bikes alone, for which the server names
- * none.
+ * none, and none of an answer for another place ([ScooterMapController.answerNamesAppsOfView]).
  */
 val ScooterMapController.unsupportedProviders: List<ScooterProvider>
     get() {
-        if (!vehicleKinds.value.includesScooters) return emptyList()
+        if (!vehicleKinds.value.includesScooters || !answerNamesAppsOfView) return emptyList()
         val named = responseMetadata.value?.unsupported.orEmpty()
         if (named.isEmpty()) return emptyList()
         val providers = named.mapNotNullTo(HashSet()) { ScooterProvider.fromRawValue(it) }
@@ -253,11 +253,12 @@ val ScooterMapController.unsupportedProviders: List<ScooterProvider>
  * 2026, then those that have put their scooters away for the season there (meta.onBreak), each once, as on the
  * website (providersAway in dockModel.ts): those of the latest answer this build knows, but none with scooters in view,
  * counted or faded, whatever the filters hide, which is listed as any other. They are none of the Filters' providers:
- * never counted, toggled, enabled or down, and "All" is all without them. None with bikes alone: scooters' alone.
+ * never counted, toggled, enabled or down, and "All" is all without them. None with bikes alone: scooters' alone; and
+ * none of an answer for another place ([ScooterMapController.answerNamesAppsOfView]).
  */
 val ScooterMapController.awayProviders: List<ScooterProviderAway>
     get() {
-        if (!vehicleKinds.value.includesScooters) return emptyList()
+        if (!vehicleKinds.value.includesScooters || !answerNamesAppsOfView) return emptyList()
         val metadata = responseMetadata.value ?: return emptyList()
         if (metadata.departed.isEmpty() && metadata.onBreak.isEmpty()) return emptyList()
         val present = unfilteredVisibleProviders + visibleLastSeenProviderCounts.value.filterValues { it > 0 }.keys
@@ -270,11 +271,12 @@ val ScooterMapController.awayProviders: List<ScooterProviderAway>
  * where ScootRadar reads no feed of its. They are none of the Filters' providers: never counted, toggled, enabled or
  * down. A brand that is a provider in view after all, with a vehicle in view or among the dock's chips, or that is no
  * longer shown here ([unsupportedProviders]) or away ([awayProviders]), which says more, is left out. None with bikes
- * alone, for which the server names none.
+ * alone, for which the server names none, and none of an answer for another place
+ * ([ScooterMapController.answerNamesAppsOfView]).
  */
 val ScooterMapController.notYetBrands: List<ScooterNotYetBrand>
     get() {
-        if (!vehicleKinds.value.includesScooters) return emptyList()
+        if (!vehicleKinds.value.includesScooters || !answerNamesAppsOfView) return emptyList()
         val named = responseMetadata.value?.notYet.orEmpty()
         if (named.isEmpty()) return emptyList()
         val shown = (unfilteredVisibleProviders + availableProviders + unsupportedProviders + awayProviders.map { it.provider })
@@ -297,11 +299,14 @@ private val ScooterMapController.scootersHere: Boolean
 
 /** A range minimum, an app switched off, kinds of vehicle other than scooters alone, or the parking bays hidden. */
 val ScooterMapController.hasActiveFilters: Boolean
-    get() = filtersVehicles || !showsParking.value
+    get() = filtersVehicles || vehicleKinds.value != ScooterVehicleKinds.Scooters || !showsParking.value
 
-/** The filters that hide vehicles: a range minimum, an app switched off, or kinds of vehicle other than scooters alone. */
+/**
+ * The filters that hide vehicles: a range minimum or an app switched off. The kinds chosen are those asked for, not
+ * hidden: Bikes alone, with no other filter, hides nothing (the iPhone's hiddenByFilters, the website's filtersActive).
+ */
 private val ScooterMapController.filtersVehicles: Boolean
-    get() = minimumRange.value > 0 || !allProvidersSelected || vehicleKinds.value != ScooterVehicleKinds.Scooters
+    get() = minimumRange.value > 0 || !allProvidersSelected
 
 /**
  * The providers that are not sharing data here: a feed of theirs failed, they operate in the viewport and
@@ -402,6 +407,13 @@ private val ScooterMapController.everyNotYetBrand: List<ScooterNotYetBrand>
         if (notYet.isEmpty() || availableProviders.isNotEmpty()) return emptyList()
         return notYet
     }
+
+/**
+ * No provider operates in view but those ScootRadar no longer shows here, as Ryde in Umeå, doesn't show yet, or that
+ * have left or are on a break, as Bird in Bloomington.
+ */
+internal val ScooterMapController.everyProviderUnshown: Boolean
+    get() = everyUnsupportedProvider.isNotEmpty() || everyNotYetBrand.isNotEmpty() || everyAwayProvider.isNotEmpty()
 
 /**
  * The providers gone from here or on a break, where no provider ScootRadar shows operates in view, as Bird alone in

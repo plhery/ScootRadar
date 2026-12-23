@@ -63,14 +63,16 @@ private val ScooterMapController.reviewCalm: Boolean
 
 /**
  * What makes a bad day: the feed failed or is out of date, the data shown is delayed as the dock says it, every
- * provider here is down, or the rider is where no operator shares data. An answer of feeds being collected again, as
- * the first of a view mostly is outside Switzerland, is none while none of its apps is late.
+ * provider here is down or none ScootRadar shows, as Ryde in Umeå or Bird on its winter break, or the rider is where no
+ * operator shares data. An answer of feeds being collected again, as the first of a view mostly is outside
+ * Switzerland, is none while none of its apps is late.
  */
 private val ScooterMapController.reviewTrouble: Boolean
     get() {
         if (loadIssue.value != null || delayedStatus != null) return true
         val down = providerHealth.downProviders.toSet()
         if (down.isNotEmpty() && down.containsAll(availableProviders)) return true
+        if (everyProviderUnshown) return true
         val userLocation = userLocation.value ?: return false
         return !catalog.contains(userLocation, bikes = vehicleKinds.value.includesBikes)
     }

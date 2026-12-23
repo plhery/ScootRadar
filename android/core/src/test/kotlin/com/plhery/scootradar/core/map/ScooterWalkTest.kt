@@ -754,9 +754,8 @@ class ScooterWalkTest {
             h.analytics.events.filter { it.name == "directions_open" || it.name == "route_result" },
         )
 
-        // Once the walk is over, it goes with its card.
+        // Once the walk is over, it goes with its card, without a move of the map.
         h.model.hideWalkingRoute()
-        h.model.updateViewport(region, zoom = 14)
         assertTrue(h.model.mapStations.isEmpty())
         assertNull(h.model.selectedStationID.value)
     }

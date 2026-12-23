@@ -63,6 +63,7 @@ import com.plhery.scootradar.core.model.ScooterMapCameraPolicy.FoldSide
 import com.plhery.scootradar.core.model.ScooterMapLink
 import com.plhery.scootradar.core.model.ScooterMenuBar
 import com.plhery.scootradar.core.model.ScooterParking
+import com.plhery.scootradar.core.model.ScooterProviderAway
 import com.plhery.scootradar.core.model.ScooterProviderHealth
 import com.plhery.scootradar.core.model.ScooterRangeFilter
 import com.plhery.scootradar.core.model.ScooterRefreshPolicy
@@ -4920,6 +4921,37 @@ class ScooterMapControllerTest {
             val (model, _) = reviewController(clock, earlierDays = 0, defaults = defaults, api = api)
             assertEquals(1, model.reviewMoments.value)
             assertTrue(model.reviewDue)
+        }
+    }
+
+    /** Umeå, whose only app ScootRadar no longer shows, and Bloomington, whose only one is on its winter break. */
+    @Test
+    fun aTownWhoseAppsAreNoLongerShownOrOnABreakIsNoMomentToAsk() = inUTC {
+        runTest {
+            val clock = TestClock()
+            val fresh = ScooterResponseMetadata(partial = false, failedSources = emptyList(), sources = mapOf("lime_zurich" to "fresh"))
+            val towns = listOf(
+                GeoPoint(63.8258, 20.2630) to fresh.copy(unsupported = listOf("ryde")),
+                GeoPoint(39.1653, -86.5264) to
+                    fresh.copy(onBreak = listOf(ScooterProviderAway.OnBreak(Bird, city = "Bloomington", back = "2027-03-15"))),
+            )
+            for ((town, meta) in towns) {
+                val defaults = InMemoryScooterDefaults()
+                val earlier = ScooterReviewPrompt(defaults = defaults, version = ScooterLinks.appVersion)
+                for (day in 2 downTo 1) earlier.noteUse(at = clock.now.addingTimeInterval(-day * 86_400.0))
+                val api = StubScooterAPI(ScooterResponse(vehicles = emptyList(), meta = meta))
+                val model = makeController(api, clock = clock, defaults = defaults)
+                model.updateViewport(MapRegion(town, latitudeDelta = 0.01, longitudeDelta = 0.01), zoom = 16)
+                assertTrue(waitUntil { api.calls == 1 && model.lastUpdated.value != null && !model.isLoading.value })
+                assertTrue("${model.dock}", model.dock is ScooterDockContent.Summary)
+                assertEquals(0, model.reviewMoments.value)
+
+                // Nor is the rest of that day.
+                api.setResponse(ScooterResponse(vehicles = listOf(scooter(id = "one", provider = "lime"))))
+                model.updateViewport(zurichRegion, zoom = 16)
+                assertTrue(waitUntil { api.calls == 2 && model.visibleCount == 1 && !model.isLoading.value })
+                assertEquals(0, model.reviewMoments.value)
+            }
         }
     }
 

@@ -87,8 +87,11 @@ object ScooterCreditsList {
     /** The same sources as the credits list on the web. Names of feeds and operators are not translated. */
     val sources: List<Source>
         get() {
-            // Each country's own, from data/countries.json.
-            val countries = ScooterCountryCatalog.credits.map { (title, url) -> Source(title = title, url = URI(url)) }
+            // Each country's own, from data/countries.json, a live catalog's too (docs/live-catalog.md): one whose
+            // address doesn't read is left out, not a crash.
+            val countries = ScooterCountryCatalog.credits.mapNotNull { (title, url) ->
+                runCatching { URI(url) }.getOrNull()?.let { Source(title = title, url = it) }
+            }
             return listOf(
                 Source(
                     title = localized("Mobility data sources"),
