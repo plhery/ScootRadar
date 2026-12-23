@@ -24,7 +24,20 @@ export interface StationStatus {
   last_updated?: number | string;
   data?: { stations?: Array<{
     station_id?: unknown; is_installed?: Flag; is_renting?: Flag; is_returning?: Flag; num_docks_available?: unknown;
+    num_bikes_available?: unknown; num_vehicles_available?: unknown; num_bikes_disabled?: unknown; num_vehicles_disabled?: unknown;
   }> };
+}
+
+/**
+ * A station status whose free docks are all the docks, those with a bike in them too (RegionalScooterSystem.docksHoldBikes),
+ * with the bikes at each station, broken ones as well, taken off them.
+ */
+export function withFreeDocks(status: StationStatus): StationStatus {
+  const count = (value: unknown) => typeof value === 'number' && value > 0 ? value : 0;
+  return { ...status, data: { ...status.data, stations: status.data?.stations?.map(state => typeof state?.num_docks_available === 'number'
+    ? { ...state, num_docks_available: Math.max(0, state.num_docks_available
+      - count(state.num_vehicles_available ?? state.num_bikes_available) - count(state.num_vehicles_disabled ?? state.num_bikes_disabled)) }
+    : state) } };
 }
 
 /** A name as GBFS 2 writes it, or GBFS 3's in several languages, the one asked for first. */

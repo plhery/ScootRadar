@@ -20,7 +20,10 @@
       },
       "discoveryUrl": "https://api.cyclocity.fr/contracts/luxembourg/gbfs/v3/gbfs.json",
       "dockedBikes": true,
-      "bikesOnly": true
+      "bikesOnly": true,
+      "testStations": [
+        "65009"
+      ]
     }
   ]
 }

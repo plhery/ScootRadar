@@ -40,7 +40,12 @@
       },
       "discoveryUrl": "https://www.mibicitubici.gob.ar/opendata/gbfs.json",
       "bikesOnly": true,
-      "dockedBikes": true
+      "dockedBikes": true,
+      "testStations": [
+        "86",
+        "96",
+        "107"
+      ]
     }
   ]
 }

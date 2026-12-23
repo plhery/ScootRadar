@@ -212,6 +212,45 @@ describe('a docked bike share', () => {
       ['25hours Hotel Zürich West', true, undefined], ['A shop, closed at night', false, undefined]]);
   });
 
+  it('has no station nor bike at its test docks, its workshop and its second copies, as Rosario\'s', async () => {
+    const rosario = REGIONAL_BIKE_SYSTEMS.find(system => system.id === 'mibicitubici_ar_rosario')!;
+    expect(rosario.testStations).toEqual(['86', '96', '107']);
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      if (url === rosario.discoveryUrl) return response({ version: '2.2', data: { es: { feeds: ['station_information', 'station_status']
+        .map(name => ({ name, url: `https://www.mibicitubici.gob.ar/opendata/${name}.json` })) } } });
+      if (url.endsWith('station_information.json')) return response({ version: '2.2', last_updated: seconds(), data: { stations: [
+        { station_id: '96', name: 'Polo Tecnológico', lat: -32.9871, lon: -60.6502 },
+        { station_id: '97', name: 'Polo Tecnológico', lat: -32.9871, lon: -60.6502 }] } });
+      if (url.endsWith('station_status.json')) return response({ version: '2.2', last_updated: seconds(), data: { stations: ['96', '97'].map(id => (
+        { station_id: id, is_installed: true, is_renting: true, is_returning: true, num_bikes_available: 2, num_docks_available: 8 })) } });
+      throw new Error(`Unexpected upstream ${url}`);
+    }));
+    const collected = await independentCollectableFeeds().find(definition => definition.id === `${regionalSource(rosario)}:${rosario.id}`)!.collect();
+    expect(collected.stations?.map(station => station.id)).toEqual(['mibicitubici_ar_rosario:97']);
+    expect(collected.vehicles.map(vehicle => vehicle.station_id)).toEqual(['mibicitubici_ar_rosario:97', 'mibicitubici_ar_rosario:97']);
+  });
+
+  it('has e-bikes alone where every bike has a motor its feed\'s types leave out, as LastenVelo Freiburg\'s', async () => {
+    const freiburg = REGIONAL_BIKE_SYSTEMS.find(system => system.id === 'lastenvelo_de_freiburg')!;
+    expect(freiburg).toMatchObject({ motorisedBikes: true, listsDockedBikes: true });
+    const root = freiburg.discoveryUrl.replace(/gbfs$/, '');
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      if (url === freiburg.discoveryUrl) return response({ version: '3.0', data: { feeds: ['station_information', 'station_status',
+        'vehicle_types'].map(name => ({ name, url: `${root}${name}` })) } });
+      if (url === `${root}vehicle_types`) return response({ version: '3.0', last_updated: seconds(), data: { vehicle_types: [
+        { vehicle_type_id: 'motor', name: [{ text: '4-rädrig - mit Motor', language: 'de' }], form_factor: 'cargo_bicycle', propulsion_type: 'human' }] } });
+      if (url === `${root}station_information`) return response({ version: '3.0', last_updated: seconds(), data: { stations: [
+        { station_id: 'vauban', name: [{ text: 'Vauban', language: 'de' }], lat: 47.977, lon: 7.825 }] } });
+      if (url === `${root}station_status`) return response({ version: '3.0', last_updated: seconds(), data: { stations: [
+        { station_id: 'vauban', is_installed: true, is_renting: true, is_returning: true, num_vehicles_available: 1,
+          vehicle_types_available: [{ vehicle_type_id: 'motor', count: 1 }] }] } });
+      throw new Error(`Unexpected upstream ${url}`);
+    }));
+    const collected = await independentCollectableFeeds().find(definition => definition.id === `${regionalSource(freiburg)}:${freiburg.id}`)!.collect();
+    expect(collected.vehicles.map(({ vehicle_type, cargo, station_id }) => [vehicle_type, cargo, station_id])).toEqual([
+      ['ebike', true, 'lastenvelo_de_freiburg:vauban']]);
+  });
+
   it('is closed in its winter break while it has no bike, as Trondheim\'s, whose stations say they rent all winter', async () => {
     const trondheim = REGIONAL_BIKE_SYSTEMS.find(system => system.id === 'trondheim_bysykkel_no_trondheim')!;
     expect(trondheim).toMatchObject({ country: 'NO', bikesOnly: true, dockedBikes: true, seasonal: { from: '12-01', until: 'spring' } });

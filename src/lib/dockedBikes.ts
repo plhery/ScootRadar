@@ -82,6 +82,12 @@ export function withStringIds<T extends DockedStationInformation | DockedStation
   return { ...feed, data: { ...feed.data, stations: stations.map(station => ({ ...station, station_id: stationId(station.station_id) })) } };
 }
 
+/** A share's stations but those that are no place to take a bike (RegionalScooterSystem.testStations): none of their bikes is read either. */
+export function withoutStations(feed: DockedStationInformation, left: readonly string[] | undefined): DockedStationInformation {
+  if (!left?.length) return feed;
+  return { ...feed, data: { ...feed.data, stations: feed.data?.stations?.filter(station => !left.includes(stationId(station?.station_id) ?? '')) } };
+}
+
 const pairs = (...counts: Array<[string, number]>) => counts.filter(([, n]) => n > 0);
 const count = (value: unknown) => typeof value === 'number' && Number.isInteger(value) && value > 0 ? value : 0;
 

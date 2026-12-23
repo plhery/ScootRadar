@@ -1696,7 +1696,10 @@
       },
       "discoveryUrl": "https://gbfs.lyft.com/gbfs/2.3/chi/gbfs.json",
       "stationScooters": true,
-      "dockedBikes": true
+      "dockedBikes": true,
+      "testStations": [
+        "61990c80-6c9e-4345-8afb-eff2b5498050"
+      ]
     },
     {
       "id": "lyft_us_new_york",

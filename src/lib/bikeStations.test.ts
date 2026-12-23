@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { answerStations, stationPlaces } from './bikeStations';
+import { answerStations, stationPlaces, withFreeDocks } from './bikeStations';
 import { REGIONAL_BIKE_SYSTEMS, regionalSource, serviceAreas } from './regionalScooterSystems';
 import { independentCollectableFeeds } from './scooterFeeds';
 import { buildCityOverview, querySnapshot, type FeedSnapshot, type MobilitySnapshot } from './scooterSnapshots';
@@ -74,6 +74,20 @@ describe('a feed\'s stations', () => {
 // Pony's bikes in Marseille: most docked at its virtual bays, a few left between them.
 const marseille = REGIONAL_BIKE_SYSTEMS.find(system => system.id === 'pony_fr_marseille')!;
 const feedId = `${regionalSource(marseille)}:${marseille.id}`;
+
+describe('a feed whose free docks are all its docks', () => {
+  it('has the bikes in them taken off, broken ones too, and a dock it does not count left uncounted', () => {
+    // Vélo Tanlib's La Brèche in Niort, whose operator's map had 9 docks free of 26 at the time.
+    const free = withFreeDocks({ last_updated: 1, data: { stations: [
+      { station_id: 'breche', is_renting: true, num_docks_available: 26, num_vehicles_available: 16, num_vehicles_disabled: 1 },
+      { station_id: 'over', num_docks_available: 3, num_bikes_available: 4, num_bikes_disabled: 1 },
+      { station_id: 'silent', num_vehicles_available: 2 },
+    ] } });
+    expect(free.last_updated).toBe(1);
+    expect(free.data?.stations?.map(state => state.num_docks_available)).toEqual([9, 0, undefined]);
+    expect(REGIONAL_BIKE_SYSTEMS.filter(system => system.docksHoldBikes).map(system => system.id)).toEqual(['tanlib_fr_niort']);
+  });
+});
 
 describe('a feed that docks its bikes at stations', () => {
   const base = 'https://proxy.transport.data.gouv.fr/resource/pony-marseille-gbfs/';
@@ -186,5 +200,8 @@ describe('a docked share whose feed lists its depot\'s bikes at no station', () 
     const collected = await feed.collect();
     expect(collected.vehicles.map(vehicle => [vehicle.vehicle_id, vehicle.station_id])).toEqual([
       ['hsl_city_bikes_fi_helsinki:docked', 'hsl_city_bikes_fi_helsinki:kauppatori']]);
+    // Its stations are a docked share's, whose signs are drawn from zoom 16, not close up as a parking spot's.
+    expect(collected.stations?.map(({ name, renting, docks, docked_share }) => [name, renting, docks, docked_share])).toEqual([
+      ['Kauppatori', true, 4, true], ['Rautatientori', false, 0, true]]);
   });
 });

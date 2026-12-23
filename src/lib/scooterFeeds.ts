@@ -24,9 +24,9 @@ import { SERVICE_CLIENT, SERVICE_CONTACT, SERVICE_USER_AGENT } from '@/lib/servi
 import { feedPaused } from '@/lib/seasonalPauses';
 import { gbfsVehicleKind, isElectricScooter, type GbfsVehicleType } from '@/lib/scooterTypes';
 import { isBike, wantsKind, type VehicleKind } from '@/lib/vehicleKinds';
-import { stationPlaces, type StationInformation, type StationPlace, type StationStatus } from '@/lib/bikeStations';
+import { stationPlaces, withFreeDocks, type StationInformation, type StationPlace, type StationStatus } from '@/lib/bikeStations';
 import {
-  DOCKED_BIKE_TYPE, DOCKED_BIKE_TYPES, STATION_MAX_SCOOTERS, dockedStatusTime, dockedVehicles, validateDockedStations, withStringIds,
+  DOCKED_BIKE_TYPE, DOCKED_BIKE_TYPES, STATION_MAX_SCOOTERS, dockedStatusTime, dockedVehicles, validateDockedStations, withStringIds, withoutStations,
   type DockedStationInformation, type DockedStationStatus,
 } from '@/lib/dockedBikes';
 import { bikePointStations, bikePointTime, validateBikePoints } from '@/lib/tflBikePoint';
@@ -1547,6 +1547,8 @@ async function fetchRegionalSystemFeeds(
 
   const types = typesUrl ? await fetchScooterTypes(typesUrl, system.provider)
     : { byId: new Map<string, VehicleType>(), shows: true, stale: false };
+  // LastenVelo Freiburg's bikes all have a motor, which its feed's types leave out (motorisedBikes).
+  if (system.motorisedBikes) for (const [id, type] of types.byId) types.byId.set(id, { ...type, propulsion_type: 'electric_assist' });
   const feedTypes = new Set(types.byId.keys());
   const typesById = system.dockedBikes
     ? new Map([...types.byId, ...DOCKED_BIKE_TYPES.map(type => [type.vehicle_type_id,
@@ -1619,8 +1621,13 @@ async function fetchBikeStations(
       fetchJson<StationInformation>(informationUrl, { validate: validateStations, revalidate: METADATA_REVALIDATE_SECONDS }),
       fetchJson<StationStatus>(statusUrl, { validate: validateStations, revalidate: STATUS_REVALIDATE_SECONDS }),
     ]);
-    return stationPlaces(system.id, system.provider, information.data, status.data,
+    const places = stationPlaces(system.id, system.provider, information.data,
+      system.docksHoldBikes ? withFreeDocks(status.data) : status.data,
       (lat, lng) => systemServesPoint(system, lat, lng), system.country.toLowerCase());
+    // A docked share that lists its bikes one by one, as levélo in Marseille, is one all the same: every bike to rent
+    // stands at a dock, dozens on one point, and its signs are drawn from zoom 16 as those of dockedShare are.
+    if (system.stationedBikesOnly) for (const place of places.values()) place.docked_share = true;
+    return places;
   } catch (error) {
     console.warn(JSON.stringify({ event: 'bike_stations_failed', feed: system.id,
       error: error instanceof Error ? error.message : String(error) }));
@@ -1712,7 +1719,7 @@ function dockedShare(
   feedTypes: ReadonlySet<string>,
   types: ReadonlyMap<string, VehicleType>
 ): { vehicles: RawVehicle[]; places: Map<string, StationPlace> } {
-  const stationInformation = withStringIds(information);
+  const stationInformation = withoutStations(withStringIds(information), system.testStations);
   const stationStatus = withStringIds(status);
   const kindOf = (typeId: string) => {
     const kind = gbfsVehicleKind(types.get(typeId), system.provider);

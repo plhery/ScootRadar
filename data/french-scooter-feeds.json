@@ -1246,7 +1246,10 @@
       },
       "discoveryUrl": "https://api.cyclocity.fr/contracts/lyon/gbfs/v3/gbfs.json",
       "bikesOnly": true,
-      "dockedBikes": true
+      "dockedBikes": true,
+      "testStations": [
+        "555"
+      ]
     },
     {
       "id": "velotoulouse_fr_toulouse",
@@ -1747,7 +1750,8 @@
       "feedBaseUrl": "https://api.gbfs.v3.0.ecovelo.mobi/",
       "bikesOnly": true,
       "bikeStations": true,
-      "stationedBikesOnly": true
+      "stationedBikesOnly": true,
+      "docksHoldBikes": true
     },
     {
       "id": "velo_star_fr_rennes",

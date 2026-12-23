@@ -228,7 +228,7 @@ extension ScooterProvider {
         ScooterProviderDetails(key: "esel", name: "esel.ac", initials: "Es", color: 0x2975D1, site: "https://esel.ac/"),
         ScooterProviderDetails(key: "whitebikes", name: "WhiteBikes", initials: "Wb", color: 0x020203, site: "https://whitebikes.info/"),
         ScooterProviderDetails(key: "trondheim_bysykkel", name: "Trondheim Bysykkel", initials: "TB", color: 0xE02244, app: "https://trondheimbysykkel.no/", appStoreID: 1369123147),
-        ScooterProviderDetails(key: "cyclocity_vilnius", name: "Cyclocity", initials: "Cy", color: 0xBE0000, app: "https://www.cyclocity.lt/", appStoreID: 1414197331),
+        ScooterProviderDetails(key: "cyclocity_vilnius", name: "Cyclocity", initials: "Cy", color: 0xBE0000, app: "https://www.cyclocity.lt/", appStoreID: 1495796990),
         ScooterProviderDetails(key: "levelo", name: "levélo", initials: "Lé", color: 0xCF4517, app: "https://levelo.ampmetropole.fr/fr/", appStoreID: 6444705742),
         ScooterProviderDetails(key: "bizi", name: "Bizi", initials: "Bz", color: 0x517C78, app: "https://bizi.zaragoza.es/es", appStoreID: 6738285943),
         ScooterProviderDetails(key: "aar_bike", name: "AAR Bike", initials: "AA", color: 0x026634, app: "https://aarbike.com.tr/", appStoreID: 1572371833),

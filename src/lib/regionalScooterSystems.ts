@@ -139,7 +139,9 @@ export interface RegionalScooterSystem extends ScooterServiceArea {
    * Stations of the feed that are its operator's tests, not places to park, left off the map:
    * Ryde's three in Larvik are "rush", "åpne" and "BPZ - få opp en blir parking her" ("get one
    * up, it will be parking here"), a few metres across, where its other towns' stations name a
-   * place (1 Nov 2026). Asker's "åpne", made with Larvik's, stands on a football pitch.
+   * place (1 Nov 2026). Asker's "åpne", made with Larvik's, stands on a football pitch. Of a docked bike
+   * share, its test docks, its workshop's and its second copies, whose bikes are left out with them: "PBSC-TEST" in
+   * Monaco, "BORNE ATELIER LUX" in Luxembourg, "Polo Tecnológico" given twice in Rosario (23 December 2026).
    */
   testStations?: string[];
   /**
@@ -193,6 +195,16 @@ export interface RegionalScooterSystem extends ScooterServiceArea {
    * stations, as Hamilton Bike Share's: they are pedal bikes. Without this an untyped vehicle is not shown.
    */
   untypedFreeBikes?: true;
+  /**
+   * Every bike of the feed has a motor, though its types call them human: LastenVelo Freiburg's cargo bikes ("alle sind
+   * motorisiert", its site, 23 December 2026), one type of which is even named "4-rädrig - mit Motor".
+   */
+  motorisedBikes?: true;
+  /**
+   * The free docks its stations give are all their docks, those with a bike in them too: Vélo Tanlib's in Niort, whose
+   * La Brèche gave 26 with 18 bikes in them, where its own map had 9 free (23 December 2026). Its bikes are taken off.
+   */
+  docksHoldBikes?: true;
   /**
    * The docked share is read from TfL's open BikePoint API, its discoveryUrl (https://api.tfl.gov.uk/BikePoint), and not
    * from a GBFS discovery: Santander Cycles in London, which has no GBFS feed (src/lib/tflBikePoint.ts). One request a

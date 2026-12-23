@@ -1424,7 +1424,15 @@ groups. YouBike and the 121 smaller shares stay out. Only public feeds that need
   are left out (`stationedBikesOnly`). The other five are read by their stations' counts (`dockedBikes`). AAR Bike's
   list of bikes repeats the docked ones without a position and has 775 more at no station, some in other Turkish towns,
   so it is not read (`listsDockedBikes`); its test station in İstanbul is outside the box. Bilbao's city pages refuse
-  automated reads, so Bilbaobizi's link is its App Store page.
+  automated reads, so Bilbaobizi's link is its App Store page (its Google Play page on Android phones).
+- **Checked as a rider sees them** the same evening, against each operator's own map, station pages and app. Fixed:
+  Vélo Tanlib's free docks were all its docks (555 shown, 342 free; `docksHoldBikes`); LastenVelo Freiburg's cargo bikes
+  all have a motor, which its feed's types leave out (`motorisedBikes`); Rosario's test station and two stations listed
+  twice, Monaco's "PBSC-TEST" and "rotation 2", and the workshops in Vélo'v's, Villo!'s, vel'OH!'s and Divvy's feeds are off
+  the map (`testStations`); Cyclocity Vilnius had the App Store id of Nantes's app. On the website a phone's Open in now
+  opens the app's page in its own store where no app claims the operator's link (`storeOn` in data/providers.json, by
+  each host's apple-app-site-association and assetlinks.json): it opened the operator's site, and Bilbaobizi's App
+  Store page on Android phones too. The apps did that already.
 - **Argentina** comes into data/countries.json with BA Ecobici's feed, a country of bikes alone as Luxembourg. Its
   brand was in both apps already.
 - **Kolumbus Bysykkel** has areas around Stavanger, Sandnes, Bryne, Ålgård, Egersund and the municipality of Hå. Its

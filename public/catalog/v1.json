@@ -1,5 +1,5 @@
 {
-"revision": "7fbc4a78ad2f3a9d",
+"revision": "a17c5804d2744446",
 "schema": 1,
 "providers": [
 {"key":"bolt","name":"Bolt","initials":"B","color":"#0b6e4f","app":{"link":"https://bolt.sng.link/Epy3j/o9sr","appStoreId":675033630,"googlePlayId":"ee.mtakso.client"},"systemIds":{"exact":[],"prefixes":["bolt"]},"rental":{"schemes":["bolt"],"hosts":["bolt.eu","bolt.com"]},"switzerland":true},
@@ -100,7 +100,7 @@
 {"key":"esel","name":"esel.ac","initials":"Es","color":"#2975d1","site":"https://esel.ac/","systemIds":{"exact":[],"prefixes":["esel_de"]}},
 {"key":"whitebikes","name":"WhiteBikes","initials":"Wb","color":"#020203","site":"https://whitebikes.info/","systemIds":{"exact":[],"prefixes":["whitebikes"]}},
 {"key":"trondheim_bysykkel","name":"Trondheim Bysykkel","initials":"TB","color":"#e02244","app":{"link":"https://trondheimbysykkel.no/","appStoreId":1369123147,"googlePlayId":"no.urbaninfrastructure.bysykkel.trondheim"},"systemIds":{"exact":[],"prefixes":["trondheim_bysykkel"]},"rental":{"schemes":["trondheimbysykkel"],"hosts":[]}},
-{"key":"cyclocity_vilnius","name":"Cyclocity","initials":"Cy","color":"#be0000","app":{"link":"https://www.cyclocity.lt/","appStoreId":1414197331,"googlePlayId":"com.jcdecaux.vls.vilnius"},"systemIds":{"exact":[],"prefixes":["cyclocity_vilnius"]},"rental":{"schemes":[],"hosts":[]}},
+{"key":"cyclocity_vilnius","name":"Cyclocity","initials":"Cy","color":"#be0000","app":{"link":"https://www.cyclocity.lt/","appStoreId":1495796990,"googlePlayId":"com.jcdecaux.vls.vilnius"},"systemIds":{"exact":[],"prefixes":["cyclocity_vilnius"]},"rental":{"schemes":[],"hosts":[]}},
 {"key":"levelo","name":"levélo","initials":"Lé","color":"#cf4517","app":{"link":"https://levelo.ampmetropole.fr/fr/","appStoreId":6444705742,"googlePlayId":"io.birota.levelo"},"systemIds":{"exact":[],"prefixes":["levelo"]},"rental":{"schemes":["levelo"],"hosts":[]}},
 {"key":"bizi","name":"Bizi","initials":"Bz","color":"#517c78","app":{"link":"https://bizi.zaragoza.es/es","appStoreId":6738285943,"googlePlayId":"com.lyft.android.zaragozaapp"},"systemIds":{"exact":[],"prefixes":["bizi_es"]},"rental":{"schemes":[],"hosts":[]}},
 {"key":"aar_bike","name":"AAR Bike","initials":"AA","color":"#026634","app":{"link":"https://aarbike.com.tr/","appStoreId":1572371833,"googlePlayId":"com.linkago.mediaport.aos.aos"},"systemIds":{"exact":[],"prefixes":["aar_bike"]},"rental":{"schemes":[],"hosts":[]}},

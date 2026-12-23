@@ -223,6 +223,24 @@ describe('rental links', () => {
     expect(operatorAppLink('dott', 'web')).toBeNull();
   });
 
+  it('opens the app’s page in the phone’s own store where no app claims the operator’s link', () => {
+    // levélo's site: a rider with its app would land on the site, not in the app.
+    expect(operatorAppLink('levelo', 'ios')).toBe('https://apps.apple.com/app/id6444705742');
+    expect(operatorAppLink('levelo', 'android')).toBe('https://play.google.com/store/apps/details?id=io.birota.levelo');
+    // Bilbaobizi's link is its App Store page, which an Android phone must never be sent to.
+    expect(operatorAppLink('bilbaobizi', 'android')).toBe('https://play.google.com/store/apps/details?id=com.lyft.android.bilbaoapp');
+    // Claimed on the iPhone alone, and on Android alone.
+    expect(operatorAppLink('tembici', 'ios')).toBe('https://www.tembici.com.br/');
+    expect(operatorAppLink('tembici', 'android')).toBe('https://play.google.com/store/apps/details?id=pbsc.cyclefinder.tembicinosponsor');
+    expect(operatorAppLink('binbin', 'ios')).toBe('https://apps.apple.com/app/id' + PROVIDERS.binbin.app?.appStoreId);
+    expect(operatorAppLink('binbin', 'android')).toBe('https://binbin.tech/');
+    expect(operatorAppLink('levelo', 'web')).toBeNull();
+    for (const key of Object.keys(PROVIDERS)) {
+      expect(operatorAppLink(key, 'android') ?? '', key).not.toMatch(/apps\.apple\.com|undefined/);
+      expect(operatorAppLink(key, 'ios') ?? '', key).not.toMatch(/play\.google\.com|undefined/);
+    }
+  });
+
   it('keeps each operator’s app link among the links allowed for that operator', () => {
     for (const provider of ['lime', 'bird', 'publibike', 'spin', 'voi', 'dott', 'bolt']) {
       const link = operatorAppLink(provider, 'ios');

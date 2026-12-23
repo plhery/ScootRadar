@@ -506,7 +506,10 @@
       },
       "discoveryUrl": "https://api.cyclocity.fr/contracts/bruxelles/gbfs/v3/gbfs.json",
       "bikesOnly": true,
-      "dockedBikes": true
+      "dockedBikes": true,
+      "testStations": [
+        "1005"
+      ]
     },
     {
       "id": "velo_antwerpen_be_antwerpen",

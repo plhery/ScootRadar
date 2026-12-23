@@ -308,7 +308,8 @@
     "app": {
       "link": "https://binbin.tech/",
       "appStoreId": 1483635924,
-      "googlePlayId": "com.BINBIN"
+      "googlePlayId": "com.BINBIN",
+      "storeOn": ["ios"]
     },
     "rental": { "schemes": [], "hosts": ["binbin.tech"], "note": "BinBin's map links no scooter; its app claims binbin.tech." }
   },
@@ -407,7 +408,8 @@
     "app": {
       "link": "https://alpaca.kr/",
       "appStoreId": 1328860619,
-      "googlePlayId": "com.trianglewide.sbike"
+      "googlePlayId": "com.trianglewide.sbike",
+      "storeOn": ["ios", "android"]
     },
     "rental": { "schemes": [], "hosts": [], "note": "Alpaca's map links no scooter, and its app claims no https host, only its alpaca:// and sbike://." }
   },
@@ -438,7 +440,7 @@
     "initial": "Me",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["mevo_"] },
-    "app": { "link": "https://rowermevo.pl/", "appStoreId": 6452801246, "googlePlayId": "com.urbansharing.citybike.gdansk" },
+    "app": { "link": "https://rowermevo.pl/", "appStoreId": 6452801246, "googlePlayId": "com.urbansharing.citybike.gdansk", "storeOn": ["ios", "android"] },
     "rental": { "schemes": ["rowermevo"], "hosts": [], "note": "MEVO is Inurba's bike share in Gdańsk, Gdynia and Sopot. Its feed links each bike to its app by the scheme the app claims, rowermevo://vehicles/ and the bike's id; without the app, nothing opens it, and the store page of the app does (rowermevo.pl claims no app link)." }
   },
   {
@@ -466,7 +468,7 @@
     "initial": "Vé",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["velib_"] },
-    "app": { "link": "https://www.velib-metropole.fr/", "appStoreId": 577807727, "googlePlayId": "com.paris.velib" },
+    "app": { "link": "https://www.velib-metropole.fr/", "appStoreId": 577807727, "googlePlayId": "com.paris.velib", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "Vélib' Métropole, Paris's docked bike share (Smovengo for the Syndicat Autolib' et Vélib' Métropole). Its feed links no station or bike, and its site claims no app link (it answers 403 to the files that would): Open in opens the app's store page." }
   },
   {
@@ -476,7 +478,7 @@
     "initial": "BT",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["bike_share_toronto"] },
-    "app": { "link": "https://bikesharetoronto.com/", "appStoreId": 6499236069, "googlePlayId": "com.lyft.android.torontoapp" },
+    "app": { "link": "https://bikesharetoronto.com/", "appStoreId": 6499236069, "googlePlayId": "com.lyft.android.torontoapp", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "Bike Share Toronto, the Toronto Parking Authority's docked bike share, runs on PBSC's system, Lyft's since 2022, and has an app of its own (Lyft's, not the Lyft app). Its feed links no station or bike: Open in opens the app's store page. Its green, #00a840 on its icon, is darkened to read under white initials (4.8 to 1)." }
   },
   {
@@ -486,7 +488,7 @@
     "initial": "Nb",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["nextbike_"] },
-    "app": { "link": "https://www.nextbike.net/", "appStoreId": 504288371, "googlePlayId": "de.nextbike" },
+    "app": { "link": "https://www.nextbike.net/", "appStoreId": 504288371, "googlePlayId": "de.nextbike", "storeOn": ["ios", "android"] },
     "rental": { "schemes": ["nextbike"], "hosts": ["nextbike.net", "nxtb.it"], "note": "nextbike runs some 200 bike shares in Europe, many under a city's name (METROROWER in Warsaw, WienMobil Rad, KVB Rad), each rented in the nextbike app. Its feeds (GBFS 2.3, one a system) list each bike, the docked ones with their station, and link bikes and stations on app.nextbike.net, which both its apps claim (its feeds' rental_apps), with nxtb.it for the web." }
   },
   {
@@ -496,7 +498,7 @@
     "initial": "CB",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["callabike"] },
-    "app": { "link": "https://www.callabike.de/", "appStoreId": 420360589, "googlePlayId": "de.bahn.callabike" },
+    "app": { "link": "https://www.callabike.de/", "appStoreId": 420360589, "googlePlayId": "de.bahn.callabike", "storeOn": ["ios", "android"] },
     "rental": { "schemes": ["callabike"], "hosts": ["callabike.de"], "note": "Call a Bike is Deutsche Bahn Connect's bike share. Its feed (GBFS 3.0, on MobiData BW) lists each bike, the docked ones with their station, and links each on www.callabike.de/bike?number=, its app's scheme callabike:// (rental_apps). Its red is DB's darker one, so as not to be taken for Zeus's (#f82519) where both ride." }
   },
   {
@@ -506,7 +508,7 @@
     "initial": "Bc",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["bicing"] },
-    "app": { "link": "https://www.bicing.barcelona/", "appStoreId": 1439898721, "googlePlayId": "cat.bcn.smoubcn" },
+    "app": { "link": "https://www.bicing.barcelona/", "appStoreId": 1439898721, "googlePlayId": "cat.bcn.smoubcn", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "Bicing, Barcelona's docked bike share, runs on PBSC's system and is rented in SMOU, the city's mobility app (Barcelona de Serveis Municipals). Its feed (GBFS 3.0) lists no bike and links no station: Open in opens SMOU's store page. Its red, #e91b1d on its site, is darkened to read under white initials." }
   },
   {
@@ -546,7 +548,7 @@
     "initial": "HC",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["hellocycling"] },
-    "app": { "link": "https://www.hellocycling.jp/", "appStoreId": 1216653677, "googlePlayId": "jp.hellocycling.hellocycling" },
+    "app": { "link": "https://www.hellocycling.jp/", "appStoreId": 1216653677, "googlePlayId": "jp.hellocycling.hellocycling", "storeOn": ["ios"] },
     "rental": { "schemes": ["hellocycling"], "hosts": ["hellocycling.jp"], "note": "HELLO CYCLING is OpenStreet's docked bike share across Japan, all e-bikes at its ports (stations). Its feed (GBFS 2.3, on ODPT, api-public.odpt.org/api/v4/gbfs/hellocycling) lists no bike and links each port on www.hellocycling.jp/app/port/detail/, which its Android app claims (assetlinks.json) and which opens the port's page on an iPhone (the site publishes no apple-app-site-association); its app's scheme is hellocycling://. Its yellow, #f8b800 on its icon, is darkened to amber to read under white initials (4.9 to 1)." }
   },
   {
@@ -556,7 +558,7 @@
     "initial": "Dc",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["docomo"] },
-    "app": { "link": "https://docomo-cycle.jp/", "appStoreId": 1475196715, "googlePlayId": "jp.docomo_cycle.bikeshare" },
+    "app": { "link": "https://docomo-cycle.jp/", "appStoreId": 1475196715, "googlePlayId": "jp.docomo_cycle.bikeshare", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "docomo bike share is Docomo Bikeshare's docked bike share in Tokyo and other towns of Japan, its app now named NOLL. Its feed (GBFS 2.3, on ODPT, api-public.odpt.org/api/v4/gbfs/docomo-cycle; docomo-cycle-tokyo is the same stations in Tokyo alone) lists no bike, names no vehicle type and links no station: Open in opens the app's store page. Its red is docomo's own." }
   },
   {
@@ -566,7 +568,7 @@
     "initial": "Ec",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["ecobici_mx"] },
-    "app": { "link": "https://ecobici.cdmx.gob.mx/", "appStoreId": 1608397837, "googlePlayId": "com.lyft.android.mexicocityapp" },
+    "app": { "link": "https://ecobici.cdmx.gob.mx/", "appStoreId": 1608397837, "googlePlayId": "com.lyft.android.mexicocityapp", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "Ecobici, Mexico City's docked bike share, is BKT's (its feed's operator) on Lyft's system, and has an app of its own (Lyft's, not the Lyft app): it is not the lyft provider, and Buenos Aires's Ecobici (ba_ecobici) is another share with another app. Its feed (GBFS 1.0, gbfs.mex.lyftbikes.com) lists no bike and links no station: Open in opens the app's store page. Its green, #019845 on its icon, is darkened to read under white initials (4.6 to 1)." }
   },
   {
@@ -576,7 +578,7 @@
     "initial": "bM",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["bikemi"] },
-    "app": { "link": "https://bikemi.com/", "appStoreId": 1534843228, "googlePlayId": "com.urbansharing.citybike.milan" },
+    "app": { "link": "https://bikemi.com/", "appStoreId": 1534843228, "googlePlayId": "com.urbansharing.citybike.milan", "storeOn": ["ios", "android"] },
     "rental": { "schemes": ["bikemi"], "hosts": [], "note": "BikeMi, Milan's docked bike share, is IGPDecaux's (its feed's operator), rented in Urban Sharing's app for it. Its feed (GBFS 2.3, gbfs.urbansharing.com/bikemi.com) lists no bike and links each station to the app by the scheme its rental_apps give, bikemi://stations/ and the station's id; without the app, nothing opens it, and the app's store page does (bikemi.com claims no app link). Its yellow, #ffcc00 on its icon, is darkened to ochre to read under white initials (4.7 to 1)." }
   },
   {
@@ -586,7 +588,7 @@
     "initial": "VA",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["velo_antwerpen"] },
-    "app": { "link": "https://www.velo-antwerpen.be/", "appStoreId": 534476508, "googlePlayId": "be.antwerpen.velo" },
+    "app": { "link": "https://www.velo-antwerpen.be/", "appStoreId": 534476508, "googlePlayId": "be.antwerpen.velo", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "Velo Antwerpen, Antwerp's docked bike share, is Clear Channel Belgium's (its feed's operator); its app is published by Bauer Media Outdoor. Its feed (GBFS 2.0, gbfs.smartbike.com) lists no bike and links no station: Open in opens the app's store page. Its red is its icon's own (5.3 to 1); the icon's yellow would not read under white initials." }
   },
   {
@@ -596,7 +598,7 @@
     "initial": "BI",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["bike_itau"] },
-    "app": { "link": "https://bikeitau.com.br/", "appStoreId": 1270864475, "googlePlayId": "pbsc.cyclefinder.tembici" },
+    "app": { "link": "https://bikeitau.com.br/", "appStoreId": 1270864475, "googlePlayId": "pbsc.cyclefinder.tembici", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "Bike Itaú is Tembici's docked bike share in Rio de Janeiro, São Paulo, Salvador, Recife, Porto Alegre and Santiago, its orange bikes rented in one app for all its towns. Its feeds (GBFS 3.0, <town>.publicbikesystem.net, PBSC's system) list no bike and link no station: Open in opens the app's store page. Tembici's shares in Bogotá, Curitiba and Brasília are rented in its tembici. app (tembici), and Buenos Aires's in BA Ecobici's (ba_ecobici). Its orange, #fe6301 on its icon, is darkened to read under white initials (4.6 to 1)." }
   },
   {
@@ -606,7 +608,7 @@
     "initial": "SR",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["stadtrad"] },
-    "app": { "link": "https://stadtrad.hamburg.de/de", "appStoreId": 420441561, "googlePlayId": "de.stadtrad.hamburg" },
+    "app": { "link": "https://stadtrad.hamburg.de/de", "appStoreId": 420441561, "googlePlayId": "de.stadtrad.hamburg", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "StadtRAD Hamburg is the city's docked bike share, run by DB Connect, its red bikes and electric cargo bikes rented in its own app. Its stations are read from the city's open data (stadtradStations), which lists no bike by itself and links no station: Open in opens the app's store page. Its red is its icon's own." }
   },
   {
@@ -616,7 +618,7 @@
     "initial": "Tb",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["tembici"] },
-    "app": { "link": "https://www.tembici.com.br/", "appStoreId": 1298652619, "googlePlayId": "pbsc.cyclefinder.tembicinosponsor" },
+    "app": { "link": "https://www.tembici.com.br/", "appStoreId": 1298652619, "googlePlayId": "pbsc.cyclefinder.tembicinosponsor", "storeOn": ["android"] },
     "rental": { "schemes": [], "hosts": [], "note": "Tembici's docked bike shares in Bogotá, Curitiba and Brasília are rented in its own app, tembici., which its page of each town links, not Bike Itaú's, which carries the bank's name in its other towns. Its feeds (GBFS 3.0, <town>.publicbikesystem.net, PBSC's system) list no bike and link no station: Open in opens the app's store page. Its site, in Portuguese, Spanish and English, leads to each town's. Its magenta, #f80082 on its icon, is darkened a little to read under white initials (4.6 to 1)." }
   },
   {
@@ -626,7 +628,7 @@
     "initial": "BA",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["ba_ecobici"] },
-    "app": { "link": "https://www.baecobici.com.ar/", "appStoreId": 1452339584, "googlePlayId": "com.tembici.ecobici" },
+    "app": { "link": "https://www.baecobici.com.ar/", "appStoreId": 1452339584, "googlePlayId": "com.tembici.ecobici", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "BA Ecobici, Buenos Aires's docked bike share, is Tembici's and rented in its app, BA Ecobici por Tembici; Mexico City's Ecobici (ecobici) is another share, with Lyft's app. Its feed (GBFS 3.0, buenosaires.publicbikesystem.net, PBSC's system) lists no bike and links no station: Open in opens the app's store page. Its blue is its icon's own." }
   },
   {
@@ -636,7 +638,7 @@
     "initial": "MB",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["mibici"] },
-    "app": { "link": "https://www.mibici.net/", "appStoreId": 6760352055, "googlePlayId": "com.lyft.android.guadalajaraapp" },
+    "app": { "link": "https://www.mibici.net/", "appStoreId": 6760352055, "googlePlayId": "com.lyft.android.guadalajaraapp", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "MiBici, Guadalajara's docked bike share, runs on PBSC's system and has an app of its own, Mi Bici Pública (Lyft's, not the Lyft app). Its feed (GBFS 3.0, guadalajara.publicbikesystem.net) lists no bike and links no station: Open in opens the app's store page. Its green, #1eaa6d on its icon, is darkened to read under white initials (4.6 to 1)." }
   },
   {
@@ -646,7 +648,7 @@
     "initial": "Bu",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["molbubi"] },
-    "app": { "link": "https://molbubi.hu/", "appStoreId": 916249357, "googlePlayId": "hu.bkk.bubi" },
+    "app": { "link": "https://molbubi.hu/", "appStoreId": 916249357, "googlePlayId": "hu.bkk.bubi", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "MOL Bubi, Budapest's bike share, is rented in BKK's app and run by Inurba (its feed's operator) on Urban Sharing's system, at stations its feed calls virtual. Its feed (GBFS 2.3, gbfs.urbansharing.com/molbubi.hu) lists only the few bikes left away from a station, and its links name no app (None://stations/ and ://vehicles/): Open in opens the app's store page. Its green, #9bcc65 on its icon, is darkened to read under white initials (4.6 to 1), well apart from Lime's." }
   },
   {
@@ -686,7 +688,7 @@
     "initial": "VL",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["vlille"] },
-    "app": { "link": "https://www.ilevia.fr/v-lille", "appStoreId": 429143032, "googlePlayId": "com.transpole.mobi" },
+    "app": { "link": "https://www.ilevia.fr/v-lille", "appStoreId": 429143032, "googlePlayId": "com.transpole.mobi", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "V'lille, the Métropole Européenne de Lille's docked bike share, is ilévia's (Keolis Lille Métropole), not JCDecaux's, and is rented in the ilévia app, which unlocks a bike at its station. Its feed (GBFS 2.3, media.ilevia.fr/opendata) lists no bike and links no station: Open in opens the app's store page. Its red is the one ilevia.fr gives V'lille (4.6 to 1)." }
   },
   {
@@ -696,7 +698,7 @@
     "initial": "BX",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["bixi"] },
-    "app": { "link": "https://bixi.com/", "appStoreId": 628543321, "googlePlayId": "com.eightd.biximobile" },
+    "app": { "link": "https://bixi.com/", "appStoreId": 628543321, "googlePlayId": "com.eightd.biximobile", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "BIXI, Montréal's docked bike share, has an app of its own (Lyft's, not the Lyft app). Its feed (GBFS 2.2, gbfs.velobixi.com) lists no bike and links no station: Open in opens the app's store page. Its red, #fe2d1e on its icon, is darkened to read under white initials (4.6 to 1)." }
   },
   {
@@ -706,7 +708,7 @@
     "initial": "In",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["indego"] },
-    "app": { "link": "https://www.rideindego.com/", "appStoreId": 1071466134, "googlePlayId": "com.bicycletransit.indego" },
+    "app": { "link": "https://www.rideindego.com/", "appStoreId": 1071466134, "googlePlayId": "com.bicycletransit.indego", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "Indego, Philadelphia's docked bike share, runs on BCycle's system and has an app of its own, Bicycle Transit Systems', which rideindego.com links. Its feed (GBFS 1.1, gbfs.bcycle.com) names the BCycle app in rental_apps and links each station on www.bcycle.com/applink, which now redirects to a page on revolutionbts.com, and its association files answer with redirects too: Open in opens the Indego app's store page. Its blue, #2184c8 on its icon, is darkened a little to read under white initials (4.6 to 1)." }
   },
   {
@@ -716,7 +718,7 @@
     "initial": "Mt",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["metro_bike_share"] },
-    "app": { "link": "https://bikeshare.metro.net/", "appStoreId": 1121738367, "googlePlayId": "com.bicycletransit.MetroBikeShare" },
+    "app": { "link": "https://bikeshare.metro.net/", "appStoreId": 1121738367, "googlePlayId": "com.bicycletransit.MetroBikeShare", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "Metro Bike Share, Los Angeles Metro's docked bike share, runs on BCycle's system, as Indego does, and has an app of its own, Bicycle Transit Systems', which bikeshare.metro.net/app links. Its feed (GBFS 1.1, gbfs.bcycle.com/bcycle_lametro) names the BCycle app in rental_apps and links each station on www.bcycle.com/applink, which redirects to a page on revolutionbts.com: Open in opens the Metro Bike Share app's store page. Its green, #78d64a on its icon, is darkened to read under white initials (4.6 to 1), and its initials are Mt, as MiBici's, green too, are MB. Its feed is held until both apps carry the brand (Desk [713], 13 December 2026)." }
   },
   {
@@ -726,7 +728,7 @@
     "initial": "Mo",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["mobi_"] },
-    "app": { "link": "https://www.mobibikes.ca/", "appStoreId": 1076524221, "googlePlayId": "com.choosit.smoove" },
+    "app": { "link": "https://www.mobibikes.ca/", "appStoreId": 1076524221, "googlePlayId": "com.choosit.smoove", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "Mobi by Rogers, Vancouver's docked bike share, runs on Fifteen's system (Smoove), whose app it is. Its feed (GBFS 2.2, gbfs.kappa.fifteen.eu) lists each bike, nearly all at their station, and gives bikes, stations and the app alike a placeholder link, todo://app: Open in opens the app's store page. Its red is its icon's own (4.9 to 1)." }
   },
   {
@@ -736,7 +738,7 @@
     "initial": "OV",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["ns_ov_fiets"] },
-    "app": { "link": "https://www.ns.nl/ov-fiets", "appStoreId": 370362301, "googlePlayId": "nl.ns.android.activity" },
+    "app": { "link": "https://www.ns.nl/ov-fiets", "appStoreId": 370362301, "googlePlayId": "nl.ns.android.activity", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "OV-fiets is NS's (Nederlandse Spoorwegen) bike hire at nearly 300 stations and stops in the Netherlands, a day rental more than a share: a bike is rented with an NS Flex season ticket on an OV-chipkaart or OV-pas held to its lock, for up to seven days, and goes back where it was taken; the NS app shows the hire. Its feed (GBFS 1.0, gbfs.openov.nl/ovfiets, system ovfiets) counts the bikes at each location, its one rental method the card, lists no bike and links no location: Open in opens the NS app's store page. Its yellow, #ffc818 on NS's icon, is darkened to ochre to read under white initials (4.6 to 1)." }
   },
   {
@@ -746,7 +748,7 @@
     "initial": "BB",
     "bikesOnly": true,
     "systemIds": { "exact": ["bluebike"], "prefixes": ["bluebike_"] },
-    "app": { "link": "https://blue-bike.be/", "appStoreId": 6448990220, "googlePlayId": "be.bluebike.rider" },
+    "app": { "link": "https://blue-bike.be/", "appStoreId": 6448990220, "googlePlayId": "be.bluebike.rider", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "Blue-bike is Blue-mobility's bike hire at about 330 stations in Belgium, at railway stations, bus stops and park and rides, a day rental more than a share: each bike's digital lock opens in Blue-bike's app, and the bike goes back where it was taken, except in Ghent's and Leuven's transport regions and at Brussels Airport. Its feed (GBFS 2.3, on De Lijn's API, api.delijn.be/gbfs) counts the bikes at each station, lists no bike and links no station: Open in opens the app's store page. Its id is bluebike alone or starts bluebike_, so that Boston's Bluebikes (bluebikes in MobilityData's catalog, Lyft's) is not taken for it. Its blue, #00b4f5 on its icon, is darkened to read under white initials (4.6 to 1)." }
   },
   {
@@ -756,7 +758,7 @@
     "initial": "SC",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["santander_cycles"] },
-    "app": { "link": "https://tfl.gov.uk/modes/cycling/santander-cycles", "appStoreId": 6748404131, "googlePlayId": "com.lyft.android.londonapp" },
+    "app": { "link": "https://tfl.gov.uk/modes/cycling/santander-cycles", "appStoreId": 6748404131, "googlePlayId": "com.lyft.android.londonapp", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "Santander Cycles, Transport for London's docked bike share. Its app, TfL Santander Cycles, is one Lyft made for it (from 17 November 2026; not the Lyft app). It has no GBFS feed: TfL's open BikePoint API (api.tfl.gov.uk/BikePoint) counts the bikes, e-bikes and empty docks at each docking station and links none, so Open in opens the app's store page. Its red, #e22e27 on its icon, is darkened a little to read under white initials (4.9 to 1)." }
   },
   {
@@ -766,7 +768,7 @@
     "initial": "Fx",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["felyx_"] },
-    "app": { "link": "https://www.felyx.com/", "appStoreId": 1250107307, "googlePlayId": "com.felyx.android" },
+    "app": { "link": "https://www.felyx.com/", "appStoreId": 1250107307, "googlePlayId": "com.felyx.android", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "felyx, Cooltra's, rents e-mopeds and, in Rotterdam and Nijmegen, e-bikes left anywhere in its area, in the felyx app. Its feeds (GBFS 3.0, maas.zeus.cooltra.com/gbfs/<town>/3.0/en/, system Cooltra) list its mopeds too, which the reader leaves out, and link no bike: Open in opens the app's store page. A town's feed also lists a few of another town's bikes (Rotterdam's two of Barcelona's, Nijmegen's 37 of Rotterdam's), which its box leaves out. Its green is its icon's." }
   },
   {
@@ -776,7 +778,7 @@
     "initial": "Co",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["cooltra_"] },
-    "app": { "link": "https://cooltra.com/", "appStoreId": 1083424977, "googlePlayId": "com.mobime.ecooltra" },
+    "app": { "link": "https://cooltra.com/", "appStoreId": 1083424977, "googlePlayId": "com.mobime.ecooltra", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "Cooltra rents e-mopeds in Spain, Italy, Paris and Lisbon and, in Barcelona, e-bikes left anywhere in its area, in its app (the felyx app rents them too). Its feeds are felyx's, on the same host (GBFS 3.0, maas.zeus.cooltra.com/gbfs/barcelona/3.0/en/), and link no bike: Open in opens the Cooltra app's store page, though the feed's rental_apps names felyx's. Its blue, #008aff on its icon, is darkened to read under white initials (4.6 to 1)." }
   },
   {
@@ -786,7 +788,7 @@
     "initial": "Ch",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["check_"] },
-    "app": { "link": "https://ridecheck.app/", "appStoreId": 1484477681, "googlePlayId": "app.ridecheck.android" },
+    "app": { "link": "https://ridecheck.app/", "appStoreId": 1484477681, "googlePlayId": "app.ridecheck.android", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "Check (Check Technologies) rents e-mopeds across the Netherlands and, in Rotterdam, Tilburg, Breda and Schiedam, e-bikes left anywhere in its area, in its app. Its feeds (GBFS 3.0, api.ridecheck.app/gbfs/v3/<town>/) list its mopeds too, which the reader leaves out, give no rental_apps and link no bike: Open in opens the app's store page. Its black is its icon's." }
   },
   {
@@ -816,7 +818,7 @@
     "initial": "Lo",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["lovelo"] },
-    "app": { "link": "https://lovelolibreservice.fr/", "appStoreId": 6448919282, "googlePlayId": "com.urbansharing.citybike.rouen" },
+    "app": { "link": "https://lovelolibreservice.fr/", "appStoreId": 6448919282, "googlePlayId": "com.urbansharing.citybike.rouen", "storeOn": ["ios", "android"] },
     "rental": { "schemes": ["lovelolibreservice"], "hosts": [], "note": "Lovélo libre-service, the Métropole Rouen Normandie's docked bike share, is Inurba's (CITYBIKE Normandie) on Urban Sharing's system. Its feed (GBFS 2.3, gbfs.urbansharing.com/lovelolibreservice.fr) lists no bike and links each station to the app by the scheme its rental_apps gives, lovelolibreservice://stations/ and the station's id; without the app, its store page opens. Its plum is its icon's." }
   },
   {
@@ -826,7 +828,7 @@
     "initial": "VB",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["verona_bike"] },
-    "app": { "link": "https://bikeverona.it/", "appStoreId": 1495050516, "googlePlayId": "com.urbansharing.citybike.verona" },
+    "app": { "link": "https://bikeverona.it/", "appStoreId": 1495050516, "googlePlayId": "com.urbansharing.citybike.verona", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "Verona Bike, Verona's docked bike share, is IGPDecaux's on Urban Sharing's system. Its feed (GBFS 2.3, gbfs.urbansharing.com/bikeverona.it) lists no bike and links each station on \"Verona Bike://stations/\", a scheme with a space, which no app can claim: none is taken, and Open in opens the app's store page. Its blue is its icon's." }
   },
   {
@@ -836,7 +838,7 @@
     "initial": "OB",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["oslo_bysykkel"] },
-    "app": { "link": "https://oslobysykkel.no/", "appStoreId": 1092618048, "googlePlayId": "no.urbaninfrastructure.bysykkel" },
+    "app": { "link": "https://oslobysykkel.no/", "appStoreId": 1092618048, "googlePlayId": "no.urbaninfrastructure.bysykkel", "storeOn": ["ios", "android"] },
     "rental": { "schemes": ["oslobysykkel"], "hosts": [], "note": "Oslo Bysykkel, Oslo's docked bike share, is UIP Bauer Media Outdoor Norge's on Urban Sharing's system. Its feed (GBFS 2.3, gbfs.urbansharing.com/oslobysykkel.no) lists no bike and links each station to the app by the scheme its rental_apps gives, oslobysykkel://stations/ and the station's id; without the app, its store page opens. Its blue, #0073e6 on its icon, is darkened a shade to read under white initials (4.6 to 1)." }
   },
   {
@@ -846,7 +848,7 @@
     "initial": "Tg",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["tugo"] },
-    "app": { "link": "https://tugobikeshare.com/", "appStoreId": 557237724, "googlePlayId": "pbsc.bikes" },
+    "app": { "link": "https://tugobikeshare.com/", "appStoreId": 557237724, "googlePlayId": "pbsc.bikes", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "Tugo, Tucson's docked bike share, runs on PBSC's system (Lyft Urban Solutions) and is rented in PBSC's own app, which tugobikeshare.com links on both stores. Its feed (GBFS 3.0, tucson.publicbikesystem.net) names no app and links no station: Open in opens the PBSC app's store page. Its blue is its logo's (6.7 to 1). Its feed is held until both apps carry the brand (Desk [716], 13 December 2026)." }
   },
   {
@@ -866,7 +868,7 @@
     "initial": "Bl",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["bublr"] },
-    "app": { "link": "https://bublrbikes.org/", "appStoreId": 371185597, "googlePlayId": "com.bcycle" },
+    "app": { "link": "https://bublrbikes.org/", "appStoreId": 371185597, "googlePlayId": "com.bcycle", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "Bublr Bikes, Milwaukee's docked bike share, runs on BCycle's system and is rented in the BCycle app, which its feed's rental_apps and bublrbikes.org name on both stores. Its feed (GBFS 1.1, gbfs.bcycle.com/bcycle_bublr) links each station on www.bcycle.com/applink, which redirects to a page on revolutionbts.com, as Indego's does: no link is taken, and Open in opens the BCycle app's store page. Its blue, #1ab7ea on its logo, is darkened to read under white initials (4.6 to 1), and its initials are Bl, as Binbin's are Bb and BUBI's Bu. Its feed is held until both apps carry the brand (Desk [716], 13 December 2026)." }
   },
   {
@@ -886,7 +888,7 @@
     "initial": "HS",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["hsl_city_bikes"] },
-    "app": { "link": "https://www.hsl.fi/en/citybikes", "appStoreId": 1340229182, "googlePlayId": "fi.hsl.app" },
+    "app": { "link": "https://www.hsl.fi/en/citybikes", "appStoreId": 1340229182, "googlePlayId": "fi.hsl.app", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "Helsinki's and Espoo's city bikes are HSL's (Helsinki Region Transport), on Fifteen's system, run by Inurba. A rider signs up in the HSL app or on hsl.fi and unlocks a bike at its station with a cyclist id; the app shows the stations. Its feed (GBFS 2.2, gbfs.theta.fifteen.eu, under the ODbL) names no app and links no station: Open in opens the HSL app's store page. Its season is 1 April to 31 October: out of it, its 456 stations list no bike. Its blue, #017ac9 on the HSL app's icon, is darkened a shade to read under white initials (4.6 to 1). Its feed is held until both apps carry the brand (Desk [716], 13 December 2026)." }
   },
   {
@@ -896,7 +898,7 @@
     "initial": "Ma",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["malmo_by_bike"] },
-    "app": { "link": "https://www.malmobybike.se/", "appStoreId": 1087062544, "googlePlayId": "com.smartbikeapp.malmo" },
+    "app": { "link": "https://www.malmobybike.se/", "appStoreId": 1087062544, "googlePlayId": "com.smartbikeapp.malmo", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "Malmö by bike, Malmö's docked bike share, is Bauer Media Outdoor's on Urban Sharing's system, with an app of its own, whose store pages name malmobybike.se. It has no GBFS feed: its stations are read from the list its own site's map reads, Urban Sharing's rider API (rider.api.urbansharing.com/systems/bmo-malmo/dock-groups, src/lib/urbanSharingDockGroups.ts), which links no station: Open in opens the app's store page. Its green is its icon's (12 to 1), and its initials are Ma, as MiBici's are MB. Its feed is held until both apps carry the brand (Desk [716], 13 December 2026)." }
   },
   {
@@ -906,7 +908,7 @@
     "initial": "LV",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["le_velo_tbm"] },
-    "app": { "link": "https://www.infotbm.com/fr/le-velo-conseils-utilisation", "appStoreId": 1492096341, "googlePlayId": "com.infotbm.tbm" },
+    "app": { "link": "https://www.infotbm.com/fr/le-velo-conseils-utilisation", "appStoreId": 1492096341, "googlePlayId": "com.infotbm.tbm", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "Le Vélo par TBM, Bordeaux Métropole's docked bike share on its TBM network (Keolis Bordeaux), is rented in the TBM mobilités app, which unlocks a bike from the phone; infotbm.com links it on the App Store, and on Android still links Cykleo's former Le Vélo app, which Google Play no longer has. Its GBFS is Mecatran's, with a key in its address: its stations are read from Bordeaux Métropole's open dataset ci_vcub_p (Licence Ouverte, src/lib/bordeauxVcub.ts), which links no station: Open in opens the TBM mobilités app's store page. Its magenta is the one infotbm.com gives Le Vélo's pages (4.6 to 1), and its initials are LV. Its feed is held until both apps carry the brand (Desk [716], 13 December 2026)." }
   },
   {
@@ -925,7 +927,7 @@
     "initial": "Cv",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["carvelo"] },
-    "app": { "link": "https://www.carvelo.ch/", "appStoreId": 1272672674, "googlePlayId": "ch.carvelo2go.app" },
+    "app": { "link": "https://www.carvelo.ch/", "appStoreId": 1272672674, "googlePlayId": "ch.carvelo2go.app", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": ["carvelo.ch"], "note": "carvelo is the Mobility Academy of the TCS's share of electric cargo bikes across Switzerland, each kept by a host, a shop or a hotel, and brought back there. Its feed (GBFS 3.0, MobiData BW's copy of Switzerland's open data) links each station on www.carvelo.ch/applinks/booking, which its apps claim on both platforms (apple-app-site-association and assetlinks.json); without the app, the link opens the site's page on how it works. Its red is its icon's own (4.7 to 1)." }
   },
   {
@@ -935,7 +937,7 @@
     "initial": "Pe",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["pick_e_bike"] },
-    "app": { "link": "https://www.pickebike.ch/", "appStoreId": 1373747610, "googlePlayId": "ch.pickebike" },
+    "app": { "link": "https://www.pickebike.ch/", "appStoreId": 1373747610, "googlePlayId": "ch.pickebike", "storeOn": ["ios", "android"] },
     "rental": { "schemes": ["pickebike"], "hosts": [], "note": "Pick-e-Bike is Basel's share of e-bikes left anywhere in its zone, from Basel to Liestal, with electric mopeds, which the map leaves out. Its feed (GBFS 3.0, MobiData BW's copy of Switzerland's open data) links each bike to its app by its scheme, pickebike://reserve and the bike's number; without the app, nothing opens it, and the app's store page does (its site claims only its bikes' QR codes). Its red is its icon's own (4.7 to 1)." }
   },
   {
@@ -945,7 +947,7 @@
     "initial": "Br",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["bleeper"] },
-    "app": { "link": "https://bleeperactive.com/", "appStoreId": 6755194502, "googlePlayId": "bleeper.active.app" },
+    "app": { "link": "https://bleeperactive.com/", "appStoreId": 6755194502, "googlePlayId": "bleeper.active.app", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": ["bleeperbike.app.link"], "note": "Bleeper's bikes and e-bikes stand anywhere in Dublin, on ATOM Mobility's system, as Yoio's and MOIN's scooters: its links, on bleeperbike.app.link, name each bike by the number it carries and open the store page without the app. Its orange is its icon's, darkened to read under white initials (4.6 to 1), and its initials are Br, as Bl is Bublr's." }
   },
   {
@@ -955,7 +957,7 @@
     "initial": "My",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["moby"] },
-    "app": { "link": "https://mobybikes.com/", "appStoreId": 1579504337, "googlePlayId": "com.sharebike.android.moby" },
+    "app": { "link": "https://mobybikes.com/", "appStoreId": 1579504337, "googlePlayId": "com.sharebike.android.moby", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": ["moby-move.app.link"], "note": "Moby's e-bikes stand anywhere in Dublin and Dún Laoghaire, on ATOM Mobility's system, as Bleeper's: its links, on moby-move.app.link, name each bike by a code of its own and open the store page without the app. Its green is its icon's, darkened to read under white initials (4.7 to 1), and its initials are My, as Mo is Mobi's." }
   },
   {
@@ -965,7 +967,7 @@
     "initial": "BC",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["bcycle"] },
-    "app": { "link": "https://revolutionbts.com/bcycle-app/", "appStoreId": 371185597, "googlePlayId": "com.bcycle" },
+    "app": { "link": "https://revolutionbts.com/bcycle-app/", "appStoreId": 371185597, "googlePlayId": "com.bcycle", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "BCycle's app rents the docked bikes of some twenty American towns, each under its own name: Pacers Bikeshare in Indianapolis, the first on the map, GREENbike in Salt Lake City and Ogden, and Boulder BCycle. Those with an app or a name of their own keep it (Indego, Metro Bike Share, Bublr Bikes). BCycle's owner is called Revolution since 23 June 2026; its app keeps its name and its store pages. The feeds (GBFS 1.1, gbfs.bcycle.com, one a town) link each station on www.bcycle.com/applink, which redirects to a page on revolutionbts.com, as Bublr's do: no link is taken, and Open in opens the app's store page. Its black is its icon's." }
   },
   {
@@ -1002,7 +1004,7 @@
     "initial": "TB",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["trondheim_bysykkel"] },
-    "app": { "link": "https://trondheimbysykkel.no/", "appStoreId": 1369123147, "googlePlayId": "no.urbaninfrastructure.bysykkel.trondheim" },
+    "app": { "link": "https://trondheimbysykkel.no/", "appStoreId": 1369123147, "googlePlayId": "no.urbaninfrastructure.bysykkel.trondheim", "storeOn": ["ios", "android"] },
     "rental": { "schemes": ["trondheimbysykkel"], "hosts": [], "note": "Trondheim Bysykkel, Trondheim's docked bike share, is UIP Bauer Media Outdoor Norge's on Urban Sharing's system, as Oslo Bysykkel, with an app of its own. Its feed (GBFS 2.3, gbfs.urbansharing.com/trondheimbysykkel.no) lists no bike and links each station to the app by the scheme its rental_apps gives, trondheimbysykkel://stations/ and the station's id; without the app, its store page opens. Its red is its icon's own (4.7 to 1)." }
   },
   {
@@ -1012,7 +1014,7 @@
     "initial": "Cy",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["cyclocity_vilnius"] },
-    "app": { "link": "https://www.cyclocity.lt/", "appStoreId": 1414197331, "googlePlayId": "com.jcdecaux.vls.vilnius" },
+    "app": { "link": "https://www.cyclocity.lt/", "appStoreId": 1495796990, "googlePlayId": "com.jcdecaux.vls.vilnius" },
     "rental": { "schemes": [], "hosts": [], "note": "Cyclocity is JCDecaux's name for its docked bike share in Vilnius, with an app of its own there; its other towns' shares have their own names (dublinbikes, vel'OH!, Lundahoj). Its feed (GBFS 3.0, api.cyclocity.fr/contracts/vilnius) lists no bike and links no station, so Open in opens the app's store page. Its red is its icon's own (6.6 to 1)." }
   },
   {
@@ -1022,7 +1024,7 @@
     "initial": "Lé",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["levelo"] },
-    "app": { "link": "https://levelo.ampmetropole.fr/fr/", "appStoreId": 6444705742, "googlePlayId": "io.birota.levelo" },
+    "app": { "link": "https://levelo.ampmetropole.fr/fr/", "appStoreId": 6444705742, "googlePlayId": "io.birota.levelo", "storeOn": ["ios", "android"] },
     "rental": { "schemes": ["levelo"], "hosts": [], "note": "levélo is the e-bike share of the Métropole d'Aix-Marseille-Provence in Marseille, docked at stations, on Fifteen's system with an app of its own. Its feed (GBFS 3.0, gbfs.omega.fifteen.eu, under the ODbL) lists each bike with its station and links both to the app, levelo://app and an id; without the app, its store page opens. A bike at no station is at a depot or lost, and is left out. Its orange is its icon's, darkened for white text (4.6 to 1)." }
   },
   {
@@ -1032,7 +1034,7 @@
     "initial": "Bz",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["bizi_es"] },
-    "app": { "link": "https://bizi.zaragoza.es/es", "appStoreId": 6738285943, "googlePlayId": "com.lyft.android.zaragozaapp" },
+    "app": { "link": "https://bizi.zaragoza.es/es", "appStoreId": 6738285943, "googlePlayId": "com.lyft.android.zaragozaapp", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "Bizi is Zaragoza's docked bike share, the city's, on PBSC's system with an app of its own since January 2025; bizizaragoza.com is the old share's site. Its feed (GBFS 3.0, zaragoza.publicbikesystem.net) lists no bike and links no station: Open in opens the app's store page. Its green is its icon's own (4.6 to 1)." }
   },
   {
@@ -1042,7 +1044,7 @@
     "initial": "AA",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["aar_bike"] },
-    "app": { "link": "https://aarbike.com.tr/", "appStoreId": 1572371833, "googlePlayId": "com.linkago.mediaport.aos.aos" },
+    "app": { "link": "https://aarbike.com.tr/", "appStoreId": 1572371833, "googlePlayId": "com.linkago.mediaport.aos.aos", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "AAR Bike is Konya's docked bike share, on Linka's locks and system. Its feed (GBFS 2.3, app.linkalock.com) links no bike and no station: Open in opens the app's store page. Its stations alone are read (listsDockedBikes): its list of bikes gives the docked ones no position, and has several hundred more at no station, some of them in other Turkish towns, which are left out, as the share rents from its stations. Its green is its icon's own (7.1 to 1)." }
   },
   {
@@ -1052,7 +1054,7 @@
     "initial": "Bo",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["bilbaobizi"] },
-    "app": { "link": "https://apps.apple.com/es/app/id6740924588", "appStoreId": 6740924588, "googlePlayId": "com.lyft.android.bilbaoapp" },
+    "app": { "link": "https://apps.apple.com/es/app/id6740924588", "appStoreId": 6740924588, "googlePlayId": "com.lyft.android.bilbaoapp", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "Bilbaobizi is the city of Bilbao's docked e-bike share, on PBSC's system with an app of its own; Bizkaibizi, the province's, is nextbike's. Its feed (GBFS 3.0, bilbao.publicbikesystem.net) lists no bike and links no station: Open in opens the app's store page. The city's pages on it refuse automated reads (23 December 2026) and bilbaobizi.eus's certificate has run out, so its link is its App Store page. Its red is its icon's own (4.6 to 1)." }
   },
   {
@@ -1062,7 +1064,7 @@
     "initial": "Ko",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["kolumbus"] },
-    "app": { "link": "https://www.kolumbus.no/reise/sykkel-oversikt/bysykkelen/", "appStoreId": 565091833, "googlePlayId": "Kolumbus.Sanntid.Android" },
+    "app": { "link": "https://www.kolumbus.no/reise/sykkel-oversikt/bysykkelen/", "appStoreId": 565091833, "googlePlayId": "Kolumbus.Sanntid.Android", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "Kolumbus, Rogaland's public transport company, rents its docked e-bikes (Bysykkelen) around Stavanger in its own app. Its feed (GBFS 3.0, Entur's kolumbusbysykkel, under the NLOD) counts the bikes at each station and links none: Open in opens the app's store page. Its green, #3cb454 on its site, is darkened to read under white initials (4.6 to 1)." }
   },
   {
@@ -1082,7 +1084,7 @@
     "initial": "Bk",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["biki_es"] },
-    "app": { "link": "https://www.auvasa.es/biki/", "appStoreId": 6444631358, "googlePlayId": "com.publicbikesystem.biki" },
+    "app": { "link": "https://www.auvasa.es/biki/", "appStoreId": 6444631358, "googlePlayId": "com.publicbikesystem.biki", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "BIKI is Valladolid's docked bike share, run by AUVASA, the city's bus company, on PBSC's system with an app of its own. Its feed (GBFS 3.0, valladolid.publicbikesystem.net) lists no bike and links no station: Open in opens the app's store page. Its orange is its icon's #FF6620, darkened for white text (4.6 to 1)." }
   },
   {
@@ -1092,7 +1094,7 @@
     "initial": "àV",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["avelo_"] },
-    "app": { "link": "https://aveloquebec.ca/", "appStoreId": 1568536819, "googlePlayId": "com.publicbikesystem.avelo" },
+    "app": { "link": "https://aveloquebec.ca/", "appStoreId": 1568536819, "googlePlayId": "com.publicbikesystem.avelo", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "àVélo is the docked e-bike share of Québec's transit agency, the RTC, on PBSC's system with an app of its own, open from 15 April to 15 November. Its feed (GBFS 3.0, quebec.publicbikesystem.net) lists no bike and links no station, and its link to the app is a Firebase Dynamic Link, a service Google closed in 2025: Open in opens the app's store page. Its green is its icon's, darkened for white text (4.6 to 1)." }
   },
   {
@@ -1102,7 +1104,7 @@
     "initial": "Mi",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["mibicitubici"] },
-    "app": { "link": "https://www.mibicitubici.gob.ar/", "appStoreId": 1061995533, "googlePlayId": "ar.gob.mbtb" },
+    "app": { "link": "https://www.mibicitubici.gob.ar/", "appStoreId": 1061995533, "googlePlayId": "ar.gob.mbtb", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "Mi bici tu bici is Rosario's docked bike share, run by the city's mobility agency (Ente de la Movilidad de Rosario) with an app of its own. Its feed (GBFS 1.0, on its site) lists no bike and links no station: Open in opens the app's store page. Its blue is its icon's, taken by eye (5.2 to 1)." }
   },
   {
@@ -1112,7 +1114,7 @@
     "initial": "Vo",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["vilvolt"] },
-    "app": { "link": "https://vilvolt.fr/", "appStoreId": 1571674682, "googlePlayId": "io.birota.vilvolt" },
+    "app": { "link": "https://vilvolt.fr/", "appStoreId": 1571674682, "googlePlayId": "io.birota.vilvolt", "storeOn": ["ios", "android"] },
     "rental": { "schemes": ["vilvolt"], "hosts": [], "note": "Vilvolt is the docked e-bike share of the Communauté d'agglomération d'Épinal, on Fifteen's system with an app of its own. Its feed (GBFS 3.0, gbfs.partners.fifteen.eu, under the ODbL) lists each bike with its station and links both to the app, vilvolt://app and an id; without the app, its store page opens. A bike at no station is at a depot or lost, and is left out. Its red is its icon's, darkened for white text (4.7 to 1)." }
   },
   {
@@ -1122,7 +1124,7 @@
     "initial": "Vt",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["velivert"] },
-    "app": { "link": "https://www.velivert.fr/fr/", "appStoreId": 6448992752, "googlePlayId": "io.birota.velivert" },
+    "app": { "link": "https://www.velivert.fr/fr/", "appStoreId": 6448992752, "googlePlayId": "io.birota.velivert", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "Vélivert is the docked e-bike share of Saint-Étienne Métropole, on Fifteen's system with an app of its own. Its feed (GBFS 2.2, api.saint-etienne-metropole.fr, under the ODbL) lists each bike with its station and links neither: Open in opens the app's store page. A bike at no station is at a depot or lost, and is left out. Its green is its icon's own (11.3 to 1)." }
   },
   {
@@ -1132,7 +1134,7 @@
     "initial": "CV",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["c_velo"] },
-    "app": { "link": "https://www.c-velo.fr/", "appStoreId": 1611784722, "googlePlayId": "com.publicbikesystem.cvelo" },
+    "app": { "link": "https://www.c-velo.fr/", "appStoreId": 1611784722, "googlePlayId": "com.publicbikesystem.cvelo", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "C.vélo is the docked bike share of Clermont-Ferrand's transit authority (SMTC-AC), run by CityBike France on PBSC's system with an app of its own. Its feed (GBFS 3.0, clermontferrand.publicbikesystem.net, under the Licence Ouverte 2.0) lists no bike and links no station: Open in opens the app's store page. Its red is its icon's #FF0000, darkened for white text (4.6 to 1)." }
   },
   {
@@ -1142,7 +1144,7 @@
     "initial": "Cr",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["bicicoruna"] },
-    "app": { "link": "https://www.bicicoruna.es/", "appStoreId": 1672232972, "googlePlayId": "org.coruna.appcoruna" },
+    "app": { "link": "https://www.bicicoruna.es/", "appStoreId": 1672232972, "googlePlayId": "org.coruna.appcoruna", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "BiciCoruña is A Coruña's docked bike share, on PBSC's system. The city's own app, App Coruña, rents it, and its site names no other. Its feed (GBFS 3.0, acoruna.publicbikesystem.net) lists no bike and links no station: Open in opens the app's store page. Its blue is its logo's #00AEEF, darkened for white text (4.6 to 1)." }
   },
   {
@@ -1152,7 +1154,7 @@
     "initial": "dB",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["dbizi"] },
-    "app": { "link": "https://www.dbizi.eus/", "appStoreId": 557237724, "googlePlayId": "pbsc.bikes" },
+    "app": { "link": "https://www.dbizi.eus/", "appStoreId": 557237724, "googlePlayId": "pbsc.bikes", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "Dbizi is San Sebastián's docked bike share, on PBSC's system, whose app its site links. Its feed (GBFS 3.0, sansebastian.publicbikesystem.net) lists no bike and links no station: Open in opens the app's store page. Its blue is its logo's own (8.9 to 1)." }
   },
   {
@@ -1172,7 +1174,7 @@
     "initial": "Vy",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["velonecy"] },
-    "app": { "link": "https://mobilites.grandannecy.fr/velonecy-60-minutes", "appStoreId": 1566378223, "googlePlayId": "fr.franceveloconnecte.grandannecy" },
+    "app": { "link": "https://mobilites.grandannecy.fr/velonecy-60-minutes", "appStoreId": 1566378223, "googlePlayId": "fr.franceveloconnecte.grandannecy", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "Vélonecy 60 minutes is the docked e-bike share of Grand Annecy, on Fifteen's system with an app of its own. Its feed (GBFS 3.0, gbfs.partners.fifteen.eu, under the ODbL) lists each bike with its station and links neither: Open in opens the app's store page. A bike at no station is left out. Its green is its icon's, darkened for white text (4.7 to 1)." }
   },
   {
@@ -1191,7 +1193,7 @@
     "initial": "Hm",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["sobi_hamilton"] },
-    "app": { "link": "https://hamiltonbikeshare.ca/", "appStoreId": 641497286, "googlePlayId": "com.socialbicycles.app" },
+    "app": { "link": "https://hamiltonbikeshare.ca/", "appStoreId": 641497286, "googlePlayId": "com.socialbicycles.app", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "Hamilton Bike Share, once SoBi Hamilton, is the bike share of Hamilton, Ontario, on Social Bicycles's system, whose app rents it. Its feed (GBFS 1.0, hamilton.socialbicycles.com) counts the bikes of each station and lists those locked elsewhere, which rent too (untypedFreeBikes), and links neither: Open in opens the app's store page. Its blue is its app icon's own (4.9 to 1)." }
   },
   {
@@ -1211,7 +1213,7 @@
     "initial": "Pg",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["pogoh"] },
-    "app": { "link": "https://pogoh.com/", "appStoreId": 557237724, "googlePlayId": "pbsc.bikes" },
+    "app": { "link": "https://pogoh.com/", "appStoreId": 557237724, "googlePlayId": "pbsc.bikes", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "POGOH is Bike Share Pittsburgh's docked bike share, on PBSC's system, whose app its site links. Its feed (GBFS 3.0, pittsburgh.publicbikesystem.net) lists no bike and links no station: Open in opens the app's store page. Its blue is its logo's own (10.7 to 1)." }
   },
   {
@@ -1221,7 +1223,7 @@
     "initial": "Mk",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["monabike"] },
-    "app": { "link": "https://monabike.mc/", "appStoreId": 1542802881, "googlePlayId": "group.flowbird.monaco" },
+    "app": { "link": "https://monabike.mc/", "appStoreId": 1542802881, "googlePlayId": "group.flowbird.monaco", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "MonaBike is Monaco's docked e-bike share, run by its bus company, the CAM, on PBSC's system. Monapass, Monaco's own transport app, rents it, as PBSC's does. Its feed (GBFS 3.0, monaco.publicbikesystem.net) lists no bike and links no station: Open in opens the app's store page. Its green is its logo's #94C23D, darkened for white text (4.7 to 1)." }
   }
 ]

@@ -118,6 +118,11 @@ signs are drawn from zoom 16, two levels before the close-up, with their bikes c
 48 St). A parking spot, as Lime's, keeps zoom 18. The website from 1 December 2026, the apps from 1.5.5 (the
 iPhone's ScooterMapLook.dockedShareMetresPerPoint, four times the close-up's, about zoom 15.7 in Zürich, and
 Android's the same); the apps of before draw a docked share's bikes as dots from zoom 16 and its signs close up.
+A docked share whose feed lists its bikes one by one with their station (`bikeStations` with `stationedBikesOnly`:
+levélo, Vélivert, Vilvolt, Vélonecy, Vélo Tanlib and HSL's in Helsinki) says so too since 23 December 2026: until then
+its signs came only close in, as a parking spot's. A station in `testStations` (a test dock, a workshop, a station
+listed twice) is left out with its bikes. `docksHoldBikes` is for a feed whose free docks are all its docks, and
+`motorisedBikes` for one whose types call its e-bikes pedal bikes.
 Since 2 December 2026, once both apps' 1.5.5 were live, the other docked systems that release knows, Vélib' first
 (docs/bikes-catalog-plan.md, "Switched on: the held bike feeds").
 A share with no GBFS feed is read as one: Santander Cycles in London from TfL's BikePoint API (`tflBikePoint`,

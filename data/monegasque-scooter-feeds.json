@@ -20,7 +20,11 @@
       },
       "discoveryUrl": "https://monaco.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json",
       "bikesOnly": true,
-      "dockedBikes": true
+      "dockedBikes": true,
+      "testStations": [
+        "37",
+        "67"
+      ]
     }
   ]
 }

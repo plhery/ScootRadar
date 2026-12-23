@@ -119,6 +119,9 @@ function validateCatalog() {
     // Play, whose page the Android app opens where the app is not installed, as the iPhone opens the
     // App Store's; each was checked on its public Play page to be the operator's (10 November 2026).
     // Without one, Android opens the link in the browser.
+    // storeOn is where no app is known to claim the link, which is then only the operator's site: there the website
+    // opens the app's page in the store, whose button opens the app where it is installed (23 December 2026, by each
+    // host's apple-app-site-association and assetlinks.json). The apps need none of it: they try the link for an app first.
     if (provider.app !== undefined && !(
       /^https:\/\/[a-z0-9.-]+\/[\w\-.~%&=?/]*$/.test(provider.app.link) && Number.isInteger(provider.app.appStoreId) && provider.app.appStoreId > 0
     )) {
@@ -126,6 +129,14 @@ function validateCatalog() {
     }
     if (provider.app?.googlePlayId !== undefined && !/^[A-Za-z]\w*(\.[A-Za-z]\w*)+$/.test(provider.app.googlePlayId)) {
       throw new Error(`Provider ${provider.key}: googlePlayId needs to be an Android package name`);
+    }
+    const { link = '', googlePlayId, storeOn } = provider.app ?? {};
+    if (storeOn !== undefined && !(Array.isArray(storeOn) && ['ios', 'ios,android', 'android'].includes(String(storeOn)))) {
+      throw new Error(`Provider ${provider.key}: storeOn is "ios", "android" or both, in that order`);
+    }
+    if (storeOn?.includes('android') && !googlePlayId) throw new Error(`Provider ${provider.key}: storeOn "android" needs a googlePlayId`);
+    if (/^https:\/\/(apps\.apple|play\.google)\.com\//.test(link) && storeOn?.length !== 2) {
+      throw new Error(`Provider ${provider.key}: a link to one store needs storeOn for both, or it opens on the other's phones`);
     }
     if (provider.rental !== undefined) validateRental(provider);
     // The site of a brand without an app (LastenVelo Freiburg's), which its cards' button opens instead: the apps read
@@ -166,10 +177,15 @@ function commentLines(text, prefix) {
 const longestPrefix = provider => Math.max(0, ...(provider.systemIds?.prefixes ?? []).map(prefix => prefix.length));
 const matcherOrder = [...providers].sort((a, b) => longestPrefix(b) - longestPrefix(a));
 
+// The stores the website opens instead of the link, with the Android app's id where it is one of them.
+const storePages = ({ storeOn, googlePlayId }) => (storeOn
+  ? `${storeOn.includes('android') ? `, googlePlayId: ${JSON.stringify(googlePlayId)}` : ''}, storeOn: ${JSON.stringify(storeOn)}`
+  : '');
+
 function typescriptCatalog() {
   const entries = providers.map(provider => (
     `  ${provider.key}: { name: ${JSON.stringify(provider.name)}, color: ${JSON.stringify(provider.color)}, initial: ${JSON.stringify(provider.initial)}`
-    + `${provider.app ? `, app: { link: ${JSON.stringify(provider.app.link)}, appStoreId: ${provider.app.appStoreId} }` : ''}`
+    + `${provider.app ? `, app: { link: ${JSON.stringify(provider.app.link)}, appStoreId: ${provider.app.appStoreId}${storePages(provider.app)} }` : ''}`
     + `${provider.site ? `, site: ${JSON.stringify(provider.site)}` : ''}`
     + `${provider.bikesOnly ? ', bikesOnly: true' : ''} },`
   )).join('\n');
@@ -190,7 +206,14 @@ export interface ProviderConfig {
   color: string;
   initial: string;
   /** The operator's app, for scooters whose feed gives no link: a universal link the app claims, whose page sends a phone without the app to its store. Spin's site is the one link no app claims. */
-  app?: { link: string; appStoreId: number };
+  app?: {
+    link: string;
+    appStoreId: number;
+    /** The app's package on Google Play, where storeOn has Android. */
+    googlePlayId?: string;
+    /** The phones on which no app is known to claim the link: the app's page in the store opens there instead. */
+    storeOn?: readonly ('ios' | 'android')[];
+  };
   /** The site of a brand without an app, which its cards' button opens. */
   site?: string;
   /** A bike share with no scooters, which the website's words for scooters (the landing page's) do not name. */
