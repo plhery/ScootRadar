@@ -1527,6 +1527,68 @@ extension ScooterModelsTests {
         XCTAssertTrue(ScooterDockNotice.curfew(farCurfew).text.contains(there))
     }
 
+    /// The holiday evenings some towns name besides their weekdays (docs/curfew-holiday-nights.md), each
+    /// against an ordinary night of the same weekday.
+    func testCitiesBanRentingOnTheHolidayNightsTheyName() throws {
+        let iso = ISO8601DateFormatter()
+        func at(_ string: String) throws -> Date { try XCTUnwrap(iso.date(from: string)) }
+        let oslo = try XCTUnwrap(TimeZone(identifier: "Europe/Oslo"))
+        let helsinki = try XCTUnwrap(TimeZone(identifier: "Europe/Helsinki"))
+        let stavanger = GeoPoint(latitude: 58.97, longitude: 5.7331)
+        let tromso = GeoPoint(latitude: 69.6492, longitude: 18.9553)
+        let lahti = GeoPoint(latitude: 60.9827, longitude: 25.6612)
+        let turku = GeoPoint(latitude: 60.4518, longitude: 22.2666)
+
+        // Christmas Eve 2026, a Thursday. Stavanger's ban is of the hours after midnight, so none holds yet
+        // at 23:59; Tromsø's starts at 23:00 that evening.
+        XCTAssertNil(RentalCurfew.active(at: stavanger, on: try at("2026-12-24T22:59:00Z")))
+        for minute in ["2026-12-24T23:00:00Z", "2026-12-25T03:59:00Z"] {
+            XCTAssertEqual(
+                RentalCurfew.active(at: stavanger, on: try at(minute)),
+                RentalCurfew.Active(city: "Stavanger", until: try at("2026-12-25T04:00:00Z"), timeZone: oslo)
+            )
+        }
+        XCTAssertNil(RentalCurfew.active(at: stavanger, on: try at("2026-12-25T04:00:00Z")))
+        XCTAssertNil(RentalCurfew.active(at: stavanger, on: try at("2026-12-17T23:30:00Z")))
+        XCTAssertEqual(
+            RentalCurfew.active(at: tromso, on: try at("2026-12-24T22:30:00Z")),
+            RentalCurfew.Active(city: "Tromsø", until: try at("2026-12-25T05:00:00Z"), timeZone: oslo)
+        )
+        XCTAssertNil(RentalCurfew.active(at: tromso, on: try at("2026-12-17T22:30:00Z")))
+        // New Year's Eve in Stavanger, a Thursday, whose night ends in another year.
+        XCTAssertNil(RentalCurfew.active(at: stavanger, on: try at("2026-12-31T22:30:00Z")))
+        XCTAssertEqual(
+            RentalCurfew.active(at: stavanger, on: try at("2026-12-31T23:30:00Z")),
+            RentalCurfew.Active(city: "Stavanger", until: try at("2027-01-01T04:00:00Z"), timeZone: oslo)
+        )
+        // The eve of Ascension Day 2027, 38 days after Easter Sunday.
+        XCTAssertEqual(RentalCurfew.active(at: stavanger, on: try at("2027-05-05T22:30:00Z"))?.until, try at("2027-05-06T03:00:00Z"))
+        XCTAssertNil(RentalCurfew.active(at: stavanger, on: try at("2027-04-28T22:30:00Z")))
+        // The night into Midsummer Eve 2026; New Year's Eve in Turku, where Christmas isn't closed.
+        XCTAssertEqual(RentalCurfew.active(at: lahti, on: try at("2026-06-18T21:30:00Z"))?.until, try at("2026-06-19T02:00:00Z"))
+        XCTAssertNil(RentalCurfew.active(at: lahti, on: try at("2026-06-11T21:30:00Z")))
+        XCTAssertEqual(
+            RentalCurfew.active(at: turku, on: try at("2026-12-31T22:30:00Z")),
+            RentalCurfew.Active(city: "Turku", until: try at("2027-01-01T03:00:00Z"), timeZone: helsinki)
+        )
+        XCTAssertNil(RentalCurfew.active(at: turku, on: try at("2026-12-24T22:30:00Z")))
+    }
+
+    /// Every date the towns name is one the app can read, and Easter falls where it does (as rentalCurfews.test.ts).
+    func testHolidayEveningsAreRead() {
+        let dates = Set(RentalCurfew.all.flatMap(\.nights).flatMap(\.dates))
+        XCTAssertTrue(dates.isSuperset(of: ["12-24", "12-31", "easter-4", "easter", "easter+38", "midsummerEve-1"]))
+        for date in dates { XCTAssertNotNil(RentalCurfew.holidayEvening(date, year: 2027), date) }
+        XCTAssertEqual(
+            [2024, 2025, 2026, 2027, 2028].map(RentalCurfew.easterSunday),
+            [(2024, 3, 31), (2025, 4, 20), (2026, 4, 5), (2027, 3, 28), (2028, 4, 16)].map { RentalCurfew.day(year: $0.0, month: $0.1, day: $0.2) }
+        )
+        XCTAssertEqual(RentalCurfew.holidayEvening("easter+38", year: 2027), RentalCurfew.day(year: 2027, month: 5, day: 5))
+        XCTAssertEqual(RentalCurfew.holidayEvening("midsummerEve", year: 2026), RentalCurfew.day(year: 2026, month: 6, day: 19))
+        XCTAssertEqual(RentalCurfew.holidayEvening("midsummerEve", year: 2027), RentalCurfew.day(year: 2027, month: 6, day: 25))
+        XCTAssertNil(RentalCurfew.holidayEvening("whitsun", year: 2027))
+    }
+
     func testDockStatusPrefersFailureThenDelayThenCityTotalsThenAge() throws {
         let updated = Date(timeIntervalSince1970: 1_790_000_000)
         func summary(

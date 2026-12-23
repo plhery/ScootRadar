@@ -1,9 +1,10 @@
 # Holiday nights in the night bans
 
-Since 29 October 2026 the map and the cache close the nights 9 of
-`data/rental-curfews.json`'s 46 towns close around public holidays, besides
-their weekday nights, and the Android app since 1 November 2026. The iOS app
-doesn't yet (below). Holiday hours elsewhere, such as LUUP's in Japan, have no
+Since 29 October 2026 the map and the cache close the nights 10 of the towns
+in `data/rental-curfews.json` close around public holidays, besides their
+weekday nights, the Android app since 1 November 2026 and the iPhone app from
+1.5.16. Both apps carry the bans in their builds, so a change here reaches
+them with a release. Holiday hours elsewhere, such as LUUP's in Japan, have no
 calendar (`server/luupApp.ts`).
 
 ## The nights
@@ -19,6 +20,7 @@ closed already, so they aren't listed.
 | --- | --- | --- | --- |
 | Stavanger | § 10: "natt til lørdag, natt søndag og natt helligdager" | 24 Dec, 25 Dec, 31 Dec, E−4, E−3, E, E+38, E+49 | 00:00–05:00 |
 | Tromsø | § 12: "natt til lørdager, søndager og helligdager" | the same | 23:00–06:00 |
+| Klepp | "natt til laurdag, natt til søndag og natt til heilagdagar" | the same | 00:00–05:00 |
 | Tønsberg | § 6 d: 23:00 "natt til lørdag og natt til søndag, samt bevegelige helligdager", 01:00 on others | E−4, E−3, E, E+38, E+49 | 23:00–05:00 |
 | Helsinki | Vappu night | 30 Apr | 23:00–05:00 |
 | Espoo, Vantaa | Vappu night | 30 Apr | 00:00–05:00 |
@@ -56,6 +58,8 @@ Year's Eve 2026 in Turku, each against the same night a week earlier.
   generator (`--android`) adds to catalog.json's curfews, and holds on those
   evenings with the same calendar (`holidayEvening`, `easterSunday`), under the
   same dated tests (`ScooterModelsTest.citiesBanRentingOnTheHolidayNightsTheyName`).
-- **iOS**, once ScootRadar 1.2.1 is off hold: the same in `RentalCurfew`
-  (`Models/ScooterModels.swift`), with `swiftCurfews` in
-  `scripts/generate-provider-catalog.mjs` emitting the dates.
+- **iOS**, done 23 December 2026 for 1.5.16: `RentalCurfew.Night` in
+  `Models/ScooterModels.swift` takes the dates, which `swiftCurfews` in
+  `scripts/generate-provider-catalog.mjs` adds, under the same dated tests
+  (`testCitiesBanRentingOnTheHolidayNightsTheyName`). Until then an iPhone
+  said nothing of the ban on those nights.

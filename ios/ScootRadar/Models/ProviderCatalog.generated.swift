@@ -7437,7 +7437,7 @@ extension RentalCurfew {
         ),
         RentalCurfew(
             city: "Stavanger", timeZone: "Europe/Oslo",
-            nights: [RentalCurfew.Night(evenings: [6, 7], fromMinute: 0, untilMinute: 300)],
+            nights: [RentalCurfew.Night(evenings: [6, 7], fromMinute: 0, untilMinute: 300, dates: ["12-24", "12-25", "12-31", "easter-4", "easter-3", "easter", "easter+38", "easter+49"])],
             areas: rings(stavangerAreas)
         ),
         RentalCurfew(
@@ -7452,12 +7452,12 @@ extension RentalCurfew {
         ),
         RentalCurfew(
             city: "Tromsø", timeZone: "Europe/Oslo",
-            nights: [RentalCurfew.Night(evenings: [6, 7], fromMinute: 1380, untilMinute: 360)],
+            nights: [RentalCurfew.Night(evenings: [6, 7], fromMinute: 1380, untilMinute: 360, dates: ["12-24", "12-25", "12-31", "easter-4", "easter-3", "easter", "easter+38", "easter+49"])],
             areas: rings(tromsoAreas)
         ),
         RentalCurfew(
             city: "Tønsberg", timeZone: "Europe/Oslo",
-            nights: [RentalCurfew.Night(evenings: [6, 7], fromMinute: 1380, untilMinute: 300), RentalCurfew.Night(evenings: [1, 2, 3, 4, 5], fromMinute: 60, untilMinute: 300)],
+            nights: [RentalCurfew.Night(evenings: [6, 7], fromMinute: 1380, untilMinute: 300, dates: ["easter-4", "easter-3", "easter", "easter+38", "easter+49"]), RentalCurfew.Night(evenings: [1, 2, 3, 4, 5], fromMinute: 60, untilMinute: 300)],
             areas: rings(tonsbergAreas)
         ),
         RentalCurfew(
@@ -7512,7 +7512,7 @@ extension RentalCurfew {
         ),
         RentalCurfew(
             city: "Klepp", timeZone: "Europe/Oslo",
-            nights: [RentalCurfew.Night(evenings: [6, 7], fromMinute: 0, untilMinute: 300)],
+            nights: [RentalCurfew.Night(evenings: [6, 7], fromMinute: 0, untilMinute: 300, dates: ["12-24", "12-25", "12-31", "easter-4", "easter-3", "easter", "easter+38", "easter+49"])],
             areas: rings(kleppAreas)
         ),
         RentalCurfew(
@@ -7647,32 +7647,32 @@ extension RentalCurfew {
         ),
         RentalCurfew(
             city: "Helsinki", timeZone: "Europe/Helsinki",
-            nights: [RentalCurfew.Night(evenings: [6, 7], fromMinute: 1380, untilMinute: 300)],
+            nights: [RentalCurfew.Night(evenings: [6, 7], fromMinute: 1380, untilMinute: 300, dates: ["04-30"])],
             areas: rings(helsinkiAreas)
         ),
         RentalCurfew(
             city: "Espoo", timeZone: "Europe/Helsinki",
-            nights: [RentalCurfew.Night(evenings: [6, 7], fromMinute: 0, untilMinute: 300)],
+            nights: [RentalCurfew.Night(evenings: [6, 7], fromMinute: 0, untilMinute: 300, dates: ["04-30"])],
             areas: rings(espooAreas)
         ),
         RentalCurfew(
             city: "Vantaa", timeZone: "Europe/Helsinki",
-            nights: [RentalCurfew.Night(evenings: [6, 7], fromMinute: 0, untilMinute: 300)],
+            nights: [RentalCurfew.Night(evenings: [6, 7], fromMinute: 0, untilMinute: 300, dates: ["04-30"])],
             areas: rings(vantaaAreas)
         ),
         RentalCurfew(
             city: "Turku", timeZone: "Europe/Helsinki",
-            nights: [RentalCurfew.Night(evenings: [6, 7], fromMinute: 0, untilMinute: 300)],
+            nights: [RentalCurfew.Night(evenings: [6, 7], fromMinute: 0, untilMinute: 300, dates: ["04-30", "05-01", "12-31"])],
             areas: rings(turkuAreas)
         ),
         RentalCurfew(
             city: "Lahti", timeZone: "Europe/Helsinki",
-            nights: [RentalCurfew.Night(evenings: [6, 7], fromMinute: 0, untilMinute: 300)],
+            nights: [RentalCurfew.Night(evenings: [6, 7], fromMinute: 0, untilMinute: 300, dates: ["easter-3", "04-30", "midsummerEve-1"])],
             areas: rings(lahtiAreas)
         ),
         RentalCurfew(
             city: "Porvoo", timeZone: "Europe/Helsinki",
-            nights: [RentalCurfew.Night(evenings: [6, 7], fromMinute: 0, untilMinute: 300)],
+            nights: [RentalCurfew.Night(evenings: [6, 7], fromMinute: 0, untilMinute: 300, dates: ["04-30", "12-31"])],
             areas: rings(porvooAreas)
         ),
     ]

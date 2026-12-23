@@ -1861,18 +1861,28 @@ struct RentalCurfew: Sendable {
         /// Local minutes since midnight; a window past midnight starts after it ends.
         let fromMinute: Int
         let untilMinute: Int
+        /// The holiday evenings it starts on besides: "12-24", or days from Easter
+        /// Sunday, "easter-4" the Wednesday before Maundy Thursday, or from
+        /// Finland's Midsummer Eve, "midsummerEve-1" (`holidayEvening`).
+        var dates: [String] = []
 
-        /// Whether it holds at that wall-clock time, on that weekday.
-        func holds(atMinute local: Int, weekday: Int) -> Bool {
-            let evening: Int
+        /// Whether it holds at that wall-clock time, on that weekday and date (`RentalCurfew.day`).
+        func holds(atMinute local: Int, weekday: Int, date: Int) -> Bool {
+            // Whether the night started the evening before.
+            let before: Bool
             if fromMinute > untilMinute {
                 guard local >= fromMinute || local < untilMinute else { return false }
-                evening = local >= fromMinute ? weekday : weekday - 1
+                before = local < fromMinute
             } else {
                 guard local >= fromMinute, local < untilMinute else { return false }
-                evening = fromMinute >= 12 * 60 ? weekday : weekday - 1
+                before = fromMinute < 12 * 60
             }
-            return evenings?.contains((evening + 6) % 7 + 1) ?? true
+            guard let evenings else { return true }
+            if evenings.contains(((before ? weekday - 1 : weekday) + 6) % 7 + 1) { return true }
+            guard !dates.isEmpty else { return false }
+            let evening = before ? date - 1 : date
+            let year = RentalCurfew.year(of: evening)
+            return dates.contains { RentalCurfew.holidayEvening($0, year: year) == evening }
         }
     }
 
@@ -1896,10 +1906,11 @@ struct RentalCurfew: Sendable {
             guard let zone = TimeZone(identifier: curfew.timeZone) else { continue }
             var calendar = Calendar(identifier: .gregorian)
             calendar.timeZone = zone
-            let clock = calendar.dateComponents([.weekday, .hour, .minute], from: date)
+            let clock = calendar.dateComponents([.year, .month, .day, .weekday, .hour, .minute], from: date)
             let local = (clock.hour ?? 0) * 60 + (clock.minute ?? 0)
+            let today = day(year: clock.year ?? 1970, month: clock.month ?? 1, day: clock.day ?? 1)
             // The calendar finds the end across a change of the clocks.
-            guard let night = curfew.nights.first(where: { $0.holds(atMinute: local, weekday: clock.weekday ?? 1) }),
+            guard let night = curfew.nights.first(where: { $0.holds(atMinute: local, weekday: clock.weekday ?? 1, date: today) }),
                   let until = calendar.nextDate(
                     after: date,
                     matching: DateComponents(hour: night.untilMinute / 60, minute: night.untilMinute % 60, second: 0),
@@ -1908,6 +1919,52 @@ struct RentalCurfew: Sendable {
             return Active(city: curfew.city, until: until, timeZone: zone)
         }
         return nil
+    }
+
+    private static let utc: Calendar = {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .gmt
+        return calendar
+    }()
+
+    /// A date of the calendar as its days since 1 January 1970, as on the web.
+    static func day(year: Int, month: Int, day: Int) -> Int {
+        let date = utc.date(from: DateComponents(year: year, month: month, day: day)) ?? .distantPast
+        return Int((date.timeIntervalSince1970 / 86_400).rounded(.down))
+    }
+
+    private static func year(of day: Int) -> Int {
+        utc.component(.year, from: Date(timeIntervalSince1970: Double(day) * 86_400))
+    }
+
+    /// The evening a night's holiday date names in that year, in days since 1 January
+    /// 1970: "12-24", "easter-4", "midsummerEve-1"; nil for a date it can't read. As
+    /// holidayEvening on the web.
+    static func holidayEvening(_ date: String, year: Int) -> Int? {
+        for (name, base) in [("easter", easterSunday), ("midsummerEve", midsummerEve)] where date.hasPrefix(name) {
+            let offset = date.dropFirst(name.count)
+            return offset.isEmpty ? base(year) : Int(offset).map { base(year) + $0 }
+        }
+        let parts = date.split(separator: "-").compactMap { Int($0) }
+        return parts.count == 2 ? day(year: year, month: parts[0], day: parts[1]) : nil
+    }
+
+    /// Easter Sunday of the year (the Gregorian computus), as easterSunday on the web.
+    static func easterSunday(_ year: Int) -> Int {
+        let golden = year % 19
+        let century = year / 100
+        let epact = (19 * golden + century - century / 4 - (century - (century + 8) / 25 + 1) / 3 + 15) % 30
+        let weekday = (32 + 2 * (century % 4) + 2 * (year % 100 / 4) - epact - year % 4) % 7
+        let correction = (golden + 11 * epact + 22 * weekday) / 451
+        let march = epact + weekday - 7 * correction + 114
+        return day(year: year, month: march / 31, day: march % 31 + 1)
+    }
+
+    /// Finland's Midsummer Eve, the Friday from 19 to 25 June.
+    private static func midsummerEve(_ year: Int) -> Int {
+        let first = day(year: year, month: 6, day: 19)
+        // 1 January 1970 was a Thursday, 3 counting from Monday; Friday is 4.
+        return first + (4 - (first + 3) % 7 + 7) % 7
     }
 
     /// Ray casting, as polygonContainsPoint on the web.

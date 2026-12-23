@@ -148,7 +148,8 @@ class CatalogParityTest {
         assertEquals(curfews, data.curfews.flatMap { curfew ->
             val nights = curfew.nights.joinToString(", ") { night ->
                 val evenings = night.evenings?.joinToString(", ", "[", "]") ?: "nil"
-                "RentalCurfew.Night(evenings: $evenings, fromMinute: ${night.fromMinute}, untilMinute: ${night.untilMinute})"
+                val dates = night.dates.joinToString(", ") { string(it) }.let { if (it.isEmpty()) it else ", dates: [$it]" }
+                "RentalCurfew.Night(evenings: $evenings, fromMinute: ${night.fromMinute}, untilMinute: ${night.untilMinute}$dates)"
             }
             listOf(
                 "        RentalCurfew(",

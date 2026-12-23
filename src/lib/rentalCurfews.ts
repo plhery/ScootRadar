@@ -3,9 +3,9 @@ import type { MapBounds } from '@/lib/types';
 
 // Cities that ban renting shared scooters at night, from data/rental-curfews.json (rentalCurfewCatalog.ts,
 // which the map page loads once it is up and the cache reads at once). Some operators still list their
-// scooters as available then, so the dock and the card say why they can't be rented. The iOS
-// RentalCurfew.all is generated from the same file (scripts/generate-provider-catalog.mjs); it doesn't read
-// the holiday evenings (`dates`) yet (docs/curfew-holiday-nights.md).
+// scooters as available then, so the dock and the card say why they can't be rented. The apps' lists are
+// generated from the same file (scripts/generate-provider-catalog.mjs), holiday evenings (`dates`) included
+// (docs/curfew-holiday-nights.md).
 
 export const WEEKDAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const;
 type Weekday = (typeof WEEKDAYS)[number];

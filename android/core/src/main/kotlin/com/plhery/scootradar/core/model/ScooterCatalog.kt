@@ -501,8 +501,8 @@ data class RentalCurfew(
         val untilMinute: Int,
         /**
          * The holiday evenings it starts on besides: "12-24", or days from Easter Sunday, "easter-4" the Wednesday
-         * before Maundy Thursday, or from Finland's Midsummer Eve, "midsummerEve-1" ([holidayEvening]). The website
-         * reads them since 29 October 2026; the iPhone doesn't yet (docs/curfew-holiday-nights.md).
+         * before Maundy Thursday, or from Finland's Midsummer Eve, "midsummerEve-1" ([holidayEvening];
+         * docs/curfew-holiday-nights.md).
          */
         val dates: List<String> = emptyList(),
     ) {
