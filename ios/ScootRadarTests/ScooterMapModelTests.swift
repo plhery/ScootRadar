@@ -2263,6 +2263,31 @@ extension ScooterMapModelTests {
         XCTAssertTrue(model.dockChips.allSatisfy { !$0.isDown })
     }
 
+    /// The notice and the dashed chip stayed away from each move of the map to its answer, and the dock changed height
+    /// twice (loadingNearby on the website).
+    func testAProviderThatIsDownStaysNamedWhileTheAnswerForAViewNearbyLoads() async {
+        let api = StubScooterAPI(response: ScooterResponse(
+            vehicles: [scooter(id: "lime", provider: "lime")],
+            meta: ScooterResponseMetadata(partial: true, failedSources: ["national:voi_zurich"])
+        ))
+        let model = makeModel(api: api)
+        model.updateViewport(zurichRegion, zoom: 16)
+        let loaded = await waitUntil { await api.snapshot().calls == 1 && model.lastUpdated != nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+        XCTAssertEqual(model.providerHealth.downProviders, [.voi])
+
+        // A little north, past what was loaded but touching the view it was loaded for.
+        model.viewport = GeoBounds(south: 47.3789, west: 8.5367, north: 47.3889, east: 8.5467)
+        XCTAssertEqual(model.providerHealth.downProviders, [.voi])
+        XCTAssertEqual(model.dockChips.filter(\.isDown).map(\.provider), [.voi])
+        // Lime had a scooter in the last view: it is not said to be down in this one before its answer.
+        XCTAssertFalse(model.providerHealth.downProviders.contains(.lime))
+
+        // Past that view, what failed around it says nothing.
+        model.viewport = GeoBounds(south: 47.3989, west: 8.5367, north: 47.4089, east: 8.5467)
+        XCTAssertEqual(model.providerHealth, .healthy)
+    }
+
     func testNoProviderIsNamedAsDownWhereTheServerLeftOutScootersUnderTheMinimum() async {
         let api = StubScooterAPI(response: ScooterResponse(
             vehicles: [],

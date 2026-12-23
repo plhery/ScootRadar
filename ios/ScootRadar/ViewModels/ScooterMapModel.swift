@@ -148,6 +148,9 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     /// walked to wherever the map is. A bike docked at one of them is counted on its sign rather than drawn itself.
     private(set) var mapStations: [ScooterBikeStation] = []
     var viewport = GeoBounds(region: ScooterMapStart.switzerland.region) {
+        willSet {
+            if viewportIsLoaded { answeredView = (viewport, unfilteredVisibleProviders) }
+        }
         didSet {
             rebuildVisibleCounts()
             rebuildMapStations()
@@ -710,6 +713,9 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     private(set) var visibleBikeProviderCounts: [ScooterProvider: Int] = [:]
     private var unfilteredVisibleCount = 0
     private var unfilteredVisibleProviders = Set<ScooterProvider>()
+    /// The last view the data covered and who had vehicles in it, whatever the filters hide: what providerHealth goes by
+    /// while the answer for a view near it loads.
+    @ObservationIgnored private var answeredView: (bounds: GeoBounds, providers: Set<ScooterProvider>)?
 
     /// The battery minimum the filters had until the range became their only minimum (issue #12): read once at launch
     /// as the range it reaches, then taken away.
@@ -1166,14 +1172,24 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     /// whatever the rider's filters hide. City totals name no one, and neither does
     /// data that cannot tell who has scooters here: loaded for another area, or
     /// already without the scooters under the range minimum, which the server
-    /// leaves out of clusters.
+    /// leaves out of clusters. The exception is the load that follows a move
+    /// within the same area: what was known just before holds until the answer,
+    /// so that the notice and the dashed chip do not leave and come back with
+    /// every move of the map (loadingNearby on the website).
     var providerHealth: ScooterProviderHealth {
-        guard let responseMetadata, responseMetadata.overview != true, viewportIsLoaded,
-              (queryMinimumRange ?? 0) == 0 else { return .healthy }
+        guard let responseMetadata, responseMetadata.overview != true, (queryMinimumRange ?? 0) == 0 else { return .healthy }
+        let inView: Set<ScooterProvider>
+        if viewportIsLoaded {
+            inView = unfilteredVisibleProviders
+        } else if let answeredView, loadIssue == nil, answerIsForVehicleChoice, answeredView.bounds.intersects(viewport) {
+            inView = answeredView.providers
+        } else {
+            return .healthy
+        }
         return ScooterProviderHealth(
             failedSources: responseMetadata.failedSources,
             operating: operatingProviders,
-            inView: unfilteredVisibleProviders,
+            inView: inView,
             unsupported: Set(responseMetadata.unsupported),
             away: Set(awayProviders.map(\.provider))
         )
