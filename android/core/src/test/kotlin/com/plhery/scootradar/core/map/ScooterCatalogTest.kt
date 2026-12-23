@@ -145,9 +145,9 @@ class ScooterCatalogTest {
         assertEquals(setOf(ScooterProvider.OsloBysykkel), bikes(59.9139, 10.7522))
         assertEquals(setOf(ScooterProvider.Bolt, Lime, Voi, ScooterProvider.Nextbike, ScooterProvider.Callabike), bikes(52.52, 13.405))
         assertEquals(emptySet<ScooterProvider>(), bikes(60.3925, 5.3233))
-        assertEquals(setOf(Lime, Voi, ScooterProvider.Publibike), bikes(47.3769, 8.5417))
-        assertEquals(setOf(ScooterProvider.Publibike), bikes(46.948, 7.4474))
-        assertEquals(setOf(Voi), bikes(47.4997, 8.7241))
+        assertEquals(setOf(Lime, Voi, ScooterProvider.Publibike, ScooterProvider.Carvelo), bikes(47.3769, 8.5417))
+        assertEquals(setOf(ScooterProvider.Publibike, ScooterProvider.Carvelo), bikes(46.948, 7.4474))
+        assertEquals(setOf(Voi, ScooterProvider.Carvelo), bikes(47.4997, 8.7241))
         // A town of bikes alone is as it was.
         val paris = swissView(48.8566, 2.3522)
         assertEquals(ScooterCatalog.Generated.providers(paris, bikes = true), ScooterCatalog.Generated.providersWithBikes(paris))

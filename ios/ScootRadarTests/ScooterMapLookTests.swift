@@ -519,7 +519,7 @@ final class ScooterMapLookTests: XCTestCase {
     }
 
     func testABrandAsDarkAsTheGroundIsDrawnAlmostWhiteOnADarkMap() {
-        let nearBlack: [ScooterProvider] = [.bird, .swing, .jolt, .check]
+        let nearBlack: [ScooterProvider] = [.bird, .swing, .jolt, .check, .bcycle]
         for provider in nearBlack {
             XCTAssertEqual(ScooterMapLook.dotColor(provider, isDark: false), provider.uiColor)
             XCTAssertGreaterThanOrEqual(

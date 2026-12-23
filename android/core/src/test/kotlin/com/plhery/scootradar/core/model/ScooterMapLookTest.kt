@@ -618,7 +618,10 @@ class ScooterMapLookTest {
 
     @Test
     fun aBrandAsDarkAsTheGroundIsDrawnAlmostWhiteOnADarkMap() {
-        val nearBlack = listOf(ScooterProvider.Bird, ScooterProvider.Swing, ScooterProvider.Jolt, ScooterProvider.Check)
+        val nearBlack = listOf(
+            ScooterProvider.Bird, ScooterProvider.Swing, ScooterProvider.Jolt, ScooterProvider.Check,
+            ScooterProvider.Bcycle,
+        )
         for (provider in nearBlack) {
             assertEquals(provider.color, ScooterMapLook.dotColor(provider, isDark = false))
             assertTrue(

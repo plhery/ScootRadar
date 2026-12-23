@@ -995,8 +995,9 @@ function registrySystem(systemId: string, systemUrl: string): NationalSystem | n
 
     const provider = providerKeyForSystemId(systemId);
     // Hopp and Velospot come from their own feeds: sharedmobility.ch's copy of
-    // Velospot runs 15 to 75 minutes behind, its snapshots varying by request.
-    if (!provider || provider === 'hopp' || systemId === 'velospot') return null;
+    // Velospot runs 15 to 75 minutes behind, its snapshots varying by request. carvelo's stations are read from
+    // MobiData BW, and its copy here lists the same bikes one by one, without them (listsDockedBikes).
+    if (!provider || provider === 'hopp' || systemId === 'velospot' || systemId === 'carvelo2go') return null;
     // Systems for towns their operator has left, until rechecked (LEFT_OUT_SWISS_SYSTEMS).
     if (LEFT_OUT_SWISS_SYSTEMS.has(systemId)) return null;
     if (OPERATOR_SWISS_SYSTEMS.some(system => system.id === systemId)) return null;

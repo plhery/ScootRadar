@@ -2377,9 +2377,9 @@ extension ScooterModelsTests {
         XCTAssertEqual(bikes(59.9139, 10.7522), [.oslo_bysykkel])
         XCTAssertEqual(Set(bikes(52.52, 13.405)), [.bolt, .lime, .voi, .nextbike, .callabike])
         XCTAssertEqual(bikes(60.3925, 5.3233), [])
-        XCTAssertEqual(Set(bikes(47.3769, 8.5417)), [.lime, .voi, .publibike])
-        XCTAssertEqual(bikes(46.948, 7.4474), [.publibike])
-        XCTAssertEqual(bikes(47.4997, 8.7241), [.voi])
+        XCTAssertEqual(Set(bikes(47.3769, 8.5417)), [.lime, .voi, .publibike, .carvelo])
+        XCTAssertEqual(Set(bikes(46.948, 7.4474)), [.publibike, .carvelo])
+        XCTAssertEqual(Set(bikes(47.4997, 8.7241)), [.voi, .carvelo])
         // A town of bikes alone is as it was.
         XCTAssertEqual(bikes(48.8566, 2.3522), ScooterProviderCoverage.providers(in: swissView(48.8566, 2.3522), bikes: true))
     }

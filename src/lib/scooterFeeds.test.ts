@@ -425,16 +425,19 @@ describe('fetchScooters source health', () => {
     expect(result.meta).toMatchObject({ failedSources: [], sources: { national: 'skipped', publibike: 'fresh' } });
   });
 
-  it('collects PubliBike stations instead of the national Velospot copy', async () => {
+  it('collects the stations of PubliBike and carvelo instead of the national copies of their bikes', async () => {
     const { discoverCollectableFeeds } = await import('./scooterFeeds');
     vi.stubGlobal('fetch', vi.fn(async () => jsonResponse({ systems: [
       { id: 'velospot', url: 'https://sharedmobility.ch/v2/gbfs/velospot/gbfs' },
+      { id: 'carvelo2go', url: 'https://sharedmobility.ch/v2/gbfs/carvelo2go/gbfs' },
       { id: 'lime_zurich', url: 'https://sharedmobility.ch/v2/gbfs/lime_zurich/gbfs' },
     ] })));
     const ids = (await discoverCollectableFeeds()).map(feed => feed.id);
     expect(ids).toContain('publibike-stations');
     expect(ids).toContain('national:lime_zurich');
     expect(ids).not.toContain('national:velospot');
+    expect(ids).toContain('switzerland:carvelo_ch_switzerland');
+    expect(ids).not.toContain('national:carvelo2go');
   });
 
   it('collects the national feeds held before at the registry\'s addresses, while the registry is down', async () => {
@@ -444,8 +447,8 @@ describe('fetchScooters source health', () => {
       throw new Error(`Unexpected URL: ${String(input)}`);
     });
     vi.stubGlobal('fetch', fetchMock);
-    // Velospot comes from PubliBike's own feed, as when the registry lists it.
-    const feeds = listedNationalFeeds(['lime_zurich', 'velospot']);
+    // Velospot comes from PubliBike's own feed, as when the registry lists it, and carvelo from MobiData BW.
+    const feeds = listedNationalFeeds(['lime_zurich', 'velospot', 'carvelo2go']);
     expect(feeds.map(feed => [feed.id, feed.host, feed.source, feed.provider])).toEqual([
       ['national:lime_zurich', 'sharedmobility.ch', 'national', 'lime']]);
     expect(feeds[0].zoneSource).toMatchObject({ discoveryUrl: 'https://sharedmobility.ch/v2/gbfs/lime_zurich/gbfs' });
