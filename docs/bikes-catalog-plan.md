@@ -321,6 +321,14 @@ systems and Swabi with their bikes at their stations (`bikeStations`). Feeds and
 systems), United States 70,000 (50; Citi Bike alone 35,500), France 62,000, Switzerland 41,000, Germany 40,000, Spain
 25,000, Poland 18,000, the Netherlands 17,000, Belgium 17,000 and Canada 14,000.
 
+Counted again in the night of 22 to 23 December 2026, each system once, in winter: 378 public GBFS systems have docked
+bikes, 372,500 of them, and 201 of those systems, with 331,700 bikes, are on the map. The count of 1 December took each
+feed as published, twice where a system is listed twice. Missing: 177 systems with 35,336 bikes, 76 of them with 100 or
+more, and none of a brand the apps know in a town asked for ten times a week. The other 5,500 bikes stand mostly in the
+depots of Bogotá and Santiago, outside the boxes. 66 more systems list stations and no bike, closed for winter or for
+good. The brands worth adding, with their feeds, boxes, colours and store links, are in
+[bikes-brands-batch.md](bikes-brands-batch.md), which holds 70% of what is missing.
+
 Built on 1 December 2026, on the website first (docs/bikes-beta.md, "Stations"): a share whose station status counts
 its bikes and whose vehicle status lists none is `dockedBikes`, and each bike counted is a vehicle at its station,
 counted on its sign. Lyft's first, a provider the apps know: Citi Bike (`lyft_us_new_york`, new, bikes alone, in
@@ -363,7 +371,8 @@ held bike feeds", below).
   On the map since 2 December 2026, with Call a Bike ("Switched on: the held bike feeds", below).
 - **Call a Bike** (`callabike`): `https://api.mobidata-bw.de/sharing/gbfs/v3/callabike/gbfs` (GBFS 3.0; DB's own API
   asks for a key), 5,794 bikes, 5,528 of them at its 1,661 stations, each linked on www.callabike.de/bike?number=.
-  Not a docked share either. StadtRAD Hamburg and Lüneburg, DB's too, are behind DB's key.
+  Not a docked share either. StadtRAD Hamburg and Lüneburg, DB's too, are behind DB's key there; Hamburg's stations are
+  also the city's open data, without a key ([bikes-brands-batch.md](bikes-brands-batch.md)).
 
 Their colours are their own, darkened or lightened where white initials would not read (4.8 to 12.6 to 1), and Call a
 Bike's is DB's darker red, so as not to be taken for Zeus's.
