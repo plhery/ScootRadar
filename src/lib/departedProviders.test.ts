@@ -75,6 +75,27 @@ describe('the providers gone from a town', () => {
     expect(departedProvidersForViewport(about(49.3501, 8.1389), day)).toEqual([]);
   });
 
+  it('names Bird in its 13 French, Portuguese and American towns emptied since 28 November 2026 until they are read again on 4 January', () => {
+    const phone = (lat: number, lng: number) => ({ south: lat - 0.05, north: lat + 0.05, west: lng - 0.0335, east: lng + 0.0335 });
+    const towns = [
+      ['Agen', '2026-12-01', 44.2033, 0.6163], ['Ajaccio', '2026-12-03', 41.9192, 8.7386], ['Blois', '2026-12-02', 47.5861, 1.3359],
+      ['Châlons-en-Champagne', '2026-12-02', 48.9566, 4.3523], ['Laval', '2026-12-06', 48.0706, -0.7733],
+      ['Vichy', '2026-12-03', 46.1278, 3.4266], ['Cascais', '2026-12-04', 38.6969, -9.4204], ['Covilhã', '2026-12-01', 40.2806, -7.5045],
+      ['Maia', '2026-12-01', 41.233, -8.6222], ['Olhão', '2026-12-04', 37.027, -7.8411], ['Portimão', '2026-12-07', 37.1376, -8.5368],
+      ['St. Louis', '2026-11-28', 38.627, -90.1994], ['Ogden', '2026-12-01', 41.2226, -111.97166],
+    ] as const;
+    for (const [city, left, lat, lng] of towns) {
+      for (const now of [at('2026-12-23'), Date.parse('2027-01-04T23:59:59Z')]) {
+        expect(departedProvidersForViewport(phone(lat, lng), now), city).toEqual([{ provider: 'bird', city, left }]);
+      }
+      expect(departedProvidersForViewport(phone(lat, lng), Date.parse('2027-01-05T00:00:00Z')), city).toEqual([]);
+    }
+    expect(DEPARTED_AREAS.filter(area => area.until).map(area => area.city)).toEqual(towns.map(([city]) => city));
+    // Nor in Porto and Oeiras, beside Maia and Cascais, whose empty Bird feeds don't hold the hand back there.
+    expect(departedProvidersForViewport(phone(41.1496, -8.611), at('2026-12-23'))).toEqual([]);
+    expect(departedProvidersForViewport(phone(38.6979, -9.3017), at('2026-12-23'))).toEqual([]);
+  });
+
   it('says that Dott still rents bikes in Bruxelles, as Bolt will, and of no operator that left its town', () => {
     expect(DEPARTED_AREAS.filter(area => area.bikesStay).map(area => area.id)).toEqual(['dott_be_bruxelles']);
     expect(withUnsupported(answer(), BRUXELLES, undefined, at('2026-12-21')).meta.departed).toMatchObject([{ provider: 'dott', bikesStay: true }]);
@@ -115,6 +136,11 @@ describe('the providers gone from a town', () => {
     expect(farewellHolds(area, Date.parse('2026-12-07T00:00:00Z'))).toBe(true);
     expect(farewellHolds(area, Date.parse('2026-12-07T00:00:00Z') + 30 * DAY - 1)).toBe(true);
     expect(farewellHolds(area, Date.parse('2026-12-07T00:00:00Z') + 30 * DAY)).toBe(false);
+    // Or to the end of the day the area says, shorter or longer.
+    for (const until of ['2026-12-20', '2027-01-20']) {
+      expect(farewellHolds({ ...area, until }, Date.parse(`${until}T23:59:59Z`))).toBe(true);
+      expect(farewellHolds({ ...area, until }, Date.parse(`${until}T00:00:00Z`) + DAY)).toBe(false);
+    }
   });
 
   it('adds them to an answer as meta.departed, with no failed source the apps built before would read as a provider down', () => {

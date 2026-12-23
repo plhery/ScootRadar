@@ -1,7 +1,7 @@
 {
-  "about": "Operators that have left a town where the map showed their scooters: for about a month from the day each left (days), the map lists it there greyed with a waving hand, and a tap says it has left, rather than showing it with none. Each area names a source that says so, or the operator’s own feed that emptied, and the day it was read. An area’s id is the id of the feed that was read there. One whose operator took its scooters away but still rents bikes there says so (bikesStay): the map then says that it no longer rents scooters there, not that it has left the town. An operator whose scooters are counted in the view, or with another feed still read there, is not listed as gone. Take an area out once its month is over.",
+  "about": "Operators that have left a town where the map showed their scooters: for about a month from the day each left (days), the map lists it there greyed with a waving hand, and a tap says it has left, rather than showing it with none. Each area names a source that says so, or the operator’s own feed that emptied, and the day it was read. An area’s id is the id of the feed that was read there. One whose operator took its scooters away but still rents bikes there says so (bikesStay): the map then says that it no longer rents scooters there, not that it has left the town. An operator whose scooters are counted in the view, or with another feed still read there, is not listed as gone. One listed until a day of its own (until, the last day) is read again then, whether its month is shorter or longer; emptyNearby names the operator’s other feeds beside the town that list no scooter either, which would otherwise count as still read there. Take an area out once its month, or that day, is over.",
   "days": 30,
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "providers": [
     {
       "provider": "bird",
@@ -215,6 +215,223 @@
           "source": "https://techcrunch.com/2026/12/02/uber-rival-bolt-to-acquire-bird-and-spin-assets-in-north-america-expansion/",
           "checked": "2026-12-15",
           "note": "Bird is leaving every town in Spain; it stops operating there on 15 December 2026 (OKDIARIO)."
+        },
+        {
+          "id": "bird_fr_agen",
+          "city": "Agen",
+          "country": "FR",
+          "bounds": {
+            "south": 44.17,
+            "west": 0.59,
+            "north": 44.22,
+            "east": 0.66
+          },
+          "left": "2026-12-01",
+          "until": "2027-01-04",
+          "source": "https://mds.bird.co/gbfs/v2/public/agen-france/gbfs.json",
+          "checked": "2026-12-23",
+          "note": "Bird’s own feed listed its last scooter here on 1 December 2026, and none since; Bird’s list of its towns (bird.co/map) no longer names Agen. Both read on 23 December 2026; no notice found."
+        },
+        {
+          "id": "bird_fr_ajaccio",
+          "city": "Ajaccio",
+          "country": "FR",
+          "bounds": {
+            "south": 41.8879,
+            "west": 8.5984,
+            "north": 41.9581,
+            "east": 8.7953
+          },
+          "left": "2026-12-03",
+          "until": "2027-01-04",
+          "source": "https://mds.bird.co/gbfs/v2/public/ajaccio/gbfs.json",
+          "checked": "2026-12-23",
+          "note": "Bird’s own feed listed its last scooter here on 3 December 2026, and none since; Bird’s list of its towns (bird.co/map) no longer names Ajaccio. Both read on 23 December 2026; no notice found."
+        },
+        {
+          "id": "bird_fr_blois-france",
+          "city": "Blois",
+          "country": "FR",
+          "bounds": {
+            "south": 47.5477,
+            "west": 1.2701,
+            "north": 47.6332,
+            "east": 1.3711
+          },
+          "left": "2026-12-02",
+          "until": "2027-01-04",
+          "source": "https://mds.bird.co/gbfs/v2/public/provider/bird/blois-france/gbfs.json",
+          "checked": "2026-12-23",
+          "note": "Bird’s own feed listed its last scooter here on 2 December 2026, and none since; Bird’s list of its towns (bird.co/map) no longer names Blois. Both read on 23 December 2026; no notice found."
+        },
+        {
+          "id": "bird_fr_chalonsenchampagne",
+          "city": "Châlons-en-Champagne",
+          "country": "FR",
+          "bounds": {
+            "south": 48.9259,
+            "west": 4.2961,
+            "north": 48.9944,
+            "east": 4.4173
+          },
+          "left": "2026-12-02",
+          "until": "2027-01-04",
+          "source": "https://mds.bird.co/gbfs/v2/public/chalonsenchampagne/gbfs.json",
+          "checked": "2026-12-23",
+          "note": "Bird’s own feed listed its last scooter here on 2 December 2026, and none since; Bird’s list of its towns (bird.co/map) no longer names Châlons-en-Champagne. Both read on 23 December 2026; no notice found."
+        },
+        {
+          "id": "bird_fr_laval",
+          "city": "Laval",
+          "country": "FR",
+          "bounds": {
+            "south": 48.0366,
+            "west": -0.8698,
+            "north": 48.1153,
+            "east": -0.7185
+          },
+          "left": "2026-12-06",
+          "until": "2027-01-04",
+          "source": "https://mds.bird.co/gbfs/v2/public/laval/gbfs.json",
+          "checked": "2026-12-23",
+          "note": "Bird’s own feed listed its last scooter here on 6 December 2026, and none since; Bird’s list of its towns (bird.co/map) no longer names Laval. Both read on 23 December 2026; no notice found."
+        },
+        {
+          "id": "bird_fr_vichy",
+          "city": "Vichy",
+          "country": "FR",
+          "bounds": {
+            "south": 46.0785,
+            "west": 3.354,
+            "north": 46.1945,
+            "east": 3.5438
+          },
+          "left": "2026-12-03",
+          "until": "2027-01-04",
+          "source": "https://mds.bird.co/gbfs/v2/public/vichy/gbfs.json",
+          "checked": "2026-12-23",
+          "note": "Bird’s own feed listed its last scooter here on 3 December 2026, and none since; Bird’s list of its towns (bird.co/map) no longer names Vichy. Both read on 23 December 2026; no notice found."
+        },
+        {
+          "id": "bird_pt_cascais",
+          "city": "Cascais",
+          "country": "PT",
+          "bounds": {
+            "south": 38.6716,
+            "west": -9.4824,
+            "north": 38.7592,
+            "east": -9.3048
+          },
+          "left": "2026-12-04",
+          "until": "2027-01-04",
+          "emptyNearby": [
+            "bird_pt_oeiras",
+            "bird_pt_lisboa",
+            "bird_pt_almada"
+          ],
+          "source": "https://mds.bird.co/gbfs/v2/public/cascais/gbfs.json",
+          "checked": "2026-12-23",
+          "note": "Bird’s own feed listed its last scooter here on 4 December 2026, and none since; Bird’s list of its towns (bird.co/map) no longer names Cascais. Both read on 23 December 2026; no notice found."
+        },
+        {
+          "id": "bird_pt_app_covilha",
+          "city": "Covilhã",
+          "country": "PT",
+          "bounds": {
+            "south": 40.26282,
+            "west": -7.51768,
+            "north": 40.29181,
+            "east": -7.48669
+          },
+          "left": "2026-12-01",
+          "until": "2027-01-04",
+          "source": "https://www.bird.co/map/",
+          "checked": "2026-12-23",
+          "note": "Bird’s rider map listed its last scooter here on 1 December 2026, and none since; Bird’s list of its towns (bird.co/map) no longer names Covilhã. Both read on 23 December 2026; no notice found."
+        },
+        {
+          "id": "bird_pt_maia",
+          "city": "Maia",
+          "country": "PT",
+          "bounds": {
+            "south": 41.1957,
+            "west": -8.6761,
+            "north": 41.2748,
+            "east": -8.5498
+          },
+          "left": "2026-12-01",
+          "until": "2027-01-04",
+          "emptyNearby": [
+            "bird_pt_porto",
+            "bird_pt_matosinhos"
+          ],
+          "source": "https://mds.bird.co/gbfs/v2/public/provider/bird/maia-portugal/gbfs.json",
+          "checked": "2026-12-23",
+          "note": "Bird’s own feed listed its last scooter here on 1 December 2026, and none since; Bird’s list of its towns (bird.co/map) no longer names Maia. Both read on 23 December 2026; no notice found."
+        },
+        {
+          "id": "bird_pt_olhao",
+          "city": "Olhão",
+          "country": "PT",
+          "bounds": {
+            "south": 37.0174,
+            "west": -7.8629,
+            "north": 37.0559,
+            "east": -7.8152
+          },
+          "left": "2026-12-04",
+          "until": "2027-01-04",
+          "source": "https://mds.bird.co/gbfs/v2/public/provider/bird/olhao-portugal/gbfs.json",
+          "checked": "2026-12-23",
+          "note": "Bird’s own feed listed its last scooter here on 4 December 2026, and none since; Bird’s list of its towns (bird.co/map) no longer names Olhão. Both read on 23 December 2026; no notice found."
+        },
+        {
+          "id": "bird_pt_portimao",
+          "city": "Portimão",
+          "country": "PT",
+          "bounds": {
+            "south": 37.1099,
+            "west": -8.6041,
+            "north": 37.1623,
+            "east": -8.5214
+          },
+          "left": "2026-12-07",
+          "until": "2027-01-04",
+          "source": "https://mds.bird.co/gbfs/v2/public/provider/bird/portimao-portugal/gbfs.json",
+          "checked": "2026-12-23",
+          "note": "Bird’s own feed listed its last scooter here on 7 December 2026, and none since; Bird’s list of its towns (bird.co/map) no longer names Portimão. Both read on 23 December 2026; no notice found."
+        },
+        {
+          "id": "bird_us_st_louis",
+          "city": "St. Louis",
+          "country": "US",
+          "bounds": {
+            "south": 38.5269,
+            "west": -90.3726,
+            "north": 38.6969,
+            "east": -90.1695
+          },
+          "left": "2026-11-28",
+          "until": "2027-01-04",
+          "source": "https://mds.bird.co/gbfs/v2/public/st-louis/gbfs.json",
+          "checked": "2026-12-23",
+          "note": "Bird’s own feed listed its last scooter here on 28 November 2026, and none since; Bird’s list of its towns (bird.co/map) no longer names St. Louis. Both read on 23 December 2026; no notice found."
+        },
+        {
+          "id": "bird_us_app_ogden",
+          "city": "Ogden",
+          "country": "US",
+          "bounds": {
+            "south": 41.16056,
+            "west": -112.02518,
+            "north": 41.28555,
+            "east": -111.92081
+          },
+          "left": "2026-12-01",
+          "until": "2027-01-04",
+          "source": "https://www.bird.co/map/",
+          "checked": "2026-12-23",
+          "note": "Bird’s rider map listed its last scooter here on 1 December 2026, and none since; Bird’s list of its towns (bird.co/map) no longer names Ogden. Both read on 23 December 2026; no notice found."
         }
       ]
     },

@@ -2187,6 +2187,13 @@ hold none but paused feeds, and can end the same way.
   December) names none of the French and Portuguese towns of this entry and the
   one above any more, nor Santa Monica, Culver City, Long Beach, Sacramento,
   Mesa, Scottsdale, St. Louis, Innsbruck or Ogden.
+  Since 23 December, by the controller's word, the map says that Bird has left
+  the 13 of them it showed empty without a word: Agen, Ajaccio, Blois,
+  Châlons-en-Champagne, Laval, Vichy, Cascais, Covilhã, Maia, Olhão, Portimão,
+  St. Louis and Ogden (`until` 4 January in `data/departed-providers.json`; each
+  feed read once more that day, none with a scooter). Their feeds stay in the
+  catalogs until 4 January: then retire those still empty and take the areas out,
+  or take out the area alone of a town whose scooters are back.
   No notice found names Portugal, France or Switzerland, where Zürich's
   feed fell from 801 to 33 and Basel's from 203 to 30 (`bird-zurich`,
   `bird-basel`, Bird's own feeds on `mds.bird.co`). Zürich's then stopped

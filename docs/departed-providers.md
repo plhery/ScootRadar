@@ -16,6 +16,10 @@ emoji in place of a count, and a tap says why:
   answer carries it, and the map says "Dott no longer rents scooters in
   Bruxelles" and "No longer rents scooters here" instead. The apps say so from
   the first builds after 22 December 2026; those before say it has left.
+  An area with an `until` is listed to the end of that day instead, whether
+  its month is shorter or longer: Bird's 13 French, Portuguese and American
+  towns where only its own emptied feed and its list of towns say it left are
+  listed to 4 January 2027, the day those feeds are read again.
 - **☃️ On a seasonal break**: an operator whose scooters are away for the
   season in the town at the view's centre, from the catalogs' seasonal pauses
   (`seasonal` in the `data/*-scooter-feeds.json` catalogs) or a feed its operator closed for
@@ -29,7 +33,9 @@ emoji in place of a count, and a tap says why:
 
 Neither is listed where the operator has scooters in view, in a view of another
 town (one holding that town’s centre and not the departed one’s), or where another of
-its feeds is still read (Bird in Basel). Scooters only: bikes are not affected.
+its feeds is still read (Bird in Basel), unless the area names that feed as
+empty too (`emptyNearby`: Bird's Porto and Matosinhos feeds, whose boxes a view
+of Maia meets). Scooters only: bikes are not affected.
 
 ## How it gets to riders
 
@@ -46,7 +52,8 @@ none until riders update. The use counters are `departed_view`,
 Add an area under its provider in `data/departed-providers.json` with `left`
 (the day the scooters went, `YYYY-MM-DD`), `checked`, a `source` (https), the
 town's `bounds` (the feed's service area), and a short `note`; and
-`"bikesStay": true` where the operator still rents bikes there. Its feed can
+`"bikesStay": true` where the operator still rents bikes there. Give it an
+`until` where its feed is to be read again before it is retired. Its feed can
 leave the catalogs at once, as Bird's seven empty Italian and Spanish feeds
 did on 16 December 2026: the waving hand and `meta.departed` come from this
 file, not from the catalogs. Where the town then leaves the map's towns, as
