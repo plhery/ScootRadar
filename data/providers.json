@@ -1023,7 +1023,7 @@
     "bikesOnly": true,
     "systemIds": { "prefixes": ["levelo"] },
     "app": { "link": "https://levelo.ampmetropole.fr/fr/", "appStoreId": 6444705742, "googlePlayId": "io.birota.levelo" },
-    "rental": { "schemes": ["levelo"], "hosts": [], "note": "levélo is the e-bike share of the Métropole d'Aix-Marseille-Provence in Marseille, docked at stations, on Fifteen's system with an app of its own. Its feed (GBFS 3.0, gbfs.omega.fifteen.eu, under the ODbL) lists each bike with its station and links both to the app, levelo://app and an id; without the app, its store page opens. A bike at no station is at a depot or lost, and is left out. Its orange is its icon's own (4.6 to 1)." }
+    "rental": { "schemes": ["levelo"], "hosts": [], "note": "levélo is the e-bike share of the Métropole d'Aix-Marseille-Provence in Marseille, docked at stations, on Fifteen's system with an app of its own. Its feed (GBFS 3.0, gbfs.omega.fifteen.eu, under the ODbL) lists each bike with its station and links both to the app, levelo://app and an id; without the app, its store page opens. A bike at no station is at a depot or lost, and is left out. Its orange is its icon's, darkened for white text (4.6 to 1)." }
   },
   {
     "key": "bizi",
@@ -1083,7 +1083,7 @@
     "bikesOnly": true,
     "systemIds": { "prefixes": ["biki_es"] },
     "app": { "link": "https://www.auvasa.es/biki/", "appStoreId": 6444631358, "googlePlayId": "com.publicbikesystem.biki" },
-    "rental": { "schemes": [], "hosts": [], "note": "BIKI is Valladolid's docked bike share, run by AUVASA, the city's bus company, on PBSC's system with an app of its own. Its feed (GBFS 3.0, valladolid.publicbikesystem.net) lists no bike and links no station: Open in opens the app's store page. Its orange is its icon's own (4.6 to 1)." }
+    "rental": { "schemes": [], "hosts": [], "note": "BIKI is Valladolid's docked bike share, run by AUVASA, the city's bus company, on PBSC's system with an app of its own. Its feed (GBFS 3.0, valladolid.publicbikesystem.net) lists no bike and links no station: Open in opens the app's store page. Its orange is its icon's #FF6620, darkened for white text (4.6 to 1)." }
   },
   {
     "key": "avelo",
@@ -1093,7 +1093,7 @@
     "bikesOnly": true,
     "systemIds": { "prefixes": ["avelo_"] },
     "app": { "link": "https://aveloquebec.ca/", "appStoreId": 1568536819, "googlePlayId": "com.publicbikesystem.avelo" },
-    "rental": { "schemes": [], "hosts": [], "note": "àVélo is the docked e-bike share of Québec's transit agency, the RTC, on PBSC's system with an app of its own, open from 15 April to 15 November. Its feed (GBFS 3.0, quebec.publicbikesystem.net) lists no bike and links no station, and its link to the app is a Firebase Dynamic Link, a service Google closed in 2025: Open in opens the app's store page. Its green is its icon's own (4.6 to 1)." }
+    "rental": { "schemes": [], "hosts": [], "note": "àVélo is the docked e-bike share of Québec's transit agency, the RTC, on PBSC's system with an app of its own, open from 15 April to 15 November. Its feed (GBFS 3.0, quebec.publicbikesystem.net) lists no bike and links no station, and its link to the app is a Firebase Dynamic Link, a service Google closed in 2025: Open in opens the app's store page. Its green is its icon's, darkened for white text (4.6 to 1)." }
   },
   {
     "key": "mibicitubici",
@@ -1113,7 +1113,7 @@
     "bikesOnly": true,
     "systemIds": { "prefixes": ["vilvolt"] },
     "app": { "link": "https://vilvolt.fr/", "appStoreId": 1571674682, "googlePlayId": "io.birota.vilvolt" },
-    "rental": { "schemes": ["vilvolt"], "hosts": [], "note": "Vilvolt is the docked e-bike share of the Communauté d'agglomération d'Épinal, on Fifteen's system with an app of its own. Its feed (GBFS 3.0, gbfs.partners.fifteen.eu, under the ODbL) lists each bike with its station and links both to the app, vilvolt://app and an id; without the app, its store page opens. A bike at no station is at a depot or lost, and is left out. Its red is its icon's own (4.7 to 1)." }
+    "rental": { "schemes": ["vilvolt"], "hosts": [], "note": "Vilvolt is the docked e-bike share of the Communauté d'agglomération d'Épinal, on Fifteen's system with an app of its own. Its feed (GBFS 3.0, gbfs.partners.fifteen.eu, under the ODbL) lists each bike with its station and links both to the app, vilvolt://app and an id; without the app, its store page opens. A bike at no station is at a depot or lost, and is left out. Its red is its icon's, darkened for white text (4.7 to 1)." }
   },
   {
     "key": "velivert",
@@ -1124,5 +1124,64 @@
     "systemIds": { "prefixes": ["velivert"] },
     "app": { "link": "https://www.velivert.fr/fr/", "appStoreId": 6448992752, "googlePlayId": "io.birota.velivert" },
     "rental": { "schemes": [], "hosts": [], "note": "Vélivert is the docked e-bike share of Saint-Étienne Métropole, on Fifteen's system with an app of its own. Its feed (GBFS 2.2, api.saint-etienne-metropole.fr, under the ODbL) lists each bike with its station and links neither: Open in opens the app's store page. A bike at no station is at a depot or lost, and is left out. Its green is its icon's own (11.3 to 1)." }
+  },
+  {
+    "key": "c_velo",
+    "name": "C.vélo",
+    "color": "#eb0000",
+    "initial": "CV",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["c_velo"] },
+    "app": { "link": "https://www.c-velo.fr/", "appStoreId": 1611784722, "googlePlayId": "com.publicbikesystem.cvelo" },
+    "rental": { "schemes": [], "hosts": [], "note": "C.vélo is the docked bike share of Clermont-Ferrand's transit authority (SMTC-AC), run by CityBike France on PBSC's system with an app of its own. Its feed (GBFS 3.0, clermontferrand.publicbikesystem.net, under the Licence Ouverte 2.0) lists no bike and links no station: Open in opens the app's store page. Its red is its icon's #FF0000, darkened for white text (4.6 to 1)." }
+  },
+  {
+    "key": "bicicoruna",
+    "name": "BiciCoruña",
+    "color": "#007dac",
+    "initial": "Cr",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["bicicoruna"] },
+    "app": { "link": "https://www.bicicoruna.es/", "appStoreId": 1672232972, "googlePlayId": "org.coruna.appcoruna" },
+    "rental": { "schemes": [], "hosts": [], "note": "BiciCoruña is A Coruña's docked bike share, on PBSC's system. The city's own app, App Coruña, rents it, and its site names no other. Its feed (GBFS 3.0, acoruna.publicbikesystem.net) lists no bike and links no station: Open in opens the app's store page. Its blue is its logo's #00AEEF, darkened for white text (4.6 to 1)." }
+  },
+  {
+    "key": "dbizi",
+    "name": "Dbizi",
+    "color": "#004b87",
+    "initial": "dB",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["dbizi"] },
+    "app": { "link": "https://www.dbizi.eus/", "appStoreId": 557237724, "googlePlayId": "pbsc.bikes" },
+    "rental": { "schemes": [], "hosts": [], "note": "Dbizi is San Sebastián's docked bike share, on PBSC's system, whose app its site links. Its feed (GBFS 3.0, sansebastian.publicbikesystem.net) lists no bike and links no station: Open in opens the app's store page. Its blue is its logo's own (8.9 to 1)." }
+  },
+  {
+    "key": "tanlib",
+    "name": "Vélo Tanlib",
+    "color": "#3d7a9b",
+    "initial": "Tn",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["tanlib"] },
+    "app": { "link": "https://tanlib.ecovelo.mobi/", "appStoreId": 1494721907, "googlePlayId": "com.ecovelo.tanlib" },
+    "rental": { "schemes": [], "hosts": ["tanlib.ecovelo.mobi"], "note": "Vélo Tanlib is the docked e-bike share of Niort's transit network, on Ecovélo's system with an app of its own. Its feed (GBFS 3.0, api.gbfs.v3.0.ecovelo.mobi, under the Licence Ouverte 2.0) lists each bike with its station and links each station to its page on tanlib.ecovelo.mobi. Its plan's rate, 3, is in cents a minute. A bike at no station is left out. Its blue is its icon's, darkened for white text (4.7 to 1)." }
+  },
+  {
+    "key": "velonecy",
+    "name": "Vélonecy",
+    "color": "#677c25",
+    "initial": "Vy",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["velonecy"] },
+    "app": { "link": "https://mobilites.grandannecy.fr/velonecy-60-minutes", "appStoreId": 1566378223, "googlePlayId": "fr.franceveloconnecte.grandannecy" },
+    "rental": { "schemes": [], "hosts": [], "note": "Vélonecy 60 minutes is the docked e-bike share of Grand Annecy, on Fifteen's system with an app of its own. Its feed (GBFS 3.0, gbfs.partners.fifteen.eu, under the ODbL) lists each bike with its station and links neither: Open in opens the app's store page. A bike at no station is left out. Its green is its icon's, darkened for white text (4.7 to 1)." }
+  },
+  {
+    "key": "velo_star",
+    "name": "LE vélo STAR",
+    "color": "#002856",
+    "initial": "St",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["velo_star"] },
+    "site": "https://www.star.fr/"
   }
 ]

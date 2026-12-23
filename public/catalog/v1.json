@@ -1,5 +1,5 @@
 {
-"revision": "f371c7fead085c8a",
+"revision": "10e1963bf6417e9f",
 "schema": 1,
 "providers": [
 {"key":"bolt","name":"Bolt","initials":"B","color":"#0b6e4f","app":{"link":"https://bolt.sng.link/Epy3j/o9sr","appStoreId":675033630,"googlePlayId":"ee.mtakso.client"},"systemIds":{"exact":[],"prefixes":["bolt"]},"rental":{"schemes":["bolt"],"hosts":["bolt.eu","bolt.com"]},"switzerland":true},
@@ -111,9 +111,15 @@
 {"key":"avelo","name":"àVélo","initials":"àV","color":"#20836c","app":{"link":"https://aveloquebec.ca/","appStoreId":1568536819,"googlePlayId":"com.publicbikesystem.avelo"},"systemIds":{"exact":[],"prefixes":["avelo_"]},"rental":{"schemes":[],"hosts":[]}},
 {"key":"mibicitubici","name":"Mi bici tu bici","initials":"Mi","color":"#1f6fb5","app":{"link":"https://www.mibicitubici.gob.ar/","appStoreId":1061995533,"googlePlayId":"ar.gob.mbtb"},"systemIds":{"exact":[],"prefixes":["mibicitubici"]},"rental":{"schemes":[],"hosts":[]}},
 {"key":"vilvolt","name":"Vilvolt","initials":"Vo","color":"#af5c51","app":{"link":"https://vilvolt.fr/","appStoreId":1571674682,"googlePlayId":"io.birota.vilvolt"},"systemIds":{"exact":[],"prefixes":["vilvolt"]},"rental":{"schemes":["vilvolt"],"hosts":[]}},
-{"key":"velivert","name":"Vélivert","initials":"Vt","color":"#1c4314","app":{"link":"https://www.velivert.fr/fr/","appStoreId":6448992752,"googlePlayId":"io.birota.velivert"},"systemIds":{"exact":[],"prefixes":["velivert"]},"rental":{"schemes":[],"hosts":[]}}
+{"key":"velivert","name":"Vélivert","initials":"Vt","color":"#1c4314","app":{"link":"https://www.velivert.fr/fr/","appStoreId":6448992752,"googlePlayId":"io.birota.velivert"},"systemIds":{"exact":[],"prefixes":["velivert"]},"rental":{"schemes":[],"hosts":[]}},
+{"key":"c_velo","name":"C.vélo","initials":"CV","color":"#eb0000","app":{"link":"https://www.c-velo.fr/","appStoreId":1611784722,"googlePlayId":"com.publicbikesystem.cvelo"},"systemIds":{"exact":[],"prefixes":["c_velo"]},"rental":{"schemes":[],"hosts":[]}},
+{"key":"bicicoruna","name":"BiciCoruña","initials":"Cr","color":"#007dac","app":{"link":"https://www.bicicoruna.es/","appStoreId":1672232972,"googlePlayId":"org.coruna.appcoruna"},"systemIds":{"exact":[],"prefixes":["bicicoruna"]},"rental":{"schemes":[],"hosts":[]}},
+{"key":"dbizi","name":"Dbizi","initials":"dB","color":"#004b87","app":{"link":"https://www.dbizi.eus/","appStoreId":557237724,"googlePlayId":"pbsc.bikes"},"systemIds":{"exact":[],"prefixes":["dbizi"]},"rental":{"schemes":[],"hosts":[]}},
+{"key":"tanlib","name":"Vélo Tanlib","initials":"Tn","color":"#3d7a9b","app":{"link":"https://tanlib.ecovelo.mobi/","appStoreId":1494721907,"googlePlayId":"com.ecovelo.tanlib"},"systemIds":{"exact":[],"prefixes":["tanlib"]},"rental":{"schemes":[],"hosts":["tanlib.ecovelo.mobi"]}},
+{"key":"velonecy","name":"Vélonecy","initials":"Vy","color":"#677c25","app":{"link":"https://mobilites.grandannecy.fr/velonecy-60-minutes","appStoreId":1566378223,"googlePlayId":"fr.franceveloconnecte.grandannecy"},"systemIds":{"exact":[],"prefixes":["velonecy"]},"rental":{"schemes":[],"hosts":[]}},
+{"key":"velo_star","name":"LE vélo STAR","initials":"St","color":"#002856","site":"https://www.star.fr/","systemIds":{"exact":[],"prefixes":["velo_star"]}}
 ],
-"matcherOrder": ["bike_share_toronto","trondheim_bysykkel","cyclocity_vilnius","metro_bike_share","santander_cycles","velo_antwerpen","hsl_city_bikes","ride_mobility","oslo_bysykkel","malmo_by_bike","hellocycling","velotoulouse","mibicitubici","ovfiets","dublinbikes","verona_bike","careem_bike","le_velo_tbm","pick_e_bike","kickgoing","ecobici","ba_ecobici","lastenvelo","whitebikes","bilbaobizi","publibike","bolt_hopp","xingxing","nextbike","callabike","bike_itau","valenbisi","bluebike","zelectra","flamingo","ridemovi","stadtrad_hamburg","cooltra","lundahoj","aar_bike","kolumbus","bicikelj","velivert","elerent","whoosh","alpaca","donkey","bicimad","tembici","molbubi","carvelo","bleeper","esel","bizi","biki","vilvolt","naolib","zippy","binbin","swing","swabi","velib","bicing","docomo","bikemi","mibici","sevici","vlille","indego","felyx","check","lovelo","bcycle","levelo","avelo","beryl","hoppy","saham","move","beam","gcoo","deer","dart","mevo","villo","velov","mobi","veloh","bublr","bolt","bird","dott","hopp","lime","pony","zeus","ryde","yoio","spin","lyft","jolt","qick","luup","jet","bixi","tugo","moin","moby","voi","veo"],
+"matcherOrder": ["bike_share_toronto","trondheim_bysykkel","cyclocity_vilnius","metro_bike_share","santander_cycles","velo_antwerpen","hsl_city_bikes","ride_mobility","oslo_bysykkel","malmo_by_bike","hellocycling","velotoulouse","mibicitubici","ovfiets","dublinbikes","verona_bike","careem_bike","le_velo_tbm","pick_e_bike","kickgoing","ecobici","ba_ecobici","lastenvelo","whitebikes","bilbaobizi","bicicoruna","publibike","bolt_hopp","xingxing","nextbike","callabike","bike_itau","valenbisi","bluebike","velo_star","zelectra","flamingo","ridemovi","stadtrad_hamburg","cooltra","lundahoj","aar_bike","kolumbus","bicikelj","velivert","velonecy","elerent","whoosh","alpaca","donkey","bicimad","tembici","molbubi","carvelo","bleeper","esel","bizi","biki","vilvolt","naolib","zippy","binbin","swing","swabi","velib","bicing","docomo","bikemi","mibici","sevici","vlille","indego","felyx","check","lovelo","bcycle","levelo","avelo","c_velo","tanlib","beryl","hoppy","saham","move","beam","gcoo","deer","dart","mevo","villo","velov","mobi","veloh","bublr","dbizi","bolt","bird","dott","hopp","lime","pony","zeus","ryde","yoio","spin","lyft","jolt","qick","luup","jet","bixi","tugo","moin","moby","voi","veo"],
 "swissAreas": [
 {"center":[47.547,9.2959],"bounds":[47.513,9.234,47.5773,9.3262],"providers":["dott"],"bikes":[]},
 {"center":[47.5596,7.5886],"bounds":[47.42,7.38,47.7,7.82],"providers":["bolt","bird","dott","hopp","lime","voi"],"bikes":["voi"]},
@@ -3844,6 +3850,13 @@
 ["velivert",45.4535,4.4971,45.4905,4.5488],
 ["velivert",45.38,4.2445,45.4137,4.2975],
 ["velivert",45.5163,4.5919,45.537,4.6338],
+["c_velo",45.7491,3.0604,45.8162,3.1562],
+["c_velo",45.7151,3.1624,45.7492,3.2235],
+["tanlib",46.2813,-0.522,46.37,-0.3559],
+["velo_star",48.0828,-1.7118,48.1344,-1.6272],
+["velonecy",45.8313,6.0301,45.9825,6.2051],
+["velonecy",45.8199,6.1942,45.8524,6.2287],
+["velonecy",45.9554,6.138,46.0422,6.2532],
 ["lime",43.53833,7.05048184,43.55180467,7.0690698],
 ["lime",43.53833,7.10624573,43.55180467,7.149],
 ["lime",43.55180467,7.03189388,43.56527934,7.08765776],
@@ -4313,6 +4326,8 @@
 ["bizi",41.6037,-0.9683,41.6925,-0.8171],
 ["bilbaobizi",43.2359,-2.9802,43.2889,-2.8931],
 ["biki",41.604,-4.7732,41.697,-4.6792],
+["bicicoruna",43.3189,-8.4502,43.3879,-8.381],
+["dbizi",43.2848,-2.0232,43.3303,-1.9161],
 ["lime",41.35627,2.12311149,41.36974467,2.15901447],
 ["lime",41.35627,2.17696596,41.36974467,2.21286894],
 ["lime",41.36974467,2.10516,41.38321934,2.21286894],
@@ -5981,6 +5996,13 @@
 {"id":"fr:Saint-Chamond","name":"Saint-Chamond","countryCode":"FR","center":[45.4736,4.5136],"bounds":[45.4535,4.4971,45.4905,4.5488]},
 {"id":"fr:Firminy","name":"Firminy","countryCode":"FR","center":[45.3915,4.2859],"bounds":[45.38,4.2445,45.4137,4.2975]},
 {"id":"fr:Rive-de-Gier","name":"Rive-de-Gier","countryCode":"FR","center":[45.5263,4.6108],"bounds":[45.5163,4.5919,45.537,4.6338]},
+{"id":"fr:Clermont-Ferrand","name":"Clermont-Ferrand","countryCode":"FR","center":[45.7797,3.094],"bounds":[45.7491,3.0604,45.8162,3.1562]},
+{"id":"fr:Cournon-d'Auvergne","name":"Cournon-d'Auvergne","countryCode":"FR","center":[45.7387,3.1905],"bounds":[45.7151,3.1624,45.7492,3.2235]},
+{"id":"fr:Niort","name":"Niort","countryCode":"FR","center":[46.3247,-0.4643],"bounds":[46.2813,-0.522,46.37,-0.3559]},
+{"id":"fr:Rennes","name":"Rennes","countryCode":"FR","center":[48.1101,-1.6747],"bounds":[48.0828,-1.7118,48.1344,-1.6272]},
+{"id":"fr:Annecy","name":"Annecy","countryCode":"FR","center":[45.9102,6.1236],"bounds":[45.8313,6.0301,45.9825,6.2051]},
+{"id":"fr:Talloires-Montmin","name":"Talloires-Montmin","countryCode":"FR","center":[45.8329,6.2141],"bounds":[45.8199,6.1942,45.8524,6.2287]},
+{"id":"fr:Fillière","name":"Fillière","countryCode":"FR","center":[45.988,6.1791],"bounds":[45.9554,6.138,46.0422,6.2532]},
 {"id":"fr:Sophia Antipolis","name":"Sophia Antipolis","countryCode":"FR","center":[43.6163,7.0552],"bounds":[43.53833,6.97613,43.67213,7.149]},
 {"id":"fr:Estérel Côte d'Azur","name":"Estérel Côte d'Azur","countryCode":"FR","center":[43.4253,6.7684],"bounds":[43.37103,6.64271,43.543,6.92745]},
 {"id":"fr:Paris-Saclay","name":"Paris-Saclay","countryCode":"FR","center":[48.7109,2.171],"bounds":[48.62265,2.09641,48.76625,2.35345]},
@@ -6150,6 +6172,8 @@
 {"id":"es:Mislata","name":"Mislata","countryCode":"ES","center":[39.475,-0.4153],"bounds":[39.4431,-0.4334,39.4925,-0.3409]},
 {"id":"es:Zaragoza","name":"Zaragoza","countryCode":"ES","center":[41.6485,-0.8904],"bounds":[41.6037,-0.9683,41.6925,-0.8171]},
 {"id":"es:Valladolid","name":"Valladolid","countryCode":"ES","center":[41.645,-4.729],"bounds":[41.604,-4.7732,41.697,-4.6792]},
+{"id":"es:A Coruña","name":"A Coruña","countryCode":"ES","center":[43.3567,-8.4079],"bounds":[43.3189,-8.4502,43.3879,-8.381]},
+{"id":"es:San Sebastián","name":"San Sebastián","countryCode":"ES","center":[43.3138,-1.9799],"bounds":[43.2848,-2.0232,43.3303,-1.9161]},
 {"id":"dk:Region Hovedstaden","name":"Region Hovedstaden","countryCode":"DK","center":[55.7815,12.4746],"bounds":[55.6019,12.3026,55.9391,12.6059]},
 {"id":"dk:Roskilde","name":"Roskilde","countryCode":"DK","center":[55.6415,12.0803],"bounds":[55.6209,12.0236,55.6788,12.1528]},
 {"id":"dk:Store Heddinge","name":"Store Heddinge","countryCode":"DK","center":[55.3325,12.3965],"bounds":[55.2749,12.2821,55.4017,12.4576]},
@@ -6769,6 +6793,22 @@
   {
    "title": "FR: Vélivert, Saint-Étienne Métropole (Régie Vélivert - Fifteen) · ODbL",
    "url": "https://transport.data.gouv.fr/datasets/flux-temps-reel-velivert"
+  },
+  {
+   "title": "FR: LE vélo STAR, STAR (Rennes Métropole) · ODbL",
+   "url": "https://transport.data.gouv.fr/datasets/velo-en-libre-service-du-star-au-standard-gbfs"
+  },
+  {
+   "title": "FR: Vélonecy, Grand Annecy · ODbL",
+   "url": "https://transport.data.gouv.fr/datasets/stations-velonecy-60-min-gbfs"
+  },
+  {
+   "title": "FR: C.vélo, Clermont Auvergne Métropole / SMTC-AC, CityBike France · Licence Ouverte 2.0",
+   "url": "https://transport.data.gouv.fr/datasets/etat-des-stations-de-velos-en-libre-service-c-velo-gbfs-du-syndicat-mixte-des-transports-en-commun-de-lagglomeration-clermontoise-smtc-ac-1"
+  },
+  {
+   "title": "FR: Vélo Tanlib, Tanlib (Niort Agglo) · Licence Ouverte 2.0",
+   "url": "https://transport.data.gouv.fr/datasets/stations-velos-en-libre-service-tanlib-flux-en-temps-reel"
   },
   {
    "title": "DE: MobiData BW e-scooter data",

@@ -1400,6 +1400,12 @@ groups. YouBike and the 121 smaller shares stay out. Only public feeds that need
 | Mi bici tu bici, Rosario (`mibicitubici_ar_rosario`) | 766 at 103, 95 renting | `https://www.mibicitubici.gob.ar/opendata/gbfs.json` | none stated |
 | Vilvolt, Épinal (`vilvolt_fr_epinal`) | 580 e-bikes at 87 | `https://gbfs.partners.fifteen.eu/gbfs/3.0/epinal/en/gbfs.json` | ODbL |
 | Vélivert, Saint-Étienne (`velivert_fr_saint_etienne`) | 618 e-bikes at 97 | `https://api.saint-etienne-metropole.fr/velivert/api/gbfs/gbfs.json` | ODbL |
+| C.vélo, Clermont-Ferrand (`c_velo_fr_clermont_ferrand`) | 529 at 82 | PBSC's `clermontferrand` | Licence Ouverte 2.0 |
+| BiciCoruña, A Coruña (`bicicoruna_es_a_coruna`) | 470 (239 e-bikes) at 80 | PBSC's `acoruna` | none stated |
+| Dbizi, San Sebastián (`dbizi_es_san_sebastian`) | 457 (170 e-bikes) at 70 | PBSC's `sansebastian` | none stated |
+| Vélo Tanlib, Niort (`tanlib_fr_niort`) | 208 e-bikes at 59 | `https://api.gbfs.v3.0.ecovelo.mobi/tanlib/gbfs.json` | Licence Ouverte 2.0 |
+| LE vélo STAR, Rennes (`velo_star_fr_rennes`) | 452 at 56 | `https://eu.ftp.opendatasoft.com/star/gbfs/gbfs.json` | ODbL |
+| Vélonecy, Annecy (`velonecy_fr_annecy`) | 358 e-bikes at 68 | `https://gbfs.partners.fifteen.eu/gbfs/3.0/annecy/en/gbfs.json` | ODbL |
 
 - **The Brazilian four** (GBFS 3.0, `https://<feed>.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json`, PBSC, read on 23
   December about 15:14 UTC, every station renting) are beside JET's and Whoosh's scooters. Bike Itaú's pages of Recife
@@ -1428,6 +1434,16 @@ groups. YouBike and the 121 smaller shares stay out. Only public feeds that need
 - **Areas around the towns.** Vilvolt's are Épinal, Thaon-les-Vosges and Charmes; 19 stations with 116 bikes in 16
   villages up to 25 km away, one or two in each, are left out. Vélivert's are Saint-Étienne, Saint-Chamond, Firminy and
   Rive-de-Gier; 7 stations with 10 bikes are left out, and so is BIKI's at Puente Duero (7 bikes, 11 km out).
+- **The third six** were read on 23 December about 16:18 UTC. Vélo Tanlib and Vélonecy list each bike with its station;
+  the others are read by their stations' counts. Tanlib lists 492 bikes, of which 208 can be rented at a station: the
+  others are disabled (224) or stand at none (56), and are left out. Its plan's rate, 3, is in cents a minute, so no
+  price may be read from it.
+- **Their areas.** Clermont-Ferrand's bikes reach Aubière, Beaumont and Chamalières, and Cournon-d'Auvergne and Le Cendre
+  have an area; Annecy's reach Sillingy, Chavanod and Saint-Jorioz, with areas for Talloires-Montmin (and Duingt) and
+  Fillière (and Groisy). 11 stations with 61 bikes around Alby-sur-Chéran and in Bluffy are left out, and so are three
+  of A Coruña's which the feed puts at 0, 0. LE vélo STAR has no app that rents its bikes: the button opens STAR's site.
+- **Vel'in, Calais, was looked at and left out.** Its feed counts no bikes: every station's count is a multiple of three,
+  612 for 636 docks, nearly all full, and moves by three (23 December 2026, 15:34 and 16:18 UTC).
 
 ## Decisions for the user
 

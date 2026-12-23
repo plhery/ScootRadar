@@ -288,9 +288,9 @@ does not imply endorsement.
 
 The app also reads 32 reviewed public GBFS feeds of scooters from Dott, Bird,
 Lime, Voi, Pony and Naolib Micromob' across 58 French towns or operating areas.
-The same catalog holds 27 entries of bikes alone, which add 27 towns: 21 GBFS
+The same catalog holds 31 entries of bikes alone, which add 34 towns: 25 GBFS
 feeds (Vélib', Vélo'v, VélôToulouse, V'lille, Lovélo, levélo, Vilvolt, Vélivert,
-nextbike's three, and ten of
+C.vélo, Vélo Tanlib, LE vélo STAR, Vélonecy, nextbike's three, and ten of
 Dott's, Lime's, Pony's and Voi's read for their bikes alone), 5 areas of
 Lime's rider map ([the bikes plan](docs/bikes-catalog-plan.md)) and Le Vélo
 par TBM's stations in Bordeaux. Le Vélo has no GBFS feed readable without a
@@ -3253,3 +3253,9 @@ named as the source, and its feed is taken out if it asks. See
 | Mi bici tu bici, Rosario | `www.mibicitubici.gob.ar/opendata`, GBFS 1.0 | None stated by the feed; the same agency gives its [list of stations](https://datosabiertos.rosario.gob.ar/dataset/estaciones-de-bicicletas-publicas) under the ODC-BY. It is named |
 | Vilvolt, Épinal | `gbfs.partners.fifteen.eu` (Fifteen), GBFS 3.0 | [ODbL](https://opendatacommons.org/licenses/odbl/) in the feed, Licence Ouverte 2.0 on [transport.data.gouv.fr](https://transport.data.gouv.fr/datasets/vls-vilvolt-agglomeration-depinal): the stricter is kept to; credited and linked |
 | Vélivert, Saint-Étienne | `api.saint-etienne-metropole.fr` (Fifteen), GBFS 2.2 | ODbL in the feed, Licence Ouverte 2.0 on [transport.data.gouv.fr](https://transport.data.gouv.fr/datasets/flux-temps-reel-velivert): the stricter is kept to; credited and linked |
+| C.vélo, Clermont-Ferrand | `clermontferrand.publicbikesystem.net` (PBSC), GBFS 3.0 | Licence Ouverte 2.0 on [transport.data.gouv.fr](https://transport.data.gouv.fr/datasets/etat-des-stations-de-velos-en-libre-service-c-velo-gbfs-du-syndicat-mixte-des-transports-en-commun-de-lagglomeration-clermontoise-smtc-ac-1), by Clermont Auvergne Métropole; credited and linked |
+| BiciCoruña, A Coruña | `acoruna.publicbikesystem.net` (PBSC), GBFS 3.0 | None stated by the feed or the share's pages; the city's portal, whose dataset is another API, refused our read. The Concello da Coruña is named |
+| Dbizi, San Sebastián | `sansebastian.publicbikesystem.net` (PBSC), GBFS 3.0 | None stated for the feed. The site's own content is reserved, and the city's yearly file of the stations is CC BY-SA 3.0: neither is used. The Ayuntamiento is named |
+| Vélo Tanlib, Niort | `api.gbfs.v3.0.ecovelo.mobi` (Ecovélo), GBFS 3.0 | Licence Ouverte 2.0 on [transport.data.gouv.fr](https://transport.data.gouv.fr/datasets/stations-velos-en-libre-service-tanlib-flux-en-temps-reel), by the Tanlib network; credited and linked |
+| LE vélo STAR, Rennes | `eu.ftp.opendatasoft.com/star`, GBFS 1.0 | ODbL on [transport.data.gouv.fr](https://transport.data.gouv.fr/datasets/velo-en-libre-service-du-star-au-standard-gbfs), by STAR; credited and linked |
+| Vélonecy, Annecy | `gbfs.partners.fifteen.eu` (Fifteen), GBFS 3.0 | ODbL in the feed, Licence Ouverte 2.0 on [transport.data.gouv.fr](https://transport.data.gouv.fr/datasets/stations-velonecy-60-min-gbfs): the stricter is kept to; credited and linked |

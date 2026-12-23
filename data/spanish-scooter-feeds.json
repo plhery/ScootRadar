@@ -1135,6 +1135,46 @@
       "dockedBikes": true
     },
     {
+      "id": "bicicoruna_es_a_coruna",
+      "country": "ES",
+      "provider": "bicicoruna",
+      "city": "A Coruña",
+      "timeZone": "Europe/Madrid",
+      "center": [
+        43.3567,
+        -8.4079
+      ],
+      "bounds": {
+        "south": 43.3189,
+        "north": 43.3879,
+        "west": -8.4502,
+        "east": -8.381
+      },
+      "discoveryUrl": "https://acoruna.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json",
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
+      "id": "dbizi_es_san_sebastian",
+      "country": "ES",
+      "provider": "dbizi",
+      "city": "San Sebastián",
+      "timeZone": "Europe/Madrid",
+      "center": [
+        43.3138,
+        -1.9799
+      ],
+      "bounds": {
+        "south": 43.2848,
+        "north": 43.3303,
+        "west": -2.0232,
+        "east": -1.9161
+      },
+      "discoveryUrl": "https://sansebastian.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json",
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
       "id": "lime_es_app_barcelona",
       "provider": "lime",
       "city": "Barcelona",

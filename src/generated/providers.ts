@@ -123,6 +123,12 @@ const PROVIDER_DEFINITIONS = {
   mibicitubici: { name: "Mi bici tu bici", color: "#1f6fb5", initial: "Mi", app: { link: "https://www.mibicitubici.gob.ar/", appStoreId: 1061995533 }, bikesOnly: true },
   vilvolt: { name: "Vilvolt", color: "#af5c51", initial: "Vo", app: { link: "https://vilvolt.fr/", appStoreId: 1571674682 }, bikesOnly: true },
   velivert: { name: "Vélivert", color: "#1c4314", initial: "Vt", app: { link: "https://www.velivert.fr/fr/", appStoreId: 6448992752 }, bikesOnly: true },
+  c_velo: { name: "C.vélo", color: "#eb0000", initial: "CV", app: { link: "https://www.c-velo.fr/", appStoreId: 1611784722 }, bikesOnly: true },
+  bicicoruna: { name: "BiciCoruña", color: "#007dac", initial: "Cr", app: { link: "https://www.bicicoruna.es/", appStoreId: 1672232972 }, bikesOnly: true },
+  dbizi: { name: "Dbizi", color: "#004b87", initial: "dB", app: { link: "https://www.dbizi.eus/", appStoreId: 557237724 }, bikesOnly: true },
+  tanlib: { name: "Vélo Tanlib", color: "#3d7a9b", initial: "Tn", app: { link: "https://tanlib.ecovelo.mobi/", appStoreId: 1494721907 }, bikesOnly: true },
+  velonecy: { name: "Vélonecy", color: "#677c25", initial: "Vy", app: { link: "https://mobilites.grandannecy.fr/velonecy-60-minutes", appStoreId: 1566378223 }, bikesOnly: true },
+  velo_star: { name: "LE vélo STAR", color: "#002856", initial: "St", site: "https://www.star.fr/", bikesOnly: true },
 } as const;
 
 export type ProviderKey = keyof typeof PROVIDER_DEFINITIONS;
@@ -160,6 +166,7 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   lastenvelo: {"prefixes":["lastenvelo"]},
   whitebikes: {"prefixes":["whitebikes"]},
   bilbaobizi: {"prefixes":["bilbaobizi"]},
+  bicicoruna: {"prefixes":["bicicoruna"]},
   publibike: {"exact":["velospot"],"prefixes":["publibike"]},
   bolt_hopp: {"prefixes":["bolt_hopp"]},
   xingxing: {"prefixes":["xingxing_"]},
@@ -168,6 +175,7 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   bike_itau: {"prefixes":["bike_itau"]},
   valenbisi: {"prefixes":["valenbisi"]},
   bluebike: {"exact":["bluebike"],"prefixes":["bluebike_"]},
+  velo_star: {"prefixes":["velo_star"]},
   zelectra: {"prefixes":["zelectra"]},
   flamingo: {"prefixes":["flamingo"]},
   ridemovi: {"prefixes":["ridemovi"]},
@@ -178,6 +186,7 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   kolumbus: {"prefixes":["kolumbus"]},
   bicikelj: {"prefixes":["bicikelj"]},
   velivert: {"prefixes":["velivert"]},
+  velonecy: {"prefixes":["velonecy"]},
   elerent: {"prefixes":["elerent"]},
   whoosh: {"prefixes":["whoosh_"]},
   alpaca: {"prefixes":["alpaca_"]},
@@ -210,6 +219,8 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   bcycle: {"prefixes":["bcycle"]},
   levelo: {"prefixes":["levelo"]},
   avelo: {"prefixes":["avelo_"]},
+  c_velo: {"prefixes":["c_velo"]},
+  tanlib: {"prefixes":["tanlib"]},
   beryl: {"prefixes":["beryl"]},
   hoppy: {"prefixes":["hoppy"]},
   saham: {"prefixes":["saham"]},
@@ -224,6 +235,7 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   mobi: {"prefixes":["mobi_"]},
   veloh: {"prefixes":["veloh"]},
   bublr: {"prefixes":["bublr"]},
+  dbizi: {"prefixes":["dbizi"]},
   bolt: {"prefixes":["bolt"]},
   bird: {"prefixes":["bird"]},
   dott: {"prefixes":["dott"]},
@@ -610,7 +622,7 @@ export const RENTAL_LINK_POLICIES: Record<string, RentalLinkPolicy> = {
   // levélo is the e-bike share of the Métropole d'Aix-Marseille-Provence in Marseille, docked at stations, on Fifteen's
   // system with an app of its own. Its feed (GBFS 3.0, gbfs.omega.fifteen.eu, under the ODbL) lists each bike with its
   // station and links both to the app, levelo://app and an id; without the app, its store page opens. A bike at no
-  // station is at a depot or lost, and is left out. Its orange is its icon's own (4.6 to 1).
+  // station is at a depot or lost, and is left out. Its orange is its icon's, darkened for white text (4.6 to 1).
   levelo: { schemes: ["levelo"], httpsHosts: [] },
   // Bizi is Zaragoza's docked bike share, the city's, on PBSC's system with an app of its own since January 2025;
   // bizizaragoza.com is the old share's site. Its feed (GBFS 3.0, zaragoza.publicbikesystem.net) lists no bike and
@@ -637,12 +649,12 @@ export const RENTAL_LINK_POLICIES: Record<string, RentalLinkPolicy> = {
   bicikelj: { schemes: [], httpsHosts: [] },
   // BIKI is Valladolid's docked bike share, run by AUVASA, the city's bus company, on PBSC's system with an app of its
   // own. Its feed (GBFS 3.0, valladolid.publicbikesystem.net) lists no bike and links no station: Open in opens the
-  // app's store page. Its orange is its icon's own (4.6 to 1).
+  // app's store page. Its orange is its icon's #FF6620, darkened for white text (4.6 to 1).
   biki: { schemes: [], httpsHosts: [] },
   // àVélo is the docked e-bike share of Québec's transit agency, the RTC, on PBSC's system with an app of its own, open
   // from 15 April to 15 November. Its feed (GBFS 3.0, quebec.publicbikesystem.net) lists no bike and links no station,
   // and its link to the app is a Firebase Dynamic Link, a service Google closed in 2025: Open in opens the app's store
-  // page. Its green is its icon's own (4.6 to 1).
+  // page. Its green is its icon's, darkened for white text (4.6 to 1).
   avelo: { schemes: [], httpsHosts: [] },
   // Mi bici tu bici is Rosario's docked bike share, run by the city's mobility agency (Ente de la Movilidad de Rosario)
   // with an app of its own. Its feed (GBFS 1.0, on its site) lists no bike and links no station: Open in opens the
@@ -651,11 +663,34 @@ export const RENTAL_LINK_POLICIES: Record<string, RentalLinkPolicy> = {
   // Vilvolt is the docked e-bike share of the Communauté d'agglomération d'Épinal, on Fifteen's system with an app of
   // its own. Its feed (GBFS 3.0, gbfs.partners.fifteen.eu, under the ODbL) lists each bike with its station and links
   // both to the app, vilvolt://app and an id; without the app, its store page opens. A bike at no station is at a depot
-  // or lost, and is left out. Its red is its icon's own (4.7 to 1).
+  // or lost, and is left out. Its red is its icon's, darkened for white text (4.7 to 1).
   vilvolt: { schemes: ["vilvolt"], httpsHosts: [] },
   // Vélivert is the docked e-bike share of Saint-Étienne Métropole, on Fifteen's system with an app of its own. Its
   // feed (GBFS 2.2, api.saint-etienne-metropole.fr, under the ODbL) lists each bike with its station and links neither:
   // Open in opens the app's store page. A bike at no station is at a depot or lost, and is left out. Its green is its
   // icon's own (11.3 to 1).
   velivert: { schemes: [], httpsHosts: [] },
+  // C.vélo is the docked bike share of Clermont-Ferrand's transit authority (SMTC-AC), run by CityBike France on PBSC's
+  // system with an app of its own. Its feed (GBFS 3.0, clermontferrand.publicbikesystem.net, under the Licence Ouverte
+  // 2.0) lists no bike and links no station: Open in opens the app's store page. Its red is its icon's #FF0000,
+  // darkened for white text (4.6 to 1).
+  c_velo: { schemes: [], httpsHosts: [] },
+  // BiciCoruña is A Coruña's docked bike share, on PBSC's system. The city's own app, App Coruña, rents it, and its
+  // site names no other. Its feed (GBFS 3.0, acoruna.publicbikesystem.net) lists no bike and links no station: Open in
+  // opens the app's store page. Its blue is its logo's #00AEEF, darkened for white text (4.6 to 1).
+  bicicoruna: { schemes: [], httpsHosts: [] },
+  // Dbizi is San Sebastián's docked bike share, on PBSC's system, whose app its site links. Its feed (GBFS 3.0,
+  // sansebastian.publicbikesystem.net) lists no bike and links no station: Open in opens the app's store page. Its blue
+  // is its logo's own (8.9 to 1).
+  dbizi: { schemes: [], httpsHosts: [] },
+  // Vélo Tanlib is the docked e-bike share of Niort's transit network, on Ecovélo's system with an app of its own. Its
+  // feed (GBFS 3.0, api.gbfs.v3.0.ecovelo.mobi, under the Licence Ouverte 2.0) lists each bike with its station and
+  // links each station to its page on tanlib.ecovelo.mobi. Its plan's rate, 3, is in cents a minute. A bike at no
+  // station is left out. Its blue is its icon's, darkened for white text (4.7 to 1).
+  tanlib: { schemes: [], httpsHosts: ["tanlib.ecovelo.mobi"] },
+  // Vélonecy 60 minutes is the docked e-bike share of Grand Annecy, on Fifteen's system with an app of its own. Its
+  // feed (GBFS 3.0, gbfs.partners.fifteen.eu, under the ODbL) lists each bike with its station and links neither: Open
+  // in opens the app's store page. A bike at no station is left out. Its green is its icon's, darkened for white text
+  // (4.7 to 1).
+  velonecy: { schemes: [], httpsHosts: [] },
 };

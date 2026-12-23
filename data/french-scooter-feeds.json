@@ -1680,6 +1680,158 @@
       "stationedBikesOnly": true
     },
     {
+      "id": "c_velo_fr_clermont_ferrand",
+      "country": "FR",
+      "provider": "c_velo",
+      "city": "Clermont-Ferrand",
+      "timeZone": "Europe/Paris",
+      "center": [
+        45.7797,
+        3.094
+      ],
+      "bounds": {
+        "south": 45.7151,
+        "north": 45.8162,
+        "west": 3.0604,
+        "east": 3.2235
+      },
+      "areas": [
+        {
+          "city": "Clermont-Ferrand",
+          "center": [
+            45.7797,
+            3.094
+          ],
+          "bounds": {
+            "south": 45.7491,
+            "north": 45.8162,
+            "west": 3.0604,
+            "east": 3.1562
+          }
+        },
+        {
+          "city": "Cournon-d'Auvergne",
+          "center": [
+            45.7387,
+            3.1905
+          ],
+          "bounds": {
+            "south": 45.7151,
+            "north": 45.7492,
+            "west": 3.1624,
+            "east": 3.2235
+          }
+        }
+      ],
+      "discoveryUrl": "https://clermontferrand.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json",
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
+      "id": "tanlib_fr_niort",
+      "country": "FR",
+      "provider": "tanlib",
+      "city": "Niort",
+      "timeZone": "Europe/Paris",
+      "center": [
+        46.3247,
+        -0.4643
+      ],
+      "bounds": {
+        "south": 46.2813,
+        "north": 46.37,
+        "west": -0.522,
+        "east": -0.3559
+      },
+      "discoveryUrl": "https://api.gbfs.v3.0.ecovelo.mobi/tanlib/gbfs.json",
+      "feedBaseUrl": "https://api.gbfs.v3.0.ecovelo.mobi/",
+      "bikesOnly": true,
+      "bikeStations": true,
+      "stationedBikesOnly": true
+    },
+    {
+      "id": "velo_star_fr_rennes",
+      "country": "FR",
+      "provider": "velo_star",
+      "city": "Rennes",
+      "timeZone": "Europe/Paris",
+      "center": [
+        48.1101,
+        -1.6747
+      ],
+      "bounds": {
+        "south": 48.0828,
+        "north": 48.1344,
+        "west": -1.7118,
+        "east": -1.6272
+      },
+      "discoveryUrl": "https://eu.ftp.opendatasoft.com/star/gbfs/gbfs.json",
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
+      "id": "velonecy_fr_annecy",
+      "country": "FR",
+      "provider": "velonecy",
+      "city": "Annecy",
+      "timeZone": "Europe/Paris",
+      "center": [
+        45.9102,
+        6.1236
+      ],
+      "bounds": {
+        "south": 45.8199,
+        "north": 46.0422,
+        "west": 6.0301,
+        "east": 6.2532
+      },
+      "areas": [
+        {
+          "city": "Annecy",
+          "center": [
+            45.9102,
+            6.1236
+          ],
+          "bounds": {
+            "south": 45.8313,
+            "north": 45.9825,
+            "west": 6.0301,
+            "east": 6.2051
+          }
+        },
+        {
+          "city": "Talloires-Montmin",
+          "center": [
+            45.8329,
+            6.2141
+          ],
+          "bounds": {
+            "south": 45.8199,
+            "north": 45.8524,
+            "west": 6.1942,
+            "east": 6.2287
+          }
+        },
+        {
+          "city": "Fillière",
+          "center": [
+            45.988,
+            6.1791
+          ],
+          "bounds": {
+            "south": 45.9554,
+            "north": 46.0422,
+            "west": 6.138,
+            "east": 6.2532
+          }
+        }
+      ],
+      "discoveryUrl": "https://gbfs.partners.fifteen.eu/gbfs/3.0/annecy/en/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true,
+      "stationedBikesOnly": true
+    },
+    {
       "id": "lime_fr_app_sophia_antipolis",
       "provider": "lime",
       "city": "Sophia Antipolis",
