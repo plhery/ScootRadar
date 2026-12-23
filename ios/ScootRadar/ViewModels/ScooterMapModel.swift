@@ -281,8 +281,20 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         clearSelectionIfHidden()
     }
 
-    /// What the haptic of a provider's tick or chip follows: either set.
-    var providerSelection: [Set<ScooterProvider>] { [enabledProviders, enabledBikeProviders] }
+    /// What the haptic of a provider's tick or chip follows.
+    var providerSelection: ProviderSelection {
+        ProviderSelection(scooters: enabledProviders, bikes: enabledBikeProviders, brandsRevision: brandsRevision)
+    }
+
+    /// Either set, but for a change the app made by itself with the brands it learned (learnBrands).
+    struct ProviderSelection: Equatable {
+        let scooters: Set<ScooterProvider>
+        let bikes: Set<ScooterProvider>
+        let brandsRevision: Int
+
+        /// Whether the rider made the change from one to the other.
+        static func isChosen(_ old: Self, _ new: Self) -> Bool { old != new && old.brandsRevision == new.brandsRevision }
+    }
 
     /// The providers with something shown of the vehicles chosen: the scooter set's with Scooters, the bike set's with
     /// Bikes, and with Both those on for a kind they have here, by what they rent rather than by the count of the

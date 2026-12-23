@@ -533,10 +533,15 @@ final class ScooterLiveCatalogTests: XCTestCase {
         XCTAssertFalse(bike.opensRental)
         XCTAssertFalse(station.opensInApp)
         model.selectScooter(bike.id)
+        let selection = model.providerSelection
 
         website.answer(fetched)
         let learned = await waitUntil { model.brandsRevision == 1 }
         XCTAssertTrue(learned)
+        // On in the filters by itself: the phone gives no tick, as it does for the rider's own choice.
+        let withBrand = model.providerSelection
+        XCTAssertNotEqual(withBrand.scooters, selection.scooters)
+        XCTAssertFalse(ScooterMapModel.ProviderSelection.isChosen(selection, withBrand))
         let zzz = try XCTUnwrap(ScooterProvider(rawValue: "zzz_test"))
         XCTAssertEqual(model.dockChips.first { $0.provider == zzz }?.count, 2)
         XCTAssertEqual(model.dockChips.first { $0.provider == .lime }?.count, 1)
@@ -558,6 +563,8 @@ final class ScooterLiveCatalogTests: XCTestCase {
         XCTAssertTrue(loaded)
         XCTAssertEqual(website.asked, [["zzz_test"]])
         XCTAssertEqual(model.brandsRevision, 1)
+        model.toggle(provider: .lime)
+        XCTAssertTrue(ScooterMapModel.ProviderSelection.isChosen(withBrand, model.providerSelection))
     }
 
     /// A website without the brand leaves the map as it is, and the next answer asks again.

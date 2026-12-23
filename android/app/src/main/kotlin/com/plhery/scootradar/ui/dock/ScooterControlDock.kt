@@ -135,7 +135,11 @@ fun ScooterControlDock(
     val colors = scootColors
     val shape = SquircleShape(DOCK_RADIUS)
     val reduceMotion = LocalReduceMotion.current
-    SelectionFeedback(controller.enabledProviders.collectAsState().value to controller.enabledBikeProviders.collectAsState().value)
+    // Not for the brands learned, which come on by themselves.
+    SelectionFeedback(
+        controller.enabledProviders.collectAsState().value to controller.enabledBikeProviders.collectAsState().value,
+        appsOwn = controller.brandsRevision.collectAsState().value,
+    )
     // Only the panel folds; a phone's dock always shows all it has.
     val isFolded = layout == ScooterChromeLayout.Panel && controller.isPanelCollapsed.collectAsState().value
 

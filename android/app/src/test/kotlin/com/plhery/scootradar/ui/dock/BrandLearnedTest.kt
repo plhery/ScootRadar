@@ -1,5 +1,7 @@
 package com.plhery.scootradar.ui.dock
 
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -24,6 +26,7 @@ import com.plhery.scootradar.core.model.ScooterResponse
 import com.plhery.scootradar.core.model.ScooterVehicleKinds
 import com.plhery.scootradar.offset
 import com.plhery.scootradar.scooter
+import com.plhery.scootradar.ui.RecordingHaptics
 import com.plhery.scootradar.ui.ScooterMapScreen
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
@@ -57,6 +60,7 @@ class BrandLearnedTest {
 
     private val controllers = TestControllers()
     private val analytics = RecordingAnalytics()
+    private val haptics = RecordingHaptics()
     private val locale = Locale.getDefault()
     private val rider = GeoPoint(latitude = 47.3769, longitude = 8.5417)
     private val place = rider.offset(east = 0, north = 100)
@@ -121,13 +125,20 @@ class BrandLearnedTest {
         assertEquals(station.id, model.selectedStationID.value)
     }
 
-    /** The website's catalog comes, with the brand. */
+    /**
+     * The website's catalog comes, with the brand, which is then on in the filters: the rider chose nothing, so the phone
+     * doesn't tick for it, as it did for the card's opening.
+     */
     private fun learn(model: ScooterMapController) {
+        assertEquals(1, haptics.ticks)
+        val on = model.enabledProviders.value
         compose.runOnIdle {
             websiteAnswers.complete(Unit)
             assertTrue(controllers.waitUntil { model.brandsRevision.value == 1 })
         }
         compose.waitForIdle()
+        assertEquals(1, (model.enabledProviders.value - on).size)
+        assertEquals(1, haptics.ticks)
     }
 
     /** The screen with the answer on its map, the rider located 100 m from it, close up. */
@@ -151,7 +162,11 @@ class BrandLearnedTest {
         model.setUserLocation(rider)
         model.updateViewport(MapRegion(rider, latitudeDelta = 0.004, longitudeDelta = 0.004), zoom = 18, zoomLevel = 18.0)
         assertTrue(controllers.waitUntil { model.lastUpdated.value != null && !model.isLoading.value })
-        compose.setContent { ScooterMapScreen(controller = model, map = {}, analytics = analytics.analytics) }
+        compose.setContent {
+            CompositionLocalProvider(LocalHapticFeedback provides haptics) {
+                ScooterMapScreen(controller = model, map = {}, analytics = analytics.analytics)
+            }
+        }
         compose.waitForIdle()
         return model
     }

@@ -159,7 +159,7 @@ class HapticsTest {
 }
 
 /** A phone's haptics that keep what they were asked for. */
-private class RecordingHaptics : HapticFeedback {
+internal class RecordingHaptics : HapticFeedback {
     val types = mutableListOf<HapticFeedbackType>()
     val ticks: Int get() = types.count { it == HapticFeedbackType.SegmentTick }
 

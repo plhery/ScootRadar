@@ -227,7 +227,7 @@ struct ScooterControlDock: View {
             guard UIAccessibility.isVoiceOverRunning, let announcement else { return }
             UIAccessibility.post(notification: .announcement, argument: announcement.text)
         }
-        .sensoryFeedback(.selection, trigger: model.providerSelection)
+        .sensoryFeedback(.selection, trigger: model.providerSelection, condition: ScooterMapModel.ProviderSelection.isChosen)
         // A greyed chip tapped: the same tick as a chip that filters, when the explanation opens.
         .sensoryFeedback(.selection, trigger: unshownExplanation) { _, explanation in explanation != nil }
         // One alert for every kind of greyed chip, of a provider no longer shown here, of a brand not shown yet and of a
@@ -2714,7 +2714,7 @@ struct ScooterFilterSheet: View {
             } action: { _, height in
                 wholeHeight = height
             }
-            .sensoryFeedback(.selection, trigger: model.providerSelection)
+            .sensoryFeedback(.selection, trigger: model.providerSelection, condition: ScooterMapModel.ProviderSelection.isChosen)
             .sensoryFeedback(.selection, trigger: model.minimumRange)
         }
         // No least height: in a short window the popover gets less, and the list scrolls.
