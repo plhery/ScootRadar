@@ -93,6 +93,9 @@ investigation. `apksigner verify --print-certs` again verified the archive
 signature and Play source stamp. Its signer SHA-256 is
 `17b31605da0ff37489d5ca4e8dbb33002a138d900e7614e8144831f35cc58b8f`,
 matching the publisher's [app-link association](https://q.gojet.app/.well-known/assetlinks.json).
+The map links no scooter: since 23 December 2026 a card's Open in opens the app
+(App Store id 6747077366) on `gojet.onelink.me/JRWS/`, which both its apps claim
+and which sends a phone without it to its store.
 The app is Flutter/Dart 3.11.5. Artifacts and extracted signing material
 stay outside Git.
 

@@ -29,12 +29,12 @@ const PROVIDER_DEFINITIONS = {
   pony: { name: "Pony", color: "#00a7a0", initial: "P" },
   publibike: { name: "PubliBike / Velospot", color: "#9b59b6", initial: "PB", app: { link: "https://app.publibike.ch/", appStoreId: 6739938966 } },
   zeus: { name: "Zeus", color: "#f82519", initial: "Z" },
-  beryl: { name: "Beryl", color: "#00c896", initial: "Be" },
+  beryl: { name: "Beryl", color: "#00c896", initial: "Be", app: { link: "https://beryl.app/", appStoreId: 1386768364 } },
   ryde: { name: "Ryde", color: "#2f8413", initial: "R" },
   hoppy: { name: "Hoppy", color: "#22c5aa", initial: "Ho" },
   ride_mobility: { name: "Ride Mobility", color: "#b21f5a", initial: "RM" },
   yoio: { name: "Yoio", color: "#0d5e4a", initial: "Y" },
-  naolib: { name: "Naolib Micromob’", color: "#60a400", initial: "NM" },
+  naolib: { name: "Naolib Micromob’", color: "#60a400", initial: "NM", app: { link: "https://micromob.naolib.fr/", appStoreId: 1584650378, googlePlayId: "com.ecovelo.captainbike", storeOn: ["ios","android"] } },
   elerent: { name: "Elerent", color: "#6e7d18", initial: "E" },
   zelectra: { name: "3electra", color: "#0f6f86", initial: "3e" },
   spin: { name: "Spin", color: "#ff5436", initial: "Sp", app: { link: "https://www.spin.app/", appStoreId: 1241808993 } },
@@ -45,20 +45,20 @@ const PROVIDER_DEFINITIONS = {
   flamingo: { name: "Flamingo", color: "#ff206e", initial: "Fl" },
   jolt: { name: "JOLT", color: "#1a1a1a", initial: "J" },
   qick: { name: "Qick", color: "#1ca1a7", initial: "Q", app: { link: "https://qickscooters.app.link/", appStoreId: 1480390337 } },
-  luup: { name: "LUUP", color: "#00bda5", initial: "L" },
-  jet: { name: "JET", color: "#7b2cff", initial: "J" },
+  luup: { name: "LUUP", color: "#00bda5", initial: "L", app: { link: "https://luup.onelink.me/Myjb/", appStoreId: 1445630390 } },
+  jet: { name: "JET", color: "#7b2cff", initial: "J", app: { link: "https://gojet.onelink.me/JRWS/", appStoreId: 6747077366 } },
   whoosh: { name: "Whoosh", color: "#ff6548", initial: "W", app: { link: "https://wsh.bike/", appStoreId: 1418412616 } },
   move: { name: "MoVe", color: "#8a7400", initial: "M", app: { link: "https://move-mobility.app.link/", appStoreId: 1632973735 } },
   zippy: { name: "Zippy", color: "#da1212", initial: "Z", app: { link: "https://zippyride.app.link/", appStoreId: 6752651073 } },
   binbin: { name: "BinBin", color: "#00c4d7", initial: "Bb", app: { link: "https://binbin.tech/", appStoreId: 1483635924, storeOn: ["ios"] } },
-  beam: { name: "Beam", color: "#7441ff", initial: "B" },
+  beam: { name: "Beam", color: "#7441ff", initial: "B", app: { link: "https://deeplink.ridebeam.com/", appStoreId: 1427114484 } },
   gcoo: { name: "GCOO", color: "#00a843", initial: "G", app: { link: "https://open.gbike.io/", appStoreId: 1501264071 } },
-  kickgoing: { name: "Kickgoing", color: "#00c2ab", initial: "K" },
-  xingxing: { name: "Xingxing", color: "#d99a00", initial: "X" },
+  kickgoing: { name: "Kickgoing", color: "#00c2ab", initial: "K", app: { link: "https://kickgoing.io/", appStoreId: 1435549774, googlePlayId: "com.olulo.kickgoing", storeOn: ["ios","android"] } },
+  xingxing: { name: "Xingxing", color: "#d99a00", initial: "X", app: { link: "https://apps.apple.com/kr/app/id1460221520", appStoreId: 1460221520, googlePlayId: "com.xingxingapp", storeOn: ["ios","android"] } },
   swing: { name: "Swing", color: "#111111", initial: "Sw", app: { link: "https://tswm.link/", appStoreId: 1459344011 } },
   deer: { name: "Deer", color: "#c7b000", initial: "De", app: { link: "https://deer.tswm.link/", appStoreId: 1455718957 } },
   alpaca: { name: "Alpaca", color: "#ff6e35", initial: "A", app: { link: "https://alpaca.kr/", appStoreId: 1328860619, googlePlayId: "com.trianglewide.sbike", storeOn: ["ios","android"] } },
-  dart: { name: "DART", color: "#0a84ff", initial: "Da" },
+  dart: { name: "DART", color: "#0a84ff", initial: "Da", app: { link: "https://apps.apple.com/kr/app/id1458076636", appStoreId: 1458076636, googlePlayId: "kr.co.dartapp", storeOn: ["ios","android"] } },
   ridemovi: { name: "RideMovi", color: "#f36b21", initial: "RM", app: { link: "https://ridemovi.app.link/ZduGyMtOD6", appStoreId: 1503536800 } },
   mevo: { name: "MEVO", color: "#3b5bdb", initial: "Me", app: { link: "https://rowermevo.pl/", appStoreId: 6452801246, googlePlayId: "com.urbansharing.citybike.gdansk", storeOn: ["ios","android"] }, bikesOnly: true },
   donkey: { name: "Donkey Republic", color: "#c2410c", initial: "Do", bikesOnly: true },
@@ -341,15 +341,18 @@ export const RENTAL_LINK_POLICIES: Record<string, RentalLinkPolicy> = {
   qick: { schemes: [], httpsHosts: ["qickscooters.app.link","qickscooters.com"] },
   // JET's rider map, in Tbilisi and Uzbekistan, links each scooter on its QR code's link, ure.su/j/ and the number it
   // carries, which JET's apps claim (ure.su's apple-app-site-association and assetlinks.json, 23 November 2026);
-  // without the app the page sends a phone to its store. Go Jet's map links none.
+  // without the app the page sends a phone to its store. Go Jet's, everywhere else, links none, so app is Go Jet's: a
+  // scooter that carries its own link never uses it.
   jet: { schemes: [], httpsHosts: ["ure.su"] },
   // BinBin's map links no scooter; its app claims binbin.tech.
   binbin: { schemes: [], httpsHosts: ["binbin.tech"] },
-  // Beam's map provides no reviewed rental link: every link it gives is refused.
+  // Beam's map provides no reviewed rental link: every link it gives is refused, and Open in opens the app on the link
+  // it claims, deeplink.ridebeam.com.
   beam: { schemes: [], httpsHosts: [] },
   // Alpaca's map links no scooter, and its app claims no https host, only its alpaca:// and sbike://.
   alpaca: { schemes: [], httpsHosts: [] },
-  // DART's map links no scooter, and its app claims no link at all, neither a scheme nor an https host.
+  // DART's map links no scooter, and its app claims no link at all, neither a scheme nor an https host: Open in opens
+  // the app's store page.
   dart: { schemes: [], httpsHosts: [] },
   // MEVO is Inurba's bike share in Gdańsk, Gdynia and Sopot. Its feed links each bike to its app by the scheme the app
   // claims, rowermevo://vehicles/ and the bike's id; without the app, nothing opens it, and the store page of the app

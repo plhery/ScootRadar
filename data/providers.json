@@ -93,6 +93,7 @@
     "color": "#00c896",
     "initial": "Be",
     "systemIds": { "prefixes": ["beryl"] },
+    "app": { "link": "https://beryl.app/", "appStoreId": 1386768364, "googlePlayId": "cc.beryl.basis" },
     "rental": { "schemes": ["beryl-basis"], "hosts": ["beryl.app", "beryl.cc"] }
   },
   {
@@ -132,7 +133,8 @@
     "name": "Naolib Micromob’",
     "color": "#60a400",
     "initial": "NM",
-    "systemIds": { "prefixes": ["naolib"] }
+    "systemIds": { "prefixes": ["naolib"] },
+    "app": { "link": "https://micromob.naolib.fr/", "appStoreId": 1584650378, "googlePlayId": "com.ecovelo.captainbike", "storeOn": ["ios", "android"] }
   },
   {
     "key": "elerent",
@@ -233,7 +235,8 @@
       "prefixes": [
         "luup"
       ]
-    }
+    },
+    "app": { "link": "https://luup.onelink.me/Myjb/", "appStoreId": 1445630390, "googlePlayId": "sc.luup.luup" }
   },
   {
     "key": "jet",
@@ -245,7 +248,8 @@
         "jet_"
       ]
     },
-    "rental": { "schemes": [], "hosts": ["ure.su"], "note": "JET's rider map, in Tbilisi and Uzbekistan, links each scooter on its QR code's link, ure.su/j/ and the number it carries, which JET's apps claim (ure.su's apple-app-site-association and assetlinks.json, 23 November 2026); without the app the page sends a phone to its store. Go Jet's map links none." }
+    "app": { "link": "https://gojet.onelink.me/JRWS/", "appStoreId": 6747077366, "googlePlayId": "com.gojet.app" },
+    "rental": { "schemes": [], "hosts": ["ure.su"], "note": "JET's rider map, in Tbilisi and Uzbekistan, links each scooter on its QR code's link, ure.su/j/ and the number it carries, which JET's apps claim (ure.su's apple-app-site-association and assetlinks.json, 23 November 2026); without the app the page sends a phone to its store. Go Jet's, everywhere else, links none, so app is Go Jet's: a scooter that carries its own link never uses it." }
   },
   {
     "key": "whoosh",
@@ -323,7 +327,8 @@
         "beam_"
       ]
     },
-    "rental": { "schemes": [], "hosts": [], "note": "Beam's map provides no reviewed rental link: every link it gives is refused." }
+    "app": { "link": "https://deeplink.ridebeam.com/", "appStoreId": 1427114484, "googlePlayId": "com.escooterapp" },
+    "rental": { "schemes": [], "hosts": [], "note": "Beam's map provides no reviewed rental link: every link it gives is refused, and Open in opens the app on the link it claims, deeplink.ridebeam.com." }
   },
   {
     "key": "gcoo",
@@ -350,7 +355,8 @@
       "prefixes": [
         "kickgoing_"
       ]
-    }
+    },
+    "app": { "link": "https://kickgoing.io/", "appStoreId": 1435549774, "googlePlayId": "com.olulo.kickgoing", "storeOn": ["ios", "android"] }
   },
   {
     "key": "xingxing",
@@ -361,7 +367,8 @@
       "prefixes": [
         "xingxing_"
       ]
-    }
+    },
+    "app": { "link": "https://apps.apple.com/kr/app/id1460221520", "appStoreId": 1460221520, "googlePlayId": "com.xingxingapp", "storeOn": ["ios", "android"] }
   },
   {
     "key": "swing",
@@ -423,7 +430,8 @@
         "dart_"
       ]
     },
-    "rental": { "schemes": [], "hosts": [], "note": "DART's map links no scooter, and its app claims no link at all, neither a scheme nor an https host." }
+    "app": { "link": "https://apps.apple.com/kr/app/id1458076636", "appStoreId": 1458076636, "googlePlayId": "kr.co.dartapp", "storeOn": ["ios", "android"] },
+    "rental": { "schemes": [], "hosts": [], "note": "DART's map links no scooter, and its app claims no link at all, neither a scheme nor an https host: Open in opens the app's store page." }
   },
   {
     "key": "ridemovi",

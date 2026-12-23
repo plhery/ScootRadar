@@ -139,12 +139,12 @@ extension ScooterProvider {
         ScooterProviderDetails(key: "pony", name: "Pony", initials: "P", color: 0x00A7A0),
         ScooterProviderDetails(key: "publibike", name: "PubliBike / Velospot", initials: "PB", color: 0x9B59B6, app: "https://app.publibike.ch/", appStoreID: 6739938966),
         ScooterProviderDetails(key: "zeus", name: "Zeus", initials: "Z", color: 0xF82519),
-        ScooterProviderDetails(key: "beryl", name: "Beryl", initials: "Be", color: 0x00C896),
+        ScooterProviderDetails(key: "beryl", name: "Beryl", initials: "Be", color: 0x00C896, app: "https://beryl.app/", appStoreID: 1386768364),
         ScooterProviderDetails(key: "ryde", name: "Ryde", initials: "R", color: 0x2F8413),
         ScooterProviderDetails(key: "hoppy", name: "Hoppy", initials: "Ho", color: 0x22C5AA),
         ScooterProviderDetails(key: "ride_mobility", name: "Ride Mobility", initials: "RM", color: 0xB21F5A),
         ScooterProviderDetails(key: "yoio", name: "Yoio", initials: "Y", color: 0x0D5E4A),
-        ScooterProviderDetails(key: "naolib", name: "Naolib Micromob’", initials: "NM", color: 0x60A400),
+        ScooterProviderDetails(key: "naolib", name: "Naolib Micromob’", initials: "NM", color: 0x60A400, app: "https://micromob.naolib.fr/", appStoreID: 1584650378),
         ScooterProviderDetails(key: "elerent", name: "Elerent", initials: "E", color: 0x6E7D18),
         ScooterProviderDetails(key: "zelectra", name: "3electra", initials: "3e", color: 0x0F6F86),
         ScooterProviderDetails(key: "spin", name: "Spin", initials: "Sp", color: 0xFF5436, app: "https://www.spin.app/", appStoreID: 1241808993),
@@ -155,20 +155,20 @@ extension ScooterProvider {
         ScooterProviderDetails(key: "flamingo", name: "Flamingo", initials: "Fl", color: 0xFF206E),
         ScooterProviderDetails(key: "jolt", name: "JOLT", initials: "J", color: 0x1A1A1A),
         ScooterProviderDetails(key: "qick", name: "Qick", initials: "Q", color: 0x1CA1A7, app: "https://qickscooters.app.link/", appStoreID: 1480390337),
-        ScooterProviderDetails(key: "luup", name: "LUUP", initials: "L", color: 0x00BDA5),
-        ScooterProviderDetails(key: "jet", name: "JET", initials: "J", color: 0x7B2CFF),
+        ScooterProviderDetails(key: "luup", name: "LUUP", initials: "L", color: 0x00BDA5, app: "https://luup.onelink.me/Myjb/", appStoreID: 1445630390),
+        ScooterProviderDetails(key: "jet", name: "JET", initials: "J", color: 0x7B2CFF, app: "https://gojet.onelink.me/JRWS/", appStoreID: 6747077366),
         ScooterProviderDetails(key: "whoosh", name: "Whoosh", initials: "W", color: 0xFF6548, app: "https://wsh.bike/", appStoreID: 1418412616),
         ScooterProviderDetails(key: "move", name: "MoVe", initials: "M", color: 0x8A7400, app: "https://move-mobility.app.link/", appStoreID: 1632973735),
         ScooterProviderDetails(key: "zippy", name: "Zippy", initials: "Z", color: 0xDA1212, app: "https://zippyride.app.link/", appStoreID: 6752651073),
         ScooterProviderDetails(key: "binbin", name: "BinBin", initials: "Bb", color: 0x00C4D7, app: "https://binbin.tech/", appStoreID: 1483635924),
-        ScooterProviderDetails(key: "beam", name: "Beam", initials: "B", color: 0x7441FF),
+        ScooterProviderDetails(key: "beam", name: "Beam", initials: "B", color: 0x7441FF, app: "https://deeplink.ridebeam.com/", appStoreID: 1427114484),
         ScooterProviderDetails(key: "gcoo", name: "GCOO", initials: "G", color: 0x00A843, app: "https://open.gbike.io/", appStoreID: 1501264071),
-        ScooterProviderDetails(key: "kickgoing", name: "Kickgoing", initials: "K", color: 0x00C2AB),
-        ScooterProviderDetails(key: "xingxing", name: "Xingxing", initials: "X", color: 0xD99A00),
+        ScooterProviderDetails(key: "kickgoing", name: "Kickgoing", initials: "K", color: 0x00C2AB, app: "https://kickgoing.io/", appStoreID: 1435549774),
+        ScooterProviderDetails(key: "xingxing", name: "Xingxing", initials: "X", color: 0xD99A00, app: "https://apps.apple.com/kr/app/id1460221520", appStoreID: 1460221520),
         ScooterProviderDetails(key: "swing", name: "Swing", initials: "Sw", color: 0x111111, app: "https://tswm.link/", appStoreID: 1459344011),
         ScooterProviderDetails(key: "deer", name: "Deer", initials: "De", color: 0xC7B000, app: "https://deer.tswm.link/", appStoreID: 1455718957),
         ScooterProviderDetails(key: "alpaca", name: "Alpaca", initials: "A", color: 0xFF6E35, app: "https://alpaca.kr/", appStoreID: 1328860619),
-        ScooterProviderDetails(key: "dart", name: "DART", initials: "Da", color: 0x0A84FF),
+        ScooterProviderDetails(key: "dart", name: "DART", initials: "Da", color: 0x0A84FF, app: "https://apps.apple.com/kr/app/id1458076636", appStoreID: 1458076636),
         ScooterProviderDetails(key: "ridemovi", name: "RideMovi", initials: "RM", color: 0xF36B21, app: "https://ridemovi.app.link/ZduGyMtOD6", appStoreID: 1503536800),
         ScooterProviderDetails(key: "mevo", name: "MEVO", initials: "Me", color: 0x3B5BDB, app: "https://rowermevo.pl/", appStoreID: 6452801246),
         ScooterProviderDetails(key: "donkey", name: "Donkey Republic", initials: "Do", color: 0xC2410C),
@@ -429,15 +429,18 @@ extension ScooterRentalLinkPolicy {
         "qick": ProviderPolicy(schemes: [], httpsHosts: ["qickscooters.app.link","qickscooters.com"]),
         // JET's rider map, in Tbilisi and Uzbekistan, links each scooter on its QR code's link, ure.su/j/ and the
         // number it carries, which JET's apps claim (ure.su's apple-app-site-association and assetlinks.json, 23
-        // November 2026); without the app the page sends a phone to its store. Go Jet's map links none.
+        // November 2026); without the app the page sends a phone to its store. Go Jet's, everywhere else, links none,
+        // so app is Go Jet's: a scooter that carries its own link never uses it.
         "jet": ProviderPolicy(schemes: [], httpsHosts: ["ure.su"]),
         // BinBin's map links no scooter; its app claims binbin.tech.
         "binbin": ProviderPolicy(schemes: [], httpsHosts: ["binbin.tech"]),
-        // Beam's map provides no reviewed rental link: every link it gives is refused.
+        // Beam's map provides no reviewed rental link: every link it gives is refused, and Open in opens the app on the
+        // link it claims, deeplink.ridebeam.com.
         "beam": ProviderPolicy(schemes: [], httpsHosts: []),
         // Alpaca's map links no scooter, and its app claims no https host, only its alpaca:// and sbike://.
         "alpaca": ProviderPolicy(schemes: [], httpsHosts: []),
-        // DART's map links no scooter, and its app claims no link at all, neither a scheme nor an https host.
+        // DART's map links no scooter, and its app claims no link at all, neither a scheme nor an https host: Open in
+        // opens the app's store page.
         "dart": ProviderPolicy(schemes: [], httpsHosts: []),
         // MEVO is Inurba's bike share in Gdańsk, Gdynia and Sopot. Its feed links each bike to its app by the scheme
         // the app claims, rowermevo://vehicles/ and the bike's id; without the app, nothing opens it, and the store

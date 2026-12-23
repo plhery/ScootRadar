@@ -41,7 +41,9 @@ Google token is needed by the collector.
 with its charge; mopeds, seated scooters and the observed unclassified empty
 form factor are excluded. Markers use stable `beam:<numeric id>` identities,
 one id space for every form factor, coordinates and percentage charge. Range,
-price and per-vehicle rental links remain unknown. Each response is filtered
+price and per-vehicle rental links remain unknown: since 23 December 2026 a card's
+Open in opens Beam's app on `deeplink.ridebeam.com`, which it claims and which sends
+a phone without it to its store. Each response is filtered
 by the reviewed `cityId` and bounds, because overlapping H3 cells also contain
 neighboring regions' scooters. An unknown nonempty form factor fails the
 collection instead of silently replacing its map. A standing scooter whose id,

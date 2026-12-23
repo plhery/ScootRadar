@@ -17,7 +17,9 @@ The app returns ports with separate `availableKickboardCount`,
 `availableCycleCount` and `availableSeatboardCount`. Only standing scooters
 become vehicles. Each count produces that many markers at its port, with
 stable `system:station:port:ordinal` ids, unknown charge and range, and no
-per-vehicle rental link. These are station counts, as with PubliBike, rather
+per-vehicle rental link: since 23 December 2026 Open in opens LUUP's app on
+`luup.onelink.me/Myjb/`, which the app claims and which sends a phone without
+it to its store. These are station counts, as with PubliBike, rather
 than observed individual vehicle identities.
 
 `data/japanese-scooter-feeds.json` reviews 19 cities: Tokyo, Osaka, Kyoto,

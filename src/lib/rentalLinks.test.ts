@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { RENTAL_LINK_POLICIES } from '@/generated/providers';
 import { PROVIDERS, type Vehicle } from '@/lib/types';
 import {
   browserRentalLink,
@@ -221,6 +222,30 @@ describe('rental links', () => {
     expect(operatorAppLink('dott', 'android')).toBe('https://v.ridedott.com/');
     expect(operatorAppLink('bolt', 'ios')).toBe('https://bolt.sng.link/Epy3j/o9sr');
     expect(operatorAppLink('dott', 'web')).toBeNull();
+  });
+
+  it('opens LUUP’s, Go Jet’s, Beam’s and Beryl’s apps, whose maps and feeds link no scooter', () => {
+    // Their links are claimed by their apps, and send a phone without them to its store.
+    for (const [key, link] of Object.entries({
+      luup: 'https://luup.onelink.me/Myjb/', jet: 'https://gojet.onelink.me/JRWS/', beam: 'https://deeplink.ridebeam.com/', beryl: 'https://beryl.app/',
+    })) {
+      expect(operatorAppLink(key, 'ios'), key).toBe(link);
+      expect(operatorAppLink(key, 'android'), key).toBe(link);
+      expect(operatorAppLink(key, 'web'), key).toBeNull();
+    }
+    // Kickgoing's, Xingxing's, DART's and Naolib's open the app's page in the phone's own store.
+    expect(operatorAppLink('kickgoing', 'ios')).toBe('https://apps.apple.com/app/id1435549774');
+    expect(operatorAppLink('xingxing', 'android')).toBe('https://play.google.com/store/apps/details?id=com.xingxingapp');
+    expect(operatorAppLink('dart', 'android')).toBe('https://play.google.com/store/apps/details?id=kr.co.dartapp');
+    expect(operatorAppLink('naolib', 'ios')).toBe('https://apps.apple.com/app/id1584650378');
+  });
+
+  it('leaves no brand whose cards have nothing to open: an app, a site or links of its feed', () => {
+    const nothing = Object.entries(PROVIDERS).filter(([key, { app, site }]) => {
+      const rental = RENTAL_LINK_POLICIES[key];
+      return !app && !site && !rental?.schemes.length && !rental?.httpsHosts.length;
+    }).map(([key]) => key);
+    expect(nothing).toEqual([]);
   });
 
   it('opens the app’s page in the phone’s own store where no app claims the operator’s link', () => {
