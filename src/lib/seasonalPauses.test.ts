@@ -67,7 +67,8 @@ const NOVEMBER = Date.parse('2026-11-20T17:00:00Z');
 const JULY = Date.parse('2026-07-20T16:00:00Z');
 const winter = { from: '11-16', until: '04-15', timeZone: 'America/Toronto' };
 // The seasons the map page hands the dock once it has loaded the catalogs (useCatalogCoverage.ts).
-const seasonalPause: DockInput['seasonalPause'] = (point, now, seasonOver) => activeSeasonalPause(point, now, undefined, seasonOver);
+const town = (name: string) => REGIONAL_SCOOTER_CITIES.find(city => city.city === name)!;
+const seasonalPause: NonNullable<DockInput['seasonalPause']> = (point, now, seasonOver) => activeSeasonalPause(point, now, undefined, seasonOver);
 
 describe('a seasonal pause', () => {
   it('holds from its first day until the day the scooters are back, in its time zone, across the new year', () => {
@@ -298,6 +299,59 @@ describe('a city with a winter pause', () => {
   });
 });
 
+describe('the season of a town whose neighbours\' boxes hold it too', () => {
+  const january = Date.parse('2027-01-20T12:00:00Z');
+  it('is that of the town whose centre is nearest, as its breaks are', () => {
+    // Oslo's box, with scooters all winter, holds Lørenskog's centre, and Helsinki's holds Vantaa's: neither said a word.
+    expect(seasonalPause(town('Lørenskog').center, january, new Set())).toEqual({ city: 'Lørenskog', month: 3, besideOpen: true });
+    expect(seasonalPause(town('Vantaa').center, january, new Set())).toMatchObject({ city: 'Vantaa', besideOpen: true });
+    expect(seasonalPause(town('Oslo').center, january, new Set())).toBeNull();
+    // Pickering's holds Ajax's, and Edmonton's St. Albert's: each was told the other's.
+    expect(seasonalPause(town('Ajax, ON').center, january, new Set())).toEqual({ city: 'Ajax, ON', from: '11-15' });
+    expect(seasonalPause(town('Pickering, ON').center, january, new Set())).toEqual({ city: 'Pickering, ON', month: 4 });
+    expect(seasonalPause(town('St. Albert, AB').center, january, new Set())).toMatchObject({ city: 'St. Albert, AB' });
+    // Zürich's, whose towns have no pauses, and the open sea's.
+    expect(seasonalPause([47.3769, 8.5417], january, new Set())).toBeNull();
+    expect(seasonalPause([30, -40], january, new Set())).toBeNull();
+  });
+
+  /** The dock over the town's centre in January, its operators listing nothing. */
+  const dock = (city: string, changes: Partial<DockInput> = {}) => dockModel({
+    count: 0, originInViewport: false, nearest: null, loading: null, failure: null, outOfDate: false, hasData: true,
+    meta: { generatedAt: new Date(january).toISOString(), partial: false, stale: false, failedSources: [], sources: {},
+      truncated: false, totalVehicles: 0, mode: 'clusters', zoom: 13 },
+    lastUpdated: january - 30_000, now: january, representedCount: 0, viewportProviders: ['ryde', 'voi'],
+    viewportCenter: town(city).center, providerCounts: {}, providersInView: new Set(), enabledProviders: new Set(['ryde', 'voi']),
+    unfilteredCount: 0, seasonalPause, ...changes,
+  });
+  const told = (...input: Parameters<typeof dock>) => {
+    const model = dock(...input);
+    return model.kind === 'summary' ? model.notices.filter(entry => entry.kind === 'season').map(entry => entry.text.values?.city) : model.kind;
+  };
+
+  it('gives way beside a town with scooters once some are in view, which may be that town\'s', () => {
+    expect(told('Lørenskog')).toEqual(['Lørenskog']);
+    expect(told('Lørenskog', { count: 9, unfilteredCount: 9, providerCounts: { voi: 9 } })).toEqual([]);
+    // One with a month to wait for and no such neighbour stays, as before.
+    expect(told('Pickering, ON', { count: 9, unfilteredCount: 9, providerCounts: { voi: 9 } })).toEqual(['Pickering, ON']);
+  });
+
+  it('is told beside bikes, with Both, which say nothing of the scooters', () => {
+    const bikes = { vehicles: 'both', count: 12, unfilteredCount: 12, providerCounts: { nextbike: 12 } } as const;
+    expect(told('Kiruna', { ...bikes, bikesInView: 12 })).toEqual(['Kiruna']);
+    expect(told('Kiruna', { ...bikes, bikesInView: 11 })).toEqual([]);
+  });
+
+  it('is why the map is empty, not a range minimum, which the server applies to groups', () => {
+    // The server left the scooters under it out: the map can't tell whether there are any.
+    expect(told('Kiruna', { minRange: 5000, unfilteredCount: null })).toEqual(['Kiruna']);
+    // In a town that has its scooters it may be the filter.
+    expect(told('Oslo', { minRange: 5000, unfilteredCount: null })).toBe('filtersHideAll');
+    // So it is with bikes ticked off in view, whatever the season.
+    expect(told('Kiruna', { vehicles: 'both', minRange: 5000, unfilteredCount: null, providerCounts: { nextbike: 3 }, bikesInView: 3 })).toBe('filtersHideAll');
+  });
+});
+
 describe('a pause until spring', () => {
   // Hoppy's in Kos, as the catalog has it: none from 3 November 2026, and no day set for their return.
   const spring = { from: '11-03', until: 'spring', timeZone: 'Europe/Athens' };
@@ -398,7 +452,6 @@ describe('a night ban', () => {
 });
 
 describe('a provider on a seasonal break', () => {
-  const town = (name: string) => REGIONAL_SCOOTER_CITIES.find(city => city.city === name)!;
   const QUEBEC = town('Québec');
   const DAY = 86_400_000;
 

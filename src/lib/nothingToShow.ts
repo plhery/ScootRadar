@@ -99,6 +99,8 @@ export interface NothingToShowInput extends FilterState {
   viewportCenter: [number, number] | null;
   /** From unfilteredCountInView(). */
   unfilteredCount: number | null;
+  /** The town's scooters are away for the season, and none is known here: the map is empty for that, not for its filters. */
+  offSeason?: boolean;
   /**
    * Scooters chosen in a town of bikes alone, as Paris: no scooter provider runs in the view, but a feed of bikes
    * alone does (providersForViewport with bikes).
@@ -159,7 +161,7 @@ export function nothingToShow(input: NothingToShowInput): NothingToShow | null {
     };
   }
   // Filters that are set but hide nothing are not the reason the map is empty.
-  if (filtersActive(input) && input.unfilteredCount !== 0) {
+  if (filtersActive(input) && input.unfilteredCount !== 0 && !input.offSeason) {
     return { kind: 'filtersHideAll', hiddenCount: input.unfilteredCount, summary: filterSummary(input) };
   }
   return { kind: 'empty' };

@@ -1,6 +1,6 @@
 import type { ProviderBreak } from '@/generated/scooterApi';
 import { SWISS_SCOOTER_AREAS } from '@/lib/feedCoverage';
-import { boundsContainPoint } from '@/lib/geo';
+import { boundsContainPoint, haversineM } from '@/lib/geo';
 import {
   REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_CITIES, REGIONAL_SCOOTER_SYSTEMS, regionalCityId, regionalSource, serviceAreas,
   type RegionalScooterCity, type RegionalScooterSystem,
@@ -58,8 +58,12 @@ const openEnded = (pause: SeasonalPause) => pause.until === 'clear' || pause.unt
  */
 export type SeasonalReturn = { month: number } | { from: string } | { spring: true };
 
-/** A city in its pause: when its scooters come back, or that its operators have closed its season. */
-export type ActiveSeasonalPause = { city: string } & (SeasonalReturn | { seasonOver: true });
+/**
+ * A city in its pause: when its scooters come back, or that its operators have closed its season. `besideOpen` where the
+ * box of a city that has scooters now holds the point too, as Oslo's does in Lørenskog: the season then gives way once
+ * scooters are in view, whatever its end.
+ */
+export type ActiveSeasonalPause = { city: string; besideOpen?: true } & (SeasonalReturn | { seasonOver: true });
 
 const dates = new Map<string, Intl.DateTimeFormat>();
 
@@ -182,23 +186,24 @@ function closedForSeason(cityId: string, now: number, seasonOver: ReadonlySet<st
 }
 
 /**
- * The city at that point whose scooters are away for the season, and when they come back.
- * Null outside every city, or where one of the cities around the point, Swiss ones included,
- * has scooters now. `seasonOver` holds the feeds whose operator says their season is over.
+ * The city at that point, when its scooters are away for the season, and when they come back: of the cities whose box
+ * holds the point, the one whose centre is nearest, as the breaks of the answer are (townAround in scooterSnapshots.ts,
+ * which reads the towns' outlines too, too heavy for the page). Null outside every city, where that one has scooters
+ * now, and in Switzerland. `seasonOver` holds the feeds whose operator says their season is over.
  */
 export function activeSeasonalPause(point: [number, number] | null, now: number,
   cities: readonly RegionalScooterCity[] = REGIONAL_SCOOTER_CITIES,
   seasonOver: ReadonlySet<string> = new Set()): ActiveSeasonalPause | null {
-  if (!point || SWISS_SCOOTER_AREAS.some(area => boundsContainPoint(area.bounds, point[0], point[1]))) return null;
-  let found: ActiveSeasonalPause | null = null;
-  for (const city of cities) {
-    if (!boundsContainPoint(city.bounds, point[0], point[1])) continue;
-    const back = pausesReturn(city.pauses, now)
-      ?? (closedForSeason(city.id, now, seasonOver) ? { seasonOver: true as const } : null);
-    if (back === null) return null;
-    found ??= { city: city.city, ...back };
-  }
-  return found;
+  if (!point) return null;
+  const around = cities.filter(city => boundsContainPoint(city.bounds, point[0], point[1]));
+  if (!around.length || SWISS_SCOOTER_AREAS.some(area => boundsContainPoint(area.bounds, point[0], point[1]))) return null;
+  const metres = (city: RegionalScooterCity) => haversineM(point[0], point[1], city.center[0], city.center[1]);
+  const nearest = around.reduce((best, city) => metres(city) < metres(best) ? city : best);
+  const seasonOf = (city: RegionalScooterCity) => pausesReturn(city.pauses, now)
+    ?? (closedForSeason(city.id, now, seasonOver) ? { seasonOver: true as const } : null);
+  const back = seasonOf(nearest);
+  if (!back) return null;
+  return { city: nearest.city, ...back, ...(around.some(city => city !== nearest && !seasonOf(city)) ? { besideOpen: true as const } : {}) };
 }
 
 /**

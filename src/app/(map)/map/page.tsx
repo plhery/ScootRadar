@@ -1153,6 +1153,7 @@ export default function Home() {
     curfews: vehicleMode === 'bike' ? [] : rules.curfews,
     seasonalPause: vehicleMode === 'bike' ? undefined : coverage?.seasonalPause,
     providerCounts: viewportData.providerCounts,
+    bikesInView: Object.values(viewportData.bikeCounts).reduce((total, count) => total + count, 0),
     providersInView: loadedProviders,
     enabledProviders: shownProviders,
     allProvidersOn: !providersHidden,

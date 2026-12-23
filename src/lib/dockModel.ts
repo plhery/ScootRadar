@@ -377,6 +377,8 @@ export interface DockInput {
   seasonalPause?: (point: [number, number] | null, now: number, seasonOver: ReadonlySet<string>) => ActiveSeasonalPause | null;
   /** Scooters per provider in the viewport, before the provider filter. */
   providerCounts: Readonly<Record<string, number>>;
+  /** How many of those are bikes, with Both chosen; 0 or absent for none. */
+  bikesInView?: number;
   /**
    * Providers with a scooter in the viewport before any filter, from
    * providersInView(). Null while what is on screen cannot tell.
@@ -559,6 +561,25 @@ export function unsupportedNotice(providers: readonly string[]): UiText | null {
   return names.length > 2 ? { key: 'dock.unsupported.some' } : null;
 }
 
+/** How many vehicles are in view whatever the filters hide, or as far as the server's range minimum lets the map know. */
+const knownInView = (input: Pick<DockInput, 'unfilteredCount' | 'providerCounts'>): number =>
+  input.unfilteredCount ?? Object.values(input.providerCounts).reduce((total, count) => total + count, 0);
+
+/**
+ * The season the dock tells, of the town in the middle of the view; null where it tells none. A pause until the streets
+ * are clear, or until spring, has no end to wait for: it gives way once scooters are in view. So does a town whose
+ * operators have closed its season, as they say when it opens again, and one beside a town that has scooters, whose
+ * they may be. Bikes in view, with Both, say nothing of the scooters.
+ * Not while a provider ScootRadar no longer shows, or doesn't show yet, runs in the view: it may run through the
+ * season (Ryde in Jyväskylä).
+ */
+function seasonHere(input: DockInput): ActiveSeasonalPause | null {
+  if (unsupportedHere(input).length > 0 || notYetHere(input).length > 0) return null;
+  const season = input.seasonalPause?.(input.viewportCenter, input.now, new Set(input.meta?.seasonOver)) ?? null;
+  if (!season || ('month' in season && !season.besideOpen)) return season;
+  return knownInView(input) > (input.bikesInView ?? 0) ? null : season;
+}
+
 function dockNotices(input: DockInput, health: ProviderHealth): DockNotice[] {
   const { meta } = input;
   const notices: DockNotice[] = [];
@@ -568,19 +589,13 @@ function dockNotices(input: DockInput, health: ProviderHealth): DockNotice[] {
     notices.push({ kind: 'curfew', text: { key: 'dock.curfew', values: { city: curfew.city }, time: curfew.until, timeZone: curfew.timeZone } });
   }
   // Its operators may list nothing or stop answering: they are not named as down (scooterSnapshots.ts).
-  // A pause until the streets are clear, or until spring, has no end to wait for: it gives way once scooters are in view.
-  // So does a town whose operators have closed its season: they say when it opens again.
-  // Not while a provider ScootRadar no longer shows, or doesn't show yet, runs in the view: it may run through the
-  // season (Ryde in Jyväskylä).
-  const season = unsupportedHere(input).length > 0 || notYetHere(input).length > 0
-    ? null
-    : input.seasonalPause?.(input.viewportCenter, input.now, new Set(meta?.seasonOver)) ?? null;
-  if (season && 'month' in season) {
-    notices.push({ kind: 'season', text: { key: 'dock.season', values: { city: season.city }, month: season.month } });
-  } else if (season && (input.unfilteredCount ?? input.count) === 0) {
-    notices.push({ kind: 'season', text: 'from' in season
-      ? { key: 'dock.seasonUntilClear', values: { city: season.city }, date: season.from }
-      : { key: 'spring' in season ? 'dock.seasonUntilSpring' : 'dock.seasonOver', values: { city: season.city } } });
+  const season = seasonHere(input);
+  if (season) {
+    notices.push({ kind: 'season', text: 'month' in season
+      ? { key: 'dock.season', values: { city: season.city }, month: season.month }
+      : 'from' in season
+        ? { key: 'dock.seasonUntilClear', values: { city: season.city }, date: season.from }
+        : { key: 'spring' in season ? 'dock.seasonUntilSpring' : 'dock.seasonOver', values: { city: season.city } } });
   }
   const providers = providersDownNotice(health);
   if (providers) notices.push({ kind: 'providers', text: providers });
@@ -672,7 +687,9 @@ function scooterDockModel(input: DockInput): DockModel {
   });
   if (!input.hasData) return pending(input.failure ? 'waiting' : 'finding', null);
 
-  const nothing = nothingToShow(input);
+  // With a range minimum the server leaves the scooters under it out, and the map can't tell whether there are any: in a
+  // town whose scooters are away for the season, the season is why it is empty, not the filter.
+  const nothing = nothingToShow({ ...input, offSeason: input.unfilteredCount === null && knownInView(input) === 0 && seasonHere(input) !== null });
   if (nothing?.kind === 'outsideCoverage') {
     if (input.catalogsComing) return pending('finding', null);
     return {
