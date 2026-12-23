@@ -315,8 +315,9 @@ describe('a city with a winter pause', () => {
     }
     expect(seasonAt(at('Frýdek-Místek'), january)).toBeNull();
     expect(seasonAt(at('Frýdek-Místek'), JULY, undefined, bikes)).toBeNull();
-    // Others rent bikes all winter in Helsinki, as an app of scooters would in Vilnius.
-    expect(seasonAt(at('Helsinki'), january, undefined, bikes)).toBeNull();
+    // Donkey Republic's bikes ran on in Helsinki until 10 December, as an app of scooters would in Vilnius.
+    expect(seasonAt(at('Helsinki'), Date.parse('2026-11-20T12:00:00Z'), undefined, bikes)).toBeNull();
+    expect(seasonAt(at('Helsinki'), january, undefined, bikes)).toEqual({ city: 'Helsinki', from: '12-10', bikes: true });
     expect(activeBikePause(at('Vilnius'), january, REGIONAL_SCOOTER_SYSTEMS)).toBeNull();
     expect(activeBikePause(null, january)).toBeNull();
 
@@ -357,9 +358,11 @@ describe('a city with a winter pause', () => {
 describe('the season of a town whose neighbours\' boxes hold it too', () => {
   const january = Date.parse('2027-01-20T12:00:00Z');
   it('is that of the town whose centre is nearest, as its breaks are', () => {
-    // Oslo's box, with scooters all winter, holds Lørenskog's centre, and Helsinki's holds Vantaa's: neither said a word.
+    // Oslo's box, with scooters all winter, holds Lørenskog's centre, and Helsinki's, with Voi's until 22 December,
+    // holds Vantaa's: neither said a word.
     expect(seasonalPause(town('Lørenskog').center, january, new Set())).toEqual({ city: 'Lørenskog', month: 3, besideOpen: true });
-    expect(seasonalPause(town('Vantaa').center, january, new Set())).toMatchObject({ city: 'Vantaa', besideOpen: true });
+    expect(seasonalPause(town('Vantaa').center, Date.parse('2026-12-15T12:00:00Z'), new Set())).toMatchObject({ city: 'Vantaa', besideOpen: true });
+    expect(seasonalPause(town('Vantaa').center, january, new Set())).toEqual({ city: 'Vantaa', from: '12-12' });
     expect(seasonalPause(town('Oslo').center, january, new Set())).toBeNull();
     // Pickering's holds Ajax's, and Edmonton's St. Albert's: each was told the other's.
     expect(seasonalPause(town('Ajax, ON').center, january, new Set())).toEqual({ city: 'Ajax, ON', from: '11-15' });

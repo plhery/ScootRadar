@@ -3267,6 +3267,11 @@
         "east": -86.8865
       },
       "discoveryUrl": "https://cluster-prod.veoride.com/api/shares/name/pur/gbfs",
+      "seasonal": {
+        "from": "12-16",
+        "until": "clear",
+        "timeZone": "America/Indiana/Indianapolis"
+      },
       "aliases": [
         "Purdue",
         "Purdue University"

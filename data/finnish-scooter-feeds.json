@@ -579,6 +579,11 @@
       },
       "timeZone": "Europe/Helsinki",
       "discoveryUrl": "https://api.voiapp.io/v2/rides/vehicles?zone_id=49&include_suggestion=false",
+      "seasonal": {
+        "from": "12-22",
+        "until": "clear",
+        "timeZone": "Europe/Helsinki"
+      },
       "voiAppZone": "49"
     },
     {
@@ -598,6 +603,11 @@
         "east": 25.0229
       },
       "discoveryUrl": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_helsinki/gbfs.json",
+      "seasonal": {
+        "from": "12-10",
+        "until": "clear",
+        "timeZone": "Europe/Helsinki"
+      },
       "bikesOnly": true,
       "bikeStations": true
     },

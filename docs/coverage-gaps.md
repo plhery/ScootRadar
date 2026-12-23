@@ -2339,9 +2339,8 @@ hold none but paused feeds, and can end the same way.
   29 November to 2 December 2026, as St. George, which Spin has left. Their
   "feed empty" alerts are silenced in Grafana until 15 January 2027, 08:00 UTC. Read
   them again as Auburn; Spin's sale to Bolt may end them too. Veo's West
-  Lafayette (`veo_us_west_lafayette`), Purdue University's town, is with them:
-  254 scooters until 12 December, 1 since the 18th, its alert silenced until
-  the same day.
+  Lafayette was with them until 23 December: Purdue University says its winter,
+  so it is paused (1 April, below).
 - **15 January 2027:** JET Torres (`jet_br_torres`), in Rio Grande do Sul,
   from 133 scooters on 29 November 2026 to 7 on 1 December and none from 10
   December. The city took irregular scooters off its streets at the end of
@@ -2612,10 +2611,22 @@ hold none but paused feeds, and can end the same way.
   Their alerts stay quiet until 1 May at the latest, and the windows recur
   each year. Read them from March: the day a feed is back gives its `until`,
   one still empty in May is retired if its operator has left, and in autumn
-  2027 `from` moves if the feed empties on another day. Voi Helsinki
-  (`voi_fi_app_49`), from 34 scooters on 21 December to 1 the next day, is
-  paused as these once it has listed no more than that for three days; Dott's pause and its
-  own then show Helsinki as off season.
+  2027 `from` moves if the feed empties on another day.
+- **1 April 2027:** two more towns paused since 23 December 2026, whose closing
+  is written down, so they did not wait for three empty days:
+  - Voi Helsinki (`voi_fi_app_49`), taken in by steps from 2,906 scooters on 8
+    December to 1 on the 21st, paused from the 22nd until the streets are clear.
+    The city's licence keeps scooters off the streets outside the season,
+    neither rented nor stored there, and sets that season at 1 April to 30
+    November, longer or shorter by the weather ([permit terms,
+    "Talvikausi"](https://ahjojulkaisu.hel.fi/CF797207-A9AA-C8A6-906D-9AE871400002.pdf)).
+    With Dott's pause, the map shows Helsinki as off season.
+  - Veo West Lafayette (`veo_us_west_lafayette`), taken in by steps from 249
+    scooters on 12 December to 2 on the 15th, 1 since, paused from 16 December
+    until the streets are clear. Purdue University has the fleet "available for
+    use between March and December" ([Purdue](https://www.purdue.edu/operations/campus-mobility/home/micromobility/veo/));
+    in 2025 it was taken in on 15 December and was back on 1 March 2026: read
+    it from March.
 - **1 April 2027:** nine of Lime's rider-map markets, paused in the catalog
   since 22 December 2026 as the 80 feeds above, by their entries in
   `data/lime-app-regions.json`: Blackfalds and Lacombe (29 October); Târgu
@@ -2641,8 +2652,9 @@ hold none but paused feeds, and can end the same way.
   season ended on 18 December and the bikes come back "keväällä 2027"
   ([Föli](https://www.foli.fi/fi/f%C3%B6ll%C3%A4rit)). Paused from 11 December
   until the streets are clear. Donkey's Helsinki (`donkey_fi_helsinki`), from
-  58 on 8 December to none from the 10th, is not: it began in July 2026 and no
-  season was found. Read it again on 15 January.
+  58 on 8 December to none from the 10th, is paused from that day: the city's
+  licence, with Voi's scooters above, takes shared bikes off its streets for the
+  winter too.
 - **15 January 2027:** six more of Lime's rider-map markets that emptied
   while its cities around them ran on, and where nothing tells a winter break
   from an end: Deva (29 November 2026); Ostrava and České Budějovice (6
@@ -2685,10 +2697,9 @@ hold none but paused feeds, and can end the same way.
   where its feed lists it. "None for three days" had missed them, and so did
   the "feed empty" alert until 23 December, which now counts a stray or two as
   none ([Empty feeds](OBSERVABILITY.md#empty-feeds)).
-- **26 December 2026:** three more Voi towns with one scooter since 22
-  December, to pause from that day if they still have no more: Helsinki
-  (`voi_fi_app_49`), Knarvik (`voi_no_app_412`, 81 the day before) and
-  Lillesand (`voi_no_app_409`, 14).
+- **26 December 2026:** two more Voi towns with one scooter since 22
+  December, to pause from that day if they still have no more: Knarvik
+  (`voi_no_app_412`, 81 the day before) and Lillesand (`voi_no_app_409`, 14).
 - **4 January 2027:** two feeds empty for ten days without a winter around
   them, each its town's only scooters: BinBin in Pristina
   (`binbin_xk_pristina`, 49 until 11 December, none since the 13th, while its

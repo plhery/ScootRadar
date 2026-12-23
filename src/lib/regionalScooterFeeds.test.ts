@@ -793,8 +793,7 @@ describe('German and Italian scooter coverage', () => {
     }
     const winter = Date.UTC(2027, 0, 15, 12);
     expect(activeSeasonalPause(town('Tartu').center, winter)).toEqual({ city: 'Tartu', from: '12-19' });
-    // Voi runs on in Helsinki and Lime in Kraków, so neither town is away; Dott's chip says it is, its first month.
-    expect(activeSeasonalPause(town('Helsinki').center, winter)).toBeNull();
+    // Lime runs on in Kraków, so the town is not away; Dott's chip says it is, its first month.
     expect(activeSeasonalPause(town('Kraków').center, winter)).toBeNull();
     expect(providersOnBreak(town('Kraków'), Date.UTC(2026, 11, 22, 12))).toEqual([{ provider: 'dott', city: 'Kraków', untilClear: true }]);
     // The seaside towns, empty with their visitors, wait for the spring, and no snow.
@@ -806,11 +805,26 @@ describe('German and Italian scooter coverage', () => {
     expect(feedPaused('croatia:hoppy_hr_rijeka', winter)).toBe(false);
   });
 
-  it('takes Turku\'s city bikes off from 11 December 2026, their first day without a bike, until spring, and not Donkey\'s Helsinki, of which nothing is known', () => {
+  it('takes Voi\'s scooters off in Helsinki from 22 December 2026, as the city\'s licence asks, and Veo\'s in West Lafayette from the 16th, until the streets are clear', () => {
+    expect(feedPaused('finland:voi_fi_app_49', Date.UTC(2026, 11, 21, 21))).toBe(false);
+    expect(feedPaused('finland:voi_fi_app_49', Date.UTC(2026, 11, 21, 23))).toBe(true);
+    expect(feedPaused('finland:voi_fi_app_49', Date.UTC(2027, 4, 2, 12))).toBe(false);
+    // Dott's were away from the 12th, with Voi's still there: the town is off season once both are.
+    expect(activeSeasonalPause(town('Helsinki').center, Date.UTC(2026, 11, 15, 12))).toBeNull();
+    expect(activeSeasonalPause(town('Helsinki').center, Date.UTC(2026, 11, 23, 12))).toEqual({ city: 'Helsinki', from: '12-22' });
+    expect(feedPaused('us:veo_us_west_lafayette', Date.UTC(2026, 11, 16, 4))).toBe(false);
+    expect(feedPaused('us:veo_us_west_lafayette', Date.UTC(2026, 11, 16, 6))).toBe(true);
+    expect(feedPaused('us:veo_us_west_lafayette', Date.UTC(2027, 4, 2, 12))).toBe(false);
+    expect(activeSeasonalPause(town('West Lafayette, IN').center, Date.UTC(2026, 11, 23, 12))).toEqual({ city: 'West Lafayette, IN', from: '12-16' });
+  });
+
+  it('takes Turku\'s city bikes off from 11 December 2026, their first day without a bike, until spring, and Donkey\'s Helsinki from the 10th, by the city\'s licence', () => {
     expect(feedPaused('finland:donkey_fi_turku', Date.UTC(2026, 11, 10, 21))).toBe(false);
     expect(feedPaused('finland:donkey_fi_turku', Date.UTC(2026, 11, 10, 23))).toBe(true);
     expect(feedPaused('finland:donkey_fi_turku', Date.UTC(2027, 4, 2, 12))).toBe(false);
-    expect(feedPaused('finland:donkey_fi_helsinki', Date.UTC(2027, 0, 15, 12))).toBe(false);
+    expect(feedPaused('finland:donkey_fi_helsinki', Date.UTC(2026, 11, 9, 21))).toBe(false);
+    expect(feedPaused('finland:donkey_fi_helsinki', Date.UTC(2027, 0, 15, 12))).toBe(true);
+    expect(feedPaused('finland:donkey_fi_helsinki', Date.UTC(2027, 4, 2, 12))).toBe(false);
   });
 
   it('takes 8 of Lime\'s app markets off from the first day each listed no scooter, until the streets are clear, or the day the park gives', () => {
