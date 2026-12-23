@@ -1860,6 +1860,22 @@ extension ScooterFilteringTests {
         XCTAssertEqual(odd.bikes(of: "lime", kinds: .both), 2)
     }
 
+    /// A brand put on the map since the app's catalog was saved: its groups stay where every app is on, as its vehicles
+    /// do, and its name is made of its key.
+    func testAGroupKeepsABrandTheAppDoesNotKnowWhereEveryAppIsOn() throws {
+        let all = Set(ScooterProvider.allCases)
+        let noLime = all.subtracting([.lime])
+        let group = ScooterCluster(
+            id: "13:1:5", latitude: 47.37, longitude: 8.54, count: 14, providers: ["lime": 10, "new_bike_share": 4],
+            bikeProviders: ["new_bike_share": 4]
+        )
+        XCTAssertEqual(group.filtered(scooters: all, bikes: all, kinds: .both), group)
+        XCTAssertEqual(group.filtered(scooters: noLime, bikes: all, kinds: .both)?.providers, ["new_bike_share": 4])
+        XCTAssertEqual(group.filtered(scooters: all, bikes: noLime, kinds: .both)?.providers, ["lime": 10])
+        XCTAssertNil(group.filtered(scooters: noLime, bikes: noLime, kinds: .both))
+        XCTAssertEqual(ScooterProvider.name(ofUnknown: "new_bike_share"), "New Bike Share")
+    }
+
     /// The totals the map groups add up their bikes by app too.
     func testGroupedCityTotalsAddUpTheirBikesByApp() throws {
         let zurich = ScooterCluster(id: "city:ch:zurich", latitude: 47.3769, longitude: 8.5417, count: 30,

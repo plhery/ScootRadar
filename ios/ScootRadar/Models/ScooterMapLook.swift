@@ -601,8 +601,8 @@ struct ScooterDockLead: Equatable, Sendable {
 
     var minutes: Int { ScooterMapLook.walkingMinutes(metres: metres) }
     var distance: String { distance(locale: ScooterLanguage.current.locale) }
-    var providerName: String { scooter.providerInfo?.name ?? scooter.provider.capitalized }
-    var briefProviderName: String { scooter.providerInfo?.briefName ?? scooter.provider.capitalized }
+    var providerName: String { scooter.providerInfo?.name ?? ScooterProvider.name(ofUnknown: scooter.provider) }
+    var briefProviderName: String { scooter.providerInfo?.briefName ?? ScooterProvider.name(ofUnknown: scooter.provider) }
 
     /// "Voi, 1 min on foot".
     var detail: String {
@@ -703,7 +703,7 @@ struct ScooterCardContent: Equatable, Sendable {
                 ScooterDockStatus.clockTime(curfew.until, in: curfew.timeZone)
             )
         }
-        let providerName = scooter.providerInfo?.name ?? scooter.provider.capitalized
+        let providerName = scooter.providerInfo?.name ?? ScooterProvider.name(ofUnknown: scooter.provider)
         let price = quote.map { quote in
             ScooterCardFigure(
                 kind: .price,

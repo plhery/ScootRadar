@@ -114,7 +114,7 @@ extension ScooterWalkTarget {
         case let .scooter(scooter):
             destination.name = String(
                 format: scooter.named,
-                scooter.providerInfo?.name ?? scooter.provider.capitalized
+                scooter.providerInfo?.name ?? ScooterProvider.name(ofUnknown: scooter.provider)
             )
         case let .parking(parking):
             destination.name = parking.name.isEmpty ? parking.bayTitle : parking.name

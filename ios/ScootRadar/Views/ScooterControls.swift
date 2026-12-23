@@ -2107,7 +2107,7 @@ private struct ScooterCard: View {
     }
 
     private var providerName: String {
-        scooter.providerInfo?.name ?? scooter.provider.capitalized
+        scooter.providerInfo?.name ?? ScooterProvider.name(ofUnknown: scooter.provider)
     }
 }
 

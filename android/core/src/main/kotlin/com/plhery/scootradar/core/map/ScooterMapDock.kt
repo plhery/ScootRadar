@@ -39,13 +39,13 @@ import com.plhery.scootradar.core.model.ScooterSeasonalPause
 import com.plhery.scootradar.core.model.ScooterVehicleKinds
 import com.plhery.scootradar.core.model.ScooterWalkTarget
 import com.plhery.scootradar.core.model.briefName
-import com.plhery.scootradar.core.model.capitalized
 import com.plhery.scootradar.core.model.formatted
 import com.plhery.scootradar.core.model.isolated
 import com.plhery.scootradar.core.model.localized
 import com.plhery.scootradar.core.model.roundedAwayFromZero
 import com.plhery.scootradar.core.model.stringFormat
 import com.plhery.scootradar.core.model.timeIntervalSince
+import com.plhery.scootradar.core.model.unknownBrandName
 import java.text.Collator
 import java.time.Instant
 import java.util.Locale
@@ -831,7 +831,7 @@ fun ScooterMapController.dockLine(at: Instant): ScooterDockLine = when (val dock
         val walk = approximateWalkingMinutes(scooter)?.let { walkPart(minutes = it) }
         ScooterDockLine(
             mark = ScooterDockLine.Mark.Provider(scooter.providerInfo),
-            title = scooter.providerInfo?.briefName ?: scooter.provider.capitalized,
+            title = scooter.providerInfo?.briefName ?: unknownBrandName(scooter.provider),
             details = listOfNotNull(walk, formattedDistance(scooter)),
         )
     }
@@ -957,7 +957,7 @@ private val ScooterMapController.hiddenByFilters: ScooterFilterSummary?
  * what TalkBack names a vehicle by, on the map and as its card opens.
  */
 fun vehicleName(scooter: Scooter): String {
-    val provider = scooter.providerInfo?.displayName ?: scooter.provider.capitalized
+    val provider = scooter.providerInfo?.displayName ?: unknownBrandName(scooter.provider)
     val ebike = scooter.vehicleType == "ebike"
     return when {
         !scooter.isBike -> stringFormat(localized("%@ scooter"), provider)

@@ -115,6 +115,20 @@ class ScooterBikeStationsTest {
         assertEquals(setOf("free"), shown(model))
     }
 
+    /** A brand put on the map since the app's catalog was saved: its signs and groups stay where every app is on. */
+    @Test
+    fun aStationOfABrandTheAppDoesNotKnowIsDrawnWhereEveryAppIsOn() = runTest {
+        val dock = station.copy(id = "new_bike_share_fr:1", provider = "new_bike_share", isDockedShare = true)
+        assertEquals("New Bike Share station", dock.title)
+        val model = makeController(StubScooterAPI(ScooterResponse(vehicles = emptyList(), stations = listOf(dock))))
+        model.setVehicleKinds(Bikes)
+        model.updateViewport(region, zoom = 18, zoomLevel = 18.0)
+        assertTrue(waitUntil { model.lastUpdated.value != null && !model.isLoading.value })
+        assertEquals(listOf(dock), model.mapStations)
+        model.toggle(Lime)
+        assertTrue(model.mapStations.isEmpty())
+    }
+
     /**
      * A docked share's station, as Citi Bike's, has its sign from zoom 16 (the website's DOCKED_SHARE_ZOOM), its bikes
      * counted on it, where dozens on one point would otherwise be fanned out as dots; a parking spot, as Lime's, keeps

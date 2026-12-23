@@ -1680,7 +1680,7 @@ struct ScooterMapView: UIViewRepresentable {
                     ?? annotation.metres.map(ScooterMapLook.walkingMinutes(metres:))
                 let pill = named.contains(id) ? ScooterNamePillView.Content(
                     provider: annotation.scooter.providerInfo,
-                    name: annotation.scooter.providerInfo?.briefName ?? annotation.scooter.provider.capitalized,
+                    name: annotation.scooter.providerInfo?.briefName ?? ScooterProvider.name(ofUnknown: annotation.scooter.provider),
                     time: minutes.map {
                         String(format: String(localized: "%lld min"), Int64($0))
                     },
@@ -2928,7 +2928,7 @@ final class ScooterAnnotationView: MKAnnotationView {
         let provider = scooter.providerInfo
         accessibilityLabel = String(
             format: scooter.named,
-            provider?.name ?? scooter.provider.capitalized
+            provider?.name ?? ScooterProvider.name(ofUnknown: scooter.provider)
         )
         var accessibilityDetails: [String] = []
         if let metres = scooterAnnotation.metres, metres.isFinite {

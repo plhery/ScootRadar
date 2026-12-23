@@ -24,7 +24,7 @@ data class ScooterParking(
 
     val providerInfo: ScooterProvider? get() = ScooterProvider.fromRawValue(provider)
 
-    val providerName: String get() = providerInfo?.displayName ?: provider.capitalized
+    val providerName: String get() = providerInfo?.displayName ?: unknownBrandName(provider)
 
     /** "Dott parking bay", the title of the bay card in the dock. */
     val bayTitle: String get() = stringFormat(localized("%@ parking bay"), providerName)
@@ -292,10 +292,17 @@ val ScooterAPIResponsePayload.model: ScooterResponse
     )
 
 /**
- * String.capitalized: each word with its first letter in upper case and the rest in lower case, a word
- * starting after anything but a letter or an apostrophe: "Ride_Mobility", "O'neil".
+ * The name of a brand this app doesn't know, out of its key, each word with its first letter in upper case and the rest
+ * in lower case: "Velo Star" for "velo_star". One put on the map since the catalog in use was saved, until the next
+ * launch, which uses the one fetched meanwhile (docs/live-catalog.md).
  */
-internal val String.capitalized: String
+fun unknownBrandName(key: String): String = key.replace('_', ' ').capitalized
+
+/**
+ * String.capitalized: each word with its first letter in upper case and the rest in lower case, a word
+ * starting after anything but a letter or an apostrophe: "Ride Mobility", "O'neil".
+ */
+private val String.capitalized: String
     get() = buildString {
         var startsWord = true
         var index = 0

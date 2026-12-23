@@ -499,7 +499,9 @@ struct ScooterCluster: Identifiable, Hashable, Sendable {
     }
 
     /// The group as the filters leave it: of each app, its scooters where the scooter set has it on and its bikes where
-    /// the bike set does (Desk [552]); nil when that leaves none.
+    /// the bike set does (Desk [552]); nil when that leaves none. Those of a brand this app doesn't know yet, as one put
+    /// on the map since its catalog was saved, stay where every app is on, as the vehicles do
+    /// (ScooterFiltering.ProviderTest).
     func filtered(
         scooters: Set<ScooterProvider>,
         bikes: Set<ScooterProvider>,
@@ -508,11 +510,14 @@ struct ScooterCluster: Identifiable, Hashable, Sendable {
         var shown: [String: Int] = [:]
         var shownBikes: [String: Int] = [:]
         for (providerID, count) in providers {
-            guard let provider = ScooterProvider(rawValue: providerID) else { continue }
+            let provider = ScooterProvider(rawValue: providerID)
+            let isOn = { (shown: Set<ScooterProvider>) in
+                provider.map(shown.contains) ?? (shown == Set(ScooterProvider.allCases))
+            }
             let bikeCount = self.bikes(of: providerID, kinds: kinds)
             var kept = 0
-            if scooters.contains(provider) { kept += max(0, count) - bikeCount }
-            if bikes.contains(provider), bikeCount > 0 {
+            if isOn(scooters) { kept += max(0, count) - bikeCount }
+            if bikeCount > 0, isOn(bikes) {
                 kept += bikeCount
                 shownBikes[providerID] = bikeCount
             }
@@ -735,7 +740,7 @@ struct ScooterParking: Identifiable, Equatable, Sendable {
     }
 
     var providerName: String {
-        providerInfo?.name ?? provider.capitalized
+        providerInfo?.name ?? ScooterProvider.name(ofUnknown: provider)
     }
 
     /// "Dott parking bay", the title of the bay card in the dock.
@@ -831,7 +836,7 @@ struct ScooterBikeStation: Identifiable, Equatable, Sendable {
     }
 
     var providerName: String {
-        providerInfo?.name ?? provider.capitalized
+        providerInfo?.name ?? ScooterProvider.name(ofUnknown: provider)
     }
 
     /// Its name, nil for a virtual station or one unnamed.

@@ -575,8 +575,8 @@ val ScooterProvider.briefName: String get() = displayName.split(" / ").first()
 data class ScooterDockLead(val scooter: Scooter, val metres: Double, val kinds: ScooterVehicleKinds = ScooterVehicleKinds.Scooters) {
     val minutes: Int get() = ScooterMapLook.walkingMinutes(metres)
     val distance: String get() = distance(ScooterLanguage.current.locale)
-    val providerName: String get() = scooter.providerInfo?.displayName ?: scooter.provider.capitalized
-    val briefProviderName: String get() = scooter.providerInfo?.briefName ?: scooter.provider.capitalized
+    val providerName: String get() = scooter.providerInfo?.displayName ?: unknownBrandName(scooter.provider)
+    val briefProviderName: String get() = scooter.providerInfo?.briefName ?: unknownBrandName(scooter.provider)
 
     /** "Voi, 1 min on foot". */
     val detail: String
@@ -706,7 +706,7 @@ data class ScooterCardContent private constructor(
                     ScooterDockStatus.clockTime(it.until, it.timeZone),
                 )
             }
-            val providerName = scooter.providerInfo?.displayName ?: scooter.provider.capitalized
+            val providerName = scooter.providerInfo?.displayName ?: unknownBrandName(scooter.provider)
             val price = quote?.let {
                 ScooterCardFigure(
                     kind = ScooterCardFigure.Kind.Price,

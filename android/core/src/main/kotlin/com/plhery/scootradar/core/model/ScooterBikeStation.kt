@@ -42,7 +42,7 @@ data class ScooterBikeStation(
 
     val providerInfo: ScooterProvider? get() = ScooterProvider.fromRawValue(provider)
 
-    val providerName: String get() = providerInfo?.displayName ?: provider.capitalized
+    val providerName: String get() = providerInfo?.displayName ?: unknownBrandName(provider)
 
     /** The station's own name, without the spaces some feeds leave around it; empty for a virtual one. */
     val place: String get() = name.trim()

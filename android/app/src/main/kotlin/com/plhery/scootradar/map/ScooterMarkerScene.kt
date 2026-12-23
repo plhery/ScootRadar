@@ -36,6 +36,7 @@ import com.plhery.scootradar.core.model.briefName
 import com.plhery.scootradar.core.model.distance
 import com.plhery.scootradar.core.model.localized
 import com.plhery.scootradar.core.model.stringFormat
+import com.plhery.scootradar.core.model.unknownBrandName
 import com.plhery.scootradar.ui.Announcement
 import com.plhery.scootradar.ui.theme.easing
 import kotlin.math.PI
@@ -908,7 +909,7 @@ class ScooterMarkerScene(
                 val provider = mark.scooter.providerInfo
                 ScooterMarkerArt.PillContent(
                     provider = provider,
-                    name = provider?.briefName ?: capitalized(mark.scooter.provider),
+                    name = provider?.briefName ?: unknownBrandName(mark.scooter.provider),
                     time = minutes?.let { stringFormat(localized("%lld min"), it.toLong()) },
                     isFilled = id == inputs.selectedID,
                     isDark = inputs.isDark,
@@ -1697,27 +1698,6 @@ class ScooterMarkerScene(
         fun leadingProvider(counts: Map<String, Int>): ScooterProvider? {
             val leading = ScooterProvider.entries.maxByOrNull { counts[it.rawValue] ?: 0 } ?: return null
             return leading.takeIf { counts[it.rawValue] != null }
-        }
-
-        /**
-         * String.capitalized: each word with its first letter in upper case and the rest in lower case, a word
-         * starting after anything but a letter or an apostrophe. :core keeps its own to itself.
-         */
-        fun capitalized(text: String): String = buildString {
-            var startsWord = true
-            var index = 0
-            while (index < text.length) {
-                val codePoint = text.codePointAt(index)
-                val character = String(Character.toChars(codePoint))
-                if (Character.isLetter(codePoint)) {
-                    append(if (startsWord) character.uppercase() else character.lowercase())
-                    startsWord = false
-                } else {
-                    append(character)
-                    startsWord = character != "'" && character != "’"
-                }
-                index += Character.charCount(codePoint)
-            }
         }
     }
 }

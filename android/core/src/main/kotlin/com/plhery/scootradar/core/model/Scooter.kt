@@ -63,8 +63,8 @@ data class Scooter(
 
     val providerInfo: ScooterProvider? get() = ScooterProvider.fromRawValue(provider)
 
-    /** The provider's name as its card writes it: the catalog's, or the feed's word for it capitalized. */
-    val providerName: String get() = providerInfo?.displayName ?: provider.capitalized
+    /** The provider's name as its card writes it: the catalog's, or one made of its key ([unknownBrandName]). */
+    val providerName: String get() = providerInfo?.displayName ?: unknownBrandName(provider)
 
     val batteryLevel: ScooterBatteryLevel? get() = battery?.let(ScooterBatteryLevel::of)
 

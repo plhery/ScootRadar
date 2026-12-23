@@ -81,6 +81,11 @@ town with a night ban added after a release gets it with the next release.
 - **Brands**: a key the app was built with keeps its bundled name, initials, colour, app and
   rental links; the file adds the keys it doesn't know, which are shown, counted and filtered like
   the others and on in the filters (as a brand new to an update is).
+- **A brand in neither the bundled catalog nor the saved copy** (the first time the app is opened after an install from
+  before the brand, or after its feeds went on): from the releases after 1.5.16 on, its vehicles, groups and station
+  signs are drawn in no colour and counted while every app is on, and leave with the first one switched off; its name is
+  made of its key ("Velo Star"), and it has no chip and no button until the next launch. Up to 1.5.16 its groups are
+  neither drawn nor counted, Android leaves out its station signs too, and its name is the key ("Velo_Star").
 - **Feed IDs**: the file's matchers, in `matcherOrder`, replace the bundled ones, so a new prefix of
   a known brand works too.
 - **Areas, towns and countries**: the file's replace the bundled ones whole, so a town added or

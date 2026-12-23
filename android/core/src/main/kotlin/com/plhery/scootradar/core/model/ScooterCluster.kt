@@ -42,9 +42,11 @@ data class ScooterCluster(
     }
 
     /**
-     * The group as the provider filters leave it, null where they leave nothing: of each app this build knows, its
-     * scooters where [enabledProviders] has it on, and its bikes where [enabledBikeProviders] has it (Desk [552]), of
-     * the [kinds] shown alone, as the vehicles of a kind no longer shown leave the map before the next answer comes.
+     * The group as the provider filters leave it, null where they leave nothing: of each app, its scooters where
+     * [enabledProviders] has it on, and its bikes where [enabledBikeProviders] has it (Desk [552]), of the [kinds]
+     * shown alone, as the vehicles of a kind no longer shown leave the map before the next answer comes. Those of a
+     * brand this app doesn't know yet, as one put on the map since its catalog was saved, stay where every app is on,
+     * as the vehicles do ([ScooterFiltering.ProviderFilter]).
      * Its count is theirs, and its bikes those left. With one set for both, it keeps each app on in it, as before.
      */
     fun filtered(
@@ -55,10 +57,10 @@ data class ScooterCluster(
         val shown = LinkedHashMap<String, Int>()
         val shownBikes = LinkedHashMap<String, Int>()
         for ((providerID, total) in providers) {
-            val provider = ScooterProvider.fromRawValue(providerID) ?: continue
+            val provider = ScooterProvider.fromRawValue(providerID)
             val bikes = bikes(providerID, kinds)
-            val scooters = if (kinds.includesScooters && provider in enabledProviders) total.coerceAtLeast(0) - bikes else 0
-            val bikesShown = if (kinds.includesBikes && provider in enabledBikeProviders) bikes else 0
+            val scooters = if (kinds.includesScooters && enabledProviders.shows(provider)) total.coerceAtLeast(0) - bikes else 0
+            val bikesShown = if (kinds.includesBikes && enabledBikeProviders.shows(provider)) bikes else 0
             if (scooters + bikesShown > 0) shown[providerID] = scooters + bikesShown
             if (bikesShown > 0) shownBikes[providerID] = bikesShown
         }

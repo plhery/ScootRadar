@@ -2816,6 +2816,28 @@ extension ScooterMapModelTests {
         XCTAssertEqual(ScooterMapLook.metresPerPoint(zoomLevel: 18, latitude: 47.3769), mapKit, accuracy: 0.001)
     }
 
+    /// The bikes of a brand put on the map since the app's catalog was saved are counted in their groups, as they are
+    /// one by one: Boulder's 145, all BCycle's, left the dock at "Finding vehicles…" the first time the app was opened.
+    func testTheGroupsOfABrandTheAppDoesNotKnowAreCountedAndDrawn() async {
+        let group = ScooterCluster(id: "15:1:1", latitude: 47.3769, longitude: 8.5417, count: 145,
+                                   providers: ["new_bike_share": 145], bikeProviders: ["new_bike_share": 145])
+        let api = StubScooterAPI(response: ScooterResponse(
+            vehicles: [], clusters: [group],
+            meta: ScooterResponseMetadata(partial: false, failedSources: [], mode: "clusters")
+        ))
+        let model = makeModel(api: api)
+        model.vehicleChoice = .both
+        model.updateViewport(zurichRegion, zoom: 15, zoomLevel: 15)
+        let loaded = await waitUntil { await api.snapshot().calls >= 1 && model.lastUpdated != nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+        XCTAssertEqual(model.visibleCount, 145)
+        XCTAssertEqual(model.mapClusters, [group])
+        // They go by the bikes' set of apps: one off there, and only the apps the filters list are shown.
+        model.toggle(provider: .lime, kind: .bike)
+        XCTAssertEqual(model.visibleCount, 0)
+        XCTAssertTrue(model.mapClusters.isEmpty)
+    }
+
     /// Signs are drawn close up, with bikes chosen, for the apps shown and in view; a bike docked at one is counted
     /// on it and not drawn itself, but for the one whose card is open. Further out it is a dot again.
     func testBikeStationsAreDrawnCloseUpAndCountTheBikesDockedThere() async {

@@ -135,6 +135,13 @@ object ScooterFiltering {
 }
 
 /**
+ * Whether these providers, those on in the filters, show this one's: one this app does not know, null, where every one
+ * is on.
+ */
+internal fun Set<ScooterProvider>.shows(provider: ScooterProvider?): Boolean =
+    if (provider == null) containsAll(ScooterProvider.entries) else provider in this
+
+/**
  * The filters' only minimum, a range on a slider: whole kilometres up to 30, or whole miles up to 20 where lengths are
  * in miles, the region's or chosen in Settings. The minimum is kept in metres and read in whole steps of the unit
  * shown, so that "3 mi+" is 4 828 m, not the 5 000 m of "5 km+" it was set as before. A scooter whose feed gives only

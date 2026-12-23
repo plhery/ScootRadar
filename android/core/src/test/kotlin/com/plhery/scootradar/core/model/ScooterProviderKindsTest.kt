@@ -70,8 +70,20 @@ class ScooterProviderKindsTest {
         // One set for both, as every caller before Desk [552] passed: each app on in it, as before.
         assertEquals(old, old.filtered(all))
         assertNull(old.filtered(all - Lime))
-        // An app this build doesn't know is left out.
-        assertEquals(mapOf("lime" to 10), old.copy(providers = mapOf("lime" to 10, "gone" to 4)).filtered(all)?.providers)
+    }
+
+    /** A brand put on the map since the app's catalog was saved: its groups stay where every app is on, as its vehicles. */
+    @Test
+    fun aGroupKeepsABrandTheAppDoesNotKnowWhereEveryAppIsOn() {
+        val new = ScooterCluster(
+            id = "n", latitude = 47.3769, longitude = 8.5417, count = 14, providers = mapOf("lime" to 10, "new_bike_share" to 4),
+            bikeProviders = mapOf("new_bike_share" to 4),
+        )
+        assertEquals(new, new.filtered(all, all, Both))
+        assertEquals(mapOf("new_bike_share" to 4), new.filtered(all - Lime, all, Both)?.providers)
+        assertEquals(mapOf("lime" to 10), new.filtered(all, all - Bolt, Both)?.providers)
+        assertEquals(mapOf("new_bike_share" to 4), new.filtered(all, all, Bikes)?.providers)
+        assertNull(new.filtered(all - Lime, all - Lime, Both))
     }
 
     @Test

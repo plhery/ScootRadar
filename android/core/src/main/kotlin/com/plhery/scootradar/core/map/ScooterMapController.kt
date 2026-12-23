@@ -74,6 +74,7 @@ import com.plhery.scootradar.core.model.WalkRoute
 import com.plhery.scootradar.core.model.addingTimeInterval
 import com.plhery.scootradar.core.model.city
 import com.plhery.scootradar.core.model.distance
+import com.plhery.scootradar.core.model.shows
 import com.plhery.scootradar.core.model.timeIntervalSince
 import java.time.Instant
 import java.time.OffsetDateTime
@@ -255,10 +256,9 @@ class ScooterMapController(
                 val latitude = viewport.value.center.latitude
                 val parking = showsParking.value
                 stations.value.filter { station ->
-                    val provider = station.providerInfo ?: return@filter false
                     ScooterMapLook.drawsSign(station, zoomLevel = zoomLevel, latitude = latitude) &&
                         (parking || !station.isVirtual) &&
-                        provider in enabledBikeProviders.value && viewport.value.contains(station.latitude, station.longitude)
+                        enabledBikeProviders.value.shows(station.providerInfo) && viewport.value.contains(station.latitude, station.longitude)
                 }.toMutableList()
             }
             val held = walk.value?.heldStation

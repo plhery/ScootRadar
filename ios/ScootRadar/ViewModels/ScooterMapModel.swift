@@ -1588,7 +1588,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         case let .scooter(scooter):
             let name = String(
                 format: scooter.named,
-                scooter.providerInfo?.name ?? scooter.provider.capitalized
+                scooter.providerInfo?.name ?? ScooterProvider.name(ofUnknown: scooter.provider)
             )
             return [name, walkingSummary(for: scooter)].compactMap { $0 }.joined(separator: ", ")
         case let .parking(parking):
@@ -1623,7 +1623,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
             let walk = approximateWalkingMinutes(to: scooter).map { walkPart(minutes: $0) }
             return ScooterDockLine(
                 mark: .provider(scooter.providerInfo),
-                title: scooter.providerInfo?.briefName ?? scooter.provider.capitalized,
+                title: scooter.providerInfo?.briefName ?? ScooterProvider.name(ofUnknown: scooter.provider),
                 details: [walk, formattedDistance(for: scooter)].compactMap { $0 }
             )
         case let .parking(parking):
@@ -2603,16 +2603,15 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         var unfilteredProviders = summary.unfilteredProviders
         if responseMetadata?.mode == "clusters" {
             for cluster in shownClusters where viewport.contains(latitude: cluster.latitude, longitude: cluster.longitude) {
+                // Of each app, its scooters by the scooter set, its bikes by the bike set.
+                count += filteredByProviders(cluster)?.count ?? 0
                 for (providerID, providerCount) in cluster.providers {
                     unfilteredCount += providerCount
                     guard let provider = ScooterProvider(rawValue: providerID) else { continue }
                     if providerCount > 0 { unfilteredProviders.insert(provider) }
                     providers[provider, default: 0] += providerCount
-                    // Its scooters by the scooter set, its bikes by the bike set.
                     let bikes = cluster.bikes(of: providerID, kinds: vehicleChoice)
                     if bikes > 0 { bikeProviders[provider, default: 0] += bikes }
-                    if enabledProviders.contains(provider) { count += providerCount - bikes }
-                    if enabledBikeProviders.contains(provider) { count += bikes }
                 }
             }
         }

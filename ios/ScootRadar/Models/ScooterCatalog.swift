@@ -46,6 +46,12 @@ struct ScooterProvider: RawRepresentable, Hashable, Identifiable, Sendable, Case
 
     var name: String { details.name }
 
+    /// The name of a brand this app doesn't know, out of its key: "Velo Star" for "velo_star". One put on the map since
+    /// the catalog in use was saved, until the next launch, which uses the one fetched meanwhile (docs/live-catalog.md).
+    static func name(ofUnknown key: String) -> String {
+        key.replacingOccurrences(of: "_", with: " ").capitalized
+    }
+
     var shortName: String { details.initials }
 
     /// The operator's app, for scooters whose feed gives no link: a universal link the app claims
