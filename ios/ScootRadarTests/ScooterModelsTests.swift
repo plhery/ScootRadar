@@ -2979,14 +2979,14 @@ extension ScooterModelsTests {
         // 11 December until 20 April, and Jyväskylä from 3 November until the streets are clear (Voi's, since the catalogs no longer list
         // the Ryde it had all year), each by its own clock. Hopp's Faliraki pauses from 31 October too,
         // but Hoppy runs on there, and Ryde's Asker from 2 December until the streets are clear, but Voi's
-        // feed for Asker has no pause. Voi's Kristiansand, Vennesla, Moss, Grimstad and Sotra and JET's Fergana and Urgench pause
+        // feed for Asker has no pause. Voi's Moss, Grimstad and Sotra and JET's Fergana and Urgench pause
         // from 15 to 20 December until the streets are clear, and Hopp's Egilsstaðir from 15 December until 1 May (Desk [778]).
         // The towns whose feeds emptied from 29 October to 19 December 2026 pause from that day until the streets are
         // clear, where no other operator runs on (docs/coverage-gaps.md, "Winter breaks of 2026").
         // Międzyzdroje and Rewal from 18 November, Kos from the 3rd and Zakynthos from 27 October pause until spring.
         XCTAssertEqual(ScooterCityCatalog.cities.filter { !$0.pauses.isEmpty }.map(\.id),
                        ["fr:Tignes", "no:Stjørdal", "no:Trondheim", "no:Bodø", "no:Lillestrøm", "no:Lørenskog", "no:Porsgrunn", "no:Skien",
-                        "no:Tromsø", "no:Kristiansand", "no:Vennesla", "no:Moss", "no:Grimstad", "no:Sotra", "is:Dalvík", "is:Egilsstaðir",
+                        "no:Tromsø", "no:Moss", "no:Grimstad", "no:Sotra", "is:Dalvík", "is:Egilsstaðir",
                         "is:Húsavík", "is:Ólafsvík", "is:Hellissandur", "is:Sauðárkrókur", "is:Stykkishólmur", "is:Vestmannaeyjar", "is:Vík",
                         "se:Kiruna", "se:Borås", "se:Falun", "se:Borlänge", "pl:Oświęcim", "pl:Knurów", "pl:Września", "pl:Brzeg", "pl:Chrzanów",
                         "pl:Leszno", "pl:Lubliniec", "pl:Międzyzdroje", "pl:Nowy Targ", "pl:Oleśnica", "pl:Płock", "pl:Radzionków", "pl:Rewal", "pl:Skawina", "pl:Świdnica",
