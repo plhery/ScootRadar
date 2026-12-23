@@ -230,6 +230,26 @@
       "discoveryUrl": "https://api.cyclocity.fr/contracts/ljubljana/gbfs/v3/gbfs.json",
       "bikesOnly": true,
       "dockedBikes": true
+    },
+    {
+      "id": "mbajk_si_maribor",
+      "country": "SI",
+      "provider": "mbajk",
+      "city": "Maribor",
+      "timeZone": "Europe/Ljubljana",
+      "center": [
+        46.5539,
+        15.6451
+      ],
+      "bounds": {
+        "south": 46.5228,
+        "north": 46.5712,
+        "west": 15.6144,
+        "east": 15.6799
+      },
+      "discoveryUrl": "https://api.cyclocity.fr/contracts/maribor/gbfs/v3/gbfs.json",
+      "bikesOnly": true,
+      "dockedBikes": true
     }
   ]
 }

@@ -1406,6 +1406,12 @@ groups. YouBike and the 121 smaller shares stay out. Only public feeds that need
 | Vélo Tanlib, Niort (`tanlib_fr_niort`) | 208 e-bikes at 59 | `https://api.gbfs.v3.0.ecovelo.mobi/tanlib/gbfs.json` | Licence Ouverte 2.0 |
 | LE vélo STAR, Rennes (`velo_star_fr_rennes`) | 452 at 56 | `https://eu.ftp.opendatasoft.com/star/gbfs/gbfs.json` | ODbL |
 | Vélonecy, Annecy (`velonecy_fr_annecy`) | 358 e-bikes at 68 | `https://gbfs.partners.fifteen.eu/gbfs/3.0/annecy/en/gbfs.json` | ODbL |
+| Hamilton Bike Share (`sobi_hamilton_ca_hamilton`) | 714: 659 at 201, 55 locked elsewhere | `https://hamilton.socialbicycles.com/opendata/gbfs.json` | none stated |
+| BCycle, Salt Lake City and Ogden (`bcycle_us_salt_lake_city`) | 492 (229 e-bikes) at 71 | BCycle's `bcycle_greenbikeslc` | none stated |
+| POGOH, Pittsburgh (`pogoh_us_pittsburgh`) | 418 (193 e-bikes) at 60 | PBSC's `pittsburgh` | none stated |
+| BCycle, Boulder (`bcycle_us_boulder`) | 409 e-bikes at 75 | BCycle's `bcycle_boulder` | none stated |
+| MBajk, Maribor (`mbajk_si_maribor`) | 394 at 41 | `https://api.cyclocity.fr/contracts/maribor/gbfs/v3/gbfs.json` | Licence Ouverte 1.0 |
+| MonaBike, Monaco (`monabike_mc_monaco`) | 370 e-bikes at 58, 55 renting | PBSC's `monaco` | none stated |
 
 - **The Brazilian four** (GBFS 3.0, `https://<feed>.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json`, PBSC, read on 23
   December about 15:14 UTC, every station renting) are beside JET's and Whoosh's scooters. Bike Itaú's pages of Recife
@@ -1442,6 +1448,14 @@ groups. YouBike and the 121 smaller shares stay out. Only public feeds that need
   have an area; Annecy's reach Sillingy, Chavanod and Saint-Jorioz, with areas for Talloires-Montmin (and Duingt) and
   Fillière (and Groisy). 11 stations with 61 bikes around Alby-sur-Chéran and in Bluffy are left out, and so are three
   of A Coruña's which the feed puts at 0, 0. LE vélo STAR has no app that rents its bikes: the button opens STAR's site.
+- **The last six** were read on 23 December about 16:33 UTC, all by their stations' counts. Hamilton's server had a slow
+  clock that day, 34 minutes behind, so its fresh counts looked too old to show: its documents' times are moved by what
+  its Date header is late (`byOurClock`, src/lib/upstreamJsonCache.ts), which does nothing once the clock is right. Its
+  55 bikes locked away from the stations have no type in GBFS 1.0 and are shown as pedal bikes (`untypedFreeBikes`).
+- **BCycle's two** are GREENbike in Salt Lake City, with an area for Ogden 60 km north, and Boulder BCycle, with areas for
+  Longmont and Superior; its 3 stations with 10 bikes in Westminster are left out. BCycle's other towns stay out.
+- **Monaco** comes into data/countries.json as a country of bikes alone, as Argentina. Three of MonaBike's stations don't
+  rent, one of them a test (PBSC-TEST), and hold no bike.
 - **Vel'in, Calais, was looked at and left out.** Its feed counts no bikes: every station's count is a multiple of three,
   612 for 636 docks, nearly all full, and moves by three (23 December 2026, 15:34 and 16:18 UTC).
 

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { retryAfterAt, UpstreamEmptyDocumentError, UpstreamHttpError, UpstreamJsonCache, upstreamCacheEntriesFor,
+import { byOurClock, retryAfterAt, UpstreamEmptyDocumentError, UpstreamHttpError, UpstreamJsonCache, upstreamCacheEntriesFor,
   type UpstreamJsonOptions } from '@/lib/upstreamJsonCache';
 import { fetchedStatusObservedAt, statusObservedAt } from '@/lib/feedValidation';
 
@@ -531,4 +531,30 @@ it('reads a Retry-After in seconds or as an HTTP date, at most an hour on', () =
   for (const unread of [null, undefined, '', '0', '-5', '1.5', 'soon', 'Sat, 28 Nov 2026 03:00:00 GMT']) {
     expect(retryAfterAt(unread, now)).toBeUndefined();
   }
+});
+
+describe('a host whose clock is wrong', () => {
+  const now = Date.parse('2026-12-23T16:26:43Z');
+  // As Hamilton Bike Share's server answered through CloudFront: 34 minutes slow, kept for 108 seconds.
+  const headers = { date: 'Wed, 23 Dec 2026 15:51:11 GMT', age: '108' };
+  const written = Date.parse('2026-12-23T15:51:11Z') / 1000;
+
+  it('has its document told by our clock, and kept so', async () => {
+    const fetcher = vi.fn(async () => new Response(JSON.stringify({ last_updated: written, data: { stations: [] } }), { headers }));
+    const cache = new UpstreamJsonCache({ fetcher, now: () => now });
+    const moved = { ...options, clockFromDate: true, validate: (value: unknown) => { statusObservedAt(value, now); } };
+    const expected = { last_updated: now / 1000 - 108, data: { stations: [] } };
+    expect((await cache.fetch('https://example.com/status', moved)).data).toEqual(expected);
+    expect((await cache.fetch('https://example.com/status', moved)).data).toEqual(expected);
+    expect(fetcher).toHaveBeenCalledTimes(1);
+    // Any other host's is as old as it says.
+    await expect(cache.fetch('https://example.com/other', { ...moved, clockFromDate: false })).rejects.toThrow('out of date');
+  });
+
+  it('is read as it is when right, or without a time', () => {
+    const right = new Headers({ date: 'Wed, 23 Dec 2026 16:26:43 GMT' });
+    expect(byOurClock({ last_updated: now / 1000 - 600 }, right, now)).toEqual({ last_updated: now / 1000 - 600 });
+    expect(byOurClock({ last_updated: written }, new Headers(), now)).toEqual({ last_updated: written });
+    expect(byOurClock({ data: {} }, new Headers(headers), now)).toEqual({ data: {} });
+  });
 });

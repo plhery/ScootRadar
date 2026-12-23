@@ -189,6 +189,11 @@ export interface RegionalScooterSystem extends ScooterServiceArea {
    */
   untypedEbikes?: true;
   /**
+   * The bikes a docked share's vehicle status lists have no type, as in GBFS 1.0, and are those locked away from its
+   * stations, as Hamilton Bike Share's: they are pedal bikes. Without this an untyped vehicle is not shown.
+   */
+  untypedFreeBikes?: true;
+  /**
    * The docked share is read from TfL's open BikePoint API, its discoveryUrl (https://api.tfl.gov.uk/BikePoint), and not
    * from a GBFS discovery: Santander Cycles in London, which has no GBFS feed (src/lib/tflBikePoint.ts). One request a
    * collection lists every docking station with its bikes, e-bikes and empty docks, read as a docked share's station

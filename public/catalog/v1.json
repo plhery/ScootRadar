@@ -1,5 +1,5 @@
 {
-"revision": "10e1963bf6417e9f",
+"revision": "7fbc4a78ad2f3a9d",
 "schema": 1,
 "providers": [
 {"key":"bolt","name":"Bolt","initials":"B","color":"#0b6e4f","app":{"link":"https://bolt.sng.link/Epy3j/o9sr","appStoreId":675033630,"googlePlayId":"ee.mtakso.client"},"systemIds":{"exact":[],"prefixes":["bolt"]},"rental":{"schemes":["bolt"],"hosts":["bolt.eu","bolt.com"]},"switzerland":true},
@@ -117,9 +117,13 @@
 {"key":"dbizi","name":"Dbizi","initials":"dB","color":"#004b87","app":{"link":"https://www.dbizi.eus/","appStoreId":557237724,"googlePlayId":"pbsc.bikes"},"systemIds":{"exact":[],"prefixes":["dbizi"]},"rental":{"schemes":[],"hosts":[]}},
 {"key":"tanlib","name":"Vélo Tanlib","initials":"Tn","color":"#3d7a9b","app":{"link":"https://tanlib.ecovelo.mobi/","appStoreId":1494721907,"googlePlayId":"com.ecovelo.tanlib"},"systemIds":{"exact":[],"prefixes":["tanlib"]},"rental":{"schemes":[],"hosts":["tanlib.ecovelo.mobi"]}},
 {"key":"velonecy","name":"Vélonecy","initials":"Vy","color":"#677c25","app":{"link":"https://mobilites.grandannecy.fr/velonecy-60-minutes","appStoreId":1566378223,"googlePlayId":"fr.franceveloconnecte.grandannecy"},"systemIds":{"exact":[],"prefixes":["velonecy"]},"rental":{"schemes":[],"hosts":[]}},
-{"key":"velo_star","name":"LE vélo STAR","initials":"St","color":"#002856","site":"https://www.star.fr/","systemIds":{"exact":[],"prefixes":["velo_star"]}}
+{"key":"velo_star","name":"LE vélo STAR","initials":"St","color":"#002856","site":"https://www.star.fr/","systemIds":{"exact":[],"prefixes":["velo_star"]}},
+{"key":"sobi_hamilton","name":"Hamilton Bike Share","initials":"Hm","color":"#1272c8","app":{"link":"https://hamiltonbikeshare.ca/","appStoreId":641497286,"googlePlayId":"com.socialbicycles.app"},"systemIds":{"exact":[],"prefixes":["sobi_hamilton"]},"rental":{"schemes":[],"hosts":[]}},
+{"key":"mbajk","name":"MBajk","initials":"Mj","color":"#dc2f33","app":{"link":"https://www.mbajk.si/","appStoreId":1589937555,"googlePlayId":"com.jcdecaux.vls.maribor"},"systemIds":{"exact":[],"prefixes":["mbajk"]},"rental":{"schemes":[],"hosts":[]}},
+{"key":"pogoh","name":"POGOH","initials":"Pg","color":"#00416b","app":{"link":"https://pogoh.com/","appStoreId":557237724,"googlePlayId":"pbsc.bikes"},"systemIds":{"exact":[],"prefixes":["pogoh"]},"rental":{"schemes":[],"hosts":[]}},
+{"key":"monabike","name":"MonaBike","initials":"Mk","color":"#607e28","app":{"link":"https://monabike.mc/","appStoreId":1542802881,"googlePlayId":"group.flowbird.monaco"},"systemIds":{"exact":[],"prefixes":["monabike"]},"rental":{"schemes":[],"hosts":[]}}
 ],
-"matcherOrder": ["bike_share_toronto","trondheim_bysykkel","cyclocity_vilnius","metro_bike_share","santander_cycles","velo_antwerpen","hsl_city_bikes","ride_mobility","oslo_bysykkel","malmo_by_bike","hellocycling","velotoulouse","mibicitubici","ovfiets","dublinbikes","verona_bike","careem_bike","le_velo_tbm","pick_e_bike","kickgoing","ecobici","ba_ecobici","lastenvelo","whitebikes","bilbaobizi","bicicoruna","publibike","bolt_hopp","xingxing","nextbike","callabike","bike_itau","valenbisi","bluebike","velo_star","zelectra","flamingo","ridemovi","stadtrad_hamburg","cooltra","lundahoj","aar_bike","kolumbus","bicikelj","velivert","velonecy","elerent","whoosh","alpaca","donkey","bicimad","tembici","molbubi","carvelo","bleeper","esel","bizi","biki","vilvolt","naolib","zippy","binbin","swing","swabi","velib","bicing","docomo","bikemi","mibici","sevici","vlille","indego","felyx","check","lovelo","bcycle","levelo","avelo","c_velo","tanlib","beryl","hoppy","saham","move","beam","gcoo","deer","dart","mevo","villo","velov","mobi","veloh","bublr","dbizi","bolt","bird","dott","hopp","lime","pony","zeus","ryde","yoio","spin","lyft","jolt","qick","luup","jet","bixi","tugo","moin","moby","voi","veo"],
+"matcherOrder": ["bike_share_toronto","trondheim_bysykkel","cyclocity_vilnius","metro_bike_share","santander_cycles","velo_antwerpen","hsl_city_bikes","ride_mobility","oslo_bysykkel","malmo_by_bike","sobi_hamilton","hellocycling","velotoulouse","mibicitubici","ovfiets","dublinbikes","verona_bike","careem_bike","le_velo_tbm","pick_e_bike","kickgoing","ecobici","ba_ecobici","lastenvelo","whitebikes","bilbaobizi","bicicoruna","publibike","bolt_hopp","xingxing","nextbike","callabike","bike_itau","valenbisi","bluebike","velo_star","zelectra","flamingo","ridemovi","stadtrad_hamburg","cooltra","lundahoj","aar_bike","kolumbus","bicikelj","velivert","velonecy","monabike","elerent","whoosh","alpaca","donkey","bicimad","tembici","molbubi","carvelo","bleeper","esel","bizi","biki","vilvolt","naolib","zippy","binbin","swing","swabi","velib","bicing","docomo","bikemi","mibici","sevici","vlille","indego","felyx","check","lovelo","bcycle","levelo","avelo","c_velo","tanlib","beryl","hoppy","saham","move","beam","gcoo","deer","dart","mevo","villo","velov","mobi","veloh","bublr","dbizi","mbajk","pogoh","bolt","bird","dott","hopp","lime","pony","zeus","ryde","yoio","spin","lyft","jolt","qick","luup","jet","bixi","tugo","moin","moby","voi","veo"],
 "swissAreas": [
 {"center":[47.547,9.2959],"bounds":[47.513,9.234,47.5773,9.3262],"providers":["dott"],"bikes":[]},
 {"center":[47.5596,7.5886],"bounds":[47.42,7.38,47.7,7.82],"providers":["bolt","bird","dott","hopp","lime","voi"],"bikes":["voi"]},
@@ -4449,6 +4453,12 @@
 ["tugo",32.1982,-111.0118,32.2481,-110.9133],
 ["bublr",42.9837,-88.0496,43.1046,-87.866],
 ["bcycle",39.7259,-86.2128,39.8757,-86.1079],
+["pogoh",40.409,-80.0239,40.4848,-79.8827],
+["bcycle",40.7189,-111.9317,40.7911,-111.8508],
+["bcycle",41.21,-111.9862,41.2411,-111.948],
+["bcycle",39.9847,-105.3008,40.0409,-105.2129],
+["bcycle",40.1417,-105.1356,40.1767,-105.0918],
+["bcycle",39.9252,-105.1787,39.9594,-105.1454],
 ["lime",27.69826,-82.69273699,27.71173467,-82.63186259],
 ["lime",27.71173467,-82.70795559,27.72520934,-82.61664398],
 ["lime",27.72520934,-82.70795559,27.738684,-82.61664398],
@@ -4470,10 +4480,12 @@
 ["lime",27.90038001,-82.67751839,27.91385468,-82.60142538],
 ["lime",27.91385468,-82.67751839,27.919,-82.66229979],
 ["lime",27.91385468,-82.63186259,27.919,-82.60142538],
+["monabike",43.721,7.4064,43.7565,7.4497],
 ["bike_share_toronto",43.5836,-79.6097,43.8171,-79.117],
 ["bixi",45.4316,-73.6736,45.633,-73.4931],
 ["mobi",49.2337,-123.2656,49.3071,-123.05],
 ["avelo",46.743,-71.3751,46.8966,-71.1378],
+["sobi_hamilton",43.2306,-79.9599,43.294,-79.804],
 ["lime",49.20353,-123.02364,49.21700467,-122.93162],
 ["lime",49.21700467,-123.02364,49.23047934,-122.93162],
 ["lime",49.23047934,-123.02364,49.243954,-122.96177037],
@@ -4703,6 +4715,7 @@
 ["nextbike",45.9239,13.6284,45.9793,13.6946],
 ["nextbike",46.1162,14.9227,46.1582,15.0123],
 ["bicikelj",46.0155,14.4546,46.1069,14.6203],
+["mbajk",46.5228,15.6144,46.5712,15.6799],
 ["dublinbikes",53.3256,-6.3175,53.3645,-6.2233],
 ["bleeper",53.27,-6.44,53.48,-6.04],
 ["moby",53.24,-6.45,53.44,-6.1],
@@ -6235,6 +6248,10 @@
 {"id":"us:or:Corvallis","name":"Corvallis, OR","countryCode":"US","center":[44.5646,-123.262],"bounds":[44.5429,-123.306,44.5921,-123.2526]},
 {"id":"us:or:Bend","name":"Bend, OR","countryCode":"US","center":[44.0582,-121.3153],"bounds":[44.0064,-121.3625,44.094,-121.2572]},
 {"id":"us:pa:Philadelphia","name":"Philadelphia, PA","countryCode":"US","center":[39.9599,-75.1747],"bounds":[39.8854,-75.2553,40.0426,-75.0953]},
+{"id":"us:pa:Pittsburgh","name":"Pittsburgh, PA","countryCode":"US","center":[40.4406,-79.9959],"bounds":[40.409,-80.0239,40.4848,-79.8827]},
+{"id":"us:co:Longmont","name":"Longmont, CO","countryCode":"US","center":[40.1672,-105.1019],"bounds":[40.1417,-105.1356,40.1767,-105.0918]},
+{"id":"us:co:Superior","name":"Superior, CO","countryCode":"US","center":[39.9528,-105.1686],"bounds":[39.9252,-105.1787,39.9594,-105.1454]},
+{"id":"mc:Monaco","name":"Monaco","countryCode":"MC","center":[43.7374,7.4224],"bounds":[43.721,7.4064,43.7565,7.4497]},
 {"id":"ca:on:Toronto","name":"Toronto, ON","countryCode":"CA","center":[43.6826,-79.387],"bounds":[43.5836,-79.6097,43.8171,-79.117]},
 {"id":"ca:qc:Québec","name":"Québec, QC","countryCode":"CA","center":[46.8123,-71.2434],"bounds":[46.743,-71.3751,46.8966,-71.1378]},
 {"id":"ca:bc:Burnaby","name":"Burnaby, BC","countryCode":"CA","center":[49.2488,-122.9805],"bounds":[49.20353,-123.02364,49.25329,-122.93162]},
@@ -6387,6 +6404,7 @@
 {"id":"si:Medvode","name":"Medvode","countryCode":"SI","center":[46.1409,14.408],"bounds":[46.0893,14.3694,46.1558,14.4392]},
 {"id":"si:Nova Gorica","name":"Nova Gorica","countryCode":"SI","center":[45.9575,13.6458],"bounds":[45.9239,13.6284,45.9793,13.6946]},
 {"id":"si:Zagorje ob Savi","name":"Zagorje ob Savi","countryCode":"SI","center":[46.1388,14.9904],"bounds":[46.1162,14.9227,46.1582,15.0123]},
+{"id":"si:Maribor","name":"Maribor","countryCode":"SI","center":[46.5539,15.6451],"bounds":[46.5228,15.6144,46.5712,15.6799]},
 {"id":"ie:Dublin","name":"Dublin","countryCode":"IE","center":[53.3498,-6.2603],"bounds":[53.24,-6.45,53.48,-6.04]},
 {"id":"ie:Castlebar","name":"Castlebar","countryCode":"IE","center":[53.855,-9.298],"bounds":[53.78122,-9.57266,53.88786,-9.1975]},
 {"id":"ba:Zenica","name":"Zenica","countryCode":"BA","center":[44.2013,17.9119],"bounds":[44.188,17.8935,44.2152,17.9485]},
@@ -6595,6 +6613,10 @@
   "us": [
    39.5,
    -98.6
+  ],
+  "mc": [
+   43.7374,
+   7.4224
   ],
   "ca": [
    51.1,
@@ -6983,7 +7005,7 @@
    "url": "https://whitebikes.info/"
   },
   {
-   "title": "SI: BicikeLJ, JCDecaux · Open Licence",
+   "title": "SI: BicikeLJ and MBajk, JCDecaux · Open Licence",
    "url": "https://developer.jcdecaux.com/files/Open-Licence-fr.pdf"
   },
   {

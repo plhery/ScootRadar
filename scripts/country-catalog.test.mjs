@@ -124,7 +124,7 @@ describe('the countries of data/countries.json', () => {
       'CH/FR/DE/IT/BE/UK/PT/ES/SE/PL/FI/UA/TR: OpenStreetMap boundaries · ODbL',
       // Ireland's, since Lime's e-bikes in Castlebar (30 November 2026).
       'LT: Cyclocity Vilnius, JCDecaux · Open Licence', 'SK: WhiteBikes, Cyklokoalícia',
-      'SI: BicikeLJ, JCDecaux · Open Licence',
+      'SI: BicikeLJ and MBajk, JCDecaux · Open Licence',
       'DE/BE/PT/IS/SE/LV/PL/CY/UA/RO/EE/LT/SK/BG/MD/SI/IE: Bolt map', 'CH/FR/DE/AT/IT/BE/NO/UK/PT/ES/DK/SE/PL/HU/GR/RO/CZ/IE: Lime map',
       'IE: Bleeper, Dublin City Council (Smart Dublin)',
       'IE: Moby, Dublin City Council (Smart Dublin)',

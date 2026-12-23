@@ -966,7 +966,7 @@
     "bikesOnly": true,
     "systemIds": { "prefixes": ["bcycle"] },
     "app": { "link": "https://revolutionbts.com/bcycle-app/", "appStoreId": 371185597, "googlePlayId": "com.bcycle" },
-    "rental": { "schemes": [], "hosts": [], "note": "BCycle's app rents the docked bikes of some twenty American towns, each under its own name: Pacers Bikeshare in Indianapolis, the first on the map. Those with an app or a name of their own keep it (Indego, Metro Bike Share, Bublr Bikes). BCycle's owner is called Revolution since 23 June 2026; its app keeps its name and its store pages. The feeds (GBFS 1.1, gbfs.bcycle.com, one a town) link each station on www.bcycle.com/applink, which redirects to a page on revolutionbts.com, as Bublr's do: no link is taken, and Open in opens the app's store page. Its black is its icon's." }
+    "rental": { "schemes": [], "hosts": [], "note": "BCycle's app rents the docked bikes of some twenty American towns, each under its own name: Pacers Bikeshare in Indianapolis, the first on the map, GREENbike in Salt Lake City and Ogden, and Boulder BCycle. Those with an app or a name of their own keep it (Indego, Metro Bike Share, Bublr Bikes). BCycle's owner is called Revolution since 23 June 2026; its app keeps its name and its store pages. The feeds (GBFS 1.1, gbfs.bcycle.com, one a town) link each station on www.bcycle.com/applink, which redirects to a page on revolutionbts.com, as Bublr's do: no link is taken, and Open in opens the app's store page. Its black is its icon's." }
   },
   {
     "key": "lastenvelo",
@@ -1183,5 +1183,45 @@
     "bikesOnly": true,
     "systemIds": { "prefixes": ["velo_star"] },
     "site": "https://www.star.fr/"
+  },
+  {
+    "key": "sobi_hamilton",
+    "name": "Hamilton Bike Share",
+    "color": "#1272c8",
+    "initial": "Hm",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["sobi_hamilton"] },
+    "app": { "link": "https://hamiltonbikeshare.ca/", "appStoreId": 641497286, "googlePlayId": "com.socialbicycles.app" },
+    "rental": { "schemes": [], "hosts": [], "note": "Hamilton Bike Share, once SoBi Hamilton, is the bike share of Hamilton, Ontario, on Social Bicycles's system, whose app rents it. Its feed (GBFS 1.0, hamilton.socialbicycles.com) counts the bikes of each station and lists those locked elsewhere, which rent too (untypedFreeBikes), and links neither: Open in opens the app's store page. Its blue is its app icon's own (4.9 to 1)." }
+  },
+  {
+    "key": "mbajk",
+    "name": "MBajk",
+    "color": "#dc2f33",
+    "initial": "Mj",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["mbajk"] },
+    "app": { "link": "https://www.mbajk.si/", "appStoreId": 1589937555, "googlePlayId": "com.jcdecaux.vls.maribor" },
+    "rental": { "schemes": [], "hosts": [], "note": "MBajk is Maribor's docked bike share, JCDecaux's as Ljubljana's BicikeLJ, with an app of its own. Its feed (GBFS 3.0, api.cyclocity.fr/contracts/maribor) lists no bike and links no station: Open in opens the app's store page. Its red is its icon's, darkened for white text (4.7 to 1)." }
+  },
+  {
+    "key": "pogoh",
+    "name": "POGOH",
+    "color": "#00416b",
+    "initial": "Pg",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["pogoh"] },
+    "app": { "link": "https://pogoh.com/", "appStoreId": 557237724, "googlePlayId": "pbsc.bikes" },
+    "rental": { "schemes": [], "hosts": [], "note": "POGOH is Bike Share Pittsburgh's docked bike share, on PBSC's system, whose app its site links. Its feed (GBFS 3.0, pittsburgh.publicbikesystem.net) lists no bike and links no station: Open in opens the app's store page. Its blue is its logo's own (10.7 to 1)." }
+  },
+  {
+    "key": "monabike",
+    "name": "MonaBike",
+    "color": "#607e28",
+    "initial": "Mk",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["monabike"] },
+    "app": { "link": "https://monabike.mc/", "appStoreId": 1542802881, "googlePlayId": "group.flowbird.monaco" },
+    "rental": { "schemes": [], "hosts": [], "note": "MonaBike is Monaco's docked e-bike share, run by its bus company, the CAM, on PBSC's system. Monapass, Monaco's own transport app, rents it, as PBSC's does. Its feed (GBFS 3.0, monaco.publicbikesystem.net) lists no bike and links no station: Open in opens the app's store page. Its green is its logo's #94C23D, darkened for white text (4.7 to 1)." }
   }
 ]

@@ -22,6 +22,7 @@ import finnishCatalog from '../../data/finnish-scooter-feeds.json';
 import croatianCatalog from '../../data/croatian-scooter-feeds.json';
 import ukrainianCatalog from '../../data/ukrainian-scooter-feeds.json';
 import americanCatalog from '../../data/american-scooter-feeds.json';
+import monegasqueCatalog from '../../data/monegasque-scooter-feeds.json';
 import canadianCatalog from '../../data/canadian-scooter-feeds.json';
 import emiratiCatalog from '../../data/emirati-scooter-feeds.json';
 import saudiCatalog from '../../data/saudi-scooter-feeds.json';
@@ -87,6 +88,7 @@ export const CATALOG_SYSTEMS = [
   ...croatianCatalog.systems.map(system => ({ ...system, country: 'HR' as const })),
   ...ukrainianCatalog.systems.map(system => ({ ...system, country: 'UA' as const })),
   ...americanCatalog.systems.map(system => ({ ...system, country: 'US' as const })),
+  ...monegasqueCatalog.systems.map(system => ({ ...system, country: 'MC' as const })),
   ...canadianCatalog.systems.map(system => ({ ...system, country: 'CA' as const })),
   ...emiratiCatalog.systems.map(system => ({ ...system, country: 'AE' as const })),
   ...saudiCatalog.systems.map(system => ({ ...system, country: 'SA' as const })),

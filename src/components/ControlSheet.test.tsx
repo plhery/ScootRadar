@@ -849,7 +849,7 @@ describe('ControlSheet settings', () => {
       'CH/FR/DE/IT/BE/UK/PT/ES/SE/PL/FI/UA/US/CA/IL/NZ/AU/TR/KR: OpenStreetMap boundaries · ODbL',
       'LT: Cyclocity Vilnius, JCDecaux · Open Licence',
       'SK: WhiteBikes, Cyklokoalícia',
-      'SI: BicikeLJ, JCDecaux · Open Licence',
+      'SI: BicikeLJ and MBajk, JCDecaux · Open Licence',
       'DE/BE/PT/IS/SE/LV/PL/CY/UA/KZ/RO/EE/LT/SK/BG/MD/SI/IE: Bolt map',
       'CH/FR/DE/AT/IT/BE/NO/UK/PT/ES/DK/SE/PL/HU/GR/US/CA/AE/IL/NZ/JP/CL/MX/RO/CZ/QA/AU/IE: Lime map',
       'IE: Bleeper, Dublin City Council (Smart Dublin)',

@@ -129,6 +129,10 @@ const PROVIDER_DEFINITIONS = {
   tanlib: { name: "Vélo Tanlib", color: "#3d7a9b", initial: "Tn", app: { link: "https://tanlib.ecovelo.mobi/", appStoreId: 1494721907 }, bikesOnly: true },
   velonecy: { name: "Vélonecy", color: "#677c25", initial: "Vy", app: { link: "https://mobilites.grandannecy.fr/velonecy-60-minutes", appStoreId: 1566378223 }, bikesOnly: true },
   velo_star: { name: "LE vélo STAR", color: "#002856", initial: "St", site: "https://www.star.fr/", bikesOnly: true },
+  sobi_hamilton: { name: "Hamilton Bike Share", color: "#1272c8", initial: "Hm", app: { link: "https://hamiltonbikeshare.ca/", appStoreId: 641497286 }, bikesOnly: true },
+  mbajk: { name: "MBajk", color: "#dc2f33", initial: "Mj", app: { link: "https://www.mbajk.si/", appStoreId: 1589937555 }, bikesOnly: true },
+  pogoh: { name: "POGOH", color: "#00416b", initial: "Pg", app: { link: "https://pogoh.com/", appStoreId: 557237724 }, bikesOnly: true },
+  monabike: { name: "MonaBike", color: "#607e28", initial: "Mk", app: { link: "https://monabike.mc/", appStoreId: 1542802881 }, bikesOnly: true },
 } as const;
 
 export type ProviderKey = keyof typeof PROVIDER_DEFINITIONS;
@@ -151,6 +155,7 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   ride_mobility: {"prefixes":["ride_mobility"]},
   oslo_bysykkel: {"prefixes":["oslo_bysykkel"]},
   malmo_by_bike: {"prefixes":["malmo_by_bike"]},
+  sobi_hamilton: {"prefixes":["sobi_hamilton"]},
   hellocycling: {"prefixes":["hellocycling"]},
   velotoulouse: {"prefixes":["velotoulouse"]},
   mibicitubici: {"prefixes":["mibicitubici"]},
@@ -187,6 +192,7 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   bicikelj: {"prefixes":["bicikelj"]},
   velivert: {"prefixes":["velivert"]},
   velonecy: {"prefixes":["velonecy"]},
+  monabike: {"prefixes":["monabike"]},
   elerent: {"prefixes":["elerent"]},
   whoosh: {"prefixes":["whoosh_"]},
   alpaca: {"prefixes":["alpaca_"]},
@@ -236,6 +242,8 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   veloh: {"prefixes":["veloh"]},
   bublr: {"prefixes":["bublr"]},
   dbizi: {"prefixes":["dbizi"]},
+  mbajk: {"prefixes":["mbajk"]},
+  pogoh: {"prefixes":["pogoh"]},
   bolt: {"prefixes":["bolt"]},
   bird: {"prefixes":["bird"]},
   dott: {"prefixes":["dott"]},
@@ -603,11 +611,11 @@ export const RENTAL_LINK_POLICIES: Record<string, RentalLinkPolicy> = {
   // icon's, darkened to read under white initials (4.7 to 1), and its initials are My, as Mo is Mobi's.
   moby: { schemes: [], httpsHosts: ["moby-move.app.link"] },
   // BCycle's app rents the docked bikes of some twenty American towns, each under its own name: Pacers Bikeshare in
-  // Indianapolis, the first on the map. Those with an app or a name of their own keep it (Indego, Metro Bike Share,
-  // Bublr Bikes). BCycle's owner is called Revolution since 23 June 2026; its app keeps its name and its store pages.
-  // The feeds (GBFS 1.1, gbfs.bcycle.com, one a town) link each station on www.bcycle.com/applink, which redirects to a
-  // page on revolutionbts.com, as Bublr's do: no link is taken, and Open in opens the app's store page. Its black is
-  // its icon's.
+  // Indianapolis, the first on the map, GREENbike in Salt Lake City and Ogden, and Boulder BCycle. Those with an app or
+  // a name of their own keep it (Indego, Metro Bike Share, Bublr Bikes). BCycle's owner is called Revolution since 23
+  // June 2026; its app keeps its name and its store pages. The feeds (GBFS 1.1, gbfs.bcycle.com, one a town) link each
+  // station on www.bcycle.com/applink, which redirects to a page on revolutionbts.com, as Bublr's do: no link is taken,
+  // and Open in opens the app's store page. Its black is its icon's.
   bcycle: { schemes: [], httpsHosts: [] },
   // Trondheim Bysykkel, Trondheim's docked bike share, is UIP Bauer Media Outdoor Norge's on Urban Sharing's system, as
   // Oslo Bysykkel, with an app of its own. Its feed (GBFS 2.3, gbfs.urbansharing.com/trondheimbysykkel.no) lists no
@@ -693,4 +701,22 @@ export const RENTAL_LINK_POLICIES: Record<string, RentalLinkPolicy> = {
   // in opens the app's store page. A bike at no station is left out. Its green is its icon's, darkened for white text
   // (4.7 to 1).
   velonecy: { schemes: [], httpsHosts: [] },
+  // Hamilton Bike Share, once SoBi Hamilton, is the bike share of Hamilton, Ontario, on Social Bicycles's system, whose
+  // app rents it. Its feed (GBFS 1.0, hamilton.socialbicycles.com) counts the bikes of each station and lists those
+  // locked elsewhere, which rent too (untypedFreeBikes), and links neither: Open in opens the app's store page. Its
+  // blue is its app icon's own (4.9 to 1).
+  sobi_hamilton: { schemes: [], httpsHosts: [] },
+  // MBajk is Maribor's docked bike share, JCDecaux's as Ljubljana's BicikeLJ, with an app of its own. Its feed (GBFS
+  // 3.0, api.cyclocity.fr/contracts/maribor) lists no bike and links no station: Open in opens the app's store page.
+  // Its red is its icon's, darkened for white text (4.7 to 1).
+  mbajk: { schemes: [], httpsHosts: [] },
+  // POGOH is Bike Share Pittsburgh's docked bike share, on PBSC's system, whose app its site links. Its feed (GBFS 3.0,
+  // pittsburgh.publicbikesystem.net) lists no bike and links no station: Open in opens the app's store page. Its blue
+  // is its logo's own (10.7 to 1).
+  pogoh: { schemes: [], httpsHosts: [] },
+  // MonaBike is Monaco's docked e-bike share, run by its bus company, the CAM, on PBSC's system. Monapass, Monaco's own
+  // transport app, rents it, as PBSC's does. Its feed (GBFS 3.0, monaco.publicbikesystem.net) lists no bike and links
+  // no station: Open in opens the app's store page. Its green is its logo's #94C23D, darkened for white text (4.7 to
+  // 1).
+  monabike: { schemes: [], httpsHosts: [] },
 };

@@ -20,7 +20,9 @@ Requests are map requests of the week to 23 December.
   Porto Alegre, Tembici in Curitiba and Brasília (docs/bikes-catalog-plan.md, "Then: the large shares of Desk [812]").
 - Of wave 2, on the map since the same day (the same section): levélo, BA Ecobici, Bizi, AAR Bike, Bilbaobizi,
   Kolumbus Bysykkel, BicikeLJ, BIKI, àVélo, Mi bici tu bici, Vilvolt, Vélivert,
-  C.vélo, BiciCoruña, Dbizi, Vélo Tanlib, LE vélo STAR and Vélonecy. Vel'in (Calais) stays out: its feed counts no bikes.
+  C.vélo, BiciCoruña, Dbizi, Vélo Tanlib, LE vélo STAR, Vélonecy,
+  Hamilton Bike Share, MBajk, POGOH, MonaBike and BCycle in Salt Lake City and Boulder. Vel'in (Calais) stays out: its
+  feed counts no bikes. That is wave 2 but YouBike.
 - To do for each at its switch-on: the note of its row, its stations' links (does one open the app?), a live read
   through our reader, its line in DATA_SOURCES.md, a credit where the licence asks for one, its row in the panel "Rental
   taps by new brand". The colours are the icons' or logos', darkened where white initials would not read (4.6 to 1).

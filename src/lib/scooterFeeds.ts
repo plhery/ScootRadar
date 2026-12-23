@@ -26,7 +26,7 @@ import { gbfsVehicleKind, isElectricScooter, type GbfsVehicleType } from '@/lib/
 import { isBike, wantsKind, type VehicleKind } from '@/lib/vehicleKinds';
 import { stationPlaces, type StationInformation, type StationPlace, type StationStatus } from '@/lib/bikeStations';
 import {
-  DOCKED_BIKE_TYPES, STATION_MAX_SCOOTERS, dockedStatusTime, dockedVehicles, validateDockedStations, withStringIds,
+  DOCKED_BIKE_TYPE, DOCKED_BIKE_TYPES, STATION_MAX_SCOOTERS, dockedStatusTime, dockedVehicles, validateDockedStations, withStringIds,
   type DockedStationInformation, type DockedStationStatus,
 } from '@/lib/dockedBikes';
 import { bikePointStations, bikePointTime, validateBikePoints } from '@/lib/tflBikePoint';
@@ -509,6 +509,10 @@ export const HOST_TIMEOUTS_MS: Record<string, number> = {
   'data.lime.bike': 40_000,
 };
 
+// Social Bicycles's server for Hamilton Bike Share had a clock 34 minutes slow on 23 December 2026: its Date header was
+// late by as much as its documents' last_updated, while its counts, renewed every 2 to 4 minutes, were of the moment.
+export const HOSTS_WITH_A_WRONG_CLOCK: ReadonlySet<string> = new Set(['hamilton.socialbicycles.com']);
+
 export async function fetchJson<T>(
   url: string,
   options: { authenticated?: boolean; revalidate: number; validate?: (value: unknown) => void; maxAgeSeconds?: number }
@@ -531,6 +535,7 @@ export async function fetchJson<T>(
       : METADATA_STALE_IF_ERROR_SECONDS,
     timeoutMs: HOST_TIMEOUTS_MS[host] ?? FETCH_TIMEOUT_MS,
     maxAgeSeconds: options.maxAgeSeconds,
+    clockFromDate: HOSTS_WITH_A_WRONG_CLOCK.has(host),
   });
 }
 
@@ -1578,7 +1583,8 @@ async function fetchRegionalSystemFeeds(
   }
 
   // HSL's depot bikes, listed at no station, are not to rent (stationedBikesOnly).
-  const listed = (status ? rawVehicles(status.data) : []).filter(raw => !system.stationedBikesOnly || raw.station_id);
+  const listed = (status ? rawVehicles(status.data) : []).filter(raw => !system.stationedBikesOnly || raw.station_id)
+    .map(raw => system.untypedFreeBikes ? { ...raw, vehicle_type_id: raw.vehicle_type_id ?? DOCKED_BIKE_TYPE } : raw);
   const raw = docked ? [...listed, ...docked.vehicles] : listed;
   const strayIds = strayVehicleIds(system, raw);
   const places = docked?.places ?? stations;

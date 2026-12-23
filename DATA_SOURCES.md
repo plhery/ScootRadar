@@ -3229,6 +3229,12 @@ bikes alone, with no scooter, BA Ecobici's in Buenos Aires
 (`mibicitubici_ar_rosario`), on the map since 23 December 2026. See the next
 section for their feeds and licences.
 
+## Monaco
+
+The reviewed catalog lives in `data/monegasque-scooter-feeds.json`: one feed of
+bikes alone, with no scooter, MonaBike's (`monabike_mc_monaco`), on the map
+since 23 December 2026. See the next section for its feed.
+
 ## The large bike shares of December 2026
 
 On 23 December 2026 the user had the bike shares of 400 bikes or more that the
@@ -3259,3 +3265,8 @@ named as the source, and its feed is taken out if it asks. See
 | Vélo Tanlib, Niort | `api.gbfs.v3.0.ecovelo.mobi` (Ecovélo), GBFS 3.0 | Licence Ouverte 2.0 on [transport.data.gouv.fr](https://transport.data.gouv.fr/datasets/stations-velos-en-libre-service-tanlib-flux-en-temps-reel), by the Tanlib network; credited and linked |
 | LE vélo STAR, Rennes | `eu.ftp.opendatasoft.com/star`, GBFS 1.0 | ODbL on [transport.data.gouv.fr](https://transport.data.gouv.fr/datasets/velo-en-libre-service-du-star-au-standard-gbfs), by STAR; credited and linked |
 | Vélonecy, Annecy | `gbfs.partners.fifteen.eu` (Fifteen), GBFS 3.0 | ODbL in the feed, Licence Ouverte 2.0 on [transport.data.gouv.fr](https://transport.data.gouv.fr/datasets/stations-velonecy-60-min-gbfs): the stricter is kept to; credited and linked |
+| Hamilton Bike Share, Hamilton (Ontario) | `hamilton.socialbicycles.com` (Social Bicycles), GBFS 1.0 | None stated; the city's open data portal refused our read. The share is named. Its server's clock was 34 minutes slow on 23 December 2026, its Date header as its documents: their times are read by ours (`HOSTS_WITH_A_WRONG_CLOCK`, src/lib/scooterFeeds.ts) |
+| MBajk, Maribor | `api.cyclocity.fr` (JCDecaux), GBFS 3.0 | Licence Ouverte 1.0, as BicikeLJ's; credited and linked |
+| POGOH, Pittsburgh | `pittsburgh.publicbikesystem.net` (PBSC), GBFS 3.0 | None stated for the feed. Bike Share Pittsburgh is named |
+| BCycle, in Salt Lake City and Ogden (GREENbike) and in Boulder, Longmont and Superior (Boulder BCycle) | `gbfs.bcycle.com`, GBFS 1.1 | None stated, as Indianapolis's |
+| MonaBike, Monaco | `monaco.publicbikesystem.net` (PBSC), GBFS 3.0 | None stated by the feed. Monaco's data portal keeps its own tables of the stations restricted: they are not used. The Compagnie des Autobus de Monaco, which runs it, is named |

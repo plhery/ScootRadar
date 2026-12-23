@@ -130,6 +130,8 @@ export interface UpstreamJsonOptions {
    * pricing plans when a scooter names a plan they don't list. It keeps its usual freshness after.
    */
   maxAgeSeconds?: number;
+  /** The host's clock is wrong: its document's last_updated is moved by as much as its Date header is off (byOurClock). */
+  clockFromDate?: boolean;
 }
 
 /** A status document, kept a minute or less, holds the vehicles or the parking; metadata is kept longer. */
@@ -143,6 +145,17 @@ function lastUpdated(data: unknown) {
   const value = (data as { last_updated?: unknown } | null)?.last_updated;
   const at = typeof value === 'number' ? value * 1000 : typeof value === 'string' ? Date.parse(value) : NaN;
   return Number.isFinite(at) ? at : undefined;
+}
+
+/**
+ * A document of a host whose clock is wrong, its last_updated told by ours: moved by as much as the host's own time of
+ * the answer, its Date header and the seconds a CDN has kept it since (Age), is off. As it is without either time.
+ */
+export function byOurClock<T>(data: T, headers: Headers, now: number): T {
+  const updatedAt = lastUpdated(data);
+  const hostNow = Date.parse(headers.get('date') ?? '') + (Number(headers.get('age')) || 0) * 1000;
+  if (updatedAt === undefined || !Number.isFinite(hostNow)) return data;
+  return { ...data, last_updated: Math.round((updatedAt + now - hostNow) / 1000) };
 }
 
 interface UpstreamJsonCacheOptions {
@@ -322,6 +335,10 @@ export class UpstreamJsonCache {
           text = await response.text();
           if (text.trim() === '') throw new UpstreamEmptyDocumentError(response.status, new URL(url).hostname);
           data = JSON.parse(text) as T;
+          if (options.clockFromDate) {
+            data = byOurClock(data, response.headers, this.now());
+            text = JSON.stringify(data);
+          }
           break;
         } catch (error) {
           if (cutRetried || !cutOff(error)) throw error;

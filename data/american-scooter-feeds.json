@@ -3918,6 +3918,145 @@
       "dockedBikes": true
     },
     {
+      "id": "pogoh_us_pittsburgh",
+      "country": "US",
+      "provider": "pogoh",
+      "city": "Pittsburgh",
+      "region": "PA",
+      "timeZone": "America/New_York",
+      "center": [
+        40.4406,
+        -79.9959
+      ],
+      "bounds": {
+        "south": 40.409,
+        "north": 40.4848,
+        "west": -80.0239,
+        "east": -79.8827
+      },
+      "discoveryUrl": "https://pittsburgh.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json",
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
+      "id": "bcycle_us_salt_lake_city",
+      "country": "US",
+      "provider": "bcycle",
+      "city": "Salt Lake City",
+      "region": "UT",
+      "timeZone": "America/Denver",
+      "center": [
+        40.7608,
+        -111.891
+      ],
+      "bounds": {
+        "south": 40.7189,
+        "north": 41.2411,
+        "west": -111.9862,
+        "east": -111.8508
+      },
+      "areas": [
+        {
+          "city": "Salt Lake City",
+          "region": "UT",
+          "center": [
+            40.7608,
+            -111.891
+          ],
+          "bounds": {
+            "south": 40.7189,
+            "north": 40.7911,
+            "west": -111.9317,
+            "east": -111.8508
+          }
+        },
+        {
+          "city": "Ogden",
+          "region": "UT",
+          "center": [
+            41.2226,
+            -111.97166
+          ],
+          "bounds": {
+            "south": 41.21,
+            "north": 41.2411,
+            "west": -111.9862,
+            "east": -111.948
+          }
+        }
+      ],
+      "discoveryUrl": "https://gbfs.bcycle.com/bcycle_greenbikeslc/gbfs.json",
+      "bikesOnly": true,
+      "feedBaseUrl": "https://gbfs.bcycle.com/1/bcycle_greenbikeslc/",
+      "dockedBikes": true
+    },
+    {
+      "id": "bcycle_us_boulder",
+      "country": "US",
+      "provider": "bcycle",
+      "city": "Boulder",
+      "region": "CO",
+      "timeZone": "America/Denver",
+      "center": [
+        40.01499,
+        -105.27055
+      ],
+      "bounds": {
+        "south": 39.9252,
+        "north": 40.1767,
+        "west": -105.3008,
+        "east": -105.0918
+      },
+      "areas": [
+        {
+          "city": "Boulder",
+          "region": "CO",
+          "center": [
+            40.01499,
+            -105.27055
+          ],
+          "bounds": {
+            "south": 39.9847,
+            "north": 40.0409,
+            "west": -105.3008,
+            "east": -105.2129
+          }
+        },
+        {
+          "city": "Longmont",
+          "region": "CO",
+          "center": [
+            40.1672,
+            -105.1019
+          ],
+          "bounds": {
+            "south": 40.1417,
+            "north": 40.1767,
+            "west": -105.1356,
+            "east": -105.0918
+          }
+        },
+        {
+          "city": "Superior",
+          "region": "CO",
+          "center": [
+            39.9528,
+            -105.1686
+          ],
+          "bounds": {
+            "south": 39.9252,
+            "north": 39.9594,
+            "west": -105.1787,
+            "east": -105.1454
+          }
+        }
+      ],
+      "discoveryUrl": "https://gbfs.bcycle.com/bcycle_boulder/gbfs.json",
+      "bikesOnly": true,
+      "feedBaseUrl": "https://gbfs.bcycle.com/1/bcycle_boulder/",
+      "dockedBikes": true
+    },
+    {
       "id": "lime_us_app_cincinnati",
       "provider": "lime",
       "city": "Cincinnati",

@@ -913,6 +913,28 @@
       }
     },
     {
+      "id": "sobi_hamilton_ca_hamilton",
+      "country": "CA",
+      "provider": "sobi_hamilton",
+      "city": "Hamilton",
+      "region": "ON",
+      "timeZone": "America/Toronto",
+      "center": [
+        43.2578,
+        -79.871
+      ],
+      "bounds": {
+        "south": 43.2306,
+        "north": 43.294,
+        "west": -79.9599,
+        "east": -79.804
+      },
+      "discoveryUrl": "https://hamilton.socialbicycles.com/opendata/gbfs.json",
+      "bikesOnly": true,
+      "dockedBikes": true,
+      "untypedFreeBikes": true
+    },
+    {
       "id": "lime_ca_app_burnaby",
       "provider": "lime",
       "city": "Burnaby",

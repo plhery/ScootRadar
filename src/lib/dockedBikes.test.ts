@@ -244,6 +244,26 @@ describe('a docked bike share', () => {
     }
   });
 
+  it('reads Hamilton\'s by its server\'s slow clock, with its untyped bikes locked away from the stations', async () => {
+    const hamilton = REGIONAL_BIKE_SYSTEMS.find(system => system.id === 'sobi_hamilton_ca_hamilton')!;
+    expect(hamilton).toMatchObject({ country: 'CA', bikesOnly: true, dockedBikes: true, untypedFreeBikes: true });
+    const root = hamilton.discoveryUrl.replace(/gbfs\.json$/, '');
+    const slow = seconds() - 34 * 60;
+    const documents: Record<string, unknown> = {
+      gbfs: { en: { feeds: ['station_information', 'station_status', 'free_bike_status'].map(name => ({ name, url: `${root}${name}.json` })) } },
+      station_information: { stations: [{ station_id: 'hub_435', name: 'Gore Park', lat: 43.25632, lon: -79.86867 }] },
+      station_status: { stations: [{ station_id: 'hub_435', num_bikes_available: 2, num_docks_available: 12, is_installed: 1, is_renting: 1, is_returning: 1 }] },
+      free_bike_status: { bikes: [{ bike_id: 'bike_3194', lat: 43.24822, lon: -79.89253, is_reserved: 0, is_disabled: 0 }] },
+    };
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => new Response(
+      JSON.stringify({ last_updated: slow - 60, ttl: 60, data: documents[url.slice(root.length).replace('.json', '')] }),
+      { headers: { date: new Date(slow * 1000).toUTCString() } })));
+    const collected = await independentCollectableFeeds()
+      .find(definition => definition.id === `${regionalSource(hamilton)}:${hamilton.id}`)!.collect();
+    expect(collected.vehicles.map(vehicle => [vehicle.vehicle_type, vehicle.station_id])).toEqual([
+      ['bike', undefined], ['bike', 'sobi_hamilton_ca_hamilton:hub_435'], ['bike', 'sobi_hamilton_ca_hamilton:hub_435']]);
+  });
+
   it('keeps its stations in a town inside its areas that has an outline and only other operators\' scooters', () => {
     const share = (id: string) => REGIONAL_BIKE_SYSTEMS.find(system => system.id === id)!;
     // V'lille's in Villeneuve-d'Ascq, Tourcoing, Croix, Wasquehal and Hem; Metro Bike Share's in Santa Monica.

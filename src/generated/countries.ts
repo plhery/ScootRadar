@@ -3,11 +3,11 @@
 // countries' names or credits don't load every city.
 
 /** Every country with scooter data, in the order of data/countries.json. */
-export const COUNTRY_CODES = ["CH", "FR", "DE", "AT", "IT", "BE", "NO", "GB", "PT", "ES", "IS", "DK", "SE", "LV", "PL", "HU", "GR", "CY", "FI", "HR", "UA", "US", "CA", "AE", "SA", "IL", "NZ", "CR", "BQ", "JP", "BR", "CL", "MX", "KZ", "UZ", "AZ", "GE", "CO", "BY", "ZA", "RO", "CZ", "QA", "AU", "TR", "MY", "KR", "EE", "LT", "SK", "BG", "MD", "SI", "IE", "MK", "BA", "XK", "BH", "DO", "NL", "LU", "AR"] as const;
+export const COUNTRY_CODES = ["CH", "FR", "DE", "AT", "IT", "BE", "NO", "GB", "PT", "ES", "IS", "DK", "SE", "LV", "PL", "HU", "GR", "CY", "FI", "HR", "UA", "US", "MC", "CA", "AE", "SA", "IL", "NZ", "CR", "BQ", "JP", "BR", "CL", "MX", "KZ", "UZ", "AZ", "GE", "CO", "BY", "ZA", "RO", "CZ", "QA", "AU", "TR", "MY", "KR", "EE", "LT", "SK", "BG", "MD", "SI", "IE", "MK", "BA", "XK", "BH", "DO", "NL", "LU", "AR"] as const;
 export type CountryCode = typeof COUNTRY_CODES[number];
 
 /** The countries with a catalog, data/<adjective>-scooter-feeds.json: all, Switzerland's only for its app maps. */
-export type CatalogCountry = 'CH' | 'FR' | 'DE' | 'AT' | 'IT' | 'BE' | 'NO' | 'GB' | 'PT' | 'ES' | 'IS' | 'DK' | 'SE' | 'LV' | 'PL' | 'HU' | 'GR' | 'CY' | 'FI' | 'HR' | 'UA' | 'US' | 'CA' | 'AE' | 'SA' | 'IL' | 'NZ' | 'CR' | 'BQ' | 'JP' | 'BR' | 'CL' | 'MX' | 'KZ' | 'UZ' | 'AZ' | 'GE' | 'CO' | 'BY' | 'ZA' | 'RO' | 'CZ' | 'QA' | 'AU' | 'TR' | 'MY' | 'KR' | 'EE' | 'LT' | 'SK' | 'BG' | 'MD' | 'SI' | 'IE' | 'MK' | 'BA' | 'XK' | 'BH' | 'DO' | 'NL' | 'LU' | 'AR';
+export type CatalogCountry = 'CH' | 'FR' | 'DE' | 'AT' | 'IT' | 'BE' | 'NO' | 'GB' | 'PT' | 'ES' | 'IS' | 'DK' | 'SE' | 'LV' | 'PL' | 'HU' | 'GR' | 'CY' | 'FI' | 'HR' | 'UA' | 'US' | 'MC' | 'CA' | 'AE' | 'SA' | 'IL' | 'NZ' | 'CR' | 'BQ' | 'JP' | 'BR' | 'CL' | 'MX' | 'KZ' | 'UZ' | 'AZ' | 'GE' | 'CO' | 'BY' | 'ZA' | 'RO' | 'CZ' | 'QA' | 'AU' | 'TR' | 'MY' | 'KR' | 'EE' | 'LT' | 'SK' | 'BG' | 'MD' | 'SI' | 'IE' | 'MK' | 'BA' | 'XK' | 'BH' | 'DO' | 'NL' | 'LU' | 'AR';
 
 export type CountryNameLanguage = 'en' | 'de' | 'fr' | 'it' | 'nl' | 'nb' | 'pt' | 'es' | 'is';
 
@@ -37,6 +37,7 @@ export const COUNTRY_SOURCES = {
   HR: 'croatia',
   UA: 'ukraine',
   US: 'us',
+  MC: 'monaco',
   CA: 'canada',
   AE: 'emirates',
   SA: 'saudiarabia',
@@ -102,6 +103,7 @@ export const COUNTRY_CONTINENTS: Record<CountryCode, Continent> = {
   HR: 'europe',
   UA: 'europe',
   US: 'north-america',
+  MC: 'europe',
   CA: 'north-america',
   AE: 'asia',
   SA: 'asia',
@@ -175,6 +177,7 @@ export const COUNTRY_NAMES: Record<CountryCode, Readonly<Record<CountryNameLangu
   HR: { en: "Croatia", de: "Kroatien", fr: "Croatie", it: "Croazia", nl: "Kroatië", nb: "Kroatia", pt: "Croácia", es: "Croacia", is: "Króatía" },
   UA: { en: "Ukraine", de: "Ukraine", fr: "Ukraine", it: "Ucraina", nl: "Oekraïne", nb: "Ukraina", pt: "Ucrânia", es: "Ucrania", is: "Úkraína" },
   US: { en: "United States", de: "Vereinigte Staaten", fr: "États-Unis", it: "Stati Uniti", nl: "Verenigde Staten", nb: "USA", pt: "Estados Unidos", es: "Estados Unidos", is: "Bandaríkin" },
+  MC: { en: "Monaco", de: "Monaco", fr: "Monaco", it: "Monaco", nl: "Monaco", nb: "Monaco", pt: "Mónaco", es: "Mónaco", is: "Mónakó" },
   CA: { en: "Canada", de: "Kanada", fr: "Canada", it: "Canada", nl: "Canada", nb: "Canada", pt: "Canadá", es: "Canadá", is: "Kanada" },
   AE: { en: "United Arab Emirates", de: "Vereinigte Arabische Emirate", fr: "Émirats arabes unis", it: "Emirati Arabi Uniti", nl: "Verenigde Arabische Emiraten", nb: "De forente arabiske emirater", pt: "Emirados Árabes Unidos", es: "Emiratos Árabes Unidos", is: "Sameinuðu arabísku furstadæmin" },
   SA: { en: "Saudi Arabia", de: "Saudi-Arabien", fr: "Arabie saoudite", it: "Arabia Saudita", nl: "Saoedi-Arabië", nb: "Saudi-Arabia", pt: "Arábia Saudita", es: "Arabia Saudí", is: "Sádi-Arabía" },
@@ -241,6 +244,7 @@ export const ICELANDIC_COUNTRY_NAMES: Record<CountryCode, string> = {
   HR: "Króatía",
   UA: "Úkraína",
   US: "Bandaríkin",
+  MC: "Mónakó",
   CA: "Kanada",
   AE: "Sameinuðu arabísku furstadæmin",
   SA: "Sádi-Arabía",
@@ -307,6 +311,7 @@ export const COUNTRY_SEARCH_WORDS: Record<CountryCode, readonly string[]> = {
   HR: ["croatia", "kroatien", "croatie", "croazia", "kroatie", "kroatia", "croacia", "hrvatska"],
   UA: ["ukraine", "ucraina", "oekraine", "ukraina", "ucrania", "ukrajina", "ukrayina", "украіна", "украина"],
   US: ["usa", "america", "amerika", "amerique", "eeuu", "eua", "bandarikin", "united states", "vereinigte staaten", "etats unis", "stati uniti", "verenigde staten", "estados unidos"],
+  MC: ["monaco", "monako"],
   CA: ["canada", "kanada"],
   AE: ["uae", "emirates", "united arab emirates", "vereinigte arabische emirate", "emirats arabes unis", "emirati arabi uniti", "verenigde arabische emiraten", "de forente arabiske emirater", "emirados arabes unidos", "emiratos arabes unidos", "sameinudu arabisku furstadaemin", "الامارات", "الامارات العربيه المتحده"],
   SA: ["saudi arabia", "saudi", "ksa", "saudi arabien", "arabie saoudite", "arabia saudita", "saoedi arabie", "arabia saudi", "sadi arabia", "السعوديه", "المملكه العربيه السعوديه"],
@@ -388,6 +393,8 @@ export const COUNTRY_ANCHORS: Record<CountryCode, readonly [number, number]> = {
   // Near Lebanon, Kansas, the geographic centre of the 48 contiguous states. Zoomed in, each state
   // has its own total at its centre of population (US Census Bureau, 2020).
   US: [39.5, -98.6],
+  // At the middle of MonaBike's stations: Monaco has no scooters on the map.
+  MC: [43.7374, 7.4224],
   // Inland in Manitoba's Interlake, near Fisher Branch: about the middle of the band of cities from
   // Vancouver to Halifax, and north of the United States' total.
   CA: [51.1, -97.6],
@@ -607,6 +614,7 @@ export const FEATURED_CITIES: Record<CountryCode, readonly string[]> = {
   HR: ["hr:Rijeka"],
   UA: ["ua:Kyiv", "ua:Lviv", "ua:Vinnytsia", "ua:Ivano-Frankivsk", "ua:Odesa"],
   US: ["us:dc:Washington", "us:ca:Los Angeles", "us:il:Chicago", "us:wa:Seattle", "us:ca:San Francisco", "us:ga:Atlanta"],
+  MC: [],
   CA: ["ca:bc:Vancouver", "ca:ab:Calgary", "ca:ab:Edmonton", "ca:on:Ottawa", "ca:bc:Kelowna", "ca:on:Hamilton"],
   AE: ["ae:Dubai", "ae:Abu Dhabi"],
   SA: ["sa:Riyadh", "sa:Jeddah"],
@@ -650,7 +658,7 @@ export const FEATURED_CITIES: Record<CountryCode, readonly string[]> = {
 };
 
 /** The order of the countries on the landing page. */
-export const LANDING_COUNTRY_ORDER: readonly CountryCode[] = ["CH", "DE", "FR", "IT", "AT", "BE", "NO", "GB", "PT", "ES", "IS", "DK", "SE", "LV", "PL", "HU", "GR", "CY", "FI", "HR", "UA", "US", "CA", "AE", "SA", "IL", "NZ", "CR", "BQ", "JP", "BR", "CL", "MX", "KZ", "UZ", "AZ", "GE", "CO", "BY", "ZA", "RO", "CZ", "QA", "AU", "TR", "MY", "KR", "EE", "LT", "SK", "BG", "MD", "SI", "IE", "MK", "BA", "XK", "BH", "DO", "NL", "LU", "AR"];
+export const LANDING_COUNTRY_ORDER: readonly CountryCode[] = ["CH", "DE", "FR", "IT", "AT", "BE", "NO", "GB", "PT", "ES", "IS", "DK", "SE", "LV", "PL", "HU", "GR", "CY", "FI", "HR", "UA", "US", "MC", "CA", "AE", "SA", "IL", "NZ", "CR", "BQ", "JP", "BR", "CL", "MX", "KZ", "UZ", "AZ", "GE", "CO", "BY", "ZA", "RO", "CZ", "QA", "AU", "TR", "MY", "KR", "EE", "LT", "SK", "BG", "MD", "SI", "IE", "MK", "BA", "XK", "BH", "DO", "NL", "LU", "AR"];
 
 /**
  * Whose data the map shows, by country, which the X-Mobility-Data-Source header of an answer names for the
@@ -678,8 +686,9 @@ export const COUNTRY_ATTRIBUTIONS: Record<CountryCode, string> = {
   FI: "Finland: Hopp, HSL city bikes GBFS (HSL's by Fifteen, ODbL); Dott anonymous app map; Voi authenticated rider map; Ryde rider map",
   HR: "Croatia: Hoppy GBFS",
   UA: "Ukraine: 3electra GBFS; Bolt authenticated rider map; city centres from GeoNames",
-  US: "United States: Bird, Bolt, Lime, Veo, Spin, Lyft GBFS; GCOO anonymous app map and its zones; Lime authenticated rider map; Bird authenticated rider map; Arlington National Cemetery's outline from OpenStreetMap, ODbL; Chicago's no-ride trails and Tampa's no-ride streets traced on OpenStreetMap, ODbL; GeoNames city coordinates, CC BY 4.0",
-  CA: "Canada: Bird, Lime GBFS; MoVe app; Lime authenticated rider map; Bird authenticated rider map; Pickering's and Parc Jean-Drapeau's night-ban outlines from OpenStreetMap, ODbL; Edmonton's no-ride stretch of Whyte Avenue and Calgary's slow streets and 7 Avenue transit corridor traced on OpenStreetMap, ODbL; GeoNames city coordinates, CC BY 4.0; aVelo GBFS (Reseau de transport de la Capitale)",
+  US: "United States: Bird, Bolt, Lime, Veo, Spin, Lyft GBFS; GCOO anonymous app map and its zones; Lime authenticated rider map; Bird authenticated rider map; Arlington National Cemetery's outline from OpenStreetMap, ODbL; Chicago's no-ride trails and Tampa's no-ride streets traced on OpenStreetMap, ODbL; GeoNames city coordinates, CC BY 4.0; BCycle GBFS; POGOH GBFS (Bike Share Pittsburgh)",
+  MC: "Monaco: MonaBike GBFS (Compagnie des Autobus de Monaco)",
+  CA: "Canada: Bird, Lime GBFS; MoVe app; Lime authenticated rider map; Bird authenticated rider map; Pickering's and Parc Jean-Drapeau's night-ban outlines from OpenStreetMap, ODbL; Edmonton's no-ride stretch of Whyte Avenue and Calgary's slow streets and 7 Avenue transit corridor traced on OpenStreetMap, ODbL; GeoNames city coordinates, CC BY 4.0; aVelo GBFS (Reseau de transport de la Capitale); Hamilton Bike Share GBFS",
   AE: "United Arab Emirates: Dott GBFS; Lime authenticated rider map; GeoNames city coordinates, CC BY 4.0",
   SA: "Saudi Arabia: SAHAM, Dott GBFS",
   IL: "Israel: Bird, Dott, Lime GBFS; Lime authenticated rider map; GeoNames city coordinates, CC BY 4.0",
@@ -709,7 +718,7 @@ export const COUNTRY_ATTRIBUTIONS: Record<CountryCode, string> = {
   SK: "Slovakia: Bolt authenticated rider map; WhiteBikes GBFS by Cyklokoalicia, https://whitebikes.info/; city centres from GeoNames",
   BG: "Bulgaria: Bolt authenticated rider map; city centres from GeoNames",
   MD: "Moldova: Bolt authenticated rider map; city centres from GeoNames",
-  SI: "Slovenia: Bolt authenticated rider map; city centres from GeoNames; BicikeLJ GBFS (JCDecaux), Open Licence 1.0",
+  SI: "Slovenia: Bolt authenticated rider map; city centres from GeoNames; BicikeLJ and MBajk GBFS (JCDecaux), Open Licence 1.0",
   IE: "Ireland: Bolt authenticated rider map; Lime authenticated rider map; Bleeper and Moby GBFS by Dublin City Council (Smart Dublin), https://data.gov.ie/dataset/bleeperbike and https://data.gov.ie/dataset/moby-bikes, CC BY 4.0, modified; city centres from GeoNames",
   MK: "North Macedonia: BinBin anonymous app map; city centres from GeoNames",
   BA: "Bosnia and Herzegovina: BinBin anonymous app map; city centres from GeoNames",
@@ -779,7 +788,7 @@ export const COUNTRY_CREDIT_LINKS: readonly { label: string; href: string }[] = 
   { label: "CH/FR/DE/IT/BE/UK/PT/ES/SE/PL/FI/UA/US/CA/IL/NZ/AU/TR/KR: OpenStreetMap boundaries · ODbL", href: "https://opendatacommons.org/licenses/odbl/" },
   { label: "LT: Cyclocity Vilnius, JCDecaux · Open Licence", href: "https://developer.jcdecaux.com/files/Open-Licence-fr.pdf" },
   { label: "SK: WhiteBikes, Cyklokoalícia", href: "https://whitebikes.info/" },
-  { label: "SI: BicikeLJ, JCDecaux · Open Licence", href: "https://developer.jcdecaux.com/files/Open-Licence-fr.pdf" },
+  { label: "SI: BicikeLJ and MBajk, JCDecaux · Open Licence", href: "https://developer.jcdecaux.com/files/Open-Licence-fr.pdf" },
   { label: "DE/BE/PT/IS/SE/LV/PL/CY/UA/KZ/RO/EE/LT/SK/BG/MD/SI/IE: Bolt map", href: "https://bolt.eu/" },
   { label: "CH/FR/DE/AT/IT/BE/NO/UK/PT/ES/DK/SE/PL/HU/GR/US/CA/AE/IL/NZ/JP/CL/MX/RO/CZ/QA/AU/IE: Lime map", href: "https://www.li.me/" },
   { label: "IE: Bleeper, Dublin City Council (Smart Dublin)", href: "https://data.gov.ie/dataset/bleeperbike" },
