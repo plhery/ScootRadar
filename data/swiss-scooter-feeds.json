@@ -1090,7 +1090,8 @@
         "east": 7.79
       },
       "discoveryUrl": "https://api.mobidata-bw.de/sharing/gbfs/v3/pickebike_basel/gbfs",
-      "bikesOnly": true
+      "bikesOnly": true,
+      "standsStill": true
     },
     {
       "id": "lime_ch_app_kloten",

@@ -172,6 +172,13 @@ export interface RegionalScooterSystem extends ScooterServiceArea {
    */
   listsDockedBikes?: true;
   /**
+   * The feed's file stands still for an hour or two at a time, its time and its bikes alike, and comes back by itself:
+   * Pick-e-Bike's in Basel, on 23 December 2026 from 03:49 to 04:54 UTC, 05:10 to 05:56, 07:25 to 08:27 and 08:27 to
+   * 10:28. Meanwhile its bikes stand faded where it last listed them, with the time they were seen, for as long as any
+   * app's last positions may (LAST_SEEN_MAX_AGE_MS), and the feed has not failed (standsStill in scooterSnapshots.ts).
+   */
+  standsStill?: true;
+  /**
    * How long its status is kept before it is asked for again, over the 30 seconds of the others: WhiteBikes, whose
    * software gives its bikes for 60, and esel.ac are volunteers' own servers.
    */

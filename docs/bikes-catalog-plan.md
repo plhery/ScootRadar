@@ -1341,6 +1341,9 @@ taps by new brand" (Feature use, panel 4).
   with prices and ranges, from MobiData BW too. Its 153 electric mopeds are left out, and so are its stations' counts,
   whose times are of 2023. Fribourg's feed was 8.5 hours behind that night and Aubonne's has not moved since 31 January
   2026: neither is read.
+  Basel's file stands still too, for shorter: on 23 December 2026 from 03:49 to 04:54 UTC, 05:10 to 05:56, 07:25 to
+  08:27 and 08:27 to 10:28, and Switzerland's own copy with it. Its bikes left the map after 15 minutes each time, 142
+  of 451 minutes in all. `standsStill` has them stand faded instead, with the time they were seen, for up to 3 hours.
 - **Bleeper** (`bleeper_ie_dublin`) and **Moby** (`moby_ie_dublin`) in Dublin (14 visits that week, counted by its
   visits): 1,375 bikes, 709 of them electric, and 859 e-bikes, left anywhere, with prices, each linked to its app.
   Both are on ATOM Mobility's system, and the feeds are open data of Dublin City Council's (CC BY 4.0).

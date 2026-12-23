@@ -1,4 +1,4 @@
-import { showsPositions, VEHICLE_MAX_AGE_MS, type FeedSnapshot } from '../src/lib/scooterSnapshots';
+import { showsPositions, standsStill, VEHICLE_MAX_AGE_MS, type FeedSnapshot } from '../src/lib/scooterSnapshots';
 import { PARKING_MAX_AGE_MS } from '../src/lib/dataFreshness';
 import { hasStandby } from '../src/lib/feedCoverage';
 
@@ -39,10 +39,12 @@ const fastFor = (feed: FeedSnapshot, now: number, cadence: FeedCadence, ms: numb
  * collection has succeeded for its interval and a grace. A feed collected every
  * minute, for at least 15 minutes, expires as its positions do on the map: of one
  * read over many minutes, as a Bird area's sweep, its last parts' (showsPositions).
+ * One known to stand still for an hour or two at a time has not expired while it does (standsStill): its last
+ * positions stand faded on the map, and it comes back by itself.
  */
 export function feedState(feed: FeedSnapshot, now: number, cadence: FeedCadence = ALWAYS_FAST): FeedState {
   if (now - lastSuccess(feed) > (cadence.idleExpiryMsForFeed?.(feed.id) ?? cadence.idleExpiryMs) ||
-    (fastFor(feed, now, cadence, VEHICLE_MAX_AGE_MS) && !showsPositions(feed, now))) return 'expired';
+    (fastFor(feed, now, cadence, VEHICLE_MAX_AGE_MS) && !showsPositions(feed, now) && !standsStill(feed, now))) return 'expired';
   return feed.failed ? 'failing' : 'ok';
 }
 

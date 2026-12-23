@@ -52,7 +52,8 @@ export async function collectSnapshotFeed(
   collectParking?: () => Promise<ParkingSnapshot>,
   paused = false,
 ) {
-  const base = { id: definition.id, source: definition.source, provider: definition.provider, coverage: definition.coverage };
+  const base = { id: definition.id, source: definition.source, provider: definition.provider, coverage: definition.coverage,
+    ...(definition.standsStill ? { standsStill: true as const } : {}) };
   let record: FeedSnapshot;
   const started = performance.now();
   try {

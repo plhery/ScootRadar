@@ -1,7 +1,7 @@
 import {
   fetchedStatusObservedAt, isAbandonedStatus, isEmptyUndatedStatus, isLeftoverStatus, statusObservedAt, validateDiscovery, validateRegistry, validateStations, validateTypes, validateVehicleStatus,
 } from './feedValidation';
-import { VEHICLE_MAX_AGE_MS } from './dataFreshness';
+import { LAST_SEEN_MAX_AGE_MS, VEHICLE_MAX_AGE_MS } from './dataFreshness';
 import { PRICES_BEFORE_TAX } from '@/generated/countries';
 import {
   coverageForRegionNames,
@@ -344,6 +344,8 @@ export interface CollectableScooterFeed {
    * looks (lastSeenMaxAgeMs in server/scooter-cache.ts): Ryde's, whose groups wait hours for a scan.
    */
   lastSeenMaxAgeMs?: number;
+  /** Its file stands still for an hour or two at a time and comes back by itself (RegionalScooterSystem.standsStill). */
+  standsStill?: true;
 }
 
 // The persistent collector refreshes each system independently. A failing
@@ -430,6 +432,7 @@ export function bikeCollectableFeed(system: RegionalScooterSystem): CollectableS
     id: `${regionalSource(system)}:${system.id}`, source: regionalSource(system), provider: system.provider,
     coverage: serviceAreas(system).map(area => area.bounds),
     collect: () => fetchRegionalSystemVehicles(system, { bounds: system.bounds, minBattery: 0 }),
+    ...(system.standsStill ? { standsStill: true } : {}),
   };
 }
 
@@ -1548,9 +1551,11 @@ async function fetchRegionalSystemFeeds(
     return { vehicles: [], stale: discovery.stale || types.stale, skipped: true };
   }
 
+  // One that stands still is read as of its own time, which the map then says (standsStill).
+  const maximumAgeMs = system.standsStill ? LAST_SEEN_MAX_AGE_MS : VEHICLE_MAX_AGE_MS;
   const [status, plans, docked, stations] = await Promise.all([
     statusUrl ? fetchJson<StatusFeed>(statusUrl, {
-      validate: value => { if (!isEmptyUndatedStatus(value) && !isLeftoverStatus(value)) validateVehicleStatus(value); },
+      validate: value => { if (!isEmptyUndatedStatus(value) && !isLeftoverStatus(value)) validateVehicleStatus(value, maximumAgeMs); },
       revalidate: system.statusSeconds ?? STATUS_REVALIDATE_SECONDS,
     }) : undefined,
     // Another operator's feed prices the ride at its own fares, not the ones the provider's riders pay.
@@ -1578,7 +1583,7 @@ async function fetchRegionalSystemFeeds(
   const strayIds = strayVehicleIds(system, raw);
   const places = docked?.places ?? stations;
   return {
-    observedAt: Math.min(status ? fetchedStatusObservedAt(status) : Infinity, docked?.observedAt ?? Infinity),
+    observedAt: Math.min(status ? fetchedStatusObservedAt(status, Date.now(), maximumAgeMs) : Infinity, docked?.observedAt ?? Infinity),
     vehicles: (await pricedScooters(plans, (prices, unlisted) => filterVehicles(system.id, raw, typesById, {
       ...query,
       bounds,

@@ -86,6 +86,8 @@ export interface FeedSnapshot {
    * collection asks for them again. Absent where it found none.
    */
   keptBikes?: { observedAt: number; vehicles: Vehicle[] };
+  /** Its file stands still for an hour or two at a time and comes back by itself (RegionalScooterSystem.standsStill). */
+  standsStill?: true;
 }
 
 /**
@@ -184,6 +186,15 @@ const shows = (feed: FeedSnapshot, vehicle: Vehicle, now: number) => now - readA
 export const showsPositions = (feed: FeedSnapshot, now: number) => now - (feed.reads?.lastAt ?? feed.observedAt) <= VEHICLE_MAX_AGE_MS;
 
 /**
+ * Whether a feed known to stand still for an hour or two at a time (FeedSnapshot.standsStill) does now: its positions
+ * are too old to show, and young enough to stand faded where they were last seen, with their time. Read or not, it has
+ * then nothing newer to give, which is no failure: until 23 December 2026 Pick-e-Bike's bikes left the map of Basel
+ * after a quarter of an hour, for up to an hour and a half, and "feed stopped" fired each time.
+ */
+export const standsStill = (feed: FeedSnapshot, now: number) => feed.standsStill === true && !feed.skipped &&
+  !showsPositions(feed, now) && now - feed.observedAt <= LAST_SEEN_MAX_AGE_MS && feed.vehicles.length > 0;
+
+/**
  * When the oldest of a feed's positions the map shows were read, of one that shows them: of one read over many minutes
  * whose sweep under way shows beside them, of those the sweep has not read again, or else the sweep's, as old as its start.
  */
@@ -252,13 +263,13 @@ export const collectsSlowly = (feed: FeedSnapshot) =>
  * Whether a slow feed's last positions stand, faded, where its scooters were last seen: those too
  * old to show, of `maxAgeMs` at most, while a request has it collected again. Its sweep would
  * otherwise leave the map empty of it for up to minutes. A feed quick to collect is waited for
- * instead. A Lime group a wide view leaves idle (idleInView), which nothing collects for it, shows so
- * whatever its pace.
+ * instead, but for one that stands still (standsStill), which is likely to bring the same again. A Lime group a
+ * wide view leaves idle (idleInView), which nothing collects for it, shows so whatever its pace.
  */
 export const showsLastSeen = (feed: FeedSnapshot, now: number,
   { refreshing, idle }: { refreshing?: ReadonlySet<string>; idle?: ReadonlySet<string> }, maxAgeMs = LAST_SEEN_MAX_AGE_MS) =>
   !feed.skipped && !showsPositions(feed, now) && now - feed.observedAt <= maxAgeMs && feed.vehicles.length > 0 &&
-  (idle?.has(feed.id) === true || (collectsSlowly(feed) && refreshing?.has(feed.id) === true));
+  (idle?.has(feed.id) === true || ((collectsSlowly(feed) || standsStill(feed, now)) && refreshing?.has(feed.id) === true));
 
 /**
  * Whether the map has something of the feed to show while its next collection waits for its client's requests, for
@@ -950,7 +961,10 @@ function answerSnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom: numb
       (options.refreshing?.has(feed.id) === true && !showsPositions(feed, now)))),
   ...(options.observations ?? [])];
   const relevant = candidates.filter(feed => !query.providers || query.providers.has(feed.provider));
-  const counted = relevant.filter(feed => !options.idleInView?.has(feed.id) || showsPositions(feed, now));
+  // One that stands still, read again for this request or not, has nothing newer on its way: it stands as an idle one's.
+  const idleInView = new Set([...(options.idleInView ?? []),
+    ...candidates.filter(feed => standsStill(feed, now) && !options.refreshing?.has(feed.id)).map(feed => feed.id)]);
+  const counted = relevant.filter(feed => !idleInView.has(feed.id) || showsPositions(feed, now));
   const meta = healthFor(counted, now, undefined, options.refreshing, query.vehicleKinds);
   const showing = (feed: FeedSnapshot) => showsPositions(feed, now);
   const quiet = (feed: FeedSnapshot) => quietInPause(feed, now, showing, query.vehicleKinds);
@@ -1070,7 +1084,7 @@ function answerSnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom: numb
   // feed's stand as they are until a visit has it collected, which the map says rather than that they are coming.
   const lastSeenProviders = new Map<string, { seenAt: number; updating: boolean }>();
   const comingIds = new Set(coming.map(feed => feed.id));
-  const fading = { refreshing: options.refreshing, idle: options.idleInView };
+  const fading = { refreshing: options.refreshing, idle: idleInView };
   for (const feed of candidates) {
     // Of a feed read over many minutes whose last parts show, its first parts' too old to show stand faded, whatever
     // collects it: they are its last, and a scooter a walk heads for does not leave the map as its part grows old.
@@ -1157,7 +1171,7 @@ function answerSnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom: numb
   // its way or a feed counted, as the Lime groups a wide view collects beside those it leaves idle, is left as it was.
   const heard = new Set([...counted.filter(feed => !feed.skipped && !quiet(feed)).map(feed => feed.provider),
     ...oldestShownByProvider.keys(), ...lastSeenProviders.keys()]);
-  const late = relevant.filter(feed => options.idleInView?.has(feed.id) === true && !feed.skipped && !heard.has(feed.provider) &&
+  const late = relevant.filter(feed => idleInView.has(feed.id) && !feed.skipped && !heard.has(feed.provider) &&
     (feed.observedAt > 0 || failedAtOperator(feed)) && !showsPositions(feed, now) && !quiet(feed) &&
     now - feed.observedAt > (options.lastSeenMaxAgeMs?.(feed.id) ?? LAST_SEEN_MAX_AGE_MS));
   const health = late.length ? healthFor([...counted, ...late], now, undefined,

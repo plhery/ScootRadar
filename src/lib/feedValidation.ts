@@ -130,8 +130,8 @@ export function isLeftoverStatus(value: unknown, now = Date.now()): boolean {
     vehicle.current_fuel_percent === 0 || now - (reports[i] as number) * 1000 > LEFTOVER_REPORT_AGE_MS);
 }
 
-export function validateVehicleStatus(value: unknown): void {
-  statusObservedAt(value);
+export function validateVehicleStatus(value: unknown, maximumAgeMs = VEHICLE_MAX_AGE_MS): void {
+  statusObservedAt(value, Date.now(), maximumAgeMs);
   const data = object(object(value).data);
   records(data.bikes ?? data.vehicles);
 }
