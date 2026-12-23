@@ -218,8 +218,8 @@ export function scooterCities(swissAreas, systems, countries) {
 /**
  * The towns of bikes alone, as REGIONAL_BIKE_CITIES in src/lib/regionalScooterSystems.ts merges them: those the areas
  * of the systems of bikes alone (`bikeSystems`, bikesOnly) name and none of `cities`, the scooter towns, is, as Paris.
- * Each has its id, name, country, centre and bounds, and neither feeds nor pauses: seasons are scooter rules. The
- * apps from release 1.5.5 find them by any search, and show one found whole; the bikes of a scooter
+ * Each has its id, name, country, centre and bounds, and neither feeds nor pauses: the season of a town's bikes is in
+ * bikeSeasons, below. The apps from release 1.5.5 find them by any search, and show one found whole; the bikes of a scooter
  * town past its box, as London's, are in their coverage by their areas (coverageAreas), and its box stays its
  * scooters' (docs/bikes-catalog-plan.md).
  */
@@ -229,6 +229,25 @@ export function bikeCities(cities, bikeSystems, countries) {
   const swissAreas = cities.filter(city => city.country === 'CH').map(({ id, name, center, bounds }) => ({ id, city: name, center, bounds }));
   return scooterCities(swissAreas, bikeSystems, countries).filter(city => !scooterTowns.has(city.id))
     .map(({ id, name, region, country, center, bounds }) => ({ id, name, ...(region ? { region } : {}), country, center, bounds }));
+}
+
+/**
+ * The towns whose every bike share closes for the season, as Trondheim and Vilnius, with their pauses: what the apps tell
+ * a rider looking for bikes, as activeBikePause in src/lib/seasonalPauses.ts. Their `feeds` are those of `rentingSystems`,
+ * the apps that rent bikes beside their scooters, whose area reaches into the town: its season is told only while they
+ * are in their pause too, so a town one of them rents bikes in all year is left out, as is one beside a town of bikes
+ * that stay out.
+ */
+export function bikeSeasons(bikeSystems, rentingSystems, countries) {
+  const touch = (a, b) => a.south <= b.north && b.south <= a.north && a.west <= b.east && b.west <= a.east;
+  const towns = scooterCities([], bikeSystems, countries);
+  const renting = scooterCities([], rentingSystems, countries);
+  return towns.flatMap(({ id, name, region, country, center, bounds, pauses }) => {
+    if (!pauses || towns.some(town => !town.pauses && touch(town.bounds, bounds))) return [];
+    const feeds = renting.filter(town => touch(town.bounds, bounds)).flatMap(town => town.feeds);
+    if (feeds.some(feed => !feed.pause)) return [];
+    return [{ id, name, ...(region ? { region } : {}), country, center, bounds, pauses, feeds }];
+  });
 }
 
 const swiftPause = pause => `ScooterSeasonalPause(from: ${JSON.stringify(pause.from)}, ` +

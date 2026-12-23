@@ -98,6 +98,8 @@ data class ScooterSeasonalPause(
         val back: Return,
         /** The box of a city that has scooters now holds the point too, as Oslo's does in Lørenskog. */
         val besideOpen: Boolean = false,
+        /** It is the town's bikes that are away ([activeForBikes]), as Vilnius's Cyclocity until April. */
+        val bikes: Boolean = false,
     ) {
         /**
          * Whether it gives way once scooters are in view: one with no end to wait for, whose operator may bring them back
@@ -187,6 +189,20 @@ data class ScooterSeasonalPause(
         }
 
         /**
+         * The town at that point whose every bike share is closed for the season, and when its bikes come back: Trondheim
+         * Bysykkel, away from 1 December 2026 until spring, and Vilnius's Cyclocity, until April. Null while an app that
+         * rents bikes beside its scooters there, the town's `feeds`, is not in a pause of its own (activeBikePause on the
+         * web).
+         */
+        fun activeForBikes(at: GeoPoint, on: Instant, among: List<ScooterCity> = ScooterCityCatalog.bikeSeasons): Active? {
+            val around = among.filter { it.bounds.contains(at) }
+            val nearest = around.minByOrNull { it.center.distance(to = at) } ?: return null
+            val itsReturn = back(nearest.pauses, on) ?: return null
+            if (!around.all { town -> back(town.pauses, on) != null && town.feeds.all { it.pause?.holds(on) == true } }) return null
+            return Active(city = nearest.name, back = itsReturn, bikes = true)
+        }
+
+        /**
          * Whether the city's operators have all closed its season, or are in their own pause, and one at
          * least has closed it: Almaty is not, while Jet runs there besides Whoosh.
          */
@@ -248,6 +264,12 @@ object ScooterCityCatalog {
      * start city, the nearest cities, the counts above, nor a season's, as on the web.
      */
     val bikeCities: List<ScooterCity> get() = CatalogData.value.bikeCities
+
+    /**
+     * The towns whose every bike share closes for the season, as Vilnius, with their pauses and, as feeds, those of the
+     * apps that rent bikes beside their scooters there (bikeSeasons in scripts/country-catalog.mjs).
+     */
+    val bikeSeasons: List<ScooterCity> get() = CatalogData.value.bikeSeasons
 
     /** Cities by distance from the point to their centre, nearest first. */
     fun nearest(to: GeoPoint, count: Int, among: List<ScooterCity> = cities): List<ScooterCityDistance> =
@@ -379,6 +401,9 @@ interface ScooterCatalog {
     /** The towns of bikes alone, as Paris, which count with bikes chosen. */
     val bikeCities: List<ScooterCity> get() = emptyList()
 
+    /** The towns whose every bike share closes for the season, as Vilnius ([ScooterCityCatalog.bikeSeasons]). */
+    val bikeSeasons: List<ScooterCity> get() = emptyList()
+
     /** The cities' bans on renting at night. */
     val curfews: List<RentalCurfew>
 
@@ -425,6 +450,7 @@ interface ScooterCatalog {
     data object Generated : ScooterCatalog {
         override val cities: List<ScooterCity> get() = ScooterCityCatalog.cities
         override val bikeCities: List<ScooterCity> get() = ScooterCityCatalog.bikeCities
+        override val bikeSeasons: List<ScooterCity> get() = ScooterCityCatalog.bikeSeasons
         override val curfews: List<RentalCurfew> get() = RentalCurfew.all
         override val ruleZones: List<CityRuleZone> get() = CityRuleZone.onMap
         override val ruleZonesIfRead: List<CityRuleZone>? get() = if (CityZoneData.isRead) CityRuleZone.onMap else null
@@ -468,6 +494,7 @@ interface ScooterCatalog {
         val bikeAreas: List<Pair<ScooterProvider, GeoBounds>> = emptyList(),
         /** Those of [areas] whose provider rents bikes there too; null where that isn't said, and each may. */
         val areasWithBikes: List<Pair<ScooterProvider, GeoBounds>>? = null,
+        override val bikeSeasons: List<ScooterCity> = emptyList(),
     ) : ScooterCatalog {
         override fun providers(viewport: GeoBounds, bikes: Boolean): List<ScooterProvider> {
             val available = (if (bikes) areas + bikeAreas else areas).filter { it.second.intersects(viewport) }.mapTo(HashSet()) { it.first }

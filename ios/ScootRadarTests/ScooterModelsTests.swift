@@ -3326,6 +3326,46 @@ extension ScooterModelsTests {
         )
     }
 
+    /// The bike shares that close for the winter, for a rider looking for bikes (activeBikePause on the web).
+    func testTheDockSaysWhenTheBikesOfATownWhoseBikeShareIsClosedAreBack() throws {
+        defer { ScooterLanguage.current = .atLaunch }
+        let iso = ISO8601DateFormatter()
+        func at(_ string: String) throws -> Date { try XCTUnwrap(iso.date(from: string)) }
+        let january = try at("2027-01-20T12:00:00Z")
+        let vilnius = GeoPoint(latitude: 54.68916, longitude: 25.2798)
+        let trondheim = GeoPoint(latitude: 63.4304, longitude: 10.3953)
+        let april = ScooterSeasonalPause.Active(city: "Vilnius", back: .month(4), bikes: true)
+        let spring = ScooterSeasonalPause.Active(city: "Trondheim", back: .spring, bikes: true)
+        XCTAssertEqual(ScooterSeasonalPause.activeForBikes(at: vilnius, on: january), april)
+        XCTAssertNil(ScooterSeasonalPause.activeForBikes(at: vilnius, on: try at("2027-04-02T12:00:00Z")))
+        // Trondheim's scooters are away until 15 March, its bikes until spring: once an app that rents bikes there is
+        // back, there may be bikes again, and nothing is said of the bike share's.
+        XCTAssertEqual(ScooterSeasonalPause.activeForBikes(at: trondheim, on: january), spring)
+        XCTAssertNil(ScooterSeasonalPause.activeForBikes(at: trondheim, on: try at("2027-03-20T12:00:00Z")))
+        // Oslo's bikes stay out, and Paris's.
+        XCTAssertNil(ScooterSeasonalPause.activeForBikes(at: GeoPoint(latitude: 59.9139, longitude: 10.7522), on: january))
+        XCTAssertNil(ScooterSeasonalPause.activeForBikes(at: GeoPoint(latitude: 48.8566, longitude: 2.3522), on: january))
+        XCTAssertTrue(ScooterCityCatalog.bikeSeasons.allSatisfy { !$0.pauses.isEmpty })
+
+        let sentences: [ScooterLanguage: (april: String, spring: String)] = [
+            .en: ("Off season in Vilnius: bikes are back in April", "Off season in Trondheim: bikes are back in spring"),
+            .de: ("Saisonpause in Vilnius: Bikes wieder im April", "Saisonpause in Trondheim: Bikes wieder im Frühling"),
+            .fr: ("Pause saisonnière à Vilnius\u{a0}: retour des vélos en avril", "Pause saisonnière à Trondheim\u{a0}: retour des vélos au printemps"),
+            .it: ("Pausa stagionale a Vilnius: bici di nuovo in aprile", "Pausa stagionale a Trondheim: bici di nuovo in primavera"),
+            .nl: ("Seizoenspauze in Vilnius: deelfietsen terug in april", "Seizoenspauze in Trondheim: deelfietsen terug in het voorjaar"),
+            .nb: ("Vilnius: sesongpause, sykler igjen i april", "Trondheim: sesongpause, syklene er tilbake til våren"),
+            .pt: ("Pausa sazonal em Vilnius: bicicletas de volta em abril", "Pausa sazonal em Trondheim: bicicletas de volta na primavera"),
+            .es: ("Pausa de temporada en Vilnius: las bicis vuelven en abril", "Pausa de temporada en Trondheim: las bicis vuelven en primavera"),
+            .is: ("Vilnius: árstíðabundið hlé, hjólin koma aftur í apríl", "Trondheim: árstíðabundið hlé, hjólin koma aftur í vor"),
+        ]
+        XCTAssertEqual(Set(sentences.keys), Set(ScooterLanguage.allCases))
+        for (language, sentence) in sentences {
+            ScooterLanguage.current = language
+            XCTAssertEqual(ScooterDockNotice.season(april).text, sentence.april, language.rawValue)
+            XCTAssertEqual(ScooterDockNotice.season(spring).text, sentence.spring, language.rawValue)
+        }
+    }
+
     func testATownWhoseOperatorsHaveAllClosedItsSeasonIsOffSeasonUntilTheyReopen() throws {
         let iso = ISO8601DateFormatter()
         func at(_ string: String) throws -> Date { try XCTUnwrap(iso.date(from: string)) }

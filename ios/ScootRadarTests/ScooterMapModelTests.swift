@@ -2057,6 +2057,52 @@ extension ScooterMapModelTests {
         XCTAssertEqual(summary.notices, [.season(season)])
     }
 
+    /// The season of a town's bike shares, for a rider looking for bikes: the dock said "No bikes here right now".
+    func testTheSeasonOfTheBikesIsToldWithBikesChosenWhileNoneIsInView() async throws {
+        let clock = TestClock()
+        clock.now = try XCTUnwrap(ISO8601DateFormatter().date(from: "2027-01-20T12:00:00Z"))
+        let formatter = ISO8601DateFormatter()
+        func response(_ vehicles: [Scooter]) -> ScooterResponse {
+            ScooterResponse(vehicles: vehicles, meta: ScooterResponseMetadata(
+                partial: false, failedSources: [], generatedAt: formatter.string(from: clock.now),
+                refreshAfterSeconds: 60, expiresAt: formatter.string(from: clock.now.addingTimeInterval(300))
+            ))
+        }
+        func model(at latitude: Double, _ longitude: Double, choosing choice: ScooterVehicleChoice,
+                   showing vehicles: [Scooter] = []) async -> ScooterMapModel {
+            let model = makeModel(api: StubScooterAPI(response: response(vehicles)), clock: clock)
+            model.vehicleChoice = choice
+            model.updateViewport(MKCoordinateRegion(
+                center: CLLocationCoordinate2D(latitude: latitude, longitude: longitude),
+                span: MKCoordinateSpan(latitudeDelta: 0.01, longitudeDelta: 0.01)
+            ), zoom: 16)
+            let loaded = await waitUntil { model.lastUpdated != nil && !model.isLoading }
+            XCTAssertTrue(loaded)
+            return model
+        }
+        let vilnius = ScooterDockNotice.season(ScooterSeasonalPause.Active(city: "Vilnius", back: .month(4), bikes: true))
+        let kladno = ScooterDockNotice.season(ScooterSeasonalPause.Active(city: "Kladno", back: .month(3), bikes: true))
+        // Vilnius's bike share is closed until April. Its scooters run all winter: with them chosen too, nothing is said.
+        var notices = await model(at: 54.68916, 25.2798, choosing: .bikes).dockNotices
+        XCTAssertEqual(notices, [vilnius])
+        notices = await model(at: 54.68916, 25.2798, choosing: .both).dockNotices
+        XCTAssertEqual(notices, [])
+        notices = await model(at: 54.68916, 25.2798, choosing: .scooters).dockNotices
+        XCTAssertEqual(notices, [])
+        // Any bike in view ends it.
+        let bike = scooter(id: "bike", provider: "nextbike", latitude: 54.68916, longitude: 25.2798, kind: .bike)
+        notices = await model(at: 54.68916, 25.2798, choosing: .bikes, showing: [bike]).dockNotices
+        XCTAssertEqual(notices, [])
+        // Kladno has bikes alone: with Both too.
+        notices = await model(at: 50.1416, 14.0987, choosing: .both).dockNotices
+        XCTAssertEqual(notices, [kladno])
+        // Trondheim's scooters are away as well, and go first with Both.
+        notices = await model(at: 63.4304, 10.3953, choosing: .both).dockNotices
+        XCTAssertEqual(notices, [.season(ScooterSeasonalPause.Active(city: "Trondheim", back: .month(3)))])
+        notices = await model(at: 63.4304, 10.3953, choosing: .bikes).dockNotices
+        XCTAssertEqual(notices, [.season(ScooterSeasonalPause.Active(city: "Trondheim", back: .spring, bikes: true))])
+    }
+
     /// Bikes in view, with Both, say nothing of the scooters: the season is still told beside them.
     func testTheSeasonIsToldBesideBikesInViewButNotBesideScooters() async throws {
         let season = ScooterSeasonalPause.Active(city: "Kiruna", back: .clear(from: "11-11"))

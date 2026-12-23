@@ -403,9 +403,43 @@ class ScooterVehicleKindsControllerTest {
         assertEquals(emptyList<ScooterDockNotice>(), model.dockNotices)
     }
 
-    /** Night bans and seasonal pauses are scooter rules: nothing of them with Bikes alone, all of them with Both. */
+    /** The season of a town's bike shares, for a rider looking for bikes: the dock said "No bikes here right now". */
     @Test
-    fun bikesAloneHearNothingOfNightBansOrSeasons() = runTest {
+    fun theSeasonOfTheBikesIsToldWithBikesChosenWhileNoneIsInView() = runTest {
+        val winter = TestClock()
+        winter.now = date("2027-01-20T12:00:00Z")
+        suspend fun notices(at: GeoPoint, kinds: ScooterVehicleKinds, vehicles: List<Scooter> = emptyList()): List<ScooterDockNotice> {
+            val api = StubScooterAPI(answer(vehicles, winter.now))
+            val model = makeController(api, clock = winter)
+            model.setVehicleKinds(kinds)
+            model.updateViewport(MapRegion(at, latitudeDelta = 0.01, longitudeDelta = 0.01), zoom = 16)
+            assertTrue(waitUntil { api.calls == 1 && model.lastUpdated.value != null && !model.isLoading.value })
+            return model.dockNotices
+        }
+        fun season(city: String, month: Int) = listOf(
+            ScooterDockNotice.Season(
+                ScooterSeasonalPause.Active(city = city, back = ScooterSeasonalPause.Return.Month(month), bikes = true),
+            ),
+        )
+        // Berlin's scooters run all winter: with them chosen too, nothing is said of its bikes.
+        val berlin = GeoPoint(52.52, 13.405)
+        assertEquals(season("Berlin", 4), notices(berlin, Bikes))
+        assertEquals(emptyList<ScooterDockNotice>(), notices(berlin, Both))
+        assertEquals(emptyList<ScooterDockNotice>(), notices(berlin, ScooterVehicleKinds.Scooters))
+        // Any bike in view ends it.
+        val here = bike(id = "bike", provider = "nextbike", type = "bike", battery = null)
+            .copy(latitude = berlin.latitude, longitude = berlin.longitude)
+        assertEquals(emptyList<ScooterDockNotice>(), notices(berlin, Bikes, listOf(here)))
+        // Kladno has bikes alone: with Both too.
+        assertEquals(season("Kladno", 3), notices(GeoPoint(50.1416, 14.0987), Both))
+    }
+
+    /**
+     * Night bans are scooter rules: nothing of them with Bikes alone, all of them with Both. A season is that of the
+     * vehicles chosen, the scooters' first.
+     */
+    @Test
+    fun bikesAloneHearNothingOfNightBansAndTheBikesSeason() = runTest {
         val clock = TestClock()
         // 23:30 in Oslo, during its night ban.
         clock.now = date("2026-10-12T21:30:00Z")
@@ -435,7 +469,7 @@ class ScooterVehicleKindsControllerTest {
         assertEquals(listOf(ScooterDockNotice.Season(season)), skien.dockNotices)
 
         skien.setVehicleKinds(Bikes)
-        assertEquals(emptyList<ScooterDockNotice>(), skien.dockNotices)
+        assertEquals(listOf(ScooterDockNotice.Season(season.copy(bikes = true))), skien.dockNotices)
         skien.setVehicleKinds(Both)
         assertEquals(listOf(ScooterDockNotice.Season(season)), skien.dockNotices)
     }

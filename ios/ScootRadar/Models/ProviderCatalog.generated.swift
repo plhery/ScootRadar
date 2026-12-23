@@ -5778,6 +5778,10 @@ enum ScooterCityCatalog {
     /// not the start city, the nearest cities, the counts below, nor a season's, as on the web.
     static var bikeCities: [ScooterCity] { ScooterCatalog.current.bikeCities }
 
+    /// The towns whose every bike share closes for the season, as Vilnius, with their pauses and, as feeds, those of the
+    /// apps that rent bikes beside their scooters there (bikeSeasons in scripts/country-catalog.mjs).
+    static var bikeSeasons: [ScooterCity] { ScooterCatalog.current.bikeSeasons }
+
     /// How many cities the app covers, and in how many countries, for the card outside coverage:
     /// the cities above and their countries, as COVERED_CITY_TOTAL and COVERED_COUNTRY_TOTAL count them on the web.
     static var cityCount: Int { ScooterCatalog.current.cityCount }
@@ -7531,6 +7535,32 @@ enum ScooterBundledCities {
         bikeCities.append(ScooterCity(id: "nl:Krimpenerwaard", name: "Krimpenerwaard", countryCode: "NL", center: GeoPoint(latitude: 51.9314, longitude: 4.7855), bounds: GeoBounds(south: 51.8905, west: 4.6286, north: 52.0051, east: 4.8663)))
         bikeCities.append(ScooterCity(id: "nl:Diemen", name: "Diemen", countryCode: "NL", center: GeoPoint(latitude: 52.3452, longitude: 4.9668), bounds: GeoBounds(south: 52.3187, west: 4.929, north: 52.3501, east: 4.9745)))
         bikeCities.append(ScooterCity(id: "lu:Luxembourg", name: "Luxembourg", countryCode: "LU", center: GeoPoint(latitude: 49.6116, longitude: 6.1319), bounds: GeoBounds(south: 49.561, west: 5.9754, north: 49.666, east: 6.2625)))
+    }
+
+    static func bikeSeasons() -> [ScooterCity] {
+        var bikeSeasons: [ScooterCity] = []
+        appendBikeSeasons0(&bikeSeasons)
+        return bikeSeasons
+    }
+
+    private static func appendBikeSeasons0(_ bikeSeasons: inout [ScooterCity]) {
+        bikeSeasons.append(ScooterCity(id: "no:Trondheim", name: "Trondheim", countryCode: "NO", center: GeoPoint(latitude: 63.4304, longitude: 10.3953), bounds: GeoBounds(south: 63.3939, west: 10.3474, north: 63.4506, east: 10.4694), pauses: [ScooterSeasonalPause(from: "12-01", until: "spring", timeZone: "Europe/Oslo")], feeds: [ScooterCityFeed(id: "norway:dott_no_trondheim", pause: ScooterSeasonalPause(from: "11-14", until: "03-15", timeZone: "Europe/Oslo")), ScooterCityFeed(id: "norway:ryde_no_trondheim", pause: ScooterSeasonalPause(from: "12-02", until: "03-15", timeZone: "Europe/Oslo")), ScooterCityFeed(id: "norway:voi_no_trondheim", pause: ScooterSeasonalPause(from: "12-02", until: "03-15", timeZone: "Europe/Oslo"))]))
+        bikeSeasons.append(ScooterCity(id: "fi:Turku", name: "Turku", countryCode: "FI", center: GeoPoint(latitude: 60.4498, longitude: 22.2708), bounds: GeoBounds(south: 60.3899, west: 22.086, north: 60.4947, east: 22.3718), pauses: [ScooterSeasonalPause(from: "12-11", until: "clear", timeZone: "Europe/Helsinki")]))
+        bikeSeasons.append(ScooterCity(id: "cz:Přerov", name: "Přerov", countryCode: "CZ", center: GeoPoint(latitude: 49.4564, longitude: 17.4488), bounds: GeoBounds(south: 49.4221, west: 17.3668, north: 49.5189, east: 17.5202), pauses: [ScooterSeasonalPause(from: "01-01", until: "03-01", timeZone: "Europe/Prague")]))
+        bikeSeasons.append(ScooterCity(id: "cz:Zlín", name: "Zlín", countryCode: "CZ", center: GeoPoint(latitude: 49.2262, longitude: 17.6654), bounds: GeoBounds(south: 49.1996, west: 17.5625, north: 49.2746, east: 17.7533), pauses: [ScooterSeasonalPause(from: "01-01", until: "04-01", timeZone: "Europe/Prague")]))
+        bikeSeasons.append(ScooterCity(id: "cz:Kladno", name: "Kladno", countryCode: "CZ", center: GeoPoint(latitude: 50.1416, longitude: 14.0987), bounds: GeoBounds(south: 50.1136, west: 14.0114, north: 50.1875, east: 14.1443), pauses: [ScooterSeasonalPause(from: "12-14", until: "03-01", timeZone: "Europe/Prague")]))
+        bikeSeasons.append(ScooterCity(id: "cz:Frýdek-Místek", name: "Frýdek-Místek", countryCode: "CZ", center: GeoPoint(latitude: 49.6811, longitude: 18.3437), bounds: GeoBounds(south: 49.6403, west: 18.2592, north: 49.7408, east: 18.4207), pauses: [ScooterSeasonalPause(from: "12-01", until: "03-01", timeZone: "Europe/Prague")]))
+        bikeSeasons.append(ScooterCity(id: "cz:Dvůr Králové nad Labem", name: "Dvůr Králové nad Labem", countryCode: "CZ", center: GeoPoint(latitude: 50.4321, longitude: 15.8136), bounds: GeoBounds(south: 50.4086, west: 15.78, north: 50.4523, east: 15.8597), pauses: [ScooterSeasonalPause(from: "12-21", until: "03-20", timeZone: "Europe/Prague")]))
+        bikeSeasons.append(ScooterCity(id: "cz:Hranice", name: "Hranice", countryCode: "CZ", center: GeoPoint(latitude: 49.5525, longitude: 17.7352), bounds: GeoBounds(south: 49.5291, west: 17.6765, north: 49.5742, east: 17.7574), pauses: [ScooterSeasonalPause(from: "12-16", until: "04-15", timeZone: "Europe/Prague")]))
+        bikeSeasons.append(ScooterCity(id: "cz:Jičín", name: "Jičín", countryCode: "CZ", center: GeoPoint(latitude: 50.4354, longitude: 15.3574), bounds: GeoBounds(south: 50.4103, west: 15.3374, north: 50.4546, east: 15.4055), pauses: [ScooterSeasonalPause(from: "01-01", until: "03-01", timeZone: "Europe/Prague")]))
+        bikeSeasons.append(ScooterCity(id: "cz:Otrokovice", name: "Otrokovice", countryCode: "CZ", center: GeoPoint(latitude: 49.2093, longitude: 17.5312), bounds: GeoBounds(south: 49.1944, west: 17.5009, north: 49.2284, east: 17.5524), pauses: [ScooterSeasonalPause(from: "01-01", until: "03-02", timeZone: "Europe/Prague")]))
+        bikeSeasons.append(ScooterCity(id: "cz:Uničov", name: "Uničov", countryCode: "CZ", center: GeoPoint(latitude: 49.7718, longitude: 17.1192), bounds: GeoBounds(south: 49.745, west: 17.0673, north: 49.8032, east: 17.1483), pauses: [ScooterSeasonalPause(from: "12-16", until: "05-15", timeZone: "Europe/Prague")]))
+        bikeSeasons.append(ScooterCity(id: "cz:Lipník nad Bečvou", name: "Lipník nad Bečvou", countryCode: "CZ", center: GeoPoint(latitude: 49.5276, longitude: 17.5875), bounds: GeoBounds(south: 49.5147, west: 17.5658, north: 49.535, east: 17.6042), pauses: [ScooterSeasonalPause(from: "12-16", until: "03-15", timeZone: "Europe/Prague")]))
+        bikeSeasons.append(ScooterCity(id: "cz:Kyjov", name: "Kyjov", countryCode: "CZ", center: GeoPoint(latitude: 49.0129, longitude: 17.125), bounds: GeoBounds(south: 49.0001, west: 17.1018, north: 49.0542, east: 17.1421), pauses: [ScooterSeasonalPause(from: "01-01", until: "04-30", timeZone: "Europe/Prague")]))
+        bikeSeasons.append(ScooterCity(id: "cz:Litovel", name: "Litovel", countryCode: "CZ", center: GeoPoint(latitude: 49.7029, longitude: 17.0759), bounds: GeoBounds(south: 49.6862, west: 17.0494, north: 49.7166, east: 17.0878), pauses: [ScooterSeasonalPause(from: "12-16", until: "05-15", timeZone: "Europe/Prague")]))
+        bikeSeasons.append(ScooterCity(id: "lt:Vilnius", name: "Vilnius", countryCode: "LT", center: GeoPoint(latitude: 54.68916, longitude: 25.2798), bounds: GeoBounds(south: 54.6661, west: 25.2494, north: 54.7169, east: 25.3129), pauses: [ScooterSeasonalPause(from: "11-01", until: "04-01", timeZone: "Europe/Vilnius")]))
+        bikeSeasons.append(ScooterCity(id: "sk:Žilina", name: "Žilina", countryCode: "SK", center: GeoPoint(latitude: 49.2146, longitude: 18.7453), bounds: GeoBounds(south: 49.192, west: 18.7038, north: 49.2437, east: 18.7823), pauses: [ScooterSeasonalPause(from: "12-17", until: "03-09", timeZone: "Europe/Bratislava")]))
+        bikeSeasons.append(ScooterCity(id: "sk:Piešťany", name: "Piešťany", countryCode: "SK", center: GeoPoint(latitude: 48.5917, longitude: 17.8259), bounds: GeoBounds(south: 48.567, west: 17.7045, north: 48.6377, east: 17.8575), pauses: [ScooterSeasonalPause(from: "12-16", until: "clear", timeZone: "Europe/Bratislava")]))
     }
 }
 

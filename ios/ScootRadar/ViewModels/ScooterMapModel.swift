@@ -1211,18 +1211,15 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     /// (none with Parking spots off). Of those on a seasonal break, the season says it.
     var dockNotices: [ScooterDockNotice] {
         guard let responseMetadata else { return [] }
-        // Night bans and seasons are rules for scooters: with bikes alone they are not said.
-        let scooters = vehicleChoice.includesScooters
         let unsupported = unsupportedProviders
         let notYet = notYetBrands
         let everyProviderUnshown = everyProviderUnshown
         return ScooterDockNotice.notices(
-            curfew: scooters ? RentalCurfew.active(at: viewport.center, on: clock()) : nil,
+            // A night ban is a rule for scooters: with bikes alone it is not said.
+            curfew: vehicleChoice.includesScooters ? RentalCurfew.active(at: viewport.center, on: clock()) : nil,
             // Nor the season while a provider no longer shown, or not shown yet, runs in the view, as the website: it
             // may run through the season (Ryde in Jyväskylä).
-            season: scooters && unsupported.isEmpty && notYet.isEmpty
-                ? ScooterSeasonalPause.active(at: viewport.center, on: clock(), seasonOver: responseMetadata.seasonOver)
-                : nil,
+            season: unsupported.isEmpty && notYet.isEmpty ? season(seasonOver: responseMetadata.seasonOver) : nil,
             // Bikes in view, with Both, say nothing of the scooters; every bike passes the range minimum, so all are counted.
             scootersInView: unfilteredVisibleCount > visibleBikeProviderCounts.values.reduce(0, +),
             unsupported: everyProviderUnshown ? unsupported : [],
@@ -1233,6 +1230,19 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
             shownCount: representedVehicleCount,
             showsParking: showsParking
         )
+    }
+
+    /// The season of the town in the middle of the view, for the vehicles chosen: its scooters', or its bike shares' with
+    /// Bikes alone, and with Both where no app has scooters, as in Kladno (seasonAt on the website). Any bike in view ends
+    /// the bikes', whatever the rider's filters hide.
+    private func season(seasonOver: Set<String>) -> ScooterSeasonalPause.Active? {
+        let center = viewport.center
+        if vehicleChoice.includesScooters,
+           let season = ScooterSeasonalPause.active(at: center, on: clock(), seasonOver: seasonOver) { return season }
+        guard vehicleChoice.includesBikes, unfilteredVisibleCount == 0,
+              vehicleChoice == .bikes || !ScooterCityCatalog.cities.contains(where: { $0.bounds.contains(center) })
+        else { return nil }
+        return ScooterSeasonalPause.activeForBikes(at: center, on: clock())
     }
 
     func count(for provider: ScooterProvider) -> Int {

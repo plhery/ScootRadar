@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import {
-  appBikesProblem, bikeCities, bikesOnlyProblem, binbinAreasProblem, birdAreasProblem, catalogSystems, coverageAreas, curfewZoneProblem, kotlinCountries, scooterCities, swissCatalogProblem, swiftCityFeeds, swiftCityPauses, swiftCountries,
+  appBikesProblem, bikeCities, bikeSeasons, bikesOnlyProblem, binbinAreasProblem, birdAreasProblem, catalogSystems, coverageAreas, curfewZoneProblem, kotlinCountries, scooterCities, swissCatalogProblem, swiftCityFeeds, swiftCityPauses, swiftCountries,
   systemsWithBikes, townOutlinesProblem,
   typescriptCatalogs, typescriptCountries, validateCountries,
 } from './country-catalog.mjs';
@@ -556,6 +556,10 @@ function swiftCities() {
     bikeCities(covered, bikeSystems, countries).map(city =>
       `        bikeCities.append(ScooterCity(id: ${JSON.stringify(city.id)}, name: ${JSON.stringify(city.name)}, countryCode: ${JSON.stringify(city.country)}, ` +
       `center: GeoPoint(latitude: ${city.center[0]}, longitude: ${city.center[1]}), bounds: ${swiftBounds(city.bounds)}))`));
+  const seasons = swiftAppendFunctions('appendBikeSeasons', 'bikeSeasons', '[ScooterCity]',
+    bikeSeasons(bikeSystems, bikeRentingSystems, countries).map(city =>
+      `        bikeSeasons.append(ScooterCity(id: ${JSON.stringify(city.id)}, name: ${JSON.stringify(city.name)}, countryCode: ${JSON.stringify(city.country)}, ` +
+      `center: GeoPoint(latitude: ${city.center[0]}, longitude: ${city.center[1]}), bounds: ${swiftBounds(city.bounds)}${swiftCityPauses(city)}${swiftCityFeeds(city)}))`));
 
   return `
 struct ScooterCity: Identifiable, Equatable, Sendable {
@@ -596,6 +600,10 @@ enum ScooterCityCatalog {
     /// search finds them, and one found or linked to is shown whole. In none of the scooter lists:
     /// not the start city, the nearest cities, the counts below, nor a season's, as on the web.
     static var bikeCities: [ScooterCity] { ScooterCatalog.current.bikeCities }
+
+    /// The towns whose every bike share closes for the season, as Vilnius, with their pauses and, as feeds, those of the
+    /// apps that rent bikes beside their scooters there (bikeSeasons in scripts/country-catalog.mjs).
+    static var bikeSeasons: [ScooterCity] { ScooterCatalog.current.bikeSeasons }
 
     /// How many cities the app covers, and in how many countries, for the card outside coverage:
     /// the cities above and their countries, as COVERED_CITY_TOTAL and COVERED_COUNTRY_TOTAL count them on the web.
@@ -654,6 +662,13 @@ ${bikeTowns.calls}
         return bikeCities
     }
 ${bikeTowns.functions}
+
+    static func bikeSeasons() -> [ScooterCity] {
+        var bikeSeasons: [ScooterCity] = []
+${seasons.calls}
+        return bikeSeasons
+    }
+${seasons.functions}
 }
 `;
 }
@@ -1031,6 +1046,13 @@ function coverageData() {
     bikeCities: bikeCities(scooterTowns, bikeSystems, countries).map(city => ({
       id: city.id, name: city.name, countryCode: city.country, center: city.center, bounds: boundsList(city.bounds),
     })),
+    // The towns whose every bike share closes for the season, told with bikes chosen, as the iPhone's bikeSeasons; `feeds`
+    // are those of the apps that rent bikes beside their scooters there, each in a pause of its own.
+    bikeSeasons: bikeSeasons(bikeSystems, bikeRentingSystems, countries).map(city => ({
+      id: city.id, name: city.name, countryCode: city.country, center: city.center, bounds: boundsList(city.bounds),
+      pauses: city.pauses.map(pauseData),
+      ...(city.feeds.length ? { feeds: city.feeds.map(feed => ({ id: feed.id, pause: pauseData(feed.pause) })) } : {}),
+    })),
   };
 }
 
@@ -1092,6 +1114,7 @@ function kotlinCatalogData() {
     bikeAreas: list(coverage.bikeAreas),
     cities: list(coverage.cities),
     bikeCities: list(coverage.bikeCities),
+    bikeSeasons: list(coverage.bikeSeasons),
     curfews: list(curfews.map(curfew => ({
       city: curfew.city,
       timeZone: curfew.timeZone,

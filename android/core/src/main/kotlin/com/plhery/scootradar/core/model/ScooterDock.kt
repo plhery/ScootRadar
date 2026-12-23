@@ -433,7 +433,11 @@ sealed interface ScooterDockNotice {
             )
             is Season -> when (val back = season.back) {
                 is ScooterSeasonalPause.Return.Month -> stringFormat(
-                    localized("Off season in %1\$@: scooters are back in %2\$@"),
+                    if (season.bikes) {
+                        localized("Off season in %1\$@: bikes are back in %2\$@")
+                    } else {
+                        localized("Off season in %1\$@: scooters are back in %2\$@")
+                    },
                     season.city,
                     ScooterSeasonalPause.monthName(back.month),
                 )
@@ -442,8 +446,14 @@ sealed interface ScooterDockNotice {
                     season.city,
                     ScooterSeasonalPause.dayName(back.from),
                 )
-                ScooterSeasonalPause.Return.Spring ->
-                    stringFormat(localized("Off season in %@: scooters are back in spring"), season.city)
+                ScooterSeasonalPause.Return.Spring -> stringFormat(
+                    if (season.bikes) {
+                        localized("Off season in %@: bikes are back in spring")
+                    } else {
+                        localized("Off season in %@: scooters are back in spring")
+                    },
+                    season.city,
+                )
                 ScooterSeasonalPause.Return.SeasonOver -> stringFormat(
                     localized("Off season in %@: scooters are back when the operator reopens"),
                     season.city,

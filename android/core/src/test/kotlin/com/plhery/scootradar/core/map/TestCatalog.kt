@@ -6,6 +6,7 @@ import com.plhery.scootradar.core.generated.ScooterProvider.Companion.Dott
 import com.plhery.scootradar.core.generated.ScooterProvider.Companion.Hopp
 import com.plhery.scootradar.core.generated.ScooterProvider.Companion.Jet
 import com.plhery.scootradar.core.generated.ScooterProvider.Companion.Lime
+import com.plhery.scootradar.core.generated.ScooterProvider.Companion.Nextbike
 import com.plhery.scootradar.core.generated.ScooterProvider.Companion.Publibike
 import com.plhery.scootradar.core.generated.ScooterProvider.Companion.Ryde
 import com.plhery.scootradar.core.generated.ScooterProvider.Companion.Voi
@@ -46,6 +47,12 @@ internal object TestCatalog {
 
     /** A town of bikes alone: Dott's and Voi's e-bikes, and no scooters. */
     private val paris = city("fr:Paris", "Paris", "FR", 48.8566, 2.3522, GeoBounds(48.78, 2.18, 48.945, 2.49))
+
+    /** A town of bikes alone whose bike share closes from 14 December to 1 March. */
+    private val kladno = city(
+        "cz:Kladno", "Kladno", "CZ", 50.1416, 14.0987, GeoBounds(50.1136, 14.0114, 50.1875, 14.1443),
+        pauses = listOf(ScooterSeasonalPause(from = "12-14", until = "03-01", timeZone = "Europe/Prague")),
+    )
 
     /** Oslo bans renting every night from 23:00 to 05:00. */
     private val oslo = city(
@@ -131,8 +138,14 @@ internal object TestCatalog {
             listOf(Bolt, Voi, Ryde).map { it to oslo.bounds } +
             listOf(Ryde to skien.bounds, Whoosh to astana.bounds, Whoosh to zapopan.bounds) +
             listOf(Bolt, Jet).map { it to almaty.bounds },
-        bikeCities = listOf(paris),
-        bikeAreas = listOf(Dott, Voi).map { it to paris.bounds },
+        bikeCities = listOf(paris, kladno.copy(pauses = emptyList())),
+        bikeAreas = listOf(Dott, Voi).map { it to paris.bounds } + (Nextbike to kladno.bounds),
+        // Skien's bikes are away with its scooters, and Berlin's, whose scooters run on, until April.
+        bikeSeasons = listOf(
+            kladno,
+            skien.copy(feeds = emptyList()),
+            berlin.copy(pauses = listOf(ScooterSeasonalPause(from = "11-01", until = "04-01", timeZone = "Europe/Berlin"))),
+        ),
         curfews = listOf(
             RentalCurfew(
                 city = "Oslo",

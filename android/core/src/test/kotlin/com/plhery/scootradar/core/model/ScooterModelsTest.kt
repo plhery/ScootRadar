@@ -2734,6 +2734,55 @@ class ScooterModelsTest {
         assertNotNull(ScooterSeasonalPause.active(at = skien, on = at("2027-12-15T12:00:00Z"), among = telemark))
     }
 
+    /** The bike shares that close for the winter, for a rider looking for bikes (activeBikePause on the web). */
+    @Test
+    fun theDockSaysWhenTheBikesOfATownWhoseBikeShareIsClosedAreBack() {
+        fun pause(from: String, until: String, timeZone: String) = ScooterSeasonalPause(from, until, timeZone)
+        val vilnius = ScooterCity(
+            "lt:Vilnius", "Vilnius", "LT", GeoPoint(54.68916, 25.2798), GeoBounds(54.6661, 25.2494, 54.7169, 25.3129),
+            pauses = listOf(pause("11-01", "04-01", "Europe/Vilnius")),
+        )
+        val trondheim = ScooterCity(
+            "no:Trondheim", "Trondheim", "NO", GeoPoint(63.4304, 10.3953), GeoBounds(63.3939, 10.3474, 63.4506, 10.4694),
+            pauses = listOf(pause("12-01", "spring", "Europe/Oslo")),
+            feeds = listOf(ScooterCityFeed("norway:voi_no_trondheim", pause("12-02", "03-15", "Europe/Oslo"))),
+        )
+        val towns = listOf(trondheim, vilnius)
+        val january = at("2027-01-20T12:00:00Z")
+        val april = ScooterSeasonalPause.Active(city = "Vilnius", back = ScooterSeasonalPause.Return.Month(4), bikes = true)
+        val spring = ScooterSeasonalPause.Active(city = "Trondheim", back = ScooterSeasonalPause.Return.Spring, bikes = true)
+        assertEquals(april, ScooterSeasonalPause.activeForBikes(at = vilnius.center, on = january, among = towns))
+        assertNull(ScooterSeasonalPause.activeForBikes(at = vilnius.center, on = at("2027-04-02T12:00:00Z"), among = towns))
+        // Voi rents bikes beside its scooters in Trondheim: once it is back, there may be bikes again.
+        assertEquals(spring, ScooterSeasonalPause.activeForBikes(at = trondheim.center, on = january, among = towns))
+        assertNull(ScooterSeasonalPause.activeForBikes(at = trondheim.center, on = at("2027-03-20T12:00:00Z"), among = towns))
+        assertNull(ScooterSeasonalPause.activeForBikes(at = GeoPoint(59.9139, 10.7522), on = january, among = towns))
+
+        // The sentences in every language: Android reads the iPhone's strings.
+        val sentences = mapOf(
+            "en" to ("Off season in Vilnius: bikes are back in April" to "Off season in Trondheim: bikes are back in spring"),
+            "de" to ("Saisonpause in Vilnius: Bikes wieder im April" to "Saisonpause in Trondheim: Bikes wieder im Frühling"),
+            "fr" to ("Pause saisonnière à Vilnius\u00a0: retour des vélos en avril" to
+                "Pause saisonnière à Trondheim\u00a0: retour des vélos au printemps"),
+            "it" to ("Pausa stagionale a Vilnius: bici di nuovo in aprile" to "Pausa stagionale a Trondheim: bici di nuovo in primavera"),
+            "nl" to ("Seizoenspauze in Vilnius: deelfietsen terug in april" to
+                "Seizoenspauze in Trondheim: deelfietsen terug in het voorjaar"),
+            "nb" to ("Vilnius: sesongpause, sykler igjen i april" to "Trondheim: sesongpause, syklene er tilbake til våren"),
+            "pt" to ("Pausa sazonal em Vilnius: bicicletas de volta em abril" to
+                "Pausa sazonal em Trondheim: bicicletas de volta na primavera"),
+            "es" to ("Pausa de temporada en Vilnius: las bicis vuelven en abril" to
+                "Pausa de temporada en Trondheim: las bicis vuelven en primavera"),
+            "is" to ("Vilnius: árstíðabundið hlé, hjólin koma aftur í apríl" to "Trondheim: árstíðabundið hlé, hjólin koma aftur í vor"),
+        )
+        assertEquals(ScooterLanguage.entries.mapTo(HashSet()) { it.rawValue }, sentences.keys)
+        for (language in ScooterLanguage.entries) {
+            ScooterLanguage.current = language
+            val (inApril, inSpring) = sentences.getValue(language.rawValue)
+            assertEquals(language.rawValue, inApril, ScooterDockNotice.Season(april).text)
+            assertEquals(language.rawValue, inSpring, ScooterDockNotice.Season(spring).text)
+        }
+    }
+
     @Test
     fun aPauseUntilSpringHoldsUntilMayAtTheLatestAndSaysSoWhileNoScooterIsInView() {
         // Kos's: Hoppy takes its scooters in with the end of the season, and names no day for their return.

@@ -128,7 +128,7 @@ export function systemPauses(system: RegionalScooterSystem): (SeasonalPause | un
  * Each regional system, by its feed's id (`<source>:<system>`), those of bikes alone too: nextbike takes Frýdek-Místek's
  * bikes in on 30 November and its feed answers 404 until 1 March. A pause of theirs keeps the cache's alerts quiet and
  * the feed out of the failed ones, as a scooter feed's, and the dock tells it to a rider looking for bikes
- * (activeBikePause). Their towns carry no pause in the apps' catalogs (bikeCities in scripts/country-catalog.mjs).
+ * (activeBikePause). The apps' catalogs have their towns' pauses apart (bikeSeasons in scripts/country-catalog.mjs).
  */
 export const SYSTEMS_BY_FEED = new Map([...REGIONAL_SCOOTER_SYSTEMS, ...REGIONAL_BIKE_SYSTEMS]
   .map(system => [`${regionalSource(system)}:${system.id}`, system]));
@@ -209,6 +209,9 @@ export function activeSeasonalPause(point: [number, number] | null, now: number,
   return { city: nearest.city, ...back, ...(around.some(city => city !== nearest && !seasonOf(city)) ? { besideOpen: true as const } : {}) };
 }
 
+// The systems of the apps that rent bikes beside their scooters, picked out once.
+let bikeRentingSystems: readonly RegionalScooterSystem[] | undefined;
+
 /** Whether a system has a service area at the point that is not in its seasonal pause. */
 const runsAt = ([lat, lng]: [number, number], now: number) => (system: RegionalScooterSystem) =>
   serviceAreas(system).some(area => {
@@ -222,7 +225,7 @@ const runsAt = ([lat, lng]: [number, number], now: number) => (system: RegionalS
  * `scooterSystems` runs there: with bikes alone chosen, the apps that rent bikes beside their scooters, by default.
  */
 export function activeBikePause(point: [number, number] | null, now: number,
-  scooterSystems: readonly RegionalScooterSystem[] = REGIONAL_SCOOTER_SYSTEMS.filter(appRentsBikes),
+  scooterSystems: readonly RegionalScooterSystem[] = bikeRentingSystems ??= REGIONAL_SCOOTER_SYSTEMS.filter(appRentsBikes),
   towns: readonly RegionalScooterCity[] = BIKE_AREA_TOWNS): ActiveSeasonalPause | null {
   const season = activeSeasonalPause(point, now, towns);
   return season && !season.besideOpen && !scooterSystems.some(runsAt(point!, now)) ? { ...season, bikes: true } : null;

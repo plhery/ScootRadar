@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
-  appBikesProblem, bikesOnlyProblem, binbinAreasProblem, birdAreasProblem, catalogSystems, cityKm, coverageAreas, countryCreditLinks, curfewZoneProblem, headerText, scooterCities, seasonalProblem, swissCatalogProblem, swiftCityFeeds, swiftCityPauses,
+  appBikesProblem, bikeSeasons, bikesOnlyProblem, binbinAreasProblem, birdAreasProblem, catalogSystems, cityKm, coverageAreas, countryCreditLinks, curfewZoneProblem, headerText, scooterCities, seasonalProblem, swissCatalogProblem, swiftCityFeeds, swiftCityPauses,
   swiftCountries, systemsWithBikes, timeZoneProblem, townOutlinesProblem, typescriptCatalogs, typescriptCountries, validateCityWidths, validateCountries,
 } from './country-catalog.mjs';
 import { limeGridGroups } from '../src/lib/limeGrid';
@@ -518,6 +518,27 @@ describe('the countries of data/countries.json', () => {
     const scooters = systems.filter(entry => !entry.bikesOnly);
     expect(systems.length).toBeGreaterThan(scooters.length);
     expect(bikesOnlyProblem(systems, scooterCities(swissAreas, scooters, countries.countries))).toBeNull();
+  });
+
+  it('lists the towns whose every bike share closes for the season, unless an app rents bikes there all year', () => {
+    const countryList = [{ code: 'LT', catalog: 'x', source: 'lithuania' }];
+    const pause = { from: '11-01', until: '04-01', timeZone: 'Europe/Vilnius' };
+    const bounds = { south: 54.66, west: 25.24, north: 54.72, east: 25.32 };
+    const cyclocity = { id: 'cyclocity_lt_vilnius', provider: 'cyclocity', country: 'LT', source: 'lithuania', city: 'Vilnius', center: [54.69, 25.28],
+      bounds, seasonal: pause, bikesOnly: true };
+    const seasons = (bikes, renting = []) => bikeSeasons(bikes, renting, countryList).map(({ id, pauses, feeds }) => ({ id, pauses, feeds }));
+    expect(seasons([cyclocity])).toEqual([{ id: 'lt:Vilnius', pauses: [pause], feeds: [] }]);
+    // A second bike share that stays out, in the town or in one its box meets, whose bikes may be in view.
+    const allYear = { ...cyclocity, id: 'nextbike_lt', provider: 'nextbike', seasonal: undefined };
+    expect(seasons([cyclocity, allYear])).toEqual([]);
+    expect(seasons([cyclocity, { ...allYear, city: 'Trakai', bounds: { ...bounds, west: 24.8, east: 25.25 } }])).toEqual([]);
+    expect(seasons([cyclocity, { ...allYear, city: 'Trakai', bounds: { ...bounds, west: 24.8, east: 25.2 } }]).map(town => town.id)).toEqual(['lt:Vilnius']);
+    // An app that rents bikes beside its scooters: all year, or on a break of its own, which the apps then wait for too.
+    const bolt = { ...cyclocity, id: 'bolt_lt_vilnius', provider: 'bolt', seasonal: undefined, bikesOnly: undefined };
+    expect(seasons([cyclocity], [bolt])).toEqual([]);
+    const winter = { ...pause, from: '12-01', until: '03-01' };
+    expect(seasons([cyclocity], [{ ...bolt, seasonal: winter }]))
+      .toEqual([{ id: 'lt:Vilnius', pauses: [pause], feeds: [{ id: 'lithuania:bolt_lt_vilnius', pause: winter }] }]);
   });
 
   it('adds only Lime app maps to Switzerland, each in the town of a Swiss area, and no town of its own', () => {

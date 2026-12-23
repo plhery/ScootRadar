@@ -336,28 +336,21 @@ val ScooterMapController.providerHealth: ScooterProviderHealth
 
 /**
  * The calm lines under the dock status: a night ban, the season, providers down, providers no longer shown here where
- * no other operates, truncation, parking. Night bans and seasonal pauses are scooter rules, of which nothing is said
- * with bikes alone (docs/bikes-beta.md), and the parking bays are not spoken of while Parking spots is off, as none is
- * on the map.
+ * no other operates, truncation, parking. A night ban is a scooter rule, of which nothing is said with bikes alone
+ * (docs/bikes-beta.md), and the parking bays are not spoken of while Parking spots is off, as none is on the map.
  */
 val ScooterMapController.dockNotices: List<ScooterDockNotice>
     get() {
         val responseMetadata = responseMetadata.value ?: return emptyList()
-        val scooterRules = vehicleKinds.value.includesScooters
         return ScooterDockNotice.notices(
-            curfew = if (scooterRules) RentalCurfew.active(at = viewport.value.center, on = clock(), among = catalog.curfews) else null,
-            // No season while a provider ScootRadar no longer shows here, or a brand it doesn't show yet, operates in
-            // view: it may run through it, as Ryde in Jyväskylä (dockModel.ts).
-            season = if (scooterRules && unsupportedProviders.isEmpty() && notYetBrands.isEmpty()) {
-                ScooterSeasonalPause.active(
-                    at = viewport.value.center,
-                    on = clock(),
-                    among = catalog.cities,
-                    seasonOver = responseMetadata.seasonOver,
-                )
+            curfew = if (vehicleKinds.value.includesScooters) {
+                RentalCurfew.active(at = viewport.value.center, on = clock(), among = catalog.curfews)
             } else {
                 null
             },
+            // No season while a provider ScootRadar no longer shows here, or a brand it doesn't show yet, operates in
+            // view: it may run through it, as Ryde in Jyväskylä (dockModel.ts).
+            season = if (unsupportedProviders.isEmpty() && notYetBrands.isEmpty()) season(responseMetadata.seasonOver) else null,
             // Bikes in view, with Both, say nothing of the scooters.
             scootersInView = unfilteredScootersInView,
             health = providerHealth,
@@ -369,6 +362,22 @@ val ScooterMapController.dockNotices: List<ScooterDockNotice>
             everyDeparted = everyAwayProvider.filterIsInstance<ScooterProviderAway.Departed>(),
         )
     }
+
+/**
+ * The season of the town in the middle of the view, for the vehicles chosen: its scooters', or its bike shares' with
+ * Bikes alone, and with Both where no app has scooters, as in Kladno (seasonAt on the website). Any bike in view ends the
+ * bikes', whatever the rider's filters hide.
+ */
+private fun ScooterMapController.season(seasonOver: Set<String>): ScooterSeasonalPause.Active? {
+    val center = viewport.value.center
+    val kinds = vehicleKinds.value
+    if (kinds.includesScooters) {
+        ScooterSeasonalPause.active(at = center, on = clock(), among = catalog.cities, seasonOver = seasonOver)?.let { return it }
+    }
+    if (!kinds.includesBikes || unfilteredVisibleCount > 0) return null
+    if (kinds.includesScooters && catalog.cities.any { it.bounds.contains(center) }) return null
+    return ScooterSeasonalPause.activeForBikes(at = center, on = clock(), among = catalog.bikeSeasons)
+}
 
 /**
  * The providers ScootRadar no longer shows here, where they are the only ones in view, as Ryde in Umeå: the dock's

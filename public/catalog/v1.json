@@ -1,5 +1,5 @@
 {
-"revision": "83aed87d2174eec6",
+"revision": "e074434ad5bce30a",
 "schema": 1,
 "providers": [
 {"key":"bolt","name":"Bolt","initials":"B","color":"#0b6e4f","app":{"link":"https://bolt.sng.link/Epy3j/o9sr","appStoreId":675033630,"googlePlayId":"ee.mtakso.client"},"systemIds":{"exact":[],"prefixes":["bolt"]},"rental":{"schemes":["bolt"],"hosts":["bolt.eu","bolt.com"]},"switzerland":true},
@@ -6405,6 +6405,25 @@
 {"id":"nl:Krimpenerwaard","name":"Krimpenerwaard","countryCode":"NL","center":[51.9314,4.7855],"bounds":[51.8905,4.6286,52.0051,4.8663]},
 {"id":"nl:Diemen","name":"Diemen","countryCode":"NL","center":[52.3452,4.9668],"bounds":[52.3187,4.929,52.3501,4.9745]},
 {"id":"lu:Luxembourg","name":"Luxembourg","countryCode":"LU","center":[49.6116,6.1319],"bounds":[49.561,5.9754,49.666,6.2625]}
+],
+"bikeSeasons": [
+{"id":"no:Trondheim","name":"Trondheim","countryCode":"NO","center":[63.4304,10.3953],"bounds":[63.3939,10.3474,63.4506,10.4694],"pauses":[{"from":"12-01","until":"spring","timeZone":"Europe/Oslo"}],"feeds":[{"id":"norway:dott_no_trondheim","pause":{"from":"11-14","until":"03-15","timeZone":"Europe/Oslo"}},{"id":"norway:ryde_no_trondheim","pause":{"from":"12-02","until":"03-15","timeZone":"Europe/Oslo"}},{"id":"norway:voi_no_trondheim","pause":{"from":"12-02","until":"03-15","timeZone":"Europe/Oslo"}}]},
+{"id":"fi:Turku","name":"Turku","countryCode":"FI","center":[60.4498,22.2708],"bounds":[60.3899,22.086,60.4947,22.3718],"pauses":[{"from":"12-11","until":"clear","timeZone":"Europe/Helsinki"}]},
+{"id":"cz:Přerov","name":"Přerov","countryCode":"CZ","center":[49.4564,17.4488],"bounds":[49.4221,17.3668,49.5189,17.5202],"pauses":[{"from":"01-01","until":"03-01","timeZone":"Europe/Prague"}]},
+{"id":"cz:Zlín","name":"Zlín","countryCode":"CZ","center":[49.2262,17.6654],"bounds":[49.1996,17.5625,49.2746,17.7533],"pauses":[{"from":"01-01","until":"04-01","timeZone":"Europe/Prague"}]},
+{"id":"cz:Kladno","name":"Kladno","countryCode":"CZ","center":[50.1416,14.0987],"bounds":[50.1136,14.0114,50.1875,14.1443],"pauses":[{"from":"12-14","until":"03-01","timeZone":"Europe/Prague"}]},
+{"id":"cz:Frýdek-Místek","name":"Frýdek-Místek","countryCode":"CZ","center":[49.6811,18.3437],"bounds":[49.6403,18.2592,49.7408,18.4207],"pauses":[{"from":"12-01","until":"03-01","timeZone":"Europe/Prague"}]},
+{"id":"cz:Dvůr Králové nad Labem","name":"Dvůr Králové nad Labem","countryCode":"CZ","center":[50.4321,15.8136],"bounds":[50.4086,15.78,50.4523,15.8597],"pauses":[{"from":"12-21","until":"03-20","timeZone":"Europe/Prague"}]},
+{"id":"cz:Hranice","name":"Hranice","countryCode":"CZ","center":[49.5525,17.7352],"bounds":[49.5291,17.6765,49.5742,17.7574],"pauses":[{"from":"12-16","until":"04-15","timeZone":"Europe/Prague"}]},
+{"id":"cz:Jičín","name":"Jičín","countryCode":"CZ","center":[50.4354,15.3574],"bounds":[50.4103,15.3374,50.4546,15.4055],"pauses":[{"from":"01-01","until":"03-01","timeZone":"Europe/Prague"}]},
+{"id":"cz:Otrokovice","name":"Otrokovice","countryCode":"CZ","center":[49.2093,17.5312],"bounds":[49.1944,17.5009,49.2284,17.5524],"pauses":[{"from":"01-01","until":"03-02","timeZone":"Europe/Prague"}]},
+{"id":"cz:Uničov","name":"Uničov","countryCode":"CZ","center":[49.7718,17.1192],"bounds":[49.745,17.0673,49.8032,17.1483],"pauses":[{"from":"12-16","until":"05-15","timeZone":"Europe/Prague"}]},
+{"id":"cz:Lipník nad Bečvou","name":"Lipník nad Bečvou","countryCode":"CZ","center":[49.5276,17.5875],"bounds":[49.5147,17.5658,49.535,17.6042],"pauses":[{"from":"12-16","until":"03-15","timeZone":"Europe/Prague"}]},
+{"id":"cz:Kyjov","name":"Kyjov","countryCode":"CZ","center":[49.0129,17.125],"bounds":[49.0001,17.1018,49.0542,17.1421],"pauses":[{"from":"01-01","until":"04-30","timeZone":"Europe/Prague"}]},
+{"id":"cz:Litovel","name":"Litovel","countryCode":"CZ","center":[49.7029,17.0759],"bounds":[49.6862,17.0494,49.7166,17.0878],"pauses":[{"from":"12-16","until":"05-15","timeZone":"Europe/Prague"}]},
+{"id":"lt:Vilnius","name":"Vilnius","countryCode":"LT","center":[54.68916,25.2798],"bounds":[54.6661,25.2494,54.7169,25.3129],"pauses":[{"from":"11-01","until":"04-01","timeZone":"Europe/Vilnius"}]},
+{"id":"sk:Žilina","name":"Žilina","countryCode":"SK","center":[49.2146,18.7453],"bounds":[49.192,18.7038,49.2437,18.7823],"pauses":[{"from":"12-17","until":"03-09","timeZone":"Europe/Bratislava"}]},
+{"id":"sk:Piešťany","name":"Piešťany","countryCode":"SK","center":[48.5917,17.8259],"bounds":[48.567,17.7045,48.6377,17.8575],"pauses":[{"from":"12-16","until":"clear","timeZone":"Europe/Bratislava"}]}
 ],
 "countries": {
  "anchors": {

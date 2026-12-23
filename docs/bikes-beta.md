@@ -38,10 +38,11 @@ is refused (400, "Unknown vehicle type").
   listed price or plan.
 - Night bans (`data/rental-curfews.json`) are a scooter rule: the apps say nothing of them to a reader asking for
   bikes alone. A seasonal pause is told of what is chosen: where every bike share of the town is closed for the winter
-  and no other app rents bikes there, the website's dock says "Off season in Vilnius: bikes are back in April" with
-  bikes alone, and with Both in a town of bikes alone, as Kladno (`seasonAt` in `seasonalPauses.ts`, since 23 December
-  2026). The greyed ☃️ chip of a provider on a break (`meta.onBreak`) stays the scooters'. The cache reads, awaits, counts and names as failed the
-  bikes a feed rents on through its scooters' pause, as Lime's in Mississauga (`bikesRunInPause`); a feed of bikes
+  and no other app rents bikes there, the dock says "Off season in Vilnius: bikes are back in April" with bikes alone,
+  and with Both in a town of bikes alone, as Kladno (`seasonAt` in `seasonalPauses.ts`, on the website since 23 December
+  2026; the apps from the release after 1.5.16, from the catalog's `bikeSeasons`, docs/live-catalog.md). The greyed ☃️
+  chip of a provider on a break (`meta.onBreak`) stays the scooters'. The cache reads, awaits, counts and names as failed
+  the bikes a feed rents on through its scooters' pause, as Lime's in Mississauga (`bikesRunInPause`); a feed of bikes
   alone has its own pause. Zones stay as they are in the answer, the operator's, and so do parking bays, but with
   bikes alone asked for only those of the apps that rent bikes in the town, whatever their feeds list at the moment, or
   that list one ("Bikes alone" below).

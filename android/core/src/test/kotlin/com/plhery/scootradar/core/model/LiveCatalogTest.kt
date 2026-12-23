@@ -70,6 +70,8 @@ class LiveCatalogTest {
         val live = CatalogData.value
         assertEquals(bundled.cities, live.cities)
         assertEquals(bundled.bikeCities, live.bikeCities)
+        assertEquals(bundled.bikeSeasons, live.bikeSeasons)
+        assertTrue(bundled.bikeSeasons.any { it.id == "lt:Vilnius" })
         assertEquals(bundled.countryCount, live.countryCount)
         assertEquals(bundled.regionalSystems, live.regionalSystems)
         assertEquals(bundled.bikeAreas, live.bikeAreas)
@@ -153,6 +155,7 @@ class LiveCatalogTest {
             "town ${town.string("id")}" to file.first("cities") { town.with("name", JsonPrimitive(" ")) },
             "town ${town.string("id")}" to file.first("cities") { town.with("countryCode", JsonPrimitive("CHE")) },
             "town ${town.string("id")}" to file.first("bikeCities") { town.with("countryCode", JsonPrimitive("1")) },
+            "town ${town.string("id")}" to file.first("bikeSeasons") { town.with("name", JsonPrimitive(" ")) },
             "unreadable" to file.without("cities"),
             "unreadable" to file.with("providers", JsonNull),
             "unreadable" to file.first("cities") { town.without("name") },

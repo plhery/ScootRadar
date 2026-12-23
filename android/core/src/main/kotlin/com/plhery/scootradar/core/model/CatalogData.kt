@@ -25,6 +25,8 @@ internal class CatalogData(
     val cities: List<ScooterCity>,
     /** The towns of bikes alone, as Paris, which no scooter provider serves. */
     val bikeCities: List<ScooterCity>,
+    /** The towns whose every bike share closes for the season ([ScooterCityCatalog.bikeSeasons]). */
+    val bikeSeasons: List<ScooterCity>,
     val countryCount: Int,
     val curfews: List<RentalCurfew>,
     val ruleZones: List<CityRuleZone>,
@@ -47,6 +49,7 @@ internal class CatalogData(
         bikeAreas = coverage.bikeAreas,
         cities = coverage.cities,
         bikeCities = coverage.bikeCities,
+        bikeSeasons = coverage.bikeSeasons,
         countryCount = coverage.cities.mapTo(HashSet()) { it.countryCode }.size,
         curfews = curfews,
         ruleZones = ruleZones,
@@ -83,6 +86,7 @@ internal class CatalogData(
                 systemsWithBikes = file.systemsWithBikes.map { providerArea(file.regionalSystems[it], provider) },
                 bikeAreas = file.bikeAreas.map { providerArea(it, provider) },
                 bikeCities = file.bikeCities.map(CityEntry::city),
+                bikeSeasons = file.bikeSeasons.map(CityEntry::city),
                 cities = file.cities.map(CityEntry::city),
                 countryCount = file.cities.mapTo(HashSet()) { it.countryCode }.size,
                 curfews = file.curfews.map { curfew ->
@@ -165,6 +169,7 @@ internal class CatalogData(
         val bikeAreas: List<JsonArray>,
         val cities: List<CityEntry>,
         val bikeCities: List<CityEntry>,
+        val bikeSeasons: List<CityEntry>,
         val curfews: List<CurfewEntry>,
         val ruleZones: List<RuleZoneEntry>,
         val zoneDownloads: List<ZoneDownloadEntry>,
@@ -309,6 +314,8 @@ internal class CatalogCoverage(
     val bikeAreas: List<Pair<ScooterProvider, GeoBounds>>,
     val cities: List<ScooterCity>,
     val bikeCities: List<ScooterCity>,
+    /** Empty from a file that doesn't say. */
+    val bikeSeasons: List<ScooterCity>,
     val anchors: Map<String, GeoPoint>,
     val credits: List<Pair<String, String>>,
     val regionTotals: Map<String, Map<String, ScooterRegion>>,

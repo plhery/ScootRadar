@@ -43,6 +43,8 @@ final class ScooterLiveCatalogTests: XCTestCase {
         XCTAssertEqual(snapshot.swissProviders, bundled.swissProviders)
         XCTAssertEqual(snapshot.cities, bundled.cities)
         XCTAssertEqual(snapshot.bikeCities, bundled.bikeCities)
+        XCTAssertEqual(snapshot.bikeSeasons, bundled.bikeSeasons)
+        XCTAssertTrue(bundled.bikeSeasons.contains { $0.id == "lt:Vilnius" })
         XCTAssertEqual(snapshot.cityCount, ScooterBundledCities.cityCount)
         XCTAssertEqual(snapshot.countryCount, ScooterBundledCities.countryCount)
         XCTAssertEqual(snapshot.countryAnchors.keys.sorted(), bundled.countryAnchors.keys.sorted())
@@ -176,6 +178,9 @@ final class ScooterLiveCatalogTests: XCTestCase {
         assertRefused(try catalog { json in Self.edit(&json, "cities") { $0[3]["name"] = "" } }, .town("ch:biel"))
         assertRefused(try catalog { json in Self.edit(&json, "cities") { $0[3]["id"] = "" } }, .town(""))
         assertRefused(try catalog { json in Self.edit(&json, "bikeCities") { $0[0]["countryCode"] = "" } }, .town("ch:Fribourg"))
+        assertRefused(try catalog { json in Self.edit(&json, "bikeSeasons") { $0[0]["name"] = " " } }, .town("no:Trondheim"))
+        // A file from before 23 December 2026 has none: the app then tells no season of bikes.
+        XCTAssertEqual(try ScooterLiveCatalog.snapshot(from: try catalog { $0["bikeSeasons"] = nil }).bikeSeasons, [])
     }
 
     /// A file that lost most of its towns is a mistake, not news: nine tenths of the build's are enough.

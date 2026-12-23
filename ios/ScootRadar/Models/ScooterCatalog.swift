@@ -152,6 +152,9 @@ final class ScooterCatalogSnapshot: Sendable {
     let swissProviders: [ScooterProvider]
     let cities: [ScooterCity]
     let bikeCities: [ScooterCity]
+    /// The towns whose every bike share closes for the season (ScooterCityCatalog.bikeSeasons); none in a live catalog that
+    /// doesn't say.
+    let bikeSeasons: [ScooterCity]
     let cityCount: Int
     let countryCount: Int
     let countryAnchors: [String: (latitude: Double, longitude: Double)]
@@ -170,6 +173,7 @@ final class ScooterCatalogSnapshot: Sendable {
         swissProviders: [ScooterProvider],
         cities: [ScooterCity],
         bikeCities: [ScooterCity],
+        bikeSeasons: [ScooterCity],
         cityCount: Int,
         countryCount: Int,
         countryAnchors: [String: (latitude: Double, longitude: Double)],
@@ -188,6 +192,7 @@ final class ScooterCatalogSnapshot: Sendable {
         self.swissProviders = swissProviders
         self.cities = cities
         self.bikeCities = bikeCities
+        self.bikeSeasons = bikeSeasons
         self.cityCount = cityCount
         self.countryCount = countryCount
         self.countryAnchors = countryAnchors
@@ -215,6 +220,7 @@ final class ScooterCatalogSnapshot: Sendable {
             swissProviders: ScooterBundledCoverage.swissProviders,
             cities: ScooterBundledCities.cities(),
             bikeCities: ScooterBundledCities.bikeCities(),
+            bikeSeasons: ScooterBundledCities.bikeSeasons(),
             cityCount: ScooterBundledCities.cityCount,
             countryCount: ScooterBundledCities.countryCount,
             countryAnchors: ScooterBundledCountries.anchors,

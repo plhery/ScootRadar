@@ -155,11 +155,13 @@ enum ScooterLiveCatalog {
         let bikeAreas: [Area]
         let cities: [City]
         let bikeCities: [City]
+        /// The towns whose every bike share closes for the season: since 23 December 2026.
+        let bikeSeasons: [City]?
         let countries: Countries
 
         private enum CodingKeys: String, CodingKey {
             case revision, schema, providers, matcherOrder, swissAreas, regionalSystems, systemsWithBikes, bikeAreas, cities, bikeCities,
-                countries
+                bikeSeasons, countries
         }
 
         /// The format first: a file of another one is told apart from one this app cannot read.
@@ -177,6 +179,7 @@ enum ScooterLiveCatalog {
             bikeAreas = try container.decode([Area].self, forKey: .bikeAreas)
             cities = try container.decode([City].self, forKey: .cities)
             bikeCities = try container.decode([City].self, forKey: .bikeCities)
+            bikeSeasons = try container.decodeIfPresent([City].self, forKey: .bikeSeasons)
             countries = try container.decode(Countries.self, forKey: .countries)
         }
     }
@@ -211,7 +214,7 @@ enum ScooterLiveCatalog {
             throw Problem.systemsWithBikes(position)
         }
         for area in file.bikeAreas { try checkBox(area.bounds, "\(area.provider)'s bike area") }
-        for town in file.cities + file.bikeCities {
+        for town in file.cities + file.bikeCities + (file.bikeSeasons ?? []) {
             guard !town.id.isEmpty, !town.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
                   town.countryCode.count == 2,
                   town.countryCode.unicodeScalars.allSatisfy({ ("A"..."Z").contains($0) || ("a"..."z").contains($0) }) else {
@@ -377,6 +380,7 @@ enum ScooterLiveCatalog {
             swissProviders: file.providers.filter { $0.switzerland == true }.compactMap { known[$0.key] },
             cities: cities,
             bikeCities: file.bikeCities.map(city),
+            bikeSeasons: (file.bikeSeasons ?? []).map(city),
             cityCount: cities.count,
             countryCount: Set(cities.map(\.countryCode)).count,
             countryAnchors: file.countries.anchors.mapValues { (latitude: $0[0], longitude: $0[1]) },

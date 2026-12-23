@@ -9,8 +9,9 @@ import {
 import { SWISS_SCOOTER_AREAS } from '@/lib/feedCoverage';
 import { boundsContainPoint } from '@/lib/geo';
 import {
-  REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_CITIES, REGIONAL_SCOOTER_SYSTEMS, regionalCityId, regionalSource, serviceAreas,
+  BIKE_AREA_TOWNS, REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_CITIES, REGIONAL_SCOOTER_SYSTEMS, regionalCityId, regionalSource, serviceAreas,
 } from '@/lib/regionalScooterSystems';
+import { activeBikePause } from '@/lib/seasonalPauses';
 
 const PARADEPLATZ: [number, number] = [47.369, 8.539];
 const LUNGERN: [number, number] = [46.7741, 8.1558];
@@ -182,8 +183,8 @@ describe('the count of covered cities and countries', () => {
 });
 
 describe('iOS city catalogue', () => {
-  /** The towns the Swift catalog appends to `list`, cities or bikeCities, as the web's lists have them. */
-  function swiftCities(list: 'cities' | 'bikeCities') {
+  /** The towns the Swift catalog appends to `list`, as the web's lists have them. */
+  function swiftCities(list: 'cities' | 'bikeCities' | 'bikeSeasons') {
     const swift = readFileSync('ios/ScootRadar/Models/ProviderCatalog.generated.swift', 'utf8');
     const text = '("(?:[^"\\\\]|\\\\.)*")';
     const number = '(-?[\\d.]+)';
@@ -218,6 +219,14 @@ describe('iOS city catalogue', () => {
     expect(bikeTowns).toEqual(BIKE_CATALOG_CITIES);
     expect(bikeTowns.map(town => town.id)).toContain('fr:Paris');
     expect(bikeTowns.filter(town => CATALOG_CITIES.some(city => city.id === town.id))).toEqual([]);
+  });
+
+  // The towns whose bikes the website says are off season at some time of the year (activeBikePause), as Vilnius.
+  it('is generated with the towns whose every bike share closes for the season', () => {
+    const days = Array.from({ length: 12 }, (_, month) => Date.UTC(2027, month, 20, 12));
+    const closing = BIKE_AREA_TOWNS.filter(town => days.some(day => activeBikePause(town.center, day)?.city === town.city));
+    expect(closing.map(town => town.id)).toContain('lt:Vilnius');
+    expect(swiftCities('bikeSeasons')).toEqual(closing.map(({ id, city, country, center, bounds }) => ({ id, city, country, center, bounds })));
   });
 
   // Where a rider asking for bikes is covered, and which providers run there: the areas of the feeds of bikes alone,

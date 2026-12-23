@@ -2047,6 +2047,8 @@ struct ScooterSeasonalPause: Equatable, Sendable {
         let back: Return
         /// The box of a city that has scooters now holds the point too, as Oslo's does in Lørenskog.
         var besideOpen = false
+        /// It is the town's bikes that are away (activeForBikes), as Vilnius's Cyclocity until April.
+        var bikes = false
 
         /// Whether it gives way once scooters are in view: one with no end to wait for, whose operator may bring them
         /// back any day, and one beside a town that has scooters, whose they may be.
@@ -2134,6 +2136,24 @@ struct ScooterSeasonalPause: Equatable, Sendable {
         }
         guard let itsReturn = season(of: nearest) else { return nil }
         return Active(city: nearest.name, back: itsReturn, besideOpen: around.contains { $0.id != nearest.id && season(of: $0) == nil })
+    }
+
+    /// The town at that point whose every bike share is closed for the season, and when its bikes come back: Trondheim
+    /// Bysykkel, away from 1 December 2026 until spring, and Vilnius's Cyclocity, until April. Nil while an app that rents
+    /// bikes beside its scooters there, the town's `feeds`, is not in a pause of its own (activeBikePause on the web).
+    static func activeForBikes(
+        at point: GeoPoint,
+        on date: Date,
+        among towns: [ScooterCity] = ScooterCityCatalog.bikeSeasons
+    ) -> Active? {
+        let around = towns.filter { $0.bounds.contains(point) }
+        guard let nearest = around.min(by: { $0.center.distance(to: point) < $1.center.distance(to: point) }),
+              let itsReturn = Self.back(nearest.pauses, on: date),
+              around.allSatisfy({ town in
+                  Self.back(town.pauses, on: date) != nil && town.feeds.allSatisfy { $0.pause?.holds(on: date) == true }
+              })
+        else { return nil }
+        return Active(city: nearest.name, back: itsReturn, bikes: true)
     }
 
     /// Whether the city's operators have all closed its season, or are in their
@@ -2930,7 +2950,7 @@ struct ScooterDockLine: Equatable, Sendable {
 enum ScooterDockNotice: Hashable, Identifiable, Sendable {
     /// The city in view bans renting at night: a moon rather than a warning.
     case curfew(RentalCurfew.Active)
-    /// The city in view has no scooters this part of the year: a calendar.
+    /// The city in view has no scooters this part of the year, or with bikes chosen no bikes: a calendar.
     case season(ScooterSeasonalPause.Active)
     /// Named providers, in catalogue order; never empty.
     case providersDown([ScooterProvider])
@@ -2978,7 +2998,9 @@ enum ScooterDockNotice: Hashable, Identifiable, Sendable {
             switch season.back {
             case let .month(month):
                 String(
-                    format: String(localized: "Off season in %1$@: scooters are back in %2$@"),
+                    format: season.bikes
+                        ? String(localized: "Off season in %1$@: bikes are back in %2$@")
+                        : String(localized: "Off season in %1$@: scooters are back in %2$@"),
                     season.city,
                     ScooterSeasonalPause.monthName(month)
                 )
@@ -2989,7 +3011,12 @@ enum ScooterDockNotice: Hashable, Identifiable, Sendable {
                     ScooterSeasonalPause.dayName(from)
                 )
             case .spring:
-                String(format: String(localized: "Off season in %@: scooters are back in spring"), season.city)
+                String(
+                    format: season.bikes
+                        ? String(localized: "Off season in %@: bikes are back in spring")
+                        : String(localized: "Off season in %@: scooters are back in spring"),
+                    season.city
+                )
             case .seasonOver:
                 String(
                     format: String(localized: "Off season in %@: scooters are back when the operator reopens"),

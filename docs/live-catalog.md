@@ -41,6 +41,7 @@ gets a 304. About 746 KB, 174 KB compressed.
               "pauses": [{"from": "…", "until": "…", "timeZone": "…"}],              // optional
               "feeds": [{"id": "…", "pause": {"from": "…", "until": "…", "timeZone": "…"}}]}],  // optional; pause optional
   "bikeCities": [{"id": "…", "name": "…", "countryCode": "…", "center": [lat, lng], "bounds": [s, w, n, e]}],
+  "bikeSeasons": [{"id": "lt:Vilnius", "…": "…", "pauses": ["…"], "feeds": ["…"]}],  // since 23 December 2026: as in cities
   "countries": {"anchors": {"de": [lat, lng]}, "credits": [{"title": "…", "url": "…"}],
                 "regionTotals": {"us": {"ca": {"name": "California", "names": {"fr": "Californie"}, "latitude": 0, "longitude": 0}}}}
 }
@@ -54,6 +55,12 @@ ProviderCatalog.generated.swift.
 (docs/bikes-beta.md, "Bikes alone"). Both are optional to an app: one of a file without them lists
 every app of the view, as the apps released before do, which pass over them. A position is counted
 in the file's rows, before the app leaves out those of brands it doesn't know.
+
+`bikeSeasons` are the towns whose every bike share closes for the season, with their `pauses`: with
+bikes chosen, the dock says when they are back ("Off season in Vilnius: bikes are back in April").
+`feeds` are those of the apps that rent bikes beside their scooters there, each with its own pause,
+which has to hold too. Optional to an app: one of a file without it says nothing of the bikes'
+season, as the apps up to 1.5.16, which pass over it.
 
 Not in it: the night bans (data/rental-curfews.json), the rule zones and the city zones. A brand's
 town with a night ban added after a release gets it with the next release.

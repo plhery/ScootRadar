@@ -204,7 +204,7 @@ internal class LiveCatalogSnapshot(
             }
             for (system in regionalSystems + bikeAreas) providerArea(system)
             systemsWithBikes?.firstOrNull { it !in regionalSystems.indices }?.let { invalid("systemsWithBikes $it") }
-            for (town in cities + bikeCities) {
+            for (town in cities + bikeCities + bikeSeasons) {
                 if (town.id.isEmpty() || town.name.isBlank() || !countryCode.matches(town.countryCode)) invalid("town ${town.id}")
                 point(town.center)
                 box(town.bounds)
@@ -259,6 +259,7 @@ internal class LiveCatalogSnapshot(
                     bikeAreas = bikeAreas.mapNotNull { known(it, byKey) },
                     cities = cities.map(CatalogData.CityEntry::city),
                     bikeCities = bikeCities.map(CatalogData.CityEntry::city),
+                    bikeSeasons = bikeSeasons.map(CatalogData.CityEntry::city),
                     anchors = countries.anchors(),
                     credits = countries.credits(),
                     regionTotals = countries.regionTotals(),
@@ -355,6 +356,8 @@ internal class LiveCatalogSnapshot(
         val bikeAreas: List<JsonArray>,
         val cities: List<CatalogData.CityEntry>,
         val bikeCities: List<CatalogData.CityEntry>,
+        /** The towns whose every bike share closes for the season: since 23 December 2026. */
+        val bikeSeasons: List<CatalogData.CityEntry> = emptyList(),
         val countries: CatalogData.CountriesEntry,
     )
 

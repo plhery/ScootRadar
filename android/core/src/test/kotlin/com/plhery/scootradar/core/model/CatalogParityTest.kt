@@ -121,24 +121,24 @@ class CatalogParityTest {
 
     @Test
     fun citiesAreTheSwiftOnes() {
-        val cities = data.cities.map { city ->
+        fun rows(list: String, towns: List<ScooterCity>) = towns.map { city ->
             val pauses = if (city.pauses.isEmpty()) "" else city.pauses.joinToString(", ", ", pauses: [", "]", transform = ::pause)
             val feeds = if (city.feeds.isEmpty()) "" else city.feeds.joinToString(", ", ", feeds: [", "]") { feed ->
                 "ScooterCityFeed(id: ${string(feed.id)}${feed.pause?.let { ", pause: ${pause(it)}" } ?: ""})"
             }
-            "        cities.append(ScooterCity(id: ${string(city.id)}, name: ${string(city.name)}, " +
+            "        $list.append(ScooterCity(id: ${string(city.id)}, name: ${string(city.name)}, " +
                 "countryCode: ${string(city.countryCode)}, center: GeoPoint(latitude: ${number(city.center.latitude)}, " +
                 "longitude: ${number(city.center.longitude)}), bounds: ${bounds(city.bounds)}$pauses$feeds))"
         }
-        assertEquals(swift.filter { it.startsWith("        cities.append(") }, cities)
+        assertEquals(swift.filter { it.startsWith("        cities.append(") }, rows("cities", data.cities))
         // The towns of bikes alone, as Paris, apart: the iPhone's bikeCities.
-        val bikeCities = data.bikeCities.map { city ->
-            "        bikeCities.append(ScooterCity(id: ${string(city.id)}, name: ${string(city.name)}, " +
-                "countryCode: ${string(city.countryCode)}, center: GeoPoint(latitude: ${number(city.center.latitude)}, " +
-                "longitude: ${number(city.center.longitude)}), bounds: ${bounds(city.bounds)}))"
-        }
+        val bikeCities = rows("bikeCities", data.bikeCities)
         assertTrue(bikeCities.any { it.contains("id: \"fr:Paris\"") })
         assertEquals(swift.filter { it.startsWith("        bikeCities.append(") }, bikeCities)
+        // Those whose every bike share closes for the season, as Vilnius: the iPhone's bikeSeasons.
+        val bikeSeasons = rows("bikeSeasons", data.bikeSeasons)
+        assertTrue(bikeSeasons.any { it.contains("id: \"lt:Vilnius\"") })
+        assertEquals(swift.filter { it.startsWith("        bikeSeasons.append(") }, bikeSeasons)
         assertTrue("    static let cityCount = ${ScooterCityCatalog.cityCount}" in swift)
         assertTrue("    static let countryCount = ${ScooterCityCatalog.countryCount}" in swift)
     }
