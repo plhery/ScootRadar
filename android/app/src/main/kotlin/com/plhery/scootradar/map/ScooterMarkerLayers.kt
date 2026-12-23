@@ -34,7 +34,7 @@ class MarkerFeature(
     val isRaised: Boolean = false,
     /** The picture's scale: other than 1 only for a dot easing, in the movers' layers. */
     val size: Double = 1.0,
-    /** Over the rider: a city's total, in the overview. */
+    /** In the cities' layer, over the selected scooter and the names: a city's total, in the overview. */
     val isOver: Boolean = false,
     /** A faded group or bike whose new positions are on their way: its own layer breathes. */
     val isUpdating: Boolean = false,
@@ -423,8 +423,7 @@ data class CircleLayerSpec(
 /**
  * The markers' layers, above the whole ground, bottom to top: the faded markers under everything (MKAnnotation's
  * zPriority min), the dots and the bays in the order of their zPriority, the selected one above them, the names,
- * the rider above them (prioritizeUserLocationView), and the cities' totals of the overview above all, where the
- * iPhone draws the rider over its city's. Every one keeps every marker, overlapping or not: MapKit's required
+ * the cities' totals of the overview, and the rider above them all (prioritizeUserLocationView). Every one keeps every marker, overlapping or not: MapKit's required
  * display priority, without collisions (MAP-267). The dots easing are drawn meanwhile by the movers' layers, above
  * the others of theirs, and the scooters' own layers leave them unseen.
  */
@@ -452,11 +451,9 @@ object ScooterMarkerLayers {
     const val MOVING_RAISED = "scooters-moving-selected"
 
     /**
-     * The cities' totals of the overview, over the rider: at the zooms where they show, the rider's dot stands on
-     * the total of the city it is in, and would hide its digits. The dot keeps its place, under the total, its beam
-     * showing past it. Over the selected scooter and its name too, which the rider is drawn over, and the selected
-     * bay: a total that would cover them is hidden instead (ScooterMarkerScene.heldFrames), as the iPhone draws them
-     * over it.
+     * The cities' totals of the overview, under the rider alone, whose dot stands on the total of the city it is in,
+     * as on the iPhone. Over the selected scooter, its name and the selected bay: a total that would cover them is
+     * hidden instead (ScooterMarkerScene.heldFrames), as the iPhone draws them over it.
      */
     const val CITIES = "scooter-cities"
 
@@ -525,7 +522,7 @@ object ScooterMarkerLayers {
     /** A band's filter once its markers are handed back to their layer, until its own is taken out. */
     const val NOTHING = "[\"boolean\",false]"
 
-    /** The rider's layers, bottom to top, which ScooterRider adds above the markers'. */
+    /** The rider's layers, bottom to top, which ScooterRider adds above the markers' and the cities' totals. */
     val riderLayers = listOf(RIDER_HALO, RIDER_BEAM, RIDER_SHADOW, RIDER_RING, RIDER)
 
     /** Whether a faded marker breathes, its new positions being on their way. */
@@ -533,7 +530,7 @@ object ScooterMarkerLayers {
     const val NOT_UPDATING = "[\"!\",[\"has\",\"updating\"]]"
 
     val order = listOf(LAST_SEEN, LAST_SEEN_UPDATING, LAST_SEEN_BIKES, LAST_SEEN_BIKES_UPDATING, LAST_SEEN_DOTS, LAST_SEEN_DOTS_UPDATING) +
-        listOf(MARKERS, MOVING, RAISED, MOVING_RAISED, PILLS) + riderLayers + CITIES
+        listOf(MARKERS, MOVING, RAISED, MOVING_RAISED, PILLS, CITIES) + riderLayers
 
     /** What every marker layer shares: a picture of its own at its place, never hidden, never turned or tilted. */
     private fun pictures(anchor: String) = mapOf(
@@ -636,7 +633,7 @@ object ScooterMarkerLayers {
     /** The ring of the ground's colour around a faded dot, in points. */
     const val FADED_RING = 1.5
 
-    /** The cities' totals' layer, added over the rider's: those of the scooters' source written over it. */
+    /** The cities' totals' layer, added over the names' and under the rider's: those of the scooters' source written for it. */
     val cities = SymbolLayerSpec(
         CITIES,
         MARKERS_SOURCE,

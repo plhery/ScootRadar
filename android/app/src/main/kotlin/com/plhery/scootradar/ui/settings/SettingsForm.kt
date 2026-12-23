@@ -29,8 +29,12 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -83,6 +87,7 @@ import com.plhery.scootradar.ui.theme.motion
 import com.plhery.scootradar.ui.theme.scootColors
 import com.plhery.scootradar.ui.theme.shrinking
 import com.plhery.scootradar.ui.theme.weight
+import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
 
 // SwiftUI's Form as iOS 26 draws it in a sheet, with its Toggle, Stepper, segmented Picker and Label, and ExternalLinkRow in
@@ -458,15 +463,42 @@ internal fun <T> FormSegmentedRow(
     }
 }
 
+/**
+ * The − or the + of a stepper: a step for a tap, and held down, as on the iPhone's (UIStepper's autorepeat), more of
+ * them after half a second, until the finger lifts or the end of the range is reached.
+ */
 @Composable
-private fun StepperHalf(symbol: ImageVector, enabled: Boolean, onClick: () -> Unit) {
+private fun StepperHalf(symbol: ImageVector, enabled: Boolean, onStep: () -> Unit) {
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    val step by rememberUpdatedState(onStep)
+    val canStep by rememberUpdatedState(enabled)
+    // Whether this press has stepped by itself: lifting the finger is then no tap.
+    var repeats by remember { mutableStateOf(false) }
+    LaunchedEffect(pressed) {
+        repeats = false
+        if (!pressed) return@LaunchedEffect
+        delay(STEPPER_HOLD_MS)
+        repeats = true
+        while (canStep) {
+            step()
+            delay(STEPPER_REPEAT_MS)
+        }
+    }
     Box(
-        Modifier.widthIn(min = 46.dp).height(32.dp).plainButton(enabled = enabled, onClick = onClick),
+        Modifier
+            .widthIn(min = 46.dp)
+            .height(32.dp)
+            .plainButton(enabled = enabled, interaction = interaction) { if (!repeats) step() },
         contentAlignment = Alignment.Center,
     ) {
         FixedSymbol(symbol, 15f, if (enabled) scootColors.label else scootColors.tertiaryLabel)
     }
 }
+
+/** How long a stepper's button is held before it steps by itself, and the time between two of those steps. */
+private const val STEPPER_HOLD_MS = 500L
+private const val STEPPER_REPEAT_MS = 100L
 
 /** How far a section stands in from the sheet's edges. */
 internal val SECTION_MARGIN = 16.dp

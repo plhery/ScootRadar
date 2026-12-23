@@ -418,7 +418,7 @@ class MarkerMotionTest {
         assertEquals("[\"has\",\"raised\"]", specs.getValue(ScooterMarkerLayers.MOVING_RAISED).filter)
         // The scooters' own layers leave the dots easing to them by a paint property reading their feature state, not
         // by a filter or a property written to their source, which MapLibre would lay out again.
-        // The cities' totals of the overview are the layer's over the rider's.
+        // The cities' totals of the overview are their own layer's.
         assertEquals("[\"!\",[\"any\",[\"has\",\"raised\"],[\"has\",\"over\"]]]", specs.getValue(ScooterMarkerLayers.MARKERS).filter)
         assertEquals("[\"has\",\"raised\"]", specs.getValue(ScooterMarkerLayers.RAISED).filter)
         // A cluster under the chrome is hidden the same way, by a state of its own (CountsClearOfTheChromeTest).

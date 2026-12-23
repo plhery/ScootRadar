@@ -85,6 +85,13 @@ class BikeMarkersTest {
             assertEquals("$diameter: the bike's colour reaches the corner", fill, square.getPixel(corner, corner))
             assertTrue("$diameter: the scooter's ring is there", difference(fill, round.getPixel(corner, corner)) > 100)
         }
+
+        // Rounded by 0.28 of its side, as the website's and the iPhone's: its colour ends 0.836 of the way there.
+        val bike = art.image(
+            ScooterMarkerArt.Key(ScooterProvider.Lime, 30.0, ScooterDotState.Plain, showsInitials = false, isDark = false, isBike = true),
+        )
+        val past = (bike.width / 2 - 45 * 0.87).toInt()
+        assertTrue("the bike's ring is there", difference(bike.getPixel(bike.width / 2, bike.height / 2), bike.getPixel(past, past)) > 100)
     }
 
     @Test

@@ -225,12 +225,12 @@ internal fun FilterSheetContent(
                 if (kinds != null) VehicleKindsFilter(kinds, onChoose = onChooseKinds)
                 // Bikes alone are judged by no range: the slider would filter nothing.
                 if (kinds != ScooterVehicleKinds.Bikes) {
-                    // With both kinds, it says whom it judges, before what it asks of them.
-                    val help = if (kinds == ScooterVehicleKinds.Both) {
-                        listOfNotNull(localized("The range applies to scooters only."), rangeHelp).joinToString(" ")
-                    } else {
-                        rangeHelp
-                    }
+                    // With both kinds, a line of its own says whom it judges, after what it asks of them, as on the
+                    // iPhone: every bike passes, whatever the minimum.
+                    val help = listOfNotNull(
+                        rangeHelp,
+                        localized("The range applies to scooters only.").takeIf { kinds == ScooterVehicleKinds.Both },
+                    )
                     RangeFilter(minimumRange, rangeUnit, help, onChoose = onChooseRange)
                 }
                 if (showsParking != null) ParkingFilter(showsParking, onChoose = onChooseParking)
@@ -326,7 +326,7 @@ private fun ParkingFilter(isOn: Boolean, onChoose: (Boolean) -> Unit) {
  * which TalkBack reads right after the slider, as it describes the choice.
  */
 @Composable
-private fun RangeFilter(minimum: Int, unit: ScooterRangeFilter.Unit, help: String?, onChoose: (Int) -> Unit) {
+private fun RangeFilter(minimum: Int, unit: ScooterRangeFilter.Unit, help: List<String>, onChoose: (Int) -> Unit) {
     val colors = scootColors
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -350,9 +350,9 @@ private fun RangeFilter(minimum: Int, unit: ScooterRangeFilter.Unit, help: Strin
         ) {
             RangeSlider(minimum, unit, onChoose)
         }
-        if (help != null) {
+        for (line in help) {
             Text(
-                help,
+                line,
                 style = ScootType.footnote,
                 color = colors.secondaryText,
                 modifier = Modifier.padding(horizontal = 4.dp),

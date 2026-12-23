@@ -758,9 +758,9 @@ class ScooterMarkers(
         for (spec in ScooterMarkerLayers.specs) addLayer(style, spec)
         // The faded scooters' dots over the faded groups and bikes, under the scooters.
         for (spec in ScooterMarkerLayers.fadedDots) addLayer(style, spec, below = ScooterMarkerLayers.MARKERS)
-        // The rider above them all, but for the cities' totals.
-        ScooterRider.addLayers(style)
+        // The cities' totals over the names, and the rider above them all.
         addLayer(style, ScooterMarkerLayers.cities)
+        ScooterRider.addLayers(style)
     }
 
     private fun addLayer(style: Style, spec: SymbolLayerSpec, below: String? = null) {

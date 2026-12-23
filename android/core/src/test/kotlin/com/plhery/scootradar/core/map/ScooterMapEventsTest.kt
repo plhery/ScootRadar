@@ -209,7 +209,7 @@ class ScooterMapEventsTest {
                 TrackedEvent("range_filter", value = 12_000),
                 TrackedEvent("filters_reset"),
             ),
-            analytics.events,
+            analytics.events.filter { it.name != "units_change" },
         )
     }
 
@@ -252,7 +252,7 @@ class ScooterMapEventsTest {
                 TrackedEvent("filters_reset"),
                 TrackedEvent("range_filter", value = 2_000),
             ),
-            analytics.events,
+            analytics.events.filter { it.name != "units_change" },
         )
     }
 
@@ -285,6 +285,11 @@ class ScooterMapEventsTest {
         model.setRidePass(ProviderRidePass(enabled = true, freeUnlock = true, freeMinutes = 30, expiryDate = Instant.ofEpochSecond(1_800_000_000)), Lime)
         model.setLanguageChoice(ScooterLanguageChoice.Language(ScooterLanguage.Fr))
         model.setLanguageChoice(ScooterLanguageChoice.Automatic)
+        model.setUnits(ScooterUnits.Imperial)
+        // Chosen already.
+        model.setUnits(ScooterUnits.Imperial)
+        model.setUnits(ScooterUnits.Metric)
+        model.setUnits(ScooterUnits.Automatic)
 
         assertEquals(
             listOf(
@@ -303,6 +308,9 @@ class ScooterMapEventsTest {
                 TrackedEvent("ride_pass_change", provider = "lime"),
                 TrackedEvent("language_change", result = "fr"),
                 TrackedEvent("language_change", result = "auto"),
+                TrackedEvent("units_change", result = "imperial"),
+                TrackedEvent("units_change", result = "metric"),
+                TrackedEvent("units_change", result = "auto"),
             ),
             analytics.events,
         )

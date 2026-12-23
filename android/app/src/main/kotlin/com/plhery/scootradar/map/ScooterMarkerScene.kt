@@ -296,7 +296,7 @@ data class MarkerParent(
     val walkRemainingMetres: Double? = null,
     val isWalking: Boolean = false,
     val usesServerClusters: Boolean = false,
-    /** The map shows the cities' totals (the response's overview): they are drawn over the rider. */
+    /** The map shows the cities' totals (the response's overview): a layer of their own draws them. */
     val isOverview: Boolean = false,
     val language: ScooterLanguage = ScooterLanguage.En,
     /** The kinds of vehicle the map shows, which the groups are read as counting. */
@@ -379,7 +379,7 @@ class ScooterMarkerScene(
 ) {
     var parent = MarkerParent()
         set(value) {
-            // The cities' totals go over the rider, or back under it with the other clusters.
+            // The cities' totals go to their own layer, or back to the other clusters'.
             if (value.isOverview != field.isOverview) markersVersion += 1
             field = value
         }
@@ -1335,10 +1335,10 @@ class ScooterMarkerScene(
     /**
      * What else a count keeps off, in the overview: what is selected, the scooter or the bay walked to, which stays on
      * the map at any zoom: the scooter's dot in the square of its footprint and its name, and the bay's balloon, in the
-     * map's points. The cities' totals are drawn over the rider's layers there (ScooterMarkerLayers.CITIES), and the
-     * rider over the selected dot, as the iPhone draws it (zPriority .max); the iPhone draws that dot and its name over
-     * every total (zPriority 900, above any total's), and the selected bay too (.defaultSelected, 1000), so a total
-     * that would cover them makes way instead. Elsewhere the clusters are drawn under them.
+     * map's points. The cities' totals are drawn over them there (ScooterMarkerLayers.CITIES), where the iPhone draws
+     * that dot and its name over every total (zPriority 900, above any total's), and the selected bay too
+     * (.defaultSelected, 1000), so a total that would cover them makes way instead. Elsewhere the clusters are drawn
+     * under them.
      */
     fun heldFrames(map: MarkerMap): List<ScreenRect> {
         if (!parent.isOverview) return emptyList()

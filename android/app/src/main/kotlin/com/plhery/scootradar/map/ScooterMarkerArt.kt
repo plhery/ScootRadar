@@ -1028,10 +1028,10 @@ class ScooterMarkerArt(
         }
 
         /**
-         * A bike's corner, in parts of its half side: square enough to tell from a scooter's disc at the far zooms' few
-         * points, round enough to stay of a piece with them.
+         * A bike's corner, in parts of its half side: 0.28 of its side, as on the website and the iPhone. Square enough
+         * to tell from a scooter's disc at the far zooms' few points, round enough to stay of a piece with them.
          */
-        private const val BIKE_CORNER = 0.42
+        private const val BIKE_CORNER = 0.56
 
         private val ScooterProvider?.part: String get() = this?.rawValue ?: "none"
         private val Boolean.part: String get() = if (this) "1" else "0"

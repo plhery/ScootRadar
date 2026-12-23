@@ -107,6 +107,10 @@ object ScooterCreditsList {
                     url = URI("https://www.geoapify.com/"),
                 ),
                 Source(
+                    title = localized("Address search by Photon, komoot"),
+                    url = URI("https://photon.komoot.io/"),
+                ),
+                Source(
                     title = localized("Address data © OpenStreetMap contributors"),
                     url = URI("https://www.openstreetmap.org/copyright"),
                 ),

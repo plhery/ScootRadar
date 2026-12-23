@@ -388,10 +388,10 @@ class ScooterMarkersTest {
 
     /**
      * The Europe view on MapLibre: a city's total half under the search bar is hidden by its feature state, the source
-     * not written for it, and shows again once the bar is gone; the totals are drawn by their layer over the rider's.
+     * not written for it, and shows again once the bar is gone; the totals are drawn by their layer under the rider's.
      */
     @Test
-    fun aCityTotalUnderTheSearchBarIsHiddenAndTheTotalsAreDrawnOverTheRider() = withMarkers(zurich, mapLibreZoom = 7.0) { marked ->
+    fun aCityTotalUnderTheSearchBarIsHiddenAndTheTotalsAreDrawnUnderTheRider() = withMarkers(zurich, mapLibreZoom = 7.0) { marked ->
         val under = marked.at(195.0, 120.0)
         val clear = marked.at(195.0, 400.0)
         val clusters = listOf(
@@ -416,9 +416,9 @@ class ScooterMarkersTest {
         waitFor("TalkBack has Zürich's total alone") { reads().size == 1 && reads().none { it.startsWith("Basel") } }
         marked.phone.onMain {
             val layers = marked.phone.map.style!!.layers.map { it.id }
-            assertTrue(layers.indexOf(ScooterMarkerLayers.CITIES) > layers.indexOf(ScooterMarkerLayers.RIDER))
+            assertTrue(layers.indexOf(ScooterMarkerLayers.CITIES) in 0 until layers.indexOf(ScooterMarkerLayers.RIDER_HALO))
         }
-        // Drawn by the totals' layer, above the rider's.
+        // Drawn by the totals' layer.
         waitFor("Zürich's total is in the cities' layer") {
             marked.phone.onMain {
                 val point = marked.phone.projection.point(clear)

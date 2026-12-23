@@ -947,6 +947,8 @@ class ScooterMapController(
         val oldValue = _units.value
         _units.value = value
         if (oldValue == value) return
+        // With the values the web sends: "auto", "metric" or "imperial".
+        analytics?.track("units_change", result = value.rawValue)
         ScooterUnits.current = value
         defaults.set(value.rawValue, forKey = UNITS_KEY)
         // A minimum range is read in whole steps of the new unit: 5 km becomes 3 mi.

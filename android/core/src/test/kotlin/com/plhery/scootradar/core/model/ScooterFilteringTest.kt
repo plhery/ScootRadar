@@ -533,7 +533,7 @@ class ScooterFilteringTest {
         // own from data/countries.json, then the search's and Lille's. Which countries' and
         // their titles are data/'s, which names more as markets open: read, not named (LOG-370).
         val countries = ScooterCountryCatalog.credits
-        assertEquals(5 + countries.size, sources.size)
+        assertEquals(6 + countries.size, sources.size)
         assertEquals(
             countries.map { (title, url) -> ScooterCreditsList.Source(title = title, url = URI(url)) },
             sources.subList(2, 2 + countries.size),
@@ -544,6 +544,8 @@ class ScooterFilteringTest {
         // Searched places come from Geoapify, whose free plan asks for its name to be shown,
         // and are OpenStreetMap data, whose licence asks for this credit.
         assertTrue(sources.any { it.url.toString() == "https://www.geoapify.com/" })
+        // Photon, komoot's search on the same data, answers where Geoapify finds nothing or can't, as the website says.
+        assertTrue(sources.any { it.title == "Address search by Photon, komoot" && it.url.toString() == "https://photon.komoot.io/" })
         assertTrue(sources.any { it.url.toString() == "https://www.openstreetmap.org/copyright" })
 
         assertEquals("https://scootradar.com/privacy", ScooterLinks.privacyNotice.toString())

@@ -240,10 +240,10 @@ internal fun rememberAwayExplainer(controller: ScooterMapController): (ScooterPr
 
 /**
  * The chip of a provider ScootRadar no longer shows here, after the others, or of a brand it doesn't show here yet,
- * after those: its dot and name grey, an info symbol in place of its count, under a plain grey line where a provider
- * not sharing data has a dashed one. Never chosen and not a filter: a tap says why it isn't shown. So is that of a
- * provider gone from here or on a break, before those, with its [emoji], a waving hand or a snowman, in place of the
- * symbol.
+ * after those: its dot and name grey, an info symbol in place of its count, in a quiet fill with a plain line around
+ * it where a provider not sharing data has a dashed one. Never chosen and not a filter: a tap says why it isn't shown.
+ * So is that of a provider gone from here or on a break, before those, with its [emoji], a waving hand or a snowman,
+ * in place of the symbol.
  */
 @Composable
 internal fun UnsupportedProviderChip(
@@ -269,7 +269,8 @@ internal fun UnsupportedProviderChip(
             }
             .padding(vertical = 2.dp)
             .clip(shape)
-            .hairline(shape, colors.dockQuiet.copy(alpha = 0.7f))
+            .background(colors.dockQuietFill)
+            .hairline(shape, colors.dockHairline)
             .heightIn(min = 40.dp)
             .padding(horizontal = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(7.dp),

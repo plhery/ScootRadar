@@ -188,5 +188,6 @@ private fun sources(): List<ScooterCreditsList.Source> = listOf(
     ScooterCreditsList.Source(localized("Mobility data sources"), URI("https://opentransportdata.swiss/en/cookbook/shared-mobility/")),
     ScooterCreditsList.Source(localized("French mobility data"), URI("https://transport.data.gouv.fr/datasets?type=vehicles-sharing")),
     ScooterCreditsList.Source(localized("Address search by Geoapify"), URI("https://www.geoapify.com/")),
+    ScooterCreditsList.Source(localized("Address search by Photon, komoot"), URI("https://photon.komoot.io/")),
     ScooterCreditsList.Source(localized("Address data © OpenStreetMap contributors"), URI("https://www.openstreetmap.org/copyright")),
 )

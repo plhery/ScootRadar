@@ -548,18 +548,17 @@ class ScooterFilteringTest {
     @Test
     fun userLocationAlwaysRendersAboveScooterMarkers() {
         val order = ScooterMarkerLayers.order
-        for (layer in listOf(ScooterMarkerLayers.MARKERS, ScooterMarkerLayers.RAISED, ScooterMarkerLayers.PILLS)) {
+        for (layer in listOf(ScooterMarkerLayers.MARKERS, ScooterMarkerLayers.RAISED, ScooterMarkerLayers.PILLS, ScooterMarkerLayers.CITIES)) {
             assertTrue(layer, order.indexOf(ScooterMarkerLayers.RIDER) > order.indexOf(layer))
         }
-        // Above every scooter, bay, cluster and name; under the cities' totals of the overview alone, which it would
-        // otherwise hide the digits of (CountsClearOfTheChromeTest).
+        // Above every scooter, bay, cluster, name and city's total, as on the iPhone.
         // The faded scooters' dots, circles, are added under the scooters' layer (ScooterMarkers.addLayers).
         val symbols = ScooterMarkerLayers.specs.map { it.id }
         val markers = symbols.indexOf(ScooterMarkerLayers.MARKERS)
         assertEquals(
             order,
             symbols.take(markers) + ScooterMarkerLayers.fadedDots.map { it.id } + symbols.drop(markers) +
-                ScooterMarkerLayers.riderLayers + ScooterMarkerLayers.CITIES,
+                ScooterMarkerLayers.CITIES + ScooterMarkerLayers.riderLayers,
         )
         // The rider's halo, beam, and ring over its shadow, under its dot, all above the names (ScooterRider).
         assertEquals(
@@ -570,12 +569,12 @@ class ScooterFilteringTest {
                 ScooterMarkerLayers.RIDER_RING,
                 ScooterMarkerLayers.RIDER,
             ),
-            order.dropLast(1).takeLast(5),
+            order.takeLast(5),
         )
 
         // While they light up, the dots are drawn by bands over their layer, in the order of their priorities,
-        // under the dots easing and the selected one; the names' bands are over the names, and under the whole
-        // rider, its halo too.
+        // under the dots easing and the selected one; the names' bands are over the names, and under the
+        // cities' totals and the whole rider.
         val near = MarkerBand.Layer("scooters-band-1", ScooterMarkerLayers.MARKERS, sortKey = 690f)
         val far = MarkerBand.Layer("scooters-band-2", ScooterMarkerLayers.MARKERS, sortKey = 520f)
         val name = MarkerBand.Layer("scooter-names-band-3", ScooterMarkerLayers.PILLS, sortKey = 690f)
@@ -584,7 +583,7 @@ class ScooterFilteringTest {
         assertEquals(near.id, ScooterMarkerLayers.below(ScooterMarkerLayers.MARKERS, 600f, bands))
         assertEquals(far.id, ScooterMarkerLayers.below(ScooterMarkerLayers.MARKERS, 500f, bands))
         assertEquals(ScooterMarkerLayers.MOVING_RAISED, ScooterMarkerLayers.below(ScooterMarkerLayers.RAISED, 900f, bands))
-        assertEquals(ScooterMarkerLayers.RIDER_HALO, ScooterMarkerLayers.below(ScooterMarkerLayers.PILLS, 700f, bands))
+        assertEquals(ScooterMarkerLayers.CITIES, ScooterMarkerLayers.below(ScooterMarkerLayers.PILLS, 700f, bands))
         assertEquals(name.id, ScooterMarkerLayers.below(ScooterMarkerLayers.PILLS, 600f, bands))
         for (base in listOf(ScooterMarkerLayers.MARKERS, ScooterMarkerLayers.RAISED, ScooterMarkerLayers.PILLS)) {
             val band = ScooterMarkerLayers.band(base, 9)

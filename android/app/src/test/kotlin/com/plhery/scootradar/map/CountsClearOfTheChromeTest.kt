@@ -378,10 +378,9 @@ class CountsClearOfTheChromeTest {
     }
 
     /**
-     * In the overview the totals are drawn over the rider, and the rider over the selected scooter, as on the iPhone:
-     * a total whose disc meets the scooter walked to, which stays on the map at any zoom, or its "N min" name is
-     * hidden instead, takes no tap and is not read; one clear of them, or on the rider alone, stays
-     * (review-app-aq-ar 2).
+     * In the overview the totals are drawn over the selected scooter, where the iPhone draws it over them: a total
+     * whose disc meets the scooter walked to, which stays on the map at any zoom, or its "N min" name is hidden
+     * instead, takes no tap and is not read; one clear of them, or under the rider alone, stays (review-app-aq-ar 2).
      */
     @Test
     fun inTheOverviewATotalOnTheScooterWalkedToOrItsNameIsHiddenAndOneClearOfThemStays() {
@@ -502,10 +501,10 @@ class CountsClearOfTheChromeTest {
     }
 
     @Test
-    fun theCitiesTotalsAreDrawnOverTheRiderAndOtherClustersUnderIt() {
+    fun theCitiesTotalsAreDrawnOverTheNamesAndUnderTheRider() {
         val order = ScooterMarkerLayers.order
-        assertEquals(ScooterMarkerLayers.CITIES, order.last())
-        assertTrue(order.indexOf(ScooterMarkerLayers.CITIES) > order.indexOf(ScooterMarkerLayers.RIDER))
+        // As on the iPhone, whose rider is above everything (prioritizeUserLocationView).
+        assertEquals(listOf(ScooterMarkerLayers.PILLS, ScooterMarkerLayers.CITIES) + ScooterMarkerLayers.riderLayers, order.takeLast(7))
         val cities = ScooterMarkerLayers.cities
         assertEquals(ScooterMarkerLayers.MARKERS_SOURCE, cities.source)
         assertEquals("[\"has\",\"over\"]", cities.filter)
@@ -517,13 +516,13 @@ class CountsClearOfTheChromeTest {
         val markers = ScooterMarkerLayers.specs.first { it.id == ScooterMarkerLayers.MARKERS }
         assertEquals(markers.layout, cities.layout)
 
-        // Away from the overview a cluster stays in the scooters' layer, under the rider.
+        // Away from the overview a cluster stays in the scooters' layer, under the names.
         val map = FlatMarkerMap()
         scene.reconcileClusters(listOf(cluster("zurich", map.at(195.0, 400.0), 7023)), revision = 1)
         val street = MarkerFeatures.markers(scene, art).single()
         assertFalse(street.isOver)
         assertFalse(properties(street).has("over"))
-        // In the overview, the cities' totals go over it: written again once, as the overview starts.
+        // In the overview, the cities' totals go to theirs: written again once, as the overview starts.
         val version = scene.markersVersion
         scene.parent = MarkerParent(isOverview = true)
         assertEquals(version + 1, scene.markersVersion)

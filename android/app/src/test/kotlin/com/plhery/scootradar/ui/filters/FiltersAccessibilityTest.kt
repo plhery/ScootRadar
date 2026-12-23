@@ -91,7 +91,7 @@ class FiltersAccessibilityTest {
     /** The sheet's view, which hands TalkBack its nodes. */
     private lateinit var sheetView: View
 
-    private fun showFilters(rangeUnit: ScooterRangeFilter.Unit = ScooterRangeFilter.Unit.Kilometres) {
+    private fun showFilters(rangeUnit: ScooterRangeFilter.Unit = ScooterRangeFilter.Unit.Kilometres, kinds: ScooterVehicleKinds? = null) {
         compose.setContent {
             sheetView = LocalView.current
             ScootTheme(dark = false, reduceMotion = true) {
@@ -107,6 +107,7 @@ class FiltersAccessibilityTest {
                     rangeUnit = rangeUnit,
                     rangeHelp = ScooterRangeFilter.help(minimumRange, batteryRanges, enabledProviders),
                     onChooseRange = { chosenRanges += it; minimumRange = it },
+                    kinds = kinds,
                 )
             }
         }
@@ -277,15 +278,32 @@ class FiltersAccessibilityTest {
      * What TalkBack reads next after the slider, in the sheet's order, its spaces plain: the paragraph under it, or the
      * next section's heading where there is none.
      */
-    private fun afterTheSlider(): String {
+    private fun afterTheSlider(): String = textsAfterTheSlider().first()
+
+    private fun textsAfterTheSlider(): List<String> {
         compose.waitForIdle()
         val slider = compose.onNodeWithContentDescription("Range").fetchSemanticsNode()
         fun walk(node: SemanticsNode): List<SemanticsNode> = listOf(node) + node.children.flatMap(::walk)
         val nodes = walk(compose.onRoot().fetchSemanticsNode())
-        val next = nodes.drop(nodes.indexOfFirst { it.id == slider.id } + 1)
+        return nodes.drop(nodes.indexOfFirst { it.id == slider.id } + 1)
             .filter { node -> generateSequence(node.parent) { it.parent }.none { it.id == slider.id } }
-            .first { SemanticsProperties.Text in it.config }
-        return plainSpaces(next.config[SemanticsProperties.Text].joinToString { it.text })
+            .filter { SemanticsProperties.Text in it.config }
+            .map { next -> plainSpaces(next.config[SemanticsProperties.Text].joinToString { it.text }) }
+    }
+
+    /**
+     * With both kinds, that the range is for scooters only is a paragraph of its own, after what the minimum asks of
+     * them, as on the iPhone; it stands alone while no minimum is set.
+     */
+    @Test
+    fun withBothTheRangeSaysLastThatItIsForScooters() {
+        ScooterUnits.current = ScooterUnits.Metric
+        val scootersOnly = "The range applies to scooters only."
+        showFilters(kinds = ScooterVehicleKinds.Both)
+        assertEquals(scootersOnly, afterTheSlider())
+
+        minimumRange = 6_000
+        assertEquals(listOf(neither, scootersOnly), textsAfterTheSlider().take(2))
     }
 
     /**
