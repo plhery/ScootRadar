@@ -918,8 +918,10 @@ private val ScooterMapController.hiddenByFilters: ScooterFilterSummary?
         }
 
         var providers: List<ScooterProvider> = emptyList()
-        if (!allProvidersSelected) {
-            val shown = shownProviders
+        // Named only where one here is off for all it has: with Both, an app whose bikes alone are off is on the map
+        // (filterSummary on the website).
+        val shown = shownProviders
+        if (availableProviders.any { it !in shown }) {
             providers = availableProviders.filter { it in shown }
             if (providers.isEmpty()) {
                 providers = ScooterProvider.entries.filter { it in shown }

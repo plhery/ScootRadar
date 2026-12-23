@@ -204,9 +204,9 @@ class ScooterMapController(
 
     /**
      * The bays drawn on the map: zoom 16 and closer, for the providers that are shown ([shownProviders]: of the kinds
-     * shown, either with Both), and the bay walked to wherever the map is; none while Parking spots is off in the
-     * Filters, the bay walked to neither, as its card closes and the walk with it. With Bikes alone, none of a provider
-     * that rents no bikes here (docs/bikes-beta.md, "Bikes alone").
+     * shown, and with Both of a kind they have here), and the bay walked to wherever the map is; none while Parking spots
+     * is off in the Filters, the bay walked to neither, as its card closes and the walk with it. With Bikes alone, none
+     * of a provider that rents no bikes here (docs/bikes-beta.md, "Bikes alone").
      */
     val mapParking: List<ScooterParking>
         get() {
@@ -381,14 +381,29 @@ class ScooterMapController(
 
     /**
      * The providers shown as the kinds shown read them: those of the scooters with Scooters, of the bikes with Bikes,
-     * and with Both those on in either. A chip is on for them, and they have their zones and parking bays drawn.
+     * and with Both those on for a kind they have here, by what they rent rather than by the count of the minute: Bolt,
+     * which rents no bikes in Zürich, is off there once its scooters are. One that rents both here, or neither, is on in
+     * either set. A chip is on for them, and they have their zones and parking bays drawn (providersOn in
+     * src/lib/providerKinds.ts, the iPhone's providersShown).
      */
     val shownProviders: Set<ScooterProvider>
         get() = when (vehicleKinds.value) {
             ScooterVehicleKinds.Scooters -> enabledProviders.value
             ScooterVehicleKinds.Bikes -> enabledBikeProviders.value
-            ScooterVehicleKinds.Both -> enabledProviders.value + enabledBikeProviders.value
+            ScooterVehicleKinds.Both -> shownOfEitherKind(enabledProviders.value, enabledBikeProviders.value)
         }
+
+    private fun shownOfEitherKind(scooters: Set<ScooterProvider>, bikes: Set<ScooterProvider>): Set<ScooterProvider> {
+        if (scooters == bikes) return scooters
+        val renting = catalog.providers(viewport.value).toSet()
+        val rentingBikes = catalog.providersWithBikes(viewport.value).toSet()
+        return (scooters + bikes).filterTo(LinkedHashSet()) { provider ->
+            val bikesInView = visibleBikeProviderCounts.value[provider] ?: 0
+            val hasScooters = provider in renting || (visibleProviderCounts.value[provider] ?: 0) > bikesInView
+            val hasBikes = provider in rentingBikes || bikesInView > 0
+            hasScooters == hasBikes || provider in (if (hasScooters) scooters else bikes)
+        }
+    }
 
     private val _selectedScooterID = MutableStateFlow<String?>(null)
     val selectedScooterID: StateFlow<String?> = _selectedScooterID.asStateFlow()
@@ -1090,8 +1105,8 @@ class ScooterMapController(
         if (value != ScooterVehicleKinds.Bikes) bikesAloneCounted = false
         // The groups are those of the kinds shown alone, and the zones follow the providers of the kinds shown.
         rebuildMapClusters()
-        rebuildMapZones()
         filtersDidChange()
+        rebuildMapZones()
         fetchIfNeeded(viewport.value, debounce = true)
         return true
     }
@@ -2133,6 +2148,8 @@ class ScooterMapController(
                 rebuildMapClusters()
                 rebuildMapLastSeen()
                 rebuildVisibleCounts()
+                // With Both, an app is on for the kinds it has here, those in view among them (shownProviders).
+                if (_vehicleKinds.value == ScooterVehicleKinds.Both) rebuildMapZones()
                 distanceOrigin = fetchOrigin
                 _lastUpdated.value = observedAt
                 _lastSeenProviders.value = lastSeenStatuses(response, receivedAt = receivedAt)

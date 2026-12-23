@@ -11,6 +11,7 @@ import com.plhery.scootradar.core.model.GeoPoint
 import com.plhery.scootradar.core.model.InMemoryScooterDefaults
 import com.plhery.scootradar.core.model.MapRegion
 import com.plhery.scootradar.core.model.PinnedStreets
+import com.plhery.scootradar.core.model.Scooter
 import com.plhery.scootradar.core.model.ScooterCatalog
 import com.plhery.scootradar.core.model.ScooterClusteringPolicy
 import com.plhery.scootradar.core.model.ScooterRefreshPolicy
@@ -107,6 +108,35 @@ class ScooterMapZonesTest {
         model.setVehicleKinds(ScooterVehicleKinds.Bikes)
         assertEquals(listOf(ScooterProvider.Lime), model.availableProviders)
         assertEquals(listOf("lime:0", "bird:0"), model.mapZones.value.map { it.id })
+    }
+
+    /**
+     * With Both, an app the catalog does not list here, as Bird since it left Zürich, goes by what it has in view: with
+     * its scooters off, its zones leave with the answer that has one of them, as its chip goes off.
+     */
+    @Test
+    fun theZonesFollowTheAnswerThatShowsWhatAnAppHasHere() = runTest {
+        val api = ZoneStubAPI()
+        val area = GeoBounds(south = 47.27, west = 8.34, north = 47.49, east = 8.73)
+        val model = makeController(
+            api,
+            catalog = ScooterCatalog.Listed(
+                areas = listOf(ScooterProvider.Lime to area),
+                areasWithBikes = listOf(ScooterProvider.Lime to area),
+            ),
+        )
+        model.setShowsZones(true)
+        model.setVehicleKinds(ScooterVehicleKinds.Both)
+        model.toggle(ScooterProvider.Bird, ScooterVehicleKinds.Scooters)
+        model.updateViewport(zurich, zoom = 16)
+        assertTrue(waitUntil { model.zoneState.value == ScooterZoneState.Shown && model.lastUpdated.value != null })
+        assertEquals(listOf("lime:0", "bird:0"), model.mapZones.value.map { it.id })
+
+        api.vehicles = listOf(scooter(id = "bird-1", provider = "bird"))
+        model.refresh()
+        assertTrue(waitUntil { model.vehicles.value.size == 1 })
+        assertFalse(ScooterProvider.Bird in model.shownProviders)
+        assertEquals(listOf("lime:0"), model.mapZones.value.map { it.id })
     }
 
     @Test
@@ -1063,8 +1093,11 @@ private class ZoneStubAPI(
     override suspend fun scooters(bounds: GeoBounds, zoom: Int, minimumRange: Int): ScooterResponse {
         scootersAsked += 1
         scooterFailure?.let { throw it }
-        return ScooterResponse(vehicles = emptyList())
+        return ScooterResponse(vehicles = vehicles)
     }
+
+    /** The scooters it gives. */
+    var vehicles: List<Scooter> = emptyList()
 
     override suspend fun zonesIn(area: ScooterZoneArea): ScooterZoneResponse {
         areas += area

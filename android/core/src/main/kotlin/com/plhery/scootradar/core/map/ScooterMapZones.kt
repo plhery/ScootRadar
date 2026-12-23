@@ -212,7 +212,7 @@ private fun ScooterMapController.setZones(state: ScooterZoneState) {
 
 /**
  * Like the scooters: only the zones of the providers switched on ([ScooterMapController.shownProviders]: with Both, on
- * for either kind), and none further out than zoom 14; and the cities' rules and zones over the map.
+ * for a kind they have here), and none further out than zoom 14; and the cities' rules and zones over the map.
  */
 internal fun ScooterMapController.rebuildMapZones() {
     val providers = shownProviders

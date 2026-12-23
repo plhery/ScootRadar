@@ -12,8 +12,10 @@ import com.plhery.scootradar.core.model.InMemoryScooterDefaults
 import com.plhery.scootradar.core.model.MapRegion
 import com.plhery.scootradar.core.model.Scooter
 import com.plhery.scootradar.core.model.ScooterBikeStation
+import com.plhery.scootradar.core.model.ScooterCatalog
 import com.plhery.scootradar.core.model.ScooterCluster
 import com.plhery.scootradar.core.model.ScooterDefaults
+import com.plhery.scootradar.core.model.ScooterDockContent
 import com.plhery.scootradar.core.model.ScooterLanguage
 import com.plhery.scootradar.core.model.ScooterParking
 import com.plhery.scootradar.core.model.ScooterResponse
@@ -22,6 +24,7 @@ import com.plhery.scootradar.core.model.ScooterVehicleKinds
 import com.plhery.scootradar.core.model.ScooterVehicleKinds.Bikes
 import com.plhery.scootradar.core.model.ScooterVehicleKinds.Both
 import com.plhery.scootradar.core.model.ScooterVehicleKinds.Scooters
+import java.time.Instant
 import java.util.Locale
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.TestScope
@@ -110,6 +113,64 @@ class ScooterProviderSetsTest {
         val disabled = defaults.stringArray(forKey = "disabled-bike-providers").orEmpty()
         defaults.set(disabled - "voi", forKey = "disabled-bike-providers")
         assertEquals(setOf(Lime, Voi), idle(defaults).enabledBikeProviders.value)
+    }
+
+    /** An app whose scooters are off was shown as on through the ticks of bikes it does not rent here. */
+    @Test
+    fun withBothAnAppIsOnOnlyForAKindItHasHere() = runTest {
+        // Of Zürich's apps, PubliBike and Lime rent bikes.
+        val listed = TestCatalog.catalog as ScooterCatalog.Listed
+        val catalog = listed.copy(areasWithBikes = listOf(Publibike, Lime).map { it to TestCatalog.zurich.bounds })
+        val bays = listOf("bolt", "publibike").map { provider ->
+            ScooterParking(
+                id = "$provider:bay", provider = provider, name = "Bahnhofplatz", latitude = centre.latitude,
+                longitude = centre.longitude, mandatory = true,
+            )
+        }
+        val api = StubScooterAPI(ScooterResponse(vehicles = vehicles + scooter(id = "voi", provider = "voi"), parking = bays))
+        val model = makeController(api, catalog = catalog)
+        model.updateViewport(zurich, zoom = 18, zoomLevel = 18.0)
+        assertTrue(waitUntil { api.calls == 1 && !model.isLoading.value })
+
+        // Voi alone among the scooters, then both kinds: Voi's scooter and every bike.
+        model.toggleQuickProvider(Voi)
+        model.setVehicleKinds(Both)
+        assertTrue(waitUntil { api.calls == 2 && !model.isLoading.value })
+        assertEquals(setOf("voi", "pb-ebike", "pb-bike", "lime-bike"), shown(model))
+
+        val chips = model.dockChips.associateBy { it.provider }
+        assertTrue(chips.getValue(Voi).isEnabled)
+        assertTrue(chips.getValue(Publibike).isEnabled)
+        assertTrue(chips.getValue(Lime).isEnabled)
+        assertFalse(chips.getValue(Bolt).isEnabled)
+        assertFalse(chips.getValue(Bolt).isSelected)
+        assertEquals(listOf("publibike:bay"), model.mapParking.map { it.id })
+
+        // One tap on Bolt's chip brings its scooter.
+        model.toggleQuickProvider(Bolt)
+        assertEquals(setOf("bolt", "voi", "pb-ebike", "pb-bike", "lime-bike"), shown(model))
+        assertTrue(model.dockChips.first { it.provider == Bolt }.isEnabled)
+    }
+
+    /** With one app's bikes off, the card named every app as the only ones shown. */
+    @Test
+    fun theHiddenCardNamesTheAppsOnlyWhereOneIsOff() = runTest {
+        val model = loaded(Both, response = ScooterResponse(vehicles = listOf(bike("lime-bike", provider = "lime"))))
+        // Lime's bikes off, its scooters on: no app is off, and none is named.
+        model.toggle(Lime, Bikes)
+        val card = model.dock as ScooterDockContent.FiltersHideEverything
+        assertEquals(1, card.summary.hiddenCount)
+        assertEquals(emptyList<ScooterProvider>(), card.summary.providers)
+        assertEquals("", card.summary.body)
+        assertEquals(emptyList<String>(), model.dockLine(at = Instant.now()).details)
+
+        // Lime off for both: the others are the only ones shown, and are named.
+        model.toggle(Lime, Scooters)
+        val without = model.dock as ScooterDockContent.FiltersHideEverything
+        assertEquals(
+            ScooterProvider.entries.filter { it in TestCatalog.swissProviders && it != Lime },
+            without.summary.providers,
+        )
     }
 
     @Test
