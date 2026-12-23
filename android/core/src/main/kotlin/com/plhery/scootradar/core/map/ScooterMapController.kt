@@ -1080,15 +1080,15 @@ class ScooterMapController(
 
     /**
      * Shows the kinds a link set for its visit, or else the rider's; whether they changed. The vehicles of the kinds no
-     * longer shown leave the map at once, and those now shown are asked for at any zoom; the groups the server counted
-     * stay until the new ones come, as for a new minimum.
+     * longer shown leave the map at once, and those now shown are asked for at any zoom. So do the groups the server
+     * counted, which are of the kinds asked for then ([answerIsForKindsShown]).
      */
     private fun showVehicleKinds(): Boolean {
         val value = linkVehicleKinds ?: chosenVehicleKinds
         if (value == _vehicleKinds.value) return false
         _vehicleKinds.value = value
         if (value != ScooterVehicleKinds.Bikes) bikesAloneCounted = false
-        // A group's vehicles of a kind no longer shown leave it, and the zones follow the providers of the kinds shown.
+        // The groups are those of the kinds shown alone, and the zones follow the providers of the kinds shown.
         rebuildMapClusters()
         rebuildMapZones()
         filtersDidChange()
@@ -1888,8 +1888,20 @@ class ScooterMapController(
         _mapScootersRevision.value += 1
     }
 
+    /**
+     * Whether the answer on the map was asked for with the kinds shown. A group counts its bikes apart only where it holds
+     * some, so with Bikes just chosen Zürich's scooters read as 850 bikes until the bikes came, and for as long as the
+     * phone was offline: another choice's groups are not shown, as on the iPhone and the website.
+     */
+    internal val answerIsForKindsShown: Boolean
+        get() = queryKinds?.let { it == vehicleKinds.value } ?: true
+
+    private val shownClusters: List<ScooterCluster> get() = if (answerIsForKindsShown) clusters.value else emptyList()
+    private val shownLastSeenClusters: List<ScooterCluster>
+        get() = if (answerIsForKindsShown) lastSeenClusters.value else emptyList()
+
     private fun rebuildMapClusters() {
-        var next = clusters.value.mapNotNull { it.filtered(enabledProviders.value, enabledBikeProviders.value, vehicleKinds.value) }
+        var next = shownClusters.mapNotNull { it.filtered(enabledProviders.value, enabledBikeProviders.value, vehicleKinds.value) }
         if (responseMetadata.value?.overview == true) {
             val language = language.value
             val locale = language.locale
@@ -1913,7 +1925,7 @@ class ScooterMapController(
             enabledBikeProviders = enabledBikeProviders.value,
         )
         val groups = if (responseMetadata.value?.mode == "clusters") {
-            lastSeenClusters.value.mapNotNull { it.filtered(enabledProviders.value, enabledBikeProviders.value, vehicleKinds.value) }
+            shownLastSeenClusters.mapNotNull { it.filtered(enabledProviders.value, enabledBikeProviders.value, vehicleKinds.value) }
         } else {
             emptyList()
         }
@@ -1950,7 +1962,7 @@ class ScooterMapController(
         var unfilteredCount = summary.unfilteredCount
         val unfilteredProviders = summary.unfilteredProviders.toMutableSet()
         if (responseMetadata.value?.mode == "clusters") {
-            for (cluster in clusters.value) {
+            for (cluster in shownClusters) {
                 if (!viewport.value.contains(cluster.latitude, cluster.longitude)) continue
                 count += cluster.filtered(enabledProviders.value, enabledBikeProviders.value, kinds)?.count ?: 0
                 for (providerID in cluster.providers.keys) {
@@ -1985,7 +1997,7 @@ class ScooterMapController(
         val lastSeenProviders = lastSeen.providerCounts.toMutableMap()
         val lastSeenBikes = lastSeen.bikeProviderCounts.toMutableMap()
         if (responseMetadata.value?.mode == "clusters") {
-            for (cluster in lastSeenClusters.value) {
+            for (cluster in shownLastSeenClusters) {
                 if (!viewport.value.contains(cluster.latitude, cluster.longitude)) continue
                 lastSeenCount += cluster.filtered(enabledProviders.value, enabledBikeProviders.value, kinds)?.count ?: 0
                 for (providerID in cluster.providers.keys) {

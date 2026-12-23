@@ -1,5 +1,6 @@
 package com.plhery.scootradar.core.map
 
+import com.plhery.scootradar.core.api.ScooterAPIError
 import com.plhery.scootradar.core.generated.ScooterProvider
 import com.plhery.scootradar.core.generated.ScooterProvider.Companion.Dott
 import com.plhery.scootradar.core.generated.ScooterProvider.Companion.Voi
@@ -9,6 +10,7 @@ import com.plhery.scootradar.core.model.MapDestination
 import com.plhery.scootradar.core.model.MapRegion
 import com.plhery.scootradar.core.model.RentalCurfew
 import com.plhery.scootradar.core.model.Scooter
+import com.plhery.scootradar.core.model.ScooterCluster
 import com.plhery.scootradar.core.model.ScooterCountContext
 import com.plhery.scootradar.core.model.ScooterDockContent
 import com.plhery.scootradar.core.model.ScooterDockHint
@@ -327,6 +329,53 @@ class ScooterVehicleKindsControllerTest {
         model.setVehicleKinds(Both)
         model.setSearchedDestination(place)
         assertEquals(bar(Both), model.searchBarState)
+    }
+
+    /** With Bikes just chosen, the groups of Zürich's scooters read as 850 bikes until the bikes came, for good offline. */
+    @Test
+    fun theGroupsOfAnAnswerForScootersAreNoBikes() = runTest {
+        fun groups(vararg groups: ScooterCluster) = ScooterResponse(
+            vehicles = emptyList(),
+            clusters = groups.toList(),
+            meta = ScooterResponseMetadata(partial = false, failedSources = emptyList(), mode = "clusters", zoom = 13),
+        )
+        // A group counts its bikes apart only where it holds some (src/lib/clustering.ts).
+        val scooters = ScooterCluster(
+            id = "scooters", latitude = 47.3769, longitude = 8.5417, count = 850, providers = mapOf("dott" to 500, "voi" to 350),
+        )
+        val bikes = ScooterCluster(
+            id = "bikes", latitude = 47.3770, longitude = 8.5418, count = 40, providers = mapOf("publibike" to 40),
+            bikeProviders = mapOf("publibike" to 40),
+        )
+        val api = StubScooterAPI(groups(scooters))
+        val model = makeController(api)
+        model.updateViewport(zurich, zoom = 13)
+        assertTrue(waitUntil { api.calls == 1 && !model.isLoading.value })
+        assertEquals(850, model.visibleCount)
+
+        // Bikes, with no connection: none is known, at once and once the request has failed.
+        api.setFailure(ScooterAPIError.Offline())
+        model.setVehicleKinds(Bikes)
+        assertEquals(0, model.visibleCount)
+        assertTrue(model.mapClusters.value.isEmpty())
+        assertTrue(model.dock is ScooterDockContent.Finding)
+        assertTrue(waitUntil { model.loadIssue.value != null })
+        assertEquals(0, model.visibleCount)
+        assertTrue(model.mapClusters.value.isEmpty())
+
+        // Back to Scooters, the answer on the map is theirs.
+        model.setVehicleKinds(Scooters)
+        assertEquals(850, model.visibleCount)
+
+        // With both, then Bikes: the scooters' group is not one of bikes.
+        api.setFailure(null)
+        api.setResponse(groups(scooters, bikes))
+        model.setVehicleKinds(Both)
+        assertTrue(waitUntil { api.lastKinds == Both && !model.isLoading.value && model.visibleCount == 890 })
+        api.setFailure(ScooterAPIError.Offline())
+        model.setVehicleKinds(Bikes)
+        assertEquals(0, model.visibleCount)
+        assertTrue(model.mapClusters.value.isEmpty())
     }
 
     /** With both kinds, a shared bike in view took the scooters' season line away. */

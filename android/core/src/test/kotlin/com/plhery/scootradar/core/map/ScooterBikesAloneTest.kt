@@ -133,7 +133,7 @@ class ScooterBikesAloneTest {
         assertEquals(listOf(voi), faded.mapParking)
     }
 
-    /** The groups on the map stay until the bikes' answer comes: an app with scooters alone in one is not listed for it. */
+    /** The groups of an answer for both leave the map until the bikes' comes: an app with scooters alone in one is not listed for it. */
     @Test
     fun aGroupOfScootersAloneListsNoApp() = runTest {
         val group = ScooterCluster(
