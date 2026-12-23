@@ -55,7 +55,7 @@ export const OPEN_GRAPH_LOCALES: Record<LandingLocale, string> = {
   is: 'is_IS',
 };
 
-/** The country a guide with no city is about, by its topic. A guide on renting one is about none. */
+/** The country a guide with no city is about, by its topic. A guide on renting one, or on an operator, is about none. */
 const TOPIC_COUNTRIES: Readonly<Record<string, string>> = {
   'german-rules': 'DE',
   'swiss-rules': 'CH',
@@ -66,6 +66,9 @@ const TOPIC_COUNTRIES: Readonly<Record<string, string>> = {
   'spanish-rules': 'ES',
   'portuguese-rules': 'PT',
   'icelandic-rules': 'IS',
+  'norwegian-rules': 'NO',
+  // Its town left the catalog, and the guide's city with it.
+  gavle: 'SE',
 };
 
 /**

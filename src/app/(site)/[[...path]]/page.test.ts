@@ -131,6 +131,9 @@ describe('the language and country a shared link to a guide names', () => {
     expect(sharedOn('german-rules', 'de')).toBe('de_DE');
     expect(sharedOn('swiss-rules', 'fr')).toBe('fr_CH');
     expect(sharedOn('french-rules', 'fr')).toBe('fr_FR');
+    expect(sharedOn('norwegian-rules', 'en')).toBe('en_NO');
+    // A town that left the catalog.
+    expect(sharedOn('gavle', 'en')).toBe('en_SE');
     expect(sharedOn('how-to-rent', 'en')).toBe('en_CH');
   });
 });
