@@ -994,9 +994,9 @@ are drawn so, credited to the city, the university or JUDU, Vilnius's transport 
 A Populus map counts when the city's page links it or the trip dashboard beside it, as Nashville's
 does; what a policy gives the operators alone (drop zones, caps, fees) and a zone in force only at some
 hours or on some days are not drawn. Such a map may go without notice: nothing watches for it,
-and a city whose map stops answering keeps the zones last read from it, as Bergen's, whose services ask
-for a token (11 November 2026), each city's entry here giving
-its source and the date it was read.
+and a city whose map stops answering keeps the zones last read from it, each city's entry here giving
+its source and the date it was read. On 23 December 2026 all were read again: 23 cities' had changed, and
+three did not answer, Aachen's, Hamburg's and Wien's.
 
 - **Aachen** (read 31 October 2026): the Stadt Aachen's 23 parking areas
   for e-scooters set up (`status` eingerichtet, and Reitwm, an unexplained
@@ -1029,15 +1029,15 @@ its source and the date it was read.
   [Dockless Mobility page](https://www.alexandriava.gov/DocklessMobility): the
   slow zone of Robinson Landing, made permanent, was extended over the Old Town
   waterfront, the pedestrian blocks of King Street and Founders Park.
-- **Antwerpen** (read 30 October 2026): the Stad Antwerpen's zones for shared
+- **Antwerpen** (read 23 December 2026): the Stad Antwerpen's zones for shared
   e-steps, layers of its geodata service shown on its open data portal: 38
-  no-go zones (36, some of two parts; cemeteries, tunnels), 330 no-parking
-  zones (322; parks, the city centre) and 45 low-speed zones (44; the Meir and
-  other busy streets), `portal_publiek11/MapServer` layers 1068, 1069 and 1070,
-  revised in August 2022 and republished on 17 September 2026; and its 211
+  no-go zones (36, some of two parts; cemeteries, tunnels), 331 no-parking
+  zones (parks, the city centre) and 45 low-speed zones (44; the Meir and
+  other busy streets), the layers "deelmobiliteit NOGO-zones", "NOPARK-zones"
+  and "LOW_SPEED-zones" of `portal_publiek11/MapServer`, revised in August 2022 and republished on 17 September 2026; and its 211
   drop zones for e-steps (`modus` "Step" or "scooter en step"), where shared
-  vehicles are preferably left, of the 519 in `portal_publiek13/MapServer`
-  layer 33, kept daily. They state only "Copyright: Stad Antwerpen" and are
+  vehicles are preferably left, of the 519 in `portal_publiek13/MapServer`'s
+  `deelmobiliteit_drop_zones`, kept daily. They state only "Copyright: Stad Antwerpen" and are
   drawn under the rule of 28 October 2026, credited to the city. The zones'
   names are mostly ids (`GISID_323`), so they are named after the city; the
   drop zones by theirs ("Dropzone Meir 1"). antwerpen.be answers scripts 403,
@@ -1045,7 +1045,7 @@ its source and the date it was read.
   [NOGO-zones](https://portaal-stadantwerpen.opendata.arcgis.com/datasets/55c2b107304e43bca2c63b9aa516adcf_1068),
   whose description says what each layer is. Left out: the drop zones for
   mopeds (Felyx), cargo bikes (Cargoroo) and bikes (Donkey Republic).
-- **Arlington County** (read 30 October 2026): the County's 128 installed
+- **Arlington County** (read 23 December 2026): the County's 128 installed
   shared mobility device corrals, for scooters and bicycles, each drawn as a
   disc 5 m round its point, from layer 2 of its `Open_Data/od_Transportation_Layers`
   feature service, which its
@@ -1069,12 +1069,12 @@ its source and the date it was read.
   contributors, ODbL), and the legend credits the rule and OpenStreetMap. The
   outline's one hole, about 60 m across, is bleachers within the cemetery, so
   the zone has none.
-- **Atlanta** (read 30 October 2026): the City of Atlanta's 19 installed
-  micromobility corrals, 10 the City's and 9 Midtown Alliance's, each drawn as
+- **Atlanta** (read 23 December 2026): the City of Atlanta's 32 installed
+  micromobility corrals, 16 the City's and 16 Midtown Alliance's, each drawn as
   a disc 5 m round its point, from its `Micromobility_Corrals` feature service
   (`InstallationStatus` "Complete"), which its Department of Transportation's
   [Micromobility Corrals and Racks Map](https://www.arcgis.com/home/item.html?id=bc4a33a056b84971b97b0de992d33b63)
-  draws. Left out: the 19 not yet installed. The layer states no licence; it is
+  draws. Left out: the 14 not yet installed. The layer states no licence; it is
   drawn under the rule of 28 October 2026, credited "City of Atlanta".
   ATLDOT's [page](https://atldot.atlantaga.gov/services-2/bikes-and-scooters/)
   doesn't name the corrals, so the legend links the map. Also left out: the
@@ -1166,23 +1166,23 @@ its source and the date it was read.
   have the providers build them into their apps within a week. The providers
   may set more zones of their own, which these are not. The zones' names,
   codes such as `PV_Bahnhof_Sued`, are left out.
-- **Bergen** (read 29 October 2026): Bergen kommune's 176 parking places, 149
-  no-parking zones, 74 slow zones and 373 no-riding zones, the layers its
+- **Bergen** (read 23 December 2026): Bergen kommune's 185 parking places, 153
+  no-parking zones, 76 slow zones and 375 no-riding zones, the layers its
   [e-scooter map](https://www.bergenskart.no/portal/apps/sites/#/bergenskart/app/64eef270a9834ac089dca4d4b217208e)
-  draws from `kart.bergen.kommune.no/arcgis/rest/services/Bymiljoetaten/`
-  (`Parkeringsplass_for_elsparkesykkel`, `Parkering_forbudt`, `Saktesone`,
-  `Sone_med_kjøreforbud`). Their query answers no shapes, so they are read
-  with identify, as the map reads a zone clicked. The legend links the city's
+  draws from `Elsparkesykkel_i_Bergen__kart_/MapServer` on
+  `kart.bergen.kommune.no/arcgis/rest/services/Bymiljoetaten/`
+  ("Parkeringsplass for elsparkesykkel", "Parkering forbudt", "Saktesone",
+  "Sone med kjøreforbud"), found by their names. The four services it drew
+  from before, one a layer, ask for a token since November 2026. Their query
+  answers no shapes, so they are read with identify, as the map reads a zone
+  clicked. The legend links the city's
   [rules](https://www.bergen.kommune.no/innbyggerhjelpen/vann-vei-og-trafikk/vei-transport-og-parkering/sykkel/elsparkesykler-i-bergen):
   in the inner city centre a scooter is left only on a marked place, and a
   ride cannot end in a no-parking zone. The regulation's three zones
   (`Reguleringssone`) are not drawn: they set how many scooters each operator
-  may place, not where to ride or park. Three parking places lie within
-  no-riding zones: Festplassen and Steinerskolen Paradis wholly, Torgallmenningen
-  nord three quarters. The city's map draws them so, its no-riding zones over
-  them, as ScootRadar's does, and lists all three as active (`Status` "Aktiv";
-  Festplassen's repainted in May 2023, Steinerskolen's set out with the school),
-  so they stay (checked 29 October 2026).
+  may place, not where to ride or park. The parking places at Festplassen and
+  Torgallmenningen nord, which lay within no-riding zones, are gone from the
+  layer, and none lies within one any more (23 December 2026).
 - **Berlin** (read 30 October 2026; the iOS app downloads them, and the
   website draws them since 30 October 2026): the Land Berlin's 2,529 no-parking zones for rental micromobility
   (2,594 parts), parks, playgrounds, cemeteries and places the districts
@@ -1225,13 +1225,13 @@ its source and the date it was read.
   maps in PDF (28 October 2025, on its
   [Greenbelt page](https://gardencityidaho.org/e-vehicles-on-the-greenbelt/)),
   with no shapes to draw.
-- **Bordeaux** (read 31 October 2026): Bordeaux Métropole's 556 places for
+- **Bordeaux** (read 23 December 2026): Bordeaux Métropole's 557 places for
   shared bikes and e-scooters (`typologie` VT, bikes and e-scooters, and VTS,
   bikes, e-scooters and mopeds), each named for its commune (`nom_commune`),
   from its open data
   [Emplacement freefloating Bordeaux Métropole](https://opendata.bordeaux-metropole.fr/explore/dataset/st_freefloating_s/),
   under the Licence Ouverte, its GeoJSON export, refreshed daily (places
-  entered from 25 September 2025, the last on 23 October 2026). Its 40 places
+  entered from 25 September 2025). Its 40 places
   for bikes or mopeds alone (V, VS and S) are not drawn. The places are those
   marked on the ground, half of them under 10 m². The legend credits
   "Bordeaux Métropole, Licence Ouverte" and links the Métropole's
@@ -1261,7 +1261,7 @@ its source and the date it was read.
   where Lime's service area ends, as Boise's. The slow zones' speeds are not
   shown: two of the eight give one speed in the zone and another in the
   banner the app shows (10 mph against 5 mph, and against 13 km/h).
-- **Braunschweig** (read 31 October 2026): the Stadt Braunschweig's 29
+- **Braunschweig** (read 23 December 2026, the same zones): the Stadt Braunschweig's 29
   parking places for e-scooters in force
   ([Abstellflächen für E-Scooter](https://opendata.braunschweig.de/dataset/abstellfl%C3%A4chen-f%C3%BCr-e-scooter),
   published 2 March 2026), its 54 no-parking zones and the old town within the
@@ -1279,7 +1279,7 @@ its source and the date it was read.
   ask a service that uses its data to tell the editors where it is found. The
   legend links the city's
   [press release of 26 October 2022](https://www.braunschweig.de/politik_verwaltung/ob/textarchiv/textarchiv-2022/790_E_Scooter_stationsbasiertes-System_2610.pdf).
-- **Budapest** (read 11 November 2026): Budapest Közút's 1,122 active
+- **Budapest** (read 23 December 2026): Budapest Közút's 1,172 active
   micromobility points (Mobi-pontok, `lcm` 1, all marked finished), each drawn
   as a disc of 5 m and named by its place (`php`, "Baross tér 4."), and its 9
   micromobility zones, named by their kind (`nhv`, a coded value: 2 inner
@@ -1299,17 +1299,17 @@ its source and the date it was read.
   [legal notice](https://bkk.hu/jogi-tudnivalok/jogi-nyilatkozat/) allows
   only non-commercial personal use without its written consent; drawn under
   the rule of 10 November 2026, credited "Budapest Közút".
-- **City of London** (read 30 October 2026): the City of London
+- **City of London** (read 23 December 2026): the City of London
   Corporation's 45 parking places for hire scooters and bikes, each set by a
   traffic management order (2022/21, 2024/1, 2025/13 and 2025/17) and named
-  for its street, from layer 86, "Scooters and Cycle Hire Parking Places", of
+  for its street, from the layer "Scooters and Cycle Hire Parking Places" of
   its `INSPIRE/MapServer` on mapping.cityoflondon.gov.uk, revised on 28 April
   2025. They are its open data,
   [Parking Places (Scooters/Cycle Hire)](https://www.data.gov.uk/dataset/fe236d1a-e071-40cc-91d4-ba93e0c7ec07/parking-places-scooters-cycle-hire),
   under the Open Government Licence v3.0 (contains public sector information
   licensed under the Open Government Licence v3.0), and the legend links that
   record: no City page describing the places was found. Its Santander Cycles
-  docking stations (layer 65) are left out.
+  docking stations are left out.
 - **Cleveland** (read 31 October 2026): the City of Cleveland's 95 shared
   mobility hubs, 71 in Cleveland and 24 in Cleveland Heights, South Euclid,
   East Cleveland and University Heights, points each drawn as a disc of 5 m,
@@ -1325,9 +1325,9 @@ its source and the date it was read.
   Downtown, Ohio City and University Circle is parked at a hub, physical or
   geofenced; that zone is not published, so it is not drawn, nor are the
   geofenced hubs, which the layer does not hold.
-- **Columbus** (read 30 October 2026): the City of Columbus's 47 active
-  scooter corrals, 42 marked and 5 virtual, installed from April 2023 to
-  January 2026, each a disc 5 m round its point, from layer 42 of
+- **Columbus** (read 23 December 2026): the City of Columbus's 52 active
+  scooter corrals, 47 marked and 5 virtual, installed since April 2023, each
+  a disc 5 m round its point, from the layer "Scooter Corrals" of
   `Schemas/PublicService/MapServer` on maps2.columbus.gov, which the Division
   of Parking Services'
   [Mobility and Parking Map](https://experience.arcgis.com/experience/648adcf8a293489b9ec3f5017e7c9d2b)
@@ -1384,18 +1384,17 @@ its source and the date it was read.
   zone, at Union Station, is due by 31 December 2026. A few corrals stand in
   pairs a few metres apart, a corral and a micromobility box at one address.
   The layer states no terms; the legend credits the City and links the page.
-- **Düsseldorf** (read 11 November 2026): the Landeshauptstadt Düsseldorf's
-  359 sharing stations for e-scooters and bikes in use, 346 open (`status`
-  aktiv) and 13 temporary (temporaer: four stand-ins, Ausweichstation, for
+- **Düsseldorf** (read 23 December 2026): the Landeshauptstadt Düsseldorf's
+  391 sharing stations for e-scooters and bikes in use, 377 open (`status`
+  aktiv) and 14 temporary (temporaer: four stand-ins, Ausweichstation, for
   stations closed by works, and others at the Messe, the university hospital
-  and a sports centre), and the 51 no-parking zones round them, where a hired
+  and a sports centre), and the 50 no-parking zones round them, where a hired
   scooter is left only at a station and so drawn as such (racksOnly), about
   14.5 km², the centre's Gebiet A of 6.4 km² among them. They are the layers
   `verkehr:sharingstationen_area` and `verkehr:sharing_parkverbotszone` of
-  Düsseldorf Maps' WFS (`maps.duesseldorf.de/services/verkehr`, updated
-  4 November 2026), read in their grid, ETRS89 / UTM 32N, each zone's id its
-  `_uuid`; the stations named less "Sharingstation" and the zones less
-  "Parkverbotszone". Left out: 9 stations closed (inaktiv) and one for bikes
+  Düsseldorf Maps' WFS (`maps.duesseldorf.de/services/verkehr`, made anew
+  each day, its ids too), read in their grid, ETRS89 / UTM 32N; the stations named less "Sharingstation" and the zones less
+  "Parkverbotszone". Left out: 7 stations closed (inaktiv) and one for bikes
   alone. The legend links the city's news of the
   [300th station](https://www.duesseldorf.de/aktuelles/news/detailansicht/newsdetail/300-sharingstation-eroeffnet-1)
   (13 July 2026): round the stations no-parking zones for hired e-scooters and
@@ -1483,7 +1482,7 @@ its source and the date it was read.
   draws as lines.
 - **Kassel** (read 11 November 2026): the Stadt Kassel's 1,967 bicycle racks
   where a hired e-scooter may be parked (`E_Scooter` "ja", 2,098 of the 2,128 of
-  layer 407, "Fahrradbügel", of its geoportal's map service
+  the layer "Fahrradbügel" of its geoportal's map service
   `Service_Daten/Verkehr_Mobilitaet`, which its map
   [Verkehr und Mobilität in Kassel](https://geoportal.kassel.de/portal/apps/webappviewer/index.html?id=5556ce07901f44c0b94fbfb2783a26fe)
   draws), points each drawn as a disc of 5 m, named by their address (`Ort`),
@@ -1612,8 +1611,8 @@ its source and the date it was read.
   (drawn only on the website), the shapes of the City's policies on
   [Populus's public policy map](https://maps.populus.ai/long_beach/policies),
   which section 3.8 of its
-  [program rules](https://www.longbeach.gov/globalassets/go-active-lb/media-library/documents/programs/micro-mobility-program-e-scooterse-bikes/2025-october-shared-micromobility-program-final)
-  (October 2025) names as where its current geofenced areas are. The map's
+  [program rules](https://longbeach.gov/globalassets/go-active-lb/media-library/documents/programs/micro-mobility-program-e-scooterse-bikes/2026-august-shared-micromobility-program)
+  (August 2026) names as where its current geofenced areas are. The map's
   page reads them with a key built into its script, which
   `scripts/update-city-zones.mjs` reads from the script each time and never
   keeps. Not drawn: its parking drop zones ("All Parking Corrals"), which the
@@ -1667,40 +1666,41 @@ its source and the date it was read.
   [terms of use](https://cms.muelheim-ruhr.de/nutzungsbedingungen) allow its
   online services "ausschließlich für den persönlichen Bedarf"; drawn
   credited "Stadt Mülheim an der Ruhr", under the rule of 10 November 2026.
-- **München** (read 30 October 2026): the Landeshauptstadt München's 430
+- **München** (read 23 December 2026): the Landeshauptstadt München's 439
   parking areas for shared e-scooters, 791 no-parking zones, where a rental
   can't end, and 55 no-riding zones (63 parts), the Mobilitätsreferat's
   layers for e-scooter sharing (`ruhver_mim_abstellfl_ts`,
   `ruhver_mim_abstellverbot_ts`, `ruhver_mim_fahrverbot_ts`) in the city's
   open WFS, as GeoJSON, of its open data
   ([no-parking zones](https://opendata.muenchen.de/dataset/opendata_ruhver_mim_abstellverbot_poly),
-  DL-DE BY 2.0, edited to October 2026). The legend links the city's
+  DL-DE BY 2.0). The legend links the city's
   [e-scooter sharing page](https://muenchenunterwegs.de/angebote/elektrotretroller-sharing):
   since 5 August 2022 a rental in the old town ends only in a marked parking
   area, and its geoportal shows the parking areas and zones.
   The no-parking zones, drawn to the centimetre, are simplified to within 2 m
-  rather than half a metre, which takes their 29,669 points to 17,747. Left
-  out: 11 parking areas suspended by building works and 5 standing in for
-  them, each until a set day, and 4 no-parking zones of building sites and an
-  event, also until a set day.
-- **Münster** (read 30 October 2026): the Stadt Münster's 432 parking zones
-  for e-scooters and 701 no-parking zones round them, where a rental can't
+  rather than half a metre, which leaves out some two fifths of their points.
+  Left out: the parking areas suspended by building works and those standing
+  in for them, each until a set day, and the no-parking zones of building
+  sites and events, also until a set day.
+- **Münster** (read 23 December 2026): the Stadt Münster's 432 parking zones
+  for e-scooters and 713 no-parking zones round them, where a rental can't
   end, from its WFS (`ms:parkzonen_emobility`, `ms:sperrzonen_emobility`) as
   GeoJSON, of its open data
   ([Abstellflächen und Parkverbotszonen E-Scooter Münster](https://opendata.stadt-muenster.de/dataset/abstellfl%C3%A4chen-und-parkverbotszonen-e-scooter-m%C3%BCnster),
-  DL-DE BY 2.0, zones added to September 2026). The legend links the
+  DL-DE BY 2.0). The legend links the
   Ordnungsamt's [e-scooter page](https://www.stadt-muenster.de/ordnungsamt/elektro-tretroller):
   since 24 April 2023 the public areas round the parking zones, first in the
   city centre and on Weseler Straße, are no-parking zones. The features have
   no ids, so each zone's is a hash of its shape. Left out: three no-parking
   slivers of under a square metre, which simplify to nothing.
-- **Nagoya** (read 29 October 2026): the pavements where an e-scooter in its
+- **Nagoya** (read 23 December 2026, the same lines as in October): the pavements where an e-scooter in its
   6 km/h mode may ride, 1,801 lines, about 1,508 km: rule 81 (普通自転車歩道通行可)
   of the Aichi police's traffic rules, from the open data
   [「交通規制情報」](https://www.jartic.or.jp/service/opendata/) of the Japan Road
-  Traffic Information Center (JARTIC), the file of 1 October 2026
+  Traffic Information Center (JARTIC), the file of 1 December 2026
   (`typeD_aichi.zip`, one CSV of the whole prefecture in its spec 拡張版標準フォーマット
-  k_2.1), the rules as of August 2026. Credit: 出典：「交通規制情報」（https://www.jartic.or.jp/service/opendata/）（公益財団法人日本道路交通情報センター）を加工して作成.
+  k_2.1; an older file goes when the next one comes, so its address in
+  `data/city-zones.json` is to be moved on), the rules as of October 2026. Credit: 出典：「交通規制情報」（https://www.jartic.or.jp/service/opendata/）（公益財団法人日本道路交通情報センター）を加工して作成.
   Where the sign 325の3 「普通自転車等及び歩行者等専用」 lets bicycles on the
   pavement, a scooter whose speed lamp flashes and which cannot then go over
   6 km/h may ride there too, on the half nearer the road or the part marked for
@@ -1767,8 +1767,8 @@ its source and the date it was read.
   midnight to 5:00, is a night ban (`data/rental-curfews.json`). Neither the
   PDF nor the map states terms; the legend credits Metro Nashville and links
   the page.
-- **New York** (read 30 October 2026): NYC DOT's 538 parking corrals for
-  shared e-scooters in the East Bronx (307) and Eastern Queens (231), on the
+- **New York** (read 23 December 2026): NYC DOT's 573 parking corrals for
+  shared e-scooters in the East Bronx (307) and Eastern Queens (266), on the
   sidewalk or the roadbed, its open data
   [Shared E-Scooter Parking Corrals](https://data.cityofnewyork.us/Transportation/Shared-E-Scooter-Parking-Corrals/hjz2-y62k)
   (updated every six months), read as GeoJSON and named by their streets. The
@@ -1790,16 +1790,17 @@ its source and the date it was read.
   [Micro-Mobility Program](https://www.norfolk.gov/5527/Micro-Mobility-Program)
   page: end a ride in a designated parking corral or at a bike rack, or if none
   is free on the sidewalk close to the curb.
-- **Norrköping** (read 29 October 2026): Norrköpings kommun's 57 parking
-  places for e-scooters, 29 areas where a scooter may not be returned
-  (`NoParking (Återlämning förbjuden)`), 14 slow zones (`Slow
+- **Norrköping** (read 23 December 2026): Norrköpings kommun's 57 parking
+  places for e-scooters, 30 areas where a scooter may not be returned
+  (`NoParking (Återlämning förbjuden)`), 15 slow zones (`Slow
   (hastighetsbegränsning max 6 km/h)`) and 11 `NoGo` areas, where riding and
   parking are both forbidden, drawn as no-riding zones: the themes "P-plats
   elsparkcyklar" and "Elsparkcyklar, begränsningar" of the municipality's
   [map](https://kartor.norrkoping.se/spatialmap), from its WMS
-  (`kartor.norrkoping.se/wms?SERVICENAME=kartor`, layers `p_elsparkscykel`,
-  `markuppl_elspark_begr_aterlamning` and `markuppl_elspark_begr_hastighet`,
-  whose slow and `NoGo` areas differ only by colour). The legend links the
+  (`kartor.norrkoping.se/wms?SERVICENAME=kartor`, layers
+  `tk_p_elsparkcykel_p_elsparkscykel_i0`,
+  `dou_markuppl_elspark_begr_markuppl_elspark_begr_aterlamning_i1` and
+  `…_hastighet_i0`, renamed since October, whose slow and `NoGo` areas differ only by colour). The legend links the
   municipality's
   [page](https://norrkoping.se/boende-trafik-och-miljo/resa-och-parkera/elsparkcyklar):
   park in a bicycle stand or at the marked e-scooter places in the inner city.
@@ -1874,9 +1875,9 @@ its source and the date it was read.
   Lake Nona's area keeps a thin hole of about 3,500 m² its drawing left.
   Neither the KMZ nor the map states terms; the legend credits the City and
   links the page.
-- **Oslo** (read 30 October 2026): Oslo kommune's 12 areas to park, 12
-  no-parking areas, 3 slow areas and 3 of its 4 no-riding areas, in 262, 366,
-  129 and 78 parts, from `geodata.bymoslo.no/arcgis/rest/services/geodata/Reguleringer_Mikromobilitet/MapServer`,
+- **Oslo** (read 23 December 2026): Oslo kommune's 12 areas to park, 12
+  no-parking areas, 3 slow areas and 3 of its 4 no-riding areas, in 266, 368,
+  134 and 77 parts, from `geodata.bymoslo.no/arcgis/rest/services/geodata/Reguleringer_Mikromobilitet/MapServer`,
   the service Bymiljøetaten's
   [map](https://experience.arcgis.com/experience/e77cffa7119144f3bf9cb57c294cbcef)
   draws, read by query. The map says rental operators must geofence its zones
@@ -1963,7 +1964,7 @@ its source and the date it was read.
   Beryl's own feed has live, which adds only Millfields Trust, and the areas
   are Beryl's to within 5%. The map states no terms; the legend credits the
   council and links the page.
-- **Porto** (read 29 October 2026): the Câmara Municipal do Porto's 230
+- **Porto** (read 23 December 2026): the Câmara Municipal do Porto's 230
   sharing points (pontos de partilha), 2,941 spots, from Porto Digital's
   [FIWARE broker](https://broker.fiware.urbanplatform.portodigital.pt/v2/entities?type=OnStreetParking&q=dataProvider==cmp&options=keyValues&limit=1000),
   each a point, drawn as a disc 5 m round it. Shared scooters are left there,
@@ -2000,15 +2001,16 @@ its source and the date it was read.
   ArcGIS, which marks built and planned corrals alike. Not drawn either: the
   night hours (6 a.m. to 11 p.m., in the rental curfews), the event zones,
   the equity zone, caps and fees. The map states no terms.
-- **Reykjavík** (read 31 October 2026): Reykjavíkurborg's 9 parking places
+- **Reykjavík** (read 23 December 2026): Reykjavíkurborg's 9 parking places
   for shared vehicles (`Skilasvaedi_deilifarartaekja`, `TEGUND` 1), points
   each drawn as a disc of 5 m, and from its e-scooter geofencing layer
-  (`Escooter_geofencing`) 157 no-parking areas (`TYPE` 1: water protection
-  areas, underpasses and the like) and 49 slow ones (`TYPE` 2: school grounds
-  and pedestrian streets), from the city's map services
-  (`lukrgatt.reykjavik.is`, `OpinGognSamgongur`), named by what they are
-  (`HEIMILD`: Verndarsvæði, Undirgöng, Grunnskólar, Göngugötur), the master
-  plan's name taken off, or after the city where that names an office. The no-parking
+  (`Escooter_geofencing`) 70 no-parking areas (`TYPE` 1) and 48 slow ones
+  (`TYPE` 2: pedestrian streets, school grounds and the like), from the
+  city's map services (`lukrgatt.reykjavik.is`, `OpinGognSamgongur`). The city
+  redrew the layer on its platform Vianova since October, when it had 157
+  no-parking areas, the water protection areas outside the town among them;
+  `HEIMILD`, which said what each area is, now says "Vianova", so they are
+  named after the city. The no-parking
   areas, the largest water protection areas of over 1,000 points, are
   simplified to within 2 m. Its data is "©Reykjavíkurborg - LUKR", with no
   restriction on use once its authorship is credited: the legend credits
@@ -2078,9 +2080,9 @@ its source and the date it was read.
   the City's news site). The layer's other racks, corrals among them, are not
   drawn, as Baltimore's and Västerås's bike racks are not: only the places the
   City sets aside for shared vehicles are.
-- **Salt Lake City** (read 1 November 2026): Salt Lake City's 19 no-riding
+- **Salt Lake City** (read 23 December 2026): Salt Lake City's 19 no-riding
   zones (Temple Square, the Capitol, City Creek, Emigration Canyon and
-  others), 42 no-parking zones, 4 slow zones at 8 mph at all hours (the
+  others), 43 no-parking zones, 4 slow zones at 8 mph at all hours (the
   Gateway, Library Square, Liberty Park, Washington Square), and downtown,
   since August 2026, its 3 mandatory parking areas (drawn only on the website)
   and their 281 corrals, about 15 m across, where alone a ride ends there, the
@@ -2160,24 +2162,24 @@ its source and the date it was read.
   the companies geofence the no-go zones on its Open Data Portal, so that a
   scooter stops in them. The Farmers' Market's zone is drawn every day, as the
   layer holds it.
-- **Stavanger** (read 1 November 2026): Stavanger kommune's 152 parking
+- **Stavanger** (read 23 December 2026): Stavanger kommune's 155 parking
   places for e-scooters, the inner centre ("Indre sentrumssone"), where a
   scooter is parked and a ride ends only at one of them (drawn only on the
-  website), 35 no-parking zones (schools, churchyards, parks, the cycle
-  highway and the university), 8 zones held to walking speed and 20
-  no-riding zones (mostly car parks and sports pitches): 213 of the 214 zones of the
+  website), 40 no-parking zones (schools, churchyards, parks, the cycle
+  highway and the university), 9 zones held to walking speed and 20
+  no-riding zones (mostly car parks and sports pitches): all the zones but one of the
   [public map](https://app.nivel.no/public-map/019dd0a0-a677-71c7-9d04-04bfa3555af8)
   its page
   [Utleie av sparkesykler i Stavanger](https://www.stavanger.kommune.no/vei-og-trafikk/stavanger-pa-sykkel/utleie-av-sparkesykler-i-stavanger/)
   (updated 19 June 2026) embeds, served as JSON by Nivel's micromobility
   platform: "I store deler av sentrum er det ikke mulig å parkere og avslutte
   leien av sparkesykkelen … Unntaket er de oppmerkede parkeringsplassene". 3
-  zones are both no-parking and slow, drawn as both; the kommune's boundary,
-  the 214th, is not drawn, nor are a zone's dates for events (the page says
+  zones are both no-parking and slow, drawn as both; the kommune's boundary
+  is not drawn, nor are a zone's dates for events (the page says
   the zones reach further during Gladmat, ONS, Nordic Edge and 17 May). The
   map states no terms and has no documentation; the legend credits the
   kommune and links the page.
-- **Stockholm** (read 31 October 2026): Stockholms stad's 834 parking places
+- **Stockholm** (read 23 December 2026): Stockholms stad's 829 parking places
   for e-scooters, from Trafikkontoret's
   [Elsparkcykelplats](https://dataportalen.stockholm.se/dataportalen/srv/swe/catalog.search#/metadata/LvFeature19742957)
   on its open data portal, under CC0 (made in 2022, updated as needed and
@@ -2193,8 +2195,8 @@ its source and the date it was read.
   is published only as a picture and is not drawn
   ([coverage gaps](docs/coverage-gaps.md)); none of the city's local traffic
   rules (`ltfr:LTFR_FORESKRIFT`) names e-scooters.
-- **Stuttgart** (read 11 November 2026): the Landeshauptstadt Stuttgart's 74
-  parking areas for e-scooters and its 90 no-parking zones, where a rental
+- **Stuttgart** (read 23 December 2026): the Landeshauptstadt Stuttgart's 74
+  parking areas for e-scooters and its 91 no-parking zones, where a rental
   can't end (round schools, fire stations, the MHP Arena, stations and some
   streets), the layers `A32_ES_ABSTELLFLAECHEN` and
   `A32_ES_ABSTELLVERBOTSZONEN` of its GeoServer's WFS (`GEOLINE_FLEX`), and its
@@ -2254,10 +2256,10 @@ its source and the date it was read.
   [page on e-scooters](https://www.trondheim.kommune.no/tema/klima-miljo-og-naring/tillatelser-og-bevillinger/elsparkesykler-i-trondheim/),
   which gives Tier-Dott, Voi and Ryde permits for the seasons of 2025 and
   2026, 15 March to 1 December, and links the map of regulated zones.
-- **Turku** (read 31 October 2026): Turun kaupunki's 128 parking places for
+- **Turku** (read 23 December 2026): Turun kaupunki's 128 parking places for
   e-scooters (`Skuutti_pysakointipaikka`: 113 painted boxes, 9 racks and 6
   in bicycle parking, named by `Sijainti`), points each drawn as a disc of 5 m,
-  its 151 no-parking areas, 24 speed-limited areas (10 or 15 km/h) and 157
+  its 152 no-parking areas, 24 speed-limited areas (10 or 15 km/h) and 158
   no-riding areas, from the city's OGC API
   (`turku.asiointi.fi/TrimbleOGCApi`, collections `GIS:Skuutti_*`), the
   layers of its [service map](https://palvelukartta.turku.fi/fi/mobility/scooters).
@@ -2272,7 +2274,7 @@ its source and the date it was read.
   kind, are left out (`polygonsOnly`); some areas lie in Kaarina, which the
   layers cover too. The weekend night ban and night speed limits are the
   city's for the whole city, not areas, and are not drawn.
-- **University of Florida** (read 10 November 2026): UF's 59 parking areas
+- **University of Florida** (read 23 December 2026): UF's 59 parking areas
   for rental e-scooters on its Gainesville campus; the campus, in three
   parts, where a rental e-scooter is parked only in one of them; its slow
   zone over the historic core and the Reitz Union; and its 6 dismount zones,
@@ -2341,15 +2343,15 @@ its source and the date it was read.
   out: the 12 mandatory parking zones, where a ride may end only at a parking
   place, which ScootRadar has no kind for, and the temporary zones the City
   sets for large events.
-- **Västerås** (read 29 October 2026): Västerås stad's 298 places to park
-  (293 parking places and 5 sharing points, `Delningspunkter`), 502 no-parking
-  areas, 45 slow zones and 17 no-riding zones, from layer 2 of the City's
+- **Västerås** (read 23 December 2026): Västerås stad's 299 places to park
+  (parking places and sharing points, `Delningspunkter`), 510 no-parking
+  areas, 51 slow zones and 17 no-riding zones, from layer 2 of the City's
   `Elsparkcyklar` feature service, which its
   [e-scooter map](https://gisportal.vasteras.se/portal/apps/webappviewer/index.html?id=27c54fbfdc5c47f8b827dca65914920a)
-  draws (last edited 26 October 2026). The legend links the City's
+  draws. The legend links the City's
   [page](https://www.vasteras.se/trafik-och-gator/hallbara-resor/res-med-elsparkcykel.html),
   whose map shows where e-scooters may not be parked and where their speed
-  is limited. Each area's `typ` gives its kind: the three slow zones where
+  is limited. Each area's `typ` gives its kind: the nine slow zones where
   parking is forbidden too are drawn as both, and the 17 areas where neither
   riding nor parking is allowed as no-riding zones. Left out: Voi's and Ryde's
   29 staging places (`Utställningsplats`), each an operator's own, and one
@@ -2361,14 +2363,14 @@ its source and the date it was read.
   leaves out two parking places. The City's summer no-riding zone on the
   Vasagatan pedestrian street (15 June to 16 August) is not in the layer. The
   service accepts edits; ScootRadar only queries it.
-- **Vilnius** (read 11 November 2026): JUDU's (the city's transport
-  company's) 837 parking places for shared e-scooters and e-bikes marked
+- **Vilnius** (read 23 December 2026): JUDU's (the city's transport
+  company's) 856 parking places for shared e-scooters and e-bikes marked
   installed (`Būsena` 2, "Įrengta"), points each drawn as a disc of 5 m and
-  named by their address (`Adresas`) or, the 430 without one, "Parking
+  named by their address (`Adresas`) or, the 449 without one, "Parking
   place"; the 47 parts of its restricted parking zone ("Riboto stovėjimo
   zona", about 33 km², from the Old Town and Naujamiestis to Žirmūnai,
   Antakalnis and Pilaitė), where one is left only at such a place (racks or
-  marked places only, drawn only on the website); its 119 no-parking zones
+  marked places only, drawn only on the website); its 120 no-parking zones
   (squares, bridges, viaducts, parks), named (`Pavadinimas`) or after the
   city; its 58 zones of 12 km/h (the Old Town, bridges and viaducts) and the
   3 streets where riding is banned (Vilniaus, Pilies and Savičiaus gatvės),

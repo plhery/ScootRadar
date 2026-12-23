@@ -34,7 +34,7 @@ it('loads nothing further out than zoom 14 or away from the cities, and gives th
 it('loads a city\'s zones once a view from zoom 14 reaches it, once, and keeps them', async () => {
   const { useCityZones, bergen, porto } = await fresh();
   const { result, rerender } = renderHook(({ view }: { view: View }) => useCityZones(view), { initialProps: { view: BERGEN } });
-  await waitFor(() => expect(result.current).toHaveLength(772));
+  await waitFor(() => expect(result.current).toHaveLength(789));
   expect(result.current.every(zone => zone.authority === 'Bergen kommune' && (zone.ring?.length ?? 0) >= 3)).toBe(true);
   const zones = result.current;
   rerender({ view: { ...BERGEN, zoom: 16 } });
@@ -63,6 +63,6 @@ it('loads the zones of a city in view once the index of the cities has arrived, 
   expect(result.current).toEqual([]);
   expect(bergen).not.toHaveBeenCalled();
   rerender({ cities: ZONE_CITIES });
-  await waitFor(() => expect(result.current).toHaveLength(772));
+  await waitFor(() => expect(result.current).toHaveLength(789));
   expect(bergen).toHaveBeenCalledTimes(1);
 });

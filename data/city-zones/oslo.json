@@ -1,7 +1,7 @@
 {
   "zones": [
     {
-      "id": "oslo-no-parking-520208",
+      "id": "oslo-no-parking-521866",
       "kind": "noParking",
       "name": "SPARKPARK pilot",
       "ring": [
@@ -32,7 +32,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520210-1",
+      "id": "oslo-no-parking-521868-1",
       "kind": "noParking",
       "name": "Vei/gate",
       "ring": [
@@ -56,7 +56,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520210-2",
+      "id": "oslo-no-parking-521868-2",
       "kind": "noParking",
       "name": "Vei/gate",
       "ring": [
@@ -68,7 +68,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520210-3",
+      "id": "oslo-no-parking-521868-3",
       "kind": "noParking",
       "name": "Vei/gate",
       "ring": [
@@ -92,7 +92,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-1",
+      "id": "oslo-no-parking-521870-1",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -111,7 +111,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-2",
+      "id": "oslo-no-parking-521870-2",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -122,7 +122,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-3",
+      "id": "oslo-no-parking-521870-3",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -133,7 +133,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-4",
+      "id": "oslo-no-parking-521870-4",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -144,7 +144,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-5",
+      "id": "oslo-no-parking-521870-5",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -155,7 +155,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-6",
+      "id": "oslo-no-parking-521870-6",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -169,7 +169,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-7",
+      "id": "oslo-no-parking-521870-7",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -185,7 +185,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-8",
+      "id": "oslo-no-parking-521870-8",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -196,7 +196,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-9",
+      "id": "oslo-no-parking-521870-9",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -210,7 +210,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-10",
+      "id": "oslo-no-parking-521870-10",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -221,7 +221,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-11",
+      "id": "oslo-no-parking-521870-11",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -232,7 +232,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-12",
+      "id": "oslo-no-parking-521870-12",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -243,7 +243,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-13",
+      "id": "oslo-no-parking-521870-13",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -254,7 +254,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-14",
+      "id": "oslo-no-parking-521870-14",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -265,7 +265,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-15",
+      "id": "oslo-no-parking-521870-15",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -276,7 +276,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-16",
+      "id": "oslo-no-parking-521870-16",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -287,7 +287,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-17",
+      "id": "oslo-no-parking-521870-17",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -298,7 +298,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-18",
+      "id": "oslo-no-parking-521870-18",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -309,7 +309,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-19",
+      "id": "oslo-no-parking-521870-19",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -320,7 +320,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-20",
+      "id": "oslo-no-parking-521870-20",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -331,7 +331,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-21",
+      "id": "oslo-no-parking-521870-21",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -342,7 +342,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-22",
+      "id": "oslo-no-parking-521870-22",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -354,7 +354,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-23",
+      "id": "oslo-no-parking-521870-23",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -368,7 +368,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-24",
+      "id": "oslo-no-parking-521870-24",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -386,7 +386,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-25",
+      "id": "oslo-no-parking-521870-25",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -398,7 +398,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-26",
+      "id": "oslo-no-parking-521870-26",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -410,7 +410,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-27",
+      "id": "oslo-no-parking-521870-27",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -421,7 +421,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-28",
+      "id": "oslo-no-parking-521870-28",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -434,7 +434,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-29",
+      "id": "oslo-no-parking-521870-29",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -445,7 +445,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-30",
+      "id": "oslo-no-parking-521870-30",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -459,7 +459,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-31",
+      "id": "oslo-no-parking-521870-31",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -470,7 +470,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-32",
+      "id": "oslo-no-parking-521870-32",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -482,7 +482,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-33",
+      "id": "oslo-no-parking-521870-33",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -493,7 +493,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-34",
+      "id": "oslo-no-parking-521870-34",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -506,7 +506,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-35",
+      "id": "oslo-no-parking-521870-35",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -517,7 +517,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-36",
+      "id": "oslo-no-parking-521870-36",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -528,7 +528,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-37",
+      "id": "oslo-no-parking-521870-37",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -539,7 +539,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-38",
+      "id": "oslo-no-parking-521870-38",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -555,7 +555,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-39",
+      "id": "oslo-no-parking-521870-39",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -572,7 +572,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-40",
+      "id": "oslo-no-parking-521870-40",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -583,7 +583,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-41",
+      "id": "oslo-no-parking-521870-41",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -594,7 +594,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-42",
+      "id": "oslo-no-parking-521870-42",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -611,7 +611,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-43",
+      "id": "oslo-no-parking-521870-43",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -622,7 +622,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-44",
+      "id": "oslo-no-parking-521870-44",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -634,7 +634,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-45",
+      "id": "oslo-no-parking-521870-45",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -647,7 +647,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-46",
+      "id": "oslo-no-parking-521870-46",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -660,7 +660,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-47",
+      "id": "oslo-no-parking-521870-47",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -686,7 +686,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-48",
+      "id": "oslo-no-parking-521870-48",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -698,7 +698,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-49",
+      "id": "oslo-no-parking-521870-49",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -710,7 +710,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-50",
+      "id": "oslo-no-parking-521870-50",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -721,7 +721,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-51",
+      "id": "oslo-no-parking-521870-51",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -732,7 +732,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-52",
+      "id": "oslo-no-parking-521870-52",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -744,7 +744,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-53",
+      "id": "oslo-no-parking-521870-53",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -756,7 +756,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520212-54",
+      "id": "oslo-no-parking-521870-54",
       "kind": "noParking",
       "name": "Trikkestopp",
       "ring": [
@@ -773,7 +773,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520213-1",
+      "id": "oslo-no-parking-521871-1",
       "kind": "noParking",
       "name": "Bysykkel",
       "ring": [
@@ -790,7 +790,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520213-2",
+      "id": "oslo-no-parking-521871-2",
       "kind": "noParking",
       "name": "Bysykkel",
       "ring": [
@@ -801,7 +801,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520213-3",
+      "id": "oslo-no-parking-521871-3",
       "kind": "noParking",
       "name": "Bysykkel",
       "ring": [
@@ -812,7 +812,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520213-4",
+      "id": "oslo-no-parking-521871-4",
       "kind": "noParking",
       "name": "Bysykkel",
       "ring": [
@@ -823,7 +823,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520213-5",
+      "id": "oslo-no-parking-521871-5",
       "kind": "noParking",
       "name": "Bysykkel",
       "ring": [
@@ -834,7 +834,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520213-6",
+      "id": "oslo-no-parking-521871-6",
       "kind": "noParking",
       "name": "Bysykkel",
       "ring": [
@@ -845,7 +845,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520213-7",
+      "id": "oslo-no-parking-521871-7",
       "kind": "noParking",
       "name": "Bysykkel",
       "ring": [
@@ -856,7 +856,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520213-8",
+      "id": "oslo-no-parking-521871-8",
       "kind": "noParking",
       "name": "Bysykkel",
       "ring": [
@@ -867,7 +867,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520213-9",
+      "id": "oslo-no-parking-521871-9",
       "kind": "noParking",
       "name": "Bysykkel",
       "ring": [
@@ -878,7 +878,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520213-10",
+      "id": "oslo-no-parking-521871-10",
       "kind": "noParking",
       "name": "Bysykkel",
       "ring": [
@@ -889,7 +889,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520213-11",
+      "id": "oslo-no-parking-521871-11",
       "kind": "noParking",
       "name": "Bysykkel",
       "ring": [
@@ -900,7 +900,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520213-12",
+      "id": "oslo-no-parking-521871-12",
       "kind": "noParking",
       "name": "Bysykkel",
       "ring": [
@@ -911,7 +911,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520213-13",
+      "id": "oslo-no-parking-521871-13",
       "kind": "noParking",
       "name": "Bysykkel",
       "ring": [
@@ -923,7 +923,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520213-14",
+      "id": "oslo-no-parking-521871-14",
       "kind": "noParking",
       "name": "Bysykkel",
       "ring": [
@@ -934,7 +934,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520213-15",
+      "id": "oslo-no-parking-521871-15",
       "kind": "noParking",
       "name": "Bysykkel",
       "ring": [
@@ -945,7 +945,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520213-16",
+      "id": "oslo-no-parking-521871-16",
       "kind": "noParking",
       "name": "Bysykkel",
       "ring": [
@@ -956,7 +956,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520213-17",
+      "id": "oslo-no-parking-521871-17",
       "kind": "noParking",
       "name": "Bysykkel",
       "ring": [
@@ -967,7 +967,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520213-18",
+      "id": "oslo-no-parking-521871-18",
       "kind": "noParking",
       "name": "Bysykkel",
       "ring": [
@@ -978,7 +978,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520213-19",
+      "id": "oslo-no-parking-521871-19",
       "kind": "noParking",
       "name": "Bysykkel",
       "ring": [
@@ -989,7 +989,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520213-20",
+      "id": "oslo-no-parking-521871-20",
       "kind": "noParking",
       "name": "Bysykkel",
       "ring": [
@@ -1000,7 +1000,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520213-21",
+      "id": "oslo-no-parking-521871-21",
       "kind": "noParking",
       "name": "Bysykkel",
       "ring": [
@@ -1011,7 +1011,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520213-22",
+      "id": "oslo-no-parking-521871-22",
       "kind": "noParking",
       "name": "Bysykkel",
       "ring": [
@@ -1022,7 +1022,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520213-23",
+      "id": "oslo-no-parking-521871-23",
       "kind": "noParking",
       "name": "Bysykkel",
       "ring": [
@@ -1033,7 +1033,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520213-24",
+      "id": "oslo-no-parking-521871-24",
       "kind": "noParking",
       "name": "Bysykkel",
       "ring": [
@@ -1044,7 +1044,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520213-25",
+      "id": "oslo-no-parking-521871-25",
       "kind": "noParking",
       "name": "Bysykkel",
       "ring": [
@@ -1057,7 +1057,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520213-26",
+      "id": "oslo-no-parking-521871-26",
       "kind": "noParking",
       "name": "Bysykkel",
       "ring": [
@@ -1068,7 +1068,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520213-27",
+      "id": "oslo-no-parking-521871-27",
       "kind": "noParking",
       "name": "Bysykkel",
       "ring": [
@@ -1079,7 +1079,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520213-28",
+      "id": "oslo-no-parking-521871-28",
       "kind": "noParking",
       "name": "Bysykkel",
       "ring": [
@@ -1090,7 +1090,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520213-29",
+      "id": "oslo-no-parking-521871-29",
       "kind": "noParking",
       "name": "Bysykkel",
       "ring": [
@@ -1101,7 +1101,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520213-30",
+      "id": "oslo-no-parking-521871-30",
       "kind": "noParking",
       "name": "Bysykkel",
       "ring": [
@@ -1112,7 +1112,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520213-31",
+      "id": "oslo-no-parking-521871-31",
       "kind": "noParking",
       "name": "Bysykkel",
       "ring": [
@@ -1123,7 +1123,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520213-32",
+      "id": "oslo-no-parking-521871-32",
       "kind": "noParking",
       "name": "Bysykkel",
       "ring": [
@@ -1134,7 +1134,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520213-33",
+      "id": "oslo-no-parking-521871-33",
       "kind": "noParking",
       "name": "Bysykkel",
       "ring": [
@@ -1145,7 +1145,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520213-34",
+      "id": "oslo-no-parking-521871-34",
       "kind": "noParking",
       "name": "Bysykkel",
       "ring": [
@@ -1157,7 +1157,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520213-35",
+      "id": "oslo-no-parking-521871-35",
       "kind": "noParking",
       "name": "Bysykkel",
       "ring": [
@@ -1168,7 +1168,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520214-1",
+      "id": "oslo-no-parking-521872-1",
       "kind": "noParking",
       "name": "Anleggsområder",
       "ring": [
@@ -1207,7 +1207,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520214-2",
+      "id": "oslo-no-parking-521872-2",
       "kind": "noParking",
       "name": "Anleggsområder",
       "ring": [
@@ -1225,7 +1225,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520214-3",
+      "id": "oslo-no-parking-521872-3",
       "kind": "noParking",
       "name": "Anleggsområder",
       "ring": [
@@ -1245,7 +1245,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520214-4",
+      "id": "oslo-no-parking-521872-4",
       "kind": "noParking",
       "name": "Anleggsområder",
       "ring": [
@@ -1280,7 +1280,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520214-5",
+      "id": "oslo-no-parking-521872-5",
       "kind": "noParking",
       "name": "Anleggsområder",
       "ring": [
@@ -1306,7 +1306,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520214-6",
+      "id": "oslo-no-parking-521872-6",
       "kind": "noParking",
       "name": "Anleggsområder",
       "ring": [
@@ -1323,7 +1323,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520214-7",
+      "id": "oslo-no-parking-521872-7",
       "kind": "noParking",
       "name": "Anleggsområder",
       "ring": [
@@ -1340,7 +1340,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520214-8",
+      "id": "oslo-no-parking-521872-8",
       "kind": "noParking",
       "name": "Anleggsområder",
       "ring": [
@@ -1356,7 +1356,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520216-1",
+      "id": "oslo-no-parking-521874-1",
       "kind": "noParking",
       "name": "Idrett",
       "ring": [
@@ -1392,7 +1392,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520216-2",
+      "id": "oslo-no-parking-521874-2",
       "kind": "noParking",
       "name": "Idrett",
       "ring": [
@@ -1421,7 +1421,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520216-3",
+      "id": "oslo-no-parking-521874-3",
       "kind": "noParking",
       "name": "Idrett",
       "ring": [
@@ -1453,7 +1453,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520216-4",
+      "id": "oslo-no-parking-521874-4",
       "kind": "noParking",
       "name": "Idrett",
       "ring": [
@@ -1478,7 +1478,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520216-5",
+      "id": "oslo-no-parking-521874-5",
       "kind": "noParking",
       "name": "Idrett",
       "ring": [
@@ -1489,7 +1489,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520216-6",
+      "id": "oslo-no-parking-521874-6",
       "kind": "noParking",
       "name": "Idrett",
       "ring": [
@@ -1502,7 +1502,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520216-7",
+      "id": "oslo-no-parking-521874-7",
       "kind": "noParking",
       "name": "Idrett",
       "ring": [
@@ -1515,7 +1515,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520216-8",
+      "id": "oslo-no-parking-521874-8",
       "kind": "noParking",
       "name": "Idrett",
       "ring": [
@@ -1526,7 +1526,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520216-9",
+      "id": "oslo-no-parking-521874-9",
       "kind": "noParking",
       "name": "Idrett",
       "ring": [
@@ -1552,7 +1552,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520216-10",
+      "id": "oslo-no-parking-521874-10",
       "kind": "noParking",
       "name": "Idrett",
       "ring": [
@@ -1571,7 +1571,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520216-11",
+      "id": "oslo-no-parking-521874-11",
       "kind": "noParking",
       "name": "Idrett",
       "ring": [
@@ -1599,19 +1599,19 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520216-12",
+      "id": "oslo-no-parking-521874-12",
       "kind": "noParking",
       "name": "Idrett",
       "ring": [
-        [59.895615, 10.825595],
+        [59.89604, 10.826124],
         [59.895841, 10.82638],
         [59.895355, 10.826951],
-        [59.895045, 10.825878],
-        [59.895528, 10.825301]
+        [59.894996, 10.825712],
+        [59.895754, 10.824845]
       ]
     },
     {
-      "id": "oslo-no-parking-520224-1",
+      "id": "oslo-no-parking-521882-1",
       "kind": "noParking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -1646,7 +1646,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520224-2",
+      "id": "oslo-no-parking-521882-2",
       "kind": "noParking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -1681,7 +1681,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520224-3",
+      "id": "oslo-no-parking-521882-3",
       "kind": "noParking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -1709,7 +1709,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520224-4",
+      "id": "oslo-no-parking-521882-4",
       "kind": "noParking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -1786,7 +1786,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520224-5",
+      "id": "oslo-no-parking-521882-5",
       "kind": "noParking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -1819,7 +1819,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520224-6",
+      "id": "oslo-no-parking-521882-6",
       "kind": "noParking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -1857,7 +1857,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520224-7",
+      "id": "oslo-no-parking-521882-7",
       "kind": "noParking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -1892,7 +1892,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520224-8",
+      "id": "oslo-no-parking-521882-8",
       "kind": "noParking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -1905,7 +1905,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520224-9",
+      "id": "oslo-no-parking-521882-9",
       "kind": "noParking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -1927,7 +1927,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520224-10",
+      "id": "oslo-no-parking-521882-10",
       "kind": "noParking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -1938,7 +1938,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520224-11",
+      "id": "oslo-no-parking-521882-11",
       "kind": "noParking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -1958,7 +1958,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520224-12",
+      "id": "oslo-no-parking-521882-12",
       "kind": "noParking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -1972,7 +1972,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520224-13",
+      "id": "oslo-no-parking-521882-13",
       "kind": "noParking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -2002,7 +2002,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520224-14",
+      "id": "oslo-no-parking-521882-14",
       "kind": "noParking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -2024,7 +2024,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520224-15",
+      "id": "oslo-no-parking-521882-15",
       "kind": "noParking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -2050,7 +2050,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520224-16",
+      "id": "oslo-no-parking-521882-16",
       "kind": "noParking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -2087,7 +2087,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520224-17",
+      "id": "oslo-no-parking-521882-17",
       "kind": "noParking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -2112,7 +2112,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520224-18",
+      "id": "oslo-no-parking-521882-18",
       "kind": "noParking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -2139,7 +2139,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520224-19",
+      "id": "oslo-no-parking-521882-19",
       "kind": "noParking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -2161,7 +2161,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520224-20",
+      "id": "oslo-no-parking-521882-20",
       "kind": "noParking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -2187,7 +2187,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520224-21",
+      "id": "oslo-no-parking-521882-21",
       "kind": "noParking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -2207,7 +2207,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520224-22",
+      "id": "oslo-no-parking-521882-22",
       "kind": "noParking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -2224,7 +2224,33 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520224-23",
+      "id": "oslo-no-parking-521882-23",
+      "kind": "noParking",
+      "name": "Skoler og barnehager",
+      "ring": [
+        [59.937575, 10.807109],
+        [59.93716, 10.807368],
+        [59.937105, 10.806973],
+        [59.936876, 10.80661],
+        [59.936762, 10.805393],
+        [59.937015, 10.804902],
+        [59.936933, 10.804348],
+        [59.937204, 10.804251],
+        [59.937316, 10.80489],
+        [59.937129, 10.805689],
+        [59.93716, 10.806385],
+        [59.937316, 10.806885],
+        [59.937968, 10.806075],
+        [59.938339, 10.80525],
+        [59.938922, 10.804994],
+        [59.938992, 10.805139],
+        [59.938501, 10.806092],
+        [59.937994, 10.806852],
+        [59.93793, 10.806741]
+      ]
+    },
+    {
+      "id": "oslo-no-parking-521882-24",
       "kind": "noParking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -2245,7 +2271,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520224-24",
+      "id": "oslo-no-parking-521882-25",
       "kind": "noParking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -2263,7 +2289,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520224-25",
+      "id": "oslo-no-parking-521882-26",
       "kind": "noParking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -2283,7 +2309,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520224-26",
+      "id": "oslo-no-parking-521882-27",
       "kind": "noParking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -2313,7 +2339,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520224-27",
+      "id": "oslo-no-parking-521882-28",
       "kind": "noParking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -2326,7 +2352,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520224-28",
+      "id": "oslo-no-parking-521882-29",
       "kind": "noParking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -2344,7 +2370,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520224-29",
+      "id": "oslo-no-parking-521882-30",
       "kind": "noParking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -2362,7 +2388,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520224-30",
+      "id": "oslo-no-parking-521882-31",
       "kind": "noParking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -2384,7 +2410,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520224-31",
+      "id": "oslo-no-parking-521882-32",
       "kind": "noParking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -2397,7 +2423,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520224-32",
+      "id": "oslo-no-parking-521882-33",
       "kind": "noParking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -2416,7 +2442,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520224-33",
+      "id": "oslo-no-parking-521882-34",
       "kind": "noParking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -2442,7 +2468,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520224-34",
+      "id": "oslo-no-parking-521882-35",
       "kind": "noParking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -2453,7 +2479,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520224-35",
+      "id": "oslo-no-parking-521882-36",
       "kind": "noParking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -2472,7 +2498,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520224-36",
+      "id": "oslo-no-parking-521882-37",
       "kind": "noParking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -2483,7 +2509,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520224-37",
+      "id": "oslo-no-parking-521882-38",
       "kind": "noParking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -2505,7 +2531,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520224-38",
+      "id": "oslo-no-parking-521882-39",
       "kind": "noParking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -2517,7 +2543,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520224-39",
+      "id": "oslo-no-parking-521882-40",
       "kind": "noParking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -2532,7 +2558,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-1",
+      "id": "oslo-no-parking-521884-1",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -2552,7 +2578,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-2",
+      "id": "oslo-no-parking-521884-2",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -2563,7 +2589,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-3",
+      "id": "oslo-no-parking-521884-3",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -2584,7 +2610,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-4",
+      "id": "oslo-no-parking-521884-4",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -2603,7 +2629,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-5",
+      "id": "oslo-no-parking-521884-5",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -2623,7 +2649,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-6",
+      "id": "oslo-no-parking-521884-6",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -2638,7 +2664,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-7",
+      "id": "oslo-no-parking-521884-7",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -2651,7 +2677,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-8",
+      "id": "oslo-no-parking-521884-8",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -2666,7 +2692,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-9",
+      "id": "oslo-no-parking-521884-9",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -2684,7 +2710,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-10",
+      "id": "oslo-no-parking-521884-10",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -2698,7 +2724,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-11",
+      "id": "oslo-no-parking-521884-11",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -2722,7 +2748,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-12",
+      "id": "oslo-no-parking-521884-12",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -2754,7 +2780,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-13",
+      "id": "oslo-no-parking-521884-13",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -2777,7 +2803,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-14",
+      "id": "oslo-no-parking-521884-14",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -2818,7 +2844,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-15",
+      "id": "oslo-no-parking-521884-15",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -2830,7 +2856,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-16",
+      "id": "oslo-no-parking-521884-16",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -2852,7 +2878,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-17",
+      "id": "oslo-no-parking-521884-17",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -2871,7 +2897,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-18",
+      "id": "oslo-no-parking-521884-18",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -2890,7 +2916,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-19",
+      "id": "oslo-no-parking-521884-19",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -2901,7 +2927,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-20",
+      "id": "oslo-no-parking-521884-20",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -2912,7 +2938,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-21",
+      "id": "oslo-no-parking-521884-21",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -2933,7 +2959,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-22",
+      "id": "oslo-no-parking-521884-22",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -2944,7 +2970,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-23",
+      "id": "oslo-no-parking-521884-23",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -2955,7 +2981,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-24",
+      "id": "oslo-no-parking-521884-24",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -2969,7 +2995,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-25",
+      "id": "oslo-no-parking-521884-25",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -2980,7 +3006,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-26",
+      "id": "oslo-no-parking-521884-26",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -2992,7 +3018,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-27",
+      "id": "oslo-no-parking-521884-27",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -3003,7 +3029,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-28",
+      "id": "oslo-no-parking-521884-28",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -3020,7 +3046,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-29",
+      "id": "oslo-no-parking-521884-29",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -3043,7 +3069,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-30",
+      "id": "oslo-no-parking-521884-30",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -3058,7 +3084,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-31",
+      "id": "oslo-no-parking-521884-31",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -3081,7 +3107,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-32",
+      "id": "oslo-no-parking-521884-32",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -3095,7 +3121,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-33",
+      "id": "oslo-no-parking-521884-33",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -3117,7 +3143,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-34",
+      "id": "oslo-no-parking-521884-34",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -3136,7 +3162,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-35",
+      "id": "oslo-no-parking-521884-35",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -3148,7 +3174,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-36",
+      "id": "oslo-no-parking-521884-36",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -3164,7 +3190,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-37",
+      "id": "oslo-no-parking-521884-37",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -3179,7 +3205,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-38",
+      "id": "oslo-no-parking-521884-38",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -3190,7 +3216,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-39",
+      "id": "oslo-no-parking-521884-39",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -3204,7 +3230,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-40",
+      "id": "oslo-no-parking-521884-40",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -3219,7 +3245,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-41",
+      "id": "oslo-no-parking-521884-41",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -3234,7 +3260,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-42",
+      "id": "oslo-no-parking-521884-42",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -3248,7 +3274,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-43",
+      "id": "oslo-no-parking-521884-43",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -3262,7 +3288,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-44",
+      "id": "oslo-no-parking-521884-44",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -3274,7 +3300,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-45",
+      "id": "oslo-no-parking-521884-45",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -3291,7 +3317,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-46",
+      "id": "oslo-no-parking-521884-46",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -3302,7 +3328,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-47",
+      "id": "oslo-no-parking-521884-47",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -3314,7 +3340,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-48",
+      "id": "oslo-no-parking-521884-48",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -3329,7 +3355,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-49",
+      "id": "oslo-no-parking-521884-49",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -3343,7 +3369,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-50",
+      "id": "oslo-no-parking-521884-50",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -3354,7 +3380,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-51",
+      "id": "oslo-no-parking-521884-51",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -3367,7 +3393,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-52",
+      "id": "oslo-no-parking-521884-52",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -3380,7 +3406,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-53",
+      "id": "oslo-no-parking-521884-53",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -3393,7 +3419,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-54",
+      "id": "oslo-no-parking-521884-54",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -3406,7 +3432,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-55",
+      "id": "oslo-no-parking-521884-55",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -3417,7 +3443,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-56",
+      "id": "oslo-no-parking-521884-56",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -3431,7 +3457,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-57",
+      "id": "oslo-no-parking-521884-57",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -3451,7 +3477,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-58",
+      "id": "oslo-no-parking-521884-58",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -3465,7 +3491,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-59",
+      "id": "oslo-no-parking-521884-59",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -3476,7 +3502,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-60",
+      "id": "oslo-no-parking-521884-60",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -3490,7 +3516,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-61",
+      "id": "oslo-no-parking-521884-61",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -3506,7 +3532,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-62",
+      "id": "oslo-no-parking-521884-62",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -3524,7 +3550,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-63",
+      "id": "oslo-no-parking-521884-63",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -3538,7 +3564,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-64",
+      "id": "oslo-no-parking-521884-64",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -3551,7 +3577,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-65",
+      "id": "oslo-no-parking-521884-65",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -3567,7 +3593,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520226-66",
+      "id": "oslo-no-parking-521884-66",
       "kind": "noParking",
       "name": "T-bane",
       "ring": [
@@ -3578,7 +3604,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520228-1",
+      "id": "oslo-no-parking-521886-1",
       "kind": "noParking",
       "name": "Majorstuen",
       "ring": [
@@ -3599,7 +3625,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520228-2",
+      "id": "oslo-no-parking-521886-2",
       "kind": "noParking",
       "name": "Majorstuen",
       "ring": [
@@ -3621,7 +3647,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520228-3",
+      "id": "oslo-no-parking-521886-3",
       "kind": "noParking",
       "name": "Majorstuen",
       "ring": [
@@ -3650,7 +3676,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520228-4",
+      "id": "oslo-no-parking-521886-4",
       "kind": "noParking",
       "name": "Majorstuen",
       "ring": [
@@ -3666,7 +3692,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520228-5",
+      "id": "oslo-no-parking-521886-5",
       "kind": "noParking",
       "name": "Majorstuen",
       "ring": [
@@ -3683,7 +3709,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-1",
+      "id": "oslo-no-parking-521889-1",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -3714,7 +3740,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-2",
+      "id": "oslo-no-parking-521889-2",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -3737,7 +3763,10 @@
         [59.911606, 10.733872],
         [59.911496, 10.733766],
         [59.911203, 10.735026],
-        [59.910969, 10.734793],
+        [59.910663, 10.734527],
+        [59.910359, 10.734613],
+        [59.910693, 10.7341],
+        [59.911055, 10.734422],
         [59.911087, 10.734285],
         [59.91076, 10.733998],
         [59.910355, 10.734618],
@@ -3774,7 +3803,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-3",
+      "id": "oslo-no-parking-521889-3",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -3796,7 +3825,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-4",
+      "id": "oslo-no-parking-521889-4",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -3815,22 +3844,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-5",
-      "kind": "noParking",
-      "name": "Torg / gågater / fortau - multiparking",
-      "ring": [
-        [59.914506, 10.735932],
-        [59.915663, 10.737217],
-        [59.91578, 10.736819],
-        [59.915958, 10.736975],
-        [59.915727, 10.737804],
-        [59.915481, 10.737521],
-        [59.914965, 10.739363],
-        [59.913872, 10.738189]
-      ]
-    },
-    {
-      "id": "oslo-no-parking-520231-6",
+      "id": "oslo-no-parking-521889-5",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -3845,13 +3859,15 @@
         [59.911276, 10.750072],
         [59.91136, 10.750482],
         [59.911476, 10.750609],
-        [59.911411, 10.75087],
+        [59.911391, 10.75137],
+        [59.911279, 10.751264],
+        [59.911337, 10.750799],
         [59.911217, 10.750684],
         [59.911119, 10.750705],
-        [59.910986, 10.750587],
-        [59.910954, 10.750723],
-        [59.91087, 10.750648],
-        [59.910921, 10.750419],
+        [59.911009, 10.750606],
+        [59.910961, 10.750796],
+        [59.910823, 10.750696],
+        [59.910899, 10.750347],
         [59.91104, 10.749965],
         [59.911055, 10.749767],
         [59.911157, 10.749265],
@@ -3861,7 +3877,22 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-7",
+      "id": "oslo-no-parking-521889-6",
+      "kind": "noParking",
+      "name": "Torg / gågater / fortau - multiparking",
+      "ring": [
+        [59.914506, 10.735932],
+        [59.915663, 10.737217],
+        [59.91578, 10.736819],
+        [59.915958, 10.736975],
+        [59.915727, 10.737804],
+        [59.915481, 10.737521],
+        [59.914965, 10.739363],
+        [59.913872, 10.738189]
+      ]
+    },
+    {
+      "id": "oslo-no-parking-521889-7",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -3891,7 +3922,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-8",
+      "id": "oslo-no-parking-521889-8",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -3902,7 +3933,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-9",
+      "id": "oslo-no-parking-521889-9",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -3925,7 +3956,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-10",
+      "id": "oslo-no-parking-521889-10",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -3938,7 +3969,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-11",
+      "id": "oslo-no-parking-521889-11",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -3954,7 +3985,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-12",
+      "id": "oslo-no-parking-521889-12",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -3985,7 +4016,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-13",
+      "id": "oslo-no-parking-521889-13",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -4008,7 +4039,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-14",
+      "id": "oslo-no-parking-521889-14",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -4025,7 +4056,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-15",
+      "id": "oslo-no-parking-521889-15",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -4045,7 +4076,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-16",
+      "id": "oslo-no-parking-521889-16",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -4062,7 +4093,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-17",
+      "id": "oslo-no-parking-521889-17",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -4088,7 +4119,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-18",
+      "id": "oslo-no-parking-521889-18",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -4103,7 +4134,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-19",
+      "id": "oslo-no-parking-521889-19",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -4124,7 +4155,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-20",
+      "id": "oslo-no-parking-521889-20",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -4142,7 +4173,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-21",
+      "id": "oslo-no-parking-521889-21",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -4162,7 +4193,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-22",
+      "id": "oslo-no-parking-521889-22",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -4173,7 +4204,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-23",
+      "id": "oslo-no-parking-521889-23",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -4185,7 +4216,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-24",
+      "id": "oslo-no-parking-521889-24",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -4198,7 +4229,22 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-25",
+      "id": "oslo-no-parking-521889-25",
+      "kind": "noParking",
+      "name": "Torg / gågater / fortau - multiparking",
+      "ring": [
+        [59.909827, 10.752486],
+        [59.909725, 10.752916],
+        [59.90944, 10.752539],
+        [59.90958, 10.751947],
+        [59.90985, 10.752082],
+        [59.910386, 10.752398],
+        [59.910314, 10.752732],
+        [59.909964, 10.752543]
+      ]
+    },
+    {
+      "id": "oslo-no-parking-521889-26",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -4217,7 +4263,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-26",
+      "id": "oslo-no-parking-521889-27",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -4238,7 +4284,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-27",
+      "id": "oslo-no-parking-521889-28",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -4249,7 +4295,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-28",
+      "id": "oslo-no-parking-521889-29",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -4261,7 +4307,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-29",
+      "id": "oslo-no-parking-521889-30",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -4274,7 +4320,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-30",
+      "id": "oslo-no-parking-521889-31",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -4289,7 +4335,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-31",
+      "id": "oslo-no-parking-521889-32",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -4304,7 +4350,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-32",
+      "id": "oslo-no-parking-521889-33",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -4318,7 +4364,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-33",
+      "id": "oslo-no-parking-521889-34",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -4329,7 +4375,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-34",
+      "id": "oslo-no-parking-521889-35",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -4347,7 +4393,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-35",
+      "id": "oslo-no-parking-521889-36",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -4361,7 +4407,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-36",
+      "id": "oslo-no-parking-521889-37",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -4375,7 +4421,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-37",
+      "id": "oslo-no-parking-521889-38",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -4395,7 +4441,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-38",
+      "id": "oslo-no-parking-521889-39",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -4407,7 +4453,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-39",
+      "id": "oslo-no-parking-521889-40",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -4420,7 +4466,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-40",
+      "id": "oslo-no-parking-521889-41",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -4431,7 +4477,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-41",
+      "id": "oslo-no-parking-521889-42",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -4444,7 +4490,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-42",
+      "id": "oslo-no-parking-521889-43",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -4464,7 +4510,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-43",
+      "id": "oslo-no-parking-521889-44",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -4475,7 +4521,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-44",
+      "id": "oslo-no-parking-521889-45",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -4487,7 +4533,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-45",
+      "id": "oslo-no-parking-521889-46",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -4501,7 +4547,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-46",
+      "id": "oslo-no-parking-521889-47",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -4519,7 +4565,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-47",
+      "id": "oslo-no-parking-521889-48",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -4530,7 +4576,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-48",
+      "id": "oslo-no-parking-521889-49",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -4542,7 +4588,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-49",
+      "id": "oslo-no-parking-521889-50",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -4553,7 +4599,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-50",
+      "id": "oslo-no-parking-521889-51",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -4564,7 +4610,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-51",
+      "id": "oslo-no-parking-521889-52",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -4576,7 +4622,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-52",
+      "id": "oslo-no-parking-521889-53",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -4590,7 +4636,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520231-53",
+      "id": "oslo-no-parking-521889-54",
       "kind": "noParking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -4604,7 +4650,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-1",
+      "id": "oslo-no-parking-521891-1",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -4719,7 +4765,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-2",
+      "id": "oslo-no-parking-521891-2",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -4761,7 +4807,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-3",
+      "id": "oslo-no-parking-521891-3",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -4875,7 +4921,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-4",
+      "id": "oslo-no-parking-521891-4",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -4928,7 +4974,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-5",
+      "id": "oslo-no-parking-521891-5",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -5041,7 +5087,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-6",
+      "id": "oslo-no-parking-521891-6",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -5112,7 +5158,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-7",
+      "id": "oslo-no-parking-521891-7",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -5157,7 +5203,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-8",
+      "id": "oslo-no-parking-521891-8",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -5221,7 +5267,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-9",
+      "id": "oslo-no-parking-521891-9",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -5281,7 +5327,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-10",
+      "id": "oslo-no-parking-521891-10",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -5334,7 +5380,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-11",
+      "id": "oslo-no-parking-521891-11",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -5387,7 +5433,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-12",
+      "id": "oslo-no-parking-521891-12",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -5487,7 +5533,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-13",
+      "id": "oslo-no-parking-521891-13",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -5534,7 +5580,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-14",
+      "id": "oslo-no-parking-521891-14",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -5565,7 +5611,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-15",
+      "id": "oslo-no-parking-521891-15",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -5614,7 +5660,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-16",
+      "id": "oslo-no-parking-521891-16",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -5683,7 +5729,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-17",
+      "id": "oslo-no-parking-521891-17",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -5716,7 +5762,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-18",
+      "id": "oslo-no-parking-521891-18",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -5748,7 +5794,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-19",
+      "id": "oslo-no-parking-521891-19",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -5803,7 +5849,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-20",
+      "id": "oslo-no-parking-521891-20",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -5850,7 +5896,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-21",
+      "id": "oslo-no-parking-521891-21",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -5921,7 +5967,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-22",
+      "id": "oslo-no-parking-521891-22",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -5979,7 +6025,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-23",
+      "id": "oslo-no-parking-521891-23",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -6020,7 +6066,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-24",
+      "id": "oslo-no-parking-521891-24",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -6057,7 +6103,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-25",
+      "id": "oslo-no-parking-521891-25",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -6082,7 +6128,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-26",
+      "id": "oslo-no-parking-521891-26",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -6125,7 +6171,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-27",
+      "id": "oslo-no-parking-521891-27",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -6136,7 +6182,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-28",
+      "id": "oslo-no-parking-521891-28",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -6167,7 +6213,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-29",
+      "id": "oslo-no-parking-521891-29",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -6211,7 +6257,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-30",
+      "id": "oslo-no-parking-521891-30",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -6228,7 +6274,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-31",
+      "id": "oslo-no-parking-521891-31",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -6275,7 +6321,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-32",
+      "id": "oslo-no-parking-521891-32",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -6292,7 +6338,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-33",
+      "id": "oslo-no-parking-521891-33",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -6309,7 +6355,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-34",
+      "id": "oslo-no-parking-521891-34",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -6329,7 +6375,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-35",
+      "id": "oslo-no-parking-521891-35",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -6353,7 +6399,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-36",
+      "id": "oslo-no-parking-521891-36",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -6378,7 +6424,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-37",
+      "id": "oslo-no-parking-521891-37",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -6398,7 +6444,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-38",
+      "id": "oslo-no-parking-521891-38",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -6454,7 +6500,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-39",
+      "id": "oslo-no-parking-521891-39",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -6471,7 +6517,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-40",
+      "id": "oslo-no-parking-521891-40",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -6495,7 +6541,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-41",
+      "id": "oslo-no-parking-521891-41",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -6506,7 +6552,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-42",
+      "id": "oslo-no-parking-521891-42",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -6518,7 +6564,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-43",
+      "id": "oslo-no-parking-521891-43",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -6546,7 +6592,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-44",
+      "id": "oslo-no-parking-521891-44",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -6572,7 +6618,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-45",
+      "id": "oslo-no-parking-521891-45",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -6589,7 +6635,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-46",
+      "id": "oslo-no-parking-521891-46",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -6602,7 +6648,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-47",
+      "id": "oslo-no-parking-521891-47",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -6624,7 +6670,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-48",
+      "id": "oslo-no-parking-521891-48",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -6638,7 +6684,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-49",
+      "id": "oslo-no-parking-521891-49",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -6664,7 +6710,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-50",
+      "id": "oslo-no-parking-521891-50",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -6680,7 +6726,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-51",
+      "id": "oslo-no-parking-521891-51",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -6691,7 +6737,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-52",
+      "id": "oslo-no-parking-521891-52",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -6702,7 +6748,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-53",
+      "id": "oslo-no-parking-521891-53",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -6714,7 +6760,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-54",
+      "id": "oslo-no-parking-521891-54",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -6727,7 +6773,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-55",
+      "id": "oslo-no-parking-521891-55",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -6744,7 +6790,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520233-56",
+      "id": "oslo-no-parking-521891-56",
       "kind": "noParking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -6756,7 +6802,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520235-1",
+      "id": "oslo-no-parking-521893-1",
       "kind": "noParking",
       "name": "Viktige bygg - NPZ",
       "ring": [
@@ -6796,7 +6842,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520235-2",
+      "id": "oslo-no-parking-521893-2",
       "kind": "noParking",
       "name": "Viktige bygg - NPZ",
       "ring": [
@@ -6836,7 +6882,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520235-3",
+      "id": "oslo-no-parking-521893-3",
       "kind": "noParking",
       "name": "Viktige bygg - NPZ",
       "ring": [
@@ -6861,7 +6907,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520235-4",
+      "id": "oslo-no-parking-521893-4",
       "kind": "noParking",
       "name": "Viktige bygg - NPZ",
       "ring": [
@@ -6881,7 +6927,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520235-5",
+      "id": "oslo-no-parking-521893-5",
       "kind": "noParking",
       "name": "Viktige bygg - NPZ",
       "ring": [
@@ -6899,7 +6945,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520235-6",
+      "id": "oslo-no-parking-521893-6",
       "kind": "noParking",
       "name": "Viktige bygg - NPZ",
       "ring": [
@@ -6931,7 +6977,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520235-7",
+      "id": "oslo-no-parking-521893-7",
       "kind": "noParking",
       "name": "Viktige bygg - NPZ",
       "ring": [
@@ -6946,7 +6992,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520235-8",
+      "id": "oslo-no-parking-521893-8",
       "kind": "noParking",
       "name": "Viktige bygg - NPZ",
       "ring": [
@@ -6959,7 +7005,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520235-9",
+      "id": "oslo-no-parking-521893-9",
       "kind": "noParking",
       "name": "Viktige bygg - NPZ",
       "ring": [
@@ -6973,7 +7019,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520235-10",
+      "id": "oslo-no-parking-521893-10",
       "kind": "noParking",
       "name": "Viktige bygg - NPZ",
       "ring": [
@@ -6995,7 +7041,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520235-11",
+      "id": "oslo-no-parking-521893-11",
       "kind": "noParking",
       "name": "Viktige bygg - NPZ",
       "ring": [
@@ -7017,7 +7063,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520235-12",
+      "id": "oslo-no-parking-521893-12",
       "kind": "noParking",
       "name": "Viktige bygg - NPZ",
       "ring": [
@@ -7032,7 +7078,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520235-13",
+      "id": "oslo-no-parking-521893-13",
       "kind": "noParking",
       "name": "Viktige bygg - NPZ",
       "ring": [
@@ -7044,7 +7090,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520235-14",
+      "id": "oslo-no-parking-521893-14",
       "kind": "noParking",
       "name": "Viktige bygg - NPZ",
       "ring": [
@@ -7066,7 +7112,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520235-15",
+      "id": "oslo-no-parking-521893-15",
       "kind": "noParking",
       "name": "Viktige bygg - NPZ",
       "ring": [
@@ -7077,7 +7123,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520235-16",
+      "id": "oslo-no-parking-521893-16",
       "kind": "noParking",
       "name": "Viktige bygg - NPZ",
       "ring": [
@@ -7091,7 +7137,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520235-17",
+      "id": "oslo-no-parking-521893-17",
       "kind": "noParking",
       "name": "Viktige bygg - NPZ",
       "ring": [
@@ -7106,7 +7152,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520235-18",
+      "id": "oslo-no-parking-521893-18",
       "kind": "noParking",
       "name": "Viktige bygg - NPZ",
       "ring": [
@@ -7117,7 +7163,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520235-19",
+      "id": "oslo-no-parking-521893-19",
       "kind": "noParking",
       "name": "Viktige bygg - NPZ",
       "ring": [
@@ -7131,7 +7177,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520235-20",
+      "id": "oslo-no-parking-521893-20",
       "kind": "noParking",
       "name": "Viktige bygg - NPZ",
       "ring": [
@@ -7142,7 +7188,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520235-21",
+      "id": "oslo-no-parking-521893-21",
       "kind": "noParking",
       "name": "Viktige bygg - NPZ",
       "ring": [
@@ -7159,7 +7205,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520235-22",
+      "id": "oslo-no-parking-521893-22",
       "kind": "noParking",
       "name": "Viktige bygg - NPZ",
       "ring": [
@@ -7170,7 +7216,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520235-23",
+      "id": "oslo-no-parking-521893-23",
       "kind": "noParking",
       "name": "Viktige bygg - NPZ",
       "ring": [
@@ -7182,7 +7228,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520235-24",
+      "id": "oslo-no-parking-521893-24",
       "kind": "noParking",
       "name": "Viktige bygg - NPZ",
       "ring": [
@@ -7195,7 +7241,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520235-25",
+      "id": "oslo-no-parking-521893-25",
       "kind": "noParking",
       "name": "Viktige bygg - NPZ",
       "ring": [
@@ -7211,7 +7257,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520235-26",
+      "id": "oslo-no-parking-521893-26",
       "kind": "noParking",
       "name": "Viktige bygg - NPZ",
       "ring": [
@@ -7224,7 +7270,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520235-27",
+      "id": "oslo-no-parking-521893-27",
       "kind": "noParking",
       "name": "Viktige bygg - NPZ",
       "ring": [
@@ -7238,7 +7284,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520235-28",
+      "id": "oslo-no-parking-521893-28",
       "kind": "noParking",
       "name": "Viktige bygg - NPZ",
       "ring": [
@@ -7249,7 +7295,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520235-29",
+      "id": "oslo-no-parking-521893-29",
       "kind": "noParking",
       "name": "Viktige bygg - NPZ",
       "ring": [
@@ -7262,7 +7308,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520235-30",
+      "id": "oslo-no-parking-521893-30",
       "kind": "noParking",
       "name": "Viktige bygg - NPZ",
       "ring": [
@@ -7277,7 +7323,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520235-31",
+      "id": "oslo-no-parking-521893-31",
       "kind": "noParking",
       "name": "Viktige bygg - NPZ",
       "ring": [
@@ -7288,7 +7334,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520235-32",
+      "id": "oslo-no-parking-521893-32",
       "kind": "noParking",
       "name": "Viktige bygg - NPZ",
       "ring": [
@@ -7299,7 +7345,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520235-33",
+      "id": "oslo-no-parking-521893-33",
       "kind": "noParking",
       "name": "Viktige bygg - NPZ",
       "ring": [
@@ -7310,7 +7356,7 @@
       ]
     },
     {
-      "id": "oslo-no-parking-520235-34",
+      "id": "oslo-no-parking-521893-34",
       "kind": "noParking",
       "name": "Viktige bygg - NPZ",
       "ring": [
@@ -7321,7 +7367,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520217-1",
+      "id": "oslo-no-ride-521875-1",
       "kind": "noRide",
       "name": "Kjøreforbud Gravlund",
       "ring": [
@@ -7359,7 +7405,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520217-2",
+      "id": "oslo-no-ride-521875-2",
       "kind": "noRide",
       "name": "Kjøreforbud Gravlund",
       "ring": [
@@ -7376,7 +7422,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520217-3",
+      "id": "oslo-no-ride-521875-3",
       "kind": "noRide",
       "name": "Kjøreforbud Gravlund",
       "ring": [
@@ -7395,7 +7441,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520217-4",
+      "id": "oslo-no-ride-521875-4",
       "kind": "noRide",
       "name": "Kjøreforbud Gravlund",
       "ring": [
@@ -7411,7 +7457,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520217-5",
+      "id": "oslo-no-ride-521875-5",
       "kind": "noRide",
       "name": "Kjøreforbud Gravlund",
       "ring": [
@@ -7433,7 +7479,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520217-6",
+      "id": "oslo-no-ride-521875-6",
       "kind": "noRide",
       "name": "Kjøreforbud Gravlund",
       "ring": [
@@ -7455,7 +7501,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520217-7",
+      "id": "oslo-no-ride-521875-7",
       "kind": "noRide",
       "name": "Kjøreforbud Gravlund",
       "ring": [
@@ -7467,7 +7513,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520217-8",
+      "id": "oslo-no-ride-521875-8",
       "kind": "noRide",
       "name": "Kjøreforbud Gravlund",
       "ring": [
@@ -7488,7 +7534,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520217-9",
+      "id": "oslo-no-ride-521875-9",
       "kind": "noRide",
       "name": "Kjøreforbud Gravlund",
       "ring": [
@@ -7509,7 +7555,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520217-10",
+      "id": "oslo-no-ride-521875-10",
       "kind": "noRide",
       "name": "Kjøreforbud Gravlund",
       "ring": [
@@ -7528,7 +7574,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520217-11",
+      "id": "oslo-no-ride-521875-11",
       "kind": "noRide",
       "name": "Kjøreforbud Gravlund",
       "ring": [
@@ -7563,7 +7609,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520217-12",
+      "id": "oslo-no-ride-521875-12",
       "kind": "noRide",
       "name": "Kjøreforbud Gravlund",
       "ring": [
@@ -7586,7 +7632,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520217-13",
+      "id": "oslo-no-ride-521875-13",
       "kind": "noRide",
       "name": "Kjøreforbud Gravlund",
       "ring": [
@@ -7606,7 +7652,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520217-14",
+      "id": "oslo-no-ride-521875-14",
       "kind": "noRide",
       "name": "Kjøreforbud Gravlund",
       "ring": [
@@ -7657,7 +7703,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520217-15",
+      "id": "oslo-no-ride-521875-15",
       "kind": "noRide",
       "name": "Kjøreforbud Gravlund",
       "ring": [
@@ -7671,7 +7717,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520217-16",
+      "id": "oslo-no-ride-521875-16",
       "kind": "noRide",
       "name": "Kjøreforbud Gravlund",
       "ring": [
@@ -7699,7 +7745,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520219-1",
+      "id": "oslo-no-ride-521877-1",
       "kind": "noRide",
       "name": "Kjøreforbud Marka",
       "ring": [
@@ -10956,7 +11002,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520219-2",
+      "id": "oslo-no-ride-521877-2",
       "kind": "noRide",
       "name": "Kjøreforbud Marka",
       "ring": [
@@ -11903,7 +11949,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520219-3",
+      "id": "oslo-no-ride-521877-3",
       "kind": "noRide",
       "name": "Kjøreforbud Marka",
       "ring": [
@@ -12024,7 +12070,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520219-4",
+      "id": "oslo-no-ride-521877-4",
       "kind": "noRide",
       "name": "Kjøreforbud Marka",
       "ring": [
@@ -12075,7 +12121,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520219-5",
+      "id": "oslo-no-ride-521877-5",
       "kind": "noRide",
       "name": "Kjøreforbud Marka",
       "ring": [
@@ -12168,7 +12214,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520219-6",
+      "id": "oslo-no-ride-521877-6",
       "kind": "noRide",
       "name": "Kjøreforbud Marka",
       "ring": [
@@ -12186,7 +12232,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520219-7",
+      "id": "oslo-no-ride-521877-7",
       "kind": "noRide",
       "name": "Kjøreforbud Marka",
       "ring": [
@@ -12197,7 +12243,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520219-8",
+      "id": "oslo-no-ride-521877-8",
       "kind": "noRide",
       "name": "Kjøreforbud Marka",
       "ring": [
@@ -12207,7 +12253,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520219-9",
+      "id": "oslo-no-ride-521877-9",
       "kind": "noRide",
       "name": "Kjøreforbud Marka",
       "ring": [
@@ -12221,7 +12267,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520219-10",
+      "id": "oslo-no-ride-521877-10",
       "kind": "noRide",
       "name": "Kjøreforbud Marka",
       "ring": [
@@ -12232,7 +12278,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520219-11",
+      "id": "oslo-no-ride-521877-11",
       "kind": "noRide",
       "name": "Kjøreforbud Marka",
       "ring": [
@@ -12243,7 +12289,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520219-12",
+      "id": "oslo-no-ride-521877-12",
       "kind": "noRide",
       "name": "Kjøreforbud Marka",
       "ring": [
@@ -12253,7 +12299,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520219-13",
+      "id": "oslo-no-ride-521877-13",
       "kind": "noRide",
       "name": "Kjøreforbud Marka",
       "ring": [
@@ -12263,7 +12309,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520219-14",
+      "id": "oslo-no-ride-521877-14",
       "kind": "noRide",
       "name": "Kjøreforbud Marka",
       "ring": [
@@ -12273,7 +12319,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520219-15",
+      "id": "oslo-no-ride-521877-15",
       "kind": "noRide",
       "name": "Kjøreforbud Marka",
       "ring": [
@@ -12283,7 +12329,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520219-16",
+      "id": "oslo-no-ride-521877-16",
       "kind": "noRide",
       "name": "Kjøreforbud Marka",
       "ring": [
@@ -12293,7 +12339,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-1",
+      "id": "oslo-no-ride-521878-1",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12349,7 +12395,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-2",
+      "id": "oslo-no-ride-521878-2",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12367,7 +12413,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-3",
+      "id": "oslo-no-ride-521878-3",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12379,7 +12425,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-4",
+      "id": "oslo-no-ride-521878-4",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12395,20 +12441,15 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-5",
+      "id": "oslo-no-ride-521878-5",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
         [59.911128, 10.750895],
-        [59.910993, 10.75221],
-        [59.911074, 10.752281],
-        [59.911162, 10.752132],
-        [59.911273, 10.751167],
+        [59.911211, 10.751111],
         [59.911627, 10.751517],
-        [59.91132, 10.752788],
-        [59.911464, 10.752864],
-        [59.911646, 10.75199],
-        [59.911772, 10.751572],
+        [59.911652, 10.75166],
+        [59.911727, 10.751733],
         [59.911923, 10.751012],
         [59.912013, 10.75109],
         [59.911825, 10.752985],
@@ -12422,7 +12463,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-6",
+      "id": "oslo-no-ride-521878-6",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12434,7 +12475,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-7",
+      "id": "oslo-no-ride-521878-7",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12445,7 +12486,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-8",
+      "id": "oslo-no-ride-521878-8",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12456,7 +12497,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-9",
+      "id": "oslo-no-ride-521878-9",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12471,7 +12512,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-10",
+      "id": "oslo-no-ride-521878-10",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12483,7 +12524,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-11",
+      "id": "oslo-no-ride-521878-11",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12508,7 +12549,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-12",
+      "id": "oslo-no-ride-521878-12",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12519,7 +12560,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-13",
+      "id": "oslo-no-ride-521878-13",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12530,7 +12571,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-14",
+      "id": "oslo-no-ride-521878-14",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12554,7 +12595,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-15",
+      "id": "oslo-no-ride-521878-15",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12565,7 +12606,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-16",
+      "id": "oslo-no-ride-521878-16",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12576,7 +12617,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-17",
+      "id": "oslo-no-ride-521878-17",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12588,7 +12629,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-18",
+      "id": "oslo-no-ride-521878-18",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12602,7 +12643,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-19",
+      "id": "oslo-no-ride-521878-19",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12613,7 +12654,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-20",
+      "id": "oslo-no-ride-521878-20",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12624,7 +12665,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-21",
+      "id": "oslo-no-ride-521878-21",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12635,7 +12676,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-22",
+      "id": "oslo-no-ride-521878-22",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12650,7 +12691,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-23",
+      "id": "oslo-no-ride-521878-23",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12675,7 +12716,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-24",
+      "id": "oslo-no-ride-521878-24",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12686,7 +12727,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-25",
+      "id": "oslo-no-ride-521878-25",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12709,7 +12750,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-26",
+      "id": "oslo-no-ride-521878-26",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12723,7 +12764,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-27",
+      "id": "oslo-no-ride-521878-27",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12741,7 +12782,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-28",
+      "id": "oslo-no-ride-521878-28",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12752,7 +12793,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-29",
+      "id": "oslo-no-ride-521878-29",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12763,7 +12804,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-30",
+      "id": "oslo-no-ride-521878-30",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12775,7 +12816,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-31",
+      "id": "oslo-no-ride-521878-31",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12786,7 +12827,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-32",
+      "id": "oslo-no-ride-521878-32",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12799,7 +12840,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-33",
+      "id": "oslo-no-ride-521878-33",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12812,7 +12853,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-34",
+      "id": "oslo-no-ride-521878-34",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12823,7 +12864,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-35",
+      "id": "oslo-no-ride-521878-35",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12841,7 +12882,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-36",
+      "id": "oslo-no-ride-521878-36",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12851,7 +12892,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-37",
+      "id": "oslo-no-ride-521878-37",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12875,37 +12916,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-38",
-      "kind": "noRide",
-      "name": "Kjøreforbud",
-      "ring": [
-        [59.902136, 10.766843],
-        [59.902084, 10.767521],
-        [59.902002, 10.767565],
-        [59.901626, 10.769088],
-        [59.901156, 10.772265],
-        [59.900869, 10.77192],
-        [59.900858, 10.770171],
-        [59.900127, 10.762044],
-        [59.899789, 10.761852],
-        [59.899994, 10.760472],
-        [59.89946, 10.759342],
-        [59.898954, 10.759216],
-        [59.898425, 10.759058],
-        [59.898122, 10.759116],
-        [59.897955, 10.759254],
-        [59.898081, 10.758004],
-        [59.899425, 10.75838],
-        [59.899724, 10.758618],
-        [59.900177, 10.759522],
-        [59.900523, 10.760807],
-        [59.901096, 10.763654],
-        [59.901446, 10.764875],
-        [59.90168, 10.765653]
-      ]
-    },
-    {
-      "id": "oslo-no-ride-520220-39",
+      "id": "oslo-no-ride-521878-38",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12916,7 +12927,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-40",
+      "id": "oslo-no-ride-521878-39",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12927,7 +12938,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-41",
+      "id": "oslo-no-ride-521878-40",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12944,7 +12955,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-42",
+      "id": "oslo-no-ride-521878-41",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12955,7 +12966,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-43",
+      "id": "oslo-no-ride-521878-42",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12968,7 +12979,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-44",
+      "id": "oslo-no-ride-521878-43",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12983,7 +12994,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-45",
+      "id": "oslo-no-ride-521878-44",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -12998,7 +13009,7 @@
       ]
     },
     {
-      "id": "oslo-no-ride-520220-46",
+      "id": "oslo-no-ride-521878-45",
       "kind": "noRide",
       "name": "Kjøreforbud",
       "ring": [
@@ -13011,7 +13022,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520206-1",
+      "id": "oslo-parking-521864-1",
       "kind": "parking",
       "name": "SPARKPARK pilot",
       "ring": [
@@ -13022,7 +13033,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520206-2",
+      "id": "oslo-parking-521864-2",
       "kind": "parking",
       "name": "SPARKPARK pilot",
       "ring": [
@@ -13033,7 +13044,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520206-3",
+      "id": "oslo-parking-521864-3",
       "kind": "parking",
       "name": "SPARKPARK pilot",
       "ring": [
@@ -13044,7 +13055,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520206-4",
+      "id": "oslo-parking-521864-4",
       "kind": "parking",
       "name": "SPARKPARK pilot",
       "ring": [
@@ -13055,7 +13066,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520206-5",
+      "id": "oslo-parking-521864-5",
       "kind": "parking",
       "name": "SPARKPARK pilot",
       "ring": [
@@ -13066,7 +13077,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520206-6",
+      "id": "oslo-parking-521864-6",
       "kind": "parking",
       "name": "SPARKPARK pilot",
       "ring": [
@@ -13077,7 +13088,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520206-7",
+      "id": "oslo-parking-521864-7",
       "kind": "parking",
       "name": "SPARKPARK pilot",
       "ring": [
@@ -13088,7 +13099,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520207-1",
+      "id": "oslo-parking-521865-1",
       "kind": "parking",
       "name": "SPARKPARK pilot",
       "ring": [
@@ -13099,7 +13110,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520207-2",
+      "id": "oslo-parking-521865-2",
       "kind": "parking",
       "name": "SPARKPARK pilot",
       "ring": [
@@ -13110,7 +13121,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520207-3",
+      "id": "oslo-parking-521865-3",
       "kind": "parking",
       "name": "SPARKPARK pilot",
       "ring": [
@@ -13121,7 +13132,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520207-4",
+      "id": "oslo-parking-521865-4",
       "kind": "parking",
       "name": "SPARKPARK pilot",
       "ring": [
@@ -13132,7 +13143,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520207-5",
+      "id": "oslo-parking-521865-5",
       "kind": "parking",
       "name": "SPARKPARK pilot",
       "ring": [
@@ -13143,7 +13154,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520207-6",
+      "id": "oslo-parking-521865-6",
       "kind": "parking",
       "name": "SPARKPARK pilot",
       "ring": [
@@ -13154,7 +13165,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520207-7",
+      "id": "oslo-parking-521865-7",
       "kind": "parking",
       "name": "SPARKPARK pilot",
       "ring": [
@@ -13165,7 +13176,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520207-8",
+      "id": "oslo-parking-521865-8",
       "kind": "parking",
       "name": "SPARKPARK pilot",
       "ring": [
@@ -13176,7 +13187,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520207-9",
+      "id": "oslo-parking-521865-9",
       "kind": "parking",
       "name": "SPARKPARK pilot",
       "ring": [
@@ -13187,7 +13198,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520207-10",
+      "id": "oslo-parking-521865-10",
       "kind": "parking",
       "name": "SPARKPARK pilot",
       "ring": [
@@ -13198,7 +13209,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520207-11",
+      "id": "oslo-parking-521865-11",
       "kind": "parking",
       "name": "SPARKPARK pilot",
       "ring": [
@@ -13209,7 +13220,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520207-12",
+      "id": "oslo-parking-521865-12",
       "kind": "parking",
       "name": "SPARKPARK pilot",
       "ring": [
@@ -13220,7 +13231,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520209-1",
+      "id": "oslo-parking-521867-1",
       "kind": "parking",
       "name": "Vei/gate",
       "ring": [
@@ -13231,7 +13242,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520209-2",
+      "id": "oslo-parking-521867-2",
       "kind": "parking",
       "name": "Vei/gate",
       "ring": [
@@ -13242,7 +13253,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520209-3",
+      "id": "oslo-parking-521867-3",
       "kind": "parking",
       "name": "Vei/gate",
       "ring": [
@@ -13253,7 +13264,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520209-4",
+      "id": "oslo-parking-521867-4",
       "kind": "parking",
       "name": "Vei/gate",
       "ring": [
@@ -13264,7 +13275,18 @@
       ]
     },
     {
-      "id": "oslo-parking-520211-1",
+      "id": "oslo-parking-521867-5",
+      "kind": "parking",
+      "name": "Vei/gate",
+      "ring": [
+        [59.911666, 10.735094],
+        [59.911714, 10.735142],
+        [59.911707, 10.735175],
+        [59.911657, 10.735128]
+      ]
+    },
+    {
+      "id": "oslo-parking-521869-1",
       "kind": "parking",
       "name": "Trikkestopp",
       "ring": [
@@ -13275,7 +13297,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520211-2",
+      "id": "oslo-parking-521869-2",
       "kind": "parking",
       "name": "Trikkestopp",
       "ring": [
@@ -13286,7 +13308,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520215-1",
+      "id": "oslo-parking-521873-1",
       "kind": "parking",
       "name": "Idrett",
       "ring": [
@@ -13297,7 +13319,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520215-2",
+      "id": "oslo-parking-521873-2",
       "kind": "parking",
       "name": "Idrett",
       "ring": [
@@ -13308,7 +13330,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520215-3",
+      "id": "oslo-parking-521873-3",
       "kind": "parking",
       "name": "Idrett",
       "ring": [
@@ -13319,7 +13341,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520215-4",
+      "id": "oslo-parking-521873-4",
       "kind": "parking",
       "name": "Idrett",
       "ring": [
@@ -13330,7 +13352,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520215-5",
+      "id": "oslo-parking-521873-5",
       "kind": "parking",
       "name": "Idrett",
       "ring": [
@@ -13341,7 +13363,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520215-6",
+      "id": "oslo-parking-521873-6",
       "kind": "parking",
       "name": "Idrett",
       "ring": [
@@ -13352,7 +13374,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520215-7",
+      "id": "oslo-parking-521873-7",
       "kind": "parking",
       "name": "Idrett",
       "ring": [
@@ -13363,7 +13385,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520215-8",
+      "id": "oslo-parking-521873-8",
       "kind": "parking",
       "name": "Idrett",
       "ring": [
@@ -13374,7 +13396,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520215-9",
+      "id": "oslo-parking-521873-9",
       "kind": "parking",
       "name": "Idrett",
       "ring": [
@@ -13385,7 +13407,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520215-10",
+      "id": "oslo-parking-521873-10",
       "kind": "parking",
       "name": "Idrett",
       "ring": [
@@ -13396,7 +13418,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520215-11",
+      "id": "oslo-parking-521873-11",
       "kind": "parking",
       "name": "Idrett",
       "ring": [
@@ -13407,7 +13429,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520215-12",
+      "id": "oslo-parking-521873-12",
       "kind": "parking",
       "name": "Idrett",
       "ring": [
@@ -13418,7 +13440,29 @@
       ]
     },
     {
-      "id": "oslo-parking-520222-1",
+      "id": "oslo-parking-521873-13",
+      "kind": "parking",
+      "name": "Idrett",
+      "ring": [
+        [59.895427, 10.825159],
+        [59.895457, 10.825265],
+        [59.895425, 10.825305],
+        [59.895393, 10.825197]
+      ]
+    },
+    {
+      "id": "oslo-parking-521873-14",
+      "kind": "parking",
+      "name": "Idrett",
+      "ring": [
+        [59.895577, 10.825366],
+        [59.895632, 10.825564],
+        [59.895605, 10.825598],
+        [59.895547, 10.8254]
+      ]
+    },
+    {
+      "id": "oslo-parking-521880-1",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13429,7 +13473,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520222-2",
+      "id": "oslo-parking-521880-2",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13440,7 +13484,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520222-3",
+      "id": "oslo-parking-521880-3",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13451,7 +13495,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520222-4",
+      "id": "oslo-parking-521880-4",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13462,7 +13506,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520222-5",
+      "id": "oslo-parking-521880-5",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13473,7 +13517,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520222-6",
+      "id": "oslo-parking-521880-6",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13484,7 +13528,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520222-7",
+      "id": "oslo-parking-521880-7",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13495,7 +13539,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520222-8",
+      "id": "oslo-parking-521880-8",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13506,7 +13550,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520222-9",
+      "id": "oslo-parking-521880-9",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13517,7 +13561,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520222-10",
+      "id": "oslo-parking-521880-10",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13528,7 +13572,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520222-11",
+      "id": "oslo-parking-521880-11",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13539,7 +13583,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520222-12",
+      "id": "oslo-parking-521880-12",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13550,7 +13594,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520222-13",
+      "id": "oslo-parking-521880-13",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13561,7 +13605,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520222-14",
+      "id": "oslo-parking-521880-14",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13574,7 +13618,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520222-15",
+      "id": "oslo-parking-521880-15",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13587,7 +13631,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520222-16",
+      "id": "oslo-parking-521880-16",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13598,7 +13642,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520222-17",
+      "id": "oslo-parking-521880-17",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13613,7 +13657,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520222-18",
+      "id": "oslo-parking-521880-18",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13624,7 +13668,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520222-19",
+      "id": "oslo-parking-521880-19",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13635,7 +13679,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520222-20",
+      "id": "oslo-parking-521880-20",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13650,7 +13694,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520222-21",
+      "id": "oslo-parking-521880-21",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13661,7 +13705,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520222-22",
+      "id": "oslo-parking-521880-22",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13672,7 +13716,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520222-23",
+      "id": "oslo-parking-521880-23",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13683,7 +13727,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520222-24",
+      "id": "oslo-parking-521880-24",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13694,7 +13738,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520222-25",
+      "id": "oslo-parking-521880-25",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13705,7 +13749,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520222-26",
+      "id": "oslo-parking-521880-26",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13716,7 +13760,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520222-27",
+      "id": "oslo-parking-521880-27",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13727,7 +13771,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520222-28",
+      "id": "oslo-parking-521880-28",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13738,7 +13782,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520222-29",
+      "id": "oslo-parking-521880-29",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13749,7 +13793,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520222-30",
+      "id": "oslo-parking-521880-30",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13764,7 +13808,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520222-31",
+      "id": "oslo-parking-521880-31",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13775,7 +13819,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520222-32",
+      "id": "oslo-parking-521880-32",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13786,7 +13830,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520222-33",
+      "id": "oslo-parking-521880-33",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13797,7 +13841,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520222-34",
+      "id": "oslo-parking-521880-34",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13808,7 +13852,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520222-35",
+      "id": "oslo-parking-521880-35",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13819,7 +13863,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520222-36",
+      "id": "oslo-parking-521880-36",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13830,7 +13874,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520222-37",
+      "id": "oslo-parking-521880-37",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13841,7 +13885,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520222-38",
+      "id": "oslo-parking-521880-38",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13852,7 +13896,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520222-39",
+      "id": "oslo-parking-521880-39",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13863,7 +13907,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520222-40",
+      "id": "oslo-parking-521880-40",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13874,7 +13918,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520222-41",
+      "id": "oslo-parking-521880-41",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13885,7 +13929,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520223-1",
+      "id": "oslo-parking-521881-1",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13899,7 +13943,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520223-2",
+      "id": "oslo-parking-521881-2",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13910,7 +13954,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520223-3",
+      "id": "oslo-parking-521881-3",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13921,7 +13965,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520223-4",
+      "id": "oslo-parking-521881-4",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13932,7 +13976,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520223-5",
+      "id": "oslo-parking-521881-5",
       "kind": "parking",
       "name": "Skoler og barnehager",
       "ring": [
@@ -13944,7 +13988,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520225-1",
+      "id": "oslo-parking-521883-1",
       "kind": "parking",
       "name": "T-bane",
       "ring": [
@@ -13955,7 +13999,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520225-2",
+      "id": "oslo-parking-521883-2",
       "kind": "parking",
       "name": "T-bane",
       "ring": [
@@ -13966,7 +14010,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520225-3",
+      "id": "oslo-parking-521883-3",
       "kind": "parking",
       "name": "T-bane",
       "ring": [
@@ -13977,7 +14021,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520225-4",
+      "id": "oslo-parking-521883-4",
       "kind": "parking",
       "name": "T-bane",
       "ring": [
@@ -13988,7 +14032,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520225-5",
+      "id": "oslo-parking-521883-5",
       "kind": "parking",
       "name": "T-bane",
       "ring": [
@@ -13999,7 +14043,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520225-6",
+      "id": "oslo-parking-521883-6",
       "kind": "parking",
       "name": "T-bane",
       "ring": [
@@ -14010,7 +14054,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520225-7",
+      "id": "oslo-parking-521883-7",
       "kind": "parking",
       "name": "T-bane",
       "ring": [
@@ -14021,7 +14065,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520225-8",
+      "id": "oslo-parking-521883-8",
       "kind": "parking",
       "name": "T-bane",
       "ring": [
@@ -14036,7 +14080,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520225-9",
+      "id": "oslo-parking-521883-9",
       "kind": "parking",
       "name": "T-bane",
       "ring": [
@@ -14047,7 +14091,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520225-10",
+      "id": "oslo-parking-521883-10",
       "kind": "parking",
       "name": "T-bane",
       "ring": [
@@ -14061,7 +14105,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520225-11",
+      "id": "oslo-parking-521883-11",
       "kind": "parking",
       "name": "T-bane",
       "ring": [
@@ -14072,7 +14116,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520225-12",
+      "id": "oslo-parking-521883-12",
       "kind": "parking",
       "name": "T-bane",
       "ring": [
@@ -14083,7 +14127,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520225-13",
+      "id": "oslo-parking-521883-13",
       "kind": "parking",
       "name": "T-bane",
       "ring": [
@@ -14094,7 +14138,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520225-14",
+      "id": "oslo-parking-521883-14",
       "kind": "parking",
       "name": "T-bane",
       "ring": [
@@ -14105,7 +14149,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520225-15",
+      "id": "oslo-parking-521883-15",
       "kind": "parking",
       "name": "T-bane",
       "ring": [
@@ -14116,7 +14160,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520225-16",
+      "id": "oslo-parking-521883-16",
       "kind": "parking",
       "name": "T-bane",
       "ring": [
@@ -14127,7 +14171,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520225-17",
+      "id": "oslo-parking-521883-17",
       "kind": "parking",
       "name": "T-bane",
       "ring": [
@@ -14138,7 +14182,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520225-18",
+      "id": "oslo-parking-521883-18",
       "kind": "parking",
       "name": "T-bane",
       "ring": [
@@ -14149,7 +14193,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520225-19",
+      "id": "oslo-parking-521883-19",
       "kind": "parking",
       "name": "T-bane",
       "ring": [
@@ -14160,7 +14204,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520225-20",
+      "id": "oslo-parking-521883-20",
       "kind": "parking",
       "name": "T-bane",
       "ring": [
@@ -14171,7 +14215,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520225-21",
+      "id": "oslo-parking-521883-21",
       "kind": "parking",
       "name": "T-bane",
       "ring": [
@@ -14182,7 +14226,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520225-22",
+      "id": "oslo-parking-521883-22",
       "kind": "parking",
       "name": "T-bane",
       "ring": [
@@ -14193,7 +14237,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520225-23",
+      "id": "oslo-parking-521883-23",
       "kind": "parking",
       "name": "T-bane",
       "ring": [
@@ -14204,7 +14248,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520225-24",
+      "id": "oslo-parking-521883-24",
       "kind": "parking",
       "name": "T-bane",
       "ring": [
@@ -14215,7 +14259,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520225-25",
+      "id": "oslo-parking-521883-25",
       "kind": "parking",
       "name": "T-bane",
       "ring": [
@@ -14226,7 +14270,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520225-26",
+      "id": "oslo-parking-521883-26",
       "kind": "parking",
       "name": "T-bane",
       "ring": [
@@ -14237,7 +14281,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520225-27",
+      "id": "oslo-parking-521883-27",
       "kind": "parking",
       "name": "T-bane",
       "ring": [
@@ -14248,7 +14292,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520225-28",
+      "id": "oslo-parking-521883-28",
       "kind": "parking",
       "name": "T-bane",
       "ring": [
@@ -14259,7 +14303,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520225-29",
+      "id": "oslo-parking-521883-29",
       "kind": "parking",
       "name": "T-bane",
       "ring": [
@@ -14270,7 +14314,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520225-30",
+      "id": "oslo-parking-521883-30",
       "kind": "parking",
       "name": "T-bane",
       "ring": [
@@ -14281,7 +14325,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520225-31",
+      "id": "oslo-parking-521883-31",
       "kind": "parking",
       "name": "T-bane",
       "ring": [
@@ -14292,7 +14336,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520227-1",
+      "id": "oslo-parking-521885-1",
       "kind": "parking",
       "name": "Majorstuen",
       "ring": [
@@ -14303,7 +14347,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520227-2",
+      "id": "oslo-parking-521885-2",
       "kind": "parking",
       "name": "Majorstuen",
       "ring": [
@@ -14314,7 +14358,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520227-3",
+      "id": "oslo-parking-521885-3",
       "kind": "parking",
       "name": "Majorstuen",
       "ring": [
@@ -14329,7 +14373,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520227-4",
+      "id": "oslo-parking-521885-4",
       "kind": "parking",
       "name": "Majorstuen",
       "ring": [
@@ -14340,7 +14384,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520227-5",
+      "id": "oslo-parking-521885-5",
       "kind": "parking",
       "name": "Majorstuen",
       "ring": [
@@ -14351,7 +14395,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-1",
+      "id": "oslo-parking-521887-1",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14362,7 +14406,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-2",
+      "id": "oslo-parking-521887-2",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14373,7 +14417,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-3",
+      "id": "oslo-parking-521887-3",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14384,7 +14428,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-4",
+      "id": "oslo-parking-521887-4",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14395,7 +14439,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-5",
+      "id": "oslo-parking-521887-5",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14407,7 +14451,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-6",
+      "id": "oslo-parking-521887-6",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14418,7 +14462,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-7",
+      "id": "oslo-parking-521887-7",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14429,7 +14473,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-8",
+      "id": "oslo-parking-521887-8",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14440,7 +14484,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-9",
+      "id": "oslo-parking-521887-9",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14451,7 +14495,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-10",
+      "id": "oslo-parking-521887-10",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14462,7 +14506,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-11",
+      "id": "oslo-parking-521887-11",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14473,7 +14517,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-12",
+      "id": "oslo-parking-521887-12",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14484,7 +14528,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-13",
+      "id": "oslo-parking-521887-13",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14495,7 +14539,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-14",
+      "id": "oslo-parking-521887-14",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14506,7 +14550,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-15",
+      "id": "oslo-parking-521887-15",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14517,7 +14561,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-16",
+      "id": "oslo-parking-521887-16",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14528,7 +14572,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-17",
+      "id": "oslo-parking-521887-17",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14539,7 +14583,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-18",
+      "id": "oslo-parking-521887-18",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14550,7 +14594,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-19",
+      "id": "oslo-parking-521887-19",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14561,7 +14605,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-20",
+      "id": "oslo-parking-521887-20",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14572,7 +14616,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-21",
+      "id": "oslo-parking-521887-21",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14583,7 +14627,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-22",
+      "id": "oslo-parking-521887-22",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14594,7 +14638,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-23",
+      "id": "oslo-parking-521887-23",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14605,7 +14649,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-24",
+      "id": "oslo-parking-521887-24",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14616,7 +14660,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-25",
+      "id": "oslo-parking-521887-25",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14627,7 +14671,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-26",
+      "id": "oslo-parking-521887-26",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14637,7 +14681,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-27",
+      "id": "oslo-parking-521887-27",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14648,7 +14692,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-28",
+      "id": "oslo-parking-521887-28",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14659,7 +14703,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-29",
+      "id": "oslo-parking-521887-29",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14670,7 +14714,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-30",
+      "id": "oslo-parking-521887-30",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14681,7 +14725,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-31",
+      "id": "oslo-parking-521887-31",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14692,7 +14736,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-32",
+      "id": "oslo-parking-521887-32",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14703,7 +14747,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-33",
+      "id": "oslo-parking-521887-33",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14714,7 +14758,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-34",
+      "id": "oslo-parking-521887-34",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14725,7 +14769,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-35",
+      "id": "oslo-parking-521887-35",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14736,7 +14780,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-36",
+      "id": "oslo-parking-521887-36",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14747,7 +14791,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-37",
+      "id": "oslo-parking-521887-37",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14758,7 +14802,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-38",
+      "id": "oslo-parking-521887-38",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14769,7 +14813,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-39",
+      "id": "oslo-parking-521887-39",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14780,7 +14824,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-40",
+      "id": "oslo-parking-521887-40",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14791,7 +14835,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-41",
+      "id": "oslo-parking-521887-41",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14802,7 +14846,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-42",
+      "id": "oslo-parking-521887-42",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14813,7 +14857,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-43",
+      "id": "oslo-parking-521887-43",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14824,7 +14868,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-44",
+      "id": "oslo-parking-521887-44",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14835,7 +14879,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-45",
+      "id": "oslo-parking-521887-45",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14846,7 +14890,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-46",
+      "id": "oslo-parking-521887-46",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14857,7 +14901,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-47",
+      "id": "oslo-parking-521887-47",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14868,7 +14912,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-48",
+      "id": "oslo-parking-521887-48",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14879,7 +14923,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-49",
+      "id": "oslo-parking-521887-49",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14890,7 +14934,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-50",
+      "id": "oslo-parking-521887-50",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14901,7 +14945,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-51",
+      "id": "oslo-parking-521887-51",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14912,7 +14956,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-52",
+      "id": "oslo-parking-521887-52",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14923,7 +14967,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-53",
+      "id": "oslo-parking-521887-53",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14934,7 +14978,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-54",
+      "id": "oslo-parking-521887-54",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14946,7 +14990,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-55",
+      "id": "oslo-parking-521887-55",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14956,7 +15000,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-56",
+      "id": "oslo-parking-521887-56",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14967,7 +15011,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-57",
+      "id": "oslo-parking-521887-57",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14978,7 +15022,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-58",
+      "id": "oslo-parking-521887-58",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -14989,7 +15033,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-59",
+      "id": "oslo-parking-521887-59",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15000,7 +15044,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-60",
+      "id": "oslo-parking-521887-60",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15011,7 +15055,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-61",
+      "id": "oslo-parking-521887-61",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15022,7 +15066,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-62",
+      "id": "oslo-parking-521887-62",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15033,7 +15077,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-63",
+      "id": "oslo-parking-521887-63",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15044,7 +15088,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-64",
+      "id": "oslo-parking-521887-64",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15055,7 +15099,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-65",
+      "id": "oslo-parking-521887-65",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15066,7 +15110,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-66",
+      "id": "oslo-parking-521887-66",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15077,7 +15121,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-67",
+      "id": "oslo-parking-521887-67",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15088,7 +15132,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-68",
+      "id": "oslo-parking-521887-68",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15099,7 +15143,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-69",
+      "id": "oslo-parking-521887-69",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15110,7 +15154,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-70",
+      "id": "oslo-parking-521887-70",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15121,7 +15165,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-71",
+      "id": "oslo-parking-521887-71",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15132,7 +15176,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-72",
+      "id": "oslo-parking-521887-72",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15143,7 +15187,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-73",
+      "id": "oslo-parking-521887-73",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15154,7 +15198,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-74",
+      "id": "oslo-parking-521887-74",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15165,7 +15209,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-75",
+      "id": "oslo-parking-521887-75",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15176,7 +15220,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-76",
+      "id": "oslo-parking-521887-76",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15187,7 +15231,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-77",
+      "id": "oslo-parking-521887-77",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15198,7 +15242,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-78",
+      "id": "oslo-parking-521887-78",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15209,7 +15253,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-79",
+      "id": "oslo-parking-521887-79",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15220,7 +15264,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-80",
+      "id": "oslo-parking-521887-80",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15231,7 +15275,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-81",
+      "id": "oslo-parking-521887-81",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15242,7 +15286,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-82",
+      "id": "oslo-parking-521887-82",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15253,7 +15297,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-83",
+      "id": "oslo-parking-521887-83",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15264,7 +15308,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-84",
+      "id": "oslo-parking-521887-84",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15275,7 +15319,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-85",
+      "id": "oslo-parking-521887-85",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15286,7 +15330,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-86",
+      "id": "oslo-parking-521887-86",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15297,7 +15341,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-87",
+      "id": "oslo-parking-521887-87",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15308,7 +15352,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-88",
+      "id": "oslo-parking-521887-88",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15319,7 +15363,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-89",
+      "id": "oslo-parking-521887-89",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15330,7 +15374,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-90",
+      "id": "oslo-parking-521887-90",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15341,7 +15385,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-91",
+      "id": "oslo-parking-521887-91",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15352,7 +15396,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-92",
+      "id": "oslo-parking-521887-92",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15363,7 +15407,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-93",
+      "id": "oslo-parking-521887-93",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15374,7 +15418,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-94",
+      "id": "oslo-parking-521887-94",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15386,7 +15430,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-95",
+      "id": "oslo-parking-521887-95",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15397,7 +15441,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-96",
+      "id": "oslo-parking-521887-96",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15408,7 +15452,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520229-97",
+      "id": "oslo-parking-521887-97",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15419,7 +15463,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520230-1",
+      "id": "oslo-parking-521888-1",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15430,7 +15474,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520230-2",
+      "id": "oslo-parking-521888-2",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15441,7 +15485,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520230-3",
+      "id": "oslo-parking-521888-3",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15452,7 +15496,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520230-4",
+      "id": "oslo-parking-521888-4",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15463,7 +15507,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520230-5",
+      "id": "oslo-parking-521888-5",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15474,7 +15518,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520230-6",
+      "id": "oslo-parking-521888-6",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15485,7 +15529,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520230-7",
+      "id": "oslo-parking-521888-7",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15496,7 +15540,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520230-8",
+      "id": "oslo-parking-521888-8",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15507,7 +15551,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520230-9",
+      "id": "oslo-parking-521888-9",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15518,7 +15562,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520230-10",
+      "id": "oslo-parking-521888-10",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15529,7 +15573,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520230-11",
+      "id": "oslo-parking-521888-11",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15540,7 +15584,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520230-12",
+      "id": "oslo-parking-521888-12",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15551,7 +15595,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520230-13",
+      "id": "oslo-parking-521888-13",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15562,7 +15606,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520230-14",
+      "id": "oslo-parking-521888-14",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15573,7 +15617,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520230-15",
+      "id": "oslo-parking-521888-15",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15585,7 +15629,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520230-16",
+      "id": "oslo-parking-521888-16",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15597,7 +15641,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520230-17",
+      "id": "oslo-parking-521888-17",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15608,7 +15652,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520230-18",
+      "id": "oslo-parking-521888-18",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15619,7 +15663,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520230-19",
+      "id": "oslo-parking-521888-19",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15630,7 +15674,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520230-20",
+      "id": "oslo-parking-521888-20",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15641,7 +15685,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520230-21",
+      "id": "oslo-parking-521888-21",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15652,7 +15696,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520230-22",
+      "id": "oslo-parking-521888-22",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15663,7 +15707,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520230-23",
+      "id": "oslo-parking-521888-23",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15680,7 +15724,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520230-24",
+      "id": "oslo-parking-521888-24",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15691,7 +15735,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520230-25",
+      "id": "oslo-parking-521888-25",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15702,7 +15746,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520230-26",
+      "id": "oslo-parking-521888-26",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15713,7 +15757,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520230-27",
+      "id": "oslo-parking-521888-27",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15724,7 +15768,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520230-28",
+      "id": "oslo-parking-521888-28",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15735,7 +15779,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520230-29",
+      "id": "oslo-parking-521888-29",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15746,7 +15790,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520230-30",
+      "id": "oslo-parking-521888-30",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15757,7 +15801,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520230-31",
+      "id": "oslo-parking-521888-31",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15768,7 +15812,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520230-32",
+      "id": "oslo-parking-521888-32",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15783,7 +15827,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520230-33",
+      "id": "oslo-parking-521888-33",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15796,7 +15840,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520230-34",
+      "id": "oslo-parking-521888-34",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15807,7 +15851,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520230-35",
+      "id": "oslo-parking-521888-35",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15818,7 +15862,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520230-36",
+      "id": "oslo-parking-521888-36",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15829,7 +15873,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520230-37",
+      "id": "oslo-parking-521888-37",
       "kind": "parking",
       "name": "Torg / gågater / fortau - multiparking",
       "ring": [
@@ -15840,7 +15884,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520232-1",
+      "id": "oslo-parking-521890-1",
       "kind": "parking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -15854,7 +15898,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520232-2",
+      "id": "oslo-parking-521890-2",
       "kind": "parking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -15865,7 +15909,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520232-3",
+      "id": "oslo-parking-521890-3",
       "kind": "parking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -15876,7 +15920,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520232-4",
+      "id": "oslo-parking-521890-4",
       "kind": "parking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -15890,7 +15934,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520232-5",
+      "id": "oslo-parking-521890-5",
       "kind": "parking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -15901,7 +15945,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520232-6",
+      "id": "oslo-parking-521890-6",
       "kind": "parking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -15912,7 +15956,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520232-7",
+      "id": "oslo-parking-521890-7",
       "kind": "parking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -15923,7 +15967,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520232-8",
+      "id": "oslo-parking-521890-8",
       "kind": "parking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -15934,7 +15978,7 @@
       ]
     },
     {
-      "id": "oslo-parking-520232-9",
+      "id": "oslo-parking-521890-9",
       "kind": "parking",
       "name": "Park / natur / friluft - multiparking",
       "ring": [
@@ -15945,7 +15989,18 @@
       ]
     },
     {
-      "id": "oslo-slow-520205",
+      "id": "oslo-parking-521890-10",
+      "kind": "parking",
+      "name": "Park / natur / friluft - multiparking",
+      "ring": [
+        [59.916631, 10.778437],
+        [59.91662, 10.778514],
+        [59.916488, 10.778431],
+        [59.916499, 10.778352]
+      ]
+    },
+    {
+      "id": "oslo-slow-521863",
       "kind": "slow",
       "name": "Slottsplassen",
       "ring": [
@@ -15965,7 +16020,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-1",
+      "id": "oslo-slow-521879-1",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16003,7 +16058,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-2",
+      "id": "oslo-slow-521879-2",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16031,7 +16086,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-3",
+      "id": "oslo-slow-521879-3",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16050,7 +16105,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-4",
+      "id": "oslo-slow-521879-4",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16075,7 +16130,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-5",
+      "id": "oslo-slow-521879-5",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16114,7 +16169,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-6",
+      "id": "oslo-slow-521879-6",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16144,7 +16199,33 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-7",
+      "id": "oslo-slow-521879-7",
+      "kind": "slow",
+      "name": "Saktesoner 10 km/t",
+      "ring": [
+        [59.953512, 10.69754],
+        [59.953237, 10.696533],
+        [59.953521, 10.696085],
+        [59.953828, 10.696835],
+        [59.954485, 10.69661],
+        [59.95519, 10.69748],
+        [59.955556, 10.697793],
+        [59.955855, 10.698251],
+        [59.956055, 10.699177],
+        [59.956127, 10.699875],
+        [59.956088, 10.700648],
+        [59.955973, 10.701346],
+        [59.955604, 10.701925],
+        [59.955461, 10.702021],
+        [59.955304, 10.702032],
+        [59.955138, 10.701975],
+        [59.954869, 10.70151],
+        [59.954201, 10.700491],
+        [59.953826, 10.699395]
+      ]
+    },
+    {
+      "id": "oslo-slow-521879-8",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16166,7 +16247,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-8",
+      "id": "oslo-slow-521879-9",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16186,7 +16267,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-9",
+      "id": "oslo-slow-521879-10",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16204,20 +16285,19 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-10",
+      "id": "oslo-slow-521879-11",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
-        [59.947874, 10.733731],
+        [59.947925, 10.733709],
         [59.947836, 10.733489],
         [59.947851, 10.733029],
         [59.947901, 10.733026],
         [59.948088, 10.733184],
         [59.948281, 10.732832],
-        [59.948402, 10.732659],
-        [59.948801, 10.732311],
-        [59.949111, 10.732076],
-        [59.949247, 10.731981],
+        [59.948415, 10.732696],
+        [59.948607, 10.732528],
+        [59.949121, 10.732129],
         [59.94934, 10.731979],
         [59.949392, 10.732168],
         [59.949521, 10.732521],
@@ -16225,14 +16305,14 @@
         [59.949722, 10.732766],
         [59.950053, 10.734372],
         [59.950538, 10.737027],
-        [59.950011, 10.737413],
-        [59.949191, 10.736206],
-        [59.948658, 10.735347],
+        [59.950152, 10.737299],
+        [59.949229, 10.73611],
+        [59.948674, 10.735171],
         [59.948331, 10.73464]
       ]
     },
     {
-      "id": "oslo-slow-520221-11",
+      "id": "oslo-slow-521879-12",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16246,7 +16326,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-12",
+      "id": "oslo-slow-521879-13",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16272,7 +16352,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-13",
+      "id": "oslo-slow-521879-14",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16294,7 +16374,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-14",
+      "id": "oslo-slow-521879-15",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16310,7 +16390,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-15",
+      "id": "oslo-slow-521879-16",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16326,7 +16406,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-16",
+      "id": "oslo-slow-521879-17",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16355,7 +16435,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-17",
+      "id": "oslo-slow-521879-18",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16372,7 +16452,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-18",
+      "id": "oslo-slow-521879-19",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16388,7 +16468,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-19",
+      "id": "oslo-slow-521879-20",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16405,7 +16485,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-20",
+      "id": "oslo-slow-521879-21",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16432,7 +16512,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-21",
+      "id": "oslo-slow-521879-22",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16449,7 +16529,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-22",
+      "id": "oslo-slow-521879-23",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16468,7 +16548,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-23",
+      "id": "oslo-slow-521879-24",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16481,7 +16561,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-24",
+      "id": "oslo-slow-521879-25",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16498,7 +16578,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-25",
+      "id": "oslo-slow-521879-26",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16519,7 +16599,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-26",
+      "id": "oslo-slow-521879-27",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16530,7 +16610,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-27",
+      "id": "oslo-slow-521879-28",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16547,7 +16627,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-28",
+      "id": "oslo-slow-521879-29",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16564,7 +16644,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-29",
+      "id": "oslo-slow-521879-30",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16576,7 +16656,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-30",
+      "id": "oslo-slow-521879-31",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16608,7 +16688,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-31",
+      "id": "oslo-slow-521879-32",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16625,7 +16705,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-32",
+      "id": "oslo-slow-521879-33",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16638,7 +16718,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-33",
+      "id": "oslo-slow-521879-34",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16663,7 +16743,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-34",
+      "id": "oslo-slow-521879-35",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16674,7 +16754,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-35",
+      "id": "oslo-slow-521879-36",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16709,7 +16789,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-36",
+      "id": "oslo-slow-521879-37",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16724,7 +16804,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-37",
+      "id": "oslo-slow-521879-38",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16751,7 +16831,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-38",
+      "id": "oslo-slow-521879-39",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16762,7 +16842,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-39",
+      "id": "oslo-slow-521879-40",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16777,7 +16857,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-40",
+      "id": "oslo-slow-521879-41",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16794,7 +16874,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-41",
+      "id": "oslo-slow-521879-42",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16809,7 +16889,24 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-42",
+      "id": "oslo-slow-521879-43",
+      "kind": "slow",
+      "name": "Saktesoner 10 km/t",
+      "ring": [
+        [59.910498, 10.750332],
+        [59.910662, 10.750467],
+        [59.910307, 10.752828],
+        [59.910138, 10.75353],
+        [59.909915, 10.753316],
+        [59.910081, 10.752619],
+        [59.909855, 10.752411],
+        [59.909597, 10.752371],
+        [59.909832, 10.751171],
+        [59.910097, 10.74998]
+      ]
+    },
+    {
+      "id": "oslo-slow-521879-44",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16832,21 +16929,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-43",
-      "kind": "slow",
-      "name": "Saktesoner 10 km/t",
-      "ring": [
-        [59.910526, 10.750258],
-        [59.910674, 10.750434],
-        [59.910307, 10.752828],
-        [59.909855, 10.752411],
-        [59.909597, 10.752371],
-        [59.909832, 10.751171],
-        [59.910112, 10.749874]
-      ]
-    },
-    {
-      "id": "oslo-slow-520221-44",
+      "id": "oslo-slow-521879-45",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16857,7 +16940,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-45",
+      "id": "oslo-slow-521879-46",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16880,7 +16963,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-46",
+      "id": "oslo-slow-521879-47",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16892,7 +16975,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-47",
+      "id": "oslo-slow-521879-48",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16913,7 +16996,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-48",
+      "id": "oslo-slow-521879-49",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16929,7 +17012,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-49",
+      "id": "oslo-slow-521879-50",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16941,7 +17024,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-50",
+      "id": "oslo-slow-521879-51",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16960,7 +17043,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-51",
+      "id": "oslo-slow-521879-52",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16974,7 +17057,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-52",
+      "id": "oslo-slow-521879-53",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -16998,7 +17081,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-53",
+      "id": "oslo-slow-521879-54",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17012,7 +17095,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-54",
+      "id": "oslo-slow-521879-55",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17023,7 +17106,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-55",
+      "id": "oslo-slow-521879-56",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17039,7 +17122,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-56",
+      "id": "oslo-slow-521879-57",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17050,7 +17133,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-57",
+      "id": "oslo-slow-521879-58",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17074,7 +17157,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-58",
+      "id": "oslo-slow-521879-59",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17085,7 +17168,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-59",
+      "id": "oslo-slow-521879-60",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17101,7 +17184,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-60",
+      "id": "oslo-slow-521879-61",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17118,7 +17201,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-61",
+      "id": "oslo-slow-521879-62",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17129,7 +17212,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-62",
+      "id": "oslo-slow-521879-63",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17145,7 +17228,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-63",
+      "id": "oslo-slow-521879-64",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17158,7 +17241,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-64",
+      "id": "oslo-slow-521879-65",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17172,7 +17255,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-65",
+      "id": "oslo-slow-521879-66",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17185,7 +17268,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-66",
+      "id": "oslo-slow-521879-67",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17197,7 +17280,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-67",
+      "id": "oslo-slow-521879-68",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17208,7 +17291,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-68",
+      "id": "oslo-slow-521879-69",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17227,7 +17310,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-69",
+      "id": "oslo-slow-521879-70",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17238,7 +17321,25 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-70",
+      "id": "oslo-slow-521879-71",
+      "kind": "slow",
+      "name": "Saktesoner 10 km/t",
+      "ring": [
+        [59.910498, 10.750332],
+        [59.910753, 10.750228],
+        [59.910849, 10.750148],
+        [59.910978, 10.749975],
+        [59.911079, 10.749939],
+        [59.911982, 10.750717],
+        [59.912037, 10.750819],
+        [59.912029, 10.750976],
+        [59.911914, 10.750872],
+        [59.911747, 10.751655],
+        [59.910663, 10.750468]
+      ]
+    },
+    {
+      "id": "oslo-slow-521879-72",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17260,28 +17361,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-71",
-      "kind": "slow",
-      "name": "Saktesoner 10 km/t",
-      "ring": [
-        [59.910526, 10.750258],
-        [59.910531, 10.750237],
-        [59.910647, 10.750253],
-        [59.910753, 10.750228],
-        [59.910849, 10.750148],
-        [59.910978, 10.749975],
-        [59.911079, 10.749939],
-        [59.911982, 10.750717],
-        [59.912037, 10.750819],
-        [59.912029, 10.750976],
-        [59.911914, 10.750872],
-        [59.911747, 10.751655],
-        [59.910674, 10.750434],
-        [59.910677, 10.750418]
-      ]
-    },
-    {
-      "id": "oslo-slow-520221-72",
+      "id": "oslo-slow-521879-73",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17295,7 +17375,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-73",
+      "id": "oslo-slow-521879-74",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17314,7 +17394,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-74",
+      "id": "oslo-slow-521879-75",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17329,7 +17409,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-75",
+      "id": "oslo-slow-521879-76",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17340,7 +17420,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-76",
+      "id": "oslo-slow-521879-77",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17352,7 +17432,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-77",
+      "id": "oslo-slow-521879-78",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17367,7 +17447,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-78",
+      "id": "oslo-slow-521879-79",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17393,7 +17473,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-79",
+      "id": "oslo-slow-521879-80",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17409,7 +17489,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-80",
+      "id": "oslo-slow-521879-81",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17422,7 +17502,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-81",
+      "id": "oslo-slow-521879-82",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17433,18 +17513,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-82",
-      "kind": "slow",
-      "name": "Saktesoner 10 km/t",
-      "ring": [
-        [59.909401, 10.750677],
-        [59.908985, 10.752349],
-        [59.908563, 10.75224],
-        [59.909029, 10.750302]
-      ]
-    },
-    {
-      "id": "oslo-slow-520221-83",
+      "id": "oslo-slow-521879-83",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17455,7 +17524,18 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-84",
+      "id": "oslo-slow-521879-84",
+      "kind": "slow",
+      "name": "Saktesoner 10 km/t",
+      "ring": [
+        [59.909383, 10.750717],
+        [59.908985, 10.752349],
+        [59.908563, 10.75224],
+        [59.909026, 10.750358]
+      ]
+    },
+    {
+      "id": "oslo-slow-521879-85",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17469,7 +17549,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-85",
+      "id": "oslo-slow-521879-86",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17486,7 +17566,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-86",
+      "id": "oslo-slow-521879-87",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17497,7 +17577,24 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-87",
+      "id": "oslo-slow-521879-88",
+      "kind": "slow",
+      "name": "Saktesoner 10 km/t",
+      "ring": [
+        [59.948901, 10.794152],
+        [59.948865, 10.794328],
+        [59.948034, 10.793629],
+        [59.948078, 10.793431],
+        [59.94782, 10.793219],
+        [59.947881, 10.792981],
+        [59.948663, 10.793662],
+        [59.948956, 10.792651],
+        [59.949115, 10.792822],
+        [59.948964, 10.793427]
+      ]
+    },
+    {
+      "id": "oslo-slow-521879-89",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17518,7 +17615,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-88",
+      "id": "oslo-slow-521879-90",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17529,7 +17626,20 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-89",
+      "id": "oslo-slow-521879-91",
+      "kind": "slow",
+      "name": "Saktesoner 10 km/t",
+      "ring": [
+        [59.895933, 10.82577],
+        [59.895359, 10.826454],
+        [59.895079, 10.825422],
+        [59.895526, 10.824874],
+        [59.895714, 10.825491],
+        [59.895828, 10.825353]
+      ]
+    },
+    {
+      "id": "oslo-slow-521879-92",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17540,7 +17650,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-90",
+      "id": "oslo-slow-521879-93",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17551,7 +17661,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-91",
+      "id": "oslo-slow-521879-94",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17566,7 +17676,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-92",
+      "id": "oslo-slow-521879-95",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17583,7 +17693,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-93",
+      "id": "oslo-slow-521879-96",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17598,7 +17708,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-94",
+      "id": "oslo-slow-521879-97",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17617,7 +17727,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-95",
+      "id": "oslo-slow-521879-98",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17629,7 +17739,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-96",
+      "id": "oslo-slow-521879-99",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17640,7 +17750,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-97",
+      "id": "oslo-slow-521879-100",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17655,20 +17765,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-98",
-      "kind": "slow",
-      "name": "Saktesoner 10 km/t",
-      "ring": [
-        [59.913149, 10.753019],
-        [59.913027, 10.753131],
-        [59.912645, 10.751425],
-        [59.912974, 10.751175],
-        [59.913161, 10.751948],
-        [59.912945, 10.752131]
-      ]
-    },
-    {
-      "id": "oslo-slow-520221-99",
+      "id": "oslo-slow-521879-101",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17679,7 +17776,20 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-100",
+      "id": "oslo-slow-521879-102",
+      "kind": "slow",
+      "name": "Saktesoner 10 km/t",
+      "ring": [
+        [59.913149, 10.753019],
+        [59.913027, 10.753131],
+        [59.912645, 10.751425],
+        [59.91301, 10.751307],
+        [59.913161, 10.751948],
+        [59.912945, 10.752131]
+      ]
+    },
+    {
+      "id": "oslo-slow-521879-103",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17693,7 +17803,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-101",
+      "id": "oslo-slow-521879-104",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17704,7 +17814,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-102",
+      "id": "oslo-slow-521879-105",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17715,7 +17825,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-103",
+      "id": "oslo-slow-521879-106",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17726,7 +17836,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-104",
+      "id": "oslo-slow-521879-107",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17737,7 +17847,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-105",
+      "id": "oslo-slow-521879-108",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17748,7 +17858,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-106",
+      "id": "oslo-slow-521879-109",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17759,7 +17869,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-107",
+      "id": "oslo-slow-521879-110",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17775,7 +17885,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520221-108",
+      "id": "oslo-slow-521879-111",
       "kind": "slow",
       "name": "Saktesoner 10 km/t",
       "ring": [
@@ -17787,7 +17897,148 @@
       ]
     },
     {
-      "id": "oslo-slow-520234-1",
+      "id": "oslo-slow-521892-1",
+      "kind": "slow",
+      "name": "Saktesoner 12 km/t",
+      "ring": [
+        [59.911815, 10.732122],
+        [59.911701, 10.732022],
+        [59.911159, 10.734375],
+        [59.910772, 10.734015],
+        [59.91126, 10.731527],
+        [59.911036, 10.731335],
+        [59.910506, 10.73402],
+        [59.910236, 10.734156],
+        [59.909124, 10.733403],
+        [59.909609, 10.730674],
+        [59.90977, 10.729843],
+        [59.909921, 10.729111],
+        [59.910044, 10.728809],
+        [59.910246, 10.72835],
+        [59.910463, 10.728853],
+        [59.910418, 10.728935],
+        [59.910589, 10.729297],
+        [59.910682, 10.729341],
+        [59.910955, 10.72907],
+        [59.911066, 10.729299],
+        [59.911132, 10.72919],
+        [59.911427, 10.728627],
+        [59.911739, 10.729278],
+        [59.912045, 10.72997],
+        [59.91214, 10.730063],
+        [59.912154, 10.730368],
+        [59.912095, 10.730618],
+        [59.912072, 10.731195],
+        [59.912114, 10.731337],
+        [59.912168, 10.731423],
+        [59.912344, 10.731595],
+        [59.912423, 10.731695],
+        [59.91248, 10.731809],
+        [59.912544, 10.731979],
+        [59.912587, 10.732138],
+        [59.912549, 10.73255],
+        [59.912452, 10.733447],
+        [59.911776, 10.732836],
+        [59.911917, 10.73221]
+      ]
+    },
+    {
+      "id": "oslo-slow-521892-2",
+      "kind": "slow",
+      "name": "Saktesoner 12 km/t",
+      "ring": [
+        [59.913869, 10.733079],
+        [59.913771, 10.732284],
+        [59.91441, 10.732578],
+        [59.914185, 10.73321]
+      ]
+    },
+    {
+      "id": "oslo-slow-521892-3",
+      "kind": "slow",
+      "name": "Saktesoner 12 km/t",
+      "ring": [
+        [59.913142, 10.746714],
+        [59.91307, 10.74665],
+        [59.913072, 10.746086],
+        [59.913481, 10.746366],
+        [59.914552, 10.748222],
+        [59.914214, 10.748827],
+        [59.913295, 10.747128]
+      ]
+    },
+    {
+      "id": "oslo-slow-521892-4",
+      "kind": "slow",
+      "name": "Saktesoner 12 km/t",
+      "ring": [
+        [59.924065, 10.761839],
+        [59.92294, 10.766539],
+        [59.922061, 10.765689],
+        [59.922597, 10.761828]
+      ]
+    },
+    {
+      "id": "oslo-slow-521892-5",
+      "kind": "slow",
+      "name": "Saktesoner 12 km/t",
+      "ring": [
+        [59.958343, 10.875589],
+        [59.958653, 10.876775],
+        [59.958749, 10.878369],
+        [59.958011, 10.878491],
+        [59.958006, 10.878169],
+        [59.956882, 10.878388],
+        [59.956896, 10.876165]
+      ]
+    },
+    {
+      "id": "oslo-slow-521892-6",
+      "kind": "slow",
+      "name": "Saktesoner 12 km/t",
+      "ring": [
+        [59.935954, 10.757697],
+        [59.936184, 10.757851],
+        [59.936139, 10.75829],
+        [59.935821, 10.75844],
+        [59.935599, 10.758316],
+        [59.935297, 10.758212],
+        [59.935405, 10.757494],
+        [59.935696, 10.757846],
+        [59.935883, 10.757927]
+      ]
+    },
+    {
+      "id": "oslo-slow-521892-7",
+      "kind": "slow",
+      "name": "Saktesoner 12 km/t",
+      "ring": [
+        [59.930555, 10.796882],
+        [59.930709, 10.797077],
+        [59.930703, 10.797284],
+        [59.930601, 10.798365],
+        [59.929331, 10.79795],
+        [59.929469, 10.797312],
+        [59.92964, 10.796729],
+        [59.929805, 10.796086],
+        [59.930446, 10.796777]
+      ]
+    },
+    {
+      "id": "oslo-slow-521892-8",
+      "kind": "slow",
+      "name": "Saktesoner 12 km/t",
+      "ring": [
+        [59.918517, 10.725484],
+        [59.91865, 10.725152],
+        [59.919641, 10.72662],
+        [59.919515, 10.726968],
+        [59.919163, 10.726424],
+        [59.918724, 10.725801]
+      ]
+    },
+    {
+      "id": "oslo-slow-521892-9",
       "kind": "slow",
       "name": "Saktesoner 12 km/t",
       "ring": [
@@ -17813,156 +18064,17 @@
         [59.96164, 10.930887],
         [59.961457, 10.931617],
         [59.961196, 10.932168],
-        [59.960888, 10.932227],
+        [59.960886, 10.932165],
         [59.960468, 10.931834],
-        [59.960036, 10.931392],
-        [59.959466, 10.929789],
-        [59.959084, 10.928372],
+        [59.960084, 10.93131],
+        [59.95953, 10.929825],
+        [59.959108, 10.928372],
         [59.959113, 10.927449],
-        [59.959002, 10.926742]
+        [59.959104, 10.926978]
       ]
     },
     {
-      "id": "oslo-slow-520234-2",
-      "kind": "slow",
-      "name": "Saktesoner 12 km/t",
-      "ring": [
-        [59.911784, 10.732354],
-        [59.911566, 10.732157],
-        [59.911084, 10.734305],
-        [59.910772, 10.734015],
-        [59.91126, 10.731527],
-        [59.910731, 10.731081],
-        [59.910696, 10.730465],
-        [59.910783, 10.730019],
-        [59.910556, 10.729823],
-        [59.910251, 10.729203],
-        [59.91011, 10.728897],
-        [59.910191, 10.728468],
-        [59.910246, 10.72835],
-        [59.910463, 10.728853],
-        [59.910418, 10.728935],
-        [59.910589, 10.729297],
-        [59.910682, 10.729341],
-        [59.910846, 10.72907],
-        [59.91107, 10.729545],
-        [59.911398, 10.728922],
-        [59.911675, 10.729543],
-        [59.91191, 10.730159],
-        [59.912116, 10.730358],
-        [59.912204, 10.729985],
-        [59.91231, 10.730084],
-        [59.912097, 10.730998],
-        [59.912095, 10.73116],
-        [59.912128, 10.731296],
-        [59.912176, 10.731382],
-        [59.912435, 10.731635],
-        [59.912499, 10.731752],
-        [59.912646, 10.732183],
-        [59.912643, 10.732305],
-        [59.912618, 10.732584],
-        [59.912452, 10.733447],
-        [59.911758, 10.732818],
-        [59.911851, 10.732417]
-      ]
-    },
-    {
-      "id": "oslo-slow-520234-3",
-      "kind": "slow",
-      "name": "Saktesoner 12 km/t",
-      "ring": [
-        [59.913715, 10.732916],
-        [59.913589, 10.732244],
-        [59.914537, 10.732707],
-        [59.914327, 10.733155]
-      ]
-    },
-    {
-      "id": "oslo-slow-520234-4",
-      "kind": "slow",
-      "name": "Saktesoner 12 km/t",
-      "ring": [
-        [59.913142, 10.746714],
-        [59.91307, 10.74665],
-        [59.913072, 10.746086],
-        [59.913481, 10.746366],
-        [59.914552, 10.748222],
-        [59.914214, 10.748827],
-        [59.913295, 10.747128]
-      ]
-    },
-    {
-      "id": "oslo-slow-520234-5",
-      "kind": "slow",
-      "name": "Saktesoner 12 km/t",
-      "ring": [
-        [59.924065, 10.761839],
-        [59.92294, 10.766539],
-        [59.922061, 10.765689],
-        [59.922597, 10.761828]
-      ]
-    },
-    {
-      "id": "oslo-slow-520234-6",
-      "kind": "slow",
-      "name": "Saktesoner 12 km/t",
-      "ring": [
-        [59.958343, 10.875589],
-        [59.958653, 10.876775],
-        [59.958749, 10.878369],
-        [59.958011, 10.878491],
-        [59.958006, 10.878169],
-        [59.956882, 10.878388],
-        [59.956896, 10.876165]
-      ]
-    },
-    {
-      "id": "oslo-slow-520234-7",
-      "kind": "slow",
-      "name": "Saktesoner 12 km/t",
-      "ring": [
-        [59.935954, 10.757697],
-        [59.936184, 10.757851],
-        [59.936139, 10.75829],
-        [59.935821, 10.75844],
-        [59.935599, 10.758316],
-        [59.935297, 10.758212],
-        [59.935405, 10.757494],
-        [59.935696, 10.757846],
-        [59.935883, 10.757927]
-      ]
-    },
-    {
-      "id": "oslo-slow-520234-8",
-      "kind": "slow",
-      "name": "Saktesoner 12 km/t",
-      "ring": [
-        [59.930555, 10.796882],
-        [59.930709, 10.797077],
-        [59.930703, 10.797284],
-        [59.930601, 10.798365],
-        [59.929331, 10.79795],
-        [59.929469, 10.797312],
-        [59.92964, 10.796729],
-        [59.929805, 10.796086],
-        [59.930446, 10.796777]
-      ]
-    },
-    {
-      "id": "oslo-slow-520234-9",
-      "kind": "slow",
-      "name": "Saktesoner 12 km/t",
-      "ring": [
-        [59.918517, 10.725484],
-        [59.91865, 10.725152],
-        [59.919641, 10.72662],
-        [59.919515, 10.726968],
-        [59.919163, 10.726424],
-        [59.918724, 10.725801]
-      ]
-    },
-    {
-      "id": "oslo-slow-520234-10",
+      "id": "oslo-slow-521892-10",
       "kind": "slow",
       "name": "Saktesoner 12 km/t",
       "ring": [
@@ -17976,7 +18088,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520234-11",
+      "id": "oslo-slow-521892-11",
       "kind": "slow",
       "name": "Saktesoner 12 km/t",
       "ring": [
@@ -17995,7 +18107,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520234-12",
+      "id": "oslo-slow-521892-12",
       "kind": "slow",
       "name": "Saktesoner 12 km/t",
       "ring": [
@@ -18011,7 +18123,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520234-13",
+      "id": "oslo-slow-521892-13",
       "kind": "slow",
       "name": "Saktesoner 12 km/t",
       "ring": [
@@ -18024,7 +18136,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520234-14",
+      "id": "oslo-slow-521892-14",
       "kind": "slow",
       "name": "Saktesoner 12 km/t",
       "ring": [
@@ -18058,7 +18170,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520234-15",
+      "id": "oslo-slow-521892-15",
       "kind": "slow",
       "name": "Saktesoner 12 km/t",
       "ring": [
@@ -18073,7 +18185,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520234-16",
+      "id": "oslo-slow-521892-16",
       "kind": "slow",
       "name": "Saktesoner 12 km/t",
       "ring": [
@@ -18091,7 +18203,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520234-17",
+      "id": "oslo-slow-521892-17",
       "kind": "slow",
       "name": "Saktesoner 12 km/t",
       "ring": [
@@ -18112,7 +18224,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520234-18",
+      "id": "oslo-slow-521892-18",
       "kind": "slow",
       "name": "Saktesoner 12 km/t",
       "ring": [
@@ -18125,7 +18237,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520234-19",
+      "id": "oslo-slow-521892-19",
       "kind": "slow",
       "name": "Saktesoner 12 km/t",
       "ring": [
@@ -18142,7 +18254,7 @@
       ]
     },
     {
-      "id": "oslo-slow-520234-20",
+      "id": "oslo-slow-521892-20",
       "kind": "slow",
       "name": "Saktesoner 12 km/t",
       "ring": [
@@ -18153,6 +18265,33 @@
         [59.908846, 10.782546],
         [59.909185, 10.783919],
         [59.909056, 10.784373]
+      ]
+    },
+    {
+      "id": "oslo-slow-521892-21",
+      "kind": "slow",
+      "name": "Saktesoner 12 km/t",
+      "ring": [
+        [59.939053, 10.805079],
+        [59.938049, 10.806811],
+        [59.937771, 10.806485],
+        [59.938385, 10.805583],
+        [59.938804, 10.805008]
+      ]
+    },
+    {
+      "id": "oslo-slow-521892-22",
+      "kind": "slow",
+      "name": "Saktesoner 12 km/t",
+      "ring": [
+        [59.93637, 10.805006],
+        [59.936512, 10.804508],
+        [59.93654, 10.803437],
+        [59.936832, 10.803393],
+        [59.937202, 10.803137],
+        [59.937666, 10.804342],
+        [59.937016, 10.806222],
+        [59.936362, 10.805795]
       ]
     }
   ]

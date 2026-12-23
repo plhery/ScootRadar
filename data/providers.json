@@ -553,13 +553,13 @@
   },
   {
     "key": "docomo",
-    "name": "docomo bike share",
+    "name": "NOLL",
     "color": "#cc0033",
-    "initial": "Dc",
+    "initial": "Nl",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["docomo"] },
     "app": { "link": "https://docomo-cycle.jp/", "appStoreId": 1475196715, "googlePlayId": "jp.docomo_cycle.bikeshare", "storeOn": ["ios", "android"] },
-    "rental": { "schemes": [], "hosts": [], "note": "docomo bike share is Docomo Bikeshare's docked bike share in Tokyo and other towns of Japan, its app now named NOLL. Its feed (GBFS 2.3, on ODPT, api-public.odpt.org/api/v4/gbfs/docomo-cycle; docomo-cycle-tokyo is the same stations in Tokyo alone) lists no bike, names no vehicle type and links no station: Open in opens the app's store page. Its red is docomo's own." }
+    "rental": { "schemes": [], "hosts": [], "note": "NOLL is Docomo Bikeshare's docked bike share in Tokyo and other towns of Japan, named docomo bike share until 24 November 2026 (docomo-cycle.jp); the same app and accounts go on. Its feed (GBFS 2.3, on ODPT, api-public.odpt.org/api/v4/gbfs/docomo-cycle; docomo-cycle-tokyo is the same stations in Tokyo alone) lists no bike, names no vehicle type and links no station: Open in opens the app's store page. Its red is docomo's own." }
   },
   {
     "key": "ecobici",

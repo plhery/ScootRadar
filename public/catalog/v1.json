@@ -1,5 +1,5 @@
 {
-"revision": "a17c5804d2744446",
+"revision": "f58632d7e31eb982",
 "schema": 1,
 "providers": [
 {"key":"bolt","name":"Bolt","initials":"B","color":"#0b6e4f","app":{"link":"https://bolt.sng.link/Epy3j/o9sr","appStoreId":675033630,"googlePlayId":"ee.mtakso.client"},"systemIds":{"exact":[],"prefixes":["bolt"]},"rental":{"schemes":["bolt"],"hosts":["bolt.eu","bolt.com"]},"switzerland":true},
@@ -54,7 +54,7 @@
 {"key":"villo","name":"Villo!","initials":"Vi","color":"#1f2a7a","app":{"link":"https://www.villo.be/","appStoreId":1461467617,"googlePlayId":"com.jcdecaux.vls.bruxelles"},"systemIds":{"exact":[],"prefixes":["villo"]},"rental":{"schemes":[],"hosts":[]}},
 {"key":"velov","name":"Vélo’v","initials":"Vv","color":"#e00028","app":{"link":"https://velov.grandlyon.com/","appStoreId":1356108037,"googlePlayId":"com.jcdecaux.vls.lyon"},"systemIds":{"exact":[],"prefixes":["velov"]},"rental":{"schemes":[],"hosts":[]}},
 {"key":"hellocycling","name":"HELLO CYCLING","initials":"HC","color":"#9c6600","app":{"link":"https://www.hellocycling.jp/","appStoreId":1216653677,"googlePlayId":"jp.hellocycling.hellocycling"},"systemIds":{"exact":[],"prefixes":["hellocycling"]},"rental":{"schemes":["hellocycling"],"hosts":["hellocycling.jp"]}},
-{"key":"docomo","name":"docomo bike share","initials":"Dc","color":"#cc0033","app":{"link":"https://docomo-cycle.jp/","appStoreId":1475196715,"googlePlayId":"jp.docomo_cycle.bikeshare"},"systemIds":{"exact":[],"prefixes":["docomo"]},"rental":{"schemes":[],"hosts":[]}},
+{"key":"docomo","name":"NOLL","initials":"Nl","color":"#cc0033","app":{"link":"https://docomo-cycle.jp/","appStoreId":1475196715,"googlePlayId":"jp.docomo_cycle.bikeshare"},"systemIds":{"exact":[],"prefixes":["docomo"]},"rental":{"schemes":[],"hosts":[]}},
 {"key":"ecobici","name":"Ecobici","initials":"Ec","color":"#01873d","app":{"link":"https://ecobici.cdmx.gob.mx/","appStoreId":1608397837,"googlePlayId":"com.lyft.android.mexicocityapp"},"systemIds":{"exact":[],"prefixes":["ecobici_mx"]},"rental":{"schemes":[],"hosts":[]}},
 {"key":"bikemi","name":"BikeMi","initials":"bM","color":"#8e7100","app":{"link":"https://bikemi.com/","appStoreId":1534843228,"googlePlayId":"com.urbansharing.citybike.milan"},"systemIds":{"exact":[],"prefixes":["bikemi"]},"rental":{"schemes":["bikemi"],"hosts":[]}},
 {"key":"velo_antwerpen","name":"Velo Antwerpen","initials":"VA","color":"#d31346","app":{"link":"https://www.velo-antwerpen.be/","appStoreId":534476508,"googlePlayId":"be.antwerpen.velo"},"systemIds":{"exact":[],"prefixes":["velo_antwerpen"]},"rental":{"schemes":[],"hosts":[]}},

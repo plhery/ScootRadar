@@ -40,6 +40,8 @@ import { boundary, outerRings, planeArea, simplifyRing, toPlane, writeCatalog } 
 // read in the grid they are drawn in, ETRS89 / UTM 32N, as Stuttgart's rounds degrees to four
 // places. Helsingborg's is the area of a local
 // traffic rule, read from the map of Transportstyrelsen's register of them (STFS), in SWEREF 99 TM.
+// A layer of a map service of several is listed by its name (layerName), as its number changes when the
+// city adds or drops another.
 // Run it now and then, then npm run generate:providers. Name cities to refresh only theirs:
 // node scripts/update-city-zones.mjs boise
 
@@ -94,11 +96,22 @@ function getJsonOverHttp1(url) {
 
 const slug = kind => kind.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`);
 
+/**
+ * The number of an ArcGIS service's layer named so: a city that puts a layer in or takes one out renumbers those
+ * after it, as the City of London's, whose monuments took the number of its scooter parking places by December 2026.
+ */
+async function layerNumber(url, name) {
+  const { layers = [] } = await getJson(`${url}?f=json`);
+  const named = layers.filter(layer => layer.name === name);
+  if (named.length !== 1) throw new Error(`${url} has ${named.length} layers named ${name}`);
+  return named[0].id;
+}
+
 /** How long identify waits between the quarters of an envelope, so a city's server is asked about once a second. */
 const IDENTIFY_PAUSE_MS = 1000;
 
 /**
- * An ArcGIS layer's zones, each one ring, or a point drawn as a disc: identify over the envelope round
+ * An ArcGIS layer's zones, each part one ring, or a point drawn as a disc: identify over the envelope round
  * the municipality, those whose attributes have the values `match` gives each, named by `nameField`
  * less the pattern `nameTrim`, unless it is one of the placeholders `unnamed` lists, or else, for a
  * point, `pointName`. Identify answers attributes by their aliases, an empty one as "Null". Bergen's
@@ -137,7 +150,7 @@ async function arcgisZones(city, { kind, url, layer, envelope, match = {}, nameF
     const [lng, lat] = Number.isFinite(x) ? [x, y] : rings?.[0]?.[0] ?? [];
     return areas.some(zone => within([lat, lng], zone.ring));
   };
-  return [...results.values()].filter(({ attributes, geometry }) => has(attributes) && !inArea(geometry ?? {})).map(({ attributes, geometry }) => {
+  return [...results.values()].filter(({ attributes, geometry }) => has(attributes) && !inArea(geometry ?? {})).flatMap(({ attributes, geometry }) => {
     const id = `${city.id}-${slug(kind)}-${attributes.OBJECTID}`;
     let given = String(attributes[nameField] ?? '').trim();
     if (given && nameTrim) given = given.replace(new RegExp(nameTrim), '').trim();
@@ -145,7 +158,8 @@ async function arcgisZones(city, { kind, url, layer, envelope, match = {}, nameF
     if (Number.isFinite(geometry?.x) && Number.isFinite(geometry?.y)) {
       return { id, kind, name: name || pointName || city.place, ring: disc(geometry.y, geometry.x) };
     }
-    if (geometry?.rings?.length !== 1) throw new Error(`${url}: zone ${attributes.OBJECTID} is not one ring`);
+    if (!geometry?.rings?.length) throw new Error(`${url}: zone ${attributes.OBJECTID} has no shape`);
+    if (geometry.rings.length > 1) return polygonZones(id, kind, name, featurePolygons(geometry.rings));
     return { id, kind, name, ring: simplifyRing(geometry.rings[0], TOLERANCE_M, DIGITS) };
   });
 }
@@ -1152,8 +1166,9 @@ for (const city of catalog.cities) {
 
 async function updateCity(city) {
   const zones = [];
-  for (const layer of city.layers) {
-    if (!KINDS.has(layer.kind)) throw new Error(`${city.id}: unknown kind ${layer.kind}`);
+  for (const listed of city.layers) {
+    if (!KINDS.has(listed.kind)) throw new Error(`${city.id}: unknown kind ${listed.kind}`);
+    const layer = listed.layerName ? { ...listed, layer: await layerNumber(listed.url, listed.layerName) } : listed;
     const pathname = layer.boundary || layer.ring ? null : new URL(layer.url).pathname;
     const found = layer.boundary ? await boundaryZones(city, layer) : layer.ring ? ringZones(city, layer)
       : ['geojson', 'kml', 'kmz', 'zip', 'nivel', 'populus', 'geopdf', 'artifica', 'drupal', 'geomaps'].includes(layer.format) ? await geojsonZones(city, layer, zones)

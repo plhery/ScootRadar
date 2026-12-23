@@ -112,26 +112,26 @@
         {
           "kind": "parking",
           "url": "https://geodata.antwerpen.be/arcgissql/rest/services/P_Portal/portal_publiek13/MapServer",
-          "layer": 33,
+          "layerName": "deelmobiliteit_drop_zones",
           "where": "modus IN ('Step', 'scooter en step')",
           "nameField": "Name"
         },
         {
           "kind": "noParking",
           "url": "https://geodata.antwerpen.be/arcgissql/rest/services/P_Portal/portal_publiek11/MapServer",
-          "layer": 1069,
+          "layerName": "deelmobiliteit NOPARK-zones",
           "nameField": null
         },
         {
           "kind": "slow",
           "url": "https://geodata.antwerpen.be/arcgissql/rest/services/P_Portal/portal_publiek11/MapServer",
-          "layer": 1070,
+          "layerName": "deelmobiliteit LOW_SPEED-zones",
           "nameField": null
         },
         {
           "kind": "noRide",
           "url": "https://geodata.antwerpen.be/arcgissql/rest/services/P_Portal/portal_publiek11/MapServer",
-          "layer": 1068,
+          "layerName": "deelmobiliteit NOGO-zones",
           "nameField": null
         }
       ],
@@ -141,7 +141,7 @@
         "north": 51.374883,
         "east": 4.512224
       },
-      "zones": 624
+      "zones": 625
     },
     {
       "id": "arlington",
@@ -231,10 +231,10 @@
       "bounds": {
         "south": 33.722177,
         "west": -84.46428,
-        "north": 33.789124,
-        "east": -84.345767
+        "north": 33.789077,
+        "east": -84.321804
       },
-      "zones": 19
+      "zones": 32
     },
     {
       "id": "augsburg",
@@ -254,7 +254,7 @@
         {
           "kind": "parking",
           "url": "https://geodaten.augsburg.de/server/rest/services/Geoportal_Projekte/Verkehr_Mobilit%C3%A4t/MapServer",
-          "layer": 16,
+          "layerName": "Parken",
           "envelope": "10.7,48.2,11.1,48.5",
           "match": {
             "SYMBOL": "E-Scooter Stellplatz"
@@ -482,26 +482,30 @@
       "layers": [
         {
           "kind": "parking",
-          "url": "https://kart.bergen.kommune.no/arcgis/rest/services/Bymiljoetaten/Parkeringsplass_for_elsparkesykkel/MapServer",
-          "layer": 5,
+          "url": "https://kart.bergen.kommune.no/arcgis/rest/services/Bymiljoetaten/Elsparkesykkel_i_Bergen__kart_/MapServer",
+          "layerName": "Parkeringsplass for elsparkesykkel",
+          "nameField": "name",
           "envelope": "4.9,60.1,5.8,60.7"
         },
         {
           "kind": "noParking",
-          "url": "https://kart.bergen.kommune.no/arcgis/rest/services/Bymiljoetaten/Parkering_forbudt/MapServer",
-          "layer": 1,
+          "url": "https://kart.bergen.kommune.no/arcgis/rest/services/Bymiljoetaten/Elsparkesykkel_i_Bergen__kart_/MapServer",
+          "layerName": "Parkering forbudt",
+          "nameField": "name",
           "envelope": "4.9,60.1,5.8,60.7"
         },
         {
           "kind": "slow",
-          "url": "https://kart.bergen.kommune.no/arcgis/rest/services/Bymiljoetaten/Saktesone/MapServer",
-          "layer": 3,
+          "url": "https://kart.bergen.kommune.no/arcgis/rest/services/Bymiljoetaten/Elsparkesykkel_i_Bergen__kart_/MapServer",
+          "layerName": "Saktesone",
+          "nameField": "name",
           "envelope": "4.9,60.1,5.8,60.7"
         },
         {
           "kind": "noRide",
-          "url": "https://kart.bergen.kommune.no/arcgis/rest/services/Bymiljoetaten/Sone_med_kjøreforbud/MapServer",
-          "layer": 2,
+          "url": "https://kart.bergen.kommune.no/arcgis/rest/services/Bymiljoetaten/Elsparkesykkel_i_Bergen__kart_/MapServer",
+          "layerName": "Sone med kjøreforbud",
+          "nameField": "name",
           "envelope": "4.9,60.1,5.8,60.7"
         }
       ],
@@ -511,7 +515,7 @@
         "north": 60.520589,
         "east": 5.479433
       },
-      "zones": 772
+      "zones": 789
     },
     {
       "id": "berlin",
@@ -634,7 +638,7 @@
         "north": 44.961404,
         "east": -0.474265
       },
-      "zones": 556
+      "zones": 557
     },
     {
       "id": "boulder",
@@ -694,7 +698,7 @@
         {
           "kind": "parking",
           "format": "zip",
-          "url": "https://opendata.braunschweig.de/sites/default/files/Abstellfl%C3%A4chen.zip",
+          "url": "https://opendata.braunschweig.de/sites/default/files/distribution/Abstellfl%25C3%25A4chen.zip",
           "match": {
             "type": "parking-zone",
             "endDate": null
@@ -705,7 +709,7 @@
         {
           "kind": "racksOnly",
           "format": "zip",
-          "url": "https://opendata.braunschweig.de/sites/default/files/Parkverbotszonen%20%283%29.zip",
+          "url": "https://opendata.braunschweig.de/sites/default/files/distribution/Parkverbotszonen%2520%25283%2529.zip",
           "match": {
             "name": "PVZ - Geschäftsgebiet - A1"
           },
@@ -715,7 +719,7 @@
         {
           "kind": "noParking",
           "format": "zip",
-          "url": "https://opendata.braunschweig.de/sites/default/files/Parkverbotszonen%20%283%29.zip",
+          "url": "https://opendata.braunschweig.de/sites/default/files/distribution/Parkverbotszonen%2520%25283%2529.zip",
           "match": {
             "type": "no-parking-zone",
             "endDate": null
@@ -768,9 +772,9 @@
         "south": 47.435776,
         "west": 18.993133,
         "north": 47.549313,
-        "east": 19.122921
+        "east": 19.258643
       },
-      "zones": 1131
+      "zones": 1181
     },
     {
       "id": "cityoflondon",
@@ -790,7 +794,7 @@
         {
           "kind": "parking",
           "url": "https://www.mapping.cityoflondon.gov.uk/arcgis/rest/services/INSPIRE/MapServer",
-          "layer": 86,
+          "layerName": "Scooters and Cycle Hire Parking Places",
           "nameField": "STREET_NAME"
         }
       ],
@@ -850,7 +854,7 @@
         {
           "kind": "parking",
           "url": "https://maps2.columbus.gov/arcgis/rest/services/Schemas/PublicService/MapServer",
-          "layer": 42,
+          "layerName": "Scooter Corrals",
           "where": "Status = 'Active'",
           "nameField": "Intersection"
         }
@@ -858,10 +862,10 @@
       "bounds": {
         "south": 39.946611,
         "west": -83.016933,
-        "north": 39.986099,
-        "east": -82.994957
+        "north": 39.994382,
+        "east": -82.969069
       },
-      "zones": 47
+      "zones": 52
     },
     {
       "id": "dallas",
@@ -990,7 +994,7 @@
         "north": 51.314091,
         "east": 6.909403
       },
-      "zones": 410
+      "zones": 441
     },
     {
       "id": "halmstad",
@@ -1275,7 +1279,7 @@
         {
           "kind": "parking",
           "url": "https://geoportal.kassel.de/arcgis/rest/services/Service_Daten/Verkehr_Mobilitaet/MapServer",
-          "layer": 407,
+          "layerName": "Fahrradbügel",
           "envelope": "9.3,51.22,9.65,51.42",
           "match": {
             "E-Scooter": "ja"
@@ -1490,8 +1494,8 @@
       "authority": "City of Long Beach",
       "timeZone": "America/Los_Angeles",
       "source": {
-        "title": "City of Long Beach, \"Shared Micromobility Program\" (October 2025), section 3.8, Geofencing: the City's no-parking, no-riding and slow zones, and the beach path, where a ride ends only in a designated corral, are on the map it names",
-        "url": "https://www.longbeach.gov/globalassets/go-active-lb/media-library/documents/programs/micro-mobility-program-e-scooterse-bikes/2025-october-shared-micromobility-program-final"
+        "title": "City of Long Beach, \"Shared Micromobility Program\" (August 2026), section 3.8, Geofencing: the City's no-parking, no-riding and slow zones, and the beach path, where a ride ends only in a designated corral, are on the map it names",
+        "url": "https://longbeach.gov/globalassets/go-active-lb/media-library/documents/programs/micro-mobility-program-e-scooterse-bikes/2026-august-shared-micromobility-program"
       },
       "map": {
         "title": "City of Long Beach, \"Long Beach - Mobility Policies\", its current geofenced areas on Populus's public policy map",
@@ -1753,7 +1757,7 @@
         "north": 48.246082,
         "east": 11.722915
       },
-      "zones": 1284
+      "zones": 1293
     },
     {
       "id": "munster",
@@ -1793,7 +1797,7 @@
         "north": 52.047046,
         "east": 7.729296
       },
-      "zones": 1132
+      "zones": 1145
     },
     {
       "id": "nagoya",
@@ -1802,7 +1806,7 @@
       "authority": "Aichi police, data JARTIC",
       "timeZone": "Asia/Tokyo",
       "source": {
-        "title": "National Police Agency, \"特定小型原動機付自転車に関する交通ルール等について\": on the pavements drawn, signs let bicycles ride, and so e-scooters in their 6 km/h mode (speed lamp flashing): keep to the part marked for bicycles, or else to the half nearer the road, go slowly, and stop rather than get in a pedestrian's way. Off them, ride on the road. The signs on the street take precedence over this map, such as a 特例特定原付を除く plate, which keeps scooters off (police data, August 2026). 出典：「交通規制情報」（https://www.jartic.or.jp/service/opendata/）（公益財団法人日本道路交通情報センター）を加工して作成",
+        "title": "National Police Agency, \"特定小型原動機付自転車に関する交通ルール等について\": on the pavements drawn, signs let bicycles ride, and so e-scooters in their 6 km/h mode (speed lamp flashing): keep to the part marked for bicycles, or else to the half nearer the road, go slowly, and stop rather than get in a pedestrian's way. Off them, ride on the road. The signs on the street take precedence over this map, such as a 特例特定原付を除く plate, which keeps scooters off (police data, October 2026). 出典：「交通規制情報」（https://www.jartic.or.jp/service/opendata/）（公益財団法人日本道路交通情報センター）を加工して作成",
         "url": "https://www.npa.go.jp/bureau/traffic/anzen/tokuteikogata.html"
       },
       "map": {
@@ -1812,7 +1816,7 @@
       "layers": [
         {
           "kind": "pavement",
-          "url": "https://www.jartic.or.jp/d/opendata/202610010000/typeD_aichi.zip",
+          "url": "https://www.jartic.or.jp/d/opendata/202612010000/typeD_aichi.zip",
           "within": {
             "source": "osm",
             "id": "4576938"
@@ -1978,12 +1982,12 @@
         }
       ],
       "bounds": {
-        "south": 40.672241,
+        "south": 40.667285,
         "west": -73.882207,
         "north": 40.906511,
         "east": -73.763814
       },
-      "zones": 538
+      "zones": 573
     },
     {
       "id": "norfolk",
@@ -2033,7 +2037,7 @@
         {
           "kind": "parking",
           "url": "https://kartor.norrkoping.se/wms?SERVICENAME=kartor",
-          "layer": "p_elsparkscykel",
+          "layer": "tk_p_elsparkcykel_p_elsparkscykel_i0",
           "srs": "EPSG:3010",
           "box": [
             128500,
@@ -2046,7 +2050,7 @@
         {
           "kind": "noParking",
           "url": "https://kartor.norrkoping.se/wms?SERVICENAME=kartor",
-          "layer": "markuppl_elspark_begr_aterlamning",
+          "layer": "dou_markuppl_elspark_begr_markuppl_elspark_begr_aterlamning_i1",
           "srs": "EPSG:3010",
           "box": [
             128500,
@@ -2059,7 +2063,7 @@
         {
           "kind": "slow",
           "url": "https://kartor.norrkoping.se/wms?SERVICENAME=kartor",
-          "layer": "markuppl_elspark_begr_hastighet",
+          "layer": "dou_markuppl_elspark_begr_markuppl_elspark_begr_hastighet_i0",
           "fill": "rgb(100%,58.039216%,30.196078%)",
           "srs": "EPSG:3010",
           "box": [
@@ -2073,7 +2077,7 @@
         {
           "kind": "noRide",
           "url": "https://kartor.norrkoping.se/wms?SERVICENAME=kartor",
-          "layer": "markuppl_elspark_begr_hastighet",
+          "layer": "dou_markuppl_elspark_begr_markuppl_elspark_begr_hastighet_i0",
           "fill": "rgb(80%,0%,0%)",
           "srs": "EPSG:3010",
           "box": [
@@ -2088,10 +2092,10 @@
       "bounds": {
         "south": 58.575741,
         "west": 16.144662,
-        "north": 58.59668,
+        "north": 58.597296,
         "east": 16.20556
       },
-      "zones": 111
+      "zones": 113
     },
     {
       "id": "nurnberg",
@@ -2232,28 +2236,28 @@
         {
           "kind": "parking",
           "url": "https://geodata.bymoslo.no/arcgis/rest/services/geodata/Reguleringer_Mikromobilitet/MapServer",
-          "layer": 0,
+          "layerName": "Gyldig_Anbefalt_Parkering",
           "where": "days = 'Alle dager'",
           "nameField": "name"
         },
         {
           "kind": "noParking",
           "url": "https://geodata.bymoslo.no/arcgis/rest/services/geodata/Reguleringer_Mikromobilitet/MapServer",
-          "layer": 3,
+          "layerName": "Gyldig_Parkering_Forbudt",
           "where": "days = 'Alle dager'",
           "nameField": "name"
         },
         {
           "kind": "slow",
           "url": "https://geodata.bymoslo.no/arcgis/rest/services/geodata/Reguleringer_Mikromobilitet/MapServer",
-          "layer": 1,
+          "layerName": "Gyldig_Saktesone",
           "where": "days = 'Alle dager'",
           "nameField": "name"
         },
         {
           "kind": "noRide",
           "url": "https://geodata.bymoslo.no/arcgis/rest/services/geodata/Reguleringer_Mikromobilitet/MapServer",
-          "layer": 2,
+          "layerName": "Gyldig_Kjoreforbud",
           "where": "days = 'Alle dager'",
           "nameField": "name"
         }
@@ -2264,7 +2268,7 @@
         "north": 60.135185,
         "east": 10.942238
       },
-      "zones": 835
+      "zones": 845
     },
     {
       "id": "ottawa",
@@ -2383,7 +2387,7 @@
         {
           "kind": "noRide",
           "url": "https://maps.phoenix.gov/pub/rest/services/Public/STR_eScooters/MapServer",
-          "layer": 1,
+          "layerName": "No-Ride Zones",
           "where": "OBJECTID NOT IN (169, 177)",
           "nameField": "PARK_NAME"
         }
@@ -2591,7 +2595,8 @@
           "unnamed": [
             "Skrifstofa samgöngustjóra og borgarhönnunar",
             "Skrifstofa Samgöngustjóra og borgarhönnunar",
-            "Faxaflóahafnir"
+            "Faxaflóahafnir",
+            "Vianova"
           ],
           "tolerance": 2
         },
@@ -2608,17 +2613,18 @@
           "unnamed": [
             "Skrifstofa samgöngustjóra og borgarhönnunar",
             "Skrifstofa Samgöngustjóra og borgarhönnunar",
-            "Faxaflóahafnir"
+            "Faxaflóahafnir",
+            "Vianova"
           ]
         }
       ],
       "bounds": {
-        "south": 63.968437,
-        "west": -21.980584,
-        "north": 64.256428,
-        "east": -21.439953
+        "south": 64.040259,
+        "west": -21.977227,
+        "north": 64.266333,
+        "east": -21.449068
       },
-      "zones": 215
+      "zones": 127
     },
     {
       "id": "riga",
@@ -2835,7 +2841,7 @@
         "north": 40.788021,
         "east": -111.706328
       },
-      "zones": 349
+      "zones": 350
     },
     {
       "id": "sanantonio",
@@ -3093,10 +3099,10 @@
       "bounds": {
         "south": 58.89064,
         "west": 5.602845,
-        "north": 58.995912,
+        "north": 58.997372,
         "east": 5.762586
       },
-      "zones": 216
+      "zones": 225
     },
     {
       "id": "stockholm",
@@ -3116,7 +3122,7 @@
         {
           "kind": "parking",
           "format": "geojson",
-          "url": "https://openstreetgs.stockholm.se/geoservice/api/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=od_gis:Elsparkcykelplats&outputFormat=application/json&srsName=EPSG:4326",
+          "url": "https://openstreetgs.stockholm.se/geoservice/api/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=od_gis:elsparkcykelplats&outputFormat=application/json&srsName=EPSG:4326",
           "nameField": "plats",
           "shapeIds": true,
           "tolerance": 0.2
@@ -3128,7 +3134,7 @@
         "north": 59.365777,
         "east": 18.132306
       },
-      "zones": 834
+      "zones": 829
     },
     {
       "id": "stuttgart",
@@ -3175,7 +3181,7 @@
         "north": 48.849516,
         "east": 9.255014
       },
-      "zones": 451
+      "zones": 452
     },
     {
       "id": "tampa",
@@ -3371,7 +3377,7 @@
         "north": 60.498922,
         "east": 22.416315
       },
-      "zones": 460
+      "zones": 462
     },
     {
       "id": "universityofflorida",
@@ -3596,7 +3602,7 @@
         "north": 59.657023,
         "east": 16.645035
       },
-      "zones": 871
+      "zones": 886
     },
     {
       "id": "vilnius",
@@ -3653,7 +3659,7 @@
         "north": 54.783395,
         "east": 25.429185
       },
-      "zones": 1064
+      "zones": 1084
     },
     {
       "id": "washington",
@@ -3673,24 +3679,24 @@
         {
           "kind": "parking",
           "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Transportation_Shared_Mobility_WebMercator/MapServer",
-          "layer": 0
+          "layerName": "In-Street Micromobility Corrals"
         },
         {
           "kind": "noParking",
           "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Transportation_Shared_Mobility_WebMercator/MapServer",
-          "layer": 7
+          "layerName": "Shared Mobility No Parking Zones"
         },
         {
           "kind": "slow",
           "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DDOT/Shared_Micromobility/MapServer",
-          "layer": 7,
+          "layerName": "Shared Mobility No Ride Zones",
           "where": "SPEED > 0",
           "nameField": "NAME"
         },
         {
           "kind": "noRide",
           "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DDOT/Shared_Micromobility/MapServer",
-          "layer": 7,
+          "layerName": "Shared Mobility No Ride Zones",
           "where": "SPEED = 0",
           "nameField": "NAME"
         }

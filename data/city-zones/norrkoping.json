@@ -5,6 +5,18 @@
       "kind": "noParking",
       "name": "Norrköping",
       "ring": [
+        [58.596752, 16.18531],
+        [58.596389, 16.185474],
+        [58.59685, 16.188691],
+        [58.597123, 16.189203],
+        [58.597296, 16.189116]
+      ]
+    },
+    {
+      "id": "norrkoping-no-parking-2",
+      "kind": "noParking",
+      "name": "Norrköping",
+      "ring": [
         [58.596637, 16.184371],
         [58.596394, 16.18256],
         [58.596103, 16.180547],
@@ -25,7 +37,7 @@
       ]
     },
     {
-      "id": "norrkoping-no-parking-2",
+      "id": "norrkoping-no-parking-3",
       "kind": "noParking",
       "name": "Norrköping",
       "ring": [
@@ -36,7 +48,7 @@
       ]
     },
     {
-      "id": "norrkoping-no-parking-3",
+      "id": "norrkoping-no-parking-4",
       "kind": "noParking",
       "name": "Norrköping",
       "ring": [
@@ -54,7 +66,7 @@
       ]
     },
     {
-      "id": "norrkoping-no-parking-4",
+      "id": "norrkoping-no-parking-5",
       "kind": "noParking",
       "name": "Norrköping",
       "ring": [
@@ -67,7 +79,7 @@
       ]
     },
     {
-      "id": "norrkoping-no-parking-5",
+      "id": "norrkoping-no-parking-6",
       "kind": "noParking",
       "name": "Norrköping",
       "ring": [
@@ -104,7 +116,7 @@
       ]
     },
     {
-      "id": "norrkoping-no-parking-6",
+      "id": "norrkoping-no-parking-7",
       "kind": "noParking",
       "name": "Norrköping",
       "ring": [
@@ -115,7 +127,7 @@
       ]
     },
     {
-      "id": "norrkoping-no-parking-7",
+      "id": "norrkoping-no-parking-8",
       "kind": "noParking",
       "name": "Norrköping",
       "ring": [
@@ -137,7 +149,7 @@
       ]
     },
     {
-      "id": "norrkoping-no-parking-8",
+      "id": "norrkoping-no-parking-9",
       "kind": "noParking",
       "name": "Norrköping",
       "ring": [
@@ -155,7 +167,7 @@
       ]
     },
     {
-      "id": "norrkoping-no-parking-9",
+      "id": "norrkoping-no-parking-10",
       "kind": "noParking",
       "name": "Norrköping",
       "ring": [
@@ -166,7 +178,7 @@
       ]
     },
     {
-      "id": "norrkoping-no-parking-10",
+      "id": "norrkoping-no-parking-11",
       "kind": "noParking",
       "name": "Norrköping",
       "ring": [
@@ -198,7 +210,7 @@
       ]
     },
     {
-      "id": "norrkoping-no-parking-11",
+      "id": "norrkoping-no-parking-12",
       "kind": "noParking",
       "name": "Norrköping",
       "ring": [
@@ -211,7 +223,7 @@
       ]
     },
     {
-      "id": "norrkoping-no-parking-12",
+      "id": "norrkoping-no-parking-13",
       "kind": "noParking",
       "name": "Norrköping",
       "ring": [
@@ -281,7 +293,7 @@
       ]
     },
     {
-      "id": "norrkoping-no-parking-13",
+      "id": "norrkoping-no-parking-14",
       "kind": "noParking",
       "name": "Norrköping",
       "ring": [
@@ -297,7 +309,7 @@
       ]
     },
     {
-      "id": "norrkoping-no-parking-14",
+      "id": "norrkoping-no-parking-15",
       "kind": "noParking",
       "name": "Norrköping",
       "ring": [
@@ -308,7 +320,7 @@
       ]
     },
     {
-      "id": "norrkoping-no-parking-15",
+      "id": "norrkoping-no-parking-16",
       "kind": "noParking",
       "name": "Norrköping",
       "ring": [
@@ -329,7 +341,7 @@
       ]
     },
     {
-      "id": "norrkoping-no-parking-16",
+      "id": "norrkoping-no-parking-17",
       "kind": "noParking",
       "name": "Norrköping",
       "ring": [
@@ -421,7 +433,7 @@
       ]
     },
     {
-      "id": "norrkoping-no-parking-17",
+      "id": "norrkoping-no-parking-18",
       "kind": "noParking",
       "name": "Norrköping",
       "ring": [
@@ -432,7 +444,7 @@
       ]
     },
     {
-      "id": "norrkoping-no-parking-18",
+      "id": "norrkoping-no-parking-19",
       "kind": "noParking",
       "name": "Norrköping",
       "ring": [
@@ -448,7 +460,7 @@
       ]
     },
     {
-      "id": "norrkoping-no-parking-19",
+      "id": "norrkoping-no-parking-20",
       "kind": "noParking",
       "name": "Norrköping",
       "ring": [
@@ -459,7 +471,7 @@
       ]
     },
     {
-      "id": "norrkoping-no-parking-20",
+      "id": "norrkoping-no-parking-21",
       "kind": "noParking",
       "name": "Norrköping",
       "ring": [
@@ -470,7 +482,7 @@
       ]
     },
     {
-      "id": "norrkoping-no-parking-21",
+      "id": "norrkoping-no-parking-22",
       "kind": "noParking",
       "name": "Norrköping",
       "ring": [
@@ -489,7 +501,7 @@
       ]
     },
     {
-      "id": "norrkoping-no-parking-22",
+      "id": "norrkoping-no-parking-23",
       "kind": "noParking",
       "name": "Norrköping",
       "ring": [
@@ -507,7 +519,7 @@
       ]
     },
     {
-      "id": "norrkoping-no-parking-23",
+      "id": "norrkoping-no-parking-24",
       "kind": "noParking",
       "name": "Norrköping",
       "ring": [
@@ -518,7 +530,7 @@
       ]
     },
     {
-      "id": "norrkoping-no-parking-24",
+      "id": "norrkoping-no-parking-25",
       "kind": "noParking",
       "name": "Norrköping",
       "ring": [
@@ -530,7 +542,7 @@
       ]
     },
     {
-      "id": "norrkoping-no-parking-25",
+      "id": "norrkoping-no-parking-26",
       "kind": "noParking",
       "name": "Norrköping",
       "ring": [
@@ -542,7 +554,7 @@
       ]
     },
     {
-      "id": "norrkoping-no-parking-26",
+      "id": "norrkoping-no-parking-27",
       "kind": "noParking",
       "name": "Norrköping",
       "ring": [
@@ -564,7 +576,7 @@
       ]
     },
     {
-      "id": "norrkoping-no-parking-27",
+      "id": "norrkoping-no-parking-28",
       "kind": "noParking",
       "name": "Norrköping",
       "ring": [
@@ -582,7 +594,7 @@
       ]
     },
     {
-      "id": "norrkoping-no-parking-28",
+      "id": "norrkoping-no-parking-29",
       "kind": "noParking",
       "name": "Norrköping",
       "ring": [
@@ -595,7 +607,7 @@
       ]
     },
     {
-      "id": "norrkoping-no-parking-29",
+      "id": "norrkoping-no-parking-30",
       "kind": "noParking",
       "name": "Norrköping",
       "ring": [
@@ -1408,6 +1420,18 @@
       "kind": "slow",
       "name": "Norrköping",
       "ring": [
+        [58.596752, 16.18531],
+        [58.596389, 16.185474],
+        [58.59685, 16.188691],
+        [58.597123, 16.189203],
+        [58.597296, 16.189116]
+      ]
+    },
+    {
+      "id": "norrkoping-slow-2",
+      "kind": "slow",
+      "name": "Norrköping",
+      "ring": [
         [58.596637, 16.184371],
         [58.596394, 16.18256],
         [58.596103, 16.180547],
@@ -1428,7 +1452,7 @@
       ]
     },
     {
-      "id": "norrkoping-slow-2",
+      "id": "norrkoping-slow-3",
       "kind": "slow",
       "name": "Norrköping",
       "ring": [
@@ -1446,7 +1470,7 @@
       ]
     },
     {
-      "id": "norrkoping-slow-3",
+      "id": "norrkoping-slow-4",
       "kind": "slow",
       "name": "Norrköping",
       "ring": [
@@ -1459,7 +1483,7 @@
       ]
     },
     {
-      "id": "norrkoping-slow-4",
+      "id": "norrkoping-slow-5",
       "kind": "slow",
       "name": "Norrköping",
       "ring": [
@@ -1470,7 +1494,7 @@
       ]
     },
     {
-      "id": "norrkoping-slow-5",
+      "id": "norrkoping-slow-6",
       "kind": "slow",
       "name": "Norrköping",
       "ring": [
@@ -1492,7 +1516,7 @@
       ]
     },
     {
-      "id": "norrkoping-slow-6",
+      "id": "norrkoping-slow-7",
       "kind": "slow",
       "name": "Norrköping",
       "ring": [
@@ -1510,7 +1534,7 @@
       ]
     },
     {
-      "id": "norrkoping-slow-7",
+      "id": "norrkoping-slow-8",
       "kind": "slow",
       "name": "Norrköping",
       "ring": [
@@ -1534,7 +1558,7 @@
       ]
     },
     {
-      "id": "norrkoping-slow-8",
+      "id": "norrkoping-slow-9",
       "kind": "slow",
       "name": "Norrköping",
       "ring": [
@@ -1547,7 +1571,7 @@
       ]
     },
     {
-      "id": "norrkoping-slow-9",
+      "id": "norrkoping-slow-10",
       "kind": "slow",
       "name": "Norrköping",
       "ring": [
@@ -1558,7 +1582,7 @@
       ]
     },
     {
-      "id": "norrkoping-slow-10",
+      "id": "norrkoping-slow-11",
       "kind": "slow",
       "name": "Norrköping",
       "ring": [
@@ -1574,7 +1598,7 @@
       ]
     },
     {
-      "id": "norrkoping-slow-11",
+      "id": "norrkoping-slow-12",
       "kind": "slow",
       "name": "Norrköping",
       "ring": [
@@ -1585,7 +1609,7 @@
       ]
     },
     {
-      "id": "norrkoping-slow-12",
+      "id": "norrkoping-slow-13",
       "kind": "slow",
       "name": "Norrköping",
       "ring": [
@@ -1599,7 +1623,7 @@
       ]
     },
     {
-      "id": "norrkoping-slow-13",
+      "id": "norrkoping-slow-14",
       "kind": "slow",
       "name": "Norrköping",
       "ring": [
@@ -1621,7 +1645,7 @@
       ]
     },
     {
-      "id": "norrkoping-slow-14",
+      "id": "norrkoping-slow-15",
       "kind": "slow",
       "name": "Norrköping",
       "ring": [

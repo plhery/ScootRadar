@@ -317,7 +317,7 @@ describe('the cities\' zones', () => {
     expect(load).toHaveBeenCalledTimes(1);
     expect(listener).toHaveBeenCalledTimes(1);
     const zones = cityZones.get();
-    expect(zones).toHaveLength(772);
+    expect(zones).toHaveLength(789);
     await loadCityZones(bergen);
     expect(cityZones.get()).toBe(zones);
     stop();
@@ -458,8 +458,8 @@ describe('the cities\' zones', () => {
     await loadCityZones(ZONE_CITIES.find(city => city.id === 'munchen')!);
     const zones = cityZones.get();
     expect(zones.every(zone => zone.authority === 'Landeshauptstadt München, Mobilitätsreferat, DL-DE BY 2.0' && zone.timeZone === 'Europe/Berlin')).toBe(true);
-    // Of its 446 parking areas, the 11 suspended by building works and the 5 standing in for those until a set day are left out.
-    expect(zones.filter(zone => zone.rule === 'parking')).toHaveLength(430);
+    // Its parking areas suspended by building works, and those standing in for them until a set day, are left out.
+    expect(zones.filter(zone => zone.rule === 'parking')).toHaveLength(439);
     expect(zones.filter(zone => zone.rule === 'noParking')).toHaveLength(791);
     // 55 no-riding zones, some of several parts.
     expect(zones.filter(zone => zone.rule === 'noRide')).toHaveLength(63);
@@ -474,8 +474,8 @@ describe('the cities\' zones', () => {
     const zones = cityZones.get();
     expect(zones.every(zone => zone.authority === 'Stadt Münster, DL-DE BY 2.0' && zone.timeZone === 'Europe/Berlin')).toBe(true);
     expect(zones.filter(zone => zone.rule === 'parking')).toHaveLength(432);
-    // 701 no-parking zones, two of two parts, less three slivers of under a square metre.
-    expect(zones.filter(zone => zone.rule === 'noParking')).toHaveLength(700);
+    // Two of the no-parking zones are of two parts; three slivers of under a square metre are left out.
+    expect(zones.filter(zone => zone.rule === 'noParking')).toHaveLength(713);
     const shown = ruleZonesInView({ bounds: MUNSTER_PRINZIPALMARKT, zoom: 15 }, Date.now(), zones);
     expect(new Set(shown.map(zone => zone.rule))).toEqual(new Set(['parking', 'noParking']));
   });
@@ -513,8 +513,8 @@ describe('the cities\' zones', () => {
     // Of its 519 drop zones, the 211 for e-steps; the others are for mopeds, cargo bikes and bikes.
     expect(zones.filter(zone => zone.rule === 'parking')).toHaveLength(211);
     expect(zones.find(zone => zone.rule === 'parking' && zone.place === 'Dropzone Meir 1')).toBeDefined();
-    // 322 no-parking, 44 low-speed and 36 no-go zones, some of several parts.
-    expect(zones.filter(zone => zone.rule === 'noParking')).toHaveLength(330);
+    // Its no-parking, low-speed and no-go zones, some of several parts.
+    expect(zones.filter(zone => zone.rule === 'noParking')).toHaveLength(331);
     expect(zones.filter(zone => zone.rule === 'slow')).toHaveLength(45);
     expect(zones.filter(zone => zone.rule === 'noRide')).toHaveLength(38);
     expect(zones.filter(zone => zone.rule !== 'parking').every(zone => zone.place === 'Antwerpen')).toBe(true);
@@ -590,9 +590,9 @@ describe('the cities\' zones', () => {
     // Atlanta's installed corrals, the City's and Midtown Alliance's; those not yet built are left out.
     // Baltimore's, as its DOT's map shows them all; Columbus's, those active, physical or virtual.
     const cities = [
-      { id: 'atlanta', authority: 'City of Atlanta', corrals: 19, view: ATLANTA_MIDTOWN },
+      { id: 'atlanta', authority: 'City of Atlanta', corrals: 32, view: ATLANTA_MIDTOWN },
       { id: 'baltimore', authority: 'Baltimore City Department of Transportation', corrals: 71, view: BALTIMORE_MOUNT_VERNON },
-      { id: 'columbus', authority: 'City of Columbus', corrals: 47, view: COLUMBUS_HARRISON_WEST },
+      { id: 'columbus', authority: 'City of Columbus', corrals: 52, view: COLUMBUS_HARRISON_WEST },
     ];
     for (const { id, authority, corrals, view } of cities) {
       await loadCityZones(ZONE_CITIES.find(city => city.id === id)!);
@@ -618,10 +618,10 @@ describe('the cities\' zones', () => {
     await loadCityZones(ZONE_CITIES.find(city => city.id === 'oslo')!);
     const zones = cityZones.get();
     expect(zones.every(zone => zone.authority === 'Oslo kommune' && zone.timeZone === 'Europe/Oslo')).toBe(true);
-    expect(zones.filter(zone => zone.rule === 'parking')).toHaveLength(262);
-    expect(zones.filter(zone => zone.rule === 'noParking')).toHaveLength(366);
-    expect(zones.filter(zone => zone.rule === 'slow')).toHaveLength(129);
-    expect(zones.filter(zone => zone.rule === 'noRide')).toHaveLength(78);
+    expect(zones.filter(zone => zone.rule === 'parking')).toHaveLength(266);
+    expect(zones.filter(zone => zone.rule === 'noParking')).toHaveLength(368);
+    expect(zones.filter(zone => zone.rule === 'slow')).toHaveLength(134);
+    expect(zones.filter(zone => zone.rule === 'noRide')).toHaveLength(77);
     expect(zones.some(zone => zone.place === 'Kjøreforbud Marka')).toBe(true);
     expect(zones.some(zone => zone.place === 'Kjøreforbud skolegårder')).toBe(false);
     const shown = ruleZonesInView({ bounds: OSLO_CENTRE, zoom: 15 }, Date.now(), zones);
@@ -719,7 +719,7 @@ describe('the cities\' zones', () => {
     await loadCityZones(ZONE_CITIES.find(city => city.id === 'newyork')!);
     const zones = cityZones.get();
     expect(zones.every(zone => zone.authority === 'NYC Department of Transportation' && zone.timeZone === 'America/New_York')).toBe(true);
-    expect(zones.filter(zone => zone.rule === 'parking')).toHaveLength(538);
+    expect(zones.filter(zone => zone.rule === 'parking')).toHaveLength(573);
     expect(zones.every(zone => zone.rule === 'parking')).toBe(true);
     expect(zones.find(zone => zone.place === 'Watson Avenue & Morrison Avenue')).toBeDefined();
     expect(ruleZonesInView({ bounds: PARKCHESTER, zoom: 15 }, Date.now(), zones).length).toBeGreaterThan(10);
@@ -833,9 +833,9 @@ describe('the cities\' zones', () => {
     const bordeaux = ZONE_CITIES.find(city => city.id === 'bordeaux')!;
     expect(bordeaux.authority).toBe('Bordeaux Métropole, Licence Ouverte');
     expect(bordeaux.timeZone).toBe('Europe/Paris');
-    // Its 556 places for bikes and e-scooters, each named for its commune; those for bikes or mopeds alone are not drawn.
+    // Its 557 places for bikes and e-scooters, each named for its commune; those for bikes or mopeds alone are not drawn.
     const { default: file } = await CITY_ZONE_FILES.bordeaux();
-    expect(file.zones).toHaveLength(556);
+    expect(file.zones).toHaveLength(557);
     expect(file.zones.every(zone => zone.kind === 'parking')).toBe(true);
     expect(file.zones.filter(zone => zone.name === 'Mérignac')).toHaveLength(52);
     await loadCityZones(bordeaux);
@@ -953,10 +953,10 @@ describe('the cities\' zones', () => {
     const budapest = ZONE_CITIES.find(city => city.id === 'budapest')!;
     expect(budapest.authority).toBe('Budapest Közút');
     expect(budapest.timeZone).toBe('Europe/Budapest');
-    // Its 1,122 active points, drawn as discs, and its 9 zones, named by their kind's coded value.
+    // Its 1,172 active points, drawn as discs, and its 9 zones, named by their kind's coded value.
     const { default: file } = await CITY_ZONE_FILES.budapest();
     const counts = Object.fromEntries(['parking', 'racksOnly'].map(kind => [kind, file.zones.filter(zone => zone.kind === kind).length]));
-    expect(counts).toEqual({ parking: 1122, racksOnly: 9 });
+    expect(counts).toEqual({ parking: 1172, racksOnly: 9 });
     const names = file.zones.filter(zone => zone.kind === 'racksOnly').map(zone => zone.name);
     expect(names.filter(name => name === 'Belvárosi zóna').length).toBe(2);
     expect(names.filter(name => name === 'Átmeneti zóna').length).toBe(6);
@@ -1019,10 +1019,10 @@ describe('the cities\' zones', () => {
     const vilnius = ZONE_CITIES.find(city => city.id === 'vilnius')!;
     expect(vilnius.authority).toBe('JUDU');
     expect(vilnius.timeZone).toBe('Europe/Vilnius');
-    // Its 837 parking places marked installed, drawn as discs, and the 47 parts of its restricted parking zone.
+    // Its 856 parking places marked installed, drawn as discs, and the 47 parts of its restricted parking zone.
     const { default: file } = await CITY_ZONE_FILES.vilnius();
     const counts = Object.fromEntries(['parking', 'racksOnly', 'noParking', 'slow', 'noRide'].map(kind => [kind, file.zones.filter(zone => zone.kind === kind).length]));
-    expect(counts).toEqual({ parking: 837, racksOnly: 47, noParking: 119, slow: 58, noRide: 3 });
+    expect(counts).toEqual({ parking: 856, racksOnly: 47, noParking: 120, slow: 58, noRide: 3 });
     const place = file.zones.find(zone => zone.name === 'Vilniaus g. 32')!.ring!;
     const [lat, lng] = [place.reduce((sum, [y]) => sum + y, 0) / place.length, place.reduce((sum, [, x]) => sum + x, 0) / place.length];
     expect(Math.abs(lat - 54.681275) * 110_540).toBeLessThan(2);
@@ -1092,13 +1092,13 @@ describe('the cities\' zones', () => {
     const reykjavik = ZONE_CITIES.find(city => city.id === 'reykjavik')!;
     expect(reykjavik.authority).toBe('Reykjavíkurborg');
     expect(reykjavik.timeZone).toBe('Atlantic/Reykjavik');
-    // Its 9 parking places, points drawn as discs; its water protection areas, underpasses and the like where none
-    // may be parked, and its school grounds and pedestrian streets, ridden at 10 km/h at most.
+    // Its 9 parking places, points drawn as discs; the areas where none may be parked, and those ridden at 10 km/h
+    // at most, pedestrian streets and school grounds among them. The layer names each after the platform the city
+    // draws them on, Vianova, so they are named after the city.
     const { default: file } = await CITY_ZONE_FILES.reykjavik();
     const counts = Object.fromEntries(['parking', 'noParking', 'slow'].map(kind => [kind, file.zones.filter(zone => zone.kind === kind).length]));
-    expect(counts).toEqual({ parking: 9, noParking: 157, slow: 49 });
-    expect(file.zones.filter(zone => zone.name === 'Grunnskólar').every(zone => zone.kind === 'slow')).toBe(true);
-    expect(file.zones.filter(zone => zone.name === 'Undirgöng').every(zone => zone.kind === 'noParking')).toBe(true);
+    expect(counts).toEqual({ parking: 9, noParking: 70, slow: 48 });
+    expect(new Set(file.zones.filter(zone => zone.kind !== 'parking').map(zone => zone.name))).toEqual(new Set(['Reykjavík']));
     // The slow zone of Austurstræti.
     expect(file.zones.filter(zone => zone.kind === 'slow' && Math.abs(winding(zone.ring!, 64.1475, -21.9395)) === 1)).toHaveLength(1);
     await loadCityZones(reykjavik);
@@ -1213,11 +1213,11 @@ describe('the cities\' zones', () => {
     const stavanger = ZONE_CITIES.find(city => city.id === 'stavanger')!;
     expect(stavanger.authority).toBe('Stavanger kommune');
     expect(stavanger.timeZone).toBe('Europe/Oslo');
-    // 213 of the 214 zones Nivel serves to the map the kommune's page embeds, 3 both no-parking and
-    // slow; the kommune's boundary is not drawn.
+    // The zones Nivel serves to the map the kommune's page embeds, 3 both no-parking and slow; the
+    // kommune's boundary is not drawn.
     const { default: file } = await CITY_ZONE_FILES.stavanger();
     const counts = Object.fromEntries(['parking', 'racksOnly', 'noParking', 'slow', 'noRide'].map(kind => [kind, file.zones.filter(zone => zone.kind === kind).length]));
-    expect(counts).toEqual({ parking: 152, racksOnly: 1, noParking: 35, slow: 8, noRide: 20 });
+    expect(counts).toEqual({ parking: 155, racksOnly: 1, noParking: 40, slow: 9, noRide: 20 });
     expect(file.zones.find(zone => zone.kind === 'racksOnly')?.name).toBe('Indre sentrumssone');
     // Torget is in the inner centre and its pedestrian streets are ridden slowly; Jorenholmen's car park is not ridden.
     const at = (lat: number, lng: number) => file.zones.filter(zone => Math.abs(winding(zone.ring!, lat, lng)) === 1).map(zone => zone.kind).sort();
@@ -1348,7 +1348,7 @@ describe('the cities\' zones', () => {
     expect(saltLakeCity.timeZone).toBe('America/Denver');
     const { default: file } = await CITY_ZONE_FILES.saltlakecity();
     const counts = Object.fromEntries(['parking', 'racksOnly', 'noParking', 'slow', 'noRide'].map(kind => [kind, file.zones.filter(zone => zone.kind === kind).length]));
-    expect(counts).toEqual({ parking: 281, racksOnly: 3, noParking: 42, slow: 4, noRide: 19 });
+    expect(counts).toEqual({ parking: 281, racksOnly: 3, noParking: 43, slow: 4, noRide: 19 });
     // Temple Square is neither ridden nor parked in; Main Street at 200 South is downtown, left only at a corral.
     const at = (lat: number, lng: number) => file.zones.filter(zone => Math.abs(winding(zone.ring!, lat, lng)) === 1).map(zone => zone.kind).sort();
     expect(at(40.7704, -111.893)).toEqual(['noParking', 'noRide']);
@@ -1399,7 +1399,7 @@ describe('the cities\' zones', () => {
     // Its 128 parking places, points drawn as discs; its areas' few stray points, each inside an area of its kind, are left out.
     const { default: file } = await CITY_ZONE_FILES.turku();
     const counts = Object.fromEntries(['parking', 'noParking', 'slow', 'noRide'].map(kind => [kind, file.zones.filter(zone => zone.kind === kind).length]));
-    expect(counts).toEqual({ parking: 128, noParking: 151, slow: 24, noRide: 157 });
+    expect(counts).toEqual({ parking: 128, noParking: 152, slow: 24, noRide: 158 });
     expect(file.zones.find(zone => zone.name === 'Kakola Hotel')?.kind).toBe('parking');
     await loadCityZones(turku);
     const shown = ruleZonesInView({ bounds: TURKU_CENTRE, zoom: 15 }, Date.now(), cityZones.get());
@@ -1411,10 +1411,10 @@ describe('the cities\' zones', () => {
     const stockholm = ZONE_CITIES.find(city => city.id === 'stockholm')!;
     expect(stockholm.authority).toBe('Stockholms stad');
     expect(stockholm.timeZone).toBe('Europe/Stockholm');
-    // Its 834 parking places, five of them points drawn as discs, the narrowest 70 cm wide; its no-parking
+    // Its 829 parking places, five of them points drawn as discs, the narrowest 70 cm wide; its no-parking
     // along the quays and at 13 places, published only as a picture, is not drawn.
     const { default: file } = await CITY_ZONE_FILES.stockholm();
-    expect(file.zones).toHaveLength(834);
+    expect(file.zones).toHaveLength(829);
     expect(file.zones.every(zone => zone.kind === 'parking')).toBe(true);
     expect(file.zones.find(zone => zone.name === 'John Ericssonsgatan 14')?.ring).toHaveLength(4);
     await loadCityZones(stockholm);
@@ -1531,15 +1531,14 @@ describe('the cities\' zones', () => {
     const stuttgart = ZONE_CITIES.find(city => city.id === 'stuttgart')!;
     expect(stuttgart.authority).toBe('Landeshauptstadt Stuttgart');
     expect(stuttgart.timeZone).toBe('Europe/Berlin');
-    // Its 74 parking areas, its 90 no-parking zones and 287 of its pedestrian zones' 315 parcels (28 of under
+    // Its 74 parking areas, its 91 no-parking zones and 287 of its pedestrian zones' 315 parcels (28 of under
     // 4 m² simplify to nothing), read in ETRS89 / UTM 32N, as its WFS rounds degrees to four places.
     const { default: file } = await CITY_ZONE_FILES.stuttgart();
     const counts = Object.fromEntries(['parking', 'noParking'].map(kind => [kind, file.zones.filter(zone => zone.kind === kind).length]));
-    expect(counts).toEqual({ parking: 74, noParking: 377 });
+    expect(counts).toEqual({ parking: 74, noParking: 378 });
     expect(file.zones.filter(zone => zone.id.startsWith('stuttgart-no-parking-fz-'))).toHaveLength(287);
     // Sommerrain Bahnhof 1 lies where an inverse of the grid apart from the script's puts it.
-    const sommerrain = file.zones.find(zone => zone.id === 'stuttgart-parking-5781')!;
-    expect(sommerrain.name).toBe('Sommerrain Bahnhof 1');
+    const sommerrain = file.zones.find(zone => zone.name === 'Sommerrain Bahnhof 1')!;
     const ring = sommerrain.ring!;
     const [lat, lng] = [ring.reduce((sum, [y]) => sum + y, 0) / ring.length, ring.reduce((sum, [, x]) => sum + x, 0) / ring.length];
     expect(Math.abs(lat - 48.814995) * 110_540).toBeLessThan(2);
@@ -1556,14 +1555,13 @@ describe('the cities\' zones', () => {
     const { CITY_ZONE_FILES, ZONE_CITIES, cityZones, loadCityZones } = await fresh();
     const dusseldorf = ZONE_CITIES.find(city => city.id === 'dusseldorf')!;
     expect(dusseldorf.authority).toBe('Landeshauptstadt Düsseldorf');
-    // 359 of the layer's 369 stations, those in use (aktiv, or temporaer, as the stand-ins for closed ones) for
-    // e-scooters, and its 51 zones.
+    // 391 of the layer's 399 stations, those in use (aktiv, or temporaer, as the stand-ins for closed ones) for
+    // e-scooters, and its 50 zones.
     const { default: file } = await CITY_ZONE_FILES.dusseldorf();
     const counts = Object.fromEntries(['parking', 'racksOnly'].map(kind => [kind, file.zones.filter(zone => zone.kind === kind).length]));
-    expect(counts).toEqual({ parking: 359, racksOnly: 51 });
+    expect(counts).toEqual({ parking: 391, racksOnly: 50 });
     // The station on the Aachener Platz lies in its zone, where an inverse of the grid apart from the script's puts it.
-    const station = file.zones.find(zone => zone.id === 'dusseldorf-parking-7773686e-f77f-4ecf-906e-d37b4682953c')!;
-    expect(station.name).toBe('Aachener Platz');
+    const station = file.zones.find(zone => zone.kind === 'parking' && zone.name === 'Aachener Platz')!;
     const ring = station.ring!;
     const [lat, lng] = [ring.reduce((sum, [y]) => sum + y, 0) / ring.length, ring.reduce((sum, [, x]) => sum + x, 0) / ring.length];
     expect(Math.abs(lat - 51.196325) * 110_540).toBeLessThan(2);

@@ -72,7 +72,7 @@ const PROVIDER_DEFINITIONS = {
   villo: { name: "Villo!", color: "#1f2a7a", initial: "Vi", app: { link: "https://www.villo.be/", appStoreId: 1461467617 }, bikesOnly: true },
   velov: { name: "Vélo’v", color: "#e00028", initial: "Vv", app: { link: "https://velov.grandlyon.com/", appStoreId: 1356108037 }, bikesOnly: true },
   hellocycling: { name: "HELLO CYCLING", color: "#9c6600", initial: "HC", app: { link: "https://www.hellocycling.jp/", appStoreId: 1216653677, storeOn: ["ios"] }, bikesOnly: true },
-  docomo: { name: "docomo bike share", color: "#cc0033", initial: "Dc", app: { link: "https://docomo-cycle.jp/", appStoreId: 1475196715, googlePlayId: "jp.docomo_cycle.bikeshare", storeOn: ["ios","android"] }, bikesOnly: true },
+  docomo: { name: "NOLL", color: "#cc0033", initial: "Nl", app: { link: "https://docomo-cycle.jp/", appStoreId: 1475196715, googlePlayId: "jp.docomo_cycle.bikeshare", storeOn: ["ios","android"] }, bikesOnly: true },
   ecobici: { name: "Ecobici", color: "#01873d", initial: "Ec", app: { link: "https://ecobici.cdmx.gob.mx/", appStoreId: 1608397837, googlePlayId: "com.lyft.android.mexicocityapp", storeOn: ["ios","android"] }, bikesOnly: true },
   bikemi: { name: "BikeMi", color: "#8e7100", initial: "bM", app: { link: "https://bikemi.com/", appStoreId: 1534843228, googlePlayId: "com.urbansharing.citybike.milan", storeOn: ["ios","android"] }, bikesOnly: true },
   velo_antwerpen: { name: "Velo Antwerpen", color: "#d31346", initial: "VA", app: { link: "https://www.velo-antwerpen.be/", appStoreId: 534476508, googlePlayId: "be.antwerpen.velo", storeOn: ["ios","android"] }, bikesOnly: true },
@@ -399,10 +399,10 @@ export const RENTAL_LINK_POLICIES: Record<string, RentalLinkPolicy> = {
   // page on an iPhone (the site publishes no apple-app-site-association); its app's scheme is hellocycling://. Its
   // yellow, #f8b800 on its icon, is darkened to amber to read under white initials (4.9 to 1).
   hellocycling: { schemes: ["hellocycling"], httpsHosts: ["hellocycling.jp"] },
-  // docomo bike share is Docomo Bikeshare's docked bike share in Tokyo and other towns of Japan, its app now named
-  // NOLL. Its feed (GBFS 2.3, on ODPT, api-public.odpt.org/api/v4/gbfs/docomo-cycle; docomo-cycle-tokyo is the same
-  // stations in Tokyo alone) lists no bike, names no vehicle type and links no station: Open in opens the app's store
-  // page. Its red is docomo's own.
+  // NOLL is Docomo Bikeshare's docked bike share in Tokyo and other towns of Japan, named docomo bike share until 24
+  // November 2026 (docomo-cycle.jp); the same app and accounts go on. Its feed (GBFS 2.3, on ODPT,
+  // api-public.odpt.org/api/v4/gbfs/docomo-cycle; docomo-cycle-tokyo is the same stations in Tokyo alone) lists no
+  // bike, names no vehicle type and links no station: Open in opens the app's store page. Its red is docomo's own.
   docomo: { schemes: [], httpsHosts: [] },
   // Ecobici, Mexico City's docked bike share, is BKT's (its feed's operator) on Lyft's system, and has an app of its
   // own (Lyft's, not the Lyft app): it is not the lyft provider, and Buenos Aires's Ecobici (ba_ecobici) is another

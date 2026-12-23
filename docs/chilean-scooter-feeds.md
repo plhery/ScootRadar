@@ -60,6 +60,11 @@ No night ban in force was found anywhere the map shows Chilean scooters
   to be awarded in November 2026
   ([La Tercera](https://www.latercera.com/pulso/noticia/licitacion-de-scooters-de-lo-barnechea-vitacura-y-las-condes-enfrenta-a-dos-gigantes-de-estados-unidos-y-rusia/),
   3 September 2026): check its rules when they are published, and Temuco's.
+  Lime and Whoosh left that tender, and rent no more in Las Condes since
+  1 December 2026, where Jet stays for now
+  ([Chócale](https://chocale.cl/2026/12/las-condes-mantendra-scooters-de-jet-tras-salida-de-lime-y-whoosh/),
+  December 2026); both still serve Vitacura and Providencia. The map agreed on
+  23 December 2026: in Las Condes it showed Jet's scooters alone.
 - **Pucón:** after a meeting on 28 November 2025, the authorities decided the
   scooters would stop from one to six in the morning, with a lower top speed
   ([La Voz de Pucón](https://www.lavozdepucon.cl/2025/11/29/scooters-autoridades-deciden-baja-de-la-velocidad-y-restringir-el-horario-de-funcionamiento/),

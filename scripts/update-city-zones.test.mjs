@@ -51,3 +51,35 @@ endstream endobj`;
     rmSync(cwd, { recursive: true, force: true });
   }
 });
+
+it('reads a layer by its name, whatever number the service gives it, and keeps the last zones when no layer has it', () => {
+  const cwd = mkdtempSync(join(tmpdir(), 'zones-name-'));
+  try {
+    mkdirSync(join(cwd, 'data/city-zones'), { recursive: true });
+    const url = 'https://fixture.invalid/MapServer';
+    const catalog = layers => writeFileSync(join(cwd, 'data/city-zones.json'), JSON.stringify({ verifiedOn: '2026-10-30', cities: [{ id: 'test', place: 'Test', layers }] }));
+    // The City of London's parking places went from 86 to 84 in December 2026, and 86 to its monuments.
+    const query = { kind: 'parking', url, layerName: 'Parking places' };
+    catalog([query, { kind: 'noRide', url, layerName: 'No go', nameField: 'name', envelope: '0,0,1,1' }]);
+    writeFileSync(join(cwd, 'fixture.mjs'), `const square = at => [[at, at], [at, at + 0.001], [at + 0.001, at + 0.001], [at + 0.001, at], [at, at]];
+      const answer = url => url.includes('/84/query?') ? { features: [{ attributes: { OBJECTID: 1, Name: 'Bay' }, geometry: { rings: [square(0.1)] } }] }
+        // A zone of two parts, as Bergen's at Møllendal.
+        : url.includes('/identify?') && url.includes('all%3A7&') ? { results: [{ attributes: { OBJECTID: '36', name: 'Two parts' }, geometry: { rings: [square(0.2), square(0.3)] } }] }
+        : { layers: [{ id: 84, name: 'Parking places' }, { id: 86, name: 'Monuments' }, { id: 7, name: 'No go' }] };
+      globalThis.fetch = async url => Response.json(answer(String(url)));`);
+    const run = () => spawnSync(process.execPath, ['--import', './fixture.mjs', resolve('scripts/update-city-zones.mjs')], { cwd, encoding: 'utf8' });
+    const read = run();
+    expect(read.status, read.stderr).toBe(0);
+    const file = join(cwd, 'data/city-zones/test.json');
+    expect(JSON.parse(readFileSync(file)).zones.map(({ id, name }) => [id, name])).toEqual([
+      ['test-no-ride-36-1', 'Two parts'], ['test-no-ride-36-2', 'Two parts'], ['test-parking-1', 'Bay']]);
+    const before = readFileSync(file, 'utf8');
+    catalog([{ ...query, layerName: 'Gone' }]);
+    const gone = run();
+    expect(gone.status).toBe(1);
+    expect(gone.stderr).toContain('0 layers named Gone; its last zones are kept');
+    expect(readFileSync(file, 'utf8')).toBe(before);
+  } finally {
+    rmSync(cwd, { recursive: true, force: true });
+  }
+});

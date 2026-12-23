@@ -786,7 +786,7 @@ banned shared scooters, and feeds that were empty when checked.
     since 27 October 2026, and Ryde's, about 4,700, from
     [Skyss's guest map](ryde-app-map.md#the-production-reader) since 28
     October.
-  - Bergen kommune's 772 e-scooter zones (parking places, no-parking, slow
+  - Bergen kommune's 789 e-scooter zones (parking places, no-parking, slow
     and no-riding zones) are drawn since 29 October 2026, from the public
     layers of the city's map, which state no licence: since 28 October 2026
     such city layers are drawn, credited to the city (DATA_SOURCES.md).

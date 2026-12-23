@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Osaka: renting LUUP, who may ride, where to ride and where to park',
   lede: 'You rent e-scooters in Osaka from LUUP, starting and ending each ride in its app; to find one near you, the [Osaka map](map:jp:Osaka) shows each LUUP port and how many scooters stand there. As of December 2026 LUUP charges ¥50 to unlock and ¥20 a minute in Osaka, so 10 minutes cost ¥250. Japanese law puts e-scooters that go no faster than 20 km/h, and meet its other standards, in a class of their own: anyone 16 or over may ride one without a driving licence, and riders are asked only to try to wear a helmet. Keep to the left edge of the road, use the pavement only where a sign lets bicycles on it and only in the 6 km/h mode, and end the ride at a LUUP port.',
   published: '2026-10-29',
-  updated: '2026-12-06',
+  updated: '2026-12-23',
   city: 'jp:Osaka',
   sections: [
     {
@@ -18,7 +18,7 @@ const guide: Guide = {
       blocks: [
         'On the [Osaka map](map:jp:Osaka), each **LUUP** port shows how many scooters stand there. LUUP began in Osaka in April 2021, reached every ward of the city in March 2026 and had more than 2,500 ports in its Osaka area in November 2026.',
         'A City of Osaka paper of July 2026 notes that LUUP spread into neighbouring cities, Sakai, Suita and Higashiosaka among them, from March 2026.',
-        'Besides e-scooters, LUUP rents e-bikes; docomo bike share and Open Street, the other two main share operators the City names, rent bicycles.',
+        'Besides e-scooters, LUUP rents e-bikes; docomo bike share (named NOLL since 24 November 2026) and Open Street, the other two main share operators the City names, rent bicycles.',
         '**What a ride costs.** As of December 2026 LUUP charges ¥50 to unlock and ¥20 a minute in Osaka, Shin-Osaka and Esaka: 10 minutes cost ¥250 and 20 minutes ¥450. The minute costs ¥25 in Tokyo and ¥15 in other regions, its price list says, and prices differ in some areas.',
         'New to shared scooters? See [how to rent an e-scooter](guide:how-to-rent).',
       ],

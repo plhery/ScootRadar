@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Tokyo: who rents them, who may ride, where to ride and where to park',
   lede: 'Yes: you can rent e-scooters in Tokyo from LUUP and Lime, in their apps, and, if you are 16 or over, ride one without a driving licence. As of December 2026, LUUP charges ¥50 to start a ride and ¥25 a minute in Tokyo, so 10 minutes cost ¥300; Lime’s app shows its price before you unlock. Since 1 July 2023 Japanese law has put e-scooters that go no faster than 20 km/h, and meet its other standards, in a class of their own, the specified small motorised bicycle (特定小型原動機付自転車), and it asks riders only to try to wear a helmet. Ride at the left edge of the road or on a cycle track, and on the pavement only where a sign lets bicycles on it, in the scooter’s 6 km/h mode. Japan’s guideline asks rental companies to have you pass a rules test or watch a video before your first ride, and to make you end each ride at a rental point.',
   published: '2026-10-27',
-  updated: '2026-12-06',
+  updated: '2026-12-23',
   city: 'jp:Tokyo',
   sections: [
     {
@@ -24,7 +24,7 @@ const guide: Guide = {
           ],
         },
         '**What a ride costs.** As of December 2026, LUUP’s site gives ¥50 to start a ride plus ¥25 a minute in Tokyo, so 10 minutes cost ¥300; it adds that prices differ in some areas.',
-        'LUUP also rents e-bikes, and docomo bike share rents e-assist bicycles.',
+        'LUUP also rents e-bikes, and **NOLL**, docomo’s bike share under its new name since 24 November 2026, rents e-assist bicycles; its prices in Tokyo change on 5 January 2027 at 10:00.',
         'New to shared scooters? See [how to rent an e-scooter](guide:how-to-rent).',
       ],
     },
@@ -157,7 +157,7 @@ const guide: Guide = {
     { title: 'Suginami City: committee paper, 3 June 2026 (Japanese)', url: 'https://www.city.suginami.tokyo.jp/documents/25212/r706toshi2.pdf' },
     { title: 'Sumida City: collecting removed bicycles (Japanese)', url: 'https://www.city.sumida.lg.jp/kurashi/jitensha/bicycle/tac0300020.html' },
     { title: 'Yoyogi Park: prohibited activities (Japanese)', url: 'https://www.tokyo-park.or.jp/park/yoyogi/assets/files/yoyogi-kinshi20230919.pdf' },
-    { title: 'docomo bike share (Japanese)', url: 'https://docomo-cycle.jp/' },
+    { title: 'NOLL, formerly docomo bike share (Japanese)', url: 'https://docomo-cycle.jp/' },
     { title: 'LUUP: home page, with its prices (Japanese)', url: 'https://luup.sc/' },
     { title: 'LUUP: prices by area (Japanese)', url: 'https://luup.sc/service/' },
     { title: 'LUUP: Kawasaki launch and rides between Tokyo, Kawasaki and Yokohama (15 July 2025, Japanese)', url: 'https://luup.sc/news/2025-07-15-kawasaki/' },

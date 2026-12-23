@@ -182,7 +182,7 @@ extension ScooterProvider {
         ScooterProviderDetails(key: "villo", name: "Villo!", initials: "Vi", color: 0x1F2A7A, app: "https://www.villo.be/", appStoreID: 1461467617),
         ScooterProviderDetails(key: "velov", name: "Vélo’v", initials: "Vv", color: 0xE00028, app: "https://velov.grandlyon.com/", appStoreID: 1356108037),
         ScooterProviderDetails(key: "hellocycling", name: "HELLO CYCLING", initials: "HC", color: 0x9C6600, app: "https://www.hellocycling.jp/", appStoreID: 1216653677),
-        ScooterProviderDetails(key: "docomo", name: "docomo bike share", initials: "Dc", color: 0xCC0033, app: "https://docomo-cycle.jp/", appStoreID: 1475196715),
+        ScooterProviderDetails(key: "docomo", name: "NOLL", initials: "Nl", color: 0xCC0033, app: "https://docomo-cycle.jp/", appStoreID: 1475196715),
         ScooterProviderDetails(key: "ecobici", name: "Ecobici", initials: "Ec", color: 0x01873D, app: "https://ecobici.cdmx.gob.mx/", appStoreID: 1608397837),
         ScooterProviderDetails(key: "bikemi", name: "BikeMi", initials: "bM", color: 0x8E7100, app: "https://bikemi.com/", appStoreID: 1534843228),
         ScooterProviderDetails(key: "velo_antwerpen", name: "Velo Antwerpen", initials: "VA", color: 0xD31346, app: "https://www.velo-antwerpen.be/", appStoreID: 534476508),
@@ -490,10 +490,11 @@ extension ScooterRentalLinkPolicy {
         // hellocycling://. Its yellow, #f8b800 on its icon, is darkened to amber to read under white initials (4.9 to
         // 1).
         "hellocycling": ProviderPolicy(schemes: ["hellocycling"], httpsHosts: ["hellocycling.jp"]),
-        // docomo bike share is Docomo Bikeshare's docked bike share in Tokyo and other towns of Japan, its app now
-        // named NOLL. Its feed (GBFS 2.3, on ODPT, api-public.odpt.org/api/v4/gbfs/docomo-cycle; docomo-cycle-tokyo is
-        // the same stations in Tokyo alone) lists no bike, names no vehicle type and links no station: Open in opens
-        // the app's store page. Its red is docomo's own.
+        // NOLL is Docomo Bikeshare's docked bike share in Tokyo and other towns of Japan, named docomo bike share until
+        // 24 November 2026 (docomo-cycle.jp); the same app and accounts go on. Its feed (GBFS 2.3, on ODPT,
+        // api-public.odpt.org/api/v4/gbfs/docomo-cycle; docomo-cycle-tokyo is the same stations in Tokyo alone) lists
+        // no bike, names no vehicle type and links no station: Open in opens the app's store page. Its red is docomo's
+        // own.
         "docomo": ProviderPolicy(schemes: [], httpsHosts: []),
         // Ecobici, Mexico City's docked bike share, is BKT's (its feed's operator) on Lyft's system, and has an app of
         // its own (Lyft's, not the Lyft app): it is not the lyft provider, and Buenos Aires's Ecobici (ba_ecobici) is

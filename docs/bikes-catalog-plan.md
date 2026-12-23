@@ -841,6 +841,9 @@ Japan's two docked shares, one feed each on ODPT, read live at 20:00 and 20:02 U
 - **E-bikes.** HELLO CYCLING's are all e-bikes, its one type. docomo's feed names no type, and its bikes
   counted as pedal bikes until 21 December 2026; it rents e-bikes alone (docomo-cycle.jp, NOLL's guide and prices), so
   its entry says `untypedEbikes`.
+- **Its name** is NOLL since 24 November 2026 (docomo-cycle.jp and its app in the stores; the same accounts and
+  bikes), and the catalog's since 23 December; its feed still says docomo. An app shows the new name from its next
+  release, as the live catalog leaves the names of the brands it was built with alone.
 - **docomo's prices** aren't on the map: its feed lists no plan (`system_pricing_plans` answers 404 on 22 December
   2026), and it charges by blocks, ¥165 per 30 minutes or ¥99 per 10, which a card can't show as an unlock fee and a
   minute price. So nothing on the map changes on 5 January 2027 at 10:00 Japan time, when Tokyo, Yokohama, Kawasaki
