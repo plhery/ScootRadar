@@ -50,7 +50,7 @@ import {
 } from '@/lib/quietGround';
 import { scooterTip } from '@/lib/scooterTip';
 import type { LastSeenStatus } from '@/lib/scooterDataState';
-import { formatUiText, isSingular } from '@/lib/uiText';
+import { formatUiText, isSingular, type UiTextFormatter } from '@/lib/uiText';
 import { formatDistance as formatWalkingDistance, formatMetricLength, formatterSystem, walkingMinutes, type DistanceFormatter } from '@/lib/walking';
 import { createRouteLayer, type Frame, type RouteLayer } from '@/lib/walkRouteLayer';
 import type { WalkView } from '@/lib/walkState';
@@ -259,6 +259,13 @@ function createClusterIcon(cluster: ScooterCluster, count: string): L.DivIcon {
 }
 
 const clusterSize = (count: number) => count < 10 ? 34 : count < 100 ? 40 : count < 1000 ? 46 : count < 10_000 ? 52 : 58;
+
+/** "Lime · last seen Mon at 00:52" of an app's faded scooters: on their tip, and the name of each one's light. */
+function lastSeenTitle(provider: string, { seenAt }: LastSeenStatus, formatter: UiTextFormatter): string {
+  const weekday = new Date(seenAt).toDateString() !== new Date().toDateString();
+  return formatUiText({ key: 'lastSeen.tip', values: { name: PROVIDERS[provider]?.name ?? provider }, time: seenAt,
+    ...(weekday ? { weekday } : {}) }, formatter);
+}
 
 /**
  * A scooter where it was last seen: a faded light in the colour of its app, breathing while new
@@ -910,10 +917,8 @@ export default function MapComponent({
       const vehicle = entry?.vehicle;
       const status = vehicle && lastSeenProviders[vehicle.provider];
       if (!map || !tip || !entry || !vehicle || !status) return;
-      const weekday = new Date(status.seenAt).toDateString() !== new Date().toDateString();
       const title = document.createElement('strong');
-      title.textContent = formatUiText({ key: 'lastSeen.tip', values: { name: PROVIDERS[vehicle.provider]?.name ?? vehicle.provider },
-        time: status.seenAt, ...(weekday ? { weekday } : {}) }, i18n);
+      title.textContent = lastSeenTitle(vehicle.provider, status, i18n);
       const body = document.createElement('span');
       body.textContent = t(status.updating ? 'lastSeen.tip.updating' : 'lastSeen.tip.moved');
       tip.replaceChildren(title, body);
@@ -936,14 +941,22 @@ export default function MapComponent({
     if (!readyMap || !map) return;
     const markers = lastSeenMarkersRef.current;
     const updating = (provider: string) => lastSeenProviders[provider]?.updating === true;
+    // Written once for each app: a town read again has thousands of them, and writing a time takes a tenth of a
+    // millisecond, which was a quarter of a second at every move of the map over Rome.
+    const labels = new Map<string, string | undefined>();
+    const labelOf = (provider: string) => {
+      if (!labels.has(provider)) {
+        const status = lastSeenProviders[provider];
+        labels.set(provider, status && lastSeenTitle(provider, status, i18n));
+      }
+      return labels.get(provider);
+    };
     const wanted = new Map<string, { at: [number, number]; signature: string; icon: () => L.DivIcon;
       restyle?: (marker: L.Marker) => boolean; vehicle?: Vehicle }>();
     for (const vehicle of lastSeenVehicles) {
       const breathing = updating(vehicle.provider);
       const key = `v:${vehicleMarkerKey(vehicle)}`;
-      const status = lastSeenProviders[vehicle.provider];
-      const label = status && formatUiText({ key: 'lastSeen.tip', values: { name: PROVIDERS[vehicle.provider]?.name ?? vehicle.provider },
-        time: status.seenAt }, i18n);
+      const label = labelOf(vehicle.provider);
       wanted.set(key, {
         at: [vehicle.lat, lngNear(vehicle.lng, frameLng)], signature: JSON.stringify([vehicle.provider, isBike(vehicle), breathing, label]),
         icon: () => createLastSeenIcon(vehicle.provider, isBike(vehicle), breathing, label, () => showFadedTipRef.current(key)),

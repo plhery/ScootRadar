@@ -36,6 +36,34 @@ function map(status: LastSeenStatus) {
   );
 }
 
+it('names a faded scooter by the day it was last seen, as its tip does', async () => {
+  // Two days ago: a slow feed's scooters are kept for up to three.
+  render(map({ seenAt: Date.now() - 2 * 86_400_000, updating: false }));
+  const light = await waitFor(() => {
+    const found = document.querySelector<HTMLButtonElement>('button.last-seen-light');
+    expect(found).not.toBeNull();
+    return found!;
+  });
+  fireEvent.click(light);
+  const tip = [...document.querySelectorAll('strong')].map(title => title.textContent).find(title => title?.startsWith('Lime'));
+  expect(tip).toMatch(/^Lime · last seen \w{3} at /);
+  expect(light).toHaveAccessibleName(tip!);
+});
+
+it('writes the time faded scooters were last seen once for each app, not for each of them', async () => {
+  const none = () => {};
+  const written = vi.spyOn(Date.prototype, 'toLocaleTimeString');
+  const town = Array.from({ length: 400 }, (_, index): Vehicle => ({ ...faded, vehicle_id: `lime-${index}`, lat: 47.3755 + index / 200_000 }));
+  render(<I18nProvider><MapComponent vehicles={[]} clusters={[]} clustered={false} lastSeenVehicles={town}
+    lastSeenProviders={{ lime: { seenAt: Date.now() - 40 * 60_000, updating: true } }} origin={[47.3769, 8.5417]} initialZoom={16}
+    distanceOrigin={null} userLocation={null} headingEnabled={false} focusLocation={null} focusZoom={null} focusVersion={0} destination={null}
+    onViewportChange={none} selectedVehicleKey={null} onVehicleSelect={none} selectedParkingId={null} onParkingSelect={none} /></I18nProvider>);
+  await waitFor(() => expect(document.querySelectorAll('button.last-seen-light')).toHaveLength(400));
+  // A few redraws while the map opens, each of one time; 400 a redraw before.
+  expect(written.mock.calls.length).toBeLessThan(40);
+  written.mockRestore();
+});
+
 it('keeps the keyboard on a faded scooter whose app starts or stops collecting, or was seen at another time', async () => {
   const seenAt = Date.now() - 40 * 60_000;
   const view = render(map({ seenAt, updating: true }));
