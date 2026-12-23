@@ -650,7 +650,8 @@ once, in 0.3 to 0.8 seconds each. An account's first minute after the cache
 starts keeps the five seconds, as a deploy runs the old cache beside it. HTTP 429 pauses that account's client for Retry-After, with a minimum one-minute cooldown. The
 limit is the account's, not one client's: a second client beside the cache's
 sweeps, starting a call every six seconds and then every nine, received 429
-after 142 and 42 calls on 25 October 2026, without Retry-After. Requests
+after 142 and 42 calls on 25 October 2026, without Retry-After. Since 23 December 2026 an account
+also keeps to 240 calls in any hour ([An account's hour](#an-accounts-hour)). Requests
 have a 20-second deadline and an 8 MiB response limit. Native requests to
 `web-production.lime.bike` use TLS 1.2: the production Linux Node 26 client
 received 403 with its default TLS 1.3 handshake, while TLS 1.2 succeeded.
@@ -685,8 +686,10 @@ Requested groups keep priority within their account.
 A group someone is looking at borrows calls from other accounts. Each of its
 views goes to the account that can start the call soonest: its own on a tie,
 otherwise one that is not cooling down after a 429 or a refused login. Every
-account's pacer still holds it to twelve calls in any 60 seconds, whichever
-groups make them, and keeps its every third turn for its own idle sweeps.
+account's pacer still holds it to twelve calls in any 60 seconds and to its
+hour (below), whichever groups make them, and keeps its every third turn for
+its own idle sweeps. Of several that can start it at once, the one that has
+asked least in the hour makes it.
 Idle sweeps never borrow, and a group whose own account is cooling down fails
 there as before. Until 10 November 2026 a group's calls waited for its own
 account's minute while the others had theirs to spare: on 9 and 10 November a
@@ -715,6 +718,40 @@ account's session needs no renewal. Until 21 November 2026 it first awaited the
 session, so two groups lent an account's last turn in the same instant each
 counted it free, and the second waited for that account's next minute while
 others had turns to spare.
+
+### An account's hour
+
+Lime refuses an account that asks much more than 240 times in an hour. From 16 to
+22 December 2026 it answered 429, with `Retry-After: 0`, to 472 of the 288,383 calls
+of the 18 accounts. By how many calls the account had made in the hour before:
+
+| Calls in the hour before | Calls | Refused |
+| --- | ---: | ---: |
+| under 240 | 264,015 | 58 (0.02%) |
+| 240 to 260 | 7,342 | 21 (0.3%) |
+| 260 to 280 | 6,224 | 65 (1.0%) |
+| 280 to 300 | 4,360 | 91 (2.1%) |
+| 300 and more | 6,442 | 237 (3.7%) |
+
+(Counters read every 30 seconds.) A window of 60 to 90 minutes tells the refused
+calls from the others best, better than one of 10, 15 or 30, and no bucket of a
+steady refill does as well. Twelve calls a minute, all an account was held to
+until then, is 720 an hour. The 22nd was the worst day, 202 refusals: 51,216
+calls, a fifth of them for e-bikes, which split a view into quarters where they
+are many; Zürich's, Basel's and Uster's national feeds were empty from the
+evening on, so their 32 standby groups were read too; and lent calls went to the
+first free account by name, so that lime10, which has Zürich's busiest groups,
+made more than half its calls for others and took 87 of the refusals. Each cooled
+its account for a minute, and 12 groups of Zürich, Basel and Uster left the map for
+24 minutes, two of them for an hour (SCOOTRADAR-CACHE-63).
+
+So each account now asks 240 times at most in any hour (`LIME_HOUR` in
+`server/limeApp.ts`), 180 of them for idle sweeps, and 20 more for the first
+view of a group opened with nothing shown. A cache that starts counts 100 as
+asked by the one it replaces. The 18 accounts make 4,320 an hour so. The busiest
+hour of that week asked 4,934, and 0.4% of its hours more than 4,320: in one, the
+groups watched are read again less often, not refused. This spares each account;
+it adds no call, and a refused call still fails on its own account.
 
 ### The address's ten seconds
 

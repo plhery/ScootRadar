@@ -190,6 +190,9 @@ those not from sharedmobility.ch (see [Empty feeds](#empty-feeds)):
   Retry-After, a minute at least, so its groups' collections fail meanwhile (their log
   line names it, see [Logs](#logs)). Since 13 November 2026; 195 refusals in the two
   days before all accounts together were held to fifty calls in ten seconds (12 November).
+  Since 23 December 2026 each account keeps to 240 calls in any hour, past which Lime refuses
+  more and more of them (docs/lime-app-map.md, "An account's hour"): 472 refusals in the week
+  before, 202 on the 22nd alone.
   Per hour: `sum by (account) (increase(scootradar_lime_account_throttled_total[1h]))`.
 - `scootradar_lime_account_bike_requests_total{account}`: of an account's status requests,
   those that asked for e-bikes beside scooters, for a group someone viewed with Bikes or

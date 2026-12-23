@@ -10,7 +10,7 @@ import { REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_SYSTEMS, regionalSource, type R
 import { independentCollectableFeeds } from '../src/lib/scooterFeeds';
 import type { MapBounds } from '../src/lib/types';
 import { idPhase } from './feedScheduler';
-import { LimeClient, LimeAccountError, LimeAccountPool, LimePlans, LIME_PLAN_MAX_AGE_MS, limeAccount, LIME_ADDRESS_CALLS, LIME_ADDRESS_OPENING_CALLS, LIME_ADDRESS_WINDOW_MS, LIME_MAX_ACCOUNTS, LIME_OPENING_CALLS, readLimeAccounts, withLimeAppCollectors, limeDaytime, LIME_IDLE_INTERVAL_MS, limeClientAssertion, LimeMapCollector, LIME_SWEEP_MAX_MS, LimeBikeViews, limePlanKey, parseLimePins, limeCellCovered } from './limeApp';
+import { LimeClient, LimeAccountError, LimeAccountPool, LimePlans, LIME_PLAN_MAX_AGE_MS, limeAccount, LIME_ADDRESS_CALLS, LIME_ADDRESS_OPENING_CALLS, LIME_ADDRESS_WINDOW_MS, LIME_HOUR, LIME_MAX_ACCOUNTS, LIME_OPENING_CALLS, readLimeAccounts, withLimeAppCollectors, limeDaytime, LIME_IDLE_INTERVAL_MS, limeClientAssertion, LimeMapCollector, LIME_SWEEP_MAX_MS, LimeBikeViews, limePlanKey, parseLimePins, limeCellCovered } from './limeApp';
 import type { CollectableScooterFeed } from '../src/lib/scooterFeeds';
 import { LIME_QUERY_INTERVAL_MS, LIME_ROUTINE_EVERY } from './limeAreas';
 import { PACE_WINDOW_MS, withinCollection } from './sweeps';
@@ -367,11 +367,11 @@ describe('independent Lime production accounts', () => {
       const candidates = Array.from({ length: 100 }, (_, i) => ({ ...system, id: `lime_test_${i}`, limeMapTiles: sixteenViews }));
       const [opened, swept] = candidates.filter(s => pool.accountFor(s.id).id === 'a');
       await withinCollection(looking, () => pool.collect(opened));
-      // Its own account's eleven, the twelfth kept for a town opened with nothing shown, then five through another, all at once.
+      // Its own account's eleven, the twelfth kept for a town opened with nothing shown, then five through the two others by turns, all at once.
       expect(calls.filter(call => call.device === a.seed.deviceToken)).toHaveLength(12 - LIME_OPENING_CALLS);
       expect(calls.filter(call => call.device !== a.seed.deviceToken)).toHaveLength(4 + LIME_OPENING_CALLS);
       expect(calls.every(call => call.at === 60_000)).toBe(true);
-      expect(pool.requests.map(row => row.lent).sort()).toEqual([0, 0, 5]);
+      expect(pool.requests.map(row => row.lent).sort()).toEqual([0, 2, 3]);
       expect(pool.requests.find(row => row.account === 'a')!.lent).toBe(0);
       calls.length = 0;
       const idle = pool.collect(swept);
@@ -416,6 +416,50 @@ describe('independent Lime production accounts', () => {
       await Promise.all([shown, town]);
       expect(at(2)).toEqual([60_000, 120_000]);
       expect(pool.requests.map(row => row.lent).reduce((a, b) => a + b)).toBe(23);
+    } finally { vi.useRealTimers(); }
+  });
+
+  it('asks no more of an account in an hour than Lime answers, and borrows for a group someone looks at past it', async () => {
+    const a = await fixture('-a'), b = await fixture('-b');
+    vi.useFakeTimers(); vi.setSystemTime(initialTime);
+    try {
+      const calls: { by: string; at: number }[] = [];
+      const pool = new LimeAccountPool([{ id: 'a', sessionPath: a.sessionPath }, { id: 'b', sessionPath: b.sessionPath }],
+        { intervalMs: LIME_QUERY_INTERVAL_MS, transport: async (_path, headers) => {
+          calls.push({ by: headers['X-Device-Token'] === a.seed.deviceToken ? 'a' : 'b', at: Date.now() });
+          return response(map());
+        } });
+      const candidates = Array.from({ length: 100 }, (_, i) => ({ ...system, id: `lime_test_${i}`, limeMapTiles: sixteenViews }));
+      const opened = candidates.find(s => pool.accountFor(s.id).id === 'a')!;
+      // A group watched for two hours, its sixteen views read again as each read ends: 960 an hour, were there turns.
+      const end = Date.now() + 2 * 60 * 60_000;
+      let reading = true;
+      void (async () => { while (Date.now() < end) await withinCollection(looking, () => pool.collect(opened)); reading = false; })();
+      for (let i = 0; i < 24 * 8; i++) await vi.advanceTimersByTimeAsync(60_000);
+      expect(reading).toBe(false);
+      for (const by of ['a', 'b']) {
+        const at = calls.filter(call => call.by === by).map(call => call.at);
+        const most = Math.max(...at.map(end => at.filter(time => time > end - LIME_HOUR.ms && time <= end).length));
+        expect(most).toBeGreaterThan(200);
+        expect(most).toBeLessThanOrEqual(LIME_HOUR.requests - LIME_HOUR.opening!);
+      }
+    } finally { vi.useRealTimers(); }
+  });
+
+  it('borrows from the account that has asked least in the hour, of those that can start a call at once', async () => {
+    const [a, b, c] = await Promise.all(['-a', '-b', '-c'].map(fixture));
+    vi.useFakeTimers(); vi.setSystemTime(initialTime);
+    try {
+      const pool = new LimeAccountPool([{ id: 'a', sessionPath: a.sessionPath }, { id: 'b', sessionPath: b.sessionPath }, { id: 'c', sessionPath: c.sessionPath }],
+        { intervalMs: LIME_QUERY_INTERVAL_MS, transport: async () => response(map()) });
+      const candidates = Array.from({ length: 100 }, (_, i) => ({ ...system, id: `lime_test_${i}`, limeMapTiles: sixteenViews }));
+      const of = (id: string) => candidates.find(s => pool.accountFor(s.id).id === id)!;
+      await vi.advanceTimersByTimeAsync(60_000);
+      // b reads a group of its own, five calls ahead of c, and its minute is over when a's group borrows.
+      await withinCollection(looking, () => pool.collect({ ...of('b'), limeMapTiles: sixteenViews.slice(0, 5) }));
+      await vi.advanceTimersByTimeAsync(60_000);
+      await withinCollection(looking, () => pool.collect({ ...of('a'), limeMapTiles: sixteenViews.slice(0, 14) }));
+      expect(pool.requests.map(row => [row.account, row.status, row.lent])).toEqual([['a', 11, 0], ['b', 5, 0], ['c', 3, 3]]);
     } finally { vi.useRealTimers(); }
   });
 

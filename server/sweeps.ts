@@ -49,7 +49,7 @@ export interface PaceOptions {
   /**
    * Budgets over spans longer than the minute, which the client's own earlier requests count against
    * (`remember`): no first minute at the old spacing, then, as the client that remembers them waits
-   * for the one it replaces to stop.
+   * for the one it replaces to stop; one that does not says what to count for them (PaceSpan.spent).
    */
   spans?: readonly PaceSpan[];
   /**
@@ -73,7 +73,16 @@ export interface PaceOptions {
 }
 
 /** No more than `requests` start in any `ms`, and an idle sweep's only while fewer than `idle` have. */
-export interface PaceSpan { ms: number; requests: number; idle: number }
+export interface PaceSpan {
+  ms: number; requests: number; idle: number;
+  /** Of its `requests`, those kept for an opening request (PaceOptions.opening), when not as many as the minute's. */
+  opening?: number;
+  /**
+   * How many count as started before the client did, evenly over the span up to its last minute, for a client that does
+   * not know what the one it replaces sent (`remember`): it keeps the old spacing through its first minute too.
+   */
+  spent?: number;
+}
 
 /**
  * No more than `requests` start in any `ms`, counted across the pacers that share it (PaceOptions.gate): a
@@ -181,10 +190,15 @@ export class Pacer {
     if (options.opening !== undefined) this.opening = Math.max(0, Math.min(options.opening, this.perWindow - 1));
     this.spans = intervalMs > 0 ? options.spans ?? [] : [];
     this.keepMs = Math.max(PACE_WINDOW_MS, ...this.spans.map(span => span.ms));
-    if (this.perWindow === Infinity || this.spans.length) return;
+    const spent = this.spans.filter(span => span.spent);
+    if (this.perWindow === Infinity || (this.spans.length && !spent.length)) return;
     // As if the minute before it starts had been spent at one request every intervalMs, on the turns not kept for
     // an opening request: the others keep the old spacing through the minute, and an opening one need not.
     const from = Math.max(startAt, now());
+    for (const { ms, spent: count = 0 } of spent) {
+      for (let i = 0; i < count; i++) this.started.push(from - ms + i * (ms - PACE_WINDOW_MS) / count);
+    }
+    this.started.sort((a, b) => a - b);
     for (let i = 0; i < this.perWindow - (this.opening ?? 0); i++) this.started.push(from - PACE_WINDOW_MS + i * intervalMs);
   }
 
@@ -192,6 +206,12 @@ export class Pacer {
   history(): number[] {
     this.forget(this.now());
     return [...this.started];
+  }
+
+  /** How many of its requests of the longest span count now. */
+  asked(): number {
+    this.forget(this.now());
+    return this.started.length;
   }
 
   /**
@@ -243,8 +263,7 @@ export class Pacer {
   /**
    * When a request someone is looking at, asked for now, would start: after those someone is looking
    * at already waiting here, each taking the next turn the minute's budget frees. An estimate, to choose
-   * between clients (LimeAccountPool): a turn kept for an idle sweep (routineEvery), or the budgets of
-   * longer spans (`spans`), can make it later. The current collection's opening request (PaceOptions.opening)
+   * between clients (LimeAccountPool): a turn kept for an idle sweep (routineEvery) can make it later. The current collection's opening request (PaceOptions.opening)
    * comes after the opening ones alone and may take the turns kept for it, the gate's too; its others after
    * those someone waits on with nothing shown.
    */
@@ -260,6 +279,11 @@ export class Pacer {
       const minute = this.started.filter(start => start > now - PACE_WINDOW_MS).slice(-limit);
       const turns = [...Array<number>(limit - minute.length).fill(now), ...minute.map(start => start + PACE_WINDOW_MS)];
       at = turns[ahead % limit] + Math.floor(ahead / limit) * PACE_WINDOW_MS;
+      // Those ahead take turns of the longer spans too.
+      for (const span of this.spans) {
+        const left = Math.max(1, span.requests - (opening ? 0 : this.keptOf(span)) - ahead);
+        if (this.started.length >= left) at = Math.max(at, this.started[this.started.length - left] + span.ms);
+      }
     }
     const spacing = this.spaced ? this.lastSpaced + this.intervalMs * (ahead + 1) : -Infinity;
     return Math.max(this.heldUntil, at, spacing, this.gate?.free(now, opening) ?? -Infinity);
@@ -285,14 +309,21 @@ export class Pacer {
    */
   private ownStart(now: number, urgent: boolean, opening = false): number {
     this.forget(now);
-    const kept = opening ? 0 : this.opening ?? 0;
-    // Once the limit-th latest start is a span old, fewer than limit have started within it.
-    const free = (limit: number, ms: number) => limit < 1 ? Infinity
-      : this.started.length < limit ? now : this.started[this.started.length - limit] + ms;
-    const spans = this.spans.map(span => free(urgent ? span.requests - kept : Math.min(span.idle, span.requests - kept), span.ms));
+    const spans = this.spans.map(span => {
+      const limit = span.requests - (opening ? 0 : this.keptOf(span));
+      return this.free(now, urgent ? limit : Math.min(span.idle, limit), span.ms);
+    });
     const spacing = urgent && !this.spaced ? -Infinity : this.lastSpaced + this.intervalMs;
-    return Math.max(this.heldUntil, free(this.perWindow - kept, PACE_WINDOW_MS), spacing, ...spans);
+    return Math.max(this.heldUntil, this.free(now, this.perWindow - (opening ? 0 : this.opening ?? 0), PACE_WINDOW_MS), spacing, ...spans);
   }
+
+  /** When fewer than `limit` have started within `ms`: once the limit-th latest start is that old. */
+  private free(now: number, limit: number, ms: number): number {
+    return limit < 1 ? Infinity : this.started.length < limit ? now : this.started[this.started.length - limit] + ms;
+  }
+
+  /** A span's turns kept for an opening request. */
+  private keptOf(span: PaceSpan): number { return span.opening ?? this.opening ?? 0; }
 
   private forget(now: number): void {
     while (this.started.length && this.started[0] <= now - this.keepMs) this.started.shift();
@@ -301,7 +332,7 @@ export class Pacer {
   private release(): void {
     while (this.timer === undefined && this.waiting.length) {
       const now = this.now();
-      const { index, idleWaits } = this.next();
+      const { index, idleWaits } = this.next(now);
       const waiter = this.waiting[index];
       const own = this.ownStart(now, waiter.urgent, waiter.rank === 0), shared = this.gate?.free(now, waiter.rank === 0) ?? -Infinity;
       const start = Math.max(own, shared);
@@ -323,14 +354,16 @@ export class Pacer {
 
   /**
    * The first in line, but the idle sweep that began first when its turn is kept for it, unless an opening
-   * request waits, which the turns kept for it let start when no other may.
+   * request waits, which the turns kept for it let start when no other may, or a longer span has no turn left for
+   * an idle sweep, which those someone is looking at then need not wait for.
    */
-  private next(): { index: number; idleWaits: boolean } {
+  private next(now: number): { index: number; idleWaits: boolean } {
     let oldest = -1;
     this.waiting.forEach((waiter, index) => {
       if (!waiter.urgent && (oldest < 0 || waiter.began < this.waiting[oldest].began)) oldest = index;
     });
-    const kept = oldest >= 0 && this.urgentTurns >= this.routineEvery - 1 && this.waiting[0].rank > 0;
+    const kept = oldest >= 0 && this.urgentTurns >= this.routineEvery - 1 && this.waiting[0].rank > 0 &&
+      this.spans.every(span => this.free(now, Math.min(span.idle, span.requests - this.keptOf(span)), span.ms) <= now);
     return { index: kept ? oldest : 0, idleWaits: oldest >= 0 };
   }
 }

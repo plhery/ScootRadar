@@ -215,6 +215,45 @@ describe('Pacer', () => {
     expect(pacer.history()).toEqual(before);
   });
 
+  it('tells that turn by the longer spans too, after those already waiting, so that another client is asked instead', () => {
+    const pacer = new Pacer(30_000, Date.now, 0, Infinity, spans);
+    // The hour's 120, twenty seconds apart from 55 minutes ago: the next may start as the oldest is an hour old.
+    pacer.remember(Array.from({ length: 120 }, (_, i) => T0 - 55 * MINUTE + i * 20_000));
+    expect(pacer.urgentStartAt()).toBe(T0 + 5 * MINUTE);
+    const looked = collection({ urgent: () => true });
+    for (let i = 0; i < 3; i++) void withinCollection(looked, () => pacer.turn());
+    expect(pacer.urgentStartAt()).toBe(T0 + 6 * MINUTE);
+  });
+
+  it('does not make those someone is looking at wait for an idle sweep whose share of the hour is spent', async () => {
+    const hour: PaceOptions = { spans: [{ ms: 60 * MINUTE, requests: 120, idle: 90 }] };
+    const pacer = new Pacer(5_000, Date.now, 0, 3, hour);
+    pacer.remember(Array.from({ length: 90 }, (_, i) => T0 - 55 * MINUTE + i * 20_000));
+    const turns: string[] = [];
+    void withinCollection(collection(), () => pacer.turn()).then(() => turns.push(`idle ${(Date.now() - T0) / 1000}`));
+    const looked = collection({ urgent: () => true });
+    for (let i = 1; i <= 6; i++) void withinCollection(looked, () => pacer.turn()).then(() => turns.push(`looked${i} ${(Date.now() - T0) / 1000}`));
+    await vi.advanceTimersByTimeAsync(10 * MINUTE);
+    // The seventh-oldest of the hour is an hour old at seven minutes.
+    expect(turns).toEqual(['looked1 0', 'looked2 0', 'looked3 0', 'looked4 0', 'looked5 0', 'looked6 0', 'idle 420']);
+  });
+
+  it('counts as spent what a client that does not remember is told to, over the span, and keeps more of it for an opening', async () => {
+    const pacer = new Pacer(5_000, Date.now, 0, Infinity, { opening: 1, spans: [{ ms: 60 * MINUTE, requests: 70, idle: 40, opening: 10, spent: 30 }] });
+    // Eleven at the old spacing of the minute before, and thirty in the 59 before it, the first an hour old by now.
+    expect(pacer.history()).toHaveLength(40);
+    await vi.advanceTimersByTimeAsync(MINUTE);
+    const looked = collection({ urgent: () => true, cold: () => false });
+    const at: number[] = [];
+    for (let i = 0; i < 40; i++) void withinCollection(looked, () => pacer.turn()).then(() => at.push((Date.now() - T0) / 1000));
+    await vi.advanceTimersByTimeAsync(4 * MINUTE);
+    // Sixty of the hour's seventy: twenty are left, eleven of them at once, and one more as the next of the thirty is an hour old.
+    expect(at.filter(time => time <= 120)).toHaveLength(11 + 10);
+    void withinCollection(collection({ urgent: () => true, cold: () => true }), () => pacer.turn()).then(() => at.push(-1));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(at.at(-1)).toBe(-1);
+  });
+
   it('keeps an idle sweep\'s spacing after the last request the client it replaces made', async () => {
     const pacer = new Pacer(30_000, Date.now, 0, Infinity, spans);
     pacer.remember([T0 - 10_000]);

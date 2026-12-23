@@ -13,7 +13,7 @@ import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterF
 import { systemServesPoint } from '../src/lib/townOutlines';
 import type { MapBounds, Vehicle } from '../src/lib/types';
 import type { BikeType } from '../src/lib/vehicleKinds';
-import { type CollectionScope, currentCollection, PaceGate, Pacer, SweepProgress, takeNearest } from './sweeps';
+import { type CollectionScope, currentCollection, PaceGate, Pacer, type PaceSpan, SweepProgress, takeNearest } from './sweeps';
 
 const ORIGIN = 'https://web-production.lime.bike';
 const RETRY_MS = 60_000;
@@ -53,6 +53,21 @@ export const LIME_ADDRESS_WINDOW_MS = 10_000;
  */
 export const LIME_OPENING_CALLS = 1;
 export const LIME_ADDRESS_OPENING_CALLS = 5;
+/**
+ * What an account may ask in any hour, whatever its minutes leave: Lime refuses one that asks more. From 16 to 22
+ * December 2026 it answered 429, with a Retry-After of 0, to 0.02% of the 264,000 calls of accounts that had made
+ * fewer than 240 in the hour before, 0.3% from 240 to 260, 1% to 280, 2% to 300 and near 4% past that; the calls of
+ * its last ten minutes told less (docs/lime-app-map.md, "An account's hour"). Twelve a minute, all it was held to
+ * until then, is 720 an hour: 202 calls were refused on 22 December, each cooling its account for a minute, and 12
+ * of the Swiss standby's groups were gone from the map for 24 minutes to an hour.
+ * An account that has spent its hour borrows from the others as one that has spent its minute does
+ * (LimeAccountPool). The 18 make 4,320 an hour so; the busiest hour of that week asked 4,934.
+ *
+ * Twenty more are for the first view of a group opened with nothing shown, sixty are left by the idle sweeps, and a
+ * cache that starts counts a hundred as asked by the one it replaces, whose own it does not know: an account's
+ * median hour had 86.
+ */
+export const LIME_HOUR: PaceSpan = { ms: 60 * 60_000, requests: 260, opening: 20, idle: 180, spent: 100 };
 /**
  * The kinds a map view asks for with bikes (docs/bikes-beta.md): scooters and e-bikes, in the same call, so that a
  * view costs no more than one of scooters alone where it holds fewer than PIN_LIMIT pins of both. On 30 November
@@ -170,7 +185,7 @@ export class LimeClient {
       join(dirname(process.env.SCOOTER_SNAPSHOT_PATH ?? '/data/scooters.json'), 'lime-session.json');
     this.now = options.now ?? Date.now;
     this.pace = new Pacer(options.intervalMs ?? LIME_QUERY_INTERVAL_MS, this.now, 0, LIME_ROUTINE_EVERY,
-      { gate: options.gate, opening: LIME_OPENING_CALLS, firstAsked: options.firstAsked });
+      { gate: options.gate, opening: LIME_OPENING_CALLS, spans: [LIME_HOUR], firstAsked: options.firstAsked });
     this.transport = options.transport ?? transport;
   }
   private async load(): Promise<Session> {
@@ -280,6 +295,8 @@ export class LimeClient {
   }
   /** When a call for a town someone is looking at, asked for now, would start (Pacer.urgentStartAt). */
   urgentStartAt(): number { return this.pace.urgentStartAt(); }
+  /** How many calls it has made in the last hour (LIME_HOUR). */
+  asked(): number { return this.pace.asked(); }
   /**
    * A view's scooters, and its e-bikes with `bikes`; lent when this account reads it for another account's group
    * (LimeAccountPool.pins).
@@ -635,7 +652,9 @@ export class LimeAccountPool {
   /**
    * A view of a group, through its own account, or for a group someone is looking at, through the account
    * that can start the call soonest: its own on a tie, else one not cooling down after a 429 or a refused
-   * login. Each account's pacer still holds it to twelve calls in any 60 seconds, whosever the calls, and
+   * login, and of several the one that has asked least in the hour. Until 23 December 2026 it was the first of
+   * them by its name: lime10 made more than half its calls for others, and took 87 of the 202 refusals of the 22nd.
+   * Each account's pacer still holds it to twelve calls in any 60 seconds and to LIME_HOUR, whosever the calls, and
    * all of them together to the address's fifty in any ten seconds (LIME_ADDRESS_CALLS). A
    * group's calls waited for its own account's minute while others had theirs to spare: on 9 and 10
    * November 2026 a Lime group someone opened started in 0.8 seconds (median) and showed its first scooters
@@ -645,11 +664,12 @@ export class LimeAccountPool {
   private pins(home: string, bounds: MapBounds, bikes: boolean): Promise<unknown> {
     const own = this.clients.get(home)!;
     if (this.clients.size < 2 || !currentCollection()?.urgent() || !own.ready()) return this.call(home, bounds, false, bikes);
-    let lender: string | undefined, soonest = own.urgentStartAt();
+    let lender: string | undefined, soonest = own.urgentStartAt(), asked = 0;
     for (const [id, client] of this.clients) {
       if (id === home || !client.ready()) continue;
       const at = client.urgentStartAt();
-      if (at < soonest) { lender = id; soonest = at; }
+      if (at > soonest || (at === soonest && (lender === undefined || client.asked() >= asked))) continue;
+      lender = id; soonest = at; asked = client.asked();
     }
     if (lender === undefined) return this.call(home, bounds, false, bikes);
     return this.call(lender, bounds, true, bikes);
