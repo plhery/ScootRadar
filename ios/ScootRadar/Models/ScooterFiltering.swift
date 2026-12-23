@@ -163,7 +163,7 @@ enum ScooterFiltering {
             bikes: String(localized: "Show %lld bikes"),
             vehicles: String(localized: "Show %lld vehicles")
         )
-        return String(format: format, locale: .current, Int64(count))
+        return String(format: format, locale: ScooterLanguage.current.locale, Int64(count))
     }
 }
 
@@ -576,6 +576,6 @@ struct ScooterFilterSummary: Equatable, Sendable {
     /// "Show all 26", or "Show all" when the count is unknown. The button resets the filters.
     var showAllTitle: String {
         guard let hiddenCount, hiddenCount > 0 else { return String(localized: "Show all") }
-        return String(format: String(localized: "Show all %lld"), locale: .current, Int64(hiddenCount))
+        return String(format: String(localized: "Show all %lld"), locale: ScooterLanguage.current.locale, Int64(hiddenCount))
     }
 }

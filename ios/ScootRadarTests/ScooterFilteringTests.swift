@@ -1283,6 +1283,29 @@ extension ScooterFilteringTests {
         XCTAssertEqual(ScooterFiltering.showResultsTitle(count: 0), String(localized: "Show 0 scooters"))
     }
 
+    /// A language chosen in the app's settings writes its own digits: "Mostra 1288 monopattini", never the
+    /// "1,288" of the language the app was opened in.
+    func testTheCountsAreWrittenAsTheLanguageShownWritesThem() {
+        defer { ScooterLanguage.current = .atLaunch }
+        for language in ScooterLanguage.allCases {
+            ScooterLanguage.current = language
+            let count = String(format: "%lld", locale: language.locale, Int64(1_288))
+            for kinds in [ScooterVehicleChoice.scooters, .bikes, .both] {
+                let title = ScooterFiltering.showResultsTitle(count: 1_288, kinds: kinds)
+                XCTAssertTrue(title.contains(count), title)
+            }
+            let summary = ScooterFilterSummary(hiddenCount: 1_288, providers: [])
+            XCTAssertTrue(summary.title.contains(count), summary.title)
+            XCTAssertTrue(summary.showAllTitle.contains(count), summary.showAllTitle)
+        }
+        // Two that write them another way, or the test would prove nothing. Most follow the region of the iPhone,
+        // "1'288" in Switzerland in French as in English; Italian has no mark below 10,000 in any.
+        XCTAssertNotEqual(
+            String(format: "%lld", locale: ScooterLanguage.it.locale, Int64(1_288)),
+            String(format: "%lld", locale: ScooterLanguage.en.locale, Int64(1_288))
+        )
+    }
+
     func testFilterSummaryDescribesTheActiveFilters() {
         let both = ScooterFilterSummary(hiddenCount: 26, providers: [.lime], minimumRange: 6_000)
 
