@@ -354,6 +354,8 @@ export function mergeCities(systems: readonly RegionalScooterSystem[], regions: 
 export const REGIONAL_SCOOTER_CITIES = mergeCities(REGIONAL_SCOOTER_SYSTEMS.filter(system => system.country !== 'CH'));
 // The scooter towns, Switzerland's areas among them, which a town of bikes alone is none of.
 const SCOOTER_CITY_IDS = new Set([...swissAreas.map(area => area.id), ...REGIONAL_SCOOTER_CITIES.map(city => city.id)]);
+/** Every town the areas of the bike systems name, those with scooters too, as Vilnius: its bounds and pauses are its bikes'. */
+export const BIKE_AREA_TOWNS = mergeCities(REGIONAL_BIKE_SYSTEMS);
 /**
  * The towns of bikes alone: those the areas of the bike systems (bikesOnly) name and no scooter system does, as
  * Paris, where Dott and Voi have e-bikes and no scooter (bikesOnlyProblem in scripts/country-catalog.mjs). They
@@ -363,7 +365,6 @@ const SCOOTER_CITY_IDS = new Set([...swissAreas.map(area => area.id), ...REGIONA
  * that gets scooters is theirs. Switzerland's are PubliBike's station bikes' (velospotStations), as Fribourg: those
  * in or beside one of its areas are that area's, by its name.
  */
-const BIKE_AREA_TOWNS = mergeCities(REGIONAL_BIKE_SYSTEMS);
 export const REGIONAL_BIKE_CITIES: RegionalScooterCity[] = BIKE_AREA_TOWNS.filter(city => !SCOOTER_CITY_IDS.has(city.id));
 /**
  * The bounds of a scooter town for its bikes, where its bike areas reach past its scooters' bounds, as Lime's e-bike

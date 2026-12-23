@@ -48,6 +48,32 @@ it('collects no parking for a skipped feed and drops the parking it had', async 
   expect(published[0]).toMatchObject({ skipped: true, parking: undefined });
 });
 
+it('reads no parking of a feed on its seasonal break until it lists vehicles again', async () => {
+  const warning = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+  const now = Date.now();
+  const bounds = { south: 63.3, west: 10.2, north: 63.5, east: 10.6 };
+  const scooter = { provider: 'dott', vehicle_id: 'n:s1', lat: 63.43, lng: 10.39, battery: 80, range_m: null, distance_m: null, deep_link: null };
+  const definition = { id: 'norway:dott_no_trondheim', provider: 'dott' as const, source: 'norway' as const, host: 'test', coverage: [bounds] };
+  let record: FeedSnapshot | undefined = { ...definition, vehicles: [scooter], observedAt: now - 60_000, attemptedAt: now - 60_000,
+    failed: false, skipped: false, stale: false, parking: { locations: [], observedAt: now - 60_000, stale: false } };
+  let parkingRequests = 0;
+  const collect = (read: () => Promise<{ vehicles: typeof scooter[]; observedAt: number; stale: boolean }>, paused = true) =>
+    collectSnapshotFeed({ ...definition, collect: read }, record, published => { record = published; }, async () => {
+      parkingRequests++;
+      return { locations: [], observedAt: now, stale: false };
+    }, paused);
+  await collect(async () => { throw new Error('GBFS request failed with HTTP 404'); });
+  expect([parkingRequests, record.failed, record.parking]).toEqual([0, true, undefined]);
+  await collect(async () => ({ vehicles: [], observedAt: now, stale: false }));
+  expect([parkingRequests, record.failed, record.parking]).toEqual([0, false, undefined]);
+  // Its operator back early, and one that fails outside a break.
+  await collect(async () => ({ vehicles: [scooter], observedAt: now, stale: false }));
+  expect([parkingRequests, record.parking?.stale]).toEqual([1, false]);
+  await collect(async () => { throw new Error('GBFS request failed with HTTP 404'); }, false);
+  expect([parkingRequests, record.failed]).toEqual([2, true]);
+  warning.mockRestore();
+});
+
 it('keeps a region closed for the season closed through a failed collection', async () => {
   const now = Date.now();
   const bounds = { south: 51.0, west: 71.2, north: 51.3, east: 71.7 };

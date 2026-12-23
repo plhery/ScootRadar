@@ -67,7 +67,7 @@ export async function collectSnapshotFeed(
       // Stations that could not be read are none until the next read, which shows their bikes as free ones (fetchBikeStations):
       // the last read's, kept, said "0 bikes" at every one, over the bikes themselves. A paused feed's are none.
       ...(!result.skipped && result.stations ? { stations: result.stations } : {}),
-      parking: result.skipped ? undefined : old?.parking };
+      parking: result.skipped || (paused && !result.vehicles.length) ? undefined : old?.parking };
   } catch (error) {
     record = { ...base, vehicles: old?.vehicles ?? [], observedAt: old?.observedAt ?? 0,
       attemptedAt: Date.now(), collectedAt: old?.collectedAt, stale: true, failed: true, skipped: false,
@@ -77,14 +77,16 @@ export async function collectSnapshotFeed(
       ...(old?.seasonOver ? { seasonOver: true, ...(old.seasonOverSince !== undefined ? { seasonOverSince: old.seasonOverSince } : {}) } : {}),
       ...(old?.kinds ? { kinds: old.kinds } : {}),
       ...(old?.keptBikes ? { keptBikes: old.keptBikes } : {}), ...(old?.stations ? { stations: old.stations } : {}),
-      parking: old?.parking };
+      parking: paused ? undefined : old?.parking };
     if (!paused || !old?.failed) console.warn(JSON.stringify({ event: 'snapshot_feed_failed', feed: definition.id,
       error: error instanceof Error ? error.message : String(error), ...statusAge(error), ...limeAccount(error),
       ...(paused ? { paused: true } : {}) }));
   }
   publish(record);
-  // A skipped feed, as a region its operator has paused, has no parking either.
-  if (!collectParking || record.skipped) return;
+  // A skipped feed, as a region its operator has paused, has no parking either. Nor has one on its seasonal break that
+  // fails or lists nothing: Dott took Trondheim's and Stjørdal's parking file down with their scooters in November 2026,
+  // and each read of it for a map opened there failed. Back early, with scooters listed, its parking is read again.
+  if (!collectParking || record.skipped || (paused && (record.failed || !record.vehicles.length))) return;
   try {
     record = { ...record, parking: await collectParking() };
   } catch (error) {

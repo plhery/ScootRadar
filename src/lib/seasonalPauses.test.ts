@@ -49,8 +49,8 @@ vi.mock('@/generated/countries', async importOriginal => {
   };
 });
 
-const { REGIONAL_SCOOTER_CITIES } = await import('@/lib/regionalScooterSystems');
-const { activeSeasonalPause, feedPaused, pauseHolds, pausesReturn, providersOnBreak } = await import('@/lib/seasonalPauses');
+const { BIKE_AREA_TOWNS, REGIONAL_SCOOTER_CITIES, REGIONAL_SCOOTER_SYSTEMS } = await import('@/lib/regionalScooterSystems');
+const { activeBikePause, activeSeasonalPause, seasonAt, feedPaused, pauseHolds, pausesReturn, providersOnBreak } = await import('@/lib/seasonalPauses');
 const { feedCurfewEnds, feedCurfewed } = await import('@/lib/feedCurfews');
 const { onBreakIn, querySnapshot } = await import('@/lib/scooterSnapshots');
 const { dockModel } = await import('@/lib/dockModel');
@@ -296,6 +296,61 @@ describe('a city with a winter pause', () => {
     expect(say('pt')).toBe('Pausa sazonal em Skien: a partir de 15 de dezembro, até as ruas estarem livres de neve e gelo');
     expect(say('es')).toBe('Pausa de temporada en Skien: desde el 15 de diciembre hasta que las calles estén libres de nieve y hielo');
     expect(say('is')).toBe('Skien: árstíðabundið hlé frá 15. desember þar til göturnar verða auðar');
+  });
+
+  it('says bikes where the bike shares are closed for the winter and no other app rents any, until a bike is in view', () => {
+    const at = (name: string) => BIKE_AREA_TOWNS.find(city => city.city === name)!.center;
+    const bikes = new Set(['bike'] as const), both = new Set(['scooter', 'bike'] as const);
+    const january = Date.parse('2027-01-20T12:00:00Z');
+    expect(seasonAt(at('Vilnius'), january, undefined, bikes)).toEqual({ city: 'Vilnius', month: 4, bikes: true });
+    // Its scooters run all year: nothing to say without bikes alone chosen.
+    expect(seasonAt(at('Vilnius'), january)).toBeNull();
+    expect(seasonAt(at('Vilnius'), january, undefined, both)).toBeNull();
+    // The scooters are away too, and their season goes first with both.
+    expect(seasonAt(at('Trondheim'), january, undefined, bikes)).toEqual({ city: 'Trondheim', spring: true, bikes: true });
+    expect(seasonAt(at('Trondheim'), january, undefined, both)).toEqual({ city: 'Trondheim', month: 3 });
+    // A town of bikes alone.
+    for (const kinds of [bikes, both]) {
+      expect(seasonAt(at('Frýdek-Místek'), january, undefined, kinds)).toEqual({ city: 'Frýdek-Místek', month: 3, bikes: true });
+    }
+    expect(seasonAt(at('Frýdek-Místek'), january)).toBeNull();
+    expect(seasonAt(at('Frýdek-Místek'), JULY, undefined, bikes)).toBeNull();
+    // Others rent bikes all winter in Helsinki, as an app of scooters would in Vilnius.
+    expect(seasonAt(at('Helsinki'), january, undefined, bikes)).toBeNull();
+    expect(activeBikePause(at('Vilnius'), january, REGIONAL_SCOOTER_SYSTEMS)).toBeNull();
+    expect(activeBikePause(null, january)).toBeNull();
+
+    const input: DockInput = {
+      count: 0, originInViewport: false, nearest: null, loading: null, failure: null, outOfDate: false, hasData: true,
+      meta: { generatedAt: new Date(january).toISOString(), partial: false, stale: false, failedSources: [], sources: {},
+        truncated: false, totalVehicles: 0, mode: 'vehicles', zoom: 14 },
+      lastUpdated: january - 30_000, now: january, representedCount: 0, viewportProviders: ['trondheim_bysykkel'],
+      viewportCenter: at('Trondheim'), providerCounts: {}, providersInView: new Set(), enabledProviders: new Set(['trondheim_bysykkel']),
+      unfilteredCount: 0, vehicles: 'bike', seasonalPause: (point, now, seasonOver) => seasonAt(point, now, seasonOver, bikes),
+    };
+    const season = (changes: Partial<DockInput>) => {
+      const model = dockModel({ ...input, ...changes });
+      if (model.kind !== 'summary') throw new Error(`Expected the summary, got ${model.kind}`);
+      return model.notices.filter(entry => entry.kind === 'season').map(entry => entry.text);
+    };
+    const [spring] = season({});
+    const [april] = season({ viewportCenter: at('Vilnius'), viewportProviders: ['cyclocity_vilnius'] });
+    expect([spring.key, april.key]).toEqual(['dock.seasonUntilSpring.bike', 'dock.season.bike']);
+    expect(season({ count: 1, unfilteredCount: 1, providerCounts: { trondheim_bysykkel: 1 }, bikesInView: 1,
+      providersInView: new Set(['trondheim_bysykkel']) })).toEqual([]);
+    const say = (text: typeof spring, locale: AppLocale) => formatUiText(text, { locale,
+      t: (key, values) => translate(locale, key, values), formatNumber: String });
+    expect((['en', 'de', 'fr', 'it', 'nb', 'nl', 'pt', 'es', 'is'] as const).map(locale => [say(spring, locale), say(april, locale)])).toEqual([
+      ['Off season in Trondheim: bikes are back in spring', 'Off season in Vilnius: bikes are back in April'],
+      ['Saisonpause in Trondheim: Bikes wieder im Frühling', 'Saisonpause in Vilnius: Bikes wieder im April'],
+      ['Pause saisonnière à Trondheim\u00a0: retour des vélos au printemps', 'Pause saisonnière à Vilnius\u00a0: retour des vélos en avril'],
+      ['Pausa stagionale a Trondheim: bici di nuovo in primavera', 'Pausa stagionale a Vilnius: bici di nuovo in aprile'],
+      ['Trondheim: sesongpause, syklene er tilbake til våren', 'Vilnius: sesongpause, sykler igjen i april'],
+      ['Seizoenspauze in Trondheim: deelfietsen terug in het voorjaar', 'Seizoenspauze in Vilnius: deelfietsen terug in april'],
+      ['Pausa sazonal em Trondheim: bicicletas de volta na primavera', 'Pausa sazonal em Vilnius: bicicletas de volta em abril'],
+      ['Pausa de temporada en Trondheim: las bicis vuelven en primavera', 'Pausa de temporada en Vilnius: las bicis vuelven en abril'],
+      ['Trondheim: árstíðabundið hlé, hjólin koma aftur í vor', 'Vilnius: árstíðabundið hlé, hjólin koma aftur í apríl'],
+    ]);
   });
 });
 

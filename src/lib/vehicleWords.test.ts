@@ -6,6 +6,8 @@ import { vehicleNameKey, vehicleText, vehicleWord } from '@/lib/vehicleWords';
 const placeholders = (sentence: string) => [...sentence.matchAll(/\{(\w+)\}/g)].map(match => match[1]).sort();
 // What is said of one bike, by what it is ("Lime bike", its card), not another mode's words for a scooter's sentence.
 const BIKE_NAMES = new Set(['marker.bike', 'card.kind.bike', 'card.close.bike']);
+// Said of the scooters' season or of the bikes', never of the two at once: Both has no sentence of its own (dockModel.ts).
+const ONE_KIND = new Set(['dock.season.bike', 'dock.seasonUntilSpring.bike']);
 
 describe('the words of what the map shows', () => {
   it('are the sentence for bikes, or for both, where there is one, and the scooters\' sentence elsewhere', () => {
@@ -56,7 +58,7 @@ describe('the words of what the map shows', () => {
     for (const [key, base] of worded) {
       expect(isTranslationKey(base), base).toBe(true);
       const other = key.endsWith('.bike') ? `${base}.vehicle` : `${base}.bike`;
-      expect(isTranslationKey(other), other).toBe(true);
+      expect(isTranslationKey(other), other).toBe(!ONE_KIND.has(key));
       for (const locale of SUPPORTED_LOCALES) {
         const sentence = translate(locale, key as TranslationKey);
         expect(sentence, `${locale} ${key}`).not.toBe('');

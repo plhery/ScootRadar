@@ -569,13 +569,14 @@ const knownInView = (input: Pick<DockInput, 'unfilteredCount' | 'providerCounts'
  * The season the dock tells, of the town in the middle of the view; null where it tells none. A pause until the streets
  * are clear, or until spring, has no end to wait for: it gives way once scooters are in view. So does a town whose
  * operators have closed its season, as they say when it opens again, and one beside a town that has scooters, whose
- * they may be. Bikes in view, with Both, say nothing of the scooters.
+ * they may be. Bikes in view, with Both, say nothing of the scooters. The season of a town's bikes gives way to any bike.
  * Not while a provider ScootRadar no longer shows, or doesn't show yet, runs in the view: it may run through the
  * season (Ryde in Jyväskylä).
  */
 function seasonHere(input: DockInput): ActiveSeasonalPause | null {
   if (unsupportedHere(input).length > 0 || notYetHere(input).length > 0) return null;
   const season = input.seasonalPause?.(input.viewportCenter, input.now, new Set(input.meta?.seasonOver)) ?? null;
+  if (season?.bikes) return knownInView(input) > 0 ? null : season;
   if (!season || ('month' in season && !season.besideOpen)) return season;
   return knownInView(input) > (input.bikesInView ?? 0) ? null : season;
 }
@@ -591,11 +592,12 @@ function dockNotices(input: DockInput, health: ProviderHealth): DockNotice[] {
   // Its operators may list nothing or stop answering: they are not named as down (scooterSnapshots.ts).
   const season = seasonHere(input);
   if (season) {
-    notices.push({ kind: 'season', text: 'month' in season
+    const text: UiText = 'month' in season
       ? { key: 'dock.season', values: { city: season.city }, month: season.month }
       : 'from' in season
         ? { key: 'dock.seasonUntilClear', values: { city: season.city }, date: season.from }
-        : { key: 'spring' in season ? 'dock.seasonUntilSpring' : 'dock.seasonOver', values: { city: season.city } } });
+        : { key: 'spring' in season ? 'dock.seasonUntilSpring' : 'dock.seasonOver', values: { city: season.city } };
+    notices.push({ kind: 'season', text: season.bikes ? vehicleText(text, 'bike') : text });
   }
   const providers = providersDownNotice(health);
   if (providers) notices.push({ kind: 'providers', text: providers });

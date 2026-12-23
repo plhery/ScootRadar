@@ -1,10 +1,12 @@
 import type { ProviderBreak } from '@/generated/scooterApi';
+import { appRentsBikes } from '@/lib/catalogCoverage';
 import { SWISS_SCOOTER_AREAS } from '@/lib/feedCoverage';
 import { boundsContainPoint, haversineM } from '@/lib/geo';
 import {
-  REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_CITIES, REGIONAL_SCOOTER_SYSTEMS, regionalCityId, regionalSource, serviceAreas,
+  BIKE_AREA_TOWNS, REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_CITIES, REGIONAL_SCOOTER_SYSTEMS, regionalCityId, regionalSource, serviceAreas,
   type RegionalScooterCity, type RegionalScooterSystem,
 } from '@/lib/regionalScooterSystems';
+import { wantsBikes, type VehicleKind } from '@/lib/vehicleKinds';
 
 // Some cities have scooters only part of the year: Montréal takes them off its streets each
 // winter. A service area of a catalog says so with `seasonal`; its system's, for all its areas
@@ -61,9 +63,10 @@ export type SeasonalReturn = { month: number } | { from: string } | { spring: tr
 /**
  * A city in its pause: when its scooters come back, or that its operators have closed its season. `besideOpen` where the
  * box of a city that has scooters now holds the point too, as Oslo's does in Lørenskog: the season then gives way once
- * scooters are in view, whatever its end.
+ * scooters are in view, whatever its end. `bikes` where it is the season of the town's bike shares, and its words are
+ * the bikes' (activeBikePause).
  */
-export type ActiveSeasonalPause = { city: string; besideOpen?: true } & (SeasonalReturn | { seasonOver: true });
+export type ActiveSeasonalPause = { city: string; besideOpen?: true; bikes?: true } & (SeasonalReturn | { seasonOver: true });
 
 const dates = new Map<string, Intl.DateTimeFormat>();
 
@@ -124,8 +127,8 @@ export function systemPauses(system: RegionalScooterSystem): (SeasonalPause | un
 /**
  * Each regional system, by its feed's id (`<source>:<system>`), those of bikes alone too: nextbike takes Frýdek-Místek's
  * bikes in on 30 November and its feed answers 404 until 1 March. A pause of theirs keeps the cache's alerts quiet and
- * the feed out of the failed ones, as a scooter feed's; the dock tells no season for bikes, and their towns carry no
- * pause (bikeCities in scripts/country-catalog.mjs).
+ * the feed out of the failed ones, as a scooter feed's, and the dock tells it to a rider looking for bikes
+ * (activeBikePause). Their towns carry no pause in the apps' catalogs (bikeCities in scripts/country-catalog.mjs).
  */
 export const SYSTEMS_BY_FEED = new Map([...REGIONAL_SCOOTER_SYSTEMS, ...REGIONAL_BIKE_SYSTEMS]
   .map(system => [`${regionalSource(system)}:${system.id}`, system]));
@@ -204,6 +207,36 @@ export function activeSeasonalPause(point: [number, number] | null, now: number,
   const back = seasonOf(nearest);
   if (!back) return null;
   return { city: nearest.city, ...back, ...(around.some(city => city !== nearest && !seasonOf(city)) ? { besideOpen: true as const } : {}) };
+}
+
+/** Whether a system has a service area at the point that is not in its seasonal pause. */
+const runsAt = ([lat, lng]: [number, number], now: number) => (system: RegionalScooterSystem) =>
+  serviceAreas(system).some(area => {
+    const pause = area.seasonal ?? system.seasonal;
+    return boundsContainPoint(area.bounds, lat, lng) && !(pause && pauseHolds(pause, now));
+  });
+
+/**
+ * The town at that point when its every bike share (bikesOnly) is closed for the season, and when its bikes come back:
+ * Trondheim Bysykkel, away from 1 December 2026 until spring, and Vilnius's Cyclocity, until April. Null while one of
+ * `scooterSystems` runs there: with bikes alone chosen, the apps that rent bikes beside their scooters, by default.
+ */
+export function activeBikePause(point: [number, number] | null, now: number,
+  scooterSystems: readonly RegionalScooterSystem[] = REGIONAL_SCOOTER_SYSTEMS.filter(appRentsBikes),
+  towns: readonly RegionalScooterCity[] = BIKE_AREA_TOWNS): ActiveSeasonalPause | null {
+  const season = activeSeasonalPause(point, now, towns);
+  return season && !season.besideOpen && !scooterSystems.some(runsAt(point!, now)) ? { ...season, bikes: true } : null;
+}
+
+/**
+ * The season of the town at that point for a rider who asks for `kinds`: its scooters' (activeSeasonalPause), or its bike
+ * shares' (activeBikePause) with bikes alone, and with both where no app has scooters, as Frýdek-Místek.
+ */
+export function seasonAt(point: [number, number] | null, now: number, seasonOver?: ReadonlySet<string>,
+  kinds?: ReadonlySet<VehicleKind>): ActiveSeasonalPause | null {
+  if (!wantsBikes(kinds)) return activeSeasonalPause(point, now, undefined, seasonOver);
+  if (!kinds!.has('scooter')) return activeBikePause(point, now);
+  return activeSeasonalPause(point, now, undefined, seasonOver) ?? activeBikePause(point, now, REGIONAL_SCOOTER_SYSTEMS);
 }
 
 /**

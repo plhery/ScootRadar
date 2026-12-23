@@ -19,7 +19,8 @@ export interface CatalogCoverage {
   providersForViewport: (bounds: MapBounds, kinds?: ReadonlySet<VehicleKind>) => string[];
   bikeOnlyProvidersForViewport: (bounds: MapBounds) => string[];
   isPointCovered: (lat: number, lng: number, kinds?: ReadonlySet<VehicleKind>) => boolean;
-  seasonalPause: (point: [number, number] | null, now: number, seasonOver: ReadonlySet<string>) => ActiveSeasonalPause | null;
+  /** The season of the town at the point, its scooters' by default, its bikes' for a rider who asks for them (seasonAt). */
+  seasonalPause: (point: [number, number] | null, now: number, seasonOver: ReadonlySet<string>, kinds?: ReadonlySet<VehicleKind>) => ActiveSeasonalPause | null;
   /** The providers ScootRadar no longer shows in the view, of those that run there (unsupportedProviders.ts). */
   unsupportedProvidersForViewport: (bounds: MapBounds, kinds?: ReadonlySet<VehicleKind>) => string[];
   /** The brands known to run in the view that ScootRadar doesn't show yet (unsupportedProviders.ts). */
@@ -42,12 +43,12 @@ const getServer = () => null;
 export function loadCatalogCoverage(): Promise<void> {
   if (coverage) return Promise.resolve();
   loading ??= Promise.all([import('@/lib/catalogCoverage'), import('@/lib/seasonalPauses'), import('@/lib/unsupportedProviders')]).then(
-    ([{ providersForViewport, bikeOnlyProvidersForViewport, isPointCovered }, { activeSeasonalPause }, { unsupportedProvidersForViewport, notYetBrandsForViewport }]) => {
+    ([{ providersForViewport, bikeOnlyProvidersForViewport, isPointCovered }, { seasonAt }, { unsupportedProvidersForViewport, notYetBrandsForViewport }]) => {
       coverage = {
         providersForViewport,
         bikeOnlyProvidersForViewport,
         isPointCovered,
-        seasonalPause: (point, now, seasonOver) => activeSeasonalPause(point, now, undefined, seasonOver),
+        seasonalPause: seasonAt,
         unsupportedProvidersForViewport,
         notYetBrandsForViewport: (bounds, kinds) => notYetBrandsForViewport(bounds, kinds),
       };

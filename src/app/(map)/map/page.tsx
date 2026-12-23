@@ -1168,9 +1168,9 @@ export default function Home() {
     // chosen one whose apps rent scooters alone.
     catalogsComing: vehicleMode !== 'both' && coverage === null && !coverageFailed,
     parking: parkingOn,
-    // Night bans and off seasons are the scooters': with bikes alone the dock says neither.
+    // Night bans are the scooters': with bikes alone the dock says none. An off season is that of what is chosen.
     curfews: vehicleMode === 'bike' ? [] : rules.curfews,
-    seasonalPause: vehicleMode === 'bike' ? undefined : coverage?.seasonalPause,
+    seasonalPause: coverage ? (point, at, seasonOver) => coverage.seasonalPause(point, at, seasonOver, modeKinds(vehicleMode)) : undefined,
     providerCounts: viewportData.providerCounts,
     bikesInView: Object.values(viewportData.bikeCounts).reduce((total, count) => total + count, 0),
     providersInView: loadedProviders,
