@@ -518,8 +518,8 @@ final class ScooterMapLookTests: XCTestCase {
         }
     }
 
-    func testBirdAndSwingAreDrawnAlmostWhiteOnADarkMap() {
-        let nearBlack: [ScooterProvider] = [.bird, .swing]
+    func testABrandAsDarkAsTheGroundIsDrawnAlmostWhiteOnADarkMap() {
+        let nearBlack: [ScooterProvider] = [.bird, .swing, .jolt, .check]
         for provider in nearBlack {
             XCTAssertEqual(ScooterMapLook.dotColor(provider, isDark: false), provider.uiColor)
             XCTAssertGreaterThanOrEqual(
@@ -531,9 +531,14 @@ final class ScooterMapLookTests: XCTestCase {
                 provider.name
             )
         }
-        // The others keep their colour in both appearances.
-        for provider in ScooterProvider.allCases where !nearBlack.contains(provider) {
-            XCTAssertEqual(ScooterMapLook.dotColor(provider, isDark: true), provider.uiColor)
+        // The others keep their colour in both appearances, and each can be told from the dark ground: Bird's own
+        // black would be 1.2 to 1, and Villo's navy is 1.5.
+        for provider in ScooterProvider.allCases {
+            let dot = ScooterMapLook.dotColor(provider, isDark: true)
+            if !nearBlack.contains(provider) { XCTAssertEqual(dot, provider.uiColor) }
+            XCTAssertGreaterThanOrEqual(
+                ScooterMapLook.contrastRatio(between: dot, and: ScooterMapLook.darkGround), 1.5, provider.name
+            )
         }
     }
 

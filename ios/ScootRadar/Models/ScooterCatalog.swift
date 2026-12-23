@@ -61,6 +61,8 @@ struct ScooterProvider: RawRepresentable, Hashable, Identifiable, Sendable, Case
 
     var uiColor: UIColor { details.uiColor }
 
+    var isNearBlack: Bool { details.isNearBlack }
+
     /// A brand the live catalog added: one the app was not built with. Its cards and rental taps say so to the use
     /// counter (`kind: live`).
     var isLive: Bool { details.isLive }
@@ -80,6 +82,8 @@ final class ScooterProviderDetails: Sendable {
     let rgb: UInt32
     let uiColor: UIColor
     let color: Color
+    /// As dark as the ground of a dark map, as Bird's black: ScooterMapLook draws it almost white there.
+    let isNearBlack: Bool
     let app: ScooterProvider.OperatorApp?
     /// Added by the live catalog: a brand the app was not built with.
     let isLive: Bool
@@ -94,6 +98,7 @@ final class ScooterProviderDetails: Sendable {
             alpha: 1
         )
         color = Color(uiColor: uiColor)
+        isNearBlack = ScooterMapLook.contrastRatio(between: uiColor, and: ScooterMapLook.darkGround) < 1.5
         self.app = app
         self.isLive = isLive
     }

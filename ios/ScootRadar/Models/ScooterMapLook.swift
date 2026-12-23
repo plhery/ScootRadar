@@ -498,13 +498,13 @@ enum ScooterMapLook {
     static let selectionRing = UIColor(red: 0.039, green: 0.518, blue: 1, alpha: 1)
     private static let nearBlackInk = UIColor(red: 0.063, green: 0.075, blue: 0.102, alpha: 1)
     private static let nearBlackOnDark = UIColor(red: 0.949, green: 0.949, blue: 0.969, alpha: 1)
-    private static let nearBlack: Set<ScooterProvider> = [.bird, .swing]
 
-    /// The provider's colour. Bird's and Swing's near black cannot be seen on a dark map
-    /// or on a satellite picture: there it is drawn almost white.
+    /// The provider's colour. The near black of Bird, Swing, JOLT and Check, and of any brand the live
+    /// catalog brings later, cannot be seen on a dark map or on a satellite picture: there it is drawn
+    /// almost white.
     static func dotColor(_ provider: ScooterProvider?, isDark: Bool) -> UIColor {
         guard let provider else { return .systemGray }
-        return nearBlack.contains(provider) && isDark ? nearBlackOnDark : provider.uiColor
+        return provider.isNearBlack && isDark ? nearBlackOnDark : provider.uiColor
     }
 
     /// The colour of what is written on the provider's colour: the initials
