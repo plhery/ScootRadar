@@ -600,6 +600,16 @@
     "rental": { "schemes": [], "hosts": [], "note": "Bike Itaú is Tembici's docked bike share in Rio de Janeiro, São Paulo, Salvador and Santiago, its orange bikes rented in one app for all its towns. Its feeds (GBFS 3.0, <town>.publicbikesystem.net, PBSC's system) list no bike and link no station: Open in opens the app's store page. Tembici's share in Bogotá is rented in its tembici. app (tembici), and Buenos Aires's in BA Ecobici's (ba_ecobici). Its orange, #fe6301 on its icon, is darkened to read under white initials (4.6 to 1)." }
   },
   {
+    "key": "stadtrad_hamburg",
+    "name": "StadtRAD Hamburg",
+    "color": "#e0001a",
+    "initial": "SR",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["stadtrad"] },
+    "app": { "link": "https://stadtrad.hamburg.de/de", "appStoreId": 420441561, "googlePlayId": "de.stadtrad.hamburg" },
+    "rental": { "schemes": [], "hosts": [], "note": "StadtRAD Hamburg is the city's docked bike share, run by DB Connect, its red bikes and electric cargo bikes rented in its own app. Its stations are read from the city's open data (stadtradStations), which lists no bike by itself and links no station: Open in opens the app's store page. Its red is its icon's own." }
+  },
+  {
     "key": "tembici",
     "name": "Tembici",
     "color": "#e40077",

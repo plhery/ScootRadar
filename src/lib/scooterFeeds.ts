@@ -32,6 +32,7 @@ import {
 import { bikePointStations, bikePointTime, validateBikePoints } from '@/lib/tflBikePoint';
 import { dockGroupStations, validateDockGroups } from '@/lib/urbanSharingDockGroups';
 import { validateVcubStations, vcubStations, vcubTime } from '@/lib/bordeauxVcub';
+import { STADTRAD_TYPES, stadtradStations, stadtradTime, validateStadtradStations } from '@/lib/stadtradStations';
 import { validateVelospotStations, velospotStations } from '@/lib/velospotStations';
 import { NsOvFietsClient, NsOvFietsEmptyError, type NsOvFietsReading } from '@/lib/nsOvFiets';
 import { systemServesPoint } from '@/lib/townOutlines';
@@ -1514,6 +1515,7 @@ async function fetchRegionalSystemFeeds(
   if (system.velospotStations) return fetchVelospotStationBikes(system, query, bounds);
   if (system.urbanSharingDockGroups) return fetchDockGroupBikes(system, query, bounds);
   if (system.bordeauxVcub) return fetchVcubBikes(system, query, bounds);
+  if (system.stadtradStations) return fetchStadtradBikes(system, query, bounds);
   const baseUrl = feedBase(system);
   const discovery = await fetchJson<DiscoveryFeed>(system.discoveryUrl, {
     validate: validateDiscovery,
@@ -1838,6 +1840,33 @@ async function fetchVcubBikes(
   return {
     observedAt: fetchedStatusObservedAt({ data: status, failure: result.failure }),
     vehicles: filterVehicles(system.id, vehicles, DOCKED_TYPES_BY_ID, { ...query, bounds }, NO_PLANS, undefined, undefined, places)
+      .filter(vehicle => systemServesPoint(system, vehicle.lat, vehicle.lng) && isBike(vehicle)),
+    stale: result.stale,
+    stations: [...places.values()],
+  };
+}
+
+const STADTRAD_TYPES_BY_ID = new Map<string, VehicleType>(STADTRAD_TYPES.map(type => [type.vehicle_type_id, type]));
+
+/**
+ * StadtRAD Hamburg, read from the city's open data (stadtradStations): one request, its discoveryUrl, lists every station
+ * with its bikes and electric cargo bikes, read as a GBFS docked share's station feeds (src/lib/stadtradStations.ts). Its
+ * time is when a count last moved, and it fails, as a GBFS share's out-of-date station status does, when that is too old.
+ */
+async function fetchStadtradBikes(
+  system: RegionalScooterSystem,
+  query: FeedQuery,
+  bounds: MapBounds
+): Promise<SourceVehicles> {
+  const result = await fetchJson<unknown>(system.discoveryUrl, {
+    validate: value => { validateStadtradStations(value); statusObservedAt(stadtradTime(value)); },
+    revalidate: STATUS_REVALIDATE_SECONDS,
+  });
+  const { information, status } = stadtradStations(result.data);
+  const { vehicles, places } = dockedShare(system, information, status, new Set(STADTRAD_TYPES_BY_ID.keys()), STADTRAD_TYPES_BY_ID);
+  return {
+    observedAt: fetchedStatusObservedAt({ data: status, failure: result.failure }),
+    vehicles: filterVehicles(system.id, vehicles, STADTRAD_TYPES_BY_ID, { ...query, bounds }, NO_PLANS, undefined, undefined, places)
       .filter(vehicle => systemServesPoint(system, vehicle.lat, vehicle.lng) && isBike(vehicle)),
     stale: result.stale,
     stations: [...places.values()],

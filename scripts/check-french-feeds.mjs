@@ -265,6 +265,33 @@ async function vcubStations(system, result) {
     updatedAt: new Date(updatedAt).toISOString(), ageSeconds };
 }
 
+// Hamburg's open data of StadtRAD's stations, not a GBFS discovery (stadtradStations, src/lib/stadtradStations.ts): the
+// bikes and cargo bikes at its stations in the entry's areas, as of the last count to move, without the stations where none
+// has moved for a week.
+async function stadtradStations(system, result) {
+  const answer = await json(system.discoveryUrl);
+  if (!Array.isArray(answer?.value) || answer['@iot.nextLink'] !== undefined) throw new Error('StadtRAD station list is missing or cut in pages');
+  const stations = new Map();
+  let updatedAt = -Infinity;
+  for (const { properties, Observations: [count] = [], Thing } of answer.value) {
+    const geometry = Thing?.Locations?.[0]?.location?.geometry;
+    const [lon, lat] = Array.isArray(geometry?.coordinates) ? geometry.coordinates : [geometry?.lng, geometry?.lat];
+    const moved = Date.parse(count?.phenomenonTime);
+    if (moved > updatedAt) updatedAt = moved;
+    if (!['Fahrraeder', 'E-Lastenraeder'].includes(properties?.layerName) || !Number.isInteger(count?.result) || !Number.isFinite(moved) ||
+      !(system.areas ?? [system]).some(({ bounds }) => lat >= bounds.south && lat <= bounds.north && lon >= bounds.west && lon <= bounds.east)) continue;
+    const station = stations.get(Thing['@iot.id']) ?? { bikes: 0, moved: -Infinity };
+    station.bikes += Math.max(0, count.result);
+    station.moved = Math.max(station.moved, moved);
+    stations.set(Thing['@iot.id'], station);
+  }
+  const ageSeconds = Math.round((Date.now() - updatedAt) / 1000);
+  if (!Number.isFinite(updatedAt) || ageSeconds > 900 || ageSeconds < -300) throw new Error('Status timestamp missing or out of date');
+  const availableBikes = [...stations.values()].reduce((sum, { bikes, moved }) => sum + (moved >= updatedAt - 7 * 86_400_000 ? bikes : 0), 0);
+  return { ...result, state: 'ok', version: 'stadtrad-stations', availableBikes, withBattery: 0, withRange: 0, withRentalLink: 0,
+    updatedAt: new Date(updatedAt).toISOString(), ageSeconds };
+}
+
 // A docked bike share's bikes (dockedBikes; dockedVehicles and stationCounts in src/lib/dockedBikes.ts): its station
 // status counts them at each station, by the feed's types where it counts them so, else by Vélib's two kinds, else
 // as bikes. Those at a station installed and renting, in the entry's areas; a count above 2,000 is malformed.
@@ -306,6 +333,7 @@ async function inspect(system) {
     if (system.velospotStations) return await velospotStations(system, result);
     if (system.urbanSharingDockGroups) return await dockGroups(system, result);
     if (system.bordeauxVcub) return await vcubStations(system, result);
+    if (system.stadtradStations) return await stadtradStations(system, result);
     if (isAppMap(system) && apps === 'cache') return cachedFeed(system, result, 'app-map (cache)');
     if (behindToken(system) && apps === 'cache') return cachedFeed(system, result, 'gbfs (cache)');
     if (isAppMap(system)) {

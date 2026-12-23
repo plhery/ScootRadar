@@ -68,6 +68,7 @@ const PROVIDER_DEFINITIONS = {
   bikemi: { name: "BikeMi", color: "#8e7100", initial: "bM", app: { link: "https://bikemi.com/", appStoreId: 1534843228 }, bikesOnly: true },
   velo_antwerpen: { name: "Velo Antwerpen", color: "#d31346", initial: "VA", app: { link: "https://www.velo-antwerpen.be/", appStoreId: 534476508 }, bikesOnly: true },
   bike_itau: { name: "Bike Itaú", color: "#c84e01", initial: "BI", app: { link: "https://bikeitau.com.br/", appStoreId: 1270864475 }, bikesOnly: true },
+  stadtrad_hamburg: { name: "StadtRAD Hamburg", color: "#e0001a", initial: "SR", app: { link: "https://stadtrad.hamburg.de/de", appStoreId: 420441561 }, bikesOnly: true },
   tembici: { name: "Tembici", color: "#e40077", initial: "Tb", app: { link: "https://tembici.com.co/", appStoreId: 1298652619 }, bikesOnly: true },
   ba_ecobici: { name: "BA Ecobici", color: "#203ae9", initial: "BA", app: { link: "https://www.baecobici.com.ar/", appStoreId: 1452339584 }, bikesOnly: true },
   mibici: { name: "MiBici", color: "#178555", initial: "MB", app: { link: "https://www.mibici.net/", appStoreId: 6760352055 }, bikesOnly: true },
@@ -140,6 +141,7 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   zelectra: {"prefixes":["zelectra"]},
   flamingo: {"prefixes":["flamingo"]},
   ridemovi: {"prefixes":["ridemovi"]},
+  stadtrad_hamburg: {"prefixes":["stadtrad"]},
   cooltra: {"prefixes":["cooltra_"]},
   lundahoj: {"prefixes":["lundahoj"]},
   elerent: {"prefixes":["elerent"]},
@@ -352,6 +354,10 @@ export const RENTAL_LINK_POLICIES: Record<string, RentalLinkPolicy> = {
   // (tembici), and Buenos Aires's in BA Ecobici's (ba_ecobici). Its orange, #fe6301 on its icon, is darkened to read
   // under white initials (4.6 to 1).
   bike_itau: { schemes: [], httpsHosts: [] },
+  // StadtRAD Hamburg is the city's docked bike share, run by DB Connect, its red bikes and electric cargo bikes rented
+  // in its own app. Its stations are read from the city's open data (stadtradStations), which lists no bike by itself
+  // and links no station: Open in opens the app's store page. Its red is its icon's own.
+  stadtrad_hamburg: { schemes: [], httpsHosts: [] },
   // Tembici's docked bike share in Bogotá is rented in its own app, tembici., not Bike Itaú's, which Colombia's App
   // Store does not offer. Its feed (GBFS 3.0, bogota.publicbikesystem.net, PBSC's system) lists no bike and links no
   // station: Open in opens the app's store page. Its magenta, #f80082 on its icon, is darkened a little to read under

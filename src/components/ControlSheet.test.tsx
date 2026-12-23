@@ -801,6 +801,7 @@ describe('ControlSheet settings', () => {
       'DE: MobiData BW e-scooter data',
       'DE: MobiData BW · dl-de/by-2-0, modified',
       'Voi Technology Germany GmbH via NRW.Mobidrom, CC BY-SA 4.0, modified',
+      'DE: Freie und Hansestadt Hamburg, StadtRAD · dl-de/by-2-0, modified',
       'BE: Pony · transportdata.be',
       'NO: Entur AS · NLOD',
       'NO: Kartverket boundaries · CC BY 4.0',

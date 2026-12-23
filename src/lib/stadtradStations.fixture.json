@@ -1,0 +1,271 @@
+{
+ "value": [
+  {
+   "@iot.id": 17301,
+   "properties": {
+    "layerName": "Fahrraeder"
+   },
+   "Observations": [
+    {
+     "result": 12,
+     "phenomenonTime": "2026-12-22T17:06:02.099009Z"
+    }
+   ],
+   "Thing": {
+    "@iot.id": 8039,
+    "description": "StadtRad-Station S Tiefstack / Ausschläger Allee",
+    "Locations": [
+     {
+      "location": {
+       "type": "Feature",
+       "geometry": {
+        "type": "Point",
+        "coordinates": [
+         10.06528,
+         53.5306
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "@iot.id": 25605,
+   "properties": {
+    "layerName": "Fahrraeder"
+   },
+   "Observations": [
+    {
+     "result": 12,
+     "phenomenonTime": "2026-12-23T00:16:01.386256Z"
+    }
+   ],
+   "Thing": {
+    "@iot.id": 171,
+    "description": "StadtRad-Station S Bahnhof Dammtor / Dag-Hammarskjöld-Platz",
+    "Locations": [
+     {
+      "location": {
+       "type": "Feature",
+       "geometry": {
+        "type": "Point",
+        "coordinates": [
+         0.0,
+         0.0
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "@iot.id": 25629,
+   "properties": {
+    "layerName": "Fahrraeder"
+   },
+   "Observations": [
+    {
+     "result": 3,
+     "phenomenonTime": "2026-12-22T23:01:01.130822Z"
+    }
+   ],
+   "Thing": {
+    "@iot.id": 14,
+    "description": "StadtRad-Station U Christuskirche / Fruchtallee",
+    "Locations": [
+     {
+      "location": {
+       "type": "Feature",
+       "geometry": {
+        "type": "Point",
+        "coordinates": [
+         9.96309,
+         53.5695
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "@iot.id": 25649,
+   "properties": {
+    "layerName": "Fahrraeder"
+   },
+   "Observations": [
+    {
+     "result": 10,
+     "phenomenonTime": "2026-12-22T21:16:00.306404Z"
+    }
+   ],
+   "Thing": {
+    "@iot.id": 84,
+    "description": "StadtRad-Station U Lattenkamp / Bebelallee",
+    "Locations": [
+     {
+      "location": {
+       "type": "Feature",
+       "geometry": {
+        "type": "Point",
+        "coordinates": [
+         9.994017,
+         53.599203
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "@iot.id": 37660,
+   "properties": {
+    "layerName": "Fahrraeder"
+   },
+   "Observations": [
+    {
+     "result": 1,
+     "phenomenonTime": "2026-08-15T23:13:06.455367Z"
+    }
+   ],
+   "Thing": {
+    "@iot.id": 16212,
+    "description": "StadtRad-Station MS Dockville / Schlengendeich",
+    "Locations": [
+     {
+      "location": {
+       "type": "Feature",
+       "geometry": {
+        "type": "Point",
+        "coordinates": [
+         9.985306739807129,
+         53.50029754638672
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "@iot.id": 37858,
+   "properties": {
+    "layerName": "E-Lastenraeder"
+   },
+   "Observations": [
+    {
+     "result": 1,
+     "phenomenonTime": "2026-12-22T16:38:01.050543Z"
+    }
+   ],
+   "Thing": {
+    "@iot.id": 84,
+    "description": "StadtRad-Station U Lattenkamp / Bebelallee",
+    "Locations": [
+     {
+      "location": {
+       "type": "Feature",
+       "geometry": {
+        "type": "Point",
+        "coordinates": [
+         9.994017,
+         53.599203
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "@iot.id": 37889,
+   "properties": {
+    "layerName": "E-Lastenraeder"
+   },
+   "Observations": [
+    {
+     "result": 0,
+     "phenomenonTime": "2026-12-14T14:02:02.580833Z"
+    }
+   ],
+   "Thing": {
+    "@iot.id": 14,
+    "description": "StadtRad-Station U Christuskirche / Fruchtallee",
+    "Locations": [
+     {
+      "location": {
+       "type": "Feature",
+       "geometry": {
+        "type": "Point",
+        "coordinates": [
+         9.96309,
+         53.5695
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "@iot.id": 38069,
+   "properties": {
+    "layerName": "Fahrraeder"
+   },
+   "Observations": [
+    {
+     "result": 8,
+     "phenomenonTime": "2026-12-22T16:38:01.645277Z"
+    }
+   ],
+   "Thing": {
+    "@iot.id": 16402,
+    "description": "StadtRad-Station S Fischbek / Ohrnsweg",
+    "Locations": [
+     {
+      "location": {
+       "type": "Feature",
+       "geometry": {
+        "lat": 53.47416,
+        "lng": 9.81811
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "@iot.id": 25608,
+   "properties": {
+    "layerName": "Fahrraeder"
+   },
+   "Observations": [
+    {
+     "result": 12,
+     "phenomenonTime": "2026-12-23T00:31:02.02937Z"
+    }
+   ],
+   "Thing": {
+    "@iot.id": 7781,
+    "description": "StadtRad-Station Winterlindenweg / Loki-Schmidt-Platz",
+    "Locations": [
+     {
+      "location": {
+       "type": "Feature",
+       "geometry": {
+        "type": "Point",
+        "coordinates": [
+         10.0300700000001,
+         53.6049799999999
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

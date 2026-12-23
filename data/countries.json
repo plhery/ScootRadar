@@ -47,12 +47,13 @@
       "anchor": [51.1, 10.4],
       "featuredCities": ["de:Berlin", "de:München", "de:Köln", "de:Frankfurt", "de:Stuttgart", "de:Düsseldorf"],
       "credits": {
-        "attribution": "Germany: Dott, Bolt, Hopp, Lime, Voi, Zeus, Yoio GBFS; MobiData BW, https://mobidata-bw.de/dataset/escootch, dl-de/by-2-0 (https://www.govdata.de/dl-de/by-2-0), modified; Voi Technology Germany GmbH via NRW.Mobidrom, CC BY-SA 4.0, modified; Dott anonymous app map; Voi authenticated rider map; Qick authenticated ATOM rider map; Bolt authenticated rider map; city centres from GeoNames; Lime authenticated rider map; Ryde rider map; RideMovi authenticated rider map",
+        "attribution": "Germany: Dott, Bolt, Hopp, Lime, Voi, Zeus, Yoio GBFS; MobiData BW, https://mobidata-bw.de/dataset/escootch, dl-de/by-2-0 (https://www.govdata.de/dl-de/by-2-0), modified; Voi Technology Germany GmbH via NRW.Mobidrom, CC BY-SA 4.0, modified; Dott anonymous app map; Voi authenticated rider map; Qick authenticated ATOM rider map; Bolt authenticated rider map; city centres from GeoNames; Lime authenticated rider map; Ryde rider map; RideMovi authenticated rider map; StadtRAD Hamburg's stations from the Freie und Hansestadt Hamburg's open data, dl-de/by-2-0, modified",
         "gbfs": ["Dott", "Bolt", "Hopp", "Lime", "Voi", "Zeus", "Yoio"],
         "links": [
           { "label": "DE: MobiData BW e-scooter data", "href": "https://mobidata-bw.de/dataset/escootch" },
           { "label": "DE: MobiData BW · dl-de/by-2-0, modified", "href": "https://www.govdata.de/dl-de/by-2-0" },
           {"label": "Voi Technology Germany GmbH via NRW.Mobidrom, CC BY-SA 4.0, modified", "href": "https://creativecommons.org/licenses/by-sa/4.0/"},
+          { "label": "DE: Freie und Hansestadt Hamburg, StadtRAD · dl-de/by-2-0, modified", "href": "https://www.govdata.de/dl-de/by-2-0" },
           { "label": "DE: Dott map", "href": "https://ridedott.com/" },
           { "label": "DE: Voi map", "href": "https://www.voi.com/" },
           { "label": "DE: Qick map", "href": "https://www.qickscooters.com/" },

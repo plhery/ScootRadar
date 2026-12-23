@@ -202,6 +202,13 @@ export interface RegionalScooterSystem extends ScooterServiceArea {
    */
   bordeauxVcub?: true;
   /**
+   * The docked share is read from Hamburg's open data, its discoveryUrl (the Urban Data Hub's SensorThings API), and not
+   * from a GBFS discovery: StadtRAD Hamburg, whose GBFS asks for a key of Deutsche Bahn's (src/lib/stadtradStations.ts).
+   * One request a collection lists every station with its bikes and electric cargo bikes, read as a docked share's station
+   * feeds (dockedBikes, which the entry has too).
+   */
+  stadtradStations?: true;
+  /**
    * The docked share is read first from NS's own list of OV-fiets' locations, with the cache's key (NS_API_KEY;
    * src/lib/nsOvFiets.ts), and from its discoveryUrl, openOV's GBFS copy of NS's data, while NS lists none, can't be read,
    * or there is no key, as on the website. One request a minute at most lists every location with its bikes.

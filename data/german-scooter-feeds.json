@@ -1130,6 +1130,27 @@
       "dottAppRegion": "1qxdUU88WmTfAWoqSlZI"
     },
     {
+      "id": "stadtrad_de_hamburg",
+      "country": "DE",
+      "provider": "stadtrad_hamburg",
+      "city": "Hamburg",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        53.5615,
+        10.0015
+      ],
+      "bounds": {
+        "south": 53.4369,
+        "north": 53.6834,
+        "west": 9.7509,
+        "east": 10.2422
+      },
+      "discoveryUrl": "https://iot.hamburg.de/v1.1/Datastreams?$filter=properties/serviceName%20eq%20'HH_STA_StadtRad'&$select=@iot.id,properties/layerName&$expand=Observations($top=1;$orderby=phenomenonTime%20desc;$select=result,phenomenonTime),Thing($select=@iot.id,description;$expand=Locations($select=location))&$top=1000",
+      "stadtradStations": true,
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
       "id": "dott_de_hamburg",
       "country": "DE",
       "provider": "dott",

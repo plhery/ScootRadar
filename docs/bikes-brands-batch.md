@@ -1,7 +1,7 @@
 # Bike brands not on the map yet: one batch for the catalog
 
 Counted in the night of 22 to 23 December 2026, about 23:45 to 01:00 UTC, for the user's wish of 23 December: more
-bike providers. Nothing here is switched on. 40 rows, biggest first: 39 new brands and BA Ecobici, which the apps know.
+bike providers. What went on since is said below. 40 rows, biggest first: 39 new brands and BA Ecobici, which the apps know.
 Requests are map requests of the week to 23 December.
 
 - **Wave 1** (16 brands, 11,382 bikes): a town asked for ten times or more a week, Dublin by its visits.
@@ -10,7 +10,8 @@ Requests are map requests of the week to 23 December.
   (746 KB today, 174 KB compressed).
 - No app release is strictly needed: from 1.5.12 both apps take new brands, towns and areas from the live catalog
   (docs/live-catalog.md), and iPhone 1.5.15 is out since 22 December. An older app shows them as an unknown brand.
-- StadtRAD Hamburg is built and tested outside the repository, to go on with the user's yes.
+- StadtRAD Hamburg is on the map since 23 December 2026 (docs/bikes-catalog-plan.md, "Then: StadtRAD Hamburg and the
+  first wave of brands").
 - Stations more than 8 km from the middle are outside the boxes and counted beside them: each needs its own area at the
   switch-on, as Los Angeles has.
 - Known brands that wait too, for towns under ten requests a week: Bike Itaú Recife (761 bikes) and Porto Alegre (601),
@@ -23,7 +24,7 @@ Requests are map requests of the week to 23 December.
 | # | Brand (key, initials, colour) | App | Requests a week | Bikes and stations | Wave | Feed | Licence | Entry and box | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | YouBike (`youbike`, YB, #767a05 icon) | App Store 1483423095, `tw.com.youbike.plus` | - | 41,806 | 2 | see the note | Open Government Data License 1.0, by city | - | a new country and a new reader; Taipei, New Taipei and Taoyuan read (41,806 bikes), Kaohsiung and Taichung timed out from the Mac |
-| 2 | StadtRAD Hamburg (`stadtrad_hamburg`, SR, #e0001a icon) | App Store 420441561, `de.stadtrad.hamburg` | 329 | 3,886 at 372 | 1 | see the note | dl-de/by-2-0 | - | the city's open data, `https://iot.hamburg.de/v1.1/` (SensorThings), keyless; built and tested, not switched on: reader, brand, entry, credit |
+| 2 | StadtRAD Hamburg (`stadtrad_hamburg`, SR, #e0001a icon) | App Store 420441561, `de.stadtrad.hamburg` | 329 | 3,886 at 372 | 1 | see the note | dl-de/by-2-0 | - | the city's open data, `https://iot.hamburg.de/v1.1/` (SensorThings), keyless; on the map since 23 December |
 | 3 | BCycle (`bcycle`, BC, #222222 icon, black) | App Store 371185597, `com.bcycle` | 44 | 3,532 at 806 | 1 | `https://gbfs.bcycle.com/bcycle_<town>/gbfs.json`, GBFS 1.1, one per town | none stated | Salt Lake City 501; Boulder 438; Omaha 371; Cincinnati 323; Santa Barbara 283; Bentonville 278; Indianapolis 228; Nashville 201; Las Vegas 159; Santa Cruz 145; San Antonio 110; Memphis 102; El Paso 100; Lincoln 94; Des Moines 58; Redding 51; Greenville 47; Clemson 43 | one brand for the 18 towns whose app it is (19 with Madison, closed for winter); Indego and Bublr keep theirs; only Indianapolis (32) is asked for 10 times a week. bcycle.com now leads to revolutionbts.com ("rebrand"): check the name and the app before the batch. `feedBaseUrl` as Bublr's |
 | 4 | levélo (`levelo`, Lé, #cf4517 icon) | App Store 6444705742, `io.birota.levelo` | 7 | 2,213 at 230 | 2 | `https://gbfs.omega.fifteen.eu/gbfs/3.0/marseille/en/gbfs.json` | ODbL | `levelo_fr_marseille`, Europe/Paris, bikeStations; S 43.2248, N 43.3459, W 5.3435, E 5.4735; 13 places with 62 bikes farther out | - |
 | 5 | BA Ecobici (`ba_ecobici`, known) | known | - | 1,899 at 391 | 2 | `https://buenosaires.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json` | none stated | `ba_ecobici_ar_buenos_aires`, America/Argentina/Buenos_Aires, dockedBikes; S -34.6771, N -34.5322, W -58.5315, E -58.3509; 12 places with 51 bikes farther out | brand known; Argentina has no catalog yet |

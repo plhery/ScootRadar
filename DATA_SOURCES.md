@@ -2416,6 +2416,11 @@ catalog keeps the 16 German regions its public listing still names. Italy has 4
 feeds: Bird in Roma, Palermo and Napoli, and Elerent in Catania; the other
 tested Italian scooter feeds were empty, stale or unavailable. See the [coverage audit](docs/german-italian-scooter-feeds.md).
 
+StadtRAD Hamburg's docked bikes come from the city's open data and not from a GBFS feed, which Deutsche Bahn gives
+with a key only: the Urban Data Hub's SensorThings service
+[`HH_STA_StadtRad`](https://registry.gdi-de.org/id/de.hh/08d1158c-2b5b-49cb-91c3-0ca9fe22a955) of the Freie und
+Hansestadt Hamburg, under dl-de/by-2-0, which the map's credits name (`src/lib/stadtradStations.ts`).
+
 Sources: [MobilityData's GBFS registry](https://github.com/MobilityData/gbfs/blob/master/systems.csv),
 [Dott Germany](https://gbfs.api.ridedott.com/public/v2/countries/de/gbfs.json),
 [MobiData BW](https://www.mobidata-bw.de/) and the individual public operator feeds.

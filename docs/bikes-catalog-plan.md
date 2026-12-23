@@ -1318,6 +1318,19 @@ with 10 requests or more a week:
 Recife (761 bikes at 116 stations) and Porto Alegre (601 at 90), in the same app and on the same system, had one request
 each that week: they wait, as towns under 10 requests do until 27 December 2026.
 
+### Then: StadtRAD Hamburg and the first wave of brands
+
+New brands, ahead of any release, since both apps take them from the live catalog from 1.5.12 on
+(docs/live-catalog.md): the user's wish of 23 December 2026 for more bike providers, the 16 brands of
+[bikes-brands-batch.md](bikes-brands-batch.md) whose towns are asked for ten times a week or more, in groups, each looked
+at on the live map before the next. A feed goes on when its publisher offers it openly. Each brand has a row in "Rental
+taps by new brand" (Feature use, panel 4).
+
+- **StadtRAD Hamburg** (`stadtrad_de_hamburg`, asked for 329 times in the week to 23 December): 3,886 bikes, 47 of them
+  electric cargo bikes, at 372 stations, read from the city's open data (dl-de/by-2-0, src/lib/stadtradStations.ts), one
+  request a collection. The city gives no empty docks, so its stations show none. A station whose count hasn't moved for a
+  week is grey. Open in opens the app's store page.
+
 ## Decisions for the user
 
 1. **Bike towns with Scooters chosen:** found by search, with a dock that offers bikes. Answered: the user approved
