@@ -488,7 +488,7 @@ test('what follows the scroll starts unlit and ends as the page is at rest', asy
   const before = await drawn(page);
   expect(before.reach).toBe(0);
   expect(before.title).toBe('100%');
-  expect(before.tiles).toEqual(Array(7).fill('0'));
+  expect(before.tiles).toEqual(Array(6).fill('0'));
   expect(Number(before.figures[0])).toBeLessThan(0.3);
 
   // Each has its own stretch of the page. All of it is over at the bottom, the
@@ -500,7 +500,7 @@ test('what follows the scroll starts unlit and ends as the page is at rest', asy
   expect(after.reach).toBe(0.33);
   expect(after.title).toBe('0%');
   expect(after.cells).toEqual(after.cells.map(() => '1'));
-  expect(after.tiles).toEqual(Array(7).fill('1'));
+  expect(after.tiles).toEqual(Array(6).fill('1'));
   expect(after.phones).toEqual(after.phones.map(() => 0));
   expect(after.figures).toEqual(after.figures.map(() => '1'));
   if (page.viewportSize()!.width >= 760) {
@@ -519,7 +519,7 @@ test('without motion the landing page is at rest from the start', async ({ page 
   expect(still.reach).toBe(0.33);
   expect(still.titleInk).toBe('rgb(244, 245, 247)');
   expect(still.cells).toEqual(still.cells.map(() => '1'));
-  expect(still.tiles).toEqual(Array(7).fill('1'));
+  expect(still.tiles).toEqual(Array(6).fill('1'));
   expect(still.figures).toEqual(still.figures.map(() => '1'));
   expect(still.phones).toEqual(still.phones.map(() => 0));
 });
