@@ -64,8 +64,9 @@ export async function collectSnapshotFeed(
       attemptedAt: Date.now(), collectedAt: Date.now(), stale: result.stale, failed: false, skipped: result.skipped ?? false,
       collectionMs: smoothedCollectionMs(old?.collectionMs, performance.now() - started),
       ...(result.seasonOver ? { seasonOver: true, ...seasonOverSince(old) } : {}), ...(kinds ? { kinds } : {}), ...(kept ? { keptBikes: kept } : {}),
-      // Stations not read this time keep the last read's, as parking does; a paused feed's are none.
-      ...(!result.skipped && (result.stations ?? old?.stations) ? { stations: result.stations ?? old!.stations } : {}),
+      // Stations that could not be read are none until the next read, which shows their bikes as free ones (fetchBikeStations):
+      // the last read's, kept, said "0 bikes" at every one, over the bikes themselves. A paused feed's are none.
+      ...(!result.skipped && result.stations ? { stations: result.stations } : {}),
       parking: result.skipped ? undefined : old?.parking };
   } catch (error) {
     record = { ...base, vehicles: old?.vehicles ?? [], observedAt: old?.observedAt ?? 0,
