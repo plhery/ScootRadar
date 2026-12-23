@@ -1523,6 +1523,15 @@ extension ScooterModelsTests {
         XCTAssertNotEqual(there, ScooterDockStatus.clockTime(curfew.until))
         XCTAssertTrue(there.contains("GMT"), there)
         XCTAssertEqual(ScooterDockStatus.clockTime(curfew.until, in: .current), ScooterDockStatus.clockTime(curfew.until))
+        // The time first in every language: Icelandic's own order, "GMT+14 – 18:00", reads as a span of time.
+        let shownLanguage = ScooterLanguage.current
+        defer { ScooterLanguage.current = shownLanguage }
+        for language in ScooterLanguage.allCases {
+            ScooterLanguage.current = language
+            let written = ScooterDockStatus.clockTime(curfew.until, in: farAway)
+            XCTAssertEqual(written.first?.isNumber, true, "\(language): \(written)")
+            XCTAssertFalse(written.contains("–"), "\(language): \(written)")
+        }
         let farCurfew = RentalCurfew.Active(city: "Oslo", until: curfew.until, timeZone: farAway)
         XCTAssertTrue(ScooterDockNotice.curfew(farCurfew).text.contains(there))
     }

@@ -2823,9 +2823,11 @@ enum ScooterDockStatus: Equatable, Sendable {
         guard let zone, zone.secondsFromGMT(for: date) != TimeZone.current.secondsFromGMT(for: date) else {
             return date.formatted(Date.FormatStyle(date: .omitted, time: .shortened, locale: locale))
         }
-        return date.formatted(
-            Date.FormatStyle(locale: locale, timeZone: zone).hour().minute().timeZone(.specificName(.short))
-        )
+        let style = Date.FormatStyle(locale: locale, timeZone: zone)
+        let zoneName = date.formatted(style.timeZone(.specificName(.short)))
+        let written = date.formatted(style.hour().minute().timeZone(.specificName(.short)))
+        // Icelandic has the zone first, "GMT+1 – 05:00", which reads as a span of time.
+        return written.hasPrefix(zoneName) ? "\(date.formatted(style.hour().minute())) \(zoneName)" : written
     }
 
     /// When faded scooters were seen: "14:02", or "Fri at 14:02" on another day, as a slow feed
