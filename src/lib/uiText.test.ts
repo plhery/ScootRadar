@@ -74,6 +74,8 @@ describe('formatClockTime', () => {
     expect(formatClockTime(AT, 'en', 'CH', device)).toBe('14:02');
     expect(formatClockTime(AT, 'en', 'CH', elsewhere)).toBe(`${there} ${offset}`);
     expect(formatClockTime(AT, 'en', 'US', elsewhere)).toMatch(/^\d{1,2}:\d{2}\s[AP]M GMT[+-]1[14]$/);
+    // Icelandic writes the zone first, "GMT+14 – 14:02", which reads as a span of time.
+    expect(formatClockTime(AT, 'is', 'IS', elsewhere)).toBe(`${there} ${offset}`);
     // A zone the browser does not know: the device's clock, as before.
     expect(formatClockTime(AT, 'en', 'CH', 'Mars/Olympus_Mons')).toBe('14:02');
   });

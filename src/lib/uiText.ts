@@ -55,8 +55,12 @@ export interface UiTextFormatter {
  */
 export function formatClockTime(time: number, locale: AppLocale, region?: string, timeZone?: string): string {
   const tag = formatLocale(locale, region);
-  const zone = timeZone && clockDiffers(time, timeZone) ? { timeZone, timeZoneName: 'short' as const } : {};
-  return new Date(time).toLocaleTimeString(tag, { hour: clockHour(tag), minute: '2-digit', ...zone });
+  const clock = { hour: clockHour(tag), minute: '2-digit' as const };
+  if (!timeZone || !clockDiffers(time, timeZone)) return new Date(time).toLocaleTimeString(tag, clock);
+  const parts = new Intl.DateTimeFormat(tag, { ...clock, timeZone, timeZoneName: 'short' }).formatToParts(time);
+  // Icelandic has the zone first, "GMT+1 – 05:00", which reads as a span of time.
+  if (parts[0]?.type === 'timeZoneName') return `${new Date(time).toLocaleTimeString(tag, { ...clock, timeZone })} ${parts[0].value}`;
+  return parts.map(part => part.value).join('');
 }
 
 /** A rule's local "HH:MM", as formatClockTime writes clock times, by no device's clock: "23:00", "11:00 PM". */
