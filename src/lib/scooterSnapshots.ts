@@ -9,7 +9,7 @@ import { CITY_OVERVIEW_MAX_ZOOM } from '@/lib/mapCoverage';
 import { PARKING_MAX_AGE_MS, PARKING_MIN_ZOOM, type ParkingSnapshot } from '@/lib/parking';
 import { answerStations, type StationPlace } from '@/lib/bikeStations';
 import { scooterResponse } from '@/lib/scooterResponse';
-import { providersOnBreak, snapshotPaused, springPaused, type ProviderBreak } from '@/lib/seasonalPauses';
+import { feedPaused, providersOnBreak, snapshotPaused, springPaused, type ProviderBreak } from '@/lib/seasonalPauses';
 import { withUnsupported } from '@/lib/unsupportedProviders';
 import { effectiveRange, passesMinimums, reportsBatteryOnly } from '@/lib/range';
 import { addBatteryRanges, batteryFullRange } from '@/lib/batteryFullRanges';
@@ -274,8 +274,22 @@ const failedAtOperator = (feed: FeedSnapshot) => feed.failed && feed.attemptedAt
  * Lime's of 31 October, the evening before its pause.
  */
 function quietInPause(feed: FeedSnapshot, now: number, usable: (feed: FeedSnapshot) => boolean, kinds?: ReadonlySet<VehicleKind>): boolean {
-  return !usable(feed) && snapshotPaused(feed, now) && !(wantsBikes(kinds) && bikesRunInPause(feed));
+  return !usable(feed) && snapshotPaused(feed, now) && !backInPause(feed) && !(wantsBikes(kinds) && bikesRunInPause(feed));
 }
+
+/**
+ * Whether the feed's operator is back before its pause ends: its last read, itself in the pause, went through and listed
+ * scooters. They are awaited, shown and counted as any other's, unlike those last read before the pause. Voi put 405
+ * back in Kristiansand from 21 December 2026, in its pause "until the streets are clear": a map opened there more than
+ * 15 minutes after the feed's last read showed none, and said nothing was coming. One that fails is quiet again, and one
+ * whose operator says its season is over (seasonOver) is not back; nor is one read on the pause's first day, while its
+ * operator still takes its scooters in.
+ */
+export const backInPause = (feed: FeedSnapshot): boolean => {
+  if (feed.failed || feed.seasonOver || !feed.vehicles.some(vehicle => !isBike(vehicle))) return false;
+  const read = feed.reads?.lastAt ?? feed.observedAt;
+  return feedPaused(feed.id, read) && feedPaused(feed.id, read - 24 * 60 * 60_000);
+};
 
 /**
  * Whether the feed rents bikes on through its scooters' pause, as Lime's in Mississauga, which lists e-bikes alone all
@@ -519,8 +533,8 @@ export function buildCityOverview(feeds: FeedSnapshot[], now: number,
  * scooters the whole build takes seconds, which the cache spends between steps on the map's requests.
  *
  * A feed in its seasonal pause counts only while the map shows its positions: an operator who brings
- * its scooters back early, as one until the streets are clear may, is counted. Its older ones are not,
- * though `counts` takes them: Lime's groups nobody looks at are swept every three days (limeAreas.ts),
+ * its scooters back early, as one until the streets are clear may, is counted, and as any other's after
+ * that (backInPause). Those read before the pause are not, though `counts` takes them: Lime's groups nobody looks at are swept every three days (limeAreas.ts),
  * and Red Deer's, paused from 1 November 2026, still counted 151 scooters read on 31 October the
  * next morning. Not counted, it is quiet in the town's health (quietInPause), neither failed nor stale. The bikes
  * of one that rents them on (bikesRunInPause) count as any other's, and its failure is named to a request for bikes.
@@ -528,7 +542,7 @@ export function buildCityOverview(feeds: FeedSnapshot[], now: number,
 export function* cityOverviewSteps(feeds: FeedSnapshot[], now: number, countsUnpaused: (feed: FeedSnapshot) => boolean,
   retention?: (feedId: string) => number | undefined): Generator<void, MobilitySnapshot['overview']> {
   const pausedBikes = (feed: FeedSnapshot) => !showsPositions(feed, now) && snapshotPaused(feed, now) && bikesRunInPause(feed);
-  const counts = (feed: FeedSnapshot) => countsUnpaused(feed) && (showsPositions(feed, now) || !snapshotPaused(feed, now));
+  const counts = (feed: FeedSnapshot) => countsUnpaused(feed) && (showsPositions(feed, now) || !snapshotPaused(feed, now) || backInPause(feed));
   const countsBikes = (feed: FeedSnapshot) => counts(feed) || (countsUnpaused(feed) && pausedBikes(feed));
   // A feed not yet collected since the cache registered it, as one the catalog added before a restart, is on its
   // way, not failed: its source is stale in its towns' health, until a build after its first collection
@@ -1053,7 +1067,7 @@ function answerSnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom: numb
     const firstParts = !feed.skipped && feed.reads !== undefined && showsPositions(feed, now);
     const maxAgeMs = options.lastSeenMaxAgeMs?.(feed.id);
     // Of a feed in its pause that rents its bikes on (bikesRunInPause), the scooters it last listed are away.
-    const bikesAlone = !showing(feed) && snapshotPaused(feed, now);
+    const bikesAlone = !showing(feed) && snapshotPaused(feed, now) && !backInPause(feed);
     if (!(firstParts || showsLastSeen(feed, now, fading, maxAgeMs)) || quiet(feed)) continue;
     // Where the sweep under way has looked; beside the last positions, what it has read again (sweptAgain).
     const swept = shownSweep(feed, now)?.swept ?? [], again = beside.get(feed);

@@ -8,7 +8,7 @@ import { parseScooterAgent, parseScooterClient, parseScooterPassCheck, parseScoo
 import { scooterView } from '../src/lib/scooterView';
 import { parseScooterQuery, scooterAnswerZoom } from '../src/lib/scooterQuery';
 import { shouldClusterAtZoom } from '../src/lib/clustering';
-import { answerKeepUntil, bikesRunInPause, collectsSlowly, demandedFeeds, feedsForQuery, lacksKinds, querySnapshot, showsPositions, VEHICLE_MAX_AGE_MS,
+import { answerKeepUntil, backInPause, bikesRunInPause, collectsSlowly, demandedFeeds, feedsForQuery, lacksKinds, querySnapshot, showsPositions, VEHICLE_MAX_AGE_MS,
   type FeedSnapshot, type MobilitySnapshot } from '../src/lib/scooterSnapshots';
 import { wantsBikes } from '../src/lib/vehicleKinds';
 import { ScooterFeedsUnavailableError } from '../src/lib/scooterFeeds';
@@ -344,9 +344,10 @@ export function createSnapshotServer(options: ServerOptions) {
       // for the first such feed to come back, and the others that come with it. A slow feed's sweep is
       // not waited for: its last positions stand faded, and its sweep's finds come in on the next requests.
       // Nor is a feed in its seasonal pause: the map shows the pause, and an operator back early comes in
-      // on the next request. One that rents bikes on is, by a request for them (bikesRunInPause).
+      // on the next request, and is waited for from then on (backInPause). One that rents bikes on is, by a
+      // request for them (bikesRunInPause).
       const quick = watched.filter(feed => !feed.failed && (!showsPositions(feed, now) || lacking.has(feed.id)) && !collectsSlowly(feed) &&
-        (!snapshotPaused(feed, now) || (wantsBikes(parsed.query.vehicleKinds) && bikesRunInPause(feed))) && refresher.refreshing(feed.id)).map(feed => feed.id);
+        (!snapshotPaused(feed, now) || backInPause(feed) || (wantsBikes(parsed.query.vehicleKinds) && bikesRunInPause(feed))) && refresher.refreshing(feed.id)).map(feed => feed.id);
       if (quick.length) {
         const coldWaitMs = options.coldWaitMs ?? COLD_WAIT_MS;
         const came = await refresher.wait(quick, coldWaitMs, true);

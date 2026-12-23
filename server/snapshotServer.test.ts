@@ -755,6 +755,19 @@ describe('collection on demand', () => {
     expect(body.meta.sources.france).toBe('skipped');
   });
 
+  it('waits for an operator back before its pause ends, as for any other', async () => {
+    // Voi's Moss, paused from 17 December 2026 until the streets are clear: once it lists scooters again, a map opened
+    // there more than 15 minutes after its last read showed none, and the pause.
+    vi.useFakeTimers({ toFake: ['Date'], now: Date.UTC(2027, 1, 20, 12) });
+    try {
+      const { scheduler, snapshot } = cache([feed('norway:voi_no_moss', lyon, Date.now() - minutes(20), { provider: 'voi' })], 50);
+      stops.push(() => scheduler.stop());
+      const { port } = await start(undefined, { snapshot, refresher: scheduler });
+      const body = await (await fetch(lyonUrl(port), { headers })).json() as ScooterResponse;
+      expect(body.vehicles.map(item => item.vehicle_id)).toEqual(['norway:voi_no_moss-new']);
+    } finally { vi.useRealTimers(); }
+  });
+
   it('waits for the bikes a feed rents on through its scooters\' pause, for a request for bikes alone', async () => {
     // As Lime's in Mississauga, whose e-bikes stay out all winter: the first answer said "no bikes" and nothing of their coming.
     const paused = () => feed('france:dott_fr_lyon', lyon, Date.now() - minutes(20), { seasonOver: true,

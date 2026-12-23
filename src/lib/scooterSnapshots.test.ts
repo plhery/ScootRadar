@@ -1013,11 +1013,42 @@ describe('feeds collected on demand', () => {
     expect(redDeer([back], at).batteries.lime?.reduce((a, b) => a + b, 0)).toBe(2);
   });
 
+  it('counts, awaits and shows the scooters of an operator back before its pause ends, as any other\'s', () => {
+    // Voi put 405 scooters back in Kristiansand from 21 December 2026, in its pause "until the streets are clear": read
+    // 19 minutes ago, they were in no total and the map opened there was empty, with nothing said to be coming. As now
+    // with Voi's Moss, once it is back.
+    const system = REGIONAL_SCOOTER_SYSTEMS.find(item => item.id === 'voi_no_moss')!;
+    const id = `${regionalSource(system)}:${system.id}`;
+    const [area] = serviceAreas(system);
+    const [lat, lng] = area.center;
+    const box = { south: lat - 0.02, west: lng - 0.03, north: lat + 0.02, east: lng + 0.03 };
+    const pause = Date.UTC(2026, 11, 16, 23);
+    const read = (at: number, age: number, more: Partial<FeedSnapshot> = {}) => feed({ id, source: 'norway', provider: 'voi',
+      coverage: serviceAreas(system).map(area => area.bounds), observedAt: at - minutes(age), attemptedAt: at - minutes(age), collectedAt: at - minutes(age),
+      vehicles: [{ ...vehicle('back'), lat, lng, provider: 'voi' }], ...more });
+    const said = (record: FeedSnapshot, at: number) => {
+      const overview = buildCityOverview([record], at, () => true);
+      const { meta } = querySnapshot({ ...snapshot([record]), overview }, { ...query, bounds: box }, 16, at, { refreshing: new Set([id]) });
+      return { counted: overview.cities.reduce((sum, city) => sum + (city.batteries.voi ?? []).reduce((a, b) => a + b, 0), 0),
+        refreshing: meta.refreshing === true, failed: meta.failedSources.filter(source => source === id) };
+    };
+    const later = pause + 5 * 86_400_000;
+    expect(said(read(later, 19), later)).toEqual({ counted: 1, refreshing: true, failed: [] });
+    // Read before the pause began, or listing none, or failing since: the pause is all there is to say.
+    const quiet = { counted: 0, refreshing: false, failed: [] };
+    expect(said(read(pause + minutes(10), 19), pause + minutes(10))).toEqual(quiet);
+    // On its first day the operator may still be taking them in.
+    expect(said(read(pause + minutes(20 * 60), 19), pause + minutes(20 * 60))).toEqual(quiet);
+    expect(said(read(later, 19, { vehicles: [] }), later)).toEqual(quiet);
+    expect(said(read(later, 19, { failed: true, stale: true }), later)).toEqual(quiet);
+  });
+
   it('keeps the bikes of a feed whose scooters are paused, and names its failure to a request for bikes alone', () => {
     // Lime's Mississauga feed lists e-bikes alone all winter; its scooters' pause, from 14 December 2026, silenced them too.
     const system = REGIONAL_SCOOTER_SYSTEMS.find(item => item.id === 'lime_ca_mississauga')!;
     const id = `${regionalSource(system)}:${system.id}`;
-    const at = Date.parse('2026-12-21T17:00:00Z');
+    // Ten minutes into it: the scooters were read before.
+    const at = Date.parse('2026-12-14T05:10:00Z');
     const there = { lat: 43.589, lng: -79.6441, provider: 'lime' };
     const lime = (age: number, more: Partial<FeedSnapshot> = {}) => feed({ id, source: 'canada', provider: 'lime',
       coverage: serviceAreas(system).map(area => area.bounds), observedAt: at - minutes(age), attemptedAt: at - minutes(1), collectedAt: at - minutes(age),

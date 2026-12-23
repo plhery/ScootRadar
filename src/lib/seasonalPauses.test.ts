@@ -193,8 +193,9 @@ describe('a city with a winter pause', () => {
   });
 
   it('shows the pause, not "refreshing" over the scooters last listed, while a request collects the feed again', () => {
-    // Bird's last collection listed a scooter an hour ago, slowly, as an app map would: collected again
-    // for the request, out of season it would stand faded under "refreshing".
+    // Bird's last collection listed a scooter an hour ago, half an hour before its pause began, slowly, as an app map
+    // would: collected again for the request, out of season it would stand faded under "refreshing".
+    const PAUSED = Date.parse('2026-11-16T05:30:00Z');
     const vehicle = { provider: 'bird', lat: 45.5, lng: -73.57, battery: 80, range_m: null, vehicle_id: 'b1', deep_link: null, distance_m: null };
     const at = (now: number): FeedSnapshot => ({ id: 'canada:bird_montreal', source: 'canada' as FeedSnapshot['source'], provider: 'bird',
       coverage: [fixture.systems[0].bounds], vehicles: [vehicle], observedAt: now - 3_600_000, attemptedAt: now - 3_600_000,
@@ -206,7 +207,7 @@ describe('a city with a winter pause', () => {
     const idle = { idleInView: new Set(['canada:bird_montreal']) };
 
     for (const options of [refreshing, idle]) {
-      const paused = answer(JANUARY, options);
+      const paused = answer(PAUSED, options);
       expect(paused.vehicles).toEqual([]);
       expect(paused.lastSeen).toBeUndefined();
       expect(paused.meta).toMatchObject({ failedSources: [], partial: false, stale: false });
@@ -214,6 +215,8 @@ describe('a city with a winter pause', () => {
       expect([paused.meta.refreshing, paused.meta.followUpMs, paused.meta.lastSeenAt]).toEqual([undefined, undefined, undefined]);
       expect(paused.meta.refreshAfterSeconds).toBe(60);
     }
+    // Read since the pause began, its scooters are back (backInPause), and stand faded as in season.
+    expect(answer(JANUARY, refreshing)).toMatchObject({ lastSeen: { vehicles: [{ vehicle_id: 'b1' }] }, meta: { refreshing: true } });
     // In season, the same feed stands faded while it comes.
     const inSeason = answer(JULY, refreshing);
     expect(inSeason.lastSeen?.vehicles).toHaveLength(1);
