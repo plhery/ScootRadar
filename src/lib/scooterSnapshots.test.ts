@@ -417,12 +417,17 @@ it('misses no parking of a feed its operator takes down for its seasonal pause',
   const status = (feeds: FeedSnapshot[], now = at) => querySnapshot(snapshot(feeds), query, 16, now).meta.parkingStatus;
   expect(status([dott, ryde])).toBe('fresh');
   expect(status([dott])).toBe('skipped');
+  // Ryde's and Voi's answer there with an empty list, and their parking is not read either; one back early misses its bays.
+  const empty = { ...ryde, parking: undefined };
+  expect(status([dott, empty])).toBe('skipped');
+  expect(status([dott, { ...empty, vehicles: [{ ...vehicle('back'), provider: 'ryde' }] }])).toBe('failed');
   // The bays of a paused operator that still lists them are shown.
   expect(querySnapshot(snapshot([dott, ryde]), query, 16, at).parking).toEqual([location]);
   // Out of its pause, they are missing.
   const october = Date.parse('2026-10-21T12:00:00Z');
   expect(status([{ ...dott, observedAt: october - 86_400_000, parking: { ...dott.parking!, observedAt: october - 86_400_000 } },
     { ...ryde, observedAt: october, parking: { ...ryde.parking!, observedAt: october } }], october)).toBe('partial');
+  expect(status([{ ...empty, observedAt: october }], october)).toBe('failed');
 });
 
 describe('feeds collected on demand', () => {

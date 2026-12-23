@@ -1195,12 +1195,14 @@ function answerSnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom: numb
     // The app maps' feeds collect no parking, so none of theirs is missing. Nor is that of a feed whose operator lists
     // nothing (skipped), as Dott's in Düsseldorf or Bird's in Lisbon and New York, nor of one taken down for its seasonal
     // pause, as Dott's in Trondheim until March: the dock said there "Parking data unavailable right now", whatever the
-    // other operators' bays, until December 2026.
+    // other operators' bays, until December 2026. Nor of one that answers in its pause with an empty list, as Ryde's and
+    // Voi's there: the cache reads no parking of it (collectFeed.ts).
     // With bikes alone, the bays of the apps that rent bikes in the town, by the catalogs (Desk [796]), or list one: not by
     // the feeds that count above, which left out Ryde's bays in Bærum, whose bikes were away for the winter.
     const parks = bikesAlone(query.vehicleKinds)
       ? feedsForQuery(snapshot, query, zoom).filter(feed => feedRentsBikes(feed) || hasBike(feed.vehicles)) : relevant;
-    const systems = parks.filter(feed => collectsParking(feed) && (shown(feed) || (!feed.skipped && !quiet(feed))));
+    const unread = (feed: FeedSnapshot) => feed.skipped || quiet(feed) || (snapshotPaused(feed, now) && (feed.failed || !feed.vehicles.length));
+    const systems = parks.filter(feed => collectsParking(feed) && (shown(feed) || !unread(feed)));
     const available = systems.filter(shown);
     response.meta.parkingExpiresAt = new Date(Math.min(available.length ? Infinity : now + PARKING_MAX_AGE_MS, ...available.map(baysUntil))).toISOString();
     response.parking = available.flatMap(feed => feed.parking!.locations)
