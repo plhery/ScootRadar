@@ -462,19 +462,6 @@
     },
     {
       "systems": [
-        "spin_us_san_francisco"
-      ],
-      "currency": "USD",
-      "unlock_fee_minor_units": 150,
-      "minute_fee_minor_units": 55,
-      "plus_tax": true,
-      "source": "operator",
-      "url": "https://www.spin.app/city/san-francisco",
-      "quote": "Regular Rates $1 to unlock, $0.55 per minute of use, and $0.50 per trip Fair Wage Fee (+ taxes).",
-      "checked": "2026-12-23"
-    },
-    {
-      "systems": [
         "lime_us_colorado_springs"
       ],
       "currency": "USD",
@@ -687,6 +674,61 @@
       "source": "operator",
       "url": "https://esel.ac/gbfs/system_pricing_plans.json",
       "quote": "Renting is free. A ride ends automatically after 6 hours.",
+      "checked": "2026-12-23"
+    },
+    {
+      "systems": [
+        "luup_jp_shibuya"
+      ],
+      "currency": "JPY",
+      "unlock_fee_minor_units": 5000,
+      "minute_fee_minor_units": 2500,
+      "plus_tax": false,
+      "source": "operator",
+      "url": "https://luup.sc/",
+      "quote": "料金はとってもシンプル※1 基本料金 50円 時間料金 (1分あたり) 東京 25円 大阪, 新大阪・江坂 20円 その他の地域 15円 … ※1 一部地域で価格が異なることがございます",
+      "checked": "2026-12-23"
+    },
+    {
+      "systems": [
+        "luup_jp_osaka"
+      ],
+      "currency": "JPY",
+      "unlock_fee_minor_units": 5000,
+      "minute_fee_minor_units": 2000,
+      "plus_tax": false,
+      "source": "operator",
+      "url": "https://luup.sc/",
+      "quote": "料金はとってもシンプル※1 基本料金 50円 時間料金 (1分あたり) 東京 25円 大阪, 新大阪・江坂 20円 その他の地域 15円 … ※1 一部地域で価格が異なることがございます",
+      "checked": "2026-12-23"
+    },
+    {
+      "systems": [
+        "luup_jp_kyoto",
+        "luup_jp_nagoya",
+        "luup_jp_kawasaki",
+        "luup_jp_yokohama",
+        "luup_jp_sendai",
+        "luup_jp_fukuoka",
+        "luup_jp_hiroshima-city",
+        "luup_jp_kobe",
+        "luup_jp_utsunomiya",
+        "luup_jp_takamatsu-city",
+        "luup_jp_hamamatsu",
+        "luup_jp_sapporo",
+        "luup_jp_kitakyushu",
+        "luup_jp_tsushi",
+        "luup_jp_naha",
+        "luup_jp_onojo",
+        "luup_jp_okazaki"
+      ],
+      "currency": "JPY",
+      "unlock_fee_minor_units": 5000,
+      "minute_fee_minor_units": 1500,
+      "plus_tax": false,
+      "source": "operator",
+      "url": "https://luup.sc/",
+      "quote": "料金はとってもシンプル※1 基本料金 50円 時間料金 (1分あたり) 東京 25円 大阪, 新大阪・江坂 20円 その他の地域 15円 … ※1 一部地域で価格が異なることがございます",
       "checked": "2026-12-23"
     }
   ]

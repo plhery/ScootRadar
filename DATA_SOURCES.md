@@ -226,13 +226,17 @@ with the unlock fee. Where the operator gives a range a minute, as Lime does
 in New York ($0.45 to $0.50), the card gives its lowest, "from $0.45 a
 minute", with the unlock fee. Among them are PubliBike in Zürich and Biel, Hopp
 in Konstanz (from the text of its own feed, which links that price to no
-vehicle), Naolib in Nantes, Lime in New York, Lime and Spin in San Francisco,
+vehicle), Naolib in Nantes, Lime in New York and San Francisco,
 and, from the city's page, Lime in Colorado Springs and Raleigh, Lime and Spin in
-Durham, Spin in Fort Collins, and Bird in Windsor. Bird publishes no prices on
+Durham, Spin in Fort Collins, and Bird in Windsor. LUUP's rider map names no
+price either, and since 23 December 2026 its 19 towns take the one on
+[luup.sc](https://luup.sc/): ¥50 to start, then ¥25 a minute in Tokyo, ¥20 in
+Osaka and ¥15 elsewhere, though it says a few areas may differ. Bird publishes no prices on
 its sites, and Lime only for New York and San Francisco, so most of their systems
 still show none. Read again on 23 December 2026, Raleigh's page no longer has a
 price for Spin, which has some ten scooters left there, and UC Davis's says Spin
-ended its service on 30 November: both prices were taken out.
+ended its service on 30 November: both prices were taken out. So was Spin's in San
+Francisco, where it rents no more since 1 December 2026 and its page is gone.
 
 Lime's pages for New York and San Francisco and Durham's show automated reads a
 security check (Cloudflare's "Performing security verification", with status

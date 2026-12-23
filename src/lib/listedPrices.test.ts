@@ -7,6 +7,7 @@ import {
 } from './listedPrices';
 import { REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_SYSTEMS } from './regionalScooterSystems';
 import { WEEKDAYS } from './rentalCurfews';
+import { formatRidePrice } from './ridePrice';
 import type { Vehicle } from './types';
 
 const at = (iso: string) => Date.parse(iso);
@@ -219,6 +220,21 @@ describe('data/listed-prices.json', () => {
         expect(entry.plus_tax).toBe(false);
       }
     }
+  });
+
+  it("gives LUUP's scooters their town's price, in whole yen: 25 a minute in Tokyo, 20 in Osaka, 15 elsewhere", () => {
+    const luup = REGIONAL_SCOOTER_SYSTEMS.filter(system => system.provider === 'luup');
+    const minute = Object.fromEntries(luup.map(({ id, country, bounds }) => {
+      const port: Vehicle = { provider: 'luup', vehicle_id: `${id}:station:port:1`, lat: (bounds.south + bounds.north) / 2,
+        lng: (bounds.west + bounds.east) / 2, battery: null, range_m: null, deep_link: null, distance_m: null };
+      const [{ pricing }] = withListedPricing({ id }, [port], at('2026-12-24T00:00:00Z'));
+      expect(pricing, id).toMatchObject({ currency: 'JPY', unlock_fee_minor_units: 5000, listed_on: expect.any(String) });
+      expect(formatRidePrice(pricing!.unlock_fee_minor_units, 'JPY', 'en', 'US'), country).toBe('¥50');
+      return [id, formatRidePrice(pricing!.minute_fee_minor_units, 'JPY', 'en', 'US')];
+    }));
+    const { luup_jp_shibuya: tokyo, luup_jp_osaka: osaka, ...others } = minute;
+    expect([tokyo, osaka]).toEqual(['¥25', '¥20']);
+    expect(new Set(Object.values(others))).toEqual(new Set(['¥15']));
   });
 
   it('gives each system at most one price for the whole of it, for each kind of vehicle', () => {
