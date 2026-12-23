@@ -1997,7 +1997,11 @@ hold none but paused feeds, and can end the same way.
   in, and the council decides early in 2027 whether shared scooters come back
   ([The
   Laker](https://thelaker.ca/shared-micromobility-pilot-project-concludes-as-shared-e-scooters-and-e-bikes-removed-for-winter/),
-  read on 22 December), so it is not paused as a winter break. Its "feed
+  read on 22 December), so it is not paused as a winter break. The city's own
+  page says the same: the pilot "will conclude for the season on Monday, Nov.
+  30", its two years end with it and a report goes to the council early in 2027,
+  while Bird's list of towns still names Halifax (both read on 23 December). The
+  map shows the town empty without a word meanwhile. Its "feed
   empty" alert is silenced in Grafana until 1 May 2027 (`fb3a3258`). Retire it
   if the council ends the scheme or chooses another operator.
 - **December 2026:** Al Ain, in Dott's Abu Dhabi feed (16 to 18 scooters), and
@@ -2179,6 +2183,10 @@ hold none but paused feeds, and can end the same way.
   Naples and Playa de las Américas were retired on 16 December; Rome and
   Gijón still listed a few scooters on 18 December and come out on 15
   January (above).
+  Bird's own list of towns ([bird.co](https://www.bird.co/map/), read on 23
+  December) names none of the French and Portuguese towns of this entry and the
+  one above any more, nor Santa Monica, Culver City, Long Beach, Sacramento,
+  Mesa, Scottsdale, St. Louis, Innsbruck or Ogden.
   No notice found names Portugal, France or Switzerland, where Zürich's
   feed fell from 801 to 33 and Basel's from 203 to 30 (`bird-zurich`,
   `bird-basel`, Bird's own feeds on `mds.bird.co`). Zürich's then stopped
