@@ -161,12 +161,14 @@ const STALL_REPORT_DELAYS_MS: Readonly<Record<string, number>> = {
 
 /**
  * Longer for a national feed Lime's groups stand by for (hasStandby) when it stalls while sharedmobility.ch still answers.
- * Lime's Zürich, Basel and Uster stopped there together at about 01:15 UTC on 10 and 11 November 2026, no other
- * operator's feed with them, and each stayed expired for 23 to 27 minutes (SCOOTRADAR-CACHE-6D), Basel and Uster
- * again for 13 minutes from 03:21 on the 11th, while the groups read the towns from Lime; on the 12th none stopped.
- * Sentry hears of such a stall once it outlasts any seen; a failure that may be ours, as usual.
+ * Lime's Zürich, Basel and Uster stop there all the time: from 8 to 23 December 2026 each expired some 190 times, most
+ * for 4 minutes, 23 to 33 times for over an hour and once for 24 hours, and came back by itself (SCOOTRADAR-CACHE-6D,
+ * 77 events in 14 days with a wait of an hour). The groups read the towns from Lime meanwhile, at once where somebody
+ * looks: of the 134 hours Basel's copy was down in nine days, its groups had no scooter for 2. So Sentry hears of a
+ * stall only once it is likely for good, after two days. A group that fails is a feed of its own, told as Lime's; a
+ * failure of the national feed that may be ours is told as usual.
  */
-const STANDBY_STALL_REPORT_DELAY_MS = 60 * 60_000;
+const STANDBY_STALL_REPORT_DELAY_MS = 48 * 60 * 60_000;
 
 /**
  * Longer for a feed whose host refuses it for asking too often (HTTP 429), as its last collection failed on: Sentry is

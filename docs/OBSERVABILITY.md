@@ -1262,11 +1262,12 @@ Tracing is off, and no trace headers go to the operators' feeds.
   answers it with an empty document (`UpstreamEmptyDocumentError`) or one refused for its time:
   it served its station documents empty, HTTP 200 with Content-Length 0, from about 03:55 UTC on
   3 December 2026, the day the feed went on, with one whole copy at 04:59, and Sentry heard of
-  its expiries at 04:24 and 05:14 (SCOOTRADAR-CACHE-6P); an hour for Lime's Zürich, Basel and Uster
-  feeds while sharedmobility.ch still answers them: they stopped together at about 01:15 UTC on
-  10 and 11 November 2026, no other operator's with them, and stayed expired up to 27 minutes
-  (Basel and Uster again for 13 minutes from 03:21 on the 11th; none on the 12th) while Lime's
-  groups standing by for them read the towns; 30 for a feed whose last collection its host
+  its expiries at 04:24 and 05:14 (SCOOTRADAR-CACHE-6P); two days for Lime's Zürich, Basel and
+  Uster feeds while sharedmobility.ch still answers them: they stop all the time, some 190 times
+  each from 8 to 23 December 2026, most for 4 minutes and once for 24 hours, and come back by
+  themselves (SCOOTRADAR-CACHE-6D, 77 events in 14 days with a wait of an hour), while Lime's
+  groups standing by for them read the towns, at once where somebody looks, and are told on
+  their own if they fail; 30 for a feed whose last collection its host
   refused for asking too often (429), a throttle that lifts by itself: Atom's host for Yoio
   refused Erfurt from 17:03 UTC on 28 November 2026, collected 3 times an hour, and it was back
   after 19 minutes expired, Göttingen's after 5 that morning (SCOOTRADAR-CACHE-6N), while a

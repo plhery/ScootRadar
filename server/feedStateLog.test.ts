@@ -508,7 +508,7 @@ it('tells Sentry of a feed refused for asking too often (429) only after half an
   expect(reported).toEqual([[erfurt, third + minutes(25)]]);
 });
 
-it('tells Sentry of a stall of a national feed Lime\'s groups stand by for only once it outlasts any seen', () => {
+it('tells Sentry of a stall of a national feed Lime\'s groups stand by for only once it is likely for good', () => {
   const host = 'api.sharedmobility.ch';
   const delay = (id: string, failure: FeedFailure | undefined, changes: Partial<FeedSnapshot> = {}) => {
     const current = feed({ id, source: 'national', provider: 'lime', failed: true, ...changes });
@@ -517,8 +517,8 @@ it('tells Sentry of a stall of a national feed Lime\'s groups stand by for only 
   // The status of 11 November 2026: 948 seconds old at the first failure, 2,434 at the last.
   const stalled = { message: 'Status timestamp is missing or out of date', statusAgeSeconds: 948 };
   expect(['national:lime_zurich', 'national:lime_basel', 'national:lime_uster'].map(id => delay(id, stalled)))
-    .toEqual([60, 60, 60]);
-  expect(delay('national:lime_zurich', undefined, { failed: false })).toBe(60);
+    .toEqual([48 * 60, 48 * 60, 48 * 60]);
+  expect(delay('national:lime_zurich', undefined, { failed: false })).toBe(48 * 60);
   // No answer, or another operator's stall there: as usual; asking too often: half an hour.
   expect(delay('national:lime_zurich', { message: 'fetch failed' })).toBe(5);
   expect(delay('national:lime_zurich', { message: 'GBFS request failed with HTTP 429', httpStatus: 429 })).toBe(30);
