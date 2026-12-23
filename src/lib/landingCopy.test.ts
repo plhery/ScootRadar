@@ -248,10 +248,11 @@ describe('the links of the landing page', () => {
 
 describe('what the landing page says of the snapshot', () => {
   it('names every provider it counts', () => {
-    // The first card names the seven by Zürich main station, in each language.
+    // The first card names the seven by Zürich main station, in each language, but for Bird, which left on 7 December 2026.
     expect(LANDING_NEAREST).toHaveLength(7);
     for (const locale of LANDING_LOCALES) {
-      for (const { name } of LANDING_NEAREST) expect(LANDING_COPY[locale].know.all.text, locale).toContain(name);
+      const { text } = LANDING_COPY[locale].know.all;
+      for (const { name, gone } of LANDING_NEAREST) expect(text.includes(name), `${locale} ${name}`).toBe(!gone);
     }
   });
 

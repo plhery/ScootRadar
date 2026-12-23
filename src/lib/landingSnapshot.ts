@@ -20,6 +20,9 @@ export interface LandingNearest {
   pricing: RidePricing | null;
   /** What its card says under the name, in this order. */
   shows: readonly LandingNearestFact[];
+  /** Left the city since (data/departed-providers.json): the page no longer names it among the city's providers. Its card
+      stays beside the pictures of the day, which show its scooter, until they are taken again. */
+  gone?: true;
 }
 
 export const LANDING_SNAPSHOT_DATE = '2026-10-12';
@@ -36,7 +39,7 @@ export const LANDING_NEAREST: readonly LandingNearest[] = [
   { provider: 'lime', name: 'Lime', distanceM: 69, battery: null, rangeM: 21_581, pricing: null, shows: ['range'] },
   { provider: 'publibike', name: 'PubliBike', distanceM: 70, battery: null, rangeM: null, pricing: null, shows: ['bike'] },
   { provider: 'bolt', name: 'Bolt', distanceM: 77, battery: 61, rangeM: 37_100, pricing: CHF(100, 42), shows: ['battery', 'range'] },
-  { provider: 'bird', name: 'Bird', distanceM: 79, battery: 68, rangeM: 23_160, pricing: null, shows: ['battery', 'range'] },
+  { provider: 'bird', name: 'Bird', distanceM: 79, battery: 68, rangeM: 23_160, pricing: null, shows: ['battery', 'range'], gone: true },
   { provider: 'hopp', name: 'Hopp', distanceM: 105, battery: 51, rangeM: 18_000, pricing: CHF(100, 40), shows: ['battery', 'price'] },
   { provider: 'dott', name: 'Dott', distanceM: 142, battery: 69, rangeM: 42_496, pricing: null, shows: ['battery', 'range'] },
 ];

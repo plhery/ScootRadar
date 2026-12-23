@@ -226,7 +226,7 @@ export const LANDING_COPY: Record<LandingLocale, LandingCopy> = {
       title: 'Everything you want to know before you start walking.',
       all: {
         title: 'Every provider. One map.',
-        text: `In a city like Zürich, Bird, Bolt, Dott, Hopp, Lime, Voi and PubliBike each have an app that shows only their own fleet. ${SITE_NAME} shows the lot, so the nearest one is simply the nearest one.`,
+        text: `In a city like Zürich, Bolt, Dott, Hopp, Lime, Voi and PubliBike each have an app that shows only their own fleet. ${SITE_NAME} shows the lot, so the nearest one is simply the nearest one.`,
         close: (first, firstDistance, second, secondDistance) =>
           `By Zürich main station, a ${first} is ${firstDistance} away and a ${second} is ${secondDistance}. It takes two apps to learn that, or one map.`,
         providers: 'Providers in Zürich',
@@ -358,7 +358,7 @@ export const LANDING_COPY: Record<LandingLocale, LandingCopy> = {
       title: 'Alles, was du wissen willst, bevor du losläufst.',
       all: {
         title: 'Alle Anbieter. Eine Karte.',
-        text: `In einer Stadt wie Zürich haben Bird, Bolt, Dott, Hopp, Lime, Voi und PubliBike je eine eigene App, und jede zeigt nur die eigene Flotte. ${SITE_NAME} zeigt alle. Dann ist der nächste Scooter auch wirklich der nächste.`,
+        text: `In einer Stadt wie Zürich haben Bolt, Dott, Hopp, Lime, Voi und PubliBike je eine eigene App, und jede zeigt nur die eigene Flotte. ${SITE_NAME} zeigt alle. Dann ist der nächste Scooter auch wirklich der nächste.`,
         close: (first, firstDistance, second, secondDistance) =>
           `Am Zürcher Hauptbahnhof steht ein ${first} in ${firstDistance} Entfernung und ein ${second} in ${secondDistance}. Dafür brauchst du zwei Apps. Oder eine Karte.`,
         providers: 'Anbieter in Zürich',
@@ -490,7 +490,7 @@ export const LANDING_COPY: Record<LandingLocale, LandingCopy> = {
       title: 'Tout ce que vous voulez savoir avant de vous mettre en route.',
       all: {
         title: 'Tous les opérateurs. Une seule carte.',
-        text: `Dans une ville comme Zurich, Bird, Bolt, Dott, Hopp, Lime, Voi et PubliBike ont chacun leur app, qui ne montre que leur propre flotte. ${SITE_NAME} montre toutes les flottes : la trottinette la plus proche est donc simplement la plus proche.`,
+        text: `Dans une ville comme Zurich, Bolt, Dott, Hopp, Lime, Voi et PubliBike ont chacun leur app, qui ne montre que leur propre flotte. ${SITE_NAME} montre toutes les flottes : la trottinette la plus proche est donc simplement la plus proche.`,
         close: (first, firstDistance, second, secondDistance) =>
           `Près de la gare centrale de Zurich, une ${first} est à ${firstDistance} et une ${second} à ${secondDistance}. Pour le savoir, il faut deux apps, ou une seule carte.`,
         providers: 'Opérateurs à Zurich',
@@ -622,7 +622,7 @@ export const LANDING_COPY: Record<LandingLocale, LandingCopy> = {
       title: 'Tutto quello che vuoi sapere prima di metterti in cammino.',
       all: {
         title: 'Tutti gli operatori. Una sola mappa.',
-        text: `In una città come Zurigo, Bird, Bolt, Dott, Hopp, Lime, Voi e PubliBike hanno ciascuno la sua app, che mostra solo la propria flotta. ${SITE_NAME} li mostra tutti: il mezzo più vicino è semplicemente il più vicino.`,
+        text: `In una città come Zurigo, Bolt, Dott, Hopp, Lime, Voi e PubliBike hanno ciascuno la sua app, che mostra solo la propria flotta. ${SITE_NAME} li mostra tutti: il mezzo più vicino è semplicemente il più vicino.`,
         close: (first, firstDistance, second, secondDistance) =>
           `Vicino alla stazione centrale di Zurigo, un ${first} è a ${firstDistance} e un ${second} a ${secondDistance}. Per saperlo servono due app, oppure una sola mappa.`,
         providers: 'Operatori a Zurigo',
@@ -754,7 +754,7 @@ export const LANDING_COPY: Record<LandingLocale, LandingCopy> = {
       title: 'Alt du vil vite før du begynner å gå.',
       all: {
         title: 'Alle operatørene. Ett kart.',
-        text: `I en by som Zürich har Bird, Bolt, Dott, Hopp, Lime, Voi og PubliBike hver sin app, og hver app viser bare sin egen flåte. ${SITE_NAME} viser alle sammen, så den nærmeste er rett og slett den nærmeste.`,
+        text: `I en by som Zürich har Bolt, Dott, Hopp, Lime, Voi og PubliBike hver sin app, og hver app viser bare sin egen flåte. ${SITE_NAME} viser alle sammen, så den nærmeste er rett og slett den nærmeste.`,
         close: (first, firstDistance, second, secondDistance) =>
           `Ved Zürich hovedstasjon står en ${first} ${firstDistance} unna, og en ${second} ${secondDistance} unna. For å vite det trenger du to apper, eller ett kart.`,
         providers: 'Operatører i Zürich',
@@ -886,7 +886,7 @@ export const LANDING_COPY: Record<LandingLocale, LandingCopy> = {
       title: 'Alles wat je wilt weten voor je op pad gaat.',
       all: {
         title: 'Alle aanbieders. Eén kaart.',
-        text: `In een stad als Zürich hebben Bird, Bolt, Dott, Hopp, Lime, Voi en PubliBike elk een eigen app die alleen hun eigen vloot toont. ${SITE_NAME} toont ze allemaal, dus de dichtstbijzijnde is gewoon de dichtstbijzijnde.`,
+        text: `In een stad als Zürich hebben Bolt, Dott, Hopp, Lime, Voi en PubliBike elk een eigen app die alleen hun eigen vloot toont. ${SITE_NAME} toont ze allemaal, dus de dichtstbijzijnde is gewoon de dichtstbijzijnde.`,
         close: (first, firstDistance, second, secondDistance) =>
           `Bij het centraal station van Zürich staat een ${first} op ${firstDistance} en een ${second} op ${secondDistance}. Daarvoor heb je twee apps nodig, of één kaart.`,
         providers: 'Aanbieders in Zürich',
@@ -1017,7 +1017,7 @@ export const LANDING_COPY: Record<LandingLocale, LandingCopy> = {
       title: 'Tudo o que quer saber antes de se pôr a caminho.',
       all: {
         title: 'Todos os operadores. Um só mapa.',
-        text: `Numa cidade como Zurique, Bird, Bolt, Dott, Hopp, Lime, Voi e PubliBike têm cada um a sua app, que só mostra a própria frota. O ${SITE_NAME} mostra as frotas todas juntas: a trotinete mais próxima é mesmo a mais próxima.`,
+        text: `Numa cidade como Zurique, Bolt, Dott, Hopp, Lime, Voi e PubliBike têm cada um a sua app, que só mostra a própria frota. O ${SITE_NAME} mostra as frotas todas juntas: a trotinete mais próxima é mesmo a mais próxima.`,
         close: (first, firstDistance, second, secondDistance) =>
           `Junto à estação central de Zurique, há uma ${first} a ${firstDistance} e uma ${second} a ${secondDistance}. Para saber isto, são precisas duas apps. Ou um mapa.`,
         providers: 'Operadores em Zurique',
@@ -1148,7 +1148,7 @@ export const LANDING_COPY: Record<LandingLocale, LandingCopy> = {
       title: 'Todo lo que quieres saber antes de echar a andar.',
       all: {
         title: 'Todos los operadores. Un solo mapa.',
-        text: `En una ciudad como Zúrich, Bird, Bolt, Dott, Hopp, Lime, Voi y PubliBike tienen cada uno su app, y cada app solo muestra su propia flota. ${SITE_NAME} las muestra todas, así que el más cercano es, sin más, el más cercano.`,
+        text: `En una ciudad como Zúrich, Bolt, Dott, Hopp, Lime, Voi y PubliBike tienen cada uno su app, y cada app solo muestra su propia flota. ${SITE_NAME} las muestra todas, así que el más cercano es, sin más, el más cercano.`,
         close: (first, firstDistance, second, secondDistance) =>
           `Junto a la estación central de Zúrich, un ${first} está a ${firstDistance} y un ${second}, a ${secondDistance}. Para saberlo hacen falta dos apps, o un solo mapa.`,
         providers: 'Operadores en Zúrich',
@@ -1282,7 +1282,7 @@ export const LANDING_COPY: Record<LandingLocale, LandingCopy> = {
       title: 'Allt sem þú vilt vita áður en þú leggur af stað.',
       all: {
         title: 'Öll fyrirtækin. Eitt kort.',
-        text: `Í borg eins og Zürich hafa Bird, Bolt, Dott, Hopp, Lime, Voi og PubliBike hvert sitt app, sem sýnir aðeins eigin flota. ${SITE_NAME} sýnir þá alla, svo næsta rafskúta er einfaldlega sú næsta.`,
+        text: `Í borg eins og Zürich hafa Bolt, Dott, Hopp, Lime, Voi og PubliBike hvert sitt app, sem sýnir aðeins eigin flota. ${SITE_NAME} sýnir þá alla, svo næsta rafskúta er einfaldlega sú næsta.`,
         close: (first, firstDistance, second, secondDistance) =>
           `Við aðallestarstöðina í Zürich er ${first}-rafskúta í ${firstDistance} fjarlægð og ${second}-rafskúta í ${secondDistance}. Það þarf tvö öpp til að komast að því, eða eitt kort.`,
         providers: 'Fyrirtæki í Zürich',

@@ -338,8 +338,8 @@ function LandingPage({ locale }: { locale: LandingLocale }) {
   const priced = LANDING_NEAREST.find(scooter => scooter.pricing);
   const glow = { '--c': tileColor(nearest.provider) } as CSSProperties;
   const languages = LANDING_LOCALES.map(language => ({ locale: language, href: landingPath(language) }));
-  // The providers in the order the page names them: by name, the one with bikes last.
-  const named = [...LANDING_NEAREST].sort(
+  // The city's providers in the order the page names them: by name, the one with bikes last.
+  const named = LANDING_NEAREST.filter(({ gone }) => !gone).sort(
     (a, b) =>
       Number(a.provider === 'publibike') - Number(b.provider === 'publibike') || a.name.localeCompare(b.name),
   );
