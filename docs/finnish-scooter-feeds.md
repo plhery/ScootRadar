@@ -27,8 +27,8 @@ back by 1 May at the latest. Only Voi's feed is paused: Ryde's map, read
 through the Mac's bridge, listed 29 scooters in Jyväskylä on 4 and 5 November,
 so the map does not show the town as off season.
 
-Update, 23 December 2026: **Helsinki** is off season on the map. Dott's scooters
-have been paused there since 12 December and Voi's since the 22nd, the day after
+Update, 23 December 2026: **Helsinki** is off season on the map, by its
+operators' chips. Dott's scooters have been paused there since 12 December and Voi's since the 22nd, the day after
 its map (zone 49), 2,906 on 8 December, came down to 1. The city's
 [permit terms](https://ahjojulkaisu.hel.fi/CF797207-A9AA-C8A6-906D-9AE871400002.pdf)
 ("Talvikausi") keep scooters off the streets outside the season, 1 April to

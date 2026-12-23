@@ -1761,7 +1761,8 @@ The "feed empty" alerts silenced on 8 December 2026 are four silences in
 Grafana (Alerting, Silences, created by `scootradar-lane`): `c16d1c0b`, 22
 Bird and Spin towns, and `4858ada6`, Hopp Bahrain, both until 4 January 2027;
 `31666eff`, six Bolt towns and Lime Rochester, and `ca1073e9`, Lime Ostrava
-and České Budějovice and Bolt Rivne, both until 1 April 2027. A fifth,
+and České Budějovice and Bolt Rivne, both until 1 April 2027 (`31666eff` was
+ended on 23 December: its towns are paused, but Khmelnytskyi, which runs). A fifth,
 `94468526`, made on 10 December, holds Hopp Vestmannaeyjar and Húsavík until
 1 May 2027, and a sixth, `4e56145c`, made the same day, holds Bird Los
 Angeles's "feed stopped" alert until 4 January 2027. Four more were made on 13
@@ -1769,7 +1770,7 @@ December: `d264e59f`, nine winter pauses until 1 April 2027; `a2ce9fb3`, Voi
 Tampere, until 1 May 2027; `50f1a480`, JET Torres, until 15 January 2027; and
 `b3d13dc3`, the "feed stopped" alerts of sharedmobility.ch's Lime Zürich, Basel
 and Uster, until 4 January 2027. Two more came later that day: `6eddd409`, six
-Bolt towns in Estonia, until 1 April 2027, and `e7c2c394`, Ryde Tampere, until
+Bolt towns in Estonia, until 1 April 2027 (ended on 23 December, all paused), and `e7c2c394`, Ryde Tampere, until
 1 May 2027. One was made on 14 December: `925e1dbb`, Dott Helsinki, Kerava and
 Vantaa and Lime Clearfield, until 1 April 2027. The same day the four silences
 of the 15 December entries, `bf07113d` (Spin Auburn), `ed3a58b2` (Bird
@@ -2620,7 +2621,10 @@ hold none but paused feeds, and can end the same way.
     neither rented nor stored there, and sets that season at 1 April to 30
     November, longer or shorter by the weather ([permit terms,
     "Talvikausi"](https://ahjojulkaisu.hel.fi/CF797207-A9AA-C8A6-906D-9AE871400002.pdf)).
-    With Dott's pause, the map shows Helsinki as off season.
+    Dott's and Voi's chips both have the snowman now. The dock's sentence for
+    the town stays away, as in every town with an operator ScootRadar no longer
+    shows (`seasonHere` in `src/lib/dockModel.ts`), Ryde here, though the
+    licence binds Ryde too.
   - Veo West Lafayette (`veo_us_west_lafayette`), taken in by steps from 249
     scooters on 12 December to 2 on the 15th, 1 since, paused from 16 December
     until the streets are clear. Purdue University has the fleet "available for
@@ -2683,7 +2687,7 @@ hold none but paused feeds, and can end the same way.
   Greenwood Village (50), Ryde Sandefjord (18), and Bolt's Panevėžys, with one or
   two, three on the 23rd: read that one on 26 December with Knarvik (below).
   Bolt's Vinnytsia and Botoșani are paused since 23 December (below).
-  The silences (`d264e59f`, `31666eff`, `3595b637`, `6eddd409` until 1 April 2027, `c334aad1` until 1 May) hide a
+  The silences (`d264e59f`, `3595b637` until 1 April 2027, `c334aad1` until 1 May) hide a
   second emptying: pause each from its first day without a scooter, once it
   has listed no more than a stray or two for three days.
 - **1 April 2027:** eight towns taken in but for a scooter or two forgotten in
