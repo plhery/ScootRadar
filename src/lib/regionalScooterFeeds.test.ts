@@ -818,6 +818,20 @@ describe('German and Italian scooter coverage', () => {
     expect(activeSeasonalPause(town('West Lafayette, IN').center, Date.UTC(2026, 11, 23, 12))).toEqual({ city: 'West Lafayette, IN', from: '12-16' });
   });
 
+  it('takes three more towns off from their first day with no more than a scooter or two forgotten in the street', () => {
+    const winter = Date.UTC(2026, 11, 23, 12);
+    for (const [feed, city, from, start] of [
+      ['norway:voi_no_app_409', 'Lillesand', '12-21', Date.UTC(2026, 11, 20, 23)],
+      ['ukraine:bolt_ua_app_501', 'Vinnytsia', '12-05', Date.UTC(2026, 11, 4, 22)],
+      ['romania:bolt_ro_app_1059', 'Botoșani', '12-03', Date.UTC(2026, 11, 2, 22)],
+    ] as const) {
+      expect(feedPaused(feed, start - 1_800_000), feed).toBe(false);
+      expect(feedPaused(feed, start + 1_800_000), feed).toBe(true);
+      expect(feedPaused(feed, Date.UTC(2027, 4, 2, 12)), feed).toBe(false);
+      expect(activeSeasonalPause(town(city).center, winter)).toEqual({ city, from });
+    }
+  });
+
   it('takes Turku\'s city bikes off from 11 December 2026, their first day without a bike, until spring, and Donkey\'s Helsinki from the 10th, by the city\'s licence', () => {
     expect(feedPaused('finland:donkey_fi_turku', Date.UTC(2026, 11, 10, 21))).toBe(false);
     expect(feedPaused('finland:donkey_fi_turku', Date.UTC(2026, 11, 10, 23))).toBe(true);

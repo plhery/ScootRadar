@@ -868,6 +868,11 @@
       },
       "timeZone": "Europe/Oslo",
       "discoveryUrl": "https://api.voiapp.io/v2/rides/vehicles?zone_id=409&include_suggestion=false",
+      "seasonal": {
+        "from": "12-21",
+        "until": "clear",
+        "timeZone": "Europe/Oslo"
+      },
       "voiAppZone": "409"
     },
     {

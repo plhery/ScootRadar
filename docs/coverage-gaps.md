@@ -2673,33 +2673,37 @@ hold none but paused feeds, and can end the same way.
   and Bolt Chernivtsi (`bolt_ua_app_1084`), whose council ended its agreements
   with the operators in August 2026
   ([Hmarochos](https://hmarochos.kiev.ua/2026/08/11/u-chernivczyah-zaboronyly-prokat-elektrosamokativ/)),
-  though Bolt's scooters stayed until 8 December. Their "feed empty" alerts
-  are silenced in Grafana until 1 April 2027, 08:00 UTC (`1e56082b`,
+  though Bolt's scooters stayed until 8 December and 95 were back on the 22nd.
+  Their "feed empty" alerts are silenced in Grafana until 1 April 2027, 08:00 UTC (`1e56082b`,
   `3595b637`, `d264e59f`). Read Innsbruck and Ogden on 4 January with Bird's
-  others, and Chernivtsi when Bolt opens its Ukrainian season, in March: pause
-  those that come back, retire the others.
+  others: pause those that come back, retire the others.
 - **1 April 2027:** towns silenced as winter breaks which list scooters again,
-  so none is paused: Bolt's Lviv (247 on 22 December 2026), Chișinău (230) and
-  Khmelnytskyi (93), Spin Meridian (60) and Greenwood Village (50), Ryde
-  Sandefjord (18), and Bolt's Botoșani and Panevėžys, with one or two each.
-  Bolt Vinnytsia listed one on 20 and 21 December and none since. Their silences (`d264e59f`, `31666eff`,
-  `3595b637`, `6eddd409` until 1 April 2027, `c334aad1` until 1 May) hide a
+  so not paused: Bolt's Lviv (247 on 22 December 2026), Chișinău (230),
+  Khmelnytskyi (93) and, since that day, Chernivtsi (95), Spin Meridian (60) and
+  Greenwood Village (50), Ryde Sandefjord (18), and Bolt's Panevėžys, with one or
+  two, three on the 23rd: read that one on 26 December with Knarvik (below).
+  Bolt's Vinnytsia and Botoșani are paused since 23 December (below).
+  The silences (`d264e59f`, `31666eff`, `3595b637`, `6eddd409` until 1 April 2027, `c334aad1` until 1 May) hide a
   second emptying: pause each from its first day without a scooter, once it
   has listed no more than a stray or two for three days.
-- **1 April 2027:** five towns taken in but for a scooter or two forgotten in
+- **1 April 2027:** eight towns taken in but for a scooter or two forgotten in
   the street, paused since 23 December 2026 as the 80 above, by the same rule,
   each from its first day with no more than those: Bolt's Tallinn
   (`bolt_ee_app_1`, 3,488 on 8 December, 1 from the 16th), Narva
   (`bolt_ee_app_16`, 122, then 2 from the 11th), Kohtla-Järve / Jõhvi
   (`bolt_ee_app_477`, 206, then 1 or 2 from the 11th) and Arad
-  (`bolt_ro_app_1048`, 32, then 0 or 1 from the 11th), and Voi Arendal
-  (`voi_no_arendal`, 76, then 1 or none from the 21st). A stray still shows
+  (`bolt_ro_app_1048`, 32, then 0 or 1 from the 11th), Voi Arendal
+  (`voi_no_arendal`, 76, then 1 or none from the 21st) and Lillesand
+  (`voi_no_app_409`, 65 on the 12th, 1 from the 21st), Bolt Vinnytsia
+  (`bolt_ua_app_501`, none from the 5th but one on the 19th and 20th; Bolt opened
+  it on 12 March 2026 with the Ukrainian towns above) and Bolt Botoșani
+  (`bolt_ro_app_1059`, none from the 3rd, 1 since the 11th). A stray still shows
   where its feed lists it. "None for three days" had missed them, and so did
   the "feed empty" alert until 23 December, which now counts a stray or two as
   none ([Empty feeds](OBSERVABILITY.md#empty-feeds)).
-- **26 December 2026:** two more Voi towns with one scooter since 22
-  December, to pause from that day if they still have no more: Knarvik
-  (`voi_no_app_412`, 81 the day before) and Lillesand (`voi_no_app_409`, 14).
+- **26 December 2026:** Voi Knarvik (`voi_no_app_412`), 81 scooters on the
+  morning of 21 December and one or none since noon: pause it from the 22nd if it
+  still has no more.
 - **4 January 2027:** two feeds empty for ten days without a winter around
   them, each its town's only scooters: BinBin in Pristina
   (`binbin_xk_pristina`, 49 until 11 December, none since the 13th, while its
@@ -2713,7 +2717,7 @@ hold none but paused feeds, and can end the same way.
   December) and Moss (`voi_no_moss`; 215 on 6 December, 84 on the 15th)
   emptied from 15 to 17 December, and Grimstad (`voi_no_app_408`; 89 on 12
   December) on the 20th, Arendal (`voi_no_arendal`) on the 21st, and Lillesand
-  (`voi_no_app_409`) all but one on the 22nd. Voi Oslo (4,162 on 20 December) and Stavanger
+  (`voi_no_app_409`) all but one on the 20th. Voi Oslo (4,162 on 20 December) and Stavanger
   / Sandnes (2,769) still serve, so Entur's feed and the rider map work. No
   notice from Voi or the towns was found, so they are taken for winter pauses
   with no season published, as Voi Trondheim and Lillestrøm, paused until 15

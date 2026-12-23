@@ -151,6 +151,11 @@
         "east": 28.538
       },
       "discoveryUrl": "https://user.live.boltsvc.net/micromobility/search/getVehicles/v2",
+      "seasonal": {
+        "from": "12-05",
+        "until": "clear",
+        "timeZone": "Europe/Kyiv"
+      },
       "boltAppCity": "501",
       "boltAppCategories": [
         "240"
