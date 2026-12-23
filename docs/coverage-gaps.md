@@ -2340,7 +2340,8 @@ hold none but paused feeds, and can end the same way.
   "feed empty" alerts are silenced in Grafana until 15 January 2027, 08:00 UTC. Read
   them again as Auburn; Spin's sale to Bolt may end them too. Veo's West
   Lafayette (`veo_us_west_lafayette`), Purdue University's town, is with them:
-  254 scooters until 12 December, 1 since the 18th.
+  254 scooters until 12 December, 1 since the 18th, its alert silenced until
+  the same day.
 - **15 January 2027:** JET Torres (`jet_br_torres`), in Rio Grande do Sul,
   from 133 scooters on 29 November 2026 to 7 on 1 December and none from 10
   December. The city took irregular scooters off its streets at the end of
@@ -2383,7 +2384,7 @@ hold none but paused feeds, and can end the same way.
   rule is published (see the guide's
   [Night bans](american-scooter-feeds.md#night-bans)). Pawtucket's "feed
   empty" alert, firing from 20 December, is silenced in Grafana until 16
-  January 2027, 08:00 UTC (`3e2b3b0d`). Check that the city publishes terms
+  January 2027, 08:00 UTC (`3e2b3b0d`), and Providence's until the same hour. Check that the city publishes terms
   for 2027, add their hours if they set any, and take the feed out if the
   program ends; if both towns are still empty, pausing or retiring them is
   the user's call. UC San Diego's fleet, ridden after midnight on 21 October
@@ -2640,12 +2641,15 @@ hold none but paused feeds, and can end the same way.
   until the streets are clear. Donkey's Helsinki (`donkey_fi_helsinki`), from
   58 on 8 December to none from the 10th, is not: it began in July 2026 and no
   season was found. Read it again on 15 January.
-- **15 January 2027:** five more of Lime's rider-map markets that emptied
+- **15 January 2027:** six more of Lime's rider-map markets that emptied
   while its cities around them ran on, and where nothing tells a winter break
   from an end: Deva (29 November 2026); Ostrava and České Budějovice (6
-  December); Farmington (8 December); Clearfield (11 December). Their "feed
-  empty" alerts are silenced in Grafana until 1 April 2027 (`3595b637`,
-  `ca1073e9`, `d264e59f`, `925e1dbb`). Read them again, with their towns'
+  December); Farmington (8 December); Clearfield (11 December); Fairfax,
+  Virginia (`lime_us_app_fairfax`, 66 scooters on 12 December, 2 the next
+  morning, one or none since, while Lime's Alexandria and Bird's 104 in
+  Fairfax go on). Their "feed empty" alerts are silenced in Grafana until 1
+  April 2027 (`3595b637`, `ca1073e9`, `d264e59f`, `925e1dbb`), Fairfax's until
+  15 January 2027, 08:00 UTC. Read them again, with their towns'
   pages: pause those whose town or operator speaks of a season, retire those
   Lime has left.
 - **1 April 2027:** towns that emptied from 10 November to 9 December 2026
@@ -2676,8 +2680,9 @@ hold none but paused feeds, and can end the same way.
   (`bolt_ee_app_477`, 206, then 1 or 2 from the 11th) and Arad
   (`bolt_ro_app_1048`, 32, then 0 or 1 from the 11th), and Voi Arendal
   (`voi_no_arendal`, 76, then 1 or none from the 21st). A stray still shows
-  where its feed lists it. "None for three days" had missed them, and so does
-  the "feed empty" alert.
+  where its feed lists it. "None for three days" had missed them, and so did
+  the "feed empty" alert until 23 December, which now counts a stray or two as
+  none ([Empty feeds](OBSERVABILITY.md#empty-feeds)).
 - **26 December 2026:** three more Voi towns with one scooter since 22
   December, to pause from that day if they still have no more: Helsinki
   (`voi_fi_app_49`), Knarvik (`voi_no_app_412`, 81 the day before) and
