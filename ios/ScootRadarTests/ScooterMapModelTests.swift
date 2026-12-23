@@ -8021,6 +8021,25 @@ extension ScooterMapModelTests {
         XCTAssertFalse(model.providersShown.contains(.publibike))
     }
 
+    /// With Both, an app whose bikes alone are off is still on the map: the card names no app, as on the website.
+    func testTheHiddenCardNamesNoAppWhereOnlyAnAppsBikesAreOff() async {
+        let api = StubScooterAPI(response: ScooterResponse(vehicles: [scooter(id: "lime-bike", provider: "lime", kind: .ebike)]))
+        let model = makeModel(api: api)
+        model.chooseVehicles(.both)
+        model.updateViewport(zurichRegion, zoom: 16)
+        let loaded = await waitUntil { await api.snapshot().calls >= 1 && model.lastUpdated != nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+
+        model.toggle(provider: .lime, kind: .bike)
+        XCTAssertEqual(model.dock, .filtersHideEverything(ScooterFilterSummary(hiddenCount: 1, providers: [], kinds: .both)))
+
+        // Off for scooters too, Lime is left out, and the card names the others.
+        model.toggle(provider: .lime, kind: .scooter)
+        guard case let .filtersHideEverything(summary) = model.dock else { return XCTFail("Expected the filters' card") }
+        XCTAssertFalse(summary.providers.isEmpty)
+        XCTAssertFalse(summary.providers.contains(.lime))
+    }
+
     /// The bike set starts as a copy of the scooter set where none is kept, and is kept from the first change of either;
     /// from then on each is its own. One the catalog adds later has its bikes on.
     func testTheBikeSetStartsAsACopyOfTheScooterSetAndIsKeptFromTheFirstChange() {

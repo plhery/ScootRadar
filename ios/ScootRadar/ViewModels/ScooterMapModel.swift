@@ -1699,8 +1699,10 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         if hiddenCount == nil, allProviderCount == 0, dockNotices.contains(where: { if case .season = $0 { true } else { false } }) { return nil }
 
         var providers: [ScooterProvider] = []
-        if !allProvidersSelected {
-            let shown = providersShown
+        // Named only where one here is off for all it has: with Both, an app whose bikes alone are off is on the map
+        // (filterSummary on the website).
+        let shown = providersShown
+        if availableProviders.contains(where: { !shown.contains($0) }) {
             providers = availableProviders.filter(shown.contains)
             if providers.isEmpty {
                 providers = ScooterProvider.allCases.filter(shown.contains)
