@@ -416,11 +416,11 @@ extension ScooterRentalLinkPolicy {
         // Open in opens the app's store page. Its red is its icon's own (5.3 to 1); the icon's yellow would not read
         // under white initials.
         "velo_antwerpen": ProviderPolicy(schemes: [], httpsHosts: []),
-        // Bike Itaú is Tembici's docked bike share in Rio de Janeiro, São Paulo and Santiago, its orange bikes rented
-        // in one app for all its towns. Its feeds (GBFS 3.0, <town>.publicbikesystem.net, PBSC's system) list no bike
-        // and link no station: Open in opens the app's store page. Tembici's share in Bogotá is rented in its tembici.
-        // app (tembici), and Buenos Aires's in BA Ecobici's (ba_ecobici). Its orange, #fe6301 on its icon, is darkened
-        // to read under white initials (4.6 to 1).
+        // Bike Itaú is Tembici's docked bike share in Rio de Janeiro, São Paulo, Salvador and Santiago, its orange
+        // bikes rented in one app for all its towns. Its feeds (GBFS 3.0, <town>.publicbikesystem.net, PBSC's system)
+        // list no bike and link no station: Open in opens the app's store page. Tembici's share in Bogotá is rented in
+        // its tembici. app (tembici), and Buenos Aires's in BA Ecobici's (ba_ecobici). Its orange, #fe6301 on its icon,
+        // is darkened to read under white initials (4.6 to 1).
         "bike_itau": ProviderPolicy(schemes: [], httpsHosts: []),
         // Tembici's docked bike share in Bogotá is rented in its own app, tembici., not Bike Itaú's, which Colombia's
         // App Store does not offer. Its feed (GBFS 3.0, bogota.publicbikesystem.net, PBSC's system) lists no bike and
@@ -5338,6 +5338,7 @@ enum ScooterBundledCoverage {
         areas.append((.lime, GeoBounds(south: 35.06271201, west: 135.72623111, north: 35.07225, east: 135.80841999)))
         areas.append((.bike_itau, GeoBounds(south: -23.0359, west: -43.4845, north: -22.8517, east: -43.1599)))
         areas.append((.bike_itau, GeoBounds(south: -23.6233, west: -46.7456, north: -23.5257, east: -46.6296)))
+        areas.append((.bike_itau, GeoBounds(south: -13.0182, west: -38.5375, north: -12.946, east: -38.3625)))
         areas.append((.bike_itau, GeoBounds(south: -33.4714, west: -70.669, north: -33.3663, east: -70.4998)))
         areas.append((.ecobici, GeoBounds(south: 19.3396, west: -99.2176, north: 19.4756, east: -99.1262)))
         areas.append((.mibici, GeoBounds(south: 20.6316, west: -103.438, north: 20.744, east: -103.2923)))
@@ -5419,10 +5420,10 @@ enum ScooterBundledCoverage {
         areas.append((.nextbike, GeoBounds(south: 44.7532, west: 17.1847, north: 44.7853, east: 17.2134)))
         areas.append((.nextbike, GeoBounds(south: 42.6424, west: 21.119, north: 42.6868, east: 21.1856)))
         areas.append((.ovfiets, GeoBounds(south: 52.3074, west: 4.8265, north: 52.4069, east: 4.9754)))
-        areas.append((.ovfiets, GeoBounds(south: 52.053, west: 5.0368, north: 52.1145, east: 5.1805)))
     }
 
     private static func appendBikeAreas9(_ areas: inout [(ScooterProvider, GeoBounds)]) {
+        areas.append((.ovfiets, GeoBounds(south: 52.053, west: 5.0368, north: 52.1145, east: 5.1805)))
         areas.append((.ovfiets, GeoBounds(south: 52.051, west: 4.3134, north: 52.0948, east: 4.3967)))
         areas.append((.ovfiets, GeoBounds(south: 51.8762, west: 4.4624, north: 51.947, east: 4.5386)))
         areas.append((.ovfiets, GeoBounds(south: 52.1426, west: 4.4486, north: 52.1701, east: 4.4899)))
@@ -5522,10 +5523,10 @@ enum ScooterBundledCoverage {
         areas.append((.donkey, GeoBounds(south: 52.2547, west: 4.6377, north: 52.2967, east: 4.7066)))
         areas.append((.donkey, GeoBounds(south: 52.4523, west: 4.7974, north: 52.4736, east: 4.8267)))
         areas.append((.felyx, GeoBounds(south: 51.8659, west: 4.418, north: 51.9845, east: 4.5935)))
-        areas.append((.felyx, GeoBounds(south: 51.8989, west: 4.3324, north: 51.9529, east: 4.418)))
     }
 
     private static func appendBikeAreas10(_ areas: inout [(ScooterProvider, GeoBounds)]) {
+        areas.append((.felyx, GeoBounds(south: 51.8989, west: 4.3324, north: 51.9529, east: 4.418)))
         areas.append((.felyx, GeoBounds(south: 51.7761, west: 5.7724, north: 51.8876, east: 5.9054)))
         areas.append((.check, GeoBounds(south: 51.8653, west: 4.4066, north: 51.9729, east: 4.5715)))
         areas.append((.check, GeoBounds(south: 51.5338, west: 4.9902, north: 51.5957, east: 5.1245)))

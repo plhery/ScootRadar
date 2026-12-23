@@ -597,7 +597,7 @@
     "bikesOnly": true,
     "systemIds": { "prefixes": ["bike_itau"] },
     "app": { "link": "https://bikeitau.com.br/", "appStoreId": 1270864475, "googlePlayId": "pbsc.cyclefinder.tembici" },
-    "rental": { "schemes": [], "hosts": [], "note": "Bike Itaú is Tembici's docked bike share in Rio de Janeiro, São Paulo and Santiago, its orange bikes rented in one app for all its towns. Its feeds (GBFS 3.0, <town>.publicbikesystem.net, PBSC's system) list no bike and link no station: Open in opens the app's store page. Tembici's share in Bogotá is rented in its tembici. app (tembici), and Buenos Aires's in BA Ecobici's (ba_ecobici). Its orange, #fe6301 on its icon, is darkened to read under white initials (4.6 to 1)." }
+    "rental": { "schemes": [], "hosts": [], "note": "Bike Itaú is Tembici's docked bike share in Rio de Janeiro, São Paulo, Salvador and Santiago, its orange bikes rented in one app for all its towns. Its feeds (GBFS 3.0, <town>.publicbikesystem.net, PBSC's system) list no bike and link no station: Open in opens the app's store page. Tembici's share in Bogotá is rented in its tembici. app (tembici), and Buenos Aires's in BA Ecobici's (ba_ecobici). Its orange, #fe6301 on its icon, is darkened to read under white initials (4.6 to 1)." }
   },
   {
     "key": "tembici",

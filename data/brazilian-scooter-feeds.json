@@ -1103,6 +1103,26 @@
       "discoveryUrl": "https://saopaulo.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json",
       "bikesOnly": true,
       "dockedBikes": true
+    },
+    {
+      "id": "bike_itau_br_salvador",
+      "country": "BR",
+      "provider": "bike_itau",
+      "city": "Salvador",
+      "timeZone": "America/Bahia",
+      "center": [
+        -12.9814,
+        -38.4498
+      ],
+      "bounds": {
+        "south": -13.0182,
+        "north": -12.946,
+        "west": -38.5375,
+        "east": -38.3625
+      },
+      "discoveryUrl": "https://salvador.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json",
+      "bikesOnly": true,
+      "dockedBikes": true
     }
   ]
 }

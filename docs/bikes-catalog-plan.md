@@ -398,8 +398,8 @@ is a docked share whose feed links no station or bike, unless said:
   app. Bike Itaú's one app (App Store 1270864475, `pbsc.cyclefinder.tembici`) serves Rio de Janeiro (`riodejaneiro`,
   2,674 bikes at 402 stations, 251 e-bikes), São Paulo (`saopaulo`, 1,361 at 240, 140 e-bikes) and Santiago
   (`santiago`, 1,753 at 200, and two more "Galpon" stations, at São Paulo's and Madrid's coordinates, of 198 each);
-  MobilityData lists Recife, Salvador and Porto Alegre under its name too, not read. Bogotá (`bogota`, 1,747 at 257,
-  and "Calle 13 - 316" at São Paulo's coordinates with 198) is rented in Tembici's unsponsored app, tembici. (App Store
+  MobilityData lists Recife and Porto Alegre under its name too, not read, and Salvador, read since 23 December 2026.
+  Bogotá (`bogota`, 1,747 at 257, and "Calle 13 - 316" at São Paulo's coordinates with 198) is rented in Tembici's unsponsored app, tembici. (App Store
   1298652619, `pbsc.cyclefinder.tembicinosponsor`): Colombia's App Store has no Bike Itaú. Buenos Aires
   (`buenosaires`, 1,775 at 390, none electric) is rented in BA Ecobici por Tembici (App Store 1452339584,
   `com.tembici.ecobici`, last updated in November 2025), which www.baecobici.com.ar links; the city's page answers
@@ -1291,6 +1291,23 @@ and Japan's were: 33 new towns of bikes alone. A town the map had gets its own s
     others.
   - 6 that are no town's: Santiago's two depots (396 bikes, placed in São Paulo and Madrid), Seville's workshop, a test
     pin in Atlanta, a marathon's station in Philadelphia and a developer's in Freiburg.
+
+### Then: Bike Itaú Salvador, and Go Jet's e-bikes
+
+On 23 December 2026 every public GBFS bike feed of MobilityData's registry (1,291 systems that day) and of CityBikes'
+network list was read once, and compared with the catalogs. Two things could go on without a new app version, in a town
+with 10 requests or more a week:
+
+- **Bike Itaú Salvador** (`bike_itau_br_salvador`): `https://salvador.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json`
+  (GBFS 3.0, PBSC, no licence stated), 295 bikes (62 e-bikes) at 72 stations, all renting, all in Salvador along the
+  coast from Barra to Itapuã, inside JET's box. Bike Itaú's Salvador page counts 73 stations and names the same
+  app as Rio's. 10 map requests in Salvador in the week before. Its box is the stations' spread plus about 500 m. The
+  station status is read once a minute while somebody looks at the town, every 20 minutes otherwise.
+- **Go Jet's e-bikes** in eleven Brazilian and Chilean towns, which its reader left out ([Go Jet](gojet-app-map.md)):
+  no request more, as they are in the answers it reads for the scooters.
+
+Recife (761 bikes at 116 stations) and Porto Alegre (601 at 90), in the same app and on the same system, had one request
+each that week: they wait, as towns under 10 requests do until 27 December 2026.
 
 ## Decisions for the user
 

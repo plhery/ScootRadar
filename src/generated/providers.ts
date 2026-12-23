@@ -346,11 +346,11 @@ export const RENTAL_LINK_POLICIES: Record<string, RentalLinkPolicy> = {
   // by Bauer Media Outdoor. Its feed (GBFS 2.0, gbfs.smartbike.com) lists no bike and links no station: Open in opens
   // the app's store page. Its red is its icon's own (5.3 to 1); the icon's yellow would not read under white initials.
   velo_antwerpen: { schemes: [], httpsHosts: [] },
-  // Bike Itaú is Tembici's docked bike share in Rio de Janeiro, São Paulo and Santiago, its orange bikes rented in one
-  // app for all its towns. Its feeds (GBFS 3.0, <town>.publicbikesystem.net, PBSC's system) list no bike and link no
-  // station: Open in opens the app's store page. Tembici's share in Bogotá is rented in its tembici. app (tembici), and
-  // Buenos Aires's in BA Ecobici's (ba_ecobici). Its orange, #fe6301 on its icon, is darkened to read under white
-  // initials (4.6 to 1).
+  // Bike Itaú is Tembici's docked bike share in Rio de Janeiro, São Paulo, Salvador and Santiago, its orange bikes
+  // rented in one app for all its towns. Its feeds (GBFS 3.0, <town>.publicbikesystem.net, PBSC's system) list no bike
+  // and link no station: Open in opens the app's store page. Tembici's share in Bogotá is rented in its tembici. app
+  // (tembici), and Buenos Aires's in BA Ecobici's (ba_ecobici). Its orange, #fe6301 on its icon, is darkened to read
+  // under white initials (4.6 to 1).
   bike_itau: { schemes: [], httpsHosts: [] },
   // Tembici's docked bike share in Bogotá is rented in its own app, tembici., not Bike Itaú's, which Colombia's App
   // Store does not offer. Its feed (GBFS 3.0, bogota.publicbikesystem.net, PBSC's system) lists no bike and links no
