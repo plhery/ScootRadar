@@ -1151,6 +1151,50 @@
       "dockedBikes": true
     },
     {
+      "id": "lastenvelo_de_freiburg",
+      "country": "DE",
+      "provider": "lastenvelo",
+      "city": "Freiburg im Breisgau",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        47.999,
+        7.8421
+      ],
+      "bounds": {
+        "south": 47.9,
+        "north": 48.0563,
+        "west": 7.67,
+        "east": 7.9162
+      },
+      "discoveryUrl": "https://api.mobidata-bw.de/sharing/gbfs/v3/lastenvelo_fr/gbfs",
+      "aliases": [
+        "Freiburg"
+      ],
+      "dockedBikes": true,
+      "listsDockedBikes": true,
+      "bikesOnly": true
+    },
+    {
+      "id": "esel_de_aachen",
+      "country": "DE",
+      "provider": "esel",
+      "city": "Aachen",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        50.7773,
+        6.0895
+      ],
+      "bounds": {
+        "south": 50.7249,
+        "north": 50.8211,
+        "west": 6.023,
+        "east": 6.1962
+      },
+      "discoveryUrl": "https://esel.ac/gbfs/gbfs.json",
+      "statusSeconds": 60,
+      "bikesOnly": true
+    },
+    {
       "id": "dott_de_hamburg",
       "country": "DE",
       "provider": "dott",

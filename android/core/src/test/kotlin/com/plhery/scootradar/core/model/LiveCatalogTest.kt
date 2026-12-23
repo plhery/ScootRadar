@@ -24,6 +24,8 @@ import com.plhery.scootradar.core.model.LiveCatalogFixtures.with
 import com.plhery.scootradar.core.model.LiveCatalogFixtures.withTestBrand
 import com.plhery.scootradar.core.model.LiveCatalogFixtures.without
 import java.io.File
+import java.net.URI
+import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -255,6 +257,69 @@ class LiveCatalogTest {
 
         LiveCatalog.installForTesting(snapshot(withTestBrand(brand = testBrand.without("app"))))
         assertNull(ScooterProvider.fromRawValue(TEST_KEY)?.app)
+    }
+
+    /** A brand without an app gives its site: https on a host name, with no port, user or query. Any other is left out. */
+    @Test
+    fun aBrandsSiteIsHttpsOnAHostNameAndOnlyWithoutAnApp() {
+        val plain = testBrand.without("app").without("rental")
+        fun site(brand: JsonObject): String? {
+            LiveCatalog.installForTesting(snapshot(withTestBrand(brand = brand)))
+            return checkNotNull(ScooterProvider.fromRawValue(TEST_KEY)).site
+        }
+        assertEquals("https://bikes.example/rent", site(plain.with("site", JsonPrimitive("https://bikes.example/rent"))))
+        for (wrong in listOf(
+            "", "bikes.example", "http://bikes.example/", "zzz://rent", "javascript:alert(1)", "https://localhost/", "https://1.2.3.4/",
+            "https://app.link/", "https://me@bikes.example/", "https://bikes.example:8443/", "https://bikes.example/?from=map",
+            "https://bikes.example/#rent", " https://bikes.example/",
+        )) {
+            assertNull(wrong, site(plain.with("site", JsonPrimitive(wrong))))
+        }
+        assertNull(site(plain))
+        // Beside an app it is not used.
+        assertNull(site(testBrand.with("site", JsonPrimitive("https://bikes.example/"))))
+        for (brand in ScooterProvider.bundled.filter { it.site != null }) {
+            assertNull(brand.rawValue, brand.app)
+            assertTrue(brand.rawValue, brand.site.orEmpty().startsWith("https://"))
+        }
+    }
+
+    /** A brand without an app opens its own site, in the browser, from a station's card and from a bike's. */
+    @Test
+    fun aBrandWithoutAnAppOpensItsSite() = runBlocking {
+        val site = "https://bikes.example/rent"
+        val brand = testBrand.without("app").without("rental").with("site", JsonPrimitive(site))
+        LiveCatalog.installForTesting(snapshot(withTestBrand(brand = brand)))
+
+        // The feed's own link is not one of the brand's: the catalog's site opens.
+        val elsewhere = ScooterRentalURIs(web = "https://elsewhere.example/")
+        val station = ScooterBikeStation(
+            id = "$TEST_KEY:1", provider = TEST_KEY, name = "Rathaus", latitude = 55.05, longitude = 3.05, isVirtual = false,
+            isRenting = true, bikes = 2, ebikes = 0, docks = null, rentalURIs = elsewhere,
+        )
+        assertNull(station.operatorApp)
+        assertEquals(site, station.operatorSite)
+        assertTrue(station.opens)
+        assertFalse(station.copy(isRenting = false).opens)
+        val tried = mutableListOf<String>()
+        val opened = station.openRental(
+            openRentalLink = { error("The feed's link is not the brand's") },
+            openLink = { url, appOnly -> tried.add("$url $appOnly") },
+        )
+        assertEquals(listOf("$site false"), tried)
+        assertEquals(ScooterRentalOpening.Site(URI(site)), opened)
+
+        val bike = Scooter(provider = TEST_KEY, latitude = 55.05, longitude = 3.05, rentalURIs = elsewhere)
+        assertEquals(site, bike.operatorSite)
+        assertTrue(bike.opensRental)
+        assertEquals(
+            ScooterRentalOpening.Site(URI(site)),
+            bike.openRental(openRentalLink = { false }, openLink = { _, appOnly -> !appOnly }),
+        )
+        // Nothing takes it: nothing opened.
+        assertNull(bike.openRental(openRentalLink = { false }, openLink = { _, _ -> false }))
+        // A brand with an app keeps opening it.
+        assertNull(Scooter(provider = "lime", latitude = 55.05, longitude = 3.05).operatorSite)
     }
 
     @Test

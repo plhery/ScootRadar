@@ -216,6 +216,7 @@
 "Turn on location to see walking time" = "Standort aktivieren, um Gehzeit zu sehen";
 "Directions" = "Route";
 "Open in %@" = "In %@ öffnen";
+"Open %@’s website" = "Website von %@ öffnen";
 "≈ %1$@ for %2$lld min" = "≈ %1$@ für %2$lld Min.";
 "From %1$@ for %2$lld min" = "Ab %1$@ für %2$lld Min.";
 "Price shown in the %@ app" = "Preis in der %@-App";

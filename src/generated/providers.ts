@@ -6,6 +6,8 @@ export interface ProviderConfig {
   initial: string;
   /** The operator's app, for scooters whose feed gives no link: a universal link the app claims, whose page sends a phone without the app to its store. Spin's site is the one link no app claims. */
   app?: { link: string; appStoreId: number };
+  /** The site of a brand without an app, which its cards' button opens. */
+  site?: string;
   /** A bike share with no scooters, which the website's words for scooters (the landing page's) do not name. */
   bikesOnly?: true;
 }
@@ -105,6 +107,11 @@ const PROVIDER_DEFINITIONS = {
   bleeper: { name: "Bleeper", color: "#be561b", initial: "Br", app: { link: "https://bleeperactive.com/", appStoreId: 6755194502 }, bikesOnly: true },
   moby: { name: "Moby", color: "#627d00", initial: "My", app: { link: "https://mobybikes.com/", appStoreId: 1579504337 }, bikesOnly: true },
   bcycle: { name: "BCycle", color: "#222222", initial: "BC", app: { link: "https://revolutionbts.com/bcycle-app/", appStoreId: 371185597 }, bikesOnly: true },
+  lastenvelo: { name: "LastenVelo Freiburg", color: "#006269", initial: "LF", site: "https://www.lastenvelofreiburg.de/", bikesOnly: true },
+  esel: { name: "esel.ac", color: "#2975d1", initial: "Es", site: "https://esel.ac/", bikesOnly: true },
+  whitebikes: { name: "WhiteBikes", color: "#020203", initial: "Wb", site: "https://whitebikes.info/", bikesOnly: true },
+  trondheim_bysykkel: { name: "Trondheim Bysykkel", color: "#e02244", initial: "TB", app: { link: "https://trondheimbysykkel.no/", appStoreId: 1369123147 }, bikesOnly: true },
+  cyclocity_vilnius: { name: "Cyclocity", color: "#be0000", initial: "Cy", app: { link: "https://www.cyclocity.lt/", appStoreId: 1414197331 }, bikesOnly: true },
 } as const;
 
 export type ProviderKey = keyof typeof PROVIDER_DEFINITIONS;
@@ -118,6 +125,8 @@ export const SWISS_PROVIDER_KEYS: readonly ProviderKey[] = ["bolt","bird","dott"
 
 const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: string[] }> = {
   bike_share_toronto: {"prefixes":["bike_share_toronto"]},
+  trondheim_bysykkel: {"prefixes":["trondheim_bysykkel"]},
+  cyclocity_vilnius: {"prefixes":["cyclocity_vilnius"]},
   metro_bike_share: {"prefixes":["metro_bike_share"]},
   santander_cycles: {"prefixes":["santander_cycles"]},
   velo_antwerpen: {"prefixes":["velo_antwerpen"]},
@@ -136,6 +145,8 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   kickgoing: {"prefixes":["kickgoing_"]},
   ecobici: {"prefixes":["ecobici_mx"]},
   ba_ecobici: {"prefixes":["ba_ecobici"]},
+  lastenvelo: {"prefixes":["lastenvelo"]},
+  whitebikes: {"prefixes":["whitebikes"]},
   publibike: {"exact":["velospot"],"prefixes":["publibike"]},
   bolt_hopp: {"prefixes":["bolt_hopp"]},
   xingxing: {"prefixes":["xingxing_"]},
@@ -159,6 +170,7 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   molbubi: {"prefixes":["molbubi"]},
   carvelo: {"prefixes":["carvelo"]},
   bleeper: {"prefixes":["bleeper"]},
+  esel: {"prefixes":["esel_de"]},
   naolib: {"prefixes":["naolib"]},
   zippy: {"prefixes":["zippy_"]},
   binbin: {"prefixes":["binbin"]},
@@ -562,4 +574,14 @@ export const RENTAL_LINK_POLICIES: Record<string, RentalLinkPolicy> = {
   // page on revolutionbts.com, as Bublr's do: no link is taken, and Open in opens the app's store page. Its black is
   // its icon's.
   bcycle: { schemes: [], httpsHosts: [] },
+  // Trondheim Bysykkel, Trondheim's docked bike share, is UIP Bauer Media Outdoor Norge's on Urban Sharing's system, as
+  // Oslo Bysykkel, with an app of its own. Its feed (GBFS 2.3, gbfs.urbansharing.com/trondheimbysykkel.no) lists no
+  // bike and links each station to the app by the scheme its rental_apps gives, trondheimbysykkel://stations/ and the
+  // station's id; without the app, its store page opens. Its red is its icon's own (4.7 to 1).
+  trondheim_bysykkel: { schemes: ["trondheimbysykkel"], httpsHosts: [] },
+  // Cyclocity is JCDecaux's name for its docked bike share in Vilnius, with an app of its own there; its other towns'
+  // shares have their own names (dublinbikes, vel'OH!, Lundahoj). Its feed (GBFS 3.0,
+  // api.cyclocity.fr/contracts/vilnius) lists no bike and links no station, so Open in opens the app's store page. Its
+  // red is its icon's own (6.6 to 1).
+  cyclocity_vilnius: { schemes: [], httpsHosts: [] },
 };

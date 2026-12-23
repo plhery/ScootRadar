@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import type { Vehicle } from '@/lib/types';
+import { PROVIDERS, type Vehicle } from '@/lib/types';
 import {
   browserRentalLink,
   legacyRentalLink,
   normalizeRentalUris,
   operatorAppLink,
+  operatorSite,
   rentalLinkForPlatform,
   rentalPlatform,
   safeRentalUri,
@@ -226,6 +227,15 @@ describe('rental links', () => {
     for (const provider of ['lime', 'bird', 'publibike', 'spin', 'voi', 'dott', 'bolt']) {
       const link = operatorAppLink(provider, 'ios');
       expect(safeRentalUri(provider, link, { httpsOnly: true })).toBe(link);
+    }
+  });
+
+  it('has a site to open only for a brand without an app, over https', () => {
+    expect(operatorSite('lime')).toBeNull();
+    expect(operatorSite('unknown')).toBeNull();
+    for (const [key, { app, site }] of Object.entries(PROVIDERS)) {
+      expect(operatorSite(key), key).toBe(site ?? null);
+      if (site) expect({ key, app, site: new URL(site).protocol }).toEqual({ key, app: undefined, site: 'https:' });
     }
   });
 });

@@ -172,6 +172,11 @@ export interface RegionalScooterSystem extends ScooterServiceArea {
    */
   listsDockedBikes?: true;
   /**
+   * How long its status is kept before it is asked for again, over the 30 seconds of the others: WhiteBikes, whose
+   * software gives its bikes for 60, and esel.ac are volunteers' own servers.
+   */
+  statusSeconds?: number;
+  /**
    * The docked share's feed names no type and its operator rents e-bikes alone, so its bikes are e-bikes: docomo's
    * (NOLL) in Japan, 21,749 on 21 December 2026.
    */

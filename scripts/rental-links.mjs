@@ -38,6 +38,18 @@ export function rentalHostProblem(host) {
   return null;
 }
 
+/**
+ * What is wrong with the site of a brand without an app, or null: its cards' button opens this address and none of the
+ * feed's, so it is https on the brand's own host name, with no port, no user and no query.
+ */
+export function siteProblem({ site, app, rental }) {
+  if (app !== undefined || rental !== undefined) return 'is for a brand with no app and no rental links';
+  const parts = typeof site === 'string' ? /^https:\/\/([^/]+)\/[\w\-.~/]*$/.exec(site) : null;
+  if (!parts) return 'needs to be an https address with a path and no query';
+  const problem = rentalHostProblem(parts[1]);
+  return problem && `host ${JSON.stringify(parts[1])} ${problem}`;
+}
+
 /** What is wrong with a provider's rental links, or null. */
 export function rentalProblem(rental) {
   const only = (object, names) => typeof object === 'object' && object !== null && !Array.isArray(object)

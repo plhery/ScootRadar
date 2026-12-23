@@ -5,9 +5,12 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import ScooterCard, { type SelectedVehicle } from '@/components/ScooterCard';
 import type { CardWalk } from '@/components/WalkAction';
 import { I18nProvider } from '@/lib/i18n';
-import type { Vehicle } from '@/lib/types';
+import { track } from '@/lib/analytics';
+import { PROVIDERS, type Vehicle } from '@/lib/types';
 import { formatClockTime } from '@/lib/uiText';
 import type { WalkView } from '@/lib/walkState';
+
+vi.mock('@/lib/analytics', async original => ({ ...await original<object>(), track: vi.fn() }));
 
 const lime: Vehicle = {
   provider: 'lime', lat: 47.37, lng: 8.54, battery: 82, range_m: 24_000,
@@ -332,6 +335,20 @@ describe('ScooterCard', () => {
     const open = screen.getByRole('link', { name: 'Open in Lime' });
     expect(open).toHaveAttribute('href', 'https://lime.bike/');
     expect(open).toHaveClass('card-action-primary');
+  });
+
+  it('opens the site of a brand without an app, and says so', () => {
+    PROVIDERS.zz_site = { name: 'Zed Bikes', color: '#123456', initial: 'Zb', site: 'https://bikes.example/rent' };
+    try {
+      renderCard({}, { provider: 'zz_site', vehicle_type: 'bike', rental_uris: undefined });
+      const open = screen.getByRole('link', { name: 'Open Zed Bikes’s website' });
+      expect(open).toHaveAttribute('href', 'https://bikes.example/rent');
+      expect(open).toHaveClass('card-action-primary');
+      fireEvent.click(open);
+      expect(track).toHaveBeenLastCalledWith('rental_open', { provider: 'zz_site', result: 'site' });
+    } finally {
+      delete PROVIDERS.zz_site;
+    }
   });
 
   it('leaves directions alone when there is no way to open the provider app', () => {

@@ -187,6 +187,24 @@ class OpenInTest {
         assertNotNull(shadowOf(application).nextStartedActivity)
     }
 
+    /** esel.ac has no app: its site opens, in the browser, and the button says so. */
+    @Test
+    fun aBrandWithoutAnAppOpensItsSiteAndSaysSo() {
+        val brand = ScooterProvider.entries.first { it.site != null }
+        val target = scooterNearby(brand.rawValue, ScooterRentalURIs(ios = null, android = null, web = "https://elsewhere.example/"))
+        showCard(target)
+
+        compose.onAllNodesWithText(openIn(target)).assertCountEquals(0)
+        compose.onNodeWithText("Open ${brand.displayName}’s website").performClick()
+        compose.waitForIdle()
+
+        assertEquals(listOf(TrackedEvent("rental_open", provider = brand.rawValue, result = "site")), analytics.events)
+        val opened = shadowOf(application).nextStartedActivity
+        assertEquals(brand.site, opened.dataString)
+        assertTrue("the browser", opened.flags and Intent.FLAG_ACTIVITY_REQUIRE_NON_BROWSER == 0)
+        assertTrue(haptics.types.isEmpty())
+    }
+
     @Test
     fun aVoiScooterFromTheRiderMapOpensVoisApp() = opensTheOperatorsApp(ScooterProvider.Voi)
 

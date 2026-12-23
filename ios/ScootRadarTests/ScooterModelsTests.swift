@@ -2644,8 +2644,47 @@ extension ScooterModelsTests {
         XCTAssertFalse(station(isRenting: false, bikes: 2, rentalURIs: linked.rentalURIs).opensInApp)
     }
 
+    /// A brand without an app opens its own site, in the browser, from a station's card and from a bike's.
+    @MainActor
+    func testABrandWithoutAnAppOpensItsSite() async throws {
+        let site = "https://bikes.example/rent"
+        ScooterCatalog.replaceForTesting(with: try ScooterLiveCatalog.snapshot(
+            from: try ScooterLiveCatalogTests.zzzCatalog(ScooterLiveCatalogTests.zzzWithSite(site))
+        ))
+        defer { ScooterCatalog.replaceForTesting(with: nil) }
+        let link = try XCTUnwrap(URL(string: site))
+
+        // The feed's own link is not one of the brand's: the catalog's site opens.
+        let elsewhere = ScooterRentalURIs(ios: nil, android: nil, web: "https://elsewhere.example/")
+        let dock = station(provider: "zzz_test", bikes: 2, rentalURIs: elsewhere)
+        XCTAssertNil(dock.operatorApp)
+        XCTAssertEqual(dock.operatorSite, link)
+        XCTAssertTrue(dock.opensInApp)
+        var tried: [String] = []
+        let opened = await dock.openRental { url, appOnly in
+            tried.append("\(url.absoluteString) \(appOnly)")
+            return true
+        }
+        XCTAssertEqual(tried, ["https://bikes.example/rent false"])
+        XCTAssertEqual(opened, .site(link))
+        XCTAssertFalse(station(provider: "zzz_test", isRenting: false, bikes: 2).opensInApp)
+
+        let bike = Scooter(
+            provider: "zzz_test", latitude: 48, longitude: 7.8, battery: nil, rangeMeters: nil, vehicleID: "z1",
+            deepLink: nil, rentalURIs: elsewhere, distanceMeters: nil, kind: .bike
+        )
+        XCTAssertEqual(bike.operatorSite, link)
+        XCTAssertTrue(bike.opensRental)
+        let fromBike = await bike.openRental { _, appOnly in !appOnly }
+        XCTAssertEqual(fromBike, .site(link))
+
+        // A brand with an app keeps opening it.
+        XCTAssertNil(station(provider: "lime", bikes: 2).operatorSite)
+    }
+
     func testBikeStationStringsAreTranslatedInEveryLanguage() throws {
         let keys: [(String, [String])] = [
+            ("Open %@’s website", ["%@"]),
             ("%@ station", ["%@"]),
             ("%@ parking spot", ["%@"]),
             ("%1$@: %2$lld bike to rent", ["%1$@", "%2$lld"]),

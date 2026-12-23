@@ -156,8 +156,14 @@ data class ScooterBikeStation(
     /** The operator's app, where the feed links no station: Lime's never does. */
     val operatorApp: ScooterProvider.OperatorApp? get() = if (rentalURLs.isEmpty()) providerInfo?.app else null
 
-    /** Whether "Open in" has something to open: a link to the station, or else its operator's app. Never while closed. */
-    val opens: Boolean get() = isRenting && (rentalURLs.isNotEmpty() || operatorApp != null)
+    /** The operator's site, for a brand without an app, as a scooter's. */
+    val operatorSite: String? get() = if (rentalURLs.isEmpty() && operatorApp == null) providerInfo?.site else null
+
+    /**
+     * Whether the card's button has something to open: a link to the station, or else its operator's app, or the site of
+     * one without an app. Never while closed.
+     */
+    val opens: Boolean get() = isRenting && (rentalURLs.isNotEmpty() || operatorApp != null || operatorSite != null)
 
     /** "Open in": the station in its app, else the app, else its store page, as a scooter's card opens them ([Scooter.openRental]). */
     suspend fun openRental(

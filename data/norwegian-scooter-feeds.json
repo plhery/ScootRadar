@@ -1022,6 +1022,31 @@
       "bikesOnly": true
     },
     {
+      "id": "trondheim_bysykkel_no_trondheim",
+      "country": "NO",
+      "provider": "trondheim_bysykkel",
+      "city": "Trondheim",
+      "timeZone": "Europe/Oslo",
+      "center": [
+        63.4304,
+        10.3953
+      ],
+      "bounds": {
+        "south": 63.3939,
+        "north": 63.4506,
+        "west": 10.3474,
+        "east": 10.4694
+      },
+      "discoveryUrl": "https://gbfs.urbansharing.com/trondheimbysykkel.no/gbfs.json",
+      "seasonal": {
+        "from": "12-01",
+        "until": "spring",
+        "timeZone": "Europe/Oslo"
+      },
+      "dockedBikes": true,
+      "bikesOnly": true
+    },
+    {
       "id": "lime_no_app_bergen",
       "provider": "lime",
       "city": "Bergen",

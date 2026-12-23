@@ -136,7 +136,7 @@ private fun StationClosedNotice(modifier: Modifier = Modifier) {
 
 /**
  * Open in the station's app: the station's own link for Android where the feed gives one, else its web one, else the
- * operator's app, as a scooter's card falls back to it. A tap that opened nothing is felt to fail.
+ * operator's app, as a scooter's card falls back to it, or its site where it has no app, which the button says. A tap that opened nothing is felt to fail.
  */
 @Composable
 private fun StationOpenInButton(station: ScooterBikeStation) {
@@ -150,7 +150,7 @@ private fun StationOpenInButton(station: ScooterBikeStation) {
             analytics?.track(
                 "rental_open",
                 provider = station.provider,
-                result = if (station.rentalURLs.isEmpty()) "app" else null,
+                result = if (station.rentalURLs.isNotEmpty()) null else if (station.operatorSite == null) "app" else "site",
                 target = "station",
                 kind = ScooterAnalytics.providerKind(station.provider),
                 cargo = station.cargo > 0,
@@ -164,6 +164,9 @@ private fun StationOpenInButton(station: ScooterBikeStation) {
             }
         },
     ) {
-        DockActionLabel(stringFormat(localized("Open in %@"), station.providerName), Symbols.bicycleBold)
+        DockActionLabel(
+            stringFormat(localized(if (station.operatorSite == null) "Open in %@" else "Open %@’s website"), station.providerName),
+            Symbols.bicycleBold,
+        )
     }
 }

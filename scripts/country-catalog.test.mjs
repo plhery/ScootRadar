@@ -93,12 +93,13 @@ describe('the countries of data/countries.json', () => {
     expect(countryCreditLinks([...europe.countries, canada]).map(link => link.label)).toEqual([
       'DE/IT/BE/UK/PT/ES/IS/DK/SE/LV/PL/HU/GR/CY/FI/HR/UA: Dott, Bolt, Hopp, Lime, Voi, Zeus, Yoio, Bird, Elerent, Hoppy, Ride Mobility, HSL city bikes, 3electra',
       'CA: Bird, Neuron',
-      'CH: MobiData BW cargo bike data',
       'CH: MobiData BW shared bike data',
       'FR: Bordeaux Métropole open data · Licence Ouverte',
       'DE: MobiData BW e-scooter data', 'CH/DE: MobiData BW · dl-de/by-2-0, modified', 'Voi Technology Germany GmbH via NRW.Mobidrom, CC BY-SA 4.0, modified',
       'DE: StadtRAD stations, Freie und Hansestadt Hamburg, Behörde für Verkehr und Mobilitätswende (BVM)', 'DE: StadtRAD stations · dl-de/by-2-0, modified',
-      'BE: Pony · transportdata.be', 'NO: Entur AS · NLOD', 'NO: Kartverket boundaries · CC BY 4.0', 'NO: Skyss map',
+      'CH/DE: MobiData BW cargo bike data', 'DE: esel.ac Bikesharing e. V.', 'DE: esel.ac Bikesharing e. V. · CC BY 4.0, modified',
+      'BE: Pony · transportdata.be', 'NO: Entur AS · NLOD', 'NO: Oslo Bysykkel · NLOD', 'NO: Trondheim Bysykkel · NLOD',
+      'NO: Kartverket boundaries · CC BY 4.0', 'NO: Skyss map',
       'UK: Beryl · CDLA-Permissive-2.0',
       'UK: Santander Cycles · Powered by TfL Open Data', 'UK: Contains OS data © Crown copyright and database rights 2016 and Geomni UK Map data © and database rights [2019]',
       'UK: ONS boundaries · OGL v3.0', 'PT: DGT boundaries · CC BY 4.0',
@@ -113,6 +114,7 @@ describe('the countries of data/countries.json', () => {
       // Where the last country to give it gives it: Turkey, for Antalya's boulevard.
       'CH/FR/DE/IT/BE/UK/PT/ES/SE/PL/FI/UA/TR: OpenStreetMap boundaries · ODbL',
       // Ireland's, since Lime's e-bikes in Castlebar (30 November 2026).
+      'LT: Cyclocity Vilnius, JCDecaux · Open Licence', 'SK: WhiteBikes, Cyklokoalícia',
       'DE/BE/PT/IS/SE/LV/PL/CY/UA/RO/EE/LT/SK/BG/MD/SI/IE: Bolt map', 'CH/FR/DE/AT/IT/BE/NO/UK/PT/ES/DK/SE/PL/HU/GR/RO/CZ/IE: Lime map',
       'IE: Bleeper, Dublin City Council (Smart Dublin)',
       'IE: Moby, Dublin City Council (Smart Dublin)',

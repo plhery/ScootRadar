@@ -57,6 +57,9 @@ struct ScooterProvider: RawRepresentable, Hashable, Identifiable, Sendable, Case
 
     var app: OperatorApp? { details.app }
 
+    /// The site of a brand without an app, as LastenVelo Freiburg's, which its cards' button opens.
+    var site: URL? { details.site }
+
     var color: Color { details.color }
 
     var uiColor: UIColor { details.uiColor }
@@ -85,10 +88,12 @@ final class ScooterProviderDetails: Sendable {
     /// As dark as the ground of a dark map, as Bird's black: ScooterMapLook draws it almost white there.
     let isNearBlack: Bool
     let app: ScooterProvider.OperatorApp?
+    /// Its site, where it has no app.
+    let site: URL?
     /// Added by the live catalog: a brand the app was not built with.
     let isLive: Bool
 
-    init(key: String, name: String, initials: String, rgb: UInt32, app: ScooterProvider.OperatorApp?, isLive: Bool) {
+    init(key: String, name: String, initials: String, rgb: UInt32, app: ScooterProvider.OperatorApp?, site: URL?, isLive: Bool) {
         self.key = key
         self.name = name
         self.initials = initials
@@ -100,16 +105,21 @@ final class ScooterProviderDetails: Sendable {
         color = Color(uiColor: uiColor)
         isNearBlack = ScooterMapLook.contrastRatio(between: uiColor, and: ScooterMapLook.darkGround) < 1.5
         self.app = app
+        self.site = site
         self.isLive = isLive
     }
 
     /// One of data/providers.json's, as ProviderCatalog.generated.swift lists them: its app, where it has one, by its
-    /// universal link and its App Store id, both checked by the generator.
-    convenience init(key: String, name: String, initials: String, color: UInt32, app: String? = nil, appStoreID: Int? = nil) {
+    /// universal link and its App Store id, or its site, all checked by the generator.
+    convenience init(
+        key: String, name: String, initials: String, color: UInt32, app: String? = nil, appStoreID: Int? = nil, site: String? = nil
+    ) {
         let operatorApp = app.flatMap { link in
             appStoreID.map { ScooterProvider.OperatorApp(link: URL(string: link)!, appStore: Self.appStorePage($0)) }
         }
-        self.init(key: key, name: name, initials: initials, rgb: color, app: operatorApp, isLive: false)
+        self.init(
+            key: key, name: name, initials: initials, rgb: color, app: operatorApp, site: site.flatMap { URL(string: $0) }, isLive: false
+        )
     }
 
     /// An app's page on the App Store, by its id.

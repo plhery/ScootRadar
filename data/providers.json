@@ -967,5 +967,52 @@
     "systemIds": { "prefixes": ["bcycle"] },
     "app": { "link": "https://revolutionbts.com/bcycle-app/", "appStoreId": 371185597, "googlePlayId": "com.bcycle" },
     "rental": { "schemes": [], "hosts": [], "note": "BCycle's app rents the docked bikes of some twenty American towns, each under its own name: Pacers Bikeshare in Indianapolis, the first on the map. Those with an app or a name of their own keep it (Indego, Metro Bike Share, Bublr Bikes). BCycle's owner is called Revolution since 23 June 2026; its app keeps its name and its store pages. The feeds (GBFS 1.1, gbfs.bcycle.com, one a town) link each station on www.bcycle.com/applink, which redirects to a page on revolutionbts.com, as Bublr's do: no link is taken, and Open in opens the app's store page. Its black is its icon's." }
+  },
+  {
+    "key": "lastenvelo",
+    "name": "LastenVelo Freiburg",
+    "color": "#006269",
+    "initial": "LF",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["lastenvelo"] },
+    "site": "https://www.lastenvelofreiburg.de/"
+  },
+  {
+    "key": "esel",
+    "name": "esel.ac",
+    "color": "#2975d1",
+    "initial": "Es",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["esel_de"] },
+    "site": "https://esel.ac/"
+  },
+  {
+    "key": "whitebikes",
+    "name": "WhiteBikes",
+    "color": "#020203",
+    "initial": "Wb",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["whitebikes"] },
+    "site": "https://whitebikes.info/"
+  },
+  {
+    "key": "trondheim_bysykkel",
+    "name": "Trondheim Bysykkel",
+    "color": "#e02244",
+    "initial": "TB",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["trondheim_bysykkel"] },
+    "app": { "link": "https://trondheimbysykkel.no/", "appStoreId": 1369123147, "googlePlayId": "no.urbaninfrastructure.bysykkel.trondheim" },
+    "rental": { "schemes": ["trondheimbysykkel"], "hosts": [], "note": "Trondheim Bysykkel, Trondheim's docked bike share, is UIP Bauer Media Outdoor Norge's on Urban Sharing's system, as Oslo Bysykkel, with an app of its own. Its feed (GBFS 2.3, gbfs.urbansharing.com/trondheimbysykkel.no) lists no bike and links each station to the app by the scheme its rental_apps gives, trondheimbysykkel://stations/ and the station's id; without the app, its store page opens. Its red is its icon's own (4.7 to 1)." }
+  },
+  {
+    "key": "cyclocity_vilnius",
+    "name": "Cyclocity",
+    "color": "#be0000",
+    "initial": "Cy",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["cyclocity_vilnius"] },
+    "app": { "link": "https://www.cyclocity.lt/", "appStoreId": 1414197331, "googlePlayId": "com.jcdecaux.vls.vilnius" },
+    "rental": { "schemes": [], "hosts": [], "note": "Cyclocity is JCDecaux's name for its docked bike share in Vilnius, with an app of its own there; its other towns' shares have their own names (dublinbikes, vel'OH!, Lundahoj). Its feed (GBFS 3.0, api.cyclocity.fr/contracts/vilnius) lists no bike and links no station, so Open in opens the app's store page. Its red is its icon's own (6.6 to 1)." }
   }
 ]

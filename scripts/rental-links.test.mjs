@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { rentalHostProblem, rentalProblem } from './rental-links.mjs';
+import { rentalHostProblem, rentalProblem, siteProblem } from './rental-links.mjs';
 
 const providers = JSON.parse(readFileSync(new URL('../data/providers.json', import.meta.url), 'utf8'));
 const rental = (overrides = {}) => ({ schemes: ['bird'], hosts: ['bird.co', 'birdapp.app.link'], ...overrides });
@@ -43,5 +43,24 @@ describe("the rental links' rules", () => {
     expect(rentalProblem(rental({ hosts: ['localhost'] }))).toMatch(/lower-case host name/);
     expect(rentalProblem(rental({ hosts: ['bird.co', 'bird.co'] }))).toMatch(/distinct/);
     expect(rentalProblem(rental({ hosts: [] }))).toBeNull();
+  });
+});
+
+describe('the site of a brand without an app', () => {
+  it('is https on a host name, with a path and nothing else', () => {
+    expect(siteProblem({ site: 'https://www.lastenvelofreiburg.de/' })).toBeNull();
+    expect(siteProblem({ site: 'https://bikes.example/de/rent-a-bike.html' })).toBeNull();
+    for (const site of [
+      undefined, '', 'bikes.example', 'http://bikes.example/', 'https://bikes.example', 'https://bikes.example/?from=map',
+      'https://bikes.example/#rent', 'https://me@bikes.example/', 'https://bikes.example:8443/', 'https://Bikes.example/',
+      'https://localhost/', 'https://1.2.3.4/', 'https://app.link/', 'javascript:alert(1)', ' https://bikes.example/',
+      'https://bikes.example/\nhttps://other.example/',
+    ]) expect(siteProblem({ site }), String(site)).not.toBeNull();
+  });
+
+  it('is refused beside an app or rental links, which the button opens instead', () => {
+    const site = 'https://bikes.example/';
+    expect(siteProblem({ site, app: { link: site, appStoreId: 1 } })).toMatch(/no app/);
+    expect(siteProblem({ site, rental: { schemes: [], hosts: ['bikes.example'] } })).toMatch(/no app/);
   });
 });

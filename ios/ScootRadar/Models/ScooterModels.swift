@@ -123,11 +123,22 @@ struct Scooter: Identifiable, Hashable, Sendable {
         rentalURLs.isEmpty ? providerInfo?.app : nil
     }
 
+    /// The operator's site, for a brand without an app: the card's button opens it and says so.
+    var operatorSite: URL? {
+        rentalURLs.isEmpty && operatorApp == nil ? providerInfo?.site : nil
+    }
+
+    /// Whether the card has "Open in", or the button of its brand's site.
+    var opensRental: Bool {
+        rentalURL != nil || operatorApp != nil || operatorSite != nil
+    }
+
     /// "Open in": the scooter in its provider's app. A link in the app's own scheme opens nothing when the app is
     /// not installed, so the next link, the provider's web page, is tried then. Where no link opens, as Bolt's feed
     /// gives only bolt:// ones, and where the feed links no scooter, the operator's app opens on its universal link,
     /// which opens only an installed app, or else its App Store page. Nothing asks iOS which apps are installed.
-    /// Returns what opened: nil for nothing, as for an operator the catalog gives no app.
+    /// An operator without an app opens on its site, in the browser. Returns what opened: nil for nothing, as for an
+    /// operator the catalog gives neither.
     @MainActor
     @discardableResult
     func openRental(
@@ -147,7 +158,10 @@ struct Scooter: Identifiable, Hashable, Sendable {
         for url in urls where await open(url, false) {
             return .link(url)
         }
-        guard let app = provider?.app else { return nil }
+        guard let app = provider?.app else {
+            guard let site = provider?.site else { return nil }
+            return await open(site, false) ? .site(site) : nil
+        }
         if await open(app.link, true) { return .app(app.link) }
         return await open(app.appStore, false) ? .store(app.appStore) : nil
     }
@@ -220,6 +234,8 @@ enum ScooterRentalOpening: Equatable, Sendable {
     case app(URL)
     /// The operator's App Store page: the app is not installed.
     case store(URL)
+    /// The site of an operator without an app.
+    case site(URL)
 }
 
 enum ScooterBatteryLevel: Equatable, Sendable {
@@ -934,9 +950,15 @@ struct ScooterBikeStation: Identifiable, Equatable, Sendable {
         rentalURLs.isEmpty ? providerInfo?.app : nil
     }
 
-    /// Whether the card has "Open in": not while closed, nor for an app this one cannot open.
+    /// The operator's site, for a brand without an app, as a scooter's.
+    var operatorSite: URL? {
+        rentalURLs.isEmpty && operatorApp == nil ? providerInfo?.site : nil
+    }
+
+    /// Whether the card has "Open in", or the button of its brand's site: not while closed, nor for an app this one
+    /// cannot open.
     var opensInApp: Bool {
-        !isClosed && (!rentalURLs.isEmpty || operatorApp != nil)
+        !isClosed && (!rentalURLs.isEmpty || operatorApp != nil || operatorSite != nil)
     }
 
     /// "Open in": the station in its app, or else its app, as a scooter's.

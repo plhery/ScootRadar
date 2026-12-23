@@ -328,6 +328,35 @@ final class ScooterLiveCatalogTests: XCTestCase {
         }
     }
 
+    /// A brand without an app gives its site: https on a host name, with no port, user or query. Any other is left out,
+    /// and the brand stays.
+    func testABrandsSiteIsHTTPSOnAHostNameAndOnlyWithoutAnApp() throws {
+        func site(_ value: Any) throws -> URL? {
+            var brand = Self.zzzWithSite("")
+            brand["site"] = value
+            let snapshot = try ScooterLiveCatalog.snapshot(from: try catalog(adding: brand))
+            return try XCTUnwrap(snapshot.liveProviders.first).site
+        }
+        XCTAssertEqual(try site("https://bikes.example/rent")?.absoluteString, "https://bikes.example/rent")
+        for wrong in [
+            "", "bikes.example", "http://bikes.example/", "zzztest://rent", "javascript:alert(1)", "https://localhost/",
+            "https://1.2.3.4/", "https://app.link/", "https://me@bikes.example/", "https://bikes.example:8443/",
+            "https://bikes.example/?from=map", "https://bikes.example/#rent", " https://bikes.example/",
+        ] {
+            XCTAssertNil(try site(wrong), wrong)
+        }
+
+        // Beside an app it is not used, and no brand of the build has one it was not built with.
+        let both = Self.zzz.merging(["site": "https://bikes.example/"]) { _, new in new }
+        let snapshot = try ScooterLiveCatalog.snapshot(from: try catalog(adding: both))
+        XCTAssertNil(snapshot.liveProviders.first?.site)
+        XCTAssertNotNil(snapshot.liveProviders.first?.app)
+        for brand in ScooterCatalogSnapshot.bundled.providers where brand.site != nil {
+            XCTAssertNil(brand.app, brand.rawValue)
+            XCTAssertEqual(brand.site?.scheme, "https", brand.rawValue)
+        }
+    }
+
     // MARK: - End to end
 
     /// A brand added after the release, with an exact feed ID and a prefix, a regional system and a town, as the app
@@ -648,9 +677,14 @@ final class ScooterLiveCatalogTests: XCTestCase {
         "rental": ["schemes": ["zzztest", "https"], "hosts": ["zzz-test.example", "rides.zzz.app.link", "app.link"]],
     ]
 
+    /// zzz_test with its site instead of an app and rental links.
+    static func zzzWithSite(_ site: String) -> [String: Any] {
+        zzz.filter { !["app", "rental"].contains($0.key) }.merging(["site": site]) { _, new in new }
+    }
+
     /// The website's file with zzz_test, a regional system of it and a town where it runs.
-    static func zzzCatalog() throws -> Data {
-        try catalog(adding: zzz) { json in
+    static func zzzCatalog(_ brand: [String: Any] = zzz) throws -> Data {
+        try catalog(adding: brand) { json in
             var regional = json["regionalSystems"] as? [[Any]] ?? []
             regional.append(["zzz_test", 10, 10, 11, 11])
             json["regionalSystems"] = regional

@@ -10,8 +10,9 @@ Requests are map requests of the week to 23 December.
   (746 KB today, 174 KB compressed).
 - No app release is strictly needed: from 1.5.12 both apps take new brands, towns and areas from the live catalog
   (docs/live-catalog.md), and iPhone 1.5.15 is out since 22 December. An older app shows them as an unknown brand.
-- On the map since 23 December 2026: StadtRAD Hamburg, carvelo, Pick-e-Bike in Basel, Bleeper, Moby and BCycle in
-  Indianapolis (docs/bikes-catalog-plan.md, "Then: StadtRAD Hamburg and the first wave of brands"). Their rows below are
+- On the map since 23 December 2026: StadtRAD Hamburg, carvelo, Pick-e-Bike in Basel, Bleeper, Moby, BCycle in
+  Indianapolis, LastenVelo Freiburg, esel.ac, WhiteBikes in Bratislava, Trondheim Bysykkel and Cyclocity in Vilnius
+  (docs/bikes-catalog-plan.md, "Then: StadtRAD Hamburg and the first wave of brands"). Their rows below are
   as counted before, and the entries in data/ are what is read.
 - Stations more than 8 km from the middle are outside the boxes and counted beside them: each needs its own area at the
   switch-on, as Los Angeles has.

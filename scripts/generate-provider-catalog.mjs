@@ -6,7 +6,7 @@ import {
   systemsWithBikes, townOutlinesProblem,
   typescriptCatalogs, typescriptCountries, validateCountries,
 } from './country-catalog.mjs';
-import { rentalProblem } from './rental-links.mjs';
+import { rentalProblem, siteProblem } from './rental-links.mjs';
 import { swiftZoneDownloads, ZONE_DOWNLOAD_DIRECTORY, zoneDownloadFiles } from './zone-downloads.mjs';
 
 const root = process.cwd();
@@ -128,6 +128,12 @@ function validateCatalog() {
       throw new Error(`Provider ${provider.key}: googlePlayId needs to be an Android package name`);
     }
     if (provider.rental !== undefined) validateRental(provider);
+    // The site of a brand without an app (LastenVelo Freiburg's), which its cards' button opens instead: the apps read
+    // it from 1.5.16 on, and those before pass over it (docs/live-catalog.md).
+    if (provider.site !== undefined) {
+      const problem = siteProblem(provider);
+      if (problem) throw new Error(`Provider ${provider.key}: site ${problem}`);
+    }
   }
 }
 
@@ -164,6 +170,7 @@ function typescriptCatalog() {
   const entries = providers.map(provider => (
     `  ${provider.key}: { name: ${JSON.stringify(provider.name)}, color: ${JSON.stringify(provider.color)}, initial: ${JSON.stringify(provider.initial)}`
     + `${provider.app ? `, app: { link: ${JSON.stringify(provider.app.link)}, appStoreId: ${provider.app.appStoreId} }` : ''}`
+    + `${provider.site ? `, site: ${JSON.stringify(provider.site)}` : ''}`
     + `${provider.bikesOnly ? ', bikesOnly: true' : ''} },`
   )).join('\n');
   const matchers = matcherOrder.map(provider => (
@@ -184,6 +191,8 @@ export interface ProviderConfig {
   initial: string;
   /** The operator's app, for scooters whose feed gives no link: a universal link the app claims, whose page sends a phone without the app to its store. Spin's site is the one link no app claims. */
   app?: { link: string; appStoreId: number };
+  /** The site of a brand without an app, which its cards' button opens. */
+  site?: string;
   /** A bike share with no scooters, which the website's words for scooters (the landing page's) do not name. */
   bikesOnly?: true;
 }
@@ -239,7 +248,8 @@ function swiftCatalog() {
   const details = providers.map(provider => (
     `        ScooterProviderDetails(key: ${JSON.stringify(provider.key)}, name: ${JSON.stringify(provider.name)}, ` +
     `initials: ${JSON.stringify(provider.initial)}, color: 0x${provider.color.slice(1).toUpperCase()}` +
-    `${provider.app ? `, app: ${JSON.stringify(provider.app.link)}, appStoreID: ${provider.app.appStoreId}` : ''}),`
+    `${provider.app ? `, app: ${JSON.stringify(provider.app.link)}, appStoreID: ${provider.app.appStoreId}` : ''}` +
+    `${provider.site ? `, site: ${JSON.stringify(provider.site)}` : ''}),`
   )).join('\n');
   const matchers = matcherOrder.map(provider => (
     `        (.${provider.key}, ${JSON.stringify(provider.systemIds?.exact ?? [])}, ${JSON.stringify(provider.systemIds?.prefixes ?? [])}),`
@@ -256,7 +266,7 @@ extension ScooterProvider {
 ${members}
 
     /// Each brand's name, initials, colour (0xRRGGBB) and operator's app (a universal link it claims and its App Store
-    /// id), in data/providers.json's order. A live catalog keeps them for these keys.
+    /// id), or its site where it has no app, in data/providers.json's order. A live catalog keeps them for these keys.
     static let bundledDetails: [ScooterProviderDetails] = [
 ${details}
     ]
@@ -860,7 +870,8 @@ function kotlinCatalog() {
   const entries = providers.map(provider => (
     `        val ${kotlinCase(provider.key)}: ScooterProvider = ScooterProvider(${kotlinString(provider.key)}, ${kotlinString(provider.name)}, ` +
     `${kotlinString(provider.initial)}, 0xFF${provider.color.slice(1).toUpperCase()}, ` +
-    `${provider.app ? `OperatorApp(${[provider.app.link, provider.app.googlePlayId].filter(value => value !== undefined).map(kotlinString).join(', ')})` : 'null'})`
+    `${provider.app ? `OperatorApp(${[provider.app.link, provider.app.googlePlayId].filter(value => value !== undefined).map(kotlinString).join(', ')})` : 'null'}` +
+    `${provider.site ? `, site = ${kotlinString(provider.site)}` : ''})`
   )).join('\n');
   const bundled = providers.map(provider => `            ${kotlinCase(provider.key)},`).join('\n');
   const matchers = matcherOrder.map(provider => (
@@ -890,6 +901,8 @@ class ScooterProvider private constructor(
     val app: OperatorApp?,
     /** Whether the live catalog added it: a brand of a key the app was not built with. */
     val isLive: Boolean = false,
+    /** The site of a brand without an app, which its cards' button opens. */
+    val site: String? = null,
 ) {
     val id: String get() = rawValue
 
@@ -930,9 +943,11 @@ ${matchers}
         }
 
         /** A brand the live catalog adds, of a key the app was not built with (LiveCatalog). */
-        internal fun live(rawValue: String, displayName: String, shortName: String, color: Long, app: OperatorApp?): ScooterProvider {
+        internal fun live(
+            rawValue: String, displayName: String, shortName: String, color: Long, app: OperatorApp?, site: String? = null,
+        ): ScooterProvider {
             require(bundled.none { it.rawValue == rawValue }) { "$rawValue is built in" }
-            return ScooterProvider(rawValue, displayName, shortName, color, app, isLive = true)
+            return ScooterProvider(rawValue, displayName, shortName, color, app, isLive = true, site = site)
         }
 
         /** Every provider: those the app was built with, in their order, then those the live catalog added, in its. */
@@ -1039,6 +1054,7 @@ function liveCatalog() {
           ...(provider.app.googlePlayId ? { googlePlayId: provider.app.googlePlayId } : {}),
         },
       } : {}),
+      ...(provider.site ? { site: provider.site } : {}),
       systemIds: { exact: provider.systemIds?.exact ?? [], prefixes: provider.systemIds?.prefixes ?? [] },
       // The apps' part of rental, as their bundled policies have it: without the website's.
       ...(provider.rental ? { rental: { schemes: provider.rental.schemes, hosts: provider.rental.hosts } } : {}),

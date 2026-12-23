@@ -1347,6 +1347,28 @@ taps by new brand" (Feature use, panel 4).
 - **BCycle in Indianapolis** (`bcycle_us_indianapolis`, 44 requests): Pacers Bikeshare's 233 bikes, 136 of them electric,
   at 56 stations with their empty docks. Its feed is as Bublr's and Indego's and states no licence. Its other towns, 17
   with bikes that night, wait for the rule of ten requests.
+- **Three shares without an app**, whose cards' button opens their own site and says so ("Open esel.ac’s website"), from
+  the catalog's `site` alone, never a link of the feed (docs/live-catalog.md):
+  - **LastenVelo Freiburg** (`lastenvelo_de_freiburg`, 126 requests): an association's cargo bikes, free, booked on its
+    site with an account: 26 of 48 to rent that night, 24 of them in Freiburg and the villages to its south-west, each at
+    the house of its host, as carvelo's, and read as carvelo's (`listsDockedBikes`, no "0 docks"). MobiData BW's copy,
+    under dl-de/by-2-0.
+  - **esel.ac** in Aachen (`esel_de_aachen`, 115 requests): a students' association's 17 free bikes, left anywhere. Its
+    feed (GBFS 3.2-RC) names its licence, CC BY 4.0.
+  - **WhiteBikes** in Bratislava (`whitebikes_sk_bratislava`, 17 requests): Cyklokoalícia's community share, 50 bikes at
+    96 stands, for its members. Its software publishes the feed for maps (GBFS 2.3, no licence named), whose own name
+    carries a date ("WhiteBikes 15.11.2026"), so the catalog's is shown. It gives no empty places.
+  - The last two run on volunteers' own servers, asked once a minute at most (`statusSeconds`).
+- **Trondheim Bysykkel** (`trondheim_bysykkel_no_trondheim`, 37 requests) and **Cyclocity** in Vilnius
+  (`cyclocity_vilnius_lt_vilnius`, 25 requests), both in their winter break, so that their bikes show on the day they
+  are back. Trondheim's 75 stations have had no bike since the end of November and say they rent all winter: a share in
+  its break with no bike anywhere is drawn closed (`dockedShare`). Vilnius's 36 rent from April to October by its feed,
+  whose station status stands still since 23 November: nothing of it shows until it moves again. Its first day back is to
+  be looked at (docs/coverage-gaps.md, 1 April 2027). Urban Sharing's feed under NLOD
+  and JCDecaux's under its Licence Ouverte, both credited; Oslo Bysykkel's credit, under NLOD too, was missing and is
+  added.
+- Not added, of the 16: CapMetro in Austin, Long Beach and MoGo in Detroit, whose feeds come with no terms anywhere,
+  Inter Bike in Miami, whose terms refuse it, and GoAbout in Utrecht, half of whose bikes stand at companies.
 
 ## Decisions for the user
 

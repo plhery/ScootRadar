@@ -76,6 +76,8 @@ enum ScooterLiveCatalog {
             let initials: String
             let color: String
             var app: App?
+            /// The site of a brand without an app: from 1.5.16 on.
+            var site: String?
             var systemIds: SystemIDs?
             var rental: Rental?
             var switzerland: Bool?
@@ -260,6 +262,16 @@ enum ScooterLiveCatalog {
         return ScooterProvider.OperatorApp(link: link, appStore: ScooterProviderDetails.appStorePage(app.appStoreId))
     }
 
+    /// The site of a brand the file adds: https on a host name, with no port, user or query (siteProblem in
+    /// scripts/rental-links.mjs). One that is not is left out, and the brand's card has Directions alone: a site is no
+    /// reason to refuse the file.
+    static func operatorSite(_ provider: File.Provider) -> URL? {
+        guard provider.app == nil, let site = provider.site, site.hasPrefix("https://"), let link = URL(string: site),
+              link.scheme == "https", link.user == nil, link.password == nil, link.port == nil, link.query == nil, link.fragment == nil,
+              let host = link.host(), isRentalHost(host) else { return nil }
+        return link
+    }
+
     // MARK: - Rental links of a brand the file adds
 
     /// Schemes no operator's app claims, which a browser or the phone itself runs: NOT_APP_SCHEMES in
@@ -325,7 +337,7 @@ enum ScooterLiveCatalog {
             // Checked: its colour reads, and its app is an https link with an App Store id.
             let details = ScooterProviderDetails(
                 key: provider.key, name: provider.name, initials: provider.initials, rgb: rgb(provider.color) ?? 0,
-                app: provider.app.flatMap(operatorApp), isLive: true
+                app: provider.app.flatMap(operatorApp), site: operatorSite(provider), isLive: true
             )
             let added = ScooterProvider(details)
             known[provider.key] = added

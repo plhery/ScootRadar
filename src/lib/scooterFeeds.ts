@@ -1551,7 +1551,7 @@ async function fetchRegionalSystemFeeds(
   const [status, plans, docked, stations] = await Promise.all([
     statusUrl ? fetchJson<StatusFeed>(statusUrl, {
       validate: value => { if (!isEmptyUndatedStatus(value) && !isLeftoverStatus(value)) validateVehicleStatus(value); },
-      revalidate: STATUS_REVALIDATE_SECONDS,
+      revalidate: system.statusSeconds ?? STATUS_REVALIDATE_SECONDS,
     }) : undefined,
     // Another operator's feed prices the ride at its own fares, not the ones the provider's riders pay.
     fetchPricingPlans(system.feedOperator ? null : discoveredFeedUrl(entries, 'system_pricing_plans', baseUrl), {
@@ -1683,7 +1683,7 @@ async function fetchDockedBikes(
     fetchJson<DockedStationInformation>(informationUrl, { validate: validateDockedStations, revalidate: METADATA_REVALIDATE_SECONDS }),
     fetchJson<DockedStationStatus>(statusUrl, {
       validate: value => { validateDockedStations(value); statusObservedAt(dockedStatusTime(value)); },
-      revalidate: STATUS_REVALIDATE_SECONDS,
+      revalidate: system.statusSeconds ?? STATUS_REVALIDATE_SECONDS,
     }),
   ]);
   return {
@@ -1717,7 +1717,13 @@ function dockedShare(
     place.docked_share = true;
     if (roundTrips) delete place.docks;
   }
-  return { vehicles: dockedVehicles(stationInformation, stationStatus, feedTypes, kindOf), places };
+  const vehicles = dockedVehicles(stationInformation, stationStatus, feedTypes, kindOf);
+  // In its winter break, with no bike at any station, a share is closed whatever its stations say: all winter the 75
+  // of Trondheim Bysykkel say they rent, each with 0 bikes.
+  if (!vehicles.length && feedPaused(`${regionalSource(system)}:${system.id}`, Date.now())) {
+    for (const place of places.values()) place.renting = false;
+  }
+  return { vehicles, places };
 }
 
 const DOCKED_TYPES_BY_ID = new Map<string, VehicleType>(DOCKED_BIKE_TYPES.map(type => [type.vehicle_type_id, type]));

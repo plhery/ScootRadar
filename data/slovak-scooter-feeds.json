@@ -133,6 +133,27 @@
       },
       "bikesOnly": true,
       "bikeStations": true
+    },
+    {
+      "id": "whitebikes_sk_bratislava",
+      "country": "SK",
+      "provider": "whitebikes",
+      "city": "Bratislava",
+      "timeZone": "Europe/Bratislava",
+      "center": [
+        48.1494,
+        17.1191
+      ],
+      "bounds": {
+        "south": 48.0925,
+        "north": 48.2162,
+        "west": 17.0358,
+        "east": 17.1802
+      },
+      "discoveryUrl": "https://whitebikes.info/gbfs.json",
+      "statusSeconds": 60,
+      "dockedBikes": true,
+      "bikesOnly": true
     }
   ]
 }

@@ -63,7 +63,8 @@ class CatalogParityTest {
             assertEquals(provider.rawValue, 0xFFL, (provider.color shr 24) and 0xFF)
             "        ScooterProviderDetails(key: ${string(provider.rawValue)}, name: ${string(provider.displayName)}, " +
                 "initials: ${string(provider.shortName)}, color: 0x${String.format(Locale.ROOT, "%06X", provider.color and 0xFFFFFF)}" +
-                (provider.app?.let { ", app: ${string(it.link)}" } ?: "") + "),"
+                (provider.app?.let { ", app: ${string(it.link)}" } ?: "") +
+                (provider.site?.let { ", site: ${string(it)}" } ?: "") + "),"
         }, rows)
         val swiss = swift.single { it.startsWith("    static let swissProviders: [ScooterProvider] = [") }
         assertEquals(swiss.substringAfter("= [").removeSuffix("]").split(", ").map { it.removePrefix(".") },

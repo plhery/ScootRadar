@@ -2431,6 +2431,17 @@ with a key only: the Urban Data Hub's SensorThings service
 Hansestadt Hamburg, Behörde für Verkehr und Mobilitätswende (BVM), under dl-de/by-2-0, which the map's credits name
 with the dataset (`src/lib/stadtradStations.ts`). The city updates it every five minutes; it is read every two at most.
 
+LastenVelo Freiburg's cargo bikes come since 23 December 2026 from MobiData BW's GBFS 3.0 copy
+(`api.mobidata-bw.de`, `lastenvelo_fr`), of its [cargo bike dataset](https://mobidata-bw.de/dataset/cargobike) under
+dl-de/by-2-0, and esel.ac's bikes in Aachen from the association's own GBFS feed (`esel.ac/gbfs/gbfs.json`), which names
+its licence, CC BY 4.0. The map's credits name both.
+
+Trondheim Bysykkel's stations come since the same day from its GBFS 2.3 feed on Urban Sharing
+(`gbfs.urbansharing.com/trondheimbysykkel.no`), under NLOD 2.0 as Oslo Bysykkel's
+([its page](https://trondheimbysykkel.no/apne-data/sanntid)), and Vilnius's Cyclocity from JCDecaux's GBFS 3.0
+(`api.cyclocity.fr/contracts/vilnius`), under JCDecaux's
+[Licence Ouverte](https://developer.jcdecaux.com/files/Open-Licence-fr.pdf). The map's credits name the three.
+
 Sources: [MobilityData's GBFS registry](https://github.com/MobilityData/gbfs/blob/master/systems.csv),
 [Dott Germany](https://gbfs.api.ridedott.com/public/v2/countries/de/gbfs.json),
 [MobiData BW](https://www.mobidata-bw.de/) and the individual public operator feeds.

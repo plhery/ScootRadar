@@ -1,5 +1,5 @@
 {
-"revision": "1eba608157e748b5",
+"revision": "56f9af906351d28f",
 "schema": 1,
 "providers": [
 {"key":"bolt","name":"Bolt","initials":"B","color":"#0b6e4f","app":{"link":"https://bolt.sng.link/Epy3j/o9sr","appStoreId":675033630,"googlePlayId":"ee.mtakso.client"},"systemIds":{"exact":[],"prefixes":["bolt"]},"rental":{"schemes":["bolt"],"hosts":["bolt.eu","bolt.com"]},"switzerland":true},
@@ -95,9 +95,14 @@
 {"key":"pick_e_bike","name":"Pick-e-Bike","initials":"Pe","color":"#d83536","app":{"link":"https://www.pickebike.ch/","appStoreId":1373747610,"googlePlayId":"ch.pickebike"},"systemIds":{"exact":[],"prefixes":["pick_e_bike"]},"rental":{"schemes":["pickebike"],"hosts":[]}},
 {"key":"bleeper","name":"Bleeper","initials":"Br","color":"#be561b","app":{"link":"https://bleeperactive.com/","appStoreId":6755194502,"googlePlayId":"bleeper.active.app"},"systemIds":{"exact":[],"prefixes":["bleeper"]},"rental":{"schemes":[],"hosts":["bleeperbike.app.link"]}},
 {"key":"moby","name":"Moby","initials":"My","color":"#627d00","app":{"link":"https://mobybikes.com/","appStoreId":1579504337,"googlePlayId":"com.sharebike.android.moby"},"systemIds":{"exact":[],"prefixes":["moby"]},"rental":{"schemes":[],"hosts":["moby-move.app.link"]}},
-{"key":"bcycle","name":"BCycle","initials":"BC","color":"#222222","app":{"link":"https://revolutionbts.com/bcycle-app/","appStoreId":371185597,"googlePlayId":"com.bcycle"},"systemIds":{"exact":[],"prefixes":["bcycle"]},"rental":{"schemes":[],"hosts":[]}}
+{"key":"bcycle","name":"BCycle","initials":"BC","color":"#222222","app":{"link":"https://revolutionbts.com/bcycle-app/","appStoreId":371185597,"googlePlayId":"com.bcycle"},"systemIds":{"exact":[],"prefixes":["bcycle"]},"rental":{"schemes":[],"hosts":[]}},
+{"key":"lastenvelo","name":"LastenVelo Freiburg","initials":"LF","color":"#006269","site":"https://www.lastenvelofreiburg.de/","systemIds":{"exact":[],"prefixes":["lastenvelo"]}},
+{"key":"esel","name":"esel.ac","initials":"Es","color":"#2975d1","site":"https://esel.ac/","systemIds":{"exact":[],"prefixes":["esel_de"]}},
+{"key":"whitebikes","name":"WhiteBikes","initials":"Wb","color":"#020203","site":"https://whitebikes.info/","systemIds":{"exact":[],"prefixes":["whitebikes"]}},
+{"key":"trondheim_bysykkel","name":"Trondheim Bysykkel","initials":"TB","color":"#e02244","app":{"link":"https://trondheimbysykkel.no/","appStoreId":1369123147,"googlePlayId":"no.urbaninfrastructure.bysykkel.trondheim"},"systemIds":{"exact":[],"prefixes":["trondheim_bysykkel"]},"rental":{"schemes":["trondheimbysykkel"],"hosts":[]}},
+{"key":"cyclocity_vilnius","name":"Cyclocity","initials":"Cy","color":"#be0000","app":{"link":"https://www.cyclocity.lt/","appStoreId":1414197331,"googlePlayId":"com.jcdecaux.vls.vilnius"},"systemIds":{"exact":[],"prefixes":["cyclocity_vilnius"]},"rental":{"schemes":[],"hosts":[]}}
 ],
-"matcherOrder": ["bike_share_toronto","metro_bike_share","santander_cycles","velo_antwerpen","hsl_city_bikes","ride_mobility","oslo_bysykkel","malmo_by_bike","hellocycling","velotoulouse","ovfiets","dublinbikes","verona_bike","careem_bike","le_velo_tbm","pick_e_bike","kickgoing","ecobici","ba_ecobici","publibike","bolt_hopp","xingxing","nextbike","callabike","bike_itau","valenbisi","bluebike","zelectra","flamingo","ridemovi","stadtrad_hamburg","cooltra","lundahoj","elerent","whoosh","alpaca","donkey","bicimad","tembici","molbubi","carvelo","bleeper","naolib","zippy","binbin","swing","swabi","velib","bicing","docomo","bikemi","mibici","sevici","vlille","indego","felyx","check","lovelo","bcycle","beryl","hoppy","saham","move","beam","gcoo","deer","dart","mevo","villo","velov","mobi","veloh","bublr","bolt","bird","dott","hopp","lime","pony","zeus","ryde","yoio","spin","lyft","jolt","qick","luup","jet","bixi","tugo","moin","moby","voi","veo"],
+"matcherOrder": ["bike_share_toronto","trondheim_bysykkel","cyclocity_vilnius","metro_bike_share","santander_cycles","velo_antwerpen","hsl_city_bikes","ride_mobility","oslo_bysykkel","malmo_by_bike","hellocycling","velotoulouse","ovfiets","dublinbikes","verona_bike","careem_bike","le_velo_tbm","pick_e_bike","kickgoing","ecobici","ba_ecobici","lastenvelo","whitebikes","publibike","bolt_hopp","xingxing","nextbike","callabike","bike_itau","valenbisi","bluebike","zelectra","flamingo","ridemovi","stadtrad_hamburg","cooltra","lundahoj","elerent","whoosh","alpaca","donkey","bicimad","tembici","molbubi","carvelo","bleeper","esel","naolib","zippy","binbin","swing","swabi","velib","bicing","docomo","bikemi","mibici","sevici","vlille","indego","felyx","check","lovelo","bcycle","beryl","hoppy","saham","move","beam","gcoo","deer","dart","mevo","villo","velov","mobi","veloh","bublr","bolt","bird","dott","hopp","lime","pony","zeus","ryde","yoio","spin","lyft","jolt","qick","luup","jet","bixi","tugo","moin","moby","voi","veo"],
 "swissAreas": [
 {"center":[47.547,9.2959],"bounds":[47.513,9.234,47.5773,9.3262],"providers":["dott"],"bikes":[]},
 {"center":[47.5596,7.5886],"bounds":[47.42,7.38,47.7,7.82],"providers":["bolt","bird","dott","hopp","lime","voi"],"bikes":["voi"]},
@@ -3879,6 +3884,8 @@
 ["lime",43.243204,5.5034,43.25667867,5.56301],
 ["lime",43.25667867,5.52188541,43.2577,5.55885622],
 ["stadtrad_hamburg",53.4369,9.7509,53.6834,10.2422],
+["lastenvelo",47.9,7.67,48.0563,7.9162],
+["esel",50.7249,6.023,50.8211,6.1962],
 ["voi",50.9692,13.5721,51.1842,13.9768],
 ["swabi",48.2887,10.8103,48.4157,10.9601],
 ["donkey",48.8977,11.8501,49.0977,12.2608],
@@ -4131,6 +4138,7 @@
 ["nextbike",50.7612,4.1993,50.9634,4.5152],
 ["nextbike",50.7103,4.2139,50.7553,4.274],
 ["oslo_bysykkel",59.8939,10.6421,59.9574,10.8228],
+["trondheim_bysykkel",63.3939,10.3474,63.4506,10.4694],
 ["beryl",54.5683,-5.9857,54.6258,-5.8608],
 ["beryl",53.7799,-1.8023,53.8444,-1.7034],
 ["beryl",51.2625,1.0545,51.3016,1.1144],
@@ -4625,10 +4633,12 @@
 ["lime",-35.28495,149.073,-35.27147533,149.08913],
 ["lime",-35.27147533,149.073,-35.25800066,149.08913],
 ["lime",-35.25800066,149.073,-35.25611,149.08913],
+["cyclocity_vilnius",54.6661,25.2494,54.7169,25.3129],
 ["nextbike",48.0838,17.0296,48.1925,17.1923],
 ["nextbike",49.192,18.7038,49.2437,18.7823],
 ["nextbike",48.2087,17.3802,48.2356,17.4451],
 ["nextbike",48.567,17.7045,48.6377,17.8575],
+["whitebikes",48.0925,17.0358,48.2162,17.1802],
 ["nextbike",46.2032,15.2247,46.2988,15.3281],
 ["nextbike",46.2022,15.3431,46.2573,15.446],
 ["nextbike",46.2271,15.0865,46.2699,15.2271],
@@ -6661,10 +6671,6 @@
    "url": "https://github.com/MobilityData/gbfs"
   },
   {
-   "title": "CH: MobiData BW cargo bike data",
-   "url": "https://mobidata-bw.de/dataset/cargobike"
-  },
-  {
    "title": "CH: MobiData BW shared bike data",
    "url": "https://mobidata-bw.de/dataset/bikesh"
   },
@@ -6693,12 +6699,32 @@
    "url": "https://www.govdata.de/dl-de/by-2-0"
   },
   {
+   "title": "CH/DE: MobiData BW cargo bike data",
+   "url": "https://mobidata-bw.de/dataset/cargobike"
+  },
+  {
+   "title": "DE: esel.ac Bikesharing e. V.",
+   "url": "https://esel.ac/"
+  },
+  {
+   "title": "DE: esel.ac Bikesharing e. V. · CC BY 4.0, modified",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
    "title": "BE: Pony · transportdata.be",
    "url": "https://transportdata.be/dataset/pony_charleroi"
   },
   {
    "title": "NO: Entur AS · NLOD",
    "url": "https://data.norge.no/nlod/en/2.0"
+  },
+  {
+   "title": "NO: Oslo Bysykkel · NLOD",
+   "url": "https://oslobysykkel.no/apne-data/sanntid"
+  },
+  {
+   "title": "NO: Trondheim Bysykkel · NLOD",
+   "url": "https://trondheimbysykkel.no/apne-data/sanntid"
   },
   {
    "title": "NO: Kartverket boundaries · CC BY 4.0",
@@ -6807,6 +6833,14 @@
   {
    "title": "CH/FR/DE/IT/BE/UK/PT/ES/SE/PL/FI/UA/US/CA/IL/NZ/AU/TR/KR: OpenStreetMap boundaries · ODbL",
    "url": "https://opendatacommons.org/licenses/odbl/"
+  },
+  {
+   "title": "LT: Cyclocity Vilnius, JCDecaux · Open Licence",
+   "url": "https://developer.jcdecaux.com/files/Open-Licence-fr.pdf"
+  },
+  {
+   "title": "SK: WhiteBikes, Cyklokoalícia",
+   "url": "https://whitebikes.info/"
   },
   {
    "title": "DE/BE/PT/IS/SE/LV/PL/CY/UA/KZ/RO/EE/LT/SK/BG/MD/SI/IE: Bolt map",

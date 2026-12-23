@@ -119,6 +119,14 @@ export function operatorAppLink(provider: string, platform: RentalPlatform): str
   return platform === 'web' ? null : PROVIDERS[provider]?.app?.link ?? null;
 }
 
+/**
+ * The site of a brand without an app, as LastenVelo Freiburg's, from the catalogue and never from its feed: its cards'
+ * button opens it, on a computer too, and says that it is a site.
+ */
+export function operatorSite(provider: string): string | null {
+  return PROVIDERS[provider]?.site ?? null;
+}
+
 export function browserRentalLink(
   vehicle: Vehicle,
   userAgent: string,

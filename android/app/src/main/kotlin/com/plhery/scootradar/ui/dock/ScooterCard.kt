@@ -168,8 +168,9 @@ internal fun ScooterCard(controller: ScooterMapController, scooter: Scooter) {
         val directions = controller.directionsControl(target)
         if (directions != ScooterDirectionsControl.None) {
             // "Open in …" is the wider of the two. Where the feed links no scooter, as Lime's and Bird's never do,
-            // it opens the operator's app, or else its page.
-            val opens = scooter.rentalURL != null || scooter.operatorApp != null
+            // it opens the operator's app, or else its page. A brand without an app opens its site, and the button
+            // says so.
+            val opens = scooter.opensRental
             DockActionRow(Modifier.padding(top = 12.dp), weights = if (opens) listOf(1.5f, 1f) else emptyList()) {
                 if (opens) OpenInButton(scooter)
                 DirectionsButton(controller, target, directions, prominent = false)
@@ -684,7 +685,7 @@ private fun OpenInButton(scooter: Scooter) {
             analytics?.track(
                 "rental_open",
                 provider = scooter.provider,
-                result = if (scooter.rentalURL == null) "app" else null,
+                result = if (scooter.rentalURL != null) null else if (scooter.operatorSite == null) "app" else "site",
                 kind = ScooterAnalytics.providerKind(scooter.provider),
                 cargo = scooter.isCargoBike,
             )
@@ -698,7 +699,7 @@ private fun OpenInButton(scooter: Scooter) {
         },
     ) {
         DockActionLabel(
-            stringFormat(localized("Open in %@"), scooter.providerName),
+            stringFormat(localized(if (scooter.operatorSite == null) "Open in %@" else "Open %@’s website"), scooter.providerName),
             if (scooter.isBike) Symbols.bicycleBold else Symbols.scooterBold,
         )
     }

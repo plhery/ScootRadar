@@ -216,6 +216,7 @@
 "Turn on location to see walking time" = "Kveiktu á staðsetningu til að sjá göngutíma";
 "Directions" = "Leiðarlýsing";
 "Open in %@" = "Opna %@-appið";
+"Open %@’s website" = "Opna vefsíðu %@";
 "≈ %1$@ for %2$lld min" = "≈ %1$@ fyrir %2$lld mín.";
 "From %1$@ for %2$lld min" = "Frá %1$@ fyrir %2$lld mín.";
 "Price shown in the %@ app" = "Verðið sést í %@-appinu";

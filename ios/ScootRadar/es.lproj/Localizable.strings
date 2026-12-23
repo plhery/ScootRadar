@@ -216,6 +216,7 @@
 "Turn on location to see walking time" = "Activa la ubicación para ver el tiempo a pie";
 "Directions" = "Cómo llegar";
 "Open in %@" = "Abrir en %@";
+"Open %@’s website" = "Abrir la web de %@";
 "≈ %1$@ for %2$lld min" = "≈ %1$@ por %2$lld min";
 "From %1$@ for %2$lld min" = "Desde %1$@ por %2$lld min";
 "Price shown in the %@ app" = "Precio indicado en la app de %@";

@@ -205,6 +205,31 @@
       "aliases": [
         "Kedainiai"
       ]
+    },
+    {
+      "id": "cyclocity_vilnius_lt_vilnius",
+      "country": "LT",
+      "provider": "cyclocity_vilnius",
+      "city": "Vilnius",
+      "timeZone": "Europe/Vilnius",
+      "center": [
+        54.68916,
+        25.2798
+      ],
+      "bounds": {
+        "south": 54.6661,
+        "north": 54.7169,
+        "west": 25.2494,
+        "east": 25.3129
+      },
+      "discoveryUrl": "https://api.cyclocity.fr/contracts/vilnius/gbfs/v3/gbfs.json",
+      "seasonal": {
+        "from": "11-01",
+        "until": "04-01",
+        "timeZone": "Europe/Vilnius"
+      },
+      "dockedBikes": true,
+      "bikesOnly": true
     }
   ]
 }

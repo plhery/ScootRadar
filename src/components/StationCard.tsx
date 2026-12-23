@@ -5,7 +5,7 @@ import { track } from '@/lib/analytics';
 import { selectionFeedback } from '@/lib/feedback';
 import { useI18n } from '@/lib/i18n';
 import { providerInkColor, providerSurfaceColor } from '@/lib/providerColor';
-import { operatorAppLink, rentalLinkForPlatform, rentalPlatform } from '@/lib/rentalLinks';
+import { operatorAppLink, operatorSite, rentalLinkForPlatform, rentalPlatform } from '@/lib/rentalLinks';
 import { PROVIDERS, type BikeStation } from '@/lib/types';
 import { isSingular } from '@/lib/uiText';
 import { walkingMinutes, type WalkEstimate } from '@/lib/walking';
@@ -60,7 +60,8 @@ export default function StationCard({ selection, onClose, walk: cardWalk }: Stat
   const platform = typeof navigator === 'undefined' ? 'web' : rentalPlatform(navigator.userAgent, navigator.maxTouchPoints);
   const stationLink = rentalLinkForPlatform(station, platform);
   const appLink = stationLink ? null : operatorAppLink(station.provider, platform);
-  const rentalLink = stationLink ?? appLink;
+  const site = stationLink || appLink ? null : operatorSite(station.provider);
+  const rentalLink = stationLink ?? appLink ?? site;
 
   return (
     <div
@@ -136,10 +137,10 @@ export default function StationCard({ selection, onClose, walk: cardWalk }: Stat
             href={rentalLink}
             target="_blank"
             rel="noreferrer"
-            onClick={() => { track('rental_open', { provider: station.provider, target: 'station', ...(appLink && { result: 'app' }), ...(cargo > 0 && { cargo: true }) }); selectionFeedback(); }}
+            onClick={() => { track('rental_open', { provider: station.provider, target: 'station', ...(appLink && { result: 'app' }), ...(site && { result: 'site' }), ...(cargo > 0 && { cargo: true }) }); selectionFeedback(); }}
           >
             <Icon name="bike" size={18} />
-            {t('card.openIn', { name })}
+            {t(site ? 'card.openSite' : 'card.openIn', { name })}
           </a>
         )}
         <WalkButton walk={cardWalk} lat={station.lat} lng={station.lng} provider={station.provider} target="station" primary={!rentalLink || closed} />

@@ -87,6 +87,12 @@ data class Scooter(
      */
     val operatorApp: ScooterProvider.OperatorApp? get() = if (rentalURLs.isEmpty()) providerInfo?.app else null
 
+    /** The operator's site, for a brand without an app: the card's button opens it and says so. */
+    val operatorSite: String? get() = if (rentalURLs.isEmpty() && operatorApp == null) providerInfo?.site else null
+
+    /** Whether the card has "Open in", or the button of its brand's site. */
+    val opensRental: Boolean get() = rentalURL != null || operatorApp != null || operatorSite != null
+
     /**
      * "Open in": the scooter in its provider's app, each link with [openRentalLink]. A link in the app's own scheme
      * opens nothing when the app is not installed, so the next link, the provider's web page, is tried then. Where no
@@ -94,7 +100,8 @@ data class Scooter(
      * opens on its link with [openLink], which with `appOnly` opens only an installed app
      * (FLAG_ACTIVITY_REQUIRE_NON_BROWSER); without the app, its page on Google Play opens, in the Play Store
      * (market://) or else on the web, as the iPhone opens the App Store's ([storePages]). Nothing asks Android which
-     * apps are installed. Returns what opened: null for nothing, as for an operator the catalog gives no app.
+     * apps are installed. An operator without an app opens on its site, in the browser. Returns what opened: null for
+     * nothing, as for an operator the catalog gives neither.
      */
     suspend fun openRental(
         openRentalLink: suspend (URI) -> Boolean,
@@ -192,6 +199,9 @@ sealed interface ScooterRentalOpening {
      * store.
      */
     data class Store(override val url: URI) : ScooterRentalOpening
+
+    /** The site of an operator without an app. */
+    data class Site(override val url: URI) : ScooterRentalOpening
 }
 
 /**
@@ -222,8 +232,8 @@ enum class ScooterBatteryLevel {
 }
 
 /**
- * Each of [urls] with [openRentalLink] until one opens, else [provider]'s app with [openLink], else its store page:
- * "Open in" on a scooter's card and on a bike station's.
+ * Each of [urls] with [openRentalLink] until one opens, else [provider]'s app with [openLink], else its store page, or
+ * its site where it has no app: "Open in" on a scooter's card and on a bike station's.
  */
 internal suspend fun openRental(
     urls: List<URI>,
@@ -234,7 +244,8 @@ internal suspend fun openRental(
     for (url in urls) {
         if (openRentalLink(url)) return ScooterRentalOpening.Link(url)
     }
-    val app = provider?.app ?: return null
+    val app = provider?.app
+        ?: return provider?.site?.let(::URI)?.takeIf { openLink(it, false) }?.let(ScooterRentalOpening::Site)
     val link = URI(app.link)
     if (openLink(link, true)) return ScooterRentalOpening.App(link)
     return app.storePages.firstOrNull { openLink(it, false) }?.let(ScooterRentalOpening::Store)

@@ -25,7 +25,10 @@ gets a 304. About 746 KB, 174 KB compressed.
      "app": {"link": "https://ridemoin.app.link/", "appStoreId": 1523833058, "googlePlayId": "moin.app"},  // optional; googlePlayId optional
      "systemIds": {"exact": [], "prefixes": ["moin"]},
      "rental": {"schemes": [], "hosts": ["ridemoin.app.link", "moin-sharing.app"]},  // optional: the apps' part, without the website's
-     "switzerland": true}          // only on the Swiss operators
+     "switzerland": true},         // only on the Swiss operators
+    {"key": "esel", "name": "esel.ac", "initials": "Es", "color": "#2975d1",
+     "site": "https://esel.ac/",   // since 23 December 2026: of a brand without an app, in place of app and rental
+     "systemIds": {"exact": [], "prefixes": ["esel_de"]}}
   ],
   "matcherOrder": ["bolt_hopp", "…"],  // every key, in the order feed IDs are matched: the longest prefix first
   "swissAreas": [{"center": [lat, lng], "bounds": [s, w, n, e], "providers": ["bolt", "lime", "…"],
@@ -82,6 +85,12 @@ town with a night ban added after a release gets it with the next release.
   none of `NOT_APP_SCHEMES`; a lower-case host name of two labels at least, none of
   `LINK_SERVICES`); a brand with none that pass opens its app's store page, as a brand without a
   rental link does.
+
+- **A brand without an app** (LastenVelo Freiburg, esel.ac and WhiteBikes, 23 December 2026) gives its `site`: its cards'
+  button says "Open …’s website" and opens that address in the browser, never a link of its feed. The apps have the
+  button from 1.5.16 on, and keep a site only if it is https on a host name, with no port, user or query, and none of
+  `LINK_SERVICES`; one that is not is left out and the file kept. From 1.5.12 to 1.5.15 they pass over the field, and
+  the brand's cards have Directions alone: each release's own reader was run on the file before it went live.
 
 ## Checks
 

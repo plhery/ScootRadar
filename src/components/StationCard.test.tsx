@@ -4,7 +4,10 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import StationCard, { type SelectedStation } from '@/components/StationCard';
 import { I18nProvider } from '@/lib/i18n';
-import type { BikeStation } from '@/lib/types';
+import { track } from '@/lib/analytics';
+import { PROVIDERS, type BikeStation } from '@/lib/types';
+
+vi.mock('@/lib/analytics', async original => ({ ...await original<object>(), track: vi.fn() }));
 
 const dock: BikeStation = {
   id: 'beryl_gb_leeds:12', provider: 'beryl', name: 'Town Hall', lat: 53.8, lng: -1.55, virtual: false, renting: true,
@@ -57,6 +60,24 @@ describe('a bike station\'s card', () => {
   it('shows an empty station with none to rent and its places to return', () => {
     renderCard({ bikes: 0, ebikes: 0, docks: 12 });
     expect(figures()).toEqual(['0 bikes to rent0bikes to rent', '12 places to return12places to return']);
+  });
+
+  it('opens the site of a brand without an app, says so and counts it, on a computer as on a phone', () => {
+    PROVIDERS.zz_site = { name: 'Zed Bikes', color: '#123456', initial: 'Zb', site: 'https://bikes.example/rent' };
+    try {
+      renderCard({ provider: 'zz_site', rental_uris: { ios: 'https://elsewhere.example/', android: 'https://elsewhere.example/', web: 'https://elsewhere.example/' } });
+      const open = screen.getByRole('link', { name: 'Open Zed Bikes’s website' });
+      expect(open).toHaveAttribute('href', 'https://bikes.example/rent');
+      expect(open).toHaveClass('card-action-primary');
+      expect(screen.queryByRole('link', { name: 'Open in Zed Bikes' })).toBeNull();
+      fireEvent.click(open);
+      expect(track).toHaveBeenLastCalledWith('rental_open', { provider: 'zz_site', target: 'station', result: 'site' });
+      cleanup();
+      renderCard({ provider: 'zz_site', renting: false, rental_uris: undefined });
+      expect(screen.queryAllByRole('link')).toHaveLength(0);
+    } finally {
+      delete PROVIDERS.zz_site;
+    }
   });
 
   it('says a closed station is closed, with nothing to open', () => {

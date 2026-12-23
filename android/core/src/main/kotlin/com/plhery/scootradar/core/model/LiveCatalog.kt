@@ -229,6 +229,7 @@ internal class LiveCatalogSnapshot(
                         // A package name that isn't one is left out: the link's page then sends to the store.
                         ScooterProvider.OperatorApp(app.link, app.googlePlayId?.takeIf(packageName::matches))
                     },
+                    site = entry.site?.takeIf { entry.app == null && isSite(it) },
                 )
             }
             val byKey = bundled + live.associateBy { it.rawValue }
@@ -323,6 +324,17 @@ internal class LiveCatalogSnapshot(
             return url.rawUserInfo == null && url.port == -1 && hostName.matches(host)
         }
 
+        /**
+         * The site of a brand without an app: as an app's link, with no query and on no service every app's links go
+         * through (siteProblem in scripts/rental-links.mjs). One that is not is left out, and the brand's card has
+         * Directions alone: a site is no reason to refuse the file.
+         */
+        private fun isSite(site: String): Boolean {
+            if (!isAppLink(site)) return false
+            val url = URI(site)
+            return url.rawQuery == null && url.rawFragment == null && ScooterRentalLinkPolicy.isOperatorHost(url.host)
+        }
+
         /** The schemes and hosts of a brand's rental links that pass the website's rules (scripts/rental-links.mjs). */
         private fun RentalEntry.policy() = ProviderPolicy(
             schemes = schemes.filterTo(LinkedHashSet(), ScooterRentalLinkPolicy::isAppScheme),
@@ -353,6 +365,8 @@ internal class LiveCatalogSnapshot(
         val initials: String,
         val color: String,
         val app: AppEntry? = null,
+        /** The site of a brand without an app: from 1.5.16 on. */
+        val site: String? = null,
         val systemIds: SystemIdsEntry = SystemIdsEntry(),
         val rental: RentalEntry? = null,
         val switzerland: Boolean = false,

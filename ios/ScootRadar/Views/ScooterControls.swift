@@ -1887,15 +1887,16 @@ private struct ScooterCard: View {
 
             // "Open in …" is the wider of the two. Where the feed links no scooter, as Lime's
             // and Bird's never do, it opens the operator's app, or else its App Store page, and
-            // so it does where no link to the scooter opens, as Bolt's bolt:// without its app.
-            DockActionRow(weights: scooter.rentalURL == nil && scooter.operatorApp == nil ? [] : [1.5, 1]) {
-                if scooter.rentalURL != nil || scooter.operatorApp != nil {
+            // so it does where no link to the scooter opens, as Bolt's bolt:// without its app. A brand without an
+            // app opens its site, and the button says so.
+            DockActionRow(weights: scooter.opensRental ? [1.5, 1] : []) {
+                if scooter.opensRental {
                     Button {
                         // The tap, whatever opens: rental_open never says whether the operator's app is installed.
                         ScooterAnalytics.shared.track(
                             "rental_open",
                             provider: scooter.provider,
-                            result: scooter.rentalURL == nil ? "app" : nil,
+                            result: scooter.rentalURL != nil ? nil : scooter.operatorSite == nil ? "app" : "site",
                             kind: ScooterCatalog.analyticsKind(of: scooter.provider),
                             cargo: scooter.isCargo
                         )
@@ -1904,7 +1905,9 @@ private struct ScooterCard: View {
                         }
                     } label: {
                         Label(
-                            String(format: String(localized: "Open in %@"), providerName),
+                            scooter.operatorSite == nil
+                                ? String(format: String(localized: "Open in %@"), providerName)
+                                : String(format: String(localized: "Open %@’s website"), providerName),
                             systemImage: scooter.kind.symbol
                         )
                     }
@@ -2471,7 +2474,7 @@ private struct StationCard: View {
                         ScooterAnalytics.shared.track(
                             "rental_open",
                             provider: station.provider,
-                            result: station.rentalURLs.isEmpty ? "app" : nil,
+                            result: !station.rentalURLs.isEmpty ? nil : station.operatorSite == nil ? "app" : "site",
                             target: "station",
                             kind: ScooterCatalog.analyticsKind(of: station.provider),
                             cargo: station.hasCargo
@@ -2480,7 +2483,12 @@ private struct StationCard: View {
                             if await station.openRental() == nil { failedOpens += 1 }
                         }
                     } label: {
-                        Label(String(format: String(localized: "Open in %@"), station.providerName), systemImage: "bicycle")
+                        Label(
+                            station.operatorSite == nil
+                                ? String(format: String(localized: "Open in %@"), station.providerName)
+                                : String(format: String(localized: "Open %@’s website"), station.providerName),
+                            systemImage: "bicycle"
+                        )
                     }
                     .dockActionStyle(prominent: true)
                     .sensoryFeedback(.error, trigger: failedOpens)

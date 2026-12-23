@@ -49,6 +49,17 @@ afterEach(() => {
   document.documentElement.lang = '';
 });
 
+describe("the button of a brand's site", () => {
+  it('names the brand in every language, and is not the one that opens an app', () => {
+    const labels = SUPPORTED_LOCALES.map(locale => translate(locale, 'card.openSite', { name: 'esel.ac' }));
+    expect(new Set(labels).size).toBe(SUPPORTED_LOCALES.length);
+    for (const [index, label] of labels.entries()) {
+      expect(label).toContain('esel.ac');
+      expect(label).not.toBe(translate(SUPPORTED_LOCALES[index], 'card.openIn', { name: 'esel.ac' }));
+    }
+  });
+});
+
 describe('I18nProvider', () => {
   it('formats for the browser region of the UI language once mounted', async () => {
     browserLanguages(['en-US', 'fr-CA']);

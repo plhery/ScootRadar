@@ -7,7 +7,7 @@ import { selectionFeedback } from '@/lib/feedback';
 import { useI18n } from '@/lib/i18n';
 import { providerInkColor, providerSurfaceColor } from '@/lib/providerColor';
 import type { ActiveCurfew } from '@/lib/rentalCurfews';
-import { operatorAppLink, rentalLinkForPlatform, rentalPlatform } from '@/lib/rentalLinks';
+import { operatorAppLink, operatorSite, rentalLinkForPlatform, rentalPlatform } from '@/lib/rentalLinks';
 import { RIDE_DURATIONS, currencyFractionDigits, formatListedDay, formatRidePrice, ridePriceQuote } from '@/lib/ridePrice';
 import { PROVIDERS, type Vehicle } from '@/lib/types';
 import { formatUiText } from '@/lib/uiText';
@@ -97,7 +97,8 @@ export default function ScooterCard({ selection, onClose, onLocate, locating = f
   // Lime's, Bird's and PubliBike's feeds link no scooter, nor do Voi's, Dott's and Bolt's rider maps: a phone
   // opens their app instead, or its store page.
   const appLink = scooterLink ? null : operatorAppLink(vehicle.provider, platform);
-  const rentalLink = scooterLink ?? appLink;
+  const site = scooterLink || appLink ? null : operatorSite(vehicle.provider);
+  const rentalLink = scooterLink ?? appLink ?? site;
   const quote = vehicle.pricing ? ridePriceQuote(vehicle.pricing, duration) : null;
   // A bike's range is the one it reports, never estimated from its battery: range_m alone, as a scooter's.
   const { battery, range_m: range } = vehicle;
@@ -297,10 +298,10 @@ export default function ScooterCard({ selection, onClose, onLocate, locating = f
               href={rentalLink}
               target="_blank"
               rel="noreferrer"
-              onClick={() => { track('rental_open', { provider: vehicle.provider, ...(appLink && { result: 'app' }), ...(cargo && { cargo: true }) }); selectionFeedback(); }}
+              onClick={() => { track('rental_open', { provider: vehicle.provider, ...(appLink && { result: 'app' }), ...(site && { result: 'site' }), ...(cargo && { cargo: true }) }); selectionFeedback(); }}
             >
               <Icon name={bike ? 'bike' : 'scooter'} size={18} />
-              {t('card.openIn', { name })}
+              {t(site ? 'card.openSite' : 'card.openIn', { name })}
             </a>
           )}
           <WalkButton walk={cardWalk} lat={vehicle.lat} lng={vehicle.lng} provider={vehicle.provider} target="vehicle" />

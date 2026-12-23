@@ -216,6 +216,7 @@
 "Turn on location to see walking time" = "Zet je locatie aan om de tijd te voet te zien";
 "Directions" = "Route";
 "Open in %@" = "Openen in %@";
+"Open %@’s website" = "Website van %@ openen";
 "≈ %1$@ for %2$lld min" = "≈ %1$@ voor %2$lld min";
 "From %1$@ for %2$lld min" = "Vanaf %1$@ voor %2$lld min";
 "Price shown in the %@ app" = "Prijs in de app van %@";

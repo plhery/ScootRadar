@@ -212,6 +212,38 @@ describe('a docked bike share', () => {
       ['25hours Hotel Zürich West', true, undefined], ['A shop, closed at night', false, undefined]]);
   });
 
+  it('is closed in its winter break while it has no bike, as Trondheim\'s, whose stations say they rent all winter', async () => {
+    const trondheim = REGIONAL_BIKE_SYSTEMS.find(system => system.id === 'trondheim_bysykkel_no_trondheim')!;
+    expect(trondheim).toMatchObject({ country: 'NO', bikesOnly: true, dockedBikes: true, seasonal: { from: '12-01', until: 'spring' } });
+    const root = trondheim.discoveryUrl.replace(/gbfs\.json$/, '');
+    let bikes = 0;
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      if (url === trondheim.discoveryUrl) return response({ version: '2.3', data: { nb: { feeds: ['station_information', 'station_status']
+        .map(name => ({ name, url: `${root}${name}.json` })) } } });
+      if (url === `${root}station_information.json`) return response({ version: '2.3', last_updated: seconds(), data: { stations: [
+        { station_id: '85', name: 'Dokkparken', lat: 63.434377, lon: 10.410282, capacity: 24 }] } });
+      if (url === `${root}station_status.json`) return response({ version: '2.3', last_updated: seconds(), data: { stations: [
+        { station_id: '85', is_installed: true, is_renting: true, is_returning: true, num_bikes_available: bikes, num_docks_available: 24 }] } });
+      throw new Error(`Unexpected upstream ${url}`);
+    }));
+    const renting = async (day: string) => {
+      vi.useFakeTimers({ now: new Date(day), toFake: ['Date'] });
+      vi.resetModules();
+      const { independentCollectableFeeds: feeds } = await import('./scooterFeeds');
+      return (await feeds().find(definition => definition.id === `${regionalSource(trondheim)}:${trondheim.id}`)!.collect()).stations!
+        .map(station => station.renting);
+    };
+    try {
+      expect(await renting('2026-12-23T12:00:00Z')).toEqual([false]);
+      // Out of bikes on a day of its season, a station is empty, not closed; and a share with bikes out is open.
+      expect(await renting('2026-10-23T12:00:00Z')).toEqual([true]);
+      bikes = 3;
+      expect(await renting('2026-12-24T12:00:00Z')).toEqual([true]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('keeps its stations in a town inside its areas that has an outline and only other operators\' scooters', () => {
     const share = (id: string) => REGIONAL_BIKE_SYSTEMS.find(system => system.id === id)!;
     // V'lille's in Villeneuve-d'Ascq, Tourcoing, Croix, Wasquehal and Hem; Metro Bike Share's in Santa Monica.
