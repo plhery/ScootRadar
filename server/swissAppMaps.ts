@@ -25,10 +25,12 @@ import { collectVoiRegion } from './voiApp';
  * The national feeds keep their ids, towns, zones and alerts. Each collection reads both: a scooter
  * of the rider map takes the price, range and rental links of the national one standing on it, and
  * its battery when the rider map has none (Dott's). One the national feed has yet to see where it
- * stands takes the price of the nearest that it has. Until the national feed has answered since the
- * cache started, and it is refused while its time is over 15 minutes old, a scooter takes the price
- * listed for its system (data/listed-prices.json). The national feed alone stands while a rider map
- * fails.
+ * stands takes the price of the nearest that it has. The national feed is refused while its time is
+ * over 15 minutes old, for hours at a stretch: meanwhile the scooters that stand where they stood when
+ * it last answered keep what it gave them, and the others take a price alone (withNational). Until it
+ * has answered since the cache started, that is what the feed's record from before the restart says,
+ * and without one the price listed for the system (data/listed-prices.json). The national feed alone
+ * stands while a rider map fails.
  */
 interface SwissAppMap {
   provider: Extract<ProviderKey, 'bolt' | 'voi' | 'dott'>;
@@ -95,27 +97,30 @@ const FAILURE_REPORT_MS = 10 * 60_000;
 /**
  * The rider map's scooters and bikes, given the attributes of the national ones of their kind standing on them:
  * a scooter a scooter's, a bike only a bike's of its own vehicle_type, so that no bike takes a scooter's price,
- * range or battery, nor a pedal bike an e-bike's.
+ * range or battery, nor a pedal bike an e-bike's. One that does not `stand` where the national list knew it takes a
+ * price alone.
  */
-export function mergeAppMap(app: readonly Vehicle[], national: readonly Vehicle[]): Vehicle[] {
+export function mergeAppMap(app: readonly Vehicle[], national: readonly Vehicle[], stands?: (vehicle: Vehicle) => boolean): Vehicle[] {
   const kind = (vehicle: Vehicle) => vehicle.vehicle_type ?? '';
   const kinds = new Set(app.map(kind));
-  if (kinds.size <= 1 && national.every(vehicle => kinds.has(kind(vehicle)))) return mergeKind(app, national);
+  if (kinds.size <= 1 && national.every(vehicle => kinds.has(kind(vehicle)))) return mergeKind(app, national, stands);
   const merged: Vehicle[] = [...app];
   for (const type of kinds) {
     const indexes = app.flatMap((vehicle, index) => kind(vehicle) === type ? [index] : []);
-    mergeKind(indexes.map(index => app[index]), national.filter(vehicle => kind(vehicle) === type))
+    mergeKind(indexes.map(index => app[index]), national.filter(vehicle => kind(vehicle) === type), stands)
       .forEach((vehicle, position) => { merged[indexes[position]] = vehicle; });
   }
   return merged;
 }
 
-function mergeKind(app: readonly Vehicle[], national: readonly Vehicle[]): Vehicle[] {
-  const matchOf = new Map([...pairWithin(app, national, MATCH_METRES)].map(([index, other]) => [index, national[other]]));
-  const priced = app.flatMap((vehicle, index) => {
-    const pricing = matchOf.get(index)?.pricing;
-    return pricing ? [{ lat: vehicle.lat, lng: vehicle.lng, pricing }] : [];
-  });
+function mergeKind(app: readonly Vehicle[], national: readonly Vehicle[], stands?: (vehicle: Vehicle) => boolean): Vehicle[] {
+  const standing = app.flatMap((vehicle, index) => !stands || stands(vehicle) ? [index] : []);
+  const matchOf = new Map([...pairWithin(standing.map(index => app[index]), national, MATCH_METRES)]
+    .map(([position, other]) => [standing[position], national[other]]));
+  const pricedOf = (vehicle: Vehicle, pricing: Vehicle['pricing']) => pricing ? [{ lat: vehicle.lat, lng: vehicle.lng, pricing }] : [];
+  // Of an old list, whose scooters may all have left one of Voi's towns, the places it had them at say the price of each.
+  const priced = stands ? onePerCell(national).flatMap(vehicle => pricedOf(vehicle, vehicle.pricing))
+    : app.flatMap((vehicle, index) => pricedOf(vehicle, matchOf.get(index)?.pricing));
   return app.map((vehicle, index) => {
     const match = matchOf.get(index);
     if (match) {
@@ -131,22 +136,60 @@ function mergeKind(app: readonly Vehicle[], national: readonly Vehicle[]): Vehic
   });
 }
 
+/** One scooter of each price in each cell of some 400 metres: a town has one or two prices, and Voi's list 2,400 scooters. */
+function onePerCell(vehicles: readonly Vehicle[]): Vehicle[] {
+  const cells = new Map<string, Vehicle>();
+  for (const vehicle of vehicles) {
+    if (!vehicle.pricing) continue;
+    const cell = `${Math.round(vehicle.lat * 250)}:${Math.round(vehicle.lng * 200)}:${JSON.stringify(vehicle.pricing)}`;
+    if (!cells.has(cell)) cells.set(cell, vehicle);
+  }
+  return [...cells.values()];
+}
+
+/** The scooters a national feed listed last. */
+export interface NationalList {
+  vehicles: Vehicle[];
+  /** Where the rider map had its own, by id, at the first collection that used the list; none before it. */
+  standing?: ReadonlyMap<string, Vehicle>;
+}
 export interface SwissAppMapState {
-  /** The last scooters each national feed listed, whose attributes stand while it fails or is late. */
-  national: Map<string, Vehicle[]>;
+  /** The last list of each national feed, whose attributes stand while it fails or is late. */
+  national: Map<string, NationalList>;
   /** Since when each rider map fails. */
   failingSince: Map<string, number>;
 }
 const state: SwissAppMapState = { national: new Map(), failingSince: new Map() };
+
+const byId = (vehicles: readonly Vehicle[]) =>
+  new Map(vehicles.flatMap(vehicle => vehicle.vehicle_id === null ? [] : [[vehicle.vehicle_id, vehicle] as const]));
+
+/**
+ * The rider map's scooters with a national list's attributes. A list the feed has just given goes by place alone. An
+ * older one, which can be hours old, gives its battery, range and link only to a scooter that stands where it stood when
+ * the list came: another one parked there since showed the battery and the link of the one that had left. The list is
+ * the feed's last, or else, since a restart, the feed's record from before it, which carries what the list gave: not its
+ * listed prices, which are read from data/listed-prices.json each time.
+ */
+function withNational(app: readonly Vehicle[], list: NationalList | undefined, record: FeedSnapshot | undefined): Vehicle[] {
+  const { vehicles, standing } = list ?? {
+    vehicles: (record?.vehicles ?? []).map(vehicle => vehicle.pricing?.listed_on ? { ...vehicle, pricing: undefined } : vehicle),
+    standing: byId(record?.vehicles ?? []) };
+  return mergeAppMap(app, vehicles, standing && (vehicle => {
+    const before = vehicle.vehicle_id === null ? undefined : standing.get(vehicle.vehicle_id);
+    return before !== undefined && haversineM(before.lat, before.lng, vehicle.lat, vehicle.lng) <= MATCH_METRES;
+  }));
+}
 
 /**
  * A collection of a national feed read from a rider map: the rider map's scooters, given the
  * attributes of the national feed's, or the national feed's alone should the rider map fail.
  */
 export async function collectFromAppMap(id: string, national: () => Promise<SourceVehicles>, app: () => Promise<SourceVehicles>,
-  { now = Date.now, current = state, graceMs = NATIONAL_GRACE_MS } = {}): Promise<SourceVehicles> {
+  { now = Date.now, current = state, graceMs = NATIONAL_GRACE_MS, recordOf = () => undefined }: {
+    now?: () => number; current?: SwissAppMapState; graceMs?: number; recordOf?: (id: string) => FeedSnapshot | undefined } = {}): Promise<SourceVehicles> {
   const official = national().then(result => {
-    if (result.vehicles.length) current.national.set(id, result.vehicles);
+    if (result.vehicles.length) current.national.set(id, { vehicles: result.vehicles });
     return result;
   });
   // Its failure is that of the collection only when the rider map fails too.
@@ -167,19 +210,20 @@ export async function collectFromAppMap(id: string, national: () => Promise<Sour
   let timer: NodeJS.Timeout | undefined;
   await Promise.race([official.catch(() => undefined), new Promise(resolve => { timer = setTimeout(resolve, graceMs); })]);
   clearTimeout(timer);
-  // The national feed's attributes are kept in memory alone: after a restart, none has a price until
-  // that feed answers with scooters again, but the one listed for its system, if any.
-  const vehicles = mergeAppMap(own.vehicles, current.national.get(id) ?? []);
+  const list = current.national.get(id);
+  const vehicles = withNational(own.vehicles, list, recordOf(id));
+  if (list && !list.standing) list.standing = byId(own.vehicles);
   return { ...own, vehicles: withListedPricing({ id: id.slice(id.indexOf(':') + 1) }, vehicles, now()) };
 }
 
-async function readAppMap(id: string, map: SwissAppMap, current: SwissAppMapState): Promise<SourceVehicles> {
+async function readAppMap(id: string, map: SwissAppMap, current: SwissAppMapState,
+  recordOf: (id: string) => FeedSnapshot | undefined): Promise<SourceVehicles> {
   if (map.provider === 'bolt') return collectBoltRegion(map.areas[0]);
   if (map.provider === 'dott') return collectDottRegion(map.areas[0]);
   // Voi's zones one at a time, as its client spaces them anyway: the one in view first, shown as it comes.
   const found: Vehicle[] = [];
   let observedAt = Infinity;
-  const progress = new SweepProgress(() => mergeAppMap(found, current.national.get(id) ?? []));
+  const progress = new SweepProgress(() => withNational(found, current.national.get(id), recordOf(id)));
   for (const zone of nearestFirst(map.areas, zone => zone.bounds)) {
     const result = await collectVoiRegion(zone);
     observedAt = Math.min(observedAt, result.observedAt ?? Date.now());
@@ -189,11 +233,13 @@ async function readAppMap(id: string, map: SwissAppMap, current: SwissAppMapStat
   return { observedAt, stale: false, vehicles: found };
 }
 
-export function withSwissAppMaps(feeds: CollectableScooterFeed[]): CollectableScooterFeed[] {
+export function withSwissAppMaps(feeds: CollectableScooterFeed[],
+  recordOf: (id: string) => FeedSnapshot | undefined = () => undefined): CollectableScooterFeed[] {
   return feeds.map(feed => {
     const map = feed.source === 'national' ? SWISS_APP_MAPS.get(feed.id.slice(feed.id.indexOf(':') + 1)) : undefined;
     if (!map || map.provider !== feed.provider) return feed;
-    return { ...feed, host: map.host, collect: () => collectFromAppMap(feed.id, feed.collect, () => readAppMap(feed.id, map, state)) };
+    return { ...feed, host: map.host, collect: () => collectFromAppMap(feed.id, feed.collect,
+      () => readAppMap(feed.id, map, state, recordOf), { recordOf }) };
   });
 }
 

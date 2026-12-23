@@ -123,6 +123,68 @@ describe('collectFromAppMap', () => {
   });
 });
 
+describe('a national feed that stands still for hours', () => {
+  const fresh = (): SwissAppMapState => ({ national: new Map(), failingSince: new Map() });
+  const dott = (id: string, lat: number, lng: number, extra: Partial<Vehicle> = {}) =>
+    scooter(id, lat, lng, { provider: 'dott', vehicle_id: `dott_st-gallen:${id}`, ...extra });
+  const listed = (id: string, lat: number, lng: number) => ({ ...official(id, lat, lng, 39), provider: 'dott' as const, battery: 95 });
+  const late = async () => { throw new Error('Status timestamp is missing or out of date'); };
+  const map = (vehicles: Vehicle[]) => async (): Promise<SourceVehicles> => ({ observedAt: 9_000, stale: false, vehicles });
+  const ID = 'national:dott_st-gallen';
+
+  it('keeps the battery and the link of a scooter that has not moved, and gives them to no other that parks there', async () => {
+    const current = fresh();
+    await collectFromAppMap(ID, async () => ({ observedAt: 1_000, stale: false, vehicles: [listed('A', 47.42, 9.37), listed('C', 47.43, 9.38)] }),
+      map([dott('A', 47.42, 9.37), dott('C', 47.43, 9.38)]), { current });
+    // A has left, B stands 8 m from where it was, C has not moved, and D is new in town.
+    const { vehicles } = await collectFromAppMap(ID, late,
+      map([dott('B', 47.42007, 9.37), dott('C', 47.43, 9.38), dott('D', 47.44, 9.38)]), { current });
+    expect(vehicles[0]).toEqual(dott('B', 47.42007, 9.37, { pricing: chf(39) }));
+    expect(vehicles[1]).toMatchObject({ battery: 95, deep_link: 'https://bolt.eu/C', pricing: chf(39) });
+    expect(vehicles[2]).toEqual(dott('D', 47.44, 9.38, { pricing: chf(39) }));
+    // Every scooter of the list gone, the price still is the town's.
+    const later = await collectFromAppMap(ID, late, map([dott('E', 47.42, 9.37)]), { current });
+    expect(later.vehicles).toEqual([dott('E', 47.42, 9.37, { pricing: chf(39) })]);
+  });
+
+  it('gives each town its own price, also where none of its scooters stands where it stood', async () => {
+    const current = fresh();
+    const VOI = 'national:voiscooters.com';
+    // Winterthur's and Frauenfeld's, whose prices are made up.
+    const winterthur = listed('W', 47.50, 8.73), frauenfeld = { ...listed('F', 47.555, 8.90), pricing: chf(35) };
+    await collectFromAppMap(VOI, async () => ({ observedAt: 1_000, stale: false, vehicles: [winterthur, frauenfeld] }),
+      map([dott('W', 47.50, 8.73), dott('F', 47.555, 8.90)]), { current });
+    const { vehicles } = await collectFromAppMap(VOI, late, map([dott('W', 47.50, 8.73), dott('G', 47.56, 8.91)]), { current });
+    expect(vehicles.map(vehicle => vehicle.pricing)).toEqual([chf(39), chf(35)]);
+  });
+
+  it('takes no listed price from the record, whose list may have changed since', async () => {
+    const record = { id: 'national:bolt_zurich', source: 'national', provider: 'bolt', coverage: [], observedAt: 1, attemptedAt: 1, stale: false,
+      failed: false, skipped: false, vehicles: [scooter('a', 47.37, 8.54, { pricing: { ...chf(99), listed_on: '2026-10-01' } })] } as FeedSnapshot;
+    const { vehicles } = await collectFromAppMap('national:bolt_zurich', late, map([scooter('a', 47.37, 8.54), scooter('b', 47.38, 8.54)]),
+      { current: fresh(), recordOf: () => record, now: () => Date.parse('2026-12-23T12:00:00Z') });
+    const today = { ...chf(42), minute_fee_from: true, listed_on: '2026-12-22' };
+    expect(vehicles.map(vehicle => vehicle.pricing)).toEqual([today, today]);
+  });
+
+  it('goes by the record from before a restart until the feed has answered again', async () => {
+    const before = { ...listed('A', 47.42, 9.37), vehicle_id: 'dott_st-gallen:A' };
+    const record = { id: ID, source: 'national', provider: 'dott', coverage: [], vehicles: [before], observedAt: 1, attemptedAt: 1,
+      stale: false, failed: false, skipped: false } as FeedSnapshot;
+    const current = fresh();
+    const recordOf = (id: string) => id === ID ? record : undefined;
+    const rider = map([dott('A', 47.42, 9.37), dott('B', 47.42007, 9.37)]);
+    const { vehicles } = await collectFromAppMap(ID, late, rider, { current, recordOf });
+    expect(vehicles).toEqual([before, dott('B', 47.42007, 9.37, { pricing: chf(39) })]);
+    // The feed back, its own list counts and not the record.
+    const back = await collectFromAppMap(ID, async () => ({ observedAt: 1_000, stale: false, vehicles: [{ ...listed('N', 47.42, 9.37), pricing: chf(45) }] }),
+      rider, { current, recordOf });
+    expect(back.vehicles.map(vehicle => vehicle.pricing)).toEqual([chf(45), chf(45)]);
+    // Without a record either, there is nothing to say.
+    expect((await collectFromAppMap(ID, late, rider, { current: fresh() })).vehicles[0].pricing).toBeUndefined();
+  });
+});
+
 describe('withSwissAppMaps', () => {
   const feed = (id: string, provider: CollectableScooterFeed['provider'], source: CollectableScooterFeed['source'] = 'national') =>
     ({ id, provider, source, coverage: [], host: 'sharedmobility.ch', collect: async () => ({ stale: false, vehicles: [] }) }) as CollectableScooterFeed;

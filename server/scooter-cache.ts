@@ -96,7 +96,9 @@ const withAppCollectors = (feeds: CollectableScooterFeed[]) => [
   (current: CollectableScooterFeed[], systems: typeof REGIONAL_SCOOTER_SYSTEMS) =>
     withRidemoviAppCollectors(current, systems, id => records.get(id)?.vehicles),
   withGcooAppCollectors, withKickgoingAppCollectors, withSwingAppCollectors, withAlpacaAppCollectors, withDartAppCollectors,
-  withSkyssAppCollectors, withBoltAppCollectors, withSwissAppMaps,
+  withSkyssAppCollectors, withBoltAppCollectors,
+  // Bolt's, Voi's and Dott's Swiss feeds keep the national attributes of their records through a restart.
+  (current: CollectableScooterFeed[]) => withSwissAppMaps(current, id => records.get(id)),
   (current: CollectableScooterFeed[]) => withRydeAppCollectors(current,rydeBridge,rydeConfig?.areas,undefined,REGIONAL_SCOOTER_SYSTEMS,rydeConfig?.productionPilot,
     area => rydeViews?.looked(area) ?? false),
   // Every app map whose collector set no interval of its own, once a day while nobody looks, of bikes alone too (Voi's in Dresden).
