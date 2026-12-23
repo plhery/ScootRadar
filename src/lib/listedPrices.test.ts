@@ -151,6 +151,20 @@ describe('withListedPricing', () => {
     expect(price('dott_romanshorn', 47.566, 9.379)).toEqual(['CHF', 150, 45]);
   });
 
+  it("gives Lime's Swiss scooters their town's price when they come from the rider map, which has none", () => {
+    const price = (id: string, lat: number, lng: number, kind?: string) => {
+      const pricing = withListedPricing({ id }, [{ ...scooter(lat, lng), ...(kind ? { vehicle_type: kind } : {}) }], at('2026-12-23T12:00:00Z'))[0].pricing;
+      return pricing && [pricing.currency, pricing.unlock_fee_minor_units, pricing.minute_fee_minor_units];
+    };
+    expect(price('lime_ch_app_zurich', 47.377, 8.542)).toEqual(['CHF', 100, 42]);
+    expect(price('lime_ch_app_zurich', 47.377, 8.542, 'ebike')).toEqual(['CHF', 100, 42]);
+    // The feed itself has its plans: one that no price can be told of stays without.
+    expect(price('lime_zurich', 47.377, 8.542)).toBeUndefined();
+    expect(price('lime_ch_app_basel', 47.56, 7.589)).toEqual(['CHF', 100, 46]);
+    expect(price('lime_ch_app_uster', 47.347, 8.72)).toEqual(['CHF', 100, 49]);
+    expect(price('lime_ch_app_uster', 47.347, 8.72, 'ebike')).toBeUndefined();
+  });
+
   it("gives esel.ac's bikes the price of its feed's free plan, which has no minute price to read", () => {
     const bike = { ...scooter(50.7766, 6.0834), vehicle_type: 'bike' };
     expect(withListedPricing({ id: 'esel_de_aachen' }, [bike], at('2026-12-23T12:00:00Z'))[0].pricing).toEqual({

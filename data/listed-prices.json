@@ -247,6 +247,59 @@
     },
     {
       "systems": [
+        "lime_ch_app_zurich"
+      ],
+      "currency": "CHF",
+      "unlock_fee_minor_units": 100,
+      "minute_fee_minor_units": 42,
+      "plus_tax": false,
+      "source": "operator",
+      "url": "https://api.mobidata-bw.de/sharing/gbfs/v3/lime_zurich/system_pricing_plans",
+      "quote": "\"currency\":\"CHF\",\"price\":1.0 … \"per_min_pricing\":[{\"start\":0,\"rate\":0.42,\"interval\":1}]",
+      "checked": "2026-12-23"
+    },
+    {
+      "systems": [
+        "lime_ch_app_zurich"
+      ],
+      "vehicle_type": "ebike",
+      "currency": "CHF",
+      "unlock_fee_minor_units": 100,
+      "minute_fee_minor_units": 42,
+      "plus_tax": false,
+      "source": "operator",
+      "url": "https://api.mobidata-bw.de/sharing/gbfs/v3/lime_zurich/system_pricing_plans",
+      "quote": "\"currency\":\"CHF\",\"price\":1.0 … \"per_min_pricing\":[{\"start\":0,\"rate\":0.42,\"interval\":1}]",
+      "checked": "2026-12-23"
+    },
+    {
+      "systems": [
+        "lime_ch_app_basel"
+      ],
+      "currency": "CHF",
+      "unlock_fee_minor_units": 100,
+      "minute_fee_minor_units": 46,
+      "plus_tax": false,
+      "source": "operator",
+      "url": "https://api.mobidata-bw.de/sharing/gbfs/v3/lime_basel/system_pricing_plans",
+      "quote": "\"currency\":\"CHF\",\"price\":1.0 … \"per_min_pricing\":[{\"start\":0,\"rate\":0.46,\"interval\":1}]",
+      "checked": "2026-12-23"
+    },
+    {
+      "systems": [
+        "lime_ch_app_uster"
+      ],
+      "currency": "CHF",
+      "unlock_fee_minor_units": 100,
+      "minute_fee_minor_units": 49,
+      "plus_tax": false,
+      "source": "operator",
+      "url": "https://api.mobidata-bw.de/sharing/gbfs/v3/lime_uster/system_pricing_plans",
+      "quote": "\"currency\":\"CHF\",\"price\":1.0 … \"per_min_pricing\":[{\"start\":0,\"rate\":0.49,\"interval\":1}]",
+      "checked": "2026-12-23"
+    },
+    {
+      "systems": [
         "dott_zurich"
       ],
       "currency": "CHF",

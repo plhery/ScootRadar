@@ -239,7 +239,10 @@ feeds, for when sharedmobility.ch's copy gives none: on 22 December 2026 it stoo
 still for Voi from 17:20 UTC and for Dott in St. Gallen from 19:28, and some 2,900
 scooters lost their price. Voi charges CHF 1 and 42 centimes a minute in Zürich,
 Winterthur, Bern and Frauenfeld, 39 in Basel, Biel and Illnau-Effretikon, and 39
-without an unlock fee in Schaffhausen (`bounds`), the same for its e-bikes.
+without an unlock fee in Schaffhausen (`bounds`), the same for its e-bikes. Lime's
+scooters in Zürich, Basel and Uster come from its rider map, which has no price,
+while that copy stands still, and take Lime's own plans: CHF 1 and 42 centimes a
+minute in Zürich, e-bikes too, 46 in Basel and 49 in Uster.
 
 A listed price can also be for some days of the week only, where an operator
 charges differently on them and its feed gives one price all week: on those
