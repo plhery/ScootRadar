@@ -510,6 +510,7 @@ export default function Home() {
     loading,
     answersQuery,
     answeredMode,
+    answeredBounds,
     failure,
     outOfDate,
     paused,
@@ -1026,11 +1027,11 @@ export default function Home() {
   // The providers that left the view's town within about a month (👋, as Bird Zürich on 7 December 2026) or put their
   // scooters away for the season there (☃️), by the answer (meta.departed, meta.onBreak): listed greyed with the emoji
   // rather than with none, unless they have scooters in view after all. Scooters' alone, so none with bikes alone chosen.
-  const awayProviders = useMemo(() => vehicleMode === 'bike' || !viewportBounds
+  const awayProviders = useMemo(() => vehicleMode === 'bike' || !viewportBounds || !answeredBounds
     ? []
-    : providersAway({ departed: responseMeta?.departed, onBreak: responseMeta?.onBreak,
+    : providersAway({ answered: answeredBounds, view: viewportBounds, departed: responseMeta?.departed, onBreak: responseMeta?.onBreak,
       present: new Set([...viewportData.presentProviders, ...Object.keys(lastSeenData.byProvider)]) }),
-  [lastSeenData.byProvider, responseMeta?.departed, responseMeta?.onBreak, vehicleMode, viewportBounds, viewportData.presentProviders]);
+  [answeredBounds, lastSeenData.byProvider, responseMeta?.departed, responseMeta?.onBreak, vehicleMode, viewportBounds, viewportData.presentProviders]);
   // The apps that run in the view, by the catalogs once they are in, and until then by the answer for the view; less
   // those away; with Bikes alone chosen, those that rent bikes there (bikeApps). Worked out again only when the view or
   // the answer changes: the page renders far more often, and the catalogs hold hundreds of systems.

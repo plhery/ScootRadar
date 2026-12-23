@@ -3,7 +3,7 @@ import type { DepartedProvider, NotYetBrand, ProviderBreak } from '@/generated/s
 import { COVERED_CITY_TOTAL, COVERED_COUNTRY_TOTAL, type NearbyCoveredCity } from '@/lib/coveredCities';
 import { deviceTime } from '@/lib/dataExpiry';
 import { providerHealth, providersDownNotice, type ProviderHealth } from '@/lib/dataHealth';
-import { viewportContainsPoint, type MapViewport } from '@/lib/geo';
+import { boundsIntersect, viewportContainsPoint, type MapViewport } from '@/lib/geo';
 import { failureReasonKey, type LoadFailure, type MapMaintenance } from '@/lib/loadFailure';
 import { CITY_OVERVIEW_MAX_ZOOM } from '@/lib/mapCoverage';
 import {
@@ -13,7 +13,7 @@ import {
 import { activeCurfew, type RentalCurfew } from '@/lib/rentalCurfews';
 import type { ActiveSeasonalPause } from '@/lib/seasonalPauses';
 import type { LastSeenStatus, ScooterLoading } from '@/lib/scooterDataState';
-import type { ScooterResponseMeta } from '@/lib/types';
+import type { MapBounds, ScooterResponseMeta } from '@/lib/types';
 import type { UiText, UiTextFormatter } from '@/lib/uiText';
 import type { VehicleMode } from '@/lib/vehicleMode';
 import { vehicleText } from '@/lib/vehicleWords';
@@ -110,13 +110,19 @@ export function unshownNote(shown: { notYet: boolean; away?: AwayReason }):
 /**
  * The providers of the answer that have left the view's town or are on a break there, for their greyed chips: those the
  * catalog knows, but none with scooters in the view (`present`, faded ones too), which are counted as any other.
- * Gone before on a break; each in the answer's order, which is the catalogue's.
+ * Gone before on a break; each in the answer's order, which is the catalogue's. None while the map shows a place the
+ * box `answered` doesn't meet: Bird's 👋 of Zürich stood in Basel, where Bird rents scooters, until Basel's answer
+ * came, or for as long as there was no connection.
  */
-export function providersAway({ departed = [], onBreak = [], present }: {
+export function providersAway({ answered, view, departed = [], onBreak = [], present }: {
+  /** The box the answer was asked for. */
+  answered: MapBounds;
+  view: MapBounds;
   departed?: readonly DepartedProvider[];
   onBreak?: readonly ProviderBreak[];
   present: ReadonlySet<string>;
 }): ProviderAway[] {
+  if (!boundsIntersect(answered, view)) return [];
   const away: ProviderAway[] = [];
   const listed = new Set<string>();
   for (const entry of departed) {

@@ -1024,12 +1024,15 @@ describe('brands ScootRadar doesn’t show yet (data/not-yet-providers.json)', (
 
 describe('providers gone from here or on a seasonal break (meta.departed, meta.onBreak)', () => {
   const left = { provider: 'bird', city: 'Zürich', left: '2026-12-07' };
-  const bird = providersAway({ departed: [left], present: new Set() });
+  const zurich = { south: 47.36, west: 8.52, north: 47.39, east: 8.56 };
+  const inZurich = { answered: zurich, view: zurich };
+  const bird = providersAway({ ...inZurich, departed: [left], present: new Set() });
   const alone = { count: 0, representedCount: 0, unfilteredCount: 0, viewportProviders: [], providerCounts: {},
     providersInView: new Set<string>() };
 
   it('takes those gone first, then those on a break, each once, and none with scooters in view or unknown', () => {
     expect(providersAway({
+      ...inZurich,
       departed: [left, { provider: 'nobody', city: 'Zürich', left: '2026-12-07' }],
       onBreak: [{ provider: 'bird', city: 'Zürich', back: '2027-03-15' }, { provider: 'spin', city: 'East Lansing, MI', untilClear: true },
         { provider: 'lime', city: 'Zürich' }],
@@ -1038,7 +1041,14 @@ describe('providers gone from here or on a seasonal break (meta.departed, meta.o
       { kind: 'departed', provider: 'bird', name: 'Bird', city: 'Zürich', left: '2026-12-07' },
       { kind: 'onBreak', provider: 'spin', name: 'Spin', city: 'East Lansing, MI', untilClear: true },
     ]);
-    expect(providersAway({ present: new Set() })).toEqual([]);
+    expect(providersAway({ ...inZurich, present: new Set() })).toEqual([]);
+  });
+
+  it('says nothing of a town the map has left, whose answer it still has', () => {
+    const away = { answered: zurich, departed: [left], onBreak: [{ provider: 'spin', city: 'Zürich', back: '2027-03-15' }], present: new Set<string>() };
+    // Moved a little, the answer for the new view on its way: its chips stay.
+    expect(providersAway({ ...away, view: { ...zurich, west: 8.55, east: 8.59 } })).toHaveLength(2);
+    expect(providersAway({ ...away, view: { south: 47.54, west: 7.57, north: 47.57, east: 7.61 } })).toEqual([]);
   });
 
   it('greys Bird after the providers counted and before those no longer shown, with no count and nothing to toggle', () => {
@@ -1053,7 +1063,7 @@ describe('providers gone from here or on a seasonal break (meta.departed, meta.o
   });
 
   it('counts each greyed chip as shown by what it says, past the city totals only, and none of the providers shown', () => {
-    const resting = providersAway({ departed: [left], onBreak: [{ provider: 'spin', city: 'Zürich', back: '2027-03-15' }], present: new Set() });
+    const resting = providersAway({ ...inZurich, departed: [left], onBreak: [{ provider: 'spin', city: 'Zürich', back: '2027-03-15' }], present: new Set() });
     const { chips } = summary({ awayProviders: resting, unsupportedProviders: ['ryde'], notYetBrands: [{ id: 'trott', name: 'Trott’' }] });
     expect(greyedChipViews(chips, 11)).toEqual(['departed_view:bird', 'on_break_view:spin', 'unsupported_view:ryde', 'not_yet_view:trott']);
     expect(greyedChipViews(chips, 10)).toEqual([]);
@@ -1072,12 +1082,12 @@ describe('providers gone from here or on a seasonal break (meta.departed, meta.o
   });
 
   it('names two, and of more says some; of those on a break the season\'s notice says it', () => {
-    const two = providersAway({ departed: [left, { provider: 'spin', city: 'Zürich', left: '2026-12-01' }], present: new Set() });
+    const two = providersAway({ ...inZurich, departed: [left, { provider: 'spin', city: 'Zürich', left: '2026-12-01' }], present: new Set() });
     expect(summary({ ...alone, awayProviders: two }).notices)
       .toEqual([{ kind: 'departed', text: { key: 'dock.departed.two', values: { first: 'Bird', second: 'Spin' } } }]);
-    const three = providersAway({ departed: ['bird', 'spin', 'lime'].map(provider => ({ ...left, provider })), present: new Set() });
+    const three = providersAway({ ...inZurich, departed: ['bird', 'spin', 'lime'].map(provider => ({ ...left, provider })), present: new Set() });
     expect(summary({ ...alone, awayProviders: three }).notices).toEqual([{ kind: 'departed', text: { key: 'dock.departed.some' } }]);
-    const resting = providersAway({ onBreak: [{ provider: 'bird', city: 'Bloomington, IN', back: '2027-03-15' }], present: new Set() });
+    const resting = providersAway({ ...inZurich, onBreak: [{ provider: 'bird', city: 'Bloomington, IN', back: '2027-03-15' }], present: new Set() });
     expect(summary({ ...alone, awayProviders: resting }).notices).toEqual([]);
     expect(summary({ ...alone, awayProviders: resting, viewportCenter: LUNGERN,
       seasonalPause: () => ({ city: 'Bloomington, IN', month: 3 }) }).notices.map(notice => notice.kind)).toEqual(['season']);
@@ -1085,7 +1095,7 @@ describe('providers gone from here or on a seasonal break (meta.departed, meta.o
 
   it('says that Dott no longer rents scooters in Bruxelles, where its e-bikes stay, not that it has left', () => {
     const inBrussels = { city: 'Bruxelles', left: '2026-12-18', bikesStay: true };
-    const dott = providersAway({ departed: [{ provider: 'dott', ...inBrussels }], present: new Set() });
+    const dott = providersAway({ ...inZurich, departed: [{ provider: 'dott', ...inBrussels }], present: new Set() });
     expect(dott).toEqual([{ kind: 'departed', provider: 'dott', name: 'Dott', ...inBrussels }]);
     const says = (away: typeof dott) => summary({ ...alone, awayProviders: away }).notices.map(notice => {
       const text = notice.text as { key: TranslationKey; values?: Record<string, string> };
@@ -1099,14 +1109,14 @@ describe('providers gone from here or on a seasonal break (meta.departed, meta.o
     expect(translate('en', unshownLabel({ notYet: false, away: bird[0] }), { name: 'Bird' })).toBe('Bird: left this area');
     expect(translate('en', unshownNote({ notYet: false, away: bird[0] }))).toBe('Left this area');
     // Bolt beside it from January; and one that left beside one whose bikes stay.
-    const bolt = providersAway({ departed: [{ provider: 'bolt', ...inBrussels }], present: new Set() });
+    const bolt = providersAway({ ...inZurich, departed: [{ provider: 'bolt', ...inBrussels }], present: new Set() });
     expect(says([...bolt, ...dott])).toEqual(['Bolt and Dott no longer rent scooters here.']);
     expect(says([...bird, ...dott])).toEqual(['Bird and Dott no longer rent scooters here.']);
     expect(says([...bird, ...bolt, ...dott])).toEqual(['Some providers no longer rent scooters here.']);
   });
 
   it('tells a town of bikes whose scooters are on their winter break, as Moss, the break rather than offering its bikes, as the apps', () => {
-    const voi = providersAway({ onBreak: [{ provider: 'voi', city: 'Moss', untilClear: true }], present: new Set() });
+    const voi = providersAway({ ...inZurich, onBreak: [{ provider: 'voi', city: 'Moss', untilClear: true }], present: new Set() });
     const model = dockModel(input({ ...alone, awayProviders: voi, bikesHere: true, viewportCenter: [59.4344, 10.6574],
       seasonalPause: () => ({ city: 'Moss', from: '12-17' }) }));
     expect(model.kind).toBe('summary');

@@ -116,6 +116,13 @@ export function scooterQueryKey(query: ScooterDataQuery): string {
   return scooterQueryString(query);
 }
 
+/** The box a response was asked for, by its query's key (ScooterDataState.metaKey). */
+export function queryKeyBounds(key: string): MapBounds {
+  const params = new URLSearchParams(key);
+  const side = (name: string) => Number(params.get(name));
+  return { south: side('south'), west: side('west'), north: side('north'), east: side('east') };
+}
+
 export interface ScooterDataState {
   vehicles: Vehicle[];
   clusters: ScooterCluster[];
@@ -134,6 +141,8 @@ export interface ScooterDataState {
   stations: BikeStation[];
   /** Of the last successful response. Kept when the scooters go out of date. */
   meta: ScooterResponseMeta | null;
+  /** The key of the query it answered, kept with it. */
+  metaKey: string | null;
   /** When the last successful response was observed (meta.generatedAt), in epoch milliseconds on this device's clock. */
   lastUpdated: number | null;
   /** How far this device's clock was ahead of the server's when that response came, from clockOffset(). */
@@ -178,6 +187,7 @@ export const INITIAL_SCOOTER_DATA_STATE: ScooterDataState = {
   parking: [],
   stations: [],
   meta: null,
+  metaKey: null,
   lastUpdated: null,
   clockOffsetMs: 0,
   hasData: false,
@@ -244,6 +254,7 @@ export function scooterDataReducer(state: ScooterDataState, event: ScooterDataEv
         parking: isExpired(expiry.parking, now) ? [] : response.parking ?? [],
         stations: response.stations ?? [],
         meta: response.meta,
+        metaKey: event.key,
         lastUpdated: Number.isFinite(generated) ? Math.min(generated, now) : now,
         clockOffsetMs,
         hasData: true,

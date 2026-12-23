@@ -833,7 +833,8 @@ describe('BottomSheet', () => {
   });
 
   describe('a provider gone from here or on a seasonal break', () => {
-    const away = providersAway({ departed: [{ provider: 'bird', city: 'Zürich', left: '2026-12-07' }],
+    const zurich = { south: 47.36, west: 8.52, north: 47.39, east: 8.56 };
+    const away = providersAway({ answered: zurich, view: zurich, departed: [{ provider: 'bird', city: 'Zürich', left: '2026-12-07' }],
       onBreak: [{ provider: 'spin', city: 'Zürich', back: '2027-03-15' }], present: new Set() });
 
     it('greys its chip with a waving hand or a snowman in place of a count, and explains it when tapped', () => {

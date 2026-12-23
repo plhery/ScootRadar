@@ -7,6 +7,7 @@ import {
   INITIAL_SCOOTER_DATA_STATE,
   lastSeenStatuses,
   notUpdating,
+  queryKeyBounds,
   scooterDataReducer,
   scooterLoading,
   scooterQueryKey,
@@ -100,6 +101,15 @@ describe('scooter query', () => {
       const parsed = parseScooterQuery(new URLSearchParams(scooterQueryString({ ...query, vehicles })));
       expect(parsed.ok).toBe(true);
     }
+  });
+});
+
+describe('the box a response was asked for', () => {
+  it('is read back from the key of its query', () => {
+    const bounds = { south: 47.36123, west: 8.52, north: 47.39, east: 8.56 };
+    expect(queryKeyBounds(scooterQueryKey({ bounds, zoom: 16, vehicles: 'both' }))).toEqual(bounds);
+    const pacific = { south: -37.1, west: 174.5, north: -36.6, east: -179.5 };
+    expect(queryKeyBounds(scooterQueryKey({ bounds: pacific, zoom: 9 }))).toEqual(pacific);
   });
 });
 
