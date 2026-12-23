@@ -3,8 +3,16 @@ import { SWISS_PROVIDER_KEYS } from '@/generated/providers';
 import { SWISS_SCOOTER_AREAS } from '@/lib/feedCoverage';
 import { SWISS_WITHOUT_BIKES, SYSTEMS_WITHOUT_BIKES } from '@/generated/appBikes';
 import { REGIONAL_SCOOTER_SYSTEMS } from '@/lib/regionalScooterSystems';
-import type { VehicleKind } from '@/lib/vehicleKinds';
-import { appRentsBikes, feedRentsBikes, providersForViewport, swissProvidersForViewport, townAt } from './catalogCoverage';
+import { ALL_VEHICLE_KINDS, type VehicleKind } from '@/lib/vehicleKinds';
+import { appRentsBikes, BIKE_CATALOG_CITIES, CATALOG_CITIES, feedRentsBikes, isPointCovered, providersForViewport, swissProvidersForViewport, townAt } from './catalogCoverage';
+
+describe('the towns of the catalog', () => {
+  it('have their own centre in the area covered, or a town chosen last time in the search is said to have no data', () => {
+    // Sandwell's was 86 m outside.
+    const outside = [...CATALOG_CITIES, ...BIKE_CATALOG_CITIES].filter(({ center: [lat, lng] }) => !isPointCovered(lat, lng, ALL_VEHICLE_KINDS));
+    expect(outside.map(({ id }) => id)).toEqual([]);
+  });
+});
 
 describe('townAt', () => {
   it('names the town whose box holds the point, the smallest where boxes overlap, towns of bikes alone too', () => {

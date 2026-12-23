@@ -1,5 +1,5 @@
 {
-"revision": "98145bd48d574c8a",
+"revision": "1b1013f74f1e8c04",
 "schema": 1,
 "providers": [
 {"key":"bolt","name":"Bolt","initials":"B","color":"#0b6e4f","app":{"link":"https://bolt.sng.link/Epy3j/o9sr","appStoreId":675033630,"googlePlayId":"ee.mtakso.client"},"systemIds":{"exact":[],"prefixes":["bolt"]},"rental":{"schemes":["bolt"],"hosts":["bolt.eu","bolt.com"]},"switzerland":true},
@@ -6009,7 +6009,7 @@
 {"id":"gb:Solihull","name":"Solihull","countryCode":"GB","center":[52.38196,-1.806],"bounds":[52.36356,-1.8197,52.43446,-1.72905]},
 {"id":"gb:Wolverhampton","name":"Wolverhampton","countryCode":"GB","center":[52.58547,-2.12296],"bounds":[52.57063,-2.1628,52.60886,-2.09237]},
 {"id":"gb:Walsall","name":"Walsall","countryCode":"GB","center":[52.58528,-1.98396],"bounds":[52.55556,-2.01468,52.60783,-1.93477]},
-{"id":"gb:Sandwell","name":"Sandwell","countryCode":"GB","center":[52.51786,-2.03122],"bounds":[52.49988,-2.02995,52.53506,-1.9705]},
+{"id":"gb:Sandwell","name":"Sandwell","countryCode":"GB","center":[52.51786,-2.00022],"bounds":[52.49988,-2.02995,52.53506,-1.9705]},
 {"id":"pt:Barcelos","name":"Barcelos","countryCode":"PT","center":[41.5352,-8.6192],"bounds":[41.5163,-8.6357,41.5551,-8.5999]},
 {"id":"es:Barcelona","name":"Barcelona","countryCode":"ES","center":[41.3995,2.1677],"bounds":[41.3398,2.0854,41.4666,2.2362]},
 {"id":"es:Madrid","name":"Madrid","countryCode":"ES","center":[40.4253,-3.688],"bounds":[40.328,-3.8409,40.5202,-3.5426]},
