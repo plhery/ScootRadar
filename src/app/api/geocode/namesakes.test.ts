@@ -16,13 +16,15 @@ const house = (street: string, housenumber: string, city: string, country_code: 
 const kmApart = (a: Point, b: Point) =>
   Math.hypot((a[0] - b[0]) * 111.2, (a[1] - b[1]) * 111.2 * Math.cos(a[0] * Math.PI / 180));
 
-/** Geoapify as its filter works: only the places inside the circle asked, all of them without one. */
-function stubGeoapify(places: ReturnType<typeof house>[], stalls: (circle: Point | null) => boolean = () => false) {
+/** Geoapify as its filter works: only the places inside the circle asked, all of them without one, `after` so many ms. */
+function stubGeoapify(places: ReturnType<typeof house>[], after: (circle: Point | null) => number = () => 0) {
   const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
     const url = new URL(String(input));
     if (url.hostname !== 'api.geoapify.com') return new Response('', { status: 503 });
     const circle = circleOf(url);
-    if (stalls(circle && circle.center)) return new Promise<Response>(() => undefined);
+    const ms = after(circle && circle.center);
+    if (ms === Infinity) return new Promise<Response>(() => undefined);
+    if (ms) await new Promise(resolve => setTimeout(resolve, ms));
     const results = places.filter(({ lat, lon }) => !circle || kmApart(circle.center, [lat, lon]) <= circle.km);
     return new Response(JSON.stringify({ results: url.searchParams.get('type') === 'city' ? [] : results }), { status: 200 });
   });
@@ -36,8 +38,8 @@ function circleOf(url: URL): { center: Point; km: number } | null {
 }
 
 /** What the search gives for an address, and how far from the map the places it asks for are, at the nearest. */
-async function search(q: string, near: Point, places: ReturnType<typeof house>[], stalls?: (circle: Point | null) => boolean) {
-  const fetchMock = stubGeoapify(places, stalls);
+async function search(q: string, near: Point, places: ReturnType<typeof house>[], after?: (circle: Point | null) => number) {
+  const fetchMock = stubGeoapify(places, after);
   const response = await POST(new NextRequest('https://example.com/api/geocode', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -89,9 +91,16 @@ describe('an address typed with a town of our list whose name another town near 
   it('answers without the search around the map when that one stalls', async () => {
     const started = Date.now();
     const { rows } = await search('Bahnhofstrasse 10, Biel', ZURICH, [house('Bahnhofstrasse', '10', 'Biel/Bienne', 'ch', [47.1334, 7.2425])],
-      circle => circle !== null && kmApart(circle, ZURICH) < 1);
+      circle => circle !== null && kmApart(circle, ZURICH) < 1 ? Infinity : 0);
     expect(rows).toEqual([expect.stringContaining('Biel')]);
     expect(Date.now() - started).toBeLessThan(3_000);
+  });
+
+  it('waits for the search around the map when the town of the list has no such address', async () => {
+    // Live, 23 December 2026: 0.5 to 3.1 seconds for these addresses, and Austria's alone were shown after 1.5.
+    const { rows } = await search('Bahnhofstrasse 10, Baden', BADEN, BAHNHOFSTRASSEN,
+      circle => circle !== null && kmApart(circle, BADEN) < 1 ? 1_900 : 0);
+    expect(rows).toEqual([expect.stringContaining('Baden'), expect.stringContaining('Berndorf')]);
   });
 
   it('goes by the country typed after the town', async () => {

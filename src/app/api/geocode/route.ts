@@ -741,9 +741,7 @@ async function searchGeoapify(search: Search, key: string, ask: GeoapifyAsk): Pr
   const features = results.flatMap(result => {
     const feature = result && typeof result === 'object' ? photonFeature(result as Record<string, unknown>) : null;
     if (!feature) return [];
-    // Without what tells it from another: "Halle (Saale)", "Biel/Bienne", "Stein, AG".
-    const town = searchWords(text(feature.properties?.city).replace(/[(/,].*$/, '')).join(' ');
-    return ask.inTown === undefined || town === ask.inTown ? [feature] : [];
+    return ask.inTown === undefined || townWords(text(feature.properties?.city)) === ask.inTown ? [feature] : [];
   });
   const candidates = photonCandidates(features, search);
   return {
@@ -755,6 +753,12 @@ async function searchGeoapify(search: Search, key: string, ask: GeoapifyAsk): Pr
       full: results.length >= GEOAPIFY_RESULT_LIMIT,
     },
   };
+}
+
+/** A town's name as it is typed, without its postcode nor what tells it from another: "halle" for "06108 Halle (Saale)",
+    "biel" for "Biel/Bienne", "stein" for "Stein, AG". */
+function townWords(town: string): string {
+  return searchWords(town.replace(/[(/,].*$/, '')).filter(word => !/\d/.test(word)).join(' ');
 }
 
 /** Geoapify's places: those close to the map centre, those closer still when as many as it
@@ -922,7 +926,10 @@ async function geocode(input: GeocodeInput) {
     ? { ...search, near: input.near, address: null, geoapifyRequests: 0 } : null;
   const namesakes = besideMap && searchGeoapify(besideMap, key, { withinM: NEARBY_SEARCH_M, inTown: inCity!.town, timeoutMs: GEOAPIFY_TIMEOUT_MS });
   const foundPlaces = places && await places;
-  const foundNamesakes = namesakes && await within(namesakes, asked + TOWN_WAIT_MS - Date.now());
+  // Geoapify takes up to three seconds over an address with its house number: around the map too, unless it stands in
+  // the town of our list itself, as in Biel. What was found by Baden in Austria is no answer over Baden in Aargau.
+  const inTownItself = foundPlaces?.ok && foundPlaces.value.candidates.some(({ miss, place }) => !miss && townWords(place.subtitle) === inCity?.town);
+  const foundNamesakes = namesakes && await (inTownItself ? within(namesakes, asked + TOWN_WAIT_MS - Date.now()) : namesakes);
   const foundTowns = towns && await within(towns, asked + TOWN_WAIT_MS - Date.now());
   // How long the search waited on the services, Photon and Geoapify: Server-Timing's origin, as
   // for the scooters (docs/OBSERVABILITY.md). None when it asked them nothing.
