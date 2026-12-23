@@ -53,6 +53,18 @@ describe('Voi\'s NRW.Mobidrom feeds, with their rider-map zones standing in', ()
       .toEqual({ feed: 'germany:voi_de_koeln', active: false, stops: 0, calls: 0 });
   });
 
+  it('gives the zone\'s vehicles, which name no price, the last the town had for their kind', async () => {
+    const price = { currency: 'EUR', unlock_fee_minor_units: 0, minute_fee_minor_units: 18 };
+    const record = { observedAt: Date.UTC(2026, 11, 22, 9, 0), vehicles: [scooter('voi_de_koeln:gbfs-0'),
+      { ...scooter('voi_de_koeln:gbfs-1'), pricing: price }] } as unknown as FeedSnapshot;
+    const zone: SourceVehicles = { observedAt: 1, stale: false, vehicles: [scooter('voi_de_koeln:app-1'), { ...scooter('voi_de_koeln:app-2'), vehicle_type: 'ebike' }] };
+    const fallback = new NrwVoiFallback(async () => zone, () => record.observedAt + FALLBACK_AFTER_MS, () => {});
+    const feed = { id: 'germany:voi_de_koeln', provider: 'voi', collect: async () => { throw new Error('GBFS request failed with HTTP 404'); } } as unknown as CollectableScooterFeed;
+    const read = (of: FeedSnapshot | undefined) => withNrwVoiFallback([feed], REGIONAL_SCOOTER_SYSTEMS, () => of, fallback)[0].collect();
+    // A bike never gets the scooters'.
+    expect((await read(record)).vehicles.map(vehicle => vehicle.pricing)).toEqual([price, undefined]);
+  });
+
   it('reads the zone once the feed has been stale for 10 minutes, at most every 2 minutes, and leaves it as soon as the feed is back', async () => {
     const { wrapped, read, fallback, lines, stop, resume, pass } = setUp();
     await wrapped.collect();

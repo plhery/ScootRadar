@@ -1,6 +1,7 @@
 import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
 import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterFeeds';
 import type { FeedSnapshot } from '../src/lib/scooterSnapshots';
+import type { Vehicle } from '../src/lib/types';
 import { collectVoiRegion } from './voiApp';
 
 /**
@@ -17,6 +18,9 @@ import { collectVoiRegion } from './voiApp';
  * scooters stand. A fresh feed costs Voi nothing. A stop is one feed's time on its zone, from the first read to the feed
  * serving again; the stops and their calls are counted by feed (scootradar_voi_fallback_*), on Grafana's
  * "ScootRadar — Feature use".
+ *
+ * The rider map names no price, and each town has one plan, so its scooters take the price the town's had last: on
+ * 22 December 2026 the cards of 12,471 scooters lost theirs for up to two hours and twenty minutes.
  */
 export const NRW_VOI_ZONES: ReadonlyMap<string, string> = new Map([
   ['germany:voi_de_aachen', '176'],
@@ -37,6 +41,20 @@ export const NRW_VOI_ZONES: ReadonlyMap<string, string> = new Map([
 export const FALLBACK_AFTER_MS = 10 * 60_000;
 /** How often a standing-in zone is read at most, whatever the feed's own cadence. */
 export const FALLBACK_READ_MS = 2 * 60_000;
+
+/** The vehicles with the price the town's last record has for their kind, where they have none. */
+function withTownPrice(result: SourceVehicles, record: FeedSnapshot | undefined): SourceVehicles {
+  const kind = (vehicle: Vehicle) => vehicle.vehicle_type ?? 'scooter';
+  const prices = new Map<string, Vehicle['pricing']>();
+  for (const vehicle of record?.vehicles ?? []) {
+    if (vehicle.pricing && !prices.has(kind(vehicle))) prices.set(kind(vehicle), vehicle.pricing);
+  }
+  if (!prices.size) return result;
+  return { ...result, vehicles: result.vehicles.map(vehicle => {
+    const pricing = vehicle.pricing ?? prices.get(kind(vehicle));
+    return pricing ? { ...vehicle, pricing } : vehicle;
+  }) };
+}
 
 interface Stop { since: number; calls: number; readAt: number; last?: SourceVehicles }
 interface FeedFallback { freshAt: number; stop?: Stop; stops: number; calls: number }
@@ -84,7 +102,7 @@ export class NrwVoiFallback {
     stop.calls++;
     entry.calls++;
     try {
-      stop.last = await this.read({ ...system, voiAppZone: zone });
+      stop.last = withTownPrice(await this.read({ ...system, voiAppZone: zone }), record);
       return stop.last;
     } catch (error) {
       console.warn(JSON.stringify({ event: 'nrw_voi_fallback_failed', feed: feed.id, zone,
