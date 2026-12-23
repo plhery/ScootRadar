@@ -156,6 +156,16 @@ it('says the filters hide them with Bikes alone', async () => {
   expect(document.querySelector('.sheet')!.textContent).toMatch(/2 bikes hidden by your filters/);
 });
 
+it('names no app, nor leaves a line empty, on the card of vehicles hidden by one type of an app alone', async () => {
+  localStorage.setItem('scooters-params', JSON.stringify({ vehicles: 'scooter,bike' }));
+  localStorage.setItem('scooters-bike-providers-off', JSON.stringify(['publibike']));
+  serve(() => data([bike('publibike', 'pb-1'), bike('publibike', 'pb-2')]));
+  await open();
+  expect(screen.getByRole('heading', { name: '2 vehicles hidden by your filters' })).toBeVisible();
+  // PubliBike's scooters are on, so the card has no app to name.
+  expect(document.querySelector('.state-copy p')).toBeNull();
+});
+
 it('shows an app as off with Both once the one type it rents here is off', async () => {
   localStorage.setItem('scooters-params', JSON.stringify({ vehicles: 'scooter,bike' }));
   // Bolt rents no bikes in Zürich, and its bikes are ticked all the same.

@@ -405,7 +405,7 @@ function StateHead({ icon, tone, title, body, alert = false }: {
       </span>
       <div className="state-copy" role={alert ? 'alert' : undefined}>
         <h2>{title}</h2>
-        <p>{body}</p>
+        {body && <p>{body}</p>}
       </div>
     </div>
   );
