@@ -1176,7 +1176,12 @@ function answerSnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom: numb
     if (stations.length) response.stations = stations;
   }
   if (zoom !== null && zoom >= PARKING_MIN_ZOOM) {
-    const shown = (feed: FeedSnapshot) => !!feed.parking && now - feed.parking.observedAt <= PARKING_MAX_AGE_MS;
+    // Bays that came with the feed's last read stand as long as its scooters: one nobody looks at is read every 20 minutes,
+    // and the first answer of a street there showed its scooters with "Parking bays unavailable right now" until the next,
+    // 3 seconds later. Those the last reads came without, as when the station status fails, go after 5 minutes.
+    const baysUntil = (feed: FeedSnapshot) => feed.parking!.observedAt +
+      (feed.observedAt - feed.parking!.observedAt <= PARKING_MAX_AGE_MS ? VEHICLE_MAX_AGE_MS : PARKING_MAX_AGE_MS);
+    const shown = (feed: FeedSnapshot) => !!feed.parking && now <= baysUntil(feed);
     // The app maps' feeds collect no parking, so none of theirs is missing. Nor is that of a feed whose operator lists
     // nothing (skipped), as Dott's in Düsseldorf or Bird's in Lisbon and New York, nor of one taken down for its seasonal
     // pause, as Dott's in Trondheim until March: the dock said there "Parking data unavailable right now", whatever the
@@ -1187,7 +1192,7 @@ function answerSnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom: numb
       ? feedsForQuery(snapshot, query, zoom).filter(feed => feedRentsBikes(feed) || hasBike(feed.vehicles)) : relevant;
     const systems = parks.filter(feed => collectsParking(feed) && (shown(feed) || (!feed.skipped && !quiet(feed))));
     const available = systems.filter(shown);
-    response.meta.parkingExpiresAt = new Date(Math.min(now, ...available.map(feed => feed.parking!.observedAt)) + PARKING_MAX_AGE_MS).toISOString();
+    response.meta.parkingExpiresAt = new Date(Math.min(available.length ? Infinity : now + PARKING_MAX_AGE_MS, ...available.map(baysUntil))).toISOString();
     response.parking = available.flatMap(feed => feed.parking!.locations)
       .filter(location => boundsContainPoint(query.bounds, location.lat, location.lng));
     response.meta.parkingStatus = !systems.length ? 'skipped' : available.length === 0 ? 'failed'

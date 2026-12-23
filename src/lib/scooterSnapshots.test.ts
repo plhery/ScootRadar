@@ -368,6 +368,25 @@ it('returns parking only at street zoom, separately from scooter counts and batt
   expect(expired.vehicles).toHaveLength(2);
 });
 
+it('shows the bays of a feed nobody looked at for as long as its scooters', () => {
+  // Feeds nobody looks at are read every 20 minutes. In Charleroi on 23 December 2026 the first answer had 113 scooters,
+  // no bay and "Parking bays unavailable right now"; the next, 3 seconds later, the 147 bays.
+  const location = { id: 'dott_fr_lyon:bay', name: 'Bay', provider: 'dott', lat: 45.75, lng: 4.85, mandatory: true };
+  const read = (minutes: number, baysMinutes = minutes) => {
+    const at = now - minutes * 60_000;
+    const cached = feed({ observedAt: at, attemptedAt: at, collectedAt: at,
+      parking: { locations: [location], observedAt: now - baysMinutes * 60_000, stale: false } });
+    const answer = querySnapshot(snapshot([cached]), query, 16, now, { refreshing: new Set([cached.id]) });
+    return [answer.vehicles.length, answer.parking!.length, answer.meta.parkingStatus, (Date.parse(answer.meta.parkingExpiresAt!) - now) / 60_000];
+  };
+  expect(read(4)).toEqual([2, 1, 'fresh', 11]);
+  expect(read(6)).toEqual([2, 1, 'fresh', 9]);
+  expect(read(14)).toEqual([2, 1, 'fresh', 1]);
+  // Bays the feed's last reads came without go after 5 minutes, as before.
+  expect(read(1, 5)).toEqual([2, 1, 'fresh', 10]);
+  expect(read(1, 7)).toEqual([2, 0, 'failed', 5]);
+});
+
 it('expects no parking from an app map, which collects none', () => {
   const binbin = feed({ id: 'turkey:binbin_tr_gaziantep', source: 'turkey', provider: 'binbin',
     vehicles: [{ ...vehicle('four'), provider: 'binbin' }] });
