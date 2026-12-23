@@ -2111,6 +2111,10 @@ hold none but paused feeds, and can end the same way.
   Lime too, and for a Brussels order (last year's was signed on 19 December).
   Bolt's scooters in those countries falling to none that evening is then no
   outage.
+- **30 December 2026, also:** Dott Santa Cruz de Tenerife
+  (`dott_es_santa_cruz_de_tenerife`) fell from 92 scooters on 9 December to 26
+  on the 23rd, one to three fewer each day, where the city authorises 646. No
+  notice was found. If it is empty, look for one, then treat it as a departure.
 - **31 December 2026:** the seven guides that say Bolt still rents in Brussels
   until the 30th say that no shared scooter does: `trottinette-electrique-bruxelles`,
   `deelstep-brussel`, `e-scooters-brussels`, `louer-trottinette-electrique`,
@@ -2124,6 +2128,9 @@ hold none but paused feeds, and can end the same way.
   silence its "feed empty" alert, which fires three
   days later, until its month there ends; then do as for Dott (17 January,
   below). Dott's scooters went on 18 December.
+- **1 January 2027:** Münster's cap goes from 6,400 scooters to 4,000 and its
+  fee doubles; Bolt, Dott, Qick and Voi listed 4,616 on 23 December. A drop
+  there is no outage.
 - **2 January 2027:** Ludwigsburg. The city's contracts with Dott and Zeus end
   with 2026, and Lime and Voi replace them from 1 January 2027, at most 200
   scooters each
@@ -2296,6 +2303,14 @@ hold none but paused feeds, and can end the same way.
   `src/guides/en/e-scooters-lisbon.ts`) and the Portuguese guide. If a feed
   still lists scooters just outside the municipality, narrow its bounds
   instead.
+- **15 January 2027:** Bristol (`dott_gb_bristol`, 2,101 scooters and 855
+  e-bikes on 23 December). The combined authority's new contract starts that
+  day, with the award planned for 21 December; no result was found by the
+  23rd. If Dott lost it, add the new operator and do the departure.
+- **31 January 2027, and again on 31 March:** Porto. A memorandum of 14
+  December has Bolt and Lime cut scooters to 20 % of their fleets by the end of
+  January and to 10 % by March, then to none (420 Bolt and 427 Lime scooters on 23
+  December). A fall there is no outage; the end is a departure.
 - **15 January 2027, and again in April:** which apps rent bikes where
   (`data/app-bikes.json`, docs/bikes-beta.md, "Bikes alone"). Run
   `scripts/update-app-bikes.mjs` on two weeks of the metrics, so that the
