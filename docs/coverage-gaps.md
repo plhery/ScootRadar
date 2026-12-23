@@ -2675,7 +2675,8 @@ hold none but paused feeds, and can end the same way.
   listed none: Kristiansand / Vennesla and Sotra from 15 December, Moss from
   17 December and Grimstad from 20 December, so the map tells their winter
   break and their alerts stay quiet until 1 May at the latest. Kristiansand /
-  Vennesla listed 6 scooters again from 13:00 UTC on 21 December. Those back
+  Vennesla listed 6 scooters again from 13:00 UTC on 21 December, 149 at noon
+  on the 22nd and 407 on the 23rd, when its pause was taken off. Those back
   by then give their dates, for a `seasonal` window the next winter; those
   still empty are read again.
 - **1 April 2027:** Voi Fredrikstad / Sarpsborg (`voi_no_fredrikstad_sarpsborg`,

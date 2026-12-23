@@ -1,5 +1,5 @@
 {
-"revision": "062975ca0b1541f7",
+"revision": "98145bd48d574c8a",
 "schema": 1,
 "providers": [
 {"key":"bolt","name":"Bolt","initials":"B","color":"#0b6e4f","app":{"link":"https://bolt.sng.link/Epy3j/o9sr","appStoreId":675033630,"googlePlayId":"ee.mtakso.client"},"systemIds":{"exact":[],"prefixes":["bolt"]},"rental":{"schemes":["bolt"],"hosts":["bolt.eu","bolt.com"]},"switzerland":true},
@@ -5023,8 +5023,8 @@
 {"id":"no:Tønsberg","name":"Tønsberg","countryCode":"NO","center":[59.2677,10.4081],"bounds":[59.2303,10.3765,59.3091,10.4904],"feeds":[{"id":"norway:ryde_no_tonsberg"}]},
 {"id":"no:Tromsø","name":"Tromsø","countryCode":"NO","center":[69.6514,18.9586],"bounds":[69.5976,18.8764,69.7169,19.0959],"pauses":[{"from":"11-02","until":"05-01","timeZone":"Europe/Oslo"}],"feeds":[{"id":"norway:ryde_no_tromso","pause":{"from":"11-02","until":"05-01","timeZone":"Europe/Oslo"}}]},
 {"id":"no:Arendal","name":"Arendal","countryCode":"NO","center":[58.4615,8.7663],"bounds":[58.4301,8.6955,58.4883,8.8325],"feeds":[{"id":"norway:voi_no_arendal"}]},
-{"id":"no:Kristiansand","name":"Kristiansand","countryCode":"NO","center":[58.1463,7.996],"bounds":[58.0678,7.754,58.1969,8.1385],"pauses":[{"from":"12-15","until":"clear","timeZone":"Europe/Oslo"}],"feeds":[{"id":"norway:voi_no_kristiansand_vennesla","pause":{"from":"12-15","until":"clear","timeZone":"Europe/Oslo"}}]},
-{"id":"no:Vennesla","name":"Vennesla","countryCode":"NO","center":[58.2688,7.9724],"bounds":[58.2505,7.9539,58.2926,7.9974],"pauses":[{"from":"12-15","until":"clear","timeZone":"Europe/Oslo"}],"feeds":[{"id":"norway:voi_no_kristiansand_vennesla","pause":{"from":"12-15","until":"clear","timeZone":"Europe/Oslo"}}]},
+{"id":"no:Kristiansand","name":"Kristiansand","countryCode":"NO","center":[58.1463,7.996],"bounds":[58.0678,7.754,58.1969,8.1385],"feeds":[{"id":"norway:voi_no_kristiansand_vennesla"}]},
+{"id":"no:Vennesla","name":"Vennesla","countryCode":"NO","center":[58.2688,7.9724],"bounds":[58.2505,7.9539,58.2926,7.9974],"feeds":[{"id":"norway:voi_no_kristiansand_vennesla"}]},
 {"id":"no:Moss","name":"Moss","countryCode":"NO","center":[59.432,10.6573],"bounds":[59.4038,10.6092,59.4596,10.7152],"pauses":[{"from":"12-17","until":"clear","timeZone":"Europe/Oslo"}],"feeds":[{"id":"norway:voi_no_moss","pause":{"from":"12-17","until":"clear","timeZone":"Europe/Oslo"}}]},
 {"id":"no:Grimstad","name":"Grimstad","countryCode":"NO","center":[58.34812,8.55545],"bounds":[58.230132386860056,8.353023308105405,58.45957412949791,8.761492197536528],"pauses":[{"from":"12-20","until":"clear","timeZone":"Europe/Oslo"}],"feeds":[{"id":"norway:voi_no_app_408","pause":{"from":"12-20","until":"clear","timeZone":"Europe/Oslo"}}]},
 {"id":"no:Lillesand","name":"Lillesand","countryCode":"NO","center":[58.25724,8.36125],"bounds":[58.162260423993764,8.20978524035672,58.349742838363994,8.509530083720346],"feeds":[{"id":"norway:voi_no_app_409"}]},

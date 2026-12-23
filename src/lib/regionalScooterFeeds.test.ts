@@ -673,11 +673,10 @@ describe('German and Italian scooter coverage', () => {
     expect(activeSeasonalPause([64.5383, -21.9202], winter)).toBeNull();
     expect(feedPaused('iceland:hopp_is_borgarnes', winter)).toBe(false);
   });
-  it('takes eight feeds off for the winter from the first day they listed no scooter in December 2026: Lime\'s in Mississauga, Voi\'s in Kristiansand and Vennesla, Sotra, Moss and Grimstad and JET\'s in Fergana and Urgench until the streets are clear, Hopp\'s in Egilsstaðir until 1 May', () => {
+  it('takes seven feeds off for the winter from the first day they listed no scooter in December 2026: Lime\'s in Mississauga, Voi\'s in Sotra, Moss and Grimstad and JET\'s in Fergana and Urgench until the streets are clear, Hopp\'s in Egilsstaðir until 1 May', () => {
     // Each feed, and the UTC instant its first day without scooters began in its town.
     const pauses: [string, number][] = [
       ['canada:lime_ca_mississauga', Date.UTC(2026, 11, 14, 5)],
-      ['norway:voi_no_kristiansand_vennesla', Date.UTC(2026, 11, 14, 23)],
       ['norway:voi_no_app_354', Date.UTC(2026, 11, 14, 23)],
       ['norway:voi_no_moss', Date.UTC(2026, 11, 16, 23)],
       ['norway:voi_no_app_408', Date.UTC(2026, 11, 19, 23)],
@@ -692,6 +691,8 @@ describe('German and Italian scooter coverage', () => {
       expect(feedPaused(feed, Date.UTC(2027, 3, 29, 12)), feed).toBe(true);
       expect(feedPaused(feed, Date.UTC(2027, 4, 2, 12)), feed).toBe(false);
     }
+    // Voi's in Kristiansand and Vennesla, empty from 15 December, had 407 out again on the 23rd.
+    expect(feedPaused('norway:voi_no_kristiansand_vennesla', Date.UTC(2026, 11, 23, 12))).toBe(false);
     const winter = Date.UTC(2027, 0, 15, 12);
     expect(activeSeasonalPause([65.262, -14.4035], winter)).toEqual({ city: 'Egilsstaðir', month: 5 });
     expect(activeSeasonalPause([58.34812, 8.55545], winter)).toEqual({ city: 'Grimstad', from: '12-20' });
