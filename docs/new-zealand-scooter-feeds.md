@@ -211,7 +211,8 @@ the South Island.
   `Etc/UTC`; every area of the catalog says `Pacific/Auckland`, as JOLT's
   feeds do.
 - **Hours.** JOLT's `new_plymouth` feed gives rental hours of 05:00 to 23:30;
-  the other feeds, all day. The map doesn't read them.
+  the other feeds, all day. The map doesn't read them, but has New Plymouth's
+  by hand (Night bans, below).
 
 ## Rules
 
@@ -220,9 +221,15 @@ the South Island.
   [e-scooter page](https://www.aucklandcouncil.govt.nz/en/licences-regulations/e-scooter-licences-regulations-auckland.html)
   says. Flamingo rents only to riders of 18 or more, on its
   [city pages](https://flamingoscooters.com/city/waimakariri).
-- **Night bans: none town-wide,** so
-  [`rental-curfews.json`](../data/rental-curfews.json) has no New Zealand
-  entry. Three towns ban hiring in some streets on some nights:
+- **Night bans: New Plymouth's,** from 23:30 to 05:00 every night, is the one
+  town-wide entry of [`rental-curfews.json`](../data/rental-curfews.json) since
+  23 December 2026. They are the hours of JOLT, the town's only operator, not a
+  council's ban: its [New Plymouth page](https://joltscooters.co.nz/new-plymouth)
+  says "Service hours are between 6am and 11:30pm, Monday to Sunday", where its
+  other towns' pages say 24 hours, and its feed says 05:00 to 23:30. The map
+  lists none from about 23:35 to 05:20, so the entry ends at 05:00, which the
+  page and the feed both call closed. Its outline is the district's from
+  OpenStreetMap. Three towns ban hiring in some streets on some nights:
   - **Wellington:** the city's
     [code of practice for share schemes](https://wellington.govt.nz/-/media/parking-roads-and-transport/parking-and-roads/smart-transport/files/micromobility-share-scheme-code-of-practice.pdf)
     (v9.0, 25 September 2025), §7.4, bans hiring in the Courtenay precinct

@@ -341,6 +341,16 @@ describe('holiday nights', () => {
     // Perth, 420 km south, keeps its scooters all night.
     expect(activeCurfew([-31.9523, 115.8613], at('2026-11-01T18:00:00Z'))).toBeNull();
   });
+
+  it("closes New Plymouth from 23:30 to 05:00, New Zealand time, JOLT's hours there and in none of its other towns", () => {
+    const newPlymouth: [number, number] = [-39.0572, 174.0752];
+    // 23:20 NZDT, 13 hours ahead of UTC in December.
+    expect(activeCurfew(newPlymouth, at('2026-12-23T10:20:00Z'))).toBeNull();
+    expect(activeCurfew(newPlymouth, at('2026-12-23T10:30:00Z'))).toEqual({ city: 'New Plymouth', until: at('2026-12-23T16:00:00Z'), timeZone: 'Pacific/Auckland' });
+    expect(activeCurfew(newPlymouth, at('2026-12-23T16:00:00Z'))).toBeNull();
+    // Napier.
+    expect(activeCurfew([-39.4928, 176.912], at('2026-12-23T12:00:00Z'))).toBeNull();
+  });
 });
 
 describe('polygonContainsPoint', () => {
