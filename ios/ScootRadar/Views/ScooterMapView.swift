@@ -1032,7 +1032,7 @@ struct ScooterMapView: UIViewRepresentable {
                 isBike: true
             ) : nil
             view.show(ScooterStationSignView.Look(station: station, isSelected: isSelected, isDark: isDark, pill: pill))
-            Self.describe(view, as: station)
+            Self.describe(view, as: station, isSelected: isSelected)
         }
 
         func applyFocus(_ request: MapFocusRequest?, on mapView: MKMapView) {
@@ -1458,12 +1458,16 @@ struct ScooterMapView: UIViewRepresentable {
             mapView.addAnnotation(annotation)
         }
 
+        /// Whether MapKit gathers the scooters into clusters: zoomed out, unless the server has gathered them already
+        /// and the ones left stand alone.
+        private func gathersScooters(on mapView: MKMapView) -> Bool {
+            !parent.usesServerClusters && ScooterClusteringPolicy.shouldCluster(at: Self.zoomLevel(on: mapView))
+        }
+
         func updateClusteringMode(on mapView: MKMapView) {
             guard mapView.bounds.width > 0, mapView.visibleMapRect.width > 0 else { return }
 
-            let shouldCluster = !parent.usesServerClusters && ScooterClusteringPolicy.shouldCluster(
-                at: Self.zoomLevel(on: mapView)
-            )
+            let shouldCluster = gathersScooters(on: mapView)
             guard shouldCluster != clusteringEnabled else { return }
             clusteringEnabled = shouldCluster
 
@@ -1624,6 +1628,8 @@ struct ScooterMapView: UIViewRepresentable {
                         view.refreshAppearance()
                     case let view as ScooterClusterAnnotationView:
                         view.refreshAccessibility()
+                    case let view as ScooterLastSeenView:
+                        view.refreshAppearance()
                     case let view?:
                         if let parking = annotation as? ScooterParkingAnnotation {
                             Self.describe(view, as: parking.parking)
@@ -1631,6 +1637,9 @@ struct ScooterMapView: UIViewRepresentable {
                     case nil:
                         break
                     }
+                }
+                if let fadedTipID, let annotation = lastSeenAnnotationsByID[fadedTipID] {
+                    showFadedTip(for: annotation, on: mapView)
                 }
             }
 
@@ -2031,9 +2040,7 @@ struct ScooterMapView: UIViewRepresentable {
                 withIdentifier: ScooterAnnotationView.reuseIdentifier,
                 for: annotation
             ) as! ScooterAnnotationView
-            view.setClusteringEnabled(scooter.scooter.id != heldScooterID && ScooterClusteringPolicy.shouldCluster(
-                at: Self.zoomLevel(on: mapView)
-            ))
+            view.setClusteringEnabled(scooter.scooter.id != heldScooterID && gathersScooters(on: mapView))
             view.refreshAppearance()
             return view
         }
@@ -2049,10 +2056,10 @@ struct ScooterMapView: UIViewRepresentable {
         }
 
         /// What VoiceOver reads of a bike station: "Beryl station · Old Steine: 4 bikes to rent".
-        private static func describe(_ view: MKAnnotationView, as station: ScooterBikeStation) {
+        private static func describe(_ view: MKAnnotationView, as station: ScooterBikeStation, isSelected: Bool) {
             view.accessibilityLabel = station.accessibilityLabel()
             view.accessibilityHint = String(localized: "Shows station details")
-            view.accessibilityTraits = .button
+            view.accessibilityTraits = isSelected ? [.button, .selected] : .button
         }
 
         private static func zoomLevel(on mapView: MKMapView) -> Double {
@@ -2069,16 +2076,16 @@ struct ScooterMapView: UIViewRepresentable {
                 registerExcludedChromeInteraction()
                 return
             }
-            // A station's sign stands over the scooters' dots, as it is drawn.
-            if let station = stationAnnotation(at: point, on: mapView) {
+            let scooter = scooterAnnotation(at: point, on: mapView)
+            let isOnDot = scooter.map { $0.distance <= $0.annotation.look.footprint / 2 + 4 } ?? false
+            // A station's sign stands over the scooters' dots, as it is drawn; its margin leaves a dot its touch.
+            if let station = stationAnnotation(at: point, isOnDot: isOnDot, on: mapView) {
                 hideFadedTip()
                 registerDirectMapTap(selectionID: nil)
                 publishStationSelection(station, on: mapView)
                 mapView.selectAnnotation(station, animated: !UIAccessibility.isReduceMotionEnabled)
                 return
             }
-            let scooter = scooterAnnotation(at: point, on: mapView)
-            let isOnDot = scooter.map { $0.distance <= $0.annotation.look.footprint / 2 + 4 } ?? false
             // A cluster under the touch is meant, unless the touch is on a dot itself: MapKit selects
             // it and zooms in, and a dot within reach is not chosen as well.
             if Self.tapMeansCluster(isOnCluster: isOnClusterView(point, on: mapView), isOnDot: isOnDot) {
@@ -2258,24 +2265,23 @@ struct ScooterMapView: UIViewRepresentable {
             }
         }
 
+        /// The station whose sign a touch means, of those on the screen (ScooterMapLook.touchedSign).
         private func stationAnnotation(
             at point: CGPoint,
+            isOnDot: Bool,
             on mapView: MKMapView
         ) -> ScooterStationAnnotation? {
-            var hitView = mapView.hitTest(point, with: nil)
-            while let view = hitView, view !== mapView {
-                if let station = (view as? MKAnnotationView)?.annotation as? ScooterStationAnnotation {
-                    return station
-                }
-                hitView = view.superview
+            let signs = stationAnnotationsByID.values.compactMap { annotation -> ScooterTouchSign? in
+                guard let view = mapView.view(for: annotation) as? ScooterStationSignView,
+                      !view.isHidden, view.window != nil else { return nil }
+                return ScooterTouchSign(
+                    id: annotation.station.id,
+                    plate: view.convert(view.plateFrame, to: mapView),
+                    target: view.convert(view.bounds, to: mapView)
+                )
             }
-            // The target of a dot nearby can lie over the sign.
-            return stationAnnotationsByID.values.first { annotation in
-                guard let view = mapView.view(for: annotation), !view.isHidden, view.window != nil else {
-                    return false
-                }
-                return view.convert(view.bounds, to: mapView).contains(point)
-            }
+            return ScooterMapLook.touchedSign(at: point, among: signs, isOnDot: isOnDot, selectedID: appliedStationID)
+                .flatMap { stationAnnotationsByID[$0] }
         }
 
         private func publishStationSelection(_ annotation: ScooterStationAnnotation, on mapView: MKMapView) {

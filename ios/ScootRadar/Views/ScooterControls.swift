@@ -2588,25 +2588,34 @@ private func providerAccent(_ provider: ScooterProvider?, colorScheme: ColorSche
 }
 
 enum RidePriceFormatter {
-    /// "5.20": the amount without its currency, which the label under a figure names.
+    /// "5.20": the amount without its currency, which the label under a figure names. It is written as `string`
+    /// writes money there, so the figure and the fare under it read one way: Swiss French and Austrian German
+    /// write money and plain numbers with other signs.
     static func amount(minorUnits: Int, currency: String) -> String {
-        (Decimal(minorUnits) / 100).formatted(
-            .number.precision(.fractionLength(fractionDigits(currency))).locale(ScooterLanguage.current.locale)
-        )
+        let formatter = moneyFormatter(currency)
+        formatter.currencySymbol = ""
+        return written(minorUnits, by: formatter).trimmingCharacters(in: .whitespaces)
     }
 
     static func string(minorUnits: Int, currency: String) -> String {
+        written(minorUnits, by: moneyFormatter(currency))
+    }
+
+    private static func moneyFormatter(_ currency: String) -> NumberFormatter {
         let formatter = NumberFormatter()
         formatter.locale = ScooterLanguage.current.locale
         formatter.numberStyle = .currency
         formatter.currencyCode = currency.uppercased()
         formatter.minimumFractionDigits = fractionDigits(currency)
         formatter.maximumFractionDigits = fractionDigits(currency)
+        return formatter
+    }
 
+    private static func written(_ minorUnits: Int, by formatter: NumberFormatter) -> String {
         let amount = NSDecimalNumber(value: minorUnits)
             .dividing(by: NSDecimalNumber(value: 100))
         return formatter.string(from: amount)
-            ?? "\(currency.uppercased()) \(amount.stringValue)"
+            ?? "\(formatter.currencyCode ?? "") \(amount.stringValue)"
     }
 
     /// "18 Oct", or "18 Oct 2026" when that is not this year: the day, "2026-10-18", a price

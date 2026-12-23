@@ -684,6 +684,8 @@ final class ScooterStationSignView: MKAnnotationView {
     }
 
     private(set) var look: Look?
+    /// The plate, in the marker: what of it a finger sees and means.
+    private(set) var plateFrame: CGRect = .zero
     private let shadowLayer = CALayer()
     private let selectionLayer = CALayer()
     private let groundRingLayer = CALayer()
@@ -764,6 +766,7 @@ final class ScooterStationSignView: MKAnnotationView {
         )
         let plateWidth = look.plateWidth
         let plate = CGRect(x: (size.width - plateWidth) / 2, y: stem.minY - look.plateHeight, width: plateWidth, height: look.plateHeight)
+        plateFrame = plate
 
         plateLayer.frame = plate
         plateLayer.cornerRadius = Look.plateRadius

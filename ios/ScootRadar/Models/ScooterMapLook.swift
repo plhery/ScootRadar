@@ -75,6 +75,14 @@ struct ScooterPillPlacement: Equatable, Sendable {
     let origin: CGPoint
 }
 
+/// A bike station's sign as it is drawn on the map, for a touch to find.
+struct ScooterTouchSign: Equatable, Sendable {
+    let id: String
+    let plate: CGRect
+    /// At least 44 points each way: the plate, its stem and what is around them.
+    let target: CGRect
+}
+
 /// The look of the map at street level: every scooter is a dot at its own
 /// place, the nearest of each provider carries its name, and nothing merges.
 /// What can be decided without a map is decided here.
@@ -324,6 +332,24 @@ enum ScooterMapLook {
             nearest = (dot.id, distance)
         }
         return nearest
+    }
+
+    /// The bike station a touch means: the one whose plate is under it, drawn above the dots, then one whose
+    /// 44 points around it are, unless the touch is on the dot of a scooter or a bike itself. Of several, the
+    /// selected one's, drawn above, then the one whose plate is nearest.
+    static func touchedSign(
+        at point: CGPoint,
+        among signs: [ScooterTouchSign],
+        isOnDot: Bool,
+        selectedID: String?
+    ) -> String? {
+        let plates = signs.filter { $0.plate.contains(point) }
+        let touched = plates.isEmpty && !isOnDot ? signs.filter { $0.target.contains(point) } : plates
+        if let selectedID, touched.contains(where: { $0.id == selectedID }) { return selectedID }
+        return touched
+            .map { (id: $0.id, distance: hypot($0.plate.midX - point.x, $0.plate.midY - point.y)) }
+            .min { ($0.distance, $0.id) < ($1.distance, $1.id) }?
+            .id
     }
 
     /// Where a pill sits on one side of its dot: its top left corner, from
@@ -765,7 +791,7 @@ struct ScooterCardContent: Equatable, Sendable {
         // A bike pedalled whose cell the price took says so under its name.
         let pedal = battery?.kind == .pedal && !shown.contains(.pedal) ? battery?.label : nil
         let facts = [pedal, known].compactMap { $0 }
-        self.facts = facts.isEmpty ? nil : facts.joined(separator: ", ")
+        self.facts = facts.isEmpty ? nil : facts.joined(separator: " · ")
 
         guard let pricing = scooter.pricing else {
             note = scooter.operatorSite == nil

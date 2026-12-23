@@ -1657,7 +1657,8 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
             let heading = [station.title, stationSubtitle(for: station)]
                 .filter { !$0.isEmpty }
                 .joined(separator: ", ")
-            return station.isClosed ? "\(heading). \(ScooterBikeStation.closedNotice)" : heading
+            guard !station.isClosed else { return "\(heading). \(ScooterBikeStation.closedNotice)" }
+            return "\(heading). \(station.figures().map { "\($0.value) \($0.label)" }.joined(separator: ", "))"
         case let .outOfDate(failure, lastUpdate):
             let title = String(localized: "These positions are out of date")
             return "\(title). \(ScooterDockStatus.outOfDateBody(failure, lastUpdate: lastUpdate))"

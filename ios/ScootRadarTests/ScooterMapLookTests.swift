@@ -225,6 +225,53 @@ final class ScooterMapLookTests: XCTestCase {
         XCTAssertNil(ScooterMapLook.nearestDot(to: .zero, among: []))
     }
 
+    /// A station's sign takes the touches on its plate, and those in the 44 points around it but for the ones on
+    /// the dot of a scooter or a bike.
+    func testATouchBesideASignMeansTheDotItIsOn() {
+        let sign = ScooterTouchSign(
+            id: "a",
+            plate: CGRect(x: 106, y: 105, width: 32, height: 26),
+            target: CGRect(x: 100, y: 100, width: 44, height: 44)
+        )
+        let touched = { (point: CGPoint, isOnDot: Bool) in
+            ScooterMapLook.touchedSign(at: point, among: [sign], isOnDot: isOnDot, selectedID: nil)
+        }
+
+        XCTAssertEqual(touched(CGPoint(x: 120, y: 118), false), "a")
+        XCTAssertEqual(touched(CGPoint(x: 120, y: 118), true), "a", "The plate is drawn above the dots")
+        XCTAssertEqual(touched(CGPoint(x: 102, y: 140), false), "a", "Its margin")
+        XCTAssertNil(touched(CGPoint(x: 102, y: 140), true), "A dot in its margin")
+        XCTAssertNil(touched(CGPoint(x: 98, y: 118), false))
+    }
+
+    /// Of two stations close together, the one whose plate is under the finger opens, whichever lies on top.
+    func testATouchOnAPlateMeansItsStationAndNotTheNextOne() {
+        let left = ScooterTouchSign(
+            id: "left",
+            plate: CGRect(x: 106, y: 105, width: 32, height: 26),
+            target: CGRect(x: 100, y: 100, width: 44, height: 44)
+        )
+        let right = ScooterTouchSign(
+            id: "right",
+            plate: CGRect(x: 136, y: 105, width: 32, height: 26),
+            target: CGRect(x: 130, y: 100, width: 44, height: 44)
+        )
+        for signs in [[left, right], [right, left]] {
+            let touched = { (point: CGPoint, selected: String?) in
+                ScooterMapLook.touchedSign(at: point, among: signs, isOnDot: false, selectedID: selected)
+            }
+            XCTAssertEqual(touched(CGPoint(x: 133, y: 118), nil), "left")
+            XCTAssertEqual(touched(CGPoint(x: 133, y: 118), "right"), "left", "In the selected one's margin alone")
+            XCTAssertEqual(touched(CGPoint(x: 142, y: 118), nil), "right")
+            // On neither plate: the nearer of the two.
+            XCTAssertEqual(touched(CGPoint(x: 132, y: 141), nil), "left")
+            XCTAssertEqual(touched(CGPoint(x: 142, y: 141), nil), "right")
+            // Where the plates overlap: the selected one, drawn above, or else the nearer.
+            XCTAssertEqual(touched(CGPoint(x: 137, y: 118), "left"), "left")
+            XCTAssertEqual(touched(CGPoint(x: 137, y: 118), "right"), "right")
+        }
+    }
+
     // MARK: Names
 
     func testANameGoesToTheRightOfItsDotWhenNothingIsInTheWay() {
@@ -808,6 +855,21 @@ final class ScooterMapLookTests: XCTestCase {
         // 3electra's UAH 5.60 a minute in Kyiv keeps its kopiyky.
         let hryvnias = RidePriceFormatter.string(minorUnits: 560, currency: "UAH")
         XCTAssertTrue(hryvnias.contains("5") && hryvnias.contains("60") && decimals(hryvnias), hryvnias)
+    }
+
+    /// The figure and the fare under it write one amount one way in every language: Swiss French has a point in
+    /// money and a comma in numbers, Austrian German groups the two with other signs.
+    func testAFigureIsWrittenAsTheFareUnderIt() {
+        defer { ScooterLanguage.current = .atLaunch }
+        for language in ScooterLanguage.allCases {
+            ScooterLanguage.current = language
+            for (minorUnits, currency) in [(520, "CHF"), (123_456, "EUR"), (150_000, "HUF")] {
+                let figure = RidePriceFormatter.amount(minorUnits: minorUnits, currency: currency)
+                let fare = RidePriceFormatter.string(minorUnits: minorUnits, currency: currency)
+                XCTAssertTrue(fare.contains(figure), "\(language.rawValue): \(figure), \(fare)")
+                XCTAssertTrue(figure.first?.isNumber == true && figure.last?.isNumber == true, figure)
+            }
+        }
     }
 
     func testTengeAreWrittenWithoutDecimalsAndManatWithThem() {

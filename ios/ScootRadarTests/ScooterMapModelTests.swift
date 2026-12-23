@@ -2979,6 +2979,13 @@ extension ScooterMapModelTests {
         XCTAssertNil(model.selectedScooterID)
         XCTAssertEqual(model.selectedStation, station)
         XCTAssertEqual(model.dock, .station(station))
+        // VoiceOver hears whose it is, its name and what the card counts.
+        XCTAssertEqual(
+            model.dockAnnouncement,
+            "\(station.title), Central. "
+                + station.figures().map { "\($0.value) \($0.label)" }.joined(separator: ", ")
+        )
+        XCTAssertEqual(station.figures().map(\.value), ["3", "1", "4"])
 
         model.selectParking(bay.id)
         XCTAssertNil(model.selectedStationID)

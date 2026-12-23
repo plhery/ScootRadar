@@ -285,6 +285,48 @@ final class ScooterFilteringTests: XCTestCase {
         XCTAssertEqual(view.clusteringIdentifier, ScooterAnnotationView.clusteringIdentifier)
     }
 
+    /// Zoomed out, MapKit gathers the scooters unless the server has: the ones it left alone stay alone beside its
+    /// groups, those that come with the next answer too.
+    @MainActor
+    func testScootersBesideTheServersGroupsAreNotGatheredAgain() throws {
+        let alone = scooter(id: "alone", provider: "lime", battery: 80)
+        for usesServerClusters in [false, true] {
+            let parent = ScooterMapView(
+                scooters: [alone],
+                scooterRevision: 0,
+                clusters: [],
+                clusterRevision: 0,
+                usesServerClusters: usesServerClusters,
+                mapStyle: .standard,
+                showsUserLocation: false,
+                focusRequest: nil,
+                destination: nil,
+                selectedScooterID: nil,
+                onRegionChange: { _, _, _ in },
+                onSelectionChange: { _ in }
+            )
+            let coordinator = ScooterMapView.Coordinator(parent: parent)
+            let mapView = MKMapView(frame: CGRect(x: 0, y: 0, width: 390, height: 844))
+            mapView.setRegion(
+                MKCoordinateRegion(
+                    center: CLLocationCoordinate2D(latitude: 47.3769, longitude: 8.5417),
+                    span: MKCoordinateSpan(latitudeDelta: 0.3, longitudeDelta: 0.3)
+                ),
+                animated: false
+            )
+            mapView.register(
+                ScooterAnnotationView.self,
+                forAnnotationViewWithReuseIdentifier: ScooterAnnotationView.reuseIdentifier
+            )
+
+            let view = try XCTUnwrap(
+                coordinator.mapView(mapView, viewFor: ScooterMapAnnotation(scooter: alone)) as? ScooterAnnotationView
+            )
+
+            XCTAssertEqual(view.clusteringIdentifier, usesServerClusters ? nil : ScooterAnnotationView.clusteringIdentifier)
+        }
+    }
+
     @MainActor
     func testScootersLastSeenLieFadedUnderTheOthersAndAreNotTappedThemselves() throws {
         let annotation = ScooterLastSeenAnnotation(
@@ -597,6 +639,16 @@ final class ScooterFilteringTests: XCTestCase {
         XCTAssertLessThanOrEqual(tip.bounds.width, ScooterLastSeenTipView.maximumWidth)
         XCTAssertGreaterThanOrEqual(tip.frame.minX, ScooterLastSeenTipView.margin)
         XCTAssertLessThanOrEqual(tip.frame.maxX, mapView.bounds.width - ScooterLastSeenTipView.margin)
+
+        // It is said again in a language chosen while it is open.
+        defer { ScooterLanguage.current = .atLaunch }
+        ScooterLanguage.current = .en
+        coordinator.parent.language = .en
+        coordinator.updateLook(on: mapView)
+        ScooterLanguage.current = .de
+        coordinator.parent.language = .de
+        coordinator.updateLook(on: mapView)
+        XCTAssertEqual(tip.tip, ScooterLastSeenTip(provider: .ryde, status: updating))
 
         // It says what is now known: nothing more on its way.
         coordinator.reconcileLastSeen([seen], [group], revision: 1, statuses: [.ryde: updating.idle], on: mapView)
@@ -1155,7 +1207,7 @@ final class ScooterFilteringTests: XCTestCase {
         XCTAssertEqual(annotation.title, "Beryl station")
         XCTAssertEqual(view.accessibilityLabel, "Beryl station · Old Steine: 3 bikes to rent")
         XCTAssertEqual(view.accessibilityHint, String(localized: "Shows station details"))
-        XCTAssertTrue(view.accessibilityTraits.contains(.button))
+        XCTAssertEqual(view.accessibilityTraits, .button)
         XCTAssertGreaterThanOrEqual(view.bounds.width, 44)
         XCTAssertGreaterThanOrEqual(view.bounds.height, 44)
         // The foot's centre, 3 pt above the bottom of the marker, is on the station: MapKit moves a view down by a
@@ -1164,12 +1216,14 @@ final class ScooterFilteringTests: XCTestCase {
         XCTAssertEqual(view.look?.count, "3")
         XCTAssertFalse(view.look?.isSelected ?? true)
         XCTAssertNil(view.pillFrame)
+        XCTAssertTrue(view.bounds.contains(view.plateFrame) && view.plateFrame.height == 26, "\(view.plateFrame)")
 
         coordinator.reconcileStations([station], on: mapView)
         coordinator.applyStationSelection(station.id, on: mapView)
         let selectedAnnotation = try XCTUnwrap(mapView.annotations.first { $0 is ScooterStationAnnotation })
         let selected = try XCTUnwrap(coordinator.mapView(mapView, viewFor: selectedAnnotation) as? ScooterStationSignView)
         XCTAssertTrue(selected.look?.isSelected ?? false)
+        XCTAssertEqual(selected.accessibilityTraits, [.button, .selected])
         XCTAssertEqual(selected.look?.pill?.name, "Old Steine")
         XCTAssertEqual(selected.look?.pill?.time, "3 min")
         XCTAssertNotNil(selected.pillFrame)
