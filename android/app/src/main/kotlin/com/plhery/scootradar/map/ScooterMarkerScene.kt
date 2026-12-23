@@ -140,7 +140,8 @@ class LastSeenMark(
     isUpdating: Boolean = false,
 ) {
     sealed interface Kind {
-        data class Single(val provider: ScooterProvider?) : Kind
+        /** A scooter, or a bike, which is square as its marker is. */
+        data class Single(val provider: ScooterProvider?, val isBike: Boolean = false) : Kind
 
         /** The number in the ring, and the provider with the most of them, whose colour the ring takes. */
         data class Group(val count: Int, val provider: ScooterProvider?) : Kind
@@ -741,7 +742,7 @@ class ScooterMarkerScene(
         val incoming = HashMap<String, Triple<GeoPoint, LastSeenMark.Kind, Boolean>>(scooters.size + clusters.size)
         for (scooter in scooters) {
             val provider = scooter.providerInfo
-            incoming["v:${scooter.id}"] = Triple(scooter.coordinate, LastSeenMark.Kind.Single(provider), provider in updating)
+            incoming["v:${scooter.id}"] = Triple(scooter.coordinate, LastSeenMark.Kind.Single(provider, scooter.isBike), provider in updating)
         }
         for (cluster in clusters) {
             val breathes = updating.isNotEmpty() && updating.any { it.rawValue in cluster.providers }
@@ -931,6 +932,7 @@ class ScooterMarkerScene(
                     time = minutes?.let { stringFormat(localized("%lld min"), it.toLong()) },
                     isFilled = id == inputs.selectedID,
                     isDark = inputs.isDark,
+                    isBike = mark.scooter.isBike,
                 )
             } else {
                 null
@@ -1296,7 +1298,7 @@ class ScooterMarkerScene(
     fun stationPill(station: ScooterBikeStation): ScooterMarkerArt.PillContent? {
         if (station.id != appliedStationID) return null
         val name = station.signName.ifEmpty { station.providerName }
-        return ScooterMarkerArt.PillContent(station.providerInfo, name, stationWalk, isFilled = false, isDark = isDark)
+        return ScooterMarkerArt.PillContent(station.providerInfo, name, stationWalk, isFilled = false, isDark = isDark, isBike = true)
     }
 
     /** Where the selected station's name is from the station: 9 points right of its plate, level with it. */

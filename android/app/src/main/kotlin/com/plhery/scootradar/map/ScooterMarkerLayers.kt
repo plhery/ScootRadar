@@ -36,7 +36,7 @@ class MarkerFeature(
     val size: Double = 1.0,
     /** Over the rider: a city's total, in the overview. */
     val isOver: Boolean = false,
-    /** A faded group whose new positions are on their way: its own layer breathes. */
+    /** A faded group or bike whose new positions are on their way: its own layer breathes. */
     val isUpdating: Boolean = false,
 )
 
@@ -200,27 +200,37 @@ object MarkerFeatures {
     /**
      * The faded groups: a dashed ring with their number. Those whose new positions are on their way are drawn in
      * their breathing pictures, at [groupScale] of their size ([LastSeenBreath]). Their scooters' dots are
-     * [fadedDots].
+     * [fadedDots], and their bikes' squares [fadedBikes].
      */
     fun lastSeen(scene: ScooterMarkerScene, art: ScooterMarkerArt, groupScale: Double = 1.0): List<MarkerFeature> =
-        scene.lastSeen.mapNotNull { mark ->
-            val key = groupKey(scene, mark) ?: return@mapNotNull null
-            if (mark.isUpdating) {
-                MarkerFeature(mark.id, mark.coordinate, key.lastSeenBreathID, { art.lastSeenBreathImage(key, groupScale) }, isUpdating = true)
-            } else {
-                MarkerFeature(mark.id, mark.coordinate, key.lastSeenID, { art.lastSeenClusterImage(key) })
+        scene.lastSeen.mapNotNull { mark -> groupKey(scene, mark)?.let { faded(mark, it, art, groupScale) } }
+
+    /** The faded bikes: a small rounded square, drawn and breathing as the faded scooters' dots, but by its picture. */
+    fun fadedBikes(scene: ScooterMarkerScene, art: ScooterMarkerArt, groupScale: Double = 1.0): List<MarkerFeature> =
+        scene.lastSeen.mapNotNull { mark -> bikeKey(scene, mark)?.let { faded(mark, it, art, groupScale) } }
+
+    private fun faded(mark: LastSeenMark, key: ScooterMarkerArt.LastSeenKey, art: ScooterMarkerArt, groupScale: Double): MarkerFeature =
+        if (mark.isUpdating) {
+            MarkerFeature(mark.id, mark.coordinate, key.lastSeenBreathID, { art.lastSeenBreathImage(key, groupScale) }, isUpdating = true)
+        } else {
+            val still = {
+                when (key) {
+                    is ScooterMarkerArt.ClusterKey -> art.lastSeenClusterImage(key)
+                    is ScooterMarkerArt.LastSeenBikeKey -> art.lastSeenBikeImage(key)
+                }
             }
+            MarkerFeature(mark.id, mark.coordinate, key.lastSeenID, still)
         }
 
-    /** The breathing pictures of the faded groups whose new positions are on their way, by name. */
-    fun breathingGroups(scene: ScooterMarkerScene): Map<String, ScooterMarkerArt.ClusterKey> {
-        val groups = HashMap<String, ScooterMarkerArt.ClusterKey>()
+    /** The breathing pictures of the faded groups and bikes whose new positions are on their way, by name. */
+    fun breathingPictures(scene: ScooterMarkerScene): Map<String, ScooterMarkerArt.LastSeenKey> {
+        val pictures = HashMap<String, ScooterMarkerArt.LastSeenKey>()
         for (mark in scene.lastSeen) {
             if (!mark.isUpdating) continue
-            val key = groupKey(scene, mark) ?: continue
-            groups[key.lastSeenBreathID] = key
+            val key = groupKey(scene, mark) ?: bikeKey(scene, mark) ?: continue
+            pictures[key.lastSeenBreathID] = key
         }
-        return groups
+        return pictures
     }
 
     private fun groupKey(scene: ScooterMarkerScene, mark: LastSeenMark): ScooterMarkerArt.ClusterKey? {
@@ -228,11 +238,17 @@ object MarkerFeatures {
         return ScooterMarkerArt.ClusterKey(kind.provider, ScooterMarkerScene.clusterDiameter(kind.count), scene.isDark, "${kind.count}")
     }
 
+    private fun bikeKey(scene: ScooterMarkerScene, mark: LastSeenMark): ScooterMarkerArt.LastSeenBikeKey? {
+        val kind = mark.mark as? LastSeenMark.Kind.Single ?: return null
+        return if (kind.isBike) ScooterMarkerArt.LastSeenBikeKey(kind.provider, scene.isDark) else null
+    }
+
     /** The faded scooters: a small dot in the provider's colour, inside a thin ring of the ground's. */
     fun fadedDots(scene: ScooterMarkerScene): List<FadedDotFeature> {
         val ground = if (scene.isDark) ScooterMapLook.darkGround else ScooterMapLook.white
         return scene.lastSeen.mapNotNull { mark ->
             val kind = mark.mark as? LastSeenMark.Kind.Single ?: return@mapNotNull null
+            if (kind.isBike) return@mapNotNull null
             FadedDotFeature(mark.id, mark.coordinate, ScooterMapLook.dotColor(kind.provider, scene.isDark), ground, mark.isUpdating)
         }
     }
@@ -417,7 +433,11 @@ object ScooterMarkerLayers {
     const val LAST_SEEN = "scooters-last-seen"
     const val LAST_SEEN_UPDATING = "scooters-last-seen-updating"
 
-    /** The faded scooters' dots, over the faded groups: at rest, and breathing. */
+    /** The faded bikes' squares, over the faded groups: at rest, and breathing. */
+    const val LAST_SEEN_BIKES = "bikes-last-seen"
+    const val LAST_SEEN_BIKES_UPDATING = "bikes-last-seen-updating"
+
+    /** The faded scooters' dots, over them: at rest, and breathing. */
     const val LAST_SEEN_DOTS = "scooters-last-seen-dots"
     const val LAST_SEEN_DOTS_UPDATING = "scooters-last-seen-dots-updating"
     const val MARKERS = "scooters"
@@ -448,6 +468,7 @@ object ScooterMarkerLayers {
     const val RIDER = "rider"
 
     const val LAST_SEEN_SOURCE = "scooters-last-seen"
+    const val LAST_SEEN_BIKES_SOURCE = "bikes-last-seen"
     const val LAST_SEEN_DOTS_SOURCE = "scooters-last-seen-dots"
     const val MARKERS_SOURCE = "scooters"
     const val PILLS_SOURCE = "scooter-names"
@@ -511,8 +532,8 @@ object ScooterMarkerLayers {
     const val UPDATING = "[\"has\",\"updating\"]"
     const val NOT_UPDATING = "[\"!\",[\"has\",\"updating\"]]"
 
-    val order = listOf(LAST_SEEN, LAST_SEEN_UPDATING, LAST_SEEN_DOTS, LAST_SEEN_DOTS_UPDATING, MARKERS, MOVING, RAISED, MOVING_RAISED, PILLS) +
-        riderLayers + CITIES
+    val order = listOf(LAST_SEEN, LAST_SEEN_UPDATING, LAST_SEEN_BIKES, LAST_SEEN_BIKES_UPDATING, LAST_SEEN_DOTS, LAST_SEEN_DOTS_UPDATING) +
+        listOf(MARKERS, MOVING, RAISED, MOVING_RAISED, PILLS) + riderLayers + CITIES
 
     /** What every marker layer shares: a picture of its own at its place, never hidden, never turned or tilted. */
     private fun pictures(anchor: String) = mapOf(
@@ -531,6 +552,21 @@ object ScooterMarkerLayers {
         SymbolLayerSpec(
             LAST_SEEN_UPDATING,
             LAST_SEEN_SOURCE,
+            filter = UPDATING,
+            layout = pictures("center"),
+            paint = mapOf("icon-opacity" to LastSeenBreath.UPDATING_STILL),
+        ),
+        // As strong as the faded scooters' dots ([fadedDots]).
+        SymbolLayerSpec(
+            LAST_SEEN_BIKES,
+            LAST_SEEN_BIKES_SOURCE,
+            filter = NOT_UPDATING,
+            layout = pictures("center"),
+            paint = mapOf("icon-opacity" to LastSeenBreath.DOT_STILL),
+        ),
+        SymbolLayerSpec(
+            LAST_SEEN_BIKES_UPDATING,
+            LAST_SEEN_BIKES_SOURCE,
             filter = UPDATING,
             layout = pictures("center"),
             paint = mapOf("icon-opacity" to LastSeenBreath.UPDATING_STILL),
@@ -567,7 +603,7 @@ object ScooterMarkerLayers {
     )
 
     /**
-     * The faded scooters' dots, added over the faded groups and under the scooters: 10 pt across inside a ring of
+     * The faded scooters' dots, added over the faded groups and bikes and under the scooters: 10 pt across inside a ring of
      * 1.5, never turned or tilted, at rest, and breathing, whose size and strength are set at each frame
      * ([LastSeenBreath]).
      */
@@ -754,7 +790,8 @@ data class MarkerBand(
  * painted, and MapLibre would lay out its source's tiles again, then place every marker of the map again, at each
  * frame its icon-size changed, so its picture grows instead, a hundredth of its size at a time, drawn again under the
  * same name in a picture of the same size, which MapLibre draws from its next frame without laying anything out
- * (ScooterMarkerArt.breathing).
+ * (ScooterMarkerArt.breathing). A bike's square, which no layer draws but as a picture, grows by its picture too, as
+ * far as a dot does and in the groups' steps ([bikeScale]).
  */
 object LastSeenBreath {
     /** A faded dot and a faded group at rest: nothing is on its way for them. */
@@ -804,6 +841,9 @@ object LastSeenBreath {
 
     /** A breathing group's size [step] hundredths over its smallest: whole halfway, exactly. */
     fun groupScale(step: Int): Double = ((GROUP_SMALLEST * 100).roundToInt() + step) / 100.0
+
+    /** A breathing bike's size while the groups are at [groupScale] of theirs: from 0.8 to 1.2 as a dot, 0.04 at a step. */
+    fun bikeScale(groupScale: Double): Double = (100 + 4 * ((groupScale * 100).roundToInt() - 100)) / 100.0
 }
 
 /**

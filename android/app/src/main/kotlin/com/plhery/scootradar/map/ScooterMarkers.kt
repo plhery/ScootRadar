@@ -145,18 +145,18 @@ class ScooterMarkers(
     private var framesWanted = false
     private var breathing: LastSeenBreath.Drawn? = null
 
-    /** A faded group's breathing picture: the bitmap it is drawn in again, and the size it was last drawn at. */
-    private class GroupBreath(val key: ScooterMarkerArt.ClusterKey) {
+    /** A faded group's or bike's breathing picture: the bitmap it is drawn in again, and the groups' size it was drawn at. */
+    private class PictureBreath(val key: ScooterMarkerArt.LastSeenKey) {
         var bitmap: Bitmap? = null
         var scale: Double? = null
     }
 
-    /** The breathing pictures the faded groups' source draws now, by name, and the size the breath has reached. */
-    private val groupBreaths = HashMap<String, GroupBreath>()
+    /** The breathing pictures the faded groups' and bikes' sources draw now, by name, and the size the breath has reached. */
+    private val pictureBreaths = HashMap<String, PictureBreath>()
     private var groupScale = 1.0
 
-    /** The breathing groups' pictures drawn again as they breathe: what their breath costs. */
-    internal var groupBreathsDrawn = 0
+    /** The breathing groups' and bikes' pictures drawn again as they breathe: what their breath costs. */
+    internal var pictureBreathsDrawn = 0
         private set
 
     /** The sources whose markers fade, with the layers drawing them otherwise. */
@@ -515,8 +515,8 @@ class ScooterMarkers(
         moversQueued = null
         handedOver.clear()
         clearances.clear()
-        for (breath in groupBreaths.values) breath.bitmap?.recycle()
-        groupBreaths.clear()
+        for (breath in pictureBreaths.values) breath.bitmap?.recycle()
+        pictureBreaths.clear()
         style = null
     }
 
@@ -659,9 +659,10 @@ class ScooterMarkers(
         if (counts && writtenMarkers == written) accessibility.refresh()
         if (scene.lastSeenVersion != writtenLastSeen) {
             writtenLastSeen = scene.lastSeenVersion
-            // The breathing groups' pictures first, at the size their breath has reached, which the write then finds.
-            breatheGroups(style, MarkerFeatures.breathingGroups(scene))
+            // The breathing pictures first, at the size their breath has reached, which the write then finds.
+            breathePictures(style, MarkerFeatures.breathingPictures(scene))
             write(style, ScooterMarkerLayers.LAST_SEEN_SOURCE, MarkerFeatures.lastSeen(scene, art, groupScale))
+            write(style, ScooterMarkerLayers.LAST_SEEN_BIKES_SOURCE, MarkerFeatures.fadedBikes(scene, art, groupScale))
             style.getSourceAs<GeoJsonSource>(ScooterMarkerLayers.LAST_SEEN_DOTS_SOURCE)?.setGeoJson(MarkerFeatures.json(MarkerFeatures.fadedDots(scene)))
             wrote(ScooterMarkerLayers.LAST_SEEN_DOTS_SOURCE)
             // TalkBack reads the faded scooters too, by their tips' titles.
@@ -747,6 +748,7 @@ class ScooterMarkers(
 
     private fun addLayers(style: Style) {
         style.addSource(GeoJsonSource(ScooterMarkerLayers.LAST_SEEN_SOURCE))
+        style.addSource(GeoJsonSource(ScooterMarkerLayers.LAST_SEEN_BIKES_SOURCE))
         style.addSource(GeoJsonSource(ScooterMarkerLayers.LAST_SEEN_DOTS_SOURCE))
         style.addSource(GeoJsonSource(ScooterMarkerLayers.MARKERS_SOURCE))
         // The names are few and move with their dots: written at once, they are never a frame behind them.
@@ -754,7 +756,7 @@ class ScooterMarkers(
         // So are the dots easing, at every frame.
         style.addSource(GeoJsonSource(ScooterMarkerLayers.MOVING_SOURCE, GeoJsonOptions().withSynchronousUpdate(true)))
         for (spec in ScooterMarkerLayers.specs) addLayer(style, spec)
-        // The faded scooters' dots over the faded groups, under the scooters.
+        // The faded scooters' dots over the faded groups and bikes, under the scooters.
         for (spec in ScooterMarkerLayers.fadedDots) addLayer(style, spec, below = ScooterMarkerLayers.MARKERS)
         // The rider above them all, but for the cities' totals.
         ScooterRider.addLayers(style)
@@ -827,12 +829,13 @@ class ScooterMarkers(
         if (breath != breathing) {
             breathing = breath
             style.getLayer(ScooterMarkerLayers.LAST_SEEN_UPDATING)?.setProperties(PaintPropertyValue("icon-opacity", breath.groupStrength))
+            style.getLayer(ScooterMarkerLayers.LAST_SEEN_BIKES_UPDATING)?.setProperties(PaintPropertyValue("icon-opacity", breath.dotStrength))
             val dot = ScooterMarkerLayers.fadedDotSize(breath.dotStrength, breath.dotScale)
             style.getLayer(ScooterMarkerLayers.LAST_SEEN_DOTS_UPDATING)
                 ?.setProperties(*dot.map { (name, value) -> PaintPropertyValue(name, value) }.toTypedArray<PropertyValue<*>>())
             if (breath.groupScale != groupScale) {
                 groupScale = breath.groupScale
-                breatheGroups(style)
+                breathePictures(style)
             }
         }
         val moves = moveDots(style, now)
@@ -841,22 +844,22 @@ class ScooterMarkers(
     }
 
     /**
-     * Draws the breathing groups' pictures at the size their breath has reached, those the style does not have at it:
-     * each a picture of the same size as the one it had under its name, which MapLibre draws from its next frame
-     * without laying anything out again, as the light-up's copies (Fading.grow). MapLibre takes their pixels as it is
-     * given them: each is drawn in again in its own bitmap. [groups], when given, are those the faded groups' source is
-     * about to draw; the bitmaps of the others are let go, and the style keeps their pictures until it is rid of those
-     * no layer draws (MAP-247).
+     * Draws the breathing groups' and bikes' pictures at the size their breath has reached, those the style does not
+     * have at it: each a picture of the same size as the one it had under its name, which MapLibre draws from its next
+     * frame without laying anything out again, as the light-up's copies (Fading.grow). MapLibre takes their pixels as
+     * it is given them: each is drawn in again in its own bitmap. [pictures], when given, are those the faded groups'
+     * and bikes' sources are about to draw; the bitmaps of the others are let go, and the style keeps their pictures
+     * until it is rid of those no layer draws (MAP-247).
      */
-    private fun breatheGroups(style: Style, groups: Map<String, ScooterMarkerArt.ClusterKey>? = null) {
-        if (groups != null) {
-            val gone = groupBreaths.keys.filter { it !in groups }
-            for (name in gone) groupBreaths.remove(name)?.bitmap?.recycle()
-            for ((name, key) in groups) groupBreaths.getOrPut(name) { GroupBreath(key) }
+    private fun breathePictures(style: Style, pictures: Map<String, ScooterMarkerArt.LastSeenKey>? = null) {
+        if (pictures != null) {
+            val gone = pictureBreaths.keys.filter { it !in pictures }
+            for (name in gone) pictureBreaths.remove(name)?.bitmap?.recycle()
+            for ((name, key) in pictures) pictureBreaths.getOrPut(name) { PictureBreath(key) }
         }
-        if (groupBreaths.isEmpty()) return
+        if (pictureBreaths.isEmpty()) return
         val drawn = HashMap<String, Bitmap>()
-        for ((name, breath) in groupBreaths) {
+        for ((name, breath) in pictureBreaths) {
             if (breath.scale == groupScale && name in images) continue
             val bitmap = art.lastSeenBreathImage(breath.key, groupScale, into = breath.bitmap)
             breath.bitmap = bitmap
@@ -866,7 +869,7 @@ class ScooterMarkers(
         if (drawn.isEmpty()) return
         addToStyle(style, drawn)
         images += drawn.keys
-        groupBreathsDrawn += drawn.size
+        pictureBreathsDrawn += drawn.size
     }
 
     /**

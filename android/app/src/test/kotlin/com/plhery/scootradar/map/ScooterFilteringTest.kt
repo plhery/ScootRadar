@@ -117,11 +117,13 @@ class ScooterFilteringTest {
             listOf(
                 ScooterMarkerLayers.LAST_SEEN,
                 ScooterMarkerLayers.LAST_SEEN_UPDATING,
+                ScooterMarkerLayers.LAST_SEEN_BIKES,
+                ScooterMarkerLayers.LAST_SEEN_BIKES_UPDATING,
                 ScooterMarkerLayers.LAST_SEEN_DOTS,
                 ScooterMarkerLayers.LAST_SEEN_DOTS_UPDATING,
                 ScooterMarkerLayers.MARKERS,
             ),
-            ScooterMarkerLayers.order.take(5),
+            ScooterMarkerLayers.order.take(7),
         )
         val groups = ScooterMarkerLayers.specs.first { it.id == ScooterMarkerLayers.LAST_SEEN }
         assertEquals(true, groups.layout["icon-allow-overlap"])
@@ -170,7 +172,7 @@ class ScooterFilteringTest {
         // In its breathing picture, which the markers draw again as it breathes.
         val groupKey = ScooterMarkerArt.ClusterKey(ScooterProvider.Lime, 36.0, isDark = false, count = "5")
         assertEquals(groupKey.lastSeenBreathID, groupFeature.image)
-        assertEquals(mapOf(groupKey.lastSeenBreathID to groupKey), MarkerFeatures.breathingGroups(scene))
+        assertEquals(mapOf(groupKey.lastSeenBreathID to groupKey), MarkerFeatures.breathingPictures(scene))
 
         // Nothing on its way for Bird any more: they stand still, drawn again though the scooters are the same.
         val version = scene.lastSeenVersion
@@ -179,7 +181,7 @@ class ScooterFilteringTest {
         assertTrue(MarkerFeatures.fadedDots(scene).none { it.isUpdating })
         assertFalse(MarkerFeatures.lastSeen(scene, art).single().isUpdating)
         assertEquals(groupKey.lastSeenID, MarkerFeatures.lastSeen(scene, art).single().image)
-        assertTrue(MarkerFeatures.breathingGroups(scene).isEmpty())
+        assertTrue(MarkerFeatures.breathingPictures(scene).isEmpty())
 
         // Those on their way breathe, one way in 1.4 s and back, all in step: a dot in strength from 0.25 to 0.75 and
         // in size from 8 to 12 pt, a group in strength from 0.45 to 0.85 and in size from 0.95 to 1.05 of its own. With
@@ -214,6 +216,71 @@ class ScooterFilteringTest {
         assertEquals(6f, largest.getValue("circle-radius"), 1e-4f)
         assertEquals(1.8f, largest.getValue("circle-stroke-width"), 1e-4f)
         assertEquals(0.75f, largest.getValue("circle-stroke-opacity"), 1e-4f)
+    }
+
+    /** docs/bikes-beta.md: a bike's marker is a rounded square at every size, one last seen too, as on the iPhone. */
+    @Test
+    fun bikesLastSeenAreRoundedSquaresAsStrongAsTheScootersDots() {
+        val map = FlatMarkerMap()
+        val scene = scene()
+        val round = scooter("round", "lime", at = map.at(100.0, 100.0))
+        val square = scooter("square", "lime", at = map.at(200.0, 100.0)).copy(vehicleType = "ebike")
+        val still = scooter("still", "bird", at = map.at(300.0, 100.0)).copy(vehicleType = "bike")
+        val seenAt = Instant.now().minusSeconds(600)
+        scene.reconcileLastSeen(
+            listOf(round, square, still), emptyList(), revision = 1,
+            statuses = mapOf(ScooterProvider.Lime to ScooterLastSeenStatus(seenAt, updating = true)),
+        )
+        assertEquals(listOf("v:lime:round"), MarkerFeatures.fadedDots(scene).map { it.id })
+        assertTrue(MarkerFeatures.lastSeen(scene, art).isEmpty())
+        val bikes = MarkerFeatures.fadedBikes(scene, art).associateBy { it.id }
+        assertEquals(setOf("v:lime:square", "v:bird:still"), bikes.keys)
+        val lime = ScooterMarkerArt.LastSeenBikeKey(ScooterProvider.Lime, isDark = false)
+        assertEquals(lime.lastSeenBreathID, bikes.getValue("v:lime:square").image)
+        assertTrue(bikes.getValue("v:lime:square").isUpdating)
+        assertEquals(ScooterMarkerArt.LastSeenBikeKey(ScooterProvider.Bird, isDark = false).lastSeenID, bikes.getValue("v:bird:still").image)
+        assertFalse(bikes.getValue("v:bird:still").isUpdating)
+        assertEquals(mapOf<String, ScooterMarkerArt.LastSeenKey>(lime.lastSeenBreathID to lime), MarkerFeatures.breathingPictures(scene))
+
+        // Their layers, as strong as the dots' at rest, breathe with them: from 0.8 to 1.2 of their size.
+        fun layer(id: String) = ScooterMarkerLayers.specs.first { it.id == id }
+        assertEquals(LastSeenBreath.DOT_STILL, layer(ScooterMarkerLayers.LAST_SEEN_BIKES).paint["icon-opacity"])
+        assertEquals(ScooterMarkerLayers.NOT_UPDATING, layer(ScooterMarkerLayers.LAST_SEEN_BIKES).filter)
+        assertEquals(ScooterMarkerLayers.UPDATING, layer(ScooterMarkerLayers.LAST_SEEN_BIKES_UPDATING).filter)
+        assertEquals(listOf(0.8, 1.0, 1.2), listOf(0.95, 1.0, 1.05).map(LastSeenBreath::bikeScale))
+
+        // 10 points across inside a ring of 1.5: the ground at the middle of a side, as round a dot, and well into a
+        // corner, where a dot's picture is clear; the app's colour in the middle.
+        val picture = art.lastSeenBikeImage(lime)
+        assertEquals(13f, picture.width / density)
+        val middle = picture.width / 2
+        assertEquals(ScooterMapLook.dotColor(ScooterProvider.Lime, isDark = false).toInt(), picture.getPixel(middle, middle))
+        assertEquals(Color.WHITE, picture.getPixel(middle, 1))
+        val corner = (1.6 * density).toInt()
+        assertEquals(Color.WHITE, picture.getPixel(corner, corner))
+        assertEquals(0, Color.alpha(picture.getPixel(0, 0)))
+
+        // It breathes in one picture, with room for its largest.
+        val whole = art.lastSeenBreathImage(lime, 1.0)
+        val largest = art.lastSeenBreathImage(lime, 1.05, into = whole)
+        assertSame(whole, largest)
+        assertEquals(picture.width + 2 * ScooterMarkerArt.breathingRoom(picture, 1.2), largest.width)
+    }
+
+    /** The dot in a name's pill, and in the selected station's, is square for a bike as its marker is. */
+    @Test
+    fun aBikesNameHasASquareDot() {
+        val scooter = ScooterMarkerArt.PillContent(ScooterProvider.Lime, "Lime", "5 min", isFilled = false, isDark = false)
+        val bike = scooter.copy(isBike = true)
+        assertTrue(scooter.id != bike.id)
+        assertEquals(art.pillWidth(scooter), art.pillWidth(bike), 0.0)
+        // As wide as the round one, with its corners filled: the pill's only pixels in the app's colour.
+        val lime = ScooterMapLook.dotColor(ScooterProvider.Lime, isDark = false).toInt()
+        fun colored(content: ScooterMarkerArt.PillContent): Int {
+            val picture = art.pillImage(content)
+            return (0 until picture.height).sumOf { y -> (0 until picture.width).count { x -> picture.getPixel(x, y) == lime } }
+        }
+        assertTrue("${colored(scooter)}, ${colored(bike)}", colored(scooter) > 0 && colored(bike) > colored(scooter) * 1.1)
     }
 
     @Test

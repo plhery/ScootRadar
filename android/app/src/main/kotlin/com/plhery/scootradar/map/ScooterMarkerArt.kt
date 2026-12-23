@@ -133,14 +133,26 @@ class ScooterMarkerArt(
         val isDark: Boolean,
         /** "128", written in the middle. */
         val count: String,
-    ) {
+    ) : LastSeenKey {
         val id: String get() = "cluster/${provider.part}/${diameter.roundToInt()}/${isDark.part}/$count"
 
         /** The picture of a group of scooters last seen. */
-        val lastSeenID: String get() = "seen-group/${provider.part}/${diameter.roundToInt()}/${isDark.part}/$count"
+        override val lastSeenID: String get() = "seen-group/${provider.part}/${diameter.roundToInt()}/${isDark.part}/$count"
 
         /** Its picture while new positions of theirs are on their way: it breathes ([lastSeenBreathImage]). */
-        val lastSeenBreathID: String get() = "seen-group-breath/${provider.part}/${diameter.roundToInt()}/${isDark.part}/$count"
+        override val lastSeenBreathID: String get() = "seen-group-breath/${provider.part}/${diameter.roundToInt()}/${isDark.part}/$count"
+    }
+
+    /** A faded marker drawn as a picture, and its picture's names in the style: at rest, and breathing. */
+    sealed interface LastSeenKey {
+        val lastSeenID: String
+        val lastSeenBreathID: String
+    }
+
+    /** A bike last seen: a rounded square, as its marker is, where a scooter's is a circle MapLibre draws. */
+    data class LastSeenBikeKey(val provider: ScooterProvider?, val isDark: Boolean) : LastSeenKey {
+        override val lastSeenID: String get() = "seen-bike/${provider.part}/${isDark.part}"
+        override val lastSeenBreathID: String get() = "seen-bike-breath/${provider.part}/${isDark.part}"
     }
 
     /**
@@ -170,8 +182,11 @@ class ScooterMarkerArt(
         val time: String?,
         val isFilled: Boolean,
         val isDark: Boolean,
+        /** A bike's dot is a small rounded square, as its marker is. */
+        val isBike: Boolean = false,
     ) {
-        val id: String get() = "pill/${provider.part}/${isFilled.part}/${isDark.part}/$name/${time.orEmpty()}"
+        val id: String
+            get() = "pill/${provider.part}/${isFilled.part}/${isDark.part}/$name/${time.orEmpty()}" + if (isBike) "/bike" else ""
     }
 
     /**
@@ -222,6 +237,7 @@ class ScooterMarkerArt(
     private val dotIDs = HashMap<Key, String>()
     private val clusters = HashMap<ClusterKey, Bitmap>()
     private val lastSeenClusters = HashMap<ClusterKey, Bitmap>()
+    private val lastSeenBikes = HashMap<LastSeenBikeKey, Bitmap>()
     private val bays = HashMap<BayKey, Bitmap>()
     private val addresses = HashMap<BalloonLook, Bitmap>()
     private val pills = HashMap<PillContent, Bitmap>()
@@ -246,12 +262,22 @@ class ScooterMarkerArt(
 
     fun lastSeenClusterImage(key: ClusterKey): Bitmap = lastSeenClusters.kept(key) { drawLastSeen(it) }
 
+    fun lastSeenBikeImage(key: LastSeenBikeKey): Bitmap = lastSeenBikes.getOrPut(key) { drawLastSeen(key) }
+
     /**
-     * A faded group's picture as it breathes: its picture grown to [scale] of its size, with room to grow to its
-     * largest ([breathing]). Drawn [into] the bitmap it was drawn in before if given one, not kept.
+     * A faded group's or bike's picture as it breathes, where the groups' breath has reached [groupScale] of their
+     * size: its picture grown as far, a bike's as a faded scooter's dot ([LastSeenBreath.bikeScale]), with room to
+     * grow to its largest ([breathing]). Drawn [into] the bitmap it was drawn in before if given one, not kept.
      */
-    fun lastSeenBreathImage(key: ClusterKey, scale: Double, into: Bitmap? = null): Bitmap =
-        breathing(lastSeenClusterImage(key), scale, largest = LastSeenBreath.GROUP_LARGEST, into = into)
+    fun lastSeenBreathImage(key: LastSeenKey, groupScale: Double, into: Bitmap? = null): Bitmap = when (key) {
+        is ClusterKey -> breathing(lastSeenClusterImage(key), groupScale, largest = LastSeenBreath.GROUP_LARGEST, into = into)
+        is LastSeenBikeKey -> breathing(
+            lastSeenBikeImage(key),
+            LastSeenBreath.bikeScale(groupScale),
+            largest = LastSeenBreath.DOT_LARGEST.toDouble(),
+            into = into,
+        )
+    }
 
     fun bayImage(key: BayKey): Bitmap = bays.getOrPut(key) { draw(key) }
 
@@ -471,6 +497,21 @@ class ScooterMarkerArt(
         }
     }
 
+    /** A bike last seen, as large as a faded scooter's dot: the provider's colour inside a thin ring of the ground's. */
+    private fun drawLastSeen(key: LastSeenBikeKey): Bitmap {
+        val ring = ScooterMarkerLayers.FADED_RING
+        val side = LAST_SEEN_DIAMETER + 2 * ring
+        return picture(side, side) { x, y ->
+            fun square(radius: Double, color: Long) {
+                val half = radius.toFloat()
+                val corner = (LAST_SEEN_DIAMETER / 2 * BIKE_CORNER + (radius - LAST_SEEN_DIAMETER / 2)).toFloat()
+                drawRoundRect(x - half, y - half, x + half, y + half, corner, corner, Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = color.toInt() })
+            }
+            square(side / 2, if (key.isDark) ScooterMapLook.darkGround else ScooterMapLook.white)
+            square(LAST_SEEN_DIAMETER / 2, ScooterMapLook.dotColor(key.provider, key.isDark))
+        }
+    }
+
     /**
      * A group of them: a dashed ring in the colour of the provider with the most of them, around a disc that
      * lets the map through, and their number.
@@ -655,7 +696,12 @@ class ScooterMarkerArt(
             }
             val dot = Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = (if (content.isFilled) ink else color).toInt() }
             val dotTop = ((height - PILL_DOT) / 2).toFloat()
-            drawCircle((PILL_LEADING + PILL_DOT / 2).toFloat(), dotTop + (PILL_DOT / 2).toFloat(), (PILL_DOT / 2).toFloat(), dot)
+            if (content.isBike) {
+                val square = RectF(PILL_LEADING.toFloat(), dotTop, (PILL_LEADING + PILL_DOT).toFloat(), dotTop + PILL_DOT.toFloat())
+                drawRoundRect(square, PILL_BIKE_CORNER, PILL_BIKE_CORNER, dot)
+            } else {
+                drawCircle((PILL_LEADING + PILL_DOT / 2).toFloat(), dotTop + (PILL_DOT / 2).toFloat(), (PILL_DOT / 2).toFloat(), dot)
+            }
 
             val name = textPaint(nameFont, (if (content.isFilled) ink else text).toInt())
             val nameLeft = PILL_LEADING + PILL_DOT + PILL_GAP
@@ -851,6 +897,7 @@ class ScooterMarkerArt(
         private const val PILL_TRAILING = 10.0
         private const val PILL_GAP = 6.0
         private const val PILL_DOT = 7.0
+        private const val PILL_BIKE_CORNER = 2f
 
         private const val BAY_MARGIN = 6.0
 

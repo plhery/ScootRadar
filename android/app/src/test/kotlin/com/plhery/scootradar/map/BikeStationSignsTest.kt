@@ -259,6 +259,7 @@ class BikeStationSignsTest {
         val name = features.single { it.id == "sn:${station.id}" }
         assertTrue(name.isRaised)
         val pill = checkNotNull(scene.stationPill(station))
+        assertTrue("its dot is square, as a bike's", pill.isBike)
         assertEquals("Hauptbahnhof", pill.name)
         assertEquals("3 min", pill.time)
         // 9 points right of the plate, level with it.
