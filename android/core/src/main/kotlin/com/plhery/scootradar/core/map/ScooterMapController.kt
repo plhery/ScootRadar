@@ -820,6 +820,13 @@ class ScooterMapController(
     internal var unfilteredScootersInView = false
         private set
 
+    /**
+     * The last view the data covered and who had vehicles in it, whatever the filters hide: what [providerHealth] goes by
+     * while the answer for a view near it loads.
+     */
+    internal var answeredView: Pair<GeoBounds, Set<ScooterProvider>>? = null
+        private set
+
     init {
         if (debug) {
             // A screenshot's camera stays where it was set when the rider is located.
@@ -835,6 +842,7 @@ class ScooterMapController(
     // What the screen sets.
 
     fun setViewport(value: GeoBounds) {
+        if (viewportIsLoaded) answeredView = viewport.value to unfilteredVisibleProviders
         _viewport.value = value
         rebuildVisibleCounts()
     }

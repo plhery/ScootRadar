@@ -309,20 +309,27 @@ private val ScooterMapController.filtersVehicles: Boolean
  * one, and neither does data that cannot tell who has scooters here: loaded for another area, or already
  * without the scooters under the range minimum, which the server leaves out of clusters. A provider
  * ScootRadar no longer shows here is never down, and its areas in failedSources are no failure; nor is one gone from
- * here or on a break, which is none of the view's providers (as on the website).
+ * here or on a break, which is none of the view's providers (as on the website). While the answer that follows a move
+ * within the same area loads, what was known just before holds, so that the notice and the dashed chip do not leave and
+ * come back with every move of the map (loadingNearby on the website).
  */
 val ScooterMapController.providerHealth: ScooterProviderHealth
     get() {
         val responseMetadata = responseMetadata.value
-        if (responseMetadata == null || responseMetadata.overview || !viewportIsLoaded ||
-            (queryMinimumRange ?: 0) != 0
-        ) {
+        if (responseMetadata == null || responseMetadata.overview || (queryMinimumRange ?: 0) != 0) {
             return ScooterProviderHealth.healthy
+        }
+        val inView = if (viewportIsLoaded) {
+            unfilteredVisibleProviders
+        } else {
+            answeredView?.takeIf { (bounds, _) ->
+                loadIssue.value == null && answerIsForKindsShown && bounds.intersects(viewport.value)
+            }?.second ?: return ScooterProviderHealth.healthy
         }
         return ScooterProviderHealth(
             failedSources = responseMetadata.failedSources,
             operating = operatingProviders,
-            inView = unfilteredVisibleProviders,
+            inView = inView,
             unsupported = unsupportedProviders.toSet() + awayProviders.map { it.provider },
         )
     }

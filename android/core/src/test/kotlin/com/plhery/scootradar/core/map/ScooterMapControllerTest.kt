@@ -2329,6 +2329,39 @@ class ScooterMapControllerTest {
         assertEquals(emptyList<ScooterDockNotice>(), summary.notices)
     }
 
+    /** The notice and the dashed chip left at each move and came back with the answer. */
+    @Test
+    fun aProviderThatIsDownStaysNamedWhileTheAnswerNearbyLoads() = runTest {
+        val api = HeldScooterAPI(
+            ScooterResponse(
+                vehicles = listOf(
+                    scooter(id = "lime", provider = "lime", latitude = 47.3800),
+                    // In view before the move and not after it.
+                    scooter(id = "voi", provider = "voi", latitude = 47.3725),
+                ),
+                // One of Voi's feeds failed as well, though it has a scooter here.
+                meta = ScooterResponseMetadata(partial = true, failedSources = listOf("national:bird_zurich", "national:voi_zurich")),
+            ),
+        )
+        val model = makeController(api)
+        model.updateViewport(zurichRegion, zoom = 16)
+        assertTrue(waitUntil { api.callCount() == 1 && model.lastUpdated.value != null && !model.isLoading.value })
+        assertEquals(listOf(Bird), model.providerHealth.downProviders)
+
+        // North, past the quarter of a screen asked for around the view.
+        api.holdNextRequest()
+        model.updateViewport(MapRegion(GeoPoint(47.3829, 8.5417), latitudeDelta = 0.01, longitudeDelta = 0.01), zoom = 16)
+        assertTrue(waitUntil { api.isHolding })
+        assertFalse(model.viewportIsLoaded)
+        // Bird is still named, and Voi, whose scooter has just left the view, is not.
+        assertEquals(listOf(Bird), model.providerHealth.downProviders)
+        assertEquals(listOf(ScooterDockNotice.ProvidersDown(listOf(Bird))), model.dockNotices)
+        assertEquals(listOf(Bird), model.dockChips.filter { it.isDown }.map { it.provider })
+
+        api.release()
+        assertTrue(waitUntil { !model.isLoading.value })
+    }
+
     @Test
     fun providersAreNotReportedAsDownWhereTheDataHasNotLoadedYet() = runTest {
         val api = StubScooterAPI(
