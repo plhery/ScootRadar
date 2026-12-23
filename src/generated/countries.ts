@@ -3,11 +3,11 @@
 // countries' names or credits don't load every city.
 
 /** Every country with scooter data, in the order of data/countries.json. */
-export const COUNTRY_CODES = ["CH", "FR", "DE", "AT", "IT", "BE", "NO", "GB", "PT", "ES", "IS", "DK", "SE", "LV", "PL", "HU", "GR", "CY", "FI", "HR", "UA", "US", "CA", "AE", "SA", "IL", "NZ", "CR", "BQ", "JP", "BR", "CL", "MX", "KZ", "UZ", "AZ", "GE", "CO", "BY", "ZA", "RO", "CZ", "QA", "AU", "TR", "MY", "KR", "EE", "LT", "SK", "BG", "MD", "SI", "IE", "MK", "BA", "XK", "BH", "DO", "NL", "LU"] as const;
+export const COUNTRY_CODES = ["CH", "FR", "DE", "AT", "IT", "BE", "NO", "GB", "PT", "ES", "IS", "DK", "SE", "LV", "PL", "HU", "GR", "CY", "FI", "HR", "UA", "US", "CA", "AE", "SA", "IL", "NZ", "CR", "BQ", "JP", "BR", "CL", "MX", "KZ", "UZ", "AZ", "GE", "CO", "BY", "ZA", "RO", "CZ", "QA", "AU", "TR", "MY", "KR", "EE", "LT", "SK", "BG", "MD", "SI", "IE", "MK", "BA", "XK", "BH", "DO", "NL", "LU", "AR"] as const;
 export type CountryCode = typeof COUNTRY_CODES[number];
 
 /** The countries with a catalog, data/<adjective>-scooter-feeds.json: all, Switzerland's only for its app maps. */
-export type CatalogCountry = 'CH' | 'FR' | 'DE' | 'AT' | 'IT' | 'BE' | 'NO' | 'GB' | 'PT' | 'ES' | 'IS' | 'DK' | 'SE' | 'LV' | 'PL' | 'HU' | 'GR' | 'CY' | 'FI' | 'HR' | 'UA' | 'US' | 'CA' | 'AE' | 'SA' | 'IL' | 'NZ' | 'CR' | 'BQ' | 'JP' | 'BR' | 'CL' | 'MX' | 'KZ' | 'UZ' | 'AZ' | 'GE' | 'CO' | 'BY' | 'ZA' | 'RO' | 'CZ' | 'QA' | 'AU' | 'TR' | 'MY' | 'KR' | 'EE' | 'LT' | 'SK' | 'BG' | 'MD' | 'SI' | 'IE' | 'MK' | 'BA' | 'XK' | 'BH' | 'DO' | 'NL' | 'LU';
+export type CatalogCountry = 'CH' | 'FR' | 'DE' | 'AT' | 'IT' | 'BE' | 'NO' | 'GB' | 'PT' | 'ES' | 'IS' | 'DK' | 'SE' | 'LV' | 'PL' | 'HU' | 'GR' | 'CY' | 'FI' | 'HR' | 'UA' | 'US' | 'CA' | 'AE' | 'SA' | 'IL' | 'NZ' | 'CR' | 'BQ' | 'JP' | 'BR' | 'CL' | 'MX' | 'KZ' | 'UZ' | 'AZ' | 'GE' | 'CO' | 'BY' | 'ZA' | 'RO' | 'CZ' | 'QA' | 'AU' | 'TR' | 'MY' | 'KR' | 'EE' | 'LT' | 'SK' | 'BG' | 'MD' | 'SI' | 'IE' | 'MK' | 'BA' | 'XK' | 'BH' | 'DO' | 'NL' | 'LU' | 'AR';
 
 export type CountryNameLanguage = 'en' | 'de' | 'fr' | 'it' | 'nl' | 'nb' | 'pt' | 'es' | 'is';
 
@@ -76,6 +76,7 @@ export const COUNTRY_SOURCES = {
   DO: 'dominicanrepublic',
   NL: 'netherlands',
   LU: 'luxembourg',
+  AR: 'argentina',
 } as const;
 
 export const COUNTRY_CONTINENTS: Record<CountryCode, Continent> = {
@@ -140,6 +141,7 @@ export const COUNTRY_CONTINENTS: Record<CountryCode, Continent> = {
   DO: 'north-america',
   NL: 'europe',
   LU: 'europe',
+  AR: 'south-america',
 };
 
 /**
@@ -212,6 +214,7 @@ export const COUNTRY_NAMES: Record<CountryCode, Readonly<Record<CountryNameLangu
   DO: { en: "Dominican Republic", de: "Dominikanische Republik", fr: "République dominicaine", it: "Repubblica Dominicana", nl: "Dominicaanse Republiek", nb: "Den dominikanske republikk", pt: "República Dominicana", es: "República Dominicana", is: "Dóminíska lýðveldið" },
   NL: { en: "Netherlands", de: "Niederlande", fr: "Pays-Bas", it: "Paesi Bassi", nl: "Nederland", nb: "Nederland", pt: "Países Baixos", es: "Países Bajos", is: "Holland" },
   LU: { en: "Luxembourg", de: "Luxemburg", fr: "Luxembourg", it: "Lussemburgo", nl: "Luxemburg", nb: "Luxembourg", pt: "Luxemburgo", es: "Luxemburgo", is: "Lúxemborg" },
+  AR: { en: "Argentina", de: "Argentinien", fr: "Argentine", it: "Argentina", nl: "Argentinië", nb: "Argentina", pt: "Argentina", es: "Argentina", is: "Argentína" },
 };
 
 /** The Icelandic names alone, for a browser that has none of its own (src/lib/icelandic.ts). */
@@ -277,6 +280,7 @@ export const ICELANDIC_COUNTRY_NAMES: Record<CountryCode, string> = {
   DO: "Dóminíska lýðveldið",
   NL: "Holland",
   LU: "Lúxemborg",
+  AR: "Argentína",
 };
 
 /** Typed beside a city to say which one is meant: "Lindau Deutschland". */
@@ -342,6 +346,7 @@ export const COUNTRY_SEARCH_WORDS: Record<CountryCode, readonly string[]> = {
   DO: ["dominican republic", "dominikanische republik", "republique dominicaine", "repubblica dominicana", "dominicaanse republiek", "den dominikanske republikk", "dominikanske republikk", "republica dominicana", "dominiska lydveldid"],
   NL: ["netherlands", "the netherlands", "niederlande", "pays bas", "paesi bassi", "nederland", "paises baixos", "paises bajos", "holland", "holanda"],
   LU: ["luxembourg", "luxemburg", "lussemburgo", "luxemburgo", "luxemborg", "letzebuerg"],
+  AR: ["argentina", "argentinien", "argentine", "argentinie"],
 };
 
 /** Where a country's total stands, zoomed out: inland and about the middle of the country. */
@@ -461,6 +466,8 @@ export const COUNTRY_ANCHORS: Record<CountryCode, readonly [number, number]> = {
   // At the City of Luxembourg, in the country's south: all of vel'OH!'s stations are in and around
   // it, and Luxembourg has no scooters on the map.
   LU: [49.61, 6.13],
+  // At Buenos Aires: Argentina has bikes alone on the map, the city's Ecobici, and no scooters.
+  AR: [-34.6, -58.44],
 };
 
 /** A state or province of a country that has them. */
@@ -638,10 +645,11 @@ export const FEATURED_CITIES: Record<CountryCode, readonly string[]> = {
   DO: ["do:Punta Cana"],
   NL: [],
   LU: [],
+  AR: [],
 };
 
 /** The order of the countries on the landing page. */
-export const LANDING_COUNTRY_ORDER: readonly CountryCode[] = ["CH", "DE", "FR", "IT", "AT", "BE", "NO", "GB", "PT", "ES", "IS", "DK", "SE", "LV", "PL", "HU", "GR", "CY", "FI", "HR", "UA", "US", "CA", "AE", "SA", "IL", "NZ", "CR", "BQ", "JP", "BR", "CL", "MX", "KZ", "UZ", "AZ", "GE", "CO", "BY", "ZA", "RO", "CZ", "QA", "AU", "TR", "MY", "KR", "EE", "LT", "SK", "BG", "MD", "SI", "IE", "MK", "BA", "XK", "BH", "DO", "NL", "LU"];
+export const LANDING_COUNTRY_ORDER: readonly CountryCode[] = ["CH", "DE", "FR", "IT", "AT", "BE", "NO", "GB", "PT", "ES", "IS", "DK", "SE", "LV", "PL", "HU", "GR", "CY", "FI", "HR", "UA", "US", "CA", "AE", "SA", "IL", "NZ", "CR", "BQ", "JP", "BR", "CL", "MX", "KZ", "UZ", "AZ", "GE", "CO", "BY", "ZA", "RO", "CZ", "QA", "AU", "TR", "MY", "KR", "EE", "LT", "SK", "BG", "MD", "SI", "IE", "MK", "BA", "XK", "BH", "DO", "NL", "LU", "AR"];
 
 /**
  * Whose data the map shows, by country, which the X-Mobility-Data-Source header of an answer names for the
@@ -649,7 +657,7 @@ export const LANDING_COUNTRY_ORDER: readonly CountryCode[] = ["CH", "DE", "FR", 
  */
 export const COUNTRY_ATTRIBUTIONS: Record<CountryCode, string> = {
   CH: "Open data platform mobility Switzerland; Hopp GBFS; PubliBike Velospot public app feed; Lime authenticated rider map; carvelo and Pick-e-Bike by MobiData BW, dl-de/by-2-0 (https://www.govdata.de/dl-de/by-2-0), modified; GeoNames city coordinates, CC BY 4.0",
-  FR: "France: Dott, Bird, Lime, Voi, Pony, Naolib Micromob GBFS (transport.data.gouv.fr); Lime authenticated rider map; Le Velo par TBM's stations from Bordeaux Metropole's open data, Licence Ouverte",
+  FR: "France: Dott, Bird, Lime, Voi, Pony, Naolib Micromob GBFS (transport.data.gouv.fr); Lime authenticated rider map; Le Velo par TBM's stations from Bordeaux Metropole's open data, Licence Ouverte; levelo GBFS by the Metropole d'Aix-Marseille-Provence, ODbL, modified",
   DE: "Germany: Dott, Bolt, Hopp, Lime, Voi, Zeus, Yoio GBFS; MobiData BW, https://mobidata-bw.de/dataset/escootch, dl-de/by-2-0 (https://www.govdata.de/dl-de/by-2-0), modified; Voi Technology Germany GmbH via NRW.Mobidrom, CC BY-SA 4.0, modified; Dott anonymous app map; Voi authenticated rider map; Qick authenticated ATOM rider map; Bolt authenticated rider map; city centres from GeoNames; Lime authenticated rider map; Ryde rider map; RideMovi authenticated rider map; StadtRAD Hamburg's stations by the Freie und Hansestadt Hamburg, Behorde fur Verkehr und Mobilitatswende (BVM), https://registry.gdi-de.org/id/de.hh/08d1158c-2b5b-49cb-91c3-0ca9fe22a955, dl-de/by-2-0, modified; LastenVelo Freiburg by MobiData BW, https://mobidata-bw.de/dataset/cargobike, dl-de/by-2-0, modified; esel.ac Bikesharing e. V., https://esel.ac/, CC BY 4.0, modified",
   AT: "Austria: Dott anonymous app map; Voi authenticated rider map; Lime authenticated rider map; Bird authenticated rider map; GeoNames city coordinates, CC BY 4.0",
   IT: "Italy: Bird, Elerent GBFS; Dott anonymous app map; Voi authenticated rider map; Lime authenticated rider map; RideMovi authenticated rider map; GeoNames city coordinates, CC BY 4.0",
@@ -657,7 +665,7 @@ export const COUNTRY_ATTRIBUTIONS: Record<CountryCode, string> = {
   NO: "Norway: contains data under the Norwegian licence for Open Government data (NLOD) distributed by Entur AS (https://data.norge.no/nlod/en/2.0), and by Oslo Bysykkel and Trondheim Bysykkel; Voi authenticated rider map; Lime authenticated rider map; Skyss anonymous app map, Ryde's scooters in Bergen; GeoNames city coordinates, CC BY 4.0; Ryde rider map; RideMovi authenticated rider map",
   GB: "United Kingdom: Beryl GBFS, CDLA-Permissive-2.0 (https://cdla.dev/permissive-2-0/), Bolt, Dott GBFS; Voi authenticated rider map; Lime authenticated rider map; Brighton & Hove's no-ride streets and skate parks traced on OpenStreetMap, ODbL; GeoNames city coordinates, CC BY 4.0; Santander Cycles from TfL's BikePoint API: Powered by TfL Open Data. Contains OS data (c) Crown copyright and database rights 2016 and Geomni UK Map data (c) and database rights [2019]",
   PT: "Portugal: Bird, Lime GBFS; Bolt authenticated rider map; city centres from GeoNames; Lime authenticated rider map; Bird authenticated rider map",
-  ES: "Spain: Bird, Hopp, Hoppy GBFS; Dott anonymous app map; RideMovi authenticated rider map; Lime authenticated rider map",
+  ES: "Spain: Bird, Hopp, Hoppy GBFS; Dott anonymous app map; RideMovi authenticated rider map; Lime authenticated rider map; Bizi GBFS (Ayuntamiento de Zaragoza); Bilbaobizi GBFS (Ayuntamiento de Bilbao)",
   IS: "Iceland: Hopp GBFS; Bolt authenticated rider map",
   DK: "Denmark: Dott GBFS; Voi authenticated rider map; Lime authenticated rider map; GeoNames city coordinates, CC BY 4.0",
   SE: "Sweden: Lime, Hopp GBFS; Voi authenticated rider map; Qick authenticated ATOM rider map; Bolt authenticated rider map; Lime authenticated rider map; Linkoping's and Gavle's slow streets traced on OpenStreetMap, ODbL; Ryde rider map",
@@ -692,7 +700,7 @@ export const COUNTRY_ATTRIBUTIONS: Record<CountryCode, string> = {
   CZ: "Czechia: Lime authenticated rider map; city centres from GeoNames",
   QA: "Qatar: Lime authenticated rider map; city centres from GeoNames",
   AU: "Australia: Lime authenticated rider map; city centres from GeoNames; Beam authenticated rider map; Geraldton's night-ban boundary from OpenStreetMap, ODbL",
-  TR: "Turkey: BinBin anonymous app map; Beam authenticated rider map; Antalya's no-ride boulevard traced on OpenStreetMap, ODbL",
+  TR: "Turkey: BinBin anonymous app map; Beam authenticated rider map; Antalya's no-ride boulevard traced on OpenStreetMap, ODbL; AAR Bike GBFS",
   MY: "Malaysia: Beam authenticated rider map",
   KR: "South Korea: Beam authenticated rider map; GCOO anonymous app map; Kickgoing anonymous app map, Xingxing's scooters included; Swing anonymous app map, Deer's scooters included; Alpaca anonymous app map; DART anonymous app map; Seoul's no-ride streets traced on OpenStreetMap, ODbL",
   EE: "Estonia: Bolt authenticated rider map; city centres from GeoNames",
@@ -709,6 +717,7 @@ export const COUNTRY_ATTRIBUTIONS: Record<CountryCode, string> = {
   DO: "Dominican Republic: Hopp GBFS",
   NL: "Netherlands: OV-fiets from NS (NS API portal), with openOV's GBFS copy as the fallback, CC BY-SA 3.0 NL; Donkey Republic GBFS; felyx GBFS (Cooltra); Check GBFS",
   LU: "Luxembourg: vel'OH! GBFS (JCDecaux)",
+  AR: "Argentina: BA Ecobici GBFS (Gobierno de la Ciudad de Buenos Aires, Secretaria de Transporte), CC BY 2.5 AR, modified",
 };
 
 /** The countries' own credits, after Switzerland's and France's: their GBFS feeds, then their licences. */
@@ -719,6 +728,7 @@ export const COUNTRY_CREDIT_LINKS: readonly { label: string; href: string }[] = 
   { label: "NZ: Flamingo, JOLT", href: "https://github.com/MobilityData/gbfs" },
   { label: "CH: MobiData BW shared bike data", href: "https://mobidata-bw.de/dataset/bikesh" },
   { label: "FR: Bordeaux Métropole open data · Licence Ouverte", href: "https://opendata.bordeaux-metropole.fr/explore/dataset/ci_vcub_p/" },
+  { label: "FR: levélo, Métropole d'Aix-Marseille-Provence · ODbL", href: "https://transport.data.gouv.fr/datasets/velos-a-assistance-electrique-en-libre-service-levelo-sur-marseille" },
   { label: "DE: MobiData BW e-scooter data", href: "https://mobidata-bw.de/dataset/escootch" },
   { label: "CH/DE: MobiData BW · dl-de/by-2-0, modified", href: "https://www.govdata.de/dl-de/by-2-0" },
   { label: "Voi Technology Germany GmbH via NRW.Mobidrom, CC BY-SA 4.0, modified", href: "https://creativecommons.org/licenses/by-sa/4.0/" },
@@ -769,4 +779,6 @@ export const COUNTRY_CREDIT_LINKS: readonly { label: string; href: string }[] = 
   { label: "CH/DE/AT/IT/BE/NO/UK/PT/DK/LV/PL/HU/GR/CY/UA/US/CA/AE/IL/NZ/JP/CL/MX/RO/CZ/QA/AU/EE/LT/SK/BG/MD/SI/IE/MK/BA/XK: GeoNames · CC BY 4.0", href: "https://www.geonames.org/about.html" },
   { label: "NL: OV-fiets · NS", href: "https://apiportal.ns.nl/" },
   { label: "NL: OV-fiets fallback · openOV · CC BY-SA 3.0", href: "https://creativecommons.org/licenses/by-sa/3.0/nl/" },
+  { label: "AR: BA Ecobici, Gobierno de la Ciudad de Buenos Aires, Secretaría de Transporte", href: "https://data.buenosaires.gob.ar/dataset/api-transporte-publico" },
+  { label: "AR: BA Ecobici · CC BY 2.5 AR, modified", href: "https://creativecommons.org/licenses/by/2.5/ar/" },
 ];

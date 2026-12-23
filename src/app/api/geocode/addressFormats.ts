@@ -45,6 +45,9 @@ export const ADDRESS_FORMATS: Readonly<Record<string, AddressFormat>> = {
   JP: { numberFirst: true, townLine: '{town}, {region} {postcode}', postcode: /\d{3}-?\d{4}/ },
   // Correios writes the municipality and state before the eight-digit CEP.
   BR: { townLine: '{town}, {region} {postcode}', postcode: /\d{5}-?\d{3}/ },
+  // Correo Argentino writes the postcode before the town, its old four digits or, since 1999, with letters around them:
+  // "C1043AAZ Buenos Aires". The province is left out: the city of Buenos Aires is in none, though one has its name.
+  AR: { postcode: /[A-Za-z]?\d{4}(?:[A-Za-z]{3})?/ },
   CL: { townLine: '{postcode} {town}, {region}', postcode: /\d{7}/ },
   CO: { townLine: '{town}, {region}, {postcode}', postcode: /\d{6}/ },
   // Qatar has zone, street and building numbers, without a postcode.

@@ -832,6 +832,27 @@
       },
       "discoveryUrl": "https://gateway.ridebeam.com/query",
       "beamAppCity": 6417
+    },
+    {
+      "id": "aar_bike_tr_konya",
+      "country": "TR",
+      "provider": "aar_bike",
+      "city": "Konya",
+      "timeZone": "Europe/Istanbul",
+      "center": [
+        37.8824,
+        32.4939
+      ],
+      "bounds": {
+        "south": 37.8242,
+        "north": 38.027,
+        "west": 32.4072,
+        "east": 32.5992
+      },
+      "discoveryUrl": "https://app.linkalock.com/api/gbfs/D2uRLGw8vBa2FJxa8/gbfs.json",
+      "bikesOnly": true,
+      "dockedBikes": true,
+      "listsDockedBikes": true
     }
   ],
   "notes": "Beam entries use reviewed authenticated rider-map regions. Empty, test and retired Beam regions are omitted; rider credentials remain private to the Node cache.",

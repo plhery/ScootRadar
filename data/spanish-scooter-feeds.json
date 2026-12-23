@@ -1075,6 +1075,46 @@
       "bikesOnly": true
     },
     {
+      "id": "bizi_es_zaragoza",
+      "country": "ES",
+      "provider": "bizi",
+      "city": "Zaragoza",
+      "timeZone": "Europe/Madrid",
+      "center": [
+        41.6485,
+        -0.8904
+      ],
+      "bounds": {
+        "south": 41.6037,
+        "north": 41.6925,
+        "west": -0.9683,
+        "east": -0.8171
+      },
+      "discoveryUrl": "https://zaragoza.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json",
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
+      "id": "bilbaobizi_es_bilbao",
+      "country": "ES",
+      "provider": "bilbaobizi",
+      "city": "Bilbao",
+      "timeZone": "Europe/Madrid",
+      "center": [
+        43.2602,
+        -2.9339
+      ],
+      "bounds": {
+        "south": 43.2359,
+        "north": 43.2889,
+        "west": -2.9802,
+        "east": -2.8931
+      },
+      "discoveryUrl": "https://bilbao.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json",
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
       "id": "lime_es_app_barcelona",
       "provider": "lime",
       "city": "Barcelona",

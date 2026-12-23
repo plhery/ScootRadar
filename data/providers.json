@@ -1014,5 +1014,55 @@
     "systemIds": { "prefixes": ["cyclocity_vilnius"] },
     "app": { "link": "https://www.cyclocity.lt/", "appStoreId": 1414197331, "googlePlayId": "com.jcdecaux.vls.vilnius" },
     "rental": { "schemes": [], "hosts": [], "note": "Cyclocity is JCDecaux's name for its docked bike share in Vilnius, with an app of its own there; its other towns' shares have their own names (dublinbikes, vel'OH!, Lundahoj). Its feed (GBFS 3.0, api.cyclocity.fr/contracts/vilnius) lists no bike and links no station, so Open in opens the app's store page. Its red is its icon's own (6.6 to 1)." }
+  },
+  {
+    "key": "levelo",
+    "name": "levélo",
+    "color": "#cf4517",
+    "initial": "Lé",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["levelo"] },
+    "app": { "link": "https://levelo.ampmetropole.fr/fr/", "appStoreId": 6444705742, "googlePlayId": "io.birota.levelo" },
+    "rental": { "schemes": ["levelo"], "hosts": [], "note": "levélo is the e-bike share of the Métropole d'Aix-Marseille-Provence in Marseille, docked at stations, on Fifteen's system with an app of its own. Its feed (GBFS 3.0, gbfs.omega.fifteen.eu, under the ODbL) lists each bike with its station and links both to the app, levelo://app and an id; without the app, its store page opens. A bike at no station is at a depot or lost, and is left out. Its orange is its icon's own (4.6 to 1)." }
+  },
+  {
+    "key": "bizi",
+    "name": "Bizi",
+    "color": "#517c78",
+    "initial": "Bz",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["bizi_es"] },
+    "app": { "link": "https://bizi.zaragoza.es/es", "appStoreId": 6738285943, "googlePlayId": "com.lyft.android.zaragozaapp" },
+    "rental": { "schemes": [], "hosts": [], "note": "Bizi is Zaragoza's docked bike share, the city's, on PBSC's system with an app of its own since January 2025; bizizaragoza.com is the old share's site. Its feed (GBFS 3.0, zaragoza.publicbikesystem.net) lists no bike and links no station: Open in opens the app's store page. Its green is its icon's own (4.6 to 1)." }
+  },
+  {
+    "key": "aar_bike",
+    "name": "AAR Bike",
+    "color": "#026634",
+    "initial": "AA",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["aar_bike"] },
+    "app": { "link": "https://aarbike.com.tr/", "appStoreId": 1572371833, "googlePlayId": "com.linkago.mediaport.aos.aos" },
+    "rental": { "schemes": [], "hosts": [], "note": "AAR Bike is Konya's docked bike share, on Linka's locks and system. Its feed (GBFS 2.3, app.linkalock.com) links no bike and no station: Open in opens the app's store page. Its stations alone are read (listsDockedBikes): its list of bikes gives the docked ones no position, and has several hundred more at no station, some of them in other Turkish towns, which are left out, as the share rents from its stations. Its green is its icon's own (7.1 to 1)." }
+  },
+  {
+    "key": "bilbaobizi",
+    "name": "Bilbaobizi",
+    "color": "#df2a25",
+    "initial": "Bo",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["bilbaobizi"] },
+    "app": { "link": "https://apps.apple.com/es/app/id6740924588", "appStoreId": 6740924588, "googlePlayId": "com.lyft.android.bilbaoapp" },
+    "rental": { "schemes": [], "hosts": [], "note": "Bilbaobizi is the city of Bilbao's docked e-bike share, on PBSC's system with an app of its own; Bizkaibizi, the province's, is nextbike's. Its feed (GBFS 3.0, bilbao.publicbikesystem.net) lists no bike and links no station: Open in opens the app's store page. The city's pages on it refuse automated reads (23 December 2026) and bilbaobizi.eus's certificate has run out, so its link is its App Store page. Its red is its icon's own (4.6 to 1)." }
+  },
+  {
+    "key": "kolumbus",
+    "name": "Kolumbus Bysykkel",
+    "color": "#2c853e",
+    "initial": "Ko",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["kolumbus"] },
+    "app": { "link": "https://www.kolumbus.no/reise/sykkel-oversikt/bysykkelen/", "appStoreId": 565091833, "googlePlayId": "Kolumbus.Sanntid.Android" },
+    "rental": { "schemes": [], "hosts": [], "note": "Kolumbus, Rogaland's public transport company, rents its docked e-bikes (Bysykkelen) around Stavanger in its own app. Its feed (GBFS 3.0, Entur's kolumbusbysykkel, under the NLOD) counts the bikes at each station and links none: Open in opens the app's store page. Its green, #3cb454 on its site, is darkened to read under white initials (4.6 to 1)." }
   }
 ]

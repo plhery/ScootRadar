@@ -1057,6 +1057,145 @@
       "bikesOnly": true
     },
     {
+      "id": "kolumbus_no_stavanger",
+      "country": "NO",
+      "provider": "kolumbus",
+      "city": "Stavanger",
+      "timeZone": "Europe/Oslo",
+      "center": [
+        58.9701,
+        5.7315
+      ],
+      "bounds": {
+        "south": 58.4319,
+        "north": 59.0278,
+        "west": 5.5495,
+        "east": 6.0274
+      },
+      "areas": [
+        {
+          "city": "Stavanger",
+          "center": [
+            58.9701,
+            5.7315
+          ],
+          "bounds": {
+            "south": 58.8855,
+            "north": 59.0042,
+            "west": 5.6012,
+            "east": 5.7742
+          }
+        },
+        {
+          "city": "Stavanger",
+          "center": [
+            58.9701,
+            5.7315
+          ],
+          "bounds": {
+            "south": 58.8367,
+            "north": 58.9611,
+            "west": 5.5571,
+            "east": 5.7034
+          }
+        },
+        {
+          "city": "Stavanger",
+          "center": [
+            58.9701,
+            5.7315
+          ],
+          "bounds": {
+            "south": 58.9724,
+            "north": 59.0278,
+            "west": 5.5998,
+            "east": 5.664
+          }
+        },
+        {
+          "city": "Sandnes",
+          "center": [
+            58.8523,
+            5.7366
+          ],
+          "bounds": {
+            "south": 58.8081,
+            "north": 58.935,
+            "west": 5.6524,
+            "east": 5.8563
+          }
+        },
+        {
+          "city": "Hå",
+          "center": [
+            58.6157,
+            5.6453
+          ],
+          "bounds": {
+            "south": 58.4981,
+            "north": 58.704,
+            "west": 5.5495,
+            "east": 5.8157
+          }
+        },
+        {
+          "city": "Bryne",
+          "center": [
+            58.73931,
+            5.6302
+          ],
+          "bounds": {
+            "south": 58.7673,
+            "north": 58.7912,
+            "west": 5.6202,
+            "east": 5.714
+          }
+        },
+        {
+          "city": "Bryne",
+          "center": [
+            58.73931,
+            5.6302
+          ],
+          "bounds": {
+            "south": 58.7137,
+            "north": 58.7839,
+            "west": 5.6136,
+            "east": 5.734
+          }
+        },
+        {
+          "city": "Egersund",
+          "center": [
+            58.4527,
+            5.9998
+          ],
+          "bounds": {
+            "south": 58.4319,
+            "north": 58.4697,
+            "west": 5.9566,
+            "east": 6.0274
+          }
+        },
+        {
+          "city": "Ålgård",
+          "center": [
+            58.74605,
+            5.91758
+          ],
+          "bounds": {
+            "south": 58.7604,
+            "north": 58.7789,
+            "west": 5.8223,
+            "east": 5.8732
+          }
+        }
+      ],
+      "discoveryUrl": "https://api.entur.io/mobility/v2/gbfs/v3/kolumbusbysykkel/gbfs",
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
       "id": "lime_no_app_bergen",
       "provider": "lime",
       "city": "Bergen",

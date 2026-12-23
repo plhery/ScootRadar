@@ -112,6 +112,11 @@ const PROVIDER_DEFINITIONS = {
   whitebikes: { name: "WhiteBikes", color: "#020203", initial: "Wb", site: "https://whitebikes.info/", bikesOnly: true },
   trondheim_bysykkel: { name: "Trondheim Bysykkel", color: "#e02244", initial: "TB", app: { link: "https://trondheimbysykkel.no/", appStoreId: 1369123147 }, bikesOnly: true },
   cyclocity_vilnius: { name: "Cyclocity", color: "#be0000", initial: "Cy", app: { link: "https://www.cyclocity.lt/", appStoreId: 1414197331 }, bikesOnly: true },
+  levelo: { name: "levélo", color: "#cf4517", initial: "Lé", app: { link: "https://levelo.ampmetropole.fr/fr/", appStoreId: 6444705742 }, bikesOnly: true },
+  bizi: { name: "Bizi", color: "#517c78", initial: "Bz", app: { link: "https://bizi.zaragoza.es/es", appStoreId: 6738285943 }, bikesOnly: true },
+  aar_bike: { name: "AAR Bike", color: "#026634", initial: "AA", app: { link: "https://aarbike.com.tr/", appStoreId: 1572371833 }, bikesOnly: true },
+  bilbaobizi: { name: "Bilbaobizi", color: "#df2a25", initial: "Bo", app: { link: "https://apps.apple.com/es/app/id6740924588", appStoreId: 6740924588 }, bikesOnly: true },
+  kolumbus: { name: "Kolumbus Bysykkel", color: "#2c853e", initial: "Ko", app: { link: "https://www.kolumbus.no/reise/sykkel-oversikt/bysykkelen/", appStoreId: 565091833 }, bikesOnly: true },
 } as const;
 
 export type ProviderKey = keyof typeof PROVIDER_DEFINITIONS;
@@ -147,6 +152,7 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   ba_ecobici: {"prefixes":["ba_ecobici"]},
   lastenvelo: {"prefixes":["lastenvelo"]},
   whitebikes: {"prefixes":["whitebikes"]},
+  bilbaobizi: {"prefixes":["bilbaobizi"]},
   publibike: {"exact":["velospot"],"prefixes":["publibike"]},
   bolt_hopp: {"prefixes":["bolt_hopp"]},
   xingxing: {"prefixes":["xingxing_"]},
@@ -161,6 +167,8 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   stadtrad_hamburg: {"prefixes":["stadtrad"]},
   cooltra: {"prefixes":["cooltra_"]},
   lundahoj: {"prefixes":["lundahoj"]},
+  aar_bike: {"prefixes":["aar_bike"]},
+  kolumbus: {"prefixes":["kolumbus"]},
   elerent: {"prefixes":["elerent"]},
   whoosh: {"prefixes":["whoosh_"]},
   alpaca: {"prefixes":["alpaca_"]},
@@ -171,6 +179,7 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   carvelo: {"prefixes":["carvelo"]},
   bleeper: {"prefixes":["bleeper"]},
   esel: {"prefixes":["esel_de"]},
+  bizi: {"prefixes":["bizi_es"]},
   naolib: {"prefixes":["naolib"]},
   zippy: {"prefixes":["zippy_"]},
   binbin: {"prefixes":["binbin"]},
@@ -188,6 +197,7 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   check: {"prefixes":["check_"]},
   lovelo: {"prefixes":["lovelo"]},
   bcycle: {"prefixes":["bcycle"]},
+  levelo: {"prefixes":["levelo"]},
   beryl: {"prefixes":["beryl"]},
   hoppy: {"prefixes":["hoppy"]},
   saham: {"prefixes":["saham"]},
@@ -585,4 +595,28 @@ export const RENTAL_LINK_POLICIES: Record<string, RentalLinkPolicy> = {
   // api.cyclocity.fr/contracts/vilnius) lists no bike and links no station, so Open in opens the app's store page. Its
   // red is its icon's own (6.6 to 1).
   cyclocity_vilnius: { schemes: [], httpsHosts: [] },
+  // levélo is the e-bike share of the Métropole d'Aix-Marseille-Provence in Marseille, docked at stations, on Fifteen's
+  // system with an app of its own. Its feed (GBFS 3.0, gbfs.omega.fifteen.eu, under the ODbL) lists each bike with its
+  // station and links both to the app, levelo://app and an id; without the app, its store page opens. A bike at no
+  // station is at a depot or lost, and is left out. Its orange is its icon's own (4.6 to 1).
+  levelo: { schemes: ["levelo"], httpsHosts: [] },
+  // Bizi is Zaragoza's docked bike share, the city's, on PBSC's system with an app of its own since January 2025;
+  // bizizaragoza.com is the old share's site. Its feed (GBFS 3.0, zaragoza.publicbikesystem.net) lists no bike and
+  // links no station: Open in opens the app's store page. Its green is its icon's own (4.6 to 1).
+  bizi: { schemes: [], httpsHosts: [] },
+  // AAR Bike is Konya's docked bike share, on Linka's locks and system. Its feed (GBFS 2.3, app.linkalock.com) links no
+  // bike and no station: Open in opens the app's store page. Its stations alone are read (listsDockedBikes): its list
+  // of bikes gives the docked ones no position, and has several hundred more at no station, some of them in other
+  // Turkish towns, which are left out, as the share rents from its stations. Its green is its icon's own (7.1 to 1).
+  aar_bike: { schemes: [], httpsHosts: [] },
+  // Bilbaobizi is the city of Bilbao's docked e-bike share, on PBSC's system with an app of its own; Bizkaibizi, the
+  // province's, is nextbike's. Its feed (GBFS 3.0, bilbao.publicbikesystem.net) lists no bike and links no station:
+  // Open in opens the app's store page. The city's pages on it refuse automated reads (23 December 2026) and
+  // bilbaobizi.eus's certificate has run out, so its link is its App Store page. Its red is its icon's own (4.6 to 1).
+  bilbaobizi: { schemes: [], httpsHosts: [] },
+  // Kolumbus, Rogaland's public transport company, rents its docked e-bikes (Bysykkelen) around Stavanger in its own
+  // app. Its feed (GBFS 3.0, Entur's kolumbusbysykkel, under the NLOD) counts the bikes at each station and links none:
+  // Open in opens the app's store page. Its green, #3cb454 on its site, is darkened to read under white initials (4.6
+  // to 1).
+  kolumbus: { schemes: [], httpsHosts: [] },
 };

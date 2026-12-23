@@ -63,6 +63,7 @@ describe('the address formats', () => {
     expect(townLine('BH', { town: 'Manama', postcode: '0319', region: region('Capital') })).toBe('Manama');
     expect(townLine('JP', { town: 'Chiyoda-ku', postcode: '100-8798', region: region('Tokyo') })).toBe('Chiyoda-ku, Tokyo 100-8798');
     expect(townLine('BR', { town: 'São Paulo', postcode: '01310-100', region: region('SP') })).toBe('São Paulo, SP 01310-100');
+    expect(townLine('AR', { town: 'Buenos Aires', postcode: 'C1043AAZ', region: region('') })).toBe('C1043AAZ Buenos Aires');
     expect(townLine('CL', { town: 'Santiago', postcode: '8340457', region: region('') })).toBe('8340457 Santiago');
     expect(townLine('CO', { town: 'Medellín', postcode: '050021', region: region('Antioquia') })).toBe('Medellín, Antioquia, 050021');
     expect(townLine('MX', { town: 'Monterrey', postcode: '64000', region: region('Nuevo León') })).toBe('64000 Monterrey, Nuevo León');

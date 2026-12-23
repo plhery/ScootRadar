@@ -288,8 +288,8 @@ does not imply endorsement.
 
 The app also reads 32 reviewed public GBFS feeds of scooters from Dott, Bird,
 Lime, Voi, Pony and Naolib Micromob' across 58 French towns or operating areas.
-The same catalog holds 23 entries of bikes alone, which add 19 towns: 17 GBFS
-feeds (Vélib', Vélo'v, VélôToulouse, V'lille, nextbike's three, and ten of
+The same catalog holds 24 entries of bikes alone, which add 19 towns: 18 GBFS
+feeds (Vélib', Vélo'v, VélôToulouse, V'lille, levélo, nextbike's three, and ten of
 Dott's, Lime's, Pony's and Voi's read for their bikes alone), 5 areas of
 Lime's rider map ([the bikes plan](docs/bikes-catalog-plan.md)) and Le Vélo
 par TBM's stations in Bordeaux. Le Vélo has no GBFS feed readable without a
@@ -3219,3 +3219,29 @@ e-bikes (`bleeper-active.rideatom.com`) and Moby's e-bikes
 [Moby Bikes](https://data.gov.ie/dataset/moby-bikes)), which the map's credits
 name. See [the bikes plan](docs/bikes-catalog-plan.md), "Then: StadtRAD Hamburg
 and the first wave of brands".
+
+## Argentina
+
+The reviewed catalog lives in `data/argentine-scooter-feeds.json`: one feed of
+bikes alone, with no scooter, BA Ecobici's in Buenos Aires
+(`ba_ecobici_ar_buenos_aires`), on the map since 23 December 2026. See the next
+section for its feed and its licence.
+
+## The large bike shares of December 2026
+
+On 23 December 2026 the user had the bike shares of 400 bikes or more that the
+map lacked added (Desk [812]). Each is a docked share's own public feed, read
+with no key; one that refuses is left out. "None stated" means that neither the
+feed nor the share's or its town's pages give a licence for it: the share is
+named as the source, and its feed is taken out if it asks. See
+[the bikes plan](docs/bikes-catalog-plan.md), "Then: the large shares of Desk
+[812]", for what each lists. The Brazilian four are under [Brazil](#brazil).
+
+| Share | Feed | Licence |
+| --- | --- | --- |
+| levélo, Marseille | `gbfs.omega.fifteen.eu` (Fifteen), GBFS 3.0 | [ODbL](https://opendatacommons.org/licenses/odbl/), the Métropole d'Aix-Marseille-Provence on [transport.data.gouv.fr](https://transport.data.gouv.fr/datasets/velos-a-assistance-electrique-en-libre-service-levelo-sur-marseille); credited and linked |
+| BA Ecobici, Buenos Aires | `buenosaires.publicbikesystem.net` (PBSC), GBFS 3.0 | [CC BY 2.5 AR](https://creativecommons.org/licenses/by/2.5/ar/) on the city's [open data portal](https://data.buenosaires.gob.ar/dataset/api-transporte-publico), which offers the same data through its own API with a key; the feed read here states none. The city's Secretaría de Transporte is credited and linked |
+| Bizi, Zaragoza | `zaragoza.publicbikesystem.net` (PBSC), GBFS 3.0 | None stated; the city, which opens its [list of the stations](https://datos.gob.es/es/catalogo/l01502973-estaciones-bizi) on condition of being named, is |
+| AAR Bike, Konya | `app.linkalock.com` (Linka), GBFS 2.3 | None stated |
+| Bilbaobizi, Bilbao | `bilbao.publicbikesystem.net` (PBSC), GBFS 3.0 | None stated; the city is named |
+| Kolumbus Bysykkel, around Stavanger | Entur's `kolumbusbysykkel`, GBFS 3.0 | [NLOD 2.0](https://data.norge.no/nlod/en/2.0), as [Norway's other feeds](#belgium-norway-and-the-united-kingdom) |

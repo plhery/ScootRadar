@@ -1388,6 +1388,12 @@ groups. YouBike and the 121 smaller shares stay out. Only public feeds that need
 | Bike Itaú Porto Alegre (`bike_itau_br_porto_alegre`) | 637 (82 e-bikes) at 90 | `portoalegre` | none stated |
 | Tembici Curitiba (`tembici_br_curitiba`) | 552 (338 e-bikes) at 50 | `curitiba` | none stated |
 | Tembici Brasília (`tembici_br_brasilia`) | 459 (76 e-bikes) at 70 | `brasilia` | none stated |
+| levélo, Marseille (`levelo_fr_marseille`) | 1,787 e-bikes at 230, 226 renting | `https://gbfs.omega.fifteen.eu/gbfs/3.0/marseille/en/gbfs.json` | ODbL |
+| BA Ecobici, Buenos Aires (`ba_ecobici_ar_buenos_aires`) | 2,045 at 391 | PBSC's `buenosaires` | CC BY 2.5 AR, by the city's portal |
+| Bizi, Zaragoza (`bizi_es_zaragoza`) | 1,261 e-bikes at 276 | PBSC's `zaragoza` | none stated |
+| AAR Bike, Konya (`aar_bike_tr_konya`) | 664 at 118 | `https://app.linkalock.com/api/gbfs/D2uRLGw8vBa2FJxa8/gbfs.json` | none stated |
+| Bilbaobizi, Bilbao (`bilbaobizi_es_bilbao`) | 1,109 e-bikes at 67 | PBSC's `bilbao` | none stated |
+| Kolumbus Bysykkel, Stavanger (`kolumbus_no_stavanger`) | 1,098 e-bikes at 252, 238 renting | `https://api.entur.io/mobility/v2/gbfs/v3/kolumbusbysykkel/gbfs` | NLOD |
 
 - **The Brazilian four** (GBFS 3.0, `https://<feed>.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json`, PBSC, read on 23
   December about 15:14 UTC, every station renting) are beside JET's and Whoosh's scooters. Bike Itaú's pages of Recife
@@ -1395,6 +1401,17 @@ groups. YouBike and the 121 smaller shares stay out. Only public feeds that need
   tembici., Bogotá's app. Tembici's link is its own site now, which leads to each town's, where it was Colombia's. The
   stations link no app, so Open in opens the store page or the app's front page. Each box is its stations' spread plus
   about 500 m.
+- **The next six**, read on 23 December about 15:57 UTC, went on together, five of them new brands. levélo's feed lists
+  each bike with its station (`bikeStations`), its charge and a link to the app; bikes at no station, in depots or lost,
+  are left out (`stationedBikesOnly`). The other five are read by their stations' counts (`dockedBikes`). AAR Bike's
+  list of bikes repeats the docked ones without a position and has 775 more at no station, some in other Turkish towns,
+  so it is not read (`listsDockedBikes`); its test station in İstanbul is outside the box. Bilbao's city pages refuse
+  automated reads, so Bilbaobizi's link is its App Store page.
+- **Argentina** comes into data/countries.json with BA Ecobici's feed, a country of bikes alone as Luxembourg. Its
+  brand was in both apps already.
+- **Kolumbus Bysykkel** has areas around Stavanger, Sandnes, Bryne, Ålgård, Egersund and the municipality of Hå. Its
+  stations in Sola and Randaberg count in Stavanger and Klepp's in Bryne, as the scooters there do. Left out: 10
+  stations with 23 bikes in Haugesund and on Karmøy, 50 km north, where the map has no town.
 
 ## Decisions for the user
 

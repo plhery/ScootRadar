@@ -1,0 +1,26 @@
+{
+  "verifiedOn": "2026-12-23",
+  "catalogSource": "https://github.com/MobilityData/gbfs/blob/master/systems.csv",
+  "systems": [
+    {
+      "id": "ba_ecobici_ar_buenos_aires",
+      "country": "AR",
+      "provider": "ba_ecobici",
+      "city": "Buenos Aires",
+      "timeZone": "America/Argentina/Buenos_Aires",
+      "center": [
+        -34.602,
+        -58.4418
+      ],
+      "bounds": {
+        "south": -34.6923,
+        "north": -34.5322,
+        "west": -58.5326,
+        "east": -58.3509
+      },
+      "discoveryUrl": "https://buenosaires.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json",
+      "bikesOnly": true,
+      "dockedBikes": true
+    }
+  ]
+}

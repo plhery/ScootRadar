@@ -95,6 +95,7 @@ describe('the countries of data/countries.json', () => {
       'CA: Bird, Neuron',
       'CH: MobiData BW shared bike data',
       'FR: Bordeaux Métropole open data · Licence Ouverte',
+      "FR: levélo, Métropole d'Aix-Marseille-Provence · ODbL",
       'DE: MobiData BW e-scooter data', 'CH/DE: MobiData BW · dl-de/by-2-0, modified', 'Voi Technology Germany GmbH via NRW.Mobidrom, CC BY-SA 4.0, modified',
       'DE: StadtRAD stations, Freie und Hansestadt Hamburg, Behörde für Verkehr und Mobilitätswende (BVM)', 'DE: StadtRAD stations · dl-de/by-2-0, modified',
       'CH/DE: MobiData BW cargo bike data', 'DE: esel.ac Bikesharing e. V.', 'DE: esel.ac Bikesharing e. V. · CC BY 4.0, modified',
