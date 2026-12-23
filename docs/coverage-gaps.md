@@ -2102,6 +2102,15 @@ hold none but paused feeds, and can end the same way.
   left there on 22 December, and its guide says not to count on it. If Bird's
   feed is empty, say that nobody rents there; if the scooters are back, say so.
   The guides of towns without an operator stay.
+- **30 December 2026:** New Year's Eve, on which Bolt has rented no scooter in
+  whole countries: Poland from 22:00 to 08:00 in 2024
+  ([Wrocław](https://www.wroclaw.pl/dla-mieszkanca/hulajnogi-bolt-ponownie-wylaczone-w-sylwestra-dla-bezpieczenstwa-ruchu))
+  and Estonia from 21:00 to 08:00 in 2025
+  ([ERR, 23 December 2025](https://www.err.ee/1609893622/bolt-peatab-aastavahetusel-autode-ja-kergliikurite-rentimise)).
+  No notice for 2026 was found on 23 December. Look again, for Voi, Dott and
+  Lime too, and for a Brussels order (last year's was signed on 19 December).
+  Bolt's scooters in those countries falling to none that evening is then no
+  outage.
 - **31 December 2026:** the seven guides that say Bolt still rents in Brussels
   until the 30th say that no shared scooter does: `trottinette-electrique-bruxelles`,
   `deelstep-brussel`, `e-scooters-brussels`, `louer-trottinette-electrique`,
@@ -2724,9 +2733,16 @@ hold none but paused feeds, and can end the same way.
   where its feed lists it. "None for three days" had missed them, and so did
   the "feed empty" alert until 23 December, which now counts a stray or two as
   none ([Empty feeds](OBSERVABILITY.md#empty-feeds)).
-- **26 December 2026:** Voi Knarvik (`voi_no_app_412`), 81 scooters on the
-  morning of 21 December and one or none since noon: pause it from the 22nd if it
-  still has no more.
+- **26 December 2026:** three Voi towns taken in a few days before Christmas,
+  with no notice from Voi or the town: pause each from its first whole day with
+  no more than a stray, if it still lists no more. Knarvik (`voi_no_app_412`), 81
+  scooters on the morning of 21 December and one or none since noon, from the
+  22nd; Askøy (`voi_no_app_411`), 87 on the morning of 22 December and one or
+  none since that afternoon, from the 23rd; Turku (`voi_fi_app_122`), 1,289 on 15
+  December, taken in by steps to 68 on the 22nd and one or none since the morning
+  of the 23rd, from the 24th. In November 2024 the city was turning down Voi's
+  request to rent there through the winter
+  ([Yle, 22 November 2024](https://yle.fi/a/74-20126501)).
 - **4 January 2027:** two feeds empty for ten days without a winter around
   them, each its town's only scooters: BinBin in Pristina
   (`binbin_xk_pristina`, 49 until 11 December, none since the 13th, while its
