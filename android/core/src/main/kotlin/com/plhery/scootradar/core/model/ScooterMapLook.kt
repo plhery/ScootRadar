@@ -2,6 +2,7 @@ package com.plhery.scootradar.core.model
 
 import com.plhery.scootradar.core.generated.ScooterProvider
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.ceil
@@ -504,19 +505,24 @@ object ScooterMapLook {
     const val selectionRing: Long = 0xFF0A84FF
     private const val nearBlackInk: Long = 0xFF10131A
     private const val nearBlackOnDark: Long = 0xFFF2F2F7
-    private val nearBlack: Set<ScooterProvider> = setOf(ScooterProvider.Bird, ScooterProvider.Swing)
+
+    /** What each brand's colour is drawn as on a dark map, worked out once: [dotColor] runs for every dot. */
+    private val inTheDark = ConcurrentHashMap<Long, Long>()
 
     /** The system's grey, the same on a light and on a dark map. */
     const val systemGray: Long = 0xFF8E8E93
     const val white: Long = 0xFFFFFFFF
 
     /**
-     * The provider's colour. Bird's and Swing's near black cannot be seen on a dark map or on a satellite
-     * picture: there it is drawn almost white.
+     * The provider's colour. The near black of Bird, Swing, JOLT and Check, and of any brand the live catalog
+     * brings later, cannot be seen on a dark map or on a satellite picture: there it is drawn almost white.
      */
     fun dotColor(provider: ScooterProvider?, isDark: Boolean): Long {
         if (provider == null) return systemGray
-        return if (provider in nearBlack && isDark) nearBlackOnDark else provider.color
+        if (!isDark) return provider.color
+        return inTheDark.getOrPut(provider.color) {
+            if (contrastRatio(between = provider.color, and = darkGround) < 1.5) nearBlackOnDark else provider.color
+        }
     }
 
     /**

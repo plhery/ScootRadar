@@ -617,8 +617,8 @@ class ScooterMapLookTest {
     }
 
     @Test
-    fun birdAndSwingAreDrawnAlmostWhiteOnADarkMap() {
-        val nearBlack = listOf(ScooterProvider.Bird, ScooterProvider.Swing)
+    fun aBrandAsDarkAsTheGroundIsDrawnAlmostWhiteOnADarkMap() {
+        val nearBlack = listOf(ScooterProvider.Bird, ScooterProvider.Swing, ScooterProvider.Jolt, ScooterProvider.Check)
         for (provider in nearBlack) {
             assertEquals(provider.color, ScooterMapLook.dotColor(provider, isDark = false))
             assertTrue(
@@ -629,9 +629,13 @@ class ScooterMapLookTest {
                 ) >= 10,
             )
         }
-        // The others keep their colour in both appearances.
-        for (provider in ScooterProvider.entries.filter { it !in nearBlack }) {
-            assertEquals(provider.color, ScooterMapLook.dotColor(provider, isDark = true))
+        // The others keep their colour in both appearances, and each can be told from the dark ground: Bird's own
+        // black would be 1.2 to 1, and Villo's navy is 1.5.
+        for (provider in ScooterProvider.entries) {
+            val dot = ScooterMapLook.dotColor(provider, isDark = true)
+            if (provider !in nearBlack) assertEquals(provider.color, dot)
+            val contrast = ScooterMapLook.contrastRatio(between = dot, and = ScooterMapLook.darkGround)
+            assertTrue("${provider.displayName}: $contrast", contrast >= 1.5)
         }
     }
 
