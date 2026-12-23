@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { VEHICLE_MAX_AGE_MS } from '../src/lib/dataFreshness';
+import { StatusTimestampError } from '../src/lib/feedValidation';
 import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterFeeds';
 import type { FeedSnapshot } from '../src/lib/scooterSnapshots';
 import type { Vehicle } from '../src/lib/types';
@@ -67,7 +68,7 @@ describe('mergeAppMap', () => {
 });
 
 describe('collectFromAppMap', () => {
-  const fresh = (): SwissAppMapState => ({ national: new Map(), failingSince: new Map() });
+  const fresh = (): SwissAppMapState => ({ national: new Map(), failingSince: new Map(), nationalFailingSince: new Map() });
   const national = (vehicles: Vehicle[], observedAt = 1_000): SourceVehicles => ({ observedAt, stale: false, vehicles });
   const app = (vehicles: Vehicle[], observedAt = 9_000): SourceVehicles => ({ observedAt, stale: false, vehicles });
 
@@ -122,10 +123,33 @@ describe('collectFromAppMap', () => {
     expect(await prices(async () => national([official('n1', 47.37, 8.54, 48)]))).toEqual([chf(48), undefined]);
     expect(await prices(async () => { throw new Error('HTTP 502'); })).toEqual([chf(48), undefined]);
   });
+
+  it('says once in the log that the national feed fails, stands still or lists nothing, and once that it is back', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    const lines = () => [warn, log].flatMap(spy => spy.mock.calls.splice(0).map(([line]) => JSON.parse(line as string)));
+    const current = fresh();
+    let now = 0;
+    const read = (feed: () => Promise<SourceVehicles>) =>
+      collectFromAppMap('national:voiscooters.com', feed, async () => app([scooter('a', 47.37, 8.54)]), { current, now: () => now });
+    const answer = async () => national([official('n1', 47.37, 8.54)]);
+    await read(answer);
+    expect(lines()).toEqual([]);
+    await read(async () => { throw new StatusTimestampError(1_200); });
+    expect(lines()).toEqual([{ event: 'swiss_national_feed_failed', feed: 'national:voiscooters.com',
+      error: 'Status timestamp is missing or out of date', statusAgeSeconds: 1_200 }]);
+    now = 90_000;
+    await read(async () => { throw new Error('HTTP 502'); });
+    expect(lines()).toEqual([]);
+    await read(answer);
+    expect(lines()).toEqual([{ event: 'swiss_national_feed_back', feed: 'national:voiscooters.com', failedSeconds: 90 }]);
+    await read(async () => national([]));
+    expect(lines()).toEqual([{ event: 'swiss_national_feed_failed', feed: 'national:voiscooters.com', error: 'No vehicles listed' }]);
+  });
 });
 
 describe('a national feed that stands still for hours', () => {
-  const fresh = (): SwissAppMapState => ({ national: new Map(), failingSince: new Map() });
+  const fresh = (): SwissAppMapState => ({ national: new Map(), failingSince: new Map(), nationalFailingSince: new Map() });
   const dott = (id: string, lat: number, lng: number, extra: Partial<Vehicle> = {}) =>
     scooter(id, lat, lng, { provider: 'dott', vehicle_id: `dott_st-gallen:${id}`, ...extra });
   const listed = (id: string, lat: number, lng: number) => ({ ...official(id, lat, lng, 39), provider: 'dott' as const, battery: 95 });
@@ -181,8 +205,9 @@ describe('a national feed that stands still for hours', () => {
     const back = await collectFromAppMap(ID, async () => ({ observedAt: 1_000, stale: false, vehicles: [{ ...listed('N', 47.42, 9.37), pricing: chf(45) }] }),
       rider, { current, recordOf });
     expect(back.vehicles.map(vehicle => vehicle.pricing)).toEqual([chf(45), chf(45)]);
-    // Without a record either, there is nothing to say.
-    expect((await collectFromAppMap(ID, late, rider, { current: fresh() })).vehicles[0].pricing).toBeUndefined();
+    // Without a record either, they have the price listed for the system.
+    expect((await collectFromAppMap(ID, late, rider, { current: fresh(), now: () => Date.parse('2026-12-23T12:00:00Z') })).vehicles[0].pricing)
+      .toEqual({ ...chf(45), unlock_fee_minor_units: 120, listed_on: '2026-12-23' });
   });
 });
 

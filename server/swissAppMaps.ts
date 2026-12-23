@@ -1,6 +1,7 @@
 import type { ProviderKey } from '../src/generated/providers';
 import { VEHICLE_MAX_AGE_MS } from '../src/lib/dataFreshness';
 import { standbyNationalFeed } from '../src/lib/feedCoverage';
+import { statusAge } from '../src/lib/feedValidation';
 import { boundsCenter, haversineM, pairWithin } from '../src/lib/geo';
 import { withListedPricing } from '../src/lib/listedPrices';
 import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
@@ -160,8 +161,29 @@ export interface SwissAppMapState {
   national: Map<string, NationalList>;
   /** Since when each rider map fails. */
   failingSince: Map<string, number>;
+  /** Since when each national feed fails, is refused for its age or lists nothing. */
+  nationalFailingSince: Map<string, number>;
 }
-const state: SwissAppMapState = { national: new Map(), failingSince: new Map() };
+const state: SwissAppMapState = { national: new Map(), failingSince: new Map(), nationalFailingSince: new Map() };
+
+const errorText = (error: unknown) => (error instanceof Error ? error.message : String(error)).slice(0, 300);
+
+/**
+ * One line in the log as a national feed stops answering, stands still or lists nothing, and one as it is back: the
+ * rider map covers for it, so nothing else says so. On 22 December 2026 Voi's stood still from 17:20 UTC and Dott's
+ * St. Gallen from 19:28, and 2,900 scooters lost their price with nothing in the log.
+ */
+function logNational(id: string, current: SwissAppMapState, at: number, failure?: unknown): void {
+  const since = current.nationalFailingSince.get(id);
+  if (failure === undefined) {
+    if (since === undefined) return;
+    current.nationalFailingSince.delete(id);
+    console.log(JSON.stringify({ event: 'swiss_national_feed_back', feed: id, failedSeconds: Math.round((at - since) / 1000) }));
+  } else if (since === undefined) {
+    current.nationalFailingSince.set(id, at);
+    console.warn(JSON.stringify({ event: 'swiss_national_feed_failed', feed: id, error: errorText(failure), ...statusAge(failure) }));
+  }
+}
 
 const byId = (vehicles: readonly Vehicle[]) =>
   new Map(vehicles.flatMap(vehicle => vehicle.vehicle_id === null ? [] : [[vehicle.vehicle_id, vehicle] as const]));
@@ -192,18 +214,18 @@ export async function collectFromAppMap(id: string, national: () => Promise<Sour
     now?: () => number; current?: SwissAppMapState; graceMs?: number; recordOf?: (id: string) => FeedSnapshot | undefined } = {}): Promise<SourceVehicles> {
   const official = national().then(result => {
     if (result.vehicles.length) current.national.set(id, { vehicles: result.vehicles });
+    logNational(id, current, now(), result.vehicles.length ? undefined : 'No vehicles listed');
     return result;
   });
   // Its failure is that of the collection only when the rider map fails too.
-  official.catch(() => undefined);
+  official.catch(error => { logNational(id, current, now(), error); });
   let own: SourceVehicles;
   try {
     own = await app();
   } catch (error) {
     const since = current.failingSince.get(id) ?? now();
     current.failingSince.set(id, since);
-    console.warn(JSON.stringify({ event: 'swiss_app_map_failed', feed: id,
-      error: (error instanceof Error ? error.message : String(error)).slice(0, 300) }));
+    console.warn(JSON.stringify({ event: 'swiss_app_map_failed', feed: id, error: errorText(error) }));
     if (now() - since >= FAILURE_REPORT_MS) reportError(`swiss-app-map:${id}`, error);
     return official.catch(() => { throw error; });
   }

@@ -157,7 +157,7 @@ describe('Dott collection', () => {
       dottAppRegion: 'zurich', bounds: zurich };
     const result = await collectFromAppMap('switzerland:dott_zurich',
       async () => ({ observedAt: 1_000, stale: false, vehicles: [nationalScooter, nationalBike] }), () => collectDottRegion(system),
-      { current: { national: new Map(), failingSince: new Map() } });
+      { current: { national: new Map(), failingSince: new Map(), nationalFailingSince: new Map() } });
     const app = (id: string, lat: number, lng: number) => ({ provider: 'dott', vehicle_id: `dott_zurich:${id}`, lat, lng,
       battery: null, range_m: null, deep_link: null, distance_m: null });
     expect(result.vehicles).toEqual([

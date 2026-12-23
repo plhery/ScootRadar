@@ -224,14 +224,22 @@ Passes, subscriptions, discount programmes and first-ride offers are left out,
 and a fee charged on every ride, such as San Francisco's permit fee, is counted
 with the unlock fee. Where the operator gives a range a minute, as Lime does
 in New York ($0.45 to $0.50), the card gives its lowest, "from $0.45 a
-minute", with the unlock fee. As of 18 October 2026 there are prices for 14
-systems, about 14,500 scooters: PubliBike in Zürich and Biel, Hopp in Konstanz
-(from the text of its own feed, which links that price to no vehicle), Naolib
-in Nantes, Lime in New York, Lime and Spin in San Francisco, and, from the
-city's or programme's page, Lime in Colorado Springs, Lime and Spin in Durham,
-Spin in Raleigh, Fort Collins and Davis, and Bird in Windsor. Bird publishes no
-prices on its sites, and Lime only for New York and San Francisco, so most of
-their systems still show none.
+minute", with the unlock fee. Among them are PubliBike in Zürich and Biel, Hopp
+in Konstanz (from the text of its own feed, which links that price to no
+vehicle), Naolib in Nantes, Lime in New York, Lime and Spin in San Francisco,
+and, from the city's page, Lime in Colorado Springs and Raleigh, Lime and Spin in
+Durham, Spin in Fort Collins, and Bird in Windsor. Bird publishes no prices on
+its sites, and Lime only for New York and San Francisco, so most of their systems
+still show none. Read again on 23 December 2026, Raleigh's page no longer has a
+price for Spin, which has some ten scooters left there, and UC Davis's says Spin
+ended its service on 30 November: both prices were taken out.
+
+Bolt's, Voi's and Dott's Swiss prices are listed too, from the plans of their own
+feeds, for when sharedmobility.ch's copy gives none: on 22 December 2026 it stood
+still for Voi from 17:20 UTC and for Dott in St. Gallen from 19:28, and some 2,900
+scooters lost their price. Voi charges CHF 1 and 42 centimes a minute in Zürich,
+Winterthur, Bern and Frauenfeld, 39 in Basel, Biel and Illnau-Effretikon, and 39
+without an unlock fee in Schaffhausen (`bounds`), the same for its e-bikes.
 
 A listed price can also be for some days of the week only, where an operator
 charges differently on them and its feed gives one price all week: on those

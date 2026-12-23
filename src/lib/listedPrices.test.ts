@@ -131,6 +131,26 @@ describe('withListedPricing', () => {
     expect(price('bolt_zurich', 47.26, 8.6, lake)).toBe(lake);
   });
 
+  it("gives Voi's and Dott's Swiss scooters and bikes the price of their town where they came without one", () => {
+    const price = (id: string, lat: number, lng: number, kind?: string) => {
+      const pricing = withListedPricing({ id }, [{ ...scooter(lat, lng), ...(kind ? { vehicle_type: kind } : {}) }], at('2026-12-23T12:00:00Z'))[0].pricing;
+      return pricing && [pricing.currency, pricing.unlock_fee_minor_units, pricing.minute_fee_minor_units];
+    };
+    // Zürich, Winterthur, Bern and Frauenfeld at 42 centimes; Basel, Biel and Effretikon at 39; Schaffhausen without an unlock fee.
+    for (const [lat, lng] of [[47.377, 8.542], [47.5, 8.724], [46.948, 7.447], [47.556, 8.897]]) {
+      expect(price('voiscooters.com', lat, lng)).toEqual(['CHF', 100, 42]);
+      expect(price('voiscooters.com', lat, lng, 'ebike')).toEqual(['CHF', 100, 42]);
+    }
+    for (const [lat, lng] of [[47.56, 7.589], [47.137, 7.247], [47.426, 8.687]]) expect(price('voiscooters.com', lat, lng)).toEqual(['CHF', 100, 39]);
+    expect(price('voiscooters.com', 47.697, 8.634)).toEqual(['CHF', 0, 39]);
+    expect(price('dott_zurich', 47.377, 8.542)).toEqual(['CHF', 100, 41]);
+    expect(price('dott_basel', 47.56, 7.589)).toEqual(['CHF', 100, 39]);
+    expect(price('dott_st-gallen', 47.424, 9.377)).toEqual(['CHF', 120, 45]);
+    expect(price('dott_st-gallen', 47.424, 9.377, 'ebike')).toEqual(['CHF', 120, 45]);
+    expect(price('dott_rorschach', 47.478, 9.495)).toEqual(['CHF', 120, 45]);
+    expect(price('dott_romanshorn', 47.566, 9.379)).toEqual(['CHF', 150, 45]);
+  });
+
   it("gives esel.ac's bikes the price of its feed's free plan, which has no minute price to read", () => {
     const bike = { ...scooter(50.7766, 6.0834), vehicle_type: 'bike' };
     expect(withListedPricing({ id: 'esel_de_aachen' }, [bike], at('2026-12-23T12:00:00Z'))[0].pricing).toEqual({
@@ -178,8 +198,8 @@ describe('data/listed-prices.json', () => {
         // Tax comes on top where the country's prices are given before it.
         expect(entry.plus_tax, id).toBe(PRICES_BEFORE_TAX.has(system.country));
       } else {
-        // Not in a country catalog: a Swiss system from sharedmobility.ch, such as bird-zurich or bolt_zurich.
-        expect(id, `${id} is in no catalog`).toMatch(/^[a-z]+[-_][a-z-]+$/);
+        // Not in a country catalog: a Swiss system from sharedmobility.ch, such as bird-zurich, bolt_zurich or voiscooters.com.
+        expect(id, `${id} is in no catalog`).toMatch(/^[a-z]+[-_][a-z-]+$|^voiscooters\.com$/);
         expect(entry.currency).toBe('CHF');
         expect(entry.plus_tax).toBe(false);
       }

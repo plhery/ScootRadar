@@ -105,9 +105,8 @@ those not from sharedmobility.ch (see [Empty feeds](#empty-feeds)):
   Biel/Bienne. The others have none listed and name no plan (Bird's, or PubliBike's in
   Ticino, where it rents no e-scooter by the ride), a plan the feed's plans don't list,
   or one the app cannot show as an unlock fee and a minute price. Bolt's, Voi's and Dott's
-  Swiss scooters take theirs from sharedmobility.ch's feed, kept in memory alone: after a
-  restart Voi's and Dott's count here only once that feed gives positions under 15 minutes
-  old, while Bolt's have their listed one.
+  Swiss scooters take theirs from sharedmobility.ch's feed, or have their listed one until it
+  gives positions under 15 minutes old.
 - `scootradar_feed_bikes`: the bikes and e-bikes held beside the scooters, in beta since
   29 November 2026 (docs/bikes-beta.md), 0 once expired. Neither of the two above counts
   them, so "feed empty" and the panels still count scooters. A feed of bikes alone
@@ -1322,6 +1321,9 @@ Tracing is off, and no trace headers go to the operators' feeds.
   national feed (DATA_SOURCES.md) that has failed for ten minutes, at most once an hour
   for each feed (`swiss-app-map:<feed>`). The national feed alone stands meanwhile, so
   the feed neither fails nor expires; each failure is logged as `swiss_app_map_failed`.
+  The other way round, sharedmobility.ch's copy failing, standing still or listing nothing
+  while the rider map answers, goes to the log alone, as `swiss_national_feed_failed` once
+  and `swiss_national_feed_back` when it answers again (Logs, below).
 - **A rider session that needs an operator**: an error as soon as RideMovi refuses its token
   (HTTP 401 or API code 15000: "RideMovi's rider session needs an operator: its token was
   refused (code 15000); log in again"), or the session file turns missing, malformed or
@@ -1392,7 +1394,7 @@ cities alone, and a walk refused before the service is asked (too far, or too ma
 ## Logs
 
 `snapshot_feed_state` (a feed changing state), `snapshot_feed_failed`,
-`parking_feed_failed` and `swiss_app_map_failed` (with the error, and for a status
+`parking_feed_failed`, `swiss_app_map_failed` and `swiss_national_feed_failed` (with the error, and for a status
 document refused for its time its own age, `statusAgeSeconds`, which a failed feed's
 `snapshot_feed_state` carries too; `snapshot_feed_failed` for a failed Lime call names the
 account that made it, `account` (its manifest id), `lent`, true when it made the call for
