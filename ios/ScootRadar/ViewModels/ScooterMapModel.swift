@@ -1196,7 +1196,8 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
             season: scooters && unsupported.isEmpty && notYet.isEmpty
                 ? ScooterSeasonalPause.active(at: viewport.center, on: clock(), seasonOver: responseMetadata.seasonOver)
                 : nil,
-            scootersInView: unfilteredVisibleCount > 0,
+            // Bikes in view, with Both, say nothing of the scooters; every bike passes the range minimum, so all are counted.
+            scootersInView: unfilteredVisibleCount > visibleBikeProviderCounts.values.reduce(0, +),
             unsupported: everyProviderUnshown ? unsupported : [],
             notYet: everyProviderUnshown ? notYet : [],
             away: everyProviderUnshown ? awayProviders : [],
@@ -1666,6 +1667,9 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         let hiddenCount: Int? = isCountKnown ? unfilteredVisibleCount : nil
         // Filters that hide nothing are not the reason the map is empty.
         if hiddenCount == 0 { return nil }
+        // Nor, as far as can be told, is a range minimum in a town whose scooters are away for the season, which the
+        // dock says instead: none is known here whatever the apps switched off.
+        if hiddenCount == nil, allProviderCount == 0, dockNotices.contains(where: { if case .season = $0 { true } else { false } }) { return nil }
 
         var providers: [ScooterProvider] = []
         if !allProvidersSelected {

@@ -2023,6 +2023,16 @@ struct ScooterSeasonalPause: Equatable, Sendable {
     struct Active: Equatable, Hashable, Sendable {
         let city: String
         let back: Return
+        /// The box of a city that has scooters now holds the point too, as Oslo's does in Lørenskog.
+        var besideOpen = false
+
+        /// Whether it gives way once scooters are in view: one with no end to wait for, whose operator may bring them
+        /// back any day, and one beside a town that has scooters, whose they may be.
+        var givesWayToScooters: Bool {
+            if besideOpen { return true }
+            if case .month = back { return false }
+            return true
+        }
     }
 
     /// Whether it ends on no set day.
@@ -2082,8 +2092,10 @@ struct ScooterSeasonalPause: Equatable, Sendable {
         return .month(month)
     }
 
-    /// The city at that point whose scooters are away for the season. Nil outside
-    /// every city, or where one of the cities around the point has scooters now.
+    /// The city at that point, when its scooters are away for the season: of the cities whose bounds hold the point, the
+    /// one whose centre is nearest, as the breaks of the answer are. Judged by every one of them, Lørenskog's season was
+    /// not told in its centre, which Oslo's bounds hold too, and Ajax was told Pickering's. Nil outside every city, where
+    /// that one has scooters now, and in Switzerland, whose towns have no pauses (activeSeasonalPause on the web).
     /// `seasonOver` holds the feeds whose operator says their season is over.
     static func active(
         at point: GeoPoint,
@@ -2091,13 +2103,15 @@ struct ScooterSeasonalPause: Equatable, Sendable {
         among cities: [ScooterCity] = ScooterCityCatalog.cities,
         seasonOver: Set<String> = []
     ) -> Active? {
-        var found: Active?
-        for city in cities where city.bounds.contains(point) {
-            guard let back = back(city.pauses, on: date)
-                ?? (closedForSeason(city, on: date, seasonOver: seasonOver) ? .seasonOver : nil) else { return nil }
-            if found == nil { found = Active(city: city.name, back: back) }
+        let around = cities.filter { $0.bounds.contains(point) }
+        guard !around.contains(where: { $0.countryCode == "CH" }),
+              let nearest = around.min(by: { $0.center.distance(to: point) < $1.center.distance(to: point) })
+        else { return nil }
+        func season(of city: ScooterCity) -> Return? {
+            Self.back(city.pauses, on: date) ?? (closedForSeason(city, on: date, seasonOver: seasonOver) ? .seasonOver : nil)
         }
-        return found
+        guard let itsReturn = season(of: nearest) else { return nil }
+        return Active(city: nearest.name, back: itsReturn, besideOpen: around.contains { $0.id != nearest.id && season(of: $0) == nil })
     }
 
     /// Whether the city's operators have all closed its season, or are in their
@@ -3039,7 +3053,8 @@ enum ScooterDockNotice: Hashable, Identifiable, Sendable {
     /// break the season says it), providers down, truncation and parking. A pause until
     /// the streets are clear has no end to wait for: it gives way once
     /// `scootersInView`, whatever the filters hide. So does a season its
-    /// operators have closed: they say when it opens again. With Parking spots
+    /// operators have closed, as they say when it opens again, and one beside
+    /// a town that has scooters, whose they may be. With Parking spots
     /// turned off in the Filters (`showsParking` false) no bay is on the map,
     /// so nothing is said of them, as on the website (dockModel.ts, 6d9bc62c).
     static func notices(
@@ -3058,11 +3073,8 @@ enum ScooterDockNotice: Hashable, Identifiable, Sendable {
         if let curfew {
             notices.append(.curfew(curfew))
         }
-        if let season {
-            switch season.back {
-            case .clear where scootersInView, .spring where scootersInView, .seasonOver where scootersInView: break
-            default: notices.append(.season(season))
-            }
+        if let season, !(scootersInView && season.givesWayToScooters) {
+            notices.append(.season(season))
         }
         if !unsupported.isEmpty {
             notices.append(.providersUnsupported(unsupported))

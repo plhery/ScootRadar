@@ -2023,6 +2023,60 @@ extension ScooterMapModelTests {
         XCTAssertEqual(model.dockNotices, [])
     }
 
+    /// Kiruna's scooters are away from 11 November until its streets are clear.
+    private func kirunaInJanuary(_ vehicles: [Scooter]) async throws -> (ScooterMapModel, StubScooterAPI) {
+        let clock = TestClock()
+        clock.now = try XCTUnwrap(ISO8601DateFormatter().date(from: "2027-01-20T12:00:00Z"))
+        let formatter = ISO8601DateFormatter()
+        let api = StubScooterAPI(response: ScooterResponse(vehicles: vehicles, meta: ScooterResponseMetadata(
+            partial: false, failedSources: [], generatedAt: formatter.string(from: clock.now),
+            refreshAfterSeconds: 60, expiresAt: formatter.string(from: clock.now.addingTimeInterval(300))
+        )))
+        let model = makeModel(api: api, clock: clock)
+        model.updateViewport(MKCoordinateRegion(
+            center: CLLocationCoordinate2D(latitude: 67.8496, longitude: 20.3063),
+            span: MKCoordinateSpan(latitudeDelta: 0.01, longitudeDelta: 0.01)
+        ), zoom: 13)
+        let loaded = await waitUntil { await api.snapshot().calls == 1 && model.lastUpdated != nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+        return (model, api)
+    }
+
+    /// With a minimum range the server leaves the scooters under it out, so an empty answer could be the filter's doing:
+    /// the dock said "No scooters match your filters" in a town whose scooters are all away until spring.
+    func testARangeMinimumIsNotBlamedWhereTheScootersAreAwayForTheSeason() async throws {
+        let (model, api) = try await kirunaInJanuary([])
+        let season = ScooterSeasonalPause.Active(city: "Kiruna", back: .clear(from: "11-11"))
+        XCTAssertEqual(model.dockNotices, [.season(season)])
+        model.setMinimumRange(5_000)
+        let filtered = await waitUntil { await api.snapshot().calls == 2 && !model.isLoading }
+        XCTAssertTrue(filtered)
+        XCTAssertGreaterThan(model.minimumRange, 0)
+        guard case let .summary(summary) = model.dock else { return XCTFail("Expected the summary, got \(model.dock)") }
+        XCTAssertEqual(summary.count, 0)
+        XCTAssertEqual(summary.notices, [.season(season)])
+    }
+
+    /// Bikes in view, with Both, say nothing of the scooters: the season is still told beside them.
+    func testTheSeasonIsToldBesideBikesInViewButNotBesideScooters() async throws {
+        let season = ScooterSeasonalPause.Active(city: "Kiruna", back: .clear(from: "11-11"))
+        let bike = scooter(id: "bike", provider: "hopp", latitude: 67.8496, longitude: 20.3063, kind: .ebike)
+        let (model, api) = try await kirunaInJanuary([bike])
+        model.chooseVehicles(.both)
+        var answered = await waitUntil { model.visibleCount == 1 && !model.isLoading }
+        XCTAssertTrue(answered)
+        XCTAssertEqual(model.dockNotices, [.season(season)])
+
+        await api.setResponse(ScooterResponse(
+            vehicles: [bike, scooter(id: "scooter", provider: "hopp", latitude: 67.8497, longitude: 20.3063)],
+            meta: ScooterResponseMetadata(partial: false, failedSources: [])
+        ))
+        model.refresh()
+        answered = await waitUntil { model.visibleCount == 2 && !model.isLoading }
+        XCTAssertTrue(answered)
+        XCTAssertEqual(model.dockNotices, [])
+    }
+
     func testATownWhooshClosedIsOffSeasonUntilItsScootersAreBackButNotAlmatyWhereJetRuns() async throws {
         let clock = TestClock()
         clock.now = try XCTUnwrap(ISO8601DateFormatter().date(from: "2026-10-28T09:00:00Z"))

@@ -3258,6 +3258,33 @@ extension ScooterModelsTests {
         }
     }
 
+    /// The bounds of neighbouring towns overlap: the one whose centre is nearest is meant, as on the website
+    /// (activeSeasonalPause), where the first town of the list with a pause was, and none with an open one around.
+    func testTheSeasonOfTheTownWithTheNearestCentreIsTold() throws {
+        let january = try XCTUnwrap(ISO8601DateFormatter().date(from: "2027-01-20T17:00:00Z"))
+        func centre(_ id: String) throws -> GeoPoint {
+            try XCTUnwrap(ScooterCityCatalog.cities.first { $0.id == id }, id).center
+        }
+        // Lørenskog's scooters are away until March; Oslo's bounds, which hold its centre, have theirs all winter.
+        let lorenskog = ScooterSeasonalPause.Active(city: "Lørenskog", back: .month(3), besideOpen: true)
+        XCTAssertEqual(ScooterSeasonalPause.active(at: try centre("no:Lørenskog"), on: january), lorenskog)
+        XCTAssertNil(ScooterSeasonalPause.active(at: try centre("no:Oslo"), on: january))
+        // Between towns that are all away, each its own: Ajax was told Pickering's return, St. Albert named Edmonton.
+        XCTAssertEqual(ScooterSeasonalPause.active(at: try centre("ca:on:Ajax"), on: january),
+                       ScooterSeasonalPause.Active(city: "Ajax, ON", back: .clear(from: "11-15")))
+        XCTAssertEqual(ScooterSeasonalPause.active(at: try centre("ca:on:Pickering"), on: january),
+                       ScooterSeasonalPause.Active(city: "Pickering, ON", back: .month(4)))
+        XCTAssertEqual(ScooterSeasonalPause.active(at: try centre("ca:ab:St. Albert"), on: january)?.city, "St. Albert, AB")
+        XCTAssertEqual(ScooterSeasonalPause.active(at: try centre("ca:ab:Edmonton"), on: january)?.city, "Edmonton, AB")
+
+        // Beside a town with scooters, those in view may be that town's: the season gives way, even with its month.
+        let metadata = ScooterResponseMetadata(partial: false, failedSources: [])
+        XCTAssertEqual(ScooterDockNotice.notices(season: lorenskog, health: .healthy, metadata: metadata, shownCount: 0), [.season(lorenskog)])
+        XCTAssertEqual(
+            ScooterDockNotice.notices(season: lorenskog, scootersInView: true, health: .healthy, metadata: metadata, shownCount: 9), []
+        )
+    }
+
     func testATownWhoseOperatorsHaveAllClosedItsSeasonIsOffSeasonUntilTheyReopen() throws {
         let iso = ISO8601DateFormatter()
         func at(_ string: String) throws -> Date { try XCTUnwrap(iso.date(from: string)) }
