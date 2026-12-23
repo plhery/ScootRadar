@@ -10,14 +10,14 @@ const guide: Guide = {
   headline: 'E-scooters in Wellington, New Zealand: Flamingo and Lime, prices, the rules, the hills and the airport',
   lede: 'You can rent an e-scooter in Wellington, Te Whanganui-a-Tara, from Flamingo or Lime. Flamingo charges NZ$1 to unlock plus 55c a minute, 24 hours a day (published rate, 23 October 2026), so a 10-minute ride costs $6.50; Lime shows its price in its app. You need no driving licence, and no law requires a helmet, though Flamingo’s terms do. You may ride on the footpath with care, on shared paths, on the road and, since 1 October 2026, in cycle lanes; Flamingo keeps its riders on the road along the Golden Mile and out of Cuba Mall.',
   published: '2026-10-23',
-  updated: '2026-12-06',
+  updated: '2026-12-24',
   city: 'nz:wgn:Wellington',
   sections: [
     {
       heading: 'Which e-scooter apps work in Wellington?',
       blocks: [
         'Two companies rent e-scooters on Wellington’s streets in 2026: **Flamingo** and **Lime**. On 20 January 2026 Wellington City Council awarded its shared micromobility tender to both, to follow licences due to expire on 1 March 2026. Flamingo has run here since 2019; Lime launched its e-scooters in March 2026.',
-        'The [map of Wellington](map:nz:wgn:Wellington) shows Flamingo scooters. **Lime runs in Wellington too**, and its scooters have been on the map since 26 October 2026. Flamingo also rents e-bikes, and Lime planned to add its own from April 2026; the map shows e-scooters only.',
+        'The [map of Wellington](map:nz:wgn:Wellington) shows Flamingo scooters. **Lime runs in Wellington too**, and its scooters have been on the map since 26 October 2026. Flamingo also rents e-bikes, which the map shows under Bikes, and Lime planned to add its own from April 2026.',
         '**How many are allowed?** The council has agreed to raise the number of shared e-scooters and e-bikes from 1,300 to up to 2,000, split evenly between Lime and Flamingo, RNZ reported on 2 July 2026, when 1,000 e-scooters and 300 e-bikes were in use. When the increase takes effect and when the licences end aren’t published.',
         '**Porirua and Tawa.** Flamingo runs a separate area to the north, “Porirua City (and Tawa)”, at the same price, so Tawa’s scooters belong to that area; the [Porirua map](map:nz:wgn:Porirua) shows that area’s scooters.',
       ],

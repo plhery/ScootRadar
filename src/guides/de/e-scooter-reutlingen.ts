@@ -6,11 +6,11 @@ const guide: Guide = {
   topic: 'reutlingen',
   name: 'E-Scooter Reutlingen: Voi, Bolt, Preise, Parken',
   title: 'E-Scooter Reutlingen 2026: Voi, Bolt, Preise, Parken',
-  description: 'E-Scooter Reutlingen: Voi und Bolt kosten 0,20 € pro Minute ohne Entsperrgebühr (Stand November 2026). Wo du in der Altstadt abstellen darfst, was im Bus gilt.',
+  description: 'E-Scooter Reutlingen: Zehn Minuten kosten 2,00 € mit Bolt und 2,49 € mit Voi (Dezember 2026). Wo du in der Altstadt abstellen darfst, was im Bus gilt.',
   headline: 'E-Scooter Reutlingen: Preise, Sperrzonen und Abstellregeln von der Wilhelmstrasse bis zur Pomologie',
-  lede: 'Einen E-Scooter in Reutlingen leihst du in der App von Voi, Bolt oder Dott, ab 18 und ohne Führerschein. Voi und Bolt vermieten rund um die Uhr und verlangen keine Entsperrgebühr und 0,20 € pro Minute (Stand November 2026): Zehn Minuten kosten bei beiden 2,00 €, zwanzig 4,00 €. Bei Dott zeigt die App den Preis vor dem Entsperren. Du fährst auf dem Radweg, sonst auf der Fahrbahn, nicht auf dem Gehweg und nicht durch die Fussgängerzone. In der Altstadt rund um Wilhelmstrasse und Marktplatz, in Pomologie und Volkspark beendest du keine Fahrt, am Hauptbahnhof schon.',
+  lede: 'Einen E-Scooter in Reutlingen leihst du in der App von Voi, Bolt oder Dott, ab 18 und ohne Führerschein. Voi und Bolt vermieten rund um die Uhr und verlangen 0,20 € pro Minute, Voi dazu 0,49 € fürs Entsperren (Stand Dezember 2026): Zehn Minuten kosten bei Bolt 2,00 €, bei Voi 2,49 €. Bei Dott zeigt die App den Preis vor dem Entsperren. Du fährst auf dem Radweg, sonst auf der Fahrbahn, nicht auf dem Gehweg und nicht durch die Fussgängerzone. In der Altstadt rund um Wilhelmstrasse und Marktplatz, in Pomologie und Volkspark beendest du keine Fahrt, am Hauptbahnhof schon.',
   published: '2026-10-24',
-  updated: '2026-12-08',
+  updated: '2026-12-24',
   city: 'de:Reutlingen',
   sections: [
     {
@@ -26,16 +26,16 @@ const guide: Guide = {
       blocks: [
         {
           table: {
-            caption: 'E-Scooter-Preise in Reutlingen (Stand November 2026)',
+            caption: 'E-Scooter-Preise in Reutlingen (Stand Dezember 2026)',
             head: ['Anbieter', 'Entsperren', 'Pro Minute', '10 Minuten', '20 Minuten'],
             rows: [
-              ['Voi', '0,00 €', '0,20 €', '2,00 €', '4,00 €'],
+              ['Voi', '0,49 €', '0,20 €', '2,49 €', '4,49 €'],
               ['Bolt', '0,00 €', '0,20 €', '2,00 €', '4,00 €'],
             ],
           },
         },
-        'Voi und Bolt kosten in Reutlingen also gleich viel, für kurze wie für längere Fahrten.',
-        'In [Tübingen](map:de:Tübingen) verlangen Voi und Bolt denselben Tarif, in [Stuttgart](map:de:Stuttgart) Voi dagegen 0,49 € plus 0,24 € pro Minute (Stand November 2026).',
+        'Bolt ist in Reutlingen also 0,49 € günstiger als Voi, auf kurzen wie auf längeren Fahrten.',
+        'In [Tübingen](map:de:Tübingen) gilt bei Voi und Bolt derselbe Tarif, in [Stuttgart](map:de:Stuttgart) verlangt Voi 0,49 € plus 0,24 € pro Minute (Stand Dezember 2026).',
       ],
     },
     {
@@ -135,7 +135,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Was kostet ein E-Scooter in Reutlingen?',
-      answer: 'Bei Voi und Bolt 0,20 € pro Minute ohne Entsperrgebühr (Stand November 2026): zehn Minuten 2,00 €, zwanzig 4,00 €, bei beiden gleich.',
+      answer: 'Bei Bolt 0,20 € pro Minute ohne Entsperrgebühr: zehn Minuten 2,00 €, zwanzig 4,00 €. Voi verlangt 0,49 € fürs Entsperren und ebenfalls 0,20 € pro Minute: zehn Minuten 2,49 €, zwanzig 4,49 € (Stand Dezember 2026).',
     },
     {
       question: 'Welche E-Scooter-Anbieter gibt es in Reutlingen?',

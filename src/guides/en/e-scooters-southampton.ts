@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Southampton: Voi hire, parking zones and where you can ride',
   lede: 'E-scooters in Southampton are hired from Voi, the only operator in the Solent trial, which also covers Portsmouth and the Isle of Wight and runs until May 2028. You must be 18 or over with a full or provisional driving licence, ride on roads and cycle lanes but never on pavements, and end every ride in a parking zone shown in the app. Check the price in the Voi app before you unlock. Check with South Western Railway, Southern and Red Funnel before you travel with one.',
   published: '2026-10-25',
-  updated: '2026-10-25',
+  updated: '2026-12-24',
   city: 'gb:Southampton',
   sections: [
     {
@@ -19,7 +19,7 @@ const guide: Guide = {
         '**Voi** is the only company hiring out e-scooters in Southampton. The city is in the government’s Solent trial area, with Portsmouth and the Isle of Wight.',
         'The government added Portsmouth and Southampton to its list of trial areas on 31 March 2021, and the national trials that make hire scooters legal run until May 2028.',
         '**Voi also hires out e-bikes**, unlocked in the same app: the University of Southampton points visitors to “Voi shared e-bikes and e-scooters”.',
-        'At 14:55 on Saturday 24 October 2026 the [map of Southampton](map:gb:Southampton) showed about 880 Voi e-scooters. It shows where they stand and their battery, not prices, zones, parking, hours or e-bikes. The total covers the city itself: early on 25 October, 846 of 850 scooters stood inside the city boundary, from Bassett and Redbridge to Weston and Thornhill, and 4 just over it in West End. None stood in Eastleigh, Chandler’s Ford, Netley or Totton, or at the airport.',
+        'At 14:55 on Saturday 24 October 2026 the [map of Southampton](map:gb:Southampton) showed about 880 Voi e-scooters. It shows where they stand and their battery, not prices, zones, parking or hours. Voi’s e-bikes are there too: choose Bikes. The total covers the city itself: early on 25 October, 846 of 850 scooters stood inside the city boundary, from Bassett and Redbridge to Weston and Thornhill, and 4 just over it in West End. None stood in Eastleigh, Chandler’s Ford, Netley or Totton, or at the airport.',
       ],
     },
     {
@@ -129,7 +129,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Is there Lime or Beryl in Southampton?',
-      answer: 'No. Voi is the only operator in the Solent trial. Our [Southampton map](map:gb:Southampton) shows Voi’s e-scooters, not its e-bikes.',
+      answer: 'No. Voi is the only operator in the Solent trial. Our [Southampton map](map:gb:Southampton) shows Voi’s e-scooters and, under Bikes, its e-bikes.',
     },
     {
       question: 'What time do Voi scooters stop in Southampton?',

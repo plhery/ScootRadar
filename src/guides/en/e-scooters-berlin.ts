@@ -6,11 +6,11 @@ const guide: Guide = {
   topic: 'berlin',
   name: 'Renting an e-scooter in Berlin',
   title: 'Berlin e-scooter rental: Lime, Bolt, Voi, Dott and prices',
-  description: 'Rent Lime, Bolt, Voi or Dott in Berlin, no licence needed. Ten minutes cost about €3.19 with Voi and €3.65 with Dott. Plus where to park in Mitte.',
+  description: 'Rent Lime, Bolt, Voi or Dott in Berlin, no licence needed. Ten minutes cost about €3.09 with Dott and €3.19 with Voi. Plus where to park in Mitte.',
   headline: 'E-scooters in Berlin: apps, prices, parking zones and the rules',
-  lede: 'To rent an e-scooter in Berlin, use the Lime, Bolt, Voi or Dott app (Zeus in Spandau and Reinickendorf): you need a payment card but no driving licence, and Bolt, Dott and Lime rent only to over-18s. Ten minutes cost about €3.19 with Voi and €3.65 with Dott at their standard rates (as of November 2026); the others show their price in the app. Ride on the bike lane, never on the pavement or through a park, and around the sights of Mitte end your ride only at a marked bay such as a Jelbi point.',
+  lede: 'To rent an e-scooter in Berlin, use the Lime, Bolt, Voi or Dott app (Zeus in Spandau and Reinickendorf): you need a payment card but no driving licence, and Bolt, Dott and Lime rent only to over-18s. Ten minutes cost about €3.09 with Dott and €3.19 with Voi at their standard rates (as of December 2026); the others show their price in the app. Ride on the bike lane, never on the pavement or through a park, and around the sights of Mitte end your ride only at a marked bay such as a Jelbi point.',
   published: '2026-10-12',
-  updated: '2026-12-06',
+  updated: '2026-12-24',
   city: 'de:Berlin',
   sections: [
     {
@@ -39,7 +39,7 @@ const guide: Guide = {
             head: ['Operator', 'Unlock', 'Per minute', '10 minutes', '20 minutes'],
             rows: [
               ['Voi', '€0.49', '€0.27', 'about €3.19', 'about €5.89'],
-              ['Dott', '€0.75', '€0.29', 'about €3.65', 'about €6.55'],
+              ['Dott', '€0.49', '€0.26', 'about €3.09', 'about €5.69'],
               ['Bolt (all of Germany)', 'Small fee', 'From €0.15, varies by location', 'In the app', 'In the app'],
               ['Lime, Zeus', 'In the app', 'In the app', 'In the app', 'In the app'],
             ],

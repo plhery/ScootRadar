@@ -6,11 +6,11 @@ const guide: Guide = {
   topic: 'heilbronn',
   name: 'E-Scooter Heilbronn: Dott, Preise, Parken',
   title: 'E-Scooter Heilbronn 2026: Dott, Preise, Stationen, Parken',
-  description: 'E-Scooter Heilbronn: Dott kostet 1 € plus 0,44 € pro Minute (Stand November 2026). Wo du in der Innenstadt abstellst und was in Stadtbahn und Bus gilt.',
+  description: 'E-Scooter Heilbronn: Dott kostet 1 € plus 0,49 € pro Minute (Stand Dezember 2026). Wo du in der Innenstadt abstellst und was in Stadtbahn und Bus gilt.',
   headline: 'E-Scooter Heilbronn: Preise, Sharingstationen und Parkverbote von der Innenstadt bis zum Neckarbogen',
-  lede: 'Einen E-Scooter in Heilbronn leihst du ab 18 und ohne Führerschein bei Dott, laut Stadt derzeit dem einzigen Anbieter: Scooter in der Dott-App suchen, QR-Code scannen, losfahren. Eine Fahrt kostet 1 € zum Entsperren plus 0,44 € pro Minute, zehn Minuten also 5,40 € (Stand November 2026). Du fährst auf dem Radweg, sonst auf der Fahrbahn, nicht auf dem Gehweg. In der Innenstadt, am Hauptbahnhof und im Neckarbogen beendest du die Fahrt nur an einer der blau markierten Sharingstationen.',
+  lede: 'Einen E-Scooter in Heilbronn leihst du ab 18 und ohne Führerschein bei Dott, laut Stadt derzeit dem einzigen Anbieter: Scooter in der Dott-App suchen, QR-Code scannen, losfahren. Eine Fahrt kostet 1 € zum Entsperren plus 0,49 € pro Minute, zehn Minuten also 5,90 € (Stand Dezember 2026). Du fährst auf dem Radweg, sonst auf der Fahrbahn, nicht auf dem Gehweg. In der Innenstadt, am Hauptbahnhof und im Neckarbogen beendest du die Fahrt nur an einer der blau markierten Sharingstationen.',
   published: '2026-10-23',
-  updated: '2026-12-08',
+  updated: '2026-12-24',
   city: 'de:Heilbronn',
   sections: [
     {
@@ -29,12 +29,12 @@ const guide: Guide = {
             caption: 'E-Scooter-Preis in Heilbronn laut Datenfeed von Dott (Stand November 2026)',
             head: ['Anbieter', 'Entsperren', 'Pro Minute', '10 Minuten', '20 Minuten'],
             rows: [
-              ['Dott', '1,00 €', '0,44 €', '5,40 €', '9,80 €'],
+              ['Dott', '1,00 €', '0,49 €', '5,90 €', '10,80 €'],
             ],
           },
         },
         'Für die E-Bikes von Dott gilt derselbe Tarif.',
-        'Heilbronn ist für Dott-Kunden teuer: In [Stuttgart](map:de:Stuttgart) kostet Dott 0,99 € plus 0,24 € pro Minute, in [Heidelberg](map:de:Heidelberg) 1 € plus 0,32 € (Stand November 2026). Eine Viertelstunde kostet in Heilbronn 7,60 €, in Stuttgart 4,59 €.',
+        'Heilbronn ist für Dott-Kunden teuer: In [Stuttgart](map:de:Stuttgart) kostet Dott 0,99 € plus 0,24 € pro Minute, in [Heidelberg](map:de:Heidelberg) 1 € plus 0,32 € (Stand Dezember 2026). Eine Viertelstunde kostet in Heilbronn 8,35 €, in Stuttgart 4,59 €.',
         'Teuer wird auch falsches Abstellen: Holt Dott einen falsch abgestellten Scooter zurück, kann das laut AGB bis zu 300 € kosten; zahlt Dott ein Bussgeld für dich, kommen 50 € Bearbeitungsgebühr dazu.',
       ],
     },
@@ -141,7 +141,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Was kostet ein E-Scooter in Heilbronn?',
-      answer: 'Bei Dott 1 € zum Entsperren plus 0,44 € pro Minute, zehn Minuten also 5,40 € und 20 Minuten 9,80 € (Stand November 2026, laut Datenfeed von Dott).',
+      answer: 'Bei Dott 1 € zum Entsperren plus 0,49 € pro Minute, zehn Minuten also 5,90 € und 20 Minuten 10,80 € (Stand Dezember 2026, laut Datenfeed von Dott).',
     },
     {
       question: 'Welche E-Scooter-Anbieter gibt es in Heilbronn?',

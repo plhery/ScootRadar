@@ -6,11 +6,11 @@ const guide: Guide = {
   topic: 'oxford',
   name: 'E-scooter hire in Oxford',
   title: 'E-scooters Oxford 2026: Voi prices, bays and where to ride',
-  description: 'E-scooters in Oxford with Voi: 99p to unlock and 24p a minute (November 2026), day and night, the trial to May 2028, who can ride, parking zones, no-go areas.',
+  description: 'E-scooters in Oxford with Voi: 14p a minute, no unlock fee (December 2026), day and night, the trial to May 2028, who can ride, parking zones, no-go areas.',
   headline: 'E-scooters in Oxford: Voi’s prices, parking bays and where you can ride',
-  lede: 'You can hire e-scooters in Oxford from Voi, which runs Oxfordshire County Council’s trial until 31 May 2028, at any hour. To rent, download the Voi app and upload your driving licence. As of November 2026 the council lists 99p to unlock and 24p a minute, so 10 minutes cost £3.39. You must be 18 or over with a full or provisional driving licence, ride on roads and cycle lanes but never on pavements, and end every ride in a parking zone shown in the Voi app. The scooters cut out near the entrances to the John Radcliffe Hospital, and they aren’t allowed on Oxford Brookes’ campuses or on the canal towpath.',
+  lede: 'You can hire e-scooters in Oxford from Voi, which runs Oxfordshire County Council’s trial until 31 May 2028, at any hour. To rent, download the Voi app and upload your driving licence. Since 1 December 2026 a ride costs 14p a minute with no unlock fee, so 10 minutes cost £1.40. You must be 18 or over with a full or provisional driving licence, ride on roads and cycle lanes but never on pavements, and end every ride in a parking zone shown in the Voi app. The scooters cut out near the entrances to the John Radcliffe Hospital, and they aren’t allowed on Oxford Brookes’ campuses or on the canal towpath.',
   published: '2026-10-25',
-  updated: '2026-10-25',
+  updated: '2026-12-24',
   city: 'gb:Oxford',
   sections: [
     {
@@ -18,14 +18,14 @@ const guide: Guide = {
       blocks: [
         'One company, **Voi**, hires out e-scooters in Oxford. Oxfordshire County Council, the highway authority, runs the trial, and its page says Voi “operates our rental scheme” with around 850 e-scooters. The trial began in Headington on 18 February 2021 and has run around the clock since October 2022.',
         '**Lime** is in Oxford too, but with e-bikes only: the council’s e-bike page lists Voi and Lime as the city’s two dockless e-bike operators.',
-        '**How long will it run?** The council says Oxford’s trial has been extended until 31 May 2028, the date England’s trials are due to end. On 18 June 2026 it approved plans for a new contract with a single operator for both hire e-scooters and e-bikes, to follow its e-scooter contract, which was due to expire on 30 September 2026, and said more detail would come once that contract was awarded. On 6 November 2026 its trial page still named Voi as the operator.',
+        '**How long will it run?** The council says Oxford’s trial has been extended until 31 May 2028, the date England’s trials are due to end. On 18 June 2026 it approved plans for a new contract with a single operator for both hire e-scooters and e-bikes, to follow its e-scooter contract, which was due to expire on 30 September 2026. Voi won it, and the new contract started on 1 December 2026: the council promises lower prices, more e-bikes, more parking bays and patrollers who respond within an hour wherever possible.',
         'At 14:55 on Saturday 24 October 2026 the [map of Oxford](map:gb:Oxford) showed about 810 Voi e-scooters free to rent.',
       ],
     },
     {
       heading: 'How much does a Voi e-scooter cost in Oxford?',
       blocks: [
-        'As of November 2026 the county council’s page says “it costs 99p to unlock the scooter and then 24p per minute of the ride”, so 10 minutes cost £3.39, 20 minutes £5.79 and 30 minutes £8.19. The Voi app shows the current price before you unlock.',
+        'Voi got cheaper with its new contract on 1 December 2026: the county council gives the pay-as-you-go rate for e-scooters and e-bikes as 14p a minute, with no unlock fee. So 10 minutes cost £1.40, 20 minutes £2.80 and 30 minutes £4.20. The Voi app shows the current price before you unlock.',
         'The council says Voi offers discounted rides to students, people on low incomes, and NHS and emergency service staff. Passes and discounts change, so check them in the app. New to hire scooters? See [how to rent an e-scooter](guide:how-to-rent).',
       ],
     },
@@ -60,7 +60,7 @@ const guide: Guide = {
       blocks: [
         'You may ride on roads, cycle lanes and shared cycle and footpaths inside the trial area, the council says. The **slow-ride** and **no-ride zones** are in the Voi app, so check its map before you set off for the city centre. Ride past the edge of the operating area and the software slows you down gradually.',
         'One street has its own traffic order: Market Street, from Cornmarket to just short of Turl Street, has been a pedestrian and cycle zone at all times since April 2024. The county council’s order, first experimental and now permanent, exempts “street legal E-scooters”; the app’s zones still apply.',
-        'The area may grow. Under plans approved on 18 June 2026, the council aims to expand hire e-scooters and e-bikes, “subject to local and DfT approval”, to Botley, Kennington, Kidlington and Horspath, and potentially to Abingdon and Wheatley. Until then, the app’s map shows where you can ride and end a ride.',
+        'The area may grow. Under plans approved on 18 June 2026, the council aims to expand hire e-scooters and e-bikes, “subject to local and DfT approval”, to Botley, Kennington, Kidlington and Horspath, and potentially to Abingdon and Wheatley. In November 2026 it named spring 2027 for Abingdon, Botley and Kidlington. Until then, the app’s map shows where you can ride and end a ride.',
       ],
     },
     {
@@ -127,7 +127,7 @@ const guide: Guide = {
     },
     {
       question: 'Can I ride a Voi to Kidlington, Botley or Abingdon?',
-      answer: 'Probably not yet. The council plans to extend hire to Botley and Kidlington, and potentially Abingdon, subject to local and DfT approval; until then, the Voi app’s map shows where you can ride, and outside the operating area the scooter slows down.',
+      answer: 'Not yet. The council plans to extend hire to Abingdon, Botley and Kidlington from spring 2027, subject to local and government support; until then, the Voi app’s map shows where you can ride, and outside the operating area the scooter slows down.',
     },
     {
       question: 'What happens if I ride into a no-ride zone?',
@@ -145,6 +145,7 @@ const guide: Guide = {
   sources: [
     { title: 'Oxfordshire County Council: E-scooter trial in Oxford', url: 'https://www.oxfordshire.gov.uk/transport-and-travel/local-transport-and-connectivity-plan/active-travel/e-scooter-trial' },
     { title: 'Oxfordshire County Council: E-bike hire in Oxford', url: 'https://www.oxfordshire.gov.uk/transport-and-travel/local-transport-and-connectivity-plan/e-bike-hire-oxford' },
+    { title: 'Oxfordshire County Council: New contract to improve e-scooter and e-bike hire across Oxfordshire (26 November 2026)', url: 'https://news.oxfordshire.gov.uk/new-contract-to-improve-e-scooter-and-e-bike-hire-across-oxfordshire' },
     { title: 'Oxfordshire County Council: Enhanced e-scooter and e-bike scheme to offer more opportunities (18 June 2026)', url: 'https://news.oxfordshire.gov.uk/enhanced-e-scooter-and-e-bike-scheme-to-offer-more-opportunities/' },
     { title: 'Oxfordshire County Council: Oxford e-scooter extension confirmed (31 May 2024)', url: 'https://news.oxfordshire.gov.uk/oxford-e-scooter-extension-confirmed/' },
     { title: 'Oxfordshire County Council: E-scooter trial expands across Oxford (29 June 2021)', url: 'https://news.oxfordshire.gov.uk/e-scooters-expand-across-oxford/' },

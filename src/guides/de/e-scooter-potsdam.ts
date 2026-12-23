@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Potsdam: Preise, Stationen, Verbot in den Schlossparks und was zwischen Potsdam und Berlin gilt',
   lede: 'Einen E-Scooter in Potsdam leihst du ab 18 und ohne Führerschein bei Voi, Dott (früher TIER) oder Bolt, in der App des Anbieters oder in Jelbi: Scooter auf der Karte suchen, QR-Code scannen, losfahren. Voi nimmt 0,49 € fürs Entsperren und 0,24 € pro Minute, Dott 1 € und 0,29 € pro Minute (Stand November 2026); zehn Minuten kosten also 2,89 € bei Voi und 3,90 € bei Dott. Bolts Preis zeigt die App vor dem Entsperren. Beenden kannst du eine Dott-Fahrt nur in der Kernstadt, von Potsdam West und dem Bornstedter Feld bis Babelsberg, und rund um die Jelbi-Stationen der Innenstadt nur an der Station. Du fährst auf Radweg oder Fahrbahn, nie auf dem Gehweg, und in den Schlossparks gar nicht: In Sanssouci, im Neuen Garten und im Park Babelsberg darfst du einen E-Scooter nicht einmal schieben. Dotts Potsdamer Gebiet endet am Griebnitzsee, in Berlin kannst du die Fahrt also nicht beenden. In Tram, Bus und Fähre der ViP darf kein E-Scooter mit.',
   published: '2026-10-23',
-  updated: '2026-12-08',
+  updated: '2026-12-24',
   city: 'de:Potsdam',
   sections: [
     {
@@ -25,7 +25,7 @@ const guide: Guide = {
     {
       heading: 'Was kostet ein E-Scooter in Potsdam?',
       blocks: [
-        'Voi und Dott veröffentlichen ihre Potsdamer Tarife in offenen Daten. Am günstigsten ist Voi: Zehn Minuten kosten dort 2,89 €, bei Dott 3,90 €; für 20 Minuten zahlst du 5,29 € bei Voi und 6,80 € bei Dott (Stand November 2026). Dott nimmt in Potsdam fürs Entsperren mehr als in Berlin, die Minute kostet gleich viel.',
+        'Voi und Dott veröffentlichen ihre Potsdamer Tarife in offenen Daten. Am günstigsten ist Voi: Zehn Minuten kosten dort 2,89 €, bei Dott 3,90 €; für 20 Minuten zahlst du 5,29 € bei Voi und 6,80 € bei Dott (Stand November 2026). In Berlin ist Dott günstiger als in Potsdam, beim Entsperren und pro Minute (Stand Dezember 2026).',
         {
           table: {
             caption: 'E-Scooter-Preise in Potsdam laut offenen Daten von Voi und Dott (Stand November 2026)',
@@ -33,7 +33,7 @@ const guide: Guide = {
             rows: [
               ['Voi in Potsdam', '0,49 €', '0,24 €', '2,89 €', '5,29 €'],
               ['Dott in Potsdam', '1,00 €', '0,29 €', '3,90 €', '6,80 €'],
-              ['Dott in Berlin, zum Vergleich', '0,75 €', '0,29 €', '3,65 €', '6,55 €'],
+              ['Dott in Berlin, zum Vergleich (Dezember 2026)', '0,49 €', '0,26 €', '3,09 €', '5,69 €'],
             ],
           },
         },

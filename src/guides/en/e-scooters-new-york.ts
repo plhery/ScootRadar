@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in New York City: where to ride in the Bronx and Queens, what it costs, and the rules',
   lede: 'E-scooters in New York City can be rented only in the East Bronx and eastern Queens, from Lime and Veo, under an NYC DOT programme that runs until 2029. Bird, the third operator, pulled its scooters out of New York by 1 December 2026. Manhattan, Brooklyn and Staten Island have no shared scooters. Veo charges $1 to unlock plus $0.42 or $0.45 a minute plus tax (its published rates, 17 October 2026); for Lime, check the app before you unlock. DOT’s programme sets the minimum age at 18, and state law caps e-scooters at 15 mph and keeps them off the sidewalk.',
   published: '2026-10-17',
-  updated: '2026-12-22',
+  updated: '2026-12-24',
   city: 'us:ny:Bronx',
   sections: [
     {
@@ -24,7 +24,7 @@ const guide: Guide = {
           ],
         },
         '**Manhattan, Brooklyn and Staten Island have no shared e-scooters.** State law bars shared scooter systems from Manhattan, and DOT’s programme doesn’t cover Brooklyn or Staten Island. Elsewhere, shared rides mean Citi Bike, Lyft’s docked bike share; neither scooter zone overlaps its service area, Streetsblog reported in April 2026.',
-        'On the evening of 16 October 2026 the [Bronx map](map:us:ny:Bronx) showed about 3,300 Lime and 55 Veo scooters, and the [Queens map](map:us:ny:Queens) about 1,950 Lime and 260 Veo: what was on the map that evening, not the fleets. Most of Veo’s New York fleet is its seated Cosmo scooters, which Veo’s open data lists as e-bikes, so the map doesn’t show them. At the edge of the Bronx view you’ll also see Veo’s separate service in New Rochelle, in Westchester.',
+        'On the evening of 16 October 2026 the [Bronx map](map:us:ny:Bronx) showed about 3,300 Lime and 55 Veo scooters, and the [Queens map](map:us:ny:Queens) about 1,950 Lime and 260 Veo: what was on the map that evening, not the fleets. Most of Veo’s New York fleet is its seated Cosmo scooters, which Veo’s open data lists as e-bikes: to see them on the map, choose Bikes. At the edge of the Bronx view you’ll also see Veo’s separate service in New Rochelle, in Westchester.',
         '**Visiting?** Get the Lime or Veo app before you go. You need no driving licence, but DOT makes the operators check your age, and new riders take a short safety quiz in the app. Your first three rides are held to 10 mph and can’t start overnight. New to this? See [how to rent an e-scooter](guide:how-to-rent).',
       ],
     },

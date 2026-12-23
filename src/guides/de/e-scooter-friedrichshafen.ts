@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Friedrichshafen: Dott, die Uferpromenade und die Regeln der Stadt',
   lede: 'Einen E-Scooter in Friedrichshafen leihst du ab 18 und ohne Führerschein bei Dott, das früher Tier hiess. Den Preis zeigt dir die App, bevor du entsperrst. Zum Neustart 2023 wählte die Stadt den Anbieter über ein Interessenbekundungsverfahren aus, gab die Fussgängerzone bis auf zwei Strassen frei und liess Stellplätze markieren. Die Uferpromenade am See ist laut Stadt (März 2025) von April bis September allein den Fussgängern vorbehalten.',
   published: '2026-11-02',
-  updated: '2026-12-06',
+  updated: '2026-12-24',
   city: 'de:Friedrichshafen',
   sections: [
     {
@@ -18,7 +18,7 @@ const guide: Guide = {
       blocks: [
         'In Friedrichshafen vermietet **Dott** E-Scooter und Pedelecs und führt die Stadt unter seinen Standorten. Dott hiess früher Tier: Seit dem 29. Oktober 2024 leihst du die bisherigen Tier-Fahrzeuge laut Stadt nur noch in der Dott-App; Akkus, Wartung und Umparken blieben damals bei den bisherigen Teams. Zum Mobilitätstag am 20. September 2026 in der Charlottenstrasse kündigte die Stadt an, bei Dott könne man E-Scooter und E-Bikes testen.',
         'Dott verlangt laut seinen AGB mindestens 18 Jahre, obwohl das Gesetz eigene E-Scooter schon ab 14 erlaubt; einen Führerschein brauchst du nicht. Schritt für Schritt: [E-Scooter mieten](guide:how-to-rent).',
-        'ScootRadar zeigt auf der [Karte rund um Friedrichshafen](map:de:Friedrichshafen) Dott: am Sonntag, 1. November 2026, um 13:33 Uhr rund 300 Dott-Scooter, die zu diesem Zeitpunkt frei waren. Die Zahl gilt für Dotts ganzes Gebiet in Friedrichshafen, nicht nur für die Innenstadt: Um 13:36 Uhr stand etwa ein Drittel von 291 freien Scootern höchstens anderthalb Kilometer vom Stadtbahnhof entfernt, die übrigen weiter draussen, einzelne mehr als fünf Kilometer nach Nordwesten und nach Norden. Bei Dott zeigt die Karte nur den Standort, keinen Akkustand. **Dotts Pedelecs und E-Bikes fehlen auf der Karte**: Die findest du nur in der App, ebenso Preise und Sperrzonen.',
+        'ScootRadar zeigt auf der [Karte rund um Friedrichshafen](map:de:Friedrichshafen) Dott: am Sonntag, 1. November 2026, um 13:33 Uhr rund 300 Dott-Scooter, die zu diesem Zeitpunkt frei waren. Die Zahl gilt für Dotts ganzes Gebiet in Friedrichshafen, nicht nur für die Innenstadt: Um 13:36 Uhr stand etwa ein Drittel von 291 freien Scootern höchstens anderthalb Kilometer vom Stadtbahnhof entfernt, die übrigen weiter draussen, einzelne mehr als fünf Kilometer nach Nordwesten und nach Norden. Bei Dott zeigt die Karte nur den Standort, keinen Akkustand. Dotts Pedelecs und E-Bikes zeigt die Karte unter «Bikes»; Preise und Sperrzonen findest du nur in der App.',
         '**Lime, Voi, Bolt:** In Friedrichshafen erscheint keiner der drei auf der Karte, und Bolt führt die Stadt auf seiner Städteseite nicht (Stand 1. November 2026).',
         'In der Nachbarschaft vermietet Dott laut seiner Standortliste (Stand 1. November 2026) auch in [Überlingen](map:de:Überlingen), Markdorf und [Lindau](map:de:Lindau). Um 13:33 Uhr zeigte die Karte in Überlingen rund 90 freie Dott-Scooter, in Lindau rund 60.',
       ],
@@ -111,7 +111,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Welche E-Scooter kann ich in Friedrichshafen leihen?',
-      answer: 'Die von Dott, das früher Tier hiess, in der Dott-App; dort leihst du auch Pedelecs. Du musst mindestens 18 sein, einen Führerschein brauchst du nicht. Freie Dott-Scooter zeigt auch die [Live-Karte von Friedrichshafen](map:de:Friedrichshafen), die Pedelecs nur die App.',
+      answer: 'Die von Dott, das früher Tier hiess, in der Dott-App; dort leihst du auch Pedelecs. Du musst mindestens 18 sein, einen Führerschein brauchst du nicht. Freie Dott-Scooter zeigt auch die [Live-Karte von Friedrichshafen](map:de:Friedrichshafen), die Pedelecs stehen dort unter «Bikes».',
     },
     {
       question: 'Darf ich mit dem E-Scooter auf der Uferpromenade fahren?',

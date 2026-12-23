@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Durham, North Carolina: Lime and Spin, Duke’s campus rules, and where to ride and park',
   lede: 'E-scooters in Durham come from Lime and Spin, the two operators the City’s micromobility dashboard lists as active in October 2026. In 2018 and 2019, as INDY Week and ABC11 reported, the City’s rules kept scooters off sidewalks and greenway trails. Duke University allows scooters on its campus only from 6 a.m. to 11 p.m. and wants every ride to start and end next to a bike rack. Check the price in the app before you unlock.',
   published: '2026-10-27',
-  updated: '2026-10-27',
+  updated: '2026-12-24',
   city: 'us:nc:Durham',
   sections: [
     {
@@ -24,7 +24,7 @@ const guide: Guide = {
     {
       heading: 'How much does a Lime or Spin scooter cost in Durham?',
       blocks: [
-        'When Spin added e-scooters and e-bikes on Duke’s campus with Duke Parking and Transportation Services, Duke Today wrote on 30 August 2024: “Rentals cost $1 to start and 46 cents per minute.” Prices change, so check the rate in the Lime or Spin app before you unlock.',
+        'The City’s page gives one price for both companies’ scooters and e-bikes: $1 to unlock and $0.41 a minute (as of December 2026), so 10 minutes cost $5.10 plus tax. Prices change, so check the rate in the Lime or Spin app before you unlock.',
         '**Spin Access** offers cheaper rides to people with limited incomes, Spin says, and riders without a smartphone who hold an Access code can unlock a scooter by text message.',
       ],
     },
@@ -122,7 +122,7 @@ const guide: Guide = {
     },
     {
       question: 'How much does a Spin scooter cost in Durham?',
-      answer: 'Duke Today gave $1 to start and 46 cents a minute in August 2024. Prices change, so check the rate in the Spin or Lime app before you unlock.',
+      answer: 'The City gives $1 to unlock and $0.41 a minute for both Lime and Spin (as of December 2026), so 10 minutes cost $5.10 plus tax. Prices change, so check the rate in the app before you unlock.',
     },
     {
       question: 'Can you ride a scooter at Duke?',
@@ -145,6 +145,7 @@ const guide: Guide = {
     { title: 'ABC11: Hundreds of scooters arriving in Durham along with new rules, 7 June 2019', url: 'https://abc11.com/post/city-of-durham-approves-permits-for-800-scooters/5335921/' },
     { title: 'Duke Parking & Transportation: Scooters', url: 'https://parking.duke.edu/alternative-transportation/scooters/' },
     { title: 'Duke Parking & Transportation: parking fine schedule', url: 'https://parking.duke.edu/citations/parking-fine-schedule/' },
+    { title: 'City of Durham: Shared Active Transportation, prices (read December 2026)', url: 'https://www.durhamnc.gov/3219/Shared-Active-Transportation' },
     { title: 'Duke Today: A Personal Mobility Option to Get Around Campus, 30 August 2024', url: 'https://today.duke.edu/2024/08/personal-mobility-option-get-around-campus' },
     { title: 'Duke Gardens: visitor policies', url: 'https://gardens.duke.edu/visit/policies/' },
     { title: 'Duke Gardens: plan your visit (hours)', url: 'https://gardens.duke.edu/visit/' },

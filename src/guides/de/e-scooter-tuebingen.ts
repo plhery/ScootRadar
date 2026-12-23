@@ -8,9 +8,9 @@ const guide: Guide = {
   title: 'E-Scooter Tübingen 2026: Voi, Bolt, Dott, Preise, Zonen',
   description: 'E-Scooter Tübingen: Voi, Bolt und Dott, was zehn Minuten kosten, wo du an Altstadt, Neckar und Uni nicht abstellst und was im TüBus gilt.',
   headline: 'E-Scooter Tübingen: Anbieter, Preise und Verbotszonen von der Altstadt bis auf den Schnarrenberg',
-  lede: 'Einen E-Scooter in Tübingen leihst du ohne Führerschein in der App von Voi, Bolt oder Dott und entsperrst ihn per QR-Code; Bolt und Dott vermieten ab 18. Voi und Bolt kosten gleich viel, 0,20 € pro Minute ohne Entsperrgebühr, zehn Minuten also 2 € (Stand November 2026); Dotts Preis zeigt die App. In der Fussgängerzone der Altstadt und in Parks und Grünanlagen fährst du nicht und stellst nicht ab, und an Marktplatz, Holzmarkt, Neckarfront und Platanenallee endet bei Voi und Bolt keine Fahrt. Einen eigenen, zusammengeklappten Scooter unter 15 kg nimmt der TüBus kostenlos mit.',
+  lede: 'Einen E-Scooter in Tübingen leihst du ohne Führerschein in der App von Voi, Bolt oder Dott und entsperrst ihn per QR-Code; Bolt und Dott vermieten ab 18. Bolt kostet 0,20 € pro Minute ohne Entsperrgebühr, zehn Minuten also 2 €; Voi nimmt dazu 0,49 € fürs Entsperren, zehn Minuten kosten 2,49 € (Stand Dezember 2026); Dotts Preis zeigt die App. In der Fussgängerzone der Altstadt und in Parks und Grünanlagen fährst du nicht und stellst nicht ab, und an Marktplatz, Holzmarkt, Neckarfront und Platanenallee endet bei Voi und Bolt keine Fahrt. Einen eigenen, zusammengeklappten Scooter unter 15 kg nimmt der TüBus kostenlos mit.',
   published: '2026-10-18',
-  updated: '2026-12-08',
+  updated: '2026-12-24',
   city: 'de:Tübingen',
   sections: [
     {
@@ -26,15 +26,15 @@ const guide: Guide = {
       blocks: [
         {
           table: {
-            caption: 'E-Scooter-Preise in Tübingen (Stand November 2026)',
+            caption: 'E-Scooter-Preise in Tübingen (Stand Dezember 2026)',
             head: ['Anbieter', 'Entsperren', 'Pro Minute', '10 Minuten', '20 Minuten'],
             rows: [
-              ['Voi', '0,00 €', '0,20 €', '2,00 €', '4,00 €'],
+              ['Voi', '0,49 €', '0,20 €', '2,49 €', '4,49 €'],
               ['Bolt', '0,00 €', '0,20 €', '2,00 €', '4,00 €'],
             ],
           },
         },
-        'Voi und Bolt kosten also bei jeder Fahrtlänge gleich viel. Bolt wirbt deutschlandweit mit «ab 0,15 € pro Minute», der Tarif variiert aber je nach Standort; in Tübingen und Reutlingen sind es 0,20 €. Vielfahrer sparen bei Bolt mit Wochen- und Monatspässen.',
+        'Bolt ist also bei jeder Fahrtlänge 0,49 € günstiger als Voi. Bolt wirbt deutschlandweit mit «ab 0,15 € pro Minute», der Tarif variiert aber je nach Standort; in Tübingen und Reutlingen sind es 0,20 €. Vielfahrer sparen bei Bolt mit Wochen- und Monatspässen.',
       ],
     },
     {
@@ -138,7 +138,7 @@ const guide: Guide = {
     },
     {
       question: 'Was kostet ein E-Scooter in Tübingen?',
-      answer: 'Bei Voi und Bolt gleich viel: 0,20 € pro Minute ohne Entsperrgebühr, zehn Minuten also 2 €, zwanzig Minuten 4 € (Stand November 2026).',
+      answer: 'Bei Bolt 0,20 € pro Minute ohne Entsperrgebühr, zehn Minuten also 2 €, zwanzig Minuten 4 €. Voi verlangt 0,49 € fürs Entsperren und ebenfalls 0,20 € pro Minute, zehn Minuten kosten 2,49 € (Stand Dezember 2026).',
     },
     {
       question: 'Wie viele Leih-Scooter darf es in Tübingen geben?',

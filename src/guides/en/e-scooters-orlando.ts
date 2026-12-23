@@ -8,18 +8,18 @@ const guide: Guide = {
   title: 'E-scooters in Orlando 2026: Lime, Bird and the rules',
   description: 'E-scooters in Orlando: renting Lime and Bird, the price, Florida and City rules, sidewalks, the Orange Avenue weekend ban, Lake Eola, LYNX and SunRail.',
   headline: 'E-scooters in Orlando: Lime and Bird, the rules, and where you can’t ride',
-  lede: 'You can rent e-scooters in Orlando from Lime and Bird, two of the three companies the City of Orlando lists in its scooter share programme; the third, Veo, rents e-bikes. The map shows Lime’s scooters but not Bird’s, and no open source gives either company’s price, so check the app before you unlock. Florida law requires no driver’s licence, and a helmet only for riders under 16; the City holds stand-up scooters to 10 mph, and from 8 p.m. to 4 a.m. on Fridays, Saturdays and Sundays you may not ride or park a shared scooter on Orange Avenue downtown.',
+  lede: 'You can rent e-scooters in Orlando from Lime and Bird, two of the three companies the City of Orlando lists in its scooter share programme; the third, Veo, rents e-bikes. The map shows Lime’s scooters and Veo’s e-bikes but not Bird’s scooters, and no open source gives Lime’s or Bird’s price, so check the app before you unlock. Florida law requires no driver’s licence, and a helmet only for riders under 16; the City holds stand-up scooters to 10 mph, and from 8 p.m. to 4 a.m. on Fridays, Saturdays and Sundays you may not ride or park a shared scooter on Orange Avenue downtown.',
   published: '2026-10-29',
-  updated: '2026-10-29',
+  updated: '2026-12-24',
   city: 'us:fl:Orlando',
   sections: [
     {
       heading: 'Which e-scooters can you rent in Orlando?',
       blocks: [
         'Electric scooter rental in Orlando means **Lime** or **Bird**. The City of Orlando lets companies rent dockless bikes and scooters under permits, and regulates them under Chapter 10 of its City Code. Its Bike Share & Scooter Share page, read on 29 October 2026, lists three companies: Lime, Bird and Veo.',
-        'Lime and Bird rent stand-up e-scooters. Veo’s open data listed only e-bikes in Orlando on 29 October 2026, no scooters: rent those in the Veo app.',
+        'Lime and Bird rent stand-up e-scooters. Veo’s open data listed only e-bikes in Orlando on 29 October 2026, no scooters. They cost $1 to unlock and $0.42 a minute plus tax, and you rent them in the Veo app.',
         'At 4:23 p.m. on Thursday 29 October 2026 the [Orlando map](map:us:fl:Orlando) showed about 750 Lime scooters as last counted, so some may have moved since: the map’s count, not Lime’s fleet. The total covers Lime’s whole Orlando area, which reaches past the city line: it includes Lime’s scooters on International Drive, in unincorporated Orange County, which runs a scooter programme of its own there.',
-        'For Lime scooters the map shows each one’s position and charge, but no price. **Bird’s scooters aren’t on the map**, and nor are Veo’s e-bikes: open the Bird or Veo app to find them. **First ride?** See [how to rent an e-scooter](guide:how-to-rent).',
+        'For Lime scooters the map shows each one’s position and charge, but no price. Veo’s e-bikes are there too: choose Bikes. **Bird’s scooters aren’t on the map**: open the Bird app to find them. **First ride?** See [how to rent an e-scooter](guide:how-to-rent).',
       ],
     },
     {
@@ -33,7 +33,7 @@ const guide: Guide = {
             rows: [
               ['Lime', 'Stand-up e-scooters', 'The Lime app shows it', 'Yes: position and charge'],
               ['Bird', 'Stand-up e-scooters', 'The Bird app shows it', 'No'],
-              ['Veo', 'E-bikes', '$1 to unlock plus $0.42 a minute, plus tax, in Veo’s open data', 'No'],
+              ['Veo', 'E-bikes', '$1 to unlock plus $0.42 a minute, plus tax, in Veo’s open data', 'Yes, under Bikes'],
             ],
           },
         },
@@ -76,7 +76,7 @@ const guide: Guide = {
             '**Lake Eola Park.** Scooters and bikes are banned in some city parks, Lake Eola among them, the City says, and its park rules ban bike riding in any city park except on a posted bike trail. Park outside and walk the 0.9-mile path around the lake; the park is open from 6 a.m. to 11:59 p.m.',
           ],
         },
-        'The map draws no zones in Orlando. The City says any other places where scooters are banned are shown on the maps in each company’s app, so check it before you set off.',
+        'Zoomed in, the [Orlando map](map:us:fl:Orlando) draws the no-ride and no-parking areas and the parking spots the City publishes. The City says any other places where scooters are banned are shown on the maps in each company’s app, so check it before you set off.',
       ],
     },
     {
@@ -125,7 +125,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Which scooter companies operate in Orlando?',
-      answer: 'Lime and Bird rent e-scooters, and Veo rents e-bikes: the City of Orlando’s scooter share page lists all three. The [Orlando map](map:us:fl:Orlando) shows Lime’s scooters; Bird’s and Veo’s are in their own apps.',
+      answer: 'Lime and Bird rent e-scooters, and Veo rents e-bikes: the City of Orlando’s scooter share page lists all three. The [Orlando map](map:us:fl:Orlando) shows Lime’s scooters and, under Bikes, Veo’s e-bikes; Bird’s scooters are only in the Bird app.',
     },
     {
       question: 'Can you ride a scooter on Orange Avenue at night?',

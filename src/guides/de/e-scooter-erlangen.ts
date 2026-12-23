@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Erlangen: Voi, Dott und Bolt, die Regeln der Stadt und die Bergkirchweih',
   lede: 'Einen E-Scooter in Erlangen leihst du ab 18 und ohne Führerschein bei Voi, Dott (früher Tier) oder Bolt: Diese drei Anbieter nennt die Stadt. Du fährst auf Radweg oder Fahrbahn, nie auf dem Gehweg, auch nicht, wenn er für Radfahrer freigegeben ist. Am Schlossplatz, Hugenottenplatz und Rathausplatz, im Schlossgarten und in den Parks kannst du die Fahrt nicht beenden. Auf dem Gelände der Bergkirchweih sind E-Scooter verboten, und in Bus und U-Bahn des VGN darf laut dpa seit Mai 2024 keiner mit.',
   published: '2026-11-01',
-  updated: '2026-12-06',
+  updated: '2026-12-24',
   city: 'de:Erlangen',
   sections: [
     {
@@ -132,7 +132,7 @@ const guide: Guide = {
           list: [
             '**Die Bergkirchweih ist Kulturerbe.** Seit 2026 ist sie offiziell als immaterielles Kulturerbe anerkannt, und für 2027 wurde erstmals eine Bergkönigin gewählt, die 21-jährige Leonie Ott.',
             '**Nachtschicht für leere Akkus.** Laut dem Mustervertrag von 2020 holen die Anbieter zu schwach geladene Scooter nach 22 Uhr von der Strasse und verteilen sie bis 6 Uhr neu. Mindestens 80 Prozent ihrer Scooter sollen fahrbereit sein, mit mindestens 20 Prozent Akku.',
-            '**Leihräder boomen.** Im ersten Halbjahr 2026 zählte die Stadt rund 77.000 Ausleihen von VAG_Rad in Erlangen, 57 Prozent mehr als ein Jahr zuvor; der Juli 2026 war mit rund 32.000 der beste Monat seit dem Start. Stationen stehen etwa am Hugenottenplatz, am Waldkrankenhaus, am Siemens Campus und seit September in Alterlangen; in der Flexzone der Innenstadt gibst du das Rad auch auf öffentlichen Wegen und Plätzen zurück. Leihräder zeigt die ScootRadar-Karte nicht.',
+            '**Leihräder boomen.** Im ersten Halbjahr 2026 zählte die Stadt rund 77.000 Ausleihen von VAG_Rad in Erlangen, 57 Prozent mehr als ein Jahr zuvor; der Juli 2026 war mit rund 32.000 der beste Monat seit dem Start. Stationen stehen etwa am Hugenottenplatz, am Waldkrankenhaus, am Siemens Campus und seit September in Alterlangen; in der Flexzone der Innenstadt gibst du das Rad auch auf öffentlichen Wegen und Plätzen zurück. Die [Karte von Erlangen](map:de:Erlangen) zeigt die Räder und Stationen unter «Bikes».',
             '**Vertragspartner ist noch Tier.** In der Tabelle der Stadt heisst Dott noch Tier, und wer einen Dott-Scooter leiht, schliesst den Vertrag laut Dotts AGB tatsächlich mit der TIER Mobility SE in Berlin.',
           ],
         },

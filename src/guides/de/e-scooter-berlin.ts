@@ -6,11 +6,11 @@ const guide: Guide = {
   topic: 'berlin',
   name: 'E-Scooter Berlin: Anbieter, Preise, Parken',
   title: 'E-Scooter Berlin 2026: Lime, Bolt, Voi, Dott, Zeus, Parken',
-  description: 'E-Scooter in Berlin mietest du bei Lime, Bolt, Voi, Dott und in zwei Bezirken bei Zeus. 10 Minuten: rund 3,19 € mit Voi, 3,65 € mit Dott. Nie auf dem Gehweg.',
+  description: 'E-Scooter in Berlin mietest du bei Lime, Bolt, Voi, Dott und in zwei Bezirken bei Zeus. 10 Minuten: rund 3,09 € mit Dott, 3,19 € mit Voi. Nie auf dem Gehweg.',
   headline: 'E-Scooter Berlin: Anbieter, Preise, Parkzonen und was du wissen musst',
-  lede: 'E-Scooter in Berlin mietest du bei Lime, Bolt, Voi oder Dott, in Spandau und Reinickendorf auch bei Zeus: App laden, ohne Führerschein registrieren, QR-Code scannen. Bolt, Dott, Lime und Zeus vermieten erst ab 18. Zehn Minuten kosten bei Voi rund 3,19 € und bei Dott rund 3,65 € (Standardtarife, Stand November 2026); die anderen zeigen den Preis in der App. Du fährst auf dem Radweg, nie auf dem Gehweg oder durch Parks, und rund um die Sehenswürdigkeiten in Mitte beendest du die Fahrt nur an markierten Flächen wie den Jelbi-Punkten.',
+  lede: 'E-Scooter in Berlin mietest du bei Lime, Bolt, Voi oder Dott, in Spandau und Reinickendorf auch bei Zeus: App laden, ohne Führerschein registrieren, QR-Code scannen. Bolt, Dott, Lime und Zeus vermieten erst ab 18. Zehn Minuten kosten bei Dott rund 3,09 € und bei Voi rund 3,19 € (Standardtarife, Stand Dezember 2026); die anderen zeigen den Preis in der App. Du fährst auf dem Radweg, nie auf dem Gehweg oder durch Parks, und rund um die Sehenswürdigkeiten in Mitte beendest du die Fahrt nur an markierten Flächen wie den Jelbi-Punkten.',
   published: '2026-10-12',
-  updated: '2026-12-08',
+  updated: '2026-12-24',
   city: 'de:Berlin',
   sections: [
     {
@@ -35,11 +35,11 @@ const guide: Guide = {
         'Du zahlst fürs Entsperren und dann pro Minute.',
         {
           table: {
-            caption: 'E-Scooter-Preise in Berlin (Standardtarife, Stand November 2026)',
+            caption: 'E-Scooter-Preise in Berlin (Standardtarife, Stand Dezember 2026)',
             head: ['Anbieter', 'Entsperren', 'Pro Minute', '10 Minuten', '20 Minuten'],
             rows: [
               ['Voi', '0,49 €', '0,27 €', 'rund 3,19 €', 'rund 5,89 €'],
-              ['Dott', '0,75 €', '0,29 €', 'rund 3,65 €', 'rund 6,55 €'],
+              ['Dott', '0,49 €', '0,26 €', 'rund 3,09 €', 'rund 5,69 €'],
               ['Bolt (für ganz Deutschland)', 'kleine Gebühr', 'ab 0,15 €, je nach Standort', 'in der App', 'in der App'],
               ['Lime, Zeus', 'in der App', 'in der App', 'in der App', 'in der App'],
             ],

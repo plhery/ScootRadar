@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'Scooters eléctricos en Monterrey y San Pedro: Whoosh, JET y Lime, dónde encontrarlos y las reglas para andar',
   lede: 'Los scooters eléctricos de Monterrey y San Pedro Garza García se rentan con tres apps: Whoosh, GO JET (de JET) y Lime. En Monterrey rentan Whoosh y Lime, y en San Pedro, Whoosh y JET. Whoosh cobra un monto por desbloquear más una tarifa por minuto que cambia con la demanda, y JET cobra por desbloqueo y por tiempo de uso. Whoosh prohíbe andar por la banqueta, y Whoosh y JET piden ser mayor de edad.',
   published: '2026-10-25',
-  updated: '2026-12-06',
+  updated: '2026-12-24',
   city: 'mx:Monterrey',
   sections: [
     {
@@ -25,7 +25,7 @@ const guide: Guide = {
           ],
         },
         'El [mapa de Monterrey](map:mx:Monterrey) muestra los scooters de Whoosh, JET y Lime.',
-        '**Bicis.** El mapa no muestra las bicis eléctricas de Lime. En el Parque Fundidora, Rueda Verde renta bicis y scooters por hora en sus módulos desde abril de 2026 (Publimetro).',
+        '**Bicis.** El [mapa de Monterrey](map:mx:Monterrey) muestra también las bicis eléctricas de Lime: elige «Bicis». En el Parque Fundidora, Rueda Verde renta bicis y scooters por hora en sus módulos desde abril de 2026 (Publimetro).',
       ],
     },
     {

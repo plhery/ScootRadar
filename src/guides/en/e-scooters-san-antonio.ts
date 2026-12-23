@@ -6,11 +6,11 @@ const guide: Guide = {
   topic: 'san-antonio',
   name: 'E-scooters in San Antonio, Texas',
   title: 'E-scooters in San Antonio 2026: Bird, Veo, prices, rules',
-  description: 'E-scooters in San Antonio: Bird and Veo, Veo at $1 + $0.43 a minute, the City rules, the River Walk and Alamo bans, parking, VIA buses and the airport.',
+  description: 'E-scooters in San Antonio: Bird and Veo, Veo at $1 + $0.39 a minute, the City rules, the River Walk and Alamo bans, parking, VIA buses and the airport.',
   headline: 'E-scooters in San Antonio: Bird and Veo, what a ride costs, the rules and where you can’t ride',
-  lede: 'Electric scooter rental in San Antonio means Bird or Veo, the two companies under City contracts since October 2023, each allowed up to 1,000 vehicles; Lime left in January 2020. As of November 2026 a Veo costs $1 to unlock and $0.43 a minute plus tax, stand-up or seated, so a 10-minute ride costs $5.30. The City Code sets the riding age at 16, bans riding on sidewalks and keeps scooters off the River Walk, Alamo Plaza, parks and trails.',
+  lede: 'Electric scooter rental in San Antonio means Bird or Veo, the two companies under City contracts since October 2023, each allowed up to 1,000 vehicles; Lime left in January 2020. As of December 2026 a Veo costs $1 to unlock and $0.39 a minute plus tax, stand-up or seated, so a 10-minute ride costs $4.90. The City Code sets the riding age at 16, bans riding on sidewalks and keeps scooters off the River Walk, Alamo Plaza, parks and trails.',
   published: '2026-10-22',
-  updated: '2026-10-23',
+  updated: '2026-12-24',
   city: 'us:tx:San Antonio',
   sections: [
     {
@@ -31,16 +31,16 @@ const guide: Guide = {
     {
       heading: 'How much does a scooter cost in San Antonio?',
       blocks: [
-        'As of November 2026 Veo’s open data gives one rate for its stand-up and seated scooters: $1 to unlock and $0.43 a minute, plus tax. For Bird, check the price in its app before you unlock.',
+        'As of December 2026 Veo’s open data gives one rate for its stand-up and seated scooters: $1 to unlock and $0.39 a minute, plus tax. For Bird, check the price in its app before you unlock.',
         {
           table: {
-            caption: 'Veo scooter prices in San Antonio as of November 2026, before tax',
+            caption: 'Veo scooter prices in San Antonio as of December 2026, before tax',
             head: ['Ride', 'Veo, stand-up or seated'],
             rows: [
               ['Unlock', '$1'],
-              ['Rate', '$0.43 a minute'],
-              ['10 minutes', '$5.30'],
-              ['20 minutes', '$9.60'],
+              ['Rate', '$0.39 a minute'],
+              ['10 minutes', '$4.90'],
+              ['20 minutes', '$8.80'],
               ['30 minutes', '$13.90'],
             ],
           },
@@ -142,7 +142,7 @@ const guide: Guide = {
     },
     {
       question: 'How much is a Veo scooter in San Antonio?',
-      answer: 'As of November 2026 Veo’s open data gives $1 to unlock and $0.43 a minute, plus tax, stand-up or seated: $5.30 for 10 minutes.',
+      answer: 'As of December 2026 Veo’s open data gives $1 to unlock and $0.39 a minute, plus tax, stand-up or seated: $4.90 for 10 minutes.',
     },
     {
       question: 'Can you ride a scooter on the River Walk?',

@@ -6,11 +6,11 @@ const guide: Guide = {
   topic: 'kaiserslautern',
   name: 'E-Scooter Kaiserslautern: Anbieter, Preise, Parken',
   title: 'E-Scooter Kaiserslautern 2026: Dott-App, Preise und Parken',
-  description: 'E-Scooter Kaiserslautern: nur Dott, 1 € plus 0,41 € pro Minute (Stand November 2026). Wo du parkst, was an FCK-Spieltagen und in Bus und Bahn gilt.',
+  description: 'E-Scooter Kaiserslautern: nur Dott, 1 € plus 0,46 € pro Minute (Stand Dezember 2026). Wo du parkst, was an FCK-Spieltagen und in Bus und Bahn gilt.',
   headline: 'E-Scooter Kaiserslautern: Dott, Preise, Verbotszonen, der Betzenberg und was in Bus und Bahn gilt',
-  lede: 'Einen E-Scooter in Kaiserslautern leihst du in der **Dott-App**: Dott ist der einzige Anbieter, den die Stadt nennt, und vermietet ab 18, ohne Führerschein. Entsperren kostet 1 €, jede Minute 0,41 €, zehn Minuten also 5,10 € und zwanzig 9,20 € (Stand November 2026). In der Fussgängerzone und in Parks darfst du laut Stadt nicht abstellen; rund um Hauptbahnhof und Fritz-Walter-Stadion endet eine Dott-Fahrt nur auf Dotts Abstellzonen. In den Bus darf der Leih-Scooter nicht. Ramstein und Landstuhl liegen ausserhalb von Dotts Gebiet.',
+  lede: 'Einen E-Scooter in Kaiserslautern leihst du in der **Dott-App**: Dott ist der einzige Anbieter, den die Stadt nennt, und vermietet ab 18, ohne Führerschein. Entsperren kostet 1 €, jede Minute 0,46 €, zehn Minuten also 5,60 € und zwanzig 10,20 € (Stand Dezember 2026). In der Fussgängerzone und in Parks darfst du laut Stadt nicht abstellen; rund um Hauptbahnhof und Fritz-Walter-Stadion endet eine Dott-Fahrt nur auf Dotts Abstellzonen. In den Bus darf der Leih-Scooter nicht. Ramstein und Landstuhl liegen ausserhalb von Dotts Gebiet.',
   published: '2026-10-17',
-  updated: '2026-12-08',
+  updated: '2026-12-24',
   city: 'de:Kaiserslautern',
   sections: [
     {
@@ -29,11 +29,11 @@ const guide: Guide = {
             caption: 'E-Scooter-Preise in Kaiserslautern (Datenfeed von Dott, Stand November 2026)',
             head: ['Anbieter', 'Entsperren', 'Pro Minute', '10 Minuten', '20 Minuten'],
             rows: [
-              ['Dott', '1,00 €', '0,41 €', '5,10 €', '9,20 €'],
+              ['Dott', '1,00 €', '0,46 €', '5,60 €', '10,20 €'],
             ],
           },
         },
-        'Eine halbe Stunde kostet damit 13,30 €. Verbindlich ist der Preis, den die App vor dem Entsperren zeigt.',
+        'Eine halbe Stunde kostet damit 14,80 €. Verbindlich ist der Preis, den die App vor dem Entsperren zeigt.',
         'Für längere Wege ist **VRNnextbike** günstiger, das Leihrad im Verkehrsverbund Rhein-Neckar (VRN). Es fährt seit Juni 2017 in Kaiserslautern, laut Stadt an 24 Stationen in der Innenstadt, etwa am Hauptbahnhof, an der Uni und am Volkspark. Es kostet 1 € pro 15 Minuten, höchstens 12 € in 24 Stunden. Im Monats-Abo für 10 € sind die ersten 30 Minuten jeder Fahrt inklusive. Das Rad gibst du an einer Station zurück, sonst kostet es 20 € Servicegebühr (Stand November 2026). Laut Wochenblatt (31. August 2026) heisst das System ab März 2027 VRNrad, und die Flotte in Kaiserslautern soll dann fast doppelt so gross sein, mit mehr als 70 Pedelecs.',
       ],
     },
@@ -136,7 +136,7 @@ const guide: Guide = {
     },
     {
       question: 'Was kostet ein E-Scooter in Kaiserslautern?',
-      answer: '1 € fürs Entsperren und 0,41 € pro Minute, zehn Minuten also 5,10 € und zwanzig Minuten 9,20 € (Dott, Stand November 2026).',
+      answer: '1 € fürs Entsperren und 0,46 € pro Minute, zehn Minuten also 5,60 € und zwanzig Minuten 10,20 € (Dott, Stand Dezember 2026).',
     },
     {
       question: 'Darf ich durch die Fussgängerzone fahren?',

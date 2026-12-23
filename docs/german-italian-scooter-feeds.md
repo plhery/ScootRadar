@@ -800,7 +800,13 @@ scooter town, its box MOIN's.
     18 October 2026.
   - Hamburg and Dresden receive the operators' MDS data for the city only.
   - On Mobilithek, Voi publishes static NeTEx (zones, parking spots and fares)
-    for 22 German cities, but no vehicles. The only live scooter offer there
+    for 22 German cities, but no vehicles. The files have lost the cents of the
+    unlock fee, since some day between November and 6 December 2026: on
+    24 December all 14 of Voi's areas that also have a GBFS price agreed on the
+    minute, but the file said 0 where Voi charges 0.49 and 1 where it charges
+    0.99 (Stuttgart, Tübingen, Karlsruhe). So take the minute price from it, never
+    the unlock fee: the guides of Stuttgart said "nothing to unlock" for
+    18 days. The only live scooter offer there
     is Karlsruhe's, which the map already reads through MobiData BW.
 
 ## Sources and recheck

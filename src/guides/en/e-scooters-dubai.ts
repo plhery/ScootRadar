@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Dubai: the RTA permit, where you may ride, the fines and what a rental costs',
   lede: 'You can rent an e-scooter in Dubai from Dott, Lime or Skurtt, all approved by the RTA. You must be 16, and unless you hold a UAE or international driving licence, or one the UAE accepts, you need the RTA’s free online e-scooter permit, on a rental too: riding without it costs AED 200. Ride only on the RTA’s designated cycle tracks and e-scooter districts, such as Dubai Marina, JLT, Downtown, Business Bay and Al Karama, never on main roads, pavements or jogging tracks (AED 200). Wear a helmet and a reflective vest (AED 200), keep to 20 km/h on the tracks (AED 100), ride alone (AED 300 for a passenger), walk the scooter across pedestrian crossings and park only in marked spots. As of November 2026 Dott charges AED 3.50 to unlock plus AED 1.50 a minute, AED 18.50 for 10 minutes; Lime’s and Skurtt’s apps show their price before you unlock.',
   published: '2026-10-16',
-  updated: '2026-12-06',
+  updated: '2026-12-24',
   city: 'ae:Dubai',
   sections: [
     {
@@ -25,7 +25,7 @@ const guide: Guide = {
             '**Arnab**, a local operator. It’s still listed, but the RTA’s renting instructions name only the other three.',
           ],
         },
-        'The [map of Dubai](map:ae:Dubai) shows Dott’s scooters, Dubai Hills included.',
+        'The [map of Dubai](map:ae:Dubai) shows Dott’s scooters, Dubai Hills included, and Lime’s. Choose Bikes for Dott’s e-bikes and the stations of Careem BIKE.',
         'Abu Dhabi sets its own rules and zones, and there you rent from Dott or Lime: see our [Abu Dhabi guide](guide:abu-dhabi). Dott charges AED 3.20 to unlock plus AED 1.20 a minute there (as of December 2026).',
       ],
     },
@@ -89,6 +89,7 @@ const guide: Guide = {
             'Pavements and walking or jogging tracks: AED 200, also for leaving a scooter on a walking or jogging track.',
             'The cycle tracks at Saih Al Salam, Al Qudra and Meydan, which are for bicycles.',
             'Inside Metro and tram stations and on footbridges.',
+            'Jumeirah Beach Residence (JBR): its management banned e-scooters and e-bikes there in August 2024 (Khaleej Times).',
             'Pedestrian crossings: get off and walk the scooter across, or pay AED 200.',
           ],
         },
@@ -188,6 +189,7 @@ const guide: Guide = {
     { title: 'Dott: open data for Dubai Hills (GBFS: prices, area)', url: 'https://gbfs.api.ridedott.com/public/v2/dubai-hills/gbfs.json' },
     { title: 'Dott: open data for Abu Dhabi (GBFS: prices)', url: 'https://gbfs.api.ridedott.com/public/v2/abu-dhabi/gbfs.json' },
     { title: 'The National: UAE traffic rules from 2027, e-scooter permits from age 15 (3 November 2026)', url: 'https://www.thenationalnews.com/news/uae/2026/11/03/uae-traffic-laws-2027-vehicle-registration-fees-e-scooter-rules/' },
+    { title: 'Khaleej Times: e-scooters and e-bikes banned in JBR (8 August 2024)', url: 'https://www.khaleejtimes.com/uae/transport/dubai-ban-on-e-scooters-and-e-bikes-in-jbr-for-safety-of-residents-visitors' },
     { title: 'Khaleej Times: e-scooter permits mandatory from 2027, Cabinet Resolution No. 174 of 2026', url: 'https://www.khaleejtimes.com/uae/new-uae-traffic-rules-2027-e-scooter-permits-mandatory-minimum-age-set-at-15' },
     { title: 'Gulf News: UAE e-scooter rules 2027, Cabinet Decision No. 174 of 2026 (9 November 2026)', url: 'https://gulfnews.com/living-in-uae/transport/uae-e-scooter-rules-2027-permit-age-safety-restrictions-1.500741259' },
     { title: 'Dubai Airports: Metro at DXB', url: 'https://dubaiairports.ae/transport/metro' },

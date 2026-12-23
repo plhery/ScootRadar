@@ -6,11 +6,11 @@ const guide: Guide = {
   topic: 'stuttgart',
   name: 'E-Scooter Stuttgart: Anbieter, Preise, Parken',
   title: 'E-Scooter Stuttgart 2026: Ausleihen, Preise, Regeln, Parken',
-  description: 'E-Scooter in Stuttgart ausleihen: Voi, Dott, Lime und Bolt, zehn Minuten ab 2,40 € (Stand Dezember 2026), die Regeln, Parken in der City, Bus und Bahn.',
+  description: 'E-Scooter in Stuttgart ausleihen: Voi, Dott, Lime und Bolt, zehn Minuten ab 2,89 € (Stand Dezember 2026), die Regeln, Parken in der City, Bus und Bahn.',
   headline: 'E-Scooter Stuttgart: Anbieter, Preise, Parkzonen und was auf dem Wasen gilt',
-  lede: 'Einen E-Scooter in Stuttgart leihst du ab 18 und ohne Führerschein bei Voi, Dott (früher TIER), Lime oder Bolt, jeweils über deren App: Sie zeigt freie Scooter auf einer Karte, und mit ihr entsperrst du einen. Zehn Minuten kosten 2,40 € bei Voi, 3,19 € bei Bolt und 3,39 € bei Dott; Lime nennt 1,00 € plus 0,22 € pro Minute, zzgl. MwSt. (Stand 6. Dezember 2026). Bis 49 Minuten ist Voi am günstigsten, erst ab 50 Minuten Bolt. In der City beendest du die Fahrt nur an markierten Flächen, in Fussgängerzonen, in Parks, am Flughafen und an der Messe gar nicht. Deinen eigenen Scooter nimmst du zusammengeklappt jederzeit kostenlos in Bus und Bahn des VVS mit, einen Leih-Scooter nie.',
+  lede: 'Einen E-Scooter in Stuttgart leihst du ab 18 und ohne Führerschein bei Voi, Dott (früher TIER), Lime oder Bolt, jeweils über deren App: Sie zeigt freie Scooter auf einer Karte, und mit ihr entsperrst du einen. Zehn Minuten kosten 2,89 € bei Voi, 3,19 € bei Bolt und 3,39 € bei Dott; Lime nennt 1,00 € plus 0,22 € pro Minute, zzgl. MwSt. (Stand 24. Dezember 2026). Bis 25 Minuten ist Voi am günstigsten, danach Bolt. In der City beendest du die Fahrt nur an markierten Flächen, in Fussgängerzonen, in Parks, am Flughafen und an der Messe gar nicht. Deinen eigenen Scooter nimmst du zusammengeklappt jederzeit kostenlos in Bus und Bahn des VVS mit, einen Leih-Scooter nie.',
   published: '2026-10-13',
-  updated: '2026-12-08',
+  updated: '2026-12-24',
   city: 'de:Stuttgart',
   sections: [
     {
@@ -27,17 +27,17 @@ const guide: Guide = {
       blocks: [
         {
           table: {
-            caption: 'E-Scooter-Preise in Stuttgart (Stand 6. Dezember 2026)',
+            caption: 'E-Scooter-Preise in Stuttgart (Stand 24. Dezember 2026)',
             head: ['Anbieter', 'Entsperren', 'Pro Minute', '10 Minuten', '20 Minuten'],
             rows: [
-              ['Voi', '0,00 €', '0,24 €', '2,40 €', '4,80 €'],
+              ['Voi', '0,49 €', '0,24 €', '2,89 €', '5,29 €'],
               ['Bolt', '0,99 €', '0,22 €', '3,19 €', '5,39 €'],
               ['Lime (zzgl. MwSt.)', '1,00 €', '0,22 €', '3,20 €', '5,40 €'],
               ['Dott', '0,99 €', '0,24 €', '3,39 €', '5,79 €'],
             ],
           },
         },
-        'Bis 49 Minuten ist Voi am günstigsten, weil es fürs Entsperren nichts verlangt; erst ab 50 Minuten holt Bolt mit 0,22 € pro Minute auf. Laut Stadt zählt jede angefangene Minute. Verbindlich ist der Preis, den die App vor dem Entsperren zeigt.',
+        'Bis 25 Minuten ist Voi am günstigsten, weil es fürs Entsperren am wenigsten verlangt; auf längeren Fahrten ist es Bolt mit 0,22 € pro Minute. Laut Stadt zählt jede angefangene Minute. Verbindlich ist der Preis, den die App vor dem Entsperren zeigt.',
         'Wo der nächste Scooter steht, zeigt die [Live-Karte von Stuttgart](map:de:Stuttgart).',
       ],
     },
@@ -159,7 +159,7 @@ const guide: Guide = {
     },
     {
       question: 'Welcher E-Scooter-Anbieter ist in Stuttgart am günstigsten?',
-      answer: 'Für Fahrten bis 49 Minuten Voi: 0,00 € fürs Entsperren und 0,24 € pro Minute, zehn Minuten kosten also 2,40 € (Stand 6. Dezember 2026). Erst ab 50 Minuten ist Bolt mit 0,99 € plus 0,22 € pro Minute günstiger.',
+      answer: 'Für Fahrten bis 25 Minuten Voi: 0,49 € fürs Entsperren und 0,24 € pro Minute, zehn Minuten kosten also 2,89 € (Stand 24. Dezember 2026). Auf längeren Fahrten ist Bolt mit 0,99 € plus 0,22 € pro Minute günstiger.',
     },
     {
       question: 'Was kostet Lime in Stuttgart?',
@@ -191,7 +191,8 @@ const guide: Guide = {
     { title: 'Stadt Stuttgart: Grünflächensatzung (16. Juli 2015)', url: 'https://www.stuttgart.de/rathaus/verwaltung/stadtrecht/1/1-13-gruenflaechensatzung-der-landeshauptstadt-stuttgart' },
     { title: 'RegioRadStuttgart: Einstellung zum 30. November 2026', url: 'https://www.regioradstuttgart.de/de/ende' },
     { title: 'Stadt Stuttgart: Lime wird neuer Partner für das Fahrradverleihsystem in der Region (6. Oktober 2025)', url: 'https://www.stuttgart.de/service/aktuelle-meldungen/2025/oktober/neuer-partner-fuer-das-fahrradverleihsystem-in-der-region-stuttgart-gefunden-lime-wird-ab-2027-neuer-partner-der-kommunen' },
-    { title: 'Voi: Tarif und Zonen für Stuttgart (NeTEx)', url: 'https://api.voiapp.io/gbfs/open/v1/175/netex.xml' },
+    { title: 'MobiData BW: Tarife von Voi (GBFS)', url: 'https://api.mobidata-bw.de/sharing/gbfs/v3/voi_de/system_pricing_plans' },
+    { title: 'Voi: Zonen für Stuttgart (NeTEx)', url: 'https://api.voiapp.io/gbfs/open/v1/175/netex.xml' },
     { title: 'MobiData BW: Datenfeed von Bolt in Stuttgart (GBFS, Datenlizenz Deutschland – Namensnennung – Version 2.0)', url: 'https://api.mobidata-bw.de/sharing/gbfs/v3/bolt_stuttgart/gbfs' },
     { title: 'MobiData BW: Datenfeed von Dott in Stuttgart (GBFS, Datenlizenz Deutschland – Namensnennung – Version 2.0)', url: 'https://api.mobidata-bw.de/sharing/gbfs/v3/dott_stuttgart/gbfs' },
     { title: 'MobiData BW: Datenfeed von Lime in Baden-Württemberg (GBFS, Datenlizenz Deutschland – Namensnennung – Version 2.0)', url: 'https://api.mobidata-bw.de/sharing/gbfs/v3/lime_bw/gbfs' },

@@ -6,11 +6,11 @@ const guide: Guide = {
   topic: 'stuttgart',
   name: 'Renting an e-scooter in Stuttgart',
   title: 'E-scooters in Stuttgart: Voi, Bolt, Lime, Dott and rules',
-  description: 'E-scooters in Stuttgart: Voi, Bolt, Lime and Dott, ten minutes from €2.40, where to park, the Königstraße and the parks, the Wasen, VVS and fines.',
+  description: 'E-scooters in Stuttgart: Voi, Bolt, Lime and Dott, ten minutes from €2.89, where to park, the Königstraße and the parks, the Wasen, VVS and fines.',
   headline: 'E-scooters in Stuttgart: Voi, Bolt, Lime and Dott, prices, parking, the Wasen and VVS',
-  lede: 'To rent an e-scooter in Stuttgart, use the Voi, Bolt, Lime or Dott app: you must be 18 but need no driving licence. Voi charges nothing to unlock and €0.24 a minute (as of 6 December 2026), so ten minutes cost €2.40. Ride on the cycle path or the road, never on the pavement or the Königstraße. At the busiest spots you may park only on a marked bay, and never in a park. VVS takes your own folded e-scooter free at any time, but never a rental.',
+  lede: 'To rent an e-scooter in Stuttgart, use the Voi, Bolt, Lime or Dott app: you must be 18 but need no driving licence. Voi charges €0.49 to unlock and €0.24 a minute (as of 24 December 2026), so ten minutes cost €2.89. Ride on the cycle path or the road, never on the pavement or the Königstraße. At the busiest spots you may park only on a marked bay, and never in a park. VVS takes your own folded e-scooter free at any time, but never a rental.',
   published: '2026-12-06',
-  updated: '2026-12-06',
+  updated: '2026-12-24',
   city: 'de:Stuttgart',
   sections: [
     {
@@ -25,17 +25,17 @@ const guide: Guide = {
       blocks: [
         {
           table: {
-            caption: 'E-scooter prices in Stuttgart (standard rates, as of 6 December 2026)',
+            caption: 'E-scooter prices in Stuttgart (standard rates, as of 24 December 2026)',
             head: ['Operator', 'Unlock', 'Per minute', '10 minutes', '20 minutes'],
             rows: [
-              ['Voi', '€0', '€0.24', '€2.40', '€4.80'],
+              ['Voi', '€0.49', '€0.24', '€2.89', '€5.29'],
               ['Bolt', '€0.99', '€0.22', '€3.19', '€5.39'],
               ['Dott', '€0.99', '€0.24', '€3.39', '€5.79'],
               ['Lime (before VAT)', '€1.00', '€0.22', '€3.20', '€5.40'],
             ],
           },
         },
-        'Voi is the cheapest for any ride up to 49 minutes; from 50 minutes Bolt’s lower minute rate wins. Lime gives its Stuttgart prices before VAT, and some of its scooters cost €0.25 a minute. You pay for every minute you start, and the price your app shows before you unlock is the one that counts.',
+        'Voi is the cheapest for any ride up to 25 minutes; on longer rides Bolt’s lower minute rate wins. Lime gives its Stuttgart prices before VAT, and a few of its scooters have a lower rate. You pay for every minute you start, and the price your app shows before you unlock is the one that counts.',
       ],
     },
     {
@@ -127,7 +127,7 @@ const guide: Guide = {
     },
     {
       question: 'Which e-scooter is cheapest in Stuttgart?',
-      answer: 'Voi, for any ride up to 49 minutes: nothing to unlock and €0.24 a minute, so ten minutes cost €2.40 (as of 6 December 2026). From 50 minutes Bolt, at €0.99 to unlock and €0.22 a minute, costs less.',
+      answer: 'Voi, for any ride up to 25 minutes: €0.49 to unlock and €0.24 a minute, so ten minutes cost €2.89 (as of 24 December 2026). On longer rides Bolt, at €0.99 to unlock and €0.22 a minute, costs less.',
     },
     {
       question: 'Can I ride an e-scooter on the Königstraße or in a park?',
@@ -157,7 +157,8 @@ const guide: Guide = {
     { title: 'Stuttgarter Zeitung: the Königstraße, a pedestrian zone since 1978 (25 December 2013, German)', url: 'https://www.stuttgarter-zeitung.de/lokales/stuttgart/von-zeit-zu-zeit-die-koenigstrasse-in-stuttgart-die-koenigstrasse-pulsader-der-stadt-78936623.html' },
     { title: 'VVS: taking bicycles and e-scooters on buses and trains (German)', url: 'https://www.vvs.de/fahrradmitnahme' },
     { title: 'RegioRadStuttgart: the service ends on 30 November 2026 (German)', url: 'https://www.regioradstuttgart.de/de/ende' },
-    { title: 'Voi: Stuttgart fares and zones (NeTEx)', url: 'https://api.voiapp.io/gbfs/open/v1/175/netex.xml' },
+    { title: 'MobiData BW: Voi’s fares (GBFS)', url: 'https://api.mobidata-bw.de/sharing/gbfs/v3/voi_de/system_pricing_plans' },
+    { title: 'Voi: Stuttgart zones (NeTEx)', url: 'https://api.voiapp.io/gbfs/open/v1/175/netex.xml' },
     { title: 'MobiData BW: Bolt Stuttgart prices and areas (GBFS)', url: 'https://api.mobidata-bw.de/sharing/gbfs/v3/bolt_stuttgart/gbfs' },
     { title: 'MobiData BW: Dott Stuttgart prices and areas (GBFS)', url: 'https://api.mobidata-bw.de/sharing/gbfs/v3/dott_stuttgart/gbfs' },
     { title: 'MobiData BW: Lime Baden-Württemberg prices and zones (GBFS)', url: 'https://api.mobidata-bw.de/sharing/gbfs/v3/lime_bw/gbfs' },
