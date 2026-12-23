@@ -167,7 +167,7 @@ extension ScooterProvider {
         ScooterProviderDetails(key: "velo_antwerpen", name: "Velo Antwerpen", initials: "VA", color: 0xD31346, app: "https://www.velo-antwerpen.be/", appStoreID: 534476508),
         ScooterProviderDetails(key: "bike_itau", name: "Bike Itaú", initials: "BI", color: 0xC84E01, app: "https://bikeitau.com.br/", appStoreID: 1270864475),
         ScooterProviderDetails(key: "stadtrad_hamburg", name: "StadtRAD Hamburg", initials: "SR", color: 0xE0001A, app: "https://stadtrad.hamburg.de/de", appStoreID: 420441561),
-        ScooterProviderDetails(key: "tembici", name: "Tembici", initials: "Tb", color: 0xE40077, app: "https://tembici.com.co/", appStoreID: 1298652619),
+        ScooterProviderDetails(key: "tembici", name: "Tembici", initials: "Tb", color: 0xE40077, app: "https://www.tembici.com.br/", appStoreID: 1298652619),
         ScooterProviderDetails(key: "ba_ecobici", name: "BA Ecobici", initials: "BA", color: 0x203AE9, app: "https://www.baecobici.com.ar/", appStoreID: 1452339584),
         ScooterProviderDetails(key: "mibici", name: "MiBici", initials: "MB", color: 0x178555, app: "https://www.mibici.net/", appStoreID: 6760352055),
         ScooterProviderDetails(key: "molbubi", name: "MOL Bubi", initials: "Bu", color: 0x57802A, app: "https://molbubi.hu/", appStoreID: 916249357),
@@ -449,20 +449,22 @@ extension ScooterRentalLinkPolicy {
         // Open in opens the app's store page. Its red is its icon's own (5.3 to 1); the icon's yellow would not read
         // under white initials.
         "velo_antwerpen": ProviderPolicy(schemes: [], httpsHosts: []),
-        // Bike Itaú is Tembici's docked bike share in Rio de Janeiro, São Paulo, Salvador and Santiago, its orange
-        // bikes rented in one app for all its towns. Its feeds (GBFS 3.0, <town>.publicbikesystem.net, PBSC's system)
-        // list no bike and link no station: Open in opens the app's store page. Tembici's share in Bogotá is rented in
-        // its tembici. app (tembici), and Buenos Aires's in BA Ecobici's (ba_ecobici). Its orange, #fe6301 on its icon,
-        // is darkened to read under white initials (4.6 to 1).
+        // Bike Itaú is Tembici's docked bike share in Rio de Janeiro, São Paulo, Salvador, Recife, Porto Alegre and
+        // Santiago, its orange bikes rented in one app for all its towns. Its feeds (GBFS 3.0,
+        // <town>.publicbikesystem.net, PBSC's system) list no bike and link no station: Open in opens the app's store
+        // page. Tembici's shares in Bogotá, Curitiba and Brasília are rented in its tembici. app (tembici), and Buenos
+        // Aires's in BA Ecobici's (ba_ecobici). Its orange, #fe6301 on its icon, is darkened to read under white
+        // initials (4.6 to 1).
         "bike_itau": ProviderPolicy(schemes: [], httpsHosts: []),
         // StadtRAD Hamburg is the city's docked bike share, run by DB Connect, its red bikes and electric cargo bikes
         // rented in its own app. Its stations are read from the city's open data (stadtradStations), which lists no
         // bike by itself and links no station: Open in opens the app's store page. Its red is its icon's own.
         "stadtrad_hamburg": ProviderPolicy(schemes: [], httpsHosts: []),
-        // Tembici's docked bike share in Bogotá is rented in its own app, tembici., not Bike Itaú's, which Colombia's
-        // App Store does not offer. Its feed (GBFS 3.0, bogota.publicbikesystem.net, PBSC's system) lists no bike and
-        // links no station: Open in opens the app's store page. Its magenta, #f80082 on its icon, is darkened a little
-        // to read under white initials (4.6 to 1).
+        // Tembici's docked bike shares in Bogotá, Curitiba and Brasília are rented in its own app, tembici., which its
+        // page of each town links, not Bike Itaú's, which carries the bank's name in its other towns. Its feeds (GBFS
+        // 3.0, <town>.publicbikesystem.net, PBSC's system) list no bike and link no station: Open in opens the app's
+        // store page. Its site, in Portuguese, Spanish and English, leads to each town's. Its magenta, #f80082 on its
+        // icon, is darkened a little to read under white initials (4.6 to 1).
         "tembici": ProviderPolicy(schemes: [], httpsHosts: []),
         // BA Ecobici, Buenos Aires's docked bike share, is Tembici's and rented in its app, BA Ecobici por Tembici;
         // Mexico City's Ecobici (ecobici) is another share, with Lyft's app. Its feed (GBFS 3.0,
@@ -5452,6 +5454,11 @@ enum ScooterBundledCoverage {
         areas.append((.bike_itau, GeoBounds(south: -23.0359, west: -43.4845, north: -22.8517, east: -43.1599)))
         areas.append((.bike_itau, GeoBounds(south: -23.6233, west: -46.7456, north: -23.5257, east: -46.6296)))
         areas.append((.bike_itau, GeoBounds(south: -13.0182, west: -38.5375, north: -12.946, east: -38.3625)))
+        areas.append((.bike_itau, GeoBounds(south: -8.1645, west: -34.9578, north: -7.984, east: -34.8338)))
+        areas.append((.bike_itau, GeoBounds(south: -8.1908, west: -34.923, north: -8.1645, east: -34.9093)))
+        areas.append((.bike_itau, GeoBounds(south: -30.1404, west: -51.2593, north: -30.002, east: -51.1542)))
+        areas.append((.tembici, GeoBounds(south: -25.4814, west: -49.3179, north: -25.3827, east: -49.2362)))
+        areas.append((.tembici, GeoBounds(south: -15.8253, west: -47.9314, north: -15.7386, east: -47.8537)))
         areas.append((.bike_itau, GeoBounds(south: -33.4714, west: -70.669, north: -33.3663, east: -70.4998)))
         areas.append((.ecobici, GeoBounds(south: 19.3396, west: -99.2176, north: 19.4756, east: -99.1262)))
         areas.append((.mibici, GeoBounds(south: 20.6316, west: -103.438, north: 20.744, east: -103.2923)))
@@ -5492,14 +5499,14 @@ enum ScooterBundledCoverage {
         areas.append((.lime, GeoBounds(south: -42.879416, west: 147.28763, north: -42.86594133, east: 147.34276768)))
         areas.append((.lime, GeoBounds(south: -42.86594133, west: 147.28763, north: -42.85246666, east: 147.34276768)))
         areas.append((.lime, GeoBounds(south: -42.85246666, west: 147.28763, north: -42.84916, east: 147.32438845)))
+    }
+
+    private static func appendBikeAreas9(_ areas: inout [(ScooterProvider, GeoBounds)]) {
         areas.append((.lime, GeoBounds(south: -37.89298, west: 144.96514013, north: -37.87950533, east: 144.9992352)))
         areas.append((.lime, GeoBounds(south: -37.89298, west: 145.03333026, north: -37.87950533, east: 145.09215)))
         areas.append((.lime, GeoBounds(south: -37.87950533, west: 144.96514013, north: -37.86603066, east: 145.09215)))
         areas.append((.lime, GeoBounds(south: -37.86603066, west: 144.9480926, north: -37.852556, east: 145.06742533)))
         areas.append((.lime, GeoBounds(south: -37.852556, west: 144.89695, north: -37.83908133, east: 145.06742533)))
-    }
-
-    private static func appendBikeAreas9(_ areas: inout [(ScooterProvider, GeoBounds)]) {
         areas.append((.lime, GeoBounds(south: -37.83908133, west: 144.89695, north: -37.82560666, east: 145.0503778)))
         areas.append((.lime, GeoBounds(south: -37.82560666, west: 144.89695, north: -37.81213199, east: 144.9992352)))
         areas.append((.lime, GeoBounds(south: -37.81213199, west: 144.89695, north: -37.79865733, east: 144.9992352)))
@@ -5595,14 +5602,14 @@ enum ScooterBundledCoverage {
         areas.append((.ovfiets, GeoBounds(south: 52.2573, west: 6.761, north: 52.2669, east: 6.8009)))
         areas.append((.ovfiets, GeoBounds(south: 52.3516, west: 6.65, north: 52.3606, east: 6.6647)))
         areas.append((.ovfiets, GeoBounds(south: 52.7286, west: 6.4662, north: 52.7376, east: 6.481)))
+    }
+
+    private static func appendBikeAreas10(_ areas: inout [(ScooterProvider, GeoBounds)]) {
         areas.append((.ovfiets, GeoBounds(south: 51.5039, west: 5.3823, north: 51.5129, east: 5.3968)))
         areas.append((.ovfiets, GeoBounds(south: 52.1312, west: 5.0241, north: 52.1401, east: 5.0387)))
         areas.append((.ovfiets, GeoBounds(south: 51.9425, west: 5.2198, north: 51.9515, east: 5.2344)))
         areas.append((.ovfiets, GeoBounds(south: 51.8852, west: 5.4167, north: 51.8942, east: 5.4313)))
         areas.append((.ovfiets, GeoBounds(south: 52.6878, west: 6.1867, north: 52.6968, east: 6.2015)))
-    }
-
-    private static func appendBikeAreas10(_ areas: inout [(ScooterProvider, GeoBounds)]) {
         areas.append((.ovfiets, GeoBounds(south: 51.8036, west: 5.2556, north: 51.8126, east: 5.2702)))
         areas.append((.ovfiets, GeoBounds(south: 52.5289, west: 5.9057, north: 52.5647, east: 5.9291)))
         areas.append((.ovfiets, GeoBounds(south: 51.4907, west: 3.6105, north: 51.4997, east: 3.6249)))

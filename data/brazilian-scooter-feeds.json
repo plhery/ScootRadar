@@ -1123,6 +1123,114 @@
       "discoveryUrl": "https://salvador.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json",
       "bikesOnly": true,
       "dockedBikes": true
+    },
+    {
+      "id": "bike_itau_br_recife",
+      "country": "BR",
+      "provider": "bike_itau",
+      "city": "Recife",
+      "timeZone": "America/Recife",
+      "center": [
+        -8.0561,
+        -34.8968
+      ],
+      "bounds": {
+        "south": -8.1908,
+        "north": -7.984,
+        "west": -34.9578,
+        "east": -34.8338
+      },
+      "areas": [
+        {
+          "city": "Recife",
+          "center": [
+            -8.0561,
+            -34.8968
+          ],
+          "bounds": {
+            "south": -8.1645,
+            "north": -7.984,
+            "west": -34.9578,
+            "east": -34.8338
+          }
+        },
+        {
+          "city": "Jaboatão dos Guararapes",
+          "center": [
+            -8.1673,
+            -34.9156
+          ],
+          "bounds": {
+            "south": -8.1908,
+            "north": -8.1645,
+            "west": -34.923,
+            "east": -34.9093
+          }
+        }
+      ],
+      "discoveryUrl": "https://recife.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json",
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
+      "id": "bike_itau_br_porto_alegre",
+      "country": "BR",
+      "provider": "bike_itau",
+      "city": "Porto Alegre",
+      "timeZone": "America/Sao_Paulo",
+      "center": [
+        -30.0416,
+        -51.219
+      ],
+      "bounds": {
+        "south": -30.1404,
+        "north": -30.002,
+        "west": -51.2593,
+        "east": -51.1542
+      },
+      "discoveryUrl": "https://portoalegre.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json",
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
+      "id": "tembici_br_curitiba",
+      "country": "BR",
+      "provider": "tembici",
+      "city": "Curitiba",
+      "timeZone": "America/Sao_Paulo",
+      "center": [
+        -25.4332,
+        -49.2735
+      ],
+      "bounds": {
+        "south": -25.4814,
+        "north": -25.3827,
+        "west": -49.3179,
+        "east": -49.2362
+      },
+      "discoveryUrl": "https://curitiba.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json",
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
+      "id": "tembici_br_brasilia",
+      "country": "BR",
+      "provider": "tembici",
+      "city": "Brasília",
+      "timeZone": "America/Sao_Paulo",
+      "center": [
+        -15.7927,
+        -47.8871
+      ],
+      "bounds": {
+        "south": -15.8253,
+        "north": -15.7386,
+        "west": -47.9314,
+        "east": -47.8537
+      },
+      "discoveryUrl": "https://brasilia.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json",
+      "bikesOnly": true,
+      "dockedBikes": true
     }
   ]
 }

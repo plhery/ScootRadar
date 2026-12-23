@@ -71,7 +71,7 @@ const PROVIDER_DEFINITIONS = {
   velo_antwerpen: { name: "Velo Antwerpen", color: "#d31346", initial: "VA", app: { link: "https://www.velo-antwerpen.be/", appStoreId: 534476508 }, bikesOnly: true },
   bike_itau: { name: "Bike Itaú", color: "#c84e01", initial: "BI", app: { link: "https://bikeitau.com.br/", appStoreId: 1270864475 }, bikesOnly: true },
   stadtrad_hamburg: { name: "StadtRAD Hamburg", color: "#e0001a", initial: "SR", app: { link: "https://stadtrad.hamburg.de/de", appStoreId: 420441561 }, bikesOnly: true },
-  tembici: { name: "Tembici", color: "#e40077", initial: "Tb", app: { link: "https://tembici.com.co/", appStoreId: 1298652619 }, bikesOnly: true },
+  tembici: { name: "Tembici", color: "#e40077", initial: "Tb", app: { link: "https://www.tembici.com.br/", appStoreId: 1298652619 }, bikesOnly: true },
   ba_ecobici: { name: "BA Ecobici", color: "#203ae9", initial: "BA", app: { link: "https://www.baecobici.com.ar/", appStoreId: 1452339584 }, bikesOnly: true },
   mibici: { name: "MiBici", color: "#178555", initial: "MB", app: { link: "https://www.mibici.net/", appStoreId: 6760352055 }, bikesOnly: true },
   molbubi: { name: "MOL Bubi", color: "#57802a", initial: "Bu", app: { link: "https://molbubi.hu/", appStoreId: 916249357 }, bikesOnly: true },
@@ -370,20 +370,21 @@ export const RENTAL_LINK_POLICIES: Record<string, RentalLinkPolicy> = {
   // by Bauer Media Outdoor. Its feed (GBFS 2.0, gbfs.smartbike.com) lists no bike and links no station: Open in opens
   // the app's store page. Its red is its icon's own (5.3 to 1); the icon's yellow would not read under white initials.
   velo_antwerpen: { schemes: [], httpsHosts: [] },
-  // Bike Itaú is Tembici's docked bike share in Rio de Janeiro, São Paulo, Salvador and Santiago, its orange bikes
-  // rented in one app for all its towns. Its feeds (GBFS 3.0, <town>.publicbikesystem.net, PBSC's system) list no bike
-  // and link no station: Open in opens the app's store page. Tembici's share in Bogotá is rented in its tembici. app
-  // (tembici), and Buenos Aires's in BA Ecobici's (ba_ecobici). Its orange, #fe6301 on its icon, is darkened to read
-  // under white initials (4.6 to 1).
+  // Bike Itaú is Tembici's docked bike share in Rio de Janeiro, São Paulo, Salvador, Recife, Porto Alegre and Santiago,
+  // its orange bikes rented in one app for all its towns. Its feeds (GBFS 3.0, <town>.publicbikesystem.net, PBSC's
+  // system) list no bike and link no station: Open in opens the app's store page. Tembici's shares in Bogotá, Curitiba
+  // and Brasília are rented in its tembici. app (tembici), and Buenos Aires's in BA Ecobici's (ba_ecobici). Its orange,
+  // #fe6301 on its icon, is darkened to read under white initials (4.6 to 1).
   bike_itau: { schemes: [], httpsHosts: [] },
   // StadtRAD Hamburg is the city's docked bike share, run by DB Connect, its red bikes and electric cargo bikes rented
   // in its own app. Its stations are read from the city's open data (stadtradStations), which lists no bike by itself
   // and links no station: Open in opens the app's store page. Its red is its icon's own.
   stadtrad_hamburg: { schemes: [], httpsHosts: [] },
-  // Tembici's docked bike share in Bogotá is rented in its own app, tembici., not Bike Itaú's, which Colombia's App
-  // Store does not offer. Its feed (GBFS 3.0, bogota.publicbikesystem.net, PBSC's system) lists no bike and links no
-  // station: Open in opens the app's store page. Its magenta, #f80082 on its icon, is darkened a little to read under
-  // white initials (4.6 to 1).
+  // Tembici's docked bike shares in Bogotá, Curitiba and Brasília are rented in its own app, tembici., which its page
+  // of each town links, not Bike Itaú's, which carries the bank's name in its other towns. Its feeds (GBFS 3.0,
+  // <town>.publicbikesystem.net, PBSC's system) list no bike and link no station: Open in opens the app's store page.
+  // Its site, in Portuguese, Spanish and English, leads to each town's. Its magenta, #f80082 on its icon, is darkened a
+  // little to read under white initials (4.6 to 1).
   tembici: { schemes: [], httpsHosts: [] },
   // BA Ecobici, Buenos Aires's docked bike share, is Tembici's and rented in its app, BA Ecobici por Tembici; Mexico
   // City's Ecobici (ecobici) is another share, with Lyft's app. Its feed (GBFS 3.0, buenosaires.publicbikesystem.net,

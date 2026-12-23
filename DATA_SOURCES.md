@@ -3132,6 +3132,15 @@ the GBFS line for North America. See the
 [coverage audit](docs/dominican-scooter-feeds.md) for the system, the town,
 the rules, the gaps and the recheck command.
 
+## Brazil
+
+The scooters are JET's and Whoosh's, from their rider maps (above, and [Go Jet](docs/gojet-app-map.md)). Seven docked
+bike shares of bikes alone, Tembici's all of them, come from PBSC's public GBFS 3.0
+feeds at `<town>.publicbikesystem.net`: Bike Itaú in Rio de Janeiro and São Paulo,
+and since 23 December 2026 in Salvador, Recife and Porto Alegre, and Tembici in
+Curitiba and Brasília since the same day. None states a licence. See
+[the bikes plan](docs/bikes-catalog-plan.md), "Then: the large shares of Desk [812]".
+
 ## Netherlands
 
 The reviewed catalog lives in `data/dutch-scooter-feeds.json`: 11 feeds of

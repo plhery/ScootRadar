@@ -597,7 +597,7 @@
     "bikesOnly": true,
     "systemIds": { "prefixes": ["bike_itau"] },
     "app": { "link": "https://bikeitau.com.br/", "appStoreId": 1270864475, "googlePlayId": "pbsc.cyclefinder.tembici" },
-    "rental": { "schemes": [], "hosts": [], "note": "Bike Itaú is Tembici's docked bike share in Rio de Janeiro, São Paulo, Salvador and Santiago, its orange bikes rented in one app for all its towns. Its feeds (GBFS 3.0, <town>.publicbikesystem.net, PBSC's system) list no bike and link no station: Open in opens the app's store page. Tembici's share in Bogotá is rented in its tembici. app (tembici), and Buenos Aires's in BA Ecobici's (ba_ecobici). Its orange, #fe6301 on its icon, is darkened to read under white initials (4.6 to 1)." }
+    "rental": { "schemes": [], "hosts": [], "note": "Bike Itaú is Tembici's docked bike share in Rio de Janeiro, São Paulo, Salvador, Recife, Porto Alegre and Santiago, its orange bikes rented in one app for all its towns. Its feeds (GBFS 3.0, <town>.publicbikesystem.net, PBSC's system) list no bike and link no station: Open in opens the app's store page. Tembici's shares in Bogotá, Curitiba and Brasília are rented in its tembici. app (tembici), and Buenos Aires's in BA Ecobici's (ba_ecobici). Its orange, #fe6301 on its icon, is darkened to read under white initials (4.6 to 1)." }
   },
   {
     "key": "stadtrad_hamburg",
@@ -616,8 +616,8 @@
     "initial": "Tb",
     "bikesOnly": true,
     "systemIds": { "prefixes": ["tembici"] },
-    "app": { "link": "https://tembici.com.co/", "appStoreId": 1298652619, "googlePlayId": "pbsc.cyclefinder.tembicinosponsor" },
-    "rental": { "schemes": [], "hosts": [], "note": "Tembici's docked bike share in Bogotá is rented in its own app, tembici., not Bike Itaú's, which Colombia's App Store does not offer. Its feed (GBFS 3.0, bogota.publicbikesystem.net, PBSC's system) lists no bike and links no station: Open in opens the app's store page. Its magenta, #f80082 on its icon, is darkened a little to read under white initials (4.6 to 1)." }
+    "app": { "link": "https://www.tembici.com.br/", "appStoreId": 1298652619, "googlePlayId": "pbsc.cyclefinder.tembicinosponsor" },
+    "rental": { "schemes": [], "hosts": [], "note": "Tembici's docked bike shares in Bogotá, Curitiba and Brasília are rented in its own app, tembici., which its page of each town links, not Bike Itaú's, which carries the bank's name in its other towns. Its feeds (GBFS 3.0, <town>.publicbikesystem.net, PBSC's system) list no bike and link no station: Open in opens the app's store page. Its site, in Portuguese, Spanish and English, leads to each town's. Its magenta, #f80082 on its icon, is darkened a little to read under white initials (4.6 to 1)." }
   },
   {
     "key": "ba_ecobici",

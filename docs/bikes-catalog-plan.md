@@ -407,7 +407,7 @@ is a docked share whose feed links no station or bike, unless said:
   app. Bike Itaú's one app (App Store 1270864475, `pbsc.cyclefinder.tembici`) serves Rio de Janeiro (`riodejaneiro`,
   2,674 bikes at 402 stations, 251 e-bikes), São Paulo (`saopaulo`, 1,361 at 240, 140 e-bikes) and Santiago
   (`santiago`, 1,753 at 200, and two more "Galpon" stations, at São Paulo's and Madrid's coordinates, of 198 each);
-  MobilityData lists Recife and Porto Alegre under its name too, not read, and Salvador, read since 23 December 2026.
+  Salvador, Recife and Porto Alegre are read since 23 December 2026.
   Bogotá (`bogota`, 1,747 at 257, and "Calle 13 - 316" at São Paulo's coordinates with 198) is rented in Tembici's unsponsored app, tembici. (App Store
   1298652619, `pbsc.cyclefinder.tembicinosponsor`): Colombia's App Store has no Bike Itaú. Buenos Aires
   (`buenosaires`, 1,775 at 390, none electric) is rented in BA Ecobici por Tembici (App Store 1452339584,
@@ -1316,7 +1316,8 @@ with 10 requests or more a week:
   no request more, as they are in the answers it reads for the scooters.
 
 Recife (761 bikes at 116 stations) and Porto Alegre (601 at 90), in the same app and on the same system, had one request
-each that week: they wait, as towns under 10 requests do until 27 December 2026.
+each that week, and waited, as towns under 10 requests do until 27 December 2026; they are on the map since the 23rd
+(below, "Then: the large shares of Desk [812]").
 
 ### Then: StadtRAD Hamburg and the first wave of brands
 
@@ -1374,6 +1375,26 @@ taps by new brand" (Feature use, panel 4).
   added.
 - Not added, of the 16: CapMetro in Austin, Long Beach and MoGo in Detroit, whose feeds come with no terms anywhere,
   Inter Bike in Miami, whose terms refuse it, and GoAbout in Utrecht, half of whose bikes stand at companies.
+
+### Then: the large shares of Desk [812]
+
+On 23 December 2026 the user had every missing share of 400 bikes or more added, whatever its town's requests: four
+towns of brands the map knew first, then wave 2 of [bikes-brands-batch.md](bikes-brands-batch.md) by size, in small
+groups. YouBike and the 121 smaller shares stay out. Only public feeds that need no key; one that refuses is left out.
+
+| Share | Bikes and stations | Feed | Licence |
+| --- | --- | --- | --- |
+| Bike Itaú Recife (`bike_itau_br_recife`) | 747 (112 e-bikes) at 116, 3 of them in Jaboatão dos Guararapes | `recife` | none stated |
+| Bike Itaú Porto Alegre (`bike_itau_br_porto_alegre`) | 637 (82 e-bikes) at 90 | `portoalegre` | none stated |
+| Tembici Curitiba (`tembici_br_curitiba`) | 552 (338 e-bikes) at 50 | `curitiba` | none stated |
+| Tembici Brasília (`tembici_br_brasilia`) | 459 (76 e-bikes) at 70 | `brasilia` | none stated |
+
+- **The Brazilian four** (GBFS 3.0, `https://<feed>.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json`, PBSC, read on 23
+  December about 15:14 UTC, every station renting) are beside JET's and Whoosh's scooters. Bike Itaú's pages of Recife
+  and Porto Alegre link its app; Tembici's of Curitiba, where the share is called Bike Estácio, and of Brasília link
+  tembici., Bogotá's app. Tembici's link is its own site now, which leads to each town's, where it was Colombia's. The
+  stations link no app, so Open in opens the store page or the app's front page. Each box is its stations' spread plus
+  about 500 m.
 
 ## Decisions for the user
 

@@ -1,5 +1,5 @@
 {
-"revision": "0f67f40e03e82433",
+"revision": "0b0156b3eb975af4",
 "schema": 1,
 "providers": [
 {"key":"bolt","name":"Bolt","initials":"B","color":"#0b6e4f","app":{"link":"https://bolt.sng.link/Epy3j/o9sr","appStoreId":675033630,"googlePlayId":"ee.mtakso.client"},"systemIds":{"exact":[],"prefixes":["bolt"]},"rental":{"schemes":["bolt"],"hosts":["bolt.eu","bolt.com"]},"switzerland":true},
@@ -60,7 +60,7 @@
 {"key":"velo_antwerpen","name":"Velo Antwerpen","initials":"VA","color":"#d31346","app":{"link":"https://www.velo-antwerpen.be/","appStoreId":534476508,"googlePlayId":"be.antwerpen.velo"},"systemIds":{"exact":[],"prefixes":["velo_antwerpen"]},"rental":{"schemes":[],"hosts":[]}},
 {"key":"bike_itau","name":"Bike Itaú","initials":"BI","color":"#c84e01","app":{"link":"https://bikeitau.com.br/","appStoreId":1270864475,"googlePlayId":"pbsc.cyclefinder.tembici"},"systemIds":{"exact":[],"prefixes":["bike_itau"]},"rental":{"schemes":[],"hosts":[]}},
 {"key":"stadtrad_hamburg","name":"StadtRAD Hamburg","initials":"SR","color":"#e0001a","app":{"link":"https://stadtrad.hamburg.de/de","appStoreId":420441561,"googlePlayId":"de.stadtrad.hamburg"},"systemIds":{"exact":[],"prefixes":["stadtrad"]},"rental":{"schemes":[],"hosts":[]}},
-{"key":"tembici","name":"Tembici","initials":"Tb","color":"#e40077","app":{"link":"https://tembici.com.co/","appStoreId":1298652619,"googlePlayId":"pbsc.cyclefinder.tembicinosponsor"},"systemIds":{"exact":[],"prefixes":["tembici"]},"rental":{"schemes":[],"hosts":[]}},
+{"key":"tembici","name":"Tembici","initials":"Tb","color":"#e40077","app":{"link":"https://www.tembici.com.br/","appStoreId":1298652619,"googlePlayId":"pbsc.cyclefinder.tembicinosponsor"},"systemIds":{"exact":[],"prefixes":["tembici"]},"rental":{"schemes":[],"hosts":[]}},
 {"key":"ba_ecobici","name":"BA Ecobici","initials":"BA","color":"#203ae9","app":{"link":"https://www.baecobici.com.ar/","appStoreId":1452339584,"googlePlayId":"com.tembici.ecobici"},"systemIds":{"exact":[],"prefixes":["ba_ecobici"]},"rental":{"schemes":[],"hosts":[]}},
 {"key":"mibici","name":"MiBici","initials":"MB","color":"#178555","app":{"link":"https://www.mibici.net/","appStoreId":6760352055,"googlePlayId":"com.lyft.android.guadalajaraapp"},"systemIds":{"exact":[],"prefixes":["mibici"]},"rental":{"schemes":[],"hosts":[]}},
 {"key":"molbubi","name":"MOL Bubi","initials":"Bu","color":"#57802a","app":{"link":"https://molbubi.hu/","appStoreId":916249357,"googlePlayId":"hu.bkk.bubi"},"systemIds":{"exact":[],"prefixes":["molbubi"]},"rental":{"schemes":[],"hosts":[]}},
@@ -4580,6 +4580,11 @@
 ["bike_itau",-23.0359,-43.4845,-22.8517,-43.1599],
 ["bike_itau",-23.6233,-46.7456,-23.5257,-46.6296],
 ["bike_itau",-13.0182,-38.5375,-12.946,-38.3625],
+["bike_itau",-8.1645,-34.9578,-7.984,-34.8338],
+["bike_itau",-8.1908,-34.923,-8.1645,-34.9093],
+["bike_itau",-30.1404,-51.2593,-30.002,-51.1542],
+["tembici",-25.4814,-49.3179,-25.3827,-49.2362],
+["tembici",-15.8253,-47.9314,-15.7386,-47.8537],
 ["bike_itau",-33.4714,-70.669,-33.3663,-70.4998],
 ["ecobici",19.3396,-99.2176,19.4756,-99.1262],
 ["mibici",20.6316,-103.438,20.744,-103.2923],

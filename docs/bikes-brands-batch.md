@@ -16,9 +16,8 @@ Requests are map requests of the week to 23 December.
   as counted before, and the entries in data/ are what is read.
 - Stations more than 8 km from the middle are outside the boxes and counted beside them: each needs its own area at the
   switch-on, as Los Angeles has.
-- Known brands that wait too, for towns under ten requests a week: Bike Itaú Recife (761 bikes) and Porto Alegre (601),
-  Tembici's Curitiba (554) and Brasília (469), all on PBSC's GBFS 3.0
-  (`https://<town>.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json`: recife, portoalegre, curitiba, brasilia).
+- Known brands, in towns under ten requests a week, went on the map on 23 December 2026 too: Bike Itaú in Recife and
+  Porto Alegre, Tembici in Curitiba and Brasília (docs/bikes-catalog-plan.md, "Then: the large shares of Desk [812]").
 - To do for each at its switch-on: the note of its row, its stations' links (does one open the app?), a live read
   through our reader, its line in DATA_SOURCES.md, a credit where the licence asks for one, its row in the panel "Rental
   taps by new brand". The colours are the icons' or logos', darkened where white initials would not read (4.6 to 1).
