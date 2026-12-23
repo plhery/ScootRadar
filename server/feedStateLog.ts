@@ -171,6 +171,18 @@ const STALL_REPORT_DELAYS_MS: Readonly<Record<string, number>> = {
 const STANDBY_STALL_REPORT_DELAY_MS = 48 * 60 * 60_000;
 
 /**
+ * Longer for a feed whose file is known to stand still (standsStill), while its host still answers with the old one.
+ * Pick-e-Bike's in Basel is MobiData BW's copy of sharedmobility.ch's, whose own list has the same bikes meanwhile:
+ * nobody has newer ones, and nothing on our side can be done. On 23 December 2026 Sentry heard of its stops five times
+ * (SCOOTRADAR-CACHE-5S): of three that morning, 46 to 121 minutes long, which the map has since bridged with faded
+ * bikes for 3 hours, and twice, at 19:32 and after a restart at 20:01, of the one that began at 16:27 UTC. Past those
+ * 3 hours the map says that Pick-e-Bike gives no data, and Grafana's "feed stopped" shows it. Sentry hears of it a day
+ * later, when it is likely for good: sooner than of Lime's, as nothing stands by for these bikes. MobiData BW's other
+ * feeds are told as usual, and so is a refusal or no answer, which may be ours.
+ */
+const STANDS_STILL_REPORT_DELAY_MS = 24 * 60 * 60_000;
+
+/**
  * Longer for a feed whose host refuses it for asking too often (HTTP 429), as its last collection failed on: Sentry is
  * for what an agent can act on, and an operator's throttle that lifts by itself is not. Yoio's GBFS host, Atom's, refused
  * Erfurt from 17:03 UTC on 28 November 2026 without a Retry-After, collected 3 times an hour, and the feed was back after
@@ -199,7 +211,8 @@ export function stalledAt(feed: FeedSnapshot, host: string | undefined, failure:
  */
 export function expiredReportDelay(feed: FeedSnapshot, ownIdleExpiryMs = 0, stalledHost?: string, failure?: FeedFailure): number {
   const delay = (stalledHost === undefined ? undefined
-    : STALL_REPORT_DELAYS_MS[stalledHost] ?? (hasStandby(feed.id) ? STANDBY_STALL_REPORT_DELAY_MS : undefined)) ??
+    : STALL_REPORT_DELAYS_MS[stalledHost] ?? (hasStandby(feed.id) ? STANDBY_STALL_REPORT_DELAY_MS
+      : feed.standsStill ? STANDS_STILL_REPORT_DELAY_MS : undefined)) ??
     EXPIRED_REPORT_DELAYS_MS[feed.id] ??
     (ownIdleExpiryMs >= SLOW_SWEEP_EXPIRY_MS ? SLOW_SWEEP_REPORT_DELAY_MS : EXPIRED_REPORT_DELAY_MS);
   return feed.failed && failure?.httpStatus === 429 ? Math.max(delay, RATE_LIMITED_REPORT_DELAY_MS) : delay;

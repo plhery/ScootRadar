@@ -674,9 +674,9 @@ void discover();
 const startupDiscovering = performance.now();
 // Sentry hears of a feed still expired after 5 minutes, 15 for Voi's Swiss feed, 30 for one swept
 // slowly on purpose, as the app maps, or for one its host refuses for asking too often (429), 3 hours
-// for NRW.Mobidrom's and openOV's while it still answers, or two days for a national feed Lime's groups stand by for
-// while sharedmobility.ch still answers (expiredReportDelay). A restart goes on from the states saved
-// before it (restoredFeedStates).
+// for NRW.Mobidrom's and openOV's while it still answers, a day for one known to stand still while its host still
+// answers, or two days for a national feed Lime's groups stand by for while sharedmobility.ch still answers
+// (expiredReportDelay). A restart goes on from the states saved before it (restoredFeedStates).
 const logFeedStates = createFeedStateLog(console.log, undefined, cadence, { afterMs: feed => expiredReportDelay(feed,
   ownIdleExpiry(feed.id), stalledAt(feed, hostOf.get(feed.id), lastErrors.get(feed.id)), lastErrors.get(feed.id)),
   // Under a night ban, an operator may take its feed down until morning, as Dott did in Trondheim

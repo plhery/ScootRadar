@@ -524,3 +524,50 @@ it('tells Sentry of a stall of a national feed Lime\'s groups stand by for only 
   expect(delay('national:lime_zurich', { message: 'GBFS request failed with HTTP 429', httpStatus: 429 })).toBe(30);
   expect(delay('national:bolt_zurich', stalled)).toBe(5);
 });
+
+it('tells Sentry of a feed known to stand still only once it has for a day, as Pick-e-Bike\'s in Basel on 23 December 2026', () => {
+  const host = 'api.mobidata-bw.de';
+  const delay = (failure: FeedFailure | undefined, changes: Partial<FeedSnapshot> = {}) => {
+    const current = feed({ id: 'switzerland:pick_e_bike_ch_basel', source: 'switzerland', provider: 'pick_e_bike', failed: true, standsStill: true, ...changes });
+    return expiredReportDelay(current, 0, stalledAt(current, host, failure), failure) / 60_000;
+  };
+  // MobiData BW still answered with the file of 16:27 UTC at 19:27, then 3 hours old.
+  const stalled = { message: 'Status timestamp is missing or out of date', statusAgeSeconds: 10_836 };
+  expect(delay(stalled)).toBe(24 * 60);
+  expect(delay(undefined, { failed: false })).toBe(24 * 60);
+  // No answer or a refusal, which may be ours: as usual; asking too often: half an hour.
+  expect(delay({ message: 'fetch failed' })).toBe(5);
+  expect(delay({ message: 'GBFS request failed with HTTP 403', httpStatus: 403 })).toBe(5);
+  expect(delay({ message: 'GBFS request failed with HTTP 429', httpStatus: 429 })).toBe(30);
+  // Another of MobiData BW's feeds, as Zeus's in Villingen-Schwenningen, which Sentry heard of on 26 October 2026.
+  expect(delay(stalled, { id: 'germany:zeus_de_villingen_schwenningen', source: 'germany', provider: 'zeus', standsStill: undefined })).toBe(5);
+});
+
+it('hears once of a stop that outlasts a day, a map opened on it and a restart in between', () => {
+  const minutes = (count: number) => count * 60_000;
+  const id = 'switzerland:pick_e_bike_ch_basel', written = Date.parse('2026-12-23T16:27:00Z');
+  const failure: FeedFailure = { message: 'Status timestamp is missing or out of date', statusAgeSeconds: 10_836 };
+  const bike = { vehicle_id: 'PEB:Vehicle:2209', lat: 47.5561, lng: 7.58905 } as FeedSnapshot['vehicles'][number];
+  let looked = true;
+  const cadence: FeedCadence = { fastSince: (_id, now) => looked ? now - minutes(60) : undefined, idleExpiryMs: minutes(30) };
+  const reported: number[] = [];
+  const start = (restored = {}) => createFeedStateLog(() => {}, undefined, cadence, {
+    afterMs: current => expiredReportDelay(current, 0, stalledAt(current, 'api.mobidata-bw.de', failure), failure),
+    report: (_change, current) => reported.push(current.attemptedAt) }, restored, () => failure);
+  let states = start();
+  const at = (minute: number) => {
+    const now = written + minutes(minute), old = minute > 180;
+    states([feed({ id, source: 'switzerland', provider: 'pick_e_bike', standsStill: true, vehicles: [bike], observedAt: written,
+      collectedAt: Math.min(now, written + minutes(180)), attemptedAt: now, failed: old })], now);
+  };
+  for (let minute = 2; minute < 60 * 48; minute++) {
+    // Nobody looks from 19:34 on, and the cache restarts at 19:50, as that evening.
+    if (minute === 187) looked = false;
+    if (minute === 203) states = start(states.saved());
+    at(minute);
+  }
+  // Expired for good since 19:58, half an hour after its last collection: told a day later, once.
+  expect(reported).toHaveLength(1);
+  expect((reported[0] - written) / 60_000).toBeGreaterThanOrEqual(180 + 24 * 60);
+  expect((reported[0] - written) / 60_000).toBeLessThanOrEqual(212 + 24 * 60);
+});

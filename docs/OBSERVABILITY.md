@@ -1267,7 +1267,12 @@ Tracing is off, and no trace headers go to the operators' feeds.
   each from 8 to 23 December 2026, most for 4 minutes and once for 24 hours, and come back by
   themselves (SCOOTRADAR-CACHE-6D, 77 events in 14 days with a wait of an hour), while Lime's
   groups standing by for them read the towns, at once where somebody looks, and are told on
-  their own if they fail; 30 for a feed whose last collection its host
+  their own if they fail; a day for a feed known to stand still (`standsStill`: Pick-e-Bike's in
+  Basel) while MobiData BW still answers with the old file, counted from its expiry, 3 hours
+  after the file's time: sharedmobility.ch, which MobiData BW copies, has no newer bikes then,
+  the map says "No data from Pick-e-Bike right now", and one such stop from 16:27 UTC on
+  23 December 2026 was told twice (SCOOTRADAR-CACHE-5S, with three shorter ones that morning
+  which the faded bikes now bridge); 30 minutes for a feed whose last collection its host
   refused for asking too often (429), a throttle that lifts by itself: Atom's host for Yoio
   refused Erfurt from 17:03 UTC on 28 November 2026, collected 3 times an hour, and it was back
   after 19 minutes expired, Göttingen's after 5 that morning (SCOOTRADAR-CACHE-6N), while a
