@@ -665,8 +665,11 @@ data class ScooterCardContent private constructor(
     val figures: List<ScooterCardFigure>,
     /** "80% battery, 50 km range": what is known and not among the figures. */
     val facts: String?,
-    /** "CHF 1.00 to unlock, then CHF 0.42 a minute", and "+ tax" where tax is added. */
-    val note: String,
+    /**
+     * "CHF 1.00 to unlock, then CHF 0.42 a minute", and "+ tax" where tax is added. With no price known, that it is in
+     * the operator's app, or null for a brand without an app.
+     */
+    val note: String?,
     /** "Night ban in Oslo: you can rent it from 05:00", while the ban holds. */
     val curfew: String?,
 ) {
@@ -749,7 +752,12 @@ data class ScooterCardContent private constructor(
             }
 
             val pricing = scooter.pricing
-                ?: return ScooterCardContent(figures, facts, stringFormat(localized("Price shown in the %@ app"), providerName), curfewLine)
+                ?: return ScooterCardContent(
+                    figures,
+                    facts,
+                    if (scooter.operatorSite == null) stringFormat(localized("Price shown in the %@ app"), providerName) else null,
+                    curfewLine,
+                )
             val minute = RidePriceFormatter.string(pricing.minuteFeeMinorUnits, pricing.currency)
             // Where the operator gives a range a minute, its lowest, "from".
             val tariff = pricing.listed(

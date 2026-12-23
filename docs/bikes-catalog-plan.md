@@ -1354,7 +1354,9 @@ taps by new brand" (Feature use, panel 4).
     the house of its host, as carvelo's, and read as carvelo's (`listsDockedBikes`, no "0 docks"). MobiData BW's copy,
     under dl-de/by-2-0.
   - **esel.ac** in Aachen (`esel_de_aachen`, 115 requests): a students' association's 17 free bikes, left anywhere. Its
-    feed (GBFS 3.2-RC) names its licence, CC BY 4.0.
+    feed (GBFS 3.2-RC) names its licence, CC BY 4.0. Its one plan is free, with no minute price our reader could take,
+    so the price is the listed one: nothing (`data/listed-prices.json`). A brand without an app never says that its
+    price is in its app.
   - **WhiteBikes** in Bratislava (`whitebikes_sk_bratislava`, 17 requests): Cyklokoalícia's community share, 50 bikes at
     96 stands, for its members. Its software publishes the feed for maps (GBFS 2.3, no licence named), whose own name
     carries a date ("WhiteBikes 15.11.2026"), so the catalog's is shown. It gives no empty places.

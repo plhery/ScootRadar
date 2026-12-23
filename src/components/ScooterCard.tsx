@@ -130,9 +130,10 @@ export default function ScooterCard({ selection, onClose, onLocate, locating = f
       ? t(quote.minuteFeeFrom ? 'card.note.priceFrom' : 'card.note.price', { unlock: money(quote.unlockFeeMinorUnits), minute: money(quote.minuteFeeMinorUnits) })
       : t(quote.minuteFeeFrom ? 'card.note.noUnlockFrom' : 'card.note.noUnlock', { minute: money(quote.minuteFeeMinorUnits) }))
     : null;
-  // A price copied from the operator's price list, not its feed, says when it was read there.
+  // A price copied from the operator's price list, not its feed, says when it was read there. With no price known, it is
+  // in the operator's app, unless it has none (site).
   const note = tariff === null
-    ? t('card.priceInApp', { name })
+    ? site ? null : t('card.priceInApp', { name })
     : quote?.listedOn
       ? t('card.note.listed', { text: tariff, date: formatListedDay(quote.listedOn, locale, region) })
       : tariff;
@@ -282,7 +283,7 @@ export default function ScooterCard({ selection, onClose, onLocate, locating = f
       </div>
 
       {figures.length > 0 && <div className="card-figures">{figures.map(figure)}</div>}
-      <p className="card-note">{note}</p>
+      {note !== null && <p className="card-note">{note}</p>}
       {selection.curfew && (
         <p className="card-note card-curfew">
           <Icon name="moon" size={13} strokeWidth={2.2} />

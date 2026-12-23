@@ -5,7 +5,7 @@ import {
   LISTED_PRICES, RECHECK_AFTER_DAYS, STALE_AFTER_DAYS, listedPriceAge, listedPriceLookup, listedPriceSystem, withListedPricing,
   type ListedPrice,
 } from './listedPrices';
-import { REGIONAL_SCOOTER_SYSTEMS } from './regionalScooterSystems';
+import { REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_SYSTEMS } from './regionalScooterSystems';
 import { WEEKDAYS } from './rentalCurfews';
 import type { Vehicle } from './types';
 
@@ -131,6 +131,12 @@ describe('withListedPricing', () => {
     expect(price('bolt_zurich', 47.26, 8.6, lake)).toBe(lake);
   });
 
+  it("gives esel.ac's bikes the price of its feed's free plan, which has no minute price to read", () => {
+    const bike = { ...scooter(50.7766, 6.0834), vehicle_type: 'bike' };
+    expect(withListedPricing({ id: 'esel_de_aachen' }, [bike], at('2026-12-23T12:00:00Z'))[0].pricing).toEqual({
+      currency: 'EUR', unlock_fee_minor_units: 0, minute_fee_minor_units: 0, listed_on: '2026-12-23' });
+  });
+
   it('leaves a price the scooter has, and a system with none listed', () => {
     const own = { currency: 'GBP', unlock_fee_minor_units: 0, minute_fee_minor_units: 25 };
     expect(withListedPricing(system('voi_gb_app_348'), [scooter(51.51, -0.59, own)], now)[0].pricing).toBe(own);
@@ -140,7 +146,7 @@ describe('withListedPricing', () => {
 });
 
 describe('data/listed-prices.json', () => {
-  const systems = new Map(REGIONAL_SCOOTER_SYSTEMS.map(system => [listedPriceSystem(system), system]));
+  const systems = new Map([...REGIONAL_SCOOTER_SYSTEMS, ...REGIONAL_BIKE_SYSTEMS].map(system => [listedPriceSystem(system), system]));
 
   it('asks for a recheck well before a price is dropped', () => {
     expect(RECHECK_AFTER_DAYS).toBeGreaterThan(0);
@@ -151,7 +157,9 @@ describe('data/listed-prices.json', () => {
     expect(entry.systems.length).toBeGreaterThan(0);
     expect(entry.currency).toMatch(/^[A-Z]{3}$/);
     expect(Number.isInteger(entry.unlock_fee_minor_units) && entry.unlock_fee_minor_units >= 0).toBe(true);
-    expect(Number.isInteger(entry.minute_fee_minor_units) && entry.minute_fee_minor_units > 0).toBe(true);
+    expect(Number.isInteger(entry.minute_fee_minor_units) && entry.minute_fee_minor_units >= 0).toBe(true);
+    // A minute that costs nothing is a free ride, in the page's own words.
+    if (entry.minute_fee_minor_units === 0) expect([entry.unlock_fee_minor_units, entry.quote]).toEqual([0, expect.stringMatching(/\bfree\b/i)]);
     expect(entry.minute_fee_from ?? true).toBe(true);
     expect([undefined, 'ebike', 'bike']).toContain(entry.vehicle_type);
     expect(['operator', 'city']).toContain(entry.source);

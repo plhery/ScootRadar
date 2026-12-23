@@ -340,12 +340,14 @@ describe('ScooterCard', () => {
   it('opens the site of a brand without an app, and says so', () => {
     PROVIDERS.zz_site = { name: 'Zed Bikes', color: '#123456', initial: 'Zb', site: 'https://bikes.example/rent' };
     try {
-      renderCard({}, { provider: 'zz_site', vehicle_type: 'bike', rental_uris: undefined });
+      renderCard({}, { provider: 'zz_site', vehicle_type: 'bike', rental_uris: undefined, pricing: undefined });
       const open = screen.getByRole('link', { name: 'Open Zed Bikes’s website' });
       expect(open).toHaveAttribute('href', 'https://bikes.example/rent');
       expect(open).toHaveClass('card-action-primary');
       fireEvent.click(open);
       expect(track).toHaveBeenLastCalledWith('rental_open', { provider: 'zz_site', result: 'site' });
+      // Its price is in no app: with none known, the card says nothing of it.
+      expect(document.querySelector('.card-note')).toBeNull();
     } finally {
       delete PROVIDERS.zz_site;
     }

@@ -1855,13 +1855,15 @@ private struct ScooterCard: View {
                     .padding(.top, 14)
             }
 
-            Text(content.note)
-                .designFont(12, relativeTo: .caption)
-                .monospacedDigit()
-                .foregroundStyle(ScooterPalette.dockQuiet)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.horizontal, 2)
-                .padding(.top, 10)
+            if let note = content.note {
+                Text(note)
+                    .designFont(12, relativeTo: .caption)
+                    .monospacedDigit()
+                    .foregroundStyle(ScooterPalette.dockQuiet)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, 2)
+                    .padding(.top, 10)
+            }
 
             if let curfew = content.curfew {
                 HStack(alignment: .firstTextBaseline, spacing: 6) {

@@ -665,8 +665,9 @@ struct ScooterCardContent: Equatable, Sendable {
     let figures: [ScooterCardFigure]
     /// "80% battery, 50 km range": what is known and not among the figures.
     let facts: String?
-    /// "CHF 1.00 to unlock, then CHF 0.42 a minute", and "+ tax" where tax is added.
-    let note: String
+    /// "CHF 1.00 to unlock, then CHF 0.42 a minute", and "+ tax" where tax is added. With no price known, that it is in
+    /// the operator's app, or nil for a brand without an app.
+    let note: String?
     /// "Night ban in Oslo: you can rent it from 05:00", while the ban holds.
     let curfew: String?
 
@@ -760,7 +761,9 @@ struct ScooterCardContent: Equatable, Sendable {
         self.facts = facts.isEmpty ? nil : facts.joined(separator: ", ")
 
         guard let pricing = scooter.pricing else {
-            note = String(format: String(localized: "Price shown in the %@ app"), providerName)
+            note = scooter.operatorSite == nil
+                ? String(format: String(localized: "Price shown in the %@ app"), providerName)
+                : nil
             return
         }
         let minute = RidePriceFormatter.string(minorUnits: pricing.minuteFeeMinorUnits, currency: pricing.currency)

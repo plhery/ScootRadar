@@ -318,6 +318,8 @@ class LiveCatalogTest {
         )
         // Nothing takes it: nothing opened.
         assertNull(bike.openRental(openRentalLink = { false }, openLink = { _, _ -> false }))
+        // Its price is in no app: with none known, the card says nothing of it.
+        assertNull(ScooterCardContent(scooter = bike, metres = 400.0, quote = null).note)
         // A brand with an app keeps opening it.
         assertNull(Scooter(provider = "lime", latitude = 55.05, longitude = 3.05).operatorSite)
     }

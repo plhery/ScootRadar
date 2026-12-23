@@ -145,12 +145,14 @@ internal fun ScooterCard(controller: ScooterMapController, scooter: Scooter) {
             CardFigures(controller, scooter, content.figures, Modifier.padding(top = 14.dp))
         }
 
-        Text(
-            content.note,
-            style = designFont(12f, tabular = true),
-            color = colors.dockQuiet,
-            modifier = Modifier.padding(horizontal = 2.dp).padding(top = 10.dp),
-        )
+        content.note?.let { note ->
+            Text(
+                note,
+                style = designFont(12f, tabular = true),
+                color = colors.dockQuiet,
+                modifier = Modifier.padding(horizontal = 2.dp).padding(top = 10.dp),
+            )
+        }
 
         content.curfew?.let { curfew ->
             Row(

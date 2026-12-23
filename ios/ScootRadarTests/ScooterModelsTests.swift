@@ -2677,6 +2677,8 @@ extension ScooterModelsTests {
         XCTAssertTrue(bike.opensRental)
         let fromBike = await bike.openRental { _, appOnly in !appOnly }
         XCTAssertEqual(fromBike, .site(link))
+        // Its price is in no app: with none known, the card says nothing of it.
+        XCTAssertNil(ScooterCardContent(scooter: bike, metres: 400, quote: nil).note)
 
         // A brand with an app keeps opening it.
         XCTAssertNil(station(provider: "lime", bikes: 2).operatorSite)
@@ -3096,7 +3098,7 @@ extension ScooterModelsTests {
         // Międzyzdroje and Rewal from 18 November, Kos from the 3rd and Zakynthos from 27 October pause until spring.
         XCTAssertEqual(ScooterCityCatalog.cities.filter { !$0.pauses.isEmpty }.map(\.id),
                        ["fr:Tignes", "no:Stjørdal", "no:Trondheim", "no:Bodø", "no:Lillestrøm", "no:Lørenskog", "no:Porsgrunn", "no:Skien",
-                        "no:Tromsø", "no:Moss", "no:Grimstad", "no:Sotra", "is:Dalvík", "is:Egilsstaðir",
+                        "no:Tromsø", "no:Arendal", "no:Moss", "no:Grimstad", "no:Sotra", "is:Dalvík", "is:Egilsstaðir",
                         "is:Húsavík", "is:Ólafsvík", "is:Hellissandur", "is:Sauðárkrókur", "is:Stykkishólmur", "is:Vestmannaeyjar", "is:Vík",
                         "se:Kiruna", "se:Borås", "se:Falun", "se:Borlänge", "pl:Oświęcim", "pl:Knurów", "pl:Września", "pl:Brzeg", "pl:Chrzanów",
                         "pl:Leszno", "pl:Lubliniec", "pl:Międzyzdroje", "pl:Nowy Targ", "pl:Oleśnica", "pl:Płock", "pl:Radzionków", "pl:Rewal", "pl:Skawina", "pl:Świdnica",
@@ -3111,8 +3113,8 @@ extension ScooterModelsTests {
                         "ca:ab:Okotoks", "ca:on:Oshawa", "ca:bc:Penticton", "ca:on:Pickering", "ca:ab:Spruce Grove", "ca:ab:St. Albert",
                         "ca:bc:Vernon", "ca:ab:Beaumont", "ca:nb:Moncton", "ca:on:Ajax", "ca:qc:Laval", "ca:qc:Montréal", "ca:ab:Blackfalds",
                         "ca:on:Waterloo Region", "ca:ab:Lacombe", "ca:ab:Red Deer", "ca:sk:Regina", "ca:sk:Saskatoon", "jp:Sapporo", "uz:Fergana",
-                        "uz:Urgench", "ro:Oradea", "ro:Târgu Mureș", "ro:Târgoviște", "ee:Tartu",
-                        "ee:Pärnu", "ee:Haapsalu", "ee:Viljandi", "ee:Rakvere", "ee:Võru", "lt:Alytus", "lt:Jonava", "lt:Kėdainiai"])
+                        "uz:Urgench", "ro:Arad", "ro:Oradea", "ro:Târgu Mureș", "ro:Târgoviște", "ee:Tallinn", "ee:Tartu",
+                        "ee:Pärnu", "ee:Narva", "ee:Haapsalu", "ee:Viljandi", "ee:Rakvere", "ee:Kohtla-Järve", "ee:Jõhvi", "ee:Võru", "lt:Alytus", "lt:Jonava", "lt:Kėdainiai"])
         let tignes = GeoPoint(latitude: 45.4687, longitude: 6.9063)
         XCTAssertEqual(ScooterSeasonalPause.active(at: tignes, on: january), ScooterSeasonalPause.Active(city: "Tignes", back: .month(6)))
         XCTAssertNil(ScooterSeasonalPause.active(at: tignes, on: try at("2026-09-07T21:30:00Z")))

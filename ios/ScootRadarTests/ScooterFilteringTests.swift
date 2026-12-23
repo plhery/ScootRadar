@@ -1199,7 +1199,7 @@ final class ScooterFilteringTests: XCTestCase {
         XCTAssertTrue(sources.contains { $0.title == "TR/MK/BA/XK: BinBin map" })
         XCTAssertTrue(sources.contains { $0.title == "Voi Technology Germany GmbH via NRW.Mobidrom, CC BY-SA 4.0, modified" })
         // MobiData BW's licence, dl-de/by-2-0, asks for the dataset and the licence to be named.
-        XCTAssertTrue(sources.contains { $0.title == "DE: MobiData BW · dl-de/by-2-0, modified" && $0.url.host() == "www.govdata.de" })
+        XCTAssertTrue(sources.contains { $0.title == "CH/DE: MobiData BW · dl-de/by-2-0, modified" && $0.url.host() == "www.govdata.de" })
         XCTAssertTrue(sources.contains { $0.url.absoluteString == "https://mobidata-bw.de/dataset/escootch" })
         XCTAssertTrue(sources.allSatisfy { $0.url.scheme == "https" && !$0.title.isEmpty })
         XCTAssertTrue(sources.contains { $0.url.host() == "data.lillemetropole.fr" })
