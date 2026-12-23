@@ -370,7 +370,7 @@ class ScooterMarkerArt(
         /** The disc that glows, and how far its light is blurred. */
         val radius: Double,
         val blur: Double,
-        val alpha: Double = 0.6,
+        val alpha: Double,
     ) {
         /** A blurred disc is close to a bell: this is how wide. */
         val spread: Double get() = sqrt(blur * blur + radius * radius / 2)
@@ -379,15 +379,16 @@ class ScooterMarkerArt(
 
     private fun glow(key: Key): Glow? {
         val diameter = key.diameter
+        val alpha = (if (key.isDark) 0.6 else 0.5) * ScooterMapLook.glowShare(key.provider, key.isDark)
         return when (key.state) {
-            ScooterDotState.Plain -> if (key.isDark) Glow(diameter * 0.8, diameter * 0.75) else null
+            ScooterDotState.Plain -> if (key.isDark) Glow(diameter * 0.8, diameter * 0.75, alpha) else null
             ScooterDotState.Head -> {
                 val scale = diameter / 14
-                if (key.isDark) Glow(diameter / 2 + 6 * scale, 11 * scale) else null
+                if (key.isDark) Glow(diameter / 2 + 6 * scale, 11 * scale, alpha) else null
             }
             ScooterDotState.Selected -> {
                 val scale = diameter / 16
-                Glow(diameter / 2 + 8 * scale, 13 * scale, alpha = if (key.isDark) 0.6 else 0.5)
+                Glow(diameter / 2 + 8 * scale, 13 * scale, alpha)
             }
         }
     }
@@ -444,7 +445,7 @@ class ScooterMarkerArt(
     private fun draw(key: ClusterKey): Bitmap {
         val tint = ScooterMapLook.dotColor(key.provider, key.isDark)
         val radius = key.diameter / 2
-        val glow = Glow(radius + 5, 11.0, alpha = 0.55)
+        val glow = Glow(radius + 5, 11.0, alpha = 0.55 * ScooterMapLook.glowShare(key.provider, key.isDark))
         val margin = ceil(if (key.isDark) glow.extent - radius else 16.0)
         val side = key.diameter + 2 * margin
 
@@ -684,6 +685,7 @@ class ScooterMarkerArt(
         val height = stationPictureHeight(key)
         val color = ScooterMapLook.dotColor(key.provider, key.isDark)
         val ink = ScooterMapLook.ink(key.provider, key.isDark)
+        val glowShare = ScooterMapLook.glowShare(key.provider, key.isDark)
         val ground = if (key.isDark) ScooterMapLook.darkGround else ScooterMapLook.white
         val quiet = if (key.isDark) PILL_QUIET_ON_DARK else PILL_QUIET_ON_LIGHT
         val hollow = key.state != StationKey.State.Bikes
@@ -720,11 +722,11 @@ class ScooterMarkerArt(
                         4.0
                     }
                     key.isDark && key.isVirtual -> {
-                        light.setShadowLayer(shadowRadius(14.0), 0f, 0f, color.withAlpha(0.45))
+                        light.setShadowLayer(shadowRadius(14.0), 0f, 0f, color.withAlpha(0.45 * glowShare))
                         2.0
                     }
                     key.isDark -> {
-                        light.setShadowLayer(shadowRadius(16.0), 0f, 0f, color.withAlpha(0.55))
+                        light.setShadowLayer(shadowRadius(16.0), 0f, 0f, color.withAlpha(0.55 * glowShare))
                         3.0
                     }
                     !key.isVirtual -> {

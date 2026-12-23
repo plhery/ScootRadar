@@ -107,7 +107,7 @@ enum ScooterDotArt {
         /// The disc that glows, and how far its light is blurred.
         let radius: CGFloat
         let blur: CGFloat
-        var alpha: CGFloat = 0.6
+        let alpha: CGFloat
 
         /// A blurred disc is close to a bell: this is how wide.
         var spread: CGFloat { (blur * blur + radius * radius / 2).squareRoot() }
@@ -116,15 +116,16 @@ enum ScooterDotArt {
 
     private static func glow(for key: Key) -> Glow? {
         let diameter = key.diameter
+        let alpha = (key.isDark ? 0.6 : 0.5) * ScooterMapLook.glowShare(key.provider, isDark: key.isDark)
         switch key.state {
         case .plain:
-            return key.isDark ? Glow(radius: diameter * 0.8, blur: diameter * 0.75) : nil
+            return key.isDark ? Glow(radius: diameter * 0.8, blur: diameter * 0.75, alpha: alpha) : nil
         case .head:
             let scale = diameter / 14
-            return key.isDark ? Glow(radius: diameter / 2 + 6 * scale, blur: 11 * scale) : nil
+            return key.isDark ? Glow(radius: diameter / 2 + 6 * scale, blur: 11 * scale, alpha: alpha) : nil
         case .selected:
             let scale = diameter / 16
-            return Glow(radius: diameter / 2 + 8 * scale, blur: 13 * scale, alpha: key.isDark ? 0.6 : 0.5)
+            return Glow(radius: diameter / 2 + 8 * scale, blur: 13 * scale, alpha: alpha)
         }
     }
 
@@ -191,7 +192,7 @@ enum ScooterDotArt {
     private static func draw(_ key: ClusterKey) -> UIImage {
         let tint = ScooterMapLook.dotColor(key.provider, isDark: key.isDark)
         let radius = key.diameter / 2
-        let glow = Glow(radius: radius + 5, blur: 11, alpha: 0.55)
+        let glow = Glow(radius: radius + 5, blur: 11, alpha: 0.55 * ScooterMapLook.glowShare(key.provider, isDark: key.isDark))
         let margin = ceil(key.isDark ? glow.extent - radius : 16)
         let side = key.diameter + 2 * margin
         let centre = CGPoint(x: side / 2, y: side / 2)
@@ -826,7 +827,7 @@ final class ScooterStationSignView: MKAnnotationView {
             shadowLayer.shadowColor = look.appColor.cgColor
             shadowLayer.shadowOffset = .zero
             shadowLayer.shadowRadius = 8
-            shadowLayer.shadowOpacity = 0.55
+            shadowLayer.shadowOpacity = 0.55 * Float(ScooterMapLook.glowShare(look.provider, isDark: look.isDark))
         }
 
         stemLayer.frame = stem

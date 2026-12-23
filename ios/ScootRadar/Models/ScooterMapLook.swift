@@ -507,6 +507,13 @@ enum ScooterMapLook {
         return provider.isNearBlack && isDark ? nearBlackOnDark : provider.uiColor
     }
 
+    /// How much of its glow the provider's marker keeps on a dark map. The almost white of the near-black
+    /// brands is twice as bright as the brightest of the others' colours: at full strength the glows of Check's
+    /// groups in Rotterdam ran into one white haze over the map.
+    static func glowShare(_ provider: ScooterProvider?, isDark: Bool) -> CGFloat {
+        provider?.isNearBlack == true && isDark ? 0.35 : 1
+    }
+
     /// The colour of what is written on the provider's colour: the initials
     /// on a dot or on the card's tile, and the name on a filled pill.
     static func ink(on provider: ScooterProvider?, isDark: Bool) -> UIColor {

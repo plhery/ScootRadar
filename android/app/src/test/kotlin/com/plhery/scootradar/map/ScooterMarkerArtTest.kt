@@ -215,6 +215,28 @@ class ScooterMarkerArtTest {
     }
 
     @Test
+    fun theGlowOfAnAlmostWhiteBrandLetsADarkMapThrough() {
+        val art = art()
+
+        // How much of the map a group's glow, or a dot's, covers six points out from its edge.
+        fun cover(picture: Bitmap, diameter: Double): Double =
+            (picture.getPixel(picture.width / 2 + ((diameter / 2 + 6) * 3).toInt(), picture.height / 2) ushr 24) / 255.0
+        fun group(provider: ScooterProvider) =
+            cover(art.clusterImage(ScooterMarkerArt.ClusterKey(provider, diameter = 34.0, isDark = true, count = "8")), 34.0)
+        fun dot(provider: ScooterProvider) = cover(
+            art.image(ScooterMarkerArt.Key(provider, diameter = 12.0, state = ScooterDotState.Plain, showsInitials = false, isDark = true)),
+            12.0,
+        )
+        for (provider in listOf(ScooterProvider.Check, ScooterProvider.Bird, ScooterProvider.Swing, ScooterProvider.Jolt)) {
+            assertEquals(provider.displayName, group(ScooterProvider.Lime) * 0.35, group(provider), 0.02)
+            assertTrue(provider.displayName, group(provider) < 0.1)
+            assertEquals(provider.displayName, dot(ScooterProvider.Lime) * 0.35, dot(provider), 0.02)
+            // It still shines a little.
+            assertTrue(provider.displayName, group(provider) > 0.03)
+        }
+    }
+
+    @Test
     fun namesAndCountsAreTwelveAndThirteenPointsAtTheStandardSizeWhateverTheFontScaleSaysElsewhere() {
         // MAP-312: at the standard size the pills' and the counts' text is 12 and 13 points, as the iPhone's. Since
         // 4f64d247 they grow with the text size (MapTextGrowsTest), by the text scale the art is made with as the map

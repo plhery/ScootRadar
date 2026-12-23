@@ -526,6 +526,14 @@ object ScooterMapLook {
     }
 
     /**
+     * How much of its glow the provider's marker keeps on a dark map. The almost white of the near-black brands is
+     * twice as bright as the brightest of the others' colours: at full strength the glows of Check's groups in
+     * Rotterdam ran into one white haze over the map.
+     */
+    fun glowShare(provider: ScooterProvider?, isDark: Boolean): Double =
+        if (isDark && dotColor(provider, isDark = true) == nearBlackOnDark) 0.35 else 1.0
+
+    /**
      * The colour of what is written on the provider's colour: the initials on a dot or on the card's tile, and
      * the name on a filled pill.
      */

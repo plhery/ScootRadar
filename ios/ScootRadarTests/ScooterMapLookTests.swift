@@ -578,6 +578,34 @@ final class ScooterMapLookTests: XCTestCase {
         }
     }
 
+    @MainActor
+    func testTheGlowOfAnAlmostWhiteBrandLetsADarkMapThrough() throws {
+        // How much of the map a group's glow, or a dot's, covers six points out from its edge.
+        func cover(_ image: UIImage, _ diameter: CGFloat) throws -> CGFloat {
+            let middle = image.size.width / 2
+            return try pixel(of: image, at: CGPoint(x: middle + diameter / 2 + 6, y: middle)).alpha
+        }
+        func group(_ provider: ScooterProvider, isDark: Bool = true) throws -> CGFloat {
+            try cover(ScooterDotArt.clusterImage(for: .init(provider: provider, diameter: 34, isDark: isDark)), 34)
+        }
+        func dot(_ provider: ScooterProvider, _ state: ScooterDotState) throws -> CGFloat {
+            try cover(ScooterDotArt.image(for: .init(
+                provider: provider, diameter: 12, state: state, showsInitials: false, isDark: true
+            )), 12)
+        }
+        for provider in [ScooterProvider.check, .bird, .swing, .jolt] {
+            XCTAssertEqual(try group(provider), try group(.lime) * 0.35, accuracy: 0.02, provider.name)
+            XCTAssertLessThan(try group(provider), 0.1, provider.name)
+            XCTAssertEqual(try dot(provider, .plain), try dot(.lime, .plain) * 0.35, accuracy: 0.02, provider.name)
+            // It still shines a little.
+            XCTAssertGreaterThan(try group(provider), 0.03, provider.name)
+        }
+        // By day their black casts its shadow as the others' colours do.
+        XCTAssertEqual(ScooterMapLook.glowShare(.check, isDark: false), 1)
+        XCTAssertEqual(ScooterMapLook.glowShare(.lime, isDark: true), 1)
+        XCTAssertEqual(ScooterMapLook.glowShare(nil, isDark: true), 1)
+    }
+
     // MARK: The card
 
     func testCardShowsWalkDistanceAndPriceAndLeavesTheRestToTheLineUnderTheName() {

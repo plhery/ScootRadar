@@ -624,6 +624,9 @@ class ScooterMapLookTest {
         )
         for (provider in nearBlack) {
             assertEquals(provider.color, ScooterMapLook.dotColor(provider, isDark = false))
+            // Its glow is a third of the others' there: at full strength, groups close together laid a white haze.
+            assertEquals(0.35, ScooterMapLook.glowShare(provider, isDark = true), 0.0)
+            assertEquals(1.0, ScooterMapLook.glowShare(provider, isDark = false), 0.0)
             assertTrue(
                 provider.displayName,
                 ScooterMapLook.contrastRatio(
@@ -636,7 +639,10 @@ class ScooterMapLookTest {
         // black would be 1.2 to 1, and Villo's navy is 1.5.
         for (provider in ScooterProvider.entries) {
             val dot = ScooterMapLook.dotColor(provider, isDark = true)
-            if (provider !in nearBlack) assertEquals(provider.color, dot)
+            if (provider !in nearBlack) {
+                assertEquals(provider.color, dot)
+                assertEquals(1.0, ScooterMapLook.glowShare(provider, isDark = true), 0.0)
+            }
             val contrast = ScooterMapLook.contrastRatio(between = dot, and = ScooterMapLook.darkGround)
             assertTrue("${provider.displayName}: $contrast", contrast >= 1.5)
         }
