@@ -83,4 +83,18 @@ describe('the providers on in a mode', () => {
     expect([...providersOn('bike', t)].sort()).toEqual(['lime', 'publibike']);
     expect([...providersOn('both', t)].sort()).toEqual(ALL.slice().sort());
   });
+
+  it('are with Both those on for a type they have here', () => {
+    // Bolt rents no bikes in Zürich: with its scooters off it is off, though its bikes stay ticked.
+    const here = { scooters: new Set(['publibike', 'lime', 'bolt']), bikes: new Set(['publibike', 'lime', 'nextbike']) };
+    expect([...providersOn('both', ticks(['bolt']), here)].sort()).toEqual(['lime', 'publibike']);
+    // One of both types is on in either set.
+    expect([...providersOn('both', ticks(['publibike'], ['lime']), here)].sort()).toEqual(['bolt', 'lime', 'publibike']);
+    expect([...providersOn('both', ticks(['publibike'], ['publibike']), here)].sort()).toEqual(['bolt', 'lime']);
+    // One of bikes alone goes with its bikes, and one of neither here, as one of another town, with either.
+    const withMore = { scooters: new Set(['nextbike', 'dott']), bikes: new Set<string>() };
+    expect([...providersOn('both', withMore, here)]).toEqual(['dott']);
+    // With Scooters or Bikes the type's ticks, whoever is here.
+    expect([...providersOn('scooter', ticks(['bolt']), here)].sort()).toEqual(['lime', 'publibike']);
+  });
 });

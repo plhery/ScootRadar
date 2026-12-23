@@ -8,6 +8,7 @@ import { PROVIDERS } from '@/lib/types';
 import Home from './page';
 import { I18nProvider } from '@/lib/i18n';
 import { recentPlace } from '@/lib/places';
+import { loadCatalogCoverage } from '@/lib/useCatalogCoverage';
 
 vi.mock('@/lib/analytics', () => ({ track: vi.fn() }));
 const viewport = vi.hoisted(() => ({ bounds: { south: 47.36, west: 8.52, north: 47.39, east: 8.57 }, zoom: 16 }));
@@ -153,6 +154,23 @@ it('says the filters hide them with Bikes alone', async () => {
   await open();
   expect(drawn()).toBe('');
   expect(document.querySelector('.sheet')!.textContent).toMatch(/2 bikes hidden by your filters/);
+});
+
+it('shows an app as off with Both once the one type it rents here is off', async () => {
+  localStorage.setItem('scooters-params', JSON.stringify({ vehicles: 'scooter,bike' }));
+  // Bolt rents no bikes in Zürich, and its bikes are ticked all the same.
+  localStorage.setItem('scooters-providers-off', JSON.stringify(['bolt']));
+  localStorage.setItem('scooters-bike-providers-off', '[]');
+  serve(() => data([...swiss().vehicles, at('bolt', 'bolt-1')]));
+  await open();
+  await act(async () => { await loadCatalogCoverage(); });
+  await settle();
+  expect(drawn()).toBe('lime-1 pb-bike pb-scooter voi-1');
+  expect(screen.getByRole('button', { name: /^Bolt, / })).toHaveAttribute('aria-pressed', 'false');
+  expect(screen.getByRole('button', { name: new RegExp(`^${PROVIDERS.publibike.name}, `) })).toHaveAttribute('aria-pressed', 'true');
+  // A tap brings its scooters, where the first one changed nothing on the map.
+  await press(/^Bolt, /);
+  expect(drawn()).toBe('bolt-1 lime-1 pb-bike pb-scooter voi-1');
 });
 
 const station: BikeStation = { id: 'velospot:1', provider: 'publibike', name: 'Bahnhof', lat: 47.377, lng: 8.542, virtual: false, renting: true,

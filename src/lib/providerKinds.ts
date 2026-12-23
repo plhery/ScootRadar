@@ -73,12 +73,25 @@ export function tickedCluster<T extends ScooterCluster>(cluster: T, mode: Vehicl
   return bikes ? { ...left, bikes, bikeProviders } : left;
 }
 
+/** The providers that rent each type in the view, or have one in it. */
+export interface ProvidersHere {
+  scooters: ReadonlySet<string>;
+  bikes: ReadonlySet<string>;
+}
+
 /**
  * The providers on in the chosen mode, for what is not of one type (zones, parking bays) and for the dock's chips:
- * the scooters' ticks, the bikes', or with Both either.
+ * the scooters' ticks, the bikes', or with Both those on for a type they have `here`: Bolt, which rents no bikes in
+ * Zürich, is off there once its scooters are, though its bikes stay ticked. One of both types here, or of neither, is on
+ * in either set; so is every one while `here` is not known, before the catalogs are in.
  */
-export function providersOn(mode: VehicleMode, ticks: ProviderTicks): ReadonlySet<string> {
+export function providersOn(mode: VehicleMode, ticks: ProviderTicks, here: ProvidersHere | null = null): ReadonlySet<string> {
   if (mode === 'scooter') return ticks.scooters;
   if (mode === 'bike') return ticks.bikes;
-  return new Set([...ticks.scooters, ...ticks.bikes]);
+  const either = new Set([...ticks.scooters, ...ticks.bikes]);
+  if (!here) return either;
+  return new Set([...either].filter(provider => {
+    const scooters = here.scooters.has(provider);
+    return scooters === here.bikes.has(provider) || (scooters ? ticks.scooters : ticks.bikes).has(provider);
+  }));
 }

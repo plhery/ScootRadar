@@ -302,8 +302,6 @@ export default function Home() {
   );
   const ticks = useMemo<ProviderTicks>(() => ({ scooters: enabledProviders, bikes: enabledBikeProviders }),
     [enabledBikeProviders, enabledProviders]);
-  // The providers on in the chosen mode, for what is of no one type, the zones and the bays, and for the dock's chips.
-  const shownProviders = useMemo(() => providersOn(vehicleMode, ticks), [ticks, vehicleMode]);
   const [viewportBounds, setViewportBounds] = useState<MapViewport | null>(null);
   const [viewportZoom, setViewportZoom] = useState(INITIAL_ZOOM);
   const [mapQuery, setMapQuery] = useState<ScooterMapQuery | null>(null);
@@ -525,11 +523,6 @@ export default function Home() {
     [coverage, storedRecent]
   );
   const zoneData = useZoneData(mapQuery, zonesOn);
-  // Like the scooters: only the zones of the providers switched on.
-  const mapZones = useMemo(
-    () => zoneData.zones.filter(zone => shownProviders.has(zone.provider)),
-    [shownProviders, zoneData.zones]
-  );
   // The cities' rules, loaded once the map has a view: their night bans, and the streets a city
   // forbids riding on and the zones a city sets, the law, so drawn whether or not the zones are on.
   const rules = useRuleCatalogs(mapQuery);
@@ -742,6 +735,24 @@ export default function Home() {
     lng: searchedPlace.lng,
     display_name: [searchedPlace.title, searchedPlace.subtitle].filter(Boolean).join(', '),
   }, [searchedPlace]);
+
+  // With Both chosen, the apps that rent each type in the view, by the catalogs, and any with one in it.
+  const providersOfTypeHere = useMemo(() => vehicleMode === 'both' && coverage && viewportBounds
+    ? {
+      scooters: new Set([...coverage.providersForViewport(viewportBounds, modeKinds('scooter')), ...Object.keys(viewportData.scooterCounts)]),
+      bikes: new Set([...coverage.providersForViewport(viewportBounds, modeKinds('bike')), ...Object.keys(viewportData.bikeCounts)]),
+    }
+    : null,
+  [coverage, vehicleMode, viewportBounds, viewportData.bikeCounts, viewportData.scooterCounts]);
+  // The providers on in the chosen mode, for what is of no one type, the zones and the bays, and for the dock's chips.
+  // The same set from one move of the map to the next while it names the same ones: the zones are merged for each new one.
+  const shownNames = [...providersOn(vehicleMode, ticks, providersOfTypeHere)].join(' ');
+  const shownProviders = useMemo<ReadonlySet<string>>(() => new Set(shownNames.split(' ')), [shownNames]);
+  // Like the scooters: only the zones of the providers switched on.
+  const mapZones = useMemo(
+    () => zoneData.zones.filter(zone => shownProviders.has(zone.provider)),
+    [shownProviders, zoneData.zones]
+  );
 
   // With Bikes alone chosen, the apps of the view that rent bikes there (Desk [796]): by the catalogs once they are in,
   // whatever the feeds list at the moment (appRentsBikes), and until then by the answer for the view; and any with a
