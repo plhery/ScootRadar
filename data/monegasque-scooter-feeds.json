@@ -7,6 +7,9 @@
       "country": "MC",
       "provider": "monabike",
       "city": "Monaco",
+      "aliases": [
+        "Monte-Carlo"
+      ],
       "timeZone": "Europe/Monaco",
       "center": [
         43.7374,

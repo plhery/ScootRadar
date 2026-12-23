@@ -259,6 +259,15 @@ describe('namedCities', () => {
       ['Freiburg im Breisgau', true, 'DE'],
     ]);
   });
+
+  it('finds the towns of bikes alone by the names their riders write, before places elsewhere of the like', () => {
+    // On 23 December 2026 the address search answered Bettmeralp's Domostrasse for Donostia, and Piura for La Coruna.
+    for (const [query, town] of [['Donostia', 'San Sebastián'], ['Donostia / San Sebastián', 'San Sebastián'], ['La Coruna', 'A Coruña'],
+      ['Bilbo', 'Bilbao'], ['Quebec City', 'Québec, QC'], ['Québec Stadt', 'Québec, QC'], ['St Etienne', 'Saint-Étienne'], ['Monte Carlo', 'Monaco'],
+      ['CABA', 'Buenos Aires'], ['Wilna', 'Vilnius']]) {
+      expect(namedCities(query, 'en', true)[0], query).toMatchObject({ city: { title: town }, exact: true });
+    }
+  });
 });
 
 describe('cityOfAddress', () => {

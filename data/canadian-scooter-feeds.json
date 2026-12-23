@@ -891,6 +891,13 @@
       "country": "CA",
       "provider": "avelo",
       "city": "Québec",
+      "aliases": [
+        "Quebec City",
+        "Ville de Québec",
+        "Québec-Stadt",
+        "Ciudad de Quebec",
+        "Cidade de Quebec"
+      ],
       "region": "QC",
       "timeZone": "America/Toronto",
       "center": [

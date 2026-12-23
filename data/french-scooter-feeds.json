@@ -1625,6 +1625,9 @@
       "areas": [
         {
           "city": "Saint-Étienne",
+          "aliases": [
+            "St-Étienne"
+          ],
           "center": [
             45.4374,
             4.3923

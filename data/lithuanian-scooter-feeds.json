@@ -7,6 +7,11 @@
       "country": "LT",
       "provider": "bolt",
       "city": "Vilnius",
+      "aliases": [
+        "Wilna",
+        "Vilna",
+        "Wilno"
+      ],
       "center": [
         54.68916,
         25.2798

@@ -1099,6 +1099,9 @@
       "country": "ES",
       "provider": "bilbaobizi",
       "city": "Bilbao",
+      "aliases": [
+        "Bilbo"
+      ],
       "timeZone": "Europe/Madrid",
       "center": [
         43.2602,
@@ -1139,6 +1142,11 @@
       "country": "ES",
       "provider": "bicicoruna",
       "city": "A Coruña",
+      "aliases": [
+        "La Coruña",
+        "Coruña",
+        "Corunna"
+      ],
       "timeZone": "Europe/Madrid",
       "center": [
         43.3567,
@@ -1159,6 +1167,10 @@
       "country": "ES",
       "provider": "dbizi",
       "city": "San Sebastián",
+      "aliases": [
+        "Donostia",
+        "Donostia-San Sebastián"
+      ],
       "timeZone": "Europe/Madrid",
       "center": [
         43.3138,

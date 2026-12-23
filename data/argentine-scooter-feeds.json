@@ -7,6 +7,10 @@
       "country": "AR",
       "provider": "ba_ecobici",
       "city": "Buenos Aires",
+      "aliases": [
+        "CABA",
+        "Ciudad Autónoma de Buenos Aires"
+      ],
       "timeZone": "America/Argentina/Buenos_Aires",
       "center": [
         -34.602,
