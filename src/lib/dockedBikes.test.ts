@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { SWISS_SCOOTER_AREAS } from './feedCoverage';
 import { DOCKED_BIKE_TYPE, DOCKED_EBIKE_TYPE, dockedStatusTime, dockedVehicles, stationCounts, validateDockedStations, withStringIds } from './dockedBikes';
 import { REGIONAL_BIKE_CITIES, REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_CITIES, REGIONAL_SCOOTER_SYSTEMS, SCOOTER_TOWN_BIKE_BOUNDS, regionalCityId, regionalSource, serviceAreas } from './regionalScooterSystems';
 import { independentCollectableFeeds } from './scooterFeeds';
@@ -169,6 +170,46 @@ describe('a docked bike share', () => {
     const collected = await independentCollectableFeeds().find(definition => definition.id === `${regionalSource(docomo)}:${docomo.id}`)!.collect();
     expect(collected.vehicles.map(vehicle => [vehicle.vehicle_id, vehicle.vehicle_type])).toEqual([
       ['docomo_jp_japan:station:00010001:ebike:1', 'ebike'], ['docomo_jp_japan:station:00010001:ebike:2', 'ebike']]);
+  });
+
+  it('is carvelo\'s, whose feed lists its docked bikes again one by one, and whose bikes go back to their own station', async () => {
+    const carvelo = REGIONAL_BIKE_SYSTEMS.find(system => system.id === 'carvelo_ch_switzerland')!;
+    expect(carvelo).toMatchObject({ country: 'CH', bikesOnly: true, dockedBikes: true, listsDockedBikes: true });
+    // Its towns are Switzerland's areas and its towns of bikes alone: none is new.
+    const towns = serviceAreas(carvelo).map(area => regionalCityId(carvelo, area));
+    expect(towns).toEqual(expect.arrayContaining(['ch:zurich', 'ch:biel', 'ch:Luzern']));
+    const others = new Set(REGIONAL_BIKE_SYSTEMS.filter(system => system.country === 'CH' && system !== carvelo)
+      .flatMap(system => serviceAreas(system).map(area => regionalCityId(system, area))));
+    expect(towns.filter(town => !others.has(town) && !SWISS_SCOOTER_AREAS.some(area => area.id === town))).toEqual([]);
+
+    const root = carvelo.discoveryUrl.replace(/gbfs$/, '');
+    const links = { ios: 'https://www.carvelo.ch/applinks/booking?instance=1', android: 'https://www.carvelo.ch/applinks/booking?instance=1' };
+    const asked: string[] = [];
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      asked.push(url);
+      if (url === carvelo.discoveryUrl) return response({ version: '3.0', data: { feeds: ['station_information', 'station_status', 'vehicle_status',
+        'vehicle_types'].map(name => ({ name, url: `${root}${name}` })) } });
+      if (url === `${root}vehicle_types`) return response({ version: '3.0', last_updated: seconds(), data: { vehicle_types: [
+        { vehicle_type_id: 'cs200', form_factor: 'cargo_bicycle', propulsion_type: 'electric_assist', max_range_meters: 100_000,
+          return_constraint: 'roundtrip_station' }] } });
+      if (url === `${root}station_information`) return response({ version: '3.0', last_updated: seconds(), data: { stations: [
+        { station_id: 'hotel', name: [{ text: '25hours Hotel Zürich West', language: 'en' }], lat: 47.39097, lon: 8.509517, rental_uris: links },
+        { station_id: 'shop', name: [{ text: 'A shop, closed at night', language: 'en' }], lat: 47.3739, lon: 8.518081 }] } });
+      if (url === `${root}station_status`) return response({ version: '3.0', last_updated: seconds(), data: { stations: [
+        { station_id: 'hotel', is_installed: true, is_renting: true, is_returning: true, num_vehicles_available: 1, num_docks_available: 0,
+          vehicle_types_available: [{ vehicle_type_id: 'cs200', count: 1 }] },
+        { station_id: 'shop', is_installed: true, is_renting: false, is_returning: false, num_vehicles_available: 1, num_docks_available: 0,
+          vehicle_types_available: [{ vehicle_type_id: 'cs200', count: 1 }] }] } });
+      throw new Error(`Unexpected upstream ${url}`);
+    }));
+    const collected = await independentCollectableFeeds().find(definition => definition.id === `${regionalSource(carvelo)}:${carvelo.id}`)!.collect();
+    // The bike its feed lists at the hotel's point is the one the hotel counts: its list is not asked for.
+    expect(asked.some(url => url.endsWith('vehicle_status'))).toBe(false);
+    expect(collected.vehicles).toMatchObject([{ vehicle_id: 'carvelo_ch_switzerland:station:hotel:ebike:1', vehicle_type: 'ebike', cargo: true,
+      station_id: 'carvelo_ch_switzerland:hotel', rental_uris: { ios: links.ios, android: links.android } }]);
+    // No empty docks are said, which its bikes don't need: they go back to the hotel.
+    expect(collected.stations!.map(({ name, renting, docks }) => [name, renting, docks])).toEqual([
+      ['25hours Hotel Zürich West', true, undefined], ['A shop, closed at night', false, undefined]]);
   });
 
   it('keeps its stations in a town inside its areas that has an outline and only other operators\' scooters', () => {

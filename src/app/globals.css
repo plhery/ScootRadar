@@ -150,6 +150,8 @@ body {
   --provider-jolt-ink: #10131a;
   --provider-check: #f2f2f7;
   --provider-check-ink: #10131a;
+  --provider-bcycle: #f2f2f7;
+  --provider-bcycle-ink: #10131a;
 }
 /* ...or the system's while the settings say Automatic. The same declarations:
    src/app/theme.test.ts keeps the two blocks identical. */
@@ -211,6 +213,8 @@ body {
     --provider-jolt-ink: #10131a;
     --provider-check: #f2f2f7;
     --provider-check-ink: #10131a;
+    --provider-bcycle: #f2f2f7;
+    --provider-bcycle-ink: #10131a;
   }
 }
 /* The page behind the app follows it: the browser's own controls, and the

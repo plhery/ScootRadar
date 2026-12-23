@@ -11,10 +11,13 @@
       "anchor": [46.8, 8.2],
       "featuredCities": ["ch:zurich", "ch:basel", "ch:bern", "ch:winterthur", "ch:st-gallen", "ch:biel"],
       "credits": {
-        "attribution": "Open data platform mobility Switzerland; Hopp GBFS; PubliBike Velospot public app feed; Lime authenticated rider map; GeoNames city coordinates, CC BY 4.0",
+        "attribution": "Open data platform mobility Switzerland; Hopp GBFS; PubliBike Velospot public app feed; Lime authenticated rider map; carvelo and Pick-e-Bike by MobiData BW, dl-de/by-2-0 (https://www.govdata.de/dl-de/by-2-0), modified; GeoNames city coordinates, CC BY 4.0",
         "links": [
           { "label": "CH: OpenStreetMap boundaries · ODbL", "href": "https://opendatacommons.org/licenses/odbl/" },
           { "label": "CH: Lime map", "href": "https://www.li.me/" },
+          { "label": "CH: MobiData BW cargo bike data", "href": "https://mobidata-bw.de/dataset/cargobike" },
+          { "label": "CH: MobiData BW shared bike data", "href": "https://mobidata-bw.de/dataset/bikesh" },
+          { "label": "CH: MobiData BW · dl-de/by-2-0, modified", "href": "https://www.govdata.de/dl-de/by-2-0" },
           { "label": "CH: GeoNames · CC BY 4.0", "href": "https://www.geonames.org/about.html" }
         ]
       }
@@ -47,13 +50,14 @@
       "anchor": [51.1, 10.4],
       "featuredCities": ["de:Berlin", "de:München", "de:Köln", "de:Frankfurt", "de:Stuttgart", "de:Düsseldorf"],
       "credits": {
-        "attribution": "Germany: Dott, Bolt, Hopp, Lime, Voi, Zeus, Yoio GBFS; MobiData BW, https://mobidata-bw.de/dataset/escootch, dl-de/by-2-0 (https://www.govdata.de/dl-de/by-2-0), modified; Voi Technology Germany GmbH via NRW.Mobidrom, CC BY-SA 4.0, modified; Dott anonymous app map; Voi authenticated rider map; Qick authenticated ATOM rider map; Bolt authenticated rider map; city centres from GeoNames; Lime authenticated rider map; Ryde rider map; RideMovi authenticated rider map; StadtRAD Hamburg's stations from the Freie und Hansestadt Hamburg's open data, dl-de/by-2-0, modified",
+        "attribution": "Germany: Dott, Bolt, Hopp, Lime, Voi, Zeus, Yoio GBFS; MobiData BW, https://mobidata-bw.de/dataset/escootch, dl-de/by-2-0 (https://www.govdata.de/dl-de/by-2-0), modified; Voi Technology Germany GmbH via NRW.Mobidrom, CC BY-SA 4.0, modified; Dott anonymous app map; Voi authenticated rider map; Qick authenticated ATOM rider map; Bolt authenticated rider map; city centres from GeoNames; Lime authenticated rider map; Ryde rider map; RideMovi authenticated rider map; StadtRAD Hamburg's stations by the Freie und Hansestadt Hamburg, Behörde für Verkehr und Mobilitätswende (BVM), https://registry.gdi-de.org/id/de.hh/08d1158c-2b5b-49cb-91c3-0ca9fe22a955, dl-de/by-2-0, modified",
         "gbfs": ["Dott", "Bolt", "Hopp", "Lime", "Voi", "Zeus", "Yoio"],
         "links": [
           { "label": "DE: MobiData BW e-scooter data", "href": "https://mobidata-bw.de/dataset/escootch" },
           { "label": "DE: MobiData BW · dl-de/by-2-0, modified", "href": "https://www.govdata.de/dl-de/by-2-0" },
           {"label": "Voi Technology Germany GmbH via NRW.Mobidrom, CC BY-SA 4.0, modified", "href": "https://creativecommons.org/licenses/by-sa/4.0/"},
-          { "label": "DE: Freie und Hansestadt Hamburg, StadtRAD · dl-de/by-2-0, modified", "href": "https://www.govdata.de/dl-de/by-2-0" },
+          { "label": "DE: StadtRAD stations, Freie und Hansestadt Hamburg, Behörde für Verkehr und Mobilitätswende (BVM)", "href": "https://registry.gdi-de.org/id/de.hh/08d1158c-2b5b-49cb-91c3-0ca9fe22a955" },
+          { "label": "DE: StadtRAD stations · dl-de/by-2-0, modified", "href": "https://www.govdata.de/dl-de/by-2-0" },
           { "label": "DE: Dott map", "href": "https://ridedott.com/" },
           { "label": "DE: Voi map", "href": "https://www.voi.com/" },
           { "label": "DE: Qick map", "href": "https://www.qickscooters.com/" },
@@ -1767,10 +1771,13 @@
       "anchorNote": "In the Midlands, near Athlone, about the middle of the country.",
       "featuredCities": ["ie:Wexford"],
       "credits": {
-        "attribution": "Ireland: Bolt authenticated rider map; Lime authenticated rider map; city centres from GeoNames",
+        "attribution": "Ireland: Bolt authenticated rider map; Lime authenticated rider map; Bleeper and Moby GBFS by Dublin City Council (Smart Dublin), https://data.gov.ie/dataset/bleeperbike and https://data.gov.ie/dataset/moby-bikes, CC BY 4.0, modified; city centres from GeoNames",
         "links": [
           { "label": "IE: Bolt map", "href": "https://bolt.eu/" },
           { "label": "IE: Lime map", "href": "https://www.li.me/" },
+          { "label": "IE: Bleeper, Dublin City Council (Smart Dublin)", "href": "https://data.gov.ie/dataset/bleeperbike" },
+          { "label": "IE: Moby, Dublin City Council (Smart Dublin)", "href": "https://data.gov.ie/dataset/moby-bikes" },
+          { "label": "IE: Smart Dublin · CC BY 4.0, modified", "href": "https://creativecommons.org/licenses/by/4.0/" },
           { "label": "IE: GeoNames · CC BY 4.0", "href": "https://www.geonames.org/about.html" }
         ]
       }

@@ -59,6 +59,9 @@ const PUBLIBIKE_ESCOOTER_TYPE = 5;
 
 const STATUS_REVALIDATE_SECONDS = 30;
 const METADATA_REVALIDATE_SECONDS = 3600;
+// Hamburg reads StadtRAD's own system every five minutes ("Alle 5 Minuten", its dataset's record): asking more often gives
+// nothing new.
+const STADTRAD_REVALIDATE_SECONDS = 120;
 const STATUS_STALE_IF_ERROR_SECONDS = VEHICLE_MAX_AGE_MS / 1000;
 const METADATA_STALE_IF_ERROR_SECONDS = 86400;
 const FETCH_TIMEOUT_MS = 15_000;
@@ -103,6 +106,8 @@ interface PubliBikeStation {
 interface VehicleType extends GbfsVehicleType {
   default_pricing_plan_id?: string;
   max_range_meters?: number;
+  /** 'roundtrip_station': returned to the station it was taken from, as carvelo's cargo bikes. */
+  return_constraint?: string;
 }
 
 // No standing scooter goes this far on a charge. ATOM Mobility gives each scooter its type's
@@ -518,7 +523,7 @@ export async function fetchJson<T>(
     auth: HOST_AUTH[host],
     validate: options.validate,
     freshSeconds: options.revalidate,
-    staleIfErrorSeconds: options.revalidate === STATUS_REVALIDATE_SECONDS
+    staleIfErrorSeconds: options.revalidate < METADATA_REVALIDATE_SECONDS
       ? STATUS_STALE_IF_ERROR_SECONDS
       : METADATA_STALE_IF_ERROR_SECONDS,
     timeoutMs: HOST_TIMEOUTS_MS[host] ?? FETCH_TIMEOUT_MS,
@@ -1522,7 +1527,8 @@ async function fetchRegionalSystemFeeds(
     revalidate: METADATA_REVALIDATE_SECONDS,
   });
   const entries = discoveryFeedEntries(discovery.data);
-  const statusUrl = discoveredFeedUrl(entries, 'vehicle_status', baseUrl) ??
+  // The bikes carvelo lists one by one are those its stations count (listsDockedBikes).
+  const statusUrl = system.listsDockedBikes ? null : discoveredFeedUrl(entries, 'vehicle_status', baseUrl) ??
     discoveredFeedUrl(entries, 'free_bike_status', baseUrl);
   const typesUrl = discoveredFeedUrl(entries, 'vehicle_types', baseUrl);
   // A docked bike share's stations are its data: Vélib' has neither a vehicle status nor types (dockedBikes).
@@ -1702,8 +1708,14 @@ function dockedShare(
   };
   const places = stationPlaces(system.id, system.provider, stationInformation as StationInformation, stationStatus as StationStatus,
     (lat, lng) => systemServesPoint(system, lat, lng), system.country.toLowerCase());
+  // A bike that goes back to the station it was taken from, as each of carvelo's, needs no empty dock elsewhere: a
+  // station's "0 docks" would send the rider away from the one place that takes it.
+  const roundTrips = feedTypes.size > 0 && [...feedTypes].every(id => types.get(id)?.return_constraint === 'roundtrip_station');
   // Its signs are drawn from zoom 16, where its dozens of bikes on one point would be fanned out as dots.
-  for (const place of places.values()) place.docked_share = true;
+  for (const place of places.values()) {
+    place.docked_share = true;
+    if (roundTrips) delete place.docks;
+  }
   return { vehicles: dockedVehicles(stationInformation, stationStatus, feedTypes, kindOf), places };
 }
 
@@ -1860,7 +1872,7 @@ async function fetchStadtradBikes(
 ): Promise<SourceVehicles> {
   const result = await fetchJson<unknown>(system.discoveryUrl, {
     validate: value => { validateStadtradStations(value); statusObservedAt(stadtradTime(value)); },
-    revalidate: STATUS_REVALIDATE_SECONDS,
+    revalidate: STADTRAD_REVALIDATE_SECONDS,
   });
   const { information, status } = stadtradStations(result.data);
   const { vehicles, places } = dockedShare(system, information, status, new Set(STADTRAD_TYPES_BY_ID.keys()), STADTRAD_TYPES_BY_ID);

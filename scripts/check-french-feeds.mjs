@@ -354,7 +354,8 @@ async function inspect(system) {
     const urls = [
       system.dockedBikes && !named('vehicle_types') ? null : feedUrl(entries, ['vehicle_types'], system),
       // A docked share's stations are its data: Vélib' has neither a vehicle status nor types.
-      system.dockedBikes && !named('vehicle_status', 'free_bike_status') ? null
+      // carvelo's lists the bikes its stations count (listsDockedBikes).
+      system.listsDockedBikes || (system.dockedBikes && !named('vehicle_status', 'free_bike_status')) ? null
         : feedUrl(entries, ['vehicle_status', 'free_bike_status'], system),
       ...system.dockedBikes ? [feedUrl(entries, ['station_information'], system), feedUrl(entries, ['station_status'], system)] : [],
     ];

@@ -45,6 +45,44 @@
       "bikesOnly": true
     },
     {
+      "id": "bleeper_ie_dublin",
+      "country": "IE",
+      "provider": "bleeper",
+      "city": "Dublin",
+      "timeZone": "Europe/Dublin",
+      "center": [
+        53.3498,
+        -6.2603
+      ],
+      "bounds": {
+        "south": 53.27,
+        "north": 53.48,
+        "west": -6.44,
+        "east": -6.04
+      },
+      "discoveryUrl": "https://bleeper-active.rideatom.com/gbfs/v3_0/en/gbfs?id=2066",
+      "bikesOnly": true
+    },
+    {
+      "id": "moby_ie_dublin",
+      "country": "IE",
+      "provider": "moby",
+      "city": "Dublin",
+      "timeZone": "Europe/Dublin",
+      "center": [
+        53.3498,
+        -6.2603
+      ],
+      "bounds": {
+        "south": 53.24,
+        "north": 53.44,
+        "west": -6.45,
+        "east": -6.1
+      },
+      "discoveryUrl": "https://moby-move.rideatom.com/gbfs/v3_0/en/gbfs?id=2023",
+      "bikesOnly": true
+    },
+    {
       "id": "lime_ie_app_castlebar",
       "provider": "lime",
       "city": "Castlebar",

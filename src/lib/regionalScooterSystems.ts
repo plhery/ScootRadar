@@ -167,6 +167,11 @@ export interface RegionalScooterSystem extends ScooterServiceArea {
    */
   dockedBikes?: true;
   /**
+   * The docked share's vehicle status lists, one by one and at no station, the bikes its stations count, so its stations
+   * alone are read: carvelo's 65 bikes to rent stood on the points of its 46 open stations on 23 December 2026.
+   */
+  listsDockedBikes?: true;
+  /**
    * The docked share's feed names no type and its operator rents e-bikes alone, so its bikes are e-bikes: docomo's
    * (NOLL) in Japan, 21,749 on 21 December 2026.
    */

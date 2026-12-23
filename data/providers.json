@@ -657,7 +657,7 @@
     "bikesOnly": true,
     "systemIds": { "prefixes": ["velotoulouse"] },
     "app": { "link": "https://velotoulouse.tisseo.fr/", "appStoreId": 6478927758, "googlePlayId": "com.jcdecaux.vls.toulouse" },
-    "rental": { "schemes": [], "hosts": [], "note": "VélôToulouse, Tisséo's docked bike share in Toulouse, is JCDecaux's (Cyclocity). Its feed (GBFS 3.0) lists no bike and links no station: Open in opens the app's store page. Its red is its icon's own (4.6 to 1)." }
+    "rental": { "schemes": [], "hosts": [], "note": "VélôToulouse, Tisséo's docked bike share in Toulouse, is JCDecaux's (Cyclocity). Its feed (GBFS 3.0) lists no bike and links no station: Open in opens the app's store page. Its red is its icon's own (4.7 to 1)." }
   },
   {
     "key": "sevici",
@@ -917,5 +917,55 @@
     "systemIds": { "prefixes": ["moin"] },
     "app": { "link": "https://ridemoin.app.link/", "appStoreId": 1523833058, "googlePlayId": "moin.app" },
     "rental": { "schemes": [], "hosts": ["ridemoin.app.link", "moin-sharing.app"], "note": "MOIN (MIR Solutions GmbH, Rostock) is on ATOM Mobility, as Yoio is: its links, on ridemoin.app.link, which its apps claim on both platforms, name each scooter by the number it carries, and open the App Store page without the app. Its teal is its logo's (8.8 to 1 with white), and its initials are Mn, as Mo is Mobi's. Its feeds went on with the website on 16 December 2026, ahead of the apps, which show it from the release after 1.5.11 (docs/german-italian-scooter-feeds.md, \"MOIN, December 2026\")." }
+  },
+  {
+    "key": "carvelo",
+    "name": "carvelo",
+    "color": "#c74a4a",
+    "initial": "Cv",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["carvelo"] },
+    "app": { "link": "https://www.carvelo.ch/", "appStoreId": 1272672674, "googlePlayId": "ch.carvelo2go.app" },
+    "rental": { "schemes": [], "hosts": ["carvelo.ch"], "note": "carvelo is the Mobility Academy of the TCS's share of electric cargo bikes across Switzerland, each kept by a host, a shop or a hotel, and brought back there. Its feed (GBFS 3.0, MobiData BW's copy of Switzerland's open data) links each station on www.carvelo.ch/applinks/booking, which its apps claim on both platforms (apple-app-site-association and assetlinks.json); without the app, the link opens the site's page on how it works. Its red is its icon's own (4.7 to 1)." }
+  },
+  {
+    "key": "pick_e_bike",
+    "name": "Pick-e-Bike",
+    "color": "#d83536",
+    "initial": "Pe",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["pick_e_bike"] },
+    "app": { "link": "https://www.pickebike.ch/", "appStoreId": 1373747610, "googlePlayId": "ch.pickebike" },
+    "rental": { "schemes": ["pickebike"], "hosts": [], "note": "Pick-e-Bike is Basel's share of e-bikes left anywhere in its zone, from Basel to Liestal, with electric mopeds, which the map leaves out. Its feed (GBFS 3.0, MobiData BW's copy of Switzerland's open data) links each bike to its app by its scheme, pickebike://reserve and the bike's number; without the app, nothing opens it, and the app's store page does (its site claims only its bikes' QR codes). Its red is its icon's own (4.7 to 1)." }
+  },
+  {
+    "key": "bleeper",
+    "name": "Bleeper",
+    "color": "#be561b",
+    "initial": "Br",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["bleeper"] },
+    "app": { "link": "https://bleeperactive.com/", "appStoreId": 6755194502, "googlePlayId": "bleeper.active.app" },
+    "rental": { "schemes": [], "hosts": ["bleeperbike.app.link"], "note": "Bleeper's bikes and e-bikes stand anywhere in Dublin, on ATOM Mobility's system, as Yoio's and MOIN's scooters: its links, on bleeperbike.app.link, name each bike by the number it carries and open the store page without the app. Its orange is its icon's, darkened to read under white initials (4.6 to 1), and its initials are Br, as Bl is Bublr's." }
+  },
+  {
+    "key": "moby",
+    "name": "Moby",
+    "color": "#627d00",
+    "initial": "My",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["moby"] },
+    "app": { "link": "https://mobybikes.com/", "appStoreId": 1579504337, "googlePlayId": "com.sharebike.android.moby" },
+    "rental": { "schemes": [], "hosts": ["moby-move.app.link"], "note": "Moby's e-bikes stand anywhere in Dublin and Dún Laoghaire, on ATOM Mobility's system, as Bleeper's: its links, on moby-move.app.link, name each bike by a code of its own and open the store page without the app. Its green is its icon's, darkened to read under white initials (4.7 to 1), and its initials are My, as Mo is Mobi's." }
+  },
+  {
+    "key": "bcycle",
+    "name": "BCycle",
+    "color": "#222222",
+    "initial": "BC",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["bcycle"] },
+    "app": { "link": "https://revolutionbts.com/bcycle-app/", "appStoreId": 371185597, "googlePlayId": "com.bcycle" },
+    "rental": { "schemes": [], "hosts": [], "note": "BCycle's app rents the docked bikes of some twenty American towns, each under its own name: Pacers Bikeshare in Indianapolis, the first on the map. Those with an app or a name of their own keep it (Indego, Metro Bike Share, Bublr Bikes). BCycle's owner is called Revolution since 23 June 2026; its app keeps its name and its store pages. The feeds (GBFS 1.1, gbfs.bcycle.com, one a town) link each station on www.bcycle.com/applink, which redirects to a page on revolutionbts.com, as Bublr's do: no link is taken, and Open in opens the app's store page. Its black is its icon's." }
   }
 ]

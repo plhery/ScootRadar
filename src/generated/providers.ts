@@ -100,6 +100,11 @@ const PROVIDER_DEFINITIONS = {
   malmo_by_bike: { name: "Malmö by bike", color: "#003f24", initial: "Ma", app: { link: "https://www.malmobybike.se/", appStoreId: 1087062544 }, bikesOnly: true },
   le_velo_tbm: { name: "Le Vélo par TBM", color: "#e2007a", initial: "LV", app: { link: "https://www.infotbm.com/fr/le-velo-conseils-utilisation", appStoreId: 1492096341 }, bikesOnly: true },
   moin: { name: "MOIN", color: "#055169", initial: "Mn", app: { link: "https://ridemoin.app.link/", appStoreId: 1523833058 } },
+  carvelo: { name: "carvelo", color: "#c74a4a", initial: "Cv", app: { link: "https://www.carvelo.ch/", appStoreId: 1272672674 }, bikesOnly: true },
+  pick_e_bike: { name: "Pick-e-Bike", color: "#d83536", initial: "Pe", app: { link: "https://www.pickebike.ch/", appStoreId: 1373747610 }, bikesOnly: true },
+  bleeper: { name: "Bleeper", color: "#be561b", initial: "Br", app: { link: "https://bleeperactive.com/", appStoreId: 6755194502 }, bikesOnly: true },
+  moby: { name: "Moby", color: "#627d00", initial: "My", app: { link: "https://mobybikes.com/", appStoreId: 1579504337 }, bikesOnly: true },
+  bcycle: { name: "BCycle", color: "#222222", initial: "BC", app: { link: "https://revolutionbts.com/bcycle-app/", appStoreId: 371185597 }, bikesOnly: true },
 } as const;
 
 export type ProviderKey = keyof typeof PROVIDER_DEFINITIONS;
@@ -127,6 +132,7 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   verona_bike: {"prefixes":["verona_bike"]},
   careem_bike: {"prefixes":["careem_bike"]},
   le_velo_tbm: {"prefixes":["le_velo_tbm"]},
+  pick_e_bike: {"prefixes":["pick_e_bike"]},
   kickgoing: {"prefixes":["kickgoing_"]},
   ecobici: {"prefixes":["ecobici_mx"]},
   ba_ecobici: {"prefixes":["ba_ecobici"]},
@@ -151,6 +157,8 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   bicimad: {"prefixes":["bicimad"]},
   tembici: {"prefixes":["tembici"]},
   molbubi: {"prefixes":["molbubi"]},
+  carvelo: {"prefixes":["carvelo"]},
+  bleeper: {"prefixes":["bleeper"]},
   naolib: {"prefixes":["naolib"]},
   zippy: {"prefixes":["zippy_"]},
   binbin: {"prefixes":["binbin"]},
@@ -167,6 +175,7 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   felyx: {"prefixes":["felyx_"]},
   check: {"prefixes":["check_"]},
   lovelo: {"prefixes":["lovelo"]},
+  bcycle: {"prefixes":["bcycle"]},
   beryl: {"prefixes":["beryl"]},
   hoppy: {"prefixes":["hoppy"]},
   saham: {"prefixes":["saham"]},
@@ -199,6 +208,7 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   bixi: {"prefixes":["bixi"]},
   tugo: {"prefixes":["tugo"]},
   moin: {"prefixes":["moin"]},
+  moby: {"prefixes":["moby"]},
   voi: {"prefixes":["voi"]},
   veo: {"prefixes":["veo"]},
 };
@@ -378,7 +388,7 @@ export const RENTAL_LINK_POLICIES: Record<string, RentalLinkPolicy> = {
   // apart from Lime's.
   molbubi: { schemes: [], httpsHosts: [] },
   // VélôToulouse, Tisséo's docked bike share in Toulouse, is JCDecaux's (Cyclocity). Its feed (GBFS 3.0) lists no bike
-  // and links no station: Open in opens the app's store page. Its red is its icon's own (4.6 to 1).
+  // and links no station: Open in opens the app's store page. Its red is its icon's own (4.7 to 1).
   velotoulouse: { schemes: [], httpsHosts: [] },
   // Sevici, Seville's docked bike share, is JCDecaux's (Cyclocity). Its feed (GBFS 3.0) lists no bike and links no
   // station: Open in opens the app's store page. Its crimson is its icon's own.
@@ -525,4 +535,31 @@ export const RENTAL_LINK_POLICIES: Record<string, RentalLinkPolicy> = {
   // website on 16 December 2026, ahead of the apps, which show it from the release after 1.5.11
   // (docs/german-italian-scooter-feeds.md, "MOIN, December 2026").
   moin: { schemes: [], httpsHosts: ["ridemoin.app.link","moin-sharing.app"] },
+  // carvelo is the Mobility Academy of the TCS's share of electric cargo bikes across Switzerland, each kept by a host,
+  // a shop or a hotel, and brought back there. Its feed (GBFS 3.0, MobiData BW's copy of Switzerland's open data) links
+  // each station on www.carvelo.ch/applinks/booking, which its apps claim on both platforms (apple-app-site-association
+  // and assetlinks.json); without the app, the link opens the site's page on how it works. Its red is its icon's own
+  // (4.7 to 1).
+  carvelo: { schemes: [], httpsHosts: ["carvelo.ch"] },
+  // Pick-e-Bike is Basel's share of e-bikes left anywhere in its zone, from Basel to Liestal, with electric mopeds,
+  // which the map leaves out. Its feed (GBFS 3.0, MobiData BW's copy of Switzerland's open data) links each bike to its
+  // app by its scheme, pickebike://reserve and the bike's number; without the app, nothing opens it, and the app's
+  // store page does (its site claims only its bikes' QR codes). Its red is its icon's own (4.7 to 1).
+  pick_e_bike: { schemes: ["pickebike"], httpsHosts: [] },
+  // Bleeper's bikes and e-bikes stand anywhere in Dublin, on ATOM Mobility's system, as Yoio's and MOIN's scooters: its
+  // links, on bleeperbike.app.link, name each bike by the number it carries and open the store page without the app.
+  // Its orange is its icon's, darkened to read under white initials (4.6 to 1), and its initials are Br, as Bl is
+  // Bublr's.
+  bleeper: { schemes: [], httpsHosts: ["bleeperbike.app.link"] },
+  // Moby's e-bikes stand anywhere in Dublin and Dún Laoghaire, on ATOM Mobility's system, as Bleeper's: its links, on
+  // moby-move.app.link, name each bike by a code of its own and open the store page without the app. Its green is its
+  // icon's, darkened to read under white initials (4.7 to 1), and its initials are My, as Mo is Mobi's.
+  moby: { schemes: [], httpsHosts: ["moby-move.app.link"] },
+  // BCycle's app rents the docked bikes of some twenty American towns, each under its own name: Pacers Bikeshare in
+  // Indianapolis, the first on the map. Those with an app or a name of their own keep it (Indego, Metro Bike Share,
+  // Bublr Bikes). BCycle's owner is called Revolution since 23 June 2026; its app keeps its name and its store pages.
+  // The feeds (GBFS 1.1, gbfs.bcycle.com, one a town) link each station on www.bcycle.com/applink, which redirects to a
+  // page on revolutionbts.com, as Bublr's do: no link is taken, and Open in opens the app's store page. Its black is
+  // its icon's.
+  bcycle: { schemes: [], httpsHosts: [] },
 };

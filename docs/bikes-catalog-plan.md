@@ -1328,8 +1328,25 @@ taps by new brand" (Feature use, panel 4).
 
 - **StadtRAD Hamburg** (`stadtrad_de_hamburg`, asked for 329 times in the week to 23 December): 3,886 bikes, 47 of them
   electric cargo bikes, at 372 stations, read from the city's open data (dl-de/by-2-0, src/lib/stadtradStations.ts), one
-  request a collection. The city gives no empty docks, so its stations show none. A station whose count hasn't moved for a
-  week is grey. Open in opens the app's store page.
+  request every two minutes at most, as the city itself reads the share's system every five. The city gives no empty docks,
+  so its stations show none. A station whose count hasn't moved for a week is grey. Open in opens the app's store page.
+- **carvelo** (`carvelo_ch_switzerland`, its Swiss towns asked for 1,027 times that week): electric cargo bikes kept by a
+  host, a shop or a hotel, 246 of its 299 stations, in 30 towns the map has already; Lausanne (18 stations, 6 visits
+  that week) and 35 stations in towns the map doesn't have wait for the rule of ten requests. 54 bikes to rent at 39
+  stations at 02:15 UTC, as most hosts open in the morning. MobiData BW's copy of Switzerland's open data, one feed. It
+  lists each docked bike a second time in its vehicle status, on its station's point, so that list is not read
+  (`listsDockedBikes`), and a bike goes back to its own station, so no "0 docks" is said (`return_constraint`
+  `roundtrip_station`).
+- **Pick-e-Bike in Basel** (`pick_e_bike_ch_basel`, 17 requests): 480 e-bikes left anywhere between Basel and Liestal,
+  with prices and ranges, from MobiData BW too. Its 153 electric mopeds are left out, and so are its stations' counts,
+  whose times are of 2023. Fribourg's feed was 8.5 hours behind that night and Aubonne's has not moved since 31 January
+  2026: neither is read.
+- **Bleeper** (`bleeper_ie_dublin`) and **Moby** (`moby_ie_dublin`) in Dublin (14 visits that week, counted by its
+  visits): 1,375 bikes, 709 of them electric, and 859 e-bikes, left anywhere, with prices, each linked to its app.
+  Both are on ATOM Mobility's system, and the feeds are open data of Dublin City Council's (CC BY 4.0).
+- **BCycle in Indianapolis** (`bcycle_us_indianapolis`, 44 requests): Pacers Bikeshare's 233 bikes, 136 of them electric,
+  at 56 stations with their empty docks. Its feed is as Bublr's and Indego's and states no licence. Its other towns, 17
+  with bikes that night, wait for the rule of ten requests.
 
 ## Decisions for the user
 

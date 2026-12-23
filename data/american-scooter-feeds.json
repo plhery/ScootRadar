@@ -3891,6 +3891,28 @@
       "dockedBikes": true
     },
     {
+      "id": "bcycle_us_indianapolis",
+      "country": "US",
+      "provider": "bcycle",
+      "city": "Indianapolis",
+      "region": "IN",
+      "timeZone": "America/Indiana/Indianapolis",
+      "center": [
+        39.7684,
+        -86.1581
+      ],
+      "bounds": {
+        "south": 39.7259,
+        "north": 39.8757,
+        "west": -86.2128,
+        "east": -86.1079
+      },
+      "discoveryUrl": "https://gbfs.bcycle.com/bcycle_pacersbikeshare/gbfs.json",
+      "feedBaseUrl": "https://gbfs.bcycle.com/1/bcycle_pacersbikeshare/",
+      "bikesOnly": true,
+      "dockedBikes": true
+    },
+    {
       "id": "lime_us_app_cincinnati",
       "provider": "lime",
       "city": "Cincinnati",

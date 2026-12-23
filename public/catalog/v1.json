@@ -1,5 +1,5 @@
 {
-"revision": "e056fd3641c146d2",
+"revision": "1eba608157e748b5",
 "schema": 1,
 "providers": [
 {"key":"bolt","name":"Bolt","initials":"B","color":"#0b6e4f","app":{"link":"https://bolt.sng.link/Epy3j/o9sr","appStoreId":675033630,"googlePlayId":"ee.mtakso.client"},"systemIds":{"exact":[],"prefixes":["bolt"]},"rental":{"schemes":["bolt"],"hosts":["bolt.eu","bolt.com"]},"switzerland":true},
@@ -90,9 +90,14 @@
 {"key":"hsl_city_bikes","name":"HSL city bikes","initials":"HS","color":"#0179c8","app":{"link":"https://www.hsl.fi/en/citybikes","appStoreId":1340229182,"googlePlayId":"fi.hsl.app"},"systemIds":{"exact":[],"prefixes":["hsl_city_bikes"]},"rental":{"schemes":[],"hosts":[]}},
 {"key":"malmo_by_bike","name":"Malmö by bike","initials":"Ma","color":"#003f24","app":{"link":"https://www.malmobybike.se/","appStoreId":1087062544,"googlePlayId":"com.smartbikeapp.malmo"},"systemIds":{"exact":[],"prefixes":["malmo_by_bike"]},"rental":{"schemes":[],"hosts":[]}},
 {"key":"le_velo_tbm","name":"Le Vélo par TBM","initials":"LV","color":"#e2007a","app":{"link":"https://www.infotbm.com/fr/le-velo-conseils-utilisation","appStoreId":1492096341,"googlePlayId":"com.infotbm.tbm"},"systemIds":{"exact":[],"prefixes":["le_velo_tbm"]},"rental":{"schemes":[],"hosts":[]}},
-{"key":"moin","name":"MOIN","initials":"Mn","color":"#055169","app":{"link":"https://ridemoin.app.link/","appStoreId":1523833058,"googlePlayId":"moin.app"},"systemIds":{"exact":[],"prefixes":["moin"]},"rental":{"schemes":[],"hosts":["ridemoin.app.link","moin-sharing.app"]}}
+{"key":"moin","name":"MOIN","initials":"Mn","color":"#055169","app":{"link":"https://ridemoin.app.link/","appStoreId":1523833058,"googlePlayId":"moin.app"},"systemIds":{"exact":[],"prefixes":["moin"]},"rental":{"schemes":[],"hosts":["ridemoin.app.link","moin-sharing.app"]}},
+{"key":"carvelo","name":"carvelo","initials":"Cv","color":"#c74a4a","app":{"link":"https://www.carvelo.ch/","appStoreId":1272672674,"googlePlayId":"ch.carvelo2go.app"},"systemIds":{"exact":[],"prefixes":["carvelo"]},"rental":{"schemes":[],"hosts":["carvelo.ch"]}},
+{"key":"pick_e_bike","name":"Pick-e-Bike","initials":"Pe","color":"#d83536","app":{"link":"https://www.pickebike.ch/","appStoreId":1373747610,"googlePlayId":"ch.pickebike"},"systemIds":{"exact":[],"prefixes":["pick_e_bike"]},"rental":{"schemes":["pickebike"],"hosts":[]}},
+{"key":"bleeper","name":"Bleeper","initials":"Br","color":"#be561b","app":{"link":"https://bleeperactive.com/","appStoreId":6755194502,"googlePlayId":"bleeper.active.app"},"systemIds":{"exact":[],"prefixes":["bleeper"]},"rental":{"schemes":[],"hosts":["bleeperbike.app.link"]}},
+{"key":"moby","name":"Moby","initials":"My","color":"#627d00","app":{"link":"https://mobybikes.com/","appStoreId":1579504337,"googlePlayId":"com.sharebike.android.moby"},"systemIds":{"exact":[],"prefixes":["moby"]},"rental":{"schemes":[],"hosts":["moby-move.app.link"]}},
+{"key":"bcycle","name":"BCycle","initials":"BC","color":"#222222","app":{"link":"https://revolutionbts.com/bcycle-app/","appStoreId":371185597,"googlePlayId":"com.bcycle"},"systemIds":{"exact":[],"prefixes":["bcycle"]},"rental":{"schemes":[],"hosts":[]}}
 ],
-"matcherOrder": ["bike_share_toronto","metro_bike_share","santander_cycles","velo_antwerpen","hsl_city_bikes","ride_mobility","oslo_bysykkel","malmo_by_bike","hellocycling","velotoulouse","ovfiets","dublinbikes","verona_bike","careem_bike","le_velo_tbm","kickgoing","ecobici","ba_ecobici","publibike","bolt_hopp","xingxing","nextbike","callabike","bike_itau","valenbisi","bluebike","zelectra","flamingo","ridemovi","stadtrad_hamburg","cooltra","lundahoj","elerent","whoosh","alpaca","donkey","bicimad","tembici","molbubi","naolib","zippy","binbin","swing","swabi","velib","bicing","docomo","bikemi","mibici","sevici","vlille","indego","felyx","check","lovelo","beryl","hoppy","saham","move","beam","gcoo","deer","dart","mevo","villo","velov","mobi","veloh","bublr","bolt","bird","dott","hopp","lime","pony","zeus","ryde","yoio","spin","lyft","jolt","qick","luup","jet","bixi","tugo","moin","voi","veo"],
+"matcherOrder": ["bike_share_toronto","metro_bike_share","santander_cycles","velo_antwerpen","hsl_city_bikes","ride_mobility","oslo_bysykkel","malmo_by_bike","hellocycling","velotoulouse","ovfiets","dublinbikes","verona_bike","careem_bike","le_velo_tbm","pick_e_bike","kickgoing","ecobici","ba_ecobici","publibike","bolt_hopp","xingxing","nextbike","callabike","bike_itau","valenbisi","bluebike","zelectra","flamingo","ridemovi","stadtrad_hamburg","cooltra","lundahoj","elerent","whoosh","alpaca","donkey","bicimad","tembici","molbubi","carvelo","bleeper","naolib","zippy","binbin","swing","swabi","velib","bicing","docomo","bikemi","mibici","sevici","vlille","indego","felyx","check","lovelo","bcycle","beryl","hoppy","saham","move","beam","gcoo","deer","dart","mevo","villo","velov","mobi","veloh","bublr","bolt","bird","dott","hopp","lime","pony","zeus","ryde","yoio","spin","lyft","jolt","qick","luup","jet","bixi","tugo","moin","moby","voi","veo"],
 "swissAreas": [
 {"center":[47.547,9.2959],"bounds":[47.513,9.234,47.5773,9.3262],"providers":["dott"],"bikes":[]},
 {"center":[47.5596,7.5886],"bounds":[47.42,7.38,47.7,7.82],"providers":["bolt","bird","dott","hopp","lime","voi"],"bikes":["voi"]},
@@ -3758,6 +3763,37 @@
 ["donkey",46.7232,7.5892,46.7902,7.6743],
 ["donkey",46.756,6.6094,46.7959,6.6728],
 ["donkey",47.612,9.126,47.6641,9.2529],
+["carvelo",47.29,8.3923,47.4317,8.6243],
+["carvelo",46.8711,7.3839,47.0645,7.6259],
+["carvelo",47.4659,7.5535,47.5892,7.6575],
+["carvelo",46.1564,6.0654,46.2763,6.1661],
+["carvelo",47.017,8.2721,47.0868,8.3225],
+["carvelo",47.4898,8.5761,47.5831,8.7471],
+["carvelo",47.254,8.589,47.3732,8.8552],
+["carvelo",46.7897,7.1412,46.8095,7.168],
+["carvelo",47.1252,7.2317,47.1513,7.258],
+["carvelo",46.1587,8.7625,46.1731,8.8022],
+["carvelo",47.4169,9.3537,47.4304,9.3879],
+["carvelo",46.4542,6.8328,46.4723,6.8641],
+["carvelo",47.3883,8.0378,47.4029,8.0644],
+["carvelo",47.2259,8.6423,47.2574,8.6983],
+["carvelo",47.4126,8.5511,47.4227,8.599],
+["carvelo",47.6934,8.6167,47.7083,8.6485],
+["carvelo",46.9877,6.9222,47.0094,7.0262],
+["carvelo",45.8634,8.9788,45.8741,8.9946],
+["carvelo",46.7751,6.6389,46.7856,6.651],
+["carvelo",47.2004,7.5328,47.2086,7.5484],
+["carvelo",45.9873,8.937,46.01,8.9734],
+["carvelo",46.1699,8.9928,46.1984,9.0337],
+["carvelo",47.5116,9.361,47.5693,9.4421],
+["carvelo",46.9532,8.3628,46.9836,8.424],
+["carvelo",47.6519,9.1232,47.6616,9.1385],
+["carvelo",46.0927,7.0626,46.1007,7.0746],
+["carvelo",46.3145,6.9279,46.3225,6.9399],
+["carvelo",47.4784,8.2032,47.4864,8.2152],
+["carvelo",46.892,8.2402,46.9,8.2522],
+["carvelo",47.1218,8.1843,47.1298,8.1963],
+["pick_e_bike",47.42,7.49,47.61,7.79],
 ["pony",43.1605,5.2163,43.4002,5.545],
 ["dott",48.78,2.22,48.935,2.49],
 ["lime",48.78,2.22,48.935,2.5007],
@@ -4358,6 +4394,7 @@
 ["metro_bike_share",33.924,-118.4968,34.1822,-118.22],
 ["tugo",32.1982,-111.0118,32.2481,-110.9133],
 ["bublr",42.9837,-88.0496,43.1046,-87.866],
+["bcycle",39.7259,-86.2128,39.8757,-86.1079],
 ["lime",27.69826,-82.69273699,27.71173467,-82.63186259],
 ["lime",27.71173467,-82.70795559,27.72520934,-82.61664398],
 ["lime",27.72520934,-82.70795559,27.738684,-82.61664398],
@@ -4603,6 +4640,8 @@
 ["nextbike",45.9239,13.6284,45.9793,13.6946],
 ["nextbike",46.1162,14.9227,46.1582,15.0123],
 ["dublinbikes",53.3256,-6.3175,53.3645,-6.2233],
+["bleeper",53.27,-6.44,53.48,-6.04],
+["moby",53.24,-6.45,53.44,-6.1],
 ["lime",53.78122,-9.57266,53.79469467,-9.48144085],
 ["lime",53.79469467,-9.57266,53.80816934,-9.41302649],
 ["lime",53.80816934,-9.54985521,53.821644,-9.34461213],
@@ -5846,15 +5885,15 @@
 {"id":"ch:Vevey","name":"Vevey","countryCode":"CH","center":[46.4592,6.8499],"bounds":[46.4466,6.8291,46.4731,6.8733]},
 {"id":"ch:Aigle","name":"Aigle","countryCode":"CH","center":[46.3171,6.963],"bounds":[46.3032,6.9278,46.3277,6.9932]},
 {"id":"ch:Montreux","name":"Montreux","countryCode":"CH","center":[46.4215,6.9039],"bounds":[46.3742,6.8719,46.4508,6.9326]},
-{"id":"ch:Solothurn","name":"Solothurn","countryCode":"CH","center":[47.2046,7.5445],"bounds":[47.2,7.5379,47.2091,7.5512]},
+{"id":"ch:Solothurn","name":"Solothurn","countryCode":"CH","center":[47.2046,7.5445],"bounds":[47.2,7.5328,47.2091,7.5512]},
 {"id":"ch:Stein AG","name":"Stein AG","countryCode":"CH","center":[47.5528,7.9473],"bounds":[47.5376,7.9357,47.565,7.9568]},
 {"id":"ch:Laufenburg","name":"Laufenburg","countryCode":"CH","center":[47.5629,8.0672],"bounds":[47.5555,8.0543,47.5703,8.08]},
-{"id":"ch:Brugg","name":"Brugg","countryCode":"CH","center":[47.4813,8.2095],"bounds":[47.4763,8.2018,47.4863,8.2173]},
+{"id":"ch:Brugg","name":"Brugg","countryCode":"CH","center":[47.4813,8.2095],"bounds":[47.4763,8.2018,47.4864,8.2173]},
 {"id":"ch:Pampigny","name":"Pampigny","countryCode":"CH","center":[46.5774,6.4318],"bounds":[46.5728,6.4252,46.5819,6.4384]},
 {"id":"ch:L'Isle","name":"L'Isle","countryCode":"CH","center":[46.6173,6.4112],"bounds":[46.6127,6.4046,46.6218,6.4178]},
 {"id":"ch:Montricher","name":"Montricher","countryCode":"CH","center":[46.5963,6.393],"bounds":[46.5918,6.3864,46.6009,6.3996]},
 {"id":"ch:Luzern","name":"Luzern","countryCode":"CH","center":[47.0502,8.3093],"bounds":[47.0035,8.2275,47.1123,8.3976]},
-{"id":"ch:Stans","name":"Stans","countryCode":"CH","center":[46.958,8.366],"bounds":[46.8741,8.3,47.0076,8.4203]},
+{"id":"ch:Stans","name":"Stans","countryCode":"CH","center":[46.958,8.366],"bounds":[46.8741,8.3,47.0076,8.424]},
 {"id":"ch:Sursee","name":"Sursee","countryCode":"CH","center":[47.1712,8.1112],"bounds":[47.1338,8.0514,47.2175,8.1454]},
 {"id":"ch:Hochdorf","name":"Hochdorf","countryCode":"CH","center":[47.168,8.292],"bounds":[47.1176,8.2715,47.2124,8.3604]},
 {"id":"ch:Sarnen","name":"Sarnen","countryCode":"CH","center":[46.8961,8.2457],"bounds":[46.8765,8.218,46.9296,8.2676]},
@@ -5867,7 +5906,7 @@
 {"id":"ch:Neuchâtel","name":"Neuchâtel","countryCode":"CH","center":[46.99,6.9293],"bounds":[46.9252,6.8085,47.0568,7.0464]},
 {"id":"ch:Thun","name":"Thun","countryCode":"CH","center":[46.758,7.628],"bounds":[46.7232,7.5892,46.7902,7.6743]},
 {"id":"ch:Yverdon-les-Bains","name":"Yverdon-les-Bains","countryCode":"CH","center":[46.7785,6.6412],"bounds":[46.756,6.6094,46.7959,6.6728]},
-{"id":"ch:Kreuzlingen","name":"Kreuzlingen","countryCode":"CH","center":[47.6458,9.1783],"bounds":[47.612,9.126,47.6641,9.2529]},
+{"id":"ch:Kreuzlingen","name":"Kreuzlingen","countryCode":"CH","center":[47.6458,9.1783],"bounds":[47.612,9.1232,47.6641,9.2529]},
 {"id":"fr:Paris","name":"Paris","countryCode":"FR","center":[48.8566,2.3522],"bounds":[48.7389,2.1587,48.9621,2.5451]},
 {"id":"fr:Nantes Métropole","name":"Nantes Métropole","countryCode":"FR","center":[47.2184,-1.5536],"bounds":[47.1165,-1.7615,47.3145,-1.4251]},
 {"id":"fr:Saint-Genis-Laval","name":"Saint-Genis-Laval","countryCode":"FR","center":[45.6953,4.7929],"bounds":[45.6407,4.7741,45.7144,4.8368]},
@@ -6261,7 +6300,7 @@
 {"id":"si:Medvode","name":"Medvode","countryCode":"SI","center":[46.1409,14.408],"bounds":[46.0893,14.3694,46.1558,14.4392]},
 {"id":"si:Nova Gorica","name":"Nova Gorica","countryCode":"SI","center":[45.9575,13.6458],"bounds":[45.9239,13.6284,45.9793,13.6946]},
 {"id":"si:Zagorje ob Savi","name":"Zagorje ob Savi","countryCode":"SI","center":[46.1388,14.9904],"bounds":[46.1162,14.9227,46.1582,15.0123]},
-{"id":"ie:Dublin","name":"Dublin","countryCode":"IE","center":[53.3498,-6.2603],"bounds":[53.3256,-6.3175,53.3645,-6.2233]},
+{"id":"ie:Dublin","name":"Dublin","countryCode":"IE","center":[53.3498,-6.2603],"bounds":[53.24,-6.45,53.48,-6.04]},
 {"id":"ie:Castlebar","name":"Castlebar","countryCode":"IE","center":[53.855,-9.298],"bounds":[53.78122,-9.57266,53.88786,-9.1975]},
 {"id":"ba:Zenica","name":"Zenica","countryCode":"BA","center":[44.2013,17.9119],"bounds":[44.188,17.8935,44.2152,17.9485]},
 {"id":"ba:Banja Luka","name":"Banja Luka","countryCode":"BA","center":[44.7724,17.2],"bounds":[44.7532,17.1847,44.7853,17.2134]},
@@ -6622,6 +6661,14 @@
    "url": "https://github.com/MobilityData/gbfs"
   },
   {
+   "title": "CH: MobiData BW cargo bike data",
+   "url": "https://mobidata-bw.de/dataset/cargobike"
+  },
+  {
+   "title": "CH: MobiData BW shared bike data",
+   "url": "https://mobidata-bw.de/dataset/bikesh"
+  },
+  {
    "title": "FR: Bordeaux Métropole open data · Licence Ouverte",
    "url": "https://opendata.bordeaux-metropole.fr/explore/dataset/ci_vcub_p/"
   },
@@ -6630,7 +6677,7 @@
    "url": "https://mobidata-bw.de/dataset/escootch"
   },
   {
-   "title": "DE: MobiData BW · dl-de/by-2-0, modified",
+   "title": "CH/DE: MobiData BW · dl-de/by-2-0, modified",
    "url": "https://www.govdata.de/dl-de/by-2-0"
   },
   {
@@ -6638,7 +6685,11 @@
    "url": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
   {
-   "title": "DE: Freie und Hansestadt Hamburg, StadtRAD · dl-de/by-2-0, modified",
+   "title": "DE: StadtRAD stations, Freie und Hansestadt Hamburg, Behörde für Verkehr und Mobilitätswende (BVM)",
+   "url": "https://registry.gdi-de.org/id/de.hh/08d1158c-2b5b-49cb-91c3-0ca9fe22a955"
+  },
+  {
+   "title": "DE: StadtRAD stations · dl-de/by-2-0, modified",
    "url": "https://www.govdata.de/dl-de/by-2-0"
   },
   {
@@ -6764,6 +6815,18 @@
   {
    "title": "CH/FR/DE/AT/IT/BE/NO/UK/PT/ES/DK/SE/PL/HU/GR/US/CA/AE/IL/NZ/JP/CL/MX/RO/CZ/QA/AU/IE: Lime map",
    "url": "https://www.li.me/"
+  },
+  {
+   "title": "IE: Bleeper, Dublin City Council (Smart Dublin)",
+   "url": "https://data.gov.ie/dataset/bleeperbike"
+  },
+  {
+   "title": "IE: Moby, Dublin City Council (Smart Dublin)",
+   "url": "https://data.gov.ie/dataset/moby-bikes"
+  },
+  {
+   "title": "IE: Smart Dublin · CC BY 4.0, modified",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
   },
   {
    "title": "TR/MK/BA/XK: BinBin map",

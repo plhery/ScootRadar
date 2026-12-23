@@ -185,6 +185,15 @@ Yverdon-les-Bains and Kreuzlingen systems from `stables.donkey.bike`, in
 `data/swiss-scooter-feeds.json` (docs/bikes-catalog-plan.md, "Then: nextbike and
 Donkey in Switzerland").
 
+carvelo's electric cargo bikes, in 30 towns, and Pick-e-Bike's e-bikes around
+Basel come since 23 December 2026 from MobiData BW's GBFS 3.0 copies of
+Switzerland's open data (`carvelo2go_ch` and `pickebike_basel` at
+`api.mobidata-bw.de`), which give the stations' links and each bike's price.
+MobiData BW licenses its [cargo bike](https://mobidata-bw.de/dataset/cargobike)
+and [shared bike](https://mobidata-bw.de/dataset/bikesh) datasets under
+dl-de/by-2-0, and the map's credits name both
+(docs/bikes-catalog-plan.md, "Then: StadtRAD Hamburg and the first wave of brands").
+
 Lime's Kloten zone, a region apart from its Zürich and Opfikon zones, is in no
 feed either, nor is its Sion zone. Since 28 October 2026 the cache reads both
 from Lime's rider map, signed in, as in Europe (see
@@ -2419,7 +2428,8 @@ tested Italian scooter feeds were empty, stale or unavailable. See the [coverage
 StadtRAD Hamburg's docked bikes come from the city's open data and not from a GBFS feed, which Deutsche Bahn gives
 with a key only: the Urban Data Hub's SensorThings service
 [`HH_STA_StadtRad`](https://registry.gdi-de.org/id/de.hh/08d1158c-2b5b-49cb-91c3-0ca9fe22a955) of the Freie und
-Hansestadt Hamburg, under dl-de/by-2-0, which the map's credits name (`src/lib/stadtradStations.ts`).
+Hansestadt Hamburg, Behörde für Verkehr und Mobilitätswende (BVM), under dl-de/by-2-0, which the map's credits name
+with the dataset (`src/lib/stadtradStations.ts`). The city updates it every five minutes; it is read every two at most.
 
 Sources: [MobilityData's GBFS registry](https://github.com/MobilityData/gbfs/blob/master/systems.csv),
 [Dott Germany](https://gbfs.api.ridedott.com/public/v2/countries/de/gbfs.json),
@@ -2796,6 +2806,9 @@ Metro Bike Share in Los Angeles and Bublr Bikes in Milwaukee, from BCycle's
 public GBFS 1.1 feeds at `gbfs.bcycle.com`, as Indego's, and Tugo in Tucson,
 from PBSC's public GBFS 3.0 feed at `tucson.publicbikesystem.net`. None states
 a licence. See [the bikes plan](docs/bikes-catalog-plan.md), "Then: the eight docked shares of 1.5.10".
+Pacers Bikeshare in Indianapolis, shown under BCycle's name, whose app rents
+its bikes, is on the map since 23 December 2026, from the same host and in the
+same way.
 
 Bolt's [GBFS licence](https://bolt.eu/en/legal/micromobility/security-gbfs-license/)
 allows showing its vehicles, with data no older than fifteen minutes, as in
@@ -3150,3 +3163,17 @@ JCDecaux's public GBFS 3.0 feed at `api.cyclocity.fr`, as dublinbikes' in
 Dublin: the bikes at about 150 stations in and around the city. See
 [the bikes plan](docs/bikes-catalog-plan.md), "Then: the seven brands of
 1.5.8".
+
+## Ireland
+
+The reviewed catalog lives in `data/irish-scooter-feeds.json`. Bolt's and Lime's
+vehicles come from their rider maps, dublinbikes' docked bikes from JCDecaux's
+public GBFS 3.0 feed at `api.cyclocity.fr`. Since 23 December 2026 Dublin has
+two free-floating shares more, on ATOM Mobility's system: Bleeper's bikes and
+e-bikes (`bleeper-active.rideatom.com`) and Moby's e-bikes
+(`moby-move.rideatom.com`), each a public GBFS 3.0 feed that Dublin City Council
+(Smart Dublin) publishes as open data under CC BY 4.0
+([BleeperBike](https://data.gov.ie/dataset/bleeperbike),
+[Moby Bikes](https://data.gov.ie/dataset/moby-bikes)), which the map's credits
+name. See [the bikes plan](docs/bikes-catalog-plan.md), "Then: StadtRAD Hamburg
+and the first wave of brands".
