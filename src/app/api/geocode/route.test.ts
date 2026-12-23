@@ -1097,9 +1097,10 @@ describe('Geoapify', () => {
 
     const inBiel = stubUpstreams({ geoapify: { nearby: [lyss, biel] } });
     const response = await POST(postRequest('Bahnhofstrasse 10, Biel', 'de', ZURICH));
-    // No towns for an address.
+    // No towns for an address. Around the map too, with the town's name, for another of it (namesakes.test.ts).
     expect(asks(inBiel, GEOAPIFY_HOST, 'text', 'bias', 'filter')).toEqual([
       ['Bahnhofstrasse 10', 'proximity:7.2468,47.1368', 'circle:7.2468,47.1368,15000'],
+      ['Bahnhofstrasse 10, Biel', 'proximity:8.54,47.37', 'circle:8.54,47.37,50000'],
     ]);
     // The one in Biel first: its town was typed.
     expect((await shownRows(response)).map(([, subtitle]) => subtitle)).toEqual(['2501 Biel/Bienne', '3250 Lyss']);
@@ -1623,8 +1624,8 @@ describe('recorded Geoapify answers', () => {
       ['Sihlpost/HB', 'Kasernenstrasse, 8004 Zürich', DATA],
       ['Avia Service HB', 'Ausstellungsstrasse, 8021 Zürich', DATA],
     ]],
-    // In Biel, wherever the map is, then in the towns around it.
-    ['Bahnhofstrasse 10 Biel', 'de', [47.37, 8.54], ['nearby'], [
+    // In Biel, wherever the map is, then in the towns around it. And around the map, for another Biel.
+    ['Bahnhofstrasse 10 Biel', 'de', [47.37, 8.54], ['nearby', 'nearby'], [
       ['Bahnhofstrasse 10', '2501 Biel', DATA],
       ['Bahnhofstrasse 10', '3292 Lyss', DATA],
       ['Bahnhofstrasse 10', '3293 Dotzigen', DATA],

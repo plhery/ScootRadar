@@ -276,7 +276,7 @@ describe('cityOfAddress', () => {
     ['12 North Street, Brighton and Hove', '12 North Street', 'Brighton'],
   ])('finds "%s" as "%s" in %s', (query, address, city) => {
     const { center } = COVERED_CITIES.find(covered => covered.city === city)!;
-    expect(cityOfAddress(query)).toEqual({ address, center });
+    expect(cityOfAddress(query)).toMatchObject({ address, center });
   });
 
   it.each([
@@ -306,6 +306,8 @@ describe('cityOfAddress', () => {
     expect(at('10 Main Street, Everett')).toBeNull();
     expect(at('10 Main Street, Everett, MA')).toEqual(['10 Main Street', 42, -71]);
     expect(at('10 Main Street, Everett, WA')).toEqual(['10 Main Street', 48, -122]);
+    // Halle in Belgium is on the list by its own name, and Halle (Saale) by its short one.
+    expect(at('Parkstraße 10, Halle')).toBeNull();
     // Streets named after a town, wherever they are; and nothing for a build that knows no bikes.
     for (const query of ['Rue de Paris', '10 Rue de Paris', 'Amsterdam']) expect(at(query)).toBeNull();
     expect(cityOfAddress('Damrak 1 Amsterdam')).toBeNull();

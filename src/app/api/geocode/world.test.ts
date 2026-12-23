@@ -583,7 +583,7 @@ describe('addresses written as they are in Oceania and West Asia', () => {
     ['Sheikh Zayed Road, Dubai, UAE', 'Sheikh Zayed Road', 'ae:Dubai'],
     ['شارع الشيخ زايد، دبي', 'شارع الشيخ زايد', 'ae:Dubai'],
   ])('finds "%s" as "%s" in %s', (query, address, id) => {
-    expect(cityOfAddress(query)).toEqual({ address, center: centreOf(id) });
+    expect(cityOfAddress(query)).toMatchObject({ address, center: centreOf(id) });
   });
 
   it('writes an address found as the country writes it', async () => {

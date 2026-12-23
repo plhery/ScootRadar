@@ -295,25 +295,29 @@ interface AddressCityName {
   country: CountryCode;
   region?: string;
   parts: string[];
+  /** A short name of its own, which places no address in the city but says that the name is not another's alone. */
+  short?: true;
 }
 
 // The names an address is placed in a city by: its own, without the state that
 // may follow it ("Portland" for "Portland, OR"), and its other names. Not a short
 // name of its own that other towns also have: "Freiburg" is Freiburg im Breisgau's,
-// and Fribourg's in German.
+// and Fribourg's in German. It counts against another town of the name: "Halle" is
+// Halle (Saale)'s too, not the Belgian town's alone.
 const addressNames = (cities: typeof CITIES): AddressCityName[] => cities.flatMap(city => {
   const own = searchWords(townName(city));
   const shortened = (name: string[]) => name.length < own.length && name.every((part, index) => part === own[index]);
-  const regional = (REGIONAL_ALIASES.get(city.id) ?? []).map(alias => searchWords(alias)).filter(name => !shortened(name));
+  const regional = (REGIONAL_ALIASES.get(city.id) ?? []).map(alias => searchWords(alias));
   return [own, ...(SWISS_ALIASES[city.id] ?? []).map(alias => searchWords(alias)), ...regional]
-    .map(parts => ({ center: city.center, id: city.id, country: city.country, region: city.region, parts }));
+    .map((parts, index) => ({ center: city.center, id: city.id, country: city.country, region: city.region, parts,
+      ...(index > 0 && regional.includes(parts) && shortened(parts) ? { short: true as const } : {}) }));
 });
 
 /** The names that are one city's only: not Tenerife, the name of two, nor Portland, unless a state says which. */
 function ownNames(names: readonly AddressCityName[]): AddressCityName[] {
   const cities = new Map<string, Set<string>>();
   for (const { id, parts } of names) cities.set(parts.join(' '), (cities.get(parts.join(' ')) ?? new Set()).add(id));
-  return names.filter(({ parts }) => cities.get(parts.join(' '))?.size === 1);
+  return names.filter(({ parts, short }) => !short && cities.get(parts.join(' '))?.size === 1);
 }
 
 /** The names an address is read by: every one, for a state typed after it to choose from, and those of one city alone. */
@@ -332,9 +336,10 @@ const ADDRESS_CITIES_WITH_BIKE_TOWNS = addressCities(CITIES_WITH_BIKE_TOWNS);
  * comma or after a house number, or first and followed by a comma; its state or country may follow it, and say which of
  * two towns of a name it is, and a postcode written after the town
  * (addressFormats.ts). Not "Via Roma" nor "Bristol Road": streets named after a
- * city, wherever they are.
+ * city, wherever they are. `town` is the city's name as typed: another of its name, not of the list, may be close
+ * to the map, as Baden in Aargau to Zürich.
  */
-export function cityOfAddress(typed: string, bikes = false): { address: string; center: [number, number] } | null {
+export function cityOfAddress(typed: string, bikes = false): AddressInCity | null {
   const cities = bikes ? ADDRESS_CITIES_WITH_BIKE_TOWNS : ADDRESS_CITIES;
   const query = plainQuery(typed);
   // "1100 Congress Ave, Austin, TX 78701", "George St, Sydney NSW 2000" and "10 Queen Street, Auckland 1010":
@@ -345,11 +350,19 @@ export function cityOfAddress(typed: string, bikes = false): { address: string; 
   if (qualifiers.length) {
     const names = ownNames(cities.all.filter(name => inQualified(qualifiers, name)));
     const inCity = addressIn(withoutPostcode.slice(0, words[count].start), names, true);
-    if (inCity) return inCity;
+    if (inCity) return { ...inCity, qualified: true };
   }
   // Only a city the postcode follows: in "Zürich, Langstrasse 1200", 1200 is the house number.
   const beforePostcode = withoutPostcode === query ? null : addressIn(withoutPostcode, cities.own, false, false);
   return beforePostcode ?? addressIn(query, cities.own, false);
+}
+
+interface AddressInCity {
+  address: string;
+  center: [number, number];
+  town: string;
+  /** With its state or its country, which says which town of the name it is. */
+  qualified?: true;
 }
 
 /** An address typed with one of these cities; with a state or a country after it, when qualified; after the address only, unless cityFirst. */
@@ -358,7 +371,7 @@ function addressIn(
   names: readonly AddressCityName[],
   qualified: boolean,
   cityFirst = true
-): { address: string; center: [number, number] } | null {
+): AddressInCity | null {
   const words = queryWords(query);
   const between = (before: number, after: number) => query.slice(words[before].end, words[after].start);
   const found = names.flatMap(({ center, parts }) => {
@@ -372,15 +385,15 @@ function addressIn(
       const address = query.slice(0, words[last].start).replace(/[^\p{L}\p{M}\p{N}]+$/u, '');
       const afterComma = between(last - 1, last).includes(',');
       const afterNumber = /\d/.test(address) && !LINKING_WORDS.has(words[last - 1].word);
-      return (afterComma && !alsoQualifier) || afterNumber ? [{ center, count, address }] : [];
+      return (afterComma && !alsoQualifier) || afterNumber ? [{ center, count, address, town: parts.join(' ') }] : [];
     }
     if (cityFirst && parts.every((part, index) => words[index].word === part) && between(count - 1, count).includes(',')) {
       const address = query.slice(words[count].start).trim();
-      return !alsoQualifier || /\d/.test(address) ? [{ center, count, address }] : [];
+      return !alsoQualifier || /\d/.test(address) ? [{ center, count, address, town: parts.join(' ') }] : [];
     }
     return [];
   })
     // "Brighton and Hove" rather than "Hove".
     .sort((a, b) => b.count - a.count)[0];
-  return found && found.address.length >= 2 ? { address: found.address, center: found.center } : null;
+  return found && found.address.length >= 2 ? { address: found.address, center: found.center, town: found.town } : null;
 }

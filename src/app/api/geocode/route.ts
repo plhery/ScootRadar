@@ -706,6 +706,8 @@ interface GeoapifyAsk {
   atHome?: boolean;
   /** Only towns. */
   towns?: boolean;
+  /** Only places in a town of this name, as its words are typed: "halle" for Halle (Saale). */
+  inTown?: string;
   timeoutMs: number;
 }
 
@@ -738,7 +740,10 @@ async function searchGeoapify(search: Search, key: string, ask: GeoapifyAsk): Pr
   if (!Array.isArray(results)) return { ok: false, failure: 'invalid' };
   const features = results.flatMap(result => {
     const feature = result && typeof result === 'object' ? photonFeature(result as Record<string, unknown>) : null;
-    return feature ? [feature] : [];
+    if (!feature) return [];
+    // Without what tells it from another: "Halle (Saale)", "Biel/Bienne", "Stein, AG".
+    const town = searchWords(text(feature.properties?.city).replace(/[(/,].*$/, '')).join(' ');
+    return ask.inTown === undefined || town === ask.inTown ? [feature] : [];
   });
   const candidates = photonCandidates(features, search);
   return {
@@ -908,18 +913,30 @@ async function geocode(input: GeocodeInput) {
     : null;
   // A city typed in full is asked for, not the streets and shops of its name.
   const places = listed.some(({ exact }) => exact) ? null : searchPlaces(search, settings, key, deadline, listed.length > 0);
+  // A town of our list far from the map may have a namesake the map is over, or close to: over Baden in Aargau,
+  // "Bahnhofstrasse 10, Baden" was two addresses of villages by Baden in Austria, and over Basel "10 rue de Mulhouse,
+  // Saint-Louis" was St. Louis, Missouri. The address is asked for around the map too, and in a town of the name there
+  // comes first. "Bahnhofstrasse 10, Biel" over Zürich stays in Biel: no town around Zürich is called so. Not with a
+  // state or a country after the town, which says which one is meant.
+  const besideMap: Search | null = key && inCity && !inCity.qualified && input.near && haversineM(...input.near, ...inCity.center) > NEARBY_SEARCH_M
+    ? { ...search, near: input.near, address: null, geoapifyRequests: 0 } : null;
+  const namesakes = besideMap && searchGeoapify(besideMap, key, { withinM: NEARBY_SEARCH_M, inTown: inCity!.town, timeoutMs: GEOAPIFY_TIMEOUT_MS });
   const foundPlaces = places && await places;
+  const foundNamesakes = namesakes && await within(namesakes, asked + TOWN_WAIT_MS - Date.now());
   const foundTowns = towns && await within(towns, asked + TOWN_WAIT_MS - Date.now());
   // How long the search waited on the services, Photon and Geoapify: Server-Timing's origin, as
   // for the scooters (docs/OBSERVABILITY.md). None when it asked them nothing.
   const timing = towns || places ? serverTiming({ origin: performance.now() - searching }) : undefined;
   // Every request to Geoapify the search makes has been sent.
-  await countGeoapifyRequests(search.geoapifyRequests);
+  await countGeoapifyRequests(search.geoapifyRequests + (besideMap?.geoapifyRequests ?? 0));
 
   const candidates: Candidate[] = [
     ...namesakesNearestFirst(listed, search).map(({ city, exact, country }) =>
       ({ place: city, rank: townRank(exact, city, country, search, true), town: true, miss: false, named: exact, remoteness: remoteness(city, country, search), listed: true })),
     ...(foundTowns?.ok ? foundTowns.value.candidates : []),
+    // Before every place ranked from the far town.
+    ...(foundNamesakes?.ok ? foundNamesakes.value.candidates.filter(({ miss }) => !miss)
+      .map(candidate => ({ ...candidate, rank: candidate.rank - PLACE_RANK })) : []),
     ...(foundPlaces?.ok ? foundPlaces.value.candidates : []),
   ];
   if (!candidates.length && foundPlaces && !foundPlaces.ok) return failureResponse(foundPlaces.failure, timing);

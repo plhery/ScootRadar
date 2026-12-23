@@ -180,7 +180,7 @@ describe('addresses typed with their city', () => {
     ['350 5th Ave, Manhattan', '350 5th Ave', 'us:ny:New York'],
     ['Times Square, NYC', 'Times Square', 'us:ny:New York'],
   ])('finds "%s" as "%s" in %s', (query, address, id) => {
-    expect(cityOfAddress(query)).toEqual({ address, center: centreOf(id) });
+    expect(cityOfAddress(query)).toMatchObject({ address, center: centreOf(id) });
   });
 
   it.each([
