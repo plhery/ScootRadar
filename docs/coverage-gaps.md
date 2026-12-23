@@ -2338,7 +2338,9 @@ hold none but paused feeds, and can end the same way.
   (`spin_us_stillwater`, `spin_us_fayetteville`, `spin_us_app_moscow`), from
   29 November to 2 December 2026, as St. George, which Spin has left. Their
   "feed empty" alerts are silenced in Grafana until 15 January 2027, 08:00 UTC. Read
-  them again as Auburn; Spin's sale to Bolt may end them too.
+  them again as Auburn; Spin's sale to Bolt may end them too. Veo's West
+  Lafayette (`veo_us_west_lafayette`), Purdue University's town, is with them:
+  254 scooters until 12 December, 1 since the 18th.
 - **15 January 2027:** JET Torres (`jet_br_torres`), in Rio Grande do Sul,
   from 133 scooters on 29 November 2026 to 7 on 1 December and none from 10
   December. The city took irregular scooters off its streets at the end of
@@ -2611,7 +2613,7 @@ hold none but paused feeds, and can end the same way.
   one still empty in May is retired if its operator has left, and in autumn
   2027 `from` moves if the feed empties on another day. Voi Helsinki
   (`voi_fi_app_49`), from 34 scooters on 21 December to 1 the next day, is
-  paused as these once it has listed none for three days; Dott's pause and its
+  paused as these once it has listed no more than that for three days; Dott's pause and its
   own then show Helsinki as off season.
 - **1 April 2027:** eight of Lime's rider-map markets, paused in the catalog
   since 22 December 2026 as the 80 feeds above, by their entries in
@@ -2626,13 +2628,13 @@ hold none but paused feeds, and can end the same way.
   and Ajax's that it "will reopen in Spring 2027" ([the
   town](https://ajax.ca/life-in-ajax/town-services/ajax-e-mobility/)). Read
   them with the 80.
-- **1 April 2027:** Turku's city bikes, Donkey Republic's (`donkey_fi_turku`),
-  from 459 on 10 December 2026 to none from the 11th: Föli's page says the
 - **1 April 2027:** Cyclocity in Vilnius (`cyclocity_vilnius_lt_vilnius`) is due
   back, April to October by its feed, whose station status stood still since
   23 November 2026: look at it on the map then. And Trondheim Bysykkel
   (`trondheim_bysykkel_no_trondheim`) in spring, on no day it names. Paused
   since they went on the map, on 23 December 2026.
+- **1 April 2027:** Turku's city bikes, Donkey Republic's (`donkey_fi_turku`),
+  from 459 on 10 December 2026 to none from the 11th: Föli's page says the
   season ended on 18 December and the bikes come back "keväällä 2027"
   ([Föli](https://www.foli.fi/fi/f%C3%B6ll%C3%A4rit)). Paused from 11 December
   until the streets are clear. Donkey's Helsinki (`donkey_fi_helsinki`), from
@@ -2661,20 +2663,39 @@ hold none but paused feeds, and can end the same way.
 - **1 April 2027:** towns silenced as winter breaks which list scooters again,
   so none is paused: Bolt's Lviv (247 on 22 December 2026), Chișinău (230) and
   Khmelnytskyi (93), Spin Meridian (60) and Greenwood Village (50), Ryde
-  Sandefjord (18), and Bolt's Arad, Botoșani, Panevėžys, Narva and
-  Kohtla-Järve / Jõhvi, with one or two each. Bolt Vinnytsia listed one on 20
-  and 21 December and none since. Their silences (`d264e59f`, `31666eff`,
+  Sandefjord (18), and Bolt's Botoșani and Panevėžys, with one or two each.
+  Bolt Vinnytsia listed one on 20 and 21 December and none since. Their silences (`d264e59f`, `31666eff`,
   `3595b637`, `6eddd409` until 1 April 2027, `c334aad1` until 1 May) hide a
   second emptying: pause each from its first day without a scooter, once it
-  has listed none for three days.
+  has listed no more than a stray or two for three days.
+- **1 April 2027:** five towns taken in but for a scooter or two forgotten in
+  the street, paused since 23 December 2026 as the 80 above, by the same rule,
+  each from its first day with no more than those: Bolt's Tallinn
+  (`bolt_ee_app_1`, 3,488 on 8 December, 1 from the 16th), Narva
+  (`bolt_ee_app_16`, 122, then 2 from the 11th), Kohtla-Järve / Jõhvi
+  (`bolt_ee_app_477`, 206, then 1 or 2 from the 11th) and Arad
+  (`bolt_ro_app_1048`, 32, then 0 or 1 from the 11th), and Voi Arendal
+  (`voi_no_arendal`, 76, then 1 or none from the 21st). A stray still shows
+  where its feed lists it. "None for three days" had missed them, and so does
+  the "feed empty" alert.
+- **26 December 2026:** three more Voi towns with one scooter since 22
+  December, to pause from that day if they still have no more: Helsinki
+  (`voi_fi_app_49`), Knarvik (`voi_no_app_412`, 81 the day before) and
+  Lillesand (`voi_no_app_409`, 14).
+- **4 January 2027:** two feeds empty for ten days without a winter around
+  them, each its town's only scooters: BinBin in Pristina
+  (`binbin_xk_pristina`, 49 until 11 December, none since the 13th, while its
+  Skopje and Sarajevo go on) and Swing in Dangjin (`swing_kr_dangjin`, 60,
+  none since the 14th, while its other Korean towns go on). Retire each if it
+  is still empty and its operator no longer names the town.
 - **1 April 2027:** Voi's towns on Norway's south coast and around Bergen,
   which Voi took in a few scooters at a time from 13 December 2026:
   Kristiansand / Vennesla (`voi_no_kristiansand_vennesla`, from Entur; 1,320
   scooters on 6 December, 564 on the 14th), Sotra (`voi_no_app_354`; 99 on 6
   December) and Moss (`voi_no_moss`; 215 on 6 December, 84 on the 15th)
   emptied from 15 to 17 December, and Grimstad (`voi_no_app_408`; 89 on 12
-  December) on the 20th, while Lillesand (`voi_no_app_409`, 14) and Arendal
-  (`voi_no_arendal`, 1) follow. Voi Oslo (4,162 on 20 December) and Stavanger
+  December) on the 20th, Arendal (`voi_no_arendal`) on the 21st, and Lillesand
+  (`voi_no_app_409`) all but one on the 22nd. Voi Oslo (4,162 on 20 December) and Stavanger
   / Sandnes (2,769) still serve, so Entur's feed and the rider map work. No
   notice from Voi or the towns was found, so they are taken for winter pauses
   with no season published, as Voi Trondheim and Lillestrøm, paused until 15

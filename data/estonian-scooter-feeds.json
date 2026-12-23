@@ -18,6 +18,11 @@
         "east": 25.1363
       },
       "discoveryUrl": "https://user.live.boltsvc.net/micromobility/search/getVehicles/v2",
+      "seasonal": {
+        "from": "12-16",
+        "until": "clear",
+        "timeZone": "Europe/Tallinn"
+      },
       "boltAppCity": "1",
       "boltAppCategories": [
         "1",
@@ -106,6 +111,11 @@
         "east": 28.2172
       },
       "discoveryUrl": "https://user.live.boltsvc.net/micromobility/search/getVehicles/v2",
+      "seasonal": {
+        "from": "12-11",
+        "until": "clear",
+        "timeZone": "Europe/Tallinn"
+      },
       "boltAppCity": "16",
       "boltAppCategories": [
         "255"
@@ -226,6 +236,11 @@
         "east": 27.4745
       },
       "discoveryUrl": "https://user.live.boltsvc.net/micromobility/search/getVehicles/v2",
+      "seasonal": {
+        "from": "12-11",
+        "until": "clear",
+        "timeZone": "Europe/Tallinn"
+      },
       "boltAppCity": "477",
       "boltAppCategories": [
         "276"
