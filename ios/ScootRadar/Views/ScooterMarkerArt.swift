@@ -31,11 +31,10 @@ enum ScooterDotArt {
         var isBike = false
     }
 
-    /// A bike's square is a little narrower than a scooter's disc is wide, so that the two weigh the same on the
-    /// map, and its corners are rounded by this share of its side; a ring around it is rounded by as much more as
-    /// it reaches out, so that the two run side by side.
-    nonisolated static let bikeSide: CGFloat = 0.9
-    nonisolated static let bikeCorner: CGFloat = 0.3
+    /// A bike's square is as wide as a scooter's disc, and its corners are rounded by this share of its side, as on
+    /// the website (map.css, `.scooter-marker-bike`) and Android; a ring around it is rounded by as much more as it
+    /// reaches out, so that the two run side by side.
+    nonisolated static let bikeCorner: CGFloat = 0.28
 
     /// A dot's shape, `reach` out from a dot `diameter` across: round for a scooter, a rounded square for a bike.
     nonisolated static func dotPath(centre: CGPoint, diameter: CGFloat, reach: CGFloat, isBike: Bool) -> CGPath {
@@ -46,10 +45,9 @@ enum ScooterDotArt {
                 transform: nil
             )
         }
-        let side = diameter * bikeSide
-        let half = side / 2 + reach
+        let half = diameter / 2 + reach
         let rect = CGRect(x: centre.x - half, y: centre.y - half, width: 2 * half, height: 2 * half)
-        return roundedRect(rect, radius: side * bikeCorner + reach)
+        return roundedRect(rect, radius: diameter * bikeCorner + reach)
     }
 
     /// A rectangle with round corners of `radius`, as the web's border-radius and outline draw them. Not
@@ -414,7 +412,7 @@ final class ScooterNamePillView: UIView {
             ? UIColor(red: 0.639, green: 0.659, blue: 0.702, alpha: 1)
             : UIColor(red: 0.4, green: 0.439, blue: 0.502, alpha: 1)
 
-        dot.layer.cornerRadius = content.isBike ? Self.dotSize * 0.3 : Self.dotSize / 2
+        dot.layer.cornerRadius = content.isBike ? 2 : Self.dotSize / 2
         nameLabel.font = content.nameFont
         timeLabel.font = content.timeFont
         nameLabel.text = content.name

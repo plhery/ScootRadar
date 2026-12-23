@@ -32,10 +32,11 @@ describe('apple-app-site-association', () => {
     expect(association.applinks.details.map(detail => detail.appIDs)).toEqual([[`${[...teams][0]}.${bundle}`]]);
   });
 
-  it('is claimed by the app for the canonical host only', () => {
+  // Both serve the file themselves, without a redirect, which Apple would not follow.
+  it('is claimed by the app for the canonical host and www', () => {
     const entitlements = readFileSync('ios/ScootRadar/ScootRadar.entitlements', 'utf8');
     expect([...entitlements.matchAll(/<string>(applinks:[^<]+)<\/string>/g)].map(match => match[1]))
-      .toEqual(['applinks:scootradar.com']);
+      .toEqual(['applinks:scootradar.com', 'applinks:www.scootradar.com']);
     expect(project).toContain('CODE_SIGN_ENTITLEMENTS = ScootRadar/ScootRadar.entitlements;');
   });
 
@@ -74,7 +75,7 @@ describe('the Android app’s links', () => {
     expect(claimed('scheme')).toEqual(['https']);
     expect(claimed('path').sort())
       .toEqual(components.filter(component => !component.exclude).map(component => component['/']).sort());
-    // www besides, unlike the iPhone's entitlement: it opens the app only once www serves assetlinks.json itself.
+    // www besides, as in the iPhone's entitlement: www serves assetlinks.json itself.
     expect(claimed('host').sort()).toEqual(listed(/val hosts: Set<String> = setOf\(([^)]+)\)/)?.sort());
     expect(claimed('host')).toContain('scootradar.com');
   });

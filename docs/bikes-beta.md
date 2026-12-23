@@ -170,7 +170,8 @@ The same on the web, the iPhone and Android:
    nothing) and no `minRange` is sent; with Both, a line under the slider says "The range applies to scooters
    only." Reset puts it back to Scooters. A choice other than Scooters counts as an active filter.
 3. **Markers:** a scooter's stays as it is, round. A bike's is a rounded square, in the same provider colour
-   with the same initial, at every size the app draws, the far-zoom dots included. Groups (clusters) stay as
+   with the same initial, at every size the app draws, the far-zoom dots included: as wide as a scooter's disc, its
+   corners rounded by 0.28 of its side, on the website and in both apps. Groups (clusters) stay as
    they are.
 4. **The card:** beside the app's name, "E-bike" or "Bike". A pedal bike (`vehicle_type` "bike") shows "Pedal
    bike" where the battery would be. An e-bike without a battery figure (Swing's, some of Bird's and GCOO's) shows

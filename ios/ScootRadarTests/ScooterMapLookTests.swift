@@ -1147,11 +1147,10 @@ extension ScooterMapLookTests {
     @MainActor
     func testABikesRingsKeepToItsSquaresCorners() {
         for diameter: CGFloat in [10, 14, 18, 24] {
-            let side = diameter * ScooterDotArt.bikeSide
             for reach: CGFloat in [1.5, 2, 2.5, 3, 4, 6] {
                 let ring = ScooterDotArt.dotPath(centre: .zero, diameter: diameter, reach: reach, isBike: true)
-                let half = side / 2 + reach
-                let radius = side * ScooterDotArt.bikeCorner + reach
+                let half = diameter / 2 + reach
+                let radius = diameter * ScooterDotArt.bikeCorner + reach
                 let corner = half - radius + radius / 2.squareRoot() - 0.3
                 XCTAssertTrue(ring.contains(CGPoint(x: corner, y: corner)), "\(diameter), \(reach)")
                 XCTAssertTrue(ring.contains(CGPoint(x: -corner, y: corner)), "\(diameter), \(reach)")
@@ -1166,22 +1165,24 @@ extension ScooterMapLookTests {
     }
 
     /// A bike's dot is a rounded square, at every size the map draws, the far-zoom dots included; a scooter's
-    /// stays round. On its axis the square stops short of where the disc reaches; on its diagonal it goes further.
+    /// stays round. They are as wide; on its diagonal the square goes further.
     @MainActor
     func testABikesDotIsARoundedSquareAndAScootersStaysRound() throws {
         for diameter: CGFloat in [6, 8, 12, 14, 18, 24] {
             let radius = diameter / 2
             let disc = ScooterDotArt.dotPath(centre: .zero, diameter: diameter, reach: 0, isBike: false)
             let square = ScooterDotArt.dotPath(centre: .zero, diameter: diameter, reach: 0, isBike: true)
-            let onAxis = CGPoint(x: radius * 0.95, y: 0)
-            XCTAssertTrue(disc.contains(onAxis), "\(diameter)")
-            XCTAssertFalse(square.contains(onAxis), "\(diameter)")
+            XCTAssertEqual(disc.boundingBoxOfPath.width, diameter, accuracy: 0.01)
+            XCTAssertEqual(square.boundingBoxOfPath.width, diameter, accuracy: 0.01)
             let onDiagonal = CGPoint(x: radius * 0.73, y: radius * 0.73)
             XCTAssertFalse(disc.contains(onDiagonal), "\(diameter)")
             XCTAssertTrue(square.contains(onDiagonal), "\(diameter)")
+            // Rounded by 0.28 of its side, as the website's: 0.836 of the way to the corner, not 0.85.
+            XCTAssertTrue(square.contains(CGPoint(x: radius * 0.82, y: radius * 0.82)), "\(diameter)")
+            XCTAssertFalse(square.contains(CGPoint(x: radius * 0.85, y: radius * 0.85)), "\(diameter)")
         }
 
-        // Drawn: just inside the disc's edge on its axis is Voi's red on a scooter, the white ring on a bike.
+        // Drawn: past the disc's edge on its diagonal is the white ring on a scooter, Voi's red on a bike.
         let voi = try XCTUnwrap(ScooterProvider.voi.uiColor.cgColor.components)
         func picture(isBike: Bool) -> UIImage {
             ScooterDotArt.image(for: ScooterDotArt.Key(
@@ -1191,11 +1192,11 @@ extension ScooterMapLookTests {
         let scooter = picture(isBike: false)
         let bike = picture(isBike: true)
         XCTAssertFalse(scooter === bike)
-        let edge = CGPoint(x: scooter.size.width / 2 + 11.4, y: scooter.size.height / 2)
-        let red = try pixel(of: scooter, at: edge)
+        let edge = CGPoint(x: scooter.size.width / 2 + 9.2, y: scooter.size.height / 2 + 9.2)
+        let red = try pixel(of: bike, at: edge)
         XCTAssertEqual(red.red, voi[0], accuracy: 0.05)
         XCTAssertEqual(red.green, voi[1], accuracy: 0.05)
-        let white = try pixel(of: bike, at: edge)
+        let white = try pixel(of: scooter, at: edge)
         XCTAssertEqual(white.green, 1, accuracy: 0.05)
         XCTAssertEqual(white.blue, 1, accuracy: 0.05)
         // Its middle is the provider's colour, as a scooter's.

@@ -3509,6 +3509,10 @@ struct ScooterCreditsList: View {
                 url: URL(string: "https://www.geoapify.com/")!
             ),
             Source(
+                title: String(localized: "Address search by Photon, komoot"),
+                url: URL(string: "https://photon.komoot.io/")!
+            ),
+            Source(
                 title: String(localized: "Address data © OpenStreetMap contributors"),
                 url: URL(string: "https://www.openstreetmap.org/copyright")!
             ),

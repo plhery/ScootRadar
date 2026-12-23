@@ -314,7 +314,11 @@ English (U.K.). So:
 `public/.well-known/apple-app-site-association` gives
 `HGC93X794T.com.plhery.scootradar` the map's links: `/map` with or without its
 query, and the old links to the map at `/` that carry `origin`. The app claims
-`applinks:scootradar.com` (`ios/ScootRadar/ScootRadar.entitlements`) and reads
+`applinks:scootradar.com`, and since the release after 1.5.16
+`applinks:www.scootradar.com` (`ios/ScootRadar/ScootRadar.entitlements`): www
+serves the file itself, without a redirect. The App ID's capability names no
+domain (its profiles allow any), so another one needs no change in Apple's
+console. The app reads
 the link in `ScooterMapLink`: a city's centre opens like the city chosen in the
 search, any other point moves the map there, `minRange` sets the range
 filter, in metres, and `zones`, `vehicles` and `parking` the zones, the

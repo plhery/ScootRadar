@@ -3112,10 +3112,10 @@ enum ScooterDockNotice: Hashable, Identifiable, Sendable {
     }
 
     /// A night ban first, as some operators keep listing their scooters through
-    /// it, then the season, the providers no longer shown here where no other
-    /// operates (`unsupported`), the brands not shown yet there (`notYet`), the
-    /// providers gone from there (of `away`, those departed; of those on a
-    /// break the season says it), providers down, truncation and parking. A pause until
+    /// it, then the season, providers down, the providers no longer shown here
+    /// where no other operates (`unsupported`), the brands not shown yet there
+    /// (`notYet`), the providers gone from there (of `away`, those departed; of
+    /// those on a break the season says it), truncation and parking. A pause until
     /// the streets are clear has no end to wait for: it gives way once
     /// `scootersInView`, whatever the filters hide. So does a season its
     /// operators have closed, as they say when it opens again, and one beside
@@ -3143,6 +3143,11 @@ enum ScooterDockNotice: Hashable, Identifiable, Sendable {
         if let season, !(scootersInView && season.givesWayToScooters) {
             notices.append(.season(season))
         }
+        if !health.downProviders.isEmpty {
+            notices.append(.providersDown(health.downProviders))
+        } else if health.hasUnknownFailures {
+            notices.append(.someProvidersDown)
+        }
         if !unsupported.isEmpty {
             notices.append(.providersUnsupported(unsupported))
         }
@@ -3152,11 +3157,6 @@ enum ScooterDockNotice: Hashable, Identifiable, Sendable {
         let departed = away.filter(\.hasDeparted)
         if !departed.isEmpty {
             notices.append(.providersDeparted(departed))
-        }
-        if !health.downProviders.isEmpty {
-            notices.append(.providersDown(health.downProviders))
-        } else if health.hasUnknownFailures {
-            notices.append(.someProvidersDown)
         }
         if metadata.truncated {
             notices.append(.truncated(shown: shownCount, total: metadata.totalVehicles ?? shownCount))

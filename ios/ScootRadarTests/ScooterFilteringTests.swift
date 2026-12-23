@@ -1236,7 +1236,7 @@ final class ScooterFilteringTests: XCTestCase {
         // The sources of the credits list on the web, Lille's parking bays and the
         // boundaries of the night bans included: Switzerland's, France's, each country's
         // own from data/countries.json, then the search's and Lille's.
-        XCTAssertEqual(sources.count, 5 + ScooterCountryCatalog.credits.count)
+        XCTAssertEqual(sources.count, 6 + ScooterCountryCatalog.credits.count)
         XCTAssertTrue(sources.contains { $0.title == "DE/NO/SE/FI: Ryde map" })
         XCTAssertEqual(Set(sources.map(\.title)).count, sources.count)
         XCTAssertEqual(sources[2].title.prefix(3), "DE/")
@@ -1260,6 +1260,8 @@ final class ScooterFilteringTests: XCTestCase {
         // Searched places come from Geoapify, whose free plan asks for its name to be shown,
         // and are OpenStreetMap data, whose licence asks for this credit.
         XCTAssertTrue(sources.contains { $0.url.absoluteString == "https://www.geoapify.com/" })
+        // Photon, komoot's search on the same data, answers where Geoapify finds nothing or can't, as the website says.
+        XCTAssertTrue(sources.contains { $0.title == "Address search by Photon, komoot" && $0.url.absoluteString == "https://photon.komoot.io/" })
         XCTAssertTrue(sources.contains { $0.url.absoluteString == "https://www.openstreetmap.org/copyright" })
 
         XCTAssertEqual(ScooterLinks.privacyNotice.absoluteString, "https://scootradar.com/privacy")

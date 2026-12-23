@@ -489,6 +489,8 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     var units: ScooterUnits {
         didSet {
             guard oldValue != units else { return }
+            // With the values the web sends: "auto", "metric" or "imperial".
+            ScooterAnalytics.shared.track("units_change", result: units.rawValue)
             ScooterUnits.current = units
             defaults.set(units.rawValue, forKey: Self.unitsKey)
             // A minimum range is read in whole steps of the new unit: 5 km becomes 3 mi. Units that keep

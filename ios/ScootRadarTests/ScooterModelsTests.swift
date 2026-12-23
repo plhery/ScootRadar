@@ -1088,7 +1088,7 @@ extension ScooterModelsTests {
     }
 
     /// Where no other operator runs, the dock says which providers ScootRadar no longer shows, with an info symbol,
-    /// before any that is down; the status line says nothing of an empty map then.
+    /// after any that is down; the status line says nothing of an empty map then.
     func testTheDockSaysWhichProvidersAreNoLongerShownWhereNoOtherOperates() {
         let metadata = ScooterResponseMetadata(partial: false, failedSources: [], unsupported: [.ryde])
         XCTAssertEqual(
@@ -1106,7 +1106,7 @@ extension ScooterModelsTests {
                 metadata: metadata,
                 shownCount: 0
             ),
-            [.providersUnsupported([.ryde]), .someProvidersDown]
+            [.someProvidersDown, .providersUnsupported([.ryde])]
         )
 
         let one = ScooterDockNotice.providersUnsupported([.ryde]).text
@@ -1168,7 +1168,7 @@ extension ScooterModelsTests {
     }
 
     /// Where no other operator runs, the dock names the brands ScootRadar doesn't show yet, with an info symbol,
-    /// after those it no longer shows, and before any that is down.
+    /// after any that is down and those it no longer shows.
     func testTheDockSaysWhichBrandsAreNotOnScootRadarYetWhereNoOtherOperates() {
         let trott = ScooterNotYetBrand(id: "trott", name: "Trott'")
         let ahoy = ScooterNotYetBrand(id: "ahoy", name: "Ahoy")
@@ -1186,7 +1186,7 @@ extension ScooterModelsTests {
                 metadata: metadata,
                 shownCount: 0
             ),
-            [.providersUnsupported([.ryde]), .brandsNotYet([trott]), .someProvidersDown]
+            [.someProvidersDown, .providersUnsupported([.ryde]), .brandsNotYet([trott])]
         )
 
         let one = ScooterDockNotice.brandsNotYet([trott]).text
@@ -1263,8 +1263,8 @@ extension ScooterModelsTests {
         XCTAssertFalse(entry.isEnabled || entry.isSelected || entry.isDown || entry.isUnsupported)
     }
 
-    /// Where no other operator runs, the dock says which providers have left, with an info symbol, after those no
-    /// longer shown and the brands not shown yet, and before any that is down. Of one on a break it says nothing: the
+    /// Where no other operator runs, the dock says which providers have left, with an info symbol, after any that
+    /// is down, those no longer shown and the brands not shown yet. Of one on a break it says nothing: the
     /// season's notice does, as on the website.
     func testTheDockSaysWhichProvidersHaveLeftWhereNoOtherOperates() {
         let bird = ScooterProviderAway(provider: .bird, city: "Zürich", reason: .departed(left: "2026-12-07"))
@@ -1288,7 +1288,7 @@ extension ScooterModelsTests {
                 metadata: metadata,
                 shownCount: 0
             ),
-            [.providersUnsupported([.ryde]), .brandsNotYet([trott]), .providersDeparted([spin]), .someProvidersDown]
+            [.someProvidersDown, .providersUnsupported([.ryde]), .brandsNotYet([trott]), .providersDeparted([spin])]
         )
 
         let one = ScooterDockNotice.providersDeparted([bird]).text
