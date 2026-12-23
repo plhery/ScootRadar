@@ -1,6 +1,7 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { monitorEventLoopDelay } from 'node:perf_hooks';
 import { COUNTRY_NAMES } from '../src/generated/countries';
+import { LAST_SEEN_MAX_AGE_MS, VEHICLE_MAX_AGE_MS } from '../src/lib/dataFreshness';
 import { standbyNationalFeed } from '../src/lib/feedCoverage';
 import { COUNTRY_SOURCES, collectsParking, isBikesOnlyFeed } from '../src/lib/regionalScooterSystems';
 import type { MobilitySnapshot } from '../src/lib/scooterSnapshots';
@@ -25,6 +26,8 @@ const LIME_WAKE_WINDOW_MS = 15 * 60_000;
 // The visitors of a window by the Lime refreshes they set off in it: up to 1, 3, 7, 15, and more.
 const LIME_WAKE_BUCKETS: [string, number][] = [['1', 1], ['2-3', 3], ['4-7', 7], ['8-15', 15], ['16+', Infinity]];
 const LIME_WAKE_MAX_CLIENTS = 10_000;
+/** How old a Lime group's positions were when a request looked at it (recordLimeGroupView): faded past 15 minutes. */
+const LIME_VIEW_AGES: [string, number][] = [['1m', 60_000], ['2m', 2 * 60_000], ['5m', 5 * 60_000], ['15m', VEHICLE_MAX_AGE_MS], ['3h', LAST_SEEN_MAX_AGE_MS]];
 /** The bounds, in seconds, of the buckets of the refreshes' times. */
 export const REFRESH_BUCKETS = [1, 2, 3, 5, 7.5, 10, 15, 20, 30, 45, 60, 90, 120, 180, 300, 600, 1200];
 /** A refresh asked for whose collection has not ended after this is forgotten. */
@@ -52,6 +55,8 @@ interface MetricsSources {
   limeAccountRequests?: () => readonly { account: string; status: number; metadata: number; lent?: number; throttled?: number; bikes?: number }[];
   /** The Lime calls the address's budget held though their account had a turn, and how long in all (PaceGate). */
   limeAddressHeld?: () => { requests: number; ms: number };
+  /** The capped Lime views read again after those under them, and the vehicles only those reads listed. */
+  limeParentReads?: () => { views: number; vehicles: number };
   /** RideMovi vehicles of a type the cache does not know, left off the map, by type (ridemoviUnknownTypes). */
   ridemoviUnknownTypes?: () => ReadonlyMap<string, number>;
   /** Answers of a docked share's own station list whose shape its reader does not know, by reader (src/lib/sourceShape.ts). */
@@ -143,6 +148,8 @@ export function createSnapshotMetrics(version = 'local', sources: MetricsSources
   const limeWakesOf = new Map<string, number>();
   const limeWakeClients = new Map(LIME_WAKE_BUCKETS.map(([bucket]) => [bucket, 0]));
   const limeWakes = new Map(LIME_WAKE_BUCKETS.map(([bucket]) => [bucket, 0]));
+  // The Lime groups the requests looked at, by what the map had of each (recordLimeGroupView).
+  const limeGroupViews = new Map<string, { labels: Labels; count: number }>();
   // The refreshes requests asked for, by feed, until their collection ends; and their times and outcomes, by kind.
   const running = new Set<string>();
   const asked = new Map<string, { labels: Labels; at: number; startedAt?: number; firstAt?: number }>();
@@ -256,6 +263,20 @@ export function createSnapshotMetrics(version = 'local', sources: MetricsSources
       const id = createHash('sha256').update(salt).update(client).digest('base64url');
       if (!limeWakesOf.has(id) && limeWakesOf.size >= LIME_WAKE_MAX_CLIENTS) return;
       limeWakesOf.set(id, (limeWakesOf.get(id) ?? 0) + count);
+    },
+    /**
+     * A request looked at a Lime rider-map group: how old the positions it was shown were (LIME_VIEW_AGES), `none` past
+     * `fadesMs`, how old they may be to stand faded, or before its first collection; `held` when its next collection
+     * waited for its account's hour (LIME_HOUR in limeApp.ts), and whether it stands by for a Swiss national feed.
+     */
+    recordLimeGroupView(feed: { id: string; observedAt: number }, held: boolean, now = Date.now(), fadesMs = LAST_SEEN_MAX_AGE_MS) {
+      const age = now - feed.observedAt;
+      const labels: Labels = { shown: age > Math.max(fadesMs, VEHICLE_MAX_AGE_MS) ? 'none' : LIME_VIEW_AGES.find(([, most]) => age <= most)?.[0] ?? '3d', held: held ? 'yes' : 'no',
+        market: standbyNationalFeed(feed.id) ? 'swiss' : 'other' };
+      const key = `${labels.shown} ${labels.held} ${labels.market}`;
+      const counted = limeGroupViews.get(key) ?? { labels, count: 0 };
+      counted.count++;
+      limeGroupViews.set(key, counted);
     },
     /**
      * countersOnly: the counters alone, for Prometheus's scrape of each container by its address, whose
@@ -385,11 +406,20 @@ export function createSnapshotMetrics(version = 'local', sources: MetricsSources
           'Of a Lime account\'s status requests, those it made for another account\'s group someone was looking at, whose own account had no turn as soon.',
           sources.limeAccountRequests().map((row): [Labels, number] => [{ account: row.account }, row.lent ?? 0]));
         metric('scootradar_lime_account_bike_requests_total', 'counter',
-          'Of a Lime account\'s status requests, those that asked for e-bikes beside scooters, for a group someone viewed with bikes within three minutes (LimeBikeViews in limeApp.ts); the others asked for scooters alone.',
+          'Of a Lime account\'s status requests, those that asked for e-bikes beside scooters, for a group someone viewed with bikes just before (LimeBikeViews in limeApp.ts); the others asked for scooters alone.',
           sources.limeAccountRequests().map((row): [Labels, number] => [{ account: row.account }, row.bikes ?? 0]));
         metric('scootradar_lime_account_throttled_total', 'counter',
           'Of a Lime account\'s requests, those Lime answered with HTTP 429, lent or not: it counts the calls of the cache\'s one address, whichever accounts make them, and the account then cools down for its Retry-After, a minute at least.',
           sources.limeAccountRequests().map((row): [Labels, number] => [{ account: row.account }, row.throttled ?? 0]));
+      }
+      if (sources.limeParentReads) {
+        const again = sources.limeParentReads();
+        metric('scootradar_lime_parent_reads_total', 'counter',
+          'Lime map views read again after the views they were split into, as Lime listed only the nearest part of what they hold.',
+          [[{}, again.views]]);
+        metric('scootradar_lime_parent_only_vehicles_total', 'counter',
+          'Vehicles those reads listed that the views under them had not: 0 for long means they need not be made.',
+          [[{}, again.vehicles]]);
       }
       if (sources.limeAddressHeld) {
         const held = sources.limeAddressHeld();
@@ -452,6 +482,9 @@ export function createSnapshotMetrics(version = 'local', sources: MetricsSources
       metric('scootradar_lime_wakes_total', 'counter',
         'The Lime rider-map refreshes those visitors set off, by the same buckets.',
         [...limeWakes].map(([refreshes, count]) => [{ refreshes }, count]));
+      metric('scootradar_lime_group_views_total', 'counter',
+        'Lime rider-map groups the requests for scooters looked at, one a group and request, by how old the positions shown were (shown: 1m, 2m, 5m, 15m, faded 3h and 3d, none), whether the next collection waited for the calls Lime lets its account make in an hour (held), and whether the group stands by for a Swiss national feed (market: swiss, other).',
+        [...limeGroupViews.values()].map(({ labels, count }) => [labels, count]));
       metric('scootradar_scooter_zoom_lowered_total', 'counter',
         'Requests for scooters whose box no screen shows at their zoom, answered at the highest zoom it fits: clusters or the city totals instead of every scooter.',
         [[{}, loweredZooms]]);

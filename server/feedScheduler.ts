@@ -59,6 +59,22 @@ export interface ScheduledFeed {
    * (withLimeStandby). Never sooner than an active interval after the collection started.
    */
   dueBy?: (time: number) => number | undefined;
+  /**
+   * When its collection may start, asked once its turn has come and again until it does: now or before for at once,
+   * later while its client keeps the requests it would take for others, as a Lime account near the most Lime lets it
+   * ask in an hour (LimeAccountPool.startsAt). Until then it waits without a slot (`held`), and the feeds behind it go.
+   */
+  startsAt?: (now: number, view: CollectionView) => number;
+}
+
+/** What a feed's client is told to say when its collection may start (startsAt). */
+export interface CollectionView {
+  /** When its last collection started, if it had one. */
+  startedAt?: number;
+  /** Someone looks at it, closely or in a view too wide to show single scooters. */
+  looked: boolean;
+  /** The map shows its last positions, of every kind a request asks for. */
+  shown: boolean;
 }
 
 /** What a collection reports back: a failed one is retried sooner than an idle feed is due. */
@@ -137,6 +153,8 @@ const LAST_TRY_MS = 60_000;
 // An idle feed on a paced host this long past its interval is woken: five minutes later, its interval
 // plus ten, it would expire (cadence.ts).
 const LATE_MS = 5 * 60_000;
+// A feed that waits for its client's requests (startsAt) is asked again after this long at most.
+const HELD_RECHECK_MS = 15_000;
 // The collections due when a night ends fall over this long after it, each at its phase's share, as a
 // night's views of a town leave many of its groups due then.
 const NIGHT_END_SPREAD_MS = 15 * 60_000;
@@ -202,7 +220,9 @@ export class FeedScheduler<T extends ScheduledFeed> {
   private readonly focusOf = new Map<string, MapBounds>();
   // Collections a request asked for, until they finish or their watch lapses before they start.
   private readonly woken = new Set<string>();
-  // Of those, the idle feeds woken because they were late, one per paced host at a time.
+  // Of those, the feeds whose last collection left out a kind the request asks for (demand's `lacking`).
+  private readonly lacked = new Set<string>();
+  // Of those woken, the idle feeds woken because they were late, one per paced host at a time.
   private readonly late = new Set<string>();
   private readonly waiters = new Map<string, Set<() => void>>();
   private readonly options: SchedulerOptions<T>;
@@ -225,7 +245,7 @@ export class FeedScheduler<T extends ScheduledFeed> {
       this.glancedSince, this.glancedUntil, this.focusOf, this.byId]) {
       for (const id of map.keys()) if (!ids.has(id)) map.delete(id);
     }
-    for (const id of this.glancing) if (!ids.has(id)) this.glancing.delete(id);
+    for (const set of [this.glancing, this.lacked]) for (const id of set) if (!ids.has(id)) set.delete(id);
     for (const id of this.woken) if (!ids.has(id) && !this.running.has(id)) this.settle(id);
     const added: T[] = [];
     for (const feed of definitions) {
@@ -320,6 +340,7 @@ export class FeedScheduler<T extends ScheduledFeed> {
       const interval = background ? Math.max(feed.wideIntervalMs!, this.activeInterval(feed)) : this.activeInterval(feed);
       const target = lacks ? now : (this.startedAt.get(id) ?? -Infinity) + interval;
       if (target <= now) {
+        if (lacks) this.lacked.add(id);
         if (background) this.glancing.add(id);
         else { this.woken.add(id); started.push(id); }
         this.due.set(id, now);
@@ -336,6 +357,20 @@ export class FeedScheduler<T extends ScheduledFeed> {
 
   /** A collection a request asked for is queued or under way. */
   refreshing(id: string): boolean { return this.woken.has(id); }
+
+  /**
+   * Of those queued, one that waits for its client's requests (ScheduledFeed.startsAt), for minutes maybe, not for a
+   * slot: the map shows what it has of the feed meanwhile, rather than that more is coming.
+   */
+  held(id: string, now = Date.now()): boolean {
+    const feed = this.byId.get(id);
+    return feed?.startsAt !== undefined && this.woken.has(id) && !this.running.has(id) && this.startsAt(feed, now) > now;
+  }
+
+  private startsAt(feed: T, now: number): number {
+    return feed.startsAt?.(now, { startedAt: this.startedAt.get(feed.id), looked: this.watched(feed.id, now) || this.glanced(feed.id, now),
+      shown: this.shows(feed, now) && !this.lacked.has(feed.id) }) ?? now;
+  }
 
   /**
    * Resolves with true once the feeds' current collections have finished, or the first of them with
@@ -519,6 +554,9 @@ export class FeedScheduler<T extends ScheduledFeed> {
     let shared = [...this.running.values()].filter(feed => !feed.paced).length;
     for (const { feed } of pending) {
       if ((!feed.paced && shared >= MAX_RUNNING) || this.hostFull(feed, now)) continue;
+      const from = this.startsAt(feed, now);
+      // Looked at again meanwhile: its client's count moves with every sweep, and its watch may lapse.
+      if (from > now) { next = Math.min(next, from, now + HELD_RECHECK_MS); continue; }
       this.run(feed, now);
       if (!feed.paced) shared++;
     }
@@ -628,6 +666,7 @@ export class FeedScheduler<T extends ScheduledFeed> {
     const reason: CollectionReason = this.options.alwaysFast(feed) ? 'always' : this.late.has(feed.id) ? 'late' : this.woken.has(feed.id) ? 'wake'
       : this.watched(feed.id, now) ? 'watched' : this.glancing.has(feed.id) ? 'wide' : this.failures.has(feed.id) ? 'retry' : 'idle';
     this.glancing.delete(feed.id);
+    this.lacked.delete(feed.id);
     this.running.set(feed.id, feed);
     this.startedAt.set(feed.id, now);
     this.options.onStart?.(feed, reason);
@@ -655,6 +694,7 @@ export class FeedScheduler<T extends ScheduledFeed> {
 
   private settle(id: string): void {
     this.woken.delete(id);
+    this.lacked.delete(id);
     this.late.delete(id);
     // A feed no longer asked for, or whose collection ended, may be late by then (wakeLate).
     const feed = this.byId.get(id);

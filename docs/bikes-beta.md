@@ -127,7 +127,7 @@ status, called all of them failed, and ended without a report on 7 December when
 
 **Lime's bikes on demand.** A Lime group nobody views with bikes is swept for its scooters alone, as before bikes, and
 its record says so (`kinds` on the feed's snapshot). A request that asks for bikes (`vehicles=bike` or
-`scooter,bike`) has the groups it watches swept for their e-bikes too for three minutes (`LimeBikeViews`, renewed by
+`scooter,bike`) has the groups it watches swept for their e-bikes too for a minute and a half (`LimeBikeViews`, renewed by
 each such request), and any of them last swept without them at once, whenever its last sweep was. Until that sweep
 ends, the group's scooters show as usual, the e-bikes its sweep has found so far show beside them, the e-bikes of its
 last sweep with them (`keptBikes`, up to three days old) stand faded where they were seen with Lime said to be

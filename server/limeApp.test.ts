@@ -3,16 +3,16 @@ import { EventEmitter } from 'node:events';
 import { mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { addBatteryRanges, batteryFullRange } from '../src/lib/batteryFullRanges';
 import { passesMinimums } from '../src/lib/range';
 import { REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_SYSTEMS, regionalSource, type RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
 import { independentCollectableFeeds } from '../src/lib/scooterFeeds';
 import type { MapBounds } from '../src/lib/types';
 import { idPhase } from './feedScheduler';
-import { LimeClient, LimeAccountError, LimeAccountPool, LimePlans, LIME_PLAN_MAX_AGE_MS, limeAccount, LIME_ADDRESS_CALLS, LIME_ADDRESS_OPENING_CALLS, LIME_ADDRESS_WINDOW_MS, LIME_HOUR, LIME_MAX_ACCOUNTS, LIME_OPENING_CALLS, readLimeAccounts, withLimeAppCollectors, limeDaytime, LIME_IDLE_INTERVAL_MS, limeClientAssertion, LimeMapCollector, LIME_SWEEP_MAX_MS, LimeBikeViews, limePlanKey, parseLimePins, limeCellCovered } from './limeApp';
+import { LimeClient, LimeAccountError, LimeAccountPool, LimePlans, LIME_PLAN_MAX_AGE_MS, limeAccount, LIME_ADDRESS_CALLS, LIME_ADDRESS_OPENING_CALLS, LIME_ADDRESS_WINDOW_MS, LIME_AGAIN, LIME_HOUR, LIME_MAX_ACCOUNTS, LIME_OPENING_CALLS, readLimeAccounts, withLimeAppCollectors, limeDaytime, LIME_IDLE_INTERVAL_MS, limeClientAssertion, LimeMapCollector, LIME_SWEEP_MAX_MS, LimeBikeViews, limeParentReads, limePlanKey, parseLimePins, limeCellCovered } from './limeApp';
 import type { CollectableScooterFeed } from '../src/lib/scooterFeeds';
-import { LIME_QUERY_INTERVAL_MS, LIME_ROUTINE_EVERY } from './limeAreas';
+import { LIME_QUERY_INTERVAL_MS, LIME_ROUTINE_EVERY, LIME_WATCH_MS } from './limeAreas';
 import { PACE_WINDOW_MS, withinCollection } from './sweeps';
 
 const http = vi.hoisted(() => ({ request: vi.fn() }));
@@ -243,7 +243,7 @@ describe('independent Lime production accounts', () => {
     const feeds = withLimeAppCollectors(bare, systems, pool);
     expect(feeds.at(-1)).toBe(publicFeed);
     for (const [index, feed] of feeds.slice(0, -1).entries()) {
-      expect(feed).toMatchObject({ host: 'web-production.lime.bike', paced: true, keepsIdleTurns: true, watchMs: 3 * 60_000,
+      expect(feed).toMatchObject({ host: 'web-production.lime.bike', paced: true, keepsIdleTurns: true, watchMs: LIME_WATCH_MS,
         concurrencyKey: `lime-account:${pool.accountFor(systems[index].id).id}` });
     }
   });
@@ -419,31 +419,155 @@ describe('independent Lime production accounts', () => {
     } finally { vi.useRealTimers(); }
   });
 
-  it('asks no more of an account in an hour than Lime answers, and borrows for a group someone looks at past it', async () => {
-    const a = await fixture('-a'), b = await fixture('-b');
-    vi.useFakeTimers(); vi.setSystemTime(initialTime);
-    try {
+  describe('an account\'s hour', () => {
+    const minutes = (n: number) => n * 60_000;
+    /** A pool of accounts, the first `asked` times in the last fifty minutes by itself and `borrowed` times by the others for its groups. */
+    async function spent(asked: number, borrowed = 0, others = 0) {
+      const [a, b] = await Promise.all(['-a', '-b'].map(fixture));
       const calls: { by: string; at: number }[] = [];
       const pool = new LimeAccountPool([{ id: 'a', sessionPath: a.sessionPath }, { id: 'b', sessionPath: b.sessionPath }],
         { intervalMs: LIME_QUERY_INTERVAL_MS, transport: async (_path, headers) => {
           calls.push({ by: headers['X-Device-Token'] === a.seed.deviceToken ? 'a' : 'b', at: Date.now() });
           return response(map());
         } });
-      const candidates = Array.from({ length: 100 }, (_, i) => ({ ...system, id: `lime_test_${i}`, limeMapTiles: sixteenViews }));
-      const opened = candidates.find(s => pool.accountFor(s.id).id === 'a')!;
-      // A group watched for two hours, its sixteen views read again as each read ends: 960 an hour, were there turns.
-      const end = Date.now() + 2 * 60 * 60_000;
+      const over = (n: number) => Array.from({ length: n }, (_, i) => Math.round((Date.now() - minutes(55) + i * minutes(50) / n) / 1000));
+      // The minute a new cache keeps for the one it replaces counts too, eleven calls.
+      const kept = 12 - LIME_OPENING_CALLS;
+      pool.restore({ hours: { a: { asked: over(asked - kept), borrowed: over(borrowed) }, b: { asked: over(others), borrowed: [] } } });
+      const of = (id: string, views: number) => ({ ...Array.from({ length: 100 }, (_, i) => ({ ...system, id: `lime_test_${i}` }))
+        .find(s => pool.accountFor(s.id).id === id)!, limeMapTiles: sixteenViews.slice(0, views) });
+      return { pool, calls, of };
+    }
+    const { setTimeout: realTimeout } = globalThis;
+    /**
+     * Lets a read go on to its end: its accounts' sessions come from the disk, however slow, while the clock stands, and
+     * its turns with the clock.
+     */
+    const through = async (read: Promise<unknown>) => {
       let reading = true;
-      void (async () => { while (Date.now() < end) await withinCollection(looking, () => pool.collect(opened)); reading = false; })();
-      for (let i = 0; i < 24 * 8; i++) await vi.advanceTimersByTimeAsync(60_000);
-      expect(reading).toBe(false);
-      for (const by of ['a', 'b']) {
-        const at = calls.filter(call => call.by === by).map(call => call.at);
-        const most = Math.max(...at.map(end => at.filter(time => time > end - LIME_HOUR.ms && time <= end).length));
-        expect(most).toBeGreaterThan(200);
-        expect(most).toBeLessThanOrEqual(LIME_HOUR.requests - LIME_HOUR.opening!);
+      void read.finally(() => { reading = false; });
+      while (reading) {
+        if (vi.getTimerCount()) await vi.advanceTimersToNextTimerAsync();
+        else await new Promise<void>(resolve => { realTimeout(resolve, 1); });
       }
-    } finally { vi.useRealTimers(); }
+      await read;
+    };
+    const now = initialTime, wait = (startsAt: number) => Math.max(0, startsAt - now);
+    beforeEach(() => { vi.useFakeTimers(); vi.setSystemTime(initialTime); });
+    afterEach(() => { vi.useRealTimers(); });
+
+    it('is all for a group opened with nothing to show, and less and less of it for one whose positions show, one with e-bikes, an idle sweep and a Swiss standby group', async () => {
+      const long = { startedAt: now - minutes(20), looked: true };
+      for (const [most, bikes, view] of [[240, false, { ...long, shown: false }], [220, true, { ...long, shown: false }],
+        [220, false, { ...long, shown: true }], [200, true, { ...long, shown: true }],
+        [180, false, { looked: false, shown: false }], [140, false, { looked: false, shown: false, standby: true }]] as const) {
+        const { pool, of } = await spent(most - 4), full = await spent(most - 3);
+        expect(wait(pool.startsAt(of('a', 4), bikes, now, view))).toBe(0);
+        // One more, and it starts as the oldest call of the hour is an hour old.
+        expect(wait(full.pool.startsAt(full.of('a', 4), bikes, now, view))).toBe(minutes(5));
+      }
+    });
+
+    it('counts what the other accounts asked for its groups, and what a sweep under way has still to ask', async () => {
+      const view = { looked: false, shown: false };
+      const { pool, of } = await spent(100, 77);
+      expect(wait(pool.startsAt(of('a', 4), false, now, view))).toBe(minutes(5));
+      const other = await spent(100, 60);
+      expect(wait(other.pool.startsAt(other.of('a', 4), false, now, view))).toBe(0);
+      const sweep = other.pool.collect(other.of('a', 16));
+      const at = other.pool.startsAt(other.of('a', 6), false, now, view);
+      expect(wait(at)).toBeGreaterThan(0);
+      await through(sweep);
+    });
+
+    it('reads a group someone looks at again after a minute, two by night there, and later the more a read takes of what is left', async () => {
+      const again = async (asked: number, views: number, extra: object = {}, bikes = false) => {
+        const { pool, of } = await spent(asked);
+        return (pool.startsAt({ ...of('a', views), ...extra }, bikes, now, { startedAt: now, looked: true, shown: true }) - now) / 60_000;
+      };
+      expect(await again(100, 4)).toBe(1);
+      // 08:00 UTC is midnight in Los Angeles.
+      expect(await again(100, 4, { timeZone: 'America/Los_Angeles' })).toBe(2);
+      expect(await again(100, 4, { timeZone: 'Europe/Zurich' })).toBe(1);
+      expect(await again(140, 12)).toBe(3);
+      expect(await again(140, 12, {}, true)).toBe(9);
+      expect(await again(180, 12)).toBe(9);
+      expect(await again(200, 4)).toBe(12);
+    });
+
+    it('moves a sweep an hour past its turn up a place, so that the largest are not left behind for good', async () => {
+      const day = 24 * 60 * 60_000, idle = { looked: false, shown: false };
+      const { pool, of } = await spent(200);
+      expect(wait(pool.startsAt(of('a', 16), false, now, { ...idle, startedAt: now - 3 * day }))).toBeGreaterThan(0);
+      expect(wait(pool.startsAt(of('a', 16), false, now, { ...idle, startedAt: now - 3 * day - minutes(61) }))).toBe(0);
+      const swiss = await spent(160);
+      const standby = { ...idle, standby: true, idleMs: minutes(60) };
+      expect(wait(swiss.pool.startsAt(swiss.of('a', 16), false, now, { ...standby, startedAt: now - minutes(119) }))).toBeGreaterThan(0);
+      expect(wait(swiss.pool.startsAt(swiss.of('a', 16), false, now, { ...standby, startedAt: now - minutes(121) }))).toBe(0);
+    });
+
+    it('is not lent past: once it is spent, its groups\' calls wait for it, though another account is free', async () => {
+      for (const [asked, borrowed, lent] of [[200, 0, 5], [200, 40, 0]] as const) {
+        const { pool, calls, of } = await spent(asked, borrowed);
+        await vi.advanceTimersByTimeAsync(60_000);
+        await through(withinCollection(looking, () => pool.collect(of('a', 16))));
+        expect(calls.filter(call => call.by === 'b')).toHaveLength(lent);
+        expect(calls).toHaveLength(16);
+        expect(pool.requests.map(row => row.lent)).toEqual([0, lent]);
+        vi.setSystemTime(initialTime);
+      }
+      // Its own 240 are asked: the read goes on as they pass out of the hour, on its own account alone.
+      const { pool, calls, of } = await spent(240);
+      await vi.advanceTimersByTimeAsync(60_000);
+      await through(withinCollection(looking, () => pool.collect(of('a', 4))));
+      expect(calls.map(call => call.by)).toEqual(['a', 'a', 'a', 'a']);
+      expect(calls[0].at).toBeGreaterThanOrEqual(initialTime + minutes(5));
+    });
+
+    it('borrows from no account that has fewer than sixty of its own hour left', async () => {
+      const { pool, calls, of } = await spent(100, 0, 170);
+      await vi.advanceTimersByTimeAsync(60_000);
+      await through(withinCollection(looking, () => pool.collect(of('a', 16))));
+      expect(calls.map(call => call.by)).toEqual(Array(16).fill('a'));
+    });
+
+    it('is saved and taken back by the cache that takes over, in place of what it would assume', async () => {
+      const { pool, of } = await spent(150, 30);
+      const saved = JSON.parse(JSON.stringify(pool.saved()));
+      expect(saved.hours.a.asked).toHaveLength(150);
+      expect(saved.hours.a.borrowed).toHaveLength(30);
+      const [a, b] = await Promise.all(['-a', '-b'].map(fixture));
+      const next = () => new LimeAccountPool([{ id: 'a', sessionPath: a.sessionPath }, { id: 'b', sessionPath: b.sessionPath }], { intervalMs: LIME_QUERY_INTERVAL_MS });
+      // Unless told, a hundred and the minute it keeps.
+      expect(next().saved().hours.a.asked).toHaveLength(LIME_HOUR.spent! + 10);
+      const after = next();
+      after.restore(saved);
+      expect(after.saved().hours.a.borrowed).toHaveLength(30);
+      expect(after.saved().hours.a.asked).toHaveLength(150 + 11);
+      expect(after.startsAt(of('a', 4), false, now, { looked: false, shown: false })).toBeGreaterThan(now);
+      for (const damaged of [undefined, null, [], { hours: null }, { hours: { a: { asked: 'x', borrowed: [null, -1, 'y'] } } }]) {
+        expect(() => next().restore(damaged)).not.toThrow();
+      }
+    });
+
+    it('lasts a group watched for hours: its sixteen views are read again every six minutes or so, whoever makes the calls', async () => {
+      const { pool, calls, of } = await spent(20);
+      const watched = of('a', 16), end = initialTime + minutes(180), reads: number[] = [];
+      let startedAt = initialTime - minutes(20);
+      while (Date.now() < end) {
+        const from = pool.startsAt(watched, false, Date.now(), { startedAt, looked: true, shown: true });
+        if (from > Date.now()) { await vi.advanceTimersByTimeAsync(from - Date.now()); continue; }
+        startedAt = Date.now(); reads.push(startedAt);
+        await through(withinCollection(looking, () => pool.collect(watched)));
+      }
+      const inAnHour = calls.map(({ at }) => calls.filter(call => call.at > at - LIME_HOUR.ms && call.at <= at).length);
+      expect(Math.max(...inAnHour)).toBeLessThanOrEqual(LIME_HOUR.requests);
+      expect(Math.max(...reads.slice(1).map((at, i) => at - reads[i]))).toBeLessThanOrEqual(LIME_AGAIN.maxMs);
+      // The last hour, once settled: sixteen calls every six minutes or so, 160 an hour.
+      const last = calls.filter(call => call.at > end - LIME_HOUR.ms).length;
+      expect(last).toBeGreaterThan(130);
+      expect(last).toBeLessThan(200);
+    });
   });
 
   it('borrows from the account that has asked least in the hour, of those that can start a call at once', async () => {
@@ -720,12 +844,12 @@ describe('complete Lime scooter maps', () => {
     await collector.collect(system, true);
     expect(api.pins).toHaveBeenCalledTimes(5);
   });
-  it('sweeps a group for its e-bikes while a view of bikes asked for it within three minutes', async () => {
+  it('sweeps a group for its e-bikes while a view of bikes asked for it within a minute and a half', async () => {
     const views = new LimeBikeViews();
     const now = Date.now();
     views.want(['test:lime_cz_test'], now);
-    expect(views.wanted('test:lime_cz_test', now + 179_000)).toBe(true);
-    expect(views.wanted('test:lime_cz_test', now + 180_000)).toBe(false);
+    expect(views.wanted('test:lime_cz_test', now + 89_000)).toBe(true);
+    expect(views.wanted('test:lime_cz_test', now + 90_000)).toBe(false);
     expect(views.wanted('test:other', now)).toBe(false);
     const pool = { accountFor: () => ({ id: 'a', sessionPath: '/private/a.json' }), collect: vi.fn(async () => ({ stale: false, vehicles: [] })) };
     const [feed] = withLimeAppCollectors([{ id: 'test:lime_cz_test', host: 'web-production.lime.bike' } as CollectableScooterFeed],
@@ -755,9 +879,12 @@ describe('complete Lime scooter maps', () => {
     expect(first.vehicles).toContainEqual({ provider: 'lime', vehicle_id: 'lime_cz_test:boundary', lat: .0025, lng: .005, battery: 65,
       range_m: null, deep_link: null, distance_m: null });
     expect(first.vehicles.some(v => v.vehicle_id === 'lime_cz_test:0')).toBe(true);
+    const before = { ...limeParentReads };
     const second = await collector.collect(system);
     expect(second.vehicles).toHaveLength(201);
     expect(api.pins).toHaveBeenCalledTimes(10);
+    // What the parent's second read alone found is counted.
+    expect({ views: limeParentReads.views - before.views, vehicles: limeParentReads.vehicles - before.vehicles }).toEqual({ views: 1, vehicles: 200 });
   });
   it('queries local views throughout a large outline even when a wide response would be uncapped', async () => {
     const large = { ...system, bounds: { south: 0, north: .03, west: 0, east: .03 },

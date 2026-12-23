@@ -36,7 +36,7 @@ it('reads intervals in seconds and refuses nonsense', () => {
   expect(() => cadenceFromEnv({ SCOOTER_IDLE_INTERVAL_SECONDS: '30' })).toThrow('at least 60');
 });
 
-it('tells a feed collected less often on purpose as stopped only after its own interval and grace: an app map, collected once a day, two hours after it, and a Lime group, every three days, ten minutes', () => {
+it('tells a feed collected less often on purpose as stopped only after its own interval and grace: an app map, collected once a day, two hours after it, and a Lime group, every three days, four hours', () => {
   const MINUTE = 60_000;
   const now = 1_800_000_000_000;
   // One town of five operators' app maps, as the cache wraps them, and one open feed, of the default 20 minutes.
@@ -57,7 +57,7 @@ it('tells a feed collected less often on purpose as stopped only after its own i
   };
   for (const feed of feeds.filter(candidate => candidate.idleIntervalMs)) {
     const interval = feed.idleIntervalMs! / MINUTE;
-    const grace = feed.id === ids[1] ? 10 : 120;
+    const grace = feed.id === ids[1] ? 240 : 120;
     expect(feedState(collected(feed.id, interval + grace - 1), now, cadence)).toBe('ok');
     expect(feedState(collected(feed.id, interval + grace + 1), now, cadence)).toBe('expired');
   }

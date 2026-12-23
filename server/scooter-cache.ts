@@ -46,7 +46,7 @@ import { jetMapRequests, withJetAppCollectors } from './jetApp';
 import { jetRiderMapRequests, withJetRiderAppCollectors } from './jetRiderApp';
 import { whooshMapRequests, whooshRideAreaOvershoots, withWhooshAppCollectors } from './whooshApp';
 import { beamMapRequests, withBeamAppCollectors } from './beamApp';
-import { limeAccountRequests, limeAddressHeld, limeBikeViews, limeMapRequests, limePlans, withLimeAppCollectors } from './limeApp';
+import { limeAccountRequests, limeAddressHeld, limeBikeViews, limeHours, limeMapRequests, limeParentReads, limePlans, withLimeAppCollectors } from './limeApp';
 import { binbinMapRequests, withBinbinAppCollectors } from './binbinApp';
 import { birdMapRequests, sweepScope, withBirdAppCollectors } from './birdApp';
 import { restoreBirdSupplements, savedBirdSupplements, withBirdSupplements } from './birdSupplement';
@@ -272,7 +272,7 @@ const metrics = createSnapshotMetrics(process.env.SOURCE_COMMIT, { cadence, visi
       boltMapRequests.metadata + birdMapRequests.metadata + jetRiderMapRequests.metadata,
   }),
   planRefreshes: () => planRefreshCounts,
-  limeAccountRequests, limeAddressHeld, ridemoviUnknownTypes: () => ridemoviUnknownTypes, sourceShapeErrors, whooshRideAreaOvershoots,
+  limeAccountRequests, limeAddressHeld, limeParentReads: () => limeParentReads, ridemoviUnknownTypes: () => ridemoviUnknownTypes, sourceShapeErrors, whooshRideAreaOvershoots,
   upstreamCache: () => ({ entries: upstreamJsonCache.size, capacity: upstreamJsonCache.capacity,
     evictions: upstreamJsonCache.evictions }) });
 const server = createSnapshotServer({ rydeBridge, rydeViews, snapshot: () => snapshot,
@@ -368,7 +368,9 @@ if (visitors.countsNetworks) {
   }
 }
 try {
-  limePlans.restore(JSON.parse(await readFile(limePlansPath, 'utf8')), Date.now());
+  const saved: unknown = JSON.parse(await readFile(limePlansPath, 'utf8'));
+  limePlans.restore(saved, Date.now());
+  limeHours.restore(saved);
 } catch (error) {
   if ((error as NodeJS.ErrnoException).code !== 'ENOENT') {
     console.error('Lime plan restore failed', error);
@@ -579,7 +581,7 @@ async function persist(final = false) {
   const kept = (feed: FeedSnapshot) => retained(feed, now + 2 * SAVE_EVERY_MS, retentionCap(feed.id));
   const states = logFeedStates.saved(), discovered = discoveredAt, silences = workerSilences(now), looks = rydeViews?.savedLooks(now), sweeps = savedBirdSupplements(),
     ids = final || now - idsSavedAt >= IDS_SAVE_EVERY_MS ? vehicleIds.saved(now, 2 * IDS_SAVE_EVERY_MS) : undefined,
-    plans = limePlans.saved(), networkCounts = visitors.savedCounts(now);
+    plans = { ...limePlans.saved(), ...limeHours.saved() }, networkCounts = visitors.savedCounts(now);
   persisting = (async () => {
     if (!await holdsVolume(now)) return;
     try {

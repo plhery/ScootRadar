@@ -261,6 +261,15 @@ export const showsLastSeen = (feed: FeedSnapshot, now: number,
   (idle?.has(feed.id) === true || (collectsSlowly(feed) && refreshing?.has(feed.id) === true));
 
 /**
+ * Whether the map has something of the feed to show while its next collection waits for its client's requests, for
+ * minutes maybe (FeedScheduler.held): positions recent enough, or old enough to stand faded only; and for a request its
+ * last collection left out a kind of (`lacking`), the bikes last read (keptBikes).
+ */
+export const hasLastPositions = (feed: FeedSnapshot, now: number, lacking = false, maxAgeMs = LAST_SEEN_MAX_AGE_MS) =>
+  (showsPositions(feed, now) || (feed.vehicles.length > 0 && now - feed.observedAt <= maxAgeMs)) &&
+  (!lacking || (feed.keptBikes !== undefined && now - feed.keptBikes.observedAt <= maxAgeMs));
+
+/**
  * Whether the operator's feed failed its last collection (an error, a missing
  * file, an old timestamp), unlike one the cache has yet to collect.
  */
@@ -889,7 +898,8 @@ export interface SnapshotQueryOptions {
    * Feeds in view the request left idle (demandedFeeds). One whose positions are too old to show
    * stands faded where its scooters were last seen, and counts neither as served nor as failed; too
    * old to stand faded, of an app the answer holds nothing else of, it makes the answer stale and its
-   * app named late (querySnapshot's `late`).
+   * app named late (querySnapshot's `late`). So does one asked for whose collection waits for its client's requests,
+   * with nothing recent to show (FeedScheduler.held).
    */
   idleInView?: ReadonlySet<string>;
   /**

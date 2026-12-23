@@ -4,7 +4,8 @@ import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterF
 import type { FeedSnapshot } from '../src/lib/scooterSnapshots';
 import type { Vehicle } from '../src/lib/types';
 import { reportError } from './errorReporting';
-import { collectFromAppMap, LIME_STANDBY_INTERVAL_MS, mergeAppMap, readsSwissAppMap, eligibleForView, standingDown, withLimeStandby, withSwissAppMaps,
+import { LIME_STANDBY_INTERVAL_MS } from './limeAreas';
+import { collectFromAppMap, mergeAppMap, readsSwissAppMap, eligibleForView, standingDown, withLimeStandby, withSwissAppMaps,
   type SwissAppMapState } from './swissAppMaps';
 
 vi.mock('./errorReporting', () => ({ reportError: vi.fn() }));
@@ -243,10 +244,19 @@ describe('withLimeStandby', () => {
     expect(standing(record({ vehicles: [] })).feed.dueBy?.(now)).toBeUndefined();
   });
 
-  it('reads the market every half hour rather than every three days, and leaves other Lime markets alone', () => {
+  it('reads the market every hour rather than every three days, and leaves other Lime markets alone', () => {
     expect(standing(undefined).feed.idleIntervalMs).toBe(LIME_STANDBY_INTERVAL_MS);
     const kloten = group('switzerland:lime_ch_app_kloten_000');
     expect(withLimeStandby([kloten], () => undefined)[0]).toBe(kloten);
+  });
+
+  it('waits for its account\'s hour to read the rider map, and for nothing to skip it', () => {
+    const view = { looked: false, shown: false }, startsAt = vi.fn(() => now + 60_000);
+    const waiting = (national: FeedSnapshot | undefined) => withLimeStandby([{ ...group('switzerland:lime_ch_app_zurich_004'), startsAt }],
+      () => national, () => now)[0].startsAt!(now, view);
+    expect(waiting(undefined)).toBe(now + 60_000);
+    expect(startsAt).toHaveBeenCalledWith(now, view);
+    expect(waiting(record({}))).toBe(now);
   });
 
   describe('standingDown', () => {

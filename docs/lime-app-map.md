@@ -117,8 +117,8 @@ accounts' 216 a minute at the peak (153 a minute, 33,490 Lime map calls in the
 24 hours to 30 November 2026).
 
 From 00:14 UTC on 30 November 2026 every view asked so. Since that evening
-only the groups someone views with Bikes or Both do, for three minutes after each such
-request (`LimeBikeViews`, as long as `LIME_WATCH_MS`), and the others ask for
+only the groups someone views with Bikes or Both do, for a minute and a half (three
+minutes until 23 December) after each such request (`LimeBikeViews`, as long as `LIME_WATCH_MS`), and the others ask for
 `["scooter"]` (`LIME_SCOOTER_FILTER`), as before bikes: e-bikes take a view
 past the cap where they are many, and those calls went to bikes nobody looked
 at. A sweep of scooters alone keeps a plan of its own (`limePlanKey`, the
@@ -337,9 +337,9 @@ stay their source, with prices, ranges and rental links the rider map doesn't
 give. While one serves, its market's groups are skipped without asking Lime, and
 are emptied within 5 seconds of its coming back, so no scooter counts twice. Once
 it has shown nothing for 15 minutes, by its positions' age, so a feed that freezes
-counts too, they are read as any Lime market, except every 30 minutes rather than
-every three days: about 4 of the accounts' 36 requests a minute while nobody looks,
-only during an outage (`withLimeStandby` in `server/swissAppMaps.ts`). Checked
+counts too, they are read as any Lime market, except every hour (every 30 minutes
+until 23 December 2026) rather than every three days: about 2 requests a minute while
+nobody looks, only during an outage (`withLimeStandby` in `server/swissAppMaps.ts`). Checked
 again at 01:50 UTC on 3 December 2026, with Uster's national feed 4 hours 16
 minutes old: Lime's partner GBFS (`data.lime.bike/api/partners/v1` and `v2`)
 answers 404 for zurich, zuerich, basel and uster, where Opfikon's answers.
@@ -581,8 +581,9 @@ are selected by their individual assigned cells, including where a group's
 enclosing rectangle spans a gap between rows or disconnected polygons. They
 use the normal active cadence, but a request collects again only the six
 nearest the middle of its view (`LIME_GROUPS_PER_REQUEST`, enough for a phone at
-zoom 14), and keeps them watched for three minutes (`LIME_WATCH_MS`) rather than
-ten: the map asks every minute while it is open. A view of groups of scooters,
+zoom 14), and keeps them watched for a minute and a half (`LIME_WATCH_MS`, three
+minutes until 23 December 2026) rather than ten: the map asks every minute while it is
+open, and rereads slow down as an account's hour is spent ([An account's hour](#an-accounts-hour)). A view of groups of scooters,
 from zoom 15 out, has its six collected again only every ten minutes while their
 positions show, since 12 November 2026 (`APP_MAP_WIDE_INTERVAL_MS`,
 [OBSERVABILITY.md](OBSERVABILITY.md)); a street's view, every minute. Every Lime town shares the
@@ -685,7 +686,10 @@ Requested groups keep priority within their account.
 
 A group someone is looking at borrows calls from other accounts. Each of its
 views goes to the account that can start the call soonest: its own on a tie,
-otherwise one that is not cooling down after a 429 or a refused login. Every
+otherwise one that is not cooling down after a 429 or a refused login. It borrows a
+turn of the minute, twelve calls, which is our own pace; never one of the hour, which is
+Lime's limit (below): once the hour is spent its views wait, and an account with
+fewer than 60 calls of its own hour left lends none. Every
 account's pacer still holds it to twelve calls in any 60 seconds and to its
 hour (below), whichever groups make them, and keeps its every third turn for
 its own idle sweeps. Of several that can start it at once, the one that has
@@ -745,13 +749,62 @@ made more than half its calls for others and took 87 of the refusals. Each coole
 its account for a minute, and 12 groups of Zürich, Basel and Uster left the map for
 24 minutes, two of them for an hour (SCOOTRADAR-CACHE-63).
 
-So each account now asks 240 times at most in any hour (`LIME_HOUR` in
-`server/limeApp.ts`), 180 of them for idle sweeps, and 20 more for the first
-view of a group opened with nothing shown. A cache that starts counts 100 as
-asked by the one it replaces. The 18 accounts make 4,320 an hour so. The busiest
-hour of that week asked 4,934, and 0.4% of its hours more than 4,320: in one, the
-groups watched are read again less often, not refused. This spares each account;
-it adds no call, and a refused call still fails on its own account.
+So each account asks 240 times at most in any hour (`LIME_HOUR` in
+`server/limeApp.ts`), and past it nobody asks for it: its towns wait, though other
+accounts are free. The limit is Lime's, on the account, and passing its calls to
+another would be a way around it. For the first day the hour's calls were lent as the
+minute's are; since later on 23 December 2026 none is. The calls the others made for an
+account's groups count in its hour too, so an account's towns are asked for 240 times
+in an hour in all, but for the end of a sweep under way as the hour is spent.
+
+Inside it, less is asked (`LimeAccountPool.startsAt`, which the scheduler asks before
+each collection, `startsAt` in `server/feedScheduler.ts`). A sweep starts when the
+hour's calls, those under way and its own stay under a count (`LIME_HOUR_LIMITS`):
+
+| Sweep | Starts under |
+| --- | ---: |
+| A group someone looks at, with nothing recent to show | 240 |
+| A group someone looks at whose positions show, read again | 220 |
+| Either with e-bikes | 20 less |
+| An idle sweep, every three days | 180 |
+| A Swiss standby group nobody looks at, every hour | 140 |
+
+What nobody looks at moves up a row once it is an hour past its turn
+(`LIME_OVERDUE_MS`), or an account's largest groups would wait all day for as many
+calls as they take.
+
+- A group someone looks at is read again a minute after its last sweep started, two
+  from 22:00 to 06:00 there, and later the more calls it takes and the fewer are left
+  of the first 200 (160 with e-bikes), so that what is left lasts a quarter of an
+  hour: twelve minutes at most (`LIME_AGAIN`), as positions show for fifteen. One
+  group of sixteen views settles at every six minutes, 160 calls an hour.
+- A group stays watched for a minute and a half after the last request, not three
+  minutes (`LIME_WATCH_MS`): each view was read twice more after its visitor had left,
+  6,400 of the 44,000 calls of 22 December.
+- A standby group nobody looks at is read every hour, not every half hour
+  (`LIME_STANDBY_INTERVAL_MS`).
+- A capped view is still read again after the views under it (above, about 3% of
+  the calls, 10% of a watched group's): the only streets asked for twice in a sweep.
+  `scootradar_lime_parent_reads_total` and
+  `scootradar_lime_parent_only_vehicles_total` count whether that finds anything.
+
+A group that waits holds no slot, and the map shows what the cache has of it: its
+positions as they are for 15 minutes, then faded with their age, as another late
+feed's (`held` in `server/feedScheduler.ts`, `hasLastPositions`). The answer does not
+say it is on its way, which would have the map ask every 3 seconds meanwhile, unless
+there is nothing to show at all. `scootradar_lime_group_views_total` counts how old
+the positions were each time a request looked at a group (docs/OBSERVABILITY.md).
+
+The hours are saved with the plans in `lime-plans.json` every minute, and a restart
+goes on from them; a cache that finds none counts 100 as asked by the one it replaces.
+A new cache does not know what the old one asks in the minute or two both run.
+
+Replaying 22 December so, each account's towns on its own hour: 27,700 calls instead
+of 40,200. Of the minutes a group was looked at, 87% had positions a minute old at
+most, 93% two and 97% five, and none passed fifteen; what nobody looked at was read
+159 minutes late at most. The accounts are not even: each has the groups its number
+draws, and Berlin's, Düsseldorf's and Zürich's longest views, on `lime3`, `lime8` and
+`lime10`, are the ones read again later.
 
 ### The address's ten seconds
 

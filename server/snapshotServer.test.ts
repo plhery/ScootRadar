@@ -603,6 +603,54 @@ describe('collection on demand', () => {
     expect(body.meta).toMatchObject({ refreshing: true, failedSources: [], partial: false });
   });
 
+  it('shows what it has of a Lime group whose account has spent its hour, with its age, and says nothing is on its way', async () => {
+    const now = Date.now(), lime = REGIONAL_SCOOTER_SYSTEMS.find(system => system.id.startsWith('lime_de_app_berlin_'))!;
+    const area = serviceAreas(lime)[0].bounds, id = `${regionalSource(lime)}:${lime.id}`;
+    const middle = { lat: (area.south + area.north) / 2, lng: (area.west + area.east) / 2 };
+    const asked = async (observedAt: number, changes: Partial<FeedSnapshot> = {}, held = true, query = '') => {
+      const group = feed(id, area, observedAt, { source: 'germany', provider: 'lime', coverage: [area], collectionMs: 1_200,
+        vehicles: [{ ...vehicle(lime.id), provider: 'lime', ...middle }], ...changes });
+      const metrics = createSnapshotMetrics(), wait = vi.fn(async () => true);
+      const { port } = await start({ version: 1, updatedAt: now, feeds: [group], overview: buildCityOverview([group], now) }, { metrics,
+        refresher: { demand: ids => ids, refreshing: () => true, held: () => held, wait } });
+      const url = `http://127.0.0.1:${port}/api/scooters?south=${middle.lat - .002}&west=${middle.lng - .002}&north=${middle.lat + .002}&east=${middle.lng + .002}&zoom=17&providers=lime${query}`;
+      const body = await (await fetch(url, { headers })).json() as ScooterResponse;
+      return { body, wait, text: metrics.render(undefined, now, true) };
+    };
+    // Too old to show live, its scooters stand faded with their age, though it is quick to collect, and nothing waits for it.
+    const late = await asked(now - minutes(20));
+    expect(late.body.vehicles).toEqual([]);
+    expect(late.body.lastSeen?.vehicles).toHaveLength(1);
+    expect(late.body.lastSeen?.providers?.lime).toEqual({ seenAt: new Date(now - minutes(20)).toISOString(), updating: false });
+    expect(late.body.meta).toMatchObject({ refreshAfterSeconds: 60, failedSources: [] });
+    expect(late.body.meta.refreshing).toBeUndefined();
+    expect(late.wait).not.toHaveBeenCalled();
+    expect(late.text).toContain('scootradar_lime_group_views_total{shown="3h",held="yes",market="other"} 1');
+    // Its positions show: the map asks again a minute later, as if it were not asked for.
+    const live = await asked(now - minutes(4));
+    expect(live.body.vehicles).toHaveLength(1);
+    expect(live.body.meta.refreshing).toBeUndefined();
+    expect(live.body.meta.refreshAfterSeconds).toBe(60);
+    expect(live.text).toContain('scootradar_lime_group_views_total{shown="5m",held="yes",market="other"} 1');
+    // With nothing to show, or nothing of the bikes asked for, it is on its way, and no answer waits for it.
+    const bikes = '&vehicles=scooter,bike', without = { kinds: ['scooter' as const] };
+    for (const none of [await asked(now - minutes(200)), await asked(now - minutes(4), without, true, bikes)]) {
+      expect(none.body.meta).toMatchObject({ refreshing: true, refreshAfterSeconds: 3 });
+      expect(none.wait).not.toHaveBeenCalled();
+    }
+    // The bikes its last sweep with them read stand faded meanwhile.
+    const kept = await asked(now - minutes(4), { ...without, keptBikes: { observedAt: now - minutes(30),
+      vehicles: [{ ...vehicle(`${lime.id}-bike`), provider: 'lime', vehicle_type: 'bicycle', ...middle }] } }, true, bikes);
+    expect(kept.body.vehicles).toHaveLength(1);
+    expect(kept.body.lastSeen?.vehicles).toHaveLength(1);
+    expect(kept.body.meta.refreshing).toBeUndefined();
+    // Once its turn has come, an answer waits for it as for any feed quick to collect.
+    const turn = await asked(now - minutes(20), {}, false);
+    expect(turn.wait).toHaveBeenCalled();
+    expect(turn.body.meta.refreshing).toBe(true);
+    expect(turn.text).toContain('scootradar_lime_group_views_total{shown="3h",held="no",market="other"} 1');
+  });
+
   it('times each refresh a request asks for, from that request, as cold where nothing live is left to show', async () => {
     const now = Date.now();
     const groups = REGIONAL_SCOOTER_SYSTEMS.filter(system => system.id.startsWith('lime_de_app_berlin_')).map(system => {

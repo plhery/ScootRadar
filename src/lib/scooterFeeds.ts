@@ -324,6 +324,8 @@ export interface CollectableScooterFeed {
   idleSooner?: () => { intervalMs: number; phase: number } | undefined;
   /** The latest its next idle collection may start, asked as one ends, when before its turn (FeedScheduler). */
   dueBy?: (time: number) => number | undefined;
+  /** When its client has the requests its next collection takes to spare, by whether someone looks at it and what shows (FeedScheduler). */
+  startsAt?: (now: number, view: { startedAt?: number; looked: boolean; shown: boolean }) => number;
   /** Its GBFS documents, or GCOO's area file, for the zones the map draws when asked (zoneFeeds.ts). */
   zoneSource?: ZoneSource;
   /**

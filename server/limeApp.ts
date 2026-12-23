@@ -5,7 +5,10 @@ import { request } from 'node:https';
 import { dirname, join, resolve } from 'node:path';
 import { boundsContainPoint, haversineM, polygonContainsPoint } from '../src/lib/geo';
 import { daytimeSweeps } from './appMapCadence';
-import { decodeLimeArea, limeAreaTiles, LIME_QUERY_INTERVAL_MS, LIME_IDLE_INTERVAL_MS, LIME_ROUTINE_EVERY, LIME_WATCH_MS } from './limeAreas';
+import type { CollectionView } from './feedScheduler';
+import { standbyNationalFeed } from '../src/lib/feedCoverage';
+import { localClock } from '../src/lib/rentalCurfews';
+import { decodeLimeArea, limeAreaTiles, LIME_QUERY_INTERVAL_MS, LIME_IDLE_INTERVAL_MS, LIME_ROUTINE_EVERY, LIME_STANDBY_INTERVAL_MS, LIME_WATCH_MS } from './limeAreas';
 export { LIME_IDLE_INTERVAL_MS } from './limeAreas';
 import limeRegions from '../data/lime-app-regions.json';
 import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
@@ -60,14 +63,46 @@ export const LIME_ADDRESS_OPENING_CALLS = 5;
  * its last ten minutes told less (docs/lime-app-map.md, "An account's hour"). Twelve a minute, all it was held to
  * until then, is 720 an hour: 202 calls were refused on 22 December, each cooling its account for a minute, and 12
  * of the Swiss standby's groups were gone from the map for 24 minutes to an hour.
- * An account that has spent its hour borrows from the others as one that has spent its minute does
- * (LimeAccountPool). The 18 make 4,320 an hour so; the busiest hour of that week asked 4,934.
+ * An account that has spent its hour does not borrow from the others, as one that has spent its minute does
+ * (LimeAccountPool.pins): the limit is Lime's, on the account, and its towns wait. What the others asked for them
+ * counts in their account's hour too, so that an account's towns are asked for 240 times an hour in all, whoever asks.
+ * The groups looked at are read again less often as the hour is spent (LimeAccountPool.startsAt), so that it lasts.
  *
- * Twenty more are for the first view of a group opened with nothing shown, sixty are left by the idle sweeps, and a
- * cache that starts counts a hundred as asked by the one it replaces, whose own it does not know: an account's
- * median hour had 86.
+ * A cache that starts counts a hundred as asked by the one it replaces until it is told that one's own
+ * (LimeAccountPool.restore): an account's median hour had 86.
  */
-export const LIME_HOUR: PaceSpan = { ms: 60 * 60_000, requests: 260, opening: 20, idle: 180, spent: 100 };
+export const LIME_HOUR: PaceSpan = { ms: 60 * 60_000, requests: 240, opening: 0, idle: 240, spent: 100 };
+/**
+ * How many of an account's hour may be asked for a sweep to start, its own calls and those under way counted
+ * (LimeAccountPool.startsAt): all of it for a group someone looks at whose positions are too old to show, twenty less
+ * for one whose positions show, and twenty less again for either with e-bikes; then what nobody looks at, an idle sweep
+ * and, last, a Swiss standby group. One that may not start waits, and holds none of its account's slots meanwhile. One
+ * nobody looks at that is LIME_OVERDUE_MS past its turn moves up a place, or an account's largest groups would wait all
+ * day for as many calls as they take: eleven hours, replaying 22 December 2026.
+ */
+export const LIME_HOUR_LIMITS = { opened: LIME_HOUR.requests, again: 220, bikesLess: 20, idle: 180, standby: 140 };
+/**
+ * How long after its last sweep started a group someone looks at is read again, while its positions show: a minute, two
+ * from 22:00 to 06:00 there, and longer the more calls a sweep of it takes and the fewer its account's hour has left, so
+ * that sweeps at that pace would take a quarter of an hour to spend what is left below `scooters` (`bikes` with e-bikes).
+ * One group read so settles at 160 calls an hour, six of an account together at 192. Never longer than twelve minutes:
+ * positions show for fifteen.
+ *
+ * Replaying 22 December 2026 so, each account's towns on its own hour, 87% of the minutes a group was looked at had
+ * positions a minute old at most, 97% five minutes at most and none over fifteen, with 27,700 calls instead of 40,200;
+ * what nobody looked at was read 159 minutes late at most.
+ */
+export const LIME_AGAIN = { minMs: 60_000, nightMs: 2 * 60_000, maxMs: 12 * 60_000, spanMs: 15 * 60_000, scooters: 200, bikes: 160 };
+/** How far past its turn a group nobody looks at moves up a place (LIME_HOUR_LIMITS). */
+export const LIME_OVERDUE_MS = 60 * 60_000;
+/** An account lends its minute's turns while its own hour has this many left at least (LimeAccountPool.pins). */
+export const LIME_LENDER_KEEPS = 60;
+/** How long past its three days an idle group may wait for its account's hour before it is told as stopped, for monitoring. */
+export const LIME_IDLE_GRACE_MS = 4 * 60 * 60_000;
+/** The views a sweep of a group with no plan yet is taken to read. */
+const UNPLANNED_VIEWS = 4;
+/** When a sweep that waits for others' calls under way is looked at again. */
+const HOUR_RECHECK_MS = 15_000;
 /**
  * The kinds a map view asks for with bikes (docs/bikes-beta.md): scooters and e-bikes, in the same call, so that a
  * view costs no more than one of scooters alone where it holds fewer than PIN_LIMIT pins of both. On 30 November
@@ -295,8 +330,10 @@ export class LimeClient {
   }
   /** When a call for a town someone is looking at, asked for now, would start (Pacer.urgentStartAt). */
   urgentStartAt(): number { return this.pace.urgentStartAt(); }
-  /** How many calls it has made in the last hour (LIME_HOUR). */
-  asked(): number { return this.pace.asked(); }
+  /** When its calls of the last hour started (LIME_HOUR). */
+  history(): number[] { return this.pace.history(); }
+  /** Counts the calls of the cache it replaces, in place of those it assumed (Pacer.remember). */
+  remember(starts: readonly number[]): void { this.pace.remember(starts); }
   /**
    * A view's scooters, and its e-bikes with `bikes`; lent when this account reads it for another account's group
    * (LimeAccountPool.pins).
@@ -380,6 +417,11 @@ export function limeCellCovered(result: ReturnType<typeof parseLimePins>, bounds
 }
 
 interface Cell { bounds: MapBounds; depth: number; probe?: true }
+/**
+ * The capped views sweeps read again after the views under them (probes), and the vehicles only those reads listed:
+ * whether the second read of the same streets, 3% of the calls of 22 December 2026, still finds what the first leaves out.
+ */
+export const limeParentReads = { views: 0, vehicles: 0 };
 /** A saved cell: its south, west, north and east, its depth, and 1 for a capped view read again (a probe). */
 type SavedCell = [number, number, number, number, number, 0 | 1];
 /** How long a plan nobody used is kept: past an idle sweep of its group (LIME_IDLE_INTERVAL_MS) and a day. */
@@ -419,6 +461,9 @@ export class LimePlans {
     this.live.set(id, { at, cells });
     this.restored.delete(id);
   }
+
+  /** How many calls a sweep of the plan makes; undefined for a group with none. */
+  views(id: string): number | undefined { return (this.live.get(id) ?? this.restored.get(id))?.cells.length; }
 
   /** Every plan, those taken back and not used yet with them, as the cache saves them. */
   saved(): { plans: Record<string, { at: number; cells: SavedCell[] }> } {
@@ -519,7 +564,7 @@ export class LimeMapCollector {
     let calls = 0;
     for (let cell = takeNearest(cells, c => c.bounds); cell; cell = takeNearest(cells, c => c.bounds)) {
       if (++calls > this.limits.requests || Date.now() - started > this.limits.milliseconds) throw new Error('Lime map completeness budget exceeded');
-      const result = parseLimePins(await this.api.pins(cell.bounds, bikes));
+      const result = parseLimePins(await this.api.pins(cell.bounds, bikes)), known = vehicles.size;
       // A narrower reply can omit a valid pin seen in its parent. Preserve all
       // observed pins, and keep querying parent views on subsequent refreshes.
       for (const v of result.vehicles) {
@@ -530,6 +575,8 @@ export class LimeMapCollector {
       }
       if (cell.probe) {
         leaves.push(cell);
+        limeParentReads.views++;
+        limeParentReads.vehicles += vehicles.size - known;
       } else if (!limeCellCovered(result, cell.bounds)) {
         if (cell.depth >= this.limits.depth) throw new Error('Lime map is still capped at the subdivision limit');
         leaves.push({ ...cell, probe: true });
@@ -617,8 +664,11 @@ export function limeAccount(error: unknown): { account?: string; lent?: boolean;
   return { account: error.account, lent: error.lent, ...(retryAfter ? { retryAfter } : {}) };
 }
 
+/** An account's calls of the last hour, in seconds since 1970: its own (asked), and the others' for its groups (borrowed). */
+export interface LimeHours { hours: Record<string, { asked: number[]; borrowed: number[] }> }
+
 /**
- * Each group is its account's: its slots, plans and idle sweeps, and its calls but those a group someone is
+ * Each group is its account's: its slots, plans, idle sweeps and hour, and its calls but those a group someone is
  * looking at borrows (pins). A feed stays on its account during failures; no retry switches it to another quota.
  */
 export class LimeAccountPool {
@@ -627,11 +677,20 @@ export class LimeAccountPool {
   /** The address's budget the accounts share (LIME_ADDRESS_CALLS), with the calls it held. */
   readonly gate: PaceGate;
   private readonly clients: Map<string, LimeClient>;
-  private readonly collectors: Map<string, LimeMapCollector>;
+  private readonly plans: LimePlans;
+  private readonly now: () => number;
+  /** When the other accounts made each account's groups a call, in the last hour. */
+  private readonly borrowed: Map<string, number[]>;
+  /** The sweeps under way of each account's groups, with the calls each has still to make by its plan. */
+  private readonly sweeping: Map<string, Set<{ left: number }>>;
   constructor(accounts: readonly LimeAccount[],
     { plans = new LimePlans(), ...options }: Omit<LimeClientOptions, 'sessionPath' | 'onRequest' | 'onThrottled'> & { plans?: LimePlans } = {}) {
     this.accounts = validateAccounts(accounts).sort((a, b) => a.id.localeCompare(b.id));
     this.requests = this.accounts.map(account => ({ account: account.id, status: 0, metadata: 0, lent: 0, throttled: 0, bikes: 0 }));
+    this.plans = plans;
+    this.now = options.now ?? Date.now;
+    this.borrowed = new Map(this.accounts.map(account => [account.id, []]));
+    this.sweeping = new Map(this.accounts.map(account => [account.id, new Set()]));
     const gate = this.gate = options.gate ?? new PaceGate(LIME_ADDRESS_CALLS, LIME_ADDRESS_WINDOW_MS, LIME_ADDRESS_OPENING_CALLS);
     // A group's first view is its opening call through whichever account makes it, and its others are not.
     const firstAsked = options.firstAsked ?? new WeakMap<CollectionScope, number>();
@@ -646,8 +705,50 @@ export class LimeAccountPool {
       },
       onThrottled: () => { this.requests[index].throttled++; },
     })]));
-    this.collectors = new Map(this.accounts.map(account => [account.id,
-      new LimeMapCollector({ pins: (bounds, bikes) => this.pins(account.id, bounds, bikes) }, undefined, plans)]));
+  }
+  /** When each call that counts in an account's hour started: its own, whosever the groups, and the others' for its groups. */
+  private hour(id: string): number[] {
+    const since = this.now() - LIME_HOUR.ms, borrowed = this.borrowed.get(id)!;
+    while (borrowed.length && borrowed[0] <= since) borrowed.shift();
+    const own = this.clients.get(id)!.history();
+    return borrowed.length ? [...own, ...borrowed].sort((a, b) => a - b) : own;
+  }
+  /** The calls its groups' sweeps under way have still to make. */
+  private underWay(id: string): number {
+    let left = 0;
+    for (const sweep of this.sweeping.get(id)!) left += sweep.left;
+    return left;
+  }
+  /** How many calls a sweep of the group takes, by its plan. */
+  private views(system: RegionalScooterSystem, bikes: boolean): number {
+    return this.plans.views(limePlanKey(system.id, bikes)) ?? system.limeMapTiles?.length ?? UNPLANNED_VIEWS;
+  }
+  /**
+   * When a sweep of the group may start, by its account's hour (LIME_HOUR_LIMITS), so that one that starts has the
+   * calls it takes, and by how long ago its last did while its positions show (LIME_AGAIN). `now`, or a time in the
+   * past, for at once. A group no one looks at, due every `idleMs`, goes last, a standby one after the others.
+   */
+  startsAt(system: RegionalScooterSystem, bikes: boolean, now: number,
+    view: CollectionView & { standby?: boolean; idleMs?: number }): number {
+    const id = this.accountFor(system.id).id, hour = this.hour(id), underWay = this.underWay(id);
+    const views = this.views(system, bikes), asked = hour.length + underWay;
+    /** When the hour's count lets the sweep's calls in under `limit`; a sweep that takes more waits for an empty hour. */
+    const under = (limit: number) => {
+      const over = asked + Math.min(views, limit) - limit;
+      return over <= 0 ? now : over > hour.length ? now + HOUR_RECHECK_MS : hour[over - 1] + LIME_HOUR.ms;
+    };
+    if (!view.looked) {
+      const overdue = view.startedAt !== undefined && now - view.startedAt > (view.idleMs ?? LIME_IDLE_INTERVAL_MS) + LIME_OVERDUE_MS;
+      const { again, idle, standby } = LIME_HOUR_LIMITS;
+      return under(view.standby ? overdue ? idle : standby : overdue ? again : idle);
+    }
+    const opened = !view.shown || view.startedAt === undefined;
+    const room = under((opened ? LIME_HOUR_LIMITS.opened : LIME_HOUR_LIMITS.again) - (bikes ? LIME_HOUR_LIMITS.bikesLess : 0));
+    if (opened) return room;
+    const left = (bikes ? LIME_AGAIN.bikes : LIME_AGAIN.scooters) - asked;
+    const again = left > 0 ? views * LIME_AGAIN.spanMs / left : LIME_AGAIN.maxMs;
+    const least = system.timeZone && limeNight(system.timeZone, now) ? LIME_AGAIN.nightMs : LIME_AGAIN.minMs;
+    return Math.max(room, view.startedAt! + Math.min(LIME_AGAIN.maxMs, Math.max(least, again)));
   }
   /**
    * A view of a group, through its own account, or for a group someone is looking at, through the account
@@ -660,22 +761,52 @@ export class LimeAccountPool {
    * November 2026 a Lime group someone opened started in 0.8 seconds (median) and showed its first scooters
    * 32 seconds later, though Lime answers a view in half a second. An idle sweep keeps to its account, as
    * does a group whose account cools down: its call fails there, as before.
+   *
+   * It borrows a turn of the minute, which is our own pace, never of the hour, which is Lime's limit: once its
+   * account's hour is spent, those borrowed counted, a sweep under way ends on its own account, and no other starts
+   * (startsAt). The lender keeps LIME_LENDER_KEEPS of its own hour.
    */
   private pins(home: string, bounds: MapBounds, bikes: boolean): Promise<unknown> {
     const own = this.clients.get(home)!;
-    if (this.clients.size < 2 || !currentCollection()?.urgent() || !own.ready()) return this.call(home, bounds, false, bikes);
-    let lender: string | undefined, soonest = own.urgentStartAt(), asked = 0;
+    if (this.clients.size < 2 || !currentCollection()?.urgent() || !own.ready() || this.hour(home).length >= LIME_HOUR.requests) {
+      return this.call(home, bounds, false, bikes);
+    }
+    let lender: string | undefined, soonest = own.urgentStartAt(), least = Infinity;
     for (const [id, client] of this.clients) {
       if (id === home || !client.ready()) continue;
       const at = client.urgentStartAt();
-      if (at > soonest || (at === soonest && (lender === undefined || client.asked() >= asked))) continue;
-      lender = id; soonest = at; asked = client.asked();
+      if (at > soonest || (at === soonest && lender === undefined)) continue;
+      const asked = this.hour(id).length + this.underWay(id);
+      if (asked >= LIME_HOUR.requests - LIME_LENDER_KEEPS || (at === soonest && asked >= least)) continue;
+      lender = id; soonest = at; least = asked;
     }
     if (lender === undefined) return this.call(home, bounds, false, bikes);
+    this.borrowed.get(home)!.push(this.now());
     return this.call(lender, bounds, true, bikes);
   }
   private call(id: string, bounds: MapBounds, lent: boolean, bikes: boolean): Promise<unknown> {
     return this.clients.get(id)!.pins(bounds, lent, bikes).catch(error => { throw new LimeAccountError(error, id, lent); });
+  }
+  /** Each account's calls of the last hour, saved beside the plans for the cache that takes over (restore). */
+  saved(): LimeHours {
+    const seconds = (times: readonly number[]) => times.map(at => Math.round(at / 1000));
+    return { hours: Object.fromEntries(this.accounts.map(({ id }) => {
+      this.hour(id);
+      return [id, { asked: seconds(this.clients.get(id)!.history()), borrowed: seconds(this.borrowed.get(id)!) }];
+    })) };
+  }
+  /** Counts the calls the cache before this one made in the last hour (saved, read from its file). */
+  restore(saved: unknown): void {
+    const hours = object(object(saved)?.hours), now = this.now();
+    if (!hours) return;
+    const times = (value: unknown) => (Array.isArray(value) ? value : []).filter(positive).map(at => at * 1000)
+      .filter(at => at <= now && at > now - LIME_HOUR.ms).slice(-LIME_HOUR.requests).sort((a, b) => a - b);
+    for (const { id } of this.accounts) {
+      const hour = object(hours[id]);
+      if (!hour) continue;
+      this.clients.get(id)!.remember(times(hour.asked));
+      this.borrowed.set(id, [...times(hour.borrowed), ...this.borrowed.get(id)!]);
+    }
   }
   accountFor(feedId: string): LimeAccount {
     // Rendezvous hashing keeps assignments stable when the manifest is reordered, and moves
@@ -688,8 +819,16 @@ export class LimeAccountPool {
     return chosen;
   }
   /** The group's scooters, and its e-bikes with `bikes` (LimeMapCollector.collect). */
-  collect(system: RegionalScooterSystem, bikes = false): Promise<SourceVehicles> {
-    return this.collectors.get(this.accountFor(system.id).id)!.collect(system, bikes);
+  async collect(system: RegionalScooterSystem, bikes = false): Promise<SourceVehicles> {
+    const id = this.accountFor(system.id).id, sweeps = this.sweeping.get(id)!;
+    const sweep = { left: this.views(system, bikes) };
+    sweeps.add(sweep);
+    try {
+      return await new LimeMapCollector({ pins: (bounds, withBikes) => {
+        sweep.left = Math.max(0, sweep.left - 1);
+        return this.pins(id, bounds, withBikes);
+      } }, undefined, this.plans).collect(system, bikes);
+    } finally { sweeps.delete(sweep); }
   }
 }
 
@@ -698,6 +837,12 @@ const pool = () => productionPool ??= new LimeAccountPool(readLimeAccounts(), { 
 export const limeAccountRequests = () => productionPool?.requests ?? [];
 /** The calls the address's budget held though their account had a turn, and how long in all (PaceGate.held). */
 export const limeAddressHeld = () => productionPool?.gate.held ?? { requests: 0, ms: 0 };
+/** The accounts' calls of the last hour, which the cache saves and takes back after a restart (LimeAccountPool.restore). */
+export const limeHours = {
+  saved: (): Partial<LimeHours> => productionPool?.saved() ?? {},
+  // Read before the feeds are defined, so before anything asked for the accounts.
+  restore: (saved: unknown) => { if (object(saved)?.hours) pool().restore(saved); },
+};
 export const collectLimeRegion = (system: RegionalScooterSystem) => pool().collect(system);
 /**
  * When a Lime group's idle sweeps fall (daytimeSweeps). Its interval is three whole days, so a night's count
@@ -706,6 +851,12 @@ export const collectLimeRegion = (system: RegionalScooterSystem) => pool().colle
  * scooters in Raleigh's and Cincinnati's night bans, and Knoxville's map is empty at night without one.
  */
 export const limeDaytime = (feedId: string, timeZone: string, now = Date.now()) => daytimeSweeps(feedId, timeZone, LIME_IDLE_INTERVAL_MS, now);
+
+/** Whether it is between 22:00 and 06:00 there: few look, and a group someone does look at is read again every two minutes. */
+export function limeNight(timeZone: string, now: number): boolean {
+  const { minutes } = localClock(now, timeZone);
+  return minutes >= 22 * 60 || minutes < 6 * 60;
+}
 
 /**
  * The Lime groups' feeds, each swept by its account, for its e-bikes too while someone views it with bikes (`bikeViews`,
@@ -718,8 +869,11 @@ export function withLimeAppCollectors(feeds: CollectableScooterFeed[], systems: 
     const s = regions.get(feed.id.slice(feed.id.indexOf(':') + 1));
     if (!s) return feed;
     const selected = accounts ?? pool();
-    return { ...feed, idleIntervalMs: LIME_IDLE_INTERVAL_MS, watchMs: LIME_WATCH_MS, paced: true, keepsIdleTurns: true,
+    const withBikes = (now: number) => s.bikesOnly === true || bikeViews.wanted(feed.id, now);
+    const standby = standbyNationalFeed(feed.id) !== undefined;
+    return { ...feed, idleIntervalMs: LIME_IDLE_INTERVAL_MS, idleGraceMs: LIME_IDLE_GRACE_MS, watchMs: LIME_WATCH_MS, paced: true, keepsIdleTurns: true,
       ...s.timeZone ? limeDaytime(feed.id, s.timeZone) : {},
-      concurrencyKey: `lime-account:${selected.accountFor(s.id).id}`, collect: () => selected.collect(s, s.bikesOnly === true || bikeViews.wanted(feed.id, Date.now())) };
+      startsAt: (now: number, view: CollectionView) => selected.startsAt(s, withBikes(now), now, { ...view, standby, idleMs: standby ? LIME_STANDBY_INTERVAL_MS : LIME_IDLE_INTERVAL_MS }),
+      concurrencyKey: `lime-account:${selected.accountFor(s.id).id}`, collect: () => selected.collect(s, withBikes(Date.now())) };
   });
 }

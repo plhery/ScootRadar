@@ -8,7 +8,7 @@ import { parseScooterAgent, parseScooterClient, parseScooterPassCheck, parseScoo
 import { scooterView } from '../src/lib/scooterView';
 import { parseScooterQuery, scooterAnswerZoom } from '../src/lib/scooterQuery';
 import { shouldClusterAtZoom } from '../src/lib/clustering';
-import { answerKeepUntil, backInPause, bikesRunInPause, collectsSlowly, demandedFeeds, feedsForQuery, lacksKinds, querySnapshot, showsPositions, VEHICLE_MAX_AGE_MS,
+import { answerKeepUntil, backInPause, bikesRunInPause, collectsSlowly, demandedFeeds, feedsForQuery, hasLastPositions, lacksKinds, querySnapshot, showsPositions, VEHICLE_MAX_AGE_MS,
   type FeedSnapshot, type MobilitySnapshot } from '../src/lib/scooterSnapshots';
 import { wantsBikes } from '../src/lib/vehicleKinds';
 import { ScooterFeedsUnavailableError } from '../src/lib/scooterFeeds';
@@ -39,6 +39,8 @@ export interface FeedRefresher {
   demand(ids: string[], now: number, focus?: MapBounds, wide?: boolean, lacking?: ReadonlySet<string>): string[];
   /** A collection a request asked for is queued or under way. */
   refreshing(id: string): boolean;
+  /** Of those queued, one that waits for its client's requests, for minutes maybe, not for a slot (FeedScheduler.held). */
+  held?(id: string): boolean;
   /**
    * Resolves with true once the feeds' collections have finished, or the first of them with `first`,
    * or with false after timeoutMs.
@@ -333,9 +335,18 @@ export function createSnapshotServer(options: ServerOptions) {
       if (wantsBikes(parsed.query.vehicleKinds)) options.bikeViews?.want(demanded, now);
       const lacking = new Set(watched.filter(feed => lacksKinds(feed, parsed.query.vehicleKinds)).map(feed => feed.id));
       const started = new Set(refresher.demand([...demanded], now, parsed.query.bounds, zoom !== null && shouldClusterAtZoom(zoom), lacking));
+      // A Lime group whose account has spent the calls of its hour is collected minutes later (LimeAccountPool.startsAt).
+      // Until then the map shows what the cache has of it, faded with its age once too old to show live, as it does of a
+      // feed left idle, and is not told that it is on its way, which would have it ask again every 3 seconds. One
+      // with nothing to show at all is on its way all the same, but no answer waits for it.
+      const held = (feed: FeedSnapshot) => refresher.held?.(feed.id) === true;
+      const stands = (feed: FeedSnapshot) => held(feed) && hasLastPositions(feed, now, lacking.has(feed.id), options.lastSeenMaxAgeMs?.(feed.id));
       // How long the visitor waits for each refresh: the first request asking times it (metrics.ts).
       for (const feed of watched) {
-        if (refresher.refreshing(feed.id)) options.metrics?.recordRefreshAsked(feed, isAppMapFeed(feed), !showsPositions(feed, now), now);
+        if (feed.provider === 'lime' && isAppMapFeed(feed) && !feed.skipped && !snapshotPaused(feed, now)) {
+          options.metrics?.recordLimeGroupView(feed, held(feed), now, options.lastSeenMaxAgeMs?.(feed.id));
+        }
+        if (refresher.refreshing(feed.id) && !(showsPositions(feed, now) && stands(feed))) options.metrics?.recordRefreshAsked(feed, isAppMapFeed(feed), !showsPositions(feed, now), now);
       }
       // Lime's rider-map accounts are shared by every visitor: how many of their refreshes each one sets off.
       options.metrics?.recordLimeWakes(key,
@@ -347,7 +358,7 @@ export function createSnapshotServer(options: ServerOptions) {
       // on the next request, and is waited for from then on (backInPause). One that rents bikes on is, by a
       // request for them (bikesRunInPause).
       const quick = watched.filter(feed => !feed.failed && (!showsPositions(feed, now) || lacking.has(feed.id)) && !collectsSlowly(feed) &&
-        (!snapshotPaused(feed, now) || backInPause(feed) || (wantsBikes(parsed.query.vehicleKinds) && bikesRunInPause(feed))) && refresher.refreshing(feed.id)).map(feed => feed.id);
+        (!snapshotPaused(feed, now) || backInPause(feed) || (wantsBikes(parsed.query.vehicleKinds) && bikesRunInPause(feed))) && refresher.refreshing(feed.id) && !held(feed)).map(feed => feed.id);
       if (quick.length) {
         const coldWaitMs = options.coldWaitMs ?? COLD_WAIT_MS;
         const came = await refresher.wait(quick, coldWaitMs, true);
@@ -355,7 +366,9 @@ export function createSnapshotServer(options: ServerOptions) {
         options.metrics?.recordWait(came);
         snapshot = options.snapshot() ?? snapshot;
       }
-      refreshing = new Set(watched.filter(feed => refresher.refreshing(feed.id)).map(feed => feed.id));
+      const standing = new Set(watched.filter(stands).map(feed => feed.id));
+      for (const feed of watched) if (standing.has(feed.id) && !showsPositions(feed, now)) idleInView.add(feed.id);
+      refreshing = new Set(watched.filter(feed => refresher.refreshing(feed.id) && !standing.has(feed.id)).map(feed => feed.id));
       comingSoon = new Set(quick.filter(id => refreshing!.has(id)));
     }
     const rydeViews = options.rydeViews?.read(inView, parsed.query.bounds, watches, Date.now(), viewer);

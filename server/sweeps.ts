@@ -79,7 +79,8 @@ export interface PaceSpan {
   opening?: number;
   /**
    * How many count as started before the client did, evenly over the span up to its last minute, for a client that does
-   * not know what the one it replaces sent (`remember`): it keeps the old spacing through its first minute too.
+   * not know what the one it replaces sent, until it is told (`remember`): it keeps the old spacing through its first
+   * minute too.
    */
   spent?: number;
 }
@@ -177,6 +178,8 @@ export class Pacer {
   private readonly waiting: { urgent: boolean; rank: number; began: number; go: () => void; gatedFrom?: number }[] = [];
   /** When each collection first asked for a turn, here or of the pacers it shares them with (PaceOptions.firstAsked). */
   private readonly began: WeakMap<CollectionScope, number>;
+  /** The starts before this are PaceSpan.spent's, counted until `remember` tells the real ones. */
+  private assumedBefore = -Infinity;
   /** The turns given in a row to collections someone is looking at while an idle sweep waited. */
   private urgentTurns = 0;
   private timer?: ReturnType<typeof setTimeout>;
@@ -199,6 +202,7 @@ export class Pacer {
       for (let i = 0; i < count; i++) this.started.push(from - ms + i * (ms - PACE_WINDOW_MS) / count);
     }
     this.started.sort((a, b) => a - b);
+    if (spent.length) this.assumedBefore = from - PACE_WINDOW_MS;
     for (let i = 0; i < this.perWindow - (this.opening ?? 0); i++) this.started.push(from - PACE_WINDOW_MS + i * intervalMs);
   }
 
@@ -208,18 +212,14 @@ export class Pacer {
     return [...this.started];
   }
 
-  /** How many of its requests of the longest span count now. */
-  asked(): number {
-    this.forget(this.now());
-    return this.started.length;
-  }
-
   /**
    * Counts requests made before it started, by the client it replaces, against its budgets: an idle
-   * sweep's spacing too, as if the last of them had been one.
+   * sweep's spacing too, as if the last of them had been one. They take the place of those it assumed (PaceSpan.spent).
    */
   remember(starts: readonly number[]): void {
     const now = this.now();
+    while (this.started.length && this.started[0] < this.assumedBefore) this.started.shift();
+    this.assumedBefore = -Infinity;
     const known = starts.filter(at => Number.isFinite(at) && at <= now && at > now - this.keepMs);
     if (!known.length || this.perWindow === Infinity) return;
     this.started.push(...known);

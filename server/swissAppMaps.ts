@@ -10,6 +10,8 @@ import type { Vehicle } from '../src/lib/types';
 import { collectBoltRegion } from './boltApp';
 import { collectDottRegion } from './dottApp';
 import { reportError } from './errorReporting';
+import type { CollectionView } from './feedScheduler';
+import { LIME_STANDBY_INTERVAL_MS } from './limeAreas';
 import { nearestFirst, SweepProgress } from './sweeps';
 import { collectVoiRegion } from './voiApp';
 
@@ -247,8 +249,11 @@ export function withSwissAppMaps(feeds: CollectableScooterFeed[],
 export const readsSwissAppMap = (feed: Pick<CollectableScooterFeed, 'id' | 'source'>) =>
   feed.source === 'national' && SWISS_APP_MAPS.has(feed.id.slice(feed.id.indexOf(':') + 1));
 
-/** How often a standby group nobody looks at is read while it serves its town: Lime's three days are too long for a town's only source. */
-export const LIME_STANDBY_INTERVAL_MS = 30 * 60_000;
+/**
+ * How long past its interval (LIME_STANDBY_INTERVAL_MS) a standby group nobody looks at may wait for its account's hour,
+ * behind every other group's, before it is told as stopped.
+ */
+export const LIME_STANDBY_GRACE_MS = 2 * 60 * 60_000;
 
 /** Whether a national feed has scooters to show. A feed that stops or freezes passes the age limit, one that was dropped has no record. */
 const nationalServes = (record: FeedSnapshot | undefined, now: number) =>
@@ -262,7 +267,7 @@ const STANDBY_LAPSE_MARGIN_MS = 1_000;
  * rental links where the rider map gives none: while one serves, its market's groups are skipped
  * without asking Lime, so they spend none of its accounts' 36 requests a minute. Once it has served
  * nothing for 15 minutes they are read as any Lime market, and a view wakes the groups it shows. The
- * 126 local views of the three, every 30 minutes, are about 4 requests a minute.
+ * 126 local views of the three, every hour, are about 2 requests a minute.
  *
  * A group that skipped looks again as the national positions pass that age (dueBy), not at its next half
  * hour: on 27 November 2026 sharedmobility.ch's Lime Basel stopped at 14:23:40 UTC, and the groups, the last
@@ -274,12 +279,15 @@ export function withLimeStandby(feeds: CollectableScooterFeed[], recordOf: (id: 
   return feeds.map(feed => {
     const national = standbyNationalFeed(feed.id);
     if (!national) return feed;
-    return { ...feed, idleIntervalMs: LIME_STANDBY_INTERVAL_MS,
+    const skips = () => nationalServes(recordOf(national), now());
+    return { ...feed, idleIntervalMs: LIME_STANDBY_INTERVAL_MS, idleGraceMs: LIME_STANDBY_GRACE_MS,
+      // A skip asks Lime nothing, so it waits for no account's hour.
+      ...(feed.startsAt ? { startsAt: (at: number, view: CollectionView) => skips() ? at : feed.startsAt!(at, view) } : {}),
       dueBy: () => {
         const record = recordOf(national);
         return record && nationalServes(record, now()) ? record.observedAt + VEHICLE_MAX_AGE_MS + STANDBY_LAPSE_MARGIN_MS : undefined;
       },
-      collect: async () => nationalServes(recordOf(national), now()) ? { vehicles: [], stale: false, skipped: true } : feed.collect() };
+      collect: async () => skips() ? { vehicles: [], stale: false, skipped: true } : feed.collect() };
   });
 }
 

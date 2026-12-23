@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { FeedScheduler, idPhase, restoredFrom, type CollectionAttention, type CollectionReason, type SavedCollection, type SchedulerOptions } from './feedScheduler';
+import { FeedScheduler, idPhase, restoredFrom, type CollectionAttention, type CollectionReason, type CollectionView, type SavedCollection, type SchedulerOptions } from './feedScheduler';
 
-interface Feed { id: string; host: string; fast?: boolean; paced?: boolean; concurrencyKey?: string; keepsIdleTurns?: boolean; watchMs?: number; activeIntervalMs?: number; wideIntervalMs?: number; idleIntervalMs?: number; idleGraceMs?: number; idlePhase?: number; nightEnds?: (time: number) => number | undefined; idleSooner?: () => { intervalMs: number; phase: number } | undefined; dueBy?: (time: number) => number | undefined }
+interface Feed { id: string; host: string; fast?: boolean; paced?: boolean; concurrencyKey?: string; keepsIdleTurns?: boolean; watchMs?: number; activeIntervalMs?: number; wideIntervalMs?: number; idleIntervalMs?: number; idleGraceMs?: number; idlePhase?: number; nightEnds?: (time: number) => number | undefined; idleSooner?: () => { intervalMs: number; phase: number } | undefined; dueBy?: (time: number) => number | undefined; startsAt?: (now: number, view: CollectionView) => number }
 const MINUTE = 60_000;
 // A whole number of idle intervals, so a phase of 0 falls on it.
 const T0 = 1_800_000_000_000;
@@ -989,5 +989,55 @@ it('looks for late feeds only once one can be late, not through every feed at ea
     await vi.advanceTimersByTimeAsync(0);
     expect(calls.map(call => call.id)).toEqual(['feed-42']);
     expect(looked).toBeLessThan(100);
+  } finally { scheduler.stop(); }
+});
+
+it('holds a feed until its client can make its requests, without a slot, and lets the others of its host go meanwhile', async () => {
+  // Two Lime groups of an account, whose hour lets the first start three minutes on.
+  const views: CollectionView[] = [];
+  const startsAt = (_now: number, view: CollectionView) => { views.push(view); return T0 + 3 * MINUTE; };
+  const lime = { host: 'lime', paced: true, concurrencyKey: 'account', idleIntervalMs: 72 * 60 * MINUTE, watchMs: 1.5 * MINUTE };
+  const { scheduler, times } = schedule([{ ...lime, id: 'held', startsAt }, { ...lime, id: 'second' }, { ...lime, id: 'third' }],
+    { lastCollectedAt: () => T0 - 5 * MINUTE });
+  try {
+    await vi.advanceTimersByTimeAsync(0);
+    expect(times('held')).toEqual([]);
+    scheduler.demand(['held', 'second', 'third'], Date.now());
+    await vi.advanceTimersByTimeAsync(0);
+    expect(times('second')).toEqual([0]);
+    expect(times('third')).toEqual([0]);
+    expect(scheduler.refreshing('held')).toBe(true);
+    expect(scheduler.held('held')).toBe(true);
+    expect(scheduler.held('second')).toBe(false);
+    expect(views.at(-1)).toEqual({ startedAt: T0 - 5 * MINUTE, looked: true, shown: true });
+    await vi.advanceTimersByTimeAsync(MINUTE);
+    scheduler.demand(['held'], Date.now());
+    await vi.advanceTimersByTimeAsync(MINUTE);
+    scheduler.demand(['held'], Date.now());
+    await vi.advanceTimersByTimeAsync(MINUTE);
+    expect(times('held')).toEqual([3]);
+    expect(scheduler.held('held')).toBe(false);
+  } finally { scheduler.stop(); }
+});
+
+it('tells a feed\'s client whether someone looks at it and whether all they ask for shows', async () => {
+  const views: CollectionView[] = [];
+  const startsAt = (now: number, view: CollectionView) => { views.push(view); return now + 10 * MINUTE; };
+  const lime = { id: 'group', host: 'lime', paced: true, idleIntervalMs: 72 * 60 * MINUTE, wideIntervalMs: 10 * MINUTE, watchMs: 1.5 * MINUTE, startsAt };
+  let shows = true;
+  const { scheduler } = schedule([lime], { lastCollectedAt: () => T0 - 20 * MINUTE, showsPositions: () => shows });
+  try {
+    await vi.advanceTimersByTimeAsync(0);
+    const seen = (act: () => void) => { views.length = 0; act(); return views[0]; };
+    // A view too wide to show single scooters looks at it too.
+    expect(seen(() => scheduler.demand(['group'], Date.now(), undefined, true))).toMatchObject({ looked: true, shown: true });
+    // Its scooters show, but not the bikes a request asks for.
+    expect(seen(() => scheduler.demand(['group'], Date.now(), undefined, false, new Set(['group'])))).toMatchObject({ looked: true, shown: false });
+    await vi.advanceTimersByTimeAsync(2 * MINUTE);
+    // Nobody looks at it any more, and it waits as an idle feed.
+    expect(scheduler.refreshing('group')).toBe(false);
+    expect(scheduler.held('group')).toBe(false);
+    shows = false;
+    expect(seen(() => scheduler.demand(['group'], Date.now()))).toMatchObject({ looked: true, shown: false });
   } finally { scheduler.stop(); }
 });

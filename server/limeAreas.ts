@@ -19,11 +19,20 @@ export const LIME_IDLE_INTERVAL_MS = 72 * 60 * 60_000;
  */
 export const LIME_ROUTINE_EVERY = 3;
 /**
- * How long a request keeps a Lime group watched: three minutes, not the cache's ten. The map asks
- * again every minute while it is open, so a view keeps its groups; a group panned past is collected
- * every minute for three minutes, not ten, on the 36 requests a minute every Lime town shares.
+ * How long a request keeps a Lime group watched: a minute and a half, not the cache's ten. The map asks
+ * again every minute while it is open, so a view keeps its groups; one panned past or closed is read once
+ * more, for nobody. Until 23 December 2026 it was three minutes, and each view was read twice more after
+ * its visitor had left: about 6,400 of the 44,000 calls of 22 December, on accounts Lime lets ask 240
+ * times an hour (docs/lime-app-map.md, "An account's hour").
  */
-export const LIME_WATCH_MS = 3 * 60_000;
+export const LIME_WATCH_MS = 90_000;
+/**
+ * How often a standby group nobody looks at is read while it serves its town: Lime's three days are too long for a
+ * town's only source, and a view has it read at once. Every half hour until 23 December 2026, when the accounts of
+ * Zürich's, Basel's and Uster's groups were found to spend their hour (LIME_HOUR in limeApp.ts) on evenings without
+ * the national feeds.
+ */
+export const LIME_STANDBY_INTERVAL_MS = 60 * 60_000;
 export { LIME_TILE_GROUP_SIZE, limeGridGroups } from '../src/lib/limeGrid';
 
 export type LimeArea = [number, number][];

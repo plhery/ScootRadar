@@ -196,9 +196,21 @@ those not from sharedmobility.ch (see [Empty feeds](#empty-feeds)):
   Per hour: `sum by (account) (increase(scootradar_lime_account_throttled_total[1h]))`.
 - `scootradar_lime_account_bike_requests_total{account}`: of an account's status requests,
   those that asked for e-bikes beside scooters, for a group someone viewed with Bikes or
-  Both within three minutes (`LimeBikeViews` in `server/limeApp.ts`); the others asked for
+  Both within a minute and a half (`LimeBikeViews` in `server/limeApp.ts`); the others asked for
   scooters alone. Since the evening of 30 November 2026 (docs/bikes-beta.md, "Lime's bikes
   on demand").
+- `scootradar_lime_group_views_total{shown,held,market}`: the Lime rider-map groups requests
+  for scooters looked at, one a group and request, by how old the positions shown were:
+  `1m`, `2m`, `5m` and `15m` live, `3h` and `3d` faded where they were last seen, `none`
+  when the map had nothing of it. `held="yes"` when its next collection waited for its
+  account's hour (240 calls, docs/lime-app-map.md, "An account's hour"), `market="swiss"`
+  for Zürich's, Basel's and Uster's standby groups while their national feed serves
+  nothing. A group in its seasonal pause, and a standby one stood down, do not count. Since
+  23 December 2026. What riders missed over a day:
+  `sum by (market, shown) (increase(scootradar_lime_group_views_total[1d]))`.
+- `scootradar_lime_parent_reads_total` and `scootradar_lime_parent_only_vehicles_total`: the
+  Lime map views read again after the views they were split into, and the vehicles those
+  reads alone listed. Were they 0 for long, the reads could go. Since 23 December 2026.
 - `scootradar_lime_address_held_total` and `scootradar_lime_address_held_seconds_total`:
   the Lime calls held for the fifty in any ten seconds all accounts share from the
   cache's one address (`PaceGate` in `server/sweeps.ts`), though their own account had
@@ -466,7 +478,7 @@ looks:
   Kloten and Sion and its standby for Zürich, Basel and Uster.
 - **Standby**: those three towns' Lime groups ask Lime for nothing while the town's national feed
   serves, and show as `skipped` in `/feeds`. Once it has shown no scooter for 15 minutes they are
-  read as Lime's other groups, except every 30 minutes rather than every three days, until it is
+  read as Lime's other groups, except every hour rather than every three days, until it is
   back (`withLimeStandby` in `server/swissAppMaps.ts`).
 - **Watched**: a map request covering a feed keeps it on the minute for 10 minutes. If
   its last collection is over a minute old, the request starts one at once.
@@ -541,14 +553,15 @@ A slow feed's sweep can take minutes, so while one runs for a request:
   not looked yet, and `meta.lastSeenAt`; the apps draw them faded, count them nowhere,
   and keep asking every 3 seconds while they stand. They stand up to 3 hours old, or
   until the feed is due again while nobody looks for one collected less often: a day
-  and two hours for an app map collected once a day, Bird's and Spin's areas among them, three days and 10 minutes for Lime's groups (`lastSeenMaxAgeMs` in
+  and two hours for an app map collected once a day, Bird's and Spin's areas among them, three days and four hours for Lime's groups (`lastSeenMaxAgeMs` in
   `server/scooter-cache.ts`). Ryde's groups, due again after a day or three, say 3 hours
   in their definitions: a read of the view clears only its circle. The dock gives the day of the week of a time on
   another day. A feed quick to collect has none: it is waited for instead.
 
 A request collects again only the six Lime groups nearest the middle of its view,
-and keeps them watched for 3 minutes rather than `SCOOTER_WATCH_SECONDS`: every Lime
-town shares 36 requests a minute. The other groups in view stay idle; their old
+and keeps them watched for 90 seconds rather than `SCOOTER_WATCH_SECONDS`: every Lime
+town shares its account's 240 calls an hour, and is read again less often as they are spent
+([lime-app-map.md](lime-app-map.md), "An account's hour"). The other groups in view stay idle; their old
 positions stand faded the same way, outside the answer's state
 ([lime-app-map.md](lime-app-map.md)).
 
