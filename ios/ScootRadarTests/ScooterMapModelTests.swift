@@ -7995,6 +7995,32 @@ extension ScooterMapModelTests {
         XCTAssertEqual(model.enabledBikeProviders, all)
     }
 
+    /// With Both, an app is on for the kinds it has here: Bolt, whose bikes stay ticked though it rents none in Zürich,
+    /// showed as on with its scooters off, bays and zones too, and its chip switched it off once more.
+    func testWithBothAnAppIsOnOnlyForAKindItHasHere() async {
+        let api = StubScooterAPI(response: ScooterResponse(vehicles: zurichVehicles()))
+        let model = makeModel(api: api)
+        model.chooseVehicles(.both)
+        model.updateViewport(zurichRegion, zoom: 18, zoomLevel: 18)
+        let loaded = await waitUntil { await api.snapshot().calls >= 1 && model.lastUpdated != nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+        XCTAssertTrue(ScooterProviderCoverage.providers(in: model.viewport).contains(.bolt))
+        XCTAssertFalse(ScooterProviderCoverage.bikeProviders(in: model.viewport).contains(.bolt))
+
+        model.toggle(provider: .bolt, kind: .scooter)
+        XCTAssertTrue(model.enabledBikeProviders.contains(.bolt))
+        XCTAssertFalse(model.providersShown.contains(.bolt))
+        XCTAssertEqual(model.dockChips.first { $0.provider == .bolt }?.isEnabled, false)
+        // PubliBike rents both: with its bikes off its scooters keep it on, and the other way round.
+        model.toggle(provider: .publibike, kind: .bike)
+        XCTAssertTrue(model.providersShown.contains(.publibike))
+        model.toggle(provider: .publibike, kind: .bike)
+        model.toggle(provider: .publibike, kind: .scooter)
+        XCTAssertTrue(model.providersShown.contains(.publibike))
+        model.toggle(provider: .publibike, kind: .bike)
+        XCTAssertFalse(model.providersShown.contains(.publibike))
+    }
+
     /// The bike set starts as a copy of the scooter set where none is kept, and is kept from the first change of either;
     /// from then on each is its own. One the catalog adds later has its bikes on.
     func testTheBikeSetStartsAsACopyOfTheScooterSetAndIsKeptFromTheFirstChange() {

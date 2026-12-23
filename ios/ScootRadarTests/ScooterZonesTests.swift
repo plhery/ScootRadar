@@ -316,6 +316,30 @@ final class ScooterZonesModelTests: XCTestCase {
         XCTAssertEqual(operatorZones(model).map(\.id), ["lime:0"])
     }
 
+    /// With Both, an app the catalog does not list here, as Bird since it left Zürich, goes by what it has in view: with
+    /// its scooters off, its zones leave with the answer that has one of them, as its chip goes off.
+    func testTheZonesFollowTheAnswerThatShowsWhatAnAppHasHere() async {
+        let api = ZoneStubAPI()
+        let model = makeModel(api: api)
+        model.showsZones = true
+        model.chooseVehicles(.both)
+        model.toggle(provider: .bird, kind: .scooter)
+        model.updateViewport(zurich, zoom: 16)
+        let shown = await waitUntil { model.zoneState == .shown && model.lastUpdated != nil && !model.isLoading }
+        XCTAssertTrue(shown)
+        XCTAssertEqual(operatorZones(model).map(\.id), ["lime:0", "bird:0"])
+
+        await api.setVehicles([Scooter(
+            provider: "bird", latitude: 47.3769, longitude: 8.5417, battery: 80, rangeMeters: nil, vehicleID: "bird-1",
+            deepLink: nil, rentalURIs: nil, distanceMeters: 0
+        )])
+        model.refresh()
+        let answered = await waitUntil { model.visibleProviderCounts[.bird] == 1 }
+        XCTAssertTrue(answered)
+        XCTAssertFalse(model.providersShown.contains(.bird))
+        XCTAssertEqual(operatorZones(model).map(\.id), ["lime:0"])
+    }
+
     func testZonesAreNotAskedForFurtherOutThanZoom14AndComeBackWithoutAskingAgain() async throws {
         let api = ZoneStubAPI()
         let model = makeModel(api: api)
@@ -1018,8 +1042,12 @@ private actor ZoneStubAPI: ScooterAPIClient {
     func scooters(bounds: GeoBounds, zoom: Int, minimumRange: Int, vehicles: ScooterVehicleChoice) async throws -> ScooterResponse {
         scooterRequests += 1
         if let scooterFailure { throw scooterFailure }
-        return ScooterResponse(vehicles: [])
+        return ScooterResponse(vehicles: self.vehicles)
     }
+
+    private var vehicles: [Scooter] = []
+
+    func setVehicles(_ vehicles: [Scooter]) { self.vehicles = vehicles }
 
     private(set) var cityFilesAsked = 0
 

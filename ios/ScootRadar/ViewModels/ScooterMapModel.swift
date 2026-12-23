@@ -248,13 +248,24 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     var providerSelection: [Set<ScooterProvider>] { [enabledProviders, enabledBikeProviders] }
 
     /// The providers with something shown of the vehicles chosen: the scooter set's with Scooters, the bike set's with
-    /// Bikes, and with Both those either has on. Their zones and parking spots are drawn, and the dock's chips and the
-    /// panel's rows show as on.
+    /// Bikes, and with Both those on for a kind they have here, by what they rent rather than by the count of the
+    /// minute: Bolt, which rents no bikes in Zürich, is off there once its scooters are. One that rents both here, or
+    /// neither, is on in either set. Their zones and parking spots are drawn, and the dock's chips and the panel's rows
+    /// show as on (providersOn in src/lib/providerKinds.ts).
     var providersShown: Set<ScooterProvider> {
         switch vehicleChoice {
-        case .scooters: enabledProviders
-        case .bikes: enabledBikeProviders
-        case .both: enabledProviders.union(enabledBikeProviders)
+        case .scooters: return enabledProviders
+        case .bikes: return enabledBikeProviders
+        case .both:
+            guard enabledProviders != enabledBikeProviders else { return enabledProviders }
+            let renting = Set(ScooterProviderCoverage.providers(in: viewport))
+            let rentingBikes = Set(ScooterProviderCoverage.bikeProviders(in: viewport))
+            return enabledProviders.union(enabledBikeProviders).filter { provider in
+                let bikesInView = visibleBikeProviderCounts[provider, default: 0]
+                let hasScooters = renting.contains(provider) || visibleProviderCounts[provider, default: 0] > bikesInView
+                let hasBikes = rentingBikes.contains(provider) || bikesInView > 0
+                return hasScooters == hasBikes || enabledProviders(of: hasScooters ? .scooter : .bike).contains(provider)
+            }
         }
     }
 
@@ -2722,6 +2733,8 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
                 rebuildMapClusters()
                 rebuildMapLastSeen()
                 rebuildVisibleCounts()
+                // With Both, an app is on for the kinds it has here, those in view among them (providersShown).
+                if vehicleChoice == .both { rebuildMapZones() }
                 distanceOrigin = fetchOrigin
                 lastUpdated = observedAt
                 lastSeenReports = response.lastSeenStatuses(receivedAt: receivedAt)
@@ -3781,7 +3794,7 @@ extension ScooterMapModel {
     /// Like the scooters: only the zones of the providers switched on, and
     /// none further out than zoom 14; and the cities' rules and zones over the map.
     fileprivate func rebuildMapZones() {
-        // The set of the vehicles chosen, and with Both either set (providersShown).
+        // The set of the vehicles chosen, and with Both that of a kind each has here (providersShown).
         let providers = providersShown
         let shown = zoneState == .off || zoneState == .zoomIn ? [] : (zoneAnswer?.zones ?? []).filter { zone in
             ScooterProvider(rawValue: zone.provider).map { providers.contains($0) } ?? false
