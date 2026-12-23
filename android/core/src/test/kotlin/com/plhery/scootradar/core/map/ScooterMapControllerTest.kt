@@ -2641,6 +2641,26 @@ class ScooterMapControllerTest {
         )
     }
 
+    /** A minimum range left from the autumn said "No scooters match your filters here" where there are none. */
+    @Test
+    fun aRangeLeftFromTheAutumnDoesNotHideThatTheTownIsOffSeason() = runTest {
+        val clock = TestClock()
+        clock.now = date("2027-01-20T12:00:00Z")
+        val meta = ScooterResponseMetadata(
+            partial = false, failedSources = emptyList(), generatedAt = iso(clock.now),
+            refreshAfterSeconds = 60, expiresAt = iso(clock.now.addingTimeInterval(300.0)), mode = "clusters", zoom = 13,
+        )
+        val api = StubScooterAPI(ScooterResponse(vehicles = emptyList(), meta = meta))
+        val model = makeController(api, clock = clock)
+        model.setMinimumRange(5_000)
+        model.updateViewport(MapRegion(GeoPoint(59.2075, 9.6107), latitudeDelta = 0.05, longitudeDelta = 0.05), zoom = 13)
+        assertTrue(waitUntil { api.calls == 1 && model.lastUpdated.value != null && !model.isLoading.value })
+
+        val season = ScooterSeasonalPause.Active(city = "Skien", back = ScooterSeasonalPause.Return.Clear(from = "12-15"))
+        assertEquals(listOf(ScooterDockNotice.Season(season)), model.dockNotices)
+        assertTrue("${model.dock}", model.dock is ScooterDockContent.Summary)
+    }
+
     @Test
     fun clusteredRangeFilterCannotCountWhatItHides() = runTest {
         val cluster = ScooterCluster(

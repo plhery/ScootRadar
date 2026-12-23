@@ -513,8 +513,9 @@ sealed interface ScooterDockNotice {
          * A night ban first, as some operators keep listing their scooters through it, then the season,
          * providers down, truncation and parking. A pause until the streets are clear has no end to wait for:
          * it gives way once `scootersInView`, whatever the filters hide. So does a season its operators have
-         * closed: they say when it opens again. With Parking spots off in the Filters, the map shows no bays, and
-         * nothing is said of them, as on the website (dockModel.ts). [everyUnsupported] are the providers ScootRadar no
+         * closed (they say when it opens again), and one beside a town that has scooters, as those in view may be
+         * that town's. With Parking spots off in the Filters, the map shows no bays, and nothing is said of them, as
+         * on the website (dockModel.ts). [everyUnsupported] are the providers ScootRadar no
          * longer shows here where no other operates in view, named after those down, and [everyNotYet] the brands it
          * doesn't show here yet where no provider it shows operates in view, named after them, then [everyDeparted] the
          * providers gone from here where no provider it shows operates in view.
@@ -533,10 +534,7 @@ sealed interface ScooterDockNotice {
         ): List<ScooterDockNotice> {
             val notices = mutableListOf<ScooterDockNotice>()
             if (curfew != null) notices += Curfew(curfew)
-            if (season != null) {
-                val givesWay = scootersInView && season.back !is ScooterSeasonalPause.Return.Month
-                if (!givesWay) notices += Season(season)
-            }
+            if (season != null && !(scootersInView && season.givesWayToScooters)) notices += Season(season)
             if (health.downProviders.isNotEmpty()) {
                 notices += ProvidersDown(health.downProviders)
             } else if (health.hasUnknownFailures) {

@@ -2524,6 +2524,36 @@ class ScooterModelsTest {
         assertNull(ScooterSeasonalPause.back(emptyList(), on = january))
     }
 
+    /** Lørenskog said nothing of its break beside Oslo, and Ajax was told Pickering's. */
+    @Test
+    fun aSeasonalPauseIsToldByTheNearestTownNotByEveryBoxAroundThePoint() {
+        val december = at("2026-12-23T12:00:00Z")
+        val pause = ScooterSeasonalPause(from = "11-15", until = "03-15", timeZone = "Europe/Oslo")
+        fun town(name: String, latitude: Double, longitude: Double, reach: Double, pauses: List<ScooterSeasonalPause>) = ScooterCity(
+            id = "no:$name", name = name, countryCode = "NO", center = GeoPoint(latitude, longitude),
+            bounds = GeoBounds(south = latitude - reach, west = longitude - reach, north = latitude + reach, east = longitude + reach),
+            pauses = pauses,
+        )
+        val big = town("Big", 59.91, 10.75, 0.3, emptyList())
+        val small = town("Small", 59.93, 10.96, 0.05, listOf(pause))
+        val march = ScooterSeasonalPause.Return.Month(3)
+
+        // The big town has scooters, and its box holds the small one's centre.
+        for (among in listOf(listOf(big, small), listOf(small, big))) {
+            assertEquals(
+                ScooterSeasonalPause.Active(city = "Small", back = march, besideOpen = true),
+                ScooterSeasonalPause.active(at = small.center, on = december, among = among),
+            )
+            assertNull(ScooterSeasonalPause.active(at = big.center, on = december, among = among))
+        }
+        // Both off season: each town tells its own, whichever comes first.
+        val bigOff = big.copy(pauses = listOf(pause))
+        for (among in listOf(listOf(bigOff, small), listOf(small, bigOff))) {
+            assertEquals("Small", ScooterSeasonalPause.active(at = small.center, on = december, among = among)?.city)
+            assertEquals("Big", ScooterSeasonalPause.active(at = bigOff.center, on = december, among = among)?.city)
+        }
+    }
+
     @Test
     fun theDockSaysWhenTheScootersOfACityInItsPauseAreBack() {
         val montreal = GeoPoint(latitude = 45.5, longitude = -73.57)

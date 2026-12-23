@@ -329,6 +329,31 @@ class ScooterVehicleKindsControllerTest {
         assertEquals(bar(Both), model.searchBarState)
     }
 
+    /** With both kinds, a shared bike in view took the scooters' season line away. */
+    @Test
+    fun aBikeInViewDoesNotTakeTheScootersSeasonAway() = runTest {
+        val winter = TestClock()
+        winter.now = date("2027-03-20T12:00:00Z")
+        val skien = GeoPoint(59.2075, 9.6107)
+        val here = bike(id = "bike", provider = "nextbike", type = "bike", battery = null)
+            .copy(latitude = skien.latitude, longitude = skien.longitude)
+        val api = StubScooterAPI(answer(listOf(here), winter.now))
+        val model = makeController(api, clock = winter)
+        model.setVehicleKinds(Both)
+        model.updateViewport(MapRegion(skien, latitudeDelta = 0.01, longitudeDelta = 0.01), zoom = 16)
+        assertTrue(waitUntil { api.calls == 1 && model.lastUpdated.value != null && !model.isLoading.value })
+        assertEquals(1, model.visibleCount)
+        val season = ScooterSeasonalPause.Active(city = "Skien", back = ScooterSeasonalPause.Return.Clear(from = "12-15"))
+        assertEquals(listOf(ScooterDockNotice.Season(season)), model.dockNotices)
+
+        // A scooter in view: the streets are clear again.
+        val ryde = scooter(id = "ryde", provider = "ryde", latitude = skien.latitude, longitude = skien.longitude)
+        api.setResponse(answer(listOf(here, ryde), winter.now))
+        model.refresh()
+        assertTrue(waitUntil { api.calls == 2 && model.visibleCount == 2 && !model.isLoading.value })
+        assertEquals(emptyList<ScooterDockNotice>(), model.dockNotices)
+    }
+
     /** Night bans and seasonal pauses are scooter rules: nothing of them with Bikes alone, all of them with Both. */
     @Test
     fun bikesAloneHearNothingOfNightBansOrSeasons() = runTest {

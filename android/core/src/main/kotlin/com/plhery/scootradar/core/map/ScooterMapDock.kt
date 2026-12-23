@@ -351,7 +351,8 @@ val ScooterMapController.dockNotices: List<ScooterDockNotice>
             } else {
                 null
             },
-            scootersInView = unfilteredVisibleCount > 0,
+            // Bikes in view, with Both, say nothing of the scooters.
+            scootersInView = unfilteredScootersInView,
             health = providerHealth,
             metadata = responseMetadata,
             shownCount = representedVehicleCount,
@@ -908,6 +909,13 @@ private val ScooterMapController.hiddenByFilters: ScooterFilterSummary?
         val hiddenCount: Int? = if (isCountKnown) unfilteredVisibleCount else null
         // Filters that hide nothing are not the reason the map is empty.
         if (hiddenCount == 0) return null
+        // Nor, as far as can be told, is a range minimum in a town whose scooters are away for the season, which the dock
+        // says instead: none is known here whatever the apps switched off.
+        if (hiddenCount == null && visibleProviderCounts.value.values.sum() == 0 &&
+            dockNotices.any { it is ScooterDockNotice.Season }
+        ) {
+            return null
+        }
 
         var providers: List<ScooterProvider> = emptyList()
         if (!allProvidersSelected) {

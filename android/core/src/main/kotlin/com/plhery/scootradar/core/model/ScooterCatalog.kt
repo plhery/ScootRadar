@@ -93,7 +93,18 @@ data class ScooterSeasonalPause(
         data object SeasonOver : Return
     }
 
-    data class Active(val city: String, val back: Return)
+    data class Active(
+        val city: String,
+        val back: Return,
+        /** The box of a city that has scooters now holds the point too, as Oslo's does in Lørenskog. */
+        val besideOpen: Boolean = false,
+    ) {
+        /**
+         * Whether it gives way once scooters are in view: one with no end to wait for, whose operator may bring them back
+         * any day, and one beside a town that has scooters, whose they may be.
+         */
+        val givesWayToScooters: Boolean get() = besideOpen || back !is Return.Month
+    }
 
     /** Whether it ends on no set day. */
     private val openEnded: Boolean get() = until == "clear" || until == "spring"
@@ -154,9 +165,11 @@ data class ScooterSeasonalPause(
         }
 
         /**
-         * The city at that point whose scooters are away for the season. Null outside every city, or where
-         * one of the cities around the point has scooters now. `seasonOver` holds the feeds whose operator
-         * says their season is over.
+         * The city at that point, when its scooters are away for the season: of the cities whose bounds hold the point,
+         * the one whose centre is nearest, as the breaks of the answer are. Judged by every one of them, Lørenskog's
+         * season was not told in its centre, which Oslo's bounds hold too, and Ajax was told Pickering's. Null outside
+         * every city, where that one has scooters now, and in Switzerland, whose towns have no pauses
+         * (activeSeasonalPause on the web). `seasonOver` holds the feeds whose operator says their season is over.
          */
         fun active(
             at: GeoPoint,
@@ -164,15 +177,13 @@ data class ScooterSeasonalPause(
             among: List<ScooterCity> = ScooterCityCatalog.cities,
             seasonOver: Set<String> = emptySet(),
         ): Active? {
-            var found: Active? = null
-            for (city in among) {
-                if (!city.bounds.contains(at)) continue
-                val back = back(city.pauses, on)
-                    ?: (if (closedForSeason(city, on, seasonOver)) Return.SeasonOver else null)
-                    ?: return null
-                if (found == null) found = Active(city = city.name, back = back)
-            }
-            return found
+            val around = among.filter { it.bounds.contains(at) }
+            if (around.any { it.countryCode == "CH" }) return null
+            val nearest = around.minByOrNull { it.center.distance(to = at) } ?: return null
+            fun season(city: ScooterCity): Return? =
+                back(city.pauses, on) ?: if (closedForSeason(city, on, seasonOver)) Return.SeasonOver else null
+            val itsReturn = season(nearest) ?: return null
+            return Active(city = nearest.name, back = itsReturn, besideOpen = around.any { it.id != nearest.id && season(it) == null })
         }
 
         /**

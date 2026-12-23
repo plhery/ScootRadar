@@ -801,6 +801,10 @@ class ScooterMapController(
     internal var unfilteredVisibleProviders: Set<ScooterProvider> = emptySet()
         private set
 
+    /** Whether a scooter is in view, whatever the filters hide: the season's line gives way to one, not to a bike. */
+    internal var unfilteredScootersInView = false
+        private set
+
     init {
         if (debug) {
             // A screenshot's camera stays where it was set when the rider is located.
@@ -1962,6 +1966,8 @@ class ScooterMapController(
         // Before the counts, whose collectors read them (availableProviders).
         unfilteredVisibleCount = unfilteredCount
         unfilteredVisibleProviders = unfilteredProviders
+        // Every bike passes the range minimum, so all of them are counted.
+        unfilteredScootersInView = unfilteredCount > bikes.values.sum()
         _visibleScooterCount.value = count
         _visibleProviderCounts.value = providers
         _visibleBikeProviderCounts.value = bikes
