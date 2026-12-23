@@ -78,6 +78,14 @@ describe('Go Jet map completeness', () => {
     expect(() => jetMapTiles({ ...area, east: NaN })).toThrow('bounds');
   });
 
+  it('keeps the e-bikes apart from the scooters, and leaves out one it cannot read without losing the scooters', () => {
+    const vehicles = parseJetVehicles({ transports: [scooter(), scooter('S.EB', { type: 'ebike', battery_percent: 0.6 }),
+      scooter('ridden', { type: 'ebike', is_ride_active: true }), scooter('lost', { type: 'ebike', coordinates: null }),
+      scooter('odd', { type: 'ebike', battery_percent: 60 })] });
+    expect(vehicles.map(vehicle => [vehicle.vehicle_id, vehicle.vehicle_type, vehicle.battery]))
+      .toEqual([['jet:S.123', undefined, 75], ['jet:S.EB', 'ebike', 60]]);
+  });
+
   it('keeps stable scooter ids and charge, excludes other vehicles and active rides, and accepts a truly empty map', () => {
     expect(parseJetVehicles({ transports: [scooter(), scooter('empty', { battery_percent: null }),
       scooter('bike', { type: 'bike' }), scooter('rented', { is_ride_active: true })] }))

@@ -141,6 +141,10 @@ export function jetMapTiles(bounds: MapBounds): MapBounds[] {
 }
 
 type JetScooter = Vehicle & { vehicle_id: string };
+/**
+ * The map's scooters and, since bikes came in beta (docs/bikes-beta.md), its e-bikes, `vehicle_type` "ebike"; any other
+ * type stays out. A scooter that fails the checks refuses the answer, an e-bike is only left out itself.
+ */
 export function parseJetVehicles(payload: unknown): JetScooter[] {
   const data = object(payload);
   if (!data || data.code !== undefined || data.error !== undefined || (data.transports !== undefined && !Array.isArray(data.transports)) ||
@@ -152,18 +156,22 @@ export function parseJetVehicles(payload: unknown): JetScooter[] {
   for (const entry of (data.transports ?? []) as unknown[]) {
     const vehicle = object(entry);
     if (!vehicle || typeof vehicle.type !== 'string') throw new Error('Invalid JET transport');
-    if (vehicle.type !== 'scooter') continue;
+    const ebike = vehicle.type === 'ebike';
+    if (vehicle.type !== 'scooter' && !ebike) continue;
     const point = object(vehicle.coordinates);
     if (typeof vehicle.id !== 'string' || !/^[A-Za-z0-9._-]{1,128}$/.test(vehicle.id) ||
       typeof point?.lat !== 'number' || typeof point.lng !== 'number' ||
       !Number.isFinite(point.lat) || !Number.isFinite(point.lng) || Math.abs(point.lat) > 90 || Math.abs(point.lng) > 180 ||
       (vehicle.battery_percent != null && (typeof vehicle.battery_percent !== 'number' ||
         !Number.isFinite(vehicle.battery_percent) || vehicle.battery_percent < 0 || vehicle.battery_percent > 1)) ||
-      (vehicle.is_ride_active !== undefined && typeof vehicle.is_ride_active !== 'boolean')) throw new Error('Invalid JET scooter');
+      (vehicle.is_ride_active !== undefined && typeof vehicle.is_ride_active !== 'boolean')) {
+      if (ebike) continue;
+      throw new Error('Invalid JET scooter');
+    }
     if (vehicle.is_ride_active) continue;
     vehicles.push({ provider: 'jet', vehicle_id: `jet:${vehicle.id}`, lat: point.lat, lng: point.lng,
       battery: typeof vehicle.battery_percent === 'number' ? Math.round(vehicle.battery_percent * 100) : null,
-      range_m: null, deep_link: null, distance_m: null });
+      range_m: null, deep_link: null, distance_m: null, ...ebike && { vehicle_type: 'ebike' as const } });
   }
   return vehicles;
 }

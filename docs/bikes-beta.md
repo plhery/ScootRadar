@@ -59,7 +59,7 @@ Dott's and Voi's in Paris, then 16 more from Voi, Dott, Pony and Veo, from Nante
 (and since 1 December 2026 its zone in Dresden, read for its e-bikes alone, `bikesOnly`, in a town of Bolt's and RideMovi's
 scooters: docs/voi-app-map.md, "Dresden", and from 13 December 2026 its zone in København, 3,192 e-bikes, the same
 way: "Torino and København"),
-Bird, Beam, JET (free-floating), Whoosh, Swing, GCOO, Alpaca, Kickgoing and Atom, and Lime's, whose views ask for
+Bird, Beam, JET (free-floating; Go Jet's since 23 December 2026), Whoosh, Swing, GCOO, Alpaca, Kickgoing and Atom, and Lime's, whose views ask for
 its e-bikes beside its scooters in the same call since 30 November 2026, inside its scooter zones, since the evening of that
 day only for a group someone views with Bikes or Both, for three minutes after; and since the same day in Dresden, a region
 of its e-bikes alone, `bikesOnly` too, always swept for them, in a town of Bolt's and RideMovi's scooters, and in 13
@@ -229,8 +229,8 @@ The file was made on 22 December 2026 from the most bikes and the most scooters 
 Prometheus keeps (`scootradar_feed_bikes`, `scootradar_feed_vehicles`), and from three things those can't tell. Lime's
 e-bikes are read only where somebody looks for them, so its 107 towns that showed fewer than three were asked for them at
 their centre that evening, and those where a part of the answer was missing once more. The Swiss
-towns were counted from the cache's own answers. And JET's reader keeps scooters alone, while its map lists e-bikes in
-eleven towns: those are in `with`.
+towns were counted from the cache's own answers. And Go Jet's reader kept scooters alone until 23 December 2026, while its map
+listed e-bikes in eleven towns: those are in `with`.
 
 **Bring it up to date** when towns were added, and in spring, when the operators bring bikes back: save Prometheus's
 answers to `max_over_time(scootradar_feed_bikes{job="scootradar-cache"}[15d])` and the same of

@@ -21,6 +21,13 @@ available scooters** in 54 collection regions, with charge on every scooter:
 | Azerbaijan | 1 | 3,004 |
 | Georgia | 1 | 1,422 |
 
+Since 23 December 2026 the reader also keeps the map's e-bikes (`type` `ebike`,
+in the same answers, so no request more), as `vehicle_type` `"ebike"` with
+their charge, for the [bikes beta](bikes-beta.md): Go Jet rents them in
+Santiago, Temuco, Florianópolis, Maceió, Aracaju, Campo Grande, Praia Grande,
+Vila Velha and Ilhéus. An e-bike the reader cannot read is left out alone; a
+scooter it cannot read refuses the answer, as before.
+
 These are available vehicles at the time of the sweep, not fleet sizes.
 Examples include São Paulo (3,626), Santiago (3,028), Temuco (685),
 Monterrey–San Pedro (491), Almaty (4,552), Baku (3,004) and Batumi (1,422).
