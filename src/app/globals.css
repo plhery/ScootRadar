@@ -141,11 +141,15 @@ body {
   --danger-bg: rgba(255, 69, 58, 0.18);
   --blue-ink: #62b0ff;
   --focus-ring: rgba(64, 156, 255, 0.58);
-  /* Bird's and Swing's near-black disappears on dark glass: there it takes the colour of the text. */
+  /* A near-black brand disappears on dark glass and on the dark map: there it takes the colour of the text (theme.test.ts). */
   --provider-bird: #f2f2f7;
   --provider-bird-ink: #10131a;
   --provider-swing: #f2f2f7;
   --provider-swing-ink: #10131a;
+  --provider-jolt: #f2f2f7;
+  --provider-jolt-ink: #10131a;
+  --provider-check: #f2f2f7;
+  --provider-check-ink: #10131a;
 }
 /* ...or the system's while the settings say Automatic. The same declarations:
    src/app/theme.test.ts keeps the two blocks identical. */
@@ -198,11 +202,15 @@ body {
     --danger-bg: rgba(255, 69, 58, 0.18);
     --blue-ink: #62b0ff;
     --focus-ring: rgba(64, 156, 255, 0.58);
-    /* Bird's and Swing's near-black disappears on dark glass: there it takes the colour of the text. */
+    /* A near-black brand disappears on dark glass and on the dark map: there it takes the colour of the text (theme.test.ts). */
     --provider-bird: #f2f2f7;
     --provider-bird-ink: #10131a;
     --provider-swing: #f2f2f7;
     --provider-swing-ink: #10131a;
+    --provider-jolt: #f2f2f7;
+    --provider-jolt-ink: #10131a;
+    --provider-check: #f2f2f7;
+    --provider-check-ink: #10131a;
   }
 }
 /* The page behind the app follows it: the browser's own controls, and the

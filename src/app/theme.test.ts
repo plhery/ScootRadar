@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { GROUND_PALETTES } from '@/lib/quietGround';
+import { PROVIDERS } from '@/lib/types';
 
 const css = readFileSync(new URL('./globals.css', import.meta.url), 'utf8');
 
@@ -130,4 +131,24 @@ it.each([
   expect(contrast(ink('.card-title .card-facts-critical'), glass)).toBeGreaterThanOrEqual(4.5);
   // What says whose the nearest scooter is, under the figure of the dock.
   expect(contrast(ink('.dock-lead-detail'), glass)).toBeGreaterThanOrEqual(4.5);
+});
+
+// Bird's black is 1.2 to 1 on the dark map, Villo's navy 1.5. The apps go by the same limit (ScooterMapLook.dotColor).
+it('draws every brand in a colour that can be told from the dark map', () => {
+  const tokens = new Map(declarations(".app-shell[data-theme='dark']")
+    .filter(line => line.startsWith('--'))
+    .map(line => [line.slice(0, line.indexOf(':')), line.slice(line.indexOf(':') + 1).replace(/;$/, '').trim()]));
+  const ground = paint(GROUND_PALETTES.night.land, tokens).rgb;
+  const against = (color: string) => contrast(paint(color, tokens).rgb, ground);
+  for (const [key, { color }] of Object.entries(PROVIDERS)) {
+    const own = against(color);
+    if (own >= 1.5) {
+      expect(tokens.has(`--provider-${key}`), key).toBe(false);
+      continue;
+    }
+    const drawn = value(declarations(".app-shell[data-theme='dark']"), `--provider-${key}`);
+    expect(against(drawn), key).toBeGreaterThan(10);
+    const ink = value(declarations(".app-shell[data-theme='dark']"), `--provider-${key}-ink`);
+    expect(contrast(paint(ink, tokens).rgb, paint(drawn, tokens).rgb), key).toBeGreaterThan(4.5);
+  }
 });
