@@ -357,10 +357,16 @@ export function cityOfAddress(typed: string, bikes = false): AddressInCity | nul
   return beforePostcode ?? addressIn(query, cities.own, false);
 }
 
+// "5400", "114 55" and "1012 AB", at the end of an address its town follows. No house number is so long in the countries
+// that write it after the street.
+const POSTCODE_BEFORE_TOWN = /(?:\d{4,}|\d{3} \d{2}|\d{4} ?[a-z]{2})$/i;
+
 interface AddressInCity {
   address: string;
   center: [number, number];
   town: string;
+  /** What was typed with the town before the address, or as typed with a postcode, which says which town it is. */
+  townFirst: string;
   /** With its state or its country, which says which town of the name it is. */
   qualified?: true;
 }
@@ -385,15 +391,16 @@ function addressIn(
       const address = query.slice(0, words[last].start).replace(/[^\p{L}\p{M}\p{N}]+$/u, '');
       const afterComma = between(last - 1, last).includes(',');
       const afterNumber = /\d/.test(address) && !LINKING_WORDS.has(words[last - 1].word);
-      return (afterComma && !alsoQualifier) || afterNumber ? [{ center, count, address, town: parts.join(' ') }] : [];
+      const townFirst = POSTCODE_BEFORE_TOWN.test(address) ? query : `${query.slice(words[last].start).trim()}, ${address}`;
+      return (afterComma && !alsoQualifier) || afterNumber ? [{ center, count, address, town: parts.join(' '), townFirst }] : [];
     }
     if (cityFirst && parts.every((part, index) => words[index].word === part) && between(count - 1, count).includes(',')) {
       const address = query.slice(words[count].start).trim();
-      return !alsoQualifier || /\d/.test(address) ? [{ center, count, address, town: parts.join(' ') }] : [];
+      return !alsoQualifier || /\d/.test(address) ? [{ center, count, address, town: parts.join(' '), townFirst: query }] : [];
     }
     return [];
   })
     // "Brighton and Hove" rather than "Hove".
     .sort((a, b) => b.count - a.count)[0];
-  return found && found.address.length >= 2 ? { address: found.address, center: found.center, town: found.town } : null;
+  return found && found.address.length >= 2 ? { address: found.address, center: found.center, town: found.town, townFirst: found.townFirst } : null;
 }

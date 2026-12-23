@@ -924,7 +924,10 @@ async function geocode(input: GeocodeInput) {
   // state or a country after the town, which says which one is meant.
   const besideMap: Search | null = key && inCity && !inCity.qualified && input.near && haversineM(...input.near, ...inCity.center) > NEARBY_SEARCH_M
     ? { ...search, near: input.near, address: null, geoapifyRequests: 0 } : null;
-  const namesakes = besideMap && searchGeoapify(besideMap, key, { withinM: NEARBY_SEARCH_M, inTown: inCity!.town, timeoutMs: GEOAPIFY_TIMEOUT_MS });
+  // With the town first: asked for around Baden in Aargau, Geoapify finds nothing there for "Bahnhofstrasse 10, Baden", nor
+  // for "10 High Street, Perth" in Scotland's Perth, and does for "Baden, Bahnhofstrasse 10" and "Perth, 10 High Street".
+  const namesakes = besideMap && searchGeoapify(besideMap, key,
+    { text: inCity!.townFirst, withinM: NEARBY_SEARCH_M, inTown: inCity!.town, timeoutMs: GEOAPIFY_TIMEOUT_MS });
   const foundPlaces = places && await places;
   // Geoapify takes up to three seconds over an address with its house number: around the map too, unless it stands in
   // the town of our list itself, as in Biel. What was found by Baden in Austria is no answer over Baden in Aargau.

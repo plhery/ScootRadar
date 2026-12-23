@@ -1100,7 +1100,7 @@ describe('Geoapify', () => {
     // No towns for an address. Around the map too, with the town's name, for another of it (namesakes.test.ts).
     expect(asks(inBiel, GEOAPIFY_HOST, 'text', 'bias', 'filter')).toEqual([
       ['Bahnhofstrasse 10', 'proximity:7.2468,47.1368', 'circle:7.2468,47.1368,15000'],
-      ['Bahnhofstrasse 10, Biel', 'proximity:8.54,47.37', 'circle:8.54,47.37,50000'],
+      ['Biel, Bahnhofstrasse 10', 'proximity:8.54,47.37', 'circle:8.54,47.37,50000'],
     ]);
     // The one in Biel first: its town was typed.
     expect((await shownRows(response)).map(([, subtitle]) => subtitle)).toEqual(['2501 Biel/Bienne', '3250 Lyss']);

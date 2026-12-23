@@ -53,6 +53,8 @@ async function search(q: string, near: Point, places: ReturnType<typeof house>[]
     /** The places it is asked for around. */
     around: new Set(circles.map(({ center }) => center.join())).size,
     km: Math.round(Math.min(...circles.map(({ center }) => kmApart(center, near)))),
+    /** What it is asked for within 50 km of the map. */
+    nearMap: fetchMock.mock.calls.map(([input]) => new URL(String(input))).filter(url => circleOf(url)?.km === 50).map(url => url.searchParams.get('text')),
     rows: rows.map(({ title, subtitle }) => `${title}, ${subtitle}`),
   };
 }
@@ -94,6 +96,19 @@ describe('an address typed with a town of our list whose name another town near 
       circle => circle !== null && kmApart(circle, ZURICH) < 1 ? Infinity : 0);
     expect(rows).toEqual([expect.stringContaining('Biel')]);
     expect(Date.now() - started).toBeLessThan(3_000);
+  });
+
+  // Live, 23 December 2026: asked for as typed, Geoapify found nothing in Baden in Aargau nor in Scotland's Perth.
+  it.each<[string, string, Point, string]>([
+    ['the town first', 'Bahnhofstrasse 10, Baden', BADEN, 'Baden, Bahnhofstrasse 10'],
+    ['the town first, without a comma', 'Bahnhofstrasse 10 Baden', BADEN, 'Baden, Bahnhofstrasse 10'],
+    ['the town first, before a street alone', 'Bahnhofstrasse, Baden', BADEN, 'Baden, Bahnhofstrasse'],
+    ['the town first, as spelled', '10 rue de Mulhouse, Saint-Louis', BASEL, 'Saint-Louis, 10 rue de Mulhouse'],
+    ['what was typed with the town first', 'Baden, Bahnhofstrasse 10', BADEN, 'Baden, Bahnhofstrasse 10'],
+    ['what was typed with a postcode', 'Bahnhofstrasse 10, 5400 Baden', BADEN, 'Bahnhofstrasse 10, 5400 Baden'],
+  ])('is asked for around the map with %s: %s', async (_, q, near, text) => {
+    const { nearMap } = await search(q, near, []);
+    expect(nearMap).toEqual([text]);
   });
 
   it('waits for the search around the map when the town of the list has no such address', async () => {
