@@ -3,7 +3,8 @@
      backups, and the app's own language, which AppCompat keeps in a file on Android 12. Nothing else: no tiles or
      glyphs MapLibre kept, which are fetched again, and not RecentPlace.xml, the last place chosen in the search, nor
      AnalyticsId.xml, the install's analytics id, which are left out on purpose so that they stay on the phone, as the
-     privacy notice says: a reinstall or a new phone has a new id. -->
+     privacy notice says: a reinstall or a new phone has a new id. Nor LocationAnswer.xml, that the rider refused the app
+     location: Android takes the permission back with the app, and a reinstall or a new phone is asked again. -->
 <data-extraction-rules>
     <cloud-backup>
         <include domain="sharedpref" path="ScooterDefaults.xml" />

@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.scootradar.R
+import com.plhery.scootradar.core.map.ScooterAuthorizationStatus
 import com.plhery.scootradar.core.model.GeoPoint
 import com.plhery.scootradar.core.model.MapDestination
 import org.junit.Assert.assertEquals
@@ -11,14 +12,16 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Shadows.shadowOf
 import org.xmlpull.v1.XmlPullParser
 import java.io.File
 import java.util.Properties
 
 /**
  * LOG-298: the settings go into the phone's backups and to a new phone, as the iPhone's UserDefaults go into its
- * backups, with the language chosen for the app; nothing else does, not the last place chosen in the search nor the
- * install's analytics id. The rules are read from the app's resources and the manifest as the build merged it.
+ * backups, with the language chosen for the app; nothing else does, not the last place chosen in the search, the
+ * install's analytics id nor a refusal of location. The rules are read from the app's resources and the manifest as
+ * the build merged it.
  */
 @RunWith(AndroidJUnit4::class)
 class BackupRulesTest {
@@ -110,6 +113,42 @@ class BackupRulesTest {
 
         AppContainer(context).analyticsId.forget()
         assertFalse(context.getSharedPreferences("AnalyticsId", Context.MODE_PRIVATE).contains("analytics-id-v1"))
+    }
+
+    /**
+     * That the rider refused location is in a file of its own, LocationAnswer.xml, which no rule names: a reinstall or
+     * a new phone, which has no permission, asks again, as the iPhone's does, where a backup's refusal left the locate
+     * button to offer the phone's Settings alone. One among the settings, as up to version 1.5.15, is this phone's if
+     * the app was updated on it; a backup brought it to an app just installed.
+     */
+    @Test
+    fun aRefusalOfLocationIsInAFileTheRulesLeaveOut() {
+        val settings = context.getSharedPreferences("ScooterDefaults", Context.MODE_PRIVATE)
+        val answer = context.getSharedPreferences("LocationAnswer", Context.MODE_PRIVATE)
+        val rules = sections(R.xml.data_extraction_rules).values.flatten() + sections(R.xml.backup_rules).values.flatten()
+        assertTrue(rules.none { it.path.startsWith("LocationAnswer") })
+
+        val refused = AppContainer(context).locationManager()
+        assertEquals(ScooterAuthorizationStatus.NotDetermined, refused.authorizationStatus)
+        refused.permissionsAnswered(AndroidLocationManager.PERMISSIONS.associateWith { false })
+        assertEquals(ScooterAuthorizationStatus.Denied, refused.authorizationStatus)
+        assertTrue(answer.contains(AndroidLocationManager.REFUSED_KEY))
+        assertFalse(settings.contains(AndroidLocationManager.REFUSED_KEY))
+        // The next launch reads it back.
+        assertEquals(ScooterAuthorizationStatus.Denied, AppContainer(context).locationManager().authorizationStatus)
+
+        val installed = shadowOf(context.packageManager).getInternalMutablePackageInfo(context.packageName)
+        for (isUpdate in listOf(true, false)) {
+            answer.edit().clear().commit()
+            settings.edit().putBoolean(AndroidLocationManager.REFUSED_KEY, true).commit()
+            installed.firstInstallTime = 1_000
+            installed.lastUpdateTime = if (isUpdate) 2_000 else 1_000
+            assertEquals(
+                if (isUpdate) ScooterAuthorizationStatus.Denied else ScooterAuthorizationStatus.NotDetermined,
+                AppContainer(context).locationManager().authorizationStatus,
+            )
+            assertFalse(settings.contains(AndroidLocationManager.REFUSED_KEY))
+        }
     }
 
     @Test

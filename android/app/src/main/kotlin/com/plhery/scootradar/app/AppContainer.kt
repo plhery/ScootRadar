@@ -120,8 +120,21 @@ class AppContainer(
         )
     }
 
+    /**
+     * That the rider refused the app location, in a file of its own, LocationAnswer.xml, which no backup takes: Android
+     * takes the permission back with the app, so a reinstall or a new phone is asked, as the iPhone's is.
+     */
+    private val locationAnswer: ScooterDefaults by lazy {
+        SharedPreferencesScooterDefaults(context.getSharedPreferences("LocationAnswer", Context.MODE_PRIVATE)).also {
+            AndroidLocationManager.takeRefusal(from = defaults, to = it, isUpdate = ::isUpdate)
+        }
+    }
+
+    /** Whether the app was updated on this phone since it was installed on it. */
+    private fun isUpdate(): Boolean = context.packageManager.getPackageInfo(context.packageName, 0).run { lastUpdateTime > firstInstallTime }
+
     /** The phone's location service for a screen, which its controller asks and hears from. */
-    fun locationManager(): AndroidLocationManager = AndroidLocationManager(context, defaults)
+    fun locationManager(): AndroidLocationManager = AndroidLocationManager(context, locationAnswer)
 
     /** Where the map opens: the covered city nearest the phone's time zone, as this run starts. */
     val start: ScooterMapStart by lazy { ScooterStartPlace.start(forTimeZone = java.util.TimeZone.getDefault().id) }

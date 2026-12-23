@@ -17,8 +17,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasClickAction
@@ -30,6 +33,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
@@ -236,6 +240,31 @@ class TopNoticeChangeTest {
         assertTrue(controllers.waitUntil { model.lastUpdated.value != null && !model.isLoading.value })
         compose.waitForIdle()
         assertTrue(compose.onAllNodes(hasText(ScooterLoadFailure.Maintenance.message, substring = true)).fetchSemanticsNodes().isEmpty())
+    }
+
+    /**
+     * The map paused after half an hour without a touch says so and refreshes at a tap: a screen reader has its words
+     * and its tap in one button, as on the iPhone, where TalkBack had a tap without a role beside words without a tap.
+     */
+    @Test
+    fun aPausedMapsNoticeIsOneButtonToAScreenReader() {
+        val api = StubScooterAPI(ScooterResponse(vehicles = listOf(scooter(id = "a", provider = "lime", latitude = 47.3772, longitude = 8.5421))))
+        val clock = TestClock()
+        val model = controllers.make(api, clock, locationManager = FakeLocationManager(ScooterAuthorizationStatus.Denied))
+        show(model, clock)
+        compose.runOnIdle { model.updateViewport(zurichRegion, zoom = 16) }
+        assertTrue(controllers.waitUntil { model.lastUpdated.value != null && !model.isLoading.value })
+        clock.advance(31 * 60.0)
+        compose.runOnIdle { model.autoRefreshIfNeeded() }
+        assertTrue(controllers.waitUntil { model.isPausedForIdle.value })
+        compose.waitForIdle()
+
+        compose.onNodeWithTag(STATUS_BANNER_TAG)
+            .assert(hasText(localized("Paused to save data · tap to refresh")))
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button))
+            .performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitForIdle()
+        assertTrue(!model.isPausedForIdle.value)
     }
 
     /**

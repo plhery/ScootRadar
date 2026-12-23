@@ -434,6 +434,17 @@ class AndroidLocationManager(
         /** Set once the rider refused, cleared once the app may locate the phone. */
         internal const val REFUSED_KEY = "android-location-refused"
 
+        /**
+         * Up to version 1.5.15 the refusal lay among the settings, [from], which the backups take: with an app updated
+         * on this phone it is this phone's, and moves [to] the file they leave out; with one just installed, a backup
+         * brought it from an app that is gone, and it is dropped, so that the rider is asked.
+         */
+        internal fun takeRefusal(from: ScooterDefaults, to: ScooterDefaults, isUpdate: () -> Boolean) {
+            if (!from.bool(forKey = REFUSED_KEY)) return
+            if (isUpdate()) to.set(true, forKey = REFUSED_KEY)
+            from.removeObject(forKey = REFUSED_KEY)
+        }
+
         private const val INTERVAL_MILLIS = 1_000L
 
         /** The change of heading, in degrees, that is reported, as the controller asks CLLocationManager's headingFilter. */

@@ -86,9 +86,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
@@ -1414,7 +1416,8 @@ private fun NoticeStack(
                     // Any touch refreshes it (WindowTouchProbe); TalkBack's double tap clicks it.
                     TopBanner.Paused -> MapStatusBanner(
                         message = shown.message,
-                        modifier = Modifier.semantics {
+                        modifier = Modifier.semantics(mergeDescendants = true) {
+                            role = Role.Button
                             onClick {
                                 controller.noteInteraction()
                                 true
