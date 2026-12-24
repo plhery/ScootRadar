@@ -6,26 +6,27 @@ const guide: Guide = {
   topic: 'bucharest',
   name: 'Renting an e-scooter in Bucharest',
   title: 'E-scooters Bucharest 2026: Bolt, Lime, prices, new rules',
-  description: 'E-scooters in Bucharest: Bolt, Lime and Splash, Bolt from €0.15 a minute (November 2026), the city’s new rental rules, where to ride and park, fines in lei.',
-  headline: 'E-scooters in Bucharest: Bolt, Lime and Splash, the rules, the park ban and where to ride',
-  lede: 'E-scooters in Bucharest are rented mainly through three apps, Bolt, Lime and Splash: download one, create an account, find a scooter on the map and scan its QR code. Bolt’s Romanian rate starts at €0.15 a minute plus a small unlock fee, as of November 2026; each app shows its Bucharest price before you unlock. Romanian law lets you ride from 14 with no licence and makes a helmet compulsory only under 16, but Bolt rents from 18, and a city regulation adopted on 27 October 2026 makes 18 the rental age for every operator (16 with an AM, A1 or B1 licence) once it comes into force, 60 days after the vote. Ride in the cycle lane where there is one, otherwise on a road with a 50 km/h limit, never on the pavement unless a cycle lane is marked on it. Rental scooters stop at the park gates, and the new rules make the apps block the Old Town.',
+  description: 'E-scooters in Bucharest: Bolt and Lime, Bolt from €0.15 a minute (November 2026), the city’s new rental rules, where to ride and park, fines in lei.',
+  headline: 'E-scooters in Bucharest: Bolt and Lime, the rules, the park ban and where to ride',
+  lede: 'E-scooters in Bucharest are rented from Bolt and Lime; the local firm Splash closes at the end of 2026. Download one of the two apps, create an account, find a scooter on the map and scan its QR code. Bolt’s Romanian rate starts at €0.15 a minute plus a small unlock fee, as of November 2026; each app shows its Bucharest price before you unlock. Romanian law lets you ride from 14 with no licence and makes a helmet compulsory only under 16, but Bolt rents from 18, and a city regulation adopted on 27 October 2026 makes 18 the rental age for every operator (16 with an AM, A1 or B1 licence) from about 26 December 2026. Ride in the cycle lane where there is one, otherwise on a road with a 50 km/h limit, never on the pavement unless a cycle lane is marked on it. Rental scooters stop at the park gates, and the new rules make the apps block the Old Town.',
   published: '2026-10-25',
-  updated: '2026-10-25',
+  updated: '2026-12-24',
   city: 'ro:București',
   sections: [
     {
-      heading: 'E-scooters in Bucharest: Bolt, Lime and Splash',
+      heading: 'E-scooters in Bucharest: Bolt and Lime',
       blocks: [
         'On 4 September 2026 Bucharest City Hall (Primăria Municipiului București, PMB) named the main companies renting out electric scooters (trotinete electrice) in the city:',
         {
           list: [
             '**Bolt**, in the same app as its taxis.',
             '**Lime**, which had already blocked its scooters in four big parks, PMB said.',
-            '**Splash**, in its own app.',
+            '**Splash**, in its own app. It closes at the end of 2026: on 27 October, the day the city voted its new rules, the founder said they put an end to the company after seven years (HotNews).',
           ],
         },
         'At 19:41 on Sunday 25 October 2026 the [map of Bucharest](map:ro:București) showed about 4,300 Bolt scooters: a snapshot, not the fleet. Later that evening nearly 4,000 stood in the six sectors, the most in Sector 1 (about 1,100), and about 240 in three towns of Ilfov county: Voluntari, Chiajna and Popești-Leordeni.',
         'At 23:13 that day the map showed about 5,000 Lime scooters, as last counted.',
+        'In the early morning of 24 December 2026 the map showed about 1,450 Bolt and 4,100 Lime scooters.',
         'Prefer a bike? i’velo rents bikes through its app, to be returned to its stations. New to shared scooters? See [how to rent an e-scooter](guide:how-to-rent).',
       ],
     },
@@ -33,6 +34,7 @@ const guide: Guide = {
       heading: 'How much does an e-scooter cost in Bucharest?',
       blocks: [
         'Bolt’s Romanian scooter page advertises pay-as-you-go “starting from €0.15 per minute”, a national figure, and says the total “includes a small unlock fee and a per-minute rate that may vary depending on your location”. Every app shows its price before you unlock.',
+        'Romanian reports from after the vote of 27 October 2026 put Bolt in Bucharest at 1.2 lei a minute, and Lime at 5 lei for a ride of up to 20 minutes, for subscribers to LimePrime at 9.99 lei a month. Neither company had then announced new prices because of the city’s new charge (Financiarul).',
         'Bolt’s terms for Romania add fees in lei:',
         {
           table: {
@@ -75,7 +77,7 @@ const guide: Guide = {
         'The law’s regulation, HG 1391/2006, also bans riding two abreast or with one hand, holding on to another vehicle, riding on black ice, ice or snow, and riding across a pedestrian crossing: get off and walk. Motorways and expressways are closed to e-scooters.',
         'Expect to share the road: Bucharest’s cycle masterplan, approved in spring 2025, plans 150 km of cycle lanes on main roads and 400 km on side streets, PMB said in June 2026.',
         '**Parking.** End your ride where the app allows, upright and out of the way. The road regulation bans leaving an e-scooter standing on the carriageway at night. Bolt asks for an end-of-ride photo, and if you park badly or the photo isn’t clear it may charge 30 lei.',
-        '**The city’s new rental rules.** On 27 October 2026 the General Council adopted a regulation for rental e-scooters, by 44 votes with 3 abstentions; it comes into force 60 days after the vote, time for the operators to adapt. Under it:',
+        '**The city’s new rental rules.** On 27 October 2026 the General Council adopted a regulation for rental e-scooters, by 44 votes with 3 abstentions; it applies 60 days after the vote, from about **26 December 2026**. Under it:',
         {
           list: [
             '**Age:** 18 to rent, or 16 with an AM, A1 or B1 licence; the operator checks your age with an ID or electronic identification when you open an account.',
@@ -99,10 +101,10 @@ const guide: Guide = {
         'Romanian fines are counted in fine points (puncte-amendă), each worth 5% of the gross minimum wage (road law art. 98). With the minimum wage at 4,325 lei since 1 July 2026 (HG 146/2026), one point is 216.25 lei. Most e-scooter offences are class II (art. 100: 4–5 points, 865–1,081.25 lei); the dangerous ones below are class III (art. 101: 6–8 points, 1,297.50–1,730 lei). Riders aged 14 to 17 pay half, and anyone who pays within 15 days pays half the minimum (OG 2/2001, art. 11 and 28).',
         {
           table: {
-            caption: 'E-scooter rules in Bucharest on 25 October 2026, who sets them, and adult fines',
+            caption: 'E-scooter rules in Bucharest in December 2026, who sets them, and adult fines',
             head: ['Rule', 'What applies', 'Who sets it', 'Fine'],
             rows: [
-              ['Minimum age', '14; Bolt rents from 18', 'Road law art. 70; Bolt’s terms', '–'],
+              ['Minimum age', '14; to rent, 18, or 16 with an AM, A1 or B1 licence (Bolt: 18)', 'Road law art. 70; the city’s rental rules; Bolt’s terms', '–'],
               ['Helmet', 'Compulsory under 16 on the carriageway', 'Road law art. 70 and 100', '432.50–540.63 lei (class II, halved for a minor)'],
               ['Where to ride', 'Cycle lane if there is one, else roads with a 50 km/h limit; kerb lane only', 'Road law art. 41; regulation art. 160–161', '865–1,081.25 lei'],
               ['Pavement and crossings', 'Banned unless the pavement carries a cycle lane; walk across crossings', 'Regulation art. 161', '865–1,081.25 lei'],
@@ -144,7 +146,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Which e-scooter companies operate in Bucharest?',
-      answer: 'Bolt, Lime and Splash, the operators the city hall named on 4 September 2026. The [Bucharest map](map:ro:București) showed about 4,300 Bolt at 19:41 on 25 October 2026 and about 5,000 Lime at 23:13, as last counted. Look for Splash’s scooters in the Splash app.',
+      answer: 'Bolt and Lime: the [Bucharest map](map:ro:București) showed about 1,450 Bolt and 4,100 Lime scooters in the early morning of 24 December 2026. Splash, the third operator the city hall named in September 2026, closes at the end of the year.',
     },
     {
       question: 'How much does an e-scooter cost in Bucharest?',
@@ -152,7 +154,7 @@ const guide: Guide = {
     },
     {
       question: 'Do you need a licence or a helmet to ride an e-scooter in Romania?',
-      answer: 'No licence: anyone of 14 or over may ride one. A helmet is compulsory only under 16 on the carriageway, though Bolt advises one for everyone. Bolt rents only to riders of 18 and over, and once Bucharest’s new rental rules come into force, 60 days after their adoption on 27 October 2026, every operator will rent only to riders of 18, or 16 with an AM, A1 or B1 licence.',
+      answer: 'No licence: anyone of 14 or over may ride one. A helmet is compulsory only under 16 on the carriageway, though Bolt advises one for everyone. Bolt rents only to riders of 18 and over, and under Bucharest’s new rental rules, which apply from about 26 December 2026, every operator may rent only to riders of 18, or 16 with an AM, A1 or B1 licence.',
     },
     {
       question: 'Can you ride an e-scooter on the pavement in Bucharest?',
@@ -178,6 +180,8 @@ const guide: Guide = {
     { title: 'General Council: agenda of 27 October 2026, item 5, the rental scooter regulation (Romanian)', url: 'https://www3.pmb.ro/wwwt/institutii/CGMB/sedinte/ordinea_de_zi/592' },
     { title: 'HotNews: new rules for renting e-scooters in Bucharest, 27 October 2026 (Romanian)', url: 'https://hotnews.ro/reguli-noi-pentru-inchierea-trotinetelor-electrice-in-bucuresti-2387794' },
     { title: 'Ziua Veche: the General Council approves new e-scooter rules, 27 October 2026 (Romanian)', url: 'https://www.ziuaveche.ro/actualitate-interna/social/reguli-noi-pentru-trotinetele-electrice-in-bucuresti-consiliul-general-a-aprobat-restrictii-de-circulatie-si-amenzi-de-pana-la-10-000-de-lei-352633.html/' },
+    { title: 'Financiarul: the new charge, when the rules apply, and Bolt’s and Lime’s prices (Romanian)', url: 'https://financiarul.ro/economie/firmele-care-inchiriaza-trotinete-in-bucuresti-vor-plati-0-75-lei-pe-zi-pentru-fiecare-vehicul-pus-pe-domeniul-public-nu-pe-cursa/' },
+    { title: 'HotNews: Splash closes after seven years, 28 October 2026 (Romanian)', url: 'https://hotnews.ro/splash-isi-anunta-inchiderea-dupa-sapte-ani-2388501' },
     { title: 'Bolt: scooters in Romania', url: 'https://bolt.eu/en-ro/scooters/' },
     { title: 'Bolt: scooters in Romania (Romanian)', url: 'https://bolt.eu/ro-ro/scooters/' },
     { title: 'Bolt: e-vehicle terms in force until 30 November 2026', url: 'https://bolt.eu/en-ro/legal/micromobility/new-terms-for-bolt-e-vehicles-old-en/' },

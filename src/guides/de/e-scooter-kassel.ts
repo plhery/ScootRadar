@@ -6,18 +6,18 @@ const guide: Guide = {
   topic: 'kassel',
   name: 'E-Scooter Kassel: Anbieter, Preise, Parken',
   title: 'E-Scooter Kassel 2026: Anbieter, Preise, Abstellregeln',
-  description: 'E-Scooter Kassel: Qick, Bolt und Dott, wo du seit April 2026 parkst und was im Bergpark, in der Karlsaue und in der Tram gilt.',
+  description: 'E-Scooter Kassel: Qick und Bolt, wo du seit April 2026 parkst und was im Bergpark, in der Karlsaue und in der Tram gilt.',
   headline: 'E-Scooter Kassel: Anbieter, Preise und wo du seit April 2026 parken darfst',
-  lede: 'E-Scooter in Kassel leihst du bei Qick, Bolt oder Dott; auch Zeus steht auf der Anbieterliste der Stadt (Stand November 2026). Du mietest in der App des Anbieters: Scooter auf der Karte finden, QR-Code scannen, losfahren, ab 18 und ohne Führerschein. Den Preis zeigt die App vor dem Entsperren. Seit dem 1. April 2026 beendest du die Fahrt nur an einem Radbügel oder auf einer markierten Abstellfläche, innerhalb des Innenstadtrings nur auf einer von 27 Flächen. Du fährst auf Radweg oder Fahrbahn, nicht durch die Fussgängerzone der Königsstrasse und weder im Bergpark Wilhelmshöhe noch in der Karlsaue.',
+  lede: 'E-Scooter in Kassel leihst du bei Qick oder Bolt, den beiden Verleihern auf der Liste der Stadt (Stand Dezember 2026). Du mietest in der App des Anbieters: Scooter auf der Karte finden, QR-Code scannen, losfahren, ab 18 und ohne Führerschein. Den Preis zeigt die App vor dem Entsperren. Seit dem 1. April 2026 beendest du die Fahrt nur an einem Radbügel oder auf einer markierten Abstellfläche, innerhalb des Innenstadtrings nur auf einer von 27 Flächen. Du fährst auf Radweg oder Fahrbahn, nicht durch die Fussgängerzone der Königsstrasse und weder im Bergpark Wilhelmshöhe noch in der Karlsaue.',
   published: '2026-10-25',
-  updated: '2026-12-08',
+  updated: '2026-12-24',
   city: 'de:Kassel',
   sections: [
     {
       heading: 'Welche E-Scooter-Anbieter gibt es in Kassel?',
       blocks: [
-        'Seit dem 1. April 2026 lässt die Stadt Kassel nur noch Anbieter zu, die mit ihr einen Sondernutzungsvertrag haben. Als Ansprechpartner nennt sie vier: **Qick**, **Bolt**, **Dott** (früher TIER) und **Zeus**. Laut HNA waren im Juli 2026 rund 2950 Leih-Scooter von Bolt, Qick und Dott unterwegs; Zeus hatte nach Angaben der Stadt eine Erlaubnis, aber noch keine Scooter aufgestellt (HNA, 23. Juli 2026).',
-        'Qick kommt aus Schweden und verleiht auch in Göttingen: [E-Scooter in Göttingen](guide:goettingen). Bolt führt Kassel auf seiner Stadtseite mit E-Scootern, Dott in seiner Liste der Standorte (Stand November 2026). Mieten darfst du bei allen erst ab 18, obwohl das Gesetz E-Scooter ab 14 erlaubt. Schritt für Schritt: [So mietest du einen E-Scooter](guide:how-to-rent).',
+        'Seit dem 1. April 2026 lässt die Stadt Kassel nur noch Anbieter zu, die mit ihr einen Sondernutzungsvertrag haben. Als Ansprechpartner nennt sie heute zwei, **Qick** und **Bolt**, mit zusammen rund 2500 Scootern (Stand Dezember 2026). Im Juli 2026 waren laut HNA noch rund 2950 Leih-Scooter von Bolt, Qick und Dott unterwegs, und Zeus hatte eine Erlaubnis, aber keine Scooter aufgestellt (HNA, 23. Juli 2026); Dott und Zeus stehen nicht mehr auf der Liste.',
+        'Qick kommt aus Schweden und verleiht auch in Göttingen: [E-Scooter in Göttingen](guide:goettingen). Bolt führt Kassel auf seiner Stadtseite mit E-Scootern (Stand November 2026). Mieten darfst du bei beiden erst ab 18, obwohl das Gesetz E-Scooter ab 14 erlaubt. Schritt für Schritt: [So mietest du einen E-Scooter](guide:how-to-rent).',
         'Auf der [Karte von Kassel](map:de:Kassel) standen in der Nacht zum Sonntag, 25. Oktober 2026, rund 1500 Qick-Scooter, um 0 und um 1 Uhr gezählt, am Sonntag kurz vor 14 Uhr rund 200 von Bolt. Das sind Momentaufnahmen, keine Flottengrössen.',
       ],
     },
@@ -32,7 +32,6 @@ const guide: Guide = {
             rows: [
               ['Qick', 'bis 150 €, wenn die Stadt einen falsch geparkten Scooter entfernt; davor schützt ein Foto am Ende jeder Fahrt, das ihn am Fahrradständer oder auf einer Abstellfläche zeigt (Bedingungen ohne Datum)'],
               ['Bolt', '15 €, wenn der Scooter falsch steht und kein deutliches Abstellfoto da ist; bis 100 € Abholgebühr ausserhalb des zulässigen Parkbereichs (Bedingungen seit 2023, auch ab 1. Dezember 2026)'],
-              ['Dott', 'bis 300 € Rückholkosten, wenn du Park- und Sperranweisungen nicht befolgst; 50 € Verwaltungsgebühr, wenn Dott ein Bussgeld für dich zahlt (Bedingungen vom 23. September 2025)'],
             ],
           },
         },
@@ -138,7 +137,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Welche E-Scooter gibt es in Kassel?',
-      answer: 'Qick, Bolt und Dott; Zeus steht auf der Anbieterliste der Stadt, hatte laut HNA im Juli 2026 aber noch keine Scooter aufgestellt. Du mietest in der App, ab 18 und ohne Führerschein.',
+      answer: 'Die von Qick und Bolt; Dott und Zeus stehen nicht mehr auf der Liste der Stadt (Stand Dezember 2026). Du mietest in der App, ab 18 und ohne Führerschein.',
     },
     {
       question: 'Wo darf ich in Kassel einen E-Scooter abstellen?',
@@ -171,7 +170,6 @@ const guide: Guide = {
     { title: 'Qick: Nutzungsbedingungen Deutschland', url: 'https://qickscooters.com/de/terms' },
     { title: 'Bolt: E-Scooter in Deutschland', url: 'https://bolt.eu/de-de/scooters/' },
     { title: 'Bolt: Nutzungsbedingungen für E-Fahrzeuge in Deutschland', url: 'https://bolt.eu/de-de/legal/micromobility/tnc-e-vehicles/' },
-    { title: 'Dott: AGB Deutschland (23. September 2025)', url: 'https://ridedott.com/de/allgemeine/deutschland/' },
     { title: 'nextbike Kassel: Tarife', url: 'https://www.nextbike.de/kassel/de/' },
     { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],

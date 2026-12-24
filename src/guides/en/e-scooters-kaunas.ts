@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Kaunas: Bolt, the helmet rule, who may ride and where to ride on Laisvės alėja',
   lede: 'Bolt has rented e-scooters in Kaunas since August 2019. Since 1 January 2026 Lithuanian law has required every e-scooter rider, adults included, to wear a helmet, and the rental company has to provide one, the traffic news site Reidas reported in 2025 and 2026. On Laisvės alėja, the city’s main pedestrian street, riders belong on the shared side, at close to walking pace when they pass people on foot.',
   published: '2026-11-02',
-  updated: '2026-11-18',
+  updated: '2026-12-24',
   city: 'lt:Kaunas',
   sections: [
     {
@@ -71,6 +71,7 @@ const guide: Guide = {
         },
         'Reidas’s fuller order of 27 June 2026 puts the pavement, where there is no other way, after the paved shoulder and before the carriageway, where you keep as far right as you can. Ride’s Lithuanian how-to says you may ride an e-scooter on the pavement. If you do, give way to people on foot and slow to their pace.',
         '**Fines.** Breaking the traffic rules on an e-scooter can cost €20 to €40 under article 428 of the Code of Administrative Offences, and €30 to €50 if it forces others to change speed or direction suddenly. In June 2026 the police ran three checks on micromobility in four weeks and singled out the offences they recorded most: riding over crossings, riding without a helmet, speeding past people on foot and carrying passengers (Reidas, 27 June 2026).',
+        '**Who can stop you.** From **1 March 2027** municipal public-order officers, and not only the police, may stop e-scooter and bike riders and write up their offences, under a change to the road-safety law the Seimas passed on 12 November 2026 (Reidas).',
         '**Alcohol.** A rider with 0.41 to 1.5 per mille of alcohol in the blood faces a fine of €80 to €150, and above that €150 to €200 (Reidas, 27 June 2026), as does refusing a test (Reidas, 15 April 2026). On a scooter of up to 1 kW and 25 km/h your driving licence isn’t taken away, Reidas wrote in April 2026, but a faster or more powerful one counts in law as a moped, and riding it drunk can cost up to €1,100 and the licence.',
       ],
     },
@@ -148,6 +149,7 @@ const guide: Guide = {
     { title: 'Kaunas city: a new bridge over the Neris for cyclists and pedestrians (1 July 2024), Lithuanian', url: 'https://www.kaunas.lt/2024/07/01/tiltu-metai-kaune-per-neri-statys-nauja-jungti-dviratininkams-ir-pestiesiems/' },
     { title: 'Kaunas city: public transport, tickets and fines (read 2 November 2026), Lithuanian', url: 'https://www.kaunas.lt/transportas/viesasis-transportas/' },
     { title: 'Kaunas city e-services: permits for rental services, micromobility parking places (updated 5 May 2026), Lithuanian', url: 'https://epaslaugos.kaunas.lt/paslaugos/leidimu-teikti-nuomos-buities-taksofonu-ir-nesudetingu-atrakcionu-paslaugas-isdavimas/' },
+    { title: 'Reidas: municipal officers may stop scooter and bike riders from 1 March 2027, and when the pavement is allowed (November 2026), Lithuanian', url: 'https://reidasofficial.lt/eismas/viesosios-tvarkos-pareigunai-paspirtukai-dviraciai-2027/' },
     { title: 'Ride: Lithuanian page, helmets and how to ride, Lithuanian', url: 'https://ridemobility.eu/lt/' },
     { title: 'Ride: FAQ, Lithuanian', url: 'https://ridemobility.eu/duk/' },
     { title: 'Ride: terms and conditions', url: 'https://ridemobility.eu/terms-and-conditions/' },

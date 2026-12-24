@@ -8,7 +8,7 @@ const guide: Guide = {
   title: 'E-Scooter Augsburg 2026: Anbieter, Preise, Parken, Tram',
   description: 'E-Scooter Augsburg: Voi, Lime, Bolt und Ryde, Voi 0,21 € pro Minute (Stand Dezember 2026), wo du fahren und parken darfst, Parks und warum die Tram tabu ist.',
   headline: 'E-Scooter Augsburg: Anbieter, Preise, Parken und Regeln',
-  lede: 'E-Scooter in Augsburg leihst du in der App von Voi, Lime, Bolt oder Ryde, ohne Führerschein; auch Hopp führt Augsburg auf seiner Website. Bolt und Hopp vermieten erst ab 18, einen eigenen E-Scooter darfst du schon ab 14 fahren. Voi verlangt 0,21 € pro Minute, und die App zeigt die Entsperrgebühr, bevor du losfährst (Stand Dezember 2026). Hopp nimmt 0,50 € zum Start und 0,20 € pro Minute, zehn Minuten kosten dort 2,50 € und zwanzig 4,50 € (Stand November 2026). Bei Lime, Bolt und Ryde zeigt die App den Preis vor dem Entsperren. Du fährst auf dem Radweg, nicht auf dem Gehweg und nicht durch die Fussgängerzone. In der Innenstadt stellst du Leih-Scooter nur auf markierten Flächen ab. In Tram und Bus darf kein E-Scooter mit, auch zusammengeklappt nicht, und durch städtische Parks fährst du laut Grünanlagensatzung nicht.',
+  lede: 'E-Scooter in Augsburg leihst du in der App von Voi, Lime, Bolt oder Ryde, ohne Führerschein. Bolt vermietet erst ab 18, einen eigenen E-Scooter darfst du schon ab 14 fahren. Voi verlangt 0,21 € pro Minute, und die App zeigt die Entsperrgebühr, bevor du losfährst (Stand Dezember 2026). Bei Lime, Bolt und Ryde zeigt die App den Preis vor dem Entsperren. Du fährst auf dem Radweg, nicht auf dem Gehweg und nicht durch die Fussgängerzone. In der Innenstadt stellst du Leih-Scooter nur auf markierten Flächen ab. In Tram und Bus darf kein E-Scooter mit, auch zusammengeklappt nicht, und durch städtische Parks fährst du laut Grünanlagensatzung nicht.',
   published: '2026-10-25',
   updated: '2026-12-24',
   city: 'de:Augsburg',
@@ -17,25 +17,14 @@ const guide: Guide = {
       heading: 'Welche E-Scooter-Anbieter gibt es in Augsburg?',
       blocks: [
         'In Augsburg verleihen **Voi**, **Lime** und **Bolt** E-Scooter: Am Samstag, 24. Oktober 2026, kurz vor 16 Uhr zeigte die [Karte von Augsburg](map:de:Augsburg) rund 680 Voi-Scooter, die zu diesem Zeitpunkt frei waren, am Sonntag gegen 14 Uhr rund 790 Bolt-Scooter, die zu diesem Zeitpunkt frei waren, und am Sonntagmorgen rund 960 Lime-Scooter nach der letzten Zählung.',
-        'Im April 2025 zählte Voi Augsburg zu seinen sieben Städten in Bayern. **Bolt** nennt auf seiner Augsburg-Seite unter «Verfügbare Dienste in Augsburg» «E-Scooter auf Abruf». **Ryde** führt Augsburg auf seiner Standortseite unter Deutschland, **Hopp** auf seiner Standortseite den Franchise-Betrieb «Hopp Augsburg» mit E-Scootern (Stand November 2026).',
-        'Gemietet wird in der App des Anbieters, bei Bolt und Hopp laut ihren Bedingungen erst ab 18. Steht ein Scooter falsch, schickt die Stadt laut eigener Seite Umparkaufträge «an alle Anbieter». Wie das Mieten geht: [So mietest du einen E-Scooter](guide:how-to-rent).',
+        'Im April 2025 zählte Voi Augsburg zu seinen sieben Städten in Bayern. **Bolt** nennt auf seiner Augsburg-Seite unter «Verfügbare Dienste in Augsburg» «E-Scooter auf Abruf». **Ryde** führt Augsburg auf seiner Standortseite unter Deutschland (Stand November 2026). **Hopp** ist weg: Auf seiner Standortseite steht in Deutschland nur noch Konstanz (Stand Dezember 2026).',
+        'Gemietet wird in der App des Anbieters, bei Bolt laut den Bedingungen erst ab 18. Steht ein Scooter falsch, schickt die Stadt laut eigener Seite Umparkaufträge «an alle Anbieter». Wie das Mieten geht: [So mietest du einen E-Scooter](guide:how-to-rent).',
       ],
     },
     {
       heading: 'Was kostet ein E-Scooter in Augsburg?',
       blocks: [
-        'Voi und Hopp nennen ihren Augsburger Tarif:',
-        {
-          table: {
-            caption: 'Preise in Augsburg (Voi: Stand Dezember 2026, Hopp: November 2026)',
-            head: ['Anbieter', 'Entsperren', 'Pro Minute', '10 Minuten', '20 Minuten'],
-            rows: [
-              ['Voi', 'in der App', '0,21 €', '2,10 € plus Entsperren', '4,20 € plus Entsperren'],
-              ['Hopp', '0,50 €', '0,20 €', '2,50 €', '4,50 €'],
-            ],
-          },
-        },
-        'Pro Minute trennt die beiden nur ein Cent. Welcher günstiger ist, entscheidet also Vois Entsperrgebühr: Die App zeigt sie, bevor du losfährst.',
+        'Voi nennt seinen Augsburger Tarif: **0,21 € pro Minute**, also 2,10 € für zehn und 4,20 € für zwanzig Minuten, plus die Entsperrgebühr, die die App zeigt, bevor du losfährst (Stand Dezember 2026).',
         'Bolt nennt für Deutschland Minutenpreise ab 0,15 € plus eine kleine Freischaltungsgebühr (Stand November 2026); der Minutentarif hängt vom Ort ab. Dazu verkauft Bolt Wochen- und Monatspässe und ein Abo mit unbegrenzten Freischaltungen ab 0,99 € im Monat.',
         'Ab 1. Dezember 2026 wird es bei Bolt teuer, wenn du falsch parkst: Nach seinen dann geltenden Bedingungen kostet es 15 € Parkgebühr, wenn der Scooter nicht nach Bolts Fahrregeln steht und kein deutliches Foto am Fahrtende das belegt, und bis 100 € Abholgebühr ausserhalb des erlaubten Parkbereichs.',
       ],
@@ -116,11 +105,11 @@ const guide: Guide = {
   faq: [
     {
       question: 'Welche E-Scooter gibt es in Augsburg?',
-      answer: 'Die von Voi, Lime, Bolt und Ryde; Hopp führt auf seiner Website «Hopp Augsburg» mit E-Scootern (Stand November 2026). Einen Führerschein brauchst du nicht, Bolt und Hopp vermieten aber erst ab 18.',
+      answer: 'Die von Voi, Lime, Bolt und Ryde; Hopp führt Augsburg nicht mehr auf seiner Website (Stand Dezember 2026). Einen Führerschein brauchst du nicht, Bolt vermietet aber erst ab 18.',
     },
     {
       question: 'Was kostet ein E-Scooter in Augsburg?',
-      answer: 'Voi verlangt 0,21 € pro Minute, und die App zeigt die Entsperrgebühr, bevor du losfährst (Stand Dezember 2026). Hopp nimmt 0,50 € zum Start und 0,20 € pro Minute, also 2,50 € für zehn und 4,50 € für zwanzig Minuten (Stand November 2026). Bolt nennt für Deutschland ab 0,15 € pro Minute plus eine kleine Freischaltungsgebühr.',
+      answer: 'Voi verlangt 0,21 € pro Minute, und die App zeigt die Entsperrgebühr, bevor du losfährst (Stand Dezember 2026). Bolt nennt für Deutschland ab 0,15 € pro Minute plus eine kleine Freischaltungsgebühr.',
     },
     {
       question: 'Darf ich mit dem E-Scooter in die WWK Arena?',
@@ -166,7 +155,6 @@ const guide: Guide = {
     { title: 'Bolt: Allgemeine Nutzungsbedingungen für E-Fahrzeuge (gültig ab 1. Dezember 2026)', url: 'https://bolt.eu/de-de/legal/micromobility/tnc-e-vehicles/' },
     { title: 'Hopp: Locations (englisch)', url: 'https://hopp.bike/locations' },
     { title: 'Ryde: Locations (englisch)', url: 'https://www.ryde-technology.com/Locations' },
-    { title: 'Hopp: Terms of Service für Deutschland (englisch)', url: 'https://hopp.bike/tos?group=389FGQfb9eqWNoxBiQlENu' },
     { title: 'Elektrokleinstfahrzeuge-Verordnung (eKFV), § 10: zulässige Verkehrsflächen', url: 'https://www.gesetze-im-internet.de/ekfv/__10.html' },
   ],
 };

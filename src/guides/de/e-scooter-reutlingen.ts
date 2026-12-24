@@ -16,7 +16,7 @@ const guide: Guide = {
     {
       heading: 'Welche E-Scooter-Anbieter gibt es in Reutlingen?',
       blocks: [
-        'Leih-Scooter gibt es in Reutlingen laut Stadt seit Mitte Dezember 2020. Heute vermieten hier **Voi** und **Bolt**, beide mit offenem Datenfeed im Landesportal MobiData BW. Voi kam laut eigener Mitteilung am 21. März 2025 dazu. Gemietet wird in der App des Anbieters: [So mietest du einen E-Scooter](guide:how-to-rent).',
+        'Leih-Scooter gibt es in Reutlingen laut Stadt seit Mitte Dezember 2020. Heute vermieten hier **Voi**, **Bolt** und **Dott**; Voi und Bolt haben einen offenen Datenfeed im Landesportal MobiData BW. Voi kam laut eigener Mitteilung am 21. März 2025 dazu. Gemietet wird in der App des Anbieters: [So mietest du einen E-Scooter](guide:how-to-rent).',
         '[Auf der ScootRadar-Karte](map:de:Reutlingen) standen am Freitag, 23. Oktober 2026, um 15:18 Uhr rund 340 freie Scooter in Reutlingen: rund 180 von Voi und rund 165 von Bolt. Das ist eine Momentaufnahme, nicht die Grösse der Flotten. Die Selbstverpflichtung der Anbieter nennt «zunächst höchstens 150» Scooter je Anbieter, mehr nur «in beiderseitigem Einvernehmen»; im Januar 2026 nannte die Verwaltung eine «Obergrenze von 150 Rollern je Verleihfirma».',
         'Im Januar 2026 schrieb die Verwaltung dem Gemeinderat: «Aktuell gibt es in Reutlingen fünf Anbieter mit insgesamt bis zu 750 E-Scootern». **Dott** führt Reutlingen und Pfullingen in seiner Standortliste. Die Karte zeigt seine Scooter seit dem 24. Oktober 2026: an diesem Samstag um 13:26 Uhr rund 140.',
       ],
@@ -124,7 +124,7 @@ const guide: Guide = {
       blocks: [
         {
           list: [
-            '**Apfelgarten mit Parkverbot.** 1860 gründete Eduard Lucas in Reutlingen eine Lehranstalt für Obstkultur und Pomologie; 1984 war die Pomologie mit dem Volkspark Gelände der Landesgartenschau. Heute wachsen dort laut Stadt über 50 Apfelsorten, und beide Anbieter sperren den Kern des Parks für das Ende einer Fahrt.',
+            '**Apfelgarten mit Parkverbot.** 1860 gründete Eduard Lucas in Reutlingen eine Lehranstalt für Obstkultur und Pomologie; 1984 war die Pomologie mit dem Volkspark Gelände der Landesgartenschau. Heute wachsen dort laut Stadt über 50 Apfelsorten, und Voi und Bolt sperren den Kern des Parks für das Ende einer Fahrt.',
             '**Sperrzonen mit Namen.** Vois Feed führt in Reutlingen Zonen wie «Beschwerde» oder «bewegungseingeschränkte Person wohnt dort». Auch dort endet keine Fahrt.',
             '**Stürze ohne Gegner.** Das Polizeipräsidium Reutlingen registrierte 2024 laut Verwaltung 37 Unfälle mit Elektrokleinstfahrzeugen; bei allen drei mit Schwerverletzten stürzten die Fahrer allein.',
           ],

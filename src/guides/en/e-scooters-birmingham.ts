@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Birmingham: Lime hire, prices and where you can ride and park',
   lede: 'E-scooter hire in Birmingham is with Lime, the only operator, which has run the West Midlands scheme for Transport for West Midlands (TfWM) since 1 April 2026. As of November 2026 a ride costs £1 to unlock plus 20p a minute, so 20 minutes cost £5, or £2.99 with a 30-minute pass, and you must be 18 or over with a valid UK driving licence. Ride on roads and in cycle lanes, never on pavements, and end your ride in a parking area shown in the app.',
   published: '2026-10-25',
-  updated: '2026-10-25',
+  updated: '2026-12-24',
   city: 'gb:Birmingham',
   sections: [
     {
@@ -18,7 +18,7 @@ const guide: Guide = {
       blocks: [
         '**Lime** is the only company hiring out e-scooters in Birmingham. It has run the region’s cycle and e-scooter hire scheme since 1 April 2026 for Transport for West Midlands (TfWM), part of the West Midlands Combined Authority, which said in January 2026 that “for the first time the scheme will operate at no cost to the taxpayer”. Birmingham City Council, the highway authority, decides on Lime’s parking stands in the street.',
         'Hire e-scooters are legal here because the West Midlands is one of England’s 21 trial areas, which run until May 2028. Voi ran the trial in Birmingham from September 2020 until its scheme ended in February 2023. Beryl’s e-scooters followed on 2 August 2023, and Lime took over the scheme on 1 April 2026.',
-        'In January 2026 the combined authority said Lime’s e-scooters would be “available in Birmingham and on the University of Warwick campus only”, and as of November 2026 TfWM’s page names the same two places, adding that “the service area may expand over time”. **Lime also hires out e-bikes** in the same app, in Birmingham, Coventry and Solihull, and in March 2026 the combined authority said they would soon reach Wolverhampton, Sandwell, Dudley and Walsall.',
+        'In January 2026 the combined authority said Lime’s e-scooters would be “available in Birmingham and on the University of Warwick campus only”, and as of November 2026 TfWM’s page names the same two places, adding that “the service area may expand over time”. **Lime also hires out e-bikes** in the same app, in Birmingham, Coventry and Solihull and, since 1 June 2026, in Sandwell and Wolverhampton. In March 2026 the combined authority said they would soon reach Dudley and Walsall too.',
         'At 07:47 on Sunday 25 October 2026 the [map of Birmingham](map:gb:Birmingham) showed about 1,340 Lime e-scooters: a snapshot, not the fleet size. At 08:54 about a third of the roughly 1,090 it showed stood within 1.5 km of Victoria Square, the rest spread from Perry Barr to Cotteridge.',
       ],
     },
@@ -150,7 +150,7 @@ const guide: Guide = {
     },
     {
       question: 'Can I ride a Lime e-scooter in Coventry, Solihull or Wolverhampton?',
-      answer: 'Not for now. Lime’s e-scooters are only in Birmingham and on the University of Warwick campus. Coventry and Solihull have Lime e-bikes, and more towns are to get them, the combined authority said in March 2026.',
+      answer: 'Not for now. Lime’s e-scooters are only in Birmingham and on the University of Warwick campus. Coventry, Solihull, Sandwell and Wolverhampton have Lime e-bikes instead.',
     },
     {
       question: 'Can I use a foreign driving licence?',
@@ -169,6 +169,7 @@ const guide: Guide = {
     { title: 'Transport for West Midlands: E-scooters in the West Midlands', url: 'https://www.tfwm.org.uk/plan-your-journey/ways-to-travel/cycling-in-the-west-midlands/e-scooters-in-the-west-midlands/' },
     { title: 'West Midlands Combined Authority: Lime to run West Midlands cycle and e-scooter hire (20 January 2026)', url: 'https://www.wmca.org.uk/news/lime-to-run-west-midlands-cycle-and-e-scooter-hire/' },
     { title: 'West Midlands Combined Authority: New LimeBike to launch in West Midlands (18 March 2026)', url: 'https://www.wmca.org.uk/news/new-limebike-to-launch-in-west-midlands/' },
+    { title: 'West Midlands Combined Authority: Lime expands e-bike hire into the Black Country (1 June 2026)', url: 'https://www.wmca.org.uk/news/lime-expands-e-bike-hire-into-the-black-country/' },
     { title: 'West Midlands Combined Authority: E-scooter trial in Birmingham paused (24 February 2023)', url: 'https://www.wmca.org.uk/news/e-scooter-trial-in-birmingham-paused/' },
     { title: 'Birmingham City Council: West Midlands cycle and e-scooter hire (updated 10 April 2026)', url: 'https://www.birmingham.gov.uk/info/50122/cycling_in_birmingham/1315/borrow_a_bike/2' },
     { title: 'Birmingham City Council: West Midlands e-scooter trial to launch next week (3 September 2020)', url: 'https://www.birmingham.gov.uk/news/article/705/west_midlands_e-scooter_trial_to_launch_next_week' },

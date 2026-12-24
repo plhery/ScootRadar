@@ -8,16 +8,16 @@ const guide: Guide = {
   title: 'E-scooters Uppsala 2026: Voi, Lime, Ryde, prices and rules',
   description: 'E-scooters in Uppsala: Voi at SEK 5 + SEK 2.50 a minute (November 2026), Lime and Ryde, the night rules, where to ride and park, buses and fines.',
   headline: 'E-scooters in Uppsala: Voi, Lime and Ryde, the night rules and where to park',
-  lede: 'E-scooters in Uppsala are rented from Voi, Lime and Ryde, the three companies the municipality lists: download one of their apps, find a scooter and unlock it in the app. As of November 2026 a Voi costs SEK 5 to unlock and SEK 2.50 a minute, so 10 minutes cost SEK 30; Lime’s and Ryde’s apps show their price before you unlock. Ride on cycle lanes or the road, never on the pavement; under-15s must wear a helmet. From 23:00 to 05:00 expect hire scooters in the centre to slow to 15 km/h and to ask for a reaction test, and during an orange or red SMHI warning for ice, snow or heavy rain the companies must switch them off. End your ride in a cycle rack or e-scooter parking, and photograph the scooter.',
+  lede: 'E-scooters in Uppsala are rented above all from Voi. The municipality also lists Lime and Ryde, but Lime’s have nearly gone from our map this winter: 7 on 24 December 2026, against about 700 in October. Download the app, find a scooter and unlock it. As of November 2026 a Voi costs SEK 5 to unlock and SEK 2.50 a minute, so 10 minutes cost SEK 30; Lime’s and Ryde’s apps show their price before you unlock. Ride on cycle lanes or the road, never on the pavement; under-15s must wear a helmet. From 23:00 to 05:00 expect hire scooters in the centre to slow to 15 km/h and to ask for a reaction test, and during an orange or red SMHI warning for ice, snow or heavy rain the companies must switch them off. End your ride in a cycle rack or e-scooter parking, and photograph the scooter.',
   published: '2026-10-29',
-  updated: '2026-10-29',
+  updated: '2026-12-24',
   city: 'se:Uppsala',
   sections: [
     {
       heading: 'E-scooters in Uppsala: Voi, Lime and Ryde',
       blocks: [
         'Electric scooter rental in Uppsala needs a permit to use public land, granted by the police for a year at a time, and Uppsala kommun (the municipality) backs an application only if the company meets its local conditions. Its e-scooter page lists three rental companies as of November 2026: **Voi**, **Lime** and **Ryde**, which also lists Uppsala among its towns.',
-        'At 04:51 on Thursday 29 October 2026 the [map of Uppsala](map:se:Uppsala) showed about 1,250 Voi and about 700 Lime scooters as they stood at that moment: a snapshot, not the fleet size. Look for Ryde’s scooters in the Ryde app.',
+        'At 04:51 on Thursday 29 October 2026 the [map of Uppsala](map:se:Uppsala) showed about 1,250 Voi and about 700 Lime scooters as they stood at that moment: a snapshot, not the fleet size. On 24 December it showed about 1,160 Voi and only 7 Lime; Lime’s had been going down day by day since early December, and we found no word from Lime on why. Look for Ryde’s scooters in the Ryde app.',
       ],
     },
     {
@@ -138,7 +138,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Which e-scooter companies operate in Uppsala?',
-      answer: 'The municipality lists Voi, Lime and Ryde (November 2026). Find Voi’s and Lime’s on the [Uppsala map](map:se:Uppsala) and Ryde’s in the Ryde app.',
+      answer: 'The municipality lists Voi, Lime and Ryde (November 2026). Voi has about 1,160 on the [Uppsala map](map:se:Uppsala) and Lime only 7 (24 December 2026); look for Ryde’s in the Ryde app.',
     },
     {
       question: 'Is there a speed limit for e-scooters at night in Uppsala?',

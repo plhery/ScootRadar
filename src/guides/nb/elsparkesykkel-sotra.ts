@@ -8,16 +8,16 @@ const guide: Guide = {
   title: 'Elsparkesykkel Sotra 2026: Voi på Straume, buss og regler',
   description: 'Elsparkesykkel på Sotra: Voi på Straume, stengt kl. 00–05 hver natt. Parkeringssonene i sentrum, Skyss-bussen til Bergen, Sotrabrua og reglene.',
   headline: 'Elsparkesykkel på Sotra: Voi på Straume, nattestengingen, parkering, bussen til Bergen og Sotrabrua',
-  lede: 'Vil du leie elsparkesykkel på Sotra, er det Voi som gjelder: Voi har Øygarden kommunes tillatelse på Straume fra 1. mars 2026 til 29. februar 2028, og er i dag det eneste utleiefirmaet der, skriver kommunen (september 2026). Du leier i Voi-appen, som viser prisen før du låser opp. Loven sier at du må ha fylt 12 år, hjelm er påbudt under 15 år, og utleien er stengt fra midnatt til kl. 05 hver natt. Rundt kjøpesenteret, Sotra Arena og Straume terminal er det oppmerkede parkeringssoner, og til Bergen tar du Skyss-bussen fra Straume terminal.',
+  lede: 'Vil du leie elsparkesykkel på Sotra, er det Voi som gjelder: Voi har Øygarden kommunes tillatelse på Straume fra 1. mars 2026 til 29. februar 2028, og er det eneste utleiefirmaet der, skriver kommunen (september 2026). Nå er det vinterstille: Kartet vårt har ikke vist noen Voi-sparkesykler på Sotra siden midten av desember 2026. I sesongen leier du i Voi-appen, som viser prisen før du låser opp. Loven sier at du må ha fylt 12 år, hjelm er påbudt under 15 år, og utleien er stengt fra midnatt til kl. 05 hver natt. Rundt kjøpesenteret, Sotra Arena og Straume terminal er det oppmerkede parkeringssoner, og til Bergen tar du Skyss-bussen fra Straume terminal.',
   published: '2026-11-02',
-  updated: '2026-11-02',
+  updated: '2026-12-24',
   city: 'no:Sotra',
   sections: [
     {
       heading: 'Leie elsparkesykkel på Sotra: Voi på Straume',
       blocks: [
         'På Sotra er det **Voi** som leier ut elsparkesykler. Øygarden kommune har gitt Voi Technology Norway AS tillatelse til å drive elsparkesykler på Straume fra 1. mars 2026 til 29. februar 2028, og kommunen skriver at Voi i dag er det eneste utleiefirmaet som setter ut elsparkesykler der (siden er sist endret 8. september 2026). Da tillatelsesperioden startet, innførte kommunen nye systemer for å melde feilparkering og for geogjerder, så den kan ta en mer aktiv rolle i å følge opp kjøring og parkering av delte kjøretøy på offentlig grunn.',
-        '[Kartet over Sotra](map:no:Sotra) viste rundt 210 Voi-sparkesykler kl. 06.09 mandag 2. november 2026.',
+        '[Kartet over Sotra](map:no:Sotra) viste rundt 210 Voi-sparkesykler kl. 06.09 mandag 2. november 2026, og ingen siden midten av desember. Vi har ikke funnet noen dato for når de kommer tilbake.',
         'Hvordan du registrerer deg, låser opp og avslutter turen, står i [guiden om å leie elsparkesykkel](guide:how-to-rent).',
       ],
     },
@@ -123,7 +123,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Hvilke elsparkesykler kan jeg leie på Sotra?',
-      answer: 'Voi. Voi har Øygarden kommunes tillatelse på Straume fra 1. mars 2026 til 29. februar 2028, og kommunen skriver (september 2026) at Voi i dag er det eneste utleiefirmaet der.',
+      answer: 'Voi. Voi har Øygarden kommunes tillatelse på Straume fra 1. mars 2026 til 29. februar 2028, og kommunen skriver (september 2026) at Voi er det eneste utleiefirmaet der. Siden midten av desember 2026 har kartet vårt ikke vist noen Voi-sparkesykler på Sotra.',
     },
     {
       question: 'Når er utleien stengt på Sotra?',

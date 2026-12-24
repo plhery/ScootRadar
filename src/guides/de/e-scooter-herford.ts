@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Herford: Bolt und Dott, Parkverbote an Aa, Werre und Wall, und was in Bus und Bahn gilt',
   lede: 'Einen E-Scooter in Herford leihst du ab 18 und ohne Führerschein bei Bolt oder Dott; den Preis zeigt die App, bevor du entsperrst. Du fährst auf dem Radweg, sonst auf der Fahrbahn, aber nicht durch die Fussgängerzone. Nicht abstellen darfst du ihn dort, auf dem Wall, direkt an Aa, Werre und Stadtgraben und in Grünanlagen; auf dem Gehweg bleiben 1,50 m frei. In die Stadtbusse darf kein E-Scooter mit.',
   published: '2026-11-24',
-  updated: '2026-12-08',
+  updated: '2026-12-24',
   city: 'de:Herford',
   sections: [
     {
@@ -127,7 +127,7 @@ const guide: Guide = {
       heading: 'Was die Hansestadt Herford für Leih-Scooter regelt',
       blocks: [
         'Wer Leih-Scooter auf Herfords Strassen aufstellt, braucht eine Sondernutzungserlaubnis der Stadt. Die Gebühr steht in der Sondernutzungssatzung vom 6. März 2023 in der Fassung vom 18. November 2024: je Scooter im Kontingent und Jahr 5 bis 15 €, gestaffelt nach Zone.',
-        'Die Einzelheiten regelt der Vertrag, den die Stadt nach einem öffentlichen Verteilungsverfahren 2023 mit höchstens zwei Anbietern geschlossen hat. Er teilt Herford in drei Zonen, von der Innenstadt bis in die Ortsteile; eine Fahrt darf in einer anderen Zone enden, als sie begann. Für Zone 1 setzte die Stadt 2023 höchstens 150 Scooter fest, für Zone 2 400, für Zone 3 vorerst keine Grenze; im Januar 2024 erlaubte der Vertrag laut Stadtverkehr insgesamt 600.',
+        'Die Einzelheiten regelt der Vertrag, den die Stadt nach einem öffentlichen Verteilungsverfahren 2023 mit höchstens zwei Anbietern geschlossen hat. Er teilt Herford in drei Zonen, von der Innenstadt bis in die Ortsteile; eine Fahrt darf in einer anderen Zone enden, als sie begann. In Zone 1 dürfen laut Stadtverkehr höchstens 150 Scooter stehen, in Zone 2 400 und in Zone 3 knapp 250, zusammen also rund 800 (undatierte Seite, gelesen am 24. Dezember 2026).',
         'Neben der Stadt übt auch der Stadtverkehr Herford an der Goebenstrasse ihre Rechte aus dem Vertrag aus. Mit Bolt läuft der Vertrag laut Stadtverkehr nach zwei Verlängerungen bis Ende 2028.',
       ],
     },
@@ -183,7 +183,7 @@ const guide: Guide = {
     },
   ],
   sources: [
-    { title: 'Stadtverkehr Herford: Mobil mit E-Scootern in Herford (undatiert, Stand 25. November 2026)', url: 'https://stadtverkehr.herford.de/Sharing/E-Scooter/' },
+    { title: 'Stadtverkehr Herford: Mobil mit E-Scootern in Herford (undatiert, gelesen am 24. Dezember 2026)', url: 'https://stadtverkehr.herford.de/Sharing/E-Scooter/' },
     { title: 'Hansestadt Herford: Vertrag E-Tretroller, Anlage 2 zum Verteilungsverfahren (28. April 2023, PDF)', url: 'https://stadtverkehr.herford.de/loadDocument.phtml?FID=3667.171.1&Ext=PDF' },
     { title: 'Hansestadt Herford: Öffentliches Verteilungsverfahren für E-Tretroller-Verleihsysteme (28. April 2023, PDF)', url: 'https://stadtverkehr.herford.de/loadDocument.phtml?FID=3667.170.1&Ext=PDF' },
     { title: 'Hansestadt Herford: Zonen E-Tretroller (19. April 2023, PDF)', url: 'https://stadtverkehr.herford.de/loadDocument.phtml?FID=3667.167.1&Ext=PDF' },

@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Karlsruhe: Anbieter, Preise, Abstellflächen und warum du auf der Kaiserstrasse schiebst',
   lede: 'Einen E-Scooter in Karlsruhe leihst du in der App von Voi, Bolt oder Dott, ab 18 und ohne Führerschein: freien Scooter in der App suchen, QR-Code scannen, losfahren. Am günstigsten ist Bolt: Zehn Minuten kosten dort 3,39 €, bei Voi 3,49 € und bei Dott 3,69 € (Stand November 2026). Auf der Kaiserstrasse zwischen Europaplatz und Kronenplatz und auf dem Marktplatz darfst du nicht fahren, und rund um die Kaiserstrasse und am Hauptbahnhof stellst du nur auf markierten Flächen ab. Im KVV zählt dein eigener Scooter als Fahrrad; einen Leih-Scooter stellst du vor der Fahrt mit Bus oder Bahn ab.',
   published: '2026-10-14',
-  updated: '2026-12-08',
+  updated: '2026-12-24',
   city: 'de:Karlsruhe',
   sections: [
     {
@@ -128,7 +128,7 @@ const guide: Guide = {
       blocks: [
         'Von November 2022 bis zum 31. Oktober 2025 regelte ein öffentlich-rechtlicher Vertrag mit den Anbietern das Verleihen. Inzwischen verleihen die Anbieter mit einer Sondernutzungserlaubnis der Stadt und zahlen 70 € pro Scooter und Jahr; diese Gebühr beschloss der Gemeinderat am 16. Dezember 2025.',
         'Am 20. Oktober 2026 hat der Gemeinderat die geänderte Gebührensatzung einstimmig beschlossen: Ab 1. Januar 2027 steht die Gebühr darin als eigener Posten, mit einem Rahmen von 50 bis 130 € je Leih-Scooter und Jahr und einem Regelsatz von weiterhin 70 €.',
-        'Unter dem Vertrag durfte jeder Anbieter höchstens 300 Scooter in der Innenstadt und den Stadtteilen drumherum und 100 in der Durlacher Altstadt aufstellen, höchstens fünf an einer Stelle.',
+        'Jeder Anbieter darf laut Stadt höchstens 300 Scooter in der Innenstadt und den Stadtteilen drumherum aufstellen, höchstens fünf an einer Stelle (Stand Dezember 2026); in der Durlacher Altstadt waren es unter dem Vertrag 100.',
       ],
     },
     {

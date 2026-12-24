@@ -10,13 +10,13 @@ const guide: Guide = {
   headline: 'E-Scooter Flensburg: Anbieter, Preise, Parken und wann du an der Hafenspitze schiebst',
   lede: 'E-Scooter in Flensburg leihst du ohne Führerschein bei Voi oder Dott, bei Dott laut AGB ab 18. Bei Voi kostet die Fahrt 0,49 € fürs Entsperren und 0,25 € pro Minute (Stand November 2026), Dott zeigt seinen Preis in der App. Du fährst auf dem Radweg, nicht auf dem Gehweg und nicht durch die Fussgängerzone um Holm und Grosse Strasse; dort und in Grünanlagen ist das Fahrtende grundsätzlich gesperrt. An der Hafenspitze schiebst du von April bis Oktober zwischen 10 und 21 Uhr, und in die Busse von Aktiv Bus darf seit März 2024 kein E-Scooter.',
   published: '2026-10-25',
-  updated: '2026-12-08',
+  updated: '2026-12-24',
   city: 'de:Flensburg',
   sections: [
     {
       heading: 'Welche E-Scooter-Anbieter gibt es in Flensburg?',
       blocks: [
-        'Die Stadt nennt drei Verleiher: **Dott** (früher TIER), **Voi** und **VAOW**, eine Flensburger Firma, die laut Stadt am 1. Oktober 2024 dazukam (undatierte Seite, gelesen am 25. Oktober 2026). Bird und Lime haben sich laut Stadt zurückgezogen.',
+        'Die Stadt nennt drei Verleiher: **Dott** (früher TIER), **Voi** und **VAOW**, eine Flensburger Firma, die laut Stadt am 1. Oktober 2024 dazukam (undatierte Seite, gelesen am 25. Oktober 2026). Auf der eigenen Website von VAOW steht allerdings nichts mehr von einem Verleih, nur Software (24. Dezember 2026). Bird und Lime haben sich laut Stadt zurückgezogen.',
         '**Voi** startete laut seiner Pressemitteilung am 15. April 2025 mit 250 Scootern als dritter Anbieter; Flensburg war damals sein nördlichster Standort in Deutschland. **Dott** führt Flensburg auf seiner Standortliste (Stand November 2026).',
         'Du leihst den Scooter in der App des Anbieters, ohne Führerschein. Dott vermietet laut seinen AGB ab 18, bei Voi zeigt dir die App das Mindestalter. Schritt für Schritt: [E-Scooter mieten](guide:how-to-rent).',
         'Am Samstag, 24. Oktober 2026, kurz vor 16 Uhr zeigte die [Karte von Flensburg](map:de:Flensburg) knapp 370 Voi- und knapp 300 Dott-Scooter, die zu diesem Zeitpunkt frei waren, einige davon in Harrislee und in Handewitt bei Weiche. Wo du nicht parken darfst, zeigt dir die App des Anbieters.',

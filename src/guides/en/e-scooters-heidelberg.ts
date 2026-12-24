@@ -10,13 +10,13 @@ const guide: Guide = {
   headline: 'E-scooters in Heidelberg: Bolt, Dott and Voi, parking bays, park bans, rnv and the Bergbahn',
   lede: 'Bolt, Dott and Voi hold Heidelberg’s e-scooter permits from 1 April 2026 to 31 March 2028. You need no licence, but Bolt and Dott rent only to over-18s. In the Altstadt you can end a ride only on a marked bay, and elsewhere, within 250 metres of a bay, only on that bay. Pavements, the Hauptstrasse and park paths are off limits. rnv’s trams and buses take a folded scooter under 15 kg as hand luggage; anything bigger is up to the staff.',
   published: '2026-12-06',
-  updated: '2026-12-06',
+  updated: '2026-12-24',
   city: 'de:Heidelberg',
   sections: [
     {
       heading: 'Which e-scooter apps work in Heidelberg?',
       blocks: [
-        'Since **1 April 2026** three operators hold the city’s permits, which run to **31 March 2028**: **Bolt**, **Dott** (whose German terms name TIER Mobility SE, the former Tier) and **Voi**, new to Heidelberg. The [Heidelberg map](map:de:Heidelberg) shows Dott’s scooters. First time? Read [how to rent an e-scooter](guide:how-to-rent).',
+        'Since **1 April 2026** three operators hold the city’s permits, which run to **31 March 2028**: **Bolt**, **Dott** (whose German terms name TIER Mobility SE, the former Tier) and **Voi**, new to Heidelberg. The [Heidelberg map](map:de:Heidelberg) shows the scooters of all three. First time? Read [how to rent an e-scooter](guide:how-to-rent).',
         'German law lets you ride from **14** without a licence, but Bolt’s and Dott’s German terms rent only to over-18s. Each operator sets its own prices: check the unlock fee and the price per minute the app shows before you ride. Bolt charges **€15** if you park against its rules without a clear end-of-ride photo, and up to **€100** to fetch a scooter left outside the permitted area (terms in force from 1 December 2026); Dott charges up to **€300** to recover a scooter not parked or locked as instructed.',
         '**VRNnextbike** rents bikes from **42 stations** in Heidelberg (March 2026) for **€1 per 15 minutes**, at most **€12 a day**, plus a **€20** fee if you return a bike away from a station (as of December 2026). Its contract runs to the end of February 2027; the council has voted to keep a regional bike-share from March 2027.',
       ],
@@ -92,7 +92,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Which e-scooter apps work in Heidelberg?',
-      answer: 'Bolt, Dott (formerly Tier) and Voi, the three operators with the city’s permits from 1 April 2026 to 31 March 2028; the [Heidelberg map](map:de:Heidelberg) shows Dott’s scooters. Bolt and Dott rent only to over-18s, and you need no driving licence.',
+      answer: 'Bolt, Dott (formerly Tier) and Voi, the three operators with the city’s permits from 1 April 2026 to 31 March 2028; the [Heidelberg map](map:de:Heidelberg) shows the scooters of all three. Bolt and Dott rent only to over-18s, and you need no driving licence.',
     },
     {
       question: 'Where do I have to park a rental e-scooter in Heidelberg’s Altstadt?',

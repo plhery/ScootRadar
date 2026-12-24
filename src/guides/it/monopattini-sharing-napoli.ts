@@ -10,14 +10,14 @@ const guide: Guide = {
   headline: 'Monopattini sharing a Napoli: operatori, prezzi, zone vietate e parcheggio nel 2026',
   lede: 'I monopattini sharing a Napoli, a dicembre 2026, sono quelli di Voi, autorizzato dal Comune con 700 mezzi fino al 30 giugno 2027: Bird, che aveva l’altra autorizzazione, ha smesso di noleggiare in Italia il 30 novembre 2026. Il prezzo di Voi lo vedi nell’app prima dello sblocco. Servono un documento d’identità e il casco, obbligatorio per tutti, che porti tu. Nel centro storico, in piazza del Plebiscito e su via Partenope il Comune vieta la sosta libera: lì non lasciare il monopattino, anche se l’app chiude la corsa.',
   published: '2026-10-13',
-  updated: '2026-12-06',
+  updated: '2026-12-24',
   city: 'it:Napoli',
   sections: [
     {
       heading: 'Quali monopattini in sharing ci sono a Napoli',
       blocks: [
         'A Napoli possono offrire monopattini in sharing solo gli operatori autorizzati dal Comune: a dicembre 2026 c’è **Voi**. Il 1° luglio 2025 il Comune ha rinnovato la sua autorizzazione, per 700 monopattini, fino al **30 giugno 2027**. L’avviso pubblico del 2023 ammette fino a tre operatori e 2.100 monopattini in tutto. Il Voi più vicino lo trovi sulla [mappa di Napoli](map:it:Napoli).',
-        '**Bird** aveva l’altra autorizzazione rinnovata, anche lei per 700 monopattini fino al 30 giugno 2027, ma ha lasciato l’Italia: dal 30 novembre 2026 non noleggia più, né a Roma né nel resto del Paese, riporta RomaToday, e la sua ultima giornata di corse è stata il 29 novembre. Noleggia un Voi e non contare su un Bird. Per i tre anni dal 2027 il Comune sceglie due operatori con un nuovo avviso: le candidature si chiudono il 16 dicembre 2026.',
+        '**Bird** aveva l’altra autorizzazione rinnovata, anche lei per 700 monopattini fino al 30 giugno 2027, ma ha lasciato l’Italia: dal 30 novembre 2026 non noleggia più, né a Roma né nel resto del Paese, riporta RomaToday, e la sua ultima giornata di corse è stata il 29 novembre. Noleggia un Voi e non contare su un Bird. Per i tre anni dal 2027 il Comune sceglie due operatori con un nuovo avviso: le candidature si chiudono il 31 dicembre 2026, dopo una proroga dal 16.',
         'Si noleggia giorno e notte, tutti i giorni, ma con il maltempo il servizio può essere sospeso.',
       ],
     },
@@ -115,7 +115,7 @@ const guide: Guide = {
         '**Basoli.** I basoli, le lastre di pietra del centro, fanno sobbalzare il monopattino. Lo sa anche il Comune, che nella gara del 2023 ha valutato le sospensioni e ha provato i mezzi allo stadio Maradona, guardando anche a «comfort di guida e vibrazioni». Rallenta, e con la pioggia evita le frenate brusche.',
         '**Vomero e Posillipo.** Il Vomero arriva ai 251 metri della Certosa di San Martino: parti con la batteria carica e lascia perdere scalinate come il Petraio. In piazza Vanvitelli il Comune vieta la sosta libera; nel Parco Virgiliano, come negli altri parchi pubblici, vieta di circolare.',
         '**America’s Cup.** Dal 22 maggio al 19 luglio 2027 nel Golfo di Napoli si corrono la Louis Vuitton Cup e, dal 10 luglio, la 38ª America’s Cup. Il Comune può vietare i monopattini nelle zone degli eventi: per le regate del settembre 2026 il villaggio era sul lungomare Caracciolo. In quei giorni guarda l’app prima di partire.',
-        '**Alternative.** Metro e funicolari ANM. Il Comune ha autorizzato 500 bici elettriche di Lime fino al 30 giugno 2026, con un rinnovo possibile per altri due anni.',
+        '**Alternative.** Metro e funicolari ANM. Ci sono anche le bici elettriche di Lime: la [mappa di Napoli](map:it:Napoli) ne mostrava circa 700 all’alba del 24 dicembre 2026. Il Comune ne aveva autorizzate 500 fino al 30 giugno 2026, con un rinnovo possibile per altri due anni; sulla sua pagina il rinnovo non compare.',
       ],
     },
     {
@@ -161,7 +161,7 @@ const guide: Guide = {
     { title: 'Comune di Napoli: graduatoria finale della gara 2023 (PDF)', url: 'https://static-www.comune.napoli.it/wp-content/uploads/2026/05/DETDI_00905_291223__2_-1.pdf' },
     { title: 'Comune di Napoli: rinnovo dell’autorizzazione a Bird (PDF)', url: 'https://static-www.comune.napoli.it/wp-content/uploads/2026/05/1136E_250625_004-REP.pdf' },
     { title: 'RomaToday: Bird saluta Roma e l’Italia, stop alle corse dal 30 novembre (30 novembre 2026)', url: 'https://www.romatoday.it/ristoranti/monopattini-bird-roma-stop-servizio-30-novembre.html' },
-    { title: 'Comune di Napoli: il Comune cerca operatori per lo sharing di bici e monopattini, candidature entro il 16 dicembre 2026 (16 novembre 2026)', url: 'https://www.comune.napoli.it/novita/il-comune-di-napoli-cerca-operatori-per-i-servizi-di-mobilita-in-sharing-con-biciclette-elettriche-a-pedalata-assistita-e-monopattini-elettrici-nel-territorio-comunale/' },
+    { title: 'Comune di Napoli: il Comune cerca operatori per lo sharing di bici e monopattini, candidature entro il 16 dicembre 2026, termine poi prorogato al 31 (16 novembre 2026)', url: 'https://www.comune.napoli.it/novita/il-comune-di-napoli-cerca-operatori-per-i-servizi-di-mobilita-in-sharing-con-biciclette-elettriche-a-pedalata-assistita-e-monopattini-elettrici-nel-territorio-comunale/' },
     { title: 'Comune di Napoli: rinnovo dell’autorizzazione a Voi (PDF)', url: 'https://static-www.comune.napoli.it/wp-content/uploads/2026/05/1136E_250625_005_REP.pdf' },
     { title: 'Comune di Napoli: bici elettriche in sharing, avviso e autorizzazione a Lime', url: 'https://www.comune.napoli.it/novita/avviso-pubblico-servizi-di-mobilita-in-sharing-con-biciclette-elettriche/' },
     { title: 'ANM: regolamento per bici e monopattini', url: 'https://www.anm.it/s/regolamento-bici?language=it' },

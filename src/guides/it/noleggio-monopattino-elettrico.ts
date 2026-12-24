@@ -8,9 +8,9 @@ const guide: Guide = {
   title: 'Noleggio monopattino elettrico: come funziona e quanto costa',
   description: 'Noleggio monopattino elettrico in Italia: operatori città per città, come funziona l’app, prezzi a novembre 2026, 18 anni, casco, contrassegno, dove guidare.',
   headline: 'Noleggio monopattino elettrico: come noleggiare un monopattino in sharing',
-  lede: 'Per noleggiare un monopattino elettrico in sharing in Italia scarichi l’app dell’operatore, ti iscrivi con numero di telefono e carta, carichi un documento d’identità se l’app lo chiede (a Roma e a Torino lo chiedono tutti), inquadri il QR code sul manubrio e parti; a fine corsa parcheggi dove l’app lo consente e scatti la foto, obbligatoria per legge. A Roma, a Palermo, a Milano e a Verona trovi Dott e Lime; a Torino, in proroga, Dott, Lime e Voi; a Napoli Voi (Bird ha lasciato l’Italia il 30 novembre 2026); a Bari Bit Mobility, Dott e Lime; a Catania Elerent e Lime; a Reggio Emilia Dott e Voi; a Padova, Bergamo e Ferrara Dott; a Rimini Lime. Paghi uno sblocco più una tariffa al minuto, che l’app ti mostra prima di sbloccare: a novembre 2026 Voi chiede 1 euro più 0,28 al minuto a Napoli e 1 euro più 0,27 a Reggio Emilia, Elerent 1 euro più 0,23-0,25 a Catania. Quasi tutti gli operatori chiedono 18 anni, anche se la legge permette di guidare dai 14, e nessuno la patente. Il casco è obbligatorio per tutti dal 14 dicembre 2024 e lo porti tu; contrassegno (dal 17 maggio 2026) e assicurazione (dal 16 luglio 2026) spettano all’operatore. Si guida solo su strade urbane con limite fino a 50 km/h e sulle piste ciclabili, a 20 km/h al massimo (6 nelle aree pedonali), mai sul marciapiede.',
+  lede: 'Per noleggiare un monopattino elettrico in sharing in Italia scarichi l’app dell’operatore, ti iscrivi con numero di telefono e carta, carichi un documento d’identità se l’app lo chiede (a Roma e a Torino lo chiedono tutti), inquadri il QR code sul manubrio e parti; a fine corsa parcheggi dove l’app lo consente e scatti la foto, obbligatoria per legge. A Roma, a Palermo, a Milano e a Verona trovi Dott e Lime; a Torino, in proroga, Dott, Lime e Voi; a Napoli Voi (Bird ha lasciato l’Italia il 30 novembre 2026); a Bari Bit Mobility, Dott e Lime; a Catania Elerent e Lime; a Reggio Emilia Dott e Voi; a Padova, Bergamo e Ferrara Dott; a Rimini Lime. Paghi uno sblocco più una tariffa al minuto, che l’app ti mostra prima di sbloccare: a novembre 2026 Voi chiede 1 euro più 0,28 al minuto a Napoli e 1 euro più 0,27 a Reggio Emilia; a dicembre Elerent chiede 1 euro più 0,28 a Catania. Quasi tutti gli operatori chiedono 18 anni, anche se la legge permette di guidare dai 14, e nessuno la patente. Il casco è obbligatorio per tutti dal 14 dicembre 2024 e lo porti tu; contrassegno (dal 17 maggio 2026) e assicurazione (dal 16 luglio 2026) spettano all’operatore. Si guida solo su strade urbane con limite fino a 50 km/h e sulle piste ciclabili, a 20 km/h al massimo (6 nelle aree pedonali), mai sul marciapiede.',
   published: '2026-10-12',
-  updated: '2026-12-22',
+  updated: '2026-12-24',
   sections: [
     {
       heading: 'Noleggio monopattino elettrico: come funziona, passo per passo',
@@ -58,12 +58,12 @@ const guide: Guide = {
         'Le tariffe le vedi nell’app prima di sbloccare. Alcuni operatori le pubblicano anche nei loro dati aperti:',
         {
           table: {
-            caption: 'Tariffe a consumo a novembre 2026, e quanto costa una corsa',
+            caption: 'Tariffe a consumo a novembre 2026 (Elerent: dicembre), e quanto costa una corsa',
             head: ['Operatore e città', 'Tariffa', '10 minuti', '20 minuti'],
             rows: [
               ['Voi, Napoli', '1 euro + 0,28 al minuto', '3,80 euro', '6,60 euro'],
               ['Voi, Reggio Emilia', '1 euro + 0,27 al minuto', '3,70 euro', '6,40 euro'],
-              ['Elerent, Catania', '1 euro + 0,23-0,25 al minuto, secondo il modello', '3,30-3,50 euro', '5,60-6 euro'],
+              ['Elerent, Catania', '1 euro + 0,28 al minuto', '3,80 euro', '6,60 euro'],
               ['Voi, Zurigo e Berna', '1 franco + 0,42 al minuto', '5,20 franchi', '9,40 franchi'],
             ],
           },

@@ -8,9 +8,9 @@ const guide: Guide = {
   title: 'E-scooters Tallinn 2026: Bolt, prices, rules and parking',
   description: 'E-scooters in Tallinn: how to rent Bolt, from €0.15 a minute (November 2026), Estonia’s age and helmet rules, the Old Town’s 10 km/h and parking areas.',
   headline: 'E-scooters in Tallinn: Bolt, what a ride costs, Estonia’s rules and where to park in the Old Town',
-  lede: 'E-scooters in Tallinn are rented from Bolt, which calls the city its hometown: open the Bolt app, find a scooter on its map and scan the QR code on it to unlock. Bolt rents only to riders of 18 and over and, as of November 2026, charges from €0.15 a minute plus an unlock fee across Estonia; its app shows Tallinn’s price before you unlock. Estonian law lets e-scooters use cycle tracks and pavements, at walking pace near pedestrians, and asks for a helmet only under 16. In the Old Town and the city centre you can end a ride only in a marked parking area; the Old Town is limited to 10 km/h, and the whole city to 17 km/h on Friday and Saturday nights.',
+  lede: 'E-scooters in Tallinn are rented from Bolt, which calls the city its hometown. They are in for the winter: our map has shown none since mid-December 2026, and in 2025 they came back on 1 March. In season, open the Bolt app, find a scooter on its map and scan the QR code on it to unlock. Bolt rents only to riders of 18 and over and, as of November 2026, charges from €0.15 a minute plus an unlock fee across Estonia; its app shows Tallinn’s price before you unlock. Estonian law lets e-scooters use cycle tracks and pavements, at walking pace near pedestrians, and asks for a helmet only under 16. In the Old Town and the city centre you can end a ride only in a marked parking area; the Old Town is limited to 10 km/h, and the whole city to 17 km/h on Friday and Saturday nights.',
   published: '2026-10-26',
-  updated: '2026-11-18',
+  updated: '2026-12-24',
   city: 'ee:Tallinn',
   sections: [
     {
@@ -108,7 +108,7 @@ const guide: Guide = {
       heading: 'Night riding and winter in Tallinn',
       blocks: [
         '**Nights.** On Friday and Saturday nights, from 21:00 to 07:00, the city caps rental scooters at 17 km/h, and at 10 km/h in the Old Town.',
-        '**Winter.** In November 2024 Tallinn agreed with Bolt, Tuul and Rekola to take rental scooters and bikes off the streets from 1 December, ERR News reported, and they returned on 1 March 2025 after a three-month break. Bolt’s terms forbid riding in snow, hail, ice, sleet or freezing rain.',
+        '**Winter.** In November 2024 Tallinn agreed with Bolt, Tuul and Rekola to take rental scooters and bikes off the streets from 1 December, ERR News reported, and they returned on 1 March 2025 after a three-month break. In December 2026 Bolt’s scooters went from about 3,500 on our map on the 8th to none by the 16th; we found no date for their return in 2027. Bolt’s terms forbid riding in snow, hail, ice, sleet or freezing rain.',
         'Travelling on? See our guides to [Tartu](guide:tartu), [Helsinki](guide:helsinki), where the season runs, in principle, to 30 November, and [Riga](guide:riga), where Ride and Bolt both run.',
       ],
     },
@@ -130,7 +130,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Which e-scooter apps work in Tallinn?',
-      answer: 'Bolt rents stand-up e-scooters across Tallinn; the free ones are on the [map of Tallinn](map:ee:Tallinn). Ride Mobility rents seated e-mopeds there, and Rekola shared bikes, each in its own app.',
+      answer: 'Bolt rents stand-up e-scooters across Tallinn; in season the free ones are on the [map of Tallinn](map:ee:Tallinn), which has shown none since mid-December 2026. Ride Mobility rents seated e-mopeds there, and Rekola shared bikes, each in its own app.',
     },
     {
       question: 'How much does a Bolt scooter cost in Tallinn?',

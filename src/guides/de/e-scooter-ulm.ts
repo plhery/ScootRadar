@@ -8,9 +8,9 @@ const guide: Guide = {
   title: 'E-Scooter Ulm 2026: Dott, Preise, Parken, Neu-Ulm',
   description: 'E-Scooter Ulm: Dott fährt in Ulm und Neu-Ulm für 0,20 € pro Minute ohne Freischaltgebühr (Stand November 2026). Wo du fahren und parken darfst.',
   headline: 'E-Scooter Ulm: Anbieter, Preise, Parken und Regeln in Ulm und Neu-Ulm',
-  lede: 'E-Scooter in Ulm und Neu-Ulm leihst du bei Dott, das seit Juli 2026 die Konzession beider Städte hat: Dott-App laden, registrieren, Scooter suchen, QR-Code scannen, losfahren, ohne Führerschein und laut Dotts Bedingungen erst ab 18. Laut der Konzession kostet die Minute 0,20 € ohne Freischaltgebühr, zehn Minuten also 2 €, und unter anderem ÖPNV-Abonnenten zahlen die Hälfte (Stand November 2026). Du fährst auf Radweg oder Fahrbahn, nicht auf dem Gehweg und nicht durch die Fussgängerzone. In beiden Innenstädten führen die Städte schrittweise Parkverbotszonen ein: Dort beendest du die Fahrt dann nur noch auf ausgewiesenen Parkinseln, die die App zeigt.',
+  lede: 'E-Scooter in Ulm und Neu-Ulm leihst du bei Dott, das seit Juli 2026 die Konzession beider Städte hat: Dott-App laden, registrieren, Scooter suchen, QR-Code scannen, losfahren, ohne Führerschein und laut Dotts Bedingungen erst ab 18. Laut der Konzession kostet die Minute 0,20 € ohne Freischaltgebühr, zehn Minuten also 2 €, und ÖPNV-Abonnenten, Studierende und Senioren zahlen die Hälfte (Stand Dezember 2026). Du fährst auf Radweg oder Fahrbahn, nicht auf dem Gehweg und nicht durch die Fussgängerzone. In beiden Innenstädten führen die Städte schrittweise Parkverbotszonen ein: Dort beendest du die Fahrt dann nur noch auf ausgewiesenen Parkinseln, die die App zeigt.',
   published: '2026-10-25',
-  updated: '2026-12-08',
+  updated: '2026-12-24',
   city: 'de:Ulm',
   sections: [
     {
@@ -24,7 +24,7 @@ const guide: Guide = {
     {
       heading: 'Was kostet ein E-Scooter in Ulm?',
       blocks: [
-        'Die Preise haben die Städte mit der Konzession vereinbart (Mitteilung vom 1. Juli 2026): Die Freischaltgebühr «entfällt vollständig», die Minute kostet 0,20 € statt bisher 0,38 €, und «unter anderem ÖPNV-Abonnentinnen und -Abonnenten» bekommen 50 % Rabatt.',
+        'Die Preise haben die Städte mit der Konzession vereinbart (Mitteilung vom 1. Juli 2026): Die Freischaltgebühr «entfällt vollständig», die Minute kostet 0,20 € statt bisher 0,38 €, und «unter anderem ÖPNV-Abonnentinnen und -Abonnenten» bekommen 50 % Rabatt. Neu-Ulm nennt auf seiner Seite alle Rabatte: 50 % für Studierende und Beschäftigte der Hochschulen, für Senioren und für Abonnenten von SWU und DING, 80 % bei geringem Einkommen; für Neue ist die erste Fahrt bis 20 Minuten gratis (Stand Dezember 2026).',
         {
           table: {
             caption: 'Fahrpreise laut der Konzession, ohne Freischaltgebühr (Stand November 2026)',
@@ -137,7 +137,7 @@ const guide: Guide = {
     },
     {
       question: 'Was kostet ein E-Scooter in Ulm?',
-      answer: 'Laut der Konzession der Städte 0,20 € pro Minute ohne Freischaltgebühr, also 2 € für 10 Minuten und 4 € für 20 Minuten; unter anderem ÖPNV-Abonnenten zahlen die Hälfte (Stand November 2026).',
+      answer: 'Laut der Konzession der Städte 0,20 € pro Minute ohne Freischaltgebühr, also 2 € für 10 Minuten und 4 € für 20 Minuten; ÖPNV-Abonnenten, Studierende und Senioren zahlen die Hälfte (Stand Dezember 2026).',
     },
     {
       question: 'Fahren die E-Scooter auch in Neu-Ulm?',

@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Naples: Voi, the helmet you bring, the five no-parking areas and the operators from 2027',
   lede: 'To rent an e-scooter in Naples, use the Voi app: the City authorises Voi’s 700 scooters until 30 June 2027, and Bird, which held the other permit, stopped renting in Italy on 30 November 2026. You sign up with an identity document and pass a short test on the rules in the app, and you bring your own helmet, which every rider in Italy has needed since 14 December 2024. Don’t ride in Borgo Marinari, Via San Gregorio Armeno or the parks, and don’t leave the scooter in the five areas where the City bans free parking, from Piazza Dante to Piazza del Plebiscito and Piazza Vanvitelli.',
   published: '2026-12-06',
-  updated: '2026-12-06',
+  updated: '2026-12-24',
   city: 'it:Napoli',
   sections: [
     {
@@ -23,7 +23,7 @@ const guide: Guide = {
     {
       heading: 'Who runs the scooters after June 2027: the City’s new call',
       blocks: [
-        'On 16 November 2026 the City opened its call for the operators of the next three years, under guidelines its executive approved on 30 October; applications close on **16 December 2026** at 23:59. It will authorise **two operators** for **36 months**, which it may extend by up to 12, each with **1,000 e-bikes and 700 e-scooters**: 3,400 vehicles in all, and up to 50% more at the City’s request or for special events. Both start their e-bikes once authorised. The first-ranked starts its scooters then too, the second on **1 July 2027**, the day after Voi’s permit ends, and the two winners will be the only operators entitled to run the service in the city.',
+        'On 16 November 2026 the City opened its call for the operators of the next three years, under guidelines its executive approved on 30 October; applications close on **31 December 2026** at 23:59, after the City put the deadline back from 16 December because some companies had asked for more time. It will authorise **two operators** for **36 months**, which it may extend by up to 12, each with **1,000 e-bikes and 700 e-scooters**: 3,400 vehicles in all, and up to 50% more at the City’s request or for special events. Both start their e-bikes once authorised. The first-ranked starts its scooters then too, the second on **1 July 2027**, the day after Voi’s permit ends, and the two winners will be the only operators entitled to run the service in the city.',
         'The call asks more of them than the 2023 notice did:',
         {
           list: [
@@ -136,7 +136,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Which e-scooter apps work in Naples?',
-      answer: 'Voi, authorised for 700 scooters until 30 June 2027; find one on the [Naples map](map:it:Napoli). Bird held the other permit but stopped renting in Italy on 30 November 2026. The City is choosing two operators for the three years from 2027: applications close on 16 December 2026.',
+      answer: 'Voi, authorised for 700 scooters until 30 June 2027; find one on the [Naples map](map:it:Napoli). Bird held the other permit but stopped renting in Italy on 30 November 2026. The City is choosing two operators for the three years from 2027: applications close on 31 December 2026.',
     },
     {
       question: 'Is a helmet compulsory on a shared e-scooter in Naples?',
@@ -160,7 +160,7 @@ const guide: Guide = {
     { title: 'Comune di Napoli: Bird’s permit renewed to 30 June 2027, 1 July 2025 (PDF, Italian)', url: 'https://static-www.comune.napoli.it/wp-content/uploads/2026/05/1136E_250625_004-REP.pdf' },
     { title: 'RomaToday: Bird leaves Rome and Italy, rides stop on 30 November, 30 November 2026 (Italian)', url: 'https://www.romatoday.it/ristoranti/monopattini-bird-roma-stop-servizio-30-novembre.html' },
     { title: 'Comune di Napoli: the City looks for shared e-bike and e-scooter operators, 16 November 2026 (Italian)', url: 'https://www.comune.napoli.it/novita/il-comune-di-napoli-cerca-operatori-per-i-servizi-di-mobilita-in-sharing-con-biciclette-elettriche-a-pedalata-assistita-e-monopattini-elettrici-nel-territorio-comunale/' },
-    { title: 'Comune di Napoli: public call for shared e-scooters and e-bikes, deadline 16 December 2026, with its documents and FAQs (Italian)', url: 'https://www.comune.napoli.it/novita/avviso-pubblico-individuazione-di-operatori-economici-interessati-a-svolgere-servizi-di-micromobilita-in-sharing-con-monopattini-elettrici-e-biciclette-a-pedalata-assistita-nel-territorio-comunale/' },
+    { title: 'Comune di Napoli: public call for shared e-scooters and e-bikes, deadline moved to 31 December 2026, with its documents and FAQs (Italian)', url: 'https://www.comune.napoli.it/novita/avviso-pubblico-individuazione-di-operatori-economici-interessati-a-svolgere-servizi-di-micromobilita-in-sharing-con-monopattini-elettrici-e-biciclette-a-pedalata-assistita-nel-territorio-comunale/' },
     { title: 'Comune di Napoli: public call, 16 November 2026, arts. 4–6 (PDF, Italian)', url: 'https://static-www.comune.napoli.it/wp-content/uploads/2026/11/Avviso_Pubblico.pdf' },
     { title: 'Comune di Napoli: technical rules for the next operators, 16 November 2026, arts. 4, 5 and 7 (PDF, Italian)', url: 'https://static-www.comune.napoli.it/wp-content/uploads/2026/11/Disciplinare_Tecnico.pdf' },
     { title: 'Comune di Napoli: Allegato A, the no-parking areas street by street, 16 November 2026 (PDF, Italian)', url: 'https://static-www.comune.napoli.it/wp-content/uploads/2026/11/Allegato-A.pdf' },

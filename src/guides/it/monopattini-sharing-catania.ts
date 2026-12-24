@@ -8,9 +8,9 @@ const guide: Guide = {
   title: 'Monopattini in sharing a Catania 2026: Elerent, Lime, prezzi',
   description: 'Monopattini in sharing a Catania nel 2026: Elerent e Lime, come noleggiare, prezzi, casco da portare, via Etnea, dove lasciarli, metro, aeroporto e Sant’Agata.',
   headline: 'Monopattini in sharing a Catania: Elerent e Lime, prezzi, zone e regole nel 2026',
-  lede: 'I monopattini in sharing a Catania, a ottobre 2026, sono quelli di Elerent e Lime; anche Bolt ha vinto la gara, ma a maggio, secondo l’assessore alla Mobilità, non aveva dato notizie al Comune. Per noleggiarne uno scarichi l’app, ti iscrivi con una carta, inquadri il QR code e chiudi la corsa dove l’app lo consente. A novembre 2026 Elerent costa 1 euro di sblocco più 0,23-0,25 euro al minuto, secondo il modello; Lime mostra il prezzo nell’app. Ti serve il casco, obbligatorio per tutti, che porti tu, e si guida su strada o su pista ciclabile, mai sul marciapiede. Su via Etnea, chiusa al traffico privato, nel tratto pedonale si va a 6 km/h, e tra piazza Duomo e piazza Università con Elerent la corsa non si chiude.',
+  lede: 'I monopattini in sharing a Catania, a dicembre 2026, sono quelli di Elerent e Lime; anche Bolt ha vinto la gara, ma a maggio, secondo l’assessore alla Mobilità, non aveva dato notizie al Comune. Per noleggiarne uno scarichi l’app, ti iscrivi con una carta, inquadri il QR code e chiudi la corsa dove l’app lo consente. A dicembre 2026 Elerent costa 1 euro di sblocco più 0,28 euro al minuto; Lime mostra il prezzo nell’app. Ti serve il casco, obbligatorio per tutti, che porti tu, e si guida su strada o su pista ciclabile, mai sul marciapiede. Su via Etnea, chiusa al traffico privato, nel tratto pedonale si va a 6 km/h, e tra piazza Duomo e piazza Università con Elerent la corsa non si chiude.',
   published: '2026-10-14',
-  updated: '2026-10-25',
+  updated: '2026-12-24',
   city: 'it:Catania',
   sections: [
     {
@@ -18,7 +18,7 @@ const guide: Guide = {
       blocks: [
         'Con la determina del 12 febbraio 2026 il Comune ha affidato il servizio a **Bolt** (400 monopattini), **Lime** (300) ed **Elerent Ragusa** (300), che usa l’app Elerent: mille in tutto, come prima (La Sicilia, 16 febbraio 2026). Elerent è entrata dopo la rinuncia di Bit Mobility, prima in graduatoria.',
         'Di Bolt, a maggio 2026, il Comune non aveva notizie, disse a La Sicilia l’assessore alla Mobilità Luca Sangiorgio: «al massimo rimoduleremo». In strada ci sono Elerent, che noleggia a qualunque ora, e Lime.',
-        'Il 14 ottobre 2026 c’erano circa 130 monopattini Elerent liberi in quel momento. Dove ce n’è uno libero adesso, lo vedi sulla [mappa di Catania](map:it:Catania).',
+        'All’alba del 24 dicembre 2026 la mappa contava circa 1.380 monopattini Lime a Catania e dintorni, ben più dei 300 dell’affidamento, e circa 160 Elerent. Dove ce n’è uno libero adesso, lo vedi sulla [mappa di Catania](map:it:Catania).',
         'Helbiz e Dott, in città dalla fine del 2021, non ci sono più.',
       ],
     },
@@ -41,13 +41,13 @@ const guide: Guide = {
     {
       heading: 'Noleggio monopattino a Catania: quanto costa',
       blocks: [
-        'A novembre 2026 Elerent fa pagare 1 euro allo sblocco e, secondo il modello, da 0,23 a 0,25 euro al minuto; Lime ti mostra il prezzo nell’app prima dello sblocco.',
+        'A dicembre 2026 Elerent fa pagare 1 euro allo sblocco e 0,28 euro al minuto, uguale per tutti i modelli (a novembre erano 0,23-0,25); Lime ti mostra il prezzo nell’app prima dello sblocco.',
         {
           table: {
-            caption: 'Quanto costa una corsa con Elerent a Catania, a novembre 2026',
+            caption: 'Quanto costa una corsa con Elerent a Catania, a dicembre 2026',
             head: ['Sblocco', 'Al minuto', '10 minuti', '20 minuti'],
             rows: [
-              ['1 euro', 'Da 0,23 a 0,25 euro', 'Da 3,30 a 3,50 euro', 'Da 5,60 a 6 euro'],
+              ['1 euro', '0,28 euro', '3,80 euro', '6,60 euro'],
             ],
           },
         },
@@ -154,7 +154,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Quale app scaricare per i monopattini a Catania?',
-      answer: 'Elerent e Lime: a ottobre 2026 sono loro ad avere monopattini in strada. Anche Bolt ha vinto la gara, ma a maggio 2026 il Comune non ne aveva notizie. Dove c’è un monopattino libero lo vedi sulla [mappa di Catania](map:it:Catania).',
+      answer: 'Elerent e Lime: a dicembre 2026 sono loro ad avere monopattini in strada. Anche Bolt ha vinto la gara, ma a maggio 2026 il Comune non ne aveva notizie. Dove c’è un monopattino libero lo vedi sulla [mappa di Catania](map:it:Catania).',
     },
     {
       question: 'Helbiz e Dott ci sono ancora a Catania?',

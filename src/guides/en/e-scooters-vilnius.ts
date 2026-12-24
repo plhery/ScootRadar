@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Vilnius: Bolt and Ride, the helmet rule, who may ride and where to park in the Old Town',
   lede: 'Bolt rents e-scooters across Vilnius, and Ride, which calls itself an e-bike sharing service, runs there too. Since 1 January 2026 Lithuanian law has required every e-scooter rider, adults included, to wear a helmet; the amendment, the traffic news site Reidas reported in March 2025, made the rental company provide one. In 2023 the city set 12 km/h in the Old Town and on bridges, and from September it required shared scooters in the centre to be left at marked parking places.',
   published: '2026-11-02',
-  updated: '2026-11-18',
+  updated: '2026-12-24',
   city: 'lt:Vilnius',
   sections: [
     {
@@ -71,7 +71,8 @@ const guide: Guide = {
             ],
           },
         },
-        'Reidas’s 2026 list of where to ride leaves out the pavement, though the helmet rule covers riding on it; Ride’s Lithuanian how-to (read 2 November 2026) says you may ride an e-scooter there. If you do, give way to people on foot and slow to their pace.',
+        '**The pavement** is allowed only where there is no cycle track, cycle lane or usable shoulder (point 66³ of the traffic rules, as Reidas explains). There you give way to people on foot, and the city council can ban riding on some pavements altogether.',
+        '**Who can stop you.** From **1 March 2027** municipal public-order officers, and not only the police, may stop e-scooter and bike riders and write up their offences, under a change to the road-safety law the Seimas passed on 12 November 2026 (Reidas).',
         '**Be seen.** Reidas’s 2026 summary stressed that the vest or lights matter most in autumn and winter, when it is dark for most of the day.',
         '**Safety.** JUDU counted 180 scooter riders or passengers hurt in crashes in 2024, 59 of them aged 12 to 17. From 2020 to 2023 about a quarter of Vilnius’s crashes with injuries involved scooters or bicycles, and about a third in spring and summer (JUDU’s figures, as Reidas reported on 6 May 2025).',
       ],
@@ -142,6 +143,7 @@ const guide: Guide = {
     { title: 'Reidas: towing and fines of up to €180 in Vilnius (9 August 2024), Lithuanian', url: 'https://reidasofficial.lt/eismas/vilniuje-uz-draudziamoje-vietoje-palikta-paspirtuka-ar-dvirati-gali-tekti-susimoketi-iki-180-euru-bauda/' },
     { title: 'Reidas: parking places only, in central Vilnius from 1 September 2023 (31 August 2023), Lithuanian', url: 'https://reidasofficial.lt/eismas/nuo-rytojaus-vilniaus-centre-el-paspirtukus-privaloma-palikti-tik-specialiose-stovejimo-vietose/' },
     { title: 'Reidas: speed limits and street bans in Vilnius (31 May 2023), Lithuanian', url: 'https://reidasofficial.lt/eismas/vilnius-sprendzia-isisenejusia-el-paspirtuku-problema-bus-igyvendinamos-eismo-reguliavimo-priemones/' },
+    { title: 'Reidas: municipal officers may stop scooter and bike riders from 1 March 2027, and when the pavement is allowed (November 2026), Lithuanian', url: 'https://reidasofficial.lt/eismas/viesosios-tvarkos-pareigunai-paspirtukai-dviraciai-2027/' },
     { title: 'Ride: Lithuanian page, helmets and how to ride, Lithuanian', url: 'https://ridemobility.eu/lt/' },
     { title: 'Ride: FAQ, Lithuanian', url: 'https://ridemobility.eu/duk/' },
     { title: 'Ride: terms and conditions', url: 'https://ridemobility.eu/terms-and-conditions/' },

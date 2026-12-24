@@ -8,15 +8,15 @@ const guide: Guide = {
   title: 'Elsparkesykkel i Trondheim 2026: priser, regler og sesong',
   description: 'Elsparkesykkel i Trondheim: priser hos Voi, Ryde og Dott, aldersgrenser, sesong og nattestenging, soner, parkering og hvordan du kommer til Værnes.',
   headline: 'Elsparkesykkel i Trondheim: operatører, priser, sesong og soner',
-  lede: 'Vil du leie elsparkesykkel i Trondheim, velger du mellom Dott, Voi og Ryde, som har tillatelse fra kommunen for 2025 og 2026. Det koster 10 kr å låse opp hos Voi og 10,90 kr hos Ryde og Dott, pluss 2,50 kr per minutt (november 2026), og du må ha fylt 16 år hos Ryde og 18 hos Dott. Sesongen varer fra 15. mars til senest 1. desember. Etter forskriften er utleien stengt kl. 23–05 hver natt, men i 2026 har Voi og Ryde bare stengt natt til lørdag og natt til søndag, så sjekk appen.',
+  lede: 'Elsparkesyklene i Trondheim er tatt inn for vinteren: Sesongen varer fra 15. mars til senest 1. desember. I 2025 og 2026 var det Dott, Voi og Ryde som hadde tillatelse fra kommunen; hvem som får leie ut i 2027, er ikke kjent (24. desember 2026). Det koster 10 kr å låse opp hos Voi og 10,90 kr hos Ryde og Dott, pluss 2,50 kr per minutt (november 2026), og du må ha fylt 16 år hos Ryde og 18 hos Dott. Etter forskriften er utleien stengt kl. 23–05 hver natt, men i 2026 hadde Voi og Ryde bare stengt natt til lørdag og natt til søndag, så sjekk appen.',
   published: '2026-10-13',
-  updated: '2026-10-24',
+  updated: '2026-12-24',
   city: 'no:Trondheim',
   sections: [
     {
       heading: 'Leie elsparkesykkel i Trondheim: Dott, Voi og Ryde',
       blocks: [
-        'Trondheim kommune har gitt tillatelse til tre operatører: **Dott, Voi og Ryde**. Tillatelsene gjelder sesongene 2025 og 2026. Dott het tidligere Tier, og kommunen skriver fortsatt «Tier-Dott». Ingen andre har tillatelse til å leie ut elsparkesykler i byen, heller ikke Bolt.',
+        'Trondheim kommune har gitt tillatelse til tre operatører: **Dott, Voi og Ryde**. Tillatelsene gjaldt sesongene 2025 og 2026, og vi har ikke funnet noen tillatelse for 2027 (24. desember 2026). Dott het tidligere Tier, og kommunen skriver fortsatt «Tier-Dott». Ingen andre har tillatelse til å leie ut elsparkesykler i byen, heller ikke Bolt.',
         'Ryde var først ute i 2019 og vant mot kommunen i Høyesterett i desember 2021: Kommunen kunne ikke styre utleien som grunneier, men trengte hjemmel i lov. I februar 2022 fikk byen en egen utleieforskrift. Den tillater opptil tre operatører og **3200** kjøretøy til sammen, fordelt likt. I 2019 var taket 200, og i 2020 var det 600.',
         'Kommunen har dessuten som prøveordning tillatt flere sparkesykler i ytre bydeler, i 2025 opptil 1500 ekstra på Tiller, Heimdal og Byåsen. ScootRadar viste rundt 3900 ledige elsparkesykler fra Voi, Ryde og Dott på [kartet over Trondheim](map:no:Trondheim) 13. oktober 2026.',
         'Hvordan du registrerer deg, låser opp og avslutter turen, står i [guiden om å leie elsparkesykkel](guide:how-to-rent).',
@@ -140,7 +140,7 @@ const guide: Guide = {
         {
           list: [
             '**Enkelttur:** 8 kr for å låse opp, pluss 3 kr i registreringsgebyr første gang. En rød sykkel koster 1 kr per minutt de første 20 minuttene, så 0,50 kr fram til en time. En hvit elsykkel koster 2 kr per minutt de første 20 minuttene, så 1,50 kr.',
-            '**Høstpass 2026:** 299 kr, gyldig til 30. november.',
+            '**Høstpass 2026:** 299 kr, gjaldt til 30. november.',
             '**30 dager:** 175 kr.',
             '**«Opplev Trondheim», tre dager:** 119 kr.',
             '**Med periodebillett fra AtB** (7 til 180 dager) sykler du gratis i opptil 30 minutter per tur. Deretter koster det 5 kr per fem minutter.',
@@ -152,7 +152,7 @@ const guide: Guide = {
     {
       heading: 'Nye regler på vei? Forslaget til ny forskrift',
       blocks: [
-        'Byrådet sendte i juni 2026 et forslag til ny utleieforskrift på høring, med frist 31. august. Forslaget er **ikke vedtatt** (13. oktober 2026), så dagens forskrift gjelder. Dette er foreslått:',
+        'Byrådet sendte i juni 2026 et forslag til ny utleieforskrift på høring, med frist 31. august. Vi har ikke funnet at det er **vedtatt** (24. desember 2026), så dagens forskrift gjelder. Dette er foreslått:',
         {
           list: [
             'Ikke noe samlet tak, men tak per sone for alle operatørene: 900 i sentrum, 2700 i sentrum og bydelene rundt til sammen, og ingen grense lenger ute.',
@@ -160,14 +160,14 @@ const guide: Guide = {
             'Tillatelser for to sesonger, som kan forlenges to ganger med én sesong.',
           ],
         },
-        'Dagens tillatelser gjelder ut 2026-sesongen.',
+        'Tillatelsene til Dott, Voi og Ryde gjaldt ut 2026-sesongen.',
       ],
     },
   ],
   faq: [
     {
       question: 'Når kommer elsparkesyklene tilbake til Trondheim?',
-      answer: 'Sesongen starter 15. mars og varer til senest 1. desember. Sparkesyklene tas inn tidligere ved fare for snø og is, slik Voi og Ryde gjorde 17. november 2025. Om vinteren kan du derfor ikke leie elsparkesykkel i Trondheim.',
+      answer: 'Tidligst 15. mars, når sesongen starter. Hvem som får leie ut i 2027, er ikke kjent: Tillatelsene til Dott, Voi og Ryde gjaldt 2025 og 2026 (24. desember 2026). Sesongen varer til senest 1. desember, og sparkesyklene tas inn tidligere ved fare for snø og is, slik Voi og Ryde gjorde 17. november 2025. Om vinteren kan du derfor ikke leie elsparkesykkel i Trondheim.',
     },
     {
       question: 'Er Ryde eller Voi billigst i Trondheim?',
