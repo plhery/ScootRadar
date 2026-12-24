@@ -37,6 +37,12 @@ its feeds is still read (Bird in Basel), unless the area names that feed as
 empty too (`emptyNearby`: Bird's Porto and Matosinhos feeds, whose boxes a view
 of Maia meets). Scooters only: bikes are not affected.
 
+Its ride and parking zones go with it: from the day it left, the cache reads no
+zones of a feed in this file (`feedLeft` in `src/lib/departedProviders.ts`),
+unless its bikes stay. Until 24 December 2026 they were still drawn, for riders
+of the operators that remained to keep to: 189 of Bird's in the middle of
+Dallas, 70 in Rome, and Spin's in San Francisco.
+
 ## How it gets to riders
 
 The cache and the Worker add `meta.departed` and `meta.onBreak` to every map

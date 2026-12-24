@@ -1,3 +1,4 @@
+import { feedLeft } from '../src/lib/departedProviders';
 import { coverageIntersects } from '../src/lib/feedCoverage';
 import type { CollectableScooterFeed, FeedQuery } from '../src/lib/scooterFeeds';
 import { feedPaused } from '../src/lib/seasonalPauses';
@@ -98,12 +99,16 @@ export type ZoneStore = ReturnType<typeof createZoneStore>;
  * and one without those that failed with none read before says they are
  * unavailable, but for a feed in its seasonal pause (`paused`): its operator
  * may take it down, as Dott Trondheim's until March, where the map said the
- * zones were unavailable all winter beside the city's own.
+ * zones were unavailable all winter beside the city's own. The zones of a feed
+ * whose operator has left the town (`left`) are not read: Spin's no-parking
+ * areas lay over San Francisco three weeks after its last scooter, and Bird's
+ * over Rome, for riders of other operators to keep to.
  */
 export async function answerZones(store: ZoneStore, definitions: readonly CollectableScooterFeed[], query: FeedQuery,
   waitMs: number, load = fetchFeedZones,
-  paused: (feedId: string) => boolean = id => feedPaused(id, Date.now())): Promise<ZoneResponse> {
-  const feeds = definitions.filter(feed => feed.zoneSource && (!query.providers || query.providers.has(feed.provider)) &&
+  paused: (feedId: string) => boolean = id => feedPaused(id, Date.now()),
+  left: (feedId: string) => boolean = id => feedLeft(id, Date.now())): Promise<ZoneResponse> {
+  const feeds = definitions.filter(feed => feed.zoneSource && !left(feed.id) && (!query.providers || query.providers.has(feed.provider)) &&
     coverageIntersects(feed.coverage, query.bounds))
     .map(feed => ({ id: feed.id, load: () => load(feed.id, feed.provider, feed.zoneSource!) }));
   const ids = feeds.map(feed => feed.id);

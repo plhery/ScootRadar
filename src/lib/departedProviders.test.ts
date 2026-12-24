@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PROVIDER_KEYS } from '@/generated/providers';
-import { DEPARTED_AREAS, FAREWELL_DAYS, departedProvidersForViewport, farewellHolds, type DepartedArea } from '@/lib/departedProviders';
+import { DEPARTED_AREAS, FAREWELL_DAYS, departedProvidersForViewport, farewellHolds, feedLeft, type DepartedArea } from '@/lib/departedProviders';
 import { withUnsupported } from '@/lib/unsupportedProviders';
 import type { ScooterResponse } from '@/lib/types';
 
@@ -30,6 +30,19 @@ describe('the providers gone from a town', () => {
       expect(area.bounds.south).toBeLessThan(area.bounds.north);
       expect(area.bounds.west).toBeLessThan(area.bounds.east);
     }
+  });
+
+  it('takes a feed for that of a town its operator has left from that day on, unless its bikes stay', () => {
+    const area = (id: string, left: string, bikesStay?: boolean): DepartedArea => ({ id, provider: 'spin', city: 'Rome', country: 'IT', bounds: ROME,
+      left, source: 'https://example.com', checked: left, ...(bikesStay ? { bikesStay } : {}) });
+    const areas = [area('spin_us_san_francisco', '2026-12-01'), area('dott_be_bruxelles', '2026-12-18', true)];
+    const left = (id: string, day: string) => feedLeft(id, at(day), areas);
+    expect(left('us:spin_us_san_francisco', '2026-11-30')).toBe(false);
+    expect(left('us:spin_us_san_francisco', '2026-12-01')).toBe(true);
+    // Past the month the map lists it as gone, while its feed is still read.
+    expect(left('us:spin_us_san_francisco', '2027-01-20')).toBe(true);
+    expect(left('us:lime_us_san_francisco', '2026-12-24')).toBe(false);
+    expect(left('belgium:dott_be_bruxelles', '2026-12-24')).toBe(false);
   });
 
   it('names Bird in Zürich and Kloten for about a month from 7 December 2026, the day it left', () => {

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { feedLeft } from '@/lib/departedProviders';
 import { coverageIntersects } from '@/lib/feedCoverage';
 import { rateLimitAllows } from '@/lib/rateLimit';
 import { discoverCollectableFeeds } from '@/lib/scooterFeeds';
@@ -20,7 +21,7 @@ export async function GET(request: NextRequest) {
   const { query } = parsed;
   if (query.outsideCoverage) return NextResponse.json(zoneResponse([], query.bounds, { pending: false }), { headers });
   try {
-    const feeds = (await discoverCollectableFeeds()).filter(feed => feed.zoneSource &&
+    const feeds = (await discoverCollectableFeeds()).filter(feed => feed.zoneSource && !feedLeft(feed.id, Date.now()) &&
       (!query.providers || query.providers.has(feed.provider)) && coverageIntersects(feed.coverage, query.bounds));
     const zones = await Promise.allSettled(feeds.map(feed => fetchFeedZones(feed.id, feed.provider, feed.zoneSource!)));
     return NextResponse.json(zoneResponse(zones.flatMap(result => result.status === 'fulfilled' ? result.value : []),

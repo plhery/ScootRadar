@@ -143,6 +143,14 @@ describe('zones answer', () => {
     }
   });
 
+  it('reads no zones of an operator that has left the town', async () => {
+    const load = vi.fn(async (id: string, provider: string) => [zone(`${id}:0`, provider)]);
+    const answer = await answerZones(createZoneStore(), [feed('us:spin_us_san_francisco', 'spin'), feed('us:lime_us_san_francisco', 'lime')],
+      query, 1000, load, undefined, id => id === 'us:spin_us_san_francisco');
+    expect(load.mock.calls.map(([id]) => id)).toEqual(['us:lime_us_san_francisco']);
+    expect(answer).toMatchObject({ zones: [{ id: 'us:lime_us_san_francisco:0' }], meta: { pending: false, unavailable: false } });
+  });
+
   it('says it is pending while a feed it waited for is still being read', async () => {
     const slow = later<StoredZone[]>();
     const store = createZoneStore();

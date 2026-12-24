@@ -51,6 +51,15 @@ export function farewellHolds(area: Pick<DepartedArea, 'left' | 'until'>, now: n
 }
 
 /**
+ * Whether the feed (`us:spin_us_san_francisco`) is of a town its operator has left, though it is still read: its zones
+ * bind nobody any more. Not one whose operator still rents bikes there.
+ */
+export function feedLeft(feedId: string, now: number, areas: readonly DepartedArea[] = DEPARTED_AREAS): boolean {
+  const id = feedId.slice(feedId.indexOf(':') + 1);
+  return areas.some(area => area.id === id && !area.bikesStay && now >= Date.parse(`${area.left}T00:00:00Z`));
+}
+
+/**
  * Whether the provider still has a feed that is read in the view: a Swiss town's own list, or a catalog system not of
  * `areas`, nor one the area it is asked for (`left`) names as empty too.
  */
