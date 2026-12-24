@@ -749,6 +749,8 @@ export default function MapComponent({
     const syncMotion = () => syncRotationMotion(map);
     syncMotion();
     motionQuery.addEventListener('change', syncMotion);
+    // Zones and ways are drawn, not told: without this each is an image without a name.
+    map.getPane('overlayPane')?.setAttribute('aria-hidden', 'true');
     scooterLayerRef.current = L.layerGroup().addTo(map);
     destinationLayerRef.current = L.layerGroup().addTo(map);
 
@@ -1230,6 +1232,8 @@ export default function MapComponent({
         ? haversineM(distanceOrigin[0], distanceOrigin[1], vehicle.lat, vehicle.lng)
         : null,
     }));
+    // Put on the map from the nearest outwards, which is the order the Tab key goes through them.
+    if (distanceOrigin) placed.sort((a, b) => (a.distanceM ?? 0) - (b.distanceM ?? 0));
     // The nearest scooter of each app carries the name of the app: that is how the colours are learnt.
     // Further out, where most scooters are counted in groups, the few shown alone are not the nearest.
     const heads = clustered ? new Set<string>() : nearestOfEachProvider(placed);
@@ -1628,14 +1632,16 @@ export default function MapComponent({
 
   return (
     <>
-      <div ref={containerRef} className="map-container" />
-      {readyMap && (
-        <UserLocationMarker map={readyMap} location={drawnUserLocation} headingEnabled={headingEnabled} />
-      )}
+      {/* Over the map, by the stylesheet, and before it for the Tab key: its markers can be many. */}
       <div className="map-navigation">
         <MapCompass map={readyMap} />
         <MapZoomControls mapRef={mapRef} />
       </div>
+      {/* A stop of the Tab key of its own, where the arrow keys move the map. */}
+      <div ref={containerRef} className="map-container" role="region" aria-label={t('set.map')} />
+      {readyMap && (
+        <UserLocationMarker map={readyMap} location={drawnUserLocation} headingEnabled={headingEnabled} />
+      )}
       {(zones.length > 0 || ruleZones.length > 0) && (
         // No riding's hatching, which its zones are filled with (map.css).
         <svg className="zone-patterns" aria-hidden="true" focusable="false">

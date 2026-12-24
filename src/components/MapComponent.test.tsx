@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { fireEvent, render, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import MapComponent from '@/components/MapComponent';
 import { I18nProvider } from '@/lib/i18n';
@@ -223,6 +223,18 @@ describe('the keyboard on the map', () => {
     expect(document.activeElement).toBe(again);
     expect(again).toHaveAccessibleName('Bird scooter');
     expect(markers()[0]).toHaveAccessibleName('Lime scooter');
+  });
+
+  it('goes from the nearest scooter outwards where the walk starts, on a map with a name, after its buttons', async () => {
+    render(drawn({ distanceOrigin: [47.3769, 8.5417], zones: [],
+      vehicles: [at('lime', 'far', 90), at('voi', 'near', 20), at('bolt', 'middle', -50)] }));
+    expect((await shown(3)).map(marker => marker.getAttribute('aria-label')))
+      .toEqual(['Voi scooter, 20 m away', 'Bolt scooter, 50 m away', 'Lime scooter, 90 m away']);
+    expect(screen.getByRole('region', { name: 'Map' })).toBe(theMap());
+    const zoomIn = screen.getByRole('button', { name: 'Zoom in' });
+    expect(zoomIn.compareDocumentPosition(theMap()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    // What is drawn on it, the operators' zones and the way to walk, is no image without a name.
+    expect(document.querySelector('.leaflet-overlay-pane')).toHaveAttribute('aria-hidden', 'true');
   });
 
   it('stays with the map when the scooter or the group it was on has left', async () => {

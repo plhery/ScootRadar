@@ -55,6 +55,7 @@ import { unfilteredCountInView } from '@/lib/nothingToShow';
 import { countryNamer } from '@/lib/formatLocale';
 import { placeForCity, recentPlace, searchNear, withCoverage, type Place } from '@/lib/places';
 import { shortcutFor } from '@/lib/shortcuts';
+import { SITE_NAME } from '@/lib/site';
 import { useDesktopLayout } from '@/lib/useDesktopLayout';
 import { focusSearchBar } from '@/lib/useFocusHandover';
 import { useRecentPlace } from '@/lib/useRecentPlace';
@@ -1386,7 +1387,7 @@ export default function Home() {
     // is left to it, so the system's appearance applies before any script runs.
     // A chosen Light or Dark is put here by a script of the layout before the
     // first paint, ahead of what this page knows when it starts: not a mismatch.
-    <div
+    <main
       className="app-shell"
       data-theme={theme}
       data-map={mapStyle}
@@ -1406,9 +1407,11 @@ export default function Home() {
         media="(prefers-color-scheme: dark)"
         content={theme === 'light' ? THEME_COLOR.light : THEME_COLOR.dark}
       />
+      <h1 className="sr-only">{SITE_NAME}</h1>
       {/* In the order of the layout, which is the order of the Tab key: the search
-          bar, what went wrong, the dock, and only then the map with its markers,
-          which can be many. All but the map are placed by the stylesheet. */}
+          bar, what went wrong, the dock, the buttons of the corner, and only then
+          the map with its markers, which can be many: 412 stops in Zürich lay
+          before "Near me". All but the map are placed by the stylesheet. */}
       <SearchIsland
         place={searchedPlace}
         // Decided by the place, as in the iOS app: the map may since have been moved elsewhere.
@@ -1476,6 +1479,20 @@ export default function Home() {
         vehicles={vehicleMode}
       />
 
+      {/* One row in the corner of a desktop; on a phone each of the two places itself. */}
+      <div className="map-corner">
+        <MapControls
+          locating={locating}
+          locatedOnce={locatedOnce}
+          hidden={searchExpanded}
+          onLocateMe={handleLocateMe}
+        />
+
+        <MapCredits />
+
+        {!searchExpanded && <ZoneLegend state={zoneData.state} zones={mapZones} rules={ruleZones} view={viewportBounds ?? undefined} />}
+      </div>
+
       <MapWrapper
         parking={mapParking}
         zones={mapZones}
@@ -1516,20 +1533,6 @@ export default function Home() {
         vehicleMode={vehicleMode}
       />
 
-      {/* One row in the corner of a desktop; on a phone each of the two places itself. */}
-      <div className="map-corner">
-        <MapControls
-          locating={locating}
-          locatedOnce={locatedOnce}
-          hidden={searchExpanded}
-          onLocateMe={handleLocateMe}
-        />
-
-        <MapCredits />
-
-        {!searchExpanded && <ZoneLegend state={zoneData.state} zones={mapZones} rules={ruleZones} view={viewportBounds ?? undefined} />}
-      </div>
-
       {desktop && <KeyHints />}
 
       <ControlSheet
@@ -1569,6 +1572,6 @@ export default function Home() {
 
       <LocationHelpSheet open={locationHelpOpen} onClose={() => setLocationHelpOpen(false)} />
       <UnsupportedProviderSheet provider={unsupportedInfo} onClose={() => setUnsupportedInfo(null)} />
-    </div>
+    </main>
   );
 }

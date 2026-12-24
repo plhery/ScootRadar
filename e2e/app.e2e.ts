@@ -1259,7 +1259,7 @@ test('a busy Try again keeps its label where motion is reduced, and turns a spin
   await expect(page.locator('.cluster-marker')).toHaveCount(1);
 });
 
-test('the Tab key goes through the search bar and the dock before the map and its markers', async ({ page, browserName }) => {
+test('the Tab key goes through the search bar, the dock and the buttons over the map before its markers', async ({ page, browserName }) => {
   await page.goto('/map?origin=47.3769,8.5417');
   await expect(page.locator('.scooter-marker')).toHaveCount(3);
   // What a stop of the Tab key belongs to.
@@ -1271,11 +1271,12 @@ test('the Tab key goes through the search bar and the dock before the map and it
     if (stop.closest('.leaflet-marker-pane')) return 'markers';
     if (stop.matches('.leaflet-container')) return 'map';
     if (stop.closest('.map-navigation')) return 'compass and zoom';
-    if (stop.closest('.fab-stack, .map-attribution')) return 'corner';
+    // Near me, the credits, and the legend of the zones once they are drawn.
+    if (stop.closest('.map-corner')) return 'corner';
     return stop.tagName;
   });
   // The page itself is in that order, whatever a browser makes of the Tab key.
-  const inPage = await page.evaluate(() => ['.search-island', '.map-notices', '.sheet', '.leaflet-container', '.fab-stack']
+  const inPage = await page.evaluate(() => ['.search-island', '.map-notices', '.sheet', '.fab-stack', '.map-navigation', '.leaflet-container']
     .map(selector => document.querySelector(selector)!)
     .every((element, index, all) => index === 0 ||
       Boolean(all[index - 1].compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING)));
@@ -1283,16 +1284,20 @@ test('the Tab key goes through the search bar and the dock before the map and it
 
   test.skip(browserName === 'webkit', 'Safari takes the Tab key to buttons and links only with Option held.');
   const parts: string[] = [];
-  for (let presses = 0; presses < 60 && parts.at(-1) !== 'corner'; presses++) {
+  for (let presses = 0; presses < 60 && parts.at(-1) !== 'markers'; presses++) {
     await page.keyboard.press('Tab');
     const now = await part();
     if (parts.at(-1) !== now) parts.push(now);
   }
   // Every marker is a stop: they come after what is always there, not before it.
   const expected = await desktopLayout(page)
-    ? ['search bar', 'dock', 'map', 'markers', 'compass and zoom', 'corner']
-    : ['search bar', 'dock', 'map', 'markers', 'corner'];
+    ? ['search bar', 'dock', 'corner', 'compass and zoom', 'map', 'markers']
+    : ['search bar', 'dock', 'corner', 'map', 'markers'];
   expect(parts.filter(name => name !== 'compass and zoom' || expected.includes(name))).toEqual(expected);
+
+  // The map says what it is, in a page with a main part and a heading.
+  await expect(page.getByRole('main').getByRole('region', { name: 'Map', exact: true })).toHaveClass(/leaflet-container/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('ScootRadar');
 });
 
 test('clusters at zoom 15 and separates scooters above it', async ({ page }) => {
