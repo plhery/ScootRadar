@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { eachField, FeedFields } from './feedFields';
+import known from '../../data/feed-fields.json';
+import { eachField, FeedFields, type KnownFields } from './feedFields';
 
 const paths = (reply: unknown, offset = 0) => {
   const found = new Set<string>();
@@ -36,6 +37,16 @@ describe('the fields of a reply', () => {
     let looks = 0;
     eachField({ features: Array.from({ length: 1_000 }, () => ({ geometry: { coordinates: [[ring]] } })) }, () => { looks++; });
     expect(looks).toBeLessThan(20_000);
+  });
+});
+
+describe('data/feed-fields.json', () => {
+  it('decides on each field once, and says why one is left out', () => {
+    for (const [reader, { read, left = {} }] of Object.entries(known as Record<string, KnownFields>)) {
+      const paths = [...read, ...Object.keys(left)];
+      expect(paths.filter((path, at) => paths.indexOf(path) !== at), reader).toEqual([]);
+      expect(Object.values(left).filter(reason => reason.length < 5), reader).toEqual([]);
+    }
   });
 });
 

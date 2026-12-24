@@ -685,6 +685,7 @@ The alert rules:
 | ScootRadar town halved | a feed, or a town read in groups, that listed 200 scooters or more at this hour yesterday lists at most half of them, for 2 hours, while its feed answers; one alert per town, grouped by provider, a warning in Grafana only (see [Towns that lose half their scooters](#towns-that-lose-half-their-scooters)) |
 | ScootRadar feed discovery stale | no successful discovery for 2 hours |
 | ScootRadar source changed shape | a reader of a docked share's own station list that is not a GBFS feed (Malmö by bike's, Le Vélo par TBM's, StadtRAD Hamburg's, NS's list of OV-fiets' locations) did not know the shape of its answer twice or more in an hour, for 10 minutes (`scootradar_source_shape_errors_total`); one alert per reader, a warning in Grafana only. The source changed without a word: read it by hand, mend the reader and its saved sample, deploy the cache |
+| ScootRadar field nobody reads | a kind of reply has had, in the last 6 hours, a filled field that neither its reader nor `data/feed-fields.json` knows (`scootradar_feed_field_unread`), for an hour; one alert per kind of reply, with the number of fields in its label `fields`, a warning in Grafana only (see [Fields nobody reads](#fields-nobody-reads)) |
 | ScootRadar Whoosh ride area past its bounds | a Whoosh region's ride area reaches past its reviewed bounds, for 10 minutes (the last `scootradar_whoosh_ride_area_overshoot_meters` within 36 hours over 0, so that a restart, which clears the gauge until the region's next daily sweep, does not end it); one alert per feed, a warning in Grafana only. It ends at the first sweep within the bounds, up to a day after the fix. Up to 1 km the feed still serves, without the strip beyond; further, the sweep fails and "feed stopped" follows. Read the envelope from `whoosh_area_crosses_coverage`, move the bound in the feed's catalog, deploy the cache ([Whoosh](whoosh-app-map.md)) |
 | ScootRadar cache restarting | one build has restarted more than three times in an hour (a deploy is not counted) |
 | ScootRadar cache memory high | over 2.7 GB, or a V8 heap over 2.1 GB, for 15 minutes (the container's limit is 3072 MiB, of which the cache gives the heap 2304 MiB, and the heap runs out first) |
@@ -923,6 +924,18 @@ and `.**` at the end all there is below. Public documents go by their GBFS name
 their host (`json/api.tfl.gov.uk`), and app maps by operator (`bolt/vehicles`). A field that
 is filled and in neither list is counted in `scootradar_feed_field_unread{reader,field}`, of
 an unknown object only the object; one that is 0 or false everywhere is not.
+A field that is empty in every reply is in neither list, so that it shows by itself the day an
+operator fills it. On 24 December 2026 every filled field was decided on: 45 kinds of reply,
+417 fields read and 416 left out.
+
+For a field that shows up, look at what it holds in a reply the cache has already asked for,
+then choose one of three:
+
+- Read it, if the map or a town's page already shows the like for other operators, and move it
+  to `read`.
+- Propose it, if riders would see it for the first time, and put it in `left` as "not shown".
+- Put it in `left` with the reason: a number of the operator's own, the same thing said twice,
+  the state of the reply itself.
 
 The whole table, by host, is in `feed-fields.json` beside the snapshot, written every hour.
 A restart begins it again.

@@ -127,6 +127,25 @@
       "description": "Some docked shares are read from a station list that is not a GBFS feed, each by its own reader (watchSourceShape, src/lib/sourceShape.ts): where we read no GBFS feed, Malmö by bike's from Urban Sharing's rider API (urbansharing-dock-groups, src/lib/urbanSharingDockGroups.ts) and Le Vélo par TBM's from Bordeaux Métropole's dataset ci_vcub_p (bordeaux-vcub, src/lib/bordeauxVcub.ts); and ahead of its GBFS feed, OV-fiets' from NS's Places API (ns-ovfiets, src/lib/nsOvFiets.ts). Each counts an answer it cannot read, its list gone or a field renamed so that no station reads (scootradar_source_shape_errors_total, by reader): the owner has changed the source without a word, as a GBFS feed's would not, and its bikes are off the map, or old, until the reader follows; OV-fiets' fall back to openOV's GBFS copy while that is fresh. An empty list from NS is NS having no data, not a changed shape, and is not counted. Read the source again by hand, mend the reader and its saved sample, and deploy the cache. One error alone, a half-written answer, is not reported; a changed shape fails every collection, every 20 minutes or every minute while watched, so two in an hour is one. The counter starts at 0 for each reader with the cache, so the rule answers 0 when all is well, and increase() reads over a restart. Malmö's and Bordeaux's feeds are held until both apps carry their brands (docs/bikes-catalog-plan.md), so their readers stay at 0 until they are switched on; NS's is read whenever the cache has NS_API_KEY."
     },
     {
+      "uid": "scootradar-field-unread",
+      "title": "ScootRadar field nobody reads",
+      "expr": "count_values by (reader) (\"fields\", count by (reader) (max by (reader, field) (max_over_time(scootradar_feed_field_unread{job=\"scootradar-cache\"}[6h])))) or vector(0)",
+      "for": "1h",
+      "severity": "warning",
+      "noDataState": "KeepLast",
+      "perSeries": true,
+      "notificationSettings": {
+        "receiver": "grafana-only",
+        "group_by": [
+          "alertname",
+          "grafana_folder",
+          "reader"
+        ]
+      },
+      "summary": "{{ $labels.reader }}: {{ $labels.fields }} filled field(s) that nobody has decided on.",
+      "description": "An operator's reply holds something our reader doesn't take and data/feed-fields.json doesn't name: a new field, or one that was always empty and no longer is. Riders lose nothing by it, but it may be a price, a battery or a zone the map could show. scootradar_feed_field_unread names the fields, with how many hosts fill each, and feed-fields.json beside the snapshot has the whole table by host (docs/OBSERVABILITY.md, \"Fields nobody reads\"). Decide on each: read it, if the map or a town's page already shows the like for other operators; propose it, if riders would see it for the first time; or put it in `left` in data/feed-fields.json with the reason. Names and counts alone are kept: look at a value in a reply the cache has already asked for, or in a public document. One alert per kind of reply; \"fields\" is part of its labels, so one more field is a new alert. The fields of the last 6 hours count, so that a restart, which begins the table again, doesn't end it: it ends 6 hours after the cache knows what was decided."
+    },
+    {
       "uid": "scootradar-whoosh-ride-area",
       "title": "ScootRadar Whoosh ride area past its bounds",
       "expr": "max by (feed) (last_over_time(scootradar_whoosh_ride_area_overshoot_meters{job=\"scootradar-cache\"}[36h])) > bool 0",

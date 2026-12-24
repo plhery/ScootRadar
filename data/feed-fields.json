@@ -1,1 +1,786 @@
-{}
+{
+  "alpaca/clusters": {
+    "read": [
+      "errors.**", "data.ridableVehicleClusters[].coordinate.**"
+    ],
+    "left": {
+      "data.ridableVehicleClusters[].id": "cluster number; only its place is needed"
+    }
+  },
+  "alpaca/vehicles": {
+    "read": [
+      "errors.**", "data.ridableVehicles[].id", "data.ridableVehicles[].vehicleModel.vehicleType.name",
+      "data.ridableVehicles[].vehicleCurrentStatus.batteryPercentage", "data.ridableVehicles[].vehicleCurrentStatus.coordinate.**"
+    ],
+    "left": {
+      "data.ridableVehicles[].vehicleModel.id": "model number"
+    }
+  },
+  "atom/vehicles": {
+    "read": [
+      "currently_not_operating", "active_vehicle_ids[]", "hidden_vehicles[].id", "vehicles[].id", "vehicles[].type", "vehicles[].fuel_type",
+      "vehicles[].coordinates.latitude", "vehicles[].coordinates.longitude", "vehicles[].battery_level", "vehicles[].is_active_ride"
+    ],
+    "left": {
+      "vehicles[].battery_mode": "how the app draws the battery",
+      "vehicles[].reservation_minutes": "how long a rider may reserve it",
+      "vehicles[].night_mode.**": "night setting of the vehicle"
+    }
+  },
+  "beam/vehicles": {
+    "read": [
+      "[].id", "[].cityId", "[].latitude", "[].longitude", "[].batteryLevel", "[].formFactor"
+    ]
+  },
+  "binbin/vehicles": {
+    "read": [
+      "status", "data[].vehicleId", "data[].latitude", "data[].longitude", "data[].distance", "data[].vehicleTypeId", "data[].battery"
+    ],
+    "left": {
+      "resultStatus.**": "the reply's own status",
+      "data[].plate": "number on the vehicle; no link takes it",
+      "data[].status": "the app shows a vehicle whatever it says",
+      "data[].statusReason": "why the state changed, not for riders",
+      "data[].statusTs": "not the time of the position",
+      "data[].maxRideTimeAsMinute": "longest ride, one figure of the account",
+      "data[].defaultAreaId": "operator's area number",
+      "data[].campaign.**": "an offer on the vehicle, not shown",
+      "message": "the reply's own status",
+      "userFriendlyMessage": "the reply's own status"
+    }
+  },
+  "bird/vehicles": {
+    "read": [
+      "cell_ids[]", "reached_response_limit", "birds[].id", "birds[].brand_id", "birds[].area_key", "birds[].captive", "birds[].vehicle_class",
+      "birds[].location.latitude", "birds[].location.longitude", "birds[].battery_level", "birds[].estimated_range"
+    ],
+    "left": {
+      "birds[].code": "the vehicle's number",
+      "birds[].model": "model, not shown",
+      "birds[].partner_id": "the operator's own number of the fleet's owner",
+      "birds[].bounty_id": "a task for the operator's crew",
+      "birds[].pin_badge": "which mark the app puts on the pin",
+      "birds[].rider_rebalance_details.**": "offer to a rider who moves it, not shown"
+    }
+  },
+  "bolt/vehicles": {
+    "read": [
+      "code", "message", "data.categories[].id", "data.categories[].markers_on_map[].vehicle.id", "data.categories[].markers_on_map[].vehicle.vehicle_type",
+      "data.categories[].markers_on_map[].vehicle.location.lat", "data.categories[].markers_on_map[].vehicle.location.lng",
+      "data.categories[].markers_on_map[].vehicle.charge", "data.categories[].markers_on_map[].vehicle.hide_battery_charge"
+    ],
+    "left": {
+      "data.categories[].markers_on_map[].vehicle.z_index": "which marker the app draws on top",
+      "data.categories[].markers_on_map[].is_highlighted": "how the app draws the marker",
+      "data.categories[].markers_on_map[].is_clusterable": "whether the app may group the marker",
+      "data.style_config.**": "the app's pictures, colours and sizes",
+      "data.city_area_filters.**": "what the app asks for the areas by; holds none",
+      "data.inverted_area_group_filters.**": "what the app asks for the areas by; holds none",
+      "data.city_area_config.**": "a switch for how the app draws areas"
+    }
+  },
+  "dart/vehicles": {
+    "read": [
+      "result", "data.vehicle[].reg_no", "data.vehicle[].latitude", "data.vehicle[].longitude", "data.vehicle[].status", "data.vehicle[].power_percent",
+      "data.vehicle[].remaining_range"
+    ],
+    "left": {
+      "now_time": "time of the answer; ours is the same",
+      "data.reserve_cnt": "count of reservations",
+      "data.vehicle[].reward_type": "reward for the operator's own programme",
+      "data.vehicle[].region": "region name; the place says it",
+      "data.vehicle[].address": "address where last parked, never published",
+      "data.vehicle[].qr_code": "number on the vehicle; the app claims no link",
+      "data.vehicle[].parking_img": "parking photo, never published",
+      "data.vehicle[].mod_val": "model number",
+      "data.vehicle[].start_val": "operator's own value",
+      "data.vehicle[].start_date": "date the vehicle entered service",
+      "data.vehicle[].mod_date": "not the time of the position"
+    }
+  },
+  "dott/vehicles": {
+    "read": [
+      "changes[].field1.field1", "changes[].field1.field2.field1", "changes[].field1.field2.field2", "changes[].field1.field3", "changes[].field1.field5"
+    ],
+    "left": {
+      "changes[].field1.field4": "a number, the same on every vehicle looked at",
+      "changes[].field1.field6": "says the type again",
+      "changes[].field1.field7": "says the type again",
+      "changes[].field1.field8": "a number, the same on every vehicle looked at"
+    }
+  },
+  "gbfs/free_bike_status": {
+    "read": [
+      "last_updated", "data.bikes[].bike_id", "data.bikes[].vehicle_id", "data.bikes[].id", "data.bikes[].lat", "data.bikes[].lon", "data.bikes[].lng",
+      "data.bikes[].vehicle_type_id", "data.bikes[].pricing_plan_id", "data.bikes[].station_id", "data.bikes[].is_reserved", "data.bikes[].is_disabled",
+      "data.bikes[].current_fuel_percent", "data.bikes[].current_range_meters", "data.bikes[].hopp_battery_level", "data.bikes[].hopp_deeplink",
+      "data.bikes[].last_reported", "data.bikes[].rental_uris.ios", "data.bikes[].rental_uris.android", "data.bikes[].rental_uris.web"
+    ],
+    "left": {
+      "version": "GBFS version of the document",
+      "ttl": "we keep our own times for asking again",
+      "data.bikes[].name": "the bike's own number",
+      "data.bikes[].vehicle_type": "kind in words; the type says it",
+      "data.bikes[].form_factor": "the type says it",
+      "data.bikes[].propulsion_type": "the type says it",
+      "data.bikes[].system_id": "the system, known from the address",
+      "data.bikes[].provider_id": "the operator, known from the catalog",
+      "data.bikes[].available_until": "when a booked vehicle must be back; new to the map",
+      "data.bikes[].home_station_id": "a round trip starts at its own station",
+      "data.bikes[].vehicle_equipment": "child seats and the like, not shown",
+      "data.bikes[]._child_seat": "child seat, not shown",
+      "data.bikes[].last_updated": "the vehicle's own time, not shown",
+      "data.bikes[].hopp_code": "the scooter's number",
+      "data.bikes[].hopp_start_cost": "the price to unlock; the plan gives the same",
+      "data.bikes[].hopp_credits_per_min": "the price a minute; the plan gives the same"
+    }
+  },
+  "gbfs/gbfs": {
+    "read": [
+      "data.feeds[].name", "data.feeds[].url", "data.*.feeds[].name", "data.*.feeds[].url"
+    ],
+    "left": {
+      "version": "GBFS version of the document",
+      "ttl": "we keep our own times for asking again",
+      "last_updated": "this document's time; the vehicles' or stations' status has its own",
+      "last_update": "this document's time",
+      "lastUpdatedOther": "this document's time"
+    }
+  },
+  "gbfs/geofencing_zones": {
+    "read": [
+      "data.geofencing_zones.features[].geometry.**", "data.global_rules[].station_parking", "data.global_rules[].vehicle_type_ids[]",
+      "data.global_rules[].vehicle_type_id[]", "data.geofencing_zones.features[].properties.start", "data.geofencing_zones.features[].properties.end",
+      "data.geofencing_zones.features[].properties.rules[].vehicle_type_ids[]", "data.geofencing_zones.features[].properties.rules[].vehicle_type_id[]",
+      "data.geofencing_zones.features[].properties.rules[].ride_allowed", "data.geofencing_zones.features[].properties.rules[].ride_end_allowed",
+      "data.geofencing_zones.features[].properties.rules[].ride_through_allowed", "data.geofencing_zones.features[].properties.rules[].maximum_speed_kph",
+      "data.geofencing_zones.features[].properties.rules[].station_parking", "data.global_rules[].ride_end_allowed"
+    ],
+    "left": {
+      "version": "GBFS version of the document",
+      "ttl": "we keep our own times for asking again",
+      "last_updated": "this document's time; the vehicles' or stations' status has its own",
+      "data.geofencing_zones.type": "kind of the list, always the same",
+      "data.geofencing_zones.features[].type": "kind of the entry, always the same",
+      "data.geofencing_zones.features[].id": "the zone's number",
+      "data.geofencing_zones.features[].properties.name": "the zone's inner name; the map colours it",
+      "data.geofencing_zones.features[].properties.name[].**": "the zone's inner name; the map colours it",
+      "data.geofencing_zones.features[].properties.rules[].ride_start_allowed": "where a ride may start; the vehicles say if they rent",
+      "data.global_rules[].ride_start_allowed": "the rule outside every zone, not drawn",
+      "data.global_rules[].ride_through_allowed": "the rule outside every zone, not drawn",
+      "data.global_rules[].maximum_speed_kph": "the rule outside every zone, not drawn"
+    }
+  },
+  "gbfs/station_information": {
+    "read": [
+      "data.stations[].station_id", "data.stations[].name", "data.stations[].name[].language", "data.stations[].name[].text", "data.stations[].lat",
+      "data.stations[].lon", "data.stations[].is_virtual_station", "data.stations[].rental_uris.ios", "data.stations[].rental_uris.android",
+      "data.stations[].rental_uris.web", "data.stations[].station_area.**", "data.stations[].parking_type", "data.stations[].vehicle_capacity",
+      "data.stations[].vehicle_capacity.*", "data.stations[].vehicle_type_capacity.*", "data.stations[].vehicle_types_capacity[].**",
+      "data.stations[].vehicle_docks_capacity[].**", "data.stations[].vehicle_type_ids[]", "data.stations[].address", "data.stations[].capacity"
+    ],
+    "left": {
+      "version": "GBFS version of the document",
+      "ttl": "we keep our own times for asking again",
+      "last_updated": "this document's time; the vehicles' or stations' status has its own",
+      "last_update": "this document's time",
+      "lastUpdatedOther": "this document's time",
+      "data.stations[].short_name": "the station's number",
+      "data.stations[].short_name[].**": "the station's number",
+      "data.stations[].cross_street": "address; the card shows the name",
+      "data.stations[].post_code": "address; the card shows the name",
+      "data.stations[].region_id": "region number; towns are placed by position",
+      "data.stations[].rental_methods[]": "ways to pay, not shown",
+      "data.stations[].external_id": "the operator's own number",
+      "data.stations[].station_code": "the station's number",
+      "data.stations[].contact_phone": "phone of the station, not shown",
+      "data.stations[].parking_hoop": "whether there are bike stands, not shown",
+      "data.stations[].is_charging_station": "whether it charges bikes, not shown",
+      "data.stations[].is_valet_station": "true at test stations only",
+      "data.stations[].station_opening_hours": "hours of the station, not shown",
+      "data.stations[].has_kiosk": "whether there is a terminal, not shown",
+      "data.stations[].altitude": "height, not shown",
+      "data.stations[].geofenced_capacity": "room around the station, not shown",
+      "data.stations[].nearby_distance": "the operator's own distance",
+      "data.stations[].groups[]": "the operator's own groups",
+      "data.stations[].physical_configuration": "build of the station",
+      "data.stations[].obcn": "the station's number",
+      "data.stations[]._ride_code_support": "whether a code can be typed, not shown",
+      "data.stations[]._bcycle_station_type": "build of the station",
+      "data.stations[]._is_bonus": "bonus for bringing a bike, not shown",
+      "data.stations[]._is_connected": "whether the station is online",
+      "data.stations[]._has_overflow": "whether more bikes fit than docks",
+      "data.stations[].photo_urls[]": "picture, not shown",
+      "data.stations[].city": "town; towns are placed by position",
+      "data.stations[]._bluetooth_id": "number of a device at the station",
+      "data.stations[].is_charging": "whether it charges bikes, not shown",
+      "data.stations[].stationCode": "the station's number",
+      "data.stations[].electric_bike_surcharge_waiver": "a rebate for e-bikes, not shown",
+      "data.stations[].eightd_has_key_dispenser": "keys at the terminal, not shown"
+    }
+  },
+  "gbfs/station_status": {
+    "read": [
+      "last_updated", "lastUpdatedOther", "last_update", "data.stations[].station_id", "data.stations[].is_installed", "data.stations[].is_renting",
+      "data.stations[].is_returning", "data.stations[].num_bikes_available", "data.stations[].num_vehicles_available", "data.stations[].num_ebikes_available",
+      "data.stations[].num_bikes_available_types.electric", "data.stations[].num_bikes_available_types[].mechanical",
+      "data.stations[].num_bikes_available_types[].ebike", "data.stations[].num_docks_available", "data.stations[].num_bikes_disabled",
+      "data.stations[].num_vehicles_disabled", "data.stations[].vehicle_types_available[].vehicle_type_id", "data.stations[].vehicle_types_available[].count"
+    ],
+    "left": {
+      "version": "GBFS version of the document",
+      "ttl": "we keep our own times for asking again",
+      "data.stations[].last_reported": "old at stations whose counts are live",
+      "data.stations[].status": "in words; is_installed and is_renting say it",
+      "data.stations[].num_docks_disabled": "broken docks, not among the free ones",
+      "data.stations[].vehicle_docks_available[].**": "free docks by type; the same number as in all",
+      "data.stations[].num_bikes_available_types.classic": "what is left of all bikes once e-bikes are taken off",
+      "data.stations[].num_bikes_available_types.smart": "what is left of all bikes once e-bikes are taken off",
+      "data.stations[].num_bikes_overflow": "bikes beyond the docks, counted in all",
+      "data.stations[].num_scooters_available": "the counts by type say it",
+      "data.stations[].num_scooters_unavailable": "broken scooters, not to rent",
+      "data.stations[].num_ebikes_disabled": "broken e-bikes, not to rent",
+      "data.stations[].vehicle_types_available[].geofenced_count": "bikes beside the docks, counted in all",
+      "data.stations[].valet.**": "attended hours of a station, not shown",
+      "data.stations[].eightd_has_available_keys": "keys at the terminal, not shown",
+      "data.stations[].eightd_active_station_services[].**": "services of a station, not shown",
+      "data.stations[]._is_connected": "whether it is online; if not, is_renting says no",
+      "data.stations[].is_charging": "whether the station charges bikes, not shown",
+      "data.stations[].is_charging_station": "whether it charges bikes, not shown",
+      "data.stations[].stationCode": "the station's number",
+      "data.stations[].station_code": "the station's number",
+      "data.stations[].numBikesAvailable": "the same count under another name",
+      "data.stations[].numDocksAvailable": "the same count under another name",
+      "data.stations[].num_bikes_available_types.**": "what is left of all bikes once e-bikes are taken off"
+    }
+  },
+  "gbfs/system_pricing_plans": {
+    "read": [
+      "ttl", "data.plans[].plan_id", "data.plans[].name", "data.plans[].name[].language", "data.plans[].name[].text", "data.plans[].currency",
+      "data.plans[].price", "data.plans[].description", "data.plans[].description[].language", "data.plans[].description[].text", "data.plans[].is_taxable",
+      "data.plans[].per_min_pricing[].start", "data.plans[].per_min_pricing[].end", "data.plans[].per_min_pricing[].rate",
+      "data.plans[].per_min_pricing[].interval", "data.plans[].per_min_price[].start", "data.plans[].per_min_price[].end", "data.plans[].per_min_price[].rate",
+      "data.plans[].per_min_price[].interval", "data.plans[].per_km_pricing[]", "data.pricing_plans[].plan_id", "data.pricing_plans[].name",
+      "data.pricing_plans[].name[].language", "data.pricing_plans[].name[].text", "data.pricing_plans[].currency", "data.pricing_plans[].price",
+      "data.pricing_plans[].description", "data.pricing_plans[].description[].language", "data.pricing_plans[].description[].text",
+      "data.pricing_plans[].is_taxable", "data.pricing_plans[].per_min_pricing[].start", "data.pricing_plans[].per_min_pricing[].end",
+      "data.pricing_plans[].per_min_pricing[].rate", "data.pricing_plans[].per_min_pricing[].interval", "data.pricing_plans[].per_min_price[].start",
+      "data.pricing_plans[].per_min_price[].end", "data.pricing_plans[].per_min_price[].rate", "data.pricing_plans[].per_min_price[].interval",
+      "data.pricing_plans[].per_km_pricing[]"
+    ],
+    "left": {
+      "version": "GBFS version of the document",
+      "last_updated": "this document's time; the vehicles' or stations' status has its own",
+      "data.plans[].per_km_pricing[].**": "a plan with a distance price is not shown",
+      "data.plans[].url": "the plan's page; the card opens the app",
+      "data.plans[].provider_id": "the operator, known from the catalog",
+      "data.plans[].reservation_price_per_min": "price of a booking, not shown",
+      "data.plans[].reservation_price_flat_rate": "price of a booking, not shown",
+      "data.plans[].type": "pass or single ride; the name says it",
+      "data.plans[].validity_interval": "how long a pass holds; passes are not shown",
+      "data.plans[].per_min_pricing[].vehicle_type_id": "the plan's kind; its number says it",
+      "data.plans[].additional_fees[].**": "price of a pass, charge for parking outside, not shown",
+      "data.plans[].max_rental_duration": "longest ride, not shown"
+    }
+  },
+  "gbfs/system_regions": {
+    "read": [
+      "data.regions[].name", "data.regions[].name[].text"
+    ],
+    "left": {
+      "version": "GBFS version of the document",
+      "ttl": "we keep our own times for asking again",
+      "last_updated": "this document's time; the vehicles' or stations' status has its own",
+      "data.regions[].name[].language": "language of the name",
+      "data.regions[].region_id": "region number; towns are placed by position",
+      "data.regions[].region_name": "name of the region; towns are placed by position"
+    }
+  },
+  "gbfs/vehicle_status": {
+    "read": [
+      "last_updated", "data.vehicles[].bike_id", "data.vehicles[].vehicle_id", "data.vehicles[].id", "data.vehicles[].lat", "data.vehicles[].lon",
+      "data.vehicles[].lng", "data.vehicles[].vehicle_type_id", "data.vehicles[].pricing_plan_id", "data.vehicles[].station_id", "data.vehicles[].is_reserved",
+      "data.vehicles[].is_disabled", "data.vehicles[].current_fuel_percent", "data.vehicles[].current_range_meters", "data.vehicles[].hopp_battery_level",
+      "data.vehicles[].hopp_deeplink", "data.vehicles[].last_reported", "data.vehicles[].rental_uris.ios", "data.vehicles[].rental_uris.android",
+      "data.vehicles[].rental_uris.web"
+    ],
+    "left": {
+      "version": "GBFS version of the document",
+      "ttl": "we keep our own times for asking again",
+      "data.vehicles[].name": "the bike's own number",
+      "data.vehicles[].vehicle_type": "kind in words; the type says it",
+      "data.vehicles[].form_factor": "the type says it",
+      "data.vehicles[].propulsion_type": "the type says it",
+      "data.vehicles[].system_id": "the system, known from the address",
+      "data.vehicles[].provider_id": "the operator, known from the catalog",
+      "data.vehicles[].available_until": "when a booked vehicle must be back; new to the map",
+      "data.vehicles[].home_station_id": "a round trip starts at its own station",
+      "data.vehicles[].vehicle_equipment": "child seats and the like, not shown",
+      "data.vehicles[]._child_seat": "child seat, not shown",
+      "data.vehicles[].last_updated": "the vehicle's own time, not shown",
+      "data.vehicles[].hopp_code": "the scooter's number",
+      "data.vehicles[].hopp_start_cost": "the price to unlock; the plan gives the same",
+      "data.vehicles[].hopp_credits_per_min": "the price a minute; the plan gives the same"
+    }
+  },
+  "gbfs/vehicle_types": {
+    "read": [
+      "data.vehicle_types[].vehicle_type_id", "data.vehicle_types[].form_factor", "data.vehicle_types[].propulsion_type",
+      "data.vehicle_types[].default_pricing_plan_id", "data.vehicle_types[].max_range_meters", "data.vehicle_types[].return_constraint"
+    ],
+    "left": {
+      "version": "GBFS version of the document",
+      "ttl": "we keep our own times for asking again",
+      "last_updated": "this document's time; the vehicles' or stations' status has its own",
+      "data.vehicle_types[].name": "the operator's inner name of the type",
+      "data.vehicle_types[].name[].**": "the operator's inner name of the type",
+      "data.vehicle_types[].description[].**": "words about the model, not shown",
+      "data.vehicle_types[]._description": "words about the model, not shown",
+      "data.vehicle_types[].make": "maker, not shown",
+      "data.vehicle_types[].make[].**": "maker, not shown",
+      "data.vehicle_types[].model": "model, not shown",
+      "data.vehicle_types[].model[].**": "model, not shown",
+      "data.vehicle_types[].color": "colour of the vehicle, not shown",
+      "data.vehicle_types[].pricing_plan_ids[]": "every plan, passes too; the default one is read",
+      "data.vehicle_types[].default_reserve_time": "how long a booking holds; the map books nothing",
+      "data.vehicle_types[].rider_capacity": "seats, not shown",
+      "data.vehicle_types[].cargo_volume_capacity": "load, not shown",
+      "data.vehicle_types[].cargo_load_capacity": "load, not shown",
+      "data.vehicle_types[].wheel_count": "wheels, not shown",
+      "data.vehicle_types[].max_permitted_speed": "top speed, not shown",
+      "data.vehicle_types[].rated_power": "motor power, not shown",
+      "data.vehicle_types[].vehicle_image": "picture of the model, not shown",
+      "data.vehicle_types[].vehicle_assets.**": "the operator's own icons; the map draws its own",
+      "data.vehicle_types[].vehicle_accessories[]": "equipment, not shown",
+      "data.vehicle_types[].eco_labels[].**": "emission labels, not shown",
+      "data.vehicle_types[].g_CO2_km": "emissions, not shown",
+      "data.vehicle_types[].min_age": "youngest rider, not shown"
+    }
+  },
+  "gcoo/areas": {
+    "read": [
+      "geofence_areas[].id", "geofence_areas[].zone_type", "geofence_areas[].paths.**", "no_parking_areas[].id", "no_parking_areas[].paths.**"
+    ],
+    "left": {
+      "geofence_areas[].region_id": "region number; a zone goes to its town by place",
+      "geofence_areas[].bounds.**": "box, worked out from the outline",
+      "no_parking_areas[].northeast_lat": "box, worked out from the outline",
+      "no_parking_areas[].northeast_lng": "box, worked out from the outline",
+      "no_parking_areas[].southwest_lat": "box, worked out from the outline",
+      "no_parking_areas[].southwest_lng": "box, worked out from the outline",
+      "service_areas[].**": "service area outlines, not a rule for riders"
+    }
+  },
+  "gcoo/markers": {
+    "read": [
+      "response.list[].id", "response.list[].lat", "response.list[].lng", "response.list[].battery", "response.list[].gcooter_status",
+      "response.list[].is_activated", "response.list[].model_info.id", "response.list[].model_info.type", "response.list[].count",
+      "response.list[].movable_distance_info.value", "response.list[].movable_distance_info.unit"
+    ],
+    "left": {
+      "result_code": "the reply's own status",
+      "response.list[].scooter_number": "number on the vehicle; the app claims no link with it",
+      "response.list[].model_info.name": "model name, not shown",
+      "response.list[].region_id": "operator's region number",
+      "response.list[].region_name": "operator's region name",
+      "response.list[].zone_info.**": "details of discount parking spots, not a vehicle"
+    }
+  },
+  "jet-rider/parking": {
+    "read": [
+      "succeeded", "errors.**", "data.id", "data.transports[].identifier", "data.transports[].type", "data.transports[].state", "data.transports[].parkingId",
+      "data.transports[].location.**", "data.transports[].charge.batteryPercent", "data.transports[].charge.remainKm", "data.transports[].model.name"
+    ],
+    "left": {
+      "data.transports[].charge.batteryForActiveInHours": "hours left riding; the range is read",
+      "data.transports[].charge.batteryForPassiveInHours": "hours left standing",
+      "data.transports[].charge.status": "word for the charge; the percent is read",
+      "data.transports[].model.id": "number of the model; its name is read",
+      "data.transports[].model.imageUrl": "picture of the model",
+      "data.transports[].displayedIdentifier": "the same number as written on the vehicle",
+      "data.description": "text on the parking place",
+      "data.address": "address of the parking place",
+      "data.imageUrls.**": "pictures of the parking place"
+    }
+  },
+  "jet-rider/polygon": {
+    "read": [
+      "succeeded", "errors.**", "transports[].identifier", "transports[].type", "transports[].state", "transports[].parkingId", "transports[].location.**",
+      "transports[].charge.batteryPercent", "transports[].charge.remainKm", "transports[].model.name"
+    ],
+    "left": {
+      "transports[].charge.batteryForActiveInHours": "hours left riding; the range is read",
+      "transports[].charge.batteryForPassiveInHours": "hours left standing",
+      "transports[].charge.status": "word for the charge; the percent is read",
+      "transports[].model.id": "number of the model; its name is read",
+      "transports[].model.imageUrl": "picture of the model",
+      "transports[].displayedIdentifier": "the same number as written on the vehicle"
+    }
+  },
+  "jet-rider/rate": {
+    "read": [
+      "succeeded", "errors.**", "modelName", "rate.entries[].periodMinute", "rate.entries[].debit.value100", "rate.entries[].debit.culture",
+      "rate.entries[].activationCost.value100", "rate.entries[].activationCost.culture", "rate.entries[].useActivationCost"
+    ],
+    "left": {
+      "rate.entries[].debit.value": "the same amount, written otherwise",
+      "rate.entries[].debit.valueFormatted": "the same amount, written otherwise",
+      "rate.entries[].debit.valueFormattedWithoutZero": "the same amount, written otherwise",
+      "rate.entries[].activationCost.value": "the same amount, written otherwise",
+      "rate.entries[].activationCost.valueFormatted": "the same amount, written otherwise",
+      "rate.entries[].activationCost.valueFormattedWithoutZero": "the same amount, written otherwise",
+      "rate.entries[].displayName": "name of the tariff",
+      "rate.entries[].id": "number of the tariff",
+      "rate.entries[].rateType": "kind of tariff; the minutes say it",
+      "rate.entries[].culture": "the debit's own is read",
+      "rate.entries[].items[].**": "steps of the tariff; the rate per minute is read",
+      "rate.entries[].verifyCost.**": "amount checked before a ride, not its price",
+      "rate.entries[].useVerifyCost": "whether an amount is checked before a ride",
+      "rate.entries[].forgiveCost.**": "another amount of the tariff, not its price",
+      "rate.entries[].useForgiveCost": "whether that amount applies",
+      "rate.entries[].insuranceCost.**": "insurance; not known if a rider may refuse it",
+      "rate.entries[].insuranceCoverage.**": "what the insurance pays",
+      "rate.entries[].insuranceProviderCode": "who insures",
+      "rate.entries[].insuranceApplicabilityInformation[]": "text on the insurance",
+      "type": "kind of vehicle, known from the map",
+      "identifier": "the vehicle asked for",
+      "displayedIdentifier": "the same number as written on the vehicle",
+      "charge.**": "charge of the one vehicle asked for",
+      "insideEndZones[]": "numbers of zones; no outline with them",
+      "insideUseZones[]": "numbers of zones; no outline with them",
+      "location.**": "place of the one vehicle asked for",
+      "modelId": "number of the model; its name is read",
+      "vendorId": "number of the fleet's owner",
+      "state": "state of the one vehicle asked for",
+      "lockType": "kind of lock",
+      "modelImgUrl": "picture of the model",
+      "cityId": "operator's city number"
+    }
+  },
+  "jet-rider/vehicles": {
+    "read": [
+      "succeeded", "errors.**", "entries.transports[].identifier", "entries.transports[].type", "entries.transports[].location.**",
+      "entries.transports[].batteryPercent", "entries.parkings[].id", "entries.parkings[].location.**", "entries.parkings[].countScooters",
+      "entries.parkings[].countBikes"
+    ],
+    "left": {
+      "entries.parkings[].isEmpty": "the counts say it",
+      "entries.parkings[].radius": "size of the parking place",
+      "entries.transports[].displayedIdentifier": "the same number as written on the vehicle",
+      "useZoneId": "number of the riding zone; no outline with it",
+      "useZoneIds[]": "numbers of the riding zones; no outline with them"
+    }
+  },
+  "jet/vehicles": {
+    "read": [
+      "transports[].id", "transports[].type", "transports[].coordinates.lat", "transports[].coordinates.lng", "transports[].battery_percent",
+      "transports[].is_ride_active", "transport_clusters[].**", "code", "error.**"
+    ]
+  },
+  "json/api.sharedmobility.ch": {
+    "read": [
+      "[].properties.provider.id", "geoJsonSearchInformations[].properties.provider.id"
+    ],
+    "left": {
+      "[].**": "the vehicle found; only whose it is is read",
+      "geoJsonSearchInformations[].**": "the vehicle found; only whose it is is read"
+    }
+  },
+  "json/api.tfl.gov.uk": {
+    "read": [
+      "[].id", "[].commonName", "[].lat", "[].lon", "[].additionalProperties[].key", "[].additionalProperties[].value", "[].additionalProperties[].modified"
+    ],
+    "left": {
+      "[].$type": "technical type name",
+      "[].url": "address of the record",
+      "[].placeType": "always a docking station",
+      "[].additionalProperties[].$type": "technical type name",
+      "[].additionalProperties[].category": "always the same word",
+      "[].additionalProperties[].sourceSystemKey": "always the same word"
+    }
+  },
+  "json/data.lillemetropole.fr": {
+    "read": [
+      "features[].id", "features[].geometry.type", "features[].geometry.coordinates[]", "features[].properties.objectid", "features[].properties.numero_voie",
+      "features[].properties.nom_voie", "features[].properties.commune", "features[].properties.typologie", "features[].properties.type_engin",
+      "numberMatched"
+    ],
+    "left": {
+      "type": "always a collection",
+      "numberReturned": "the page's size",
+      "timeStamp": "time of the answer, not of the list",
+      "links[].**": "links to other pages and formats",
+      "features[].type": "always a feature",
+      "features[].geometry_name": "name of the column",
+      "features[].properties.code_postal": "postcode; the address has the town",
+      "features[].properties.code_insee": "statistics code of the town",
+      "features[].properties.date_creation": "when the record was made",
+      "features[].properties.date_create": "when the record was made",
+      "features[].properties.date_modif": "when the record was edited",
+      "features[].properties.proprietaire": "who owns the place, always the metropolis",
+      "features[].properties.x_long": "the place again",
+      "features[].properties.y_lat": "the place again"
+    }
+  },
+  "json/datahub.bordeaux-metropole.fr": {
+    "read": [
+      "[].ident", "[].nom", "[].etat", "[].nbplaces", "[].nbvelos", "[].nbelec", "[].mdate", "[].geo_point_2d.lat", "[].geo_point_2d.lon"
+    ],
+    "left": {
+      "[].nbclassiq": "pedal bikes, the bikes less the electric ones"
+    }
+  },
+  "json/iot.hamburg.de": {
+    "read": [
+      "value[].properties.layerName", "value[].Observations[].result", "value[].Observations[].phenomenonTime", "value[].Thing.@iot.id",
+      "value[].Thing.description", "value[].Thing.Locations[].location.geometry.**"
+    ],
+    "left": {
+      "value[].@iot.id": "number of the count; the station's is read",
+      "value[].Thing.Locations[].location.type": "always a feature"
+    }
+  },
+  "json/rider.api.urbansharing.com": {
+    "read": [
+      "data[].id", "data[].title", "data[].state", "data[].online", "data[].availabilityInfo.availableDocks",
+      "data[].availabilityInfo.availableVehicleCategories[].category", "data[].availabilityInfo.availableVehicleCategories[].count",
+      "data[].geometry.center.coordinates.**"
+    ],
+    "left": {
+      "data[].createdAt": "when the station was added",
+      "data[].updatedAt": "when its record was last edited, not its counts",
+      "data[].type": "physical station",
+      "data[].name": "number, already in the title",
+      "data[].subtitle": "address; the title names the station",
+      "data[].address": "address; the title names the station",
+      "data[].geometry.center.type": "always a point",
+      "data[].availabilityInfo.**": "totals, broken and reserved; the empty docks and bikes are read",
+      "data[].geometry.elevation": "height of the station",
+      "data[].geometry.geofenceLock.**": "area in which a lock opens",
+      "data[].geometry.geofenceRequest.**": "area in which the app offers the station"
+    }
+  },
+  "json/sharedmobility.ch": {
+    "read": [
+      "systems[].id", "systems[].url"
+    ]
+  },
+  "json/velospot.info": {
+    "read": [
+      "[].id", "[].latitude", "[].longitude", "[].type", "[].out_of_service", "[].available_vehicles[].type", "[].available_vehicles[].count"
+    ],
+    "left": {
+      "[].station_type": "1 to 4, by what stands there; the counts say it"
+    }
+  },
+  "kickgoing/vehicles": {
+    "read": [
+      "map_radius", "clustered_kickscooters[].**", "kickscooters[].id", "kickscooters[].lat", "kickscooters[].lng", "kickscooters[].mobility_type",
+      "kickscooters[].provider", "kickscooters[].battery_rate"
+    ],
+    "left": {
+      "kickscooters[].serial_number": "number on the vehicle; no link takes it",
+      "kickscooters[].battery_available_minutes": "minutes left; the card shows kilometres",
+      "kickscooters[].alliance": "which app shares the vehicle; provider says whose",
+      "kickscooters[].manufacture_by": "maker, not shown",
+      "service_area_centers[].**": "centres of the operator's areas",
+      "nodes[].**": "parking spots of the operator's map"
+    }
+  },
+  "lime/vehicles": {
+    "read": [
+      "data.attributes.current_level", "data.attributes.bike_pins[].type", "data.attributes.bike_pins[].provider", "data.attributes.bike_pins[].id",
+      "data.attributes.bike_pins[].secondary_id", "data.attributes.bike_pins[].location.latitude", "data.attributes.bike_pins[].location.longitude",
+      "data.attributes.bike_pins[].battery_percentage"
+    ],
+    "left": {
+      "data.id": "an id of the answer, not of a vehicle",
+      "data.type": "the kind of answer, always the same",
+      "data.attributes.bike_pins[].sub_type_name": "the type again, or the seated model, shown as a scooter",
+      "data.attributes.bike_pins[].pin.**": "which of the app's pictures the pin has",
+      "data.attributes.icons.**": "the app's pictures and their addresses",
+      "data.attributes.levels.**": "the zooms at which the app groups its pins",
+      "data.attributes.density_pin": "how the app draws groups of pins"
+    }
+  },
+  "luup/ports": {
+    "read": [
+      "[].portId", "[].cityId", "[].location.latitude", "[].location.longitude", "[].isAvailable", "[].availableKickboardCount", "[].openAt.**",
+      "[].closeAt.**"
+    ],
+    "left": {
+      "[].availableCycleCount": "e-bikes at the port, not shown yet",
+      "[].availableSeatboardCount": "seated scooters at the port, a kind not shown",
+      "[].name": "port name; a scooter's card has no place for it",
+      "[].returnableDeviceCount": "free places at the port, not shown yet",
+      "[].maximumDeviceCount": "places at the port in all",
+      "[].portType": "what kind of port, not shown"
+    }
+  },
+  "ns/locations": {
+    "read": [
+      "payload[].locations[].name", "payload[].locations[].description", "payload[].locations[].lat", "payload[].locations[].lng",
+      "payload[].locations[].extra.locationCode", "payload[].locations[].extra.rentalBikes", "payload[].locations[].open"
+    ],
+    "left": {
+      "payload[].locations[].openingHours[].**": "opening hours, not shown yet",
+      "payload[].locations[].nextOpeningTime": "opening hours in words",
+      "payload[].locations[].stationCode": "railway station's code",
+      "payload[].locations[].link.**": "link to the operator's own record",
+      "payload[].locations[].thumbnail.**": "small picture",
+      "payload[].locations[].extra.serviceType": "staffed, key machine or lockers; not shown",
+      "payload[].locations[].extra.type": "the same word for every place",
+      "payload[].locations[].infoImages[].**": "texts and pictures on renting, in Dutch",
+      "payload[].locations[].apps.**": "other apps, none here",
+      "payload[].locations[].sites.**": "other sites, none here",
+      "payload[].locations[].nearbyMeLocationId.**": "number of the place in the operator's app",
+      "payload[].locations[].street": "address; the card names the station",
+      "payload[].locations[].houseNumber": "address; the card names the station",
+      "payload[].locations[].postalCode": "address; the card names the station",
+      "payload[].locations[].city": "address; the card names the station",
+      "payload[].locations[].sapId": "number in the operator's accounts",
+      "payload[].type": "about the whole list, not one place",
+      "payload[].name": "about the whole list, not one place",
+      "payload[].stationFacilityType": "about the whole list, not one place",
+      "payload[].nearbyMeMarkerIconName": "about the whole list, not one place",
+      "payload[].identifiers.**": "about the whole list, not one place",
+      "payload[].categories.**": "about the whole list, not one place",
+      "payload[].listLogoImage.**": "about the whole list, not one place",
+      "payload[].primaryColor": "about the whole list, not one place",
+      "payload[].open": "about the whole list, not one place",
+      "payload[].openingHours.**": "about the whole list, not one place",
+      "payload[].keywords.**": "about the whole list, not one place",
+      "payload[].stationBound": "about the whole list, not one place",
+      "payload[].headerImage.**": "about the whole list, not one place",
+      "payload[].advertImages.**": "about the whole list, not one place",
+      "payload[].infoImages.**": "about the whole list, not one place",
+      "payload[].nextOpeningTime": "about the whole list, not one place",
+      "links.**": "links of the reply itself",
+      "meta.**": "about the reply itself"
+    }
+  },
+  "ridemovi/vehicles": {
+    "read": [
+      "code", "data.showNearbyBikes", "data.nearbyBikes[].id", "data.nearbyBikes[].lat", "data.nearbyBikes[].lon", "data.nearbyBikes[].distance",
+      "data.nearbyBikes[].bikeType", "data.nearbyBikes[].cityId", "data.nearbyBikes[].bikePowerBatteryStatus.soc",
+      "data.nearbyBikes[].estimatedTravelDistanceInKM", "data.showNearbyParking", "data.showNearbyNoParkingArea", "data.showNearbyNoRidingArea",
+      "data.nearbyNoParkingAreas[].id", "data.nearbyNoParkingAreas[].vehicleType", "data.nearbyNoParkingAreas[].disabled",
+      "data.nearbyNoParkingAreas[].fence.**", "data.nearbyNoRidingAreas[].id", "data.nearbyNoRidingAreas[].vehicleType", "data.nearbyNoRidingAreas[].disabled",
+      "data.nearbyNoRidingAreas[].fence.**", "data.nearbyParking[].id", "data.nearbyParking[].vehicleType", "data.nearbyParking[].lat",
+      "data.nearbyParking[].lon", "data.nearbyParking[].name"
+    ],
+    "left": {
+      "data.nearbyBikes[].bikeNo": "number on the vehicle, never published",
+      "data.nearbyBikes[].bikePowerBatteryStatus.lockId": "number of the lock",
+      "message": "the reply's own status",
+      "data.nearbyBikes[].batteryVoltage": "battery's inner figure; its charge is read",
+      "data.nearbyBikes[].bikePowerBatteryStatus.**": "battery's inner figures; its charge is read",
+      "data.nearbyBikes[].lockType": "kind of lock",
+      "data.nearbyBikes[].country": "the place says it",
+      "data.nearbyBikes[].unridden": "whether it has stood long; with a discount, not shown",
+      "data.showNearbyLowSpeedArea": "whether the app draws these zones",
+      "data.nearbyNoParkingAreas[].cityId": "the operator's city number",
+      "data.nearbyNoParkingAreas[].name": "the area's inner name",
+      "data.nearbyNoParkingAreas[].lat": "middle of the outline",
+      "data.nearbyNoParkingAreas[].lon": "middle of the outline",
+      "data.nearbyNoParkingAreas[].pos.**": "middle of the outline",
+      "data.nearbyNoParkingAreas[].createTime": "when the record was made",
+      "data.nearbyNoParkingAreas[].updateTime": "when the record was edited",
+      "data.nearbyNoParkingAreas[].fenceId": "the outline's number",
+      "data.nearbyNoRidingAreas[].cityId": "the operator's city number",
+      "data.nearbyNoRidingAreas[].name": "the area's inner name",
+      "data.nearbyNoRidingAreas[].lat": "middle of the outline",
+      "data.nearbyNoRidingAreas[].lon": "middle of the outline",
+      "data.nearbyNoRidingAreas[].pos.**": "middle of the outline",
+      "data.nearbyNoRidingAreas[].createTime": "when the record was made",
+      "data.nearbyNoRidingAreas[].updateTime": "when the record was edited",
+      "data.nearbyNoRidingAreas[].fenceId": "the outline's number",
+      "data.nearbyNoParkingAreas[].tmpLockForbidden": "whether a short stop is forbidden too; the map shows where a ride may end",
+      "data.nearbyParking[].cityId": "the operator's city number",
+      "data.nearbyParking[].fence.**": "outline of the place; the map marks its middle",
+      "data.nearbyParking[].nearbyBikeCount": "vehicles at the place; the map draws each",
+      "data.nearbyParking[].createTime": "when the record was made",
+      "data.nearbyParking[].updateTime": "when the record was edited",
+      "data.nearbyParking[].bikeCommonParkingId": "the place's number again",
+      "data.nearbyParking[].fenceId": "the outline's number",
+      "data.nearbyParking[].buffer": "the operator's own tolerance around the place",
+      "data.nearbyParking[].parkingReward.**": "discount for ending a ride there, not shown",
+      "data.nearbyBikes[].unriddenReward.**": "discount on a vehicle long unused, not shown",
+      "data.nearbyLowSpeedAreas[].id": "a slow zone; its speed is empty so far",
+      "data.nearbyLowSpeedAreas[].cityId": "a slow zone; its speed is empty so far",
+      "data.nearbyLowSpeedAreas[].name": "a slow zone; its speed is empty so far",
+      "data.nearbyLowSpeedAreas[].vehicleType": "a slow zone; its speed is empty so far",
+      "data.nearbyLowSpeedAreas[].lat": "a slow zone; its speed is empty so far",
+      "data.nearbyLowSpeedAreas[].lon": "a slow zone; its speed is empty so far",
+      "data.nearbyLowSpeedAreas[].pos.**": "a slow zone; its speed is empty so far",
+      "data.nearbyLowSpeedAreas[].fence.**": "a slow zone; its speed is empty so far",
+      "data.nearbyLowSpeedAreas[].createTime": "a slow zone; its speed is empty so far",
+      "data.nearbyLowSpeedAreas[].updateTime": "a slow zone; its speed is empty so far",
+      "data.nearbyLowSpeedAreas[].fenceId": "a slow zone; its speed is empty so far",
+      "data.nearbyLowSpeedAreas[].zoneIdentifier": "a slow zone; its speed is empty so far"
+    }
+  },
+  "ryde/vehicles": {
+    "read": [
+      "observedAt", "returnedCount", "scooters[].id", "scooters[].lat", "scooters[].lng"
+    ]
+  },
+  "skyss/services": {
+    "read": [
+      "data.mobilityServices_v2[].services[].zone", "data.mobilityServices_v2[].services[].vendor", "data.mobilityServices_v2[].services[].type",
+      "data.mobilityServices_v2[].services[].status"
+    ]
+  },
+  "skyss/vehicles": {
+    "read": [
+      "data.nearbyVehicles_v4[].__typename", "data.nearbyVehicles_v4[].id", "data.nearbyVehicles_v4[].vendor", "data.nearbyVehicles_v4[].lat",
+      "data.nearbyVehicles_v4[].lon", "data.nearbyVehicles_v4[].type"
+    ]
+  },
+  "swing/vehicles": {
+    "read": [
+      "__status", "vehicles[].imei", "vehicles[].lat", "vehicles[].lng", "vehicles[].type", "vehicles[].vendor", "meta.calcBounds.**", "meta.throttleMs"
+    ],
+    "left": {
+      "vehicles[].battery": "four words from full to low, no percent",
+      "vehicles[].model": "vehicle model, not shown",
+      "vehicles[].selected": "map display state",
+      "places[].**": "places of the operator's own map",
+      "clusters[].**": "groups shown when zoomed out"
+    }
+  },
+  "voi/vehicles": {
+    "read": [
+      "data.vehicle_groups[].vehicles[].category", "data.vehicle_groups[].vehicles[].id", "data.vehicle_groups[].vehicles[].location.lat",
+      "data.vehicle_groups[].vehicles[].location.lng", "data.vehicle_groups[].vehicles[].zone_id", "data.vehicle_groups[].vehicles[].battery"
+    ],
+    "left": {
+      "data.vehicle_groups[].group_type": "names the group; each vehicle has its category",
+      "data.vehicle_groups[].price_token": "stands for the group's price; no price is named",
+      "data.vehicle_groups[].vehicles[].locked": "true for a parked vehicle; doesn't mean it can't be rented",
+      "data.vehicle_groups[].vehicles[].lock.**": "the kind and state of the lock, as locked",
+      "data.vehicle_groups[].vehicles[].lockType": "the kind of lock",
+      "data.vehicle_groups[].vehicles[].rider_rebalance": "false on every vehicle seen",
+      "data.vehicle_groups[].vehicles[].short": "the vehicle's short code; the card shows none"
+    }
+  },
+  "whoosh/areas": {
+    "read": [
+      "areas[].type", "areas[].enabled", "areas[].borders.**"
+    ],
+    "left": {
+      "areas[].id": "number of the area",
+      "areas[].name": "operator's name for the area"
+    }
+  },
+  "whoosh/vehicles": {
+    "read": [
+      "devices[].id", "devices[].model", "devices[].state.status", "devices[].state.position.point.lat", "devices[].state.position.point.lng",
+      "devices[].battery.power", "devices[].battery.distanceToCharge.**"
+    ],
+    "left": {
+      "devices[].code": "number on the vehicle; no link takes it",
+      "devices[].battery.timeToCharge.**": "time left; the range in kilometres is read"
+    }
+  }
+}
