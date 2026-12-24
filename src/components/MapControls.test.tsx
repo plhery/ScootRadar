@@ -67,11 +67,16 @@ describe('MapControls', () => {
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
   });
 
-  it('replaces the icon with a spinner and cannot be pressed while locating', () => {
-    const { props, container } = renderControls({ locatedOnce: false, locating: true });
-
+  it('replaces the icon with a spinner and cannot be pressed while locating, and keeps the focus', () => {
+    const { props, container, rerender } = renderControls({ locatedOnce: false });
     const button = screen.getByRole('button', { name: 'Near me' });
-    expect(button).toBeDisabled();
+    button.focus();
+    rerender(<I18nProvider><MapControls {...props} locating /></I18nProvider>);
+
+    // A button that is `disabled` loses the focus in a browser, though not here.
+    expect(button).toHaveFocus();
+    expect(button).toBeEnabled();
+    expect(button).toHaveAttribute('aria-disabled', 'true');
     expect(button.querySelector('.mini-spinner')).toBeInTheDocument();
     expect(button.querySelector('svg')).not.toBeInTheDocument();
     expect(screen.getByRole('status')).toHaveTextContent('Finding your location…');

@@ -8,7 +8,9 @@ import type { LiveLocationError } from '@/lib/useLiveLocation';
 import { formatUiText, type UiText } from '@/lib/uiText';
 import type { VehicleMode } from '@/lib/vehicleMode';
 import { vehicleText, vehicleWord } from '@/lib/vehicleWords';
+import { useFocusHandover } from '@/lib/useFocusHandover';
 import Icon from './Icon';
+import RetryButton from './RetryButton';
 
 interface MapNoticesProps {
   /** Why scooters could not be loaded; null when there is nothing to say. */
@@ -32,6 +34,13 @@ interface MapNoticesProps {
   children?: ReactNode;
   /** What the map shows, which the notices name: scooters, bikes, or both. */
   vehicles?: VehicleMode;
+}
+
+/** Each of its buttons but "See how" closes it, and the focus goes on to the search bar with them. */
+function LocationCard({ children }: { children: ReactNode }) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  useFocusHandover(cardRef);
+  return <div ref={cardRef} className="location-card glass">{children}</div>;
 }
 
 /** What went wrong, under the search bar: scooters that did not load, a location that is off or not found. */
@@ -79,9 +88,7 @@ export default function MapNotices({
         <div className="load-banner glass" role="alert">
           <Icon name="warning" size={17} strokeWidth={2.2} />
           <span>{t(vehicleWord(failureReasonKey(loadFailure), vehicles))}</span>
-          <button type="button" className="retry-button" aria-busy={loading} onClick={tap(onRetryLoad)}>
-            <span>{t('dock.tryAgain')}</span>
-          </button>
+          <RetryButton busy={loading} onRetry={onRetryLoad}>{t('dock.tryAgain')}</RetryButton>
         </div>
       )}
       {/* Always there: a screen reader says what comes to stand in an announcing
@@ -102,7 +109,7 @@ export default function MapNotices({
           </div>
         )}
         {locationError && (
-          <div className="location-card glass">
+          <LocationCard>
             <span className="location-card-symbol">
               <Icon name="locationOff" size={19} />
             </span>
@@ -145,7 +152,7 @@ export default function MapNotices({
             >
               <Icon name="close" size={17} />
             </button>
-          </div>
+          </LocationCard>
         )}
       </div>
       {!loadFailure && !maintenance && !locationError && children}

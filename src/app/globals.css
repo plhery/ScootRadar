@@ -264,7 +264,8 @@ button {
   color: inherit;
   touch-action: manipulation;
 }
-button:disabled {
+button:disabled,
+button[aria-disabled='true'] {
   cursor: default;
 }
 input {
@@ -2150,7 +2151,7 @@ svg {
   place-items: center;
   color: var(--blue);
 }
-.fab:disabled {
+.fab[aria-disabled='true'] {
   color: var(--ink-3);
 }
 /* Before the first fix the locate button carries its label. */
@@ -2638,7 +2639,7 @@ svg {
     .map-style-options > button,
     .sheet-back,
     .chip
-  ):active:not(:disabled) {
+  ):active:not(:disabled, [aria-disabled='true']) {
   transform: scale(0.96);
 }
 @media (hover: hover) and (pointer: fine) {
@@ -2661,7 +2662,7 @@ svg {
   .place-row:not([role='option']):hover {
     background: var(--fill-quaternary);
   }
-  .fab:hover:not(:disabled) {
+  .fab:hover:not([aria-disabled='true']) {
     background: var(--raised-bg);
   }
   .chip:hover {
@@ -2689,7 +2690,7 @@ svg {
   }
   .card-actions > *:hover,
   .sheet-primary:hover,
-  .near-me:hover:not(:disabled),
+  .near-me:hover:not([aria-disabled='true']),
   .dock-retry:hover,
   .card-link:hover,
   .load-banner button:hover,

@@ -404,6 +404,19 @@ describe('ScooterCard', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Couldn’t find a walking route.');
   });
 
+  it('keeps the focus in the card when Directions gives way to Google Maps, or to nothing', () => {
+    const { setWalk, unmount } = renderCard();
+    const around = document.querySelector<HTMLElement>('.scooter-card')!.parentElement!;
+    around.tabIndex = -1;
+    screen.getByRole('button', { name: 'Directions' }).focus();
+    setWalk({ view: walkView('finding') });
+    expect(screen.getByRole('button', { name: 'Directions' })).toHaveFocus();
+    setWalk({ view: walkView('failed', { failure: 'unavailable' }) });
+    expect(screen.queryByRole('button', { name: 'Directions' })).toBeNull();
+    expect(around).toHaveFocus();
+    unmount();
+  });
+
   it('does not blame the streets when the routes cannot be had for now', () => {
     renderCard({}, {}, false, { view: walkView('failed', { failure: 'unavailable' }) });
 

@@ -675,6 +675,26 @@ describe('BottomSheet', () => {
     other.remove();
   });
 
+  it('gives the focus to the map when a card closes whose scooter has left it', () => {
+    const map = document.body.appendChild(document.createElement('div'));
+    map.className = 'map-container';
+    map.tabIndex = 0;
+    const sheet = renderSheet({ selectedVehicle: { vehicle: lime, walk: null }, selectionAnchor: () => null });
+    expect(screen.getByRole('group', { name: 'Lime scooter' })).toHaveFocus();
+    sheet.update({ selectedVehicle: null });
+    expect(map).toHaveFocus();
+    map.remove();
+  });
+
+  it('keeps the focus in the card when "Try again" above it leaves with the failure', () => {
+    const selectedVehicle = { vehicle: lime, walk: null };
+    const sheet = renderSheet({ ...data({ failure: 'offline' }), selectedVehicle });
+    screen.getByRole('button', { name: 'Try again' }).focus();
+    sheet.update({ ...data(), selectedVehicle });
+    expect(screen.queryByRole('button', { name: 'Try again' })).not.toBeInTheDocument();
+    expect(screen.getByRole('group', { name: 'Lime scooter' })).toHaveFocus();
+  });
+
   it('does not take the focus again while the same card stays open', () => {
     const sheet = renderSheet({ selectedVehicle: { vehicle: lime, walk: null } });
     const close = screen.getByRole('button', { name: 'Close scooter details' });

@@ -33,8 +33,13 @@ export default function MapControls({
         <button
           type="button"
           className={locatedOnce ? 'fab glass' : 'near-me'}
-          disabled={locating}
-          onClick={() => { selectionFeedback(); onLocateMe(); }}
+          // Not `disabled`, which would take the focus from whoever just pressed it with the keyboard.
+          aria-disabled={locating}
+          onClick={() => {
+            if (locating) return;
+            selectionFeedback();
+            onLocateMe();
+          }}
           aria-label={t('loc.nearMe')}
           title={t('loc.nearMe')}
         >

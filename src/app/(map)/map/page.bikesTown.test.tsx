@@ -85,6 +85,17 @@ it('does not promise scooters near Paris in the bar while the dock says there ar
   expect(bar()).not.toContain('Scooters near this place');
 });
 
+it('hands the focus to the search bar when "Show bikes" leaves with its card', async () => {
+  await searchParis();
+  await catalogsIn();
+  const show = screen.getByRole('button', { name: 'Show bikes' });
+  show.focus();
+  await act(async () => { fireEvent.click(show); });
+  await settle();
+  expect(screen.queryByRole('button', { name: 'Show bikes' })).toBeNull();
+  expect(document.querySelector('.bar-button')).toHaveFocus();
+});
+
 it('says bikes near this place with Bikes chosen', async () => {
   await searchParis();
   await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Choose bike' })); });

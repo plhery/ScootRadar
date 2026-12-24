@@ -56,6 +56,7 @@ import { countryNamer } from '@/lib/formatLocale';
 import { placeForCity, recentPlace, searchNear, withCoverage, type Place } from '@/lib/places';
 import { shortcutFor } from '@/lib/shortcuts';
 import { useDesktopLayout } from '@/lib/useDesktopLayout';
+import { focusSearchBar } from '@/lib/useFocusHandover';
 import { useRecentPlace } from '@/lib/useRecentPlace';
 import { useCityZones } from '@/lib/useCityZones';
 import { useRuleCatalogs } from '@/lib/useRuleCatalogs';
@@ -218,11 +219,6 @@ async function locationPermission(): Promise<PermissionState | null> {
   } catch {
     return null;
   }
-}
-
-// A control that removes itself when it is pressed hands the keyboard to the search bar.
-function focusSearchBar() {
-  document.querySelector<HTMLElement>('.bar-button')?.focus({ preventScroll: true });
 }
 
 // The list of sources over the map closes itself with Escape.
@@ -1467,12 +1463,12 @@ export default function Home() {
         onProviderToggle={handleQuickProviderToggle}
         onUnsupportedInfo={openUnsupportedInfo}
         onClearSelection={closeCard}
-        // "Show all" and a closest city leave with their card.
+        // "Show all", a closest city and "Show bikes" leave with their card.
         onResetFilters={() => { resetFilters(true); focusSearchBar(); }}
         onEditFilters={() => openPanel('filters')}
         onRetry={retryLoad}
         onCitySelect={city => { handleCitySelect(city); focusSearchBar(); }}
-        onShowBikes={showBikes}
+        onShowBikes={() => { showBikes(); focusSearchBar(); }}
         onSelectNearest={() => { if (nearestVehicle) selectVehicle(nearestVehicle.vehicle); }}
         onLocate={handleLocateFromCard}
         locating={locating}

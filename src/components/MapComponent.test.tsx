@@ -195,3 +195,53 @@ describe('bikes (in beta)', () => {
     });
   });
 });
+
+describe('the keyboard on the map', () => {
+  const none = () => {};
+  const at = (provider: string, id: string, north: number): Vehicle => ({ provider, vehicle_id: id, lat: 47.3769 + north / 111_195, lng: 8.5417,
+    battery: 70, range_m: null, distance_m: null, deep_link: null });
+  const drawn = (props: Partial<React.ComponentProps<typeof MapComponent>>) => (
+    <I18nProvider>
+      <MapComponent vehicles={[]} clusters={[]} clustered={false} origin={[47.3769, 8.5417]} initialZoom={16} distanceOrigin={null}
+        userLocation={null} headingEnabled={false} focusLocation={null} focusZoom={null} focusVersion={0} destination={null}
+        onViewportChange={none} selectedVehicleKey={null} onVehicleSelect={none} selectedParkingId={null} onParkingSelect={none} {...props} />
+    </I18nProvider>
+  );
+  const markers = () => [...document.querySelectorAll<HTMLElement>('.scooter-marker-wrap')];
+  const shown = async (count: number) => {
+    await waitFor(() => expect(markers()).toHaveLength(count));
+    return markers();
+  };
+  const theMap = () => document.querySelector<HTMLElement>('.map-container')!;
+
+  it('stays on a scooter that is listed again under another id, as Bird\'s are at each read', async () => {
+    const view = render(drawn({ vehicles: [at('bird', 'a', 0), at('bird', 'b', 60), at('lime', 'c', 1)] }));
+    (await shown(3))[0].focus();
+    view.rerender(drawn({ vehicles: [at('bird', 'x', 60), at('bird', 'y', 2), at('lime', 'c', 1)] }));
+    const [, , again] = await shown(3);
+    // The Lime is nearer, and the other Bird is another scooter.
+    expect(document.activeElement).toBe(again);
+    expect(again).toHaveAccessibleName('Bird scooter');
+    expect(markers()[0]).toHaveAccessibleName('Lime scooter');
+  });
+
+  it('stays with the map when the scooter or the group it was on has left', async () => {
+    const view = render(drawn({ vehicles: [at('bird', 'a', 0), at('bird', 'b', 60)] }));
+    (await shown(2))[0].focus();
+    view.rerender(drawn({ vehicles: [at('bird', 'b', 60)] }));
+    await shown(1);
+    expect(theMap()).toHaveFocus();
+
+    const cluster = { id: 'c1', lat: 47.3769, lng: 8.5417, count: 12, providers: { lime: 12 } };
+    view.rerender(drawn({ clustered: true, clusters: [cluster] }));
+    const group = await waitFor(() => {
+      const found = document.querySelector<HTMLElement>('.cluster-marker-wrap');
+      expect(found).not.toBeNull();
+      return found!;
+    });
+    group.focus();
+    view.rerender(drawn({ vehicles: [at('bird', 'b', 60)] }));
+    await waitFor(() => expect(document.querySelector('.cluster-marker-wrap')).toBeNull());
+    expect(theMap()).toHaveFocus();
+  });
+});

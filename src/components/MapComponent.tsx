@@ -51,6 +51,7 @@ import {
 import { scooterTip } from '@/lib/scooterTip';
 import type { LastSeenStatus } from '@/lib/scooterDataState';
 import { formatUiText, isSingular, type UiTextFormatter } from '@/lib/uiText';
+import { focusMap } from '@/lib/useFocusHandover';
 import { formatDistance as formatWalkingDistance, formatMetricLength, formatterSystem, walkingMinutes, type DistanceFormatter } from '@/lib/walking';
 import { createRouteLayer, type Frame, type RouteLayer } from '@/lib/walkRouteLayer';
 import type { WalkView } from '@/lib/walkState';
@@ -208,6 +209,8 @@ const DARK_SCHEME = '(prefers-color-scheme: dark)';
 // How far from a scooter a tap, or a click, still means that scooter.
 const TAP_REACH = 22;
 const CLICK_REACH = 14;
+// A scooter listed under another id this near where one stood is that one.
+const SAME_SPOT_M = 10;
 // A name keeps this far from the edges of what can be seen of the map.
 const NAME_EDGE = 6;
 // The lights come on over this long, the first time scooters are shown.
@@ -350,6 +353,16 @@ function onMarkerPress(marker: L.Marker, press: () => void): L.Marker {
     const { key } = event.originalEvent;
     if (key === 'Enter' || key === ' ') press();
   });
+}
+
+const hasFocus = (marker: L.Marker) => marker.getElement()?.contains(document.activeElement) === true;
+
+/** Takes a marker off the map. The focus it had stays with the map, from where Tab goes on to the markers that are left. */
+function takeOff(marker: L.Marker, layer?: L.LayerGroup) {
+  const focused = hasFocus(marker);
+  if (layer) layer.removeLayer(marker);
+  else marker.remove();
+  if (focused) focusMap();
 }
 
 /**
@@ -822,7 +835,7 @@ export default function MapComponent({
     const markers = parkingMarkersRef.current;
     parkingDataRef.current = new Map(parking.map(location => [location.id, location]));
     for (const [id, entry] of markers) {
-      if (!parkingDataRef.current.has(id)) { entry.marker.remove(); markers.delete(id); }
+      if (!parkingDataRef.current.has(id)) { takeOff(entry.marker); markers.delete(id); }
     }
     for (const location of parking) {
       const { id } = location;
@@ -860,7 +873,7 @@ export default function MapComponent({
     const markers = stationMarkersRef.current;
     stationDataRef.current = new Map(stations.map(station => [station.id, station]));
     for (const [id, entry] of markers) {
-      if (!stationDataRef.current.has(id)) { entry.marker.remove(); markers.delete(id); }
+      if (!stationDataRef.current.has(id)) { takeOff(entry.marker); markers.delete(id); }
     }
     for (const station of stations) {
       const { id } = station;
@@ -972,7 +985,7 @@ export default function MapComponent({
       });
     }
     for (const [key, entry] of markers) {
-      if (!wanted.has(key)) { entry.marker.remove(); markers.delete(key); }
+      if (!wanted.has(key)) { takeOff(entry.marker); markers.delete(key); }
     }
     for (const [key, { at, signature, icon, restyle, vehicle }] of wanted) {
       const existing = markers.get(key);
@@ -1231,10 +1244,14 @@ export default function MapComponent({
           });
     };
 
+    const before = vehicleDataRef.current;
     vehicleDataRef.current = new Map(placed.map(({ key, vehicle }) => [key, vehicle]));
+    // The scooter the keyboard was on, when it is no longer listed under that id.
+    let focused: Vehicle | undefined;
     for (const [key, marker] of vehicleMarkersRef.current) {
       if (vehicleDataRef.current.has(key)) continue;
-      layer.removeLayer(marker);
+      if (hasFocus(marker)) focused = before.get(key);
+      takeOff(marker, layer);
       vehicleMarkersRef.current.delete(key);
       markerSignaturesRef.current.delete(`v:${key}`);
       lightsRef.current.delete(key);
@@ -1307,6 +1324,18 @@ export default function MapComponent({
       }
     }
 
+    // Bird, Spin and Pony list every scooter under a new id at each read: the keyboard stays on the one that stands there.
+    if (focused) {
+      const { provider, lat, lng } = focused;
+      const bike = isBike(focused);
+      const [again] = placed
+        .filter(({ key, vehicle }) => !before.has(key) && vehicle.provider === provider && isBike(vehicle) === bike)
+        .map(({ key, vehicle }) => ({ key, apartM: haversineM(lat, lng, vehicle.lat, vehicle.lng) }))
+        .filter(({ apartM }) => apartM <= SAME_SPOT_M)
+        .sort((a, b) => a.apartM - b.apartM);
+      if (again) vehicleMarkersRef.current.get(again.key)?.getElement()?.focus({ preventScroll: true });
+    }
+
     // Once, when the first scooters are shown around the visitor.
     if (!introducedRef.current && distanceOrigin && placed.length > 0) {
       introducedRef.current = true;
@@ -1320,7 +1349,7 @@ export default function MapComponent({
     const incomingClusters = new Set(visibleClusters.map(cluster => cluster.id));
     for (const [id, marker] of clusterMarkersRef.current) {
       if (incomingClusters.has(id)) continue;
-      layer.removeLayer(marker);
+      takeOff(marker, layer);
       clusterMarkersRef.current.delete(id);
       clusterDataRef.current.delete(id);
       markerSignaturesRef.current.delete(`c:${id}`);

@@ -3,6 +3,7 @@
 import { useLayoutEffect, type ReactNode, type RefObject } from 'react';
 import type L from 'leaflet';
 import { placePopover, type Box } from '@/lib/popoverPlacement';
+import { focusMap } from '@/lib/useFocusHandover';
 
 // What stays free between the card and the search bar when the card is below it.
 const SEARCH_BAR_GAP = 12;
@@ -107,13 +108,17 @@ interface MarkerPopoverProps {
  */
 export default function MarkerPopover({ cardRef, label, selectionKey, anchor, children }: MarkerPopoverProps) {
   // The card is not next to its marker in the page, so the focus moves into it
-  // when it opens, and back to the marker when it closes with the focus inside.
+  // when it opens, and back to the marker when it closes with the focus inside,
+  // or to the map where the marker has left it: taken, or counted in a group.
   useLayoutEffect(() => {
     const card = cardRef.current;
     if (!card) return;
     card.focus({ preventScroll: true });
     return () => {
-      if (card.contains(document.activeElement)) anchor()?.focus({ preventScroll: true });
+      if (!card.contains(document.activeElement)) return;
+      const marker = anchor();
+      if (marker) marker.focus({ preventScroll: true });
+      else focusMap();
     };
   }, [anchor, cardRef, selectionKey]);
 

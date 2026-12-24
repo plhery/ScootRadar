@@ -1,9 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { track } from '@/lib/analytics';
 import { selectionFeedback } from '@/lib/feedback';
 import { useI18n } from '@/lib/i18n';
+import { focusCard, useFocusHandover } from '@/lib/useFocusHandover';
 import { formatDistance, walkingDirectionsUrl, walkingMinutes } from '@/lib/walking';
 import type { WalkView } from '@/lib/walkState';
 import Icon from './Icon';
@@ -36,7 +37,6 @@ export function WalkButton({ walk, lat, lng, provider, target, primary = false }
   const { t } = useI18n();
   const phase = walk.view?.phase ?? null;
   const className = primary ? 'card-action-primary' : undefined;
-
   if (phase === 'gone') return null;
   if (walk.tooFar || phase === 'failed') {
     return (
@@ -53,10 +53,22 @@ export function WalkButton({ walk, lat, lng, provider, target, primary = false }
     );
   }
 
+  return <RouteButton walk={walk} phase={phase} className={className} provider={provider} target={target} />;
+}
+
+function RouteButton({ walk, phase, className, provider, target }: Pick<WalkActionProps, 'walk' | 'provider' | 'target'> & {
+  phase: WalkView['phase'] | null;
+  className: string | undefined;
+}) {
+  const { t } = useI18n();
+  // Where no way is found a link takes its place, and nothing does once the scooter is gone: the card keeps the focus.
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  useFocusHandover(buttonRef, focusCard);
   const busy = phase === 'locating' || phase === 'finding';
   const shown = phase === 'shown';
   return (
     <button
+      ref={buttonRef}
       type="button"
       className={[className, 'walk-action', shown && 'walk-action-shown'].filter(Boolean).join(' ')}
       aria-busy={busy}

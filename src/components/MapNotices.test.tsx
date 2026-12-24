@@ -47,6 +47,25 @@ describe('MapNotices', () => {
     expect(document.documentElement.style.getPropertyValue('--notices-h')).toBe('0px');
   });
 
+  it('hands the focus to the search bar when a notice leaves with the button that was pressed', () => {
+    const bar = document.body.appendChild(document.createElement('button'));
+    bar.className = 'bar-button';
+    const { props, rerender } = renderNotices({ loadFailure: 'timeout' });
+    const again = (changes: Partial<React.ComponentProps<typeof MapNotices>>) =>
+      rerender(<I18nProvider><MapNotices {...props} loadFailure={null} {...changes} /></I18nProvider>);
+    // The scooters have loaded: the banner is gone, and "Try again" with it.
+    screen.getByRole('button', { name: 'Try again' }).focus();
+    again({});
+    expect(bar).toHaveFocus();
+
+    // The location is asked for once more: the card is gone while it is on its way.
+    again({ locationError: 'unavailable' });
+    screen.getByRole('button', { name: 'Try again' }).focus();
+    again({});
+    expect(bar).toHaveFocus();
+    bar.remove();
+  });
+
   it('has the place of the location card in the page before there is a card, and puts the card inside it', () => {
     // A screen reader says what comes to stand in an announcing element that is already there:
     // "Finding your location…" is heard, and "Location is off" must be heard after it.

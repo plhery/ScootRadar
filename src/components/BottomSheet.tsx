@@ -21,11 +21,13 @@ import { formatFilterSummary } from '@/lib/nothingToShow';
 import { providerSurfaceColor } from '@/lib/providerColor';
 import { PROVIDERS } from '@/lib/types';
 import { formatUiText } from '@/lib/uiText';
+import { focusMap } from '@/lib/useFocusHandover';
 import type { VehicleMode } from '@/lib/vehicleMode';
 import { vehicleNameKey, vehicleWord } from '@/lib/vehicleWords';
 import { distanceParts, formatDistance } from '@/lib/walking';
 import Icon from './Icon';
 import ParkingCard, { type SelectedParking } from './ParkingCard';
+import RetryButton from './RetryButton';
 import StationCard, { stationLabelKey, type SelectedStation } from './StationCard';
 import ScooterCard, { type SelectedVehicle } from './ScooterCard';
 import type { CardWalk } from './WalkAction';
@@ -130,19 +132,6 @@ function LeadLine({ lead, vehicles, onSelect }: { lead: DockLead; vehicles: Vehi
         </span>
       </span>
       <Icon name="chevron" size={18} className="dock-lead-chevron" />
-    </button>
-  );
-}
-
-function RetryButton({ className, busy, onRetry, children }: {
-  className: string;
-  busy: boolean;
-  onRetry: () => void;
-  children: ReactNode;
-}) {
-  return (
-    <button type="button" className={`${className} retry-button`} aria-busy={busy} onClick={tap(onRetry)}>
-      <span>{children}</span>
     </button>
   );
 }
@@ -353,7 +342,8 @@ function CardIssue({ issue, onRetry }: { issue: DockIssue | null; onRetry: () =>
  * The card of a selected scooter or parking bay in the dock. The dock is the
  * far end of the page from the markers, so the focus moves into the card when
  * it opens, and back to its marker when it closes with the focus inside, as
- * the card beside a marker does on a desktop.
+ * the card beside a marker does on a desktop. To the map where the marker has
+ * left it: the scooter was taken, or is counted in a group.
  */
 function DockSelection({ label, selectionKey, anchor, children }: {
   /** Names the card: "Lime scooter", "Dott parking bay". */
@@ -369,7 +359,10 @@ function DockSelection({ label, selectionKey, anchor, children }: {
     if (!card) return;
     card.focus({ preventScroll: true });
     return () => {
-      if (card.contains(document.activeElement)) anchor()?.focus({ preventScroll: true });
+      if (!card.contains(document.activeElement)) return;
+      const marker = anchor();
+      if (marker) marker.focus({ preventScroll: true });
+      else focusMap();
     };
   }, [anchor, selectionKey]);
 
