@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import BottomSheet from '@/components/BottomSheet';
 import { COVERED_CITY_TOTAL, COVERED_COUNTRY_TOTAL } from '@/lib/coveredCities';
@@ -150,11 +150,11 @@ describe('BottomSheet', () => {
       expect(sheet.onSelectNearest).toHaveBeenCalledOnce();
     });
 
-    it('leaves the count to "All" and to a screen reader, and does not say "Live"', () => {
+    it('leaves the count to "All" and to a screen reader, and does not say "Live"', async () => {
       renderSheet({ dock: dock(nearby) });
 
       expect(count()).toHaveClass('sr-only');
-      expect(said()).toHaveTextContent('5 scooters nearby');
+      await waitFor(() => expect(said()).toHaveTextContent('5 scooters nearby'));
       expect(count()).toHaveTextContent(/^5\s*scooters nearby$/);
       expect(screen.getByRole('button', { name: 'All providers, 5. Show all.' })).toHaveTextContent(/^All\s*5$/);
       expect(screen.queryByText('Live')).not.toBeInTheDocument();
@@ -406,31 +406,60 @@ describe('BottomSheet', () => {
   });
 
   it('tells a screen reader of the count and of every card that takes its place, in one element that stays', () => {
-    const none = { count: 0, providerCounts: {}, unfilteredCount: 0 };
-    const sheet = renderSheet({ dock: dock({ ...none, hasData: false, loading: 'load', meta: null }) });
-    const line = said();
-    expect(line).toHaveAttribute('aria-live', 'polite');
-    expect(line).toHaveTextContent('Finding scooters…');
+    vi.useFakeTimers();
+    try {
+      const none = { count: 0, providerCounts: {}, unfilteredCount: 0 };
+      const sheet = renderSheet({ dock: dock({ ...none, hasData: false, loading: 'load', meta: null }) });
+      const line = said();
+      const hold = () => act(() => { vi.advanceTimersByTime(300); });
+      expect(line).toHaveAttribute('aria-live', 'polite');
+      hold();
+      expect(line).toHaveTextContent('Finding scooters…');
 
-    sheet.update({ dock: dock() });
-    expect(line).toHaveTextContent('5 scooters on this map');
-    sheet.update({ dock: dock({ ...none, viewportProviders: [], viewportCenter: [46.7741, 8.1558] }) });
-    expect(line).toHaveTextContent(/^No scooter data here yet\. ScootRadar covers \S+ cities in \d+ countries\.$/);
-    sheet.update({ dock: dock({ ...none, enabledProviders: new Set(['lime']), unfilteredCount: 26 }) });
-    expect(line).toHaveTextContent('26 scooters hidden by your filters. Lime only');
-    // "Show all" pressed: the count is told, though its place on the page is new.
-    sheet.update({ dock: dock({ count: 26 }) });
-    expect(line).toHaveTextContent('26 scooters on this map');
-    // The out-of-date card is an alert, which says itself.
-    sheet.update({ dock: dock({ outOfDate: true, hasData: false, failure: 'offline', count: 0 }) });
-    expect(line).toBeEmptyDOMElement();
-    expect(said()).toBe(line);
+      sheet.update({ dock: dock() });
+      hold();
+      expect(line).toHaveTextContent('5 scooters on this map');
+      sheet.update({ dock: dock({ ...none, viewportProviders: [], viewportCenter: [46.7741, 8.1558] }) });
+      hold();
+      expect(line).toHaveTextContent(/^No scooter data here yet\. ScootRadar covers \S+ cities in \d+ countries\.$/);
+      sheet.update({ dock: dock({ ...none, enabledProviders: new Set(['lime']), unfilteredCount: 26 }) });
+      hold();
+      expect(line).toHaveTextContent('26 scooters hidden by your filters. Lime only');
+      // "Show all" pressed: the count is told, though its place on the page is new.
+      sheet.update({ dock: dock({ count: 26 }) });
+      hold();
+      expect(line).toHaveTextContent('26 scooters on this map');
+      // The out-of-date card is an alert, which says itself.
+      sheet.update({ dock: dock({ outOfDate: true, hasData: false, failure: 'offline', count: 0 }) });
+      hold();
+      expect(line).toBeEmptyDOMElement();
+      expect(said()).toBe(line);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('does not tell what is gone a moment later: the English a page opens in, or a zero before the card that explains it', () => {
+    vi.useFakeTimers();
+    try {
+      const sheet = renderSheet({ dock: dock({ count: 0, providerCounts: {}, unfilteredCount: 0 }) });
+      act(() => { vi.advanceTimersByTime(100); });
+      expect(said()).toBeEmptyDOMElement();
+      sheet.update({ dock: dock() });
+      act(() => { vi.advanceTimersByTime(200); });
+      expect(said()).toBeEmptyDOMElement();
+      act(() => { vi.advanceTimersByTime(100); });
+      expect(said()).toHaveTextContent('5 scooters on this map');
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('leaves what it told out of the page a moment later, and does not tell it again when a card closes', () => {
     vi.useFakeTimers();
     try {
       const sheet = renderSheet();
+      vi.advanceTimersByTime(300);
       expect(said()).toHaveTextContent('5 scooters on this map');
       vi.advanceTimersByTime(6_000);
       expect(said()).toBeEmptyDOMElement();
@@ -438,10 +467,13 @@ describe('BottomSheet', () => {
       // Under a card of the phone the dock keeps quiet, whatever a refresh brings.
       const selectedVehicle = { vehicle: lime, walk: null };
       sheet.update({ selectedVehicle, dock: dock({ count: 7 }) });
+      vi.advanceTimersByTime(300);
       expect(said()).toBeEmptyDOMElement();
       sheet.update({ selectedVehicle: null });
+      vi.advanceTimersByTime(300);
       expect(said()).toBeEmptyDOMElement();
       sheet.update({ selectedVehicle: null, dock: dock({ count: 7 }) });
+      vi.advanceTimersByTime(300);
       expect(said()).toHaveTextContent('7 scooters on this map');
     } finally {
       vi.useRealTimers();

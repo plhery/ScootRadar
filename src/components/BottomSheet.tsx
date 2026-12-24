@@ -373,6 +373,11 @@ function DockSelection({ label, selectionKey, anchor, children }: {
   );
 }
 
+/**
+ * What is announced has held this long. A page opens in English for a moment, whatever its reader's language, and a
+ * town of bikes alone counts "0 scooters" before the catalogs say what it has instead: neither is worth hearing.
+ */
+const ANNOUNCED_AFTER_MS = 250;
 /** How long an announcement stays in the page: read out at once, and gone before anyone reading through the dock gets there. */
 const ANNOUNCED_MS = 5_000;
 
@@ -387,10 +392,12 @@ function Announcement({ text, quiet }: { text: string; quiet: boolean }) {
   useEffect(() => {
     const line = lineRef.current;
     if (!line || quiet || text === saidRef.current) return;
-    saidRef.current = text;
-    line.textContent = text;
     const clear = () => { line.textContent = ''; };
-    const timer = window.setTimeout(clear, ANNOUNCED_MS);
+    let timer = window.setTimeout(() => {
+      saidRef.current = text;
+      line.textContent = text;
+      timer = window.setTimeout(clear, ANNOUNCED_MS);
+    }, ANNOUNCED_AFTER_MS);
     return () => { window.clearTimeout(timer); clear(); };
   }, [quiet, text]);
   return <p ref={lineRef} className="dock-said sr-only" aria-live="polite" aria-atomic="true" />;
