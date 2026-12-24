@@ -40,6 +40,13 @@ export type { ScooterDataQuery, ScooterLoading } from '@/lib/scooterDataState';
 // Long enough to coalesce the viewport changes of one map gesture.
 const QUERY_DEBOUNCE_MS = 180;
 const REQUEST_TIMEOUT_MS = 20_000;
+/**
+ * A failure is counted (data_error) once it has lasted this long. A page that is left, or loaded again for a new
+ * release (ServiceWorkerRegistration.tsx), has its request cancelled, which Safari and Firefox report to it as a
+ * failure: from 5 to 24 December 2026 nearly a third of the visits counted were such, where nothing had failed. Nor is a
+ * request lost with the connection of a phone put away counted, where the next one, at once, brings the scooters.
+ */
+const FAILURE_COUNTED_AFTER_MS = 2_000;
 
 export interface ScooterData {
   vehicles: Vehicle[];
@@ -121,6 +128,7 @@ function createScooterDataController() {
   let debounceTimer: number | null = null;
   let refreshTimer: number | null = null;
   let parkingTimer: number | null = null;
+  let failureTimer: number | null = null;
   let onOutOfDate: (() => void) | undefined;
   // The last touch, click, key or return to the foreground: the map pauses IDLE_PAUSE_MS after it.
   let lastInteractionAt = Date.now();
@@ -184,6 +192,8 @@ function createScooterDataController() {
     let clockOffsetMs = 0;
     let origin: ReturnType<typeof originState> = { maintenance: null, retryAfterMs: 0 };
     let failure: LoadFailure = 'failed';
+    // How the count names it: the status of the answer, as zones_error does, or why there was none.
+    let reason = 'request_failed';
     let cause: unknown;
     // When the answer came. The page's first request may have been answered before the map took it: a refusal
     // (its Retry-After, which noteRefusal and the next attempt count) is waited out from then.
@@ -232,10 +242,12 @@ function createScooterDataController() {
       } else {
         if (res.status === 429) noteRefusal(res, answeredAt);
         failure = classifyLoadFailure({ status: res.status, originDown: origin.maintenance !== null });
+        reason = failure === 'maintenance' ? failure : `status_${res.status}`;
         cause = new Error(`HTTP ${res.status}`);
       }
     } catch (error) {
       failure = classifyLoadFailure({ timedOut: deadline.signal.aborted, online: navigator.onLine });
+      reason = failure === 'failed' ? 'request_failed' : failure;
       // No answer that could be read: nothing it said holds.
       origin = { maintenance: null, retryAfterMs: 0 };
       cause = error;
@@ -247,13 +259,18 @@ function createScooterDataController() {
     request = null;
 
     if (response) {
+      failureTimer = clearTimer(failureTimer);
       apply({ type: 'succeeded', key, response, now: Date.now(), clockOffsetMs, ...origin });
     } else {
       const previous = state;
       apply({ type: 'failed', failure, now: answeredAt ?? Date.now(), ...origin });
       // Retries repeat every few seconds; report a failure once, when it starts.
       if (!previous.failure) {
-        track('data_error', { result: failure === 'timeout' ? 'timeout' : 'request_failed' });
+        failureTimer = clearTimer(failureTimer);
+        failureTimer = window.setTimeout(() => {
+          failureTimer = null;
+          track('data_error', { result: reason });
+        }, FAILURE_COUNTED_AFTER_MS);
         console.error('Failed to fetch scooters:', cause);
       }
       if (state.outOfDate && !previous.outOfDate) {
@@ -313,6 +330,7 @@ function createScooterDataController() {
       debounceTimer = clearTimer(debounceTimer);
       refreshTimer = clearTimer(refreshTimer);
       parkingTimer = clearTimer(parkingTimer);
+      failureTimer = clearTimer(failureTimer);
       apply({ type: 'aborted' });
     },
     setOptions(options: ScooterDataOptions) {

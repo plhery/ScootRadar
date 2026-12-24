@@ -578,10 +578,43 @@ describe('useScooterData', () => {
     expect(result.current.failure).toBeNull();
     await advance(80_000);
     expect(result.current.failure).toBe('timeout');
+    await advance(2_000);
     expect(vi.mocked(track).mock.calls).toEqual([
       ['data_error', { result: 'request_failed' }],
       ['data_error', { result: 'timeout' }],
     ]);
+  });
+
+  it('counts no failure of a page that is left, nor one made good at once', async () => {
+    fetcher.mockImplementation(networkError);
+    const left = mount();
+    await advance(180);
+    expect(left.result.current.failure).toBe('failed');
+    // Loaded again for a new release, whose cancelled request this was.
+    await advance(700);
+    left.unmount();
+    await advance(10_000);
+    expect(track).not.toHaveBeenCalled();
+
+    const { result } = mount();
+    await advance(180);
+    expect(result.current.failure).toBe('failed');
+    fetcher.mockImplementation(ok());
+    await act(async () => { await result.current.refresh(); });
+    expect(result.current.failure).toBeNull();
+    await advance(10_000);
+    expect(track).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    [status(400), 'status_400'], [status(429), 'status_429'], [status(503), 'status_503'],
+    [async () => Response.json({ error: 'no' }, { status: 503, headers: { 'X-Scooter-Origin': 'down' } }), 'maintenance'],
+    [networkError, 'request_failed'],
+  ])('names a failure in the count by its answer (%#)', async (answer, result) => {
+    fetcher.mockImplementation(answer);
+    mount();
+    await advance(180 + 2_000);
+    expect(vi.mocked(track).mock.calls).toEqual([['data_error', { result }]]);
   });
 
   it('counts the gap from the end of a slow request', async () => {
