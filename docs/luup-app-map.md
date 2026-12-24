@@ -76,11 +76,12 @@ the port list was read whole from the start.
   24 December 2026, 161 of Tokyo's 9,057 ports took bikes alone, 66 of Osaka's
   2,628, 46 of Kyoto's 1,491, 40 of Nagoya's 1,105 and 5 of Fukuoka's 485, and
   3 of those 318 had a scooter.
-- The labels a port carries in the app are read too. A port for the residents of a
-  building ("居住者のみご利用可能") shows neither its scooters nor a sign. A port
+- The labels a port carries in the app are read too, and its note on where it is
+  (`detail`). A port for the residents of a building ("居住者のみご利用可能",
+  "居住者専用ポート") shows neither its scooters nor a sign. A port
   whose label holds another word of refusal ("のみ", "不可", "休業"…), or gives
   hours that `openAt` and `closeAt` don't, gets no sign: we can't tell whether a
-  ride may end there now.
+  ride may end there now. Labels on prices ("学生限定！50%OFF") don't count.
 - The ports come in the reply that gives the scooters, so there is no request
   more, and they stand as long as those: 15 minutes past the last read. A city
   nobody watches is read once a day, and shows neither until the read a rider

@@ -606,7 +606,7 @@
   "luup/ports": {
     "read": [
       "[].portId", "[].cityId", "[].location.latitude", "[].location.longitude", "[].isAvailable", "[].availableKickboardCount", "[].openAt.**",
-      "[].closeAt.**", "[].name", "[].returnableDeviceCount", "[].locatableDeviceCategories[]", "[].labels[].label"
+      "[].closeAt.**", "[].name", "[].returnableDeviceCount", "[].locatableDeviceCategories[]", "[].labels[].label", "[].detail"
     ],
     "left": {
       "[].availableCycleCount": "e-bikes at the port, not shown yet",
@@ -620,7 +620,6 @@
       "[].portType": "what kind of port; empty at every one on 24 December 2026",
       "[].documentId": "a second number for the port",
       "[].address": "address; the card names the port",
-      "[].detail": "how to find the port, in Japanese, not shown yet; the notes that may refuse riders are counted in the log",
       "[].imagePaths[]": "pictures of the port, not shown yet",
       "[].labels[].link": "page behind a label",
       "[].labels[].styleType": "look of a label in LUUP's app",

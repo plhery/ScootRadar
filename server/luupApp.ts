@@ -212,8 +212,15 @@ interface Port { id: string; lat: number; lng: number; name: unknown; scooters: 
 
 const list = (value: unknown): unknown[] => Array.isArray(value) ? value : [];
 const labelsOf = (port: Record<string, unknown>) => list(port.labels).map(label => String(object(label)?.label ?? ''));
+const noteOf = (port: Record<string, unknown>) => typeof port.detail === 'string' ? port.detail : '';
 /** "Only residents of this building may use this port" and its like: neither its scooters nor its places are for other riders. */
 const PRIVATE_LABEL = /(?:居住者|入居者|関係者|会員|社員|従業員|職員|学生|宿泊者).{0,6}(?:のみ|限定|専用)/;
+/** The same in the note on where a port is ("…居住者専用ポート駐輪場スペース"), which more often names what is beside it ("住民専用ゴミ置き場横"). */
+const PRIVATE_NOTE = /(?:居住者|入居者|関係者|住民|契約者|会員|社員).{0,3}(?:のみ|限定|専用).{0,3}ポート/;
+/** A port for bikes alone, by its note, or one that closes on days its hours don't give ("毎年年始1/1-2はポート営業停止となります"). */
+const NO_SPOT_NOTE = /自転車専用の?ポート|営業停止|休業|閉鎖/;
+/** A label on a price says nothing of who may use a port, though its words may ("学生限定！50%OFF"). */
+const PRICE_LABEL = /OFF|無料|割引|キャンペーン/i;
 /**
  * Words that keep some riders, or some rides, away from a port: "only", "reserved for", "not possible", "stopped", "closed",
  * "on a break", as all of Sapporo's say in winter ("札幌エリアは冬季休業中です").
@@ -225,7 +232,8 @@ const hoursInWordsAlone = (port: Record<string, unknown>) => port.openAt == null
 
 /** Whether a rider may end a scooter ride at an open port: it takes scooters by its own word, isn't full, and nothing it says speaks against it. */
 const endsScooterRides = (port: Record<string, unknown>) => list(port.locatableDeviceCategories).includes('kickboard') &&
-  port.returnableDeviceCount !== 0 && !hoursInWordsAlone(port) && !labelsOf(port).some(label => LIMITING_LABEL.test(label));
+  port.returnableDeviceCount !== 0 && !hoursInWordsAlone(port) && !NO_SPOT_NOTE.test(noteOf(port)) &&
+  !labelsOf(port).some(label => LIMITING_LABEL.test(label) && !PRICE_LABEL.test(label));
 
 /** The ports of a city that are open now. Throws at a reply that is not a list of ports, so that it isn't taken for a city without any. */
 function openPorts(payload: unknown, system: RegionalScooterSystem, now: number): Port[] {
@@ -244,7 +252,7 @@ function openPorts(payload: unknown, system: RegionalScooterSystem, now: number)
       location.latitude < 24 || location.latitude > 46 || location.longitude < 122 || location.longitude > 146 ||
       !Number.isSafeInteger(count) || (count as number) < 0 || (count as number) > 500) throw new Error('Invalid LUUP port');
     const open = port.isAvailable && portOpen(port, now) && boundsContainPoint(system.bounds, location.latitude, location.longitude) &&
-      !labelsOf(port).some(label => PRIVATE_LABEL.test(label));
+      !PRIVATE_NOTE.test(noteOf(port)) && !labelsOf(port).some(label => PRIVATE_LABEL.test(label) && !PRICE_LABEL.test(label));
     ports.set(port.portId, open ? { id: port.portId, lat: location.latitude, lng: location.longitude, name: port.name,
       // A port's scooters stand at the very point it does, where its sign would hide them: only a port without one gets a sign.
       scooters: count as number, spot: !count && endsScooterRides(port) } : undefined);
@@ -322,7 +330,7 @@ export function countLuupPorts(payload: unknown, system: RegionalScooterSystem, 
   }
   console.log(JSON.stringify({ event: 'luup_ports', system: system.id, ...count, takes,
     labels: mostFrequent(ports.flatMap(labelsOf).filter(label => !HOURS_LABEL.test(label)).map(label => label.slice(0, 80)), 40),
-    notes: mostFrequent(ports.map(port => String(port.detail ?? '')).filter(note => LIMITING_LABEL.test(note)).map(note => note.slice(0, 80)), 15) }));
+    notes: mostFrequent(ports.map(noteOf).filter(note => /ポート/.test(note) && LIMITING_LABEL.test(note)).map(note => note.slice(0, 80)), 15) }));
 }
 
 export async function collectLuupRegion(system: RegionalScooterSystem, read = sharedPortRead(system.bounds)): Promise<SourceVehicles> {

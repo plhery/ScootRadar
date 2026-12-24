@@ -95,11 +95,13 @@ describe('LUUP station counts', () => {
       port('hours-in-words', { ...free, ...label(hours) }), port('open', { ...free, ...label(hours), openAt: { Sat: '07:00' }, closeAt: { Sat: '24:00' } }),
       port('residents', { ...free, ...label('このポートは本マンション居住者のみご利用可能です') }), port('no-returns', { ...free, ...label('返却不可') }),
       port('winter', { ...free, ...label('札幌エリアは冬季休業中です（2027年4月初旬以降に再開予定）') }),
-      port('discount', { ...free, ...label('ここから出発して他のポートへ返すと10%OFF') })];
+      port('discount', { ...free, ...label('ここから出発して他のポートへ返すと10%OFF') }), port('students', { ...free, ...label('学生限定！50%OFF') }),
+      port('bikes-by-note', { ...free, detail: '【自転車専用ポート】Ａ3出入口南側' }),
+      port('new-year', { ...free, detail: '【毎年年始1/1-2はポート営業停止となります】' }), port('beside', { ...free, detail: '建物入口右側　住民専用ゴミ置き場横' })];
     const { vehicles, parking } = await collectLuupRegion(region, async () => ({ observedAt: now, payload }));
     expect(parking).toMatchObject({ observedAt: now, stale: false });
     expect(parking!.locations[0]).toEqual({ id: 'luup_jp_shibuya:1', provider: 'luup', name: '渋谷駅前', lat: 35.6595, lng: 139.7005, mandatory: true });
-    expect(parking!.locations.map(location => location.id.split(':')[1])).toEqual(['1', 'unsaid', 'open', 'discount']);
+    expect(parking!.locations.map(location => location.id.split(':')[1])).toEqual(['1', 'unsaid', 'open', 'discount', 'students', 'beside']);
     expect(vehicles.map(vehicle => vehicle.vehicle_id?.split(':')[2])).toEqual(['scooters', 'scooters']);
   });
 
@@ -108,14 +110,18 @@ describe('LUUP station counts', () => {
     expect(labelled('このポートは本マンション居住者のみご利用可能です')).toBe(0);
     expect(labelled('敷地内走行禁止')).toBe(2);
     expect(labelled('返却不可')).toBe(2);
+    expect(labelled('会員限定キャンペーン 25%OFF')).toBe(2);
+    const noted = (detail: string) => parseLuupPorts([port('1', { detail })], region, now).length;
+    expect(noted('パークホームズ浜松町居住者専用ポート駐輪場スペース')).toBe(0);
+    expect(noted('マンション敷地内　住居者専用駐輪場の横')).toBe(2);
   });
 
   it('counts a city\'s ports in the log once a day', () => {
     const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
     const counted = new Map<string, number>();
     const shut = { openAt: { Sat: '13:00' }, closeAt: { Sat: '20:00' } }, both = { locatableDeviceCategories: ['kickboard', 'cycle'] };
-    const ports = [port('1', { ...both, returnableDeviceCount: 3, detail: '建物の裏です' }),
-      port('2', { ...both, returnableDeviceCount: 0, availableKickboardCount: 0, detail: '会員専用' }),
+    const ports = [port('1', { ...both, returnableDeviceCount: 3, detail: '専用駐車場の裏です' }),
+      port('2', { ...both, returnableDeviceCount: 0, availableKickboardCount: 0, detail: '会員専用ポート' }),
       port('3', { ...shut, returnableDeviceCount: 0, labels: [{ label: '工事中' }, { label: '利用可能時間：13:00 - 20:00' }] }),
       port('4', { isAvailable: false, locatableDeviceCategories: ['cycle'], labels: [{ label: '利用可能時間：9:00 - 25:00' }] }), port('5', { cityId: 'osaka' })];
     for (const at of [now, now + 3_600_000, now + 24 * 3_600_000]) countLuupPorts(ports, region, at, 7, counted);
@@ -123,7 +129,7 @@ describe('LUUP station counts', () => {
     expect(JSON.parse(log.mock.calls[0][0] as string)).toEqual({ event: 'luup_ports', system: region.id,
       ports: 4, spots: 7, off: 1, closed: 1, hoursInWords: 1, full: 2, unsaid: 1,
       takes: { 'cycle+kickboard': { ports: 2, scooter: 1 }, unsaid: { ports: 1, scooter: 1 }, cycle: { ports: 1, scooter: 1 } },
-      labels: { 工事中: 1 }, notes: { 会員専用: 1 } });
+      labels: { 工事中: 1 }, notes: { 会員専用ポート: 1 } });
     log.mockRestore();
   });
 

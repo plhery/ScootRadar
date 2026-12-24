@@ -7,8 +7,8 @@ import { REGIONAL_SCOOTER_SYSTEMS } from '../src/lib/regionalScooterSystems';
 import { independentCollectableFeeds } from '../src/lib/scooterFeeds';
 import { fetchFeedZones } from '../src/lib/zoneFeeds';
 import { RidemoviSweepCheckpoints, withRidemoviAppCollectors } from './ridemoviApp';
-import { parseRidemoviRules, RIDEMOVI_ALL_AREAS, RIDEMOVI_RULES_MAX_AGE_MS, RIDEMOVI_RULES_REFRESH_MS, RIDEMOVI_SPOTS, RidemoviRulesRead,
-  RidemoviRulesStore } from './ridemoviRules';
+import { parseRidemoviRules, RIDEMOVI_ALL_AREAS, RIDEMOVI_RULES_MAX_AGE_MS, RIDEMOVI_RULES_REFRESH_MS, RIDEMOVI_RULES_RETRY_MS, RIDEMOVI_SPOT_UNSEEN_MS,
+  RIDEMOVI_SPOTS, RidemoviRulesRead, RidemoviRulesStore } from './ridemoviRules';
 
 const system = REGIONAL_SCOOTER_SYSTEMS.find(s => s.id === 'ridemovi_it_lecce')!;
 const [lat, lng] = system.center;
@@ -84,6 +84,27 @@ describe('RideMovi areas and parking places', () => {
       .toEqual({ areas: [], spots: [], spotsReachM: 2_000 });
   });
 
+  it('takes no list as long as the limit for the whole', () => {
+    const cut = reply({ nearbyNoParkingAreas: Array.from({ length: RIDEMOVI_ALL_AREAS }, () => CEMETERY) });
+    expect(() => parseRidemoviRules(cut, lat, lng)).toThrow('cut its list of nearbyNoParkingAreas');
+  });
+
+  it('drops after two weeks a parking place that no reply reaches', async () => {
+    const rules = store(), far = place(3, 0.004, 0);
+    const near = Array.from({ length: RIDEMOVI_SPOTS }, (_, i) => place(100 + i, i * 0.00001, 0));
+    const spots = async () => (await rules.parking(system.id))!.locations.length;
+    await swept(rules, reply({ nearbyParking: [far] }));
+    const start = clock;
+    while (clock - start < RIDEMOVI_SPOT_UNSEEN_MS - RIDEMOVI_RULES_REFRESH_MS) {
+      clock += RIDEMOVI_RULES_REFRESH_MS;
+      await swept(rules, reply({ nearbyParking: near }));
+      expect(await spots()).toBe(RIDEMOVI_SPOTS + 1);
+    }
+    clock += RIDEMOVI_RULES_REFRESH_MS;
+    await swept(rules, reply({ nearbyParking: near }));
+    expect(await spots()).toBe(RIDEMOVI_SPOTS);
+  });
+
   it('asks for every area once within 5 km, and for the parking places at the other points', () => {
     const read = new RidemoviRulesRead();
     expect(read.limit(lat, lng)).toBe(RIDEMOVI_ALL_AREAS);
@@ -137,6 +158,9 @@ describe('RideMovi areas and parking places', () => {
     read.add(lat, lng, undefined);
     await rules.finish(system, read);
     expect(await rules.zones(system.id)).toHaveLength(1);
+    // The next sweeps ask for the vehicles alone, for six hours.
+    expect(await rules.begin(system.id)).toBeUndefined();
+    clock += RIDEMOVI_RULES_RETRY_MS;
     expect(await rules.begin(system.id)).toBeDefined();
   });
 
@@ -156,6 +180,10 @@ describe('RideMovi areas and parking places', () => {
     expect(new Set(asked)).toEqual(new Set([RIDEMOVI_ALL_AREAS, RIDEMOVI_SPOTS]));
     expect((await zones()).map(zone => zone.kind)).toEqual(['noRide']);
     expect(JSON.parse(await readFile(path, 'utf8')).towns[system.id].zones).toHaveLength(1);
+    // A sweep that failed with the lists leaves the next one without them.
+    clock += RIDEMOVI_RULES_REFRESH_MS;
+    nearest.mockRejectedValueOnce(new Error('RideMovi request failed or timed out'));
+    await expect(feed.collect()).rejects.toThrow('timed out');
     // The rest of the day's sweeps ask for the vehicles alone.
     asked.length = 0;
     await feed.collect();

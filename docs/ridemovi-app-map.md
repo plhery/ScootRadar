@@ -150,17 +150,19 @@ battery hardware identifiers and account data are not published.
 
 Beside the vehicles, a reply lists what surrounds its point: `nearbyNoRidingAreas`,
 `nearbyNoParkingAreas`, `nearbyLowSpeedAreas` and `nearbyParking`. The first three
-follow `areaLimit`. With 1000, a reply holds every area whose middle is within
+follow `areaLimit`. With 1000 or more, a reply holds every area whose middle is within
 10 km, in no reliable order: 985 around Köln's centre on 24 December 2026, in
 1.07 MB. `nearbyParking` holds the 30 nearest places at most, whatever the limit.
 
 Since 24 December 2026 the cache reads them once a day for each town, in the
 replies its sweep asks for anyway (`server/ridemoviRules.ts`): a point more than
-5 km from the ones before it asks with `areaLimit=1000`, the others with 30, and
+5 km from the ones before it asks with `areaLimit=2000`, the others with 30, and
 the day's other sweeps with 1 as before. It keeps them beside the snapshot, in
 `ridemovi-rules.json`, through a deploy, for at most three days. A sweep resumed
 after a deploy reads none, and one with a reply whose lists are missing leaves
-the last ones, with an event in Sentry (`ridemovi_rules_unread`).
+the last ones, with an event in Sentry (`ridemovi_rules_unread`), as does one with
+a list as long as its limit, which may be cut. After a sweep that failed or left
+the lists incomplete, the town's sweeps ask for the vehicles alone for six hours.
 
 - **Areas:** each has a `fence`, a polygon of [lng, lat] points with its holes,
   and a `vehicleType`. Those for `ALL` or for scooters are drawn in the
@@ -178,7 +180,8 @@ the last ones, with an event in Sentry (`ridemovi_rules_unread`).
   from zoom 16. One in a no-parking area is where a ride must end there. On 24
   December 2026, 70 of the 90 scooters around Thessaloniki's centre stood within
   30 m of one, 48 of 49 in Alghero and 46 of 46 in Imperia. A place a sweep does
-  not list goes only if a reply reached there, as each lists 30 at most.
+  not list goes only if a reply reached there, as each lists 30 at most, or
+  if none has listed it for two weeks.
 
 On 24 December 2026, around each town's centre:
 

@@ -345,6 +345,9 @@ export async function collectRidemoviArea(system: RegionalScooterSystem, previou
         progress.done(part);
         checkpoint?.save(state, [...found.values()]);
       }, resume);
+  } catch (error) {
+    if (gathered) rules!.failed(system.id);
+    throw error;
   } finally { await checkpoint?.end(); }
   // Empty replies cover their radius, so a map hidden everywhere would read as an empty city.
   if (!found.size) throw new Error('RideMovi sweep found no scooter anywhere');

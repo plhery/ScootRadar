@@ -13,14 +13,19 @@ import { saveAtomically } from './snapshotFile';
  * by the minute, so a town's are read once a day, in the replies its sweep asks for anyway: with `areaLimit=1`, as the
  * other sweeps ask, a reply lists one of each.
  */
-export const RIDEMOVI_RULES_REFRESH_MS = 24 * 3600_000;
+export const RIDEMOVI_RULES_REFRESH_MS = 20 * 3600_000; // A town nobody watches is swept at the same minute each day: less than 24 h after its last sweep ended.
+/** After a sweep that failed while it asked for them, or left them incomplete, the town's next ones ask for the vehicles alone. */
+export const RIDEMOVI_RULES_RETRY_MS = 6 * 3600_000;
+/** A parking place no reply reached for this long goes: RideMovi may have removed it. */
+export const RIDEMOVI_SPOT_UNSEEN_MS = 14 * 24 * 3600_000;
 /** Past this, a town's areas and places read before are unknown again: its sweeps have failed for days. */
 export const RIDEMOVI_RULES_MAX_AGE_MS = 3 * 24 * 3600_000;
 /**
  * With this limit a reply lists every area whose middle is within 10 km: 985 around Köln's centre on 24 December 2026,
- * in 1.07 MB, the farthest 9,961 m away. They come in no order, so with a lower one the areas left out may be any.
+ * in 1.07 MB, the farthest 9,961 m away. They come in no order, so with a lower one the areas left out may be any, and a
+ * list as long as the limit is not taken for the whole.
  */
-export const RIDEMOVI_ALL_AREAS = 1000;
+export const RIDEMOVI_ALL_AREAS = 2000;
 /** The parking places a reply lists at most, the nearest, whatever its limit. */
 export const RIDEMOVI_SPOTS = 30;
 /** A sweep's points this near one that asked for every area ask for the parking places alone. */
@@ -33,7 +38,8 @@ interface Area { id: string; kind: Kind; polygons: [number, number][][][] }
 interface Spot { id: string; lat: number; lng: number; name: string | null }
 /** What one reply says of a town's rules, for scooters. */
 export interface RidemoviRules { areas: Area[]; spots: Spot[]; spotsReachM: number }
-interface TownRules { readAt: number; zones: StoredZone[]; spots: ParkingLocation[] }
+/** `seenAt`: when a read last listed each kept parking place that the last one didn't. */
+interface TownRules { readAt: number; zones: StoredZone[]; spots: ParkingLocation[]; seenAt?: Record<string, number> }
 
 const object = (value: unknown): Record<string, unknown> | undefined =>
   value !== null && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : undefined;
@@ -54,13 +60,14 @@ function polygonsOf(fence: unknown): Area['polygons'] {
 
 /**
  * The areas and parking places of a reply that count for scooters. An area switched off (`disabled`) is left out, and so
- * are the slow ones, whose speed RideMovi leaves empty. Throws when the reply no longer has their lists, so that a
- * changed reply is not read as a town without rules.
+ * are the slow ones, whose speed RideMovi leaves empty. Throws when the reply no longer has their lists, or cut one short,
+ * so that a changed reply is not read as a town without rules, nor a part of its areas as all.
  */
 export function parseRidemoviRules(payload: unknown, lat: number, lng: number): RidemoviRules {
   const data = object(object(payload)?.data);
   const list = (name: string, shown: string): Record<string, unknown>[] => {
     const entries = data?.[name];
+    if (Array.isArray(entries) && entries.length >= RIDEMOVI_ALL_AREAS) throw new Error(`RideMovi's map may have cut its list of ${name}`);
     if (Array.isArray(entries)) return entries.map(object).filter(entry => entry !== undefined);
     if (data?.[shown] === false) return [];
     throw new Error(`RideMovi's map has no list of ${name}`);
@@ -130,6 +137,7 @@ export class RidemoviRulesStore {
   private readonly now: () => number;
   private towns?: Promise<Map<string, TownRules>>;
   private saving = Promise.resolve();
+  private readonly heldUntil = new Map<string, number>();
 
   constructor(options: { path?: string; now?: () => number } = {}) {
     this.path = options.path ?? join(dirname(process.env.SCOOTER_SNAPSHOT_PATH ?? '/data/scooters.json'), 'ridemovi-rules.json');
@@ -147,16 +155,20 @@ export class RidemoviRulesStore {
   /** What to gather the town's rules in, for a sweep that starts when they are due: none otherwise. */
   async begin(system: string): Promise<RidemoviRulesRead | undefined> {
     const town = (await this.load()).get(system);
+    if (this.now() < (this.heldUntil.get(system) ?? 0)) return undefined;
     return !town || this.now() - town.readAt >= RIDEMOVI_RULES_REFRESH_MS ? new RidemoviRulesRead() : undefined;
   }
 
+  /** A sweep that gathered the town's rules ended without them: a long list may be what failed it, and the vehicles come first. */
+  failed(system: string) { this.heldUntil.set(system, this.now() + RIDEMOVI_RULES_RETRY_MS); }
+
   /**
    * The rules a finished sweep gathered, in place of the town's last ones. Its areas are all it listed. A parking place it
-   * did not list is kept if no reply reached there, as a reply lists 30 at most.
+   * did not list is kept if no reply reached there, as a reply lists 30 at most, for two weeks.
    */
   async finish(system: RegionalScooterSystem, read: RidemoviRulesRead): Promise<void> {
-    if (!read.complete) return;
-    const towns = await this.load();
+    if (!read.complete) return this.failed(system.id);
+    const towns = await this.load(), last = towns.get(system.id);
     const zones = [...read.areas.values()].map(({ id, kind, polygons }) =>
       storedZone({ id: `${system.id}:${id}`, provider: system.provider, kind, polygons })).filter(zone => boundsIntersect(zone.bounds, system.bounds));
     const mandatory = (lat: number, lng: number) => zones.some(zone => zone.kind === 'noParking' && covers(zone, lat, lng));
@@ -164,9 +176,10 @@ export class RidemoviRulesStore {
       ({ id: `${system.id}:${id}`, provider: system.provider, name: stationName(name, system.city, system.country.toLowerCase()), lat, lng,
         mandatory: mandatory(lat, lng) }));
     const listed = new Set(spots.map(spot => spot.id));
-    const kept = (towns.get(system.id)?.spots ?? []).filter(spot => !listed.has(spot.id) && !read.reached(spot))
+    const seenAt = (spot: ParkingLocation) => last?.seenAt?.[spot.id] ?? last?.readAt ?? 0;
+    const kept = (last?.spots ?? []).filter(spot => !listed.has(spot.id) && !read.reached(spot) && this.now() - seenAt(spot) < RIDEMOVI_SPOT_UNSEEN_MS)
       .map(spot => ({ ...spot, mandatory: mandatory(spot.lat, spot.lng) }));
-    towns.set(system.id, { readAt: this.now(), zones, spots: [...spots, ...kept] });
+    towns.set(system.id, { readAt: this.now(), zones, spots: [...spots, ...kept], seenAt: Object.fromEntries(kept.map(spot => [spot.id, seenAt(spot)])) });
     console.log(JSON.stringify({ event: 'ridemovi_rules', system: system.id, noRide: zones.filter(zone => zone.kind === 'noRide').length,
       noParking: zones.filter(zone => zone.kind === 'noParking').length, points: zones.reduce((sum, zone) => sum + zone.points, 0),
       spots: spots.length, keptSpots: kept.length }));
