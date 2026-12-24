@@ -274,36 +274,48 @@ const PORT_COUNT_EVERY_MS = 24 * 3_600_000;
 /** When each city's ports were last counted in the log. */
 const portsCounted = new Map<string, number>();
 
+/** The ten most frequent of some values, with how often each came. */
+const mostFrequent = (values: readonly string[]) => {
+  const counts = new Map<string, number>();
+  for (const value of values) counts.set(value, (counts.get(value) ?? 0) + 1);
+  return Object.fromEntries([...counts].sort((a, b) => b[1] - a[1]).slice(0, 10));
+};
+
 /**
- * Once a day, what the reply says of a city's ports: how many there are, are switched off, are closed at this hour and
- * have no free place, and how many of the full ones hold as many vehicles as they have places. Then, by the number of
- * vehicles standing at a port, how many ports have no scooter and how many no bike: a kind of port that takes bikes
- * alone, which the reply doesn't name, would show as ports of many vehicles without a scooter.
+ * Once a day, what the reply says of a city's ports: how many there are, are switched off, are closed at this hour, have
+ * no free place, and how many of the full ones hold as many vehicles as they have places; then, by the kinds of vehicle a
+ * port says it takes, how many have a scooter, a bike, or a place left for a scooter by the app's own badge; and the
+ * labels and tags some carry.
  */
 export function countLuupPorts(payload: unknown, system: RegionalScooterSystem, now: number, counted = portsCounted) {
   if (now - (counted.get(system.id) ?? -Infinity) < PORT_COUNT_EVERY_MS || !Array.isArray(payload)) return;
   counted.set(system.id, now);
   const number = (value: unknown) => typeof value === 'number' ? value : 0;
-  const count = { ports: 0, off: 0, closed: 0, closedFull: 0, full: 0, fullByVehicles: 0, unsaid: 0 };
-  const standing: Record<string, { ports: number; noScooter: number; noBike: number }> = {};
-  for (const port of payload.map(object)) {
-    if (!port || typeof port.cityId !== 'string' || !system.luupAppCities?.includes(port.cityId)) continue;
+  const list = (value: unknown) => Array.isArray(value) ? value as unknown[] : [];
+  const ports = payload.map(object).filter(port => port && typeof port.cityId === 'string' && system.luupAppCities?.includes(port.cityId)) as Record<string, unknown>[];
+  const count = { ports: ports.length, off: 0, closed: 0, closedFull: 0, full: 0, fullByVehicles: 0, unsaid: 0, scootersUnable: 0 };
+  const takes: Record<string, { ports: number; scooter: number; bike: number; full: number; badges: string[] }> = {};
+  for (const port of ports) {
     const scooters = number(port.availableKickboardCount), bikes = number(port.availableCycleCount);
-    const vehicles = scooters + bikes + number(port.availableSeatboardCount);
     const full = port.returnableDeviceCount === 0, closed = port.isAvailable === true && !portOpen(port, now);
-    count.ports++;
     if (port.isAvailable !== true) count.off++;
     if (closed) count.closed++;
     if (closed && full) count.closedFull++;
     if (full) count.full++;
-    if (full && vehicles >= number(port.maximumDeviceCount)) count.fullByVehicles++;
+    if (full && scooters + bikes + number(port.availableSeatboardCount) >= number(port.maximumDeviceCount)) count.fullByVehicles++;
     if (typeof port.returnableDeviceCount !== 'number') count.unsaid++;
-    const group = standing[vehicles > 5 ? '6+' : vehicles] ??= { ports: 0, noScooter: 0, noBike: 0 };
-    group.ports++;
-    if (!scooters) group.noScooter++;
-    if (!bikes) group.noBike++;
+    if (number(port.unableKickboardCount) > 0) count.scootersUnable++;
+    const kind = takes[list(port.locatableDeviceCategories).map(String).sort().join('+').slice(0, 80) || 'unsaid'] ??= { ports: 0, scooter: 0, bike: 0, full: 0, badges: [] };
+    kind.ports++;
+    if (scooters) kind.scooter++;
+    if (bikes) kind.bike++;
+    if (full) kind.full++;
+    kind.badges.push(`${full ? 'full' : 'free'}:${String(object(object(object(port.pinBadgeUi)?.searchType)?.capacity)?.kickboardOnly).slice(0, 40)}`);
   }
-  console.log(JSON.stringify({ event: 'luup_ports', system: system.id, ...count, standing }));
+  console.log(JSON.stringify({ event: 'luup_ports', system: system.id, ...count,
+    takes: Object.fromEntries(Object.entries(takes).map(([kind, { badges, ...rest }]) => [kind, { ...rest, badges: mostFrequent(badges) }])),
+    labels: mostFrequent(ports.flatMap(port => list(port.labels).map(label => String(object(label)?.label).slice(0, 80)))),
+    tags: mostFrequent(ports.flatMap(port => list(port.tags).map(tag => String(tag).slice(0, 80)))) }));
 }
 
 export const luupScooterPorts = new LuupScooterPorts();

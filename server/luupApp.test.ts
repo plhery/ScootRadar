@@ -127,15 +127,20 @@ describe('LUUP station counts', () => {
   it('counts a city\'s ports in the log once a day', () => {
     const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
     const counted = new Map<string, number>();
-    const shut = { openAt: { Sat: '13:00' }, closeAt: { Sat: '20:00' } };
-    const ports = [port('1', { returnableDeviceCount: 3 }), port('2', { returnableDeviceCount: 0, maximumDeviceCount: 5, availableKickboardCount: 0, availableSeatboardCount: 0 }),
-      port('3', { ...shut, returnableDeviceCount: 0, maximumDeviceCount: 12 }), port('4', { isAvailable: false, availableCycleCount: 0, availableSeatboardCount: 0 }),
-      port('5', { cityId: 'osaka' })];
+    const shut = { openAt: { Sat: '13:00' }, closeAt: { Sat: '20:00' } }, both = { locatableDeviceCategories: ['kickboard', 'cycle'] };
+    const badge = (kickboardOnly: string) => ({ pinBadgeUi: { searchType: { capacity: { kickboardOnly } } } });
+    const ports = [port('1', { ...both, ...badge('3'), returnableDeviceCount: 3 }),
+      port('2', { ...both, ...badge('0'), returnableDeviceCount: 0, maximumDeviceCount: 5, availableKickboardCount: 0, availableSeatboardCount: 0 }),
+      port('3', { ...shut, returnableDeviceCount: 0, maximumDeviceCount: 12, labels: [{ label: '工事中' }] }),
+      port('4', { isAvailable: false, locatableDeviceCategories: ['cycle'], unableKickboardCount: 1, tags: ['a', 'b'] }), port('5', { cityId: 'osaka' })];
     for (const at of [now, now + 3_600_000, now + 24 * 3_600_000]) countLuupPorts(ports, region, at, counted);
     expect(log).toHaveBeenCalledTimes(2);
     expect(JSON.parse(log.mock.calls[0][0] as string)).toEqual({ event: 'luup_ports', system: region.id,
-      ports: 4, off: 1, closed: 1, closedFull: 1, full: 2, fullByVehicles: 1, unsaid: 1,
-      standing: { 2: { ports: 1, noScooter: 0, noBike: 1 }, 5: { ports: 1, noScooter: 1, noBike: 0 }, '6+': { ports: 2, noScooter: 0, noBike: 0 } } });
+      ports: 4, off: 1, closed: 1, closedFull: 1, full: 2, fullByVehicles: 1, unsaid: 1, scootersUnable: 1,
+      takes: { 'cycle+kickboard': { ports: 2, scooter: 1, bike: 2, full: 1, badges: { 'free:3': 1, 'full:0': 1 } },
+        unsaid: { ports: 1, scooter: 1, bike: 1, full: 1, badges: { 'full:undefined': 1 } },
+        cycle: { ports: 1, scooter: 1, bike: 1, full: 0, badges: { 'free:undefined': 1 } } },
+      labels: { 工事中: 1 }, tags: { a: 1, b: 1 } });
     log.mockRestore();
   });
 
