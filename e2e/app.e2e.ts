@@ -1509,6 +1509,8 @@ test('the operators\' zones are drawn unless turned off, for the providers shown
   // up by the height of the providers' list, to the middle of the map.
   if (await desktopLayout(page)) {
     const size = page.viewportSize()!;
+    await expect(edges).toHaveCount(4);
+    const whole = await edge('noRide');
     const from = async (other: string) => centre((await page.locator(other).boundingBox())!).y - centre((await legend.boundingBox())!).y;
     await expect.poll(async () => Math.abs(await from('.map-attribution'))).toBeLessThan(2);
     await page.setViewportSize({ width: 1024, height: size.height });
@@ -1516,6 +1518,8 @@ test('the operators\' zones are drawn unless turned off, for the providers shown
     expect(await from('.map-attribution')).toBeLessThan(90);
     expect(overlap((await legend.boundingBox())!, (await page.locator('.key-hints').boundingBox())!)).toBe(false);
     await page.setViewportSize(size);
+    // The edges are cut at the window's, and drawn again a fifth of a second after it changed.
+    await expect.poll(() => edge('noRide')).toEqual(whole);
   }
   // One shape and one edge for each kind, the operators' zones and the city's merged, under the scooters.
   await expect(edges).toHaveCount(4);
