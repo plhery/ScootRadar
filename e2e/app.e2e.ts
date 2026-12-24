@@ -799,7 +799,8 @@ test('says how many scooters the filters hide, and shows them again or opens the
   await page.goto('/map?origin=47.3769,8.5417');
   const dock = page.locator('.sheet');
   await expect(dock.getByRole('heading', { name: '3 scooters hidden by your filters' })).toBeVisible();
-  await expect(dock.getByText('Hopp only')).toBeVisible();
+  // Whole: the dock's announcement for screen readers holds it too for five seconds, after the title.
+  await expect(dock.getByText('Hopp only', { exact: true })).toBeVisible();
   await expect(page.locator('.scooter-marker')).toHaveCount(0);
   await expect(page.locator('.sheet-count')).toHaveCount(0);
   const accessibility = await new AxeBuilder({ page }).include('.sheet').withTags(['wcag2a', 'wcag2aa']).analyze();
