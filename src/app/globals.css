@@ -1971,6 +1971,10 @@ svg {
 .language-rows > button:focus-visible {
   outline-offset: -3px;
 }
+/* A source under many countries is a line without a space: broken, not hidden at its end. */
+.credits-rows a {
+  overflow-wrap: anywhere;
+}
 .about-rows svg {
   color: var(--ink-3);
 }
@@ -2277,12 +2281,15 @@ svg {
 }
 .map-credits .credits-list {
   display: grid;
+  /* As wide as the panel, where such a line made the whole list wider than what is seen of it. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 2px;
   margin-top: 8px;
 }
 .map-credits li a {
   display: block;
   padding-block: 7px;
+  overflow-wrap: anywhere;
   color: var(--ink-2);
   font-size: 12px;
   line-height: 1.4;

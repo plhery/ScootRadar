@@ -2713,6 +2713,8 @@ test('the settings name the languages, and About leads to the credits, the priva
   for (const control of await credits.getByRole('button').or(credits.getByRole('link')).all()) {
     expect((await control.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   }
+  // Its longest lines, the countries of one source without a space between them, are broken and not cut.
+  expect(await credits.locator('.credits-list').evaluate(list => list.scrollWidth - list.clientWidth)).toBe(0);
   const creditsAccessibility = await new AxeBuilder({ page }).include('.control-sheet').withTags(['wcag2a', 'wcag2aa']).analyze();
   expect(creditsAccessibility.violations).toEqual([]);
   await credits.getByRole('button', { name: 'Settings', exact: true }).click();
@@ -2878,6 +2880,8 @@ test('first launch shows the map at once, a labelled Near me button and compact 
   await expect(credits).toBeVisible();
   await expect(credits.getByRole('link', { name: 'Search · Geoapify' })).toBeVisible();
   await expect(credits.getByRole('link', { name: 'Parking · Métropole Européenne de Lille' })).toBeVisible();
+  // No line of it is wider than the panel, which would hide its end and make the panel move sideways.
+  expect(await credits.evaluate(panel => panel.scrollWidth - panel.clientWidth)).toBe(0);
   const expandedAccessibility = await new AxeBuilder({ page }).include('#map-credits').withTags(['wcag2a', 'wcag2aa']).analyze();
   expect(expandedAccessibility.violations).toEqual([]);
   await page.keyboard.press('Escape');
