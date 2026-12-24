@@ -136,6 +136,12 @@ export interface RegionalScooterSystem extends ScooterServiceArea {
    */
   stationParking?: boolean;
   /**
+   * The feed lists no station, but its small zones are the places where a ride ends: its `global_rules` forbid ending
+   * one anywhere else (parkingZoneLocations in parking.ts). Hoppy's towns: on 24 December 2026, 3,361 of 3,635 scooters
+   * stood within 30 m of the middle of one. Not for every such feed: Moin's in Rostock has one of them 14 km wide.
+   */
+  parkingZones?: boolean;
+  /**
    * Stations of the feed that are its operator's tests, not places to park, left off the map:
    * Ryde's three in Larvik are "rush", "åpne" and "BPZ - få opp en blir parking her" ("get one
    * up, it will be parking here"), a few metres across, where its other towns' stations name a

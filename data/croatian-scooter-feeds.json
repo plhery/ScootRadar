@@ -18,6 +18,7 @@
         "east": 14.4896
       },
       "discoveryUrl": "https://hoppy.rideatom.com/gbfs/2304/v3.0/gbfs",
+      "parkingZones": true,
       "aliases": [
         "Fiume"
       ]

@@ -197,7 +197,8 @@
         "west": 3.0977,
         "east": 3.1643
       },
-      "discoveryUrl": "https://hoppy.rideatom.com/gbfs/1494/v3.0/gbfs"
+      "discoveryUrl": "https://hoppy.rideatom.com/gbfs/1494/v3.0/gbfs",
+      "parkingZones": true
     },
     {
       "id": "hoppy_be_kortrijk",
@@ -215,6 +216,7 @@
         "east": 3.3118
       },
       "discoveryUrl": "https://hoppy.rideatom.com/gbfs/1542/v3.0/gbfs",
+      "parkingZones": true,
       "aliases": [
         "Courtrai"
       ]
@@ -254,6 +256,7 @@
         "east": 4.5283
       },
       "discoveryUrl": "https://hoppy.rideatom.com/gbfs/1490/v3.0/gbfs",
+      "parkingZones": true,
       "aliases": [
         "Malines"
       ]
@@ -274,6 +277,7 @@
         "east": 2.9994
       },
       "discoveryUrl": "https://hoppy.rideatom.com/gbfs/1996/v3.0/gbfs",
+      "parkingZones": true,
       "aliases": [
         "Ostend",
         "Ostende",
@@ -296,6 +300,7 @@
         "east": 4.1829
       },
       "discoveryUrl": "https://hoppy.rideatom.com/gbfs/1734/v3.0/gbfs",
+      "parkingZones": true,
       "aliases": [
         "Saint-Nicolas"
       ]

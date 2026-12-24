@@ -33,7 +33,8 @@ export async function fetchRegionalParking(system: RegionalScooterSystem) {
       locations: normalizeParkingLocations(system, types.data, information.data, zones.data, now) };
     normalized.set(system.id, cached);
   }
-  const statusUrl = discoveredFeedUrl(entries, 'station_status', base);
+  // A zone that is a parking spot has no station's status.
+  const statusUrl = system.parkingZones ? undefined : discoveredFeedUrl(entries, 'station_status', base);
   const status = statusUrl && cached.locations.length
     ? await fetchJson<ParkingStatusFeed>(statusUrl, { revalidate: 30, validate: validateStationStatus }) : { data: {} as ParkingStatusFeed, stale: false };
   if (statusUrl && cached.locations.length && !Array.isArray(status.data.data?.stations)) throw new Error('Invalid parking status');

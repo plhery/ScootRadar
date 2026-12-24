@@ -195,9 +195,12 @@ are empty or disabled (see [Known gaps](#known-gaps)).
 - **Bounds:** ATOM's geofencing forbids starting or ending a ride everywhere
   (`global_rules`), and allows both in Hoppy's parking zones: 155 on Rhodes,
   112 on Kos, 42 in Rethymno and 205 on Zakynthos. Each feed also has one
-  large no-ride polygon without a hole over the whole area, which is how ATOM
-  exports the operating area, so it can't serve as bounds; Rhodes has one more
-  over the old town.
+  large no-ride polygon around the whole area, which is how ATOM exports the
+  operating area, so it can't serve as bounds; Rhodes has one more over the old
+  town. Since 24 December 2026 the map shows the middle of each of those zones
+  as a parking spot: 84 on Rhodes, 108 on Kos, 42 in Rethymno and 152 on
+  Zakynthos. The others lie outside the bounds or in a zone where no ride may
+  end, as 66 on Rhodes, where 2 of its 137 scooters stood that evening.
   The bounds enclose the parking zones and the scooters seen, plus 0.005° of
   latitude and 0.01° of longitude.
 - **Prices:** EUR 1.00 to start, then EUR 0.30, 0.33 or 0.35 a minute, by the

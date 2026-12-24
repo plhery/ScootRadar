@@ -687,6 +687,12 @@ opens directions. The operator app remains the final check for ending a ride.
 - `is_returning=false` removes a bay. Virtual stations do not require installed
   docking hardware: Pony publishes `is_installed=false` alongside
   `is_returning=true` throughout its virtual parking feeds.
+- Hoppy lists no station, but its global rules forbid ending a ride and its small
+  zones allow it. Since 24 December 2026 each of those zones, at most 300 m from
+  corner to corner, is a spot at its middle, where a ride must end
+  (`parkingZones` in the catalogs): 2,565 in its 16 towns. A zone within one that
+  forbids ending a ride is left out, and so is one with a speed limit. That
+  evening 9 in 10 of Hoppy's scooters stood within 30 m of a spot.
 - Static station/rule metadata is cached for an hour; return status is refreshed
   with each scooter collection. A parking failure does not fail scooter collection.
   The API marks retained parking stale and stops exposing it after five minutes.

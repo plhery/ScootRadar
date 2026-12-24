@@ -171,6 +171,7 @@
         "east": -13.8412
       },
       "discoveryUrl": "https://hoppy.rideatom.com/gbfs/1188/v3.0/gbfs",
+      "parkingZones": true,
       "aliases": [
         "El Castillo",
         "Costa de Antigua",
@@ -194,6 +195,7 @@
         "east": -13.8462
       },
       "discoveryUrl": "https://hoppy.rideatom.com/gbfs/1477/v3.0/gbfs",
+      "parkingZones": true,
       "aliases": [
         "La Oliva",
         "Fuerteventura"
@@ -215,6 +217,7 @@
         "east": 0.0195
       },
       "discoveryUrl": "https://hoppy.rideatom.com/gbfs/906/v3.0/gbfs",
+      "parkingZones": true,
       "areas": [
         {
           "city": "Altea",
@@ -299,6 +302,7 @@
         "east": -13.6057
       },
       "discoveryUrl": "https://hoppy.rideatom.com/gbfs/1776/v3.0/gbfs",
+      "parkingZones": true,
       "aliases": [
         "Tías",
         "Tias",
@@ -321,6 +325,7 @@
         "east": -16.6901
       },
       "discoveryUrl": "https://hoppy.rideatom.com/gbfs/1193/v3.0/gbfs",
+      "parkingZones": true,
       "aliases": [
         "Playa de las Americas",
         "Costa Adeje",
@@ -347,6 +352,7 @@
         "east": -0.6383
       },
       "discoveryUrl": "https://hoppy.rideatom.com/gbfs/876/v3.0/gbfs",
+      "parkingZones": true,
       "aliases": [
         "La Mata"
       ]

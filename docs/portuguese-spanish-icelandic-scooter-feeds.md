@@ -139,6 +139,11 @@ directory.
   scooters' positions, plus 0.005° of latitude and 0.01° of longitude: 278
   zones on Tenerife, 35 in Corralejo, 98 in Caleta de Fuste, 583 on the
   Marina Baixa and 346 in Torrevieja.
+- **Parking:** Hoppy publishes no stations. Since 24 December 2026 the map shows
+  the middle of each of those zones as a parking spot, where it is small, in the
+  bounds and in no zone that forbids ending a ride: 246 on Tenerife, 33 in
+  Corralejo, 98 in Caleta de Fuste, 492 on the Marina Baixa, 343 in Torrevieja
+  and 67 in Puerto del Carmen.
 - **Prices:** EUR 1.00 to start (EUR 1.20 in Corralejo), then EUR 0.28 to 0.37
   a minute, by tier and town.
 - **Battery:** range only. **Rental links** name each scooter by its printed

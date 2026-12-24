@@ -591,7 +591,8 @@ Baixa and Torrevieja), the scooter cache reads 20 ATOM feeds: 16 of Hoppy's on
 `hoppy.rideatom.com` (with Kortrijk and Rijeka), Yoio's two, Ride Mobility's
 Rīga and Elerent's Catania. None of Hoppy's or Elerent's has stations, so each
 feed costs one `vehicle_status` a collection, plus five metadata documents an
-hour: discovery, vehicle types, prices, stations and geofencing.
+hour: discovery, vehicle types, prices, stations and geofencing. Hoppy's parking
+spots, shown since 24 December 2026, are read from that geofencing.
 
 - **Now,** the cache collects the feeds outside Switzerland that nobody looks
   at every twenty minutes, so a feed costs about 8 requests an hour:

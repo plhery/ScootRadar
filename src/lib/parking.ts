@@ -1,6 +1,6 @@
 import { serviceAreas, type RegionalScooterSystem } from './regionalScooterSystems';
 import type { MapBounds, ParkingLocation } from './types';
-import { boundsContainPoint } from './geo';
+import { boundsCenter, boundsContainPoint, haversineM } from './geo';
 import { isElectricScooter, type GbfsVehicleType } from './scooterTypes';
 
 export const PARKING_MIN_ZOOM = 16;
@@ -15,6 +15,7 @@ interface Station {
 interface Capacity { vehicle_type_ids?: string[]; count?: number }
 interface Rule {
   vehicle_type_ids?: string[]; vehicle_type_id?: string[]; station_parking?: boolean;
+  ride_end_allowed?: boolean; maximum_speed_kph?: number;
 }
 interface Geometry { type: string; coordinates: number[][][] | number[][][][] }
 interface Zone { geometry: Geometry; properties?: { start?: number | string; end?: number | string; rules?: Rule[] } }
@@ -144,15 +145,68 @@ function stationName(name: unknown, fallback: string, language: string): string 
   return fallback;
 }
 
+function ruleFor(rules: Rule[] | undefined, type: string): Rule | undefined {
+  return rules?.find(rule => {
+    const ids = rule.vehicle_type_ids ?? rule.vehicle_type_id;
+    return !ids || ids.includes(type);
+  });
+}
+
+/** To about 10 cm: the middle of two corners has more digits than a place needs. */
+const decimals = (degrees: number) => Math.round(degrees * 1e6) / 1e6;
+
+/** A zone longer than this from corner to corner is an area to park in, not a spot. */
+const MAX_SPOT_M = 300;
+/**
+ * The parking spots of a feed that lists none as a station, but whose zones are where a ride ends (system.parkingZones):
+ * its small zones that let every type of scooter they name end one, while its global rules forbid that anywhere else.
+ * Left out: a zone with a speed limit, which is a slow street, and one in a zone that forbids ending a ride, whichever
+ * comes first. GBFS lets the first win, but on 24 December 2026 Rhodes had 17 before and 49 after such a zone of 26 km,
+ * and 2 of its 137 scooters stood in it. The zones have no id: each is known by where it is.
+ */
+function parkingZoneLocations(system: RegionalScooterSystem, scooterTypes: readonly string[],
+  geofencing: ParkingZonesFeed, now: number): ParkingLocation[] {
+  if (!scooterTypes.every(type => ruleFor(geofencing.data?.global_rules, type)?.ride_end_allowed === false)) return [];
+  const spots: { bounds: MapBounds; ring: number[][] }[] = [], closed: number[][][][] = [];
+  for (const zone of geofencing.data?.geofencing_zones?.features ?? []) {
+    if (timestamp(zone.properties?.start, -Infinity) > now || timestamp(zone.properties?.end, Infinity) <= now) continue;
+    const rules = scooterTypes.map(type => ruleFor(zone.properties?.rules, type)).filter(rule => rule !== undefined);
+    if (!rules.length) continue;
+    const parts = polygons(zone.geometry);
+    if (rules.some(rule => rule.ride_end_allowed === false)) { closed.push(...parts); continue; }
+    if (!rules.every(rule => rule.ride_end_allowed === true && rule.maximum_speed_kph === undefined)) continue;
+    for (const part of parts) {
+      const bounds = polygonBounds([part]);
+      if (bounds && haversineM(bounds.south, bounds.west, bounds.north, bounds.east) <= MAX_SPOT_M) spots.push({ bounds, ring: part[0] });
+    }
+  }
+  const unique = new Map<string, ParkingLocation>();
+  for (const { bounds, ring } of spots) {
+    let [lat, lng] = boundsCenter(bounds);
+    // The middle of a bent zone lies outside it: its corner nearest to there is a place to park.
+    if (!ringContains(ring, lng, lat)) {
+      [lng, lat] = ring.reduce((nearest, corner) =>
+        haversineM(lat, lng, corner[1], corner[0]) < haversineM(lat, lng, nearest[1], nearest[0]) ? corner : nearest);
+    }
+    if (!serviceAreas(system).some(area => boundsContainPoint(area.bounds, lat, lng)) ||
+      closed.some(([outer, ...holes]) => ringContains(outer, lng, lat) && !holes.some(hole => ringContains(hole, lng, lat)))) continue;
+    const id = `${system.id}:${lat.toFixed(5)},${lng.toFixed(5)}`;
+    unique.set(id, { id, provider: system.provider, name: system.city, lat: decimals(lat), lng: decimals(lng), mandatory: true });
+  }
+  return [...unique.values()];
+}
+
 /**
  * Only actual scooter parking infrastructure, never synthetic whole-city stations: stations the
- * feed marks as parking, or every station of a system whose catalog says rides end at them.
+ * feed marks as parking, or every station of a system whose catalog says rides end at them, or
+ * the small zones of one whose catalog says they are its spots.
  */
 export function normalizeParkingLocations(system: RegionalScooterSystem, types: ParkingTypesFeed,
   information: ParkingStationsFeed, geofencing: ParkingZonesFeed, now = Date.now()): ParkingLocation[] {
   const scooterTypes = (types.data?.vehicle_types ?? []).filter(type => isElectricScooter(type, system.provider))
     .map(type => type.vehicle_type_id);
   if (!scooterTypes.length) return [];
+  if (system.parkingZones) return parkingZoneLocations(system, scooterTypes, geofencing, now);
   const zones = (geofencing.data?.geofencing_zones?.features ?? []).flatMap(zone => {
     if (timestamp(zone.properties?.start, -Infinity) > now || timestamp(zone.properties?.end, Infinity) <= now) return [];
     const parts = polygons(zone.geometry);
@@ -162,10 +216,6 @@ export function normalizeParkingLocations(system: RegionalScooterSystem, types: 
       outer: rings[0] ? indexRing(rings[0]) : undefined, holes: rings.slice(1).map(indexRing) })) }] : [];
   });
   const near = zonesNear(zones);
-  const ruleFor = (rules: Rule[] | undefined, type: string) => rules?.find(rule => {
-    const ids = rule.vehicle_type_ids ?? rule.vehicle_type_id;
-    return !ids || ids.includes(type);
-  });
   const unique = new Map<string, ParkingLocation>();
   for (const station of information.data?.stations ?? []) {
     if (typeof station.station_id !== 'string' || !station.station_id || system.testStations?.includes(station.station_id) ||

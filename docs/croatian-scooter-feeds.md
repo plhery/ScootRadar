@@ -58,7 +58,7 @@ and 32 at zoom 3.
 - **Bounds:** Hoppy's geofencing marks 71 parking zones for the scooter type,
   where a ride may start and end, and 2 zones where it may not be ridden: a
   small one in the centre, and one from 45.298° to 45.381° N and from 14.328°
-  to 14.511° E, which has no hole and covers the whole town, as ATOM exports
+  to 14.511° E, a thin band around the town drawn as one ring, as ATOM exports
   an operating area. So the bounds are the parking zones, from 45.3131° to
   45.3537° N and from 14.363° to 14.4795° E, plus 0.005° of latitude and 0.01°
   of longitude, about 550 m north and south and 780 m east and west. Every
@@ -89,9 +89,13 @@ and 32 at zoom 3.
   number at the end of the rental link stayed the same through every ride, so
   rides were traced by it; all 943 links of the 4 later polls end in six
   digits, one number per scooter.
-- **Parking:** Hoppy publishes no stations, so the map shows none. Every
-  ride must end, with a photo, in one of its parking zones, 32 at the launch
-  and 71 in the feed now, which its app shows.
+- **Parking:** every ride must end, with a photo, in one of Hoppy's parking
+  zones, 32 at the launch and 71 in the feed now, which its app shows. Hoppy
+  publishes no stations, so until 24 December 2026 the map showed none. Since
+  then it shows the middle of each small zone where a ride may end as a parking
+  spot, in all of Hoppy's towns (`parkingZones` in the catalogs; see
+  [Scooter parking](../DATA_SOURCES.md#scooter-parking-in-france-germany-and-italy)):
+  62 in Rijeka.
 - **Time zone:** the feed gives `Europe/Zagreb` and opening hours `24/7`.
   Neither the app nor the scooter cache reads `system_information`.
 - **Load:** the scooter cache asks for Rijeka's `vehicle_status` every 20

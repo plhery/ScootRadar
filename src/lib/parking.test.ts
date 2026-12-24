@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { filterReturningParking, normalizeParkingLocations, type ParkingZonesFeed } from './parking';
+import { filterReturningParking, normalizeParkingLocations, type ParkingStationsFeed, type ParkingZonesFeed } from './parking';
 import { FRENCH_SCOOTER_SYSTEMS } from './frenchScooterSystems';
 import { REGIONAL_SCOOTER_SYSTEMS } from './regionalScooterSystems';
 const system = FRENCH_SCOOTER_SYSTEMS.find(s => s.id === 'dott_fr_lyon')!;
@@ -134,5 +134,45 @@ describe('published scooter parking', () => {
     const bay = { ...station, name: [{ language: 'en', text: 'Liverpool - Citybike - Ropeworks Square' }], lat: 53.4024, lon: -2.97725 };
     expect(normalizeParkingLocations(liverpool, types, { data: { stations: [bay] } }, fencing))
       .toMatchObject([{ id: 'bolt_gb_liverpool:bay', provider: 'bolt', mandatory: true }]);
+  });
+  it('reads the small zones of a feed that lists no station as its spots, where its catalog says so', () => {
+    const oostende = REGIONAL_SCOOTER_SYSTEMS.find(entry => entry.id === 'hoppy_be_oostende')!;
+    const metre = 1 / 111_320;
+    const box = (lat: number, lon: number, size: number) => [[[[lon, lat], [lon + size * metre, lat], [lon + size * metre, lat + size * metre],
+      [lon, lat + size * metre], [lon, lat]]]];
+    const hoppyZone = (coordinates: number[][][][], rule: object) => ({ geometry: { type: 'MultiPolygon', coordinates },
+      properties: { rules: [{ vehicle_type_ids: ['scooter'], ride_start_allowed: true, ride_end_allowed: true, ride_through_allowed: true, ...rule }] } });
+    const spots = (features: object[], everywhere = false, flagged = true, stations: object[] = []) => normalizeParkingLocations(
+      { ...oostende, parkingZones: flagged || undefined }, types, { data: { stations } } as ParkingStationsFeed,
+      { data: { global_rules: [{ ride_end_allowed: everywhere }], geofencing_zones: { features } } } as unknown as ParkingZonesFeed);
+    const small = [hoppyZone(box(51.22, 2.91, 10), {}), hoppyZone(box(51.23, 2.92, 10), {})];
+    const features = [...small, hoppyZone(box(51.21, 2.93, 1200), {}), hoppyZone(box(51.225, 2.915, 40), { maximum_speed_kph: 8 }),
+      hoppyZone(box(51.226, 2.916, 10), { ride_end_allowed: false }), hoppyZone(box(51.227, 2.917, 10), { vehicle_type_ids: ['bike'] }),
+      // Barcelona's is no town of this feed.
+      hoppyZone(box(41.38, 2.17, 10), {})];
+    const found = spots(features);
+    expect(found).toEqual([
+      { id: 'hoppy_be_oostende:51.22004,2.91004', provider: 'hoppy', name: 'Oostende', lat: 51.220045, lng: 2.910045, mandatory: true },
+      { id: 'hoppy_be_oostende:51.23004,2.92004', provider: 'hoppy', name: 'Oostende', lat: 51.230045, lng: 2.920045, mandatory: true },
+    ]);
+    // Kept while the zones come in another order, as they have no id of their own.
+    expect(spots([...features].reverse()).map(spot => spot.id).sort()).toEqual(found.map(spot => spot.id));
+    // A zone around a spot that forbids ending a ride closes it, before it in the feed or after it.
+    const closing = hoppyZone(box(51.219, 2.909, 500), { ride_end_allowed: false, ride_through_allowed: false });
+    expect(spots([closing, ...small]).map(spot => spot.id)).toEqual(['hoppy_be_oostende:51.23004,2.92004']);
+    expect(spots([...small, closing]).map(spot => spot.id)).toEqual(['hoppy_be_oostende:51.23004,2.92004']);
+    // Where a ride may end anywhere, a zone that says so too is no spot; nor is one of a feed whose catalog doesn't say so.
+    expect(spots(small, true)).toEqual([]);
+    expect(spots(small, false, false)).toEqual([]);
+    expect(spots(small, false, false, [{ ...station, lat: 51.22, lon: 2.91 }])).toEqual([expect.objectContaining({ id: 'hoppy_be_oostende:bay' })]);
+  });
+  it('puts the spot of a bent zone on the zone', () => {
+    const rijeka = REGIONAL_SCOOTER_SYSTEMS.find(entry => entry.id === 'hoppy_hr_rijeka')!;
+    // An L along two streets, 40 m each way and 2 m wide: its middle is in the block between them.
+    const m = 1 / 111_320, at = (x: number, y: number) => [14.44 + x * m, 45.33 + y * m];
+    const bent = [at(0, 0), at(40, 0), at(40, 2), at(2, 2), at(2, 40), at(0, 40), at(0, 0)];
+    const [spot] = normalizeParkingLocations(rijeka, types, { data: { stations: [] } }, { data: { global_rules: [{ ride_end_allowed: false }],
+      geofencing_zones: { features: [{ geometry: { type: 'Polygon', coordinates: [bent] }, properties: { rules: [{ ride_end_allowed: true }] } }] } } });
+    expect([spot.lng, spot.lat]).toEqual(at(2, 2).map(degrees => expect.closeTo(degrees, 5)));
   });
 });

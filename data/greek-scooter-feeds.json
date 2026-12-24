@@ -111,6 +111,7 @@
         "east": 27.3618
       },
       "discoveryUrl": "https://hoppy.rideatom.com/gbfs/1501/v3.0/gbfs",
+      "parkingZones": true,
       "aliases": [
         "Κως",
         "Psalidi",
@@ -139,6 +140,7 @@
         "east": 24.6181
       },
       "discoveryUrl": "https://hoppy.rideatom.com/gbfs/1521/v3.0/gbfs",
+      "parkingZones": true,
       "aliases": [
         "Ρέθυμνο",
         "Rethymnon",
@@ -161,6 +163,7 @@
         "east": 20.9481
       },
       "discoveryUrl": "https://hoppy.rideatom.com/gbfs/2198/v3.0/gbfs",
+      "parkingZones": true,
       "aliases": [
         "Zante",
         "Ζάκυνθος"
@@ -187,6 +190,7 @@
         "east": 28.2492
       },
       "discoveryUrl": "https://hoppy.rideatom.com/gbfs/1487/v3.0/gbfs",
+      "parkingZones": true,
       "aliases": [
         "Rodos",
         "Ρόδος"

@@ -111,10 +111,16 @@ directory.
 - **Bounds:** ATOM's geofencing forbids starting or ending a ride everywhere
   (`global_rules`), and allows both in Hoppy's parking zones: 167 in Oostende,
   131 in Mechelen, 190 in Sint-Niklaas and 48 in Blankenberge. Each feed also
-  has one large no-ride polygon without a hole over the whole town, which is
-  how ATOM exports the operating area, so it can't serve as bounds. The bounds
+  has one large no-ride polygon around the whole town, a thin band drawn as one
+  ring, which is how ATOM exports the operating area, so it can't serve as
+  bounds. The bounds
   enclose the parking zones and the scooters seen, plus 0.005° of latitude and
   0.01° of longitude.
+- **Parking:** Hoppy publishes no stations. Since 24 December 2026 the map shows
+  the middle of each small zone where a ride may end as a parking spot: 276 in
+  Oostende, 194 in Kortrijk, 191 in Sint-Niklaas, 130 in Mechelen and 47 in
+  Blankenberge. Of their 1,101 scooters that evening, 1,003 stood within 30 m of
+  one.
 - **Prices:** EUR 1.00 to start (EUR 0.95 in Sint-Niklaas), then EUR 0.18 to
   0.33 a minute, by the scooter's tier.
 - **Battery:** Hoppy publishes range only, so the map shows range and no
