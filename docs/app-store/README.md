@@ -21,7 +21,7 @@ in `screenshots/<locale>/`.
 | Privacy policy URL | https://scootradar.com/privacy |
 | Accessibility URL | https://scootradar.com/accessibility (see Accessibility) |
 | Copyright | 2026 Paul-Louis Hery |
-| Version | 1.5.16 |
+| Version | 1.5.17 |
 | Devices | iPhone and iPad (`TARGETED_DEVICE_FAMILY = "1,2"`), iOS 26 or newer. iPhones keep the app upright; iPads turn it every way |
 | Export compliance | `ITSAppUsesNonExemptEncryption = NO` in the build: the app only uses HTTPS through Apple's APIs |
 | Sign-in for review | none: the app has no accounts |
@@ -314,7 +314,7 @@ English (U.K.). So:
 `public/.well-known/apple-app-site-association` gives
 `HGC93X794T.com.plhery.scootradar` the map's links: `/map` with or without its
 query, and the old links to the map at `/` that carry `origin`. The app claims
-`applinks:scootradar.com`, and since the release after 1.5.16
+`applinks:scootradar.com`, and since 1.5.17
 `applinks:www.scootradar.com` (`ios/ScootRadar/ScootRadar.entitlements`): www
 serves the file itself, without a redirect. The App ID's capability names no
 domain (its profiles allow any), so another one needs no change in Apple's
