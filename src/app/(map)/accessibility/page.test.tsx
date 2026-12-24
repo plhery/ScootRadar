@@ -39,3 +39,10 @@ it('promises Voice Control for the controls the next update has: the range slide
   expect(voiceControl).not.toMatch(/battery/i);
   expect(voiceControl).toMatch(/range slider/);
 });
+
+it('says what the website does, apart from the app, and that no screen reader was listened to yet', () => {
+  const view = render(<AccessibilityPage />);
+  const heading = view.getByRole('heading', { level: 2, name: 'On the website' });
+  expect(view.getByRole('link', { name: 'below' })).toHaveAttribute('href', `#${heading.id}`);
+  expect(heading.nextElementSibling).toHaveTextContent('have not yet listened to it with a screen reader');
+});

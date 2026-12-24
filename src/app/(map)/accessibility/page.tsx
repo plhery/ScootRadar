@@ -48,7 +48,10 @@ export default function AccessibilityPage() {
       <article className="legal-content">
         <Link className="legal-back" href="/map">← Back to {SITE_NAME}</Link>
         <h1>Accessibility</h1>
-        <p>This page is about the {SITE_NAME} app on the App Store, for iPhone and iPad.</p>
+        <p>
+          This page is about the {SITE_NAME} app on the App Store, for iPhone and iPad. For the website, see{' '}
+          <a href="#website">below</a>.
+        </p>
 
         <h2>Works today</h2>
         <p>The App Store lists three accessibility features for {SITE_NAME}, on iPhone and iPad:</p>
@@ -128,13 +131,24 @@ export default function AccessibilityPage() {
           </li>
         </ul>
 
+        {/* Only what was checked on the website, in December 2026. */}
+        <h2 id="website">On the website</h2>
+        <p>
+          The map works with a keyboard alone: you can always see where the focus is, and Escape closes a
+          card or a sheet and takes you back to where you were. A screen reader is given the number of
+          scooters in view, each provider with its own count, the nearest scooter once the map knows a
+          place to measure from, and the providers whose data is missing. With Reduced Motion on, nothing
+          moves by itself. Zoomed in to 200%, no page has to be scrolled sideways. We checked this in
+          Chrome, but have not yet listened to it with a screen reader.
+        </p>
+
         <h2 id="contact">Report a problem</h2>
         <p>
           {CONTACT_EMAIL && <>Write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.{' '}</>}Tell us which
           device and which screen, and the feature you use, such as VoiceOver or Larger Text.
         </p>
 
-        <p>Last updated 13 November 2026</p>
+        <p>Last updated 24 December 2026</p>
       </article>
     </main>
   );
