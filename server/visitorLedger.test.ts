@@ -55,29 +55,45 @@ describe('visitor ledger', () => {
     expect(Object.fromEntries(ledger.counts(start + VISITOR_WINDOW_MS).byAreas)).toMatchObject({ '32-63': 1 });
   });
 
-  it('counts our own scripts apart, held to the same areas, and leaves the riders behind their address alone', () => {
+  it('counts our own scripts apart, and gives them no more than their address has without the token', () => {
     const ledger = createVisitorLedger({ townOf: () => 'Zürich' });
     const ask = (index: number, ours: boolean, now = start) =>
       ledger.record('192.0.2.1', view(index), 16, now, 'verified', 'browser', ours ? 'none' : 'own', ours);
     const watched = Array.from({ length: AREAS_WATCHED_PER_WINDOW + 5 }, (_, i) => ask(i, true));
     expect(watched.filter(Boolean)).toHaveLength(AREAS_WATCHED_PER_WINDOW);
-    // A rider behind the same address has their own areas.
-    expect(ask(AREAS_WATCHED_PER_WINDOW + 9, false)).toBe(true);
+    // A map behind the same address has no areas beside theirs: it sees those already collected, and no other.
+    expect(ask(0, false)).toBe(true);
+    expect(ask(AREAS_WATCHED_PER_WINDOW + 9, false)).toBe(false);
     const counts = ledger.counts(start + VISITOR_WINDOW_MS);
     expect(counts.own).toEqual({ requests: AREAS_WATCHED_PER_WINDOW + 5, uncollected: 5, sweeps: 1 });
-    expect(counts.unwatched).toBe(0);
-    expect(Object.fromEntries(counts.byAreas)).toMatchObject({ 1: 1, '32-63': 0, '64+': 0 });
+    expect(counts.unwatched).toBe(1);
+    expect(Object.fromEntries(counts.byAreas)).toMatchObject({ '2-3': 1, '32-63': 0, '64+': 0 });
     expect(Object.fromEntries(counts.byRequests)).toMatchObject({ '1-15': 1, '16-60': 0 });
-    expect(counts.lastWindow).toEqual({ requests: 1, areas: 1 });
-    expect(Object.fromEntries(counts.byClient)).toMatchObject({ verified: 1 });
+    expect(counts.lastWindow).toEqual({ requests: 2, areas: 2 });
+    expect(Object.fromEntries(counts.byClient)).toMatchObject({ verified: 2 });
     expect(counts.byReferrer).toContainEqual(['browser', 'none', 0]);
     expect(counts.byTown).toEqual([['browser', 'Zürich', 1]]);
     // The same sweep without the token counts as anyone's.
     for (let i = 0; i < AREAS_WATCHED_PER_WINDOW + 5; i++) ask(i, false, start + VISITOR_WINDOW_MS);
     const later = ledger.counts(start + 2 * VISITOR_WINDOW_MS);
-    expect(later.unwatched).toBe(5);
+    expect(later.unwatched).toBe(6);
     expect(Object.fromEntries(later.byAreas)).toMatchObject({ '32-63': 1 });
     expect(later.own.sweeps).toBe(1);
+  });
+
+  it('holds a map and our scripts behind one address together, when they ask all day', () => {
+    const ledger = createVisitorLedger({ holdSustained: true });
+    const day = Date.UTC(2026, 11, 24);
+    // Half of each busy quarter hour's requests are ours, half the map's: neither half is busy alone.
+    for (let quarter = 0; quarter < BUSY_QUARTER_HOURS_PER_DAY; quarter++) {
+      for (let i = 0; i < BUSY_QUARTER_REQUESTS; i++) {
+        ledger.record('192.0.2.1', view(), 16, day + 2 * quarter * VISITOR_WINDOW_MS + i * 1000, 'verified', 'browser', 'own', i % 2 === 0);
+      }
+    }
+    const later = day + 2 * BUSY_QUARTER_HOURS_PER_DAY * VISITOR_WINDOW_MS;
+    expect(ledger.record('192.0.2.1', view(), 16, later, 'verified', 'browser', 'own', true)).toBe(false);
+    expect(ledger.record('192.0.2.1', view(), 16, later, 'verified', 'browser', 'own')).toBe(false);
+    expect(ledger.record('192.0.2.2', view(), 16, later, 'verified', 'browser', 'own', true)).toBe(true);
   });
 
   it('keeps nothing collected for a client that is none of our maps and apps, and counts requests by client', () => {

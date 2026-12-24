@@ -181,8 +181,6 @@ interface VisitorDay {
   sustained: 'busy' | 'unbroken' | null;
   /** Requests of a browser without a pass that Turnstile could have given one (PASS_GRACE_REQUESTS). */
   withoutPass: number;
-  /** Our own scripts', which the days' counts leave out. */
-  ours: boolean;
 }
 
 /**
@@ -211,8 +209,10 @@ export function createVisitorLedger({ enforceAllowance = [], holdSustained = fal
   const idOf = (client: string) => createHash('sha256').update(salt).update(client).digest('base64url');
   let passRequired = 0;
   let window = 0;
-  // `first`: when the visitor's first request of the quarter hour came.
-  const visitors = new Map<string, { requests: number; first: number; watched: Set<string>; areas: Set<string>; ours: boolean }>();
+  // `first`: when the visitor's first request of the quarter hour came. `ownRequests` and `ownAreas`: those of our own
+  // scripts, by their token, which its counts leave out; its limits (`requests`, `watched`) hold them all together.
+  const visitors = new Map<string, { requests: number; ownRequests: number; first: number; watched: Set<string>;
+    areas: Set<string>; ownAreas: Set<string> }>();
   const own = { requests: 0, uncollected: 0, sweeps: 0 };
   const holdOwn = () => { own.uncollected++; return false; };
   const byRequests = new Map(REQUEST_BUCKETS.map(([bucket]) => [bucket, 0]));
@@ -269,14 +269,13 @@ export function createVisitorLedger({ enforceAllowance = [], holdSustained = fal
     const current = Math.floor(now / VISITOR_WINDOW_MS);
     if (current === window) return;
     const most = { requests: 0, areas: 0 };
-    for (const { requests, areas, ours } of visitors.values()) {
-      if (ours) {
-        if (areas.size >= AREAS_WATCHED_PER_WINDOW) own.sweeps++;
-        continue;
-      }
-      count(byRequests, REQUEST_BUCKETS, requests);
+    for (const { requests, ownRequests, areas, ownAreas } of visitors.values()) {
+      if (ownAreas.size >= AREAS_WATCHED_PER_WINDOW) own.sweeps++;
+      const riders = requests - ownRequests;
+      if (!riders) continue;
+      count(byRequests, REQUEST_BUCKETS, riders);
       if (areas.size) count(byAreas, AREA_BUCKETS, areas.size);
-      most.requests = Math.max(most.requests, requests);
+      most.requests = Math.max(most.requests, riders);
       most.areas = Math.max(most.areas, areas.size);
     }
     // The last closed quarter hour is the one before this: the visitors' own, or a later one without any.
@@ -287,8 +286,7 @@ export function createVisitorLedger({ enforceAllowance = [], holdSustained = fal
   const closeDay = (now: number) => {
     const current = Math.floor(now / VISITOR_DAY_MS);
     if (current === day) return;
-    for (const { unverified, verified, ours } of visitorDays.values()) {
-      if (ours) continue;
+    for (const { unverified, verified } of visitorDays.values()) {
       if (unverified) count(unverifiedDays, QUARTER_HOUR_BUCKETS, unverified);
       if (verified) count(verifiedDays, QUARTER_HOUR_BUCKETS, verified);
     }
@@ -296,11 +294,11 @@ export function createVisitorLedger({ enforceAllowance = [], holdSustained = fal
     day = current;
   };
   /** The visitor's day; undefined past MAX_DAY_VISITORS, when a new one is neither counted nor held back. */
-  const dayOf = (id: string, ours = false) => {
+  const dayOf = (id: string) => {
     let visitor = visitorDays.get(id);
     if (!visitor && visitorDays.size < MAX_DAY_VISITORS) {
       visitor = { unverified: 0, verified: 0, enforced: 0, unverifiedWindow: -1, verifiedWindow: -1, enforcedWindow: -1,
-        busy: 0, run: 0, activeWindow: -1, sustained: null, withoutPass: 0, ours };
+        busy: 0, run: 0, activeWindow: -1, sustained: null, withoutPass: 0 };
       visitorDays.set(id, visitor);
     }
     return visitor;
@@ -324,7 +322,7 @@ export function createVisitorLedger({ enforceAllowance = [], holdSustained = fal
     }
     return visitor.sustained;
   };
-  /** Counts the quarter hour against the visitor's day; whether it may still collect. */
+  /** Counts the quarter hour against the visitor's day; whether it may still collect. Not for our own scripts' requests. */
   const allowance = (visitor: VisitorDay | undefined, verified: boolean, agent: ScooterAgent | null) => {
     if (!visitor) return true;
     if (verified) {
@@ -350,9 +348,9 @@ export function createVisitorLedger({ enforceAllowance = [], holdSustained = fal
      * count no area nor quarter hour. Past MAX_VISITORS in a quarter hour, a new visitor is neither counted nor held
      * back. `referrer`, the kind the Worker named, is counted by agent and, with `holdWithoutReferrer`, holds a browser
      * without a pass whose request carries other than `own`; none named, from a Worker that predates it, holds no one.
-     * `ours`: a request of our own scripts, by their token. It is held to the same limits, and its address is another
-     * visitor than the riders behind it, but it is counted in `own` alone, not among the visitors, their requests or
-     * their towns.
+     * `ours`: a request of our own scripts, by their token. It is held to the same limits, its address's, together with
+     * any other request from there: the token gives no areas, hours or requests of its own. It is counted in `own`
+     * alone, not among the visitors, their requests or their towns.
      */
     record(client: string, bounds: MapBounds, zoom: number | null, now = Date.now(), asker: ScooterClient = 'map',
       agent: ScooterAgent | null = null, referrer: ScooterReferrer | null = null, ours = false): boolean {
@@ -362,19 +360,21 @@ export function createVisitorLedger({ enforceAllowance = [], holdSustained = fal
       else byClient.set(asker, byClient.get(asker)! + 1);
       if (!ours && agent && referrer) byReferrer.set(`${agent} ${referrer}`, byReferrer.get(`${agent} ${referrer}`)! + 1);
       const pastLimit = pastNetworkLimit(client, now);
-      const id = idOf(ours ? `ours ${client}` : client);
+      const id = idOf(client);
       let visitor = visitors.get(id);
       if (!visitor) {
         if (visitors.size >= MAX_VISITORS) return asker !== 'other';
-        visitor = { requests: 0, first: now, watched: new Set(), areas: new Set(), ours };
+        visitor = { requests: 0, ownRequests: 0, first: now, watched: new Set(), areas: new Set(), ownAreas: new Set() };
         visitors.set(id, visitor);
       }
       visitor.requests++;
-      const visitorDay = asker === 'other' ? undefined : dayOf(id, ours);
+      if (ours) visitor.ownRequests++;
+      const visitorDay = asker === 'other' ? undefined : dayOf(id);
       const script = visitorDay && sustained(visitorDay, visitor.requests, now - visitor.first);
       if (zoom !== null && zoom <= CITY_OVERVIEW_MAX_ZOOM) return asker !== 'other';
       const area = areaOf(bounds);
-      if (visitor.areas.size < AREAS_KEPT) visitor.areas.add(area);
+      const areas = ours ? visitor.ownAreas : visitor.areas;
+      if (areas.size < AREAS_KEPT) areas.add(area);
       if (asker === 'other') return false;
       if (script) return ours ? holdOwn() : hold(script);
       if (pastLimit) return ours ? holdOwn() : hold(pastLimit);
@@ -389,8 +389,10 @@ export function createVisitorLedger({ enforceAllowance = [], holdSustained = fal
         }
         visitor.watched.add(area);
       }
+      // Ours holds the token, which stands for a pass: like one, it has no allowance to use up.
+      if (ours) return true;
       const watches = allowance(visitorDay, asker === 'verified', agent);
-      if (watches && !ours) countTown(bounds, agent);
+      if (watches) countTown(bounds, agent);
       return watches;
     },
     /**

@@ -677,6 +677,7 @@ The alert rules:
 | ScootRadar cache memory high | over 2.7 GB, or a V8 heap over 2.1 GB, for 15 minutes (the container's limit is 3072 MiB, of which the cache gives the heap 2304 MiB, and the heap runs out first) |
 | ScootRadar Geoapify near its daily limit | address searches sent Geoapify over 2,400 requests in 24 hours (its free plan allows 3,000 a day); a rolling day, so it fires no later than the calendar day does |
 | ScootRadar possible scraper | in the last hour a visitor asked for 32 areas or more in a quarter hour, over 50 requests went uncollected past a visitor's areas, over 20 asked for a box no screen shows, over 200 came from `other` clients (which the Worker refuses: these passed it), or over 200 were of browsers asked for a map pass first (428); or a visitor without a map pass has kept feeds collected 32 quarter hours today (see [Scraping](#scraping)); not our own checks, which carry the audit token; a warning, which clears an hour after (the last at the end of the UTC day) |
+| ScootRadar own checks above normal | in the last hour the requests that carry our own audit token went past twice our scripts' busiest hour, that of the check of all towns on 23 December 2026 (333 requests, 61 uncollected, 12 for a box no screen shows): over 666, 122 or 24, or 4 quarter hours or more with a sweep of 32 areas; what a stranger with a leaked token would set off, as "possible scraper" leaves the token's requests out (see [Scraping](#scraping)); a warning in Grafana only, which clears an hour after |
 
 While the cache cannot be scraped, as for a moment during a deploy, every rule but
 "target down" keeps its last state rather than resolving and firing again. So every
@@ -966,10 +967,14 @@ phone's user agent, sends it with each request to scootradar.com too. Since 24 D
 2026 the Worker, once it has checked the token, tells the cache which requests are ours
 (`X-Scooter-Ours`), which counts them apart (`scootradar_own_checks_total`): they set off
 no "possible scraper", as two of our audits had on the 23rd (18:45 and 21:30 UTC), and are
-in no count of riders. They are held to the same limits. Nothing else makes a request
-ours: a user agent such as `scootradar-research/1.0`, our server's address or an
-`X-Scooter-Ours` a client sends counts for nothing. Were the token to leak, its sweeps
-would show in that counter alone, which the daily check prints.
+in no count of riders. They are held to the same limits, their address's, together with
+whatever else asks from there: the token opens no more of the map than before that day.
+Nothing else makes a request ours: a user agent such as `scootradar-research/1.0`, our
+server's address or an `X-Scooter-Ours` a client sends counts for nothing. Were the token
+to leak, its use would show in that counter alone, which the daily check prints and the
+rule "own checks above normal" watches, at twice what our scripts made in their busiest
+hour. A stranger who asked for less than that would not be told from us there; Cloudflare's
+part of the daily check, which knows no token, still lists their network.
 
 The website's map proves it is a browser with Cloudflare Turnstile, invisible
 (`src/lib/mapPassClient.ts`). An answer for scooters to a request without a pass says
@@ -1153,8 +1158,8 @@ wrangler's login (or `CLOUDFLARE_API_TOKEN`), the `/api/scooters` requests of th
 busiest outside clients, an IPv6 one by its /64, and
 of those limited (429), refused (403) and asked for a pass first (428). It sets apart our own traffic: this machine and netcup, which
 our checks go through (their addresses by `scootradar.com/cdn-cgi/trace`), `2a06:98c0:3600::103` (the Worker's own cache
-writes, PUT 204), user agents `scootradar-*` (our scripts), okhttp from `2001:4860:`
-(Google Play's pre-launch robots), and the addresses given with `--own=`. It exits 1
+writes, PUT 204), okhttp from `2001:4860:` (Google Play's pre-launch robots), and the
+addresses given with `--own=`; no user agent of ours, which anyone can write. It exits 1
 on a suspicion, 2 when a source could not be read:
 
 - a visitor who asked for 32 areas or more in a quarter hour, a request not collected

@@ -8,7 +8,7 @@ const usage = `Usage: node scripts/check-scrapers.mjs [--date=YYYY-MM-DD] [--own
 The day's scraping check (yesterday UTC unless --date= names another): the cache's visitor metrics from Prometheus
 over ssh netcup, and the busiest clients of /api/scooters and those limited from Cloudflare's analytics, with
 CLOUDFLARE_API_TOKEN or wrangler's login. Our own traffic is set apart: this machine, netcup, the Worker's cache writes,
-our scripts' user agents, Google Play's pre-launch robots and --own=. It also reads the account's Workers against
+Google Play's pre-launch robots and --own=. It also reads the account's Workers against
 the Workers Free plan: requests stopped past its limits, and the day's requests. Exits 1 on a suspicion, 2 when a
 source fails. Today's covers the day so far. See docs/OBSERVABILITY.md, "Scraping".`;
 
@@ -265,7 +265,6 @@ function ownTraffic(row, mine, own) {
   if (server.has(clientNetwork(ip))) return 'netcup';
   if (own.has(clientNetwork(ip))) return '--own';
   if (ip === '2a06:98c0:3600::103') return "the Worker's cache writes";
-  if (/^scootradar-/.test(agent)) return 'our scripts';
   if (/^okhttp\//.test(agent) && ip.startsWith('2001:4860:')) return "Google Play's pre-launch robots";
   return undefined;
 }
