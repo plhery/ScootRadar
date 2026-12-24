@@ -96,6 +96,16 @@ export const parseScooterPassCheck = (value: string | string[] | null | undefine
  */
 export const SCOOTER_AUDIT_HEADER = 'X-Scooter-Audit';
 
+/**
+ * The Worker sets it to `audit` on a request that carried the right SCOOTER_AUDIT_TOKEN: one of our own scripts or
+ * browser checks. The cache then counts it apart from the riders' (server/visitorLedger.ts, `own`), so that Grafana's
+ * "possible scraper" does not take our audits for one, as twice on 23 December 2026. Believed only with the Worker's
+ * token, and the Worker passes on none a client sends: no user agent or address makes a request ours.
+ */
+export const SCOOTER_OURS_HEADER = 'X-Scooter-Ours';
+
+export const parseScooterOurs = (value: string | string[] | null | undefined): boolean => value === 'audit';
+
 /** The kind of referrer a request to the cache names; none from a Worker that predates the header, which is not counted. */
 export const parseScooterReferrer = (value: string | string[] | null | undefined): ScooterReferrer | null =>
   SCOOTER_REFERRERS.find(referrer => referrer === value) ?? null;

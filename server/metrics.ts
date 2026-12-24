@@ -136,6 +136,7 @@ export function createSnapshotMetrics(version = 'local', sources: MetricsSources
   const requestSeconds = new Map<string, { count: number; seconds: number }>();
   let geoapifyRequests = 0;
   let loweredZooms = 0;
+  let ownLoweredZooms = 0;
   let discoveredAt = 0;
   const eventLoop = monitorEventLoopDelay({ resolution: EVENT_LOOP_RESOLUTION_MS });
   eventLoop.enable();
@@ -208,7 +209,8 @@ export function createSnapshotMetrics(version = 'local', sources: MetricsSources
     /** Requests an address search on the Worker sent to Geoapify. */
     recordGeoapifyRequests(count: number) { geoapifyRequests += count; },
     /** A request for scooters whose box was too large for its zoom, answered at a lower one (scooterAnswerZoom). */
-    recordLoweredZoom() { loweredZooms++; },
+    /** `ours`: asked by one of our own scripts, counted apart (scootradar_own_checks_total). */
+    recordLoweredZoom(ours = false) { if (ours) ownLoweredZooms++; else loweredZooms++; },
     /**
      * A request asked for the feed to be collected again, as its data was over a minute old: `cold` when it
      * had no position recent enough to show, so the visitor waits for its scooters, else `warm`. The first
@@ -521,6 +523,9 @@ export function createSnapshotMetrics(version = 'local', sources: MetricsSources
         metric('scootradar_town_requests_total', 'counter',
           'Requests for scooters that kept their view collected, at a zoom past the city totals, by the town whose box holds the view\'s centre (the smallest where boxes overlap; a town of bikes alone too) and the agent the Worker named (browser, app, or unknown). An open map asks about once a minute, so a town\'s count is near the minutes its map was looked at. Counted from the request alone, linked to no visitor; requests held or outside every town are not counted.',
           visitors.byTown.map(([agent, town, count]) => [{ town, agent }, count]));
+        metric('scootradar_own_checks_total', 'counter',
+          'Requests for scooters of our own scripts and browser checks, which carry the audit token (X-Scooter-Audit) the Worker checks, left out of every count of visitors and requests above: all of them (requests), those answered without collecting their view, as past 32 areas in a quarter hour (uncollected), those for a box no screen shows (zoom_lowered), and the quarter hours in which one of our addresses asked for 32 areas or more (sweeps).',
+          [...Object.entries(visitors.own), ['zoom_lowered', ownLoweredZooms] as const].map(([kind, count]) => [{ kind }, count]));
         if (!countersOnly) {
           metric('scootradar_visitor_max_requests', 'gauge', 'The most requests for scooters one visitor made in the last closed quarter hour.',
             [[{}, visitors.lastWindow.requests]]);

@@ -4,7 +4,7 @@ import { createServer, type IncomingMessage, type ServerResponse } from 'node:ht
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { isIP } from 'node:net';
 import { clientNetwork } from '../src/lib/clientNetwork';
-import { parseScooterAgent, parseScooterClient, parseScooterPassCheck, parseScooterReferrer } from '../src/lib/scooterClient';
+import { parseScooterAgent, parseScooterClient, parseScooterOurs, parseScooterPassCheck, parseScooterReferrer } from '../src/lib/scooterClient';
 import { scooterView } from '../src/lib/scooterView';
 import { parseScooterQuery, scooterAnswerZoom } from '../src/lib/scooterQuery';
 import { shouldClusterAtZoom } from '../src/lib/clustering';
@@ -293,7 +293,9 @@ export function createSnapshotServer(options: ServerOptions) {
     const asked = performance.now();
     // A box no screen shows at its zoom is answered as the view it could be: clusters, or the city totals.
     const zoom = scooterAnswerZoom(parsed.zoom, parsed.query.bounds);
-    if (zoom !== parsed.zoom) options.metrics?.recordLoweredZoom();
+    // One of our own scripts or browser checks, by its token, which the Worker checks: counted apart from the riders'.
+    const ours = tokenHash ? parseScooterOurs(request.headers['x-scooter-ours']) : false;
+    if (zoom !== parsed.zoom) options.metrics?.recordLoweredZoom(ours);
     // A visitor past their areas of the quarter hour, as a sweep of a country, collects nothing more, nor does a
     // client the Worker found is none of our maps and apps (src/lib/scooterClient.ts); only it may say so, as it
     // alone may name the agent and the kind of referrer.
@@ -308,7 +310,7 @@ export function createSnapshotServer(options: ServerOptions) {
       response.end(JSON.stringify({ error: 'The map needs to check this browser before it shows scooters.' }));
       return;
     }
-    const watches = options.visitors?.record(key, parsed.query.bounds, zoom, now, asker, agent, referrer) ?? asker !== 'other';
+    const watches = options.visitors?.record(key, parsed.query.bounds, zoom, now, asker, agent, referrer, ours) ?? asker !== 'other';
     let refreshing: Set<string> | undefined;
     let idleInView: Set<string> | undefined;
     let comingSoon: Set<string> | undefined;

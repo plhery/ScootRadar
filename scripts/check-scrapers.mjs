@@ -7,9 +7,9 @@ import { readBanLine } from '../src/lib/scooterBanLines.ts';
 const usage = `Usage: node scripts/check-scrapers.mjs [--date=YYYY-MM-DD] [--own=IP,IP] [--json]
 The day's scraping check (yesterday UTC unless --date= names another): the cache's visitor metrics from Prometheus
 over ssh netcup, and the busiest clients of /api/scooters and those limited from Cloudflare's analytics, with
-CLOUDFLARE_API_TOKEN or wrangler's login. Our own traffic is set apart: this machine, the Worker's cache writes, our
-scripts' user agents, Google Play's pre-launch robots and --own=. It also reads the account's Workers against the
-Workers Free plan: requests stopped past its limits, and the day's requests. Exits 1 on a suspicion, 2 when a
+CLOUDFLARE_API_TOKEN or wrangler's login. Our own traffic is set apart: this machine, netcup, the Worker's cache writes,
+our scripts' user agents, Google Play's pre-launch robots and --own=. It also reads the account's Workers against
+the Workers Free plan: requests stopped past its limits, and the day's requests. Exits 1 on a suspicion, 2 when a
 source fails. Today's covers the day so far. See docs/OBSERVABILITY.md, "Scraping".`;
 
 const args = process.argv.slice(2);
@@ -101,7 +101,8 @@ const instant = (query, at = dayEnd) => prometheus(`/api/v1/query?${new URLSearc
 const value = (query, at) => Math.round(Number(instant(query, at)[0]?.value[1] ?? 0));
 // In the buckets' order (server/visitorLedger.ts), which Prometheus does not keep.
 const ORDER = ['1-15', '16-60', '61-300', '301+', '1', '2-3', '4-7', '4-8', '8-15', '9-15', '16-31', '32-63', '32+', '64+',
-  'verified', 'map', 'app', 'other', 'allowance', 'busy', 'unbroken', 'daily', 'hourly', 'referrer'];
+  'verified', 'map', 'app', 'other', 'allowance', 'busy', 'unbroken', 'daily', 'hourly', 'referrer',
+  'requests', 'uncollected', 'zoom_lowered', 'sweeps'];
 const byLabel = (query, label, at) => Object.fromEntries(instant(query, at)
   .map(series => [series.metric[label], Math.round(Number(series.value[1]))])
   .sort(([a], [b]) => ORDER.indexOf(a) - ORDER.indexOf(b)));
@@ -143,6 +144,8 @@ function cache() {
     // Counted since 19 November 2026; a browser's without our referrer and without a pass held since 29 November.
     byReferrer: byLabels(`sum by (agent, referrer) (increase(scootradar_scooter_requests_by_referrer_total{${CACHE}}[${DAY}]))`,
       'agent', 'referrer', ['browser', 'app', 'own', 'other', 'none']),
+    // Our own scripts and browser checks, by their token, in none of the counts above since 24 December 2026.
+    ownChecks: byLabel(`sum by (kind) (increase(scootradar_own_checks_total{${CACHE}}[${DAY}]))`, 'kind', closed),
   };
 }
 
@@ -247,9 +250,19 @@ async function thisMachine() {
   }
 }
 
+// The addresses netcup asks scootradar.com from, by the same trace: our checks go through it, some under a browser's or
+// a phone's user agent, which Cloudflare's analytics cannot tell from a rider's (they do not name the audit token). The
+// addresses are asked rather than written here, as the repository is public; none if netcup does not answer.
+function ourServer() {
+  const result = spawnSync('ssh', ['-o', 'BatchMode=yes', '-o', 'ConnectTimeout=15', 'netcup',
+    'for family in 4 6; do curl -s -m 10 -$family https://scootradar.com/cdn-cgi/trace; done; true'], { encoding: 'utf8' });
+  return result.status === 0 ? [...result.stdout.matchAll(/^ip=(.+)$/gm)].map(([, ip]) => clientNetwork(ip)) : [];
+}
+
 function ownTraffic(row, mine, own) {
   const { clientIP: ip, userAgent: agent } = row.dimensions;
   if (mine && clientNetwork(ip) === clientNetwork(mine)) return 'this machine';
+  if (server.has(clientNetwork(ip))) return 'netcup';
   if (own.has(clientNetwork(ip))) return '--own';
   if (ip === '2a06:98c0:3600::103') return "the Worker's cache writes";
   if (/^scootradar-/.test(agent)) return 'our scripts';
@@ -296,6 +309,7 @@ let outsideNetworks = [];
 const failures = [];
 try { metrics = cache(); } catch (error) { failures.push(error.message); }
 const mine = await thisMachine();
+const server = new Set(ourServer());
 const own = new Set((option('own') ?? '').split(',').filter(Boolean).map(clientNetwork));
 try {
   const zone = await cloudflare();
@@ -401,6 +415,7 @@ if (args.includes('--json')) {
     console.log(`  sweeps ${metrics.sweeps}, uncollected ${metrics.unwatched}, boxes too large ${metrics.loweredZooms}, origin 429s ${metrics.limited}, visitors with 16+ Lime refreshes ${metrics.limeRoundsVisitors}`);
     console.log(`  requests by client ${counts(metrics.byClient)}; visitors by quarter hours kept collected, without a pass ${counts(metrics.unverifiedDays)}, with one ${counts(metrics.verifiedDays)}; requests past the allowance ${metrics.pastAllowance}; held ${counts(metrics.held)}; asked for a pass first (428) ${metrics.passRequired}`);
     console.log(`  requests by referrer: ${Object.entries(metrics.byReferrer).map(([agent, referrers]) => `${agent} ${counts(referrers)}`).join('; ') || 'none'}`);
+    console.log(`  our own checks, by their token, in none of the above: ${counts(metrics.ownChecks)}`);
   }
   if (traffic) {
     console.log(`Cloudflare /api/scooters: ${traffic.requests} requests (sampled); ours: ${counts(traffic.own)}`);

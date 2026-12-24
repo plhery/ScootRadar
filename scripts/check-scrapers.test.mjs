@@ -114,6 +114,8 @@ describe('the scraping check on a day with steady pollers', { timeout: 60_000 },
     dir = mkdtempSync(join(tmpdir(), 'check-scrapers-'));
     mkdirSync(join(dir, 'bin'));
     writeFileSync(join(dir, 'bin', 'ssh'), `#!${process.execPath}
+// Netcup's own addresses, as scootradar.com's trace gives them.
+if (process.argv.at(-1).includes('/cdn-cgi/trace')) { process.stdout.write('h=x\\nip=198.51.100.60\\nh=x\\nip=2001:db8:60:1::9\\n'); process.exit(0); }
 const url = new URL(/'(http:\\/\\/localhost:9090[^']*)'/.exec(process.argv.at(-1))[1]);
 const query = url.searchParams.get('query'), at = Number(url.searchParams.get('time'));
 const series = (label, values) => Object.entries(values).map(([key, value]) => ({ metric: { [label]: key }, value: [at, String(value)] }));
@@ -121,6 +123,7 @@ const result = query.includes('by (client)') ? series('client', { verified: 900,
   : query.includes('client="unverified"') ? series('quarter_hours', { '32+': 1, 1: 80, '4-8': 12 })
   : query.includes('past_allowance') ? [{ metric: {}, value: [at, '640'] }]
   : query.includes('pass_required') ? [{ metric: {}, value: [at, '260'] }]
+  : query.includes('by (kind)') ? series('kind', { sweeps: 2, requests: 700, uncollected: 61, zoom_lowered: 12 })
   : query.includes('by (reason)') ? series('reason', { allowance: 120, unbroken: 30, daily: 400, hourly: 0, referrer: 15 })
   : query.includes('by (agent, referrer)') ? [['app', 'none', 300], ['browser', 'none', 20], ['browser', 'own', 4900], ['browser', 'other', 450]]
     .map(([agent, referrer, value]) => ({ metric: { agent, referrer }, value: [at, String(value)] })) : [];
@@ -136,7 +139,7 @@ const quarters = (ip, from, length, count) => Array.from({ length }, (_, i) => (
 const days = [...quarters('198.51.100.7', 30, 34, 30), ...quarters('2001:db8:1:2::5', 0, 13, 12), ...quarters('2001:db8:1:2::6', 40, 13, 12),
   ...quarters('198.51.100.8', 32, 3, 100)];
 const top = [['198.51.100.7', 1020], ['2001:db8:1:2::5', 156], ['2001:db8:1:2::6', 156], ['198.51.100.8', 300], ['203.0.113.9', 5000],
-  ['192.0.2.50', 200]].map(([ip, count]) => ({ count, dimensions: { clientIP: ip, clientCountryName: 'DE', userAgent: browser } }));
+  ['192.0.2.50', 200], ['198.51.100.60', 700], ['2001:db8:60:1::9', 400]].map(([ip, count]) => ({ count, dimensions: { clientIP: ip, clientCountryName: 'DE', userAgent: browser } }));
 // Asks for a map pass: browsers', of which Turnstile refused 6 and could not check 1, an app's, and this machine's.
 const passes = [['198.51.100.20', browser, 204, 40], ['198.51.100.21', browser, 403, 6], ['198.51.100.22', browser, 503, 1],
   ['198.51.100.23', 'okhttp/5.5.1', 403, 2], ['203.0.113.9', browser, 403, 9]]
@@ -194,6 +197,9 @@ globalThis.fetch = async (url, init) => {
     expect(Object.keys(report.metrics.byReferrer.browser)).toEqual(['own', 'other', 'none']);
     expect(report.traffic.passes).toEqual({ browser: { 204: 40, 403: 6, 503: 1 }, app: { 403: 2 } });
     expect(report.metrics.passRequired).toBe(260);
+    // Our own checks from netcup, under a browser's user agent: set apart by its addresses, and counted by their token.
+    expect(report.traffic.own).toEqual({ 'this machine': 5000, netcup: 1100 });
+    expect(Object.entries(report.metrics.ownChecks)).toEqual([['requests', 700], ['uncollected', 61], ['zoom_lowered', 12], ['sweeps', 2]]);
     expect(report.traffic.refused.map(({ network, requests }) => [network, requests])).toEqual([['198.51.100.30', 150], ['198.51.100.31', 3]]);
     // A ban that has ended is named, to be deleted from the list; it is no suspicion.
     expect(report.bans).toEqual({ inForce: 1, ended: ['198.51.100.40'], unread: [] });

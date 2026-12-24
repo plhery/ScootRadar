@@ -6,7 +6,7 @@ import { clientNetwork } from '@/lib/clientNetwork';
 import { boundsContainPoint } from '@/lib/geo';
 import { holdsMapPass, MAP_PASS_HEADER, validMapPass } from '@/lib/mapPass';
 import { isAppUserAgent, isBrowserUserAgent, NOT_OURS_MESSAGE, SCOOTER_AGENT_HEADER, SCOOTER_AUDIT_HEADER, SCOOTER_CLIENT_HEADER,
-  SCOOTER_PASS_CHECK_HEADER, SCOOTER_REFERRER_HEADER, scooterAgent, scooterClient, scooterReferrer } from '@/lib/scooterClient';
+  SCOOTER_OURS_HEADER, SCOOTER_PASS_CHECK_HEADER, SCOOTER_REFERRER_HEADER, scooterAgent, scooterClient, scooterReferrer } from '@/lib/scooterClient';
 import { SITE_URL } from '@/lib/site';
 import { scooterView } from '@/lib/scooterView';
 import { API_CONTENT_SECURITY_POLICY } from '@/lib/contentSecurityPolicy';
@@ -385,6 +385,7 @@ export async function proxyScooterSnapshot(request: Request, env: SnapshotProxyE
         ...(view && !zones ? { 'X-Scooter-View': `${view.id}.${view.sequence}` } : {}),
         'X-Scooter-Client-IP': client, [SCOOTER_CLIENT_HEADER]: asker, [SCOOTER_AGENT_HEADER]: agent,
         ...(passCheck ? { [SCOOTER_PASS_CHECK_HEADER]: 'turnstile' } : {}),
+        ...(ours ? { [SCOOTER_OURS_HEADER]: 'audit' } : {}),
         // The kind of referrer only, never the page it names.
         [SCOOTER_REFERRER_HEADER]: scooterReferrer(request.headers.get('Referer')) }, redirect: 'manual', signal: AbortSignal.timeout(5000) });
     } catch (error) {

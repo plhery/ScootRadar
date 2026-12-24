@@ -696,6 +696,17 @@ it('refuses a client that is none of our maps and apps wherever passes are signe
   expect((await ask({ 'X-Scooter-Audit': token })).status).toBe(200);
   expect((await ask({ 'X-Scooter-Audit': token, 'User-Agent': 'node' })).status).toBe(200);
   expect(new Headers(fetcher.mock.lastCall?.[1]?.headers).get('X-Scooter-Client')).toBe('verified');
+  // The cache is told which requests are our own, to count them apart: by the token alone, never by a name, a pass or
+  // a header the client sends.
+  const toldOurs = () => new Headers(fetcher.mock.lastCall?.[1]?.headers).get('X-Scooter-Ours');
+  expect(toldOurs()).toBe('audit');
+  const posing = { Cookie: `${MAP_PASS_COOKIE}=${pass}`, 'X-Scooter-Ours': 'audit' };
+  expect((await ask(posing)).status).toBe(200);
+  expect(toldOurs()).toBeNull();
+  const calls = fetcher.mock.calls.length;
+  expect((await ask({ ...posing, 'User-Agent': 'scootradar-research/1.0' })).status).toBe(403);
+  expect((await ask({ ...posing, 'User-Agent': 'scootradar-research/1.0', 'X-Scooter-Audit': `${token}x` })).status).toBe(403);
+  expect(fetcher.mock.calls.length).toBe(calls);
   // Firefox, Chrome on Android and an in-app web view are browsers.
   for (const userAgent of ['Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0',
     'Mozilla/5.0 (Linux; Android 15; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Mobile Safari/537.36',

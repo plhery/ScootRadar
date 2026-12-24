@@ -474,6 +474,13 @@ describe('collection on demand', () => {
     await (await fetch(town(AREAS_WATCHED_PER_WINDOW), { headers: { ...headers, 'X-Scooter-Client-IP': '192.0.2.2' } })).text();
     expect(demanded.at(-1)).toBe(`france:dott_fr_${AREAS_WATCHED_PER_WINDOW}`);
     expect(metrics.render(undefined, now)).toContain('scootradar_unwatched_requests_total 2');
+    // One of our own scripts, as the Worker says after checking its token, is held the same and counted apart.
+    const ours = { ...headers, 'X-Scooter-Client-IP': '192.0.2.3', 'X-Scooter-Client': 'verified', 'X-Scooter-Ours': 'audit' };
+    for (const index of towns.keys()) await (await fetch(town(index), { headers: ours })).text();
+    const text = metrics.render(undefined, now);
+    expect(text).toContain('scootradar_unwatched_requests_total 2');
+    expect(text).toContain('scootradar_own_checks_total{kind="uncollected"} 2');
+    expect(text).toContain(`scootradar_own_checks_total{kind="requests"} ${AREAS_WATCHED_PER_WINDOW + 2}`);
   });
 
   it('answers a client the Worker found is none of our maps and apps from what it holds, collecting nothing', async () => {

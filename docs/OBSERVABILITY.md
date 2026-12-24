@@ -281,6 +281,13 @@ those not from sharedmobility.ch (see [Empty feeds](#empty-feeds)):
 - `scootradar_scooter_zoom_lowered_total`: requests for scooters whose box is wider or
   taller than 16,384 pixels at their zoom, which no screen shows, answered at the
   highest zoom it fits (`scooterAnswerZoom`). The map's own requests never are.
+- `scootradar_own_checks_total{kind="requests|uncollected|zoom_lowered|sweeps"}`: the
+  requests for scooters of our own scripts and browser checks, which carry the audit token
+  (see [Scraping](#scraping)): all of them, those answered without collecting their view,
+  those for a box no screen shows, and the quarter hours in which one of our addresses
+  asked for 32 areas or more. Since 24 December 2026 they are in none of the other counts
+  of visitors and of requests by client, referrer or town, which are the riders' (and any
+  scraper's): until then our checks counted as requests for the towns they read.
 - `scootradar_visitor_max_requests` and `scootradar_visitor_max_areas` (gauges): the
   most requests, and the most areas (up to 64), one visitor made in the last closed
   quarter hour, as the container Prometheus reads counted them.
@@ -662,13 +669,14 @@ The alert rules:
 | ScootRadar feed stopped | a feed served more than half of the last 7 days has been expired for 10 minutes (15 for Voi Switzerland, as Sentry), by its cadence's rule; one alert per feed, but one for Voi's twelve feeds through NRW.Mobidrom, `germany:voi_de_nrw`, whose value is how many of them are expired: the platform stalls them together, three times in the week of 14 December 2026, when they fired up to 12 alerts at once (silence it on that feed label). Not in its seasonal pause, whose days count as served, so a feed that does not come back after its season is reported; nor under a night ban at all its service areas, until 30 minutes after it, as Sentry (the ban holds the feed out for 20 minutes after it ends, then the rule waits its 10). |
 | ScootRadar feed empty | a feed, or a town read in groups, has listed no available scooter for 3 days, or no more than a stray or two, outside its seasonal pause (see [Empty feeds](#empty-feeds)); a warning, grouped by provider |
 | ScootRadar fleet dropped | of the feeds that answered an hour ago and still do, a provider lists at least 40% fewer scooters than an hour before, from 500 or more, for 25 minutes; one alert per provider, a warning in Grafana only. Several at once is a failure of the mobile networks, not ours (see [Fleets that fall together](#fleets-that-fall-together)) |
+| ScootRadar town halved | a feed, or a town read in groups, that listed 200 scooters or more at this hour yesterday lists at most half of them, for 2 hours, while its feed answers; one alert per town, grouped by provider, a warning in Grafana only (see [Towns that lose half their scooters](#towns-that-lose-half-their-scooters)) |
 | ScootRadar feed discovery stale | no successful discovery for 2 hours |
 | ScootRadar source changed shape | a reader of a docked share's own station list that is not a GBFS feed (Malmö by bike's, Le Vélo par TBM's, StadtRAD Hamburg's, NS's list of OV-fiets' locations) did not know the shape of its answer twice or more in an hour, for 10 minutes (`scootradar_source_shape_errors_total`); one alert per reader, a warning in Grafana only. The source changed without a word: read it by hand, mend the reader and its saved sample, deploy the cache |
 | ScootRadar Whoosh ride area past its bounds | a Whoosh region's ride area reaches past its reviewed bounds, for 10 minutes (the last `scootradar_whoosh_ride_area_overshoot_meters` within 36 hours over 0, so that a restart, which clears the gauge until the region's next daily sweep, does not end it); one alert per feed, a warning in Grafana only. It ends at the first sweep within the bounds, up to a day after the fix. Up to 1 km the feed still serves, without the strip beyond; further, the sweep fails and "feed stopped" follows. Read the envelope from `whoosh_area_crosses_coverage`, move the bound in the feed's catalog, deploy the cache ([Whoosh](whoosh-app-map.md)) |
 | ScootRadar cache restarting | one build has restarted more than three times in an hour (a deploy is not counted) |
 | ScootRadar cache memory high | over 2.7 GB, or a V8 heap over 2.1 GB, for 15 minutes (the container's limit is 3072 MiB, of which the cache gives the heap 2304 MiB, and the heap runs out first) |
 | ScootRadar Geoapify near its daily limit | address searches sent Geoapify over 2,400 requests in 24 hours (its free plan allows 3,000 a day); a rolling day, so it fires no later than the calendar day does |
-| ScootRadar possible scraper | in the last hour a visitor asked for 32 areas or more in a quarter hour, over 50 requests went uncollected past a visitor's areas, over 20 asked for a box no screen shows, over 200 came from `other` clients (which the Worker refuses: these passed it), or over 200 were of browsers asked for a map pass first (428); or a visitor without a map pass has kept feeds collected 32 quarter hours today (see [Scraping](#scraping)); a warning, which clears an hour after (the last at the end of the UTC day) |
+| ScootRadar possible scraper | in the last hour a visitor asked for 32 areas or more in a quarter hour, over 50 requests went uncollected past a visitor's areas, over 20 asked for a box no screen shows, over 200 came from `other` clients (which the Worker refuses: these passed it), or over 200 were of browsers asked for a map pass first (428); or a visitor without a map pass has kept feeds collected 32 quarter hours today (see [Scraping](#scraping)); not our own checks, which carry the audit token; a warning, which clears an hour after (the last at the end of the UTC day) |
 
 While the cache cannot be scraped, as for a moment during a deploy, every rule but
 "target down" keeps its last state rather than resolving and firing again. So every
@@ -851,6 +859,28 @@ paused and banned feeds in changed nothing. It does not see a slower fall, as Bo
 Zürich that day, nor one town's among many, and it ends about an hour after the fall,
 whether or not the scooters are back: look in the alert's history in Grafana.
 
+### Towns that lose half their scooters
+
+"Fleet dropped" sums an operator over all its towns and looks back an hour, and "feed
+empty" waits for three days without a scooter, so between them a town could lose most of
+its fleet unseen. On 23 December 2026 Lime's Minneapolis went from 396 scooters to none and
+St. Paul's from 77, in the winter's first big snowstorm (both cities declared a snow
+emergency from 21:00 that day), and Milwaukee's from 1,211 to 717, by our reading of its
+map, which was right: read again on the 24th, both Twin Cities held none. No alert fired.
+
+"Town halved" (since 24 December 2026) compares each feed, or each town that Lime's or
+Ryde's map is read in groups of, with the same hour of the day before, so that nights do
+not count. Replayed by the hour over the 14 days to 24 December, it fires about three times
+a day: nearly all for towns taken in for the winter (Helsinki, Espoo, Turku, Tallinn,
+Tartu), days before "feed empty" told of them, JET's Tashkent once, from 2,849 to 6, and
+many at once on the 21st, when the scooters' mobile networks failed. It ends by itself
+within a day.
+
+It misses a slower fall, and may miss a Lime town's: when nobody looks at one, each of
+its groups is read once in 72 hours, so the town falls in steps over three days. Lime's
+Milwaukee went from 2,788 on 9 December to 717 on the 24th and never by half in a day;
+Minneapolis and St. Paul had lost over half of theirs by the 11th, which it would have told.
+
 ## Scraping
 
 Every scooter position the map shows is public: a scraper is someone collecting them
@@ -931,7 +961,15 @@ audits) send the Worker secret `SCOOTER_AUDIT_TOKEN` in `X-Scooter-Audit` and co
 `verified`: `scripts/auditHeaders.mjs` reads it from `SCOOTRADAR_AUDIT_TOKEN` or
 `~/.config/scootradar/audit-token` ([DEPLOY.md](../DEPLOY.md), "Map passes"). An audit
 with `curl` sends `-H "X-Scooter-Audit: $(cat ~/.config/scootradar/audit-token)"`;
-without it, production answers 403.
+without it, production answers 403. A check in a headless browser, under a browser's or a
+phone's user agent, sends it with each request to scootradar.com too. Since 24 December
+2026 the Worker, once it has checked the token, tells the cache which requests are ours
+(`X-Scooter-Ours`), which counts them apart (`scootradar_own_checks_total`): they set off
+no "possible scraper", as two of our audits had on the 23rd (18:45 and 21:30 UTC), and are
+in no count of riders. They are held to the same limits. Nothing else makes a request
+ours: a user agent such as `scootradar-research/1.0`, our server's address or an
+`X-Scooter-Ours` a client sends counts for nothing. Were the token to leak, its sweeps
+would show in that counter alone, which the daily check prints.
 
 The website's map proves it is a browser with Cloudflare Turnstile, invisible
 (`src/lib/mapPassClient.ts`). An answer for scooters to a request without a pass says
@@ -1113,8 +1151,8 @@ a minute after the day's end, and each sweep's quarter hour a minute after its o
 they count a quarter hour once it has closed) and, from Cloudflare's analytics with
 wrangler's login (or `CLOUDFLARE_API_TOKEN`), the `/api/scooters` requests of the
 busiest outside clients, an IPv6 one by its /64, and
-of those limited (429), refused (403) and asked for a pass first (428). It sets apart our own traffic: this machine (its address by
-`scootradar.com/cdn-cgi/trace`), `2a06:98c0:3600::103` (the Worker's own cache
+of those limited (429), refused (403) and asked for a pass first (428). It sets apart our own traffic: this machine and netcup, which
+our checks go through (their addresses by `scootradar.com/cdn-cgi/trace`), `2a06:98c0:3600::103` (the Worker's own cache
 writes, PUT 204), user agents `scootradar-*` (our scripts), okhttp from `2001:4860:`
 (Google Play's pre-launch robots), and the addresses given with `--own=`. It exits 1
 on a suspicion, 2 when a source could not be read:

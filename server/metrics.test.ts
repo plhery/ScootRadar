@@ -158,7 +158,14 @@ it('exports the visitors by requests and areas, counters to each container and t
   for (let index = 0; index < 40; index++) visitors.record('192.0.2.1', view(index), 16, start);
   visitors.record('192.0.2.2', view(0), 16, start);
   metrics.recordLoweredZoom();
+  // Our own scripts' sweep, by their token: counted apart from the riders'.
+  for (let index = 0; index < 34; index++) visitors.record('192.0.2.3', view(index), 16, start, 'verified', 'browser', 'none', true);
+  metrics.recordLoweredZoom(true);
   const counters = metrics.render(undefined, start + quarter, true);
+  expect(sample(counters, 'scootradar_own_checks_total{kind="requests"}')).toBe('34');
+  expect(sample(counters, 'scootradar_own_checks_total{kind="uncollected"}')).toBe('2');
+  expect(sample(counters, 'scootradar_own_checks_total{kind="sweeps"}')).toBe('1');
+  expect(sample(counters, 'scootradar_own_checks_total{kind="zoom_lowered"}')).toBe('1');
   expect(sample(counters, 'scootradar_visitors_total{requests="16-60"}')).toBe('1');
   expect(sample(counters, 'scootradar_visitors_total{requests="1-15"}')).toBe('1');
   expect(sample(counters, 'scootradar_visitor_areas_total{areas="32-63"}')).toBe('1');
