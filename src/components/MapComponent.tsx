@@ -397,6 +397,14 @@ function vehicleMarkerKey(vehicle: Vehicle): string {
     : `${vehicle.provider}:${vehicle.lat}:${vehicle.lng}`;
 }
 
+/**
+ * The map's zoom in whole steps, as the server counts them (scooterQuery.ts). A flight (flyTo) passes between them: a
+ * finger may stop it there, a window resized meanwhile, as when a search's keyboard closes, has the map say where it is
+ * on the way, and a group pressed then would end its own flight two steps from there. The scooters were then asked for
+ * at zoom 15.37, which the server refused as no zoom at all, until the reader zoomed.
+ */
+const wholeZoom = (map: L.Map) => Math.round(map.getZoom());
+
 function MapZoomControls({ mapRef }: { mapRef: { current: L.Map | null } }) {
   const { t } = useI18n();
   const controlRef = useRef<HTMLDivElement>(null);
@@ -712,7 +720,7 @@ export default function MapComponent({
       corners,
     };
     if (next.south < next.north && lngSpan(next) > 0) {
-      onViewportChangeRef.current(next, map.getZoom());
+      onViewportChangeRef.current(next, wholeZoom(map));
     }
   }, []);
 
@@ -755,11 +763,15 @@ export default function MapComponent({
     destinationLayerRef.current = L.layerGroup().addTo(map);
 
     const updateZoom = () => {
-      const currentZoom = map.getZoom();
+      const currentZoom = wholeZoom(map);
       container.dataset.zoom = String(currentZoom);
       setZoom(currentZoom);
     };
-    const updateViewport = () => reportViewport(map);
+    // The zoom with it: a flight that a finger stops ends without a word of its zoom.
+    const updateViewport = () => {
+      updateZoom();
+      reportViewport(map);
+    };
     map.on('dragstart', () => { revealPlaceRef.current = false; });
     map.on('movestart', () => { movingRef.current = true; });
     map.on('moveend', () => { movingRef.current = false; });
@@ -1152,7 +1164,7 @@ export default function MapComponent({
     map.stop();
     // To the copy of the place nearest the map's centre, not round the world.
     const target: [number, number] = [focusLocation[0], lngNear(focusLocation[1], map.getCenter().lng)];
-    const zoom = focusZoom ?? Math.max(map.getZoom(), 16);
+    const zoom = focusZoom ?? Math.max(wholeZoom(map), 16);
     // Already there, as where the map opens on a link's place or the city of the time zone: no flight, which would
     // move nothing for half a second and then put back a pan made meanwhile with the keys.
     if (map.getZoom() === zoom && map.project(target, zoom).distanceTo(map.project(map.getCenter(), zoom)) < 1) return;
@@ -1388,7 +1400,7 @@ export default function MapComponent({
               });
               return;
             }
-            map.flyTo(marker.getLatLng(), cluster.city ? 13 : Math.min(map.getZoom() + 2, 20), { animate, duration: 0.55 });
+            map.flyTo(marker.getLatLng(), cluster.city ? 13 : Math.min(wholeZoom(map) + 2, 20), { animate, duration: 0.55 });
           }
         ).addTo(layer);
         labelMarker(marker, label);
