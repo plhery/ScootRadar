@@ -83,9 +83,9 @@ those not from sharedmobility.ch (see [Empty feeds](#empty-feeds)):
   late for its cadence and the map says the provider is not sharing data. A Swiss feed
   collected every minute, or a watched feed, expires when its positions are over 15 minutes old; an idle feed only
   after 30 minutes without a successful collection.
-  A watched feed whose file is known to stand still for an hour or two at a time and to come back by itself
-  (`standsStill` in its catalog: Pick-e-Bike's in Basel, since 23 December 2026) expires only once that file is 3 hours
-  old, the time its bikes may stand faded on the map.
+  A watched feed whose file is known to stand still for hours at a time and to come back by itself
+  (`standsStill` in its catalog: Pick-e-Bike's in Basel, since 23 December 2026) expires only once that file is 8 hours
+  old (3 until the 24th), the time its bikes may stand faded on the map.
 - `scootradar_feed_paused`: 1 while every service area of the feed is in its seasonal
   pause (`seasonal` in its catalog, as Montréal each winter), or while its operator says
   its season is over (Whoosh's `seasonIsOver`, as in Almaty since 24 October 2026), else 0. The feed may then
@@ -570,10 +570,12 @@ A slow feed's sweep can take minutes, so while one runs for a request:
   `server/scooter-cache.ts`). Ryde's groups, due again after a day or three, say 3 hours
   in their definitions: a read of the view clears only its circle. The dock gives the day of the week of a time on
   another day. A feed quick to collect has none: it is waited for instead. One of those has
-  some all the same: a feed marked `standsStill`, whose file keeps the same time and the same bikes for an hour or two
-  (Pick-e-Bike's in Basel, 46 to 121 minutes four times on the morning of 23 December 2026). Its bikes show for the
-  15 minutes of every feed, then stand faded with the time of the file, "Pick-e-Bike: faded ones last seen at 09:27",
-  for up to 3 hours, and the answer neither fails nor says that more are on their way.
+  some all the same: a feed marked `standsStill`, whose file keeps the same time and the same bikes for hours
+  (Pick-e-Bike's in Basel, ten times for 0.5 to 7 hours from 23 December 2026 02:52 to the 24th 09:30 UTC). Its bikes show
+  for the 15 minutes of every feed, then stand faded with the time of the file, "Pick-e-Bike: faded ones last seen at
+  09:27", for up to 8 hours (`STANDS_STILL_MAX_AGE_MS`; 3 until the 24th), and the answer neither fails nor says that more
+  are on their way. They are in no count meanwhile: not in the town totals of the zoomed-out map either, which count other
+  feeds' positions whatever their age.
 
 A request collects again only the six Lime groups nearest the middle of its view,
 and keeps them watched for 90 seconds rather than `SCOOTER_WATCH_SECONDS`: every Lime
@@ -1314,7 +1316,7 @@ Tracing is off, and no trace headers go to the operators' feeds.
   themselves (SCOOTRADAR-CACHE-6D, 77 events in 14 days with a wait of an hour), while Lime's
   groups standing by for them read the towns, at once where somebody looks, and are told on
   their own if they fail; a day for a feed known to stand still (`standsStill`: Pick-e-Bike's in
-  Basel) while MobiData BW still answers with the old file, counted from its expiry, 3 hours
+  Basel) while MobiData BW still answers with the old file, counted from its expiry, 8 hours
   after the file's time: sharedmobility.ch, which MobiData BW copies, has no newer bikes then,
   the map says "No data from Pick-e-Bike right now", and one such stop from 16:27 UTC on
   23 December 2026 was told twice (SCOOTRADAR-CACHE-5S, with three shorter ones that morning

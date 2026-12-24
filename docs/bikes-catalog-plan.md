@@ -1352,7 +1352,11 @@ taps by new brand" (Feature use, panel 4).
   2026: neither is read.
   Basel's file stands still too, for shorter: on 23 December 2026 from 03:49 to 04:54 UTC, 05:10 to 05:56, 07:25 to
   08:27 and 08:27 to 10:28, and Switzerland's own copy with it. Its bikes left the map after 15 minutes each time, 142
-  of 451 minutes in all. `standsStill` has them stand faded instead, with the time they were seen, for up to 3 hours.
+  of 451 minutes in all. `standsStill` has them stand faded instead, with the time they were seen: for up to 3 hours at
+  first, and since 24 December for up to 8, as from the 23rd 02:52 UTC to the 24th 09:30 it stood still ten times for over
+  half an hour, once for 7 hours, and was fresh 18 % of the time. The price is bikes that have gone or moved over 50 m
+  since: by day 10 % after 1 hour, 28 % after 3 and 33 % after 7 (one afternoon), by night 5 % after 3. To measure on a
+  weekday morning from 4 January 2027, 07:00 to 10:00 in Basel: over 40 % by day, and it is 3 hours again.
 - **Bleeper** (`bleeper_ie_dublin`) and **Moby** (`moby_ie_dublin`) in Dublin (14 visits that week, counted by its
   visits): 1,375 bikes, 709 of them electric, and 859 e-bikes, left anywhere, with prices, each linked to its app.
   Both are on ATOM Mobility's system, and the feeds are open data of Dublin City Council's (CC BY 4.0).

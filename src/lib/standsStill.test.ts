@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { collectSnapshotFeed } from '../../server/collectFeed';
 import { feedState, type FeedCadence } from '../../server/feedStateLog';
-import { LAST_SEEN_MAX_AGE_MS, VEHICLE_MAX_AGE_MS } from './dataFreshness';
+import { STANDS_STILL_MAX_AGE_MS, VEHICLE_MAX_AGE_MS } from './dataFreshness';
 import { REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_SYSTEMS } from './regionalScooterSystems';
 import { bikeCollectableFeed, ScooterFeedsUnavailableError } from './scooterFeeds';
 import { buildCityOverview, querySnapshot, type FeedSnapshot, type MobilitySnapshot } from './scooterSnapshots';
@@ -15,7 +15,7 @@ const base = 'https://api.mobidata-bw.de/sharing/gbfs/v3/pickebike_basel/';
 const bike = (id: string, lat: number, lon: number, type = '6') => ({ vehicle_id: `PEB:Vehicle:${id}`, lat, lon, is_reserved: false,
   is_disabled: false, vehicle_type_id: `PEB:VehicleType:${type}`, last_reported: '2026-12-23T08:26:48Z', current_range_meters: 42_400 });
 
-describe('a feed whose file stands still for an hour or two at a time (standsStill)', () => {
+describe('a feed whose file stands still for hours at a time (standsStill)', () => {
   let written = WRITTEN;
   const fetch = vi.fn(async (url: string | URL | Request) => {
     const name = String(url).slice(base.length);
@@ -30,7 +30,9 @@ describe('a feed whose file stands still for an hour or two at a time (standsSti
   const collect = () => collectSnapshotFeed(bikeCollectableFeed(pickEBike), record, published => { record = published; });
   const snapshot = (feeds: FeedSnapshot[]): MobilitySnapshot => ({ version: 1, updatedAt: Date.now(), feeds, overview: buildCityOverview(feeds, Date.now()) });
   const basel = { bounds: { south: 47.54, west: 7.57, north: 47.57, east: 7.61 }, minBattery: 0, vehicleKinds: new Set(['bike' as const]) };
-  const answer = (options = {}, now = Date.now()) => querySnapshot(snapshot([record!]), basel, 16, now, options);
+  // How old its last positions may be, as the cache takes it from the feed's definition (server/scooter-cache.ts).
+  const lastSeenMaxAgeMs = () => bikeCollectableFeed(pickEBike).lastSeenMaxAgeMs;
+  const answer = (options = {}, now = Date.now()) => querySnapshot(snapshot([record!]), basel, 16, now, { lastSeenMaxAgeMs, ...options });
   // Watched since an hour ago, as by a map left open on Basel.
   const watched: FeedCadence = { fastSince: (_id, now) => now - 60 * MINUTE, idleExpiryMs: 30 * MINUTE };
 
@@ -54,7 +56,7 @@ describe('a feed whose file stands still for an hour or two at a time (standsSti
 
   it('shows them faded with the time of its file once that is too old, and neither fails nor stops', async () => {
     await collect();
-    for (const minutes of [16, 60, 122, 179]) {
+    for (const minutes of [16, 60, 122, 181, 360, 479]) {
       vi.setSystemTime(WRITTEN + minutes * MINUTE);
       await collect();
       expect(record).toMatchObject({ failed: false, observedAt: WRITTEN });
@@ -68,7 +70,7 @@ describe('a feed whose file stands still for an hour or two at a time (standsSti
       expect(feedState(record!, Date.now(), watched)).toBe('ok');
     }
     // The file moves on: its bikes show live again.
-    written = WRITTEN + 180 * MINUTE;
+    written = WRITTEN + 480 * MINUTE;
     vi.setSystemTime(written + 2 * MINUTE);
     await collect();
     expect(answer().vehicles).toHaveLength(2);
@@ -90,9 +92,26 @@ describe('a feed whose file stands still for an hour or two at a time (standsSti
     expect(response.meta).toMatchObject({ refreshing: true, failedSources: [] });
   });
 
-  it('has failed, and its bikes leave the map, once its file is three hours old', async () => {
+  it('counts them in no city total while it stands still, however lately the totals were built', async () => {
     await collect();
-    vi.setSystemTime(WRITTEN + LAST_SEEN_MAX_AGE_MS + MINUTE);
+    // The cache counts a feed collected on time, whatever the age of its positions (countedAt in scooter-cache.ts).
+    const built = buildCityOverview([record!], Date.now(), () => true);
+    const totals = (now: number, overview = built) => querySnapshot({ ...snapshot([record!]), overview },
+      { bounds: { south: 47, west: 7, north: 48, east: 8 }, minBattery: 0, vehicleKinds: new Set(['bike' as const]) }, 9, now);
+    expect(totals(Date.now())).toMatchObject({ providers: { pick_e_bike: 2 }, meta: { totalVehicles: 2 } });
+    vi.setSystemTime(WRITTEN + 6 * 60 * MINUTE);
+    await collect();
+    for (const overview of [{ ...built, generatedAt: Date.now() }, buildCityOverview([record!], Date.now(), () => true)]) {
+      const response = totals(Date.now(), overview);
+      expect([response.clusters, response.providers, response.meta.totalVehicles]).toEqual([[], {}, 0]);
+      expect(response.meta).toMatchObject({ failedSources: [], partial: false });
+    }
+  });
+
+  it('has failed, and its bikes leave the map, once its file is eight hours old', async () => {
+    expect(STANDS_STILL_MAX_AGE_MS).toBe(8 * 60 * MINUTE);
+    await collect();
+    vi.setSystemTime(WRITTEN + STANDS_STILL_MAX_AGE_MS + MINUTE);
     await collect();
     expect(record).toMatchObject({ failed: true, observedAt: WRITTEN });
     const response = answer();
@@ -103,6 +122,7 @@ describe('a feed whose file stands still for an hour or two at a time (standsSti
 
   it('changes nothing for a feed not known to: it fails when its file is over 15 minutes old', async () => {
     const other = { ...pickEBike, standsStill: undefined };
+    expect(bikeCollectableFeed(other).lastSeenMaxAgeMs).toBeUndefined();
     vi.setSystemTime(WRITTEN + VEHICLE_MAX_AGE_MS + MINUTE);
     await expect(bikeCollectableFeed(other).collect()).rejects.toThrow('Status timestamp is missing or out of date');
     const old: FeedSnapshot = { id: `switzerland:${other.id}`, source: 'switzerland', provider: 'pick_e_bike', coverage: [pickEBike.bounds],

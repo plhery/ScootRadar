@@ -18,7 +18,7 @@ import { isBike, kindOf, SCOOTERS_ONLY, wantsBikes, wantsKind, type VehicleKind 
 import { outlinedTown } from '@/lib/townOutlines';
 import { ScooterFeedsUnavailableError, type FeedQuery, type FeedSourceStatus, type ScooterFetchMetadata } from '@/lib/scooterFeeds';
 import type { MapBounds, ScooterCluster, ScooterResponse, ScooterResponseMeta, Vehicle } from '@/lib/types';
-import { LAST_SEEN_MAX_AGE_MS, VEHICLE_MAX_AGE_MS } from './dataFreshness';
+import { LAST_SEEN_MAX_AGE_MS, STANDS_STILL_MAX_AGE_MS, VEHICLE_MAX_AGE_MS } from './dataFreshness';
 
 export { LAST_SEEN_MAX_AGE_MS, VEHICLE_MAX_AGE_MS } from './dataFreshness';
 export const OVERVIEW_REFRESH_MS = 60 * 60_000;
@@ -86,7 +86,7 @@ export interface FeedSnapshot {
    * collection asks for them again. Absent where it found none.
    */
   keptBikes?: { observedAt: number; vehicles: Vehicle[] };
-  /** Its file stands still for an hour or two at a time and comes back by itself (RegionalScooterSystem.standsStill). */
+  /** Its file stands still for hours at a time and comes back by itself (RegionalScooterSystem.standsStill). */
   standsStill?: true;
 }
 
@@ -186,13 +186,13 @@ const shows = (feed: FeedSnapshot, vehicle: Vehicle, now: number) => now - readA
 export const showsPositions = (feed: FeedSnapshot, now: number) => now - (feed.reads?.lastAt ?? feed.observedAt) <= VEHICLE_MAX_AGE_MS;
 
 /**
- * Whether a feed known to stand still for an hour or two at a time (FeedSnapshot.standsStill) does now: its positions
+ * Whether a feed known to stand still for hours at a time (FeedSnapshot.standsStill) does now: its positions
  * are too old to show, and young enough to stand faded where they were last seen, with their time. Read or not, it has
  * then nothing newer to give, which is no failure: until 23 December 2026 Pick-e-Bike's bikes left the map of Basel
  * after a quarter of an hour, for up to an hour and a half, and "feed stopped" fired each time.
  */
 export const standsStill = (feed: FeedSnapshot, now: number) => feed.standsStill === true && !feed.skipped &&
-  !showsPositions(feed, now) && now - feed.observedAt <= LAST_SEEN_MAX_AGE_MS && feed.vehicles.length > 0;
+  !showsPositions(feed, now) && now - feed.observedAt <= STANDS_STILL_MAX_AGE_MS && feed.vehicles.length > 0;
 
 /**
  * When the oldest of a feed's positions the map shows were read, of one that shows them: of one read over many minutes
@@ -716,6 +716,9 @@ function overviewResponse(snapshot: MobilitySnapshot, query: FeedQuery, zoom: nu
   // one past the last, which the API refuses, none.
   const fromStep = minRange > REACH_STEPS.at(-1)! ? REACH_STEPS.length : REACH_STEPS.findIndex(step => step >= minRange);
   const sum = (bins: number[], from: number, to: number) => bins.slice(from, to).reduce((a, b) => a + b, 0);
+  // The bikes of an app whose file stands still (standsStill) stand faded in the town, counted apart: they are in no
+  // total before its file moves again, whenever the totals were built. Such an app has that one feed alone.
+  const standing = new Set(bikes ? snapshot.feeds.filter(feed => feed.standsStill && !showsPositions(feed, now)).map(feed => feed.provider) : []);
   for (const city of snapshot.overview.cities) {
     if (!boundsContainPoint(query.bounds, city.lat, city.lng)) continue;
     // Totals saved before the reaches were counted are built again within seconds: a range
@@ -730,7 +733,7 @@ function overviewResponse(snapshot: MobilitySnapshot, query: FeedQuery, zoom: nu
     const cityBikeProviders: Record<string, number> = {};
     let cityBikes = 0;
     if (bikes) for (const [provider, count] of Object.entries(city.bikes!)) {
-      if ((query.providers && !query.providers.has(provider)) || count <= 0) continue;
+      if ((query.providers && !query.providers.has(provider)) || count <= 0 || standing.has(provider)) continue;
       // No minimum judges a bike.
       counts[provider] = count;
       cityBikeProviders[provider] = count;

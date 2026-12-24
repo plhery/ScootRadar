@@ -1,7 +1,7 @@
 import {
   fetchedStatusObservedAt, isAbandonedStatus, isEmptyUndatedStatus, isLeftoverStatus, statusObservedAt, validateDiscovery, validateRegistry, validateStations, validateTypes, validateVehicleStatus,
 } from './feedValidation';
-import { LAST_SEEN_MAX_AGE_MS, VEHICLE_MAX_AGE_MS } from './dataFreshness';
+import { STANDS_STILL_MAX_AGE_MS, VEHICLE_MAX_AGE_MS } from './dataFreshness';
 import { PRICES_BEFORE_TAX } from '@/generated/countries';
 import {
   coverageForRegionNames,
@@ -341,10 +341,11 @@ export interface CollectableScooterFeed {
   worker?: { silentSince(now?: number): number | undefined };
   /**
    * How old its last positions may be to stand faded, when not until it is due again while nobody
-   * looks (lastSeenMaxAgeMs in server/scooter-cache.ts): Ryde's, whose groups wait hours for a scan.
+   * looks (lastSeenMaxAgeMs in server/scooter-cache.ts): Ryde's, whose groups wait hours for a scan, and that of a
+   * feed whose file stands still (standsStill).
    */
   lastSeenMaxAgeMs?: number;
-  /** Its file stands still for an hour or two at a time and comes back by itself (RegionalScooterSystem.standsStill). */
+  /** Its file stands still for hours at a time and comes back by itself (RegionalScooterSystem.standsStill). */
   standsStill?: true;
 }
 
@@ -432,7 +433,7 @@ export function bikeCollectableFeed(system: RegionalScooterSystem): CollectableS
     id: `${regionalSource(system)}:${system.id}`, source: regionalSource(system), provider: system.provider,
     coverage: serviceAreas(system).map(area => area.bounds),
     collect: () => fetchRegionalSystemVehicles(system, { bounds: system.bounds, minBattery: 0 }),
-    ...(system.standsStill ? { standsStill: true } : {}),
+    ...(system.standsStill ? { standsStill: true, lastSeenMaxAgeMs: STANDS_STILL_MAX_AGE_MS } : {}),
   };
 }
 
@@ -1559,7 +1560,7 @@ async function fetchRegionalSystemFeeds(
   }
 
   // One that stands still is read as of its own time, which the map then says (standsStill).
-  const maximumAgeMs = system.standsStill ? LAST_SEEN_MAX_AGE_MS : VEHICLE_MAX_AGE_MS;
+  const maximumAgeMs = system.standsStill ? STANDS_STILL_MAX_AGE_MS : VEHICLE_MAX_AGE_MS;
   const [status, plans, docked, stations] = await Promise.all([
     statusUrl ? fetchJson<StatusFeed>(statusUrl, {
       validate: value => { if (!isEmptyUndatedStatus(value) && !isLeftoverStatus(value)) validateVehicleStatus(value, maximumAgeMs); },

@@ -174,10 +174,11 @@ export interface RegionalScooterSystem extends ScooterServiceArea {
    */
   listsDockedBikes?: true;
   /**
-   * The feed's file stands still for an hour or two at a time, its time and its bikes alike, and comes back by itself:
+   * The feed's file stands still for hours at a time, its time and its bikes alike, and comes back by itself:
    * Pick-e-Bike's in Basel, on 23 December 2026 from 03:49 to 04:54 UTC, 05:10 to 05:56, 07:25 to 08:27 and 08:27 to
-   * 10:28. Meanwhile its bikes stand faded where it last listed them, with the time they were seen, for as long as any
-   * app's last positions may (LAST_SEEN_MAX_AGE_MS), and the feed has not failed (standsStill in scooterSnapshots.ts).
+   * 10:28, and for 7 hours that evening. Meanwhile its bikes stand faded where it last listed them, with the time they
+   * were seen, for up to 8 hours (STANDS_STILL_MAX_AGE_MS), in no total, and the feed has not failed (standsStill in
+   * scooterSnapshots.ts).
    */
   standsStill?: true;
   /**

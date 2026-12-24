@@ -39,7 +39,7 @@ const fastFor = (feed: FeedSnapshot, now: number, cadence: FeedCadence, ms: numb
  * collection has succeeded for its interval and a grace. A feed collected every
  * minute, for at least 15 minutes, expires as its positions do on the map: of one
  * read over many minutes, as a Bird area's sweep, its last parts' (showsPositions).
- * One known to stand still for an hour or two at a time has not expired while it does (standsStill): its last
+ * One known to stand still for hours at a time has not expired while it does (standsStill), for 8 at most: its last
  * positions stand faded on the map, and it comes back by itself.
  */
 export function feedState(feed: FeedSnapshot, now: number, cadence: FeedCadence = ALWAYS_FAST): FeedState {
@@ -182,10 +182,10 @@ const STANDBY_STALL_REPORT_DELAY_MS = 48 * 60 * 60_000;
  * Pick-e-Bike's in Basel is MobiData BW's copy of sharedmobility.ch's, whose own list has the same bikes meanwhile:
  * nobody has newer ones, and nothing on our side can be done. On 23 December 2026 Sentry heard of its stops five times
  * (SCOOTRADAR-CACHE-5S): of three that morning, 46 to 121 minutes long, which the map has since bridged with faded
- * bikes for 3 hours, and twice, at 19:32 and after a restart at 20:01, of the one that began at 16:27 UTC. Past those
- * 3 hours the map says that Pick-e-Bike gives no data, and Grafana's "feed stopped" shows it. Sentry hears of it a day
- * later, when it is likely for good: sooner than of Lime's, as nothing stands by for these bikes. MobiData BW's other
- * feeds are told as usual, and so is a refusal or no answer, which may be ours.
+ * bikes, and twice, at 19:32 and after a restart at 20:01, of the one that began at 16:27 UTC and lasted 7 hours. Past
+ * 8 hours (3 until the 24th) the map says that Pick-e-Bike gives no data, and Grafana's "feed stopped" shows it. Sentry
+ * hears of it a day later, when it is likely for good: sooner than of Lime's, as nothing stands by for these bikes.
+ * MobiData BW's other feeds are told as usual, and so is a refusal or no answer, which may be ours.
  */
 const STANDS_STILL_REPORT_DELAY_MS = 24 * 60 * 60_000;
 
