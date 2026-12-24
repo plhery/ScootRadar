@@ -76,3 +76,13 @@ export function landingLanguageRedirect(request: Request): Response | null {
     },
   });
 }
+
+/**
+ * The language of the page for an address that leads nowhere (src/app/global-not-found.tsx): the one the
+ * address starts with, as /de/zurich, else the first of the site's the browser asks for, else English.
+ */
+export function notFoundLanguage(pathname: string, acceptLanguage: string | null): LandingLocale {
+  const code = pathname.split('/')[1];
+  if (isLandingLocale(code)) return code;
+  return browserLanguages(acceptLanguage).find(isLandingLocale) ?? DEFAULT_LANDING_LOCALE;
+}

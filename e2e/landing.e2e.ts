@@ -530,6 +530,62 @@ test('the landing page has no page for a language it does not speak', async ({ p
   expect((await page.goto('/en/zurich'))?.status()).toBe(404);
 });
 
+test.describe('an address that leads nowhere', () => {
+  const TITLES = {
+    en: 'This page doesn’t exist',
+    de: 'Diese Seite gibt es nicht',
+    fr: 'Cette page n’existe pas',
+    it: 'Questa pagina non esiste',
+    nl: 'Deze pagina bestaat niet',
+    nb: 'Denne siden finnes ikke',
+    pt: 'Esta página não existe',
+    es: 'Esta página no existe',
+    is: 'Þessi síða er ekki til',
+  };
+
+  for (const [locale, title] of Object.entries(TITLES)) {
+    test(`says so in ${locale}, and leads to the map and the guides`, async ({ page }) => {
+      const heard = complaints(page);
+      const answer = await page.goto(locale === 'en' ? '/zurich' : `/${locale}/zurich`);
+      expect(answer?.status()).toBe(404);
+      // The page is whole before its script, and stays as it is once React has taken it over.
+      await page.waitForLoadState('networkidle');
+      await expect(page.locator('html')).toHaveAttribute('lang', locale);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
+      await expect(page.locator('article:visible')).toHaveAttribute('lang', locale);
+      await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute('content', 'noindex');
+
+      const links = await page.getByRole('link').evaluateAll(all => all.map(link => link.getAttribute('href')!));
+      expect(links).toHaveLength(3);
+      expect(links.slice(0, 2)).toEqual(['/map', '/map']);
+      expect((await page.request.get(links[2])).status(), links[2]).toBe(200);
+
+      const { violations } = await new AxeBuilder({ page }).analyze();
+      expect(violations.map(({ id }) => id)).toEqual([]);
+      expect(await overflow(page)).toBe(0);
+      // The browser reports the 404 itself.
+      expect(heard.filter(message => !message.includes('status of 404'))).toEqual([]);
+    });
+  }
+
+  test('answers in the browser’s language where the address names none', async ({ request }) => {
+    const asked = async (address: string, language: string) => {
+      const answer = await request.get(address, { headers: { 'Accept-Language': language } });
+      expect(answer.status(), address).toBe(404);
+      const html = await answer.text();
+      expect(html).toContain('<meta name="robots" content="noindex"');
+      const shown = [...html.matchAll(/<article[^>]*>/g)].map(([tag]) => tag).filter(tag => !/\shidden/.test(tag));
+      expect(shown).toHaveLength(1);
+      return [html.match(/<html[^>]*\slang="(\w+)"/)?.[1], shown[0].match(/\slang="(\w+)"/)?.[1]];
+    };
+    expect(await asked('/nowhere', 'nn-NO,no;q=0.9,en;q=0.8')).toEqual(['nb', 'nb']);
+    expect(await asked('/guides/nowhere', 'sv,is;q=0.5')).toEqual(['is', 'is']);
+    expect(await asked('/fr/nulle-part', 'de')).toEqual(['fr', 'fr']);
+    expect(await asked('/nowhere', 'sv')).toEqual(['en', 'en']);
+  });
+});
+
 test.describe('before any script runs', () => {
   test.use({ javaScriptEnabled: false });
 

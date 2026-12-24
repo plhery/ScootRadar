@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
-import { landingLanguageRedirect } from '@/lib/landingAddress';
+import { landingLanguageRedirect, notFoundLanguage } from '@/lib/landingAddress';
 
 const SITE = 'https://scootradar.com';
 
@@ -76,5 +76,22 @@ describe('the root stays English', () => {
 describe('every other address stays as it is', () => {
   it.each(['/fr', '/de', '/guides', '/guides/e-scooters-bristol', '/map', '/privacy'])('%s', (path) => {
     expect(visit(path, 'fr')).toBeNull();
+  });
+});
+
+describe('the page of an address that leads nowhere', () => {
+  it.each([
+    // The address names the language of the page the visitor looked for, whatever the browser asks for.
+    ['/de/zurich', 'fr', 'de'],
+    ['/en/zurich', 'fr', 'en'],
+    ['/fr/', null, 'fr'],
+    // Else the first of the site's languages the browser asks for.
+    ['/zurich', 'sv,pt-BR;q=0.9,en;q=0.8', 'pt'],
+    ['/guides/nowhere', 'nn-NO', 'nb'],
+    ['/design/x', 'es-MX', 'es'],
+    ['/nowhere', 'sv', 'en'],
+    ['/nowhere', null, 'en'],
+  ] as const)('at %s for a browser that asks for %s is in %s', (path, language, expected) => {
+    expect(notFoundLanguage(path, language)).toBe(expected);
   });
 });

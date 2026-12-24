@@ -10,7 +10,7 @@ import { SMART_APP_BANNER, smartAppBanner } from './src/lib/appStore';
 import { reportAuditPlace, type AuditPlacesEnvironment } from './src/lib/auditPlaces';
 import { builtPageResponse } from './src/lib/builtPage';
 import { documentContentSecurityPolicy } from './src/lib/contentSecurityPolicy';
-import { landingLanguageRedirect } from './src/lib/landingAddress';
+import { landingLanguageRedirect, notFoundLanguage } from './src/lib/landingAddress';
 import { guessLanguage } from './src/lib/languageGuess';
 import { legacyHostRedirect } from './src/lib/legacyHost';
 import { maintenanceJson } from './src/lib/maintenance';
@@ -54,6 +54,7 @@ function secureDocumentResponse(request: Request, response: Response): Response 
   // the iPhone app opens on the same place. Like the nonce, it is written into
   // each response, never into the render the requests share.
   const { pathname, search } = new URL(request.url);
+  const lost = lostVisitorLanguage(pathname, request);
   // HTMLRewriter leaves the ampersands of a value as they are.
   const bannerContent = smartAppBanner(new URL(`${pathname}${search}`, SITE_URL)).replaceAll('&', '&amp;');
   const banner = {
@@ -70,6 +71,8 @@ function secureDocumentResponse(request: Request, response: Response): Response 
     .on('link[rel="modulepreload"]', nonceHandler)
     .on('[data-guess-page]', guessed.languages)
     .on('[data-guess-seat]', guessed.seat)
+    .on('html[data-not-found]', lost.page)
+    .on('[data-not-found-in]', lost.text)
     .on(`meta[name="${SMART_APP_BANNER}"]`, banner)
     .transform(documentResponse);
 }
@@ -103,6 +106,29 @@ function guessedLanguage(request: Request) {
     seat: {
       element(element: Element) {
         if (element.getAttribute('data-guess-seat') === guess) element.removeAttribute('hidden');
+        else element.setAttribute('hidden', '');
+      },
+    },
+  };
+}
+
+/**
+ * The page for an address that leads nowhere holds its text in every language
+ * of the site (src/app/global-not-found.tsx): the visitor's is shown, the
+ * others hidden, and the page names it to a screen reader. Only attributes
+ * change here too.
+ */
+function lostVisitorLanguage(pathname: string, request: Request) {
+  const language = notFoundLanguage(pathname, request.headers.get('Accept-Language'));
+  return {
+    page: {
+      element(element: Element) {
+        element.setAttribute('lang', language);
+      },
+    },
+    text: {
+      element(element: Element) {
+        if (element.getAttribute('data-not-found-in') === language) element.removeAttribute('hidden');
         else element.setAttribute('hidden', '');
       },
     },
