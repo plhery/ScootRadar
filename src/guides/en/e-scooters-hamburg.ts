@@ -8,9 +8,9 @@ const guide: Guide = {
   title: 'E-scooters Hamburg 2026: Bolt, Dott, Lime, Voi, Ryde',
   description: 'E-scooters in Hamburg: Bolt, Dott, Lime, Ryde and Voi, what Voi costs, where you can’t end a ride, the fines and why the U-Bahn is off limits.',
   headline: 'E-scooters in Hamburg: apps, prices, where to park and what the hvv allows',
-  lede: 'To rent an e-scooter in Hamburg, use the Bolt, Dott, Lime, Ryde or Voi app: you need a smartphone but no driving licence, and the operators rent only to over-18s. Voi charges €0.30 a minute and nothing to unlock (as of December 2026), so ten minutes cost €3.00. Ride on the cycle path, never the pavement. At the Jungfernstieg, the Reeperbahn, the Elbphilharmonie and in the parks you can’t end a ride: use the bays nearby. No e-scooter may go on the U-Bahn.',
+  lede: 'To rent an e-scooter in Hamburg, use the Bolt, Dott, Lime, Ryde or Voi app: you need a smartphone but no driving licence, and the operators rent only to over-18s. Voi charges €0.30 a minute (as of December 2026), €3.00 for ten minutes, and the app shows the unlock fee before you ride. Ride on the cycle path, never the pavement. At the Jungfernstieg, the Reeperbahn, the Elbphilharmonie and in the parks you can’t end a ride: use the bays nearby. No e-scooter may go on the U-Bahn.',
   published: '2026-12-05',
-  updated: '2026-12-14',
+  updated: '2026-12-24',
   city: 'de:Hamburg',
   sections: [
     {
@@ -23,7 +23,7 @@ const guide: Guide = {
     {
       heading: 'What does an e-scooter cost in Hamburg?',
       blocks: [
-        'Voi’s published Hamburg tariff is **€0 to unlock and €0.30 a minute** (as of 5 December 2026): ten minutes cost €3.00, a quarter of an hour €4.50. Bolt advertises **from €0.15 a minute** plus a small unlock fee, but that is a from-price for all of Germany, and Bolt says the minute rate depends on the city. Bolt also sells passes and unlimited unlocks from €0.99 a month, and caps beginners at 15 km/h for their first five rides. For Dott, Lime and Ryde, check the price in the app before you unlock.',
+        'Voi’s Hamburg rate is **€0.30 a minute** (as of December 2026): €3.00 for ten minutes, €4.50 for a quarter of an hour. The app shows the unlock fee before you ride. Bolt advertises **from €0.15 a minute** plus a small unlock fee, but that is a from-price for all of Germany, and Bolt says the minute rate depends on the city. Bolt also sells passes and unlimited unlocks from €0.99 a month, and caps beginners at 15 km/h for their first five rides. For Dott, Lime and Ryde, check the price in the app before you unlock.',
         'Bad parking is what gets expensive. Under its contract with the city, an operator must pass a parking ticket on to you in full, and the city bills the operator €30 for moving a scooter and €100 for taking one away. Dott’s German terms let it charge up to €300 if you ignore its parking and locking instructions and it has to fetch the scooter, plus €50 for handling a fine it pays for you.',
       ],
     },
@@ -124,7 +124,7 @@ const guide: Guide = {
     },
     {
       question: 'How much does an e-scooter cost in Hamburg?',
-      answer: 'Voi charges €0.30 a minute and nothing to unlock, so ten minutes cost €3.00 (as of December 2026). Bolt advertises from €0.15 a minute plus an unlock fee, a from-price for all of Germany. For the others, check the price in the app before you unlock.',
+      answer: 'Voi charges €0.30 a minute, €3.00 for ten minutes (as of December 2026); the app shows the unlock fee before you ride. Bolt advertises from €0.15 a minute plus an unlock fee, a from-price for all of Germany. For the others, check the price in the app before you unlock.',
     },
     {
       question: 'Why won’t the app let me end my ride in Hamburg?',

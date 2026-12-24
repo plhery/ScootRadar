@@ -6,11 +6,11 @@ const guide: Guide = {
   topic: 'frankfurt',
   name: 'E-Scooter Frankfurt: Anbieter, Preise, Parken',
   title: 'E-Scooter Frankfurt 2026: Anbieter, Preise, Parkzonen',
-  description: 'E-Scooter Frankfurt: Bolt, Lime und Voi seit Juli 2026, Voi 0,27 € pro Minute ohne Entsperrgebühr, Parkzonen, Zeil, Mainbrücken, Messe und U-Bahn-Verbot.',
+  description: 'E-Scooter Frankfurt: Bolt, Lime und Voi seit Juli 2026, Voi für 0,27 € pro Minute, die Parkzonen, Zeil, Mainbrücken, Messe und U-Bahn-Verbot.',
   headline: 'E-Scooter Frankfurt: Anbieter, Preise, Parkzonen und Verbote',
-  lede: 'E-Scooter in Frankfurt leihst du seit dem 1. Juli 2026 nur noch bei Bolt, Lime und Voi, ohne Führerschein. Voi verlangt im Standardtarif 0,27 € pro Minute ohne Entsperrgebühr, zehn Minuten kosten also 2,70 € (Stand Dezember 2026); Bolt nennt für Deutschland ab 0,15 € pro Minute plus eine kleine Entsperrgebühr. In der Innenstadt, im Bahnhofsviertel, in Bockenheim, in Höchst und an der Berger Strasse beendest du die Fahrt nur auf einer markierten Abstellfläche, auf den Mainbrücken, in Fussgängerzonen und in Parks gar nicht. In U-Bahn und Strassenbahn sind E-Scooter seit Oktober 2024 verboten.',
+  lede: 'E-Scooter in Frankfurt leihst du seit dem 1. Juli 2026 nur noch bei Bolt, Lime und Voi, ohne Führerschein. Voi verlangt im Standardtarif 0,27 € pro Minute, für zehn Minuten also 2,70 € (Stand Dezember 2026), und die App zeigt die Entsperrgebühr, bevor du losfährst. Bolt nennt für Deutschland ab 0,15 € pro Minute plus eine kleine Entsperrgebühr. In der Innenstadt, im Bahnhofsviertel, in Bockenheim, in Höchst und an der Berger Strasse beendest du die Fahrt nur auf einer markierten Abstellfläche, auf den Mainbrücken, in Fussgängerzonen und in Parks gar nicht. In U-Bahn und Strassenbahn sind E-Scooter seit Oktober 2024 verboten.',
   published: '2026-10-13',
-  updated: '2026-12-06',
+  updated: '2026-12-24',
   city: 'de:Frankfurt',
   sections: [
     {
@@ -25,13 +25,13 @@ const guide: Guide = {
     {
       heading: 'Was kostet ein E-Scooter in Frankfurt?',
       blocks: [
-        'Du zahlst fürs Entsperren und pro Minute. Voi nennt seinen Frankfurter Standardtarif, Bolt einen Ab-Preis für ganz Deutschland, und Lime zeigt den Preis in der App.',
+        'Du zahlst fürs Entsperren und pro Minute. Voi nennt seinen Frankfurter Minutenpreis und zeigt die Entsperrgebühr in der App, bevor du losfährst, Bolt nennt einen Ab-Preis für ganz Deutschland, und Lime zeigt den Preis in der App.',
         {
           table: {
             caption: 'E-Scooter-Preise in Frankfurt (Standardtarif laut Voi und Bolt, Stand Dezember 2026)',
             head: ['Anbieter', 'Entsperren', 'Pro Minute', '10 Minuten', '20 Minuten'],
             rows: [
-              ['Voi', '0,00 €', '0,27 €', '2,70 €', '5,40 €'],
+              ['Voi', 'in der App', '0,27 €', '2,70 € plus Entsperren', '5,40 € plus Entsperren'],
               ['Bolt', 'kleine Gebühr, Betrag in der App', 'ab 0,15 € (für Deutschland)', 'in der App', 'in der App'],
             ],
           },
@@ -151,7 +151,7 @@ const guide: Guide = {
     },
     {
       question: 'Was kostet ein E-Scooter in Frankfurt pro Minute?',
-      answer: 'Bei Voi im Standardtarif 0,27 € pro Minute ohne Entsperrgebühr: zehn Minuten 2,70 €, zwanzig Minuten 5,40 € (Stand Dezember 2026). Bolt nennt für Deutschland ab 0,15 € pro Minute plus eine kleine Entsperrgebühr; seinen Frankfurter Preis zeigt, wie bei Lime, die App vor dem Entsperren.',
+      answer: 'Bei Voi im Standardtarif 0,27 € pro Minute: 2,70 € für zehn und 5,40 € für zwanzig Minuten (Stand Dezember 2026); die App zeigt die Entsperrgebühr, bevor du losfährst. Bolt nennt für Deutschland ab 0,15 € pro Minute plus eine kleine Entsperrgebühr; seinen Frankfurter Preis zeigt, wie bei Lime, die App vor dem Entsperren.',
     },
     {
       question: 'Wie viele E-Scooter gibt es in Frankfurt?',

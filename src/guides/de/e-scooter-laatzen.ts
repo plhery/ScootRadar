@@ -8,9 +8,9 @@ const guide: Guide = {
   title: 'E-Scooter Laatzen 2026: Bolt, Dott, Voi, Preise, Parken',
   description: 'E-Scooter in Laatzen: Bolt, Dott oder Voi, was zehn Minuten kosten, wo du am Leine-Center und an der Messe abstellst und warum keiner in die Stadtbahn darf.',
   headline: 'E-Scooter Laatzen: Bolt, Dott und Voi zwischen Leine-Center, Messebahnhof und Leinemasch',
-  lede: 'Einen E-Scooter in Laatzen leihst du ohne Führerschein, vor allem bei Bolt und Dott, laut ihren Bedingungen ab 18. Zehn Minuten kosten bei Voi 2,20 € und bei Dott 2,69 € (Stand 25. November 2026). Feste Parkflächen gibt es nicht: Du stellst am Gehwegrand ab, lässt Haltestellen, Eingänge und Rettungswege frei und beachtest die Verbotszonen der App. Im Park der Sinne fährst du nicht, und in Stadtbahn und Bus darf kein E-Scooter mit.',
+  lede: 'Einen E-Scooter in Laatzen leihst du ohne Führerschein, vor allem bei Bolt und Dott, laut ihren Bedingungen ab 18. Bei Dott kosten zehn Minuten 2,69 €; Voi verlangt wie Dott 0,22 € pro Minute, und die App zeigt die Entsperrgebühr, bevor du losfährst (Stand Dezember 2026). Feste Parkflächen gibt es nicht: Du stellst am Gehwegrand ab, lässt Haltestellen, Eingänge und Rettungswege frei und beachtest die Verbotszonen der App. Im Park der Sinne fährst du nicht, und in Stadtbahn und Bus darf kein E-Scooter mit.',
   published: '2026-11-24',
-  updated: '2026-12-14',
+  updated: '2026-12-24',
   city: 'de:Laatzen',
   sections: [
     {
@@ -26,16 +26,16 @@ const guide: Guide = {
       blocks: [
         {
           table: {
-            caption: 'E-Scooter-Preise in Laatzen im Standardtarif (Stand 25. November 2026)',
+            caption: 'E-Scooter-Preise in Laatzen im Standardtarif (Stand Dezember 2026)',
             head: ['Anbieter', 'Entsperren', 'Pro Minute', '10 Minuten', '20 Minuten'],
             rows: [
               ['Dott', '0,49 €', '0,22 €', '2,69 €', '4,89 €'],
-              ['Voi', '0,00 €', '0,22 €', '2,20 €', '4,40 €'],
+              ['Voi', 'in der App', '0,22 €', '2,20 € plus Entsperren', '4,40 € plus Entsperren'],
               ['Bolt, Lime, Ryde', 'in der App', 'in der App', 'in der App', 'in der App'],
             ],
           },
         },
-        'Eine halbe Stunde kostet bei Dott 7,09 €, bei Voi 6,60 €. Bolt wirbt deutschlandweit mit «ab 0,15 € pro Minute», je nach Standort, und mit einem Abo für unbegrenzte Freischaltungen ab 0,99 € im Monat (Stand November 2026). Verbindlich ist der Preis in der App.',
+        'Eine halbe Stunde kostet bei Dott 7,09 €, bei Voi 6,60 € plus Entsperren. Bolt wirbt deutschlandweit mit «ab 0,15 € pro Minute», je nach Standort, und mit einem Abo für unbegrenzte Freischaltungen ab 0,99 € im Monat (Stand November 2026). Verbindlich ist der Preis in der App.',
         'Teuer wird Falschparken: Dott kann laut seinen Bedingungen (23. September 2025) bis zu 300 € für die Rückholung verlangen, wenn du Park- und Sperranweisungen nicht befolgst. Ab 1. Dezember 2026 wird Bolt 15 € berechnen können, wenn der Scooter falsch steht und kein deutliches Foto vom Fahrtende vorliegt, und bis zu 100 € Abholgebühr ausserhalb des erlaubten Parkbereichs.',
       ],
     },
@@ -164,7 +164,7 @@ const guide: Guide = {
     },
     {
       question: 'Was kostet ein E-Scooter in Laatzen?',
-      answer: 'Im Standardtarif (Stand 25. November 2026) bei Dott 0,49 € plus 0,22 € pro Minute, zehn Minuten also 2,69 €, bei Voi 0,22 € pro Minute ohne Entsperrgebühr, also 2,20 €. Den Preis von Bolt, Lime und Ryde zeigt die App.',
+      answer: 'Im Standardtarif (Stand Dezember 2026) bei Dott 0,49 € plus 0,22 € pro Minute, zehn Minuten also 2,69 €, bei Voi ebenfalls 0,22 € pro Minute; die App zeigt die Entsperrgebühr, bevor du losfährst. Den Preis von Bolt, Lime und Ryde zeigt die App.',
     },
     {
       question: 'Wo darf ich in Laatzen einen Leih-Scooter abstellen?',

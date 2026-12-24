@@ -8,9 +8,9 @@ const guide: Guide = {
   title: 'E-Scooter Braunschweig 2026: Anbieter, Preise, Parken',
   description: 'E-Scooter Braunschweig: die vier Anbieter, was eine Fahrt kostet, Stationen in der Okerumflut, Fahren im Park und die Mitnahme in Bus und Tram.',
   headline: 'E-Scooter Braunschweig: Anbieter, Preise und warum du in der Innenstadt nur an Stationen parkst',
-  lede: 'E-Scooter in Braunschweig leihst du ohne Führerschein bei Bolt, Dott, Ryde oder Voi: App laden, Scooter auf der Karte suchen, QR-Code scannen, losfahren. Bolt, Dott und Ryde vermieten ab 18. Bei Voi kostet die Minute 0,22 € ohne Entsperrgebühr, zehn Minuten also 2,20 € (Stand November 2026); bei Bolt, Dott und Ryde zeigt die App den Preis vor dem Entsperren. Du fährst auf dem Radweg, nicht auf dem Gehweg und nicht durch die Fussgängerzone; auf den Wegen der städtischen Parks erlaubt die Parksatzung E-Scooter ausdrücklich, Fussgänger haben dort Vorrang. Innerhalb der Okerumflut stellst du den Scooter nur an markierten Stationen ab. Zusammengeklappt fährt dein eigener Scooter kostenlos in Bus und Tram mit.',
+  lede: 'E-Scooter in Braunschweig leihst du ohne Führerschein bei Bolt, Dott, Ryde oder Voi: App laden, Scooter auf der Karte suchen, QR-Code scannen, losfahren. Bolt, Dott und Ryde vermieten ab 18. Bei Voi kostet die Minute 0,22 €, zehn Minuten kommen also auf 2,20 € (Stand Dezember 2026), und die App zeigt die Entsperrgebühr, bevor du losfährst; auch bei Bolt, Dott und Ryde steht der Preis in der App. Du fährst auf dem Radweg, nicht auf dem Gehweg und nicht durch die Fussgängerzone; auf den Wegen der städtischen Parks erlaubt die Parksatzung E-Scooter ausdrücklich, Fussgänger haben dort Vorrang. Innerhalb der Okerumflut stellst du den Scooter nur an markierten Stationen ab. Zusammengeklappt fährt dein eigener Scooter kostenlos in Bus und Tram mit.',
   published: '2026-10-25',
-  updated: '2026-12-08',
+  updated: '2026-12-24',
   city: 'de:Braunschweig',
   sections: [
     {
@@ -25,13 +25,13 @@ const guide: Guide = {
     {
       heading: 'Was kostet ein E-Scooter in Braunschweig?',
       blocks: [
-        'Bei Voi kostet das Entsperren nichts und jede Minute 0,22 €: zehn Minuten kosten 2,20 €, eine Viertelstunde 3,30 €, 20 Minuten 4,40 € (Stand November 2026).',
+        'Bei Voi kostet jede Minute 0,22 €: 2,20 € für zehn Minuten, 3,30 € für eine Viertelstunde, 4,40 € für 20 Minuten (Stand Dezember 2026). Was das Entsperren dazu kostet, zeigt die App, bevor du losfährst.',
         {
           table: {
-            caption: 'Voi in Braunschweig laut offenen Daten (Stand November 2026)',
+            caption: 'Voi in Braunschweig laut offenen Daten (Stand Dezember 2026)',
             head: ['Anbieter', 'Entsperren', 'Pro Minute', '10 Minuten', '20 Minuten'],
             rows: [
-              ['Voi', '0,00 €', '0,22 €', '2,20 €', '4,40 €'],
+              ['Voi', 'in der App', '0,22 €', '2,20 € plus Entsperren', '4,40 € plus Entsperren'],
             ],
           },
         },
@@ -131,7 +131,7 @@ const guide: Guide = {
     },
     {
       question: 'Was kostet ein E-Scooter in Braunschweig?',
-      answer: 'Bei Voi 0,22 € pro Minute ohne Entsperrgebühr, zehn Minuten also 2,20 € und 20 Minuten 4,40 € (Stand November 2026). Bolt wirbt bundesweit mit «ab 0,15 €» pro Minute plus Freischaltgebühr, je nach Standort verschieden.',
+      answer: 'Bei Voi 0,22 € pro Minute, also 2,20 € für zehn und 4,40 € für 20 Minuten (Stand Dezember 2026); die App zeigt die Entsperrgebühr, bevor du losfährst. Bolt wirbt bundesweit mit «ab 0,15 €» pro Minute plus Freischaltgebühr, je nach Standort verschieden.',
     },
     {
       question: 'Wo stelle ich den E-Scooter am Hauptbahnhof ab?',

@@ -8,9 +8,9 @@ const guide: Guide = {
   title: 'E-scooters Jyväskylä 2026: Ryde, Voi, prices and rules',
   description: 'E-scooters in Jyväskylä: Ryde rides on in November 2026, Voi’s are off for the year. Prices, the 15 km/h night limit, slow zones, parking and the season.',
   headline: 'E-scooters in Jyväskylä: Voi and Ryde, the night rules, where to park and how long the season lasts',
-  lede: 'E-scooters in Jyväskylä are rented from Ryde and Voi, and every company needs the City’s micromobility licence. In November 2026 only Ryde’s are on the streets: the City had the scooters cleared by 2 November for street gritting, Ryde put its back on 5 November, and Voi’s won’t return this year, Keskisuomalainen reported. Voi’s published rate is no unlock fee and €0.27 a minute (as of November 2026), so ten minutes cost €2.70; Ryde’s app shows its price before you unlock. From 15 you ride on the cycle path or the road, never the pavement. There is no night ban, but the City requires the companies to slow their scooters to 15 km/h every night from 22:00 to 06:00, with a reaction test on weekend nights. The licence lets them run only while the ground is free of snow: at least to 15 October, then while the weather allows.',
+  lede: 'E-scooters in Jyväskylä are rented from Ryde and Voi, and every company needs the City’s micromobility licence. In November 2026 only Ryde’s are on the streets: the City had the scooters cleared by 2 November for street gritting, Ryde put its back on 5 November, and Voi’s won’t return this year, Keskisuomalainen reported. Voi’s published rate is €0.27 a minute (as of December 2026), €2.70 for ten minutes, and the app shows the unlock fee before you ride; Ryde’s app shows its price too. From 15 you ride on the cycle path or the road, never the pavement. There is no night ban, but the City requires the companies to slow their scooters to 15 km/h every night from 22:00 to 06:00, with a reaction test on weekend nights. The licence lets them run only while the ground is free of snow: at least to 15 October, then while the weather allows.',
   published: '2026-10-29',
-  updated: '2026-10-29',
+  updated: '2026-12-24',
   city: 'fi:Jyväskylä',
   sections: [
     {
@@ -35,7 +35,7 @@ const guide: Guide = {
     {
       heading: 'Electric scooter rental in Jyväskylä: what it costs',
       blocks: [
-        '**Voi** charges no unlock fee and €0.27 a minute (as of November 2026): ten minutes cost €2.70 and twenty €5.40. **Ryde** rounds each ride up to the next full minute, and taking a scooter outside its area can cost a penalty of up to €50 on top, under its Finnish terms, which set a minimum age of 15. New to hire scooters? See [how to rent an e-scooter](guide:how-to-rent).',
+        '**Voi** charges €0.27 a minute (as of December 2026): €2.70 for ten minutes and €5.40 for twenty. The app shows the unlock fee before you ride. **Ryde** rounds each ride up to the next full minute, and taking a scooter outside its area can cost a penalty of up to €50 on top, under its Finnish terms, which set a minimum age of 15. New to hire scooters? See [how to rent an e-scooter](guide:how-to-rent).',
         'Bad parking can cost more. The City can move a scooter parked against the licence terms, and it bills the company €50 for a short move or €70 to take it to storage; whether the company charges you is up to its terms.',
       ],
     },
@@ -154,7 +154,7 @@ const guide: Guide = {
     },
     {
       question: 'How much does an e-scooter cost in Jyväskylä?',
-      answer: 'At Voi, nothing to unlock and €0.27 a minute (as of November 2026), so ten minutes cost €2.70 and twenty €5.40. Ryde rounds each ride up to the next full minute.',
+      answer: 'At Voi €0.27 a minute (as of December 2026), €2.70 for ten minutes and €5.40 for twenty; the app shows the unlock fee before you ride. Ryde rounds each ride up to the next full minute.',
     },
     {
       question: 'Can you ride an e-scooter at night in Jyväskylä?',

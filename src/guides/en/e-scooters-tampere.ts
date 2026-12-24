@@ -6,11 +6,11 @@ const guide: Guide = {
   topic: 'tampere',
   name: 'E-scooters in Tampere, Finland',
   title: 'E-scooters Tampere 2026: Voi, Dott, Ryde, prices, winter',
-  description: 'E-scooters in Tampere: Voi costs €0.26 a minute (November 2026), Dott and Ryde, the season to 14 November, the night speed limit and parking in the centre.',
+  description: 'E-scooters in Tampere: Voi costs €0.26 a minute (December 2026), Dott and Ryde, the season to 14 November, the night speed limit and parking in the centre.',
   headline: 'E-scooters in Tampere: Voi, Dott and Ryde, the night rules, where to park and when the season ends',
-  lede: 'E-scooters in Tampere are rented from Voi, Dott and Ryde through their apps, the three companies the City lists. As of November 2026 Voi charges no unlock fee and €0.26 a minute, so 10 minutes cost €2.60; Dott’s and Ryde’s apps show their prices before you unlock. The City’s licence sets the season from 15 April to 14 November, so from 15 November to 14 April the scooters must be off the streets unless the City agrees in writing to more time. From 15 you ride on the cycle path or the road, never the pavement. There is no night ban, but on Wednesday to Saturday nights rental scooters slow to 15 km/h from 23:00 to 05:00, and in the centre you park in a marked bay.',
+  lede: 'E-scooters in Tampere are rented from Voi, Dott and Ryde through their apps, the three companies the City lists. As of December 2026 Voi charges €0.26 a minute, €2.60 for 10 minutes, and the app shows the unlock fee before you ride; Dott’s and Ryde’s apps show their prices too. The City’s licence sets the season from 15 April to 14 November, so from 15 November to 14 April the scooters must be off the streets unless the City agrees in writing to more time. From 15 you ride on the cycle path or the road, never the pavement. There is no night ban, but on Wednesday to Saturday nights rental scooters slow to 15 km/h from 23:00 to 05:00, and in the centre you park in a marked bay.',
   published: '2026-10-29',
-  updated: '2026-10-29',
+  updated: '2026-12-24',
   city: 'fi:Tampere',
   sections: [
     {
@@ -35,7 +35,7 @@ const guide: Guide = {
     {
       heading: 'Electric scooter rental in Tampere: what it costs',
       blocks: [
-        '**Voi** charges no unlock fee and €0.26 a minute (as of November 2026): 10 minutes cost €2.60 and 20 minutes €5.20.',
+        '**Voi** charges €0.26 a minute (as of December 2026): €2.60 for 10 minutes and €5.20 for 20. The app shows the unlock fee before you ride.',
         'Dott’s terms for Finland (last updated 23 September 2025) set its extra charges: up to €300 for recovering a scooter you parked or locked against its instructions, €50 for any breach of its terms, and a €50 admin fee if Dott pays a fine for you; fines and impounding costs are yours. Check Voi’s and Ryde’s fees and age limits in their apps. New to hire scooters? See [how to rent an e-scooter](guide:how-to-rent).',
       ],
     },

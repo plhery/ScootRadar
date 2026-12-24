@@ -6,11 +6,11 @@ const guide: Guide = {
   topic: 'turku',
   name: 'E-scooters in Turku, Finland',
   title: 'E-scooters Turku 2026: Voi, Ryde, prices, winter, night ban',
-  description: 'E-scooters in Turku: Voi costs €0.27 a minute (November 2026), Ryde, the winter break from 1 November, the weekend night ban and parking in the centre.',
+  description: 'E-scooters in Turku: Voi costs €0.27 a minute (December 2026), Ryde, the winter break from 1 November, the weekend night ban and parking in the centre.',
   headline: 'E-scooters in Turku: Voi and Ryde, the weekend night ban, where to park and when the season ends',
-  lede: 'E-scooters in Turku are rented from Voi and Ryde through their apps, and since 2026 every company needs the City’s micromobility licence. As of November 2026 Voi charges no unlock fee and €0.27 a minute, so 10 minutes cost €2.70; Ryde’s app shows its price before you unlock. The licence’s season runs from 1 April to 31 October, so from 1 November to 31 March the scooters must be off the streets unless the City agrees in writing to more time. No one may ride a rental scooter from 00:00 to 05:00 on Friday and Saturday nights. From 15 you ride on the cycle path or the road, never the pavement, and in the centre you park only in a marked bay.',
+  lede: 'E-scooters in Turku are rented from Voi and Ryde through their apps, and since 2026 every company needs the City’s micromobility licence. As of December 2026 Voi charges €0.27 a minute, €2.70 for 10 minutes, and the app shows the unlock fee before you ride; Ryde’s app shows its price too. The licence’s season runs from 1 April to 31 October, so from 1 November to 31 March the scooters must be off the streets unless the City agrees in writing to more time. No one may ride a rental scooter from 00:00 to 05:00 on Friday and Saturday nights. From 15 you ride on the cycle path or the road, never the pavement, and in the centre you park only in a marked bay.',
   published: '2026-10-29',
-  updated: '2026-10-29',
+  updated: '2026-12-24',
   city: 'fi:Turku',
   sections: [
     {
@@ -34,7 +34,7 @@ const guide: Guide = {
     {
       heading: 'Electric scooter rental in Turku: what it costs',
       blocks: [
-        '**Voi** charges no unlock fee and €0.27 a minute (as of November 2026): 10 minutes cost €2.70 and 20 minutes €5.40. **Ryde** rounds each ride up to the next full minute, and leaving a scooter outside its area can cost up to €50 on top, under its Finnish terms. New to hire scooters? See [how to rent an e-scooter](guide:how-to-rent).',
+        '**Voi** charges €0.27 a minute (as of December 2026): €2.70 for 10 minutes and €5.40 for 20. The app shows the unlock fee before you ride. **Ryde** rounds each ride up to the next full minute, and leaving a scooter outside its area can cost up to €50 on top, under its Finnish terms. New to hire scooters? See [how to rent an e-scooter](guide:how-to-rent).',
         'Bad parking can cost more. The licence lets the City move a wrongly parked scooter and bill the company; from March 2026 the fees are €20 for a short move or €40 to the depot, plus €25 in handling costs and €15 a week in storage, Yle reported on 24 February 2026. The company may pass this on to the rider who parked it.',
       ],
     },
@@ -149,7 +149,7 @@ const guide: Guide = {
     },
     {
       question: 'How much does an e-scooter cost in Turku?',
-      answer: 'At Voi, nothing to unlock and €0.27 a minute (as of November 2026), so 10 minutes cost €2.70 and 20 minutes €5.40. Ryde rounds each ride up to the next full minute.',
+      answer: 'At Voi €0.27 a minute (as of December 2026), €2.70 for 10 minutes and €5.40 for 20; the app shows the unlock fee before you ride. Ryde rounds each ride up to the next full minute.',
     },
     {
       question: 'Where can you park an e-scooter in central Turku?',

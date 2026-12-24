@@ -8,9 +8,9 @@ const guide: Guide = {
   title: 'E-scooters Hanover 2026: apps, prices, parking, ÜSTRA ban',
   description: 'E-scooters in Hanover: Bolt, Dott, Lime, Voi and Ryde, Voi at €0.22 a minute, the city-centre bays, the ÜSTRA ban and the cut to three operators.',
   headline: 'E-scooters in Hanover: five apps, city-centre bays and the ÜSTRA ban',
-  lede: 'To rent an e-scooter in Hanover, use the Bolt, Dott, Lime, Voi or Ryde app; you must be 18 but need no licence. Voi charges €0.22 a minute and nothing to unlock, so ten minutes cost €2.20 (as of 6 December 2026). In the city centre you end a ride on a marked bay, and never in a park. ÜSTRA has banned e-scooters from its trams and buses since April 2024, even folded, and a selection running until 11 January 2027 will leave at most three operators.',
+  lede: 'To rent an e-scooter in Hanover, use the Bolt, Dott, Lime, Voi or Ryde app; you must be 18 but need no licence. Voi and Dott both charge €0.22 a minute (as of December 2026). Dott adds €0.49 to unlock, so ten minutes cost €2.69; Voi’s app shows the unlock fee before you ride. In the city centre you end a ride on a marked bay, and never in a park. ÜSTRA has banned e-scooters from its trams and buses since April 2024, even folded, and a selection running until 11 January 2027 will leave at most three operators.',
   published: '2026-12-06',
-  updated: '2026-12-14',
+  updated: '2026-12-24',
   city: 'de:Hannover',
   sections: [
     {
@@ -25,10 +25,10 @@ const guide: Guide = {
       blocks: [
         {
           table: {
-            caption: 'E-scooter prices in Hanover (standard rates, as of 6 December 2026)',
+            caption: 'E-scooter prices in Hanover (standard rates, as of December 2026)',
             head: ['Operator', 'Unlock', 'Per minute', '10 minutes', '20 minutes'],
             rows: [
-              ['Voi', '€0.00', '€0.22', '€2.20', '€4.40'],
+              ['Voi', 'In the app', '€0.22', '€2.20 plus unlocking', '€4.40 plus unlocking'],
               ['Dott', '€0.49', '€0.22', '€2.69', '€4.89'],
               ['Bolt (all of Germany)', 'Small fee', 'From €0.15, varies by location', 'In the app', 'In the app'],
               ['Lime, Ryde', 'In the app', 'In the app', 'In the app', 'In the app'],
@@ -143,7 +143,7 @@ const guide: Guide = {
     },
     {
       question: 'How much does an e-scooter cost in Hanover?',
-      answer: 'Voi charges €0.22 a minute and nothing to unlock, so ten minutes cost €2.20; Dott charges €0.49 to unlock plus €0.22 a minute, €2.69 for ten minutes (as of 6 December 2026). Bolt, Lime and Ryde show their price in the app.',
+      answer: 'Dott charges €0.49 to unlock plus €0.22 a minute, €2.69 for ten minutes. Voi charges €0.22 a minute too, and its app shows the unlock fee before you ride (as of December 2026). Bolt, Lime and Ryde show their price in the app.',
     },
     {
       question: 'Can I take an e-scooter on ÜSTRA trams and buses?',

@@ -8,9 +8,9 @@ const guide: Guide = {
   title: 'E-Scooter Hamburg 2026: Anbieter, Preise, Parken, hvv',
   description: 'E-Scooter Hamburg: die fünf Anbieter, was Voi und Bolt kosten, wo du in City, HafenCity und an der Alster parkst und welcher Scooter in Bus und Bahn darf.',
   headline: 'E-Scooter Hamburg: Anbieter, Preise, Parkverbotszonen und was im hvv gilt',
-  lede: 'Einen E-Scooter in Hamburg leihst du in der App von Bolt, Dott (früher Tier), Lime, Ryde oder Voi, Voi auch in hvv switch: freien Scooter suchen, per QR-Code entsperren und ohne Führerschein losfahren; Bolt, Dott, Ryde und Voi vermieten ab 18. Voi verlangt 0,30 € pro Minute und nichts fürs Entsperren, zehn Minuten kosten also 3,00 € (Stand November 2026); bei den anderen zeigt die App den Preis, bevor du entsperrst. Du fährst auf dem Radweg, nie auf dem Gehweg. Am Jungfernstieg, am Hauptbahnhof, an der Elbphilharmonie und in Parks beendest du keine Fahrt; nimm die markierten oder digitalen Abstellflächen in der Nähe. In die U-Bahn darf kein E-Scooter.',
+  lede: 'Einen E-Scooter in Hamburg leihst du in der App von Bolt, Dott (früher Tier), Lime, Ryde oder Voi, Voi auch in hvv switch: freien Scooter suchen, per QR-Code entsperren und ohne Führerschein losfahren; Bolt, Dott, Ryde und Voi vermieten ab 18. Voi verlangt 0,30 € pro Minute, für zehn Minuten also 3,00 € (Stand Dezember 2026), und die App zeigt die Entsperrgebühr, bevor du losfährst; auch bei den anderen steht der Preis in der App. Du fährst auf dem Radweg, nie auf dem Gehweg. Am Jungfernstieg, am Hauptbahnhof, an der Elbphilharmonie und in Parks beendest du keine Fahrt; nimm die markierten oder digitalen Abstellflächen in der Nähe. In die U-Bahn darf kein E-Scooter.',
   published: '2026-10-24',
-  updated: '2026-12-14',
+  updated: '2026-12-24',
   city: 'de:Hamburg',
   sections: [
     {
@@ -27,15 +27,15 @@ const guide: Guide = {
       blocks: [
         {
           table: {
-            caption: 'E-Scooter-Preise in Hamburg (Stand November 2026)',
+            caption: 'E-Scooter-Preise in Hamburg (Voi: Stand Dezember 2026, Bolt: November 2026)',
             head: ['Anbieter', 'Entsperren', 'Pro Minute', '10 Minuten', 'Buchen in'],
             rows: [
-              ['Voi', '0,00 €', '0,30 €', '3,00 €', 'Voi-App, hvv switch'],
+              ['Voi', 'in der App', '0,30 €', '3,00 € plus Entsperren', 'Voi-App, hvv switch'],
               ['Bolt', 'kleine Gebühr', 'deutschlandweit ab 0,15 €', 'in der App', 'Bolt-App'],
             ],
           },
         },
-        'Bei Voi kostet eine Viertelstunde damit 4,50 €. Bolts 0,15 € sind ein Ab-Preis für ganz Deutschland; der Minutenpreis hängt laut Bolt vom Standort ab.',
+        'Bei Voi kommt eine Viertelstunde damit auf 4,50 €; was das Entsperren dazu kostet, zeigt die App, bevor du losfährst. Bolts 0,15 € sind ein Ab-Preis für ganz Deutschland; der Minutenpreis hängt laut Bolt vom Standort ab.',
         'Wer oft fährt, kann mit Pässen sparen: Bolt nennt Wochen- und Monatspässe und unbegrenztes Entsperren ab 0,99 € im Monat, Dott Pässe für einen Tag, eine Woche oder einen Monat (Stand November 2026).',
         'Teuer wird Falschparken. Ein Verwarnungsgeld der Stadt müssen die Anbieter laut ihrem Vertrag mit Hamburg voll an dich weitergeben. Lässt die Stadt einen Scooter umstellen oder abschleppen, zahlt der Anbieter 30 € oder 100 €; laut Verbraucherzentrale Hamburg verlangen die Anbieter das je nach Aufwand von dir zurück. Dott berechnet laut seinen Bedingungen (September 2025) bis zu 300 €, wenn du seine Park- und Sperranweisungen nicht befolgst und er den Scooter zurückholen muss.',
         'Den nächsten Scooter findest du auf der [Live-Karte von Hamburg](map:de:Hamburg).',
@@ -144,7 +144,7 @@ const guide: Guide = {
     },
     {
       question: 'Was kostet ein E-Scooter in Hamburg?',
-      answer: 'Bei Voi 0,30 € pro Minute ohne Entsperrgebühr, zehn Minuten also 3,00 €; Bolt nennt deutschlandweit ab 0,15 € pro Minute plus Entsperrgebühr (Stand November 2026). Teuer wird Falschparken: Ein Verwarnungsgeld der Stadt geben die Anbieter laut Vertrag voll an dich weiter.',
+      answer: 'Bei Voi 0,30 € pro Minute, für zehn Minuten also 3,00 € (Stand Dezember 2026); die App zeigt die Entsperrgebühr, bevor du losfährst. Bolt nennt deutschlandweit ab 0,15 € pro Minute plus Entsperrgebühr (Stand November 2026). Teuer wird Falschparken: Ein Verwarnungsgeld der Stadt geben die Anbieter laut Vertrag voll an dich weiter.',
     },
     {
       question: 'Wo darf ich in Hamburg einen E-Scooter abstellen?',

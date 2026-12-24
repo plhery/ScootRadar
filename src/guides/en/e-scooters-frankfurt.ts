@@ -8,9 +8,9 @@ const guide: Guide = {
   title: 'E-scooters Frankfurt 2026: apps, prices, parking, VGF ban',
   description: 'E-scooters in Frankfurt: Bolt, Lime and Voi since July 2026, Voi at €0.27 a minute, the 263 parking bays, the Zeil, the parks and the U-Bahn ban.',
   headline: 'E-scooters in Frankfurt: three apps, 263 parking bays and the U-Bahn ban',
-  lede: 'To rent an e-scooter in Frankfurt, use the Bolt, Lime or Voi app: since 1 July 2026 they are the only three the city allows. Voi charges €0.27 a minute and nothing to unlock (as of 5 December 2026), so ten minutes cost €2.70. In the city centre, the Bahnhofsviertel, Bockenheim, Höchst and along Berger Strasse you can end a ride only on a marked bay. The Zeil and the parks are off limits for riding, and VGF bans e-scooters from its U-Bahn trains and trams.',
+  lede: 'To rent an e-scooter in Frankfurt, use the Bolt, Lime or Voi app: since 1 July 2026 they are the only three the city allows. Voi charges €0.27 a minute (as of December 2026), €2.70 for ten minutes, and the app shows the unlock fee before you ride. In the city centre, the Bahnhofsviertel, Bockenheim, Höchst and along Berger Strasse you can end a ride only on a marked bay. The Zeil and the parks are off limits for riding, and VGF bans e-scooters from its U-Bahn trains and trams.',
   published: '2026-12-05',
-  updated: '2026-12-06',
+  updated: '2026-12-24',
   city: 'de:Frankfurt',
   sections: [
     {
@@ -25,10 +25,10 @@ const guide: Guide = {
       blocks: [
         {
           table: {
-            caption: 'E-scooter prices in Frankfurt (standard rates, as of 5 December 2026)',
+            caption: 'E-scooter prices in Frankfurt (standard rates, as of December 2026)',
             head: ['Operator', 'Unlock', 'Per minute', '10 minutes', '20 minutes'],
             rows: [
-              ['Voi', '€0.00', '€0.27', '€2.70', '€5.40'],
+              ['Voi', 'In the app', '€0.27', '€2.70 plus unlocking', '€5.40 plus unlocking'],
               ['Bolt (all of Germany)', 'Small fee', 'From €0.15, varies by location', 'In the app', 'In the app'],
               ['Lime', 'In the app', 'In the app', 'In the app', 'In the app'],
             ],
@@ -131,7 +131,7 @@ const guide: Guide = {
     },
     {
       question: 'How much does an e-scooter cost in Frankfurt?',
-      answer: 'Voi charges €0.27 a minute and nothing to unlock, so ten minutes cost €2.70 (as of 5 December 2026). Bolt advertises from €0.15 a minute plus an unlock fee, a from-price for all of Germany. Check Lime’s price in its app before you unlock.',
+      answer: 'Voi charges €0.27 a minute, €2.70 for ten minutes (as of December 2026); the app shows the unlock fee before you ride. Bolt advertises from €0.15 a minute plus an unlock fee, a from-price for all of Germany. Check Lime’s price in its app before you unlock.',
     },
     {
       question: 'Why won’t the app let me end my ride in Frankfurt?',

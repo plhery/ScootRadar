@@ -8,9 +8,9 @@ const guide: Guide = {
   title: 'E-Scooter Innsbruck 2026: Anbieter, Preise, Parken, Regeln',
   description: 'E-Scooter Innsbruck: Dott, Lime und Voi, was eine Fahrt kostet, die 34 Abstellflächen in der Sperrzone und was im Hofgarten, in Tram und Bus gilt.',
   headline: 'E-Scooter Innsbruck: Dott, Lime und Voi, Preise, die Sperrzone mit 34 Abstellflächen und die Regeln seit Mai 2026',
-  lede: 'Einen E-Scooter in Innsbruck leihst du im Dezember 2026 bei Dott, Lime oder Voi: App des Anbieters laden, Zahlungsmittel hinterlegen, Scooter per QR-Code entsperren. Voi verlangt 0,25 € pro Minute und nichts fürs Entsperren, zehn Minuten kosten also 2,50 € (Stand November 2026). In der Innenstadt und in Teilen von Wilten und Pradl beendest du die Fahrt seit September 2024 nur an einer gekennzeichneten Abstellfläche; im Juli 2024 nannte die Stadt 34. Gefahren wird wie mit dem Rad, nie auf dem Gehsteig, und laut Vereinbarung mit der Stadt fahren Leih-Scooter höchstens 20 km/h, in Fussgängerzonen, die für Räder offen sind, 8 km/h. Seit dem 1. Mai 2026 gelten in ganz Österreich eine Helmpflicht unter 16 und eine Grenze von 0,5 Promille.',
+  lede: 'Einen E-Scooter in Innsbruck leihst du im Dezember 2026 bei Dott, Lime oder Voi: App des Anbieters laden, Zahlungsmittel hinterlegen, Scooter per QR-Code entsperren. Voi verlangt 0,25 € pro Minute, für zehn Minuten also 2,50 € (Stand Dezember 2026), und die App zeigt die Entsperrgebühr, bevor du losfährst. In der Innenstadt und in Teilen von Wilten und Pradl beendest du die Fahrt seit September 2024 nur an einer gekennzeichneten Abstellfläche; im Juli 2024 nannte die Stadt 34. Gefahren wird wie mit dem Rad, nie auf dem Gehsteig, und laut Vereinbarung mit der Stadt fahren Leih-Scooter höchstens 20 km/h, in Fussgängerzonen, die für Räder offen sind, 8 km/h. Seit dem 1. Mai 2026 gelten in ganz Österreich eine Helmpflicht unter 16 und eine Grenze von 0,5 Promille.',
   published: '2026-10-28',
-  updated: '2026-12-22',
+  updated: '2026-12-24',
   city: 'at:Innsbruck',
   sections: [
     {
@@ -31,7 +31,7 @@ const guide: Guide = {
     {
       heading: 'Was kostet ein E-Scooter in Innsbruck?',
       blocks: [
-        'Voi verlangt in Innsbruck 0,25 € pro Minute und nichts fürs Entsperren; zehn Minuten kosten also 2,50 € (Stand November 2026). Bei Dott und Lime siehst du den Preis in der App vor dem Start; laut Dotts österreichischen Bedingungen (Stand 23. September 2025) kann zur Gebühr nach Fahrzeit eine Entsperrgebühr kommen.',
+        'Voi verlangt in Innsbruck 0,25 € pro Minute, für zehn Minuten also 2,50 € (Stand Dezember 2026); die App zeigt die Entsperrgebühr, bevor du losfährst. Bei Dott und Lime siehst du den Preis in der App vor dem Start; laut Dotts österreichischen Bedingungen (Stand 23. September 2025) kann zur Gebühr nach Fahrzeit eine Entsperrgebühr kommen.',
         'Teuer wird falsches Abstellen. Hältst du dich nicht an Dotts Abstellregeln, darf Dott laut seinen Bedingungen bis zu 300 € fürs Holen des Scooters verlangen; zahlt Dott eine Strafe für dich, kommen 50 € Bearbeitungsgebühr dazu.',
       ],
     },

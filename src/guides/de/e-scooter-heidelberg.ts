@@ -8,9 +8,9 @@ const guide: Guide = {
   title: 'E-Scooter Heidelberg 2026: Anbieter, Preise, Abstellflächen',
   description: 'E-Scooter Heidelberg: Dott, Voi oder Bolt mieten, was zehn Minuten kosten, wo du in der Altstadt abstellen darfst und was in Strassenbahn und Bergbahn gilt.',
   headline: 'E-Scooter Heidelberg: Anbieter, Preise, Abstellflächen und Verbotszonen von der Altstadt bis ins Neuenheimer Feld',
-  lede: 'Einen E-Scooter in Heidelberg leihst du in der App von Dott, Voi oder Bolt, den drei Anbietern mit einer Erlaubnis der Stadt bis März 2028: Die App zeigt freie Scooter auf einer Karte, du entsperrst per QR-Code und fährst ohne Führerschein; Dott und Bolt vermieten ab 18. Voi ist günstiger als Dott: Zehn Minuten kosten 2,50 € (0,25 € pro Minute, Entsperren gratis) statt 4,20 € (1 € plus 0,32 € pro Minute), Stand November 2026. In der Altstadt beendest du die Fahrt nur auf markierten Abstellflächen, auf der Neckarwiese bei Dott und Voi gar nicht. In Strassenbahn, Bus und Bergbahn nimmst du keinen Leih-Scooter mit.',
+  lede: 'Einen E-Scooter in Heidelberg leihst du in der App von Dott, Voi oder Bolt, den drei Anbietern mit einer Erlaubnis der Stadt bis März 2028: Die App zeigt freie Scooter auf einer Karte, du entsperrst per QR-Code und fährst ohne Führerschein; Dott und Bolt vermieten ab 18. Dott verlangt 1 € plus 0,32 € pro Minute, zehn Minuten kosten also 4,20 €; bei Voi sind es 0,25 € pro Minute, und die App zeigt die Entsperrgebühr, bevor du losfährst (Stand Dezember 2026). In der Altstadt beendest du die Fahrt nur auf markierten Abstellflächen, auf der Neckarwiese bei Dott und Voi gar nicht. In Strassenbahn, Bus und Bergbahn nimmst du keinen Leih-Scooter mit.',
   published: '2026-10-17',
-  updated: '2026-12-08',
+  updated: '2026-12-24',
   city: 'de:Heidelberg',
   sections: [
     {
@@ -26,15 +26,15 @@ const guide: Guide = {
       blocks: [
         {
           table: {
-            caption: 'E-Scooter-Preise in Heidelberg (Stand November 2026)',
+            caption: 'E-Scooter-Preise in Heidelberg (Stand Dezember 2026)',
             head: ['Anbieter', 'Entsperren', 'Pro Minute', '10 Minuten', '20 Minuten'],
             rows: [
-              ['Voi', '0,00 €', '0,25 €', '2,50 €', '5,00 €'],
+              ['Voi', 'in der App', '0,25 €', '2,50 € plus Entsperren', '5,00 € plus Entsperren'],
               ['Dott', '1,00 €', '0,32 €', '4,20 €', '7,40 €'],
             ],
           },
         },
-        'Voi ist bei jeder Fahrtlänge günstiger als Dott. Bolts Preis zeigt die App, bevor du entsperrst.',
+        'Die Minute ist bei Voi 7 Cent günstiger als bei Dott. Voi zeigt die Entsperrgebühr in der App, bevor du losfährst, Bolt seinen ganzen Preis.',
         'In Leimen kostet Zeus 1 € plus 0,25 € pro Minute, höchstens 45 € pro Fahrt (Stand November 2026).',
         'Günstiger ist **VRNnextbike**, das Leihrad im Verkehrsverbund Rhein-Neckar: 1 € pro 15 Minuten, höchstens 12 € in 24 Stunden. Im Monats-Abo für 10 € sind die ersten 30 Minuten jeder Fahrt inklusive (Stand November 2026). In Heidelberg gab es laut Stadt im März 2026 42 Stationen mit rund 360 Rädern. Der Vertrag mit nextbike läuft Ende Februar 2027 aus; die Stadt will das Leihrad ab März 2027 nahtlos weiterführen.',
       ],
@@ -137,7 +137,7 @@ const guide: Guide = {
     },
     {
       question: 'Was kostet ein E-Scooter in Heidelberg?',
-      answer: 'Bei Voi 0,25 € pro Minute ohne Entsperrgebühr, zehn Minuten also 2,50 €; bei Dott 1 € plus 0,32 € pro Minute, zehn Minuten 4,20 € (Stand November 2026). Voi ist damit günstiger; Bolts Preis zeigt die App.',
+      answer: 'Bei Dott 1 € plus 0,32 € pro Minute, zehn Minuten also 4,20 €; bei Voi 0,25 € pro Minute, und die App zeigt die Entsperrgebühr, bevor du losfährst (Stand Dezember 2026). Bolts Preis steht in der App.',
     },
     {
       question: 'Warum kann ich in der Altstadt die Fahrt nicht beenden?',

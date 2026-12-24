@@ -8,9 +8,9 @@ const guide: Guide = {
   title: 'E-Scooter Hannover 2026: Anbieter, Preise, Parken, ÜSTRA',
   description: 'E-Scooter Hannover: Voi 0,22 € pro Minute, Dott 0,49 € plus 0,22 €, die fünf Anbieter, Parken in der City, kein Scooter in der ÜSTRA und was der Rat neu regelt.',
   headline: 'E-Scooter Hannover: Anbieter, Preise, Parkzonen und was die neuen Regeln ändern',
-  lede: 'Einen E-Scooter in Hannover leihst du ab 18 und ohne Führerschein bei Bolt, Dott (früher Tier), Lime, Voi oder Ryde. Zehn Minuten kosten im Standardtarif bei Voi 2,20 € und bei Dott 2,69 € (Stand Dezember 2026); verbindlich ist bei allen der Preis in der App. In der Innenstadt parkst du auf markierten Abstellflächen, in Parks wie der Eilenriede und am Maschsee gar nicht. In Stadtbahnen und Bussen der ÜSTRA sind E-Scooter seit dem 1. April 2024 verboten, auch zusammengeklappt.',
+  lede: 'Einen E-Scooter in Hannover leihst du ab 18 und ohne Führerschein bei Bolt, Dott (früher Tier), Lime, Voi oder Ryde. Im Standardtarif kostet die Minute bei Voi und bei Dott 0,22 € (Stand Dezember 2026). Dott verlangt dazu 0,49 € fürs Entsperren, zehn Minuten kosten dort 2,69 €; Voi zeigt die Entsperrgebühr in der App, bevor du losfährst. In der Innenstadt parkst du auf markierten Abstellflächen, in Parks wie der Eilenriede und am Maschsee gar nicht. In Stadtbahnen und Bussen der ÜSTRA sind E-Scooter seit dem 1. April 2024 verboten, auch zusammengeklappt.',
   published: '2026-10-13',
-  updated: '2026-12-14',
+  updated: '2026-12-24',
   city: 'de:Hannover',
   sections: [
     {
@@ -30,13 +30,13 @@ const guide: Guide = {
             caption: 'E-Scooter-Preise in Hannover im Standardtarif (laut Voi, Dott und Bolt, Stand Dezember 2026)',
             head: ['Anbieter', 'Entsperren', 'Pro Minute', '10 Minuten', '20 Minuten'],
             rows: [
-              ['Voi', '0,00 €', '0,22 €', '2,20 €', '4,40 €'],
+              ['Voi', 'in der App', '0,22 €', '2,20 € plus Entsperren', '4,40 € plus Entsperren'],
               ['Dott', '0,49 €', '0,22 €', '2,69 €', '4,89 €'],
               ['Bolt', 'kleine Gebühr, Betrag in der App', 'ab 0,15 € (für Deutschland)', 'in der App', 'in der App'],
             ],
           },
         },
-        '**Welcher Anbieter ist am günstigsten?** Im Standardtarif ist Voi günstiger als Dott: Zehn Minuten kosten bei Voi 2,20 €, bei Dott 2,69 €, zwanzig Minuten 4,40 € und 4,89 €. Den Hannover-Preis von Bolt, Lime und Ryde zeigt die App. Wer oft fährt, spart bei Bolt mit einem Abo für unbegrenzte Freischaltungen ab 0,99 € im Monat oder mit Wochen- und Monatspässen (Preise für Deutschland).',
+        '**Welcher Anbieter ist am günstigsten?** Voi und Dott verlangen im Standardtarif gleich viel pro Minute, 0,22 €, also entscheidet das Entsperren: Dott nimmt dafür 0,49 €, bei Voi zeigt es dir die App, bevor du losfährst. Den Hannover-Preis von Bolt, Lime und Ryde zeigt die App. Wer oft fährt, spart bei Bolt mit einem Abo für unbegrenzte Freischaltungen ab 0,99 € im Monat oder mit Wochen- und Monatspässen (Preise für Deutschland).',
         'Die Anbieter ändern ihre Preise oft; verbindlich ist der Preis, den die App vor dem Entsperren zeigt.',
       ],
     },
@@ -169,7 +169,7 @@ const guide: Guide = {
     },
     {
       question: 'Was kostet ein E-Scooter in Hannover?',
-      answer: 'Im Standardtarif (Stand Dezember 2026) bei Voi 0,22 € pro Minute ohne Entsperrgebühr, zehn Minuten also 2,20 € und zwanzig 4,40 €, bei Dott 0,49 € plus 0,22 € pro Minute, also 2,69 € und 4,89 €. Bolt nennt für Deutschland ab 0,15 € pro Minute plus eine kleine Entsperrgebühr. Den Hannover-Preis von Bolt, Lime und Ryde zeigt die App.',
+      answer: 'Im Standardtarif (Stand Dezember 2026) bei Dott 0,49 € plus 0,22 € pro Minute, zehn Minuten also 2,69 € und zwanzig 4,89 €, bei Voi ebenfalls 0,22 € pro Minute; die App zeigt die Entsperrgebühr, bevor du losfährst. Bolt nennt für Deutschland ab 0,15 € pro Minute plus eine kleine Entsperrgebühr. Den Hannover-Preis von Bolt, Lime und Ryde zeigt die App.',
     },
     {
       question: 'Darf ich meinen E-Scooter in der ÜSTRA mitnehmen?',
