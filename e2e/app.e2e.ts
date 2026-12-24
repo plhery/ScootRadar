@@ -3517,9 +3517,8 @@ test.describe('on a desktop', () => {
     await expect(page.locator('.sheet-count')).toHaveCount(0);
     await expect(page.locator('.key-hints')).toHaveCount(0);
     await expect(bird).toHaveAttribute('title', 'Bird scooter');
+    // Zoomed in to 200 % a desktop has this layout too: of the keys Escape still closes the card.
     await page.keyboard.press('Escape');
-    await expect(page.locator('.sheet .dock-card')).toBeVisible();
-    await page.locator('.dock-card').getByRole('button', { name: 'Close scooter details' }).click();
     await expect(page.getByRole('button', { name: 'All providers, 3. Show all.' })).toBeVisible();
 
     await bird.click();

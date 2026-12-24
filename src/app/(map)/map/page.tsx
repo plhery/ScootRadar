@@ -1319,12 +1319,13 @@ export default function Home() {
             }
           : null;
 
-  // The keys listed in the corner of the desktop layout.
+  // The keys listed in the corner of the desktop layout. Of them the phone's has Escape: a desktop zoomed in to 200 %
+  // is laid out as a phone, with its keyboard.
   const handleShortcut = useEffectEvent((event: KeyboardEvent) => {
     // A sheet is a modal dialog: it closes itself with Escape and keeps the other keys from the map.
-    if (panelOpen || locationHelpOpen) return;
+    if (panelOpen || locationHelpOpen || unsupportedInfo) return;
     const shortcut = shortcutFor(event);
-    if (!shortcut) return;
+    if (!shortcut || (!desktop && shortcut !== 'close')) return;
     if (searchExpanded) {
       // The open search has the keyboard; Escape closes it wherever the focus is.
       if (shortcut === 'close') {
@@ -1356,11 +1357,10 @@ export default function Home() {
     }
   });
   useEffect(() => {
-    if (!desktop) return;
     const onKeyDown = (event: KeyboardEvent) => handleShortcut(event);
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [desktop]);
+  }, []);
 
   // A chip of the dock or a row of the desktop legend: the chosen mode's ticks, or with Both both types' together,
   // judged by the providers on in either (Desk [552]): alone or with all the others, or itself off in both, or on in

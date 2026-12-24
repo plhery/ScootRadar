@@ -11,6 +11,7 @@ import { I18nProvider } from '@/lib/i18n';
 import { COVERED_CITIES } from '@/lib/coveredCities';
 import { RECENT_PLACE_STORAGE_KEY, recentPlace } from '@/lib/places';
 import { formatClockTime } from '@/lib/uiText';
+import { UNSUPPORTED_AREAS } from '@/lib/unsupportedProviders';
 
 vi.mock('@/lib/analytics', () => ({ track: vi.fn() }));
 const track = vi.mocked(sendEvent);
@@ -2541,6 +2542,28 @@ it('on a desktop leaves the keys alone while typing and while a sheet is open', 
   expect(screen.queryByRole('dialog')).toBeNull();
 });
 
+it('on a desktop leaves the keys alone behind the sheet that says why an operator is greyed', async () => {
+  // jsdom has neither modal dialogs nor animations.
+  HTMLDialogElement.prototype.showModal = function showModal() { this.open = true; };
+  HTMLDialogElement.prototype.close = function close() { this.open = false; };
+  vi.stubGlobal('matchMedia', (query: string) => ({ matches: query === '(min-width: 900px) and (pointer: fine)' || query.includes('prefers-reduced-motion') }));
+  const [area] = UNSUPPORTED_AREAS;
+  viewport.bounds = area.bounds;
+  const { lat, lng } = { lat: (area.bounds.south + area.bounds.north) / 2, lng: (area.bounds.west + area.bounds.east) / 2 };
+  const there = response();
+  vi.stubGlobal('fetch', vi.fn(async () => Response.json({ ...there, vehicles: [{ ...there.vehicles[0], lat, lng }],
+    meta: { ...there.meta, unsupported: [area.provider] } })));
+  mount();
+  await act(async () => vi.advanceTimersByTimeAsync(180));
+  fireEvent.click(document.querySelector('.legend-unsupported')!);
+  const sheet = screen.getByRole('dialog');
+  await press('/');
+  await press('+');
+  expect(sheet).toBeVisible();
+  expect(screen.getByTestId('search')).toHaveTextContent('closed');
+  expect(screen.getByTestId('zoom-steps')).toHaveTextContent('0:1');
+});
+
 it('on a phone moves the focus into the card that opens in the dock, and back to its marker when it closes', async () => {
   vi.stubGlobal('fetch', vi.fn(async () => Response.json(response())));
   mount();
@@ -2567,7 +2590,7 @@ it('on a phone moves the focus into the card that opens in the dock, and back to
   expect(bay).toHaveFocus();
 });
 
-it('on a phone keeps the card in the dock, the chips, and no keys', async () => {
+it('on a phone keeps the card in the dock, the chips, and of the keys Escape alone', async () => {
   vi.stubGlobal('fetch', vi.fn(async () => Response.json(response())));
   const getCurrentPosition = stubGeolocation(position);
   mount();
@@ -2582,7 +2605,6 @@ it('on a phone keeps the card in the dock, the chips, and no keys', async () => 
   expect(document.querySelector('.sheet .dock-card')).not.toBeNull();
   expect(dockCount()).toBeNull();
 
-  await press('Escape');
   await press('l');
   await press('+');
   await press('/');
@@ -2590,6 +2612,10 @@ it('on a phone keeps the card in the dock, the chips, and no keys', async () => 
   expect(getCurrentPosition).not.toHaveBeenCalled();
   expect(screen.getByTestId('zoom-steps')).toHaveTextContent('0:1');
   expect(screen.getByTestId('search')).toHaveTextContent('closed');
+  // A desktop zoomed in to 200 % has this layout too, and its keyboard.
+  await press('Escape');
+  expect(document.querySelector('.sheet .dock-card')).toBeNull();
+  expect(dockCount()).toHaveTextContent(/^1\s*scooter on this map$/);
 });
 
 it('ends the walk when only a known neighbour stands faded', async () => {
