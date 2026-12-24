@@ -5,7 +5,11 @@ import { isElectricScooter, type GbfsVehicleType } from './scooterTypes';
 
 export const PARKING_MIN_ZOOM = 16;
 export { PARKING_MAX_AGE_MS } from './dataFreshness';
-export interface ParkingSnapshot { locations: ParkingLocation[]; observedAt: number; stale: boolean }
+export interface ParkingSnapshot {
+  locations: ParkingLocation[]; observedAt: number; stale: boolean;
+  /** Until when a list read less often than the vehicles stands: RideMovi's, once a day (ridemoviRules.ts). */
+  until?: number;
+}
 interface Station {
   station_id: string; name?: unknown; lat?: number; lon?: number;
   is_virtual_station?: boolean; station_area?: unknown; parking_type?: string;
@@ -136,7 +140,7 @@ function hasRoomFor(capacity: Record<string, number> | Capacity[] | undefined, t
   return Array.isArray(capacity) ? capacity.some(group => group?.vehicle_type_ids?.includes(type) && (group.count ?? 0) > 0)
     : (capacity[type] ?? 0) > 0;
 }
-function stationName(name: unknown, fallback: string, language: string): string {
+export function stationName(name: unknown, fallback: string, language: string): string {
   if (typeof name === 'string' && name.trim()) return name.trim().replaceAll('_', ' ').slice(0, 200);
   if (Array.isArray(name)) {
     const localized = name.find(x => x?.language === language) ?? name.find(x => typeof x?.text === 'string');

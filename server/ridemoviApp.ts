@@ -9,6 +9,7 @@ import type { Vehicle } from '../src/lib/types';
 import type { BikeType } from '../src/lib/vehicleKinds';
 import type { BirdSweepScope } from './birdApp';
 import { reportError, reportLoginNeeded, type LoginCause } from './errorReporting';
+import { parseRidemoviRules, RidemoviRulesStore, type RidemoviRules } from './ridemoviRules';
 import { heldSquare, sweepNearestArea, type NearestMap, type NearestSweep, type Ring, type SweepLimits } from './nearestSweep';
 import { SweepCheckpoints } from './sweepCheckpoints';
 import { currentCollection, Pacer, SweepProgress } from './sweeps';
@@ -16,7 +17,10 @@ import { currentCollection, Pacer, SweepProgress } from './sweeps';
 const ORIGIN = 'https://api.ridemoviapp.com';
 // Scooters, e-bikes and pedal bikes, in one list: on 30 November 2026 the map took the three together, and at Parma's centre
 // listed 13 scooters, 9 e-bikes and 6 pedal bikes in one reply of 28. Until then it asked for scooters alone (`escooter`).
-const PATH = '/bike/nearby?ridingStatus=0&vehicleType=escooter%2Cebike%2Cbike&areaLimit=1';
+// The limit is of the areas and parking places it lists beside them: one of each, but in a town's daily read (ridemoviRules.ts).
+const mapPath = (areaLimit: number) => `/bike/nearby?ridingStatus=0&vehicleType=escooter%2Cebike%2Cbike&areaLimit=${areaLimit}`;
+// A reply of 30 vehicles is 23 KB. Köln's with its 985 areas was 1.07 MB on 24 December 2026.
+const MAX_REPLY_BYTES = 2 * 1024 * 1024, MAX_AREAS_REPLY_BYTES = 4 * 1024 * 1024;
 /**
  * RideMovi's `bikeType`s, each a scooter (none) or a bike (docs/bikes-beta.md): Ninebot's SN1 and Okai's SO1 scooters,
  * the E1 e-bike and the pedal bike `25`, whose battery figure is its lock's and whose range is 0. A type not listed
@@ -125,7 +129,7 @@ export function parseRidemoviReply(payload: unknown, lat: number, lng: number) {
   return { scooters, completeM: Math.max(0, reach * 0.99 - 5) };
 }
 
-async function jsonBody(response: Response): Promise<unknown> {
+async function jsonBody(response: Response, maxBytes: number): Promise<unknown> {
   const reader = response.body?.getReader();
   if (!reader) throw new Error('RideMovi returned an empty response');
   const chunks: Uint8Array[] = [];
@@ -135,7 +139,7 @@ async function jsonBody(response: Response): Promise<unknown> {
       const { done, value } = await reader.read();
       if (done) break;
       size += value.byteLength;
-      if (size > 2 * 1024 * 1024) throw new Error();
+      if (size > maxBytes) throw new Error();
       chunks.push(value);
     }
   } catch {
@@ -201,7 +205,11 @@ export class RidemoviClient {
     this.onLoginNeeded({ reason: 'TokenRefused', phrase: `its token was refused (${answer}); log in again` });
   }
 
-  async nearest(lat: number, lng: number) {
+  /**
+   * The map around a point. With a limit of areas, also what it says of the town's rules: none when their lists cannot be
+   * read, which is told and costs the sweep no vehicle.
+   */
+  async nearest(lat: number, lng: number, areaLimit = 1): Promise<ReturnType<typeof parseRidemoviReply> & { rules?: RidemoviRules }> {
     if (!finite(lat) || !finite(lng) ||
       Math.abs(lat) > 85 || Math.abs(lng) > 180) throw new Error('Invalid RideMovi map location');
     if (this.now() < this.blockedUntil) throw new Error('RideMovi requests are temporarily held');
@@ -213,7 +221,7 @@ export class RidemoviClient {
     ridemoviMapRequests.status++;
     let response: Response;
     try {
-      response = await this.fetch(ORIGIN + PATH, { redirect: 'error', signal: AbortSignal.timeout(this.timeoutMs),
+      response = await this.fetch(ORIGIN + mapPath(areaLimit), { redirect: 'error', signal: AbortSignal.timeout(this.timeoutMs),
         headers: { Authorization: `Bearer ${token}`, AppVersion: '5.2.0', Accept: 'application/json',
           'X-Vivi-Latitude': String(lat), 'X-Vivi-Longitude': String(lng) } });
     } catch {
@@ -230,13 +238,17 @@ export class RidemoviClient {
       this.blockedUntil = this.now() + Math.max(minimum, Math.min(3_600_000, delay || minimum));
       throw new Error(`RideMovi map HTTP ${response.status}`);
     }
-    const payload = await jsonBody(response);
+    const payload = await jsonBody(response, areaLimit > 1 ? MAX_AREAS_REPLY_BYTES : MAX_REPLY_BYTES);
     if (object(payload)?.code === 15000) {
       this.reject(token, 'code 15000');
       throw new Error('RideMovi session needs a new operator login');
     }
-    try { return parseRidemoviReply(payload, lat, lng); }
+    let map: ReturnType<typeof parseRidemoviReply>;
+    try { map = parseRidemoviReply(payload, lat, lng); }
     catch (error) { this.blockedUntil = this.now() + RETRY_MS; throw error; }
+    if (areaLimit <= 1) return map;
+    try { return { ...map, rules: parseRidemoviRules(payload, lat, lng) }; }
+    catch (error) { reportError('ridemovi_rules_unread', error); return map; }
   }
 }
 
@@ -277,17 +289,25 @@ export class RidemoviSweepCheckpoints extends SweepCheckpoints<RidemoviScooter> 
  * as old as its start, and 27 of 106 in the 48 hours before took longer (Köln's all 12, up to 49 minutes):
  * once one ended its every scooter stood faded, and a town watched through it would have read "expired" (week
  * review of 24 November 2026, C1).
+ *
+ * Given the towns' rules, the cache's, a sweep from its start on gathers its town's no-riding and no-parking areas and
+ * parking places once a day, in the replies it asks for anyway (ridemoviRules.ts).
  */
 export async function collectRidemoviArea(system: RegionalScooterSystem, previous: readonly Position[],
-  api: Pick<RidemoviClient, 'nearest'>, limits = LIMITS, checkpoints?: RidemoviSweepCheckpoints): Promise<SourceVehicles> {
+  api: Pick<RidemoviClient, 'nearest'>, limits = LIMITS, checkpoints?: RidemoviSweepCheckpoints,
+  rules?: RidemoviRulesStore): Promise<SourceVehicles> {
   const rings = system.ridemoviAppArea ? AREAS.get(system.ridemoviAppArea) : undefined;
   if (!rings || system.provider !== 'ridemovi') throw new Error('Not a RideMovi app map area');
   const scope = currentCollection() as BirdSweepScope | undefined;
   // When the last reply came, and each scooter's (readAt): when the sweep ends, those of its last 15 minutes show live,
   // the others faded.
   let lastReadAt: number | undefined;
+  const resume = await checkpoints?.resumable(system.id, limits);
+  // One that goes on from a checkpoint has not the areas of the replies before it: the next sweep reads them.
+  const gathered = resume ? undefined : await rules?.begin(system.id);
   const reading = { nearest: async (lat: number, lng: number) => {
-    const reply = await api.nearest(lat, lng);
+    const reply = gathered ? await api.nearest(lat, lng, gathered.limit(lat, lng)) : await api.nearest(lat, lng);
+    gathered?.add(lat, lng, reply.rules);
     const readAt = Date.now();
     lastReadAt = readAt;
     return { ...reply, scooters: reply.scooters.map(scooter => ({ ...scooter, readAt })) };
@@ -307,7 +327,6 @@ export async function collectRidemoviArea(system: RegionalScooterSystem, previou
   };
   const found = new Map<string, RidemoviScooter>();
   const progress = new SweepProgress(() => published(found.values()));
-  const resume = await checkpoints?.resumable(system.id, limits);
   if (resume) {
     // The map shows at once what the stopped sweep had found, and where, each scooter as old as its read, or as that
     // sweep's start in a checkpoint saved without read times.
@@ -335,6 +354,7 @@ export async function collectRidemoviArea(system: RegionalScooterSystem, previou
   console.log(JSON.stringify({ event: 'ridemovi_sweep', system: system.id, scooters: sweep.scooters.length - bikes, bikes,
     requests: sweep.requests, planned: sweep.planned, piles: sweep.piles,
     ...resume ? { resumed: true, resumedRequests: resume.requests } : {}, seconds: Math.round((Date.now() - sweep.startedAt) / 1000) }));
+  if (gathered) await rules!.finish(system, gathered);
   return { observedAt: sweep.startedAt, stale: false, vehicles: published(sweep.scooters) };
 }
 
@@ -343,14 +363,16 @@ export const collectRidemoviRegion = (system: RegionalScooterSystem) => collectR
 const client = new RidemoviClient({ startHoldMs: RIDEMOVI_START_HOLD_MS });
 /** The cache's sweeps' checkpoints, read once its client's start hold is over. Scripts' sweeps keep none. */
 const sweepCheckpoints = new RidemoviSweepCheckpoints({ startHoldMs: RIDEMOVI_START_HOLD_MS });
+/** The towns' no-riding and no-parking areas and parking places, as the cache's sweeps read them. */
+export const ridemoviRules = new RidemoviRulesStore();
 /** Each town's sweep is planned from the positions the cache last published for it, and resumed after a deploy. */
 export function withRidemoviAppCollectors(feeds: CollectableScooterFeed[], systems: readonly RegionalScooterSystem[],
   previous: (feedId: string) => readonly Position[] | undefined, api: Pick<RidemoviClient, 'nearest'> = client,
-  checkpoints = sweepCheckpoints) {
+  checkpoints = sweepCheckpoints, rules = ridemoviRules) {
   const regions = new Map(systems.filter(system => system.ridemoviAppArea).map(system => [system.id, system]));
   return feeds.map(feed => {
     const system = regions.get(feed.id.slice(feed.id.indexOf(':') + 1));
-    return system ? { ...feed, watchMs: 2 * 60_000, paced: true,
-      collect: () => collectRidemoviArea(system, previous(feed.id) ?? [], api, undefined, checkpoints) } : feed;
+    return system ? { ...feed, watchMs: 2 * 60_000, paced: true, zoneSource: { read: () => rules.zones(system.id) },
+      collect: () => collectRidemoviArea(system, previous(feed.id) ?? [], api, undefined, checkpoints, rules) } : feed;
   });
 }

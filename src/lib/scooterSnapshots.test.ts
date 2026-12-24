@@ -396,6 +396,18 @@ it('expects no parking from an app map, which collects none', () => {
   expect(querySnapshot(snapshot([beside, binbin]), query, 16, now).meta.parkingStatus).toBe('fresh');
 });
 
+it('shows the parking places RideMovi lists for as long as its daily read stands, and misses none where it lists none', () => {
+  const location = { id: 'ridemovi_it_lecce:81', name: 'Parking 81', provider: 'ridemovi', lat: 45.75, lng: 4.85, mandatory: true };
+  const ridemovi = feed({ id: 'italy:ridemovi_it_lecce', source: 'italy', provider: 'ridemovi', vehicles: [{ ...vehicle('one'), provider: 'ridemovi' }],
+    parking: { locations: [location], observedAt: now - 20 * 3600_000, stale: false, until: now + 3600_000 } });
+  const answer = querySnapshot(snapshot([ridemovi]), query, 16, now);
+  expect([answer.parking, answer.meta.parkingStatus]).toEqual([[location], 'fresh']);
+  const at = now + 3600_001;
+  const later = querySnapshot(snapshot([{ ...ridemovi, observedAt: at, attemptedAt: at, collectedAt: at }]), query, 16, at);
+  expect([later.parking, later.meta.parkingStatus]).toEqual([[], 'skipped']);
+  expect(querySnapshot(snapshot([{ ...ridemovi, parking: undefined }]), query, 16, now).meta.parkingStatus).toBe('skipped');
+});
+
 it('misses no parking of a feed whose operator lists nothing', () => {
   // Dott's Düsseldorf, a region it has paused: skipped, its parking is never collected (collectFeed.ts).
   const dott = feed({ id: 'germany:dott_de_dusseldorf', source: 'germany', vehicles: [], skipped: true });

@@ -11,13 +11,17 @@ export interface GbfsZoneSource {
   authenticated?: boolean;
 }
 
-/** A GBFS feed's documents, or GCOO's area file, which has its American towns' zones (gcooZones.ts). */
-export type ZoneSource = GbfsZoneSource | GcooZoneSource;
+/** Zones the cache has from the feed's own collections, as RideMovi's (server/ridemoviRules.ts): it fails until they are read. */
+export interface CollectedZoneSource { read: () => Promise<StoredZone[]> }
+
+/** A GBFS feed's documents, GCOO's area file, which has its American towns' zones (gcooZones.ts), or what the cache collected. */
+export type ZoneSource = GbfsZoneSource | GcooZoneSource | CollectedZoneSource;
 
 const normalized = new Map<string, { types: ZoneTypesFeed; zones: ZonesFeed; until: number; result: StoredZone[] }>();
 
 /** The zones of one feed, from documents kept for an hour: none when it publishes none, or no scooter type. */
 export async function fetchFeedZones(feedId: string, provider: string, source: ZoneSource): Promise<StoredZone[]> {
+  if ('read' in source) return source.read();
   if ('gcooAreasUrl' in source) return fetchGcooZones(feedId, provider, source);
   const options = { authenticated: source.authenticated, revalidate: 3600 };
   const discovery = await fetchJson<Parameters<typeof discoveryFeedEntries>[0]>(source.discoveryUrl,

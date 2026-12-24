@@ -194,6 +194,20 @@ describe('RideMovi private session and transport', () => {
     expect(init?.signal).toBeInstanceOf(AbortSignal);
   });
 
+  it('reads the areas and parking places around a point when asked for, and the vehicles alone when their lists are gone', async () => {
+    const lists = { nearbyNoRidingAreas: [], nearbyNoParkingAreas: [], nearbyParking: [] };
+    const { client, fetcher, advance } = await harness(vi.fn<typeof fetch>().mockResolvedValueOnce(Response.json({ code: 1000, data: { ...reply().data, ...lists } }))
+      .mockResolvedValueOnce(Response.json(reply())).mockResolvedValueOnce(new Response('x'.repeat(4 * 1024 * 1024 + 1))));
+    expect((await client.nearest(lat, lng, 1000)).rules).toEqual({ areas: [], spots: [], spotsReachM: 2_000 });
+    expect(fetcher.mock.calls[0][0]).toContain('&areaLimit=1000');
+    advance(60_000);
+    const without = await client.nearest(lat, lng, 1000);
+    expect(without.scooters).toHaveLength(1);
+    expect(without.rules).toBeUndefined();
+    advance(60_000);
+    await expect(client.nearest(lat, lng, 1000)).rejects.toThrow('size limit');
+  });
+
   it('never sends a request with a missing, malformed or world-readable session', async () => {
     const { client, fetcher, sessionPath } = await harness();
     await chmod(sessionPath, 0o644);
@@ -321,7 +335,8 @@ describe('RideMovi collector registration', () => {
     const feed = withRidemoviAppCollectors(independentCollectableFeeds(), towns, () => [])
       .find(feed => feed.id.endsWith(`:${id}`));
     expect(feed).toMatchObject({ provider: 'ridemovi', paced: true, watchMs: 2 * 60_000 });
-    expect(feed?.zoneSource).toBeUndefined();
+    // Its areas come from its sweeps (ridemoviRules.test.ts).
+    expect(feed?.zoneSource).toHaveProperty('read');
   });
 
   it('publishes only scooters in the reviewed area and never converts a failed sweep to an empty success', async () => {

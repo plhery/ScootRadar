@@ -693,6 +693,9 @@ opens directions. The operator app remains the final check for ending a ride.
   (`parkingZones` in the catalogs): 2,565 in its 16 towns. A zone within one that
   forbids ending a ride is left out, and so is one with a speed limit. That
   evening 9 in 10 of Hoppy's scooters stood within 30 m of a spot.
+- RideMovi's map lists parking places in eight towns of Germany, Greece and
+  Italy, read once a day with its areas (below): those in a no-parking area are
+  where a ride must end there.
 - Static station/rule metadata is cached for an hour; return status is refreshed
   with each scooter collection. A parking failure does not fail scooter collection.
   The API marks retained parking stale and stops exposing it after five minutes.
@@ -742,6 +745,10 @@ Hopp's towns and the regional GBFS systems publish in `geofencing_zones`:
   whose box it reaches into whose centre is nearest, so that a zone in both
   Virginia boxes is drawn once (see the
   [coverage audit](docs/american-scooter-feeds.md#gcoo) for the counts).
+- RideMovi publishes no GBFS feed either. Since 24 December 2026 its no-riding
+  and no-parking areas come from its rider map, in the replies that list its
+  scooters, once a day (see
+  [Areas and parking places](docs/ridemovi-app-map.md#areas-and-parking-places)).
 
 Streets where a city or its police forbids riding, in `data/rule-zones.json`,
 are drawn as no riding's zones are, from zoom 14 whether the layer is on or

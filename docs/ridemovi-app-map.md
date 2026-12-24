@@ -65,7 +65,8 @@ Until 30 November 2026 the cache asked for `escooter` alone. Successful envelope
 
 The endpoint returns at most **30 nearest scooters**, none farther than
 **2 km**. Changing `areaLimit` from 1 through 100 to 1000 left those scooters
-unchanged: that parameter controls parking/restriction arrays. On 5 November
+unchanged: that parameter controls the lists of areas and parking places
+([below](#areas-and-parking-places)). On 5 November
 2026 a scooter 1,990 m from the point asked was listed and at 2,010 m it was
 not. A point with no scooter within 2 km gets code `1000`,
 `showNearbyBikes: false` and an empty `nearbyBikes`, as a point far outside
@@ -144,6 +145,57 @@ valid coordinates, and an ascending distance consistent with its position. Batte
 percent; range is `estimatedTravelDistanceInKM`, converted to metres.
 Unavailable or implausible battery/range stays unknown. QR numbers, lock ids,
 battery hardware identifiers and account data are not published.
+
+## Areas and parking places
+
+Beside the vehicles, a reply lists what surrounds its point: `nearbyNoRidingAreas`,
+`nearbyNoParkingAreas`, `nearbyLowSpeedAreas` and `nearbyParking`. The first three
+follow `areaLimit`. With 1000, a reply holds every area whose middle is within
+10 km, in no reliable order: 985 around Köln's centre on 24 December 2026, in
+1.07 MB. `nearbyParking` holds the 30 nearest places at most, whatever the limit.
+
+Since 24 December 2026 the cache reads them once a day for each town, in the
+replies its sweep asks for anyway (`server/ridemoviRules.ts`): a point more than
+5 km from the ones before it asks with `areaLimit=1000`, the others with 30, and
+the day's other sweeps with 1 as before. It keeps them beside the snapshot, in
+`ridemovi-rules.json`, through a deploy, for at most three days. A sweep resumed
+after a deploy reads none, and one with a reply whose lists are missing leaves
+the last ones, with an event in Sentry (`ridemovi_rules_unread`).
+
+- **Areas:** each has a `fence`, a polygon of [lng, lat] points with its holes,
+  and a `vehicleType`. Those for `ALL` or for scooters are drawn in the
+  [ride and parking zones](../DATA_SOURCES.md#ride-and-parking-zones): the
+  no-riding ones as no riding, the no-parking ones as no parking. Ten of Lecce's
+  are for `ebike` alone and left out, as is one switched off (`disabled`).
+  They were compared with the places they lie on, on 24 December 2026: Lecce's
+  no-riding areas are its cemetery, hospital, park and castle, its no-parking
+  ones the old town and the university; Köln's no-parking areas its Altstadt,
+  the Rhine's banks and its parks; Wuppertal's its parks and rail trail;
+  Thessaloniki's the whole municipality, where a ride ends at a parking place.
+- **Slow areas** are left out: Piacenza lists two and Parma one, each with an empty
+  `speed`, and empty `startTime` and `endTime`.
+- **Parking places** (id, name, position) are shown as the other operators' are,
+  from zoom 16. One in a no-parking area is where a ride must end there. On 24
+  December 2026, 70 of the 90 scooters around Thessaloniki's centre stood within
+  30 m of one, 48 of 49 in Alghero and 46 of 46 in Imperia. A place a sweep does
+  not list goes only if a reply reached there, as each lists 30 at most.
+
+On 24 December 2026, around each town's centre:
+
+| Town | No riding | No parking | Parking places |
+| --- | ---: | ---: | --- |
+| Köln | 0 | 985 | none |
+| Wuppertal | 0 | 391 | 30 or more |
+| Piacenza | 0 | 26 | 30 or more |
+| Parma | 1 | 25 | 30 or more |
+| Lecce | 12 | 13 | 30 or more |
+| Alghero | 0 | 13 | 30 or more |
+| Vicenza | 0 | 5 | 10 |
+| Bergen | 0 | 3 | none |
+| Thessaloniki | 0 | 2 | 30 or more |
+| Imperia | 1 | 0 | 30 or more |
+
+The other nine towns list none.
 
 ## Bikes
 

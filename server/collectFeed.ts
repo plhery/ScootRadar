@@ -49,7 +49,7 @@ export async function collectSnapshotFeed(
   definition: CollectableScooterFeed,
   old: FeedSnapshot | undefined,
   publish: (record: FeedSnapshot) => void,
-  collectParking?: () => Promise<ParkingSnapshot>,
+  collectParking?: () => Promise<ParkingSnapshot | undefined>,
   paused = false,
 ) {
   const base = { id: definition.id, source: definition.source, provider: definition.provider, coverage: definition.coverage,

@@ -1206,10 +1206,10 @@ function answerSnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom: numb
     // Bays that came with the feed's last read stand as long as its scooters: one nobody looks at is read every 20 minutes,
     // and the first answer of a street there showed its scooters with "Parking bays unavailable right now" until the next,
     // 3 seconds later. Those the last reads came without, as when the station status fails, go after 5 minutes.
-    const baysUntil = (feed: FeedSnapshot) => feed.parking!.observedAt +
+    const baysUntil = (feed: FeedSnapshot) => feed.parking!.until ?? feed.parking!.observedAt +
       (feed.observedAt - feed.parking!.observedAt <= PARKING_MAX_AGE_MS ? VEHICLE_MAX_AGE_MS : PARKING_MAX_AGE_MS);
     const shown = (feed: FeedSnapshot) => !!feed.parking && now <= baysUntil(feed);
-    // The app maps' feeds collect no parking, so none of theirs is missing. Nor is that of a feed whose operator lists
+    // The app maps' feeds collect no parking, so none of theirs is missing: RideMovi's are shown where it lists them. Nor is that of a feed whose operator lists
     // nothing (skipped), as Dott's in Düsseldorf or Bird's in Lisbon and New York, nor of one taken down for its seasonal
     // pause, as Dott's in Trondheim until March: the dock said there "Parking data unavailable right now", whatever the
     // other operators' bays, until December 2026. Nor of one that answers in its pause with an empty list, as Ryde's and
@@ -1219,7 +1219,7 @@ function answerSnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom: numb
     const parks = bikesAlone(query.vehicleKinds)
       ? feedsForQuery(snapshot, query, zoom).filter(feed => feedRentsBikes(feed) || hasBike(feed.vehicles)) : relevant;
     const unread = (feed: FeedSnapshot) => feed.skipped || quiet(feed) || (snapshotPaused(feed, now) && (feed.failed || !feed.vehicles.length));
-    const systems = parks.filter(feed => collectsParking(feed) && (shown(feed) || !unread(feed)));
+    const systems = parks.filter(feed => shown(feed) || (collectsParking(feed) && !unread(feed)));
     const available = systems.filter(shown);
     response.meta.parkingExpiresAt = new Date(Math.min(available.length ? Infinity : now + PARKING_MAX_AGE_MS, ...available.map(baysUntil))).toISOString();
     response.parking = available.flatMap(feed => feed.parking!.locations)
