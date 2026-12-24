@@ -25,10 +25,14 @@ describe('GCOO markers', () => {
     const parsed = parseGcooMarkers(payload([scooter(1), scooter(2, { gcooter_status: 'RIDING' }),
       scooter(3, { is_activated: false }), scooter(4, { model_info: { id: 10006, type: 'bike' } }),
       scooter(5, { battery: 101, movable_distance_info: { value: 3, unit: 'mi' } }),
+      scooter(7, { movable_distance_info: { value: 12, unit: 'li' } }), scooter(8, { movable_distance_info: { value: 125, unit: 'mi' } }),
       { id: 6, lat: 36.35, lng: 127.38, type: 'parking' }, cluster(36.36, 127.39)]));
     expect(parsed.vehicles).toEqual([
       { id: 1, lat: 36.35, lng: 127.38, battery: 81, range_m: 24_500 },
-      { id: 5, lat: 36.35, lng: 127.38, battery: null, range_m: null },
+      // Arlington's and Alexandria's say miles.
+      { id: 5, lat: 36.35, lng: 127.38, battery: null, range_m: 4_828 },
+      { id: 7, lat: 36.35, lng: 127.38, battery: 81, range_m: null },
+      { id: 8, lat: 36.35, lng: 127.38, battery: 81, range_m: null },
     ]);
     expect(parsed.clusters).toEqual([{ lat: 36.36, lng: 127.39 }]);
   });

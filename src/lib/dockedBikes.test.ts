@@ -172,6 +172,23 @@ describe('a docked bike share', () => {
       ['docomo_jp_japan:station:00010001:ebike:1', 'ebike'], ['docomo_jp_japan:station:00010001:ebike:2', 'ebike']]);
   });
 
+  it('is Blue-bike\'s, whose stations give all their places as free ones: those its bikes stand in are taken off', async () => {
+    const bluebike = REGIONAL_BIKE_SYSTEMS.find(system => system.id === 'bluebike_be_belgium')!;
+    const root = bluebike.discoveryUrl.replace(/gbfs\.json$/, '');
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      if (url === bluebike.discoveryUrl) return response({ version: '2.3', data: { nl: { feeds: ['station_information', 'station_status']
+        .map(name => ({ name, url: `${root}${name}.json` })) } } });
+      if (url === `${root}station_information.json`) return response({ version: '2.3', last_updated: seconds(), data: { stations: [
+        { station_id: '1', name: 'Antwerpen-Centraal', lat: 51.2172, lon: 4.4211, capacity: 78 }] } });
+      if (url === `${root}station_status.json`) return response({ version: '2.3', last_updated: seconds(), data: { stations: [
+        { station_id: '1', is_installed: true, is_renting: true, is_returning: true, num_bikes_available: 72, num_docks_available: 78 }] } });
+      throw new Error(`Unexpected upstream ${url}`);
+    }));
+    const collected = await independentCollectableFeeds().find(definition => definition.id === `${regionalSource(bluebike)}:${bluebike.id}`)!.collect();
+    expect(collected.vehicles).toHaveLength(72);
+    expect(collected.stations?.map(({ name, docks }) => [name, docks])).toEqual([['Antwerpen-Centraal', 6]]);
+  });
+
   it('is carvelo\'s, whose feed lists its docked bikes again one by one, and whose bikes go back to their own station', async () => {
     const carvelo = REGIONAL_BIKE_SYSTEMS.find(system => system.id === 'carvelo_ch_switzerland')!;
     expect(carvelo).toMatchObject({ country: 'CH', bikesOnly: true, dockedBikes: true, listsDockedBikes: true });

@@ -172,6 +172,20 @@ describe('withListedPricing', () => {
       currency: 'EUR', unlock_fee_minor_units: 0, minute_fee_minor_units: 0, listed_on: '2026-12-23' });
   });
 
+  it('gives the bikes of a share whose feed names a pass as their plan the price of its pay-as-you-go one, by kind', () => {
+    const price = (id: string, vehicle_type: 'bike' | 'ebike') => {
+      const { currency, unlock_fee_minor_units: unlock, minute_fee_minor_units: minute, plus_tax } =
+        withListedPricing({ id }, [{ ...scooter(43.65, -79.38), vehicle_type }], at('2026-12-24T12:00:00Z'))[0].pricing!;
+      return [currency, unlock, minute, plus_tax];
+    };
+    expect(price('bike_share_toronto_ca_toronto', 'bike')).toEqual(['CAD', 100, 12, true]);
+    expect(price('bike_share_toronto_ca_toronto', 'ebike')).toEqual(['CAD', 100, 20, true]);
+    expect(price('pogoh_us_pittsburgh', 'bike')).toEqual(['USD', 100, 19, true]);
+    expect(price('pogoh_us_pittsburgh', 'ebike')).toEqual(['USD', 100, 32, true]);
+    // Hamilton's plan says its price in words alone.
+    expect(price('sobi_hamilton_ca_hamilton', 'bike')).toEqual(['CAD', 0, 15, true]);
+  });
+
   it('leaves a price the scooter has, and a system with none listed', () => {
     const own = { currency: 'GBP', unlock_fee_minor_units: 0, minute_fee_minor_units: 25 };
     expect(withListedPricing(system('voi_gb_app_348'), [scooter(51.51, -0.59, own)], now)[0].pricing).toBe(own);

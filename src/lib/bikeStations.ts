@@ -16,7 +16,8 @@ const isSet = (value: Flag) => value === true || value === 1;
 
 export interface StationInformation {
   data?: { stations?: Array<{
-    station_id?: unknown; name?: unknown; lat?: unknown; lon?: unknown; is_virtual_station?: unknown;
+    station_id?: unknown; name?: unknown; address?: unknown; lat?: unknown; lon?: unknown; is_virtual_station?: unknown;
+    capacity?: unknown;
     rental_uris?: { ios?: unknown; android?: unknown; web?: unknown };
   }> };
 }
@@ -51,10 +52,21 @@ function stationName(name: unknown, language: string): string {
 }
 
 /**
+ * The apps whose virtual stations are unnamed: Lime names its parking spots in Paris "updated" and in Lille by codes
+ * ("PP49", "YAODY"), Pony its bays by theirs ("marseille_parking_M01_07_zid9OK2JXRU"). The others name theirs as places.
+ */
+const CODED_SPOTS: ReadonlySet<string> = new Set(['lime', 'pony']);
+
+/** A station's name as a rider reads it: MEVO's are codes ("SOP033"), and its address says where it is ("Polna 66/68, 81-740 Sopot"). */
+function placeName(provider: string, station: { name?: unknown; address?: unknown }, virtual: boolean, language: string): string {
+  if (virtual && CODED_SPOTS.has(provider)) return '';
+  return (provider === 'mevo' && stationName(station.address, language)) || stationName(station.name, language);
+}
+
+/**
  * A feed's stations, by their id in the feed, where it says how each is (its station status): a station with no status
  * is left out, unknown, and so is a dock that says it is not installed. A station rents when it says so and, if it has
- * docks, is installed: Pony's virtual bays all say is_installed false, and rent (1 December 2026). A virtual station is unnamed: Lime names its parking spots in Paris
- * "updated" and in Lille by codes ("PP49", "YAODY"), Pony its bays by theirs ("marseille_parking_M01_07_zid9OK2JXRU").
+ * docks, is installed: Pony's virtual bays all say is_installed false, and rent (1 December 2026).
  */
 export function stationPlaces(
   feedId: string,
@@ -77,11 +89,14 @@ export function stationPlaces(
     // A dock not installed is not on the street: Citi Bike lists 41 such, last heard of in 1970 (1 December 2026).
     if (!virtual && (state.is_installed === false || state.is_installed === 0)) continue;
     const free = state.num_docks_available;
-    const docks = virtual ? undefined : state.is_returning === false || state.is_returning === 0 ? 0
+    // nextbike's "0 docks free" at a station whose capacity it doesn't give is a place where no dock is counted: a third
+    // of its fixed stations, all but two of Switzerland's, take bikes back and say so (22 December 2026).
+    const uncounted = provider === 'nextbike' && free === 0 && !(typeof station.capacity === 'number' && station.capacity > 0);
+    const docks = virtual ? undefined : state.is_returning === false || state.is_returning === 0 ? 0 : uncounted ? undefined
       : typeof free === 'number' && Number.isInteger(free) && free >= 0 ? free : undefined;
     const links = normalizeRentalUris(provider, station.rental_uris);
     places.set(id, {
-      id: `${feedId}:${id}`, provider, name: virtual ? '' : stationName(station.name, language), lat, lng: lon, virtual,
+      id: `${feedId}:${id}`, provider, name: placeName(provider, station, virtual, language), lat, lng: lon, virtual,
       renting: isSet(state.is_renting) && (virtual || isSet(state.is_installed)),
       ...(docks !== undefined ? { docks } : {}),
       ...(links.ios || links.android || links.web ? { rental_uris: links } : {}),

@@ -25,7 +25,7 @@ const isSet = (value: Flag) => value === true || value === 1;
 export interface DockedStationInformation {
   last_updated?: number | string;
   lastUpdatedOther?: number;
-  data?: { stations?: Array<{ station_id?: unknown; lat?: unknown; lon?: unknown; rental_uris?: unknown }> };
+  data?: { stations?: Array<{ station_id?: unknown; name?: unknown; lat?: unknown; lon?: unknown; rental_uris?: unknown }> };
 }
 
 export interface DockedStationStatus {

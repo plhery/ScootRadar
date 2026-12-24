@@ -94,7 +94,7 @@
     "initial": "Be",
     "systemIds": { "prefixes": ["beryl"] },
     "app": { "link": "https://beryl.app/", "appStoreId": 1386768364, "googlePlayId": "cc.beryl.basis" },
-    "rental": { "schemes": ["beryl-basis"], "hosts": ["beryl.app", "beryl.cc"] }
+    "rental": { "schemes": ["beryl-basis"], "hosts": ["beryl.app", "beryl.cc", "manchester.beryl.host"], "note": "manchester.beryl.host is Greater Manchester's, whose 291 bays link each to it: Beryl's app for that scheme claims it (cc.beryl.GreaterManchester), and a phone without the app is sent to its store page. The others link on beryl.app." }
   },
   {
     "key": "ryde",
@@ -497,7 +497,7 @@
     "bikesOnly": true,
     "systemIds": { "prefixes": ["nextbike_"] },
     "app": { "link": "https://www.nextbike.net/", "appStoreId": 504288371, "googlePlayId": "de.nextbike", "storeOn": ["ios", "android"] },
-    "rental": { "schemes": ["nextbike"], "hosts": ["nextbike.net", "nxtb.it"], "note": "nextbike runs some 200 bike shares in Europe, many under a city's name (METROROWER in Warsaw, WienMobil Rad, KVB Rad), each rented in the nextbike app. Its feeds (GBFS 2.3, one a system) list each bike, the docked ones with their station, and link bikes and stations on app.nextbike.net, which both its apps claim (its feeds' rental_apps), with nxtb.it for the web." }
+    "rental": { "schemes": ["nextbike"], "hosts": ["nextbike.net", "nextbike.app", "nxtb.it"], "note": "nextbike runs some 200 bike shares in Europe, many under a city's name (METROROWER in Warsaw, WienMobil Rad, KVB Rad), each rented in the nextbike app. Its feeds (GBFS 2.3, one a system) list each bike, the docked ones with their station, and link bikes and stations on app.nextbike.net, which both its apps claim (its feeds' rental_apps), or where the city has an app of its own on that app's host (velhop.nextbike.app in Strasbourg, whose app claims it, and AMBici's, Mainz's and Bizkaibizi's), with nxtb.it for the web." }
   },
   {
     "key": "callabike",

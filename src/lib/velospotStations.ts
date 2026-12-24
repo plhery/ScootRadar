@@ -11,6 +11,9 @@
 //
 // One request lists them all: 1,683 stations, 440 kB of JSON, on 2 December 2026.
 
+import { DOCKED_BIKE_TYPE, DOCKED_BIKE_TYPES, DOCKED_EBIKE_TYPE } from './dockedBikes';
+import type { GbfsVehicleType } from './scooterTypes';
+
 export interface VelospotStation {
   id?: unknown;
   latitude?: unknown;
@@ -19,9 +22,15 @@ export interface VelospotStation {
   available_vehicles?: unknown;
 }
 
-/** The bikes of each kind, by type: its bikes and those with the rider's battery pedalled, its e-bikes and cargo e-bikes. */
-const MECHANICAL_TYPES = new Set([1, 3]);
-const ELECTRIC_TYPES = new Set([2, 4]);
+const CARGO_EBIKE_TYPE = 'docked:cargo_ebike';
+/** What its bikes are: a docked share's two kinds, and its cargo e-bikes. */
+export const VELOSPOT_BIKE_TYPES: readonly GbfsVehicleType[] = [...DOCKED_BIKE_TYPES,
+  { vehicle_type_id: CARGO_EBIKE_TYPE, form_factor: 'cargo_bicycle', propulsion_type: 'electric_assist' }];
+
+/** Which of them each of its types is: its bikes and those with the rider's battery are pedalled. */
+const KINDS: ReadonlyMap<unknown, string> = new Map([
+  [1, DOCKED_BIKE_TYPE], [3, DOCKED_BIKE_TYPE], [2, DOCKED_EBIKE_TYPE], [4, CARGO_EBIKE_TYPE],
+]);
 
 /** A list of stations, each with an id, as the PubliBike app's station list answers. */
 export function validateVelospotStations(value: unknown): void {
@@ -39,7 +48,7 @@ interface StationStatus {
   is_renting: boolean;
   is_returning: boolean;
   num_bikes_available: number;
-  num_bikes_available_types: [{ mechanical: number }, { ebike: number }];
+  vehicle_types_available: { vehicle_type_id: string; count: number }[];
 }
 
 const count = (value: unknown) => typeof value === 'number' && Number.isInteger(value) && value > 0 ? value : 0;
@@ -47,8 +56,8 @@ const count = (value: unknown) => typeof value === 'number' && Number.isInteger(
 /**
  * The stations as a docked share's station_information and station_status, by their own ids ("168"): each virtual, as the
  * operator's GBFS says, and unnamed, renting and returning unless it is out of service, as 44 were on 2 December 2026, 33
- * of Basel's among them, and its bikes by Vélib's two kinds, types 1 and 3 pedalled and 2 and 4 electric. Its e-scooters
- * are not among them: they are the 'publibike-stations' feed's.
+ * of Basel's among them, and its bikes by VELOSPOT_BIKE_TYPES, its cargo e-bikes last, so that the other e-bikes' numbers
+ * are as without them (dockedVehicles). Its e-scooters are not among them: they are the 'publibike-stations' feed's.
  */
 export function velospotStations(value: unknown): {
   information: { data: { stations: StationInformation[] } };
@@ -58,18 +67,17 @@ export function velospotStations(value: unknown): {
   const status: StationStatus[] = [];
   for (const station of Array.isArray(value) ? value as VelospotStation[] : []) {
     if (!station || typeof station !== 'object' || typeof station.id !== 'string' || !station.id) continue;
-    let mechanical = 0;
-    let ebike = 0;
+    const bikes = new Map(VELOSPOT_BIKE_TYPES.map(type => [type.vehicle_type_id, 0]));
     for (const entry of Array.isArray(station.available_vehicles) ? station.available_vehicles as unknown[] : []) {
       const { type, count: n } = (entry && typeof entry === 'object' ? entry : {}) as { type?: unknown; count?: unknown };
-      if (typeof type !== 'number') continue;
-      if (MECHANICAL_TYPES.has(type)) mechanical += count(n);
-      else if (ELECTRIC_TYPES.has(type)) ebike += count(n);
+      const kind = KINDS.get(type);
+      if (kind) bikes.set(kind, bikes.get(kind)! + count(n));
     }
     const open = station.out_of_service === false;
     information.push({ station_id: station.id, lat: station.latitude, lon: station.longitude, is_virtual_station: true });
     status.push({ station_id: station.id, is_installed: true, is_renting: open, is_returning: open,
-      num_bikes_available: mechanical + ebike, num_bikes_available_types: [{ mechanical }, { ebike }] });
+      num_bikes_available: [...bikes.values()].reduce((sum, n) => sum + n, 0),
+      vehicle_types_available: [...bikes].map(([vehicle_type_id, n]) => ({ vehicle_type_id, count: n })) });
   }
   return { information: { data: { stations: information } }, status: { data: { stations: status } } };
 }

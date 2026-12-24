@@ -17,18 +17,18 @@ describe('The PubliBike app\'s stations', () => {
     expect(information.data.stations.map(station => station.station_id)).toEqual(['195', '224', '259', '494', '1293', '1678']);
     expect(information.data.stations[5]).toEqual({ station_id: '1678', lat: 46.94923575350112, lon: 7.436816793865777,
       is_virtual_station: true });
-    // Types 1 and 3 pedalled, 2 and 4 electric, 5, the e-scooters, neither.
+    // Types 1 and 3 pedalled, 2 electric, 4 a cargo e-bike, 5, the e-scooters, none.
     expect(status.data.stations.map(station => [station.station_id, station.is_renting, station.num_bikes_available,
-      station.num_bikes_available_types])).toEqual([
-      ['195', true, 7, [{ mechanical: 0 }, { ebike: 7 }]], ['224', true, 6, [{ mechanical: 6 }, { ebike: 0 }]],
-      ['259', true, 34, [{ mechanical: 16 }, { ebike: 18 }]], ['494', false, 6, [{ mechanical: 1 }, { ebike: 5 }]],
-      ['1293', true, 32, [{ mechanical: 30 }, { ebike: 2 }]], ['1678', true, 4, [{ mechanical: 1 }, { ebike: 3 }]]]);
+      ...station.vehicle_types_available.map(type => type.count)])).toEqual([
+      ['195', true, 7, 0, 6, 1], ['224', true, 6, 6, 0, 0], ['259', true, 34, 16, 18, 0], ['494', false, 6, 1, 5, 0],
+      ['1293', true, 32, 30, 1, 1], ['1678', true, 4, 1, 3, 0]]);
     expect(status.data.stations[3]).toMatchObject({ is_installed: true, is_returning: false });
     // A station without an id is none, and counts that are not whole and positive none.
     expect(velospotStations([{ latitude: 47, longitude: 7, out_of_service: false }, { id: '1', latitude: 47, longitude: 7,
       available_vehicles: [{ type: 1, count: -2 }, { type: 2, count: 1.5 }, { type: '1', count: 3 }, null] }]).status.data.stations)
       .toEqual([{ station_id: '1', is_installed: true, is_renting: false, is_returning: false, num_bikes_available: 0,
-        num_bikes_available_types: [{ mechanical: 0 }, { ebike: 0 }] }]);
+        vehicle_types_available: [{ vehicle_type_id: 'docked:bike', count: 0 }, { vehicle_type_id: 'docked:ebike', count: 0 },
+          { vehicle_type_id: 'docked:cargo_ebike', count: 0 }] }]);
   });
 
   it('are a list of stations with ids', () => {
@@ -90,6 +90,9 @@ describe('PubliBike\'s station bikes', () => {
       ['1678', 'bike'], ['1678', 'ebike'], ['195', 'ebike'], ['494', 'bike'], ['494', 'ebike']]
       .map(([station, kind]) => count(station, kind))).toEqual([6, 0, 16, 18, 30, 2, 1, 3, 0, 0, 0]);
     expect(collected.vehicles.length).toBe(76);
+    // St Peter's Island's cargo e-bike, an e-bike that says it carries loads.
+    expect(collected.vehicles.filter(vehicle => vehicle.cargo).map(vehicle => [vehicle.vehicle_id, vehicle.vehicle_type]))
+      .toEqual([['publibike_ch_bikes:station:1293:ebike:2', 'ebike']]);
     expect(collected.vehicles[0]).toMatchObject({ vehicle_id: 'publibike_ch_bikes:station:224:bike:1', provider: 'publibike',
       lat: 46.456211197331626, lng: 6.853484885272223, battery: null, deep_link: null, rental_uris: { ios: null, android: null, web: null } });
     expect(collected.stations?.map(station => [station.id, station.name, station.virtual, station.renting, station.docks,

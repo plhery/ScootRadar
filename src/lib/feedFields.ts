@@ -94,8 +94,11 @@ export class FeedFields {
     const data = (document as { data?: unknown } | null)?.data;
     const lists = data && typeof data === 'object' ? [data, ...Object.values(data)].map(value => (value as { feeds?: unknown } | null)?.feeds) : [];
     const feeds = lists.filter(Array.isArray).flat() as ({ name?: unknown; url?: unknown } | null)[];
-    for (const feed of feeds) if (typeof feed?.url === 'string' && typeof feed.name === 'string') this.names.set(feed.url, feed.name);
-    const name = feeds.length ? 'gbfs' : this.names.get(url);
+    for (const feed of feeds) {
+      // Two list their documents over http, and they are asked for over https (trustedFeedUrl).
+      if (typeof feed?.url === 'string' && typeof feed.name === 'string') this.names.set(feed.url.replace(/^http:/, 'https:'), feed.name);
+    }
+    const name = feeds.length ? 'gbfs' : this.names.get(url.replace(/^http:/, 'https:'));
     // sharedmobility.ch's search by place has an address for each view.
     if (this.due(name ? url : url.split('?')[0], DOCUMENT_AGAIN_MS)) this.look(name ? `gbfs/${name}` : `json/${hostname}`, hostname, document);
   }

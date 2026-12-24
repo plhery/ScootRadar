@@ -367,7 +367,8 @@ held bike feeds", below).
   (GBFS 2.3), 209 systems, 61,000 bikes at 16,200 stations (METROROWER in Silesia's GZM 6,351, MyRadl, WienMobil Rad,
   Berlin 2,882). Not a docked share: its `free_bike_status` lists each bike, a docked one with its station (6,351 of
   6,359 in the GZM, 2,889 of 5,833 in Berlin), as the bike apps' own stations are, and links bikes and stations on
-  app.nextbike.net (both apps claim it) and nxtb.it. All are rented in the nextbike app, whatever the city calls them.
+  app.nextbike.net (both apps claim it) and nxtb.it; eight systems' on `<brand>.nextbike.app`, the city's own app's host,
+  accepted since 24 December 2026 (AMBici, Mainz, Bizkaibizi, BiciPalma, MV-Rad, Vélhop, Konstanz, Žilina). All are rented in the nextbike app, whatever the city calls them.
   On the map since 2 December 2026, with Call a Bike ("Switched on: the held bike feeds", below).
 - **Call a Bike** (`callabike`): `https://api.mobidata-bw.de/sharing/gbfs/v3/callabike/gbfs` (GBFS 3.0; DB's own API
   asks for a key), 5,794 bikes, 5,528 of them at its 1,661 stations, each linked on www.callabike.de/bike?number=.
@@ -901,8 +902,8 @@ Blue-bike's stations in Belgium as a docked share (`bluebike_be_belgium`, `https
   (310 of 312 stations) and Chicago (900 of 2,085, its public racks) have such old times too, so a rule on them would
   empty Portland.
 - **Places to return.** Blue-bike gives each station's capacity as its free docks (257 of its 266 recent stations,
-  and all 70 others), so the card's places to return are the station's size. A bike goes back where it was taken
-  in any case, but in Gent's and Leuven's transport regions and at Brussels Airport.
+  and all 70 others; all 338 on 24 December), so its bikes are taken off them since then (`docksHoldBikes`): until then
+  the card's places to return were the station's size. A bike goes back where it was taken in any case, but in Gent's and Leuven's transport regions and at Brussels Airport.
 - **Towns.** 33 areas, each its stations' spread plus about 500 m: 13 in the towns that already held its stations
   (Gent, Antwerpen, Mechelen, Bruxelles with Brussels Airport past its box, Oostende, Kortrijk, Sint-Niklaas, Zele
   with Lokeren, Mons, Namur, Liège, Blankenberge and Westhoek's De Panne), and 20 new towns of bikes alone, where its

@@ -79,6 +79,11 @@ describe('a document', () => {
     fields.noteDocument('https://gbfs.example.com/basel/bikes.json', { data: { bikes: [] } });
     fields.noteDocument('https://city.example.com/stations', [{ bikes: 3 }]);
     expect(Object.keys(fields.table())).toEqual(['gbfs/gbfs', 'gbfs/free_bike_status', 'json/city.example.com']);
+    // Hamilton lists its documents over http, and they are asked for over https.
+    const plain = new FeedFields(() => 0);
+    plain.noteDocument('https://bikes.example.com/gbfs.json', { data: { en: { feeds: [{ name: 'station_status', url: 'http://bikes.example.com/status.json' }] } } });
+    plain.noteDocument('https://bikes.example.com/status.json', { data: { stations: [] } });
+    expect(Object.keys(plain.table())).toEqual(['gbfs/gbfs', 'gbfs/station_status']);
   });
 
   it('is looked through again after twelve hours, an app map after ten minutes', () => {

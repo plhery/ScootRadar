@@ -33,10 +33,10 @@ describe('a feed\'s stations', () => {
     { station_id: 'nowhere', is_installed: true, is_renting: true },
   ] } };
 
-  it('are those it says how they are, where it serves, a virtual one unnamed and renting though not installed', () => {
+  it('are those it says how they are, where it serves, a virtual one renting though not installed', () => {
     const places = stationPlaces('beryl_gb_leeds', 'beryl', information, status, serves, 'fr');
     expect([...places.values()]).toEqual([
-      { id: 'beryl_gb_leeds:bay', provider: 'beryl', name: '', lat: 43.3, lng: 5.37, virtual: true, renting: true },
+      { id: 'beryl_gb_leeds:bay', provider: 'beryl', name: 'marseille_parking_M01_07_zid9OK2JXRU', lat: 43.3, lng: 5.37, virtual: true, renting: true },
       { id: 'beryl_gb_leeds:dock', provider: 'beryl', name: 'Hôtel de ville', lat: 43.31, lng: 5.38, virtual: false, renting: true,
         docks: 4, rental_uris: { ios: 'https://beryl.app/gbfs?bay_id=1', android: 'https://beryl.app/gbfs?bay_id=1', web: null } },
       { id: 'beryl_gb_leeds:closed', provider: 'beryl', name: 'Meadow Lane', lat: 43.32, lng: 5.39, virtual: false, renting: false, docks: 0 },
@@ -44,6 +44,28 @@ describe('a feed\'s stations', () => {
       { id: 'beryl_gb_leeds:full', provider: 'beryl', name: 'Park Square', lat: 43.33, lng: 5.4, virtual: false, renting: true, docks: 0 },
     ]);
     expect(stationPlaces('beryl_gb_leeds', 'beryl', information, status, serves, 'en').get('dock')?.name).toBe('Town Hall');
+  });
+
+  it('have their feed\'s names, a virtual one too, but for the codes of Lime and Pony and MEVO\'s, which has its address', () => {
+    const spot = (name: string, address?: string) => ({ data: { stations: [
+      { station_id: 'spot', name, address, lat: 48.1, lon: 11.5, is_virtual_station: true }] } });
+    const open = { data: { stations: [{ station_id: 'spot', is_installed: true, is_renting: true, is_returning: true, num_docks_available: 0 }] } };
+    const name = (provider: string, station: ReturnType<typeof spot>) => stationPlaces('feed', provider, station, open, serves, 'de').get('spot')?.name;
+    expect(name('nextbike', spot('Moosacher St. Martins Platz'))).toBe('Moosacher St. Martins Platz');
+    expect(name('donkey', spot(' Station Diemen I'))).toBe('Station Diemen I');
+    expect(name('lime', spot('Audit Jan 26'))).toBe('');
+    expect(name('pony', spot('marseille_parking_M01_07_zid9OK2JXRU'))).toBe('');
+    expect(name('mevo', spot('SOP033', 'Polna 66/68, 81-740 Sopot'))).toBe('Polna 66/68, 81-740 Sopot');
+    expect(name('mevo', spot('SOP033'))).toBe('SOP033');
+  });
+
+  it('say no places to return where nextbike counts none: 0 docks free of a capacity it does not give', () => {
+    const docks = (provider: string, capacity?: number, free = 0, is_returning = true) => stationPlaces('feed', provider,
+      { data: { stations: [{ station_id: 'a', name: 'Altstadt – Stadthalle', lat: 49.41, lon: 8.7, capacity }] } },
+      { data: { stations: [{ station_id: 'a', is_installed: true, is_renting: true, is_returning, num_docks_available: free }] } }, serves, 'de').get('a')?.docks;
+    expect([docks('nextbike'), docks('nextbike', 0)]).toEqual([undefined, undefined]);
+    // Full, counted, closed to returns, and another app's.
+    expect([docks('nextbike', 8), docks('nextbike', undefined, 3), docks('nextbike', undefined, 0, false), docks('hellocycling')]).toEqual([0, 3, 0, 0]);
   });
 
   it('count the bikes docked at each in an answer, its e-bikes apart, and stand in view', () => {
@@ -85,7 +107,8 @@ describe('a feed whose free docks are all its docks', () => {
     ] } });
     expect(free.last_updated).toBe(1);
     expect(free.data?.stations?.map(state => state.num_docks_available)).toEqual([9, 0, undefined]);
-    expect(REGIONAL_BIKE_SYSTEMS.filter(system => system.docksHoldBikes).map(system => system.id)).toEqual(['tanlib_fr_niort']);
+    expect(REGIONAL_BIKE_SYSTEMS.filter(system => system.docksHoldBikes).map(system => system.id).sort()).toEqual(
+      ['bluebike_be_belgium', 'tanlib_fr_niort']);
   });
 });
 

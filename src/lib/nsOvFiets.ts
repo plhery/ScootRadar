@@ -11,14 +11,19 @@
 // gives no time and no empty docks. openOV's copy is NS's same data, sent by NS as each location changes, written out
 // by openOV's converter (StichtingOpenGeo/ovfiets-gbfs): it is read here as openOV writes it, so that a station is the
 // same whichever source gave it, by its code with '/' and '.' as '_', named by its description, else its name, renting
-// and returning, its bikes its rentalBikes; a location with no count is left out, as openOV leaves it out. Its desk's
-// `open` is not read, as openOV does not read it. Unlike openOV's, its empty docks are not given, as NS gives none.
+// and returning, its bikes its rentalBikes; a location with no count is left out, as openOV leaves it out. Unlike openOV's, its empty
+// docks are not given, as NS gives none, and a location that says it is closed (`open`, "No") rents nothing: 101 of the
+// 167 on the map, with 70% of the bikes, are closed from 03:00 to 05:00, by their opening hours of 24 December 2026.
+//
+// The bikes of a location called "OV-ebike" are e-bikes, in both sources: Groningen, Arnhem, Maastricht and
+// Driebergen-Zeist have one, 92 bikes on 24 December 2026. Nothing else in the list says so, its type is OV_FIETS too.
 //
 // On 15 and 16 December 2026, when openOV's copy had stood still since 11:21 UTC on the 14th, NS's list was empty too:
 // HTTP 200 with {"links":{},"payload":[],"meta":{}}, for the whole country and for one station. An answer with no
 // location is NS having no data, and fails, so that the map says OV-fiets isn't sharing data, never that every station
 // is empty.
 
+import type { DockedStationStatus } from './dockedBikes';
 import { feedFields } from './feedFields';
 import { sourceShapeError, watchSourceShape } from './sourceShape';
 import { SERVICE_USER_AGENT } from './serviceIdentity';
@@ -47,6 +52,7 @@ interface NsLocation {
   description?: unknown;
   lat?: unknown;
   lng?: unknown;
+  open?: unknown;
   extra?: { locationCode?: unknown; rentalBikes?: unknown };
 }
 
@@ -91,6 +97,18 @@ interface StationStatus {
   is_renting: boolean;
   is_returning: boolean;
   num_bikes_available: number;
+  num_bikes_available_types?: [{ mechanical: 0 }, { ebike: number }];
+}
+
+type StationInformationFeed = { data?: { stations?: { station_id?: unknown; name?: unknown }[] } };
+
+/** Those stations with the bikes at each called "OV-ebike" counted as e-bikes, as Vélib's two kinds are (stationCounts). */
+export function withOvEbikes<T extends DockedStationStatus>(information: StationInformationFeed, status: T): T {
+  const electric = new Set((information.data?.stations ?? []).flatMap(station =>
+    typeof station?.name === 'string' && /\bOV-ebike\b/i.test(station.name) ? [station.station_id] : []));
+  if (!electric.size) return status;
+  return { ...status, data: { ...status.data, stations: status.data?.stations?.map(state => electric.has(state?.station_id)
+    ? { ...state, num_bikes_available_types: [{ mechanical: 0 }, { ebike: state.num_bikes_available }] } : state) } } as T;
 }
 
 /** NS's locations as a docked share's station_information and station_status, as openOV writes them, each once. */
@@ -110,9 +128,10 @@ export function nsOvFietsStations(value: unknown): {
     const name = typeof location.description === 'string' && location.description.trim() ? location.description
       : typeof location.name === 'string' ? location.name : '';
     information.push({ station_id: id, name, lat: at[0], lon: at[1] });
-    status.push({ station_id: id, is_installed: true, is_renting: true, is_returning: true, num_bikes_available: bikes });
+    status.push({ station_id: id, is_installed: true, is_renting: location.open !== 'No', is_returning: true, num_bikes_available: bikes });
   }
-  return { information: { data: { stations: information } }, status: { data: { stations: status } } };
+  const listed = { data: { stations: information } };
+  return { information: listed, status: withOvEbikes(listed, { data: { stations: status } }) };
 }
 
 export interface NsOvFietsReading extends ReturnType<typeof nsOvFietsStations> {

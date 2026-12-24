@@ -105,7 +105,7 @@
           "minLength": 1
         },
         "name": {
-          "description": "Its name, as its feed gives it; empty where the feed names it only by a code, as virtual stations' are.",
+          "description": "Its name, as its feed gives it, or its address; empty where the feed names it only by a code, as Lime's and Pony's virtual stations, or not at all, as PubliBike's.",
           "type": "string"
         },
         "lat": {

@@ -10,7 +10,7 @@ import {
   isAppMapFeed, isBikesOnlyFeed, isLimeGroupFeed, regionalCityId, regionalSource, serviceAreas,
 } from './regionalScooterSystems';
 import { boundsContainPoint } from './geo';
-import { independentCollectableFeeds } from './scooterFeeds';
+import { bikeCollectableFeed, independentCollectableFeeds } from './scooterFeeds';
 import { parseScooterQuery } from './scooterQuery';
 import { buildCityOverview, demandedFeeds, feedsForQuery, LIME_GROUPS_PER_REQUEST, querySnapshot, type FeedSnapshot,
   type MobilitySnapshot } from './scooterSnapshots';
@@ -25,7 +25,7 @@ const sanFrancisco = REGIONAL_SCOOTER_CITIES.find(city => city.id === 'us:ca:San
 const now = Date.parse('2026-11-30T12:00:00Z');
 const response = (data: unknown) => new Response(JSON.stringify(data));
 beforeEach(() => upstreamJsonCache.clear());
-afterEach(() => { upstreamJsonCache.clear(); vi.unstubAllGlobals(); });
+afterEach(() => { upstreamJsonCache.clear(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
 const at = (provider: string, id: string, vehicleType?: Vehicle['vehicle_type']): Vehicle => ({
   vehicle_id: `${provider}-${id}`, lat: 37.7793, lng: -122.4193, provider, battery: 70, range_m: null, distance_m: null,
@@ -69,7 +69,11 @@ describe('a feed of bikes alone', () => {
       current_range_meters: 30_000 };
     vi.stubGlobal('fetch', vi.fn(async (url: string) => {
       if (url === bayWheels.discoveryUrl) return response({ version: '2.3', last_updated: now / 1000, data: { en: { feeds:
-        ['vehicle_types', 'free_bike_status', 'station_information', 'station_status'].map(name => ({ name, url: `${base}${name}.json` })) } } });
+        ['vehicle_types', 'free_bike_status', 'station_information', 'station_status', 'system_pricing_plans']
+          .map(name => ({ name, url: `${base}${name}.json` })) } } });
+      if (url === `${base}system_pricing_plans.json`) return response({ version: '2.3', data: { plans: [['BIKE', 0.19], ['EBIKE', 0.49], ['SCOOTER', 0.49]]
+        .map(([kind, rate]) => ({ plan_id: `${kind}_SINGLE_RIDE`, name: `${kind} SINGLE RIDE`, currency: 'USD', price: '1.00', is_taxable: true,
+          per_min_pricing: [{ start: 0, rate, interval: 1 }] })) } });
       // Bay Wheels docks its bikes too (dockedBikes): no station in this one's feeds.
       if (url.startsWith(`${base}station_`)) return response({ version: '2.3', last_updated: Date.now() / 1000, data: { stations: [] } });
       if (url === `${base}vehicle_types.json`) return response({ version: '2.3', data: { vehicle_types: [
@@ -96,6 +100,28 @@ describe('a feed of bikes alone', () => {
     expect(collected.vehicles.filter(vehicle => 'cargo' in vehicle).map(vehicle => [vehicle.vehicle_id, vehicle.cargo]))
       .toEqual([['lyft_us_san_francisco:cargo', true]]);
     expect(collected.stations).toEqual([]);
+    // Each kind of ride's plan is its kind's, which no bike names; Lyft lists none for a cargo bike.
+    expect(Object.fromEntries(collected.vehicles.map(vehicle => [vehicle.vehicle_id!.split(':')[1], vehicle.pricing?.minute_fee_minor_units])))
+      .toEqual({ free: 49, docked: 49, oakland: 49, classic: 19, cargo: undefined });
+  });
+
+  it('gives a bike no range where its feed says 0 m but not that it is flat, as nextbike does', async () => {
+    const nextbike = REGIONAL_BIKE_SYSTEMS.find(system => system.provider === 'nextbike' && system.country === 'DE')!;
+    const bike = { lat: nextbike.center[0], lon: nextbike.center[1], is_reserved: false, is_disabled: false, vehicle_type_id: 'e', current_range_meters: 0 };
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      if (url === nextbike.discoveryUrl) return response({ version: '2.3', data: { en: { feeds: ['vehicle_types', 'free_bike_status']
+        .map(name => ({ name, url: new URL(`${name}.json`, nextbike.discoveryUrl).toString() })) } } });
+      if (url.endsWith('vehicle_types.json')) return response({ version: '2.3', data: { vehicle_types: [
+        { vehicle_type_id: 'e', form_factor: 'bicycle', propulsion_type: 'electric_assist', max_range_meters: 0 }] } });
+      if (url.endsWith('free_bike_status.json')) return response({ version: '2.3', last_updated: Date.now() / 1000, data: { bikes: [
+        { ...bike, bike_id: 'charged', current_fuel_percent: 0.78 }, { ...bike, bike_id: 'flat', current_fuel_percent: 0 },
+        { ...bike, bike_id: 'unknown' }, { ...bike, bike_id: 'known', current_range_meters: 21_000, current_fuel_percent: 0.4 }] } });
+      return new Response('', { status: 404 });
+    }));
+    vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const collected = await bikeCollectableFeed(nextbike).collect();
+    expect(collected.vehicles.map(vehicle => [vehicle.vehicle_id!.split(':')[1], vehicle.battery, vehicle.range_m]))
+      .toEqual([['charged', 78, null], ['flat', 0, 0], ['unknown', null, null], ['known', 40, 21_000]]);
   });
 
   it('counts its bikes in the town, and its failures in no town\'s health nor an answer for scooters', () => {

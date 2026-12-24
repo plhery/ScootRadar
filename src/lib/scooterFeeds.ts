@@ -33,8 +33,8 @@ import { bikePointStations, bikePointTime, validateBikePoints } from '@/lib/tflB
 import { dockGroupStations, validateDockGroups } from '@/lib/urbanSharingDockGroups';
 import { validateVcubStations, vcubStations, vcubTime } from '@/lib/bordeauxVcub';
 import { STADTRAD_TYPES, stadtradStations, stadtradTime, validateStadtradStations } from '@/lib/stadtradStations';
-import { validateVelospotStations, velospotStations } from '@/lib/velospotStations';
-import { NsOvFietsClient, NsOvFietsEmptyError, type NsOvFietsReading } from '@/lib/nsOvFiets';
+import { VELOSPOT_BIKE_TYPES, validateVelospotStations, velospotStations } from '@/lib/velospotStations';
+import { NsOvFietsClient, NsOvFietsEmptyError, withOvEbikes, type NsOvFietsReading } from '@/lib/nsOvFiets';
 import { systemServesPoint } from '@/lib/townOutlines';
 import type { MapBounds, Vehicle } from '@/lib/types';
 import { legacyRentalLink, normalizeRentalUris } from '@/lib/rentalLinks';
@@ -600,8 +600,12 @@ function toVehicle(
   const lng = raw.lon ?? raw.lng;
   if (lat == null || lng == null || !Number.isFinite(lat) || !Number.isFinite(lng)) return null;
 
+  const bike = kind !== 'scooter';
+  const battery = batteryPercent(raw);
   const reported = raw.current_range_meters != null ? Number(raw.current_range_meters) : NaN;
-  const range = Number.isFinite(reported) && reported >= 0 ? reported : null;
+  // A bike's range of 0 is one its feed doesn't know, unless its battery is flat too: nextbike gives 0 m for one in five
+  // of its e-bikes, charged ones among them, as all of Bonn's and Köln's (22 December 2026).
+  const range = Number.isFinite(reported) && (reported > 0 || (reported === 0 && (!bike || battery === 0))) ? reported : null;
   const maxRange = type?.max_range_meters;
   const rangeIsCharge = range !== null && maxRange != null && maxRange > MAX_SCOOTER_RANGE_M && range <= maxRange;
   const rentalUris = sharedRentalUris(provider, raw, stationLinks);
@@ -609,7 +613,6 @@ function toVehicle(
   const distance = query.origin
     ? Math.round(haversineM(query.origin[0], query.origin[1], lat, lng) * 10) / 10
     : null;
-  const bike = kind !== 'scooter';
   // The plan it names, or its type, or else the one that can only be its type's (unlinkedPlans): never another kind's.
   const planId = raw.pricing_plan_id ?? type?.default_pricing_plan_id ?? (type && unlinked?.get(type.vehicle_type_id));
   const feedPricing = planId ? plans.pricing.get(planId) : undefined;
@@ -625,7 +628,7 @@ function toVehicle(
     provider,
     lat,
     lng,
-    battery: batteryPercent(raw) ?? (rangeIsCharge ? Math.round(range / maxRange * 100) : null),
+    battery: battery ?? (rangeIsCharge ? Math.round(range / maxRange * 100) : null),
     range_m: range !== null && range <= MAX_SCOOTER_RANGE_M ? Math.round(range) : null,
     vehicle_id: vehicleId(systemId, raw),
     deep_link: legacyRentalLink(rentalUris),
@@ -692,17 +695,23 @@ const BERYL_PLAN_KINDS: Partial<Record<string, PricedKind>> = {
   escooter: 'scooter', ebike: 'ebike', bike: 'bike', cargo_ebike: 'cargo_ebike',
 };
 
+/** What Lyft's plan ids call each kind of ride. */
+const LYFT_PLAN_KINDS: Partial<Record<string, PricedKind>> = {
+  SCOOTER_SINGLE_RIDE: 'scooter', EBIKE_SINGLE_RIDE: 'ebike', BIKE_SINGLE_RIDE: 'bike',
+};
+
 /**
  * The plans some operators publish without linking them from their vehicles or their types, by the
- * kind each is for. Lyft lists bike and scooter plans side by side in Chicago and Portland, and
- * names none on its vehicles; its scooters' is SCOOTER_SINGLE_RIDE, "SCOOTER SINGLE RIDE". Beryl
+ * kind each is for. Lyft lists a plan for each kind of ride side by side, SCOOTER_SINGLE_RIDE
+ * ("SCOOTER SINGLE RIDE"), EBIKE_SINGLE_RIDE and, in Chicago and the Bay Area, BIKE_SINGLE_RIDE,
+ * and names none on its vehicles. Beryl
  * lists a "Pay As You Ride" plan for its bikes, e-bikes and scooters in each town ("Pay as You
  * Ride" in Canterbury), beside bundles and passes, and numbers them by town: its scooters' is
  * 59-escooter in Norwich, 1150-escooter in Leeds. Its types are "beryl_bike", "bbe" and "scooter",
  * which the plans' minute prices call "bike", "ebike" and "escooter".
  */
 const UNLINKED_PLAN_KINDS: Partial<Record<ProviderKey, (planId: string, name?: string) => PricedKind | undefined>> = {
-  lyft: planId => planId === 'SCOOTER_SINGLE_RIDE' ? 'scooter' : undefined,
+  lyft: planId => LYFT_PLAN_KINDS[planId],
   beryl: (planId, name) => name?.toLowerCase() === 'pay as you ride' ? BERYL_PLAN_KINDS[planId.slice(planId.indexOf('-') + 1)] : undefined,
 };
 
@@ -1596,7 +1605,8 @@ async function fetchRegionalSystemFeeds(
     vehicles: (await pricedScooters(plans, (prices, unlisted) => filterVehicles(system.id, raw, typesById, {
       ...query,
       bounds,
-    }, prices, unlinkedPlans(system.provider, typesById, prices), unlisted, places)))
+    // By the feed's own types: a docked share's two (DOCKED_BIKE_TYPES) beside them would each be a second type of a kind.
+    }, prices, unlinkedPlans(system.provider, types.byId, prices), unlisted, places)))
       // A bike feed's few scooters, as the three Voi lists at one spot in Brussels, are not its own to show.
       .filter(vehicle => systemServesPoint(system, vehicle.lat, vehicle.lng) && (!system.bikesOnly || isBike(vehicle))),
     stale: discovery.stale || types.stale || Boolean(status?.stale) || Boolean(docked?.stale),
@@ -1706,7 +1716,7 @@ async function fetchDockedBikes(
     }),
   ]);
   return {
-    ...dockedShare(system, information.data, status.data, feedTypes, types),
+    ...dockedShare(system, information.data, system.nsOvFiets ? withOvEbikes(information.data, status.data) : status.data, feedTypes, types),
     observedAt: fetchedStatusObservedAt({ data: dockedStatusTime(status.data), failure: status.failure }),
     stale: information.stale || status.stale,
   };
@@ -1721,7 +1731,7 @@ function dockedShare(
   types: ReadonlyMap<string, VehicleType>
 ): { vehicles: RawVehicle[]; places: Map<string, StationPlace> } {
   const stationInformation = withoutStations(withStringIds(information), system.testStations);
-  const stationStatus = withStringIds(status);
+  const stationStatus = withStringIds(system.docksHoldBikes ? withFreeDocks(status as StationStatus) as DockedStationStatus : status);
   const kindOf = (typeId: string) => {
     const kind = gbfsVehicleKind(types.get(typeId), system.provider);
     return kind === 'scooter' && !system.stationScooters ? null : kind;
@@ -1746,6 +1756,7 @@ function dockedShare(
 }
 
 const DOCKED_TYPES_BY_ID = new Map<string, VehicleType>(DOCKED_BIKE_TYPES.map(type => [type.vehicle_type_id, type]));
+const VELOSPOT_TYPES_BY_ID = new Map<string, VehicleType>(VELOSPOT_BIKE_TYPES.map(type => [type.vehicle_type_id, type]));
 
 /**
  * A docked share read from TfL's BikePoint API (tflBikePoint), Santander Cycles in London: one request, its
@@ -1788,10 +1799,10 @@ async function fetchVelospotStationBikes(
   const result = await fetchJson<unknown>(system.discoveryUrl, { revalidate: STATUS_REVALIDATE_SECONDS });
   validateVelospotStations(result.data);
   const { information, status } = velospotStations(result.data);
-  const { vehicles, places } = dockedShare(system, information, status, new Set(), DOCKED_TYPES_BY_ID);
+  const { vehicles, places } = dockedShare(system, information, status, new Set(VELOSPOT_TYPES_BY_ID.keys()), VELOSPOT_TYPES_BY_ID);
   return {
     observedAt: result.fetchedAt,
-    vehicles: filterVehicles(system.id, vehicles, DOCKED_TYPES_BY_ID, { ...query, bounds }, NO_PLANS, undefined, undefined, places)
+    vehicles: filterVehicles(system.id, vehicles, VELOSPOT_TYPES_BY_ID, { ...query, bounds }, NO_PLANS, undefined, undefined, places)
       .filter(vehicle => systemServesPoint(system, vehicle.lat, vehicle.lng) && isBike(vehicle)),
     stale: result.stale,
     stations: [...places.values()],

@@ -203,7 +203,8 @@ export interface RegionalScooterSystem extends ScooterServiceArea {
   motorisedBikes?: true;
   /**
    * The free docks its stations give are all their docks, those with a bike in them too: Vélo Tanlib's in Niort, whose
-   * La Brèche gave 26 with 18 bikes in them, where its own map had 9 free (23 December 2026). Its bikes are taken off.
+   * La Brèche gave 26 with 18 bikes in them, where its own map had 9 free (23 December 2026), and Blue-bike's in Belgium,
+   * whose 338 stations each gave their capacity (24 December 2026). The bikes at a station are taken off them.
    */
   docksHoldBikes?: true;
   /**

@@ -63,6 +63,15 @@ describe('rental links', () => {
     expect(safeRentalUri('ryde', link)).toBeNull();
   });
 
+  it('keeps nextbike\'s links on the hosts of the cities\' own apps, and Beryl\'s in Greater Manchester', () => {
+    const place = 'https://velhop.nextbike.app/places/1';
+    expect(safeRentalUri('nextbike', place)).toBe(place);
+    expect(safeRentalUri('nextbike', 'https://evilnextbike.app/places/1')).toBeNull();
+    const bay = 'https://manchester.beryl.host/gbfs?$deeplink_path=gbfs_bay&bay_id=1&scheme_id=15';
+    expect(safeRentalUri('beryl', bay)).toBe(bay);
+    expect(safeRentalUri('beryl', 'https://other.beryl.host/gbfs')).toBeNull();
+  });
+
   it('keeps the link to each Yoio scooter, on its own host only', () => {
     const link = 'https://rideyoio.app.link/1072';
     expect(normalizeRentalUris('yoio', { ios: link, android: link, web: 'https://rideyoio.app.link/' }))

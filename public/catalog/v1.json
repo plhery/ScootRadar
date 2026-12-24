@@ -1,5 +1,5 @@
 {
-"revision": "325257287222c9f8",
+"revision": "79842bbfa21ec7bc",
 "schema": 1,
 "providers": [
 {"key":"bolt","name":"Bolt","initials":"B","color":"#0b6e4f","app":{"link":"https://bolt.sng.link/Epy3j/o9sr","appStoreId":675033630,"googlePlayId":"ee.mtakso.client"},"systemIds":{"exact":[],"prefixes":["bolt"]},"rental":{"schemes":["bolt"],"hosts":["bolt.eu","bolt.com"]},"switzerland":true},
@@ -11,7 +11,7 @@
 {"key":"pony","name":"Pony","initials":"P","color":"#00a7a0","systemIds":{"exact":[],"prefixes":["pony"]},"rental":{"schemes":["co.ponybikes.mercury","co.ponybikes.venus"],"hosts":["getapony.com"]}},
 {"key":"publibike","name":"PubliBike / Velospot","initials":"PB","color":"#9b59b6","app":{"link":"https://app.publibike.ch/","appStoreId":6739938966,"googlePlayId":"ch.publibike2.app"},"systemIds":{"exact":["velospot"],"prefixes":["publibike"]},"rental":{"schemes":["publibike","velospot"],"hosts":["publibike.ch","velospot.info"]},"switzerland":true},
 {"key":"zeus","name":"Zeus","initials":"Z","color":"#f82519","systemIds":{"exact":[],"prefixes":["zeus"]},"rental":{"schemes":[],"hosts":["zeus.city","ridezeus.app.link"]}},
-{"key":"beryl","name":"Beryl","initials":"Be","color":"#00c896","app":{"link":"https://beryl.app/","appStoreId":1386768364,"googlePlayId":"cc.beryl.basis"},"systemIds":{"exact":[],"prefixes":["beryl"]},"rental":{"schemes":["beryl-basis"],"hosts":["beryl.app","beryl.cc"]}},
+{"key":"beryl","name":"Beryl","initials":"Be","color":"#00c896","app":{"link":"https://beryl.app/","appStoreId":1386768364,"googlePlayId":"cc.beryl.basis"},"systemIds":{"exact":[],"prefixes":["beryl"]},"rental":{"schemes":["beryl-basis"],"hosts":["beryl.app","beryl.cc","manchester.beryl.host"]}},
 {"key":"ryde","name":"Ryde","initials":"R","color":"#2f8413","systemIds":{"exact":[],"prefixes":["ryde"]},"rental":{"schemes":["rydelink","ryde-linking"],"hosts":["ryde.vip"]}},
 {"key":"hoppy","name":"Hoppy","initials":"Ho","color":"#22c5aa","systemIds":{"exact":[],"prefixes":["hoppy"]},"rental":{"schemes":[],"hosts":["ride-hoppy.app.link","behoppy.eu"]}},
 {"key":"ride_mobility","name":"Ride Mobility","initials":"RM","color":"#b21f5a","systemIds":{"exact":[],"prefixes":["ride_mobility"]},"rental":{"schemes":[],"hosts":["ridemobility.app.link","ridemobility.eu"]}},
@@ -47,7 +47,7 @@
 {"key":"swabi","name":"Swabi","initials":"Sb","color":"#5b6b80","systemIds":{"exact":[],"prefixes":["swabi_"]},"rental":{"schemes":[],"hosts":["this-product.com"]}},
 {"key":"velib","name":"Vélib’","initials":"Vé","color":"#1a6fb8","app":{"link":"https://www.velib-metropole.fr/","appStoreId":577807727,"googlePlayId":"com.paris.velib"},"systemIds":{"exact":[],"prefixes":["velib_"]},"rental":{"schemes":[],"hosts":[]}},
 {"key":"bike_share_toronto","name":"Bike Share Toronto","initials":"BT","color":"#00843d","app":{"link":"https://bikesharetoronto.com/","appStoreId":6499236069,"googlePlayId":"com.lyft.android.torontoapp"},"systemIds":{"exact":[],"prefixes":["bike_share_toronto"]},"rental":{"schemes":[],"hosts":[]}},
-{"key":"nextbike","name":"nextbike","initials":"Nb","color":"#0040d0","app":{"link":"https://www.nextbike.net/","appStoreId":504288371,"googlePlayId":"de.nextbike"},"systemIds":{"exact":[],"prefixes":["nextbike_"]},"rental":{"schemes":["nextbike"],"hosts":["nextbike.net","nxtb.it"]}},
+{"key":"nextbike","name":"nextbike","initials":"Nb","color":"#0040d0","app":{"link":"https://www.nextbike.net/","appStoreId":504288371,"googlePlayId":"de.nextbike"},"systemIds":{"exact":[],"prefixes":["nextbike_"]},"rental":{"schemes":["nextbike"],"hosts":["nextbike.net","nextbike.app","nxtb.it"]}},
 {"key":"callabike","name":"Call a Bike","initials":"CB","color":"#c50014","app":{"link":"https://www.callabike.de/","appStoreId":420360589,"googlePlayId":"de.bahn.callabike"},"systemIds":{"exact":[],"prefixes":["callabike"]},"rental":{"schemes":["callabike"],"hosts":["callabike.de"]}},
 {"key":"bicing","name":"Bicing","initials":"Bc","color":"#d8191b","app":{"link":"https://www.bicing.barcelona/","appStoreId":1439898721,"googlePlayId":"cat.bcn.smoubcn"},"systemIds":{"exact":[],"prefixes":["bicing"]},"rental":{"schemes":[],"hosts":[]}},
 {"key":"bicimad","name":"BiciMAD","initials":"BM","color":"#0070c8","app":{"link":"https://www.bicimad.com/","appStoreId":1263402487,"googlePlayId":"com.emtmadrid.bicimad.gestion2"},"systemIds":{"exact":[],"prefixes":["bicimad"]},"rental":{"schemes":[],"hosts":[]}},

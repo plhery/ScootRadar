@@ -44,6 +44,16 @@ describe('NS\'s list of OV-fiets locations', () => {
       .toEqual([['ut016', 12, true, false], ['ut020', 4, true, false], ['ut021', 0, true, false], ['uto_002', 7, true, false]]);
   });
 
+  it('rents nothing at a location that says it is closed, and holds e-bikes at one called OV-ebike', () => {
+    const at = (code: string, description: string, open?: string) => ({ ...location(code, description, 52, 5, '21'), open });
+    const { status } = nsOvFietsStations({ payload: [{ locations: [at('a', 'Utrecht Centraal Knoop', 'No'), at('b', 'Zwolle', 'Unknown'),
+      at('c', 'Assen'), at('gn004', 'OV-ebike Groningen', 'Yes')] }] });
+    // Its bikes go back all the same: a place shut for the night isn't one without a dock.
+    expect(status.data.stations.map(station => [station.station_id, station.is_renting, station.is_returning, station.num_bikes_available_types]))
+      .toEqual([['a', false, true, undefined], ['b', true, true, undefined], ['c', true, true, undefined],
+        ['gn004', true, true, [{ mechanical: 0 }, { ebike: 21 }]]]);
+  });
+
   it('is no data when it lists no location, and a change of shape, counted, when it can\'t be read', () => {
     const before = sourceShapeErrors().get('ns-ovfiets');
     expect(before).toBe(0);

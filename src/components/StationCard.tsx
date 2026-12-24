@@ -44,7 +44,7 @@ export default function StationCard({ selection, onClose, walk: cardWalk }: Stat
     minutes: formatNumber(walkingMinutes(walk.distanceM)),
     ...(walk.place ? { place: walk.place } : {}),
   });
-  // A virtual station is unnamed: its app names it by a code.
+  // Empty for Lime's and Pony's parking spots, which their feeds name by codes, and PubliBike's, unnamed.
   const place = station.name.trim();
   const closed = !station.renting;
   // All electric, as Lime's: "e-bikes to rent"; some, as Beryl's: how many, beside.

@@ -56,6 +56,16 @@ async function jsonBody(response: Response, maxBytes: number): Promise<unknown> 
   catch { throw new Error('GCOO returned invalid JSON'); }
 }
 
+const METRES_IN: Partial<Record<string, number>> = { km: 1000, mi: 1609.344 };
+const unknownUnits = new Set<string>();
+/** A unit of a marker's distance not known here, logged once each: its scooters have no range until it is. */
+function noteUnknownUnit(unit: unknown): void {
+  const name = String(unit).slice(0, 20);
+  if (unknownUnits.has(name) || unknownUnits.size >= 10) return;
+  unknownUnits.add(name);
+  console.warn(JSON.stringify({ event: 'gcoo_unknown_distance_unit', unit: name }));
+}
+
 /** The map's markers: idle scooters, and the clusters standing for vehicles a box too wide leaves out. */
 export function parseGcooMarkers(payload: unknown): GcooMarkers {
   feedFields.noteReply('gcoo/markers', payload);
@@ -83,8 +93,11 @@ export function parseGcooMarkers(payload: unknown): GcooMarkers {
     const battery = typeof marker.battery === 'number' && Number.isInteger(marker.battery) &&
       marker.battery >= 0 && marker.battery <= 100 ? marker.battery : null;
     const distance = object(marker.movable_distance_info);
-    const range = distance?.unit === 'km' && typeof distance.value === 'number' && Number.isFinite(distance.value) &&
-      distance.value >= 0 && distance.value <= 200 ? Math.round(distance.value * 1000) : null;
+    // Korea's markers give it in km; its American towns' app speaks of miles.
+    const unit = METRES_IN[distance?.unit as string];
+    const range = unit && typeof distance?.value === 'number' && Number.isFinite(distance.value) &&
+      distance.value >= 0 && distance.value * unit <= 200_000 ? Math.round(distance.value * unit) : null;
+    if (distance && !unit) noteUnknownUnit(distance.unit);
     // One list of markers, one id space: a bicycle's id is never a scooter's.
     markers.vehicles.push({ id: marker.id as number, lat, lng, battery, range_m: range, ...bike && { vehicle_type: 'ebike' as const } });
   }

@@ -85,7 +85,8 @@ feeds"), and Lime's Paris and Nice, added that day as bike areas
 whose 7,095 and 1,028 e-bikes are almost all at its parking spots, counted there as Lime's app does. A feed is flagged
 `bikeStations` where at least about a quarter of its bikes, and some twenty, were docked on 1 December. The cache reads
 the feed's `station_information` and `station_status` with its vehicles (src/lib/bikeStations.ts): a station it
-serves, with a status, named (a virtual one unnamed: Lime names them "updated" or by a code, Pony by an id), renting
+serves, with a status, named (a virtual one too since 24 December 2026, but for Lime's, which names them "updated" or by
+a code, and Pony's, by an id; MEVO's by its address, its names being codes), renting
 when `is_renting` and, but for a virtual one, `is_installed`, with its places to return (`docks`, 0 when not
 returning, none for a virtual one) and its rental links. A docked bike keeps its place among the vehicles with a
 `station_id`, the station's id (`<feed>:<station>`), so the apps of before (1.5.4) draw it as a bike; the answer gains
@@ -121,7 +122,7 @@ Android's the same); the apps of before draw a docked share's bikes as dots from
 A docked share whose feed lists its bikes one by one with their station (`bikeStations` with `stationedBikesOnly`:
 levélo, Vélivert, Vilvolt, Vélonecy, Vélo Tanlib and HSL's in Helsinki) says so too since 23 December 2026: until then
 its signs came only close in, as a parking spot's. A station in `testStations` (a test dock, a workshop, a station
-listed twice) is left out with its bikes. `docksHoldBikes` is for a feed whose free docks are all its docks, and
+listed twice) is left out with its bikes. `docksHoldBikes` is for a feed whose free docks are all its docks (Vélo Tanlib's, Blue-bike's), and
 `motorisedBikes` for one whose types call its e-bikes pedal bikes.
 Since 2 December 2026, once both apps' 1.5.5 were live, the other docked systems that release knows, Vélib' first
 (docs/bikes-catalog-plan.md, "Switched on: the held bike feeds").
@@ -152,8 +153,8 @@ so the apps of before show it as the e-bike or bike it is. A station counts them
 electric or not; absent for none). On 17 December 2026 nextbike typed cargo bikes in 28 of the 118 systems in the
 catalogs (Norderstedt, Dresden, Nürnberg, Usedom, Wrocław, Konstanz's Konrad, Marburg's and Friedrichsdorf's e-Cargo
 and e-Dolly stations among them); its other types, as its children's bikes, its trailers (Radanhänger, `other`) and
-its hand bikes, are not cargo bikes, and an `other` type stays off the map as before. Not yet: PubliBike's cargo
-e-bikes (type 4 of its station list, read as Vélib's two kinds, src/lib/velospotStations.ts), the docked shares
+its hand bikes, are not cargo bikes, and an `other` type stays off the map as before. PubliBike's ten cargo e-bikes
+(type 4 of its station list, src/lib/velospotStations.ts) since 24 December 2026. Not yet: the docked shares
 counted by kind without types, and the app maps that name no cargo type, or leave it out (Voi's `cargo_bike`).
 
 ## The apps

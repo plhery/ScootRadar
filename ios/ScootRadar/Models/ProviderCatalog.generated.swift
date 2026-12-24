@@ -394,7 +394,10 @@ extension ScooterRentalLinkPolicy {
         "pony": ProviderPolicy(schemes: ["co.ponybikes.mercury","co.ponybikes.venus"], httpsHosts: ["getapony.com"]),
         "publibike": ProviderPolicy(schemes: ["publibike","velospot"], httpsHosts: ["publibike.ch","velospot.info"]),
         "zeus": ProviderPolicy(schemes: [], httpsHosts: ["zeus.city","ridezeus.app.link"]),
-        "beryl": ProviderPolicy(schemes: ["beryl-basis"], httpsHosts: ["beryl.app","beryl.cc"]),
+        // manchester.beryl.host is Greater Manchester's, whose 291 bays link each to it: Beryl's app for that scheme
+        // claims it (cc.beryl.GreaterManchester), and a phone without the app is sent to its store page. The others
+        // link on beryl.app.
+        "beryl": ProviderPolicy(schemes: ["beryl-basis"], httpsHosts: ["beryl.app","beryl.cc","manchester.beryl.host"]),
         // Ryde's link carries the scooter's IMEI. The website's rules drop its query, and the page still sends the
         // rider to the app; the apps' rules keep it.
         "ryde": ProviderPolicy(schemes: ["rydelink","ryde-linking"], httpsHosts: ["ryde.vip"]),
@@ -464,8 +467,9 @@ extension ScooterRentalLinkPolicy {
         // nextbike runs some 200 bike shares in Europe, many under a city's name (METROROWER in Warsaw, WienMobil Rad,
         // KVB Rad), each rented in the nextbike app. Its feeds (GBFS 2.3, one a system) list each bike, the docked ones
         // with their station, and link bikes and stations on app.nextbike.net, which both its apps claim (its feeds'
-        // rental_apps), with nxtb.it for the web.
-        "nextbike": ProviderPolicy(schemes: ["nextbike"], httpsHosts: ["nextbike.net","nxtb.it"]),
+        // rental_apps), or where the city has an app of its own on that app's host (velhop.nextbike.app in Strasbourg,
+        // whose app claims it, and AMBici's, Mainz's and Bizkaibizi's), with nxtb.it for the web.
+        "nextbike": ProviderPolicy(schemes: ["nextbike"], httpsHosts: ["nextbike.net","nextbike.app","nxtb.it"]),
         // Call a Bike is Deutsche Bahn Connect's bike share. Its feed (GBFS 3.0, on MobiData BW) lists each bike, the
         // docked ones with their station, and links each on www.callabike.de/bike?number=, its app's scheme
         // callabike:// (rental_apps). Its red is DB's darker one, so as not to be taken for Zeus's (#f82519) where both

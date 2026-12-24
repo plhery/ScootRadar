@@ -1195,7 +1195,8 @@
         }
       ],
       "bikesOnly": true,
-      "dockedBikes": true
+      "dockedBikes": true,
+      "docksHoldBikes": true
     },
     {
       "id": "donkey_be_antwerp",

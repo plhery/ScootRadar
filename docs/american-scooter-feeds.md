@@ -1318,7 +1318,8 @@ May 2026 request to make that permanent was undecided as far as found on
 - **Lyft** writes `is_reserved` and `is_disabled` as 0 and 1, its prices as
   strings ("1.00"), and links no plan from its vehicles or their types. Its
   plan for scooters is `SCOOTER_SINGLE_RIDE`, used where the feed lists it and
-  has one scooter type naming no plan. Its link is one per city, which opens
+  has one scooter type naming no plan, and so are `EBIKE_SINGLE_RIDE` and
+  `BIKE_SINGLE_RIDE` for its bikes since 24 December 2026. Its link is one per city, which opens
   the app's code scanner (`chi.lft.to/lastmile_qr_scan`, and
   `lyft.biketownpdx.com/lastmile_qr_scan` in Portland). No `last_reported`.
   Its systems carry the names of the cities' bike shares, Divvy and Biketown,

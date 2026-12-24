@@ -320,6 +320,9 @@ describe('the United States', () => {
       const plans = { pricing: new Map([['SCOOTER_SINGLE_RIDE', { currency: 'USD', unlock_fee_minor_units: 100, minute_fee_minor_units: 44 }]]),
         names: new Map() };
       expect([...unlinkedPlans('lyft', typesById, plans)]).toEqual([['3', 'SCOOTER_SINGLE_RIDE']]);
+      // Each kind of ride's plan is its own type's.
+      expect([...unlinkedPlans('lyft', typesById, { ...plans, pricing: new Map(['EBIKE_SINGLE_RIDE', 'BIKE_SINGLE_RIDE', 'DAY_PASS']
+        .map(id => [id, plans.pricing.get('SCOOTER_SINGLE_RIDE')!])) })]).toEqual([['1', 'BIKE_SINGLE_RIDE'], ['2', 'EBIKE_SINGLE_RIDE']]);
       expect(unlinkedPlans('lyft', typesById, { pricing: new Map(), names: new Map() }).size).toBe(0);
       expect(unlinkedPlans('lyft', new Map([...typesById, ['4', { ...types[2], vehicle_type_id: '4' }]]), plans).size).toBe(0);
       expect(unlinkedPlans('lyft', new Map([['3', { ...types[2], default_pricing_plan_id: 'OTHER' }]]), plans).size).toBe(0);
