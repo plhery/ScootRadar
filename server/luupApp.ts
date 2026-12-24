@@ -8,7 +8,6 @@ import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
 import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterFeeds';
 import type { MapBounds, ParkingLocation, Vehicle } from '../src/lib/types';
 import { idPhase } from './feedScheduler';
-import { LuupScooterPorts } from './luupPorts';
 import { Pacer } from './sweeps';
 
 const ORIGIN = 'https://asia-northeast1-luup-prod.cloudfunctions.net';
@@ -209,7 +208,21 @@ function portOpen(port: Record<string, unknown>, now: number): boolean {
   return allowed(day) && (opens.Hol == null && closes.Hol == null || allowed('Hol'));
 }
 
-interface Port { id: string; lat: number; lng: number; name: unknown; scooters: number; full: boolean }
+interface Port { id: string; lat: number; lng: number; name: unknown; scooters: number; spot: boolean }
+
+const list = (value: unknown): unknown[] => Array.isArray(value) ? value : [];
+const labelsOf = (port: Record<string, unknown>) => list(port.labels).map(label => String(object(label)?.label ?? ''));
+/** "Only residents of this building may use this port" and its like: neither its scooters nor its places are for other riders. */
+const PRIVATE_LABEL = /(?:居住者|入居者|関係者|会員|社員|従業員|職員|学生|宿泊者).{0,6}(?:のみ|限定|専用)/;
+/** Words that keep some riders, or some rides, away from a port: "only", "reserved for", "not possible", "stopped", "closed". */
+const LIMITING_LABEL = /のみ|専用|不可|できません|停止|閉鎖|休止|中止/;
+/** The hours of a port in words. Some of them end after midnight ("7:00 - 27:00"). */
+const HOURS_LABEL = /利用可能時間/;
+const hoursInWordsAlone = (port: Record<string, unknown>) => port.openAt == null && port.closeAt == null && labelsOf(port).some(label => HOURS_LABEL.test(label));
+
+/** Whether a rider may end a scooter ride at an open port: it takes scooters by its own word, isn't full, and nothing it says speaks against it. */
+const endsScooterRides = (port: Record<string, unknown>) => list(port.locatableDeviceCategories).includes('kickboard') &&
+  port.returnableDeviceCount !== 0 && !hoursInWordsAlone(port) && !labelsOf(port).some(label => LIMITING_LABEL.test(label));
 
 /** The ports of a city that are open now. Throws at a reply that is not a list of ports, so that it isn't taken for a city without any. */
 function openPorts(payload: unknown, system: RegionalScooterSystem, now: number): Port[] {
@@ -227,9 +240,11 @@ function openPorts(payload: unknown, system: RegionalScooterSystem, now: number)
       !Number.isFinite(location.latitude) || !Number.isFinite(location.longitude) ||
       location.latitude < 24 || location.latitude > 46 || location.longitude < 122 || location.longitude > 146 ||
       !Number.isSafeInteger(count) || (count as number) < 0 || (count as number) > 500) throw new Error('Invalid LUUP port');
-    const open = port.isAvailable && portOpen(port, now) && boundsContainPoint(system.bounds, location.latitude, location.longitude);
+    const open = port.isAvailable && portOpen(port, now) && boundsContainPoint(system.bounds, location.latitude, location.longitude) &&
+      !labelsOf(port).some(label => PRIVATE_LABEL.test(label));
     ports.set(port.portId, open ? { id: port.portId, lat: location.latitude, lng: location.longitude, name: port.name,
-      scooters: count as number, full: port.returnableDeviceCount === 0 } : undefined);
+      // A port's scooters stand at the very point it does, where its sign would hide them: only a port without one gets a sign.
+      scooters: count as number, spot: !count && endsScooterRides(port) } : undefined);
   }
   return [...ports.values()].filter(port => port !== undefined);
 }
@@ -274,65 +289,48 @@ const PORT_COUNT_EVERY_MS = 24 * 3_600_000;
 /** When each city's ports were last counted in the log. */
 const portsCounted = new Map<string, number>();
 
-/** The ten most frequent of some values, with how often each came. */
-const mostFrequent = (values: readonly string[]) => {
+/** The most frequent of some values, with how often each came. */
+const mostFrequent = (values: readonly string[], most: number) => {
   const counts = new Map<string, number>();
   for (const value of values) counts.set(value, (counts.get(value) ?? 0) + 1);
-  return Object.fromEntries([...counts].sort((a, b) => b[1] - a[1]).slice(0, 10));
+  return Object.fromEntries([...counts].sort((a, b) => b[1] - a[1]).slice(0, most));
 };
 
 /**
- * Once a day, what the reply says of a city's ports: how many there are, are switched off, are closed at this hour, have
- * no free place, and how many of the full ones hold as many vehicles as they have places; then, by the kinds of vehicle a
- * port says it takes, how many have a scooter, a bike, or a place left for a scooter by the app's own badge; and the
- * labels and tags some carry.
+ * Once a day, what the reply says of a city's ports: how many there are, are switched off, are closed at this hour, give their
+ * hours in words alone, have no free place, and got a sign; by the kinds of vehicle a port says it takes, how many have a
+ * scooter; and the labels, and the notes on finding a port, that may say who can't use it.
  */
-export function countLuupPorts(payload: unknown, system: RegionalScooterSystem, now: number, counted = portsCounted) {
+export function countLuupPorts(payload: unknown, system: RegionalScooterSystem, now: number, spots: number, counted = portsCounted) {
   if (now - (counted.get(system.id) ?? -Infinity) < PORT_COUNT_EVERY_MS || !Array.isArray(payload)) return;
   counted.set(system.id, now);
-  const number = (value: unknown) => typeof value === 'number' ? value : 0;
-  const list = (value: unknown) => Array.isArray(value) ? value as unknown[] : [];
   const ports = payload.map(object).filter(port => port && typeof port.cityId === 'string' && system.luupAppCities?.includes(port.cityId)) as Record<string, unknown>[];
-  const count = { ports: ports.length, off: 0, closed: 0, closedFull: 0, full: 0, fullByVehicles: 0, unsaid: 0, scootersUnable: 0 };
-  const takes: Record<string, { ports: number; scooter: number; bike: number; full: number; badges: string[] }> = {};
+  const count = { ports: ports.length, spots, off: 0, closed: 0, hoursInWords: 0, full: 0, unsaid: 0 };
+  const takes: Record<string, { ports: number; scooter: number }> = {};
   for (const port of ports) {
-    const scooters = number(port.availableKickboardCount), bikes = number(port.availableCycleCount);
-    const full = port.returnableDeviceCount === 0, closed = port.isAvailable === true && !portOpen(port, now);
     if (port.isAvailable !== true) count.off++;
-    if (closed) count.closed++;
-    if (closed && full) count.closedFull++;
-    if (full) count.full++;
-    if (full && scooters + bikes + number(port.availableSeatboardCount) >= number(port.maximumDeviceCount)) count.fullByVehicles++;
+    else if (!portOpen(port, now)) count.closed++;
+    if (hoursInWordsAlone(port)) count.hoursInWords++;
+    if (port.returnableDeviceCount === 0) count.full++;
     if (typeof port.returnableDeviceCount !== 'number') count.unsaid++;
-    if (number(port.unableKickboardCount) > 0) count.scootersUnable++;
-    const kind = takes[list(port.locatableDeviceCategories).map(String).sort().join('+').slice(0, 80) || 'unsaid'] ??= { ports: 0, scooter: 0, bike: 0, full: 0, badges: [] };
+    const kind = takes[list(port.locatableDeviceCategories).map(String).sort().join('+').slice(0, 80) || 'unsaid'] ??= { ports: 0, scooter: 0 };
     kind.ports++;
-    if (scooters) kind.scooter++;
-    if (bikes) kind.bike++;
-    if (full) kind.full++;
-    kind.badges.push(`${full ? 'full' : 'free'}:${String(object(object(object(port.pinBadgeUi)?.searchType)?.capacity)?.kickboardOnly).slice(0, 40)}`);
+    if (port.availableKickboardCount) kind.scooter++;
   }
-  console.log(JSON.stringify({ event: 'luup_ports', system: system.id, ...count,
-    takes: Object.fromEntries(Object.entries(takes).map(([kind, { badges, ...rest }]) => [kind, { ...rest, badges: mostFrequent(badges) }])),
-    labels: mostFrequent(ports.flatMap(port => list(port.labels).map(label => String(object(label)?.label).slice(0, 80)))),
-    tags: mostFrequent(ports.flatMap(port => list(port.tags).map(tag => String(tag).slice(0, 80)))) }));
+  console.log(JSON.stringify({ event: 'luup_ports', system: system.id, ...count, takes,
+    labels: mostFrequent(ports.flatMap(labelsOf).filter(label => !HOURS_LABEL.test(label)).map(label => label.slice(0, 80)), 40),
+    notes: mostFrequent(ports.map(port => String(port.detail ?? '')).filter(note => LIMITING_LABEL.test(note)).map(note => note.slice(0, 80)), 15) }));
 }
 
-export const luupScooterPorts = new LuupScooterPorts();
-
-export async function collectLuupRegion(system: RegionalScooterSystem, read = sharedPortRead(system.bounds),
-  scooterPorts = luupScooterPorts): Promise<SourceVehicles> {
+export async function collectLuupRegion(system: RegionalScooterSystem, read = sharedPortRead(system.bounds)): Promise<SourceVehicles> {
   if (!system.luupAppCities?.length) throw new Error('Not a LUUP app map region');
   const { observedAt, payload } = await read();
-  countLuupPorts(payload, system, observedAt);
   const ports = openPorts(payload, system, observedAt);
-  const taking = await scooterPorts.note(ports.filter(port => port.scooters).map(port => port.id), observedAt);
-  // A ride ends at a port alone, so an open one that takes scooters is a parking spot, unless it says it has no free place.
-  // A port's scooters stand at the very point it does, where its sign would hide them: only a port without one gets a sign.
   // The spots come with the scooters and stand as long: a city nobody watches, read once a day, shows neither until the read
   // a rider starts.
-  const locations = ports.filter(port => !port.full && !port.scooters && taking.has(port.id)).map((port): ParkingLocation => ({
+  const locations = ports.filter(port => port.spot).map((port): ParkingLocation => ({
     id: `${system.id}:${port.id}`, provider: 'luup', name: stationName(port.name, system.city, 'ja'), lat: port.lat, lng: port.lng, mandatory: true }));
+  countLuupPorts(payload, system, observedAt, locations.length);
   return { observedAt, stale: false, vehicles: scootersAt(ports, system), parking: { locations, observedAt, stale: false } };
 }
 

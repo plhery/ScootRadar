@@ -71,14 +71,16 @@ the port list was read whole from the start.
 - A port with a scooter gets no sign. LUUP gives its scooters their port's own
   coordinates, so the sign, drawn over the point, would hide them. Other
   operators' scooters stand around their spot, beside its sign.
-- LUUP very likely has ports for its bikes alone, and the reply doesn't say which:
-  `portType` is empty at every one. On 24 December 2026, 48 of Kyoto's 161 ports
-  with six vehicles or more had no scooter, and 3 no bike; in Osaka 24 of 223, in
-  Fukuoka 11 of 30. So a port gets a sign only if a read of the last 30 days
-  found a scooter there. The cache keeps those ports in
-  `luup-scooter-ports.json` beside the snapshot (`server/luupPorts.ts`). It
-  started empty, so the signs grow in number over the first days, slowest in a
-  city read once a day.
+- `locatableDeviceCategories` says which vehicles a port takes: `cycle`,
+  `kickboard`, `seatboard`. Only a port that names `kickboard` gets a sign. On
+  24 December 2026, 161 of Tokyo's 9,057 ports took bikes alone, 66 of Osaka's
+  2,628, 46 of Kyoto's 1,491, 40 of Nagoya's 1,105 and 5 of Fukuoka's 485, and
+  3 of those 318 had a scooter.
+- The labels a port carries in the app are read too. A port for the residents of a
+  building ("居住者のみご利用可能") shows neither its scooters nor a sign. A port
+  whose label holds another word of refusal ("のみ", "不可", "停止"…), or gives
+  hours that `openAt` and `closeAt` don't, gets no sign: we can't tell whether a
+  ride may end there now.
 - The ports come in the reply that gives the scooters, so there is no request
   more, and they stand as long as those: 15 minutes past the last read. A city
   nobody watches is read once a day, and shows neither until the read a rider
@@ -89,8 +91,11 @@ the port list was read whole from the start.
 - The free places themselves and the hours are not shown: no other operator's
   spot has them, so they would be something new (`maximumDeviceCount`,
   `returnableDeviceCount`, `openAt`, `closeAt`).
+- `pinBadgeUi` colours the app's own pins by discount. Its capacity badge says
+  `none` at full ports as at free ones, so it doesn't help.
 - `luup_ports` in the cache's log counts a city's ports once a day: how many
-  there are, are off, are closed at that hour, are full, and what stands at them.
+  there are, got a sign, are off, are closed at that hour, are full, what they
+  take, and the labels and notes that may say who can't use them.
 
 **Kyoto's Kamo River.** The banks of the Kamo and Takano rivers are closed to
 rented scooters by the prefecture, not by LUUP, so the map shows no zone
