@@ -3299,6 +3299,120 @@
           }
         }
       ]
+    },
+    {
+      "id": 49,
+      "type": "table",
+      "title": "Towns that list no scooter",
+      "description": "Every town whose feeds answer but have listed no available scooter for 3 days, or a stray or two, and that is not paused. The new ones come first: they had scooters 3 to 6 days ago, and the 'ScootRadar towns newly empty' alert counts them by operator and country for about 3 days. The others stay here until they are paused, retired or have scooters again; the dates to look again are in docs/coverage-gaps.md. 'Highest before' is the most of eight counts from 4 to 90 days ago.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 148,
+        "w": 24,
+        "h": 12
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "((sum by (town, provider) (label_replace(label_replace(max by (feed, provider) (max_over_time(scootradar_feed_vehicles{job=\"scootradar-cache\"}[3d:1h])), \"town\", \"$1\", \"feed\", \"(.*)\"), \"town\", \"${1}_000\", \"feed\", \"(.+_app_.+)_[0-9]{3}\")) <= on (town) group_left () (clamp_min((sum by (town) (label_replace(label_replace(max by (feed) (label_replace(scootradar_feed_vehicles{job=\"scootradar-cache\"} offset 4d, \"before\", \"4d\", \"\", \"\") or label_replace(scootradar_feed_vehicles{job=\"scootradar-cache\"} offset 8d16h, \"before\", \"8d16h\", \"\", \"\") or label_replace(scootradar_feed_vehicles{job=\"scootradar-cache\"} offset 13d8h, \"before\", \"13d8h\", \"\", \"\") or label_replace(scootradar_feed_vehicles{job=\"scootradar-cache\"} offset 20d, \"before\", \"20d\", \"\", \"\") or label_replace(scootradar_feed_vehicles{job=\"scootradar-cache\"} offset 30d, \"before\", \"30d\", \"\", \"\") or label_replace(scootradar_feed_vehicles{job=\"scootradar-cache\"} offset 45d, \"before\", \"45d\", \"\", \"\") or label_replace(scootradar_feed_vehicles{job=\"scootradar-cache\"} offset 60d, \"before\", \"60d\", \"\", \"\") or label_replace(scootradar_feed_vehicles{job=\"scootradar-cache\"} offset 90d, \"before\", \"90d\", \"\", \"\")), \"town\", \"$1\", \"feed\", \"(.*)\"), \"town\", \"${1}_000\", \"feed\", \"(.+_app_.+)_[0-9]{3}\")) >= 20) * 0.02, 2) or max by (town) (label_replace(label_replace(scootradar_feed_vehicles{job=\"scootradar-cache\"}, \"town\", \"$1\", \"feed\", \"(.*)\"), \"town\", \"${1}_000\", \"feed\", \"(.+_app_.+)_[0-9]{3}\")) * 0)) and on (town) label_replace(label_replace(max by (feed) (scootradar_feed_vehicles{job=\"scootradar-cache\"}) unless on (feed) (max by (feed) (scootradar_feed_paused{job=\"scootradar-cache\"}) == 1) unless on (feed) (max by (feed) (avg_over_time(scootradar_feed_state{job=\"scootradar-cache\", state=\"expired\"}[1d:30m])) > 0.5), \"town\", \"$1\", \"feed\", \"(.*)\"), \"town\", \"${1}_000\", \"feed\", \"(.+_app_.+)_[0-9]{3}\")) * on (town) group_left (country) max by (town, country) (label_replace(label_replace(max by (feed, country) (scootradar_feed_info{job=\"scootradar-cache\"}), \"town\", \"$1\", \"feed\", \"(.*)\"), \"town\", \"${1}_000\", \"feed\", \"(.+_app_.+)_[0-9]{3}\"))",
+          "legendFormat": "__auto",
+          "range": false,
+          "instant": true,
+          "refId": "A",
+          "format": "table"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "sum by (town) (label_replace(label_replace(max by (feed) (max_over_time(scootradar_feed_vehicles{job=\"scootradar-cache\"}[3d:3h] offset 3d)), \"town\", \"$1\", \"feed\", \"(.*)\"), \"town\", \"${1}_000\", \"feed\", \"(.+_app_.+)_[0-9]{3}\")) and on (town) (sum by (town) (label_replace(label_replace(max by (feed) (scootradar_feed_vehicles{job=\"scootradar-cache\"}), \"town\", \"$1\", \"feed\", \"(.*)\"), \"town\", \"${1}_000\", \"feed\", \"(.+_app_.+)_[0-9]{3}\")) <= 2)",
+          "legendFormat": "__auto",
+          "range": false,
+          "instant": true,
+          "refId": "B",
+          "format": "table"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "sum by (town) (label_replace(label_replace(max by (feed) (label_replace(scootradar_feed_vehicles{job=\"scootradar-cache\"} offset 4d, \"before\", \"4d\", \"\", \"\") or label_replace(scootradar_feed_vehicles{job=\"scootradar-cache\"} offset 8d16h, \"before\", \"8d16h\", \"\", \"\") or label_replace(scootradar_feed_vehicles{job=\"scootradar-cache\"} offset 13d8h, \"before\", \"13d8h\", \"\", \"\") or label_replace(scootradar_feed_vehicles{job=\"scootradar-cache\"} offset 20d, \"before\", \"20d\", \"\", \"\") or label_replace(scootradar_feed_vehicles{job=\"scootradar-cache\"} offset 30d, \"before\", \"30d\", \"\", \"\") or label_replace(scootradar_feed_vehicles{job=\"scootradar-cache\"} offset 45d, \"before\", \"45d\", \"\", \"\") or label_replace(scootradar_feed_vehicles{job=\"scootradar-cache\"} offset 60d, \"before\", \"60d\", \"\", \"\") or label_replace(scootradar_feed_vehicles{job=\"scootradar-cache\"} offset 90d, \"before\", \"90d\", \"\", \"\")), \"town\", \"$1\", \"feed\", \"(.*)\"), \"town\", \"${1}_000\", \"feed\", \"(.+_app_.+)_[0-9]{3}\")) and on (town) (sum by (town) (label_replace(label_replace(max by (feed) (scootradar_feed_vehicles{job=\"scootradar-cache\"}), \"town\", \"$1\", \"feed\", \"(.*)\"), \"town\", \"${1}_000\", \"feed\", \"(.+_app_.+)_[0-9]{3}\")) <= 2)",
+          "legendFormat": "__auto",
+          "range": false,
+          "instant": true,
+          "refId": "C",
+          "format": "table"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "custom": {
+            "align": "auto",
+            "filterable": true
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "sortBy": [
+          {
+            "displayName": "3 to 6 days ago",
+            "desc": true
+          }
+        ]
+      },
+      "transformations": [
+        {
+          "id": "joinByField",
+          "options": {
+            "byField": "town",
+            "mode": "inner"
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "Time 1": true,
+              "Time 2": true,
+              "Time 3": true
+            },
+            "indexByName": {
+              "provider": 0,
+              "country": 1,
+              "town": 2,
+              "Value #A": 3,
+              "Value #B": 4,
+              "Value #C": 5
+            },
+            "renameByName": {
+              "provider": "Operator",
+              "country": "Country",
+              "town": "Town",
+              "Value #A": "Most at once, last 3 days",
+              "Value #B": "3 to 6 days ago",
+              "Value #C": "Highest before"
+            }
+          }
+        }
+      ]
     }
   ]
 }

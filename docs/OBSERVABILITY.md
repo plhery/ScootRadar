@@ -680,7 +680,7 @@ The alert rules:
 | ScootRadar down for 15 minutes | either of the two above has held for 15 minutes: users see no scooters. The one rule sent to Telegram (see below) |
 | ScootRadar collector stalled | no collection has finished for 5 minutes (Swiss feeds alone finish one every few seconds) |
 | ScootRadar feed stopped | a feed served more than half of the last 7 days has been expired for 10 minutes (15 for Voi Switzerland, as Sentry), by its cadence's rule; one alert per feed, but one for Voi's twelve feeds through NRW.Mobidrom, `germany:voi_de_nrw`, whose value is how many of them are expired: the platform stalls them together, three times in the week of 14 December 2026, when they fired up to 12 alerts at once (silence it on that feed label). Not in its seasonal pause, whose days count as served, so a feed that does not come back after its season is reported; nor under a night ban at all its service areas, until 30 minutes after it, as Sentry (the ban holds the feed out for 20 minutes after it ends, then the rule waits its 10). |
-| ScootRadar feed empty | a feed, or a town read in groups, has listed no available scooter for 3 days, or no more than a stray or two, outside its seasonal pause (see [Empty feeds](#empty-feeds)); a warning, grouped by provider |
+| ScootRadar towns newly empty | towns of an operator in a country have listed no available scooter for 3 days, or no more than a stray or two, and did in the 3 days before, outside their seasonal pause (see [Empty feeds](#empty-feeds)); one alert per operator and country, with the number of towns in its label `towns`, for about 3 days; a warning in Grafana only. "Feed empty" until 24 December 2026 |
 | ScootRadar fleet dropped | of the feeds that answered an hour ago and still do, a provider lists at least 40% fewer scooters than an hour before, from 500 or more, for 25 minutes; one alert per provider, a warning in Grafana only. Several at once is a failure of the mobile networks, not ours (see [Fleets that fall together](#fleets-that-fall-together)) |
 | ScootRadar town halved | a feed, or a town read in groups, that listed 200 scooters or more at this hour yesterday lists at most half of them, for 2 hours, while its feed answers; one alert per town, grouped by provider, a warning in Grafana only (see [Towns that lose half their scooters](#towns-that-lose-half-their-scooters)) |
 | ScootRadar feed discovery stale | no successful discovery for 2 hours |
@@ -758,8 +758,20 @@ requests sent to operators.
 ### Empty feeds
 
 A feed can answer on time and list no scooter: "feed stopped" and `/ready` count it
-as served. "Feed empty" reports one that has listed no available standing scooter, by
-`scootradar_feed_vehicles`, for 3 days in Prometheus, which keeps 15. Lime's
+as served. "Towns newly empty" reports a town that has listed no available standing
+scooter, by `scootradar_feed_vehicles`, for 3 days, and had some in the 3 days before.
+It is one alert per operator and country, and it ends by itself about 3 days later. The
+dashboard's table "Towns that list no scooter" (row Towns) names the towns, the new ones
+first, and keeps every other town that lists none and isn't paused.
+
+Until 24 December 2026 the rule was called "feed empty": one alert per feed or town, for
+as long as it stayed empty, so each town had to be silenced by hand. On that day 57 were
+firing, 56 of them silenced, and one was news. The silences are no longer needed: those
+that are left match nothing and end by themselves. A town that isn't paused and is to be
+read again keeps its date in [coverage gaps](coverage-gaps.md#dates-to-check-again); no
+alert repeats it when a silence ends.
+
+What the old rule found, with the silences of the time: Lime's
 Winterthur, Zug and Wetzikon systems were the first, empty since at least 11 October
 2026; they are left out of collection since 15 October 2026, and Hopp Siglufjörður,
 Dott Tignes (now paused out of season) and Dott Bourgoin-Jallieu were settled the same
@@ -776,13 +788,14 @@ stand in for their national feeds: on standby they list nothing by design.
 - **A stray or two count as none.** Until 23 December 2026 a single scooter in 3 days kept a
   feed quiet, so nothing told of Bolt's Tallinn, 3,488 scooters on 8 December and one
   forgotten in the street from the 16th, nor of Narva, Kohtla-Järve, Arad and Voi's Arendal.
-  A feed or town that usually lists 20 or more now fires with at most 2 scooters in the 3
-  days, or 2 % of its usual count. "Usual" is the highest of five counts, 4 days to 13 days
-  and 8 hours before, 56 hours apart so that no night ban hides them all; 15 days of
-  Prometheus hold no more, and one of them read in full took 5 seconds. A town of fewer than
-  20 fires at none, as before. Such an alert ends by itself about 11 days on, once the
-  counts it compares with are the strays' too: by then the town is paused, retired, or dated
-  in [coverage gaps](coverage-gaps.md).
+  A town that usually lists 20 or more now counts as empty with at most 2 scooters in the 3
+  days, or 2 % of its usual count. "Usual" is the highest of seven counts from 4 days to 27
+  days and 8 hours before, at hours of the day that differ so that no night ban hides them
+  all. A town of fewer than 20 is empty at none.
+- **Only when it is new.** The town must have listed more than its strays from 3 to 6 days
+  before. So the alert lasts about 3 days, and a town that was already empty says nothing
+  more. A town whose pause ended, or whose feed had been down more than half of the time, 3
+  to 6 days before is reported too if it comes back with no scooter.
 - **Not in a seasonal pause.** A feed paused at any time in the last 3 days is left
   out, so one whose season has ended has 3 days to bring its scooters back. A pause
   with no set end, until the streets are clear (Ryde in Skien and Porsgrunn from 15
@@ -806,30 +819,29 @@ stand in for their national feeds: on standby they list nothing by design.
   (`lime_…_app_<town>_000` and on, src/lib/limeGrid.ts), each once in 72 hours, and a
   group over cells where no scooter stands lists none for good: on 27 October 2026, 23
   of Doha's 32 groups, 4 of Brisbane's, one of Santiago's and one of Naha's, while each
-  town held its usual fleet. A town is reported only if every group of its town has
+  town held its usual fleet. A town is counted only if every group of its town has
   listed none for 3 days, and since 4 December 2026 once, under its first group's id
   (`…_000`): that morning the rule fired 514 times by group, 375 of them for the groups
-  of Ryde's 14 Finnish and Swedish towns, where 123 feeds and towns were empty. A silence
-  of a town's groups (`…_app_<town>_[0-9]{3}`) matches its `_000`.
-- **Grouped by provider.** The rule groups its alerts by `provider` (its own
-  `group_by`, beside `alertname` and `grafana_folder`), so a provider whose towns all
-  empty at once is one group in Grafana's Alerting, Active notifications. Each feed
-  and town stays its own alert, so the silences set on a feed still hold.
+  of Ryde's 14 Finnish and Swedish towns, where 123 feeds and towns were empty.
+- **One alert per operator and country.** An operator whose towns all empty at once is one
+  alert. The number of its towns is the label `towns`, so one more town that empties is a new
+  alert with its own start, even while the first still fires.
+- **Followed for 3 days.** A town is reported only if Prometheus held scooters of it 3 to 6
+  days ago, so a new feed, or one skipped before its vehicles were exported (15 October
+  2026), waits.
 
-The rule reads each feed's 3 days of counts once, Lime's groups by town, and its pauses
-hour by hour: it took 11 seconds of Grafana's 30 on 2 November 2026, when it read
-Lime's groups three times and the pauses at every scrape, and 5 seconds since, with the
-same answers at seven times checked from 22 October to 2 November, Dott Lubliniec's
-start at 12:33 on 1 November among them. With twice the feeds it took 7 on 23 December, and
-10 once strays counted as none: at seven times from 20 December it fired for all it had, and
-for five to nine more, Tallinn's among them from the 20th.
-- **Followed for 3 days.** A feed is reported only if Prometheus held it 3 days ago, so
-  a new feed, or one skipped before its vehicles were exported (15 October 2026), waits.
+The rule reads each feed's last 3 days and the 3 before once, and the older counts as single
+points, since a range of a month took 17 to 28 of Grafana's 30 seconds. It took 8 to 11 on 24
+December 2026, the old rule 7 to 10. The two were compared town by town once a day from 17 to
+24 December. The old one started 21 alerts; the new one held all those towns but Bolt's
+Estonian areas 16 and 477, empty since the 10th, whose old alert ended and came back three
+times. It also held three towns the old one did not. It would have been one alert on the
+24th, and three to seven on the four days before.
 
 When it fires, check the operator's app or site and the town's pages, then add a
 `seasonal` window to the catalog if the city or the operator publishes one, or remove
-the feed and record it in [coverage gaps](coverage-gaps.md), or silence it in Grafana
-while waiting. A Swiss system comes from sharedmobility.ch or `OPERATOR_SWISS_SYSTEMS`,
+the feed and record it in [coverage gaps](coverage-gaps.md), or write there the date to
+look again. A Swiss system comes from sharedmobility.ch or `OPERATOR_SWISS_SYSTEMS`,
 not a catalog: add its id to `LEFT_OUT_SWISS_SYSTEMS` in `src/lib/feedCoverage.ts`, and
 remove it from `OPERATOR_SWISS_SYSTEMS` if it is there, take its operator out of its
 town's `providers` in `data/swiss-scooter-areas.json`, and the town itself if no other

@@ -1760,6 +1760,13 @@ Bonaire had feeds to add. Survey files are in
 
 ## Dates to check again
 
+Since 24 December 2026 the alert "towns newly empty" tells of a town once, for about 3
+days ([Empty feeds](OBSERVABILITY.md#empty-feeds)). The silences named below no longer
+hold anything back, and no alert comes when one ends: the dates here are the reminder,
+and the dashboard's table "Towns that list no scooter" shows which towns still list
+none. A pause that ends is different: a town that comes back from one with no scooter is
+reported after 3 days.
+
 The "feed empty" alerts silenced on 8 December 2026 are four silences in
 Grafana (Alerting, Silences, created by `scootradar-lane`): `c16d1c0b`, 22
 Bird and Spin towns, and `4858ada6`, Hopp Bahrain, both until 4 January 2027;
