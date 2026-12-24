@@ -124,9 +124,11 @@ interface ServerOptions {
 
 // The Worker's address searches report here how many requests they sent to Geoapify.
 const GEOCODE_USAGE_PATH = '/api/geocode-usage';
+// The Worker tells here of our audit token used from none of our places (src/lib/auditPlaces.ts).
+const OWN_CHECKS_PATH = '/api/own-checks';
 const ZONES_PATH = '/api/zones';
 // The Ryde bridge's paths are listed too (rydeBridge.ts): until 7 November 2026 they counted as 'other'.
-const ROUTES = new Set(['/api/scooters', ZONES_PATH, GEOCODE_USAGE_PATH, PHOTON_PATH, '/health', '/ready', '/feeds', '/metrics',
+const ROUTES = new Set(['/api/scooters', ZONES_PATH, GEOCODE_USAGE_PATH, OWN_CHECKS_PATH, PHOTON_PATH, '/health', '/ready', '/feeds', '/metrics',
   '/internal/ryde/job', '/internal/ryde/result', '/internal/ryde/status']);
 
 export function createSnapshotServer(options: ServerOptions) {
@@ -165,7 +167,7 @@ export function createSnapshotServer(options: ServerOptions) {
       if (!options.rydeBridge) { response.writeHead(404); response.end('{}'); return; }
       await options.rydeBridge.handle(request, response); return;
     }
-    const method = url.pathname === GEOCODE_USAGE_PATH || url.pathname === PHOTON_PATH ? 'POST' : 'GET';
+    const method = [GEOCODE_USAGE_PATH, OWN_CHECKS_PATH, PHOTON_PATH].includes(url.pathname) ? 'POST' : 'GET';
     if (request.method !== method) { response.writeHead(405, { Allow: method }); response.end('{}'); return; }
     if (url.pathname === GEOCODE_USAGE_PATH) {
       if (!fromWorker(request)) { response.writeHead(401); response.end('{}'); return; }
@@ -173,6 +175,13 @@ export function createSnapshotServer(options: ServerOptions) {
       const requests = Number(url.searchParams.get('geoapify'));
       if (!Number.isInteger(requests) || requests < 1 || requests > 10) { response.writeHead(400); response.end('{}'); return; }
       options.metrics?.recordGeoapifyRequests(requests);
+      response.writeHead(204); response.end(); return;
+    }
+    if (url.pathname === OWN_CHECKS_PATH) {
+      if (!fromWorker(request)) { response.writeHead(401); response.end('{}'); return; }
+      const place = url.searchParams.get('place');
+      if (place !== 'elsewhere' && place !== 'daily') { response.writeHead(400); response.end('{}'); return; }
+      options.metrics?.recordAuditPlace(place);
       response.writeHead(204); response.end(); return;
     }
     if (url.pathname === PHOTON_PATH) {

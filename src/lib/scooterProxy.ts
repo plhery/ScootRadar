@@ -1,11 +1,11 @@
-import { sameBytes, utf8 } from '@/lib/bytes';
+import { fromOurScripts } from '@/lib/auditPlaces';
 import { providersForViewport } from '@/lib/catalogCoverage';
 import { departedProvidersForViewport } from '@/lib/departedProviders';
 import { notYetBrandsForViewport, unsupportedProvidersForViewport, withUnsupported } from '@/lib/unsupportedProviders';
 import { clientNetwork } from '@/lib/clientNetwork';
 import { boundsContainPoint } from '@/lib/geo';
 import { holdsMapPass, MAP_PASS_HEADER, validMapPass } from '@/lib/mapPass';
-import { isAppUserAgent, isBrowserUserAgent, NOT_OURS_MESSAGE, SCOOTER_AGENT_HEADER, SCOOTER_AUDIT_HEADER, SCOOTER_CLIENT_HEADER,
+import { isAppUserAgent, isBrowserUserAgent, NOT_OURS_MESSAGE, SCOOTER_AGENT_HEADER, SCOOTER_CLIENT_HEADER,
   SCOOTER_OURS_HEADER, SCOOTER_PASS_CHECK_HEADER, SCOOTER_REFERRER_HEADER, scooterAgent, scooterClient, scooterReferrer } from '@/lib/scooterClient';
 import { SITE_URL } from '@/lib/site';
 import { scooterView } from '@/lib/scooterView';
@@ -28,12 +28,6 @@ interface SnapshotProxyEnvironment extends MaintenanceEnvironment {
   TURNSTILE_SECRET_KEY?: string;
   /** Our own scripts' token (SCOOTER_AUDIT_HEADER), 32 characters or more; without it, no request is one of theirs. */
   SCOOTER_AUDIT_TOKEN?: string;
-}
-
-/** Whether the request carries our scripts' token. */
-function fromOurScripts(request: Request, token: string | undefined) {
-  const sent = request.headers.get(SCOOTER_AUDIT_HEADER);
-  return !!token && token.length >= 32 && sent !== null && sameBytes(utf8(sent), utf8(token));
 }
 
 /** A cache of the data centre (`caches.open` in worker.ts) and the invocation's waitUntil. */

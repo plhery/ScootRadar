@@ -135,6 +135,8 @@ export function createSnapshotMetrics(version = 'local', sources: MetricsSources
   const requests = new Map<string, { labels: Labels; count: number }>();
   const requestSeconds = new Map<string, { count: number; seconds: number }>();
   let geoapifyRequests = 0;
+  const auditPlaces = { elsewhere: 0, daily: 0 };
+  let auditElsewhereAt = 0;
   let loweredZooms = 0;
   let ownLoweredZooms = 0;
   let discoveredAt = 0;
@@ -208,6 +210,11 @@ export function createSnapshotMetrics(version = 'local', sources: MetricsSources
     recordWait(collected: boolean) { waits[collected ? 'collected' : 'timeout']++; },
     /** Requests an address search on the Worker sent to Geoapify. */
     recordGeoapifyRequests(count: number) { geoapifyRequests += count; },
+    /** A request with our audit token from none of our places, as the Worker tells (src/lib/auditPlaces.ts). */
+    recordAuditPlace(place: 'elsewhere' | 'daily', now = Date.now()) {
+      auditPlaces[place]++;
+      if (place === 'elsewhere') auditElsewhereAt = now;
+    },
     /** A request for scooters whose box was too large for its zoom, answered at a lower one (scooterAnswerZoom). */
     /** `ours`: asked by one of our own scripts, counted apart (scootradar_own_checks_total). */
     recordLoweredZoom(ours = false) { if (ours) ownLoweredZooms++; else loweredZooms++; },
@@ -541,6 +548,12 @@ export function createSnapshotMetrics(version = 'local', sources: MetricsSources
       metric('scootradar_geoapify_requests_total', 'counter',
         'Requests address searches sent to Geoapify, as the Worker reports them: its free plan allows 3,000 a day.',
         [[{ version }, geoapifyRequests]]);
+      metric('scootradar_audit_token_places_total', 'counter',
+        'Requests to the website with our own audit token (X-Scooter-Audit) from none of the places the Worker secret SCOOTER_AUDIT_PLACES names, as the Worker reports them, whatever was asked for: the daily live contract\'s one request (daily), which GitHub sends from another address each day, or any other (elsewhere), all of them while the secret names no place.',
+        Object.entries(auditPlaces).map(([place, count]) => [{ place }, count]));
+      if (!countersOnly) metric('scootradar_audit_token_elsewhere_timestamp_seconds', 'gauge',
+        'When the last request counted as elsewhere came, 0 when none has since the start: it tells of one that came before Prometheus first read this container\'s counters.',
+        [[{}, seconds(auditElsewhereAt)]]);
       metric('scootradar_refreshes_total', 'counter',
         'Collections requests asked for, as the feed\'s data was over a minute old, by provider, map (app: a rider app\'s map; feed: a public feed), kind (cold: no position recent enough to show; warm: the map still showed its scooters) and outcome (ok, failed, or abandoned: its watch lapsed before it started, as a group the visitor panned past).',
         [...refreshOutcomes.values()].map(entry => [entry.labels, entry.count]));

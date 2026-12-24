@@ -330,6 +330,30 @@ describe('snapshot origin boundary', () => {
   });
 });
 
+it('counts our audit token used from none of our places, as the Worker alone tells it', async () => {
+  const metrics = createSnapshotMetrics();
+  const { port } = await start(undefined, { metrics });
+  const post = (query: string, authorization = `Bearer ${token}`) => fetch(`http://127.0.0.1:${port}/api/own-checks${query}`,
+    { method: 'POST', headers: { Authorization: authorization } }).then(response => response.status);
+  const lastElsewhere = () => Number(/^scootradar_audit_token_elsewhere_timestamp_seconds (\S+)$/m.exec(metrics.render(undefined))?.[1]);
+  // From the start, so that Prometheus sees the first one as a rise.
+  expect(metrics.render(undefined, Date.now(), true)).toContain('scootradar_audit_token_places_total{place="elsewhere"} 0\n');
+  expect(await post('?place=daily')).toBe(204);
+  expect(lastElsewhere()).toBe(0);
+  const before = Date.now() / 1000;
+  expect(await post('?place=elsewhere')).toBe(204);
+  expect(await post('?place=elsewhere')).toBe(204);
+  expect(await post('?place=elsewhere', 'Bearer wrong')).toBe(401);
+  expect(await post('?place=ours')).toBe(400);
+  expect(await post('')).toBe(400);
+  expect((await fetch(`http://127.0.0.1:${port}/api/own-checks?place=elsewhere`, { headers: { Authorization: `Bearer ${token}` } })).status).toBe(405);
+  const counters = metrics.render(undefined, Date.now(), true);
+  expect(counters).toContain('scootradar_audit_token_places_total{place="elsewhere"} 2\n');
+  expect(counters).toContain('scootradar_audit_token_places_total{place="daily"} 1\n');
+  expect(counters).not.toContain('scootradar_audit_token_elsewhere_timestamp_seconds');
+  expect(lastElsewhere()).toBeGreaterThanOrEqual(Math.floor(before));
+});
+
 describe('collection on demand', () => {
   const lyon = { south: 45.70, west: 4.7, north: 45.9, east: 5.0 };
   const paris = { south: 48.8, west: 2.25, north: 48.9, east: 2.42 };

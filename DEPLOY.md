@@ -265,6 +265,20 @@ the daily live contract sends, and is kept on our machines in
 when the environment has none. It is never printed nor logged. To rotate it, write a new
 one to the three places: in between, the scripts get 403.
 
+The Worker secret `SCOOTER_AUDIT_PLACES` names the addresses our scripts ask from, one a
+line: an IPv4 address, or an IPv6 one for its /64. A request with the audit token from any
+other raises the alert "audit token used from elsewhere" (docs/OBSERVABILITY.md,
+"Scraping"), and so does every one while the secret is missing or names no address that
+can be read. The addresses are kept in that secret alone, which cannot be read back: when
+one changes, put them all again, from the Mac, as Cloudflare sees them. This prints none
+of them, and takes effect within a minute, without a deploy:
+
+```bash
+{ curl -s https://scootradar.com/cdn-cgi/trace
+  ssh netcup 'for family in 4 6; do curl -s -$family https://scootradar.com/cdn-cgi/trace; done'
+} | sed -n 's/^ip=//p' | npx wrangler secret put SCOOTER_AUDIT_PLACES
+```
+
 Wherever `MAP_PASS_SECRET` is set, the Worker also refuses (403) a request for scooters or
 zones whose user agent is neither a browser's nor our apps', even naming a view or holding
 a pass, unless it carries the audit token: `curl` and Node audits send it. The Worker secret

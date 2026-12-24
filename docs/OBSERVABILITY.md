@@ -288,6 +288,15 @@ those not from sharedmobility.ch (see [Empty feeds](#empty-feeds)):
   asked for 32 areas or more. Since 24 December 2026 they are in none of the other counts
   of visitors and of requests by client, referrer or town, which are the riders' (and any
   scraper's): until then our checks counted as requests for the towns they read.
+- `scootradar_audit_token_places_total{place="elsewhere|daily"}`: the requests to the
+  website, for whatever page or data, that carried our audit token from none of the
+  places the Worker secret `SCOOTER_AUDIT_PLACES` names (see [Scraping](#scraping)): the
+  daily live contract's one request (`daily`), or any other. The Worker tells the cache of
+  each by `POST /api/own-checks?place=…`, with the token it reads scooters with, once more
+  if the first try fails, and then logs `audit_place_report_failure`; no address is told
+  or logged. `scootradar_audit_token_elsewhere_timestamp_seconds` (gauge) is when the last
+  `elsewhere` came, 0 since a start without one: it tells of one that came before
+  Prometheus first read a new container's counters. Since 24 December 2026.
 - `scootradar_visitor_max_requests` and `scootradar_visitor_max_areas` (gauges): the
   most requests, and the most areas (up to 64), one visitor made in the last closed
   quarter hour, as the container Prometheus reads counted them.
@@ -680,6 +689,7 @@ The alert rules:
 | ScootRadar Geoapify near its daily limit | address searches sent Geoapify over 2,400 requests in 24 hours (its free plan allows 3,000 a day); a rolling day, so it fires no later than the calendar day does |
 | ScootRadar possible scraper | in the last hour a visitor asked for 32 areas or more in a quarter hour, over 50 requests went uncollected past a visitor's areas, over 20 asked for a box no screen shows, over 200 came from `other` clients (which the Worker refuses: these passed it), or over 200 were of browsers asked for a map pass first (428); or a visitor without a map pass has kept feeds collected 32 quarter hours today (see [Scraping](#scraping)); not our own checks, which carry the audit token; a warning, which clears an hour after (the last at the end of the UTC day) |
 | ScootRadar own checks above normal | in the last hour the requests that carry our own audit token went past twice our scripts' busiest hour, that of the check of all towns on 23 December 2026 (333 requests, 61 uncollected, 12 for a box no screen shows): over 666, 122 or 24, or 4 quarter hours or more with a sweep of 32 areas; what a stranger with a leaked token would set off, as "possible scraper" leaves the token's requests out (see [Scraping](#scraping)); a warning in Grafana only, which clears an hour after |
+| ScootRadar audit token used from elsewhere | in the last hour a request to the website carried our own audit token from an address the Worker secret `SCOOTER_AUDIT_PLACES` does not name, at the first one, or in the last 24 hours the daily live contract's one request, which GitHub sends from another address each day, came more than 3 times (see [Scraping](#scraping)); a warning in Grafana only, without delay, which clears an hour after the last. With that secret missing or empty, every request with the token sets it off, our own too |
 
 While the cache cannot be scraped, as for a moment during a deploy, every rule but
 "target down" keeps its last state rather than resolving and firing again. So every
@@ -972,11 +982,20 @@ no "possible scraper", as two of our audits had on the 23rd (18:45 and 21:30 UTC
 in no count of riders. They are held to the same limits, their address's, together with
 whatever else asks from there: the token opens no more of the map than before that day.
 Nothing else makes a request ours: a user agent such as `scootradar-research/1.0`, our
-server's address or an `X-Scooter-Ours` a client sends counts for nothing. Were the token
-to leak, its use would show in that counter alone, which the daily check prints and the
-rule "own checks above normal" watches, at twice what our scripts made in their busiest
-hour. A stranger who asked for less than that would not be told from us there; Cloudflare's
-part of the daily check, which knows no token, still lists their network.
+server's address or an `X-Scooter-Ours` a client sends counts for nothing.
+
+Were the token to leak, its use would be in no count of riders, so two rules watch it.
+"Own checks above normal" fires past twice what our scripts made in their busiest hour.
+"Audit token used from elsewhere" fires at the first request with it, for whatever page or
+data, from an address that is none of ours (`src/lib/auditPlaces.ts`): the Worker compares
+the visitor's address with the secret `SCOOTER_AUDIT_PLACES` ([DEPLOY.md](../DEPLOY.md),
+"Map passes") and tells the cache no more than that it was another. A request without the
+token is not looked at, and what a request is answered does not change. One request may
+come from anywhere, up to 3 times in 24 hours: the daily live contract's, which GitHub
+sends from another address each day, matched whole, path and query (`src/lib/dailyCheck.ts`).
+If the rule fires, ask first whether one of our places has a new address, the Mac's line
+above all, and put the list again; if not, find the client in Cloudflare's GraphQL and
+replace the token. The daily check prints the day's count and gives it as a suspicion.
 
 The website's map proves it is a browser with Cloudflare Turnstile, invisible
 (`src/lib/mapPassClient.ts`). An answer for scooters to a request without a pass says

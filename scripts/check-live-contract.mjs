@@ -1,13 +1,9 @@
+import { DAILY_CHECK_REQUEST } from '../src/lib/dailyCheck.ts';
 import { auditHeaders, auditHint } from './auditHeaders.mjs';
 
 const baseUrl = process.env.SCOOTRADAR_BASE_URL ?? 'https://scootradar.com';
-const query = new URLSearchParams({
-  south: '47.36',
-  west: '8.52',
-  north: '47.39',
-  east: '8.57',
-});
-const url = new URL(`/api/scooters?${query}`, baseUrl);
+// This request alone may come with the token from any address (src/lib/auditPlaces.ts): changed here, it changes there.
+const url = new URL(DAILY_CHECK_REQUEST, baseUrl);
 const response = await fetch(url, {
   // As one of our scripts: the Worker refuses a client that is none of our maps and apps.
   headers: { Accept: 'application/json', ...auditHeaders() },

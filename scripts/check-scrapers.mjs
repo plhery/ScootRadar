@@ -146,6 +146,9 @@ function cache() {
       'agent', 'referrer', ['browser', 'app', 'own', 'other', 'none']),
     // Our own scripts and browser checks, by their token, in none of the counts above since 24 December 2026.
     ownChecks: byLabel(`sum by (kind) (increase(scootradar_own_checks_total{${CACHE}}[${DAY}]))`, 'kind', closed),
+    // The token on a request from none of our places, whatever it asked for (src/lib/auditPlaces.ts): the daily live
+    // contract's own request, or any other.
+    auditPlaces: byLabel(`sum by (place) (increase(scootradar_audit_token_places_total{${CACHE}}[${DAY}]))`, 'place'),
   };
 }
 
@@ -368,6 +371,10 @@ const unreferred = (metrics?.byReferrer.browser?.other ?? 0) + (metrics?.byRefer
 if (unreferred >= UNREFERRED_BROWSER_REQUESTS) {
   suspicions.push(`${unreferred} requests of browsers carried another referrer than ours (${metrics.byReferrer.browser.other ?? 0}) or none (${metrics.byReferrer.browser.none ?? 0}), ${metrics.held.referrer ?? 0} of them held without a map pass: a script, or riders whose referrer something strips (holdWithoutReferrer: false in server/scooter-cache.ts turns the hold off)`);
 }
+const tokenElsewhere = metrics?.auditPlaces.elsewhere ?? 0;
+if (tokenElsewhere || (metrics?.auditPlaces.daily ?? 0) > 3) {
+  suspicions.push(`Our audit token was used from none of our places: ${tokenElsewhere} requests, and ${metrics.auditPlaces.daily ?? 0} like the daily live contract's, of the 3 allowed. A new address of ours to add to SCOOTER_AUDIT_PLACES, or the token has leaked: docs/OBSERVABILITY.md, "Scraping"`);
+}
 const allDay = metrics?.unverifiedDays['32+'] ?? 0;
 if (allDay) suspicions.push(`${allDay} visitor(s) without a map pass kept feeds collected in 32 quarter hours or more of the day`);
 
@@ -414,7 +421,7 @@ if (args.includes('--json')) {
     console.log(`  sweeps ${metrics.sweeps}, uncollected ${metrics.unwatched}, boxes too large ${metrics.loweredZooms}, origin 429s ${metrics.limited}, visitors with 16+ Lime refreshes ${metrics.limeRoundsVisitors}`);
     console.log(`  requests by client ${counts(metrics.byClient)}; visitors by quarter hours kept collected, without a pass ${counts(metrics.unverifiedDays)}, with one ${counts(metrics.verifiedDays)}; requests past the allowance ${metrics.pastAllowance}; held ${counts(metrics.held)}; asked for a pass first (428) ${metrics.passRequired}`);
     console.log(`  requests by referrer: ${Object.entries(metrics.byReferrer).map(([agent, referrers]) => `${agent} ${counts(referrers)}`).join('; ') || 'none'}`);
-    console.log(`  our own checks, by their token, in none of the above: ${counts(metrics.ownChecks)}`);
+    console.log(`  our own checks, by their token, in none of the above: ${counts(metrics.ownChecks)}; the token from none of our places: ${counts(metrics.auditPlaces)}`);
   }
   if (traffic) {
     console.log(`Cloudflare /api/scooters: ${traffic.requests} requests (sampled); ours: ${counts(traffic.own)}`);

@@ -28,16 +28,22 @@ const IPV4 = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/;
 // An IPv6 /64 as clientNetwork gives it, which it does only of an address it could read.
 const IPV6_NETWORK = /^([0-9a-f]{1,4}:){4}:$/;
 
-export function readBanLine(line: string, clientNetwork: (address: string) => string): BanLine {
-  const [written, end] = line.trim().split(/\s+/);
-  if (!written || written.startsWith('#')) return null;
+/** A network as a line writes it, as clientNetwork gives it; null of anything but an IPv4 address or an IPv6 /64. */
+export function readNetwork(written: string, clientNetwork: (address: string) => string): string | null {
   const [address, prefix, ...rest] = written.split('/');
   const network = clientNetwork(address);
   const v4 = IPV4.exec(network);
   const read = rest.length === 0 && (v4
     ? v4.slice(1).every(octet => Number(octet) <= 255) && (prefix === undefined || (prefix === '32' && !address.includes(':')))
     : IPV6_NETWORK.test(network) && (prefix === undefined || prefix === '64'));
-  if (!read || !end || !END.test(end)) return { unread: true };
+  return read ? network : null;
+}
+
+export function readBanLine(line: string, clientNetwork: (address: string) => string): BanLine {
+  const [written, end] = line.trim().split(/\s+/);
+  if (!written || written.startsWith('#')) return null;
+  const network = readNetwork(written, clientNetwork);
+  if (!network || !end || !END.test(end)) return { unread: true };
   const ends = Date.parse(end.length === 10 ? `${end}T00:00:00Z` : end);
   return Number.isFinite(ends) ? { network, ends } : { unread: true };
 }

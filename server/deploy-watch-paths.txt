@@ -13,11 +13,13 @@ tsconfig.json
 !src/lib/use*
 !src/lib/*.tsx
 !src/lib/analytics.ts
+!src/lib/auditPlaces.ts
 !src/lib/autoRefresh.ts
 !src/lib/battery.ts
 !src/lib/clientParams.ts
 !src/lib/contentSecurityPolicy.ts
 !src/lib/coveredCities.ts
+!src/lib/dailyCheck.ts
 !src/lib/dataExpiry.ts
 !src/lib/dataHealth.ts
 !src/lib/deviceHeading.ts
