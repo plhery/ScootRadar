@@ -214,8 +214,11 @@ const list = (value: unknown): unknown[] => Array.isArray(value) ? value : [];
 const labelsOf = (port: Record<string, unknown>) => list(port.labels).map(label => String(object(label)?.label ?? ''));
 /** "Only residents of this building may use this port" and its like: neither its scooters nor its places are for other riders. */
 const PRIVATE_LABEL = /(?:居住者|入居者|関係者|会員|社員|従業員|職員|学生|宿泊者).{0,6}(?:のみ|限定|専用)/;
-/** Words that keep some riders, or some rides, away from a port: "only", "reserved for", "not possible", "stopped", "closed". */
-const LIMITING_LABEL = /のみ|専用|不可|できません|停止|閉鎖|休止|中止/;
+/**
+ * Words that keep some riders, or some rides, away from a port: "only", "reserved for", "not possible", "stopped", "closed",
+ * "on a break", as all of Sapporo's say in winter ("札幌エリアは冬季休業中です").
+ */
+const LIMITING_LABEL = /のみ|専用|不可|できません|停止|閉鎖|休止|中止|休業|終了|準備中/;
 /** The hours of a port in words. Some of them end after midnight ("7:00 - 27:00"). */
 const HOURS_LABEL = /利用可能時間/;
 const hoursInWordsAlone = (port: Record<string, unknown>) => port.openAt == null && port.closeAt == null && labelsOf(port).some(label => HOURS_LABEL.test(label));

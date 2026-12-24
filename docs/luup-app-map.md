@@ -78,7 +78,7 @@ the port list was read whole from the start.
   3 of those 318 had a scooter.
 - The labels a port carries in the app are read too. A port for the residents of a
   building ("居住者のみご利用可能") shows neither its scooters nor a sign. A port
-  whose label holds another word of refusal ("のみ", "不可", "停止"…), or gives
+  whose label holds another word of refusal ("のみ", "不可", "休業"…), or gives
   hours that `openAt` and `closeAt` don't, gets no sign: we can't tell whether a
   ride may end there now.
 - The ports come in the reply that gives the scooters, so there is no request

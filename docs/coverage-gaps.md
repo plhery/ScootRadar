@@ -2721,7 +2721,9 @@ hold none but paused feeds, and can end the same way.
   Voi was back in Borås on 1 March 2026 ([Borås
   Tidning](https://www.bt.se/boras/elsparkcyklarna-har-atervant-efter-vinteruppehallet));
   and Luup Sapporo closes after 15 November and reopened on 15 April 2026
-  ([Luup](https://luup.sc/news/2026-03-30-sapporo/)). Nothing of their own was
+  ([Luup](https://luup.sc/news/2026-03-30-sapporo/)); every one of its ports
+  says in the app that it plans to reopen from early April 2027
+  (24 December 2026). Nothing of their own was
   found for Haapsalu, Rakvere, Oradea, Sibiu, Bolt's Târgu Mureș, Mankato,
   Hopp's towns but Kiruna, Riga or, for 2026, zelectra: the season and the way
   they emptied say it. Bird's list of towns

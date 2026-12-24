@@ -94,6 +94,7 @@ describe('LUUP station counts', () => {
       port('bikes', { ...free, locatableDeviceCategories: ['cycle'] }), port('kinds-unsaid', { ...free, locatableDeviceCategories: undefined }),
       port('hours-in-words', { ...free, ...label(hours) }), port('open', { ...free, ...label(hours), openAt: { Sat: '07:00' }, closeAt: { Sat: '24:00' } }),
       port('residents', { ...free, ...label('このポートは本マンション居住者のみご利用可能です') }), port('no-returns', { ...free, ...label('返却不可') }),
+      port('winter', { ...free, ...label('札幌エリアは冬季休業中です（2027年4月初旬以降に再開予定）') }),
       port('discount', { ...free, ...label('ここから出発して他のポートへ返すと10%OFF') })];
     const { vehicles, parking } = await collectLuupRegion(region, async () => ({ observedAt: now, payload }));
     expect(parking).toMatchObject({ observedAt: now, stale: false });
