@@ -324,9 +324,9 @@ it('dates the end of Dott listings in the Budapest operator heading', () => {
 });
 
 it.each([
-  ['e-scooters-budapest', '2026-10-27', '2026-11-07'],
+  ['e-scooters-budapest', '2026-10-27', '2026-12-24'],
   ['trottinette-electrique-le-havre', '2026-10-14', '2026-11-07'],
   ['e-scooter-konstanz', '2026-10-22', '2026-11-10'],
-])('keeps publication and November revision dates for %s', (slug, published, updated) => {
+])('keeps publication and revision dates for %s', (slug, published, updated) => {
   expect(GUIDES.find(guide => guide.slug === slug)).toMatchObject({ published, updated });
 });

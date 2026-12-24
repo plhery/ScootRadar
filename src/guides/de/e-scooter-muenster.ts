@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Münster: Anbieter, Preise, Parkzonen und was auf der Promenade gilt',
   lede: 'Einen E-Scooter in Münster leihst du ohne Führerschein bei Dott (früher TIER), Bolt, Voi oder Qick; Dott, Bolt und Qick vermieten ab 18. Zehn Minuten kosten (Stand November 2026) bei Voi 2,50 € und bei Dott 4 €, bei Bolt und Qick zeigt die App den Preis. Innerhalb der Promenade, am Ring und an den grossen Ausfallstrassen beendest du die Fahrt nur in einer der 433 ausgewiesenen Parkzonen, sonst zahlst du weiter. Auf der Promenade musst du bis Ende Februar 2027 wohl schieben, und in die Stadtbusse darf kein E-Scooter, auch kein zusammengeklappter.',
   published: '2026-10-14',
-  updated: '2026-12-06',
+  updated: '2026-12-24',
   city: 'de:Münster',
   sections: [
     {
@@ -147,13 +147,14 @@ const guide: Guide = {
       ],
     },
     {
-      heading: 'Gebühr statt Obergrenze: Wie Münster E-Scooter regelt',
+      heading: 'Gebühr und Obergrenze: Wie Münster E-Scooter regelt',
       blocks: [
         'Anstoss war ein Eilantrag des Blinden- und Sehbehindertenvereins Westfalen gegen die Leih-Scooter. Einen Anspruch auf ein Verbot sah das Verwaltungsgericht Münster am 9. Februar 2022 nicht, verpflichtete die Stadt aber, neu zu entscheiden: Freiwillige Zusagen der Anbieter reichten nicht. Die Stadt setzte auf Regeln:',
         {
           list: [
             'Seit März 2022 brauchen die Anbieter eine Sondernutzungserlaubnis, die sie jedes Quartal neu beantragen.',
-            'Seit 1. April 2022 zahlen sie 12,50 € pro Scooter und Quartal.',
+            'Ab 1. Januar 2027 zahlen sie 25 € pro Scooter und Quartal, doppelt so viel wie seit April 2022. Das hat der Rat am 9. Dezember 2026 beschlossen.',
+            'Mit demselben Beschluss sinkt die Obergrenze von 6400 auf 4000 Leih-Scooter in der ganzen Stadt. Kommt ein neuer Anbieter dazu, wird sie gleichmässig auf alle aufgeteilt; laut Stadt plant eine fünfte Firma den Start. Nach zwölf Monaten schaut sich der Rat die Wirkung an.',
             'Auf Beschwerden müssen sie binnen zwölf Stunden reagieren.',
           ],
         },
@@ -203,6 +204,7 @@ const guide: Guide = {
     { title: 'Stadt Münster: Elektro-Tretroller', url: 'https://www.stadt-muenster.de/ordnungsamt/elektro-tretroller' },
     { title: 'Stadt Münster: Karte der Park- und Parkverbotszonen für E-Scooter', url: 'https://geo.stadt-muenster.de/sperrzonen_emobility/' },
     { title: 'Stadt Münster, Vorlage V/0031/2024: Digitales Parkraummanagement für E-Scooter (PDF)', url: 'https://oparl.stadt-muenster.de/bodies/0001/downloadfiles/00541103.pdf' },
+    { title: 'Stadt Münster: Stadt verdoppelt Gebühren für E-Scooter (Dezember 2026)', url: 'https://www.stadt-muenster.de/aktuelles/newsdetail/stadt-verdoppelt-gebuehren-fuer-e-scooter' },
     { title: 'Stadt Münster: Gebühren für Sondernutzungen', url: 'https://www.stadt-muenster.de/recht/ortsrecht/satzungen/detailansicht/satzungsnummer/66.05' },
     { title: 'Dott: offener Datenfeed für Münster (GBFS)', url: 'https://gbfs.api.ridedott.com/public/v2/munster/gbfs.json' },
     { title: 'Dott: Allgemeine Geschäftsbedingungen Deutschland (23. September 2025)', url: 'https://ridedott.com/de/allgemeine/deutschland/' },

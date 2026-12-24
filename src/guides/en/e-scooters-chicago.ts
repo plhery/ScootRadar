@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Chicago: Lime and Divvy, what a ride costs, the rules, and where you can’t ride',
   lede: 'E-scooters in Chicago come from two apps: Lime, the one company with a City scooter-sharing licence, and Divvy, the City’s bike-share system, run by Lyft. A Divvy scooter costs $1 to unlock plus $0.44 a minute plus tax (published rate, 17 October 2026); Lime shows its price only in the app. Shared scooters top out at 15 mph, run all year and must keep off sidewalks, the Lakefront Trail, The 606 and the Riverwalk. Divvy’s can be rented at any hour, Lime’s from 5 am to midnight.',
   published: '2026-10-17',
-  updated: '2026-11-02',
+  updated: '2026-12-24',
   city: 'us:il:Chicago',
   sections: [
     {
@@ -51,13 +51,13 @@ const guide: Guide = {
     {
       heading: 'Chicago scooter rules: age, helmets, speed and sidewalks',
       blocks: [
-        'Most rules come from the Chicago Municipal Code, whose bicycle chapter also covers scooters, and the City’s rules for its licensee, Lime. Illinois’s current scooter law, which sets a minimum age of 18, is written for scooters that top out at 10 mph, and Chicago’s shared ones reach 15; a new state law changes the rules in 2027.',
+        'Most rules come from the Chicago Municipal Code, whose bicycle chapter also covers scooters, and the City’s rules for its licensee, Lime. From **1 January 2027** a new Illinois law, SB 3484, sets rules for the whole state too: you must be 16 for any e-scooter (18 under the old law), and one that tops out at 20 mph may use paths, bike lanes and roads with a speed limit of up to 35 mph.',
         {
           table: {
-            caption: 'Shared e-scooter rules in Chicago on 17 October 2026, and who sets them',
+            caption: 'Shared e-scooter rules in Chicago, and who sets them (City rules as of 17 October 2026)',
             head: ['Rule', 'What applies', 'Set by'],
             rows: [
-              ['Age', 'The City: 18, or 16 and 17 with a parent’s or guardian’s consent. Divvy: 16 and over. Lime: check its app', 'City; Divvy'],
+              ['Age', 'Illinois, from 1 January 2027: 16. The City: 18, or 16 and 17 with a parent’s or guardian’s consent. Divvy: 16 and over. Lime: check its app', 'State law SB 3484; City; Divvy'],
               ['Driving licence', 'Not asked for: the City sets only an age', 'City'],
               ['Helmet', 'Advised: the City says always wear one', 'City; operators'],
               ['Speed', '15 mph at most; 10 mph on your first ride', 'City'],
@@ -118,8 +118,8 @@ const guide: Guide = {
           list: [
             '**Winter.** Scooters run all year: riders took about 180,000 trips on Lime and Divvy in January 2025, the City’s open data shows.',
             '**Night.** The City’s trip data to the end of 2025 shows Divvy rides at every hour but next to no Lime trips between midnight and 5 am, in line with the City’s scooter page.',
-            '**A new state law from 1 January 2027.** SB 3484, signed in August 2026, brings one set of e-scooter rules to the whole state in place of a patchwork of local ones, the Sun-Times reported. Riders must be at least 16, down from 18, and may use roads, bike lanes and paths; police may fine those who break the rules and impound their scooters, Capitol News Illinois reported.',
-            '**Divvy’s contract.** In September 2026 the mayor proposed extending Lyft’s Divvy deal into 2033, with half-price non-member rides on the South and West Sides and a bigger core area, the Sun-Times reported. On 17 October 2026 the City Clerk listed the ordinance as held in committee; Lime says it could push the company out of Chicago.',
+            '**A new state law from 1 January 2027.** SB 3484, signed in August 2026, brings one set of e-scooter rules to the whole state in place of a patchwork of local ones, the Sun-Times reported. Riders must be at least 16, down from 18, and may use bike lanes, paths and roads with a speed limit of up to 35 mph. Police may ticket those who break the rules and impound their scooters, and adults can get points on their driver’s licence, Capitol News Illinois reported.',
+            '**Divvy’s contract.** In September 2026 the mayor proposed extending Lyft’s Divvy deal into 2033, with half-price non-member rides on the South and West Sides and a bigger core area, the Sun-Times reported. Aldermen put off the vote on 8 December, Block Club Chicago reported, and the council then sent the deal back to committee, so nothing changes for now. Lime says it could push the company out of Chicago.',
           ],
         },
         'The [Chicago map](map:us:il:Chicago) shows the nearest Lime or Divvy scooter and the walk to it.',
@@ -148,7 +148,7 @@ const guide: Guide = {
     },
     {
       question: 'How old do you have to be to ride a scooter in Chicago?',
-      answer: 'The City allows riders of 18 and over, and of 16 and 17 with a parent’s or guardian’s consent. Divvy says 16 and over; check Lime’s app for its own minimum. From 1 January 2027 state law sets the minimum at 16, the Sun-Times reported.',
+      answer: 'The City allows riders of 18 and over, and of 16 and 17 with a parent’s or guardian’s consent. Divvy says 16 and over; check Lime’s app for its own minimum. From 1 January 2027 state law sets the minimum at 16 across Illinois and limits which rules cities can set themselves.',
     },
     {
       question: 'How much does a scooter ride cost in Chicago?',
@@ -181,6 +181,10 @@ const guide: Guide = {
     { title: 'Chicago Sun-Times: City bans shared e-scooters from Sheridan Road, 27 July 2026', url: 'https://chicago.suntimes.com/transportation/2026/07/27/divvy-lime-scooter-sheridan-sidewalk-edgewater' },
     { title: 'Chicago Sun-Times: Pritzker signs e-bike regulation bill into law, 26 August 2026', url: 'https://chicago.suntimes.com/transportation/2026/08/26/pritzker-signs-e-bike-moto-regulation' },
     { title: 'Capitol News Illinois: new Illinois law establishes rules for e-bikes, scooters, 26 August 2026', url: 'https://capitolnewsillinois.com/news/new-illinois-law-establishes-rules-for-electronic-bikes-scooters/' },
+    { title: 'Capitol News Illinois on NPR Illinois: the e-bike and e-scooter rules that begin on 1 January, 18 December 2026', url: 'https://www.nprillinois.org/illinois/2026-12-18/what-to-know-about-illinois-new-e-bike-e-scooter-restrictions-that-begin-jan-1' },
+    { title: 'Illinois Municipal League: low-speed electric scooters and Public Act 104-0854 (PDF)', url: 'https://www.iml.org/file.cfm?key=154391' },
+    { title: 'Block Club Chicago: Divvy contract extension stalls, 8 December 2026', url: 'https://blockclubchicago.org/2026/12/08/divvy-contract-extension-stalls-ahead-of-final-council-vote/' },
+    { title: 'WFB News: City Council punts the Divvy deal again, December 2026', url: 'https://wfbnews.com/city-council-punts-divvy-deal-again-after-scooter-safety-pilot-added/' },
     { title: 'Chicago Sun-Times: Lime warns Divvy deal could push company from Chicago, 5 October 2026', url: 'https://chicago.suntimes.com/transportation/2026/10/05/lime-scooter-divvy-expansion' },
   ],
 };

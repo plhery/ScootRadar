@@ -8,9 +8,9 @@ const guide: Guide = {
   title: 'E-scooter hire Porto 2026: Bolt and Lime, rules, parking',
   description: 'Rent a Bolt or Lime e-scooter in Porto: the app shows the price before you unlock. End every ride at a blue sharing point; no pavements, squares or bus lanes.',
   headline: 'E-scooters in Porto: Bolt and Lime, where you can ride and where to park',
-  lede: 'You can rent an e-scooter in Porto from Bolt or Lime, each under a five-year licence from the city: Bolt’s since 2022, Lime’s since 2025. Lime also rents out e-bikes in the same app. The app shows the price before you unlock. You must end every ride at a municipal sharing point, marked in blue on the ground, and may not ride on pavements, squares, pedestrian streets, bus lanes or the upper deck of the Dom Luís I bridge. Since November 2025 the service may run 24 hours a day.',
+  lede: 'You can rent an e-scooter in Porto from Bolt or Lime, each under a five-year licence from the city: Bolt’s since 2022, Lime’s since 2025. Lime also rents out e-bikes in the same app. The app shows the price before you unlock. You must end every ride at a municipal sharing point, marked in blue on the ground, and may not ride on pavements, squares, pedestrian streets, bus lanes or the upper deck of the Dom Luís I bridge. Since November 2025 the service may run 24 hours a day. The city and both operators have agreed to cut scooters to 20% of the fleet by 31 January 2027 and to 10% by March.',
   published: '2026-10-13',
-  updated: '2026-12-06',
+  updated: '2026-12-24',
   city: 'pt:Porto',
   sections: [
     {
@@ -107,7 +107,15 @@ const guide: Guide = {
       blocks: [
         'Since November 2025 Porto’s rules let the service run 24 hours a day. From 2020 until then, every shared scooter had to be off the street from 22:00 to 06:00, and many older guides still say so. The city can bring night closures back, for one operator or all of them, if crashes rise abnormally.',
         'In April 2026 a 25-year-old died in a collision between scooters in Porto, and on 21 April the city council voted unanimously for a study of scooter use and crashes, with no deadline. On 4 September 2026 the mayor, Pedro Duarte, called scooters “a problem in the city” and said he wanted to cut their use substantially in favour of other soft modes, in talks with the operators.',
-        'No new restriction had been adopted by 13 October 2026. Check the app before you ride.',
+        'On 14 December 2026 the city signed a memorandum of understanding with Bolt and Lime, Diário de Notícias reported:',
+        {
+          list: [
+            '**By 31 January 2027:** at least 80% of the shared fleet are bikes, and at most 20% scooters.',
+            '**By March 2027:** at least 90% bikes and at most 10% scooters. After that comes a new look at when the scooters go altogether.',
+            '**Safety:** 20 km/h at most and less in some zones, a cognitive test before you unlock at night, checks for a second rider, and a remote lock for riders who break the rules.',
+          ],
+        },
+        'So expect fewer scooters in Porto in 2027, and check the app before you set out.',
       ],
     },
     {
@@ -159,7 +167,7 @@ const guide: Guide = {
     },
     {
       question: 'Is Porto going to ban e-scooters?',
-      answer: 'Not as of 13 October 2026. The mayor wants far fewer scooters and more bikes, by agreement with the operators, and in April 2026 the council voted for a study of scooter use and crashes. Porto’s rules already let the city cut hours or close streets.',
+      answer: 'Not at once, but the mayor’s aim is zero. Under a memorandum the city signed with Bolt and Lime on 14 December 2026, scooters may make up at most 20% of the shared fleet by 31 January 2027 and 10% by March; after that comes a new look at when they go altogether. Porto’s rules already let the city cut hours or close streets.',
     },
   ],
   sources: [
@@ -173,6 +181,7 @@ const guide: Guide = {
     { title: 'Echo Boomer: Bird and Lime get Porto’s licences, August 2025 (Portuguese)', url: 'https://echoboomer.pt/?p=265398' },
     { title: 'Echo Boomer: Lime starts in Porto, September 2025 (Portuguese)', url: 'https://echoboomer.pt/lime-estreia-porto-700-trotinetes-bicicletas/' },
     { title: 'Observador: the mayor on scooters, 4 September 2026 (Portuguese)', url: 'https://observador.pt/2026/09/04/trotinetes-sao-um-problema-e-pedro-duarte-prefere-promover-bicicletas-no-porto/' },
+    { title: 'Diário de Notícias: Porto to cut scooters and add bikes, December 2026 (Portuguese)', url: 'https://www.dn.pt/sociedade/porto-vai-reduzir-trotinetes-e-aumentar-bicicletas-na-rua' },
     { title: 'Notícias ao Minuto/Lusa: the council’s scooter study, April 2026 (Portuguese)', url: 'https://www.noticiasaominuto.com/pais/2976749/camara-do-porto-vai-fazer-estudo-sobre-utilizacao-e-acidentes-com-trotinetes' },
     { title: 'Sábado/Lusa: Gaia and other towns end shared scooters, August 2026 (Portuguese)', url: 'https://www.sabado.pt/portugal/detalhe/municipios-acabam-com-trotinetes-mas-empresas-defendem-que-se-tem-adaptado-as-regras' },
     { title: 'Código da Estrada, Portugal’s Highway Code (Portuguese)', url: 'https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=349&tabela=leis' },

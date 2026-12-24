@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Seoul: who rents them, the licence you need, where to ride and what gets towed',
   lede: 'E-scooters in Seoul, the “kickboards” (킥보드) of Korean signs, are rented from Beam, Kickgoing, Xingxing and Swing, each in its own app, which shows the price before you unlock. You need a driving licence that covers motorised bicycles (mopeds), and a helmet; no passengers. A visitor’s International Driving Permit counts only for the classes written on it, so check with the operator first. Ride on the cycle path or at the right-hand edge of the road, never on the pavement. Five crowded streets, Hongdae’s Red Road among them, are closed to e-scooters in their signed hours. Park in a PM parking zone or a side street: a scooter left on the pavement or where parking is banned can be towed as soon as someone reports it.',
   published: '2026-10-26',
-  updated: '2026-12-06',
+  updated: '2026-12-24',
   city: 'kr:Seoul',
   sections: [
     {
@@ -70,6 +70,7 @@ const guide: Guide = {
       heading: 'Where to park an e-scooter in Seoul, and what gets towed',
       blocks: [
         'Leave the scooter in a PM parking zone, shown on the city’s [Smart Seoul Map](https://map.seoul.go.kr/smgis2/short/6PwNT), or in a side street where parking is allowed. In Seoul’s words, a scooter left on the pavement or where stopping and parking are banned is illegally parked under the Road Traffic Act and can be towed as soon as it is reported; since December 2024 the city has towed every reported scooter with no grace period.',
+        '**From 1 January 2027** Seoul’s revised ordinance on personal mobility lets the city set up designated parking zones, first where most scooters are used, and make companies move abandoned scooters quickly. The city can also rate the rental companies on complaints, clearing times, accidents and public satisfaction, and publish the results, the Korea JoongAng Daily reported.',
         'Seoul’s open data counts 33,045 towing reports from July to December 2025, 7,255 of them in Gangnam-gu. Most scooters stood on the carriageway (14,601), within 3 m of a pedestrian crossing (5,893), on other pavements (4,928) or in a protection zone for children, the elderly or disabled people (4,310); the rest by bus stops, taxi ranks and subway exits, on cycle paths or tactile paving, or on traffic islands.',
       ],
     },
@@ -165,6 +166,7 @@ const guide: Guide = {
     { title: 'Seoul Metropolitan Government: towing without a grace period, and residents’ poll, 6 November 2024 (Korean)', url: 'https://mediahub.seoul.go.kr/archives/2012655' },
     { title: 'Seoul Metropolitan Government: reply on towing, 8 November 2025 (Korean)', url: 'https://eungdapso.seoul.go.kr/exp/pub/complaint_pub_vie.do?rceptNo=CB062C1E02848EACE13BAA9A49ABDC16' },
     { title: 'Seoul Metropolitan Government: e-scooter towing from 15 July 2021 (Korean)', url: 'https://news.seoul.go.kr/traffic/archives/506074' },
+    { title: 'Korea JoongAng Daily: Seoul tightens oversight of e-scooter operators, 5 October 2026', url: 'https://www.koreajoongangdaily.com/korea/seoul-tightens-oversight-of-escooter-operators-abandoned-devices/12904966' },
     { title: 'Seoul Metropolitan Government: PM parking zones (modified 12 February 2026, Korean)', url: 'https://news.seoul.go.kr/traffic/human/personal-mobilty-pkspot' },
     { title: 'Seoul Open Data: e-scooter towing records, July to December 2025 (Korean)', url: 'https://data.seoul.go.kr/dataList/OA-21304/F/1/datasetView.do' },
     { title: 'Seoul ordinance on the Han River parks, as in force 1 October 2026 (Korean)', url: 'https://www.law.go.kr/LSW/ordinInfoP.do?ordinSeq=2171805' },

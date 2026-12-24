@@ -8,9 +8,9 @@ const guide: Guide = {
   title: 'E-scooters Szeged 2026: Lime, rules, fines and parking',
   description: 'E-scooters in Szeged: Lime, the city’s 2026 ban on riding in pedestrian zones and parking on green space, its fines, who pays them, and Hungary’s rules.',
   headline: 'E-scooters in Szeged: Lime, where the city bans riding and parking, who is fined and how much, and Hungary’s rules',
-  lede: 'Lime rents e-scooters in Szeged. Since 1 January 2026 a city decree bans riding one on footpaths, in pedestrian zones and on the walkers’ side of shared foot and cycle paths where signs mark them, and leaving one on public green space or where it hinders safe movement on pavements, paths and cycle tracks, with fines of up to HUF 200,000; in September 2026 Telex reported a flat fine of HUF 47,000. In July 2026 Hungary’s police reminded riders that alcohol is forbidden to them too.',
+  lede: 'Lime rents e-scooters in Szeged. Since 1 January 2026 a city decree bans riding one on footpaths, in pedestrian zones and on the walkers’ side of shared foot and cycle paths where signs mark them, and leaving one on public green space or where it hinders safe movement on pavements, paths and cycle tracks, with fines of up to HUF 200,000; in September 2026 Telex reported a flat fine of HUF 47,000. From 1 January 2027 Hungary’s highway code has rules for e-scooters: 14 is the minimum age, no alcohol, and 20 km/h at most on a rental one.',
   published: '2026-11-02',
-  updated: '2026-11-02',
+  updated: '2026-12-24',
   city: 'hu:Szeged',
   sections: [
     {
@@ -65,8 +65,17 @@ const guide: Guide = {
       ],
     },
     {
-      heading: 'Hungary’s e-scooter rules: alcohol, speed and a KRESZ review',
+      heading: 'Hungary’s e-scooter rules from 1 January 2027',
       blocks: [
+        'Hungary’s highway code, the KRESZ, names e-scooters for the first time **from 1 January 2027**. Government decree 682/2026. (XII. 4.), printed in the official gazette on 4 December 2026, sets these rules:',
+        {
+          list: [
+            '**A scooter that does up to 25 km/h:** ride it from 14, without a drop of alcohol, by the rules and signs for cyclists. Under 18 you wear a buckled bicycle or motorcycle helmet.',
+            '**A faster one:** from 16, with a buckled motorcycle helmet and a driving licence of any international category, by the rules for two-wheeled mopeds.',
+            '**A rental one:** 20 km/h at most.',
+            '**All of them:** no passenger, no trailer, and no entry where the new sign “Motoros rollerrel behajtani tilos” stands.',
+          ],
+        },
         'In a release of 1 July 2026, Somogy County police reminded riders of some of Hungary’s rules:',
         {
           list: [
@@ -77,16 +86,6 @@ const guide: Guide = {
           ],
         },
         'The police magazine Zsaru’s advice to riders, on 2 September 2025: hold the handlebar with both hands, use lights and reflectors in the dark or in poor visibility, slow down among pedestrians, and choose quieter streets or cycle lanes.',
-        'On 16 July 2026 Dávid Vitézy, minister for transport and investment, presented a public road-safety questionnaire, open until early September, that asked among other things whether to split e-scooters into two vehicle categories and from what age to allow riding, Telex reported. On 28 October Prime Minister Péter Magyar set out the government’s proposal, eduline reported: the e-scooter would become a vehicle category of its own in the KRESZ, Hungary’s highway code, with these rules.',
-        {
-          list: [
-            '**For every e-scooter:** no riding under the influence of alcohol, and no second person on board.',
-            '**Up to 25 km/h:** from the age of 14, with head protection compulsory until 18, and on the pavement only where there is no alternative, such as a cycle track.',
-            '**Over 25 km/h:** from 16, with at least a moped licence and a crash helmet, never on the pavement, and no faster than 40 km/h.',
-            '**Rental scooters:** top speed capped at 20 km/h.',
-          ],
-        },
-        'The decree is to go out for public consultation once more before it is issued.',
       ],
     },
     {
@@ -129,16 +128,16 @@ const guide: Guide = {
       answer: 'Where the app allows, and never on public green space or where it hinders safe movement on a pavement, footpath, cycle track or pedestrian zone. The decree holds the scooter’s keeper liable unless, among other cases, it names the rider, who is then penalised.',
     },
     {
-      question: 'Will Hungary’s e-scooter rules change?',
-      answer: 'The government has proposed new rules. On 28 October 2026 it proposed making the e-scooter a vehicle category of its own, with rental scooters capped at 20 km/h, no alcohol and no passenger, and a minimum age of 14 with head protection until 18 (16, with a moped licence and a helmet, for scooters faster than 25 km/h), eduline reported. The decree is to go out for public consultation again before it is issued.',
+      question: 'Which e-scooter rules apply in Hungary from 2027?',
+      answer: 'From 1 January 2027 you must be 14 to ride one, wear a helmet until you turn 18, and ride without alcohol and without a passenger. A rental scooter may go 20 km/h. One that goes faster than 25 km/h needs a rider of 16 or more with a driving licence and a motorcycle helmet (decree 682/2026).',
     },
     {
       question: 'Can you ride an e-scooter drunk in Hungary?',
-      answer: 'No. The police said in July 2026 that alcohol is forbidden to e-scooter riders too, and that riding drunk can, depending on the level, bring criminal proceedings.',
+      answer: 'No. From 1 January 2027 the highway code allows a rider no alcohol at all, and the police said in July 2026 that riding drunk can, depending on the level, bring criminal proceedings.',
     },
     {
       question: 'Do you need a helmet on an e-scooter in Hungary?',
-      answer: 'On a scooter with a design speed over 25 km/h, yes: the police said in July 2026 that it counts as a moped, which also needs a licence and insurance. They ask every rider to wear protective gear.',
+      answer: 'Under 18, yes, from 1 January 2027: a buckled bicycle or motorcycle helmet. On a scooter faster than 25 km/h it is a motorcycle helmet at any age. The police ask every rider to wear protective gear.',
     },
   ],
   sources: [
@@ -149,7 +148,7 @@ const guide: Guide = {
     { title: 'Telex: fines for e-scooter riders in Szeged, 28 November 2025 (Hungarian)', url: 'https://telex.hu/belfold/2025/11/28/szeged-elektromos-roller-szabalyozas-birsag' },
     { title: 'Telex: the road-safety questionnaire, 16 July 2026 (Hungarian)', url: 'https://telex.hu/belfold/2026/07/16/vitezy-david-kerdoiv-kozlekedesbiztonsag' },
     { title: 'Telex: Szeged fines e-scooter riders, 9 September 2026 (Hungarian)', url: 'https://telex.hu/belfold/2026/09/09/szeged-roller-kerekpar-szabalyozas-birsag-botka-laszlo' },
-    { title: 'eduline: the government’s e-scooter proposal, 29 October 2026 (Hungarian)', url: 'https://eduline.hu/campus-life/20261029_elektromos-roller-kresz-modositas-magyar-peter-bejelentes' },
+    { title: 'Magyar Közlöny no. 187, 4 December 2026: Government Decree 682/2026. (XII. 4.) amending the KRESZ (Hungarian, PDF)', url: 'https://magyarkozlony.hu/hivatalos-lapok/YA2JT17Vl121hmN23B9I6b0dc4e3b4eae/dokumentumok/0ee8520b305399bf8198b086ef5e171a08feed27/letoltes' },
   ],
 };
 

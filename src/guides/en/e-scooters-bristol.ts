@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooter hire in Bristol: Dott’s prices, the no-go zones and where to park',
   lede: 'You can hire an e-scooter in Bristol from Dott, the only operator of the West of England’s scheme, at any hour: Travelwest lists it as available 24/7. It costs £1 to unlock and 25p a minute, so 10 minutes cost £3.50, and you must be 18 or over with a full or provisional driving licence. End every ride in a parking bay shown in the app, or you risk a £10 charge. Your own e-scooter is illegal on Bristol’s roads and pavements.',
   published: '2026-10-13',
-  updated: '2026-10-24',
+  updated: '2026-12-24',
   city: 'gb:Bristol',
   sections: [
     {
@@ -18,7 +18,7 @@ const guide: Guide = {
       blocks: [
         'One company, **Dott**, runs Bristol’s shared e-scooters and e-bikes, under a contract with the West of England Mayoral Combined Authority (WECA). Its zones cover Bristol, [Bath](guide:bath) and parts of South Gloucestershire, but not North Somerset, where the airport is. There is no Lime, Voi, Bolt or Beryl here.',
         '**Voi** launched the trial on 29 October 2020. **Tier** took over Bristol on 14 October 2023 and added e-bikes, and since 3 September 2024, after Tier merged with Dott, the scheme has carried the **Dott** name. The contract, extended in January 2025, ends in 2027.',
-        'On 25 August 2026 WECA issued an invitation to tender for the next contract. The national trial that makes hire e-scooters legal is due to run until May 2028.',
+        'On 25 August 2026 WECA issued an invitation to tender for the next contract, which is to run from **15 January 2027 to 30 June 2031** and can be extended to June 2035 at most. The tender planned the choice of operator for 21 December 2026; we had found no name by 24 December. The national trial that makes hire e-scooters legal is due to run until May 2028.',
         'On the morning of 13 October 2026 about 2,200 Dott e-scooters around Bristol were free to rent at that moment; the [map of Bristol](map:gb:Bristol) shows where they stand. Tap a scooter to open the Dott app, where you unlock and pay.',
       ],
     },
@@ -173,8 +173,8 @@ const guide: Guide = {
       answer: 'The same as a scooter: £1 to unlock and 25p a minute, with the same passes and discounts. You can ride one from 16 without a driving licence.',
     },
     {
-      question: 'Who will run Bristol’s e-scooters after 2027?',
-      answer: 'Dott’s contract ends in 2027, and on 25 August 2026 WECA invited tenders for the next one. Hire e-scooters also depend on the national trial, due to run until May 2028.',
+      question: 'Who will run Bristol’s e-scooters from 2027?',
+      answer: 'Not known by 24 December 2026. Dott’s contract ends in 2027, and WECA’s tender for the next one, to run from 15 January 2027 to 30 June 2031, planned to choose the operator on 21 December 2026. Hire e-scooters also depend on the national trial, due to run until May 2028.',
     },
   ],
   sources: [
@@ -186,6 +186,7 @@ const guide: Guide = {
     { title: 'WECA: Trial begins in Yate and Chipping Sodbury (21 August 2025)', url: 'https://www.westofengland-ca.gov.uk/news/e-bike-and-e-scooter-trial-begins-in-yate-and-chipping-sodbury/' },
     { title: 'WECA: Dott’s free Sunday unlocks (6 May 2026)', url: 'https://www.westofengland-ca.gov.uk/news/dott-launches-new-west-summerpass-and-free-sunday-unlocks-promo/' },
     { title: 'WECA: Trial to continue after record numbers (25 August 2026)', url: 'https://www.westofengland-ca.gov.uk/news/trial-to-continue-in-the-west-after-record-numbers/' },
+    { title: 'WECA’s tender notice for Integrated Micromobility Services 2027 (25 August 2026, copy on D3 Tenders)', url: 'https://d3tenders.com/contract/?ocid=ocds-h6vhtk-06eb1d' },
     { title: 'WECA: Scoot Safe (20 August 2025)', url: 'https://www.westofengland-ca.gov.uk/news/scoot-safe-say-mayor-and-police-crime-commissioner/' },
     { title: 'Travelwest: 200 proposed new parking bays (October 2026)', url: 'https://travelwest.info/news/have-your-say-on-200-proposed-new-e-scooter-and-e-bike-parking-bays/' },
     { title: 'Travelwest: South Bath and railway path changes (December 2025)', url: 'https://travelwest.info/news/south-bath-and-railway-path-changes-for-dott-trial/' },

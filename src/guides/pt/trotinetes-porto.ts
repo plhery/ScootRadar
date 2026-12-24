@@ -8,9 +8,9 @@ const guide: Guide = {
   title: 'Trotinetes partilhadas no Porto 2026: Bolt e Lime',
   description: 'Bolt e Lime no Porto: a viagem acaba sempre num ponto de partilha azul; proibido andar em passeios, ruas pedonais e no tabuleiro superior da Ponte Luís I.',
   headline: 'Trotinetes no Porto: Bolt e Lime, onde pode andar e onde estacionar',
-  lede: 'Pode alugar trotinetes no Porto à Lime, com licença da Câmara desde 2025, e à Bolt, com licença própria desde 2022; a Lime tem também bicicletas elétricas na mesma app. A app mostra o preço antes de desbloquear. A viagem termina sempre num ponto de partilha, marcado a azul no chão, e é proibido andar em passeios, praças, ruas pedonais, corredores BUS e no tabuleiro superior da Ponte Luís I. Desde novembro de 2025, o serviço pode funcionar 24 horas por dia.',
+  lede: 'Pode alugar trotinetes no Porto à Lime, com licença da Câmara desde 2025, e à Bolt, com licença própria desde 2022; a Lime tem também bicicletas elétricas na mesma app. A app mostra o preço antes de desbloquear. A viagem termina sempre num ponto de partilha, marcado a azul no chão, e é proibido andar em passeios, praças, ruas pedonais, corredores BUS e no tabuleiro superior da Ponte Luís I. Desde novembro de 2025, o serviço pode funcionar 24 horas por dia. A Câmara e os dois operadores acordaram reduzir as trotinetes a 20% da frota até 31 de janeiro de 2027 e a 10% até março.',
   published: '2026-10-13',
-  updated: '2026-12-22',
+  updated: '2026-12-24',
   city: 'pt:Porto',
   sections: [
     {
@@ -107,7 +107,15 @@ const guide: Guide = {
       blocks: [
         'Desde novembro de 2025, o regulamento permite que o serviço funcione 24 horas por dia. Entre 2020 e 2025, as trotinetes tinham de ser recolhidas entre as 22h00 e as 6h00. A Câmara pode voltar a impor um horário sem serviço, a um operador ou a todos, se a sinistralidade crescer de forma anormal.',
         'Em abril de 2026, uma colisão entre trotinetes no Porto matou uma pessoa de 25 anos. A 21 de abril, a Câmara aprovou por unanimidade um estudo sobre o uso de trotinetes e os acidentes, sem prazo. A 4 de setembro de 2026, o presidente da Câmara, Pedro Duarte, disse que «as trotinetes hoje em dia são um problema na cidade» e que quer «reduzir substancialmente a utilização da trotinete» a favor de outros modos suaves, em conversa com os operadores.',
-        'Até 13 de outubro de 2026, não tinha sido aprovada nenhuma nova restrição. Antes de sair, veja a app.',
+        'A 14 de dezembro de 2026, a Câmara assinou com a Bolt e a Lime um memorando de entendimento, noticiou o Diário de Notícias:',
+        {
+          list: [
+            '**Até 31 de janeiro de 2027:** pelo menos 80% da frota são bicicletas e no máximo 20% trotinetes.',
+            '**Até março de 2027:** pelo menos 90% bicicletas e no máximo 10% trotinetes. Nessa altura, reavalia-se quando se chega a zero trotinetes.',
+            '**Segurança:** no máximo 20 km/h, menos em algumas zonas, um teste cognitivo antes de desbloquear à noite, controlo de quem leva passageiro e bloqueio remoto para quem não cumpre as regras.',
+          ],
+        },
+        'Conte por isso com menos trotinetes em 2027 e veja a app antes de sair.',
       ],
     },
     {
@@ -154,7 +162,7 @@ const guide: Guide = {
     },
     {
       question: 'A Câmara do Porto vai acabar com as trotinetes?',
-      answer: 'Até 13 de outubro de 2026, não tinha sido tomada nenhuma decisão nesse sentido. O presidente da Câmara quer menos trotinetes e mais bicicletas, por acordo com os operadores, e a Câmara aprovou em abril um estudo sobre o uso de trotinetes e os acidentes. O regulamento já permite reduzir o horário ou fechar ruas.',
+      answer: 'Não de imediato, mas o objetivo da Câmara é chegar a zero. Pelo memorando de 14 de dezembro de 2026 com a Bolt e a Lime, as trotinetes passam a ser no máximo 20% da frota até 31 de janeiro de 2027 e 10% até março; depois reavalia-se quando acabam. O regulamento já permite reduzir o horário ou fechar ruas.',
     },
   ],
   sources: [
@@ -168,6 +176,7 @@ const guide: Guide = {
     { title: 'Marketeer: as trotinetes da Bolt já circulam no Porto (agosto de 2022)', url: 'https://marketeer.sapo.pt/trotinetes-da-bolt-ja-circulam-no-porto/' },
     { title: 'ECO/Lusa: a Bird e a Lime, únicas concorrentes; os 700 veículos da Bolt fora da hasta (26 de maio de 2025)', url: 'https://eco.sapo.pt/2025/05/26/bird-e-lime-vao-disponibilizar-pelo-menos-1-400-bicicletas-e-trotinetes-no-porto/' },
     { title: 'Observador/Lusa: Pedro Duarte e as trotinetes (4 de setembro de 2026)', url: 'https://observador.pt/2026/09/04/trotinetes-sao-um-problema-e-pedro-duarte-prefere-promover-bicicletas-no-porto/' },
+    { title: 'Diário de Notícias: Porto vai reduzir trotinetes e aumentar bicicletas (dezembro de 2026)', url: 'https://www.dn.pt/sociedade/porto-vai-reduzir-trotinetes-e-aumentar-bicicletas-na-rua' },
     { title: 'Notícias ao Minuto/Lusa: o estudo da Câmara (abril de 2026)', url: 'https://www.noticiasaominuto.com/pais/2976749/camara-do-porto-vai-fazer-estudo-sobre-utilizacao-e-acidentes-com-trotinetes' },
     { title: 'Sábado/Lusa: Gaia e outros municípios sem trotinetes (agosto de 2026)', url: 'https://www.sabado.pt/portugal/detalhe/municipios-acabam-com-trotinetes-mas-empresas-defendem-que-se-tem-adaptado-as-regras' },
     { title: 'Código da Estrada, versão consolidada (PGDL)', url: 'https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=349&tabela=leis' },

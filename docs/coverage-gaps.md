@@ -2131,6 +2131,13 @@ hold none but paused feeds, and can end the same way.
 - **1 January 2027:** Münster's cap goes from 6,400 scooters to 4,000 and its
   fee doubles; Bolt, Dott, Qick and Voi listed 4,616 on 23 December. A drop
   there is no outage.
+- **4 January 2027, then the first Monday of each month:** read the city zones
+  and the guides against the map again, by script and from public feeds only.
+  Zones: `node scripts/update-city-zones.mjs`, then `npm run generate:providers`,
+  `npm run check:providers` and the counts in `src/lib/cityZones.test.ts` and
+  `src/lib/useCityZones.test.tsx`. Guides: compare the price tables and every
+  "isn't on the map" with what the cache holds. On 24 December Wien, Aachen
+  and Hamburg did not answer and kept their last zones.
 - **2 January 2027:** Ludwigsburg. The city's contracts with Dott and Zeus end
   with 2026, and Lime and Voi replace them from 1 January 2027, at most 200
   scooters each
@@ -2306,7 +2313,8 @@ hold none but paused feeds, and can end the same way.
 - **15 January 2027:** Bristol (`dott_gb_bristol`, 2,101 scooters and 855
   e-bikes on 23 December). The combined authority's new contract starts that
   day, with the award planned for 21 December; no result was found by the
-  23rd. If Dott lost it, add the new operator and do the departure.
+  24th. If Dott lost it, add the new operator and do the departure. Put the
+  name in the guides of Bristol and Bath, which say none was found.
 - **31 January 2027, and again on 31 March:** Porto. A memorandum of 14
   December has Bolt and Lime cut scooters to 20 % of their fleets by the end of
   January and to 10 % by March, then to none (420 Bolt and 427 Lime scooters on 23

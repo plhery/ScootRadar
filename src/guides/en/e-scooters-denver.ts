@@ -8,9 +8,9 @@ const guide: Guide = {
   title: 'Veo scooters Denver 2026: prices, Resident Pass, rules',
   description: 'Veo is Denver’s only scooter app: as of November 2026, $1 to unlock and $0.39 a minute plus tax, or $0.25 with the Resident Pass. You must be 18.',
   headline: 'E-scooters in Denver: Veo, what a ride costs, the rules, and where you can’t ride',
-  lede: 'Since mid-May 2026 Veo has been the only scooter app in Denver: Lime and Bird left when their agreements with the City ended. A ride costs $1 to unlock and $0.39 a minute plus tax as of November 2026, or $0.25 a minute with Veo’s Denver Resident Pass, and you must be 18. Scooters are banned on most sidewalks and on the 16th Street Mall, and by 31 December 2026 rides around Union Station will have to end in a marked corral.',
+  lede: 'Since mid-May 2026 Veo has been the only scooter app in Denver: Lime and Bird left when their agreements with the City ended. A ride costs $1 to unlock and $0.39 a minute plus tax as of November 2026, or $0.25 a minute with Veo’s Denver Resident Pass, and you must be 18. Scooters are banned on most sidewalks and on the 16th Street Mall, and from 31 December 2026 at the latest a ride that ends around Union Station must end in a marked corral.',
   published: '2026-10-17',
-  updated: '2026-12-06',
+  updated: '2026-12-24',
   city: 'us:co:Denver',
   sections: [
     {
@@ -101,7 +101,7 @@ const guide: Guide = {
           ],
         },
         'Never park on a bike path or private property, block a bus stop, curb ramp, driveway or hydrant, or leave a Veo in a transit station or garage, at a building’s entrance or on rail tracks. The app won’t let you end a ride in a banned area, and walking away without ending it keeps the meter running.',
-        '**Mandatory parking zones.** By 31 December 2026 a ride that ends in the Union Station neighbourhood must end in a marked corral, and the Central Business District and parts of Five Points follow by 1 July 2027. Veo said in August 2026 that over 280 corrals were in its app, with more than 150 to come.',
+        '**Mandatory parking zones.** From 31 December 2026 at the latest a ride that ends in the Union Station neighbourhood must end in a marked corral; the Central Business District and parts of Five Points follow by 1 July 2027. Veo said in August 2026 that over 280 corrals were in its app, with more than 150 to come.',
       ],
     },
     {

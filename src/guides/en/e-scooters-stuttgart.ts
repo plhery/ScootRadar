@@ -104,7 +104,7 @@ const guide: Guide = {
       blocks: [
         'The council adopted the rules on 22 June 2023, and they have applied since January 2024: at most 6,000 rental scooters in the city and 1,500 per operator, of which each may place at most 800 in the inner districts and 100 in the central city. Operators pay the city a fee per scooter and month: €7.50 in the core zone, €6 in the other inner districts and €4.50 elsewhere, a scale meant to bring more scooters to the neighbourhoods outside the core zone.',
         'Reviewing the rules on 20 October 2026, the city reported fewer complaints and 10% more use per scooter in 2025 than in 2024. Most rides cover the last mile from a bus or train stop, at commuting times.',
-        'The permits end on 31 December 2026. The city said in 2025 that new ones would follow a selection on minimum and award criteria, open to operators from all over Germany; it had not announced the result by 6 December 2026.',
+        'The permits end on 31 December 2026. The city said in 2025 that new ones would follow a selection on minimum and award criteria, open to operators from all over Germany; we had found no result by 24 December 2026, so check the map for the apps that have scooters in the new year.',
       ],
     },
     {

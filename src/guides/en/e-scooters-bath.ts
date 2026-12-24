@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooter hire in Bath: Dott’s prices, no-ride zones and where to park',
   lede: 'You can hire an e-scooter in Bath from Dott, the only operator in the West of England trial, at any hour, in Dott’s app. As of November 2026 it costs £1 to unlock and 25p a minute, so 10 minutes cost £3.50. You must be 18 or over with a full or provisional driving licence, ride on roads and cycle routes but never on pavements, and end every ride in one of Dott’s parking bays. The scooter stops itself around the Roman Baths and the Abbey, in most parks and on the canal towpath.',
   published: '2026-10-24',
-  updated: '2026-11-07',
+  updated: '2026-12-24',
   city: 'gb:Bath',
   sections: [
     {
@@ -18,7 +18,7 @@ const guide: Guide = {
       blocks: [
         'One company, **Dott**, rents e-scooters and e-bikes in Bath, under a contract with the West of England Mayoral Combined Authority (WECA). WECA runs the trial with Bath and North East Somerset Council (B&NES), Bristol and South Gloucestershire. Voi brought the first scooters to Bath in October 2020, Tier took over in 2023, and Dott replaced Tier on 3 September 2024.',
         'At 10.19am on Saturday 24 October 2026 the [map of Bath](map:gb:Bath) showed about 310 Dott e-scooters free to rent. Dott also rents e-bikes: about 60 were in its Bath data later that morning.',
-        'Dott had dropped its midnight curfew in Bath by October 2025, and in August 2026 WECA counted 24/7 access among the reasons for the scheme’s record use. Dott’s contract with WECA ends in 2027, and on 25 August 2026 WECA invited tenders for the next one. Hire e-scooters also depend on the national trial, due to run until May 2028.',
+        'Dott had dropped its midnight curfew in Bath by October 2025, and in August 2026 WECA counted 24/7 access among the reasons for the scheme’s record use. Dott’s contract with WECA ends in 2027, and on 25 August 2026 WECA invited tenders for the next one, to run from 15 January 2027 to 30 June 2031; we had found no winner by 24 December 2026. Hire e-scooters also depend on the national trial, due to run until May 2028.',
       ],
     },
     {

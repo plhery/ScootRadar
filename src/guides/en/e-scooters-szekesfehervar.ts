@@ -8,9 +8,9 @@ const guide: Guide = {
   title: 'E-scooters Székesfehérvár 2026: Lime, no-ride and slow zones',
   description: 'E-scooters in Székesfehérvár: Lime, the 14 places where the city bars rental scooters, its six 8 km/h zones, the company’s permit and Hungary’s rules.',
   headline: 'E-scooters in Székesfehérvár: Lime, where the city bars rental scooters or holds them to 8 km/h, and Hungary’s rules',
-  lede: 'Lime rents e-scooters in Székesfehérvár. Since 1 July 2021 a city decree has barred riding rental e-scooters in 14 places, among them the pedestrian zones of the historic centre, the Sóstó nature reserve, several parks, playgrounds, cemeteries and the area in front of the railway station, and has held them to 8 km/h in six more, the other streets of the historic centre included. Hungary’s police say alcohol is forbidden to e-scooter riders.',
+  lede: 'Lime rents e-scooters in Székesfehérvár. Since 1 July 2021 a city decree has barred riding rental e-scooters in 14 places, among them the pedestrian zones of the historic centre, the Sóstó nature reserve, several parks, playgrounds, cemeteries and the area in front of the railway station, and has held them to 8 km/h in six more, the other streets of the historic centre included. From 1 January 2027 Hungary’s highway code sets rules for every e-scooter: from 14, without alcohol, and 20 km/h at most on a rental one.',
   published: '2026-11-03',
-  updated: '2026-11-03',
+  updated: '2026-12-24',
   city: 'hu:Székesfehérvár',
   sections: [
     {
@@ -68,6 +68,7 @@ const guide: Guide = {
               ['Rental scooters on public land', 'Public-space use permit; HUF 720 a device a month', 'The company', 'Decree 7/2011, 4. § (2) p) and Annex 3'],
               ['Alcohol', 'Forbidden to e-scooter riders; can bring criminal proceedings', 'The rider', 'Hungarian police, 1 July 2026'],
               ['Scooters with a design speed over 25 km/h', 'Treated as mopeds: licence, insurance, helmet', 'The rider', 'The same'],
+              ['Rental scooters', '20 km/h at most, no passenger, from 14, helmet under 18', 'The rider', 'Decree 682/2026, from 1 January 2027'],
             ],
           },
         },
@@ -93,23 +94,23 @@ const guide: Guide = {
             '**Protective gear.** A rider has none of a car’s built-in protection, so the police urge wearing proper gear on every ride; a brightly coloured helmet also helps others see you.',
           ],
         },
-        'The KRESZ itself still didn’t deal with e-scooters at all, Telex wrote on 16 June 2026. Case law has filled the gap. According to the Chief Prosecutor’s Office (Legfőbb Ügyészség), the Kúria, Hungary’s supreme court, sided with prosecutors: an e-scooter counts as a motor-driven vehicle (gépi meghajtású jármű), and driving drunk normally brings a driving ban, even on a vehicle that needs no licence. For alcohol, Telex concluded, an e-scooter is treated like a car, not a bicycle: zero tolerance.',
+        'When Telex looked into it on 16 June 2026, the KRESZ didn’t deal with e-scooters at all and case law had filled the gap. According to the Chief Prosecutor’s Office (Legfőbb Ügyészség), the Kúria, Hungary’s supreme court, sided with prosecutors: an e-scooter counts as a motor-driven vehicle (gépi meghajtású jármű), and driving drunk normally brings a driving ban, even on a vehicle that needs no licence. For alcohol, Telex concluded, an e-scooter is treated like a car, not a bicycle: zero tolerance.',
         'Telex’s example: a reader’s son rode a rented scooter in Budapest in September 2024 with at least 2.20 per mille of alcohol in his blood and fell almost at a police officer’s feet. On 28 January 2026 the Pest Central District Court fined him HUF 1.8 million and banned him from driving for a year and five months; prosecutors appealed for a longer ban.',
       ],
     },
     {
-      heading: 'Will Hungary’s e-scooter rules change?',
+      heading: 'What changes in Hungary on 1 January 2027',
       blocks: [
-        'In June 2026 transport minister Dávid Vitézy told Telex that e-scooters would be taken out of the KRESZ rewrite, which had dragged on for years, and settled sooner. On 28 October Prime Minister Péter Magyar set out the government’s proposal, eduline reported: the e-scooter would become a vehicle category of its own in the KRESZ, with these rules.',
+        'E-scooters get their own chapter in the KRESZ, through government decree 682/2026. (XII. 4.). It is in force **from 1 January 2027** and splits them by speed:',
         {
           list: [
-            '**For every e-scooter:** no riding under the influence of alcohol, and no second person on board.',
-            '**Up to 25 km/h:** from the age of 14, with head protection compulsory until 18, and on the pavement only where there is no alternative, such as a cycle track.',
-            '**Over 25 km/h:** from 16, with at least a moped licence and a crash helmet, never on the pavement, and no faster than 40 km/h.',
-            '**Rental scooters:** top speed capped at 20 km/h.',
+            '**No faster than 25 km/h on the flat:** riders must be 14 and free of alcohol, and those under 18 need a buckled bicycle or motorcycle helmet. They follow the rules and signs for cyclists.',
+            '**Faster than 25 km/h:** riders must be 16, wear a buckled motorcycle helmet, hold a driving licence of any international category and follow the rules for two-wheeled mopeds.',
+            '**Rented through an app:** no faster than 20 km/h.',
+            '**On any of them:** passengers and trailers are banned, and the new sign “Motoros rollerrel behajtani tilos” means no entry.',
           ],
         },
-        'The decree is to go out for public consultation once more before it is issued. Székesfehérvár’s zones above are in force.',
+        'Székesfehérvár’s zones above stay in force beside them.',
       ],
     },
     {
@@ -143,22 +144,22 @@ const guide: Guide = {
     },
     {
       question: 'Do the zones apply to my own e-scooter?',
-      answer: 'The section that sets them, 31. § (5), is written for the devices of rental services; the annex’s headings name only electric bikes and scooters, and the decree doesn’t mention privately owned ones. Hungary’s national rules, including the alcohol ban the police describe, cover every e-scooter.',
+      answer: 'The section that sets them, 31. § (5), is written for the devices of rental services; the annex’s headings name only electric bikes and scooters, and the decree doesn’t mention privately owned ones. Hungary’s national rules, the alcohol ban included, cover every e-scooter.',
     },
     {
       question: 'Can you ride an e-scooter after drinking in Hungary?',
-      answer: 'No. The police said in July 2026 that alcohol is forbidden to e-scooter riders, and Telex reported in June 2026 that courts treat drink-riding an e-scooter like drink-driving a car, normally with a driving ban.',
+      answer: 'No. From 1 January 2027 the highway code itself says so, the police said it in July 2026, and Telex reported in June 2026 that courts treat drink-riding an e-scooter like drink-driving a car, normally with a driving ban.',
     },
     {
       question: 'Do you need a helmet on an e-scooter in Hungary?',
-      answer: 'On a scooter built to go faster than 25 km/h, yes: the police count it as a moped, which also needs a licence and insurance. For slower scooters they ask riders to wear protective gear; under the government’s proposal of 28 October 2026, head protection would be compulsory on them until 18.',
+      answer: 'From 1 January 2027, yes if you are under 18: a buckled bicycle or motorcycle helmet. On a scooter that goes faster than 25 km/h everyone needs a motorcycle helmet. The police ask all riders to wear protective gear.',
     },
   ],
   sources: [
     { title: 'Székesfehérvár City Assembly: decree 7/2011. (III. 31.) on the use of public space, consolidated to 1 June 2026 (Hungarian)', url: 'https://mikrodat.szekesfehervar.hu/app/cms/api/honlap/getfile/2d9bb9a4-5f18-11f1-9d50-0242ac140002/Szren1107esz_20260601.pdf?dt=2026.06.03%2008:54' },
     { title: 'Hungarian Police: Somogy County release, 1 July 2026 (Hungarian)', url: 'https://www.police.hu/hu/hirek-es-informaciok/legfrissebb-hireink/kozlekedesrendeszet/ittasan-szenvedett-balesetet-egy' },
     { title: 'Telex: e-scooters, drink-riding and the courts, 16 June 2026 (Hungarian)', url: 'https://telex.hu/belfold/2026/06/16/elektromos-roller-ittas-vezetes-jogszabaly-buntetes-kresz' },
-    { title: 'eduline: the government’s e-scooter proposal, 29 October 2026 (Hungarian)', url: 'https://eduline.hu/campus-life/20261029_elektromos-roller-kresz-modositas-magyar-peter-bejelentes' },
+    { title: 'Magyar Közlöny no. 187, 4 December 2026: Government Decree 682/2026. (XII. 4.) amending the KRESZ (Hungarian, PDF)', url: 'https://magyarkozlony.hu/hivatalos-lapok/YA2JT17Vl121hmN23B9I6b0dc4e3b4eae/dokumentumok/0ee8520b305399bf8198b086ef5e171a08feed27/letoltes' },
   ],
 };
 
