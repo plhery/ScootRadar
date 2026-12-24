@@ -18,6 +18,7 @@ import {
 import { SUPPORTED_LOCALES, translate, type AppLocale, type TranslationKey } from '@/lib/i18n';
 import type { ScooterResponseMeta } from '@/lib/types';
 import { formatUiText, type UiTextFormatter } from '@/lib/uiText';
+import '@/test/languages';
 
 const NOW = Date.parse('2026-10-03T12:03:00.000Z');
 const ALL = ['bolt', 'bird', 'dott', 'hopp', 'lime', 'voi', 'pony', 'publibike'];

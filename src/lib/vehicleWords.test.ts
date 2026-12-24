@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { isTranslationKey, SUPPORTED_LOCALES, translate, translationKeys, type TranslationKey } from '@/lib/i18n';
 import type { UiText } from '@/lib/uiText';
 import { vehicleNameKey, vehicleText, vehicleWord } from '@/lib/vehicleWords';
+import '@/test/languages';
 
 const placeholders = (sentence: string) => [...sentence.matchAll(/\{(\w+)\}/g)].map(match => match[1]).sort();
 // What is said of one bike, by what it is ("Lime bike", its card), not another mode's words for a scooter's sentence.

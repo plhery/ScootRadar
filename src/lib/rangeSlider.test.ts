@@ -3,6 +3,7 @@ import { formatLocale } from '@/lib/formatLocale';
 import { translate, type AppLocale, type TranslationKey } from '@/lib/i18n';
 import { formatMinimumRange, rangeFilterHelp, rangeScale, rangeSteps, rangeStepsMeters, snapMinimumRange } from '@/lib/rangeSlider';
 import type { UnitsChoice } from '@/lib/walking';
+import '@/test/languages';
 
 describe('the range slider', () => {
   it('runs to 30 km in kilometres, and to 20 mi in miles, with feet or yards', () => {

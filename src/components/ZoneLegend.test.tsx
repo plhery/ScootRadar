@@ -8,6 +8,7 @@ import { ZONE_CITIES } from '@/lib/zoneCityCatalog';
 import { I18nProvider } from '@/lib/i18n';
 import { ruleZonesInView as rulesIn, type RuleKind, type RuleZone, type RuleZoneShape } from '@/lib/ruleZones';
 import { RULE_ZONES } from '@/lib/ruleZoneCatalog';
+import '@/test/languages';
 
 /** The rule zones in view, of the catalog's unless others are given. */
 const ruleZonesInView = (view: Parameters<typeof rulesIn>[0], now: number, zones: RuleZone[] = RULE_ZONES) => rulesIn(view, now, zones);

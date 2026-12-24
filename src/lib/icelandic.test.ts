@@ -6,6 +6,7 @@ import { SUPPORTED_LOCALES, translate, type AppLocale } from '@/lib/i18n';
 import { formatListedDay, formatRidePrice } from '@/lib/ridePrice';
 import { formatClockTime, formatDayOfYear, formatMonth, formatUiText, isSingular } from '@/lib/uiText';
 import { formatDistance } from '@/lib/walking';
+import '@/test/languages';
 
 // Node has Icelandic: what it writes is what a browser without it, as Chrome, has to.
 const withoutIcelandic = () => vi.spyOn(Intl.DateTimeFormat, 'supportedLocalesOf').mockReturnValue([]);

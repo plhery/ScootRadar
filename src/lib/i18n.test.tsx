@@ -4,6 +4,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { I18nProvider, SUPPORTED_LOCALES, saysScooter, translate, useI18n } from '@/lib/i18n';
 import { formatDistance } from '@/lib/walking';
+import '@/test/languages';
 
 function Probe() {
   const { locale, region, formatNumber } = useI18n();

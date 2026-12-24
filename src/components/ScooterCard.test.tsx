@@ -9,6 +9,7 @@ import { track } from '@/lib/analytics';
 import { PROVIDERS, type Vehicle } from '@/lib/types';
 import { formatClockTime } from '@/lib/uiText';
 import type { WalkView } from '@/lib/walkState';
+import '@/test/languages';
 
 vi.mock('@/lib/analytics', async original => ({ ...await original<object>(), track: vi.fn() }));
 

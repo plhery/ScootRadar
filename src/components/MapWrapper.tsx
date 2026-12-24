@@ -19,6 +19,14 @@ const MapComponent = dynamic(() => import('./MapComponent'), { ssr: false });
 // The map's code, Leaflet's with it, is asked for as soon as the page's own has run, not once the page has
 // hydrated and first drawn it: on a slow phone that is a few hundred milliseconds sooner to the first scooters.
 if (typeof window !== 'undefined') void import('./MapComponent');
+// And the page itself names it, so that the browser asks for it before that (mapCode.ts). Next names the code of a part
+// of the page that the server renders too, which the map can't be: this one is, and is nothing. It doesn't wait for the
+// map's code, or the page would be dead until then.
+const Nothing = () => null;
+const MapCode = dynamic(() => {
+  if (typeof window !== 'undefined') void import('./MapComponent');
+  return Promise.resolve({ default: Nothing });
+}, { loading: Nothing });
 
 interface MapWrapperProps {
   parking?: ParkingLocation[];
@@ -64,5 +72,10 @@ export default function MapWrapper(props: MapWrapperProps) {
   // code is on its way, not after it: the map then asks for its first tiles at once, on a connection already
   // open. Anonymous, as its fetch asks, or the browser would not hand it over.
   preload('https://tiles.openfreemap.org/planet', { as: 'fetch', crossOrigin: 'anonymous' });
-  return <MapComponent {...props} />;
+  return (
+    <>
+      <MapCode />
+      <MapComponent {...props} />
+    </>
+  );
 }

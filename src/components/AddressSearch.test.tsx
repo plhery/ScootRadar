@@ -6,6 +6,7 @@ import AddressSearch from '@/components/AddressSearch';
 import { COVERED_CITIES } from '@/lib/coveredCities';
 import { I18nProvider } from '@/lib/i18n';
 import type { Place } from '@/lib/places';
+import '@/test/languages';
 
 // The device's time zone, whose country goes with a search without a map centre; UTC has none.
 const device = vi.hoisted(() => ({ timeZone: 'UTC' as string | undefined }));

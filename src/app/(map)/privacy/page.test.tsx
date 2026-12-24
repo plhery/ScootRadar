@@ -6,6 +6,7 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { I18nProvider } from '@/lib/i18n';
 import { MAP_PASS_RETRY_MS } from '@/lib/mapPassClient';
 import PrivacyPage, { metadata } from './page';
+import '@/test/languages';
 
 afterEach(() => {
   vi.restoreAllMocks();

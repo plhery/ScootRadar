@@ -5,8 +5,10 @@ import { RELEASE_META } from "@/lib/errorReportsConfig";
 import { FIRST_PAINT_THEME_SCRIPT } from "@/lib/firstPaintTheme";
 import { formatLocale } from "@/lib/formatLocale";
 import { I18nProvider } from "@/lib/i18n";
+import { MAP_CODE_SCRIPT } from "@/components/mapCode";
 import { ROTATE_PANES_STYLE, ROTATE_PANES_STYLE_ID } from "@/lib/mapRotation";
 import { MAP_SHARE_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
+import { firstLanguageScript } from "@/languages/firstLanguage";
 import { display, geistSans, text } from "../fonts";
 import "../globals.css";
 
@@ -71,6 +73,11 @@ export default async function RootLayout({
         {process.env.WORKERS_CI_COMMIT_SHA && <meta name={RELEASE_META} content={process.env.WORKERS_CI_COMMIT_SHA} />}
       </head>
       <body className={`${geistSans.variable} ${display.variable} ${text.variable}`}>
+        {/* First of all, while the page's own code is on its way: they ask for the reader's language and, in its turn,
+            for the map's code. Not in the head, where Chrome holds back the page's scripts until such a one has run, which
+            waits for the styles: on a slow phone the app then starts a third of a second later. */}
+        <script dangerouslySetInnerHTML={{ __html: firstLanguageScript() }} />
+        <script dangerouslySetInnerHTML={{ __html: MAP_CODE_SCRIPT }} />
         <I18nProvider>{children}</I18nProvider>
         {/* Right after the page it applies to, and before anything is painted: a
             chosen Light or Dark. The same text in every response, so the service

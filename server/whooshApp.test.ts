@@ -13,6 +13,7 @@ import { createSnapshotMetrics } from './metrics';
 import {
   WhooshClient, collectWhooshRegion, parseWhooshRideAreas, parseWhooshVehicles, rideAreaOvershootMeters, whooshMapViews, whooshRideAreaOvershoots,
 } from './whooshApp';
+import '@/test/languages';
 
 const REGION = '11111111-1111-1111-1111-111111111111';
 const coverage = { south: 1.001, north: 1.019, west: 2.001, east: 2.019 };

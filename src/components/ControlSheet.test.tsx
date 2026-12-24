@@ -5,8 +5,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import ControlSheet from '@/components/ControlSheet';
 import { track } from '@/lib/analytics';
 import { appStoreUrl } from '@/lib/appStore';
-import { I18nProvider } from '@/lib/i18n';
+import { I18nProvider, forgetSentences } from '@/lib/i18n';
 import { PROVIDER_KEYS } from '@/lib/types';
+import { keepEveryLanguage } from '@/test/languages';
 
 vi.mock('@/lib/analytics', () => ({ track: vi.fn() }));
 
@@ -704,6 +705,28 @@ describe('ControlSheet settings', () => {
     fireEvent.click(within(sprache).getByRole('button', { name: 'Einstellungen' }));
     expect(rowSays(languageRow('Sprache'))).toEqual(['Deutsch', '']);
     expect(languageRow('Sprache')).toHaveFocus();
+  });
+
+  it('says in its row that a language can\'t be loaded, and to screen readers as it happens, and keeps the one before', async () => {
+    settings();
+    await vi.waitFor(() => expect(rowSays(languageRow())).toEqual(['English', '']));
+    fireEvent.click(languageRow());
+    const failed = 'This language couldn’t be loaded. Check your connection and try again.';
+    forgetSentences();
+    try {
+      choice('Français').focus();
+      fireEvent.click(choice('Français'));
+      await vi.waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent(failed));
+      expect(languageChoices().filter(line => line.includes(failed))).toEqual([`Français / ${failed}:false`]);
+      expect(languageChoices()).toContain('English:true ✓');
+      expect(choice('Français')).toHaveFocus();
+      expect(localStorage.getItem('scooters-locale')).toBe('en');
+    } finally {
+      keepEveryLanguage();
+    }
+    fireEvent.click(choice('Français'));
+    expect(screen.getByRole('alert')).toBeEmptyDOMElement();
+    expect(screen.getByRole('dialog', { name: 'Langue' })).toBeInTheDocument();
   });
 
   it('forgets the language chosen with Automatic, and follows the browser\'s', async () => {

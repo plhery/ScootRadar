@@ -10,6 +10,7 @@ import { I18nProvider } from '@/lib/i18n';
 import { RENTAL_CURFEWS } from '@/lib/rentalCurfewCatalog';
 import { PROVIDERS, type ParkingLocation, type ScooterResponseMeta, type Vehicle } from '@/lib/types';
 import { formatClockTime } from '@/lib/uiText';
+import '@/test/languages';
 
 const NOW = Date.parse('2026-10-04T12:00:00Z');
 const UPDATED = NOW - 30_000;

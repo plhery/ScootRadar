@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import '@/test/languages';
 
 // A Canada whose scooters stop for the winter, as data/countries.json and a catalog would list
 // it: Bird in Montréal from 16 November until 15 April, Lime from 1 December until 1 April in

@@ -4,6 +4,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import MapControls from '@/components/MapControls';
 import { I18nProvider } from '@/lib/i18n';
+import '@/test/languages';
 
 function renderControls(overrides: Partial<React.ComponentProps<typeof MapControls>> = {}) {
   const props: React.ComponentProps<typeof MapControls> = {

@@ -932,6 +932,65 @@ test('installs the production service worker and reloads offline', async ({
   await context.setOffline(false);
 });
 
+test('offline, the installed map is in the reader\'s language, and says which it can\'t load', async ({
+  page,
+  context,
+  browserName,
+}) => {
+  test.skip(browserName === 'webkit', 'Playwright WebKit cannot reliably reload while offline');
+  await page.goto('/map');
+  await page.evaluate(() => localStorage.setItem('scooters-locale', 'de'));
+  await expect.poll(() => page.evaluate(async () => {
+    const registration = await navigator.serviceWorker.ready;
+    return Boolean(registration.active && navigator.serviceWorker.controller);
+  })).toBe(true);
+  await page.reload();
+  const html = page.locator('html');
+  await expect(html).toHaveAttribute('lang', 'de-CH');
+  await expect(page.locator('.leaflet-container')).toBeVisible();
+
+  await context.setOffline(true);
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await expect(html).toHaveAttribute('lang', 'de-CH');
+  await page.getByRole('button', { name: 'Einstellungen', exact: true }).click();
+  await page.getByRole('dialog', { name: 'Einstellungen', exact: true }).getByRole('button', { name: 'Deutsch', exact: true }).click();
+  const languages = page.getByRole('dialog', { name: 'Sprache', exact: true });
+  await languages.getByRole('button', { name: 'Français Französisch', exact: true }).click();
+  await expect(languages.getByRole('button', {
+    name: 'Français Diese Sprache konnte nicht geladen werden. Prüfe deine Verbindung und versuche es nochmals.',
+    exact: true,
+  })).toBeVisible();
+  await expect(languages.getByRole('button', { name: 'Deutsch', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(html).toHaveAttribute('lang', 'de-CH');
+
+  await context.setOffline(false);
+  await languages.getByRole('button', { name: /^Français / }).click();
+  await expect(html).toHaveAttribute('lang', 'fr-CH');
+});
+
+test('a page asks for its reader\'s language alone, and for the map\'s code before the app does', async ({ page, request }) => {
+  // The page as it is sent: the map's code is named in it, and not to be asked for yet.
+  const sent = await (await request.get('/map')).text();
+  const later = [...sent.matchAll(/<link [^>]*rel="later"[^>]*>/g)].map(([link]) => link);
+  expect(later.filter(link => link.includes('as="script"')).length).toBeGreaterThan(1);
+  expect(later.filter(link => link.includes('as="style"'))).toHaveLength(1);
+  expect(sent).not.toMatch(/<link [^>]*rel="preload"[^>]*as="script"/);
+
+  const languages: string[] = [];
+  page.on('request', asked => {
+    if (asked.url().endsWith('.json') && asked.url().includes('/_next/static/')) languages.push(new URL(asked.url()).pathname.split('/').at(-1)!);
+  });
+  await page.goto('/map');
+  await expect(page.locator('.leaflet-container')).toBeVisible();
+  expect(languages).toEqual([]);
+  expect(await page.locator('head link[rel="preload"][as="script"]').count()).toBeGreaterThan(0);
+
+  await page.evaluate(() => localStorage.setItem('scooters-locale', 'fr'));
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'fr-CH');
+  expect(languages).toEqual([expect.stringMatching(/^fr\./)]);
+});
+
 test('every link gets the same page, without the parameters of the link in it', async ({ request }) => {
   const shell = async (path: string, headers: Record<string, string> = {}) => {
     const response = await request.get(path, { headers });

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { translate, type AppLocale, type TranslationKey } from '@/lib/i18n';
 import { formatClockTime, formatDayOfYear, formatUiText, formatWallTime, isSingular, type UiTextFormatter } from '@/lib/uiText';
+import '@/test/languages';
 
 // Echoes the key and its values, so the test shows what reaches the dictionary.
 const i18n: UiTextFormatter = {

@@ -600,9 +600,12 @@ export default function ControlSheet({
   );
 }
 
-/** Automatic, which follows the browser, then every language by its own name. A tap switches at once and stays on the list. */
+/**
+ * Automatic, which follows the browser, then every language by its own name. A tap switches at once and stays on the
+ * list; a language that can't be loaded, as without a connection, says so in its row, and the one before stays.
+ */
 function LanguageList() {
-  const { t, locale, localeChoice, browserLocale, setLocale } = useI18n();
+  const { t, locale, localeChoice, browserLocale, setLocale, failedChoice } = useI18n();
   const helpId = useId();
   const nameOf = languageNamer(locale);
   // "German" beside "Deutsch", as the language on screen calls it, unless that is the same name.
@@ -621,12 +624,16 @@ function LanguageList() {
 
   return (
     <>
+      {/* For screen readers, as it happens; the row says it to everyone. */}
+      <p className="sr-only" role="alert">{failedChoice && t('set.languageFailed')}</p>
       <div className="settings-section">
         <div className="settings-group language-rows">
           <button type="button" aria-pressed={localeChoice === 'auto'} aria-describedby={helpId} onClick={choose('auto')}>
             <span className="language-copy">
               <span>{t('set.languageAuto')}</span>
-              <span className="language-note">{t('set.languageBrowser', { language: LOCALE_LABELS[browserLocale] })}</span>
+              <span className="language-note">
+                {failedChoice === 'auto' ? t('set.languageFailed') : t('set.languageBrowser', { language: LOCALE_LABELS[browserLocale] })}
+              </span>
             </span>
             {localeChoice === 'auto' && <Icon name="check" size={20} strokeWidth={2.4} />}
           </button>
@@ -639,10 +646,17 @@ function LanguageList() {
             const other = nameOnScreen(language);
             return (
               <button key={language} type="button" aria-pressed={localeChoice === language} onClick={choose(language)}>
-                <span className="language-copy language-copy-inline">
-                  <span lang={language}>{LOCALE_LABELS[language]}</span>
-                  {other && <span className="language-note">{other}</span>}
-                </span>
+                {failedChoice === language ? (
+                  <span className="language-copy">
+                    <span lang={language}>{LOCALE_LABELS[language]}</span>
+                    <span className="language-note">{t('set.languageFailed')}</span>
+                  </span>
+                ) : (
+                  <span className="language-copy language-copy-inline">
+                    <span lang={language}>{LOCALE_LABELS[language]}</span>
+                    {other && <span className="language-note">{other}</span>}
+                  </span>
+                )}
                 {localeChoice === language && <Icon name="check" size={20} strokeWidth={2.4} />}
               </button>
             );
