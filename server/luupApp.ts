@@ -259,9 +259,31 @@ export function sharedPortRead(bounds: MapBounds, api: Pick<LuupClient, 'ports'>
   };
 }
 
+const PORT_COUNT_EVERY_MS = 24 * 3_600_000;
+/** When each city's ports were last counted in the log. */
+const portsCounted = new Map<string, number>();
+
+/** Once a day, what a city's ports are by the reply: by kind, how many there are, have scooters, say they have no free place, or say nothing of it. */
+export function countLuupPorts(payload: unknown, system: RegionalScooterSystem, now: number, counted = portsCounted) {
+  if (now - (counted.get(system.id) ?? -Infinity) < PORT_COUNT_EVERY_MS || !Array.isArray(payload)) return;
+  counted.set(system.id, now);
+  const types: Record<string, { ports: number; off: number; scooters: number; full: number; unsaid: number }> = {};
+  for (const port of payload.map(object)) {
+    if (!port || typeof port.cityId !== 'string' || !system.luupAppCities?.includes(port.cityId)) continue;
+    const type = types[String(port.portType ?? 'none').slice(0, 40)] ??= { ports: 0, off: 0, scooters: 0, full: 0, unsaid: 0 };
+    type.ports++;
+    if (port.isAvailable !== true) type.off++;
+    if (typeof port.availableKickboardCount === 'number' && port.availableKickboardCount > 0) type.scooters++;
+    if (port.returnableDeviceCount === 0) type.full++;
+    if (typeof port.returnableDeviceCount !== 'number') type.unsaid++;
+  }
+  console.log(JSON.stringify({ event: 'luup_ports', system: system.id, types }));
+}
+
 export async function collectLuupRegion(system: RegionalScooterSystem, read = sharedPortRead(system.bounds)): Promise<SourceVehicles> {
   if (!system.luupAppCities?.length) throw new Error('Not a LUUP app map region');
   const { observedAt, payload } = await read();
+  countLuupPorts(payload, system, observedAt);
   return { observedAt, stale: false, vehicles: parseLuupPorts(payload, system, observedAt) };
 }
 

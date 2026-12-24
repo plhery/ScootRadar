@@ -6,7 +6,7 @@ import { independentCollectableFeeds } from '../src/lib/scooterFeeds';
 import { REGIONAL_SCOOTER_SYSTEMS } from '../src/lib/regionalScooterSystems';
 import { haversineM } from '../src/lib/geo';
 import { idPhase } from './feedScheduler';
-import { collectLuupRegion, LuupClient, luupMapQuery, parseLuupPorts, sharedPortRead, withLuupAppCollectors } from './luupApp';
+import { collectLuupRegion, countLuupPorts, LuupClient, luupMapQuery, parseLuupPorts, sharedPortRead, withLuupAppCollectors } from './luupApp';
 
 const directories: string[] = [];
 afterEach(async () => { await Promise.all(directories.splice(0).map(path => rm(path, { recursive: true, force: true }))); });
@@ -83,6 +83,17 @@ describe('LUUP station counts', () => {
       expect(() => parseLuupPorts(payload, region, now)).toThrow('Invalid LUUP');
     }
     expect(parseLuupPorts([], region, now)).toEqual([]);
+  });
+
+  it('counts a city\'s ports by kind in the log once a day', () => {
+    const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    const counted = new Map<string, number>();
+    const ports = [port('1', { portType: 1, returnableDeviceCount: 3 }), port('2', { portType: 1, returnableDeviceCount: 0, availableKickboardCount: 0 }),
+      port('3', { isAvailable: false }), port('4', { cityId: 'osaka', portType: 2 })];
+    for (const at of [now, now + 3_600_000, now + 24 * 3_600_000]) countLuupPorts(ports, region, at, counted);
+    expect(log.mock.calls.map(([line]) => JSON.parse(line as string))).toEqual(Array(2).fill({ event: 'luup_ports', system: region.id, types: {
+      1: { ports: 2, off: 0, scooters: 1, full: 1, unsaid: 0 }, none: { ports: 1, off: 1, scooters: 1, full: 0, unsaid: 1 } } }));
+    log.mockRestore();
   });
 
   it('wires private collectors without exposing credentials or attempting GBFS discovery', async () => {
