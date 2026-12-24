@@ -263,21 +263,36 @@ const PORT_COUNT_EVERY_MS = 24 * 3_600_000;
 /** When each city's ports were last counted in the log. */
 const portsCounted = new Map<string, number>();
 
-/** Once a day, what a city's ports are by the reply: by kind, how many there are, have scooters, say they have no free place, or say nothing of it. */
+/**
+ * Once a day, what the reply says of a city's ports: how many there are, are switched off, are closed at this hour and
+ * have no free place, and how many of the full ones hold as many vehicles as they have places. Then, by the number of
+ * vehicles standing at a port, how many ports have no scooter and how many no bike: a kind of port that takes bikes
+ * alone, which the reply doesn't name, would show as ports of many vehicles without a scooter.
+ */
 export function countLuupPorts(payload: unknown, system: RegionalScooterSystem, now: number, counted = portsCounted) {
   if (now - (counted.get(system.id) ?? -Infinity) < PORT_COUNT_EVERY_MS || !Array.isArray(payload)) return;
   counted.set(system.id, now);
-  const types: Record<string, { ports: number; off: number; scooters: number; full: number; unsaid: number }> = {};
+  const number = (value: unknown) => typeof value === 'number' ? value : 0;
+  const count = { ports: 0, off: 0, closed: 0, closedFull: 0, full: 0, fullByVehicles: 0, unsaid: 0 };
+  const standing: Record<string, { ports: number; noScooter: number; noBike: number }> = {};
   for (const port of payload.map(object)) {
     if (!port || typeof port.cityId !== 'string' || !system.luupAppCities?.includes(port.cityId)) continue;
-    const type = types[String(port.portType ?? 'none').slice(0, 40)] ??= { ports: 0, off: 0, scooters: 0, full: 0, unsaid: 0 };
-    type.ports++;
-    if (port.isAvailable !== true) type.off++;
-    if (typeof port.availableKickboardCount === 'number' && port.availableKickboardCount > 0) type.scooters++;
-    if (port.returnableDeviceCount === 0) type.full++;
-    if (typeof port.returnableDeviceCount !== 'number') type.unsaid++;
+    const scooters = number(port.availableKickboardCount), bikes = number(port.availableCycleCount);
+    const vehicles = scooters + bikes + number(port.availableSeatboardCount);
+    const full = port.returnableDeviceCount === 0, closed = port.isAvailable === true && !portOpen(port, now);
+    count.ports++;
+    if (port.isAvailable !== true) count.off++;
+    if (closed) count.closed++;
+    if (closed && full) count.closedFull++;
+    if (full) count.full++;
+    if (full && vehicles >= number(port.maximumDeviceCount)) count.fullByVehicles++;
+    if (typeof port.returnableDeviceCount !== 'number') count.unsaid++;
+    const group = standing[vehicles > 5 ? '6+' : vehicles] ??= { ports: 0, noScooter: 0, noBike: 0 };
+    group.ports++;
+    if (!scooters) group.noScooter++;
+    if (!bikes) group.noBike++;
   }
-  console.log(JSON.stringify({ event: 'luup_ports', system: system.id, types }));
+  console.log(JSON.stringify({ event: 'luup_ports', system: system.id, ...count, standing }));
 }
 
 export async function collectLuupRegion(system: RegionalScooterSystem, read = sharedPortRead(system.bounds)): Promise<SourceVehicles> {

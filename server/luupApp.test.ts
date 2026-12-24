@@ -85,14 +85,18 @@ describe('LUUP station counts', () => {
     expect(parseLuupPorts([], region, now)).toEqual([]);
   });
 
-  it('counts a city\'s ports by kind in the log once a day', () => {
+  it('counts a city\'s ports in the log once a day', () => {
     const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
     const counted = new Map<string, number>();
-    const ports = [port('1', { portType: 1, returnableDeviceCount: 3 }), port('2', { portType: 1, returnableDeviceCount: 0, availableKickboardCount: 0 }),
-      port('3', { isAvailable: false }), port('4', { cityId: 'osaka', portType: 2 })];
+    const shut = { openAt: { Sat: '13:00' }, closeAt: { Sat: '20:00' } };
+    const ports = [port('1', { returnableDeviceCount: 3 }), port('2', { returnableDeviceCount: 0, maximumDeviceCount: 5, availableKickboardCount: 0, availableSeatboardCount: 0 }),
+      port('3', { ...shut, returnableDeviceCount: 0, maximumDeviceCount: 12 }), port('4', { isAvailable: false, availableCycleCount: 0, availableSeatboardCount: 0 }),
+      port('5', { cityId: 'osaka' })];
     for (const at of [now, now + 3_600_000, now + 24 * 3_600_000]) countLuupPorts(ports, region, at, counted);
-    expect(log.mock.calls.map(([line]) => JSON.parse(line as string))).toEqual(Array(2).fill({ event: 'luup_ports', system: region.id, types: {
-      1: { ports: 2, off: 0, scooters: 1, full: 1, unsaid: 0 }, none: { ports: 1, off: 1, scooters: 1, full: 0, unsaid: 1 } } }));
+    expect(log).toHaveBeenCalledTimes(2);
+    expect(JSON.parse(log.mock.calls[0][0] as string)).toEqual({ event: 'luup_ports', system: region.id,
+      ports: 4, off: 1, closed: 1, closedFull: 1, full: 2, fullByVehicles: 1, unsaid: 1,
+      standing: { 2: { ports: 1, noScooter: 0, noBike: 1 }, 5: { ports: 1, noScooter: 1, noBike: 0 }, '6+': { ports: 2, noScooter: 0, noBike: 0 } } });
     log.mockRestore();
   });
 
