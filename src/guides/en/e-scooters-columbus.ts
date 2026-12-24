@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Columbus, Ohio: Veo and Spin, what a ride costs, the rules and where you can’t ride',
   lede: 'E-scooters in Columbus come from two companies, Veo and Spin, which have run the City’s shared programme since spring 2025. To rent one, get the Veo or Spin app, find a scooter near you on the app’s map or the [Columbus map](map:us:oh:Columbus), scan its QR code to unlock it, and end the ride in the app once it’s parked at a corral, a bike rack or another approved spot. As of November 2026 a Veo costs $1 to unlock and $0.39 a minute plus tax, stand-up or seated, so 10 minutes cost $4.90; Spin’s app shows its price before you unlock. You must be 18 to rent, the City bans riding on the sidewalk, and scooters aren’t allowed in Bicentennial Park on the Scioto Mile.',
   published: '2026-10-18',
-  updated: '2026-10-23',
+  updated: '2026-12-24',
   city: 'us:oh:Columbus',
   sections: [
     {
@@ -91,7 +91,7 @@ const guide: Guide = {
       heading: 'Parking a scooter in Columbus',
       blocks: [
         'The City Code bans parking on the sidewalk where a scooter gets in people’s way, including on ADA ramps, by building entrances and at transit stops, and anywhere on the street, parking spaces and loading zones included.',
-        'The City’s rules for shared scooters hold riders to the companies’ parking rules: a scooter may be attached only to a corral, a docking station, a public bike rack or another approved parking spot. Zoomed in, the [Columbus map](map:us:oh:Columbus) shows the City’s 47 scooter corrals.',
+        'The City’s rules for shared scooters hold riders to the companies’ parking rules: a scooter may be attached only to a corral, a docking station, a public bike rack or another approved parking spot. Zoomed in, the [Columbus map](map:us:oh:Columbus) shows the City’s 52 scooter corrals.',
         'City checks in 2025 found about 7% of parked scooters and bikes breaking ADA rules, WOSU reported, and riders who park badly can be fined, a City official told Spectrum News as the programme began.',
       ],
     },

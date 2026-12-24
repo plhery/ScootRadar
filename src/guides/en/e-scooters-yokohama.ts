@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Yokohama: LUUP and Lime, prices, rides to Tokyo, Japan’s 20 km/h rules and parking',
   lede: 'To rent an e-scooter in Yokohama, use LUUP or Lime. As of December 2026 LUUP charges ¥50 to unlock and ¥15 a minute, tax included (¥200 for ten minutes), ¥10 a minute less than in Tokyo, for every vehicle it rents; Lime rents only its seated Lime Rakumo, from ports around the bay. You must be 16 or over and need no licence. The law asks you to wear a helmet but sets no fine for going without. Ride on the left edge of the road or in the cycle lane, on a pavement only where a sign allows it and at 6 km/h, and don’t ride into a city park.',
   published: '2026-12-06',
-  updated: '2026-12-22',
+  updated: '2026-12-24',
   city: 'jp:Yokohama',
   sections: [
     {
@@ -24,6 +24,7 @@ const guide: Guide = {
           ],
         },
         '**baybike**, docomo’s docked bike share (now called NOLL), rents e-assist bikes, and changes its prices on **5 January 2027 at 10:00**. A ride started before then costs ¥165 per 30 minutes; one started later costs ¥99 per 10 minutes, on the new bikes that arrive that day too, until a launch offer ends and those cost ¥120. The pass from a convenience store goes from ¥1,650 until 23:59 to ¥2,500 for 12 hours, on the older bikes only, and passes of 3 hours (¥900) and 6 hours (¥1,500) are added. A month stays at ¥3,300 and includes every ride up to 30 minutes, but only 30 rides once the offer ends; docomo hasn’t said when that is. Its bikes can’t be returned in docomo’s Tokyo or Kawasaki areas.',
+        '**HELLO CYCLING** has the most bikes in the city: about 1,370 stations and 4,400 e-assist bikes on the [Yokohama map](map:jp:Yokohama) on 24 December 2026. You ride from one of its stations to another; its app shows the price of each station’s bikes.',
         'For the steps of a first rental, read [how to rent an e-scooter](guide:how-to-rent).',
       ],
     },

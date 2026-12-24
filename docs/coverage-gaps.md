@@ -1524,7 +1524,8 @@ banned shared scooters, and feeds that were empty when checked.
   2026.
   - Ride Mobility publishes no feed, and its ATOM ids answer for Riga only.
   - Rekola's bikes in Tallinn, since August 2024, publish no feed that could
-    be found (13 December 2026).
+    be found (13 December 2026). Neither do its bikes in Brno, beside
+    nextbike's, by MobilityData's registry and CityBikes' list (24 December).
 - **Lithuania** ([guide](bolt-country-scooter-feeds.md#lithuania)): Bolt in
   eight towns is covered, from its rider map since 25 October 2026.
   - Ride Mobility publishes no feed. Bolt's Marijampolė market was empty that
@@ -1715,7 +1716,7 @@ a licence. Neither is published by its operator:
 | Qatar | Lime's Doha scooters come from its [rider map](lime-app-map.md) since 24 October 2026 ([Qatari guide](qatari-scooter-feeds.md)). wer2, in Doha, is on ATOM Mobility, but its 11 systems (1824, 1836, 1837, 1838, 1840, 1841, 2050, 2109, 2110, 2132, 2143) answer "GBFS disabled". Loop, Dart, OWLO, Fenix and Falcon Ride publish no feed; OTORide, which runs OWLO, answers 404 on every `/gbfs` path. data.gov.qa has no scooter data. Dott's Qatari terms (changed 23 September 2025) name TIER Mobility Doha, but Dott lists no Qatari region and its Qatari slugs answer 404 (18 October 2026). Loop had over 500 scooters in 2020 and wer2 over 700 in 2022. wer2, or ATOM, would have to switch the feed on; no one has asked |
 | South Africa | Zippy's [authorized rider map](south-african-scooter-feeds.md) now supplies Langebaan's Club Mykonos area. Its systems 2028, 2075 and 2318 still do not provide public GBFS. Cape Town has app polygons but no available scooters were observed |
 | Australia | Beam is integrated in [11 collection regions](beam-app-map.md). Lime is covered in Brisbane, since 26 October 2026 in Port Phillip and since 27 October in Canberra, from its rider map; its Gold Coast region, where it rents e-bikes, and its Sydney region, a single small zone in St Peters, held no scooter on 26 October, nor did its Perth region, where the city suspended e-scooter hire in June 2025, on 27 October. About 8,000 scooters in about 20 towns: Brisbane (Lime 1,700 and Beam), Canberra (Lime, about 1,200), Adelaide (Neuron and Beam, about 940), Darwin (Beam, up to 750), Port Phillip (Lime and Neuron, about 460), Townsville, Cairns, Perth's Stirling and Beam's regional towns. Neuron's and Beam's feeds (one company since September 2025) answer 401, Beam's signed-in collector is integrated (see [coverage and verification](beam-app-map.md)), and Lime answers 404 for about 80 town names; no state's or city's open-data portal has positions (Brisbane publishes monthly trip counts). New South Wales's trials (Forster-Tuncurry and Wollongong, to 22 January 2027) send their data to a closed government platform. Flamingo's `sydney` feed is still a static test on 18 October 2026: 2,331 scooters that never move, with new ids at every poll, at Transport for NSW's Crash Lab test site. Neuron's Brisbane scooters answer 401 too: Beam's signed-in reader could read them, but Neuron is a brand the apps don't know, so that waits on a Desk card (13 December 2026). Check again on 1 March 2027 |
-| Japan | LUUP is now covered through its authenticated rider map in 19 cities, using standing-scooter counts at ports (see [coverage and verification](luup-app-map.md)). Lime is covered in Naha, Tokyo and Yokohama from its rider map; its Tokyo region's Chiba and Kawasaki (Takatsu) zones held no scooter on the morning of 26 October 2026. Private campuses and resorts, and Saitama's sampled ports with no standing scooters, remain outside the reviewed catalog. JOJO and TOCKLE run on Joyride, whose three feed hosts no longer resolve. Beam still lists Osaka City on its page for partner cities, but its rider page no longer lists Japan (both read on 29 October 2026), and the catalog holds no Japanese Beam region. The national open-data hub (ODPT) has bike-share feeds only (docomo bike share, HELLO CYCLING) |
+| Japan | LUUP is now covered through its authenticated rider map in 19 cities, using standing-scooter counts at ports (see [coverage and verification](luup-app-map.md)). Lime is covered in Naha, Tokyo and Yokohama from its rider map; its Tokyo region's Chiba and Kawasaki (Takatsu) zones held no scooter on the morning of 26 October 2026. Private campuses and resorts, and Saitama's sampled ports with no standing scooters, remain outside the reviewed catalog. JOJO and TOCKLE run on Joyride, whose three feed hosts no longer resolve. Beam still lists Osaka City on its page for partner cities, but its rider page no longer lists Japan (both read on 29 October 2026), and the catalog holds no Japanese Beam region. The national open-data hub (ODPT) has bike-share feeds only (docomo bike share, HELLO CYCLING). Of the four bike shares Nagoya works with, two are not on the map (24 December 2026): Charichari, which CityBikes lists in ten towns, publishes no feed, and its website's own map gives each port's place and capacity but no count of bikes; Cariteco Bike is in neither MobilityData's registry nor CityBikes' list |
 | Malaysia | Zeus's Kuala Lumpur feed holds 47 scooters, all disabled, last reported two to five years ago. Beam's [authenticated collector](beam-app-map.md) supplies nine collection regions (Penang, empty from 25 October 2026, retired on 1 December), including campus networks in Johor and Sarawak; Neuron publishes no feed |
 | Colombia | Lime `bogota` answers but lists no vehicle (16:11 to 17:04 Bogotá time, 15 October 2026, and again at 15:51 on Saturday 24 October). Whoosh's [authenticated Medellín map](whoosh-app-map.md) is integrated; its GBFS feeds remain private. Yango, in Valledupar (400+) and licensed in Medellín, publishes no feed; its Bogotá launch waits for the city's rules. datos.gov.co has nothing. Check again on 1 March 2027 |
 | Brazil, Chile | The [signed-out Go Jet adapter](gojet-app-map.md) now supplies 48 Brazilian collection regions (32,263 available scooters) and Santiago and Temuco in Chile (3,713 combined). Brazil has about 45,000 to 55,000 scooters in 50 or more towns, most of them JET's (it claims 40,000 to 50,000 vehicles in 53 cities), with Whoosh in São Paulo, Curitiba and Florianópolis. Chile has about 14,000 in about 20 towns: Whoosh 8,000+, Lime 3,500, JET 2,000+. Whoosh's [authenticated collector](whoosh-app-map.md) now lists nine Brazilian and seven Chilean regions; its GBFS feeds remain private; Go Jet's app signing is reproduced by the Node collector, without a rider account; Lime Chile answers 404 for about 75 slugs. Lime has left Brazil. São Paulo and Rio receive live data for the city's use only, and datos.gob.cl and dados.gov.br have no scooter data. Check again on 1 April 2027 |
@@ -2140,6 +2141,56 @@ hold none but paused feeds, and can end the same way.
   `src/lib/useCityZones.test.tsx`. Guides: compare the price tables and every
   "isn't on the map" with what the cache holds. On 24 December Wien, Aachen
   and Hamburg did not answer and kept their last zones.
+- **27 December 2026, and again on 2 January:** Campo Grande. Agetran's
+  Portaria 15 of 22 December replaced the trial's first rules, and a firm must
+  file a new request to go on
+  ([A Crítica](https://acritica.net/cidades/agetran-nova-fase-testes-patinetes-bicicletas-eletricas-campo-grande-portaria-15/)).
+  JET's authorisation runs to 26 December and Whoosh's to the end of the
+  month, and no new one was found on the 24th, when JET listed 563 scooters
+  (`jet_br_campo-grande`) and Whoosh 556 (`whoosh_br_cgr`). If either is
+  authorised again, put its dates in the guide (`e-scooters-campo-grande`); if
+  both go, nobody rents there.
+- **27 December 2026 to mid-February:** Veo in Columbus had no scooter out from
+  27 December to 16 February last winter
+  ([WOSU, 19 February 2026](https://www.wosu.org/politics-government/2026-02-19/columbus-dept-of-public-service-releases-report-on-shared-mobility-services)).
+  Nothing was announced for this one; 865 scooters and e-bikes on 24 December.
+- **2 January 2027, and again on the 10th:** three towns whose only operator's
+  permit is for 2026, with no word found on 24 December of what follows. The
+  end of any is a departure, the owner's call.
+  - Spokane: Lime's contract ends on 31 December unless extended (guide
+    `e-scooters-spokane`); read its scooters in Spokane Valley too.
+  - Uster: Lime's contract ends with the year, and the next tender is planned
+    for 2027
+    ([blue News, 19 November 2026](https://www.bluewin.ch/en/news/swiss-city-is-now-cracking-down-on-illegal-parkers-li.3678848)).
+  - Rheine: Dott's permit is "für das Jahr 2026"
+    ([Stadt Rheine](https://www.rheine.de/stadtentwicklung-wirtschaft/mobilitaet-und-verkehr/mobilitts---verkehrsplanung/mobilitaet/10570.E-Tretroller-in-Rheine.html));
+    the guide (`e-scooter-rheine`) gives that year.
+- **Early January 2027:** facts in guides that the new year settles.
+  - București: which operators hold the city's authorisation under the rules
+    in force from about 26 December, and that Splash is gone.
+  - Napoli: who applied by 31 December for the next three years.
+  - Potsdam: whether the 39 parking places planned by the end of 2026 are there.
+  - Turkey: the 2027 fines, in the guides of Istanbul and Antalya, which give
+    those of 2026 and the rise of 27.83 % set in November.
+  - Uppsala: Lime went from 93 scooters on 10 December to 7 on the 24th, and
+    about 700 in October, with no notice found. Permits run by the year.
+    Pause it once it has listed no more than a stray for three days.
+  - Poland: a draft would let shared scooters be left only at marked points
+    "od 1 stycznia 2027"; on 12 October it was still being written
+    ([Instalki](https://www.instalki.pl/news/internet/hulajnogi-elektryczne-zakaz-parkowania-nowe-przepisy/)),
+    and no adoption was found.
+  - Colombia: Resolución 20263040030675 of 4 August 2026 asks for a helmet,
+    reflective clothing at night and a plate on every vehicle, from 1 January
+    2027 by the press
+    ([Telemedellín](https://telemedellin.tv/mas-de-250-accidentes-patineta-electrica-medellin/)).
+    No guide is about Colombia yet.
+- **Mid-January 2027:** Lyon. Dott's permit ends on 28 February 2027 and the
+  city wants one operator after it, applications closed on 2 October 2026; no
+  winner was found on 24 December. A new name means a new feed on 1 March.
+- **Mid-January 2027:** Bird Indianapolis (`e-scooters-indianapolis`), 83
+  scooters on 24 December against about 650 in October, with no reason found.
+  Bird's own [list of cities](https://bird.co/) still names it, and no longer
+  names Phoenix, Mesa or Scottsdale.
 - **2 January 2027:** Ludwigsburg. The city's contracts with Dott and Zeus end
   with 2026, and Lime and Voi replace them from 1 January 2027, at most 200
   scooters each
@@ -2465,6 +2516,18 @@ hold none but paused feeds, and can end the same way.
   Forster-Tuncurry) end on 22 January 2027 and the state decides what
   follows: look for a public feed, and check Flamingo `sydney` sooner than
   March if Sydney is opened to scooters.
+- **Late February 2027:** Heidelberg, where nextbike's contract ends on 28
+  February (both guides); Brno, whose paid-for free rides ended with 2026; and
+  Tallinn, where Bolt came back on 1 March in 2025, a month before the
+  pause in the catalog ends.
+- **1 March 2027:** Vilnius and Kaunas, where municipal officers may stop
+  riders from that day (both guides say so); and Queensland, whose Act 13 of
+  2026 has operators check from then that a rider is 16 and holds a licence
+  ([section 78C](https://www.legislation.qld.gov.au/view/whole/pdf/asmade/act-2026-013)).
+  Riders there have needed both since 31 August 2026, a learner's licence at
+  least
+  ([Queensland Government](https://www.qld.gov.au/transport/safety/rules/wheeled-devices/personal-mobility-devices)).
+  No guide is about a town in Queensland yet.
 - **1 March 2027:** Lime Ciudad de México, empty since SEMOVI's pilot ended
   on 31 August 2026, and Lime Bogotá (`bogota`), empty on 15 October 2026.
   Check Lime's Monterrey and Guadalupe slugs, Whoosh (its Mexico City region,
@@ -2559,7 +2622,9 @@ hold none but paused feeds, and can end the same way.
   follows it. Read Entur's manifest for both again once the season ends. If
   they are back, the map shows them already: move Trondheim's `from` back to
   `12-02` and give Stjørdal the season its kommune sets, or none. If not,
-  look for a notice from Dott before retiring them.
+  look for a notice from Dott before retiring them. The permits of Dott, Voi
+  and Ryde in Trondheim cover 2025 and 2026 only, and on 24 December no permit,
+  call or new regulation for 2027 was found: look before the season starts.
 - **Late March 2027:** Bird Penticton, paused from 1 November until 1
   April by the city's notice that its first season ended on 31 October 2026.
   The scooters came out on 30 March in 2026: if they are back before 1 April,
@@ -2708,6 +2773,9 @@ hold none but paused feeds, and can end the same way.
   58 on 8 December to none from the 10th, is paused from that day: the city's
   licence, with Voi's scooters above, takes shared bikes off its streets for the
   winter too.
+- **Mid-April 2027:** Faro. The two-year licences of Lime and Bolt date from
+  15 April 2025 and can be renewed a year at a time
+  ([Postal, 15 April 2025](https://postal.pt/algarve/faro-regula-trotinetes-e-bicicletas-eletricas-com-concessao-a-duas-empresas/)).
 - **15 April 2027:** àVélo in Québec (`avelo_ca_quebec`) is due back, 15 April to
   15 November by [its site](https://aveloquebec.ca/), with 280 stations against
   the 225 its feed lists now: look at it on the map then, and widen its box to

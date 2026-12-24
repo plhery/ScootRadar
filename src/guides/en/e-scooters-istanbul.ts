@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in İstanbul: BinBin, Martı and Hop, prices, where to ride and park, and Turkey’s 2026 rules',
   lede: 'E-scooters in İstanbul are rented through three apps, BinBin, Martı and Hop, and each shows its prices before you start: on BinBin, an unlock fee plus a price a minute. Turkish law lets you ride from 15 without a licence (Martı asks for 16): in the cycle lane where there is one, otherwise on roads with a limit of 50 km/h or less, never on the pavement (a 5,000-lira fine) and never over the Bosphorus bridges. No helmet is required, but a reflective vest is at night. End your ride only where the app allows; red areas on its map are no-parking zones.',
   published: '2026-10-25',
-  updated: '2026-10-25',
+  updated: '2026-12-24',
   city: 'tr:İstanbul',
   sections: [
     {
@@ -83,6 +83,7 @@ const guide: Guide = {
       heading: 'Turkey’s e-scooter rules in 2026, and who sets them',
       blocks: [
         'The rules come from three texts: the KTK, which has covered e-scooters since December 2020 and whose fines Law 7574 set from 27 February 2026; the Highway Traffic Regulation (KTY); and the Ministry of Transport’s Electric Scooter Regulation (Elektrikli Skuter Yönetmeliği) of 14 April 2021, last amended on 13 October 2026.',
+        '**From 1 January 2027 the fines go up.** Turkey raises them each January by its revaluation rate, 27.83% for 2027, unless the President sets a lower one (Webtekno, 3 November 2026): 5,000 lira would become about 6,390. The table gives the 2026 amounts.',
         {
           table: {
             caption: 'E-scooter rules in İstanbul on 25 October 2026, who sets them and the 2026 fines',
@@ -181,6 +182,7 @@ const guide: Guide = {
     },
   ],
   sources: [
+    { title: 'Webtekno: traffic fines in 2027, up 27.83% (3 November 2026), Turkish', url: 'https://www.webtekno.com/2027-trafik-cezalari-h228187.html' },
     { title: 'Electric Scooter Regulation, consolidated, Turkish', url: 'https://www.mevzuat.gov.tr/File/GeneratePdf?mevzuatNo=38528&mevzuatTur=KurumVeKurulusYonetmeligi&mevzuatTertip=5' },
     { title: 'Resmî Gazete: the 2025 amendment, Turkish', url: 'https://www.resmigazete.gov.tr/eskiler/2025/12/20251202-3.htm' },
     { title: 'Highway Traffic Law 2918, consolidated, Turkish', url: 'https://www.mevzuat.gov.tr/File/GeneratePdf?mevzuatNo=2918&mevzuatTur=Kanun&mevzuatTertip=5' },

@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in San Francisco: Lime, what a ride costs, the rules, where to park, and where you can’t ride',
   lede: 'You rent e-scooters in San Francisco from Lime. SFMTA’s permits, which run to 30 June 2027, go to Lime and Spin, but Spin suspended its service in the city on 1 December 2026. As of November 2026 Lime’s price under its permit is $1 to unlock and $0.55 a minute before tax. Lime requires you to be 18, state law asks for a driving licence, scooters top out at 15 mph, sidewalks are off-limits, and you lock the scooter to a bike rack where there is one. You can’t ride on the Embarcadero Promenade or across the Golden Gate Bridge, and shared scooters can’t board Muni or BART.',
   published: '2026-10-17',
-  updated: '2026-12-08',
+  updated: '2026-12-24',
   city: 'us:ca:San Francisco',
   sections: [
     {
@@ -85,6 +85,7 @@ const guide: Guide = {
           list: [
             '**The Embarcadero Promenade.** SFMTA bans riding on the waterfront promenade from Third Street at Oracle Park to the entrance of Pier 45 at Fisherman’s Wharf. Ride in the street or the bike lane.',
             '**Parking on the Embarcadero.** Since 1 October 2025 SFMTA lets you end a ride on Port land between Taylor and Howard Streets only at the bike racks by Piers 43, 41, 31, 27 and 9, the Pier ½ corral north of the Ferry Building and the corral by Ferry Plaza. Pier 40 and Bayfront Park are no-parking too.',
+            '**The waterfront until April 2027.** Under the City’s El Niño flood emergency, SFMTA told the companies on 20 November 2026 to allow no parking between the flood barriers and the water, planned from Pier ½ to Pier 24, through April 2027. On the highest tides it adds zones with no riding or parking on the bay side of the Embarcadero, from the piers below Telegraph Hill to South Beach, and on the shore of Mission Bay: **20–26 December 2026**, **18–24 January** and **17–21 February 2027**, and other days when flooding threatens. The order covers Lyft’s Bay Wheels bikes too. Follow the zones in the app.',
             '**Fisherman’s Wharf.** SFMTA bans parking on Port land north of Jefferson Street and west of Taylor Street, around Pier 45, Al Scoma Way and the Hyde Street Pier.',
             '**Chinatown** is an SFMTA no-parking zone, roughly between Broadway, Kearny Street, California Street and Powell Street.',
             '**The Golden Gate Bridge.** The bridge district doesn’t allow e-scooters on the bridge sidewalks, though e-bikes may cross.',
@@ -184,6 +185,7 @@ const guide: Guide = {
     { title: 'Lime: User Agreement, as of 18 October 2026 (Wayback Machine)', url: 'https://web.archive.org/web/20261018064750/https://www.li.me/user-agreement' },
     { title: 'UCLA Transportation: California e-scooter laws', url: 'https://transportation.ucla.edu/micromobility/safety' },
     { title: 'Spin: Spin joins Bird, September 2023', url: 'https://www.spin.app/blog-posts/spin-joins-bird-will-continue-to-operate-as-independent-subsidiary-under-spin-brand' },
+    { title: 'SFMTA: emergency memorandum on geofencing for shared micromobility, 20 November 2026 (PDF)', url: 'https://www.sfmta.com/media/50535/download?inline' },
     { title: 'TechCrunch: Uber rival Bolt to acquire Bird and Spin assets in North American expansion, 2 December 2026', url: 'https://techcrunch.com/2026/12/02/uber-rival-bolt-to-acquire-bird-and-spin-assets-in-north-america-expansion/' },
     { title: 'Golden Gate Bridge: bikes and pedestrians', url: 'https://www.goldengate.org/bridge/visiting-the-bridge/bikes-pedestrians/' },
     { title: 'SFMTA: car-free Market Street, 22 March 2021', url: 'https://www.sfmta.com/blog/creating-better-market-street-car-free-enforcement-resume' },

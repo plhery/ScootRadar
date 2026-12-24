@@ -8,9 +8,9 @@ const guide: Guide = {
   title: 'E-scooters in Spokane 2026: Lime, rules, where to ride',
   description: 'E-scooters in Spokane: renting Lime, the downtown sidewalk ban, helmets, winter riding, parking, Riverfront Park, the Centennial Trail and STA buses.',
   headline: 'E-scooters in Spokane: Lime, the rules, and where to ride and park',
-  lede: 'You can rent e-scooters in Spokane from Lime, which holds the City’s only scooter contract (Spokesman-Review, May 2026); the Lime app shows the price before you unlock. Ride in the street or a bike lane at up to 15 mph, never on a downtown sidewalk, where the City bans it, the paper reports. Lime ran through the winter for the first time in 2025–26, but its contract runs only to the end of 2026 unless extended.',
+  lede: 'You can rent e-scooters in Spokane from Lime, which holds the City’s only scooter contract (Spokesman-Review, May 2026); the Lime app shows the price before you unlock. Ride in the street or a bike lane at up to 15 mph, never on a downtown sidewalk, where the City bans it, the paper reports. Lime ran through the winter for the first time in 2025–26, but its contract runs only to the end of 2026 unless extended, and by 24 December we had found no news of an extension: check the map or the app.',
   published: '2026-10-29',
-  updated: '2026-10-29',
+  updated: '2026-12-24',
   city: 'us:wa:Spokane',
   sections: [
     {
@@ -57,7 +57,7 @@ const guide: Guide = {
       heading: 'Winter, nights and the end of 2026',
       blocks: [
         'Lime used to run from March to November. In 2025–26 its scooters and bikes stayed out through the winter for the first time, under an agreement with the City. Lime is to work to remove them before snow or ice, the City’s contact for the programme wrote, though Lime said it would take them all in only for “major” weather events (Spokesman-Review, 4 January 2026).',
-        'In May 2026 Lime asked to make winter service permanent; its contract runs to the end of 2026 unless extended (Spokesman-Review, 14 May 2026).',
+        'In May 2026 Lime asked to make winter service permanent; its contract runs to the end of 2026 unless extended (Spokesman-Review, 14 May 2026). A Council committee was to decide on an extension late in the year (KHQ); we had found no vote by 24 December 2026, when the [Spokane map](map:us:wa:Spokane) showed about 900 Lime scooters.',
         'The Centennial Trail is open from 6:30 a.m. to dusk all year, Washington State Parks says.',
       ],
     },
@@ -131,7 +131,7 @@ const guide: Guide = {
     },
     {
       question: 'Which scooter companies operate in Spokane?',
-      answer: 'Only Lime. Its City contract, approved in June 2024 and running to the end of 2026 unless extended, keeps it the only company renting e-scooters in the city, the Spokesman-Review reported. Bird approached the City in 2023.',
+      answer: 'Only Lime. Its City contract, approved in June 2024 and running to the end of 2026 unless extended (no extension found by 24 December), keeps it the only company renting e-scooters in the city, the Spokesman-Review reported. Bird approached the City in 2023.',
     },
   ],
   sources: [

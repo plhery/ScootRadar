@@ -131,7 +131,15 @@ No Cypriot law or covered town bans renting at night, so
   23 July 2026, press) and fined riders on the harbour promenade, where
   scooters are banned
   ([Politis](https://en.politis.com.cy/news/cy-news/1022527/paphos-police-issue-23-fines-in-e-scooter-crackdown),
-  29 July 2026, press). Neither names Hopp.
+  29 July 2026, press). Neither names Hopp. In October 2024 the council had
+  voted to keep scooters off every public road but the cycle paths and lanes
+  ([Cyprus Mail, 9 October 2024](https://cyprus-mail.com/2024/10/09/paphos-bans-scooters-from-its-roads));
+  in July 2026 the municipality also allowed roads up to 30 km/h, as the law
+  does.
+- **Draft of 27 August 2026:** a national decree would impound a scooter for
+  30 to 90 days for an offence
+  ([Cyprus Mail](https://cyprus-mail.com/2026/08/27/e-scooter-offences-could-bring-90-day-impoundment)).
+  No adoption was found by 24 December.
 - **Limassol:** no municipal decision on rental scooters was found on the
   municipality's site or in the press up to 13 October 2026.
 - **Hopp's terms** for Cyprus

@@ -6,17 +6,19 @@ const guide: Guide = {
   topic: 'tel-aviv',
   name: 'Renting an e-scooter in Tel Aviv',
   title: 'E-scooter Tel Aviv 2026: Lime, Bird, Dott, rules and prices',
-  description: 'E-scooter Tel Aviv guide: Lime, Bird and Dott, Dott’s ₪5 + ₪1.25/min, riding from 16 with a licence or test, the ₪1,000 helmet fine, parking bays and Shabbat.',
+  description: 'E-scooter Tel Aviv guide: Lime, Bird and Dott, Dott at ₪5 + ₪1.25/min, riding from 16 with a licence or test, the ₪1,000 helmet fine, parking bays and Shabbat.',
   headline: 'E-scooters in Tel Aviv: Lime, Bird and Dott, prices, the licence rule, fines, parking bays and Shabbat',
-  lede: 'You can rent an e-scooter, a korkinet hashmali (קורקינט חשמלי) in Hebrew, in Tel Aviv with Lime, Bird or Dott. As of November 2026 Dott charges ₪5 to unlock and ₪1.25 a minute, so 10 minutes cost ₪17.50; Lime and Bird show their prices in their apps. Israeli rules let you ride from 16, with a helmet and a driving licence or a passed test, and never on the sidewalk, the Israeli news site Ice reported in 2024. Riding without a helmet or under 16 costs ₪1,000, without a licence or test ₪750 and on the sidewalk ₪250, Srugim and Ice reported. In the city centre you can end a ride only in a marked bay.',
+  lede: 'You can rent an e-scooter, a korkinet hashmali (קורקינט חשמלי) in Hebrew, in Tel Aviv with Lime, Bird or Dott. As of November 2026 Dott charges ₪5 to unlock and ₪1.25 a minute, so 10 minutes cost ₪17.50; Lime took ₪6 and ₪1.30 a minute in July, and Bird shows its price in its app. Israeli rules let you ride from 16, with a helmet and a driving licence or a passed test, and never on the sidewalk, the Israeli news site Ice reported in 2024. Riding without a helmet or under 16 costs ₪1,000, without a licence or test ₪750 and on the sidewalk ₪250, Srugim and Ice reported. In the city centre you can end a ride only in a marked bay.',
   published: '2026-10-16',
-  updated: '2026-10-23',
+  updated: '2026-12-24',
   city: 'il:Tel Aviv',
   sections: [
     {
       heading: 'Which e-scooter apps work in Tel Aviv?',
       blocks: [
         'Three companies rent stand-up e-scooters in Tel Aviv-Yafo, Jaffa included: **Lime**, **Bird** and **Dott**.',
+        'At the end of January 2026 the city picked five companies for the next two years, Walla reported: those three, plus **Metropan**, formerly Tel-Ofun, which rents e-bikes and may add scooters, and **Scooty**, a new firm built on what Wind left behind. Each may put out up to 1,500 vehicles, down from 1,800. Our map shows no scooters of Metropan or Scooty.',
+        '**E-bikes.** Lime has rented e-bikes in Tel Aviv too since July 2026, in the same app: about 1,060 on our map in and around the city on 24 December 2026.',
         'At 05:27 Israel time on Friday 30 October 2026 the [map of Tel Aviv](map:il:Tel Aviv) showed 3,964 scooters inside Tel Aviv-Yafo’s municipal boundary: 1,641 Bird, 1,294 Lime and 1,029 Dott. That’s a count of what was on the map at that moment, not the fleets. The suburbs have scooters of their own: at the same moment the [Ramat Gan map](map:il:Ramat Gan) showed 1,485.',
         'Tel Aviv-Yafo began regulating the companies in August 2019, with parking bays in the centre and city inspectors, Maariv reported, and in January 2020 it made them fit ID plates, Globes reported.',
         'New to shared e-scooters? See [how to rent an e-scooter](guide:how-to-rent).',
@@ -25,7 +27,7 @@ const guide: Guide = {
     {
       heading: 'How much does an e-scooter cost in Tel Aviv?',
       blocks: [
-        'Dott’s open data gives its Tel Aviv price: ₪5 to unlock, then ₪1.25 a minute (as of November 2026), so 10 minutes cost ₪17.50 and 20 minutes ₪30. Lime and Bird set their own unlock fee and rate: compare them before you start.',
+        'Dott’s open data gives its Tel Aviv price: ₪5 to unlock, then ₪1.25 a minute (as of November 2026), so 10 minutes cost ₪17.50 and 20 minutes ₪30. Lime’s scooters and e-bikes cost ₪6 a ride and ₪1.30 a minute in July 2026, Walla reported, so ₪19 for 10 minutes. Metropan’s e-bikes were cheaper, at ₪4 a ride and 50 to 60 agorot a minute, or ₪39 for a day. Bird’s app shows its price before you start.',
         'Fines cost far more than rides, and a scooter is easy to trace: since 1 August 2024 e-scooters in Israel have had to be registered and carry an ID plate, Maariv reported in 2026.',
       ],
     },
@@ -109,7 +111,7 @@ const guide: Guide = {
     },
     {
       question: 'How much does an e-scooter cost in Tel Aviv?',
-      answer: 'Dott charges ₪5 to unlock and ₪1.25 a minute (as of November 2026), its open data shows, so 10 minutes cost ₪17.50 and 20 minutes ₪30. Lime and Bird set their own prices: compare them before you unlock.',
+      answer: 'Dott charges ₪5 to unlock and ₪1.25 a minute (as of November 2026), its open data shows, so 10 minutes cost ₪17.50 and 20 minutes ₪30. Lime took ₪6 and ₪1.30 a minute in July 2026, Walla reported; Bird’s app shows its price before you unlock.',
     },
     {
       question: 'What are the e-scooter fines in Tel Aviv?',
@@ -148,6 +150,8 @@ const guide: Guide = {
     { title: 'Ice: Transport Ministry campaign for e-scooter ID plates from 1 August (10 July 2024), Hebrew', url: 'https://www.ice.co.il/auto/news/article/1020163' },
     { title: 'Ice: e-scooter and e-bike registration from 1 August 2024 (24 July 2024), Hebrew', url: 'https://www.ice.co.il/auto/news/article/1022195' },
     { title: 'Maariv: the fine for riding without an ID plate rises on 1 September (30 August 2026), Hebrew', url: 'https://www.maariv.co.il/news/israel/article-1361063' },
+    { title: 'Walla: five companies for the next two years (12 February 2026), Hebrew', url: 'https://cars.walla.co.il/item/3816044' },
+    { title: 'Walla: Lime starts renting e-bikes in Tel Aviv, and what Lime and Metropan cost (7 July 2026), Hebrew', url: 'https://cars.walla.co.il/item/3851492' },
     { title: 'Israel Airports Authority: about Ben Gurion Airport', url: 'https://www.iaa.gov.il/en/airports/ben-gurion/about/' },
     { title: 'Wikipedia: Ben Gurion Airport railway station', url: 'https://en.wikipedia.org/wiki/Ben_Gurion_Airport_railway_station' },
     { title: 'Wikipedia: Red Line (Tel Aviv Light Rail)', url: 'https://en.wikipedia.org/wiki/Red_Line_(Tel_Aviv_Light_Rail)' },

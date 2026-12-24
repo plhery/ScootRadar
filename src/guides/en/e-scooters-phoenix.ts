@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Phoenix: Spin and Lime, prices, the rules, and where to ride and park',
   lede: 'You can rent an e-scooter in Phoenix from Spin or Lime, the two companies with City contracts, which run to 20 January 2028: download either app and scan the QR code on the handlebars. The app shows the price before you unlock, and people on Medicaid, SNAP or other public support can get 30% off. Scooters run 24 hours a day, across a service area of about 48 square miles in central Phoenix. You must be 18 to rent one, though City Code lets you ride your own from 16. Phoenix bans scooters from sidewalks, and you end your ride upright in a designated parking spot, with 5 feet clear for people walking.',
   published: '2026-10-24',
-  updated: '2026-10-24',
+  updated: '2026-12-24',
   city: 'us:az:Phoenix',
   sections: [
     {
@@ -19,7 +19,7 @@ const guide: Guide = {
         'Phoenix’s shared scooters run under City contracts: the Council picked two companies on 14 December 2022, and the City’s page still names both:',
         {
           list: [
-            '**Spin**: in the Spin app. Since May 2024 Bird Rides, Inc. has held its contract.',
+            '**Spin**: in the Spin app. Since May 2024 Bird Rides, Inc. has held its contract. On 2 December 2026 the owner of Bird and Spin agreed to sell some of their North American markets to Bolt; nobody has said whether Phoenix is one, and the City’s page still names Spin.',
             '**Lime**: in the Lime app.',
           ],
         },
@@ -174,6 +174,7 @@ const guide: Guide = {
     { title: 'Arizona State University: Campus Transportation Code (PDP 207-01)', url: 'https://public.powerdms.com/ASU/documents/1559153' },
     { title: 'Arizona State University: Bike and scooter', url: 'https://cfo.asu.edu/bike' },
     { title: 'Phoenix Sky Harbor: PHX Sky Train', url: 'https://www.skyharbor.com/ground-transportation/phx-sky-train/' },
+    { title: 'TechCrunch: Uber rival Bolt to acquire Bird and Spin assets in North America expansion (2 December 2026)', url: 'https://techcrunch.com/2026/12/02/uber-rival-bolt-to-acquire-bird-and-spin-assets-in-north-america-expansion/' },
     { title: 'Spin: Terms of use (US)', url: 'https://www.spin.app/policies/terms-us' },
     { title: 'Spin: Spin Access', url: 'https://www.spin.app/spin-access' },
     { title: 'Spin: Phoenix open data (GBFS)', url: 'https://gbfs.spin.pm/api/gbfs/v2_3/phoenix/gbfs' },

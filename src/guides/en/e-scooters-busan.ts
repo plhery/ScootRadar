@@ -6,23 +6,24 @@ const guide: Guide = {
   topic: 'busan',
   name: 'Renting an e-scooter in Busan',
   title: 'E-scooters Busan 2026: apps, licence, beaches and towing',
-  description: 'E-scooters in Busan: Kickgoing, Swing, Xingxing and GCOO, the licence and helmet Korean law requires, Gwangalli and the beaches, and what gets towed.',
+  description: 'E-scooters in Busan: Kickgoing, Swing, Xingxing, GCOO and Beam, the licence and helmet Korean law requires, Gwangalli and the beaches, and what gets towed.',
   headline: 'E-scooters in Busan: who rents them, the licence you need, the beaches and what gets towed',
-  lede: 'E-scooters in Busan, “kickboards” (킥보드) in Korean, are rented from Kickgoing, Swing, Xingxing and GCOO. Korean law asks for a driving licence that covers motorised bicycles, or an International Driving Permit that lists them, and a helmet; no passengers. Swing says it is the only operator that foreigners without a Korean residence card or phone number can use. Ride on the cycle path or at the right-hand edge of the road, never along Gwangalli’s Beach Theme Street or onto the beaches. Seven districts, Haeundae-gu, Suyeong-gu and Busanjin-gu among them, tow scooters left where parking is banned, and KORAIL’s trains don’t carry them.',
+  lede: 'E-scooters in Busan, “kickboards” (킥보드) in Korean, are rented from Kickgoing, Swing, Xingxing and GCOO, and in the west of the city from Beam and Deer too. Korean law asks for a driving licence that covers motorised bicycles, or an International Driving Permit that lists them, and a helmet; no passengers. Swing says it is the only operator that foreigners without a Korean residence card or phone number can use. Ride on the cycle path or at the right-hand edge of the road, never along Gwangalli’s Beach Theme Street or onto the beaches. Seven districts, Haeundae-gu, Suyeong-gu and Busanjin-gu among them, tow scooters left where parking is banned, and KORAIL’s trains don’t carry them.',
   published: '2026-12-06',
-  updated: '2026-12-06',
+  updated: '2026-12-24',
   city: 'kr:Busan',
   sections: [
     {
       heading: 'Which e-scooter apps work in Busan?',
       blocks: [
-        'The [Busan map](map:kr:Busan) shows four companies’ scooters:',
+        'The [Busan map](map:kr:Busan) shows six brands of scooters:',
         {
           list: [
             '**Kickgoing** (킥고잉), which names all 16 of Busan’s districts and counties as its service area.',
             '**Swing** (스윙).',
             '**Xingxing** (씽씽). Kickgoing and Xingxing are run by the same company, PUMP, their websites show.',
-            '**GCOO** (지쿠), run by GBike (지바이크).',
+            '**GCOO** (지쿠), run by GBike (지바이크), with e-bikes in the same app: about 2,200 of them on 24 December 2026, more than its scooters.',
+            '**Beam** (빔), about 720, and **Deer** (디어), about 110, from their fleets in Gimhae and Changwon next door.',
           ],
         },
         'Around Haeundae and Gwangalli you’ll find Kickgoing, Swing and GCOO; Xingxing’s scooters stand mostly in the west of the city. Each app shows its unlock fee and price per minute before you ride. New to shared scooters? See [how to rent an e-scooter](guide:how-to-rent).',
@@ -108,7 +109,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Which e-scooter apps work in Busan?',
-      answer: 'Kickgoing, Swing, Xingxing and GCOO; Kickgoing and Xingxing belong to the same company, PUMP. Find them on the [Busan map](map:kr:Busan).',
+      answer: 'Kickgoing, Swing, Xingxing and GCOO, and in the west Beam and Deer; Kickgoing and Xingxing belong to the same company, PUMP. Find them on the [Busan map](map:kr:Busan).',
     },
     {
       question: 'Can tourists rent an e-scooter in Busan?',
