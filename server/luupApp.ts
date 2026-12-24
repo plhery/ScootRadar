@@ -3,10 +3,12 @@ import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { feedFields } from '../src/lib/feedFields';
 import { boundsContainPoint, haversineM } from '../src/lib/geo';
+import { stationName } from '../src/lib/parking';
 import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
 import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterFeeds';
-import type { MapBounds, Vehicle } from '../src/lib/types';
+import type { MapBounds, ParkingLocation, Vehicle } from '../src/lib/types';
 import { idPhase } from './feedScheduler';
+import { LuupScooterPorts } from './luupPorts';
 import { Pacer } from './sweeps';
 
 const ORIGIN = 'https://asia-northeast1-luup-prod.cloudfunctions.net';
@@ -207,10 +209,13 @@ function portOpen(port: Record<string, unknown>, now: number): boolean {
   return allowed(day) && (opens.Hol == null && closes.Hol == null || allowed('Hol'));
 }
 
-export function parseLuupPorts(payload: unknown, system: RegionalScooterSystem, now = Date.now()): Vehicle[] {
+interface Port { id: string; lat: number; lng: number; name: unknown; scooters: number; full: boolean }
+
+/** The ports of a city that are open now. Throws at a reply that is not a list of ports, so that it isn't taken for a city without any. */
+function openPorts(payload: unknown, system: RegionalScooterSystem, now: number): Port[] {
   feedFields.noteReply('luup/ports', payload);
   if (!Array.isArray(payload) || payload.length > 50_000) throw new Error('Invalid LUUP port response');
-  const ports = new Map<string, Vehicle[]>();
+  const ports = new Map<string, Port | undefined>();
   for (const entry of payload) {
     const port = object(entry);
     if (!port || typeof port.cityId !== 'string') throw new Error('Invalid LUUP port');
@@ -222,15 +227,21 @@ export function parseLuupPorts(payload: unknown, system: RegionalScooterSystem, 
       !Number.isFinite(location.latitude) || !Number.isFinite(location.longitude) ||
       location.latitude < 24 || location.latitude > 46 || location.longitude < 122 || location.longitude > 146 ||
       !Number.isSafeInteger(count) || (count as number) < 0 || (count as number) > 500) throw new Error('Invalid LUUP port');
-    const available = port.isAvailable && portOpen(port, now) && boundsContainPoint(system.bounds, location.latitude, location.longitude);
-    ports.set(port.portId, available ? Array.from({ length: count as number }, (_, index) => ({
-      provider: 'luup', vehicle_id: `${system.id}:station:${port.portId}:${index + 1}`,
-      lat: location.latitude as number, lng: location.longitude as number,
-      battery: null, range_m: null, deep_link: null, distance_m: null,
-    })) : []);
+    const open = port.isAvailable && portOpen(port, now) && boundsContainPoint(system.bounds, location.latitude, location.longitude);
+    ports.set(port.portId, open ? { id: port.portId, lat: location.latitude, lng: location.longitude, name: port.name,
+      scooters: count as number, full: port.returnableDeviceCount === 0 } : undefined);
   }
-  return [...ports.values()].flat();
+  return [...ports.values()].filter(port => port !== undefined);
 }
+
+const scootersAt = (ports: readonly Port[], system: RegionalScooterSystem): Vehicle[] =>
+  ports.flatMap(port => Array.from({ length: port.scooters }, (_, index) => ({
+    provider: 'luup' as const, vehicle_id: `${system.id}:station:${port.id}:${index + 1}`,
+    lat: port.lat, lng: port.lng, battery: null, range_m: null, deep_link: null, distance_m: null,
+  })));
+
+export const parseLuupPorts = (payload: unknown, system: RegionalScooterSystem, now = Date.now()): Vehicle[] =>
+  scootersAt(openPorts(payload, system, now), system);
 
 // Tokyo's, Kawasaki's and Yokohama's circles overlap, and each of their reads took over 20 seconds, of largely
 // the same ports (29 October 2026). They are read as one circle around the three, come due together, and share
@@ -295,11 +306,22 @@ export function countLuupPorts(payload: unknown, system: RegionalScooterSystem, 
   console.log(JSON.stringify({ event: 'luup_ports', system: system.id, ...count, standing }));
 }
 
-export async function collectLuupRegion(system: RegionalScooterSystem, read = sharedPortRead(system.bounds)): Promise<SourceVehicles> {
+export const luupScooterPorts = new LuupScooterPorts();
+
+export async function collectLuupRegion(system: RegionalScooterSystem, read = sharedPortRead(system.bounds),
+  scooterPorts = luupScooterPorts): Promise<SourceVehicles> {
   if (!system.luupAppCities?.length) throw new Error('Not a LUUP app map region');
   const { observedAt, payload } = await read();
   countLuupPorts(payload, system, observedAt);
-  return { observedAt, stale: false, vehicles: parseLuupPorts(payload, system, observedAt) };
+  const ports = openPorts(payload, system, observedAt);
+  const taking = await scooterPorts.note(ports.filter(port => port.scooters).map(port => port.id), observedAt);
+  // A ride ends at a port alone, so an open one that takes scooters is a parking spot, unless it says it has no free place.
+  // A port's scooters stand at the very point it does, where its sign would hide them: only a port without one gets a sign.
+  // The spots come with the scooters and stand as long: a city nobody watches, read once a day, shows neither until the read
+  // a rider starts.
+  const locations = ports.filter(port => !port.full && !port.scooters && taking.has(port.id)).map((port): ParkingLocation => ({
+    id: `${system.id}:${port.id}`, provider: 'luup', name: stationName(port.name, system.city, 'ja'), lat: port.lat, lng: port.lng, mandatory: true }));
+  return { observedAt, stale: false, vehicles: scootersAt(ports, system), parking: { locations, observedAt, stale: false } };
 }
 
 export function withLuupAppCollectors(feeds: CollectableScooterFeed[], systems: readonly RegionalScooterSystem[]) {

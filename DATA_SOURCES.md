@@ -462,7 +462,9 @@ PubliBike's station counts. Closed ports are excluded, including local opening
 hours, with conservative handling of holiday schedules. Complete city reads
 are filtered by reviewed LUUP region ids and bounds. See [coverage, credential
 renewal and live verification](docs/luup-app-map.md). Zone completeness is not
-established, so no LUUP zones or parking guidance are published.
+established, so no LUUP zones are published. Its open ports
+with a free place and no scooter are parking spots on the map, where one stood
+in the last 30 days (24 December 2026).
 
 ## ATOM rider app
 

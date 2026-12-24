@@ -606,15 +606,13 @@
   "luup/ports": {
     "read": [
       "[].portId", "[].cityId", "[].location.latitude", "[].location.longitude", "[].isAvailable", "[].availableKickboardCount", "[].openAt.**",
-      "[].closeAt.**"
+      "[].closeAt.**", "[].name", "[].returnableDeviceCount"
     ],
     "left": {
-      "[].availableCycleCount": "e-bikes at the port, not shown yet",
-      "[].availableSeatboardCount": "seated scooters at the port, a kind not shown",
-      "[].name": "port name; a scooter's card has no place for it",
-      "[].returnableDeviceCount": "free places at the port, not shown yet",
-      "[].maximumDeviceCount": "places at the port in all",
-      "[].portType": "what kind of port, not shown"
+      "[].availableCycleCount": "e-bikes at the port, not shown yet; counted in the log only",
+      "[].availableSeatboardCount": "seated scooters at the port, a kind not shown; counted in the log only",
+      "[].maximumDeviceCount": "places at the port in all; counted in the log only",
+      "[].portType": "what kind of port; empty at every one on 24 December 2026"
     }
   },
   "ns/locations": {

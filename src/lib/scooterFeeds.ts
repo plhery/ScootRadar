@@ -297,6 +297,8 @@ export interface SourceVehicles {
   kinds?: VehicleKind[];
   /** Of a feed that docks its bikes (RegionalScooterSystem.bikeStations), its stations, where it could read them. */
   stations?: StationPlace[];
+  /** The places to end a ride, where the reply that lists the scooters lists them too, as LUUP's does its ports. */
+  parking?: import('./parking').ParkingSnapshot;
 }
 
 export interface CollectableScooterFeed {

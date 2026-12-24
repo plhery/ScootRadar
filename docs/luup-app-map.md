@@ -56,7 +56,41 @@ scooters left the map for 37 minutes (SCOOTRADAR-CACHE-5Y). LUUP rents all
 night; it was not a pause.
 
 The zone reader returned 200 zones, whose completeness has not been established.
-Zones and parking guidance are therefore not published by this collector.
+LUUP's zones are therefore not published by this collector.
+
+## Ports as parking spots
+
+A LUUP ride ends at a port, which the rider
+[picks before setting off and may change on the way](https://luup-user-app-web-prod.web.app/beginners-guide/ja/how-to-use-luup/).
+Since 24 December 2026 the map shows, from zoom 16, the ports that are open,
+have a free place, take scooters and have none now, with the port's name and the
+words of the other operators' spots. Until then this page left "zones and parking
+guidance" out in one sentence. Its reason, in October, was about the zones alone:
+the port list was read whole from the start.
+
+- A port with a scooter gets no sign. LUUP gives its scooters their port's own
+  coordinates, so the sign, drawn over the point, would hide them. Other
+  operators' scooters stand around their spot, beside its sign.
+- LUUP very likely has ports for its bikes alone, and the reply doesn't say which:
+  `portType` is empty at every one. On 24 December 2026, 48 of Kyoto's 161 ports
+  with six vehicles or more had no scooter, and 3 no bike; in Osaka 24 of 223, in
+  Fukuoka 11 of 30. So a port gets a sign only if a read of the last 30 days
+  found a scooter there. The cache keeps those ports in
+  `luup-scooter-ports.json` beside the snapshot (`server/luupPorts.ts`). It
+  started empty, so the signs grow in number over the first days, slowest in a
+  city read once a day.
+- The ports come in the reply that gives the scooters, so there is no request
+  more, and they stand as long as those: 15 minutes past the last read. A city
+  nobody watches is read once a day, and shows neither until the read a rider
+  starts.
+- Left out: a port switched off, one outside its hours at the time of the read,
+  as for its scooters, and a full one, whose `returnableDeviceCount` is 0. A port
+  that says nothing of its free places is shown.
+- The free places themselves and the hours are not shown: no other operator's
+  spot has them, so they would be something new (`maximumDeviceCount`,
+  `returnableDeviceCount`, `openAt`, `closeAt`).
+- `luup_ports` in the cache's log counts a city's ports once a day: how many
+  there are, are off, are closed at that hour, are full, and what stands at them.
 
 **Kyoto's Kamo River.** The banks of the Kamo and Takano rivers are closed to
 rented scooters by the prefecture, not by LUUP, so the map shows no zone

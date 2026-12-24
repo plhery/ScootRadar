@@ -68,7 +68,7 @@ export async function collectSnapshotFeed(
       // Stations that could not be read are none until the next read, which shows their bikes as free ones (fetchBikeStations):
       // the last read's, kept, said "0 bikes" at every one, over the bikes themselves. A paused feed's are none.
       ...(!result.skipped && result.stations ? { stations: result.stations } : {}),
-      parking: result.skipped || (paused && !result.vehicles.length) ? undefined : old?.parking };
+      parking: result.skipped || (paused && !result.vehicles.length) ? undefined : result.parking ?? old?.parking };
   } catch (error) {
     record = { ...base, vehicles: old?.vehicles ?? [], observedAt: old?.observedAt ?? 0,
       attemptedAt: Date.now(), collectedAt: old?.collectedAt, stale: true, failed: true, skipped: false,

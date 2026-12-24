@@ -1,4 +1,4 @@
-import { mkdtemp, readFile, readdir, rm, stat } from 'node:fs/promises';
+import { mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -7,6 +7,7 @@ import { REGIONAL_SCOOTER_SYSTEMS } from '../src/lib/regionalScooterSystems';
 import { haversineM } from '../src/lib/geo';
 import { idPhase } from './feedScheduler';
 import { collectLuupRegion, countLuupPorts, LuupClient, luupMapQuery, parseLuupPorts, sharedPortRead, withLuupAppCollectors } from './luupApp';
+import { LUUP_SCOOTER_PORT_DAYS, LuupScooterPorts } from './luupPorts';
 
 const directories: string[] = [];
 afterEach(async () => { await Promise.all(directories.splice(0).map(path => rm(path, { recursive: true, force: true }))); });
@@ -17,6 +18,12 @@ const token = (expiry: number, audience = 'luup-prod', suffix = 'test') =>
 const port = (id = '1', changes: Record<string, unknown> = {}) => ({ portId: id, cityId: 'shibuya',
   location: { latitude: 35.6595, longitude: 139.7005 }, isAvailable: true, availableKickboardCount: 2,
   availableCycleCount: 5, availableSeatboardCount: 3, openAt: null, closeAt: null, ...changes });
+
+const scooterPorts = async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'luup-ports-'));
+  directories.push(directory);
+  return new LuupScooterPorts(join(directory, 'luup-scooter-ports.json'));
+};
 
 async function fixture() {
   const directory = await mkdtemp(join(tmpdir(), 'luup-client-'));
@@ -85,6 +92,38 @@ describe('LUUP station counts', () => {
     expect(parseLuupPorts([], region, now)).toEqual([]);
   });
 
+  it('shows the open ports with a free place and no scooter as parking spots, where one has stood lately', async () => {
+    const none = { availableKickboardCount: 0 }, free = { ...none, returnableDeviceCount: 3, maximumDeviceCount: 4 };
+    const store = await scooterPorts();
+    await store.note(['1', '2', '3', '4', '5', '6', 'gone'], now - 3 * 24 * 3_600_000);
+    const payload = [port('1', { ...free, name: '渋谷駅前' }), port('2', { ...free, returnableDeviceCount: 0 }), port('3', { ...free, isAvailable: false }),
+      port('4', { ...free, openAt: { Sat: '13:00' }, closeAt: { Sat: '20:00' } }), port('5', { ...free, cityId: 'osaka' }), port('6', none),
+      port('7', { returnableDeviceCount: 3 }), port('bikes', free)];
+    const { vehicles, parking } = await collectLuupRegion(region, async () => ({ observedAt: now, payload }), store);
+    expect(parking).toEqual({ observedAt: now, stale: false, locations: [
+      { id: 'luup_jp_shibuya:1', provider: 'luup', name: '渋谷駅前', lat: 35.6595, lng: 139.7005, mandatory: true },
+      { id: 'luup_jp_shibuya:6', provider: 'luup', name: 'Tokyo', lat: 35.6595, lng: 139.7005, mandatory: true },
+    ] });
+    expect(vehicles.map(vehicle => vehicle.vehicle_id?.split(':')[2])).toEqual(['7', '7']);
+    // Once its scooters are gone, the port they stood at gets the sign.
+    const next = await collectLuupRegion(region, async () => ({ observedAt: now + 60_000, payload: [port('7', free), port('bikes', free)] }), store);
+    expect(next.parking!.locations.map(location => location.id)).toEqual(['luup_jp_shibuya:7']);
+  });
+
+  it('remembers through a restart the ports a scooter stood at, for a month', async () => {
+    const directory = await mkdtemp(join(tmpdir(), 'luup-ports-'));
+    directories.push(directory);
+    const path = join(directory, 'luup-scooter-ports.json'), day = 24 * 3_600_000;
+    const store = new LuupScooterPorts(path);
+    await store.note(['1', '2'], now);
+    await store.note(['2'], now + 10 * day);
+    const restarted = new LuupScooterPorts(path);
+    expect([...(await restarted.note([], now + LUUP_SCOOTER_PORT_DAYS * day)).keys()]).toEqual(['1', '2']);
+    expect([...(await restarted.note([], now + (LUUP_SCOOTER_PORT_DAYS + 1) * day)).keys()]).toEqual(['2']);
+    await writeFile(path, 'not json');
+    expect((await new LuupScooterPorts(path).note(['3'], now)).size).toBe(1);
+  });
+
   it('counts a city\'s ports in the log once a day', () => {
     const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
     const counted = new Map<string, number>();
@@ -107,7 +146,7 @@ describe('LUUP station counts', () => {
     const luup = configured.find(f => f.id === `japan:${region.id}`)!;
     expect(luup.zoneSource).toBeUndefined();
     expect(luup.collect).not.toBe(feeds.find(f => f.id === luup.id)!.collect);
-    const snapshot = await collectLuupRegion(region, async () => ({ observedAt: now, payload: [port()] }));
+    const snapshot = await collectLuupRegion(region, async () => ({ observedAt: now, payload: [port()] }), await scooterPorts());
     expect(snapshot).toMatchObject({ stale: false, vehicles: expect.any(Array), observedAt: now });
     expect(snapshot.vehicles).toHaveLength(2);
   });
@@ -123,8 +162,8 @@ describe('LUUP station counts', () => {
     expect(Number(luupMapQuery(union).get('radiusInMeter'))).toBeLessThan(50_000);
     const ports = vi.fn(async () => [port('1'), port('2', { cityId: 'kawasaki', location: { latitude: 35.531, longitude: 139.697 } }),
       port('3', { cityId: 'yokohama', location: { latitude: 35.466, longitude: 139.622 }, availableKickboardCount: 3 })]);
-    const read = sharedPortRead(union, { ports });
-    const counts = await Promise.all(systems.map(async system => (await collectLuupRegion(system, read)).vehicles.length));
+    const read = sharedPortRead(union, { ports }), store = await scooterPorts();
+    const counts = await Promise.all(systems.map(async system => (await collectLuupRegion(system, read, store)).vehicles.length));
     expect(counts).toEqual([2, 2, 3]);
     expect(ports).toHaveBeenCalledTimes(1);
     expect(ports).toHaveBeenCalledWith(union);

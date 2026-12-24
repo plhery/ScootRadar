@@ -48,6 +48,24 @@ it('collects no parking for a skipped feed and drops the parking it had', async 
   expect(published[0]).toMatchObject({ skipped: true, parking: undefined });
 });
 
+it('takes the parking a collection brings with its vehicles, and keeps the last at a failure', async () => {
+  const warning = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+  const now = Date.now();
+  const definition = { id: 'japan:luup_jp_shibuya', provider: 'luup' as const, source: 'japan' as const, host: 'test',
+    coverage: [{ south: 35.6, west: 139.6, north: 35.8, east: 139.9 }] };
+  const parking: ParkingSnapshot = { locations: [{ id: 'luup_jp_shibuya:1', provider: 'luup', name: '渋谷駅前', lat: 35.66, lng: 139.7, mandatory: true }],
+    observedAt: now, stale: false };
+  const published: FeedSnapshot[] = [];
+  await collectSnapshotFeed({ ...definition, collect: async () => ({ vehicles: [], observedAt: now, stale: false, parking }) }, undefined,
+    record => published.push(record));
+  expect(published).toHaveLength(1);
+  expect(published[0].parking).toEqual(parking);
+  await collectSnapshotFeed({ ...definition, collect: async () => { throw new Error('LUUP request failed or timed out'); } }, published[0],
+    record => published.push(record));
+  expect(published[1]).toMatchObject({ failed: true, parking });
+  warning.mockRestore();
+});
+
 it('reads no parking of a feed on its seasonal break until it lists vehicles again', async () => {
   const warning = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
   const now = Date.now();
