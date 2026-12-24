@@ -4,12 +4,15 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.addOutline
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
@@ -94,6 +97,17 @@ fun Modifier.iosShadow(shape: Shape, color: Color, radius: Dp, y: Dp = 0.dp, x: 
 
 /** Compose's shadow radius for one of Core Animation's. */
 private const val SHADOW_RADIUS = 0.94f / 0.57735f
+
+/**
+ * Cuts what is drawn to [shape] and leaves touches alone, for a surface that may be far taller than the screen. `clip`
+ * asks of every touch too whether it is inside the shape, and of a curved one Compose asks it by crossing the path with
+ * a square a hundredth of a pixel wide, which thousands of pixels down is lost in the rounding: nothing there is
+ * tapped any more.
+ */
+fun Modifier.clipDrawing(shape: Shape): Modifier = drawWithCache {
+    val path = Path().apply { addOutline(shape.createOutline(size, layoutDirection, this@drawWithCache)) }
+    onDrawWithContent { clipPath(path) { this@onDrawWithContent.drawContent() } }
+}
 
 /** A 1 pt `strokeBorder` in the hairline colour. */
 fun Modifier.hairline(shape: Shape, color: Color, width: Dp = 1.dp): Modifier = border(width, color, shape)

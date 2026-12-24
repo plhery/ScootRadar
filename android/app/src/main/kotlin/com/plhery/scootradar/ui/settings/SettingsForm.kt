@@ -38,7 +38,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -81,6 +80,7 @@ import com.plhery.scootradar.ui.theme.IosWeight
 import com.plhery.scootradar.ui.theme.ScootType
 import com.plhery.scootradar.ui.theme.SquircleShape
 import com.plhery.scootradar.ui.theme.Symbols
+import com.plhery.scootradar.ui.theme.clipDrawing
 import com.plhery.scootradar.ui.theme.iosShadow
 import com.plhery.scootradar.ui.theme.monospacedDigit
 import com.plhery.scootradar.ui.theme.motion
@@ -124,7 +124,7 @@ internal fun FormSection(
             // rider found had no margin (app-aw).
             if (bare != null) Spacer(Modifier.height(TILE_SPACING))
             val shape = SquircleShape(SECTION_RADIUS)
-            Column(Modifier.fillMaxWidth().clip(shape).background(colors.secondarySystemGroupedBackground)) {
+            Column(Modifier.fillMaxWidth().clipDrawing(shape).background(colors.secondarySystemGroupedBackground)) {
                 rows.forEachIndexed { index, row ->
                     val part = SectionRowShape(shape, first = index == 0, last = index == rows.lastIndex)
                     CompositionLocalProvider(LocalRowShape provides part) { row() }
