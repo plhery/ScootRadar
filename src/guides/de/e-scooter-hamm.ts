@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Hamm: Dott, Parken, Grünanlagen, Kanal und was in Bus und Bahn gilt',
   lede: 'E-Scooter in Hamm verleiht Dott: Du mietest ab 18 und ohne Führerschein, den Preis zeigt dir die App vor dem Entsperren. Du fährst auf Radweg oder Fahrbahn, nicht auf dem Gehweg und nicht durch die Fussgängerzone an Weststrasse und Bahnhofstrasse. Abstellen darfst du wie ein Fahrrad, solange du niemanden behinderst; wo die Stadt mit dem Anbieter Parkverbotszonen festgelegt hat, zeigt die App.',
   published: '2026-10-26',
-  updated: '2026-12-08',
+  updated: '2026-12-24',
   city: 'de:Hamm',
   sections: [
     {
@@ -18,7 +18,7 @@ const guide: Guide = {
       blocks: [
         'In Hamm verleiht **Dott** (früher Tier) E-Scooter, auch E-Roller genannt; Dott führt Hamm auf seiner Website unter seinen Standorten (Stand November 2026). Am Montag, 26. Oktober 2026, zeigte die [Karte von Hamm](map:de:Hamm) gegen 16.40 Uhr rund 360 Dott-Scooter, die zu diesem Zeitpunkt frei waren. Wie das Mieten geht, steht in [So mietest du einen E-Scooter](guide:how-to-rent).',
         'Anbieter und Stadt haben laut Stadt eine Qualitätsvereinbarung unterzeichnet, die unter anderem die Höchstzahl der Scooter und die Standorte regelt, an denen sie aufgestellt werden. Seit dem 1. September 2022 gilt das Aufstellen zudem als Sondernutzung: Der Anbieter braucht eine Genehmigung des Tiefbauamts und zahlt laut Stadt 30 € je Roller und Jahr, nicht du. Nach der Sondernutzungssatzung, zuletzt 2022 geändert, kann die Stadt die Zahl der Scooter und der Anbieter beschränken.',
-        'Leihräder gibt es beim metropolradruhr, laut Stadt etwa am Hauptbahnhof, am Rathaus und am Campus der Hochschule Hamm-Lippstadt.',
+        'Leihräder gibt es beim metropolradruhr, laut Stadt etwa am Hauptbahnhof, am Rathaus und am Campus der Hochschule Hamm-Lippstadt. Die [Karte von Hamm](map:de:Hamm) zeigt die Räder und Stationen unter «Bikes»; laut den Daten des Betreibers Donkey Republic kosten sie 1 € pro Stunde, höchstens 10 € in 24 Stunden (Stand 24. Dezember 2026).',
       ],
     },
     {

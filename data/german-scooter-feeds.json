@@ -4697,6 +4697,340 @@
       "bikeStations": true
     },
     {
+      "id": "donkey_de_ruhr",
+      "country": "DE",
+      "provider": "donkey",
+      "city": "Dortmund",
+      "timeZone": "Europe/Berlin",
+      "center": [
+        51.5129,
+        7.4649
+      ],
+      "bounds": {
+        "south": 51.3569,
+        "north": 51.7999,
+        "west": 6.5875,
+        "east": 7.9232
+      },
+      "discoveryUrl": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_ruhr/gbfs.json",
+      "areas": [
+        {
+          "city": "Dortmund",
+          "center": [
+            51.5129,
+            7.4649
+          ],
+          "bounds": {
+            "south": 51.4637,
+            "north": 51.5855,
+            "west": 7.3263,
+            "east": 7.6318
+          }
+        },
+        {
+          "city": "Bochum",
+          "center": [
+            51.4695,
+            7.1963
+          ],
+          "bounds": {
+            "south": 51.4138,
+            "north": 51.5284,
+            "west": 7.1194,
+            "east": 7.3459
+          }
+        },
+        {
+          "city": "Essen",
+          "center": [
+            51.4508,
+            7.0085
+          ],
+          "bounds": {
+            "south": 51.3569,
+            "north": 51.5332,
+            "west": 6.93,
+            "east": 7.0959
+          }
+        },
+        {
+          "city": "Duisburg",
+          "center": [
+            51.4154,
+            6.7249
+          ],
+          "bounds": {
+            "south": 51.3599,
+            "north": 51.5313,
+            "west": 6.6526,
+            "east": 6.819
+          }
+        },
+        {
+          "city": "Gelsenkirchen",
+          "center": [
+            51.5539,
+            7.0712
+          ],
+          "bounds": {
+            "south": 51.486,
+            "north": 51.6154,
+            "west": 7.0136,
+            "east": 7.1405
+          }
+        },
+        {
+          "city": "Mülheim an der Ruhr",
+          "center": [
+            51.4273,
+            6.8829
+          ],
+          "bounds": {
+            "south": 51.3916,
+            "north": 51.461,
+            "west": 6.8169,
+            "east": 6.9637
+          }
+        },
+        {
+          "city": "Oberhausen",
+          "center": [
+            51.4696,
+            6.8514
+          ],
+          "bounds": {
+            "south": 51.4491,
+            "north": 51.5522,
+            "west": 6.7806,
+            "east": 6.9261
+          }
+        },
+        {
+          "city": "Herne",
+          "center": [
+            51.5407,
+            7.2061
+          ],
+          "bounds": {
+            "south": 51.5085,
+            "north": 51.5749,
+            "west": 7.1318,
+            "east": 7.2861
+          }
+        },
+        {
+          "city": "Hamm",
+          "center": [
+            51.682,
+            7.7974
+          ],
+          "bounds": {
+            "south": 51.6252,
+            "north": 51.7203,
+            "west": 7.7236,
+            "east": 7.9232
+          }
+        },
+        {
+          "city": "Lünen",
+          "center": [
+            51.611,
+            7.5087
+          ],
+          "bounds": {
+            "south": 51.5803,
+            "north": 51.6346,
+            "west": 7.4299,
+            "east": 7.57
+          }
+        },
+        {
+          "city": "Moers",
+          "center": [
+            51.4528,
+            6.611
+          ],
+          "bounds": {
+            "south": 51.3935,
+            "north": 51.4944,
+            "west": 6.5875,
+            "east": 6.6795
+          }
+        },
+        {
+          "city": "Recklinghausen",
+          "center": [
+            51.6083,
+            7.2034
+          ],
+          "bounds": {
+            "south": 51.558,
+            "north": 51.6407,
+            "west": 7.1712,
+            "east": 7.2805
+          }
+        },
+        {
+          "city": "Bottrop",
+          "center": [
+            51.547,
+            6.945
+          ],
+          "bounds": {
+            "south": 51.5009,
+            "north": 51.6193,
+            "west": 6.8619,
+            "east": 6.9807
+          }
+        },
+        {
+          "city": "Witten",
+          "center": [
+            51.437,
+            7.3351
+          ],
+          "bounds": {
+            "south": 51.4134,
+            "north": 51.4744,
+            "west": 7.266,
+            "east": 7.4093
+          }
+        },
+        {
+          "city": "Castrop-Rauxel",
+          "center": [
+            51.583,
+            7.288
+          ],
+          "bounds": {
+            "south": 51.5211,
+            "north": 51.6122,
+            "west": 7.258,
+            "east": 7.363
+          }
+        },
+        {
+          "city": "Marl",
+          "center": [
+            51.6611,
+            7.1108
+          ],
+          "bounds": {
+            "south": 51.6226,
+            "north": 51.6913,
+            "west": 7.0316,
+            "east": 7.1946
+          }
+        },
+        {
+          "city": "Hattingen",
+          "center": [
+            51.3992,
+            7.1863
+          ],
+          "bounds": {
+            "south": 51.3863,
+            "north": 51.4187,
+            "west": 7.1301,
+            "east": 7.2344
+          }
+        },
+        {
+          "city": "Gladbeck",
+          "center": [
+            51.5683,
+            6.999
+          ],
+          "bounds": {
+            "south": 51.5391,
+            "north": 51.6002,
+            "west": 6.9442,
+            "east": 7.0258
+          }
+        },
+        {
+          "city": "Herten",
+          "center": [
+            51.5995,
+            7.1443
+          ],
+          "bounds": {
+            "south": 51.5673,
+            "north": 51.6232,
+            "west": 7.0672,
+            "east": 7.1784
+          }
+        },
+        {
+          "city": "Dorsten",
+          "center": [
+            51.664,
+            6.963
+          ],
+          "bounds": {
+            "south": 51.6475,
+            "north": 51.6861,
+            "west": 6.9062,
+            "east": 7.0103
+          }
+        },
+        {
+          "city": "Haltern am See",
+          "center": [
+            51.7425,
+            7.1816
+          ],
+          "bounds": {
+            "south": 51.7331,
+            "north": 51.7999,
+            "west": 7.1757,
+            "east": 7.253
+          }
+        },
+        {
+          "city": "Datteln",
+          "center": [
+            51.653,
+            7.33
+          ],
+          "bounds": {
+            "south": 51.6249,
+            "north": 51.7046,
+            "west": 7.2872,
+            "east": 7.3546
+          }
+        },
+        {
+          "city": "Waltrop",
+          "center": [
+            51.6232,
+            7.3993
+          ],
+          "bounds": {
+            "south": 51.6086,
+            "north": 51.6359,
+            "west": 7.3192,
+            "east": 7.4294
+          }
+        },
+        {
+          "city": "Oer-Erkenschwick",
+          "center": [
+            51.6483,
+            7.2477
+          ],
+          "bounds": {
+            "south": 51.6354,
+            "north": 51.6608,
+            "west": 7.1886,
+            "east": 7.2845
+          }
+        }
+      ],
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
       "id": "callabike_de_germany",
       "country": "DE",
       "provider": "callabike",

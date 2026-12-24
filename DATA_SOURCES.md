@@ -2465,6 +2465,10 @@ LastenVelo Freiburg's cargo bikes come since 23 December 2026 from MobiData BW's
 dl-de/by-2-0, and esel.ac's bikes in Aachen from the association's own GBFS feed (`esel.ac/gbfs/gbfs.json`), which names
 its licence, CC BY 4.0. The map's credits name both.
 
+metropolradruhr's bikes in 24 towns of the Ruhr come since 24 December 2026 from Donkey Republic's own public GBFS 3.0
+feed (`stables.donkey.bike`, `donkey_ruhr`), which names CC0-1.0 as its licence. See
+[the bikes plan](docs/bikes-catalog-plan.md), "Then: metropolradruhr".
+
 Trondheim Bysykkel's stations come since the same day from its GBFS 2.3 feed on Urban Sharing
 (`gbfs.urbansharing.com/trondheimbysykkel.no`), under NLOD 2.0 as Oslo Bysykkel's
 ([its page](https://trondheimbysykkel.no/apne-data/sanntid)), and Vilnius's Cyclocity from JCDecaux's GBFS 3.0

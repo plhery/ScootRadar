@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Bochum: Anbieter, Preise, Parkverbote und was bei BOGESTRA und VRR gilt',
   lede: 'Einen E-Scooter in Bochum leihst du in der App von Voi, Dott, Bolt, Lime, Ryde oder RideMovi: freien Scooter in der App suchen, per QR-Code entsperren und ohne Führerschein losfahren; Dott, Bolt und Ryde vermieten ab 18. Voi ist günstiger als Dott: Zehn Minuten kosten 1,80 € statt 3,90 € (Stand November 2026). Bei Bolt, Lime und Ryde zeigt die App den Preis, bevor du entsperrst, bei RideMovi nach der Anmeldung. In der Fussgängerzone der City fährst du nicht, in Parks laut Stadt nur auf ausgeschilderten Radwegen, und im Kern der Innenstadt markiert Voi Parkverbotszonen. In Bussen und Bahnen der BOGESTRA sind E-Scooter laut ADAC seit dem 1. April 2024 verboten.',
   published: '2026-10-26',
-  updated: '2026-12-08',
+  updated: '2026-12-24',
   city: 'de:Bochum',
   sections: [
     {
@@ -19,7 +19,7 @@ const guide: Guide = {
         'Sechs Anbieter vermieten E-Scooter in Bochum: **Voi**, **Dott** (früher Tier), **Bolt**, **Lime**, **Ryde** aus Norwegen und **RideMovi** aus Italien. Dott, Bolt und Ryde führen Bochum auf ihren Websites (Stand November 2026). Ryde startete laut Radio Bochum am 1. Juni 2026, nach eigenen Angaben mit rund 900 Scootern.',
         'Wie das Mieten in der App geht: [So mietest du einen E-Scooter](guide:how-to-rent).',
         'In der Nacht auf Montag, 26. Oktober 2026, zeigte die [Karte von Bochum](map:de:Bochum) um 4:24 Uhr rund 220 Dott-, 320 Voi- und 310 Bolt-Scooter, die zu diesem Zeitpunkt frei waren, dazu rund 520 Lime-Scooter nach der letzten Zählung. Von RideMovi zeigte sie am 24. November 2026 um 13:12 Uhr rund 330 Scooter nach der letzten Zählung.',
-        'Leihräder gibt es beim metropolradruhr, das laut Regionalverband Ruhr seit dem 1. April 2026 Donkey Republic betreibt.',
+        'Leihräder gibt es beim metropolradruhr, das laut Regionalverband Ruhr seit dem 1. April 2026 Donkey Republic betreibt. Die [Karte von Bochum](map:de:Bochum) zeigt die Räder und Stationen unter «Bikes»; laut den Daten des Betreibers kosten sie 1 € pro Stunde, höchstens 10 € in 24 Stunden (Stand 24. Dezember 2026).',
       ],
     },
     {

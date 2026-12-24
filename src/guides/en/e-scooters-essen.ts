@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Essen: apps, the city-centre parking bays, no-ride zones and the Ruhrbahn ban',
   lede: 'To rent an e-scooter in Essen, use the Bolt, Dott, Lime, Ryde or Voi app; Bolt, Dott and Ryde rent only to over-18s. Since 1 January 2026 a ride in the city centre can end only on one of 54 marked bays. Ride on the cycle path, never the pavement, and keep out of the city’s no-ride zones, from Kettwiger Straße to the parks, the bridges and the paths along the Ruhr. Ruhrbahn has banned e-scooters from its buses, trams and U-Bahn since 1 March 2024.',
   published: '2026-12-06',
-  updated: '2026-12-06',
+  updated: '2026-12-24',
   city: 'de:Essen',
   sections: [
     {
@@ -86,7 +86,7 @@ const guide: Guide = {
         'Since 1 March 2024 you may not take an e-scooter on Ruhrbahn’s buses, trams or U-Bahn in Essen and Mülheim, because of the risk of battery fires, until there are clear safety standards. Ruhrbahn has been adding e-scooter bays at its mobility hubs (Mobilstationen), the city wrote in September 2026, and asked the operators for more scooters along the line of U-Bahn stations under repair, to relieve its rail replacement service.',
         'Cologne’s KVB and Düsseldorf’s Rheinbahn have the same ban: see e-scooters in [Cologne](guide:cologne) and [Düsseldorf](guide:dusseldorf). On local trains, VRR’s tariff counts a fully folded e-scooter as hand luggage, but each transport company may exclude e-scooters, even folded ones (VRR handbook, July 2026).',
         '**Mobilitätsgarantie NRW:** if your bus or train in North Rhine-Westphalia leaves your stop at least 20 minutes late, or is cancelled, you may switch to a shared e-scooter, a bike, a taxi or a long-distance train. With a valid ticket, the operator of your line refunds up to €30 for a planned departure between 05:00 and 19:59 and up to €60 at other times; claim within 14 days with your ticket and receipt. Strikes and storms don’t count.',
-        '**metropolradruhr**, the Ruhr’s bike share, run by Donkey Republic since April 2026, costs €1 an hour, at most €10 a day, and users of Ruhrbahn’s ZÄPP app ride the first 30 minutes free.',
+        '**metropolradruhr**, the Ruhr’s bike share, run by Donkey Republic since April 2026, costs €1 an hour, at most €10 a day (December 2026), and users of Ruhrbahn’s ZÄPP app ride the first 30 minutes free. The [Essen map](map:de:Essen) shows its bikes and stations: choose Bikes.',
       ],
     },
     {

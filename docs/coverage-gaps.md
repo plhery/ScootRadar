@@ -714,9 +714,11 @@ banned shared scooters, and feeds that were empty when checked.
     rider map; Donkey Republic's Munich system lists one station and no
     bike; and nextbike's Ruhr system (`nextbike_mr`) is Essen's Stadtlastenrad,
     19 cargo bikes, and LVR's in Langenfeld a company's, 17, both left out as
-    in the nextbike pushes. esel.ac's GBFS in Aachen lists 16 bikes, a brand
-    the apps don't know, and Donkey Republic's Augsburg system cargo bikes
-    only.
+    in the nextbike pushes. The Ruhr's bike share, metropolradruhr, is Donkey
+    Republic's since April 2026 and on the map since 24 December
+    ([bikes plan](bikes-catalog-plan.md#then-metropolradruhr)). esel.ac's
+    GBFS in Aachen lists 16 bikes, a brand the apps don't know, and Donkey
+    Republic's Augsburg system cargo bikes only.
 - **Italy** ([guide](german-italian-scooter-feeds.md#known-gaps)): Bird in
   Roma, Palermo and Napoli and Elerent in Catania are covered.
   - Dott now covers 16 Italian regions through its anonymous app map, including

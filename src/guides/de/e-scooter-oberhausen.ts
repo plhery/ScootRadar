@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Oberhausen: Anbieter, Preise, Parken und was bei STOAG, VRR und DB gilt',
   lede: 'Einen E-Scooter in Oberhausen leihst du ohne Führerschein bei Voi, Dott, Bolt, Lime oder Ryde: Scooter in der App suchen, QR-Code scannen, losfahren; Dott, Bolt und Ryde vermieten ab 18. Voi verlangt 0,18 € pro Minute und nichts fürs Entsperren, zehn Minuten kosten also 1,80 € (Stand November 2026); die anderen zeigen ihren Preis in der App. Du fährst auf Radweg oder Fahrbahn, nicht auf dem Gehweg und nicht durch die Fussgängerzone der Innenstadt, wo Polizei und Ordnungsdienst 2026 mehrfach kontrolliert haben. In Bussen und Bahnen der STOAG sind E-Scooter seit dem 1. März 2024 verboten.',
   published: '2026-10-26',
-  updated: '2026-12-08',
+  updated: '2026-12-24',
   city: 'de:Oberhausen',
   sections: [
     {
@@ -19,7 +19,7 @@ const guide: Guide = {
         'Fünf Anbieter vermieten E-Scooter in Oberhausen: **Voi**, **Dott** (früher Tier), **Bolt**, **Lime** und **Ryde**. Voi startete laut eigener Mitteilung «in Duisburg und Oberhausen», laut Radio Oberhausen am 1. August 2025; die Zahl seiner Scooter wurde nach Vois Angaben «gemeinsam mit den Städten festgelegt». Dott und Ryde führen Oberhausen auf ihren Websites (Stand November 2026).',
         'Wie das Mieten in der App geht: [So mietest du einen E-Scooter](guide:how-to-rent).',
         'Am Montag, 26. Oktober 2026, zeigte die [Karte von Oberhausen](map:de:Oberhausen) kurz nach 7 Uhr rund 240 Dott-, 260 Voi- und 140 Bolt-Scooter, die zu diesem Zeitpunkt frei waren, dazu rund 360 Lime-Scooter nach der letzten Zählung.',
-        'Leihräder gibt es beim metropolradruhr. Dessen Betreiber ist seit April 2026 Donkey Republic: Das Unternehmen werde «ab 1. April 2026 den Betrieb aufnehmen», schrieb der Regionalverband Ruhr im Dezember 2025.',
+        'Leihräder gibt es beim metropolradruhr. Dessen Betreiber ist seit April 2026 Donkey Republic: Das Unternehmen werde «ab 1. April 2026 den Betrieb aufnehmen», schrieb der Regionalverband Ruhr im Dezember 2025. Die [Karte von Oberhausen](map:de:Oberhausen) zeigt die Räder und Stationen unter «Bikes»; laut den Daten des Betreibers kosten sie 1 € pro Stunde, höchstens 10 € in 24 Stunden (Stand 24. Dezember 2026).',
       ],
     },
     {

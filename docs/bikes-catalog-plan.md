@@ -1470,6 +1470,40 @@ groups. YouBike and the 121 smaller shares stay out. Only public feeds that need
 - **Vel'in, Calais, was looked at and left out.** Its feed counts no bikes: every station's count is a multiple of three,
   612 for 636 docks, nearly all full, and moves by three (23 December 2026, 15:34 and 16:18 UTC).
 
+### Then: metropolradruhr
+
+The Ruhr's bike share, on the map since 24 December 2026: 5,687 bikes, 5,333 of them at their stations, at 939 stations
+in 24 towns (00:10 UTC). Donkey Republic has run it for the Regionalverband Ruhr since 1 April 2026; before that it was
+nextbike's.
+
+- **Entry.** `donkey_de_ruhr` in data/german-scooter-feeds.json, `bikesOnly` and `bikeStations` as Donkey's elsewhere:
+  `https://stables.donkey.bike/api/public/gbfs/3.0/donkey_ruhr/gbfs.json` (GBFS 3.0), which MobilityData's registry
+  doesn't list. Three requests and 341 KB compressed a read. metropolradruhr.de counts more than 1,000 stations and
+  about 5,700 bikes.
+- **Licence.** The feed says CC0-1.0. Donkey's and metropolradruhr's own pages, its terms of June 2025 included, say
+  nothing about the data, for or against (24 December 2026).
+- **None is there twice.** No bike or station of another feed on the map is within 25 m of one of its stations. In the
+  region's box the map had 14 nextbike bikes, 7 in Ense and 7 at the edge of its Mönchengladbach system. `nextbike_mr`, nextbike's Ruhr system, is
+  Essen's 19 cargo bikes, and is not on the map.
+- **Towns.** Each station is in the municipality whose boundary (BKG's VG250) holds it, and a town's box is its
+  stations' spread plus about 500 m. Twelve are scooter towns: Dortmund, Bochum, Essen, Duisburg, Mülheim an der Ruhr,
+  Oberhausen, Herne, Hamm, Recklinghausen, Witten, Gladbeck and Herten. Twelve are new towns of bikes alone:
+  Gelsenkirchen, Lünen, Moers, Bottrop, Castrop-Rauxel, Marl, Hattingen, Dorsten, Haltern am See, Datteln, Waltrop and
+  Oer-Erkenschwick, each with 30 bikes or more.
+- **Middles moved.** A town of bikes alone may not have its middle in a scooter town's box (`bikesOnlyProblem`), and
+  those of Dortmund, Duisburg, Essen and Oberhausen reach over their neighbours. So Castrop-Rauxel's middle stands 2.5 km
+  north-west of its bikes', Bottrop's 2 km north-east and Moers's 1.5 km west, each still in its own town.
+- **By town,** as the totals count them (00:36 UTC): Bochum 874, Essen 767, Dortmund 762, Duisburg 617, Mülheim an der
+  Ruhr 266, Gelsenkirchen 265, Herne 254, Oberhausen 234, Hamm 215, Lünen 195, Moers 170, Bottrop 147, Castrop-Rauxel
+  135, Witten 124, Recklinghausen 110, Marl 95, Gladbeck 92, Hattingen 78, Herten 71, Dorsten 56, Haltern am See 42,
+  Datteln 39, Oer-Erkenschwick 34 and Waltrop 30. Where towns touch and have no outline, up to 50 bikes count next door:
+  Gelsenkirchen has 319 by its boundary, Recklinghausen 161.
+- **Left out by the boxes:** 14 bikes away from every station, 4 of them in Neukirchen-Vluyn and 2 in Werne.
+- **Price.** The feed gives €1 an hour, at most €10 in 24 hours. The cards show a price a minute only, so they show none,
+  as for Donkey's other towns billed by the hour or quarter of an hour. Five guides that name the bike share give it.
+- **The apps** know Donkey since 1.5.5: name, colour, chip and the Open in button, on `dnky.bike`. The new towns come
+  with the live catalog from 1.5.12 on.
+
 ## Decisions for the user
 
 1. **Bike towns with Scooters chosen:** found by search, with a dock that offers bikes. Answered: the user approved

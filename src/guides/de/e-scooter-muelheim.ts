@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-Scooter Mülheim an der Ruhr: Anbieter, Stationen, Sperrzonen und was bei Ruhrbahn, VRR und DB gilt',
   lede: 'Einen E-Scooter in Mülheim an der Ruhr leihst du ohne Führerschein, etwa bei Dott oder Lime, bei Dott laut AGB ab 18; den Preis zeigt dir die App vor dem Entsperren. Du fährst auf Radweg oder Fahrbahn, nicht auf dem Gehweg und nicht durch die Fussgängerzone rund um die Schlossstrasse. Im Stadtzentrum und in den Stadtteilzentren leihst du laut Stadt nur an festen Stationen aus und gibst dort auch zurück, und in der MüGa darfst du die Miete nicht beenden. In Bussen und Bahnen der Ruhrbahn sind E-Scooter seit dem 1. März 2024 verboten.',
   published: '2026-10-26',
-  updated: '2026-12-08',
+  updated: '2026-12-24',
   city: 'de:Mülheim an der Ruhr',
   sections: [
     {
@@ -26,7 +26,7 @@ const guide: Guide = {
       blocks: [
         'Den Preis zeigen Dott und Lime in der App; verbindlich ist, was die App vor dem Entsperren anzeigt. Teuer wird Falschparken: Laut Dotts AGB (letzte Aktualisierung 23. September 2025) kostet es bis zu 300 € Rückholkosten, wenn du Park- und Sperranweisungen nicht befolgst; zahlt Dott ein Bussgeld für dich, kommen 50 € Verwaltungsgebühr dazu.',
         'Auch die Anbieter zahlen: Die Stadt verlangt laut ihrer Sondernutzungssatzung (Fassung vom 23. Juni 2023) 30 € pro Scooter und Jahr, dazu eine Verwaltungsgebühr für die Erlaubnis.',
-        'Leihräder gibt es beim metropolradruhr, seit dem 1. April 2026 von Donkey Republic betrieben: laut Stadt (April 2026) 1 € pro Stunde, im Monatstarif (7,50 €) und Jahrestarif (60 €) täglich 60 Freiminuten.',
+        'Leihräder gibt es beim metropolradruhr, seit dem 1. April 2026 von Donkey Republic betrieben: laut Stadt (April 2026) 1 € pro Stunde, im Monatstarif (7,50 €) und Jahrestarif (60 €) täglich 60 Freiminuten. Die [Karte von Mülheim an der Ruhr](map:de:Mülheim an der Ruhr) zeigt die Räder und Stationen unter «Bikes»; ohne Tarif zahlst du laut den Daten des Betreibers höchstens 10 € in 24 Stunden (Stand 24. Dezember 2026).',
       ],
     },
     {
