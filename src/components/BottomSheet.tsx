@@ -1,6 +1,6 @@
 'use client';
 
-import { useLayoutEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react';
 import type { NearbyCoveredCity } from '@/lib/coveredCities';
 import {
   formatCoverageCity,
@@ -380,6 +380,29 @@ function DockSelection({ label, selectionKey, anchor, children }: {
   );
 }
 
+/** How long an announcement stays in the page: read out at once, and gone before anyone reading through the dock gets there. */
+const ANNOUNCED_MS = 5_000;
+
+/**
+ * What a screen reader hears of the dock as it changes. It is one element that is always in the page: the count and the
+ * cards take each other's place, and a text that arrives together with its element is often not read, so that nobody was
+ * told of a town without scooters. What was said already is not said again when a card closes over it.
+ */
+function Announcement({ text, quiet }: { text: string; quiet: boolean }) {
+  const lineRef = useRef<HTMLParagraphElement>(null);
+  const saidRef = useRef('');
+  useEffect(() => {
+    const line = lineRef.current;
+    if (!line || quiet || text === saidRef.current) return;
+    saidRef.current = text;
+    line.textContent = text;
+    const clear = () => { line.textContent = ''; };
+    const timer = window.setTimeout(clear, ANNOUNCED_MS);
+    return () => { window.clearTimeout(timer); clear(); };
+  }, [quiet, text]);
+  return <p ref={lineRef} className="dock-said sr-only" aria-live="polite" aria-atomic="true" />;
+}
+
 /** The row under the providers: what to do in an empty area, or an invitation to tap a city. */
 function HintLine({ children }: { children: ReactNode }) {
   return (
@@ -460,6 +483,14 @@ export default function BottomSheet({
       document.documentElement.style.removeProperty('--sheet-peek-h');
     };
   }, []);
+
+  // The count, or the card that stands in its place. The out-of-date card is an alert of its own.
+  const spoken = dock.kind === 'summary'
+    ? `${dock.count.value === null ? '' : `${formatNumber(dock.count.value)} `}${text(dock.count.label)}`
+    : dock.kind === 'outOfDate'
+      ? ''
+      : `${text(dock.title)}. ${dock.kind === 'filtersHideAll' ? formatFilterSummary(dock.summary, i18n) : text(dock.body)}`;
+  const cardInDock = !desktop && Boolean(selectedVehicle ?? selectedParking ?? selectedStation);
 
   let content: ReactNode;
   if (selectedVehicle && !desktop) {
@@ -592,8 +623,8 @@ export default function BottomSheet({
         <div className="sheet-title-row">
           <div className="dock-summary">
             {dock.lead && <LeadLine lead={dock.lead} vehicles={vehicles} onSelect={onSelectNearest} />}
-            {/* With the nearest scooter in front the count is on "All"; a screen reader still hears it change. */}
-            <div className={`sheet-count${dock.lead ? ' sr-only' : ''}`} aria-live="polite" aria-atomic="true">
+            {/* With the nearest scooter in front the count is on "All"; a screen reader still finds it here. */}
+            <div className={`sheet-count${dock.lead ? ' sr-only' : ''}`}>
               {dock.count.value === null ? (
                 <>
                   {dock.phase === 'finding' && <span className="mini-spinner" aria-hidden="true" />}
@@ -658,6 +689,7 @@ export default function BottomSheet({
       aria-hidden={hidden}
     >
       <div ref={contentRef} className="sheet-content">
+        <Announcement text={spoken} quiet={cardInDock} />
         {content}
       </div>
     </div>
