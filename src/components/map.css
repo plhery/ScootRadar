@@ -765,9 +765,11 @@
   .map-compass[data-bearing='0'] { display: none; }
 }
 
-/* A phone on its side has no room for zoom buttons beside the search bar and the dock. */
+/* A phone on its side has no room for zoom buttons beside the search bar and the dock, and a window zoomed to
+   200 % none for the compass above the button of the reader's place: there it is beside it. */
 @media (max-width: 899px) and (max-height: 519px) {
   .map-zoom-controls { display: none; }
+  .map-navigation { right: 76px; top: calc(var(--sat) + 79px + var(--notices-h, 0px)); }
 }
 
 @media (min-width: 900px) {

@@ -3760,6 +3760,30 @@ test.describe('on a small phone, or one held on its side', () => {
     await expect(nearMe).toHaveText('In meiner Nähe');
   });
 
+  test('a window zoomed to 200 % keeps the compass and Near me clear of each other, with a card open and without', async ({ page }) => {
+    // A laptop's window of 1280 by 800, as the page sees it at 200 %.
+    await page.setViewportSize({ width: 640, height: 400 });
+    await page.goto('/map?origin=47.3769,8.5417');
+    await expect(page.locator('.scooter-marker')).toHaveCount(3);
+    const coarse = await page.evaluate(() => matchMedia('(pointer: coarse)').matches);
+    // A touch screen has a compass only while the map is turned.
+    if (coarse) await rotateWithTwoFingers(page);
+    const compass = page.locator('.map-compass');
+    const nearMe = page.locator('.fab-stack button');
+    await expect(compass).toBeVisible();
+    await expect(nearMe).toBeVisible();
+    const apart = async () => !overlap((await compass.boundingBox())!, (await nearMe.boundingBox())!)
+      && !overlap((await compass.boundingBox())!, (await page.locator('.search-island').boundingBox())!)
+      && !overlap((await compass.boundingBox())!, (await page.locator('.sheet').boundingBox())!);
+    await expect.poll(apart).toBe(true);
+
+    await page.locator('.scooter-marker-wrap').first().press('Enter');
+    await expect(page.locator('.sheet .dock-card')).toBeVisible();
+    // Once the card has come up, and the button with it: just under the search bar, where the compass was.
+    await expect.poll(async () => (await nearMe.boundingBox())!.y).toBeLessThan(100);
+    await expect.poll(apart).toBe(true);
+  });
+
   test('a narrow phone keeps the two buttons of a card on one line each, and the search field is 44 px high', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 568 });
     await page.goto('/map?origin=47.3769,8.5417');
