@@ -1334,6 +1334,11 @@ taps by new brand" (Feature use, panel 4).
   electric cargo bikes, at 372 stations, read from the city's open data (dl-de/by-2-0, src/lib/stadtradStations.ts), one
   request every two minutes at most, as the city itself reads the share's system every five. The city gives no empty docks,
   so its stations show none. A station whose count hasn't moved for a week is grey. Open in opens the app's store page.
+  The city's copy stops now and then while its API goes on answering with the last counts: from 24 November 2026 02:42
+  UTC for 9 hours, 30 November 22:10 for 38, 3 December 17:38 for 115, 15 December 14:02 for 18, and from 24 December
+  02:31, the first night on the map. The bikes then leave the map after 15 minutes and it says StadtRAD gives no data. A
+  quiet night is not such a stop: between 01:00 and 06:00 in Hamburg the counts may stand still for an hour (45 minutes at
+  most in 33 nights).
 - **carvelo** (`carvelo_ch_switzerland`, its Swiss towns asked for 1,027 times that week): electric cargo bikes kept by a
   host, a shop or a hotel, 246 of its 299 stations, in 30 towns the map has already; Lausanne (18 stations, 6 visits
   that week) and 35 stations in towns the map doesn't have wait for the rule of ten requests. 54 bikes to rent at 39

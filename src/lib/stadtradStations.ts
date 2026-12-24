@@ -8,9 +8,15 @@
 // One request lists them all: 428 counts of 373 stations, 250 kB of JSON (26 kB gzipped), on 23 December 2026, with
 // 3,812 bikes and 47 cargo bikes. A count is written when it changes, so an old one is mostly a station where nobody came
 // or went; five with bikes had not moved for four months or more, a festival's and a closed station's among them, and are
-// left out by STADTRAD_STATION_DAYS. The counts together moved every five minutes through the night of 22 December, so
-// the latest one is the time of the whole.
+// left out by STADTRAD_STATION_DAYS. The counts together move every five minutes, but for some quiet nights, so the
+// latest one is the time of the whole (stadtradTime).
+//
+// The city's copy stops altogether now and then, while its API goes on answering with the last counts: five times in the
+// six weeks to 24 December 2026, the first four for 9 hours to nearly 5 days, each until a working day between 08:00 and
+// 13:00 UTC. The bikes then leave the map, as nobody has newer counts without DB's key, and Sentry hears of it only
+// once it outlasts them all (STALL_REPORT_DELAYS_MS in server/feedStateLog.ts).
 
+import { localClock } from './rentalCurfews';
 import type { GbfsVehicleType } from './scooterTypes';
 import { sourceShapeError, watchSourceShape } from './sourceShape';
 
@@ -61,11 +67,25 @@ const latest = ({ Observations }: Datastream): { count: number; time: number } |
   return typeof count === 'number' && Number.isInteger(count) && count >= 0 && Number.isFinite(time) ? { count, time } : undefined;
 };
 
-/** When a count last moved, at any station, as GBFS's last_updated, in seconds. */
-export function stadtradTime(value: unknown): { last_updated?: number } {
+/**
+ * How long the counts may stand still at night, in minutes of Hamburg's day, and still be taken for now's: nobody came or
+ * went. In nine of the 33 nights of 13 November to 23 December 2026 that have counts, they stood still for over 15 minutes,
+ * always between 01:45 and 05:35 and for 45 at most: the bikes would have left the map each time. By day they move every
+ * five minutes.
+ */
+const QUIET_NIGHT = { from: 60, until: 360, stillMinutes: 60 } as const;
+
+/**
+ * The time of the whole, as GBFS's last_updated, in seconds: when a count last moved, at any station, or `now` in a quiet
+ * night (QUIET_NIGHT).
+ */
+export function stadtradTime(value: unknown, now = Date.now()): { last_updated?: number } {
   let last = -Infinity;
   for (const stream of datastreams(value)) last = Math.max(last, latest(stream)?.time ?? -Infinity);
-  return Number.isFinite(last) ? { last_updated: Math.floor(last / 1000) } : {};
+  if (!Number.isFinite(last)) return {};
+  const { minutes } = localClock(now, 'Europe/Berlin');
+  const quiet = minutes >= QUIET_NIGHT.from && minutes < QUIET_NIGHT.until && now - last <= QUIET_NIGHT.stillMinutes * 60_000;
+  return { last_updated: Math.floor((quiet ? Math.max(last, now) : last) / 1000) };
 }
 
 /**

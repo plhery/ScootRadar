@@ -33,6 +33,21 @@ describe('Hamburg\'s StadtRAD stations', () => {
     expect(status.data.stations.find(station => station.station_id === '14')).toMatchObject({ is_renting: true, num_bikes_available: 3 });
   });
 
+  it('are as of now in a quiet night, for an hour after the last count to move, and by day as of that count', () => {
+    const at = (time: string) => Date.parse(time) / 1000;
+    // Hamburg's 02:31 and 02:32, an hour after the last one.
+    expect(stadtradTime(fixture, MOVED + 60 * 60_000)).toEqual({ last_updated: at('2026-12-23T01:31:02Z') });
+    expect(stadtradTime(fixture, MOVED + 61 * 60_000)).toEqual({ last_updated: at('2026-12-23T00:31:02Z') });
+    // Before one in the morning, and from six on.
+    const moved = (time: string) => ({ value: fixture.value.map(stream => ({ ...stream, Observations: [{ result: 3, phenomenonTime: time }] })) });
+    expect(stadtradTime(moved('2026-12-22T23:30:00Z'), Date.parse('2026-12-22T23:59:00Z'))).toEqual({ last_updated: at('2026-12-22T23:30:00Z') });
+    expect(stadtradTime(moved('2026-12-23T04:30:00Z'), Date.parse('2026-12-23T04:59:00Z'))).toEqual({ last_updated: at('2026-12-23T04:59:00Z') });
+    expect(stadtradTime(moved('2026-12-23T04:30:00Z'), Date.parse('2026-12-23T05:00:00Z'))).toEqual({ last_updated: at('2026-12-23T04:30:00Z') });
+    // An hour earlier in UTC in summer.
+    expect(stadtradTime(moved('2027-07-01T03:30:00Z'), Date.parse('2027-07-01T03:59:00Z'))).toEqual({ last_updated: at('2027-07-01T03:59:00Z') });
+    expect(stadtradTime(moved('2027-07-01T03:30:00Z'), Date.parse('2027-07-01T04:00:00Z'))).toEqual({ last_updated: at('2027-07-01T03:30:00Z') });
+  });
+
   it('are one list of counts by station, read whole, and any other shape is counted', () => {
     const before = shapeErrors();
     expect(() => validateStadtradStations(fixture)).not.toThrow();
@@ -66,10 +81,10 @@ describe('StadtRAD Hamburg', () => {
   });
   afterEach(() => { upstreamJsonCache.clear(); vi.useRealTimers(); vi.unstubAllGlobals(); });
 
-  it('is collected in one request, a bike at its station for each counted, cargo bikes as such, as of the last count', async () => {
+  it('is collected in one request, a bike at its station for each counted, cargo bikes as such', async () => {
     const collected = await bikeCollectableFeed(hamburg).collect();
     expect(fetch).toHaveBeenCalledTimes(1);
-    expect(collected.observedAt).toBe(MOVED);
+    expect(collected.observedAt).toBe(MOVED + 60_000);
     const at = (id: string) => collected.vehicles.filter(vehicle => vehicle.station_id === `stadtrad_de_hamburg:${id}`);
     // Dammtor's 12 have no place, and Dockville's is not to rent.
     expect(collected.vehicles).toHaveLength(12 + 3 + 11 + 8 + 12);
@@ -78,8 +93,16 @@ describe('StadtRAD Hamburg', () => {
     expect(collected.stations?.map(station => [station.id, station.renting])).toContainEqual(['stadtrad_de_hamburg:16212', false]);
   });
 
-  it('fails, rather than show old bikes, when no count has moved for over 15 minutes', async () => {
-    vi.setSystemTime(MOVED + 16 * 60_000);
-    await expect(bikeCollectableFeed(hamburg).collect()).rejects.toThrow();
+  it('fails, rather than show old bikes, when no count has moved for over an hour at night or 15 minutes by day', async () => {
+    vi.setSystemTime(MOVED + 45 * 60_000);
+    expect((await bikeCollectableFeed(hamburg).collect()).vehicles).toHaveLength(46);
+    upstreamJsonCache.clear();
+    vi.setSystemTime(MOVED + 61 * 60_000);
+    await expect(bikeCollectableFeed(hamburg).collect()).rejects.toThrow('Status timestamp is missing or out of date');
+    // The same counts at noon.
+    answer = { value: fixture.value.map(stream => ({ ...stream, Observations: [{ result: 3, phenomenonTime: '2026-12-23T11:00:00Z' }] })) };
+    upstreamJsonCache.clear();
+    vi.setSystemTime(Date.parse('2026-12-23T11:16:00Z'));
+    await expect(bikeCollectableFeed(hamburg).collect()).rejects.toThrow('Status timestamp is missing or out of date');
   });
 });

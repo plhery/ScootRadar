@@ -1262,7 +1262,10 @@ Tracing is off, and no trace headers go to the operators' feeds.
   answers it with an empty document (`UpstreamEmptyDocumentError`) or one refused for its time:
   it served its station documents empty, HTTP 200 with Content-Length 0, from about 03:55 UTC on
   3 December 2026, the day the feed went on, with one whole copy at 04:59, and Sentry heard of
-  its expiries at 04:24 and 05:14 (SCOOTRADAR-CACHE-6P); two days for Lime's Zürich, Basel and
+  its expiries at 04:24 and 05:14 (SCOOTRADAR-CACHE-6P); five days for StadtRAD Hamburg while the
+  city's open data still answers with the last counts: its copy of them stopped five times in the
+  six weeks to 24 December 2026, the first four for 9, 38, 115 and 18 hours, each until a working
+  day (SCOOTRADAR-CACHE-77), and nobody else gives them without a key; two days for Lime's Zürich, Basel and
   Uster feeds while sharedmobility.ch still answers them: they stop all the time, some 190 times
   each from 8 to 23 December 2026, most for 4 minutes and once for 24 hours, and come back by
   themselves (SCOOTRADAR-CACHE-6D, 77 events in 14 days with a wait of an hour), while Lime's

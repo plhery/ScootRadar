@@ -455,6 +455,17 @@ it('tells Sentry of NRW.Mobidrom\'s stalls only once they outlast any seen, and 
   expect(delay({ message: timestamp, statusAgeSeconds: 1699 }, { id: 'national:voiscooters.com' }, 'api.sharedmobility.ch')).toBe(15);
 });
 
+it('tells Sentry of a stop of Hamburg\'s open data only after 5 days, longer than any seen, and of what may be ours as usual', () => {
+  const stadtrad = feed({ id: 'germany:stadtrad_de_hamburg', source: 'germany', failed: true });
+  const delay = (failure: FeedFailure) => expiredReportDelay(stadtrad, 0, stalledAt(stadtrad, 'iot.hamburg.de', failure), failure) / 60_000;
+  // The API answers with the last counts, two hours old, as on 24 December 2026, or fails.
+  expect([delay({ message: 'Status timestamp is missing or out of date', statusAgeSeconds: 8273 }),
+    delay({ message: 'GBFS request failed with HTTP 503', httpStatus: 503 })]).toEqual([7200, 7200]);
+  // Refused, no answer, or a list we can't read.
+  expect([delay({ message: 'GBFS request failed with HTTP 403', httpStatus: 403 }), delay({ message: 'fetch failed' }),
+    delay({ message: 'no station has a place, a count and its time' })]).toEqual([5, 5, 5]);
+});
+
 it('tells Sentry of openOV\'s empty documents only after 3 hours, as on 3 December 2026, and of what may be ours as usual', () => {
   const ovFiets = feed({ id: 'netherlands:ns_ov_fiets', source: 'netherlands', failed: true });
   const delay = (failure: FeedFailure | undefined, host = 'gbfs.openov.nl') =>

@@ -157,6 +157,13 @@ const STALL_REPORT_DELAYS_MS: Readonly<Record<string, number>> = {
    * 05:14, and Sentry heard of each (SCOOTRADAR-CACHE-6P). The map says OV-fiets is not sharing data either way.
    */
   'gbfs.openov.nl': 3 * 3600_000,
+  /**
+   * Hamburg's open data, the only source of StadtRAD's counts without a key, whose copy of them stops while its API goes
+   * on answering: from 24 November 2026 02:42 UTC for 9 hours, from 30 November 22:10 for 38, from 3 December 17:38 for 115,
+   * from 15 December 14:02 for 18, and from 24 December 02:31, the feed's first night on the map (SCOOTRADAR-CACHE-77).
+   * The city restarts it on a working day. The map says StadtRAD gives no data meanwhile.
+   */
+  'iot.hamburg.de': 5 * 24 * 3600_000,
 };
 
 /**
