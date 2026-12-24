@@ -1,4 +1,5 @@
 import { createHmac, randomBytes } from 'node:crypto';
+import { feedFields } from '../src/lib/feedFields';
 import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
 import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterFeeds';
 import { systemServesPoint } from '../src/lib/townOutlines';
@@ -79,6 +80,7 @@ function data(payload: unknown): Record<string, unknown> {
  * TEMPORARILY_UNAVAILABLE in its app. A zone it lists no such service in fails the read.
  */
 export function parseSkyssService(payload: unknown, zone: string): string {
+  feedFields.noteReply('skyss/services', payload);
   const groups = data(payload).mobilityServices_v2;
   if (!Array.isArray(groups) || groups.length > 100) throw new Error('Invalid Skyss services');
   const services = groups.flatMap(group => {
@@ -98,6 +100,7 @@ export function parseSkyssService(payload: unknown, zone: string): string {
  * 33 to 93% charge.
  */
 export function parseSkyssView(payload: unknown, box: MapBounds): SkyssView {
+  feedFields.noteReply('skyss/vehicles', payload);
   const rows = data(payload).nearbyVehicles_v4;
   if (!Array.isArray(rows) || rows.length > 5_000) throw new Error('Invalid Skyss map response');
   const scooters: SkyssScooter[] = [];

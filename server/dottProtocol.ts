@@ -1,3 +1,4 @@
+import { feedFields } from '../src/lib/feedFields';
 import type { MapBounds } from '../src/lib/types';
 
 // The signed-out Android 2.252.0 map protocol: ridedott.rider.v1.Vehicles.
@@ -81,12 +82,20 @@ function numberField(all: Field[], number: number, wire = 0) {
   return typeof field?.value === 'number' ? field.value : undefined;
 }
 
+/** The fields of a message as feedFields lists them: "field6" of the sixth, whether it holds anything, and those of the messages in `within`. */
+function shape(all: Field[], within: Record<number, Field[]> = {}): Record<string, unknown> {
+  return Object.fromEntries(all.map(({ number, value }) => [`field${number}`,
+    within[number] ? shape(within[number]) : typeof value === 'number' ? value : value.length ? 'bytes' : '']));
+}
+
 export interface DottMapVehicle { id: string; region: string; type: number; lat: number; lng: number }
 export class DottVehicleStream {
   private pending = Buffer.alloc(0);
   private received = 0;
   readonly vehicles = new Map<string, DottMapVehicle>();
   synced = false;
+  /** What some of its vehicles hold, for feedFields. */
+  private readonly shapes: unknown[] = [];
 
   push(chunk: Buffer) {
     this.received += chunk.length;
@@ -108,12 +117,15 @@ export class DottVehicleStream {
       if (modification.number === 3) {
         const status = numberField(nested(modification), 1);
         if (status === 2) this.vehicles.clear(); // SYNCHRONIZING starts a new snapshot.
-        if (status === 1) this.synced = true; // SYNCHRONIZED is the only success boundary.
+        if (status === 1) { // SYNCHRONIZED is the only success boundary.
+          this.synced = true;
+          feedFields.noteReply('dott/vehicles', { changes: this.shapes });
+        }
       } else if (modification.number === 2) {
         const id = stringField(nested(modification), 1);
         if (id) this.vehicles.delete(id);
       } else if (modification.number === 1) {
-        const vehicle = nested(modification).find(field => field.number === 1);
+        const change = nested(modification), vehicle = change.find(field => field.number === 1);
         if (!vehicle) throw new Error('Dott change has no vehicle');
         const all = nested(vehicle), id = stringField(all, 1), region = stringField(all, 5), type = numberField(all, 3);
         const location = all.find(field => field.number === 2);
@@ -123,6 +135,7 @@ export class DottVehicleStream {
         if (!id || !region || type === undefined || !location || !Number.isFinite(lat) || !Number.isFinite(lng) ||
           Math.abs(lat) > 90 || Math.abs(lng) > 180) throw new Error('Invalid Dott vehicle');
         this.vehicles.set(id, { id, region, type, lat, lng });
+        if (this.shapes.length < 200) this.shapes.push({ ...shape(change), field1: shape(all, { 2: coordinates }) });
       }
     }
   }

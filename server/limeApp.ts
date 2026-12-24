@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { request } from 'node:https';
 import { dirname, join, resolve } from 'node:path';
+import { feedFields } from '../src/lib/feedFields';
 import { boundsContainPoint, haversineM, polygonContainsPoint } from '../src/lib/geo';
 import { daytimeSweeps } from './appMapCadence';
 import type { CollectionView } from './feedScheduler';
@@ -378,6 +379,7 @@ export interface LimeScooter { id: string; lat: number; lng: number; battery: nu
  */
 const LIME_KINDS: Record<string, 'scooter' | BikeType> = { scooter: 'scooter', electric: 'ebike', bike: 'ebike', manual: 'bike' };
 export function parseLimePins(payload: unknown): { count: number; vehicles: LimeScooter[] } {
+  feedFields.noteReply('lime/vehicles', payload);
   const attributes = object(object(object(payload)?.data)?.attributes);
   if (attributes?.current_level !== 'block') throw new Error('Lime returned a clustered map');
   const pins = attributes.bike_pins;

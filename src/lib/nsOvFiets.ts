@@ -19,6 +19,7 @@
 // location is NS having no data, and fails, so that the map says OV-fiets isn't sharing data, never that every station
 // is empty.
 
+import { feedFields } from './feedFields';
 import { sourceShapeError, watchSourceShape } from './sourceShape';
 import { SERVICE_USER_AGENT } from './serviceIdentity';
 
@@ -206,6 +207,7 @@ export class NsOvFietsClient {
     let data: unknown;
     try { data = JSON.parse(text); } catch { throw new Error('NS returned invalid JSON'); }
     validateNsOvFiets(data);
+    feedFields.noteReply('ns/locations', data);
     return { ...nsOvFietsStations(data), readAt: this.now() };
   }
 }

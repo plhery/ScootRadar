@@ -1,3 +1,4 @@
+import { feedFields } from '../src/lib/feedFields';
 import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
 import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterFeeds';
 import { systemServesPoint } from '../src/lib/townOutlines';
@@ -47,6 +48,7 @@ async function jsonBody(response: Response, maxBytes: number): Promise<unknown> 
  * None at all fails the read rather than leave every town empty.
  */
 export function parseDartScooters(payload: unknown): DartScooter[] {
+  feedFields.noteReply('dart/vehicles', payload);
   const reply = object(payload);
   const vehicles = object(reply?.data)?.vehicle;
   if (reply?.result !== true || !Array.isArray(vehicles) || vehicles.length > 50_000) throw new Error('Invalid DART map response');

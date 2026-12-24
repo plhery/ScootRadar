@@ -1,4 +1,5 @@
 import areaCatalog from '../data/binbin-areas.json';
+import { feedFields } from '../src/lib/feedFields';
 import { boundsContainPoint, haversineM, polygonContainsPoint } from '../src/lib/geo';
 import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
 import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterFeeds';
@@ -41,6 +42,7 @@ const transient = (message: string) => Object.assign(new Error(message), { trans
  * A list of other types too would still hold every scooter nearer than its tenth vehicle.
  */
 export function parseBinbinReply(payload: unknown, lat: number, lng: number, radiusM: number): BinbinReply {
+  feedFields.noteReply('binbin/vehicles', payload);
   const envelope = object(payload);
   if (envelope?.status !== 'SUCCESS' || !Array.isArray(envelope.data)) throw new Error('Invalid BinBin map response');
   if (envelope.data.length > BINBIN_PAGE) throw new Error('BinBin map returned more than its page');

@@ -1,3 +1,4 @@
+import { feedFields } from './feedFields';
 import { boundsCenter, boundsIntersect, haversineM } from './geo';
 import type { MapBounds } from './types';
 import { SERVICE_USER_AGENT } from './serviceIdentity';
@@ -120,8 +121,11 @@ async function readAreaFile(url: string): Promise<unknown> {
   if (bytes[0] === 0x1f && bytes[1] === 0x8b) {
     bytes = await readBounded(new Blob([bytes as BlobPart]).stream().pipeThrough(new DecompressionStream('gzip')), MAX_JSON_BYTES);
   }
-  try { return JSON.parse(new TextDecoder().decode(bytes)); }
+  let areas: unknown;
+  try { areas = JSON.parse(new TextDecoder().decode(bytes)); }
   catch { throw new Error('GCOO\'s area file is not JSON'); }
+  feedFields.noteReply('gcoo/areas', areas);
+  return areas;
 }
 
 const files = new Map<string, { until: number; zones: Promise<Map<string, StoredZone[]>> }>();

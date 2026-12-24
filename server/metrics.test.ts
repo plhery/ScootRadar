@@ -403,6 +403,7 @@ it('judges feeds by their cadence and shows what the cadence costs', () => {
     limeAccountRequests: () => [{ account: 'primary', status: 4, metadata: 1, lent: 3, throttled: 2 }, { account: 'second', status: 0, metadata: 0, lent: 0, throttled: 0 }],
     limeAddressHeld: () => ({ requests: 7, ms: 12_345 }),
     ridemoviUnknownTypes: () => new Map([['E2', 3]]),
+    feedFieldsUnread: () => [{ reader: 'gbfs/vehicle_types', field: 'data.vehicle_types[].eco_label', hosts: 4 }],
     upstreamCache: () => ({ entries: 1_900, capacity: 2_322, evictions: 4 }),
   });
   metrics.recordCollectionStart('idle');
@@ -439,6 +440,7 @@ it('judges feeds by their cadence and shows what the cadence costs', () => {
   expect(sample(text, 'scootradar_lime_address_held_seconds_total')).toBe('12.345');
   // RideMovi's vehicles of a type the cache does not know, left off the map.
   expect(sample(text, 'scootradar_ridemovi_unknown_vehicles_total{type="E2"}')).toBe('3');
+  expect(sample(text, 'scootradar_feed_field_unread{reader="gbfs/vehicle_types",field="data.vehicle_types[].eco_label"}')).toBe('4');
   expect(sample(text, 'scootradar_upstream_cache_entries{kind="used"}')).toBe('1900');
   expect(sample(text, 'scootradar_upstream_cache_entries{kind="capacity"}')).toBe('2322');
   expect(sample(text, 'scootradar_upstream_cache_evictions_total')).toBe('4');

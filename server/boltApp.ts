@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
+import { feedFields } from '../src/lib/feedFields';
 import { boundsContainPoint } from '../src/lib/geo';
 import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
 import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterFeeds';
@@ -239,6 +240,7 @@ function boltAnswer(body: Record<string, unknown> | undefined, categories: unkno
  * or range for either; a bike's battery is its charge, as a scooter's, and a pedal bike has none.
  */
 export function parseBoltVehicles(payload: unknown, system: RegionalScooterSystem): BoltScooter[] {
+  feedFields.noteReply('bolt/vehicles', payload);
   const body = object(payload);
   const categories = object(body?.data)?.categories;
   if (body?.code !== 0 || !Array.isArray(categories) || categories.length > 256) {

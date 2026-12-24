@@ -185,6 +185,8 @@ export class UpstreamJsonCache {
    * kept for a minute or less, `metadata` for longer.
    */
   readonly requests = { status: 0, metadata: 0 };
+  /** Told of each document as it was fetched and found valid: the cache lists the fields it holds (feedFields.ts). */
+  onDocument?: (url: string, document: unknown) => void;
   /** Documents dropped to make room while they could still be served. */
   evictions = 0;
 
@@ -347,6 +349,7 @@ export class UpstreamJsonCache {
         }
       }
       options.validate?.(data);
+      this.onDocument?.(url, data);
       const completedAt = this.now();
       entry.fetchedAt = completedAt;
       const status = documentKind(options) === 'status';

@@ -2,6 +2,7 @@ import { RydeBroker } from './rydeBridge';
 import { RydeWatchedViews } from './rydeWatchedViews';
 import { loadRydeRuntimeConfig, withRydeAppCollectors, type RydeArea } from './rydeApp';
 import rydeAreas from '../data/ryde-bridge-areas.json';
+import knownFeedFields from '../data/feed-fields.json';
 import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { discoverCollectableFeeds, independentCollectableFeeds, listedNationalFeeds, planRefreshCounts,
@@ -28,6 +29,7 @@ import { createFeedStateLog, expiredBeside, expiredReportDelay, feedState, resto
 import { createSnapshotMetrics } from './metrics';
 import { createVisitorLedger } from './visitorLedger';
 import { townAt } from '../src/lib/catalogCoverage';
+import { feedFields } from '../src/lib/feedFields';
 import { sourceShapeErrors } from '../src/lib/sourceShape';
 import { createPublicVehicleIds, readPublicVehicleIds, writePublicVehicleIds } from './publicVehicleIds';
 import { discoverOnceMore, registerFeedDefinitions } from './feedDefinitions';
@@ -121,6 +123,8 @@ upstreamJsonCache.paceHost('api.ridecheck.app', 1200);
 for (const host of new Set(REGIONAL_SCOOTER_SYSTEMS.map(system => new URL(system.discoveryUrl).hostname))) {
   if (host.endsWith('.rideatom.com')) upstreamJsonCache.paceHost(host, 500);
 }
+feedFields.know(knownFeedFields);
+upstreamJsonCache.onDocument = (url, document) => feedFields.noteDocument(url, document);
 // Bird's, Spin's and Bolt's vehicles are not kept, nor served stale, past their licences' 15 minutes.
 for (const [host, capMs] of RETENTION_CAPS_MS) upstreamJsonCache.capHost(host, capMs);
 // Where the snapshot was saved as one file until December 2026: the folder that replaced it, and the
@@ -154,6 +158,11 @@ const limePlansPath = join(dirname(snapshotPath), 'lime-plans.json');
 // (visitorLedger.ts), saved beside the snapshot with it and restored after a restart: a deploy gives no network its
 // 1,500 a day and 300 an hour again, but for the requests made after the old cache's last save.
 const visitorCountsPath = join(dirname(snapshotPath), 'visitor-counts.json');
+// What the operators' replies hold, field by field (src/lib/feedFields.ts), for whoever completes data/feed-fields.json:
+// written each hour and on shutdown, and read back by nobody but them.
+const feedFieldsPath = join(dirname(snapshotPath), 'feed-fields.json');
+const FIELDS_SAVE_EVERY_MS = 60 * 60_000;
+let fieldsSavedAt = Date.now();
 // The snapshot is saved a feed to a file, the feeds that changed (snapshotFile.ts), at most once a
 // minute and on shutdown: a restart loses at most a minute of collections, which it makes again. Saved
 // whole every five seconds, 150,000 vehicles took 0.6 s of every five, and 300,000 a gigabyte of memory
@@ -272,7 +281,7 @@ const metrics = createSnapshotMetrics(process.env.SOURCE_COMMIT, { cadence, visi
       boltMapRequests.metadata + birdMapRequests.metadata + jetRiderMapRequests.metadata,
   }),
   planRefreshes: () => planRefreshCounts,
-  limeAccountRequests, limeAddressHeld, limeParentReads: () => limeParentReads, ridemoviUnknownTypes: () => ridemoviUnknownTypes, sourceShapeErrors, whooshRideAreaOvershoots,
+  limeAccountRequests, limeAddressHeld, limeParentReads: () => limeParentReads, ridemoviUnknownTypes: () => ridemoviUnknownTypes, sourceShapeErrors, feedFieldsUnread: () => feedFields.unread(), whooshRideAreaOvershoots,
   upstreamCache: () => ({ entries: upstreamJsonCache.size, capacity: upstreamJsonCache.capacity,
     evictions: upstreamJsonCache.evictions }) });
 const server = createSnapshotServer({ rydeBridge, rydeViews, snapshot: () => snapshot,
@@ -630,6 +639,16 @@ async function persist(final = false) {
     } catch (error) {
       console.error('Lime plan persistence failed', error);
       reportError('persist:lime-plans', error);
+    }
+    if (final || now - fieldsSavedAt >= FIELDS_SAVE_EVERY_MS) {
+      fieldsSavedAt = now;
+      try {
+        await saveAtomically(feedFieldsPath, temporaryDirectory, 'feed-fields',
+          path => writeFile(path, `${JSON.stringify({ savedAt: now, unread: feedFields.unread(), fields: feedFields.table() })}\n`));
+      } catch (error) {
+        console.error('Feed field persistence failed', error);
+        reportError('persist:feed-fields', error);
+      }
     }
   })();
   try { await persisting; } finally { persisting = undefined; }

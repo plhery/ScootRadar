@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { POLYGON_TO_CELLS_FLAGS, polygonToCellsExperimental } from 'h3-js';
+import { feedFields } from '../src/lib/feedFields';
 import { boundsContainPoint } from '../src/lib/geo';
 import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
 import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterFeeds';
@@ -235,6 +236,7 @@ function invalidBeamField(v: Record<string, unknown>) {
  * scooter used to fail its whole region's collection. Such a bike is left out alone, and counts for nothing.
  */
 export function parseBeamVehicles(payload: unknown, system: RegionalScooterSystem, malformed: string[] = []): BeamScooter[] {
+  feedFields.noteReply('beam/vehicles', payload);
   if (!Array.isArray(payload) || payload.length > 30_000) throw new Error('Invalid Beam vehicle list');
   const vehicles = new Map<string, BeamScooter>();
   for (const entry of payload) {

@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
+import { feedFields } from '../src/lib/feedFields';
 import { boundsContainPoint } from '../src/lib/geo';
 import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
 import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterFeeds';
@@ -272,6 +273,7 @@ function atomKind(vehicle: Record<string, unknown>): 'scooter' | BikeType | unde
  * shares: one id space. A scooter that fails the checks fails the view; such a bike is left out.
  */
 export function parseAtomVehicles(payload: unknown): AtomView {
+  feedFields.noteReply('atom/vehicles', payload);
   const data = object(payload);
   if (!data || !Array.isArray(data.vehicles) || typeof data.currently_not_operating !== 'boolean' ||
     !Array.isArray(data.active_vehicle_ids) || !Array.isArray(data.hidden_vehicles)) throw new Error('Invalid ATOM map response');

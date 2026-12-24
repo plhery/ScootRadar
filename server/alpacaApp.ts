@@ -1,3 +1,4 @@
+import { feedFields } from '../src/lib/feedFields';
 import { boundsIntersection } from '../src/lib/geo';
 import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
 import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterFeeds';
@@ -86,6 +87,7 @@ function list(payload: unknown, field: string): unknown[] {
  * the cells would no longer fit the circle it reads.
  */
 export function parseAlpacaScooters(payload: unknown, lat: number, lng: number): AlpacaScooter[] {
+  feedFields.noteReply('alpaca/vehicles', payload);
   const scooters: AlpacaScooter[] = [];
   for (const entry of list(payload, 'ridableVehicles')) {
     const vehicle = object(entry);
@@ -108,6 +110,7 @@ export function parseAlpacaScooters(payload: unknown, lat: number, lng: number):
 
 /** The points of the map's clusters. None at all, for a whole country's fleet, fails the read rather than leave every town empty. */
 export function parseAlpacaClusters(payload: unknown): AlpacaPoint[] {
+  feedFields.noteReply('alpaca/clusters', payload);
   const clusters = list(payload, 'ridableVehicleClusters').map(entry => {
     const position = point(object(entry)?.coordinate);
     if (!position) throw new Error('Invalid Alpaca cluster');

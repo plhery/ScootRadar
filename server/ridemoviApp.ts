@@ -1,6 +1,7 @@
 import { open } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import areaCatalog from '../data/ridemovi-areas.json';
+import { feedFields } from '../src/lib/feedFields';
 import { boundsContainPoint, haversineM, polygonContainsPoint } from '../src/lib/geo';
 import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
 import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterFeeds';
@@ -87,6 +88,7 @@ export const RIDEMOVI_SHORT = 5;
  * Bochum's. Each counts towards what the reply vouches for; a town publishes those in its outline.
  */
 export function parseRidemoviReply(payload: unknown, lat: number, lng: number) {
+  feedFields.noteReply('ridemovi/vehicles', payload);
   const envelope = object(payload), data = object(envelope?.data), bikes = data?.nearbyBikes;
   // Hidden with an empty list is RideMovi's answer where no scooter is within its radius.
   const none = data?.showNearbyBikes === false && Array.isArray(bikes) && !bikes.length;

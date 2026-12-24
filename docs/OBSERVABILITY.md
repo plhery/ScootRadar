@@ -333,6 +333,8 @@ those not from sharedmobility.ch (see [Empty feeds](#empty-feeds)):
   vehicle of an unknown type" at most once an hour for each; look the type up and add
   it ([RideMovi](ridemovi-app-map.md)). Until 30 November 2026 such a vehicle failed
   its town's whole sweep. Since 30 November 2026.
+- `scootradar_feed_field_unread{reader,field}`: how many hosts fill a field that no reader
+  of ours has decided on ("Fields nobody reads" below).
 - `scootradar_source_shape_errors_total{reader}`: answers of a docked share's own station
   list, where it has no GBFS feed we read or is read ahead of it, whose shape its reader
   does not know: its list gone, or a field renamed so that no station reads
@@ -893,6 +895,25 @@ It misses a slower fall, and may miss a Lime town's: when nobody looks at one, e
 its groups is read once in 72 hours, so the town falls in steps over three days. Lime's
 Milwaukee went from 2,788 on 9 December to 717 on the 24th and never by half in a day;
 Minneapolis and St. Paul had lost over half of theirs by the 11th, which it would have told.
+
+### Fields nobody reads
+
+An operator's reply may hold more than our reader takes from it, and gain a field any day.
+The cache therefore looks through the replies it reads anyway (src/lib/feedFields.ts): each
+public document again after twelve hours, each app map's reply every ten minutes, a sample
+of 200 entries of a long list. It keeps the names of the fields and how often they are
+filled, never a value, and asks no operator for anything.
+
+`data/feed-fields.json` says of each kind of reply what its reader uses (`read`) and what is
+left out, with the reason (`left`). In a path `[]` is a list, `*` any one name, as a language,
+and `.**` at the end all there is below. Public documents go by their GBFS name
+(`gbfs/vehicle_types`), whatever the version, those of a share with a format of its own by
+their host (`json/api.tfl.gov.uk`), and app maps by operator (`bolt/vehicles`). A field that
+is filled and in neither list is counted in `scootradar_feed_field_unread{reader,field}`, of
+an unknown object only the object; one that is 0 or false everywhere is not.
+
+The whole table, by host, is in `feed-fields.json` beside the snapshot, written every hour.
+A restart begins it again.
 
 ## Scraping
 

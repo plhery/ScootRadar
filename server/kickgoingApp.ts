@@ -1,3 +1,4 @@
+import { feedFields } from '../src/lib/feedFields';
 import { haversineM } from '../src/lib/geo';
 import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
 import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterFeeds';
@@ -57,6 +58,7 @@ async function jsonBody(response: Response, maxBytes: number): Promise<unknown> 
  * in practice none is.
  */
 export function parseKickgoingScooters(payload: unknown): KickgoingScooter[] {
+  feedFields.noteReply('kickgoing/vehicles', payload);
   const data = object(payload);
   // Another radius, or clusters, would leave parts of a cell unread.
   if (!Array.isArray(data?.kickscooters) || data.kickscooters.length > 50_000 || data.map_radius !== 1500 ||

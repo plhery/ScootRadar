@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
+import { feedFields } from '../src/lib/feedFields';
 import { boundsContainPoint, haversineM } from '../src/lib/geo';
 import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
 import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterFeeds';
@@ -207,6 +208,7 @@ function portOpen(port: Record<string, unknown>, now: number): boolean {
 }
 
 export function parseLuupPorts(payload: unknown, system: RegionalScooterSystem, now = Date.now()): Vehicle[] {
+  feedFields.noteReply('luup/ports', payload);
   if (!Array.isArray(payload) || payload.length > 50_000) throw new Error('Invalid LUUP port response');
   const ports = new Map<string, Vehicle[]>();
   for (const entry of payload) {

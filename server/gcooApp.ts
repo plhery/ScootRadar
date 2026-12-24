@@ -1,3 +1,4 @@
+import { feedFields } from '../src/lib/feedFields';
 import { boundsIntersect } from '../src/lib/geo';
 import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
 import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterFeeds';
@@ -57,6 +58,7 @@ async function jsonBody(response: Response, maxBytes: number): Promise<unknown> 
 
 /** The map's markers: idle scooters, and the clusters standing for vehicles a box too wide leaves out. */
 export function parseGcooMarkers(payload: unknown): GcooMarkers {
+  feedFields.noteReply('gcoo/markers', payload);
   const data = object(payload);
   const list = object(data?.response)?.list;
   if (data?.result_code !== 0 || !Array.isArray(list) || list.length > 50_000) throw new Error('Invalid GCOO map response');

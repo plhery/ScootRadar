@@ -61,6 +61,8 @@ interface MetricsSources {
   ridemoviUnknownTypes?: () => ReadonlyMap<string, number>;
   /** Answers of a docked share's own station list whose shape its reader does not know, by reader (src/lib/sourceShape.ts). */
   sourceShapeErrors?: () => ReadonlyMap<string, number>;
+  /** Fields of the replies that data/feed-fields.json doesn't know, by reader, and how many hosts fill each (src/lib/feedFields.ts). */
+  feedFieldsUnread?: () => { reader: string; field: string; hosts: number }[];
   /** How far each swept Whoosh feed's ride area reached past its reviewed coverage, in metres (whooshRideAreaOvershoots). */
   whooshRideAreaOvershoots?: () => ReadonlyMap<string, number>;
   /** Voi's NRW.Mobidrom feeds: whether each one's rider-map zone stands in now, its stops and their calls (nrwVoiFallback.ts). */
@@ -448,6 +450,11 @@ export function createSnapshotMetrics(version = 'local', sources: MetricsSources
         metric('scootradar_source_shape_errors_total', 'counter',
           'Answers of a docked share\'s own station list, where it has no GBFS feed we read (Malmö by bike\'s, Le Vélo par TBM\'s), whose shape its reader does not know, by reader: its owner changed it, and the reader needs looking at (src/lib/sourceShape.ts).',
           [...sources.sourceShapeErrors()].map(([reader, count]): [Labels, number] => [{ reader }, count]));
+      }
+      if (sources.feedFieldsUnread && !countersOnly) {
+        metric('scootradar_feed_field_unread', 'gauge',
+          'Hosts that fill a field no reader of ours has decided on, by reader and field, since the cache started: read it, or say in data/feed-fields.json why not (src/lib/feedFields.ts).',
+          sources.feedFieldsUnread().map(({ reader, field, hosts }): [Labels, number] => [{ reader, field }, hosts]));
       }
       if (sources.whooshRideAreaOvershoots && !countersOnly) {
         metric('scootradar_whoosh_ride_area_overshoot_meters', 'gauge',

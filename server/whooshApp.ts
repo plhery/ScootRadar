@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
+import { feedFields } from '../src/lib/feedFields';
 import { boundsContainPoint } from '../src/lib/geo';
 import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
 import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterFeeds';
@@ -69,6 +70,7 @@ const validBounds = (b: MapBounds) => [b.south, b.west, b.north, b.east].every(N
 
 /** LIMITED polygons are the holes in the app's out-of-ride-area mask, not its speed-limit areas. */
 export function parseWhooshRideAreas(payload: unknown): MapBounds[] {
+  feedFields.noteReply('whoosh/areas', payload);
   const areas = object(payload)?.areas;
   if (!Array.isArray(areas)) throw new Error('Invalid Whoosh ride areas');
   return areas.flatMap(entry => {
@@ -158,6 +160,7 @@ const BIKE_MODELS: Readonly<Record<string, BikeType | 'charged'>> = { NB_A200: '
  * scooter whose position fails the checks fails the reply; such a bike is left out.
  */
 export function parseWhooshVehicles(payload: unknown): WhooshScooter[] {
+  feedFields.noteReply('whoosh/vehicles', payload);
   const devices = object(payload)?.devices;
   if (!Array.isArray(devices)) throw new Error('Invalid Whoosh map response');
   const vehicles = new Map<string, WhooshScooter>();

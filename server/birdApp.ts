@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import areaCatalog from '../data/bird-app-areas.json';
+import { feedFields } from '../src/lib/feedFields';
 import { boundsContainPoint, haversineM, polygonContainsPoint } from '../src/lib/geo';
 import { serviceAreas, type RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
 import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterFeeds';
@@ -151,6 +152,7 @@ function cellId(value: unknown): boolean {
  * bicycles are kept, each with the battery and range the reply gives it; mopeds and captive vehicles are not.
  */
 export function parseBirdReply(payload: unknown, lat: number, lng: number, radiusM: number): BirdReply {
+  feedFields.noteReply('bird/vehicles', payload);
   const reply = object(payload);
   const birds = reply?.birds, cells = reply?.cell_ids;
   if (!Array.isArray(birds) || !Array.isArray(cells) || birds.length > BIRD_PAGE || cells.length > 4096) throw new BirdUntrustedMapError('shape');

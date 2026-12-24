@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
+import { feedFields } from '../src/lib/feedFields';
 import { boundsContainPoint } from '../src/lib/geo';
 import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
 import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterFeeds';
@@ -182,6 +183,7 @@ interface VoiScooter { id: string; lat: number; lng: number; battery: number | n
 const VOI_BIKE = /^e?[-_]?bike$/i;
 /** The scooters and e-bikes of a zone's map, once each. A bike its checks refuse, or of another zone, is left out, never failing the zone. */
 export function parseVoiVehicles(payload: unknown, zoneId: string): VoiScooter[] {
+  feedFields.noteReply('voi/vehicles', payload);
   const groups = object(object(payload)?.data)?.vehicle_groups;
   if (!Array.isArray(groups)) throw new Error('Invalid Voi map response');
   const vehicles = new Map<string, VoiScooter>();

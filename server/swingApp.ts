@@ -1,4 +1,5 @@
 import { createHmac } from 'node:crypto';
+import { feedFields } from '../src/lib/feedFields';
 import { boundsContainBounds } from '../src/lib/geo';
 import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
 import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterFeeds';
@@ -81,6 +82,7 @@ export function swingOneTimeCode(key: Buffer, now: number): string {
  * (VEHICLE=SCOOTER, selectedOnly) lists scooters alone, so in practice none is.
  */
 export function parseSwingScooters(payload: unknown, key: Buffer): { scooters: SwingScooter[]; read: MapBounds; throttleMs: number } {
+  feedFields.noteReply('swing/vehicles', payload);
   const data = object(payload);
   const meta = object(data?.meta), read = object(meta?.calcBounds);
   if (data?.__status !== 'OK' || !Array.isArray(data.vehicles) || data.vehicles.length > 100_000 || !read ||

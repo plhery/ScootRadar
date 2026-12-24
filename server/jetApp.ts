@@ -2,6 +2,7 @@ import { createHmac } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { get } from 'node:https';
 import { dirname, join } from 'node:path';
+import { feedFields } from '../src/lib/feedFields';
 import { boundsContainPoint } from '../src/lib/geo';
 import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
 import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterFeeds';
@@ -146,6 +147,7 @@ type JetScooter = Vehicle & { vehicle_id: string };
  * type stays out. A scooter that fails the checks refuses the answer, an e-bike is only left out itself.
  */
 export function parseJetVehicles(payload: unknown): JetScooter[] {
+  feedFields.noteReply('jet/vehicles', payload);
   const data = object(payload);
   if (!data || data.code !== undefined || data.error !== undefined || (data.transports !== undefined && !Array.isArray(data.transports)) ||
     (data.transport_clusters !== undefined && (!Array.isArray(data.transport_clusters) || data.transport_clusters.length)) ||

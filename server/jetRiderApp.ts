@@ -1,6 +1,7 @@
 import { createHmac, randomUUID } from 'node:crypto';
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
+import { feedFields } from '../src/lib/feedFields';
 import { boundsContainPoint, haversineM } from '../src/lib/geo';
 import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
 import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterFeeds';
@@ -322,6 +323,7 @@ function reply(payload: unknown) {
  * A bike whose record fails the checks is left out, where a scooter's fails the reply.
  */
 export function parseJetRiderVehicles(payload: unknown): { count: number; vehicles: JetScooter[]; parkings: JetRiderParking[]; parkingsComplete: boolean } {
+  feedFields.noteReply('jet-rider/vehicles', payload);
   const entries = object(reply(payload).entries);
   if (!entries || !Array.isArray(entries.transports) || !Array.isArray(entries.parkings)) throw new Error('Invalid JET rider map');
   const vehicles: JetScooter[] = [];
@@ -403,12 +405,14 @@ function transports(items: unknown[], parkingId?: string, unhireable?: Set<strin
 }
 
 export function parseJetRiderPolygon(payload: unknown, unhireable?: Set<string>): JetRiderTransport[] {
+  feedFields.noteReply('jet-rider/polygon', payload);
   const data = reply(payload);
   if (!Array.isArray(data.transports)) throw new Error('Invalid JET rider map');
   return transports(data.transports, undefined, unhireable);
 }
 
 export function parseJetRiderParking(payload: unknown, id: string, unhireable?: Set<string>): JetRiderTransport[] {
+  feedFields.noteReply('jet-rider/parking', payload);
   const parking = object(reply(payload).data);
   if (parking?.id !== id || !Array.isArray(parking.transports)) throw new Error('Invalid JET rider parking');
   return transports(parking.transports, id, unhireable);
@@ -423,6 +427,7 @@ const minorUnits = (value: unknown, maximum: number) => typeof value === 'number
  * in hundredths (value100). Its culture ("uz-UZ", "ka-GE") must be the country's, which gives the currency.
  */
 export function parseJetRiderRate(payload: unknown, country: string, model: string): RidePricing | undefined {
+  feedFields.noteReply('jet-rider/rate', payload);
   const data = reply(payload), rate = object(data.rate);
   if (!rate || !Array.isArray(rate.entries)) throw new Error('Invalid JET rider scooter');
   const currency = CURRENCIES[country];
