@@ -6,10 +6,13 @@ import { boundsContainPoint } from '../src/lib/geo';
 import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
 import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterFeeds';
 import { Pacer } from './sweeps';
+import { ValueCounts } from './valueCounts';
 
 const ORIGIN = 'https://api.voiapp.io';
 const RETRY_MS = 60_000;
 export const voiMapRequests = { status: 0, metadata: 0 };
+/** What a vehicle says of its lock, to see whether one of the states means it can't be rented (docs/voi-app-map.md). */
+const lockStates = new ValueCounts('voi_lock_states');
 interface Credentials { version: 1; authenticationToken: string; deviceId: string }
 interface Lease { value: string; expiresAt: number; deviceId: string }
 interface ClientOptions {
@@ -196,6 +199,7 @@ export function parseVoiVehicles(payload: unknown, zoneId: string): VoiScooter[]
       const bike = vehicle.category !== 'scooter';
       if (bike && !VOI_BIKE.test(vehicle.category)) continue;
       const location = object(vehicle.location);
+      lockStates.note(`${vehicle.locked} ${object(vehicle.lock)?.status}`);
       const valid = typeof vehicle.id === 'string' && vehicle.id !== '' && typeof location?.lat === 'number' &&
         typeof location.lng === 'number' && Number.isFinite(location.lat) && Number.isFinite(location.lng) &&
         Math.abs(location.lat) <= 90 && Math.abs(location.lng) <= 180;

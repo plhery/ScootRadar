@@ -316,11 +316,12 @@ export function countLuupPorts(payload: unknown, system: RegionalScooterSystem, 
   if (now - (counted.get(system.id) ?? -Infinity) < PORT_COUNT_EVERY_MS || !Array.isArray(payload)) return;
   counted.set(system.id, now);
   const ports = payload.map(object).filter(port => port && typeof port.cityId === 'string' && system.luupAppCities?.includes(port.cityId)) as Record<string, unknown>[];
-  const count = { ports: ports.length, spots, off: 0, closed: 0, hoursInWords: 0, full: 0, unsaid: 0 };
+  const count = { ports: ports.length, spots, off: 0, closed: 0, hoursInWords: 0, full: 0, unsaid: 0, scooters: 0, bikes: 0 };
   const takes: Record<string, { ports: number; scooter: number }> = {};
   for (const port of ports) {
     if (port.isAvailable !== true) count.off++;
     else if (!portOpen(port, now)) count.closed++;
+    else { count.scooters += Number(port.availableKickboardCount) || 0; count.bikes += Number(port.availableCycleCount) || 0; }
     if (hoursInWordsAlone(port)) count.hoursInWords++;
     if (port.returnableDeviceCount === 0) count.full++;
     if (typeof port.returnableDeviceCount !== 'number') count.unsaid++;

@@ -5,6 +5,7 @@ import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterF
 import { systemServesPoint } from '../src/lib/townOutlines';
 import type { MapBounds, Vehicle } from '../src/lib/types';
 import { Pacer, SweepProgress, nearestFirst } from './sweeps';
+import { ValueCounts } from './valueCounts';
 
 const ORIGIN = 'https://live.api.gbike-api.com/api/v1/locations/markers';
 const RETRY_MS = 60_000;
@@ -27,6 +28,8 @@ const MAX_REQUESTS = 600;
 // Shared between the towns of a collection round, never from one round to the next.
 const CACHE_MS = 50_000;
 export const gcooMapRequests = { status: 0 };
+/** The models of free vehicles that neither table lists, to see a new one the day it comes. */
+const modelsLeftOut = new ValueCounts('gcoo_models_left_out');
 const object = (value: unknown): Record<string, unknown> | undefined =>
   value !== null && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : undefined;
 
@@ -89,7 +92,8 @@ export function parseGcooMarkers(payload: unknown): GcooMarkers {
     }
     if (!Number.isSafeInteger(marker.id) || !Number.isSafeInteger(model.id)) throw new Error('Invalid GCOO marker');
     const bike = BICYCLE_MODELS.has(model.id as number);
-    if (!SCOOTER_MODELS.has(model.id as number) && !bike || marker.gcooter_status !== 'IDLE' || marker.is_activated !== true) continue;
+    if (marker.gcooter_status !== 'IDLE' || marker.is_activated !== true) continue;
+    if (!SCOOTER_MODELS.has(model.id as number) && !bike) { modelsLeftOut.note(`${model.id} ${model.name} ${model.type}`); continue; }
     const battery = typeof marker.battery === 'number' && Number.isInteger(marker.battery) &&
       marker.battery >= 0 && marker.battery <= 100 ? marker.battery : null;
     const distance = object(marker.movable_distance_info);
