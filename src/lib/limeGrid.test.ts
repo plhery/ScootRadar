@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { limeGridGroups, limeGridRuns, limeGridTiles, type LimeMapGrid } from './limeGrid';
+import { boundsAround, limeGridGroups, limeGridRuns, limeGridTiles, type LimeMapGrid } from './limeGrid';
 
 const grid = (cells: string): LimeMapGrid => ({ south: 0, west: 0, north: .025, east: .035, latStep: .01, lngStep: .01, cells });
 
@@ -57,4 +57,12 @@ it('splits Ryde grids into two-view refresh groups with individual coverage area
   expect(groups.map(g=>g.id)).toEqual(['ryde_app_test_000','ryde_app_test_001','ryde_app_test_002']);
   expect(groups.map(g=>g.rydeMapTiles.length)).toEqual([2,2,1]);
   expect(groups.every(g=>g.areas.length===g.rydeMapTiles.length && g.rydeAppArea==='test' && !('rydeMapGrid' in g))).toBe(true);
+});
+
+describe('the box around some', () => {
+  it('reaches as far as the farthest of them on each side', () => {
+    expect(boundsAround([{ south: 1, west: -3, north: 2, east: 4 }])).toEqual({ south: 1, west: -3, north: 2, east: 4 });
+    expect(boundsAround([{ south: 1, west: -3, north: 2, east: 4 }, { south: -5, west: 0, north: 1, east: 1 }, { south: 0, west: -1, north: 9, east: 7 }]))
+      .toEqual({ south: -5, west: -3, north: 9, east: 7 });
+  });
 });

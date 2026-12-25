@@ -23,14 +23,16 @@ function limeGridRuns(indexes) {
 function limeGridTiles(grid) {
   if (!grid.cells) return [];
   const columns = columnsOf(grid);
-  return grid.cells.split(",").flatMap((run) => {
+  const tiles = [];
+  for (const run of grid.cells.split(",")) {
     const [first, last = first] = run.split("-").map(Number);
     if (!Number.isInteger(first) || !Number.isInteger(last) || last < first) throw new Error(`Invalid Lime grid cells ${run}`);
-    return Array.from({ length: last - first + 1 }, (_, i) => {
-      const cell = limeGridCell(grid, Math.floor((first + i) / columns), (first + i) % columns);
-      return { south: round(cell.south), north: round(cell.north), west: round(cell.west), east: round(cell.east) };
-    });
-  });
+    for (let index = first; index <= last; index++) {
+      const cell = limeGridCell(grid, Math.floor(index / columns), index % columns);
+      tiles.push({ south: round(cell.south), north: round(cell.north), west: round(cell.west), east: round(cell.east) });
+    }
+  }
+  return tiles;
 }
 function overlap(a, b) {
   const box = {
@@ -41,34 +43,37 @@ function overlap(a, b) {
   };
   return box.south < box.north && box.west < box.east ? box : null;
 }
+function boundsAround(boxes) {
+  let { south, north, west, east } = boxes[0];
+  for (const box of boxes) {
+    if (box.south < south) south = box.south;
+    if (box.north > north) north = box.north;
+    if (box.west < west) west = box.west;
+    if (box.east > east) east = box.east;
+  }
+  return { south, north, west, east };
+}
 function limeGridGroups(system) {
   const { limeMapGrid: grid, towns = [], ...market } = system;
   if (!grid) return [system];
   const tiles = limeGridTiles(grid);
   const groups = [];
+  const place = { city: market.city, center: market.center, ...market.aliases?.length ? { aliases: market.aliases } : {} };
   for (let i = 0; i < tiles.length; i += LIME_TILE_GROUP_SIZE) {
     const group = tiles.slice(i, i + LIME_TILE_GROUP_SIZE);
+    const areas = [];
+    for (const bounds of group) {
+      areas.push({ ...place, bounds });
+      for (const town of towns) {
+        const met = overlap(bounds, town.bounds);
+        if (met) areas.push({ city: town.city, ...town.region ? { region: town.region } : {}, center: town.center, bounds: met });
+      }
+    }
     groups.push({
       ...market,
       id: `${market.id}_${String(i / LIME_TILE_GROUP_SIZE).padStart(3, "0")}`,
-      bounds: {
-        south: Math.min(...group.map((b) => b.south)),
-        north: Math.max(...group.map((b) => b.north)),
-        west: Math.min(...group.map((b) => b.west)),
-        east: Math.max(...group.map((b) => b.east))
-      },
-      areas: group.flatMap((bounds) => [
-        {
-          city: market.city,
-          center: market.center,
-          ...market.aliases?.length ? { aliases: market.aliases } : {},
-          bounds
-        },
-        ...towns.flatMap((town) => {
-          const met = overlap(bounds, town.bounds);
-          return met ? [{ city: town.city, ...town.region ? { region: town.region } : {}, center: town.center, bounds: met }] : [];
-        })
-      ]),
+      bounds: boundsAround(group),
+      areas,
       limeMapTiles: group
     });
   }
@@ -83,7 +88,7 @@ function rydeGridGroups(system) {
     groups.push({
       ...market,
       id: `${market.id}_${String(i / 2).padStart(3, "0")}`,
-      bounds: { south: Math.min(...group.map((b) => b.south)), north: Math.max(...group.map((b) => b.north)), west: Math.min(...group.map((b) => b.west)), east: Math.max(...group.map((b) => b.east)) },
+      bounds: boundsAround(group),
       areas: group.map((bounds) => ({ city: market.city, center: market.center, bounds })),
       rydeMapTiles: group
     });
@@ -92,6 +97,7 @@ function rydeGridGroups(system) {
 }
 export {
   LIME_TILE_GROUP_SIZE,
+  boundsAround,
   limeGridCell,
   limeGridGroups,
   limeGridRuns,

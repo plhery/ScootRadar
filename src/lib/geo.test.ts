@@ -4,7 +4,6 @@ import {
   boundsContainBounds,
   boundsContainPoint,
   boundsIntersect,
-  boundsAround,
   boundsIntersection,
   clipRingToDisc,
   crossesDateLine,
@@ -99,14 +98,6 @@ describe('the box of a view', () => {
 
   it('keeps latitudes on the globe', () => {
     expect(viewBounds(-95, 0, 95, 10)).toEqual({ south: -90, west: 0, north: 90, east: 10 });
-  });
-});
-
-describe('the box around some', () => {
-  it('reaches as far as the farthest of them on each side', () => {
-    expect(boundsAround([{ south: 1, west: -3, north: 2, east: 4 }])).toEqual({ south: 1, west: -3, north: 2, east: 4 });
-    expect(boundsAround([{ south: 1, west: -3, north: 2, east: 4 }, { south: -5, west: 0, north: 1, east: 1 }, { south: 0, west: -1, north: 9, east: 7 }]))
-      .toEqual({ south: -5, west: -3, north: 9, east: 7 });
   });
 });
 

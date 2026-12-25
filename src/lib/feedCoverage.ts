@@ -1,4 +1,5 @@
-import { boundsAround, boundsIntersect } from '@/lib/geo';
+import { boundsIntersect } from '@/lib/geo';
+import { boundsAround } from '@/lib/limeGrid';
 import type { MapBounds } from '@/lib/types';
 import { REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_SYSTEMS, serviceAreas } from '@/lib/regionalScooterSystems';
 import swissAreas from '../../data/swiss-scooter-areas.json';

@@ -253,18 +253,6 @@ export function boundsIntersection(a: MapBounds, b: MapBounds): MapBounds | null
   return { south, west: first[0], north, east: last[1] };
 }
 
-/** The smallest box around some, of which there is one at least, none across the 180° line. */
-export function boundsAround(boxes: readonly MapBounds[]): MapBounds {
-  let { south, north, west, east } = boxes[0];
-  for (const box of boxes) {
-    if (box.south < south) south = box.south;
-    if (box.north > north) north = box.north;
-    if (box.west < west) west = box.west;
-    if (box.east > east) east = box.east;
-  }
-  return { south, north, west, east };
-}
-
 /** The box made larger by the ratio of its size on each side; one that would go round the world is all of it. */
 export function expandBounds(bounds: MapBounds, paddingRatio: number): MapBounds {
   const latPadding = (bounds.north - bounds.south) * paddingRatio;

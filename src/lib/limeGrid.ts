@@ -1,4 +1,4 @@
-import { boundsAround } from './geo';
+// This file imports types alone: scripts/generate-provider-catalog.mjs runs a copy of it by itself.
 import type { MapBounds } from './types';
 
 /** How many local views a Lime refresh group holds: a street view wakes the groups near it, not the city. */
@@ -80,6 +80,18 @@ function overlap(a: MapBounds, b: MapBounds): MapBounds | null {
   const box = { south: Math.max(a.south, b.south), west: Math.max(a.west, b.west),
     north: Math.min(a.north, b.north), east: Math.min(a.east, b.east) };
   return box.south < box.north && box.west < box.east ? box : null;
+}
+
+/** The smallest box around some, of which there is one at least, none across the 180° line. */
+export function boundsAround(boxes: readonly MapBounds[]): MapBounds {
+  let { south, north, west, east } = boxes[0];
+  for (const box of boxes) {
+    if (box.south < south) south = box.south;
+    if (box.north > north) north = box.north;
+    if (box.west < west) west = box.west;
+    if (box.east > east) east = box.east;
+  }
+  return { south, north, west, east };
 }
 
 /**
