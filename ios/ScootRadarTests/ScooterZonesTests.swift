@@ -171,6 +171,47 @@ private func plainSpaces(_ text: String) -> String {
 }
 
 final class ScooterZoneOverlayTests: XCTestCase {
+    /// The zones of a town are merged aside, so that the map moves on meanwhile: those before stay until the new ones are
+    /// ready, only the last asked for come onto the map, and none at all takes them off at once.
+    @MainActor
+    func testTheZonesComeOntoTheMapOnceMergedAndOnlyTheLastAskedFor() async throws {
+        let layer = ScooterZoneLayer()
+        let map = MKMapView(frame: CGRect(x: 0, y: 0, width: 390, height: 844))
+        func shapes() -> [ScooterZoneOverlay] { map.overlays.compactMap { $0 as? ScooterZoneOverlay } }
+
+        layer.show([zone("lime:0", .noParking, square(47.37, 8.54))], revision: 1, isDark: false, on: map)
+        XCTAssertTrue(shapes().isEmpty)
+        await layer.merging?.value
+        XCTAssertNil(layer.merging)
+        let first = try XCTUnwrap(shapes().last)
+        XCTAssertEqual(first.shapes.map(\.kind), [.noParking])
+        XCTAssertNotNil(layer.renderer(for: first))
+
+        // The same again changes nothing.
+        layer.show([zone("lime:0", .noParking, square(47.37, 8.54))], revision: 1, isDark: false, on: map)
+        XCTAssertNil(layer.merging)
+
+        // Two towns one after the other: the first is never shown.
+        layer.show([zone("lime:1", .slow, square(47.38, 8.55))], revision: 2, isDark: false, on: map)
+        let passed = try XCTUnwrap(layer.merging)
+        layer.show([zone("lime:2", .noRide, square(47.39, 8.56))], revision: 3, isDark: false, on: map)
+        XCTAssertEqual(shapes().map(ObjectIdentifier.init), [ObjectIdentifier(first)])
+        await passed.value
+        XCTAssertFalse(shapes().contains { $0.shapes.contains { $0.kind == .slow } })
+        await layer.merging?.value
+        let last = try XCTUnwrap(shapes().first { $0 !== first })
+        XCTAssertEqual(last.shapes.map(\.kind), [.noRide])
+        XCTAssertNotNil(layer.renderer(for: last))
+
+        // None: at once, also while others are being merged.
+        layer.show([zone("lime:3", .slow, square(47.38, 8.55))], revision: 4, isDark: false, on: map)
+        let dropped = try XCTUnwrap(layer.merging)
+        layer.show([], revision: 5, isDark: false, on: map)
+        XCTAssertNil(layer.merging)
+        await dropped.value
+        XCTAssertFalse(shapes().contains { $0.shapes.contains { $0.kind == .slow } })
+    }
+
     func testTheSameRuleOfSeveralOperatorsIsOneShapeWithinOneEdge() throws {
         let overlay = ScooterZoneOverlay(zones: [
             zone("lime:0", .noParking, square(47.37, 8.54)),

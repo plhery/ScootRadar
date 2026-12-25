@@ -231,13 +231,18 @@ final class ScooterZoneRenderer: MKOverlayRenderer, @unchecked Sendable {
 }
 
 /// Puts the zones on the map and takes them off, and draws them again for
-/// another appearance. The zones just replaced stay a moment under the new
-/// ones, which MapKit may take a frame to draw, so that they never blink.
+/// another appearance. Those of a town are merged aside, not on the main
+/// thread, where it held the map still for two frames at each move to other
+/// streets (25 December 2026); the zones before them stay meanwhile, and a
+/// moment under the new ones, which MapKit may take a frame to draw, so that
+/// they never blink.
 @MainActor
 final class ScooterZoneLayer {
     private var current: (overlay: ScooterZoneOverlay, renderer: ScooterZoneRenderer)?
     private var retiring: [(overlay: ScooterZoneOverlay, renderer: ScooterZoneRenderer)] = []
     private var applied: (revision: Int, isDark: Bool)?
+    /// The merging of the zones asked for last, until they are on the map.
+    private(set) var merging: Task<Void, Never>?
 
     func renderer(for overlay: MKOverlay) -> MKOverlayRenderer? {
         for drawn in [current].compactMap({ $0 }) + retiring where drawn.overlay === overlay {
@@ -249,11 +254,24 @@ final class ScooterZoneLayer {
     func show(_ zones: [ScooterZone], revision: Int, isDark: Bool, on mapView: MKMapView) {
         guard applied?.revision != revision || applied?.isDark != isDark else { return }
         applied = (revision, isDark)
+        merging?.cancel()
+        merging = nil
+        guard !zones.isEmpty else { return replace(with: nil, on: mapView) }
+        merging = Task { [weak self, weak mapView] in
+            let overlay = await Task.detached(priority: .userInitiated) {
+                ScooterZoneOverlay(zones: zones, isDark: isDark)
+            }.value
+            // Others were asked for meanwhile, or none.
+            guard !Task.isCancelled, let self, let mapView else { return }
+            merging = nil
+            replace(with: overlay, on: mapView)
+        }
+    }
+
+    private func replace(with overlay: ScooterZoneOverlay?, on mapView: MKMapView) {
         let previous = current
-        current = nil
-        if !zones.isEmpty {
-            let overlay = ScooterZoneOverlay(zones: zones, isDark: isDark)
-            current = (overlay, ScooterZoneRenderer(zones: overlay))
+        current = overlay.map { ($0, ScooterZoneRenderer(zones: $0)) }
+        if let overlay {
             // Under the walking route, which is on the same level.
             mapView.insertOverlay(overlay, at: 0, level: .aboveRoads)
         }
