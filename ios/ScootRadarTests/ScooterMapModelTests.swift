@@ -371,6 +371,154 @@ final class ScooterMapModelTests: XCTestCase {
         }
     }
 
+    /// What a phone shows of the streets around the fix at zoom 17: taller than the 350 m across, as its map is.
+    private func streets(around location: CLLocation) -> MKCoordinateRegion {
+        MKCoordinateRegion(center: location.coordinate, latitudinalMeters: 860, longitudinalMeters: 410)
+    }
+
+    /// The settings of a phone whose map has gone to the rider before, so that the next launch asks ahead.
+    private func defaultsAfterALaunch(at location: CLLocation) -> UserDefaults {
+        let defaults = isolatedDefaults()
+        let manager = StubLocationManager(status: .authorizedWhenInUse)
+        manager.cachedLocation = location
+        let model = ScooterMapModel(
+            api: StubScooterAPI(response: ScooterResponse(vehicles: [])), locationManager: manager, defaults: defaults, builtInZones: []
+        )
+        model.start()
+        model.updateViewport(streets(around: location), zoom: 17)
+        return defaults
+    }
+
+    /// The scooters around the last fix are asked for while the map is being made, and the view it comes to takes them:
+    /// asked for once, for the same streets, as when the map asks itself.
+    func testTheScootersAskedForAsTheAppOpensAreTheOnesTheMapComesTo() async throws {
+        let fix = lastFix(accuracy: 30, age: 240)
+        let defaults = isolatedDefaults()
+        var asked: [[GeoBounds]] = []
+        for ahead in [false, true] {
+            let api = StubScooterAPI(response: ScooterResponse(vehicles: [scooter(id: "one", provider: "lime")]))
+            let manager = StubLocationManager(status: .authorizedWhenInUse)
+            manager.cachedLocation = fix
+            let model = ScooterMapModel(api: api, locationManager: manager, defaults: defaults, builtInZones: [])
+
+            // The first launch does not know how far around the rider the map shows.
+            model.askAhead()
+            if ahead {
+                let left = await waitUntil { await api.snapshot().calls == 1 }
+                XCTAssertTrue(left, "Before the map starts")
+                // Core Location has another fix by then: the map opens where the scooters were asked for.
+                manager.cachedLocation = CLLocation(latitude: 47.3600, longitude: 8.5300)
+            }
+            model.start()
+            // The map says what it showed before it went there, and then where it came to.
+            model.updateViewport(ScooterMapModel.initialRegion, zoom: 8)
+            model.updateViewport(streets(around: fix), zoom: 17)
+            let shown = await waitUntil { model.lastUpdated != nil && !model.isLoading }
+            XCTAssertTrue(shown)
+            XCTAssertEqual(model.focusRequest?.point, GeoPoint(fix.coordinate))
+            XCTAssertEqual(model.visibleCount, 1)
+            await asked.append(api.askedBounds())
+
+            // It is taken once: a refresh asks again.
+            model.refresh()
+            let refreshed = await waitUntil { await api.snapshot().calls == 2 && !model.isLoading }
+            XCTAssertTrue(refreshed)
+        }
+        XCTAssertEqual(asked.map(\.count), [1, 1])
+        let (first, second) = try (XCTUnwrap(asked.first?.first), XCTUnwrap(asked.last?.first))
+        XCTAssertEqual(first.south, second.south, accuracy: 1e-9)
+        XCTAssertEqual(first.west, second.west, accuracy: 1e-9)
+        XCTAssertEqual(first.north, second.north, accuracy: 1e-9)
+        XCTAssertEqual(first.east, second.east, accuracy: 1e-9)
+    }
+
+    func testNothingIsAskedForAheadWithoutAFixTheMapWouldOpenOn() async {
+        let defaults = defaultsAfterALaunch(at: lastFix(accuracy: 30, age: 60))
+        let vague = StubLocationManager(status: .authorizedWhenInUse)
+        vague.cachedLocation = lastFix(accuracy: 400, age: 60)
+        let denied = StubLocationManager(status: .denied)
+        denied.cachedLocation = lastFix(accuracy: 30, age: 60)
+        let good = StubLocationManager(status: .authorizedWhenInUse)
+        good.cachedLocation = lastFix(accuracy: 30, age: 60)
+        for (manager, calls) in [(vague, 0), (denied, 0), (StubLocationManager(status: .authorizedWhenInUse), 0), (good, 1)] {
+            let api = StubScooterAPI(response: ScooterResponse(vehicles: []))
+            ScooterMapModel(api: api, locationManager: manager, defaults: defaults, builtInZones: []).askAhead()
+            await settle()
+            let made = await api.snapshot().calls
+            XCTAssertEqual(made, calls)
+        }
+    }
+
+    /// Asked for too soon, before the phone had a network, they are asked for again as the map comes there, and another
+    /// place, as a link's, or other vehicles meanwhile drop them.
+    func testTheScootersAskedForAheadAreAskedForAgainAfterNoNetworkAndDroppedForOthers() async {
+        let fix = lastFix(accuracy: 30, age: 240)
+        let defaults = defaultsAfterALaunch(at: fix)
+        func model(_ api: StubScooterAPI) -> ScooterMapModel {
+            let manager = StubLocationManager(status: .authorizedWhenInUse)
+            manager.cachedLocation = fix
+            return ScooterMapModel(api: api, locationManager: manager, defaults: defaults, builtInZones: [])
+        }
+        let offline = StubScooterAPI(response: ScooterResponse(vehicles: [scooter(id: "one", provider: "lime")]))
+        await offline.setFailure(.offline)
+        let first = model(offline)
+        first.askAhead()
+        let failed = await waitUntil { await offline.snapshot().calls == 1 }
+        XCTAssertTrue(failed)
+        await settle()
+        await offline.setFailure(nil)
+        first.start()
+        let shown = await waitUntil { first.lastUpdated != nil && !first.isLoading }
+        XCTAssertTrue(shown)
+        XCTAssertNil(first.loadIssue)
+        let calls = await offline.snapshot().calls
+        XCTAssertEqual(calls, 2)
+
+        for elsewhere in [true, false] {
+            let slow = StubScooterAPI(response: ScooterResponse(vehicles: []), delaysFirstRequest: true)
+            let other = model(slow)
+            other.askAhead()
+            let left = await waitUntil { await slow.snapshot().calls == 1 }
+            XCTAssertTrue(left)
+            if !elsewhere { other.chooseVehicles(.bikes) }
+            other.start()
+            if elsewhere {
+                other.mapMovedByHand()
+                other.updateViewport(streets(around: CLLocation(latitude: 46.52, longitude: 6.63)), zoom: 17)
+            }
+            let loaded = await waitUntil { await slow.snapshot().cancellations == 1 && other.lastUpdated != nil && !other.isLoading }
+            XCTAssertTrue(loaded)
+            let vehicles = await slow.vehiclesAsked()
+            XCTAssertEqual(vehicles, elsewhere ? [.scooters, .scooters] : [.scooters, .bikes])
+        }
+    }
+
+    /// A slow phone's map may stand on the view it opened on long enough for its scooters to be asked for: those the
+    /// launch asked for are still awaited, and taken once it comes to the rider.
+    func testTheScootersAskedForAheadWaitForAMapThatComesLate() async {
+        let fix = lastFix(accuracy: 30, age: 240)
+        let api = StubScooterAPI(response: ScooterResponse(vehicles: []), delaysFirstRequest: true)
+        let manager = StubLocationManager(status: .authorizedWhenInUse)
+        manager.cachedLocation = fix
+        let model = ScooterMapModel(
+            api: api, locationManager: manager, defaults: defaultsAfterALaunch(at: fix), builtInZones: []
+        )
+        model.askAhead()
+        let left = await waitUntil { await api.snapshot().calls == 1 }
+        XCTAssertTrue(left)
+        model.start()
+        model.updateViewport(ScooterMapModel.initialRegion, zoom: 8)
+        let opening = await waitUntil { await api.snapshot().calls == 2 }
+        XCTAssertTrue(opening, "The view the map opened on")
+        model.updateViewport(streets(around: fix), zoom: 17)
+        let askedOrDropped = await waitUntil(attempts: 40) {
+            let asked = await api.snapshot()
+            return asked.calls > 2 || asked.cancellations > 0
+        }
+        XCTAssertFalse(askedOrDropped)
+        XCTAssertTrue(model.isLoading)
+    }
+
     func testWithoutAFreshFixInTimeTheMapStaysOnTheLastFixAndSaysItWasNotFound() async {
         let api = StubScooterAPI(response: ScooterResponse(vehicles: []))
         let manager = StubLocationManager(status: .authorizedWhenInUse)

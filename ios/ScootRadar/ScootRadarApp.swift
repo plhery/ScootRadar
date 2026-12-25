@@ -2,6 +2,8 @@ import SwiftUI
 
 @main
 struct ScootRadarApp: App {
+    @UIApplicationDelegateAdaptor(ScootRadarLaunch.self) private var launch
+
     init() {
         // The catalog of this launch: the live catalog an earlier launch kept, if it passes the checks, or the build's
         // (docs/live-catalog.md). Read aside while the window opens; the first to read a brand or a town waits for it.
@@ -21,5 +23,17 @@ struct ScootRadarApp: App {
                 .tint(.blue)
         }
         .commands { ScooterCommands() }
+    }
+}
+
+/// Hears of a link that opens the app before the map is made, where SwiftUI tells of it (onOpenURL) after: the map
+/// then goes where the link says, and the scooters around the rider are not asked for ahead (ScooterMapModel.askAhead).
+final class ScootRadarLaunch: NSObject, UIApplicationDelegate {
+    func application(
+        _ application: UIApplication, configurationForConnecting session: UISceneSession,
+        options: UIScene.ConnectionOptions
+    ) -> UISceneConfiguration {
+        if !options.urlContexts.isEmpty || !options.userActivities.isEmpty { ScooterMapModel.asksAhead = false }
+        return UISceneConfiguration(name: nil, sessionRole: session.role)
     }
 }

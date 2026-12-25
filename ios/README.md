@@ -77,7 +77,10 @@ chosen in Settings is kept.
 
 **Locate button.** Until the phone has been located once it is a blue **Near me**
 pill; after that, a round button. Locating zooms the map to about 350 m across.
-When location access was granted earlier, the app locates by itself on launch.
+When location access was granted earlier, the app locates by itself on launch. It
+asks for the scooters around the phone's last fix as it opens, before its map is
+made, for the view that map comes to: how far around the rider it showed the last
+time it went to them.
 
 **Search bar.** It reads as a search field until you search a place, also once
 you are located: the dot on the map says where you are. A searched place shows
@@ -351,7 +354,8 @@ as on the Simulator, or an ask fails, the app asks as before
 
 The filters, the appearance, the map style, whether the zones are shown, the language, the passes, the ride
 length used for price estimates, the usage choice, whether the phone was
-ever located, the server's pass with its expiry and the App Attest key's
+ever located, how far around you the map showed when it last went to you (not
+where), the server's pass with its expiry and the App Attest key's
 identifier with the server's signed copy of it are kept in the app's settings, and for the rating prompt the
 number of days with a fresh feed, the last day something went wrong, the
 version and day of the last ask (up to 1.4.0 also the time of the last **Open in**,

@@ -439,7 +439,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         rebuildMapZones()
         clearSelectionIfHidden()
         if vehicleChoice != .bikes { bikesAloneCounted = false }
-        scheduleFetch(for: viewport.expanded(by: 0.25), zoom: viewportZoom, debounce: true)
+        scheduleFetch(for: viewport.expanded(by: Self.queryMargin), zoom: viewportZoom, debounce: true)
     }
 
     /// The minimum range in metres a scootradar.com link set (`minRange`), ahead of the rider's own and not kept: a
@@ -736,6 +736,13 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     @ObservationIgnored private var focusToken = 0
     @ObservationIgnored private var zoomToken = 0
     @ObservationIgnored private var hasStarted = false
+    /// The scooters asked for before the map was made (askAhead), until a load has taken them or asked for others.
+    @ObservationIgnored private var launchAsk: LaunchAsk?
+    /// Where the map was last asked to go to the rider, until a view of it has shown them (noteFocusedView).
+    @ObservationIgnored private var awaitedFocus: GeoPoint?
+    /// Whether the next map made asks ahead: the first of a launch, unless a link opens the app and may take it elsewhere
+    /// (ScootRadarLaunch).
+    static var asksAhead = true
     @ObservationIgnored private var isApplyingResponse = false
     /// Scooters are asked for, and walks measured, from here until the iPhone's location is known.
     @ObservationIgnored private let startCenter: GeoPoint
@@ -855,6 +862,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     private static let rideEstimateMinutesKey = "ride-estimate-minutes-v1"
     private static let ridePassesKey = "provider-ride-passes-v1"
     private static let hasLocatedOnceKey = "has-located-once"
+    private static let focusedViewKey = "focused-view"
     /// Locating shows about 350 m across, like zoom 17 on the web.
     static let userFocusMeters: CLLocationDistance = 350
     private static let userFocusZoom = 17
@@ -864,6 +872,10 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
             api: ScooterAPI(pass: .shared), locationManager: CLLocationManager(), defaults: .standard, start: Self.start,
             cityZoneCache: CityZoneCache.standard, recentPlaceStore: RecentPlaceStore.standard
         )
+        // Once: a map made later opens on an app that runs, and SwiftUI may make a screen it never shows.
+        guard Self.asksAhead else { return }
+        Self.asksAhead = false
+        askAhead()
     }
 
     init(
@@ -1923,6 +1935,104 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         )
     }
 
+    /// What a launch asked for before its map was made, and the fix it asked around.
+    private struct LaunchAsk {
+        let location: CLLocation
+        let query: ScooterFollowUpQuery
+        let answer: Task<ScooterResponse, any Error>
+        let at: Date
+    }
+
+    /// Asks for the scooters around the phone's last fix as soon as the app opens, while its map is being made and laid
+    /// out and goes there, which took longer than the answer: the load of the view it comes to takes them. The same
+    /// request, sooner. Not without a fix the map may open on, nor before a map has gone to the rider once, which is how
+    /// far around them it shows (focusedView): `start` then asks as it always has.
+    func askAhead() {
+        guard !hasStarted, launchAsk == nil, isLocationAuthorized, let location = locationManager.location,
+              ScooterLocationPolicy.isAcceptable(location, maximumAccuracy: ScooterLocationPolicy.preferredAccuracy) ||
+                ScooterLocationPolicy.isRecent(location),
+              let (view, zoom) = focusedView(around: GeoPoint(location.coordinate)) else { return }
+        let query = query(for: view.expanded(by: Self.queryMargin), zoom: zoom)
+        // Not on the main actor, which has the map to make.
+        let answer = Task.detached { [api] in try await Self.ask(query, of: api) }
+        launchAsk = LaunchAsk(location: location, query: query, answer: answer, at: clock())
+    }
+
+    /// What the launch asked for, while it is what the filters ask for, and fresh.
+    private var usableLaunchAsk: LaunchAsk? {
+        guard let launchAsk, query(for: launchAsk.query.bounds, zoom: launchAsk.query.zoom) == launchAsk.query,
+              (0 ..< 20).contains(clock().timeIntervalSince(launchAsk.at)) else { return nil }
+        return launchAsk
+    }
+
+    /// What the launch asked for, if it serves a load of the map as it is now.
+    private func launchAsk(servingAt zoom: Int) -> LaunchAsk? {
+        guard let ask = usableLaunchAsk, ask.query.bounds.contains(viewport),
+              ScooterClusteringPolicy.representationsMatch(ask.query.zoom, zoom) else { return nil }
+        return ask
+    }
+
+    /// Whether the map is still on its way to the rider: it has shown no view of where they are.
+    private var isGoingToRider: Bool {
+        awaitedFocus != nil && focusRequest?.point == awaitedFocus
+    }
+
+    private func dropLaunchAsk() {
+        launchAsk?.answer.cancel()
+        launchAsk = nil
+    }
+
+    private nonisolated static func ask(
+        _ query: ScooterFollowUpQuery, of api: any ScooterAPIClient, askedAhead: Task<ScooterResponse, any Error>? = nil
+    ) async throws -> ScooterResponse {
+        if let askedAhead {
+            do {
+                return try await askedAhead.value
+            } catch ScooterAPIError.offline, ScooterAPIError.network {
+                // The phone may only just have come out of a pocket: asked again, as it would have been now.
+            }
+        }
+        return try await api.scooters(
+            bounds: query.bounds, zoom: query.zoom, minimumRange: query.minimumRange, vehicles: query.vehicles
+        )
+    }
+
+    /// What the map shows once it has gone to the rider at `point`, as it did the last time: its edges, kept as degrees
+    /// of latitude from the rider, and its zoom. They depend on the screen and the window. Nil before the first time.
+    private func focusedView(around point: GeoPoint) -> (view: GeoBounds, zoom: Int)? {
+        guard let kept = defaults.array(forKey: Self.focusedViewKey) as? [Double], kept.count == 5,
+              kept.allSatisfy(\.isFinite) else { return nil }
+        let widening = 1 / max(0.01, cos(point.latitude * .pi / 180))
+        return (GeoBounds(
+            south: max(-90, point.latitude - kept[0]), west: GeoBounds.wrapped(point.longitude - kept[1] * widening),
+            north: min(90, point.latitude + kept[2]), east: GeoBounds.wrapped(point.longitude + kept[3] * widening)
+        ), Int(kept[4]))
+    }
+
+    /// Keeps how far around the rider the map shows, the first time it does after going to them.
+    private func noteFocusedView(_ view: GeoBounds, zoom: Int) {
+        // Not the country the map opens on, which may well have the rider in it.
+        guard isGoingToRider, let point = awaitedFocus, view.contains(point),
+              view.north - view.south < 0.05 else { return }
+        awaitedFocus = nil
+        let narrowing = max(0.01, cos(point.latitude * .pi / 180))
+        defaults.set([
+            point.latitude - view.south, GeoBounds.wrapped(point.longitude - view.west) * narrowing,
+            view.north - point.latitude, GeoBounds.wrapped(view.east - point.longitude) * narrowing, Double(zoom),
+        ], forKey: Self.focusedViewKey)
+    }
+
+    /// Grouped by the server, the scooters are filtered there; one by one, here.
+    private func query(for bounds: GeoBounds, zoom: Int) -> ScooterFollowUpQuery {
+        ScooterFollowUpQuery(
+            bounds: bounds, zoom: zoom, minimumRange: ScooterClusteringPolicy.shouldCluster(at: zoom) ? minimumRange : 0,
+            vehicles: vehicleChoice
+        )
+    }
+
+    /// How much more than the view is asked for, on each side.
+    private static let queryMargin = 0.25
+
     func start() {
         guard !hasStarted else { return }
         hasStarted = true
@@ -1932,7 +2042,8 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         switch locationManager.authorizationStatus {
         case .authorizedAlways, .authorizedWhenInUse:
             startHeadingUpdates()
-            if let cachedLocation = locationManager.location,
+            // The fix the scooters were asked for around, if they were (askAhead).
+            if let cachedLocation = launchAsk?.location ?? locationManager.location,
                ScooterLocationPolicy.isAcceptable(
                    cachedLocation,
                    maximumAccuracy: ScooterLocationPolicy.preferredAccuracy
@@ -1940,7 +2051,8 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
                 acceptLocation(cachedLocation)
             } else {
                 requestLocationAccess()
-                if let lastLocation = locationManager.location, ScooterLocationPolicy.isRecent(lastLocation) {
+                if let lastLocation = launchAsk?.location ?? locationManager.location,
+                   ScooterLocationPolicy.isRecent(lastLocation) {
                     showRecentLocation(lastLocation)
                 }
             }
@@ -1968,15 +2080,11 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     /// scooters there are asked for at once.
     private func focusAndLoad(at point: GeoPoint) {
         requestUserFocus(at: point)
-        let focusedRegion = MKCoordinateRegion(
-            center: point.coordinate,
-            latitudinalMeters: Self.userFocusMeters,
-            longitudinalMeters: Self.userFocusMeters
-        )
-        let focusedViewport = GeoBounds(region: focusedRegion)
-        viewport = focusedViewport
-        viewportZoom = Self.userFocusZoom
-        fetchIfNeeded(for: focusedViewport, zoom: viewportZoom)
+        awaitedFocus = point
+        (viewport, viewportZoom) = focusedView(around: point) ?? (GeoBounds(region: MKCoordinateRegion(
+            center: point.coordinate, latitudinalMeters: Self.userFocusMeters, longitudinalMeters: Self.userFocusMeters
+        )), Self.userFocusZoom)
+        fetchIfNeeded(for: viewport, zoom: viewportZoom)
     }
 
     func becameActive() {
@@ -2135,6 +2243,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
 
     func updateViewport(_ region: MKCoordinateRegion, zoom: Int, zoomLevel: Double? = nil) {
         let nextViewport = GeoBounds(region: region)
+        noteFocusedView(nextViewport, zoom: zoom)
         viewport = nextViewport
         viewportZoom = zoom
         updateZones()
@@ -2153,11 +2262,11 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
             return
         }
         guard !queryCovers(nextViewport, zoom: zoom, pending: true) else { return }
-        scheduleFetch(for: nextViewport.expanded(by: 0.25), zoom: zoom, debounce: true)
+        scheduleFetch(for: nextViewport.expanded(by: Self.queryMargin), zoom: zoom, debounce: true)
     }
 
     func refresh() {
-        scheduleFetch(for: viewport.expanded(by: 0.25), zoom: viewportZoom, debounce: false)
+        scheduleFetch(for: viewport.expanded(by: Self.queryMargin), zoom: viewportZoom, debounce: false)
         askAgainForFailedZones()
     }
 
@@ -2311,7 +2420,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     /// dropped by its request id, and `queryCovers` tells the loaded minimum from the chosen one.
     private func refetchFilteredClusters() {
         guard ScooterClusteringPolicy.shouldCluster(at: viewportZoom) else { return }
-        scheduleFetch(for: viewport.expanded(by: 0.25), zoom: viewportZoom, debounce: true)
+        scheduleFetch(for: viewport.expanded(by: Self.queryMargin), zoom: viewportZoom, debounce: true)
     }
 
     func focusOnUser() {
@@ -2474,6 +2583,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     /// d76c2aa7). A move before locating begins is no wish about the next fix:
     /// locating counts from there.
     func mapMovedByHand() {
+        awaitedFocus = nil
         if userLocation == nil { placeChoices += 1 }
     }
 
@@ -2737,21 +2847,25 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
 
         let requestID = UUID()
         let fetchOrigin = userLocation ?? startCenter
-        // Grouped by the server, the scooters are filtered there; one by one, here.
-        let clustered = ScooterClusteringPolicy.shouldCluster(at: zoom)
-        let requestMinimumRange = clustered ? minimumRange : 0
-        let requestVehicles = vehicleChoice
+        let askedAhead = launchAsk(servingAt: zoom)
+        let query = askedAhead?.query ?? query(for: bounds, zoom: zoom)
+        let (bounds, zoom) = (query.bounds, query.zoom)
+        let requestMinimumRange = query.minimumRange
+        let requestVehicles = query.vehicles
         activeRequestID = requestID
         pendingQueryBounds = bounds
         pendingQueryZoom = zoom
         pendingQueryMinimumRange = requestMinimumRange
         pendingQueryVehicleChoice = requestVehicles
-        let wait = max(debounce ? 0.18 : 0, refusalWait)
+        let wait = askedAhead == nil ? max(debounce ? 0.18 : 0, refusalWait) : 0
         fetchTask = Task { [weak self] in
             guard let self else { return }
 
             defer {
-                if activeRequestID == requestID { clearPendingFetch() }
+                if activeRequestID == requestID {
+                    if askedAhead != nil { launchAsk = nil }
+                    clearPendingFetch()
+                }
             }
             if wait > 0 {
                 do {
@@ -2763,14 +2877,12 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
 
             guard !Task.isCancelled else { return }
             isLoading = true
+            // The map went elsewhere, or shows other vehicles, than the launch asked for. On a slow phone it may only
+            // not have come there yet: the view it opened on is then asked for, and the launch's answer still awaited.
+            if askedAhead == nil, !isGoingToRider || usableLaunchAsk == nil { dropLaunchAsk() }
 
             do {
-                let response = try await api.scooters(
-                    bounds: bounds,
-                    zoom: zoom,
-                    minimumRange: requestMinimumRange,
-                    vehicles: requestVehicles
-                )
+                let response = try await Self.ask(query, of: api, askedAhead: askedAhead?.answer)
                 guard !Task.isCancelled, activeRequestID == requestID else { return }
                 // The backend preserves recent successful feeds independently.
                 // Accept healthy cities even when another operator is unavailable.
@@ -2818,9 +2930,6 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
                 // The server is collecting feeds of this answer again: ask again when it says (followUpMs), at
                 // once while a quick feed is on its way. A server that does not say is asked once more soon, but
                 // only once in a row, unless scooters stand where they were last seen, which its sweeps replace.
-                let query = ScooterFollowUpQuery(
-                    bounds: bounds, zoom: zoom, minimumRange: requestMinimumRange, vehicles: requestVehicles
-                )
                 let refreshing = response.meta?.refreshing == true
                 let filling = !response.lastSeenVehicles.isEmpty || !response.lastSeenClusters.isEmpty
                 // Kept scooters while the server is down: asked again when the Worker says.
@@ -2960,7 +3069,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         }
         guard !queryCovers(targetViewport, zoom: targetZoom, pending: true) else { return }
         scheduleFetch(
-            for: targetViewport.expanded(by: 0.25),
+            for: targetViewport.expanded(by: Self.queryMargin),
             zoom: targetZoom,
             debounce: debounce
         )
