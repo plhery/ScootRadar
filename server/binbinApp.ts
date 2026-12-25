@@ -6,7 +6,6 @@ import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterF
 import type { MapBounds, Vehicle } from '../src/lib/types';
 import { planNearestSweep, sweepNearestArea, type NearestMap, type NearestSweep, type SweepLimits } from './nearestSweep';
 import { Pacer, SweepProgress } from './sweeps';
-import { MovesByValue, ValueCounts } from './valueCounts';
 
 const ORIGIN = 'https://gatewayapi-sp.binbinapp.com';
 const LIST_PATH = '/binbin/api/v1/vehicles/list';
@@ -26,9 +25,6 @@ const RETRY_MS = 60_000;
  */
 export const BINBIN_START_HOLD_MS = 120_000;
 export const binbinMapRequests = { status: 0, metadata: 0 };
-/** What the list says of its scooters: 3 and 7 were seen, and nobody knows whether one means it can't be rented. */
-const statuses = new ValueCounts('binbin_statuses');
-const statusMoves = new MovesByValue('binbin_status_moves');
 
 export interface BinbinScooter { id: string; lat: number; lng: number; battery: number | null }
 /** A reply, and how far from its point it lists every scooter: its whole radius, or up to its tenth. */
@@ -64,8 +60,6 @@ export function parseBinbinReply(payload: unknown, lat: number, lng: number, rad
     if (vehicle.distance > radiusM + 2) throw new Error('BinBin map returned a vehicle beyond its radius');
     farthest = Math.max(farthest, vehicle.distance);
     if (vehicle.vehicleTypeId !== 1) continue;
-    statuses.note(`${vehicle.status} ${vehicle.statusReason}`);
-    statusMoves.note(`${vehicle.status} ${vehicle.statusReason}`, vehicle.vehicleId, vehicle.latitude, vehicle.longitude);
     scooters.push({ id: vehicle.vehicleId, lat: vehicle.latitude, lng: vehicle.longitude,
       battery: finite(vehicle.battery) && vehicle.battery >= 0 && vehicle.battery <= 100 ? Math.round(vehicle.battery) : null });
   }

@@ -297,8 +297,6 @@ export function sharedPortRead(bounds: MapBounds, api: Pick<LuupClient, 'ports'>
 }
 
 const PORT_COUNT_EVERY_MS = 24 * 3_600_000;
-/** Two squares of Tokyo, 2.5 km wide, whose ports go to the log one by one: to try the map with their e-bikes before the coverage question of 27 December 2026. */
-const PORT_SAMPLES = [[35.6595, 139.7005], [35.6983, 139.8062]] as const;
 /** When each city's ports were last counted in the log. */
 const portsCounted = new Map<string, number>();
 
@@ -334,14 +332,6 @@ export function countLuupPorts(payload: unknown, system: RegionalScooterSystem, 
   console.log(JSON.stringify({ event: 'luup_ports', system: system.id, ...count, takes,
     labels: mostFrequent(ports.flatMap(labelsOf).filter(label => !HOURS_LABEL.test(label)).map(label => label.slice(0, 80)), 40),
     notes: mostFrequent(ports.map(noteOf).filter(note => /ポート/.test(note) && LIMITING_LABEL.test(note)).map(note => note.slice(0, 80)), 15) }));
-  for (const [lat, lng] of PORT_SAMPLES) {
-    const near = ports.flatMap(port => {
-      const at = object(port.location) as { latitude: number; longitude: number } | undefined;
-      return at && Math.abs(at.latitude - lat) < 0.011 && Math.abs(at.longitude - lng) < 0.0135 && port.isAvailable === true && portOpen(port, now)
-        ? [[at.latitude, at.longitude, port.availableKickboardCount, port.availableCycleCount, port.returnableDeviceCount, list(port.locatableDeviceCategories).map(kind => String(kind)[0]).join('')]] : [];
-    });
-    for (let i = 0; i < near.length; i += 150) console.log(JSON.stringify({ event: 'luup_port_sample', at: [lat, lng], ports: near.slice(i, i + 150) }));
-  }
 }
 
 export async function collectLuupRegion(system: RegionalScooterSystem, read = sharedPortRead(system.bounds)): Promise<SourceVehicles> {

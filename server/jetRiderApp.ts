@@ -9,7 +9,6 @@ import type { MapBounds, RidePricing, Vehicle } from '../src/lib/types';
 import type { BikeType } from '../src/lib/vehicleKinds';
 import { APP_MAP_WIDE_INTERVAL_MS } from './appMapCadence';
 import { Pacer } from './sweeps';
-import { noteLeftOut, ValueCounts } from './valueCounts';
 
 const ORIGIN = 'https://service.jetscooters.fun/gatewayclient';
 const MAX_RADIUS_M = 5000;
@@ -47,10 +46,6 @@ const PRICE_KEPT_MS = 6 * 60 * 60_000;
 const MAX_PRICE_READS = 6;
 const CURRENCIES: Record<string, string> = { GE: 'GEL', UZ: 'UZS' };
 export const jetRiderMapRequests = { status: 0, metadata: 0 };
-/** The insurance named beside a price, to see whether every ride pays it, which the card then leaves out. */
-const insurances = new ValueCounts('jet_insurances');
-/** A scooter's charge beside the one its card names for riders: the map shows the first. */
-const charges = new ValueCounts('jet_charges');
 const object = (value: unknown): Record<string, unknown> | undefined => value !== null &&
   typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : undefined;
 const credential = (value: unknown): value is string => typeof value === 'string' &&
@@ -380,10 +375,6 @@ function transports(items: unknown[], parkingId?: string, unhireable?: Set<strin
     const parking = parkingId ?? transport.parkingId;
     if (!HIREABLE_STATES.has(transport.state) || kind !== 'scooter' && parking != null) {
       if (transportId(transport.identifier)) unhireable?.add(`jet-rider:${transport.identifier}`);
-      if (HIREABLE_STATES.has(transport.state)) {
-        const at = position(transport.location);
-        noteLeftOut(`jet-rider parked ${kind}`, transport.identifier, at?.lat, at?.lng);
-      }
       continue;
     }
     const point = position(transport.location), charge = object(transport.charge);
@@ -439,8 +430,6 @@ export function parseJetRiderRate(payload: unknown, country: string, model: stri
   feedFields.noteReply('jet-rider/rate', payload);
   const data = reply(payload), rate = object(data.rate);
   if (!rate || !Array.isArray(rate.entries)) throw new Error('Invalid JET rider scooter');
-  const charge = object(data.charge);
-  if (charge) charges.note(`${charge.batteryPercent} ${charge.customerPercent}`);
   const currency = CURRENCIES[country];
   const perMinute = rate.entries.map(object).filter(entry => entry?.periodMinute === 1);
   if (!currency || data.modelName !== model || perMinute.length !== 1) return undefined;
@@ -448,7 +437,6 @@ export function parseJetRiderRate(payload: unknown, country: string, model: stri
   const charged = entry.useActivationCost !== false && entry.activationCost != null;
   const minute = minorUnits(debit?.value100, 1_000_000);
   const start = charged ? minorUnits(activation?.value100, 10_000_000) : 0;
-  if (entry.insuranceCost != null) insurances.note(`${country} ${object(entry.insuranceCost)?.value100} covers ${object(entry.insuranceCoverage)?.value100}: ${JSON.stringify(entry.insuranceApplicabilityInformation)}`);
   const cultures = [debit?.culture, ...charged ? [activation?.culture] : []];
   if (minute === undefined || start === undefined ||
     !cultures.every(culture => typeof culture === 'string' && culture.endsWith(`-${country}`))) return undefined;

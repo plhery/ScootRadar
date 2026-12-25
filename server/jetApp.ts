@@ -8,7 +8,6 @@ import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
 import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterFeeds';
 import type { MapBounds, Vehicle } from '../src/lib/types';
 import { Pacer } from './sweeps';
-import { noteLeftOut } from './valueCounts';
 
 const ORIGIN = 'https://api.gojet.app/api/v1/';
 const retryableNetworkErrors = new Set(['ECONNRESET', 'ECONNREFUSED', 'ETIMEDOUT', 'EPIPE', 'EAI_AGAIN', 'ENETUNREACH', 'EHOSTUNREACH']);
@@ -160,11 +159,8 @@ export function parseJetVehicles(payload: unknown): JetScooter[] {
     const vehicle = object(entry);
     if (!vehicle || typeof vehicle.type !== 'string') throw new Error('Invalid JET transport');
     const ebike = vehicle.type === 'ebike';
+    if (vehicle.type !== 'scooter' && !ebike) continue;
     const point = object(vehicle.coordinates);
-    if (vehicle.type !== 'scooter' && !ebike) {
-      noteLeftOut(`jet ${vehicle.type}`, vehicle.id, point?.lat, point?.lng);
-      continue;
-    }
     if (typeof vehicle.id !== 'string' || !/^[A-Za-z0-9._-]{1,128}$/.test(vehicle.id) ||
       typeof point?.lat !== 'number' || typeof point.lng !== 'number' ||
       !Number.isFinite(point.lat) || !Number.isFinite(point.lng) || Math.abs(point.lat) > 90 || Math.abs(point.lng) > 180 ||
