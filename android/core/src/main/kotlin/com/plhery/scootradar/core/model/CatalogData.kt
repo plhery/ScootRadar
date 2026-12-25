@@ -5,97 +5,96 @@ import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.decodeFromStream
 import kotlinx.serialization.json.double
 import kotlinx.serialization.json.jsonPrimitive
 
-/** The bulk of the catalog, read from the catalog.json scripts/generate-provider-catalog.mjs writes. */
-internal class CatalogData(
+/**
+ * The catalog the app runs with, which the build cuts into files read apart (android/scripts/split-catalog.mjs): where the
+ * operators are, the towns and the countries, [coverage], the build's or the live catalog's; and, always the build's, the
+ * night bans and the streets' rules ([CatalogRules]) and the cities' own zones ([CityZoneData]).
+ */
+internal class CatalogData(private val coverage: CatalogCoverage) {
     /** The Swiss towns, each with the operators renting scooters in the town itself. */
-    val swissAreas: List<SwissArea>,
-    val regionalSystems: List<Pair<ScooterProvider, GeoBounds>>,
+    val swissAreas: List<SwissArea> get() = coverage.swissAreas
+    val regionalSystems: List<Pair<ScooterProvider, GeoBounds>> get() = coverage.regionalSystems
+
     /**
      * Those of [regionalSystems] whose app rents bikes there too, which with Bikes alone chosen are listed without the
      * others (docs/bikes-beta.md, "Bikes alone"); null with a live catalog that doesn't say.
      */
-    val systemsWithBikes: List<Pair<ScooterProvider, GeoBounds>>?,
+    val systemsWithBikes: List<Pair<ScooterProvider, GeoBounds>>? get() = coverage.systemsWithBikes
+
     /** The areas of the feeds of bikes alone (bikesOnly), which count with bikes chosen. */
-    val bikeAreas: List<Pair<ScooterProvider, GeoBounds>>,
-    val cities: List<ScooterCity>,
+    val bikeAreas: List<Pair<ScooterProvider, GeoBounds>> get() = coverage.bikeAreas
+    val cities: List<ScooterCity> get() = coverage.cities
+
     /** The towns of bikes alone, as Paris, which no scooter provider serves. */
-    val bikeCities: List<ScooterCity>,
+    val bikeCities: List<ScooterCity> get() = coverage.bikeCities
+
     /** The towns whose every bike share closes for the season ([ScooterCityCatalog.bikeSeasons]). */
-    val bikeSeasons: List<ScooterCity>,
-    val countryCount: Int,
-    val curfews: List<RentalCurfew>,
-    val ruleZones: List<CityRuleZone>,
+    val bikeSeasons: List<ScooterCity> get() = coverage.bikeSeasons
+    val countryCount: Int = coverage.cities.mapTo(HashSet()) { it.countryCode }.size
+    val anchors: Map<String, GeoPoint> get() = coverage.anchors
+    val credits: List<Pair<String, String>> get() = coverage.credits
+    val regionTotals: Map<String, Map<String, ScooterRegion>> get() = coverage.regionTotals
+
+    val curfews: List<RentalCurfew> get() = CatalogRules.bundled.curfews
+    val ruleZones: List<CityRuleZone> get() = CatalogRules.bundled.ruleZones
+
     /** The cities whose zones the app downloads, as data/city-zones.json had them when the app was built. */
-    val zoneDownloads: List<CityZoneDownload>,
+    val zoneDownloads: List<CityZoneDownload> get() = CityZoneData.downloads
+
     /** The cities whose zones are built into the app, [CityZoneData.cityZones]. */
-    val zoneCities: Set<String>,
-    val anchors: Map<String, GeoPoint>,
-    val credits: List<Pair<String, String>>,
-    val regionTotals: Map<String, Map<String, ScooterRegion>>,
-) {
-    /**
-     * This catalog with the live catalog's areas, towns and countries in place of its own, whole (docs/live-catalog.md):
-     * the night bans, the cities' rules and zones and the cities whose zones are downloaded stay the build's.
-     */
-    fun replacing(coverage: CatalogCoverage): CatalogData = CatalogData(
-        swissAreas = coverage.swissAreas,
-        regionalSystems = coverage.regionalSystems,
-        systemsWithBikes = coverage.systemsWithBikes,
-        bikeAreas = coverage.bikeAreas,
-        cities = coverage.cities,
-        bikeCities = coverage.bikeCities,
-        bikeSeasons = coverage.bikeSeasons,
-        countryCount = coverage.cities.mapTo(HashSet()) { it.countryCode }.size,
-        curfews = curfews,
-        ruleZones = ruleZones,
-        zoneDownloads = zoneDownloads,
-        zoneCities = zoneCities,
-        anchors = coverage.anchors,
-        credits = coverage.credits,
-        regionTotals = coverage.regionTotals,
-    )
+    val zoneCities: Set<String> get() = CityZoneData.cityIDs
 
     /** This catalog with the areas of [brands], which it lacks, out of [coverage], a later one's: nothing else of it. */
     fun adding(brands: Set<ScooterProvider>, coverage: CatalogCoverage): CatalogData {
         fun List<Pair<ScooterProvider, GeoBounds>>.ofBrands() = filter { it.first in brands }
         return CatalogData(
-            swissAreas = swissAreas.map { area ->
-                val now = coverage.swissAreas.firstOrNull { it.center == area.center } ?: return@map area
-                SwissArea(
-                    center = area.center,
-                    bounds = area.bounds,
-                    providers = area.providers + now.providers.filter { it in brands },
-                    bikes = area.bikes?.let { bikes -> bikes + (now.bikes ?: now.providers).filter { it in brands } },
-                )
-            },
-            regionalSystems = regionalSystems + coverage.regionalSystems.ofBrands(),
-            systemsWithBikes = systemsWithBikes?.let { it + (coverage.systemsWithBikes ?: coverage.regionalSystems).ofBrands() },
-            bikeAreas = bikeAreas + coverage.bikeAreas.ofBrands(),
-            cities = cities,
-            bikeCities = bikeCities,
-            bikeSeasons = bikeSeasons,
-            countryCount = countryCount,
-            curfews = curfews,
-            ruleZones = ruleZones,
-            zoneDownloads = zoneDownloads,
-            zoneCities = zoneCities,
-            anchors = anchors,
-            credits = credits,
-            regionTotals = regionTotals,
+            CatalogCoverage(
+                swissAreas = swissAreas.map { area ->
+                    val now = coverage.swissAreas.firstOrNull { it.center == area.center } ?: return@map area
+                    SwissArea(
+                        center = area.center,
+                        bounds = area.bounds,
+                        providers = area.providers + now.providers.filter { it in brands },
+                        bikes = area.bikes?.let { bikes -> bikes + (now.bikes ?: now.providers).filter { it in brands } },
+                    )
+                },
+                regionalSystems = regionalSystems + coverage.regionalSystems.ofBrands(),
+                systemsWithBikes = systemsWithBikes?.let { it + (coverage.systemsWithBikes ?: coverage.regionalSystems).ofBrands() },
+                bikeAreas = bikeAreas + coverage.bikeAreas.ofBrands(),
+                cities = cities,
+                bikeCities = bikeCities,
+                bikeSeasons = bikeSeasons,
+                anchors = anchors,
+                credits = credits,
+                regionTotals = regionTotals,
+            ),
         )
     }
 
     companion object {
-        private const val RESOURCE = "/com/plhery/scootradar/core/generated/catalog.json"
+        /**
+         * The catalog the app was built with, read the first time it is used: not at all by an app that runs with a live
+         * catalog it saved, which has the same sections. Until 25 December 2026 every launch read both.
+         */
+        val bundled: CatalogData get() = build.value
 
-        /** The catalog the app was built with, read the first time it is used. */
-        val bundled: CatalogData by lazy { load() }
+        private val build = lazy { load() }
+
+        /** Whether [bundled] was read. */
+        internal val isBundledRead: Boolean get() = build.isInitialized()
+
+        /**
+         * How many towns [bundled] has, without reading them: a live catalog is to have nearly as many
+         * (docs/live-catalog.md, "Checks").
+         */
+        val bundledTowns: Int by lazy { decode("towns", Int.serializer()) }
 
         /**
          * The catalog the app runs with: the one it was built with, with the areas, towns and countries of the live
@@ -105,71 +104,32 @@ internal class CatalogData(
          */
         val value: CatalogData get() = LiveCatalog.session.catalogData
 
+        /** The file [name] of the catalog the app was built with. */
         @OptIn(ExperimentalSerializationApi::class)
+        internal fun <T> decode(name: String, serializer: KSerializer<T>): T {
+            val resource = "/com/plhery/scootradar/core/generated/$name.json"
+            return checkNotNull(CatalogData::class.java.getResourceAsStream(resource)) { "$resource is missing" }
+                .use { Json.decodeFromStream(serializer, it) }
+        }
+
         private fun load(): CatalogData {
-            val stream = checkNotNull(CatalogData::class.java.getResourceAsStream(RESOURCE)) { "$RESOURCE is missing" }
-            val file = stream.use { Json.decodeFromStream(File.serializer(), it) }
+            val file = decode("coverage", File.serializer())
             // The build's own providers: the live catalog, read after this one, adds its own.
             val bundled = ScooterProvider.bundled.associateBy { it.rawValue }
             val provider = { key: String -> checkNotNull(bundled[key]) { "Unknown provider $key" } }
             return CatalogData(
-                swissAreas = file.swissAreas.map { area -> area.swissArea(area.providers.map(provider), area.bikes?.map(provider)) },
-                regionalSystems = file.regionalSystems.map { providerArea(it, provider) },
-                systemsWithBikes = file.systemsWithBikes.map { providerArea(file.regionalSystems[it], provider) },
-                bikeAreas = file.bikeAreas.map { providerArea(it, provider) },
-                bikeCities = file.bikeCities.map(CityEntry::city),
-                bikeSeasons = file.bikeSeasons.map(CityEntry::city),
-                cities = file.cities.map(CityEntry::city),
-                countryCount = file.cities.mapTo(HashSet()) { it.countryCode }.size,
-                curfews = file.curfews.map { curfew ->
-                    RentalCurfew(
-                        city = curfew.city,
-                        timeZone = curfew.timeZone,
-                        nights = curfew.nights.map { RentalCurfew.Night(it.evenings?.toSet(), it.fromMinute, it.untilMinute, it.dates) },
-                        areas = curfew.areas.map(::points),
-                    )
-                },
-                ruleZones = file.ruleZones.map { zone ->
-                    val kind = checkNotNull(ScooterZoneKind.fromRawValue(zone.kind)) { "Unknown rule ${zone.kind}" }
-                    val hours = zone.hours.map { CityRuleZone.Hours(it.fromMinute, it.untilMinute) }
-                    zone.ring?.let { ring ->
-                        CityRuleZone.area(
-                            id = zone.id,
-                            authority = zone.authority,
-                            timeZone = zone.timeZone,
-                            kind = kind,
-                            maxSpeedKph = zone.maxSpeedKph,
-                            firstDay = zone.firstDay,
-                            hours = hours,
-                            source = zone.source,
-                            ring = points(ring),
-                        )
-                    } ?: CityRuleZone(
-                        id = zone.id,
-                        authority = zone.authority,
-                        timeZone = zone.timeZone,
-                        kind = kind,
-                        maxSpeedKph = zone.maxSpeedKph,
-                        firstDay = zone.firstDay,
-                        hours = hours,
-                        source = zone.source,
-                        lines = zone.lines.map(::points),
-                    )
-                },
-                zoneDownloads = file.zoneDownloads.map { city ->
-                    CityZoneDownload(
-                        id = city.id,
-                        place = city.place,
-                        authority = city.authority,
-                        timeZone = city.timeZone,
-                        source = city.source,
-                        bounds = bounds(city.bounds),
-                    )
-                },
-                zoneCities = file.zoneCities.toSet(),
-                anchors = file.countries.anchors(),
-                credits = file.countries.credits(),
-                regionTotals = file.countries.regionTotals(),
+                CatalogCoverage(
+                    swissAreas = file.swissAreas.map { area -> area.swissArea(area.providers.map(provider), area.bikes?.map(provider)) },
+                    regionalSystems = file.regionalSystems.map { providerArea(it, provider) },
+                    systemsWithBikes = file.systemsWithBikes.map { providerArea(file.regionalSystems[it], provider) },
+                    bikeAreas = file.bikeAreas.map { providerArea(it, provider) },
+                    cities = file.cities.map(CityEntry::city),
+                    bikeCities = file.bikeCities.map(CityEntry::city),
+                    bikeSeasons = file.bikeSeasons.map(CityEntry::city),
+                    anchors = file.countries.anchors(),
+                    credits = file.countries.credits(),
+                    regionTotals = file.countries.regionTotals(),
+                ),
             )
         }
 
@@ -184,12 +144,6 @@ internal class CatalogData(
             check(values.size == 4) { "A box needs south, west, north and east" }
             return GeoBounds(values[0], values[1], values[2], values[3])
         }
-
-        /** Latitude, longitude, latitude, longitude… */
-        private fun points(values: DoubleArray): List<GeoPoint> {
-            check(values.size % 2 == 0) { "A line needs pairs of coordinates" }
-            return List(values.size / 2) { GeoPoint(values[2 * it], values[2 * it + 1]) }
-        }
     }
 
     @Serializable
@@ -202,10 +156,6 @@ internal class CatalogData(
         val cities: List<CityEntry>,
         val bikeCities: List<CityEntry>,
         val bikeSeasons: List<CityEntry>,
-        val curfews: List<CurfewEntry>,
-        val ruleZones: List<RuleZoneEntry>,
-        val zoneDownloads: List<ZoneDownloadEntry>,
-        val zoneCities: List<String>,
         val countries: CountriesEntry,
     )
 
@@ -255,48 +205,6 @@ internal class CatalogData(
 
     @Serializable
     internal class FeedEntry(val id: String, val pause: PauseEntry? = null)
-
-    @Serializable
-    private class CurfewEntry(val city: String, val timeZone: String, val nights: List<NightEntry>, val areas: List<DoubleArray>)
-
-    @Serializable
-    private class NightEntry(
-        val evenings: List<Int>? = null,
-        val fromMinute: Int,
-        val untilMinute: Int,
-        val dates: List<String> = emptyList(),
-    )
-
-    @Serializable
-    private class RuleZoneEntry(
-        val id: String,
-        val authority: String,
-        val timeZone: String,
-        /** "slow"; left out for no riding. */
-        val kind: String = "noRide",
-        /** A slow one's speed, where the city gives one. */
-        val maxSpeedKph: Double? = null,
-        val firstDay: String,
-        val hours: List<HoursEntry>,
-        val source: String,
-        /** A street's centrelines; or, for an area, its ring as latitude, longitude, latitude, longitude… */
-        val lines: List<DoubleArray> = emptyList(),
-        val ring: DoubleArray? = null,
-    )
-
-    @Serializable
-    private class HoursEntry(val fromMinute: Int, val untilMinute: Int)
-
-    /** A city whose zones the app downloads, its bounds south, west, north, east. */
-    @Serializable
-    private class ZoneDownloadEntry(
-        val id: String,
-        val place: String,
-        val authority: String,
-        val timeZone: String,
-        val source: String,
-        val bounds: DoubleArray,
-    )
 
     /** Where each country's total stands zoomed out, latitude and longitude, the countries' credits, and their regions'. */
     @Serializable
@@ -353,16 +261,102 @@ internal class CatalogCoverage(
     val regionTotals: Map<String, Map<String, ScooterRegion>>,
 )
 
+/** The night bans and the streets' rules the app was built with, read from its rules.json the first time either is used. */
+internal class CatalogRules private constructor(val curfews: List<RentalCurfew>, val ruleZones: List<CityRuleZone>) {
+    companion object {
+        val bundled: CatalogRules by lazy { load() }
+
+        private fun load(): CatalogRules {
+            val file = CatalogData.decode("rules", File.serializer())
+            return CatalogRules(
+                curfews = file.curfews.map { curfew ->
+                    RentalCurfew(
+                        city = curfew.city,
+                        timeZone = curfew.timeZone,
+                        nights = curfew.nights.map { RentalCurfew.Night(it.evenings?.toSet(), it.fromMinute, it.untilMinute, it.dates) },
+                        areas = curfew.areas.map(::points),
+                    )
+                },
+                ruleZones = file.ruleZones.map { zone ->
+                    val kind = checkNotNull(ScooterZoneKind.fromRawValue(zone.kind)) { "Unknown rule ${zone.kind}" }
+                    val hours = zone.hours.map { CityRuleZone.Hours(it.fromMinute, it.untilMinute) }
+                    zone.ring?.let { ring ->
+                        CityRuleZone.area(
+                            id = zone.id,
+                            authority = zone.authority,
+                            timeZone = zone.timeZone,
+                            kind = kind,
+                            maxSpeedKph = zone.maxSpeedKph,
+                            firstDay = zone.firstDay,
+                            hours = hours,
+                            source = zone.source,
+                            ring = points(ring),
+                        )
+                    } ?: CityRuleZone(
+                        id = zone.id,
+                        authority = zone.authority,
+                        timeZone = zone.timeZone,
+                        kind = kind,
+                        maxSpeedKph = zone.maxSpeedKph,
+                        firstDay = zone.firstDay,
+                        hours = hours,
+                        source = zone.source,
+                        lines = zone.lines.map(::points),
+                    )
+                },
+            )
+        }
+
+        /** Latitude, longitude, latitude, longitude… */
+        private fun points(values: DoubleArray): List<GeoPoint> {
+            check(values.size % 2 == 0) { "A line needs pairs of coordinates" }
+            return List(values.size / 2) { GeoPoint(values[2 * it], values[2 * it + 1]) }
+        }
+    }
+
+    @Serializable
+    private class File(val curfews: List<CurfewEntry>, val ruleZones: List<RuleZoneEntry>)
+
+    @Serializable
+    private class CurfewEntry(val city: String, val timeZone: String, val nights: List<NightEntry>, val areas: List<DoubleArray>)
+
+    @Serializable
+    private class NightEntry(
+        val evenings: List<Int>? = null,
+        val fromMinute: Int,
+        val untilMinute: Int,
+        val dates: List<String> = emptyList(),
+    )
+
+    @Serializable
+    private class RuleZoneEntry(
+        val id: String,
+        val authority: String,
+        val timeZone: String,
+        /** "slow"; left out for no riding. */
+        val kind: String = "noRide",
+        /** A slow one's speed, where the city gives one. */
+        val maxSpeedKph: Double? = null,
+        val firstDay: String,
+        val hours: List<HoursEntry>,
+        val source: String,
+        /** A street's centrelines; or, for an area, its ring as latitude, longitude, latitude, longitude… */
+        val lines: List<DoubleArray> = emptyList(),
+        val ring: DoubleArray? = null,
+    )
+
+    @Serializable
+    private class HoursEntry(val fromMinute: Int, val untilMinute: Int)
+}
+
 /**
  * The cities' zones built into the app, a file a city, which the build cuts out of the city-zones.json that
- * scripts/generate-provider-catalog.mjs writes beside catalog.json (android/scripts/split-city-zones.mjs). Only the map's
+ * scripts/generate-provider-catalog.mjs writes beside catalog.json (android/scripts/split-catalog.mjs). Only the map's
  * zones need them, from zoom 14 in: a city's are read off the main thread the first time the map is over it, and the map
  * doesn't wait for them (ScooterCatalog.readRuleZones). Until 25 December 2026 every launch read all 78 cities', 11.5 MB,
  * and kept them, whichever town it opened on.
  */
 internal object CityZoneData {
-    private const val FOLDER = "/com/plhery/scootradar/core/generated/city-zones"
-
     /** A city, and its zones once they are read. */
     private class City(val id: String, val bounds: GeoBounds) {
         private val read = lazy { load(id) }
@@ -372,14 +366,32 @@ internal object CityZoneData {
 
     /** The cities in the catalog's order, as the map draws their zones, without them. */
     private val cities: List<City> by lazy {
-        decode("index", ListSerializer(CityBoundsEntry.serializer())).map { city ->
+        CatalogData.decode("city-zones/index", ListSerializer(CityBoundsEntry.serializer())).map { city ->
             City(city.id, CatalogData.bounds(DoubleArray(4) { degrees(city.bounds[it]) }))
+        }
+    }
+
+    /** Those cities' ids. */
+    val cityIDs: Set<String> by lazy { cities.mapTo(LinkedHashSet()) { it.id } }
+
+    /** The cities whose zones the app downloads instead, as data/city-zones.json had them when the app was built. */
+    val downloads: List<CityZoneDownload> by lazy {
+        CatalogData.decode("city-zones/downloads", ListSerializer(ZoneDownloadEntry.serializer())).map { city ->
+            CityZoneDownload(
+                id = city.id,
+                place = city.place,
+                authority = city.authority,
+                timeZone = city.timeZone,
+                source = city.source,
+                bounds = CatalogData.bounds(city.bounds),
+            )
         }
     }
 
     /** Reads which cities there are, and none of their zones. */
     fun readIndex() {
-        cities
+        cityIDs
+        downloads
     }
 
     /** Every city's zones, which reads them all: the app asks for those [over] its map. */
@@ -396,15 +408,8 @@ internal object CityZoneData {
         for (city in cities) if (city.bounds.intersects(over)) city.zones
     }
 
-    @OptIn(ExperimentalSerializationApi::class)
-    private fun <T> decode(name: String, serializer: KSerializer<T>): T {
-        val resource = "$FOLDER/$name.json"
-        return checkNotNull(CityZoneData::class.java.getResourceAsStream(resource)) { "$resource is missing" }
-            .use { Json.decodeFromStream(serializer, it) }
-    }
-
     private fun load(id: String): List<CityRuleZone> {
-        val city = decode(id, CityZonesEntry.serializer())
+        val city = CatalogData.decode("city-zones/$id", CityZonesEntry.serializer())
         return city.zones.map { zone ->
             CityRuleZone(
                 id = zone.id,
@@ -429,6 +434,17 @@ internal object CityZoneData {
         check(microdegrees.size % 2 == 0) { "A ring needs pairs of coordinates" }
         return List(microdegrees.size / 2) { GeoPoint(degrees(microdegrees[2 * it]), degrees(microdegrees[2 * it + 1])) }
     }
+
+    /** A city whose zones the app downloads, its bounds south, west, north, east. */
+    @Serializable
+    private class ZoneDownloadEntry(
+        val id: String,
+        val place: String,
+        val authority: String,
+        val timeZone: String,
+        val source: String,
+        val bounds: DoubleArray,
+    )
 
     /** A city and its zones' box, south, west, north, east, in whole millionths of a degree. */
     @Serializable

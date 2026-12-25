@@ -83,7 +83,7 @@ object LiveCatalog {
     private fun launchSession(store: LiveCatalogStore?): LiveCatalogSession {
         val copy = store?.read() ?: return LiveCatalogSession(null)
         val snapshot = try {
-            LiveCatalogSnapshot.parse(copy.data, bundledTowns = CatalogData.bundled.cities.size)
+            LiveCatalogSnapshot.parse(copy.data, CatalogData.bundledTowns)
         } catch (_: LiveCatalogInvalid) {
             // The build's catalog alone; the copy stays, and the next one the website sends takes its place.
             return LiveCatalogSession(null)
@@ -130,7 +130,7 @@ internal class LiveCatalogSession private constructor(
         swissKeys = ScooterProvider.bundledSwiss.mapTo(HashSet()) { it.rawValue } + snapshot?.swissKeys.orEmpty(),
         matchers = snapshot?.matchers ?: ScooterProvider.bundledMatchers,
         rentalPolicies = rentalLinkPolicies + snapshot?.rentalPolicies.orEmpty(),
-        catalogData = { snapshot?.let { CatalogData.bundled.replacing(it.coverage) } ?: CatalogData.bundled },
+        catalogData = { snapshot?.let { CatalogData(it.coverage) } ?: CatalogData.bundled },
     )
 
     private val byKey: Map<String, ScooterProvider> = providers.associateBy { it.rawValue }
@@ -533,7 +533,7 @@ class LiveCatalogUpdater(
     private val now: () -> Instant = Instant::now,
     private val files: CoroutineContext = Dispatchers.IO,
     /** How many towns the build's catalog has, which a file is to have nearly as many of. */
-    private val bundledTowns: () -> Int = { CatalogData.bundled.cities.size },
+    private val bundledTowns: () -> Int = { CatalogData.bundledTowns },
     /** The copy this process installed, if it installed one: its revision and ETag. */
     private val installed: () -> Pair<String, String?>? = { LiveCatalog.session.let { session -> session.snapshot?.let { it.revision to session.etag } } },
 ) {

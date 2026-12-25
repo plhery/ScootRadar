@@ -21,7 +21,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 // The catalog the iPhone app has in ProviderCatalog.generated.swift, read from the generated
-// catalog.json (CatalogData) the first time it is used, as Swift's static lets are.
+// files (CatalogData) the first time each is used, as Swift's static lets are.
 
 data class ScooterCity(
     val id: String,
@@ -483,6 +483,11 @@ interface ScooterCatalog {
         fun load() {
             CatalogData.value
             CityZoneData.readIndex()
+        }
+
+        /** Reads the night bans and the streets' rules, as the app does beside [load], on another thread. */
+        fun loadRules() {
+            CatalogRules.bundled
         }
     }
 

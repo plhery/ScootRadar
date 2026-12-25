@@ -28,6 +28,8 @@ import com.plhery.scootradar.core.model.LiveCatalogFixtures.withTestBrand
 import com.plhery.scootradar.core.model.LiveCatalogFixtures.without
 import java.io.File
 import java.net.URI
+import java.net.URLClassLoader
+import java.util.function.Function
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.JsonArray
@@ -85,6 +87,8 @@ class LiveCatalogTest {
         assertEquals(bundled.anchors, live.anchors)
         assertEquals(bundled.credits, live.credits)
         assertEquals(bundled.regionTotals, live.regionTotals)
+        // Checked against the build's towns, counted as the app was built.
+        assertEquals(bundled.cities.size, CatalogData.bundledTowns)
         // What the file does not hold stays the build's.
         assertSame(bundled.curfews, live.curfews)
         assertSame(bundled.zoneDownloads, live.zoneDownloads)
@@ -605,6 +609,35 @@ class LiveCatalogTest {
         LiveCatalog.configure(LiveCatalogStore.standard(folder.root))
         assertEquals(ScooterProvider.bundled, ScooterProvider.entries)
         assertEquals("\"def\"", LiveCatalog.session.etag)
+    }
+
+    /** Which would read 740 kB of the same sections for nothing, at every launch. */
+    @Test
+    fun aLaunchWithACopySavedLeavesTheBuildsCatalogUnread() {
+        assertTrue(LiveCatalogStore.standard(folder.root).write(LiveCatalogStore.Copy(realBytes, etag = null)))
+        assertEquals("${real.string("revision")}, the build's unread", launched(folder.root))
+        assertEquals("null, the build's read", launched(folder.newFolder()))
+    }
+
+    /** The catalog a new process of the app starts with, whose copy is in [files]: its classes are loaded anew for it. */
+    private fun launched(files: File): String {
+        val classes = System.getProperty("java.class.path").split(File.pathSeparator).map { File(it).toURI().toURL() }
+        return URLClassLoader(classes.toTypedArray(), ClassLoader.getPlatformClassLoader()).use { loader ->
+            @Suppress("UNCHECKED_CAST")
+            val launch = loader.loadClass(Launch::class.java.name).getConstructor().newInstance() as Function<File, String>
+            launch.apply(files)
+        }
+    }
+
+    /** What the app reads of the catalog as it starts (ScooterApplication), then as its map and its search open. */
+    class Launch : Function<File, String> {
+        override fun apply(files: File): String {
+            LiveCatalog.configure(LiveCatalogStore.standard(files))
+            ScooterCatalog.Generated.load()
+            ScooterCatalog.Generated.loadRules()
+            check(ScooterCityCatalog.cities.isNotEmpty() && ScooterProvider.entries.isNotEmpty())
+            return "${LiveCatalog.installedRevision}, the build's ${if (CatalogData.isBundledRead) "read" else "unread"}"
+        }
     }
 
     @Test

@@ -3,9 +3,9 @@
 The zones a city sets for shared scooters (`data/city-zones.json`, see
 DATA_SOURCES.md, "Ride and parking zones") are built into both apps: on the
 iPhone as `CityZones.generated.json` in the app, of which `BuiltInCityZones`
-reads a city when a view first comes near it, and in `catalog.json` on Android. Until
-2 November 2026 the iPhone had them as Swift number literals in
-`ProviderCatalog.generated.swift`.
+reads a city when a view first comes near it, and on Android in a file for each
+city (see "Android" below). Until 2 November 2026 the iPhone had them as Swift
+number literals in `ProviderCatalog.generated.swift`.
 By 30 October 2026 they were 4 MB of the iPhone's 5.15 MB catalog, and the iOS
 check on GitHub took 23.5 of its 30 minutes, longer with every city: Berlin's
 no-parking zones alone would have taken the catalog to about 6.8 MB. A city
@@ -30,7 +30,7 @@ reads, and `npm run check:providers` checks them as it checks the catalogs:
 
 - `public/zones/v1/<id>.json`, a city's zones: its id, then each zone's id,
   kind and ring, one zone a line, the ring as latitude, longitude, latitude,
-  longitude… as in Android's `catalog.json`. Only the kinds the apps draw
+  longitude… as in the apps' own. Only the kinds the apps draw
   (no riding, no parking, slow, parking) are there, as in the catalogs: the
   pavements and racks-only areas only the website draws are left out.
 - `public/zones/v1/index.json`, the cities to download: for each its id,
@@ -121,11 +121,19 @@ city zones they would be drawn twice.
 
 ## Android
 
-The Android app reads `catalog.json`, from which download cities are left out
-as from the iPhone's catalog. Until it downloads them it does not show them;
-it is to do as the iPhone app does, from the same files. `catalog.json` has no
-list of the download cities yet: Android's decoder refuses keys it does not
-know, so the generator adds one only with the Kotlin that reads it.
+The generator writes Android's catalog as `catalog.json` and the built-in zones
+as `city-zones.json`, neither of which is in the app: the build cuts them into
+the files the app reads apart (`android/scripts/split-catalog.mjs`). Of those,
+`city-zones/<id>.json` is a built-in city's zones, `city-zones/index.json` says
+where those cities are, and `city-zones/downloads.json` lists the download
+cities as they were when the app was built. A city's file is read the first
+time a view from zoom 14 comes over the city, away from the main thread
+(`CityZoneData`). Until 25 December 2026 every launch read the zones of all the
+built-in cities, 11.5 MB.
+
+The app downloads the other cities as the iPhone app does, from the same files
+and by the same rules (`CityZoneDownloads`), and keeps them in its caches
+directory (`CityZones/v1`).
 
 ## Adding a city
 

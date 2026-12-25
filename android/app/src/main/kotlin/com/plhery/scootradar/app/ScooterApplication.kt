@@ -7,9 +7,9 @@ import com.plhery.scootradar.core.model.ScooterCatalog
 import kotlin.concurrent.thread
 
 /**
- * The app: it makes the [AppContainer] and sets :core's hooks before any screen shows, and reads the catalog's
- * megabyte meanwhile, with the live catalog it saved (docs/live-catalog.md), which the first screen would otherwise
- * read on the main thread.
+ * The app: it makes the [AppContainer] and sets :core's hooks before any screen shows, and reads the catalog
+ * meanwhile, the live one if it saved one (docs/live-catalog.md), which the first screen would otherwise read on the
+ * main thread.
  */
 open class ScooterApplication : Application() {
     lateinit var container: AppContainer
@@ -23,6 +23,7 @@ open class ScooterApplication : Application() {
         // Before anything reads the catalog: its first read, just below, installs the copy saved for the whole process.
         LiveCatalog.configure(LiveCatalogStore.standard(filesDir))
         thread(name = "Catalog") { ScooterCatalog.Generated.load() }
+        thread(name = "Rules") { ScooterCatalog.Generated.loadRules() }
         container = AppContainer(this, asksForLiveCatalog = asksForLiveCatalog)
         container.setHooks()
         container.watchNetwork()
