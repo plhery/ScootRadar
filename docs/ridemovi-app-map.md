@@ -182,6 +182,15 @@ the lists incomplete, the town's sweeps ask for the vehicles alone for six hours
   30 m of one, 48 of 49 in Alghero and 46 of 46 in Imperia. A place a sweep does
   not list goes only if a reply reached there, as each lists 30 at most, or
   if none has listed it for two weeks.
+- **Checked against the vehicles** of all ten towns, on 25 December 2026: those more
+  than 15 m inside a no-parking area stand at its places. Within 25 m of one are
+  73 of 83 in Wuppertal's two large areas, 118 of 146 in Thessaloniki, 62 of 66 in
+  Lecce's and 8 of 9 in Piacenza's. Parma's large area has 33 holes instead: of the
+  58 within its outline, 30 stand in a hole and 13 within 25 m of one. Köln's and
+  Bergen's replies list no place, though a ride may end at some: of the 193 in
+  Köln's centre, an area of 34 km², 168 stand within 25 m of a place that Voi or
+  Dott lists, and in Bergen 15 stand in small groups with Ryde's in the area north
+  of the centre. The map shows those two areas without places, as RideMovi gives them.
 
 On 24 December 2026, around each town's centre:
 
