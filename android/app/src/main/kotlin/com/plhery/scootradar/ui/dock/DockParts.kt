@@ -1,10 +1,5 @@
 package com.plhery.scootradar.ui.dock
 
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.withInfiniteAnimationFrameNanos
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -27,11 +22,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
@@ -88,6 +85,7 @@ import com.plhery.scootradar.ui.theme.monospacedDigit
 import com.plhery.scootradar.ui.theme.scootColors
 import com.plhery.scootradar.ui.theme.weight
 import kotlin.math.roundToInt
+import kotlinx.coroutines.delay
 
 // The dock's small views in ios/ScootRadar/Views/ScooterControls.swift: DockStatusLabel, DockNoteRow, TryAgainPill,
 // DockCardHeader, DockSymbolTile, DockActionRow and its style, LiveIndicator, and SwiftUI's ProgressView.
@@ -502,23 +500,30 @@ internal fun DockCloseButton(label: String, onClick: () -> Unit, modifier: Modif
     }
 }
 
-/** The green dot of live data, with a ring that grows and fades every 1.6 s; a still ring under Reduce Motion. */
+/**
+ * The green dot of live data, with a ring that grows and fades every 1.6 s; a still ring under Reduce Motion. It turns
+ * for as long as the map is open, and each step of it has the whole window drawn again, the glass's blur of the map
+ * with it: so it takes some thirty steps a second, whatever the screen's rate, which for a ring growing by 3 dp looks
+ * the same, and it is drawn in a layer of its own, not with the dock's words.
+ */
 @Composable
 internal fun LiveIndicator() {
     val colors = scootColors
     val still = LocalReduceMotion.current
-    val pulse = if (still) {
-        null
-    } else {
-        rememberInfiniteTransition(label = "live").animateFloat(
-            initialValue = 0f,
-            targetValue = 1f,
-            animationSpec = infiniteRepeatable(tween(1600, easing = IosMotion.easeOut.easing), RepeatMode.Restart),
-            label = "pulse",
-        )
+    val pulse = remember { mutableFloatStateOf(0f) }
+    if (!still) {
+        LaunchedEffect(Unit) {
+            val start = withInfiniteAnimationFrameNanos { it }
+            while (true) {
+                delay(PULSE_STEP_MILLIS)
+                // As fast as the phone's animations go, which its settings may slow down or speed up.
+                val slowness = (coroutineContext[MotionDurationScale]?.scaleFactor ?: 1f).toDouble()
+                withInfiniteAnimationFrameNanos { now -> pulse.floatValue = livePulse(((now - start) / slowness).toLong()) }
+            }
+        }
     }
-    Canvas(Modifier.size(7.dp).clearAndSetSemantics {}) {
-        val t = pulse?.value
+    Canvas(Modifier.size(7.dp).graphicsLayer().clearAndSetSemantics {}) {
+        val t = if (still) null else pulse.floatValue
         val opacity = if (t == null) 0.18f else 0.32f * (1 - t)
         val scale = if (t == null) 1.35f else 0.8f + 0.95f * t
         val ring = 2.dp.toPx() * scale
@@ -530,6 +535,15 @@ internal fun LiveIndicator() {
         drawCircle(colors.systemGreen)
     }
 }
+
+/** How far the live dot's ring has grown, from 0 to 1, [nanos] after its first: it starts over every 1.6 s. */
+internal fun livePulse(nanos: Long): Float =
+    IosMotion.easeOut.easing.transform((nanos % PULSE_NANOS).toFloat() / PULSE_NANOS)
+
+private const val PULSE_NANOS = 1_600_000_000L
+
+/** Waited before the frame that takes the ring's next step: the second one of a 60 Hz screen, the fourth of a 120 Hz one. */
+private const val PULSE_STEP_MILLIS = 25L
 
 /**
  * Scooters drawn faded that nothing is collecting: a hollow dot, as still as they are, in front of "faded ones last
