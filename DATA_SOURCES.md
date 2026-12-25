@@ -753,6 +753,10 @@ Hopp's towns and the regional GBFS systems publish in `geofencing_zones`:
   and no-parking areas come from its rider map, in the replies that list its
   scooters, once a day (see
   [Areas and parking places](docs/ridemovi-app-map.md#areas-and-parking-places)).
+- Whoosh publishes none either. Since 25 December 2026 the forbidden areas of its
+  rider map, where it says a scooter stops, are drawn as no riding, from the list
+  its sweeps read each hour (see
+  [Forbidden areas](docs/whoosh-app-map.md#forbidden-areas)).
 
 Streets where a city or its police forbids riding, in `data/rule-zones.json`,
 are drawn as no riding's zones are, from zoom 14 whether the layer is on or

@@ -796,11 +796,10 @@
   },
   "whoosh/areas": {
     "read": [
-      "areas[].type", "areas[].enabled", "areas[].borders.**"
+      "areas[].type", "areas[].enabled", "areas[].name", "areas[].borders.**"
     ],
     "left": {
-      "areas[].id": "number of the area",
-      "areas[].name": "operator's name for the area"
+      "areas[].id": "number of the area"
     }
   },
   "whoosh/vehicles": {

@@ -5,13 +5,16 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { dockModel, type DockInput } from '../src/lib/dockModel';
 import { translate, type AppLocale } from '../src/lib/i18n';
 import { REGIONAL_SCOOTER_SYSTEMS, regionalSource } from '../src/lib/regionalScooterSystems';
+import { independentCollectableFeeds } from '../src/lib/scooterFeeds';
 import { buildCityOverview, querySnapshot, type FeedSnapshot, type MobilitySnapshot } from '../src/lib/scooterSnapshots';
 import { activeSeasonalPause, snapshotPaused } from '../src/lib/seasonalPauses';
 import { formatUiText } from '../src/lib/uiText';
+import { fetchFeedZones } from '../src/lib/zoneFeeds';
 import { collectSnapshotFeed } from './collectFeed';
 import { createSnapshotMetrics } from './metrics';
 import {
-  WhooshClient, collectWhooshRegion, noteWhooshAreas, parseWhooshRideAreas, parseWhooshVehicles, rideAreaOvershootMeters, whooshMapViews, whooshRideAreaOvershoots,
+  WhooshClient, collectWhooshRegion, parseWhooshRideAreas, parseWhooshVehicles, rideAreaOvershootMeters, whooshMapViews, whooshRideAreaOvershoots,
+  withWhooshAppCollectors,
 } from './whooshApp';
 import '@/test/languages';
 
@@ -234,24 +237,32 @@ describe('Whoosh map contract', () => {
     } finally { warn.mockRestore(); }
   });
 
-  it('writes a region\'s areas to the log once a day, with the scooters inside the ones that are not ride polygons', () => {
-    const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
-    try {
-      const square = (south: number, west: number) => ({ coordinates: [{ lat: south, lng: west }, { lat: south + 0.01, lng: west },
-        { lat: south + 0.01, lng: west + 0.01 }, { lat: south, lng: west + 0.01 }] });
-      const payload = { areas: [{ type: 'LIMITED', enabled: true, name: 'ride', borders: square(1, 2) },
-        { type: 'FORBIDDEN', enabled: true, name: 'Parque', borders: square(1, 2) },
-        { type: 'FORBIDDEN', enabled: false, borders: square(3, 2) }, { type: 'FORBIDDEN', enabled: true, borders: null }, null] };
-      const scooters = [{ lat: 1.005, lng: 2.005 }, { lat: 1.02, lng: 2.005 }], noted = new Map<string, number>();
-      noteWhooshAreas(REGION, payload, scooters, 0, noted);
-      noteWhooshAreas(REGION, payload, scooters, 19 * 3600_000, noted);
-      noteWhooshAreas('other', undefined, scooters, 0, noted);
-      expect(log.mock.calls.map(([line]) => JSON.parse(String(line)))).toEqual([{ event: 'whoosh_areas', region: REGION,
-        types: { LIMITED: 1, FORBIDDEN: 2, 'FORBIDDEN off': 1 }, scooters: 2,
-        others: [['FORBIDDEN', 'Parque', 1.005, 2.005, 123.9, 1], ['FORBIDDEN off', '', 3.005, 2.005, 123.8, 0]] }]);
-      noteWhooshAreas(REGION, payload, scooters, 21 * 3600_000, noted);
-      expect(log).toHaveBeenCalledTimes(2);
-    } finally { log.mockRestore(); }
+  it('reads its forbidden areas as no-riding zones, from the list its sweeps read, and leaves out what it can\'t tell', async () => {
+    const square = (south: number, west: number, name?: unknown) => ({ id: 7, enabled: true, type: 'FORBIDDEN', name, borders: { coordinates: [
+      { lat: south, lng: west }, { lat: south + 0.002, lng: west }, { lat: south + 0.002, lng: west + 0.002 }, { lat: south, lng: west + 0.002 }] } });
+    const closed = square(1.012, 2.012, 'NRZ closed ring');
+    closed.borders.coordinates.push({ ...closed.borders.coordinates[0] });
+    const listed = { areas: [...areas.areas, square(1.005, 2.005, 'Cementerio'), closed, square(3, 4, 'the nearest region\'s'),
+      square(1.01, 2.01, 'no parking la granja'), { ...square(1.01, 2.01, 'off'), enabled: false }, square(1.01, 200, 'broken'),
+      { ...square(1.01, 2.01, 'a line'), borders: { coordinates: [{ lat: 1, lng: 2 }, { lat: 1, lng: 2.1 }] } },
+      { ...square(1.01, 2.01), borders: null }, { ...square(1.01, 2.01), type: 'SLOW' }] };
+    const { client, mock } = await fixture({ areas: () => listed });
+    const system = { ...REGIONAL_SCOOTER_SYSTEMS.find(entry => entry.provider === 'whoosh' && entry.whooshAppRegion)!,
+      whooshAppRegion: REGION, bounds: coverage };
+    const feed = withWhooshAppCollectors(independentCollectableFeeds(), [system], client).find(feed => feed.id.endsWith(`:${system.id}`))!;
+    await feed.collect();
+    const requests = mock.mock.calls.length;
+    const zones = await fetchFeedZones(feed.id, feed.provider, feed.zoneSource!);
+    expect(zones).toEqual([
+      expect.objectContaining({ id: `whoosh:${REGION}:1`, provider: 'whoosh', kind: 'noRide',
+        polygons: [[[[1.005, 2.005], [1.007, 2.005], [1.007, 2.007], [1.005, 2.007], [1.005, 2.005]]]] }),
+      expect.objectContaining({ id: `whoosh:${REGION}:2`, kind: 'noRide' }),
+    ]);
+    expect(zones[1].polygons[0][0]).toHaveLength(5);
+    // The sweep had read the list, so the zones ask the operator nothing.
+    expect(mock).toHaveBeenCalledTimes(requests);
+    const off = await fixture({ closed: true, areas: () => listed });
+    expect(await off.client.forbidden(REGION, coverage)).toEqual([]);
   });
 
   it('renews one session for concurrent collections and binds requests to the reviewed region', async () => {

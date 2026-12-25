@@ -201,6 +201,44 @@ Cold sweeps and watched regions can take longer than the normal minute interval.
 A region nobody looks at is swept once a day, between 08:00 and 21:00 there
 (`APP_MAP_IDLE_INTERVAL_MS`), as every app map.
 
+## Forbidden areas
+
+Since 25 December 2026 the map draws the enabled `FORBIDDEN` polygons of the
+same `/areas` list as no-riding zones, with no request more: the list is read
+once an hour for the sweeps. Before, they were read and dropped.
+
+What the word means was checked first, as the reply gives a type and no rule:
+
+- Whoosh says a scooter stops in what its app draws as a forbidden zone: in
+  Russia "marked red in the app", where scooters "stop responding to the
+  throttle" ([Sobaka.ru, 12 March 2022](https://www.sobaka.ru/city/city/146489)),
+  and for all its countries "before it stops once entering the No Traffic Zone"
+  ([Whoosh, 6 November 2022](https://whoosh.bike/news/scooter_audio_signals_get_renewed)).
+  Porto Alegre's city hall says the same of its launch there
+  ([27 October 2023](https://prefeitura.poa.br/gp/noticias/porto-alegre-recebe-450-patinetes-eletricos-compartilhados)),
+  and São Paulo's press of the launch there
+  ([Mobile Time, 13 December 2024](https://www.mobiletime.com.br/noticias/13/12/2024/whoosh-patinetes/)).
+  No source found describes a red zone where only parking is off.
+- The operator's own names for the polygons of this type say it too: "No
+  Ridding zone Trindade 2" (Florianópolis), "NRZ Montt" and "NoRidign Padre"
+  (Temuco), "renca zona roja" and "Prohibido SJ LL" (Santiago), "Prohibido
+  Ingreso al condominio" (La Serena). Most others are named for a cemetery, a
+  square, a park, a mall or a median: eleven looked up on OpenStreetMap, in seven
+  towns, have their middle within 100 m of the place's own (Barigui, Curitiba's
+  largest park, 470 m). Curitiba's "Mercado Municipal" lies 1.4 km from it.
+- In the first sweep after 01:40 UTC that day, 74 of the 16 open regions' 19,618
+  scooters stood in one of the 189 drawn, 30 of them in Monterrey, whose 79 are
+  mostly squares, parks and medians, and 21 in Santiago.
+
+One is left out: Santiago's "no parking la granja", 877 hectares, a whole
+commune. Its name says parking and its type says riding, and none of the
+3,879 scooters stood in it, so nothing tells which holds; any polygon whose name
+says "no parking" is treated the same. A polygon outside the region's own bounds
+is the nearest region's (Viña del Mar lists Santiago's), and is left to it. São
+Paulo lists none. A region closed for its season has none, as its list isn't
+read then. Ending a ride is another matter: Whoosh ends one only at a "P" of its
+app, which this map doesn't read.
+
 ## Night rules
 
 On 25 October 2026 no town of a Whoosh region outside Europe had a night ban

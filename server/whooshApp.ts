@@ -2,11 +2,12 @@ import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { feedFields } from '../src/lib/feedFields';
-import { boundsContainPoint, polygonContainsPoint } from '../src/lib/geo';
+import { boundsContainPoint } from '../src/lib/geo';
 import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
 import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterFeeds';
 import type { MapBounds, Vehicle } from '../src/lib/types';
 import type { BikeType } from '../src/lib/vehicleKinds';
+import { simplifyRing, storedZone, type StoredZone } from '../src/lib/zones';
 import { Pacer, SweepProgress, nearestFirst } from './sweeps';
 
 const ORIGIN = 'https://api.whoosh.bike';
@@ -32,7 +33,7 @@ const regionId = (value: string) => /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12
 interface Credentials { version: 1; clientId: string; apiKey: string; refreshToken: string; deviceId: string }
 interface Lease { idToken: string; accessToken: string; expiresAt: number; credentials: Credentials }
 interface Options { sessionPath?: string; fetch?: typeof fetch; now?: () => number; intervalMs?: number; timeoutMs?: number }
-interface Metadata { closed: boolean; areas: MapBounds[]; listed?: unknown; expiresAt: number }
+interface Metadata { closed: boolean; areas: MapBounds[]; forbidden: StoredZone[]; expiresAt: number }
 interface WhooshScooter { id: string; lat: number; lng: number; battery: number | null; range: number | null; vehicle_type?: BikeType }
 /**
  * A sweep's scooters as it finds them, a call for each view it finishes, and how far the region's ride area reaches
@@ -92,42 +93,24 @@ export function parseWhooshRideAreas(payload: unknown): MapBounds[] {
   });
 }
 
-/** When each region's areas were last written to the log. */
-const areasNoted = new Map<string, number>();
 /**
- * A region's areas in the cache's log, once a day: how many of each type are switched on and off and, of the ones that
- * are not ride polygons, the operator's name, the middle, the size in hectares and how many of the region's scooters
- * stand inside, to see whether they are the forbidden zones the app draws, where Whoosh says a scooter stops
- * (docs/whoosh-app-map.md).
+ * The areas where riding is off, from the same list: Whoosh calls FORBIDDEN what its app draws as a forbidden zone, and
+ * says a scooter stops in one (docs/whoosh-app-map.md). One whose own name says "no parking" is left out, as nothing
+ * tells whether riding stops there, and so is one with a broken outline: neither fails the region's sweep.
  */
-export function noteWhooshAreas(region: string, payload: unknown, scooters: readonly { lat: number; lng: number }[], now: number, noted = areasNoted) {
+export function parseWhooshForbiddenAreas(payload: unknown, region: string): StoredZone[] {
   const areas = object(payload)?.areas;
-  if (!Array.isArray(areas) || now - (noted.get(region) ?? -Infinity) < 20 * 3600_000) return;
-  noted.set(region, now);
-  const types: Record<string, number> = {};
-  const others = areas.map(object).flatMap(area => {
-    if (!area) return [];
-    const type = `${area.type}${area.enabled === true ? '' : ' off'}`;
-    types[type] = (types[type] ?? 0) + 1;
+  if (!Array.isArray(areas)) return [];
+  return areas.flatMap((entry, index): StoredZone[] => {
+    const area = object(entry);
+    if (area?.type !== 'FORBIDDEN' || area.enabled !== true || /\bno[ _-]*parking\b/i.test(String(area.name ?? ''))) return [];
     const points = object(area.borders)?.coordinates;
-    if (area.type === 'LIMITED' || !Array.isArray(points)) return [];
-    const ring = points.map(point => [Number(object(point)?.lat), Number(object(point)?.lng)] as [number, number]);
-    const lats = ring.map(([lat]) => lat), lngs = ring.map(([, lng]) => lng);
-    const bounds = { south: Math.min(...lats), north: Math.max(...lats), west: Math.min(...lngs), east: Math.max(...lngs) };
-    if (ring.length < 3 || !validBounds(bounds)) return [];
-    const squareDegrees = Math.abs(ring.reduce((sum, [lat, lng], i) => {
-      const [nextLat, nextLng] = ring[(i + 1) % ring.length];
-      return sum + (nextLng - lng) * (nextLat + lat - 2 * bounds.south);
-    }, 0)) / 2;
-    const hectares = squareDegrees * METERS_PER_DEGREE ** 2 * Math.cos(bounds.south * Math.PI / 180) / 10_000;
-    const inside = scooters.filter(({ lat, lng }) => boundsContainPoint(bounds, lat, lng) && polygonContainsPoint(ring, lat, lng)).length;
-    return [[type, String(area.name ?? '').slice(0, 60), +((bounds.south + bounds.north) / 2).toFixed(4),
-      +((bounds.west + bounds.east) / 2).toFixed(4), +hectares.toFixed(1), inside]];
+    if (!Array.isArray(points) || points.length < 3) return [];
+    const ring = points.map(point => [object(point)?.lng, object(point)?.lat]);
+    const [first, last] = [ring[0], ring[ring.length - 1]];
+    const outline = simplifyRing(first[0] === last[0] && first[1] === last[1] ? ring : [...ring, first]);
+    return outline ? [storedZone({ id: `whoosh:${region}:${index}`, provider: 'whoosh', kind: 'noRide', polygons: [[outline]] })] : [];
   });
-  // Docker cuts a log line at 16 KB.
-  for (let i = 0; i === 0 || i < others.length; i += 80) {
-    console.log(JSON.stringify({ event: 'whoosh_areas', region, types, scooters: scooters.length, others: others.slice(i, i + 80) }));
-  }
 }
 
 /** Large, otherwise valid views can return zero; views can also stop at 300 devices. */
@@ -367,7 +350,7 @@ export class WhooshClient {
       if (info?.id !== region || typeof info.seasonIsOver !== 'boolean' || info.status !== 'ACTIVE') throw new Error('Invalid Whoosh region metadata');
       const listed = info.seasonIsOver ? undefined : await this.api(`/regions/location/${region}/areas`, region);
       const areas = info.seasonIsOver ? [] : parseWhooshRideAreas(listed);
-      const value = { closed: info.seasonIsOver, areas, listed, expiresAt: this.now() + METADATA_MS };
+      const value = { closed: info.seasonIsOver, areas, forbidden: parseWhooshForbiddenAreas(listed, region), expiresAt: this.now() + METADATA_MS };
       this.metadata.set(region, value);
       return value;
     })().finally(() => this.loading.delete(region));
@@ -378,6 +361,14 @@ export class WhooshClient {
   /** Whether the operator says the region's season is over, from its metadata, read once an hour. */
   async seasonOver(region: string): Promise<boolean> {
     return (await this.region(region)).closed;
+  }
+
+  /**
+   * The region's no-riding areas for the map's zones, from the list its sweeps read each hour. The list also holds the
+   * nearest region's (Viña del Mar's holds Santiago's), which are that region's to show.
+   */
+  async forbidden(region: string, coverage: MapBounds): Promise<StoredZone[]> {
+    return (await this.region(region)).forbidden.filter(zone => !outsideCoverage(zone.bounds, coverage));
   }
 
   /** The views nearest where people look go first (sweeps.ts). */
@@ -450,8 +441,6 @@ export class WhooshClient {
       sweep?.done(bounds);
     };
     for (const view of targets) await collect(view);
-    noteWhooshAreas(region, metadata.listed, [...vehicles.values()], this.now());
-    metadata.listed = undefined;
     return [...vehicles.values()];
   }
 }
@@ -478,11 +467,13 @@ export async function collectWhooshRegion(system: RegionalScooterSystem,
   return { observedAt: Date.now(), stale: false, vehicles: vehicles.map(published) };
 }
 
-export function withWhooshAppCollectors(feeds: CollectableScooterFeed[], systems: readonly RegionalScooterSystem[]) {
+export function withWhooshAppCollectors(feeds: CollectableScooterFeed[], systems: readonly RegionalScooterSystem[],
+  api: Pick<WhooshClient, 'seasonOver' | 'vehicles' | 'forbidden'> = client) {
   const regions = new Map(systems.filter(system => system.whooshAppRegion).map(system => [system.id, system]));
   return feeds.map(feed => {
     const region = regions.get(feed.id.slice(feed.id.indexOf(':') + 1));
     // Its client paces every request, and sweeps take up to three minutes.
-    return region ? { ...feed, paced: true, collect: () => collectWhooshRegion(region, client, feed.id) } : feed;
+    return region ? { ...feed, paced: true, zoneSource: { read: () => api.forbidden(region.whooshAppRegion!, region.bounds) },
+      collect: () => collectWhooshRegion(region, api, feed.id) } : feed;
   });
 }
