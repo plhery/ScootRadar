@@ -2277,6 +2277,12 @@ hold none but paused feeds, and can end the same way.
   feed read once more that day, none with a scooter). Their feeds stay in the
   catalogs until 4 January: then retire those still empty and take the areas out,
   or take out the area alone of a town whose scooters are back.
+  Since 25 December it says so in the other 14 too, where others rent beside the
+  empty Bird: Long Beach, Santa Monica, Culver City, Sacramento, Mesa,
+  Scottsdale, Yonkers, Innsbruck, Coimbra, Lisboa, Almada, Porto, Matosinhos and
+  Oeiras, by the same rule and to the same day (Bird's list, now on
+  [bird.co](https://bird.co/), read again on the 25th). Halifax is still on that
+  list, and Cherbourg's feed on one scooter: neither is listed as left.
   No notice found names Portugal, France or Switzerland, where Zürich's
   feed fell from 801 to 33 and Basel's from 203 to 30 (`bird-zurich`,
   `bird-basel`, Bird's own feeds on `mds.bird.co`). Zürich's then stopped

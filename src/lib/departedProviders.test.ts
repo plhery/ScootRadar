@@ -88,7 +88,7 @@ describe('the providers gone from a town', () => {
     expect(departedProvidersForViewport(about(49.3501, 8.1389), day)).toEqual([]);
   });
 
-  it('names Bird in its 13 French, Portuguese and American towns emptied since 28 November 2026 until they are read again on 4 January', () => {
+  it('names Bird in its 27 towns emptied since 28 November 2026 until they are read again on 4 January', () => {
     const phone = (lat: number, lng: number) => ({ south: lat - 0.05, north: lat + 0.05, west: lng - 0.0335, east: lng + 0.0335 });
     const towns = [
       ['Agen', '2026-12-01', 44.2033, 0.6163], ['Ajaccio', '2026-12-03', 41.9192, 8.7386], ['Blois', '2026-12-02', 47.5861, 1.3359],
@@ -96,17 +96,25 @@ describe('the providers gone from a town', () => {
       ['Vichy', '2026-12-03', 46.1278, 3.4266], ['Cascais', '2026-12-04', 38.6969, -9.4204], ['Covilhã', '2026-12-01', 40.2806, -7.5045],
       ['Maia', '2026-12-01', 41.233, -8.6222], ['Olhão', '2026-12-04', 37.027, -7.8411], ['Portimão', '2026-12-07', 37.1376, -8.5368],
       ['St. Louis', '2026-11-28', 38.627, -90.1994], ['Ogden', '2026-12-01', 41.2226, -111.97166],
+      // Where others rent too: Bird stood there with 0 until 25 December, or with a warning that its data failed. From the centres of
+      // Mesa and Scottsdale a phone's view reaches Tempe, where Bird still rents, so theirs are a little east and north of them.
+      ['Long Beach', '2026-11-30', 33.76696, -118.18923], ['Santa Monica', '2026-11-30', 34.0195, -118.4912],
+      ['Culver City', '2026-11-28', 34.0211, -118.3965], ['Sacramento', '2026-11-30', 38.58157, -121.4944],
+      ['Mesa', '2026-11-30', 33.41272, -111.83], ['Scottsdale', '2026-11-30', 33.56, -111.92567],
+      ['Yonkers', '2026-12-21', 40.93121, -73.89875], ['Innsbruck', '2026-12-01', 47.2651, 11.3988],
+      ['Coimbra', '2026-12-02', 40.2112, -8.4291], ['Lisboa', '2026-12-07', 38.7078, -9.1366],
+      ['Almada', '2026-12-05', 38.6831, -9.1576], ['Porto', '2026-12-06', 41.1502, -8.6103],
+      ['Matosinhos', '2026-12-04', 41.1807, -8.6822], ['Oeiras', '2026-12-10', 38.6926, -9.3123],
     ] as const;
+    // Spin left Santa Monica too.
+    const birdGone = (lat: number, lng: number, now: number) => departedProvidersForViewport(phone(lat, lng), now).filter(gone => gone.provider === 'bird');
     for (const [city, left, lat, lng] of towns) {
-      for (const now of [at('2026-12-23'), Date.parse('2027-01-04T23:59:59Z')]) {
-        expect(departedProvidersForViewport(phone(lat, lng), now), city).toEqual([{ provider: 'bird', city, left }]);
+      for (const now of [at('2026-12-25'), Date.parse('2027-01-04T23:59:59Z')]) {
+        expect(birdGone(lat, lng, now), city).toEqual([{ provider: 'bird', city, left }]);
       }
-      expect(departedProvidersForViewport(phone(lat, lng), Date.parse('2027-01-05T00:00:00Z')), city).toEqual([]);
+      expect(birdGone(lat, lng, Date.parse('2027-01-05T00:00:00Z')), city).toEqual([]);
     }
     expect(DEPARTED_AREAS.filter(area => area.until).map(area => area.city)).toEqual(towns.map(([city]) => city));
-    // Nor in Porto and Oeiras, beside Maia and Cascais, whose empty Bird feeds don't hold the hand back there.
-    expect(departedProvidersForViewport(phone(41.1496, -8.611), at('2026-12-23'))).toEqual([]);
-    expect(departedProvidersForViewport(phone(38.6979, -9.3017), at('2026-12-23'))).toEqual([]);
   });
 
   it('says that Dott still rents bikes in Bruxelles, as Bolt will, and of no operator that left its town', () => {

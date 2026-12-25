@@ -17,9 +17,12 @@ emoji in place of a count, and a tap says why:
   Bruxelles" and "No longer rents scooters here" instead. The apps say so from
   the first builds after 22 December 2026; those before say it has left.
   An area with an `until` is listed to the end of that day instead, whether
-  its month is shorter or longer: Bird's 13 French, Portuguese and American
-  towns where only its own emptied feed and its list of towns say it left are
-  listed to 4 January 2027, the day those feeds are read again.
+  its month is shorter or longer: Bird's 27 French, Portuguese, American and
+  Austrian towns where mostly only its own emptied feed and its list of towns
+  say it left are listed to 4 January 2027, the day those feeds are read again.
+  The 14 of them where others rent too are listed since 25 December only: Bird
+  stood there with 0, in Lisboa, Porto and Innsbruck, or with "No data from Bird
+  right now", in Long Beach.
 - **☃️ On a seasonal break**: an operator whose scooters are away for the
   season in the town at the view's centre, from the catalogs' seasonal pauses
   (`seasonal` in the `data/*-scooter-feeds.json` catalogs) or a feed its operator closed for
