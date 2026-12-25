@@ -290,7 +290,7 @@ describe('a town of bikes alone: Paris, with Dott\'s and Voi\'s e-bikes and no s
     const paris = searchCoveredCities('Paris', 'fr', true)[0];
     expect(paris).toMatchObject({ title: 'Paris', subtitle: 'France', covered: true, city: true });
     // Chosen, it is a city, which the map opens at city zoom, as Lyon, though the map page has no list of bike towns.
-    expect(toPlace(paris).city).toBe(true);
+    expect(toPlace(paris, COVERED_CITIES).city).toBe(true);
     expect(searchCoveredCities('Lyon', 'fr', true)[0]).not.toHaveProperty('city');
     // The apps' builds know no town of bikes alone.
     expect(searchCoveredCities('Paris', 'fr').some(city => city.title === 'Paris')).toBe(false);

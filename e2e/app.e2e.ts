@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { COUNTRY_CREDIT_LINKS } from '../src/generated/countries';
+import { COUNTRY_CREDIT_LINKS } from '../src/generated/mapStart';
 import { PROVIDER_KEYS } from '../src/generated/providers';
 import { visitFromSwitzerland } from './swissVisitor';
 

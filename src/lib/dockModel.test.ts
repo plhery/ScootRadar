@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { COVERED_CITY_TOTAL, COVERED_COUNTRY_TOTAL } from '@/lib/coveredCities';
+import { COVERED_CITIES, COVERED_CITY_TOTAL, COVERED_COUNTRY_TOTAL } from '@/lib/coveredCities';
 import { RENTAL_CURFEWS } from '@/lib/rentalCurfewCatalog';
 import {
   coverageBody,
@@ -55,6 +55,7 @@ function input(overrides: Partial<DockInput> = {}): DockInput {
     representedCount: 22,
     viewportProviders: ZURICH,
     viewportCenter: [47.3769, 8.5417],
+    cities: COVERED_CITIES,
     providerCounts: { lime: 7, voi: 9, bolt: 2, dott: 4 },
     providersInView: new Set(['lime', 'voi', 'bolt', 'dott']),
     enabledProviders: new Set(ALL),

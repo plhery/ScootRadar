@@ -1,11 +1,12 @@
 // @vitest-environment jsdom
 
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import AddressSearch from '@/components/AddressSearch';
 import { COVERED_CITIES } from '@/lib/coveredCities';
 import { I18nProvider } from '@/lib/i18n';
 import type { Place } from '@/lib/places';
+import { loadCities } from '@/lib/useCatalogCoverage';
 import '@/test/languages';
 
 // The device's time zone, whose country goes with a search without a map centre; UTC has none.
@@ -41,6 +42,10 @@ async function type(input: HTMLElement, text: string) {
   fireEvent.change(input, { target: { value: text } });
   await act(async () => vi.advanceTimersByTimeAsync(350));
 }
+
+// The page asks for the cities, and the open search for the time zones, before the first answer: a script that loads
+// here waits for no timer.
+beforeAll(async () => { await Promise.all([loadCities(), import('@/lib/timeZoneCountry')]); });
 
 beforeEach(() => {
   vi.useFakeTimers();

@@ -2,7 +2,7 @@
 import { renderHook, waitFor } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { dockModel, type DockInput } from '@/lib/dockModel';
-import { resetCatalogCoverage, useCatalogCoverage } from '@/lib/useCatalogCoverage';
+import { loadCities, resetCatalogCoverage, useCatalogCoverage, useCities } from '@/lib/useCatalogCoverage';
 
 // Skien in January, in its pause from 15 December, with nothing on the map.
 const SKIEN: [number, number] = [59.2075, 9.6107];
@@ -65,4 +65,23 @@ it('tells of catalogs that failed to load, and asks for them again at the next a
   rerender({ answer: JANUARY + 30_000 });
   await waitFor(() => expect(result.current).not.toBeNull(), { timeout: 10_000 });
   hooks.resetCatalogCoverage();
+});
+
+it('has no cities until they are wanted, then their own list, and keeps it when the catalogs come', async () => {
+  const { result, rerender } = renderHook(({ wanted }: { wanted: boolean }) => useCities(wanted), { initialProps: { wanted: false } });
+  expect(result.current).toBeNull();
+  rerender({ wanted: true });
+  await waitFor(() => expect(result.current).not.toBeNull(), { timeout: 10_000 });
+  const list = result.current!;
+  expect(list.some(city => city.id === 'ch:zurich')).toBe(true);
+  await expect(loadCities()).resolves.toBe(list);
+  const catalogs = renderHook(() => useCatalogCoverage(JANUARY));
+  await waitFor(() => expect(catalogs.result.current).not.toBeNull(), { timeout: 10_000 });
+  expect(result.current).toBe(list);
+});
+
+it('has the cities with the catalogs, without asking for their own list', async () => {
+  const { result } = renderHook(() => [useCatalogCoverage(JANUARY), useCities(false)] as const);
+  await waitFor(() => expect(result.current[0]).not.toBeNull(), { timeout: 10_000 });
+  expect(result.current[1]!.some(city => city.id === 'ch:zurich')).toBe(true);
 });

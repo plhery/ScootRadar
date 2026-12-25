@@ -38,6 +38,7 @@ tsconfig.json
 !src/lib/mapLights.ts
 !src/lib/mapRotation.ts
 !src/lib/markerReveal.ts
+!src/lib/nearestCities.ts
 !src/lib/nothingToShow.ts
 !src/lib/pageRequest.ts
 !src/lib/places.ts
@@ -56,6 +57,7 @@ tsconfig.json
 !src/lib/shortcuts.ts
 !src/lib/site.ts
 !src/lib/streetsFirst.ts
+!src/lib/timeZoneCountry.ts
 !src/lib/uiText.ts
 !src/lib/unusedTileParts.ts
 !src/lib/walking.ts

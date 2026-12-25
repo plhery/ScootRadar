@@ -9,7 +9,8 @@ import { useI18n } from '@/lib/i18n';
 import { placeForCity, toPlace, type Place, type PlaceResult } from '@/lib/places';
 import Icon from './Icon';
 import { requestDeadline } from '@/lib/requestDeadline';
-import { deviceTimeZone, timeZoneCountry } from '@/lib/startPlace';
+import { deviceTimeZone } from '@/lib/startPlace';
+import { loadCities } from '@/lib/useCatalogCoverage';
 
 /** What the map needs of a searched place. */
 export interface AddressResult {
@@ -60,6 +61,16 @@ function retryAfterMs(header: string | null): number {
   const seconds = header === null || header.trim() === '' ? NaN : Number(header);
   if (!Number.isFinite(seconds) || seconds < 0) return DEFAULT_RETRY_AFTER_MS;
   return Math.min(Math.max(seconds * 1000, 1_000), MAX_RETRY_AFTER_MS);
+}
+
+/** The country of the device's time zone, or null: the table of the zones is loaded when a search first needs it. */
+async function deviceCountry(): Promise<string | null> {
+  try {
+    const { timeZoneCountry } = await import('@/lib/timeZoneCountry');
+    return timeZoneCountry(deviceTimeZone());
+  } catch {
+    return null;
+  }
 }
 
 /** A place in the open search: a result, or a place chosen earlier. */
@@ -129,6 +140,12 @@ export default function AddressSearch({
     controllerRef.current?.abort();
   }, []);
 
+  // While the rider types, what the first search needs; the page has asked for the cities.
+  const nowhere = near === null;
+  useEffect(() => {
+    if (nowhere) void deviceCountry();
+  }, [nowhere]);
+
   // The arrow keys can reach a place that the keyboard or a short window leaves
   // out of view. Only the list scrolls: the island around it clips its content
   // while it grows and must not be scrolled along.
@@ -156,7 +173,7 @@ export default function AddressSearch({
     setStatus({ kind: 'searching' });
 
     // Without a map centre, the country of the device's time zone, whose places then come first.
-    const country = near ? null : timeZoneCountry(deviceTimeZone());
+    const country = near ? null : await deviceCountry();
     try {
       const response = await fetch('/api/geocode', {
         method: 'POST',
@@ -181,7 +198,9 @@ export default function AddressSearch({
       }
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       // An answer from before the two-line labels gets today's label split and the client's own coverage.
-      const found = (await response.json() as PlaceResult[]).map(toPlace);
+      const rows = await response.json() as PlaceResult[];
+      const cities = await loadCities() ?? [];
+      const found = rows.map(row => toPlace(row, cities));
       if (controller.signal.aborted || controllerRef.current !== controller) return;
       track('search_results', { count: found.length });
       foundRef.current = found.length > 0 ? found : null;

@@ -1,7 +1,7 @@
 'use client';
 
 import Icon from './Icon';
-import { COUNTRY_CREDIT_LINKS } from '@/generated/countries';
+import { COUNTRY_CREDIT_LINKS } from '@/generated/mapStart';
 import { useI18n } from '@/lib/i18n';
 import { selectionFeedback } from '@/lib/feedback';
 import { usePlaced } from '@/lib/usePlaced';

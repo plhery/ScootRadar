@@ -1,8 +1,9 @@
 import { PROVIDERS, PROVIDER_KEYS } from '@/generated/providers';
-import { nearestCoveredCities, type NearbyCoveredCity } from '@/lib/coveredCities';
+import type { CoveredCity, NearbyCoveredCity } from '@/lib/coveredCities';
 import { formatList } from '@/lib/formatLocale';
 import { viewportContainsPoint, type MapViewport } from '@/lib/geo';
 import type { LoadFailure } from '@/lib/loadFailure';
+import { nearestCities } from '@/lib/nearestCities';
 import { formatMinimumRange } from '@/lib/rangeSlider';
 import type { ScooterLoading } from '@/lib/scooterDataState';
 import type { ScooterCluster, ScooterResponseMeta, Vehicle } from '@/lib/types';
@@ -97,6 +98,8 @@ export interface NothingToShowInput extends FilterState {
   hasData: boolean;
   /** For the closest cities; null before the map has reported its viewport. */
   viewportCenter: [number, number] | null;
+  /** The cities with scooter data, once the page has loaded them (useCities in useCatalogCoverage.ts). */
+  cities?: readonly CoveredCity[] | null;
   /** From unfilteredCountInView(). */
   unfilteredCount: number | null;
   /** The town's scooters are away for the season, and none is known here: the map is empty for that, not for its filters. */
@@ -157,7 +160,7 @@ export function nothingToShow(input: NothingToShowInput): NothingToShow | null {
     if (input.scootersHere) return { kind: 'empty' };
     return {
       kind: 'outsideCoverage',
-      cities: input.viewportCenter ? nearestCoveredCities(input.viewportCenter, COVERAGE_CITY_COUNT) : [],
+      cities: input.viewportCenter && input.cities ? nearestCities(input.cities, input.viewportCenter, COVERAGE_CITY_COUNT) : [],
     };
   }
   // Filters that are set but hide nothing are not the reason the map is empty.

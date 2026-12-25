@@ -3,7 +3,7 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import BottomSheet from '@/components/BottomSheet';
-import { COVERED_CITY_TOTAL, COVERED_COUNTRY_TOTAL } from '@/lib/coveredCities';
+import { COVERED_CITIES, COVERED_CITY_TOTAL, COVERED_COUNTRY_TOTAL } from '@/lib/coveredCities';
 import { dockIssue, dockModel, providersAway, type DockInput } from '@/lib/dockModel';
 import { formatLocale } from '@/lib/formatLocale';
 import { I18nProvider } from '@/lib/i18n';
@@ -41,6 +41,7 @@ function input(overrides: Partial<DockInput> = {}): DockInput {
     representedCount: 5,
     viewportProviders: ZURICH,
     viewportCenter: [47.3769, 8.5417],
+    cities: COVERED_CITIES,
     providerCounts: { bolt: 2, lime: 3 },
     providersInView: new Set(['bolt', 'lime']),
     enabledProviders: new Set(Object.keys(PROVIDERS)),

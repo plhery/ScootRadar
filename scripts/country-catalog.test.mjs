@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
-  appBikesProblem, bikeSeasons, bikesOnlyProblem, binbinAreasProblem, birdAreasProblem, catalogSystems, cityKm, coverageAreas, countryCreditLinks, curfewZoneProblem, headerText, scooterCities, seasonalProblem, swissCatalogProblem, swiftCityFeeds, swiftCityPauses,
+  appBikesProblem, bikeSeasons, bikesOnlyProblem, binbinAreasProblem, birdAreasProblem, catalogSystems, cityKm, coverageAreas, countryCreditLinks, curfewZoneProblem, headerText, scooterCities, seasonalProblem, startCities, swissCatalogProblem, swiftCityFeeds, swiftCityPauses,
   swiftCountries, systemsWithBikes, timeZoneProblem, townOutlinesProblem, typescriptCatalogs, typescriptCountries, validateCityWidths, validateCountries,
 } from './country-catalog.mjs';
 import { limeGridGroups } from '../src/lib/limeGrid';
@@ -656,5 +656,81 @@ describe('headerText', () => {
   it('writes an attribution in ASCII, as a header must be, and refuses one it cannot', () => {
     expect(headerText("Linköping's and Gävle's slow streets · ODbL – Métropole")).toBe("Linkoping's and Gavle's slow streets - ODbL - Metropole");
     expect(() => headerText('Seoul 서울')).toThrow(/Not ASCII/);
+  });
+});
+
+// Beside Europe, North America, Oceania and the Middle East as country agents may add them; some
+// country codes are those of catalogs to come.
+const START_CANDIDATES = [
+  { id: 'ch:zurich', country: 'CH', center: [47.3769, 8.5417] },
+  { id: 'ch:st-gallen', country: 'CH', center: [47.4245, 9.3767] },
+  { id: 'fr:Nice', country: 'FR', center: [43.7031, 7.2661] },
+  { id: 'fr:Houilles', country: 'FR', center: [48.926, 2.188] },
+  { id: 'de:Berlin', country: 'DE', center: [52.52, 13.405] },
+  { id: 'ua:Kyiv', country: 'UA', center: [50.45, 30.5234] },
+  { id: 'ca:on:toronto', country: 'CA', center: [43.6532, -79.3832] },
+  { id: 'ca:qc:montreal', country: 'CA', center: [45.5019, -73.5674] },
+  { id: 'us:tx:austin', country: 'US', center: [30.2672, -97.7431] },
+  { id: 'us:or:portland', country: 'US', center: [45.5152, -122.6784] },
+  { id: 'mx:cdmx', country: 'MX', center: [19.4326, -99.1332] },
+  { id: 'nz:Auckland', country: 'NZ', center: [-36.8485, 174.7633] },
+  { id: 'nz:Christchurch', country: 'NZ', center: [-43.5321, 172.6362] },
+  { id: 'au:Sydney', country: 'AU', center: [-33.8688, 151.2093] },
+  { id: 'au:Melbourne', country: 'AU', center: [-37.8136, 144.9631] },
+  { id: 'il:Tel Aviv', country: 'IL', center: [32.0853, 34.7818] },
+];
+/** The id of the city the map opens on for a device in this time zone. */
+const startId = (timeZone, cities = START_CANDIDATES) =>
+  startCities(cities).find(({ zones }) => zones.includes(timeZone))?.city.id ?? null;
+
+describe('startCities', () => {
+  it('opens on the covered city nearest the main place of the zone, in its country', () => {
+    expect(startId('Europe/Zurich')).toBe('ch:zurich');
+    expect(startId('Europe/Berlin')).toBe('de:Berlin');
+    // Paris itself has no shared scooters: the nearest town that has them.
+    expect(startId('Europe/Paris')).toBe('fr:Houilles');
+    expect(startId('America/Toronto')).toBe('ca:on:toronto');
+    expect(startId('America/Mexico_City')).toBe('mx:cdmx');
+    // A zone of the country without a city of its own opens on the country's nearest.
+    expect(startId('America/Chicago')).toBe('us:tx:austin');
+    expect(startId('America/Los_Angeles')).toBe('us:or:portland');
+    expect(startId('America/Halifax')).toBe('ca:qc:montreal');
+  });
+
+  it('opens beyond Europe and North America as soon as a country there has a city', () => {
+    expect(startId('Pacific/Auckland')).toBe('nz:Auckland');
+    expect(startId('Asia/Jerusalem')).toBe('il:Tel Aviv');
+    expect(startId('Australia/Sydney')).toBe('au:Sydney');
+    // Perth has no city of its own: the nearest of Australia's.
+    expect(startId('Australia/Perth')).toBe('au:Melbourne');
+    expect(startId('Australia/Brisbane')).toBe('au:Sydney');
+  });
+
+  it('knows the older names a device may report', () => {
+    expect(startId('Europe/Kiev')).toBe('ua:Kyiv');
+    expect(startId('America/Montreal')).toBe('ca:on:toronto');
+    expect(startId('US/Central')).toBe('us:tx:austin');
+    expect(startId('Mexico/General')).toBe('mx:cdmx');
+    expect(startId('Asia/Tel_Aviv')).toBe('il:Tel Aviv');
+    expect(startId('Israel')).toBe('il:Tel Aviv');
+    expect(startId('NZ')).toBe('nz:Auckland');
+  });
+
+  it('crosses a border only to a city within 150 km, where the country has none', () => {
+    expect(startId('Europe/Monaco')).toBe('fr:Nice');
+    expect(startId('Europe/Vaduz')).toBe('ch:st-gallen');
+    expect(startId('Europe/Vienna')).toBeNull();
+  });
+
+  it('keeps Switzerland for zones it does not know or that have nothing near', () => {
+    expect(startId('UTC')).toBeNull();
+    expect(startId('Etc/UTC')).toBeNull();
+    expect(startId('Factory')).toBeNull();
+    expect(startId('Etc/GMT+5')).toBeNull();
+    // Known, in a country with no city and none within 150 km.
+    expect(startId('Asia/Tokyo')).toBeNull();
+    expect(startId('Africa/Cairo')).toBeNull();
+    // North America before any of its cities is covered.
+    expect(startId('America/New_York', START_CANDIDATES.filter(({ country }) => !['US', 'CA', 'MX'].includes(country)))).toBeNull();
   });
 });

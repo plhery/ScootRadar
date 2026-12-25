@@ -1,4 +1,5 @@
-import { ICELANDIC_COUNTRY_NAMES, type CountryCode } from '@/generated/countries';
+import type { CountryCode } from '@/generated/countries';
+import { ICELANDIC_COUNTRY_NAMES } from '@/generated/mapStart';
 import type { AppLocale } from '@/lib/i18n';
 
 // Chrome carries no Icelandic among its languages' data, and Intl then answers in the browser's own language: the

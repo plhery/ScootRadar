@@ -1,86 +1,38 @@
 import { describe, expect, it } from 'vitest';
 import { TIME_ZONES, TIME_ZONE_ALIASES, TZDATA_VERSION } from '@/generated/timeZones';
-import type { CoveredCity } from '@/lib/coveredCities';
-import { startCity, timeZoneCountry } from '@/lib/startPlace';
+import { COVERED_CITIES } from '@/lib/coveredCities';
+import { startCentre } from '@/lib/startPlace';
+import { timeZoneCountry } from '@/lib/timeZoneCountry';
 
-function city(id: string, country: CoveredCity['country'], center: [number, number]): CoveredCity {
-  return { id, city: id.split(':').at(-1)!, country, center };
-}
+const centre = (id: string) => COVERED_CITIES.find(city => city.id === id)!.center;
 
-// Beside Europe, North America, Oceania and the Middle East as country agents may add them; some
-// country codes are those of catalogs to come.
-const CITIES = [
-  city('ch:zurich', 'CH', [47.3769, 8.5417]),
-  city('ch:st-gallen', 'CH', [47.4245, 9.3767]),
-  city('fr:Nice', 'FR', [43.7031, 7.2661]),
-  city('fr:Houilles', 'FR', [48.926, 2.188]),
-  city('de:Berlin', 'DE', [52.52, 13.405]),
-  city('ua:Kyiv', 'UA', [50.45, 30.5234]),
-  city('ca:on:toronto', 'CA' as CoveredCity['country'], [43.6532, -79.3832]),
-  city('ca:qc:montreal', 'CA' as CoveredCity['country'], [45.5019, -73.5674]),
-  city('us:tx:austin', 'US' as CoveredCity['country'], [30.2672, -97.7431]),
-  city('us:or:portland', 'US' as CoveredCity['country'], [45.5152, -122.6784]),
-  city('mx:cdmx', 'MX' as CoveredCity['country'], [19.4326, -99.1332]),
-  city('nz:Auckland', 'NZ' as CoveredCity['country'], [-36.8485, 174.7633]),
-  city('nz:Christchurch', 'NZ' as CoveredCity['country'], [-43.5321, 172.6362]),
-  city('au:Sydney', 'AU' as CoveredCity['country'], [-33.8688, 151.2093]),
-  city('au:Melbourne', 'AU' as CoveredCity['country'], [-37.8136, 144.9631]),
-  city('il:Tel Aviv', 'IL' as CoveredCity['country'], [32.0853, 34.7818]),
-];
-const startId = (timeZone: string | undefined) => startCity(timeZone, CITIES)?.id ?? null;
-
-describe('startCity', () => {
-  it('opens on the covered city nearest the main place of the zone, in its country', () => {
-    expect(startId('Europe/Zurich')).toBe('ch:zurich');
-    expect(startId('Europe/Berlin')).toBe('de:Berlin');
-    // Paris itself has no shared scooters: the nearest town that has them.
-    expect(startId('Europe/Paris')).toBe('fr:Houilles');
-    expect(startId('America/Toronto')).toBe('ca:on:toronto');
-    expect(startId('America/Mexico_City')).toBe('mx:cdmx');
-    // A zone of the country without a city of its own opens on the country's nearest.
-    expect(startId('America/Chicago')).toBe('us:tx:austin');
-    expect(startId('America/Los_Angeles')).toBe('us:or:portland');
-    expect(startId('America/Halifax')).toBe('ca:qc:montreal');
+// Which city a zone opens on is the generator's to pick: startCities in scripts/country-catalog.test.mjs.
+describe('startCentre', () => {
+  it('is the centre of the city its generator picked for the zone, by its name or an older one', () => {
+    expect(startCentre('Europe/Zurich')).toEqual(centre('ch:zurich'));
+    expect(startCentre('Europe/Berlin')).toEqual(centre('de:Berlin'));
+    expect(startCentre('Europe/Kiev')).toEqual(startCentre('Europe/Kyiv'));
+    expect(startCentre('Israel')).toEqual(startCentre('Asia/Jerusalem'));
+    expect(startCentre('Israel')).not.toBeNull();
   });
 
-  it('opens beyond Europe and North America as soon as a country there has a city', () => {
-    expect(startId('Pacific/Auckland')).toBe('nz:Auckland');
-    expect(startId('Asia/Jerusalem')).toBe('il:Tel Aviv');
-    expect(startId('Australia/Sydney')).toBe('au:Sydney');
-    // Perth has no city of its own: the nearest of Australia's.
-    expect(startId('Australia/Perth')).toBe('au:Melbourne');
-    expect(startId('Australia/Brisbane')).toBe('au:Sydney');
+  it('is a covered city of the zone\'s own country wherever the country has one', () => {
+    const countries = new Set<string>(COVERED_CITIES.map(city => city.country));
+    for (const timeZone of [...Object.keys(TIME_ZONES), ...Object.keys(TIME_ZONE_ALIASES)]) {
+      const country = timeZoneCountry(timeZone)!;
+      const start = startCentre(timeZone);
+      if (countries.has(country)) expect(start, timeZone).not.toBeNull();
+      if (!start) continue;
+      const city = COVERED_CITIES.find(({ center }) => center[0] === start[0] && center[1] === start[1])!;
+      expect(city, timeZone).toBeDefined();
+      if (countries.has(country)) expect(city.country, timeZone).toBe(country);
+    }
   });
 
-  it('knows the older names a device may report', () => {
-    expect(startId('Europe/Kiev')).toBe('ua:Kyiv');
-    expect(startId('America/Montreal')).toBe('ca:on:toronto');
-    expect(startId('US/Central')).toBe('us:tx:austin');
-    expect(startId('Mexico/General')).toBe('mx:cdmx');
-    expect(startId('Asia/Tel_Aviv')).toBe('il:Tel Aviv');
-    expect(startId('Israel')).toBe('il:Tel Aviv');
-    expect(startId('NZ')).toBe('nz:Auckland');
-  });
-
-  it('crosses a border only to a city within 150 km, where the country has none', () => {
-    expect(startId('Europe/Monaco')).toBe('fr:Nice');
-    expect(startId('Europe/Vaduz')).toBe('ch:st-gallen');
-    expect(startId('Europe/Vienna')).toBeNull();
-  });
-
-  it('keeps Switzerland for zones it does not know or that have nothing near', () => {
-    expect(startId(undefined)).toBeNull();
-    expect(startId('UTC')).toBeNull();
-    expect(startId('Etc/UTC')).toBeNull();
-    expect(startId('Factory')).toBeNull();
-    expect(startId('Etc/GMT+5')).toBeNull();
-    // Known, in a country with no city and none within 150 km.
-    expect(startId('Asia/Tokyo')).toBeNull();
-    expect(startId('Africa/Cairo')).toBeNull();
-    expect(startId('constructor')).toBeNull();
-    expect(startId('__proto__')).toBeNull();
-    // North America before any of its cities is covered.
-    expect(startCity('America/New_York', CITIES.filter(({ country }) => !['US', 'CA', 'MX'].includes(country)))).toBeNull();
+  it('is none, and Switzerland stays, for a zone no table knows or a part of a name', () => {
+    for (const timeZone of [undefined, '', ' ', 'UTC', 'Etc/UTC', 'Factory', 'Etc/GMT+5', 'Europe', 'Europe/Ber', 'constructor', '__proto__']) {
+      expect(startCentre(timeZone), String(timeZone)).toBeNull();
+    }
   });
 });
 

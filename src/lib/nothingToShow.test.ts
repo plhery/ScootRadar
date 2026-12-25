@@ -1,3 +1,4 @@
+import { COVERED_CITIES } from '@/lib/coveredCities';
 import { describe, expect, it } from 'vitest';
 import type { TranslationKey } from '@/lib/i18n';
 import {
@@ -23,6 +24,7 @@ function input(overrides: Partial<NothingToShowInput> = {}): NothingToShowInput 
     hasData: true,
     viewportProviders: ZURICH,
     viewportCenter: [47.3769, 8.5417],
+    cities: COVERED_CITIES,
     enabledProviders: new Set(ALL),
     unfilteredCount: 0,
     ...overrides,

@@ -44,13 +44,14 @@ import {
   type MapStyleName,
   type ThemeName,
 } from '@/lib/clientParams';
-import { nearestCoveredCities, type NearbyCoveredCity } from '@/lib/coveredCities';
+import type { NearbyCoveredCity } from '@/lib/coveredCities';
 import { providerForFailedSource, providerHealth, providersInView } from '@/lib/dataHealth';
 import { dockIssue, dockModel, greyedChipViews, originInViewport, providersAway, type DockInput, type UnshownProvider } from '@/lib/dockModel';
 import { activeCurfew } from '@/lib/rentalCurfews';
 import { ruleInForce, ruleShape, ruleZonesInView, visibleRules } from '@/lib/ruleZones';
 import { useI18n } from '@/lib/i18n';
 import { failureSurface, maintenanceNotice } from '@/lib/loadFailure';
+import { nearestCities } from '@/lib/nearestCities';
 import { unfilteredCountInView } from '@/lib/nothingToShow';
 import { countryNamer } from '@/lib/formatLocale';
 import { placeForCity, recentPlace, searchNear, withCoverage, type Place } from '@/lib/places';
@@ -61,7 +62,7 @@ import { focusSearchBar } from '@/lib/useFocusHandover';
 import { useRecentPlace } from '@/lib/useRecentPlace';
 import { useCityZones } from '@/lib/useCityZones';
 import { useRuleCatalogs } from '@/lib/useRuleCatalogs';
-import { loadCatalogCoverage, useCatalogCoverage, useCatalogCoverageFailed } from '@/lib/useCatalogCoverage';
+import { loadCatalogCoverage, useCatalogCoverage, useCatalogCoverageFailed, useCities } from '@/lib/useCatalogCoverage';
 import { viewportFetchBounds } from '@/lib/scooterDataState';
 import { useScooterData, type ScooterDataQuery } from '@/lib/useScooterData';
 import { askFirstScooters, startQuery } from '@/lib/useFirstScooters';
@@ -85,7 +86,7 @@ import { measurementSystem, walkEstimate, type WalkEstimate, type WalkOrigin } f
 import { WALK_ROUTE_MAX_M } from '@/lib/walkRoute';
 import type { WalkFrom } from '@/lib/walkState';
 import { requestHeadingPermission, type HeadingPermission } from '@/lib/deviceHeading';
-import { deviceTimeZone, startCity } from '@/lib/startPlace';
+import { deviceTimeZone, startCentre } from '@/lib/startPlace';
 import { PLAY_TEST_ON } from '@/lib/playTest';
 import { MAP_PATH } from '@/lib/mapAddress';
 import SmartAppBanner from '@/components/SmartAppBanner';
@@ -403,12 +404,12 @@ export default function Home() {
     } else {
       // Until then the map shows the covered city nearest the device's time
       // zone (startPlace.ts), as the iOS app does: Paris for Europe/Paris.
-      const start = startCity(deviceTimeZone());
+      const start = startCentre(deviceTimeZone());
       if (start) {
-        askFirst(start.center, CITY_ZOOM);
-        setInitialCenter(start.center);
+        askFirst(start, CITY_ZOOM);
+        setInitialCenter(start);
         setInitialZoom(CITY_ZOOM);
-        setFocusRequest(current => ({ location: start.center, zoom: CITY_ZOOM, version: current.version + 1 }));
+        setFocusRequest(current => ({ location: start, zoom: CITY_ZOOM, version: current.version + 1 }));
       }
       // As the iOS app does on launch: locate at once where location is granted,
       // or has worked here before. Safari says "prompt" until the page has asked,
@@ -701,6 +702,9 @@ export default function Home() {
   useEffect(() => {
     if (nothingInView) void loadCatalogCoverage();
   }, [nothingInView]);
+  // The closest cities, in the search and where there is nothing: with the catalogs, or before them where these don't
+  // hold up what the map says, with both types chosen, or can't be had.
+  const cities = useCities(searchExpanded || (nothingInView && (vehicleMode === 'both' || coverageFailed)));
 
   // Where scooters still being collected again were last seen, filtered as those above but counted nowhere.
   // Per provider before the provider filter, as the chips count the others: whose they are, in the dock.
@@ -1107,8 +1111,8 @@ export default function Home() {
   // On the right side of the 180° line when the view crosses it.
   const viewportCenter = useMemo<[number, number] | null>(() => viewportBounds && boundsCenter(viewportBounds), [viewportBounds]);
   const nearbyCities = useMemo(
-    () => searchExpanded && viewportCenter ? nearestCoveredCities(viewportCenter, SEARCH_CITY_COUNT) : [],
-    [searchExpanded, viewportCenter]
+    () => searchExpanded && viewportCenter && cities ? nearestCities(cities, viewportCenter, SEARCH_CITY_COUNT) : [],
+    [cities, searchExpanded, viewportCenter]
   );
   const searchCentre = useMemo(() => searchNear(viewportCenter, viewportZoom), [viewportCenter, viewportZoom]);
 
@@ -1165,11 +1169,12 @@ export default function Home() {
     notYetBrands,
     awayProviders,
     viewportCenter,
+    cities,
     bikesHere,
     scootersHere: (appsWithoutBikes ?? 0) > 0,
     // Until the catalogs are in, a town of bikes alone, as Paris, can't be told from one without data, nor with Bikes
-    // chosen one whose apps rent scooters alone.
-    catalogsComing: vehicleMode !== 'both' && coverage === null && !coverageFailed,
+    // chosen one whose apps rent scooters alone. With both chosen the closest cities are all that is waited for.
+    catalogsComing: coverage === null && !coverageFailed && (vehicleMode !== 'both' || cities === null),
     parking: parkingOn,
     // Night bans are the scooters': with bikes alone the dock says none. An off season is that of what is chosen.
     curfews: vehicleMode === 'bike' ? [] : rules.curfews,

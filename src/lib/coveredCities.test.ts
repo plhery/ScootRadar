@@ -4,10 +4,11 @@ import { SWISS_PROVIDER_KEYS } from '@/generated/providers';
 import { describe, expect, it } from 'vitest';
 import { BIKE_CATALOG_CITIES, CATALOG_CITIES, isPointCovered, providersForViewport } from '@/lib/catalogCoverage';
 import {
-  COVERED_CITIES, COVERED_CITY_TOTAL, COVERED_COUNTRY_TOTAL, COVERED_PROVIDER_TOTAL, nearestCoveredCities,
+  COVERED_CITIES, COVERED_CITY_TOTAL, COVERED_COUNTRY_TOTAL, COVERED_PROVIDER_TOTAL,
 } from '@/lib/coveredCities';
 import { SWISS_SCOOTER_AREAS } from '@/lib/feedCoverage';
 import { boundsContainPoint } from '@/lib/geo';
+import { nearestCities } from '@/lib/nearestCities';
 import {
   BIKE_AREA_TOWNS, REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_CITIES, REGIONAL_SCOOTER_SYSTEMS, regionalCityId, regionalSource, serviceAreas,
 } from '@/lib/regionalScooterSystems';
@@ -95,7 +96,7 @@ describe('covered cities', () => {
 
 describe('nearest covered cities', () => {
   it('returns the closest cities first with their distance in metres', () => {
-    const nearest = nearestCoveredCities(LUNGERN, 3);
+    const nearest = nearestCities(COVERED_CITIES, LUNGERN, 3);
 
     expect(nearest.map(city => [city.city, city.country])).toEqual([['Bern', 'CH'], ['Wädenswil', 'CH'], ['Zürich', 'CH']]);
     expect(nearest[0]).toEqual({
@@ -109,17 +110,17 @@ describe('nearest covered cities', () => {
   });
 
   it('crosses borders and starts with the city you are in', () => {
-    expect(nearestCoveredCities(LAUSANNE, 6).map(city => city.city))
+    expect(nearestCities(COVERED_CITIES, LAUSANNE, 6).map(city => city.city))
       .toEqual(['Sion', 'Bern', 'Biel/Bienne', 'Tignes', 'Basel', 'Bourgoin-Jallieu']);
-    expect(nearestCoveredCities([47.3769, 8.5417], 1)).toEqual([
+    expect(nearestCities(COVERED_CITIES, [47.3769, 8.5417], 1)).toEqual([
       expect.objectContaining({ city: 'Zürich', distanceM: 0 }),
     ]);
   });
 
   it('never returns more than asked for, or more than there are', () => {
-    expect(nearestCoveredCities(LUNGERN, 0)).toEqual([]);
-    expect(nearestCoveredCities(LUNGERN, -2)).toEqual([]);
-    const all = nearestCoveredCities(LUNGERN, 10_000);
+    expect(nearestCities(COVERED_CITIES, LUNGERN, 0)).toEqual([]);
+    expect(nearestCities(COVERED_CITIES, LUNGERN, -2)).toEqual([]);
+    const all = nearestCities(COVERED_CITIES, LUNGERN, 10_000);
     expect(all).toHaveLength(COVERED_CITIES.length);
     expect(all.every((city, index) => index === 0 || all[index - 1].distanceM <= city.distanceM)).toBe(true);
   });

@@ -1,4 +1,4 @@
-import { COVERED_CITIES, type CoveredCity } from '@/lib/coveredCities';
+import type { CoveredCity } from '@/lib/coveredCities';
 import { countryNamer } from '@/lib/formatLocale';
 import type { AppLocale } from '@/lib/i18n';
 
@@ -43,12 +43,13 @@ const SAME_POINT_DEGREES = 1e-6;
  * whole, like a "Cities with scooters" chip; the response itself says so only of a
  * town of bikes alone (`city`), whose centre is not among these.
  */
-function isCityCentre(lat: number, lng: number): boolean {
-  return COVERED_CITIES.some(city =>
+function isCityCentre(lat: number, lng: number, cities: readonly CoveredCity[]): boolean {
+  return cities.some(city =>
     Math.abs(city.center[0] - lat) < SAME_POINT_DEGREES && Math.abs(city.center[1] - lng) < SAME_POINT_DEGREES);
 }
 
-export function toPlace(result: PlaceResult): Place {
+/** `cities` are those with scooter data (loadCities in useCatalogCoverage.ts). */
+export function toPlace(result: PlaceResult, cities: readonly CoveredCity[]): Place {
   const title = typeof result.title === 'string' ? result.title.trim() : '';
   const lines = title
     ? { title, subtitle: typeof result.subtitle === 'string' ? result.subtitle.trim() : '' }
@@ -61,7 +62,7 @@ export function toPlace(result: PlaceResult): Place {
     display_name: result.display_name,
     ...lines,
     covered,
-    ...(covered && (result.city === true || isCityCentre(result.lat, result.lng)) ? { city: true as const } : {}),
+    ...(covered && (result.city === true || isCityCentre(result.lat, result.lng, cities)) ? { city: true as const } : {}),
   };
 }
 

@@ -1,6 +1,7 @@
+import { COVERED_CITY_TOTAL, COVERED_COUNTRY_TOTAL } from '@/generated/mapStart';
 import { PROVIDERS, PROVIDER_KEYS } from '@/generated/providers';
 import type { DepartedProvider, NotYetBrand, ProviderBreak } from '@/generated/scooterApi';
-import { COVERED_CITY_TOTAL, COVERED_COUNTRY_TOTAL, type NearbyCoveredCity } from '@/lib/coveredCities';
+import type { CoveredCity, NearbyCoveredCity } from '@/lib/coveredCities';
 import { deviceTime } from '@/lib/dataExpiry';
 import { providerHealth, providersDownNotice, type ProviderHealth } from '@/lib/dataHealth';
 import { boundsIntersect, viewportContainsPoint, type MapViewport } from '@/lib/geo';
@@ -374,6 +375,8 @@ export interface DockInput {
    */
   awayProviders?: readonly ProviderAway[];
   viewportCenter: [number, number] | null;
+  /** The cities with scooter data, for the closest ones where there are none, once the page has loaded them (useCities). */
+  cities?: readonly CoveredCity[] | null;
   /** The cities' night bans on renting, once the page has loaded them (useRuleCatalogs); none, and no notice, until then. */
   curfews?: readonly RentalCurfew[];
   /**
@@ -406,8 +409,9 @@ export interface DockInput {
   /** Bikes alone chosen in a town of scooters where no app rents bikes (nothingToShow.ts): it has no bikes, not no data. */
   scootersHere?: boolean;
   /**
-   * With Scooters or Bikes alone chosen, while the catalogs that would say so are still loading: the map is not yet said
-   * to have no data here, with cities elsewhere, over a town of bikes alone or one of scooters alone.
+   * While what the closest cities are taken from is still loading, or with Scooters or Bikes alone chosen the catalogs:
+   * the map is not yet said to have no data here, with cities elsewhere, over a town of bikes alone or one of scooters
+   * alone.
    */
   catalogsComing?: boolean;
   /** False with Parking spots turned off in the filters: the bays are not shown, nor any notice of them. */

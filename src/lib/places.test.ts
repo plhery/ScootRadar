@@ -53,20 +53,20 @@ describe('toPlace', () => {
     expect(toPlace({
       lat: 46.7741, lng: 8.1558, display_name: 'Paradeplatz (OW) - Lungern',
       title: 'Paradeplatz', subtitle: 'Lungern OW', covered: false,
-    })).toEqual({
+    }, COVERED_CITIES)).toEqual({
       lat: 46.7741, lng: 8.1558, display_name: 'Paradeplatz (OW) - Lungern',
       title: 'Paradeplatz', subtitle: 'Lungern OW', covered: false,
     });
   });
 
   it('keeps an empty subtitle empty', () => {
-    expect(toPlace({ lat: 47.37, lng: 8.54, display_name: 'Zürich HB', title: 'Zürich HB', subtitle: '', covered: true }).subtitle).toBe('');
+    expect(toPlace({ lat: 47.37, lng: 8.54, display_name: 'Zürich HB', title: 'Zürich HB', subtitle: '', covered: true }, COVERED_CITIES).subtitle).toBe('');
   });
 
   it('falls back to the legacy label for an older API, and gives no "No data" tag it does not say', () => {
-    expect(toPlace({ lat: 48.14, lng: 11.58, display_name: 'München, Germany' }))
+    expect(toPlace({ lat: 48.14, lng: 11.58, display_name: 'München, Germany' }, COVERED_CITIES))
       .toEqual({ lat: 48.14, lng: 11.58, display_name: 'München, Germany', title: 'München', subtitle: 'Germany', covered: true });
-    expect(toPlace({ lat: 46.7741, lng: 8.1558, display_name: 'Paradeplatz (OW) - Lungern' }))
+    expect(toPlace({ lat: 46.7741, lng: 8.1558, display_name: 'Paradeplatz (OW) - Lungern' }, COVERED_CITIES))
       .toMatchObject({ title: 'Paradeplatz (OW) - Lungern', subtitle: '', covered: true });
   });
 
@@ -77,29 +77,29 @@ describe('toPlace', () => {
     expect(toPlace({
       lat: zurich.center[0], lng: zurich.center[1], display_name: 'Zürich, Switzerland',
       title: 'Zürich', subtitle: 'Schweiz', covered: true,
-    })).toEqual({
+    }, COVERED_CITIES)).toEqual({
       lat: 47.3769, lng: 8.5417, display_name: 'Zürich, Switzerland', title: 'Zürich', subtitle: 'Schweiz', covered: true,
       city: true,
     });
-    expect(toPlace({ lat: lyon.center[0], lng: lyon.center[1], display_name: 'Lyon, France', covered: true }).city).toBe(true);
+    expect(toPlace({ lat: lyon.center[0], lng: lyon.center[1], display_name: 'Lyon, France', covered: true }, COVERED_CITIES).city).toBe(true);
     // An older server sends no coverage; the city is still recognised.
-    expect(toPlace({ lat: lyon.center[0], lng: lyon.center[1], display_name: 'Lyon, France' }).city).toBe(true);
+    expect(toPlace({ lat: lyon.center[0], lng: lyon.center[1], display_name: 'Lyon, France' }, COVERED_CITIES).city).toBe(true);
   });
 
   it('keeps an address, a station or a place a place, however close to the centre of a city', () => {
     const zurich = COVERED_CITIES.find(city => city.id === 'ch:zurich')!;
-    const station = toPlace({ lat: 47.3782, lng: 8.5402, display_name: 'Zürich HB', title: 'Zürich HB', subtitle: 'Train', covered: true });
+    const station = toPlace({ lat: 47.3782, lng: 8.5402, display_name: 'Zürich HB', title: 'Zürich HB', subtitle: 'Train', covered: true }, COVERED_CITIES);
     expect(station).not.toHaveProperty('city');
     // Ten metres from the centre is another point.
-    expect(toPlace({ lat: zurich.center[0] + 0.0001, lng: zurich.center[1], display_name: 'Bahnhofquai 3', covered: true }))
+    expect(toPlace({ lat: zurich.center[0] + 0.0001, lng: zurich.center[1], display_name: 'Bahnhofquai 3', covered: true }, COVERED_CITIES))
       .not.toHaveProperty('city');
     // A search service's own "Genf", without scooter data.
-    expect(toPlace({ lat: 46.2046, lng: 6.1425, display_name: 'Genf (GE)', title: 'Genf', subtitle: 'GE', covered: false }))
+    expect(toPlace({ lat: 46.2046, lng: 6.1425, display_name: 'Genf (GE)', title: 'Genf', subtitle: 'GE', covered: false }, COVERED_CITIES))
       .not.toHaveProperty('city');
   });
 
   it('does not accept an empty title', () => {
-    expect(toPlace({ lat: 47.37, lng: 8.54, display_name: 'Zürich, ZH', title: '  ', subtitle: 'ignored' }))
+    expect(toPlace({ lat: 47.37, lng: 8.54, display_name: 'Zürich, ZH', title: '  ', subtitle: 'ignored' }, COVERED_CITIES))
       .toMatchObject({ title: 'Zürich', subtitle: 'ZH' });
   });
 });

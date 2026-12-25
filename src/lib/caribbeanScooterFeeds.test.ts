@@ -6,7 +6,9 @@ import { systemServesPoint } from './townOutlines';
 import { formatRegion } from './formatLocale';
 import { formatRidePrice } from './ridePrice';
 import { saysScooter } from './i18n';
-import { startCity, timeZoneCountry } from './startPlace';
+import { COVERED_CITIES } from './coveredCities';
+import { startCentre } from './startPlace';
+import { timeZoneCountry } from './timeZoneCountry';
 import { namedCities } from '@/app/api/geocode/cities';
 import { COUNTRY_CONTINENTS, COUNTRY_REGIONS } from '@/generated/countries';
 
@@ -58,8 +60,8 @@ describe('Costa Rica and the Caribbean Netherlands', () => {
   it('opens the map on Tamarindo or Kralendijk for a device on Costa Rica\'s or Bonaire\'s clock', () => {
     expect(timeZoneCountry('America/Costa_Rica')).toBe('CR');
     expect(timeZoneCountry('America/Kralendijk')).toBe('BQ');
-    expect(startCity('America/Costa_Rica')?.id).toBe('cr:Tamarindo');
-    expect(startCity('America/Kralendijk')?.id).toBe('bq:Kralendijk');
+    expect(startCentre('America/Costa_Rica')).toEqual(COVERED_CITIES.find(city => city.id === 'cr:Tamarindo')!.center);
+    expect(startCentre('America/Kralendijk')).toEqual(COVERED_CITIES.find(city => city.id === 'bq:Kralendijk')!.center);
   });
 
   it('reads Hopp Tamarindo: US$1 to start and 55¢ a minute with no "+ tax", the battery, the range and a link to each scooter', async () => {

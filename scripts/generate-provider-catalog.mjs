@@ -4,7 +4,7 @@ import { dirname, resolve } from 'node:path';
 import {
   appBikesProblem, bikeCities, bikeSeasons, bikesOnlyProblem, binbinAreasProblem, birdAreasProblem, catalogSystems, coverageAreas, curfewZoneProblem, kotlinCountries, scooterCities, swissCatalogProblem, swiftCityFeeds, swiftCityPauses, swiftCountries,
   systemsWithBikes, townOutlinesProblem,
-  typescriptCatalogs, typescriptCountries, validateCountries,
+  typescriptCatalogs, typescriptCountries, typescriptMapStart, validateCountries,
 } from './country-catalog.mjs';
 import { rentalProblem, siteProblem } from './rental-links.mjs';
 import { swiftZoneDownloads, ZONE_DOWNLOAD_DIRECTORY, zoneDownloadFiles } from './zone-downloads.mjs';
@@ -51,6 +51,7 @@ const swissAreas = readJson('data/swiss-scooter-areas.json');
 const countriesPath = resolve(root, 'src/generated/countries.ts');
 const catalogsPath = resolve(root, 'src/generated/countryCatalogs.ts');
 const coveredCitiesPath = resolve(root, 'src/generated/coveredCities.ts');
+const mapStartPath = resolve(root, 'src/generated/mapStart.ts');
 const appBikesPath = resolve(root, 'src/generated/appBikes.ts');
 const { landingFirst, countries } = readJson('data/countries.json');
 // Every catalog's systems, in the order of data/countries.json, each with its country. Those of bikes alone
@@ -323,9 +324,9 @@ ${entries}
 }
 
 // The cities src/lib/coveredCities.ts lists, as scooterCities merges them (the iPhone's ScooterCityCatalog), and
-// how many providers run there by the name riders see, written out so that the map page starts without the
-// catalogs they come from: its start city and the closest cities need only these (useCatalogCoverage.ts). A row
-// a city: id, name, country and centre; nothing on the map reads its bounds.
+// how many providers run there by the name riders see, written out so that the search finds the closest cities
+// before the catalogs they come from are loaded (useCatalogCoverage.ts). A row a city: id, name, country and
+// centre; nothing on the map reads its bounds.
 function typescriptCoveredCities() {
   const rows = scooterCities(swissAreas, regionalSystems, countries).map(({ id, name, country, center }) =>
     `  ${JSON.stringify([id, name, country, ...center])},`);
@@ -1261,6 +1262,7 @@ if (androidDirectory) {
   writeOrCheck(countriesPath, typescriptCountries({ landingFirst, countries }));
   writeOrCheck(catalogsPath, typescriptCatalogs(countries));
   writeOrCheck(coveredCitiesPath, typescriptCoveredCities());
+  writeOrCheck(mapStartPath, typescriptMapStart(countries, scooterCities(swissAreas, regionalSystems, countries)));
   writeOrCheck(appBikesPath, typescriptAppBikes());
   writeOrCheck(swiftPath, swift);
   writeOrCheck(swiftCityZonesPath, swiftCityZonesData());
