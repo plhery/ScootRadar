@@ -32,7 +32,6 @@ import com.plhery.scootradar.core.model.stringFormat
 import com.plhery.scootradar.ui.Announcement
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.launch
 import org.maplibre.android.maps.MapLibreMap
 import org.maplibre.android.maps.MapView
@@ -461,36 +460,7 @@ class ScooterMarkers(
         ViewCompat.setAccessibilityDelegate(view, accessibility)
         view.hover = { accessibility.dispatchHoverEvent(it) }
         view.addOnSourceChangedListener(sourceChanged)
-        updates = scope.launch {
-            merge(
-                controller.mapScootersRevision,
-                controller.mapClustersRevision,
-                controller.mapLastSeenRevision,
-                controller.lastSeenProviders,
-                controller.isPausedForIdle,
-                controller.parking,
-                controller.showsParking,
-                controller.stations,
-                controller.viewport,
-                controller.viewportZoom,
-                controller.viewportZoomLevel,
-                controller.enabledProviders,
-                controller.enabledBikeProviders,
-                controller.walk,
-                controller.selectedScooterID,
-                controller.selectedParkingID,
-                controller.selectedStationID,
-                controller.responseMetadata,
-                controller.lastUpdated,
-                controller.loadIssue,
-                controller.maintenance,
-                controller.userLocation,
-                controller.searchedDestination,
-                controller.language,
-                controller.vehicleKinds,
-                controller.brandsRevision,
-            ).collect { update() }
-        }
+        updates = scope.launch { onMarkerChanges(controller, ::update) }
     }
 
     fun close() {
