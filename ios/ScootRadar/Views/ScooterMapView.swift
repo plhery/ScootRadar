@@ -1743,11 +1743,23 @@ struct ScooterMapView: UIViewRepresentable {
                 previous?.headingStep == inputs.headingStep &&
                 mapView.window != nil &&
                 !UIAccessibility.isReduceMotionEnabled
-            for annotation in changed {
-                (mapView.view(for: annotation) as? ScooterAnnotationView)?.refreshLook(
-                    animated: animated && !fresh.contains(annotation.scooter.id)
-                )
+            drawTogether(changed, on: mapView) { !fresh.contains($0.scooter.id) && animated }
+        }
+
+        /// Draws markers again in one transaction. Each marker's own would otherwise be the outermost, and Core
+        /// Animation would hand the map's whole tree of layers over once a marker instead of once: some two hundred
+        /// times at each step of a zoom over a town (25 December 2026).
+        private func drawTogether(
+            _ annotations: [ScooterMapAnnotation],
+            on mapView: MKMapView,
+            animated: (ScooterMapAnnotation) -> Bool
+        ) {
+            guard !annotations.isEmpty else { return }
+            CATransaction.begin()
+            for annotation in annotations {
+                (mapView.view(for: annotation) as? ScooterAnnotationView)?.refreshLook(animated: animated(annotation))
             }
+            CATransaction.commit()
         }
 
         /// Metres across one point in the middle of the map, whatever its tilt.
@@ -1874,11 +1886,7 @@ struct ScooterMapView: UIViewRepresentable {
         /// The names travel with their dots; what changes while the map moves
         /// is the side a name is on, when its own gets covered or leaves the screen.
         func movePills(on mapView: MKMapView) {
-            for annotation in placePills(on: mapView) {
-                (mapView.view(for: annotation) as? ScooterAnnotationView)?.refreshLook(
-                    animated: !UIAccessibility.isReduceMotionEnabled
-                )
-            }
+            drawTogether(placePills(on: mapView), on: mapView) { _ in !UIAccessibility.isReduceMotionEnabled }
         }
 
         func updateUserHeading(on mapView: MKMapView, animated: Bool) {

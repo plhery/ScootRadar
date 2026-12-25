@@ -712,6 +712,36 @@ final class ScooterFilteringTests: XCTestCase {
         XCTAssertNil(view.pillFrame)
     }
 
+    /// Every marker that changes is drawn within one transaction of the coordinator's: a marker's own would otherwise be
+    /// the outermost, and Core Animation would hand the whole map's layers over once a marker (25 December 2026).
+    @MainActor
+    func testMarkersThatChangeTogetherAreDrawnInOneTransaction() {
+        let scooters = (0 ..< 6).map {
+            scooter(id: "\($0)", provider: "lime", battery: 80, latitude: 47.3769 + Double($0) * 0.0002)
+        }
+        let coordinator = ScooterMapView.Coordinator(parent: ScooterMapView(
+            scooters: scooters, scooterRevision: 1, clusters: [], clusterRevision: 0, usesServerClusters: false,
+            mapStyle: .standard, showsUserLocation: false, focusRequest: nil, destination: nil, selectedScooterID: nil,
+            onRegionChange: { _, _, _ in }, onSelectionChange: { _ in }
+        ))
+        let map = AskedMarkersMapView(frame: CGRect(x: 0, y: 0, width: 390, height: 844))
+        map.setRegion(MKCoordinateRegion(
+            center: scooters[0].coordinate, latitudinalMeters: 350, longitudinalMeters: 350
+        ), animated: false)
+        coordinator.reconcile(scooters, revision: 1, on: map)
+        coordinator.updateLook(on: map)
+        map.asked = 0
+
+        // What a view asked for writes into the transaction it is drawn in is gone with it.
+        CATransaction.begin()
+        CATransaction.setValue("the test's", forKey: AskedMarkersMapView.key)
+        coordinator.parent.origin = GeoPoint(latitude: 47.3769, longitude: 8.5417)
+        coordinator.updateLook(on: map)
+        XCTAssertEqual(CATransaction.value(forKey: AskedMarkersMapView.key) as? String, "the test's")
+        CATransaction.commit()
+        XCTAssertGreaterThanOrEqual(map.asked, scooters.count)
+    }
+
     /// Scooters on one spot are spread inside their markers: MapKit places every marker of the map in depth again at
     /// each change of one's centerOffset, which made each step of a zoom or a turn in Paris cost the square of the
     /// markers (2 December 2026). The dot, its name and its target move; the marker stays on the scooter's place.
@@ -1952,5 +1982,22 @@ extension ScooterFilteringTests {
         XCTAssertEqual(country.bikeProviders, ["publibike": 16, "lime": 2])
         // Of scooters alone, none.
         XCTAssertNil(ScooterCityGrouping.group([bern], zoomLevel: 4).first?.bikeProviders)
+    }
+}
+
+/// A map that has a view for every marker, as MapKit makes none off the screen, and writes into the transaction it is
+/// asked in.
+private final class AskedMarkersMapView: MKMapView {
+    static let key = "asked"
+    var asked = 0
+    private var views: [ObjectIdentifier: ScooterAnnotationView] = [:]
+
+    override func view(for annotation: any MKAnnotation) -> MKAnnotationView? {
+        guard annotation is ScooterMapAnnotation else { return nil }
+        asked += 1
+        CATransaction.setValue("a marker's", forKey: Self.key)
+        let view = views[ObjectIdentifier(annotation)] ?? ScooterAnnotationView(annotation: annotation, reuseIdentifier: nil)
+        views[ObjectIdentifier(annotation)] = view
+        return view
     }
 }
