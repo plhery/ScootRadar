@@ -2,6 +2,7 @@ package com.plhery.scootradar.core.model
 
 import com.plhery.scootradar.core.generated.ScooterProvider
 import kotlinx.serialization.ExperimentalSerializationApi
+import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
@@ -353,63 +354,96 @@ internal class CatalogCoverage(
 )
 
 /**
- * The cities' zones built into the app, read from the city-zones.json scripts/generate-provider-catalog.mjs writes beside
- * catalog.json: nine tenths of the catalog's bytes, which only the map's zones need, from zoom 14 in. The app reads them
- * off the main thread at launch, after the rest of the catalog, and the map opens without waiting for them
- * (ScooterCatalog.ruleZonesIfRead): reading both kept the map's activity waiting about 150 ms (STATE.md, 14 November).
+ * The cities' zones built into the app, a file a city, which the build cuts out of the city-zones.json that
+ * scripts/generate-provider-catalog.mjs writes beside catalog.json (android/scripts/split-city-zones.mjs). Only the map's
+ * zones need them, from zoom 14 in: a city's are read off the main thread the first time the map is over it, and the map
+ * doesn't wait for them (ScooterCatalog.readRuleZones). Until 25 December 2026 every launch read all 78 cities', 11.5 MB,
+ * and kept them, whichever town it opened on.
  */
-internal class CityZoneData private constructor(val cityZones: List<CityRuleZone>, ruleZones: List<CityRuleZone>) {
-    /** Seoul's streets and the cities' zones, put together once (CityRuleZone.onMap). */
-    val onMap: List<CityRuleZone> = ruleZones + cityZones
+internal object CityZoneData {
+    private const val FOLDER = "/com/plhery/scootradar/core/generated/city-zones"
 
-    companion object {
-        private const val RESOURCE = "/com/plhery/scootradar/core/generated/city-zones.json"
-
-        private val read = lazy { CityZoneData(load(), CatalogData.value.ruleZones) }
-
-        /** Read the first time it is used, after the rest of the catalog. */
-        val value: CityZoneData by read
-
-        /** Whether they have been read, which asking doesn't wait for. */
+    /** A city, and its zones once they are read. */
+    private class City(val id: String, val bounds: GeoBounds) {
+        private val read = lazy { load(id) }
+        val zones: List<CityRuleZone> by read
         val isRead: Boolean get() = read.isInitialized()
+    }
 
-        @OptIn(ExperimentalSerializationApi::class)
-        private fun load(): List<CityRuleZone> {
-            val stream = checkNotNull(CityZoneData::class.java.getResourceAsStream(RESOURCE)) { "$RESOURCE is missing" }
-            val zones = stream.use { Json.decodeFromStream(ListSerializer(CityZoneEntry.serializer()), it) }
-            return zones.map { zone ->
-                val kind = checkNotNull(ScooterZoneKind.fromRawValue(zone.kind)) { "Unknown zone kind ${zone.kind}" }
-                CityRuleZone(
-                    id = zone.id,
-                    authority = zone.authority,
-                    timeZone = zone.timeZone,
-                    kind = kind,
-                    maxSpeedKph = zone.maxSpeedKph,
-                    source = zone.source,
-                    ring = points(zone.ring),
-                )
-            }
-        }
-
-        /**
-         * Millionths of a degree, latitude, longitude, latitude, longitude…: each the double a coordinate of six decimals
-         * reads as, as the division of two whole numbers a double holds exactly is rounded as reading the decimal is.
-         */
-        private fun points(microdegrees: IntArray): List<GeoPoint> {
-            check(microdegrees.size % 2 == 0) { "A ring needs pairs of coordinates" }
-            return List(microdegrees.size / 2) { GeoPoint(microdegrees[2 * it] / 1e6, microdegrees[2 * it + 1] / 1e6) }
+    /** The cities in the catalog's order, as the map draws their zones, without them. */
+    private val cities: List<City> by lazy {
+        decode("index", ListSerializer(CityBoundsEntry.serializer())).map { city ->
+            City(city.id, CatalogData.bounds(DoubleArray(4) { degrees(city.bounds[it]) }))
         }
     }
+
+    /** Reads which cities there are, and none of their zones. */
+    fun readIndex() {
+        cities
+    }
+
+    /** Every city's zones, which reads them all: the app asks for those [over] its map. */
+    val cityZones: List<CityRuleZone> get() = cities.flatMap { it.zones }
+
+    /** The zones, among those that have been read, of the cities that reach [area]. */
+    fun read(over: GeoBounds): List<CityRuleZone> = cities.filter { it.isRead && it.bounds.intersects(over) }.flatMap { it.zones }
+
+    /** Whether a city that reaches [over] has its zones yet to be read. */
+    fun hasMore(over: GeoBounds): Boolean = cities.any { !it.isRead && it.bounds.intersects(over) }
+
+    /** Reads the zones of the cities that reach [over], on the caller's thread. */
+    fun load(over: GeoBounds) {
+        for (city in cities) if (city.bounds.intersects(over)) city.zones
+    }
+
+    @OptIn(ExperimentalSerializationApi::class)
+    private fun <T> decode(name: String, serializer: KSerializer<T>): T {
+        val resource = "$FOLDER/$name.json"
+        return checkNotNull(CityZoneData::class.java.getResourceAsStream(resource)) { "$resource is missing" }
+            .use { Json.decodeFromStream(serializer, it) }
+    }
+
+    private fun load(id: String): List<CityRuleZone> {
+        val city = decode(id, CityZonesEntry.serializer())
+        return city.zones.map { zone ->
+            CityRuleZone(
+                id = zone.id,
+                authority = city.authority,
+                timeZone = city.timeZone,
+                kind = checkNotNull(ScooterZoneKind.fromRawValue(zone.kind)) { "Unknown zone kind ${zone.kind}" },
+                maxSpeedKph = zone.maxSpeedKph,
+                source = city.source,
+                ring = points(zone.ring),
+            )
+        }
+    }
+
+    /**
+     * Millionths of a degree as degrees: the double a coordinate of six decimals reads as, as the division of two whole
+     * numbers a double holds exactly is rounded as reading the decimal is.
+     */
+    private fun degrees(micro: Int): Double = micro / 1e6
+
+    /** Latitude, longitude, latitude, longitude…, in millionths of a degree. */
+    private fun points(microdegrees: IntArray): List<GeoPoint> {
+        check(microdegrees.size % 2 == 0) { "A ring needs pairs of coordinates" }
+        return List(microdegrees.size / 2) { GeoPoint(degrees(microdegrees[2 * it]), degrees(microdegrees[2 * it + 1])) }
+    }
+
+    /** A city and its zones' box, south, west, north, east, in whole millionths of a degree. */
+    @Serializable
+    private class CityBoundsEntry(val id: String, val bounds: IntArray)
+
+    /** A city's zones, with who sets them, its time zone and where they say so. */
+    @Serializable
+    private class CityZonesEntry(val authority: String, val timeZone: String, val source: String, val zones: List<CityZoneEntry>)
 
     /** One of a city's zones, its ring in whole millionths of a degree, latitude, longitude, latitude, longitude… */
     @Serializable
     private class CityZoneEntry(
-        val maxSpeedKph: Double? = null,
         val id: String,
-        val authority: String,
-        val timeZone: String,
         val kind: String,
-        val source: String,
+        val maxSpeedKph: Double? = null,
         val ring: IntArray,
     )
 }

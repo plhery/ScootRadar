@@ -456,12 +456,13 @@ data class CityRuleZone private constructor(
 
         /**
          * The zones cities set for shared scooters, as src/lib/ruleZones.ts reads data/city-zones.json: where to park,
-         * where not to, where to ride slowly and where not to ride, each one ring.
+         * where not to, where to ride slowly and where not to ride, each one ring. Every city's, read for a test: the map
+         * asks for those of the cities it is over (ScooterCatalog.ruleZonesRead).
          */
-        val cityZones: List<CityRuleZone> get() = CityZoneData.value.cityZones
+        val cityZones: List<CityRuleZone> get() = CityZoneData.cityZones
 
-        /** The streets and areas, and the cities' zones, put together once, as the map shows them. */
-        val onMap: List<CityRuleZone> get() = CityZoneData.value.onMap
+        /** The streets and areas, then the cities' zones, every one, in the order the map draws them. */
+        val onMap: List<CityRuleZone> get() = all + cityZones
 
         /** How wide a street's band is drawn: the street and its pavements, so that it shows from zoom 14. */
         const val bandWidthMeters = 14.0

@@ -45,8 +45,11 @@ class ScooterCatalogTest {
         assertEquals(ScooterCityCatalog.cities, generated.cities)
         assertEquals(RentalCurfew.all, generated.curfews)
         assertEquals(CityRuleZone.onMap, generated.ruleZones)
-        // Read by now, as ruleZones read them: the map takes them as they are.
-        assertSame(CityRuleZone.onMap, generated.ruleZonesIfRead)
+        // Over a city, once read: the streets, and the zones of the cities the map reaches and no others.
+        val wien = GeoBounds(south = 48.19, west = 16.36, north = 48.21, east = 16.38)
+        generated.readRuleZones(wien)
+        assertFalse(generated.hasRuleZonesToRead(wien))
+        assertEquals(CityRuleZone.all + CityRuleZone.cityZones.filter { it.id.startsWith("wien-") }, generated.ruleZonesRead(wien))
         // Each of the service areas, Swiss and abroad, as the coverage reads them; and none in the middle of the Atlantic.
         val data = CatalogData.value
         for (area in data.swissAreas.map { it.bounds } + data.regionalSystems.map { it.second }) {

@@ -411,13 +411,17 @@ interface ScooterCatalog {
     val ruleZones: List<CityRuleZone>
 
     /**
-     * [ruleZones] if they have been read, and null while they are being read: the generated catalog reads the cities'
-     * zones built in apart from the rest, off the main thread, and the map draws them once they have been.
+     * Those of [ruleZones] over [area] that have been read, with others, elsewhere, or not: the generated catalog reads a
+     * city's zones built in apart from the rest, the first time the map is over it, and the map draws them once they have
+     * been.
      */
-    val ruleZonesIfRead: List<CityRuleZone>? get() = ruleZones
+    fun ruleZonesRead(area: GeoBounds): List<CityRuleZone> = ruleZones
 
-    /** [ruleZones], waited for away from the caller's thread. */
-    suspend fun readRuleZones(): List<CityRuleZone> = ruleZones
+    /** Whether some of [ruleZones] over [area] are yet to be read. */
+    fun hasRuleZonesToRead(area: GeoBounds): Boolean = false
+
+    /** Reads those of [ruleZones] over [area], away from the caller's thread. */
+    suspend fun readRuleZones(area: GeoBounds) {}
 
     /** The cities whose zones the app downloads, until an index of them has come (CityZoneDownloads). */
     val zoneDownloads: List<CityZoneDownload>
@@ -453,7 +457,6 @@ interface ScooterCatalog {
         override val bikeSeasons: List<ScooterCity> get() = ScooterCityCatalog.bikeSeasons
         override val curfews: List<RentalCurfew> get() = RentalCurfew.all
         override val ruleZones: List<CityRuleZone> get() = CityRuleZone.onMap
-        override val ruleZonesIfRead: List<CityRuleZone>? get() = if (CityZoneData.isRead) CityRuleZone.onMap else null
         override val zoneDownloads: List<CityZoneDownload> get() = CityZoneDownloads.builtIn
         override val zoneCities: Set<String> get() = CityZoneDownloads.builtInCities
 
@@ -468,15 +471,18 @@ interface ScooterCatalog {
         override fun contains(point: GeoPoint, bikes: Boolean): Boolean =
             ScooterProviderCoverage.contains(point.latitude, point.longitude, bikes)
 
-        override suspend fun readRuleZones(): List<CityRuleZone> = withContext(Dispatchers.IO) { CityRuleZone.onMap }
+        override fun ruleZonesRead(area: GeoBounds): List<CityRuleZone> = CityRuleZone.all + CityZoneData.read(over = area)
+        override fun hasRuleZonesToRead(area: GeoBounds): Boolean = CityZoneData.hasMore(over = area)
+        override suspend fun readRuleZones(area: GeoBounds) = withContext(Dispatchers.IO) { CityZoneData.load(over = area) }
 
         /**
          * Reads the catalog now, if nothing has yet, as the app does off the main thread at launch: the cities and the
-         * providers' areas, which the map opens on, then the cities' zones built in.
+         * providers' areas, which the map opens on, then which cities have their zones built in, none of which is read
+         * before the map is over it.
          */
         fun load() {
             CatalogData.value
-            CityZoneData.value
+            CityZoneData.readIndex()
         }
     }
 

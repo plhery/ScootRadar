@@ -11,6 +11,7 @@ import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -196,8 +197,9 @@ class CatalogParityTest {
     @Test
     fun cityZonesAreTheIPhoneOnes() {
         // The iPhone app reads its cities' zones from CityZones.generated.json, which the generator writes
-        // beside its catalog, as it writes city-zones.json beside catalog.json here: each city as a downloaded city's file is, its zones with who sets them, its
-        // time zone and its source. The same zones in the same order, ring for ring.
+        // beside its catalog, as it writes city-zones.json beside catalog.json here, which the build splits by city: each
+        // city as a downloaded city's file is, its zones with who sets them, its time zone and its source. The same zones
+        // in the same order, ring for ring.
         val file = File(System.getProperty("scootradar.repo"), "ios/ScootRadar/Models/CityZones.generated.json")
         val iPhone = Json.parseToJsonElement(file.readText()).jsonObject.getValue("cities").jsonArray.flatMap { entry ->
             val city = entry.jsonObject
@@ -212,7 +214,7 @@ class CatalogParityTest {
                 )
             }
         }
-        val android = CityZoneData.value.cityZones.map { zone ->
+        val android = CityZoneData.cityZones.map { zone ->
             listOf(
                 zone.id, zone.authority, zone.timeZone, zone.kind.rawValue, zone.source,
                 zone.polygons.single().single().flatMap { listOf(it.latitude, it.longitude) },
@@ -224,20 +226,45 @@ class CatalogParityTest {
     }
 
     /**
-     * Android's own (STATE.md, 14 November): city-zones.json has the zones' rings in whole millionths of a degree, which
-     * the app reads without parsing a decimal number for each of the 600 000 or so coordinates, as it opens; the
-     * decimals cost the launch a string each and kept the collector busy as the map's first frame was drawn. They read
-     * as the iPhone's doubles (cityZonesAreTheIPhoneOnes).
+     * Android's own (STATE.md, 14 November): the cities' files have the zones' rings in whole millionths of a degree,
+     * which the app reads without parsing a decimal number for each coordinate, a string each. They read as the iPhone's
+     * doubles (cityZonesAreTheIPhoneOnes).
      */
     @Test
     fun cityZonesAreWrittenInWholeMillionthsOfADegree() {
-        val resource = "/com/plhery/scootradar/core/generated/city-zones.json"
-        val text = checkNotNull(CityZoneData::class.java.getResourceAsStream(resource)) { "$resource is missing" }.use { it.readBytes().decodeToString() }
-        val rings = Json.parseToJsonElement(text).jsonArray.map { it.jsonObject.getValue("ring").jsonArray }
-        assertEquals(CityZoneData.value.cityZones.size, rings.size)
+        val rings = data.zoneCities.flatMap { city ->
+            Json.parseToJsonElement(cityZonesFile(city)).jsonObject.getValue("zones").jsonArray.map { it.jsonObject.getValue("ring").jsonArray }
+        }
+        assertEquals(CityZoneData.cityZones.size, rings.size)
         for (number in rings.flatten()) {
             assertTrue(number.toString(), number.jsonPrimitive.content.trimStart('-').all { it.isDigit() })
         }
+    }
+
+    private fun cityZonesFile(name: String): String {
+        val resource = "/com/plhery/scootradar/core/generated/city-zones/$name.json"
+        return checkNotNull(CityZoneData::class.java.getResourceAsStream(resource)) { "$resource is missing" }
+            .use { it.readBytes().decodeToString() }
+    }
+
+    /**
+     * Each city has its zones in a file of its own, read once the map is over the box the index gives it: the box holds
+     * every one of its zones, or one at its edge would not be drawn. The file with all of them, 11.5 MB, isn't shipped.
+     */
+    @Test
+    fun eachCitysZonesAreInAFileOfItsOwnWithinItsBox() {
+        val index = Json.parseToJsonElement(cityZonesFile("index")).jsonArray.map { it.jsonObject }
+        assertEquals(data.zoneCities.toList(), index.map { it.getValue("id").jsonPrimitive.content })
+        val zones = CityZoneData.cityZones.groupBy { it.id.substringBefore('-') }
+        for (city in index) {
+            val (south, west, north, east) = city.getValue("bounds").jsonArray.map { it.jsonPrimitive.double / 1e6 }
+            val box = zones.getValue(city.getValue("id").jsonPrimitive.content).map { it.bounds }
+            assertEquals(box.minOf { it.south }, south, 0.0)
+            assertEquals(box.minOf { it.west }, west, 0.0)
+            assertEquals(box.maxOf { it.north }, north, 0.0)
+            assertEquals(box.maxOf { it.east }, east, 0.0)
+        }
+        assertNull(CityZoneData::class.java.getResource("/com/plhery/scootradar/core/generated/city-zones.json"))
     }
 
     @Test
@@ -263,7 +290,7 @@ class CatalogParityTest {
             section("    nonisolated static let inApp: [City] = [").map { it.substringBefore(", bounds: ") },
             data.zoneCities.map { "        City(id: ${string(it)}" },
         )
-        assertEquals(CityZoneData.value.cityZones.map { it.id.substringBefore('-') }.toSet(), data.zoneCities)
+        assertEquals(CityZoneData.cityZones.map { it.id.substringBefore('-') }.toSet(), data.zoneCities)
         assertTrue(data.zoneDownloads.none { it.id in data.zoneCities })
     }
 

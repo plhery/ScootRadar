@@ -844,26 +844,36 @@ class ScooterMapZonesTest {
         assertEquals(revision + 1, model.mapZonesRevision.value)
     }
 
+    /** A catalog whose cities' zones are each read once the map is over the city, when the test lets it. */
+    private class ReadByCity(private val zonesByCity: Map<GeoBounds, List<CityRuleZone>>) : ScooterCatalog by ScooterCatalog.Listed() {
+        /** Each read asked for, the cities it reads, finished by the test. */
+        val reads = mutableListOf<Pair<List<GeoBounds>, CompletableDeferred<Unit>>>()
+        private val read = mutableSetOf<GeoBounds>()
+
+        override val ruleZones: List<CityRuleZone> get() = error("Every city's zones were read")
+        override fun ruleZonesRead(area: GeoBounds): List<CityRuleZone> = zonesByCity.filterKeys { it in read }.values.flatten()
+        override fun hasRuleZonesToRead(area: GeoBounds): Boolean = zonesByCity.keys.any { it !in read && it.intersects(area) }
+        override suspend fun readRuleZones(area: GeoBounds) {
+            val reached = zonesByCity.keys.filter { it.intersects(area) }
+            CompletableDeferred<Unit>().also { reads += reached to it }.await()
+            read += reached
+        }
+    }
+
+    private fun station(id: String, longitude: Double) = CityRuleZone(
+        id = id, authority = "Porto", timeZone = "Europe/Lisbon", kind = ScooterZoneKind.Parking,
+        source = "https://example.com/porto",
+        ring = listOf(GeoPoint(41.147, longitude), GeoPoint(41.14705, longitude), GeoPoint(41.14705, longitude + 0.00005)),
+    )
+
     /**
      * Android's own (STATE.md, 14 November): the map's thread doesn't wait for the cities' zones built in, which the app
-     * reads apart from the rest of the catalog, off the main thread, as it opens; they are drawn once read, the view
-     * unmoved. The controller read them as the map's first view came, and the map's activity waited about 150 ms for them.
+     * reads apart from the rest of the catalog, off the main thread; they are drawn once read, the view unmoved. The
+     * controller read them as the map's first view came, and the map's activity waited about 150 ms for them.
      */
     @Test
     fun theCitiesZonesBuiltInAreDrawnOnceReadWithoutTheMapsThreadWaitingForThem() = runTest {
-        val station = CityRuleZone(
-            id = "porto-parking-station", authority = "Porto", timeZone = "Europe/Lisbon", kind = ScooterZoneKind.Parking,
-            source = "https://example.com/porto",
-            ring = listOf(GeoPoint(41.147, -8.611), GeoPoint(41.14705, -8.611), GeoPoint(41.14705, -8.61095)),
-        )
-        val listed = ScooterCatalog.Listed(ruleZones = listOf(station))
-        val read = CompletableDeferred<Unit>()
-        val catalog = object : ScooterCatalog by listed {
-            override val ruleZones: List<CityRuleZone>
-                get() = listed.ruleZones.also { check(read.isCompleted) { "The map's thread waited for the cities' zones" } }
-            override val ruleZonesIfRead: List<CityRuleZone>? get() = if (read.isCompleted) listed.ruleZones else null
-            override suspend fun readRuleZones(): List<CityRuleZone> = read.await().let { listed.ruleZones }
-        }
+        val catalog = ReadByCity(mapOf(GeoBounds(porto) to listOf(station("porto-parking-station", -8.611))))
         val model = makeController(ZoneStubAPI(), catalog = catalog)
         model.setShowsZones(false)
         model.updateViewport(porto, zoom = 16)
@@ -872,11 +882,54 @@ class ScooterMapZonesTest {
         assertTrue(model.mapRuleZones.value.isEmpty())
         val revision = model.mapZonesRevision.value
 
-        read.complete(Unit)
+        catalog.reads.single().second.complete(Unit)
         runCurrent()
         assertEquals(listOf("rule:porto-parking-station"), model.mapZones.value.map { it.id })
         assertEquals(listOf("porto-parking-station"), model.mapRuleZones.value.map { it.rule.id })
         assertEquals(revision + 1, model.mapZonesRevision.value)
+    }
+
+    /**
+     * Until 25 December 2026 every launch read the zones of all 78 cities built in. A city's are read the first time the
+     * map is over it, from zoom 14, and once: none for a town that has none, and those of the city the map has moved to
+     * while another's were read, which stay drawn.
+     */
+    @Test
+    fun aCitysZonesBuiltInAreReadOnlyOnceTheMapIsOverIt() = runTest {
+        val east = porto.copy(center = GeoPoint(latitude = porto.center.latitude, longitude = porto.center.longitude + 4 * porto.longitudeDelta))
+        val elsewhere = porto.copy(center = GeoPoint(latitude = 45.0, longitude = 3.0))
+        val catalog = ReadByCity(
+            mapOf(
+                GeoBounds(porto) to listOf(station("porto-parking-west", porto.center.longitude)),
+                GeoBounds(east) to listOf(station("east-parking-east", east.center.longitude)),
+            ),
+        )
+        val model = makeController(ZoneStubAPI(), catalog = catalog)
+        model.setShowsZones(false)
+        model.updateViewport(porto, zoom = 13)
+        model.updateViewport(elsewhere, zoom = 16)
+        runCurrent()
+        assertTrue("Read for a map over neither city, or too far out to draw them", catalog.reads.isEmpty())
+
+        model.updateViewport(porto, zoom = 16)
+        runCurrent()
+        assertEquals(listOf(GeoBounds(porto)), catalog.reads.single().first)
+        // The map is over the other city by the time the first's zones are read.
+        model.updateViewport(east, zoom = 16)
+        runCurrent()
+        assertEquals(1, catalog.reads.size)
+        catalog.reads.single().second.complete(Unit)
+        runCurrent()
+        assertEquals(listOf(GeoBounds(east)), catalog.reads.last().first)
+        catalog.reads.last().second.complete(Unit)
+        runCurrent()
+        assertEquals(listOf("east-parking-east"), model.mapRuleZones.value.map { it.rule.id })
+
+        // Back over the first, its zones are at hand.
+        model.updateViewport(porto, zoom = 16)
+        assertEquals(listOf("porto-parking-west"), model.mapRuleZones.value.map { it.rule.id })
+        runCurrent()
+        assertEquals(2, catalog.reads.size)
     }
 
     @Test

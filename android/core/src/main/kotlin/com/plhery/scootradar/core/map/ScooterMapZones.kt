@@ -4,6 +4,7 @@ import com.plhery.scootradar.core.api.ScooterAPIError
 import com.plhery.scootradar.core.generated.ScooterProvider
 import com.plhery.scootradar.core.model.CityRuleZone
 import com.plhery.scootradar.core.model.CityZoneDownloads
+import com.plhery.scootradar.core.model.GeoBounds
 import com.plhery.scootradar.core.model.ScooterZone
 import com.plhery.scootradar.core.model.ScooterZoneArea
 import com.plhery.scootradar.core.model.ScooterZoneSpeeds
@@ -190,11 +191,15 @@ internal fun ScooterMapController.askAgainForFailedZones() {
     requestZones(answer.area, after = Duration.ZERO, retries = ScooterMapController.zonePendingRetries)
 }
 
-/** Reads the catalog's cities' zones away from the map's thread, once, and draws the map's zones again with them. */
-private fun ScooterMapController.readRuleZones() {
+/**
+ * Reads the zones built in of the cities over [area] away from the map's thread, and draws the map's zones again with
+ * them: the map may be over another city by then, whose are read next.
+ */
+private fun ScooterMapController.readRuleZones(area: GeoBounds) {
     if (ruleZonesTask != null) return
     ruleZonesTask = scope.launch {
-        catalog.readRuleZones()
+        catalog.readRuleZones(area)
+        ruleZonesTask = null
         rebuildMapZones()
     }
 }
@@ -237,7 +242,8 @@ internal fun ScooterMapController.rebuildMapZones() {
         val downloaded = cityZoneDownloads.shown(over = area)
         val now = clock()
         // The cities' zones built in, once read: until then the map's thread doesn't wait for them.
-        val builtIn = catalog.ruleZonesIfRead ?: emptyList<CityRuleZone>().also { readRuleZones() }
+        if (catalog.hasRuleZonesToRead(area)) readRuleZones(area)
+        val builtIn = catalog.ruleZonesRead(area)
         rules = CityRuleZone.shown(over = area, zoom = viewportZoom.value, at = now, among = builtIn) +
             CityRuleZone.shown(over = area, zoom = viewportZoom.value, at = now, among = downloaded.zones)
         notices = downloaded.notices.filter { it.city.bounds.intersects(view) }

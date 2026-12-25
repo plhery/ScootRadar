@@ -49,6 +49,18 @@ val generateCatalog by tasks.registering(Exec::class) {
     commandLine(node.get(), "scripts/generate-provider-catalog.mjs", "--android=${catalogSources.get().asFile}")
 }
 
+// The cities' zones built in, a file a city, of which the app reads only its map's; the one with all of them stays out.
+val cityZones = layout.buildDirectory.dir("generated/cityZones")
+val splitCityZones by tasks.registering(Exec::class) {
+    val script = rootDir.resolve("scripts/split-city-zones.mjs")
+    val catalog = files(catalogSources.map { it.dir("resources") }).builtBy(generateCatalog)
+    inputs.files(catalog, script).withPropertyName("sources")
+    outputs.dir(cityZones)
+    // A city that is no longer built in leaves with its file.
+    doFirst { outputs.files.forEach { it.deleteRecursively() } }
+    commandLine(node.get(), script.absolutePath, catalogSources.get().dir("resources").asFile, cityZones.get().asFile)
+}
+
 // The app's strings are the iPhone app's, read as they are when the app runs (ScooterStrings.kt): a
 // translation changed for the iPhone is changed here too. Android's own wording, where the iPhone's names the
 // iPhone, goes beside them from android/strings.
@@ -68,6 +80,8 @@ sourceSets.main {
     kotlin.srcDir(files(apiContractKotlin).builtBy(generateApiContract))
     kotlin.srcDir(files(catalogSources.map { it.dir("kotlin") }).builtBy(generateCatalog))
     resources.srcDir(files(catalogSources.map { it.dir("resources") }).builtBy(generateCatalog))
+    resources.srcDir(files(cityZones).builtBy(splitCityZones))
+    resources.exclude("com/plhery/scootradar/core/generated/city-zones.json")
     resources.srcDir(files(iosStrings).builtBy(copyIosStrings))
 }
 
