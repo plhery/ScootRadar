@@ -483,18 +483,25 @@ describe('a pause until spring', () => {
 });
 
 describe('a night ban', () => {
-  it('curfews a feed only while it holds at every area of it', () => {
+  it('curfews a feed while it holds at every area of it, or at the one its operator closes them all for', () => {
     // Dott in Trondheim: Friday 16 October 2026 at 23:30, Saturday at 05:00, and Monday at 23:30.
     expect(feedCurfewed('norway:dott_no_trondheim', Date.parse('2026-10-16T21:30:00Z'))).toBe(true);
     expect(feedCurfewed('norway:dott_no_trondheim', Date.parse('2026-10-17T03:00:00Z'))).toBe(false);
     expect(feedCurfewed('norway:dott_no_trondheim', Date.parse('2026-10-12T21:30:00Z'))).toBe(false);
     // Stjørdal, next door, bans no night.
     expect(feedCurfewed('norway:dott_no_stjordal', Date.parse('2026-10-16T21:30:00Z'))).toBe(false);
-    // Kristiansand bans 00:00–05:00 after Friday and Saturday, Vennesla 00:00–04:00 every night.
+    // Kristiansand bans 00:00–05:00 after Friday and Saturday, Vennesla 00:00–04:00 every night: Voi closes both for
+    // Kristiansand's ban, and neither for Vennesla's alone.
     expect(feedCurfewed('norway:voi_no_kristiansand_vennesla', Date.parse('2026-10-16T22:30:00Z'))).toBe(true);
-    expect(feedCurfewed('norway:voi_no_kristiansand_vennesla', Date.parse('2026-10-17T02:30:00Z'))).toBe(false);
-    // Sandnes bans none, though Stavanger does.
-    expect(feedCurfewed('norway:voi_no_stavanger_sandnes', Date.parse('2026-10-16T22:30:00Z'))).toBe(false);
+    expect(feedCurfewed('norway:voi_no_kristiansand_vennesla', Date.parse('2026-10-17T02:30:00Z'))).toBe(true);
+    expect(feedCurfewed('norway:voi_no_kristiansand_vennesla', Date.parse('2026-10-17T03:00:00Z'))).toBe(false);
+    expect(feedCurfewed('norway:voi_no_kristiansand_vennesla', Date.parse('2026-10-13T22:30:00Z'))).toBe(false);
+    // Sandnes bans none, though Stavanger does, before holidays too: Voi closes both, Ryde neither.
+    for (const [night, closed] of [['2026-10-16T22:30:00Z', true], ['2026-10-17T03:00:00Z', false], ['2026-10-14T22:30:00Z', false],
+      ['2026-12-25T00:30:00Z', true], ['2026-12-25T04:00:00Z', false], ['2027-01-01T01:07:00Z', true], ['2026-12-31T01:07:00Z', false]] as const) {
+      expect(feedCurfewed('norway:voi_no_stavanger_sandnes', Date.parse(night)), night).toBe(closed);
+      expect(feedCurfewed('norway:ryde_no_stavanger', Date.parse(night)), night).toBe(false);
+    }
     expect(feedCurfewed('national:voiscooters.com', Date.parse('2026-10-16T22:30:00Z'))).toBe(false);
   });
 

@@ -362,7 +362,7 @@ export function createSnapshotMetrics(version = 'local', sources: MetricsSources
           counted, feed => feed.seasonOver || paused(feed.id, now) ? 1 : 0);
         yield flush();
         feedMetric('scootradar_feed_curfewed', 'gauge',
-          'Whether a night ban holds at every service area of the feed, as in Trondheim on Friday and Saturday nights: its operator may take the feed down until morning, and the feed-stopped alert waits for the ban to end.',
+          'Whether a night ban holds at every service area of the feed, as in Trondheim on Friday and Saturday nights, or at the one its operator closes them all for, as Voi closes Sandnes with Stavanger: its operator may take the feed down until morning, and the feed-stopped alert waits for the ban to end.',
           counted, feed => curfewed(feed.id, now) ? 1 : 0);
         yield flush();
         // The scooters and the bikes beside them (docs/bikes-beta.md) apart: the feed-empty alert and the panels count scooters.

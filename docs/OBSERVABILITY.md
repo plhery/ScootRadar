@@ -96,9 +96,10 @@ those not from sharedmobility.ch (see [Empty feeds](#empty-feeds)):
   paused it on 5 November 2026, until the worker asks again; the map says nothing of it,
   and Sentry hears once of the worker's silence, and why (see [Sentry](#sentry)).
 - `scootradar_feed_curfewed`: 1 while a night ban (data/rental-curfews.json) holds at
-  every service area of the feed, else 0. Its operator may take the feed down until
-  morning, as Dott does in Trondheim on Friday and Saturday nights while Entur keeps
-  serving its last positions: Sentry and "feed stopped" hear of it only if it is still
+  every service area of the feed, or at the one its operator closes them all for, as
+  Voi closes Sandnes with Stavanger (`CLOSED_BY` in `src/lib/feedCurfews.ts`), else 0.
+  Its operator may take the feed down until morning, as Dott does in Trondheim on Friday
+  and Saturday nights while Entur keeps serving its last positions: Sentry and "feed stopped" hear of it only if it is still
   expired 30 minutes after the ban.
 - `scootradar_feed_vehicles`: available standing scooters held, 0 once expired, or while
   the operator lists none, or for Bird's, Spin's and Bolt's own feeds once their data is
@@ -903,6 +904,14 @@ a day: nearly all for towns taken in for the winter (Helsinki, Espoo, Turku, Tal
 Tartu), days before "feed empty" told of them, JET's Tashkent once, from 2,849 to 6, and
 many at once on the 21st, when the scooters' mobile networks failed. It ends by itself
 within a day.
+
+It leaves out a feed whose towns are under a night ban (`scootradar_feed_curfewed`), which
+closes them on some nights only. On 25 December 2026 it still told of Voi's Stavanger and
+Sandnes from 01:07 to 04:05 UTC: Stavanger bans the nights before a Saturday, a Sunday or a
+holiday, Sandnes none, and Voi closes both, so since then the gauge follows Stavanger's ban
+for that feed, and Kristiansand's for Voi's Kristiansand and Vennesla. The 1,014 feeds that
+listed 200 scooters or more between 9 and 25 December were looked through for falls to half
+that were back within 14 hours: no other feed closed on some nights outside the bans.
 
 It misses a slower fall, and may miss a Lime town's: when nobody looks at one, each of
 its groups is read once in 72 hours, so the town falls in steps over three days. Lime's
