@@ -6,7 +6,7 @@ import { refreshDecision } from '@/lib/autoRefresh';
 import { clockOffset } from '@/lib/dataExpiry';
 import { classifyLoadFailure, retryAfterMs, type LoadFailure, type MapMaintenance } from '@/lib/loadFailure';
 import { MAP_PASS_HEADER } from '@/lib/mapPass';
-import { askForMapPass, mapPassNow, noteMapPassUnheld } from '@/lib/mapPassClient';
+import { askForMapPass, mapPassFailure, mapPassHeaders, mapPassNow, mapPassWaitMs, noteMapPassCounted, noteMapPassUnheld } from '@/lib/mapPassClient';
 import { takeFirstScooters } from '@/lib/useFirstScooters';
 import { requestDeadline } from '@/lib/requestDeadline';
 import { REFRESH_PACE, VIEW_PACE, heldUntil, noteRefusal, noteRequest } from '@/lib/requestPace';
@@ -212,7 +212,7 @@ function createScooterDataController() {
       // Past the browser's cache: the response may be served stale while it is
       // revalidated, which would answer every refresh with the previous one.
       const ask = (signal: AbortSignal) => fetch(`/api/scooters?${scooterQueryString(requestQuery)}`, {
-        headers: { 'X-Scooter-View': `${viewId ??= crypto.randomUUID()}.${++viewSequence}` },
+        headers: { 'X-Scooter-View': `${viewId ??= crypto.randomUUID()}.${++viewSequence}`, ...mapPassHeaders() },
         cache: 'no-store',
         signal,
       });
@@ -220,7 +220,7 @@ function createScooterDataController() {
       answeredAt = first?.answeredAt ?? Date.now();
       // Past its network's first answers of the day, the cache answers a browser once it holds a pass (428,
       // server/visitorLedger.ts): Turnstile is asked at once, and the scooters again with the pass it gives, under a
-      // deadline of their own. A pass the next answer does not count, as where cookies are refused, is not asked
+      // deadline of their own. A pass the next answer does not count, as from yet another network, is not asked
       // again at once (noteMapPassUnheld); the map says this browser could not be checked.
       if (res.status === 428 && await mapPassNow() && request === current) {
         deadline.dispose();
@@ -235,6 +235,7 @@ function createScooterDataController() {
       origin = originState(res.headers, clockOffsetMs);
       // Without a pass, Turnstile is asked for one in the background, once this answer is shown (mapPassClient.ts).
       if (res.headers.get(MAP_PASS_HEADER) === 'none') askForMapPass();
+      else if (res.ok) noteMapPassCounted();
       if (res.ok) {
         const data = await res.json() as ScooterResponse;
         if (!Array.isArray(data.vehicles) || !data.meta) throw new Error('Invalid scooter response');
@@ -263,13 +264,17 @@ function createScooterDataController() {
       apply({ type: 'succeeded', key, response, now: Date.now(), clockOffsetMs, ...origin });
     } else {
       const previous = state;
-      apply({ type: 'failed', failure, now: answeredAt ?? Date.now(), ...origin });
+      const failedAt = answeredAt ?? Date.now();
+      // A map that needs its pass asks again once Turnstile can be asked again: between, it would only be refused.
+      apply({ type: 'failed', failure, now: failedAt, ...origin,
+        ...(failure === 'unverified' && { retryAfterMs: mapPassWaitMs(failedAt) }) });
       // Retries repeat every few seconds; report a failure once, when it starts.
       if (!previous.failure) {
         failureTimer = clearTimer(failureTimer);
         failureTimer = window.setTimeout(() => {
           failureTimer = null;
-          track('data_error', { result: reason });
+          const check = failure === 'unverified' ? mapPassFailure() : null;
+          track('data_error', { result: reason, ...(check && { check }) });
         }, FAILURE_COUNTED_AFTER_MS);
         console.error('Failed to fetch scooters:', cause);
       }

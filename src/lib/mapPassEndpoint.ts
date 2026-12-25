@@ -60,8 +60,9 @@ export async function answerPassChallenge(request: Request, env: MapPassEnvironm
 
 /**
  * POST /api/pass. The web map's, with the token of its Turnstile widget: once Cloudflare has checked it, for this
- * site and the map's action, the Worker sets the map pass as a cookie (mapPass.ts). An app's, with its proof of
- * App Attest or Play Integrity over a challenge (appPass.ts): the pass, and its expiry, in the answer. Counted
+ * site and the map's action, the Worker sets the map pass as a cookie (mapPass.ts) and answers it with its expiry, for
+ * a browser that keeps no cookies (mapPassClient.ts). An app's, with its proof of App Attest or Play Integrity over a
+ * challenge (appPass.ts): the pass, and its expiry, in the answer. Counted
  * against the visitor's limit for scooters, as each pass is asked for after an answer of them.
  */
 export async function answerMapPass(request: Request, env: MapPassEnvironment): Promise<Response> {
@@ -97,9 +98,12 @@ export async function answerMapPass(request: Request, env: MapPassEnvironment): 
       ...(verdict.success === true && { hostname: verdict.hostname, action: verdict.action }) }));
     return answer(403, 'The check did not pass.');
   }
-  return new Response(null, { status: 204, headers: { ...HEADERS,
-    'Set-Cookie': mapPassCookie(await issueMapPass(env.MAP_PASS_SECRET, network)) } });
+  const pass = await issueMapPass(env.MAP_PASS_SECRET, network);
+  return Response.json(passAnswer(pass), { headers: { ...HEADERS, 'Set-Cookie': mapPassCookie(pass) } });
 }
+
+/** The pass as the maps read it, with when it expires, in seconds since 1970. */
+const passAnswer = (pass: string) => ({ pass, expiresAt: Number(pass.split('.')[0]) });
 
 /** An app's ask: its pass, and the iPhone's key signed after its attestation; refusals logged with their reason only. */
 async function answerAppPass(body: AppPassRequest, env: MapPassEnvironment & { MAP_PASS_SECRET: string }, network: string) {
@@ -118,5 +122,5 @@ async function answerAppPass(body: AppPassRequest, env: MapPassEnvironment & { M
     return answer(403, 'The check did not pass.');
   }
   const pass = await issueMapPass(env.MAP_PASS_SECRET, network, now);
-  return Response.json({ pass, expiresAt: Number(pass.split('.')[0]), ...(check.key && { key: check.key }) }, { headers: HEADERS });
+  return Response.json({ ...passAnswer(pass), ...(check.key && { key: check.key }) }, { headers: HEADERS });
 }

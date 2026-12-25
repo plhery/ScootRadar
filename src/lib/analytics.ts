@@ -39,8 +39,10 @@ export interface AnalyticsData {
    * holding one (docs/analytics.md, "Feature use", "Cargo bikes").
    */
   cargo?: boolean;
+  /** Of data_error with status_428, why the browser had no map pass (mapPassClient.ts, mapPassFailure). */
+  check?: string;
 }
-const keys = new Set(['provider', 'enabled', 'source', 'value', 'count', 'result', 'style', 'language', 'target', 'direction', 'place', 'kind', 'cargo']);
+const keys = new Set(['provider', 'enabled', 'source', 'value', 'count', 'result', 'style', 'language', 'target', 'direction', 'place', 'kind', 'cargo', 'check']);
 
 export function safeAnalyticsData(data: AnalyticsData): Record<string, string | number | boolean> {
   return Object.fromEntries(Object.entries(data).filter(([key, value]) => keys.has(key) && (

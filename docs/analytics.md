@@ -56,7 +56,7 @@ iPhone's map model, and `zones_error`, which the iPhone doesn't: where a row say
 | Map/details | `vehicle_select`, `vehicle_dismiss`, `cluster_select`, `parking_select`, `map_zoom` (web), `compass_reset` (web) | provider; zoom direction |
 | Conversion intent | `directions_open`, `rental_open` | provider, vehicle/parking target; for directions on the web, `result`: `route` (drawn on the map) or `maps` (Google Maps); iOS sends it for Directions and for Open in Maps alike, without `result`; for a rental, `result` `app` when the button opens the operator's app rather than the scooter (Lime, Bird and PubliBike, whose feeds link no scooter, and Voi, Dott and Bolt from their rider maps; from 23 December 2026 on the website, and in the iPhone and Android apps from the release after 1.5.16, also LUUP, Go Jet, Beam, Beryl, Kickgoing, Xingxing, DART and Naolib, whose cards had Directions alone), never whether the app is installed or opened, and `site` when it opens the site of a brand without an app, and says so (LastenVelo Freiburg, esel.ac and WhiteBikes: on the website from 23 December 2026, in the iPhone and Android apps from the release after 1.5.15) |
 | Walking routes | `route_result`, `route_arrived` | web: `success`/`no_route`/`busy`/`failed`/`too_far`; iOS: `success`/`error`/`too_far`, with provider and vehicle/parking target |
-| Reliability | `refresh`, `refresh_result` (web), `data_error`, `data_expired` (web), `zones_error` (web, Android) | generic outcome only (`success`/`error`; `timeout`/`request_failed`; for `zones_error`, and for the website's `data_error` since 24 December 2026, `status_` and the HTTP status, or `request_failed`; for `data_error` also `offline` and `maintenance`) |
+| Reliability | `refresh`, `refresh_result` (web), `data_error`, `data_expired` (web), `zones_error` (web, Android) | generic outcome only (`success`/`error`; `timeout`/`request_failed`; for `zones_error`, and for the website's `data_error` since 24 December 2026, `status_` and the HTTP status, or `request_failed`; for `data_error` also `offline` and `maintenance`, and `check`, why the browser had no map pass) |
 | Live catalog (iOS, Android, from 1.5.12) | `catalog_update`; `kind: live` on `vehicle_select`, `station_select` and `rental_open` | `catalog_update`: `result` `saved` (a new copy of scootradar.com/catalog/v1.json kept for the next launch, the brands it adds as `value`) or `invalid` (a file the app's checks refused); `kind: live`: the brand is one the app learned from that file rather than was built with (docs/live-catalog.md) |
 | Price tools (iOS, Android) | `ride_duration`, `ride_pass_change` | duration, provider; never pass expiry or financial details |
 | Android test (web) | `invite_view`, `invite_open`, `invite_group`, `invite_optin`, `invite_install`, `invite_dismiss`, `invite_never` | `place`: where the invitation to test the Android app on Google Play was: `map` (the chip under the map's search bar), `guide` (the card under a guide's headline), `landing` (the landing page's Android app button) or `settings` (the map's Settings › About › Android app, which sends `invite_open` only) |
@@ -95,9 +95,13 @@ What the events mean on the web:
   when the positions on screen are removed as out of date. Since 24 December
   2026 the website counts a failure once it has lasted two seconds, and says
   what it was: the HTTP status of the answer (`status_429`, the minute's limit;
-  `status_428`, a browser Turnstile gave no pass), `maintenance` where our
+  `status_428`, a browser without a map pass), `maintenance` where our
   server was down, `offline`, `timeout`, or `request_failed` where no answer
-  came. Until then it said `request_failed` for all but a `timeout`, as the apps
+  came. With `status_428`, `check` says since 25 December 2026 why there was no
+  pass (`src/lib/mapPassClient.ts`): `turnstile_` and Turnstile's error code,
+  `script` (its script did not load), `timeout`, `unsupported`, `pass_` and the
+  status of our server's refusal, `pass_unanswered`, or `unheld` (a pass was
+  given and did not count). Until then it said `request_failed` for all but a `timeout`, as the apps
   do, and counted the pages that were left or loaded again for a new release
   before their scooters came: nearly a third of the 299 visits counted from 5 to
   24 December.

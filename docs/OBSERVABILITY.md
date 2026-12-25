@@ -1048,10 +1048,14 @@ The website's map proves it is a browser with Cloudflare Turnstile, invisible
 so (`X-Scooter-Pass: none`); 3 seconds later, once its scooters are shown, the map
 loads Turnstile's script with the page's nonce, renders the widget out of sight and
 posts its token to `/api/pass`, at most once every 10 minutes and never in the way of
-its own requests. The Worker checks the token with Cloudflare (`siteverify`), for
+its own requests. A check that fails is made again by Turnstile for up to half a minute,
+and one is made again 30 seconds after the last where the pass had counted and no longer
+does, as once a phone has changed network. The Worker checks the token with Cloudflare (`siteverify`), for
 `scootradar.com` and the widget's action `map`, and sets a cookie for 24 hours,
 `__Host-scootradar-pass`: when it expires and an HMAC of that and the visitor's
 network (`src/lib/mapPass.ts`), no identifier, so it is no use from another network.
+Since 25 December 2026 it answers the pass too, which the page keeps in memory and sends
+in `X-Scooter-Pass`, as the apps do, for browsers that refuse the cookie.
 A refusal is logged as `map_pass_refused` with Turnstile's error codes, a failure to
 ask as `map_pass_unverified`. The widget, its keys and their rotation are in
 [DEPLOY.md](../DEPLOY.md), "Map passes".
@@ -1066,10 +1070,10 @@ only with its token. Past the 20, it answers such a request 428 with no scooters
 (`scootradar_pass_required_total`) until it comes with a pass. The web map then asks
 Turnstile at once rather than 3 seconds later (`mapPassNow` in `src/lib/mapPassClient.ts`)
 and asks again with its pass, under a deadline of its own. If Turnstile gives none (a
-blocker, a refused check) or the pass is not held (cookies refused), the map says
-"ScootRadar couldn't check this browser" (`fail.unverified`), retries as after any
-failure, and asks Turnstile again after 30 seconds at the soonest
-(`MAP_PASS_URGENT_RETRY_MS`). A script naming a view under a browser's user agent gets
+blocker, a refused check) or the pass does not count (yet another network), the map says
+"ScootRadar couldn't check this browser" (`fail.unverified`) and asks both again after
+30 seconds (`MAP_PASS_URGENT_RETRY_MS`); Umami's `data_error` says why there was no pass
+(docs/analytics.md, `check`). A script naming a view under a browser's user agent gets
 the 20, then nothing without solving Turnstile. The apps are not asked: since 20
 November 2026 the user keeps them exempt by their user agents until App Attest and Play
 Integrity are on most of their installs, as few look at how an app's requests are sent;
@@ -1151,6 +1155,14 @@ a rider whose referrer a privacy extension or a proxy strips holds one once Turn
 has passed. A preview's map, on another host, carries `other` and is held. The rule
 only catches lazy scripts, as a referrer is as easy to fake as a user agent. The daily
 check below flags a day with 50 or more browser requests without `own`.
+
+Who was answered 428 from 1 to 25 December 2026, by Cloudflare's requests and
+Turnstile's events: 80 clients, each counted once a day. 14 were riders whose pass came seconds to two minutes
+late, or was for the network they had just left; 1 refused the cookie; 6 never passed,
+3 of them in the browser inside another app on an iPhone. The others were, by what they asked for, programs:
+automated browsers in data centres, agents, one that opened the map at the same minutes
+each day, and our own tests. No rider had lost the map to a shared address: a network's 20
+are for the browsers without a pass, and one with a pass needs none of them.
 
 If riders fail Turnstile, the daily check below reports it: browsers' asks for a pass
 refused (403, `map_pass_refused`) or not checked (503, `map_pass_unverified`), and the

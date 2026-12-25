@@ -91,6 +91,7 @@ it('names the invisible Turnstile check, its privacy addendum and the pass cooki
   expect(renderToStaticMarkup(<PrivacyPage />)).toContain('href="https://www.cloudflare.com/turnstile-privacy-policy/"');
   // MAP_PASS_COOKIE and MAP_PASS_SECONDS (src/lib/mapPass.ts).
   expect(section).toMatch(/cookie for 24 hours, __Host-scootradar-pass , which holds when it expires/);
+  expect(section).toMatch(/keeps that pass in memory, not on your device, and sends it with those requests/);
   expect(section).toMatch(/no IP address is stored/);
   // The apps' passes (src/lib/appPass.ts).
   expect(section).toMatch(/The iOS app uses Apple&#x27;s App Attest/);

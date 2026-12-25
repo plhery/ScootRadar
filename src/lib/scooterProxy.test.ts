@@ -145,6 +145,10 @@ it('tells the cache who asks, from a pass, a view or an app\'s user agent, and a
   expect(await ask({ ...view, Cookie: `${MAP_PASS_COOKIE}=${pass}`, 'cf-connecting-ip': '192.0.2.2' })).toEqual({ client: 'map', pass: 'none' });
   const forged = `${pass.slice(0, -1)}${pass.endsWith('A') ? 'B' : 'A'}`;
   expect(await ask({ ...view, Cookie: `${MAP_PASS_COOKIE}=${forged}` })).toEqual({ client: 'map', pass: 'none' });
+  // A browser that refuses the cookie sends its pass in the header; one of another network or forged is none there too.
+  expect(await ask({ ...view, 'X-Scooter-Pass': pass })).toEqual({ client: 'verified', pass: null });
+  expect(await ask({ ...view, 'X-Scooter-Pass': pass, 'cf-connecting-ip': '192.0.2.2' })).toEqual({ client: 'map', pass: 'none' });
+  expect(await ask({ ...view, 'X-Scooter-Pass': forged })).toEqual({ client: 'map', pass: 'none' });
   // An app's pass comes in the header, as the apps hold no cookie.
   const app = { ...view, 'User-Agent': 'okhttp/5.5.1' };
   expect(await ask({ ...app, 'X-Scooter-Pass': pass })).toEqual({ client: 'verified', pass: null });

@@ -2621,20 +2621,28 @@ test('the map asks Turnstile for its pass in the background, once, under its con
   const passes: unknown[] = [];
   await page.route('**/api/pass', async route => {
     passes.push({ method: route.request().method(), body: route.request().postDataJSON() });
-    await route.fulfill({ status: 204 });
+    await route.fulfill({ json: { pass: 'a-pass', expiresAt: Math.floor(Date.now() / 1000) + 86_400 } });
   });
   // Every answer says the browser holds no pass, as the Worker does until it has one.
-  await page.route('**/api/scooters?**', route => route.fulfill({ status: 200, contentType: 'application/json',
-    headers: { 'X-Scooter-Pass': 'none' }, body: JSON.stringify({ ...scooterResponse, vehicles: [],
-      clusters: [{ id: '15:1:1', lat: 47.37691, lng: 8.54171, count: 3, providers: { lime: 1, bird: 1, bolt: 1 } }],
-      meta: { ...scooterResponse.meta, mode: 'clusters', zoom: Number(new URL(route.request().url()).searchParams.get('zoom')) } }) }));
+  const carried: (string | undefined)[] = [];
+  await page.route('**/api/scooters?**', route => {
+    carried.push(route.request().headers()['x-scooter-pass']);
+    return route.fulfill({ status: 200, contentType: 'application/json',
+      headers: { 'X-Scooter-Pass': 'none' }, body: JSON.stringify({ ...scooterResponse, vehicles: [],
+        clusters: [{ id: '15:1:1', lat: 47.37691, lng: 8.54171, count: 3, providers: { lime: 1, bird: 1, bolt: 1 } }],
+        meta: { ...scooterResponse.meta, mode: 'clusters', zoom: Number(new URL(route.request().url()).searchParams.get('zoom')) } }) });
+  });
+  const given = page.waitForResponse('**/api/pass');
   await page.goto('/map');
   // The map is not kept waiting: the check starts once its first answer is shown.
   await expect(page.locator('.cluster-marker')).toHaveCount(1);
   expect(passes).toEqual([]);
   await expect.poll(() => passes, { timeout: 15_000 }).toEqual([{ method: 'POST', body: { token: '0x4AAAAAAGHng4PaY6p_ONop:map' } }]);
-  // Later answers say so too, and are not checked again.
+  await (await given).finished();
+  expect(carried[0]).toBeUndefined();
+  // The next request carries the pass, cookie or not. Later answers ask for one too, and are not checked again.
   await zoomTo(page, Number(await page.locator('.leaflet-container').getAttribute('data-zoom')) - 1);
+  await expect.poll(() => carried.at(-1)).toBe('a-pass');
   await expect(page.locator('.cluster-marker')).toHaveCount(1);
   expect(passes).toHaveLength(1);
   expect(await page.evaluate(() => (window as Window & { refused?: string[] }).refused)).toEqual([]);

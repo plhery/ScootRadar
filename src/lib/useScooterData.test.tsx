@@ -6,11 +6,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { track } from '@/lib/analytics';
 import { useScooterData, type ScooterData, type ScooterDataQuery } from '@/lib/useScooterData';
 import { askFirstScooters, resetFirstScooters } from '@/lib/useFirstScooters';
-import { mapPassNow, noteMapPassUnheld } from '@/lib/mapPassClient';
+import { askForMapPass, mapPassFailure, mapPassHeaders, mapPassNow, mapPassWaitMs, noteMapPassCounted, noteMapPassUnheld } from '@/lib/mapPassClient';
 import type { ScooterResponse, ScooterResponseMeta } from '@/lib/types';
 
 vi.mock('@/lib/analytics', () => ({ track: vi.fn() }));
-vi.mock('@/lib/mapPassClient', () => ({ askForMapPass: vi.fn(), mapPassNow: vi.fn(), noteMapPassUnheld: vi.fn() }));
+vi.mock('@/lib/mapPassClient', () => ({ askForMapPass: vi.fn(), mapPassFailure: vi.fn(() => null), mapPassHeaders: vi.fn(() => ({})),
+  mapPassNow: vi.fn(), mapPassWaitMs: vi.fn(() => 0), noteMapPassCounted: vi.fn(), noteMapPassUnheld: vi.fn() }));
 
 const T0 = Date.parse('2026-10-03T12:00:00.000Z');
 const iso = (time: number) => new Date(time).toISOString();
@@ -526,11 +527,16 @@ describe('useScooterData', () => {
   });
 
   it('asks Turnstile at once when the cache wants a pass first, and asks again with it', async () => {
-    vi.mocked(mapPassNow).mockResolvedValue(true);
+    vi.mocked(mapPassNow).mockImplementation(async () => {
+      vi.mocked(mapPassHeaders).mockReturnValue({ 'X-Scooter-Pass': 'a-pass' });
+      return true;
+    });
     fetcher.mockImplementationOnce(status(428)).mockImplementation(ok());
     const { result } = mount();
     await advance(180);
     expect(mapPassNow).toHaveBeenCalledOnce();
+    // Beside the cookie, which a browser may refuse.
+    expect(fetcher.mock.calls.map(([, init]) => new Headers(init.headers).get('X-Scooter-Pass'))).toEqual([null, 'a-pass']);
     expect(fetcher).toHaveBeenCalledTimes(2);
     // The same view, its next request.
     const view = (call: number) => new Headers(fetcher.mock.calls[call][1].headers).get('X-Scooter-View')!;
@@ -547,11 +553,43 @@ describe('useScooterData', () => {
     expect(fetcher).toHaveBeenCalledTimes(1);
     expect(result.current).toMatchObject({ failure: 'unverified', hasData: false });
     expect(noteMapPassUnheld).not.toHaveBeenCalled();
-    // The retry: a pass, and still asked for one, as where cookies are refused.
+    // The retry: a pass, and still asked for one, as from yet another network.
     await advance(10_000);
     expect(fetcher).toHaveBeenCalledTimes(3);
     expect(noteMapPassUnheld).toHaveBeenCalledOnce();
     expect(result.current).toMatchObject({ failure: 'unverified', hasData: false });
+  });
+
+  it('asks again only once Turnstile can be asked again, and counts why there was no pass', async () => {
+    vi.mocked(mapPassNow).mockResolvedValue(false);
+    vi.mocked(mapPassWaitMs).mockReturnValue(30_000);
+    vi.mocked(mapPassFailure).mockReturnValue('turnstile_600010');
+    fetcher.mockImplementation(status(428));
+    const { result } = mount();
+    await advance(180);
+    expect(result.current).toMatchObject({ failure: 'unverified' });
+    await advance(29_000);
+    expect(fetcher).toHaveBeenCalledTimes(1);
+    expect(vi.mocked(track).mock.calls).toEqual([['data_error', { result: 'status_428', check: 'turnstile_600010' }]]);
+    await advance(1_500);
+    expect(fetcher).toHaveBeenCalledTimes(2);
+  });
+
+  it('tells the pass client whether an answer counted this browser\'s pass', async () => {
+    fetcher.mockImplementationOnce(async () => Response.json(body(), { headers: { 'X-Scooter-Pass': 'none' } })).mockImplementationOnce(ok())
+      .mockImplementation(status(500));
+    mount();
+    await advance(180);
+    expect(askForMapPass).toHaveBeenCalledOnce();
+    expect(noteMapPassCounted).not.toHaveBeenCalled();
+    await advance(60_000);
+    expect(fetcher).toHaveBeenCalledTimes(2);
+    expect(noteMapPassCounted).toHaveBeenCalledOnce();
+    // A failure says nothing of the pass.
+    await advance(60_000);
+    expect(fetcher.mock.calls.length).toBeGreaterThan(2);
+    expect(noteMapPassCounted).toHaveBeenCalledOnce();
+    expect(askForMapPass).toHaveBeenCalledOnce();
   });
 
   it('says maintenance without a time where none was announced, and an ordinary failure where the server answered', async () => {

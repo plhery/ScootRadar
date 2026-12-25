@@ -15,7 +15,7 @@ describe('map pass endpoint', () => {
   it('sets the pass for the visitor\'s network once Cloudflare has checked the token for this site and the map', async () => {
     const fetcher = verdict({ success: true, hostname: 'scootradar.com', action: 'map', challenge_ts: '2026-11-18T21:00:00Z' });
     const response = await answerMapPass(ask(), env());
-    expect(response.status).toBe(204);
+    expect(response.status).toBe(200);
     const [url, init] = fetcher.mock.calls[0];
     expect(String(url)).toBe('https://challenges.cloudflare.com/turnstile/v0/siteverify');
     expect(Object.fromEntries(new URLSearchParams(String(init?.body)))).toEqual({ secret: 'turnstile-secret', response: 'a-token',
@@ -26,6 +26,10 @@ describe('map pass endpoint', () => {
     // Held anywhere in the visitor's /64, and nowhere else.
     expect(await holdsMapPass(cookie, 'pass-secret', '2001:db8:1:2::')).toBe(true);
     expect(await holdsMapPass(cookie, 'pass-secret', '2001:db8:1:3::')).toBe(false);
+    // The same in the answer, which no cache keeps, for a browser that refuses cookies.
+    const pass = cookie.slice(MAP_PASS_COOKIE.length + 1);
+    expect(await response.json()).toEqual({ pass, expiresAt: Number(pass.split('.')[0]) });
+    expect(response.headers.get('Cache-Control')).toMatch(/no-store/);
   });
 
   it('refuses a token Cloudflare did not pass, or passed for another site or widget action', async () => {

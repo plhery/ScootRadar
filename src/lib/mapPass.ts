@@ -2,17 +2,17 @@ import { base64url, hmac, sameBytes, utf8 } from '@/lib/bytes';
 
 /**
  * The map's pass: the web map holds it as a cookie the Worker sets once Cloudflare Turnstile has found the browser
- * is not a script (mapPassEndpoint.ts), and the apps in the X-Scooter-Pass header once App Attest or Play
- * Integrity has found them ours (appPass.ts). It makes their requests for scooters a verified client's
- * (scooterClient.ts). It holds no identifier: when it expires, and a signature of that time and of the visitor's
+ * is not a script (mapPassEndpoint.ts), and in memory while its page is open (mapPassClient.ts); the apps hold one once
+ * App Attest or Play Integrity has found them ours (appPass.ts). It makes their requests for scooters a verified
+ * client's (scooterClient.ts). It holds no identifier: when it expires, and a signature of that time and of the visitor's
  * network (an IPv4 address or an IPv6 /64, clientNetwork.ts), so it is no use from another network. The key is
  * the Worker's MAP_PASS_SECRET.
  */
 export const MAP_PASS_COOKIE = '__Host-scootradar-pass';
 export const MAP_PASS_SECONDS = 24 * 60 * 60;
 /**
- * An app's request for scooters carries its pass in it. An answer for scooters to a request without a valid pass
- * says `none` in it, so the map asks for one (mapPassClient.ts, the apps).
+ * A request for scooters carries in it the pass an app holds, or the one the web map's page was given. An answer for
+ * scooters to a request without a valid pass says `none` in it, so the map asks for one (mapPassClient.ts, the apps).
  */
 export const MAP_PASS_HEADER = 'X-Scooter-Pass';
 /** Where the maps ask for their pass (mapPassEndpoint.ts). */
