@@ -572,15 +572,15 @@ data class ScooterFadedCount(
     val updating: Boolean,
 ) {
     /**
-     * "last seen 14:02", or "last seen Fri 14:02" on another day: under the provider's name in the list. Where the
-     * faded ones' number stands for the count ([counted], the row's count of none), the line takes the form that number
-     * takes, "1" then "position de 14:02" in French; beside a count of live scooters it stays plural, so it is never read as
-     * theirs (the website's 73a272e3, the iPhone's `Faded.note(counted:)`).
+     * "last seen 14:02", or "last seen Fri 14:02" on another day: under the provider's name in the list, where the faded
+     * ones' number stands for the count ([counted], the row's count of none), in the form that number takes, "1" then
+     * "position de 14:02" in French. Beside a count of live scooters it says how many the faded ones are, "2 faded, last
+     * seen 14:02", so it is never read as theirs (the website's fadedNote, the iPhone's `Faded.note(counted:)`).
      */
     fun seenLine(counted: Boolean = false, now: Instant = Instant.now()): String =
         ScooterDockStatus.seenSentence(seenAt, now) { time ->
             if (counted) localizedCounting("%lld faded: last seen %@", count.toLong(), time)
-            else stringFormat(localized("last seen %@"), time)
+            else localizedCounting("%lld faded, last seen at %@.", count.toLong(), time).removeSuffix(".")
         }
 
     /**

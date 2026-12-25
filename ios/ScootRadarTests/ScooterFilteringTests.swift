@@ -456,7 +456,7 @@ final class ScooterFilteringTests: XCTestCase {
         XCTAssertEqual(updating.note(counted: true), String(localized: "updating…"))
         XCTAssertEqual(updating.note(counted: false), String(localized: "updating…"))
         let idle = ScooterProviderEntry.Faded(count: 44, seenAt: seenAt, updating: false)
-        XCTAssertEqual(idle.note(counted: false), String(format: String(localized: "last seen %@"), ScooterDockStatus.seenTime(seenAt)))
+        XCTAssertEqual(idle.note(counted: false) + ".", idle.accessibilityText)
         for faded in [updating, idle] {
             XCTAssertTrue(faded.accessibilityText.contains("44"), faded.accessibilityText)
             XCTAssertTrue(faded.accessibilityText.contains(ScooterDockStatus.seenTime(seenAt)), faded.accessibilityText)
@@ -478,8 +478,8 @@ final class ScooterFilteringTests: XCTestCase {
     }
 
     /// The note under a provider's name takes the form of the faded ones' number where it stands for the count, "1"
-    /// then "position de 14:02" in French, as the website writes it (73a272e3), and stays plural beside a count of live
-    /// scooters, so it is never read as theirs.
+    /// then "position de 14:02" in French, as the website writes it (73a272e3). Beside a count of live scooters it says how many
+    /// the faded ones are, so it is never read as theirs.
     @MainActor
     func testTheFadedNoteTakesTheFormOfTheNumberItStandsBeside() {
         defer { ScooterLanguage.current = .atLaunch }
@@ -491,7 +491,7 @@ final class ScooterFilteringTests: XCTestCase {
         ScooterLanguage.current = .fr
         let time = ScooterDockStatus.seenTime(seenAt)
         XCTAssertEqual(note(.fr, 1, counted: true), "position de \(time)")
-        XCTAssertEqual(note(.fr, 1, counted: false), "positions de \(time)")
+        XCTAssertEqual(note(.fr, 1, counted: false), "1 en pâle, position de \(time)")
         XCTAssertEqual(note(.fr, 2, counted: true), "positions de \(time)")
         ScooterLanguage.current = .it
         XCTAssertEqual(note(.it, 1, counted: true), "posizione alle \(ScooterDockStatus.seenTime(seenAt))")
@@ -499,12 +499,16 @@ final class ScooterFilteringTests: XCTestCase {
         let icelandicTime = ScooterDockStatus.seenTime(seenAt)
         XCTAssertEqual(note(.is, 21, counted: true), "sást síðast kl. \(icelandicTime)")
         XCTAssertEqual(note(.is, 11, counted: true), "sáust síðast kl. \(icelandicTime)")
-        // More than one reads as the plural note in every language; English and German have one form.
         for language in ScooterLanguage.allCases {
-            XCTAssertEqual(note(language, 2, counted: true), note(language, 2, counted: false), language.rawValue)
+            let beside = note(language, 2, counted: false)
+            XCTAssertTrue(beside.hasPrefix("2 "), "\(language.rawValue): \(beside)")
+            XCTAssertTrue(beside.hasSuffix(" " + ScooterDockStatus.seenTime(seenAt)), "\(language.rawValue): \(beside)")
         }
-        XCTAssertEqual(note(.en, 1, counted: true), note(.en, 1, counted: false))
-        XCTAssertEqual(note(.de, 1, counted: true), note(.de, 1, counted: false))
+        // English and German have one form.
+        for language in [ScooterLanguage.en, .de] {
+            let one = note(language, 1, counted: true)
+            XCTAssertEqual(one, note(language, 2, counted: true))
+        }
     }
 
     /// VoiceOver reads one faded scooter in the singular in every language, as the website writes it, where Italian

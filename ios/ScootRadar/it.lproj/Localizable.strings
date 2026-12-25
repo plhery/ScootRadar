@@ -131,7 +131,6 @@
 "%1$@ and %2$@: faded ones last seen at %3$@" = "%1$@ e %2$@: posizioni sbiadite rilevate alle %3$@";
 "Faded ones last seen at %@" = "Posizioni sbiadite rilevate alle %@";
 "updating…" = "aggiornamento…";
-"last seen %@" = "posizioni alle %@";
 "%1$@ · last seen %2$@" = "%1$@ · ultima posizione alle %2$@";
 "%1$@ at %2$@" = "%1$@ alle %2$@";
 "May have moved since" = "Potrebbe aver cambiato posto";

@@ -131,7 +131,6 @@
 "%1$@ and %2$@: faded ones last seen at %3$@" = "%1$@ e %2$@: esbatidas, vistas pela última vez às %3$@";
 "Faded ones last seen at %@" = "Esbatidas: vistas pela última vez às %@";
 "updating…" = "a atualizar…";
-"last seen %@" = "vistas às %@";
 "%1$@ · last seen %2$@" = "%1$@ · vista às %2$@";
 "%1$@ at %2$@" = "%1$@ às %2$@";
 "May have moved since" = "Pode ter mudado de sítio";

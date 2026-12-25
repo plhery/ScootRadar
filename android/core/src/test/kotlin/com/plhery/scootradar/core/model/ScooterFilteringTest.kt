@@ -84,8 +84,8 @@ class ScooterFilteringTest {
 
     /**
      * The note under a provider's name takes the form of the faded ones' number where it stands for the count, "1"
-     * then "position de 14:02" in French, as the website writes it (73a272e3) and the iPhone, and stays plural beside a count
-     * of live scooters, so it is never read as theirs.
+     * then "position de 14:02" in French, as the website writes it (73a272e3) and the iPhone. Beside a count of live
+     * scooters it says how many the faded ones are, so it is never read as theirs.
      */
     @Test
     fun theFadedNoteTakesTheFormOfTheNumberItStandsBeside() {
@@ -99,17 +99,19 @@ class ScooterFilteringTest {
             return ScooterDockStatus.seenTime(now, now)
         }
         assertEquals("position de ${time(ScooterLanguage.Fr)}", note(ScooterLanguage.Fr, 1, counted = true))
-        assertEquals("positions de ${time(ScooterLanguage.Fr)}", note(ScooterLanguage.Fr, 1, counted = false))
+        assertEquals("1 en pâle, position de ${time(ScooterLanguage.Fr)}", note(ScooterLanguage.Fr, 1, counted = false))
         assertEquals("positions de ${time(ScooterLanguage.Fr)}", note(ScooterLanguage.Fr, 2, counted = true))
         assertEquals("posizione alle ${time(ScooterLanguage.It)}", note(ScooterLanguage.It, 1, counted = true))
         assertEquals("sást síðast kl. ${time(ScooterLanguage.Is)}", note(ScooterLanguage.Is, 21, counted = true))
         assertEquals("sáust síðast kl. ${time(ScooterLanguage.Is)}", note(ScooterLanguage.Is, 11, counted = true))
-        // More than one reads as the plural note in every language; English and German have one form.
         for (language in ScooterLanguage.entries) {
-            assertEquals(language.rawValue, note(language, 2, counted = false), note(language, 2, counted = true))
+            val beside = note(language, 2, counted = false)
+            assertTrue("${language.rawValue}: $beside", beside.startsWith("2 ") && beside.endsWith(" ${time(language)}"))
         }
-        assertEquals(note(ScooterLanguage.En, 1, counted = false), note(ScooterLanguage.En, 1, counted = true))
-        assertEquals(note(ScooterLanguage.De, 1, counted = false), note(ScooterLanguage.De, 1, counted = true))
+        // English and German have one form.
+        for (language in listOf(ScooterLanguage.En, ScooterLanguage.De)) {
+            assertEquals(note(language, 2, counted = true), note(language, 1, counted = true))
+        }
     }
 
     /**
@@ -155,7 +157,8 @@ class ScooterFilteringTest {
 
             ScooterLanguage.current = ScooterLanguage.Nb
             val day = ScooterDockStatus.seenTime(daysAgo, now)
-            assertEquals("sist sett $day", ScooterFadedCount(3, daysAgo, updating = false).seenLine(now = now))
+            assertEquals("sist sett $day", ScooterFadedCount(3, daysAgo, updating = false).seenLine(counted = true, now = now))
+            assertEquals("3 bleke, sist sett $day", ScooterFadedCount(3, daysAgo, updating = false).seenLine(now = now))
             assertEquals("1 blek, sist sett $day.", ScooterFadedCount(1, daysAgo, updating = false).accessibilityLabel(now))
             assertEquals("3 bleke, sist sett $day, oppdateres.", ScooterFadedCount(3, daysAgo, updating = true).accessibilityLabel(now))
             assertEquals("Lime oppdateres · bleke: sett $day", ScooterDockStatus.Updating(listOf(lime), daysAgo).text)

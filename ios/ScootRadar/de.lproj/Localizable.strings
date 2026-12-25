@@ -131,7 +131,6 @@
 "%1$@ and %2$@: faded ones last seen at %3$@" = "%1$@ und %2$@: blasse Fahrzeuge, Stand %3$@";
 "Faded ones last seen at %@" = "Blasse Fahrzeuge: Stand %@";
 "updating…" = "wird aktualisiert…";
-"last seen %@" = "Stand %@";
 "%1$@ · last seen %2$@" = "%1$@ · Stand %2$@";
 "%1$@ at %2$@" = "%1$@, %2$@";
 "May have moved since" = "Seither vielleicht bewegt";

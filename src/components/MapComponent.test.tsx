@@ -226,6 +226,8 @@ describe('the keyboard on the map', () => {
   });
 
   it('goes from the nearest scooter outwards where the walk starts, on a map with a name, after its buttons', async () => {
+    // Without a choice the names turn from metres to feet a moment after they are drawn where the browser is American, as on CI.
+    localStorage.setItem('scooters-units', 'metric');
     render(drawn({ distanceOrigin: [47.3769, 8.5417], zones: [],
       vehicles: [at('lime', 'far', 90), at('voi', 'near', 20), at('bolt', 'middle', -50)] }));
     expect((await shown(3)).map(marker => marker.getAttribute('aria-label')))
@@ -235,6 +237,7 @@ describe('the keyboard on the map', () => {
     expect(zoomIn.compareDocumentPosition(theMap()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     // What is drawn on it, the operators' zones and the way to walk, is no image without a name.
     expect(document.querySelector('.leaflet-overlay-pane')).toHaveAttribute('aria-hidden', 'true');
+    localStorage.removeItem('scooters-units');
   });
 
   it('stays with the map when the scooter or the group it was on has left', async () => {

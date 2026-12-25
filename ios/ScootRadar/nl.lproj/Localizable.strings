@@ -131,7 +131,6 @@
 "%1$@ and %2$@: faded ones last seen at %3$@" = "%1$@ en %2$@: vervaagd, laatst gezien om %3$@";
 "Faded ones last seen at %@" = "Vervaagd: laatst gezien om %@";
 "updating…" = "bijwerken…";
-"last seen %@" = "laatst gezien om %@";
 "%1$@ · last seen %2$@" = "%1$@ · laatst gezien om %2$@";
 "%1$@ at %2$@" = "%1$@ om %2$@";
 "May have moved since" = "Kan sindsdien verplaatst zijn";

@@ -1706,7 +1706,6 @@ extension ScooterModelsTests {
             ("%1$@ and %2$@: faded ones last seen at %3$@", ["%1$@", "%2$@", "%3$@"]),
             ("Faded ones last seen at %@", ["%@"]),
             ("updating…", []),
-            ("last seen %@", ["%@"]),
             ("%1$@ · last seen %2$@", ["%1$@", "%2$@"]),
             ("May have moved since", []),
             ("May have moved · new positions on the way", [])

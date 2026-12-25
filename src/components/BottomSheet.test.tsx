@@ -768,7 +768,7 @@ describe('BottomSheet', () => {
       expect(screen.getByText('Live')).toBeVisible();
     });
 
-    it('says one faded scooter was seen in the singular under its count, but not beside the count of those shown', async () => {
+    it('says one faded scooter was seen in the singular under its count, and how many there are beside the count of those shown', async () => {
       localStorage.setItem('scooters-locale', 'fr');
       const faded = (count: number, fadedCount: number) => dock({ providerCounts: { lime: count }, count,
         fadedCounts: { lime: fadedCount }, lastSeenProviders: { lime: { seenAt: UPDATED, updating: false } } });
@@ -776,10 +776,10 @@ describe('BottomSheet', () => {
       const lime = () => screen.getByRole('button', { name: /^Lime,/ });
       await vi.waitFor(() => expect(lime().querySelector('.legend-faded')).toHaveTextContent(/^position de \S+ à /));
       expect(lime().querySelector('.legend-count')).toHaveTextContent('1');
-      // Beside the 5 shown, "position" would seem to say there is one of them.
+      // Beside the 5 shown, "position de …" alone would seem to say when those were seen.
       sheet.update({ desktop: true, dock: faded(5, 1) });
       expect(lime().querySelector('.legend-count')).toHaveTextContent('5');
-      expect(lime().querySelector('.legend-faded')).toHaveTextContent(/^positions de \S+ à /);
+      expect(lime().querySelector('.legend-faded')).toHaveTextContent(/^1 en pâle, position de \S+ à .*[^.]$/);
       sheet.update({ desktop: true, dock: faded(0, 2) });
       expect(lime().querySelector('.legend-faded')).toHaveTextContent(/^positions de \S+ à /);
     });

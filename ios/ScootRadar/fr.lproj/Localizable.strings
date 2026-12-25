@@ -131,7 +131,6 @@
 "%1$@ and %2$@: faded ones last seen at %3$@" = "%1$@ et %2$@ : en pâle, positions de %3$@";
 "Faded ones last seen at %@" = "En pâle, positions de %@";
 "updating…" = "mise à jour…";
-"last seen %@" = "positions de %@";
 "%1$@ · last seen %2$@" = "%1$@ · position de %2$@";
 "%1$@ at %2$@" = "%1$@ à %2$@";
 "May have moved since" = "A peut-être bougé depuis";

@@ -233,15 +233,22 @@ function ChipCount({ chip, className }: { chip: DockChip; className: string }) {
 
 /**
  * "02:46", or "Wed 02:46" when the faded ones were seen on another day. A sentence counting one of them is singular,
- * and so is the legend's line under its count when that is the count of the faded ones, "1 · position de 02:46"; beside the
- * count of an app's scooters shown (counted false), where a singular would seem to say how many those are, it stays
- * plural.
+ * and so is the legend's line under their count, "1 · position de 02:46".
  */
 function seenText(faded: NonNullable<DockChip['faded']>, key: 'providers.faded.seen' | 'providers.faded.label' | 'providers.faded.labelUpdating',
-  i18n: ReturnType<typeof useI18n>, counted = true) {
+  i18n: ReturnType<typeof useI18n>) {
   const weekday = new Date(faded.seenAt).toDateString() !== new Date().toDateString();
-  const one = counted ? { one: { key: `${key}.one` as const, count: faded.count } } : {};
-  return formatUiText({ key, numbers: { count: faded.count }, time: faded.seenAt, ...(weekday ? { weekday } : {}), ...one }, i18n);
+  return formatUiText({ key, numbers: { count: faded.count }, time: faded.seenAt, ...(weekday ? { weekday } : {}),
+    one: { key: `${key}.one` as const, count: faded.count } }, i18n);
+}
+
+/**
+ * The legend's line of a provider's faded ones. Beside the count of its scooters shown it says how many the faded ones are,
+ * "2 faded, last seen Wed at 20:59": without their number it read as if all 713 of Lime's in Dortmund were two days old.
+ */
+function fadedNote(chip: DockChip, faded: NonNullable<DockChip['faded']>, i18n: ReturnType<typeof useI18n>) {
+  if (faded.updating) return i18n.t('providers.faded.updating');
+  return chip.count === 0 ? seenText(faded, 'providers.faded.seen', i18n) : seenText(faded, 'providers.faded.label', i18n).replace(/\.$/, '');
 }
 
 /**
@@ -300,9 +307,7 @@ function ProviderLegend({ chips, vehicles, onToggle, onInfo }: {
             {chip.name}
             {/* Of its faded ones: being updated, or since when they stand as last seen. */}
             {chip.faded && !chip.down && (
-              <small className="legend-faded">
-                {chip.faded.updating ? t('providers.faded.updating') : seenText(chip.faded, 'providers.faded.seen', i18n, chip.count === 0)}
-              </small>
+              <small className="legend-faded">{fadedNote(chip, chip.faded, i18n)}</small>
             )}
           </span>
           {chip.down

@@ -335,14 +335,15 @@ struct ScooterProviderEntry: Identifiable, Equatable, Sendable {
 
         /// Under the provider's name in the panel's list: "updating…", or "last seen 14:02". Where the faded ones'
         /// number stands for the count (`shown`), the line takes the form that number takes, "1" then "position de 14:02"
-        /// in French. Beside a count of live scooters it stays plural, so it is never read as theirs (the website's
-        /// 73a272e3).
+        /// in French. Beside a count of live scooters it says how many the faded ones are, "2 faded, last seen 14:02", so
+        /// it is never read as theirs, as on the website.
         func note(counted: Bool, now: Date = .now) -> String {
             if updating { return String(localized: "updating…") }
             return ScooterDockStatus.seenSentence(seenAt, now: now) { time in
                 counted
                     ? String(localizedCounting: "\(count) faded: last seen \(time)")
-                    : String(format: String(localized: "last seen %@"), time)
+                    // The sentence without its full stop, which stands after the time: "2:35 e.h.." in Icelandic.
+                    : String(String(localizedCounting: "\(count) faded, last seen at \(time).").dropLast())
             }
         }
 

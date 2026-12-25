@@ -131,7 +131,6 @@
 "%1$@ and %2$@: faded ones last seen at %3$@" = "%1$@ og %2$@: bleke sist sett kl. %3$@";
 "Faded ones last seen at %@" = "Bleke sist sett kl. %@";
 "updating…" = "oppdateres…";
-"last seen %@" = "sist sett kl. %@";
 "%1$@ · last seen %2$@" = "%1$@ · sist sett kl. %2$@";
 "%1$@ at %2$@" = "%1$@ kl. %2$@";
 "May have moved since" = "Kan ha flyttet seg siden";
