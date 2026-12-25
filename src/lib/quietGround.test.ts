@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Feature } from 'protomaps-leaflet';
-import { GROUND_PALETTES, forgetGroundTileUrl, groundRules, groundTileUrl, placeNameKeys } from '@/lib/quietGround';
+import { GROUND_PALETTES, forgetGroundTileUrl, groundFiles, groundRules, groundTileUrl, placeNameKeys } from '@/lib/quietGround';
 
 const TILES = 'https://tiles.openfreemap.org/planet/20261007_001001_pt/{z}/{x}/{y}.pbf';
 const answer = (body: unknown, ok = true) =>
@@ -46,6 +46,62 @@ describe('groundTileUrl', () => {
     ['something that is not text', { tiles: [42] }],
   ])('refuses %s', async (_name, body) => {
     await expect(groundTileUrl(answer(body))).rejects.toThrow('Map tiles: unexpected address');
+  });
+});
+
+describe('groundFiles', () => {
+  /** A server that answers each file when it is told to. */
+  const server = () => {
+    const files = new Map<string, { begin: () => void; fail: () => void; signal?: AbortSignal }>();
+    const fetcher = vi.fn((url: string, init?: RequestInit) => new Promise<Response>((resolve, reject) => {
+      const name = url.split('/').slice(-3).join('/');
+      files.set(name, {
+        begin: () => resolve(new Response(name)), fail: () => reject(new TypeError('Failed to fetch')), signal: init?.signal ?? undefined,
+      });
+    }));
+    return { files, fetcher: fetcher as unknown as typeof fetch, asked: () => [...files.keys()] };
+  };
+  const read = async (file: Promise<{ data: ArrayBuffer }>) => new TextDecoder().decode((await file).data);
+  const settle = () => vi.advanceTimersByTimeAsync(0);
+
+  beforeEach(() => { vi.useFakeTimers(); });
+  afterEach(() => { vi.useRealTimers(); });
+
+  it('asks for the first alone, and for the others once its answer begins', async () => {
+    const { files, fetcher, asked } = server();
+    const { getZxy } = groundFiles(TILES, fetcher);
+    const view = [getZxy(14, 1, 1), getZxy(14, 2, 1), getZxy(14, 1, 2)];
+    await settle();
+    expect(asked()).toEqual(['14/1/1.pbf']);
+    files.get('14/1/1.pbf')!.begin();
+    await settle();
+    expect(asked()).toEqual(['14/1/1.pbf', '14/2/1.pbf', '14/1/2.pbf']);
+    for (const file of files.values()) file.begin();
+    expect(await Promise.all(view.map(read))).toEqual(asked());
+    // As the map moves on, each is asked for at once.
+    void getZxy(14, 3, 1);
+    void getZxy(14, 3, 2);
+    await settle();
+    expect(asked().slice(3)).toEqual(['14/3/1.pbf', '14/3/2.pbf']);
+  });
+
+  it('does not hold the others back where the first fails or takes long', async () => {
+    for (const end of ['fail', 'wait'] as const) {
+      const { files, fetcher, asked } = server();
+      const { getZxy } = groundFiles(TILES, fetcher);
+      const controller = new AbortController();
+      const first = getZxy(14, 1, 1, controller.signal);
+      const lost = end === 'wait' ? null : expect(first).rejects.toThrow('Failed to fetch');
+      void getZxy(14, 2, 1);
+      await settle();
+      expect(asked()).toHaveLength(1);
+      expect(files.get('14/1/1.pbf')!.signal).toBe(controller.signal);
+      if (end === 'wait') await vi.advanceTimersByTimeAsync(1_500);
+      else files.get('14/1/1.pbf')!.fail();
+      await settle();
+      expect(asked(), end).toHaveLength(2);
+      await lost;
+    }
   });
 });
 
