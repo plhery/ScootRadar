@@ -21,6 +21,8 @@ describe('the script that asks for the map\'s code in its turn', () => {
     // Not as live elements, which jsdom would load.
     document.head.innerHTML = [
       ...['a', 'b', 'c', 'd', 'e'].map(name => `<script type="text/plain" src="/${name}.js"></script>`),
+      // For browsers without modules: it never comes.
+      '<script type="text/plain" src="/old.js" nomodule></script>',
       `<link rel="${LATER}" as="script" href="/start.js">`,
       `<link rel="${LATER}" as="script" href="/map.js">`,
       `<link rel="${LATER}" as="style" href="/map.css">`,

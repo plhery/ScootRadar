@@ -10,7 +10,8 @@ export const LATER = 'later';
  * then, two thirds of the app's code. What the answer takes to come is what these still need, so that the map's code
  * comes right behind them, neither beside them nor, as when the app itself asks for it, a trip to the server later.
  * On a slow phone (24 December 2026) that has the first scooters there 0.4 s sooner than when the app asks. Asked for
- * with everything else, the map's code held the app up by 0.6 s, and the reader's language with it.
+ * with everything else, the map's code held the app up by 0.6 s, and the reader's language with it. The script for
+ * browsers without modules is not counted: no other ever asks for it, and the map's code then waited for one more.
  *
  * Runs at the start of the page's body. Without it, or where it can't tell, the app asks for the map's code as it runs.
  */
@@ -18,7 +19,7 @@ export const MAP_CODE_SCRIPT = `(function () {
   var later = document.querySelectorAll('link[rel="${LATER}"]');
   if (!later.length || typeof PerformanceObserver === 'undefined') return;
   var coming = {}, left = 0;
-  document.querySelectorAll('script[src]').forEach(function (script) { coming[script.src] = true; left++; });
+  document.querySelectorAll('script[src]:not([nomodule])').forEach(function (script) { coming[script.src] = true; left++; });
   var observer = new PerformanceObserver(function (list) {
     list.getEntries().forEach(function (file) { if (coming[file.name]) { coming[file.name] = false; left--; } });
     if (left > 3) return;
