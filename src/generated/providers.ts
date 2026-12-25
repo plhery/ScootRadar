@@ -37,7 +37,7 @@ const PROVIDER_DEFINITIONS = {
   naolib: { name: "Naolib Micromob’", color: "#60a400", initial: "NM", app: { link: "https://micromob.naolib.fr/", appStoreId: 1584650378, googlePlayId: "com.ecovelo.captainbike", storeOn: ["ios","android"] } },
   elerent: { name: "Elerent", color: "#6e7d18", initial: "E" },
   zelectra: { name: "3electra", color: "#0f6f86", initial: "3e" },
-  spin: { name: "Spin", color: "#ff5436", initial: "Sp", app: { link: "https://www.spin.app/", appStoreId: 1241808993 } },
+  spin: { name: "Spin", color: "#ff5436", initial: "Sp", app: { link: "https://www.spin.app/", appStoreId: 1241808993, googlePlayId: "pm.spin", storeOn: ["ios","android"] } },
   veo: { name: "Veo", color: "#059a8e", initial: "Ve" },
   lyft: { name: "Lyft", color: "#ff00bf", initial: "Ly" },
   bolt_hopp: { name: "Hopp", color: "#2a9c64", initial: "H" },
@@ -323,8 +323,9 @@ export const RENTAL_LINK_POLICIES: Record<string, RentalLinkPolicy> = {
   elerent: { schemes: [], httpsHosts: ["elerent.app.link","elerent.com"] },
   // 3electra is on ATOM Mobility too, in Kyiv: its links end in the code on the scooter, such as Z3106.
   zelectra: { schemes: [], httpsHosts: ["zelectra.app.link","3electra.com.ua"] },
-  // Spin's feeds give no link of their own, and their app's, as Bird's, is the charger sign-up. Its "Open in" button is
-  // its site, www.spin.app, which no app claims.
+  // Spin's feeds give no link of their own, and their app's, as Bird's, is the charger sign-up. No app claims its site,
+  // www.spin.app, which answered "Site Not Found" on 25 December 2026: its "Open in" button opens the app's page in the
+  // store.
   spin: { schemes: [], httpsHosts: ["spin.app","spin.pm"] },
   // Veo's links are Adjust links that open its app on the scooter's number.
   veo: { schemes: [], httpsHosts: ["gmjc.adj.st","veoride.com"] },

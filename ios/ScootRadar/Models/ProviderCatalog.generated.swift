@@ -411,8 +411,9 @@ extension ScooterRentalLinkPolicy {
         "elerent": ProviderPolicy(schemes: [], httpsHosts: ["elerent.app.link","elerent.com"]),
         // 3electra is on ATOM Mobility too, in Kyiv: its links end in the code on the scooter, such as Z3106.
         "zelectra": ProviderPolicy(schemes: [], httpsHosts: ["zelectra.app.link","3electra.com.ua"]),
-        // Spin's feeds give no link of their own, and their app's, as Bird's, is the charger sign-up. Its "Open in"
-        // button is its site, www.spin.app, which no app claims.
+        // Spin's feeds give no link of their own, and their app's, as Bird's, is the charger sign-up. No app claims its
+        // site, www.spin.app, which answered "Site Not Found" on 25 December 2026: its "Open in" button opens the app's
+        // page in the store.
         "spin": ProviderPolicy(schemes: [], httpsHosts: ["spin.app","spin.pm"]),
         // Veo's links are Adjust links that open its app on the scooter's number.
         "veo": ProviderPolicy(schemes: [], httpsHosts: ["gmjc.adj.st","veoride.com"]),

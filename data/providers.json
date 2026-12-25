@@ -158,8 +158,8 @@
     "color": "#ff5436",
     "initial": "Sp",
     "systemIds": { "prefixes": ["spin"] },
-    "app": { "link": "https://www.spin.app/", "appStoreId": 1241808993, "googlePlayId": "pm.spin" },
-    "rental": { "schemes": [], "hosts": ["spin.app", "spin.pm"], "note": "Spin's feeds give no link of their own, and their app's, as Bird's, is the charger sign-up. Its \"Open in\" button is its site, www.spin.app, which no app claims." }
+    "app": { "link": "https://www.spin.app/", "appStoreId": 1241808993, "googlePlayId": "pm.spin", "storeOn": ["ios", "android"] },
+    "rental": { "schemes": [], "hosts": ["spin.app", "spin.pm"], "note": "Spin's feeds give no link of their own, and their app's, as Bird's, is the charger sign-up. No app claims its site, www.spin.app, which answered \"Site Not Found\" on 25 December 2026: its \"Open in\" button opens the app's page in the store." }
   },
   {
     "key": "veo",

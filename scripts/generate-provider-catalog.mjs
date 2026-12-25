@@ -110,8 +110,8 @@ function validateCatalog() {
     }
     // The operator's app, for scooters whose feed gives no link: a universal link the app claims,
     // whose page sends a phone without the app to its store, and the app's App Store id. Spin's is
-    // the exception: no Spin host is claimed, so its link is its site, whose page links both stores,
-    // and the iPhone opens its App Store page (the user's choice, 23 October 2026). BinBin's app
+    // the exception: no Spin host is claimed, so its link is its site, and a phone opens the app's page
+    // in its store (the site linked both stores until it closed, December 2026). BinBin's app
     // claims all of binbin.tech on Android, and on the iPhone only paths below its root, as /scooter:
     // there its link opens the App Store page too. Voi's and Bolt's links are those their feeds
     // publish, on the link services their apps claim, so they carry a path and a query: Voi's is the

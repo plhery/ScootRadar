@@ -184,9 +184,9 @@ for.
   on (`app` in `data/providers.json`, since 16 October 2026 for Lime and Bird,
   22 October for PubliBike, 23 October for Spin and 29 October for Voi, Dott
   and Bolt). Each is a universal link the operator's app claims,
-  except Spin's: no Spin host is claimed, so by the user's choice its button
-  opens `https://www.spin.app/`, whose page links both stores, and the iPhone
-  app opens Spin's App Store page. Otherwise iOS only tries a scooter's next
+  except Spin's: no Spin host is claimed, so its button opens the app's page in
+  the phone's store (Spin's site, which linked both stores, was gone on
+  25 December 2026). Otherwise iOS only tries a scooter's next
   link when one fails.
 - **The feed.** It lists Pony's scooters (type `pony`), the older `knot`
   scooters, all disabled, and Naolib's e-bikes, which the map leaves out.

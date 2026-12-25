@@ -217,8 +217,9 @@ describe('rental links', () => {
     expect(operatorAppLink('lime', 'android')).toBe('https://lime.bike/');
     expect(operatorAppLink('bird', 'ios')).toBe('https://ride.bird.co/');
     expect(operatorAppLink('publibike', 'android')).toBe('https://app.publibike.ch/');
-    // Spin's app claims no link, so its site opens, as the user chose on 23 October 2026.
-    expect(operatorAppLink('spin', 'ios')).toBe('https://www.spin.app/');
+    // Spin's app claims no link, and its site is gone ("Site Not Found", 25 December 2026): the store's page opens.
+    expect(operatorAppLink('spin', 'ios')).toBe('https://apps.apple.com/app/id1241808993');
+    expect(operatorAppLink('spin', 'android')).toBe('https://play.google.com/store/apps/details?id=pm.spin');
     // A computer has no app to open, and other operators' feeds link their scooters.
     expect(operatorAppLink('bird', 'web')).toBeNull();
     expect(operatorAppLink('hopp', 'ios')).toBeNull();
@@ -276,7 +277,7 @@ describe('rental links', () => {
   });
 
   it('keeps each operator’s app link among the links allowed for that operator', () => {
-    for (const provider of ['lime', 'bird', 'publibike', 'spin', 'voi', 'dott', 'bolt']) {
+    for (const provider of ['lime', 'bird', 'publibike', 'voi', 'dott', 'bolt']) {
       const link = operatorAppLink(provider, 'ios');
       expect(safeRentalUri(provider, link, { httpsOnly: true })).toBe(link);
     }

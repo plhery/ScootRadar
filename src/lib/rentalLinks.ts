@@ -113,8 +113,7 @@ export function rentalLinkForPlatform(
  * Where the feed links no scooter, as Lime's and Bird's never do, a phone still opens the
  * operator's app: on its universal link, whose page sends a phone without the app to the app's
  * store. Where no app claims the link, as most docked bike shares' sites, the app's page in the
- * store opens, whose button opens the app where it is installed. Spin's site is the one that opens
- * all the same: it links both stores. A computer has no app to open.
+ * store opens, whose button opens the app where it is installed. A computer has no app to open.
  */
 export function operatorAppLink(provider: string, platform: RentalPlatform): string | null {
   const app = PROVIDERS[provider]?.app;
