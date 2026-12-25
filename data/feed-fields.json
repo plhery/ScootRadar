@@ -94,6 +94,7 @@
     ],
     "left": {
       "data.categories[].markers_on_map[].vehicle.z_index": "which marker the app draws on top",
+      "data.categories[].markers_on_map[].vehicle.badge.**": "the app's mark of a discount on a vehicle, not shown: it doesn't say how much",
       "data.categories[].markers_on_map[].is_highlighted": "how the app draws the marker",
       "data.categories[].markers_on_map[].is_clusterable": "whether the app may group the marker",
       "data.style_config.**": "the app's pictures, colours and sizes",
